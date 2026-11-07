@@ -37,7 +37,8 @@ syllabus_ids = {i for _, a, b in days for i in (a, b)}
 for lid in sorted(course.keys() - syllabus_ids):
     print(f"FAIL {lid} is in no syllabus day")
 
-RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"]}
+RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"],
+        "rust": ["bash", "-c", "cat > main.rs && rustc -o main main.rs && ./main"]}
 
 
 def example(path, lid, part):
@@ -49,15 +50,15 @@ def example(path, lid, part):
     want = "".join(body for info, body in found if info == "output")
     kinds = {info for info, _ in code}
     if not code:
-        return (part == 1 and any(info == "keys" for info, _ in found), "no ```python or ```bash to run")
+        return (part == 1 and any(info == "keys" for info, _ in found), "no ```python, ```bash or ```rust to run")
     if len(kinds) > 1:
         return False, "one language an example"
     with tempfile.TemporaryDirectory(prefix="example-") as where:
         try:
             p = subprocess.run(RUNS[kinds.pop()], input="".join(b for _, b in code), cwd=where,
-                               capture_output=True, text=True, timeout=10)
+                               capture_output=True, text=True, timeout=30)
         except subprocess.TimeoutExpired:
-            return False, "ran over 10 s"
+            return False, "ran over 30 s"
     if p.stdout != want or p.returncode:
         return False, f"printed {p.stdout[-120:]!r} (exit {p.returncode}), its output says {want[-120:]!r}"
     return True, ""
