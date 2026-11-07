@@ -291,3 +291,9 @@ The owner (23:38): he does not like the lock screen (the samurai and the metroid
 4. LK-4 "koi": full screen, seen from above: a calm pond with lily pads. Each key drops a food pellet that makes a ripple and a koi swims up to it; delete: that koi swims off; wrong: a frog croaks and the koi scatter; right: the koi swim a circle and the lotus flowers open. The quietest of the four.
 For all four: the password itself is never shown, only one mark per key (grain, heart, lantern, pellet); clock and date small and readable in Sumi UI; Caps Lock shown; crisp integer-scaled pixels; stepped pixel-art animation; reduced motion respected; light on the CPU; works in both moods; real lock (not a mock-up), same unlock path as today.
 Deliver to img/hi as set LK: LK-1..4 each with a dark and a light still (fullest frame) and a 12-15 s video (idle, typing, delete, a wrong try, the right one, the unlock), recorded slowly enough to see. Sets L and L2 are dropped from his picks page; do not spend more time on the samurai. Design never blocks the other rows (S15).
+
+## S31 2026-11-08 00:40
+His picks on the picks page (version 89, saved Sat 22:45 Dubai):
+1. P5 small accents: option 5 "bikkuri" (the "!" pop). Build it as the default; 4 zeni, 6 shuriken and 7 chochin are dropped.
+2. T transparency: option 1, 99% solid.
+3. P4 level bars: no new pick between 0 today and 4 urushi; keep tairyoku as built until he picks.
