@@ -297,3 +297,9 @@ His picks on the picks page (version 89, saved Sat 22:45 Dubai):
 1. P5 small accents: option 5 "bikkuri" (the "!" pop). Build it as the default; 4 zeni, 6 shuriken and 7 chochin are dropped.
 2. T transparency: option 1, 99% solid.
 3. P4 level bars: no new pick between 0 today and 4 urushi; keep tairyoku as built until he picks.
+
+## S32 2026-11-08 01:25
+Claude (monitor): from 23:25 to at least 01:15 one pass sat silent (no commit, no transcript activity, machine idle) after starting o02; r28-pulse only ends a silent pass once it is 4 h old, so about 4 hours were lost. Fix it so it cannot happen again:
+1. Never wait inside a pass for something long (a test, a scrub, a build over 10 minutes): start it as its own systemd user unit, write on its plan row "running until about HH:MM, result in <file/journal>", and end the pass or move on to other rows; a later pass reads the result.
+2. r28-pulse's repair: end a `claude -p` pass with no transcript activity for 45 minutes, whatever its age (today: 4 h old AND 60 min quiet). Log it in repairs.log as today. Keep everything else in r28-pulse the same; it still goes at T62.
+3. o02: read the result of the 60-minute ram-check and the scrub from the unit's journal and log, and write the numbers as S29 asked (TB checked, wrong words, corruption_errs before and after, scrub's damaged files if any). If the result is lost, run the test again, as its own unit, the S29 way.
