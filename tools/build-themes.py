@@ -1683,6 +1683,7 @@ figure svg{{display:block;max-width:100%;height:auto;margin:0 auto}}
 .count{{margin:8px 0 0;color:var(--muted);font:14px/20px "Sumi Term";text-align:right}}
 svg .ink{{fill:var(--text);stroke:var(--text)}} svg .soft{{fill:var(--muted);stroke:var(--muted)}}
 svg .line{{fill:none;stroke:var(--edge2)}} svg .mark{{fill:var(--accent-text);stroke:var(--accent-text)}}
+svg rect.mark{{fill:none}}
 svg text[class]{{font:16px "Sumi Term";stroke:none}}
 [data-step]{{opacity:0;transition:opacity .2s ease-out}} [data-step].on{{opacity:1}}
 @media (prefers-reduced-motion: reduce){{[data-step]{{transition:none}}}}
