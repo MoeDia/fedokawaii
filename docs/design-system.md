@@ -571,18 +571,18 @@ content, inside its margin of one cell:
   opening unrolls in the window (§11): its rows come from the top behind a rod (`▂` in `select`, a row wide, in the
   characters' grain), any key ending it at once. Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
-- **The prompt**: the mood's head, then one short line of paper blocks, a strip of stamps. The head (§0's crest in one
-  ink, the terminal's whole 20 rows, three cells: two glyphs of `art/icons.txt`, 16 px and 8, foot letting a glyph
-  spill into one blank cell only): bloody in the vermilion ink (`accent_text`, foot's slot 20) in the dark mood, lighty in the terminal's bright blue (slot 12) in the
-  light; the blood runs, the light spreads, when the last command failed; a switch of mood reaches an open terminal
-  at its next prompt. The blocks: three papers of Wada's combination #300 (Cream Yellow, Turquoise Green, Calamine Blue:
-  `tools/wada-palette.py`'s paper_* tokens, foot's colours 27–29, their ink 30, the same papers in both moods), words
-  at 9.5 : 1 and more (APCA Lc 68 and more): the folder (the one above it too), the branch and its changes, the time of a
-  long command and the background jobs (one block); a failure's code a block of its own on the lacquer, cream words
-  (7.9 : 1). Between two blocks and at both ends the stamp edge — a cell of its own, the left paper reaching into the
-  next in round tongues every 5 rows (`art/icons.txt` cap-stamp, cap-stamp-start: 8 × 20, the terminal's cell exactly)
-  — then a space, `›` and a space. A narrow window gives up the time, the jobs, the branch, the folder above, then the
-  folder's end (`tools/build-themes.py` writes the papers; `configs/home/.bashrc.d/` draws it).
+- **The prompt** (the owner's pick d 3, rakkan, 6 Nov): the mood's head set in a lacquer seal, then one short line of paper
+  blocks. The head (§0's crest in one ink, the terminal's whole 20 rows, three cells: two glyphs of `art/icons.txt`, 16 px
+  and 8, foot letting a glyph spill into one blank cell only): bloody in the dark mood, lighty in the light; the blood runs,
+  the light spreads, when the last command failed; a switch of mood reaches an open terminal at its next prompt. The seal:
+  the head in cream (foot's slot 32) on the lacquer (slot 31), an edge cell either side carved by hand (cap-seal-start,
+  cap-seal-end: 8 × 20, the terminal's cell exactly). The blocks: three papers of Wada's combination #300 (Cream Yellow,
+  Turquoise Green, Calamine Blue: `tools/wada-palette.py`'s paper_* tokens, foot's colours 27–29, their ink 30, the same
+  papers in both moods), words at 9.5 : 1 and more (APCA Lc 68 and more): the folder (the one above it too), the branch and
+  its changes, the time of a long command and the background jobs (one block); a failure's code a block of its own on
+  the lacquer, cream words (7.9 : 1). Papers meet plainly, no edge between; the last ends in a slip's eased corners
+  (cap-slip-end) — then a space, `›` and a space. A narrow window gives up the time, the jobs, the branch, the folder
+  above, then the folder's end (`tools/build-themes.py` writes the papers; `configs/home/.bashrc.d/` draws it).
 
 ## 8. The bar
 

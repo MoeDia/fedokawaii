@@ -75,35 +75,35 @@ session foot true '(exit 3)' '' '__kawa_t0=$((__kawa_t0 - 4200000))' '__kawa_t0=
 H=$(headers)
 # (each prompt as it reads: the line up to its ›, the › and its space, then what was typed)
 P() { local l=$1; l=${l%%"$ICON_CHEVRON_RIGHT"*}; plain "$l"; }
-# (the blocks: S the line's edge, C the stamp edge between two blocks — the left one's paper over
-# the right one's —, B N INK the words of a block on paper N (foot's 26–29, the vermilion 16))
-S=$'\e[38;5;27;49m'"$ICON_CAP_STAMP_START"
-C() { printf '\e[38;5;%s;48;5;%sm%s' "$1" "$2" "$ICON_CAP_STAMP"; }
+# (the blocks: C nothing — two papers meet plainly —, B N INK the words of a block on paper N (foot's 27–29, the
+# lacquer 31); the head sits in a lacquer seal with carved edges, the line's last paper ends in the slip's corners)
+C() { :; }
 B() { printf '\e[38;5;%s;48;5;%sm %s ' "$2" "$1" "$3"; }
-END() { printf '\e[38;5;%s;49m%s\e[0m \e[38;5;20m%s \e[0m ' "$1" "$ICON_CAP_STAMP" "$ICON_CHEVRON_RIGHT"; }
+END() { printf '\e[38;5;%s;49m%s\e[0m \e[38;5;20m%s \e[0m ' "$1" "$ICON_CAP_SLIP_END" "$ICON_CHEVRON_RIGHT"; }
 # (the mood's head: bloody in the dark, red; the blood runs when the last command failed)
 HEAD="$ICON_HEAD_BLOODY $ICON_HEAD_BLOODY_2" ROAR="$ICON_HEAD_BLOODY_RUN $ICON_HEAD_BLOODY_RUN_2"
-MARK=$'\e[38;5;20m'"$HEAD"$'\e[0m '"$S"
+SEAL() { printf '\e[38;5;31;49m%s\e[38;5;32;48;5;31m%s\e[38;5;31;48;5;27m%s' "$ICON_CAP_SEAL_START" "$1" "$ICON_CAP_SEAL_END"; }
+MARK=$(SEAL "$HEAD")
 case_ "foot: a new window's prompt — the mood's head, then a strip of stamps: the line's edge, the folder on its paper (27), the stamp edge between and at the end, the › in vermilion and its second half, a space"
 eq "$(wc -l <<<"$H")" 7 "seven prompts: $(plain "$H")"
-eq "$(plain "$(nth 1)")" "$HEAD $ICON_CAP_STAMP_START ~ $ICON_CAP_STAMP $ICON_CHEVRON_RIGHT  true"
+eq "$(plain "$(nth 1)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END ~ $ICON_CAP_SLIP_END $ICON_CHEVRON_RIGHT  true"
 has "$(nth 1)" "$MARK$(B 27 30 '~')$(END 27)"
 case_ "foot: after a success the same; no ✓, no code"
-eq "$(P "$(nth 2)")" "$HEAD $ICON_CAP_STAMP_START ~ $ICON_CAP_STAMP "; lacks "$(cat "$TMP/out")" "$ICON_CHECK"
+eq "$(P "$(nth 2)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END ~ $ICON_CAP_SLIP_END "; lacks "$(cat "$TMP/out")" "$ICON_CHECK"
 case_ "foot: after a failure the code, a block of its own on the lacquer (31) in its cream (32: 7.9 : 1 and more); foot told the status (OSC 133;D)"
-eq "$(P "$(nth 3)")" "$ROAR $ICON_CAP_STAMP_START ~ $ICON_CAP_STAMP 3 $ICON_CAP_STAMP "
+eq "$(P "$(nth 3)")" "$ICON_CAP_SEAL_START$ROAR$ICON_CAP_SEAL_END ~  3 $ICON_CAP_SLIP_END "
 has "$(nth 3)" "$(B 27 30 '~')$(C 27 31)$(B 31 32 3)$(END 31)"
 has "$(cat "$TMP/out")" $'\e]133;D;3\e\\'
 case_ "foot: Enter on an empty line ran nothing: the result before it stands"
-eq "$(P "$(nth 4)")" "$ROAR $ICON_CAP_STAMP_START ~ $ICON_CAP_STAMP 3 $ICON_CAP_STAMP "
+eq "$(P "$(nth 4)")" "$ICON_CAP_SEAL_START$ROAR$ICON_CAP_SEAL_END ~  3 $ICON_CAP_SLIP_END "
 case_ "foot: a command of 3 s or more: the time it took, on its paper (29); 10 s or more: a notice too"
-eq "$(P "$(nth 5)")" "$HEAD $ICON_CAP_STAMP_START ~ $ICON_CAP_STAMP 4.2s $ICON_CAP_STAMP "
+eq "$(P "$(nth 5)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END ~  4.2s $ICON_CAP_SLIP_END "
 has "$(nth 5)" "$(C 27 29)$(B 29 30 4.2s)$(END 29)"
 has "$(nth 6)" "$(B 29 30 2m05s)"
 has "$(cat "$TMP/out")" $'\e]777;notify;done in 2m05s;'
 lacks "$(cat "$TMP/out")" "done in 4.2s"
 case_ "foot: a quick command: no time"
-eq "$(P "$(nth 7)")" "$HEAD $ICON_CAP_STAMP_START ~ $ICON_CAP_STAMP "
+eq "$(P "$(nth 7)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END ~ $ICON_CAP_SLIP_END "
 case_ "foot: one short line — no heading over it, nothing padded, no clock, no rule"
 eq "$(grep -c $'\e]133;A' "$TMP/out")" 7 "one mark a prompt"
 for i in 1 2 3 4 5 6 7; do h=$(P "$(nth "$i")"); (($(width "$h") < 24)) && _ok || _no "prompt $i: [$h]"; done
@@ -116,11 +116,11 @@ home; mkdir -p "$HOME/repo/sub" "$HOME/日本語のフォルダ"
 git -C "$HOME/repo" init -q -b main; echo a >"$HOME/repo/a"; git -C "$HOME/repo" add a
 session foot 'cd ~/repo' 'echo b >b' 'cd sub' 'cd ~/日本語のフォルダ'
 H=$(headers)
-eq "$(P "$(nth 2)")" "$HEAD $ICON_CAP_STAMP_START repo $ICON_CAP_STAMP $ICON_BRANCH  main* $ICON_CAP_STAMP " "a file staged: changes"
+eq "$(P "$(nth 2)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END repo  $ICON_BRANCH  main* $ICON_CAP_SLIP_END " "a file staged: changes"
 has "$(nth 2)" "$(B 27 30 repo)$(C 27 28)$(B 28 30 "$ICON_BRANCH  main*")$(END 28)"
-eq "$(P "$(nth 4)")" "$HEAD $ICON_CAP_STAMP_START repo/sub $ICON_CAP_STAMP $ICON_BRANCH  main* $ICON_CAP_STAMP " "the folder and the one above it"
+eq "$(P "$(nth 4)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END repo/sub  $ICON_BRANCH  main* $ICON_CAP_SLIP_END " "the folder and the one above it"
 has "$(nth 4)" "$(B 27 30 repo/sub)"
-eq "$(P "$(nth 5)")" "$HEAD $ICON_CAP_STAMP_START 日本語のフォルダ $ICON_CAP_STAMP "
+eq "$(P "$(nth 5)")" "$ICON_CAP_SEAL_START$HEAD$ICON_CAP_SEAL_END 日本語のフォルダ $ICON_CAP_SLIP_END "
 
 # ── the prompt on the text consoles ──────────────────────────────────────────
 case_ "a text console (TERM=linux): plain marks — # for the torii, > for the › — in the 16 colours"

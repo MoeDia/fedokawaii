@@ -133,7 +133,7 @@ if [[ $TERM == foot* ]]; then
   # shellcheck source=/dev/null
   . ~/.config/fedokawaii/icons.sh
   __kawa_blocks=1 __i_mark="$ICON_CHEVRON_RIGHT " __i_branch="$ICON_BRANCH  " __i_w=2 __i_bw=3
-  __i_cap=$ICON_CAP_STAMP __i_cap0=$ICON_CAP_STAMP_START
+  __i_seal=$ICON_CAP_SEAL_START __i_seal1=$ICON_CAP_SEAL_END __i_slip=$ICON_CAP_SLIP_END
   __c_mark=$'\001\e[38;5;20m\002'
 else
   __kawa_blocks=0 __i_torii='#' __i_mark='>' __i_branch='' __i_w=1 __i_bw=0
@@ -154,10 +154,10 @@ __kawa_head() {
   local _ mood=''
   { IFS= read -r _; IFS= read -r _; IFS= read -r mood; } 2>/dev/null <"$HOME/.config/fedokawaii/current/colors.sh"
   if [[ $mood == THEME=light ]]; then
-    __c_head=$'\001\e[94m\002' __i_head="$ICON_HEAD_LIGHTY $ICON_HEAD_LIGHTY_2"
+    __i_head="$ICON_HEAD_LIGHTY $ICON_HEAD_LIGHTY_2"
     ((__kawa_ok)) || __i_head="$ICON_HEAD_LIGHTY_OPEN $ICON_HEAD_LIGHTY_OPEN_2"
   else
-    __c_head=$__c_mark __i_head="$ICON_HEAD_BLOODY $ICON_HEAD_BLOODY_2"
+    __i_head="$ICON_HEAD_BLOODY $ICON_HEAD_BLOODY_2"
     ((__kawa_ok)) || __i_head="$ICON_HEAD_BLOODY_RUN $ICON_HEAD_BLOODY_RUN_2"
   fi
 }
@@ -172,12 +172,9 @@ __kawa_w() {
   __w=$(( ${#1} + ${#wide} ))
 }
 
-# __kawa_blk PAPER INK TEXT — a block of the line: the stamp edge from the block before (its
-# paper over this one's; the first, the line's own edge over the ground), then TEXT between a
-# space either side on PAPER (foot's colours: 26–29 the papers, 31 the lacquer)
+# __kawa_blk PAPER INK TEXT — a block of the line: TEXT between a space either side on PAPER
+# (foot's colours: 27–29 the papers, 31 the lacquer); the papers meet plainly, no edge between
 __kawa_blk() {
-  if [[ -z $__kawa_prev ]]; then __kawa_line+=$'\001\e[38;5;'"$1"$';49m\002'"$__i_cap0"
-  else __kawa_line+=$'\001\e[38;5;'"$__kawa_prev;48;5;$1"$'m\002'"$__i_cap"; fi
   __kawa_line+=$'\001\e[38;5;'"$2;48;5;$1"$'m\002'" $3 "
   __kawa_prev=$1
 }
@@ -204,7 +201,7 @@ __kawa_layout() {
   # space either side) and the end (its edge, a space, the ›, a space); each other block its edge
   # and a space either side. The console: the mark and its space, the two spaces and the › and its space
   local fixed=$((2 * __i_w + 4)) gap=2
-  ((__kawa_blocks)) && fixed=$((__i_w + 10)) gap=3
+  ((__kawa_blocks)) && fixed=$((__i_w + 10)) gap=2
   # (the time and the jobs: one block on its paper in foot — two blocks on one paper would lose
   # the edge between them —, two parts on the console)
   local extra=$(( (gw ? gw + gap : 0) + (cw ? cw + gap : 0) )) sw
@@ -216,12 +213,14 @@ __kawa_layout() {
   while ((fixed + pw + extra + sw > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
   if ((__kawa_blocks)); then
     __kawa_head
-    __kawa_line="$__c_head$__i_head$__c_off " __kawa_prev=''
+    # the rakkan: the head cream on a lacquer seal (31, ink 32), its edges carved, then the first paper
+    __kawa_line=$'\001\e[38;5;31;49m\002'"$__i_seal"$'\001\e[38;5;32;48;5;31m\002'"$__i_head"
+    __kawa_line+=$'\001\e[38;5;31;48;5;27m\002'"$__i_seal1" __kawa_prev=''
     __kawa_blk 27 30 "$above$place"
     [[ -n $git ]] && __kawa_blk 28 30 "$__i_branch$git"
     [[ -n $code ]] && __kawa_blk 31 32 "$code"                 # (the lacquer and its cream: 7.9 : 1 and more)
     [[ -n $took$jobs ]] && __kawa_blk 29 30 "$took${took:+${jobs:+  }}$jobs"
-    __kawa_line+=$'\001\e[38;5;'"$__kawa_prev"$';49m\002'"$__i_cap"$'\001\e[0m\002'" $__c_mark$__i_mark$__c_off "
+    __kawa_line+=$'\001\e[38;5;'"$__kawa_prev"$';49m\002'"$__i_slip"$'\001\e[0m\002'" $__c_mark$__i_mark$__c_off "
     return 0
   fi
   local t=$__c_ok; ((__kawa_ok)) || t=$__c_bad
