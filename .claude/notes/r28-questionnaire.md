@@ -64,3 +64,5 @@ Mock-ups, to be fixed in whichever option is built; say if any of them is worse 
 - c1b: with the PC dark, is the cooler's display fully dark now, no 99 blinking? assumed: yes (it gets the blank once a second since 6 Nov 18:3x; nothing here can see it).
 
 sa09: pytest is not in the manifest; tests-pytest uses 'uvx pytest -q' (works from uv's cache here). assumed: uvx is fine; if he wants pytest installed, it is a manifest row.
+
+o02 (8 Nov 01:28): the RAM at 5600 still returns wrong bits under load: 10 wrong words in 35.5 TB in 60 min (bits 28, 29, 60, 61, same as 5 Nov). Lower the memory speed in the BIOS (or test one stick at a time, Memtest86+)? assumed: nothing changes until you decide; the RAM is not mentioned again in passes.
