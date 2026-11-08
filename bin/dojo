@@ -23,18 +23,22 @@
 #   dojo wipe            delete everything inside ~/dojo — asks first, you type "wipe"
 #
 # Caps (override in the environment): DOJO_MEM=4g DOJO_CPUS=4 DOJO_PIDS=1024 DOJO_DISK_GB=30
-# (a warning when ~/dojo is bigger). DOJO_BASE=the base image (default: this Fedora's release).
+# (a warning when ~/dojo is bigger, runs refused beyond it) DOJO_FILE_MB=4096 (largest single file). DOJO_BASE=the base image (default: this Fedora's release,
+# pinned by digest after the first build).
 #
 # Exit: 0 ok · 1 the box could not be made or run · 2 misuse · 3 outside ~/dojo.
 set -u
 IFS=$'\n\t'
-DOJO_HOME=$HOME/dojo
-NAME=dojo
-VOL_HOME=dojo-home VOL_PG=dojo-pg
+DOJO_HOME=${DOJO_DIR:-$HOME/dojo}
+NAME=${DOJO_NAME:-dojo}
+VOL_HOME=$NAME-home VOL_PG=$NAME-pg
 MEM=${DOJO_MEM:-4g} CPUS=${DOJO_CPUS:-4} PIDS=${DOJO_PIDS:-1024} DISK_GB=${DOJO_DISK_GB:-30}
 RELEASE=$(. /etc/os-release 2>/dev/null; echo "${VERSION_ID:-45}")
 BASE=${DOJO_BASE:-registry.fedoraproject.org/fedora:$RELEASE}
-IMAGE=localhost/dojo:f$RELEASE
+# the base is pinned: the first build records its digest here, every later build (reset, doctor) starts from exactly that
+PIN=${DOJO_PIN:-${XDG_STATE_HOME:-$HOME/.local/state}/dojo/base-f$RELEASE.digest}
+FSIZE_MB=${DOJO_FILE_MB:-4096}  # no single file the box writes may pass this (a runaway loop cannot fill the disk in one file)
+IMAGE=${DOJO_IMAGE:-localhost/dojo:f$RELEASE}
 PORTS=${DOJO_PORTS:-8000-8099}
 KIT=4  # the image's contents: one more each time the Containerfile gains a package (2: psycopg 3; 3: w3m, FastAPI, uvicorn;
        # 4: dwl's build deps and grim, for the C track's nested dwl)
@@ -63,11 +67,18 @@ EOF
 have_image() { podman image exists "$IMAGE"; }
 build() {
   need
-  say "building the box from $BASE (once; it needs the network this time)"
+  local base=$BASE pin=""
+  [[ -s $PIN ]] && pin=$(<"$PIN")
+  if [[ -n $pin ]]; then base=${BASE%%:*}@$pin; say "building the box from the pinned base ${pin:0:19}"
+  else say "building the box from $BASE (once; it needs the network this time)"; fi
   local ctx; ctx=$(mktemp -d) || die "no temporary folder"
-  containerfile | podman build --quiet --pull=missing --label dojo=1 -t "$IMAGE" -f - "$ctx" >/dev/null \
+  BASE=$base containerfile | podman build --quiet --pull=missing --label dojo=1 -t "$IMAGE" -f - "$ctx" >/dev/null \
     || { rmdir "$ctx"; die "the build failed — run it again, or: dojo doctor"; }
   rmdir "$ctx"
+  if [[ -z $pin ]]; then
+    pin=$(podman image inspect -f '{{.Digest}}' "$BASE" 2>/dev/null)
+    [[ $pin == sha256:* ]] && { mkdir -p "$(dirname "$PIN")"; printf '%s\n' "$pin" >"$PIN"; say "pinned the base: ${pin:0:19}"; }
+  fi
   say "built $IMAGE"
 }
 
@@ -85,11 +96,12 @@ start() {
     --userns=keep-id --user "$(id -u):$(id -g)" \
     --cap-drop=all --security-opt no-new-privileges \
     --memory "$MEM" --memory-swap "$MEM" --cpus "$CPUS" --pids-limit "$PIDS" \
+    --ulimit "fsize=$((FSIZE_MB * 1048576))" --ulimit core=0 --ulimit nofile=4096 \
     --stop-timeout 2 --hostname dojo -e HOME="$HOME" -e USER="${USER:-dojo}" \
     -e PGHOST=127.0.0.1 -e PGUSER=dojo -e PGDATABASE=dojo \
     -v "$VOL_HOME:$HOME:U" -v "$VOL_PG:$HOME/pgdata:U" \
     -v "$DOJO_HOME:$DOJO_HOME:Z" -w "$DOJO_HOME" \
-    -p "127.0.0.1:$PORTS:$PORTS" -p 127.0.0.1:5432:5432 \
+    -p "127.0.0.1:$PORTS:$PORTS" -p "127.0.0.1:${DOJO_DBPORT:-5432}:5432" \
     "$IMAGE" >/dev/null || die "the box would not start — dojo doctor"
 }
 # a path under ~/dojo, or exit 3
@@ -98,6 +110,9 @@ under() {
   [[ $p == "$DOJO_HOME" || $p == "$DOJO_HOME"/* ]] || die "$p is outside ~/dojo — the box sees only ~/dojo" 3
   printf '%s' "$p"
 }
+size_over() {  # 0 when ~/dojo has reached its cap
+  (( $(du -sk "$DOJO_HOME" 2>/dev/null | cut -f1) / 1048576 >= DISK_GB ))
+}
 size_warn() {
   local gb; gb=$(( $(du -sk "$DOJO_HOME" 2>/dev/null | cut -f1) / 1048576 ))
   ((gb >= DISK_GB)) && say "warning: ~/dojo is ${gb} GB (the cap is ${DISK_GB} GB) — clear what you do not need"
@@ -105,7 +120,11 @@ size_warn() {
 }
 
 # ── doctor ───────────────────────────────────────────────────────────────────────────────────
-quick_ok() { running && have_image && podman exec "$NAME" true 2>/dev/null; }
+quick_ok() {
+  running && have_image && podman exec "$NAME" true 2>/dev/null \
+    && [[ $(podman image inspect -f '{{index .Labels "dojo.kit"}}' "$IMAGE" 2>/dev/null) == "$KIT" ]] \
+    && [[ $(podman inspect -f '{{.HostConfig.PidsLimit}}' "$NAME" 2>/dev/null) == "$PIDS" ]]
+}
 doctor() {
   need
   local fixed=0 bad=0
@@ -118,7 +137,7 @@ doctor() {
   # stale: stopped dojo containers other than ours, and dangling dojo images
   local stale; stale=$(podman ps -a --filter label=dojo=1 --filter status=exited --filter status=created --format '{{.Names}}' 2>/dev/null)
   if [[ -n $stale ]]; then mapfile -t _s <<<"$stale"; podman rm -f "${_s[@]}" >/dev/null 2>&1; say "removed stopped containers: ${stale//$'\n'/ }"; fixed=1; fi
-  local old; old=$(podman images --filter label=dojo=1 --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep -vx "$IMAGE" | grep -v '<none>')
+  local old; old=$(podman images --filter label=dojo=1 --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep -vx "$IMAGE" | grep -v '<none>' | grep -x "${IMAGE%:*}:.*")
   if [[ -n $old ]]; then mapfile -t _o <<<"$old"; podman rmi "${_o[@]}" >/dev/null 2>&1 && { say "removed old images: ${old//$'\n'/ }"; fixed=1; }; fi
   podman image prune -f --filter label=dojo=1 >/dev/null 2>&1
   if ! running; then say "the box was not running — starting it"; start && fixed=1 || bad=1; fi
@@ -165,6 +184,8 @@ cmd_run() {
   (($#)) || die "usage: dojo run [-t SEC] [--] CMD…" 2
   local d; d=$(under "$PWD") || exit 3
   ensure
+  # shellcheck disable=SC2088  # (~/dojo is how the text names the folder)
+  size_over && die "~/dojo has reached its ${DISK_GB} GB cap — clear what you do not need, then run again" 1
   tty_flags
   exec podman exec "${TTY[@]}" -w "$d" -e TERM="${TERM:-xterm-256color}" "$NAME" timeout --foreground -k 5 "$t" "$@"
 }

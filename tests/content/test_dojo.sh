@@ -50,6 +50,16 @@ tty_run 80 bash -c 'echo no | dojo wipe' >/dev/null 2>&1
 [[ -f $HOME/dojo/p/file.txt ]] && _ok || _no "reset deleted a project file"
 has "$(cat "$CALLS")" "volume rm"
 
+case_ "limits: one file at most 4096 MB, no core dumps; a pinned base is reused; a full ~/dojo refuses runs"
+setup
+(cd "$HOME/dojo/p" && dojo run -- true) >/dev/null 2>&1
+run=$(grep '^podman run' "$CALLS" | head -n1)
+has "$run" "--ulimit fsize=4294967296"; has "$run" "--ulimit core=0"
+mkdir -p "$HOME/.local/state/dojo"; echo sha256:0123456789abcdef0123456789abcdef >"$HOME/.local/state/dojo/base-f$(. /etc/os-release; echo "$VERSION_ID").digest"
+: >"$CALLS"; (dojo build) >/dev/null 2>&1
+has "$(cat "$CALLS")" "podman build"
+out=$(cd "$HOME/dojo/p" && DOJO_DISK_GB=0 dojo run -- true 2>&1); has "$out" "reached its 0 GB cap"
+
 case_ "misuse: 2; help: 0"
 setup; rc 2 dojo frob; rc 2 dojo run -t x ls
 rc 0 dojo --help
