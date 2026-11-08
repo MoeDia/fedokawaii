@@ -283,3 +283,4 @@ o06	Tue 10	owner	triad, his private repo fluvia4ai/triad: a read-only deploy key
 sa26x	Sat 7	todo	fix tests/static/test_noellipsis.sh failing on bin/kawa-panel:166-169 (pixel-art dots read as "...")			sonnet
 s12c2r	Sat 7	todo	regress README rows for r28-sa15b2 and r28-sa15d2a (items.py check names them missing; found in s12c2)			haiku
 sb01b	Sat 7	todo	dojo follow-up: Space d (nvim-dap) runs the adapter inside the box for files under ~/dojo; dojo wipe typed-answer pty test; prove in the VM that the box survives a dnf update and reboot, offline after build; the Fedora 45 base builds		from sb01	sonnet
+sb09x	Sun 8	todo	static failures found after sb09: ruff F401 unused psycopg import in docs/projects/bookshelf/bookshelf/db.py:2; test_release: docs/memtest86plus-boot.md:3 names an earlier Fedora release		found by sb09 static run	sonnet
