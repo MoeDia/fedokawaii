@@ -207,8 +207,8 @@ sb08	Sat 7	split	portfolio-grade project per track (README with screenshot, test
 sb08a	Sun 8	done	captures organiser CLI (Python): reference project docs/projects/captures (README, MIT licence, pyproject, 13 unittest tests, dry run, no dependencies); lessons around it in sb08g	Sun 08 Nov 18:51		sonnet
 sb08b	Sun 8	done	bookshelf app (PostgreSQL schema shelf + minimal HTMX site, search and reading progress), reference project in docs/projects/bookshelf, tests in the dojo's PostgreSQL	Sun 08 Nov 18:55	9 tests green in a throw-away dojo image + own PostgreSQL 18; htmx.min.js is downloaded by the reader (README)	sonnet
 sb08c	Sun 8	done	personal site project (static, HTML canvas game touch), docs/projects/site	Sun 08 Nov 18:56	7 tests green (HTML structure, local files, no trackers, both colour schemes, node --check); not seen in a browser	sonnet
-sb08d	Sun 8	now	Textual TUI project (chess-puzzle trainer or habit tracker), docs/projects/tui, tests with Textual's pilot			sonnet
-sb08e	Sun 8	todo	C terminal game (snake) project, docs/projects/snake, Makefile with the track's flags, ASan test			sonnet
+sb08d	Sun 8	done	Textual TUI project (chess-puzzle trainer or habit tracker), docs/projects/tui, tests with Textual's pilot	Sun 08 Nov 18:57	habit tracker (Textual), 6 unittest tests	sonnet
+sb08e	Sun 8	now	C terminal game (snake) project, docs/projects/snake, Makefile with the track's flags, ASan test			sonnet
 sb08f	Sun 8	todo	Rust duplicate finder with a benchmark against captures dupes, docs/projects/dupefind			sonnet
 sb08g	Sun 8	todo	wire the six projects into the syllabus as Part 2 lessons (standard 2, git history steps, README+licence steps); the dojo never holds credentials			sonnet
 sb09	Sat 7	todo	remove the old Learn book completely (PDF, sources, cover, build, assets, menu entries, references) after harvesting what the new lessons need; keep r28-final-purge.md (leftover list for the final edit) up to date		inbox S22	sonnet
