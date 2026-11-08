@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/clone ARGS… — "dojo run git clone ARGS…" for the course test (day 97's dwl): the
+# box clones from the network, the suite does not; a bare mirror of each https repository is fetched once into the
+# real home's ~/.cache/fedokawaii-tests/mirror and cloned from there, on the host, with the same options.
+set -u
+m=$(getent passwd "$(id -u)" | cut -d: -f6)/.cache/fedokawaii-tests/mirror
+args=()
+for a in "$@"; do
+  if [[ $a == https://* ]]; then
+    mir=$m/${a##*/}
+    [[ -d $mir ]] || { mkdir -p "$m" && git clone -q --bare "$a" "$mir"; } || { echo "dojo-standin: cannot fetch $a once" >&2; exit 1; }
+    a=file://$mir
+  fi
+  args+=("$a")
+done
+exec git -c advice.detachedHead=false clone -q "${args[@]}"

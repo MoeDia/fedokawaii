@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # tests/content/dojo-standin/dojo — the course test's dojo: "db" is there already, "run CMD…" runs CMD in a
-# fresh PostgreSQL in the dojo's image (sql), in the current folder
+# fresh PostgreSQL in the dojo's image (sql), in the current folder; "run git clone…" clones from a mirror (clone)
 case ${1:-} in
   db) exit 0 ;;
-  run) shift; [[ ${1:-} == -- ]] && shift; exec bash "$(dirname "$0")/sql" "$@" ;;
+  run) shift; [[ ${1:-} == -- ]] && shift
+       [[ ${1:-} == git && ${2:-} == clone ]] && exec bash "$(dirname "$0")/clone" "${@:3}"
+       exec bash "$(dirname "$0")/sql" "$@" ;;
   *) echo "dojo-standin: only db and run" >&2; exit 2 ;;
 esac
