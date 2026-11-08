@@ -66,10 +66,6 @@ lending a value with &: the borrower may look at it, the owner keeps it
 
 When the owner's scope ends, at its closing }, Rust frees the value. Nobody runs behind you to clean up. The compiler checks every move before the program ever runs.
 
-```term compiler
-the program, here rustc, that checks your code and turns it into a program the CPU runs
-```
-
 Small numbers such as i32 are copied, not moved. Copying four bytes costs almost nothing.
 
 ```term clone
