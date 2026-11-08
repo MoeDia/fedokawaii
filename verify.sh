@@ -263,7 +263,7 @@ BOOT_SKIPPED=0; ((THEMED)) && [[ -s $STATE_DIR/boot.failed ]] && BOOT_SKIPPED=1
 if ((BOOT_SKIPPED)); then
   info "boot menu: not themed here (the theme check below says why) — left as Fedora set it"
 elif ((THEMED && BOOT_MENU_SECONDS > 0)); then
-  check "GRUB menu shown for $BOOT_MENU_SECONDS s (themed)" bash -c 'l=$(grub2-editenv - list) && ! grep -qx menu_auto_hide=2 <<<"$l"'
+  check "GRUB menu shown for $BOOT_MENU_SECONDS s (themed)" bash -c 'l=$(grub2-editenv - list) && ! grep -q ^menu_auto_hide= <<<"$l"'
 elif [[ -s $STATE_DIR/other-os ]]; then   # (dual boot: setup and Theme leave it shown, even at 0 s)
   check "GRUB menu shown (this machine also starts $(paste -sd, - <"$STATE_DIR/other-os"))" bash -c 'l=$(grub2-editenv - list) && ! grep -qx menu_auto_hide=2 <<<"$l"'
 else

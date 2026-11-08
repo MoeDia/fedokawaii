@@ -66,3 +66,5 @@ Mock-ups, to be fixed in whichever option is built; say if any of them is worse 
 sa09: pytest is not in the manifest; tests-pytest uses 'uvx pytest -q' (works from uv's cache here). assumed: uvx is fine; if he wants pytest installed, it is a manifest row.
 
 o02 (8 Nov 01:28): the RAM at 5600 still returns wrong bits under load: 10 wrong words in 35.5 TB in 60 min (bits 28, 29, 60, 61, same as 5 Nov). Lower the memory speed in the BIOS (or test one stick at a time, Memtest86+)? assumed: nothing changes until you decide; the RAM is not mentioned again in passes.
+
+rb01 (8 Nov): after your BIOS restart every surface I can read is on the same theme as before: dark everywhere (theme link, login screen, pointers since 5 Nov, Plymouth sumi), the same wallpaper (sakurada-rain, logged at every login), the same system and kernel (subvol root, the only kernel). Which screen looked different to you? assumed: what you saw is the installed desktop of 4 Nov (round 28 applies nothing to this PC; the picks you chose since live in the repo and the VMs, not on the PC yet) and the login screen, which you had not seen since Friday.

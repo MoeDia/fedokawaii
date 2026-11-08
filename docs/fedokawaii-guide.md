@@ -1122,7 +1122,7 @@ GPU="amd"` — and so is a setting written twice or missing. After the install, 
 | `NIGHT_LIGHT` | `25.35:55.40` | where you are, latitude:longitude (north and east are positive; within ±90 and ±180): the weather is Open-Meteo's forecast for it (free, no key) |
 | `THEME` | `dark` | the theme a new install starts in; afterwards it is whatever you last switched to |
 | `WALLPAPER_PACK` | `yes` | fetch the wallpaper pack once (216 pictures, about 590 MB, kept as they came); with `no`, each theme shows its plain ground until you add pictures of your own |
-| `BOOT_MENU_SECONDS` | `0` | how long the themed boot menu shows (0–10); `0` (the default, about 2 s faster) = hidden: hold Shift or press F8 as the machine starts to see it (it also shows by itself after a failed boot) |
+| `BOOT_MENU_SECONDS` | `5` | how long the themed boot menu shows at every start (0–10), the snapshots one entry down; `0` (about 5 s faster) = hidden: hold Shift or press F8 as the machine starts to see it (it also shows by itself after a failed boot) |
 | `DNF_PARALLEL` | `10` | parallel downloads (1–20) |
 | `DWL_TAG`, `DWL_COMMIT`, `DWL_WLROOTS` | `v0.9`, pinned, `0.20` | dwl is built from exactly this commit, against wlroots 0.20; should the tag point anywhere else, setup refuses to build |
 | `TFC_TAG`, `TFC_COMMIT` | `v1.4.3`, pinned | the yazi file dialog's portal is built from exactly this commit |

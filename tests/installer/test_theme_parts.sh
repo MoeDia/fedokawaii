@@ -47,7 +47,7 @@ has "$OUT" "boot menu: not themed here"; lacks "$OUT" "GRUB menu shown for"
 has "$OUT" "✔  file dialogs → yazi (FileChooser: termfilechooser, the only one)" "verify reads portals.conf as the theme writes it"
 
 case_ "once what it failed on changes (BOOT_MENU_SECONDS): drift, exit 3"
-tconf 's/^BOOT_MENU_SECONDS=.*/BOOT_MENU_SECONDS="5"/'
+tconf 's/^BOOT_MENU_SECONDS=.*/BOOT_MENU_SECONDS="7"/'
 theme --check; eq "$RC" 3; has "$OUT" "grub"
 tconf 's/^BOOT_MENU_SECONDS=.*/BOOT_MENU_SECONDS="2"/'
 
@@ -142,6 +142,10 @@ rm -f "$W/var/lib/fedokawaii/other-os"
 case_ "BOOT_MENU_SECONDS=0: Fedora's hidden menu back"
 theme
 has "$(cat "$FKH/grubenv")" "menu_auto_hide=2"
+case_ "rb01: menu_auto_hide=1 (Fedora's installer value: hidden after a good boot) with the menu on: unset, verify agrees"
+tconf 's/^BOOT_MENU_SECONDS=.*/BOOT_MENU_SECONDS="5"/'; echo menu_auto_hide=1 >"$FKH/grubenv"
+theme --check; eq "$RC" 3; has "$OUT" "menu_auto_hide is set"
+theme; eq "$RC" 0; lacks "$(cat "$FKH/grubenv")" "menu_auto_hide"
 
 case_ "an APU (512 MB of shared memory): mpv's own scaling; no game overlay config, no Steam entry (gaming is the play world's)"
 back plain; hw_apu

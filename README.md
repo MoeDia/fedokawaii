@@ -288,7 +288,7 @@ glossary are appendices D and E.
 ## 5 · Kernels and the boot menu
 
 One kernel: the newest. After an update the one before stays as the way back only until the new one has reached the desktop; a quarter of an hour into that start it is removed (`fedokawaii-kernels.timer`, handbook §29.5). The themed boot menu shows for
-`BOOT_MENU_SECONDS` (2 by default); set it to 0 for Fedora's hidden menu, which appears
+`BOOT_MENU_SECONDS` (5 by default, its snapshots one entry down); set it to 0 for Fedora's hidden menu, which appears
 only after a failed boot, or with **Shift** held (or **Esc** or **F8** pressed) as it starts. (Beside Windows, setup leaves the menu shown.) Re-run Theme after changing monitors so the
 boot menu matches the new resolution.
 

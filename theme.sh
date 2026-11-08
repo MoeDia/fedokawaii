@@ -624,7 +624,7 @@ boot_and_console() {
   grub_set GRUB_TIMEOUT "$((BOOT_MENU_SECONDS > 0 ? BOOT_MENU_SECONDS : 5))"
   # Fedora hides the menu unless the last boot failed (menu_auto_hide in grubenv)
   TOTAL=$((TOTAL + 1))
-  autohide=$(R grub2-editenv - list | grep -c '^menu_auto_hide=2' || true)
+  autohide=$(R grub2-editenv - list | grep -c '^menu_auto_hide=' || true)   # (=1 hides it too, after a good boot)
   if ((BOOT_MENU_SECONDS > 0 && autohide > 0)); then
     if ((CHECK)); then DRIFT+=("grubenv: menu_auto_hide is set (the menu stays hidden)")
     else R grub2-editenv - unset menu_auto_hide; CHANGED+=("boot menu: shown for $BOOT_MENU_SECONDS s"); fi
