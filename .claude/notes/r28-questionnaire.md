@@ -103,3 +103,36 @@ Lock
 - E20. Notices on the lock: show their count only, never their text? assumed: yes, nothing readable.
 - E21. Both lock moods (A5, A6): should the lock follow the theme switch at the moment you lock, or the clock (dark at night, light by day)? assumed: the theme you have when you lock.
 - E22. A sound at unlock (the samurai's cut)? assumed: no sound.
+
+## F. Batch 2: menus, prompt, fonts, Helium, Stoat, Syncplay (plan line m13)
+Each says what the run assumed; no answer leaves it standing. Numbers continue from E22.
+
+Menus
+- E23. Menus (Super+Space launcher, bar menus, kawa-menu): type-to-filter with the best match first, Enter runs it. Should the launcher also remember what you pick most and put it on top? assumed: yes, by use count, nothing shown about it.
+- E24. Menu width and rows: one width for every menu (no menu wider than its neighbours)? assumed: yes, as the design system says.
+- E25. Menus open at the pointer or fixed under the bar item they belong to? assumed: fixed under the bar item.
+- E26. Escape and a click outside both close a menu, with no animation on close? assumed: yes; open is 120 ms, close is instant.
+
+Prompt
+- E27. The shell prompt: one line, directory and git state only, vermilion on error. Anything else (time, command duration over 2 s, Python or Node version)? assumed: duration over 2 s only.
+- E28. Transient prompt (older prompts collapse to a bare mark)? assumed: no; scrollback stays readable and copyable as it was.
+
+Fonts
+- E29. Sumi UI for the desktop, Sumi Term (UDEV Gothic NF) for terminals, one size per place. Is the terminal size right for 1080p, or do you want it a step larger or smaller? assumed: the current size.
+- E30. Ligatures in the terminal and in Neovim: on or off? assumed: off (one cell, one character; nothing that changes what you typed).
+- E31. Browser page fonts: leave pages their own fonts, or force Sumi on pages with no font set? assumed: leave pages alone; only the browser's own interface uses Sumi.
+
+Helium
+- E32. Helium is the only browser; the others stay out of the manifest. Right? assumed: yes.
+- E33. Helium's own interface (tabs, address bar) in the retro theme through its theme, dark and light following the desktop switch? assumed: yes where Helium allows; nothing patched into the browser.
+- E34. Hardware video decode (VA-API) on: the RX 9060 XT does it; keep on? assumed: yes.
+- E35. Extensions: only an ad blocker, nothing else preinstalled? assumed: yes, and no account sign-in prompt.
+
+Stoat
+- E36. Stoat (the chat app, ex-Revolt) as a Helium app window, like Spotify, with its icon in the bar tray showing and hiding it? assumed: yes, same behaviour as Steam's icon.
+- E37. Stoat notices go through mako and respect DND, with the unread count on the tray icon only? assumed: yes.
+
+Syncplay
+- E38. Syncplay (watching together, kawa-together) stays the command-line client with mpv, no Qt GUI (the PySide6 package is 27 Qt modules). Right? assumed: yes, the TUI route.
+- E39. The server: always the public one, or one you host later? assumed: the public one; a room name is asked once and remembered.
+- E40. A shared-room name that is your username by default, or a random one? assumed: random, shown once so you can send it.
