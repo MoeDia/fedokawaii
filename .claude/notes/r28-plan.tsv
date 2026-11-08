@@ -252,8 +252,9 @@ su14	Sun 8	todo	VM: tools/vm-inject/fixer-candidate.sh, the fixer's real path, n
 m01	Mon 9	todo	VM: install from the ISO on a wiped disk and a slow network			sonnet
 m02	Mon 9	todo	VM: power pulled mid-install, then again: it finishes, nothing asked twice			sonnet
 m03	Mon 9	done	full scan: bar and menus, both moods, nothing in the old style	Mon 09 Nov 00:34	kit both moods: bar, launcher, quick, Super+U tabs 1-3 seen; one grammar (kanagu on panels, hairline on windows per design-system §4); no old-style leftovers; static grep: no hard-coded hex, no wofi/rofi in bin menus	sonnet
-m04	Mon 9	now	full scan: lock, greeter, saver, notices, OSD, boot			sonnet
-m05	Mon 9	todo	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents			sonnet
+m04	Mon 9	done	full scan: lock, greeter, saver, notices, OSD, boot	Mon 09 Nov 00:37	kit (needs ~/.local/bin on PATH): OSD level both moods seen, clean; notice drew nothing in the kit (bar only); lock/greeter/saver/boot not shot: see m04b; no hard-coded hex in kawa-lock, kawa-osd, kawa-greet	sonnet
+m04b	Mon 9	todo	shoot notice (mako in the kit), lock, greeter, saver, boot splash in both moods			sonnet
+m05	Mon 9	now	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents			sonnet
 m06	Mon 9	todo	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat			sonnet
 m07	Mon 9	todo	the scan's fixes			sonnet
 m08	Mon 9	todo	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		plan.md T51	sonnet
