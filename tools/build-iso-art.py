@@ -122,6 +122,39 @@ def psf(glyphs):
 CREST_COLS, CREST_ROWS = 21, 9    # (the console keeps 256 glyphs: the largest whose different tiles still fit)
 
 
+FIRES = (("..#..", "..#..", ".##..", ".###.", "####.", "##.##", "#..##", "#.#.#", "#.#.#", ".###."),
+         ("...#.", "..##.", "..##.", ".###.", ".####", "##.##", "#.#.#", "#.#.#", "##.##", ".###."),
+         (".#...", ".##..", ".##..", ".###.", "####.", "#.###", "#..##", "#.#.#", "#.#.#", ".###."),
+         ("..#..", "..##.", ".###.", ".####", "##.##", "#..##", "#..#.", "#.#.#", "#.#.#", ".###."))
+SAMURAI_COLS, SAMURAI_ROWS = 4, 3
+
+
+def font_pixels(pic, x0, y0):
+    """A drawing in the letters' own pixels (7 × 14) at x0, y0, doubled to a cell."""
+    im = Image.new("1", (7, 14), 0)
+    for y, row in enumerate(pic):
+        for x, c in enumerate(row):
+            if c == "#":
+                im.putpixel((x0 + x, y0 + y), 1)
+    return double(im)
+
+
+def samurai():
+    spec = importlib.util.spec_from_file_location("samurai", ROOT / "tools/build-samurai.py")
+    sam = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sam)
+    px = {p for p, ink in sam.frame("m", sheath=True).items() if ink != "K"}
+    x0, x1 = min(x for x, _ in px), max(x for x, _ in px)
+    y1 = max(y for _, y in px)
+    w, h = SAMURAI_COLS * CELL_W // 2, SAMURAI_ROWS * CELL_H // 2
+    if x1 - x0 + 1 > w or y1 - min(y for _, y in px) + 1 > h - 2:
+        sys.exit("build-iso-art: the samurai outgrew his tiles")
+    im = Image.new("1", (w, h), 0)
+    for x, y in px:      # (mirrored, flush right with the rule; his soles on the letters' baseline, row 11 of the last cell)
+        im.putpixel((x1 - x + w - (x1 - x0 + 1), h - 3 - (y1 - y)), 1)
+    return double(im)
+
+
 def crest():
     """The splash's head as the console can hold it, one ink: the bloody Fedora logo's own pixels ×5 (the disc and its
     blood; the f the air it encloses), centred on the tiles."""
@@ -191,6 +224,25 @@ def console(out):
             if c == "#":
                 ImageDraw.Draw(yubi).rectangle([CELL_W - 12 + 2 * x, 5 + 2 * y, CELL_W - 11 + 2 * x, 6 + 2 * y], fill=1)
     add("yubi", [yubi])
+    # the password's marks, the lock's grammar (§9): small fires, no two alike in a row of four, on the
+    # capitals' rows (2–11) with a column of air each side; the caret a bar as tall as a mark
+    for i, pic in enumerate(FIRES):
+        add(f"fire{i}", [font_pixels(pic, 1, 2)])
+    add("caret", [font_pixels(("#",) * 10, 1, 2)])
+    # the lock's samurai in his idle pose (art/samurai.txt via tools/build-samurai.py), one ink, his outline
+    # left out so his eyes stay open; on the font's own pixel (×2), turned to face the words, his soles on
+    # the letters' baseline: a tile once however often it comes, an empty one the space
+    seen, line = {}, []
+    for t in tiles(samurai(), SAMURAI_COLS, SAMURAI_ROWS):
+        if t.getbbox() is None:
+            line.append(" ")
+            continue
+        if t.tobytes() not in seen:
+            seen[t.tobytes()] = next_cp
+            glyphs.append((t, [next_cp]))
+            next_cp += 1
+        line.append(chr(seen[t.tobytes()]))
+    names["samurai"] = "".join(line)
     (out / "sumi-console.psf").write_bytes(psf(glyphs))
     lines = ['"""the console font\'s tiles and the palette\'s roles (written by tools/build-iso-art.py)."""', "G = {"]
     lines += [f"    {k!r}: {v!r}," for k, v in sorted(names.items())]
