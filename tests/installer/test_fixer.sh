@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2088  # (a ~ here is the text of a file's name, as an answer gives it)
-# tests/installer/test_fixer.sh — system/kawa-fixer, the update's local AI fixer, against a stand-in
+# tests/installer/test_fixer.sh — configs/setup/kawa-fixer, the update's local AI fixer, against a stand-in
 # model server (scripted answers over its UNIX socket) and stand-in programs: every guard rail, every
 # way a run ends, the kept fixes, the install, and the model's server itself (its sandbox, its end).
 # The real model and the real programs' checks are tools/fixer-bench.py's.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
-F=$REPO/system/kawa-fixer
+F=$REPO/configs/setup/kawa-fixer
 kf() { python3 -B -I "$F" "$@"; }
 
 # ── a model server: answers/N are its answers in turn ("@hang": nothing, "@die": the connection cut,

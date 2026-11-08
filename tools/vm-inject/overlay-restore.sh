@@ -23,7 +23,7 @@ restart() { run 'sudo systemctl reboot' >>"$log" 2>&1; sleep 25; run --wait 900 
 bad=0; no() { echo "  ✘ $*"; bad=1; }; yes() { echo "  ✔ $*"; }
 { bash "$here/vm-snap.sh" "$vm" revert "${INJ_BASE:-built}" && bash "$here/vm-snap.sh" "$vm" start && run --wait 600; } >>"$log" 2>&1 \
   || { echo "overlay-restore: the VM did not start" >&2; exit 2; }
-{ run --repo && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/system/kawa-snap /usr/local/sbin/kawa-snap'; } >>"$log" 2>&1 \
+{ run --repo && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/configs/setup/kawa-snap /usr/local/sbin/kawa-snap'; } >>"$log" 2>&1 \
   || { echo "overlay-restore: the toolkit could not go in" >&2; exit 2; }
 # the flat layout first (the PC's from now on)
 layout() { chk 'sudo bash /usr/local/lib/fedokawaii/setup.sh --layout >/dev/null 2>&1; sudo fedokawaii-split state'; }

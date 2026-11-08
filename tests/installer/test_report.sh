@@ -240,7 +240,7 @@ report --help; eq "$RC" 0; has "$OUT" "sudo fedokawaii-report --quick"
 
 case_ "shellcheck: clean"
 if command -v shellcheck >/dev/null; then
-  out=$(shellcheck -S warning "$REPO/system/fedokawaii-report" 2>&1) && _ok || _no "${out:0:400}"
+  out=$(shellcheck -S warning "$REPO/configs/setup/fedokawaii-report" 2>&1) && _ok || _no "${out:0:400}"
 else printf '  – skipped: shellcheck is not installed\n'; fi
 
 done_

@@ -1,7 +1,7 @@
 #!/usr/bin/python3 -I
 # tools/fixer-bench.py — the graded breakages of the local AI fixer (T47): each case breaks a copy of
 # one of our real configs the way an update would (mostly real renames from the programs' own
-# changelogs), runs the REAL program's own check and the REAL model through system/kawa-fixer, and
+# changelogs), runs the REAL program's own check and the REAL model through configs/setup/kawa-fixer, and
 # grades the result by what the file says afterwards, not by what the model says. Nothing of the
 # session is touched: each case has its own home and root under the work folder, no display, a dead
 # D-Bus; the server runs at low priority on the card and is stopped at the end.
@@ -28,7 +28,7 @@ import sys
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIXER = f"{REPO}/system/kawa-fixer"
+FIXER = f"{REPO}/configs/setup/kawa-fixer"
 LIVE = os.path.expanduser("~/.config")
 sys.dont_write_bytecode = True
 _spec = importlib.util.spec_from_loader("kawa_fixer", importlib.machinery.SourceFileLoader("kawa_fixer", FIXER))

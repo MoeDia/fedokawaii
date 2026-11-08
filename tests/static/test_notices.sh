@@ -10,7 +10,7 @@
 out=$(python3 -I - "$REPO" <<'EOF'
 import re, sys, pathlib
 root = pathlib.Path(sys.argv[1])
-files = [p for d in ("bin", "system", "configs") for p in (root / d).rglob("*") if p.is_file()]
+files = [p for d in ("bin", "configs/setup", "configs") for p in (root / d).rglob("*") if p.is_file()]
 files = [p for p in files if p.name != "fedokawaii-report" and p.suffix not in (".png", ".ttf", ".otf", ".pdf")]
 APPS = {"desktop", "drives", "backup", "torrents", "downloads", "notices", "foryou", "asobi"}
 NAMES = {"Bluetooth", "Prowlarr"}

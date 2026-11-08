@@ -7,7 +7,7 @@ lines=$(code_lines)
 
 case_ "kanji only where he allows: the stamps, the lock's quote, the day's seal"
 # (the place each lives, and why it may: a width table and file names are no words on a screen)
-allowed='^(bin/kawa-bar|configs/home/.bashrc.d/fedokawaii.sh|configs/home/.local/share/fedokawaii/wallpapers.list|system/fedokawaii-report|system/fonts/LICENSE|system/60-fedokawaii-pixel.conf|configs/home/.config/waybar/style.css|docs/):'
+allowed='^(bin/kawa-bar|configs/home/.bashrc.d/fedokawaii.sh|configs/home/.local/share/fedokawaii/wallpapers.list|configs/setup/fedokawaii-report|configs/setup/fonts/LICENSE|configs/setup/60-fedokawaii-pixel.conf|configs/home/.config/waybar/style.css|docs/):'
 found=$(/usr/bin/grep -P '[\x{3400}-\x{9fff}]' <<<"$lines" | /usr/bin/grep -vE "$allowed")
 if [[ -z $found ]]; then _ok; else while IFS= read -r x; do _no "${x:0:140}"; done <<<"$found"; fi
 n=$(/usr/bin/grep -cP '[\x{3400}-\x{9fff}]' <<<"$lines")
@@ -16,7 +16,7 @@ item "r27-dec-3b r27-kanji-words" "$n lines with kanji, all in the places allowe
 case_ "no dashed rule in any text screen, menu or sheet"
 found=$(/usr/bin/grep -P '[\x{2504}-\x{250b}\x{254c}-\x{254f}]' <<<"$lines" | /usr/bin/grep -vE '^bin/kawa-panel:.*(BOX|box)')
 if [[ -z $found ]]; then _ok; else while IFS= read -r x; do _no "${x:0:140}"; done <<<"$found"; fi
-item r27-bug-17 "no ┄ ╌ ┈ line in bin/, system/, lib/, configs/home"
+item r27-bug-17 "no ┄ ╌ ┈ line in bin/, configs/setup/, lib/, configs/home"
 case_ "sketching stays gone: no FireAlpaca, no Sketch, no tablet in the desktop, dwl or the lessons"
 found=$(/usr/bin/grep -iE 'firealpaca|kawa-sketch|xp-?pen|drawing tablet' <<<"$lines" | /usr/bin/grep -vE '^(lib/upstream\.sh|theme\.sh):')
 if [[ -z $found ]]; then _ok; else while IFS= read -r x; do _no "${x:0:140}"; done <<<"$found"; fi

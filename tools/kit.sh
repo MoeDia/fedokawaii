@@ -155,9 +155,9 @@ done
   [[ -n $fontdir ]] && echo "<dir>$fontdir</dir>"
   if ((repo_art)) || [[ -n $tree ]]; then   # (the repository's Sumi UI, the installed one left out)
     echo "<selectfont><rejectfont><glob>/usr/local/share/fonts/fedokawaii/SumiUI.ttf</glob></rejectfont></selectfont>"
-    echo "<dir>$repo/system/fonts</dir>"
+    echo "<dir>$repo/configs/setup/fonts</dir>"
   fi
-  ((repo_art)) || [[ -n $tree ]] && echo "<include>$repo/system/60-fedokawaii-pixel.conf</include>"
+  ((repo_art)) || [[ -n $tree ]] && echo "<include>$repo/configs/setup/60-fedokawaii-pixel.conf</include>"
   echo "<cachedir>$K/fc-cache</cachedir>"
   for f in "${fonts[@]}"; do
     printf '<match target="pattern"><test name="family"><string>%s</string></test><edit name="family" mode="prepend_first" binding="strong"><string>%s</string></edit></match>\n' "${f%%=*}" "${f#*=}"

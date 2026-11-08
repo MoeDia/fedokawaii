@@ -28,7 +28,7 @@ PKG_BASE=(
   NetworkManager-tui    # nmtui
   bash-completion       # tab completion for every CLI below
   neovim                # the only editor
-  tuned                 # the performance profile of an always-plugged desktop (system/tuned.conf)
+  tuned                 # the performance profile of an always-plugged desktop (configs/setup/tuned.conf)
   smartmontools         # smartd: a drive that starts to fail is said at once (s_smart); smartctl -a reads it
   fwupd                 # firmware inside the devices (SSD, motherboard, dock…) from the LVFS:
                         #   update lists what is new, fwupdmgr update applies it — when you choose
@@ -203,7 +203,7 @@ RETIRED_PKGS=(unzip mediainfo    # unzip: 7zip opens zips too · mediainfo: ffpr
               steam mangohud           # gaming moved into the play world (its own Flatpak); no overlay
               easyeffects calf      # one sound-processing stack, PipeWire's own: an equaliser if you want
                                     #   one (filter-chain's param_eq) — handbook §15.6
-              python3-fonttools     # the faces are the repo's own files now (system/fonts): nothing to build
+              python3-fonttools     # the faces are the repo's own files now (configs/setup/fonts): nothing to build
               fuzzel                # the launcher and every menu are kawa-panel's (its sums worked out as you type)
               pipx python3.13       # (for torrra, gone: kawa-torrents runs on Fedora's python3 and libtorrent)
               lpf-spotify-client lpf spotify-client)   # Spotify is its web player in a Helium app window

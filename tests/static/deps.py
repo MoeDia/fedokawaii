@@ -5,14 +5,14 @@
     python3 deps.py check REPO FIXTURES MANIFEST_PKGS
                                           what cannot be found, one line each; exit 1 if any
 
-Programs are read from: the scripts in bin/ and system/, the session's autostart.sh and the
+Programs are read from: the scripts in bin/ and configs/setup/, the session's autostart.sh and the
 shell's ~/.bashrc.d, waybar's exec / on-click, mako's on-button actions, the launcher
 entries' Exec=, yazi's keymaps and plugins (the desktop's and the file dialog's), dwl's
 config.h (its spawn arrays and SHCMD), the systemd user units, the portals' configs, foot,
 satty, lazygit, herdr, yt-dlp and udiskie — and yazi 26.9.1's own preset (what its
 openers and previewers run: FIXTURES/yazi-builtin.txt).
 
-Each must be one of: bin/ or system/ (the desktop's own), lib/upstream.sh's table, built by
+Each must be one of: bin/ or configs/setup/ (the desktop's own), lib/upstream.sh's table, built by
 setup.sh (dwl, the C helpers), or in FIXTURES/programs.txt — a package lib/manifest.sh
 installs (MANIFEST_PKGS lists them) or a package of a Fedora 45 Minimal Install.
 """
@@ -28,7 +28,7 @@ import shcmds  # noqa: E402
 
 def shell_files(repo):
     out = []
-    for d in ("bin", "system"):
+    for d in ("bin", "configs/setup"):
         for f in sorted((repo / d).iterdir()):
             if not f.is_file():
                 continue
@@ -260,7 +260,7 @@ def upstream_bins(repo):
 
 def own_programs(repo):
     names = {f.name for f in (repo / "bin").iterdir() if f.is_file()}
-    names |= {f.name for f in (repo / "system").iterdir() if f.is_file() and "." not in f.name}
+    names |= {f.name for f in (repo / "configs" / "setup").iterdir() if f.is_file() and "." not in f.name}
     return names
 
 

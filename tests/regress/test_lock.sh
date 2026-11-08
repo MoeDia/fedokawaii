@@ -8,7 +8,7 @@
 need python3 flock setsid
 
 case_ "a wrong password reports fast: PAM's delay 300 ms, pam_unix without its own; setup installs it, verify holds it"
-pam=$REPO/system/gtklock.pam
+pam=$REPO/configs/setup/gtklock.pam
 ms=$(sed -n 's/^auth .*pam_faildelay\.so delay=\([0-9]*\).*/\1/p' "$pam")
 ((ms > 0 && ms <= 300000)) && _ok || _no "pam_faildelay delay=$ms µs (at most 300000: libpam spreads it to 0.45 s)"
 has "$(grep -E '^auth .*pam_unix' "$pam")" nodelay "pam_unix keeps its own 2 s"

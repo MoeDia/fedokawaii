@@ -145,7 +145,7 @@ out=$(tty_run 100 kawa-backup 2>&1); eq "$?" 1; has "$out" "sudo refused"; has "
 eq "$(kawa-backup target)" ""
 case_ "Super+U's job window: exit 4 reads as nothing done, not as an error"
 setup unplugged; toolkit BACKUP_TARGET=""
-out=$(tty_run 100 bash "$REPO/system/fedokawaii" --job-run backup 2>&1 </dev/null)
+out=$(tty_run 100 bash "$REPO/configs/setup/fedokawaii" --job-run backup 2>&1 </dev/null)
 has "$out" "nothing done"; lacks "$out" "ended with an error"
 case_ "two backups' notices never stack: each takes the last one's place (its id kept for the session)"
 setup unplugged; stub notify-send 'echo 41'

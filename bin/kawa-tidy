@@ -28,8 +28,8 @@
 set -u
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;/^# shellcheck/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
 TK=${KAWA_TOOLKIT:-/usr/local/lib/fedokawaii}    # (the tests point it elsewhere)
-# shellcheck source=../system/fedokawaii-home.sh
-. "$TK/system/fedokawaii-home.sh" || { echo "kawa-tidy: $TK/system/fedokawaii-home.sh cannot be read — fedokawaii repair puts it back" >&2; exit 1; }
+# shellcheck source=../configs/setup/fedokawaii-home.sh
+. "$TK/configs/setup/fedokawaii-home.sh" || { echo "kawa-tidy: $TK/configs/setup/fedokawaii-home.sh cannot be read — fedokawaii repair puts it back" >&2; exit 1; }
 STATE=$XDG_STATE_HOME/fedokawaii
 
 # what an older version, or a program left to itself, put at the top of your home → where it

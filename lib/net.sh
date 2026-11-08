@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# lib/net.sh — the network's doors, kept by one list (system/net-allow.list). setup.sh writes the
+# lib/net.sh — the network's doors, kept by one list (configs/setup/net-allow.list). setup.sh writes the
 # firewall, the kernel's settings and the DNS from here; verify and the report read the same
 # values (the *_wrong functions print one line per difference: nothing printed, all is well).
 # Reads REPO_DIR, TARGET_HOME and SSH_SERVER; uses write_file, log and die (lib/common.sh) to write.
@@ -19,7 +19,7 @@ NET_LAN_SOURCES=(10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 fc00::/7
 # router's plain DNS (ledger r27-43): as fast at p50, and the router lost names these answer.
 # Opportunistic: encrypted wherever the network allows it, and a network that blocks port 853
 # costs privacy, not the internet. (Domains=~. keeps every name away from the router's DNS; one
-# that lets no outside DNS through at all gets its own back: system/kawa-names.)
+# that lets no outside DNS through at all gets its own back: configs/setup/kawa-names.)
 NET_DNS="1.1.1.1#cloudflare-dns.com 1.0.0.1#cloudflare-dns.com 2606:4700:4700::1111#cloudflare-dns.com 2606:4700:4700::1001#cloudflare-dns.com 9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net 2620:fe::fe#dns.quad9.net 2620:fe::9#dns.quad9.net"
 NET_DNS_FILE=/etc/systemd/resolved.conf.d/90-fedokawaii.conf
 NET_SYSCTL_FILE=/etc/sysctl.d/60-fedokawaii-net.conf
@@ -43,7 +43,7 @@ net_doors() {
   while IFS=' ' read -r p w when rest; do
     [[ $p == [0-9]* ]] || continue
     if [[ $w == "$1" || ($1 == lan && $w == world) ]] && _net_on "$when"; then printf '%s\n' "$p"; fi
-  done <"$REPO_DIR/system/net-allow.list" | LC_ALL=C sort -u
+  done <"$REPO_DIR/configs/setup/net-allow.list" | LC_ALL=C sort -u
 }
 _net_ports_xml() {
   local p
@@ -56,12 +56,12 @@ net_fw_file() {
   case $1 in
     zones/public.xml)
       printf '<zone target="DROP">\n  <short>The world</short>\n'
-      printf '  <description>Fedokawaii: what the internet meets. Nothing answers but the world doors of system/net-allow.list.</description>\n'
+      printf '  <description>Fedokawaii: what the internet meets. Nothing answers but the world doors of configs/setup/net-allow.list.</description>\n'
       _net_ports_xml world
       printf '</zone>\n' ;;
     "zones/$NET_ZONE_LAN.xml")
       printf '<zone>\n  <short>The home network</short>\n'
-      printf '  <description>Fedokawaii: private addresses. The lan and world doors of system/net-allow.list.</description>\n'
+      printf '  <description>Fedokawaii: private addresses. The lan and world doors of configs/setup/net-allow.list.</description>\n'
       for s in "${NET_LAN_SOURCES[@]}"; do printf '  <source address="%s"/>\n' "$s"; done
       _net_ports_xml lan
       printf '</zone>\n' ;;
@@ -150,7 +150,7 @@ net_firewall() {
   [[ $(firewall-cmd --get-default-zone) == public ]] || firewall-cmd -q --set-default-zone=public
   want=$(net_firewall_wrong)
   [[ -z $want ]] || die "the firewall is not as the list says:"$'\n'"    ${want//$'\n'/$'\n'    }"
-  log "the firewall: as system/net-allow.list says"
+  log "the firewall: as configs/setup/net-allow.list says"
 }
 # _net_sysctl_rows → KEY VALUE, a line each; a key for every interface is checked on the ones
 # that count: all, default, and the card with the default route
@@ -161,7 +161,7 @@ _net_sysctl_rows() {
     if [[ $k == *'*'* ]]; then
       for i in all default $(ip route show default 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | sort -u); do printf '%s %s\n' "${k/\*/$i}" "$v"; done
     else printf '%s %s\n' "$k" "$v"; fi
-  done <"$REPO_DIR/system/sysctl-net.conf" | sort -u
+  done <"$REPO_DIR/configs/setup/sysctl-net.conf" | sort -u
 }
 # (NetworkManager loosens the strict path check on every card it handles MPTCP for: its own
 # manual, connection.mptcp-flags, and seen at a boot. Nothing here uses MPTCP: handling off)
@@ -171,7 +171,7 @@ _net_nm_conf() {
 }
 net_sysctl_wrong() {
   local k v have
-  cmp -s "$REPO_DIR/system/sysctl-net.conf" "$NET_SYSCTL_FILE" || echo "$NET_SYSCTL_FILE is not the project's"
+  cmp -s "$REPO_DIR/configs/setup/sysctl-net.conf" "$NET_SYSCTL_FILE" || echo "$NET_SYSCTL_FILE is not the project's"
   [[ -f $NET_NM_FILE && $(<"$NET_NM_FILE") == "$(_net_nm_conf)" ]] || echo "$NET_NM_FILE is not the project's"
   while IFS=' ' read -r k v; do
     have=$(sysctl -n "$k" 2>/dev/null) || have=none
@@ -179,8 +179,8 @@ net_sysctl_wrong() {
   done < <(_net_sysctl_rows)
 }
 net_sysctl() {
-  cmp -s "$REPO_DIR/system/sysctl-net.conf" "$NET_SYSCTL_FILE" \
-    || { write_file "$NET_SYSCTL_FILE" 0644 <"$REPO_DIR/system/sysctl-net.conf"; restorecon "$NET_SYSCTL_FILE" 2>/dev/null || true; }
+  cmp -s "$REPO_DIR/configs/setup/sysctl-net.conf" "$NET_SYSCTL_FILE" \
+    || { write_file "$NET_SYSCTL_FILE" 0644 <"$REPO_DIR/configs/setup/sysctl-net.conf"; restorecon "$NET_SYSCTL_FILE" 2>/dev/null || true; }
   if [[ ! -f $NET_NM_FILE || $(<"$NET_NM_FILE") != "$(_net_nm_conf)" ]]; then
     _net_nm_conf | write_file "$NET_NM_FILE" 0644; restorecon "$NET_NM_FILE" 2>/dev/null || true
     nmcli general reload conf >/dev/null 2>&1 || true
@@ -194,11 +194,11 @@ _net_dns_conf() {
 }
 net_dns_wrong() {
   [[ -f $NET_DNS_FILE && $(<"$NET_DNS_FILE") == "$(_net_dns_conf)" ]] || echo "$NET_DNS_FILE is not the project's"
-  { cmp -s "$REPO_DIR/system/kawa-names" "$NET_NAMES_FILE" && [[ -x $NET_NAMES_FILE ]]; } || echo "$NET_NAMES_FILE is not the project's"
+  { cmp -s "$REPO_DIR/configs/setup/kawa-names" "$NET_NAMES_FILE" && [[ -x $NET_NAMES_FILE ]]; } || echo "$NET_NAMES_FILE is not the project's"
 }
 net_dns() {
-  if ! { cmp -s "$REPO_DIR/system/kawa-names" "$NET_NAMES_FILE" && [[ -x $NET_NAMES_FILE ]]; }; then
-    write_file "$NET_NAMES_FILE" 0755 <"$REPO_DIR/system/kawa-names"; restorecon "$NET_NAMES_FILE" 2>/dev/null || true
+  if ! { cmp -s "$REPO_DIR/configs/setup/kawa-names" "$NET_NAMES_FILE" && [[ -x $NET_NAMES_FILE ]]; }; then
+    write_file "$NET_NAMES_FILE" 0755 <"$REPO_DIR/configs/setup/kawa-names"; restorecon "$NET_NAMES_FILE" 2>/dev/null || true
   fi
   [[ -f $NET_DNS_FILE && $(<"$NET_DNS_FILE") == "$(_net_dns_conf)" ]] && return 0
   _net_dns_conf | write_file "$NET_DNS_FILE" 0644
@@ -208,7 +208,7 @@ net_dns() {
 # net_strays → every socket others could reach that the list does not name: "1234/tcp what"
 net_strays() {
   local proto addr f rest port known
-  known=$(awk '/^[0-9]/ && $2 != "local" { print $1 }' "$REPO_DIR/system/net-allow.list")
+  known=$(awk '/^[0-9]/ && $2 != "local" { print $1 }' "$REPO_DIR/configs/setup/net-allow.list")
   while IFS=' ' read -r proto _ _ _ addr _ f rest; do
     port=${addr##*:}
     case ${addr%:*} in 127.*|'[::1]'|'[::ffff:127.'*) continue ;; esac

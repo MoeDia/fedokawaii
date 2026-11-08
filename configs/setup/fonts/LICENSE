@@ -1,4 +1,4 @@
-Sumi UI (system/fonts/, made by tools/build-fonts.py)
+Sumi UI (configs/setup/fonts/, made by tools/build-fonts.py)
 
 Sumi UI draws Shinonome Gothic 14 (東雲ゴシック, the Shinonome font project, public domain) as
 converted by the JF Dot fonts (jfdotfont-20150527, public domain); its Latin Extended-A is

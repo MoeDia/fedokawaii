@@ -5,7 +5,7 @@
 # kawa-torrents expect of it: the same names, the same port, the same key.
 . "$(dirname "$0")/lib.sh"
 sandbox
-Q=$REPO/system/prowlarr.container T=$REPO/system/tuned.conf
+Q=$REPO/configs/setup/prowlarr.container T=$REPO/configs/setup/tuned.conf
 
 # systemd unit syntax: [Section] / Key=Value, keys may repeat; → "Section.Key=Value" lines
 units() { awk '/^[[:space:]]*[#;]/ || /^[[:space:]]*$/ { next } /^\[/ { s = substr($0, 2, length($0) - 2); next }
@@ -33,7 +33,7 @@ eq "$(val Quadlet.DefaultDependencies)" false
 lacks "$(units "$Q")" "network-online" "no network-online dependency of its own either"
 case_ "the image setup pulls is the one named here (setup reads it from this file)"
 eq "$(sed -n 's/^Image=//p' "$Q")" "lscr.io/linuxserver/prowlarr:latest"
-grep -q "prowlarr_image() { sed -n 's/^Image=//p' \"\$REPO_DIR/system/prowlarr.container\"; }" "$REPO/setup.sh" && _ok || _no "setup.sh no longer reads the image from here"
+grep -q "prowlarr_image() { sed -n 's/^Image=//p' \"\$REPO_DIR/configs/setup/prowlarr.container\"; }" "$REPO/setup.sh" && _ok || _no "setup.sh no longer reads the image from here"
 case_ "Prowlarr answers on this computer only (127.0.0.1), on the port everything else uses"
 eq "$(val Container.PublishPort)" "127.0.0.1:9696:9696"
 grep -q '127.0.0.1:9696' "$REPO/configs/home/.local/lib/fedokawaii/kawa-torrents/prowlarr.py" && _ok || _no "kawa-torrents asks another port"

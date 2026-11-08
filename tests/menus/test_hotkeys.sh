@@ -79,7 +79,7 @@ eq "$w" "Super+v:clip Super+n:notes Super+u:system "
 setup() {
   sandbox; config .config/fedokawaii
   ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
-  ln -s "$REPO/system/fedokawaii" "$STUBS/fedokawaii"
+  ln -s "$REPO/configs/setup/fedokawaii" "$STUBS/fedokawaii"
   W=$TMP/windows; mkdir -p "$W"
   # a terminal window: a process while it is open; footclient told to end (TERM) ends it
   stub footclient 'echo $$ >"'"$W"'/$$"; exec /bin/sleep 300'

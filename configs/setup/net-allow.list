@@ -1,4 +1,4 @@
-# system/net-allow.list — every door of this machine, the one list. setup.sh makes the firewall
+# configs/setup/net-allow.list — every door of this machine, the one list. setup.sh makes the firewall
 # from it (lib/net.sh); verify, the report and tools/portscan.sh hold the machine against it.
 #
 #   PORT/PROTO  WHERE  WHEN    WHAT

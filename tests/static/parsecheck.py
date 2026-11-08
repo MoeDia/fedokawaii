@@ -36,7 +36,7 @@ SHEBANG = re.compile(r"#!\S*(/env )?\S*\b(ba|da)?sh\b")
 def shell_files(repo):
     """every file that is shell: by its first line, or sourced by the scripts."""
     out = []
-    for d in ("bin", "system", "lib", "tools", "tools/regress", "tools/vm-inject"):
+    for d in ("bin", "configs/setup", "lib", "tools", "tools/regress", "tools/vm-inject"):
         if not (repo / d).is_dir():
             continue
         for f in sorted((repo / d).iterdir()):
@@ -46,7 +46,7 @@ def shell_files(repo):
                     out.append(f)
     out += sorted(repo.glob("*.sh"))
     for f in sorted((repo / "configs").rglob("*")):
-        if f.is_file() and f.suffix not in (".ttf", ".png", ".xpm") and "/cursors/" not in str(f):
+        if f.is_file() and "configs/setup/" not in str(f) and f.suffix not in (".ttf", ".png", ".xpm") and "/cursors/" not in str(f):
             first = f.read_text(errors="replace").split("\n", 1)[0]
             if SHEBANG.match(first) or f.suffix == ".sh":
                 out.append(f)
@@ -275,7 +275,7 @@ def kind_of(rel):
 
 def data_files(repo):
     out = []
-    for top in ("configs", "system", "src", "tests/static/fixtures", "tests/yazi"):
+    for top in ("configs", "src", "tests/static/fixtures", "tests/yazi"):
         d = repo / top
         if d.is_dir():
             for f in sorted(d.rglob("*")):

@@ -21,9 +21,9 @@ for h in help --help -h; do
   has "$out" "fedokawaii update"; has "$out" "fedokawaii remind"; lacks "$out" "set -u"; lacks "$out" "# "
 done
 case_ "help names every command the engine answers, and every one it names is answered"
-cmds=$(sed -n '/^case \${1:-} in/,/^esac/p' "$REPO/system/fedokawaii" | grep -oE '^  [a-z|-]+\)' | tr -d ' )' | tr '|' '\n' | grep -v '^-' | sort -u)
+cmds=$(sed -n '/^case \${1:-} in/,/^esac/p' "$REPO/configs/setup/fedokawaii" | grep -oE '^  [a-z|-]+\)' | tr -d ' )' | tr '|' '\n' | grep -v '^-' | sort -u)
 for c in $cmds; do [[ $c == help ]] && continue; has "$out" "fedokawaii $c" "help does not name: $c"; done
-for c in $(grep -oE '^#   fedokawaii [a-z]+' "$REPO/system/fedokawaii" | awk '{print $3}' | sort -u); do
+for c in $(grep -oE '^#   fedokawaii [a-z]+' "$REPO/configs/setup/fedokawaii" | awk '{print $3}' | sort -u); do
   grep -qx "$c" <<<"$cmds" && _ok || _no "help names $c, the engine does not answer it"
 done
 case_ "help says what the exit status means"

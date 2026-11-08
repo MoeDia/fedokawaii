@@ -53,7 +53,7 @@ up_world; : >"$TMP/key-refused"; up; eq "$RC" 1
 has "$OUT" "does not take the key"; stops_after && _ok || _no "left running"
 case_ "…but one you had running already (its page open) is left running"
 up_world; : >"$TMP/active"                                  # (its unit current: no restart)
-mkdir -p "$HOME/.config/containers/systemd"; cp "$REPO/system/prowlarr.container" "$HOME/.config/containers/systemd/"
+mkdir -p "$HOME/.config/containers/systemd"; cp "$REPO/configs/setup/prowlarr.container" "$HOME/.config/containers/systemd/"
 : >"$TMP/key-refused"; up; eq "$RC" 1; not_called 'stop'; [[ -e $TMP/active ]] && _ok || _no "your Prowlarr was stopped"
 
 # ── kawa-prowlarr: its page (`prowlarr`, the launcher), and its sleep ─────────────

@@ -48,7 +48,7 @@ rc 2 bash "$REPO/tools/shot.sh" "bad name!"
 case_ "tools/deadcode.sh: no function the desktop ships is left uncalled (T53) — and it finds one made so"
 out=$(bash "$REPO/tools/deadcode.sh" 2>&1); r=$?
 eq "$r" 0 "uncalled: ${out:0:300}"
-D2=$(mktemp -d); mkdir -p "$D2/tools" "$D2/tests/static"; cp -a "$REPO/lib" "$REPO/bin" "$REPO/system" "$D2/"
+D2=$(mktemp -d); mkdir -p "$D2/tools" "$D2/tests/static"; mkdir -p "$D2/configs"; cp -a "$REPO/lib" "$REPO/bin" "$D2/"; cp -a "$REPO/configs/setup" "$D2/configs/"
 cp "$REPO/tools/deadcode.sh" "$D2/tools/"; cp "$REPO/tests/static/parsecheck.py" "$D2/tests/static/"
 printf 'never_called_anywhere() { :; }\n' >>"$D2/lib/common.sh"
 out=$(bash "$D2/tools/deadcode.sh" 2>&1); r=$?

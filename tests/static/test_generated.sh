@@ -13,7 +13,7 @@ S=$(cd "$(dirname "$0")" && pwd)
 skipped() { printf '  – skipped: %s\n' "$1"; }
 sandbox
 G=$TMP/gen
-copy() { rm -rf "$G"; mkdir -p "$G"; cp -r "$REPO"/{tools,art,configs,bin,src,system} "$G/"; }
+copy() { rm -rf "$G"; mkdir -p "$G"; cp -r "$REPO"/{tools,art,configs,bin,src} "$G/"; }
 same() {   # same — every file under configs/ of the copy is the repository's, byte for byte
   local d
   d=$(diff -rq "$REPO/configs" "$G/configs" 2>&1)
@@ -56,7 +56,7 @@ if python3 -c 'import fontTools, PIL' 2>/dev/null && [[ -n $FS && -f $FS/JF-Dot-
     (cd "$G" && python3 tools/build-fonts.py "${k%%:*}" "$FS/JF-Dot-Shinonome${k#*:}.ttf" "$FS/CozetteVector.ttf") >"$TMP/log" 2>&1 \
       && _ok || _no "${k%%:*}: it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
   done
-  for f in system/fonts/SumiUI.ttf configs/home/.local/share/fonts/SumiUI16{,-Bold}.ttf configs/home/.config/fedokawaii/width.sh; do
+  for f in configs/setup/fonts/SumiUI.ttf configs/home/.local/share/fonts/SumiUI16{,-Bold}.ttf configs/home/.config/fedokawaii/width.sh; do
     cmp -s "$REPO/$f" "$G/$f" && _ok || _no "$f differs from what build-fonts.py makes"
   done
 else skipped "FEDOKAWAII_FONT_SOURCES does not hold the two sources (or python3-fonttools / pillow missing)"; fi
@@ -89,7 +89,7 @@ case_ "build-art.py on a copy: the lock's and the boot's pictures, gtklock's wor
 copy
 (cd "$G" && python3 tools/build-art.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
-d=$(diff -rq "$REPO/system/plymouth" "$G/system/plymouth" 2>&1
+d=$(diff -rq "$REPO/configs/setup/plymouth" "$G/configs/setup/plymouth" 2>&1
     cmp "$REPO/art/gtklock.mo" "$G/art/gtklock.mo" 2>&1)
 eq "${d//$G\//copy:}" "" "the boot splash or gtklock's words differ from build-art.py's"
 
@@ -114,7 +114,7 @@ Logitech® G Pro™ X — Wireless
 EOF
 eq "$cols_bad" "" "cols and cols.py disagree"
 case_ "every \$ICON_… used anywhere is defined in icons.sh"
-mapfile -t used < <(cd "$REPO" && grep -rhoE '\bICON_[A-Z0-9_]*[A-Z0-9]\b' bin system lib configs src setup.sh theme.sh \
+mapfile -t used < <(cd "$REPO" && grep -rhoE '\bICON_[A-Z0-9_]*[A-Z0-9]\b' bin configs/setup lib configs src setup.sh theme.sh \
   verify.sh check.sh fedokawaii.sh --exclude=icons.sh | sort -u)
 ((${#used[@]} > 30)) && _ok || _no "only ${#used[@]} icon names found"
 for n in "${used[@]}"; do

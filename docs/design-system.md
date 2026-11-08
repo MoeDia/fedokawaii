@@ -160,7 +160,7 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
 
 - The face is drawn in 1 px strokes, both ways; nothing is ever drawn heavier beside it (icons
   too, §13), and nothing smears it: no antialiasing, no hinting, no synthetic bold
-  (`system/60-fedokawaii-pixel.conf`). Its repair: no pair of letters touches (0 of the 8836
+  (`configs/setup/60-fedokawaii-pixel.conf`). Its repair: no pair of letters touches (0 of the 8836
   ASCII pairs), every kana and kanji keeps a column of air; the JIS signs it draws the old way
   (`\` `~` both quotes and the grave accent) are redrawn the Western way; the desktop's signs
   and the common punctuation (‘ ’ “ ” – — … • → ◆ ● ✓ ° ± × ÷ € …) are drawn on its grid in
@@ -183,7 +183,7 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
   answer (§4). The lock's quote is not set in a font at all: it is lettered by hand, pixel by pixel (§9).
 - **Sumi Term** is UDEV Gothic NF installed as it comes (`lib/upstream.sh`, its files pinned by
   SHA-256; "UDEV Gothic" is its licence's reserved name) and named "Sumi Term" by fontconfig's
-  alias (`system/60-fedokawaii-pixel.conf`), drawn smoothed in grey with light hinting. In
+  alias (`configs/setup/60-fedokawaii-pixel.conf`), drawn smoothed in grey with light hinting. In
   foot's 20 px line (`line-height=20px`) its ascent and descent round to 16 + 4: the baseline
   16 px down, capitals on rows 4–15 (their middle the line's); foot draws box drawing itself,
   so `─` is one pixel on the line's row 10, the same row as a panel's rule (§4).
@@ -828,7 +828,7 @@ numbers here against its files.
 | the palette, every theme file | `kawa-theme` | `tools/wada-palette.py`, `tools/build-themes.py` | T08 |
 | Sumi UI, Sumi Icons, the signs, the width tables | — | `tools/build-fonts.py`, `tools/build-icons.py` | T10 |
 | Sumi Term, foot, the TUIs' columns | Super+Enter | `configs/home/.config/foot/foot.ini`, `bin/kawa-term` | T11 |
-| the system menu | Super+U | `system/fedokawaii` in `bin/kawa-warm` | T12 |
+| the system menu | Super+U | `configs/setup/fedokawaii` in `bin/kawa-warm` | T12 |
 | quick settings, sound, the bar's dropdowns, the power dialog | the right end, Super+X, Super+A, Super+Shift+E | `bin/kawa-panel` + `panel-art.txt` (state: `bin/kawa-quick`) | T13, lane-pixels |
 | the bar | — | `configs/home/.config/waybar/`, `bin/kawa-bar` | T14 |
 | windows' frames; notices; the level display; tooltips | — | `src/dwl/`; `src/mako/mako.patch` (the desktop's mako: the frame, the title's icon ink, the hanging indent, no "…") + mako's `config`; `bin/kawa-osd` | T15 |
@@ -836,7 +836,7 @@ numbers here against its files.
 | books, wallpapers, clipboard, the launcher | Super+R, W, V, Space | `bin/kawa-books`, `bin/kawa-wallpaper`, `bin/kawa-clip`, `bin/kawa-menu` | T16 |
 | art: wallpapers (the old masters as pixel art), the lock's scenes, quick settings' face | — | `tools/build-masters.py` (art/masters), `tools/build-art.py`, art/fedora-head.txt (`tools/build-head.py`) | T18 |
 | motion | — | `src/dwl/`, the private wlroots, `src/kawa-saver` | T19 |
-| lock, login, screensaver | idle, Super+Escape, boot | `bin/kawa-lock`, `src/kawa-lockmod`, `system/kawa-greet`, `src/kawa-saver` | T20 |
+| lock, login, screensaver | idle, Super+Escape, boot | `bin/kawa-lock`, `src/kawa-lockmod`, `configs/setup/kawa-greet`, `src/kawa-saver` | T20 |
 | notes and the to-do list | Super+N | `bin/kawa-notes` | T21 |
 | files | Super+E | yazi, built with `src/yazi/yazi.patch` (`configs/home/.config/yazi/`) | T22 |
 | the calculator | the launcher's Calculator | `bin/kawa-panel` (`Calc`), `bin/kawa-calc` | T19s |
@@ -845,7 +845,7 @@ numbers here against its files.
 | torrents | the launcher, a magnet link, the bar's mark | `bin/kawa-torrents` (`.local/lib/fedokawaii/kawa-torrents`) | T29 |
 | the prompt | every terminal | `configs/home/.bashrc.d/` | T24 |
 | the lessons | Super+U → learning, the launcher | `bin/kawa-learn`, on `lib/lessons.py` and `docs/lessons/` | r28-f26 |
-| the play world's app (ASOBI, the koma; its own screen is Steam's and gamescope's) | Super+G, Super+U → asobi | `bin/kawa-asobi`, `system/asobi/` | T33 |
+| the play world's app (ASOBI, the koma; its own screen is Steam's and gamescope's) | Super+G, Super+U → asobi | `bin/kawa-asobi`, `configs/setup/asobi/` | T33 |
 
 ## 15. The grill list
 

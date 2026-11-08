@@ -186,8 +186,8 @@ while IFS= read -r ln; do
   sz=$(grep -oE '\b[0-9]+x[0-9]+\b' <<<"$ln" | head -n1)
   [[ $sz =~ ^([0-9]+)x([0-9]+)$ ]] || continue
   ((BASH_REMATCH[1] % 2 == 0 && BASH_REMATCH[2] % 2 == 1)) && _ok || _no "$sz: $ln"
-done < <(grep -rhE '(kawa-term --float|\<hold [a-z]+ ")[^#]*\<[0-9]+x[0-9]+\>' "$REPO/bin" "$REPO/system")
-eq "$(grep -rhoE 'kawa-term --float (--locked-title )?--once [^ ]+' "$REPO/bin" "$REPO/system" | awk '{print $NF}' | grep -vE '^("\$name"|[a-z0-9-]+)$')" "" \
+done < <(grep -rhE '(kawa-term --float|\<hold [a-z]+ ")[^#]*\<[0-9]+x[0-9]+\>' "$REPO/bin" "$REPO/configs/setup")
+eq "$(grep -rhoE 'kawa-term --float (--locked-title )?--once [^ ]+' "$REPO/bin" "$REPO/configs/setup" | awk '{print $NF}' | grep -vE '^("\$name"|[a-z0-9-]+)$')" "" \
   "every --once name a plain word"
 
 rm -rf "$LOCDIR"

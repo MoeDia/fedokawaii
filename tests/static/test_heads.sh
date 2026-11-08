@@ -84,7 +84,7 @@ for f in bin/kawa-bar bin/fetch bin/kawa-theme configs/home/.bashrc.d/fedokawaii
          configs/home/.local/lib/fedokawaii/kawa-chess/play.py configs/home/.local/share/fedokawaii/chess/faces.txt \
          docs/learn/chess/README.md docs/lessons/seals.txt docs/learn/typing/README.md docs/learn/pieces/011-the-bar.md \
          configs/home/.local/lib/fedokawaii/kawatype/art.py configs/home/.local/lib/fedokawaii/kawatype/hands.txt tools/build-typing-art.py \
-         system/plymouth/sumi/sumi.script system/plymouth/sumi/sumi.plymouth tools/build-art.py tools/build-iso-art.py iso/screens/console.py; do
+         configs/setup/plymouth/sumi/sumi.script configs/setup/plymouth/sumi/sumi.plymouth tools/build-art.py tools/build-iso-art.py iso/screens/console.py; do
   out=$(grep -n -i -E 'demon|angel|\boni\b|tennin|HEAD_ONI|ICON_ONI' "$REPO/$f" | grep -v -E 'head-(oni|angel)' || true)
   eq "$out" "" "$f"
 done
@@ -93,9 +93,9 @@ done_
 case_ "no demon or angel outside the wallpapers (his note d, 6 Nov; dn01): no word for one in what ships, no file named for one"
 # the wallpapers keep theirs: their list, the masters' pictures and sources; the typing app's English word lists are words.
 # PENDING: the old lock's family, which d1d replaces (with sa31's lock): once a file is clean, its line goes.
-PENDING=(bin/kawa-lock configs/home/.config/fedokawaii/lock.ui src/kawa-lockmod/kawa-lockmod.c system/kawa-greet art/heads.txt art/ink/SOURCES.md)
+PENDING=(bin/kawa-lock configs/home/.config/fedokawaii/lock.ui src/kawa-lockmod/kawa-lockmod.c configs/setup/kawa-greet art/heads.txt art/ink/SOURCES.md)
 WORDS='\b(oni|onis|angels?|demons?|tennin|hannya|marishiten|akuma|tenshi)\b'
-mapfile -t files < <(cd "$REPO" && git ls-files bin configs system iso src lib art theme.sh setup.sh fedokawaii.sh verify.sh \
+mapfile -t files < <(cd "$REPO" && git ls-files bin configs configs/setup iso src lib art theme.sh setup.sh fedokawaii.sh verify.sh \
   | grep -v -E '^art/masters/|^configs/home/\.local/share/fedokawaii/wallpapers\.list$|/kawatype/(words|sentences|passages)\.txt$')
 out=$(cd "$REPO" && grep -l -I -i -E "$WORDS" "${files[@]}" | grep -v -x -F -f <(printf '%s\n' "${PENDING[@]}") || true)
 eq "$out" "" "files that name a demon or angel"
@@ -107,7 +107,7 @@ eq "$out" "" "files named for a demon or angel"
 done_
 
 case_ "the boot splash and the ISO's crest are the head's own pixels, whole ×8 and ×5, and the splash's old painting is gone"
-[[ ! -e $REPO/system/plymouth/sumi/mask.png ]] && _ok || _no "mask.png is back"
+[[ ! -e $REPO/configs/setup/plymouth/sumi/mask.png ]] && _ok || _no "mask.png is back"
 out=$(cd "$REPO" && python3 -I -B - <<'PY'
 import importlib.util
 from PIL import Image
@@ -115,7 +115,7 @@ spec = importlib.util.spec_from_file_location("bh", "tools/build-head.py")
 bh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bh)
 for name, state in (("head", "shut"), ("head-open", "open")):
-    im = Image.open(f"system/plymouth/sumi/{name}.png").convert("RGBA")
+    im = Image.open(f"configs/setup/plymouth/sumi/{name}.png").convert("RGBA")
     want = bh.picture("dark", 40, state, 48, 50)
     print(name, im.size, im.tobytes() == want.resize((384, 400), Image.NEAREST).tobytes())
 PY

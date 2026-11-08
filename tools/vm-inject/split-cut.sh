@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tools/vm-inject/split-cut.sh — the disk's flat layout (system/fedokawaii-split) made in the harness
+# tools/vm-inject/split-cut.sh — the disk's flat layout (configs/setup/fedokawaii-split) made in the harness
 # VM, whole and cut by a power loss at each of its steps, and put back whole after a failure
 # (update-design.md §3, §5 row split-cut). Each case starts from the VM state "built" (Fedora's
 # one-subvolume layout, a full fedokawaii install), gets this repository's toolkit, his files in
@@ -72,7 +72,7 @@ for st in "${steps[@]}"; do
   log=$out/$st.log; : >"$log"
   { bash "$here/vm-snap.sh" "$vm" revert built && bash "$here/vm-snap.sh" "$vm" start >>"$log" 2>&1 && run --wait 600 >>"$log" 2>&1; } \
     || { echo "split-cut: the VM did not start" >&2; exit 2; }
-  { run --repo && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/system/kawa-snap /usr/local/sbin/kawa-snap'; } >>"$log" 2>&1 \
+  { run --repo && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/configs/setup/kawa-snap /usr/local/sbin/kawa-snap'; } >>"$log" 2>&1 \
     || { echo "split-cut: the toolkit could not go in" >&2; exit 2; }
   run "$make_files" >>"$log" 2>&1 || { echo "split-cut: his files could not be made" >&2; exit 2; }
   before=$(chk "$files")

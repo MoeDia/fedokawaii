@@ -52,7 +52,7 @@ up_toolkit() {   # → back here: this toolkit goes on · else it is replaced an
     rm -rf -- "$d"; log "fedokawaii $tag could not be fetched: this one stays this time"; return 0
   fi
   : >"$UPD/toolkit-check.log"
-  for f in "$d"/t/{setup.sh,theme.sh,verify.sh,fedokawaii.sh,system/fedokawaii} "$d"/t/lib/*.sh "$d"/t/lib/*/*.sh; do
+  for f in "$d"/t/{setup.sh,theme.sh,verify.sh,fedokawaii.sh,configs/setup/fedokawaii} "$d"/t/lib/*.sh "$d"/t/lib/*/*.sh; do
     bash -n "$f" >>"$UPD/toolkit-check.log" 2>&1 || bad=1
   done
   if ((bad)) || ! as_user bash "$d/t/tests/installer/test_torture.sh" >>"$UPD/toolkit-check.log" 2>&1; then

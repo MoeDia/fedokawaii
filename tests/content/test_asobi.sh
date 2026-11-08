@@ -6,7 +6,7 @@
 # a frozen world only with a game in it). The real walls are tried by tools/asobi-proof.sh.
 . "$(dirname "$0")/../lib/harness.sh"
 
-A=$REPO/bin/kawa-asobi R=$REPO/system/asobi/kawa-asobi-root
+A=$REPO/bin/kawa-asobi R=$REPO/configs/setup/asobi/kawa-asobi-root
 world() {   # a fresh home and a stand-in world: run folder, drop folder, status as root's job writes it
   sandbox
   export KAWA_ASOBI_RUN=$TMP/krun KAWA_ASOBI_DROP=$TMP/drop KAWA_ASOBI_WORLD=$TMP/world KAWA_ASOBI_ROOT=$TMP/aroot
@@ -189,7 +189,7 @@ reset_calls; root watch; eq "$RC" 0 "$OUT"; eq "$(cat "$APP/cgroup.freeze")" 0 "
 eq "$(cat "$KAWA_ASOBI_RUN/state")" away
 
 case_ "the unit files: the world's user, its VT, its PAM file; the walls whole; polkit's rule the two units"
-S=$REPO/system/asobi
+S=$REPO/configs/setup/asobi
 for l in User=asobi TTYPath=/dev/tty8 PAMName=kawa-asobi ExecStop=+/usr/local/sbin/kawa-asobi-root ExecStopPost=+/usr/local/sbin/kawa-asobi-root 'After=' kawa-asobi-bottles.service; do has "$(cat "$S/kawa-asobi.service")" "$l"; done
 for l in ProtectHome=tmpfs PrivateTmp=yes PrivateIPC=yes ProtectProc=invisible RestrictSUIDSGID=yes; do has "$(cat "$S/walls.conf")" "$l"; done
 case_ "a close that takes no longer than Steam's own: no order with the world's manager (poststop ends it and waits), gamescope never left to its SIGTERM"

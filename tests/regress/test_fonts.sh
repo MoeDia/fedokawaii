@@ -2,7 +2,7 @@
 # tests/regress/test_fonts.sh — never again letters that touch (r26-fu-1, r27-fonts-1: "no letter-spacing
 # problems at all"), or a stock % (r26-fu-2). Sumi UI as it ships, drawn at its 14 px by FreeType.
 . "$(dirname "$0")/lib.sh"
-F=$REPO/system/fonts/SumiUI.ttf
+F=$REPO/configs/setup/fonts/SumiUI.ttf
 
 case_ "no two letters touch: every pair of printable ASCII, at 14 px"
 if python3 -I -c 'import PIL.ImageFont' 2>/dev/null; then
@@ -36,7 +36,7 @@ grep -qE '^= % ' "$REPO/art/signs.txt" && _ok || _no "no % in art/signs.txt"
 item r26-fu-2 "$(grep -cE '^= ' "$REPO/art/signs.txt") signs drawn by hand, % among them"
 
 case_ "the UI face is one weight: one file, every stem one pixel, nothing to thicken a title"
-eq "$(find "$REPO/system/fonts" -iname 'sumiui*' -name '*.ttf' | wc -l)" 1 "more than one Sumi UI file"
+eq "$(find "$REPO/configs/setup/fonts" -iname 'sumiui*' -name '*.ttf' | wc -l)" 1 "more than one Sumi UI file"
 if python3 -I -c 'import PIL.ImageFont' 2>/dev/null; then
   w=$(python3 -I - "$F" <<'PY'
 import sys

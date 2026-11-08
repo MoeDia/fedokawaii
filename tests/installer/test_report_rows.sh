@@ -4,12 +4,12 @@
 # firewall, its sockets…), with stand-ins for the programs they ask: what is normal there
 # passes — a mode set's REG_WAIT, glycin's loader under the bar, a USB controller set up again
 # after a sleep, the report's own shell — and what is wrong still fails. The rows' own command
-# lines, read from system/fedokawaii-report as its checks() reads them; no fake machine.
+# lines, read from configs/setup/fedokawaii-report as its checks() reads them; no fake machine.
 # shellcheck disable=SC2034  # (the harness reads it: this file needs no fake machine)
 FK_PURE=1
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
-RPT=$REPO/system/fedokawaii-report
+RPT=$REPO/configs/setup/fedokawaii-report
 # row NAME — the row's COMMAND (the fields as checks() splits them)
 row() {
   local line rest
@@ -19,8 +19,8 @@ row() {
   rest=${rest% | *}; printf '%s' "${rest% | *}"
 }
 # run NAME — the row run as the report runs it (its variables), its output in OUT, status in RC
-mkdir -p "$TMP/tk/lib" "$TMP/tk/system" "$TMP/state"; cp "$REPO/fedokawaii.conf" "$TMP/tk/"
-cp "$REPO/lib/net.sh" "$TMP/tk/lib/"; cp "$REPO/system/net-allow.list" "$REPO/system/sysctl-net.conf" "$TMP/tk/system/"
+mkdir -p "$TMP/tk/lib" "$TMP/tk/configs/setup" "$TMP/state"; cp "$REPO/fedokawaii.conf" "$TMP/tk/"
+cp "$REPO/lib/net.sh" "$TMP/tk/lib/"; cp "$REPO/configs/setup/net-allow.list" "$REPO/configs/setup/sysctl-net.conf" "$TMP/tk/configs/setup/"
 run() {
   OUT=$(TK=$TMP/tk STATE=$TMP/state U=$USER UH=$HOME UIDN=$UID DWL=${DWL:-} WB=${WB:-} QUICK=0 RT=$XDG_RUNTIME_DIR \
         timeout 20 bash -c "$(row "$1")" 2>&1 </dev/null); RC=$?
@@ -196,7 +196,7 @@ run "PERF-07 the bar's polling"; eq "$RC" 0 "$OUT"; has "$OUT" "60 timed runs an
 printf '%s\n' '{ "custom/poll": { "exec": "kawa-poll", "interval": 3 } }' >"$HOME/.config/waybar/config.jsonc"
 run "PERF-07 the bar's polling"; eq "$RC" 1; has "$OUT" "make it a signal"
 case_ "fedokawaii-latency (PERF-09): repeated, judged on p95 and the spread, worst first; nothing it lacks is guessed"
-L=$REPO/system/fedokawaii-latency
+L=$REPO/configs/setup/fedokawaii-latency
 out=$(env -u WAYLAND_DISPLAY python3 -I "$L" 2>&1); eq "$?" 2 "no session: nothing timed"; has "$out" "no desktop session"
 mkdir -p "$TMP/lh/.cache/fedokawaii"
 for v in 400 420 410 430 405 415; do echo "kawa-theme: switched to dark in $v ms"; done >"$TMP/lh/.cache/kawa-theme.log"
@@ -236,7 +236,7 @@ run "HUSH-03 no hush left on"; eq "$RC" 1 "the game hush stuck on: the play worl
 stub kawa-asobi 'echo front'; run "HUSH-03 no hush left on"; eq "$RC" 0 "the game hush while the play world is in front: its reason holds"; has "$OUT" "the play world in front: yes"
 stub makoctl 'printf "default\n"'; stub kawa-asobi 'echo off'; run "HUSH-03 no hush left on"; eq "$RC" 0 "no hush on"
 stub makoctl 'printf "default\nsharing\n"'; run "HUSH-03 no hush left on"; eq "$RC" 1 "the sharing hush with no share running"
-mkdir -p "$TMP/tk/lib" "$TMP/tk/system"; cp "$REPO/lib/upstream.sh" "$TMP/tk/lib/"; cp "$REPO/system/fedokawaii-latency" "$TMP/tk/system/"
+mkdir -p "$TMP/tk/lib" "$TMP/tk/configs/setup"; cp "$REPO/lib/upstream.sh" "$TMP/tk/lib/"; cp "$REPO/configs/setup/fedokawaii-latency" "$TMP/tk/configs/setup/"
 mkdir -p "$HOME/.local/share/fedokawaii/upstream"
 # (the terminal's face: four stand-ins in a folder of their own, the toolkit's copy pinned to them)
 F=$TMP/faces; mkdir -p "$F"; sed -i "s|^FACES_DIR=.*|FACES_DIR=$F|" "$TMP/tk/lib/upstream.sh"

@@ -108,7 +108,7 @@ eq "$(grep -v '^#' "$W/etc/systemd/system/systemd-remount-fs.service.d/fedokawai
   "a snapshot's boot not \"degraded\" by a remount that cannot be"
 has "$(cat "$W/etc/systemd/system/snapper-cleanup.service.d/fedokawaii.conf" 2>/dev/null)" "ExecStartPost=-/usr/local/sbin/kawa-snap boot"
 # the health report: the toolkit's, and once at the first start of the finished desktop
-cmp -s "$W$TK/system/fedokawaii-report" "$W/usr/local/bin/fedokawaii-report" && _ok || _no "/usr/local/bin/fedokawaii-report is not the toolkit's"
+cmp -s "$W$TK/configs/setup/fedokawaii-report" "$W/usr/local/bin/fedokawaii-report" && _ok || _no "/usr/local/bin/fedokawaii-report is not the toolkit's"
 ru=$(cat "$W/etc/systemd/system/fedokawaii-report.service" 2>/dev/null)
 has "$ru" "ExecStart=/usr/local/bin/fedokawaii-report --boot" "the unit runs the report in its first-start mode"
 has "$ru" "ConditionPathExists=!/var/lib/fedokawaii/report-first.done" "once only: the marker it leaves"

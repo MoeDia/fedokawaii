@@ -12,7 +12,7 @@ Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here re
     OUTDIR/grub/…                     the boot menu's theme: shiro, the castle at night (the lock's map) dimmed behind
         an ink plate, PNG only, words too (under Secure Boot Fedora's GRUB refuses any font but the
         Unifont inside its signed image: iso-research.md §5)
-    OUTDIR/plymouth/…                 the boot splash of the first stage: system/plymouth/sumi
+    OUTDIR/plymouth/…                 the boot splash of the first stage: configs/setup/plymouth/sumi
     OUTDIR/ground                     the ground's colour, for iso/grub.cfg
 Needs: Pillow. Colours from tools/build-themes.py's dark palette: the boot is always ink.
 """
@@ -29,7 +29,7 @@ spec = importlib.util.spec_from_file_location("themes", ROOT / "tools/build-them
 themes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(themes)
 P = themes.P["dark"]
-FONT = ROOT / "system/fonts/SumiUI.ttf"
+FONT = ROOT / "configs/setup/fonts/SumiUI.ttf"
 SCENE = ROOT / "configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png"  # the castle at night, 640 × 360
 CELL_W, CELL_H = 14, 28           # Sumi UI's fixed 7 px letter on its 14 px em, twice
 UI = ImageFont.truetype(str(FONT), 14)
@@ -314,7 +314,7 @@ terminal-height: "32"
 
 def plymouth(out):
     out.mkdir(parents=True, exist_ok=True)
-    src = ROOT / "system/plymouth/sumi"
+    src = ROOT / "configs/setup/plymouth/sumi"
     for f in sorted(src.iterdir()):
         (out / f.name).write_bytes(f.read_bytes())
 

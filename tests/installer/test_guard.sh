@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/installer/test_guard.sh — system/kawa-dnf-guard, as libdnf5's actions plugin runs it
+# tests/installer/test_guard.sh — configs/setup/kawa-dnf-guard, as libdnf5's actions plugin runs it
 # (JSON mode: its requests on stdout, dnf's replies on stdin — played here line by line):
 # a transaction that removes a manifest package, or takes a library dwl's own wlroots needs
 # with no wlroots rebuilt for it, is stopped before it runs; Fedora's rebuild, a relinkable
@@ -8,7 +8,7 @@
 # are noted and the follow-up unit started.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
-G=$REPO/system/kawa-dnf-guard
+G=$REPO/configs/setup/kawa-dnf-guard
 ST=$TMP/state; mkdir -p "$ST" "$TMP/cache/fedora-x/packages"
 export KAWA_STATE=$ST KAWA_OFFLINE_MARK=$TMP/system-update
 printf '%s\n' greetd foot python3.13 dwl-needs-nothing >"$ST/manifest"

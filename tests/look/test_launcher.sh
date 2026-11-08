@@ -45,7 +45,7 @@ installed=$(bash -c '. "$1/lib/manifest.sh"; . "$1/lib/upstream.sh"; STATE_DIR=/
   grep -q '^LOCALSEND_TAG=' "$REPO/lib/upstream.sh" && echo localsend
   grep -q '^SYNCPLAY_TAG=' "$REPO/lib/upstream.sh" && echo syncplay
   grep -q '^STOAT_TAG=' "$REPO/lib/upstream.sh" && echo stoat
-  [[ -f $REPO/system/prowlarr.container ]] && echo prowlarr
+  [[ -f $REPO/configs/setup/prowlarr.container ]] && echo prowlarr
   for b in "$REPO"/bin/kawa-*; do echo "${b##*/}"; done)
 installed=$(LC_ALL=C sort -u <<<"$installed")
 listed=$(names "$FX/launched.txt"; names "$FX/not-launched.txt")

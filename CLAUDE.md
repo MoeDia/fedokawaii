@@ -68,7 +68,7 @@ Note the source (URL or command) in the ledger next to each such decision.
 | `lib/` | `common.sh` (shared values: BOOT_ARGS, palette roles …), `manifest.sh` (every package, why) |
 | `bin/kawa-*` | the desktop's own scripts (bar modules, panel, OSD, lock, saver wrapper, menus …) |
 | `src/dwl/` | `dwl.patch` + `config.h` against dwl v0.9 @ 98bea2c (wlroots 0.20); `src/kawa-saver`, `src/kawa-lockmod`, … C helpers |
-| `configs/` | home and system files theme.sh installs · `system/` fonts, plymouth, greeter, report |
+| `configs/` | home and system files theme.sh installs · `configs/setup/` fonts, plymouth, greeter, report |
 | `art/` | `icons.txt` (pixel icons → `tools/build-icons.py`), `signs.txt` (hand-drawn glyphs → `tools/build-fonts.py`) |
 | `tools/` | font/icon/theme/cursor builders, selftest, package audit |
 | `tests/` | `bash tests/run.sh [area]` — every script against stand-ins in a throw-away home |
@@ -88,7 +88,7 @@ Note the source (URL or command) in the ledger next to each such decision.
   `python3 tools/build-fonts.py ui JF-Dot-Shinonome14.ttf CozetteVector.ttf` (Sumi UI; the
   sources: URLs and sha256 in the script's header; kept in `~/.cache/r27-fonts/`, not the repo)
   — it also rewrites the air tables of `configs/home/.config/fedokawaii/width.sh`. Sumi Term is
-  UDEV Gothic NF as it comes (lib/upstream.sh), an alias in system/60-fedokawaii-pixel.conf.
+  UDEV Gothic NF as it comes (lib/upstream.sh), an alias in configs/setup/60-fedokawaii-pixel.conf.
 - **Tests:** `bash tests/run.sh` (all, ~15 min) or one file `bash tests/<area>/test_x.sh`.
   Update tests with every behaviour change; all must pass before pushing.
 - **Headless visual testing on the real GPU** (no disturbance to the live session):

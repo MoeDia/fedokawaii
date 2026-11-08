@@ -2,7 +2,7 @@
 # tools/fixer-frames.sh MODEL [ARGS…] — does the local AI fixer make the desktop stutter? dwl's own
 # frame log (tools/framestat.py, never a recorder) of a headless dwl on the same card, a terminal
 # scrolling flat out in it: first the card as it is, then with the model generating (at the low
-# priority it always runs at: system/kawa-fixer). ARGS go to llama-server (--reasoning-budget …).
+# priority it always runs at: configs/setup/kawa-fixer). ARGS go to llama-server (--reasoning-budget …).
 # Nothing of the session is touched (tools/hl-dwl.sh: its own runtime dir, no input devices).
 #   Env: FRAMES_S the seconds of each run (30) · D the folder for the logs (a temp one)
 # Exit: 0 both runs measured · 2 misuse or a run that could not start
@@ -21,7 +21,7 @@ run() { bash "$R/tools/hl-dwl.sh" "$inner" --dwl /usr/local/bin/dwl --time $((se
         python3 -B -I "$R/tools/framestat.py" "$D/$1/frames.log" --hz 144 >"$D/$1.txt"; }
 echo "== the card as it is"; run base; cat "$D/base.txt"
 sock=$D/server.lnk
-python3 -B -I "$R/system/kawa-fixer" serve --sock "$sock" --model "$model" --ctx 16384 --log "$D/server.log" -- "$@" &
+python3 -B -I "$R/configs/setup/kawa-fixer" serve --sock "$sock" --model "$model" --ctx 16384 --log "$D/server.log" -- "$@" &
 srv=$!
 trap 'kill "$srv" 2>/dev/null; wait "$srv" 2>/dev/null' EXIT
 for _ in $(seq 240); do curl -fsS -m 2 --unix-socket "$sock" http://fixer/health >/dev/null 2>&1 && break; sleep 1; done

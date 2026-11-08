@@ -75,9 +75,9 @@ eq "$(key "$UNITS/fedokawaii-remind.timer" OnUnitActiveSec)" 6h
 eq "$(key "$UNITS/fedokawaii-remind.timer" PartOf)" dwl-session.target "it stops with the session"
 eq "$(key "$UNITS/fedokawaii-remind.service" Type)" oneshot
 eq "$(key "$UNITS/fedokawaii-remind.service" ExecStart)" "/usr/local/bin/fedokawaii remind quiet"
-grep -q 'install -m 0755 "$TOOLKIT/system/fedokawaii" /usr/local/bin/fedokawaii' "$REPO/setup.sh" \
+grep -q 'install -m 0755 "$TOOLKIT/configs/setup/fedokawaii" /usr/local/bin/fedokawaii' "$REPO/setup.sh" \
   && _ok || _no "setup.sh no longer installs the engine at /usr/local/bin/fedokawaii"
-grep -A12 '^  remind)' "$REPO/system/fedokawaii" | grep -q '^ *quiet) *remind ;;' \
+grep -A12 '^  remind)' "$REPO/configs/setup/fedokawaii" | grep -q '^ *quiet) *remind ;;' \
   && _ok || _no "the engine has no 'remind quiet'"
 grep -q '^systemctl --user start fedokawaii-remind.timer' "$REPO/configs/home/.config/dwl/autostart.sh" \
   && _ok || _no "autostart.sh does not start the timer"
@@ -85,7 +85,7 @@ grep -q '^systemctl --user start fedokawaii-remind.timer' "$REPO/configs/home/.c
 case_ "the session target: bound to graphical-session.target, started at login, stopped at logout"
 eq "$(key "$UNITS/dwl-session.target" BindsTo)" graphical-session.target
 grep -q '^systemctl --user start dwl-session.target' "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "not started at login"
-grep -q '^systemctl --user --no-block stop dwl-session.target' "$REPO/system/start-dwl" && _ok || _no "not stopped at logout (queued: the login screen back at once)"
+grep -q '^systemctl --user --no-block stop dwl-session.target' "$REPO/configs/setup/start-dwl" && _ok || _no "not stopped at logout (queued: the login screen back at once)"
 
 # ── screen sharing: the portal's config and the drop-in ──────────────────────
 setup() {

@@ -1203,7 +1203,7 @@ The setup's work also reaches below the programs, into how the kernel starts:
 | `setup.sh` | **software** | repositories, packages, drivers, kernel arguments, the dwl binary and its session launcher, services, the performance profile, snapshots — and what software needs before it can run: neovim's plugins, the Prowlarr container file and key, torrra's settings and its key wrapper | the builder |
 | `theme.sh` | **look and configuration** | every file it ships under `~/.config` and `~/.local` (`bin/kawa-*`, `share/fedokawaii`, `share/applications`, `share/themes`, fonts), `~/.bashrc.d`, the pixel art, `/etc/dconf` defaults, the boot menu theme and `/etc/default/grub`, the console font and colours, dwl rebuilt from `src/dwl/config.h`, two C helpers built from `src/`, Helium's colours (set once in its profile) and its launcher entries (so a screen share can carry sound, and Helium is listed once) | the decorator |
 | `verify.sh` | **proof** | nothing of yours — checks against the manifest and the repository; it only wakes Prowlarr to ask it, and writes its result to `/var/lib/fedokawaii/last-verify` | the inspector |
-| `system/fedokawaii` | **upkeep** — the system's own control, installed as the `fedokawaii` command (Super+U) | nothing itself: it reads the records and runs the scripts above through `sudo` (§35.1) | the caretaker |
+| `configs/setup/fedokawaii` | **upkeep** — the system's own control, installed as the `fedokawaii` command (Super+U) | nothing itself: it reads the records and runs the scripts above through `sudo` (§35.1) | the caretaker |
 
 `theme.sh` never installs a package, and `setup.sh` writes no desktop look of its own. The
 menu offers them separately — **Setup** alone gives you dwl with upstream defaults, **Theme**
@@ -10839,7 +10839,7 @@ apply the theme again (**Super+U** → *theme, applied again*) so it matches the
 
 After the menu comes the **boot splash**: Plymouth, the program that draws the screen while
 the system starts (the `rhgb` argument below asks for it), with this desktop's own theme,
-**sumi** (`system/plymouth/sumi`). It is the same ink, with the head alone in the dark (the
+**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with the head alone in the dark (the
 Fedora logo, bloody, as on the bar), **fedokawaii** under it, and a slim line: red as far as the boot has come,
 a coal running on along the rest; past the half the blood runs and a drop lets go. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
 driver is in the boot image — and stays on it, so the screen changes mode only once (starting
@@ -11032,7 +11032,7 @@ boot and every logout. `env` sets the card and the pointer theme — `Sumi-dark`
 whichever you last had: `kawa-theme` notes it in `/var/lib/fedokawaii-greeter/theme`, a file of
 yours — and replaces itself (`exec`, §26.1) with **cage**, a kiosk compositor that shows one window full screen (`-d`: no
 window frame; `-s`: **Ctrl+Alt+F2…** still reach the text consoles). In it runs **kawa-greet**,
-a small GTK program of this desktop's (`system/kawa-greet` in the project): your user name is
+a small GTK program of this desktop's (`configs/setup/kawa-greet` in the project): your user name is
 already on its line, written there by setup, so it asks only for the password. It passes both
 to greetd over a socket; greetd checks them through PAM and, when they are right, starts
 `/usr/local/bin/start-dwl` as you, and cage and the login screen end. Its look is the lock
@@ -11314,7 +11314,7 @@ $ tuned-adm active
 Current active profile: fedokawaii
 ```
 
-The machine runs the **tuned** profile `fedokawaii` (`system/tuned.conf`). It takes Fedora's
+The machine runs the **tuned** profile `fedokawaii` (`configs/setup/tuned.conf`). It takes Fedora's
 *throughput-performance* (the CPU at full speed — this is a desktop that is always plugged in)
 and changes the memory settings for a desktop whose swap is *zram*, compressed memory rather
 than a disk, so a large copy never stalls the desktop:
@@ -12056,7 +12056,7 @@ firewalld sorts networks into zones, and a network card belongs to one zone.
 > assigned to it. Like Windows' *Public* and *Private* network profiles: the same machine can
 > be open at home and closed in a café.
 
-Every door of this machine is one line of one file, `system/net-allow.list`; setup makes the
+Every door of this machine is one line of one file, `configs/setup/net-allow.list`; setup makes the
 firewall from it (`lib/net.sh`), and verify and the report hold the machine against it. Two zones:
 
 | Zone | Who | What gets in |
@@ -12381,7 +12381,7 @@ main lines, and what each does:
 
 * Never `sudo podman`: root has its own, separate — and here empty — list of containers.
 * Do not `podman rm` or `podman run` it by hand: systemd recreates the container from the
-  quadlet at every start. To change it, edit `system/prowlarr.container` in your working copy
+  quadlet at every start. To change it, edit `configs/setup/prowlarr.container` in your working copy
   and apply (§42.4): a change under `system/` makes apply run repair, which puts the new file in
   place (so does `update`).
 
@@ -13872,7 +13872,7 @@ fedokawaii-report: /home/you/fedokawaii-report.txt (4120 lines) — works, 3 war
 | the last part | one line per check: `STATUS`, the area, the check, a detail — compare two reports with `diff` to see what a fix changed |
 
 - **`fedokawaii report --perf`** times every interaction it can reach, again and again
-  (PERF-09, `system/fedokawaii-latency`): every bar module's click (its menu or panel up, its
+  (PERF-09, `configs/setup/fedokawaii-latency`): every bar module's click (its menu or panel up, its
   button lit, then dark), the three panels, a volume key to the bar's figure, the hotkey
   toggles, notices, the fzf screens' lists and a keystroke's filter, the terminal, the
   shell's first prompt and the prompt after a command, neovim, yazi, btop, lazygit, Helium
@@ -14285,7 +14285,7 @@ checks that each one is still a palette colour (it stops if not).
 
 | Font | Where | Why |
 |---|---|---|
-| **Sumi UI** (東雲 Shinonome Gothic 14) | everything the desktop draws itself: the bar, the launcher, menus, panels and notifications at 14 px; the lock and login screens (their clock at 56); the boot menu at 28, 42 or 56 px; the boot splash | a dot face with Latin, kana and kanji in one face, on a 14 px grid (a letter 7 px wide, a kanji 14), every stroke one pixel — set at 14 px or a whole multiple, never in points, with smoothing off. No two letters touch (each one-cell character keeps its last column empty); its five old-fashioned signs (the tilde, the backslash, both quotes, the grave accent) are redrawn, the signs and punctuation the desktop uses (‘ ’ “ ” – — … • arrows ◆ ● ✓ ° ± × ÷ €) drawn by hand on its grid (`art/signs.txt`), Latin Extended-A (ā č ę ł ő ř ş ž) composed from its own letters and accents, and Greek, Cyrillic and the rarer signs taken from Cozette (MIT). A file of this repository (`system/fonts`, made by `tools/build-fonts.py`; MIT), installed for every account in `/usr/local/share/fonts/fedokawaii` because the login screen runs as its own user, and declared bold so no program ever smears it with a bold of its own making |
+| **Sumi UI** (東雲 Shinonome Gothic 14) | everything the desktop draws itself: the bar, the launcher, menus, panels and notifications at 14 px; the lock and login screens (their clock at 56); the boot menu at 28, 42 or 56 px; the boot splash | a dot face with Latin, kana and kanji in one face, on a 14 px grid (a letter 7 px wide, a kanji 14), every stroke one pixel — set at 14 px or a whole multiple, never in points, with smoothing off. No two letters touch (each one-cell character keeps its last column empty); its five old-fashioned signs (the tilde, the backslash, both quotes, the grave accent) are redrawn, the signs and punctuation the desktop uses (‘ ’ “ ” – — … • arrows ◆ ● ✓ ° ± × ÷ €) drawn by hand on its grid (`art/signs.txt`), Latin Extended-A (ā č ę ł ő ř ş ž) composed from its own letters and accents, and Greek, Cyrillic and the rarer signs taken from Cozette (MIT). A file of this repository (`configs/setup/fonts`, made by `tools/build-fonts.py`; MIT), installed for every account in `/usr/local/share/fonts/fedokawaii` because the login screen runs as its own user, and declared bold so no program ever smears it with a bold of its own making |
 | **Sumi Term** (UDEV Gothic NF) | the terminal and all in it (neovim, yazi, btop…) at 16 px, on 20 px lines (§11.9); and every program's `monospace` — GTK and Qt, mpv's on-screen text, Syncplay's words on the film, zathura | JetBrains Mono's letters with BIZ UDGothic's Japanese and the Nerd Font symbols, one face for all code: installed as it comes from its own release (`lib/upstream.sh`, each of its four files pinned by SHA-256; SIL Open Font License 1.1, "UDEV Gothic" its reserved name), and named "Sumi Term" by an alias in `/etc/fonts/conf.d/60-fedokawaii-pixel.conf`; drawn smoothed in grey with light hinting |
 | **Sumi Icons** | every icon in the bar, menus and notifications — and, as *Sumi Icons Term*, in the prompt, fetch and the clipboard and wallpaper windows | the desktop's own icon font, built from `art/icons.txt` on the same grid |
 | **Noto Naskh Arabic** · **Noto Kufi Arabic** | Arabic: Naskh in GTK and Qt programs, Helium and LibreOffice (fontconfig's `sans-serif` for `lang=ar`, Amiri for `serif`); Kufi in the bar, the menus and the notices, beside the pixel letters | joined and right to left wherever the program shapes text. The terminal (foot) cannot: it would draw Arabic unjoined and left to right, so nothing the desktop shows there carries it — the weather window names your city as `WEATHER_CITY` spells it |
@@ -15309,8 +15309,8 @@ For the desktop itself, look the part up here. Every path is inside your working
 | the bar: sizes, spacing | `configs/home/.config/waybar/style.css` (its colours come from the palette) | CSS, as GTK reads it | at once | bar look |
 | what a bar module shows | `bin/kawa-mem`, `kawa-nowplaying`, `kawa-dwlstatus`, `kawa-drives`… (the weather and its week: `kawa-weather`) | bash | at once | — |
 | quick settings, the sound panel, the brightness slider | `bin/kawa-panel` (the panels: Python and GTK), `bin/kawa-quick` (what each tile, device and key does and says) | Python · bash | at the next login (the panel runs all session); `kawa-quick` at once | — |
-| the login screen | `system/kawa-greet` (Python and GTK); its look is the lock screen's | Python | after `fedokawaii repair` | — |
-| the boot menu · the boot splash | `theme.sh` (the GRUB theme is written there) · `system/plymouth/sumi/` | bash · Plymouth script | the next boot, after Theme | — |
+| the login screen | `configs/setup/kawa-greet` (Python and GTK); its look is the lock screen's | Python | after `fedokawaii repair` | — |
+| the boot menu · the boot splash | `theme.sh` (the GRUB theme is written there) · `configs/setup/plymouth/sumi/` | bash · Plymouth script | the next boot, after Theme | — |
 | the menus and the launcher | `bin/kawa-power`, `kawa-calendar`, `kawa-drives`, `kawa-config` and the other helpers that list them; their look, quick settings, the sound panel, the brightness slider and the launcher: `bin/kawa-panel` (`bin/kawa-menu` hands it the lines) | bash · Python | the menus at once; `kawa-panel` at your next login (the panel starts again) | menus, launcher |
 | every colour, both themes | `tools/build-themes.py` (the palettes near its top) — the menu runs it after you save | Python: a table of hex colours | at once; the terminal's at the next login | colours |
 | the terminal | `configs/home/.config/foot/foot.ini` | INI | next login (the terminal server) | terminal |
@@ -15321,7 +15321,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | drives | `configs/home/.config/udiskie/config.yml` (what opens by itself, the hook); `bin/kawa-drives` (the notices, the mark, the menu, eject); `configs/home/.config/yazi/plugins/drives.yazi/main.lua` (M in yazi) | YAML · bash · Lua | `kawa-drives` at once; udiskie's file at the next login; M the next time yazi starts | drives |
 | autostart, idle and lock times | `configs/home/.config/dwl/autostart.sh` (the `swayidle` line: seconds) | POSIX sh | next login | autostart |
 | the lock screen | `bin/kawa-lock`; its layout: `configs/home/.config/fedokawaii/lock.ui`; its colours: `configs/home/.config/fedokawaii/themes/{dark,light}/gtklock.css` | bash · GTK UI XML · CSS | the next lock | — |
-| the lock's and login's pictures, the boot splash | `tools/build-lock.py` draws the two lock scenes (from the old masters' pictures in `~/.cache/r27-art`, checked by their SHA-256 — art/masters/SOURCES.md); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `system/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
+| the lock's and login's pictures, the boot splash | `tools/build-lock.py` draws the two lock scenes (from the old masters' pictures in `~/.cache/r27-art`, checked by their SHA-256 — art/masters/SOURCES.md); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
 | icons | `art/icons.txt` — `#` is a pixel. The menu draws them into the font with `tools/build-icons.py`, fetching fontTools once | text grids | next login | icons |
 | pointers | `art/cursors.txt`, then `python3 tools/build-cursors.py` in the copy | text grids | at the next theme switch (dwl loads them again), else the next login | — |
 | packages | `lib/manifest.sh`, and a row in `PACKAGES.md` | bash lists | apply installs them (repair) | packages |
@@ -15329,7 +15329,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | the system's own steps | `setup.sh` (one function per step: `s_…`, `r_…` for repair); `verify.sh` (its checks) | bash | the next update or repair | — |
 | what this hardware gets | `lib/hardware.sh` (what it looks for: firmware, microcode, Wi-Fi, sound) | bash | the next update or repair | — |
 | what counts as doubled or fighting | `lib/manifest.sh` (`FORBIDDEN_PKGS`), `lib/hygiene.sh` (services that fight) | bash lists | the next update or repair | — |
-| the control (Super+U) | `system/fedokawaii` | bash | after apply | — |
+| the control (Super+U) | `configs/setup/fedokawaii` | bash | after apply | — |
 | this handbook | `docs/fedokawaii-guide.md`: the technical reference, in the repository alone (no PDF) | Markdown | — | — |
 
 An example of each language, as it appears in these files:

@@ -19,16 +19,16 @@ cd "$REPO" || exit 1
 mapfile -t SH < <(python3 "$S/parsecheck.py" shell "$REPO")
 mapfile -t SOURCED < <(python3 "$S/parsecheck.py" sourced "$REPO")
 # (the Python programs — kawa-panel, kawa-greet — are compiled below instead)
-PY=(); for f in bin/* system/*; do [[ -f $f && $(head -n1 "$f") =~ ^#!.*python3$ ]] && PY+=("$f"); done
-case_ "the file list is whole: every script in bin/ and system/, the libraries, the session"
+PY=(); for f in bin/* configs/setup/*; do [[ -f $f && $(head -n1 "$f") =~ ^#!.*python3$ ]] && PY+=("$f"); done
+case_ "the file list is whole: every script in bin/ and configs/setup/, the libraries, the session"
 eq "$(printf '%s\n' "${SH[@]}" | grep -c '^bin/')" "$(( $(find bin -type f | wc -l) - $(printf '%s\n' "${PY[@]}" | grep -c '^bin/') ))" "a script in bin/ is not seen as shell"
-case_ "the Python programs in bin/ and system/ compile (Python's own parser; nothing written)"
+case_ "the Python programs in bin/ and configs/setup/ compile (Python's own parser; nothing written)"
 ((${#PY[@]} >= 2)) && _ok || _no "only ${#PY[@]} found: ${PY[*]}"
 for f in "${PY[@]}"; do
   out=$(python3 -I -c 'import sys; compile(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1], "exec")' "$f" 2>&1) && _ok || _no "$f: $out"
 done
-has "${SH[*]}" lib/common.sh; has "${SH[*]}" system/start-dwl; has "${SH[*]}" configs/home/.config/dwl/autostart.sh
-has "${SH[*]}" configs/home/.bashrc.d/fedokawaii.sh; has "${SH[*]}" setup.sh; has "${SH[*]}" system/fedokawaii-report
+has "${SH[*]}" lib/common.sh; has "${SH[*]}" configs/setup/start-dwl; has "${SH[*]}" configs/home/.config/dwl/autostart.sh
+has "${SH[*]}" configs/home/.bashrc.d/fedokawaii.sh; has "${SH[*]}" setup.sh; has "${SH[*]}" configs/setup/fedokawaii-report
 
 case_ "every shell file parses (bash -n)"
 for f in "${SH[@]}" "${SOURCED[@]}"; do
@@ -58,7 +58,7 @@ if [[ -x $RUFF ]]; then
   while IFS= read -r -d '' f; do
     if [[ $f == *.py ]]; then PYALL+=("$f")
     elif [[ ${f##*/} != *.* ]]; then first=""; read -r first <"$f" 2>/dev/null; [[ $first == '#!'*python3* ]] && PYALL+=("$f"); fi
-  done < <(find bin system tools tests docs configs -type f -print0)
+  done < <(find bin tools tests docs configs -type f -print0)
   ((${#PYALL[@]} >= 60)) && _ok || _no "only ${#PYALL[@]} Python files found (68 on 4 Nov)"
   out=$("$RUFF" check --no-cache --force-exclude --output-format concise "${PYALL[@]}" 2>&1) && _ok || _no "${out:0:600}"
 else skipped "no ruff here (mason installs it)"; fi
@@ -196,7 +196,7 @@ else skipped "the terminal's face is not installed here — fedokawaii repair pu
 # server that started with it go) and the one RETIRED line of kawa-state (a kept setting).
 case_ "the clean mic is gone: no script, config, library, report or handbook names it — but theme.sh's retirement and kawa-state's RETIRED list"
 GONE='clean.?mic|clean_mic|60-clean-mic'
-left=$(cd "$REPO" && grep -rIniE "$GONE" bin system configs lib setup.sh verify.sh docs/*.md PACKAGES.md 2>/dev/null \
+left=$(cd "$REPO" && grep -rIniE "$GONE" bin configs/setup configs lib setup.sh verify.sh docs/*.md PACKAGES.md 2>/dev/null \
        | grep -v '^bin/kawa-state:[0-9]*:RETIRED=(cleanmic ' || true)
 eq "$left" "" "still named in: ${left:0:300}"
 left=$(sed -e '/^# ── 6b\./,/^run_boot/d' -e '/60-clean-mic\.conf/d' "$REPO/theme.sh" | grep -niE "$GONE" || true)

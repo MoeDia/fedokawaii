@@ -9,7 +9,7 @@
 fresh() {
   sandbox
   P=$TMP/proc; mkdir -p "$P" "$TMP/runroot"
-  pointed "$REPO/system/kawa-snap" "$STUBS/kawa-snap" \
+  pointed "$REPO/configs/setup/kawa-snap" "$STUBS/kawa-snap" \
     "s|/proc/|$P/|g" "s|^state=/run/kawa-snap.pre\$|state=$TMP/runroot/kawa-snap.pre|" \
     "s|^lock=/run/kawa-snap.lock |lock=$TMP/runroot/kawa-snap.lock |" \
     "s|^uphase=/var/lib/fedokawaii/update/phase |uphase=$TMP/runroot/update-phase |" \
@@ -131,14 +131,14 @@ for a in "" 0 x -1 '41;id'; do rc 2 kawa-snap restore "$a"; done
 disk() {   # a Fedora layout: root (kernel 6.18.0, marked "now"), its snapshots 1 and 41 (kernel 6.17.1, "then")
   fresh
   T=$TMP/kawa-snap/top B=$TMP/boot; mkdir -p "$T" "$B/loader/entries"
-  pointed "$REPO/system/kawa-snap" "$STUBS/kawa-snap" \
+  pointed "$REPO/configs/setup/kawa-snap" "$STUBS/kawa-snap" \
     "s|/proc/|$P/|g" "s|^state=/run/kawa-snap.pre\$|state=$TMP/runroot/kawa-snap.pre|" \
     "s|^lock=/run/kawa-snap.lock |lock=$TMP/runroot/kawa-snap.lock |" \
     "s|^uphase=/var/lib/fedokawaii/update/phase |uphase=$TMP/runroot/update-phase |" \
     's|\[\[ \$EUID -eq 0 \]\]|[[ ${FK_EUID:-$EUID} -eq 0 ]]|' \
     "s|^top=/run/kawa-snap/top |top=$T |" "s|/boot/|$B/|g" "s|sync -f /boot |sync -f $B |" \
     "s|/usr/local/sbin/fedokawaii-split|$STUBS/fedokawaii-split|" "s|cp -a /usr/local/sbin/kawa-snap |cp -a $STUBS/kawa-snap |"
-  pointed "$REPO/system/fedokawaii-split" "$STUBS/fedokawaii-split" 's|\[\[ \$EUID -eq 0 \]\]|[[ ${FK_EUID:-0} -eq 0 ]]|'
+  pointed "$REPO/configs/setup/fedokawaii-split" "$STUBS/fedokawaii-split" 's|\[\[ \$EUID -eq 0 \]\]|[[ ${FK_EUID:-0} -eq 0 ]]|'
   mk() {   # mk DIR KERNEL MARK
     mkdir -p "$1/usr/lib/modules/$2" "$1/etc" "$1/.snapshots"; : >"$1/usr/lib/modules/$2/vmlinuz"; echo "$3" >"$1/etc/mark"
   }

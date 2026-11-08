@@ -43,7 +43,7 @@ def write_inks():
 
 
 def write_glyphs():
-    font = ImageFont.truetype(os.path.join(ROOT, 'system/fonts/SumiUI.ttf'), 14)
+    font = ImageFont.truetype(os.path.join(ROOT, 'configs/setup/fonts/SumiUI.ttf'), 14)
     with open(os.path.join(OUT, 'glyphs.txt'), 'w') as f:
         f.write('# written by tools/build-typing-art.py: Sumi UI at 14 px, ASCII; the code, then 14 rows of 7 bits in hex\n')
         for c in [*range(33, 127), ord('·'), ord('↵')]:

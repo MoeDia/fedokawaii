@@ -6,7 +6,7 @@
 
 Writes (committed, so an install needs neither the sources nor Python's fontTools; setup.sh
 puts it in /usr/local/share/fonts/fedokawaii, for every account — the login screen too):
-    system/fonts/SumiUI.ttf     "Sumi UI": bar, panels, menus, launcher, notices, lock and
+    configs/setup/fonts/SumiUI.ttf     "Sumi UI": bar, panels, menus, launcher, notices, lock and
         login — 東雲 (Shinonome) Gothic 14, the regular weight (every stroke one pixel): a 14 px
         em, a 7 px cell (a kanji or kana 14), capitals 10 px tall (docs/design-system.md §2);
         and the air tables of configs/home/.config/fedokawaii/width.sh, measured from it
@@ -17,7 +17,7 @@ puts it in /usr/local/share/fonts/fedokawaii, for every account — the login sc
 
 It is drawn for its one size and nothing else: every pixel of the source becomes one square
 of the outline, 100 units a pixel, so at 14 px — and at its whole multiples — each lands on
-one screen pixel (never smoothed: system/60-fedokawaii-pixel.conf). The sources, read here
+one screen pixel (never smoothed: configs/setup/60-fedokawaii-pixel.conf). The sources, read here
 pixel by pixel at their own size:
     https://ftp.iij.ad.jp/pub/osdn.jp/users/8/8542/jfdotfont-20150527.zip
         8e574faaaa7e27294aec66464aaf427447b2f0ccec8fe00c50e69bbf509f14b1
@@ -52,7 +52,7 @@ from fontTools.ttLib.tables import ttProgram
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "system/fonts"
+OUT = ROOT / "configs/setup/fonts"
 PX = 100                                    # units a pixel
 
 # the faces: their size, cell, rows above the baseline (asc) and below (desc), the row of

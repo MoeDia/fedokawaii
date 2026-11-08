@@ -166,5 +166,5 @@ for side in lan world; do
     done
   done
 done
-if ((rc == 0)); then echo "✔ exactly the list's doors, from the LAN and from the world, IPv4 and IPv6"; else echo "✘ not as system/net-allow.list says"; fi
+if ((rc == 0)); then echo "✔ exactly the list's doors, from the LAN and from the world, IPv4 and IPv6"; else echo "✘ not as configs/setup/net-allow.list says"; fi
 exit "$rc"

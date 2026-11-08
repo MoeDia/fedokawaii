@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/deadcode.sh — shell functions nothing calls (T53: dead code out). Every function defined
-# in the shell the desktop ships (bin/, lib/, system/, the root scripts, tools/) is looked for in
+# in the shell the desktop ships (bin/, lib/, configs/setup/, the root scripts, tools/) is looked for in
 # the whole repository — code, tests, configs (a binding, a waybar click) — past its own
 # definition. A name found nowhere else is listed; one called through a name built at run time
 # (do_"$x", "$1"_check) is listed too, and kept by a line in KEEP below with the reason.

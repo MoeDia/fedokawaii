@@ -32,7 +32,7 @@ UPSTREAM_RETIRED=(presenterm spotify_player)
 # UDEV Gothic NF, JetBrains Mono's letters, BIZ UDGothic's Japanese and the Nerd Font symbols,
 # its 1:2 build without ligatures (github.com/yuru7/udev-gothic, SIL OFL 1.1 with "UDEV Gothic"
 # a reserved name: installed as it comes, called "Sumi Term" by fontconfig's alias,
-# system/60-fedokawaii-pixel.conf). From the release's own archive, checksum-pinned, and each
+# configs/setup/60-fedokawaii-pixel.conf). From the release's own archive, checksum-pinned, and each
 # of its four files pinned too: a face in place is known by its bytes, nothing to remember.
 TERM_FACE_URL=https://github.com/yuru7/udev-gothic/releases/download/v2.2.0/UDEVGothic_NF_v2.2.0.zip
 TERM_FACE_SUM=45faeef7b5d8bc591bcc5887a2ca0c5fb9028066f18a5a52cd6f10b7d655ba37
@@ -43,7 +43,7 @@ TERM_FACE_FILES=(
   "UDEVGothicNF-BoldItalic.ttf|fff1d74bef9aab8a77dde68ef73bd5b067e408ec7fd696271847200cd392986b"
 )
 # the desktop's own face, Sumi UI (tools/build-fonts.py: the classic Japanese dot font
-# Shinonome 14), is the repo's own file (system/fonts): installed for every account
+# Shinonome 14), is the repo's own file (configs/setup/fonts): installed for every account
 # (/usr/local/share/fonts/fedokawaii), beside the terminal's — the login screen runs as its
 # own system user. FACES_OLD: where the pixel font before them lay (Fusion Pixel)
 FACES_DIR=/usr/local/share/fonts/fedokawaii
@@ -76,7 +76,7 @@ SYNCPLAY_PATCH=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/src/syncplay/syn
 # network (Wi-Fi or cable): no account, no cloud. Its Linux release is a folder (the app, its
 # libraries, its data), kept whole in ~/.local/share/localsend; ~/.local/bin/localsend points
 # into it. Its ports (tcp: the files · udp: devices finding each other) are open in the
-# firewall (system/net-allow.list). 1.18.2 (fixes: 1.17 and older devices found again, a peer's
+# firewall (configs/setup/net-allow.list). 1.18.2 (fixes: 1.17 and older devices found again, a peer's
 # redirect never followed, its server restarted when it stops) — measured 2026-10-21, the same
 # files and libraries as 1.18.0's
 LOCALSEND_TAG=v1.18.2
@@ -313,12 +313,12 @@ install_term_face() {   # UDEV Gothic NF → FACES_DIR, its four files as pinned
   ok "UDEV Gothic NF v2.2.0 (the terminal's face: Sumi Term)"
 }
 
-install_faces() {   # system/fonts → FACES_DIR (only what changed), the faces before them gone
+install_faces() {   # configs/setup/fonts → FACES_DIR (only what changed), the faces before them gone
   local f ch=0
   install -d -m 0755 "$FACES_DIR" || { log "could not make $FACES_DIR"; return 1; }
   for f in SumiUI.ttf LICENSE; do
-    cmp -s "$REPO_DIR/system/fonts/$f" "$FACES_DIR/$f" && continue
-    install -m 0644 "$REPO_DIR/system/fonts/$f" "$FACES_DIR/" \
+    cmp -s "$REPO_DIR/configs/setup/fonts/$f" "$FACES_DIR/$f" && continue
+    install -m 0644 "$REPO_DIR/configs/setup/fonts/$f" "$FACES_DIR/" \
       || { log "could not write $FACES_DIR/$f (is the disk full?)"; return 1; }
     ch=1
   done

@@ -183,7 +183,7 @@ fk chmod 555 "$H/.local/bin" "$H/.local/share/fonts"
 up "install_upstream_bin $satty || echo FAILED"; has "$OUT" "FAILED"; lacks "$OUT" "✔ satty"
 [[ ! -e $W$H/.local/share/fedokawaii/upstream/satty ]] && _ok || _no "the tag recorded for a binary not written"
 fk chmod 755 "$H/.local/bin" "$H/.local/share/fonts"
-case_ "the face, Sumi UI: for every account (/usr/local/share/fonts/fedokawaii) from system/fonts with its licence, root's, read by all; the faces before it gone (Fusion Pixel's folder, Sumi Term's old file, the old pixel fonts of the home)"
+case_ "the face, Sumi UI: for every account (/usr/local/share/fonts/fedokawaii) from configs/setup/fonts with its licence, root's, read by all; the faces before it gone (Fusion Pixel's folder, Sumi Term's old file, the old pixel fonts of the home)"
 back start; mkdir -p "$W/usr/local/share/fonts/fusion-pixel" "$W$H/.local/share/fonts/PixelMplus" "$W$H/.local/share/fonts/DepartureMonoNerd" "$W$H/.local/share/fonts/FusionPixel" "$W$H/.local/share/fedokawaii/upstream"
 printf face >"$W/usr/local/share/fonts/fusion-pixel/sumi-ui.ttf"; mkdir -p "$W/usr/local/share/fonts/fedokawaii"; printf old >"$W/usr/local/share/fonts/fedokawaii/SumiTerm.ttf"
 echo v3.5.1 >"$W$H/.local/share/fedokawaii/upstream/nerd-DepartureMono"; fk chown -R fkuser:fkuser "$H/.local"
@@ -191,7 +191,7 @@ reset_calls; up 'install_faces'; eq "$RC" 0
 has "$OUT" "Sumi UI (the desktop's face"
 eq "$(ls -A "$W/usr/local/share/fonts/fedokawaii" | tr '\n' ' ')" "LICENSE SumiUI.ttf " "Sumi Term's old file gone"
 for f in SumiUI.ttf LICENSE; do
-  cmp -s "$REPO/system/fonts/$f" "$W/usr/local/share/fonts/fedokawaii/$f" && _ok || _no "$f is not system/fonts' own"
+  cmp -s "$REPO/configs/setup/fonts/$f" "$W/usr/local/share/fonts/fedokawaii/$f" && _ok || _no "$f is not configs/setup/fonts' own"
 done
 eq "$(stat -c '%U %a' "$W"/usr/local/share/fonts/fedokawaii/* | sort -u)" "root 644"
 [[ ! -e $W/usr/local/share/fonts/fusion-pixel ]] && _ok || _no "Fusion Pixel's folder left"
@@ -203,7 +203,7 @@ reset_calls; up 'install_faces'; eq "$RC" 0; not_called 'fc-cache'
 case_ "…one face changed in the repository (an update): that one written, the caches made again"
 printf changed >"$W/usr/local/share/fonts/fedokawaii/SumiUI.ttf"
 reset_calls; up 'install_faces'; eq "$RC" 0; called '^root\[fc-cache\] -f$'
-cmp -s "$REPO/system/fonts/SumiUI.ttf" "$W/usr/local/share/fonts/fedokawaii/SumiUI.ttf" && _ok || _no "the changed face not put back"
+cmp -s "$REPO/configs/setup/fonts/SumiUI.ttf" "$W/usr/local/share/fonts/fedokawaii/SumiUI.ttf" && _ok || _no "the changed face not put back"
 
 # ── Syncplay, from its pinned source ─────────────────────────────────────────
 sp=$W$H/.local/share/fedokawaii/syncplay spt=$W$H/.local/share/fedokawaii/upstream/syncplay

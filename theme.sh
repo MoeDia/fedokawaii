@@ -494,7 +494,7 @@ boot_and_console() {
   done
   # Sumi UI in GRUB's own bitmap format, made once with the same GRUB version as Fedora's
   # (grub-mkfont 2.12 --no-hinting -s N -n Sumi -r 0x20-0x7E,0xA0-0xFF,0x2010-0x2026, from
-  # system/fonts/SumiUI.ttf); GRUB names it "Sumi Regular N"
+  # configs/setup/fonts/SumiUI.ttf); GRUB names it "Sumi Regular N"
   cp "$REPO_DIR/art/grub/sumi-$FS.pf2" "$GT/sumi.pf2"
   BW=$((560 * GS)) BH=$((124 * GS))          # the menu box: room for Fedora's entry names (68 letters;
                                              # setup keeps no rescue entry), five rows of 24 tall
@@ -543,7 +543,7 @@ boot_and_console() {
   done 3< <(R find "$GRUB_THEME_DIR" -maxdepth 1 -type f -printf '%f\n' 2>/dev/null)
   rm -rf "$GT"
 
-  # the boot splash (Plymouth's script plugin, system/plymouth/sumi): after the menu, the same
+  # the boot splash (Plymouth's script plugin, configs/setup/plymouth/sumi): after the menu, the same
   # ink, the bloody head and our name over a slim line, and the lock screen's box should a disk ask
   # for its password. It lives in the boot images, so a change remakes them (dracut, ~1 min) —
   # last of all, below: should dracut fail, the menu, the console and the rest are in place
@@ -556,7 +556,7 @@ boot_and_console() {
     CHANGED+=("$SPLASH_DIR/${f##*/}"); SPLASH_CHANGED=1
   done
   while IFS= read -r f <&3; do                      # (left overs go, as the menu's)
-    [[ -e $REPO_DIR/system/plymouth/sumi/$f ]] && continue
+    [[ -e $REPO_DIR/configs/setup/plymouth/sumi/$f ]] && continue
     TOTAL=$((TOTAL + 1))
     if ((CHECK)); then DRIFT+=("$SPLASH_DIR/$f: left over"); continue; fi
     R rm -f "$SPLASH_DIR/$f"; CHANGED+=("$SPLASH_DIR/$f removed"); SPLASH_CHANGED=1

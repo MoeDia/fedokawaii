@@ -37,7 +37,7 @@ if [[ -s $S/toolkit-release ]]; then cp "$S/toolkit-release" "$STATE/toolkit-rel
 
 # the first start's look: the splash in the installed boot image, before theme.sh's turn comes
 mkdir -p "$R/usr/share/plymouth/themes/sumi"
-cp "$T"/system/plymouth/sumi/* "$R/usr/share/plymouth/themes/sumi/"
+cp "$T"/configs/setup/plymouth/sumi/* "$R/usr/share/plymouth/themes/sumi/"
 chroot "$R" plymouth-set-default-theme sumi
 for k in "$R"/usr/lib/modules/*; do
   [[ -f $k/vmlinuz ]] && chroot "$R" dracut -f --kver "${k##*/}"

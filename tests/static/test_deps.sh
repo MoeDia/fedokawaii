@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # tests/static/test_deps.sh — nothing the desktop runs is missing from a fresh install.
-# Every program called by the scripts in bin/ and system/, the session (autostart.sh), the
+# Every program called by the scripts in bin/ and configs/setup/, the session (autostart.sh), the
 # shell (~/.bashrc.d), waybar's exec and clicks, mako's actions, the launcher entries, yazi's
 # keymaps and plugins (and yazi's own openers and previews), dwl's keys, the systemd units and
-# the other configs must come from bin/ or system/, lib/upstream.sh, setup's own builds, a
+# the other configs must come from bin/ or configs/setup/, lib/upstream.sh, setup's own builds, a
 # package lib/manifest.sh installs, or a Fedora 45 Minimal Install (fixtures/programs.txt says
 # which, package by package). The same for every launcher entry mimeapps.list names.
 # First, the reader itself (shcmds.py): what it must and must not take for a program.

@@ -5,7 +5,7 @@ words (the lock's and login's scenes are tools/build-lock.py's).
     python3 tools/build-art.py
 
 Writes (committed, so installing needs neither Python nor Pillow):
-    system/plymouth/sumi/*.png   the boot splash's pictures (always ink-dark, like the boot
+    configs/setup/plymouth/sumi/*.png   the boot splash's pictures (always ink-dark, like the boot
         menu), the head (tools/build-head.py's bloody Fedora logo, ×8; its blood runs as the boot goes on):
         "fedokawaii" (and, as the machine goes down, "shutting down" or "restarting") in Sumi UI
         ×3 — no kanji: the desktop keeps them to the workspace stamps, the lock's quote and the
@@ -18,7 +18,7 @@ Writes (committed, so installing needs neither Python nor Pillow):
         asks for (LANGUAGE=fk); setup installs it as /usr/share/locale/fk/LC_MESSAGES/gtklock.mo
 The colours come from tools/build-themes.py's palettes (imported), so a colour changed
 there is changed here at the next run.
-Needs: Pillow (dnf install python3-pillow). The letters: Sumi UI (system/fonts/SumiUI.ttf).
+Needs: Pillow (dnf install python3-pillow). The letters: Sumi UI (configs/setup/fonts/SumiUI.ttf).
 """
 import pathlib
 import struct
@@ -86,7 +86,7 @@ def themes_head():
 def splash(font):
     """The boot splash's pictures, in the dark palette (the boot is always ink)."""
     p = P["dark"]
-    out = ROOT / "system/plymouth/sumi"
+    out = ROOT / "configs/setup/plymouth/sumi"
     out.mkdir(parents=True, exist_ok=True)
     def big(text, colour, n=3):
         """Display size: Sumi UI at 14, ×3, each letter set by its own ink (a cell's air would let the i's float)."""
@@ -148,7 +148,7 @@ def icon_rows(name):
 
 
 def main():
-    ttf = ROOT / "system/fonts/SumiUI.ttf"
+    ttf = ROOT / "configs/setup/fonts/SumiUI.ttf"
     font = ImageFont.truetype(str(ttf), 28)
     n = splash(font)
     (ROOT / "art/gtklock.mo").write_bytes(mo(MESSAGES))

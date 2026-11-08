@@ -28,7 +28,7 @@ say() { printf '%s\n' "$*" >>"$log"; }
 chk() { local o; o=$(run "$1" 2>&1); printf '$ %s\n%s\n' "$1" "$o" >>"$log"; printf '%s' "$o"; }
 [[ -d $HOME/VM/harness/$vm ]] || { echo "restore-cut: no VM $vm" >&2; exit 2; }
 toolkit() {   # this repository's toolkit and kawa-snap into the VM (what apply would install of them)
-  run --repo >>"$log" 2>&1 && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/system/kawa-snap /usr/local/sbin/kawa-snap' >>"$log" 2>&1
+  run --repo >>"$log" 2>&1 && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/configs/setup/kawa-snap /usr/local/sbin/kawa-snap' >>"$log" 2>&1
 }
 boot() { bash "$here/vm-snap.sh" "$vm" start >>"$log" 2>&1 && run --wait 600 >>"$log" 2>&1; }
 

@@ -11,7 +11,7 @@ setup() {   # setup — start-dwl rendered as setup.sh installs it, its /usr/loc
   sandbox
   BIN=$TMP/root/usr/local/bin; mkdir -p "$BIN" "$TMP/shbin"
   sed -e 's|@KB_LAYOUTS@|us,ara|' -e 's|@KB_TOGGLE@|grp:alt_shift_toggle|' -e "s|/usr/local/bin/dwl|$BIN/dwl|g" \
-    -e "s|/etc/profile.d/fedokawaii-home.sh|$REPO/system/fedokawaii-home.sh|" "$REPO/system/start-dwl" >"$TMP/start-dwl"
+    -e "s|/etc/profile.d/fedokawaii-home.sh|$REPO/configs/setup/fedokawaii-home.sh|" "$REPO/configs/setup/start-dwl" >"$TMP/start-dwl"
   cp "$BASH" "$TMP/shbin/sh"             # bash started as sh: its POSIX mode, Fedora's /bin/sh (a copy, not a link)
   # the autostart: only says that it ran (dwl runs it through sh -c, as the real dwl does)
   mkdir -p "$HOME/.config/dwl"
@@ -185,8 +185,8 @@ start
 eq "$RC" 0; not_called "^bash"; called "stop dwl-session.target"
 
 case_ "start-dwl is clean POSIX sh (bash -n, dash -n, shellcheck)"
-rc 0 bash -n "$REPO/system/start-dwl"
-command -v dash >/dev/null && { rc 0 dash -n "$REPO/system/start-dwl"; }
-rc 0 shellcheck -S warning -s sh "$REPO/system/start-dwl"
+rc 0 bash -n "$REPO/configs/setup/start-dwl"
+command -v dash >/dev/null && { rc 0 dash -n "$REPO/configs/setup/start-dwl"; }
+rc 0 shellcheck -S warning -s sh "$REPO/configs/setup/start-dwl"
 
 done_

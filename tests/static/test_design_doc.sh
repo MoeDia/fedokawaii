@@ -79,7 +79,7 @@ built_palette() {   # the generated theme files carry the doc's inks
   done
 }
 built_ui-face() {   # §2: Sumi UI as the doc's table says it is, and 14 px wherever it is set
-  eq "$(python3 -I - "$REPO/system/fonts/SumiUI.ttf" "$DOC" <<'PY'
+  eq "$(python3 -I - "$REPO/configs/setup/fonts/SumiUI.ttf" "$DOC" <<'PY'
 import re, sys
 from PIL import Image, ImageDraw, ImageFont
 f = ImageFont.truetype(sys.argv[1], 14)
@@ -108,7 +108,7 @@ built_term-face() {   # §2: Sumi Term as the doc's table gives it — in foot, 
   local ini=$REPO/configs/home/.config/foot/foot.ini
   has "$(cat "$ini")" "font=Sumi Term:pixelsize=${px% px},"; has "$(cat "$ini")" "line-height=${line}px"
   has "$(cat "$ini")" "pad=8x8" "foot's pad: 8, the screen's own cell of margin making 16"
-  has "$(cat "$REPO/system/60-fedokawaii-pixel.conf")" "<family>Sumi Term</family>
+  has "$(cat "$REPO/configs/setup/60-fedokawaii-pixel.conf")" "<family>Sumi Term</family>
     <prefer><family>UDEV Gothic NF</family></prefer>" "the alias"
   eq "$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${TERM_FACE_FILES[@]}" | cut -d'|' -f1 | paste -sd ' ')" \
      "UDEVGothicNF-Regular.ttf UDEVGothicNF-Bold.ttf UDEVGothicNF-Italic.ttf UDEVGothicNF-BoldItalic.ttf" "its four files pinned"
@@ -184,7 +184,7 @@ built_lessons() {   # §7: the page's 88 columns, the pane's 50 (Super+U's), the
   has "$(sed -n '/\*\*The lessons\*\*/,/\*\*The prompt\*\*/p' "$DOC")" "a page of 88 columns at most"
   has "$(sed -n '/\*\*The lessons\*\*/,/\*\*The prompt\*\*/p' "$DOC")" "the pane, 50 as Super+U's"
   has "$(cat "$k")" "MEASURE = 88"; has "$(cat "$k")" "PANE = 50"
-  grep -q '^PANE=50$' "$REPO/system/fedokawaii" && _ok || _no "Super+U's pane is not 50"
+  grep -q '^PANE=50$' "$REPO/configs/setup/fedokawaii" && _ok || _no "Super+U's pane is not 50"
   python3 -I - "$REPO/docs/lessons/seals.txt" <<'PY' && _ok || _no "the seals: not 56 x 56, or not mirrored"
 import sys
 seals, cur = {}, None

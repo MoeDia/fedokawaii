@@ -18,7 +18,7 @@ lib/               shared shell: common.sh (output, steps, locks) · manifest.sh
                    the forbidden list, services) · upstream.sh (GitHub-release tools, checksummed)
                    · hardware.sh (this machine's firmware, microcode, Wi-Fi and sound parts) ·
                    hygiene.sh (nothing doubled or fighting: packages, services, leftovers)
-system/            what setup installs: `fedokawaii` (the system's control and its menu, Super+U),
+configs/setup/     what setup installs: `fedokawaii` (the system's control and its menu, Super+U),
                    the session launcher (with its rescue screen), greeter, snapshots around dnf,
                    the performance profile, and the Prowlarr container
                    (→ ~/.config/containers/systemd)
@@ -35,11 +35,11 @@ bin/               the kawa-* helpers (→ ~/.local/bin): menus, bar modules, th
                    fetch, the popup window (kawa-term --float) and its pictures (kawa-sixel),
                    kawa-browser (Helium: warm, its call out of a shared screen's sound)
 configs/           what theme installs: home/ mirrors $HOME (foot, waybar, mako, gtk, qt, bash,
-                   nvim, both themes, the pixel art, the icon font) · system/ mirrors /etc
+                   nvim, both themes, the pixel art, the icon font) · configs/system/ mirrors /etc
 art/               source art: icons.txt (every icon, drawn as text) · signs.txt (the faces'
                    hand-drawn signs) · cursors.txt (the pointers, drawn as text) · grub/ (torii,
                    Sumi at the boot menu's sizes)
-tools/             generators: build-fonts.py (Sumi UI and Sumi Term → system/fonts/) ·
+tools/             generators: build-fonts.py (Sumi UI and Sumi Term → configs/setup/fonts/) ·
                    build-icons.py (Sumi Icons, and its terminal cut) · build-themes.py (one
                    palette → every app, and the bar's ornaments) · build-cursors.py (the pointers)
 tests/             the self-tests: every helper, the engine and the installer, edge case by edge

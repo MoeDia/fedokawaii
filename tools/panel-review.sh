@@ -24,7 +24,7 @@ W=$(mktemp -d /tmp/panel-review.XXXXXX); [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$
 mkdir "$W/bin"
 for f in "$repo"/bin/*; do ln -s "$f" "$W/bin/"; done
 [[ -n $mako ]] && ln -s "$mako" "$W/bin/mako"
-ln -s "$repo/system/fedokawaii" "$W/bin/fedokawaii"
+ln -s "$repo/configs/setup/fedokawaii" "$W/bin/fedokawaii"
 # (nothing the shots press may reach the machine: the power dialog's second press stands in here; the PC is shared)
 for c in systemctl loginctl reboot poweroff shutdown; do printf '#!/bin/sh\nexit 0\n' >"$W/bin/$c"; chmod +x "$W/bin/$c"; done
 # (held down by the pointer: wlrctl only clicks; a copy that draws the cursor pressed while a file says so, for one shot)

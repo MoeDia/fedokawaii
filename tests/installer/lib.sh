@@ -162,7 +162,7 @@ fake_pylibs() {
   # $FKH/gi-broken: a namespace that no longer loads
   mkdir -p "$FK_PYLIBS/gi/repository"; : >"$FK_PYLIBS/gi/repository/__init__.py"
   printf 'def require_version(ns, v):\n    import os\n    if ns in open("/var/lib/fkh/gi-broken").read().split() if os.path.exists("/var/lib/fkh/gi-broken") else False:\n        raise ValueError("Namespace %%s not available" %% ns)\n' >"$FK_PYLIBS/gi/__init__.py"
-  for m in $(grep -ohE 'require_version\("\w+"' "$REPO/system/kawa-greet" "$REPO/bin/kawa-panel" | cut -d'"' -f2 | sort -u); do
+  for m in $(grep -ohE 'require_version\("\w+"' "$REPO/configs/setup/kawa-greet" "$REPO/bin/kawa-panel" | cut -d'"' -f2 | sort -u); do
     : >"$FK_PYLIBS/gi/repository/$m.py"
   done
   # (what the fixer's CSS check asks of Gtk: a stylesheet it reads without a word)
@@ -482,10 +482,10 @@ asobi_world() {
   fk bash -c "chown $au:$au /home/asobi; chmod 700 /home/asobi /home/.asobi/snapshots; chown 0:$((au + 1)) /home/.asobi/drop; chmod 2770 /home/.asobi/drop"
   fkh flatpak-apps com.valvesoftware.Steam com.usebottles.bottles
   mkdir -p "$W/etc/pam.d" "$W/etc/polkit-1/rules.d" "$W/etc/xkb/symbols" "$W/etc/systemd/system"
-  cp "$REPO/system/asobi/kawa-asobi.pam" "$W/etc/pam.d/kawa-asobi"; cp "$REPO/system/asobi/xkb-symbols" "$W/etc/xkb/symbols/kawa-asobi"
-  cp "$REPO/system/asobi/kawa-asobi.service" "$W/etc/systemd/system/kawa-asobi.service"
+  cp "$REPO/configs/setup/asobi/kawa-asobi.pam" "$W/etc/pam.d/kawa-asobi"; cp "$REPO/configs/setup/asobi/xkb-symbols" "$W/etc/xkb/symbols/kawa-asobi"
+  cp "$REPO/configs/setup/asobi/kawa-asobi.service" "$W/etc/systemd/system/kawa-asobi.service"
   mkdir -p "$W/etc/systemd/system/user@$au.service.d"; printf '[Service]\nProtectHome=tmpfs\n' >"$W/etc/systemd/system/user@$au.service.d/50-kawa-asobi.conf"   # (its walls: its manager's alone)
-  sed 's/DESK_USER/fkuser/g' "$REPO/system/asobi/kawa-asobi.rules" >"$W/etc/polkit-1/rules.d/60-kawa-asobi.rules"
+  sed 's/DESK_USER/fkuser/g' "$REPO/configs/setup/asobi/kawa-asobi.rules" >"$W/etc/polkit-1/rules.d/60-kawa-asobi.rules"
 }
 built() {
   local themed=$1 S=$W/var/lib/fedokawaii U=$W/home/fkuser p
@@ -501,24 +501,24 @@ built() {
   ( . "$REPO/lib/pace.sh"; pace_fstab <"$W/etc/fstab" >"$W/etc/fstab.n" ) && mv -f "$W/etc/fstab.n" "$W/etc/fstab"
   # the toolkit: this repository, installed for good
   mkdir -p "$W/usr/local/lib/fedokawaii"; cp -a "$U/fedokawaii/." "$W/usr/local/lib/fedokawaii/"
-  cp "$W/usr/local/lib/fedokawaii/system/fedokawaii" "$W/usr/local/bin/fedokawaii"
-  cp "$W/usr/local/lib/fedokawaii/system/fedokawaii-report" "$W/usr/local/bin/fedokawaii-report"
+  cp "$W/usr/local/lib/fedokawaii/configs/setup/fedokawaii" "$W/usr/local/bin/fedokawaii"
+  cp "$W/usr/local/lib/fedokawaii/configs/setup/fedokawaii-report" "$W/usr/local/bin/fedokawaii-report"
   # dwl, its own wlroots, the session's system pieces
   # (-s CMD: started — CMD runs, and its SIGTERM ends it cleanly, as the real one: the guard's start test)
   printf '#!/bin/sh\n# ldd: libxcb.so.1 => /usr/lib64/libxcb.so.1 (0x1)\n# ldd: libwlroots-0.20.so => /usr/local/lib/fedokawaii-wlroots-0.20/lib/libwlroots-0.20.so (0x2)\n[ -f /var/lib/fkh/dwl-crash ] && exit 1\nif [ "$1" = -s ]; then trap "exit 0" TERM; sh -c "$2" & wait; exit 0; fi\necho "dwl 0.9"\n' >"$W/usr/local/bin/dwl"
   chmod 755 "$W/usr/local/bin/dwl"
   p=$W/usr/local/lib/fedokawaii-wlroots-0.20; mkdir -p "$p/lib" "$p/include/wlroots-0.20"
   cp "$W/usr/local/fkh-sys/lib64/libwlroots-0.20.so" "$p/lib/"; echo "-I/usr/local/lib/fedokawaii-wlroots-0.20/include/wlroots-0.20" >"$p/cflags"
-  sed "s|@KB_LAYOUTS@|us,ara|; s|@KB_TOGGLE@|grp:alt_shift_toggle|" "$REPO/system/start-dwl" >"$W/usr/local/bin/start-dwl"; chmod 755 "$W/usr/local/bin/start-dwl"
-  install -m 0755 "$REPO/system/kawa-greet" "$W/usr/local/bin/kawa-greet"
+  sed "s|@KB_LAYOUTS@|us,ara|; s|@KB_TOGGLE@|grp:alt_shift_toggle|" "$REPO/configs/setup/start-dwl" >"$W/usr/local/bin/start-dwl"; chmod 755 "$W/usr/local/bin/start-dwl"
+  install -m 0755 "$REPO/configs/setup/kawa-greet" "$W/usr/local/bin/kawa-greet"
   for t in dark light; do   # the login screen's look, as greetd_config installs it
     mkdir -p "$W/usr/local/share/fedokawaii/greeter/$t"
     cp "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-* \
       "$W/usr/local/share/fedokawaii/greeter/$t/"
   done
   mkdir -p "$W/var/lib/fedokawaii-greeter" "$W/etc/fonts/conf.d" "$W/usrshare/locale/fk/LC_MESSAGES"
-  cp "$REPO/system/60-fedokawaii-pixel.conf" "$W/etc/fonts/conf.d/"; cp "$REPO/art/gtklock.mo" "$W/usrshare/locale/fk/LC_MESSAGES/gtklock.mo"   # (the fake /usr/share)
-  mkdir -p "$W/etc/pam.d"; cp "$REPO/system/gtklock.pam" "$W/etc/pam.d/gtklock"   # (the lock's quick answer: lock_pam)
+  cp "$REPO/configs/setup/60-fedokawaii-pixel.conf" "$W/etc/fonts/conf.d/"; cp "$REPO/art/gtklock.mo" "$W/usrshare/locale/fk/LC_MESSAGES/gtklock.mo"   # (the fake /usr/share)
+  mkdir -p "$W/etc/pam.d"; cp "$REPO/configs/setup/gtklock.pam" "$W/etc/pam.d/gtklock"   # (the lock's quick answer: lock_pam)
   fake_cmd "$W/usrbin/agreety"
   mkdir -p "$W/etc/greetd" "$W/etc/systemd/system/greetd.service.d" "$W/etc/profile.d" "$W/etc/NetworkManager/conf.d" "$W/etc/dnf/libdnf5.conf.d" \
     "$W/etc/yum.repos.d" "$W/usr/local/sbin" "$W/etc/dnf/libdnf5-plugins/actions.d" "$W/etc/mpv/scripts"
@@ -546,14 +546,14 @@ built() {
   printf '[Manager]\nDefaultTimeoutStopSec=10s\n' >"$W/etc/systemd/user.conf.d/90-fedokawaii.conf"
   printf '[Journal]\nSystemMaxUse=500M\n' >"$W/etc/systemd/journald.conf.d/40-fedokawaii.conf"
   printf '[Coredump]\nMaxUse=1G\nExternalSizeMax=1G\nProcessSizeMax=1G\n' >"$W/etc/systemd/coredump.conf.d/40-fedokawaii.conf"
-  cp "$REPO/system/fedokawaii-home.sh" "$W/etc/profile.d/fedokawaii-home.sh"
+  cp "$REPO/configs/setup/fedokawaii-home.sh" "$W/etc/profile.d/fedokawaii-home.sh"
   mkdir -p "$W/home/fkuser/.config"; mkdir -p "$W/home/fkuser/downloads" "$W/home/fkuser/captures" "$W/home/fkuser/dojo"; printf 'XDG_DESKTOP_DIR="$HOME/"\nXDG_PUBLICSHARE_DIR="$HOME/"\nXDG_TEMPLATES_DIR="$HOME/"\nXDG_DOCUMENTS_DIR="$HOME/"\nXDG_MUSIC_DIR="$HOME/"\nXDG_DOWNLOAD_DIR="$HOME/downloads"\nXDG_PICTURES_DIR="$HOME/captures"\nXDG_VIDEOS_DIR="$HOME/captures"\nXDG_PROJECTS_DIR="$HOME/dojo"\n' >"$W/home/fkuser/.config/user-dirs.dirs"
   mkdir -p "$W/etc/systemd/logind.conf.d"; printf '[Login]\nHandleSuspendKey=ignore\nHandleSuspendKeyLongPress=ignore\nHandleHibernateKey=ignore\nHandleHibernateKeyLongPress=ignore\nInhibitDelayMaxSec=25\n' >"$W/etc/systemd/logind.conf.d/90-fedokawaii.conf"
   printf '[main]\nmax_parallel_downloads=10\nfastestmirror=True\nminrate=5k\ntimeout=20\ninstallonly_limit=2\ndefaultyes=True\nexclude_from_weak=nodejs,nodejs22*,PackageKit,java-*-openjdk-headless,libreoffice-help-*\n' >"$W/etc/dnf/libdnf5.conf.d/90-fedokawaii.conf"
   printf '[x]\ngpgcheck=1\n' >"$W/etc/yum.repos.d/claude-code.repo"; cp "$W/etc/yum.repos.d/claude-code.repo" "$W/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:imput:helium.repo"
   printf '#!/bin/sh\nexit 0\n' >"$W/usr/local/sbin/kawa-snap"; chmod 755 "$W/usr/local/sbin/kawa-snap"; : >"$W/etc/dnf/libdnf5-plugins/actions.d/fedokawaii-snapper.actions"
   # (the disk's layout: the real fedokawaii-split, on the fake machine's flat layout — stubs/findmnt, btrfs, mount)
-  install -m 0755 "$REPO/system/fedokawaii-split" "$W/usr/local/sbin/fedokawaii-split"
+  install -m 0755 "$REPO/configs/setup/fedokawaii-split" "$W/usr/local/sbin/fedokawaii-split"
   # the boot menu's snapshots (snap_boot): grub-btrfs's script, the clean-up's drop-in, grub.cfg's submenu
   mkdir -p "$W/etc/grub.d" "$W/etc/systemd/system/snapper-cleanup.service.d" "$W/boot/grub2"
   printf '#!/bin/sh\nexit 0\n' >"$W/etc/grub.d/41_snapshots-btrfs"; chmod 755 "$W/etc/grub.d/41_snapshots-btrfs"
@@ -561,7 +561,7 @@ built() {
   mkdir -p "$W/etc/smartmontools"; echo "DEVICESCAN -M exec /usr/local/sbin/kawa-smartsaid" >"$W/etc/smartmontools/smartd.conf"
   grep -qs grub-btrfs.cfg "$W/boot/grub2/grub.cfg" || echo 'configfile "${prefix}/grub-btrfs.cfg"' >>"$W/boot/grub2/grub.cfg"
   # dnf's guard (lib/guard.sh: guard_hooks), its records and its unit
-  install -m 0755 "$REPO/system/kawa-dnf-guard" "$W/usr/local/sbin/kawa-dnf-guard"
+  install -m 0755 "$REPO/configs/setup/kawa-dnf-guard" "$W/usr/local/sbin/kawa-dnf-guard"
   printf '%s\n' "pre_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard pre" "post_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard post" \
     >"$W/etc/dnf/libdnf5-plugins/actions.d/fedokawaii-guard.actions"
   printf '%s\n' "wlroots 0.20" "libxcb.so.1 libxcb build" >"$S/needs"
@@ -617,8 +617,8 @@ built() {
     mkdir -p "$W/etc/firewalld/zones" "$W/etc/firewalld/policies" "$W/etc/sysctl.d" "$W/etc/systemd/resolved.conf.d"
     rm -f "$W"/etc/firewalld/zones/* "$W"/etc/firewalld/policies/*
     while IFS= read -r f; do net_fw_file "$f" >"$W/etc/firewalld/$f"; done < <(_net_fw_files)
-    _net_dns_conf >"$W$NET_DNS_FILE"; cp "$REPO/system/sysctl-net.conf" "$W$NET_SYSCTL_FILE"; cp "$REPO/system/sysctl-net.conf" "$FKH/sysctl-now"; mkdir -p "$W/etc/NetworkManager/conf.d"; _net_nm_conf >"$W$NET_NM_FILE"
-    mkdir -p "$W/etc/NetworkManager/dispatcher.d"; cp "$REPO/system/kawa-names" "$W$NET_NAMES_FILE"; chmod 755 "$W$NET_NAMES_FILE" )
+    _net_dns_conf >"$W$NET_DNS_FILE"; cp "$REPO/configs/setup/sysctl-net.conf" "$W$NET_SYSCTL_FILE"; cp "$REPO/configs/setup/sysctl-net.conf" "$FKH/sysctl-now"; mkdir -p "$W/etc/NetworkManager/conf.d"; _net_nm_conf >"$W$NET_NM_FILE"
+    mkdir -p "$W/etc/NetworkManager/dispatcher.d"; cp "$REPO/configs/setup/kawa-names" "$W$NET_NAMES_FILE"; chmod 755 "$W$NET_NAMES_FILE" )
   rm -rf "$FKH/fw-run"; mkdir -p "$FKH/fw-run"; cp -r "$W/etc/firewalld/zones" "$W/etc/firewalld/policies" "$FKH/fw-run/"; echo public >"$FKH/fw-default"
   echo menu_auto_hide=2 >"$FKH/grubenv"
   local q="rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=false vt.global_cursor_default=0 systemd.tty.term.console=dumb initcall_blacklist=simpledrm_platform_driver_init split_lock_detect=off"
@@ -665,14 +665,14 @@ built() {
   for b in cargo rustc rust-analyzer cargo-clippy rustfmt; do printf '#!/bin/sh\nexit 0\n' >"$U/.local/share/cargo/bin/$b"; chmod 755 "$U/.local/share/cargo/bin/$b"; done
   printf '#!/bin/bash\n. /usr/local/bin/_lib.sh\nfkh_log "$*"\nexit 0\n' >"$U/.local/share/cargo/bin/rustup"; chmod 755 "$U/.local/share/cargo/bin/rustup"   # (says what update asks of it)
   for b in basedpyright ruff debugpy codelldb lua-language-server taplo; do printf '#!/bin/sh\nexit 0\n' >"$U/.local/share/nvim/mason/bin/$b"; chmod 755 "$U/.local/share/nvim/mason/bin/$b"; done
-  cp "$REPO"/system/fonts/{SumiUI.ttf,LICENSE} "$W/usr/local/share/fonts/fedokawaii/"   # (install_faces')
+  cp "$REPO"/configs/setup/fonts/{SumiUI.ttf,LICENSE} "$W/usr/local/share/fonts/fedokawaii/"   # (install_faces')
   for f in Regular Bold Italic BoldItalic; do fake_face "UDEVGothicNF-$f.ttf" >"$W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-$f.ttf"; done   # (install_term_face's)
   pin_faces
   mkdir -p "$U/.local/bin"; printf '#!/bin/bash
 exit 0
 ' >"$U/.local/bin/kawa-torrents"; chmod 755 "$U/.local/bin/kawa-torrents"
   printf 'PROWLARR_API_KEY=a1b2c3d4e5f60718293a4b5c6d7e8f90\n' >"$U/.config/fedokawaii/secrets.sh"; chmod 600 "$U/.config/fedokawaii/secrets.sh"
-  cp "$REPO/system/prowlarr.container" "$U/.config/containers/systemd/prowlarr.container"
+  cp "$REPO/configs/setup/prowlarr.container" "$U/.config/containers/systemd/prowlarr.container"
   echo '{}' >"$U/.config/nvim/lazy-lock.json"; echo 'x' >"$U/.config/nvim/init.lua"
   printf 'static const unsigned int gappx = 5;\nstatic float bordercolor[3][4];\n' >"$U/.local/src/dwl/config.h"
   echo "ref: refs/heads/main" >"$U/.local/src/dwl/.git/HEAD"              # (a repository git can read)

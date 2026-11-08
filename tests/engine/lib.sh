@@ -4,7 +4,7 @@
 # all inside the test's own folder. The scripts under test are copied there with those
 # fixed paths pointed into it (nothing else changed), so they run anywhere, as anyone.
 #
-#   engine_world        after sandbox: $R (root's side), `fedokawaii` (system/fedokawaii) first
+#   engine_world        after sandbox: $R (root's side), `fedokawaii` (configs/setup/fedokawaii) first
 #                       on PATH, a finished install of Fedora 45, sudo running the rest as you
 #   front_world         $R/toolkit/fedokawaii.sh is the real front (fedokawaii.sh), with
 #                       stand-ins for setup.sh, theme.sh, check.sh and verify.sh
@@ -36,7 +36,7 @@ pointed() {   # pointed SRC DEST SED-EXPR… — SRC copied to DEST with the rew
 engine_world() {
   R=$TMP/root
   mkdir -p "$R/state" "$R/toolkit/docs" "$R/toolkit/lib" "$R/toolkit/system" "$R/toolkit/bin" "$R/toolkit/configs/home/.config/foot"
-  pointed "$REPO/system/fedokawaii" "$STUBS/fedokawaii" \
+  pointed "$REPO/configs/setup/fedokawaii" "$STUBS/fedokawaii" \
     "s|^TK=/usr/local/lib/fedokawaii\$|TK=$R/toolkit|" \
     "s|^HOME_SNAPS=/home/.snapshots |HOME_SNAPS=${HOME%/*}/.snapshots |" \
     "s|^STATE=/var/lib/fedokawaii |STATE=$R/state |" \

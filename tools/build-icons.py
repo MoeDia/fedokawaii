@@ -288,7 +288,7 @@ def key_cells():
     centred in the cell, the capitals on rows 4–13. In one ink, on any ground: never a filled block, so tiles on
     two rows running stand 2 px apart (a row's two free rows, 0 and 19)."""
     from PIL import ImageFont
-    face = ImageFont.truetype(str(ROOT / "system/fonts/SumiUI.ttf"), 14)
+    face = ImageFont.truetype(str(ROOT / "configs/setup/fonts/SumiUI.ttf"), 14)
     out = []
     for c in range(0x20, 0x7F):
         grid = [["."] * 8 for _ in range(20)]

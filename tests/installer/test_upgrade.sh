@@ -130,7 +130,7 @@ back armed; rm -f "$W/system-update"; reset_calls; press; has "$OUT" "a move tha
 whole() { osr 46; { echo "bash 5.3-2.fc46"; echo "fedora-release-common 46-1"; } >>"$FKH/evr"; fkh_add installed bash fedora-release-common; }
 case_ "after the restart, on Fedora 46, whole: the rest of the move, the checks; kept: recorded, its unit gone, the trial on, the login free"
 back armed; whole; n_=$(cut -d' ' -f3 "$U/move"); echo "gtklock's own, from its new package" >"$W/etc/pam.d/gtklock"; reset_calls; tk --after-upgrade; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
-cmp -s "$REPO/system/gtklock.pam" "$W/etc/pam.d/gtklock" && _ok || _no "the lock's PAM file stays the new package's: a wrong password takes 2 s again"
+cmp -s "$REPO/configs/setup/gtklock.pam" "$W/etc/pam.d/gtklock" && _ok || _no "the lock's PAM file stays the new package's: a wrong password takes 2 s again"
 read -r _ from to res <"$U/last-upgrade"; eq "$from $to" "45 46"; [[ $res =~ ^(ok|partial)$ ]] && _ok || _no "the outcome: [$res]"
 [[ ! -e $unit && ! -e $U/move ]] && _ok || _no "the unit or the record left behind"
 not_called 'kawa-snap\] restore'; not_called 'systemctl\] reboot'

@@ -11,7 +11,7 @@
 home() {   # home — a fresh home with the toolkit's home file (KAWA_TOOLKIT)
   sandbox
   export KAWA_TOOLKIT=$TMP/toolkit; mkdir -p "$KAWA_TOOLKIT/system" "$KAWA_TOOLKIT/lib"
-  cp "$REPO/system/fedokawaii-home.sh" "$KAWA_TOOLKIT/system/"; cp "$REPO/lib/common.sh" "$KAWA_TOOLKIT/lib/"
+  cp "$REPO/configs/setup/fedokawaii-home.sh" "$KAWA_TOOLKIT/configs/setup/"; cp "$REPO/lib/common.sh" "$KAWA_TOOLKIT/lib/"
   stub systemd-tmpfiles; stub uv 'rm -rf "$HOME/.cache/uv/big"'; stub pgrep 'exit 1'
   T=$REPO/bin/kawa-tidy
 }
@@ -127,12 +127,12 @@ case_ "the home file: a POSIX shell reads it (every variable under the home, the
 for sh in sh dash; do
   command -v "$sh" >/dev/null || continue
   mkdir -p "$TMP/h-$sh"
-  o=$(env -i HOME="$TMP/h-$sh" PATH=/usr/bin:/bin "$sh" -c '. "$1"; . "$1"; echo "$CARGO_HOME|$HISTFILE|$PATH"' _ "$REPO/system/fedokawaii-home.sh")
+  o=$(env -i HOME="$TMP/h-$sh" PATH=/usr/bin:/bin "$sh" -c '. "$1"; . "$1"; echo "$CARGO_HOME|$HISTFILE|$PATH"' _ "$REPO/configs/setup/fedokawaii-home.sh")
   eq "$o" "$TMP/h-$sh/.local/share/cargo|$TMP/h-$sh/.local/state/bash/history|/usr/bin:/bin:$TMP/h-$sh/.local/share/cargo/bin"
   [[ -d $TMP/h-$sh/.local/state/python ]] && _ok || _no "the folders for the histories"
 done
 case_ "… and setup's home_env reads every variable of it (none written another way)"
-n=$(grep -c '^export ' "$REPO/system/fedokawaii-home.sh")
+n=$(grep -c '^export ' "$REPO/configs/setup/fedokawaii-home.sh")
 m=$(bash -c '. "$1/lib/common.sh" 2>/dev/null; home_env /home/x' _ "$REPO" | grep -c '^[A-Z_]*=/home/x/')
 eq "$m" "$n"
 has "$(bash -c '. "$1/lib/common.sh" 2>/dev/null; home_env /home/x' _ "$REPO")" "RUSTUP_HOME=/home/x/.local/share/rustup"

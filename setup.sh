@@ -212,8 +212,8 @@ install_toolkit() {
     write_file "$STATE_DIR/conf-from-copy.conf" 0644 <"$TOOLKIT.new/copy.conf"
     rm -rf "$TOOLKIT.new" "$TOOLKIT.old"
   fi
-  install -m 0755 "$TOOLKIT/system/fedokawaii" /usr/local/bin/fedokawaii
-  install -m 0755 "$TOOLKIT/system/fedokawaii-report" /usr/local/bin/fedokawaii-report
+  install -m 0755 "$TOOLKIT/configs/setup/fedokawaii" /usr/local/bin/fedokawaii
+  install -m 0755 "$TOOLKIT/configs/setup/fedokawaii-report" /usr/local/bin/fedokawaii-report
   restorecon -R "$TOOLKIT" /usr/local/bin/fedokawaii /usr/local/bin/fedokawaii-report 2>/dev/null || true
 }
 
@@ -717,8 +717,8 @@ EOF
 
 s_tuning() {   # an always-plugged desktop: the CPU at full speed, Wi-Fi and Bluetooth never napping
   local new=0
-  cmp -s "$REPO_DIR/system/tuned.conf" /etc/tuned/profiles/fedokawaii/tuned.conf || new=1
-  install -D -m 0644 "$REPO_DIR/system/tuned.conf" /etc/tuned/profiles/fedokawaii/tuned.conf
+  cmp -s "$REPO_DIR/configs/setup/tuned.conf" /etc/tuned/profiles/fedokawaii/tuned.conf || new=1
+  install -D -m 0644 "$REPO_DIR/configs/setup/tuned.conf" /etc/tuned/profiles/fedokawaii/tuned.conf
   systemctl enable --now tuned.service
   # (applied when it is new or another is active — not again on every run)
   if ((new)) || [[ $(tuned-adm active 2>/dev/null) != *": fedokawaii" ]]; then run tuned-adm profile fedokawaii; fi
@@ -1295,7 +1295,7 @@ s_dwl() {
 install_start_dwl() {   # the session launcher, with the keyboard from fedokawaii.conf
   install_home_env      # (it reads /etc/profile.d/fedokawaii-home.sh)
   local t; t=$(mktemp)
-  sed "s|@KB_LAYOUTS@|$KB_LAYOUTS|; s|@KB_TOGGLE@|$KB_TOGGLE|" "$REPO_DIR/system/start-dwl" >"$t"
+  sed "s|@KB_LAYOUTS@|$KB_LAYOUTS|; s|@KB_TOGGLE@|$KB_TOGGLE|" "$REPO_DIR/configs/setup/start-dwl" >"$t"
   install -m 0755 "$t" /usr/local/bin/start-dwl; rm -f "$t"
 }
 
@@ -1308,12 +1308,12 @@ s_session() {
   # greetd is enabled only in the last step, after verify.sh has passed
 }
 # lock_pam — the lock screen's password check: a wrong password said in about 0.3 s, not 2
-# (system/gtklock.pam). The file is gtklock's own, not a config file to rpm: an update of
+# (configs/setup/gtklock.pam). The file is gtklock's own, not a config file to rpm: an update of
 # gtklock writes its version back — the update and the after-dnf follow-up call this again
-lock_pam() { cmp -s "$REPO_DIR/system/gtklock.pam" /etc/pam.d/gtklock || install -m 0644 "$REPO_DIR/system/gtklock.pam" /etc/pam.d/gtklock; }
+lock_pam() { cmp -s "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock || install -m 0644 "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock; }
 greetd_config() {   # the login: the greeter, its look, and greetd pointed at our own file of it
   local t d
-  install -m 0755 "$REPO_DIR/system/kawa-greet" /usr/local/bin/
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" /usr/local/bin/
   rm -f /usr/local/bin/kawa-greeter                      # (the text login before it)
   # its look, both themes (the greeter's own user reads them): the lock screen's scene and
   # colours (lock-scene.*, the dark's flames; gtklock.css and its scroll for a login without
@@ -1336,7 +1336,7 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
   install -D -m 0644 "$REPO_DIR/art/gtklock.mo" /usr/share/locale/fk/LC_MESSAGES/gtklock.mo
   lock_pam
   # the pixel font crisp for every account (the greeter's too): /etc/fonts
-  install -m 0644 "$REPO_DIR/system/60-fedokawaii-pixel.conf" /etc/fonts/conf.d/
+  install -m 0644 "$REPO_DIR/configs/setup/60-fedokawaii-pixel.conf" /etc/fonts/conf.d/
   # greetd's own config.toml stays the package's: ours is a file of its own, and greetd is
   # pointed at it (so updates never meet a changed file, and leave no .rpmnew behind)
   write_file /etc/greetd/fedokawaii.toml <<EOF
@@ -1430,11 +1430,11 @@ s_upstream() {
   s_stoat
   s_fixer
 }
-# The local AI fixer (system/kawa-fixer, lib/update/fixer.sh): its program, and, on a machine with the card
+# The local AI fixer (configs/setup/kawa-fixer, lib/update/fixer.sh): its program, and, on a machine with the card
 # for it, its runtime and model in the user's ~/.local, checksum-pinned. A big download: never a
 # reason to stop — without it a broken config is only held and told; update and repair try again
 install_fixer() {
-  install -m 0755 "$REPO_DIR/system/kawa-fixer" "$FIXER"
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-fixer" "$FIXER"
   as_user "$FIXER" install --home "$TARGET_HOME"
 }
 s_fixer() {
@@ -1751,7 +1751,7 @@ s_yazi() {
 # alone), kawa-torrents reads it there when it searches, in memory — never in a program's
 # settings, never on a command line.
 
-prowlarr_image() { sed -n 's/^Image=//p' "$REPO_DIR/system/prowlarr.container"; }   # (the one place it is named)
+prowlarr_image() { sed -n 's/^Image=//p' "$REPO_DIR/configs/setup/prowlarr.container"; }   # (the one place it is named)
 prowlarr_key() {   # → the key, made in secrets.sh the first time (or if it is not valid)
   local sec=$TARGET_HOME/.config/fedokawaii/secrets.sh key
   as_user install -d -m 700 "$TARGET_HOME/.config/fedokawaii"
@@ -1792,9 +1792,9 @@ prowlarr_up() {
   as_user systemctl --user is-active --quiet prowlarr.service && was=1
   key=$(prowlarr_key) && [[ $key =~ ^[0-9a-f]{32}$ ]] \
     || die "Prowlarr's key could not be read or made — secrets.sh must be a plain file of yours, mode 600"
-  if ! cmp -s "$REPO_DIR/system/prowlarr.container" "$dir/prowlarr.container"; then
+  if ! cmp -s "$REPO_DIR/configs/setup/prowlarr.container" "$dir/prowlarr.container"; then
     # written by you, not by root: the folder is yours, and a link in it leads nowhere root's
-    as_user tee "$dir/prowlarr.container" <"$REPO_DIR/system/prowlarr.container" >/dev/null \
+    as_user tee "$dir/prowlarr.container" <"$REPO_DIR/configs/setup/prowlarr.container" >/dev/null \
       && as_user chmod 644 "$dir/prowlarr.container" || die "could not write $dir/prowlarr.container"
     restart=1
   fi
@@ -1999,7 +1999,7 @@ EOF
   run as_user bash "$REPO_DIR/bin/kawa-tidy" --move
   user_dirs
 }
-install_home_env() { install -D -m 0644 "$REPO_DIR/system/fedokawaii-home.sh" /etc/profile.d/fedokawaii-home.sh; }
+install_home_env() { install -D -m 0644 "$REPO_DIR/configs/setup/fedokawaii-home.sh" /etc/profile.d/fedokawaii-home.sh; }
 # user_dirs — your home's folders (lib/common.sh: HOME_DIRS), and xdg-user-dirs told: a program's
 # downloads go to ~/downloads, its pictures and videos to ~/captures. The other standard folders
 # are set to your home itself, the spec's "none", so no program makes them again; kawa-tidy takes
@@ -2098,7 +2098,7 @@ s_ssh() {
     systemctl disable --now sshd.service 2>/dev/null || true
   fi
 }
-# s_network — every door as system/net-allow.list says, and the settings around them (lib/net.sh)
+# s_network — every door as configs/setup/net-allow.list says, and the settings around them (lib/net.sh)
 s_network() { net_firewall; net_sysctl; net_dns; }
 
 s_theme() {
@@ -2244,7 +2244,7 @@ scrub_said() {   # what a scrub found, said once, only when it found something (
 # (reallocated sectors, a failing self-assessment, an NVMe critical warning) is said once, in a
 # notice kept until clicked (smart_said), long before a file is lost. Idle: it wakes every 30 min.
 s_smart() {
-  install -m 0755 "$REPO_DIR/system/kawa-smartsaid" /usr/local/sbin/kawa-smartsaid
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-smartsaid" /usr/local/sbin/kawa-smartsaid
   write_file /etc/smartmontools/smartd.conf <<'CONF'
 # installed by setup.sh — every drive, every health attribute (-a), the SMART tests' automatic
 # offline collection on (-o on), a sleeping drive left asleep (-n standby), no mail (-m <nomailer>):
@@ -2286,7 +2286,7 @@ UNIT
   systemctl enable --quiet fedokawaii-report.service
 }
 snap_hooks() {   # pre/post snapshots around every dnf transaction
-  install -m 0755 "$REPO_DIR/system/kawa-snap" /usr/local/sbin/kawa-snap
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-snap" /usr/local/sbin/kawa-snap
   write_file /etc/dnf/libdnf5-plugins/actions.d/fedokawaii-snapper.actions <<'EOF'
 # pre/post snapper snapshots around every dnf transaction (libdnf5-plugin-actions); dnf's
 # own process id is passed, so each snapshot is named by the command that made it
@@ -2296,7 +2296,7 @@ EOF
   restorecon -R /usr/local/sbin /etc/dnf
   snap_boot
 }
-# s_layout — the disk's flat layout (system/fedokawaii-split; .claude/notes/update-design.md §3):
+# s_layout — the disk's flat layout (configs/setup/fedokawaii-split; .claude/notes/update-design.md §3):
 # /home, /var/log, the updater's memory and the snapshots subvolumes of their own beside root, so
 # bringing the system back never takes them back in time. A disk still in the installer's one-
 # subvolume layout gets the split armed (after a snapshot): the next start makes it, offline,
@@ -2305,7 +2305,7 @@ EOF
 # one that made them
 s_layout() {
   local f=/var/lib/fedokawaii/split.failed st
-  install -m 0755 "$REPO_DIR/system/fedokawaii-split" /usr/local/sbin/fedokawaii-split
+  install -m 0755 "$REPO_DIR/configs/setup/fedokawaii-split" /usr/local/sbin/fedokawaii-split
   write_file /etc/systemd/system/fedokawaii-split.service <<'UNIT'
 # installed by setup.sh — the disk's flat layout, made once in systemd's offline mode
 # (systemd.offline-updates(7)): /system-update points at /var/lib/fedokawaii/split
@@ -3247,7 +3247,7 @@ r_system() {     # failed units cleared, the session's own system pieces in plac
   systemctl reset-failed || true
   install_toolkit
   install_start_dwl
-  [[ -x /usr/local/bin/kawa-greet ]] || install -m 0755 "$REPO_DIR/system/kawa-greet" /usr/local/bin/
+  [[ -x /usr/local/bin/kawa-greet ]] || install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" /usr/local/bin/
   restorecon -R /usr/local/bin /usr/local/sbin /etc/greetd 2>/dev/null || true
   [[ $(phase) != 'done' ]] || systemctl is-enabled --quiet greetd.service || systemctl enable greetd.service
   systemctl enable --now snapper-timeline.timer snapper-cleanup.timer 2>/dev/null || true

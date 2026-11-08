@@ -15,9 +15,9 @@ eq "$r" 0
 
 # a copy of the three files, changed one way at a time: the check must notice each
 copy() {
-  sandbox; W=$TMP/w; mkdir -p "$W/src/dwl" "$W/configs/home/.config/fedokawaii" "$W/bin" "$W/system"
+  sandbox; W=$TMP/w; mkdir -p "$W/src/dwl" "$W/configs/home/.config/fedokawaii" "$W/bin" "$W/configs/setup"
   cp "$REPO/src/dwl/config.h" "$W/src/dwl/"; cp "$REPO/configs/home/.config/fedokawaii/keybinds.txt" "$W/configs/home/.config/fedokawaii/"
-  cp "$REPO"/bin/kawa-* "$W/bin/"; cp "$REPO/system/fedokawaii" "$W/system/"
+  cp "$REPO"/bin/kawa-* "$W/bin/"; cp "$REPO/configs/setup/fedokawaii" "$W/configs/setup/"
   CH=$W/src/dwl/config.h KB=$W/configs/home/.config/fedokawaii/keybinds.txt
 }
 says() { has "$(python3 -I "$D/keyacts.py" "$W")" "$1"; }

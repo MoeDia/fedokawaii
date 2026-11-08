@@ -62,7 +62,7 @@ back built; rm -f "$W/usr/local/sbin/kawa-dnf-guard" "$W/etc/dnf/libdnf5-plugins
 fkh_del units "enabled fedokawaii-after-dnf.service"
 fkrun bash "$TK/verify.sh"; has "$OUT" "✘  dnf's guard: before and after every transaction"
 tk --repair
-cmp -s "$REPO/system/kawa-dnf-guard" "$W/usr/local/sbin/kawa-dnf-guard" && _ok || _no "the guard not installed"
+cmp -s "$REPO/configs/setup/kawa-dnf-guard" "$W/usr/local/sbin/kawa-dnf-guard" && _ok || _no "the guard not installed"
 grep -qx "pre_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard pre" "$W/etc/dnf/libdnf5-plugins/actions.d/fedokawaii-guard.actions" && _ok || _no "no pre action"
 grep -qx "enabled fedokawaii-after-dnf.service" "$FKH/units" && _ok || _no "the unit not enabled"
 grep -q "ExecStart=/usr/bin/bash /usr/local/lib/fedokawaii/setup.sh --after-dnf" "$W/etc/systemd/system/fedokawaii-after-dnf.service" && _ok || _no "the unit's command"

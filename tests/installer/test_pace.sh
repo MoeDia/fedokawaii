@@ -76,7 +76,7 @@ has "$G" $'/var/x\tbtrfs\tnoatime,subvol=x\t'
 eq "$(pace_fstab <<<"$G")" "$G" "a second pass changes nothing"
 
 # ── the report's rows, as checks() reads them ──
-RPT=$REPO/system/fedokawaii-report
+RPT=$REPO/configs/setup/fedokawaii-report
 row() {
   local line rest
   line=$(awk -v n="$1 | " 'index($0, n) == 1 { print; exit }' "$RPT")

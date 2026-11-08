@@ -63,7 +63,7 @@ done
 # ── the pictures ─────────────────────────────────────────────────────────────
 # (from the commit, not the working tree: the same bytes whatever lies around)
 mkdir "$work/src"
-git -C "$repo" archive "$commit" -- art system tools iso lib configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png | tar -xf - -C "$work/src"
+git -C "$repo" archive "$commit" -- art configs/setup tools iso lib configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png | tar -xf - -C "$work/src"
 python3 -B "$work/src/tools/build-iso-art.py" "$work/art" "fedokawaii $(date -u -d "@$SOURCE_DATE_EPOCH" +%Y.%m.%d) · ${commit:0:7} · Fedora $ISO_RELEASE"
 
 # reproducible <dir> <out>: a directory as a newc cpio, sorted, its times the commit's, root's
@@ -130,8 +130,8 @@ cp -a "$work/rpm/usr/lib64/plymouth/label-freetype.so" "$b/usr/lib64/plymouth/"
 for l in libply-splash-graphics libpng16 libdrm libfreetype libharfbuzz libgraphite2; do cp -a "$work/rpm/usr/lib64/$l".so* "$b/usr/lib64/"; done
 # (where the freetype label looks for its font: no text is ever drawn with it, the viewer just has to exist)
 mkdir -p "$b/usr/share/fonts"
-cp "$work/src/system/fonts/SumiUI.ttf" "$b/usr/share/fonts/Plymouth.ttf"
-cp "$work/src/system/fonts/SumiUI.ttf" "$b/usr/share/fonts/Plymouth-monospace.ttf"
+cp "$work/src/configs/setup/fonts/SumiUI.ttf" "$b/usr/share/fonts/Plymouth.ttf"
+cp "$work/src/configs/setup/fonts/SumiUI.ttf" "$b/usr/share/fonts/Plymouth-monospace.ttf"
 cp "$work/art/plymouth/"* "$b/usr/share/plymouth/themes/sumi/"
 printf '%s\n' '[Daemon]' 'Theme=sumi' 'ShowDelay=0' 'DeviceTimeout=8' >"$b/etc/plymouth/plymouthd.conf"
 ln -s sumi/sumi.plymouth "$b/usr/share/plymouth/themes/default.plymouth"

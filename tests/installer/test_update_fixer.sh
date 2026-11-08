@@ -42,7 +42,7 @@ exit 0
 EOS
   chmod 0755 "$W/usr/local/sbin/kawa-fixer"
   # (the toolkit's own copy too: the update's steps install the program again)
-  cp -a "$W/usr/local/sbin/kawa-fixer" "$W$TK/system/kawa-fixer"
+  cp -a "$W/usr/local/sbin/kawa-fixer" "$W$TK/configs/setup/kawa-fixer"
 }
 FOOTRED='foot does not take its config — err: foot.ini:5: [main].utempter: not a valid option'
 fixer_set() { back built; reset_calls; stand_in; fkh fixer-says "$1"
@@ -211,7 +211,7 @@ m.LOAD_S = 10
 sys.argv = ["kawa-fixer"] + sys.argv[1:]
 sys.exit(m.main())
 PINEOF
-cp "$REPO/system/kawa-fixer" "$W/var/tmp/fxcase/kawa-fixer"
+cp "$REPO/configs/setup/kawa-fixer" "$W/var/tmp/fxcase/kawa-fixer"
 fk chown -R fkuser:fkuser /home/fkuser/.local /home/fkuser/.config
 fkrun env KAWA_FIXER_SYSFS=/var/tmp/fxsys python3 -B -I /var/tmp/fxcase/pinned run /var/tmp/fxcase/case.json --out /var/tmp/fxcase/out.json --log /var/tmp/fxcase/log
 eq "$RC" 0 "$OUT"; eq "$(jq -r .verdict "$W/var/tmp/fxcase/out.json")" fixed "$(jq -r .reason "$W/var/tmp/fxcase/out.json")"
@@ -223,6 +223,6 @@ eq "$(find "$W/run/fedokawaii" -maxdepth 1 -name 'fixer.*' 2>/dev/null | wc -l)"
 
 case_ "the toolkit puts the program in place, and the kept edits go over what theme.sh renders"
 back built
-has "$(cat "$REPO/setup.sh")" 'install -m 0755 "$REPO_DIR/system/kawa-fixer" "$FIXER"'
+has "$(cat "$REPO/setup.sh")" 'install -m 0755 "$REPO_DIR/configs/setup/kawa-fixer" "$FIXER"'
 has "$(cat "$REPO/theme.sh")" 'fix_kept "$dst" "$tmp"'
 done_

@@ -373,10 +373,10 @@ home_folder() {
   for e in "${HOME_DIRS[@]}" "${HOME_MOVES[@]%%[/|]*}" Documents Music Drives; do [[ $1 == "$e" ]] && return 0; done
   return 1
 }
-# home_env HOME → NAME=VALUE, one a line: the variables of system/fedokawaii-home.sh (the XDG
+# home_env HOME → NAME=VALUE, one a line: the variables of configs/setup/fedokawaii-home.sh (the XDG
 # folders, CARGO_HOME, the history files…) for that home — what every shell and the session
 # have, so a program setup runs as you (rustup, npm, uv) puts its files where yours would
-HOME_ENV_FILE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/system/fedokawaii-home.sh
+HOME_ENV_FILE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/configs/setup/fedokawaii-home.sh
 home_env() {
   local h=${1//|/\\|}
   sed -n 's|^export \([A-Z_][A-Z0-9_]*\)="\$HOME/\([^"]*\)".*|\1='"${h//&/\\&}"'/\2|p' "$HOME_ENV_FILE"

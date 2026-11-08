@@ -230,7 +230,7 @@ section "upkeep (fedokawaii · Super+U)"
 TK=/usr/local/lib/fedokawaii
 check "the toolkit: root's own copy, writable by root alone" \
   bash -c 'test -f "$1/setup.sh" && test -z "$(find "$1" \( ! -user root -o \( ! -type l -perm /022 \) \) -print -quit)"' _ "$TK"
-check "the control: fedokawaii is the toolkit's"         cmp -s "$TK/system/fedokawaii" /usr/local/bin/fedokawaii
+check "the control: fedokawaii is the toolkit's"         cmp -s "$TK/configs/setup/fedokawaii" /usr/local/bin/fedokawaii
 # every dnf transaction checked before it runs and followed up after it (lib/guard.sh) —
 # finalize puts the guard in place (after setup's last dnf runs): not looked for before it
 if ((PRE == 0)); then
@@ -418,13 +418,13 @@ check "greetd reads fedokawaii.toml"                   bash -c 'systemctl cat gr
 # splash has gone, never taking the screen from it: setup.sh's greetd_config)
 check "greetd owns tty1 and takes the screen from the splash with no black between (its drop-in)" bash -c 'u=$(systemctl cat greetd.service) && grep -qE "^Conflicts=.*getty@tty1\.service" <<<"$u" && ! grep -qE "^Conflicts=.*plymouth-quit" <<<"$u" && grep -qE "^After=.*plymouth-quit-wait\.service" <<<"$u" && systemctl cat plymouth-quit.service | grep -qx "ExecStart=-/usr/bin/plymouth quit --retain-splash"'
 check "a login screen that cannot start is said on tty1, not a black screen (greetd's OnFailure)" bash -c 'systemctl cat greetd.service | grep -qx "OnFailure=fedokawaii-login-failed.service" && grep -q "The login screen could not start" /etc/systemd/system/fedokawaii-login-failed.service'
-check "the health report (fedokawaii-report) is the toolkit's" cmp -s "$TK/system/fedokawaii-report" /usr/local/bin/fedokawaii-report
+check "the health report (fedokawaii-report) is the toolkit's" cmp -s "$TK/configs/setup/fedokawaii-report" /usr/local/bin/fedokawaii-report
 ((PRE)) || check "the health report runs once, on the first start"  systemctl is-enabled --quiet fedokawaii-report.service   # (finalize enables it)
 check "the login screen (kawa-greet) installed"          test -x /usr/local/bin/kawa-greet
 check "the login screen's look, both themes (/usr/local/share/fedokawaii/greeter)" bash -c 'for t in dark light; do d=/usr/local/share/fedokawaii/greeter/$t; for f in gtklock.css lock-scroll.png lock-fibre.png lock-scene.png lock-scene.txt lock-flame.png; do [[ -s $d/$f ]] || exit 1; done; done'
 check "the login screen follows your theme (/var/lib/fedokawaii-greeter is yours)" test "$(stat -c %U /var/lib/fedokawaii-greeter 2>/dev/null)" = "$TARGET_USER"
 check "the pixel font crisp for every account (/etc/fonts/conf.d)" test -s /etc/fonts/conf.d/60-fedokawaii-pixel.conf
-check "the lock says a wrong password in about 0.3 s (/etc/pam.d/gtklock)" cmp -s "$REPO_DIR/system/gtklock.pam" /etc/pam.d/gtklock
+check "the lock says a wrong password in about 0.3 s (/etc/pam.d/gtklock)" cmp -s "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock
 check "the lock screen's words (\"wrong password\", without its module)" cmp -s "$REPO_DIR/art/gtklock.mo" /usr/share/locale/fk/LC_MESSAGES/gtklock.mo
 # the notices: the desktop's mako (setup.sh: build_mako — src/mako/mako.patch, the pinned tag),
 # which ~/.config/mako/config needs (its options are not Fedora's mako's); Fedora's unit runs it
@@ -499,7 +499,7 @@ check "no wait for the network at a start (NetworkManager-wait-online off)" \
 check "Btrfs mounted noatime (fstab)"                    bash -c '! awk '\''!/^[[:space:]]*#/ && $3 == "btrfs" && $4 !~ /(^|,)noatime(,|$)/ { bad = 1 } END { exit !bad }'\'' /etc/fstab'
 check "the journal at most 500 MB, crash dumps at most 1 GB" \
   bash -c "grep -qx 'SystemMaxUse=500M' /etc/systemd/journald.conf.d/40-fedokawaii.conf && grep -qx 'MaxUse=1G' /etc/systemd/coredump.conf.d/40-fedokawaii.conf"
-check "programs keep their files in place (/etc/profile.d/fedokawaii-home.sh)" cmp -s "$REPO_DIR/system/fedokawaii-home.sh" /etc/profile.d/fedokawaii-home.sh
+check "programs keep their files in place (/etc/profile.d/fedokawaii-home.sh)" cmp -s "$REPO_DIR/configs/setup/fedokawaii-home.sh" /etc/profile.d/fedokawaii-home.sh
 # (a standard folder with something in it is yours: it may keep its name, setup's user_dirs)
 check "your home's folders are in place, and no other made for nothing (xdg-user-dirs)" \
   bash -c 'h=$1; shift; while (($#)); do v=$(sed -n "s/^XDG_${1%%:*}_DIR=\"\(.*\)\"\$/\1/p" "$h/.config/user-dirs.dirs"); v=${v/#\$HOME/$h}; v=${v%/}
@@ -518,7 +518,7 @@ prowlarr_get() {   # prowlarr_get PATH — the key goes to curl on stdin, never 
 # (tested here, in this shell: the key never goes on a command line)
 if [[ $pkey =~ ^[0-9a-f]{32}$ ]]; then pass "Prowlarr key in secrets.sh (PROWLARR_API_KEY)"
 else fail "Prowlarr key in secrets.sh (PROWLARR_API_KEY)" "missing or not 32 hex characters — repair makes one"; fi
-check "Prowlarr container file current"                cmp -s "$REPO_DIR/system/prowlarr.container" "$TARGET_HOME/.config/containers/systemd/prowlarr.container"
+check "Prowlarr container file current"                cmp -s "$REPO_DIR/configs/setup/prowlarr.container" "$TARGET_HOME/.config/containers/systemd/prowlarr.container"
 # Its start waits for nothing online: quadlet's default dependency on podman's
 # podman-user-wait-network-online.service polls the system's network-online.target, which no
 # unit pulls in on this desktop's boots — 90 s, then a failed start ([Quadlet]
@@ -540,12 +540,12 @@ check "Prowlarr answers on 127.0.0.1:9696"             U curl -fsS --max-time 5 
 check "Prowlarr takes the key from secrets.sh"         prowlarr_get health
 # no login: it answers on this computer only, so its page opens with nothing asked —
 # authentication "external" (the container file), and its page itself, not a sign-in
-pauth=$(prowlarr_get system/status 2>/dev/null | jq -r '.authentication // empty' 2>/dev/null) || pauth=""
+pauth=$(prowlarr_get configs/setup/status 2>/dev/null | jq -r '.authentication // empty' 2>/dev/null) || pauth=""
 pcode=$(U curl -s --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:9696/ 2>/dev/null) || pcode=""
 if [[ $pauth == external && $pcode == 200 ]]; then pass "Prowlarr's page opens with no login (it answers on 127.0.0.1 only)"
 else fail "Prowlarr's page opens with no login" "authentication: ${pauth:-?}, its page answered ${pcode:-nothing} — repair puts the current container file in"; fi
 check "Prowlarr's files are yours (~/.config/prowlarr)" bash -c '[[ -d $1 && -z $(find "$1" ! -user "$2" -print -quit) ]]' _ "$TARGET_HOME/.config/prowlarr" "$TARGET_USER"
-# the usual public indexers setup adds (system/prowlarr-indexers.py): each there, by its
+# the usual public indexers setup adds (configs/setup/prowlarr-indexers.py): each there, by its
 # definition (switched off by you counts: yours to decide)
 ix_want=$(sed -n 's/^INDEXERS = \[\(.*\)/\1/p; /^            (/p' "$REPO_DIR/configs/home/.local/lib/fedokawaii/kawa-torrents/prowlarr.py" | grep -o '("[A-Za-z0-9]*"' | tr -d '("' | tr '[:upper:]' '[:lower:]' | sort)
 ix_have=$(prowlarr_get indexer 2>/dev/null | jq -r '.[].definitionName // empty' 2>/dev/null | tr '[:upper:]' '[:lower:]' | sort)
@@ -564,7 +564,7 @@ if [[ $(stat -f -c %T "$TARGET_HOME") == btrfs ]]; then
 fi
 
 # ── the network ──────────────────────────────────────────────────────────────
-section "the network (system/net-allow.list)"
+section "the network (configs/setup/net-allow.list)"
 # the firewall against the list, saved and running: a difference is named, and fails
 netw=$(net_firewall_wrong)
 if [[ -z $netw ]]; then pass "the firewall: only the list's doors (world: $(net_doors world | paste -sd' ' -) · LAN: $(net_doors lan | paste -sd' ' -))"
@@ -579,7 +579,7 @@ else while IFS= read -r l; do fail "names: $l" "repair puts it back"; done <<<"$
 # (a stray socket is behind the firewall all the same: said, never a failure — any program may open one)
 netw=$(net_strays)
 if [[ -z $netw ]]; then pass "what listens: only the list's doors"
-else warn "listening, not on the list: $(paste -sd' ' - <<<"$netw")" "the firewall keeps these closed; add a door to system/net-allow.list only if one is meant"; fi
+else warn "listening, not on the list: $(paste -sd' ' - <<<"$netw")" "the firewall keeps these closed; add a door to configs/setup/net-allow.list only if one is meant"; fi
 [[ $(sysctl -n net.ipv4.ip_forward 2>/dev/null) == 0 && $(sysctl -n net.ipv6.conf.all.forwarding 2>/dev/null) == 0 ]] \
   && pass "no forwarding: this machine is no router" \
   || warn "forwarding is on" "a program turned it on; the firewall still forwards nothing"

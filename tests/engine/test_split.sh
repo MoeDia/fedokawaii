@@ -16,7 +16,7 @@ fresh() {   # a Fedora layout: root with /home (his file), /var/log, the snapsho
   printf 'UUID=ab12\t/\tbtrfs\tsubvol=root,compress=zstd:1\t0 0\nUUID=cd34 /boot xfs defaults 0 0\n' >"$T/root/etc/fstab"
   # (subvolumes: folders whose inode is in REG — a rename keeps it, as Btrfs does)
   : >"$REG"; : >"$REG.ro"; for d in "$T/root" "$T/root/.snapshots" "$T/root/.snapshots/1/snapshot"; do stat -c %i "$d" >>"$REG"; done
-  pointed "$REPO/system/fedokawaii-split" "$STUBS/fedokawaii-split" \
+  pointed "$REPO/configs/setup/fedokawaii-split" "$STUBS/fedokawaii-split" \
     's|\[\[ \$EUID -eq 0 \]\]|[[ ${FK_EUID:-0} -eq 0 ]]|' \
     "s|^D=/var/lib/fedokawaii/split |D=$D |" "s|^F=/var/lib/fedokawaii/split.failed |F=$TMP/split.failed |" \
     "s|^top=/run/fedokawaii-split/top |top=$T |" "s|/system-update|$TMP/system-update|g" \

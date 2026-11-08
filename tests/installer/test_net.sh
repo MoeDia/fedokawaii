@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/installer/test_net.sh — every door of the machine (T39): system/net-allow.list makes the
+# tests/installer/test_net.sh — every door of the machine (T39): configs/setup/net-allow.list makes the
 # firewall (lib/net.sh), and verify holds the machine against it. setup's steps in the fake
 # machine: the files as the list says, a reload only when something changed, a refused file
 # leaving the old ones in place; SSH only with a key; no rule of its own in a zone;
@@ -25,8 +25,8 @@ while IFS=' ' read -r p w when rest; do
   [[ $w == @(world|lan|local|shut) ]] && _ok || _no "$p: $w is no place"
   [[ $when == @(always|ssh|remote) ]] && _ok || _no "$p: $when is no condition"
   [[ -n $rest ]] && _ok || _no "$p has no reason"
-done < <(grep '^[0-9]' "$REPO/system/net-allow.list")
-eq "$(grep -v '^#' "$REPO/system/net-allow.list" | grep -c 'world')" 2 "two world doors, torrents' alone: a new one is a decision, and this test says so"
+done < <(grep '^[0-9]' "$REPO/configs/setup/net-allow.list")
+eq "$(grep -v '^#' "$REPO/configs/setup/net-allow.list" | grep -c 'world')" 2 "two world doors, torrents' alone: a new one is a decision, and this test says so"
 
 case_ "a machine that never had our firewall (Fedora Server's default zone, its stock open services): made in one step, one reload, every door as the list says"
 back built
@@ -106,16 +106,16 @@ echo 1 >"$FKH/rc-sshd-t"; : >"$CALLS"; sshstep; eq "$RC" 1 "sshd -t refused"; ha
 case_ "the kernel's settings: the file in place and in force at once; the names: over TLS, nothing from the router, no LLMNR, no mDNS; once"
 back built
 rm -f "$W/etc/sysctl.d/60-fedokawaii-net.conf" "$W/etc/systemd/resolved.conf.d/90-fedokawaii.conf" "$FKH/sysctl-now"
-: >"$CALLS"; step net_sysctl; eq "$RC" 0 "$OUT"; cmp -s "$REPO/system/sysctl-net.conf" "$W/etc/sysctl.d/60-fedokawaii-net.conf" && _ok || _no "the file"
+: >"$CALLS"; step net_sysctl; eq "$RC" 0 "$OUT"; cmp -s "$REPO/configs/setup/sysctl-net.conf" "$W/etc/sysctl.d/60-fedokawaii-net.conf" && _ok || _no "the file"
 called 'sysctl\] -q -p /etc/sysctl.d/60-fedokawaii-net.conf'
 has "$(cat "$W/etc/NetworkManager/conf.d/91-fedokawaii-net.conf")" "connection.mptcp-flags=1" "NetworkManager would loosen the strict path check"
 : >"$CALLS"; step net_dns; eq "$RC" 0 "$OUT"; called 'systemctl\] try-reload-or-restart systemd-resolved.service'
 d=$(cat "$W/etc/systemd/resolved.conf.d/90-fedokawaii.conf")
 for l in 'DNSOverTLS=opportunistic' 'Domains=~.' 'LLMNR=no' 'MulticastDNS=no' 'cloudflare-dns.com' 'dns.quad9.net' '2606:4700:4700::1111'; do has "$d" "$l"; done
-cmp -s "$REPO/system/kawa-names" "$W/etc/NetworkManager/dispatcher.d/60-fedokawaii-names" && [[ -x $W/etc/NetworkManager/dispatcher.d/60-fedokawaii-names ]] && _ok || _no "the dispatcher's script"
+cmp -s "$REPO/configs/setup/kawa-names" "$W/etc/NetworkManager/dispatcher.d/60-fedokawaii-names" && [[ -x $W/etc/NetworkManager/dispatcher.d/60-fedokawaii-names ]] && _ok || _no "the dispatcher's script"
 : >"$CALLS"; step net_dns; eq "$RC" 0; not_called 'try-reload-or-restart'
 
-case_ "a network that lets no outside DNS through (system/kawa-names): the network's own DNS takes over, its domains kept, and gives the names back the moment a provider can be reached"
+case_ "a network that lets no outside DNS through (configs/setup/kawa-names): the network's own DNS takes over, its domains kept, and gives the names back the moment a provider can be reached"
 back built
 # (the fake machine's sleep returns at once: a provider's port is waited for by connecting to it)
 LISTEN='p=$(python3 -I -c "import socket; s=socket.socket(); s.bind((\"127.0.0.1\",0)); print(s.getsockname()[1])")

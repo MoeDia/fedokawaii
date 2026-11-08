@@ -38,7 +38,7 @@ read_conf "$TK/fedokawaii.conf"
 
 section "the toolkit's scripts"
 bad=()
-for f in "$TK"/setup.sh "$TK"/theme.sh "$TK"/verify.sh "$TK"/check.sh "$TK"/fedokawaii.sh "$TK"/lib/*.sh "$TK"/lib/*/*.sh "$TK"/system/fedokawaii "$TK"/system/fedokawaii-report "$TK"/tools/*.sh "$TK"/tools/check-packages; do
+for f in "$TK"/setup.sh "$TK"/theme.sh "$TK"/verify.sh "$TK"/check.sh "$TK"/fedokawaii.sh "$TK"/lib/*.sh "$TK"/lib/*/*.sh "$TK"/configs/setup/fedokawaii "$TK"/configs/setup/fedokawaii-report "$TK"/tools/*.sh "$TK"/tools/check-packages; do
   [[ -f $f ]] || continue; bash -n "$f" 2>/dev/null || bad+=("${f#"$TK/"}")
 done
 if ((${#bad[@]})); then fail "scripts that do not parse" "${bad[*]} — fedokawaii repair puts the toolkit back"; else pass "every script parses"; fi

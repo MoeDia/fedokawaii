@@ -117,7 +117,7 @@ ok = w.run_pam(sys.argv[5], said.append)
 t.join(2)
 print(json.dumps({"ok": ok, "said": said, "asked": log}, ensure_ascii=False))
 EOF
-drive() { python3 -I "$G/drive.py" "$REPO/system/kawa-greet" "$TMP/theme" pam "$1" "$2"; }
+drive() { python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" pam "$1" "$2"; }
 field() { python3 -I -c 'import json, sys; print(json.dumps(json.load(sys.stdin)[sys.argv[1]], ensure_ascii=False))' "$1"; }
 SECRET='{"type":"auth_message","auth_message_type":"secret","auth_message":"Password: "}'
 OK='{"type":"success"}'
@@ -152,29 +152,29 @@ eq "$(field said <<<"$out")" '["could not start"]'
 has "$(field asked <<<"$out")" '{"type": "cancel_session"}'
 
 case_ "its theme: the one you last had (kawa-theme notes it); before your first login, dark"
-th() { python3 -I "$G/drive.py" "$REPO/system/kawa-greet" "$TMP/theme" theme; }
+th() { python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" theme; }
 rm -f "$TMP/theme"; eq "$(th)" dark
 echo light >"$TMP/theme"; eq "$(th)" light
 echo dark >"$TMP/theme"; eq "$(th)" dark
 echo '../../etc' >"$TMP/theme"; eq "$(th)" dark "a name that is not a theme: dark, never a path"
 
 case_ "the gate (the owner, 4 Nov: \"a secret key opens his mouth; he closes it like he ate the password\"): shut, every key is nothing; Tab opens it; open, keys type and an empty Enter tries nothing; Enter shuts it and only then tries; Esc shuts it, the line cleared"
-eq "$(python3 -I "$G/drive.py" "$REPO/system/kawa-greet" "$TMP/theme" gate)" \
+eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" gate)" \
   "('a shut', True, 0) | ('enter shut', True, 0) | ('tab', True, 1) | ('opened', 2, 4) | ('a open', False, 2) | ('empty enter open', True, 2) | ('enter', True, 3, ['pw']) | ('eaten', 0, 0, ['pw']) | ('tab again', True, 1) | ('esc', True, 3, \"''\") | ('shut', 0, 0)"
 case_ "the wake guard: asleep, and 2 s after waking, keys and clicks only wake; an empty Enter is never a try"
-eq "$(python3 -I "$G/drive.py" "$REPO/system/kawa-greet" "$TMP/theme" guard)" \
+eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" guard)" \
   "awake a: False | empty enter: True | enter with a password: False | asleep enter: True | just woke enter: True | just woke release: True | 2 s later enter: False"
-grep -qF '"PrepareForSleep"' "$REPO/system/kawa-greet" && _ok || _no "the greeter does not hear of a sleep"
+grep -qF '"PrepareForSleep"' "$REPO/configs/setup/kawa-greet" && _ok || _no "the greeter does not hear of a sleep"
 
 case_ "the lock's twin: the same scene (lock-scene.txt and its pictures, both moods), all of it on the screen, centred — no date, no time, no keys"
-eq "$(python3 -I "$G/drive.py" "$REPO/system/kawa-greet" "$TMP/theme" scene "$REPO/configs/home/.local/share/fedokawaii")" \
+eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$REPO/configs/home/.local/share/fedokawaii")" \
   "dark 1920 1080 7 2 2 1920 (1.0, 0, 0) (0.7111111111111111, 0, 0) (0.6666666666666666, 0, 40)
 light 1920 1080 8 2 2 1920 (1.0, 0, 0) (0.7111111111111111, 0, 0) (0.6666666666666666, 0, 40)"
 case_ "…markscale read from the scene, as the lock reads it"
 mkdir -p "$TMP/ms"; cp -r "$REPO/configs/home/.local/share/fedokawaii/dark" "$REPO/configs/home/.local/share/fedokawaii/light" "$TMP/ms/"
 for t in dark light; do sed -i "/^markscale /d" "$TMP/ms/$t/lock-scene.txt"; echo "markscale 3" >>"$TMP/ms/$t/lock-scene.txt"; done
-has "$(python3 -I "$G/drive.py" "$REPO/system/kawa-greet" "$TMP/theme" scene "$TMP/ms")" "dark 1920 1080 7 3 2 1920"
-g=$REPO/system/kawa-greet
+has "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$TMP/ms")" "dark 1920 1080 7 3 2 1920"
+g=$REPO/configs/setup/kawa-greet
 lacks "$(cat "$g")" 'Gtk.Button(' "no keys"; lacks "$(cat "$g")" 'strftime' "no date or time"
 grep -q 'self.get_style_context().add_class("kawa")' "$g" && _ok || _no "its window not marked: gtklock.css would show the line"
 grep -q 'threading.Thread(target=self.check' "$g" && _ok || _no "the check on the screen's own thread: the flames would stop while greetd answers"

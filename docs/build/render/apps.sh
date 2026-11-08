@@ -176,7 +176,7 @@ for_window [app_id="^brave"] floating enable, resize set 1284 804, move position
 EOF
   install -d -m 755 "$SH/opt" "$SH/mpv" "$SH/torrra-venv" "$SH/brave" "$SH/bin" "$SH/share-bin"
   # torrra's wrapper, as setup.sh installs it (/usr/local/bin/kawa-torrra)
-  install -m 755 "$REPO/system/kawa-torrra" "$SH/bin/kawa-torrra"
+  install -m 755 "$REPO/configs/setup/kawa-torrra" "$SH/bin/kawa-torrra"
   # the screen-share menu's two monitors (the input names DP-1 and HDMI-A-1): wlr-randr
   # answering for them, as on a two-monitor machine
   cat >"$SH/share-bin/wlr-randr" <<'EOF'
@@ -396,7 +396,7 @@ demo_repo() {   # (replaces shoot.sh's) ~/repos/fedokawaii with a history: the r
   g init -q -b main
   ci "2026-09-01T21:14:00+04:00" "fedokawaii: setup.sh, the package list, the menu" \
      setup.sh fedokawaii.sh fedokawaii.conf PACKAGES.md README.md lib check.sh
-  ci "2026-09-03T22:40:00+04:00" "dwl: config.h, the patch and start-dwl" src/dwl system/start-dwl system/tuned.conf
+  ci "2026-09-03T22:40:00+04:00" "dwl: config.h, the patch and start-dwl" src/dwl configs/setup/start-dwl configs/setup/tuned.conf
   ci "2026-09-06T10:05:00+04:00" "theme.sh: configs, palettes, dark and light" theme.sh tools art configs
   ci "2026-09-09T19:31:00+04:00" "bin: the kawa-* menus and bar helpers" bin/kawa-{menu,quick,power,audio,volume,brightness,calendar,help,osd,mem,cell,tag,dwlstatus,nowplaying,display,clip,lock,term} bin/fetch
   g checkout -q -b wallpaper
@@ -406,11 +406,11 @@ demo_repo() {   # (replaces shoot.sh's) ~/repos/fedokawaii with a history: the r
   ci "2026-09-13T09:20:00+04:00" "kawa-weather: wttr.in in the bar" bin/kawa-weather
   gd="2026-09-14T11:02:00+04:00" g merge -q --no-ff -m "Merge branch 'wallpaper'" wallpaper
   ci "2026-09-18T18:44:00+04:00" "kawa-share, kawa-screenshot: screen sharing and grabs" bin/kawa-share bin/kawa-screenshot src/kawa-clipkeep
-  ci "2026-09-22T21:07:00+04:00" "system: the greeter, snapshots around dnf" system/kawa-greet system/kawa-snap
+  ci "2026-09-22T21:07:00+04:00" "system: the greeter, snapshots around dnf" configs/setup/kawa-greet configs/setup/kawa-snap
   ci "2026-10-02T20:30:00+04:00" "verify.sh: check every phase and the theme" verify.sh
   ci "2026-10-08T22:15:00+04:00" "docs: the handbook (markdown + PDF)" docs bin/brave-origin
   g checkout -q -b torrra
-  ci "2026-10-10T19:55:00+04:00" "torrra: kawa-torrra and a Prowlarr container" system/kawa-torrra system/kawa-torrra.profile.sh system/prowlarr.container
+  ci "2026-10-10T19:55:00+04:00" "torrra: kawa-torrra and a Prowlarr container" configs/setup/kawa-torrra configs/setup/kawa-torrra.profile.sh configs/setup/prowlarr.container
   g checkout -q main
   # whatever the steps above did not name (helpers added since: books, notes, …), so the
   # work in progress below is all the Files panel shows
@@ -800,7 +800,7 @@ EOF
 export PATH="$sb:\$PATH"
 exec bash "$SH/fedokawaii"
 EOF
-  install -m 755 "$REPO/system/fedokawaii" "$SH/fedokawaii"
+  install -m 755 "$REPO/configs/setup/fedokawaii" "$SH/fedokawaii"
   chmod 755 "$sb"/*; chmod -R a+rX "$sb"
   k kawa-term --float --once system system 100x27 -- "$sb/menu" >"$LT/system.log" 2>&1 &   # (as fedokawaii --window)
   pid=$!

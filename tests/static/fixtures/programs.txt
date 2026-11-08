@@ -15,7 +15,7 @@
 #   built     NAME      setup.sh or theme.sh builds or installs it (NAME: what they call it)
 #   optional  -         installed by nothing on purpose: every call must be guarded
 #                       (command -v, or a fallback after ||)
-# The desktop's own programs (bin/, system/) need no line.
+# The desktop's own programs (bin/, configs/setup/) need no line.
 #
 # Package → file: mdapi.fedoraproject.org/f45/files/<package> (checked 2026-10-16 where it
 # says "f45"); @core: comps "Minimal Install" = core (+ its defaults), checked against

@@ -4,7 +4,7 @@ click or press, done again and again (10 times; the heavy ones fewer), judged on
 percentile and the spread, never on one lucky sample. The health report's PERF-09 runs it in
 the running session, alone (nothing else of the report running):
 
-    python3 /usr/local/lib/fedokawaii/system/fedokawaii-latency [--quick | --full]
+    python3 /usr/local/lib/fedokawaii/configs/setup/fedokawaii-latency [--quick | --full]
 
 The ordinary report times a fast subset (about 15 s): a click on the bar, a volume key, the
 hotkey toggles, the terminal, neovim, the fzf screens' lists, a notice, and what the desktop

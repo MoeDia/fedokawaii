@@ -6,7 +6,7 @@
 #                  wlroots in Fedora never touches it. What the copy and dwl load from Fedora
 #                  (libinput, xkbcommon, Wayland, pixman, libseat, libdrm, Mesa's gbm…) is
 #                  recorded (NEEDS); a transaction that would take one of them for good is
-#                  stopped before it runs (system/kawa-dnf-guard); one Fedora rebuilt wlroots
+#                  stopped before it runs (configs/setup/kawa-dnf-guard); one Fedora rebuilt wlroots
 #                  for is let through, and the copy taken again from the rebuild right after
 #                  (wlr_sound), dwl relinked (r_dwl). After every transaction dwl is started
 #                  once, headless, to prove it starts (dwl_starts) — not only that it links.
@@ -69,10 +69,10 @@ needs_record() {
 
 # guard_hooks — the guard before and after every dnf transaction, its unit, its records
 guard_hooks() {
-  install -m 0755 "$REPO_DIR/system/kawa-dnf-guard" /usr/local/sbin/kawa-dnf-guard
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-dnf-guard" /usr/local/sbin/kawa-dnf-guard
   write_file "$GUARD_ACTIONS" <<'EOF'
 # installed by setup.sh — every dnf transaction checked before it runs and followed up after
-# it (system/kawa-dnf-guard; handbook: "Updates that cannot break the desktop"). Read before
+# it (configs/setup/kawa-dnf-guard; handbook: "Updates that cannot break the desktop"). Read before
 # fedokawaii-snapper.actions: a transaction the guard stops leaves no snapshot behind. (No
 # raise_error: a guard that fails on its own lets the transaction through — never holds it.)
 pre_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard pre

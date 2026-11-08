@@ -4,7 +4,7 @@
 #   python   every Python program of ours (tracked *.py and python shebangs) compiled by the VM's
 #            python3 with warnings as errors, and each module they import loaded with
 #            DeprecationWarning as an error — a fresh interpreter a module
-#   fonts    our families as fontconfig answers them (system/60-fedokawaii-pixel.conf, the home's
+#   fonts    our families as fontconfig answers them (configs/setup/60-fedokawaii-pixel.conf, the home's
 #            fonts.conf): Sumi UI and the icons themselves, Sumi Term and monospace → UDEV Gothic NF,
 #            sans-serif → Noto Sans; Sumi UI drawn without smoothing
 #   tty1     no kmscon on tty1 (setup resumes on tty1: its autologin is a getty's)
@@ -81,7 +81,7 @@ else say red "fonts: $(diff <(printf '%s\n' "$want") "$out/fonts.txt" | grep '^>
 t=$(run 'pgrep -a kmscon; systemctl is-active kmsconvt@tty1.service 2>/dev/null; true' 2>&1)
 if grep -q 'tty1\|^active' <<<"$t"; then say red "tty1: kmscon there — $t"; else say ok "tty1: no kmscon on it"; fi
 
-# prowlarr — on demand, as kawa-prowlarr starts it (system/prowlarr.container: no [Install])
+# prowlarr — on demand, as kawa-prowlarr starts it (configs/setup/prowlarr.container: no [Install])
 p=$(run 'systemctl --user start prowlarr.service || exit 1
   for i in $(seq 120); do curl -fsS -o /dev/null --max-time 2 http://127.0.0.1:9696/ping && { echo "up in ${i} s"; break; }; sleep 1; done
   systemctl --user stop prowlarr.service' 2>&1)

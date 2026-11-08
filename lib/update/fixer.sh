@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # lib/update/fixer.sh — the local AI fixer's place in the update (.claude/notes/update-design.md §4.5,
-# system/kawa-fixer): before a culprit bisection found is held, a failure of a config of ours goes
+# configs/setup/kawa-fixer): before a culprit bisection found is held, a failure of a config of ours goes
 # to the model on this PC's own card — in a copy of the system with the culprit in, and a copy of
 # the home, never the real ones. Its edit counts only if the program's own check and all of the
 # candidate's checks then pass; it waits in UP_FIXNEW until the package itself is in, then is kept

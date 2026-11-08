@@ -15,7 +15,7 @@ optional: no
 
 Your PC has an address the whole internet can reach (its public IPv6 address), so what stands
 between it and the world is the firewall. Nothing is open by accident here: every door is one line
-of one file (`system/net-allow.list`), the firewall is made from that file, and `verify` fails if
+of one file (`configs/setup/net-allow.list`), the firewall is made from that file, and `verify` fails if
 the two ever differ.
 
 | Who knocks | What they meet |
