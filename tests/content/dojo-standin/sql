@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/sql [CMD…] — CMD (default: psql reading SQL from stdin) in a fresh PostgreSQL in
+# the dojo's own image, as the box runs it: user dojo, database dojo, PGHOST/PGUSER/PGDATABASE set, the
+# current folder mounted at its own path, no network. psql's aligned tables pad lines with spaces the eye
+# never sees, and the blank line after the last table: they are cut, so a ```output is written as read. The
+# suite's throw-away home hides the image: podman looks in the real home's store and runtime folder (a --rm container, gone after).
+set -u
+export HOME XDG_RUNTIME_DIR=/run/user/$(id -u); HOME=$(getent passwd "$(id -u)" | cut -d: -f6)
+unset XDG_DATA_HOME XDG_CONFIG_HOME
+IMAGE=localhost/dojo:f$(. /etc/os-release; echo "$VERSION_ID")
+podman --log-level=error image exists "$IMAGE" || { echo "dojo-standin: $IMAGE is not built (dojo build)" >&2; exit 1; }
+(($#)) || set -- psql -X -q -v ON_ERROR_STOP=1 -f -
+podman --log-level=error run --rm -i --network=none --userns=keep-id --user "$(id -u):$(id -g)" \
+  -e PGHOST=127.0.0.1 -e PGUSER=dojo -e PGDATABASE=dojo -v "$PWD:$PWD:Z" -w "$PWD" "$IMAGE" \
+  bash -c 'D=/tmp/pg
+    initdb -D $D --auth=trust --username=dojo >/dev/null \
+      && pg_ctl -D $D -l /tmp/pg.log -o "-c listen_addresses=127.0.0.1 -c unix_socket_directories=/tmp" -w start >/dev/null \
+      && createdb dojo || { cat /tmp/pg.log >&2; exit 1; }
+    "$@"' sql "$@" | sed -e 's/ *$//' -e '${/^$/d}'
+exit "${PIPESTATUS[0]}"

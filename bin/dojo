@@ -11,7 +11,8 @@
 #   dojo run [-t SEC] [--] CMD…   run CMD in the box, in the current folder (under ~/dojo); stops
 #                        after SEC seconds (default 120: the checkers' limit)
 #   dojo db              start PostgreSQL inside the box (127.0.0.1:5432, user dojo, no password
-#                        needed from inside; the data lives in the box, reset drops it)
+#                        needed from inside; plain psql there reaches it; the data lives in the
+#                        box, reset drops it)
 #   dojo open [PORT]     open http://localhost:PORT (default 8000) in Helium
 #   dojo status          what is built and running, in a few lines
 #   dojo doctor          check the box, the database and the mounts; fix what it can, say what it did
@@ -82,6 +83,7 @@ start() {
     --cap-drop=all --security-opt no-new-privileges \
     --memory "$MEM" --memory-swap "$MEM" --cpus "$CPUS" --pids-limit "$PIDS" \
     --stop-timeout 2 --hostname dojo -e HOME="$HOME" -e USER="${USER:-dojo}" \
+    -e PGHOST=127.0.0.1 -e PGUSER=dojo -e PGDATABASE=dojo \
     -v "$VOL_HOME:$HOME:U" -v "$VOL_PG:$HOME/pgdata:U" \
     -v "$DOJO_HOME:$DOJO_HOME:Z" -w "$DOJO_HOME" \
     -p "127.0.0.1:$PORTS:$PORTS" -p 127.0.0.1:5432:5432 \
@@ -117,6 +119,10 @@ doctor() {
     # exactly one host folder of the home may be mounted: ~/dojo
     if podman inspect -f '{{range .Mounts}}{{if eq .Type "bind"}}{{.Source}}{{"\n"}}{{end}}{{end}}' "$NAME" | grep -vx "$DOJO_HOME" | grep -q .; then
       say "the box has a mount besides ~/dojo — rebuilding it"; podman rm -f "$NAME" >/dev/null; start && fixed=1 || bad=1
+    fi
+    # a box made before psql found the database by itself: made again (the files and data are volumes)
+    if ! podman inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$NAME" | grep -qx 'PGDATABASE=dojo'; then
+      say "the box predates plain psql — making it again"; podman rm -f "$NAME" >/dev/null; start && fixed=1 || bad=1
     fi
     podman exec "$NAME" true 2>/dev/null || { say "the box does not answer"; bad=1; }
     if podman exec "$NAME" test -f "$HOME/pgdata/PG_VERSION" 2>/dev/null \
@@ -165,7 +171,7 @@ cmd_db() {
     pg_ctl -D "$D" -l "$HOME/pg.log" -o "-c listen_addresses=127.0.0.1 -c unix_socket_directories=/tmp" -w start >/dev/null
     psql -h 127.0.0.1 -U dojo -d postgres -tc "select 1 from pg_database where datname=\$\$dojo\$\$" | grep -q 1 \
       || createdb -h 127.0.0.1 -U dojo dojo' || die "PostgreSQL would not start — look: podman exec dojo tail ~/pg.log"
-  say "PostgreSQL is up on 127.0.0.1:5432 — psql -h 127.0.0.1 -U dojo dojo"
+  say "PostgreSQL is up on 127.0.0.1:5432 — in the box, psql reaches it"
 }
 cmd_open() {
   local port=${1:-8000}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/dojo — the course test's dojo: "db" is there already, "run CMD…" runs CMD in a
+# fresh PostgreSQL in the dojo's image (sql), in the current folder
+case ${1:-} in
+  db) exit 0 ;;
+  run) shift; [[ ${1:-} == -- ]] && shift; exec bash "$(dirname "$0")/sql" "$@" ;;
+  *) echo "dojo-standin: only db and run" >&2; exit 2 ;;
+esac

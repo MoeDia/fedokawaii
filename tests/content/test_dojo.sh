@@ -19,7 +19,7 @@ setup() {
   rm -f "$TMP/up"
 }
 
-case_ "the box: one bind mount (~/dojo, relabelled), no caps, no new privileges, caps, localhost ports"
+case_ "the box: one bind mount (~/dojo, relabelled), no caps, no new privileges, caps, localhost ports, psql finds the database"
 setup
 (cd "$HOME/dojo/p" && dojo run -- true) >/dev/null 2>&1
 run=$(grep '^podman run' "$CALLS" | head -n1)
@@ -28,6 +28,7 @@ n=$(grep -o ' -v [^ ]*' <<<"$run" | grep -v "dojo-home\|dojo-pg\|$HOME/dojo:" | 
 has "$run" "--cap-drop=all"; has "$run" "no-new-privileges"
 has "$run" "--memory 4g"; has "$run" "--pids-limit 1024"; has "$run" "--cpus 4"
 has "$run" "-p 127.0.0.1:8000-8099:8000-8099"
+has "$run" "-e PGHOST=127.0.0.1 -e PGUSER=dojo -e PGDATABASE=dojo"   # (sb05: plain psql in the box)
 [[ $run != *" -p 8"* && $run != *" -p 0.0.0.0"* && $run != *"--privileged"* ]] && _ok || _no "a public port or privileged: $run"
 
 case_ "run: in the folder under ~/dojo, with a time limit; outside ~/dojo: 3"

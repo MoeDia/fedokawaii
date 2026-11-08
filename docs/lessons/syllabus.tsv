@@ -12,10 +12,11 @@
 #   Neovim .................... days 47 to 50
 #   Testing, deployment ....... days 51 to 53
 #   Security, reading docs .... days 54 to 56
-#   Web: HTML, CSS, JS, HTMX .. days 57 to 60  (sb06 grows it: his personal site)
-#   TUI with Textual .......... days 61 to 62
-#   Rust, Rustlings-style ..... days 63 to 67, then ratatui (day 68)
-# SQL with PostgreSQL (sb05) and C (sb07) join as tracks of their own.
+#   SQL with PostgreSQL ....... days 57 to 68  (sb05: in the dojo; ends in the bookshelf database)
+#   Web: HTML, CSS, JS, HTMX .. days 69 to 72  (sb06 grows it: his personal site)
+#   TUI with Textual .......... days 73 to 74
+#   Rust, Rustlings-style ..... days 75 to 79, then ratatui (day 80)
+# C (sb07) joins as a track of its own.
 1	login-and-screen	first-print	the screen you see; the first thing the machine says for you
 2	six-keys	variables	keys are names for actions; a variable is a name for a value
 3	tiling-windows	numbers	windows share the screen by a rule; numbers share work by a rule
@@ -72,15 +73,27 @@
 54	-	security-basics-1	Part 2 alone: security, the basics
 55	-	security-basics-2	Part 2 alone: security, secrets and inputs
 56	-	reading-docs	Part 2 alone: reading official docs
-57	-	html-first-page	Part 2 alone: web track, a first page of semantic HTML
-58	-	css-layout	Part 2 alone: web track, modern CSS lays the page out
-59	-	js-first-script	Part 2 alone: web track, a little modern JavaScript
-60	-	htmx-fastapi	Part 2 alone: web track, HTMX and a small FastAPI backend
-61	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
-62	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
-63	-	rust-first-steps	Part 2 alone: Rust, first steps
-64	-	rust-variables	Part 2 alone: Rust, variables
-65	-	rust-ownership	Part 2 alone: Rust, ownership
-66	-	rust-errors	Part 2 alone: Rust, errors
-67	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
-68	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
+57	-	sql-first-select	Part 2 alone: SQL track, a database, a table, and SELECT reading it
+58	-	sql-where	Part 2 alone: SQL track, WHERE keeps the rows that match
+59	-	sql-order-limit	Part 2 alone: SQL track, ORDER BY sorts, LIMIT keeps the first few
+60	-	sql-tables-types	Part 2 alone: SQL track, CREATE TABLE with types; INSERT, UPDATE, DELETE
+61	-	sql-keys	Part 2 alone: SQL track, primary and foreign keys, NOT NULL, UNIQUE, CHECK
+62	-	sql-joins	Part 2 alone: SQL track, JOIN puts two tables side by side
+63	-	sql-group-by	Part 2 alone: SQL track, count, sum and avg; GROUP BY and HAVING
+64	-	sql-indexes-explain	Part 2 alone: SQL track, an index, and EXPLAIN showing the plan
+65	-	sql-transactions	Part 2 alone: SQL track, BEGIN, COMMIT, ROLLBACK: all or nothing
+66	-	sql-backups	Part 2 alone: SQL track, pg_dump keeps a copy, psql puts it back
+67	-	sql-psycopg	Part 2 alone: SQL track, psycopg 3: PostgreSQL from Python, safe parameters
+68	-	sql-bookshelf	Part 2 alone: SQL track, the bookshelf database, his books in his own schema
+69	-	html-first-page	Part 2 alone: web track, a first page of semantic HTML
+70	-	css-layout	Part 2 alone: web track, modern CSS lays the page out
+71	-	js-first-script	Part 2 alone: web track, a little modern JavaScript
+72	-	htmx-fastapi	Part 2 alone: web track, HTMX and a small FastAPI backend
+73	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
+74	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
+75	-	rust-first-steps	Part 2 alone: Rust, first steps
+76	-	rust-variables	Part 2 alone: Rust, variables
+77	-	rust-ownership	Part 2 alone: Rust, ownership
+78	-	rust-errors	Part 2 alone: Rust, errors
+79	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
+80	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
