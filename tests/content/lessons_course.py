@@ -7,7 +7,8 @@ with both lessons is 25 to 30 minutes; Part 2's runs replayed in day order from 
 before their own steps and pass after; every ask's proof passes from REPO's root, and its answer is
 accepted as itself; a standard-2 lesson's example (sb04) runs and prints its ```output exactly: its
 ```python fences joined run by python3 (in a fresh PostgreSQL in the dojo's image when they import psycopg), its
-```bash fences by bash, its ```sql by psql in a fresh PostgreSQL (dojo-standin/sql), in an empty folder; a Part 1 example of
+```bash fences by bash, its ```sql by psql in a fresh PostgreSQL (dojo-standin/sql), its ```html as w3m shows it
+(dojo-standin/page), in an empty folder; a Part 1 example of
 ```keys (a key pressed, what appears) is held by the lesson's ask proof instead, a Part 2 one always runs.
 """
 import os
@@ -40,7 +41,8 @@ for lid in sorted(course.keys() - syllabus_ids):
 
 RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"],
         "rust": ["bash", "-c", "cat > main.rs && rustc -o main main.rs && ./main"],
-        "sql": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "sql")]}
+        "sql": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "sql")],
+        "html": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "page")]}
 # SQL runs in the dojo's own image, a fresh PostgreSQL each time (stateless: a lesson's file makes what
 # it reads); its checks call dojo db and dojo run, which the stand-in answers the same way
 os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin") + ":" + os.environ["PATH"]
@@ -55,7 +57,7 @@ def example(path, lid, part):
     want = "".join(body for info, body in found if info == "output")
     kinds = {info for info, _ in code}
     if not code:
-        return (part == 1 and any(info == "keys" for info, _ in found), "no ```python, ```bash, ```rust or ```sql to run")
+        return (part == 1 and any(info == "keys" for info, _ in found), "no ```python, ```bash, ```rust, ```sql or ```html to run")
     if len(kinds) > 1:
         return False, "one language an example"
     kind, source = kinds.pop(), "".join(b for _, b in code)

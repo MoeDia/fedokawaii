@@ -36,7 +36,7 @@ RELEASE=$(. /etc/os-release 2>/dev/null; echo "${VERSION_ID:-45}")
 BASE=${DOJO_BASE:-registry.fedoraproject.org/fedora:$RELEASE}
 IMAGE=localhost/dojo:f$RELEASE
 PORTS=${DOJO_PORTS:-8000-8099}
-KIT=2  # the image's contents: one more each time the Containerfile gains a package (2: psycopg 3)
+KIT=3  # the image's contents: one more each time the Containerfile gains a package (2: psycopg 3; 3: w3m, FastAPI, uvicorn)
 
 die()  { echo "dojo: $*" >&2; exit "${2:-1}"; }
 say()  { echo "dojo: $*"; }
@@ -51,7 +51,7 @@ FROM $BASE
 LABEL dojo=1 dojo.kit=$KIT
 RUN dnf -y --setopt=install_weak_deps=False install \\
       bash gcc gcc-c++ make gdb valgrind libasan libubsan python3 python3-pytest uv \\
-      rust cargo clippy rustfmt git postgresql-server postgresql python3-psycopg3 procps-ng findutils which \\
+      rust cargo clippy rustfmt git postgresql-server postgresql python3-psycopg3 python3-fastapi python3-uvicorn w3m procps-ng findutils which \\
       shellcheck ShellCheck tar gzip less nano \\
     && dnf clean all && rm -rf /var/cache/dnf
 ENV LANG=C.UTF-8
@@ -110,8 +110,8 @@ doctor() {
   [[ -d $DOJO_HOME ]] || { mkdir -p "$DOJO_HOME" && say "made ~/dojo (it was missing)"; fixed=1; }
   if ! have_image; then say "the image is missing — building it"; build && fixed=1 || bad=1
   elif [[ $(podman image inspect -f '{{index .Labels "dojo.kit"}}' "$IMAGE" 2>/dev/null) != "$KIT" ]]; then
-    # an image from before a package was added (psycopg 3): built again, the box made from it (files and data are volumes)
-    say "the image predates psycopg — building it again"; podman rm -f "$NAME" >/dev/null 2>&1; build && fixed=1 || bad=1
+    # an image from before a package was added (psycopg 3, the web track's): built again, the box made from it (files and data are volumes)
+    say "the image predates the packages the lessons use — building it again"; podman rm -f "$NAME" >/dev/null 2>&1; build && fixed=1 || bad=1
   fi
   # stale: stopped dojo containers other than ours, and dangling dojo images
   local stale; stale=$(podman ps -a --filter label=dojo=1 --filter status=exited --filter status=created --format '{{.Names}}' 2>/dev/null)

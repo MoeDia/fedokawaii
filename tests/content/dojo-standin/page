@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/page — a lesson's ```html example (stdin) as a text browser shows it: w3m in the
+# dojo's own image, 66 columns (the lesson page's measure), no network. What w3m prints is what a page says
+# without its looks, the order a screen reader reads it in. Trailing spaces and blank lines at the end are cut.
+set -u
+XDG_RUNTIME_DIR=/run/user/$(id -u); export HOME XDG_RUNTIME_DIR; HOME=$(getent passwd "$(id -u)" | cut -d: -f6)
+unset XDG_DATA_HOME XDG_CONFIG_HOME
+IMAGE=localhost/dojo:f$(. /etc/os-release; echo "$VERSION_ID")
+podman --log-level=error image exists "$IMAGE" || { echo "dojo-standin: $IMAGE is not built (dojo build)" >&2; exit 1; }
+podman --log-level=error run --rm -i --network=none --userns=keep-id --user "$(id -u):$(id -g)" "$IMAGE" \
+  w3m -dump -T text/html -cols 66 -O UTF-8 | sed -e 's/ *$//' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}'
+exit "${PIPESTATUS[0]}"

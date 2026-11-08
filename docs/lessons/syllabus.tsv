@@ -13,9 +13,9 @@
 #   Testing, deployment ....... days 51 to 53
 #   Security, reading docs .... days 54 to 56
 #   SQL with PostgreSQL ....... days 57 to 68  (sb05: in the dojo; ends in the bookshelf database)
-#   Web: HTML, CSS, JS, HTMX .. days 69 to 72  (sb06 grows it: his personal site)
-#   TUI with Textual .......... days 73 to 74
-#   Rust, Rustlings-style ..... days 75 to 79, then ratatui (day 80)
+#   Web: HTML, CSS, JS, HTMX .. days 69 to 82  (sb06: his personal site, step by step; Hayyoth's way: small, by hand)
+#   TUI with Textual .......... days 83 to 84
+#   Rust, Rustlings-style ..... days 85 to 89, then ratatui (day 90)
 # C (sb07) joins as a track of its own.
 1	login-and-screen	first-print	the screen you see; the first thing the machine says for you
 2	six-keys	variables	keys are names for actions; a variable is a name for a value
@@ -85,15 +85,25 @@
 66	-	sql-backups	Part 2 alone: SQL track, pg_dump keeps a copy, psql puts it back
 67	-	sql-psycopg	Part 2 alone: SQL track, psycopg 3: PostgreSQL from Python, safe parameters
 68	-	sql-bookshelf	Part 2 alone: SQL track, the bookshelf database, his books in his own schema
-69	-	html-first-page	Part 2 alone: web track, a first page of semantic HTML
-70	-	css-layout	Part 2 alone: web track, modern CSS lays the page out
-71	-	js-first-script	Part 2 alone: web track, a little modern JavaScript
-72	-	htmx-fastapi	Part 2 alone: web track, HTMX and a small FastAPI backend
-73	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
-74	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
-75	-	rust-first-steps	Part 2 alone: Rust, first steps
-76	-	rust-variables	Part 2 alone: Rust, variables
-77	-	rust-ownership	Part 2 alone: Rust, ownership
-78	-	rust-errors	Part 2 alone: Rust, errors
-79	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
-80	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
+69	-	html-first-page	Part 2 alone: web track, a first page of semantic HTML: the start of his own site
+70	-	html-structure	Part 2 alone: web track, header, nav, main, article, footer: the page's parts by name
+71	-	html-links-images	Part 2 alone: web track, links between his pages, images with alt text and a size
+72	-	css-first-rules	Part 2 alone: web track, a stylesheet, selectors, and custom properties for his colours
+73	-	css-flexbox	Part 2 alone: web track, flexbox lays out the nav in a row
+74	-	css-grid	Part 2 alone: web track, grid lays out the whole page
+75	-	css-fluid-type	Part 2 alone: web track, clamp() type that grows with the window; nesting keeps rules together
+76	-	css-container-has	Part 2 alone: web track, container queries and :has(): parts that fit where they are
+77	-	js-first-module	Part 2 alone: web track, a JavaScript module: const, let, querySelector, one click
+78	-	js-fetch	Part 2 alone: web track, fetch reads JSON; the page shows his books
+79	-	htmx-first	Part 2 alone: web track, HTMX 2: a link that swaps part of the page
+80	-	htmx-fastapi	Part 2 alone: web track, HTMX with a small FastAPI backend on the bookshelf database
+81	-	web-speed-a11y	Part 2 alone: web track, speed and accessibility, measured: bytes, requests, contrast, keys
+82	-	web-publish	Part 2 alone: web track, publishing the site: a static folder, checked, ready to put online
+83	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
+84	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
+85	-	rust-first-steps	Part 2 alone: Rust, first steps
+86	-	rust-variables	Part 2 alone: Rust, variables
+87	-	rust-ownership	Part 2 alone: Rust, ownership
+88	-	rust-errors	Part 2 alone: Rust, errors
+89	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
+90	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
