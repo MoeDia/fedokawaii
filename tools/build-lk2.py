@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""tools/build-lk2.py — the lock LK-2 "dmg" (r28 sa31, his pick S35) as kawa-lockmod's parts, at the
+Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixel for pixel), the Game Boy
+screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
+    build-lk2.py OUT            OUT/dark, OUT/light: lock-scene.png/.txt, lock-NAME.png strips,
+                                lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key)
+    build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
+Drawing and palettes from tools/lk-options.py (the option he picked), the scene re-centred."""
+import importlib.util
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image
+
+sys.dont_write_bytecode = True
+_spec = importlib.util.spec_from_file_location("lk", pathlib.Path(__file__).with_name("lk-options.py"))
+lk = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(lk)
+
+SW, SH = 480, 270
+GX, GY = 160, 63                       # the Game Boy screen's top-left, centred
+TX, TY = 112, 66                       # the tanuki's head, in the Game Boy screen
+CX, CY, CW, CH = TX - 6, TY - 9, 28, 40  # his cell
+HEART_Y, PITCH, NSIGHT = 124, 8, 17
+
+
+def rgba(pal, a, alpha):
+    o = np.zeros(a.shape + (4,), np.uint8)
+    o[..., :3] = pal[a]
+    o[..., 3] = np.where(alpha, 255, 0)
+    return o
+
+
+class Lock(lk.Dmg):
+    GB = (GX, GY)
+
+    def screen(self):
+        """the Game Boy screen at rest: backdrop, the gate shut, the box and his line; no tanuki"""
+        a = self.scene.copy()
+        self.gate(a, 0)
+        a[100:142, 3:157] = 3
+        a[101:141, 4:156] = 0
+        a[102:140, 5:155] = 3
+        a[103:139, 6:154] = 0
+        lk.text(a, lk.SAYS[0], 11, 106, 3)
+        return a
+
+    def tanuki(self, perk=0, shake=0, bow=0, shut=False, tail=0, blink=False, staff=0):
+        """one cell: the tanuki over a see-through ground (a value 9 = nothing)"""
+        a = np.full((CH, CW), 9, np.uint8)
+        tx, ty = TX - CX, TY - CY
+        pal = {"0": 0, "1": 1, "2": 2, "3": 3}
+        lk.blit(a, lk.TTAIL[tail], tx - 5, ty + 15 + perk, pal)
+        lk.blit(a, lk.sprite(lk.TANUKI[12:]), tx, ty + 12 + perk, pal)
+        for y in range(ty - 6, ty + 26):
+            a[y + perk + staff, tx + 19] = 3
+        a[ty - 7 + perk + staff, tx + 18:tx + 21] = 3
+        hy = ty + perk + bow
+        lk.blit(a, lk.sprite(lk.TANUKI[:12]), tx + shake, hy, pal)
+        if bow >= 3:
+            a[hy + 8, tx + 5 + shake] = 3
+            a[hy + 8, tx + 14 + shake] = 3
+        if shut:
+            a[hy + 7:hy + 9, tx + 4 + shake:tx + 7 + shake] = 3
+            a[hy + 7:hy + 9, tx + 13 + shake:tx + 16 + shake] = 3
+            a[hy + 8, tx + 5 + shake] = 2
+            a[hy + 8, tx + 14 + shake] = 2
+        elif blink:
+            a[hy + 7:hy + 9, tx + 4 + shake:tx + 7 + shake] = 2
+            a[hy + 8, tx + 4 + shake:tx + 7 + shake] = 3
+            a[hy + 7:hy + 9, tx + 13 + shake:tx + 16 + shake] = 2
+            a[hy + 8, tx + 13 + shake:tx + 16 + shake] = 3
+        return a
+
+    CELLS = [dict(), dict(tail=1), dict(blink=True), dict(tail=1, blink=True),              # 0-3 idle
+             dict(perk=-1), dict(perk=-1, tail=1), dict(staff=1),                         # 4-6 start, key
+             dict(shake=1), dict(shake=-1), dict(perk=-1, staff=1),                       # 7-9 keys
+             dict(bow=1), dict(bow=2), dict(bow=3), dict(bow=3, tail=1),                  # 10-13 bow
+             dict(shut=True), dict(shut=True, shake=1), dict(shut=True, shake=-1)]        # 14-16 wrong
+    STATES = ["idle loop 0:1100 1:1100 0:1100 1:900 2:110 0:700 1:1100",
+              "start once 4:80 5:80 0:60",
+              "ready loop 0:500 1:500",
+              "key0 once 4:40 0:60",
+              "key1 once 7:50 0:50",
+              "key2 once 6:50 0:50",
+              "delete once 8:80 9:60 0:60",
+              "right once 10:60 11:60 12:420 13:300 12:200",
+              "wrong once 14:80 15:80 16:80 15:80 16:80 14:500 2:120"]
+
+    def strips(self):
+        """name, its box in the Game Boy screen, frames, ms: what moves on its own"""
+        dark = self.mood == "dark"
+        out = []
+        if dark:                               # the stars, twinkling (only where the sky is dark)
+            base = self.scene[0:40]
+            fr = []
+            for f in range(8):
+                m = np.full(base.shape, 9, np.uint8)
+                for i, (x, y) in enumerate(self.stars):
+                    if base[y, x] >= 2 and np.sin(f * .785 * 2 + i * 1.7) > -.3:
+                        m[y, x] = 0 if i % 3 else 1
+                fr.append(m)
+            out.append(("stars", 0, 0, fr, 260))
+        for i, x0 in enumerate((14, 137)):    # the lanterns' flames: the window's 3 × 2 lights
+            fr = []
+            for rows in ((0, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 1), (1, 0, 0, 0, 1, 0), (0, 0, 1, 1, 0, 0)):
+                m = np.array(rows, np.uint8).reshape(2, 3)
+                lit = (0 if dark else 1)
+                fr.append(np.where(m == 1, 2 if dark else 0, lit).astype(np.uint8))
+            out.append((f"flame{i}", x0 + 3, 79 + 4, fr, 140 + 30 * i))
+        return out
+
+    def write(self, d, look=False):
+        d.mkdir(parents=True, exist_ok=True)
+        pal = self.pal
+        sc = self.frame0.copy()
+        sc[GY:GY + 144, GX:GX + 160] = pal[self.screen()]
+        Image.fromarray(sc).save(d / "lock-scene.png")
+        cells = [self.tanuki(**c) for c in self.CELLS]
+        strip = np.concatenate([rgba(pal, np.minimum(c, 3), c < 9) for c in cells], 1)
+        Image.fromarray(strip, "RGBA").save(d / "lock-samurai.png")
+        (d / "lock-samurai.txt").write_text(f"cell {CW} {CH} {len(cells)}\n" + "\n".join(self.STATES) + "\n")
+        h = lk.HEARTG
+        hm = np.full((8, 8), 9, np.uint8)
+        lk.blit(hm, h, 0, 0, {"0": 0, "2": 2, "3": 3})
+        Image.fromarray(rgba(pal, np.minimum(hm, 3), hm < 9), "RGBA").save(d / "lock-marks.png")
+        lines = ["# lock-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p",
+                 f"size {SW} {SH}", f"ground {''.join(f'{v:02x}' for v in self.p['case'])}",
+                 f"plate {GX + 80} {GY + 60} 0   # (no gate strip: a plate of no size)",
+                 "marks 8 8 1   # lock-marks.png: a heart", f"row {GX + 11 + 4} {GY + HEART_Y + 4} {PITCH} {NSIGHT}",
+                 "mark {0} {0} {0}".format(''.join(f'{v:02x}' for v in pal[3])),
+                 "caps {0}".format(''.join(f'{v:02x}' for v in pal[1])),
+                 "caret {0}".format(''.join(f'{v:02x}' for v in pal[3])),
+                 f"words {GY + 144 + 20} {GY + 144 + 34}", f"samurai {GX + CX} {GY + CY}"]
+        looks = []
+        for name, x, y, fr, ms in self.strips():
+            hgt, wid = fr[0].shape
+            s = np.concatenate([rgba(pal, np.minimum(m, 3), m < 9) for m in fr], 1)
+            Image.fromarray(s, "RGBA").save(d / f"lock-{name}.png")
+            lines.append(f"anim {name} {GX + x} {GY + y} {wid} {hgt} {len(fr)} {ms}")
+            looks.append((x, y, fr[1]))
+        (d / "lock-scene.txt").write_text("\n".join(lines) + "\n")
+        if look:
+            a = self.screen()
+            for x, y, m in looks:
+                h_, w_ = m.shape
+                sub = a[y:y + h_, x:x + w_]
+                sub[m < 9] = m[m < 9]
+            c = cells[0]
+            sub = a[CY:CY + CH, CX:CX + CW]
+            sub[c < 9] = c[c < 9]
+            for i in range(8):
+                lk.blit(a, h, 11 + i * PITCH, HEART_Y, {"0": 0, "2": 2, "3": 3})
+            sc[GY:GY + 144, GX:GX + 160] = pal[a]
+            big = lk.up(sc, 4)
+            sheet = np.concatenate([lk.up(rgba(pal, np.minimum(c, 3), c < 9)[..., :3], 4) for c in cells], 1)
+            Image.fromarray(big).save(d.parent / f"{self.mood}-look.png")
+            Image.fromarray(sheet).save(d.parent / f"{self.mood}-cells.png")
+
+
+def main():
+    out = pathlib.Path(sys.argv[1])
+    for mood in ("dark", "light"):
+        Lock(mood).write(out / mood, "--look" in sys.argv)
+
+
+if __name__ == "__main__":
+    main()
