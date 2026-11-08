@@ -34,7 +34,7 @@ nm lists the names the library shows to the world:
 Pipes pass bytes. A call passes more: a number goes in a register, the callee runs, a number comes back. For two pieces of machine code to call each other they must agree on where the numbers go. That agreement is the ABI, and the one every language speaks is the C one.
 
 ```term ABI
-the deal between two compiled pieces: where arguments go, where the answer comes back, what a name is called
+the deal between compiled pieces: where arguments go, where the answer comes back, what a name is
 ```
 
 ```term shared library
@@ -60,7 +60,7 @@ Warm-up: Press [[Super+Return]], then type mkdir -p ~/dojo/harmony and press [[E
 
 Real: Call it from Python. Type python3 -c 'import ctypes; print(ctypes.CDLL("./libadd.so").add(2, 3))' and press [[Enter]]: 5. Python never saw C source: it opened a file and called a name.
 
-Stretch: Call it from Rust. Type printf 'unsafe extern "C" { fn add(a: i32, b: i32) -> i32; }\nfn main() { println!("{}", unsafe { add(2, 3) }); }\n' > m.rs, then rustc -L . -l add m.rs, then LD_LIBRARY_PATH=. ./m. It prints 5. Then ask the real question: why does the program stop with an error if you leave out LD_LIBRARY_PATH=.?
+Stretch: Call it from Rust. Type printf 'unsafe extern "C" { fn add(a: i32, b: i32) -> i32; }\nfn main() { println!("{}", unsafe { add(2, 3) }); }\n' > m.rs. Then rustc -L . -l add m.rs, then LD_LIBRARY_PATH=. ./m. It prints 5. Then ask the real question: why does the program stop with an error if you leave out LD_LIBRARY_PATH=.?
 
 ```hint
 The linker found libadd.so while building, but at run time the loader looks only in its standard folders. LD_LIBRARY_PATH adds one.
@@ -121,7 +121,7 @@ a: A shared library
 Next: memory side by side, who owns a thing and who frees it.
 
 ## checked
-- gcc 16.2.1, nm, ldd, rustc 1.99.1, Python 3.14.8 ctypes, LuaJIT 2.1 and nvim 0.12.6 run on this PC
-- ctypes: https://docs.python.org/3/library/ctypes.html
-- Rust FFI: https://doc.rust-lang.org/nomicon/ffi.html
-- LuaJIT FFI: https://luajit.org/ext_ffi.html
+- nm(1), binutils: https://man7.org/linux/man-pages/man1/nm.1.html
+- Python ctypes, 3: https://docs.python.org/3/library/ctypes.html
+- Rust FFI, nomicon: https://doc.rust-lang.org/nomicon/ffi.html
+- LuaJIT FFI, 2.1: https://luajit.org/ext_ffi.html

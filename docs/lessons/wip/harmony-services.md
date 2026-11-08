@@ -77,6 +77,7 @@ The first line of an HTTP answer is the version, the status number and its name.
 ## check
 ```check
 run: systemd-analyze verify ./hi.service && echo valid
+in: harmony
 expect: valid
 ```
 

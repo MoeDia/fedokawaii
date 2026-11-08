@@ -50,15 +50,15 @@ the set of languages you know, each for the jobs it does best
 
 Look at your desktop, one job at a time:
 
-- dwl is C. It draws every frame and answers every key, so it must be fast and close to the machine, and wlroots, its library, is C too. This is the hot path.
-- Neovim is C, but you script it in Lua (35 files). Lua is small and starts in a blink, and Neovim embeds it. Your config is Lua because the program asks for it.
-- Bash is the glue. The bar modules and menus (kawa-volume and 55 more scripts in bin/) only start programs and pipe their text. A pipe is shorter in Bash than in any other language.
-- Python is the tool language. kawa-panel and the tests do more than glue: they hold state, parse text, call libraries. Python is quick to write and easy to read.
-- Rust is for a tool that must be fast and must not crash. ripgrep (rg) and fd are Rust: they walk a whole disk and are written once, used for years. Your own dupefind project is Rust.
-- PostgreSQL is not a language you run but a service: data that many programs share lives there, and SQL asks for it.
+- dwl is C. It draws every frame and answers every key: a hot path, so it must be fast.
+- Neovim is C, but you script it in Lua (35 files). Lua is small, and Neovim embeds it.
+- Bash is the glue. The bar modules and menus (kawa-volume and 55 more in bin/) only start programs and pipe their text.
+- Python is the tool language. kawa-panel and the tests hold state, parse text and call libraries.
+- Rust is for a tool that must be fast and must not crash. ripgrep (rg), fd and your dupefind are Rust.
+- PostgreSQL is a service: data many programs share lives there, and SQL asks for it.
 - HTML, CSS and JS are the pages. The browser runs them, so nothing else will do.
 
-A rule to take with you: start with the simplest language that does the job. Move to a stronger one only when you can say why: too slow, too fragile, too big to hold in your head.
+A rule: start with the simplest language that does the job. Move to a stronger one only when you can say why: too slow, too fragile, too big to hold in your head.
 
 ## exercise
 Warm-up: Run the example. Which language has the most files, and why does that fit its job?
@@ -77,6 +77,7 @@ If the whole job is "run these programs in this order", it is glue: Bash.
 ## check
 ```check
 run: git -C ~/repos/fedokawaii ls-files "*.rs" | wc -l | tr -d ' '
+in: harmony
 expect: 3
 ```
 
@@ -91,7 +92,7 @@ switch if: it takes minutes instead of seconds
 ```
 
 ## behind
-Many programs mix several. dwl is C with a config.h written in C; Neovim is C with Lua on top; your lessons site is Python with HTML and JS in the page; a Rust tool may be called from Python through the C ABI (lesson 4). The layers of lesson 1 are the same: each language sits on libc and the kernel.
+Many programs mix several. dwl is C with a config.h written in C. Neovim is C with Lua on top. Your lessons site is Python with HTML and JS in the page. A Rust tool may be called from Python through the C ABI (lesson 4). The layers of lesson 1 are the same: each language sits on libc and the kernel.
 
 ```picture
 <svg viewBox="0 0 520 150" role="img" aria-label="jobs on the left, languages on the right: speed to C and Rust, glue to Bash, tools to Python, scripting a program to Lua, pages to HTML CSS JS, shared data to PostgreSQL">
@@ -128,6 +129,7 @@ a: When the script holds data and state, or grows past a few dozen lines
 Next: the Part 3 review, all six lessons in one small project.
 
 ## checked
-- git ls-files counts on this PC (c 13, rs 3, py 207, lua 35, sh 348); first lines of bin/kawa-* read
-- ripgrep 15.2.0 and fd-find 10.4.2 installed (rpm -q); both are Rust programs: https://github.com/BurntSushi/ripgrep and https://github.com/sharkdp/fd
-- Neovim 0.12.6 embeds LuaJIT: nvim --version; https://neovim.io/doc/user/lua.html
+- git ls-files, 2: https://git-scm.com/docs/git-ls-files
+- ripgrep, 15.2.0: https://github.com/BurntSushi/ripgrep
+- fd, 10.4.2: https://github.com/sharkdp/fd
+- Neovim Lua, 0.12: https://neovim.io/doc/user/lua.html

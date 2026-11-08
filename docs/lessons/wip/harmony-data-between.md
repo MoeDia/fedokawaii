@@ -51,11 +51,13 @@ the number a program leaves when it ends: 0 means it worked, anything else means
 
 So a program counts bytes or counts letters, and they differ. wc -c counts bytes, wc -m counts letters: for café, 6 and 5 (the newline counts too).
 
-Between programs the bytes travel three ways:
+Between programs the bytes travel three ways.
 
-- a pipe: the output of one program is the input of the next, with the kernel carrying it
-- a file: one program writes, another reads later
-- an exit code: one number, saying whether it worked
+A pipe: the output of one program is the input of the next. The kernel carries it.
+
+A file: one program writes, another reads later.
+
+An exit code: one number, saying whether it worked.
 
 JSON is the shared shape for data that has parts. A program writes {"name":"mochi","age":3}; another, in any language, reads it and takes out name. Bash is the glue: it starts the programs, joins them with pipes and reads the exit codes.
 
@@ -125,6 +127,7 @@ a: A pipe: bytes through the kernel
 Next: the C ABI, how one language calls another's functions.
 
 ## checked
-- UTF-8, RFC 3629: https://www.rfc-editor.org/rfc/rfc3629
-- JSON, RFC 8259: https://www.rfc-editor.org/rfc/rfc8259
-- jq 1.8.1: jq --version; wc(1), od(1), bash(1) 5.3.9 on this PC
+- UTF-8 RFC, 3629: https://www.rfc-editor.org/rfc/rfc3629
+- JSON RFC, 8259: https://www.rfc-editor.org/rfc/rfc8259
+- wc(1), coreutils: https://man7.org/linux/man-pages/man1/wc.1.html
+- jq, 1.8.1: https://jqlang.org/manual/

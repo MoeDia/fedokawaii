@@ -52,13 +52,13 @@ Four answers:
 
 C: you. malloc takes, free gives back. The compiler does not check. Forget free and you leak; free twice and you crash; use after free and you read garbage.
 
-Rust: the compiler. Each value has one owner. When the owner goes out of scope, Rust frees it, at a spot decided while compiling. Hand it to another name and the first name is dead (a move). No collector, no runtime cost.
+Rust: the compiler. Each value has one owner. When the owner goes out of scope, Rust frees it, at a spot decided while compiling. Hand it on and the first name is dead (a move). No collector, no runtime cost.
 
 Python: the runtime, by counting. Every object counts how many names hold it. At zero it is freed at once. A separate collector catches circles that count each other.
 
-Lua: the runtime, by tracing. A collector now and then walks from the live names and frees what it did not reach. You never free; you cannot say exactly when it runs.
+Lua: the runtime, by tracing. A collector now and then walks from the live names and frees what it did not reach. You never free it.
 
-Cost and price: C is fastest and most dangerous, Rust is as fast and the compiler argues with you, Python and Lua are safe and spend time and memory on the bookkeeping. This is why dwl is C, and why the scripts around it are not.
+The price: C is fastest and most dangerous. Rust is as fast, but the compiler argues with you. Python and Lua are safe, but spend time and memory on bookkeeping. This is why dwl is C, and why the scripts around it are not.
 
 ## exercise
 Warm-up: In ~/dojo/harmony type the Python example and read both numbers. Why is the first one not 2?
@@ -103,7 +103,7 @@ EOF
 rustc o.rs && ./o
 ```
 
-moved, then drop hi, then end. After let b = a the name a is empty: the compiler refuses any use of it. Lua's collector can be seen too: in luajit, collectgarbage("count") gives the kilobytes in use; fill a table, set it to nil, call collectgarbage(), and the number falls.
+moved, then drop hi, then end. After let b = a the name a is empty: the compiler refuses any use of it. Lua's collector can be seen too. In luajit, collectgarbage("count") gives the kilobytes in use. Fill a table, set it to nil and call collectgarbage(): the number falls.
 
 When memory crosses the C ABI (last lesson), the rule must be said out loud: whoever allocated frees, with the same library's free. A Python string given to C is Python's to free; a malloc from C given to Python is C's.
 
@@ -142,7 +142,7 @@ a: The garbage collector
 Next: programs as services, systemd units, sockets and a database.
 
 ## checked
-- gcc 16.2.1 with -fsanitize=address, rustc 1.99.1, Python 3.14.8 and LuaJIT run on this PC; outputs reproduced
-- Python: https://docs.python.org/3/library/sys.html#sys.getrefcount
-- Rust ownership: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
-- Lua GC: https://www.lua.org/manual/5.4/manual.html#2.5
+- AddressSanitizer, gcc: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
+- Python getrefcount, 3: https://docs.python.org/3/library/sys.html#sys.getrefcount
+- Rust ownership, book: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
+- Lua GC, 5.4: https://www.lua.org/manual/5.4/manual.html#2.5

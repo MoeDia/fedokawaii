@@ -16,7 +16,7 @@ a: The kernel
 ```
 
 ## example
-Print hi from a C program and ask strace to show every time it calls the kernel to write:
+Print hi from a C program. Ask strace to show each time it calls the kernel to write:
 
 ```bash
 strace -e trace=write ./hi_c > /dev/null
@@ -46,24 +46,25 @@ the tool that prints every system call another program makes
 a file descriptor, the small number the kernel gives for an open file: 0 in, 1 out, 2 errors
 ```
 
-Now the same one line, hi, in five languages:
+The same one line, hi, in five languages:
 
-- C: puts("hi") in hi.c, built with gcc
-- Rust: println!("hi") in hi.rs, built with rustc
-- Python: print("hi") in hi.py, run by python3
-- Lua: print("hi") in hi.lua, run by lua
-- Bash: echo hi in hi.sh, run by bash
-
+- C: puts("hi") in hi.c, built with gcc.
+- Rust: println!("hi") in hi.rs, built with rustc.
+- Python: print("hi") in hi.py, run by python3.
+- Lua: print("hi") in hi.lua, run by lua.
+- Bash: echo hi in hi.sh, run by bash.
 Five syntaxes. Run strace on each and the same line shows up in every one: write(1, "hi\n", 3). The languages differ in how much they do around it. C and Rust make a few dozen calls to load libc and start. Python and Bash make hundreds: they open their libraries and read the script first.
 
 ## exercise
-Warm-up: Make the five programs. Press [[Super+Return]], then type mkdir -p ~/dojo/harmony and press [[Enter]], and cd ~/dojo/harmony. Create the files with printf (the next lines, one at a time, each followed by [[Enter]]):
+Warm-up: Make the five programs. Press [[Super+Return]], then type mkdir -p ~/dojo/harmony and press [[Enter]], then cd ~/dojo/harmony. Create the files with printf. Type each line and press [[Enter]]:
 
+```bash
 printf '#include <stdio.h>\nint main(void){puts("hi");return 0;}\n' > hi.c
 printf 'fn main(){println!("hi");}\n' > hi.rs
 printf 'print("hi")\n' > hi.py
 printf 'print("hi")\n' > hi.lua
 printf 'echo hi\n' > hi.sh
+```
 
 Then build the two compiled ones: gcc -o hi_c hi.c and rustc -o hi_rs hi.rs.
 
@@ -93,7 +94,7 @@ echo hi
 ```
 
 ## behind
-Compiled programs (C, Rust) carry the work in the binary. Interpreted ones (Python, Lua, Bash) are programs that read your text and run it: python3 itself is a C program, and it makes the calls, not your hi.py.
+Compiled programs (C, Rust) carry the work in the binary. Interpreted ones (Python, Lua, Bash) are programs that read your text and run it. python3 itself is a C program, and it makes the calls, not your hi.py.
 
 ```picture
 <svg viewBox="0 0 520 176" role="img" aria-label="five languages, C, Rust, Python, Lua and Bash, all pointing to one system call, write, then the kernel">
@@ -132,4 +133,4 @@ Next: data between programs, the bytes under text, UTF-8 and JSON.
 ## checked
 - strace(1), 7.3: https://man7.org/linux/man-pages/man1/strace.1.html
 - Linux man-pages, write(2), 6.16: https://man7.org/linux/man-pages/man2/write.2.html
-- Fedora packages, strace 7.3: dnf info strace
+- strace project, 7.3: https://strace.io/
