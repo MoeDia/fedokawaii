@@ -3,7 +3,7 @@ id: rust-first-steps
 title: Rust, from the first print
 part: 2
 minutes: 15
-needs: [reading-docs]
+needs: [c-first-program]
 ---
 ## idea
 Rust is compiled: you write a file, the compiler rustc turns it into a program, and then you run that program. Two steps, where Python had one. Every program starts at a function called main. A line ends with a semicolon. println! prints a line; the exclamation mark says it is a macro, not a plain function. Text goes in double quotes, and {} inside it is a hole that takes a value after the comma.

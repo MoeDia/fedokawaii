@@ -15,8 +15,8 @@
 #   SQL with PostgreSQL ....... days 57 to 68  (sb05: in the dojo; ends in the bookshelf database)
 #   Web: HTML, CSS, JS, HTMX .. days 69 to 82  (sb06: his personal site, step by step; Hayyoth's way: small, by hand)
 #   TUI with Textual .......... days 83 to 84
-#   Rust, Rustlings-style ..... days 85 to 89, then ratatui (day 90)
-# C (sb07) joins as a track of its own.
+#   C, modern (C23) ........... days 85 to 98  (sb07: memory as the machine sees it; ends on a copy of his dwl, in the dojo)
+#   Rust, Rustlings-style ..... days 99 to 103, then ratatui (day 104)
 1	login-and-screen	first-print	the screen you see; the first thing the machine says for you
 2	six-keys	variables	keys are names for actions; a variable is a name for a value
 3	tiling-windows	numbers	windows share the screen by a rule; numbers share work by a rule
@@ -101,9 +101,23 @@
 82	-	web-publish	Part 2 alone: web track, publishing the site: a static folder, checked, ready to put online
 83	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
 84	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
-85	-	rust-first-steps	Part 2 alone: Rust, first steps
-86	-	rust-variables	Part 2 alone: Rust, variables
-87	-	rust-ownership	Part 2 alone: Rust, ownership
-88	-	rust-errors	Part 2 alone: Rust, errors
-89	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
-90	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
+85	-	c-first-program	Part 2 alone: C track, a first C program: gcc turns the text into a program the machine runs
+86	-	c-types	Part 2 alone: C track, int, char, bool and their sizes: a type is how many bytes and what they mean
+87	-	c-arrays	Part 2 alone: C track, arrays: values side by side in memory, and what happens one past the end
+88	-	c-strings	Part 2 alone: C track, strings are bytes ending in a zero byte
+89	-	c-pointers	Part 2 alone: C track, pointers: a value that is an address, & and *
+90	-	c-structs	Part 2 alone: C track, structs: his own types, fields side by side
+91	-	c-stack-heap	Part 2 alone: C track, the stack and the heap: where values live and for how long
+92	-	c-malloc-free	Part 2 alone: C track, malloc and free: memory he asks for and gives back
+93	-	c-memory-bugs	Part 2 alone: C track, memory bugs caught: AddressSanitizer and valgrind
+94	-	c-compile-link	Part 2 alone: C track, preprocess, compile, link: headers and two files make one program
+95	-	c-make	Part 2 alone: C track, make builds only what changed
+96	-	c-gdb	Part 2 alone: C track, gdb: stop a program, look inside, step
+97	-	c-dwl-config	Part 2 alone: C track, reading dwl's config.h: a copy of his own desktop's settings, changed and built in the dojo
+98	-	c-dwl-patch	Part 2 alone: C track, a small patch to the copy of dwl, built and run nested in the dojo
+99	-	rust-first-steps	Part 2 alone: Rust, first steps
+100	-	rust-variables	Part 2 alone: Rust, variables
+101	-	rust-ownership	Part 2 alone: Rust, ownership
+102	-	rust-errors	Part 2 alone: Rust, errors
+103	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
+104	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust

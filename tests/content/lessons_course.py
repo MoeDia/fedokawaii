@@ -8,7 +8,8 @@ before their own steps and pass after; every ask's proof passes from REPO's root
 accepted as itself; a standard-2 lesson's example (sb04) runs and prints its ```output exactly: its
 ```python fences joined run by python3 (in a fresh PostgreSQL in the dojo's image when they import psycopg), its
 ```bash fences by bash, its ```sql by psql in a fresh PostgreSQL (dojo-standin/sql), its ```html as w3m shows it
-(dojo-standin/page; with a script, once headless Helium has run it: dojo-standin/browse), in an empty folder
+(dojo-standin/page; with a script, once headless Helium has run it: dojo-standin/browse), its ```c built with
+gcc -std=c23 -Wall -Wextra -Werror under AddressSanitizer and run (dojo-standin/c), in an empty folder
 holding the example's ```file NAME fences; a Part 1 example of
 ```keys (a key pressed, what appears) is held by the lesson's ask proof instead, a Part 2 one always runs.
 """
@@ -43,7 +44,8 @@ for lid in sorted(course.keys() - syllabus_ids):
 RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"],
         "rust": ["bash", "-c", "cat > main.rs && rustc -o main main.rs && ./main"],
         "sql": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "sql")],
-        "html": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "page")]}
+        "html": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "page")],
+        "c": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "c")]}
 # an html example with a script runs in a browser, served with its ```file NAME fences (dojo-standin/browse)
 BROWSE = ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "browse")]
 # SQL runs in the dojo's own image, a fresh PostgreSQL each time (stateless: a lesson's file makes what
@@ -61,7 +63,7 @@ def example(path, lid, part):
     want = "".join(body for info, body in found if info == "output")
     kinds = {info for info, _ in code}
     if not code:
-        return (part == 1 and any(info == "keys" for info, _ in found), "no ```python, ```bash, ```rust, ```sql or ```html to run")
+        return (part == 1 and any(info == "keys" for info, _ in found), "no ```python, ```bash, ```rust, ```sql, ```html or ```c to run")
     if len(kinds) > 1:
         return False, "one language an example"
     kind, source = kinds.pop(), "".join(b for _, b in code)

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/c — a lesson's ```c example (stdin) built and run as the C track teaches it, in the
+# dojo's own image: gcc -std=c23 -Wall -Wextra -Werror, AddressSanitizer and UBSan on, then ./main; no network,
+# the current folder (its ```file fences) mounted at its own path. A warning fails the build, a memory bug the run.
+set -u
+export HOME XDG_RUNTIME_DIR=/run/user/$(id -u); HOME=$(getent passwd "$(id -u)" | cut -d: -f6)
+unset XDG_DATA_HOME XDG_CONFIG_HOME
+IMAGE=localhost/dojo:f$(. /etc/os-release; echo "$VERSION_ID")
+podman --log-level=error image exists "$IMAGE" || { echo "dojo-standin: $IMAGE is not built (dojo build)" >&2; exit 1; }
+podman --log-level=error run --rm -i --network=none --userns=keep-id --user "$(id -u):$(id -g)" \
+  -v "$PWD:$PWD:Z" -w "$PWD" "$IMAGE" \
+  bash -c 'cat > main.c && gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main main.c && ./main'
