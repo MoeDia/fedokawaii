@@ -1,0 +1,12 @@
+# ~/.config/systemd/user/kawa-lessons-upkeep.timer — once a month (started by
+# ~/.config/dwl/autostart.sh; it stops with the session). Persistent: a month that passed with the PC off
+# is asked for at the next session, after a random wait of up to 20 minutes, never during the login.
+[Unit]
+Description=Fedokawaii — lessons checked against upstream (monthly)
+PartOf=dwl-session.target
+
+[Timer]
+AccuracySec=5min
+RandomizedDelaySec=20min
+OnCalendar=monthly
+Persistent=true

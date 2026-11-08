@@ -700,6 +700,20 @@ def said_text(said):
     return "\n\n".join(out)
 
 
+def behind():
+    """lessons behind their software's newest release: {id: (name, newest, taught)}; written monthly
+    by kawa-lessons-upkeep.timer (tools/lesson-versions.py --upstream)"""
+    out = {}
+    try:
+        with open(os.path.join(STATE, "learn", "behind.tsv"), encoding="utf-8") as f:
+            for row in f:
+                lid, name, taught, newest = row.rstrip("\n").split("\t")
+                out[lid] = (name, newest, taught)
+    except (OSError, ValueError):
+        pass
+    return out
+
+
 def page_text(le, answer=False, said=None):
     """a lesson as the page shows it: the idea under the page's own heading, the exercise, the
     check; under them what the last try said, and the answer when asked for"""
@@ -1079,6 +1093,9 @@ class App:
         fact("part", [(f"{le['part']}  {PART_NAME[le['part']]}", "")])
         fact("takes", [(how_long(le["minutes"]), "")])
         fact("check", [("you answer" if le["check"]["kind"] == "ask" else "you run it", "")])
+        late = behind().get(le["id"])
+        if late:
+            fact("behind", [(f"{late[0]} {late[1]} is out, this lesson teaches {late[2]}", ACCENT_TEXT)])
         if le["id"] in course.done:
             fact("stamped", [(pretty_date(course.done[le["id"]]), "")])
         for i, need in enumerate(le["needs"]):

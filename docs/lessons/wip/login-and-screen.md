@@ -4,6 +4,7 @@ title: Logging in, and what the screen shows
 part: 1
 minutes: 12
 standard: 2
+software: fedokawaii r28
 ---
 ## example
 You lock the screen, then come back in:

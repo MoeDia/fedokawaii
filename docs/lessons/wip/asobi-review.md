@@ -5,6 +5,7 @@ part: 1
 minutes: 11
 needs: [asobi-daily-use]
 standard: 2
+software: fedokawaii r28
 ---
 ## remember
 ```quiz

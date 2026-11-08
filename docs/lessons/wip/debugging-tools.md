@@ -5,6 +5,7 @@ part: 2
 minutes: 15
 needs: [debugging-bisect]
 standard: 2
+software: python 3.14
 ---
 ## remember
 ```quiz

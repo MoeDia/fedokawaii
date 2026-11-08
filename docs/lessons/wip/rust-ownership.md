@@ -5,6 +5,7 @@ part: 2
 minutes: 19
 needs: [rust-variables]
 standard: 2
+software: rust 1.99
 ---
 ## remember
 ```quiz

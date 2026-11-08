@@ -5,6 +5,7 @@ part: 2
 minutes: 15
 needs: [git-remote]
 standard: 2
+software: nvim 0.12
 ---
 ## remember
 ```quiz

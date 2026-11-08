@@ -5,6 +5,7 @@ part: 1
 minutes: 12
 needs: [helium-keys]
 standard: 2
+software: helium 0.20
 ---
 ## remember
 ```quiz

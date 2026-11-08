@@ -5,6 +5,7 @@ part: 2
 minutes: 13
 needs: [loops-2]
 standard: 2
+software: python 3.14
 ---
 ## remember
 ```quiz

@@ -42,6 +42,8 @@ systemctl --user start dwl-session.target
 systemctl --user start fedokawaii-remind.timer 2>/dev/null
 # the weekly tidy of your home (kawa-tidy): looked at 20 minutes in, never while the login settles
 systemctl --user start kawa-tidy.timer 2>/dev/null
+# the monthly look at each lesson's software upstream (tools/lesson-versions.py): marks lessons behind
+systemctl --user start kawa-lessons-upkeep.timer 2>/dev/null
 # the wallpaper every 4 hours (Super+W: "a new one every 4 hours", off unless switched on)
 systemctl --user start kawa-wallpaper-next.timer 2>/dev/null
 # Torrents' engine: its socket with the session; the engine itself at once only when downloads were left

@@ -5,6 +5,7 @@ part: 1
 minutes: 13
 needs: [login-and-screen]
 standard: 2
+software: fedokawaii r28
 ---
 ## remember
 ```quiz

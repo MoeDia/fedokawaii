@@ -5,6 +5,7 @@ part: 2
 minutes: 15
 needs: [debugging-prints]
 standard: 2
+software: git 2.56
 ---
 ## remember
 ```quiz

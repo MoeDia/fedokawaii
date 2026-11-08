@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [sql-tables-types]
 standard: 2
+software: postgresql 18
 ---
 ## remember
 ```quiz

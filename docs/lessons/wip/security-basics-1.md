@@ -5,6 +5,7 @@ part: 2
 minutes: 15
 needs: [deployment-basics]
 standard: 2
+software: bash 5.3
 ---
 ## remember
 ```quiz

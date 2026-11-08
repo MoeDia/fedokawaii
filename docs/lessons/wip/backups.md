@@ -5,6 +5,7 @@ part: 1
 minutes: 13
 needs: [snapshots]
 standard: 2
+software: restic 0.19
 ---
 ## remember
 ```quiz

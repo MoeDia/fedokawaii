@@ -5,6 +5,7 @@ part: 2
 minutes: 15
 needs: [tests-first]
 standard: 2
+software: pytest 9.2
 ---
 ## remember
 ```quiz

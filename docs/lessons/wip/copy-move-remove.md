@@ -5,6 +5,7 @@ part: 1
 minutes: 14
 needs: [files-and-paths]
 standard: 2
+software: bash 5.3
 ---
 ## remember
 ```quiz

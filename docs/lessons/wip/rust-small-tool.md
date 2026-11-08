@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [rust-errors]
 standard: 2
+software: rust 1.99
 ---
 ## remember
 ```quiz

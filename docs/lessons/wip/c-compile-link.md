@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [c-memory-bugs]
 standard: 2
+software: gcc 16.2
 ---
 ## remember
 ```quiz

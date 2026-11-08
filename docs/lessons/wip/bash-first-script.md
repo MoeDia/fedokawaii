@@ -5,6 +5,7 @@ part: 2
 minutes: 13
 needs: [terminal-first-steps]
 standard: 2
+software: bash 5.3
 ---
 ## remember
 ```quiz

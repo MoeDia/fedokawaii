@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# tests/content/test_lesson_versions.sh — every lesson names its software and version (r28-lv02):
+# tools/lesson-versions.py fails on a lesson with no "software:" line, a name not in
+# docs/lessons/software.tsv, or a version older than the one installed; the parser refuses a bad line.
+. "$(dirname "$0")/lib.sh"
+sandbox
+check() { python3 -B -I "$REPO/tools/lesson-versions.py" "$@" 2>&1; }
+D=$TMP/vl; mkdir -p "$D"
+lesson() {   # lesson [SOFTWARE-LINE]
+  printf -- '---\nid: a\ntitle: a\npart: 1\nminutes: 10\n%s---\n' "${1:+$1
+}" >"$D/a.md"
+}
+
+case_ "every lesson in the tree has a version line"
+out=$(check) && eq "$out" "" || _no "the tree fails: $out"
+
+case_ "no version line fails, with the lesson's name"
+lesson; out=$(check "$D") && _no "passed: $out" || has "$out" "a.md: no version line"
+
+case_ "a name not in the table fails"
+lesson "software: nosuch 1.0"; out=$(check "$D") && _no "passed: $out" || has "$out" "nosuch is not in"
+
+case_ "a version older than the installed one fails"
+lesson "software: python 2.7"; out=$(check "$D") && _no "passed: $out" || has "$out" "teaches python 2.7"
+
+case_ "a version newer than the installed one passes"
+lesson "software: python 99.1"; out=$(check "$D") && eq "$out" "" || _no "refused: $out"
+
+case_ "the parser refuses a software line that is not NAME VERSION"
+lesson "software: Bash"; out=$(python3 -B -I "$REPO/lib/lessons.py" "$D" 2>&1) && _no "parsed: $out" || has "$out" "software is"
+
+done_

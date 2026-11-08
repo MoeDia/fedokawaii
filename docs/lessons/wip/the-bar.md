@@ -5,6 +5,7 @@ part: 1
 minutes: 13
 needs: [workspaces]
 standard: 2
+software: fedokawaii r28
 ---
 ## remember
 ```quiz

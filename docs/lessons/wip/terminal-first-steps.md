@@ -5,6 +5,7 @@ part: 1
 minutes: 13
 needs: [calculator-downloads]
 standard: 2
+software: bash 5.3
 ---
 ## remember
 ```quiz

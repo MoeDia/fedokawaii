@@ -5,6 +5,7 @@ part: 1
 minutes: 13
 needs: [asobi-first-look]
 standard: 2
+software: fedokawaii r28
 ---
 ## remember
 ```quiz

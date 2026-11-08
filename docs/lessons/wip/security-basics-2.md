@@ -5,6 +5,7 @@ part: 2
 minutes: 15
 needs: [security-basics-1]
 standard: 2
+software: bash 5.3
 ---
 ## remember
 ```quiz

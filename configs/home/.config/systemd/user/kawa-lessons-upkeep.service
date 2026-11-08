@@ -1,0 +1,11 @@
+# ~/.config/systemd/user/kawa-lessons-upkeep.service — asks each lesson's software upstream for its
+# newest release and writes the lessons that fall behind to ~/.local/state/fedokawaii/learn/behind.tsv
+# (kawa-learn marks them on the learning page). Network, then nothing: at the lowest priority.
+[Unit]
+Description=Fedokawaii — lessons checked against their software's newest release
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /usr/local/lib/fedokawaii/tools/lesson-versions.py --upstream /usr/local/lib/fedokawaii/docs/lessons/wip
+Nice=19
+IOSchedulingClass=idle

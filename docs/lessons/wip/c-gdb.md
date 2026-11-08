@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [c-make]
 standard: 2
+software: gcc 16.2
 ---
 ## remember
 ```quiz

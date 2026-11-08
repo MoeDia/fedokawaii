@@ -5,6 +5,7 @@ part: 2
 minutes: 20
 needs: [nvim-moves, first-print]
 standard: 2
+software: nvim 0.12
 ---
 ## remember
 ```quiz

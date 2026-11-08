@@ -5,6 +5,7 @@ part: 1
 minutes: 13
 needs: [updates]
 standard: 2
+software: fedokawaii r28
 ---
 ## remember
 ```quiz

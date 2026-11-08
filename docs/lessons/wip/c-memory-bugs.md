@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [c-malloc-free]
 standard: 2
+software: gcc 16.2
 ---
 ## remember
 ```quiz

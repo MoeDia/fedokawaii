@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [sql-bookshelf, nvim-moves]
 standard: 2
+software: web 2026-11
 ---
 ## remember
 ```quiz

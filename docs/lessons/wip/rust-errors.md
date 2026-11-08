@@ -5,6 +5,7 @@ part: 2
 minutes: 20
 needs: [rust-ownership]
 standard: 2
+software: rust 1.99
 ---
 ## remember
 ```quiz

@@ -73,6 +73,7 @@ TERM_FENCE = {"example", "idea", "exercise", "behind", "mistakes"}
 LEVELS = ("Warm-up:", "Real:", "Stretch:")
 KEYCAP = re.compile(r"\[\[([^\s\[\]+]+(?:\+[^\s\[\]+]+)*)\]\]")
 BARE_KEY = re.compile(r"\b(?:Super|Ctrl|Alt|Shift)\+\S")
+SOFTWARE = re.compile(r"[a-z][a-z0-9-]* [0-9rv][0-9A-Za-z.-]*")   # front matter: software: bash 5.3
 CHECKED = re.compile(r"- (.+), (\S+): (https?://\S+)")
 TITLE = 46
 LESSON_MINUTES = (5, 25)
@@ -93,7 +94,7 @@ def parse_front(lines, name):
         if row == "---":
             break
         key, colon, value = row.partition(": ")
-        if not colon or key not in ("id", "title", "part", "minutes", "needs", "standard") or key in front:
+        if not colon or key not in ("id", "title", "part", "minutes", "needs", "standard", "software") or key in front:
             raise Fault(f"{name}:{i}: not a front matter line, or one said twice: {row}")
         front[key] = value.strip()
     else:
@@ -117,8 +118,11 @@ def parse_front(lines, name):
         raise Fault(f"{name}: a bad id in needs: {needs}")
     if front.get("standard", "1") not in ("1", "2"):
         raise Fault(f"{name}: standard is 1 or 2: {front['standard']}")
+    software = front.get("software", "")
+    if software and not SOFTWARE.fullmatch(software):
+        raise Fault(f"{name}: software is \"NAME VERSION\", like bash 5.3: {software}")
     return {"id": front["id"], "title": front["title"], "part": int(front["part"]),
-            "minutes": int(front["minutes"]), "needs": needs,
+            "minutes": int(front["minutes"]), "needs": needs, "software": software,
             "standard": int(front.get("standard", "1"))}, len(front) + 2
 
 

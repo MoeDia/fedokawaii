@@ -5,6 +5,7 @@ part: 2
 minutes: 14
 needs: [first-print]
 standard: 2
+software: python 3.14
 ---
 ## remember
 ```quiz

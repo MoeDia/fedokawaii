@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [sql-backups]
 standard: 2
+software: postgresql 18
 ---
 ## remember
 ```quiz

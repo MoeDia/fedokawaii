@@ -5,6 +5,7 @@ part: 2
 minutes: 18
 needs: [rust-first-steps]
 standard: 2
+software: rust 1.99
 ---
 ## remember
 ```quiz

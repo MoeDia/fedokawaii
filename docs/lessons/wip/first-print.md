@@ -4,6 +4,7 @@ title: The first thing the machine says for you
 part: 2
 minutes: 14
 standard: 2
+software: python 3.14
 ---
 ## example
 A file of two lines, run by python3:

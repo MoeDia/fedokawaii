@@ -4,6 +4,7 @@ title: The daily keys, Space and a letter
 part: 2
 minutes: 20
 needs: [nvim-use-cases]
+software: nvim 0.12
 ---
 ## idea
 Every daily job has one key after Space, and the letter names the topic: f find, g git, c code, r run, t test, d debug, w window, b buffer. Press Space and wait: a panel lists what can follow, so you never memorise a list.

@@ -5,6 +5,7 @@ part: 2
 minutes: 14
 needs: [bash-variables-quotes]
 standard: 2
+software: bash 5.3
 ---
 ## remember
 ```quiz
