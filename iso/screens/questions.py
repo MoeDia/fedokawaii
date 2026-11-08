@@ -387,6 +387,8 @@ class Form:
         ground = SELECT if on else 0
         ink = ON_SELECT if on else TEXT
         s.at(r, c - 1, " " * (WIDTH + 2), ink, ground)
+        if on:
+            s.at(r, c - 1, G["yubi"], ACCENT, ground)
         s.at(r, c + 1, G[f.icon], ON_SELECT if on else ACCENT_TEXT, ground)
         s.at(r, c + 4, f.label, ink, ground)
         v = "◆" * len(f.value) if f.secret else f.value
@@ -402,6 +404,8 @@ class Form:
         r, c = self.row_of(len(self.rows)) + 1, s.left
         ground = SELECT if on else 0
         s.at(r, c - 1, " " * (WIDTH + 2), ON_SELECT if on else TEXT, ground)
+        if on:
+            s.at(r, c - 1, G["yubi"], ACCENT, ground)
         s.at(r, c + 1, G["download"], ON_SELECT if on else ACCENT_TEXT, ground)
         s.at(r, c + 4, "install", ON_SELECT if on else STRONG, ground)
 
@@ -441,8 +445,9 @@ class Form:
         q = ""
         cur = 0
         faint = faint or set()
-        height = min(s.rows - 8, 16)
-        top = max(0, (s.rows - height - 4) // 2)
+        # (in the form's place: its head, its heading's row, the list where the form's rows were)
+        top = self.top + s.head
+        height = max(4, min(s.rows - top - 5, 16))
         try:
             cur = items.index(current)
         except ValueError:
@@ -452,6 +457,7 @@ class Form:
             cur = min(cur, max(len(shown) - 1, 0))
             first = max(0, min(cur - height // 2, max(len(shown) - height, 0)))
             s.clear()
+            s.crest(self.top)
             s.heading(top, icon, title)
             if len(items) > height:
                 s.at(top + 2, s.left + 1, G["chevron"], ACCENT_TEXT)
@@ -465,6 +471,8 @@ class Form:
                 on = first + i == cur
                 ink = ON_SELECT if on else (FAINT if x in faint else TEXT)
                 s.at(r, s.left - 1, " " * (WIDTH + 2), ink, SELECT if on else 0)
+                if on:
+                    s.at(r, s.left - 1, G["yubi"], ACCENT, SELECT)
                 s.at(r, s.left + 1, x[:WIDTH - 2], ink, SELECT if on else 0)
             if not shown:
                 s.at(top + 4, s.left + 1, "nothing matches", FAINT)

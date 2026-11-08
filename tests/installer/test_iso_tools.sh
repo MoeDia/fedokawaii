@@ -279,4 +279,21 @@ has "$(cat "$REPO/tools/build-iso.sh")" 'is not the pinned file'
 has "$(cat "$REPO/tools/build-iso.sh")" 'anaconda.service.d' "Anaconda's second copy never asks again"
 has "$(cat "$REPO/iso/grub.cfg")" 'gfxmode=1920x1080,auto' "no EDID from a firmware: 800x600 otherwise"
 
+case_ "the form drawn (tools/iso-render.py): yubi on the cursor row, its middle on the icon's; a picker opens under the form's head"
+python3 -I -B "$REPO/tools/iso-render.py" "$A" "$TMP/render" >/dev/null 2>&1; eq "$?" 0
+python3 -I -B - "$TMP/render" <<'PY'
+import sys
+from PIL import Image
+d = sys.argv[1]
+f, p = (Image.open(f"{d}/{n}.png").convert("RGB") for n in ("form-1-start", "form-3-disk-picker"))
+g, red, rule = f.getpixel((0, 0)), (0xeb, 0x53, 0x24), lambda im: min(y for y in range(im.height) if im.getpixel((728, y)) != im.getpixel((0, 0)))
+ys = [y for y in range(f.height) for x in range(420, 450) if f.getpixel((x, y)) == red]
+assert ys, "no yubi on the cursor row"
+row = min(ys) // 28 * 28
+icon = [y for y in range(row, row + 28) for x in range(456, 490) if f.getpixel((x, y)) != g]
+assert (min(ys) + max(ys)) == (min(icon) + max(icon)), (min(ys), max(ys), min(icon), max(icon))
+assert rule(f) == rule(p), ("the picker's heading moved", rule(f), rule(p))
+PY
+eq "$?" 0
+
 done_
