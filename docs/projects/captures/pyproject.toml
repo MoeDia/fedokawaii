@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "captures"
+version = "1.0.0"
+description = "Tidy a folder of screenshots and recordings."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+captures = "captures.cli:main"
+
+[tool.setuptools]
+packages = ["captures"]
