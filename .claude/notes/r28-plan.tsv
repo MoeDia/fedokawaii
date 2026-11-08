@@ -259,7 +259,7 @@ m05b	Mon 9	todo	shoot yazi, clip, torrents, and help/calc with --tui-wait 8 and 
 m06	Mon 9	done	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat	Mon 09 Nov 00:37	static only: no hard-coded hex in kawa-{chess,typing,learn,inventory}; Syncplay/Helium/Stoat have no kawa script (theme.sh/screen.sh only); nothing rendered: see m06b	sonnet
 m06b	Mon 9	todo	shoot chess, typing, learning, inventory, Syncplay, Helium, Stoat in the kit, both moods			sonnet
 m07	Mon 9	done	the scan's fixes	Mon 09 Nov 00:38	scans m03-m06 found no defect to fix (no hard-coded hex, one grammar); unshot items stay in m04b/m05b/m06b	sonnet
-m08	Mon 9	now	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		plan.md T51	sonnet
+m08	Mon 9	running	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		running until about 02:30, unit r28-m08-regress, result in /dev/shm/r27/bugs/regress.log; then write r27-55.1..17 ledger lines	sonnet
 m09	Mon 9	todo	tools/regress/run.sh and fedokawaii selftest --sandbox clean in the VM			haiku
 m10n	Mon 9	todo	network: tools/portscan.sh and tools/net-proof.sh against the VM			sonnet
 m11	Mon 9	todo	performance numbers: VM and headless, before and after, in the ledger		plan.md T60	haiku
