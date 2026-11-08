@@ -8,7 +8,8 @@ before their own steps and pass after; every ask's proof passes from REPO's root
 accepted as itself; a standard-2 lesson's example (sb04) runs and prints its ```output exactly: its
 ```python fences joined run by python3 (in a fresh PostgreSQL in the dojo's image when they import psycopg), its
 ```bash fences by bash, its ```sql by psql in a fresh PostgreSQL (dojo-standin/sql), its ```html as w3m shows it
-(dojo-standin/page), in an empty folder; a Part 1 example of
+(dojo-standin/page; with a script, once headless Helium has run it: dojo-standin/browse), in an empty folder
+holding the example's ```file NAME fences; a Part 1 example of
 ```keys (a key pressed, what appears) is held by the lesson's ask proof instead, a Part 2 one always runs.
 """
 import os
@@ -43,6 +44,8 @@ RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"],
         "rust": ["bash", "-c", "cat > main.rs && rustc -o main main.rs && ./main"],
         "sql": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "sql")],
         "html": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "page")]}
+# an html example with a script runs in a browser, served with its ```file NAME fences (dojo-standin/browse)
+BROWSE = ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "browse")]
 # SQL runs in the dojo's own image, a fresh PostgreSQL each time (stateless: a lesson's file makes what
 # it reads); its checks call dojo db and dojo run, which the stand-in answers the same way
 os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin") + ":" + os.environ["PATH"]
@@ -52,7 +55,8 @@ def example(path, lid, part):
     """runs a standard-2 lesson's example: (ok, why)"""
     text = open(path, encoding="utf-8").read()
     section = re.search(r"^## example\n(.*?)(?=^## )", text, re.M | re.S)
-    found = re.findall(r"^```(\S*)[^\n]*\n(.*?)^```$", section[1], re.M | re.S) if section else []
+    fences = re.findall(r"^```(\S*) ?([^\n]*)\n(.*?)^```$", section[1], re.M | re.S) if section else []
+    found = [(info, body) for info, _, body in fences]
     code = [(info, body) for info, body in found if info in RUNS]
     want = "".join(body for info, body in found if info == "output")
     kinds = {info for info, _ in code}
@@ -64,7 +68,12 @@ def example(path, lid, part):
     run = RUNS[kind]
     if kind == "python" and re.search(r"^import psycopg\b", source, re.M):  # needs the box's PostgreSQL
         run = RUNS["sql"] + ["python3", "-I", "-B", "-"]
+    if kind == "html" and "<script" in source:
+        run = BROWSE
     with tempfile.TemporaryDirectory(prefix="example-") as where:
+        for info, name, body in fences:
+            if info == "file" and re.fullmatch(r"[\w-]+\.\w+", name):
+                open(os.path.join(where, name), "w", encoding="utf-8").write(body)
         try:
             p = subprocess.run(run, input=source, cwd=where,
                                capture_output=True, text=True, timeout=30)
