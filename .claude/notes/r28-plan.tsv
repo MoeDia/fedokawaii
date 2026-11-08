@@ -254,8 +254,9 @@ m02	Mon 9	todo	VM: power pulled mid-install, then again: it finishes, nothing as
 m03	Mon 9	done	full scan: bar and menus, both moods, nothing in the old style	Mon 09 Nov 00:34	kit both moods: bar, launcher, quick, Super+U tabs 1-3 seen; one grammar (kanagu on panels, hairline on windows per design-system §4); no old-style leftovers; static grep: no hard-coded hex, no wofi/rofi in bin menus	sonnet
 m04	Mon 9	done	full scan: lock, greeter, saver, notices, OSD, boot	Mon 09 Nov 00:37	kit (needs ~/.local/bin on PATH): OSD level both moods seen, clean; notice drew nothing in the kit (bar only); lock/greeter/saver/boot not shot: see m04b; no hard-coded hex in kawa-lock, kawa-osd, kawa-greet	sonnet
 m04b	Mon 9	todo	shoot notice (mako in the kit), lock, greeter, saver, boot splash in both moods			sonnet
-m05	Mon 9	now	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents			sonnet
-m06	Mon 9	todo	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat			sonnet
+m05	Mon 9	done	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents	Mon 09 Nov 00:37	kit tui 100x30, both moods: calc drew header only (dark), help light blank at 3 s wait, books/notes drew; no hard-coded hex in kawa-{books,calc,clip,help,notes,torrents}; yazi, clipboard, torrents not shot: see m05b	sonnet
+m05b	Mon 9	todo	shoot yazi, clip, torrents, and help/calc with --tui-wait 8 and keys, both moods			sonnet
+m06	Mon 9	now	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat			sonnet
 m07	Mon 9	todo	the scan's fixes			sonnet
 m08	Mon 9	todo	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		plan.md T51	sonnet
 m09	Mon 9	todo	tools/regress/run.sh and fedokawaii selftest --sandbox clean in the VM			haiku
