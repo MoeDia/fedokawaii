@@ -1,0 +1,10 @@
+[package]
+name = "dupefind"
+version = "0.1.0"
+edition = "2021"
+description = "List files with identical contents"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = true
