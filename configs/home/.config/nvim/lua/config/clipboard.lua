@@ -4,8 +4,8 @@
 -- the browser was gone after one deleted letter, and Super+V's history filled with them.
 -- So: what you copy (y) goes to the desktop's clipboard as well; what you delete or change
 -- stays in the editor (its own register, for dd then p); p and P put in what was copied last,
--- anywhere — the desktop's newest copy when one came after the editor's last (another program,
--- Super+V), else the editor's own.
+-- anywhere — the desktop's newest copy when one came after the editor's last copy or delete
+-- (another program, Super+V), else the editor's own.
 local M = {}
 
 -- (a copy's text as the clipboard gives it back: its last line's end left out)
@@ -26,7 +26,13 @@ function M.setup()
     group = vim.api.nvim_create_augroup("fedokawaii_clipboard", { clear = true }),
     callback = function()
       local e = vim.v.event
-      if e.operator ~= "y" or (e.regname ~= "" and e.regname ~= "+") then return end
+      if e.operator ~= "y" or (e.regname ~= "" and e.regname ~= "+") then
+        -- (a delete, or a yank into a named register: what the desktop holds now is older than
+        -- this, so only a copy made after it may win the next p)
+        local ok, plus = pcall(vim.fn.getreg, "+")
+        if ok and plus ~= "" then last = norm(plus) end
+        return
+      end
       if e.regname == "" then vim.fn.setreg("+", e.regcontents, e.regtype) end
       last = norm(table.concat(e.regcontents, "\n"))
     end,

@@ -451,7 +451,8 @@ io.stdout:write(a .. " " .. b .. " " .. c)' -c 'qa!' -- "$TMP/i.md" 2>/dev/null)
       -c 'lua io.stdout:write(table.concat(vim.g.plus[1], "|") .. " / " .. table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "|"))' -c 'qa!' -- "$TMP/c.md" 2>/dev/null
   }
   eq "$(clip 'normal dd' 'normal x')" "from the browser / econd line|third line" "dd and x: the desktop's copy kept"
-  eq "$(clip 'normal dd' 'normal p')" "from the browser / sfrom the browserecond line|third line" "p after a copy elsewhere: that copy (a line's part: put in after the cursor)"
+  eq "$(clip 'normal dd' 'normal p')" "from the browser / second line|first line|third line" "dd then p in a fresh editor: the deleted line, not the older desktop copy"
+  eq "$(clip 'normal dd' 'lua vim.g.plus = { { "newer" }, "v" }' 'normal p')" "newer / snewerecond line|third line" "a copy made after the dd wins (a line's part: put in after the cursor)"
   eq "$(clip 'normal yy' 'normal jdd' 'normal p')" "first line| / first line|third line|second line" "yy: to the desktop (a whole line: its end with it); dd then p: the line moved (the editor's own)"
   eq "$(clip 'normal yy' 'normal "+p')" "first line| / first line|first line|second line|third line" '"+p: the desktop'"'"'s, as asked'
   has "$(cat "$REPO/configs/home/.config/nvim/lua/config/options.lua")" 'require("config.clipboard").setup()' "the editor the same"

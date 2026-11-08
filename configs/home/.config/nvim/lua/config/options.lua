@@ -54,7 +54,7 @@ vim.o.conceallevel = 2
 -- once; and every fold starts open.
 vim.o.foldmethod = "indent"
 vim.o.foldlevelstart = 99
--- A pending key waits 300 ms, then which-key shows what it can become.
+-- A pending key waits 300 ms for the next one; which-key shows what it can become after 200 ms.
 vim.o.timeoutlen = 300
 -- Git's signs and the swap file are written after 200 ms without a key.
 vim.o.updatetime = 200
