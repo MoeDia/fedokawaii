@@ -2,7 +2,7 @@
 """tools/build-lk2.py — the lock LK-2 "dmg" (r28 sa31, his pick S35) as kawa-lockmod's parts, at the
 Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixel for pixel), the Game Boy
 screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
-    build-lk2.py OUT            OUT/dark, OUT/light: lock-scene.png/.txt, lock-NAME.png strips,
+    build-lk2.py [OUT]          OUT/dark, OUT/light (OUT: configs/home/.local/share/fedokawaii, the shipped lock): lock-scene.png/.txt, lock-NAME.png strips,
                                 lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key)
     build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
 Drawing and palettes from tools/lk-options.py (the option he picked), the scene re-centred."""
@@ -160,7 +160,8 @@ class Lock(lk.Dmg):
 
 
 def main():
-    out = pathlib.Path(sys.argv[1])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    out = pathlib.Path(args[0]) if args else pathlib.Path(__file__).resolve().parent.parent / "configs/home/.local/share/fedokawaii"
     for mood in ("dark", "light"):
         Lock(mood).write(out / mood, "--look" in sys.argv)
 

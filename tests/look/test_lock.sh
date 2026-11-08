@@ -67,7 +67,7 @@ called '^kawa-rgb unlock$'
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
 case_ "the layout: every id gtklock reads present, none of its own words or keys shown — the scene is the module's"
-for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,flame.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
+for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,samurai.png,samurai.txt,marks.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
 for id in window-box info-box time-box clock-label date-label body-revealer body-grid input-label input-field \
           message-revealer message-scrolled-window message-box unlock-button error-label warning-label; do
   grep -q "id=\"$id\"" "$UI" && _ok || _no "the layout has no $id"
@@ -432,7 +432,7 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the scene (build-ink.py → lock-scene.txt): the marks and the caret readable wherever they fall, ≥ 3 : 1 on every pixel under them; the flames inside the picture; the line of words' rows on the painting, its own halo; gtklock's own line hidden only under the module"
+case_ "the scene (build-lk2.py → lock-scene.txt): the marks and the caret readable wherever they fall, ≥ 3 : 1 on every pixel under them; every anim strip (stars, flames) its frames' size and inside the picture; the line of words' rows on the painting, its own halo; gtklock's own line hidden only under the module"
 for t in dark light; do
   out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
 import sys
@@ -455,13 +455,12 @@ assert (w, h) == img.size, f"size {w}x{h}, the picture {img.size}"
 worst = min(ratio(arms, px[x0 + pitch * i + dx, y0 + dy]) for i in range(n) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
 worst = min(worst, min(ratio(caret, px[x0 + pitch * n, y0 + dy]) for dy in range(-1, 2)))
 print(f"marks {worst:.1f}" if worst >= 3 else f"UNDER {worst:.2f}")
-if "flame" in kv:
-    fw, fh, frames = map(int, kv["frames"][0])
-    strip = Image.open(f"{d}/lock-flame.png")
-    assert strip.size == (fw * frames, fh), f"flames {strip.size}"
-    for fx, fy in (map(int, f) for f in kv["flame"]):
-        assert 0 <= fx and fx + fw <= w and 0 <= fy and fy + fh <= h, f"a flame at {fx},{fy} outside"
-    print(len(kv["flame"]), "flames inside")
+for name, *v in kv["anim"]:
+    ax, ay, aw, ah, an, ms = map(int, v)
+    strip = Image.open(f"{d}/lock-{name}.png")
+    assert strip.size == (aw * an, ah), f"{name} {strip.size}, not {an} frames of {aw}x{ah}"
+    assert 0 <= ax and ax + aw <= w and 0 <= ay and ay + ah <= h and ms > 0, f"{name} at {ax},{ay} outside"
+print(len(kv["anim"]), "anims inside")
 # the line of words (what PAM says) is centred in its rows, low on the painting: a painting has no flat
 # field, so the words carry their own halo (gtklock.css: window.kawa #error-label, text-shadow)
 wy0, wy1 = map(int, kv["words"][0])
@@ -472,36 +471,30 @@ print("words clear" if rule and "text-shadow" in rule[0] else "words CROSSED: no
 PY
 )
   has "$out" "marks " "$t: $out"; lacks "$out" "UNDER" "$t"
-  has "$out" "2 flames inside" "$t"
+  has "$out" " anims inside" "$t: $out"
   has "$out" "words clear" "$t: $out"
   css=$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css
   grep -q '^window.kawa #input-field {' "$css" && _ok || _no "$t: gtklock's line not hidden under the module"
   grep -q '^#input-field {' "$css" && _ok || _no "$t: without the module the line has no look of its own"
   grep -q 'transition: none;' "$css" && _ok || _no "$t: a transition could ease gtklock's line in for frames"
 done
-case_ "the gate (tools/build-ink.py): its frames side by side, shut first, each different, the last the scene's own; the row of marks inside it, on the gate's own dark"
+case_ "no gate (LK-2, build-lk2.py): a plate of no size, no gate strip shipped; the row of marks inside the Game Boy screen (160 × 144 at 160,63)"
 for t in dark light; do
   out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
-import sys
-from PIL import Image, ImageChops
+import os, sys
 d = sys.argv[1]
 kv = {}
 for line in open(f"{d}/lock-scene.txt"):
     w = line.split("#")[0].split()
     if w: kv.setdefault(w[0], []).append(w[1:])
-x, y, w, h, n = map(int, kv["gate"][0])
-strip = Image.open(f"{d}/lock-gate.png").convert("RGB")
-scene = Image.open(f"{d}/lock-scene.png").convert("RGB")
-assert strip.size == (w * n, h), f"strip {strip.size}, gate {w} {h} {n}"
-frames = [strip.crop((i * w, 0, (i + 1) * w, h)) for i in range(n)]
-assert all(ImageChops.difference(a, b).getbbox() for a, b in zip(frames, frames[1:])), "two frames alike"
-assert not ImageChops.difference(frames[-1], scene.crop((x, y, x + w, y + h))).getbbox(), "the scene is not the gate open"
+assert "gate" not in kv and kv["plate"][0][2] == "0", "a gate in the scene"
+assert not os.path.exists(f"{d}/lock-gate.png"), "the old gate strip still shipped"
 rx, ry, pitch, rn = map(int, kv["row"][0])
-assert x <= rx - 1 and rx + pitch * rn + 1 < x + w and y <= ry - 1 and ry + 1 < y + h, "the row outside the gate"
-print("gate ok")
+assert 160 <= rx - 1 and rx + pitch * rn + 1 <= 320 and 63 <= ry - 1 and ry + 1 < 207, "the row outside the Game Boy screen"
+print("no gate ok")
 PY
 )
-  eq "$out" "gate ok" "$t"
+  eq "$out" "no gate ok" "$t"
 done
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
 grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");' "$m" && _ok || _no "the module does not mark its windows"

@@ -75,9 +75,9 @@ for f in dark/lock-map-shiro dark/lock-map-kozan dark/lock-map-suichu dark/lock-
   has "$(python3 -c 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).size)' "$REPO/configs/home/.local/share/fedokawaii/$f.png")" "(640, 360)"
 done
 
-case_ "build-samurai.py on a copy: the lock's samurai, byte for byte; both have every reaction, within their cell"
+case_ "build-lk2.py on a copy: the lock LK-2 (scene, tanuki, marks, strips), byte for byte; both have every reaction"
 copy
-(cd "$G" && python3 tools/build-samurai.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
+(cd "$G" && python3 -B tools/build-lk2.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
 for m in dark light; do
   for s in idle start ready key0 key1 key2 delete right wrong; do

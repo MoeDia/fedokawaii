@@ -7,6 +7,7 @@ Options good enough to judge: the picked one becomes the real lock (sa31, kawa-l
     lk-options.py CONCEPT MOOD - OUT.png T...      only stills at the times T (seconds), OUT.png's stem + -T
     lk-options.py picker HI                        HI/picker.json: set LK where L and L2 were, their files gone
 Pixels: each concept on its own small canvas at a whole multiple (S), clock and date in Sumi UI at 1×/2×."""
+import functools
 import json
 import math
 import pathlib
@@ -413,6 +414,11 @@ SAYS = ("Who goes there?", "...not quite.", "Welcome home!")
 
 
 class Dmg:
+    @functools.cached_property
+    def desk(self):
+        """the desktop behind the option sheet, read only when a sheet shows it (build-lk2.py never does)"""
+        return desktop(self.mood)
+
     S = 4
     GB = (160, 51)                 # the Game Boy screen's top-left on the 480 × 270 canvas
 
@@ -423,7 +429,6 @@ class Dmg:
         self.p = {k: rgb(v) for k, v in q.items() if isinstance(v, str)}
         self.torii = q["torii"]
         self.scene = self.backdrop()
-        self.desk = desktop(mood)
         gx, gy = self.GB
         fr = np.zeros((H // 4, W // 4, 3), np.uint8)
         fr[:] = self.p["case"]
