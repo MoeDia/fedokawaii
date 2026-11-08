@@ -110,14 +110,14 @@ the tree of elements a browser builds from the HTML, before it draws anything
 ```
 
 ```picture
-<svg viewBox="0 0 440 112" role="img" aria-label="the html element holds head and body; head holds title, body holds h1 and p">
+<svg viewBox="0 0 440 112" role="img" aria-label="the html element holds head and body; head holds title, body holds h1 and two p">
 <g data-step="1"><rect class="line" x="170" y="6" width="100" height="26" rx="2"/><text class="ink" x="220" y="24" text-anchor="middle">html</text></g>
 <g data-step="2"><rect class="line" x="40" y="44" width="100" height="26" rx="2"/><text class="ink" x="90" y="62" text-anchor="middle">head</text><rect class="mark" x="300" y="44" width="100" height="26" rx="2"/><text class="mark" x="350" y="62" text-anchor="middle">body</text></g>
-<g data-step="3"><rect class="line" x="40" y="82" width="100" height="26" rx="2"/><text class="ink" x="90" y="100" text-anchor="middle">title</text><rect class="line" x="240" y="82" width="80" height="26" rx="2"/><text class="ink" x="280" y="100" text-anchor="middle">h1</text><rect class="line" x="340" y="82" width="80" height="26" rx="2"/><text class="ink" x="380" y="100" text-anchor="middle">p</text></g>
+<g data-step="3"><rect class="line" x="40" y="82" width="100" height="26" rx="2"/><text class="ink" x="90" y="100" text-anchor="middle">title</text><rect class="line" x="200" y="82" width="60" height="26" rx="2"/><text class="ink" x="230" y="100" text-anchor="middle">h1</text><rect class="line" x="280" y="82" width="60" height="26" rx="2"/><text class="ink" x="310" y="100" text-anchor="middle">p</text><rect class="line" x="360" y="82" width="60" height="26" rx="2"/><text class="ink" x="390" y="100" text-anchor="middle">p</text></g>
 </svg>
 ```
 
-Peek at the tree yourself: in Helium press [[Ctrl+Shift+I]], and the Elements tab shows it. Your indents are gone, and every element sits inside its parent. The peek below is the other side: your file as plain text, tags and all, before any browser reads it.
+Peek at the tree yourself: in Helium press [[Ctrl+Shift+I]], and the Elements tab shows it. Its indents are its own, not yours: every element sits inside its parent. The peek below is the other side: your file as plain text, tags and all, before any browser reads it.
 
 ```peek
 dojo run w3m -dump -T text/plain index.html
