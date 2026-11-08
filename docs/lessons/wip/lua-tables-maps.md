@@ -2,7 +2,7 @@
 id: lua-tables-maps
 title: Lua tables as maps
 part: 2
-minutes: 18
+minutes: 25
 needs: [lua-tables-lists]
 standard: 2
 ---

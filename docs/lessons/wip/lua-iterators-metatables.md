@@ -2,7 +2,7 @@
 id: lua-iterators-metatables
 title: Lua iterators and metatables
 part: 2
-minutes: 20
+minutes: 25
 needs: [lua-errors-pcall]
 standard: 2
 ---

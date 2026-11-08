@@ -98,7 +98,7 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-gcc works in steps. It turns your C into assembly: the processor's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 94 opens each step; today, just look at the middle one.
+gcc works in steps. It turns your C into assembly: the processor's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 105 opens each step; today, just look at the middle one.
 
 ```term assembly
 the processor's instructions written as short words, one per line, like mov and call

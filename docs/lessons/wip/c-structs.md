@@ -75,7 +75,7 @@ Hand a function a struct and it gets a copy, as with an int. So `add` takes a po
 a field through a pointer: s->minutes is (*s).minutes
 ```
 
-Python's classes bundle fields with methods. A C struct is only the bytes; functions that take it live beside it. dwl is built this way: its `Client` struct holds a window's place and state, and dwl's functions take a `Client *`. dwl names it with `typedef`, so it writes `Client *` where you write `struct session *`. You meet it again on day 98.
+Python's classes bundle fields with methods. A C struct is only the bytes; functions that take it live beside it. dwl is built this way: its `Client` struct holds a window's place and state, and dwl's functions take a `Client *`. dwl names it with `typedef`, so it writes `Client *` where you write `struct session *`. You meet it again on day 109.
 
 ## exercise
 Warm-up: In ~/dojo/c, type nvim structs.c and press [[Enter]]. Type the example by hand, build it with -o structs, and run it with dojo run ./structs. Add a third session, `{.app = "learn"}`, with no minutes: predict its line first.

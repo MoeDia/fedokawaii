@@ -2,7 +2,7 @@
 id: lua-values-nil
 title: Lua values, local, and nil
 part: 2
-minutes: 18
+minutes: 25
 needs: [bash-pipes-redirects]
 standard: 2
 ---

@@ -71,7 +71,7 @@ Your seal is one. An 8 by 8 square in red, a thin pale square inside it, shown 6
 ## exercise
 Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim seal.svg and [[Enter]]. Type the seal from above, line by line, by hand. Save with :wq. Type helium seal.svg and press [[Enter]]: a red seal. Close the tab with [[Ctrl+W]].
 
-Real: In nvim index.html, put `<img src="seal.svg" alt="My red seal" width="64" height="64">` in the header, above the h1. In the nav, after Home's `</a>`, type one space and `<a href="log.html">Log</a>`. Save with :wq. Type cp index.html log.html and press [[Enter]]. In log.html, change the title to Log and delete the two paragraphs, keeping the article. In index.html, delete the article. Under Day 70 add a Day 71 article: `<p>Two pages now, linked both ways, and a seal in SVG.</p>`. Predict: what does the text browser show where the seal is? Look with dojo run w3m -dump index.html, then click both ways in helium index.html.
+Real: In nvim index.html, put `<img src="seal.svg" alt="My red seal" width="64" height="64">` in the header, above the h1. In the nav, after Home's `</a>`, type one space and `<a href="log.html">Log</a>`. Save with :wq. Type cp index.html log.html and press [[Enter]]. In log.html, change the title to Log and delete the two paragraphs, keeping the article. In index.html, delete the article. Under Day 81 add a Day 82 article: `<p>Two pages now, linked both ways, and a seal in SVG.</p>`. Predict: what does the text browser show where the seal is? Look with dojo run w3m -dump index.html, then click both ways in helium index.html.
 
 Stretch: Find the bug. A friend's link says `href="Log.html"` and their file is log.html. It works on their old laptop, and here it shows "not found". Why?
 
@@ -95,11 +95,11 @@ expect: Mohamed Eldoush
 expect:
 expect: Home Log
 expect:
-expect: Day 70
+expect: Day 81
 expect:
 expect: My page has its parts now: header, nav, main and footer.
 expect:
-expect: Day 71
+expect: Day 82
 expect:
 expect: Two pages now, linked both ways, and a seal in SVG.
 expect:
@@ -153,11 +153,11 @@ The seal, then index.html with its seal and two links, then log.html holding the
   </header>
   <main>
     <article>
-      <h2>Day 70</h2>
+      <h2>Day 81</h2>
       <p>My page has its parts now: header, nav, main and footer.</p>
     </article>
     <article>
-      <h2>Day 71</h2>
+      <h2>Day 82</h2>
       <p>Two pages now, linked both ways, and a seal in SVG.</p>
     </article>
   </main>

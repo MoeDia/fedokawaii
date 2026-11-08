@@ -16,7 +16,7 @@ a: textContent
 A page asks for a second file and puts it inside its section, with no script of its own.
 
 ```file today.html
-<p>Day 79: one part of the page, swapped.</p>
+<p>Day 90: one part of the page, swapped.</p>
 ```
 ```html
 <!doctype html>
@@ -38,7 +38,7 @@ Once htmx has run, the section holds today.html:
 ```output
 My log
 
-Day 79: one part of the page, swapped.
+Day 90: one part of the page, swapped.
 ```
 
 ## idea
@@ -89,7 +89,7 @@ integrity="sha384-HASH" on a script: the browser runs it only if its bytes have 
 ## exercise
 Warm-up: Type cd ~/dojo/site and [[Enter]]. Fetch htmx 2.0.11 from its release: curl -fsSLO https://github.com/bigskysoftware/htmx/releases/download/v2.0.11/htmx.min.js and [[Enter]]. Then cksum -a sha384 --base64 --untagged htmx.min.js. htmx.org's docs give this hash for 2.0.11: 2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg. Compare it with yours: the check compares every character.
 
-Real: Type nvim index.html. In head, above main.js, add `<script src="htmx.min.js" integrity="sha384-HASH"></script>`: in place of HASH, the hash from the warm-up, with no space. Give the Log link in nav the four attributes from the idea: hx-get, hx-select, hx-target and hx-swap. Save with :w. Start the server from day 77 if it stopped, then dojo open. Click Log. Predict: does the address change?
+Real: Type nvim index.html. In head, above main.js, add `<script src="htmx.min.js" integrity="sha384-HASH"></script>`: in place of HASH, the hash from the warm-up, with no space. Give the Log link in nav the four attributes from the idea: hx-get, hx-select, hx-target and hx-swap. Save with :w. Start the server from day 88 if it stopped, then dojo open. Click Log. Predict: does the address change?
 
 Stretch: Add `hx-push-url="true"` to the link. Save, reload, click Log, then press [[Alt+Left]], Back. Then change one character of the hash, save and reload. Click Log: what happens now? Then put the hash back, save and reload: Log swaps again.
 
@@ -149,7 +149,7 @@ cksum -a sha384 --base64 --untagged htmx.min.js
 ```
 
 ## behind
-Day 78 needed a dozen lines of JavaScript to put data into the page. Here the server's answer is HTML already, and htmx only puts it in place. This is hypermedia: the server sends what to show. The browser shows it.
+Day 89 needed a dozen lines of JavaScript to put data into the page. Here the server's answer is HTML already, and htmx only puts it in place. This is hypermedia: the server sends what to show. The browser shows it.
 
 Each htmx request carries a header, `HX-Request: true`. A server can read it and send only a part. Tomorrow's server does exactly that.
 

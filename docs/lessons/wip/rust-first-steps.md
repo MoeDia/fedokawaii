@@ -15,7 +15,7 @@ a: An executable of machine code, run as ./hello
 ```
 
 ## example
-Day 85's first C program, now in Rust:
+Day 96's first C program, now in Rust:
 
 ```rust
 fn main() {

@@ -2,7 +2,7 @@
 id: lua-modules-require
 title: Lua modules and require
 part: 2
-minutes: 18
+minutes: 25
 needs: [lua-functions-closures]
 standard: 2
 ---

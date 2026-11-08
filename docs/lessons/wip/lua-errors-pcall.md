@@ -2,7 +2,7 @@
 id: lua-errors-pcall
 title: Lua errors and pcall
 part: 2
-minutes: 18
+minutes: 25
 needs: [lua-modules-require]
 standard: 2
 ---

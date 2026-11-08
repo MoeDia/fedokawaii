@@ -1,4 +1,4 @@
-"""tests/content/lua_lessons.py REPO — holds docs/lessons/lua (lu02 on) to the standard before lu05 gives them days.
+"""tests/content/lua_lessons.py REPO — holds the Lua track (docs/lessons/wip/lua-*, days 20 to 30 in the syllabus) to the standard.
 
 Prints "ok ..." or "FAIL ..." a finding. Held: every lesson reads (standard 2), its id is its file's name, what
 it needs is taught earlier in the folder or in wip, a term never means another thing than in the written course,
@@ -15,17 +15,17 @@ repo = sys.argv[1]
 sys.path.insert(0, os.path.join(repo, "lib"))
 import lessons as L  # noqa: E402
 
-folder = os.path.join(repo, "docs", "lessons", "lua")
-wip = os.path.join(repo, "docs", "lessons", "wip")
+wip = folder = os.path.join(repo, "docs", "lessons", "wip")
 known, glossary = set(), {}
 for name in sorted(os.listdir(wip)):
-    if name.endswith(".md"):
+    if name.endswith(".md") and not name.startswith("lua-"):
         r = L.parse(open(os.path.join(wip, name), encoding="utf-8").read(), name)
         known.add(r["id"])
         for term, meaning in r.get("terms", {}).items():
             glossary.setdefault(term, (meaning, r["id"]))
 
-order = [l.split("\t")[0] for l in open(os.path.join(folder, "order.tsv"), encoding="utf-8").read().split("\n") if l]
+syllabus = open(os.path.join(repo, "docs", "lessons", "syllabus.tsv"), encoding="utf-8").read().split("\n")
+order = [r.split("\t")[2] for r in syllabus if r and r[0].isdigit() and r.split("\t")[2].startswith("lua-")]
 dojo = tempfile.mkdtemp(prefix="lua-dojo-")
 for lid in order:
     path = os.path.join(folder, lid + ".md")

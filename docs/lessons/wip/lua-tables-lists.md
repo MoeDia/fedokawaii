@@ -2,7 +2,7 @@
 id: lua-tables-lists
 title: Lua tables as lists
 part: 2
-minutes: 18
+minutes: 25
 needs: [lua-strings]
 standard: 2
 ---

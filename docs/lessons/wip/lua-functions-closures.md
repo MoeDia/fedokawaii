@@ -2,7 +2,7 @@
 id: lua-functions-closures
 title: Lua functions and closures
 part: 2
-minutes: 18
+minutes: 25
 needs: [lua-tables-maps]
 standard: 2
 ---

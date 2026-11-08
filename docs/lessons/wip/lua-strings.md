@@ -2,7 +2,7 @@
 id: lua-strings
 title: Lua strings and string.format
 part: 2
-minutes: 18
+minutes: 25
 needs: [lua-values-nil]
 standard: 2
 ---

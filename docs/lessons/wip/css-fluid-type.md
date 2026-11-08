@@ -55,7 +55,7 @@ a value held between a minimum and a maximum: clamp(1.75rem, 1.25rem + 1.5vw, 2.
 a hundredth of the window's width; 1.5vw is 28.8px on a 1920px screen
 ```
 
-Nesting puts a rule inside another. `header { a { color: red; } }` styles the links inside header only, and reads like the HTML it styles. The two header rules, from days 73 and 74, become one.
+Nesting puts a rule inside another. `header { a { color: red; } }` styles the links inside header only, and reads like the HTML it styles. The two header rules, from days 84 and 85, become one.
 
 ```term nesting
 a rule written inside another rule; it applies to elements inside the outer rule's elements
