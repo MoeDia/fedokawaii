@@ -182,6 +182,15 @@ def console(out):
     # the meter (design system §7): segments, a cell each — solid, and hollow for what is to come
     add("seg_on", [icon("read", 1)])
     add("seg_off", [icon("read-off", 1)])
+    # yubi, the cursor's pointer (§2, kawa-panel's YUBI): one ink a cell, so its whole silhouette in the
+    # seal's red, doubled, flush with the cell's right edge, its middle on the icons' (row 13.5)
+    yubi = Image.new("1", (CELL_W, CELL_H), 0)
+    pic = ("##....", "###...", "####..", "#####.", "######", "#####.", "####..", "###...", "##....")
+    for y, row in enumerate(pic):
+        for x, c in enumerate(row):
+            if c == "#":
+                ImageDraw.Draw(yubi).rectangle([CELL_W - 12 + 2 * x, 5 + 2 * y, CELL_W - 11 + 2 * x, 6 + 2 * y], fill=1)
+    add("yubi", [yubi])
     (out / "sumi-console.psf").write_bytes(psf(glyphs))
     lines = ['"""the console font\'s tiles and the palette\'s roles (written by tools/build-iso-art.py)."""', "G = {"]
     lines += [f"    {k!r}: {v!r}," for k, v in sorted(names.items())]
