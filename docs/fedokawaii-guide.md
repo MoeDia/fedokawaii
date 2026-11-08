@@ -68,7 +68,7 @@ you
 | *(for example)* | your output differs: numbers, sizes, dates and versions vary |
 | `…` and *(shortened)* | lines or characters left out to fit the page |
 | **Super+Return** | keys pressed together; **Super** is the key with the Windows logo, the one that opens the Start menu on Windows |
-| *Settings → uBlock* | a path through menus |
+| *Settings → Search engine* | a path through menus |
 | `~` | your home folder, `/home/you` |
 | `you`, `fedora` | this book's user name and machine name; yours appear instead |
 | §… and ch. … | a section or a chapter of this book, by number |
@@ -4529,10 +4529,12 @@ heading comment says how entries are ranked); the entries are the `.desktop` fil
 
 <!-- fig:app-brave | Helium's new-tab page on both themes: the tab strip and toolbar in the palette, no window buttons; the address bar, focused, keeps Helium's own grey (white on paper) and blue ring. -->
 
-**Super+B**. Helium is Helium with Rewards, Wallet, VPN, Leo, News and the Tor windows
-removed from the build — Talk, Playlist, Speedreader, the Web Discovery Project and the usage and
-crash reports go too; the uBlock (ad and tracker blocking) remain. It is free on Linux and
-the only browser here (`verify` fails if another appears).
+**Super+B**. Helium is Chromium with every Google service taken out (it builds on
+ungoogled-chromium): no analytics, no browser ads, and no request on first launch. Its own
+uBlock Origin is built in and blocks ads, trackers, cookie banners and third-party cookies from
+the start. **!bangs** jump straight into a site's search — `!w tanuki` in the address bar
+opens Wikipedia's — worked out on your PC. It is free on Linux and the only browser here
+(`verify` fails if another appears).
 
 **Try this.** Open a tab, lose it, and get it back.
 
@@ -4572,12 +4574,14 @@ Very little, on purpose:
 These live in Helium's own settings, are not managed here, and their
 names can move between versions:
 
-* *Settings → uBlock*: the defaults for blocking trackers and ads and for fingerprinting.
-  The lion icon in the address bar changes them for one site — the first thing to try when a
-  site misbehaves.
-* *Settings → Privacy and security*: the data-collection switches. Origin removes most
-  reporting; look rather than assume.
-* *Settings → Search engine*, the password manager and sync, to taste.
+* **Helium services** — extension downloads (through Helium's proxy, so Google never sees
+  them), the bang list, filter-list updates and browser updates. None of them runs until you
+  allow it, in the setup at first launch or later in the settings; with them off, those four
+  stop.
+* The **uBlock Origin** icon in the toolbar: its big switch turns blocking off for the site
+  you are on — the first thing to try when a site misbehaves; its dashboard holds the filter
+  lists.
+* *Settings → Search engine*: the engine the address bar asks; bangs work with any of them.
 
 | Keys | Does |
 |---|---|

@@ -66,7 +66,7 @@ The warm-up: all your data on all websites, so it could read every page, mail to
 ```check
 ask: Which extension comes built into Helium and blocks ads and trackers?
 answer: uBlock Origin
-proof: grep -q 'uBlock' docs/fedokawaii-guide.md
+proof: grep -q 'uBlock Origin is built in' docs/fedokawaii-guide.md
 ```
 
 ## behind

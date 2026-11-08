@@ -16,7 +16,7 @@ a: Its count reaches zero
 ```
 
 ## example
-Run a tiny web server as a service, ask it from another program, stop it:
+Run a tiny web server as a service, ask it from another program, then stop it.
 
 ```bash
 systemd-run --user --unit=hi-web python3 -m http.server 8099 --bind 127.0.0.1
@@ -56,7 +56,7 @@ systemd starts the service, restarts it if it dies, and keeps its output in the 
 
 The service listens on a socket. HTTP is only text over that socket: a request line, a few headers, a body, and the answer in the same shape. curl, a browser, and a Python script are all clients of it, and the service cannot tell which.
 
-PostgreSQL is a service whose job is shared memory: many programs write and read the same tables at once, and it keeps them from stepping on each other. Memory from last lesson belonged to one program; here it belongs to the database, and each client borrows it by asking.
+PostgreSQL is a service whose job is shared memory. Many programs write and read the same tables at once, and it keeps them from stepping on each other. Memory from last lesson belonged to one program; here it belongs to the database, and each client borrows it by asking.
 
 An HTMX page is one more client. A button with hx-get asks the service for a piece of HTML and the browser puts it in place. No new idea: a request, an answer, text.
 
@@ -140,7 +140,6 @@ a: A piece of HTML from the service
 Next: which language for which job, from your own PC.
 
 ## checked
-- systemd 259 on this PC: systemd-run --user, systemd-analyze verify, curl 200 and HTTP/1.0 answer reproduced
-- dnf info postgresql-server: 18.6 in Fedora 44 repos (not installed, not run)
-- systemd.service(5): https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
-- HTMX hx-get: https://htmx.org/attributes/hx-get/
+- systemd.service(5) (systemd-run --user and curl reproduced on this PC), 259: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+- PostgreSQL docs (dnf info postgresql-server says 18.6, not installed), 18: https://www.postgresql.org/docs/18/index.html
+- HTMX hx-get, 2: https://htmx.org/attributes/hx-get/
