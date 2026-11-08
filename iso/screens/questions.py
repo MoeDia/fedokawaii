@@ -390,8 +390,13 @@ class Form:
             s.at(r, c - 1, G["yubi"], ACCENT, ground)
         s.at(r, c + 1, G[f.icon], ON_SELECT if on else ACCENT_TEXT, ground)
         s.at(r, c + 4, f.label, ink, ground)
-        v = "◆" * len(f.value) if f.secret else f.value
-        v = v[-(WIDTH - 19):]
+        if f.secret:     # (the lock's grammar, §9: a fire a character, the newest eight, the caret a bar)
+            v = "".join(G[f"fire{i % 4}"] for i in range(max(0, len(f.value) - 8), len(f.value)))
+            s.at(r, c + 16, v, ACCENT, ground)
+            if on:
+                s.at(r, c + 16 + len(v), G["caret"], ACCENT_TEXT, ground)
+            return
+        v = f.value[-(WIDTH - 19):]
         s.at(r, c + 16, v, ink if on else (STRONG if f.value else MUTED), ground)
         if on and not f.picker:
             s.at(r, c + 16 + len(v), " ", ink, ACCENT)
@@ -580,8 +585,11 @@ class Form:
     def confirm(self):
         s = self.s
         word = self.fields["disk"].value
-        message_page(s, "drive", "this disk", wrap(f"{word}: everything on it will be erased."),
-                     [("enter", "install"), ("esc", "back")])
+        r = message_page(s, "drive", "this disk", wrap(f"{word}: everything on it will be erased."),
+                         [("enter", "install"), ("esc", "back")])
+        # the lock's samurai at the gate, his soles on the last key's row, flush with the rule's end
+        for i in range(3):
+            s.at(r - 3 + i, s.left + WIDTH - 4, G["samurai"][i * 4:i * 4 + 4], ACCENT)
         while True:
             k = s.key(None)
             if k == "enter":

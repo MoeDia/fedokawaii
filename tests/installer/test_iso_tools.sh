@@ -332,4 +332,30 @@ assert not moved, moved
 PY
 eq "$?" 0
 
+case_ "the lock's grammar: a fire a password character (the newest eight), its caret; the samurai flush with the confirm's rule, soles on its last key's baseline"
+python3 -I -B - "$TMP/render" <<'PY'
+import sys
+from PIL import Image
+d = sys.argv[1]
+im = Image.open(f"{d}/form-2-mismatch.png").convert("RGB")
+red = lambda p: p[0] > 180 and p[1] < 120
+# the password row (8 fires) and again (6 fires and the caret): red cells from column 16 of the form
+cw, ch = 14, 28
+left = (im.width // cw - 73) // 2
+def cells(row):
+    return [c for c in range(left + 16, left + 40) if any(red(im.getpixel((c * cw + x, row * ch + y))) for x in range(cw) for y in range(ch))]
+rows = [r for r in range(im.height // ch) if len(cells(r)) >= 6]
+assert [len(cells(r)) for r in rows] == [8, 6], [len(cells(r)) for r in rows]
+caret = [y for x in range(cw) for y in range(ch) if im.getpixel(((left + 22) * cw + x, rows[1] * ch + y)) != im.getpixel(((left + 22) * cw, rows[1] * ch))]
+assert (min(caret), max(caret)) == (4, 23), caret  # (as tall as a fire: the capitals' rows 2-11, doubled)
+im = Image.open(f"{d}/msg-g-confirm.png").convert("RGB")
+g = im.getpixel((0, 0))
+x1 = (left + 73) * cw
+ink = [(x, y) for x in range(x1 - 4 * cw, x1) for y in range(im.height) if red(im.getpixel((x, y)))]
+rule = [y for y in range(im.height) if im.getpixel((x1 - 1, y)) != g][0]
+esc = max(y for y in range(im.height) for x in range(left * cw, left * cw + 3 * cw) if im.getpixel((x, y)) != g)
+assert max(x for x, _ in ink) == x1 - 1 and max(y for _, y in ink) == esc and min(y for _, y in ink) > rule, (ink[:3], esc)
+PY
+eq "$?" 0
+
 done_

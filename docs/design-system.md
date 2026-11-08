@@ -710,7 +710,7 @@ the tiles of a group, 12 px between groups.
   own: Sumi UI ×2 as a font, a 14 × 28 cell, §7's grammar in those cells on a page 72 columns wide, centred:
   torii (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
   cursor, reaching one column beyond the page each side; what must be read at once in `text`, what is not
-  there yet in `faint`. One page for all the questions, one for the disk, one for each refusal; progress is the
+  there yet in `faint`. One page for all the questions (the password rows in the lock's grammar: a small fire a character in the seal's red, the newest eight, the caret a bar as tall as a fire), one for the disk (the lock's samurai in his idle pose, 4 × 3 console tiles in one ink, turned to the words, flush with the rule's end, his soles on the last key's baseline), one for each refusal; progress is the
   five stages one a row (done ✓ `muted`, the one at work its hourglass turning, words `text`, its count at the right edge;
   to come `faint`), a meter of cells, under it the package at hand (left) and the time left (right, from the pace).
 

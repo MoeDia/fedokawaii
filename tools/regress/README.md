@@ -352,3 +352,4 @@ they break.
 | r28-su10 | the installer's cursor row has yubi; pickers keep the form's head and heading row | tests/installer/test_iso_tools.sh "the form drawn (tools/iso-render.py): yubi on the cursor row" |
 | r28-su10b | the installer's progress page: five stages one a row, the package at hand, the time left; the same page with and without the head | tests/installer/test_iso_tools.sh "the progress page's stages" |
 | r28-su10c | every installer message drawn through its own code; the head on one row on every page; keys in their own grammar | tests/installer/test_iso_tools.sh "every message drawn through its own code" |
+| r28-su10d | the installer's password rows as the lock's fires and caret; the samurai at the confirm page's rule end | tests/installer/test_iso_tools.sh "the lock's grammar: a fire a password character" |
