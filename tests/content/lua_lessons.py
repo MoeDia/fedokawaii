@@ -2,7 +2,7 @@
 
 Prints "ok ..." or "FAIL ..." a finding. Held: every lesson reads (standard 2), its id is its file's name, what
 it needs is taught earlier in the folder or in wip, a term never means another thing than in the written course,
-its example runs on the dojo's Lua 5.4 and prints its output exactly, its check fails on an empty folder and
+its example runs on the dojo's Lua 5.4 (lua-nvim-* on Neovim's nvim -l) and prints its output exactly, its check fails on an empty folder and
 passes after its answer's steps, its answer's own 5.1 / 5.4 note is checked by the lesson's text.
 """
 import os
@@ -49,7 +49,13 @@ for lid in order:
     fences = re.findall(r"^```(\S*)[^\n]*\n(.*?)^```$", ex, re.M | re.S)
     code = "".join(b for i, b in fences if i == "lua")
     want = "".join(b for i, b in fences if i == "output")
-    p = subprocess.run(["lua", "-"], input=code, capture_output=True, text=True, timeout=30)
+    if lid.startswith("lua-nvim-"):     # (Neovim's own Lua 5.1: nvim -l, print goes to stderr)
+        with tempfile.TemporaryDirectory() as td:
+            open(os.path.join(td, "ex.lua"), "w", encoding="utf-8").write(code)
+            p = subprocess.run(["nvim", "--clean", "-l", "ex.lua"], cwd=td, capture_output=True, text=True, timeout=30)
+        p.stdout, p.stderr = p.stderr, ""
+    else:
+        p = subprocess.run(["lua", "-"], input=code, capture_output=True, text=True, timeout=30)
     print(("ok" if p.stdout == want and not p.returncode else "FAIL") + f" {lid}: example prints its output"
           + ("" if p.stdout == want and not p.returncode else f": {p.stdout[-80:]!r} {p.stderr[-80:]!r}"))
     c = r["check"]

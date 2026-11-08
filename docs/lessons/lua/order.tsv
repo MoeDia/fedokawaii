@@ -6,3 +6,5 @@ lua-functions-closures
 lua-modules-require
 lua-errors-pcall
 lua-iterators-metatables
+lua-nvim-options-keymaps
+lua-nvim-autocmds-commands
