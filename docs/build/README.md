@@ -1,7 +1,6 @@
 # docs/build — the render kit
 
-The Learn book (PDF) is retired: its source, `docs/fedokawaii-learn.md`, lives on as the text of Super+U's
-daily lessons (`docs/learn/syllabus.txt`, cut by `tools/learn-pieces.py`). What stays here is the kit
+What stays here is the kit
 that photographs the desktop's own programs, started with this repository's configs as `theme.sh`
 installs them and captured to the pixel — nothing is a mock-up.
 

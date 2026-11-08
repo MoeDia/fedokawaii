@@ -4,7 +4,7 @@
 # it. Its icon: the mortarboard (the launcher draws it: X-Fedokawaii-Icon).
 Type=Application
 Name=Lessons
-GenericName=The Learn book, in lessons
+GenericName=The lessons
 Comment=Short lessons, one by one: the terminal, the desktop, the programs, Python, working with AI, Rust
 X-Fedokawaii-Icon=mortarboard
 Exec=@HOME@/.local/bin/kawa-term --app kawa-learn lessons @HOME@/.local/bin/kawa-learn

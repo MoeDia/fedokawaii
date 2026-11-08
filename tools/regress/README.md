@@ -228,7 +228,7 @@ they break.
 | r27-39-audit r27-net-1 r27-net-3 r27-net-4 r27-net-5 | network: default deny, every service bound, a port scan | open T39: lane-network |
 | r27-away | heavy work waits until he is away | record: tools/away.sh, a tool of the round's own |
 | r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | open T35: lane-asobi moves it into ASOBI's import folder |
-| r24-19 r25-17 | the Learn book: long, Python and Rust by levels, exercises, the part on AI | tests/regress/test_counts.sh "the Learn book" |
+| r24-19 r25-17 | the long course (Python, Rust, AI and Claude Code) is taught in the daily lessons (the old book is gone) | tests/content/test_lessons_course.sh |
 | r27-dec-3a | the workspace stamps: a black numeral, fully inside the red circle, 1–9 | tools/regress/bar-geometry.sh · tests/session/test_dwlstatus.sh "1–3 always; 4–9 only while they hold" |
 | r24-21 r27-bug-14 r27-vm-5a r27-vm-5b r27-vm-6 r27-vm-7 r27-vm-8 r27-vm-9 r27-vm-10 r27-vm-11 r27-vm-12 r27-vm-13 | Blasphemous, the Steam Deck question, the gaming VM | gone T32: the owner dropped the VM (4 Nov 17:38), ASOBI replaces it |
 | r27-vm-2 r27-vm-3 | no gaming on his own account | open T35: lane-asobi removes it, tests/menus/test_steam.sh and test_game.sh go with it |

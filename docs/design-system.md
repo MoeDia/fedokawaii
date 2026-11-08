@@ -713,11 +713,10 @@ the tiles of a group, 12 px between groups.
   there yet in `faint`. One page for all the questions, one for the disk, one for each refusal; progress is a
   word, a count at the right edge and a meter of cells, and the heading's icon is the hourglass, turning.
 
-## 10. The books and the Learn pieces
+## 10. The books and the lessons
 
-The Learn book is retired (no PDF, no cover). Its text, `docs/fedokawaii-learn.md`, is the source of the
-lessons: its pieces in the order that teaches best (`docs/learn/syllabus.txt`; cut by `tools/learn-pieces.py`;
-§7 the lessons). Each lesson shows its place (`12 of 259`, stamped ✓). `docs/fedokawaii-guide.md`, the technical
+There is no Learn book: the lessons (`docs/lessons`, §7) are the whole course. Each lesson shows its place
+(`12 of 259`, stamped ✓). `docs/fedokawaii-guide.md`, the technical
 reference, stays in the repository and has no PDF.
 
 ## 11. Motion

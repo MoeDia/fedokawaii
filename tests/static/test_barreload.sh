@@ -20,7 +20,7 @@ eq "$v" True
 case_ "no program, config, installer step or Learn page sends SIGUSR2 to waybar"
 bad=$(grep -rnE '(pkill|killall|kill)[^|;&]*(USR2|SIGUSR2|-12\b)[^|;&]*waybar|signal +USR2 +waybar' \
   "$REPO/bin" "$REPO/lib" "$REPO/configs" "$REPO/configs/setup" "$REPO/tools" "$REPO/setup.sh" "$REPO/theme.sh" \
-  "$REPO/fedokawaii.sh" "$REPO/verify.sh" "$REPO/docs/fedokawaii-learn.md" 2>/dev/null)
+  "$REPO/fedokawaii.sh" "$REPO/verify.sh" 2>/dev/null)
 [[ -z $bad ]] && _ok || _no "$bad"
 
 done_

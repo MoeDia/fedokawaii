@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kawa-books — Super+R: your books in a small floating terminal. Every PDF, EPUB, MOBI,
-# FB2, XPS and comic book (CBZ, CBR, CB7) in ~/books, and the desktop's own Learn book, the
-# ones you are reading first:
+# FB2, XPS and comic book (CBZ, CBR, CB7) in ~/books,
+# the ones you are reading first:
 # each with how far in you are — the page zathura remembered when you last closed it,
 # a bar, and the page count where the file has one (EPUBs flow their pages to the window,
 # so for those it is the page alone). The cover of the one under the cursor shows beside.

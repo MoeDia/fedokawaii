@@ -4990,3 +4990,4 @@ r28-note-rm03	8 Nov 18:55	MemTest86+ boot entry prepared, not installed: docs/me
 r28-note-sb08e: C snake project docs/projects/snake; make test = 8 tests green with ASan (host lacks libubsan); verified Sun 08 Nov 18:58
 r28-sb08f: docs/projects/dupefind (Rust, std only, 5 cargo tests, bench.sh 74 ms vs captures dupes 186 ms; verified on this PC)
 r28-note-sb08g: days 105-110 proj-captures..proj-dupefind (docs/lessons/wip, syllabus rows); tests/content/test_lessons_course.sh 5/5, test_lessons.sh 76/76 on this PC
+- r28-sb09 the old Learn book removed (docs/fedokawaii-learn.md, docs/learn/pieces+index+syllabus, tools/learn-pieces.py, report check BOOK-03 now reads docs/lessons); verified: test_learn 119 pass, test_gone/counts/barreload/heads pass, items.py check clean for it. Sun 08 Nov 19:27

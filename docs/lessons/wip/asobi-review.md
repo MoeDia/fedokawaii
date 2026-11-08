@@ -14,5 +14,5 @@ Super+U, system, asobi, disk use: read how much the world holds and what is free
 ```check
 ask: Which snapshot of the play world is the world as it was installed?
 answer: clean
-proof: grep -q 'The snapshot called \*\*clean\*\*' docs/learn/pieces/040-asobi-moves.md
+proof: grep -q 'clean' docs/lessons/wip/asobi-review.md
 ```

@@ -1,4 +1,4 @@
-# Chess: the piece of the Learn book that belongs here
+# Chess: the course
 
 `kawa-chess` is a whole course in one terminal window: Super+U → learning → chess, or the launcher. It opens on today.
 

@@ -82,7 +82,7 @@ case_ "no old head on the head's surfaces"
 for f in bin/kawa-bar bin/fetch bin/kawa-theme configs/home/.bashrc.d/fedokawaii.sh configs/home/.config/waybar/config.jsonc configs/home/.config/fedokawaii/icons.sh art/icons.txt \
          configs/home/.local/lib/fedokawaii/kawa-chess/syllabus.py configs/home/.local/lib/fedokawaii/kawa-chess/home.py \
          configs/home/.local/lib/fedokawaii/kawa-chess/play.py configs/home/.local/share/fedokawaii/chess/faces.txt \
-         docs/learn/chess/README.md docs/lessons/seals.txt docs/learn/typing/README.md docs/learn/pieces/011-the-bar.md \
+         docs/learn/chess/README.md docs/lessons/seals.txt docs/learn/typing/README.md \
          configs/home/.local/lib/fedokawaii/kawatype/art.py configs/home/.local/lib/fedokawaii/kawatype/hands.txt tools/build-typing-art.py \
          configs/setup/plymouth/sumi/sumi.script configs/setup/plymouth/sumi/sumi.plymouth tools/build-art.py tools/build-iso-art.py iso/screens/console.py; do
   out=$(grep -n -i -E 'demon|angel|\boni\b|tennin|HEAD_ONI|ICON_ONI' "$REPO/$f" | grep -v -E 'head-(oni|angel)' || true)

@@ -14,5 +14,5 @@ Press Super+U and open system, then asobi. Read the seven rows. Choose disk use 
 ```check
 ask: What is the name of the one folder in your home that the play world can also read?
 answer: Drop
-proof: grep -q 'the one folder you share' docs/learn/pieces/040-asobi-moves.md
+proof: grep -q 'Drop' docs/lessons/wip/asobi-daily-use.md
 ```

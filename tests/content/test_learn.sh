@@ -1,97 +1,16 @@
 #!/usr/bin/env bash
-# tests/content/test_learn.sh — the lessons (Super+U → learning → lessons): the book cut by
-# tools/learn-pieces.py, nothing lost and nothing in an impossible order (until the book goes); the old Guide
+# tests/content/test_learn.sh — the lessons (Super+U → learning → lessons): the old Guide
 # PDF gone; kawa-learn in a terminal of its own (learn_pty.py reads back what it draws), on three days of
 # fixtures/lessons: the pair, its checks, every key and window size, the record kept across a kill and a
 # bad file, the reader never falling over.
 . "$(dirname "$0")/lib.sh"
 sandbox
-export KAWA_LEARN=$REPO/docs/learn PATH=$REPO/bin:$PATH
+export KAWA_LEARN=$REPO/docs/lessons PATH=$REPO/bin:$PATH
 FIX=$C/fixtures/lessons
 ST=$XDG_STATE_HOME/fedokawaii
 stub bat 'cat'
 pty() { python3 -B -I "$C/learn_pty.py" "$@"; }
 screens() { sed -n '/^--- screen/,$p'; }
-
-# ── the cut ───────────────────────────────────────────────────────────────────────────────
-case_ "the pieces are what the book and the syllabus make, byte for byte"
-out=$(python3 -B -I "$REPO/tools/learn-pieces.py" --check 2>&1) && _ok || _no "$out"
-case_ "at least 120 lessons; every id once; each with its front matter; a name that fits the pane's heading"
-n=$(find "$KAWA_LEARN/pieces" -name '[0-9][0-9][0-9]-*.md' | wc -l); ((n >= 120)) && _ok || _no "$n lessons"
-eq "$(cut -f2 "$KAWA_LEARN/index.tsv" | sort | uniq -d | grep -c .)" 0 "an id twice"
-awk -F'\t' '$1=="L"{print $3}' "$KAWA_LEARN/index.tsv" >"$TMP/files"
-eq "$(wc -l <"$TMP/files")" "$n" "the index's lessons are the files"
-for f in $(sed -n '1p;40p;$p' "$TMP/files"); do
-  head -n 9 "$KAWA_LEARN/pieces/$f" | grep -qE '^needs: \[' && head -n 9 "$KAWA_LEARN/pieces/$f" | grep -qE '^minutes: [0-9]+$' && _ok || _no "$f: its front matter"
-done
-awk -F'\t' '$1=="L" && length($7) > 46 {print $7}' "$KAWA_LEARN/index.tsv" >"$TMP/long"; eq "$(cat "$TMP/long")" "" "a name longer than the pane's heading holds"
-case_ "the order is an order: what a lesson needs comes before it, nothing in a cycle, every need a lesson"
-out=$(awk -F'\t' '$1=="L"{ n=split($9, a, " "); for (i=1;i<=n;i++) if (!(a[i] in seen)) print $2" needs "a[i]; seen[$2]=1 }' "$KAWA_LEARN/index.tsv"); eq "$out" "" "$out"
-case_ "the numbers count only what is required: 1 to N with no gap, projects outside them"
-eq "$(awk -F'\t' '$1=="L" && $4>0{ if ($4 != ++k) print "gap at "$2 }' "$KAWA_LEARN/index.tsv")" ""
-eq "$(awk -F'\t' '$1=="L" && $4==0 && $7=="projects"{c++} END{print (c>30)}' "$KAWA_LEARN/index.tsv")" 1 "projects are not counted"
-case_ "the book whole: every section, exercise and solution in exactly one lesson"
-python3 -B -I - "$REPO/docs/fedokawaii-learn.md" "$KAWA_LEARN/pieces" >"$TMP/whole" <<'PY'
-import collections, glob, os, re, sys
-book = open(sys.argv[1], encoding="utf-8").read()
-fence = False; secs = []; exs = []; sols = []; in_sol = False
-for l in book.split("\n"):
-    if l.startswith("```"): fence = not fence
-    if fence: continue
-    if re.match(r"# [BCD]\. ", l): in_sol = True
-    if re.match(r"# A\. ", l): in_sol = False
-    m = re.match(r"## (\d+\.\d+) ", l)
-    if m: secs.append(m[1])
-    m = re.match(r"\*\*(\d+\.\d+) ★", l)
-    if m: (sols if in_sol else exs).append(m[1])
-got_secs = collections.Counter(); got_ex = collections.Counter(); got_sol = collections.Counter()
-for f in glob.glob(sys.argv[2] + "/*.md"):
-    fence = False
-    for l in open(f, encoding="utf-8").read().split("\n"):
-        if l.startswith("```"): fence = not fence
-        if fence: continue
-        m = re.match(r"## (\d+\.\d+) ", l)
-        if m: got_secs[m[1]] += 1
-        m = re.match(r"\*\*(\d+\.\d+) ★", l)
-        if m: got_ex[m[1]] += 1
-        m = re.match(r"<!-- solution (\S+) -->", l)
-        if m: got_sol[m[1]] += 1
-for name, want, got in (("section", secs, got_secs), ("exercise", exs, got_ex), ("solution", sols, got_sol)):
-    for w in want:
-        if got[w] != 1: print(name, w, "in", got[w], "lessons")
-print(len(secs), "sections", len(exs), "exercises", len(sols), "solutions")
-PY
-eq "$(grep -vE '^[0-9]+ sections' "$TMP/whole" | head -5)" "" "$(head -3 "$TMP/whole")"
-has "$(cat "$TMP/whole")" "exercises"
-case_ "the cut stops, saying why: a section in no lesson, in two, a need that comes later, a section out of order"
-cut_copy() { rm -rf "$TMP/c"; mkdir -p "$TMP/c/tools" "$TMP/c/docs"; cp "$REPO/tools/learn-pieces.py" "$TMP/c/tools/"; cp "$REPO/docs/fedokawaii-learn.md" "$TMP/c/docs/"; cp -r "$REPO/docs/learn" "$TMP/c/docs/"; }
-cut_copy; sed -i '/^what-pieces /d' "$TMP/c/docs/learn/syllabus.txt"; out=$(python3 -B -I "$TMP/c/tools/learn-pieces.py" 2>&1); eq "$?" 1; has "$out" "in no lesson"
-cut_copy; sed -i 's/^the-plan | twenty-six weeks | 66.0\/1$/&\nsecond | twice | 66.0\/1/' "$TMP/c/docs/learn/syllabus.txt"; out=$(python3 -B -I "$TMP/c/tools/learn-pieces.py" 2>&1); eq "$?" 1; has "$out" "is in the-plan already"
-cut_copy; sed -i 's/^chapter 12 yazi | yazi: the files | folder | needs 4$/chapter 12 yazi | yazi: the files | folder | needs 14/' "$TMP/c/docs/learn/syllabus.txt"; out=$(python3 -B -I "$TMP/c/tools/learn-pieces.py" 2>&1); eq "$?" 1; has "$out" "comes later"
-cut_copy; sed -i 's/^py-if | True, False, if | 0 1 2$/py-if | True, False, if | 2 1 0/' "$TMP/c/docs/learn/syllabus.txt"; out=$(python3 -B -I "$TMP/c/tools/learn-pieces.py" 2>&1); eq "$?" 1; has "$out" "out of the book's order"
-cut_copy; sed -i 's/^## 25.7 Common mistakes$/## 25.99 New\n\nnew words\n\n&/' "$TMP/c/docs/fedokawaii-learn.md"; out=$(python3 -B -I "$TMP/c/tools/learn-pieces.py" 2>&1); eq "$?" 1; has "$out" "section 25.99 of the book is in no lesson"
-cut_copy; echo stray >"$TMP/c/docs/learn/pieces/stray.md"; rc 1 python3 -B -I "$TMP/c/tools/learn-pieces.py" --check
-case_ "what is for one form only: a lesson's words stay out of the PDF's source as comments, the book's out of the lessons"
-has "$(cat "$KAWA_LEARN/pieces/001-how-to-read.md")" "These lessons are the Learn book cut into pieces"
-lacks "$(cat "$KAWA_LEARN/pieces/001-how-to-read.md")" "at the back"
-python3 -B -I -c 'import re,sys
-b=open(sys.argv[1],encoding="utf-8").read()
-assert "<!-- lesson\nThese lessons are the Learn book" in b and "<!-- book -->\n\nThis book is the practical one" in b' "$REPO/docs/fedokawaii-learn.md" && _ok || _no "the book's markers"
-case_ "the book's own words: no \"You need\" in a lesson (the list says what a lesson needs), no appendix to turn to"
-eq "$(grep -l 'You need:' "$KAWA_LEARN"/pieces/*.md | wc -l)" 0
-eq "$(grep -lE '^# ' "$KAWA_LEARN"/pieces/*.md | wc -l)" "$(python3 -B -I - "$KAWA_LEARN/pieces" <<'PY'
-import glob, sys
-n = 0
-for f in glob.glob(sys.argv[1] + "/*.md"):
-    fence = False
-    for l in open(f, encoding="utf-8").read().split("\n"):
-        if l.startswith("```"):
-            fence = not fence
-        elif not fence and l.startswith("# "):
-            print("a book heading in", f, l, file=sys.stderr); n += 1
-print(len([f for f in glob.glob(sys.argv[1] + "/*.md") if any(l.startswith("# ") for l in open(f, encoding="utf-8").read().split("\n"))]))
-PY
-)" "(only code's comments start a line with #)"
 
 # ── the old Guide ─────────────────────────────────────────────────────────────────────────
 case_ "the Guide PDF and every reference to it are gone (the handbook's source stays, the technical reference)"
