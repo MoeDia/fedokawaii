@@ -318,4 +318,18 @@ assert meter(big) - rule(big) == meter(small) - rule(small), "the page under its
 PY
 eq "$?" 0
 
+case_ "every message drawn through its own code: the crest on the form's row on every page, its keys under the words"
+python3 -I -B - "$TMP/render" <<'PY'
+import glob, sys
+from PIL import Image
+d = sys.argv[1]
+top = lambda im: min(y for y in range(im.height) for x in range(0, im.width, 4) if im.getpixel((x, y)) != im.getpixel((0, 0)))
+want = top(Image.open(f"{d}/form-1-start.png").convert("RGB"))
+pages = sorted(glob.glob(f"{d}/msg-*.png")) + sorted(glob.glob(f"{d}/progress-[1-4].png"))
+assert len(pages) == 16, len(pages)
+moved = [p for p in pages if top(Image.open(p).convert("RGB")) != want]
+assert not moved, moved
+PY
+eq "$?" 0
+
 done_

@@ -32,6 +32,7 @@ KDSETMODE, KD_TEXT = 0x4B3A, 0
 KDSKBMODE, K_UNICODE = 0x4B45, 3
 VT_ACTIVATE, VT_LOCKSWITCH = 0x5606, 0x560B
 WIDTH = 73                       # the content's columns: odd, for 1080p's 137 cells: truly centred, as the head
+BODY = 11                        # the tallest page under its heading (the form: 7 rows, install, its message)
 
 
 def active():
@@ -225,16 +226,29 @@ class Screen:
         os.close(self.fd)
 
 
-def message_page(s, icon, title, lines):
-    """A page of its own: the head, a heading, a paragraph at the heading's column."""
+def page_top(s, below=BODY):
+    """The crest's row, one for every page (form, pickers, progress, messages): the head never jumps
+    between pages; lower only when a page's body would not fit under it."""
+    return max(1, min((s.rows - s.head - 2 - BODY) // 2, s.rows - s.head - 3 - below))
+
+
+def message_page(s, icon, title, lines, keys=()):
+    """A page of its own: the head, a heading, a paragraph at the heading's column, a blank row, then its
+    keys: each key in STRONG, what it does in MUTED, the words in one column (the form's key grammar)."""
     s.clear()
-    top = max(1, (s.rows - s.head - 2 - len(lines)) // 2)
+    top = page_top(s, len(lines) + (len(keys) + 1 if keys else 0))
     s.crest(top)
     r = top + s.head
     s.heading(r, icon, title)
     r += 2
     for line in lines:
         s.at(r, s.left, line, TEXT)
+        r += 1
+    r += 1 if keys else 0
+    pad = max((len(k) for k, _ in keys), default=0) + 2
+    for k, words in keys:
+        s.at(r, s.left, k, STRONG)
+        s.at(r, s.left + pad, words, MUTED)
         r += 1
     return r
 

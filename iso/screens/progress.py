@@ -10,7 +10,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from console import ACCENT_TEXT, FAINT, MUTED, TEXT, WIDTH, G, Screen  # noqa: E402
+from console import ACCENT_TEXT, FAINT, MUTED, TEXT, WIDTH, G, Screen, page_top  # noqa: E402
 
 SYSLOG = "/tmp/syslog"
 FRAMES = ("hg-0", "hg-1", "hg-2", "hg-3", "hg-4")
@@ -130,7 +130,7 @@ def under(s, row, state, seconds):
 
 
 def top_of(s):
-    return max(1, (s.rows - s.head - ROWS) // 2)
+    return page_top(s, ROWS)
 
 
 def main():
