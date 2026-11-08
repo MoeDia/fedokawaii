@@ -42,7 +42,7 @@ rows and named columns; every row has the same columns
 SELECT columns FROM table: read those columns of every row
 ```
 
-SELECT names the columns you want, FROM names the table. SELECT * means every column. A semicolon ends each statement. The words are not case-sensitive, but writing SQL's own words in capitals keeps them apart from your names. Text goes in single quotes: 'Kokoro'.
+SELECT names the columns you want, FROM names the table. SELECT * means every column. A semicolon ends each statement. The words are not case-sensitive, but writing SQL's own words in capitals keeps them apart from your names. Your own names are folded to lowercase, unless you put them in double quotes. Text goes in single quotes: 'Kokoro'.
 
 The database here is PostgreSQL. It runs in the dojo, so nothing you do can touch the PC.
 
