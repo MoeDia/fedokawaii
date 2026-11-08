@@ -52,10 +52,10 @@ Every C program starts in `main`. `int main(void)` says main takes nothing and g
 Your gcc line is long; each word earns its place:
 
 ```bash
-gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -o hello hello.c
+gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -o hello hello.c
 ```
 
-`-std=c23` asks for modern C, the 2023 standard. `-Wall -Wextra` turn on warnings, and `-Werror` makes every warning stop the build: in C a warning is often a real bug. `-g` keeps your line numbers for later. `-fsanitize=address,undefined` adds AddressSanitizer and UBSan: helpers that stop the program at a memory mistake and name the line. `-o hello` names the program it makes.
+`-std=c23` asks for modern C, the 2023 standard. `-Wall -Wextra` turn on warnings, and `-Werror` makes every warning stop the build: in C a warning is often a real bug. `-g` keeps your line numbers for later. `-fsanitize=address,undefined` adds AddressSanitizer and UBSan: helpers that catch memory mistakes and undefined code, naming the line. `-fno-sanitize-recover=all` stops the program at the first. `-o hello` names the program it makes.
 
 ## exercise
 Warm-up: Type mkdir -p ~/dojo/c and press [[Enter]], then cd ~/dojo/c and [[Enter]]. Type nvim hello.c and press [[Enter]], then i. Type the example by hand, not pasted. Press [[Esc]], type :wq and press [[Enter]].
@@ -94,11 +94,11 @@ int main(void)
 }
 ```
 ```do
-dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -o hello hello.c
+dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -o hello hello.c
 ```
 
 ## behind
-gcc works in steps. It turns your C into assembly: the processor's own instructions, written as words. Then it turns those words into bytes and joins them with printf's code, which C already has. Day 94 opens each step; today, just look at the middle one.
+gcc works in steps. It turns your C into assembly: the processor's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 94 opens each step; today, just look at the middle one.
 
 ```term assembly
 the processor's instructions written as short words, one per line, like mov and call
@@ -112,7 +112,7 @@ the processor's instructions written as short words, one per line, like mov and 
 </svg>
 ```
 
-The peek stops gcc after that step and shows main as assembly. Look for 85: `movl $85` puts your number where printf will find it, and `call printf` runs the printing. Those few lines are what your processor really does.
+The peek stops gcc after that step and shows main as assembly. Look for 85: `movl $85` puts your number where printf will find it, and `call printf` runs the printing. Your second printf shows as `call puts`: with no `%` in it, gcc swaps in a simpler function. Those few lines are what your processor really does.
 
 ```peek
 dojo run gcc -std=c23 -O1 -S -fno-asynchronous-unwind-tables -o - hello.c
@@ -129,7 +129,7 @@ q: Which function does every C program start in?
 a: main
 q: Which gcc flag turns every warning into a stop?
 a: -Werror
-q: In printf, which two letters make a gap for a whole number?
+q: In printf, which two characters make a gap for a whole number?
 a: %d
 ```
 
