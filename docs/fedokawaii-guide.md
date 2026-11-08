@@ -6662,7 +6662,7 @@ the list, matched loosely:
 | `cat` | bat: the file in the theme's syntax colours, otherwise exactly as `cat` prints it — no line numbers, no pager (`bat file` adds them). Into a pipe or a file it passes the bytes untouched |
 | `tldr tar` | examples for `tar` (any command); the pages are fetched on first use and refreshed at most once a quarter, when you ask |
 | `update` · `verify` · `repair` | §35.1 |
-| `snaps` | the snapshot list (§37.4) |
+| `fedokawaii snapshots` | the snapshot list, with a way back (§37.2) |
 | `dwl-log` | the compositor's log, opened at the end |
 | `torrra` · `prowlarr` | torrra through its key wrapper · Prowlarr's web page (`kawa-prowlarr`): woken first, asleep again 30 minutes later; `prowlarr stop` puts it to sleep at once (ch. 20) |
 | `ssh` | always reaches the server as `xterm-256color`: few servers know foot's own terminal type |
@@ -13064,11 +13064,28 @@ snapshots:
 | `root` | `/` — the system, `/etc`, `/usr`, `/var` | `/.snapshots/` |
 | `home` | `/home` (only when it is its own Btrfs subvolume, as the installer makes it) — **except** `~/downloads` | `/home/.snapshots/` |
 
-**Try this.** List the snapshots of `/` — `snaps` is the desktop's short name for
-`sudo snapper -c root list`:
+**Try this.** List the snapshots of `/`: **Super+U → snapshots**, or in a terminal
+`fedokawaii snapshots` (it asks for your password, since it reads the snapshots as root, so
+the list is there from the boot menu's snapshots too):
 
 ```text
-$ snaps
+$ fedokawaii snapshots
+  1    fedokawaii baseline                         1 Oct 10:00
+  41   dnf install hyperfine                      15 Oct 09:00
+  57   timeline                       running now · 16 Oct 08:00
+  old  the system before the last restore         16 Oct 08:00
+
+  restore one — the whole system as it was then, from the next start (your
+  home stays as it is; the system now is kept, "old" brings it back):
+  (or at power-on: hold Shift (Esc/F8) for the boot menu → snapshots)
+  its number, or enter for none:
+```
+
+*(for example)* Press **Enter** to only look; nothing changes. For the raw table with every
+column, `sudo snapper -c root list`:
+
+```text
+$ sudo snapper -c root list
  # | Type   | Pre # | Cleanup  | Description
 ---+--------+-------+----------+-------------------------
  0 | single |       |          | current
@@ -13087,6 +13104,8 @@ $ snaps
 | `Type` | `single` on its own; `pre` and `post` a pair around one dnf run (`Pre #` links them) |
 | `Cleanup` | the rule that will delete it one day; empty: kept until you delete it |
 | `Description` | why it was taken: the dnf command, the update's date, the hour |
+
+`fedokawaii snapshots` shows a dnf pair once, by its *pre*.
 
 ### What makes a snapshot
 
@@ -13108,13 +13127,13 @@ known-good state of the freshly built system until you delete it yourself, or un
 the next Fedora takes a new one (*fedokawaii baseline (Fedora N)*) and hands the old one to the
 numbered cleanup. To keep any other
 snapshot for good the same way: `sudo snapper -c root modify --cleanup-algorithm "" NUMBER`
-(the number from `snaps`).
+(the number from the list).
 
 ### Looking and comparing
 
 | Command | Does |
 |---|---|
-| `snaps` | the list for `/` (an alias for `sudo snapper -c root list`) |
+| `fedokawaii snapshots` | the list for `/`, with a way back (or `sudo snapper -c root list` for every column) |
 | `sudo snapper -c root list --type pre-post` | only the DNF pairs, one line each |
 | `sudo snapper -c home list` | the list for `/home` |
 | `sudo snapper -c root status 41..42` | every file changed between two snapshots |
@@ -13252,7 +13271,7 @@ after it. `~/downloads`, `/boot` and `/boot/efi` are not in them (§37.2).
 
 | Command | Does |
 |---|---|
-| `snaps` | list the snapshots of `/` (`sudo snapper -c root list`) |
+| `fedokawaii snapshots` | list the snapshots of `/` and go back to one (`sudo snapper -c root list` for every column) |
 | `sudo snapper -c root list --type pre-post` | only the dnf pairs, one line each |
 | `sudo snapper -c root status 41..42` | which files the transaction changed: `+` created, `-` deleted, `c` content, `p` permissions |
 | `sudo snapper -c root diff 41..42 /etc/some.conf` | what changed inside one file |
@@ -13474,7 +13493,7 @@ addresses and keys of every backend.
 
 - A snapshot is a subvolume frozen at one moment: instant, and costing only what changes after.
 - A snapshot is not a backup: it lives on the same disk.
-- `snaps` lists them; `status A..B` shows what changed; `undochange A..B` puts it back.
+- `fedokawaii snapshots` lists them; `status A..B` shows what changed; `undochange A..B` puts it back.
 - One of your own files comes back with a plain copy out of `/home/.snapshots/N/snapshot/`.
 - The cleanup keeps 4–20 numbered, 4–10 important, a few hourly, daily and monthly ones;
   the baseline and your own stay until you delete them.
@@ -13711,7 +13730,7 @@ catches up once a week. Two more tools exist; neither is needed often:
 
 1. Look first: `sudo btrfs filesystem usage /` for the real picture (`df` is not reliable with
    snapshots), and `gdu ~` to walk the biggest folders in your home (§38.2).
-2. Snapshots hold deleted files: `snaps`, then delete old ranges you do not need,
+2. Snapshots hold deleted files: `fedokawaii snapshots`, then delete old ranges you do not need,
    `sudo snapper -c root delete 30-60`. Keep the baseline (it is never cleaned up by itself).
 3. The trash: **g t** in yazi, or `gio trash --empty`.
 4. Big files: `fd -u -S +1g . ~` (`-u` also looks in hidden folders and in what a
@@ -13734,7 +13753,7 @@ Once a season, with the update (§36.2):
 | look at the space | `sudo btrfs filesystem usage /`, then `gdu ~` for what grew |
 | sort the downloads | move keepers out of `~/downloads`, delete the rest; same for `~/captures` |
 | empty the trash | **g t** in yazi → *Empty trash bin*, or `gio trash --empty` |
-| prune snapshots you made by hand | `snaps`, then `sudo snapper -c root delete N` |
+| prune snapshots you made by hand | `fedokawaii snapshots`, then `sudo snapper -c root delete N` |
 | trim the journal | `sudo journalctl --rotate --vacuum-time=4weeks` |
 | check the disk | nothing to do: a scrub runs every month; `sudo btrfs scrub status /` shows the last one |
 | back up | plug in the backup drive, quick settings → *backup* (§37.6) |
@@ -16756,7 +16775,7 @@ something — copy, move, delete, install — act at once: read the example befo
 | `gdu` | the same, walked: what is inside, largest first (§38.2) | `gdu ~` |
 | `btrfs filesystem usage` | the real space on Btrfs | `sudo btrfs filesystem usage /` |
 | `btrfs subvolume list` | the subvolumes and snapshots | `sudo btrfs subvolume list /` |
-| `snapper list` · `snaps` | the snapshots of `/` | `snaps` |
+| `snapper list` · `fedokawaii snapshots` | the snapshots of `/` | `fedokawaii snapshots` |
 | `snapper status` | what changed between two snapshots | `sudo snapper -c root status 41..42` |
 | `swapon --show` · `zramctl` | swap in use · the zram device | `swapon --show` → `/dev/zram0 partition 8G 0B 100` |
 | `blkid` | file system types, labels and UUIDs | `sudo blkid /dev/nvme0n1p3` |
