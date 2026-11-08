@@ -48,7 +48,7 @@ Stretch: Write LICENSE. Its first line is MIT License and its next lines hold th
 git log prints an error before the first commit: your current branch does not have any commits yet.
 ```
 ```hint
-git add tests.rs then git commit -m "add tests"; the same for main.rs and README.md. Check with git log --format=%s: the newest is on top.
+git add tests.rs then git commit -m "add tests"; the same for main.rs and README.md. Check with git log --format=%s: the newest is on top; q leaves its pager.
 ```
 
 ## check
