@@ -35,7 +35,7 @@ pointed() {   # pointed SRC DEST SED-EXPR… — SRC copied to DEST with the rew
 
 engine_world() {
   R=$TMP/root
-  mkdir -p "$R/state" "$R/toolkit/docs" "$R/toolkit/lib" "$R/toolkit/system" "$R/toolkit/bin" "$R/toolkit/configs/home/.config/foot"
+  mkdir -p "$R/state" "$R/toolkit/docs" "$R/toolkit/lib" "$R/toolkit/configs/setup" "$R/toolkit/bin" "$R/toolkit/configs/home/.config/foot"
   pointed "$REPO/configs/setup/fedokawaii" "$STUBS/fedokawaii" \
     "s|^TK=/usr/local/lib/fedokawaii\$|TK=$R/toolkit|" \
     "s|^HOME_SNAPS=/home/.snapshots |HOME_SNAPS=${HOME%/*}/.snapshots |" \

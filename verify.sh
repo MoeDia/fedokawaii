@@ -235,7 +235,7 @@ check "the control: fedokawaii is the toolkit's"         cmp -s "$TK/configs/set
 # finalize puts the guard in place (after setup's last dnf runs): not looked for before it
 if ((PRE == 0)); then
 check "dnf's guard: before and after every transaction (kawa-dnf-guard, the actions plugin)" \
-  bash -c 'cmp -s "$1/system/kawa-dnf-guard" /usr/local/sbin/kawa-dnf-guard && a=/etc/dnf/libdnf5-plugins/actions.d/fedokawaii-guard.actions \
+  bash -c 'cmp -s "$1/configs/setup/kawa-dnf-guard" /usr/local/sbin/kawa-dnf-guard && a=/etc/dnf/libdnf5-plugins/actions.d/fedokawaii-guard.actions \
            && grep -qx "pre_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard pre" "$a" && grep -qx "post_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard post" "$a" \
            && rpm -q libdnf5-plugin-actions' _ "$REPO_DIR"
 check "dnf's guard knows what our builds load and the manifest (needs, manifest)" \
@@ -605,7 +605,7 @@ for e in "${UPSTREAM[@]}"; do
   done
 done
 check "Sumi UI (the desktop's face, for every account: the toolkit's own)" \
-  bash -c 'cmp -s "$1/system/fonts/SumiUI.ttf" "$2/SumiUI.ttf" && [[ ! -e $3 && ! -e $2/SumiTerm.ttf ]]' _ "$REPO_DIR" "$FACES_DIR" "$FACES_OLD"
+  bash -c 'cmp -s "$1/configs/setup/fonts/SumiUI.ttf" "$2/SumiUI.ttf" && [[ ! -e $3 && ! -e $2/SumiTerm.ttf ]]' _ "$REPO_DIR" "$FACES_DIR" "$FACES_OLD"
 # Syncplay, from its pinned source (setup carries on without it: update and repair fetch it)
 case $(up_tag syncplay) in
   "") warn "Syncplay not installed yet" "update and repair fetch it (watching together waits till then)" ;;

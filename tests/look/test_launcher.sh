@@ -153,8 +153,8 @@ eq "$(key "$A/stoat.desktop" Exec)" "@HOME@/.local/bin/stoat" "Stoat: its own pr
 [[ ! -e $A/whatsapp.desktop ]] && _ok || _no "a WhatsApp web app is still shipped"
 
 case_ "no icon pack: nothing names Papirus (the manifest only to retire it, the report to see it gone), the launcher's icons from GTK's own theme (Adwaita, then hicolor)"
-bad=$(grep -rli papirus "$REPO"/{configs,bin,lib,tools,system,theme.sh,setup.sh,verify.sh} 2>/dev/null | grep -v '__pycache__' \
-      | grep -v -e '/lib/manifest.sh$' -e '/system/fedokawaii-report$')
+bad=$(grep -rli papirus "$REPO"/{configs,bin,lib,tools,theme.sh,setup.sh,verify.sh} 2>/dev/null | grep -v '__pycache__' \
+      | grep -v -e '/lib/manifest.sh$' -e '/configs/setup/fedokawaii-report$')
 eq "$bad" "" "Papirus named in: $bad"
 eq "$(bash -c '. "$1/lib/manifest.sh"; printf "%s\n" "${RETIRED_PKGS[@]}"' _ "$REPO" | grep -cx papirus-icon-theme)" 1 "papirus-icon-theme retired (update hands it back to dnf)"
 grep -qF 'theme, got = Gtk.IconTheme.get_default(), []' "$REPO/bin/kawa-panel" && _ok || _no "the launcher's icons not from GTK's own theme"
