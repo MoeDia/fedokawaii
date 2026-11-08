@@ -72,7 +72,7 @@
 52	-	tests-pytest	Part 2 alone: pytest runs every test
 53	-	deployment-basics	Part 2 alone: a program put where it runs
 54	-	security-basics-1	Part 2 alone: security, the basics
-55	-	security-basics-2	Part 2 alone: security, secrets and inputs
+55	-	security-basics-2	Part 2 alone: security, keys and permissions
 56	-	reading-docs	Part 2 alone: reading official docs
 57	-	sql-first-select	Part 2 alone: SQL track, a database, a table, and SELECT reading it
 58	-	sql-where	Part 2 alone: SQL track, WHERE keeps the rows that match
