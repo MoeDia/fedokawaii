@@ -129,3 +129,10 @@
 109	-	proj-snake	Part 2 alone: projects, the snake game: make test
 110	-	proj-dupefind	Part 2 alone: projects, the duplicate finder: a benchmark with its date
 111	-	nvim-daily-keys	Part 2 alone: the twenty daily jobs, one Space key each
+112	-	harmony-stack-map	Part 3 alone: Harmony, the stack map
+113	-	harmony-same-program	Part 3 alone: Harmony, one program in five languages
+114	-	harmony-data-between	Part 3 alone: Harmony, data between programs
+115	-	harmony-c-abi	Part 3 alone: Harmony, the C ABI
+116	-	harmony-memory	Part 3 alone: Harmony, memory side by side
+117	-	harmony-services	Part 3 alone: Harmony, programs as services
+118	-	harmony-which-language	Part 3 alone: Harmony, which language for which job
