@@ -5034,3 +5034,4 @@ r28-note-m07: scan fixes: none needed, m03-m06 scans found no defect; visual sho
 r28-note-m12: questionnaire batch 1 (desktop, motion, bar, lock) written as E1-E22 in r28-questionnaire.md, each with an assumed answer; verified by reading the file (no behaviour, nothing to run).
 r28-note-m13: questionnaire batch 2 (E23-E40) written to r28-questionnaire.md; verified by reading the file back (grep -c '^- E' = 40)
 r28-note-m14: questionnaire batch 3 (E41-E64) written to r28-questionnaire.md; verified by reading the file back (grep -c '^- E' = 64)
+r28-m15: docs release word removed from docs/memtest86plus-boot.md (test_release was 4 passed, 1 failed; now 5 passed, 0 failed, bash tests/static/test_release.sh). Design-system ellipses are prose, not truncation; no other stale release names in the three docs read.
