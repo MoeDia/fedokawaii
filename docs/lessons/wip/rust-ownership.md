@@ -47,8 +47,10 @@ Rust text that can grow, its letters on the heap; made with String::from("Dune")
 the one name that holds a value in Rust; when it goes away, the value is freed
 ```
 ```term scope
-the part of a program where a name can be used; in Rust, from its let to the closing }
+the part of a program where a name can be used
 ```
+
+In Rust, a name's scope runs from its let to the closing }.
 
 let shelf = book; gives the book away. Now shelf owns it, and Rust no longer lets you use book. That is a move.
 
@@ -144,7 +146,7 @@ fn main() {
 A String has two parts. Three numbers sit on the stack: where the letters are, how many, and how much room. The letters sit on the heap.
 
 ```term stack
-memory for a function's own names; it is freed by itself when the function ends
+memory for each call's own variables; a frame is added on a call and gone on its return
 ```
 ```term heap
 memory for data that can grow, such as a String's letters; someone must free it
