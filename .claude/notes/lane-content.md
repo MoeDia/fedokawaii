@@ -4,3 +4,4 @@ Started Sun 8 Nov 23:55 from main b261128a.
 Sun 8 23:58 sb13o done: term clashes resolved in 15 wip lessons; tests pass.
 Mon 9 00:16 sb13m done: nvim-daily-keys standard 2, all wip lessons now standard 2; test_lessons and test_lessons_course green. Review by fresh opus not run (no agent budget in this lane).
 Mon 9 Nov 00:20 sb13n done: guide §37.2, §37.4, commands table, ch. 38 and the appendix now say fedokawaii snapshots (Super+U → snapshots) with its real output (from configs/setup/fedokawaii); test_lessons, test_lessons_course green.
+Mon 9 Nov 00:32 sb13u done: docs/memtest86plus-boot.md line 3 no longer names the old release; test_release 5/5, test_lessons 76/76, test_lessons_course 5/5.

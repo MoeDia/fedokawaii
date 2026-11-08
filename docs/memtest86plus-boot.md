@@ -1,6 +1,6 @@
 # MemTest86+ boot entry (prepared, not installed)
 
-Checked 8 Nov 2026: Fedora's `memtest86+` is 9.00 (`dnf info memtest86+`, updates repo; fc44),
+Checked 8 Nov 2026: Fedora's `memtest86+` is 9.00 (`dnf info memtest86+`, updates repo),
 upstream's latest release is v9.00 as well (github.com/memtest86plus/memtest86plus). Both are
 newer than 7.x, so the Fedora package is the one: one source, updated by dnf.
 The package ships `/usr/lib64/memtest86+/memtest86+x64.efi`, `.bin`, and a kernel-install plugin
