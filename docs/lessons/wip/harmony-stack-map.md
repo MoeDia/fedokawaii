@@ -60,6 +60,8 @@ Real: Find the layers on this very PC. Type uname -sr and press [[Enter]]: the k
 
 Stretch: Place five programs of yours. For dwl, nvim, bash, your Rust tool and a Python script, write down the language each is written in and the library it calls. Type ldd /usr/bin/nvim and press [[Enter]] to check your guess for nvim. Which of the five has no libc under it?
 
+Then keep the map: in ~/dojo/harmony write the six layers into stack.txt, bottom first, one to a line (hardware, kernel, libc, programs, languages, data). Type wc -l < stack.txt and press [[Enter]]: 6.
+
 ```hint
 A Python script is not a program of its own: python3 runs it. Ask what runs first.
 ```
@@ -69,7 +71,7 @@ Run ldd on /usr/bin/python3, then on the script's first line: the #! line names 
 
 ## check
 ```check
-run: echo hello | wc -c
+run: wc -l < stack.txt
 in: harmony
 expect: 6
 ```

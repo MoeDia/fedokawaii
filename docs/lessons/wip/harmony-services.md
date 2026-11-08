@@ -18,17 +18,24 @@ a: Its count reaches zero
 ## example
 Run a tiny web server as a service, ask it from another program, then stop it.
 
-```bash
-systemd-run --user --unit=hi-web python3 -m http.server 8099 --bind 127.0.0.1
-curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8099/
-systemctl --user stop hi-web
+```file hi.service
+[Unit]
+Description=Say hi on port 8099
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8099 --bind 127.0.0.1
 ```
 
-systemd starts it; curl is a second program that talks to it; then you stop it:
+The unit file tells systemd what to run. Before starting anything, ask systemd to read it:
+
+```bash
+systemd-analyze verify ./hi.service && echo valid
+```
+
+No complaint, so the file is a unit systemd can start:
 
 ```output
-Running as unit: hi-web.service; invocation ID: 3ea43ef5abe048d3a8995e6abc22a810
-200
+valid
 ```
 
 ## idea

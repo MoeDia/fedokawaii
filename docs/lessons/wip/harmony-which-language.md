@@ -16,25 +16,21 @@ a: A program that asks a service
 ```
 
 ## example
-Your own PC answers the question. Count the files of each language in the fedokawaii repo:
+Your own PC answers the question. Look at the first two bytes of two commands, wc and ldd:
 
 ```bash
-cd ~/repos/fedokawaii
-for e in c rs py lua sh; do printf "%s " $e; git ls-files "*.$e" | wc -l; done
+for p in wc ldd; do printf "%s " $p; head -c 2 /usr/bin/$p | od -An -c; done
 ```
 
-Five lines, one per language, with the number of files:
+wc starts with the bytes 177 and E, the mark of machine code. ldd starts with #!, the mark of a script:
 
 ```output
-c 13
-rs 3
-py 207
-lua 35
-sh 348
+wc  177   E
+ldd    #   !
 ```
 
 ## idea
-Nobody picks a language for its looks. You pick it for the job, and the job shows in the numbers above.
+Nobody picks a language for its looks. You pick it for the job, and the job shows in the marks above.
 
 ```term glue
 a small script that starts other programs and passes data between them
@@ -61,11 +57,11 @@ Look at your desktop, one job at a time:
 A rule: start with the simplest language that does the job. Move to a stronger one only when you can say why: too slow, too fragile, too big to hold in your head.
 
 ## exercise
-Warm-up: Run the example. Which language has the most files, and why does that fit its job?
+Warm-up: Run the example. Which of the two is a script, and why does a script fit a small job like ldd?
 
 Real: Pick one command you use daily (rg, fd, nvim, foot). Type ldd /usr/bin/rg and press [[Enter]], then file /usr/bin/rg. Write one line: the language it is written in and why that fits.
 
-Stretch: Take a job of yours, such as renaming 200 photos. Choose a language from the list and write three lines: your choice, the reason, and the sign that would make you switch.
+Stretch: Take a job of yours, such as renaming 200 photos. Choose a language from the list and write four lines in ~/dojo/harmony/choice.txt. They start with job: and language: and reason: and switch if: and each ends with your words. The last names the sign that would make you switch.
 
 ```hint
 Ask three questions: does it run once or all day, does it keep state, must it be fast?
@@ -76,13 +72,13 @@ If the whole job is "run these programs in this order", it is glue: Bash.
 
 ## check
 ```check
-run: git -C ~/repos/fedokawaii ls-files "*.rs" | wc -l | tr -d ' '
+run: grep -c '^language: ' choice.txt
 in: harmony
-expect: 3
+expect: 1
 ```
 
 ## answer
-Shell has the most files because most of the desktop is glue: small steps that start other programs.
+ldd is a script because its whole job is glue: start the loader and print what it finds.
 
 ```file choice.txt
 job: rename 200 photos

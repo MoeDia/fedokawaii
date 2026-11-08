@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/strace ARGS — strace from the dojo's own image (the PC has none): the current folder
+# mounted at its own path, so ./hi_c and hi.sh are there; ptrace works in a rootless container, stderr stays stderr.
+set -u
+export HOME XDG_RUNTIME_DIR=/run/user/$(id -u); HOME=$(getent passwd "$(id -u)" | cut -d: -f6)
+unset XDG_DATA_HOME XDG_CONFIG_HOME
+IMAGE=localhost/dojo:f$(. /etc/os-release; echo "$VERSION_ID")
+exec podman --log-level=error run --rm --network=none --userns=keep-id --user "$(id -u):$(id -g)" \
+  -v "$PWD:$PWD:Z" -w "$PWD" "$IMAGE" strace "$@"

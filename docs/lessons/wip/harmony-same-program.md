@@ -19,10 +19,12 @@ a: The kernel
 Print hi from a C program. Ask strace to show each time it calls the kernel to write:
 
 ```bash
-strace -e trace=write ./hi_c > /dev/null
+printf '#include <stdio.h>\nint main(void){puts("hi");return 0;}\n' > hi.c
+gcc -o hi_c hi.c
+strace -e trace=write ./hi_c 2>&1 > /dev/null
 ```
 
-The program's own hi goes to /dev/null. strace writes its lines on the error stream, so they stay:
+The program's own hi goes to /dev/null. strace writes its lines on the error stream; 2>&1 sends them where the output went before, so they stay:
 
 ```output
 write(1, "hi\n", 3)                     = 3

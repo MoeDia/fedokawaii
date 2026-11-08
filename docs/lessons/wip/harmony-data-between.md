@@ -77,9 +77,9 @@ Break the JSON on purpose, remove the last brace, and see jq leave exit code 5 w
 
 ## check
 ```check
-run: printf 'café' | wc -c
+run: jq .age pet.json
 in: harmony
-expect: 5
+expect: 3
 ```
 
 ## answer

@@ -83,6 +83,10 @@ One C library, three callers: they agree on the C ABI, not on a language.
 int add(int a, int b) { return a + b; }
 ```
 
+```do
+gcc -shared -fPIC -o libadd.so add.c
+```
+
 ## behind
 Rust can export too: a function marked extern "C" and #[no_mangle] becomes a name Python or C can call. PyO3 is a Rust library that builds Python modules this way, so Rust can be a Python module. Lua goes the other way: in LuaJIT the same ctypes-like door is called ffi. Neovim exposes its own C functions to Lua and you reach them as vim.api.
 

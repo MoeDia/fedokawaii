@@ -91,6 +91,10 @@ In C, you own it and you free it.
 int main(void) { char *s = strdup("hi"); puts(s); free(s); return 0; }
 ```
 
+```do
+gcc -g -o own own.c
+```
+
 ## behind
 Rust shows its rule when it runs:
 
