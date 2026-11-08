@@ -330,3 +330,10 @@ Claude (from diag.sh, 10:55): why nothing ran from 02:31 to 11:20. After the res
 3. r28-pulse's repair also covers "conductor active, no pass, nothing in a transcript for 45 minutes": stop claude-r27.service if it is active, restart the conductor, log it.
 4. r27-lane-conductor stays enabled at boot; the pulse checks that too.
 5. rb01-rb04 (S33: boot menu, theme after restart, RAM test at 4800, the round coming back by itself after a restart) are next; the restart test must prove a real reboot brings the run back working within 5 minutes.
+
+## S37 2026-11-08 16:45
+The owner (16:41) asks whether the test itself could be the problem: tools/ram-check is our own code. Fair. Re-test the memory with independent, well-known tools, at today's 4800, under the same kind of load, each as its own systemd unit (S32; never waited on inside a pass), one after another:
+1. Google's stressapptest (Fedora package `stressapptest`; check its upstream README for the options first): 60 minutes, most of the free memory (-M), CPU-heavy copy threads (-W) so it warms up like ram-check did, its own miscompare count from its log.
+2. memtester (Fedora package `memtester`): three copies of 8 GB each, as many loops as fit in 60 minutes, its own FAILURE lines.
+3. Prepare, but do not run, a boot entry for MemTest86+ (the open-source boot-level tester, current 7.x, UEFI, DDR5; from Fedora's package or memtest.org's signed release, check which first) so he can run it overnight from the boot menu outside Linux when he chooses; it takes the PC for hours, so it is his call, and the round pauses while it runs.
+Record for each: tool and version, memory speed (dmidecode), time, amount tested, errors (with addresses/bits when the tool gives them), temperatures, `btrfs device stats` before and after. Then compare with ram-check's 3 wrong words in 34.9 TB at bits 29 and 61. Tell him plainly in o02's row and at the top of the ledger: do the independent tools agree or not. Keep everything else going meanwhile.
