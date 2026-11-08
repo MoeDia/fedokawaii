@@ -35,7 +35,7 @@ done
 for runs the lines under it once for each value of a list. On each turn, the name after for holds the next value.
 
 ```term loop
-lines that run again and again, once for each value
+lines that run again and again: once for each value (for), or while a condition holds (while)
 ```
 
 As with if, the for line ends with a colon, and the lines it repeats are indented. A line after the loop, not indented, runs once, when the loop is over.

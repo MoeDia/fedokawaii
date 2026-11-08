@@ -23,7 +23,7 @@ Two orders, two lines, in the order they were written.
 A program is a text file of orders. Python reads it from the top line down and does each order in turn.
 
 ```term program
-a text file of orders the computer follows from the top line down
+a set of orders the computer follows, kept in a file
 ```
 
 The smallest useful order is print. It writes a line on the screen. The words go between double quotes, so Python can tell your words from its own.
