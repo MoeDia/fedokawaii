@@ -4,8 +4,10 @@
 # python3's http.server (a file:// page runs no module and fetches nothing), loaded in headless Helium, the
 # desktop's one browser, until its network is idle (virtual time, 5 s at most); the DOM it leaves is then shown
 # by w3m like any other example (page). Fenced from the session: no display, no D-Bus, its own runtime folder.
+# A page loading htmx.min.js gets the release's copy beside this file, as his site has it from day 79 (curl).
 set -u
 cat > index.html
+grep -q 'src="htmx.min.js"' index.html && [[ ! -e htmx.min.js ]] && cp "$(dirname "$0")/htmx.min.js" .
 tmp=$(mktemp -d) || exit 1
 python3 -I -B -c 'import functools, http.server as h
 s = h.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(h.SimpleHTTPRequestHandler, directory="."))

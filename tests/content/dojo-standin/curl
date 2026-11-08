@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# tests/content/dojo-standin/curl — the course test's curl, offline: the one download a lesson asks for, HTMX
+# 2.0.11's htmx.min.js from its GitHub release (day 79), is answered from the copy beside this file, the
+# release's own bytes (sha384 as htmx.org publishes it, Zero-Clause BSD); any other URL fails as no network would
+set -u
+url=${!#}
+[[ $url == https://github.com/bigskysoftware/htmx/releases/download/v2.0.11/htmx.min.js ]] \
+  || { echo "dojo-standin: curl is offline here: $url" >&2; exit 6; }
+cp "$(dirname "$0")/htmx.min.js" htmx.min.js

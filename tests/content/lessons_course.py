@@ -66,8 +66,9 @@ def example(path, lid, part):
         return False, "one language an example"
     kind, source = kinds.pop(), "".join(b for _, b in code)
     run = RUNS[kind]
-    if kind == "python" and re.search(r"^import psycopg\b", source, re.M):  # needs the box's PostgreSQL
-        run = RUNS["sql"] + ["python3", "-I", "-B", "-"]
+    if kind in ("python", "bash") and any(re.search(r"^(import psycopg|from fastapi)\b", body, re.M)
+                                          for info, _, body in fences if info in ("python", "file")):
+        run = RUNS["sql"] + RUNS[kind]  # needs the box: its PostgreSQL, FastAPI and uvicorn
     if kind == "html" and "<script" in source:
         run = BROWSE
     with tempfile.TemporaryDirectory(prefix="example-") as where:
@@ -85,6 +86,7 @@ def example(path, lid, part):
 
 
 taught, dojo = set(), tempfile.mkdtemp(prefix="dojo-")
+os.environ["DOJO_ROOT"] = dojo  # the box mounts all of ~/dojo: day 80's app in sql serves ../site
 pending = []
 for day, one, two in days:
     for lid, part in ((one, 1), (two, 2)):
