@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # tools/net-proof.sh — what the doors are for still works, and what they keep out stays out: the
-# names over TLS (nothing plain to port 53), updates, Steam, Syncplay, a real torrent swarm, the remote
-# page and LocalSend from the far end of a cable (from the LAN they answer, from the world they do
-# not), no UPnP leaving. Run after any change to the network's rules, as root; tools/portscan.sh
+# names over TLS (nothing plain to port 53), updates, Steam, Syncplay, a real torrent swarm,
+# LocalSend from the far end of a cable (from the LAN it answers, from the world it does not), no
+# UPnP leaving. Run after any change to the network's rules, as root; tools/portscan.sh
 # proves the doors themselves, this what uses them. A program not running is said, not started
-# (the remote page, LocalSend), the torrent session is its own: a real public swarm, Debian's
+# (LocalSend), the torrent session is its own: a real public swarm, Debian's
 # installer, for a minute, kept nowhere.
 #   sudo bash tools/net-proof.sh [--no-swarm]
 # Exit 0 all well · 1 something failed (named) · 2 misuse.
@@ -100,11 +100,6 @@ N=(ip netns exec "$NS")
 "${N[@]}" ip route add "$T/32" via 10.199.42.1
 far() { "${N[@]}" curl -sS -k -m 4 -o /dev/null -w '%{http_code}' --interface "$1" "${@:2}" 2>&1; }
 LAN=10.199.42.2 WORLD=198.51.100.2
-if [[ -n $(ss -Htln 'sport = :8737') ]]; then
-  c=$(far "$LAN" "http://$T:8737/"); [[ $c == *200 ]] && ok "the remote page answers the LAN" || no "the remote page, from the LAN: $c"
-  c=$(far "$LAN" "http://$T:8737/api/state"); [[ $c == *401 ]] && ok "the remote page wants its token" || no "the remote page's state without a token: $c"
-  c=$(far "$WORLD" "http://$T:8737/"); [[ $c == *000* || $c == *timed* ]] && ok "the remote page is silent to the world" || no "the remote page answered the world: $c"
-else say "the remote page is not running"; fi
 if [[ -n $(ss -Htln 'sport = :53317') ]]; then
   # (LocalSend's HTTPS asks for a client certificate: the handshake reaching that question is the answer)
   c=$("${N[@]}" curl -sS -k -m 4 -o /dev/null --interface "$LAN" "https://$T:53317/api/localsend/v2/info" 2>&1); [[ $c == *"certificate required"* || $c == "" ]] && ok "LocalSend answers the LAN" || no "LocalSend, from the LAN: $c"

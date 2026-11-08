@@ -12062,7 +12062,7 @@ firewall from it (`lib/net.sh`), and verify and the report hold the machine agai
 | Zone | Who | What gets in |
 |---|---|---|
 | `public` | the network card: the whole internet (over IPv6 this machine has a public address, reachable from anywhere) | torrents (6881). All else gets silence: not even a ping is answered |
-| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | also LocalSend (53317), the remote page (8737) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
+| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | also LocalSend (53317) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
 
 ```text
 $ sudo firewall-cmd --get-active-zones

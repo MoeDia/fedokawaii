@@ -247,7 +247,7 @@ they break.
 | r27-iso-1 | ISO research | record: lane-research's digest |
 | r27-iso-2 r27-iso-3 r27-iso-4 r27-iso-5 r27-iso-7 r27-iso-9 r27-iso-10 | the installer ISO | open T56: lane-iso |
 | r27-iso-6 r27-iso-8 | the ISO proven and released | open T57: lane-iso |
-| r27-rule-2 | his remote page keeps working through every change | manual: after an apply, open http://THE-PC:8737 with his token (fk-remote.service is his own, outside the repo) |
+| r27-rule-2 | his remote page keeps working through every change | gone su03: fk-remote retired in round 28 (the inbox, "never restore it"); its firewall door left the product |
 | r27-19q | his first design review: the prompt's head, the lantern, the plain Super+X, the hop, the strip, the lock's gate | tools/regress/lock-gate.sh · tests/content/test_shell.sh "foot: a new window's prompt" · tests/menus/test_panel.sh "the items, in order: the two levels" · open T19q: pack 2 with him |
 | r27-19q-6-rail | the workspace move's rail, and rapid switching clean | tools/regress/rail.sh · tools/regress/bar-burst.sh |
 | r27-19q-6-lacquer | the rail and the rod in lacquer; a switch takes each window's place at that moment | tools/regress/rail.sh |

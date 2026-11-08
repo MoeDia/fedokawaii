@@ -92,7 +92,6 @@ tcp LISTEN 0 128 0.0.0.0:27036 0.0.0.0:* users:((\"steam\",pid=2370,fd=134))
 udp UNCONN 0 0 *:27036 *:* users:((\"steam\",pid=2370,fd=132))
 udp UNCONN 0 0 224.0.0.251:5353 0.0.0.0:* users:((\"steamwebhelper\",pid=880,fd=12))
 udp UNCONN 0 0 [fe80::1]%enp8s0:546 [::]:* users:((\"NetworkManager\",pid=883,fd=28))
-tcp LISTEN 0 5 0.0.0.0:8737 0.0.0.0:* users:((\"python3\",pid=883,fd=3))
 EOF"
 run "NET-09 what listens"; eq "$RC" 0 "$OUT"
 run "NET-20 no LLMNR"; eq "$RC" 0 "$OUT"

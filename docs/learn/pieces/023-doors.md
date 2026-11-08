@@ -21,7 +21,7 @@ the two ever differ.
 | Who knocks | What they meet |
 |---|---|
 | the internet | silence, not even an answer to a ping. One door: torrents (6881), so that other peers can reach you while you download |
-| your home network (private addresses: your phone, your other computer) | torrents, LocalSend (53317), the remote page (8737, with its token); anything else is refused at once |
+| your home network (private addresses: your phone, your other computer) | torrents, LocalSend (53317), SSH (22) with your key; anything else is refused at once |
 | this computer | what it runs for itself: names (53), Prowlarr (9696), the update's local fixer (11434). These listen on this machine alone |
 
 **SSH is off** while no key is in `~/.ssh/authorized_keys`: passwords are never accepted, so with no

@@ -2,11 +2,11 @@
 # tests/installer/test_net.sh — every door of the machine (T39): system/net-allow.list makes the
 # firewall (lib/net.sh), and verify holds the machine against it. setup's steps in the fake
 # machine: the files as the list says, a reload only when something changed, a refused file
-# leaving the old ones in place; SSH only with a key; the remote page's door only with the page;
+# leaving the old ones in place; SSH only with a key; no rule of its own in a zone;
 # the kernel's settings and the names over TLS; verify naming each difference.
 . "$(dirname "$0")/lib.sh"
 TK=/usr/local/lib/fedokawaii
-V() { fkrun bash "$TK/verify.sh" "$@"; }
+V() { fkrun bash "$TK/verify.sh"; }
 # one step of setup, as setup runs it: lib/net.sh with the machine's settings
 step() {
   fkrun bash -c 'set -Eeuo pipefail; IFS=$'"'"'\n\t'"'"'; REPO_DIR=/usr/local/lib/fedokawaii LOG_FILE=/tmp/net.log STATE_DIR=/var/lib/fedokawaii
@@ -70,31 +70,17 @@ case_ "firewalld will not start: a clear stop, never a machine left without a fi
 back built; echo 1 >"$FKH/rc-enable-firewalld.service"
 step net_firewall; eq "$RC" 1; has "$OUT" "firewalld does not start"
 
-case_ "the remote page: its door opens from the LAN once the page is installed, never to the world"
-back built
-mkdir -p "$W/home/fkuser/.config/systemd/user"; : >"$W/home/fkuser/.config/systemd/user/fk-remote.service"
-step net_firewall; eq "$RC" 0 "$OUT"; has "$(zone kawa-lan)" 'port="8737"'; lacks "$(zone public)" 8737
-
-case_ "the page's own rule in the card's zone (its installer, the owner's 4 Nov: keep it there): kept as it stands, nothing reloaded, verify content; every other rule goes; with the page gone it goes"
+case_ "a rule of its own in the card's zone (an installer's, a hand's): verify names it, setup takes it out"
 rule() {     # rule FAMILY SOURCE PORT: a rich rule in zone public, saved and running, as firewalld writes one
   local x="  <rule family=\"$1\">\n    <source address=\"$2\"/>\n    <port port=\"$3\" protocol=\"tcp\"/>\n    <accept/>\n  </rule>\n</zone>"
   sed -i "s|</zone>|$x|" "$W/etc/firewalld/zones/public.xml" "$FKH/fw-run/zones/public.xml"
 }
-rule ipv4 10.62.79.0/24 8737; before=$(zone public)
-: >"$CALLS"; step net_firewall; eq "$RC" 0 "$OUT"; not_called 'firewall-cmd\] .*--reload'; eq "$(zone public)" "$before" "kept, to the byte"
-V; has "$OUT" "✔  the firewall: only the list's doors"; lacks "$OUT" "holds rules of its own"
-rule ipv6 fd00:1:2::/48 8737; before=$(zone public)
-: >"$CALLS"; step net_firewall; eq "$RC" 0 "$OUT"; not_called 'firewall-cmd\] .*--reload'; eq "$(zone public)" "$before" "IPv6's the same"
-for r in 'ipv4 8.8.8.0/24 8737' 'ipv4 0.0.0.0/0 8737' 'ipv4 10.0.0.0/4 8737' 'ipv6 2001:db8::/32 8737' 'ipv4 10.62.79.0/24 22'; do
-  back built; mkdir -p "$W/home/fkuser/.config/systemd/user"; : >"$W/home/fkuser/.config/systemd/user/fk-remote.service"
-  step net_firewall; eq "$RC" 0 "$OUT"
+for r in 'ipv4 10.62.79.0/24 8737' 'ipv6 fd00:1:2::/48 8737' 'ipv4 0.0.0.0/0 8737' 'ipv4 10.62.79.0/24 22'; do
+  back built; step net_firewall; eq "$RC" 0 "$OUT"
   IFS=' ' read -r a b c <<<"$r"; rule "$a" "$b" "$c"
   V; eq "$RC" 3 "$r"; has "$OUT" "✘  the firewall: zone public holds rules of its own"
   : >"$CALLS"; step net_firewall; eq "$RC" 0 "$OUT"; called 'firewall-cmd\] .*--reload'; lacks "$(zone public)" '<rule' "$r goes"
 done
-back built; rule ipv4 10.62.79.0/24 8737
-V; eq "$RC" 3 "no page"; has "$OUT" "zone public holds rules of its own"
-: >"$CALLS"; step net_firewall; eq "$RC" 0 "$OUT"; lacks "$(zone public)" '<rule' "no page, no rule"; called 'firewall-cmd\] .*--reload'
 
 case_ "SSH: a key in authorized_keys opens the LAN's door and only that; a comment is no key; SSH_SERVER=no closes it whatever the keys"
 back built
