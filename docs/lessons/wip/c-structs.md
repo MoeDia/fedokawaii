@@ -66,7 +66,7 @@ one named value inside a struct, like app or minutes
 The braces with dots fill it by name: `{.app = "chess", .minutes = 25}`. Fields you leave out start at zero. A dot reads a field: `week[0].minutes`.
 
 ```term designated initializer
-filling a struct by field name, {.minutes = 25}; the rest start at zero
+a value given by its member's name, as {.ui = 2}, in any order; the rest start at zero
 ```
 
 Hand a function a struct and it gets a copy, as with an int. So `add` takes a pointer, `&week[1]`. Through a pointer, a field is reached with an arrow: `s->minutes` is short for `(*s).minutes`.

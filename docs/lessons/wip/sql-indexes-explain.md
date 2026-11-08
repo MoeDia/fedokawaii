@@ -40,7 +40,7 @@ EXPLAIN (COSTS OFF) SELECT temp FROM readings WHERE id = 500;
 ## idea
 generate_series(1, 100000) makes the numbers 1 to 100000, one row each; n % 40 is the remainder after dividing by 40. EXPLAIN shows the plan: how the database will find the rows, without running the query. A Seq Scan reads every row and keeps the ones that pass the Filter. An index is a sorted list of one column's values, each pointing at its row. An Index Scan looks the value up and reads only that row.
 
-```term index
+```term database index
 CREATE INDEX name ON table (column): a sorted lookup for that column
 ```
 ```term EXPLAIN

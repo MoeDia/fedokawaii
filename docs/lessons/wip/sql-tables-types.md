@@ -39,7 +39,7 @@ SELECT * FROM reading;
 ## idea
 CREATE TABLE gives every column a name and a type. The type decides what the column accepts and how it sorts. DEFAULT is the value a column takes when an INSERT leaves it out.
 
-```term type
+```term column type
 text words, int whole numbers, numeric exact decimals, boolean true or false, date one day
 ```
 ```term UPDATE / DELETE

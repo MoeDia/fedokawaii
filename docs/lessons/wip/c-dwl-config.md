@@ -93,7 +93,7 @@ A key needs one argument, but spawn wants a command and view a tag number. Arg i
 a type whose members share one place in memory; it holds one of them at a time
 ```
 ```term designated initializer
-a value given by its member's name, as {.ui = 2}, in any order
+a value given by its member's name, as {.ui = 2}, in any order; the rest start at zero
 ```
 
 `void (*func)(const Arg *arg)` is a function pointer: an address of code to call. The keys table maps a key to a function and its argument, so dwl needs no switch over every key. dwl.c's keypress loop is the example's for loop.

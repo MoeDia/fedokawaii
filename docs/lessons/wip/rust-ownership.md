@@ -145,7 +145,7 @@ A String has two parts. Three numbers sit on the stack: where the letters are, h
 memory for each call's own variables; a frame is added on a call and gone on its return
 ```
 ```term heap
-memory for data that can grow, such as a String's letters; someone must free it
+memory asked for while the program runs; it stays until it is freed
 ```
 
 A move copies only the three numbers. The letters stay where they are. Rust then forbids the old name. Otherwise two names would free the same letters twice.

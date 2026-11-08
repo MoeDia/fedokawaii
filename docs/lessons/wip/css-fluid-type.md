@@ -63,7 +63,7 @@ a rule written inside another rule; it applies to elements inside the outer rule
 
 `&` stands for the outer rule's selector. `&:hover` inside `a` means a:hover: a link under the pointer.
 
-```term &
+```term ```term & (nesting)
 in a nested rule, the outer rule's selector; &:hover inside a { } means a:hover
 ```
 

@@ -47,7 +47,7 @@ Moh
 ## idea
 C has no string type. A string is an array of `char`, one byte a letter, and a zero byte marks its end. `"Mohamed"` is 7 letters but 8 bytes: C adds the zero for you.
 
-```term string
+```term C string
 an array of char that ends in a zero byte, '\0'
 ```
 ```term '\0'

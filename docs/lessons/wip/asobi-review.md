@@ -62,7 +62,7 @@ proof: grep -qF '`clean` is the world as installed' docs/fedokawaii-guide.md
 ## behind
 A Btrfs snapshot is a second name for the same blocks on the disk.
 
-```term block
+```term disk block
 a small fixed piece of the disk, a few kilobytes; every file is stored as a row of them
 ```
  Nothing is copied when it is taken. Only when the world changes a file does Btrfs write the new blocks elsewhere, and the old ones then belong to the snapshot alone. That is why a fresh snapshot is nearly free, and why an old one grows.

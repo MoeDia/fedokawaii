@@ -47,7 +47,7 @@ An array is many values of one type, side by side in memory. `int scores[5]` ask
 ```term array
 values of one type side by side in memory, each reached by its number, like scores[0]
 ```
-```term index
+```term array index
 the number in the brackets: how many values from the start
 ```
 
