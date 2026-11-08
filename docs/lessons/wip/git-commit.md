@@ -37,7 +37,7 @@ add the first book
 A commit takes two commands. git add chooses what goes in; git commit saves it, with a message.
 
 ```term commit message
-one short sentence that says what a commit does, in the present tense: add tests
+one short sentence that says what a commit does, as an order: add tests
 ```
 
 ?? means git sees books.txt but does not track it. After git add, A means it is added: it will go into the next commit. After the commit, status shows nothing: every file is saved as it is.

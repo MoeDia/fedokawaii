@@ -28,7 +28,7 @@ add README
 A project has one command that proves it works. In C that is often make test, which builds and runs the tests.
 
 ```term commit message
-one short sentence that says what a commit does, in the present tense: add tests
+one short sentence that says what a commit does, as an order: add tests
 ```
 
 A project that others can trust shows three things. Its tests came first, so you can see what it promises. Its code came second. Its README came last, and says what the code really does.
