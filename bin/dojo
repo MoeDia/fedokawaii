@@ -55,7 +55,7 @@ containerfile() {
 FROM $BASE
 LABEL dojo=1 dojo.kit=$KIT
 RUN dnf -y --setopt=install_weak_deps=False install \\
-      bash gcc gcc-c++ make gdb valgrind libasan libubsan python3 python3-pytest uv \\
+      bash gcc gcc-c++ make gdb valgrind libasan libubsan lua neovim python3 python3-pytest uv \\
       rust cargo clippy rustfmt git postgresql-server postgresql python3-psycopg3 python3-fastapi python3-uvicorn w3m procps-ng findutils which \\
       wlroots-devel wayland-devel wayland-protocols-devel libinput-devel libxkbcommon-devel pkgconf-pkg-config grim \\
       shellcheck ShellCheck tar gzip less nano \\
