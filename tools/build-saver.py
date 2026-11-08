@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""tools/build-saver.py — what kawa-saver needs from the lock's own art, per mood, in saver-scene.txt: the lock's painting
-(lock-scene.png) and a patch over it with the figure asleep (saver-lids.png: the mask's eyes shut and its jaw, re-cut by
-tools/build-ink.py's engraver; the angel's eyes shut, her head bowed, her halo out), the lock's own flames, and the time's seal
-(saver-seal.png). A key opens the sleeper's picture onto the real lock: every pixel outside the patch is the lock's.
+"""tools/build-saver.py — what kawa-saver needs from its own art, per mood, in saver-scene.txt: the old lock's painting
+(saver-wall.png, its own copy since LK-2 took lock-*) and a patch over it with the figure asleep (saver-lids.png: the mask's eyes shut and its jaw, re-cut by
+tools/build-ink.py's engraver; the angel's eyes shut, her head bowed, her halo out), the painting's flames (saver-flame.png), the time's seal
+(saver-seal.png). A key opens the sleeper's picture onto the real lock.
     python3 tools/build-saver.py [--art DIR]     DIR: the folder of dark/ and light/ (default the repository's)
-Run it after any change to the lock's art (tests/look/test_saver.sh says when it was forgotten). Needs python3-pillow, numpy,
+Run it after any change to saver-wall.png or saver-flame.png (tests/look/test_saver.sh says when it was forgotten). Needs python3-pillow, numpy,
 scipy, and for the mask tools/build-ink.py's sources (art/ink/SOURCES.md)."""
 import argparse
 import hashlib
@@ -23,19 +23,12 @@ FIGURE = {"dark": (960, 565, 560), "light": (1002, 420, 620)}   # where the slee
 SPOTS = {"dark": ((1330, 720), (560, 400), (1360, 400), (590, 720)),    # where the seal lands, in turn, every move across the frame: its thirds, clear of the figure
          "light": ((1370, 720), (510, 520), (1370, 400), (570, 750))}   # (the left ones clear of her quote's plaque, x 558–615 to y 330)
 FLAME_MS = 125                             # a flame's frame, 8 a second as on the lock
+FIRES = {"dark": ((52, 85), (1732, 82)), "light": ((319, 16), (1461, 23))}   # the painting's flames: a frame's top-left (the old lock-scene.txt's)
+FRAMES = {"dark": (120, 186, 12), "light": (132, 176, 12)}   # saver-flame.png: a frame's size, how many side by side
 SEAL = (168, 228)                          # the time's seal, in pixels: two rows of two digits
 DIGIT = (68, 92)                           # a digit's cell in it
 SEAL_K = 2.7                               # (the seal's edge, its line and its wear are drawn at this many times their first size)
 DIGIT_FONT = "/usr/share/fonts/google-noto-vf/NotoSerif[wght].ttf"   # (its shapes baked in here: google-noto-serif-vf, OFL)
-
-
-def words_of(path):
-    kv = {}
-    for line in open(path, encoding="utf-8"):
-        w = line.split("#")[0].split()
-        if w:
-            kv.setdefault(w[0], []).append(w[1:])
-    return kv
 
 
 def seal_atlas(path):
@@ -235,44 +228,43 @@ def patch_of(lock, sleeping, box, path):
 
 
 def build(d, mood, sleeping=None):
-    kv = words_of(d / "lock-scene.txt")
     out = []
-    lock = Image.open(d / "lock-scene.png").convert("RGB")
+    lock = Image.open(d / "saver-wall.png").convert("RGB")
     if lock.size != SIZE:
-        raise SystemExit(f"{d / 'lock-scene.png'}: {lock.size}, not {SIZE}")
+        raise SystemExit(f"{d / 'saver-wall.png'}: {lock.size}, not {SIZE}")
     sleeping = sleeping or ASLEEP[mood]()
     px, py = patch_of(lock, sleeping, SLEEPER[mood], d / "saver-lids.png")
     out.append(f"size {SIZE[0]} {SIZE[1]}")
-    out.append("wall lock-scene.png   # the lock's own painting")
+    out.append("wall saver-wall.png   # the old lock's painting, the saver's own")
     out.append(f"patch saver-lids.png {px} {py}   # over it, the figure asleep")
     cx, cy, rest = FIGURE[mood]
     out.append(f"centre {cx} {cy}   # the figure's place: where the world opens")
     out.append(f"rest {rest}   # how far the sleeper's own light reaches")
     for x, y in SPOTS[mood]:
         out.append(f"spot {x} {y}   # where the seal lands")
-    # the fires: the lock's own flames, the same frames in the same places (each its own pace: they never beat together)
-    fw, fh, n = (int(v) for v in kv["frames"][0])
-    anims = [["lock-flame.png", int(x), int(y), fw, fh, n, FLAME_MS + 13 * i] for i, (x, y) in enumerate(kv["flame"])]
+    # the fires: the painting's flames, in their places (each its own pace: they never beat together)
+    fw, fh, n = FRAMES[mood]
+    anims = [["saver-flame.png", x, y, fw, fh, n, FLAME_MS + 13 * i] for i, (x, y) in enumerate(FIRES[mood])]
     for a in anims:
         out.append("anim " + " ".join(str(v) for v in a) + "   # a strip: file, place, a frame's size, frames, ms a frame")
     for a in anims:
         out.append(f"torch {a[1] + fw // 2} {a[2] + fh // 2} {REACH[mood]}   # a fire: its middle, how far its pool reaches")
     top = min(a[2] for a in anims)
-    out.append(f"ceiling {int(kv['ceiling'][0][0]) if 'ceiling' in kv else max(40, top - 170)}   # what stops the smoke")
+    out.append(f"ceiling {max(40, top - 170)}   # what stops the smoke")
     seal_atlas(d / "saver-seal.png")
     out.append(f"seal {SEAL[0]} {SEAL[1]} {DIGIT[0]} {DIGIT[1]}   # saver-seal.png, its alpha: the seal, then the ten digits")
     sums = hashlib.sha256()
-    for f in sorted(d.glob("lock-*")):
+    for f in (d / "saver-wall.png", d / "saver-flame.png"):
         sums.update(f.name.encode() + f.read_bytes())
-    out.append(f"lock {sums.hexdigest()[:16]}   # the lock's art it was built from (tests/look/test_saver.sh)")
+    out.append(f"art {sums.hexdigest()[:16]}   # the art it was built from (tests/look/test_saver.sh)")
     (d / "saver-scene.txt").write_text(
-        "# saver-scene.txt — for kawa-saver: tools/build-saver.py wrote it from the lock's own art; in the painting's pixels.\n"
+        "# saver-scene.txt — for kawa-saver: tools/build-saver.py wrote it from its own art; in the painting's pixels.\n"
         + "\n".join(out) + "\n", encoding="utf-8")
     print(f"{mood}: patch at {px} {py}, {len(anims)} fires, the middle {cx} {cy}")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="the screensaver's words, from the lock's art")
+    ap = argparse.ArgumentParser(description="the screensaver's words, from its art")
     ap.add_argument("--art", type=pathlib.Path, default=ROOT / "configs/home/.local/share/fedokawaii")
     args = ap.parse_args()
     for m in ("dark", "light"):

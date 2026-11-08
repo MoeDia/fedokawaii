@@ -2,10 +2,10 @@
 """/usr/local/bin/kawa-greet USER — the login screen. greetd runs it in cage (a kiosk
 compositor: one full-screen window) on tty1, as its own user (greetd).
 
-It is the lock screen's twin — the first lock of the day: the mood's painting (lock-scene.png and
-lock-scene.txt — the same pictures kawa-lockmod draws on the lock), all of it on the screen, pixel
+It is the lock screen's twin — the first lock of the day: the mood's painting (greet-scene.png and
+greet-scene.txt — the old lock painting, the greeter's own copy since LK-2), all of it on the screen, pixel
 for pixel at its own size, smooth otherwise, centred, its edges' own colour round it; its life, as
-the lock's; your password as marks in the scene's row (lock-marks.png's, or a cross), in the gate
+the lock's; your password as marks in the scene's row (greet-marks.png's, or a cross), in the gate
 (the demon's mouth, the angel's scroll: shut at rest, Tab opens it, Enter shuts it on the marks and only
 then tries), the newest ones while more are typed than the row holds, in the Caps Lock ink while it
 is on; the caret a bar as tall as a mark, blinking once a second while the line has the keyboard.
@@ -13,7 +13,7 @@ A wrong password: the marks scatter and fade, the face shakes a pixel of the sce
 five steps of 48), and the line is empty again; the right one starts the desktop
 (/usr/local/bin/start-dwl). No date, no time, no keys. Anything else the system says on the way
 (an expiring password, a session that will not start) is the line of words low on the scene, each
-its own line, in the rows lock-scene.txt names for it (a stone course of the wall, the gold under
+its own line, in the rows greet-scene.txt names for it (a stone course of the wall, the gold under
 the last cloud) — as on the lock. The check runs beside the screen, so the flames never stop while
 greetd answers.
 
@@ -24,8 +24,8 @@ an Enter that woke it is never a wrong password. An Enter in an empty field is n
 There is one person on this computer, so there is no user name to type: setup writes yours
 into greetd's settings (/etc/greetd/fedokawaii.toml), which hand it to this program.
 
-Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, lock-scene.png,
-lock-scene.txt, the dark's lock-flame.png — setup installs both themes), dark or light as the
+Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, greet-scene.png,
+greet-scene.txt, greet-flame.png and its strips — setup installs both themes from configs/setup/greeter), dark or light as the
 desktop is (kawa-theme writes the name into /var/lib/fedokawaii-greeter/theme, a file of yours).
 
 greetd's protocol: JSON messages over the socket in $GREETD_SOCK, each after its length
@@ -62,12 +62,12 @@ FLARE = 0.090                               # a key's answer: the newest mark fl
 
 
 class Scene:
-    """lock-scene.txt (the lock's words: where the marks and flames go, their inks) and its
+    """greet-scene.txt (the scene's words: where the marks and flames go, their inks) and its
     pictures, from FOLDER."""
 
     def __init__(self, folder):
         kv = {}
-        with open(f"{folder}/lock-scene.txt") as f:
+        with open(f"{folder}/greet-scene.txt") as f:
             for line in f:
                 w = line.split("#")[0].split()
                 if w:
@@ -78,18 +78,18 @@ class Scene:
         self.rx, self.ry, self.pitch, self.rn = map(int, kv["row"][0])
         self.ms = max(int(kv.get("markscale", [[1]])[0][0]), 1)   # (the marks' pixel, in the scene's)
         self.mw, self.mh, self.mn = map(int, kv["marks"][0]) if "marks" in kv else (0, 0, 0)
-        self.marks = cairo.ImageSurface.create_from_png(f"{folder}/lock-marks.png") if self.mn else None
+        self.marks = cairo.ImageSurface.create_from_png(f"{folder}/greet-marks.png") if self.mn else None
         # (the cross's inks only without drawn marks, the plate only without a gate)
         self.arms, self.core, self.corner = (ink(h) for h in kv["mark"][0]) if "mark" in kv else (None, None, None)
         self.caps, self.caret = ink(kv["caps"][0][0]), ink(kv["caret"][0][0])
         self.cx, self.cy, self.cr = map(int, kv["plate"][0]) if "plate" in kv else (0, 0, 0)
         self.wy0, self.wy1 = map(int, kv["words"][0])
-        self.img = cairo.ImageSurface.create_from_png(f"{folder}/lock-scene.png")
+        self.img = cairo.ImageSurface.create_from_png(f"{folder}/greet-scene.png")
         self.flames = [tuple(map(int, f)) for f in kv.get("flame", [])]
         self.fw, self.fh, self.frames = map(int, kv["frames"][0]) if self.flames else (0, 0, 1)
-        self.flame = cairo.ImageSurface.create_from_png(f"{folder}/lock-flame.png") if self.flames else None
+        self.flame = cairo.ImageSurface.create_from_png(f"{folder}/greet-flame.png") if self.flames else None
         self.gx, self.gy, self.gw, self.gh, self.gn = map(int, kv["gate"][0]) if "gate" in kv else (0, 0, 0, 0, 0)
-        self.gate = cairo.ImageSurface.create_from_png(f"{folder}/lock-gate.png") if self.gn else None
+        self.gate = cairo.ImageSurface.create_from_png(f"{folder}/greet-gate.png") if self.gn else None
         # its life, kawa-lockmod's twin: looped strips with alpha, and sparks
         # (the strips read once the first picture is up: life_load)
         self.folder = folder
@@ -351,7 +351,7 @@ class Greeter(Gtk.Window):
         """The strips, read once the first picture is up; then the scene's life starts."""
         s = self.scene
         for a in s.anims:
-            a["img"] = cairo.ImageSurface.create_from_png(f"{s.folder}/lock-{a['name']}.png")
+            a["img"] = cairo.ImageSurface.create_from_png(f"{s.folder}/greet-{a['name']}.png")
         if s.anims or self.sparks:
             GLib.timeout_add(40, self.life_tick)
         return False
@@ -523,7 +523,7 @@ class Greeter(Gtk.Window):
 
     def place_words(self, layers, child, r):
         """The line of words across the screen's middle, in the middle of the scene's rows for it
-        (lock-scene.txt's words: a stone course of the wall, the gold under the last cloud)."""
+        (greet-scene.txt's words: a stone course of the wall, the gold under the last cloud)."""
         if child is not self.error:
             return False
         sw = layers.get_allocated_width()

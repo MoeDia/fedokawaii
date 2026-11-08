@@ -4,7 +4,7 @@
 # "gi" module: widgets that do nothing; cairo is the real one); what is tested is everything else
 # — the conversation with greetd over its socket (a fake greetd, speaking greetd's real protocol:
 # a 4-byte length in the machine's byte order, then JSON), what it says on a wrong password, which
-# theme it wears, and the scene it reads (the lock's own lock-scene.txt and pictures).
+# theme it wears, and the scene it reads (its own greet-scene.txt and pictures: the old lock painting).
 . "$(dirname "$0")/lib.sh"
 need_py() { command -v python3 >/dev/null || { echo "test_greeter: skipped — needs python3"; exit 0; }; }
 need_py
@@ -166,13 +166,13 @@ eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" gua
   "awake a: False | empty enter: True | enter with a password: False | asleep enter: True | just woke enter: True | just woke release: True | 2 s later enter: False"
 grep -qF '"PrepareForSleep"' "$REPO/configs/setup/kawa-greet" && _ok || _no "the greeter does not hear of a sleep"
 
-case_ "the lock's twin: the same scene (lock-scene.txt and its pictures, both moods), all of it on the screen, centred — no date, no time, no keys"
-eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$REPO/configs/home/.local/share/fedokawaii")" \
+case_ "the lock's twin: its own scene (greet-scene.txt and its pictures, both moods), all of it on the screen, centred — no date, no time, no keys"
+eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$REPO/configs/setup/greeter")" \
   "dark 1920 1080 7 2 2 1920 (1.0, 0, 0) (0.7111111111111111, 0, 0) (0.6666666666666666, 0, 40)
 light 1920 1080 8 2 2 1920 (1.0, 0, 0) (0.7111111111111111, 0, 0) (0.6666666666666666, 0, 40)"
 case_ "…markscale read from the scene, as the lock reads it"
-mkdir -p "$TMP/ms"; cp -r "$REPO/configs/home/.local/share/fedokawaii/dark" "$REPO/configs/home/.local/share/fedokawaii/light" "$TMP/ms/"
-for t in dark light; do sed -i "/^markscale /d" "$TMP/ms/$t/lock-scene.txt"; echo "markscale 3" >>"$TMP/ms/$t/lock-scene.txt"; done
+mkdir -p "$TMP/ms"; cp -r "$REPO/configs/setup/greeter/dark" "$REPO/configs/setup/greeter/light" "$TMP/ms/"
+for t in dark light; do sed -i "/^markscale /d" "$TMP/ms/$t/greet-scene.txt"; echo "markscale 3" >>"$TMP/ms/$t/greet-scene.txt"; done
 has "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$TMP/ms")" "dark 1920 1080 7 3 2 1920"
 g=$REPO/configs/setup/kawa-greet
 lacks "$(cat "$g")" 'Gtk.Button(' "no keys"; lacks "$(cat "$g")" 'strftime' "no date or time"
@@ -180,7 +180,7 @@ grep -q 'self.get_style_context().add_class("kawa")' "$g" && _ok || _no "its win
 grep -q 'threading.Thread(target=self.check' "$g" && _ok || _no "the check on the screen's own thread: the flames would stop while greetd answers"
 for v in 'STEP, STEPS = 0.048, 5' '(i * 7 + 3) % 5 - 2'; do grep -qF "$v" "$g" && _ok || _no "the wrong password's motion differs from the lock's ($v)"; done
 grep -qF '#define STEP_US (48 * 1000)' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && grep -qF '#define STEPS 5' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the lock's steps moved: the twins differ"
-# the line of words: the lock's place (lock-scene.txt's rows, by the overlay), each its own line
+# the line of words: the lock's place (greet-scene.txt's rows, by the overlay), each its own line
 grep -qF 'self.wy0, self.wy1 = map(int, kv["words"][0])' "$g" && grep -qF 'layers.connect("get-child-position", self.place_words)' "$g" \
   && grep -qF 'r.y = oy + int(n * self.scene.wy0) + (int(n * (self.scene.wy1 - self.scene.wy0 + 1)) - r.height) // 2' "$g" \
   && grep -qF 'r->y = oy + (int)(n * S.wy0) + ((int)(n * (S.wy1 - S.wy0 + 1)) - h) / 2;' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the line of words not where the lock puts it"
@@ -195,12 +195,12 @@ grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=S
 
 case_ "its look: every file it loads is one setup installs (both themes)"
 for t in dark light; do
-  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-scene.{png,txt}; do
+  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/setup/greeter/$t/"greet-scene.{png,txt}; do
     [[ -s $f ]] && _ok || _no "no $f"
   done
   while IFS= read -r u; do
     [[ $u == lock-scroll.png || $u == lock-fibre.png ]] && _ok || _no "$t gtklock.css names $u: not installed beside it by setup.sh"
   done < <(grep -o 'url("[^"]*")' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" | sed 's/url("//; s/")//')
 done
-has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" '"$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-* "$d/"' "setup installs the scene beside the css"
+has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" '"$REPO_DIR/configs/setup/greeter/$t/"greet-* "$d/"' "setup installs the scene beside the css"
 done_
