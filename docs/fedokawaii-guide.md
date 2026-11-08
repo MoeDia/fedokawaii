@@ -6325,7 +6325,7 @@ for it, `q` closes the tree and `?` lists the rest.
 
 This config's own commands start with **Space**, the *leader*. Press it
 and wait a moment: a panel lists what can follow, in groups — `f` find, `g` git, `c` code,
-`b` buffer, `r` run, `d` debug, `q` quit. Press a letter to go down a level, Backspace to come back up, Esc to
+`b` buffer, `r` run, `t` test, `d` debug, `w` window, `q` quit. Press a letter to go down a level, Backspace to come back up, Esc to
 give up. The same panel helps after `g`, `z`, `[`, `]` and `"`, and Space f k searches every key
 by its description — type *split* or *comment*.
 
@@ -6343,6 +6343,12 @@ by its description — type *split* or *comment*.
 | Space c h | the hints inside the code on or off (Rust's types and parameter names, on by itself) |
 | Space f d · Space f k · Space f h | every problem · every key · neovim's help, each in a picker |
 | Space l | the plugins (Lazy) |
+| Space c r · Space c a · Space c d | rename · a fix the server offers · the problem on this line |
+| Space c s · Space c u | this file's symbols · what uses this |
+| Space f u | undo history, to go back to a moment (undo also survives closing the file) |
+| Space g s · Space g l · Space g b | changed files · the history · the branches |
+| Space w v · Space w s · Space w d | split to the right · split below · close this window |
+| Space t t · Space t f | run the tests · this file's tests (Python) |
 | Space r … · Space d … | run and debug your code (§43.7) |
 
 Neovim's own keys need no Space: `gr` and a letter speak to the language server (§17.15), `]` and

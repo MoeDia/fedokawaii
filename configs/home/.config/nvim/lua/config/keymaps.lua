@@ -45,3 +45,20 @@ map("n", "<leader>ch", function()
 end, { desc = "hints on/off" })
 -- The plugin manager's window.
 map("n", "<leader>l", "<Cmd>Lazy<CR>", { desc = "the plugins" })
+
+-- Code, by its server: rename, a fix, the problem on this line, this file's symbols, what uses it.
+map("n", "<leader>cr", vim.lsp.buf.rename, { desc = "rename" })
+map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "a fix or a change the server offers" })
+map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "the problem on this line" })
+map("n", "<leader>cs", function() Snacks.picker.lsp_symbols() end, { desc = "this file's symbols" })
+map("n", "<leader>cu", function() Snacks.picker.lsp_references() end, { desc = "what uses this" })
+-- Undo as a list of moments, to go back to one.
+map("n", "<leader>fu", function() Snacks.picker.undo() end, { desc = "undo history" })
+-- Git, besides lazygit: what changed, the history, the branches.
+map("n", "<leader>gs", function() Snacks.picker.git_status({ cwd = root() }) end, { desc = "changed files" })
+map("n", "<leader>gl", function() Snacks.picker.git_log({ cwd = root() }) end, { desc = "the history" })
+map("n", "<leader>gb", function() Snacks.picker.git_branches({ cwd = root() }) end, { desc = "the branches" })
+-- Windows: a split to the right, one below, close this one.
+map("n", "<leader>wv", "<C-w>v", { desc = "split to the right" })
+map("n", "<leader>ws", "<C-w>s", { desc = "split below" })
+map("n", "<leader>wd", "<C-w>c", { desc = "close this window" })

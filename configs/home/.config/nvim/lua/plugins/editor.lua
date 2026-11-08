@@ -33,6 +33,8 @@ return {
         { "<leader>g", group = "git" },
         { "<leader>q", group = "quit" },
         { "<leader>r", group = "run" },
+        { "<leader>t", group = "test" },
+        { "<leader>w", group = "window" },
       },
     },
   },

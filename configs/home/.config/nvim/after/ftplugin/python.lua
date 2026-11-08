@@ -1,11 +1,12 @@
--- ~/.config/nvim/after/ftplugin/python.lua — Python's Space r keys, in Python files alone.
+-- ~/.config/nvim/after/ftplugin/python.lua — Python's Space r and Space t keys, in Python files alone.
 local run = require("config.run")
 local function map(mode, key, action, desc) vim.keymap.set(mode, key, action, { buffer = true, desc = desc }) end
 
 -- The whole file, with the project's Python (uv run: its .venv).
 map("n", "<leader>rf", function() run.cmd({ "uv", "run", "--", "python", vim.fn.expand("%:p") })() end, "run the file")
--- The project's tests.
-map("n", "<leader>rt", run.cmd({ "uv", "run", "--", "pytest" }), "run the tests")
+-- The project's tests, and this file's alone.
+map("n", "<leader>tt", run.cmd({ "uv", "run", "--", "pytest" }), "run the tests")
+map("n", "<leader>tf", function() run.cmd({ "uv", "run", "--", "pytest", vim.fn.expand("%:p") })() end, "run this file's tests")
 -- The REPL, Jupyter-like (lua/plugins/repl.lua): open or hide it, close it.
 map("n", "<leader>rr", "<Cmd>IronRepl<CR>", "the REPL, open or hide")
 map("n", "<leader>rq", function() require("iron.core").close_repl() end, "close the REPL")
