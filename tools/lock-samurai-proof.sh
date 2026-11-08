@@ -6,6 +6,8 @@
 # is then matched against lock-samurai.png over the map: the sequence with its times, every pixel outside his
 # cell and the marks' row compared with the map, the fake words looked for in everything the run wrote.
 #   bash tools/lock-samurai-proof.sh dark shiro     → /dev/shm/r28/l3/dark/: report.txt, sheet.png
+#   bash tools/lock-samurai-proof.sh dark /dev/shm/lk2/dark   a whole art folder (LK-2's, build-lk2.py): the
+#                                                   same run, its frames as sheet.png (6 moments) to look at
 set -eu
 mood=$1 map=$2
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -15,6 +17,9 @@ rm -rf "$W"
 mkdir -p "$W/run" "$W/home" "$W/art" "$W/bin" "$W/mod" "$W/frames"
 chmod 700 "$W/run"
 
+if [[ -d $map ]]; then
+  cp "$map"/lock-* "$W/art/"
+else
 cp "$art/lock-samurai.png" "$art/lock-samurai.txt" "$W/art/"
 cp "$art/lock-map-$map.png" "$W/art/lock-scene.png"
 python3 -B -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[1])' "$W/art/lock-scene.png"
@@ -23,6 +28,7 @@ case $mood in
   light) mark="1a1818 1a1818 96865e" caret=a84222 ;;
 esac
 printf 'size 640 360\nground 000000\nmarkscale 1\nrow 276 243 8 12\nmark %s\ncaps 82c1b4\ncaret %s\nplate 320 243 0\nwords 340 356\nsamurai 284 254\n' "$mark" "$caret" >"$W/art/lock-scene.txt"
+fi
 : >"$W/gtklock.css"
 
 make -s -C "$repo/src/kawa-lockmod" O="$W/mod" CFLAGS="-O2 -pipe"
@@ -107,4 +113,19 @@ set -e
 cat "$W/rc"
 ffmpeg -nostdin -loglevel error -i "$W/rec.mkv" -fps_mode passthrough "$W/frames/%05d.png"
 ffprobe -loglevel error -select_streams v -show_entries packet=pts_time -of csv=p=0 "$W/rec.mkv" | tr -d , >"$W/times.txt"
+if [[ -d $map ]]; then
+  python3 -B - "$W" <<'SHEET_EOF'
+import sys, glob
+from PIL import Image
+W = sys.argv[1]
+fr = sorted(glob.glob(f"{W}/frames/*.png"))
+pick = [fr[int(i * (len(fr) - 1) / 5)] for i in range(6)]
+sheet = Image.new("RGB", (960 * 3, 540 * 2))
+for i, f in enumerate(pick):
+    sheet.paste(Image.open(f).convert("RGB").resize((960, 540), Image.NEAREST), (960 * (i % 3), 540 * (i // 3)))
+sheet.save(f"{W}/sheet.png")
+print(len(fr), "frames, sheet", f"{W}/sheet.png")
+SHEET_EOF
+else
 python3 -B "$repo/tools/lock-samurai-proof.py" "$W"
+fi
