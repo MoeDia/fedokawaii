@@ -25,6 +25,7 @@
 #   bash tools/vm-iso-test.sh over NAME ISO            a whole run over a finished install (`i` on that page)
 #   bash tools/vm-iso-test.sh session NAME             at its keyboard: locked and unlocked, logged out and in
 #   bash tools/vm-iso-test.sh path NAME QCOW2          after a run: his things back, the update button, verify
+#   bash tools/vm-iso-test.sh restart NAME [N]         restarted N (2) times, every surface compared with before
 #   bash tools/vm-iso-test.sh facts NAME               what a run left: hash in logs, strays, firmware, the splash…
 #   bash tools/vm-iso-test.sh carry-make QCOW2         the same drive made here, no VM (kawa-carry from this tree, mke2fs -d)
 #   bash tools/vm-iso-test.sh carry-save NAME QCOW2    test files packed by kawa-carry to a new USB drive
@@ -507,8 +508,34 @@ do_whole() {
   do_carry_save "$name" "$R/carry-new.qcow2" >"$R/carry-new.log" 2>&1 || { stage "RED: packing on the installed system: $R/carry-new.log"; return 1; }
   stage "his things packed to a new drive: $(tail -n1 "$R/carry-new.log" | cut -c1-60)"
   rm -f "$R/carry-new.qcow2"
+  do_restart "$name" 2 || return 1
   do_facts "$name" >"$R/facts.txt" 2>&1
   stage "GREEN: the whole path. the facts: $R/facts.txt"
+}
+
+# do_restart NAME [TIMES] — the installed system restarted (twice): every surface of tools/surfaces.sh
+# as before, the boot menu there (the same reading as tools/vm-restart.sh, here over the test's ssh)
+do_restart() {
+  local name=$1 times=${2:-2} i id n t0 d="$R/restart" bad=0
+  mkdir -p "$d"
+  vm_ssh "$name" 'bash -s' <"$here/surfaces.sh" >"$d/0" || { stage "RED: no surfaces read"; return 1; }
+  for ((i = 1; i <= times; i++)); do
+    id=$(vm_ssh "$name" 'cat /proc/sys/kernel/random/boot_id')
+    vm_ssh "$name" 'sudo systemctl --no-ask-password reboot' >/dev/null 2>&1
+    t0=$SECONDS
+    until n=$(vm_ssh "$name" 'cat /proc/sys/kernel/random/boot_id' 2>/dev/null) && [[ -n $n && $n != "$id" ]]; do
+      ((SECONDS - t0 > 600)) && { stage "RED: restart $i: no ssh after 600 s"; return 1; }
+      sleep 5
+    done
+    vm_ssh "$name" 'systemctl is-system-running --wait >/dev/null 2>&1; true' >/dev/null 2>&1
+    stage "restart $i: back in $((SECONDS - t0)) s"
+    vm_ssh "$name" 'bash -s' <"$here/surfaces.sh" >"$d/$i" || { stage "RED: restart $i: no surfaces read"; return 1; }
+    diff "$d/0" "$d/$i" >"$d/diff$i" || { bad=1; stage "restart $i changed: $(sed -n 's/^> //p' "$d/diff$i" | cut -c1-80 | tr '\n' '|')"; }
+  done
+  grep -Eq '^grubenv .*menu_auto_hide' "$d/0" && { bad=1; stage "the boot menu is hidden (menu_auto_hide)"; }
+  grep -Eq '^etc-default-grub .*GRUB_TIMEOUT=[1-9]' "$d/0" || { bad=1; stage "the boot menu has no timeout"; }
+  ((bad)) && { stage "RED: a restart changed a surface: $d"; return 1; }
+  stage "GREEN: $times restarts, every surface as before"
 }
 
 # do_midway ISO DIR — the two ways an install is cut off before its first restart: the reset (the stick starts
@@ -668,6 +695,7 @@ case $cmd in
   session) name_ok "${1:-}"; do_session "$1" ;;
   path) name_ok "${1:-}"; do_path "$@" ;;
   whole) name_ok "${1:-}"; [[ $# -ge 3 ]] || exit 2; do_whole "$@" ;;
+  restart) name_ok "${1:-}"; do_restart "$@" ;;
   facts) name_ok "${1:-}"; do_facts "$1" ;;
   guard) name_ok "${1:-}"; do_guard "$1" ;;
   carry-make) [[ $# -eq 1 ]] || exit 2; do_carry_make "$1" ;;
