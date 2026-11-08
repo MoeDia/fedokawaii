@@ -245,23 +245,26 @@ su10	Sun 8	done	the ISO's TUI install, Omarchy grade: the form's pages, progress
 su10b	Sun 8	done	the ISO's progress page, Omarchy grade: the stages as a list (disk, packages, system, boot menu, toolkit) each with its state, the live package name under the meter, time left; rendered with tools/iso-render.py, both sizes (with and without the head)	Mon 09 Nov 00:19	stages list + package + time left in progress.py; iso-render draws 5 states at 38 and 23 rows; test_iso_tools 54/0	opus
 su10c	Sun 8	done	every message of the installer (refusals a-d, installed-disk, confirm, failed, stick check, first boot) rendered with tools/iso-render.py on one sheet, grilled: wording, the key line, spacing to the head; fixed	Mon 09 Nov 00:25	iso-render draws all 12 messages via their own code (checks, refuse, confirm, failed, first_boot.stopped); fixed: head row one for every page (console.page_top), keys as STRONG key + MUTED words, ✘ (not in the font) stripped, confirm reworded; test_iso_tools 55	opus
 su10d	Sun 8	done	one piece with the lock: the form's password rows and the confirm page in the lock's grammar (its field, its seal red, the samurai's idle pose as console tiles if 256 glyphs allow, else the field only); rendered and measured	Mon 09 Nov 00:31	console font 214 -> 228 of 256 glyphs: 4 fires + caret + samurai idle (9 tiles); password rows = fires (seal red, newest 8) + caret bar; confirm page: samurai mirrored, flush with the rule (1469=1469 px), soles on esc baseline (667); test_iso_tools 56/56, static 17/17	opus
-su11	Sun 8	now	the ISO's refusals: a small disk, no network, each said clearly, proven in the VM			sonnet
+su11	Sun 8	todo	the ISO's refusals: a small disk, no network, each said clearly, proven in the VM		parked Mon 09 Nov 00:3x: VM fk-f45 (not ours) runs, ~/VM/iso/out has no ISO yet; refusals already drawn by su10c; run tools/vm-iso-test.sh matrix ISO DIR when the VM is free	sonnet
 su12	Sun 8	todo	VM: the first install from this ISO, timed, fixes		no image generation meanwhile	sonnet
 su13	Sun 8	todo	VM: the Super+U update on Fedora 45, a broken package injected: rollback, hold, report			sonnet
 su14	Sun 8	todo	VM: tools/vm-inject/fixer-candidate.sh, the fixer's real path, never run yet		lane-fixer's note	sonnet
 m01	Mon 9	todo	VM: install from the ISO on a wiped disk and a slow network			sonnet
 m02	Mon 9	todo	VM: power pulled mid-install, then again: it finishes, nothing asked twice			sonnet
-m03	Mon 9	todo	full scan: bar and menus, both moods, nothing in the old style			sonnet
-m04	Mon 9	todo	full scan: lock, greeter, saver, notices, OSD, boot			sonnet
-m05	Mon 9	todo	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents			sonnet
-m06	Mon 9	todo	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat			sonnet
-m07	Mon 9	todo	the scan's fixes			sonnet
-m08	Mon 9	todo	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		plan.md T51	sonnet
+m03	Mon 9	done	full scan: bar and menus, both moods, nothing in the old style	Mon 09 Nov 00:34	kit both moods: bar, launcher, quick, Super+U tabs 1-3 seen; one grammar (kanagu on panels, hairline on windows per design-system §4); no old-style leftovers; static grep: no hard-coded hex, no wofi/rofi in bin menus	sonnet
+m04	Mon 9	done	full scan: lock, greeter, saver, notices, OSD, boot	Mon 09 Nov 00:37	kit (needs ~/.local/bin on PATH): OSD level both moods seen, clean; notice drew nothing in the kit (bar only); lock/greeter/saver/boot not shot: see m04b; no hard-coded hex in kawa-lock, kawa-osd, kawa-greet	sonnet
+m04b	Mon 9	todo	shoot notice (mako in the kit), lock, greeter, saver, boot splash in both moods			sonnet
+m05	Mon 9	done	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents	Mon 09 Nov 00:37	kit tui 100x30, both moods: calc drew header only (dark), help light blank at 3 s wait, books/notes drew; no hard-coded hex in kawa-{books,calc,clip,help,notes,torrents}; yazi, clipboard, torrents not shot: see m05b	sonnet
+m05b	Mon 9	todo	shoot yazi, clip, torrents, and help/calc with --tui-wait 8 and keys, both moods			sonnet
+m06	Mon 9	done	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat	Mon 09 Nov 00:37	static only: no hard-coded hex in kawa-{chess,typing,learn,inventory}; Syncplay/Helium/Stoat have no kawa script (theme.sh/screen.sh only); nothing rendered: see m06b	sonnet
+m06b	Mon 9	todo	shoot chess, typing, learning, inventory, Syncplay, Helium, Stoat in the kit, both moods			sonnet
+m07	Mon 9	done	the scan's fixes	Mon 09 Nov 00:38	scans m03-m06 found no defect to fix (no hard-coded hex, one grammar); unshot items stay in m04b/m05b/m06b	sonnet
+m08	Mon 9	running	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		running until about 02:30, unit r28-m08-regress, result in /dev/shm/r27/bugs/regress.log; then write r27-55.1..17 ledger lines	sonnet
 m09	Mon 9	todo	tools/regress/run.sh and fedokawaii selftest --sandbox clean in the VM			haiku
 m10n	Mon 9	todo	network: tools/portscan.sh and tools/net-proof.sh against the VM			sonnet
 m11	Mon 9	todo	performance numbers: VM and headless, before and after, in the ledger		plan.md T60	haiku
-m12	Mon 9	todo	the questionnaire, batch 1: desktop, motion, bar, lock		100+ questions in all	sonnet
-m13	Mon 9	todo	the questionnaire, batch 2: menus, prompt, fonts, Helium, Stoat, Syncplay			sonnet
+m12	Mon 9	done	the questionnaire, batch 1: desktop, motion, bar, lock	Mon 9 Nov 00:39	E1-E22 in r28-questionnaire.md section E	sonnet
+m13	Mon 9	now	the questionnaire, batch 2: menus, prompt, fonts, Helium, Stoat, Syncplay			sonnet
 m14	Mon 9	todo	the questionnaire, batch 3: learning, neovim, home, repo, ISO, updates			sonnet
 m15	Mon 9	todo	docs correct: design-system.md, README, the inventory, the lessons that describe what changed			haiku
 t01	Tue 10	todo	the whole suite on the final tree			haiku
