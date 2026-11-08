@@ -3,34 +3,116 @@ id: debugging-method
 title: A bug is found by method
 part: 2
 minutes: 15
-needs: [reading-tracebacks]
+needs: [small-project]
+standard: 2
 ---
-## idea
-A bug is a gap between what you expected and what happened. Do not guess and change things. Follow four steps: say what you expected, see what really happened, find the smallest place where the two part, change one thing there. If a change does not help, put it back; two guesses stacked on each other hide the cause.
-
-```python
-def average(nums):
-    return sum(nums) / len(nums) + 1
-print(average([2, 4, 6]))
+## remember
+```quiz
+q: What does counts.get("red", 0) give when red is not a key yet?
+a: 0
 ```
 
-You expected 4.0 and the program says 5.0. The gap is exactly 1, so look for a stray 1 before you suspect anything else.
+## example
+Three books on a reading log. The total should be 220 + 96 + 310 = 626.
+
+```python
+pages = [220, 96, 310]
+total = 0
+for i in range(1, len(pages)):
+    total = total + pages[i]
+print(total)
+```
+```output
+406
+```
+
+## idea
+No traceback this time: the program runs, and answers wrong.
+
+```term bug
+a gap between what you expected a program to do and what it really did
+```
+
+Do not guess and change things. Follow four steps:
+
+1. Say what you expected: 626.
+2. See what really happened: 406.
+3. Find where the two differ. Here, measure the gap: 626 - 406 is 220, exactly the first book.
+4. Change one thing there, and run again.
+
+The first book is missing, so look at where the loop starts. range(1, 3) gives 1, then 2. Lists count from 0, so pages[0], the 220, is never added. range(len(pages)) starts at 0.
+
+If a change does not help, put it back before you try the next. Two guesses stacked on each other hide the cause.
 
 ## exercise
-In ~/dojo/py write avg.py with the code above. Run it and see 5.0. Say aloud what you expected. Then remove the + 1 and run it again.
+Warm-up: Predict first. Which numbers does range(1, 4) give? Check: python3 -c 'print(list(range(1, 4)))' and [[Enter]].
+
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim log.py and press [[Enter]], then i. Type the example line by line. After the for line, nvim indents; after total = total + pages[i], press [[Backspace]] until the cursor is at the left edge. Press [[Esc]], type :wq and press [[Enter]]. Type python3 log.py and press [[Enter]]: 406. Say aloud what you expected. Measure the gap: python3 -c 'print(626 - 406)' and [[Enter]]. Which book has that many pages? Now open log.py again. Type gg, j, j, then f1: f jumps to the next 1 on the line, so the cursor is on the 1 of range(1. Type x twice: the 1 and its comma go. Type x once more: the space goes. Type :wq, [[Enter]], then python3 log.py, [[Enter]]: 626.
+
+Stretch: Choose and say why. A friend fixed the same bug two ways at once. They changed range(1 to range(0, and also total = 0 to total = 1. Their program prints 627. Which change was the fix? Which one is a new bug?
+
+```hint
+In the warm-up, range stops before its second number. In the real one, the gap is the size of one book: which one?
+```
+```hint
+The warm-up gives [1, 2, 3]. The real gap is 220, pages[0]. The stretch: range(0 is the fix; total = 1 adds a new 1. Change one thing, run, then the next.
+```
 
 ## check
 ```check
-run: python3 avg.py
+run: python3 log.py
 in: py
-expect: 4.0
+expect: 626
 ```
 
 ## answer
-The gap was one constant, so the fix was one deletion.
+The gap was one book, so the fix was where the loop starts.
 
-```file avg.py
-def average(nums):
-    return sum(nums) / len(nums)
-print(average([2, 4, 6]))
+```file log.py
+pages = [220, 96, 310]
+total = 0
+for i in range(len(pages)):
+    total = total + pages[i]
+print(total)
 ```
+
+## behind
+Most bugs are found in step 3, not by staring at the code. A gap's size, its sign or the first item it touches points to one place. Once you know where the two part, the change is usually small.
+
+```picture
+<svg viewBox="0 0 400 128" role="img" aria-label="the four steps: expected 626, happened 406, the gap of 220 is pages[0], change one thing">
+<g data-step="1"><rect class="line" x="8" y="8" width="184" height="28" rx="2"/><text class="ink" x="20" y="27">expected: 626</text></g>
+<g data-step="2"><rect class="line" x="208" y="8" width="184" height="28" rx="2"/><text class="ink" x="220" y="27">happened: 406</text></g>
+<g data-step="3"><path class="mark" d="M100 36 V60 M300 36 V60 M100 60 H300 M200 60 V72"/><rect class="mark" x="72" y="72" width="256" height="28" rx="2"/><text class="mark" x="84" y="91">gap 220 = pages[0]</text></g>
+<g data-step="4"><text class="soft" x="84" y="122">one change: range(len(pages))</text></g>
+</svg>
+```
+
+Peek: the numbers the broken loop walked, and the one it skipped.
+
+```peek
+python3 -c 'print(list(range(1, 3)), "skips 0")'
+```
+
+## mistakes
+- Changing several lines at once: when it works, you do not know which one fixed it.
+- Keeping a change that did not help: put it back first.
+- Guessing before you have said what you expected.
+
+## quiz
+```quiz
+q: What is a bug: a gap, or a crash?
+a: a gap
+q: Where does range(1, 3) start?
+a: 1
+q: How many things do you change before you run again?
+a: one
+```
+
+## next
+Next: prints that show what a program sees, step by step.
+
+## checked
+- The Python Tutorial (The range() Function), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#the-range-function
+- The Python Tutorial (Lists), 3.14: https://docs.python.org/3.14/tutorial/introduction.html#lists
+- Neovim reference manual (f, x), 0.12: https://neovim.io/doc/user/motion.html#f
