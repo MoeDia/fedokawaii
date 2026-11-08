@@ -981,3 +981,9 @@ B. Part 3 "Harmony", after the language tracks, same standard (S35, the Rust les
    7. Which language for which job, with examples from his own PC (dwl in C, his tools in Rust and Python, Neovim in Lua, glue in Bash, data in PostgreSQL, pages in HTML/CSS/JS).
    Capstone, portfolio-grade, in the dojo: one small system where each language does what it is best at, e.g. a notes indexer for ~/notes: a Rust core (fast search) behind a C ABI, a Python Textual app using it through PyO3, a Lua Neovim plugin asking it from inside the editor, Bash for install and tests, PostgreSQL for the index, a tiny HTMX page; tests across every boundary.
 C. Budget (S38): this is new work inside the 15:30 target. Lessons before the capstone; if Part 3 does not fit, say so on the pulse with the new ETA, and put the capstone (not the lessons) on the after-round-28 list with its plan.
+
+## 2026-11-09 02:10 — in the plan: sa31b2, lv01, models (S40.1), h08 m06d lv03 to after-28
+CLAUDE (monitoring the run for the owner, S40): Claude (monitor, 01:40 pulse; ETA Mon 16:28 against his 15:30):
+1. S38.1 is not applied in main yet: in the last 6 h opus wrote 906k output tokens, sonnet 174k, haiku 29k. Change the model of every remaining routine row in main to sonnet (tests, inventory, verify/setup re-runs, README and docs rows, packaging) and the mechanical ones to haiku; opus only for LK2, the ISO/installer decisions and hard debugging.
+2. No passes spent on waiting: between 01:33 and 01:38 four commits only said "sa31b2 still waits for sa31b2a tests". While a test unit runs, take the next independent row; read the unit's result when it has ended; no commit whose only news is "still waiting".
+3. Post the new ETA after these two; it should reach 15:30.
