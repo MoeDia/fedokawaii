@@ -329,8 +329,8 @@ h01	Mon 9	done	S39.B Part 3 Harmony, lesson 1 + the stack map (hardware, kernel,
 h02	Mon 9	done	S39.B Harmony 2: the same tiny program in C, Rust, Python, Lua, Bash traced with strace and compared	Mon 9 02:25	strace 7.3 and lua 5.4 are not on this PC: traced from rpms unpacked in /tmp; h02b adds both to the manifest	sonnet
 h02b	after-28	todo	manifest: strace and lua (the Harmony 2 lesson uses them); checklist: manifest, evidence, PACKAGES.md, programs.txt, launched lists		S39	sonnet
 h03	Mon 9	done	S39.B Harmony 3: data between programs: bytes, text, UTF-8, JSON; pipes, exit codes, files (Bash the glue)	Mon 9 02:29	jq 1.8.1, od, wc on this PC; outputs reproduced	sonnet
-h04	Mon 9	now	S39.B Harmony 4: the C ABI: Rust<->C, Python->C and Rust (ctypes, PyO3), Lua embedded through its C API, Neovim runs Lua		S39	sonnet
-h05	Mon 9	todo	S39.B Harmony 5: memory side by side (C, Rust, Python, Lua): who owns, who frees		S39	sonnet
+h04	Mon 9	done	S39.B Harmony 4: the C ABI: Rust<->C, Python->C and Rust (ctypes, PyO3), Lua embedded through its C API, Neovim runs Lua	Mon 9 02:30	gcc/nm/ctypes/rustc/embedded LuaJIT/nvim outputs reproduced in /tmp; test_lessons+versions pass	sonnet
+h05	Mon 9	now	S39.B Harmony 5: memory side by side (C, Rust, Python, Lua): who owns, who frees		S39	sonnet
 h06	Mon 9	todo	S39.B Harmony 6: programs as services: systemd units, sockets and HTTP, PostgreSQL as shared memory, an HTMX page as one more client		S39	sonnet
 h07	Mon 9	todo	S39.B Harmony 7: which language for which job, from his own PC (dwl C, tools Rust/Python, Neovim Lua, glue Bash, data PostgreSQL, pages HTML/CSS/JS)		S39	sonnet
 lv03	Mon 9	todo	S39.A follow-up: the lessons behind upstream (lv02 run, 9 Nov): helium 0.21, postgresql 19, python 3.15: check each official release note, update the lesson texts and their software: line		found by lv02	sonnet
