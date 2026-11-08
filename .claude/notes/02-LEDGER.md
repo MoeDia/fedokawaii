@@ -5030,3 +5030,4 @@ r28-note-m03: bar and menus scanned in both moods in the kit (bar, launcher, qui
 r28-note-m04: partial. OSD level seen clean in both moods (kit, /dev/shm/r28/m04); notice rendered nothing in the kit; lock, greeter, saver, boot not shot (row m04b); no hard-coded hex in kawa-lock/kawa-osd/kawa-greet. Not claimed done for the unseen.
 r28-note-m05: TUI scan (calc, help, notes, books) via kit in both moods; partial, help/calc inconclusive, rest split to m05b; static: no hard-coded hex
 r28-note-m06: static scan only (no hard-coded hex in chess/typing/learn/inventory; Syncplay/Helium/Stoat have no kawa script); nothing rendered, row m06b. Not claimed done for the unseen.
+r28-note-m07: scan fixes: none needed, m03-m06 scans found no defect; visual shots pending in m04b/m05b/m06b. Verified by reading plan rows and scan notes.
