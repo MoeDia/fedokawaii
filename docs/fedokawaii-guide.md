@@ -14784,9 +14784,10 @@ index 8b7b6b9..9770f23 100644
 +mangoes
 ```
 
-The `+` line is the one you added; a line that went would start with `-`. *If you see a
-`-rice, eggs, dates` line:* you typed `>` instead of `>>` and replaced the list.
-`git restore shopping.txt` brings back the committed version; add the line again.
+The `+` line is the one you added; a line that went would start with `-`. git shows it in a
+pager, `(END)` at the bottom: **q** leaves. *If you see a `-rice, eggs, dates` line:* you
+typed `>` instead of `>>` and replaced the list. `git restore shopping.txt` brings back the
+committed version; add the line again.
 
 **5.** Commit the change.
 
@@ -14808,8 +14809,9 @@ c33e59b shopping: first list
 $ lazygit
 ```
 
-In lazygit, press **4**: *Commits* lists the same two, newest at the top. Select one, and the
-main view shows its change. **q** quits.
+`git log` waits in the same pager: **q**, then `lazygit`. In lazygit, press **4**: *Commits*
+lists the same two, newest at the top. Select one, and the main view shows its change. **q**
+quits.
 
 | You typed | It means |
 |---|---|
