@@ -74,7 +74,7 @@ if [[ -n $SAVER ]]; then
   ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
 fi
 
-case_ "the scene, both moods: its words built from the lock's art as it is now (tools/build-saver.py after any change to it); the painting the lock's own file, the figure asleep a patch over it"
+case_ "the scene, both moods: its words built from its own art as it is now (tools/build-saver.py after any change to it); the painting its own saver-wall.png, the figure asleep a patch over it"
 for t in dark light; do
   d=$REPO/configs/home/.local/share/fedokawaii/$t
   python3 -I - "$d" "$t" <<'PY' && _ok || _no "$t: run tools/build-saver.py"
@@ -87,11 +87,11 @@ for line in open(d / "saver-scene.txt", encoding="utf-8"):
     if w:
         kv.setdefault(w[0], []).append(w[1:])
 sums = hashlib.sha256()
-for f in sorted(d.glob("lock-*")):
+for f in (d / "saver-wall.png", d / "saver-flame.png"):
     sums.update(f.name.encode() + f.read_bytes())
-assert kv["lock"][0][0] == sums.hexdigest()[:16], "the lock's art changed since"
+assert kv["art"][0][0] == sums.hexdigest()[:16], "the saver's art changed since"
 W, H = map(int, kv["size"][0])
-assert kv["wall"][0][0] == "lock-scene.png", "the painting is not the lock's own"
+assert kv["wall"][0][0] == "saver-wall.png", "the painting is not the saver's own"
 assert Image.open(d / kv["wall"][0][0]).size == (W, H), "the painting's size"
 assert len(kv["torch"]) >= 1, "no fire"
 assert len(kv["patch"]) == 1, "the sleeper: one patch"

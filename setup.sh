@@ -1315,16 +1315,17 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
   local t d
   install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" /usr/local/bin/
   rm -f /usr/local/bin/kawa-greeter                      # (the text login before it)
-  # its look, both themes (the greeter's own user reads them): the lock screen's scene and
-  # colours (lock-scene.*, the dark's flames; gtklock.css and its scroll for a login without
-  # them), so the two are one design — the old look's padlock and seals gone
+  # its look, both themes (the greeter's own user reads them): its own scene (greet-*, the old
+  # lock painting, its flames and strips: configs/setup/greeter; gtklock.css and its scroll for
+  # a login without them) — the old look's padlock and seals, the lock-* copies of before gone
   for t in dark light; do
     d=/usr/local/share/fedokawaii/greeter/$t
     install -d -m 0755 "$d"
     install -m 0644 "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/gtklock.css" \
       "$REPO_DIR/configs/home/.config/fedokawaii/themes/$t/"lock-{scroll,fibre}.png \
-      "$REPO_DIR/configs/home/.local/share/fedokawaii/$t/"lock-* "$d/"
+      "$REPO_DIR/configs/setup/greeter/$t/"greet-* "$d/"
     rm -f "$d/padlock.png" "$d"/seal-[1-7].png
+    find "$d" -maxdepth 1 -name 'lock-*' ! -name lock-scroll.png ! -name lock-fibre.png -delete
   done
   rm -f /var/lib/fedokawaii-greeter/lock-{dark,light}.png   # (the wallpaper shaded: the login before its scene)
   # which theme it wears: a folder of yours, where kawa-theme notes the one you switch to
