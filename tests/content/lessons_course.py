@@ -98,7 +98,7 @@ for day, one, two in days:
         if not r:
             pending.append(lid)
             continue
-        if r["part"] != part:
+        if r["part"] != part and not (part == 2 and r["part"] == 3):
             print(f"FAIL day {day}: {lid} is part {r['part']}, in part {part}'s place")
         for need in r["needs"]:
             if need not in taught and not (part == 2 and need == one):

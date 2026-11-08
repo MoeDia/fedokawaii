@@ -13,7 +13,7 @@ The folder (docs/lessons, flat):
         ---
         id: first-print                the file's name; a-z 0-9 -
         title: one line on the screen  46 columns at most (the pane's heading)
-        part: 2                        1 or 2
+        part: 2                        1, 2 or 3 (3 = Harmony, in a day's part 2 place)
         minutes: 12                    5 to 25
         needs: [other-id]              optional: lessons of an earlier day, or Part 1 of this one
         standard: 2                    optional: docs/lesson-standard.md's sections and rules (parse2)
@@ -106,8 +106,8 @@ def parse_front(lines, name):
         raise Fault(f"{name}: a bad id: {front['id']}")
     if len(front["title"]) > TITLE:
         raise Fault(f"{name}: a title over {TITLE} columns: {front['title']}")
-    if front["part"] not in ("1", "2"):
-        raise Fault(f"{name}: part is 1 or 2: {front['part']}")
+    if front["part"] not in ("1", "2", "3"):
+        raise Fault(f"{name}: part is 1, 2 or 3: {front['part']}")
     if not front["minutes"].isdecimal() or not LESSON_MINUTES[0] <= int(front["minutes"]) <= LESSON_MINUTES[1]:
         raise Fault(f"{name}: minutes are {LESSON_MINUTES[0]} to {LESSON_MINUTES[1]}: {front['minutes']}")
     needs = front.get("needs", "[]")
@@ -410,7 +410,7 @@ def load(folder):
                 raise Fault(f"day {day}: no lesson {lid}")
             if lid in taught:
                 raise Fault(f"day {day}: {lid} is in two days")
-            if lessons[lid]["part"] != part:
+            if lessons[lid]["part"] != part and not (part == 2 and lessons[lid]["part"] == 3):
                 raise Fault(f"day {day}: {lid} is of part {lessons[lid]['part']}, in part {part}'s place")
             for need in lessons[lid]["needs"]:
                 if need not in taught:

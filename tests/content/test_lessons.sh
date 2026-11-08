@@ -122,7 +122,7 @@ fresh; python3 -B -I -c 'import sys; open(sys.argv[1], "a").write("```python\nop
 case_ "the front matter is held: id, title, part, minutes, needs"
 fresh; swap "$L/panel.md" "id: panel" "id: Panel"; refused "a bad id"
 fresh; swap "$L/panel.md" "title: the panel" "title: $(printf 'x%.0s' {1..47})"; refused "a title over 46"
-fresh; swap "$L/panel.md" "part: 1" "part: 3"; refused "part is 1 or 2"
+fresh; swap "$L/panel.md" "part: 1" "part: 4"; refused "part is 1, 2 or 3"
 fresh; swap "$L/panel.md" "minutes: 10" "minutes: 4"; refused "minutes are 5 to 25"
 fresh; swap "$L/panel.md" "minutes: 10" "minutes: ten"; refused "minutes are 5 to 25"
 fresh; swap "$L/panel.md" "minutes: 10" "minutes: 10
