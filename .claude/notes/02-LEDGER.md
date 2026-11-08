@@ -5032,3 +5032,7 @@ r28-note-m05: TUI scan (calc, help, notes, books) via kit in both moods; partial
 r28-note-m06: static scan only (no hard-coded hex in chess/typing/learn/inventory; Syncplay/Helium/Stoat have no kawa script); nothing rendered, row m06b. Not claimed done for the unseen.
 r28-note-m07: scan fixes: none needed, m03-m06 scans found no defect; visual shots pending in m04b/m05b/m06b. Verified by reading plan rows and scan notes.
 r28-note-m12: questionnaire batch 1 (desktop, motion, bar, lock) written as E1-E22 in r28-questionnaire.md, each with an assumed answer; verified by reading the file (no behaviour, nothing to run).
+r28-note-m13: questionnaire batch 2 (E23-E40) written to r28-questionnaire.md; verified by reading the file back (grep -c '^- E' = 40)
+r28-note-m14: questionnaire batch 3 (E41-E64) written to r28-questionnaire.md; verified by reading the file back (grep -c '^- E' = 64)
+r28-m15: docs release word removed from docs/memtest86plus-boot.md (test_release was 4 passed, 1 failed; now 5 passed, 0 failed, bash tests/static/test_release.sh). Design-system ellipses are prose, not truncation; no other stale release names in the three docs read.
+r28-note-su03b-paths Mon 09 Nov 00:44: su03b first-run reds traced to stale system/ paths (verify.sh, theme.sh, apply classifier, 3 tests), fixed; engine/tidy/release green, installer re-run in unit r28-su03b-re

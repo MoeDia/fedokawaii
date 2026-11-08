@@ -10,7 +10,7 @@
 
 home() {   # home — a fresh home with the toolkit's home file (KAWA_TOOLKIT)
   sandbox
-  export KAWA_TOOLKIT=$TMP/toolkit; mkdir -p "$KAWA_TOOLKIT/system" "$KAWA_TOOLKIT/lib"
+  export KAWA_TOOLKIT=$TMP/toolkit; mkdir -p "$KAWA_TOOLKIT/configs/setup" "$KAWA_TOOLKIT/lib"
   cp "$REPO/configs/setup/fedokawaii-home.sh" "$KAWA_TOOLKIT/configs/setup/"; cp "$REPO/lib/common.sh" "$KAWA_TOOLKIT/lib/"
   stub systemd-tmpfiles; stub uv 'rm -rf "$HOME/.cache/uv/big"'; stub pgrep 'exit 1'
   T=$REPO/bin/kawa-tidy

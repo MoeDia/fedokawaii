@@ -548,7 +548,7 @@ boot_and_console() {
   # for its password. It lives in the boot images, so a change remakes them (dracut, ~1 min) —
   # last of all, below: should dracut fail, the menu, the console and the rest are in place
   SPLASH_DIR=/usr/share/plymouth/themes/sumi SPLASH_CHANGED=0
-  for f in "$REPO_DIR"/system/plymouth/sumi/*; do
+  for f in "$REPO_DIR"/configs/setup/plymouth/sumi/*; do
     TOTAL=$((TOTAL + 1))
     same "$f" "$SPLASH_DIR/${f##*/}" && continue
     if ((CHECK)); then DRIFT+=("$SPLASH_DIR/${f##*/}"); continue; fi
@@ -673,7 +673,7 @@ BOOT_FAILED=0
 # beside dwl's mark): --check counts that part as optional until one of these changes
 BOOT_MARK=/var/lib/fedokawaii/boot.failed
 boot_sum() {
-  { cat "$REPO_DIR/theme.sh" "$REPO_DIR"/art/grub/* "$REPO_DIR"/system/plymouth/sumi/* "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh"
+  { cat "$REPO_DIR/theme.sh" "$REPO_DIR"/art/grub/* "$REPO_DIR"/configs/setup/plymouth/sumi/* "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh"
     printf '%s\n' "$BOOT_MENU_SECONDS"; } 2>/dev/null | sha256sum | cut -d' ' -f1
 }
 run_boot() {   # boot_and_console in a subshell with errexit on; what it changed or found comes back
