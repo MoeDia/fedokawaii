@@ -1589,7 +1589,7 @@ name (**Super+Space**), move between windows with keys, and close one with **Sup
 | **Super+Space** | the launcher: type a few letters of a program's name, then **Enter** |
 | **Super+Return** | a terminal |
 | **Super+B** · **Super+E** | the browser (Helium) · the files (yazi) |
-| **Super+X**, or the cat at the right end of the bar | quick settings — the theme is the first tile |
+| **Super+X**, or the gear at the right end of the bar | quick settings — the theme is the first tile |
 | **Super+/** | every key, searchable |
 | **Super+V** | anything you copied, newest first |
 
@@ -1646,14 +1646,15 @@ walks along it from left to right.
 | 4 | **title** | the focused window | |
 | 5 | **date, day, time** | `Wed 21 Oct`  水  `08:52:07 PM` in the middle, on the hanging scroll: the date, the day of the week as a kanji in vermilion (月 火 水 木 金 土 日, Monday to Sunday; asagi while you point at it or the calendar is open), the time to the second. While a timer runs, a tile of its own on the right: the hourglass and what is left (`24:59`, vermilion) — a stopwatch's time gone by in asagi | date or day: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime |
 | 6 | **now playing** | the first tile on the right: a cassette whose reels turn while sound plays, then the title and, quieter, the artist; and the music's *wings*: its spectrum inside the scroll either side of the clock, eight thin columns a side rising and falling in one warm grey — the taller, the brighter — the left channel on the left, the right on the right, the lowest notes nearest the clock | play/pause (the wings too) · right: next · middle: previous |
-| 7 | **mode** | a kanji while something is on that you should not forget: **静** (*quiet*), in quiet ink, while do-not-disturb holds notices back, **共有** (*sharing*), in vermilion, while the screen is being shared; nothing otherwise | quick settings |
+| 7 | **mode** | a bell with a line through it while do-not-disturb holds notices back, and a monitor while the screen is being shared; nothing otherwise | quick settings |
 | 8 | **drive mark** | the drive icon while a USB stick, disk or SD card is plugged in: quiet, then lit once one of them is open; a number beside it for two or more | the drives menu: open or eject (ch. 13) |
 | 10 | **US / AR** | the keyboard layout, only when you have more than one (vermilion while it is not the first) | |
 | 11 | **memory** | the chip icon and how much memory the programs hold (`5.2G`), counted as btop and Windows count it — not the files Linux keeps in spare memory; vermilion past 85 % | opens btop |
 | 12 | **volume** | the speaker, its waves showing the level (none at 0, then one to four as it rises), and the number; *off* with the speaker crossed out (as the level display says) | the sound panel, right under it (§8.1): the volume, mute, the outputs and inputs · right: mute · scroll: ±2 % |
 | 13 | **brightness** | a sun from the desktop's Sumi Icons and the monitor's brightness in percent (`☼ 70%`). The sun grows with the level in five steps, as the speaker's waves do: a hollow disc when dim, then fuller, up to the whole sun with its rays when bright; there only while a monitor answers over DDC/CI (§8.1) | the brightness slider, right under it (§8.1) · scroll: ±10 %, as **Super+]** / **Super+[** |
 | 14 | **weather** | the sky's icon and the temperature now (`☼ 31°`) where you are (`NIGHT_LIGHT`'s place, from Open-Meteo); point at it for the city and the sky in words — and, once the reading is over an hour old, how old and why (`offline · 3 h old`) | the week, dropping down under it: 天 and your city, then today and the six days after it — the sky, the weekday, how the day feels and its mean temperature (below) |
-| 15 | **the cat** | quick settings: the cat on the right corner's vermilion tile, 6 px from the screen's edge as the torii's is from the other; it smiles, in the other ink, while the panel or any menu dropping from the bar is on screen | quick settings |
+| 15 | **the gear** | quick settings: it turns while the panel or any menu dropping from the bar is on screen | quick settings |
+| 16 | **the head** | the Fedora head, the mood's own: blood by night, light by day; its frame opens while quick settings are open | none |
 
 There is no tray: the few programs that would put an icon there either have a place of their
 own on the bar or a key. How busy the processor is shows in btop (a click on
@@ -1662,8 +1663,8 @@ the memory).
 **Try this.** Click the date (5): the calendar drops down; **Esc** closes it. Click the
 time and pick *5 min*: the hourglass counts down beside it (pick *cancel the timer* from the
 same menu to stop it; a restart of the bar keeps it, `kawa-timer --help` says more). Point at the
-volume (12) and turn the mouse wheel: the number moves 2 at a time. Click the cat (15): quick
-settings, and the cat smiles; **Esc** again.
+volume (12) and turn the mouse wheel: the number moves 2 at a time. Click the gear (15): quick
+settings, and the gear turns; **Esc** again.
 
 **The week.** Click the weather (14) and the week drops down under it, drawn as every
 dropdown is: the seal 天 (*ten*, the sky — 天気 is the weather) and your city, then a row a
@@ -2142,7 +2143,7 @@ or one click on the bar away. They all work the same way, so learning one teache
 
 <!-- fig:menus | Quick settings, the sound panel, the power menu and the calendar, on both themes. -->
 
-**Quick settings** (**Super+X**, or the bar's cat at its right end) is a panel of its own,
+**Quick settings** (**Super+X**, or the bar's gear at its right end) is a panel of its own,
 dropping down from the bar's right end. It never repeats what the bar right above it says (the
 day, the time, the weather, the volume's and the brightness's numbers). From the top:
 
@@ -2210,7 +2211,7 @@ one menu is open at a time: another menu's key closes the one on screen and open
 
 | Menu | Open with | Inside |
 |---|---|---|
-| quick settings | the bar's cat, **Super+X** | the panel above: brightness and sound · theme, night light, FreeSync, network, Bluetooth and its devices, drives, backup, dnd · wallpaper, screenshot, power |
+| quick settings | the bar's gear, **Super+X** | the panel above: brightness and sound · theme, night light, FreeSync, network, Bluetooth and its devices, drives, backup, dnd · wallpaper, screenshot, power |
 | power | **Super+Shift+E** | 電 power: lock · sleep · log out · restart · shut down — centred, with your uptime at the heading's end; when the system says no (another user logged in, something holding it off), a notice says why |
 | sound panel | the bar's volume, **Super+A** | a panel, as quick settings: 音 sound — the volume's slider, mute, the full mixer; 出 output and 入 input — every device (not *Share*, which is picked per program, §14.4), picking one moves playing sound to it, and microphone mute. No number of its own: the bar's, right above it |
 | brightness slider | the bar's brightness | the 明 meter alone |
@@ -2227,7 +2228,7 @@ one menu is open at a time: another menu's key closes the one on screen and open
 
 | Menu | Do this | You see |
 |---|---|---|
-| quick settings, **Super+X** | click *dnd* | its seal 静 is stamped, the tile says *on*, and **静** stands in the bar too; click it again to turn it off |
+| quick settings, **Super+X** | click *dnd* | its seal 静 is stamped, the tile says *on*, and the bar shows the struck-out bell; click it again to turn it off |
 | sound panel, **Super+A** | press **→** (the cursor lands on the volume), then **←** twice and **→** twice | the bar's volume falls, then rises, 5 % a step; the panel stays open until **Esc** |
 | calendar, **Super+C** | choose *next*, then *today* | next month, then this one, today stamped |
 | power, **Super+Shift+E** | read the end of the heading, then **Esc** | how long the machine has been up: *up 00h 25m* |
@@ -2412,9 +2413,9 @@ A **left click** closes a notice — except a drive's, which opens its files (ch
 brings back the last one that faded by itself.
 
 **Do not disturb** (quick settings → *dnd*) stops notices from showing, and the bar
-wears the seal **静** while it is on. Two kinds still show, because you would want them:
+shows the struck-out bell while it is on. Two kinds still show, because you would want them:
 critical notices, and the level display of the volume and brightness keys. While a screen is
-shared in a call the same rule holds by itself, with the seal **共有**, so nothing private
+shared in a call the same rule holds by itself, with a monitor icon in the bar, so nothing private
 appears on the screen others see — and so it does while a game runs (§21.1). When the share
 or the game ends, one notice says what was held back — *3 notices while you shared* — and a
 click on it lists them, each with the app that sent it.
@@ -2464,7 +2465,7 @@ Ch. 35 explains the control, and ch. 36 what an update does.
 - Quick settings (**Super+X**) holds the theme, brightness, network, Bluetooth, drives and do not disturb.
 - Wi-Fi: *network* → *Activate a connection*; `ping -c 3 fedoraproject.org` checks you are online.
 - Pair in bluetui (**s** scans, **Tab** to the list, **Enter** pairs), then choose the headphones in **Super+A**.
-- A click closes a notice, **Super+Shift+N** closes all; do not disturb (**静**) lets only critical ones through.
+- A click closes a notice, **Super+Shift+N** closes all; do not disturb lets only critical ones through.
 - When the *upkeep* notice says the update season is here: **Super+U** → *update*.
 
 **Check yourself**
@@ -3906,7 +3907,7 @@ wl-paste --list-types    # the formats the current copy is offered in, one per l
 wl-paste                 # the copy itself, as text
 ```
 
-**Super+V** opens the clipboard history in a small floating window, under its heading 写
+**Super+V** opens the clipboard history in a small floating window, under its heading (the clipboard icon and *clipboard*)
 *clipboard*: the last copies, newest first, pictures included. Type to search; ↑/↓ or the
 mouse move; the full text — or the picture itself — shows underneath. A copy that is neither
 text nor a picture is listed as *data*, with *not text* at the right; its kind and size show
@@ -4422,7 +4423,7 @@ setting in a call that decides what the others hear.
 
 ## 14.1 The launcher
 
-<!-- fig:launcher | The launcher (Super+Space): under its seal 起, the line you type on, then each entry's icon — a window program's own, or the desktop's seal — and its name, on both themes. -->
+<!-- fig:launcher | The launcher (Super+Space): under its torii, the line you type on, then each entry's icon — a window program's own, or the desktop's seal — and its name, on both themes. -->
 
 **Super+Space**, or the torii key at the left of the bar. Type part of a name, Enter starts
 it, Esc closes.
@@ -4434,7 +4435,7 @@ it, Esc closes.
 remember it.
 
 1. Press **Super+Space**. A panel opens in the middle of the screen, drawn as every menu is:
-   its heading — the seal 起 and *launcher* —, the line you type on, and programs below, ten
+   its heading — the torii and *launcher* —, the line you type on, and programs below, ten
    rows of them (more scroll). It keeps its size while you type, so nothing jumps.
 2. Type `fil`. The list shrinks to the names that match, **Files** among them; move to it with
    **↓** if it is not the first.
