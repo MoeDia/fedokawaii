@@ -540,7 +540,7 @@ check "Prowlarr answers on 127.0.0.1:9696"             U curl -fsS --max-time 5 
 check "Prowlarr takes the key from secrets.sh"         prowlarr_get health
 # no login: it answers on this computer only, so its page opens with nothing asked —
 # authentication "external" (the container file), and its page itself, not a sign-in
-pauth=$(prowlarr_get configs/setup/status 2>/dev/null | jq -r '.authentication // empty' 2>/dev/null) || pauth=""
+pauth=$(prowlarr_get system/status 2>/dev/null | jq -r '.authentication // empty' 2>/dev/null) || pauth=""
 pcode=$(U curl -s --max-time 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:9696/ 2>/dev/null) || pcode=""
 if [[ $pauth == external && $pcode == 200 ]]; then pass "Prowlarr's page opens with no login (it answers on 127.0.0.1 only)"
 else fail "Prowlarr's page opens with no login" "authentication: ${pauth:-?}, its page answered ${pcode:-nothing} — repair puts the current container file in"; fi
