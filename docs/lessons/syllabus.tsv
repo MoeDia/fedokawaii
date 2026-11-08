@@ -17,6 +17,7 @@
 #   TUI with Textual .......... days 83 to 84
 #   C, modern (C23) ........... days 85 to 98  (sb07: memory as the machine sees it; ends on a copy of his dwl, in the dojo)
 #   Rust, Rustlings-style ..... days 99 to 103, then ratatui (day 104)
+#   Projects .................. days 105 to 110 (sb08g: the six reference projects in docs/projects, one a day, git history + README + licence)
 1	login-and-screen	first-print	the screen you see; the first thing the machine says for you
 2	six-keys	variables	keys are names for actions; a variable is a name for a value
 3	tiling-windows	numbers	windows share the screen by a rule; numbers share work by a rule
@@ -121,3 +122,9 @@
 102	-	rust-errors	Part 2 alone: Rust, errors
 103	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
 104	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
+105	-	proj-captures	Part 2 alone: projects, captures: tests, code, README, each its own commit
+106	-	proj-bookshelf	Part 2 alone: projects, bookshelf: a README that says what, how to run, how to know
+107	-	proj-site	Part 2 alone: projects, the site: a licence file
+108	-	proj-habits	Part 2 alone: projects, the habit tracker: .gitignore
+109	-	proj-snake	Part 2 alone: projects, the snake game: make test
+110	-	proj-dupefind	Part 2 alone: projects, the duplicate finder: a benchmark with its date
