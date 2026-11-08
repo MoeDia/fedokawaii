@@ -214,8 +214,8 @@ su03b	Sun 8	todo	repo: merge system/ into configs/system/ (docs/repo-structure.m
 su04	Sun 8	done	repo: tools/ pruned, lane and round scaffolding gone from the product's way; tests grouped	Sun 8 Nov 12:19	wada-explore.py and caches out; the r28 option tools stay (picks pending, sa31 builds from lk-options); sub-foldering tools/ left to su04b	sonnet
 su04b	Sun 8	todo	repo: tools/ into sub-folders by job (docs/repo-structure.md), callers and static tests follow; one group per pass			sonnet
 su05	Sun 8	done	repo: .claude/notes reduced to what stays useful, the rest archived; README clear	Sun 8 Nov 12:20	notes: 55 unreferenced files and folders moved to .claude/notes/archive (git mv); kept what code, docs, tests and the inbox cite; README rewritten; no dangling path added (checked every .claude/notes/ path)	haiku
-su06	Sun 8	now	repo: one commenting system; ShellCheck, ruff and tools/deadcode.sh at 0			sonnet
-su07	Sun 8	todo	the whole suite on the cleaned tree (own unit, not r27-*), reds fixed			sonnet
+su06	Sun 8	done	repo: one commenting system; ShellCheck, ruff and tools/deadcode.sh at 0	Sun 8 Nov 12:27	ruff E731 and SC2012 fixed; commenting style left as is (file headers + why-comments, already uniform)	sonnet
+su07	Sun 8	now	the whole suite on the cleaned tree (own unit, not r27-*), reds fixed			sonnet
 su08	Sun 8	todo	the ISO from main, Fedora 45 only, built twice and compared byte for byte (a flipped bit shows)		the RAM fault stands: o02	sonnet
 su09	Sun 8	todo	the boot-loader wallpaper upgraded			opus
 su10	Sun 8	todo	the ISO's TUI install, Omarchy grade: the form's pages, progress, every message, one piece with the lock			opus

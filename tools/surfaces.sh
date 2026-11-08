@@ -13,7 +13,7 @@ s() { sudo -n "$@" 2>/dev/null; }
 row() { printf '%-22s %s\n' "$1" "$(cat 2>/dev/null | tr '\n' ' ' | sed 's/ *$//')"; }
 readlink "$c/current"                 | row theme-link
 cat "$c/dark/mood" 2>/dev/null        | row mood-file
-{ ls "$c/current/" 2>/dev/null | tr '\n' ' '; } | row theme-files
+{ find "$c/current/" -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | tr '\n' ' '; } | row theme-files
 cat "$c/current/colors.sh" "$c/current/palette" 2>/dev/null | sha256sum | cut -c1-16 | row theme-colours
 grep -E '^(THEME|MOOD|BOOT_MENU_SECONDS|GPU)=' /etc/fedokawaii.conf "$HOME/fedokawaii/fedokawaii.conf" 2>/dev/null | row conf
 sha256sum "$c"/screen.sh "$c"/env 2>/dev/null | cut -c1-16 | row screen-env

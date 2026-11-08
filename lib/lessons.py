@@ -471,7 +471,9 @@ def place(course, done, today):
 
 def same_answer(said, answer):
     """an ask's answer, whatever its case, spaces or quotes: Super+U is super + u"""
-    plain = lambda s: re.sub(r"[\s`'\"]+", "", s).casefold().rstrip(".")
+    def plain(s):
+        return re.sub(r"[\s`'\"]+", "", s).casefold().rstrip(".")
+
     return bool(plain(said)) and plain(said) == plain(answer)
 
 
