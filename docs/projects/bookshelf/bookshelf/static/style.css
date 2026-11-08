@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; --ink: #222; --paper: #f6f1e7; --seal: #b3262d; --line: #c9bfa8; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8e2d4; --paper: #1b1a1f; --line: #403d46; } }
+body { font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+h1 { color: var(--seal); letter-spacing: .05em; }
+input, button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); padding: .25rem .5rem; }
+button { border-color: var(--seal); cursor: pointer; }
+input[type=search] { width: 100%; box-sizing: border-box; }
+ul { list-style: none; padding: 0; }
+li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.author, .state { opacity: .7; }
+progress { grid-column: 1; width: 100%; accent-color: var(--seal); }
+li form { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+li form input { width: 5rem; }
+.add { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.error { color: var(--seal); }
