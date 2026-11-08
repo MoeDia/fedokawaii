@@ -71,7 +71,7 @@ A patch is a file that lists changes to other files, made by diff and read by gi
 a file listing changes to files: lines removed with -, lines added with +, between unchanged lines
 ```
 ```term hunk
-one block of a patch: an @@ line with where it starts, then its lines
+one block of a diff or a patch: an @@ line with where it starts, then its lines
 ```
 
 `@@ -2626,6 +2627,7 @@` says: in the old file, six lines from line 2626; in the new, seven from 2627. The unchanged lines around a change are its context. If dwl.c moves by a few lines, git apply finds the context nearby. If the context itself changed, it stops and applies nothing.
