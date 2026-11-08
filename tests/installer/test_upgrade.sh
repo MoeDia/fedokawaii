@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/installer/test_upgrade.sh — the next Fedora through the update button (lib/move.sh) on a
+# tests/installer/test_upgrade.sh — the next Fedora through the update button (lib/update/move.sh) on a
 # finished install in the fake machine: looked at only when the press ends with this Fedora current;
 # out and settled, RPM Fusion has it; the test VM's verdict kept (green goes on, red waits, a newer
 # toolkit or a month tries again, "could not run" no verdict); the first press that gets this far only

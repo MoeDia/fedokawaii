@@ -212,7 +212,7 @@ v_next() {
     soon)     printf 'Fedora %s · due about %s' "$n" "$(date -d "@$r" '+%b %Y')" ;;
     unknown)  printf 'Fedora %s · may be out by now' "$n" ;;
     settling) printf 'Fedora %s · offered %s' "$n" "$(inn "$from")" ;;
-    ready)    # (what the update knows of it: lib/move.sh's verdicts, in the update's own folder)
+    ready)    # (what the update knows of it: lib/update/move.sh's verdicts, in the update's own folder)
               if [[ -s $STATE/update/move-red-$n ]] || [[ $(head -c3 "$STATE/update/preflight-$n" 2>/dev/null) == red ]]; then printf 'Fedora %s · waits: it failed a check' "$n"
               elif [[ $(cat "$STATE/update/move-told" 2>/dev/null) == "$n" ]]; then printf 'Fedora %s · this press moves to it' "$n"
               elif [[ -s $STATE/update/preflight-$n ]]; then printf 'Fedora %s · green in the test VM' "$n"
@@ -264,7 +264,7 @@ status_kv() {
   fi
   if t=$(last_done); then printf 'updated\037%s · %s\n' "$(day "$t")" "$(ago "$t")"
   else printf 'updated\037none since setup\n'; fi
-  # the last run's own outcome (lib/update.sh u_report: TIME OUTCOME, its line) and what the
+  # the last run's own outcome (lib/update/update.sh u_report: TIME OUTCOME, its line) and what the
   # updates hold back; one undone said as that, not as a stop
   n=$(held_count)   # (families, as the held row counts them)
   read -r e p 2>/dev/null <"$STATE/update/report" && num "$e" || p=""
@@ -282,7 +282,7 @@ status_kv() {
     esac
   fi
   l=$(sed -n 2p "$STATE/update/report" 2>/dev/null) || l=""
-  # (kept, its desktop items red before it not judged: lib/update.sh u_report's fixed form — a line of its own)
+  # (kept, its desktop items red before it not judged: lib/update/update.sh u_report's fixed form — a line of its own)
   k=""; [[ $l == *" · desktop red before: not judged"* ]] && k=$'\037desktop red before: not judged\n'
   l=${l#updated · }; l=${l%% · desktop red before: not judged}; l=${l%% · held: *}
   case $p in

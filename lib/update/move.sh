@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# lib/move.sh — the next Fedora, through the same button (.claude/notes/update-design.md §4.4). A
+# lib/update/move.sh — the next Fedora, through the same button (.claude/notes/update-design.md §4.4). A
 # press that ends with this Fedora current looks at the next one:
 #   out, settled    released(), then WAIT days (upkeep.conf, 7) — sooner when this one ends within
 #                   60 days, or when asked (fedokawaii upgrade --now)
@@ -15,7 +15,7 @@
 #                   word (it reports failures on a half-done system): the release, every package of
 #                   the set, then the desktop's steps, verify and the desktop's start against the
 #                   press's baseline. Red anywhere → the pinned snapshot back, one restart, said
-# Sourced by setup.sh after lib/update.sh. UPD survives a restore: everything the outcome needs is there.
+# Sourced by setup.sh after lib/update/update.sh. UPD survives a restore: everything the outcome needs is there.
 MOVE=$UPD/move                # FROM TO SNAPSHOT TIME — armed before the restart, until it is judged
 MOVE_TOLD=$UPD/move-told      # N: "ready" was said; the next press moves
 MOVE_SET=$UPD/move-set        # NAME OLD NEW of the move's transaction, as up_set writes them
@@ -27,7 +27,7 @@ MOVE_VALID=$((30 * 86400))    # (a verdict is tried again after this long: month
 MOVE_SKIP=()
 
 # what the verdicts were made with: a newer toolkit tries again what a red one refused
-toolkit_id() { cat "$REPO_DIR/setup.sh" "$REPO_DIR/theme.sh" "$REPO_DIR"/lib/*.sh 2>/dev/null | sha256sum | cut -c1-12; }
+toolkit_id() { cat "$REPO_DIR/setup.sh" "$REPO_DIR/theme.sh" "$REPO_DIR"/lib/*.sh "$REPO_DIR"/lib/*/*.sh 2>/dev/null | sha256sum | cut -c1-12; }
 move_verdict() {   # move_verdict FILE → 0 green · 1 red, recent, same toolkit: its reasons on stdout · 2 none
   local st=- t=0 id=-
   [[ -s $1 ]] && IFS=' ' read -r st t id <"$1"
@@ -165,7 +165,7 @@ do_move() {   # do_move N — every gate green and he knows: tried in a copy, sn
   fi
 }
 # move_fix — the copy is red for a config of ours the new release's program refuses: the local AI
-# fixer, as for an update's culprit (lib/fixer.sh), on the whole move's transaction; then the copy
+# fixer, as for an update's culprit (lib/update/fixer.sh), on the whole move's transaction; then the copy
 # again, whole. Its edit waits in UP_FIXNEW for the start after the move (fixes_commit). → 0 green
 move_fix() {
   local names pk=()
@@ -179,7 +179,7 @@ move_fix() {
 move_arm() {   # move_arm FROM TO — what the next starts need, written after the snapshot: a restore takes it all back
   local kc=/etc/kernel/cmdline
   write_file "$MOVE_AFTER" <<EOF
-# installed by setup.sh (lib/move.sh) for the move to Fedora $2; gone once it is judged. Before the
+# installed by setup.sh (lib/update/move.sh) for the move to Fedora $2; gone once it is judged. Before the
 # login: a desktop not yet rebuilt for the new release must not be started. Its own domain, as the
 # update's (fedokawaii.sh update_unit): its desktop check cannot start a desktop from initrc_t
 [Unit]
@@ -215,7 +215,7 @@ EOF
   if [[ -s $kc ]] && ! grep -qF "$UP_TRIAL" "$kc"; then
     printf '%s %s\n' "$(tr -d '\n' <"$kc")" "$UP_TRIAL" | write_file "$kc" 0644
   fi
-  printf '%s\n' "# installed by fedokawaii (lib/move.sh) while the move's kernel is on trial" \
+  printf '%s\n' "# installed by fedokawaii (lib/update/move.sh) while the move's kernel is on trial" \
     '[Manager]' 'RuntimeWatchdogSec=1min' | write_file "$UP_DOG" 0644
 }
 move_disarm() {
@@ -267,7 +267,7 @@ do_after_upgrade() {
   if ! u_check; then move_undo "$from" "$to" "$snap" "$(cat "$UPD/why" 2>/dev/null)"; exit 0; fi
   fixes_settled
   # kept. Its snapshot, the kernel before it and its trial stay until a start has reached the
-  # desktop: the probation closes them (lib/update.sh up_probation_close)
+  # desktop: the probation closes them (lib/update/update.sh up_probation_close)
   newest=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-core 2>/dev/null | sort -V | tail -n1) || newest=-
   printf '%s %s %s\n' "${snap:--}" "${newest:--}" "$(date +%F)" >>"$UPD/probation"
   sed -i "s/ $UP_TRIAL//" /etc/kernel/cmdline 2>/dev/null || true

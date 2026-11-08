@@ -1,6 +1,6 @@
 #!/usr/bin/bash
-# lib/cand-check.sh — run inside the update's candidate (a copy of this system that has just
-# received the transaction, in a container: lib/update.sh cand_run), as root: what must hold
+# lib/update/cand-check.sh — run inside the update's candidate (a copy of this system that has just
+# received the transaction, in a container: lib/update/update.sh cand_run), as root: what must hold
 # before the running system gets the same — and on the running system itself, before and after
 # its transaction (up_more: there without /run/fk-ref.img, every boot entry of the real /boot).
 # A line "red: WHAT" for each failure; exit 1 if any. FK_USER: the desktop's user
@@ -57,7 +57,7 @@ print(c["terminal"]["vt"] and shlex.split(c["default_session"]["command"])[0])
 }
 if [[ ${1:-} == --before ]]; then configs; exit 0; fi
 # our own builds find every library they link (a move to a new Fedora: not asked — they are rebuilt
-# after it, and the test VM has shown that they build there: lib/move.sh)
+# after it, and the test VM has shown that they build there: lib/update/move.sh)
 [[ -z ${FK_MOVE:-} ]] && for f in /usr/local/bin/dwl /usr/local/bin/{mako,foot,footclient} /usr/local/lib/fedokawaii-wlroots-*/lib/*.so* \
          /usr/local/libexec/xdg-desktop-portal-termfilechooser \
          "$home"/.local/bin/{kawa-clipkeep,kawa-saver,satty,yazi,ya,lazygit} "$home"/.local/lib/fedokawaii/kawa-lockmod.so; do

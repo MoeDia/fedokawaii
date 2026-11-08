@@ -39,7 +39,7 @@ export LC_ALL=C.UTF-8
 state=/run/kawa-snap.pre
 lock=/run/kawa-snap.lock                     # one restore at a time; a dnf run's pre waits for it
 top=/run/kawa-snap/top                       # the file system's top level, mounted while working
-uphase=/var/lib/fedokawaii/update/phase      # the update's phase (lib/update.sh): a restore ends it
+uphase=/var/lib/fedokawaii/update/phase      # the update's phase (lib/update/update.sh): a restore ends it
 case ${1:-} in
   pre|post|boot|list|finish) ;;
   restore) [[ ${2:-} =~ ^([1-9][0-9]*|old)$ && ${3:---with-home} == --with-home && $# -le 3 ]] \

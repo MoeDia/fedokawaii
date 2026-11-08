@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# lib/fixer.sh — the local AI fixer's place in the update (.claude/notes/update-design.md §4.5,
+# lib/update/fixer.sh — the local AI fixer's place in the update (.claude/notes/update-design.md §4.5,
 # system/kawa-fixer): before a culprit bisection found is held, a failure of a config of ours goes
 # to the model on this PC's own card — in a copy of the system with the culprit in, and a copy of
 # the home, never the real ones. Its edit counts only if the program's own check and all of the
@@ -7,7 +7,7 @@
 # in UP_FIXES (the updater's memory, never rolled back), laid over the configs from then on
 # (theme.sh's place, fixes_apply), and said in the report; an update undone takes its fix back out
 # (the old version would refuse the new text). Everything else: held and told, as before. Sourced
-# by setup.sh after lib/update.sh.
+# by setup.sh after lib/update/update.sh.
 FIXER=/usr/local/sbin/kawa-fixer
 UP_FIXES=$UPD/fixes            # in force
 UP_FIXNEW=$UPD/fixes.new       # proven in a copy, its package not in yet

@@ -145,7 +145,7 @@ uinstall() {
   U bash -c "$USER_PUT_SH" _ "$1" "$3" <"$2"
 }
 
-# the local AI fixer's kept edits (lib/fixer.sh), over what was just rendered: a theme run never
+# the local AI fixer's kept edits (lib/update/fixer.sh), over what was just rendered: a theme run never
 # undoes one, and "in sync" stays true with one in place
 fix_kept() {
   [[ -n $(compgen -G '/var/lib/fedokawaii/update/fixes/*.json') && -x /usr/local/sbin/kawa-fixer ]] || return 0
@@ -1088,7 +1088,7 @@ else
 fi
 # the backups: the newest ten runs kept (each folder holds only what that run replaced)
 prune_theme_backups U >/dev/null
-# (the fixer's kept edits on what setup, not this run, writes: /etc's files — lib/fixer.sh)
+# (the fixer's kept edits on what setup, not this run, writes: /etc's files — lib/update/fixer.sh)
 if [[ -n $(compgen -G '/var/lib/fedokawaii/update/fixes/*.json') && -x /usr/local/sbin/kawa-fixer ]]; then
   R /usr/local/sbin/kawa-fixer reapply --fixes /var/lib/fedokawaii/update/fixes --home "$TARGET_HOME" --root / >>"$LOG_FILE" 2>&1 || log "the fixer's kept edits could not be laid over /etc's files"
 fi

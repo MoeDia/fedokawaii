@@ -27,7 +27,7 @@ case $1 in
            cp -a /usr/local/lib/fedokawaii/. "$d/"; mkdir -p "$d/.git"; echo "ref: refs/heads/main" >"$d/.git/HEAD"; echo "$*" >"$d/FROM-RELEASE"
            mkdir -p "$d/tests/installer"
            printf '%s\n' '#!/bin/bash' '. /usr/local/bin/_lib.sh; fkh_log "torture $*"; [[ ! -e $FKH/toolkit-red ]]' >"$d/tests/installer/test_torture.sh"
-           [[ -e $FKH/toolkit-syntax ]] && echo 'if' >>"$d/lib/update.sh"
+           [[ -e $FKH/toolkit-syntax ]] && echo 'if' >>"$d/lib/update/update.sh"
            exit 0
          fi
          if [[ " $* " == *Syncplay/syncplay* ]]; then fake_syncplay_source "$d"

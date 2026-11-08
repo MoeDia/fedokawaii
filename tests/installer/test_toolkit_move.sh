@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/installer/test_toolkit_move.sh — fedokawaii itself through the update button (lib/update.sh
+# tests/installer/test_toolkit_move.sh — fedokawaii itself through the update button (lib/update/update.sh
 # up_toolkit; update-design.md §4 phase 1, §5 row 28), in the fake machine: only a release tag, only
 # forward; its own checks before it replaces anything; red → this toolkit goes on, that tag never
 # again; green → the system before it is the run's snapshot, the run starts again from it, the report

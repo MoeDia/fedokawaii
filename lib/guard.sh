@@ -97,10 +97,10 @@ Nice=10
 WantedBy=multi-user.target
 UNIT
   # an update cut in its transaction: finished or undone at the next start, before the login
-  # screen (lib/update.sh up_boot)
+  # screen (lib/update/update.sh up_boot)
   write_file /etc/systemd/system/fedokawaii-update-resume.service <<UNIT
 # installed by setup.sh — after an update cut off in its transaction (a power cut, a crash):
-# kept when its packages all went in, else the system before it put back (lib/update.sh)
+# kept when its packages all went in, else the system before it put back (lib/update/update.sh)
 [Unit]
 Description=Fedokawaii: an update cut off in its transaction — finished or undone
 After=local-fs.target
@@ -117,7 +117,7 @@ TimeoutStartSec=30min
 WantedBy=multi-user.target
 UNIT
   # the start after an update: its probation closed the moment the start is marked good —
-  # Fedora's timer writes boot_success into grubenv two minutes into the desktop (lib/update.sh
+  # Fedora's timer writes boot_success into grubenv two minutes into the desktop (lib/update/update.sh
   # up_probation_close; the unit itself does nothing while no probation is open)
   write_file /etc/systemd/system/fedokawaii-boot-good.path <<'UNIT'
 # installed by setup.sh — grubenv changed (a start marked good, a probation armed): the update's
@@ -134,7 +134,7 @@ UNIT
   write_file /etc/systemd/system/fedokawaii-boot-good.service <<UNIT
 # installed by setup.sh — this start reached the desktop: the update's probation over (its
 # snapshot released, the new kernel's trial ended), or the new kernel held when GRUB had to
-# take the one before (lib/update.sh up_probation_close)
+# take the one before (lib/update/update.sh up_probation_close)
 [Unit]
 Description=Fedokawaii: the start after an update — its probation closed
 ConditionPathExists=$STATE_DIR/update/probation

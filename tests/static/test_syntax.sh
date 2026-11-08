@@ -131,7 +131,7 @@ print("; ".join(bad))' 2>&1)
 done
 
 case_ "setup.sh's IFS has no space: a read of two or more words in it and its libraries names its own IFS"
-eq "$(cd "$REPO" && grep -nE "(^|[^=[:alnum:]_'])read -r [A-Za-z_]+ [A-Za-z_]+" setup.sh lib/*.sh | grep -v 'IFS=')" ""
+eq "$(cd "$REPO" && grep -nE "(^|[^=[:alnum:]_'])read -r [A-Za-z_]+ [A-Za-z_]+" setup.sh lib/*.sh lib/*/*.sh | grep -v 'IFS=')" ""
 
 case_ "foot reads its config with both themes (foot --check-config), the see-through ground on and off"
 if f=$(real foot); then

@@ -751,7 +751,7 @@ load_conf() {                       # load_conf REPO_DIR — read + validate, di
   problems=$(conf_report)
   [[ -z $problems ]] || die "fedokawaii.conf:"$'\n'"    ${problems//$'\n'/$'\n'    }"
 }
-# hold_families HOLDS — what the updates hold back (lib/update.sh: UPD/holds — NAME HELD AT DAY
+# hold_families HOLDS — what the updates hold back (lib/update/update.sh: UPD/holds — NAME HELD AT DAY
 # SOURCE WHY, a line a package) as "NAME VERSION<TAB>WHY", a line a family: the packages of one
 # source package held at one version for one reason (kernel, kernel-core …) are one line, named
 # by their source — a package alone by its own name; two sources never merged. The menu's held

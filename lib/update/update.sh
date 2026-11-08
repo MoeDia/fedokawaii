@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# lib/update.sh — the update button (Super+U → update): one run from A to Z, in phases
+# lib/update/update.sh — the update button (Super+U → update): one run from A to Z, in phases
 # (.claude/notes/update-design.md §4). Each phase is written to UPD/phase as it begins, so a run
 # cut anywhere is known to the next one, which finishes or undoes it — never repeats it half-way:
 #   start      may it start: no other package manager at work, room on every disk, the games
@@ -52,7 +52,7 @@ up_toolkit() {   # → back here: this toolkit goes on · else it is replaced an
     rm -rf -- "$d"; log "fedokawaii $tag could not be fetched: this one stays this time"; return 0
   fi
   : >"$UPD/toolkit-check.log"
-  for f in "$d"/t/{setup.sh,theme.sh,verify.sh,fedokawaii.sh,system/fedokawaii} "$d"/t/lib/*.sh; do
+  for f in "$d"/t/{setup.sh,theme.sh,verify.sh,fedokawaii.sh,system/fedokawaii} "$d"/t/lib/*.sh "$d"/t/lib/*/*.sh; do
     bash -n "$f" >>"$UPD/toolkit-check.log" 2>&1 || bad=1
   done
   if ((bad)) || ! as_user bash "$d/t/tests/installer/test_torture.sh" >>"$UPD/toolkit-check.log" 2>&1; then
@@ -183,7 +183,7 @@ desk_reds() {
            print "the desktop does not start: " k " — " head ": " it[i] } }' <<<"$1"
 }
 up_more() {   # the checks verify does not make, a line for each that is red: the desktop's start
-              # (desktop_starts), and our builds' libraries and the boot pieces (lib/cand-check.sh:
+              # (desktop_starts), and our builds' libraries and the boot pieces (lib/update/cand-check.sh:
               # every boot entry with root= and rootflags=, its image readable, btrfs in it or built in)
   local why out rc=0
   why=$(desktop_starts) || rc=$?
@@ -191,7 +191,7 @@ up_more() {   # the checks verify does not make, a line for each that is red: th
   ((rc == 2)) && { printf '%s\n' "${why:-no reason given}"; return 2; }
   ((rc == 0)) || desk_reds "$why"
   # (into a variable first: a red check's exit inside a pipe would set off setup.sh's ERR trap)
-  out=$(FK_USER=$TARGET_USER bash "$REPO_DIR/lib/cand-check.sh" 2>/dev/null) || true
+  out=$(FK_USER=$TARGET_USER bash "$REPO_DIR/lib/update/cand-check.sh" 2>/dev/null) || true
   printf '%s\n' "$out" | sed -n 's/^red: //p'
 }
 
@@ -254,11 +254,11 @@ cand_run() {   # cand_run TXDIR CMD… — CMD in the candidate, a container of 
                # the boot image starting this machine now read-only at /run/fk-ref.img
   local tx=$1 ref=(); shift
   [[ -s /boot/initramfs-$(uname -r).img ]] && ref=(--bind-ro="/boot/initramfs-$(uname -r).img:/run/fk-ref.img")
-  # (the home's copy: the config checks read real configs — lib/fixer.sh; what was red before the packages)
+  # (the home's copy: the config checks read real configs — lib/update/fixer.sh; what was red before the packages)
   [[ -d $UP_HOME ]] && ref+=(--bind="$UP_HOME:/home")
   [[ -s $UPD/cand-before ]] && ref+=(--bind-ro="$UPD/cand-before:/run/fk-before")
   systemd-nspawn --quiet --register=no --private-network --link-journal=no -D "$UP_CAND" \
-    --bind-ro="$tx:/tx" --bind="$UPD/cand-boot:/boot" --bind-ro="$REPO_DIR/lib/cand-check.sh:/run/fk-check" "${ref[@]}" \
+    --bind-ro="$tx:/tx" --bind="$UPD/cand-boot:/boot" --bind-ro="$REPO_DIR/lib/update/cand-check.sh:/run/fk-check" "${ref[@]}" \
     --setenv=FK_USER="$TARGET_USER" --setenv=FK_MOVE="${FK_MOVE:-}" -- "$@"
 }
 cand_try() {   # cand_try TXDIR → 0 green · 1 red (UPD/why says why). A container that does not even
@@ -328,7 +328,7 @@ up_bisect() {
     break
   done
   mapfile -t s < <(bins_of "${s[@]}")
-  # (the local AI fixer first: a config of ours the new version refuses may be mended: lib/fixer.sh)
+  # (the local AI fixer first: a config of ours the new version refuses may be mended: lib/update/fixer.sh)
   up_fix "$UPD/why" "${s[@]}" || up_hold "$(head -n1 "$UPD/why")" "${s[@]}"
   rm -rf -- "$UPD/tx"
   dnf -q -y upgrade --store="$UPD/tx" >/dev/null 2>&1 || true   # (the rest: the holds keep the culprits out)
@@ -453,7 +453,7 @@ up_never_began() {
   [[ $now == "$was" ]]
 }
 up_complete() {   # up_complete [SET [nocheck]] — every package of the stored set at its new version,
-                  # nothing twice, dnf's check clean (nocheck: the move's — lib/move.sh move_whole)
+                  # nothing twice, dnf's check clean (nocheck: the move's — lib/update/move.sh move_whole)
   local n v
   while IFS=" " read -r n _ v; do
     [[ -n $n && $v != - ]] || continue
@@ -626,7 +626,7 @@ up_probation() {   # after a green update
   grub2-editenv - set boot_counter=3 boot_success=0 boot_indeterminate=1 \
     || { log "GRUB's start counting could not be armed (grub2-editenv) — kernel $new is not on trial"; return 0; }
   grubby --update-kernel="/boot/vmlinuz-$new" --args="$UP_TRIAL" >/dev/null 2>&1 || log "kernel $new's trial arguments could not be set (grubby)"
-  printf '%s\n' "# installed by fedokawaii (setup.sh: lib/update.sh up_probation) while a new kernel is on trial" \
+  printf '%s\n' "# installed by fedokawaii (setup.sh: lib/update/update.sh up_probation) while a new kernel is on trial" \
     '[Manager]' 'RuntimeWatchdogSec=1min' | write_file "$UP_DOG" 0644
   log "kernel $new on trial at the next start: three starts to reach the desktop, else $now again"
 }

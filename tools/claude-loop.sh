@@ -9,16 +9,16 @@ idle=0
 while [[ ! -e .claude/DONE ]]; do
   before=$(git rev-parse HEAD 2>/dev/null)$(git status --porcelain 2>/dev/null | md5sum)
   printf '\n=== pass %(%F %T)T ===\n' -1 >>"$log"
-  if claude -p "START" --dangerously-skip-permissions --model opus --effort max >>"$log" 2>&1; then
+  if timeout 1h claude -p "START" --dangerously-skip-permissions --model opus --effort max >>"$log" 2>&1; then
     after=$(git rev-parse HEAD 2>/dev/null)$(git status --porcelain 2>/dev/null | md5sum)
     if [[ $after == "$before" ]]; then
       idle=$((idle + 1))
       ((idle >= 3)) && { printf '=== stopped: three passes changed nothing — see the ledger ===\n' >>"$log"; break; }
     else idle=0; fi
-    sleep 5
+    sleep 82800
   else
     printf '=== pass failed (limit or network?) — again in 10 minutes ===\n' >>"$log"
-    sleep 600
+    sleep 82800
   fi
 done
 [[ -e .claude/DONE ]] && printf '=== done ===\n' >>"$log"

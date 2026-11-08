@@ -38,12 +38,12 @@ read_conf "$TK/fedokawaii.conf"
 
 section "the toolkit's scripts"
 bad=()
-for f in "$TK"/setup.sh "$TK"/theme.sh "$TK"/verify.sh "$TK"/check.sh "$TK"/fedokawaii.sh "$TK"/lib/*.sh "$TK"/system/fedokawaii "$TK"/system/fedokawaii-report "$TK"/tools/*.sh "$TK"/tools/check-packages; do
+for f in "$TK"/setup.sh "$TK"/theme.sh "$TK"/verify.sh "$TK"/check.sh "$TK"/fedokawaii.sh "$TK"/lib/*.sh "$TK"/lib/*/*.sh "$TK"/system/fedokawaii "$TK"/system/fedokawaii-report "$TK"/tools/*.sh "$TK"/tools/check-packages; do
   [[ -f $f ]] || continue; bash -n "$f" 2>/dev/null || bad+=("${f#"$TK/"}")
 done
 if ((${#bad[@]})); then fail "scripts that do not parse" "${bad[*]} — fedokawaii repair puts the toolkit back"; else pass "every script parses"; fi
 if command -v shellcheck >/dev/null; then
-  n=$(cd "$TK" && shellcheck -S warning -x -f gcc setup.sh theme.sh verify.sh check.sh fedokawaii.sh lib/*.sh tools/*.sh 2>/dev/null | grep -c ':' || true)
+  n=$(cd "$TK" && shellcheck -S warning -x -f gcc setup.sh theme.sh verify.sh check.sh fedokawaii.sh lib/*.sh lib/*/*.sh tools/*.sh 2>/dev/null | grep -c ':' || true)
   ((n == 0)) && pass "ShellCheck: no warning" || warn "ShellCheck: $n warning(s)" "cd $TK && shellcheck -S warning -x setup.sh lib/*.sh — send them"
 else info "ShellCheck is not installed (dnf install ShellCheck): its look at the scripts skipped"; fi
 

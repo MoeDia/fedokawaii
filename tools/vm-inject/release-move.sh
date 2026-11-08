@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/vm-inject/release-move.sh — the next Fedora through the update button, for real, in the
-# harness VM (T46; update-design.md §4.4, §5 row 32; lib/move.sh). From the VM state "pressed" (an
+# harness VM (T46; update-design.md §4.4, §5 row 32; lib/update/move.sh). From the VM state "pressed" (an
 # up-to-date Fedora N-1 with this desktop): the toolkit applied, a green verdict standing in for the
 # test VM (a VM cannot start a VM: tools/vm-preflight.sh proves that part on the PC), the first press
 # says "ready", `upgrade --now` runs everything up to the restart. There the VM is stopped and saved

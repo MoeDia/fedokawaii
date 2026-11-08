@@ -66,9 +66,9 @@ source "$REPO_DIR/lib/hardware.sh"
 source "$REPO_DIR/lib/net.sh"
 source "$REPO_DIR/lib/guard.sh"
 source "$REPO_DIR/lib/pace.sh"
-source "$REPO_DIR/lib/update.sh"
-source "$REPO_DIR/lib/fixer.sh"
-source "$REPO_DIR/lib/move.sh"
+source "$REPO_DIR/lib/update/update.sh"
+source "$REPO_DIR/lib/update/fixer.sh"
+source "$REPO_DIR/lib/update/move.sh"
 source "$REPO_DIR/lib/asobi.sh"
 load_conf "$REPO_DIR"
 
@@ -173,7 +173,7 @@ install_toolkit() {
     esac
   fi
   if [[ $REPO_DIR != "$TOOLKIT" ]]; then
-    # (from now on the button leaves fedokawaii itself alone: lib/update.sh up_toolkit; a build and
+    # (from now on the button leaves fedokawaii itself alone: lib/update/update.sh up_toolkit; a build and
     # the button's own move are not your copy)
     [[ $MODE == build || -n ${UP_TK:-} ]] || record toolkit-from-copy "$(date +%s)"
     # (a release's toolkit says which it is — RELEASE, the ISO writes it: the button then fetches only a newer one)
@@ -1430,7 +1430,7 @@ s_upstream() {
   s_stoat
   s_fixer
 }
-# The local AI fixer (system/kawa-fixer, lib/fixer.sh): its program, and, on a machine with the card
+# The local AI fixer (system/kawa-fixer, lib/update/fixer.sh): its program, and, on a machine with the card
 # for it, its runtime and model in the user's ~/.local, checksum-pinned. A big download: never a
 # reason to stop — without it a broken config is only held and told; update and repair try again
 install_fixer() {
@@ -3008,7 +3008,7 @@ update_steps() {
   step_on "sound (PipeWire keeps running)" r_sound
   step_on "the login screen and panel load GTK" gi_sound
 }
-do_update() {   # the button's run (lib/update.sh: the phases, their state in UPD)
+do_update() {   # the button's run (lib/update/update.sh: the phases, their state in UPD)
   [[ $(phase) == 'done' ]] || die "finish the build first"
   detach_dnf
   # (until it gets to the end; a disk too full to hold even this: preflight says so, below)
@@ -3046,7 +3046,7 @@ do_update() {   # the button's run (lib/update.sh: the phases, their state in UP
   fi
   up_power_hold
   up_phase steps
-  fixes_commit   # (what the local AI fixer has proven comes into force with its package: lib/fixer.sh)
+  fixes_commit   # (what the local AI fixer has proven comes into force with its package: lib/update/fixer.sh)
   update_steps
   fixes_apply
   after_dnf_done
@@ -3072,13 +3072,13 @@ do_update() {   # the button's run (lib/update.sh: the phases, their state in UP
   clone_done || true                                # (the very last: the folder this update was run from)
   u_report
   hdr "update done ($result): $UP_LINE — the next one in $every days"
-  up_move_step "${MOVE_ASKED:-}"                    # (lib/move.sh: the next Fedora, once it is proven)
+  up_move_step "${MOVE_ASKED:-}"                    # (lib/update/move.sh: the next Fedora, once it is proven)
 }
 
 # ═════════════════════════════════════════════════════════════════════════════
 #  --upgrade — the next Fedora release (fedokawaii upgrade)
 # ═════════════════════════════════════════════════════════════════════════════
-# Through the update button: lib/move.sh (the gates, the test VM, the restart, the facts after it).
+# Through the update button: lib/update/move.sh (the gates, the test VM, the restart, the facts after it).
 upkeep() {   # upkeep KEY DEFAULT → a number from your upkeep.conf (fedokawaii remind), or DEFAULT
   local v                # — within the same bounds the menu keeps (EVERY 7–365, WAIT 0–180);
   # read as you (it is your file), and none at all — never written until `fedokawaii remind`

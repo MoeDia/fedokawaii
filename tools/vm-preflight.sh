@@ -3,7 +3,7 @@
 # a test VM (tools/vm-create.sh) installs Fedora N from its release tree, this whole desktop goes on
 # it from nothing and starts (tools/vm-smoke.sh), what a new Fedora brings is checked
 # (tools/vm-inject/f45-checks.sh). The VM is gone afterwards, whatever came of it: no file of it
-# stays. Run as the desktop's user (a session VM); the update button runs it (lib/move.sh) and keeps
+# stays. Run as the desktop's user (a session VM); the update button runs it (lib/update/move.sh) and keeps
 # the verdict. From the installed toolkit too: that folder has no .git, the harness wants one — a
 # throw-away copy made one.
 #   bash tools/vm-preflight.sh N [--out FILE] [--name NAME] [--port P] [--keep] [--ram MB] [--nice K]

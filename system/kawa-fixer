@@ -23,7 +23,7 @@
 #   kawa-fixer install [--home HOME]                  the runtime and the model, into ~/.local
 # Exit: 0 fixed / done · 3 held (OUT.json says why) · 2 misuse
 #
-# CASE.json, written by the updater (lib/fixer.sh) or the bench (tools/fixer-bench.py):
+# CASE.json, written by the updater (lib/update/fixer.sh) or the bench (tools/fixer-bench.py):
 #   why       the red lines of the checks        packages  [{name, old, new}] what was held
 #   runner    argv prefix: a command as the desktop's user in the candidate, HOME set, no display
 #   home      that HOME as this program reaches it · root  the candidate's / as this program reaches

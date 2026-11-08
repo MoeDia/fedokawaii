@@ -216,7 +216,7 @@ dry_run() {
 # systemd.exec(5) SELinuxContext=: ignored without SELinux; one it cannot set fails the unit,
 # loudly (229/SELINUX_CONTEXT) — never a run in initrc_t again; setup.sh's u_start checks it too)
 UPDATE_UNIT=fedokawaii-update.service
-update_unit() {   # update_unit [--upgrade [--now]] — the same unit, the same run (lib/move.sh)
+update_unit() {   # update_unit [--upgrade [--now]] — the same unit, the same run (lib/update/move.sh)
   local d=$STATE_DIR/update log pid rc a=("$@")
   ((${#a[@]})) || a=(--update)
   log=$d/run.log

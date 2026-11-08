@@ -305,11 +305,11 @@ toolkit_bad() {
   from toolkit-bad || return 1; pk fk-inject-a 1.1
   # a GitHub of its own: a bare repository with a tag whose update.sh does not parse
   run 'set -e; rm -f /tmp/fk-origin; sudo rm -f /var/lib/fedokawaii/toolkit-from-copy; cd ~/fedokawaii; git init -q -b main . 2>/dev/null; git add -A >/dev/null; git -c user.name=t -c user.email=t@t commit -q -m t >/dev/null
-    git clone -q --bare . /tmp/fk-origin.git; printf "if\n" >>lib/update.sh; git -c user.name=t -c user.email=t@t commit -qam bad; git tag v2099.1.1; git push -q /tmp/fk-origin.git HEAD:refs/heads/main v2099.1.1; chmod -R a+rX /tmp/fk-origin.git' >>"$log" 2>&1 || { end_row BROKEN "the fake GitHub"; return 1; }
+    git clone -q --bare . /tmp/fk-origin.git; printf "if\n" >>lib/update/update.sh; git -c user.name=t -c user.email=t@t commit -qam bad; git tag v2099.1.1; git push -q /tmp/fk-origin.git HEAD:refs/heads/main v2099.1.1; chmod -R a+rX /tmp/fk-origin.git' >>"$log" 2>&1 || { end_row BROKEN "the fake GitHub"; return 1; }
   local a=(systemd-run --quiet --wait --collect --unit=fk-inject-press -p SELinuxContext=system_u:system_r:unconfined_service_t:s0 --setenv=FEDOKAWAII_ORIGIN=file:///tmp/fk-origin.git --setenv=FK_TERM=dumb /usr/bin/bash /usr/local/lib/fedokawaii/setup.sh --update)
   run "sudo ${a[*]} >/tmp/press.out 2>&1; echo \$? >/tmp/press.rc" >>"$log" 2>&1
   press_words; run "sudo cat $U/toolkit-red" >"$out/toolkit-red" 2>&1
-  ok_if '[[ $(cat "$out/toolkit-red") == v2099.1.1 ]] && [[ $(v fk-inject-a) == 1.1 ]] && run "bash -n /usr/local/lib/fedokawaii/lib/update.sh"' "a release that does not parse: refused, the update went on with the toolkit it had: $(report)"
+  ok_if '[[ $(cat "$out/toolkit-red") == v2099.1.1 ]] && [[ $(v fk-inject-a) == 1.1 ]] && run "bash -n /usr/local/lib/fedokawaii/lib/update/update.sh"' "a release that does not parse: refused, the update went on with the toolkit it had: $(report)"
 }
 toolkit_good() {   # (its real torture suite in the VM's fake machine; the run then from the new toolkit)
   from toolkit-good || return 1; pk fk-inject-a 1.1

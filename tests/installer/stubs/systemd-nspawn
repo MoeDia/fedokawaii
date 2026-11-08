@@ -1,5 +1,5 @@
 #!/bin/bash
-# systemd-nspawn of the fake Fedora: the update's candidate (lib/update.sh cand_run). The replay
+# systemd-nspawn of the fake Fedora: the update's candidate (lib/update/update.sh cand_run). The replay
 # goes through unless $FKH/cand-replay-fail; the checks (/run/fk-check) are red for a stored set
 # holding a package named in $FKH/cand-red ("NAME", or "A+B": red only when both are in it)
 . /usr/local/bin/_lib.sh

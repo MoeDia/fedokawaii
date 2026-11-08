@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2088  # (a ~ here is the text of a file's name, as an answer gives it)
 # tests/installer/test_update_fixer.sh — the local AI fixer inside the update button's run
-# (lib/fixer.sh, on a finished fake machine, kawa-fixer a stand-in; the program itself:
+# (lib/update/fixer.sh, on a finished fake machine, kawa-fixer a stand-in; the program itself:
 # test_fixer): a config the new version refuses goes to the fixer before anything is held; its
 # fix proven by the whole candidate is kept and nothing held; no fix, or one the whole candidate
 # refuses: held and told; a failure of another kind never reaches it; its copy of the home is
@@ -111,7 +111,7 @@ fkh_add mounts /home
 
 case_ "the update red on the running system after all: its fix taken out again with it"
 # (red on the system alone: a check that fails once the fix is in force)
-red_on_system() { cat >>"$W$TK/lib/update.sh" <<'EOS'
+red_on_system() { cat >>"$W$TK/lib/update/update.sh" <<'EOS'
 u_check() { up_phase check; echo "the desktop does not start: a red only the running system shows" >"$UPD/why"; return 1; }
 EOS
 }

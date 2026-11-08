@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/installer/test_update_flow.sh — the update button's run (lib/update.sh), every branch, on a
+# tests/installer/test_update_flow.sh — the update button's run (lib/update/update.sh), every branch, on a
 # finished install (the fake machine): up to date; a green update proven in a copy first, then
 # the same transaction on the running system after a pinned snapshot; a red copy → the culprit
 # found by halves and held, the rest applied, the hold kept until a newer version passes; two
