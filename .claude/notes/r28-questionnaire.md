@@ -70,3 +70,36 @@ o02 (8 Nov 01:28): the RAM at 5600 still returns wrong bits under load: 10 wrong
 rb01 (8 Nov): after your BIOS restart every surface I can read is on the same theme as before: dark everywhere (theme link, login screen, pointers since 5 Nov, Plymouth sumi), the same wallpaper (sakurada-rain, logged at every login), the same system and kernel (subvol root, the only kernel). Which screen looked different to you? assumed: what you saw is the installed desktop of 4 Nov (round 28 applies nothing to this PC; the picks you chose since live in the repo and the VMs, not on the PC yet) and the login screen, which you had not seen since Friday.
 
 rm03 (8 Nov): install Fedora memtest86+ 9.00 (adds a boot entry) and run it by hand? Steps in docs/memtest86plus-boot.md. assumed: not installed; nothing on this PC changes.
+
+## E. Batch 1: desktop, motion, bar, lock (plan line m12)
+Each says what the run assumed; no answer leaves it standing. Numbers continue in batches 2 to 4 (apps, learning, install).
+
+Desktop
+- E1. Gap between windows and from the screen's edge is 8 px (design system, "gap"). Tighter (4) for more density on the one monitor, or keep 8? assumed: 8.
+- E2. The focused window's hairline is vermilion in both themes. Keep one colour for both moods? assumed: yes.
+- E3. Workspaces: how many do you use daily? assumed: the current count; none added.
+- E4. Wallpaper: should it change by itself (per hour, per day) or only when you pick one? assumed: only when you pick.
+- E5. Notices (mako): stay until dismissed, or fade after a few seconds? assumed: the current timing.
+- E6. Do Not Disturb: should it end by itself (at a time you set), or only by you? assumed: only by you.
+- E7. Pointer: hide it while typing? assumed: as now.
+
+Motion
+- E8. Total motion budget: any animation longer than 400 ms is cut to 400 ms, except the lock's samurai (0.71 s dark, 1.14 s light). Right? assumed: yes.
+- E9. A "reduce motion" switch on the bar menu (everything snaps, nothing moves)? assumed: no; one more control the design does not need.
+- E10. Idle animations (the bar's icons that move while something runs): always on, or only while the screen has had input in the last minute? assumed: always on while the thing runs; they cost nothing measurable.
+- E11. Game mode: with a full-screen game, all desktop animation off and the bar hidden? assumed: yes where it already is; nothing new.
+
+Bar
+- E12. Clock: 24 h with seconds on hover only. Right? assumed: as now.
+- E13. Bar order, left to right: workspaces, window title, modules, tray. Anything you never look at that could go (density)? assumed: nothing removed.
+- E14. Meters go gold then red when high (memory, disk, temperature). Thresholds as now (75 % and 90 %)? assumed: yes.
+- E15. The tray: one icon per app, never a menu of icons that hides the rest. Right? assumed: yes.
+- E16. Bar height after your A7 pick: if jikusaki, windows start at y 44; if you want to keep y 33, say so. assumed: follows A7.
+
+Lock
+- E17. Idle time before the lock: and before the screen sleeps? assumed: the current times.
+- E18. The lock shows the time and date. Anything else (battery is none on a desktop, weather, the next calendar item)? assumed: nothing else.
+- E19. A wrong password: the samurai kneels. After three wrong, should the lock wait a few seconds before the next try? assumed: PAM's own delay only.
+- E20. Notices on the lock: show their count only, never their text? assumed: yes, nothing readable.
+- E21. Both lock moods (A5, A6): should the lock follow the theme switch at the moment you lock, or the clock (dark at night, light by day)? assumed: the theme you have when you lock.
+- E22. A sound at unlock (the samurai's cut)? assumed: no sound.

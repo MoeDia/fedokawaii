@@ -5031,3 +5031,4 @@ r28-note-m04: partial. OSD level seen clean in both moods (kit, /dev/shm/r28/m04
 r28-note-m05: TUI scan (calc, help, notes, books) via kit in both moods; partial, help/calc inconclusive, rest split to m05b; static: no hard-coded hex
 r28-note-m06: static scan only (no hard-coded hex in chess/typing/learn/inventory; Syncplay/Helium/Stoat have no kawa script); nothing rendered, row m06b. Not claimed done for the unseen.
 r28-note-m07: scan fixes: none needed, m03-m06 scans found no defect; visual shots pending in m04b/m05b/m06b. Verified by reading plan rows and scan notes.
+r28-note-m12: questionnaire batch 1 (desktop, motion, bar, lock) written as E1-E22 in r28-questionnaire.md, each with an assumed answer; verified by reading the file (no behaviour, nothing to run).
