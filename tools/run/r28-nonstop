@@ -1,0 +1,21 @@
+#!/bin/bash
+# The main loop's passes (round 28, S11): the model comes from the plan's now row (blank: sonnet), effort medium, low for haiku.
+# A pass on a cheaper model that fails or leaves its row still now sends that row to opus; a limit or the network is no verdict on the row.
+unset WAYLAND_DISPLAY DISPLAY; export BROWSER=true; cd ~/repos/fedokawaii || exit 1
+plan=.claude/notes/r28-plan.tsv; log=~/.cache/claude-r27.log
+while [ ! -e .claude/DONE ]; do
+  id=$(awk -F'\t' '$3=="now"{print $1; exit}' "$plan"); model=$(awk -F'\t' '$3=="now"{print $7; exit}' "$plan")
+  case $model in opus|sonnet|haiku) ;; *) model=sonnet ;; esac
+  effort=medium; [ "$model" = haiku ] && effort=low
+  printf '\n=== nonstop pass %(%F %T)T %s %s %s ===\n' -1 "$id" "$model" "$effort" >> "$log"
+  start=$(stat -c %s "$log"); rc=0
+  # timeout 3h claude -p "START" --dangerously-skip-permissions --model opus --effort medium >> "$log" 2>&1 || sleep 300
+  timeout 3h claude -p "START" --dangerously-skip-permissions --model "$model" --effort "$effort" >> "$log" 2>&1 || rc=$?
+  infra=0; [ "$rc" -ne 0 ] && tail -c +"$((start + 1))" "$log" | /usr/bin/grep -qiE 'limit|overloaded|api error|connection|network' && infra=1
+  if [ "$model" != opus ] && [ "$infra" = 0 ] && [ -n "$id" ] && [ "$(awk -F'\t' -v id="$id" '$1==id{print $3; exit}' "$plan")" = now ]; then
+    awk -F'\t' -v OFS='\t' -v id="$id" '$1==id{$7="opus"}1' "$plan" > "$plan.tmp" && mv "$plan.tmp" "$plan"
+    printf '=== row %s back to opus: the %s pass ended with rc %s, the row still now ===\n' "$id" "$model" "$rc" >> "$log"
+  fi
+  [ "$rc" -ne 0 ] && sleep 300
+  sleep 1
+done

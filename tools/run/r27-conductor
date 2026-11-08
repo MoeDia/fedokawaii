@@ -1,0 +1,47 @@
+#!/bin/bash
+# r27 conductor: main non-stop + the lanes in ~/.config/fedokawaii/r27-lanes, across reboots, load-aware.
+# Off for good: "stop everything" on the remote page (also disables this), or the round's .claude/DONE.
+export PATH="$HOME/.local/bin:$PATH"
+M=~/repos/fedokawaii; REG=~/.config/fedokawaii/r27-lanes; LOG=~/.cache/r27-conductor.log; MAXL=0; CORES=$(nproc)
+say(){ printf '%(%F %T)T %s\n' -1 "$*" >> "$LOG"; }
+done_lane(){ grep -qE '^[#*>[:space:]]*(Status[*: ]*)?DONE[*.!]*[[:space:]]*$' ~/repos/fk-$1/.claude/notes/lane-$1.md 2>/dev/null; }
+active(){ systemctl --user -q is-active "$1"; }
+main_running(){ pgrep -f '^claude -p START' >/dev/null || systemctl --user list-units --state=active --no-legend --plain 'r27-nonstop-*' 'r27-bulk-*' | grep -q .; }
+start_main(){ systemctl --user disable --now claude-r27.service 2>/dev/null
+  # systemd-run --user --unit=r27-nonstop-$(date +%s) bash -c 'unset WAYLAND_DISPLAY DISPLAY; export BROWSER=true; cd ~/repos/fedokawaii; while [ ! -e .claude/DONE ]; do printf "\n=== nonstop pass %(%F %T)T ===\n" -1 >> ~/.cache/claude-r27.log; timeout 3h claude -p "START" --dangerously-skip-permissions --model opus --effort medium >> ~/.cache/claude-r27.log 2>&1 || sleep 300; sleep 10; done' >/dev/null 2>&1
+  systemd-run --user --unit=r27-nonstop-$(date +%s) ~/.local/bin/r28-nonstop >/dev/null 2>&1
+  say "main: non-stop started"; }
+start_lane(){ local name=$1 pause=$2 mode=$3 tasks=$4 d=~/repos/fk-$1 lim
+  [ -d "$d" ] || git -C "$M" worktree add -q "$d" -b "lane-$name" main 2>/dev/null || git -C "$M" worktree add -q "$d" "lane-$name" || { say "lane $name: no worktree"; return; }
+  [ -f "$d/.claude/notes/art-direction-claude.md" ] || cp "$M/.claude/notes/art-direction-claude.md" "$d/.claude/notes/" 2>/dev/null
+  if [ "$mode" = sys ]; then lim="you may use sudo and your own VM for your task's system work; never run fedokawaii apply, never restart dwl, never reboot the PC, never touch another lane's VM"
+  else lim="never run fedokawaii apply, never restart dwl or services, never reboot, no sudo, no VM; render offline only"; fi
+  printf '%s' "You are a PARALLEL LANE ($name) of fedokawaii round 27. Read CLAUDE.md, .claude/plan.md, ~/repos/fedokawaii/.claude/review/feedback.md (the LIVE file, always by that absolute path) and your own .claude/notes/lane-$name.md first; if you were restarted, continue from your notes and never redo. Your task: $tasks. TONIGHT (owner, 4 Nov 17:32): the owner wants the whole round finished today and is at the PC until 23:30 to answer. Have your part finished, tested, pushed and DONE by 21:30: build the complete, working, tested result first, then refine; never fake done; whatever cannot be done properly by then, list it for main. The PC is shared by many lanes: run heavy builds and tests with nice -n 10. Questions only the owner can answer: append them to ~/repos/fedokawaii/.claude/inbox.md as a heading '## <time> — question from lane-$name' with the question below it (he sees it on his page and answers there); never wait for the answer, keep going. Hard limits: $lim; nothing on the owner's screen without a notice; keep to your task's own files; commit often and git push origin lane-$name. Keep .claude/notes/lane-$name.md current: what is done, what main must do to merge and apply, open questions. When every part is finished, tested and pushed, end that file with a line that is only DONE. Every design and quality rule in CLAUDE.md applies in full; the owner's verdicts override any other art direction." > ~/.cache/r27-prompt-$name.txt
+  systemctl --user reset-failed "r27-lane-$name" 2>/dev/null
+  systemd-run --user --unit="r27-lane-$name" ~/.local/bin/r27-lane-loop "$name" "$pause" >/dev/null 2>&1 && say "lane $name ($mode): started"; }
+# (4 Nov 22:06: swap dry, the OOM killer, a CPU stuck on a kernel lock, the PC frozen 76 min)
+mem_gb(){ awk -v k="$1:" '$1==k{print int($2/1048576)}' /proc/meminfo; }
+shed(){ (( $(mem_gb MemAvailable) < 3 && $(mem_gb SwapFree) < 6 )) || return 0
+  local l last=
+  while IFS='|' read -r l _; do [[ -z $l || $l == \#* ]] && continue; active "r27-lane-$l" && last=$l; done < "$REG"
+  [[ -n $last ]] && { systemctl --user stop "r27-lane-$last" </dev/null; say "lane $last: stopped, memory low (available $(mem_gb MemAvailable) GB, swap free $(mem_gb SwapFree) GB)"; }; }
+say "conductor up"
+while :; do
+  [ -e "$M/.claude/DONE" ] && { say "round DONE: conductor off"; exit 0; }
+  if ! main_running; then
+    start_main   # (S36: a unit that is merely "active", claude-r27.service, is not a pass: start_main stops and disables it)
+  fi
+  MEMOK=$(( $(mem_gb MemAvailable) >= 6 && $(mem_gb SwapFree) >= 8 ))
+  n=$(systemctl --user list-units --state=active --no-legend --plain 'r27-lane-*' | grep -vc conductor)
+  while IFS='|' read -r name pause mode tasks; do
+    [[ -z $name || $name == \#* ]] && continue
+    u=r27-lane-$name
+    if done_lane "$name"; then
+      if active $u && (( $(date +%s) - $(stat -c %Y ~/repos/fk-$name/.claude/notes/lane-$name.md) > 180 )); then systemctl --user stop $u </dev/null; say "lane $name: DONE, stopped"; fi
+    elif ! active $u && (( n < MAXL && MEMOK )); then
+      if (( $(cut -d. -f1 /proc/loadavg) < 2 * CORES )); then start_lane "$name" "$pause" "$mode" "$tasks" </dev/null; n=$((n+1)); sleep 20
+      else say "lane $name waits: load $(cut -d' ' -f1 /proc/loadavg)"; break; fi
+    fi
+  done < "$REG"
+  for _ in 1 2 3 4 5 6; do shed; sleep 10; done
+done
