@@ -1,0 +1,8 @@
+:root { --bg: #fdf8ee; --fg: #1d1a16; --accent: #b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14110f; --fg: #eee6d8; --accent: #ff6b5e; }
+}
+body { margin: 0 auto; max-width: 40rem; padding: 1rem; background: var(--bg); color: var(--fg); font: 1.1rem/1.6 system-ui, sans-serif; }
+a { color: var(--accent); }
+canvas { display: block; width: 100%; max-width: 480px; height: auto; image-rendering: pixelated; border: 2px solid var(--fg); touch-action: none; }
+footer { margin-top: 2rem; font-size: .9rem; opacity: .8; }

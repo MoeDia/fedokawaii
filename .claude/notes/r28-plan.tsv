@@ -206,8 +206,8 @@ sb07f	Sun 8	done	C days 97-98 (c-dwl-config, c-dwl-patch): a copy of dwl v0.9 + 
 sb08	Sat 7	split	portfolio-grade project per track (README with screenshot, tests, clean git history, licence): captures organiser CLI, bookshelf app (Postgres+HTMX), personal site, Textual TUI, C terminal game, Rust duplicate finder with benchmark; the dojo never holds credentials		inbox S22, S23 split into sb08a-f, one project each	sonnet
 sb08a	Sun 8	done	captures organiser CLI (Python): reference project docs/projects/captures (README, MIT licence, pyproject, 13 unittest tests, dry run, no dependencies); lessons around it in sb08g	Sun 08 Nov 18:51		sonnet
 sb08b	Sun 8	done	bookshelf app (PostgreSQL schema shelf + minimal HTMX site, search and reading progress), reference project in docs/projects/bookshelf, tests in the dojo's PostgreSQL	Sun 08 Nov 18:55	9 tests green in a throw-away dojo image + own PostgreSQL 18; htmx.min.js is downloaded by the reader (README)	sonnet
-sb08c	Sun 8	now	personal site project (static, HTML canvas game touch), docs/projects/site			sonnet
-sb08d	Sun 8	todo	Textual TUI project (chess-puzzle trainer or habit tracker), docs/projects/tui, tests with Textual's pilot			sonnet
+sb08c	Sun 8	done	personal site project (static, HTML canvas game touch), docs/projects/site	Sun 08 Nov 18:56	7 tests green (HTML structure, local files, no trackers, both colour schemes, node --check); not seen in a browser	sonnet
+sb08d	Sun 8	now	Textual TUI project (chess-puzzle trainer or habit tracker), docs/projects/tui, tests with Textual's pilot			sonnet
 sb08e	Sun 8	todo	C terminal game (snake) project, docs/projects/snake, Makefile with the track's flags, ASan test			sonnet
 sb08f	Sun 8	todo	Rust duplicate finder with a benchmark against captures dupes, docs/projects/dupefind			sonnet
 sb08g	Sun 8	todo	wire the six projects into the syllabus as Part 2 lessons (standard 2, git history steps, README+licence steps); the dojo never holds credentials			sonnet
