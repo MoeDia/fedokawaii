@@ -40,7 +40,7 @@ rows() {
   done < <(manifest_all "$gpu" | sort -u)
   for p in "${UPSTREAM[@]}"; do
     n=${p%%|*}; l=${p#*|}; l=${l%%|*}; v=${p#*|*|}; v=${v%%|*}
-    printf '%s\t%s\t%s\t%s\n' "$n" "${v#v}" "github.com/$l release" "pinned; changes with the desktop"
+    printf '%s\t%s\t%s\t%s\n' "$n" "${v#v}" "GitHub $l" "pinned with the desktop"
   done
   for p in "${ASOBI_APPS[@]}"; do
     printf '%s\t%s\t%s\t%s\n' "${p##*.}" "-" "Flathub (in ASOBI)" "asobi"
@@ -77,6 +77,27 @@ modified() {
     printf '%s\t%s\t%s\n' "$n" "written here (C)" "$(describe "$f")"
   done
 }
+# the rows aligned like column -t, the last column wrapped at words so a line fits WIDTH (the
+# window's 120 columns less the two the caller indents): never a cut word, nothing past the edge
+table() {   # table < TSV
+  LC_ALL=C.UTF-8 awk -F'\t' -v W="${KAWA_INVENTORY_WIDTH:-118}" '
+    { n[NR] = NF; for (i = 1; i <= NF; i++) c[NR, i] = $i
+      if (NF > m) m = NF }
+    END {
+      for (r = 1; r <= NR; r++) for (i = 1; i < m; i++) if (length(c[r, i]) > w[i]) w[i] = length(c[r, i])
+      for (i = 1; i < m; i++) lead += w[i] + 2
+      room = W - lead; pad = sprintf("%" lead "s", "")
+      for (r = 1; r <= NR; r++) {
+        line = ""; for (i = 1; i < m; i++) line = line sprintf("%-" w[i] "s  ", c[r, i])
+        k = split(c[r, m], word, " "); cur = ""
+        for (j = 1; j <= k; j++) {
+          if (cur != "" && length(cur) + 1 + length(word[j]) > room) { print line cur; line = pad; cur = word[j] }
+          else cur = (cur == "" ? word[j] : cur " " word[j])
+        }
+        print line cur
+      }
+    }'
+}
 menus() {
   local f n
   for f in "$TK"/bin/kawa-*; do
@@ -87,9 +108,10 @@ menus() {
 }
 
 case ${1:-} in
-  modified) { printf 'WHAT\tHOW\tWHAT IT DOES\n'; modified; } | column -t -s $'\t' ;;
-  menus)    { printf 'MENU\tWHAT IT OPENS\n'; menus; } | column -t -s $'\t' ;;
+  modified) { printf 'WHAT\tHOW\tWHAT IT DOES\n'; modified; } | table ;;
+  menus)    { printf 'MENU\tWHAT IT OPENS\n'; menus; } | table ;;
   --tsv) rows ;;
-  "")    rows | column -t -s $'\t' ;;
+  --align) table ;;   # (the aligner alone, for the tests)
+  "")    rows | table ;;
   *)     echo "usage: kawa-inventory [--tsv|modified|menus]" >&2; exit 2 ;;
 esac
