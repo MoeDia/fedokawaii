@@ -267,7 +267,7 @@ m12	Mon 9	done	the questionnaire, batch 1: desktop, motion, bar, lock	Mon 9 Nov 
 m13	Mon 9	done	the questionnaire, batch 2: menus, prompt, fonts, Helium, Stoat, Syncplay	Mon 9 Nov 00:39	E23-E40 in r28-questionnaire.md section F	sonnet
 m14	Mon 9	done	the questionnaire, batch 3: learning, neovim, home, repo, ISO, updates	Mon 9 Nov 00:40	E41-E64 in r28-questionnaire.md section G	sonnet
 m15	Mon 9	done	docs correct: design-system.md, README, the inventory, the lessons that describe what changed	Mon 9 00:40	docs/memtest86plus-boot.md still named fc44 (test_release failed); dropped the tag. design-system, README, inventory and lessons read as one pass, nothing else stale found	haiku
-t01	Tue 10	now	the whole suite on the final tree			haiku
+t01	Tue 10	running		Mon 9 00:41	unit r28-t01-suite; running until about 01:00, result in ~/.local/share/r28/t01-suite.log (EXIT line at the end)	haiku
 t02	Tue 10	todo	the final ISO built twice, compared, checksummed			sonnet
 t03	Tue 10	todo	the final VM install from it: verify, desktop smoke, a day's lessons, the update button			sonnet
 t04	Tue 10	todo	r28-handover.md: what is done, what waits for him, how to install; push; the hold file and the conductor stopped		rule 9	sonnet
