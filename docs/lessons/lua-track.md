@@ -8,7 +8,7 @@ lessons land (lu05), so no half-numbered state exists.
 
 ## Which Lua
 Two Luas, one course. Both are checked against official sources (November 2026):
-- **Lua 5.4.8**, the standalone `lua` in the dojo (dnf: `lua`, Fedora 44 build 5.4.8-5; source
+- **Lua 5.4.8**, the standalone `lua` in the dojo (dnf: `lua`, build 5.4.8-5; source
   lua.org/manual/5.4). Lessons 1 to 7 run here, in the dojo.
 - **LuaJIT 2.1 in Neovim 0.12.6**: Lua 5.1 semantics plus a few extras (`nvim -l`, `:help lua`,
   `:help lua-compat`: "Lua 5.1 is the permanent interface for Nvim Lua"). Lessons 8 to 10 run
