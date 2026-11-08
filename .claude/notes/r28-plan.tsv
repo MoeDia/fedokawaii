@@ -251,8 +251,8 @@ su13	Sun 8	todo	VM: the Super+U update on Fedora 45, a broken package injected: 
 su14	Sun 8	todo	VM: tools/vm-inject/fixer-candidate.sh, the fixer's real path, never run yet		lane-fixer's note	sonnet
 m01	Mon 9	todo	VM: install from the ISO on a wiped disk and a slow network			sonnet
 m02	Mon 9	todo	VM: power pulled mid-install, then again: it finishes, nothing asked twice			sonnet
-m03	Mon 9	now	full scan: bar and menus, both moods, nothing in the old style			sonnet
-m04	Mon 9	todo	full scan: lock, greeter, saver, notices, OSD, boot			sonnet
+m03	Mon 9	done	full scan: bar and menus, both moods, nothing in the old style	Mon 09 Nov 00:34	kit both moods: bar, launcher, quick, Super+U tabs 1-3 seen; one grammar (kanagu on panels, hairline on windows per design-system §4); no old-style leftovers; static grep: no hard-coded hex, no wofi/rofi in bin menus	sonnet
+m04	Mon 9	now	full scan: lock, greeter, saver, notices, OSD, boot			sonnet
 m05	Mon 9	todo	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents			sonnet
 m06	Mon 9	todo	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat			sonnet
 m07	Mon 9	todo	the scan's fixes			sonnet
