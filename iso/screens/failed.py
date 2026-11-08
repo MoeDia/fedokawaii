@@ -42,7 +42,7 @@ def main():
         why += wrap(r)
     if why:
         lines += [""] + why[:8]
-    message_page(s, "cross", "the install failed", lines + ["", "any key turns the PC off"])
+    message_page(s, "cross", "the install failed", lines, [("any key", "turns the PC off")])
     while s.key(None) is None:
         pass
     power_off()

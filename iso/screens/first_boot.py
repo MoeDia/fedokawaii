@@ -16,7 +16,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from console import ACCENT_TEXT, MUTED, TEXT, WIDTH, G, Screen, message_page, restart, wrap  # noqa: E402
+from console import ACCENT_TEXT, MUTED, TEXT, WIDTH, G, Screen, message_page, page_top, restart, wrap  # noqa: E402
 
 STATE = "/var/lib/fedokawaii"
 TOOLKIT = "/usr/local/lib/fedokawaii"
@@ -61,11 +61,30 @@ def words_of(heading):
     return re.sub(r"\s*\(.*\)$", "", re.sub(r"^[0-9T][0-9.]*[a-z0-9]*\s+", "", heading)).strip()
 
 
+def stopped(s, tail):
+    """The page when setup stopped: its last lines that say why (tools/iso-render.py draws it)."""
+    why = [t for t in tail if "✘" in t or "!" in t[:6]][-4:] or tail[-4:]
+    lines = []
+    for t in why:
+        lines += wrap(re.sub(r"^(?:[0-9:]+\s+)?(?:[✘!]\s+)?", "", t))     # (no ✘ in the console's font)
+    lines = lines[:10]
+    if phase_done():
+        clean_up()
+        lines += ["", *wrap("Super+U, repair, sets this right from the desktop.")]
+        key = "restarts the PC into the login screen"
+    else:
+        key = "restarts the PC; setup carries on from there"
+    message_page(s, "cross", "setup stopped", lines, [("any key", key)])
+    while s.key(None) is None:
+        pass
+    restart()
+
+
 def main():
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     s = Screen(keys=False)
     total = total_steps()
-    top = max(1, (s.rows - s.head - 4) // 2)
+    top = page_top(s)
     head = top + s.head
 
     def page():
@@ -129,20 +148,7 @@ def main():
         return
     # setup stopped: its reason, and a restart carries on (setup.sh's own promise)
     s.close()
-    s = Screen()
-    why = [t for t in tail if "✘" in t or "!" in t[:6]][-4:] or tail[-4:]
-    lines = []
-    for t in why:
-        lines += wrap(re.sub(r"^[0-9:]+\s+", "", t))
-    if phase_done():
-        clean_up()
-        last = "any key restarts the PC into the login screen. Super+U, repair, sets this right."
-    else:
-        last = "any key restarts the PC; setup carries on from there."
-    message_page(s, "cross", "setup stopped", lines[:10] + ["", *wrap(last)])
-    while s.key(None) is None:
-        pass
-    restart()
+    stopped(Screen(), tail)
 
 
 if __name__ == "__main__":

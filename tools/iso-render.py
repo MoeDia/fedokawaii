@@ -69,9 +69,9 @@ def drain():
 
 def shot(name):
     drain()
-    im = Image.new("RGB", (COLS * W, ROWS * H))
+    im = Image.new("RGB", (COLS * W, term.lines * H))
     px = im.load()
-    for r in range(ROWS):
+    for r in range(term.lines):
         line = term.buffer[r]
         for c in range(COLS):
             ch = line[c]
@@ -131,32 +131,97 @@ page(lambda: form([("down", None)] * 4 + [("enter", None), ("", "form-4-zone-pic
 page(lambda: form([*[(c, None) for c in "moe"], ("tab", None), *[(c, None) for c in "hunter2!"], ("tab", None),
                    *[(c, None) for c in "hunter2!"], ("tab", None), ("enter", None), ("enter", None),
                    ("tab", None), ("tab", None), ("tab", None), ("tab", None), ("enter", "form-5-confirm")]))
-page(lambda: console.message_page(Shown(), "cross", "no network",
-                                  console.wrap("no cable: plug a network cable into this PC, then start again. "
-                                               "Wi-Fi is not part of the install.") + ["", "any key turns the PC off"])
-     and shot("msg-1-refusal"))
-page(lambda: console.message_page(Shown(), "cross", "the install failed",
-                                  console.wrap("the installation stopped. nvme0n1 was erased and holds a part of it; "
-                                               "nothing else on this PC was changed. start again from the stick.")
-                                  + ["", "any key turns the PC off"]) and shot("msg-2-failed"))
+# every message, through its own code (checks, refuse, confirm, failed, first boot): one key = its picture
+def checks(name, uefi=True, mib=30000, gpu="", ds=DISKS, net=None, dev=None):
+    import io
+    real = questions.os.path.isdir
+    questions.os.path.isdir = lambda d: uefi if d == "/sys/firmware/efi" else real(d)
+    questions.open = lambda *a, **k: io.StringIO(f"MemTotal: {mib * 1024} kB\n")
+    questions.gpu_problem, questions.disks = lambda: gpu, lambda: ds
+    questions.network_reason, questions.installed_disk = lambda: net, lambda: dev
+    try:
+        questions.checks(Shown([("", name)]))
+    finally:
+        questions.os.path.isdir = real
+        del questions.open
 
 
-def progress():
+page(lambda: checks("msg-a-uefi", uefi=False))
+page(lambda: checks("msg-b-memory", mib=3000))
+page(lambda: checks("msg-c-graphics", gpu="this PC has an NVIDIA card alone. fedokawaii is built on the open "
+                                          "drivers of AMD and Intel."))
+page(lambda: checks("msg-d-disk", ds=[("sda", "WD Blue SA510", 32017047552, "empty")]))
+page(lambda: checks("msg-e-network", net="no cable: no wired network is connected. fedokawaii installs from "
+                                         "the network, over a wire."))
+page(lambda: checks("msg-f-installed", dev="/dev/nvme0n1p3"))
+
+
+def confirm():
+    f = questions.Form(Shown([("", "msg-g-confirm")]), DISKS, GEO)
+    f.fields["disk"].value = f.disk_words(DISKS[0])
+    f.confirm()
+
+
+page(confirm)
+page(lambda: questions.refuse(Shown([("", "msg-h-stick")]), "cross", "this stick is damaged",
+                              "LiveOS/squashfs.img is not as it was written. no disk was touched. write it again."))
+page(lambda: questions.refuse(Shown([("", "msg-i-mirrors")]), "ethernet", "no answer",
+                              "no mirror of Fedora serves fedora-45 now. no disk was touched: start again in a while."))
+
+
+def failed():
+    import failed as fl
+    fl.Screen, fl.stop_progress, fl.power_off = lambda: Shown([("", "msg-j-failed")]), lambda: None, console.power_off
+    fl.ERASED = os.path.join(OUT, "erased")
+    with open(fl.ERASED, "w", encoding="ascii") as f:
+        f.write("nvme0n1")
+    fl.reason = lambda: ["DNF error: Error in POSTIN scriptlet in rpm package kernel-core"]
+    try:
+        fl.main()
+    finally:
+        os.remove(fl.ERASED)
+
+
+page(failed)
+
+
+def first_boot(name, done):
+    import first_boot as fb
+    fb.phase_done, fb.clean_up, fb.restart = lambda: done, lambda: None, console.restart
+    fb.stopped(Shown([("", name)]), ["12:04:31  ✔ fonts, icons, toolkit themes",
+                                     "12:09:02  ✘ niri: the build failed (exit 2)"])
+
+
+page(lambda: first_boot("msg-k-setup", False))
+page(lambda: first_boot("msg-l-setup-done", True))
+
+def progress(name, rows, lines, seconds):
     import progress as p
+    fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", rows, COLS, 0, 0))
+    term.resize(rows, COLS)
+    term.reset()
     s = Shown()
-    top = max(1, (s.rows - s.head - 6) // 2)
-    head = top + s.head
+    s._rows = rows
     st = p.State()
-    st.read("INFO anaconda: Installing mesa-dri-drivers-26.0.1-1.fc45.x86_64 (412/1180)")
+    for line in lines:
+        st.read("INFO anaconda: " + line)
+    top = p.top_of(s)
+    head = top + s.head
     s.clear()
     s.crest(top)
     s.heading(head, "download", "installing the base system")
-    s.at(head + 2, s.left, st.word, console.TEXT)
-    if st.count:
-        s.at(head + 2, s.left + console.WIDTH - len(st.count), st.count, console.MUTED)
-    s.meter(head + 4, s.left, int(st.percent), 100)
-    s.at(head, s.left, glyphs.G[p.FRAMES[0]], console.ACCENT_TEXT)
-    shot("progress-1")
+    p.stages(s, head + 2, st, 0)
+    p.under(s, head + 8, st, seconds)
+    shot(name)
+    fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
+    term.resize(ROWS, COLS)
 
 
-page(progress)
+PACKS = ["Downloading packages", "Downloading 1180 RPMs, 905.2 MiB / 905.2 MiB (100%) done.",
+         "Installing mesa-dri-drivers-26.0.1-1.fc45.x86_64 (412/1180)"]
+page(lambda: progress("progress-1", ROWS, ["Creating btrfs on /dev/nvme0n1p3"], 20))
+page(lambda: progress("progress-2", ROWS, ["Downloading packages",
+                                           "Downloading 1180 RPMs, 305.17 MiB / 905.2 MiB (33%) done."], 140))
+page(lambda: progress("progress-3", ROWS, PACKS, 610))
+page(lambda: progress("progress-4", ROWS, PACKS + ["Installing boot loader"], 1300))
+page(lambda: progress("progress-5-small", 23, PACKS, 610))

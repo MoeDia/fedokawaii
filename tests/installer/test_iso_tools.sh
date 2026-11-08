@@ -235,6 +235,24 @@ s.read("14:08:53,492 WARNING something else: Downloading 1 RPMs, 2 MiB / 4 MiB (
 assert s.word == "the toolkit", vars(s)
 PY
 
+case_ "the progress page's stages: the package at hand by its name, the time left from the pace, a stage's count gone with it"
+python3 -I -B - "$A" "$REPO" <<'PY' && _ok || _no "the stages"
+import os, sys
+sys.path[:0] = [os.path.join(sys.argv[1], "console"), os.path.join(sys.argv[2], "iso/screens")]
+import progress as p
+assert p.package("mesa-dri-drivers-26.0.1-1.fc45.x86_64") == "mesa-dri-drivers"
+assert p.package("NetworkManager.x86_64") == "NetworkManager"
+assert p.package("python3-libs-3.14.0-2.fc45.noarch") == "python3-libs"
+assert p.left(4, 600) == "" and p.left(50, 30) == "" and p.left(50, 600) == "about 10 min left"
+assert p.left(99.9, 61) == "under a minute left"
+s = p.State()
+s.read("INFO anaconda: Installing mesa-dri-drivers-26.0.1-1.fc45.x86_64 (412/1180)")
+assert (s.word, s.package, s.count) == ("the packages", "mesa-dri-drivers", "412 of 1180"), vars(s)
+s.read("INFO anaconda: Installing boot loader")
+assert (s.word, s.package, s.count) == ("the boot menu", "", ""), vars(s)
+assert p.STAGES.index(s.word) == 3 and p.ROWS == 11
+PY
+
 case_ "the kickstart's updates repository: a name of its own (Anaconda's dnf_manager.add_repository never enables again the system's \"updates\" it has just disabled: every package would come from the release tree)"
 has "$(cat "$REPO/iso/ks.cfg")" 'repo --name=fk-updates --metalink='
 lacks "$(cat "$REPO/iso/ks.cfg")" 'repo --name=updates'
@@ -293,6 +311,24 @@ row = min(ys) // 28 * 28
 icon = [y for y in range(row, row + 28) for x in range(456, 490) if f.getpixel((x, y)) != g]
 assert (min(ys) + max(ys)) == (min(icon) + max(icon)), (min(ys), max(ys), min(icon), max(icon))
 assert rule(f) == rule(p), ("the picker's heading moved", rule(f), rule(p))
+big, small = (Image.open(f"{d}/{n}.png").convert("RGB") for n in ("progress-3", "progress-5-small"))
+assert small.height == 23 * 28 and big.height == 38 * 28
+meter = lambda im: max(y for y in range(im.height) if im.getpixel((452, y)) == (0xf4, 0x7b, 0x58))
+assert meter(big) - rule(big) == meter(small) - rule(small), "the page under its heading differs by size"
+PY
+eq "$?" 0
+
+case_ "every message drawn through its own code: the crest on the form's row on every page, its keys under the words"
+python3 -I -B - "$TMP/render" <<'PY'
+import glob, sys
+from PIL import Image
+d = sys.argv[1]
+top = lambda im: min(y for y in range(im.height) for x in range(0, im.width, 4) if im.getpixel((x, y)) != im.getpixel((0, 0)))
+want = top(Image.open(f"{d}/form-1-start.png").convert("RGB"))
+pages = sorted(glob.glob(f"{d}/msg-*.png")) + sorted(glob.glob(f"{d}/progress-[1-4].png"))
+assert len(pages) == 16, len(pages)
+moved = [p for p in pages if top(Image.open(p).convert("RGB")) != want]
+assert not moved, moved
 PY
 eq "$?" 0
 

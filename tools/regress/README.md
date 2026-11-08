@@ -350,3 +350,5 @@ they break.
 | r28-rm01 r28-rm02 | the RAM tests (stressapptest, memtester) on this PC | record: measurements; o02 holds the fault they found |
 | r28-su08 | the ISO's twin build, blocked behind o02 (the RAM fault) | record: no build yet; t02 builds it |
 | r28-su10 | the installer's cursor row has yubi; pickers keep the form's head and heading row | tests/installer/test_iso_tools.sh "the form drawn (tools/iso-render.py): yubi on the cursor row" |
+| r28-su10b | the installer's progress page: five stages one a row, the package at hand, the time left; the same page with and without the head | tests/installer/test_iso_tools.sh "the progress page's stages" |
+| r28-su10c | every installer message drawn through its own code; the head on one row on every page; keys in their own grammar | tests/installer/test_iso_tools.sh "every message drawn through its own code" |

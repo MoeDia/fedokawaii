@@ -17,7 +17,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from console import (ACCENT, ACCENT_TEXT, FAINT, MUTED, ON_SELECT, SELECT, STRONG, TEXT, WIDTH, G, Screen,  # noqa: E402
-                     message_page, power_off, restart, run, stop_progress, wrap)
+                     message_page, page_top, power_off, restart, run, stop_progress, wrap)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_DISK_GB = 60
@@ -31,8 +31,7 @@ SYSTEM_NAMES = {"root", "bin", "daemon", "adm", "lp", "sync", "shutdown", "halt"
 
 def refuse(s, icon, title, text):
     stop_progress()
-    lines = wrap(text) + ["", "any key turns the PC off"]
-    message_page(s, icon, title, lines)
+    message_page(s, icon, title, wrap(text), [("any key", "turns the PC off")])
     while s.key(None) is None:
         pass
     power_off()
@@ -136,7 +135,7 @@ def network_reason(wait=30):
 
 def wait_page(s, icon, words):
     """A page with one thing going on: the crest, its heading; the row under it for a meter."""
-    top = max(1, (s.rows - s.head - 2) // 2)
+    top = page_top(s)
     head = top + s.head
     s.clear()
     s.crest(top)
@@ -248,8 +247,8 @@ def checks(s):
     dev = installed_disk()
     if dev:
         message_page(s, "check", "fedokawaii is installed on this PC",
-                     wrap(f"{dev} already holds it. take out the stick and restart.") +
-                     ["", "enter  restart", "i      install again, erasing it"])
+                     wrap(f"{dev} already holds it. take out the stick and restart."),
+                     [("enter", "restart"), ("i", "install again, erasing it")])
         while True:
             k = s.key(None)
             if k == "enter":
@@ -365,7 +364,7 @@ class Form:
         for f in rows:
             self.fields[f.key] = f
         self.cur = 0
-        self.top = max(0, (s.rows - s.head - 2 - len(rows) - 4) // 2)
+        self.top = page_top(s)
         self.msg = ""
 
     @staticmethod
@@ -581,8 +580,8 @@ class Form:
     def confirm(self):
         s = self.s
         word = self.fields["disk"].value
-        lines = wrap(f"everything on {word} will be erased.") + ["", "enter  install", "esc    back"]
-        message_page(s, "drive", "this disk", lines)
+        message_page(s, "drive", "this disk", wrap(f"{word}: everything on it will be erased."),
+                     [("enter", "install"), ("esc", "back")])
         while True:
             k = s.key(None)
             if k == "enter":
