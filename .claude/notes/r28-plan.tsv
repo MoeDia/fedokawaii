@@ -256,8 +256,9 @@ m04	Mon 9	done	full scan: lock, greeter, saver, notices, OSD, boot	Mon 09 Nov 00
 m04b	Mon 9	todo	shoot notice (mako in the kit), lock, greeter, saver, boot splash in both moods			sonnet
 m05	Mon 9	done	full scan: TUI apps: yazi, notes, to-do, books, clipboard, calculator, help, torrents	Mon 09 Nov 00:37	kit tui 100x30, both moods: calc drew header only (dark), help light blank at 3 s wait, books/notes drew; no hard-coded hex in kawa-{books,calc,clip,help,notes,torrents}; yazi, clipboard, torrents not shot: see m05b	sonnet
 m05b	Mon 9	todo	shoot yazi, clip, torrents, and help/calc with --tui-wait 8 and keys, both moods			sonnet
-m06	Mon 9	now	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat			sonnet
-m07	Mon 9	todo	the scan's fixes			sonnet
+m06	Mon 9	done	full scan: chess, typing, learning, inventory, Syncplay, Helium, Stoat	Mon 09 Nov 00:37	static only: no hard-coded hex in kawa-{chess,typing,learn,inventory}; Syncplay/Helium/Stoat have no kawa script (theme.sh/screen.sh only); nothing rendered: see m06b	sonnet
+m06b	Mon 9	todo	shoot chess, typing, learning, inventory, Syncplay, Helium, Stoat in the kit, both moods			sonnet
+m07	Mon 9	now	the scan's fixes			sonnet
 m08	Mon 9	todo	the 17 bugs of round 27 re-verified in the VM or headless, one ledger line each		plan.md T51	sonnet
 m09	Mon 9	todo	tools/regress/run.sh and fedokawaii selftest --sandbox clean in the VM			haiku
 m10n	Mon 9	todo	network: tools/portscan.sh and tools/net-proof.sh against the VM			sonnet
