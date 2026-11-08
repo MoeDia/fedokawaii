@@ -207,8 +207,8 @@ d1d	Sat 7	todo	the demon and angel out with the old lock (d1c's rest): the saver
 sa32	Sat 7	todo	motion performance measured on the real GPU headless: workspace moves and window spawns, dwl's frame log, before and after numbers in the ledger			sonnet
 sa33	Sat 7	todo	a clean-install smoke of main in the Fedora 45 VM: Friday and Saturday's work whole		one VM at a time	haiku
 d1e	Sat 7	todo	the boot splash read by real plymouth, in the VM of sa33's install: head.png, its blood past the half, the words and line in place, no script error; the installer's crest in the ISO's VM		d1c could not run plymouth here (it would wake the screen)	sonnet
-su01	Sun 8	now	repo: the target structure on one page: every top folder, what belongs where, what goes; nothing moved yet			sonnet
-su02	Sun 8	todo	repo: lib/ compartmentalised: what belongs together combined, better names, duplicates folded			sonnet
+su01	Sun 8	done	repo: the target structure on one page: every top folder, what belongs where, what goes; nothing moved yet	Sun 8 Nov 12:15		sonnet
+su02	Sun 8	now	repo: lib/ compartmentalised: what belongs together combined, better names, duplicates folded			sonnet
 su03	Sun 8	todo	repo: bin/ and system/: dead or retired scripts out, names clean and intentional			sonnet
 su04	Sun 8	todo	repo: tools/ pruned, lane and round scaffolding gone from the product's way; tests grouped			sonnet
 su05	Sun 8	todo	repo: .claude/notes reduced to what stays useful, the rest archived; README clear			haiku
