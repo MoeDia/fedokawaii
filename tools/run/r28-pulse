@@ -14,6 +14,14 @@ fix(){ echo "$(date '+%a %d %H:%M') $*" >> "$LOG"; }
 for u in r28-track r28-dark; do systemctl --user is-active -q "$u" || { systemctl --user restart "$u"; fix "restarted $u"; }; done
 if [ ! -e "$S/hold" ] && ! systemctl --user is-active -q r27-lane-conductor; then
   systemctl --user enable --now r27-lane-conductor 2>/dev/null; fix "restarted the run (r27-lane-conductor)"; fi
+# S36: the conductor must never idle: no pass alive (claude -p / r27-nonstop-*) and no transcript for 45 min => stop the stray claude-r27.service, restart the conductor
+if [ ! -e "$S/hold" ] && systemctl --user is-active -q r27-lane-conductor \
+   && ! pgrep -f '^claude -p' >/dev/null \
+   && ! systemctl --user list-units --state=active --no-legend --plain 'r27-nonstop-*' 'r27-bulk-*' | grep -q . \
+   && [ -z "$(find "$HOME/.claude/projects" -name '*.jsonl' -mmin -45 2>/dev/null | head -1)" ]; then
+  systemctl --user is-active -q claude-r27.service && systemctl --user disable --now claude-r27.service 2>/dev/null
+  systemctl --user restart r27-lane-conductor; systemctl --user enable r27-lane-conductor 2>/dev/null
+  fix "conductor idle with no pass for 45 min: stopped claude-r27.service if active, restarted the conductor"; fi
 active=$(find "$HOME/.claude/projects" -name '*.jsonl' -mmin -45 2>/dev/null | head -1)
 for p in $(pgrep -f '^claude -p'); do
   a=$(ps -o etimes= -p "$p" | tr -d ' ')

@@ -1,4 +1,5 @@
 [Unit]
+# S36: no [Install]: this unit can never be enabled again; only the conductor starts main (r27-nonstop-*)
 Description=fedokawaii round 27: Claude Code, on its own until done (tools/start.sh)
 After=default.target
 
@@ -9,6 +10,3 @@ Environment=PATH=/home/dia/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/bin/bash /home/dia/repos/fedokawaii/tools/claude-loop.sh
 Restart=on-failure
 RestartSec=60
-
-[Install]
-WantedBy=default.target
