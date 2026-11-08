@@ -6,8 +6,8 @@ sits in its syllabus day and part; what it needs is taught before it (or in Part
 with both lessons is 25 to 30 minutes; Part 2's runs replayed in day order from an empty dojo each fail
 before their own steps and pass after; every ask's proof passes from REPO's root, and its answer is
 accepted as itself; a standard-2 lesson's example (sb04) runs and prints its ```output exactly: its
-```python fences joined run by python3, its ```bash fences by bash, its ```sql by psql in a fresh PostgreSQL
-(dojo-standin/sql), in an empty folder; a Part 1 example of
+```python fences joined run by python3 (in a fresh PostgreSQL in the dojo's image when they import psycopg), its
+```bash fences by bash, its ```sql by psql in a fresh PostgreSQL (dojo-standin/sql), in an empty folder; a Part 1 example of
 ```keys (a key pressed, what appears) is held by the lesson's ask proof instead, a Part 2 one always runs.
 """
 import os
@@ -58,9 +58,13 @@ def example(path, lid, part):
         return (part == 1 and any(info == "keys" for info, _ in found), "no ```python, ```bash, ```rust or ```sql to run")
     if len(kinds) > 1:
         return False, "one language an example"
+    kind, source = kinds.pop(), "".join(b for _, b in code)
+    run = RUNS[kind]
+    if kind == "python" and re.search(r"^import psycopg\b", source, re.M):  # needs the box's PostgreSQL
+        run = RUNS["sql"] + ["python3", "-I", "-B", "-"]
     with tempfile.TemporaryDirectory(prefix="example-") as where:
         try:
-            p = subprocess.run(RUNS[kinds.pop()], input="".join(b for _, b in code), cwd=where,
+            p = subprocess.run(run, input=source, cwd=where,
                                capture_output=True, text=True, timeout=30)
         except subprocess.TimeoutExpired:
             return False, "ran over 30 s"

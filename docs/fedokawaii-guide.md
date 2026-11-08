@@ -15752,7 +15752,7 @@ The order below suits this desktop: each step uses what you learnt in the one be
 |---|---|---|---|---|
 | 1 | **bash** (the shell) | gluing programs together; most of this desktop | half of all developers use it (48.7 %, 2025 survey); every server and container speaks it | `~/.bashrc.d/local.sh`, then `bin/kawa-weather` in your working copy |
 | 2 | **Python** | data, AI and machine learning, automation, web back ends | first in IEEE Spectrum, overall and for jobs; the language of AI libraries | `tools/build-themes.py` — the palettes are a Python table |
-| 3 | **SQL** | asking questions of data kept in tables | second most used in 2026 (58 %); every company keeps its data in tables | Python's built-in `sqlite3`, below |
+| 3 | **SQL** | asking questions of data kept in tables | second most used in 2026 (58 %); every company keeps its data in tables | PostgreSQL in the dojo (`dojo db`), from Python with psycopg 3, below; the lessons' SQL track, days 57-68 |
 | 4 | **TypeScript** (and JavaScript) | web pages, web apps, tools that run in Node.js | the most used on GitHub (2025); types keep AI-written code honest | Node.js 24 is installed: it runs a `.ts` file directly |
 | 5 | one of **Rust** or **Go** | fast, safe programs; command-line tools; servers | Rust: the most admired language for years. Go: the language of containers and cloud tools | add `rust cargo` or `golang` to the manifest when you start (chapter 42) |
 | beside | **C**, only to read | dwl, the kernel, most of Linux | `config.h` is C; reading it is enough at first | `src/dwl/config.h` |
@@ -15777,13 +15777,14 @@ print(f"{now['temperature_2m']} °C in Sharjah")   # e.g. 31.4 °C in Sharjah
 ```
 
 ```python
-# 3. SQL, inside Python — save as ~/books.py, then: python3 ~/books.py
-import sqlite3
-db = sqlite3.connect(":memory:")  # a database that lives only while this runs
-db.execute("CREATE TABLE books (title TEXT, pages INTEGER)")
-db.executemany("INSERT INTO books VALUES (?, ?)", [("Kokoro", 248), ("Snow Country", 175)])
-for title, pages in db.execute("SELECT title, pages FROM books WHERE pages > 200"):
-    print(title, pages)           # Kokoro 248 — the one book over 200 pages
+# 3. SQL, from Python — save as ~/dojo/books.py, then in ~/dojo: dojo db && dojo run python3 books.py
+import psycopg                    # psycopg 3, in the dojo's box: PostgreSQL from Python
+with psycopg.connect() as db:     # the box's database; COMMIT when the block ends
+    db.execute("CREATE TEMP TABLE books (title text, pages int)")   # TEMP: gone at the end
+    for book in [("Kokoro", 248), ("Snow Country", 175)]:
+        db.execute("INSERT INTO books VALUES (%s, %s)", book)       # %s: values apart from the SQL
+    for title, pages in db.execute("SELECT title, pages FROM books WHERE pages > %s", (200,)):
+        print(title, pages)       # Kokoro 248 — the one book over 200 pages
 ```
 
 ```ts
@@ -15987,7 +15988,7 @@ Reliable, free and kept up to date. Official documentation comes first.
 | git | *Pro Git* (free) · `man git-commit` | git-scm.com/book |
 | Python | the official tutorial | docs.python.org/3/tutorial |
 | regular expressions | Python's *Regular Expression HOWTO* | docs.python.org/3/howto/regex.html |
-| SQL | SQLite's language reference · PostgreSQL's tutorial | sqlite.org/lang.html · postgresql.org/docs/current/tutorial.html |
+| SQL | PostgreSQL's tutorial and SQL commands · psycopg 3's documentation | postgresql.org/docs/current/tutorial.html · psycopg.org/psycopg3/docs |
 | TypeScript | the TypeScript Handbook | typescriptlang.org/docs/handbook |
 | JavaScript and the web | MDN Web Docs | developer.mozilla.org |
 | Rust | *The Rust Programming Language* | doc.rust-lang.org/book |
@@ -16010,7 +16011,7 @@ thing.
 | 2 | a script in `~/.local/bin` that tells you the free space on `/` and `~` — §25.6 writes it with you | arguments, `if`, pipes, exit status |
 | 3 | a new key in `config.h`: **Super+Shift+B** opens Helium in a private window — the same cycle as the gaps in §42.4 | reading C, rebuild and apply |
 | 4 | a bar module that shows how many updates wait (`dnf check-update -q | wc -l`, every hour) | waybar's JSON, signals, a helper script |
-| 5 | a Python script that keeps each day's weather in an SQLite file and prints the week | Python, JSON from an API, SQL |
+| 5 | a Python script that keeps each day's weather in the dojo's PostgreSQL (psycopg 3) and prints the week | Python, JSON from an API, SQL |
 | 6 | a small TypeScript tool that turns your notes' headings into a table of contents | types, Node.js, reading files |
 | 7 | the same disk-space tool from step 2, in Rust or Go | compiling, a type system, a package manager |
 

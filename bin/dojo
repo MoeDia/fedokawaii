@@ -36,6 +36,7 @@ RELEASE=$(. /etc/os-release 2>/dev/null; echo "${VERSION_ID:-45}")
 BASE=${DOJO_BASE:-registry.fedoraproject.org/fedora:$RELEASE}
 IMAGE=localhost/dojo:f$RELEASE
 PORTS=${DOJO_PORTS:-8000-8099}
+KIT=2  # the image's contents: one more each time the Containerfile gains a package (2: psycopg 3)
 
 die()  { echo "dojo: $*" >&2; exit "${2:-1}"; }
 say()  { echo "dojo: $*"; }
@@ -47,10 +48,10 @@ usage() { sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; }
 containerfile() {
   cat <<EOF
 FROM $BASE
-LABEL dojo=1
+LABEL dojo=1 dojo.kit=$KIT
 RUN dnf -y --setopt=install_weak_deps=False install \\
       bash gcc gcc-c++ make gdb valgrind libasan libubsan python3 python3-pytest uv \\
-      rust cargo clippy rustfmt git postgresql-server postgresql procps-ng findutils which \\
+      rust cargo clippy rustfmt git postgresql-server postgresql python3-psycopg3 procps-ng findutils which \\
       shellcheck ShellCheck tar gzip less nano \\
     && dnf clean all && rm -rf /var/cache/dnf
 ENV LANG=C.UTF-8
@@ -107,7 +108,11 @@ doctor() {
   need
   local fixed=0 bad=0
   [[ -d $DOJO_HOME ]] || { mkdir -p "$DOJO_HOME" && say "made ~/dojo (it was missing)"; fixed=1; }
-  if ! have_image; then say "the image is missing — building it"; build && fixed=1 || bad=1; fi
+  if ! have_image; then say "the image is missing — building it"; build && fixed=1 || bad=1
+  elif [[ $(podman image inspect -f '{{index .Labels "dojo.kit"}}' "$IMAGE" 2>/dev/null) != "$KIT" ]]; then
+    # an image from before a package was added (psycopg 3): built again, the box made from it (files and data are volumes)
+    say "the image predates psycopg — building it again"; podman rm -f "$NAME" >/dev/null 2>&1; build && fixed=1 || bad=1
+  fi
   # stale: stopped dojo containers other than ours, and dangling dojo images
   local stale; stale=$(podman ps -a --filter label=dojo=1 --filter status=exited --filter status=created --format '{{.Names}}' 2>/dev/null)
   if [[ -n $stale ]]; then mapfile -t _s <<<"$stale"; podman rm -f "${_s[@]}" >/dev/null 2>&1; say "removed stopped containers: ${stale//$'\n'/ }"; fixed=1; fi
