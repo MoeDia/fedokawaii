@@ -136,3 +136,42 @@ Syncplay
 - E38. Syncplay (watching together, kawa-together) stays the command-line client with mpv, no Qt GUI (the PySide6 package is 27 Qt modules). Right? assumed: yes, the TUI route.
 - E39. The server: always the public one, or one you host later? assumed: the public one; a room name is asked once and remembered.
 - E40. A shared-room name that is your username by default, or a random one? assumed: random, shown once so you can send it.
+
+## G. Batch 3: learning, Neovim, home, repo, ISO, updates (plan line m14)
+Each says what the run assumed; no answer leaves it standing. Numbers continue from E40.
+
+Learning
+- E41. Super+U's daily lessons: one new lesson a day plus a short review of the ones you missed? assumed: yes, never more than 15 minutes.
+- E42. A missed day: the streak resets, or it pauses and the lesson waits? assumed: it waits; nothing punishes a day off.
+- E43. Chess and typing practice: the difficulty follows your results by itself, or you choose it? assumed: follows by itself, and you can pin it.
+- E44. The Learn book and the Guide: updated by the run whenever behaviour changes, so they are always correct? assumed: yes (your standing rule).
+- E45. Lua track (for Neovim and the config): after the Neovim lessons, as its own track in the same Learning screen? assumed: yes.
+
+Neovim
+- E46. One config, minimal, no plugin manager beyond what the manifest lists; a plugin only where it earns its RAM? assumed: yes.
+- E47. Start time target under 50 ms with the colours following the desktop theme switch live? assumed: yes.
+- E48. Relative line numbers on, mouse off, system clipboard shared? assumed: relative on, mouse off, clipboard shared.
+- E49. LSP: only for languages you use (shell, Python, Lua, C), started on demand? assumed: yes.
+
+Home
+- E50. The home folder stays flat and quiet: no Desktop, Templates, Public or Music folders created by default? assumed: yes; only Downloads, Documents, Pictures, Videos and repos.
+- E51. Dotfiles live in the repo and apply copies them; nothing in home is a symlink into the repo? assumed: copies, so a moved repo never breaks the desktop.
+- E52. Screenshots go to ~/Pictures/Screenshots with a dated name, and a notice with a small preview? assumed: yes.
+
+Repo
+- E53. The repo stays on GitHub under MoeDia, branch main, no pull requests (you are the only owner)? assumed: yes.
+- E54. Branches r27 and pulse: remove after the run ends? assumed: r27 stays as the mirror until you say; pulse is deleted at T62.
+- E55. The licence: private notes stay in .claude/, and the repo carries one licence file (MIT) for your own code? assumed: MIT for your code; upstream patches keep their own licences.
+
+ISO
+- E56. The ISO is Fedora 45 Server minimal plus Fedokawaii, built with the project's own script, one image, no variants? assumed: yes.
+- E57. The ISO boots to the installer with the retro theme and asks only for disk, user name and password? assumed: yes; the password is typed by you and never stored.
+- E58. Secure Boot: the ISO boots with Fedora's signed shim as is? assumed: yes, nothing re-signed.
+- E59. After install, the first login shows the welcome sheet once (section C), then never again? assumed: yes.
+
+Updates
+- E60. dnf updates: you run fedokawaii update yourself, nothing updates in the background? assumed: yes, manual only.
+- E61. Before an update, a snapshot (Btrfs/LVM, whatever the install uses) and a rollback line printed afterwards? assumed: yes where the disk layout allows it.
+- E62. Kernel updates: keep the last two kernels only? assumed: yes (installonly_limit=2).
+- E63. After an update that touches dwl or wlroots, the bar shows a small mark "new session needed" until you log out and in? assumed: yes.
+- E64. A broken update (verify fails): repair offers the previous state first, never a half-way state? assumed: yes.
