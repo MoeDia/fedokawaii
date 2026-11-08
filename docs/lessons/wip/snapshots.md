@@ -3,16 +3,109 @@ id: snapshots
 title: An undo for the whole system
 part: 1
 minutes: 13
+needs: [copy-move-remove]
+standard: 2
 ---
+## remember
+```quiz
+q: Which command sends a file to the trash, so it can come back?
+a: gio trash
+```
+
+## example
+The system's list of saved moments, opened from the upkeep menu and closed again, with nothing changed.
+
+```keys
+Super+U          the upkeep menu opens on its system tab
+Tab  Tab         the snapshots tab: go back, and a file, back
+Enter            on go back: a window opens and asks your password
+your password    the list: a number, why it was taken, when
+Enter            nothing typed: finished, and nothing changed
+any key          the window closes
+```
+```output
+1     fedokawaii baseline         2 Nov 14:05
+41    dnf install htop            5 Nov 09:12
+57    before update 2026-11-07    7 Nov 21:30
+```
+
 ## idea
-A snapshot is a frozen copy of the system's files at one moment. It is made in an instant and takes room only for what changes after it, so the desktop makes them freely: one every hour, one before each update, one around every package change, and the first one, the baseline. If a change goes wrong, you go back to the state before it. Snapshots cover the system and your home, but not ~/downloads. They live on the same disk they protect, so they undo mistakes; they do not survive a dead disk (that is the next lesson).
+Every line in that list is a snapshot.
+
+```term snapshot
+a copy of a folder as it was at one moment, kept on the same disk
+```
+
+```term sudo
+runs one command as root, the system's own user, once you type your password
+```
+
+A snapshot is made in an instant. At first it takes no room at all: it shares every byte with the live files. Only what changes after it costs space.
+
+So the desktop makes them freely. The system gets one before each update, and a pair around every package change: before and after dnf install htop. The list shows only the before one. Your files get one every hour; those are under a file, back. The first one, the fedokawaii baseline, stays until you delete it, or until the next Fedora's baseline replaces it.
+
+If an update goes wrong, go back lets you pick the moment before it. The whole system becomes that moment at the next start. Your home stays as it is.
+
+Go back asks your password because only root may read the list or change the system.
+
+Two limits. ~/downloads is in no snapshot. And all of them live on the same disk they protect: they undo mistakes, not a dead disk. That is the next lesson.
 
 ## exercise
-Open a terminal and type snaps. Read the list: the number, the type (single, or a pre and post pair around one package change) and the description saying why each was taken. Find the line that says baseline, and the newest line. Then press Super+U and move to snapshots to see the same list in the menu. Only look; restoring is for a real bad update, and the menu asks twice before it does anything.
+Warm-up: Predict first. You save a film in ~/downloads, then delete it with rm. Can a snapshot bring it back? Write yes or no, and why.
+
+Real: Press [[Super+U]]: the upkeep menu opens. Press [[Tab]] twice: the snapshots tab, with two rows, go back and a file, back. Press [[Enter]] on go back: a window opens. Type your password and press [[Enter]]; nothing shows as you type. The list appears. Find the line that says fedokawaii baseline, and note its number. Find the newest line, at the bottom. Find a line that names a dnf command, and read its date. At "its number, or enter for none", press [[Enter]] with nothing typed. It says finished, and nothing has changed. Press any key: the window closes.
+
+Stretch: Choose and say why. An update at 10:00 broke the sound. At 10:30 you wrote a page in ~/notes. Which line do you pick in go back, and is the page safe?
+
+```hint
+Look at the idea again: one place is in no snapshot, and one place a go back never touches.
+```
+```hint
+The warm-up is no: ~/downloads is in no snapshot. In the stretch, pick before update with that day's date. The page is safe: go back leaves your home as it is.
+```
 
 ## check
 ```check
-ask: What do you type in a terminal to list the snapshots of the system?
-answer: snaps
-proof: grep -q 'snaps` is the desktop' docs/fedokawaii-guide.md
+ask: Which row on the snapshots tab of the upkeep menu lists the system's snapshots?
+answer: go back
+proof: grep -q 'e snapshots snapshots .*"go back"' configs/setup/fedokawaii
 ```
+
+## behind
+The disk here is Btrfs. Btrfs never writes over a piece of the disk a file uses: a change goes to a new piece. So a snapshot keeps pointing at the old piece, while the live file points at the new one. Nothing is copied, which is why it is instant.
+
+```picture
+<svg viewBox="0 0 400 120" role="img" aria-label="before a change the live file and the snapshot share one piece of the disk; after it the live file points at a new piece, the snapshot still at the old one">
+<g data-step="1"><text class="soft" x="8" y="14">before the change</text><rect class="line" x="8" y="22" width="96" height="24" rx="2"/><text class="ink" x="56" y="39" text-anchor="middle">live file</text><rect class="line" x="8" y="86" width="96" height="24" rx="2"/><text class="soft" x="56" y="103" text-anchor="middle">snapshot</text><rect class="line" x="124" y="54" width="76" height="24" rx="2"/><text class="ink" x="162" y="71" text-anchor="middle">40 rows</text><line class="line" x1="104" y1="34" x2="124" y2="62"/><line class="line" x1="104" y1="98" x2="124" y2="70"/></g>
+<g data-step="2"><text class="soft" x="216" y="14">after it</text><rect class="line" x="216" y="22" width="96" height="24" rx="2"/><text class="ink" x="264" y="39" text-anchor="middle">live file</text><rect class="line" x="216" y="86" width="96" height="24" rx="2"/><text class="soft" x="264" y="103" text-anchor="middle">snapshot</text><rect class="mark" x="320" y="22" width="76" height="24" rx="2"/><text class="mark" x="358" y="39" text-anchor="middle">30 rows</text><rect class="line" x="320" y="86" width="76" height="24" rx="2"/><text class="ink" x="358" y="103" text-anchor="middle">40 rows</text><line class="mark" x1="312" y1="34" x2="320" y2="34"/><line class="line" x1="312" y1="98" x2="320" y2="98"/></g>
+</svg>
+```
+
+Peek at the kind of disk under your home, and the numbers of its newest snapshots:
+
+```peek
+findmnt -no FSTYPE /home; ls /home/.snapshots | sort -n | tail -n 3
+```
+
+## mistakes
+- Keeping a file only in ~/downloads: no snapshot holds it.
+- Taking snapshots for a backup: a dead disk takes them along.
+- Fearing the list's question: a number only asks for yes next, and only yes changes the system.
+
+## quiz
+```quiz
+q: Which folder of your home is in no snapshot?
+a: ~/downloads
+q: When does the system go back to a snapshot you picked in go back: at once or at the next start?
+a: at the next start
+q: Which key opens the upkeep menu?
+a: Super+U
+```
+
+## next
+Next: backups, the copy on another disk that survives this one.
+
+## checked
+- The fedokawaii Guide §37, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- snapper(8), 0.13: http://snapper.io/manpages/snapper.html
+- Btrfs documentation (Subvolumes), 7.1: https://btrfs.readthedocs.io/en/latest/Subvolumes.html
