@@ -16,10 +16,17 @@ has "$out" $'git\t2.50\tFedora\t' "the installer's own means Fedora"
 has "$out" $'claude-code\t2.1.309\tits repository (claude-code)\t' "a vendor repository by its name"
 lacks "$out" "not-ours" "a package the manifest does not list"
 case_ "the pinned releases and ASOBI's programs"
-has "$out" $'yazi\t' "a pinned release"; has "$out" "github.com/sxyazi/yazi release" "its source"
+has "$out" $'yazi\t' "a pinned release"; has "$out" "GitHub sxyazi/yazi" "its source"
 has "$out" $'Steam\t-\tFlathub (in ASOBI)\tasobi' "a Flatpak of ASOBI"
 case_ "the aligned table and misuse"
-has "$("$INV")" "pinned; changes with the desktop" "the aligned form"
+has "$("$INV")" "pinned with the desktop" "the aligned form"
+case_ "every table fits the window (120 columns less the 2 the caller indents), the last column wrapped at words"
+for t in "" modified menus; do
+  w=$(KAWA_INVENTORY_WIDTH=80 "$INV" $t | LC_ALL=C.UTF-8 awk '{ if (length > x) x = length } END { print x + 0 }')
+  eq "$(( w <= 80 ))" 1 "kawa-inventory $t at 80 columns ($w)"
+done
+wrap=$(printf 'a\tb\tone two three four five six seven\n' | KAWA_INVENTORY_WIDTH=14 "$INV" --align)
+eq "$wrap" "$(printf '%s\n' 'a  b  one two' '      three' '      four' '      five six' '      seven')" "wrapped at words, under its column"
 case_ "what we changed and the menus of our own"
 mod=$("$INV" modified); has "$mod" "yazi" "a patched app"; has "$mod" "patched," "how"; has "$mod" "kawa-saver" "a program written here"
 men=$("$INV" menus); has "$men" "kawa-power" "a menu"; lacks "$men" "kawa-dwlstatus" "a script that only mentions menus"
