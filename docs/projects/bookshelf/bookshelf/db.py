@@ -1,5 +1,4 @@
 """Every SQL statement of the app. Values always go in as parameters, never into the text."""
-import psycopg
 
 SELECT = """
 SELECT b.id, b.title, a.name, b.pages, coalesce(max(r.page), 0)

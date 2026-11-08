@@ -10,7 +10,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from console import ACCENT_TEXT, MUTED, TEXT, WIDTH, G, Screen  # noqa: E402
+from console import ACCENT_TEXT, FAINT, MUTED, TEXT, WIDTH, G, Screen  # noqa: E402
 
 SYSLOG = "/tmp/syslog"
 FRAMES = ("hg-0", "hg-1", "hg-2", "hg-3", "hg-4")
@@ -26,7 +26,10 @@ WORDS = (("Creating ", "the disk"), ("Running pre-installation", "the disk"),
          ("Storing configuration", "the toolkit"))
 DOWN_RE = re.compile(r"Downloading \d+ RPMs?, ([\d.]+) (\w+) / ([\d.]+) (\w+) \((\d+)%\)")
 UNIT = {"B": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3}
-PACK_RE = re.compile(r"(?:Installing|Configuring|Verifying) .*\((\d+)/(\d+)\)")
+PACK_RE = re.compile(r"(?:Installing|Configuring|Verifying) (\S+) .*\((\d+)/(\d+)\)")
+NEVRA_RE = re.compile(r"(.+?)-\d[^-]*-[^-]+$")        # name-version-release, the arch already off
+STAGES = ("the disk", "the packages", "the system", "the boot menu", "the toolkit")
+ROWS = 11                        # the page under its heading: the stages, the meter, its line, the stuck line
 
 
 def lines_since(pos):
@@ -43,9 +46,24 @@ def human(n):
     return f"{n / 1024 ** 3:.1f} GB" if n >= 1024 ** 3 else f"{round(n / 1024 ** 2)} MB"
 
 
+def package(nevra):
+    """mesa-dri-drivers-26.0.1-1.fc45.x86_64 → mesa-dri-drivers."""
+    base = nevra.rsplit(".", 1)[0] if nevra.rsplit(".", 1)[-1] in ("x86_64", "noarch", "i686") else nevra
+    m = NEVRA_RE.match(base)
+    return m.group(1) if m else base
+
+
+def left(percent, seconds):
+    """Time left from the pace so far, in words; none until the pace means something."""
+    if percent < 5 or seconds < 60:
+        return ""
+    minutes = round(seconds * (100 - percent) / percent / 60)
+    return "under a minute left" if minutes < 1 else f"about {minutes} min left"
+
+
 class State:
     def __init__(self):
-        self.word, self.count, self.percent = "the disk", "", 0
+        self.word, self.count, self.percent, self.package = "the disk", "", 0, ""
 
     def read(self, line):
         said = line.split("INFO anaconda:", 1)
@@ -62,39 +80,79 @@ class State:
             return
         m = PACK_RE.search(said)
         if m:
-            self.word = "the packages"
-            self.count = f"{m.group(1)} of {m.group(2)}"
-            self.percent = DOWNLOAD + (INSTALL - DOWNLOAD) * int(m.group(1)) / max(int(m.group(2)), 1)
+            self.word, self.package = "the packages", package(m.group(1))
+            self.count = f"{m.group(2)} of {m.group(3)}"
+            self.percent = DOWNLOAD + (INSTALL - DOWNLOAD) * int(m.group(2)) / max(int(m.group(3)), 1)
             return
         for key, words in WORDS:
             if key in said:
-                self.word, self.count = words, ""
+                if words != self.word:
+                    self.count = ""
+                self.word, self.package = words, ""
                 if words in ("the system", "the boot menu", "the toolkit"):
                     step = ("the system", "the boot menu", "the toolkit").index(words)
                     self.percent = max(self.percent, INSTALL + 3 * step)
                 return
 
 
+def stages(s, row, state, frame):
+    """The five steps, one a row: done ✓ muted, the one at work its hourglass turning and its words in text with
+    its count at the right edge, what is still to come faint (§9, §5)."""
+    at = STAGES.index(state.word)
+    for i, name in enumerate(STAGES):
+        s.clear_row(row + i, s.left, WIDTH)
+        if i < at:
+            s.at(row + i, s.left + 1, G["check"], MUTED)
+            s.at(row + i, s.left + 4, name, MUTED)
+        elif i == at:
+            s.at(row + i, s.left + 1, G[FRAMES[frame % len(FRAMES)]], ACCENT_TEXT)
+            s.at(row + i, s.left + 4, name, TEXT)
+            if state.count:
+                s.at(row + i, s.left + WIDTH - len(state.count), state.count, MUTED)
+        else:
+            s.at(row + i, s.left + 4, name, FAINT)
+
+
+def turn(s, row, state, frame):
+    """Only the hourglass, each step: nothing else on the page is written again."""
+    s.at(row + STAGES.index(state.word), s.left + 1, G[FRAMES[frame % len(FRAMES)]], ACCENT_TEXT)
+
+
+def under(s, row, state, seconds):
+    """The meter, and under it the package at hand (left) and the time left (right)."""
+    s.meter(row, s.left, int(state.percent), 100)
+    s.clear_row(row + 1, s.left, WIDTH)
+    late = left(state.percent, seconds)
+    room = WIDTH - len(late) - 2
+    name = state.package if len(state.package) <= room else ""
+    s.at(row + 1, s.left, name, MUTED)
+    s.at(row + 1, s.left + WIDTH - len(late), late, MUTED)
+
+
+def top_of(s):
+    return max(1, (s.rows - s.head - ROWS) // 2)
+
+
 def main():
     s = Screen(keys=False)
-    top = max(1, (s.rows - s.head - 6) // 2)
-    head = top + s.head
     state = State()
     pos = 0
     drawn = None
     frame = 0
-    moved = time.monotonic()
+    began = moved = time.monotonic()
     said = False
 
     def page():
+        top = top_of(s)
         s.clear()
         s.crest(top)
-        s.heading(head, "download", "installing the base system")
+        s.heading(top + s.head, "download", "installing the base system")
+        return top + s.head
 
-    page()
+    head = page()
     while True:
         if s.undressed():
-            page()
+            head = page()
             drawn = None
         text, pos = lines_since(pos)
         for line in text.splitlines():
@@ -103,19 +161,17 @@ def main():
             moved = time.monotonic()
             if said:
                 said = False
-                s.clear_row(head + 6, s.left - 1, WIDTH + 2)
+                s.clear_row(head + 10, s.left - 1, WIDTH + 2)
         elif not said and time.monotonic() - moved > STUCK:
             said = True
-            s.at(head + 6, s.left, "nothing moved for 15 minutes. hold the power button, then start again.", MUTED)
-        now = (state.word, state.count, int(state.percent))
+            s.at(head + 10, s.left, "nothing moved for 15 minutes. hold the power button, then start again.", MUTED)
+        late = left(state.percent, time.monotonic() - began)
+        now = (state.word, state.count, int(state.percent), state.package, late)
         if now != drawn:
             drawn = now
-            s.clear_row(head + 2, s.left - 1, WIDTH + 2)
-            s.at(head + 2, s.left, state.word, TEXT)
-            if state.count:
-                s.at(head + 2, s.left + WIDTH - len(state.count), state.count, MUTED)
-            s.meter(head + 4, s.left, int(state.percent), 100)
-        s.at(head, s.left, G[FRAMES[frame % len(FRAMES)]], ACCENT_TEXT)
+            stages(s, head + 2, state, frame)
+            under(s, head + 8, state, time.monotonic() - began)
+        turn(s, head + 2, state, frame)
         frame += 1
         time.sleep(0.6)
 

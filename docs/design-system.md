@@ -710,8 +710,9 @@ the tiles of a group, 12 px between groups.
   own: Sumi UI ×2 as a font, a 14 × 28 cell, §7's grammar in those cells on a page 72 columns wide, centred:
   torii (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
   cursor, reaching one column beyond the page each side; what must be read at once in `text`, what is not
-  there yet in `faint`. One page for all the questions, one for the disk, one for each refusal; progress is a
-  word, a count at the right edge and a meter of cells, and the heading's icon is the hourglass, turning.
+  there yet in `faint`. One page for all the questions, one for the disk, one for each refusal; progress is the
+  five stages one a row (done ✓ `muted`, the one at work its hourglass turning, words `text`, its count at the right edge;
+  to come `faint`), a meter of cells, under it the package at hand (left) and the time left (right, from the pace).
 
 ## 10. The books and the lessons
 
