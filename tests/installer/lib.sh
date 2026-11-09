@@ -80,15 +80,17 @@ FK_INNER='set -e; W=$1; shift
   mount --bind "$W/sys/firmware" /sys/firmware; mount --bind "$W/sys/module" /sys/module
   for f in cpuinfo meminfo cmdline; do mount --bind "$W/proc/$f" "/proc/$f"; done
   # /dev: the few real nodes every program needs, and the fake machine'"'"'s render nodes and
-  # /dev/ntsync (character devices: /dev/null standing in)
+  # /dev/ntsync, i2c buses (character devices: /dev/null standing in; an i2c bus of mode 600 in
+  # the world: root'"'"'s alone, as with nobody logged in at the screen)
   mkdir -p "$W/.dev"; mount --rbind /dev "$W/.dev"; mount -t tmpfs -o mode=755 fkdev /dev
   for n in null zero full random urandom tty; do : >"/dev/$n"; mount --bind "$W/.dev/$n" "/dev/$n"; done
   ln -s /proc/self/fd /dev/fd; ln -s fd/0 /dev/stdin; ln -s fd/1 /dev/stdout; ln -s fd/2 /dev/stderr
   mkdir -p /dev/shm /dev/dri; mount -t tmpfs fkshm /dev/shm
   # terminals of its own (verify starts herdr on one): a devpts instance of the fake machine'"'"'s
   mkdir -p /dev/pts; mount -t devpts -o newinstance,ptmxmode=0666,mode=620 fkpts /dev/pts && ln -s pts/ptmx /dev/ptmx
-  for n in "$W"/dev/dri/* "$W"/dev/ntsync; do
-    [[ -e $n ]] || continue; t=/dev/${n#"$W"/dev/}; : >"$t"; mount --bind "$W/.dev/null" "$t"
+  for n in "$W"/dev/dri/* "$W"/dev/ntsync "$W"/dev/i2c-*; do
+    [[ -e $n ]] || continue; t=/dev/${n#"$W"/dev/}; : >"$t"
+    if [[ $(stat -c %a "$n") == 600 ]]; then chmod 600 "$t"; else mount --bind "$W/.dev/null" "$t"; fi
   done
   umount -l "$W/.dev"                       # (this machine'"'"'s /dev: no longer reachable from in here)
   if [[ -d /run/user && -d $W/runuser ]]; then mount --bind "$W/runuser" /run/user; fi

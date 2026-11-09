@@ -233,6 +233,16 @@ echo "Display 1"
 EOF
 chmod 755 "$W/usr/local/bin/ddcutil"
 V; has "$OUT" "✔  a monitor answers DDC/CI"
+mkdir -p "$W/dev"; : >"$W/dev/i2c-5"
+V; has "$OUT" "✔  a monitor answers DDC/CI"
+case_ "nobody logged in at the screen (the monitor's bus is root's alone): DDC/CI is not asked for, no false warning"
+chmod 600 "$W/dev/i2c-5"; rm -f "$W/usr/local/bin/ddcutil"; cat >"$W/usr/local/bin/ddcutil" <<'EOF'
+#!/bin/bash
+echo "Display 1"
+EOF
+chmod 755 "$W/usr/local/bin/ddcutil"
+V; has "$OUT" "a monitor answers DDC/CI — skipped: nobody is logged in at the screen"; lacks "$OUT" "no monitor answered DDC/CI" "✔  a monitor answers DDC/CI"
+rm -f "$W/dev/i2c-5"
 
 case_ "every screen dark (idle, the monitor's standby took the bar away): the bar's modules and the refresh are not asked for"
 back built; fkh procs "/usr/local/bin/dwl"

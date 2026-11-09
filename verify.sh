@@ -938,8 +938,14 @@ if pgrep -u "$TARGET_UID" -x dwl >/dev/null; then
     fi
     check "mako config loads"                          U env WAYLAND_DISPLAY="$WD" makoctl reload
   fi
-  # brightness over DDC/CI depends on the monitor having DDC/CI switched on in its own menu
-  if grep -q '^Display [0-9]' < <(U ddcutil detect --terse 2>/dev/null); then
+  # brightness over DDC/CI depends on the monitor having DDC/CI switched on in its own menu;
+  # the monitor's bus is the seat's logged-in user's (ddcutil's udev rule: uaccess): with nobody
+  # at the screen ddcutil only meets EACCES on every bus (and writes it to the journal)
+  ddc_seat=0
+  for b in /dev/i2c-[0-9]*; do [[ -e $b ]] && U test -r "$b" -a -w "$b" && { ddc_seat=1; break; }; done
+  if ! ((ddc_seat)) && compgen -G '/dev/i2c-[0-9]*' >/dev/null; then
+    info "a monitor answers DDC/CI — skipped: nobody is logged in at the screen (its bus is theirs)"
+  elif grep -q '^Display [0-9]' < <(U ddcutil detect --terse 2>/dev/null); then
     pass "a monitor answers DDC/CI (brightness control works)"
   elif compgen -G '/sys/class/backlight/*' >/dev/null && grep -qsx connected /sys/class/drm/card*-eDP-*/status; then
     pass "the laptop's own screen: brightness through its backlight"
