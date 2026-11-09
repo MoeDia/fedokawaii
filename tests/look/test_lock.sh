@@ -193,7 +193,7 @@ eq "$(cat "$XDG_RUNTIME_DIR/kawa-screens")" off
 eq "$(( $(date +%s) - $(stat -c %Y "$XDG_RUNTIME_DIR/kawa-screens") < 60 ))" 1 "a new time on the note: the module answers it again"
 rm "$XDG_RUNTIME_DIR/kawa-screens"; rc 1 kawa-lock --screens on
 eq "$(ls "$XDG_RUNTIME_DIR/kawa-screens" 2>/dev/null)" "" "no note made where none was"
-called '^logger -t kawa-lock -- screens on failed \(wlopm\)$'
+called '^logger -t kawa-lock -- screens on failed \(wlopm: .*\)$'
 case_ "the module (the scene, the wake guard) missing: it still locks, and says what to repair"
 setup; rm "$MOD"
 rc 0 kawa-lock; eq "$(locks)" 1

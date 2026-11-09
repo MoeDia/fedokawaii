@@ -78,12 +78,12 @@ keep() {
 screens() {
   if [[ $1 == off ]]; then
     echo off >"$run/kawa-screens"; say "screens off"; wlopm --off '*'
-  elif wlopm --on '*'; then
+  elif err=$(wlopm --on '*' 2>&1); then
     echo "${2:-on}" >"$run/kawa-screens"; say "screens ${2:-on}"
     setsid -f kawa-display --monitor </dev/null >/dev/null 2>&1   # (the monitor's own menu, and its level to the bar)
   else
     touch -c "$run/kawa-screens"                # (still "off", noted anew: the lock's next input tries again)
-    say "screens on failed (wlopm)"; return 1
+    say "screens on failed (wlopm: ${err//$'\n'/ })"; return 1
   fi
 }
 case ${1:-} in
