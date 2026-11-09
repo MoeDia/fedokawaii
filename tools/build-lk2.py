@@ -48,6 +48,11 @@ WALK_D, WALK_AT, WALK_MS = 130, 1000, 600   # and from 1.0 s the view 130 px dow
 MX, MY, MW, MH = 6, 0, 42, 30          # the moon's box (dark): it drifts 5 px right and back, a pixel in 6 s
 MOON_DX, MOON_MS = (0, 1, 2, 3, 4, 5, 4, 3, 2, 1), 6000
 POOL_W, POOL_Y = 25, 90                # each lantern's light on the ground (dark), under its 9 px foot
+PINES, PY0, PY1 = (2, 150), 30, 78     # the two pines (lk-options' x), their crowns' rows: a strip each, swaying
+TIERS = ((3, 30), (6, 40), (9, 52), (12, 66))   # each tier's half-width and top row, the crown's top first
+SWAY = ((0, 0, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0), (1, 1, 1, 0), (1, 1, 0, 0), (1, 0, 0, 0),
+        (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0))   # a gust: the top bends a pixel first, then rests
+SWAY_MS = (190, 230)                   # the two out of step
 
 
 def rgba(pal, a, alpha):
@@ -69,7 +74,43 @@ class Lock(lk.Dmg):
             a[MY:MY + MH, MX:MX + MW] = sky[:, MX:MX + MW]
             self.sky = a.copy()
             a[:] = self.moon(0)
+        self.bare = self.ground()
+        for x in PINES:
+            self.pine(a, x, SWAY[0])
+            if self.mood == "dark":
+                self.pine(self.sky, x, SWAY[0])
         return a
+
+    def ground(self):
+        """lk-options' sky, hill, field and tufts with no pine: what a swaying crown uncovers"""
+        dark = self.mood == "dark"
+        yy, xx = np.mgrid[0:144, 0:160]
+        b = lk.bayer(144, 160)
+        a = np.where((yy - 8) / 46 > b, 2, 3).astype(np.uint8) if dark else np.zeros((144, 160), np.uint8)
+        hill = 50 + (np.sin(xx[0] / 9) * 4 + np.sin(xx[0] / 4.3 + 1) * 2).astype(int)
+        a[yy >= hill[None, :]] = 3 if dark else 1
+        a[yy >= 62] = 2 if dark else 0
+        a[(b < .18) & (yy >= 62) & ((xx * 7 + yy * 3) % 11 < 2)] = 3 if dark else 1
+        return a
+
+    def pine(self, a, x, sway):
+        """a pine's crown (lk-options' four tiers) with each tier sway[j] px downwind, on bare ground; in
+        the dark its edge lit a shade where the night hill (the crown's own shade) is behind it"""
+        a[PY0:PY1, max(x - 9, 0):x + 18] = self.bare[PY0:PY1, max(x - 9, 0):x + 18]
+        crown = np.zeros((144, 160 + 18), bool)       # (room for the right pine's clipped side)
+        for (w, y), dx in zip(TIERS, sway):
+            for r in range(12):
+                hw = w * r // 12
+                crown[y + r, max(x + 4 - hw + dx, 0):x + 5 + hw + dx] = True
+        crown = crown[:, :160]
+        a[crown] = 3
+        if self.mood == "dark":                        # the edge against the night hill lit a shade
+            bare3 = np.zeros((146, 162), bool)
+            bare3[1:-1, 1:-1] = ~crown & (self.bare == 3)
+            near = bare3[:-2, 1:-1] | bare3[2:, 1:-1] | bare3[1:-1, :-2] | bare3[1:-1, 2:]
+            a[crown & near] = 2
+        for (w, y), dx in zip(TIERS, sway):
+            lk.put(a, np.ones((1, 3), bool), x + 3 + dx, y + 3, 2)
 
     def moon(self, f):
         """the scene with the moon at frame f: its glow a dither of the sky's light shade round it, wider
@@ -113,7 +154,7 @@ class Lock(lk.Dmg):
         a = self.scene.copy()
         self.gate(a, ON - 1)
         for name, x, y, fr, _ in self.strips():
-            m = fr[0 if name == "moon" else 1]
+            m = fr[0 if name in ("moon", "pine0", "pine1") else 1]
             sub = a[y:y + m.shape[0], x:x + m.shape[1]]
             sub[m < 9] = m[m < 9]
         c = self.tanuki(**self.CELLS[12])     # (the right one's last pose)
@@ -206,6 +247,17 @@ class Lock(lk.Dmg):
         """name, its box in the Game Boy screen, frames, ms: what moves on its own"""
         dark = self.mood == "dark"
         out = []
+        crowns = np.zeros((144, 160), bool)
+        for i, x in enumerate(PINES):          # the pines in the wind: the crown's box, opaque where it moves
+            x0, x1 = max(x - 9, 0), min(x + 18, 160)
+            fr = []
+            for sw in SWAY:
+                a = self.scene.copy()
+                self.pine(a, x, sw)
+                fr.append(a[PY0:PY1, x0:x1])
+            moves = np.any([m != fr[0] for m in fr], 0)
+            crowns[PY0:PY1, x0:x1] |= moves | (fr[0] == 3)
+            out.append((f"pine{i}", x0, PY0, [np.where(moves, m, 9).astype(np.uint8) for m in fr], SWAY_MS[i]))
         if dark:                               # the moon, then the stars twinkling (where the sky is dark,
             fr = [self.moon(f)[MY:MY + MH, MX:MX + MW] for f in range(len(MOON_DX))]   # not round the moon)
             sky = self.sky[MY:MY + MH, MX:MX + MW]
@@ -213,7 +265,7 @@ class Lock(lk.Dmg):
             near[MY:MY + MH, MX:MX + MW] = np.any([m != sky for m in fr], 0)
             out.append(("moon", MX, MY, [np.where(near[MY:MY + MH, MX:MX + MW], m, 9).astype(np.uint8) for m in fr],
                         MOON_MS))
-            base = np.where(near, 0, self.scene[0:40])
+            base = np.where(near | crowns[0:40], 0, self.scene[0:40])   # (no star on a crown)
             fr = []
             for f in range(8):
                 m = np.full(base.shape, 9, np.uint8)
