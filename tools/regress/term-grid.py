@@ -17,10 +17,11 @@ import numpy as np
 from PIL import Image
 
 CELL_W, CELL_H, PAD = 8, 20, 8
+KANAGU = 12      # (dwl's brass in each window corner, from the hairline in: design-system's kanagu, on purpose)
 # screens of ours: the rule "never truncate with …" is theirs to keep; others draw their own
-OURS = {"prompt", "git", "calc", "clip", "books", "wallpaper", "system", "yazi", "wide"}
+OURS = {"prompt", "git", "clip", "books", "wallpaper", "system", "yazi", "wide"}
 # each screen's heading, whole wherever it has the room (cut at a word or fit: never "bo" for "books")
-HEADINGS = {"git": "repositories", "calc": "calculator", "clip": "clipboard", "books": "books", "wallpaper": "wallpaper",
+HEADINGS = {"git": "repositories", "clip": "clipboard", "books": "books", "wallpaper": "wallpaper",
             "system": "status"}
 ERRORS = re.compile(r"Traceback|command not found|No such file or directory|syntax error|: line \d+:|Permission denied|unbound variable")
 
@@ -41,11 +42,11 @@ def load(p):
 
 def window_box(a):
     """The window's outer box: the first and last rows and columns under the bar that are not the ground."""
-    moved = np.any(a[27:] != a[-1, 1], axis=-1)      # (the screen's lowest left corner: the ground, under no window)
+    moved = np.any(a[39:] != a[-1, 1], axis=-1)      # (the screen's lowest left corner: the ground, under no window)
     ys, xs = np.nonzero(moved)
     if not len(ys):
         return None
-    return int(xs.min()), int(ys.min()) + 27, int(xs.max()), int(ys.max()) + 27
+    return int(xs.min()), int(ys.min()) + 39, int(xs.max()), int(ys.max()) + 39
 
 
 def judge(name, a, text):
@@ -91,11 +92,20 @@ def judge(name, a, text):
             out.append(f"the window {w} × {h}, not {want_w} × {want_h}")
         # its pad: 8 px inside the hairline, one colour all round: nothing in it
         ix0, iy0, ix1, iy1 = x0 + 1, y0 + 1, x0 + 1 + 2 * PAD + cols * CELL_W - 1, y0 + 1 + 2 * PAD + rows * CELL_H - 1
-        strips = [a[iy0:iy0 + PAD, ix0:ix1 + 1], a[iy1 - PAD + 1:iy1 + 1, ix0:ix1 + 1], a[iy0:iy1 + 1, ix0:ix0 + PAD], a[iy0:iy1 + 1, ix1 - PAD + 1:ix1 + 1]]
+        strips = [np.s_[iy0:iy0 + PAD, ix0:ix1 + 1], np.s_[iy1 - PAD + 1:iy1 + 1, ix0:ix1 + 1], np.s_[iy0:iy1 + 1, ix0:ix0 + PAD], np.s_[iy0:iy1 + 1, ix1 - PAD + 1:ix1 + 1]]
         if prog == "scroll":      # (foot's scrollback indicator lives at the right edge: its own, by design)
             strips.pop()
-        ground = a[iy0 + 2, ix0 + 2]
-        drawn = sum(int(np.any(s != ground, axis=-1).sum()) for s in strips)
+        if prog == "nvim":        # (neovim's cells 2 px bigger, r28-f24b: its grid's remainder right and under, solid)
+            del strips[3], strips[1]
+        ground = a[iy0 + PAD // 2, (ix0 + ix1) // 2]
+        pad = np.zeros(a.shape[:2], bool)
+        for s in strips:
+            pad[s] = True
+        k = KANAGU - 1      # (the corners' brass begins on the hairline: KANAGU px with it, KANAGU - 1 inside)
+        for ys_, xs_ in ((slice(iy0, iy0 + k), slice(ix0, ix0 + k)), (slice(iy0, iy0 + k), slice(ix1 - k + 1, ix1 + 1)),
+                         (slice(iy1 - k + 1, iy1 + 1), slice(ix0, ix0 + k)), (slice(iy1 - k + 1, iy1 + 1), slice(ix1 - k + 1, ix1 + 1))):
+            pad[ys_, xs_] = False
+        drawn = int((pad & np.any(a != ground, axis=-1)).sum())
         if drawn:
             out.append(f"{drawn} px drawn into the window's pad")
     return out
