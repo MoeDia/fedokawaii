@@ -496,7 +496,36 @@ PY
 )
   eq "$out" "no gate ok" "$t"
 done
+case_ "his line as states (LK-2, lock-says.png): who, Caps Lock, wrong, right; the first is the scene's own line pixel for pixel, each one ground and one ink, inside the Game Boy's box"
+for t in dark light; do
+  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
+import sys
+import numpy as np
+from PIL import Image
+d = sys.argv[1]
+kv = {}
+for line in open(f"{d}/lock-scene.txt"):
+    w = line.split("#")[0].split()
+    if w: kv.setdefault(w[0], []).append(w[1:])
+x, y, w, h, n = map(int, kv["says"][0])
+assert n == 4, f"{n} lines, not 4"
+st = np.asarray(Image.open(f"{d}/lock-says.png").convert("RGB"))
+sc = np.asarray(Image.open(f"{d}/lock-scene.png").convert("RGB"))
+assert st.shape == (h, w * n, 3), f"the strip is {st.shape}"
+assert 160 < x and x + w < 320 and 63 < y and y + h < 207, "the line outside the Game Boy screen"
+assert (st[:, :w] == sc[y:y + h, x:x + w]).all(), "line 0 is not the scene's own"
+for i in range(n):
+    f = st[:, i * w:(i + 1) * w].reshape(-1, 3)
+    inks = {tuple(c) for c in f}
+    assert len(inks) == 2, f"line {i}: {len(inks)} inks"
+    assert (f[[0, -1]] == f[0]).all() and (st[[0, -1], i * w:(i + 1) * w] == f[0]).all(), f"line {i} touches its frame's edge"
+print("says ok")
+PY
+)
+  eq "$out" "says ok" "$t"
+done
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
+grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
 grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");' "$m" && _ok || _no "the module does not mark its windows"
 grep -q 'gtk_widget_set_opacity(win->window_box, 0);' "$m" && _ok || _no "gtklock's line could show for frames before the stylesheet hides it (master T20/1)"
 grep -q '"notify::secondary-icon-name", G_CALLBACK(no_icon)' "$m" && _ok || _no "gtklock's eye drawn (and loaded) on the line"

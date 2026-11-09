@@ -1,6 +1,6 @@
 // tools/vkbd.c — one virtual keyboard that lives as long as its stdin, for headless runs of X11 programs (wtype's
 // keyboard comes and goes with each key, and Xwayland never keeps up): "k NAME" a key, "c MODS NAME" with mods
-// (1 shift, 4 ctrl, 8 alt, 64 logo), "t TEXT" letters.
+// (1 shift, 4 ctrl, 8 alt, 64 logo), "t TEXT" letters, "L MODS" the locked ones (2 Caps Lock, 0 none: as its LED).
 #define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
@@ -41,6 +41,7 @@ int main(void){dpy=wl_display_connect(NULL);if(!dpy)return 1;struct wl_registry*
  while(fgets(l,sizeof l,stdin)){l[strcspn(l,"\n")]=0;int m=0,sh=0,c;char nm[128];
   if(l[0]=='k'&&sscanf(l,"k %127s",nm)==1){c=find(xkb_keysym_from_name(nm,0),&sh);if(c>0)tap(c,sh?1:0);else fprintf(stderr,"no key %s\n",nm);}
   else if(l[0]=='c'&&sscanf(l,"c %d %127s",&m,nm)==2){c=find(xkb_keysym_from_name(nm,0),&sh);if(c>0)tap(c,m|(sh?1:0));else fprintf(stderr,"no key %s\n",nm);}
+  else if(l[0]=='L'&&sscanf(l,"L %d",&m)==1){zwp_virtual_keyboard_v1_modifiers(kb,0,0,m,0);wl_display_roundtrip(dpy);}
   else if(l[0]=='t'&&l[1]==' '){for(char*q=l+2;*q;q++){c=find(xkb_utf32_to_keysym((unsigned char)*q),&sh);if(c>0)tap(c,sh?1:0);}}
  }
  return 0;}

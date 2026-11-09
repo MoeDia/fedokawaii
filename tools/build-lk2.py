@@ -3,7 +3,8 @@
 Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixel for pixel), the Game Boy
 screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
     build-lk2.py [OUT]          OUT/dark, OUT/light (OUT: configs/home/.local/share/fedokawaii, the shipped lock): lock-scene.png/.txt, lock-NAME.png strips,
-                                lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key)
+                                lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key),
+                                lock-says.png (his lines)
     build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
 Drawing and palettes from tools/lk-options.py (the option he picked), the scene re-centred."""
 import importlib.util
@@ -23,6 +24,8 @@ GX, GY = 160, 63                       # the Game Boy screen's top-left, centred
 TX, TY = 112, 66                       # the tanuki's head, in the Game Boy screen
 CX, CY, CW, CH = TX - 6, TY - 9, 28, 40  # his cell
 HEART_Y, PITCH, NSIGHT = 124, 8, 17
+SAYS = (lk.SAYS[0], "Whoa, CAPS LOCK!", lk.SAYS[1], lk.SAYS[2])   # his line: at rest, Caps Lock, wrong, right
+LX, LY, LW, LH = 6, 104, 148, 18       # the line's place in the box (the strip lock-says.png, a frame a line)
 
 
 def rgba(pal, a, alpha):
@@ -43,8 +46,17 @@ class Lock(lk.Dmg):
         a[101:141, 4:156] = 0
         a[102:140, 5:155] = 3
         a[103:139, 6:154] = 0
-        lk.text(a, lk.SAYS[0], 11, 106, 3)
+        lk.text(a, SAYS[0], 11, 106, 3)
         return a
+
+    def says(self):
+        """his lines, each the box's ground with its words: the module draws the one the state says"""
+        out = []
+        for t in SAYS:
+            a = np.zeros((144, 160), np.uint8)
+            lk.text(a, t, 11, 106, 3)
+            out.append(a[LY:LY + LH, LX:LX + LW])
+        return out
 
     def tanuki(self, perk=0, shake=0, bow=0, shut=False, tail=0, blink=False, staff=0):
         """one cell: the tanuki over a see-through ground (a value 9 = nothing)"""
@@ -132,7 +144,9 @@ class Lock(lk.Dmg):
                  "mark {0} {0} {0}".format(''.join(f'{v:02x}' for v in pal[3])),
                  "caps {0}".format(''.join(f'{v:02x}' for v in pal[1])),
                  "caret {0}".format(''.join(f'{v:02x}' for v in pal[3])),
-                 f"words {GY + 144 + 20} {GY + 144 + 34}", f"samurai {GX + CX} {GY + CY}"]
+                 f"words {GY + 144 + 20} {GY + 144 + 34}", f"samurai {GX + CX} {GY + CY}",
+                 f"says {GX + LX} {GY + LY} {LW} {LH} {len(SAYS)}   # lock-says.png: who, caps, wrong, right"]
+        Image.fromarray(np.concatenate([pal[m] for m in self.says()], 1)).save(d / "lock-says.png")
         looks = []
         for name, x, y, fr, ms in self.strips():
             hgt, wid = fr[0].shape

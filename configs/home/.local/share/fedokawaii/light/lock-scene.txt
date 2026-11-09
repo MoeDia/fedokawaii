@@ -9,5 +9,6 @@ caps 98a47c
 caret 1e281e
 words 227 241
 samurai 266 120
+says 166 167 148 18 4   # lock-says.png: who, caps, wrong, right
 anim flame0 177 146 3 2 4 140
 anim flame1 300 146 3 2 4 170

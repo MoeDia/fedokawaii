@@ -40,6 +40,11 @@
  *  the application's shutdown, ahead of gtklock's handler, for as long as its frames and no longer).
  *  One timer, a frame's own time: nothing wakes between frames, nothing at all with the screens dark.
  *
+ *  His line (r28 sa31b3, LK-2), only with `says X Y W H N` in lock-scene.txt: lock-says.png, N lines W × H
+ *  drawn at X Y over the scene's own, one shown by the state: "Welcome home!" while the right one plays,
+ *  "...not quite." for 1.9 s after a wrong one (or until the next key), "Whoa, CAPS LOCK!" while it is on,
+ *  "Who goes there?" else. Redrawn only when it changes.
+ *
  *  gtklock's own line stays for the keys, unseen from its
  *  first frame (its box at opacity 0; current/gtklock.css: window.kawa, no transitions), its
  *  words never shown. No date, no time, no keys: the scene is the lock. Anything the system
@@ -256,6 +261,8 @@ static struct {
 	ink ground, arms, core, corner, caps, caret;
 	cairo_surface_t *sam;                 /* the samurai's frames, row by row */
 	int sx, sy, scw, sch, scols;          /* his cell's top-left, its size, the frames in a row */
+	cairo_surface_t *says;                /* his lines: at rest, Caps Lock, wrong, right */
+	int lx, ly, lw, lh, ln;
 } S;
 
 #define STEP_US (48 * 1000)               /* a step of the wrong password's 240 ms */
@@ -372,6 +379,7 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "caret %15s", a) == 1) hexink(a, &S.caret);
 		else if (sscanf(line, "plate %d %d %d", &S.cx, &S.cy, &S.cr) == 3) ok |= 16;
 		else if (sscanf(line, "words %d %d", &S.wy0, &S.wy1) == 2) ok |= 32;
+		else if (sscanf(line, "says %d %d %d %d %d", &S.lx, &S.ly, &S.lw, &S.lh, &S.ln) == 5) ;
 		else if (sscanf(line, "samurai %d %d", &S.sx, &S.sy) == 2) samurai = TRUE;
 	}
 	fclose(f);
@@ -414,6 +422,12 @@ static gboolean scene_load(const char *dir)
 			S.marks = NULL;
 			return FALSE;
 		}
+	}
+	if (S.ln > 0 && S.lw > 0 && S.lh > 0) {   /* (read now: Caps Lock may be on at the first frame) */
+		g_snprintf(path, sizeof path, "%s/lock-says.png", dir);
+		S.says = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.says) != CAIRO_STATUS_SUCCESS)
+			cairo_surface_destroy(S.says), S.says = NULL;
 	}
 	return !samurai || sam_load(dir);
 }
@@ -584,6 +598,17 @@ static gboolean gate_keys(struct Window *win, GdkEventKey *ev)
 
 static gboolean life_load(gpointer data);
 static int sam, sam_f;                    /* the samurai's state, its frame */
+/* his line (lock-says.png): "Welcome home!" while the right one plays, "...not quite." for SAYS_WRONG_US
+ * after a failure (or until the next key), "Whoa, CAPS LOCK!" while it is on, else "Who goes there?" */
+#define SAYS_WRONG_US (1900 * 1000)
+static gint64 says_wrong;                 /* the failure's moment (µs, monotonic), 0 none */
+static guint says_src;
+static int says_line(gboolean caps)
+{
+	int i = sam == SAM_RIGHT && S.sam ? 3 : says_wrong ? 2 : caps ? 1 : 0;
+	return MIN(i, S.ln - 1);
+}
+static void says_redraw(void);
 
 static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 {
@@ -649,6 +674,16 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		struct spark *sp = &S.spark[i];
 		if (sp->live)
 			dot(cr, sp->px, sp->py, sp->age * 2 < sp->life ? &S.young : &S.old);
+	}
+	if (S.says) {
+		int i = says_line(gdk_keymap_get_caps_lock_state(gdk_keymap_get_for_display(gtk_widget_get_display(a))));
+		cairo_save(cr);
+		cairo_rectangle(cr, S.lx, S.ly, S.lw, S.lh);
+		cairo_clip(cr);
+		cairo_set_source_surface(cr, S.says, S.lx - i * S.lw, S.ly);
+		cairo_pattern_set_filter(cairo_get_source(cr), filter);
+		cairo_paint(cr);
+		cairo_restore(cr);
 	}
 	if (S.sam) {
 		int f = sam_st[sam].frame[sam_f];
@@ -718,6 +753,26 @@ static void redraw_all(int x, int y, int w, int h)
 {
 	for (GList *g = looks; g; g = g->next)
 		redraw(((struct look *)g->data)->area, x, y, w, h);
+}
+static void says_redraw(void)
+{
+	if (S.says)
+		redraw_all(S.lx, S.ly, S.lw, S.lh);
+}
+static gboolean says_end(gpointer data)
+{
+	(void)data;
+	says_src = 0, says_wrong = 0;
+	says_redraw();
+	return G_SOURCE_REMOVE;
+}
+static void says_back(void)               /* (a key after a failure: his question again) */
+{
+	if (!says_wrong)
+		return;
+	if (says_src)
+		g_source_remove(says_src);
+	says_end(NULL);
 }
 static guint life_rng = 2463534242u;
 static int life_rnd(int n)
@@ -792,6 +847,8 @@ static void sam_go(int state)
 {
 	if (!S.sam)
 		return;
+	if (state == SAM_RIGHT || sam == SAM_RIGHT)
+		says_redraw();
 	if (sam_src)
 		g_source_remove(sam_src);
 	sam = state, sam_f = 0;
@@ -882,7 +939,9 @@ static void scene_sleep(gboolean sleep)
 			g_source_remove(caret_timer);
 		if (sam_src)
 			g_source_remove(sam_src);
-		flame_timer = life_timer = caret_timer = sam_src = 0;
+		if (says_src)                     /* (back from dark: his question again) */
+			g_source_remove(says_src);
+		flame_timer = life_timer = caret_timer = sam_src = says_src = 0, says_wrong = 0;
 		return;
 	}
 	if (S.nflames)
@@ -920,6 +979,7 @@ static void on_changed(GtkEditable *e, gpointer data)
 	struct look *l = data;
 	int len = (int)gtk_entry_get_text_length(GTK_ENTRY(e));
 	if (len > l->typed) {                 /* (a key typed: its answer, also past the seventh) */
+		says_back();
 		l->flare = g_get_monotonic_time() + FLARE_US;
 		if (l->flare_src)                 /* (a key within the last one's flare: it ends later) */
 			g_source_remove(l->flare_src);
@@ -1022,6 +1082,11 @@ static void on_error(GObject *o, GParamSpec *p, gpointer data)   /* gtklock's er
 	if (!t || !*t)
 		return;
 	l->wrong = g_get_monotonic_time();
+	says_wrong = l->wrong;
+	if (says_src)
+		g_source_remove(says_src);
+	says_src = g_timeout_add(SAYS_WRONG_US / 1000, says_end, NULL);
+	says_redraw();
 	sam_trying = FALSE;
 	sam_go(SAM_WRONG);
 	if (!l->tick)
@@ -1034,6 +1099,7 @@ static void on_caps(GdkKeymap *k, gpointer data)
 	(void)k, (void)data;
 	for (GList *g = looks; g; g = g->next)
 		redraw_row(g->data);
+	says_redraw();
 }
 
 void on_activation(struct GtkLock *gtklock, int id)

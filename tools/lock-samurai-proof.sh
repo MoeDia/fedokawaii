@@ -62,6 +62,12 @@ ENTER_EOF
 # shellcheck disable=SC2046
 gcc -O1 -shared -fPIC -o "$W/mod/enter.so" "$W/mod/enter.c" $(pkg-config --cflags --libs gtk+-3.0)
 
+# Caps Lock really locked (wtype's Caps_Lock never locks it): tools/vkbd.c, a keyboard of its own
+wayland-scanner client-header "$repo/tools/protocols/virtual-keyboard-unstable-v1.xml" "$W/mod/vk-protocol.h"
+wayland-scanner private-code "$repo/tools/protocols/virtual-keyboard-unstable-v1.xml" "$W/mod/vk-protocol.c"
+# shellcheck disable=SC2046
+gcc -O1 -I"$W/mod" -o "$W/bin/vkbd" "$repo/tools/vkbd.c" "$W/mod/vk-protocol.c" $(pkg-config --cflags --libs wayland-client xkbcommon)
+
 # (the 5 s dark: only asked for, nothing to answer it here)
 printf '#!/bin/sh\nexit 0\n' >"$W/bin/kawa-lock"
 chmod +x "$W/bin/kawa-lock"
@@ -77,6 +83,7 @@ sleep 1.5
 wf-recorder -y -o HEADLESS-1 -c libx264rgb -p crf=0 -p preset=ultrafast -f "$W/rec.mkv" >"$W/rec.log" 2>&1 &
 r=$!
 sleep 3
+{ sleep 1; echo "L 2"; sleep 1; echo "L 0"; sleep .3; } | vkbd; sleep .5
 wtype -s 1000 -d 160 -- "abcdef"; sleep .6
 wtype -k BackSpace; sleep .3; wtype -k BackSpace; sleep .5
 wtype -d 110 -- "gh"; sleep .3
@@ -112,4 +119,20 @@ for i, f in enumerate(pick):
     sheet.paste(Image.open(f).convert("RGB").resize((960, 540), Image.NEAREST), (960 * (i % 3), 540 * (i // 3)))
 sheet.save(f"{W}/sheet.png")
 print(len(fr), "frames, sheet", f"{W}/sheet.png")
+# his line (lock-says.png) in each frame, as runs: which line, from which frame (the scene 4x at 0, 0)
+import numpy as np
+txt = open(f"{W}/art/lock-scene.txt").read().split("\n")
+says = [list(map(int, l.split()[1:6])) for l in txt if l.startswith("says ")]
+if says:
+    x, y, w, h, n = says[0]
+    st = np.asarray(Image.open(f"{W}/art/lock-says.png").convert("RGB"))
+    lines = [st[:, i * w:(i + 1) * w].repeat(4, 0).repeat(4, 1) for i in range(n)]
+    runs = []
+    for i, f in enumerate(fr):
+        a = np.asarray(Image.open(f).convert("RGB"))[4 * y:4 * (y + h), 4 * x:4 * (x + w)]
+        k = next((j for j, m in enumerate(lines) if (a == m).all()), "?")
+        if not runs or runs[-1][0] != k:
+            runs.append([k, i])
+    open(f"{W}/says.txt", "w").write("".join(f"line {k} from frame {i}\n" for k, i in runs))
+    print("says:", " ".join(f"{k}@{i}" for k, i in runs))
 SHEET_EOF
