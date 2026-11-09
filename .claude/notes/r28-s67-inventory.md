@@ -28,7 +28,8 @@ No "ELF header" line anywhere in the retained journal or dmesg: it is traced in 
   mako; the repo's patched mako (src/mako/mako.patch) is not installed here. Check in VM.
 - `xdg-desktop-portal-gtk: AT-SPI: … Failed to execute program org.a11y.Bus: Permission denied`
   and `Unable to register the application … org.a11y.atspi.Registry: Permission denied`:
-  cause to find (s67d).
+  cause found (s67d2): SELinux denies a dbus-run-session bus starting it (unconfined_r may not
+  hold gnome_atspi_t); only the self-tests' own bus (tools/hl-dwl.sh) ran into it: opted out there.
 - `ddcutil … Open failed for /dev/i2c-N, errno=EACCES`: user not allowed on i2c (s67d).
 - `pam_systemd(polkit-N:session): Failed to stat() runtime directory '/run/user/N'` (36×,
   boot -1) and `sudo: pam_systemd … /run/user/N/bus … Permission denied` (33×): sudo/polkit

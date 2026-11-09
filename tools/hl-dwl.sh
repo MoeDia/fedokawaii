@@ -85,8 +85,14 @@ echo \$? >"$rt/status"
 kill \$PPID
 EOF
 chmod +x "$rt/inside.sh"
+# (no accessibility bus on the run's own bus: SELinux lets a dbus-run-session bus
+# (unconfined_dbusd_t) start at-spi-bus-launcher only into gnome_atspi_t, a type the unconfined_r
+# role may not hold (SELINUX_ERR invalid_context), so every GTK program and the portal it starts
+# logged "org.a11y.Bus: Permission denied"; the session's own bus, dbus-broker under systemd, starts
+# it fine. NO_AT_BRIDGE: GTK 3's atk-bridge, GTK_A11Y=none: GTK 4; set here, so the programs the
+# bus itself starts have them too)
 env -u WAYLAND_DISPLAY -u DISPLAY -u DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR="$rt" KAWA_RGB_ROOT="$rt/no-lights" WLR_BACKENDS=headless "${gpu[@]}" \
-  WLR_LIBINPUT_NO_DEVICES=1 WLR_HEADLESS_OUTPUTS=1 \
+  NO_AT_BRIDGE=1 GTK_A11Y=none WLR_LIBINPUT_NO_DEVICES=1 WLR_HEADLESS_OUTPUTS=1 \
   DWL_FRAMELOG="$rt/frames.log" ASAN_OPTIONS="log_path=$rt/asan:detect_leaks=1" \
   timeout "$limit" "${fence[@]}" "$bin" -s "$rt/inside.sh" >"$rt/dwl.log" 2>&1
 rc=$?
