@@ -61,4 +61,25 @@ mkfifo "$TMP/go"; bash -c 'read -r _ <"$1"; for i in 1 2 3; do sleep 0.6 & done;
 python3 -I "$L" spawns 1.5 "$p" >"$TMP/born" & s=$!; sleep 0.3; printf 'go\n' >"$TMP/go"; wait "$s" "$p"
 eq "$(tail -n1 "$TMP/born")" "total 3 in 2 s" "three children (read and wait are bash's own)"
 eq "$(python3 -I "$L" wakeups 0.5 $$ | tail -n1 | cut -d' ' -f1)" sum "a sum line"
+case_ "boot-messages.py (s67f): a known line passes in both forms, an unknown one fails, a row without its source is misuse"
+B=$REPO/tools/boot-messages.py
+printf '%s\n' '| Exact line | Cause | Source | Why harmless |' '|---|---|---|---|' \
+  '| `virt/tdx: TDX not supported by the host platform` | probe | `tdx.c` | a no |' \
+  '| `amdgpu …REG_WAIT timeout …` | handoff | `dc_helper.c` | once |' \
+  '| `BTRFS … checksum error …` | scrub | btrfs | Not harmless: never filtered |' >"$TMP/known.md"
+printf '%s\n' 'Nov 10 02:39:12 fk kernel: virt/tdx: TDX not supported by the host platform' \
+  '[    3.100000] amdgpu 0000:03:00.0: [drm] REG_WAIT timeout 1us * 150000 tries' '-- No entries --' >"$TMP/ok.log"
+eq "$(python3 -I -B "$B" --doc "$TMP/known.md" "$TMP/ok.log"; echo "rc=$?")" "0 unknown lines, 2 known in known.md
+rc=0"
+printf '%s\n' 'Nov 10 02:39:16 fk avahi-daemon[733]: WARNING: No NSS support' 'Nov 10 02:39:17 fk avahi-daemon[734]: WARNING: No NSS support' \
+  '[  9.0] BTRFS warning (device nvme0n1p3): checksum error at logical 1' >"$TMP/bad.log"
+eq "$(python3 -I -B "$B" --doc "$TMP/known.md" "$TMP/bad.log"; echo "rc=$?")" "unknown: avahi-daemon: WARNING: No NSS support
+unknown: BTRFS warning (device nvme0n1p3): checksum error at logical 1
+2 unknown lines, 2 known in known.md
+rc=1"
+printf '%s\n' '| `a line` | a cause |  | why |' >"$TMP/nosrc.md"
+python3 -I -B "$B" --doc "$TMP/nosrc.md" "$TMP/ok.log" 2>/dev/null; eq "$?" 2 "a row with no source"
+python3 -I -B "$B" 2>/dev/null; eq "$?" 2 "no log"
+head -n1 "$TMP/ok.log" >"$TMP/tdx.log"
+eq "$(python3 -I -B "$B" "$TMP/tdx.log" | tail -n1 | cut -d' ' -f1)" 0 "the repo's own doc allows TDX"
 done_

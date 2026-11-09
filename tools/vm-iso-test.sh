@@ -346,6 +346,13 @@ do_follow() {
   vm_ssh "$name" 'sudo fedokawaii verify' >"$R/verify.log" 2>&1
   local rc=$?
   stage "verify: exit $rc, $(sed 's/\x1b\[[0-9;]*m//g' "$R/verify.log" | grep -oE '[0-9]+ checks passed|[0-9]+ of [0-9]+ checks failed' | tail -n1), the failing lines: grep ✘ $R/verify.log"
+  # (every error and warning of the boot and the session, shown on the boot screen or not: fixed,
+  # or a row of docs/known-messages.md with its cause and source; any other fails the run, s67f)
+  vm_ssh "$name" 'sudo journalctl -b 0 -p warning --no-pager; sudo dmesg --level=emerg,alert,crit,err,warn' >"$R/messages.log" 2>&1
+  python3 -I -B "$here/boot-messages.py" --doc "$here/../docs/known-messages.md" "$R/messages.log" >"$R/messages.txt" 2>&1
+  local mrc=$?
+  stage "messages: $(tail -n1 "$R/messages.txt"), the lines: grep unknown $R/messages.txt"
+  ((rc == 0)) && rc=$mrc
   return "$rc"
 }
 

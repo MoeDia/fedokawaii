@@ -102,6 +102,11 @@ vrc=$?
 counts=$(sed 's/\x1b\[[0-9;]*m//g' "$out/verify.log" | grep -oE '[0-9]+ checks passed|[0-9]+ of [0-9]+ checks failed' | tail -n 1)
 counts="$counts · $(grep -c 'skipped: the test harness' "$out/verify.log") named skips"
 note "verify: exit $vrc ${counts:+· $counts} (the failing lines: grep ✘ $out/verify.log)"
+# (every error and warning of the boot and the session: fixed, or in docs/known-messages.md, s67f)
+run 'sudo journalctl -b 0 -p warning --no-pager; sudo dmesg --level=emerg,alert,crit,err,warn' >"$out/messages.log" 2>&1
+python3 -I -B "$here/boot-messages.py" --doc "$here/../docs/known-messages.md" "$out/messages.log" >"$out/messages.txt" 2>&1
+mrc=$?
+note "messages: $(tail -n 1 "$out/messages.txt") (the lines: grep unknown $out/messages.txt)"
 run 'eval "$(tr "\0" "\n" </proc/$(pgrep -u dia -xo waybar)/environ | grep -E "^(WAYLAND_DISPLAY|XDG_RUNTIME_DIR)=" | sed "s/^/export /")"; grim /tmp/smoke.png' \
   && run --get /tmp/smoke.png "$out/desktop.png"
 shot=bad
@@ -120,6 +125,6 @@ sys.exit(0 if (sum(c for c, _ in big[:2]) < 0.9 * w * h and len(top) > 8) else 1
 PY
 fi
 note "screenshot: $shot ($out/desktop.png)"
-[[ $vrc -eq 0 && $procs == "dwl waybar mako " && $shot == ok ]] \
+[[ $vrc -eq 0 && $mrc -eq 0 && $procs == "dwl waybar mako " && $shot == ok ]] \
   && finish green "verify ${counts:-ok}, desktop up in $(( (SECONDS - t0) / 60 )) min" \
-  || finish red "verify exit $vrc ${counts}, running: ${procs:-none}, shot $shot"
+  || finish red "verify exit $vrc ${counts}, messages $(tail -n 1 "$out/messages.txt"), running: ${procs:-none}, shot $shot"

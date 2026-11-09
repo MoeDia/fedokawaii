@@ -7,6 +7,10 @@ Source links are the Linux tree on GitHub (`torvalds/linux`, master, read Tue 10
 Lines that are ours (mako options, the portal and i2c errors) are not here: they are fixed
 under s67d. One of ours stays on purpose and is listed here: amdgpu's Overdrive notice.
 
+This table is a gate: `tools/boot-messages.py` reads every VM install's warnings and errors
+(`tools/vm-iso-test.sh`, `tools/vm-smoke.sh`, so the release ISO too) and fails the run on any line
+without a row here. A row needs all four cells; `…` in the line stands for any text.
+
 | Exact line | Cause | Source | Why harmless |
 |---|---|---|---|
 | `virt/tdx: TDX not supported by the host platform` | The kernel probes Intel Trust Domain Extensions on every x86 boot; this PC is an AMD Ryzen. | `arch/x86/virt/vmx/tdx/tdx.c` (`pr_err("TDX not supported by the host platform\n")`) | A feature probe answering "no". Nothing uses TDX here. Upstream prints it at error level whatever the CPU. |

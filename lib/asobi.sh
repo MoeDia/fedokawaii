@@ -30,7 +30,7 @@ asobi_account() {
       --comment "ASOBI the play world" -K SUB_UID_COUNT=0 -K SUB_GID_COUNT=0 "$ASOBI_USER"
   fi
   passwd -l "$ASOBI_USER" >/dev/null 2>&1 || true
-  id -nG "$ASOBI_USER" | grep -qw gamemode && gpasswd -d "$ASOBI_USER" gamemode >/dev/null   # (GameMode's group, from an older build)
+  [[ " $(id -nG "$ASOBI_USER") " == *" gamemode "* ]] && gpasswd -d "$ASOBI_USER" gamemode >/dev/null   # (GameMode's group, from an older build)
   chown "$ASOBI_USER:$ASOBI_USER" "$ASOBI_HOME"; chmod 0700 "$ASOBI_HOME"
   restorecon "$ASOBI_HOME"
 }
