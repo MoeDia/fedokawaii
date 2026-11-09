@@ -1,22 +1,22 @@
-# greet-scene.txt: where kawa-greet draws (the old lock painting, the greeter's own since LK-2) on greet-scene.png, in its pixels: a painting, shown whole
-# (tools/build-ink.py writes it; greet-scene.png is the gate open, the strips lie over it).
-size 1920 1080
-ground 070708   # round the painting on another screen's shape
-gate 708 561 492 411 7   # greet-gate.png: its frames side by side, shut first: where they lie, each's size, how many
-frames 120 186 12   # greet-flame.png: the frames side by side, 8 a second
-flame 52 85   # a flame's frame, its top-left
-flame 1732 82   # a flame's frame, its top-left
-markscale 2   # the caret's width, a spark, the shake
-marks 22 32 8   # greet-marks.png: mark i is the strip's i % N
-row 886 830 23 7   # the password: the first mark's middle, the pitch, how many in sight
-mark f68c50 f5ecc2 82241f   # a mark's main ink (its look is the strip's)
-caps 82c1b4   # the marks' ink while Caps Lock is on
-caret f8b25c   # a bar as tall as a mark at the next place, once a second
-words 972 1000   # the line of words (what PAM says): the rows it is centred in
-anim light-l 0 0 560 760 6 150   # greet-NAME.png: a looped strip with alpha, a frame every MS
-anim light-r 1360 0 560 760 6 190   # greet-NAME.png: a looped strip with alpha, a frame every MS
-anim eye-l 846 538 44 44 8 120   # greet-NAME.png: a looped strip with alpha, a frame every MS
-anim eye-r 1030 536 44 44 8 135   # greet-NAME.png: a looped strip with alpha, a frame every MS
-sparks embers 36 f8b25c b4431a   # particles: how many, their young ink and their old
-spawn 82 96 60 70   # where they are born
-spawn 1762 94 60 70   # where they are born
+# greet-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p
+size 480 270
+ground 181715
+plate 240 123 0   # (no gate strip: a plate of no size)
+marks 8 8 1   # greet-marks.png: a heart
+row 175 191 8 17
+mark 111314 111314 111314
+caps 9a8767
+caret 111314
+words 227 241
+samurai 266 120
+says 166 167 148 18 4   # greet-says.png: who, caps, wrong, right
+opens 220 105 40 50 21 30 300   # greet-opens.png: the right one's doors
+walk 160 63 160 144 130 1000 600 100   # greet-walk.png: and the view through them
+anim pine0 160 93 20 48 10 190
+anim pine1 301 93 19 48 10 230
+anim moon 166 63 42 30 10 6000
+anim stars 160 63 160 40 8 260
+anim flame0 177 146 3 2 4 140
+anim pool0 166 153 25 6 4 140
+anim flame1 300 146 3 2 4 170
+anim pool1 289 153 25 6 4 170

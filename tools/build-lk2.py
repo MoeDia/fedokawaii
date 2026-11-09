@@ -6,6 +6,9 @@ screen 160 × 144 in its middle, nothing else on the screen (no clock, date or p
                                 lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key),
                                 lock-says.png (his lines), lock-opens.png (the gate sliding open), lock-walk.png (the
                                 view walking through, the open gate and what lies beyond it above)
+                                and GREET/dark, GREET/light (GREET: configs/setup/greeter, or OUT when OUT is given):
+                                the login's twin (kawa-greet), the same parts as greet-NAME, his own lines (GREET_SAYS)
+    build-lk2.py [OUT [GREET]]  the same, GREET named
     build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
 Drawing from tools/lk-options.py (the option he picked), the scene re-centred; the colours the theme's own
 (S41, "fits the theme colors perfectly"): the four shades, the case and the bezel are tokens of
@@ -41,6 +44,7 @@ TX, TY = 112, 66                       # the tanuki's head, in the Game Boy scre
 CX, CY, CW, CH = TX - 6, TY - 9, 28, 40  # his cell
 HEART_Y, PITCH, NSIGHT = 124, 8, 17
 SAYS = (lk.SAYS[0], "Whoa, CAPS LOCK!", lk.SAYS[1], lk.SAYS[2])   # his line: at rest, Caps Lock, wrong, right
+GREET_SAYS = ("Ah, you are back!", "Whoa, CAPS LOCK!", "Hmm... not you.", "Come in, come in!")   # the login's (r28 sa31d)
 LX, LY, LW, LH = 6, 104, 148, 18       # the line's place in the box (the strip lock-says.png, a frame a line)
 OX, OY, OW, OH, ON = 60, 42, 40, 50, 21  # the gate's doors, in the Game Boy screen: shut, then a pixel a frame
 OPEN_MS, OPEN_AT = 30, 300             # lk-options Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
@@ -99,7 +103,7 @@ class Lock(lk.Dmg):
         the dark its edge lit a shade where the night hill (the crown's own shade) is behind it"""
         a[PY0:PY1, max(x - 9, 0):x + 18] = self.bare[PY0:PY1, max(x - 9, 0):x + 18]
         crown = np.zeros((144, 160 + 18), bool)       # (room for the right pine's clipped side)
-        for (w, y), dx in zip(TIERS, sway):
+        for (w, y), dx in zip(TIERS, sway, strict=True):
             for r in range(12):
                 hw = w * r // 12
                 crown[y + r, max(x + 4 - hw + dx, 0):x + 5 + hw + dx] = True
@@ -110,7 +114,7 @@ class Lock(lk.Dmg):
             bare3[1:-1, 1:-1] = ~crown & (self.bare == 3)
             near = bare3[:-2, 1:-1] | bare3[2:, 1:-1] | bare3[1:-1, :-2] | bare3[1:-1, 2:]
             a[crown & near] = 2
-        for (w, y), dx in zip(TIERS, sway):
+        for (_, y), dx in zip(TIERS, sway, strict=True):
             lk.put(a, np.ones((1, 3), bool), x + 3 + dx, y + 3, 2)
 
     def moon(self, f):
@@ -137,7 +141,7 @@ class Lock(lk.Dmg):
         a[101:141, 4:156] = 0
         a[102:140, 5:155] = 3
         a[103:139, 6:154] = 0
-        lk.text(a, SAYS[0], 11, 106, 3)
+        lk.text(a, self.lines[0], 11, 106, 3)
         return a
 
     def opens(self):
@@ -169,7 +173,7 @@ class Lock(lk.Dmg):
     def says(self):
         """his lines, each the box's ground with its words: the module draws the one the state says"""
         out = []
-        for t in SAYS:
+        for t in self.lines:
             a = np.zeros((144, 160), np.uint8)
             lk.text(a, t, 11, 106, 3)
             out.append(a[LY:LY + LH, LX:LX + LW])
@@ -293,42 +297,44 @@ class Lock(lk.Dmg):
                 out.append((f"pool{i}", int(xx[0, 0]), POOL_Y, fr, 140 + 30 * i))
         return out
 
-    def write(self, d, look=False):
+    def write(self, d, look=False, pre="lock", says=SAYS):
+        """the parts into D, each PRE-NAME (lock: the lock; greet: the login's twin, its own SAYS)"""
         d.mkdir(parents=True, exist_ok=True)
+        self.lines = says
         pal = self.pal
         sc = self.frame0.copy()
         sc[GY:GY + 144, GX:GX + 160] = pal[self.screen()]
-        Image.fromarray(sc).save(d / "lock-scene.png")
+        Image.fromarray(sc).save(d / f"{pre}-scene.png")
         cells = [self.tanuki(**c) for c in self.CELLS]
         strip = np.concatenate([rgba(pal, np.minimum(c, 3), c < 9) for c in cells], 1)
-        Image.fromarray(strip, "RGBA").save(d / "lock-samurai.png")
-        (d / "lock-samurai.txt").write_text(f"cell {CW} {CH} {len(cells)}\n" + "\n".join(self.STATES) + "\n")
+        Image.fromarray(strip, "RGBA").save(d / f"{pre}-samurai.png")
+        (d / f"{pre}-samurai.txt").write_text(f"cell {CW} {CH} {len(cells)}\n" + "\n".join(self.STATES) + "\n")
         h = lk.HEARTG
         hm = np.full((8, 8), 9, np.uint8)
         lk.blit(hm, h, 0, 0, {"0": 0, "2": 2, "3": 3})
-        Image.fromarray(rgba(pal, np.minimum(hm, 3), hm < 9), "RGBA").save(d / "lock-marks.png")
-        lines = ["# lock-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p",
+        Image.fromarray(rgba(pal, np.minimum(hm, 3), hm < 9), "RGBA").save(d / f"{pre}-marks.png")
+        lines = [f"# {pre}-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p",
                  f"size {SW} {SH}", f"ground {''.join(f'{v:02x}' for v in self.p['case'])}",
                  f"plate {GX + 80} {GY + 60} 0   # (no gate strip: a plate of no size)",
-                 "marks 8 8 1   # lock-marks.png: a heart", f"row {GX + 11 + 4} {GY + HEART_Y + 4} {PITCH} {NSIGHT}",
+                 f"marks 8 8 1   # {pre}-marks.png: a heart", f"row {GX + 11 + 4} {GY + HEART_Y + 4} {PITCH} {NSIGHT}",
                  "mark {0} {0} {0}".format(''.join(f'{v:02x}' for v in pal[3])),
                  "caps {0}".format(''.join(f'{v:02x}' for v in pal[1])),
                  "caret {0}".format(''.join(f'{v:02x}' for v in pal[3])),
                  f"words {GY + 144 + 20} {GY + 144 + 34}", f"samurai {GX + CX} {GY + CY}",
-                 f"says {GX + LX} {GY + LY} {LW} {LH} {len(SAYS)}   # lock-says.png: who, caps, wrong, right"]
-        Image.fromarray(np.concatenate([pal[m] for m in self.says()], 1)).save(d / "lock-says.png")
-        Image.fromarray(np.concatenate([pal[m] for m in self.opens()], 1)).save(d / "lock-opens.png")
-        Image.fromarray(pal[self.walk()]).save(d / "lock-walk.png")
-        lines += [f"opens {GX + OX} {GY + OY} {OW} {OH} {ON} {OPEN_MS} {OPEN_AT}   # lock-opens.png: the right one's doors",
-                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS} {WALK_STEP}   # lock-walk.png: and the view through them"]
+                 f"says {GX + LX} {GY + LY} {LW} {LH} {len(says)}   # {pre}-says.png: who, caps, wrong, right"]
+        Image.fromarray(np.concatenate([pal[m] for m in self.says()], 1)).save(d / f"{pre}-says.png")
+        Image.fromarray(np.concatenate([pal[m] for m in self.opens()], 1)).save(d / f"{pre}-opens.png")
+        Image.fromarray(pal[self.walk()]).save(d / f"{pre}-walk.png")
+        lines += [f"opens {GX + OX} {GY + OY} {OW} {OH} {ON} {OPEN_MS} {OPEN_AT}   # {pre}-opens.png: the right one's doors",
+                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS} {WALK_STEP}   # {pre}-walk.png: and the view through them"]
         looks = []
         for name, x, y, fr, ms in self.strips():
             hgt, wid = fr[0].shape
             s = np.concatenate([rgba(pal, np.minimum(m, 3), m < 9) for m in fr], 1)
-            Image.fromarray(s, "RGBA").save(d / f"lock-{name}.png")
+            Image.fromarray(s, "RGBA").save(d / f"{pre}-{name}.png")
             lines.append(f"anim {name} {GX + x} {GY + y} {wid} {hgt} {len(fr)} {ms}")
             looks.append((x, y, fr[1]))
-        (d / "lock-scene.txt").write_text("\n".join(lines) + "\n")
+        (d / f"{pre}-scene.txt").write_text("\n".join(lines) + "\n")
         if look:
             a = self.screen()
             for x, y, m in looks:
@@ -349,9 +355,12 @@ class Lock(lk.Dmg):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    out = pathlib.Path(args[0]) if args else pathlib.Path(__file__).resolve().parent.parent / "configs/home/.local/share/fedokawaii"
+    top = pathlib.Path(__file__).resolve().parent.parent
+    out = pathlib.Path(args[0]) if args else top / "configs/home/.local/share/fedokawaii"
+    greet = pathlib.Path(args[1]) if len(args) > 1 else out if args else top / "configs/setup/greeter"
     for mood in ("dark", "light"):
         Lock(mood).write(out / mood, "--look" in sys.argv)
+        Lock(mood).write(greet / mood, pre="greet", says=GREET_SAYS)   # (the login's twin: its own lines)
 
 
 if __name__ == "__main__":

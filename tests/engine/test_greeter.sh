@@ -4,7 +4,7 @@
 # "gi" module: widgets that do nothing; cairo is the real one); what is tested is everything else
 # — the conversation with greetd over its socket (a fake greetd, speaking greetd's real protocol:
 # a 4-byte length in the machine's byte order, then JSON), what it says on a wrong password, which
-# theme it wears, and the scene it reads (its own greet-scene.txt and pictures: the old lock painting).
+# theme it wears, and the scene it reads (its own greet-scene.txt and pictures: LK-2's twin, the tanuki).
 . "$(dirname "$0")/lib.sh"
 need_py() { command -v python3 >/dev/null || { echo "test_greeter: skipped — needs python3"; exit 0; }; }
 need_py
@@ -97,8 +97,34 @@ if mode == "gate":                             # the gate: shut, Tab, typed, Ent
 if mode == "scene":                            # the lock's scene as the login reads it, both moods
     for t in ("dark", "light"):
         sc = kg.Scene(f"{sys.argv[4]}/{t}")
-        print(t, sc.w, sc.h, sc.rn, sc.ms, len(sc.flames), sc.img.get_width(), sc.fit(1920, 1080), sc.fit(1366, 768), sc.fit(1280, 800))
+        print(t, sc.w, sc.h, sc.rn, sc.ms, len(sc.flames), sc.img.get_width(), sc.fit(1920, 1080), sc.fit(1366, 768), sc.fit(1280, 800),
+              len(sc.states), sc.ln, sc.says.get_width(), sc.on, sc.kd, len(sc.anims))
     sys.exit(0)
+if mode == "tanuki":                           # his states and line: keys, a delete, a wrong one, the right one
+    import time, types
+    sc = kg.Scene(sys.argv[4])
+    w = kg.Greeter.__new__(kg.Greeter); w.asleep, w.woke, w.scene = False, 0.0, sc
+    w.sam, w.sam_f, w.sam_src, w.sam_len, w.sam_cut, w.sam_trying = "idle", 0, 0, 0, 0, False
+    w.says_wrong, w.says_src, w.length, w.flare_src, w.blink = 0.0, 0, 0, 0, 0
+    w.way_t0, w.way_door_was, w.way_k_was = 0.0, 0, -1
+    w.redraw = lambda *a: None
+    class Entry:
+        text = ""
+        def has_focus(self): return True
+        def get_text(self): return self.text
+    w.entry = Entry(); out = []
+    def key(t):
+        w.entry.text = t; w.typed(w.entry); out.append((len(t), w.sam))
+    for t in ("p", "pw", "pwd", "pwdx", "pwdxy", "pwdxyz", "pwdxyzq", "pwdxyz"):
+        key(t)
+    while w.sam_f < len(sc.states[w.sam][1]) - 1: w.sam_step()
+    w.sam_step(); out.append(("after", w.sam, w.says_line(False), w.says_line(True)))
+    w.sam_trying = True; key(""); out.append(("cleared trying", w.sam))
+    w.sam_trying, w.says_wrong = False, 1.0; w.sam_go("wrong"); out.append(("wrong", w.says_line(True)))
+    key("a"); out.append(("a key after", w.says_line(False)))
+    w.sam_go("right"); out.append(("right", w.says_line(True)))
+    w.way_t0 = time.monotonic() - 10; out.append(("way", w.way_door(time.monotonic()), w.way_walked(time.monotonic())))
+    print(" | ".join(str(x) for x in out)); sys.exit(0)
 answers = json.loads(sys.argv[4])          # the fake greetd's answer to each request, in turn
 a, b = socket.socketpair()
 log = []
@@ -166,14 +192,30 @@ eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" gua
   "awake a: False | empty enter: True | enter with a password: False | asleep enter: True | just woke enter: True | just woke release: True | 2 s later enter: False"
 grep -qF '"PrepareForSleep"' "$REPO/configs/setup/kawa-greet" && _ok || _no "the greeter does not hear of a sleep"
 
-case_ "the lock's twin: its own scene (greet-scene.txt and its pictures, both moods), all of it on the screen, centred — no date, no time, no keys"
+case_ "the lock's twin: its own scene (LK-2 by build-lk2.py, greet-*, both moods), 4× on 1080p, all of it on the screen, centred; the tanuki's 11 states, his 4 lines, the doors' 21 frames, the walk's 130 rows, 8 strips (dark), 4 (light) — no date, no time, no keys"
 eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$REPO/configs/setup/greeter")" \
-  "dark 1920 1080 7 2 2 1920 (1.0, 0, 0) (0.7111111111111111, 0, 0) (0.6666666666666666, 0, 40)
-light 1920 1080 8 2 2 1920 (1.0, 0, 0) (0.7111111111111111, 0, 0) (0.6666666666666666, 0, 40)"
+  "dark 480 270 17 1 0 480 (4.0, 0, 0) (2.8444444444444446, 0, 0) (2.6666666666666665, 0, 40) 11 4 592 21 130 8
+light 480 270 17 1 0 480 (4.0, 0, 0) (2.8444444444444446, 0, 0) (2.6666666666666665, 0, 40) 11 4 592 21 130 4"
+case_ "…the greeter's set is the lock's but for his lines (build-lk2.py: GREET_SAYS)"
+for t in dark light; do
+  for f in "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-*; do
+    n=${f##*/lock-}; [[ $n == map-shiro.png ]] && continue
+    case $n in scene.png|says.png|scene.txt) [[ -s $REPO/configs/setup/greeter/$t/greet-$n ]] && _ok || _no "$t: no greet-$n" ;;
+      *) cmp -s "$f" "$REPO/configs/setup/greeter/$t/greet-$n" && _ok || _no "$t: greet-$n is not lock-$n" ;; esac
+  done
+  eq "$(sed 's/greet-/lock-/g' "$REPO/configs/setup/greeter/$t/greet-scene.txt")" "$(cat "$REPO/configs/home/.local/share/fedokawaii/$t/lock-scene.txt")" "$t: the scene's words differ from the lock's"
+  cmp -s "$REPO/configs/setup/greeter/$t/greet-says.png" "$REPO/configs/home/.local/share/fedokawaii/$t/lock-says.png" && _no "$t: his lines are the lock's" || _ok
+done
+grep -qF 'GREET_SAYS = ("Ah, you are back!", "Whoa, CAPS LOCK!", "Hmm... not you.", "Come in, come in!")' "$REPO/tools/build-lk2.py" && _ok || _no "the login's lines changed"
+case_ "the tanuki (kawa-lockmod's twin): the first key starts him, then five reactions in turn, a delete, never a delete while greetd has the password; his line: Caps, a wrong one until the next key, the right one; the way in ends with the doors open and the view walked"
+eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" tanuki "$REPO/configs/setup/greeter/dark")" \
+  "(1, 'start') | (2, 'key0') | (3, 'key1') | (4, 'key2') | (5, 'key3') | (6, 'key4') | (7, 'key0') | (6, 'delete') | ('after', 'ready', 0, 1) | (0, 'ready') | ('cleared trying', 'ready') | ('wrong', 2) | (1, 'start') | ('a key after', 0) | ('right', 3) | ('way', 20, 130)"
+for v in 'SAM_NAMES = ("idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong")' 'SAYS_WRONG = 1.9'; do grep -qF "$v" "$REPO/configs/setup/kawa-greet" && _ok || _no "kawa-greet lacks $v"; done
+grep -qF '"idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong" };' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && grep -qF '#define SAYS_WRONG_US (1900 * 1000)' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the lock's states or its wrong line's time moved: the twins differ"
 case_ "…markscale read from the scene, as the lock reads it"
 mkdir -p "$TMP/ms"; cp -r "$REPO/configs/setup/greeter/dark" "$REPO/configs/setup/greeter/light" "$TMP/ms/"
 for t in dark light; do sed -i "/^markscale /d" "$TMP/ms/$t/greet-scene.txt"; echo "markscale 3" >>"$TMP/ms/$t/greet-scene.txt"; done
-has "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$TMP/ms")" "dark 1920 1080 7 3 2 1920"
+has "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$TMP/ms")" "dark 480 270 17 3 0 480"
 g=$REPO/configs/setup/kawa-greet
 lacks "$(cat "$g")" 'Gtk.Button(' "no keys"; lacks "$(cat "$g")" 'strftime' "no date or time"
 grep -q 'self.get_style_context().add_class("kawa")' "$g" && _ok || _no "its window not marked: gtklock.css would show the line"
@@ -195,7 +237,7 @@ grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=S
 
 case_ "its look: every file it loads is one setup installs (both themes)"
 for t in dark light; do
-  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/setup/greeter/$t/"greet-scene.{png,txt}; do
+  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/setup/greeter/$t/"greet-{scene,samurai}.{png,txt} "$REPO/configs/setup/greeter/$t/"greet-{says,opens,walk,marks}.png; do
     [[ -s $f ]] && _ok || _no "no $f"
   done
   while IFS= read -r u; do

@@ -93,7 +93,7 @@ done_
 case_ "no demon or angel outside the wallpapers (his note d, 6 Nov; dn01): no word for one in what ships, no file named for one"
 # the wallpapers keep theirs: their list, the masters' pictures and sources; the typing app's English word lists are words.
 # PENDING: the old lock's family, which d1d replaces (with sa31's lock): once a file is clean, its line goes.
-PENDING=(configs/home/.config/fedokawaii/lock.ui src/kawa-lockmod/kawa-lockmod.c configs/setup/kawa-greet art/heads.txt art/ink/SOURCES.md)
+PENDING=(configs/home/.config/fedokawaii/lock.ui src/kawa-lockmod/kawa-lockmod.c art/heads.txt art/ink/SOURCES.md)
 WORDS='\b(oni|onis|angels?|demons?|tennin|hannya|marishiten|akuma|tenshi)\b'
 mapfile -t files < <(cd "$REPO" && git ls-files bin configs configs/setup iso src lib art theme.sh setup.sh fedokawaii.sh verify.sh \
   | grep -v -E '^art/masters/|^configs/home/\.local/share/fedokawaii/wallpapers\.list$|/kawatype/(words|sentences|passages)\.txt$')

@@ -1,19 +1,18 @@
-# greet-scene.txt: where kawa-greet draws (the old lock painting, the greeter's own since LK-2) on greet-scene.png, in its pixels: a painting, shown whole
-# (tools/build-ink.py writes it; greet-scene.png is the gate open, the strips lie over it).
-size 1920 1080
-ground f3ead3   # round the painting on another screen's shape
-gate 1161 227 411 203 7   # greet-gate.png: its frames side by side, shut first: where they lie, each's size, how many
-frames 132 176 12   # greet-flame.png: the frames side by side, 8 a second
-flame 319 16   # a flame's frame, its top-left
-flame 1461 23   # a flame's frame, its top-left
-markscale 2   # the caret's width, a spark, the shake
-marks 26 40 8   # greet-marks.png: mark i is the strip's i % N
-row 1250 330 32 8   # the password: the first mark's middle, the pitch, how many in sight
-mark 1a1818 1a1818 96865e   # a mark's main ink (its look is the strip's)
-caps 00726a   # the marks' ink while Caps Lock is on
-caret a84222   # a bar as tall as a mark at the next place, once a second
-words 1040 1070   # the line of words (what PAM says): the rows it is centred in
-anim light-l 120 0 620 520 6 170   # greet-NAME.png: a looped strip with alpha, a frame every MS
-anim light-r 1180 0 620 520 6 210   # greet-NAME.png: a looped strip with alpha, a frame every MS
-anim halo 785 0 400 400 10 150   # greet-NAME.png: a looped strip with alpha, a frame every MS
-sparks petals 34 eab0b4 c98189   # particles: how many, their young ink and their old
+# greet-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p
+size 480 270
+ground e8e3c2
+plate 240 123 0   # (no gate strip: a plate of no size)
+marks 8 8 1   # greet-marks.png: a heart
+row 175 191 8 17
+mark 122625 122625 122625
+caps b6a175
+caret 122625
+words 227 241
+samurai 266 120
+says 166 167 148 18 4   # greet-says.png: who, caps, wrong, right
+opens 220 105 40 50 21 30 300   # greet-opens.png: the right one's doors
+walk 160 63 160 144 130 1000 600 100   # greet-walk.png: and the view through them
+anim pine0 160 93 20 48 10 190
+anim pine1 301 93 19 48 10 230
+anim flame0 177 146 3 2 4 140
+anim flame1 300 146 3 2 4 170
