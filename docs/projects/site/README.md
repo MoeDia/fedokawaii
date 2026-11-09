@@ -3,7 +3,7 @@
 A personal page: plain HTML and CSS, one small canvas game (catch the falling dots with the mouse or a
 finger), light and dark by the reader's setting. No build step, no framework, no trackers.
 
-(A real browser screenshot goes here: `docs/screenshot.png`.)
+![the page: the catch game on top, the name, projects and about, light scheme](docs/screenshot.png)
 
 ## Use
 
