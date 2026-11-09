@@ -4,6 +4,8 @@ A habit tracker for the terminal, built with [Textual](https://textual.textualiz
 habit, its current streak, and the last 14 days as `x` (done) or `.`. Data lives in one JSON file,
 `$XDG_DATA_HOME/habits/habits.json` (default `~/.local/share/habits/habits.json`).
 
+![habits: four habits, streaks and the last ten days](docs/screenshot.png)
+
 ## Use
 
 ```sh
