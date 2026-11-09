@@ -142,7 +142,7 @@ they break.
 | r27-22-kinds | file kinds readable on the ground | tests/static/test_contrast.sh "tools/contrast.py: every pair" |
 | r27-22-empty r27-22-seen | what is not there yet, said quietly | tests/yazi/test_yazi.sh "what is not there yet, said quietly" |
 | r27-22-tabs | yazi's tabs in our grammar | tests/yazi/test_yazi.sh "two tabs (t t)" |
-| r27-22-mf3-found | yazi's modals | open T22: must-fix 3 of the master's review |
+| r27-22-mf3-found | yazi's modals | open T22: must-fix 3 of the master's review; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-22-zathura | zathura's bars in our font | tests/content/test_configs.sh "zathurarc: r reloads" |
 | r27-bug-10 r27-22-b10 r27-22-b10-built r27-22-b10-rec r27-22-failed r27-22-sf3 r27-22-sf2a | locked PDFs: a password asked; a wrong one says so in place | tests/menus/test_panel.sh "a password asked with --stay" · tests/content/test_file.sh "lock: AES-256" · tests/menus/test_config.sh "yazi: a PDF previewed through kawa-pdf" |
 | r27-22-b10-cheap | a locked archive's check is cheap | tests/content/test_file.sh "a locked zip: the menu says so" |
@@ -167,14 +167,14 @@ they break.
 | r26-fu-3 | the sun and bulb redrawn; the joystick gone | tests/status/test_brightness.sh "the bulb of its fifth" · tests/regress/test_bar.sh "no Steam on the bar" |
 | r27-9 r27-one-4 r26-21 r25-x r25-x2 | docs/design-system.md the single truth: what it names exists, its numbers are the code's | tests/static/test_design_doc.sh "every file it names is in the repository" · tests/static/test_design_doc.sh "the palette (§1)" |
 | r27-8 r27-dec-6b | the Wada palette: every token from its source, every pair measured | tests/static/test_design_doc.sh "the palette (§1)" · tests/static/test_generated.sh "build-themes.py on a copy" |
-| r26-11 r25-14 r25-16 r27-also-3 r27-run-3 | the full sweep, the end user's walk | open T59: maniac testing |
+| r26-11 r25-14 r25-16 r27-also-3 r27-run-3 | the full sweep, the end user's walk | open T59: maniac testing; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-12 r27-one-1 r24-41a r27-42-strays-a | Super+U: tabs, states, every entry answers, its tab record tidied | tests/engine/test_menu.sh "the tab bar, a heading over the list" · tests/engine/test_menu.sh "the tab's record: one per menu" · tests/engine/test_menu.sh "help names every command the engine answers" |
 | r24-41b | update pulls from the public repository | tests/engine/test_pull.sh "pull with no clone yet" |
 | r27-6 r27-vm-14 | one early notice of what he must do | tests/content/test_foryou.sh "show: a critical notice per thing" |
 | r24-rep | the report's findings: mako once, no double start, XCURSOR | tests/installer/test_report_rows.sh "UI-07: one level display" · tests/session/test_autostart.sh "logged out, in again: one of each helper" · tests/look/test_theme.sh "dwl told at every switch" |
 | r27-3 | the toolbox: frame log, kit, px | tests/session/test_framelog.sh "dwl writes those lines" · tests/static/test_tools.sh "hl-dwl.sh and shot.sh" |
 | r27-4 r27-1848-3 | the performance baseline | record: .claude/notes/perf-before.md (tools/perf.sh is the protocol) |
-| r27-1848-4 r27-run-4 | the performance test, before and after | open T60: tools/perf.sh |
+| r27-1848-4 r27-run-4 | the performance test, before and after | open T60: tools/perf.sh; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-18 r27-18-walls r27-18-mf1 r27-18-mf3 r27-18-mf4a r27-18-mf4b r27-18-sf69 r27-18-sf8 r27-18-fix-1 r27-dec-4e r27-dec-4f | the old masters: committed, by checksum, indexed, no print margin; ten and more of each | tests/static/test_masters.sh "every picture the list takes from the toolkit" · tests/static/test_masters.sh "no paper at any picture's edges" · tests/regress/test_counts.sh "ten demons and ten angels" |
 | r27-dec-4h | fetch: the mood's face | tests/content/test_fetch.sh "no name: the mood's own face" |
 | r27-found-lockpng | the lock's pictures rebuild as committed | tests/static/test_generated.sh "build-art.py on a copy" |
@@ -185,11 +185,11 @@ they break.
 | r24-27 | a window share is solid: one question, one menu for Brave's two requests | tests/menus/test_share.sh "Helium's two requests for one window shar" · tests/look/test_units.sh "one question per share" |
 | r24-15 r25-9a | torrents: no pip error, torrra at its pins, themed | tests/engine/test_prowlarr.sh "an earlier setup's pipx install" · gone T29: torra left, kawa-torrents is the desktop's own |
 | r25-9b | neovim themed | tests/content/test_tools.sh "neovim: :checkhealth" |
-| r27-33 r27-bug-12a r27-bug-12b r27-bug-12c r27-more-1 r27-more-2 r27-more-3 r27-more-6 r27-1427-5 r27-1427-6 | torrents overhauled, "failed to resolve", the notice once, Prowlarr's warning | open T29: lane-torrents |
+| r27-33 r27-bug-12a r27-bug-12b r27-bug-12c r27-more-1 r27-more-2 r27-more-3 r27-more-6 r27-1427-5 r27-1427-6 | torrents overhauled, "failed to resolve", the notice once, Prowlarr's warning | open T29: lane-torrents; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-29s r27-29s-fix1 r27-inbox-1822a r27-53-mpvdumps | Syncplay and its mpv as one: closing either closes both, no core dumps | tests/yazi/test_syncplay.sh "the launcher's Syncplay" · tests/yazi/test_syncplay.sh "the syncplay installed runs on a Python without PySide6" |
 | r27-bug-13a r27-bug-13b | Brave's download: the percent, no odd icon | tests/status/test_downloads.sh "the browser: a .crdownload —" · tests/status/test_downloads.sh "a finished download's notice" |
 | r27-53-brave | one check whether Brave is open | gone T31a: Brave left, kawa-browser is one file |
-| r27-1427-3a r27-1427-3b r27-1427-3c r27-1427-3d | a better browser, trial and migration | open T31a: lane-research2's notes, the trial is main's |
+| r27-1427-3a r27-1427-3b r27-1427-3c r27-1427-3d | a better browser, trial and migration | open T31a: lane-research2's notes, the trial is main's; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r24-1 r27-49-hang r27-49-E1 r27-49-E2 r27-49-E3 r27-49-E4 r27-49-B1 r27-49-B2 | the update never sticks: dnf's end read by polling, a stop from outside said | tests/installer/test_update_flow.sh "stopped from outside while it fetches" · tests/installer/test_update_flow.sh "stopped from outside before its transaction began" · tools/vm-inject/update-green.sh · tools/vm-inject/update-button.sh |
 | r27-upd-1 r27-upd-7 r27-upd-10 r27-49a r27-49c r27-49-merge r27-45-merge | one press: snapshot, update, verify, keep or roll back, a short report | tests/installer/test_update_flow.sh "a green update: stored once" · tests/engine/test_status.sh "a kept update whose desktop items were red before it" |
 | r27-upd-2 r27-upd-5 r27-49-18 r27-49-11 r27-49-sf2-5 | the culprit held: a whole family, none written twice | tests/installer/test_update_flow.sh "a family red (one source package)" · tests/installer/test_update_flow.sh "the next press: the holds in force again" · tests/installer/test_update_flow.sh "two sources whose names begin alike" |
@@ -199,11 +199,11 @@ they break.
 | r27-49-halt r27-49-pid1 r27-49-storm3 r27-49-R4b-sf | systemd crashing in a transaction: seen, said, the machine put right | tests/installer/test_update_flow.sh "systemd itself crashed in the transaction" · tests/installer/test_upkeep.sh "systemd crashed BEFORE a transaction" |
 | r27-49e r27-49f r27-49h r27-49-apply6 r27-49-exp1 r27-49-exp2 | the update's checks after: the desktop's start, the probation, a press follows a running one | tests/engine/test_menu.sh "an update running as a unit of its own" · tests/engine/test_front.sh "update: a unit of the system's own" · tools/regress/session-start.sh |
 | r27-upd-3 | his settings kept apart from what the theme owns: byte for byte through a theme run | tests/regress/test_kept.sh "secrets, his own autostart and his settings" · tests/regress/test_kept.sh "the settings file" · tests/engine/test_copy.sh "diff: the settings you saved from the menu" · tests/session/test_state.sh "the theme ships no file where your settings live" |
-| r27-upd-4 r27-upd-6 r27-upd-11 r27-upd-12 r27-50 r27-50b r27-50b-checks r27-inbox-1710 r27-inbox-2355b r27-inbox-2355c r27-one-6 | release upgrades through the same button, pre-flighted | open T46: lane-updates, main does the PC's upgrade |
-| r27-upd-8 r27-upd-9 | the local fixer | open T47: lane-fixer |
-| r27-upd-13 r27-upd-14 r27-upd-15 r27-upd-16 | snapshots, backups, rollback: one model, from Super+U and the boot menu | open T48: lane-updates |
+| r27-upd-4 r27-upd-6 r27-upd-11 r27-upd-12 r27-50 r27-50b r27-50b-checks r27-inbox-1710 r27-inbox-2355b r27-inbox-2355c r27-one-6 | release upgrades through the same button, pre-flighted | open T46: lane-updates, main does the PC's upgrade; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-upd-8 r27-upd-9 | the local fixer | open T47: lane-fixer; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-upd-13 r27-upd-14 r27-upd-15 r27-upd-16 | snapshots, backups, rollback: one model, from Super+U and the boot menu | open T48: lane-updates; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-upd-17 r27-upd-18 r27-47/48 r27-47 | the update's research and design | record: .claude/notes/update-research.md, update-design.md |
-| r27-upd-19 r27-52a-vm2 r27-52b-vm | every failure injected in the VM | open T49: tools/vm-inject |
+| r27-upd-19 r27-52a-vm2 r27-52b-vm | every failure injected in the VM | open T49: tools/vm-inject; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-52a r27-52a-restore r27-52a-fix | a whole-system restore cut at any step ends whole | tests/engine/test_snap.sh "finish: a restore cut after its exchange" · tests/installer/test_upkeep.sh "the start-up run: kernels a restore left in /boot" · tools/vm-inject/restore-cut.sh |
 | r27-52b r27-52b-fix r27-52b-fstab r27-52b-pc | the flat layout: a split cut at any step ends whole | tests/engine/test_split.sh "a file a process holds open" · tests/engine/test_snap.sh "the flat layout (fedokawaii-split)" · tools/vm-inject/split-cut.sh |
 | r28-f06f | a read-only subvolume in /home (the world's clean snapshot) never stops the split, and stays read-only; a smoke verifies after setup's last reboot | tests/engine/test_split.sh "a read-only subvolume inside /home" |
@@ -223,9 +223,9 @@ they break.
 | r27-incident-kill | a scratch run can kill only its own | tests/regress/test_isolation.sh "a headless run is fenced" |
 | r27-test-leftovers | the suite leaves nothing in /tmp | tests/regress/test_isolation.sh "a test leaves nothing behind" |
 | r27-stray-scopes r27-53-scope | apply's live step leaves no stray scope | tests/installer/test_theme.sh "a live session: the running desktop reloads" |
-| r27-rep-5a r27-rep-5b r27-rep-5c r26-12b r27-dec-14 | a perfectly clean system, one layout; a verify check finds strays | open T42: not begun |
+| r27-rep-5a r27-rep-5b r27-rep-5c r26-12b r27-dec-14 | a perfectly clean system, one layout; a verify check finds strays | open T42: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r26-12a r27-net-2 | ssh keys-only, on through a restart | tests/installer/test_setup.sh "phase 1: a quiet boot" · open T39: lane-network |
-| r27-39-audit r27-net-1 r27-net-3 r27-net-4 r27-net-5 | network: default deny, every service bound, a port scan | open T39: lane-network |
+| r27-39-audit r27-net-1 r27-net-3 r27-net-4 r27-net-5 | network: default deny, every service bound, a port scan | open T39: lane-network; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-away | heavy work waits until he is away | record: tools/away.sh, a tool of the round's own |
 | r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | done: the backup is kept in place (lib/asobi.sh:136, folder exists; tests/installer/test_asobi.sh 70/0, checked Tue 10 Nov 03:20); the import-folder move stays open as r27-keep-move |
 | r24-19 r25-17 | the long course (Python, Rust, AI and Claude Code) is taught in the daily lessons (the old book is gone) | tests/content/test_lessons_course.sh |
@@ -234,19 +234,19 @@ they break.
 | r27-vm-2 r27-vm-3 | no gaming on his own account | done: no bin/kawa-steam or game script and no tests/menus/test_steam.sh or test_game.sh left; tests/content/test_asobi.sh 159/0 (checked Tue 10 Nov 03:20) |
 | r25-4 | the bar without boxes | gone T14: kami, then the r27 bar |
 | r24-43 r24-44 r27-0 r27-loop r27-19n r27-19p r27-master-5-done r27-flaky-1 r27-53-flake-panel r27-53-flake-theme r27-rule-1 r27-inbox-2356 r27-run-1 r27-run-8 r27-run-9 r27-run-10 r27-run-11 | how the round is run | record: a standing rule or a piece of the round's work, no behaviour of its own |
-| r27-also-1 | RAM preload | open T40: not begun |
-| r27-dec-9a r27-dec-9b r27-dec-9c r27-dec-9d r27-dec-9e r27-dec-9f r27-dec-9g r27-dec-9h | the chess app | open T25c: lane-chess, its tests come with it |
-| r27-dec-10a r27-dec-10b r27-dec-10c r27-dec-10d | the typing app | open T26c: lane-typing, its tests come with it |
-| r27-dec-11a r27-dec-11b r27-dec-11c | the Learning section, the Guide PDF gone | open T27: lane-learning |
+| r27-also-1 | RAM preload | open T40: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-dec-9a r27-dec-9b r27-dec-9c r27-dec-9d r27-dec-9e r27-dec-9f r27-dec-9g r27-dec-9h | the chess app | open T25c: lane-chess, its tests come with it; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-dec-10a r27-dec-10b r27-dec-10c r27-dec-10d | the typing app | open T26c: lane-typing, its tests come with it; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-dec-11a r27-dec-11b r27-dec-11c | the Learning section, the Guide PDF gone | open T27: lane-learning; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-dec-12a r27-dec-12b r27-dec-12c r27-dec-12d | FireAlpaca | gone d2: the owner sketches on paper (S2, 6 Nov) |
-| r27-dec-13a r27-dec-13b r27-dec-13c r27-rgb-1 r27-rgb-2 r27-rgb-3 | RGB, all in our red | open T36: lane-hardware |
-| r27-mon-1 r27-mon-2 r27-mon-3 r27-mon-4 r27-mon-5 | the monitor | open T38: lane-hardware |
-| r27-inbox-1826 | the refresh key | open T20r: not begun |
-| r27-inst-2 | kernel and Fedora tuning, each measured | open T41: not begun |
-| r27-inst-3 | neovim faster | open T30: lane-nvim |
+| r27-dec-13a r27-dec-13b r27-dec-13c r27-rgb-1 r27-rgb-2 r27-rgb-3 | RGB, all in our red | open T36: lane-hardware; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-mon-1 r27-mon-2 r27-mon-3 r27-mon-4 r27-mon-5 | the monitor | open T38: lane-hardware; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-inbox-1826 | the refresh key | open T20r: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-inst-2 | kernel and Fedora tuning, each measured | open T41: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-inst-3 | neovim faster | open T30: lane-nvim; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-iso-1 | ISO research | record: lane-research's digest |
-| r27-iso-2 r27-iso-3 r27-iso-4 r27-iso-5 r27-iso-7 r27-iso-9 r27-iso-10 | the installer ISO | open T56: lane-iso |
-| r27-iso-6 r27-iso-8 | the ISO proven and released | open T57: lane-iso |
+| r27-iso-2 r27-iso-3 r27-iso-4 r27-iso-5 r27-iso-7 r27-iso-9 r27-iso-10 | the installer ISO | open T56: lane-iso; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-iso-6 r27-iso-8 | the ISO proven and released | open T57: lane-iso; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-rule-2 | his remote page keeps working through every change | gone su03: fk-remote retired in round 28 (the inbox, "never restore it"); its firewall door left the product |
 | r27-19q | his first design review: the prompt's head, the lantern, the plain Super+X, the hop, the strip, the lock's gate | tests/look/test_lock.sh "no gate (LK-2, build-lk2.py)" · tests/content/test_shell.sh "foot: a new window's prompt" · tests/menus/test_panel.sh "the items, in order: the two levels" · open T19q: pack 2 with him |
 | r27-19q-6-rail | the workspace move's rail, and rapid switching clean | tools/regress/rail.sh · tools/regress/bar-burst.sh |
@@ -261,10 +261,10 @@ they break.
 | r27-manifest-flatpak | Flatpak only inside ASOBI, never removed by a repair | done: flatpak is in PKG_ASOBI, not in FORBIDDEN_PKGS; tests/installer/test_manifest.sh 70/0 (checked Tue 10 Nov 03:20) |
 | r27-regress-bugs | what the new checks found: the bar 1 px taller under a fallback face, a popup taking a window out of fullscreen | tools/regress/bar-titles.sh · tools/regress/popup-fullscreen.sh |
 | r27-session-weight r27-vt-notes | tonight's session weight; wlroots' VT switch read | record: for tonight only (no lanes on the product); notes from the source |
-| r27-run-2 | the research round | open T58: not begun |
+| r27-run-2 | the research round | open T58: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-run-5 | the whole suite, verify, the regression set, push | open T61: tools/prepush.sh is it |
-| r27-run-6 | the round's finish | open T62: not begun |
-| r27-run-7 r27-run-12 | the Learn book correct after every change | open T63: at his word |
+| r27-run-6 | the round's finish | open T62: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
+| r27-run-7 r27-run-12 | the Learn book correct after every change | open T63: at his word; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-20r | Super+Ctrl+R redraws the desktop from scratch, nothing of his lost, a hung bar or panel made new | tools/regress/refresh.sh |
 | r27-flood | Helium's login: one hidden window, one starter, each press of its key one window | tools/regress/browser-login.sh |
 | r27-sprint-1 | the clock keeps its seconds; a double switch leaves no window behind; floats roll up with their words | tests/session/test_bar.sh "the time: the clock and its menu's light" · tools/regress/float-exit.sh · tools/regress/rail.sh |
