@@ -310,13 +310,13 @@ static gboolean hexink(const char *s, ink *c)
 
 /* ── the samurai's states (lock-samurai.txt: build-lk2.py's tanuki) ──────────────────────── */
 enum { SAM_IDLE, SAM_START, SAM_READY, SAM_KEY0, SAM_KEY1, SAM_KEY2, SAM_DELETE, SAM_RIGHT, SAM_WRONG, SAM_STATES };
-#define SAM_FRAMES 8
+#define SAM_FRAMES 32
 static const char *const sam_names[SAM_STATES] = { "idle", "start", "ready", "key0", "key1", "key2", "delete", "right", "wrong" };
 static struct { gboolean loop; int n, frame[SAM_FRAMES], ms[SAM_FRAMES]; } sam_st[SAM_STATES];
 
 static gboolean sam_load(const char *dir)
 {
-	char path[PATH_MAX], line[256];
+	char path[PATH_MAX], line[512];
 	g_snprintf(path, sizeof path, "%s/lock-samurai.txt", dir);
 	FILE *f = fopen(path, "re");
 	if (!f)

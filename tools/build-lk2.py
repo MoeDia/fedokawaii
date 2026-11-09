@@ -103,7 +103,7 @@ class Lock(lk.Dmg):
             out.append(a[LY:LY + LH, LX:LX + LW])
         return out
 
-    def tanuki(self, perk=0, shake=0, bow=0, shut=False, tail=0, blink=False, staff=0):
+    def tanuki(self, perk=0, shake=0, bow=0, shut=False, tail=0, blink=False, staff=0, look=0, hat=0, yawn=0):
         """one cell: the tanuki over a see-through ground (a value 9 = nothing)"""
         a = np.full((CH, CW), 9, np.uint8)
         tx, ty = TX - CX, TY - CY
@@ -115,6 +115,27 @@ class Lock(lk.Dmg):
         a[ty - 7 + perk + staff, tx + 18:tx + 21] = 3
         hy = ty + perk + bow
         lk.blit(a, lk.sprite(lk.TANUKI[:12]), tx + shake, hy, pal)
+        if look:                               # his eyes to one side (the light in each eye a pixel over)
+            for ex in (5, 14):
+                a[hy + 8, tx + ex + shake] = 3
+                a[hy + 8, tx + ex + look + shake] = 0
+        if hat:                                # the ears push the hat up a row: two ear tips (fur) under the brim
+            a[hy - 1:hy + 4, tx + shake:tx + shake + 20] = np.where(
+                a[hy:hy + 5, tx + shake:tx + shake + 20] == 9, a[hy - 1:hy + 4, tx + shake:tx + shake + 20],
+                a[hy:hy + 5, tx + shake:tx + shake + 20])
+            a[hy + 4, tx + shake + 1:tx + shake + 19] = 9
+            a[hy + 4, tx + shake + 3:tx + shake + 17] = 3
+            for ex in (5, 13):
+                a[hy + 4, tx + shake + ex:tx + shake + ex + 2] = 2
+        if yawn:                               # eyes squeezed, the mouth a round dark O, a tongue at 2
+            for ex in (4, 13):
+                a[hy + 7, tx + ex + shake:tx + ex + 3 + shake] = 2
+                a[hy + 8, tx + ex + shake:tx + ex + 3 + shake] = 3
+            w = 2 if yawn == 1 else 4
+            x0 = tx + 10 - w // 2 + shake
+            a[hy + 10:hy + 10 + yawn, x0:x0 + w] = 3
+            if yawn == 2:
+                a[hy + 11, x0 + 1:x0 + 3] = 2
         if bow >= 3:
             a[hy + 8, tx + 5 + shake] = 3
             a[hy + 8, tx + 14 + shake] = 3
@@ -134,8 +155,11 @@ class Lock(lk.Dmg):
              dict(perk=-1), dict(perk=-1, tail=1), dict(staff=1),                         # 4-6 start, key
              dict(shake=1), dict(shake=-1), dict(perk=-1, staff=1),                       # 7-9 keys
              dict(bow=1), dict(bow=2), dict(bow=3), dict(bow=3, tail=1),                  # 10-13 bow
-             dict(shut=True), dict(shut=True, shake=1), dict(shut=True, shake=-1)]        # 14-16 wrong
-    STATES = ["idle loop 0:1100 1:1100 0:1100 1:900 2:110 0:700 1:1100",
+             dict(shut=True), dict(shut=True, shake=1), dict(shut=True, shake=-1),        # 14-16 wrong
+             dict(look=-1), dict(look=1), dict(hat=1), dict(hat=1, tail=1),               # 17-20 idle: looks, ears
+             dict(yawn=1), dict(yawn=2, perk=-1), dict(yawn=2, perk=-1, tail=1)]          # 21-23 idle: a yawn
+    STATES = ["idle loop 0:1100 1:1100 0:1100 1:900 2:110 0:700 1:1100 17:900 0:250 18:900 0:600 1:1100 "
+              "19:80 0:90 20:80 1:1200 0:1100 2:110 0:900 21:220 22:700 23:500 22:300 21:180 2:110 0:900 1:1100",
               "start once 4:80 5:80 0:60",
               "ready loop 0:500 1:500",
               "key0 once 4:40 0:60",
