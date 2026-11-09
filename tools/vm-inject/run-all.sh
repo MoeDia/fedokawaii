@@ -340,7 +340,7 @@ backup_drive() {
     || { end_row BROKEN "the drive could not be plugged in"; return 1; }
   sleep 5
   # shellcheck disable=SC2016
-  run 'd=$(lsblk -dpno NAME,TRAN | awk "\$2 == \"usb\" { print \$1; exit }"); [ -n "$d" ] && sudo mkfs.ext4 -q -L FKTEST "$d"; sudo udevadm settle
+  run 'd=$(lsblk -dpno NAME,TRAN | awk "\$2 == \"usb\" { print \$1; exit }"); [ -n "$d" ] && sudo mkfs.ext4 -q -E root_owner=$(id -u):$(id -g) -L FKTEST "$d"; sudo udevadm settle
     sudo sed -i "s/^BACKUP_TARGET=[^ ]*/BACKUP_TARGET=\"FKTEST\"/" /usr/local/lib/fedokawaii/fedokawaii.conf; grep -n "^BACKUP_TARGET" /usr/local/lib/fedokawaii/fedokawaii.conf
     install -m 600 /dev/null ~/.config/fedokawaii/secrets.sh; echo "RESTIC_PASSWORD=\"a test only\"" >~/.config/fedokawaii/secrets.sh
     mkdir -p ~/Notes; echo "the first words" >~/Notes/lost.md' >>"$log" 2>&1

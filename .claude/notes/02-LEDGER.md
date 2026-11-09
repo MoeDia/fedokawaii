@@ -5194,3 +5194,4 @@ r28-note-su13d (Mon 09 Nov): su13 inject run finished (unit inactive, rc=1): 30 
 r28-note-su13b (Mon 9 Nov 22:33): broken-pkg-tampered: signature check (rpmkeys --checksig) now repeated right before the replay (lib/update/update.sh up_check_signed). Verified: tests/installer/test_update_flow.sh 392 passed, 0 failed; VM row re-run still to do (next full inject run).
 r28-note-su13d 2026-11-09 22:40: toolkit-good failure cause undecided from evidence; update side verified by test_toolkit_move (52 pass); row now collects toolkit-evidence; VM re-run pending
 r28-note-su13c 2026-11-09 22:56: bls_broken VM row re-run HELD (the test-side glob fix works). su13d toolkit_good re-run started as unit r28-su13d-vm (result /dev/shm/r28-su13d.out). Verified: read /dev/shm/r28-su13c.out and the unit start.
+r28-note-su13e	backup-drive row: stand-in ext4 was root-owned (permission denied); mkfs root_owner fix, VM re-run queued as r28-su13e-vm (10:5x pm 9 Nov); not yet verified
