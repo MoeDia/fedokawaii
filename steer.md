@@ -790,3 +790,26 @@ His clarifications at 00:19:
 - home folders: exactly five, dojo, captures, downloads, books and notes; nothing else is created;
 - Syncplay: the public server. Make no room name for him. He types the room himself each time, and his friends type the same one. The room row starts empty (or with the last room he typed) and he types over it.
 - theme after the restart: he doesn't remember. Close rb01.
+
+## S74 2026-11-10 00:27 (LK2 grows a body; replaces S73's "keep LK2 exactly as it is")
+The owner (00:21): "the lock screen design is awesome, but show more elements of the dmg device." Claude rendered one mock-up for him, ref/lock-handheld-render.png on this branch (remote), dark on top and light below (a quick cloud mock-up made with PIL; build it again properly here):
+1. The LK2 screen is unchanged, still at 4x. Around it goes a whole handheld, held sideways (landscape) so the 4x screen still fits 1080p:
+   - left: a D-pad;
+   - right: two round vermilion buttons, set apart diagonally;
+   - under the screen: two small pill keys;
+   - lower right: speaker holes in a sakura pattern;
+   - on the bezel: a power lamp, lit, and a tiny red hanko seal with a torii;
+   - gold kanagu corner fittings (his P3 pick);
+   - a stepped pixel bevel, highlight on top and shade below.
+   Colours:
+   - dark: lacquer red-black body, vermilion buttons, gold fittings;
+   - light: washi body, indigo D-pad and bezel, vermilion buttons, gold fittings.
+   Every edge is pixel-art on one device-pixel grid (4 px at 1080p), with no anti-aliasing.
+2. It is an ORIGINAL design. No Nintendo or Game Boy names, logos or wordmarks, and no copy of the real console's shape or trade dress: not its grey brick, its rounded corner, its angled magenta buttons or its slotted speaker. The "dmg" name stays internal only.
+3. The device reacts with the screen (kawa-lockmod):
+   - each key press dips a round button;
+   - Backspace dips the D-pad;
+   - Enter dips a pill key;
+   - the lamp flickers on a wrong try and glows steady on the right one.
+   Keep each reaction under 120 ms and never in the way of input.
+4. The greeter gets the same body. Measure both moods (alignment, spacing, a single pixel grid) and repeat sa31e's VM proof: wrong, right, Caps Lock, empty Enter, screens off, and the password never shown or logged. Before and after screenshots go in the final report.
