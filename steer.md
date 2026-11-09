@@ -888,3 +888,43 @@ Motion stays calm:
 - fireflies blink;
 - the lantern flickers softly.
 Never more than a few things move at once, and nothing moves faster than the lock's own reactions.
+
+## S78 2026-11-10 01:20 (FINAL lock design: replaces S76 and S77; S74.3-4 stand)
+The owner (01:12) sent a photo of Nintendo's original Game Boy and asked for an exact copy. Claude declined: it is Nintendo's product design, and we never copy it (S76.2 stands). Instead he chose (01:14) a "clear 90s shell" console and a "rainy Tokyo alley" background. His mock-up: ref/lock-clear-alley.png on this branch (full 1080p, night on top, rainy day below). Drawing code: ref/lock_mock_hh.py and ref/lock-mock-alley.py, quick PIL sketches. Use them for the layout; build it properly in build-lk2.py; match or beat the detail, on the same 3 px grid.
+Device: an ORIGINAL upright handheld in see-through plastic.
+- The shell tint: smoke by night, clear ice by day. Its thick edges catch the neon (pink on the left, amber on the right, at night).
+- Visible through the shell:
+  - a green circuit board with copper traces and silkscreen dots;
+  - a main chip and two smaller chips, with legs;
+  - a crystal and capacitors;
+  - the D-pad's gold contact pads and the button contacts;
+  - the speaker's frame and cone behind the sakura holes;
+  - the cartridge connector's gold pins along the top;
+  - the LCD's orange ribbon cable;
+  - six metal cross-head screws.
+- Glossy reflection bands run across the shell.
+- Still opaque: the smoked-glass bezel with its gold line, the green 4-shade LCD, "EN"/"ع" with the torii seal, a black D-pad with arrows, convex red buttons, grey rubber pill keys and the red lamp.
+Background: a rainy Tokyo alley, the same place by night (dark) and on a rainy day (light).
+- Left side:
+  - a vertical pink neon sign "カラオケ";
+  - balconies with railings;
+  - a laundry line with a red shirt, a white towel and a blue shirt;
+  - a glowing drinks vending machine;
+  - a vent and pipes.
+- Right side:
+  - a ramen shop with a "ラーメン" sign, a noren curtain marked 湯, two red paper lanterns, potted plants and steam from its vent;
+  - a cyan "バー" sign up high;
+  - an outdoor fan unit;
+  - a black cat on the step.
+- Overhead: power lines with a crow, and a string of small lanterns.
+- The street: wet, reflecting everything above with ripples, plus puddles that mirror sharply.
+Original text only; no real shop names or brands.
+Motion is all calm, and nothing competes with typing:
+- rain falls in two layers and splashes ring in the puddles;
+- the neon flickers rarely, with one letter stuttering now and then;
+- the lanterns sway slightly;
+- steam rises;
+- the cat's tail flicks, and it blinks;
+- the vending machine's light hums;
+- the fan unit's blades turn;
+- by day the lights are off and the rain is softer.
