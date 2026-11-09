@@ -6,6 +6,8 @@
 . "$(dirname "$0")/lib.sh"
 LESSONS_LUA_BIN=$(for b in lua nvim; do c=$(command -v $b 2>/dev/null) && dirname "$c"; done | sort -u | paste -sd:)   # (before the sandbox narrows PATH)
 export LESSONS_LUA_BIN
+LESSONS_TEXTUAL_PATH=$(python3 -c 'import os, textual; print(os.path.dirname(os.path.dirname(textual.__file__)))' 2>/dev/null || true)
+export LESSONS_TEXTUAL_PATH   # (the same: python3 -I in the course run would not find it)
 sandbox
 # the course so far (docs/lessons) and the lessons still waiting (wip/), checked together
 F=$TMP/all; mkdir -p "$F"; cp "$REPO"/docs/lessons/*.md "$REPO"/docs/lessons/wip/*.md "$F/"

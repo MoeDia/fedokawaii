@@ -56,6 +56,11 @@ BROWSE = ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo
 if LUA_BIN:
     os.environ["PATH"] = LUA_BIN + ":" + os.environ["PATH"]
 HAVE_LUA = bool(shutil.which("lua") and shutil.which("nvim"))
+# Textual (day 94, 95): its site folder comes from the test's shell (LESSONS_TEXTUAL_PATH, found before python3 -I
+# hides the user site); it goes on PYTHONPATH, which only a run without -I reads
+HAVE_TEXTUAL = bool(os.environ.get("LESSONS_TEXTUAL_PATH"))
+if HAVE_TEXTUAL:
+    os.environ["PYTHONPATH"] = os.environ["LESSONS_TEXTUAL_PATH"]
 os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin") + ":" + os.environ["PATH"]
 
 
@@ -74,6 +79,8 @@ def example(path, lid, part):
         return False, "one language an example"
     kind, source = kinds.pop(), "".join(b for _, b in code)
     run = RUNS[kind]
+    if re.search(r"^(from|import) textual\b", source, re.M):  # (a Textual example needs its site folder: no -I)
+        run = ["python3", "-B", "-"]
     if lid.startswith("lua-nvim-") or lid == "lua-project-plugin":  # (Neovim's own Lua: print goes to stderr)
         run = ["bash", "-c", "cat > ex.lua && nvim --clean -l ex.lua 2>&1"]
     if kind in ("python", "bash") and any(re.search(r"^(import psycopg|from fastapi)\b", body, re.M)
@@ -114,6 +121,9 @@ for day, one, two in days:
         taught.add(lid)
         if lid.startswith("lua-") and not HAVE_LUA:
             print(f"ok day {day} {lid}: skipped, no lua or nvim here")
+            continue
+        if lid.startswith("textual-") and not HAVE_TEXTUAL:
+            print(f"ok day {day} {lid}: skipped, no textual here")
             continue
         if r["standard"] == 2:
             good, why = example(os.path.join(folder, lid + ".md"), lid, part)
