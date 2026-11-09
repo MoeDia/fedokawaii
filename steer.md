@@ -957,3 +957,17 @@ Drop every handheld body, the desk, the sky and the alley (S74 to S78). Their bu
    - a wrong try makes the nearest koi flick away;
    - the right one sends a wide ring as the gate opens.
 4. Measure both modes and keep it smooth at 144 Hz with low CPU (S68). Repeat sa31e's VM proof. The greeter gets the same pond.
+
+## S80 2026-11-10 01:36 (UNBLOCK NOW: S51 is lifted)
+At 01:11 the pulse still showed 26 rows "blocked", 13 of them "paused for the weekly limit", 0 passes running, and ETA Tue 05:06. That is wrong. His weekly limit reset at about 00:01 (S72), so S51 has ENDED (S70.1).
+1. Unblock every row paused for the weekly limit now. Run 2 passes at a time, with no idle gaps, under S70.1's model split.
+2. Close sq (Phase Q). Claude did it in the cloud (S72), and his final answers are S73; the final lock is S79, which replaces S74 to S78.
+3. Order, the musts first; anything his answers changed comes in as it applies:
+   - s47b1, then s67, s45b, s45c, s53 and s46/s47c (herdr TUI, S63.B);
+   - then s47a, s47b2, s47b4 and s48a to s48c;
+   - then s61 (the learning TUI: S52 to S56, S61 to S63, the biggest block);
+   - then s50 and S79's lock;
+   - then s57/s58;
+   - then s60, s68 and s69 (start the long soak and the monkey run as early as the build is stable);
+   - then s59 and s66, with the final report.
+4. Within the hour, post the two-day time plan (S70.4/S71.4) at the top of the pulse, with a real ETA against Wed 11 Nov 23:59 (Thu 23:59 if needed, per S73).
