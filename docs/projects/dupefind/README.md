@@ -12,7 +12,7 @@ $ echo $?
 1
 ```
 
-(A real terminal screenshot goes here: `docs/screenshot.png`, taken with `grim` on your own desktop.)
+![dupefind listing the two copies of a.png in a demo folder](docs/screenshot.png)
 
 ## Use
 

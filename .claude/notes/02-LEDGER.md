@@ -5166,3 +5166,4 @@ r28-sb08b-after: bookshelf README has a real screenshot (app + PostgreSQL in the
 r28-sb08c-after: site README has a real screenshot (page served by python http.server, shot by headless Brave, no screen touched); 7 unittest tests green, Mon 09 Nov 12:06
 r28-sb08d-after: TUI README has a real screenshot (Textual export_screenshot SVG from run_test, magick to PNG, looked at); 6 unittest tests green, Mon 09 Nov 12:07
 r28-sb08e-after: snake README has a real screenshot (pty-driven game frame, magick to PNG, looked at); build clean, Mon 09 Nov 12:07
+r28-sb08f-after: dupefind README has a real screenshot (real release-build output on a demo folder, magick to PNG, looked at); Mon 09 Nov 12:09
