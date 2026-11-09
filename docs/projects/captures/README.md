@@ -3,21 +3,7 @@
 Tidy a folder of screenshots and recordings: name every file by when it was taken, file it in a folder
 per month, and find the copies. Standard library only, Python 3.12 or newer.
 
-```console
-$ captures dupes demo
-Screenshot_20261108_140322.png
-copy.png
-copy2.png
-
-$ captures organise -n demo
-Screenshot_20261108_140322.png -> 2026-11/2026-11-08_140322.png
-copy.png -> 2026-11/2026-11-08_184934.png
-copy2.png -> 2026-11/2026-11-08_184934-2.png
-grim-2026-10-30_09-15-00.PNG -> 2026-10/2026-10-30_091500.png
-rec_20261108_140322.mp4 -> 2026-11/2026-11-08_140322.mp4
-```
-
-(A real terminal screenshot goes here: `docs/screenshot.png`, taken with `grim` on your own desktop.)
+![captures dupes and captures organise -n on a demo folder](docs/screenshot.png)
 
 ## Use
 
