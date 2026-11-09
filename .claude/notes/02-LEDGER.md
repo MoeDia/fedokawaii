@@ -5179,3 +5179,4 @@ r28-note-sb13	done Mon 9 Nov 12:14: parent closed; sb13a-m done, grep -L '^stand
 r28-su01	done Mon 9 Nov 12:57: docs/repo-structure.md read against the tree (system/ gone, configs/setup present); closed
 r28-note-inbox-s45-s49: inbox S45-S49 turned into plan rows s45a-d, s46, s47a-c, s48a-c (13:2x Mon 9 Nov); verified: rows present, headings 'in the plan'
 - r28-s45a (Mon 9 Nov 13:17): README has a row per round-28 item; tests/regress/test_list.sh 24 passed 0 failed (r28-d1e row added, r28-su09 ledger line was missing its '- ').
+r28-note-s51-pause: S50/S51 inbox folded into plan; rows paused for weekly limit, n01 now; su12 done (275 checks, ~/VM/iso/su12/run.log)
