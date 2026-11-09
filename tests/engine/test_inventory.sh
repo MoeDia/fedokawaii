@@ -31,4 +31,5 @@ case_ "what we changed and the menus of our own"
 mod=$("$INV" modified); has "$mod" "yazi" "a patched app"; has "$mod" "patched," "how"; has "$mod" "kawa-saver" "a program written here"
 men=$("$INV" menus); has "$men" "kawa-power" "a menu"; lacks "$men" "kawa-dwlstatus" "a script that only mentions menus"
 rc 2 "$INV" --x
+rc 0 "$INV" --help
 done_

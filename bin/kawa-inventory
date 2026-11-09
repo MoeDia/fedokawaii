@@ -113,5 +113,6 @@ case ${1:-} in
   --tsv) rows ;;
   --align) table ;;   # (the aligner alone, for the tests)
   "")    rows | table ;;
+  -h|--help) echo "usage: kawa-inventory [--tsv|modified|menus]" ;;
   *)     echo "usage: kawa-inventory [--tsv|modified|menus]" >&2; exit 2 ;;
 esac
