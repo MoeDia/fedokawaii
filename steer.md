@@ -718,3 +718,15 @@ The owner (14:40): "improve the intensity and rigour of the performance tests."
 4. Safety: tests that need his real hardware (the GPU, 144 Hz) run on his PC only while it is idle and locked with none of his apps open. Never stop or close anything of his. Stop at once if he starts using it, or if a CPU or GPU temperature reaches its vendor's documented limit. All other tests run in the VM.
 5. Tools: only what Fedora's own repos ship, each checked against its own docs (S48); list any new ones in the report.
 6. The final report has a before and after table for every metric.
+
+## S69 2026-11-09 14:43 (a must; part of S60 and S68)
+The owner (14:42): "the randomness of the performance tests needs to be increased DRASTICALLY, not just repetition."
+1. Every randomised run starts from a seed that is logged, so any failure can be replayed exactly. A failure becomes a never-again test with its seed.
+2. What gets randomised:
+   - the order: tests run in a shuffled order every time, and before/after comparisons are interleaved (A B B A ...), never all of A and then all of B;
+   - the conditions: mood, mode, window sizes, number of windows and tabs, which apps are open, and background load (CPU, disk, network: none, light or heavy, mixed), picked at random per run;
+   - the timing: random gaps between actions, from instant to minutes, including bursts and actions that land mid-animation;
+   - the inputs: random key and click sequences, random lesson, chess and typing actions, Super+Q at random moments, random corrupt or odd data in configs and progress files (S60's fuzzing, now with random sizes and shapes).
+3. A "monkey" session in the VM: a random user driving the whole desktop for at least 4 hours (apps, menus, lock, learning TUI, Super+U opened and cancelled), while frame times, memory and errors (S67) are recorded. Keys that power off or wipe stay out, except in their own separate test.
+4. Chaos runs in the VM: at random times, kill a random shipped process, fill the disk, drop the network or jump the clock. The system must recover cleanly, with no hang, no lost progress and no leftover errors.
+5. Report how many random runs and seeds were used, how many hours, and every failure with its seed and its fix. On his PC, S68.4's safety rules apply. The monkey and chaos runs happen in the VM only.
