@@ -101,8 +101,8 @@ they break.
 | r24-24b r25-6b r26-23 | the old thin lock | gone T20: the lock was redrawn (r27-20-*) |
 | r24-45 | the saver follows the theme | tests/look/test_saver.sh "its colours: the theme's saver.conf" |
 | r27-19m-saver | no kanji seals on the saver but the day's | gone T19q: the saver redone from the lock's painting; tests/regress/test_gone.sh holds the kanji |
-| r27-one-3 | lock, greeter and saver in one grammar | tests/engine/test_greeter.sh "the lock's twin" · tests/look/test_lock.sh "the scene (build-ink.py → lo" |
-| r27-bug-4a r27-dec-4a r27-dec-4b r27-dec-4c r27-dec-4d r27-20-dark r27-20-light r27-20-light-built r27-20-wire r27-20-wire-3 r27-20-nit5 r27-20-nits r27-20-fix-1 r27-20-fix-2 r27-20-proto r27-20-live | the lock's scene: no date, time or buttons; the mouth, the torches, one quote; its own caret, blinking | tools/regress/lock-screens.sh · tools/regress/lock-start.sh · tests/look/test_lock.sh "the scene (build-ink.py → lo" · tests/look/test_lock.sh "the layout: every id gtklock reads" |
+| r27-one-3 | lock, greeter and saver in one grammar | tests/engine/test_greeter.sh "the lock's twin" · tests/look/test_lock.sh "the scene (build-lk2.py → lo" |
+| r27-bug-4a r27-dec-4a r27-dec-4b r27-dec-4c r27-dec-4d r27-20-dark r27-20-light r27-20-light-built r27-20-wire r27-20-wire-3 r27-20-nit5 r27-20-nits r27-20-fix-1 r27-20-fix-2 r27-20-proto r27-20-live | the lock's scene: no date, time or buttons; the mouth, the torches, one quote; its own caret, blinking | tools/regress/lock-screens.sh · tools/regress/lock-start.sh · tests/look/test_lock.sh "the scene (build-lk2.py → lo" · tests/look/test_lock.sh "the layout: every id gtklock reads" |
 | r27-bug-4b r27-20-wire-2 | a wrong password reports fast | tests/regress/test_lock.sh "a wrong password reports fast" · tests/engine/test_greeter.sh "a wrong password: the session cancelled" |
 | r27-lock5-1 | lock: screens off after 5 s, any key lights them onto the lock | tools/regress/lock-screens.sh · tests/look/test_lock.sh "the screens (kawa-lockmod)" |
 | r26-fu-9 | a lock that fails never kills another gtklock: only its keeper's child | tests/regress/test_lock.sh "only its keeper's own gtklock" |
@@ -248,7 +248,7 @@ they break.
 | r27-iso-2 r27-iso-3 r27-iso-4 r27-iso-5 r27-iso-7 r27-iso-9 r27-iso-10 | the installer ISO | open T56: lane-iso |
 | r27-iso-6 r27-iso-8 | the ISO proven and released | open T57: lane-iso |
 | r27-rule-2 | his remote page keeps working through every change | gone su03: fk-remote retired in round 28 (the inbox, "never restore it"); its firewall door left the product |
-| r27-19q | his first design review: the prompt's head, the lantern, the plain Super+X, the hop, the strip, the lock's gate | tests/look/test_lock.sh "no gate (LK-2, build-lk2.py)" (the gate retired with LK-2) · tests/content/test_shell.sh "foot: a new window's prompt" · tests/menus/test_panel.sh "the items, in order: the two levels" · open T19q: pack 2 with him |
+| r27-19q | his first design review: the prompt's head, the lantern, the plain Super+X, the hop, the strip, the lock's gate | tests/look/test_lock.sh "no gate (LK-2, build-lk2.py)" · tests/content/test_shell.sh "foot: a new window's prompt" · tests/menus/test_panel.sh "the items, in order: the two levels" · open T19q: pack 2 with him |
 | r27-19q-6-rail | the workspace move's rail, and rapid switching clean | tools/regress/rail.sh · tools/regress/bar-burst.sh |
 | r27-19q-6-lacquer | the rail and the rod in lacquer; a switch takes each window's place at that moment | tools/regress/rail.sh |
 | r27-kernel-oops | a kernel oops on the PC, its cause not established | record: an event of the PC's, RAM or memory pressure under the lanes' load |
