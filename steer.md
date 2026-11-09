@@ -1025,3 +1025,24 @@ The owner (02:17): "changed my mind about the lock screen wallpaper: an animated
    Smooth at 144 Hz with low CPU (S68).
 4. Typing reactions stay on the lock itself (the hearts, the tanuki, S81's lamp). Optional, only if subtle: the cat's ear twitches on a wrong try.
 5. Day and night follow S73 (Sharjah sunrise and sunset, offline). The greeter gets the same room. Measure both modes and repeat sa31e's VM proof (S79.4). The S82 polish pass applies.
+
+## S84 2026-11-10 02:45 (the room's style: updates S83; everything else in S83 stands)
+The owner (02:25) sent a reference picture: a lo-fi rooftop illustration with flat colour fills, clean dark outlines and a night-violet mood, with wires, an antenna and a laundry line. His words: "use this art style, but our colours and a pixelated game feeling; think Blasphemous; improve it." Use the STYLE only. Never copy that picture or its character. Claude's mock-up, which he saw: ref/lock-lofi-room-2.mp4 (7 s, night on top, day below), ref/lock-lofi-room-2.png; code ref/lock-room-mock-2.py.
+1. Style:
+   - flat cel-shaded fills in 2 or 3 bands (no soft gradients);
+   - a 1 px dark ink outline on every object, at the 2 px grid;
+   - our palette: night indigo-violet walls, lacquer-black ink, crimson velvet, vermilion accents and old gold (Blasphemous-like drama: deep shadows, warm candle and lamp light, ornate gold);
+   - day: washi walls, indigo ink, the same accents.
+   Light comes in a few clear pixel-art steps, never a smooth blur.
+2. The room changes from S83:
+   - an ARCHED window with gothic tracery;
+   - through it, tiled rooftops, a brick chimney, an antenna mast with wires, and a laundry line whose cloths flap in the wind;
+   - a crimson velvet curtain with a gold tie-back and tassel;
+   - two candles with flickering flames on the shelf;
+   - the print in an ornate baroque gold frame;
+   - a crimson lamp shade on a brass arm;
+   - a crimson rug with a gold border;
+   - the outlined ginger cat (breathing, tail flick);
+   - cross-shaped star sparkles in the night sky.
+   The smoke, steam, rain, string lights and dust motes from S83 stay.
+3. Improve on the mock-up wherever you can at the S82 polish bar: cleaner outlines, richer but still flat shading, every object deliberate, and no noisy dithering.
