@@ -742,3 +742,13 @@ The owner (22:41): "at 1:33 am the weekly limit will have reset: go heavy, but d
 3. Phase Q (S65.3) comes first, with FINAL-Q READY by 08:00 Dubai. The learning TUI mock-ups show only what is needed to judge the look: 3 variants, as real screenshots.
 4. In Phase Q, post a time plan for the day on the pulse: every remaining must (S45 to S69) with its estimate. If they cannot all be done by 23:59 at S56's zero-defect bar, never ship something buggy to make them fit. Put the trade-off in the final questionnaire as one question, with your proposal: what ships flawless today, and what is cut and written up for later (never half-built). His zero-defect rule comes before scope.
 5. Until his answers arrive (expected Tuesday morning), work only on what they cannot change (S65.3d): S67 boot messages, S60 research and static checks, S68/S69 test tooling, S46 to S48, S45's open rows.
+
+## S71 2026-11-09 22:46 (replaces S70's deadline)
+The owner (22:44): "what if we make it 2 days instead? Solid results?" Yes:
+1. Round 28 now ends by 23:59 Dubai, Wed 11 Nov (not Tue). The release is tagged and the final report on the pulse by then.
+2. Everything else in S70 stands: S51 ends at 01:30 Tue; the same model split; at most 2 passes at a time; FINAL-Q READY by 08:00 Tue.
+3. Use the extra day for depth, not more scope:
+   - every must at the full bar: S56's zero defects, S60's break-it, S67's zero ignored messages, S68 and S69's tests;
+   - the 8 h soak and the 4 h monkey run on the near-final build;
+   - a second full VM install and test pass from the release ISO.
+4. Spread the tokens evenly over the two days; no burst on day one. The time plan (S70.4) is now for two days. The trade-off question goes in the questionnaire only if even two days cannot hold every must at the bar.
