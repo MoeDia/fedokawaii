@@ -536,8 +536,8 @@ for line in open(f"{d}/lock-scene.txt"):
     w = line.split("#")[0].split()
     if w: kv.setdefault(w[0], []).append(w[1:])
 x, y, w, h, n, ms, at = map(int, kv["opens"][0])
-kx, ky, kw, kh, kd, kat, kms = map(int, kv["walk"][0])
-assert (ms, at, kd, kat, kms) == (30, 300, 130, 1000, 600), "not lk-options' times (30 ms a pixel from 0.3 s; 130 px in 0.6 s from 1.0 s)"
+kx, ky, kw, kh, kd, kat, kms, kst = map(int, kv["walk"][0])
+assert (ms, at, kd, kat, kms, kst) == (30, 300, 130, 1000, 600, 100), "not lk-options' times (30 ms a pixel from 0.3 s; 130 px in 0.6 s from 1.0 s, a step 100 ms)"
 op = np.asarray(Image.open(f"{d}/lock-opens.png").convert("RGB"))
 wk = np.asarray(Image.open(f"{d}/lock-walk.png").convert("RGB"))
 sc = np.asarray(Image.open(f"{d}/lock-scene.png").convert("RGB"))
@@ -556,7 +556,7 @@ PY
 done
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
 grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
-grep -q 'sscanf(line, "walk %d %d %d %d %d %d %d"' "$m" && grep -q 'g_timeout_add(1000 / 60, way_tick, NULL);' "$m" && _ok || _no "the module never walks through the gate"
+grep -q 'sscanf(line, "walk %d %d %d %d %d %d %d %d"' "$m" && grep -q 't < S.kms && f < 0.3 ? MIN(k + 1, S.kd) : k;' "$m" && grep -q 'g_timeout_add(1000 / 60, way_tick, NULL);' "$m" && _ok || _no "the module never walks through the gate"
 grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");' "$m" && _ok || _no "the module does not mark its windows"
 grep -q 'gtk_widget_set_opacity(win->window_box, 0);' "$m" && _ok || _no "gtklock's line could show for frames before the stylesheet hides it (master T20/1)"
 grep -q '"notify::secondary-icon-name", G_CALLBACK(no_icon)' "$m" && _ok || _no "gtklock's eye drawn (and loaded) on the line"

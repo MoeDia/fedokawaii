@@ -45,6 +45,7 @@ LX, LY, LW, LH = 6, 104, 148, 18       # the line's place in the box (the strip 
 OX, OY, OW, OH, ON = 60, 42, 40, 50, 21  # the gate's doors, in the Game Boy screen: shut, then a pixel a frame
 OPEN_MS, OPEN_AT = 30, 300             # lk-options Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
 WALK_D, WALK_AT, WALK_MS = 130, 1000, 600   # and from 1.0 s the view 130 px down in 0.6 s, eased
+WALK_STEP = 100                        # his steps: 6 strides of 100 ms, each eased, the view a pixel lower at each footfall
 MX, MY, MW, MH = 6, 0, 42, 30          # the moon's box (dark): it drifts 5 px right and back, a pixel in 6 s
 MOON_DX, MOON_MS = (0, 1, 2, 3, 4, 5, 4, 3, 2, 1), 6000
 POOL_W, POOL_Y = 25, 90                # each lantern's light on the ground (dark), under its 9 px foot
@@ -319,7 +320,7 @@ class Lock(lk.Dmg):
         Image.fromarray(np.concatenate([pal[m] for m in self.opens()], 1)).save(d / "lock-opens.png")
         Image.fromarray(pal[self.walk()]).save(d / "lock-walk.png")
         lines += [f"opens {GX + OX} {GY + OY} {OW} {OH} {ON} {OPEN_MS} {OPEN_AT}   # lock-opens.png: the right one's doors",
-                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS}   # lock-walk.png: and the view through them"]
+                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS} {WALK_STEP}   # lock-walk.png: and the view through them"]
         looks = []
         for name, x, y, fr, ms in self.strips():
             hgt, wid = fr[0].shape

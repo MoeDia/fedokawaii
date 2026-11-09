@@ -49,7 +49,8 @@
  *  frames W × H (the doors shut, then a pixel more open each) drawn over the scene at X Y, frame i from
  *  AT + i·MS ms; `walk X Y W H D AT MS`, lock-walk.png W × (H + D) (the view once the doors are open, what
  *  lies beyond above it) drawn over all else in X Y W H from AT ms, the view walking D rows through the
- *  gate in MS ms, eased (smoothstep), at the Game Boy's 60 frames a second; its last frame stays until
+ *  gate in MS ms, eased (smoothstep), at the Game Boy's 60 frames a second (`walk … MS STEP`: in strides of
+ *  STEP ms, each eased, and a pixel further down for each stride's first 30 %, his footfall); its last frame stays until
  *  gtklock ends, and dwl dissolves it off the desktop.
  *
  *  gtklock's own line stays for the keys, unseen from its
@@ -272,7 +273,7 @@ static struct {
 	int lx, ly, lw, lh, ln;
 	cairo_surface_t *opens, *walk;        /* the right one's doors, its walk */
 	int ox, oy, ow, oh, on, oms, oat;
-	int kx, ky, kw, kh, kd, kat, kms;
+	int kx, ky, kw, kh, kd, kat, kms, kstep;
 } S;
 
 #define STEP_US (48 * 1000)               /* a step of the wrong password's 240 ms */
@@ -391,7 +392,7 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "words %d %d", &S.wy0, &S.wy1) == 2) ok |= 32;
 		else if (sscanf(line, "says %d %d %d %d %d", &S.lx, &S.ly, &S.lw, &S.lh, &S.ln) == 5) ;
 		else if (sscanf(line, "opens %d %d %d %d %d %d %d", &S.ox, &S.oy, &S.ow, &S.oh, &S.on, &S.oms, &S.oat) == 7) ;
-		else if (sscanf(line, "walk %d %d %d %d %d %d %d", &S.kx, &S.ky, &S.kw, &S.kh, &S.kd, &S.kat, &S.kms) == 7) ;
+		else if (sscanf(line, "walk %d %d %d %d %d %d %d %d", &S.kx, &S.ky, &S.kw, &S.kh, &S.kd, &S.kat, &S.kms, &S.kstep) >= 7) ;
 		else if (sscanf(line, "samurai %d %d", &S.sx, &S.sy) == 2) samurai = TRUE;
 	}
 	fclose(f);
@@ -633,8 +634,10 @@ static int says_line(gboolean caps)
 	return MIN(i, S.ln - 1);
 }
 static void says_redraw(void);
-/* the way in: since when (µs, monotonic; 0 not yet), the doors' frame, the rows walked */
+/* the way in: since when (µs, monotonic; 0 not yet), the doors' frame, the rows walked; and the frame and rows
+ * way_tick last showed, the ones drawn (a pine's or a flame's part redrawn between two ticks stays in step) */
 static gint64 way_t0;
+static int way_door_was, way_k_was = -1;
 static int way_door(gint64 now)
 {
 	int ms = way_t0 && S.opens ? (int)((now - way_t0) / 1000) : -1;
@@ -645,8 +648,15 @@ static int way_walked(gint64 now)         /* -1: not walking yet */
 	int ms = way_t0 && S.walk ? (int)((now - way_t0) / 1000) : -1;
 	if (ms < S.kat)
 		return -1;
-	double u = MIN((double)(ms - S.kat) / S.kms, 1);
-	return (int)(u * u * (3 - 2 * u) * S.kd);
+	int t = ms - S.kat;
+	double u = MIN((double)t / S.kms, 1), f = 0;
+	if (S.kstep > 0 && t < S.kms) {       /* (his steps: a stride each STEP ms, eased, a breath at each footfall) */
+		f = (double)(t % S.kstep) / S.kstep;
+		u = (t / S.kstep + f * f * (3 - 2 * f)) * S.kstep / S.kms;
+	}
+	int k = (int)(u * u * (3 - 2 * u) * S.kd);
+	/* (and as a foot comes down the view sinks a pixel, for the stride's first 30 %: never at the start or end) */
+	return S.kstep > 0 && t >= S.kstep && t < S.kms && f < 0.3 ? MIN(k + 1, S.kd) : k;
 }
 
 static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
@@ -690,12 +700,11 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		paint_scene(cr, dx);
 		cairo_restore(cr);
 	}
-	gint64 now = g_get_monotonic_time();
 	if (S.opens && way_t0) {
 		cairo_save(cr);
 		cairo_rectangle(cr, S.ox, S.oy, S.ow, S.oh);
 		cairo_clip(cr);
-		cairo_set_source_surface(cr, S.opens, S.ox - way_door(now) * S.ow, S.oy);
+		cairo_set_source_surface(cr, S.opens, S.ox - way_door_was * S.ow, S.oy);
 		cairo_pattern_set_filter(cairo_get_source(cr), filter);
 		cairo_paint(cr);
 		cairo_restore(cr);
@@ -785,7 +794,7 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		cairo_rectangle(cr, S.rx + S.pitch * shown - S.ms / 2, S.ry - mark_h() / 2, S.ms, mark_h());   /* (a mark's height) */
 		cairo_fill(cr);
 	}
-	int k = way_walked(now);
+	int k = way_k_was;
 	if (k >= 0) {                         /* (over everything in it: the box, the hearts, the tanuki walk too) */
 		cairo_save(cr);
 		cairo_rectangle(cr, S.kx, S.ky, S.kw, S.kh);
@@ -930,7 +939,6 @@ static gboolean sam_step(gpointer data)
 	return G_SOURCE_REMOVE;
 }
 /* the way in, at the Game Boy's 60 a second: only what changed */
-static int way_door_was, way_k_was;
 static gboolean way_tick(gpointer data)
 {
 	(void)data;

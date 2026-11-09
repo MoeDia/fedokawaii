@@ -11,7 +11,7 @@ words 227 241
 samurai 266 120
 says 166 167 148 18 4   # lock-says.png: who, caps, wrong, right
 opens 220 105 40 50 21 30 300   # lock-opens.png: the right one's doors
-walk 160 63 160 144 130 1000 600   # lock-walk.png: and the view through them
+walk 160 63 160 144 130 1000 600 100   # lock-walk.png: and the view through them
 anim pine0 160 93 20 48 10 190
 anim pine1 301 93 19 48 10 230
 anim moon 166 63 42 30 10 6000
