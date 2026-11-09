@@ -5171,3 +5171,4 @@ r28-sb08f-after: dupefind README has a real screenshot (real release-build outpu
 r28-note-h02b: strace/lua need no host package: bin/dojo Containerfile installs both (checked bin/dojo:56-61; dnf repoquery --releasever=45: lua 5.5.1, strace 7.3). Verified by reading, no change.
 r28-note-sa31e-run6: run 6 red = harness (E from dwl's startup environ lacks WAYLAND_DISPLAY); tools/lock-vm-proof.sh E now from waybar; run 7 running (unit r28-sa31e-proof7), not yet verified
 r28-sa31e: LK-2 VM proof run 7 held, EXIT 0 (/dev/shm/r28-sa31e7.log): both moods, wrong/empty/screens-off/right word, password in no journal or file; no Caps line in the log
+r28-sa31e2	done Mon 9 Nov 12:20: set LK2 posted in img/hi (picker.json checked: LK removed, LK2 added, 3 files present)
