@@ -69,7 +69,7 @@ o02 (8 Nov 01:28): the RAM at 5600 still returns wrong bits under load: 10 wrong
 
 rb01 (8 Nov): after your BIOS restart every surface I can read is on the same theme as before: dark everywhere (theme link, login screen, pointers since 5 Nov, Plymouth sumi), the same wallpaper (sakurada-rain, logged at every login), the same system and kernel (subvol root, the only kernel). Which screen looked different to you? assumed: what you saw is the installed desktop of 4 Nov (round 28 applies nothing to this PC; the picks you chose since live in the repo and the VMs, not on the PC yet) and the login screen, which you had not seen since Friday.
 
-rm03 (8 Nov): install Fedora memtest86+ 9.00 (adds a boot entry) and run it by hand? Steps in docs/memtest86plus-boot.md. assumed: not installed; nothing on this PC changes.
+rm03 (8 Nov): install Fedora memtest86+ 9.00 (adds a boot entry) and run it by hand? Dropped 9 Nov by his word (inbox S43: "Give up the memtest idea"); docs/memtest86plus-boot.md removed. Nothing installed.
 
 ## E. Batch 1: desktop, motion, bar, lock (plan line m12)
 Each says what the run assumed; no answer leaves it standing. Numbers continue in batches 2 to 4 (apps, learning, install).
