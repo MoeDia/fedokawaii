@@ -1,1 +1,18 @@
 # the order of the days: DAY<TAB>PART-1-ID<TAB>PART-2-ID (lib/lessons.py); written from sa01 on
+1	login-and-screen	first-print
+2	six-keys	variables
+3	tiling-windows	numbers
+4	workspaces	text
+5	the-bar	input
+6	menus	if-else
+7	notices-dnd	comparisons
+8	launcher	lists
+9	clipboard	loops
+10	screenshots-recordings	loops-2
+11	calculator-downloads	dictionaries
+12	terminal-first-steps	bash-first-script
+13	files-and-paths	bash-variables-quotes
+14	copy-move-remove	bash-exit-codes
+15	reading-errors	bash-if-test
+16	help-man-tldr	bash-loops
+17	tab-history-ctrl-r	bash-pipes-redirects

@@ -221,7 +221,14 @@ class Line:
         self.runs, self.block, self.seal = runs, block, seal
 
 
-FENCE = re.compile(r"^```(\S*)$")
+FENCE = re.compile(r"^```(\S*) ?(.*)$")
+# (```file NAME: the code of a file, in the language its name says)
+FILE_LANG = {".py": "python", ".rs": "rust", ".sh": "sh", ".json": "json", ".toml": "toml", ".md": "markdown"}
+
+
+def fence_lang(word, arg):
+    """a fence's language: its word (```python), or a file's by its name (```file hello.sh)"""
+    return FILE_LANG.get(os.path.splitext(arg)[1], "") if word == "file" else word
 BOXES = (("Word — ", "BOOK"), ("Careful", "CAREFUL"))
 HEADING_ICON = {"exercise": "PEN", "check": "CHECK", "not yet": "CAREFUL", "answer": "NOTE"}
 BAT_LANG = {"python": "python", "rust": "rust", "sh": "bash", "json": "json", "toml": "toml", "markdown": "markdown"}
@@ -294,11 +301,11 @@ class Page:
         self.hl = None
 
     def blocks(self):
-        return [m for m in re.finditer(r"^```(\S*)\n(.*?)\n```$", self.text, re.M | re.S)]
+        return [m for m in re.finditer(r"^```(\S*) ?([^\n]*)\n(.*?)\n```$", self.text, re.M | re.S)]
 
     def layout(self, width):
         if self.hl is None:
-            self.hl = highlight([(m[1], m[2]) for m in self.blocks()])
+            self.hl = highlight([(fence_lang(m[1], m[2]), m[3]) for m in self.blocks()])
         lines = []
         self.block = 0
         self.pending_blank = 0
@@ -426,9 +433,23 @@ class Page:
                 j = i + 1
                 while j < n and not src[j].startswith("```"):
                     j += 1
-                self.gap(1)
-                self.code(lines, m[1], "\n".join(src[i + 1:j]), indent, width)
-                self.gap(1)
+                body = "\n".join(src[i + 1:j])
+                if m[1] == "term":          # (a new word: the book's box, its name and its one line)
+                    self.box(lines, [f"**Word — {m[2].strip()}** {body.strip()}"], indent, width)
+                elif m[1] == "hint":        # (words, not code: behind the code's rail, cut at a space)
+                    self.gap(1)
+                    for k, words in enumerate(re.split(r"\n\s*\n", body.strip())):
+                        if k:
+                            self.put(lines, [("│", EDGE2)], indent)
+                        for ln in wrap(inline(" ".join(words.split())), max(1, width - indent - 2)):
+                            self.put(lines, [("│", EDGE2), (" ", "")] + ln, indent)
+                    self.gap(1)
+                else:
+                    self.gap(1)
+                    if m[1] == "file":
+                        self.para(lines, [(m[2].strip(), MUTED)], indent, width)
+                    self.code(lines, fence_lang(m[1], m[2].strip()), body, indent, width)
+                    self.gap(1)
                 i = j + 1
                 continue
             h = re.match(r"^(#{2,3}) (.*)$", x)
@@ -482,6 +503,8 @@ class Page:
                     and not (j > i and re.match(r"^([-*]|\d+\.) ", src[j])):
                 para.append(src[j].strip())
                 j += 1
+            if not para:                    # (a line no rule above takes: its own words, never a stand-still)
+                para, j = [x.strip()], i + 1
             self.paragraph(lines, " ".join(para), indent, width)
             self.gap(1)
             i = j

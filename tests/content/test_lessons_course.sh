@@ -7,7 +7,8 @@
 LESSONS_LUA_BIN=$(for b in lua nvim; do c=$(command -v $b 2>/dev/null) && dirname "$c"; done | sort -u | paste -sd:)   # (before the sandbox narrows PATH)
 export LESSONS_LUA_BIN
 sandbox
-F=$REPO/docs/lessons; [[ -n $(grep -v "^#" "$F/days.tsv") ]] || F=$F/wip
+# the course so far (docs/lessons) and the lessons still waiting (wip/), checked together
+F=$TMP/all; mkdir -p "$F"; cp "$REPO"/docs/lessons/*.md "$REPO"/docs/lessons/wip/*.md "$F/"
 case_ "every lesson's check, in the syllabus order"
 out=$(python3 -B -I "$C/lessons_course.py" "$F" "$REPO/docs/lessons/syllabus.tsv" "$REPO" 2>&1)
 eq "$(grep -c '^FAIL' <<<"$out")" 0 "$(grep '^FAIL' <<<"$out" | head -n 5)"

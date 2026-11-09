@@ -139,6 +139,18 @@ out=$(KAWA_LEARN=$TMP/none kawa-learn 2>&1); eq "$?" 1; has "$out" "fedokawaii r
 out=$(KAWA_LEARN=$REPO/docs/lessons kawa-learn --place 2>&1); rc=$?; [[ $rc == 0 || $out == *"no lessons in"* ]] && _ok || _no "$out"
 out=$(kawa-learn </dev/null 2>&1); eq "$?" 2; has "$out" "needs a terminal"
 out=$(KAWA_TOOLKIT=$TMP/none kawa-learn --place 2>&1); eq "$?" 1; has "$out" "lessons.py cannot be read"
+done_
+
+case_ "the course as it ships: every day's lessons as text in time; a term fence a word's box, a file fence its name over the code, a hint fence cut at a space, no fence shown raw"
+out=$(KAWA_LEARN=$REPO/docs/lessons kawa-learn --place 2>&1); eq "$?" 0 "$out"
+for id in $(grep -v '^#' "$REPO/docs/lessons/days.tsv" | cut -f2,3 | tr '\t' '\n' | grep -vx -- -); do
+  out=$(KAWA_LEARN=$REPO/docs/lessons timeout 10 kawa-learn --text "$id" --cols 60 </dev/null 2>&1); rc=$?
+  [[ $rc == 0 && $out != *'```'* ]] || { _no "$id: exit $rc: ${out:0:200}"; continue; }
+  [[ $(awk 'length > 60' <<<"$out") == "" ]] || _no "$id: a line over 60 columns"
+done
+out=$(KAWA_LEARN=$REPO/docs/lessons kawa-learn --text bash-first-script --cols 60 </dev/null 2>&1)
+has "$out" "shebang the first line"; has "$out" "hello.sh"
+[[ $out != *"↳"* ]] && _ok || _no "a hint cut inside a word: $(grep -m1 -B1 '↳' <<<"$out")"
 case_ "the checks' own rules: an answer whatever its case, spaces, quotes; a run stopped at its limit, its group gone, what it printed kept"
 python3 -B -c '
 import os, sys, tempfile, time
