@@ -82,7 +82,7 @@ copy
 (cd "$G" && python3 -B tools/build-lk2.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
 for m in dark light; do
-  for s in idle start ready key0 key1 key2 delete right wrong; do
+  for s in idle start ready key0 key1 key2 key3 key4 delete right wrong; do
     has "$(cat "$REPO/configs/home/.local/share/fedokawaii/$m/lock-samurai.txt")" "$s "
   done
 done

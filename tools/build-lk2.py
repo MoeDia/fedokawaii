@@ -157,7 +157,8 @@ class Lock(lk.Dmg):
              dict(bow=1), dict(bow=2), dict(bow=3), dict(bow=3, tail=1),                  # 10-13 bow
              dict(shut=True), dict(shut=True, shake=1), dict(shut=True, shake=-1),        # 14-16 wrong
              dict(look=-1), dict(look=1), dict(hat=1), dict(hat=1, tail=1),               # 17-20 idle: looks, ears
-             dict(yawn=1), dict(yawn=2, perk=-1), dict(yawn=2, perk=-1, tail=1)]          # 21-23 idle: a yawn
+             dict(yawn=1), dict(yawn=2, perk=-1), dict(yawn=2, perk=-1, tail=1),          # 21-23 idle: a yawn
+             dict(bow=1, tail=1), dict(look=1, staff=1)]                                  # 24-25 keys: a nod, a glance
     STATES = ["idle loop 0:1100 1:1100 0:1100 1:900 2:110 0:700 1:1100 17:900 0:250 18:900 0:600 1:1100 "
               "19:80 0:90 20:80 1:1200 0:1100 2:110 0:900 21:220 22:700 23:500 22:300 21:180 2:110 0:900 1:1100",
               "start once 4:80 5:80 0:60",
@@ -165,6 +166,8 @@ class Lock(lk.Dmg):
               "key0 once 4:40 0:60",
               "key1 once 7:50 0:50",
               "key2 once 6:50 0:50",
+              "key3 once 24:50 0:60",
+              "key4 once 25:60 0:50",
               "delete once 8:80 9:60 0:60",
               "right once 10:60 11:60 12:420 13:300 12:200",
               "wrong once 14:80 15:80 16:80 15:80 16:80 14:500 2:120"]

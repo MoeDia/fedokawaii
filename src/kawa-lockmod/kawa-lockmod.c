@@ -309,9 +309,9 @@ static gboolean hexink(const char *s, ink *c)
 }
 
 /* ── the samurai's states (lock-samurai.txt: build-lk2.py's tanuki) ──────────────────────── */
-enum { SAM_IDLE, SAM_START, SAM_READY, SAM_KEY0, SAM_KEY1, SAM_KEY2, SAM_DELETE, SAM_RIGHT, SAM_WRONG, SAM_STATES };
+enum { SAM_IDLE, SAM_START, SAM_READY, SAM_KEY0, SAM_KEY1, SAM_KEY2, SAM_KEY3, SAM_KEY4, SAM_DELETE, SAM_RIGHT, SAM_WRONG, SAM_STATES };
 #define SAM_FRAMES 32
-static const char *const sam_names[SAM_STATES] = { "idle", "start", "ready", "key0", "key1", "key2", "delete", "right", "wrong" };
+static const char *const sam_names[SAM_STATES] = { "idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong" };
 static struct { gboolean loop; int n, frame[SAM_FRAMES], ms[SAM_FRAMES]; } sam_st[SAM_STATES];
 
 static gboolean sam_load(const char *dir)
@@ -1065,7 +1065,7 @@ static void on_changed(GtkEditable *e, gpointer data)
 	}
 	if (!sam_trying && gtk_widget_has_focus(GTK_WIDGET(e))) {   /* (only that a key came: never which) */
 		if (len > sam_len)
-			sam_go(sam_len ? SAM_KEY0 + sam_cut++ % 3 : SAM_START);
+			sam_go(sam_len ? SAM_KEY0 + sam_cut++ % 5 : SAM_START);
 		else if (len < sam_len)
 			sam_go(SAM_DELETE);
 	}
