@@ -813,3 +813,16 @@ The owner (00:21): "the lock screen design is awesome, but show more elements of
    - the lamp flickers on a wrong try and glows steady on the right one.
    Keep each reaction under 120 ms and never in the way of input.
 4. The greeter gets the same body. Measure both moods (alignment, spacing, a single pixel grid) and repeat sa31e's VM proof: wrong, right, Caps Lock, empty Enter, screens off, and the password never shown or logged. Before and after screenshots go in the final report.
+
+## S75 2026-11-10 00:55 (updates S74: retro colours and a useful background)
+The owner (00:48): "use original Game Boy style and try to use the original retro colours", and (00:49): "do something useful with the background, more interesting." Claude rendered the second mock-up he saw: ref/lock-handheld-render-2.png on this branch (dark on top, light below).
+1. The body stays the ORIGINAL landscape handheld from S74. Never copy Nintendo's console or its marks; the retro feel comes from colours and details. Body colours:
+   - dark: charcoal;
+   - light: ivory 90s plastic.
+   The rest of S74's details stay: vermilion buttons, gold kanagu corners, the seal, the lamp.
+2. The screen uses the classic 4-shade dot-matrix green LCD palette in BOTH modes (darkest to lightest, about #0f380f #306230 #8bac0f #9bbc0f; choose and measure the exact shades). This replaces S41.3's theme-coloured LK2 palette, for the lock and greeter only.
+3. The background is a top-down pixel-art desk the handheld rests on: wooden planks with grain, a few sakura petals, and a cup of green tea with rising steam. Its useful parts:
+   - The cartridge in the top slot shows the ACTIVE KEYBOARD LAYOUT on its label: "EN", or "ع" for Arabic. It switches live when he changes layout, so he never types his password in the wrong one.
+   - Window light falls across the desk through a shoji and follows the real sun (S73's rule: sunrise to sunset in Sharjah, worked out offline). By day it is a warm patch from the left. At night it is soft moonlight from the right, sparse and calm, never noisy.
+   Small motion only: the steam rises; a petal drifts down now and then (at most one every 20 s). Everything is on one pixel grid, measured in both modes. No clock, no date, nothing else, as he asked before.
+4. S74.3's key reactions and S74.4's tests stand.
