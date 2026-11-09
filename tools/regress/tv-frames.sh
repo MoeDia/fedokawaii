@@ -2,7 +2,7 @@
 # tools/regress/tv-frames.sh — never again a television that skips or leaves a stray pixel (r27-bar-10,
 # the master's trace of 1 Nov: "the bar's TV icon checked frame by frame"): the real bar on the real
 # GPU, a video playing (a stand-in player and meter: 60 frames a second, as cava's), the first tile
-# on the right shot as fast as grim goes. Every shot must be one of art/icons.txt's four frames —
+# on the right shot as fast as grim goes. Every shot must be one of art/icons-bar.txt's four frames (the bar's twins) —
 # in order, round and round, six a second — and nothing else in that tile may move.
 #   bash tools/regress/tv-frames.sh [KIT OPTION…]
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
@@ -36,10 +36,10 @@ chmod +x "$b"/playerctl "$b"/cava "$b"/pw-metadata
 cat >"$out/play.sh" <<'PLAY_END'
 nap 3
 t=$(($(date +%s) + 3))
-while (($(date +%s) < t)); do grim -g "1300,0 620x27" "$KIT_OUT/f-$(date +%s%N).png"; done
+while (($(date +%s) < t)); do grim -g "1300,0 620x39" "$KIT_OUT/f-$(date +%s%N).png"; done
 PLAY_END
 for th in dark light; do
   bash "$here/../kit.sh" --theme "$th" "${kit[@]}" --bin "$b" --time 150 --out "$out/$th" --play "$out/play.sh" play >"$out/kit-$th.log" 2>&1 \
     || { echo "tv-frames: the kit failed: $(tail -n 2 "$out/kit-$th.log")" >&2; exit 2; }
 done
-python3 -I "$here/shots.py" tv "$here/../../art/icons.txt" "$out/dark" "$out/light"
+python3 -I "$here/shots.py" tv "$here/../../art/icons-bar.txt" "$out/dark" "$out/light"

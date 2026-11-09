@@ -222,12 +222,15 @@ def tv(icons, folder, label):
     pics = [np.asarray(Image.open(f).convert("RGB"), dtype=np.int16) for f in shots]
     # (the first tile of the strip, what plays, from the last shot — under load the module may come
     # late: the shots before it have no such tile; the memory, the wings and the rest move as they please)
-    run = np.flatnonzero((pics[-1][3] != pics[-1][1, 2]).any(axis=1))
+    # (the tile's first full row: two below its top edge — the 39-row bar, sa25, sets it 4 rows down)
+    lit = np.flatnonzero((pics[-1] != pics[-1][1, 2]).any(axis=(1, 2)))
+    y = lit[0] + 2 if len(lit) else 0
+    run = np.flatnonzero((pics[-1][y] != pics[-1][1, 2]).any(axis=1))
     if not len(run):
         return [f"tv-frames ({label}): no tile on the bar's right"], ""
     end = run[np.flatnonzero(np.diff(run) > 1)[0]] if (np.diff(run) > 1).any() else run[-1]
     width = end - run[0] + 1
-    here = [k for k, a in enumerate(pics) if a[3, run[0] + 1:end].tolist() == pics[-1][3, run[0] + 1:end].tolist()]
+    here = [k for k, a in enumerate(pics) if a[y, run[0] + 1:end].tolist() == pics[-1][y, run[0] + 1:end].tolist()]
     times = [times[k] for k in here]
     pics = [pics[k][:, run[0]:run[0] + width] for k in here]
     if len(pics) < 30:
