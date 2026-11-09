@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/regress/learn-grid.sh — never again (T27): the lessons on the design system's grid, to the pixel, in both
 # moods. A headless kit (the real GPU, nothing of the session): the day and a lesson in a window of 118 × 40. From the
-# window's left hairline: the cursor's lacquer at +17 (§7), a heading's icon at +25, a row's mark at +33; a row 20 px;
+# window's left hairline: the cursor's row from +17 (§7; its ink lifted, no band since sa15b), a heading's icon at +25, a row's mark at +33; a row 20 px;
 # a heading's rule on its row's pixel 10, ending where the rows' times do; the list and its pane unmoved between the
 # moods (a theme is inks, never geometry); a lesson's seal painted whole, in the mood's accent, its halves mirrored,
 # and every stamp a thump larger for a moment only; the page's rule vermilion as far as it was read.
@@ -40,26 +40,26 @@ def hexs(p): return "%02x%02x%02x" % p
 for th in ("dark", "light"):
     t = f"{repo}/configs/home/.config/fedokawaii/themes/{th}"
     pal = dict(re.findall(r"^C_(\w+)=([0-9a-f]{6})", open(f"{t}/colors.sh").read(), re.M))
-    pal["SELECT"] = re.search(r"^select=#?([0-9a-f]{6})", open(f"{t}/panel.conf").read(), re.M)[1]
+    pal["ON_SELECT"] = re.search(r"^text_on_select=#?([0-9a-f]{6})", open(f"{t}/panel.conf").read(), re.M)[1]
     im = Image.open(f"{out}/{th}/stamped.png").convert("RGB"); W, H = im.size; px = im.load()
     ground = px[5, H - 5]
     # the window: its left hairline, the first column that differs under the bar
     y = H // 2
     left = next(x for x in range(W) if px[x, y] != ground)
     top = next(j for j in range(40, H) if px[W // 2, j] != ground)
-    # the lacquer: the row that holds the select ink
-    sel = next(((x, j) for j in range(top, H) for x in range(left, W // 2) if hexs(px[x, j]) == pal["SELECT"]), None)
-    if not sel:
+    # the cursor's row: no band since sa15b (select = the ground), its ink lifted (text_on_select); the lacquer it
+    # still paints, invisible, runs from the cell at +17 to a cell past its time, on the 8 px cells from left + 1
+    ink = [(x, j) for j in range(top, H) for x in range(left, left + 520) if hexs(px[x, j]) == pal["ON_SELECT"]]
+    if not ink:
         bad.append(f"{th}: no cursor row"); continue
-    lac_x, lac_y = sel
-    if lac_x - left != 17:
-        bad.append(f"{th}: the lacquer starts {lac_x - left} px from the hairline, not 17")
-    lac_h = sum(1 for j in range(lac_y, lac_y + 30) if hexs(px[lac_x, j]) == pal["SELECT"])
-    if lac_h != 20:
-        bad.append(f"{th}: the cursor's row is {lac_h} px high, not 20")
-    if (lac_y - top - 9) % 20:
-        bad.append(f"{th}: the row's top {lac_y - top} is not on the 20 px grid from the window's top")
-    lac_end = max(x for x in range(lac_x, W) if hexs(px[x, lac_y]) == pal["SELECT"])
+    x_in, x_out = min(p[0] for p in ink), max(p[0] for p in ink)
+    y_in, y_out = min(p[1] for p in ink), max(p[1] for p in ink)
+    lac_x, lac_y = left + 17, top + 9 + (y_in - top - 9) // 20 * 20
+    if not 33 <= x_in - left < 41:
+        bad.append(f"{th}: the cursor row's mark at +{x_in - left}, not in its cell at +33")
+    if y_out >= lac_y + 20:
+        bad.append(f"{th}: the cursor row's ink spans y {y_in}-{y_out}, more than its 20 px row from {lac_y}")
+    lac_end = left + 1 + 8 * ((x_out - left - 1) // 8 + 1) + 7   # (its time's last cell, and the blank after it)
     # a heading's rule: the edge2 run on a row above, its pixel 10
     rule = None
     for j in range(H - 1, lac_y, -1):         # (the lowest heading: "next" with its rule)
@@ -104,7 +104,7 @@ for th in ("dark", "light"):
         bad.append(f"{th}: at a lesson's end part of the rule is still unread")
 if geo.get("dark") != geo.get("light"):
     bad.append(f"the moods differ in geometry: {geo}")
-print("\n".join("learn-grid: " + b for b in bad) if bad else "learn-grid: held — lacquer +17, rows 20, rule on 10, the stamp whole, both moods alike")
+print("\n".join("learn-grid: " + b for b in bad) if bad else "learn-grid: held — the cursor row +17, rows 20, rule on 10, the stamp whole, both moods alike")
 sys.exit(1 if bad else 0)
 PY
 rc=$?
