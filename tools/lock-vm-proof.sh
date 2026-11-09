@@ -16,11 +16,11 @@ vm=${1:-f45} dom=fk-${1:-f45}
 out=/dev/shm/r28/lock-vm; rm -rf "$out"; mkdir -p "$out/shots"; chmod 700 "$out"
 run() { bash "$here/vm-run.sh" "$vm" "$@"; }
 V=(virsh -q -c qemu:///session)
-red=0
+red=0 walked=0
 say() { printf '%-5s %s\n' "$1" "$2" | tee -a "$out/summary"; [[ $1 == red ]] && red=1; return 0; }
 shot() { "${V[@]}" screenshot "$dom" "$out/shots/$1.ppm" >/dev/null 2>&1 && magick "$out/shots/$1.ppm" "$out/shots/$1.png" && rm -f "$out/shots/$1.ppm"; }
 key() { "${V[@]}" send-key "$dom" --holdtime 40 "$@" >/dev/null; sleep 0.12; }
-word() { local s=$1 i; for ((i = 0; i < ${#s}; i++)); do key "KEY_${s:i:1^^}"; done; }
+word() { local s=$1 c i; for ((i = 0; i < ${#s}; i++)); do c=${s:i:1}; key "KEY_${c^^}"; done; }
 pw=""
 cleanup() {
   run 'sudo usermod -p "!" dia; sudo sed -i "/^\[initial_session\]/,\$d" /etc/greetd/fedokawaii.toml' >>"$out/vm.log" 2>&1
@@ -71,12 +71,14 @@ for mood in dark light; do
   key KEY_A; sleep 1.5; s=$(run "$E sh -c 'cat \$XDG_RUNTIME_DIR/kawa-screens'" 2>/dev/null)
   [[ $s == on* ]] && say ok "$mood: a key lit them" || say red "$mood: a key left them ${s:-unknown}"
   shot "$mood-8-woken"; same || say red "$mood: the waking key ended the lock"
+  key KEY_BACKSPACE  # (the waking A, should it have been typed)
   word "$pw"; key KEY_ENTER; sleep 4
   if locked; then say red "$mood: the right word did not open (or the waking A was typed)"; run 'pkill -x gtklock' >/dev/null 2>&1
   else say ok "$mood: the right word opened"; fi
   [[ $(run 'pgrep -x dwl') == "$dwl0" ]] && say ok "$mood: the same dwl after" || say red "$mood: dwl changed or died"
-  shot "$mood-9-open"
+  shot "$mood-9-open"; walked=$((walked + 1))
 done
+((walked == 2)) || say red "the walk ended early: $walked of 2 moods (vm.log)"
 
 # the word nowhere: patterns on stdin only
 # (journalctl reads the journal, grep's stdin is journalctl's: the word comes in on fd 3 instead)
