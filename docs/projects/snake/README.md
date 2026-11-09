@@ -3,6 +3,8 @@
 Snake in C for the terminal, no libraries. The rules (`game.c`) know nothing about the terminal; `main.c`
 draws with plain escape codes and reads keys in raw mode.
 
+![snake: the 40 by 20 board, a snake of three cells and the food](docs/screenshot.png)
+
 ## Build and play
 
 ```sh
