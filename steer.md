@@ -672,3 +672,29 @@ The owner (14:25): "all this ssh stuff, the artifacts, the tracking and the mill
    b. Then, on this PC: remove the round's services, timers, linger, sudo and polkit rules, the deploy key and the round's working clones. Leave his real files, saves and apps alone.
    c. Then, on GitHub: delete the pulse and remote branches. Main is left holding only the clean project and the tagged release.
    d. Any step that needs his own hand (for example removing the deploy key from the repo's GitHub settings, if the run cannot) goes in a short "[you]" list at the end of the report.
+
+## S67 2026-11-09 14:40 (a must; part of S60's hardening and S57's design)
+The owner (14:39): "make sure all boot-up errors and warnings, the ELF header stuff and all that, everywhere, every error and warning like that, is FULLY dealt with and NOT ignored. And keep Helium minimally focused, a nice design with a TUI feeling, but MINIMAL, with super contrasty lines."
+
+A. Zero ignored errors and warnings:
+1. Collect every error and warning, on his PC (read only) and in the VM from a fresh ISO install, at each of these points:
+   - firmware handoff;
+   - GRUB;
+   - the kernel (dmesg, journalctl -b -p warning);
+   - Plymouth;
+   - systemd (failed units, ordering cycles, deprecated settings);
+   - SELinux denials;
+   - login and the dwl session;
+   - the bar, the lock, Helium, the terminal and every shipped app at its first start;
+   - the Super+U update;
+   - shutdown.
+   That includes the "ELF header" messages: find exactly which file and which tool print them.
+2. Fix each one at its cause. Hiding a message is not a fix: no lowering log levels, no quiet flags, no 2>/dev/null, no masking units to silence them.
+3. Where the cause is outside our reach (a BIOS or firmware bug, an upstream package bug), prove it from the first-party source (the vendor's or the project's own docs or bug tracker). Record it in docs/known-messages.md: the exact line, its cause, the source link, and why it is harmless or what would fix it upstream. Put it in the final questionnaire too, so he decides with the facts.
+4. A check fails the build for any boot or session error or warning that is neither fixed nor in that file with its evidence. It runs on every VM install test (S60) and on the release ISO (S59).
+
+B. Helium: minimal, focused, TUI feeling, high-contrast lines:
+1. Strip it down to what he uses: no bookmark bar or side panels he did not ask for, no promos, no extra toolbar buttons, nothing on the new tab page but what earns its place. Do this with Helium's own settings, Chromium's documented enterprise policies and a theme. Check each option exists in the current Helium release, from Helium's own docs and repo that day (S48).
+2. The look follows the S57 design: flat surfaces, square where Helium allows it, the system fonts, and crisp 1 px lines that measure at least 7:1 against their background in both modes. Measure, don't eyeball.
+3. sa20e and S27 stand: no patched Helium build. If a part he would want cannot be done without one, give the evidence and put it in the final questionnaire as a question.
+4. Before and after screenshots in both modes for the final report. Widevine and screen-share audio must keep working; test them again after the change.
