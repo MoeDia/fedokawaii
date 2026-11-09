@@ -460,3 +460,9 @@ The owner (13:40) replaces S50.A and S51.4's learning ideas with one fundamental
 
 ## S53 2026-11-09 13:45
 The owner (13:41): in the dark mode, right now, the CPU cooler's display still shows a static "99". c1b's "assumed: dark" is wrong; S26 is not solved. Keep it open and first in line after the weekly limit resets (S51): the guided kawa-cooler-test he runs once, then the first method that truly blanks it becomes the dark mode's off path, restored on the way back.
+
+## S54 2026-11-09 13:47 (add to the S52 brief; build after the weekly reset)
+The owner (13:43):
+1. Closing early is normal: he may close before a session is done. Close is his usual Super+Q (no separate button). The program saves exactly where he was, counts what he did, never punishes it, and the next Start picks up or re-plans on its own; the weekly report shows it plainly.
+2. Coherent with his system: the same theme, palette, fonts (the dot pairing), keycaps, sounds-or-none and keys as the rest of fedokawaii; one app, not a patchwork.
+3. Chess and typing: visually super pleasing retro pixel-art games, simple and effective, in the spirit of Balatro (crisp pixel cards and boards, small satisfying feedback, clear rules, nothing noisy), in both moods.
