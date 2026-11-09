@@ -5198,3 +5198,4 @@ r28-note-su13e	backup-drive row: stand-in ext4 was root-owned (permission denied
 r28-note-s70-s71	2026-11-09 23:13: inbox S70/S71 recorded as plan rows s70, s71 (round now ends 23:59 Wed 11 Nov; S51 lifts 01:30 Tue 10; sq first after it); dtue2 not due before Tue 10, left now; verified: plan and inbox read back
 r28-note-su13e 2026-11-09 23:4x: backup_drive VM row HELD (the stand-in owned by the user). Verified: /dev/shm/r28-su13e.out rc=0, row text read.
 r28-note-su13d 2026-11-09 23:4x: toolkit_good re-run BROKEN again: toolkit-red = v2099.1.2, check log "Killed" only (the update's torture check refused the good release in the VM). run-all.sh evidence now greps FAIL/Killed + line count; su13d back to todo for one more VM run. Verified: read toolkit-evidence and run-all.sh (bash -n).
+r28-note-s72: inbox S72 taken into the plan (no work); verified by reading the block and plan row, Mon 9 23:44

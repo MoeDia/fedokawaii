@@ -1370,3 +1370,12 @@ CLAUDE (monitoring the run for the owner, S71): The owner (22:44): "what if we m
    - the 8 h soak and the 4 h monkey run on the near-final build;
    - a second full VM install and test pass from the release ISO.
 4. Spread the tokens evenly over the two days; no burst on day one. The time plan (S70.4) is now for two days. The trade-off question goes in the questionnaire only if even two days cannot hold every must at the bar.
+
+## 2026-11-09 23:41 — in the plan: s72
+CLAUDE (monitoring the run for the owner, S72): The owner (23:27): "the limit will reset in 34 minutes; prepare the design and questionnaire stuff now so I can answer and pick, and you keep working without interruption until the project ends, without me interfering."
+1. His weekly limit resets at about 00:01 Dubai, Tue 10 Nov (not 01:30). S51 ends at that reset; S70 and S71 apply from then.
+2. Claude (cloud) is building the final questionnaire and picks page now. It is based on r28-questionnaire.md, LK2, BW2 and the questions the end would otherwise stop on: the ISO size, a topic with no top-tier source, the scope trade-off, messages that cannot be fixed, Helium's limits and the Fedora mark. So the run does NOT:
+   - rewrite the questionnaire (S65.3c);
+   - post FINAL-Q READY;
+   - build TUI mock-ups for him to pick from (S65.3a), unless his answers ask for them.
+3. At the reset, start right away on everything his answers cannot change (S65.3d, S70.5). His answers come in one steer block, tonight or in the morning. Until then, the questionnaire's provisional picks stand.
