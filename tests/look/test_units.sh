@@ -31,7 +31,7 @@ look
 if command -v systemd-analyze >/dev/null; then
   U=$TMP/units; mkdir -p "$U"
   cp "$UNITS"/*.target "$UNITS"/*.service "$UNITS"/*.timer "$U"/
-  cp -r "$UNITS/xdg-desktop-portal-wlr.service.d" "$U"/
+  cp -r "$UNITS/xdg-desktop-portal-wlr.service.d" "$UNITS/xdg-desktop-portal-gtk.service.d" "$U"/
   for t in basic default sockets timers paths shutdown exit; do printf '[Unit]\nDescription=%s\n' "$t" >"$U/$t.target"; done
   for t in graphical-session graphical-session-pre; do
     printf '[Unit]\nDescription=%s\nRefuseManualStart=yes\nStopWhenUnneeded=yes\n' "$t" >"$U/$t.target"
@@ -51,19 +51,45 @@ BusName=org.freedesktop.impl.portal.desktop.wlr
 ExecStart=/bin/true
 Restart=on-failure
 EOF
+  # and the settings portal's, as xdg-desktop-portal-gtk 1.15 ships it (no condition of its own)
+  cat >"$U/xdg-desktop-portal-gtk.service" <<'EOF'
+[Unit]
+Description=Portal service (GTK/GNOME implementation)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.gtk
+ExecStart=/bin/true
+EOF
   out=$(cd "$U" && SYSTEMD_UNIT_PATH=$U systemd-analyze verify --user --man=no \
-          fedokawaii-remind.timer fedokawaii-remind.service dwl-session.target xdg-desktop-portal-wlr.service 2>&1)
+          fedokawaii-remind.timer fedokawaii-remind.service dwl-session.target xdg-desktop-portal-wlr.service \
+          xdg-desktop-portal-gtk.service 2>&1)
   # only what it says about these units counts (as a normal user it also reports what it cannot
   # open on this machine); the engine itself is installed by setup.sh, so it may not be here
-  out=$(grep -E "fedokawaii-remind|dwl-session|xdg-desktop-portal-wlr|sharing\.conf|graphical-session" <<<"$out" \
+  out=$(grep -E "fedokawaii-remind|dwl-session|xdg-desktop-portal-(wlr|gtk)|sharing\.conf|session\.conf|graphical-session" <<<"$out" \
         | grep -v 'Command /usr/local/bin/fedokawaii is not executable')
   eq "$out" "" "systemd-analyze has no complaint"
   # and the drop-in really is read: a broken copy of it is noticed
   echo "Bogus=1" >>"$U/xdg-desktop-portal-wlr.service.d/sharing.conf"
   out=$(cd "$U" && SYSTEMD_UNIT_PATH=$U systemd-analyze verify --user --man=no xdg-desktop-portal-wlr.service 2>&1)
   has "$out" "sharing.conf" "(the check reads the drop-in)"
+  echo "Bogus=1" >>"$U/xdg-desktop-portal-gtk.service.d/session.conf"
+  out=$(cd "$U" && SYSTEMD_UNIT_PATH=$U systemd-analyze verify --user --man=no xdg-desktop-portal-gtk.service 2>&1)
+  has "$out" "session.conf" "(the check reads the settings portal's drop-in)"
 else
   echo "  (skipped: no systemd-analyze here — the checks below still read the units)"
+fi
+
+case_ "the settings portal: activated with nobody at the screen it is skipped, not started to die"
+D=$UNITS/xdg-desktop-portal-gtk.service.d/session.conf
+eq "$(sed -n '/^\[/p' "$D")" "[Unit]" "one section: [Unit]"
+eq "$(key "$D" ConditionEnvironment)" "WAYLAND_DISPLAY" "the condition: a Wayland display in the manager's environment"
+if command -v systemd-analyze >/dev/null; then
+  c="ConditionEnvironment=$(key "$D" ConditionEnvironment)"
+  env -u WAYLAND_DISPLAY systemd-analyze condition --user "$c" >/dev/null 2>&1 && _no "no display: the condition holds" || _ok
+  WAYLAND_DISPLAY=wayland-1 systemd-analyze condition --user "$c" >/dev/null 2>&1 && _ok || _no "a display: the condition fails"
 fi
 
 # ── the update season's reminder ─────────────────────────────────────────────
