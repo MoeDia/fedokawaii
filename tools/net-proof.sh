@@ -114,8 +114,8 @@ if ((SWARM)); then
   elif [[ -n $(ss -Htln 'sport = :6881') ]]; then say "the torrents window is open: the swarm left out"
   else
     chmod 755 "$TMP"; d=$TMP/swarm; mkdir -p "$d"; chown "$U" "$d"     # (the session runs as you, its files in here)
-    (cd "$d" && runuser -u "$U" -- env -u PYTHONPATH "$py" -I - "$d" >"$TMP/swarm.out" 2>&1) <<'PY' &
-import json, sys, time, urllib.request, re
+    (cd "$d" && timeout -k 5 150 runuser -u "$U" -- env -u PYTHONPATH "$py" -I - "$d" >"$TMP/swarm.out" 2>&1) <<'PY' &
+import json, os, sys, time, urllib.request, re
 import libtorrent as lt
 d = sys.argv[1]
 idx = urllib.request.urlopen("https://cdimage.debian.org/debian-cd/current/amd64/bt-cd/", timeout=20).read().decode()
@@ -135,8 +135,8 @@ while time.time() - t0 < 60:
     if best >= 8 and got > 2_000_000 and nodes > 20 and incoming: break
     if s.errc.value(): print(json.dumps({"error": s.errc.message()})); sys.exit(1)
 print(json.dumps({"torrent": name, "peers": best, "bytes": got, "dht_nodes": nodes, "listening": ses.is_listening(), "port": ses.listen_port(),
-                  "came_in": len(incoming), "over_ipv6": sum(":" in i for i in incoming), "seconds": round(time.time() - t0)}))
-ses.pause(); ses.remove_torrent(h)
+                  "came_in": len(incoming), "over_ipv6": sum(":" in i for i in incoming), "seconds": round(time.time() - t0)}), flush=True)
+os._exit(0)   # (libtorrent's session teardown can hang for hours at exit: 9 Nov, 2 h in futex_wait after the line)
 PY
     swarm=$!
     wait "$swarm"; r=$(tail -n1 "$TMP/swarm.out")
