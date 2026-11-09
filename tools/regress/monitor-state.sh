@@ -44,8 +44,8 @@ for n, what in (("after-power", "its power off and on"), ("after-output", "the o
         bad.append(f"{what}: the screen {a.shape[1]} × {a.shape[0]}")
         continue
     moved = np.any(a != before, axis=-1)
-    moved[:27, 700:1250] = False           # (the clock may have turned a minute)
-    moved[:27, 1600:] = False              # (the memory's figure, the level)
+    moved[:39, 700:] = False               # (sa25's 39-row bar from the clock on: the minute, the memory's figure,
+                                           #  the level, a module that came late (the weather) moving the rest left)
     if int(moved.sum()) > 320:             # (the space typed: its cursor one cell on, two cells of 8 × 20)
         ys, xs = np.nonzero(moved)
         bad.append(f"{what}: {int(moved.sum())} px changed, x {xs.min()}–{xs.max()}, y {ys.min()}–{ys.max()}")
