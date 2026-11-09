@@ -4,7 +4,8 @@ Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixe
 screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
     build-lk2.py [OUT]          OUT/dark, OUT/light (OUT: configs/home/.local/share/fedokawaii, the shipped lock): lock-scene.png/.txt, lock-NAME.png strips,
                                 lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key),
-                                lock-says.png (his lines)
+                                lock-says.png (his lines), lock-opens.png (the gate sliding open), lock-walk.png (the
+                                view walking through, the open gate and what lies beyond it above)
     build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
 Drawing and palettes from tools/lk-options.py (the option he picked), the scene re-centred."""
 import importlib.util
@@ -26,6 +27,9 @@ CX, CY, CW, CH = TX - 6, TY - 9, 28, 40  # his cell
 HEART_Y, PITCH, NSIGHT = 124, 8, 17
 SAYS = (lk.SAYS[0], "Whoa, CAPS LOCK!", lk.SAYS[1], lk.SAYS[2])   # his line: at rest, Caps Lock, wrong, right
 LX, LY, LW, LH = 6, 104, 148, 18       # the line's place in the box (the strip lock-says.png, a frame a line)
+OX, OY, OW, OH, ON = 60, 42, 40, 50, 21  # the gate's doors, in the Game Boy screen: shut, then a pixel a frame
+OPEN_MS, OPEN_AT = 30, 300             # lk-options Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
+WALK_D, WALK_AT, WALK_MS = 130, 1000, 600   # and from 1.0 s the view 130 px down in 0.6 s, eased
 
 
 def rgba(pal, a, alpha):
@@ -48,6 +52,32 @@ class Lock(lk.Dmg):
         a[103:139, 6:154] = 0
         lk.text(a, SAYS[0], 11, 106, 3)
         return a
+
+    def opens(self):
+        """the doors, frame i open by i pixels (the whole frame: drawn over the scene's shut doors)"""
+        out = []
+        for i in range(ON):
+            a = self.scene.copy()
+            self.gate(a, i)
+            out.append(a[OY:OY + OH, OX:OX + OW])
+        return out
+
+    def walk(self):
+        """the Game Boy screen once he has bowed and the doors are open (no box: the view walks), and above it
+        what lies beyond, WALK_D rows: drawn WALK_D - k rows up as the view has walked k (Dmg.gbscreen's scroll)"""
+        a = self.scene.copy()
+        self.gate(a, ON - 1)
+        for _, x, y, fr, _ in self.strips():
+            m = fr[1]
+            sub = a[y:y + m.shape[0], x:x + m.shape[1]]
+            sub[m < 9] = m[m < 9]
+        c = self.tanuki(**self.CELLS[12])     # (the right one's last pose)
+        sub = a[CY:CY + CH, CX:CX + CW]
+        sub[c < 9] = c[c < 9]
+        top = np.where(np.arange(WALK_D)[:, None] % 6 == (-WALK_D) % 6, 1, 0).repeat(160, 1).astype(np.uint8)
+        top[:, 50:53] = 1
+        top[:, 107:110] = 1
+        return np.concatenate([top, a])
 
     def says(self):
         """his lines, each the box's ground with its words: the module draws the one the state says"""
@@ -147,6 +177,10 @@ class Lock(lk.Dmg):
                  f"words {GY + 144 + 20} {GY + 144 + 34}", f"samurai {GX + CX} {GY + CY}",
                  f"says {GX + LX} {GY + LY} {LW} {LH} {len(SAYS)}   # lock-says.png: who, caps, wrong, right"]
         Image.fromarray(np.concatenate([pal[m] for m in self.says()], 1)).save(d / "lock-says.png")
+        Image.fromarray(np.concatenate([pal[m] for m in self.opens()], 1)).save(d / "lock-opens.png")
+        Image.fromarray(pal[self.walk()]).save(d / "lock-walk.png")
+        lines += [f"opens {GX + OX} {GY + OY} {OW} {OH} {ON} {OPEN_MS} {OPEN_AT}   # lock-opens.png: the right one's doors",
+                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS}   # lock-walk.png: and the view through them"]
         looks = []
         for name, x, y, fr, ms in self.strips():
             hgt, wid = fr[0].shape

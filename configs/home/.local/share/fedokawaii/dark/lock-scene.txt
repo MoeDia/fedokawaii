@@ -10,6 +10,8 @@ caret 14173a
 words 227 241
 samurai 266 120
 says 166 167 148 18 4   # lock-says.png: who, caps, wrong, right
+opens 220 105 40 50 21 30 300   # lock-opens.png: the right one's doors
+walk 160 63 160 144 130 1000 600   # lock-walk.png: and the view through them
 anim stars 160 63 160 40 8 260
 anim flame0 177 146 3 2 4 140
 anim flame1 300 146 3 2 4 170

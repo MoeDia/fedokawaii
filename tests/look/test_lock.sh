@@ -524,8 +524,39 @@ PY
 )
   eq "$out" "says ok" "$t"
 done
+case_ "the way in (LK-2, lock-opens.png, lock-walk.png): the doors shut at frame 0 as the scene has them, a pixel more open each; the walk's view is the open doors' last frame, beyond it above, all in the Game Boy screen"
+for t in dark light; do
+  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
+import sys
+import numpy as np
+from PIL import Image
+d = sys.argv[1]
+kv = {}
+for line in open(f"{d}/lock-scene.txt"):
+    w = line.split("#")[0].split()
+    if w: kv.setdefault(w[0], []).append(w[1:])
+x, y, w, h, n, ms, at = map(int, kv["opens"][0])
+kx, ky, kw, kh, kd, kat, kms = map(int, kv["walk"][0])
+assert (ms, at, kd, kat, kms) == (30, 300, 130, 1000, 600), "not lk-options' times (30 ms a pixel from 0.3 s; 130 px in 0.6 s from 1.0 s)"
+op = np.asarray(Image.open(f"{d}/lock-opens.png").convert("RGB"))
+wk = np.asarray(Image.open(f"{d}/lock-walk.png").convert("RGB"))
+sc = np.asarray(Image.open(f"{d}/lock-scene.png").convert("RGB"))
+assert op.shape == (h, w * n, 3) and wk.shape == (kh + kd, kw, 3), f"strips {op.shape} {wk.shape}"
+assert (kx, ky, kw, kh) == (160, 63, 160, 144), "the walk is not the Game Boy screen"
+assert 160 <= x and x + w <= 320 and 63 <= y and y + h <= 207, "the doors outside the Game Boy screen"
+assert (op[:, :w] == sc[y:y + h, x:x + w]).all(), "frame 0 is not the scene's shut doors"
+for i in range(1, n):
+    assert (op[:, i * w:(i + 1) * w] != op[:, (i - 1) * w:i * w]).any(), f"frame {i} the same as {i - 1}"
+assert (wk[kd + y - ky:kd + y - ky + h, x - kx:x - kx + w] == op[:, -w:]).all(), "the walk's doors are not the last frame's"
+assert len({tuple(c) for c in wk.reshape(-1, 3)}) <= 4, "more than the Game Boy's 4 shades"
+print("way ok")
+PY
+)
+  eq "$out" "way ok" "$t"
+done
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
 grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
+grep -q 'sscanf(line, "walk %d %d %d %d %d %d %d"' "$m" && grep -q 'g_timeout_add(1000 / 60, way_tick, NULL);' "$m" && _ok || _no "the module never walks through the gate"
 grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");' "$m" && _ok || _no "the module does not mark its windows"
 grep -q 'gtk_widget_set_opacity(win->window_box, 0);' "$m" && _ok || _no "gtklock's line could show for frames before the stylesheet hides it (master T20/1)"
 grep -q '"notify::secondary-icon-name", G_CALLBACK(no_icon)' "$m" && _ok || _no "gtklock's eye drawn (and loaded) on the line"

@@ -45,6 +45,13 @@
  *  "...not quite." for 1.9 s after a wrong one (or until the next key), "Whoa, CAPS LOCK!" while it is on,
  *  "Who goes there?" else. Redrawn only when it changes.
  *
+ *  The way in (r28 sa31b3b, LK-2), while the right one plays: `opens X Y W H N MS AT`, lock-opens.png's N
+ *  frames W × H (the doors shut, then a pixel more open each) drawn over the scene at X Y, frame i from
+ *  AT + i·MS ms; `walk X Y W H D AT MS`, lock-walk.png W × (H + D) (the view once the doors are open, what
+ *  lies beyond above it) drawn over all else in X Y W H from AT ms, the view walking D rows through the
+ *  gate in MS ms, eased (smoothstep), at the Game Boy's 60 frames a second; its last frame stays until
+ *  gtklock ends, and dwl dissolves it off the desktop.
+ *
  *  gtklock's own line stays for the keys, unseen from its
  *  first frame (its box at opacity 0; current/gtklock.css: window.kawa, no transitions), its
  *  words never shown. No date, no time, no keys: the scene is the lock. Anything the system
@@ -263,6 +270,9 @@ static struct {
 	int sx, sy, scw, sch, scols;          /* his cell's top-left, its size, the frames in a row */
 	cairo_surface_t *says;                /* his lines: at rest, Caps Lock, wrong, right */
 	int lx, ly, lw, lh, ln;
+	cairo_surface_t *opens, *walk;        /* the right one's doors, its walk */
+	int ox, oy, ow, oh, on, oms, oat;
+	int kx, ky, kw, kh, kd, kat, kms;
 } S;
 
 #define STEP_US (48 * 1000)               /* a step of the wrong password's 240 ms */
@@ -380,6 +390,8 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "plate %d %d %d", &S.cx, &S.cy, &S.cr) == 3) ok |= 16;
 		else if (sscanf(line, "words %d %d", &S.wy0, &S.wy1) == 2) ok |= 32;
 		else if (sscanf(line, "says %d %d %d %d %d", &S.lx, &S.ly, &S.lw, &S.lh, &S.ln) == 5) ;
+		else if (sscanf(line, "opens %d %d %d %d %d %d %d", &S.ox, &S.oy, &S.ow, &S.oh, &S.on, &S.oms, &S.oat) == 7) ;
+		else if (sscanf(line, "walk %d %d %d %d %d %d %d", &S.kx, &S.ky, &S.kw, &S.kh, &S.kd, &S.kat, &S.kms) == 7) ;
 		else if (sscanf(line, "samurai %d %d", &S.sx, &S.sy) == 2) samurai = TRUE;
 	}
 	fclose(f);
@@ -428,6 +440,18 @@ static gboolean scene_load(const char *dir)
 		S.says = cairo_image_surface_create_from_png(path);
 		if (cairo_surface_status(S.says) != CAIRO_STATUS_SUCCESS)
 			cairo_surface_destroy(S.says), S.says = NULL;
+	}
+	if (S.on > 0 && S.ow > 0 && S.oh > 0 && S.oms > 0) {
+		g_snprintf(path, sizeof path, "%s/lock-opens.png", dir);
+		S.opens = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.opens) != CAIRO_STATUS_SUCCESS)
+			cairo_surface_destroy(S.opens), S.opens = NULL;
+	}
+	if (S.kw > 0 && S.kh > 0 && S.kd > 0 && S.kms > 0) {
+		g_snprintf(path, sizeof path, "%s/lock-walk.png", dir);
+		S.walk = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.walk) != CAIRO_STATUS_SUCCESS)
+			cairo_surface_destroy(S.walk), S.walk = NULL;
 	}
 	return !samurai || sam_load(dir);
 }
@@ -609,6 +633,21 @@ static int says_line(gboolean caps)
 	return MIN(i, S.ln - 1);
 }
 static void says_redraw(void);
+/* the way in: since when (µs, monotonic; 0 not yet), the doors' frame, the rows walked */
+static gint64 way_t0;
+static int way_door(gint64 now)
+{
+	int ms = way_t0 && S.opens ? (int)((now - way_t0) / 1000) : -1;
+	return ms < S.oat ? 0 : MIN((ms - S.oat) / S.oms, S.on - 1);
+}
+static int way_walked(gint64 now)         /* -1: not walking yet */
+{
+	int ms = way_t0 && S.walk ? (int)((now - way_t0) / 1000) : -1;
+	if (ms < S.kat)
+		return -1;
+	double u = MIN((double)(ms - S.kat) / S.kms, 1);
+	return (int)(u * u * (3 - 2 * u) * S.kd);
+}
 
 static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 {
@@ -649,6 +688,16 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		cairo_arc(cr, S.cx + dx, S.cy, S.cr, 0, 2 * G_PI);
 		cairo_clip(cr);
 		paint_scene(cr, dx);
+		cairo_restore(cr);
+	}
+	gint64 now = g_get_monotonic_time();
+	if (S.opens && way_t0) {
+		cairo_save(cr);
+		cairo_rectangle(cr, S.ox, S.oy, S.ow, S.oh);
+		cairo_clip(cr);
+		cairo_set_source_surface(cr, S.opens, S.ox - way_door(now) * S.ow, S.oy);
+		cairo_pattern_set_filter(cairo_get_source(cr), filter);
+		cairo_paint(cr);
 		cairo_restore(cr);
 	}
 	for (int i = 0; S.flame && i < S.nflames; i++) {
@@ -735,6 +784,16 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		cairo_set_source_rgb(cr, S.caret.r, S.caret.g, S.caret.b);
 		cairo_rectangle(cr, S.rx + S.pitch * shown - S.ms / 2, S.ry - mark_h() / 2, S.ms, mark_h());   /* (a mark's height) */
 		cairo_fill(cr);
+	}
+	int k = way_walked(now);
+	if (k >= 0) {                         /* (over everything in it: the box, the hearts, the tanuki walk too) */
+		cairo_save(cr);
+		cairo_rectangle(cr, S.kx, S.ky, S.kw, S.kh);
+		cairo_clip(cr);
+		cairo_set_source_surface(cr, S.walk, S.kx, S.ky - S.kd + k);
+		cairo_pattern_set_filter(cairo_get_source(cr), filter);
+		cairo_paint(cr);
+		cairo_restore(cr);
 	}
 	return FALSE;
 }
@@ -870,6 +929,20 @@ static gboolean sam_step(gpointer data)
 	}
 	return G_SOURCE_REMOVE;
 }
+/* the way in, at the Game Boy's 60 a second: only what changed */
+static int way_door_was, way_k_was;
+static gboolean way_tick(gpointer data)
+{
+	(void)data;
+	gint64 now = g_get_monotonic_time();
+	int d = way_door(now), k = way_walked(now);
+	if (d != way_door_was)
+		redraw_all(S.ox, S.oy, S.ow, S.oh);
+	if (k != way_k_was)
+		redraw_all(S.kx, S.ky, S.kw, S.kh);
+	way_door_was = d, way_k_was = k;
+	return k < S.kd && (S.walk || d < S.on - 1) ? G_SOURCE_CONTINUE : G_SOURCE_REMOVE;
+}
 static gboolean sam_wake(gpointer data)
 {
 	(void)data;
@@ -884,6 +957,11 @@ static gboolean sam_right(GSignalInvocationHint *hint, guint n, const GValue *pa
 		int ms = 0;
 		for (int i = 0; i < sam_st[SAM_RIGHT].n; i++)
 			ms += sam_st[SAM_RIGHT].ms[i];
+		if (S.opens || S.walk) {          /* (and the way in: as long as the longer of the two) */
+			way_t0 = g_get_monotonic_time(), way_door_was = 0, way_k_was = -1;
+			ms = MAX(ms, MAX(S.opens ? S.oat + S.on * S.oms : 0, S.walk ? S.kat + S.kms : 0));
+			g_timeout_add(1000 / 60, way_tick, NULL);
+		}
 		gint64 end = g_get_monotonic_time() + ms * 1000;
 		sam_go(SAM_RIGHT);
 		g_timeout_add(ms + 1, sam_wake, NULL);

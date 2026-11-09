@@ -651,10 +651,12 @@ the tiles of a group, 12 px between groups.
   (`lock-marks.png`, 8 × 8) in the box, 8 px apart, the newest seventeen in sight, in the darkest shade (`caps`, the
   second shade, while Caps Lock is on); the caret a bar as tall as a heart, the same shade. There is no gate strip
   (`plate` of no size, no `gate` in `lock-scene.txt`): the gate stays shut while you type. A wrong password says so at
-  once (the tanuki's wrong state, the hearts scatter), and the line is empty again; the right one plays his bow, then
-  dwl dissolves the scene off the desktop. What PAM says is one line of words under the screen (`words`).
-  Still to come (r28 sa31b3, sa31c): his lines as states (Caps Lock, "...not quite.", "Welcome home!"), the gate
-  sliding open and the view walking through on the right password, the moon, wind in the pines.
+  once (the tanuki's wrong state, the hearts scatter), and the line is empty again; the right one: "Welcome home!",
+  he bows, the gate's doors slide apart a pixel every 30 ms from 0.3 s (`opens`, `lock-opens.png`, 21 frames of
+  40 × 50), and from 1.0 s the view walks through, the screen 130 px down in 0.6 s, smoothstep, 60 frames a second
+  as a Game Boy's (`walk`, `lock-walk.png`: the open screen without the box, beyond it above); then dwl dissolves
+  the scene off the desktop. What PAM says is one line of words under the screen (`words`).
+  Still to come (r28 sa31c): the moon, wind in the pines.
 - **Login** (greetd + kawa-greet): the old lock's engraved painting (the Hannya, Schongauer's angel; its own copies,
   `configs/setup/greeter/`, r28 sa31b2a) until LK-2's twin lands (r28 sa31d), and into the desktop by the
   greeter → session motion (§11).
@@ -710,7 +712,7 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 | the level display | at once with the key; dissolves away | 0 · 300 |
 | the lock comes | at once | 0 |
 | a key · a delete (LK-2) | a heart in the box, the tanuki's key reaction (one of three in turn) · the last heart goes, he looks round | 100 · 200 |
-| the lock goes (the right password) | the tanuki bows (1.04 s), then dwl dissolves the scene off the desktop | 420 |
+| the lock goes (the right password) | the tanuki bows, the doors slide open (0.3 to 0.93 s), the view walks through the gate (1.0 to 1.6 s), then dwl dissolves the scene off the desktop | 1600 · 420 |
 | a wrong password | the hearts scatter, the tanuki shuts his eyes and shakes his head (1.02 s), the line is empty again | 240 |
 | login → desktop | the scene dissolves into the desktop; the bar's tiles stamp in from left to right, 30 ms apart | 900 |
 | a theme switch · a new wallpaper | the wash (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): five drops of the new mood's darkest ink land on the old picture and bleed out along a paper grain in 3 px pixels, a wet rim at their edge; the pointer's picture changes the moment the wash reaches it | 1200 |
