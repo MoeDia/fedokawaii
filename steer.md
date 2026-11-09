@@ -698,3 +698,23 @@ B. Helium: minimal, focused, TUI feeling, high-contrast lines:
 2. The look follows the S57 design: flat surfaces, square where Helium allows it, the system fonts, and crisp 1 px lines that measure at least 7:1 against their background in both modes. Measure, don't eyeball.
 3. sa20e and S27 stand: no patched Helium build. If a part he would want cannot be done without one, give the evidence and put it in the final questionnaire as a question.
 4. Before and after screenshots in both modes for the final report. Widevine and screen-share audio must keep working; test them again after the change.
+
+## S68 2026-11-09 14:41 (a must; part of S60)
+The owner (14:40): "improve the intensity and rigour of the performance tests."
+1. Method, written once in docs/performance.md:
+   - each measurement repeated: at least 10 runs, and 30 for anything under a second;
+   - warm-up runs thrown away, and cold and warm starts measured separately;
+   - report the median, the p95 (the slowest 1 in 20) and the spread, not one number;
+   - the same conditions every time, written down (mood, mode, what else was running);
+   - every metric gets a budget with its reason. A run fails if the median gets worse than the saved baseline by more than its noise.
+2. What gets measured:
+   - boot: firmware, loader, kernel and userspace (systemd-analyze, critical-chain), then login to a usable desktop;
+   - idle CPU, wake-ups and memory after login, and after 8 h (the S60 soak);
+   - first start and later starts of: the terminal, Helium, the launcher, the Super+U menu, quick settings, the lock, the greeter and the learning TUI;
+   - frame times at 144 Hz for the bar, the lock animations and the learning TUI's pixel art and animations (S63): no dropped frames, no flicker;
+   - the Super+U update's time and its rollback's time;
+   - disk use after install, and growth after a week of logs.
+3. Intensity: measured again under heavy load (a big compile, many Helium tabs, heavy disk I/O) to prove the desktop, the bar, input and the lock stay smooth. Spam tests for each launcher key: pressed 20 times fast, it must open one app, not 20.
+4. Safety: tests that need his real hardware (the GPU, 144 Hz) run on his PC only while it is idle and locked with none of his apps open. Never stop or close anything of his. Stop at once if he starts using it, or if a CPU or GPU temperature reaches its vendor's documented limit. All other tests run in the VM.
+5. Tools: only what Fedora's own repos ship, each checked against its own docs (S48); list any new ones in the report.
+6. The final report has a before and after table for every metric.
