@@ -358,4 +358,4 @@ they break.
 | r28-dmon2a3 | the shipped course as text: every day's lessons in time, a term fence the Word box, a file fence its name over the code, a hint cut at a space, no fence raw | tests/content/test_learn.sh "the course as it ships" |
 | r28-su09 | boot-menu wallpaper scene | record: provisional, render only; GRUB view in a VM boot |
 | r28-d1e | the boot splash reads in real plymouth: head, "fedokawaii", the progress line in place, the drips at 85%, no script error | tests/regress/test_boot.sh "the boot's arguments: quiet, the splash, no simpledrm, no plymouth.use-simpledrm" · manual: boot the f45 VM with rhgb quiet, plymouthd, virsh screenshot at 40% and 85% (shots in ~/VM/harness/f45/r28-d1e/) |
-| r28-s45a | the never-again list is whole: every item has a row and a check | python3 -B tools/regress/items.py check |
+| r28-s45a | the never-again list is whole: every item has a row and a check | tests/regress/test_list.sh |
