@@ -12,9 +12,21 @@
     }
   },
   "PasswordManagerEnabled": false,
-  "AutofillCreditCardEnabled": false,
-  "AutofillAddressEnabled": false,
   "ShoppingListEnabled": false,
   "PromotionsEnabled": false,
-  "BrowserSignin": 0
+  "BrowserSignin": 0,
+  "BookmarkBarEnabled": false,
+  "ShowHomeButton": false,
+  "EnableMediaRouter": false,
+  "GoogleSearchSidePanelEnabled": false,
+  "DefaultBrowserSettingEnabled": false,
+  "BrowserLabsEnabled": false,
+  "AutofillSettings": [
+    {
+      "url_pattern": "*",
+      "blocked_types": [
+        "all"
+      ]
+    }
+  ]
 }

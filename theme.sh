@@ -766,7 +766,7 @@ retire .local/share/applications/com.brave.Origin.desktop 'brave'
 # every switch live; web pages follow the portal's dark/light, its new tab too (the desktop's
 # extension below). The layout is mokuroku (his pick, r28 sa20): the tabs a list at the left, as
 # an index (Helium's vertical tabs, no collapse button), the address centred between three keys
-# each side (the extensions' key among them), square, no profile button. Its first-start page is answered:
+# each side (the extensions' key among them), square, no profile or media button. Its first-start page is answered:
 # Helium's services on (its web store, uBlock's lists, the spelling dictionaries, all through its
 # anonymous proxy: helium.computer). Its seed colour, what its own pages and focus rings are made
 # from, the desktop's shu (#C73E1D, as Chromium keeps it: a signed ARGB number), never its blue. Old
@@ -780,10 +780,11 @@ BROWSER_SET='.extensions.theme.system_theme = 1
   | .helium.browser.layout = 2 | .helium.browser.centered_location_bar = true | .helium.browser.rounded_frame = false
   | .helium.browser.show_vertical_tabs_collapse_button = false
   | .helium.browser.show_avatar_button = false | .helium.browser.show_extensions_button = true
+  | .helium.browser.show_media_button = false
   | .browser.theme.user_color2 = -3719651 | .browser.theme.is_grayscale2 = false
   | .ntp.shortcust_visible = false | .session.restore_on_startup = 5'
 BROWSER_OK='.extensions.theme.system_theme == 1 and .helium.completed_onboarding == true and .helium.browser.layout == 2 and .session.restore_on_startup == 5'
-BROWSER_MARK="mokuroku · square · GTK · shu · services on · no old windows"      # what the marker below records (a new one: set again)
+BROWSER_MARK="mokuroku · square · GTK · shu · services on · no old windows · no media key"      # what the marker below records (a new one: set again)
 BROWSER_PREFS=()
 for BP in "$BROWSER_DIR"/Default/Preferences "$BROWSER_DIR"/Profile\ */Preferences; do
   [[ -f $BP ]] && BROWSER_PREFS+=("$BP")
