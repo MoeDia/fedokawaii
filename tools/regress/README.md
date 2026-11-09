@@ -35,7 +35,7 @@ they break.
 |---|---|---|
 | r24-2 r24-40b r25-7 r26-fu-5 | boot: the splash once, no black box, no blink: no simpledrm, no plymouth.use-simpledrm on any entry | tests/regress/test_boot.sh "the boot's arguments" · tests/installer/test_setup.sh "phase 1: a quiet boot" · tests/installer/test_clean.sh "an entry with an argument gone since" |
 | r24-40a | the boot menu shows no orange progress bar: our own theme, no bar | tests/regress/test_boot.sh "the boot menu" · tests/installer/test_theme_parts.sh "the boot menu not made" |
-| r27-19m-boot | the black rectangle left at the hand-over (seen in the VM, 3 Nov) | open T19m: its finer capture is pass 2 of the audit |
+| r27-19m-boot | the black rectangle left at the hand-over (seen in the VM, 3 Nov) | open T19m: needs a fresh Fedora 45 VM boot capture (virsh screenshot every 0.4 s); runs after prepush s45a2 ends, one VM at a time (checked Mon 9 Nov) |
 | r27-kanji-words | the boot splash in words, no kanji; kanji only where he allows it | tests/regress/test_gone.sh "kanji only where he allows" |
 | r25-8 | a snapshot boots read-only | tests/installer/test_upkeep.sh "the start-up run in a snapshot started from the boot menu" · tests/engine/test_snap.sh "from a snapshot started from the boot menu" |
 | r26-fu-4 | the bar never grows, whatever the title: Arabic, emoji, Thai | tools/regress/bar-titles.sh · tests/regress/test_bar.sh "a title of any script" |
@@ -63,7 +63,7 @@ they break.
 | r27-53-timer | the bar's idle cost: the clock's loop starts no process | tests/menus/test_timer.sh "the bar's loop starts no process" |
 | r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its picture" · tests/session/test_bar.sh "the mood's head: the Fedora logo" · tools/regress/bar-geometry.sh |
 | r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, now the Fedora head (r28-d1) | tests/static/test_heads.sh "no old head on the head's surfaces" · tests/session/test_bar.sh "the mood's head: the Fedora logo (tools/build-head.py, 32 × 30, the disc 26 across) for both themes" |
-| r27-1919-2 | every custom icon alive, unique | open T19q: his design review; the drawn icons' checks are tests/static/test_generated.sh |
+| r27-1919-2 | every custom icon alive, unique | open T19q: his design review of the icons (an owner call); the drawn icons' checks, tests/static/test_generated.sh, pass (checked Mon 9 Nov) |
 | r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (the tanzaku, to-do, the rule)" |
 | r24-13 r25-3 r27-bug-3 r27-13a | dropdown rows answer the pointer from the first frame, no click first; static rows never selectable | tools/regress/menu-first-click.sh · tests/menus/test_panel.sh "it opens under the pointer" · tests/menus/test_panel.sh "one light in every panel and menu" |
 | r27-bug-7 | Super+C opens centred under the date | tools/regress/calendar-middle.sh · tests/menus/test_panel.sh "--middle (the calendar, the timer)" |
@@ -257,7 +257,7 @@ they break.
 | r27-found-menu-cursor | a row's cursor whole, nothing left on the row it left | tools/regress/menu-cursor.sh |
 | r27-found-open | Super+/ after any popup: its height follows the app, its middle stays | tools/regress/one-popup.sh |
 | r27-found-start-dwl | a test's dwl beside the session stops no login | tests/session/test_startdwl.sh "a test's dwl beside it" |
-| r27-found-vt-bar | the bar back after a VT switch | open T32: lane-asobi reproduces it, the cause not known yet |
+| r27-found-vt-bar | the bar back after a VT switch | open T32: the Steam Deck/gamescope VM was dropped (r28-note-m08d-55.14), so no VT test runs; the cause (a quick double VT switch destroys waybar's output twice, r27-vt-notes) stays unproven; a VT-switch check in the Fedora 45 VM would close it (checked Mon 9 Nov) |
 | r27-manifest-flatpak | Flatpak only inside ASOBI, never removed by a repair | open T35: lane-asobi's branch has it |
 | r27-regress-bugs | what the new checks found: the bar 1 px taller under a fallback face, a popup taking a window out of fullscreen | tools/regress/bar-titles.sh · tools/regress/popup-fullscreen.sh |
 | r27-session-weight r27-vt-notes | tonight's session weight; wlroots' VT switch read | record: for tonight only (no lanes on the product); notes from the source |
@@ -358,3 +358,4 @@ they break.
 | r28-dmon2a3 | the shipped course as text: every day's lessons in time, a term fence the Word box, a file fence its name over the code, a hint cut at a space, no fence raw | tests/content/test_learn.sh "the course as it ships" |
 | r28-su09 | boot-menu wallpaper scene | record: provisional, render only; GRUB view in a VM boot |
 | r28-d1e | the boot splash reads in real plymouth: head, "fedokawaii", the progress line in place, the drips at 85%, no script error | tests/regress/test_boot.sh "the boot's arguments: quiet, the splash, no simpledrm, no plymouth.use-simpledrm" · manual: boot the f45 VM with rhgb quiet, plymouthd, virsh screenshot at 40% and 85% (shots in ~/VM/harness/f45/r28-d1e/) |
+| r28-s45a | the never-again list is whole: every item has a row and a check | python3 -B tools/regress/items.py check |
