@@ -23,6 +23,7 @@ if [[ $REAL != "$CALLER" ]]; then
   for t in dark light; do cp "$REAL/.config/fedokawaii/themes/$t/"{gtklock.css,saver.conf} "$HOME/.config/fedokawaii/themes/$t/"; done
 fi
 printf '#!/bin/sh\nexit 0\n' >"$KIT_OUT/stub/logger"; chmod +x "$KIT_OUT/stub/logger"
+ln -s "$REAL/.local/bin/kawa-saver" "$KIT_OUT/stub/kawa-saver"   # (a --tree home has a stand-in kawa-saver: the real one goes first on PATH)
 PATH="$KIT_OUT/stub:$PATH" KAWA_LOCK_SLEEP=0 kawa-saver --idle >"$KIT_OUT/saver.log" 2>&1 &
 nap 3; shot saver
 key space; nap 1.2; shot woke

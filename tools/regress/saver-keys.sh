@@ -20,17 +20,18 @@ if [[ $REAL != "$CALLER" ]]; then
   for t in dark light; do cp "$REAL/.config/fedokawaii/themes/$t/"{gtklock.css,saver.conf} "$HOME/.config/fedokawaii/themes/$t/"; done
 fi
 printf '#!/bin/sh\nexit 0\n' >"$KIT_OUT/stub/logger"; chmod +x "$KIT_OUT/stub/logger"
+ln -s "$REAL/.local/bin/kawa-saver" "$KIT_OUT/stub/kawa-saver"   # (a --tree home has a stand-in kawa-saver: the real one goes first on PATH)
 gone() { local st; st=$(cat "/proc/$1/stat" 2>/dev/null); st=${st##*) }; [[ -z $st || ${st%% *} == Z ]]; }
 shot before
 # a look at it
-kawa-saver >"$KIT_OUT/look.log" 2>&1 & S=$!
+PATH="$KIT_OUT/stub:$PATH" kawa-saver >"$KIT_OUT/look.log" 2>&1 & S=$!
 nap 2.5; shot look
 key space; nap 0.8; shot after-look
 gone "$S" && say "look: gone" || say "look: still there"
 [[ -e $XDG_RUNTIME_DIR/kawa-lock.locked ]] && say "look: locked" || say "look: not locked"
 # another shape
 wlr-randr --output HEADLESS-1 --custom-mode 1280x1024 >/dev/null 2>&1; nap 0.8
-kawa-saver >"$KIT_OUT/shape.log" 2>&1 & S=$!
+PATH="$KIT_OUT/stub:$PATH" kawa-saver >"$KIT_OUT/shape.log" 2>&1 & S=$!
 nap 2.5; shot shape
 key space; nap 0.8
 gone "$S" && say "shape: gone" || say "shape: still there"
