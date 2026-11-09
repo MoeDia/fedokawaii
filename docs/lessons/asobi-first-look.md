@@ -83,7 +83,7 @@ The kernel keeps all the world's programs together, as one group. When you come 
 </svg>
 ```
 
-Peek: the world's user, and its groups: its own, gamemode, and asobi-drop, the one it shares with you.
+Peek: the world's user, and its groups: its own and asobi-drop, the one it shares with you.
 
 ```peek
 id asobi

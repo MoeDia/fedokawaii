@@ -191,7 +191,6 @@ passt                           a virtual machine's network
 qemu-img                        a virtual machine's disk images
 # ── the play world's parts (kawa-asobi: Super+G) ──
 flatpak                         the play world's programs, per user, in its own home
-gamemode                        the card at full clocks while the world plays
 gamescope                       the world's compositor, on the card itself
 ntsync-autoload                 a kernel module
 steam-devices                   controllers' rules

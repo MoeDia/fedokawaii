@@ -185,7 +185,7 @@ PKG_VIRT=(              # virtual machines: the games VM (Windows with the graph
 PKG_ASOBI=(flatpak                # the world's programs, per user, in its own home: Steam, Bottles (lib/asobi.sh)
            kbd                    # chvt: the screen back on the desktop when the world ends
            xprop                  # FreeSync held on in gamescope (GAMESCOPE_VRR_ENABLED, kawa-asobi-world)
-           gamescope gamemode     # its compositor, on the card itself; the card at full clocks while it plays
+           gamescope              # its compositor, on the card itself (the card at full clocks: kawa-asobi-root)
            ntsync-autoload        # /dev/ntsync at boot: Proton's faster Windows synchronisation
            steam-devices)         # Valve's own rules for controllers (ValveSoftware/steam-devices, Fedora's
                                   #   package): Steam in its Flatpak cannot install them, the host must
@@ -202,6 +202,7 @@ RETIRED_PKGS=(unzip mediainfo    # unzip: 7zip opens zips too · mediainfo: ffpr
               papirus-icon-theme       # every app shows its own icon now (hicolor), not an icon pack's
               bsdtar                   # the books window's comics: 7z lists and opens them (one archive tool)
               steam mangohud           # gaming moved into the play world (its own Flatpak); no overlay
+              gamemode                 # the card's clocks: kawa-asobi-root sets them as root, no pkexec (r28 s67d4)
               easyeffects calf      # one sound-processing stack, PipeWire's own: an equaliser if you want
                                     #   one (filter-chain's param_eq) — handbook §15.6
               python3-fonttools     # the faces are the repo's own files now (configs/setup/fonts): nothing to build

@@ -10,7 +10,11 @@ A=$REPO/bin/kawa-asobi R=$REPO/configs/setup/asobi/kawa-asobi-root
 world() {   # a fresh home and a stand-in world: run folder, drop folder, status as root's job writes it
   sandbox
   export KAWA_ASOBI_RUN=$TMP/krun KAWA_ASOBI_DROP=$TMP/drop KAWA_ASOBI_WORLD=$TMP/world KAWA_ASOBI_ROOT=$TMP/aroot
-  export KAWA_ASOBI_TTY0=$TMP/tty0 KAWA_ASOBI_TEST_PATH=$PATH KAWA_ASOBI_CGROUP=$TMP/cg
+  export KAWA_ASOBI_TTY0=$TMP/tty0 KAWA_ASOBI_TEST_PATH=$PATH KAWA_ASOBI_CGROUP=$TMP/cg KAWA_ASOBI_DRM=$TMP/drm
+  # (two cards: the processor's, no screen on it, and the one the screen is on)
+  mkdir -p "$TMP/drm/card0-DP-1" "$TMP/drm/card0/device" "$TMP/drm/card1-HDMI-A-1" "$TMP/drm/card1/device"
+  echo disconnected >"$TMP/drm/card0-DP-1/status"; echo connected >"$TMP/drm/card1-HDMI-A-1/status"
+  echo auto >"$TMP/drm/card0/device/power_dpm_force_performance_level"; echo auto >"$TMP/drm/card1/device/power_dpm_force_performance_level"
   APP=$TMP/cg/user.slice/user-$(id -u asobi 2>/dev/null).slice/user@$(id -u asobi 2>/dev/null).service/app.slice
   mkdir -p "$APP"; : >"$APP/cgroup.freeze"
   mkdir -p "$KAWA_ASOBI_RUN" "$KAWA_ASOBI_DROP" "$KAWA_ASOBI_WORLD" "$KAWA_ASOBI_ROOT/snapshots"
@@ -135,6 +139,9 @@ has "$n" 'socket cgroupv2 level 2 != "user.slice/user-'; has "$n" 'th dport 53 a
 has "$n" '10.0.0.0/8'; has "$n" '192.168.0.0/16'; has "$n" 'fc00::/7'
 called '^systemctl start user@'; called '^systemctl stop snapper-timeline.timer'
 eq "$(cat "$KAWA_ASOBI_RUN/state")" starting
+eq "$(cat "$TMP/drm/card1/device/power_dpm_force_performance_level")" high "the screen's card at its full clocks"
+eq "$(cat "$TMP/drm/card0/device/power_dpm_force_performance_level")" auto "the card with no screen left alone"
+not_called 'pkexec|gamemode'
 case_ "prestart: a timer you switched off is not touched, and does not come back"
 stub systemctl 'case "$*" in *is-active*fstrim*) exit 1 ;; *is-active*.timer) exit 0 ;; *is-active*) exit 1 ;; esac; exit 0'
 reset_calls; root prestart; not_called '^systemctl stop fstrim'; has "$(cat "$KAWA_ASOBI_RUN/held")" snapper-timeline; lacks "$(cat "$KAWA_ASOBI_RUN/held")" fstrim
@@ -149,9 +156,11 @@ echo 1 >"$APP/cgroup.freeze"; reset_calls; root close; eq "$RC" 0 "$OUT"
 eq "$(cat "$APP/cgroup.freeze")" 0 "thawed first"; called '^runuser -u asobi .*systemctl --user stop kawa-asobi-world.service'
 case_ "poststop: the screen back only when the world had it; walls down; every process gone; jobs back; off"
 echo snapper-timeline.timer >"$KAWA_ASOBI_RUN/held"
+echo high >"$TMP/drm/card1/device/power_dpm_force_performance_level"
 echo tty8 >"$KAWA_ASOBI_TTY0"; reset_calls; root poststop; eq "$RC" 0 "$OUT"
 called '^chvt 1$'; called '^nft delete table inet kawa_asobi'; called '^loginctl terminate-user asobi'
 called '^systemctl start snapper-timeline.timer'; eq "$(cat "$KAWA_ASOBI_RUN/state")" off
+eq "$(cat "$TMP/drm/card1/device/power_dpm_force_performance_level")" auto "the card's clocks its own again"
 echo tty1 >"$KAWA_ASOBI_TTY0"; reset_calls; root poststop; not_called '^chvt'
 case_ "a close never waits on logind (nothing is waiting then); a start does while it holds the user closing: a manager started then loses its session and hangs"
 stub loginctl 'case "$1" in show-user) n=$(cat "$TMP/asked" 2>/dev/null); echo $((n + 1)) >"$TMP/asked"; [ "${n:-0}" -lt 2 ] && echo closing || echo offline; exit 0 ;; esac; exit 0'

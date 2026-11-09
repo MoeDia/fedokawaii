@@ -42,7 +42,9 @@ done
 rm -f "$W/usr/local/bin/id"; step asobi_system; eq "$RC" 0 "$OUT"
 has "$(cat "$W/etc/polkit-1/rules.d/60-kawa-asobi.rules")" 'subject.user == "fkuser"'
 for f in rules/kawa-asobi symbols/kawa-asobi types/kawa-asobi; do [[ -s $W/etc/xkb/$f ]] && _ok || _no "no xkb $f"; done
-[[ -s $W/etc/systemd/user/kawa-asobi-world.service && -s $W/etc/pam.d/kawa-asobi && -s $W/etc/gamemode.ini ]] && _ok || _no "a file missing"
+[[ -s $W/etc/systemd/user/kawa-asobi-world.service && -s $W/etc/pam.d/kawa-asobi ]] && _ok || _no "a file missing"
+[[ ! -e $W/etc/gamemode.ini ]] && _ok || _no "GameMode's file still written (the card's clocks are kawa-asobi-root's)"
+lacks "$(cat "$W/etc/polkit-1/rules.d/60-kawa-asobi.rules" "$W/etc/pam.d/kawa-asobi")" GameMode
 [[ -x $W/usr/local/sbin/kawa-asobi-root && -x $W/usr/local/bin/kawa-asobi-session && -x $W/usr/local/bin/kawa-asobi-world && -x $W/usr/local/bin/kawa-asobi-splash ]] && _ok || _no "a program missing"
 case_ "Bottles' unit is Steam's, mirrored: each conflicts with the other, the stop going first"
 b=$(cat "$W/etc/systemd/system/kawa-asobi-bottles.service"); s=$(cat "$W/etc/systemd/system/kawa-asobi.service")

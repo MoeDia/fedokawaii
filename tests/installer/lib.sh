@@ -474,10 +474,10 @@ releases() {
 # Bottles in its Flatpak, and the files of its unit, its PAM service, its polkit rule and its keyboard
 asobi_world() {
   local au=3500
-  sed -i '/^asobi:/d; /^asobi-drop:/d; /^gamemode:/d' "$W/etc/passwd" "$W/etc/group"
+  sed -i '/^asobi:/d; /^asobi-drop:/d' "$W/etc/passwd" "$W/etc/group"
   touch "$W/etc/shadow"; sed -i '/^asobi:/d' "$W/etc/shadow"
   echo "asobi:x:$au:$au:ASOBI the play world:/home/asobi:/usr/sbin/nologin" >>"$W/etc/passwd"
-  echo "asobi:x:$au:" >>"$W/etc/group"; echo "gamemode:x:969:asobi" >>"$W/etc/group"; echo "asobi-drop:x:$((au + 1)):asobi,fkuser" >>"$W/etc/group"
+  echo "asobi:x:$au:" >>"$W/etc/group"; echo "asobi-drop:x:$((au + 1)):asobi,fkuser" >>"$W/etc/group"
   echo "asobi:!:20000:0:99999:7:::" >>"$W/etc/shadow"
   mkdir -p "$W/home/asobi" "$W/home/.asobi/snapshots/clean" "$W/home/.asobi/drop"
   fkh_add subvolumes /home/asobi /home/.asobi/snapshots/clean

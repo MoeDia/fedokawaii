@@ -3,8 +3,8 @@
 # user manager): gamescope on the card itself, the screen's 1080p at 144 Hz with FreeSync, and in it one
 # of the world's two faces, its Flatpak in its sandbox (nothing started from here can gain a privilege):
 # Steam's gamepad UI, or Bottles for other Windows programs (KAWA_ASOBI_FACE: gamescope follows only
-# what Steam itself starts, so Bottles has a compositor of its own, one face at a time). GameMode held
-# while it runs. The face exits: gamescope exits: the session ends: the desktop is back.
+# what Steam itself starts, so Bottles has a compositor of its own, one face at a time). The card at
+# its full clocks while it runs (kawa-asobi-root). The face exits: gamescope exits: the session ends: the desktop is back.
 #
 #   kawa-asobi-world            the compositor, on the screen's own card
 #   kawa-asobi-world --inside   what gamescope runs: the session's bus told of its display, the face
@@ -37,7 +37,6 @@ case ${1:-} in
   --inside)
     # (portals and the D-Bus services draw on gamescope's own display)
     dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP GAMESCOPE_WAYLAND_DISPLAY 2>/dev/null
-    gamemoded -r >/dev/null 2>&1 &
     # (Steam's: Steam names its own apps and takes the focus from it; Bottles, in a gamescope with no Steam, could not)
     [[ $FACE == steam ]] && { /usr/local/bin/kawa-asobi-splash >/dev/null 2>&1 & }
     # (GTK on gamescope's X server: its Wayland socket has no windows to offer)

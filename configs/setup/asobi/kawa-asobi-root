@@ -4,9 +4,10 @@
 # polkit lets the desktop's user start those and nothing more (kawa-asobi is the app in front).
 #
 #   kawa-asobi-root prestart       the world is about to start: its walls (the network's), the
-#                                  background jobs held back, the card's number for GameMode
+#                                  background jobs held back, the screen's card at its full clocks
 #   kawa-asobi-root poststop       the world has ended: its walls down, the jobs back, the screen
-#                                  back on the desktop, every process of the world gone
+#                                  back on the desktop, the card's clocks its own again, every
+#                                  process of the world gone
 #   kawa-asobi-root watch          while the world runs: which VT is in front. Away from it with
 #                                  a game running, the world is frozen (no CPU, no card, the game
 #                                  exactly where it was); back in front, thawed. Steam alone goes
@@ -28,6 +29,7 @@ ROOT=${KAWA_ASOBI_ROOT:-/home/.asobi}         # beside it: snapshots/ (root's) a
 SNAPS=$ROOT/snapshots DROP=$ROOT/drop
 RUN=${KAWA_ASOBI_RUN:-/run/kawa-asobi}
 TTY0=${KAWA_ASOBI_TTY0:-/sys/class/tty/tty0/active}
+DRM=${KAWA_ASOBI_DRM:-/sys/class/drm}
 WHO=asobi DESK_VT=1 WORLD_VT=8 UNITS=(kawa-asobi.service kawa-asobi-bottles.service)
 # the background jobs that wait while a world runs (as game mode always had them)
 HELD=(snapper-timeline.timer snapper-cleanup.timer fedokawaii-scrub.timer fstrim.timer fedokawaii-kernels.timer)
@@ -133,14 +135,16 @@ drop_fix() {
 }
 desk_user() { head -n1 /var/lib/fedokawaii/user 2>/dev/null | tr -d '[:space:]'; }
 
-# ── how the world is held to the card: GameMode's own number for it, read from the screen's card
-# (card numbers can move between boots)
-gamemode_card() {
-  local c n
-  for c in /sys/class/drm/card[0-9]*-*/status; do
+# ── the screen's card at its full clocks while the world runs, its own choice again after (amdgpu's
+# power_dpm_force_performance_level: high, auto; read from the connected screen, card numbers can move
+# between boots). Root already: no helper, no pkexec (GameMode's gpuclockctl asked for one each time)
+card_clocks() {   # card_clocks high|auto
+  local c l
+  for c in "$DRM"/card[0-9]*-*/status; do
     [[ $(cat "$c" 2>/dev/null) == connected ]] || continue
-    n=${c#/sys/class/drm/card}; n=${n%%-*}
-    [[ -w /etc/gamemode.ini ]] && sed -i "s/^gpu_device=.*/gpu_device=$n/" /etc/gamemode.ini
+    c=${c%/status}; c=${c##*/}; l=$DRM/${c%%-*}/device/power_dpm_force_performance_level
+    [[ -w $l ]] || return 0   # (not amdgpu: nothing to hold)
+    echo "$1" >"$l" 2>/dev/null || say "the card's clocks could not be set to $1"
     return 0
   done
 }
@@ -153,7 +157,7 @@ prestart() {
   settled
   wall_up
   input_wall_up
-  gamemode_card
+  card_clocks high
   drop_fix
   # (those that run, and only those come back: one you switched off stays off)
   local t; : >"$RUN/held"
@@ -185,6 +189,7 @@ poststop() {
   gone || say "the world's processes would not end"   # (all of them, now: Bottles may start at once after Steam)
   wall_down
   input_wall_down
+  card_clocks auto
   as_desk kawa-hush off game 2>/dev/null
   drop_fix
   local t; while IFS= read -r t; do systemctl start "$t" 2>/dev/null; done 2>/dev/null <"$RUN/held"

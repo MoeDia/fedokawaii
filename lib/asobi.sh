@@ -21,7 +21,6 @@ as_asobi() {   # as_asobi CMD… — as the world's user, with a clean environme
 # a subvolume, so the snapshots can hold it whole and /home's own snapshots and backups cannot
 asobi_account() {
   [[ $(findmnt -no FSTYPE --target /home) == btrfs ]] || die "the play world needs /home on Btrfs (it is $(findmnt -no FSTYPE --target /home))"
-  getent group gamemode >/dev/null || systemd-sysusers gamemode.conf
   if ! btrfs subvolume show "$ASOBI_HOME" >/dev/null 2>&1; then
     [[ -e $ASOBI_HOME ]] && die "$ASOBI_HOME is there and is no subvolume: moved away by hand, it can be made"
     run btrfs subvolume create "$ASOBI_HOME"
@@ -30,8 +29,8 @@ asobi_account() {
     run useradd --no-create-home --home-dir "$ASOBI_HOME" --shell /usr/sbin/nologin \
       --comment "ASOBI the play world" -K SUB_UID_COUNT=0 -K SUB_GID_COUNT=0 "$ASOBI_USER"
   fi
-  usermod -a -G gamemode "$ASOBI_USER"          # (GameMode's nice: limits.d, its own group)
   passwd -l "$ASOBI_USER" >/dev/null 2>&1 || true
+  id -nG "$ASOBI_USER" | grep -qw gamemode && gpasswd -d "$ASOBI_USER" gamemode >/dev/null   # (GameMode's group, from an older build)
   chown "$ASOBI_USER:$ASOBI_USER" "$ASOBI_HOME"; chmod 0700 "$ASOBI_HOME"
   restorecon "$ASOBI_HOME"
 }
@@ -74,7 +73,7 @@ asobi_system() {
   write_file /etc/xkb/rules/kawa-asobi <"$s/xkb-rules"
   write_file /etc/xkb/symbols/kawa-asobi <"$s/xkb-symbols"
   write_file /etc/xkb/types/kawa-asobi <"$s/xkb-types"
-  write_file /etc/gamemode.ini <"$s/gamemode.ini"
+  rm -f /etc/gamemode.ini   # (GameMode's, gone: the card's clocks are kawa-asobi-root's)
   write_file /etc/xdg-desktop-portal/gamescope-portals.conf <"$s/portals.conf"
   # (the walls on this one user's manager alone. A drop-in for every user@ takes the desktop's own manager
   # down with them at its next start: ProtectHome over /run/user, "Failed to allocate manager object", as an
@@ -86,7 +85,7 @@ asobi_system() {
   systemctl mask --quiet flatpak-add-fedora-repos.service   # (the package's own: no system-wide remote, ever)
   systemctl disable --quiet --now accounts-daemon.service 2>/dev/null || true   # (flatpak's dependency; D-Bus starts it if it is ever asked)
   restorecon -R /etc/systemd/system/kawa-asobi* "/etc/systemd/system/user@$u.service.d" /etc/pam.d/kawa-asobi \
-    /etc/polkit-1/rules.d/60-kawa-asobi.rules /etc/xkb /etc/gamemode.ini /etc/fedokawaii/asobi.conf /etc/xdg-desktop-portal/gamescope-portals.conf \
+    /etc/polkit-1/rules.d/60-kawa-asobi.rules /etc/xkb /etc/fedokawaii/asobi.conf /etc/xdg-desktop-portal/gamescope-portals.conf \
     /usr/local/sbin/kawa-asobi-root /usr/local/bin/kawa-asobi-session /usr/local/bin/kawa-asobi-world /usr/local/bin/kawa-asobi-splash \
     /etc/systemd/user/kawa-asobi-world.service 2>/dev/null || true
   systemctl daemon-reload

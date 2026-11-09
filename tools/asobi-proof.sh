@@ -288,8 +288,6 @@ vt_proof() {
   holds "the screen at 1920x1080, 144 Hz" grep -qE 'mode:.*"1920x1080": 144' "$OUT/drm-state.txt"
   "$DESK_HOME/.local/bin/kawa-display" --vrr >"$OUT/vrr.txt" 2>&1
   holds "FreeSync on (the card's own word: VRR_ENABLED)" grep -qP '\tyes\ton' "$OUT/vrr.txt"
-  inside_user gamemoded -s >"$OUT/gamemode.txt" 2>&1
-  holds "GameMode on"                    grep -q 'is active' "$OUT/gamemode.txt"
   holds "the card at its full clocks"    test "$(cat "/sys/class/drm/card$card/device/power_dpm_force_performance_level")" = high
   holds "the desktop's idle held"        bash -c 'systemd-inhibit --list --no-pager --no-legend | grep -q "asobi.*idle"'
   holds "the world's share of the machine" test "$(systemctl show -P CPUWeight "user-$UID_W.slice")" = 400
@@ -320,10 +318,13 @@ vt_proof() {
   for t in {1..40}; do [[ $(cat /sys/class/tty/tty0/active) == tty1 ]] && break; sleep 0.25; done
   holds "closed: the desktop in front"   test "$(cat /sys/class/tty/tty0/active)" = tty1
   holds "the state says off"             test "$(cat /run/kawa-asobi/state)" = off
+  holds "the card's clocks its own again" test "$(cat "/sys/class/drm/card$card/device/power_dpm_force_performance_level")" = auto
   [[ $(cat /sys/class/tty/tty0/active) == tty1 ]] || chvt 1
   systemctl stop "$dead.timer" 2>/dev/null
   bar_shown bar-closed
   journalctl -t kawa-asobi --since "$before" --no-pager -o cat >"$OUT/session-journal.txt" 2>&1
+  journalctl --since "$before" --no-pager -o cat >"$OUT/all-journal.txt" 2>&1
+  never "pkexec asked, or pam_systemd's stat" grep -qE 'pkexec|Failed to stat\(\) /run/user' "$OUT/all-journal.txt"
   journalctl _UID="$UID_W" --since "$before" --no-pager -o cat >"$OUT/world-journal.txt" 2>&1
 }
 # frozen with a game behind the desktop, thawed in front; Steam closed for Bottles: both as the desktop's user asks

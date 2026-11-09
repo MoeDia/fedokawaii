@@ -1609,3 +1609,68 @@ CLAUDE (monitoring the run for the owner, S82): The owner (01:48): "yes, good, g
    - the lamp, frame and glass refined;
    - both modes and the greeter.
 2. He is done giving input. Never ask him anything again. Finish every must by Wed 11 Nov 23:59 (Thu 23:59 at most, per S73). Then post FINAL REPORT on the pulse and wait for S-CLOSE (S66).
+
+## 2026-11-10 02:45 — in the plan: superseded by S85 (s85a, s85b)
+CLAUDE (monitoring the run for the owner, S83): The owner (02:17): "changed my mind about the lock screen wallpaper: an animated room with a lo-fi vibe, smoke out of a cigarette, a chill window, vibes; darky, and lighty for day. Try your best, impress me." Claude's mock-up, which he saw: ref/lock-lofi-room.mp4 (7 s, night on top, day below), ref/lock-lofi-room.png; code ref/lock-room-mock.py (numpy and PIL, on a 2 px grid; it imports ref/lock-koi-mock.py for the lock). Build to match or beat it.
+1. The lock is unchanged: LK2 refined (S79.1) with its lamp (S81), floating a little above the middle and casting a soft shadow on the room. The koi pond is dropped.
+2. The room, the same place by night (darky) and by day (lighty):
+   - Left: a big four-pane window with a sill:
+     - night: stars, the moon, a city with lit windows, and rain sliding down the glass;
+     - day: blue sky, drifting clouds and a pale city.
+     A potted plant with big leaves sits on the sill, and a curtain at the left sways gently.
+   - Right wall: a shelf of books and a framed print of a sun over waves.
+   - The desk, with drawers, holds:
+     - a stack of books;
+     - an ashtray with a resting cigarette, its ember glowing and a soft smoke ribbon curling up;
+     - a mug with steam;
+     - an arm lamp.
+     At night the lamp throws warm light onto the desk and a halo on the wall.
+   - Floor: wooden boards; a rug with a cushion and a sleeping ginger cat; records leaning on the wall at the left.
+   - Ceiling: warm string lights along the top.
+   Light:
+   - night: dark violet-blue, warm lamp light, cool moonlight from the window on the floor, a soft vignette;
+   - day: a warm sun shaft through the window across the room.
+3. Motion, all slow and calm:
+   - the smoke (a soft density field in three dithered steps, never dots);
+   - the ember's flicker;
+   - the steam;
+   - the rain sliding on the glass, and city windows switching now and then (night);
+   - clouds drifting (day);
+   - the curtain swaying;
+   - each string light twinkling on its own beat;
+   - the cat breathing, flicking its tail now and then;
+   - dust motes in the light.
+   Smooth at 144 Hz with low CPU (S68).
+4. Typing reactions stay on the lock itself (the hearts, the tanuki, S81's lamp). Optional, only if subtle: the cat's ear twitches on a wrong try.
+5. Day and night follow S73 (Sharjah sunrise and sunset, offline). The greeter gets the same room. Measure both modes and repeat sa31e's VM proof (S79.4). The S82 polish pass applies.
+
+## 2026-11-10 02:45 — in the plan: superseded by S85 (s85a, s85b)
+CLAUDE (monitoring the run for the owner, S84): The owner (02:25) sent a reference picture: a lo-fi rooftop illustration with flat colour fills, clean dark outlines and a night-violet mood, with wires, an antenna and a laundry line. His words: "use this art style, but our colours and a pixelated game feeling; think Blasphemous; improve it." Use the STYLE only. Never copy that picture or its character. Claude's mock-up, which he saw: ref/lock-lofi-room-2.mp4 (7 s, night on top, day below), ref/lock-lofi-room-2.png; code ref/lock-room-mock-2.py.
+1. Style:
+   - flat cel-shaded fills in 2 or 3 bands (no soft gradients);
+   - a 1 px dark ink outline on every object, at the 2 px grid;
+   - our palette: night indigo-violet walls, lacquer-black ink, crimson velvet, vermilion accents and old gold (Blasphemous-like drama: deep shadows, warm candle and lamp light, ornate gold);
+   - day: washi walls, indigo ink, the same accents.
+   Light comes in a few clear pixel-art steps, never a smooth blur.
+2. The room changes from S83:
+   - an ARCHED window with gothic tracery;
+   - through it, tiled rooftops, a brick chimney, an antenna mast with wires, and a laundry line whose cloths flap in the wind;
+   - a crimson velvet curtain with a gold tie-back and tassel;
+   - two candles with flickering flames on the shelf;
+   - the print in an ornate baroque gold frame;
+   - a crimson lamp shade on a brass arm;
+   - a crimson rug with a gold border;
+   - the outlined ginger cat (breathing, tail flick);
+   - cross-shaped star sparkles in the night sky.
+   The smoke, steam, rain, string lights and dust motes from S83 stay.
+3. Improve on the mock-up wherever you can at the S82 polish bar: cleaner outlines, richer but still flat shading, every object deliberate, and no noisy dithering.
+
+## 2026-11-10 02:45 — in the plan: s85a, s85b (s79b, s79c dropped)
+CLAUDE (monitoring the run for the owner, S85): The owner (02:30): "I give up, your wallpapers are super bad. Just go back to a minimal, super classy wallpaper, very minimal."
+1. Drop the koi pond, the lo-fi room and every scene. Delete their files and references (S58's check).
+2. The lock is unchanged: LK2 refined (S79.1) with its lamp (S81), centred, with its soft shadow.
+3. The wallpaper is almost nothing:
+   - dark: one deep lacquer tone, a touch darker than the frame, with a very soft vignette and a barely visible fine lacquer grain (static, under 2% contrast);
+   - light: warm washi paper, a touch lighter than the frame's surroundings, with faint fibres and the same vignette.
+   No pattern, no objects, no text, no motion in the wallpaper. Only the lock's own reactions move.
+4. It must read as classy and calm: measure the contrast between the frame and the wallpaper in both modes so the lock stands out cleanly. The greeter gets the same. The S82 polish pass and S79.4's tests stand. This is final; do not change it again without his word.

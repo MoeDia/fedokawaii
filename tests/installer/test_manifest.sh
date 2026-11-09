@@ -65,11 +65,11 @@ case_ "Syncplay's own needs are listed (Fedora's Twisted with TLS, pyOpenSSL, ce
 for p in python3-twisted python3-twisted+tls python3-pyOpenSSL python3-certifi python3-pem; do grep -qxF "$p" <<<"$a" || _no "$p not in the manifest"; done; _ok
 lacks "$(all amd)" $'\nsyncplay\n'; lacks "$(all amd)" pyside
 
-case_ "the play world's packages — Flatpak, gamescope, GameMode, ntsync, the controllers' rules (steam-devices) — are always in, listed, never assumed to come along; Steam and MangoHud are retired, never listed"
+case_ "the play world's packages — Flatpak, gamescope, ntsync, the controllers' rules (steam-devices) — are always in, listed, never assumed to come along; Steam, MangoHud and GameMode are retired, never listed"
 a=$(all amd); has "$a" mpv
-for p in flatpak gamescope gamemode ntsync-autoload steam-devices; do grep -qx "$p" <<<"$a" || _no "$p not in the manifest"; done; _ok
+for p in flatpak gamescope ntsync-autoload steam-devices; do grep -qx "$p" <<<"$a" || _no "$p not in the manifest"; done; _ok
 r=$(m 'printf "%s\n" "${RETIRED_PKGS[@]}"')
-for p in steam mangohud; do grep -qx "$p" <<<"$r" && _ok || _no "$p not retired"; grep -qx "$p" <<<"$a" && _no "$p in the manifest" || _ok; done
+for p in steam mangohud gamemode; do grep -qx "$p" <<<"$r" && _ok || _no "$p not retired"; grep -qx "$p" <<<"$a" && _no "$p in the manifest" || _ok; done
 grep -qx flatpak <<<"$(m 'printf "%s\n" "${FORBIDDEN_PKGS[@]}"')" && _no "flatpak forbidden (the play world's user has its own)" || _ok
 
 case_ "what lib/upstream.sh and lib/hardware.sh recorded belongs to the manifest"

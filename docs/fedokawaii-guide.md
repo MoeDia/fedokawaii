@@ -7922,13 +7922,13 @@ FreeSync, and shows Steam's gamepad UI. **Super+G** in there comes back; the des
 **The walls**, all proved by `sudo bash tools/asobi-proof.sh walls`: no password, no shell, no wheel, no sudo. Inside
 its namespaces `/home` holds only itself; `/tmp`, `/var/tmp`, `/dev/shm` and System V memory are its own;
 `/proc` shows only its own processes. polkit says no to everything an active seat user may usually do, but the VT
-switch, realtime sound and GameMode's helpers. While it runs, `nft` table `kawa_asobi` lets it reach the
+switch and realtime sound. While it runs, `nft` table `kawa_asobi` lets it reach the
 Internet and nothing of this house: no service of yours on the loopback, no machine on your network. And no
 device it makes through `/dev/uinput` reaches your desktop (`LIBINPUT_IGNORE_DEVICE`, for as long as it runs).
 
 **Behind the desktop**, a world with a game in it is frozen by the kernel's cgroup freezer (`app.slice`): no CPU,
 no card, the game exactly where it was. Steam alone goes on working, at a small share of the CPU, so a download
-finishes. In front, the world has the larger share, GameMode holds the card at its full clocks, the
+finishes. In front, the world has the larger share, the card runs at its full clocks, the
 desktop's idle timers wait, and its notices are held back and told at your return.
 
 **Windows games** run through Proton, as Steam ships it: a game page → the gear → Properties → Compatibility.
