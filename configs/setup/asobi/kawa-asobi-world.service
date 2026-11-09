@@ -16,4 +16,6 @@ TimeoutStopFailureMode=kill
 Slice=app.slice
 LimitNOFILE=524288
 LimitCORE=0
-SuccessExitStatus=SIGABRT
+# that SIGKILL is the stop itself, a clean end: no "status=9/KILL", no failed unit at each close (an OOM kill
+# is still told: result oom-kill)
+SuccessExitStatus=SIGABRT SIGKILL

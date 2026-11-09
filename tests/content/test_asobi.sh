@@ -204,6 +204,7 @@ for l in ProtectHome=tmpfs PrivateTmp=yes PrivateIPC=yes ProtectProc=invisible R
 case_ "a close that takes no longer than Steam's own: no order with the world's manager (poststop ends it and waits), gamescope never left to its SIGTERM"
 grep -q '^After=.*user@' "$S/kawa-asobi.service" && _no "the session ordered after the manager it ends: 10 s lost at each close" || _ok
 has "$(cat "$S/kawa-asobi-world.service")" 'KillSignal=SIGKILL'
+has "$(cat "$S/kawa-asobi-world.service")" 'SuccessExitStatus=SIGABRT SIGKILL'
 has "$(cat "$S/kawa-asobi-world.service")" 'TimeoutStopFailureMode=kill'; has "$(cat "$S/kawa-asobi.service")" 'TimeoutStopFailureMode=terminate'
 has "$(cat "$S/kawa-asobi.rules")" 'kawa-asobi-bottles.service'; has "$(cat "$S/kawa-asobi.rules")" 'polkit.Result.NO'
 lacks "$(grep -v '^#' "$S/kawa-asobi.pam")" 'auth' "the world's PAM file has no way to log in"
