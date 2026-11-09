@@ -5202,3 +5202,4 @@ r28-note-s72: inbox S72 taken into the plan (no work); verified by reading the b
 r28-dtue2	running Tue 10 Nov 00:00: suite + vm-smoke f45 started as units r28-dtue2-suite / r28-dtue2-vmsmoke; results in /dev/shm/r28-dtue2/ (read by a later pass)
 r28-su11 (Tue 10 Nov 00:47): not done, back to todo: vm-smoke f45 ended green (EXIT 0, /dev/shm/r28-dtue2/vm-smoke.log) but ~/VM/iso/out has no ISO, so the refusals cannot be proven yet. Inbox S73/S74 put in the plan as s73/s74. su13d now.
 r28-note-su13d 2026-11-10 00:53: toolkit_good re-run started as unit r28-su13d-vm2 (rows are named with underscores); evidence now adds oom/free; vm-smoke f45 from dtue2 was green (275 checks). Verified: unit active, bash -n run-all.sh.
+r28-su13d: blocked 10 Nov 01:4x — toolkit-good VM re-run: check step 'Killed', toolkit-release not written; read from /dev/shm/r27/inject/toolkit-good/toolkit-evidence; su11 waits for the ISO; su14 now
