@@ -5168,3 +5168,4 @@ r28-sb08d-after: TUI README has a real screenshot (Textual export_screenshot SVG
 r28-sb08e-after: snake README has a real screenshot (pty-driven game frame, magick to PNG, looked at); build clean, Mon 09 Nov 12:07
 r28-sb08f-after: dupefind README has a real screenshot (real release-build output on a demo folder, magick to PNG, looked at); Mon 09 Nov 12:09
 - r28-note-sa31c (Mon 09 Nov 12:09 +0400): LK-2 polish closed: its six parts sa31c1-c6 were done Mon 9 04:41-05:05; verified by bash tests/look/test_lock.sh 199 passed, 0 failed; next now h02b (no VM needed while sa31e holds it)
+r28-note-h02b: strace/lua need no host package: bin/dojo Containerfile installs both (checked bin/dojo:56-61; dnf repoquery --releasever=45: lua 5.5.1, strace 7.3). Verified by reading, no change.
