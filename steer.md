@@ -1046,3 +1046,13 @@ The owner (02:25) sent a reference picture: a lo-fi rooftop illustration with fl
    - cross-shaped star sparkles in the night sky.
    The smoke, steam, rain, string lights and dust motes from S83 stay.
 3. Improve on the mock-up wherever you can at the S82 polish bar: cleaner outlines, richer but still flat shading, every object deliberate, and no noisy dithering.
+
+## S85 2026-11-10 02:32 (FINAL lock wallpaper: replaces S79.2-3, S83 and S84)
+The owner (02:30): "I give up, your wallpapers are super bad. Just go back to a minimal, super classy wallpaper, very minimal."
+1. Drop the koi pond, the lo-fi room and every scene. Delete their files and references (S58's check).
+2. The lock is unchanged: LK2 refined (S79.1) with its lamp (S81), centred, with its soft shadow.
+3. The wallpaper is almost nothing:
+   - dark: one deep lacquer tone, a touch darker than the frame, with a very soft vignette and a barely visible fine lacquer grain (static, under 2% contrast);
+   - light: warm washi paper, a touch lighter than the frame's surroundings, with faint fibres and the same vignette.
+   No pattern, no objects, no text, no motion in the wallpaper. Only the lock's own reactions move.
+4. It must read as classy and calm: measure the contrast between the frame and the wallpaper in both modes so the lock stands out cleanly. The greeter gets the same. The S82 polish pass and S79.4's tests stand. This is final; do not change it again without his word.
