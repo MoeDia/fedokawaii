@@ -3,11 +3,12 @@
 # (tools/kit.sh: the real GPU, foot and its fonts, both moods), a mock engine saying every state at once
 # (tests/engine/torrents_mock.py), at a narrow tile, half the screen and the whole of it, measured against
 # docs/design-system.md §7, to the pixel:
-#   · the cursor: 20 px on the row grid, tinted from the cursor's column to the window's last, the token's colour; its first 2 px the edge
+#   · the cursor: no band since sa15b (select is the ground): 2 px of the seal's red on the row grid, 20 tall, its row's
+#     words text_on_select (foot 25), no other row's
 #   · the tab's vermilion line under its name alone, flush with the letters
 #   · a heading's rule on the cell's tenth pixel row, and how much the part holds ending in the last content column
 #   · a row's icon in its column, the right margin free of ink but for the cursor
-#   · the meter: ten segments, 6 px wide on an 8 px pitch, 10 tall; part-way a dissolve's pixels, never a smear
+#   · the meter: ten segments in tairyoku's brass (sa15e3: HP, foot 34), 6 px wide on an 8 px pitch, 10 tall
 #   · the details' rail whole from the top to the keys' line, on the list's far side (whole-screen only)
 #   bash tools/regress/torrents.sh [KIT OPTION…]   (--bin bin --repo-art: the repository's state; KEEP=1 keeps the shots)
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
@@ -23,7 +24,7 @@ import numpy as np
 from PIL import Image
 path, theme, cols, rows, foot = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 # the inks: foot's palette past the sixteen, as the window asks for them (term.py)
-NAMES = {16: "ACCENT", 19: "EDGE2", 20: "ACCENT_TEXT", 24: "SELECT"}
+NAMES = {16: "ACCENT", 19: "EDGE2", 20: "ACCENT_TEXT", 25: "ON_SELECT", 34: "HP"}
 ink, section = {}, ""
 for line in open(foot, encoding="utf-8"):
     line = line.strip()
@@ -50,23 +51,20 @@ if Ye - Y0 != 20 * rows:
     no(f"the window holds {(Ye - Y0) / 20} rows, not {rows}")
 col = lambda c: X0 + 8 * c
 row = lambda r: Y0 + 20 * r
-# the cursor: a whole row of the grid, tinted; its first 2 px the edge, the seal's red, 20 tall, nothing beside it
-sel = near("SELECT")
-ys = [y for y in range(Y0, Ye) if sel[y, X0:Xe].sum() > 8 * cols // 3]
-if not ys:
-    no("no cursor's row")
+# the cursor: no band (sa15b, select = the ground): its edge, 2 px of the seal's red in the first cell's first columns, one
+# row of the grid tall; that row's words text_on_select, and no other row's
+edge = near("ACCENT")[Y0:Ye, X0 - 1:X0 + 3]
+ys = np.nonzero(edge[:, 1] & edge[:, 2])[0]
+if not len(ys):
+    no("no cursor's edge")
 else:
-    if len(ys) != 20 or (ys[0] - Y0) % 20:
-        no(f"the cursor's tint is {len(ys)} px tall, at {(ys[0] - Y0) % 20} px off the grid")
-    xs = np.nonzero(sel[ys[0]])[0]
-    pane = cols >= 132
-    if not pane and (xs[0] != X0 + 2 or xs[-1] != Xe - 1):
-        no(f"the cursor's tint runs {xs[0] - X0} … {xs[-1] - X0}, not 2 … {8 * cols - 1}")
-    if pane and xs[0] != X0 + 2:
-        no(f"the cursor's tint starts {xs[0] - X0} px in")
-    edge = near("ACCENT")[ys[0]:ys[0] + 20, X0 - 1:X0 + 3]
-    if not edge[:, 1:3].all() or edge[:, 0].any() or edge[:, 3].any():
-        no("the cursor's edge is not 2 px of the seal's red, the row's 20 tall")
+    if len(ys) != 20 or ys[-1] - ys[0] != 19 or ys[0] % 20:
+        no(f"the cursor's edge is {len(ys)} px tall, at {ys[0] % 20} px off the grid")
+    elif edge[ys[0]:ys[0] + 20, 0].any() or edge[ys[0]:ys[0] + 20, 3].any():
+        no("the cursor's edge is not 2 px wide")
+    lit = np.nonzero(near("ON_SELECT", 12)[Y0:Ye, col(1):Xe].any(axis=1))[0] // 20
+    if not len(lit) or set(lit.tolist()) != {ys[0] // 20}:
+        no(f"text_on_select on rows {sorted(set(lit.tolist()))}, the cursor on row {ys[0] // 20}")
 # the tab's line: under "downloads" alone: columns 4 … 12, at the top of the row after the tabs
 line = near("ACCENT")[row(1) : row(1) + 3, X0 : col(40)]
 ly, lx = np.nonzero(line)
@@ -89,18 +87,18 @@ head = np.abs(a[row(3) + 2:row(3) + 18, X0:X0 + 8 * (list_w + 2)] - a[Ye - 1, Xe
 ends = np.nonzero(head.sum(axis=0))[0]
 if not len(ends) or not 8 * list_w <= ends.max() <= 8 * (list_w + 1):
     no(f"the heading's row ends at {ends.max() if len(ends) else None} px, not in column {list_w}")
-# nothing but the cursor's tint in the right margin column (the whole-screen one: the same at the pane's end; a letter's own
+# no ink in the right margin column (the whole-screen one: the same at the pane's end; a letter's own
 # overhang of a pixel, as % has, is the font's)
 ground = a[Ye - 1, Xe - 1]
 margin = np.abs(a[Y0:Ye, col(cols - 1) + 1:Xe] - ground).sum(axis=2) > 12
 for r in range(rows):
     part = margin[20 * r:20 * r + 20]
-    if part.any() and not sel[row(r) + 1, col(cols - 1)]:
+    if part.any():
         no(f"ink in the right margin on row {r}")
 # the meter (where a row has one): the Night of the Living Dead row, row 7 of the mock's list: its first four segments, solid
 if cols >= 64:
     r = 7
-    t = near("ACCENT_TEXT", 12)[row(r) + 2:row(r) + 18, col(30):Xe]
+    t = near("HP", 12)[row(r) + 2:row(r) + 18, col(30):Xe]
     seg_cols = np.nonzero(t.sum(axis=0) >= 8)[0]
     if len(seg_cols) >= 18:
         runs, start = [], seg_cols[0]
