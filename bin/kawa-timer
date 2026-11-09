@@ -122,6 +122,9 @@ bar() {
   while :; do
     printf -v now '%(%I:%M:%S %p)T' -1
     tm="" cls=""
+    # (an hour from 10 to 12: its first figure, a 1, has a column of air before its ink that a 0 has not,
+    # in the bold the bar is set in — "l1": style.css takes it back, so the kanji to the time stays 18 px)
+    [[ $cell == time && $now == 1* ]] && cls='"l1"'
     # (the colours are style.css's: vermilion left, asagi gone by — the classes say which)
     if [[ $cell == timer ]] && read -r k a b c 2>/dev/null <"$STATE" && [[ $a =~ ^[0-9]+$ ]]; then
       if [[ $k == timer ]] && ((a > EPOCHSECONDS)); then

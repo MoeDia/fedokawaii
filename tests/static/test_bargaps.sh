@@ -127,7 +127,7 @@ src = open(root + "/tools/build-icons.py").read().split("if __name__")[0]
 g = {"__name__": "bi", "__file__": root + "/tools/build-icons.py"}
 exec(compile(src, "build-icons", "exec"), g)
 ic = {i["name"]: i for i in g["parse"](open(root + "/art/icons.txt").read())}
-SUMI = ImageFont.truetype(root + "/configs/home/.local/share/fonts/SumiUI16.ttf", 16)   # (the bar's words)
+SUMI = ImageFont.truetype(root + "/configs/home/.local/share/fonts/SumiUI16-Bold.ttf", 16)   # (the bar's words: Bold since sb12)
 # what the bar draws of an icon: its 20 px drawing (art/icons-bar.txt, ink from the pen: no air) where
 # there is one and the module prints its twin, else the icon with its own air
 BAR = {i["name"] for i in g["bar_icons"](g["twins"](g["parse"](open(root + "/art/icons.txt").read())))}
@@ -195,8 +195,8 @@ R = lambda s, ink: ink + box(s)[0][1]
 for sel, l, r in (("#custom-torii", IL("torii"), IR("torii")), ("#custom-menu", IL("face"), IR("face")),
                   ("#custom-tag1", IL("ws-1"), IR("ws-1")), ("#custom-tag4", IL("ws-4"), IR("ws-4")),
                   ("#custom-volume", 0, air("%")[1]), ("#custom-mem", 0, air("G")[1]),
-                  ("#custom-kb.l1.r1", air("u")[0], air("s")[1]), ("#custom-kb.l0.r1", air("U")[0], air("S")[1]),   # (us, and US with Caps Lock:
-                  ("#custom-kb.l0.r2", air("a")[0], air("r")[1]), ("#custom-kb.l2.r2", air("i")[0], air("r")[1]),  #  their air, width.sh's classes)
+                  ("#custom-kb.l0.r1", air("u")[0], air("s")[1]), ("#custom-kb.l0.r1", air("U")[0], air("S")[1]),   # (us, and US with Caps Lock:
+                  ("#custom-kb.l0.r1", air("a")[0], air("r")[1]), ("#custom-kb.l2.r1", air("i")[0], air("r")[1]),  #  their air, width.sh's classes)
                   ("#custom-timer", 0, air("5")[1]), ("#custom-mode", 0, 0)):
     want(f"{sel}: the paper → its ink", L(sel, l), PAD)
     want(f"{sel}: its ink → the paper", R(sel, r), PAD)
@@ -208,7 +208,7 @@ want("#custom-weather: the paper → its sky", 1 + wx, PAD)
 want("#custom-weather: its sky (20) on the line's rows (5 of paper above)", wy, 5)
 want("#custom-weather: its sky → the temperature's ink", (1 + box("#custom-weather")[0][3] + air("5")[0]) - (1 + wx + 20), PAD)
 want("#custom-weather.l1: its sky → a 1's ink", (1 + box("#custom-weather.l1")[0][3] + air("1")[0]) - (1 + wx + 20), PAD)
-want("#custom-weather.l1: its sky → a 2's ink", (1 + box("#custom-weather.l1")[0][3] + air("2")[0]) - (1 + wx + 20), PAD)
+want("#custom-weather: its sky → a 2's ink (no air in the bold)", (1 + box("#custom-weather")[0][3] + air("2")[0]) - (1 + wx + 20), PAD)
 want("#custom-weather: its sky → a minus's ink", (1 + box("#custom-weather")[0][3] + air("-")[0]) - (1 + wx + 20), PAD)
 want("#custom-weather: its ink → the paper", R("#custom-weather", air("°")[1]), PAD)
 # the layout's mark and the window's name in one tile: the mark 8 from the paper, the name 8
@@ -259,7 +259,7 @@ want("the left band → the date's ink: 8, and the 7 the time is longer", 0 + bo
 want("the time's ink → the right band", air("M")[1] + box("#custom-time")[0][1] + box("#when")[0][1], PAD)
 want("the time 8 px longer than the date (11 figures and letters, 10)", (len("09:14:08 PM") - len("27∕10∕2026")) * int(SUMI.getlength("0")), 8)
 # each day's kanji: 14 px to the date and to the time (its own air taken back by its class)
-for k, cls in (("火", ""), ("水", ""), ("木", ""), ("金", ""), ("土", ""), ("月", ".mon"), ("日", ".sun")):
+for k, cls in (("火", ""), ("水", ""), ("木", ""), ("金", ""), ("土", ".sat"), ("月", ".mon"), ("日", ".sun")):
     d = box("#custom-day" + cls); al, ar = air(k)
     want(f"the date → {k}", air("6")[1] + box("#custom-date")[0][1] + d[1][3] + d[0][3] + al, PARTS)
     want(f"{k} → the time", ar + d[0][1] + box("#custom-time")[0][3] + air("0")[0], PARTS)

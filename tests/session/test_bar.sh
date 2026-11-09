@@ -43,15 +43,15 @@ eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(date +%d)$SL$(date +%m)$
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v ]]; then builtin printf -v "$2" "$3" 1767225600 1767225600 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
   "{\"text\":\"01${SL}01${SL}2026\"}" "1 January 2026: two figures each, the year whole"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1924992000 1924992000 1924992000; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
-  "{\"text\":\"01${SL}01${SL}2031\",\"class\":\"r4\"}" "2031: a year ending in 1, its 4 px of air (style.css keeps 18 to the kanji)"
+  "{\"text\":\"01${SL}01${SL}2031\",\"class\":\"r3\"}" "2031: a year ending in 1, its 3 px of air (style.css keeps 18 to the kanji)"
 k=(月 火 水 木 金 土 日); d=$(kawa-bar day); u=$(date +%u)
-case $u in 1) eq "$d" '{"text":"月","class":"mon"}' ;; 7) eq "$d" '{"text":"日","class":"sun"}' ;; *) eq "$d" "{\"text\":\"${k[u - 1]}\"}" ;; esac
+case $u in 1) eq "$d" '{"text":"月","class":"mon"}' ;; 6) eq "$d" '{"text":"土","class":"sat"}' ;; 7) eq "$d" '{"text":"日","class":"sun"}' ;; *) eq "$d" "{\"text\":\"${k[u - 1]}\"}" ;; esac
 # (each weekday in turn: the clock's day stood in for — printf's %(%u)T, kawa-bar's only clock)
 onday() { DAY=$1 bash -c 'printf() { if [[ $1 == -v && $3 == "%(%u)T" ]]; then builtin printf -v "$2" %s "$DAY"; else builtin printf "$@"; fi; }
   export -f printf; kawa-bar day'; }
-eq "$(onday 1)" '{"text":"月","class":"mon"}' "Monday: 月 (a column of air before it, two after) a class of its own, so style.css keeps the 14 px either side"
+eq "$(onday 1)" '{"text":"月","class":"mon"}' "Monday: 月 (a column of air before it, two after) a class of its own, so style.css keeps the 18 px either side"
 eq "$(onday 7)" '{"text":"日","class":"sun"}' "Sunday: 日 (three before, two after) the same"
-eq "$(onday 2) $(onday 3) $(onday 6)" '{"text":"火"} {"text":"水"} {"text":"土"}'
+eq "$(onday 2) $(onday 3) $(onday 6)" '{"text":"火"} {"text":"水"} {"text":"土","class":"sat"}'
 alive; echo "$P kawa-calendar" >"$R/kawa-drop.open"
 eq "$(onday 1) $(onday 3)" '{"text":"月","class":["mon","active"]} {"text":"水","class":"active"}' "lit while the calendar is open"
 rm -f "$R/kawa-drop.open"
