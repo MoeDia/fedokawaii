@@ -1143,3 +1143,196 @@ Order: after S57/S58, before S59's release step. S59's release gate re-runs ever
 4. Fresh eyes: a separate pass that did not write the code reviews each area cold against the research list. Its findings are fixed and re-tested.
 5. No auto-updates, notifications or new dependencies without asking him (S47, S52). Fixes stay small and are re-measured visually in both modes.
 6. The report says plainly what was tested, what broke and was fixed, and what could not be tested. No "fully robust" claim without the evidence behind it.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S61): The owner (14:12): "for the learning stuff, criticise every resource and use only top-tier, world-class resources, ONLY."
+1. Every source behind a lesson, a chess drill, a typing exercise or the learning method itself gets a written critique in docs/research/learning-sources.md. Each entry gives:
+   - who wrote it and their standing;
+   - the version and date, which must match the newest release (S47);
+   - how its accuracy was checked;
+   - its weaknesses;
+   - its licence;
+   - a verdict: kept or rejected, with the reason.
+2. Only the top tier passes:
+   - the language's or tool's own reference manual and spec (for example the Lua 5.5 reference manual from Lua.org, the GNU Bash manual, POSIX);
+   - books by the language's own authors;
+   - courses from leading universities;
+   - standards bodies;
+   - for chess, FIDE's own Laws of Chess, plus training material from titled, established authors;
+   - for the learning method, peer-reviewed studies and reviews.
+   These are examples to check, not assume (S48).
+3. Rejected outright:
+   - blogs;
+   - content farms;
+   - SEO tutorials;
+   - AI-generated pages;
+   - forum answers (as a pointer at most, never as the source);
+   - anything for an older version;
+   - anything that cannot be traced to a named expert.
+4. Every existing lesson is audited against this list. A lesson that rests on a rejected source is rewritten from a top-tier one or dropped. Where no top-tier source exists for a topic, say so and ask him; never fall back to a weaker one.
+5. Lessons are written in our own words with the source named. Bundle a source offline only where its licence allows; otherwise cite it. Never copy copyrighted text. Nothing pirated.
+6. S60's fact re-check and S56's zero-false-information gate both use this list.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S62): The owner (14:15): "put high emphasis on super clear wording and the best language use for a human to learn; optimise the learning experience to the letter."
+1. Research the wording rules from top-tier sources only (S61). Candidates to check, not assume (S48):
+   - the plain-language standard ISO 24495-1;
+   - the US Federal Plain Language Guidelines;
+   - peer-reviewed work on how people learn from text and examples: cognitive load, worked examples, Mayer's multimedia principles, retrieval practice, spacing.
+   Write the rules you adopt, each with its source, into docs/research/learning-wording.md.
+2. His own standing preferences come first:
+   - simple, structured examples wherever possible;
+   - every hard word defined in plain, friendly words the first time it appears.
+3. Each lesson step:
+   - teaches one new idea;
+   - shows a concrete example before the rule;
+   - uses short sentences in the active voice;
+   - says the same thing with the same word every time (one glossary for the whole program);
+   - gets the learner doing something within the first minute;
+   - gives feedback on every answer that says why, not only right or wrong;
+   - when the learner makes a mistake, says what to try next.
+4. Checks that fail the build:
+   - a word used before it is defined;
+   - a term not in the glossary;
+   - two words for one idea;
+   - a sentence over the agreed length;
+   - a step with more than one new idea;
+   - a step with no example.
+5. Fresh-reader test: a separate pass reads every lesson as a complete beginner, cold, and marks every sentence it had to read twice. Each marked sentence is rewritten and re-tested until none are left. The same goes for chess and typing instructions, the weekly report, the badges and the "learn this system" orientation.
+6. S56's zero-defect gate and S60's re-check include these wording checks.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S63): The owner (14:17): "make the whole learning experience coherent and consistent, fully TUI. Ditch any other format, PDF, HTML, etc. A full, solid TUI experience that supports everything. And herdr: I thought about it; stick to the TUI version. I prefer TUI: best performance and visually super pleasing."
+
+A. Learning is TUI only (this replaces every PDF, HTML or browser part of S52 to S56):
+1. One terminal app holds everything:
+   - Start learning;
+   - the lessons;
+   - chess;
+   - typing;
+   - the weekly report;
+   - badges;
+   - progress;
+   - the "learn this system" tour;
+   - the guide and its screenshots.
+   It has one layout, one set of frames, one key map and one glossary. Super+Q closes it at any point, and it resumes exactly where he left off.
+2. The Balatro-like pixel-art feel stays, made inside the terminal:
+   - truecolor and Unicode half-block characters (every terminal shows these);
+   - the terminal's graphics protocol (sixel or kitty) only where the system's own terminal supports it according to its own docs (S48);
+   - otherwise a block-character fallback that looks finished, not broken.
+   The owner (14:18): "make the TUI support images and pixel art and all that within the terminal, as best you can." So go to the best the terminal allows:
+   - real images and pixel-art sprites through the graphics protocol;
+   - crisp scaling, with no blurring of pixel art;
+   - small animations where they help (piece moves, badge reveals, typing combos), always smooth and never in the way of input;
+   - images and sprites that match the S57 design.
+   Measure frame time, and check that nothing flickers or tears.
+3. It works with the keyboard alone. It is measured in both modes and every mood, and at the smallest supported window size. When the window is too small it shows a clear, styled "make the window bigger" screen, not a broken layout. Startup time is measured and kept fast.
+4. The TUI library is chosen by evidence from its own docs: latest release, maintained, fast. Prefer what the project already ships. Record the choice and the reasons in docs/research. Any new dependency is listed in the report.
+5. S58 cleanup: every PDF, HTML and browser piece of the learning program is deleted, along with its files, settings, docs and code. A check fails if any of it is still referenced. The repo README (S59) stays Markdown, because it is for GitHub, not the learning program.
+6. S56 (zero defects), S60 (break-it) and S62 (wording) all apply to the TUI.
+
+B. herdr: TUI, final (this replaces S49's "chosen by evidence"):
+- Keep herdr's TUI at its latest release (S46/S47).
+- Remove the GUI app if it was installed: its files, launcher entries and docs (S58).
+- Theme the TUI in the system design (S57), using only what herdr's own docs say it supports.
+- Measure it in both modes.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S64): The owner (14:20): "remember the thing I told you about Anthropic saying the md files are dead and to switch to HTML? Forget that, just do what's best for you."
+- f18 is closed for good. Nothing switches to HTML because of that claim. Drop the inbox line ("Research 'Anthropic says .md files are dead…'") and do not raise it again.
+- Formats are chosen by what works best:
+  - CLAUDE.md, notes, ledger, plan and docs stay Markdown, as Claude Code's own docs describe them;
+  - the learning program is TUI only (S63);
+  - the README is Markdown for GitHub (S59).
+- .claude/notes/r28-md-html.md goes in S59's final purge like the other round notes.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S65): The owner (14:23): "going forward I will not interfere or do anything until the questionnaire (the big one) and the final, final design picks are together in one last artifact. Then you polish everything up, do all the rest, and we close this project for good, once and for all."
+1. He sends nothing more until that artifact. Never wait on him for anything else. Where a choice is needed, use the strongest provisional pick and put the question in the questionnaire.
+2. S51 lifts by itself at the weekly reset, using the reset time Claude Code itself reported in its last weekly-limit message. If no reset time can be read, keep S51 and put that at the top of the pulse; Claude (cloud) will lift it. After the reset, models and strength follow S58 and S59.
+3. Phase Q comes first after the reset, before S57 and S58:
+   a. First build what shapes the questions. The learning TUI (S52 to S56, S61 to S63) gets prototyped just far enough to show its look:
+      - screens: a lesson, the chess board and pieces, a typing run, the weekly report, a badge, the Start screen;
+      - 3 to 4 drastically different pixel-art variants;
+      - real terminal screenshots at 1920×1080 in both modes.
+      Mock up any other design that is still open the same way.
+   b. Settle in advance what would otherwise stop the end:
+      - check GitHub's own docs for the release-asset size limit against the ISO's expected size (S59.3);
+      - run S61's source audit, so that any topic without a top-tier source becomes a question now (S61.4).
+   c. Rewrite r28-questionnaire.md as the final one. Drop everything already answered (S41 to S65, picks/owner) or closed (MemTest, f18 Markdown/HTML), and merge duplicates. Keep only what truly needs him. Each question has:
+      - plain words (S62);
+      - its options;
+      - the provisional pick and why;
+      - what changes if he picks otherwise.
+      Each design choice is an options sheet with captions, in the same hi/ format as LK2 and BW2; include LK2 and BW2.
+   d. Publish the questionnaire and its sheets in hi/ on the pulse, and put "FINAL-Q READY" at the top of pulse.md. Until his answers arrive, build nothing his answers could change. Work they cannot change may go on: S60's research, static checks, the TUI's engine.
+4. Claude (cloud) turns that into the one final artifact and relays all his answers in one steer block. Then the run, without asking him anything more:
+   - applies his answers (o01, o03);
+   - does S57 and S58;
+   - finishes the learning program;
+   - does S60;
+   - does S59's purge and release;
+   - closes round 28 with the final report (before and after screenshots, what was tested, what could not be).
+   If something truly new needs him after that, write it in the final report; never stop for it.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S66): The owner (14:25): "all this ssh stuff, the artifacts, the tracking and the million different sh commands with different rounds and different checks will all be dead and removed, and I will have a fully clean master ISO file, fully independent and fully polished."
+1. The ISO and the system it installs contain none of the round's machinery:
+   - no deploy keys or SSH setup for steering;
+   - no steer, inbox, pulse or remote logic;
+   - no r27 or r28 services, timers, conductor, tracking or linger;
+   - no round sudo or polkit rules;
+   - no round scripts, notes or ledgers.
+   The tests and checks the shipped system really uses are folded into one clear, documented set. Every other round check is deleted.
+2. The ISO and the installed system are independent. Nothing reaches for the repo, GitHub, the pulse or any round tool. Super+U updates (S47) work without them. The VM install test runs with GitHub blocked, to prove it.
+3. The very last steps, in order:
+   a. Put the final report on the pulse with "FINAL REPORT" at the top. Wait for a block "## S-CLOSE" from Claude (cloud), who reads the report first.
+   b. Then, on this PC: remove the round's services, timers, linger, sudo and polkit rules, the deploy key and the round's working clones. Leave his real files, saves and apps alone.
+   c. Then, on GitHub: delete the pulse and remote branches. Main is left holding only the clean project and the tagged release.
+   d. Any step that needs his own hand (for example removing the deploy key from the repo's GitHub settings, if the run cannot) goes in a short "[you]" list at the end of the report.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S67): The owner (14:39): "make sure all boot-up errors and warnings, the ELF header stuff and all that, everywhere, every error and warning like that, is FULLY dealt with and NOT ignored. And keep Helium minimally focused, a nice design with a TUI feeling, but MINIMAL, with super contrasty lines."
+
+A. Zero ignored errors and warnings:
+1. Collect every error and warning, on his PC (read only) and in the VM from a fresh ISO install, at each of these points:
+   - firmware handoff;
+   - GRUB;
+   - the kernel (dmesg, journalctl -b -p warning);
+   - Plymouth;
+   - systemd (failed units, ordering cycles, deprecated settings);
+   - SELinux denials;
+   - login and the dwl session;
+   - the bar, the lock, Helium, the terminal and every shipped app at its first start;
+   - the Super+U update;
+   - shutdown.
+   That includes the "ELF header" messages: find exactly which file and which tool print them.
+2. Fix each one at its cause. Hiding a message is not a fix: no lowering log levels, no quiet flags, no 2>/dev/null, no masking units to silence them.
+3. Where the cause is outside our reach (a BIOS or firmware bug, an upstream package bug), prove it from the first-party source (the vendor's or the project's own docs or bug tracker). Record it in docs/known-messages.md: the exact line, its cause, the source link, and why it is harmless or what would fix it upstream. Put it in the final questionnaire too, so he decides with the facts.
+4. A check fails the build for any boot or session error or warning that is neither fixed nor in that file with its evidence. It runs on every VM install test (S60) and on the release ISO (S59).
+
+B. Helium: minimal, focused, TUI feeling, high-contrast lines:
+1. Strip it down to what he uses: no bookmark bar or side panels he did not ask for, no promos, no extra toolbar buttons, nothing on the new tab page but what earns its place. Do this with Helium's own settings, Chromium's documented enterprise policies and a theme. Check each option exists in the current Helium release, from Helium's own docs and repo that day (S48).
+2. The look follows the S57 design: flat surfaces, square where Helium allows it, the system fonts, and crisp 1 px lines that measure at least 7:1 against their background in both modes. Measure, don't eyeball.
+3. sa20e and S27 stand: no patched Helium build. If a part he would want cannot be done without one, give the evidence and put it in the final questionnaire as a question.
+4. Before and after screenshots in both modes for the final report. Widevine and screen-share audio must keep working; test them again after the change.
+
+## 2026-11-09 14:41 — in the plan: S61-S68
+CLAUDE (monitoring the run for the owner, S68): The owner (14:40): "improve the intensity and rigour of the performance tests."
+1. Method, written once in docs/performance.md:
+   - each measurement repeated: at least 10 runs, and 30 for anything under a second;
+   - warm-up runs thrown away, and cold and warm starts measured separately;
+   - report the median, the p95 (the slowest 1 in 20) and the spread, not one number;
+   - the same conditions every time, written down (mood, mode, what else was running);
+   - every metric gets a budget with its reason. A run fails if the median gets worse than the saved baseline by more than its noise.
+2. What gets measured:
+   - boot: firmware, loader, kernel and userspace (systemd-analyze, critical-chain), then login to a usable desktop;
+   - idle CPU, wake-ups and memory after login, and after 8 h (the S60 soak);
+   - first start and later starts of: the terminal, Helium, the launcher, the Super+U menu, quick settings, the lock, the greeter and the learning TUI;
+   - frame times at 144 Hz for the bar, the lock animations and the learning TUI's pixel art and animations (S63): no dropped frames, no flicker;
+   - the Super+U update's time and its rollback's time;
+   - disk use after install, and growth after a week of logs.
+3. Intensity: measured again under heavy load (a big compile, many Helium tabs, heavy disk I/O) to prove the desktop, the bar, input and the lock stay smooth. Spam tests for each launcher key: pressed 20 times fast, it must open one app, not 20.
+4. Safety: tests that need his real hardware (the GPU, 144 Hz) run on his PC only while it is idle and locked with none of his apps open. Never stop or close anything of his. Stop at once if he starts using it, or if a CPU or GPU temperature reaches its vendor's documented limit. All other tests run in the VM.
+5. Tools: only what Fedora's own repos ship, each checked against its own docs (S48); list any new ones in the report.
+6. The final report has a before and after table for every metric.
