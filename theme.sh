@@ -466,7 +466,9 @@ boot_and_console() {
   # the hem: five rows of the 48×24 wave tile in a quiet line colour, masked by a gradient
   # turned into an 8×8 ordered dither, enlarged ×GS and laid along the bottom
   HW=$(( ${MODE%x*} / GS + 1 )) HH=$((24 * 5))
-  magick -size "$MODE" "xc:#$INK_GROUND" \
+  python3 -B "$REPO_DIR/tools/grub-scene.py" "$GT/scene.png" "$((${MODE%x*} / GS))" "$((MH / GS))" \
+    "$INK_GROUND" "$INK_SURFACE" "$INK_EDGE" "$INK_EDGE2" "$INK_ACCENT"
+  magick "$GT/scene.png" -scale "$((GS * 100))%" \
     \( -size "${HW}x$HH" "tile:$REPO_DIR/art/grub/pattern.xpm" \
        -colorspace gray -auto-level -colorspace sRGB +level-colors "#$INK_GROUND,#$INK_EDGE2" \
        \( -size "${HW}x$HH" gradient:black-white -ordered-dither o8x8 \) \
@@ -673,7 +675,7 @@ BOOT_FAILED=0
 # beside dwl's mark): --check counts that part as optional until one of these changes
 BOOT_MARK=/var/lib/fedokawaii/boot.failed
 boot_sum() {
-  { cat "$REPO_DIR/theme.sh" "$REPO_DIR"/art/grub/* "$REPO_DIR"/configs/setup/plymouth/sumi/* "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh"
+  { cat "$REPO_DIR/theme.sh" "$REPO_DIR/tools/grub-scene.py" "$REPO_DIR"/art/grub/* "$REPO_DIR"/configs/setup/plymouth/sumi/* "$REPO_DIR/configs/home/.config/fedokawaii/themes/dark/colors.sh"
     printf '%s\n' "$BOOT_MENU_SECONDS"; } 2>/dev/null | sha256sum | cut -d' ' -f1
 }
 run_boot() {   # boot_and_console in a subshell with errexit on; what it changed or found comes back

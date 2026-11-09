@@ -356,3 +356,4 @@ they break.
 | r28-m08c | the downloads tray's front one column (whole or its bottom pixel) on the 16 × 2 tray, the body every other column whole | tools/regress/downloads-fill.sh · tests/status/test_downloads.sh "the percent inside the mark" |
 | r28-dmon2a2 | a lesson day of Part 2 alone ("-" for Part 1, syllabus day 49 on): loaded, shown, finished by its one lesson | tests/content/test_lessons.sh "part 2 alone" · tests/content/test_learn.sh "part 2 alone" |
 | r28-dmon2a3 | the shipped course as text: every day's lessons in time, a term fence the Word box, a file fence its name over the code, a hint cut at a space, no fence raw | tests/content/test_learn.sh "the course as it ships" |
+| r28-su09 | boot-menu wallpaper scene | record: provisional, render only; GRUB view in a VM boot |

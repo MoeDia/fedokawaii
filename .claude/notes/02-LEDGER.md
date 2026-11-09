@@ -5174,3 +5174,4 @@ r28-sa31e: LK-2 VM proof run 7 held, EXIT 0 (/dev/shm/r28-sa31e7.log): both mood
 r28-sa31e2	done Mon 9 Nov 12:20: set LK2 posted in img/hi (picker.json checked: LK removed, LK2 added, 3 files present)
 r28-sa33	running 12:14 Mon 9 Nov: tools/vm-smoke.sh f45 as unit r28-sa33-vmsmoke, result in /dev/shm/r28-sa33/smoke.log (EXIT line at end); not yet judged
 r28-note-sb13	done Mon 9 Nov 12:14: parent closed; sb13a-m done, grep -L '^standard: 2' docs/lessons/wip/*.md is empty; sb13q (Helium password manager) stays blocked
+r28-su09	done Mon 9 Nov 12:58 (provisional): boot-menu wallpaper scene tools/grub-scene.py (moon, ridges) wired in theme.sh; verified only as a 1:1 composite render, not in GRUB; sa33 smoke finished 12:44, not yet judged
