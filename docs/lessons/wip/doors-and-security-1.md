@@ -1,0 +1,100 @@
+---
+id: doors-and-security-1
+title: Doors, and who may knock
+part: 1
+minutes: 13
+needs: [when-a-notice-asks]
+standard: 2
+software: fedokawaii r28
+---
+## remember
+```quiz
+q: Which command mends a program the desktop says is missing?
+a: fedokawaii repair
+```
+
+## example
+A list of everything on this PC that waits for a connection. ss prints it, and -tuln keeps it short.
+
+```keys
+Super+Return     a terminal opens
+ss -tuln         the programs that listen, each with its address and port
+```
+```output
+Netid  State   Local Address:Port
+udp    UNCONN  0.0.0.0:6881
+tcp    LISTEN  127.0.0.1:9696
+tcp    LISTEN  0.0.0.0:6881
+```
+
+## idea
+A connection arrives at a number, and the number says which program should answer.
+
+```term port
+a numbered door on one machine, from 1 to 65535; a program listens at it
+```
+```term firewall
+the rules that decide which connections from outside may reach a door
+```
+
+Most doors here are shut. 6881 is open to the internet for torrents. Other doors, such as LocalSend's 53317, are open only to the private network at home. A program such as Prowlarr listens only on 127.0.0.1, an address that means this machine alone, so nobody outside can reach it.
+
+## exercise
+Warm-up: Predict first. A program listens on 127.0.0.1:9696. Can a phone on your home network reach it?
+
+Real: Press [[Super+Return]]: a terminal opens. Type ss -tuln and press [[Enter]]. Read the Local Address column. Find a line that starts with 127.0.0.1. Find a line that starts with 0.0.0.0. Which of the two can another machine reach, if the firewall lets it through?
+
+Stretch: Pick one listening port from the list. Find out which program owns it with ss -tulnp. Say whether you expected it, and what you would do if you did not.
+
+```hint
+127.0.0.1 is this machine talking to itself. 0.0.0.0 means every address, so the network too.
+```
+```hint
+Warm-up: no. Real: only 0.0.0.0, and the firewall must also allow its port. For the stretch, the p option adds the program name. An unknown program on an open door is a reason to look at once.
+```
+
+## check
+```check
+ask: Which program here listens only on 127.0.0.1 and so cannot be reached from outside?
+answer: Prowlarr
+proof: grep -q 'Prowlarr, Ollama and the rest listen on this machine only' docs/fedokawaii-guide.md
+```
+
+## behind
+A firewall is a list of rules in the kernel. A connection from outside is checked against it before any program sees it, and a door with no rule gets silence. This desktop has two lists, one for the whole internet and one for private addresses. The second is a little more open, because your own devices live there.
+
+```picture
+<svg viewBox="0 0 440 100" role="img" aria-label="the internet reaches only port 6881; the home network also reaches LocalSend; this machine reaches all">
+<g data-step="1"><rect class="line" x="8" y="12" width="130" height="30" rx="2"/><text class="ink" x="73" y="32" text-anchor="middle">internet: 6881</text></g>
+<g data-step="2"><rect class="line" x="150" y="12" width="150" height="30" rx="2"/><text class="ink" x="225" y="32" text-anchor="middle">home: + 53317</text></g>
+<g data-step="3"><rect class="mark" x="312" y="12" width="120" height="30" rx="2"/><text class="mark" x="372" y="32" text-anchor="middle">here: 127.0.0.1</text></g>
+</svg>
+```
+
+Peek: the firewall's own view of the open ports.
+
+```peek
+sudo firewall-cmd --zone=public --list-ports
+```
+
+## mistakes
+- Thinking a closed door means a safe program: keep both the firewall and updates.
+- Opening a door to test something and leaving it open.
+- Reading 0.0.0.0 as nothing: it means every address.
+
+## quiz
+```quiz
+q: What is a numbered door on a machine called?
+a: a port
+q: Which address means this machine alone?
+a: 127.0.0.1
+q: Which command lists what listens?
+a: ss -tuln
+```
+
+## next
+Next: keeping a system healthy over time, and the notices that ask for you.
+
+## checked
+- firewalld, 2.4: https://firewalld.org/documentation/
+- ss(8) of iproute2, 6.17: https://man7.org/linux/man-pages/man8/ss.8.html
