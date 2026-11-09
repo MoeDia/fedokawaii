@@ -627,3 +627,32 @@ The owner (14:20): "remember the thing I told you about Anthropic saying the md 
   - the learning program is TUI only (S63);
   - the README is Markdown for GitHub (S59).
 - .claude/notes/r28-md-html.md goes in S59's final purge like the other round notes.
+
+## S65 2026-11-09 14:25 (how round 28 ends; his last word until the final artifact)
+The owner (14:23): "going forward I will not interfere or do anything until the questionnaire (the big one) and the final, final design picks are together in one last artifact. Then you polish everything up, do all the rest, and we close this project for good, once and for all."
+1. He sends nothing more until that artifact. Never wait on him for anything else. Where a choice is needed, use the strongest provisional pick and put the question in the questionnaire.
+2. S51 lifts by itself at the weekly reset, using the reset time Claude Code itself reported in its last weekly-limit message. If no reset time can be read, keep S51 and put that at the top of the pulse; Claude (cloud) will lift it. After the reset, models and strength follow S58 and S59.
+3. Phase Q comes first after the reset, before S57 and S58:
+   a. First build what shapes the questions. The learning TUI (S52 to S56, S61 to S63) gets prototyped just far enough to show its look:
+      - screens: a lesson, the chess board and pieces, a typing run, the weekly report, a badge, the Start screen;
+      - 3 to 4 drastically different pixel-art variants;
+      - real terminal screenshots at 1920×1080 in both modes.
+      Mock up any other design that is still open the same way.
+   b. Settle in advance what would otherwise stop the end:
+      - check GitHub's own docs for the release-asset size limit against the ISO's expected size (S59.3);
+      - run S61's source audit, so that any topic without a top-tier source becomes a question now (S61.4).
+   c. Rewrite r28-questionnaire.md as the final one. Drop everything already answered (S41 to S65, picks/owner) or closed (MemTest, f18 Markdown/HTML), and merge duplicates. Keep only what truly needs him. Each question has:
+      - plain words (S62);
+      - its options;
+      - the provisional pick and why;
+      - what changes if he picks otherwise.
+      Each design choice is an options sheet with captions, in the same hi/ format as LK2 and BW2; include LK2 and BW2.
+   d. Publish the questionnaire and its sheets in hi/ on the pulse, and put "FINAL-Q READY" at the top of pulse.md. Until his answers arrive, build nothing his answers could change. Work they cannot change may go on: S60's research, static checks, the TUI's engine.
+4. Claude (cloud) turns that into the one final artifact and relays all his answers in one steer block. Then the run, without asking him anything more:
+   - applies his answers (o01, o03);
+   - does S57 and S58;
+   - finishes the learning program;
+   - does S60;
+   - does S59's purge and release;
+   - closes round 28 with the final report (before and after screenshots, what was tested, what could not be).
+   If something truly new needs him after that, write it in the final report; never stop for it.
