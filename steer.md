@@ -457,3 +457,6 @@ The owner (13:40) replaces S50.A and S51.4's learning ideas with one fundamental
 4. Built on research, not taste: before building, a proper research pass on the science of learning and skill building (spaced and interleaved practice, retrieval, deliberate practice, desirable difficulty, cognitive load, habit formation, motivation, chess and typing training), first-party papers and their findings cited in docs/research/, then the program's rules derived from them.
 5. "Learn this system" means an orientation to the learning apps themselves: what the achievements and badges are, what to click and why, what to expect in the curriculum, how to move around, taught the same calm way.
 6. Still minimal, guided, self-contained (no web search needed), with the calm pixel-art game feel (S51.4).
+
+## S53 2026-11-09 13:45
+The owner (13:41): in the dark mode, right now, the CPU cooler's display still shows a static "99". c1b's "assumed: dark" is wrong; S26 is not solved. Keep it open and first in line after the weekly limit resets (S51): the guided kawa-cooler-test he runs once, then the first method that truly blanks it becomes the dark mode's off path, restored on the way back.
