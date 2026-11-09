@@ -491,7 +491,8 @@ BOOT_ARGS=(rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=false v
 # itself now — in the boot image, it loads early
 # shellcheck disable=SC2034  # (setup.sh and verify.sh read it)
 BOOT_ARGS_GONE=(plymouth.use-simpledrm)
-# an AMD card's: LACT's clocks, voltages and fan curves need OverDrive (bit 14), which amdgpu
+# an AMD card's: LACT's clocks, voltages, power cap and (RDNA3 and later, as the RX 9060 XT)
+# its fan curves need OverDrive (bit 14; LACT docs/Overclocking-(AMD).md, read 10 Nov 2026), which amdgpu
 # leaves off: its default mask (0xfff7bfff) plus that bit. Not 0xffffffff — that also switches
 # on GFX DCS (bit 19), which amdgpu keeps off as unstable (flicker, hangs on some cards).
 # (setup.sh puts it on every boot entry, verify.sh checks this exact value)

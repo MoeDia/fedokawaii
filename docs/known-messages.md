@@ -4,8 +4,8 @@ Lines that appear on this PC's boot and are not ours to fix. Each one has the ex
 cause, the first-party source and why it is harmless. Collected from dmesg of the boot of
 Sun 8 Nov 2026 (kernel 7.2.13-200.fc44), see `.claude/notes/r28-s67-inventory.md`.
 Source links are the Linux tree on GitHub (`torvalds/linux`, master, read Tue 10 Nov 2026).
-Lines that are ours (amdgpu Overdrive, mako options, the portal and i2c errors) are not here:
-they are fixed or explained under s67d.
+Lines that are ours (mako options, the portal and i2c errors) are not here: they are fixed
+under s67d. One of ours stays on purpose and is listed here: amdgpu's Overdrive notice.
 
 | Exact line | Cause | Source | Why harmless |
 |---|---|---|---|
@@ -14,3 +14,4 @@ they are fixed or explained under s67d.
 | `workqueue: name exceeds WQ_NAME_LEN. Truncating to: hdmi_frl_status_polling_workque` | The amdgpu HDMI FRL polling workqueue has a name longer than the workqueue limit. | `kernel/workqueue.c` (`pr_warn_once("workqueue: name exceeds WQ_NAME_LEN. Truncating to: %s\n")`); the name comes from amdgpu's DC code (`hdmi_frl` in `drivers/gpu/drm/amd/display/`) | The name is cut; the queue works. Printed once; fixed upstream only by a shorter name. |
 | `block nvme0n1: No UUID available providing old NGUID` | The drive reports a namespace identifier (NGUID) but no UUID, so the kernel uses the old identifier. | NVMe host driver, `drivers/nvme/host/`. The text is not in `core.c` at master any more (checked by search), so this kernel's exact file is not confirmed. | An informational note about the drive's identifiers. Disk names and mounts use filesystem UUIDs, not this one. |
 | `BTRFS … scrub: checksum error …` (3 files) | Real data errors found by our scrubs, not boot noise. | btrfs scrub output, `journalctl -k` | Not harmless: tracked in the r28 scrub rows and never filtered. |
+| `amdgpu: Overdrive is enabled, please disable it before reporting any bugs unrelated to overdrive.` (taints the kernel, bit 2 `S`) | **Ours, kept on purpose**: `AMDGPU_ARG=amdgpu.ppfeaturemask=0xfff7ffff` (`lib/common.sh`), amdgpu's default mask plus OverDrive (bit 14). | LACT `docs/Overclocking-(AMD).md` (github.com/ilya-zlobintsev/LACT, read Tue 10 Nov 2026): OverDrive is required for clocks and voltages, a power cap above default, and fan control on RDNA3+. The RX 9060 XT is RDNA4. | Without it LACT cannot set this card's fan curve. The taint is expected: `fedokawaii-report` BOOT-24 and GPU-05 allow exactly this line and bit, nothing else. When reporting an amdgpu bug, boot once without the argument. |
