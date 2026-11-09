@@ -424,3 +424,20 @@ The owner (12:58), about Claude telling him herdr had no GUI from an out-of-date
 ## S49 2026-11-09 13:10
 1. herdr (S47.C), a correction to my wording "prefer the desktop app": he asked for the better option by research, and his standing rule is TUI before GUI where it is lighter and does the job. So weigh both on evidence (what the app adds that he would use, against memory, CPU, start time and stability on dwl) and keep the better one; write the reasons plainly.
 2. triad (o06): it stays waiting for his word; do not start it. When he gives it, triad must fit everything decided in this round: no self-updating (S47: its updates only through Super+U's 3-month update), first-party facts only (S48), the never-again checks (S45), the lesson standard (S35/LF) for its Part 1 lesson. The row's "self-updating" is replaced by that.
+
+## S50 2026-11-09 13:25
+The owner (13:21): "spend a little more time polishing and improving the whole system extra at the end, on top of everything, and focus on making the experience better for a human: understand me better; improve the lessons even more, learning is critical; add things to the learning experience that make it less overwhelming and easier to do daily."
+Plan it as the last block before the final purge (after S45's sweep, S47 and the ISO), with a fixed budget of about 4 hours, ending well before Tue 04:30. Opus judges, sonnet builds.
+A. Learning, daily and calm (he is a slow, example-first learner; S18-S25 still hold):
+   1. "Learn today" (one launcher entry and one key): opens ONLY today's session, everything ready (the dojo terminal in the right folder, the editor open on the exercise file, the test runnable with one key). The full syllabus stays hidden unless he asks.
+   2. Today's session has one fixed shape of about 30 minutes: a short review (spaced cards, at most 10 minutes), one new bite (a lesson cut into 5-15 minute bites, each with a clear stopping point), one small practice. A "light day" choice: reviews only, 5 minutes.
+   3. Missed days never pile up: reviews capped per day (about 15), the rest spread over the next days; no "you are behind" messages anywhere.
+   4. Kind progress: a week counts as good at 4 or 5 days of 7; no streak that breaks and shames; a calm map of where he is and what comes next; small pixel-art badges in the theme at real milestones (a track's first project, a part finished), nothing noisy.
+   5. Stuck help: one key gives the next layered hint and notes where he got stuck; that spot comes back in the next day's review. One "say it in your own words" line at the end of each bite (he types one sentence; it is kept with his notes).
+   6. Resume exactly where he stopped (the bite, the scroll position, the open files).
+   7. One gentle reminder at a time he chooses (default off until he sets it; it respects do-not-disturb and the dark mode).
+   8. Honest time estimates on every bite, measured by reading it aloud at a calm pace, not guessed.
+   9. The glossary one key away from any lesson; every definition box links to it.
+   A lesson (Part 1, first week) explains how to use all this in five minutes.
+B. The whole system, as a human uses it: a fresh-user walk in the VM and on the PC, done slowly, as someone who has never seen it: the first login, the launcher, every menu, the update button, Agents, the learning entry, the lock and the power menu. Note every moment of doubt: a word that is not plain, a step with no feedback, an error that does not say what to do next, a shortcut he cannot discover, an empty screen with no hint, anything slow. Fix each one; every error message in plain words with the next step; one key (Super+/) shows the shortcuts that matter on the current screen. Each fix keeps S45's measured alignment and gets a never-again row.
+C. Report to him plainly at the end: what changed for him day to day, with two or three before/after screenshots.
