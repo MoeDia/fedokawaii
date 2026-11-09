@@ -582,3 +582,39 @@ The owner (14:15): "put high emphasis on super clear wording and the best langua
    - a step with no example.
 5. Fresh-reader test: a separate pass reads every lesson as a complete beginner, cold, and marks every sentence it had to read twice. Each marked sentence is rewritten and re-tested until none are left. The same goes for chess and typing instructions, the weekly report, the badges and the "learn this system" orientation.
 6. S56's zero-defect gate and S60's re-check include these wording checks.
+
+## S63 2026-11-09 14:18 (owner decisions; the learning part is a must)
+The owner (14:17): "make the whole learning experience coherent and consistent, fully TUI. Ditch any other format, PDF, HTML, etc. A full, solid TUI experience that supports everything. And herdr: I thought about it; stick to the TUI version. I prefer TUI: best performance and visually super pleasing."
+
+A. Learning is TUI only (this replaces every PDF, HTML or browser part of S52 to S56):
+1. One terminal app holds everything:
+   - Start learning;
+   - the lessons;
+   - chess;
+   - typing;
+   - the weekly report;
+   - badges;
+   - progress;
+   - the "learn this system" tour;
+   - the guide and its screenshots.
+   It has one layout, one set of frames, one key map and one glossary. Super+Q closes it at any point, and it resumes exactly where he left off.
+2. The Balatro-like pixel-art feel stays, made inside the terminal:
+   - truecolor and Unicode half-block characters (every terminal shows these);
+   - the terminal's graphics protocol (sixel or kitty) only where the system's own terminal supports it according to its own docs (S48);
+   - otherwise a block-character fallback that looks finished, not broken.
+   The owner (14:18): "make the TUI support images and pixel art and all that within the terminal, as best you can." So go to the best the terminal allows:
+   - real images and pixel-art sprites through the graphics protocol;
+   - crisp scaling, with no blurring of pixel art;
+   - small animations where they help (piece moves, badge reveals, typing combos), always smooth and never in the way of input;
+   - images and sprites that match the S57 design.
+   Measure frame time, and check that nothing flickers or tears.
+3. It works with the keyboard alone. It is measured in both modes and every mood, and at the smallest supported window size. When the window is too small it shows a clear, styled "make the window bigger" screen, not a broken layout. Startup time is measured and kept fast.
+4. The TUI library is chosen by evidence from its own docs: latest release, maintained, fast. Prefer what the project already ships. Record the choice and the reasons in docs/research. Any new dependency is listed in the report.
+5. S58 cleanup: every PDF, HTML and browser piece of the learning program is deleted, along with its files, settings, docs and code. A check fails if any of it is still referenced. The repo README (S59) stays Markdown, because it is for GitHub, not the learning program.
+6. S56 (zero defects), S60 (break-it) and S62 (wording) all apply to the TUI.
+
+B. herdr: TUI, final (this replaces S49's "chosen by evidence"):
+- Keep herdr's TUI at its latest release (S46/S47).
+- Remove the GUI app if it was installed: its files, launcher entries and docs (S58).
+- Theme the TUI in the system design (S57), using only what herdr's own docs say it supports.
+- Measure it in both modes.
