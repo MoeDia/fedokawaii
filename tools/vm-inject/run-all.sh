@@ -318,7 +318,7 @@ toolkit_good() {   # (its real torture suite in the VM's fake machine; the run t
   local a=(systemd-run --quiet --wait --collect --unit=fk-inject-press -p SELinuxContext=system_u:system_r:unconfined_service_t:s0 --setenv=FEDOKAWAII_ORIGIN=file:///tmp/fk-origin.git --setenv=FK_TERM=dumb /usr/bin/bash /usr/local/lib/fedokawaii/setup.sh --update)
   local s=$SECONDS; run "sudo ${a[*]} >/tmp/press.out 2>&1; echo \$? >/tmp/press.rc" >>"$log" 2>&1
   press_words
-  run 'cd /var/lib/fedokawaii; for f in toolkit-release update/toolkit-red update/toolkit-moved; do echo "== $f"; sudo cat $f; done; echo "== check log"; sudo tail -20 update/toolkit-check.log; echo "== press"; tail -40 /tmp/press.out' >"$out/toolkit-evidence" 2>&1
+  run 'cd /var/lib/fedokawaii; for f in toolkit-release update/toolkit-red update/toolkit-moved; do echo "== $f"; sudo cat $f; done; echo "== check log"; sudo grep -an "FAIL\\|not ok\\|✘\\|Killed\\|rc=" update/toolkit-check.log | tail -20; sudo wc -l update/toolkit-check.log; sudo tail -20 update/toolkit-check.log; echo "== press"; tail -40 /tmp/press.out' >"$out/toolkit-evidence" 2>&1
   ok_if 'run "test -e /usr/local/lib/fedokawaii/RELEASE-MARK" && [[ $(run "sudo cat /var/lib/fedokawaii/toolkit-release") == v2099.1.2 && $(v fk-inject-a) == 1.1 && $(report) == *"fedokawaii v2099.1.2"* ]]' "a good release: checked, installed, the run from it in $((SECONDS - s)) s: $(report)"
 }
 # ── a held package with a security advisory (row 34) ─────────────────────────────────────────
