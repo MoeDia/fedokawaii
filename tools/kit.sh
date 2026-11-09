@@ -76,6 +76,13 @@ home_from_tree() {
   for b in "$tree"/bin/*; do
     [[ $b != *.built && -e $h/.local/bin/${b##*/} ]] && ln -sfn "$b" "$h/.local/bin/${b##*/}"
   done
+  # (the stand-ins the tree builds nothing for — lazygit, bluetui, satty: a #!/bin/sh that only echoes
+  # a version — become the installed program, else lazygit's window shut at once)
+  for b in "$h"/.local/bin/*; do
+    [[ -f $b && ! -L $b && $(stat -c %s "$b") -lt 200 && -x $HOME/.local/bin/${b##*/} ]] || continue
+    [[ $(sed -n 1p "$b") == '#!/bin/sh' ]] && ! grep -qv -e '^#!/bin/sh$' -e '^echo ' "$b" \
+      && ln -sfn "$HOME/.local/bin/${b##*/}" "$b"
+  done
   # (the tree's home has its own empty nvim folder from theme.sh: a link beside it reached nothing,
   # and the editor had neovim's default colours)
   [[ -d $HOME/.local/share/nvim ]] && rm -rf "$h/.local/share/nvim" && ln -s "$HOME/.local/share/nvim" "$h/.local/share/nvim"

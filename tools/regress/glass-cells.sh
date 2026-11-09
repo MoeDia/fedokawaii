@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/regress/glass-cells.sh — never again black areas around the text (bug 2, r27-21-bug2: "the notes while typing
 # you can see black areas", cells naming the ground's colour drawn opaque under a see-through terminal): each
-# program in a real foot over a white wallpaper, in the see-through ground as the desktop has it: not one
+# program in a real foot over a white wallpaper (neovim the one solid, r28-f24), in the see-through ground as the desktop has it: not one
 # cell of the program's may show the theme's ground opaque — everything the ground's colour is the glass.
 #   bash tools/regress/glass-cells.sh [KIT OPTION…]
 # Exit 0 held · 1 broken (each said) · 2 the kit could not run
@@ -11,6 +11,8 @@ out=$(mktemp -d /dev/shm/regress-glass.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 cat >"$out/play.sh" <<'PLAY_END'
 panel; nap 0.5
+# a glass the picture can tell from opaque: at theme.sh's 0.99 the light ground over white rounds back to itself
+printf '[colors-dark]\nalpha=0.9\n[colors-light]\nalpha=0.9\n' >"$HOME/.local/state/fedokawaii/foot-glass.ini"
 mkdir -p "$HOME/dojo/demo"; (cd "$HOME/dojo/demo" && git init -q && echo x >a && git add a && git -c user.name=t -c user.email=t@t commit -qm first)
 printf 'a line of notes\nand another\n' >"$HOME/page.md"
 pkill -x -P "$PPID" swaybg 2>/dev/null
@@ -61,6 +63,11 @@ for f in sorted(glob.glob(os.path.join(d, "*.png"))):
     h, w_ = 10, 8
     full = i[h:, w_:] - i[:-h, w_:] - i[h:, :-w_] + i[:-h, :-w_] == h * w_
     n = int(full.sum())
+    if os.path.basename(f) == "nvim.png":
+        # neovim's ground is solid while it runs (r28-f24: code is read, not looked through)
+        if not n:
+            bad.append("nvim: the see-through ground while neovim runs (r28-f24: solid)")
+        continue
     if n:
         ys, xs = np.nonzero(full)
         bad.append(f"{os.path.basename(f)[:-4]}: an area of the opaque ground at x {xs.min()}, y {ys.min()} of the window")
@@ -70,4 +77,4 @@ sys.exit(1 if bad else 0)
 PY_END
 done
 ((fail)) && exit 1
-echo "glass-cells: held — notes, neovim, yazi, the repositories, the clipboard, lazygit, btop and the prompt: no cell of the opaque ground, both themes"
+echo "glass-cells: held — notes, yazi, the repositories, the clipboard, lazygit, btop and the prompt: no cell of the opaque ground, neovim solid (r28-f24), both themes"
