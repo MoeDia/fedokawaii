@@ -554,6 +554,35 @@ PY
 )
   eq "$out" "way ok" "$t"
 done
+case_ "the Game Boy's 4 shades (LK-2): the screen exactly 4 colours, the scene only those + the case (ground) + one bezel; every strip only the screen's 4, each pixel opaque or clear"
+for t in dark light; do
+  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
+import pathlib, sys
+import numpy as np
+from PIL import Image
+d = pathlib.Path(sys.argv[1])
+kv = {}
+for line in open(d / "lock-scene.txt"):
+    w = line.split("#")[0].split()
+    if w: kv.setdefault(w[0], []).append(w[1:])
+cols = lambda a: {tuple(c) for c in a.reshape(-1, a.shape[-1]).tolist()}
+sc = np.asarray(Image.open(d / "lock-scene.png").convert("RGB"))
+shades = cols(sc[63:207, 160:320])
+assert len(shades) == 4, f"the screen has {len(shades)} colours"
+case = tuple(int(kv["ground"][0][0][i:i + 2], 16) for i in (0, 2, 4))
+rest = cols(sc) - shades - {case}
+assert case not in shades and len(rest) == 1, f"outside the screen: {len(rest)} colours besides the case"
+for f in sorted(d.glob("lock-*.png")):
+    if f.name in ("lock-scene.png", "lock-map-shiro.png"): continue
+    a = np.asarray(Image.open(f).convert("RGBA"))
+    assert set(np.unique(a[..., 3]).tolist()) <= {0, 255}, f"{f.name}: a pixel half see-through"
+    seen = cols(a[a[..., 3] == 255][:, :3])
+    assert seen <= shades, f"{f.name}: {len(seen - shades)} colours outside the 4"
+print("shades ok")
+PY
+)
+  eq "$out" "shades ok" "$t"
+done
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
 grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
 grep -q 'sscanf(line, "walk %d %d %d %d %d %d %d %d"' "$m" && grep -q 't < S.kms && f < 0.3 ? MIN(k + 1, S.kd) : k;' "$m" && grep -q 'g_timeout_add(1000 / 60, way_tick, NULL);' "$m" && _ok || _no "the module never walks through the gate"
