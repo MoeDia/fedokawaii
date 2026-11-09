@@ -16,9 +16,9 @@ has "$gone" " plymouth.use-simpledrm " "an entry that still has it keeps its bla
 lacks "$args" "plymouth.use-simpledrm" "it is back on the entries"
 item "r24-2 r25-7 r26-fu-5" "${#BOOT_ARGS[@]} arguments, simpledrm off, plymouth.use-simpledrm taken off every entry"
 
-case_ "the boot menu: hidden unless asked for, its countdown in our own ink"
+case_ "the boot menu: shown 5 s at every start (S33.1), its countdown in our own ink"
 s=$(sed -n 's/^BOOT_MENU_SECONDS="\([0-9]*\)".*/\1/p' "$REPO/fedokawaii.conf")
-eq "$s" 0 "the menu shows at every boot"
+eq "$s" 5 "the menu is not the 5 s the owner asked for (S33.1, rb01)"
 hl=$(grep -E 'hl_c\.png' "$REPO/theme.sh")
 has "$hl" '$INK_ACCENT' "the countdown's fill is not the palette's"
 lacks "$(sed -n '/+ progress_bar/,/^    printf .+ label/p' "$REPO/theme.sh")" "orange"
