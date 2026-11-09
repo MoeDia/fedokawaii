@@ -554,3 +554,31 @@ The owner (14:12): "for the learning stuff, criticise every resource and use onl
 4. Every existing lesson is audited against this list. A lesson that rests on a rejected source is rewritten from a top-tier one or dropped. Where no top-tier source exists for a topic, say so and ask him; never fall back to a weaker one.
 5. Lessons are written in our own words with the source named. Bundle a source offline only where its licence allows; otherwise cite it. Never copy copyrighted text. Nothing pirated.
 6. S60's fact re-check and S56's zero-false-information gate both use this list.
+
+## S62 2026-11-09 14:16 (part of the learning program, S52 to S56 and S61; a must)
+The owner (14:15): "put high emphasis on super clear wording and the best language use for a human to learn; optimise the learning experience to the letter."
+1. Research the wording rules from top-tier sources only (S61). Candidates to check, not assume (S48):
+   - the plain-language standard ISO 24495-1;
+   - the US Federal Plain Language Guidelines;
+   - peer-reviewed work on how people learn from text and examples: cognitive load, worked examples, Mayer's multimedia principles, retrieval practice, spacing.
+   Write the rules you adopt, each with its source, into docs/research/learning-wording.md.
+2. His own standing preferences come first:
+   - simple, structured examples wherever possible;
+   - every hard word defined in plain, friendly words the first time it appears.
+3. Each lesson step:
+   - teaches one new idea;
+   - shows a concrete example before the rule;
+   - uses short sentences in the active voice;
+   - says the same thing with the same word every time (one glossary for the whole program);
+   - gets the learner doing something within the first minute;
+   - gives feedback on every answer that says why, not only right or wrong;
+   - when the learner makes a mistake, says what to try next.
+4. Checks that fail the build:
+   - a word used before it is defined;
+   - a term not in the glossary;
+   - two words for one idea;
+   - a sentence over the agreed length;
+   - a step with more than one new idea;
+   - a step with no example.
+5. Fresh-reader test: a separate pass reads every lesson as a complete beginner, cold, and marks every sentence it had to read twice. Each marked sentence is rewritten and re-tested until none are left. The same goes for chess and typing instructions, the weekly report, the badges and the "learn this system" orientation.
+6. S56's zero-defect gate and S60's re-check include these wording checks.
