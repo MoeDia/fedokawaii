@@ -386,3 +386,9 @@ o02 stays open: MemTest86+ overnight is still his option, and nothing here chang
 
 ## S43 2026-11-09 08:52
 The owner (08:51): "Give up the memtest idea, no need to." So: drop rm03 (no MemTest86+ boot entry; delete docs/memtest86plus-boot.md or mark it unused, and remove anything it added). Close o02 as his decision: memory at DDR5-4800, stressapptest and memtester (as root) clean; ram-check's 3 words noted as unexplained. No more memory tests in this round and no more mentions of the RAM to him. S42's ISO safeguards stay as written.
+
+## S44 2026-11-09 09:50
+Claude (monitor, 09:41 pulse: 329/364, ETA 16:20, his target 15:30):
+1. The model split went the wrong way again: last 6 h opus 661k output tokens, sonnet 61k, haiku 13k, after S38 and S40. So the row model column is not what decides it. Look at the command line the conductor/r28-nonstop uses for main's `claude -p` passes (--model, the settings file, an env var) and make sonnet the default for every pass; a pass runs opus only when its now-row's model column says opus (LK2, BW2, the ISO decisions, hard debugging). Log the before/after command line on a plan row. Do this first; it is the biggest speed-up left.
+2. Triage to 15:30 now: what must be done by then: su08 the ISO (S42 safeguards) and the VM install test, LK2, BW2, the lessons promoted (dmon2a3), the Lua and Part 3 lessons that are written, the questionnaire, the final purge. Everything else goes on the after-round-28 list with one line why, today, not at 15:00.
+3. m09: the regress kits need dbus-run-session (and whatever else) inside the VM: add it to the VM image or the kit runner; do not spend more than one pass on it before 15:30; if it does not fit, it goes on the after-list with the exact fix.
