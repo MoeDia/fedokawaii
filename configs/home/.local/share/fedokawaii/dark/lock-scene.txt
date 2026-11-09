@@ -1,12 +1,12 @@
 # lock-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p
 size 480 270
-ground 111119
+ground 181715
 plate 240 123 0   # (no gate strip: a plate of no size)
 marks 8 8 1   # lock-marks.png: a heart
 row 175 191 8 17
-mark 14173a 14173a 14173a
-caps 8a8fc8
-caret 14173a
+mark 111314 111314 111314
+caps 9a8767
+caret 111314
 words 227 241
 samurai 266 120
 says 166 167 148 18 4   # lock-says.png: who, caps, wrong, right

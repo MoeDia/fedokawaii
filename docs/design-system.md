@@ -641,8 +641,10 @@ the tiles of a group, 12 px between groups.
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
 - **Lock** (gtklock + kawa-lockmod; LK-2 "dmg", his pick S35, r28 sa31; `tools/build-lk2.py`, drawing and palettes
   from `tools/lk-options.py`). A 480 × 270 scene shown 4 × on 1080p, pixel for pixel, the Game Boy's case colour
-  round it (`ground`); nothing but the Game Boy screen in its middle, 160 × 144 (no clock, no date, no power, no LED:
-  S35, "Focus"). Four shades a mood, nothing else (dark: night indigo; light: the old green-grey). On it a torii, its
+  round it (`ground`), its bezel `edge` (dark) / `art_ink` (light); nothing but the Game Boy screen in its middle,
+  160 × 144 (no clock, no date, no power, no LED: S35, "Focus"). Four shades a mood, nothing else, each a token (S41,
+  `TOKENS` in build-lk2.py), lightest first, 0.18–0.27 apart in OKLab L: dark `text` `art_olive` `hi` `lo` (lamp-lit
+  sumi, `lo` a step under the case), light `view` `art_olive` `muted` `text` (paper, olive, sage, slate). On it a torii, its
   gate shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
   frames, out of step), on the dark the stars twinkling (`anim stars`, eight frames); the tanuki at the gate with his
   staff (`lock-samurai.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key

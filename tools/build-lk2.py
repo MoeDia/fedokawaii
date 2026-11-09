@@ -7,7 +7,9 @@ screen 160 × 144 in its middle, nothing else on the screen (no clock, date or p
                                 lock-says.png (his lines), lock-opens.png (the gate sliding open), lock-walk.png (the
                                 view walking through, the open gate and what lies beyond it above)
     build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
-Drawing and palettes from tools/lk-options.py (the option he picked), the scene re-centred."""
+Drawing from tools/lk-options.py (the option he picked), the scene re-centred; the colours the theme's own
+(S41, "fits the theme colors perfectly"): the four shades, the case and the bezel are tokens of
+tools/wada-palette.py (TOKENS below), the shades lightest to darkest, a step of 0.18-0.27 in OKLab L each."""
 import importlib.util
 import pathlib
 import sys
@@ -19,6 +21,19 @@ sys.dont_write_bytecode = True
 _spec = importlib.util.spec_from_file_location("lk", pathlib.Path(__file__).with_name("lk-options.py"))
 lk = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lk)
+_spec = importlib.util.spec_from_file_location("wada", pathlib.Path(__file__).with_name("wada-palette.py"))
+wada = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(wada)
+
+# the Game Boy's four shades (0 the lightest) and its case and bezel, as the theme's tokens. OKLab L:
+# dark  text .86, art_olive .63, hi .36, lo .18 (lamp-lit sumi; lo a step under the case: the screen sits deeper)
+# light view .95, art_olive .72, muted .49, text .25 (paper, olive, sage, slate: the old green-grey, from the theme)
+TOKENS = {"dark": dict(s=("text", "art_olive", "hi", "lo"), case="ground", bezel="edge"),
+          "light": dict(s=("view", "art_olive", "muted", "text"), case="ground", bezel="art_ink")}
+_P = wada.palette()[0]
+for _m, _t in TOKENS.items():
+    lk.PAL2[_m] = dict(lk.PAL2[_m], s=tuple(_P[_m][k] for k in _t["s"]), case=_P[_m][_t["case"]],
+                       bezel=_P[_m][_t["bezel"]])
 
 SW, SH = 480, 270
 GX, GY = 160, 63                       # the Game Boy screen's top-left, centred
