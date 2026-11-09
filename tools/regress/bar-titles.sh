@@ -44,7 +44,7 @@ for th in dark light; do
   fibre=$HOME/.config/fedokawaii/themes/$th/kami-fibre.png
   [[ " ${kit[*]} " == *" --repo-art "* ]] && fibre=$here/../../configs/home/.config/fedokawaii/themes/$th/kami-fibre.png
   want=$(python3 -I "$here/shots.py" bar "$out/$th/empty.png" "$fibre" | grep '^rows ') || { echo "bar-titles: no bar measured" >&2; exit 2; }
-  [[ $want == "rows 0+3 3+1 4+20 24+1 25+1 26+1" ]] || { echo "bar-titles ($th): the empty bar's $want" >&2; fail=1; }
+  [[ $want == "rows 0+4 4+1 5+30 35+1 36+1 37+1 38+1" ]] || { echo "bar-titles ($th): the empty bar's $want" >&2; fail=1; }
   for n in w p; do for i in "${!titles[@]}"; do
     w=window; [[ $n == p ]] && w="what plays"
     got=$(python3 -I "$here/shots.py" bar "$out/$th/$n$i.png" "$fibre" | grep '^rows ')
@@ -59,4 +59,4 @@ for th in dark light; do
   done; done
 done
 ((fail)) && exit 1
-echo "bar-titles: held — 27 rows, the clock and the far tile in their place, under Arabic, emoji, Thai, Japanese, plain and over-long titles, a window and what plays, both themes"
+echo "bar-titles: held — 39 rows, the clock and the far tile in their place, under Arabic, emoji, Thai, Japanese, plain and over-long titles, a window and what plays, both themes"

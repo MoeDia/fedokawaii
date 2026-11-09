@@ -9,8 +9,9 @@
                                more side by side): "X Y W H" each, left to right, in the region
   shots.py centre SHOT X Y     the colour there: rrggbb
   shots.py differ A B X,Y,W,H  whether the two shots differ in that region (exit 0) or not (1)
-  shots.py middle SHOT Y       the bar's middle group (the date's): its ink's left and right
-                               edge on row Y, and its centre ×2 (whole numbers: 1920 = 960)
+  shots.py middle SHOT Y       the bar's middle group (the date's: ink around 960, gaps 40 px at
+                               most): its ink's left and right edge on row Y, and its centre ×2
+                               (whole numbers: 1920 = 960)
   shots.py edges SHOT Y X0 X1  the first and the last pixel on row Y, between X0 and X1, that is
                                not the ground (a frame's two hairlines), and their centre ×2
   shots.py bar SHOT FIBRE      the bar measured (docs/design-system.md §8): a line per tile — its
@@ -306,7 +307,15 @@ def main(argv):
         mid = [i for i in ink if 640 <= i < 1280]          # (the middle third: the date's group)
         if not mid:
             sys.exit("shots: no middle group on that row")
-        print(mid[0], mid[-1], mid[0] + mid[-1] + 1)
+        # (the group is the ink around 960 with no gap over 40 px: a long title's tile reaching into
+        # the middle third, 128 px or more away from the clock's rods, is not the clock)
+        k = min(range(len(mid)), key=lambda j: abs(mid[j] - 960))
+        a = b = k
+        while a > 0 and mid[a] - mid[a - 1] <= 40:
+            a -= 1
+        while b < len(mid) - 1 and mid[b + 1] - mid[b] <= 40:
+            b += 1
+        print(mid[a], mid[b], mid[a] + mid[b] + 1)
     elif cmd == "edges":
         row = load(argv[2])[int(argv[3])]
         x0, x1 = int(argv[4]), int(argv[5])
