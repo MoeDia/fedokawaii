@@ -72,8 +72,8 @@ copy
 same
 has "$(python3 -c 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).size)' "$REPO/configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png")" "(640, 360)"
 [[ $(cd "$REPO/configs/home/.local/share/fedokawaii" && echo */lock-map-*) == dark/lock-map-shiro.png ]] && _ok || _no "a lock map besides shiro is still there"
-case_ "the old lock's builders write nothing shipped: build-lock.py and build-ink.py want --out, build-samurai.py --preview"
-for t in build-lock build-ink build-samurai; do
+case_ "the old lock's builders write nothing shipped (build-lock.py and build-heads.py retired, d1d): build-ink.py wants --out, build-samurai.py --preview"
+for t in build-ink build-samurai; do
   (cd "$REPO" && python3 -B "tools/$t.py") >"$TMP/log" 2>&1 && _no "$t.py ran with no folder" || has "$(cat "$TMP/log")" "required"
 done
 

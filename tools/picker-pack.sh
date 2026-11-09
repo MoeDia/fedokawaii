@@ -18,15 +18,8 @@ walls() {
   pack wall "$HOME/.local/share/fedokawaii/wallpapers/light/paper-plane.src" "$W/wall-light.png"
 }
 
-# the play of the power dialog's two states (its systemctl a stand-in, as tools/regress/power-dialog.sh)
-power_play() {
-  cat >"$W/power.sh" <<'PLAY'
-mkdir -p "$KIT_OUT/stub"; printf '#!/bin/sh\n' >"$KIT_OUT/stub/systemctl"; chmod +x "$KIT_OUT/stub/systemctl"
-export PATH=$KIT_OUT/stub:$PATH
-panel; ready
-setsid -f kawa-power; nap 1.2; shot power-rest
-key Right Right Right Right; nap 0.5; key Return; nap 0.15; shot power-armed
-PLAY
+# the play of the books' page
+books_play() {
   cat >"$W/books.sh" <<'PLAY'
 panel; warm; nap 1.5
 chord logo r; nap 3; shot books
@@ -37,13 +30,12 @@ stills() {
   walls
   [[ -f $W/lock/light-3.png ]] || python3 -B "$here/lock-options.py" render "$W/lock"
   pack lock "$W" "$HI"
-  power_play
+  books_play
   # the mocks' words and the throw-away prompt font
   python3 -B "$here/prompt-options.py" gen "$W/prompt"
   pdftoppm -f 1 -l 1 -singlefile -png -r 72 <(magick -size 595x842 xc:white pdf:-) "$W/cover"
   local m n f o
   for m in dark light; do
-    kit --theme "$m" --wall "$W/wall-$m.png" --out "$W/$m" --time 150 --play "$W/power.sh" bar play || return 1
     kit --theme "$m" --wall "$W/wall-$m.png" --out "$W/$m" system || return 1
     kit --theme "$m" --wall "$W/wall-$m.png" --out "$W/$m" --time 60 --play "$W/books.sh" play || return 1
     pack window "$W" "$W/$m/system.png" "$HI/h1-0-$m.png" "$m"
@@ -63,7 +55,6 @@ stills() {
     done
   done
   pack bar "$W" "$HOME/.cache/claude-fontpick/jf" "$HI"     # (Shinonome 16, kept there since the font trials)
-  pack power "$W" "$HI"
   bash "$here/helium-options.sh" "$W/helium-sheet.jpg" && pack helium /dev/shm/r28/f15/run "$W" "$HI"
 }
 

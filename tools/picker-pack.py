@@ -5,7 +5,6 @@ of the real wallpaper. tools/picker-pack.sh makes the shots and calls this. No d
     python3 tools/picker-pack.py wall SRC OUT           # the picture cropped to cover the screen, as swaybg shows it
     python3 tools/picker-pack.py lock WORK HI           # e-*
     python3 tools/picker-pack.py bar WORK FONTDIR HI    # f-*
-    python3 tools/picker-pack.py power WORK HI          # g-*
     python3 tools/picker-pack.py window WORK SHOT HI/NAME MOOD   # the window in SHOT, what differs from the wall, with air
     python3 tools/picker-pack.py helium RUN WORK HI     # i-*
     python3 tools/picker-pack.py motion REC HI SET N MS CROP  # SET-N-dark.mp4 and .png from a recording of a whole screen
@@ -90,34 +89,6 @@ def bar(work, fontdir, hi):
             save_png(strip, f"{hi}/f-{n}-{m}.png")
 
 
-def power(work, hi):
-    P = tool("power-options")
-    work = pathlib.Path(work)
-    W, H = P.CELL
-    x0, y0 = 960 - W, 540 - H // 2                  # rest and second press side by side, the wall running on under both
-    for m in MOODS:
-        rest, armed = (Image.open(work / m / f"power-{s}.png").convert("RGB") for s in ("rest", "armed"))
-        # (the dim as the real dialog's: the shot's own ratio to the wall, read in a corner)
-        w = wall(work, m)
-        sample = (200, 200, 400, 300)
-        a, b = rest.crop(sample).resize((1, 1), Image.BOX).getpixel((0, 0)), w.crop(sample).resize((1, 1), Image.BOX).getpixel((0, 0))
-        dim = sum(a) / max(1, sum(b))
-        print(m, "dim", round(dim, 3))
-        under = w.crop((x0, y0, x0 + 2 * W, y0 + H)).point(lambda v, k=dim: round(v * k))
-        today = under.copy()
-        for i, shot in enumerate((rest, armed)):
-            d = shot.crop((739, 443, 1181, 638))
-            today.paste(d, (i * W + (W - d.width) // 2, (H - d.height) // 2))
-        save_png(today, f"{hi}/g-0-{m}.png")
-        for n, (_, fn, _) in enumerate(P.OPTIONS, 1):
-            im = under.copy()
-            for i, (on, asked) in enumerate(((0, None), (4, 4))):
-                g = P.Canvas(m)
-                fn(g, on, asked)
-                im.paste(key(g.im, P.rgb(P.BACK[m]), under.crop((i * W, 0, i * W + W, H))), (i * W, 0))
-            save_png(im, f"{hi}/g-{n}-{m}.png")
-
-
 def window(work, shot, out, mood):
     im = Image.open(shot).convert("RGB")
     w = wall(work, mood)
@@ -192,5 +163,5 @@ def motion(rec, hi, st, n, ms, crop):
 
 
 if __name__ == "__main__":
-    fn = {"motion": motion, "wall": cut_wall, "lock": lock, "bar": bar, "power": power, "window": window, "helium": helium}[sys.argv[1]]
+    fn = {"motion": motion, "wall": cut_wall, "lock": lock, "bar": bar, "window": window, "helium": helium}[sys.argv[1]]
     fn(*sys.argv[2:])
