@@ -982,3 +982,12 @@ The owner (01:40): "bring back the dot on the left, the battery indicator; it's 
   - a soft two-step dithered red glow on the lacquer around it.
   All on the pixel grid, the same in both modes.
 - It is a PC, so it stands for power, not a battery. It glows steadily: on a wrong try it dims once, briefly; on the right one it brightens as the gate opens. Never a breathing pulse, never a fast blink. Keep it subtle and classy.
+
+## S82 2026-11-10 01:50 (his last word; the run finishes alone)
+The owner (01:48): "yes, good, go ahead, polish even more, and that's it, I'm done here."
+1. The lock (S79 + S81) is APPROVED. Build it, then give it one extra polish pass with opus judging (S70.1):
+   - pixel-perfect alignment and spacing, measured;
+   - the koi's swimming and the water's motion smooth at 144 Hz;
+   - the lamp, frame and glass refined;
+   - both modes and the greeter.
+2. He is done giving input. Never ask him anything again. Finish every must by Wed 11 Nov 23:59 (Thu 23:59 at most, per S73). Then post FINAL REPORT on the pulse and wait for S-CLOSE (S66).
