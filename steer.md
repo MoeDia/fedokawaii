@@ -991,3 +991,37 @@ The owner (01:48): "yes, good, go ahead, polish even more, and that's it, I'm do
    - the lamp, frame and glass refined;
    - both modes and the greeter.
 2. He is done giving input. Never ask him anything again. Finish every must by Wed 11 Nov 23:59 (Thu 23:59 at most, per S73). Then post FINAL REPORT on the pulse and wait for S-CLOSE (S66).
+
+## S83 2026-11-10 02:40 (the lock's wallpaper changes: replaces S79.2 and S79.3; S79.1, S79.4, S81 and S82 stand)
+The owner (02:17): "changed my mind about the lock screen wallpaper: an animated room with a lo-fi vibe, smoke out of a cigarette, a chill window, vibes; darky, and lighty for day. Try your best, impress me." Claude's mock-up, which he saw: ref/lock-lofi-room.mp4 (7 s, night on top, day below), ref/lock-lofi-room.png; code ref/lock-room-mock.py (numpy and PIL, on a 2 px grid; it imports ref/lock-koi-mock.py for the lock). Build to match or beat it.
+1. The lock is unchanged: LK2 refined (S79.1) with its lamp (S81), floating a little above the middle and casting a soft shadow on the room. The koi pond is dropped.
+2. The room, the same place by night (darky) and by day (lighty):
+   - Left: a big four-pane window with a sill:
+     - night: stars, the moon, a city with lit windows, and rain sliding down the glass;
+     - day: blue sky, drifting clouds and a pale city.
+     A potted plant with big leaves sits on the sill, and a curtain at the left sways gently.
+   - Right wall: a shelf of books and a framed print of a sun over waves.
+   - The desk, with drawers, holds:
+     - a stack of books;
+     - an ashtray with a resting cigarette, its ember glowing and a soft smoke ribbon curling up;
+     - a mug with steam;
+     - an arm lamp.
+     At night the lamp throws warm light onto the desk and a halo on the wall.
+   - Floor: wooden boards; a rug with a cushion and a sleeping ginger cat; records leaning on the wall at the left.
+   - Ceiling: warm string lights along the top.
+   Light:
+   - night: dark violet-blue, warm lamp light, cool moonlight from the window on the floor, a soft vignette;
+   - day: a warm sun shaft through the window across the room.
+3. Motion, all slow and calm:
+   - the smoke (a soft density field in three dithered steps, never dots);
+   - the ember's flicker;
+   - the steam;
+   - the rain sliding on the glass, and city windows switching now and then (night);
+   - clouds drifting (day);
+   - the curtain swaying;
+   - each string light twinkling on its own beat;
+   - the cat breathing, flicking its tail now and then;
+   - dust motes in the light.
+   Smooth at 144 Hz with low CPU (S68).
+4. Typing reactions stay on the lock itself (the hearts, the tanuki, S81's lamp). Optional, only if subtle: the cat's ear twitches on a wrong try.
+5. Day and night follow S73 (Sharjah sunrise and sunset, offline). The greeter gets the same room. Measure both modes and repeat sa31e's VM proof (S79.4). The S82 polish pass applies.
