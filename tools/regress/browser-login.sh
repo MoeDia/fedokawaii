@@ -12,12 +12,15 @@
 #   killed, a press      keep() starts it again, hidden; one window; no question about old windows
 #   no display           a press from a shell with none opens nothing
 # Nothing of the session or of the real home is read or written.
-#   bash tools/regress/browser-login.sh [--keep DIR]
+#   bash tools/regress/browser-login.sh [--keep DIR] [DWL]   (default hl-dwl's: ~/.local/src/dwl/dwl)
+# (a dwl without r28-f15b's fix fails "press4" on purpose: Helium started after wtype's keyboard went
+# segfaults, its window gone at once)
 # Exit 0 held · 1 broken (each said) · 2 could not run
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-keep=""; [[ ${1:-} == --keep ]] && keep=$2
+keep=""; [[ ${1:-} == --keep ]] && { keep=$2; shift 2; }
+dwl=(); [[ -n ${1:-} ]] && { [[ -x $1 ]] || { echo "browser-login: no dwl at $1" >&2; exit 2; }; dwl=(--dwl "$(realpath "$1")"); }
 [[ -x /usr/bin/helium ]] || { echo "browser-login: Helium is not installed" >&2; exit 2; }
 out=$(mktemp -d /dev/shm/regress-browser.XXXXXX)
 trap 'rm -rf "$out"' EXIT
@@ -88,7 +91,7 @@ say "nodisplay new-windows $(( $(opened) - before ))"
 say "pidrate $(a=$(cut -d' ' -f5 /proc/loadavg); sleep 2; b=$(cut -d' ' -f5 /proc/loadavg); echo $(( (b - a) / 2 )))"
 INSIDE
 export OUT=$out REGRESS=$here
-bash "$here/../hl-dwl.sh" "$out/inside.sh" --time 200 --keep "$out/kept" >"$out/hl.log" 2>&1; rc=$?
+bash "$here/../hl-dwl.sh" "$out/inside.sh" "${dwl[@]}" --time 200 --keep "$out/kept" >"$out/hl.log" 2>&1; rc=$?
 [[ -n $keep ]] && { mkdir -p "$keep"; cp -a "$out"/result "$out"/windows "$out"/press*.png "$out"/kept "$out"/hl.log "$keep"/ 2>/dev/null; cp -a "$out"/notices "$keep"/ 2>/dev/null; }
 [[ -s $out/result ]] || { echo "browser-login: the session did not run (status $rc): $(tail -n 2 "$out/hl.log")" >&2; exit 2; }
 fail=0
