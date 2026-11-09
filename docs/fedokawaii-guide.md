@@ -1511,17 +1511,17 @@ that start things, and the right ways to leave.
 
 ## 6.1 Logging in
 
-After the restart the login screen fills the display: the lock screen's own scene (§6.6) — in
-the dark theme a dungeon wall, two torches and the Hannya's mask; in the light one golden mist,
-two hanging lanterns and Seiōbo through a round window — with nothing written on it but its
-proverb. There is one person on this computer, so there is no user name to type: just type your
+After the restart the login screen fills the display: the lock screen's own scene (§6.6) — the
+Game Boy screen, the torii shut, the tanuki at the gate — and his box: "Ah, you are back!".
+There is one person on this computer, so there is no user name to type: just type your
 password.
 
 | You see | It means |
 |---|---|
-| an ember in the mask's open mouth (a gold mote in Seiōbo's sky) for each character, a blinking bar after them | your password going in — the newest seven show; **Enter** when done |
-| the embers scatter and the mask (the window) shakes | wrong password: the line is empty again — type it once more |
-| the embers burn blue-green | Caps Lock is on: a password typed in capitals is wrong — press Caps Lock first |
+| a heart in his box for each character, a blinking bar after them | your password going in — the newest seventeen show; **Enter** when done |
+| he shakes his head, the hearts scatter, "Hmm... not you." | wrong password: the line is empty again — type it once more |
+| the hearts change shade, "Whoa, CAPS LOCK!" | Caps Lock is on: a password typed in capitals is wrong — press Caps Lock first |
+| "Come in, come in!", he bows, the doors open | the right one: the desktop is on its way |
 | a line of words low on the screen | the system says something on the way: a password about to expire, a desktop that would not start |
 
 A few seconds later the desktop appears. There are no keys on the screen: to switch off without
@@ -1700,26 +1700,22 @@ while it waits is in ch. 40.
 
 ## 6.6 Locking the screen
 
-<!-- fig:lock | The lock screen in both themes: the dungeon wall, the torches and the Hannya's mouth with embers in it (dark); the golden mist, the lanterns and Seiōbo's sky with motes (light). -->
+<!-- fig:lock | The lock screen in both themes: a Game Boy screen at night, the torii shut, two stone lanterns, the tanuki at the gate with his staff and his box at the foot (dark: lamp-lit ink, stars; light: paper, olive, sage, slate). -->
 
-The **lock screen** (gtklock, started by `kawa-lock`) is a picture, not a form: one scene for
-each theme, drawn in the desktop's pixel art at whole pixels (each of its pixels 3 × 3 on a
-1080p screen). Dark: a dungeon wall lit by two torches that burn, and between them the Hannya —
-the demon mask of the Noh theatre, after a mask in the Met — on a round stone plate, its mouth
-open on darkness; over it a stone lintel gilded with **口は禍の門** (*kuchi wa wazawai no kado*,
-"the mouth is the gate of misfortune"). Light: a sky of golden mist, as on the old folding
-screens, two bronze temple lanterns hanging in it with a flame in each, and through a round
-window Seiōbo, the Queen Mother of the West (from Kōgyo's woodblock print), offering her peach;
-over it a wooden plaque with **言わぬが花** (*iwanu ga hana*, "better left unsaid") and the red
-seal. Both proverbs are about keeping words in — the right thing to read where a password goes.
-No date, no time, no keys.
+The **lock screen** (gtklock, started by `kawa-lock`) is a picture, not a form: a Game Boy
+screen, 160 × 144 of its own pixels, each of them 4 × 4 on a 1080p screen, in four shades of
+the theme and nothing else. A torii stands shut between pines, two stone lanterns flicker beside
+it (on the dark, the stars twinkle), and at the gate waits a tanuki with his staff, his box at
+the foot of the screen: "Who goes there?". No date, no time, no keys.
 
-Each character you type glows in the scene: an ember in the mask's mouth, a gold mote in
-Seiōbo's sky beside the peach — the newest seven show — and a bar after them blinks once a
-second while the lock waits for you. The right password ends the lock; a wrong one scatters the
-marks and shakes the face, and the line is empty again. With Caps Lock on, the marks burn
-blue-green: a password typed in capitals is wrong, so press Caps Lock first. The login screen
-(§6.1) is the lock's twin.
+Each character you type is a small heart in his box — the newest seventeen show — and a bar
+after them blinks once a second while the lock waits for you; he reacts to every key (three
+moves in turn, never telling which key), and to a deleted one. A wrong password: he shuts his
+eyes and shakes his head, the hearts scatter, "...not quite.", and the line is empty again. The
+right one: "Welcome home!", he bows, the gate's doors slide open and the view walks through,
+then the lock dissolves off the desktop. With Caps Lock on, the hearts change shade and he says
+"Whoa, CAPS LOCK!": a password typed in capitals is wrong, so press Caps Lock first. The login
+screen (§6.1) is the lock's twin: the same gate, his own words.
 
 A wrong password is answered at once — within half a second. Fedora's own setting waits two
 seconds before saying so (to slow down guessing); the lock's own password check
@@ -15333,7 +15329,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | drives | `configs/home/.config/udiskie/config.yml` (what opens by itself, the hook); `bin/kawa-drives` (the notices, the mark, the menu, eject); `configs/home/.config/yazi/plugins/drives.yazi/main.lua` (M in yazi) | YAML · bash · Lua | `kawa-drives` at once; udiskie's file at the next login; M the next time yazi starts | drives |
 | autostart, idle and lock times | `configs/home/.config/dwl/autostart.sh` (the `swayidle` line: seconds) | POSIX sh | next login | autostart |
 | the lock screen | `bin/kawa-lock`; its layout: `configs/home/.config/fedokawaii/lock.ui`; its colours: `configs/home/.config/fedokawaii/themes/{dark,light}/gtklock.css` | bash · GTK UI XML · CSS | the next lock | — |
-| the lock's and login's pictures, the boot splash | `tools/build-lk2.py` draws the two lock scenes (LK-2, a Game Boy screen and its tanuki, nothing fetched); the login keeps the old painting's copies (`configs/setup/greeter`); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
+| the lock's and login's pictures, the boot splash | `tools/build-lk2.py` draws the two lock scenes (LK-2, a Game Boy screen and its tanuki, nothing fetched); and the login's twin (`greet-*`, `configs/setup/greeter`); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
 | icons | `art/icons.txt` — `#` is a pixel. The menu draws them into the font with `tools/build-icons.py`, fetching fontTools once | text grids | next login | icons |
 | pointers | `art/cursors.txt`, then `python3 tools/build-cursors.py` in the copy | text grids | at the next theme switch (dwl loads them again), else the next login | — |
 | packages | `lib/manifest.sh`, and a row in `PACKAGES.md` | bash lists | apply installs them (repair) | packages |
@@ -16350,7 +16346,7 @@ a package is §42.11.
 | launcher and every menu | `kawa-panel` (this repository, Python and GTK), through `kawa-menu` | one look for the launcher, every menu and quick settings, one process; its sums answered as you type |
 | terminal | foot | fast, live dark/light palettes, prompt integration, pictures (Sixel) |
 | login | greetd + `kawa-greet` (this repository, Python and GTK) in cage | the lock screen's twin: your password only, in the theme you last had; cage is the smallest compositor that shows one window |
-| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — the password as embers in the demon's mouth, or motes in Seiōbo's sky — and the login screen is its twin; wlopm powers the screens off without moving windows |
+| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — a Game Boy screen, a tanuki at a torii, the password as hearts in his box — and the login screen is its twin; wlopm powers the screens off without moving windows |
 | quick settings | `kawa-panel` (this repository, Python and GTK) · `kawa-quick` | a panel of tiles and meters, drawn on the pixel grid in the theme's colours; the launcher and the menus are the same panel's |
 | clipboard | wl-clipboard · cliphist · fzf · `kawa-clipkeep` (this repository, C) | history of text and pictures with a searchable window and picture previews (ImageMagick, as sixels); copies that outlive their program — the one clipboard keeper for wlroots is not packaged for Fedora, and a small one is quick to check |
 | notifications | mako | |

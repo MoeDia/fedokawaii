@@ -15,7 +15,7 @@
  *
  *  The gate (optional: LK-2 has none).
  *  (The owner, 4 Nov: "he faces me; a secret key opens his mouth; I type; he closes his mouth
- *  like he ate it; then he logs me in"; the same for the angel). lock-gate.png's frames, shut first,
+ *  like he ate it; then he logs me in"). lock-gate.png's frames, shut first,
  *  drawn over the scene at lock-scene.txt's gate: shut at rest and every key does nothing but the
  *  secret one (Tab), which opens it; open, keys type; Enter shuts it on
  *  the marks and only then tries the password; Esc shuts it, the line cleared; the screens going
@@ -24,8 +24,8 @@
  *  again, the marks scattering and fading, the gate shaking a pixel of the scene twice — five steps
  *  of 48 ms. The right one: gtklock ends, dwl dissolves the lock off the desktop.
  *
- *  Its life (the owner, 4 Nov: "the torches really flickering, moving light on stone, smoke, the demon's
- *  eyes, the halo turning, embers, petals", cheap): what lock-scene.txt lists, only what changed drawn —
+ *  Its life (the owner, 4 Nov: "the torches really flickering, moving light on stone, smoke, the eyes,
+ *  the halo turning, embers, petals", cheap): what lock-scene.txt lists, only what changed drawn —
  *  `anim NAME X Y W H N MS`, a strip lock-NAME.png of N frames W × H with alpha, looped, a frame every
  *  MS, read once the first picture is up (a lock that shows at once); `sparks embers|petals N INK INK`,
  *  N of them, young and old, born in the `spawn X Y W H` boxes (up to four; none: flames, or the

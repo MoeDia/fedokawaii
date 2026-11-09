@@ -20,7 +20,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the seal (vermilion) | Jasper Red | Brick Red (a softer, older red) |
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
-| art (the heads, the saver and the login are engraved paintings, everything else stays pixel art: the lock too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
+| art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
 | the lock (LK-2 "dmg", his pick S35; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a red-less torii, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, torii, pines and lanterns, no stars |
 | its words | the tanuki's line in his box: "Who goes there?" | the same |
 | the ISO's samurai (owner, 6 Nov, once the lock's; art/samurai.txt, tools/build-samurai.py, now a module only: his idle pose on the ISO's boot menu, tools/build-iso-art.py; r28 sa31b2c) | a small man in red lacquer and indigo, a brass kuwagata | (the light's gentle woman in white and vermilion: drawn, unused) |
@@ -659,9 +659,10 @@ the tiles of a group, 12 px between groups.
   as a Game Boy's (`walk`, `lock-walk.png`: the open screen without the box, beyond it above); then dwl dissolves
   the scene off the desktop. What PAM says is one line of words under the screen (`words`).
   Still to come (r28 sa31c): the moon, wind in the pines.
-- **Login** (greetd + kawa-greet): the old lock's engraved painting (the Hannya, Schongauer's angel; its own copies,
-  `configs/setup/greeter/`, r28 sa31b2a) until LK-2's twin lands (r28 sa31d), and into the desktop by the
-  greeter → session motion (§11).
+- **Login** (greetd + kawa-greet): LK-2's twin (r28 sa31d; `tools/build-lk2.py` writes `greet-*` into
+  `configs/setup/greeter/`): the same gate and tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
+  "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
+  motion (§11).
 - **Screensaver** (kawa-saver): the old lock's painting, asleep: `saver-wall.png` (once `lock-scene.png`, kept under the saver's name, r28 sa31b2a), and over it one patch, the figure at rest (`saver-lids.png`: the mask's eyes shut, re-cut by the lock's own engraver; the angel's shut, her head bowed, her halo down to a trace). `saver-scene.txt`: tools/build-saver.py. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
   fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the old lock's flames burn in it (saver-flame.png); on the dark, smoke curls off each flame up to the beam and embers
   rise, cooling; on the light, gold dust hangs in the air and petals fall. Twelve steps a second, each thing a layer of its own, the

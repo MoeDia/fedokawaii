@@ -42,7 +42,7 @@ E='env $(tr "\0" "\n" </proc/$(pgrep -x dwl)/environ | grep -E "^(WAYLAND_DISPLA
 since=$(run 'date "+%F %T"')
 
 # the throw-away word: 12 letters from here, into chpasswd's stdin
-pw=$(tr -dc a-z </dev/urandom | head -c 12)
+pw=$(tr -dc '[:lower:]' </dev/urandom | head -c 12)
 printf 'dia:%s\n' "$pw" | run 'sudo chpasswd' >>"$out/vm.log" 2>&1 || { say red "no word could be set in the VM"; exit 1; }
 
 locked() { run 'pgrep -x gtklock >/dev/null'; }
