@@ -928,3 +928,32 @@ Motion is all calm, and nothing competes with typing:
 - the vending machine's light hums;
 - the fan unit's blades turn;
 - by day the lights are off and the rain is softer.
+
+## S79 2026-11-10 01:30 (FINAL lock: replaces S74 to S78 entirely)
+The owner (01:23): "this is super ugly. Go back to the initial minimal lock screen idea, just refine it more, and put a minimal but interesting, SUPER detailed wallpaper that moves, animated." Claude's mock-up, which he saw: ref/lock-koi-pond.mp4 (6 s, dark on top, light below), ref/lock-koi-pond.png, drawing code ref/lock-koi-mock.py (numpy and PIL, a sketch to match or beat).
+Drop every handheld body, the desk, the sky and the alley (S74 to S78). Their button reactions go too.
+1. The lock is LK2 exactly as it was (the dmg screen at 4x, the theme's own palettes per S41.3 (not green), the frame with its one round corner, the tanuki, the hearts, the lines), refined:
+   - a soft lacquer gradient on the frame;
+   - bevels: light on the top and left, dark on the bottom and right;
+   - the screen in a recess, with an inner shadow;
+   - a fine dot-matrix grid between the scene's pixels;
+   - a faint dithered reflection band on the glass;
+   - a soft dithered shadow on the water below;
+   - the keyboard layout ("EN" or "ع", live) tiny at the frame's lower left.
+   Nothing else on it.
+2. The wallpaper behind it is a koi pond seen from above, animated, on a 2 px grid at 1080p.
+   - Night: deep ink water.
+   - Day: pale water.
+   - Thin, even-width caustic lines wander slowly (two layers, one fainter).
+   - A broken reflection of the moon (night) or sun (day) shimmers.
+   - Glints twinkle.
+   - Ripple rings spread now and then.
+   - Four koi swim slow loops and pass under the lock: kohaku, sanke, gold ogon, and a dark one with a red mark. Each has a smooth full body, sweeping pectoral fins, a flowing tail, eyes and its own shadow on the water.
+   - Lily pads (notch, veins, a lit edge, a shadow) sway a little, and one carries a layered lotus.
+   - A few sakura petals drift on the surface.
+   - The lock's day and night follow S73 (Sharjah sunrise and sunset, offline).
+3. Light touches with typing, calm and quick:
+   - each key sends one small ripple out from under the frame;
+   - a wrong try makes the nearest koi flick away;
+   - the right one sends a wide ring as the gate opens.
+4. Measure both modes and keep it smooth at 144 Hz with low CPU (S68). Repeat sa31e's VM proof. The greeter gets the same pond.
