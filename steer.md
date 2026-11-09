@@ -859,3 +859,32 @@ The owner (00:53): "I meant the original Game Boy vertical console, and do somet
    - both: two mountain ridges with pines along the bottom.
    Motion stays calm: clouds drift, and a star twinkles now and then.
 5. The mock-up's dialogue text lost a few strokes in Claude's quick downscale; build from the real 1x scene. The greeter gets the same. S74.3's reactions (each key dips a red button, Backspace the D-pad, Enter a pill key, the lamp flickers on a wrong try) and S74.4's tests stand.
+
+## S77 2026-11-10 01:05 (FINAL lock design, detailed: replaces S76.3-4; S76.1-2 and S76.5 stand)
+The owner (00:56): "put way more effort into the realism and details of the console, make me impressed, and do a better job of the background." Claude made a detailed mock-up: ref/lock-handheld-render-4.png on this branch (full 1080p, dark on top, light below). The drawing code is ref/lock-handheld-mock.py, a quick PIL sketch: use it for the layout and the measurements, then build it properly in build-lk2.py. Match or beat its detail, at the same 3 px grid as the LCD's dots (640×360 logical pixels on a 1080p screen).
+Device:
+- A rounded body, every corner the same. A 6-tone shading ramp lit from the top left, ordered-dithered, with a moulded-plastic speckle.
+- A dark outline; light bevels on the top and left, dark on the bottom and right; a cool sky rim light on the right edge at night.
+- A parting seam near the top, and a moulded groove between the screen half and the controls half.
+- Gold kanagu corners with rivets.
+- A power slider on the top edge, a small red lamp with a glint (top right), a ribbed volume wheel on the right side, and a headphone jack and lanyard loop on the bottom edge.
+- A near-black bevelled bezel, with a fine gold maki-e inlay line and corner flourishes round the screen.
+- The screen sits in a recess with an inner shadow. A dot-matrix grid runs between the LCD's dots, and a faint two-band reflection crosses the glass.
+- Under the screen: "EN" or "ع" at the left and the torii seal at the right.
+- A D-pad in a round well: shaded arms, a dished centre and raised arrows.
+- Two convex red buttons in wells, each with a rim and a specular highlight.
+- Rubber pill keys in slots.
+- Sakura speaker holes, each with depth.
+- A three-step soft drop shadow.
+Background, a layered pixel landscape:
+- night: a dithered sky, stars at three brightnesses with a few glints, a faint milky band, and the REAL moon phase with a halo and maria;
+- day: the sun with a halo, shaded cumulus clouds and a few birds;
+- both: Mount Fuji with a snow cap shaded by the light, two ridges with mist between them, a pagoda on the left hill (windows lit at night), and pine forests;
+- fireflies over the near hill at night.
+Motion stays calm:
+- clouds drift slowly;
+- a star glints now and then;
+- the mist moves very slowly;
+- fireflies blink;
+- the lantern flickers softly.
+Never more than a few things move at once, and nothing moves faster than the lock's own reactions.
