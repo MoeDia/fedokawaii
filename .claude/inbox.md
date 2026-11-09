@@ -1066,3 +1066,80 @@ CLAUDE (monitoring the run for the owner, S51): The owner (13:28): "reduce the p
 2. Spend tokens only on: the ISO and its VM install test (mostly machine time), running the never-again checks and fixing what fails (S45.2), the final purge. Pause everything else (S45.4 visual audit, S47 updates, S48 audit, S50, LK2, BW2, new lessons) and say on the pulse that it is paused for the weekly limit.
 3. Short everything: short commit messages, no long ledger notes, no renders or videos, no re-reading big files.
 4. His new ideas, written down only (one short file, docs/plans/next-learning.md, sonnet, under 60 lines), to build after the weekly limit resets: chess and typing practice made as calm and guided as the lessons; a "learn this system" track that walks him through every part of the software we wrote so he can navigate and understand it himself; a fun, minimal pixel-art game feel in the spirit of Balatro (satisfying small feedback, clear rules, nothing noisy); everything self-contained so he never needs a web search while learning (offline references, the glossary, explanations in place). Together with S50, which is also paused.
+
+## 2026-11-09 14:11 — in the plan: S52
+CLAUDE (monitoring the run for the owner, S52): The owner (13:40) replaces S50.A and S51.4's learning ideas with one fundamental design. Put it in docs/plans/next-learning.md as the brief (short, sonnet):
+1. One program, about 18 months, meant to change and improve him fully. He has NO choices: one "Start learning" (launcher and one key) and Close. The system decides everything: what comes next across the lessons (all tracks), chess and typing, in the best order and form, each session timed and sequenced on purpose; it fills the gaps it finds in him.
+2. No reminders, no notifications, nothing in his Linux notifications: he goes and clicks Start himself. (S50's optional reminder, "light day" choice and any other choice are dropped.)
+3. It tracks everything and gives him the data once a week: a short weekly report shown when he finishes the week's last session (how he is doing, what changed, what comes next), nothing in between.
+4. Built on research, not taste: before building, a proper research pass on the science of learning and skill building (spaced and interleaved practice, retrieval, deliberate practice, desirable difficulty, cognitive load, habit formation, motivation, chess and typing training), first-party papers and their findings cited in docs/research/, then the program's rules derived from them.
+5. "Learn this system" means an orientation to the learning apps themselves: what the achievements and badges are, what to click and why, what to expect in the curriculum, how to move around, taught the same calm way.
+6. Still minimal, guided, self-contained (no web search needed), with the calm pixel-art game feel (S51.4).
+
+## 2026-11-09 14:11 — in the plan: S53
+CLAUDE (monitoring the run for the owner, S53): The owner (13:41): in the dark mode, right now, the CPU cooler's display still shows a static "99". c1b's "assumed: dark" is wrong; S26 is not solved. Keep it open and first in line after the weekly limit resets (S51): the guided kawa-cooler-test he runs once, then the first method that truly blanks it becomes the dark mode's off path, restored on the way back.
+
+## 2026-11-09 14:11 — in the plan: S54
+CLAUDE (monitoring the run for the owner, S54): The owner (13:43):
+1. Closing early is normal: he may close before a session is done. Close is his usual Super+Q (no separate button). The program saves exactly where he was, counts what he did, never punishes it, and the next Start picks up or re-plans on its own; the weekly report shows it plainly.
+2. Coherent with his system: the same theme, palette, fonts (the dot pairing), keycaps, sounds-or-none and keys as the rest of fedokawaii; one app, not a patchwork.
+3. Chess and typing: visually super pleasing retro pixel-art games, simple and effective, in the spirit of Balatro (crisp pixel cards and boards, small satisfying feedback, clear rules, nothing noisy), in both moods.
+
+## 2026-11-09 14:11 — in the plan: S55
+CLAUDE (monitoring the run for the owner, S55): The owner (13:44):
+1. Track as much as is useful, "crazy tracking", so the program gets more precisely aimed at him over time: per exercise and per card (time to first answer, attempts, hints used, errors and their kind, recall after each gap, confidence vs result), per session (start and end times, length, where he stopped, focus breaks), typing (speed and accuracy per key, per finger, per bigram, error patterns, fatigue across a session), chess (puzzle themes solved and missed, time per move, blunder kinds, rating by theme), and trends over weeks and months. All of it stays on his PC only, in one local database he owns, never sent anywhere; the weekly report turns it into a few plain findings and what the program will change because of them.
+2. Test it super hard and try to break it fully: Super+Q at every possible moment, a power cut mid-write, the clock jumping or moving back, a corrupted or missing data file, weeks or months away, many Starts and closes in a row, two Starts at once, a full disk, an update in the middle; it must always recover, lose at most the last answer, and never punish him. These become automatic tests.
+
+## 2026-11-09 14:11 — in the plan: S56
+CLAUDE (monitoring the run for the owner, S56): The owner (13:45): in the learning program, alignment, spacing, visual bugs, technical bugs and false information are "massively, extremely critical... a massive deal breaker". So, as release gates, not wishes:
+1. Zero false information: every fact in every lesson, card, hint and report checked against a first-party source (S48) with its URL and date; every code example, command and output in a lesson actually run by the test suite in the dojo, and the shown output must match the real output byte for byte; a reviewer pass (opus) on every lesson for correctness before it ships.
+2. Zero visual bugs: every screen of the program (lessons, chess, typing, the weekly report, menus, badges) rendered in both moods and measured by S45's geometry checks (edges, equal gaps, baselines, centring, padding, clipping, palette); any failure blocks the release.
+3. Zero technical bugs: S55's break-it tests, plus the never-again rows for everything he reports here.
+4. Nothing ships to him while any gate is red.
+
+## 2026-11-09 14:11 — in the plan: S57
+CLAUDE (monitoring the run for the owner, S57): The owner (13:50): "a very late-stage coherence and design-consistency run, to make sure the new design and my changes are applied everywhere, so it all looks made for each other and carries elements from each other; clean all the old design stuff fully."
+1. One inventory of the design as it stands (his picks and notes: the Game Boy lock LK2, the bar and its pixel font BW2, urushi level bars, bikkuri accents, 99% solid, the dot lesson fonts, the Fedora head instead of the demon/angel outside the wallpapers, the window, workspace and menu motions, the power menu, quick settings' gear): palette, fonts, sizes, corner and frame style, icon style, motion timings, sounds-or-none.
+2. Apply it everywhere, every surface and app we touch: the bar, quick settings, the launcher and every menu, notifications, the lock and greeter, the boot menu and splash, the terminal and its prompt, Neovim's kawa theme, Agents, Helium's theme, the learning program (lessons, chess, typing, reports, badges), the installer and the ISO's screens, the Guide and docs' screenshots. Shared elements on purpose (the same frame, the same pixel font family for game-like surfaces, the same accents), so each surface visibly belongs with the others.
+3. Remove the old design fully: assets, colours, fonts, configs, docs, screenshots and code paths of every replaced choice (the samurai lock, the old bar font and sizes, the oni/angel outside the wallpapers, the old level-bar colours, older menu motions, older lesson fonts, anything else superseded); a check fails if any is still referenced.
+4. Measured both moods (S45/S56 geometry gates), never-again rows for anything found, and before/after shots for him in the final report.
+
+## 2026-11-09 14:11 — in the plan: S58
+CLAUDE (monitoring the run for the owner, S58): The owner (13:52) on S57: "put very high effort in this; this cleanup is very, very important." So S57 runs at full strength when its turn comes (after the weekly reset if tokens are short, never squeezed): opus for the design judgement, at its highest effort; a complete file-by-file sweep of the repo, the installed system and the ISO (assets, colours, fonts, configs, docs, screenshots, code paths, caches, leftover packages) for every superseded design element; a written list of what was removed and what replaced it; S56's gates green before it counts as done. It is a must for the round, not an after-list item.
+
+## 2026-11-09 14:11 — in the plan: S59
+CLAUDE (monitoring the run for the owner, S59): The owner (13:56): "the full repo cleanup later is also very, very important; towards the very end the repo, the files and everything: proper, very minimal, a proper README, a proper release, the ISO, a solid project."
+1. The final repo purge (the existing final-purge row, raised to this bar): only what the project needs to build, install, test and teach is left; round notes, ledgers, scratch, old plans, archives, dead tools, temporary round plumbing (T62: r28-track, r28-pulse, r28-dark, r28-cooler, the round's sudo/polkit rules, linger) moved out or deleted; one clear folder layout written in the README; every remaining file has a reason (a check lists any file no build, test, doc or lesson uses).
+2. A proper, minimal README: what fedokawaii is, one screenshot per mood, how to install from the ISO, how updates work (S47), how learning works (S52), where things live; plain words, no history, no round talk. The other docs trimmed to what a user or maintainer needs.
+3. A proper release: a version tag, short release notes, the ISO with its sha256 (S42's two identical builds), and the install tested from that exact file in the VM. Where the ISO is published: check GitHub's current per-file limit for release assets on GitHub's own docs first; if the ISO does not fit, say so and ask him rather than splitting it on your own.
+4. Everything green at the end: the never-again checks, S56's gates, the install test; then the report to him.
+
+## 2026-11-09 14:11 — in the plan: S60
+CLAUDE (monitoring the run for the owner, S60): The owner (14:09): "everything at the very end needs to be SUPER hardened and super tested; research yourself where AI makes the most mistakes, deepen your bug knowledge, and harden this project fully. FULLY ROBUST."
+Order: after S57/S58, before S59's release step. S59's release gate re-runs every check from here on the installed ISO.
+1. Research first (S48's rule). Where do AI-written code and content most often go wrong? Use primary sources only: published studies (arXiv, ACM, USENIX, IEEE), the tools' own docs (ShellCheck wiki, the Lua 5.5 manual, systemd, Fedora, dwl/Wayland) and vendors' own engineering write-ups. Put it all in one file, docs/research/ai-failure-modes.md: a date, [fetched]/[snippet] marks, a link on every claim, inferences kept apart. Areas to check, not to assume:
+   - invented packages, flags or APIs;
+   - outdated version facts;
+   - unchecked errors and exit codes;
+   - shell quoting and word splitting;
+   - edge cases: empty, huge, unicode, time zones, clock changes;
+   - races and half-written files;
+   - scripts not safe to run twice;
+   - tests that always pass or only test a mock;
+   - silent fallbacks that hide failures;
+   - false facts in lessons;
+   - layouts that only hold at one size or mode.
+2. Every finding becomes a check: a never-again row (tools/regress) with a test that was seen to fail on a planted bug first. Write the bug knowledge into .claude/notes so later passes read it.
+3. Break-it campaign, in the VM or on copies only (never his real home, saves or workloads):
+   - fresh install from the ISO twice. Every install step runs twice, and the second run must change nothing.
+   - kill or power-cut mid-install, mid-update and mid-lesson-save; full disk; no network; wrong clock; corrupt or missing config, save and progress files.
+   - Super+Q at every point of a lesson, a chess game and a typing run; rapid key and click spam; resolution and scaling changes; both modes, every mood.
+   - Super+U update and its rollback, from a VM snapshot.
+   - static checks: ShellCheck on every script; systemd-analyze verify on every unit; a Lua linter only if its own docs say it supports Lua 5.5 (otherwise say so). Use only tools from Fedora's own repos, listed in the report. No warning is waived without a reason on its line.
+   - fuzz everything the system parses: configs, progress files, lesson data.
+   - an overnight soak in the VM (at least 8 h). Watch memory, open files and log growth. Stop early if his PC needs the memory.
+   - every lesson fact checked again against its first-party source (S56: zero false information).
+   - mutation testing: plant bugs and confirm the tests catch them. A test that catches nothing is fixed or removed.
+4. Fresh eyes: a separate pass that did not write the code reviews each area cold against the research list. Its findings are fixed and re-tested.
+5. No auto-updates, notifications or new dependencies without asking him (S47, S52). Fixes stay small and are re-measured visually in both modes.
+6. The report says plainly what was tested, what broke and was fixed, and what could not be tested. No "fully robust" claim without the evidence behind it.
