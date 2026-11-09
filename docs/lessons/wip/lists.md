@@ -38,7 +38,7 @@ several values in order under one name, written between square brackets: ["code"
 
 You reach one value by its place, its index, in square brackets after the name. Counting starts at zero: desks[0] is the first, desks[1] the second. desks[-1] counts from the end: the last.
 
-```term index
+```term list index
 a value's place in a list, counted from 0; a negative one counts from the end
 ```
 

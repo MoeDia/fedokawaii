@@ -4,6 +4,8 @@
 # runs replayed in day order from an empty dojo each fail before their steps and pass after, every ask's proof
 # passes against the repo. The folder is docs/lessons once days.tsv is there, else its wip (lessons not yet in days).
 . "$(dirname "$0")/lib.sh"
+LESSONS_LUA_BIN=$(for b in lua nvim; do c=$(command -v $b 2>/dev/null) && dirname "$c"; done | sort -u | paste -sd:)   # (before the sandbox narrows PATH)
+export LESSONS_LUA_BIN
 sandbox
 F=$REPO/docs/lessons; [[ -n $(grep -v "^#" "$F/days.tsv") ]] || F=$F/wip
 case_ "every lesson's check, in the syllabus order"

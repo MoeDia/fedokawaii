@@ -86,7 +86,7 @@ now = 0
 #1  0x0000000000400879 in main () at streak.c:23
 ```
 
-The line shown has not run yet. #0 is longest's frame, #1 main's, waiting at line 23. In the box, gdb first warns about disabling address space randomization: the box keeps day 91's shuffled addresses. It is harmless. ASan's leak check cannot work under a debugger: start gdb with it off, ASAN_OPTIONS=detect_leaks=0, as the warm-up does.
+The line shown has not run yet. #0 is longest's frame, #1 main's, waiting at line 23. In the box, gdb first warns about disabling address space randomization: the box keeps day 102's shuffled addresses. It is harmless. ASan's leak check cannot work under a debugger: start gdb with it off, ASAN_OPTIONS=detect_leaks=0, as the warm-up does.
 
 ## exercise
 Warm-up: In ~/dojo/c, type nvim streak.c and press [[Enter]]. Type the example, save and quit with :wq. Build it with dojo run make streak: make's own rule uses your Makefile's CC and CFLAGS. Then dojo run -t 0 env ASAN_OPTIONS=detect_leaks=0 gdb ./streak; -t 0 lifts dojo run's time limit. At gdb's prompt, (gdb), type break longest, then run. Type next and press [[Enter]]; do it six times, predicting each line first. Then print now, print best and bt. End with continue and quit.

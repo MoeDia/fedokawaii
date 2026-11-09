@@ -38,7 +38,7 @@ a question with a yes or no answer, such as age >= 18
 
 Python writes yes as True and no as False. >= asks at least, > asks more than, and == asks equal.
 
-```term block
+```term indented block
 the indented lines under a line that ends with a colon; they run together, or not at all
 ```
 

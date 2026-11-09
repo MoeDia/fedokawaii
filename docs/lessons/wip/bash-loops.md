@@ -38,7 +38,7 @@ found trip.txt
 for name in list; do ... done. The list can be words you type, or *.txt, which bash fills with every matching file in the folder. The * is a pattern, not a name: bash looks at the folder and writes each match in.
 
 ```term loop
-for x in a b c: x is a, then b, then c, three runs
+lines that run again and again: once for each value (for), or while a condition holds (while)
 ```
 ```term loop-glob
 for f in *.txt: f is each file whose name ends in .txt, one run each

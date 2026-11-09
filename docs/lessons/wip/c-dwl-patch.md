@@ -113,7 +113,7 @@ y=719 #eb5324
 Stretch: Make the band a quarter of the screen: change both 3s in updatemons to 4. In nest.sh's loop, read rows 539 and 540 as well. Predict both colours, then run it. Then put the day's state back, so the check finds your patch. Run dojo run git checkout dwl.c config.def.h and dojo run git apply horizon.patch. Take rows 539 and 540 out of nest.sh, and run dojo run make.
 
 ```hint
-The error is horizoncolor undeclared: config.h was copied from config.def.h on day 97, before the new line existed. Every new setting goes into both files.
+The error is horizoncolor undeclared: config.h was copied from config.def.h on day 108, before the new line existed. Every new setting goes into both files.
 ```
 ```hint
 git checkout FILE puts back the version of the last commit. After git apply, git diff dwl.c config.def.h shows the same five lines again. In the stretch, the band starts at 720 - 180 = 540: row 539 is #181715, row 540 #eb5324.
@@ -128,7 +128,7 @@ expect: y=719 #eb5324
 ```
 
 ## answer
-From day 97's end, before the warm-up: the patch, applied to the clean files, and the one line config.h needs by hand.
+From day 108's end, before the warm-up: the patch, applied to the clean files, and the one line config.h needs by hand.
 
 ```file horizon.patch
 diff --git a/config.def.h b/config.def.h

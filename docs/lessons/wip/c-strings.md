@@ -48,7 +48,7 @@ Moh
 ## idea
 C has no string type. A string is an array of `char`, one byte a letter, and a zero byte marks its end. `"Mohamed"` is 7 letters but 8 bytes: C adds the zero for you.
 
-```term string
+```term C string
 an array of char that ends in a zero byte, '\0'
 ```
 ```term '\0'
@@ -61,7 +61,7 @@ the zero byte: the number 0, written as a char; it marks where a string ends
 counts the bytes before the zero byte; the zero itself is not counted
 ```
 
-So the zero is the only end a string has. Put `'\0'` at `name[3]` and every tool sees "Moh", though all 8 bytes are still there. Forget the zero, and printf and strlen keep reading past the array. That is the out of bounds read from day 87. Many old security holes began here.
+So the zero is the only end a string has. Put `'\0'` at `name[3]` and every tool sees "Moh", though all 8 bytes are still there. Forget the zero, and printf and strlen keep reading past the array. That is the out of bounds read from day 98. Many old security holes began here.
 
 `size_t` is the type sizeof and strlen give back: a count of bytes, never below zero. A loop over bytes uses it for `i`.
 

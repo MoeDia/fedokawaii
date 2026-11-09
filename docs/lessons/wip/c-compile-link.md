@@ -170,9 +170,9 @@ The hole is real bytes. In main.o, the call to average is `e8` and four zero byt
 a note in an object file: write this name's address at this spot when linking
 ```
 
-printf's hole is filled later still: it lives in the C library, libc.so.6, which is loaded when the program starts. That is dynamic linking, the ldd list from day 92.
+printf's hole is filled later still: it lives in the C library, libc.so.6, which is loaded when the program starts. That is dynamic linking, the ldd list from day 103.
 
-dwl goes through the same four steps. Its Makefile runs one gcc line on dwl.c, headers pasted in, linked with wlroots' library. Day 95 writes such a Makefile.
+dwl goes through the same four steps. Its Makefile runs one gcc line on dwl.c, headers pasted in, linked with wlroots' library. Day 106 writes such a Makefile.
 
 ```picture
 <svg viewBox="0 0 440 84" role="img" aria-label="main.c and score.c are each compiled alone into main.o and score.o; the linker ld joins the two objects into the program main">

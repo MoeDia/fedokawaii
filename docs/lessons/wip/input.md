@@ -46,7 +46,7 @@ turns a string of digits into a whole number: int("11") is 11
 The example's two questions run together on one line. A typed answer would end each line with its [[Enter]]. printf's answers are not shown, so nothing breaks the line.
 
 ```term pipe
-the | sign: the output of the program on its left becomes the input of the one on its right
+a | b: what a prints becomes what b reads
 ```
 
 ## exercise

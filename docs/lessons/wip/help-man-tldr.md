@@ -39,16 +39,16 @@ man command: the full manual, every option, the files it reads, the exit codes
 tldr command: three to five common examples, written for people in a hurry
 ```
 
-man opens the manual in less: / finds a word, n goes to the next match, q leaves. tldr is short and can be wrong for your case, so read the options it shows before you trust them.
+man opens the manual in Neovim: / finds a word, n goes to the next match, q leaves. tldr is short and can be wrong for your case, so read the options it shows before you trust them.
 
 The option -l in wc -l means lines: the manual says it, and so does the --help line. When you do not know an option, search for it, do not guess.
 
 ## exercise
-Warm-up: Predict first. Type ls --help | head -n 1 and press [[Enter]]. Which word is the command, and which words show how to call it?
+Warm-up: Predict first. Type wc --help | head -n 1 and press [[Enter]]. Which word is the command, and which words show how to call it?
 
 Real: Type cd ~/dojo/sh and press [[Enter]]. Type tldr grep and press [[Enter]]. Find an example that counts matching lines. Then type grep -c Kyoto packing.txt and press [[Enter]]. The count is 0: why?
 
-Stretch: Predict, then try. Type man wc and press [[Enter]], then /lines and [[Enter]]. Press n to see the next match, then q. Which option of wc prints the number of lines, and which prints the number of words?
+Stretch: Predict, then try. Type man wc and press [[Enter]], then /lines and [[Enter]]. Press n to see the next match, then q (it closes the manual). Which option of wc prints the number of lines, and which prints the number of words?
 
 ```hint
 The first line of an --help page is the usage: the command, its options in [ ], and the files it takes.

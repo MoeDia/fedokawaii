@@ -67,7 +67,7 @@ one named value inside a struct, like app or minutes
 The braces with dots fill it by name: `{.app = "chess", .minutes = 25}`. Fields you leave out start at zero. A dot reads a field: `week[0].minutes`.
 
 ```term designated initializer
-filling a struct by field name, {.minutes = 25}; the rest start at zero
+a value given by its member's name, as {.ui = 2}, in any order; the rest start at zero
 ```
 
 Hand a function a struct and it gets a copy, as with an int. So `add` takes a pointer, `&week[1]`. Through a pointer, a field is reached with an arrow: `s->minutes` is short for `(*s).minutes`.
@@ -76,7 +76,7 @@ Hand a function a struct and it gets a copy, as with an int. So `add` takes a po
 a field through a pointer: s->minutes is (*s).minutes
 ```
 
-Python's classes bundle fields with methods. A C struct is only the bytes; functions that take it live beside it. dwl is built this way: its `Client` struct holds a window's place and state, and dwl's functions take a `Client *`. dwl names it with `typedef`, so it writes `Client *` where you write `struct session *`. You meet it again on day 98.
+Python's classes bundle fields with methods. A C struct is only the bytes; functions that take it live beside it. dwl is built this way: its `Client` struct holds a window's place and state, and dwl's functions take a `Client *`. dwl names it with `typedef`, so it writes `Client *` where you write `struct session *`. You meet it again on day 109.
 
 ## exercise
 Warm-up: In ~/dojo/c, type nvim structs.c and press [[Enter]]. Type the example by hand, build it with -o structs, and run it with dojo run ./structs. Add a third session, `{.app = "learn"}`, with no minutes: predict its line first.

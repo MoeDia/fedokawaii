@@ -48,7 +48,7 @@ An array is many values of one type, side by side in memory. `int scores[5]` ask
 ```term array
 values of one type side by side in memory, each reached by its number, like scores[0]
 ```
-```term index
+```term array index
 the number in the brackets: how many values from the start
 ```
 
@@ -147,7 +147,7 @@ dojo run sh -c 'gcc -std=c23 -g -fsanitize=address -o past past.c && ./past'
 ## mistakes
 - `scores[5]` in a 5-long array: the last is `scores[4]`.
 - `i <= 5` in the loop: one turn too many.
-- `sizeof` on an array handed to a function: there it gives an address's size, 8, not the array's; day 89.
+- `sizeof` on an array handed to a function: there it gives an address's size, 8, not the array's; day 100.
 
 ## quiz
 ```quiz

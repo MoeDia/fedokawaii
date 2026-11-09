@@ -52,7 +52,7 @@ Memory is a long row of bytes, each a number from 0 to 255. A type tells C two t
 ```term byte
 8 bits, one small number from 0 to 255; memory is a row of them
 ```
-```term type
+```term C type
 how many bytes a value takes, and how C reads them
 ```
 ```term sizeof

@@ -16,7 +16,7 @@ a: nm
 ```
 
 ## example
-Day 94's finished program, with a Makefile beside it: a list of what each file is made from, and how.
+Day 105's finished program, with a Makefile beside it: a list of what each file is made from, and how.
 
 ```file score.h
 #ifndef SCORE_H
@@ -122,7 +122,7 @@ So change score.c, and make runs two lines: score.o, then main. main.o stays. Ch
 `CC = gcc` sets a make variable; `$(CC)` puts its value in. CFLAGS holds the track's flags once, for every line.
 
 ## exercise
-Warm-up: In ~/dojo/c, start clean: dojo run rm -f main *.o. Day 94's objects were built without the track's flags, and make trusts times, not flags. Then nvim Makefile and type the example's. Each recipe line starts with a press of [[Tab]], not spaces. Save and quit with :wq. Run dojo run make: three gcc lines. Predict, then run it again. Then type dojo run touch score.c: it sets score.c's mtime to now, as a save does. Which lines does dojo run make print now?
+Warm-up: In ~/dojo/c, start clean: dojo run rm -f main *.o. Day 105's objects were built without the track's flags, and make trusts times, not flags. Then nvim Makefile and type the example's. Each recipe line starts with a press of [[Tab]], not spaces. Save and quit with :wq. Run dojo run make: three gcc lines. Predict, then run it again. Then type dojo run touch score.c: it sets score.c's mtime to now, as a save does. Which lines does dojo run make print now?
 
 Real: Below the three rules, add two targets that name no file; main stays first, as make starts there. `clean` removes main and every .o. `run` needs main and runs it. List both after `.PHONY:` on a line of its own, so a file called clean can never stop them. Then run dojo run make clean, and dojo run make -s run: -s stops make printing each command. Print exactly:
 
@@ -197,7 +197,7 @@ The picture is the tree after touch score.c.
 </svg>
 ```
 
-dwl's own Makefile lists config.h among dwl's prerequisites. Change a key in config.h, and make builds dwl again: day 97.
+dwl's own Makefile lists config.h among dwl's prerequisites. Change a key in config.h, and make builds dwl again: day 108.
 
 The peek builds everything, touches score.c, and asks make why it works. Its debug output names each newer prerequisite and each target it must remake.
 

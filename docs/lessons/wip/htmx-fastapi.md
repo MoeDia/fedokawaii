@@ -69,7 +69,7 @@ the server that runs a FastAPI app: uvicorn FILE:NAME, port 8000 unless --port s
 
 In the example, curl asks as a browser would. Its `-w '\n'` adds a line break: the answer ends without one.
 
-`response_class=HTMLResponse` sends the string as HTML, not as JSON. The answer is a part of a page, made for htmx to swap in. `escape` turns `<`, `>`, `&` and quotes into text, as textContent did on day 78: a title can never become an element.
+`response_class=HTMLResponse` sends the string as HTML, not as JSON. The answer is a part of a page, made for htmx to swap in. `escape` turns `<`, `>`, `&` and quotes into text, as textContent did on day 89: a title can never become an element.
 
 ```term GET, POST
 the two kinds of request you use: GET reads and changes nothing, POST sends a change
@@ -86,7 +86,7 @@ serves a folder's files as they are; html=True answers / with index.html
 ```
 
 ## exercise
-Warm-up: In the second terminal, stop day 77's server with [[Ctrl+C]], then type dojo db and [[Enter]]. Type cd ~/dojo/sql, then nvim app.py. Import escape, psycopg, FastAPI and HTMLResponse as the example does, and make the app. Copy the query from progress.py and put b.id first, in the SELECT and in the GROUP BY. Write books(): for each row, an li like `<li>Kokoro, Natsume Soseki: 50 %</li>`, or not started. Join them with "\n". Save and quit with :wq, then type dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In the first terminal: curl -s localhost:8000/books.
+Warm-up: In the second terminal, stop day 88's server with [[Ctrl+C]], then type dojo db and [[Enter]]. Type cd ~/dojo/sql, then nvim app.py. Import escape, psycopg, FastAPI and HTMLResponse as the example does, and make the app. Copy the query from progress.py and put b.id first, in the SELECT and in the GROUP BY. Write books(): for each row, an li like `<li>Kokoro, Natsume Soseki: 50 %</li>`, or not started. Join them with "\n". Save and quit with :wq, then type dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In the first terminal: curl -s localhost:8000/books.
 
 Real: Stop uvicorn. In app.py, import StaticFiles and add the idea's mount line at the end. Open ../site/index.html and give the list `hx-get="/books" hx-trigger="load"`. Open ../site/main.js: delete from the line `const response = await fetch` to the end. The database is the truth now: remove books.json. Start uvicorn again, then dojo open. Predict: what does Snow Country say?
 

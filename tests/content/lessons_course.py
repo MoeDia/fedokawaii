@@ -15,6 +15,7 @@ holding the example's ```file NAME fences; a Part 1 example of
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,15 +42,20 @@ syllabus_ids = {i for _, a, b in days for i in (a, b)}
 for lid in sorted(course.keys() - syllabus_ids):
     print(f"FAIL {lid} is in no syllabus day")
 
+LUA_BIN = os.environ.get("LESSONS_LUA_BIN", "")  # (Lua 5.4 and Neovim: found before the sandbox narrows PATH)
 RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"],
         "rust": ["bash", "-c", "cat > main.rs && rustc -o main main.rs && ./main"],
         "sql": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "sql")],
         "html": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "page")],
-        "c": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "c")]}
+        "c": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "c")],
+        "lua": ["lua", "-"]}
 # an html example with a script runs in a browser, served with its ```file NAME fences (dojo-standin/browse)
 BROWSE = ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "browse")]
 # SQL runs in the dojo's own image, a fresh PostgreSQL each time (stateless: a lesson's file makes what
 # it reads); its checks call dojo db and dojo run, which the stand-in answers the same way
+if LUA_BIN:
+    os.environ["PATH"] = LUA_BIN + ":" + os.environ["PATH"]
+HAVE_LUA = bool(shutil.which("lua") and shutil.which("nvim"))
 os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin") + ":" + os.environ["PATH"]
 
 
@@ -68,6 +74,8 @@ def example(path, lid, part):
         return False, "one language an example"
     kind, source = kinds.pop(), "".join(b for _, b in code)
     run = RUNS[kind]
+    if lid.startswith("lua-nvim-") or lid == "lua-project-plugin":  # (Neovim's own Lua: print goes to stderr)
+        run = ["bash", "-c", "cat > ex.lua && nvim --clean -l ex.lua 2>&1"]
     if kind in ("python", "bash") and any(re.search(r"^(import psycopg|from fastapi)\b", body, re.M)
                                           for info, _, body in fences if info in ("python", "file")):
         run = RUNS["sql"] + RUNS[kind]  # needs the box: its PostgreSQL, FastAPI and uvicorn
@@ -104,6 +112,9 @@ for day, one, two in days:
             if need not in taught and not (part == 2 and need == one):
                 print(f"FAIL day {day}: {lid} needs {need}, not taught before it")
         taught.add(lid)
+        if lid.startswith("lua-") and not HAVE_LUA:
+            print(f"ok day {day} {lid}: skipped, no lua or nvim here")
+            continue
         if r["standard"] == 2:
             good, why = example(os.path.join(folder, lid + ".md"), lid, part)
             print(f"{'ok' if good else 'FAIL'} day {day} {lid}: example prints its output" + (f": {why}" if why else ""))
