@@ -1431,3 +1431,78 @@ CLAUDE (monitoring the run for the owner, S74): The owner (00:21): "the lock scr
    - the lamp flickers on a wrong try and glows steady on the right one.
    Keep each reaction under 120 ms and never in the way of input.
 4. The greeter gets the same body. Measure both moods (alignment, spacing, a single pixel grid) and repeat sa31e's VM proof: wrong, right, Caps Lock, empty Enter, screens off, and the password never shown or logged. Before and after screenshots go in the final report.
+
+## 2026-11-10 01:11 — in the plan: s75-s77
+CLAUDE (monitoring the run for the owner, S75): The owner (00:48): "use original Game Boy style and try to use the original retro colours", and (00:49): "do something useful with the background, more interesting." Claude rendered the second mock-up he saw: ref/lock-handheld-render-2.png on this branch (dark on top, light below).
+1. The body stays the ORIGINAL landscape handheld from S74. Never copy Nintendo's console or its marks; the retro feel comes from colours and details. Body colours:
+   - dark: charcoal;
+   - light: ivory 90s plastic.
+   The rest of S74's details stay: vermilion buttons, gold kanagu corners, the seal, the lamp.
+2. The screen uses the classic 4-shade dot-matrix green LCD palette in BOTH modes (darkest to lightest, about #0f380f #306230 #8bac0f #9bbc0f; choose and measure the exact shades). This replaces S41.3's theme-coloured LK2 palette, for the lock and greeter only.
+3. The background is a top-down pixel-art desk the handheld rests on: wooden planks with grain, a few sakura petals, and a cup of green tea with rising steam. Its useful parts:
+   - The cartridge in the top slot shows the ACTIVE KEYBOARD LAYOUT on its label: "EN", or "ع" for Arabic. It switches live when he changes layout, so he never types his password in the wrong one.
+   - Window light falls across the desk through a shoji and follows the real sun (S73's rule: sunrise to sunset in Sharjah, worked out offline). By day it is a warm patch from the left. At night it is soft moonlight from the right, sparse and calm, never noisy.
+   Small motion only: the steam rises; a petal drifts down now and then (at most one every 20 s). Everything is on one pixel grid, measured in both modes. No clock, no date, nothing else, as he asked before.
+4. S74.3's key reactions and S74.4's tests stand.
+
+## 2026-11-10 01:11 — in the plan: s75-s77
+CLAUDE (monitoring the run for the owner, S76): The owner (00:53): "I meant the original Game Boy vertical console, and do something else with the background, it's so ugly"; (00:54): "make the console look a little bit more real." Claude cannot copy Nintendo's console, so he was shown an ORIGINAL upright handheld: ref/lock-handheld-render-3.png on this branch, full 1080p, dark on top and light below. Build that:
+1. An upright (portrait) handheld in the middle of the screen. The LCD scene is at 3x (480×432 at 1080p) so the whole device fits; the device is about 648×966.
+   - Upper part: the screen in a near-black bezel. Under the screen, on the bezel: the keyboard layout label at the left ("EN", or "ع" for Arabic, switching live) and the tiny red torii seal at the right.
+   - Lower part: a D-pad at the left, two round red buttons side by side at the right, two pill keys in the middle, and speaker holes in a sakura pattern at the lower right.
+   - A small red lamp on the body, top right. Gold kanagu corner fittings.
+   Colours:
+   - dark: charcoal body;
+   - light: ivory body;
+   - both: the classic green 4-shade LCD (S75.2).
+2. ORIGINAL, never Nintendo's design:
+   - no names, logos or text on the bezel;
+   - not a grey brick and no single rounded corner;
+   - no diagonal magenta buttons and no slotted speaker;
+   - no power LED beside the screen.
+3. "More real", in pixel art on one 6 px grid at 1080p:
+   - light from the top left, shaded with an ordered dither;
+   - a bevel: light top and left edges, dark bottom and right;
+   - the case's seam line;
+   - the screen recessed, with an inner shadow;
+   - a fine dot-matrix grid between the LCD's dots;
+   - a faint dithered reflection band across the glass;
+   - button rims with a highlight;
+   - small grooves on the D-pad;
+   - a soft drop shadow.
+   It stays crisp: no blur and no anti-aliasing.
+4. Background, replacing the desk: a full-screen pixel sky that follows the real time of day (S73's Sharjah sunrise and sunset, worked out offline):
+   - night: a deep blue dithered gradient, stars, and the moon in its REAL phase, computed offline;
+   - day: a pale sky, the sun, and blocky clouds that drift very slowly;
+   - both: two mountain ridges with pines along the bottom.
+   Motion stays calm: clouds drift, and a star twinkles now and then.
+5. The mock-up's dialogue text lost a few strokes in Claude's quick downscale; build from the real 1x scene. The greeter gets the same. S74.3's reactions (each key dips a red button, Backspace the D-pad, Enter a pill key, the lamp flickers on a wrong try) and S74.4's tests stand.
+
+## 2026-11-10 01:11 — in the plan: s75-s77
+CLAUDE (monitoring the run for the owner, S77): The owner (00:56): "put way more effort into the realism and details of the console, make me impressed, and do a better job of the background." Claude made a detailed mock-up: ref/lock-handheld-render-4.png on this branch (full 1080p, dark on top, light below). The drawing code is ref/lock-handheld-mock.py, a quick PIL sketch: use it for the layout and the measurements, then build it properly in build-lk2.py. Match or beat its detail, at the same 3 px grid as the LCD's dots (640×360 logical pixels on a 1080p screen).
+Device:
+- A rounded body, every corner the same. A 6-tone shading ramp lit from the top left, ordered-dithered, with a moulded-plastic speckle.
+- A dark outline; light bevels on the top and left, dark on the bottom and right; a cool sky rim light on the right edge at night.
+- A parting seam near the top, and a moulded groove between the screen half and the controls half.
+- Gold kanagu corners with rivets.
+- A power slider on the top edge, a small red lamp with a glint (top right), a ribbed volume wheel on the right side, and a headphone jack and lanyard loop on the bottom edge.
+- A near-black bevelled bezel, with a fine gold maki-e inlay line and corner flourishes round the screen.
+- The screen sits in a recess with an inner shadow. A dot-matrix grid runs between the LCD's dots, and a faint two-band reflection crosses the glass.
+- Under the screen: "EN" or "ع" at the left and the torii seal at the right.
+- A D-pad in a round well: shaded arms, a dished centre and raised arrows.
+- Two convex red buttons in wells, each with a rim and a specular highlight.
+- Rubber pill keys in slots.
+- Sakura speaker holes, each with depth.
+- A three-step soft drop shadow.
+Background, a layered pixel landscape:
+- night: a dithered sky, stars at three brightnesses with a few glints, a faint milky band, and the REAL moon phase with a halo and maria;
+- day: the sun with a halo, shaded cumulus clouds and a few birds;
+- both: Mount Fuji with a snow cap shaded by the light, two ridges with mist between them, a pagoda on the left hill (windows lit at night), and pine forests;
+- fireflies over the near hill at night.
+Motion stays calm:
+- clouds drift slowly;
+- a star glints now and then;
+- the mist moves very slowly;
+- fireflies blink;
+- the lantern flickers softly.
+Never more than a few things move at once, and nothing moves faster than the lock's own reactions.
