@@ -38,8 +38,9 @@ if len(box) != 1:
     print(f"launcher-calc ({th}): {len(box)} popups on the last shot")
     sys.exit(1)
 x0, y0, x1, y1 = box[0]
-# under the line typed on: the heading's row and air, the line, a row of air (§7): 80 px under the frame's top
-under = (y0 + 80, y1, x0 + 8, x1 - 8)
+# under the line typed on: the heading's row and air, the line, a row of air (§7): 80 px under the frame's top;
+# from the rows' band on: yubi bobs in the gutter left of it (kawa-panel YUBI_X 11, sa15c), motion on purpose
+under = (y0 + 80, y1, x0 + 32, x1 - 8)
 fs = sorted(glob.glob(os.path.join(d, "fr", "*.png")))
 pics, seq = [], []
 for f in fs:
