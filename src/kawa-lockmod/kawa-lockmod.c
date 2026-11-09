@@ -2,7 +2,8 @@
  * kawa-lockmod — the lock screen's own part of gtklock (a gtklock 4 module; kawa-lock loads it
  * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). On every screen:
  *
- *  The scene (the owner, 4 Nov 19:11: a painting, 1920 × 1080). The mood's picture (KAWA_LOCK_ART/
+ *  The scene (since r28 sa31 LK-2, tools/build-lk2.py: a Game Boy screen, 480 × 270 shown 4 ×, no gate).
+ *  The mood's picture (KAWA_LOCK_ART/
  *  lock-scene.png) drawn under gtklock's layout at the most the screen holds whole — pixel for pixel
  *  at its own size or a whole number of times it, smooth otherwise —, centred, the ground of
  *  lock-scene.txt round it — and on it, from lock-scene.txt: the password as marks in the mood's
@@ -12,7 +13,8 @@
  *  bar as tall as a mark at the next place, once a second, there while the line has the keyboard;
  *  every key flares the newest mark for a moment (an answer too past the row's end).
  *
- *  The gate (the owner, 4 Nov: "he faces me; a secret key opens his mouth; I type; he closes his mouth
+ *  The gate (optional: LK-2 has none).
+ *  (The owner, 4 Nov: "he faces me; a secret key opens his mouth; I type; he closes his mouth
  *  like he ate it; then he logs me in"; the same for the angel). lock-gate.png's frames, shut first,
  *  drawn over the scene at lock-scene.txt's gate: shut at rest and every key does nothing but the
  *  secret one (Tab), which opens it; open, keys type; Enter shuts it on
@@ -230,7 +232,7 @@ static void no_icon(GObject *o, GParamSpec *p, gpointer data)
 		gtk_entry_set_icon_from_icon_name(GTK_ENTRY(o), GTK_ENTRY_ICON_SECONDARY, NULL);
 }
 
-/* ── the scene (lock-scene.txt: build-lock.py's words) ────────────────────────────────── */
+/* ── the scene (lock-scene.txt: build-lk2.py's words) ─────────────────────────────────── */
 typedef struct { double r, g, b; } ink;
 #define MAX_ANIMS 12
 #define MAX_SPARKS 64
@@ -289,7 +291,7 @@ static gboolean hexink(const char *s, ink *c)
 	return TRUE;
 }
 
-/* ── the samurai's states (lock-samurai.txt: build-samurai.py's words) ─────────────────── */
+/* ── the samurai's states (lock-samurai.txt: build-lk2.py's tanuki) ──────────────────────── */
 enum { SAM_IDLE, SAM_START, SAM_READY, SAM_KEY0, SAM_KEY1, SAM_KEY2, SAM_DELETE, SAM_RIGHT, SAM_WRONG, SAM_STATES };
 #define SAM_FRAMES 8
 static const char *const sam_names[SAM_STATES] = { "idle", "start", "ready", "key0", "key1", "key2", "delete", "right", "wrong" };

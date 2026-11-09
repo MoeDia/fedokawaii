@@ -2,10 +2,11 @@
 """tools/build-ink.py — the demon and the angel, one painting each (the owner, 4 Nov 18:32, 19:11, 19:12:
 "a Renaissance Japanese style painting, as detailed as possible"; no pixel art for the lock or the heads).
 
-    python3 tools/build-ink.py [--preview DIR] [lock|heads|all]
+    python3 tools/build-ink.py --out DIR [dark|light|lock|all]
 
-Made from art/ink/SOURCES.md's plates and sources, cut in tools/ink_engrave.py's one hand. Writes the
-lock's painting and its layers (configs/home/.local/share/fedokawaii/MOOD/lock-*), fetch's portrait
+Made from art/ink/SOURCES.md's plates and sources, cut in tools/ink_engrave.py's one hand. Writes the old
+lock's painting and its layers into DIR/MOOD/lock-* (never configs/: the lock is LK-2's, tools/build-lk2.py;
+the painting lives on as the saver's saver-wall.png and the greeter's greet-*, r28 sa31b2a/c), fetch's portrait
 (head.six), the heads for menus and the bar (themes/MOOD/face*.png) and the prompt's glyphs.
 Needs Pillow, numpy and scipy.
 """
@@ -1064,7 +1065,6 @@ def light_frame(L, q, flames=False, a_ink=None, rays=None):
     return np.clip(img, 0, 1)
 
 
-SHARE = ROOT / "configs/home/.local/share/fedokawaii"
 OPENINGS = (0, .18, .4, .64, .88, 1.1, 1.3)     # the jaw's frames, shut first
 DARK_ROW = (886, 830, 23, 7)
 
@@ -1156,10 +1156,10 @@ LIGHT_WORDS = (1040, 1070)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", help="write here, not into the repo's folders")
+    ap.add_argument("--out", required=True, help="write DIR/dark and DIR/light here (never configs/: LK-2 is the lock)")
     ap.add_argument("what", nargs="?", default="all")
     args = ap.parse_args()
-    root = pathlib.Path(args.out) if args.out else SHARE
+    root = pathlib.Path(args.out)
     if args.what in ("dark", "lock", "all"):
         build_dark(root / "dark")
     if args.what in ("light", "lock", "all"):

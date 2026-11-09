@@ -8,8 +8,10 @@ stay on the wallpapers. Z is the samurai's room, the same in every world: its fl
 
     python3 tools/build-lockmap.py [--preview DIR]
 
-Writes, for theme.sh to install, configs/home/.local/share/fedokawaii/MOOD/lock-map-NAME.png.
---preview DIR: a sheet of the 4 at 1 × per mood.
+The lock is LK-2's now (tools/build-lk2.py, r28 sa31); of the 8 worlds one is kept, shiro, the castle at
+night: the ISO's boot art (tools/build-iso-art.py, tools/build-iso.sh) is cut from it (r28 sa31b2c).
+Writes configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png.
+--preview DIR: and DIR/lockmap-shiro.png.
 """
 import argparse
 import pathlib
@@ -53,147 +55,6 @@ WORLDS = {
             floor="chest chestopen lantern swords bonsai daruma barrel jar crate books kettle shrine cat skeleton ninja tanuki".split(),
             ceil="hanglamp bell bat hanglamp chain".split(), wall="scroll torch banner torch key coin".split(),
             bits=("wisp", 5)),
-        "kozan": dict(  # the mine: tunnels, carts, crystals, a lake of glow far down
-            rows=["   ##     ###   ",
-                  "aaa##bbb##ccc#dd",
-                  "#ee##bbb#fff##dd",
-                  "#eeggg##hhh#iiii",
-                  "jj#ggg#kkk##iiii",
-                  "jjll###kkkmmm#nn",
-                  "#oll#ZZZZZZ#mm#n",
-                  "pooq#ZZZZZZ#rr#n",
-                  "pqqq#ZZZZZZssrtt",
-                  "uuuvvvwwwwwxxxxx"],
-            cave=True,
-            sky=dict(bands=["10121e", "171a2c", "252036"], stars=60),
-            rock=("strata", "2a2230", "3a2e3c", "6a8a4a", "1c1622"), roof=("2c3a58", "3f5478", "5e789a"),
-            backs=[("cave", "1b1826", "241f30"), ("cave", "201a22", "2c2428"), ("cave", "14202a", "1c2c36"),
-                   ("plank", "2f2016", "241810"), ("cave", "261826", "33203a")],
-            stage=("stone", "15141f", "211f2e"), pool=("e", "1a6a98", "50d0e0", .22),
-            floor="cart crystal crystal mushroom barrel crate jar slime lantern anvil chest skeleton mushroom frog".split(),
-            ceil="stalactite stalactite bat stalactite hanglamp chain".split(), wall="torch coin key crystal".split(),
-            bits=("coin", 7), glow="crystal"),
-        "suichu": dict(  # the temple that sank: all of it under water, the moon somewhere above
-            rows=["                ",
-                  "    ^^^    ^^   ",
-                  "    aaa    bb   ",
-                  " ^^ ccc  ddbb   ",
-                  " ee ccc  dd  ff ",
-                  "geehhiijjkkllff ",
-                  "gmmnnZZZZZZoopp#",
-                  "#qqnnZZZZZZrrpp#",
-                  "#qqssZZZZZZrrtt#",
-                  "##uuuuvvvvwwww##"],
-            sky=dict(bands=["0c4a6a", "0a3c5c", "08304e", "062640", "051c32"], rays=9, seabed="0f2c3c"),
-            rock=("stone", "1d4450", "2a5c66", "4e9a8a", "10303c"), roof=("104a58", "1a6a72", "38a08c"),
-            backs=[("stone", "0e3448", "0a2a3c"), ("shoji", "24505a", "0e3440"), ("brick", "12405a", "0c304a"),
-                   ("plank", "1e4048", "163238"), ("stone", "164a50", "103a40")],
-            stage=("seigaiha", "07243a", "0e3650"), pool=("e", "0c5a7a", "3cb0c8", .25), ink=dict(l="50e0c0", L="d0fff0"),
-            floor="seaweed seaweed coral anchor chest jar shrine coral skeleton crate seaweed cat".split(),
-            ceil="seaweed bell hanglamp chain".split(), wall="koi koi scroll coin koi".split(),
-            bits=("koi", 11), dust="bubble"),
-        "kaji": dict(  # the sword forge in the volcano: chains, furnaces, a river of fire at the foot
-            rows=["####aaaa##bbbb##",
-                  "cc##aaaa##bbbbdd",
-                  "cceeeff#ggg#hhdd",
-                  "##eeeff#ggg#hhii",
-                  "jjjkk##lll##mmii",
-                  "jjjkk#nnnnoommpp",
-                  "qqrrrZZZZZZssspp",
-                  "qqrrrZZZZZZssstt",
-                  "uuvvvZZZZZZwwwtt",
-                  "xxxxxxxxxxxxxxxx"],
-            cave=True,
-            sky=dict(bands=["1c0a0c"]),
-            rock=("strata", "2c1412", "42201a", "c8602a", "1c0c0c"), roof=("3a1816", "5a241c", "a04024"),
-            backs=[("brick", "3a1a14", "2a120e"), ("stone", "341614", "260e0e"), ("cave", "401c12", "2e1410"),
-                   ("plank", "38201a", "281612"), ("brick", "4a2212", "361808")],
-            stage=("stone", "1f0e0e", "32170f"), pool=("l", "e84a18", "ffd040", .35),
-            floor="anvil cauldron swords sword barrel crate chest sword kettle cart shrine jar".split(),
-            ceil="chain chain gear hanglamp chain".split(), wall="torch gear sword banner torch".split(),
-            bits=("wisp", 4), dust="ember", lastpool=True),
-    },
-    "light": {
-        "haru": dict(  # spring: a town climbing a hill under cherry trees
-            rows=["                ",
-                  "            ^^^ ",
-                  " %%      ^^^aaa%",
-                  "%%%%  ^^^bbbaaa%",
-                  "%%%%^^cccbbbdd%%",
-                  "^^^^eefffggddhhh",
-                  "iiijjZZZZZZkkkhh",
-                  "iiillZZZZZZmmnnn",
-                  "oopllZZZZZZmmnnn",
-                  "qqqqrrrrssssttt#"],
-            ink=dict(K="4a3a44"),
-            sky=dict(bands=["bfe4f2", "d4eef2", "f2f0e0", "fce4d8"], sun=(90, 44, 20), peaks="c8dce6", clouds=7),
-            rock=("earth", "c9a98a", "dcc0a0", "a6cf78", "8f7360"), roof=("6a7a96", "8a9cb6", "b4c4d4"),
-            backs=[("shoji", "fff6e4", "c4a884"), ("plank", "e8c8a0", "d4b086"), ("shoji", "fdeee0", "d0a890"),
-                   ("wash", "fbe0dc", "f4ccd0"), ("plank", "dcc0a4", "c8a88c")],
-            stage=("asanoha", "fff8ee", "f8e4da"), canopy=("e88aa0", "f8bccb", "fde2e6"),
-            floor="bonsai daruma lantern chest barrel jar kettle books cat tanuki tree bucket frog shrine".split(),
-            ceil="hanglamp bell bell hanglamp".split(), wall="scroll kite heart scroll coin".split(),
-            bits=("kite", 3), dust="petal"),
-        "kumo": dict(  # the islands in the clouds: pavilions, kites, a long rainbow
-            rows=["     ^^^        ",
-                  "  ^^ aaa   ^^^  ",
-                  "  bb aaa%  ccc  ",
-                  " %bb%   %%%ccc% ",
-                  "  ^^  ^^ee^^ ^^ ",
-                  "  dd%%ffffgg%hh%",
-                  "iidd%ZZZZZZ%kkll",
-                  "iijj%ZZZZZZ%kkll",
-                  "iijj%ZZZZZZ%%%%%",
-                  "%%%%%%%%%%%%%%%%"],
-            ink=dict(K="3e4a6a"),
-            sky=dict(bands=["8fd0f4", "aee0f8", "c9ecfa", "e2f5fb"], rainbow=True, clouds=14),
-            rock=("cloud", "e8eff8", "ffffff", "ffffff", "b4c4dc"), roof=("c8524a", "e27860", "f4ac8c"),
-            backs=[("shoji", "fffaf0", "d8c4a4"), ("wash", "fff0d8", "fde4c4"), ("plank", "f0d8b0", "e0c498"),
-                   ("wash", "e4f0fc", "d4e6f8"), ("shoji", "fff4ec", "e4b8a4")],
-            stage=("seigaiha", "fffdf6", "e6f0fa"), canopy=("c4d4ea", "f0f6fc", "ffffff"),
-            floor="kettle bonsai lantern chest books daruma jar cat shrine bell torii".split(),
-            ceil="bell hanglamp bell".split(), wall="kite scroll heart kite coin".split(),
-            bits=("kite", 6), dust="spark"),
-        "yu": dict(  # the hot-spring mountain: pools, steam, falling water, monkeys
-            rows=["       ^^       ",
-                  "      ^aa^      ",
-                  "     ##bb##     ",
-                  "    ccc##ddd    ",
-                  "  ##ccceeeddd## ",
-                  " ffff#eee#gghhh ",
-                  "#fiiiZZZZZZgghh#",
-                  "jjiiiZZZZZZkkkll",
-                  "jjmmmZZZZZZkkkll",
-                  "nnnnooooopppppqq"],
-            ink=dict(K="3e4a3e"),
-            sky=dict(bands=["cfe8d8", "dff0dc", "f0f4dc", "faf0d4"], peaks="b6d4bc", clouds=6, sun=(560, 40, 16)),
-            rock=("strata", "9ab08e", "b0c4a0", "8cc060", "708868"), roof=("5a6a58", "7a8c74", "a4b49a"),
-            backs=[("plank", "e8d4ac", "d8c094"), ("shoji", "fbf4e0", "b49c78"), ("wash", "d8f0ec", "c4e8e4"),
-                   ("stone", "d4dcc4", "c0caae"), ("plank", "dcc8a0", "ccb48c")],
-            stage=("seigaiha", "f8fbee", "e2eeda"), pool=("e", "6cc8d8", "d0f4f4", .5), steam=True,
-            floor="monkey bucket bamboo bamboo frog lantern bonsai jar kettle monkey tanuki shrine".split(),
-            ceil="hanglamp bell hanglamp".split(), wall="scroll heart coin scroll".split(),
-            bits=("frog", 0), dust="steam", falls=3),
-        "yuki": dict(  # the snow shrine on the peaks: ice caves, red gates, soft falling snow
-            rows=["  ^^        ^^^ ",
-                  "  aa   ^^   bbb ",
-                  "##aa## cc ##bbb#",
-                  "#dd#####c##eee##",
-                  "#ddfff#gggg#eehh",
-                  "iifff##gggg##hhh",
-                  "iijjkZZZZZZllhhh",
-                  "mmjjkZZZZZZllnnn",
-                  "mmoooZZZZZZpppnn",
-                  "qqqqqqrrrrrrssss"],
-            ink=dict(K="42506a"), cave=True,
-            sky=dict(bands=["c8dcec", "d8e6f2", "e6eff6", "f2f6fa"], peaks="b4c8dc", clouds=4),
-            rock=("snow", "c4d6e8", "d0e0ee", "ffffff", "8ea4bc"), roof=("a84038", "c85a4c", "fafcff"),
-            backs=[("cave", "e0ecf6", "d0e2f0"), ("shoji", "fbf8f0", "a89c94"), ("cave", "d4e6f4", "c4dcee"),
-                   ("plank", "dcc8b4", "c8b4a0"), ("wash", "f0f4fa", "e4ecf6")],
-            stage=("asanoha", "fbfdff", "e4eef8"), pool=("e", "a4d4f0", "e8f8ff", .22),
-            floor="snowman torii lantern crystal chest jar bonsai cat kettle shrine snowman bucket".split(),
-            ceil="stalactite hanglamp stalactite bell".split(), wall="scroll coin heart key".split(),
-            bits=("kite", 2), dust="snow"),
     },
 }
 
@@ -774,16 +635,11 @@ def main():
     ap.add_argument("--preview")
     args = ap.parse_args()
     for mood, worlds in WORLDS.items():
-        made = []
         for name, world in worlds.items():
             img = Map(world, name).build(mood)
             img.save(OUT / mood / f"lock-map-{name}.png", optimize=True)
-            made.append(img)
-        if args.preview:
-            sheet = Image.new("RGB", (W * 2 + 4, H * 2 + 4), "#808080")
-            for i, img in enumerate(made):
-                sheet.paste(img, ((i % 2) * (W + 4), (i // 2) * (H + 4)))
-            sheet.save(pathlib.Path(args.preview) / f"lockmap-{mood}.png")
+            if args.preview:
+                img.save(pathlib.Path(args.preview) / f"lockmap-{name}.png")
 
 
 if __name__ == "__main__":

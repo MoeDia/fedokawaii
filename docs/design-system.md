@@ -20,11 +20,11 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the seal (vermilion) | Jasper Red | Brick Red (a softer, older red) |
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
-| art (the lock and the heads are engraved paintings, everything else stays pixel art) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
-| the lock | an engraved Hannya mask, facing you, in a torch-lit hall of carved war: his jaw is the gate | Schongauer's engraved angel over the waves, between carved pillars and their torches: the scroll on her staff is the gate |
-| its quote | 口は禍の門 — the mouth is the gate of misfortune | 言わぬが花 — better left unsaid |
-| the lock's samurai (owner, 6 Nov; art/samurai.txt, tools/build-samurai.py: 72 × 64 cells, the lock's grid, whole pixels; states idle, start, ready, three cuts in turn for a key, delete, right, wrong: never which key; the right one plays before the unlock, 0.71 s dark, 1.14 s light) | a small man in red lacquer and indigo, a brass kuwagata: he shouts, cuts with a flame's arc, is knocked to one knee when wrong, leaps with the blade high when right | a gentle woman in white and vermilion, black hair tied, her blade and scabbard slim and unlined: petals where he has sparks; she bows when right, kneels with a tear and smiles again when wrong |
-| the lock's maps (owner, 6 Nov; rooms laid by hand in tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, the lock's grid, whole pixels; a letter a room on 16 × 10; the corner's map is the world's own rooms; his room Z the same in all 8, floor at row 318, the rope and two posts, joined by doors only; no demon, no angel) | shiro, the castle at night; kozan, the mine; suichu, the sunken temple; kaji, the sword forge in the volcano | haru, a spring town under cherry trees; kumo, pavilions in the clouds under a rainbow; yu, the hot-spring mountain; yuki, the snow shrine |
+| art (the heads, the saver and the login are engraved paintings, everything else stays pixel art: the lock too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
+| the lock (LK-2 "dmg", his pick S35; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a red-less torii, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, torii, pines and lanterns, no stars |
+| its words | the tanuki's line in his box: "Who goes there?" | the same |
+| the ISO's samurai (owner, 6 Nov, once the lock's; art/samurai.txt, tools/build-samurai.py, now a module only: his idle pose on the ISO's boot menu, tools/build-iso-art.py; r28 sa31b2c) | a small man in red lacquer and indigo, a brass kuwagata | (the light's gentle woman in white and vermilion: drawn, unused) |
+| the ISO's castle (owner, 6 Nov, once one of the lock's 8 maps; tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py; the other 7 went with the old lock, r28 sa31b2c) | shiro, the castle at night, its catacombs under the hill | — |
 | the hands of the typing app (owner, 6 Nov: no demon or angel but the wallpapers; `tools/build-typing-art.py`) | a ronin's gauntlets: red lacquer, laced lames, a gold rivet on the tekko, a studded iron cuff, chain mail; each finger's cap wears its colour | a shrine priest's bare hands, an almond nail in each finger's colour, the sleeve of asagi tied back with a red cord |
 | the head (quick settings' tile on the bar, the prompt, fetch, the masthead; owner, 6 Nov: no demon or angel anywhere but the wallpapers; docs/art/heads.md, `tools/build-head.py`) | the Fedora logo, bloody: blood-red, bone f, a wet gloss, blood hanging under it; open: it runs, a drop lets go | the Fedora logo, lighty: bright sky, white f, soft gold points of light; open: the light spreads |
 
@@ -639,64 +639,27 @@ the tiles of a group, 12 px between groups.
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
-- **Lock** (the owner, 19:11: this pixel scene stands only until lane-ink's full-resolution painting
-  lands, which replaces all of it). (gtklock + kawa-lockmod; one scene per mood, never the wallpaper;
-  `tools/build-lock.py`: flat tones, as old pixel art is; a shape has its tone,
-  its bevels face the nearer torch, the light raises the tones by whole steps). The camera is low (the
-  owner, 18:45): the wall leans to a point high over the middle, near things large, the eaves seen from
-  below; hard chiaroscuro, nothing calm or empty. Dark: a castle wall (ishigaki, joints `lo`) in stepped
-  pools of torchlight, stone by stone, the rest all but black; rafters' ends, a stone beam with the
-  thunder key and the war marching along it, brackets under it, the quote gilded on its lintel between
-  the figure's horns; a shimenawa with its paper; two torches (`flame`, 8 frames a second, out of step);
-  two panels of carved battle, oni against tennin, in deep relief; flames cut dark behind the figure in
-  ember-red lines; the sea's waves on the step; chains, rocks and the dead black in the foreground. His
-  mouth is the gate (five frames, `lock-gate.png`, `gate` in `lock-scene.txt`): open, the password glows
-  in it, each character an ember — a mark of the scene's own pixels (arms `flame`, middle `strong`,
-  corners `accent_lo`; the arms `asagi` while Caps Lock is on), the newest eight in sight, 7 px apart —
-  and the caret a bar as tall as a mark in `flame`, blinking once a second, always there while the line
-  has the keyboard.
-  Light: the same story in the sky of an old screen, seen from below: paper in stepped pools paler round
-  two hanging bronze lanterns (a small flame in each fire box, 8 frames a second), fine rays over it;
-  vermilion eaves, the thunder key and the war in gold, the quote in sumi on a plaque with its seal; the
-  same battle in sumi, shu and gold, heaven's host small and high, the oni large at your feet, its tiers
-  parted by suyari-gasumi (straight gold bars with rounded ends, stepping, an inner line, sparing
-  kirikane); gold flames behind the figure. The sutra in her hands is the gate (five frames, the same
-  way): unrolled, each character a brush mark on its paper (`strong`, its corners `lo`), the caret in
-  `accent`.
-  Its life (`anim` and `sparks` in `lock-scene.txt`, about 0.7 % of a core): the torches' or lanterns'
-  light moving on the stones, the carvings and the paper in six stepped frames, smoke, embers rising,
-  petals falling.
-  One quote per mood (§0) in Sumi UI's own pixels on a plaque, as a temple's hall carries its name, no
-  translation; no date, no time, no buttons, no hint. The scene is drawn at whole pixels (×3 on 1080p),
-  centred, its edges' own colour round it (kawa-lockmod). A wrong password says so at once (the marks
-  scatter, the gate shakes 3 px twice — §11), and the line is empty again.
-- **Lock** (gtklock + kawa-lockmod; one painting per mood, never the wallpaper, 1920 × 1080, `tools/build-ink.py`; the
-  owner, 4 Nov 19:11 and 21:40: "drop this pixelated act", "super solid and beautiful"; sources: `art/ink/SOURCES.md`).
-  One engraver's hand: every line one ink, cut at 3 × and reduced, washes laid flat under the lines, no blur, nothing
-  empty. Dark (his master M1): the engraved Hannya at the middle, facing you, long ringed horns, the mane in fine lines
-  of light, brow and cheeks cut with scrolls, a robe's collar; behind it a hall of carved stone, angels and demons at
-  war, two torches, warm paper falling into black; the quote gilded on a stone tablet between the horns. His jaw is
-  the gate (seven frames, `lock-gate.png`, `gate` in `lock-scene.txt`): shut he grins, the secret key opens it, the
-  password burns in his throat, each character a small drawn fire (`lock-marks.png`, the newest eight in sight,
-  23 px apart; their shape in `asagi` while Caps Lock is on), the caret a bar as tall as a mark; Enter shuts it on them.
-  Light (his master M2): Schongauer's angel, her line kept and strengthened, in an indigo wash with the gold ring
-  behind her head, rising out of the sea between two great waves and two carved pillars whose figures hold burning
-  torches, clouds in curling scrolls, sakura; the quote on a print's title slip with its red seal. The banderole she
-  held is the scroll, rolled on her staff (seven frames, the same way): sealed with a red hanko at rest; unrolled by
-  the secret key, gold columns on its paper, each character one stroke of the brush in its column; rolled and sealed
-  again on Enter.
-  Its life (`anim`, `frames` and `sparks` in `lock-scene.txt`): the fires licking (a strip, 8 frames a second, the two
-  out of step), a veil of one dark ink thin and thick over the stone as they breathe (ink stays ink, the paper falls
-  and rises: never a colour laid on the carvings), the fire seen in the demon's pupils, embers rising; the angel's
-  rays turning, petals falling. All of it asleep while the screens are dark.
-  One quote per mood (§0) in a brush's own hand (Yuji Boku), no translation; no date, no time, no buttons, no hint.
-  Shown pixel for pixel on 1080p, smooth on any other size, centred, the mood's ground round it. A wrong password says
-  so at once (the marks scatter, the gate shakes twice — §11), and the line is empty again. What PAM says is one line
-  of words low on the painting, its own halo round its letters.
-- **Login** (greetd + kawa-greet): the same scene as the lock — the first lock of the day — and
-  into the desktop by the greeter → session motion (§11).
-- **Screensaver** (kawa-saver): the lock's own painting, asleep: `lock-scene.png` itself, and over it one patch, the figure at rest (`saver-lids.png`: the mask's eyes shut, re-cut by the lock's own engraver; the angel's shut, her head bowed, her halo down to a trace). `saver-scene.txt`: tools/build-saver.py. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
-  fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the lock's own flames burn in it; on the dark, smoke curls off each flame up to the beam and embers
+- **Lock** (gtklock + kawa-lockmod; LK-2 "dmg", his pick S35, r28 sa31; `tools/build-lk2.py`, drawing and palettes
+  from `tools/lk-options.py`). A 480 × 270 scene shown 4 × on 1080p, pixel for pixel, the Game Boy's case colour
+  round it (`ground`); nothing but the Game Boy screen in its middle, 160 × 144 (no clock, no date, no power, no LED:
+  S35, "Focus"). Four shades a mood, nothing else (dark: night indigo; light: the old green-grey). On it a torii, its
+  gate shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
+  frames, out of step), on the dark the stars twinkling (`anim stars`, eight frames); the tanuki at the gate with his
+  staff (`lock-samurai.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
+  reactions in turn that never tell which key, delete, right: he bows, wrong: eyes shut, he shakes his head); his box
+  at the foot of the screen, a 1 px double frame, his line in it ("Who goes there?"). Each character a heart
+  (`lock-marks.png`, 8 × 8) in the box, 8 px apart, the newest seventeen in sight, in the darkest shade (`caps`, the
+  second shade, while Caps Lock is on); the caret a bar as tall as a heart, the same shade. There is no gate strip
+  (`plate` of no size, no `gate` in `lock-scene.txt`): the gate stays shut while you type. A wrong password says so at
+  once (the tanuki's wrong state, the hearts scatter), and the line is empty again; the right one plays his bow, then
+  dwl dissolves the scene off the desktop. What PAM says is one line of words under the screen (`words`).
+  Still to come (r28 sa31b3, sa31c): his lines as states (Caps Lock, "...not quite.", "Welcome home!"), the gate
+  sliding open and the view walking through on the right password, the moon, wind in the pines.
+- **Login** (greetd + kawa-greet): the old lock's engraved painting (the Hannya, Schongauer's angel; its own copies,
+  `configs/setup/greeter/`, r28 sa31b2a) until LK-2's twin lands (r28 sa31d), and into the desktop by the
+  greeter → session motion (§11).
+- **Screensaver** (kawa-saver): the old lock's painting, asleep: `saver-wall.png` (once `lock-scene.png`, kept under the saver's name, r28 sa31b2a), and over it one patch, the figure at rest (`saver-lids.png`: the mask's eyes shut, re-cut by the lock's own engraver; the angel's shut, her head bowed, her halo down to a trace). `saver-scene.txt`: tools/build-saver.py. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
+  fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the old lock's flames burn in it (saver-flame.png); on the dark, smoke curls off each flame up to the beam and embers
   rise, cooling; on the light, gold dust hangs in the air and petals fall. Twelve steps a second, each thing a layer of its own, the
   small ones scaled up smooth by the compositor. The time is a seal, 168 × 228 px, cut from worn stone, its digits
   (12-hour, two rows of two) cut out: the painting shows faintly through them. Every minute it is struck at another third of the frame (`spot`, clear of the figure, in turn across the frame, a little aside each time) in the hot ink, and cools in a second. Away (`--idle`) the
@@ -746,9 +709,9 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 | a notice | its frame at once, its words dissolving in; dissolves away | 240 · 200 |
 | the level display | at once with the key; dissolves away | 0 · 300 |
 | the lock comes | at once | 0 |
-| the gate opens (the secret key: Tab) · shuts (Enter, on the marks; Esc, the line cleared) | the mouth, the lotus: its five frames, gentle at both ends; shut at rest, and every other key is nothing | 340 |
-| the lock goes (the right password) | shut, a beat while PAM answers, then dwl dissolves the scene off the desktop | 420 |
-| a wrong password | the gate opens again, the embers (motes) scatter and fade, the gate shakes 3 px twice | 240 |
+| a key · a delete (LK-2) | a heart in the box, the tanuki's key reaction (one of three in turn) · the last heart goes, he looks round | 100 · 200 |
+| the lock goes (the right password) | the tanuki bows (1.04 s), then dwl dissolves the scene off the desktop | 420 |
+| a wrong password | the hearts scatter, the tanuki shuts his eyes and shakes his head (1.02 s), the line is empty again | 240 |
 | login → desktop | the scene dissolves into the desktop; the bar's tiles stamp in from left to right, 30 ms apart | 900 |
 | a theme switch · a new wallpaper | the wash (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): five drops of the new mood's darkest ink land on the old picture and bleed out along a paper grain in 3 px pixels, a wet rim at their edge; the pointer's picture changes the moment the wash reaches it | 1200 |
 | the screensaver comes | the painting closes over the desktop from the edges to the figure's place, a soft edge 150 px wide, on a spring | 1200 |

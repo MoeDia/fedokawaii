@@ -3,7 +3,7 @@
 direction §8), at the wallpapers' grid: 640 × 360, shown 3 × 3 on 1080p (2 × 2, 4 × 4 … elsewhere:
 whole pixels). All drawn here, no picture behind it.
 
-    python3 tools/build-lock.py [--preview DIR]
+    python3 tools/build-lock.py --out DIR [--preview DIR]
 
 The owner, 4 Nov: "the demon facing me; a secret key opens his mouth; I type; he closes his mouth
 like he ate it; the dungeon far denser, ancient carvings of demons and angels fighting" — "the same
@@ -29,7 +29,8 @@ sealed (言わぬが花, better left unsaid).
 Each scene is flat tones, as old pixel art is: a shape has its tone, its bevels face the nearer
 torch, the light raises the tones by whole steps, nothing is smoothed.
 
-Writes, for theme.sh to install, configs/home/.local/share/fedokawaii/MOOD/:
+The shipped lock is LK-2's (tools/build-lk2.py, r28 sa31): this one draws the old scenes only into a folder
+you name, never into configs/ (r28 sa31b2c). Writes OUT/MOOD/:
     lock-scene.png   the scene, indexed, its gate open (so a module that draws no frames still works)
     lock-gate.png    the gate's frames side by side, shut first (GATE_FRAMES), the scene under them
     lock-scene.txt   where the module draws on it (the gate's frames, the flames, the password's row,
@@ -49,7 +50,6 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "configs/home/.local/share/fedokawaii"
 FONT = pathlib.Path("/usr/local/share/fonts/fedokawaii/SumiUI.ttf")     # (theme.sh installs it)
 _spec = importlib.util.spec_from_file_location("build_heads", ROOT / "tools/build-heads.py")
 bh = importlib.util.module_from_spec(_spec)
@@ -1190,21 +1190,22 @@ def figure_mask(frames, at):
     return m
 
 
-def write(mood, scene, strip, fire_, words, anims):
-    scene.convert("P", palette=Image.ADAPTIVE, colors=64).save(OUT / mood / "lock-scene.png", optimize=True)
-    strip.convert("P", palette=Image.ADAPTIVE, colors=64).save(OUT / mood / "lock-gate.png", optimize=True)
-    fire_.save(OUT / mood / "lock-flame.png", optimize=True)
+def write(out, scene, strip, fire_, words, anims):
+    scene.convert("P", palette=Image.ADAPTIVE, colors=64).save(out / "lock-scene.png", optimize=True)
+    strip.convert("P", palette=Image.ADAPTIVE, colors=64).save(out / "lock-gate.png", optimize=True)
+    fire_.save(out / "lock-flame.png", optimize=True)
     for name, im in anims.items():
-        im.save(OUT / mood / f"lock-{name}.png", optimize=True)
-    (OUT / mood / "lock-scene.txt").write_text(words)
+        im.save(out / f"lock-{name}.png", optimize=True)
+    (out / "lock-scene.txt").write_text(words)
 
 
 def main():
     ap = argparse.ArgumentParser(description="the lock screen's scenes (T19q 8)")
+    ap.add_argument("--out", type=pathlib.Path, required=True, help="write OUT/dark and OUT/light here (never configs/: LK-2 is the lock)")
     ap.add_argument("--preview", type=pathlib.Path, help="also write the 3 × 3 previews here")
     a = ap.parse_args()
     for mood in ("dark", "light"):
-        (OUT / mood).mkdir(parents=True, exist_ok=True)
+        (a.out / mood).mkdir(parents=True, exist_ok=True)
     first = 320 - (GATE_PITCH * (GATE_N - 1) + 1) // 2         # (the row's middle on the screen's)
     # dark
     frames = oni_frames()
@@ -1228,7 +1229,7 @@ def main():
     for name, fx in (("smoke-l", fires[0][0]), ("smoke-r", fires[1][0])):
         strips[name] = smoke_strip
         anims.append((name, fx, FLAME_TOP - 40, 26, 56, 8, 170 if name.endswith("l") else 190))
-    write("dark", full[-1], strip, dstrip, placed(row, marks, (320, 180, 120), rim_ink(full[-1]), (344, 354), gate, fires, (FW, FH), anims,
+    write(a.out / "dark", full[-1], strip, dstrip, placed(row, marks, (320, 180, 120), rim_ink(full[-1]), (344, 354), gate, fires, (FW, FH), anims,
                                                   ("embers", 26, rgb(D["flame"]), rgb(D["accent_lo"]))), strips)
     # light
     lframes = angel_frames()
@@ -1257,7 +1258,7 @@ def main():
         pick = [lgrounds[FLICKER.index(r)] for r in order]
         lstrips[name], (x0, y0, x1, y1) = flicker_strip(pick, lfull[-1], box, loff)
         lanims.append((name, x0, y0, x1 - x0, y1 - y0, len(pick), FLICKER_MS + 40))
-    write("light", lfull[-1], lstrip, fstrip, placed(lrow, lmarks, (320, 176, 104), rim_ink(lfull[-1]), (344, 354), lgate, lfires, LAMP_FLAME, lanims,
+    write(a.out / "light", lfull[-1], lstrip, fstrip, placed(lrow, lmarks, (320, 176, 104), rim_ink(lfull[-1]), (344, 354), lgate, lfires, LAMP_FLAME, lanims,
                                                      ("petals", 30, rgb(L["accent_hi"]), rgb(L["accent"]))), lstrips)
     if a.preview:
         a.preview.mkdir(parents=True, exist_ok=True)

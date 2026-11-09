@@ -4,13 +4,10 @@ samurai who reacts, super active, while he types the password"; dark a male samu
 female one, "super gentle feeling"). The parts are drawn by hand in art/samurai.txt; here they are
 posed, a frame a line, each figure outlined whole. Sprites of the lock's grid: shown 3 × 3 on 1080p.
 
-    python3 tools/build-samurai.py [--preview DIR]
-
+    python3 tools/build-samurai.py --preview DIR
 What he reacts to carries no secret: a key's cut follows the order of the cuts, never the key.
-
-Writes, for theme.sh to install, configs/home/.local/share/fedokawaii/MOOD/:
-    lock-samurai.png   every frame in a grid of CELL_W × CELL_H cells, COLS across, transparent round it
-    lock-samurai.txt   the cell, then per state: its frames and each one's time in ms; `loop` when it repeats
+The lock is LK-2's now (its tanuki: tools/build-lk2.py, r28 sa31); the samurai stays a module for
+tools/build-iso-art.py (frame(): his idle pose on the ISO's boot menu) and writes nothing shipped (r28 sa31b2c).
 --preview DIR: a contact sheet per mood at 4 × 4 on its lock's tones, states in rows.
 """
 import argparse
@@ -22,7 +19,6 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHEET = ROOT / "art/samurai.txt"
-OUT = ROOT / "configs/home/.local/share/fedokawaii"
 _spec = importlib.util.spec_from_file_location("wada_palette", ROOT / "tools/wada-palette.py")
 _wada = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_wada)
@@ -30,7 +26,6 @@ _P = _wada.palette()[0]
 D_, L_ = _P["dark"], _P["light"]
 
 CELL_W, CELL_H = 72, 64
-COLS = 8
 GROUND = 61     # the row the soles stand on
 HIP = 26        # the x the body stands on
 
@@ -446,28 +441,10 @@ def preview(kind, st, d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--preview", type=pathlib.Path)
+    ap.add_argument("--preview", type=pathlib.Path, required=True)
     args = ap.parse_args()
-    for kind, mood in (("m", "dark"), ("f", "light")):
-        st = states(kind)
-        total = sum(len(v[1]) for v in st.values())
-        rows = math.ceil(total / COLS)
-        strip = Image.new("RGBA", (CELL_W * COLS, CELL_H * rows), (0, 0, 0, 0))
-        lines = [f"cell {CELL_W} {CELL_H} {COLS}"]
-        at = 0
-        for name, (loop, frames) in st.items():
-            words = []
-            for cells, ms in frames:
-                strip.alpha_composite(picture(cells, INKS[kind]), ((at % COLS) * CELL_W, (at // COLS) * CELL_H))
-                words.append(f"{at}:{ms}")
-                at += 1
-            lines.append(" ".join([name, "loop" if loop else "once"] + words))
-        if args.preview:
-            preview(kind, st, args.preview)
-        else:
-            dest = OUT / mood
-            strip.save(dest / "lock-samurai.png", optimize=True)
-            (dest / "lock-samurai.txt").write_text("\n".join(lines) + "\n")
+    for kind in ("m", "f"):
+        preview(kind, states(kind), args.preview)
 
 
 if __name__ == "__main__":

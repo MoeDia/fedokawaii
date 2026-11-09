@@ -1,34 +1,22 @@
 #!/usr/bin/env bash
-# tools/lock-samurai-proof.sh MOOD MAP — the lock's samurai in the real gtklock and the real module, in a
-# headless dwl fenced off the session (own runtime dir and home, no D-Bus, its own Wayland): types, deletes, a
-# wrong try, the right one. Test-only and nowhere in the install: a PAM stand-in (fake words, no real password
-# is ever near it) and a second module for Enter and BackSpace (wtype's never reach GTK 3's key bindings). Every recorded frame
-# is then matched against lock-samurai.png over the map: the sequence with its times, every pixel outside his
-# cell and the marks' row compared with the map, the fake words looked for in everything the run wrote.
-#   bash tools/lock-samurai-proof.sh dark shiro     → /dev/shm/r28/l3/dark/: report.txt, sheet.png
-#   bash tools/lock-samurai-proof.sh dark /dev/shm/lk2/dark   a whole art folder (LK-2's, build-lk2.py): the
-#                                                   same run, its frames as sheet.png (6 moments) to look at
+# tools/lock-samurai-proof.sh MOOD [DIR] — the lock (LK-2) in the real gtklock and the real module, in a headless
+# dwl fenced off the session (own runtime dir and home, no D-Bus, its own Wayland): types, deletes, a wrong try, the
+# right one. Test-only and nowhere in the install: a PAM stand-in (fake words, no real password is ever near it) and
+# a second module for Enter and BackSpace (wtype's never reach GTK 3's key bindings). DIR: a whole art folder
+# (build-lk2.py's), the shipped configs/home/.local/share/fedokawaii/MOOD when left out. Its frames: sheet.png
+# (6 moments) to look at. (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
+#   bash tools/lock-samurai-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
+#   bash tools/lock-samurai-proof.sh light /dev/shm/lk2/light
 set -eu
-mood=$1 map=$2
+mood=$1
 repo=$(cd "$(dirname "$0")/.." && pwd)
-art=$repo/configs/home/.local/share/fedokawaii/$mood
+art=${2:-$repo/configs/home/.local/share/fedokawaii/$mood}
 W=/dev/shm/r28/l3/$mood
 rm -rf "$W"
 mkdir -p "$W/run" "$W/home" "$W/art" "$W/bin" "$W/mod" "$W/frames"
 chmod 700 "$W/run"
 
-if [[ -d $map ]]; then
-  cp "$map"/lock-* "$W/art/"
-else
-cp "$art/lock-samurai.png" "$art/lock-samurai.txt" "$W/art/"
-cp "$art/lock-map-$map.png" "$W/art/lock-scene.png"
-python3 -B -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[1])' "$W/art/lock-scene.png"
-case $mood in
-  dark) mark="f68c50 f5ecc2 82241f" caret=f8b25c ;;
-  light) mark="1a1818 1a1818 96865e" caret=a84222 ;;
-esac
-printf 'size 640 360\nground 000000\nmarkscale 1\nrow 276 243 8 12\nmark %s\ncaps 82c1b4\ncaret %s\nplate 320 243 0\nwords 340 356\nsamurai 284 254\n' "$mark" "$caret" >"$W/art/lock-scene.txt"
-fi
+cp "$art"/lock-* "$W/art/"
 : >"$W/gtklock.css"
 
 make -s -C "$repo/src/kawa-lockmod" O="$W/mod" CFLAGS="-O2 -pipe"
@@ -113,8 +101,7 @@ set -e
 cat "$W/rc"
 ffmpeg -nostdin -loglevel error -i "$W/rec.mkv" -fps_mode passthrough "$W/frames/%05d.png"
 ffprobe -loglevel error -select_streams v -show_entries packet=pts_time -of csv=p=0 "$W/rec.mkv" | tr -d , >"$W/times.txt"
-if [[ -d $map ]]; then
-  python3 -B - "$W" <<'SHEET_EOF'
+python3 -B - "$W" <<'SHEET_EOF'
 import sys, glob
 from PIL import Image
 W = sys.argv[1]
@@ -126,6 +113,3 @@ for i, f in enumerate(pick):
 sheet.save(f"{W}/sheet.png")
 print(len(fr), "frames, sheet", f"{W}/sheet.png")
 SHEET_EOF
-else
-python3 -B "$repo/tools/lock-samurai-proof.py" "$W"
-fi

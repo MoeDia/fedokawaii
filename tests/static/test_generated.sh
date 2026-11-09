@@ -66,13 +66,15 @@ copy
 (cd "$G" && python3 tools/build-cursors.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
 
-case_ "build-lockmap.py on a copy: the lock's maps, byte for byte; 4 worlds a mood, on the lock's grid"
+case_ "build-lockmap.py on a copy: shiro, the ISO's boot art, byte for byte, 640 × 360; the other 7 maps gone with the old lock"
 copy
-(cd "$G" && python3 tools/build-lockmap.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
+(cd "$G" && python3 -B tools/build-lockmap.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
-for f in dark/lock-map-shiro dark/lock-map-kozan dark/lock-map-suichu dark/lock-map-kaji \
-  light/lock-map-haru light/lock-map-kumo light/lock-map-yu light/lock-map-yuki; do
-  has "$(python3 -c 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).size)' "$REPO/configs/home/.local/share/fedokawaii/$f.png")" "(640, 360)"
+has "$(python3 -c 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).size)' "$REPO/configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png")" "(640, 360)"
+[[ $(cd "$REPO/configs/home/.local/share/fedokawaii" && echo */lock-map-*) == dark/lock-map-shiro.png ]] && _ok || _no "a lock map besides shiro is still there"
+case_ "the old lock's builders write nothing shipped: build-lock.py and build-ink.py want --out, build-samurai.py --preview"
+for t in build-lock build-ink build-samurai; do
+  (cd "$REPO" && python3 -B "tools/$t.py") >"$TMP/log" 2>&1 && _no "$t.py ran with no folder" || has "$(cat "$TMP/log")" "required"
 done
 
 case_ "build-lk2.py on a copy: the lock LK-2 (scene, tanuki, marks, strips), byte for byte; both have every reaction"

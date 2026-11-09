@@ -12,7 +12,7 @@ a line's width is chosen for the size, not scaled from another). Writes, all com
     art/icons.txt                         the prompt's glyphs (then tools/build-icons.py)
     themes/MOOD/face.png, face-open.png   the bar's end tile, 22 × 20, the tile's paper through the rest
     .local/share/fedokawaii/MOOD/head.six fetch's picture, a sixel of 144 × 180: 18 cells × 9 lines
-tools/build-lock.py takes the lock's heads from here.
+tools/build-lock.py (the old lock, drawn only into a folder you name) takes its heads from here.
 
 Each head has two states at every size. The oni: 吽 shut, the teeth locked, and 阿 he roars, as the
 temple guardians' pair (A-Un). Marishiten: her eyes closed, or open.
