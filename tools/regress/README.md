@@ -359,3 +359,4 @@ they break.
 | r28-su09 | boot-menu wallpaper scene | record: provisional, render only; GRUB view in a VM boot |
 | r28-d1e | the boot splash reads in real plymouth: head, "fedokawaii", the progress line in place, the drips at 85%, no script error | tests/regress/test_boot.sh "the boot's arguments: quiet, the splash, no simpledrm, no plymouth.use-simpledrm" · manual: boot the f45 VM with rhgb quiet, plymouthd, virsh screenshot at 40% and 85% (shots in ~/VM/harness/f45/r28-d1e/) |
 | r28-s45a | the never-again list is whole: every item has a row and a check | tests/regress/test_list.sh |
+| r28-s73 | Syncplay starts with no room made for him: the public server, his name, the room row empty (or his last room) | tests/installer/test_theme.sh "Syncplay's settings started: its public server, your name, no room (you type it each time), mpv (yours, 600)" |

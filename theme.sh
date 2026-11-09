@@ -819,8 +819,8 @@ done
 # ~/.config/syncplay.ini is Syncplay's own: it writes the whole file again whenever you change
 # something (a room given with -r, its window's settings). So only what is missing or empty
 # is filled in here: Syncplay's public server (syncplay.pl, port 8999, its default), your
-# login name, a room of your own (name-xxxx: tell it to your friends, or agree on another),
-# mpv as the player, ~/downloads to find the room's file in by its name, and no
+# login name (no room: you type the one your friends type, each time — the form keeps the
+# last one you typed), mpv as the player, ~/downloads to find the room's file in by its name, and no
 # update checks (dnf brings new versions), and its words on the film (chat, "connected to…")
 # in mpv's own on-screen font — Syncplay's default, sans-serif, counts as unset, so they never
 # change font a second after the film opens (mpv's script-opts/syncplayintf.conf sets the same
@@ -830,11 +830,10 @@ TOTAL=$((TOTAL + 1))
 if [[ -L $SYNCPLAY_INI ]]; then
   log "$SYNCPLAY_INI is a link — Syncplay's settings left as they are"
 elif SP=$(U python3 -I - "$SYNCPLAY_INI" "$TARGET_USER" "$TARGET_HOME" "$CHECK" <<'PY'
-import configparser, os, secrets, sys
+import configparser, os, sys
 path, user, home, check = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1"
 want = {("server_data", "host"): "syncplay.pl", ("server_data", "port"): "8999",
-        ("client_settings", "name"): user, ("client_settings", "room"): f"{user}-{secrets.token_hex(2)}",
-        ("client_settings", "playerpath"): "/usr/bin/mpv",
+        ("client_settings", "name"): user, ("client_settings", "playerpath"): "/usr/bin/mpv",
         ("client_settings", "mediasearchdirectories"): repr([home + "/downloads"]),
         ("general", "checkforupdatesautomatically"): "False",
         ("gui", "chatinputfontfamily"): "UDEV Gothic NF", ("gui", "chatoutputfontfamily"): "UDEV Gothic NF"}

@@ -123,11 +123,11 @@ eq "$(readlink "$W$H/.local/share/icons/default")" /usr/share/icons/Sumi-light "
 [[ -s $W/usrshare/icons/Sumi-light/cursors/left_ptr && -s $W/usrshare/icons/Sumi-dark/cursors/default ]] && _ok || _no "left_ptr does not lead to a pointer"
 eq "$(stat -c %U "$W/usrshare/icons/Sumi-dark/cursors/default" 2>/dev/null)" "$(id -un)" "(root's, as the system's files: the fake machine's root is this user)"
 
-case_ "Syncplay's settings started: its public server, your name, a room of your own, mpv (yours, 600)"
+case_ "Syncplay's settings started: its public server, your name, no room (you type it each time), mpv (yours, 600)"
 ini=$W$H/.config/syncplay.ini
 s=$(cat "$ini" 2>/dev/null)
 has "$s" "host = syncplay.pl"; has "$s" "port = 8999"; has "$s" "name = fkuser"
-grep -qE '^room = fkuser-[0-9a-f]{4}$' "$ini" && _ok || _no "no room of your own: $(grep '^room' "$ini")"
+grep -qE '^room = .' "$ini" && _no "a room made for you: $(grep '^room' "$ini")" || _ok
 has "$s" "playerpath = /usr/bin/mpv"; has "$s" "mediasearchdirectories = ['$H/downloads']"
 has "$s" "checkforupdatesautomatically = False"
 has "$s" "chatinputfontfamily = UDEV Gothic NF"; has "$s" "chatoutputfontfamily = UDEV Gothic NF"
@@ -176,7 +176,7 @@ theme --check; eq "$RC" 0 "in sync after the run"
 
 case_ "Syncplay's settings stay yours (it rewrites them itself): only what is empty is filled again"
 sed -i -e 's/^host = .*/host = films.example.org/' -e 's/^name = .*/name = Mo/' \
-  -e 's/^room = .*/room = Friday%%night/' -e 's/^playerpath = .*/playerpath = None/' \
+  -e '/^name = /a room = Friday%%night' -e 's/^playerpath = .*/playerpath = None/' \
   -e 's/^chatoutputfontfamily = .*/chatoutputfontfamily = sans-serif/' "$ini"
 theme --check; eq "$RC" 3; has "$OUT" "syncplay.ini (Syncplay: playerpath, chatoutputfontfamily not set)"
 theme; eq "$RC" 0; has "$OUT" "syncplay.ini (Syncplay: playerpath, chatoutputfontfamily)"

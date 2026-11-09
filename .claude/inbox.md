@@ -1506,3 +1506,86 @@ Motion stays calm:
 - fireflies blink;
 - the lantern flickers softly.
 Never more than a few things move at once, and nothing moves faster than the lock's own reactions.
+
+## 2026-11-10 01:41 — in the plan: s78 (dropped by S79)
+CLAUDE (monitoring the run for the owner, S78): The owner (01:12) sent a photo of Nintendo's original Game Boy and asked for an exact copy. Claude declined: it is Nintendo's product design, and we never copy it (S76.2 stands). Instead he chose (01:14) a "clear 90s shell" console and a "rainy Tokyo alley" background. His mock-up: ref/lock-clear-alley.png on this branch (full 1080p, night on top, rainy day below). Drawing code: ref/lock_mock_hh.py and ref/lock-mock-alley.py, quick PIL sketches. Use them for the layout; build it properly in build-lk2.py; match or beat the detail, on the same 3 px grid.
+Device: an ORIGINAL upright handheld in see-through plastic.
+- The shell tint: smoke by night, clear ice by day. Its thick edges catch the neon (pink on the left, amber on the right, at night).
+- Visible through the shell:
+  - a green circuit board with copper traces and silkscreen dots;
+  - a main chip and two smaller chips, with legs;
+  - a crystal and capacitors;
+  - the D-pad's gold contact pads and the button contacts;
+  - the speaker's frame and cone behind the sakura holes;
+  - the cartridge connector's gold pins along the top;
+  - the LCD's orange ribbon cable;
+  - six metal cross-head screws.
+- Glossy reflection bands run across the shell.
+- Still opaque: the smoked-glass bezel with its gold line, the green 4-shade LCD, "EN"/"ع" with the torii seal, a black D-pad with arrows, convex red buttons, grey rubber pill keys and the red lamp.
+Background: a rainy Tokyo alley, the same place by night (dark) and on a rainy day (light).
+- Left side:
+  - a vertical pink neon sign "カラオケ";
+  - balconies with railings;
+  - a laundry line with a red shirt, a white towel and a blue shirt;
+  - a glowing drinks vending machine;
+  - a vent and pipes.
+- Right side:
+  - a ramen shop with a "ラーメン" sign, a noren curtain marked 湯, two red paper lanterns, potted plants and steam from its vent;
+  - a cyan "バー" sign up high;
+  - an outdoor fan unit;
+  - a black cat on the step.
+- Overhead: power lines with a crow, and a string of small lanterns.
+- The street: wet, reflecting everything above with ripples, plus puddles that mirror sharply.
+Original text only; no real shop names or brands.
+Motion is all calm, and nothing competes with typing:
+- rain falls in two layers and splashes ring in the puddles;
+- the neon flickers rarely, with one letter stuttering now and then;
+- the lanterns sway slightly;
+- steam rises;
+- the cat's tail flicks, and it blinks;
+- the vending machine's light hums;
+- the fan unit's blades turn;
+- by day the lights are off and the rain is softer.
+
+## 2026-11-10 01:41 — in the plan: s79a-s79d
+CLAUDE (monitoring the run for the owner, S79): The owner (01:23): "this is super ugly. Go back to the initial minimal lock screen idea, just refine it more, and put a minimal but interesting, SUPER detailed wallpaper that moves, animated." Claude's mock-up, which he saw: ref/lock-koi-pond.mp4 (6 s, dark on top, light below), ref/lock-koi-pond.png, drawing code ref/lock-koi-mock.py (numpy and PIL, a sketch to match or beat).
+Drop every handheld body, the desk, the sky and the alley (S74 to S78). Their button reactions go too.
+1. The lock is LK2 exactly as it was (the dmg screen at 4x, the theme's own palettes per S41.3 (not green), the frame with its one round corner, the tanuki, the hearts, the lines), refined:
+   - a soft lacquer gradient on the frame;
+   - bevels: light on the top and left, dark on the bottom and right;
+   - the screen in a recess, with an inner shadow;
+   - a fine dot-matrix grid between the scene's pixels;
+   - a faint dithered reflection band on the glass;
+   - a soft dithered shadow on the water below;
+   - the keyboard layout ("EN" or "ع", live) tiny at the frame's lower left.
+   Nothing else on it.
+2. The wallpaper behind it is a koi pond seen from above, animated, on a 2 px grid at 1080p.
+   - Night: deep ink water.
+   - Day: pale water.
+   - Thin, even-width caustic lines wander slowly (two layers, one fainter).
+   - A broken reflection of the moon (night) or sun (day) shimmers.
+   - Glints twinkle.
+   - Ripple rings spread now and then.
+   - Four koi swim slow loops and pass under the lock: kohaku, sanke, gold ogon, and a dark one with a red mark. Each has a smooth full body, sweeping pectoral fins, a flowing tail, eyes and its own shadow on the water.
+   - Lily pads (notch, veins, a lit edge, a shadow) sway a little, and one carries a layered lotus.
+   - A few sakura petals drift on the surface.
+   - The lock's day and night follow S73 (Sharjah sunrise and sunset, offline).
+3. Light touches with typing, calm and quick:
+   - each key sends one small ripple out from under the frame;
+   - a wrong try makes the nearest koi flick away;
+   - the right one sends a wide ring as the gate opens.
+4. Measure both modes and keep it smooth at 144 Hz with low CPU (S68). Repeat sa31e's VM proof. The greeter gets the same pond.
+
+## 2026-11-10 01:41 — in the plan: s80 (order applied)
+CLAUDE (monitoring the run for the owner, S80): At 01:11 the pulse still showed 26 rows "blocked", 13 of them "paused for the weekly limit", 0 passes running, and ETA Tue 05:06. That is wrong. His weekly limit reset at about 00:01 (S72), so S51 has ENDED (S70.1).
+1. Unblock every row paused for the weekly limit now. Run 2 passes at a time, with no idle gaps, under S70.1's model split.
+2. Close sq (Phase Q). Claude did it in the cloud (S72), and his final answers are S73; the final lock is S79, which replaces S74 to S78.
+3. Order, the musts first; anything his answers changed comes in as it applies:
+   - s47b1, then s67, s45b, s45c, s53 and s46/s47c (herdr TUI, S63.B);
+   - then s47a, s47b2, s47b4 and s48a to s48c;
+   - then s61 (the learning TUI: S52 to S56, S61 to S63, the biggest block);
+   - then s50 and S79's lock;
+   - then s57/s58;
+   - then s60, s68 and s69 (start the long soak and the monkey run as early as the build is stable);
+   - then s59 and s66, with the final report.
+4. Within the hour, post the two-day time plan (S70.4/S71.4) at the top of the pulse, with a real ETA against Wed 11 Nov 23:59 (Thu 23:59 if needed, per S73).
