@@ -1,0 +1,16 @@
+# Known messages: upstream lines we leave alone
+
+Lines that appear on this PC's boot and are not ours to fix. Each one has the exact text, the
+cause, the first-party source and why it is harmless. Collected from dmesg of the boot of
+Sun 8 Nov 2026 (kernel 7.2.13-200.fc44), see `.claude/notes/r28-s67-inventory.md`.
+Source links are the Linux tree on GitHub (`torvalds/linux`, master, read Tue 10 Nov 2026).
+Lines that are ours (amdgpu Overdrive, mako options, the portal and i2c errors) are not here:
+they are fixed or explained under s67d.
+
+| Exact line | Cause | Source | Why harmless |
+|---|---|---|---|
+| `virt/tdx: TDX not supported by the host platform` | The kernel probes Intel Trust Domain Extensions on every x86 boot; this PC is an AMD Ryzen. | `arch/x86/virt/vmx/tdx/tdx.c` (`pr_err("TDX not supported by the host platform\n")`) | A feature probe answering "no". Nothing uses TDX here. Upstream prints it at error level whatever the CPU. |
+| `amdgpu 0000:03:00.0: [drm] REG_WAIT timeout 1us * 150000 tries - optc401_disable_crtc line:235` (twice) | Display Core waits for the timing generator to stop while taking over from the firmware framebuffer. | `drivers/gpu/drm/amd/display/dc/dc_helper.c` (`DC_LOG_WARNING("REG_WAIT timeout …")`), caller `optc401_disable_crtc` in `…/dc/optc/dcn401/dcn401_optc.c` | A warning at handoff only; the display comes up and stays up. If it ever appears after login, it is a bug to report to amdgpu (drm/amd issue tracker). |
+| `workqueue: name exceeds WQ_NAME_LEN. Truncating to: hdmi_frl_status_polling_workque` | The amdgpu HDMI FRL polling workqueue has a name longer than the workqueue limit. | `kernel/workqueue.c` (`pr_warn_once("workqueue: name exceeds WQ_NAME_LEN. Truncating to: %s\n")`); the name comes from amdgpu's DC code (`hdmi_frl` in `drivers/gpu/drm/amd/display/`) | The name is cut; the queue works. Printed once; fixed upstream only by a shorter name. |
+| `block nvme0n1: No UUID available providing old NGUID` | The drive reports a namespace identifier (NGUID) but no UUID, so the kernel uses the old identifier. | NVMe host driver, `drivers/nvme/host/`. The text is not in `core.c` at master any more (checked by search), so this kernel's exact file is not confirmed. | An informational note about the drive's identifiers. Disk names and mounts use filesystem UUIDs, not this one. |
+| `BTRFS … scrub: checksum error …` (3 files) | Real data errors found by our scrubs, not boot noise. | btrfs scrub output, `journalctl -k` | Not harmless: tracked in the r28 scrub rows and never filtered. |
