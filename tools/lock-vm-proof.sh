@@ -72,7 +72,7 @@ for mood in dark light; do
   for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do   # (the wake is a spawned kawa-lock: poll up to 6 s, run 3 read "off" at 1.5 s with the screen lit)
     sleep 0.5; s=$(run "$E sh -c 'cat \$XDG_RUNTIME_DIR/kawa-screens'" 2>/dev/null); [[ $s == on* ]] && break
   done
-  [[ $s == on* ]] && say ok "$mood: a key lit them" || say red "$mood: a key left them ${s:-unknown}"
+  [[ $s == on* ]] && say ok "$mood: a key lit them" || { say red "$mood: a key left them ${s:-unknown}"; run "journalctl --since '$since' -t kawa-lock -t dwl -o cat | tail -40" >"$out/$mood-wake-journal" 2>&1; }
   shot "$mood-8-woken"; same || say red "$mood: the waking key ended the lock"
   key KEY_BACKSPACE  # (the waking A, should it have been typed)
   word "$pw"; key KEY_ENTER; sleep 4
