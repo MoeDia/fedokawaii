@@ -5182,3 +5182,4 @@ r28-note-inbox-s45-s49: inbox S45-S49 turned into plan rows s45a-d, s46, s47a-c,
 r28-note-s51-pause: S50/S51 inbox folded into plan; rows paused for weekly limit, n01 now; su12 done (275 checks, ~/VM/iso/su12/run.log)
 - r28-note-n01 (Mon 9 13:51): S51.4 docs/plans/next-learning.md written, 42 lines (under 60); verified with wc -l and read-through; design only, nothing built.
 - r28-inbox-s61-s68: inbox S61-S68 folded into plan rows (s52 text, sq, s61, s66, s67, s68); verified by awk of plan
+- r28-s45a2 (Mon 9 Nov 15:55): NOT verified. prepush full suite EXIT 1 (14 regress checks, lesson/update/repair tests), verify stage unable (sudo, no password); follow-ups s45a3-s45a5.
