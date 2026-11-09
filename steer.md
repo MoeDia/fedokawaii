@@ -525,3 +525,32 @@ Order: after S57/S58, before S59's release step. S59's release gate re-runs ever
 4. Fresh eyes: a separate pass that did not write the code reviews each area cold against the research list. Its findings are fixed and re-tested.
 5. No auto-updates, notifications or new dependencies without asking him (S47, S52). Fixes stay small and are re-measured visually in both modes.
 6. The report says plainly what was tested, what broke and was fixed, and what could not be tested. No "fully robust" claim without the evidence behind it.
+
+## S61 2026-11-09 14:13 (part of the learning program, S52 to S56; a must)
+The owner (14:12): "for the learning stuff, criticise every resource and use only top-tier, world-class resources, ONLY."
+1. Every source behind a lesson, a chess drill, a typing exercise or the learning method itself gets a written critique in docs/research/learning-sources.md. Each entry gives:
+   - who wrote it and their standing;
+   - the version and date, which must match the newest release (S47);
+   - how its accuracy was checked;
+   - its weaknesses;
+   - its licence;
+   - a verdict: kept or rejected, with the reason.
+2. Only the top tier passes:
+   - the language's or tool's own reference manual and spec (for example the Lua 5.5 reference manual from Lua.org, the GNU Bash manual, POSIX);
+   - books by the language's own authors;
+   - courses from leading universities;
+   - standards bodies;
+   - for chess, FIDE's own Laws of Chess, plus training material from titled, established authors;
+   - for the learning method, peer-reviewed studies and reviews.
+   These are examples to check, not assume (S48).
+3. Rejected outright:
+   - blogs;
+   - content farms;
+   - SEO tutorials;
+   - AI-generated pages;
+   - forum answers (as a pointer at most, never as the source);
+   - anything for an older version;
+   - anything that cannot be traced to a named expert.
+4. Every existing lesson is audited against this list. A lesson that rests on a rejected source is rewritten from a top-tier one or dropped. Where no top-tier source exists for a topic, say so and ask him; never fall back to a weaker one.
+5. Lessons are written in our own words with the source named. Bundle a source offline only where its licence allows; otherwise cite it. Never copy copyrighted text. Nothing pirated.
+6. S60's fact re-check and S56's zero-false-information gate both use this list.
