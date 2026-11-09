@@ -30,10 +30,10 @@ cat ~/snap/back.txt
 A snapshot costs space only for what changed since. It lives on the same disk, so it undoes mistakes but is not a backup.
 
 ```term snapshot
-a folder frozen at one moment, kept until its cleanup rule deletes it
+a copy of a folder as it was at one moment, kept on the same disk
 ```
 ```term backup
-a copy of your files on another disk or place, the only thing that survives a lost disk
+a copy of your files on another disk, kept apart from this one so it survives its loss
 ```
 
 Before a risky change, take your own snapshot and note its number. Later, compare with status and undo with undochange.

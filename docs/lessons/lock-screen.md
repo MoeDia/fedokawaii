@@ -31,7 +31,7 @@ the right one: "Welcome home!", the gate opens
 The lock is a picture of a tanuki guarding a gate. It shows no clock and no keys, so a passer-by learns nothing.
 
 ```term lock screen
-the picture that hides your windows until the password is typed
+the screen that hides your desktop until your password is typed
 ```
 ```term sleep
 the machine nearly off, back in seconds at a key

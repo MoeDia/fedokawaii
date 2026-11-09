@@ -30,7 +30,7 @@ type "lock" in the key list: only the lines about lock stay
 Every menu is a list. Move with the arrows, type to narrow, Enter does it, Esc leaves with nothing changed.
 
 ```term menu
-a list of choices on the screen, the same keys in every one
+a panel of rows to choose from; arrows or the mouse pick, Enter does it
 ```
 ```term narrow
 type letters so only the lines that match stay in the list

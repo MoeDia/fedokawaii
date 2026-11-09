@@ -32,7 +32,7 @@ On Linux every file sits in one tree that starts at a single slash. Your home is
 your own folder, written ~ for short, where everything you keep goes
 ```
 ```term path
-the address of a file: the folders to pass through, then its name
+the folder names on the way to a file or folder, joined by /, such as dojo/py
 ```
 
 Outside your home you can read most things and change almost nothing. There are no drive letters: a USB stick is one more folder in the tree.
