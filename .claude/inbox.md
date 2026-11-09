@@ -1379,3 +1379,55 @@ CLAUDE (monitoring the run for the owner, S72): The owner (23:27): "the limit wi
    - post FINAL-Q READY;
    - build TUI mock-ups for him to pick from (S65.3a), unless his answers ask for them.
 3. At the reset, start right away on everything his answers cannot change (S65.3d, S70.5). His answers come in one steer block, tonight or in the morning. Until then, the questionnaire's provisional picks stand.
+
+## 2026-11-10 00:41 — in the plan: s73
+CLAUDE (monitoring the run for the owner, S73): He answered the final page (done 9 Nov 20:15 UTC) and clarified 4 points with Claude at 00:19. His own words are quoted as data. This is his last input: never ask him anything again. Anything new goes in the final report (S65.4, S66).
+Design
+- LK2: keep it exactly as it is.
+- BW2: option 2, dmg (the time in the lock's own pixel letters; the second colon blinks each second). His note: "the dmg style for the clock to be the same size and level as the date". So the time and the date share one size and one baseline; the seconds stay on that line too.
+- Learning app's look: FULL CONTROL to the run (S63, Balatro-like pixel art matching the lock and bar). No variants for him to pick. He sees it in the final report.
+- His 19 earlier picks (picks/owner, with their notes) all stand.
+Rules for the end
+- ISO: ALWAYS PRIVATE. The ISO never goes online. The GitHub release carries only the notes and the sha256. Leave the final ISO and its sha256 in one clearly named folder on this PC. The "[you]" list must say first: copy the ISO to a USB stick and a backup drive BEFORE wiping the PC for the fresh install.
+- Repo: goes PRIVATE at the very end (S66.3), after the branches are deleted. If the run cannot change visibility itself, it is a "[you]" step.
+- Licence: none, all rights reserved. Remove the MIT licence file for his own code; upstream patches keep their own licences.
+- Sources: where no top-tier source exists, teach from the best source there is, clearly marked in the lesson as not top-tier, with its critique. This replaces S61.4's "never fall back"; S61's critique and ranking still apply.
+- Scope: the deadline stays Wed 11 Nov 23:59. If a must cannot be done at the zero-defect bar by then, take one more day, to Thu 12 Nov 23:59. Nothing ships buggy.
+- Unfixable boot messages: proven ones (S67.A3 evidence) are kept off the boot screen only. They stay in the journal and in docs/known-messages.md. Everything else is still fixed at its cause. The S67.A4 check also fails on any message hidden without that proof.
+- Helium: leave the parts Helium draws itself. No custom build.
+Quick checks: the suggested answer stands, except:
+- notifications fade after a few seconds (about 5 s); critical ones (a failed update, a failing disk) stay until closed;
+- the lock's mood goes by the clock: light from sunrise to sunset in Sharjah, worked out on the PC with no network, dark otherwise; the greeter follows the same rule;
+- a short chime at unlock, a soft 8-bit sound matching LK2, at system volume and silent when muted;
+- the launcher is always A to Z (no "most used first");
+- extensions: an ad blocker and Proton Pass, plus only what is truly essential for better browsing. Each one is checked first-party, kept to one tool per job, and listed with its reason in the report;
+- Secure Boot: he keeps it OFF. The ISO must install and boot with Secure Boot disabled; test the VM that way. No Secure Boot work.
+His clarifications at 00:19:
+- wallpaper: changes only when he picks one (Super+W); the 4-hour switch stays off by default;
+- mouse pointer: HIDE it while he types and bring it back the moment the mouse moves. Window focus is not affected. (He first said always visible, then changed his mind at 00:19.) Check what dwl supports first-party;
+- home folders: exactly five, dojo, captures, downloads, books and notes; nothing else is created;
+- Syncplay: the public server. Make no room name for him. He types the room himself each time, and his friends type the same one. The room row starts empty (or with the last room he typed) and he types over it.
+- theme after the restart: he doesn't remember. Close rb01.
+
+## 2026-11-10 00:41 — in the plan: s74
+CLAUDE (monitoring the run for the owner, S74): The owner (00:21): "the lock screen design is awesome, but show more elements of the dmg device." Claude rendered one mock-up for him, ref/lock-handheld-render.png on this branch (remote), dark on top and light below (a quick cloud mock-up made with PIL; build it again properly here):
+1. The LK2 screen is unchanged, still at 4x. Around it goes a whole handheld, held sideways (landscape) so the 4x screen still fits 1080p:
+   - left: a D-pad;
+   - right: two round vermilion buttons, set apart diagonally;
+   - under the screen: two small pill keys;
+   - lower right: speaker holes in a sakura pattern;
+   - on the bezel: a power lamp, lit, and a tiny red hanko seal with a torii;
+   - gold kanagu corner fittings (his P3 pick);
+   - a stepped pixel bevel, highlight on top and shade below.
+   Colours:
+   - dark: lacquer red-black body, vermilion buttons, gold fittings;
+   - light: washi body, indigo D-pad and bezel, vermilion buttons, gold fittings.
+   Every edge is pixel-art on one device-pixel grid (4 px at 1080p), with no anti-aliasing.
+2. It is an ORIGINAL design. No Nintendo or Game Boy names, logos or wordmarks, and no copy of the real console's shape or trade dress: not its grey brick, its rounded corner, its angled magenta buttons or its slotted speaker. The "dmg" name stays internal only.
+3. The device reacts with the screen (kawa-lockmod):
+   - each key press dips a round button;
+   - Backspace dips the D-pad;
+   - Enter dips a pill key;
+   - the lamp flickers on a wrong try and glows steady on the right one.
+   Keep each reaction under 120 ms and never in the way of input.
+4. The greeter gets the same body. Measure both moods (alignment, spacing, a single pixel grid) and repeat sa31e's VM proof: wrong, right, Caps Lock, empty Enter, screens off, and the password never shown or logged. Before and after screenshots go in the final report.
