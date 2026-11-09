@@ -45,6 +45,9 @@ LX, LY, LW, LH = 6, 104, 148, 18       # the line's place in the box (the strip 
 OX, OY, OW, OH, ON = 60, 42, 40, 50, 21  # the gate's doors, in the Game Boy screen: shut, then a pixel a frame
 OPEN_MS, OPEN_AT = 30, 300             # lk-options Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
 WALK_D, WALK_AT, WALK_MS = 130, 1000, 600   # and from 1.0 s the view 130 px down in 0.6 s, eased
+MX, MY, MW, MH = 6, 0, 42, 30          # the moon's box (dark): it drifts 5 px right and back, a pixel in 6 s
+MOON_DX, MOON_MS = (0, 1, 2, 3, 4, 5, 4, 3, 2, 1), 6000
+POOL_W, POOL_Y = 25, 90                # each lantern's light on the ground (dark), under its 9 px foot
 
 
 def rgba(pal, a, alpha):
@@ -56,6 +59,33 @@ def rgba(pal, a, alpha):
 
 class Lock(lk.Dmg):
     GB = (GX, GY)
+
+    def backdrop(self):
+        """lk-options' scene, and in the dark the sky without the moon kept (self.sky): the moon a strip"""
+        a = super().backdrop()
+        if self.mood == "dark":
+            yy, xx = np.mgrid[0:MH, 0:160]
+            sky = np.where((yy - 8) / 46 > lk.bayer(MH, 160), 2, 3).astype(np.uint8)
+            a[MY:MY + MH, MX:MX + MW] = sky[:, MX:MX + MW]
+            self.sky = a.copy()
+            a[:] = self.moon(0)
+        return a
+
+    def moon(self, f):
+        """the scene with the moon at frame f: its glow a dither of the sky's light shade round it, wider
+        on the odd frames (it breathes), and the full moon with its two seas, MOON_DX[f] px right"""
+        a = self.sky.copy()
+        dx = MOON_DX[f]
+        cx, cy, r = 25.5 + dx, 13.5, 11 + f % 2
+        yy, xx = np.mgrid[0:MH, 0:160]
+        d = np.hypot(xx + .5 - cx, yy + .5 - cy)
+        lit = (d > 5.5) & ((d < 7) | ((1 - (d - 7) / (r - 7)) * .75 > lk.bayer(MH, 160)))
+        sub = a[MY:MY + MH]
+        sub[lit & (sub == 3)] = 2
+        lk.put(a, lk.ellipse(11, 11), 20 + dx, 8, 0)
+        lk.put(a, lk.ellipse(3, 3), 23 + dx, 11, 1)
+        lk.put(a, lk.ellipse(2, 2), 27 + dx, 15, 1)
+        return a
 
     def screen(self):
         """the Game Boy screen at rest: backdrop, the gate shut, the box and his line; no tanuki"""
@@ -82,8 +112,8 @@ class Lock(lk.Dmg):
         what lies beyond, WALK_D rows: drawn WALK_D - k rows up as the view has walked k (Dmg.gbscreen's scroll)"""
         a = self.scene.copy()
         self.gate(a, ON - 1)
-        for _, x, y, fr, _ in self.strips():
-            m = fr[1]
+        for name, x, y, fr, _ in self.strips():
+            m = fr[0 if name == "moon" else 1]
             sub = a[y:y + m.shape[0], x:x + m.shape[1]]
             sub[m < 9] = m[m < 9]
         c = self.tanuki(**self.CELLS[12])     # (the right one's last pose)
@@ -176,8 +206,14 @@ class Lock(lk.Dmg):
         """name, its box in the Game Boy screen, frames, ms: what moves on its own"""
         dark = self.mood == "dark"
         out = []
-        if dark:                               # the stars, twinkling (only where the sky is dark)
-            base = self.scene[0:40]
+        if dark:                               # the moon, then the stars twinkling (where the sky is dark,
+            fr = [self.moon(f)[MY:MY + MH, MX:MX + MW] for f in range(len(MOON_DX))]   # not round the moon)
+            sky = self.sky[MY:MY + MH, MX:MX + MW]
+            near = np.zeros((40, 160), bool)
+            near[MY:MY + MH, MX:MX + MW] = np.any([m != sky for m in fr], 0)
+            out.append(("moon", MX, MY, [np.where(near[MY:MY + MH, MX:MX + MW], m, 9).astype(np.uint8) for m in fr],
+                        MOON_MS))
+            base = np.where(near, 0, self.scene[0:40])
             fr = []
             for f in range(8):
                 m = np.full(base.shape, 9, np.uint8)
@@ -193,6 +229,15 @@ class Lock(lk.Dmg):
                 lit = (0 if dark else 1)
                 fr.append(np.where(m == 1, 2 if dark else 0, lit).astype(np.uint8))
             out.append((f"flame{i}", x0 + 3, 79 + 4, fr, 140 + 30 * i))
+            if dark:                           # and its light on the ground, a dithered pool as wide as the
+                yy, xx = np.mgrid[POOL_Y:POOL_Y + 6, x0 + 4 - POOL_W // 2:x0 + 5 + POOL_W // 2]  # flame is bright
+                d = np.hypot((xx - x0 - 4) / (POOL_W / 2), (yy - POOL_Y - 1.5) / 3.2)
+                g = self.scene[POOL_Y:POOL_Y + 6, xx[0, 0]:xx[0, -1] + 1]
+                fr = []
+                for k in (1.0, .82, .86, .74):  # each flame frame's strength (its lights lit)
+                    m = np.where(((1 - d / k) * 1.3 > lk.bayer(POOL_Y + 6, 160)[POOL_Y:, xx[0, 0]:xx[0, -1] + 1]) & (d < k) & (g == 2), 1, 9)
+                    fr.append(m.astype(np.uint8))
+                out.append((f"pool{i}", int(xx[0, 0]), POOL_Y, fr, 140 + 30 * i))
         return out
 
     def write(self, d, look=False):

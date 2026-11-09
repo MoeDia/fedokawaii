@@ -12,6 +12,9 @@ samurai 266 120
 says 166 167 148 18 4   # lock-says.png: who, caps, wrong, right
 opens 220 105 40 50 21 30 300   # lock-opens.png: the right one's doors
 walk 160 63 160 144 130 1000 600   # lock-walk.png: and the view through them
+anim moon 166 63 42 30 10 6000
 anim stars 160 63 160 40 8 260
 anim flame0 177 146 3 2 4 140
+anim pool0 166 153 25 6 4 140
 anim flame1 300 146 3 2 4 170
+anim pool1 289 153 25 6 4 170
