@@ -383,3 +383,6 @@ The owner (08:49): "Yes go ahead for the installer disk." su08 is unblocked now,
 3. The two builds must be byte-identical (sha256 of the ISO and, if they differ, a diff of the contents to show where); a mismatch means build again, up to three times; then say so plainly and stop.
 4. Publish the ISO's sha256 with it; then the VM install test (su09 onward) as planned, the rehearsal before his PC (o04).
 o02 stays open: MemTest86+ overnight is still his option, and nothing here changes the memory speed.
+
+## S43 2026-11-09 08:52
+The owner (08:51): "Give up the memtest idea, no need to." So: drop rm03 (no MemTest86+ boot entry; delete docs/memtest86plus-boot.md or mark it unused, and remove anything it added). Close o02 as his decision: memory at DDR5-4800, stressapptest and memtester (as root) clean; ram-check's 3 words noted as unexplained. No more memory tests in this round and no more mentions of the RAM to him. S42's ISO safeguards stay as written.
