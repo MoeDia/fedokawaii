@@ -618,3 +618,12 @@ B. herdr: TUI, final (this replaces S49's "chosen by evidence"):
 - Remove the GUI app if it was installed: its files, launcher entries and docs (S58).
 - Theme the TUI in the system design (S57), using only what herdr's own docs say it supports.
 - Measure it in both modes.
+
+## S64 2026-11-09 14:21 (owner decision; closes f18)
+The owner (14:20): "remember the thing I told you about Anthropic saying the md files are dead and to switch to HTML? Forget that, just do what's best for you."
+- f18 is closed for good. Nothing switches to HTML because of that claim. Drop the inbox line ("Research 'Anthropic says .md files are dead…'") and do not raise it again.
+- Formats are chosen by what works best:
+  - CLAUDE.md, notes, ledger, plan and docs stay Markdown, as Claude Code's own docs describe them;
+  - the learning program is TUI only (S63);
+  - the README is Markdown for GitHub (S59).
+- .claude/notes/r28-md-html.md goes in S59's final purge like the other round notes.
