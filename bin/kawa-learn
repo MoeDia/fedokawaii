@@ -1677,7 +1677,7 @@ def write_page(le):
     """the lesson's page, the theme's lesson.css inside it: its path"""
     share = os.environ.get("XDG_DATA_HOME") or HOME + "/.local/share"
     with open(os.path.join(share, "fedokawaii/learn/lesson.css"), encoding="utf-8") as f:
-        css = f.read()
+        css = f.read().replace("lesson-fonts:", "file://" + os.path.join(share, "fedokawaii/learn/fonts") + "/")
     folder = os.path.join(os.environ.get("XDG_CACHE_HOME") or HOME + "/.cache", "fedokawaii/learn")
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, le["id"] + ".html")

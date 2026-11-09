@@ -44,8 +44,9 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
 ## The page (sb02b builds it; S21)
 Lessons open as a calm local page (offline, in Helium, launched by kawa-learn), pictures, code and
 exercises together. Nothing in the page's look may distract:
-- a text column of 66 characters, line height 1.6, body 20/32 px in Noto Sans (the UI sans; 20 not 19 so
-  1.6 lands on the grid), code 16/24 in Sumi Term; everything on one 4 px grid; 48 px between sections;
+- a text column of 66 characters, line height 1.6, body 20/32 px in Atkinson Hyperlegible Next (20 not 19 so
+  1.6 lands on the grid), headings in DotGothic16 (16 px, its own grid), code 17/24 in Iosevka Term, keycaps in Sumi UI
+  (subset woff2 files in learn/fonts, SIL OFL, licences beside them); everything on one 4 px grid; 48 px between sections;
 - the theme's soft contrast in both moods (never pure black on pure white, no glaring accent);
   every text/background pair WCAG AA at least (4.5:1 body, 3:1 large), measured by the build;
 - pictures (SVG) in the theme's muted inks, one idea each, only where they teach; step-by-step

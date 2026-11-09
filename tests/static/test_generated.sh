@@ -139,7 +139,7 @@ by_cp = {v: k for k, v in icons.items()}
 bad = []
 def pua(cp): return 0xF0000 <= cp <= 0xFFFFD
 for f in sorted((repo / "configs").rglob("*")):
-    if not f.is_file() or f.suffix in (".ttf", ".png", ".xpm") or "/cursors/" in str(f) or f.name == "icons.sh":
+    if not f.is_file() or f.suffix in (".ttf", ".woff2", ".png", ".xpm") or "/cursors/" in str(f) or f.name == "icons.sh":
         continue
     text = f.read_text(errors="replace")
     rel = f.relative_to(repo)
