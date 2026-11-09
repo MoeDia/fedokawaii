@@ -23,7 +23,7 @@ key() { "${V[@]}" send-key "$dom" --holdtime 40 "$@" >/dev/null; sleep 0.12; }
 word() { local s=$1 i; for ((i = 0; i < ${#s}; i++)); do key "KEY_${s:i:1^^}"; done; }
 pw=""
 cleanup() {
-  run 'sudo usermod -p "!" dia; sudo rm -f /etc/systemd/system/greetd.service.d/fk-inject.conf; sudo systemctl daemon-reload' >>"$out/vm.log" 2>&1
+  run 'sudo usermod -p "!" dia; sudo sed -i "/^\[initial_session\]/,\$d" /etc/greetd/fedokawaii.toml' >>"$out/vm.log" 2>&1
   pw=""
 }
 trap cleanup EXIT
@@ -33,7 +33,10 @@ trap cleanup EXIT
   || { echo "lock-vm-proof: $vm could not be reached or applied (apply.log)" >&2; exit 2; }
 run 'ls ~/.local/share/fedokawaii/dark/' >"$out/art.txt" 2>&1
 grep -q '^lock-walk' "$out/art.txt" || { say red "the applied lock is not LK-2 (art.txt)"; exit 1; }
-run 'sudo mkdir -p /etc/systemd/system/greetd.service.d; printf "%s\n" "[Service]" "ExecStartPre=/bin/sh -c '"'"'grep -q initial_session /etc/greetd/fedokawaii.toml || printf \"\\n[initial_session]\\ncommand = \\\"/usr/local/bin/start-dwl\\\"\\nuser = \\\"dia\\\"\\n\" >>/etc/greetd/fedokawaii.toml'"'"'" | sudo tee /etc/systemd/system/greetd.service.d/fk-inject.conf >/dev/null; sudo systemctl daemon-reload; sudo systemctl restart greetd' >>"$out/vm.log" 2>&1
+# (greetd runs [initial_session] only at its first start of a boot: its runfile goes, then the restart starts it;
+# the section comes in on stdin, its quotes intact)
+printf '%s\n' '' '[initial_session]' 'command = "/usr/local/bin/start-dwl"' 'user = "dia"' \
+  | run 'grep -q "^\[initial_session\]" /etc/greetd/fedokawaii.toml || sudo tee -a /etc/greetd/fedokawaii.toml >/dev/null; sudo rm -f /run/greetd.run; sudo systemctl restart greetd' >>"$out/vm.log" 2>&1
 for _ in $(seq 60); do run 'pgrep -x waybar >/dev/null' && break; sleep 2; done
 run 'pgrep -x waybar >/dev/null' || { say red "the desktop did not start in $vm"; exit 1; }
 sleep 5
