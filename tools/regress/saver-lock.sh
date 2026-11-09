@@ -25,8 +25,6 @@ printf '#!/bin/sh\nexit 0\n' >"$KIT_OUT/stub/logger"; chmod +x "$KIT_OUT/stub/lo
 PATH="$KIT_OUT/stub:$PATH" KAWA_LOCK_SLEEP=0 kawa-saver --idle >"$KIT_OUT/saver.log" 2>&1 &
 nap 3; shot saver
 key space; nap 1.2; shot woke
-# (a gate in the scene: the secret key opens it first, as a person does)
-grep -q '^gate ' "$HOME/.local/share/fedokawaii/dark/lock-scene.txt" && { key Tab; nap 0.7; }
 shot open
 text "ab"; nap 0.3; shot typed
 PLAY
@@ -49,24 +47,25 @@ for line in open(f"{art}/lock-scene.txt"):
         kv.setdefault(w[0], []).append(w[1:])
 rx, ry, pitch, rn = map(int, kv["row"][0])
 mw, mh = (int(v) for v in kv["marks"][0][:2])
-gate = [int(v) for v in kv["gate"][0]]
-want = np.asarray(img)
+k = 1920 // img.width                           # (the scene's pixel on the 1080p screen)
+want = np.asarray(img.resize((img.width * k, img.height * k), Image.NEAREST)).astype(int)
+# (what is still: all but the anim strips, the samurai's cell and the row)
+keep = np.ones(want.shape[:2], bool)
+for a in kv.get("anim", []):
+    x, y, w, h = (int(v) for v in a[1:5])
+    keep[k * y:k * (y + h), k * x:k * (x + w)] = False
+if "samurai" in kv:
+    sx, sy = (int(v) for v in kv["samurai"][0])
+    cw, ch = (int(v) for v in open(f"{art}/lock-samurai.txt").readline().split()[1:3])
+    keep[k * sy:k * (sy + ch), k * sx:k * (sx + cw)] = False
+keep[k * (ry - mh):k * (ry + mh), k * (rx - mw):k * (rx + pitch * rn + mw)] = False
 def look(name):
-    got = np.asarray(Image.open(f"{out}/{name}.png").convert("RGB"))
-    # (what is still: all but the flames, the strips, the gate and the row)
-    keep = np.ones(want.shape[:2], bool)
-    fw, fh = (int(v) for v in kv["frames"][0][:2])
-    for fx, fy in (map(int, f) for f in kv.get("flame", [])):
-        keep[fy:fy + fh, fx:fx + fw] = False
-    for a in kv.get("anim", []):
-        x, y, w, h = (int(v) for v in a[1:5])
-        keep[y:y + h, x:x + w] = False
-    keep[gate[1]:gate[1] + gate[3], gate[0]:gate[0] + gate[2]] = False
-    keep[ry - mh:ry + mh, rx - mw:rx + pitch * rn + mw] = False
-    same = (np.abs(got.astype(int) - want).sum(-1) < 12)[keep].mean()
-    # (a mark in a slot of the row: most of the slot not the open mouth it lies on; the thin caret is not one)
-    marks = sum((np.abs(got[ry - mh // 2:ry + mh // 2, rx + pitch * i - mw // 2:rx + pitch * i + mw // 2].astype(int)
-                        - want[ry - mh // 2:ry + mh // 2, rx + pitch * i - mw // 2:rx + pitch * i + mw // 2]).sum(-1) > 30).mean() > .15 for i in range(rn))
+    got = np.asarray(Image.open(f"{out}/{name}.png").convert("RGB"), int)
+    same = (np.abs(got - want).sum(-1) < 12)[keep].mean()
+    # (a mark in a slot of the row: a quarter of the slot off the scene; the caret, one pixel of eight wide, is not one)
+    def slot(a, i):
+        return a[k * (ry - mh // 2):k * (ry + mh // 2), k * (rx + pitch * i - mw // 2):k * (rx + pitch * i + mw // 2)]
+    marks = sum((np.abs(slot(got, i) - slot(want, i)).sum(-1) > 30).mean() > .25 for i in range(rn))
     return same, marks
 s0, _ = look("saver"); s1, _ = look("woke"); _, m1 = look("open"); s2, m2 = look("typed")
 # (the seal: its red, an area as big as it, the digits cut out; a third of the frame: tests/look/test_saver.sh)

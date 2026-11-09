@@ -2,8 +2,8 @@
 # tools/regress/lock-start.sh — the lock comes up (every update proves it: lib/guard.sh
 # desktop_starts): kawa-lock in a headless kit — gtklock with its layout and kawa-lockmod, the
 # installed ones — locks the session within 3 s, and the screen shows the mood's scene at whole
-# pixels, pixel for pixel against lock-scene.png (the flames and the password's row aside: they
-# move) — the instant the lock is up and a second later: not the desktop, not gtklock's own line
+# pixels, pixel for pixel against lock-scene.png (its anim strips, the samurai and the password's
+# row aside: they move) — the instant the lock is up and a second later: not the desktop, not gtklock's own line
 # for a single frame (the master's T20 review 1: it eased in for ~140 ms). Both moods, a kit each.
 # Nothing is written to the journal (logger stood in for). Headless (tools/kit.sh, the real GPU).
 #   bash tools/regress/lock-start.sh [KIT OPTION…]
@@ -17,7 +17,7 @@ out=$(mktemp -d /dev/shm/regress-lock.XXXXXX)
 src=${LOCK_HOME:-$HOME}
 for mood in dark light; do
   a=$src/.local/share/fedokawaii/$mood
-  [[ -s $a/lock-scene.png && -s $a/lock-scene.txt && -s $a/lock-flame.png ]] || { echo "lock-start: no $mood scene in $a (fedokawaii apply)" >&2; exit 1; }
+  [[ -s $a/lock-scene.png && -s $a/lock-scene.txt ]] || { echo "lock-start: no $mood scene in $a (fedokawaii apply)" >&2; exit 1; }
 done
 cat >"$out/play.sh" <<'PLAY'
 mkdir -p "$HOME/.local/share/fedokawaii" "$HOME/.local/lib" "$KIT_OUT/stub"
@@ -64,14 +64,16 @@ for name in ("first", "lock"):
     want = np.asarray(img.resize((img.width * n, img.height * n), Image.NEAREST))
     got = shot[oy:oy + want.shape[0], ox:ox + want.shape[1]]
     keep = np.ones(want.shape[:2], bool)
-    fw, fh, _ = map(int, kv["frames"][0]) if "flame" in kv else (0, 0, 0)
-    for fx, fy in (map(int, f) for f in kv.get("flame", [])):
-        keep[n * fy:n * (fy + fh), n * fx:n * (fx + fw)] = False
+    for a in kv.get("anim", []):                       # (the strips' boxes: flames, stars)
+        ax, ay, aw, ah = map(int, a[1:5])
+        keep[n * ay:n * (ay + ah), n * ax:n * (ax + aw)] = False
+    if "samurai" in kv:                                # (his cell: he breathes)
+        sx, sy = map(int, kv["samurai"][0])
+        cw, ch = (int(v) for v in open(f"{art}/lock-samurai.txt").readline().split()[1:3])
+        keep[n * sy:n * (sy + ch), n * sx:n * (sx + cw)] = False
     rx, ry, pitch, rn = map(int, kv["row"][0])
-    keep[n * (ry - 3):n * (ry + 4), n * (rx - 2):n * (rx + pitch * rn + 3)] = False
-    if "gate" in kv:                                   # (its frames over the scene: lock-gate.sh judges them)
-        gx, gy, gw, gh, _ = map(int, kv["gate"][0])
-        keep[n * gy - n:n * (gy + gh + 1), n * gx - n:n * (gx + gw + 1)] = False
+    mw, mh = (int(v) for v in kv.get("marks", [[3, 3]])[0][:2])
+    keep[n * (ry - mh):n * (ry + mh), n * (rx - mw):n * (rx + pitch * rn + mw)] = False
     out.append(str(int((~(got == want).all(axis=2))[keep].sum())))   # (pixels off the scene)
 print(*out, n)
 PY
