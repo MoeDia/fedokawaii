@@ -12,6 +12,7 @@ out=$(mktemp -d /dev/shm/regress-saverkeys.XXXXXX)
 src=${LOCK_HOME:-$HOME}
 cat >"$out/play.sh" <<'PLAY'
 mkdir -p "$HOME/.local/share/fedokawaii" "$HOME/.local/lib" "$KIT_OUT/stub"
+rm -rf "$HOME/.local/share/fedokawaii/dark" "$HOME/.local/share/fedokawaii/light" "$HOME/.local/lib/fedokawaii"   # (a --tree home has its own: the links replace them)
 ln -s "$REAL/.local/share/fedokawaii/dark" "$REAL/.local/share/fedokawaii/light" "$HOME/.local/share/fedokawaii/"
 ln -s "$REAL/.local/lib/fedokawaii" "$HOME/.local/lib/fedokawaii"
 if [[ $REAL != "$CALLER" ]]; then
