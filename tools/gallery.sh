@@ -122,8 +122,8 @@ for th in ("dark", "light"):
         if not f.endswith(".png"):
             continue
         im = Image.open(os.path.join(out, th, f)).convert("RGB"); W, H = im.size; g = im.getpixel((2, 1))
-        top = 0 if f == "bar.png" else 28
-        bot = 28 if f == "bar.png" else H
+        top = 0 if f == "bar.png" else 40
+        bot = 40 if f == "bar.png" else H
         d = ImageChops.difference(im.crop((0, top, W, bot)), Image.new("RGB", (W, bot - top), g)).getbbox()
         boxes.setdefault(f[:-4], {})[th] = [d[0], d[1] + top, d[2], d[3] + top] if d else None
 json.dump(boxes, open(os.path.join(out, "boxes.json"), "w"), indent=1, sort_keys=True)
