@@ -2,7 +2,7 @@
 
 Lines that appear on this PC's boot and are not ours to fix. Each one has the exact text, the
 cause, the first-party source and why it is harmless. Collected from dmesg of the boot of
-Sun 8 Nov 2026 (kernel 7.2.13-200.fc44), see `.claude/notes/r28-s67-inventory.md`.
+Sun 8 Nov 2026 (the PC's kernel 7.2.13-200), see `.claude/notes/r28-s67-inventory.md`.
 Source links are the Linux tree on GitHub (`torvalds/linux`, master, read Tue 10 Nov 2026).
 Lines that are ours (mako options, the portal and i2c errors) are not here: they are fixed
 under s67d. One of ours stays on purpose and is listed here: amdgpu's Overdrive notice.
