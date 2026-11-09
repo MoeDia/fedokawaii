@@ -1,6 +1,7 @@
 #!/bin/bash
 # The main loop's passes (round 28, S11): the model comes from the plan's now row (blank: sonnet), effort medium, low for haiku.
-# A pass on a cheaper model that fails or leaves its row still now sends that row to opus; a limit or the network is no verdict on the row.
+# S44 (Mon 9 Nov): opus only when the now row's model column says opus, never escalated here (it leaked 661k opus tokens in 6 h);
+# a pass that leaves the same row now (parked, a daily before its day) waits 15 min: no spin (m11 ran 20 passes in 6 min).
 unset WAYLAND_DISPLAY DISPLAY; export BROWSER=true PATH="$HOME/.local/bin:$PATH"; cd ~/repos/fedokawaii || exit 1
 plan=.claude/notes/r28-plan.tsv; log=~/.cache/claude-r27.log
 while [ ! -e .claude/DONE ]; do
@@ -8,13 +9,11 @@ while [ ! -e .claude/DONE ]; do
   case $model in opus|sonnet|haiku) ;; *) model=sonnet ;; esac
   effort=medium; [ "$model" = haiku ] && effort=low
   printf '\n=== nonstop pass %(%F %T)T %s %s %s ===\n' -1 "$id" "$model" "$effort" >> "$log"
-  start=$(stat -c %s "$log"); rc=0
+  rc=0
   # timeout 3h claude -p "START" --dangerously-skip-permissions --model opus --effort medium >> "$log" 2>&1 || sleep 300
   timeout 3h claude -p "START" --dangerously-skip-permissions --model "$model" --effort "$effort" >> "$log" 2>&1 || rc=$?
-  infra=0; [ "$rc" -ne 0 ] && tail -c +"$((start + 1))" "$log" | /usr/bin/grep -qiE 'limit|overloaded|api error|connection|network|not logged in' && infra=1
-  if [ "$model" != opus ] && [ "$infra" = 0 ] && [ -n "$id" ] && [ "$(awk -F'\t' -v id="$id" '$1==id{print $3; exit}' "$plan")" = now ]; then
-    awk -F'\t' -v OFS='\t' -v id="$id" '$1==id{$7="opus"}1' "$plan" > "$plan.tmp" && mv "$plan.tmp" "$plan"
-    printf '=== row %s back to opus: the %s pass ended with rc %s, the row still now ===\n' "$id" "$model" "$rc" >> "$log"
+  if [ -n "$id" ] && [ "$(awk -F'\t' '$3=="now"{print $1; exit}' "$plan")" = "$id" ]; then
+    printf '=== row %s still now after the %s pass (rc %s): 15 min pause ===\n' "$id" "$model" "$rc" >> "$log"; sleep 900
   fi
   [ "$rc" -ne 0 ] && sleep 300
   sleep 1
