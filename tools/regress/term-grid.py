@@ -142,7 +142,7 @@ def main(argv):
         print(f"term-grid: {line}")
     stale = [k[0] for k in known if k[0] not in seen]
     tail = f"; {sum(map(len, seen.values()))} known ({len(seen)} kinds)" if seen else ""
-    tail += f"; {len(stale)} known no longer seen: {stale[0]} …" if stale else ""
+    tail += f"; {len(stale)} known no longer seen: " + "; ".join(stale) if stale else ""
     print(f"term-grid: {'BROKEN' if new else 'held'} — {screens} screens, both themes{tail}" if len(themes) == 2 else f"term-grid: {'BROKEN' if new else 'held'} — {screens} screens{tail}")
     return 1 if new else 0
 
