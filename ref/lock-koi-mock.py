@@ -47,6 +47,27 @@ def lock_layer(mode,src):
     a[M:M+sh,M:M+sw,:3]=np.clip(scr,0,255)
     a[M-3:M,M-3:M+sw+3,:3]=p['bezlo']; a[M-3:M+sh+3,M-3:M,:3]=p['bezlo']          # the screen sits in a recess
     a[M+sh:M+sh+2,M-2:M+sw+2,:3]=p['bezhi']; a[M-2:M+sh+2,M+sw:M+sw+2,:3]=p['bezhi']
+
+    # the power lamp on the left of the frame: a recessed socket, a domed red lens, a glint and a soft glow
+    lx,ly=M//2,M+int(sh*0.30); G=2
+    for yy in range(-22,23,G):
+        for xx in range(-22,23,G):
+            d=math.hypot(xx,yy); X,Y=lx+xx,ly+yy
+            if not inside[Y,X]: continue
+            if d<=22 and d>11:                                   # a soft glow on the lacquer, two steps
+                k=(1-(d-11)/11)
+                if B4[(Y//G)%4,(X//G)%4]<k*0.9: a[Y:Y+G,X:X+G,:3]=np.clip(a[Y,X,:3]*(0.78 if k<0.5 else 0.66)+np.array((230,70,50))*(0.22 if k<0.5 else 0.34),0,255)
+    for yy in range(-11,12,G):
+        for xx in range(-11,12,G):
+            d=math.hypot(xx+1,yy+1); X,Y=lx+xx,ly+yy
+            if d<=11:
+                if d>8.5: c=p['bezlo'] if (xx+yy)<0 else p['bezhi']       # the socket ring, lit on its lower right
+                else:
+                    t_=math.hypot(xx+3,yy+3)/9
+                    c=[(255,236,220),(255,150,120),(236,64,44),(170,30,22),(110,16,12)][min(4,int(t_*4.2))]
+                a[Y:Y+G,X:X+G,:3]=c
+    a[ly-6:ly-4,lx-4:lx,:3]=(255,246,236); a[ly-4:ly-2,lx-6:lx-4,:3]=(255,246,236)     # a small crescent glint
+    a[ly+3:ly+5,lx+1:lx+5,:3]=(120,20,14)                                              # shade inside the dome
     F={'E':["111","100","110","100","111"],'N':["101","111","111","111","101"]}
     x0,y0=M,M+sh+22
     for k,ch in enumerate("EN"):

@@ -971,3 +971,14 @@ At 01:11 the pulse still showed 26 rows "blocked", 13 of them "paused for the we
    - then s60, s68 and s69 (start the long soak and the monkey run as early as the build is stable);
    - then s59 and s66, with the final report.
 4. Within the hour, post the two-day time plan (S70.4/S71.4) at the top of the pulse, with a real ETA against Wed 11 Nov 23:59 (Thu 23:59 if needed, per S73).
+
+## S81 2026-11-10 01:45 (adds to S79.1)
+The owner (01:40): "bring back the dot on the left, the battery indicator; it's nice to have. Put a little more effect and realism into it while keeping it super classy." Mock-up: ref/lock-koi-pond-lamp.png and ref/lock-lamp-closeup.png (4x close-up); code: ref/lock-koi-mock.py (look for "power lamp").
+- A small round lamp on the frame's LEFT side, about 30% down the screen's height, centred in the frame's margin. No text or label next to it.
+- Its build:
+  - a recessed socket ring, dark on the upper left and catching the light on the lower right;
+  - a domed red lens with a 5-step gradient;
+  - a small crescent glint on its upper left, and a shade inside the dome on the lower right;
+  - a soft two-step dithered red glow on the lacquer around it.
+  All on the pixel grid, the same in both modes.
+- It is a PC, so it stands for power, not a battery. It glows steadily: on a wrong try it dims once, briefly; on the right one it brightens as the gate opens. Never a breathing pulse, never a fast blink. Keep it subtle and classy.
