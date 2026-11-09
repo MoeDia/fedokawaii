@@ -374,19 +374,24 @@ def finish(lesson, sections, name):
 
 
 def read_days(path):
-    """days.tsv as [(day, part 1 id, part 2 id)]"""
+    """days.tsv as [(day, part 1 id, part 2 id)]; "-" for part 1 (from day 49): None, the day is part 2 alone"""
     days = []
     with open(path, encoding="utf-8") as f:
         for i, row in enumerate(f.read().split("\n"), 1):
             if not row or row.startswith("#"):
                 continue
             c = row.split("\t")
-            if len(c) != 3 or not all(ID.fullmatch(x) for x in c[1:]):
-                raise Fault(f"{path}:{i}: not DAY, PART-1-ID, PART-2-ID: {row}")
+            if len(c) != 3 or not (c[1] == "-" or ID.fullmatch(c[1])) or not ID.fullmatch(c[2]):
+                raise Fault(f"{path}:{i}: not DAY, PART-1-ID (or -), PART-2-ID: {row}")
             if c[0] != str(len(days) + 1):
                 raise Fault(f"{path}:{i}: day {c[0]} where day {len(days) + 1} comes")
-            days.append((len(days) + 1, c[1], c[2]))
+            days.append((len(days) + 1, None if c[1] == "-" else c[1], c[2]))
     return days
+
+
+def ids(day):
+    """the lessons of a day, in order: two, or part 2 alone"""
+    return [lid for lid in day[1:] if lid]
 
 
 def load(folder):
@@ -406,6 +411,8 @@ def load(folder):
     taught = set()
     for day, one, two in days:
         for lid, part in ((one, 1), (two, 2)):
+            if lid is None:
+                continue
             if lid not in lessons:
                 raise Fault(f"day {day}: no lesson {lid}")
             if lid in taught:
@@ -416,15 +423,15 @@ def load(folder):
                 if need not in taught:
                     raise Fault(f"day {day}: {lid} needs {need}, not taught before it")
             taught.add(lid)
-        minutes = lessons[one]["minutes"] + lessons[two]["minutes"]
+        minutes = sum(lessons[lid]["minutes"] for lid in ids((day, one, two)))
         if not DAY_MINUTES[0] <= minutes <= DAY_MINUTES[1]:
             raise Fault(f"day {day}: {minutes} minutes, a day is {DAY_MINUTES[0]} to {DAY_MINUTES[1]}")
     lost = sorted(lessons.keys() - taught)
     if lost:
         raise Fault(f"{lost[0]} is in no day")
     glossary = {}   # term: (definition, the lesson that first defines it): one meaning for a word
-    for _, one, two in days:
-        for lid in (one, two):
+    for day in days:
+        for lid in ids(day):
             for term, meaning in lessons[lid].get("terms", {}).items():
                 if term in glossary and glossary[term][0] != meaning:
                     raise Fault(f"{lid}: {term} means another thing in {glossary[term][1]}: one meaning a word")
@@ -456,12 +463,12 @@ def add_record(path, lid, date):
 def place(course, done, today):
     """where a day stands: (the day to show, the day after it, days finished). The day to show is the
     last finished today, else the first unfinished, None when all are finished; a day is finished
-    on the later date of its two lessons, and one day a date is what is offered: the next waits"""
+    on the latest date of its lessons, and one day a date is what is offered: the next waits"""
     finished, first_open, last_today = 0, None, None
     for day in course["days"]:
-        if day[1] in done and day[2] in done:
+        if all(lid in done for lid in ids(day)):
             finished += 1
-            if max(done[day[1]], done[day[2]]) == today:
+            if max(done[lid] for lid in ids(day)) == today:
                 last_today = day
         elif first_open is None:
             first_open = day

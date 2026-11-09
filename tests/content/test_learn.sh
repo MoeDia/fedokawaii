@@ -86,6 +86,16 @@ case_ "every day done: nothing next, every key still works"
 clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done
 s=$(pty 118x40 '!dump' j '\r' '\x1b' '!dump' | screens); has "$s" "3 of 3"; has "$s" "3 of 3"; lacks "$s" "next"
 eq "$(kawa-learn --place)" "day 3 of 3"
+case_ "part 2 alone (syllabus day 49 on): the day one lesson, every key on it and in it, --text and --place"
+cp -r "$FIX" "$TMP/l3"; sed 's/^id: names/id: solo/; s/^title: .*/title: a day of its own/; s/^minutes: .*/minutes: 25/' "$FIX/names.md" >"$TMP/l3/solo.md"
+printf '4\t-\tsolo\n' >>"$TMP/l3/days.tsv"
+clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done
+s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '!dump' j k G g '\t' '!dump' | screens); has "$s" "4 of 4"; has "$s" "a day of its own"; has "$s" "25 min"
+lacks "$s" "a name for a value"; lacks "$s" "Traceback"; lacks "$s" "…"
+s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait 0.5' l h n p '!dump' '\x1b' '!dump' | screens); has "$s" "a day of its own"; lacks "$s" "Traceback"
+out=$(KAWA_LEARN=$TMP/l3 kawa-learn --text 2>&1); has "$out" "a day of its own — day 4 of 4"
+eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4 · next: a day of its own"
+rec 2026-01-02 solo; eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4" "its one lesson finishes the day"
 case_ "a lesson by name; none by a wrong name; a record that cannot be read: its bad lines passed over"
 clean; s=$(pty 118x40 --arg names '!wait 0.5' '!dump' | screens); has "$s" "a name for a value"
 rc 2 kawa-learn nonsense </dev/null

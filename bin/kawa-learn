@@ -595,7 +595,7 @@ class Course:
         return lessons.place(self.whole, self.done, time.strftime("%Y-%m-%d"))
 
     def pair(self, day):
-        return [self.by_id[day[1]], self.by_id[day[2]]]
+        return [self.by_id[lid] for lid in lessons.ids(day)]
 
     def day_of(self, le):
         return next(d for d in self.days if le["id"] in d[1:])
@@ -606,7 +606,7 @@ class Course:
         return next((le for le in self.pair(show) if le["id"] not in self.done), None) if show else None
 
     def count(self, part):
-        ids = [d[part] for d in self.days]
+        ids = [d[part] for d in self.days if d[part]]
         return sum(1 for i in ids if i in self.done), len(ids)
 
     def left(self):
@@ -1034,7 +1034,7 @@ class App:
 
     def day_name(self):
         """today, or the date a day before was finished on"""
-        dates = [self.course.done.get(i) for i in self.day[1:]]
+        dates = [self.course.done.get(i) for i in lessons.ids(self.day)]
         if time.strftime("%Y-%m-%d") in dates or None in dates:
             return "today"
         return pretty_date(max(dates))
@@ -1135,11 +1135,11 @@ class App:
         if k in ("q", "esc", "quit"):
             self.running = False
         elif k in ("j", "down", "k", "up", "tab", "btab"):
-            self.cursor = pair[0 if self.cursor is pair[1] else 1]
+            self.cursor = pair[0 if self.cursor is pair[-1] else -1]
         elif k in ("g", "home"):
             self.cursor = pair[0]
         elif k in ("G", "end"):
-            self.cursor = pair[1]
+            self.cursor = pair[-1]
         elif k in ("h", "left") and self.day[0] > 1:
             self.go_day(self.course.days[self.day[0] - 2])
         elif k in ("l", "right") and self.day[0] < self.last_day()[0]:
@@ -1175,7 +1175,7 @@ class App:
         _, b, x, y, press = k
         if b & 64:                  # the wheel
             if press:
-                self.cursor = self.course.pair(self.day)[0 if b & 1 == 0 else 1]
+                self.cursor = self.course.pair(self.day)[0 if b & 1 == 0 else -1]
             return
         x0, lw, _ = self.shape()
         hit = self.hits.get(y) if x0 - 1 <= x <= x0 + lw else None
@@ -1451,6 +1451,8 @@ class App:
 
     def other(self):
         pair = self.course.pair(self.course.day_of(self.lesson))
+        if len(pair) < 2:            # (part 2 alone: no other)
+            return
         self.course.keep_where(self.lesson, self.top_block())
         self.open_lesson(pair[0 if self.lesson is pair[1] else 1], at_block=0)
 
@@ -1513,11 +1515,11 @@ class App:
             return ("SEAL", "review", f"{rv['i'] + 1} of {len(rv['cards'])}", body)
         if self.screen == "map":
             st = review.concepts(c.deck, c.done, rows)
-            st = {lid: st.get(lid, "done" if lid in c.done else "new") for d in c.days for lid in d[1:]}   # (no cards: done or not)
+            st = {lid: st.get(lid, "done" if lid in c.done else "new") for d in c.days for lid in lessons.ids(d)}   # (no cards: done or not)
             mark = {"new": self.icon("BOX_OFF"), "practising": self.icon("READ"), "learned": self.icon("CHECK"), "done": self.icon("CHECK")}
             ink = {"new": FAINT, "practising": ACCENT_TEXT, "learned": MUTED, "done": MUTED}
             for d in c.days:
-                for lid in d[1:]:
+                for lid in lessons.ids(d):
                     body.append([(mark[st[lid]], ink[st[lid]]), ("  ", ""), (c.by_id[lid]["title"], "" if st[lid] != "new" else FAINT),
                                  ("  " + st[lid], MUTED)])
             return ("MORTARBOARD", "concept map", f"{sum(1 for v in st.values() if v == 'learned')} learned", body)
