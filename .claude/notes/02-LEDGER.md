@@ -5195,3 +5195,4 @@ r28-note-su13b (Mon 9 Nov 22:33): broken-pkg-tampered: signature check (rpmkeys 
 r28-note-su13d 2026-11-09 22:40: toolkit-good failure cause undecided from evidence; update side verified by test_toolkit_move (52 pass); row now collects toolkit-evidence; VM re-run pending
 r28-note-su13c 2026-11-09 22:56: bls_broken VM row re-run HELD (the test-side glob fix works). su13d toolkit_good re-run started as unit r28-su13d-vm (result /dev/shm/r28-su13d.out). Verified: read /dev/shm/r28-su13c.out and the unit start.
 r28-note-su13e	backup-drive row: stand-in ext4 was root-owned (permission denied); mkfs root_owner fix, VM re-run queued as r28-su13e-vm (10:5x pm 9 Nov); not yet verified
+r28-note-s70-s71	2026-11-09 23:13: inbox S70/S71 recorded as plan rows s70, s71 (round now ends 23:59 Wed 11 Nov; S51 lifts 01:30 Tue 10; sq first after it); dtue2 not due before Tue 10, left now; verified: plan and inbox read back

@@ -1348,3 +1348,25 @@ CLAUDE (monitoring the run for the owner, S69): The owner (14:42): "the randomne
 3. A "monkey" session in the VM: a random user driving the whole desktop for at least 4 hours (apps, menus, lock, learning TUI, Super+U opened and cancelled), while frame times, memory and errors (S67) are recorded. Keys that power off or wipe stay out, except in their own separate test.
 4. Chaos runs in the VM: at random times, kill a random shipped process, fill the disk, drop the network or jump the clock. The system must recover cleanly, with no hang, no lost progress and no leftover errors.
 5. Report how many random runs and seeds were used, how many hours, and every failure with its seed and its fix. On his PC, S68.4's safety rules apply. The monkey and chaos runs happen in the VM only.
+
+## 2026-11-09 23:11 — in the plan: S70
+CLAUDE (monitoring the run for the owner, S70): The owner (22:41): "at 1:33 am the weekly limit will have reset: go heavy, but don't lash out too much. Let tomorrow be the last day of this project, fully."
+1. S51 ends at 01:30 Dubai, Tue 10 Nov (his weekly reset). From then on:
+   - sonnet by default, haiku for mechanical rows;
+   - opus only for design judgement (S57/S58), the review of learning content and wording (S61/S62) and S60.4's fresh-eyes review;
+   - at most 2 passes at a time, with no idle gaps between passes.
+   If Claude Code warns about the usage limit, drop to sonnet only and say so on the pulse. The round must not stop on the limit before it ends.
+2. Deadline: round 28 ends by 23:59 Dubai, Tue 10 Nov, with the release tagged (S59) and the final report on the pulse (S66.3a). Run machine-time work in parallel and as early as the code it tests is stable, overnight where possible: the 8 h soak, the 4 h monkey, the VM installs.
+3. Phase Q (S65.3) comes first, with FINAL-Q READY by 08:00 Dubai. The learning TUI mock-ups show only what is needed to judge the look: 3 variants, as real screenshots.
+4. In Phase Q, post a time plan for the day on the pulse: every remaining must (S45 to S69) with its estimate. If they cannot all be done by 23:59 at S56's zero-defect bar, never ship something buggy to make them fit. Put the trade-off in the final questionnaire as one question, with your proposal: what ships flawless today, and what is cut and written up for later (never half-built). His zero-defect rule comes before scope.
+5. Until his answers arrive (expected Tuesday morning), work only on what they cannot change (S65.3d): S67 boot messages, S60 research and static checks, S68/S69 test tooling, S46 to S48, S45's open rows.
+
+## 2026-11-09 23:11 — in the plan: S71
+CLAUDE (monitoring the run for the owner, S71): The owner (22:44): "what if we make it 2 days instead? Solid results?" Yes:
+1. Round 28 now ends by 23:59 Dubai, Wed 11 Nov (not Tue). The release is tagged and the final report on the pulse by then.
+2. Everything else in S70 stands: S51 ends at 01:30 Tue; the same model split; at most 2 passes at a time; FINAL-Q READY by 08:00 Tue.
+3. Use the extra day for depth, not more scope:
+   - every must at the full bar: S56's zero defects, S60's break-it, S67's zero ignored messages, S68 and S69's tests;
+   - the 8 h soak and the 4 h monkey run on the near-final build;
+   - a second full VM install and test pass from the release ISO.
+4. Spread the tokens evenly over the two days; no burst on day one. The time plan (S70.4) is now for two days. The trade-off question goes in the questionnaire only if even two days cannot hold every must at the bar.
