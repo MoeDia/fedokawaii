@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-nvim-options-keymaps]
 standard: 2
+software: nvim 0.12
 ---
 ## remember
 ```quiz

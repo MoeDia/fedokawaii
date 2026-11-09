@@ -5,6 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-values-nil]
 standard: 2
+software: lua 5.4
 ---
 ## remember
 ```quiz
