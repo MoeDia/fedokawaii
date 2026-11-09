@@ -242,7 +242,7 @@ bls_broken() {
   press
   local end line; end=$(report 1); line=$(report)
   restart
-  ok_if '[[ $end == *" restored" && $(v fk-inject-a) == 1.0 ]] && run "sudo grep -q root= /boot/loader/entries/*.conf" && wait_desktop' "a boot entry without root=: $line; it started, the entries whole again"
+  ok_if '[[ $end == *" restored" && $(v fk-inject-a) == 1.0 ]] && run "sudo sh -c \"grep -q root= /boot/loader/entries/*.conf\"" && wait_desktop' "a boot entry without root=: $line; it started, the entries whole again"
 }
 verify_broken() {
   from verify-broken || return 1; pk fk-inject-a 1.1
