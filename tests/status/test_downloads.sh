@@ -103,21 +103,22 @@ has "$(mark)" '"active"'
 printf '%s kawa-weather\n' "$p" >"$XDG_RUNTIME_DIR/kawa-drop.open"; lacks "$(mark)" '"active"' "another script's menu: not lit"
 rm -f "$XDG_RUNTIME_DIR/kawa-drop.open"
 
-case_ "the percent inside the mark: its tray filled from the left, 5 % a step (dl_fill_N, no advance, before the mark) in tairyoku's inks — its front column hp_hi under the body's whole columns in hp, no fire; none under 5 %; strong while lit"
+case_ "the percent inside the mark: its tray filled from the left, 5 % a step (dl_fill_N, no advance, before the mark) in tairyoku's inks — its front hp_hi (the last column, whole or its bottom pixel) under the body (every other column, whole) in hp, no fire; none under 5 %; strong while lit"
 fills() { python3 -I -c 'import json, re, sys
 t = json.loads(sys.stdin.read())["text"]
 print(" ".join(f"{c}:{ord(g):X}" for c, g in re.findall(r"<span color=.#([0-9a-f]+).>(.)</span>", t)) or "none")'; }
-code() { (. "$HOME/.config/fedokawaii/icons.sh"; v=ICON_DL_FILL_$1; printf '%X' "'${!v}"); }
+code() { (. "$HOME/.config/fedokawaii/icons.sh"; v=ICON_DL_${2:-FILL}_$1; printf '%X' "'${!v}"); }
 col() { sed -n "s/^$1=\([0-9a-f]*\).*/\1/p" "$HOME/.config/fedokawaii/current/colors.sh"; }
 world; T=$(col C_HP_HI) H=$(col C_HP) S=$(col C_STRONG)
 [[ -n $T && -n $H ]] && _ok || _no "no C_HP, C_HP_HI in colors.sh"
 world; dl Hades 40 1600; eq "$(mark | fills)" none "2 %: no fill yet"
 world; dl Hades 80 1600; eq "$(mark | fills)" "$T:$(code 1)" "5 %: the first step (the first column's bottom pixel), the front"
-world; dl Hades 160 1600; eq "$(mark | fills)" "$T:$(code 2)" "10 %: one column, all front"
-world; dl Hades 240 1600; eq "$(mark | fills)" "$T:$(code 3) $H:$(code 2)" "15 %: the body's first column, the front's bottom pixel"
-world; dl Hades 1000 1600; eq "$(mark | fills)" "$T:$(code 12) $H:$(code 10)" "62 %: twelve steps, the sixth column the front"
+world; dl Hades 160 1600; eq "$(mark | fills)" "$T:$(code 2) $H:$(code 1)" "10 %: the first column the body, the second's bottom pixel the front"
+world; dl Hades 240 1600; eq "$(mark | fills)" "$T:$(code 3) $H:$(code 2 BODY)" "15 %: two whole columns no step has (dl_body_2), the third's bottom pixel the front"
+world; dl Hades 1000 1600; eq "$(mark | fills)" "$T:$(code 12) $H:$(code 11)" "62 %: twelve steps, nine whole columns the body, the tenth's bottom pixel the front"
 world; dl Hades 1360 1600; eq "$(mark | fills)" "$T:$(code 17) $H:$(code 16)" "85 %: no fire (nearly done is no danger)"
-world; dl Hades 1600 1600; eq "$(mark | fills)" "$T:$(code 20) $H:$(code 18)" "100 %: all twenty"
+world; dl Hades 1600 1600; eq "$(mark | fills)" "$T:$(code 20) $H:$(code 19)" "100 %: all twenty, the sixteenth column the front"
+world; dl Hades 1280 1600; eq "$(mark | fills)" "$T:$(code 16) $H:$(code 15)" "80 %: the front one column (it was four)"
 world; dl Hades 1000 1600; sleep 600 & p=$!; on_exit "kill $p 2>/dev/null"
 printf '%s kawa-downloads\n' "$p" >"$XDG_RUNTIME_DIR/kawa-drop.open"; eq "$(mark | fills)" "$S:$(code 12)" "lit (its icon teal): the fill strong"
 rm -f "$XDG_RUNTIME_DIR/kawa-drop.open"

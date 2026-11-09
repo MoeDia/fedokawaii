@@ -260,18 +260,23 @@ def bar_json(items, ic, frame=0, lit=False):
     """The mark: its frame (0: at rest), the percent after it, "active" while its menu is open.
     The percent is drawn in the mark too: its tray fills from the left (dl_fill_N, 5 % a step:
     a column's bottom pixel, then its top), laid before the mark with no advance of its own — in
-    tairyoku's inks (design-system §3's meter: the fill hp, its front column hp_hi; no fire, a
-    download nearly done is no danger), the body laid over the front; in strong while the tile is
+    tairyoku's inks (design-system §3's meter: the fill hp, its front column hp_hi, the last one
+    or its part; no fire, a download nearly done is no danger), the body laid over the front; in strong while the tile is
     lit (its icon is teal then)."""
     if not items:
         return '{"text":""}'
     p = percent(items)
     n = min(20, p // 5) if p else 0
     c, under = inks() if n else {}, ""
-    # (the front first: the body's whole columns, two steps each, lie over it)
-    for name, last in [("C_STRONG", n)] if lit else [("C_HP_HI", n)] + [("C_HP", (n - 1) // 2 * 2)] * (n > 2):
-        if n and c.get(name) and ic.get(f"dl_fill_{last}"):
-            under += f"<span color='#{c[name]}'>{ic[f'dl_fill_{last}']}</span>"
+    # (the front first, the body over it: every column but the last, whole — the front is that
+    # last column or its part; 32 px in 20 steps, the step's own glyph where one has the body's
+    # pixels, else dl_body_N: art/icons-bar.txt)
+    px = round(n * 1.6)
+    whole = (px + 1) // 2 - 1
+    body = next((f"dl_fill_{m}" for m in range(1, n) if round(m * 1.6) == 2 * whole), f"dl_body_{whole}")
+    for name, glyph in [("C_STRONG", f"dl_fill_{n}")] if lit else [("C_HP_HI", f"dl_fill_{n}")] + [("C_HP", body)] * (whole > 0):
+        if n and c.get(name) and ic.get(glyph):
+            under += f"<span color='#{c[name]}'>{ic[glyph]}</span>"
     # (icons.sh's bar_dl_N, no space, before a value: exactly 8 px from its ink to the value's)
     # (under 10 % an unseen digit before it: the tile keeps its width as the percent grows)
     pad = "<span fgalpha='1'>0</span>" if p is not None and p < 10 else ""

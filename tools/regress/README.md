@@ -353,3 +353,4 @@ they break.
 | r28-su10b | the installer's progress page: five stages one a row, the package at hand, the time left; the same page with and without the head | tests/installer/test_iso_tools.sh "the progress page's stages" |
 | r28-su10c | every installer message drawn through its own code; the head on one row on every page; keys in their own grammar | tests/installer/test_iso_tools.sh "every message drawn through its own code" |
 | r28-su10d | the installer's password rows as the lock's fires and caret; the samurai at the confirm page's rule end | tests/installer/test_iso_tools.sh "the lock's grammar: a fire a password character" |
+| r28-m08c | the downloads tray's front one column (whole or its bottom pixel) on the 16 × 2 tray, the body every other column whole | tools/regress/downloads-fill.sh · tests/status/test_downloads.sh "the percent inside the mark" |

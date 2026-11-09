@@ -46,7 +46,7 @@ hp, hp_hi = rgb(c["C_HP"]), rgb(c["C_HP_HI"])
 bad = 0
 for p in (4, 5, 10, 15, 25, 50, 62, 80, 85, 90, 95, 99, 100):
     n = min(20, p // 5)
-    body = px_of((n - 1) // 2 * 2) if n > 2 else 0      # (kawa-downloads: the body's fill under the front's)
+    body = max(0, (px_of(n) + 1) // 2 - 1) * 2             # (kawa-downloads: every whole column but the last, the front that one or its part)
     want = (body, px_of(n) - body)
     best, where = (0, 0), set()
     for f in glob.glob(f"{d}/p{p}-*.png"):
