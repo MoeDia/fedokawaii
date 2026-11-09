@@ -182,6 +182,7 @@ waybar|fedora|https://packages.fedoraproject.org/pkgs/waybar/waybar/|2026-11-04|
 wayland-devel|fedora|https://packages.fedoraproject.org/pkgs/wayland/wayland-devel/|2026-11-04|wayland-devel-1.26.0-3.fc45 from fedora (dnf repoquery)
 wayland-protocols-devel|fedora|https://packages.fedoraproject.org/pkgs/wayland-protocols/wayland-protocols-devel/|2026-11-04|wayland-protocols-devel-1.49-2.fc45 from fedora (dnf repoquery)
 wayland-utils|fedora|https://packages.fedoraproject.org/pkgs/wayland-utils/wayland-utils/|2026-11-04|wayland-utils-1.3.0-4.fc45 from fedora (dnf repoquery)
+dbus-daemon|fedora|https://packages.fedoraproject.org/pkgs/dbus/dbus-daemon/|2026-11-09|dbus-daemon-1:1.16.2-6.fc45 from fedora (dnf repoquery --releasever=45)
 wf-recorder|fedora|https://packages.fedoraproject.org/pkgs/wf-recorder/wf-recorder/|2026-11-04|wf-recorder-0.6.0-5.fc45 from fedora (dnf repoquery)
 wiremix|fedora|https://packages.fedoraproject.org/pkgs/rust-wiremix/wiremix|2026-10-20|source rust-wiremix
 wireplumber|fedora|https://packages.fedoraproject.org/search?query=wireplumber|2026-10-14|manifest 2026-10-14

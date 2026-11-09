@@ -101,6 +101,7 @@ PKG_DESKTOP=(
                                                           #   GObject with cairo come with the login screen)
   swaybg swayidle gtklock wlr-randr wlopm                 # wallpaper, idle, lock, output modes, screens off
   wayland-utils                                           # wayland-info: what the compositor offers (the health report)
+  dbus-daemon                                             # dbus-run-session: the self-tests' own bus (tools/hl-dwl.sh, selftest --sandbox, regress); Fedora runs dbus-broker
   ddcutil wtype                                           # monitor brightness over DDC/CI · bar clicks → Super+1…9
   wl-clipboard cliphist grim slurp gammastep libnotify    # clipboard, screenshots, night light, notify-send
   xdg-desktop-portal-wlr xdg-desktop-portal-gtk           # screencast/screenshot + settings (dark/light), print, open with

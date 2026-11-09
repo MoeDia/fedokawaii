@@ -103,6 +103,7 @@ wayland-utils                   wayland-info, a command (the health report)
 ddcutil                         monitor brightness: the bar's brightness
 wtype                           the bar's clicks
 wlrctl                          the self-tests' pointer (tools/kit-play.sh: a menu clicked, hovered)
+dbus-daemon                    dbus-run-session: the self-tests' own bus (tools/hl-dwl.sh)
 wl-clipboard                    the clipboard's commands (Clipboard is its history)
 cliphist                        the clipboard's history store (Clipboard shows it)
 grim                            the screenshot's capture (Print)

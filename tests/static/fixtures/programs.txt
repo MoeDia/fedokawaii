@@ -288,6 +288,7 @@ mediainfo           optional  -                  # yazi's own "Show media info" 
                                                  # manifest (ffprobe does its job) — see the review13 Y report
 exiftool            optional  -                  # yazi's own "Show EXIF" under O — the same
 wayland-info        manifest  wayland-utils      # wayland-utils: the report lists dwl's data-control globals
+dbus-run-session   manifest  dbus-daemon      # dbus-daemon: the self-tests' own session bus
                                                  # with it where it is installed (guarded)
 desktop-file-validate optional -                 # desktop-file-utils: the report validates the launcher's
                                                  # entries with it where it is installed (guarded)
