@@ -4,8 +4,9 @@
 # (tools/kit.sh, the real GPU, both themes), measured against docs/design-system.md §9 —
 #   · its frame 258 × 54 (16 px of pad, a row, the hairline), centred, its foot 72 px above the
 #     screen's bottom edge; the shadow under it and at its right
-#   · its twenty segments, a cell each, lit as the panel lights them: 47 % → nine whole, the tenth
-#     lit from its foot
+#   · its meter (tairyoku, §4 Meter; sa15e): 158 × 10 at 40 px into the content, the brass 3 px at
+#     each end, 47 % → 71 px of the 152 lit (half up), its front column the top row's ink, the
+#     first quarter's notch passed (the trough's ink), the other two unlit (the rim's)
 #   · gone 1.2 s after the last key (not there 1.6 s later)
 #   bash tools/regress/level-display.sh [KIT OPTION…]   (e.g. --bin bin --repo-art before an apply)
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
@@ -39,25 +40,30 @@ x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
 fw, fh = x1 - x0, y1 - y0 - 1
 foot = H - 1 - (y1 - 2)
 centre2 = x0 + (x1 - 1)                                   # (twice the frame's middle)
-# the segments: on the frame's middle row, runs of one ink 6 px wide from the meter's start
-y = y0 + 1 + 16 + 14                                      # (the row's 15th: a segment's foot)
-row = [im.getpixel((x, y)) for x in range(x0 + 1 + 16 + 24, x0 + 1 + 16 + 24 + 160)]
-segs = [row[i * 8 + 2] for i in range(20)]
-lit = sum(1 for c in segs if c == segs[0])
-top = [im.getpixel((x0 + 1 + 16 + 24 + 9 * 8 + 2, y0 + 1 + 16 + 5 + r)) for r in range(10)]
-part = sum(1 for c in top if c == segs[0])
+# the meter: 158 × 10 from the content's x 24 (16 px of pad, the frame's 1), 22 rows down
+sx, sy = x0 + 1 + 16 + 24, y0 + 22
+rim = im.getpixel((sx + 100, sy)); trough = im.getpixel((sx + 154, sy + 5))
+brass = all(im.getpixel((sx + k, sy + j)) == im.getpixel((sx + 157 - k, sy + j)) != trough
+            for k in range(3) for j in range(10)) and im.getpixel((sx - 1, sy + 5)) != im.getpixel((sx, sy + 5))
+row = [im.getpixel((x, sy + 5)) for x in range(sx + 3, sx + 155)]
+lit = next((i for i, c in enumerate(row) if c == trough), 152)
+front = lit > 1 and all(im.getpixel((sx + 2 + lit, sy + j)) == im.getpixel((sx + 3, sy + 1)) for j in range(1, 9))
+notch = "".join("p" if im.getpixel((sx + 3 + 38 * q, sy + 1)) == trough else "u" if im.getpixel((sx + 3 + 38 * q, sy + 1)) == rim else "?"
+                for q in (1, 2, 3))
 gone = any(g.getpixel((x, yy)) != ground for yy in range(y0, y1 + 1, 3) for x in range(x0, x1 + 1, 3))
-print(fw, fh, foot, centre2, lit, part, int(gone))
+print(fw, fh, foot, centre2, int(brass), lit, int(front), notch, int(gone))
 EOF
 )
   [[ $m != none ]] || { no "nothing shown"; continue; }
-  read -r fw fh foot c2 lit part gone <<<"$m"
+  read -r fw fh foot c2 brass lit front notch gone <<<"$m"
   ((fw == 258 && fh == 54)) || no "the frame $fw × $fh, not 258 × 54"
   ((foot == 72)) || no "its foot $foot px above the screen's edge, not 72"
   ((c2 >= 1918 && c2 <= 1920)) || no "not centred: the frame's middle ×2 is $c2 (1919 on a 1920 px screen)"
-  ((lit == 10)) || no "$lit segments in the first one's ink on their foot row, not 10 (nine whole and the tenth's foot)"
-  ((part == 4)) || no "the tenth segment lit $part rows from its foot, not 4 (47 %: 5 % a segment, 2 rows a percent)"
+  ((brass == 1)) || no "the meter's brass not 3 px at both ends of 158"
+  ((lit == 71)) || no "the fill $lit px, not 71 (47 % of the 152, half up)"
+  ((front == 1)) || no "the fill's front column not the top row's ink"
+  [[ $notch == puu ]] || no "the quarter notches $notch, not puu (the first passed, two unlit)"
   ((gone == 0)) || no "still there 1.6 s after the key"
 done
 ((fail)) && exit 1
-echo "level-display: held — 258 × 54, centred, 72 px above the edge, 47 % as nine segments and the tenth's 4 rows, gone in time, both themes"
+echo "level-display: held — 258 × 54, centred, 72 px above the edge, the meter 47 % as 71 px of 152 in its brass, gone in time, both themes"
