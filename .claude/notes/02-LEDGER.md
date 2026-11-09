@@ -5185,3 +5185,4 @@ r28-note-s51-pause: S50/S51 inbox folded into plan; rows paused for weekly limit
 - r28-s45a2 (Mon 9 Nov 15:55): NOT verified. prepush full suite EXIT 1 (14 regress checks, lesson/update/repair tests), verify stage unable (sudo, no password); follow-ups s45a3-s45a5.
 - r28-s45a3 (Mon 9 Nov 16:17): verified: test_lesson_versions, test_afterdnf 37/0, test_net 212/0, test_setup 241/0, test_state_keep 6/0, test_toolkit_move 52/0, each run alone; the full-suite failures were load/timeouts.
 - r28-s52 (Mon 9 Nov 16:19): docs/plans/next-learning.md rewritten as the S52/S54/S55/S56/S61/S62 brief; verified: wc -l 79 (<100), no ellipsis, read against the inbox blocks; written only.
+r28-s45a4: judged from /dev/shm/r28-s45a4/result.txt (5 of 9 fail alone): env: session-start, downloads-tools, wash, refresh; real: bar-geometry light, glass-cells light -> s45a6
