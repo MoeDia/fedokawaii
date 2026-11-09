@@ -5162,3 +5162,4 @@ r28-note-s44b (Mon 09 Nov 10:55): triage to 15:30 in r28-plan.tsv: 12 rows moved
 - r28-note-su07 (Mon 9 Nov 11:14 +0400): suite on the cleaned tree: all areas green alone but regress (test_list: ledger ids without README rows); ids renamed r28-note-*, bash tests/regress/test_list.sh 24/0, test_syntax 983/0. sa31e run 3's one red was the check's 1.5 s read (screen lit in dark-8-woken.png); polling now, run 4 running.
 r28-note-sb08: row split into sb08a-f (plan only); verified: plan has exactly one now row (sb08a)
 r28-sb08a-after: captures README now has a real terminal screenshot (kit render, headless, docs/projects/captures/docs/screenshot.png); 13 unittest tests green, Mon 09 Nov 12:04
+r28-sb08b-after: bookshelf README has a real screenshot (app + PostgreSQL in the dojo image, page shot by headless Brave 156, no screen touched); 9 unittest tests green in the dojo, Mon 09 Nov 12:05

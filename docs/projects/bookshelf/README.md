@@ -3,7 +3,7 @@
 A reading log in the browser: your books and authors in PostgreSQL, search as you type, and the page you
 reached today. FastAPI answers, htmx swaps the answers in; there is no JavaScript framework and no build step.
 
-(A real screenshot goes here: `docs/screenshot.png`, taken with `grim` on your own desktop.)
+![the bookshelf page: three books with progress bars, the search box and the add form](docs/screenshot.png)
 
 ## Run
 
