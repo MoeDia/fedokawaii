@@ -826,3 +826,36 @@ The owner (00:48): "use original Game Boy style and try to use the original retr
    - Window light falls across the desk through a shoji and follows the real sun (S73's rule: sunrise to sunset in Sharjah, worked out offline). By day it is a warm patch from the left. At night it is soft moonlight from the right, sparse and calm, never noisy.
    Small motion only: the steam rises; a petal drifts down now and then (at most one every 20 s). Everything is on one pixel grid, measured in both modes. No clock, no date, nothing else, as he asked before.
 4. S74.3's key reactions and S74.4's tests stand.
+
+## S76 2026-11-10 00:58 (FINAL lock design: replaces S74.1-2 and S75.1-3; S74.3-4 stand)
+The owner (00:53): "I meant the original Game Boy vertical console, and do something else with the background, it's so ugly"; (00:54): "make the console look a little bit more real." Claude cannot copy Nintendo's console, so he was shown an ORIGINAL upright handheld: ref/lock-handheld-render-3.png on this branch, full 1080p, dark on top and light below. Build that:
+1. An upright (portrait) handheld in the middle of the screen. The LCD scene is at 3x (480×432 at 1080p) so the whole device fits; the device is about 648×966.
+   - Upper part: the screen in a near-black bezel. Under the screen, on the bezel: the keyboard layout label at the left ("EN", or "ع" for Arabic, switching live) and the tiny red torii seal at the right.
+   - Lower part: a D-pad at the left, two round red buttons side by side at the right, two pill keys in the middle, and speaker holes in a sakura pattern at the lower right.
+   - A small red lamp on the body, top right. Gold kanagu corner fittings.
+   Colours:
+   - dark: charcoal body;
+   - light: ivory body;
+   - both: the classic green 4-shade LCD (S75.2).
+2. ORIGINAL, never Nintendo's design:
+   - no names, logos or text on the bezel;
+   - not a grey brick and no single rounded corner;
+   - no diagonal magenta buttons and no slotted speaker;
+   - no power LED beside the screen.
+3. "More real", in pixel art on one 6 px grid at 1080p:
+   - light from the top left, shaded with an ordered dither;
+   - a bevel: light top and left edges, dark bottom and right;
+   - the case's seam line;
+   - the screen recessed, with an inner shadow;
+   - a fine dot-matrix grid between the LCD's dots;
+   - a faint dithered reflection band across the glass;
+   - button rims with a highlight;
+   - small grooves on the D-pad;
+   - a soft drop shadow.
+   It stays crisp: no blur and no anti-aliasing.
+4. Background, replacing the desk: a full-screen pixel sky that follows the real time of day (S73's Sharjah sunrise and sunset, worked out offline):
+   - night: a deep blue dithered gradient, stars, and the moon in its REAL phase, computed offline;
+   - day: a pale sky, the sun, and blocky clouds that drift very slowly;
+   - both: two mountain ridges with pines along the bottom.
+   Motion stays calm: clouds drift, and a star twinkles now and then.
+5. The mock-up's dialogue text lost a few strokes in Claude's quick downscale; build from the real 1x scene. The greeter gets the same. S74.3's reactions (each key dips a red button, Backspace the D-pad, Enter a pill key, the lamp flickers on a wrong try) and S74.4's tests stand.
