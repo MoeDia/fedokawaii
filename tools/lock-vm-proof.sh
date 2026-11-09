@@ -40,8 +40,8 @@ printf '%s\n' '' '[initial_session]' 'command = "/usr/local/bin/start-dwl"' 'use
 for _ in $(seq 60); do run 'pgrep -x waybar >/dev/null' && break; sleep 2; done
 run 'pgrep -x waybar >/dev/null' || { say red "the desktop did not start in $vm"; exit 1; }
 sleep 5
-# the session's own environment for what runs in it
-E='env $(tr "\0" "\n" </proc/$(pgrep -x dwl)/environ | grep -E "^(WAYLAND_DISPLAY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|PATH|XDG_CONFIG_HOME|HOME)=")'
+# the session's own environment for what runs in it (from waybar, a child of dwl: dwl sets WAYLAND_DISPLAY after it starts, its own environ lacks it)
+E='env $(tr "\0" "\n" </proc/$(pgrep -x waybar)/environ | grep -E "^(WAYLAND_DISPLAY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|PATH|XDG_CONFIG_HOME|HOME)=")'
 since=$(run 'date "+%F %T"')
 
 # the throw-away word: 12 letters from here, into chpasswd's stdin
