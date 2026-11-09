@@ -458,6 +458,13 @@ EOF
     run systemctl mask "$u"
     if systemctl is-active --quiet "$u"; then run systemctl stop "$u"; fi
   done
+  # nor does anything else update by itself (dnf-automatic, fwupd's refresh, podman's image
+  # update): Super+U's "Update everything" is the one way, once in three months
+  for u in "${NO_AUTO_TIMERS[@]}"; do
+    [[ $(systemctl is-enabled "$u" 2>/dev/null) == masked ]] && continue
+    run systemctl mask "$u"
+    if systemctl is-active --quiet "$u"; then run systemctl stop "$u"; fi
+  done
   return 0
 }
 

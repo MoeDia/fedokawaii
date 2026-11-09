@@ -236,6 +236,10 @@ FORBIDDEN_amd=(mesa-va-drivers)                                                 
 # ── services ────────────────────────────────────────────────────────────────
 SVC_SYSTEM=(greetd.service bluetooth.service snapper-timeline.timer snapper-cleanup.timer fstrim.timer)
 SVC_SYSTEM_amd=(lactd.service)
+# Timers that update, refresh or fetch by themselves: masked (setup.sh s_dnf), whether installed
+# yet or not. All updates are one click in Super+U, once in three months (his rule, S47.B).
+NO_AUTO_TIMERS=(dnf-automatic.timer dnf-automatic-download.timer dnf-automatic-install.timer dnf-automatic-notifyonly.timer
+                dnf5-automatic.timer fwupd-refresh.timer podman-auto-update.timer flatpak-update.timer)
 SVC_USER_GLOBAL=(pipewire.socket pipewire-pulse.socket wireplumber.service)   # (Fedora's presets enable them; verify checks)
 
 # ── vendor repositories ────────────────────────────────────────────────────

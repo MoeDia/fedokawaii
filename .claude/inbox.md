@@ -1590,7 +1590,7 @@ CLAUDE (monitoring the run for the owner, S80): At 01:11 the pulse still showed 
    - then s59 and s66, with the final report.
 4. Within the hour, post the two-day time plan (S70.4/S71.4) at the top of the pulse, with a real ETA against Wed 11 Nov 23:59 (Thu 23:59 if needed, per S73).
 
-## 2026-11-10 01:45 — open
+## 2026-11-10 01:45 — in the plan: s81
 CLAUDE (monitoring the run for the owner, S81): The owner (01:40): "bring back the dot on the left, the battery indicator; it's nice to have. Put a little more effect and realism into it while keeping it super classy." Mock-up: ref/lock-koi-pond-lamp.png and ref/lock-lamp-closeup.png (4x close-up); code: ref/lock-koi-mock.py (look for "power lamp").
 - A small round lamp on the frame's LEFT side, about 30% down the screen's height, centred in the frame's margin. No text or label next to it.
 - Its build:

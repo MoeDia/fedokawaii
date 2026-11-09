@@ -24,7 +24,8 @@ FEAT=--enable-features=PulseaudioLoopbackForScreenShare,AcceleratedVideoEncoder,
 OFF=--disable-features=WebRtcAllowInputVolumeAdjustment
 SYS=--system-audio-capture-default_checked
 CACHE="--disk-cache-size=1073741824
---hide-crash-restore-bubble"
+--hide-crash-restore-bubble
+--disable-component-update"
 
 case_ "--help answers itself (Helium's opens a manual page it does not ship): the browser never started"
 setup 2>/dev/null; out=$(B --help 2>&1); eq "$?" 0 "$out"; has "$out" "kawa-browser"
@@ -109,11 +110,11 @@ https://example.com/a b?q=\"x\"&y='z'
 مرحبا 日本
 --
 --enable-features=X" "(after --, Chromium takes nothing as a switch: not joined either)"
-B ''; eq "$(got | wc -l)" 8 "an empty argument kept"
+B ''; eq "$(got | wc -l)" 9 "an empty argument kept"
 [[ ! -e nope && ! -e $TMP/nope ]] && _ok || _no "an argument ran"
 case_ "--version is Helium's; --help the launcher's own (Helium's only opens a manual page it does not ship)"
 rm -f "$ARGS"; has "$(B --help)" "kawa-browser"; eq "$(got)" ""
-B --version; eq "$(got | tail -n +8)" "--version"
+B --version; eq "$(got | tail -n +9)" "--version"
 
 case_ "Helium's own exit status comes back"
 setup; install_at "$R/usr/bin/helium" 3

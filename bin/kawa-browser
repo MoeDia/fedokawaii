@@ -76,8 +76,10 @@ if [[ -r $ext/manifest.json ]]; then
   j='{"name":"fedokawaii.downloads","description":"downloads, for the bar","path":"'$HOME'/.local/bin/kawa-downloads","type":"stdio","allowed_origins":["chrome-extension://mnilamabopllcgmiodochnjmpkiohpie/"]}'
   if [[ $(cat "$host" 2>/dev/null) != "$j" ]]; then mkdir -p -- "${host%/*}" && printf '%s' "$j" >"$host"; fi
 fi
-# (--hide-crash-restore-bubble: a browser that died never asks to bring old windows back)
-flags=("--enable-features=$feat" "--disable-features=$off" --password-store=basic --system-audio-capture-default_checked --disk-cache-size=1073741824 --hide-crash-restore-bubble)
+# (--hide-crash-restore-bubble: a browser that died never asks to bring old windows back;
+#  --disable-component-update: no component updater fetching in the background — updates come
+#  only with Super+U's "Update everything")
+flags=("--enable-features=$feat" "--disable-features=$off" --password-store=basic --system-audio-capture-default_checked --disk-cache-size=1073741824 --hide-crash-restore-bubble --disable-component-update)
 if [[ -n $warm ]]; then
   is_open && exit 0
   run=${XDG_RUNTIME_DIR:-/tmp}/kawa-browser.pipe.$$

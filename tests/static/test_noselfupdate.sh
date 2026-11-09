@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# tests/static/test_noselfupdate.sh — never again (his rule, S47.B): nothing updates by itself. Every
+# update is one click in Super+U, once in three months. The repo carries no timer that fetches
+# updates, and each program that could check for a newer version has that off.
+. "$(dirname "$0")/../lib/harness.sh"
+
+case_ "setup masks every update timer in NO_AUTO_TIMERS, and verify checks them"
+. "$REPO/lib/manifest.sh"
+((${#NO_AUTO_TIMERS[@]} >= 6)) && _ok || _no "NO_AUTO_TIMERS is short"
+grep -qF '"${NO_AUTO_TIMERS[@]}"; do' "$REPO/setup.sh" && _ok || _no "setup.sh does not mask NO_AUTO_TIMERS"
+grep -qF '"${NO_AUTO_TIMERS[@]}"' "$REPO/verify.sh" && _ok || _no "verify.sh does not check NO_AUTO_TIMERS"
+
+case_ "no tracked file enables an updater timer"
+hits=$(git -C "$REPO" ls-files -z -- configs setup.sh theme.sh lib bin | (cd "$REPO" && xargs -0 grep -nIE -- 'enable[^#]*(dnf-automatic|dnf5-automatic|fwupd-refresh|podman-auto-update|flatpak-update)' 2>/dev/null) || true)
+[[ -z $hits ]] && _ok || _no "$hits"
+
+case_ "programs with a version checker have it off"
+grep -q '^version_check = false' "$REPO/configs/home/.config/herdr/config.toml" && _ok || _no "herdr version_check"
+grep -q '^manifest_check = false' "$REPO/configs/home/.config/herdr/config.toml" && _ok || _no "herdr manifest_check"
+grep -q 'checker = { enabled = false }' "$REPO/configs/home/.config/nvim/lua/config/lazy.lua" && _ok || _no "lazy.nvim checker"
+grep -qF -- '--disable-component-update' "$REPO/bin/kawa-browser" && _ok || _no "Helium component updater"
+for u in dnf5-makecache.timer dnf-makecache.timer; do
+  grep -qF "$u" "$REPO/setup.sh" && _ok || _no "$u not masked"
+done
+
+done_
