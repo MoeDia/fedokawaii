@@ -384,17 +384,20 @@ up_holds_apply() {   # every hold in force again (a restore of / took /etc/dnf/v
 }
 
 # ── snapshot, replay ─────────────────────────────────────────────────────────────────────────
+up_check_signed() {   # every stored package must verify against this system's keys, now
+  # (dnf5 replay skips the OpenPGP check for stored packages: done here, against this system's
+  # keys — every package must say so, a missing answer is no answer; run again right before the
+  # replay, so a package changed after the first look never installs)
+  local out n good
+  n=0; [[ -d $UPD/tx/packages ]] && n=$(find "$UPD/tx/packages" -name '*.rpm' | wc -l)
+  ((n)) || return 0
+  out=$(find "$UPD/tx/packages" -name '*.rpm' -print0 | xargs -0 rpmkeys --checksig 2>&1 || true)
+  good=$(grep -c ': digests signatures OK$' <<<"$out" || true)
+  ((good == n)) || die "a package is not signed by a key this system trusts — nothing changed: $(grep -v ': digests signatures OK$' <<<"$out" | sed -n 1p)"
+}
 u_snapshot() {
   up_phase snapshot
-  local out n good
-  # (dnf5 replay skips the OpenPGP check for stored packages: done here, against this system's
-  # keys — every package must say so, a missing answer is no answer)
-  n=0; [[ -d $UPD/tx/packages ]] && n=$(find "$UPD/tx/packages" -name '*.rpm' | wc -l)
-  if ((n)); then
-    out=$(find "$UPD/tx/packages" -name '*.rpm' -print0 | xargs -0 rpmkeys --checksig 2>&1 || true)
-    good=$(grep -c ': digests signatures OK$' <<<"$out" || true)
-    ((good == n)) || die "a package is not signed by a key this system trusts — nothing changed: $(grep -v ': digests signatures OK$' <<<"$out" | sed -n 1p)"
-  fi
+  up_check_signed
   # (rpm's database needs nothing first: a snapshot is one instant, and SQLite takes its
   # write-ahead log from it as after a power cut — no transaction runs while this one holds the lock)
   if [[ -s $UPD/snap-first ]]; then   # (the toolkit's move began this press: the system before all of it)
@@ -425,6 +428,7 @@ up_power_free() {
 }
 u_replay() {   # → 1 the transaction failed on the running system
   up_power_hold
+  up_check_signed
   local h; h=$(up_hist) || h=""
   printf '%s\n' "$h" | write_file "$UPD/hist" 0644 2>/dev/null || rm -f -- "$UPD/hist"
   up_phase replay
