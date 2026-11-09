@@ -656,3 +656,19 @@ The owner (14:23): "going forward I will not interfere or do anything until the 
    - does S59's purge and release;
    - closes round 28 with the final report (before and after screenshots, what was tested, what could not be).
    If something truly new needs him after that, write it in the final report; never stop for it.
+
+## S66 2026-11-09 14:27 (the end state; part of S59, a must)
+The owner (14:25): "all this ssh stuff, the artifacts, the tracking and the million different sh commands with different rounds and different checks will all be dead and removed, and I will have a fully clean master ISO file, fully independent and fully polished."
+1. The ISO and the system it installs contain none of the round's machinery:
+   - no deploy keys or SSH setup for steering;
+   - no steer, inbox, pulse or remote logic;
+   - no r27 or r28 services, timers, conductor, tracking or linger;
+   - no round sudo or polkit rules;
+   - no round scripts, notes or ledgers.
+   The tests and checks the shipped system really uses are folded into one clear, documented set. Every other round check is deleted.
+2. The ISO and the installed system are independent. Nothing reaches for the repo, GitHub, the pulse or any round tool. Super+U updates (S47) work without them. The VM install test runs with GitHub blocked, to prove it.
+3. The very last steps, in order:
+   a. Put the final report on the pulse with "FINAL REPORT" at the top. Wait for a block "## S-CLOSE" from Claude (cloud), who reads the report first.
+   b. Then, on this PC: remove the round's services, timers, linger, sudo and polkit rules, the deploy key and the round's working clones. Leave his real files, saves and apps alone.
+   c. Then, on GitHub: delete the pulse and remote branches. Main is left holding only the clean project and the tagged release.
+   d. Any step that needs his own hand (for example removing the deploy key from the repo's GitHub settings, if the run cannot) goes in a short "[you]" list at the end of the report.
