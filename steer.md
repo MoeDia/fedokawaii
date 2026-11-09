@@ -495,3 +495,33 @@ The owner (13:56): "the full repo cleanup later is also very, very important; to
 2. A proper, minimal README: what fedokawaii is, one screenshot per mood, how to install from the ISO, how updates work (S47), how learning works (S52), where things live; plain words, no history, no round talk. The other docs trimmed to what a user or maintainer needs.
 3. A proper release: a version tag, short release notes, the ISO with its sha256 (S42's two identical builds), and the install tested from that exact file in the VM. Where the ISO is published: check GitHub's current per-file limit for release assets on GitHub's own docs first; if the ISO does not fit, say so and ask him rather than splitting it on your own.
 4. Everything green at the end: the never-again checks, S56's gates, the install test; then the report to him.
+
+## S60 2026-11-09 14:10 (the very end; a must, full strength like S58)
+The owner (14:09): "everything at the very end needs to be SUPER hardened and super tested; research yourself where AI makes the most mistakes, deepen your bug knowledge, and harden this project fully. FULLY ROBUST."
+Order: after S57/S58, before S59's release step. S59's release gate re-runs every check from here on the installed ISO.
+1. Research first (S48's rule). Where do AI-written code and content most often go wrong? Use primary sources only: published studies (arXiv, ACM, USENIX, IEEE), the tools' own docs (ShellCheck wiki, the Lua 5.5 manual, systemd, Fedora, dwl/Wayland) and vendors' own engineering write-ups. Put it all in one file, docs/research/ai-failure-modes.md: a date, [fetched]/[snippet] marks, a link on every claim, inferences kept apart. Areas to check, not to assume:
+   - invented packages, flags or APIs;
+   - outdated version facts;
+   - unchecked errors and exit codes;
+   - shell quoting and word splitting;
+   - edge cases: empty, huge, unicode, time zones, clock changes;
+   - races and half-written files;
+   - scripts not safe to run twice;
+   - tests that always pass or only test a mock;
+   - silent fallbacks that hide failures;
+   - false facts in lessons;
+   - layouts that only hold at one size or mode.
+2. Every finding becomes a check: a never-again row (tools/regress) with a test that was seen to fail on a planted bug first. Write the bug knowledge into .claude/notes so later passes read it.
+3. Break-it campaign, in the VM or on copies only (never his real home, saves or workloads):
+   - fresh install from the ISO twice. Every install step runs twice, and the second run must change nothing.
+   - kill or power-cut mid-install, mid-update and mid-lesson-save; full disk; no network; wrong clock; corrupt or missing config, save and progress files.
+   - Super+Q at every point of a lesson, a chess game and a typing run; rapid key and click spam; resolution and scaling changes; both modes, every mood.
+   - Super+U update and its rollback, from a VM snapshot.
+   - static checks: ShellCheck on every script; systemd-analyze verify on every unit; a Lua linter only if its own docs say it supports Lua 5.5 (otherwise say so). Use only tools from Fedora's own repos, listed in the report. No warning is waived without a reason on its line.
+   - fuzz everything the system parses: configs, progress files, lesson data.
+   - an overnight soak in the VM (at least 8 h). Watch memory, open files and log growth. Stop early if his PC needs the memory.
+   - every lesson fact checked again against its first-party source (S56: zero false information).
+   - mutation testing: plant bugs and confirm the tests catch them. A test that catches nothing is fixed or removed.
+4. Fresh eyes: a separate pass that did not write the code reviews each area cold against the research list. Its findings are fixed and re-tested.
+5. No auto-updates, notifications or new dependencies without asking him (S47, S52). Fixes stay small and are re-measured visually in both modes.
+6. The report says plainly what was tested, what broke and was fixed, and what could not be tested. No "fully robust" claim without the evidence behind it.
