@@ -36,7 +36,7 @@ run 'U=/var/lib/fedokawaii/update; for f in phase report holds snap set; do echo
      echo "== snapper"; sudo snapper -c root list --columns number,cleanup,description | tail -n 4
      echo "== left"; sudo dnf -q check-upgrade 2>/dev/null | grep -c "\."; uname -r; rpm -q kernel-core' >"$out/state.txt" 2>&1
 run 'sudo ausearch --checkpoint /tmp/avc.ck -m avc -i 2>/dev/null | grep "^type=AVC"' >"$out/avc.txt" 2>&1
-bash "$here/vm-snap.sh" "$vm" stop >>"$log" 2>&1
+if [[ -n ${SAVE_STATE:-} ]]; then bash "$here/vm-snap.sh" "$vm" save "$SAVE_STATE" >>"$log" 2>&1; else bash "$here/vm-snap.sh" "$vm" stop >>"$log" 2>&1; fi   # (SAVE_STATE=pressed keeps the pressed system for the injection rows)
 rc=$(tr -dc 0-9 <"$out/rc.txt")
 printf 'pending before: %s · the run: exit %s in %s s\n' "$pending" "${rc:-?}" "$t"
 sed -n '/^== report/,/^== holds/p' "$out/state.txt" | sed '1d;$d'
