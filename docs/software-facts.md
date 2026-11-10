@@ -80,6 +80,12 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 |---|---|---|
 | fzf, zoxide, eza, bat, tldr, waybar are Fedora 45 packages (PACKAGES.md rows "Shell helpers", "Bar") | true: fzf 0.74.5-1.fc45, zoxide 0.9.8-3.fc45, eza 0.23.5-1.fc45, bat 0.26.1-4.fc45, tldr 3.4.4-3.fc45, waybar 0.15.0-6.fc45 | Fedora 45 repositories (`dnf repoquery --releasever=45 --available`) |
 
+## F rows — batch 6, re-checked 2026-11-10
+
+| Claim (file) | Result | Source |
+|---|---|---|
+| The F rows from "Notifications" to "Play world" of PACKAGES.md (mako, libnotify, gtklock, swayidle, swaybg, wlr-randr, wayland-utils, wl-clipboard, cliphist, cava, ddcutil, wtype, both portals, xdg-terminal-exec, lxqt-policykit, udiskie, udisks2, exfatprogs, dosfstools, ntfs-3g, zathura, mupdf, stockfish, qpdf, poppler-utils, ghostscript, xournalpp, tesseract, qrencode, qalculate, mpv, mpv-mpris, yt-dlp, uv, rustup, ShellCheck, btop, visidata, gdu, ripgrep, fd-find, tuned, restic, podman, flatpak, gamescope) are Fedora 45 packages | true, all 47 found: e.g. mako 1.11.0-2.fc45, gtklock 4.0.0-4.fc45, cava 0.10.2-8.fc45, mpv 0.41.0-10.fc45, uv 0.13.5-3.fc45, gamescope 3.16.29-1.fc45, flatpak 1.19.0^really1.18.4-1.fc45 | Fedora 45 repositories (`dnf repoquery --releasever=45 --available`) |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the
