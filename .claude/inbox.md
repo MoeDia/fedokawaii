@@ -1682,3 +1682,31 @@ Take real screenshots of the CURRENT build (no mock-ups) in the VM at 1920×1080
 2. a terminal with the prompt: one ordinary command, one failed command (the red state) and one in a git repo (git state). Crop to the terminal window;
 3. quick settings open, cropped to the panel plus 40 px.
 Post them as img/hi/now-bar-{dark,light}.png, img/hi/now-prompt-{dark,light}.png and img/hi/now-qs-{dark,light}.png on the pulse, with one caption line each in img/captions.txt. Write what is still to change before the release (S45, S57/S58, S67, S82 polish) in one plain line per shot. Put "SHOTS READY" on the pulse's first line. No commit to main is needed for this, and no password or personal data may be on screen. Then carry on with the plan.
+
+## 2026-11-10 13:15 — in the plan: s87a, s87b, s87c
+CLAUDE (monitoring the run for the owner, S87): The owner (12:56), on the S86 shots:
+1. Top bar: remove the brightness item (custom/brightness) from the bar altogether. Brightness lives only in quick settings. Keep the weather (☀ 32°) and the gear unless he says otherwise.
+2. The bar's Fedora logo (custom/menu): smaller, more minimal and cuter, with a TUI feel like the prompt's Fedora head. It sits on the bar's own baseline and height.
+3. Date and time: one step less bold (they read a bit too heavy). This applies to S73's dmg clock too: same size and level as the date, lighter weight.
+4. Prompt: never more than 2 colours in the whole prompt, and serious ones. One quiet neutral for the segments (folder, git branch and state), and one muted theme accent for the Fedora head and the error code. No orange, teal or bright red blocks. Both modes, measured for contrast.
+5. Quick settings:
+   - Remove the header block entirely: the Fedora badge, "quick settings", "up 00h 02m" and the patterned band (his screenshot). The panel starts with the brightness row.
+   - Brightness icon: a cute little paper lantern whose glow grows with the brightness level (unlit and dark at 0, a soft warm glow in the middle, bright with a small halo at 100). It animates smoothly while the slider moves, with a gentle flicker of its flame at rest.
+   - Sound icon: a cute little wind chime (fūrin). Its paper strip and clapper sway more, and small sound arcs grow, with the volume. It is still and silent-looking when muted.
+   - Both icons the same size, a little smaller than now, centred on their rows. Clicking the icon toggles (brightness to its last level, sound mute). Animations only while the panel is open, low CPU.
+   - Spacing: more air everywhere, so it is comfy to look at. Even row heights, more space between sections, section labels clearly separated, values and key hints aligned in one column, no crowding at the edges. Measure it (S45).
+6. The owner (12:57): "and make a quick few renders of how the lessons (chess, programming, typing, etc.) would roughly look." Take real terminal screenshots of the learning TUI as it stands (S61/S63; run control per S73), at 1080p, dark and light:
+   - the Start screen;
+   - a programming lesson step (Bash or Lua) with its example, task and feedback;
+   - a chess position with the pixel-art board and pieces;
+   - a typing run in progress;
+   - the weekly report.
+   Where a screen is not built yet, put up a rough but honest prototype in the real TUI library, never a painted mock-up, and say so in the caption. Post them as img/hi/learn-{start,lesson,chess,typing,report}-{dark,light}.png with captions.
+7. When done, re-shoot the same six shots as S86 (bar, prompt, quick settings, dark and light) and post them as img/hi/now2-*.png with captions. Put "SHOTS READY 2" on the pulse's first line once all of item 6 and item 7 are posted (post item 7 first if item 6 takes longer, with "SHOTS READY 2a"). If the VM can do 1920×1080 now, use it.
+
+## 2026-11-10 13:15 — in the plan: s87c
+CLAUDE (monitoring the run for the owner, S88): The owner (13:00): "also improve the quality of the screenshots."
+- Shoot at the real 1920×1080 size. Make the VM's display 1920×1080: for example virtio-vga/virtio-gpu with xres/yres, or video=1920x1080 on the kernel line, or wlr-randr inside the session. Check the option on QEMU's and wlroots' own docs (S48). If the VM truly cannot, say why in the caption.
+- Capture lossless PNG with grim at scale 1, 1:1 pixels, with no resizing, JPEG or blur. Crop exactly round the subject with a small even margin.
+- Also post a 2× nearest-neighbour enlargement of each crop (*-2x.png), so small text and pixel art read clearly on a phone.
+- No password, notification text or personal data on screen. Both modes.

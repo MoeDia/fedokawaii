@@ -5286,3 +5286,4 @@ r28-s86a: S86 shots (bar, prompt, quick settings; dark+light) taken from the f45
 r28-note-s46: herdr pin v0.9.5 is latest (gh release list -R herdrdev/herdr, 10 Nov 13:0x); unchanged
 r28-note-s47c	done		herdr: keep the TUI v0.9.5; herdr-app v0.1.14 has no GitHub release files (gh api releases: 0), only curl|sh from releases.herdr.dev without checksum, needs window+Vulkan: not installable the checked way and heavier. Sources: gh api repos/herdrdev/herdr-app, herdr --version. Tue 10 Nov 13:02
 r28-t02: final ISO 424ce22e built twice, identical sha256 312488e3...25ec; verified by ~/VM/iso/t02/sums.txt (Tue 10 Nov 13:04)
+r28-note-s87-intake: inbox S87/S88 became rows s87a-c; t04 (handover) held back until they and t03 finish; verified by the plan's single now row (s87a).
