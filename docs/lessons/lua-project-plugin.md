@@ -129,7 +129,7 @@ Counts the words in the current buffer: run :WordCount. Test: nvim --clean -l te
 ```
 
 ## behind
-A plugin other people install keeps its module under a folder named lua/. Neovim finds it through the runtimepath. Here the files sit flat in one folder so that nvim -l finds them without any setup. The shape is the same either way: pure work in functions, a setup that registers the command, a test that needs no editor, a README. The same test can later run in CI with one command.
+A plugin other people install keeps its module under a folder named lua/. Neovim finds it through the runtimepath. Here the files sit flat in one folder so that nvim -l finds them without any setup. The shape is the same either way: pure work in functions, a setup that registers the command, a test that needs no editor, a README. Later, a server can run the same test on every change, with one command.
 
 ```picture
 <svg viewBox="0 0 520 112" role="img" aria-label="the test calls count directly; the command calls the same count">

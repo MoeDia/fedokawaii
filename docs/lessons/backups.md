@@ -77,6 +77,13 @@ proof: grep -q '^BACKUP_TARGET=' fedokawaii.conf
 ## behind
 restic cuts each file into pieces and names every piece by its SHA-256 hash, a fingerprint of its bytes. Two pieces with the same bytes get the same name. So a piece already on the drive is never written twice. That is why the second backup is short: only what changed goes over. Every piece is then locked with AES-256 before it leaves the PC.
 
+```term SHA-256
+a recipe that turns any bytes into a fingerprint: the same bytes always give the same one
+```
+```term AES-256
+a lock for data: without the key, the locked bytes read as noise
+```
+
 ```picture
 <svg viewBox="0 0 400 120" role="img" aria-label="Monday's backup writes pieces A, B and C; Tuesday only C changed, so only the new piece D is written">
 <g data-step="1"><text class="soft" x="8" y="16">Monday</text><rect class="line" x="8" y="24" width="40" height="24" rx="2"/><text class="ink" x="28" y="41" text-anchor="middle">A</text><rect class="line" x="56" y="24" width="40" height="24" rx="2"/><text class="ink" x="76" y="41" text-anchor="middle">B</text><rect class="line" x="104" y="24" width="40" height="24" rx="2"/><text class="ink" x="124" y="41" text-anchor="middle">C</text><text class="soft" x="232" y="16">on the drive</text><text class="ink" x="232" y="41">A  B  C</text></g>

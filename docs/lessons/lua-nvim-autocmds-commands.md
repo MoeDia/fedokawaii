@@ -59,6 +59,10 @@ nargs = 1 means one word after it. The function receives a table; o.args is the 
 
 5.1 / 5.5: both calls are Neovim's API, the same in either Lua. In the dojo's plain lua there is no vim, so the lines only run with nvim -l.
 
+```term API
+the functions a program offers for other code to call
+```
+
 ## exercise
 Warm-up: Predict first. You make the same augroup twice, once with clear = true. How many times does a callback print when its event fires? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type three lines. First: local g = vim.api.nvim_create_augroup("w", { clear = true }). Second: vim.api.nvim_create_autocmd("User", { group = g, pattern = "X", callback = function() print("x") end }). Third: vim.api.nvim_exec_autocmds("User", { pattern = "X" }). Press [[Esc]], type :wq and press [[Enter]]. Type nvim --clean -l warm.lua 2>&1 and press [[Enter]]. Compare with your prediction.
 
