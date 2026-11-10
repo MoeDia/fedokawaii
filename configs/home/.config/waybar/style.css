@@ -169,7 +169,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 
 /* ── the right: what the computer is doing, a tile each · the face ─────────────────── */
 /* the weather (S91.4): the sky's monoline glyph (Sumi Icons Bar: sun, moon, the two mixed skies, cloud, fog,
-   rain, snow, storm) and the temperature, one text in the tile's ink: kawa-weather keeps 10 px from the
+   rain, snow, storm) and the temperature, the figures in the tile's ink, the glyph its own span (S100.2: sun gold, moon mauve, other skies muted): kawa-weather keeps 10 px from the
    glyph's ink to the figures' (a figure's own air taken off the gap) */
 #custom-weather { padding-right: 8px; }   /* (° has 2 px of air) */
 
@@ -189,6 +189,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-volume.muted { color: @accent-text; }
 #custom-weather      { color: @text; }
 #custom-weather.stale { color: @muted; }   /* a forecast over an hour old: said quietly */
+#custom-weather.none  { color: @faint; }   /* no forecast (coming, offline, no place set): the cloud and –° (S100.2) */
 /* the mode — the quiet bell, the sharing monitor — an icon alone: quiet in muted ink, a shared
    screen in vermilion */
 #custom-mode       { padding-right: 10px; }
