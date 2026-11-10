@@ -21,7 +21,7 @@
 #     --bin      DIR first on the kit's PATH (the repository's bin/: its scripts tried before
 #                they are applied, and configs/setup/fedokawaii as fedokawaii: Super+U in kawa-warm's
 #                size; everything else stays the installed state)
-#     --dwl      the dwl binary (default the edited tree's, ~/.local/src/dwl/dwl; the session's
+#     --dwl      the dwl binary (default tools/dwl-today.sh's: the repository's patch; the session's
 #                own: /usr/local/bin/dwl)
 #     --repo-art the repository's drawn files in place of the installed ones: icons.sh, the icon
 #                fonts, the theme folders (what build-icons.py and build-themes.py just wrote),
@@ -37,7 +37,7 @@
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
-theme=dark out="" fontdir="" fonts=() edits=() scenes=() themes="" tui="" tui_wait=3 play="" limit=120 bin="" dwl_bin=$HOME/.local/src/dwl/dwl repo_art=0 tree="" wall=""
+theme=dark out="" fontdir="" fonts=() edits=() scenes=() themes="" tui="" tui_wait=3 play="" limit=120 bin="" dwl_bin="" repo_art=0 tree="" wall=""
 while (($#)); do
   case $1 in
     --theme) theme=$2; shift 2 ;;

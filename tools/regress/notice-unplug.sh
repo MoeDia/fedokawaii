@@ -8,12 +8,13 @@
 # the second, a critical notice on it; that screen's window closed (its output destroyed, as an
 # HDMI screen switched off at its button), every notice dismissed — where the notice was, the
 # screen that is left must show the bare ground.
-#   bash tools/regress/notice-unplug.sh [--dwl BIN]   (default the edited tree's ~/.local/src/dwl/dwl)
+#   bash tools/regress/notice-unplug.sh [--dwl BIN]   (default tools/dwl-today.sh's: the repository's patch)
 # Exit 0 held · 1 broken (said) · 2 could not run here
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
-bin=$HOME/.local/src/dwl/dwl
+bin=""
 [[ ${1:-} == --dwl ]] && bin=$2
+[[ -n $bin ]] || bin=$(bash "$here/../dwl-today.sh") || exit 2
 [[ -x $bin ]] || { echo "notice-unplug: no dwl at $bin" >&2; exit 2; }
 out=$(mktemp -d /dev/shm/regress-unplug.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT

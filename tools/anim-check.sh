@@ -13,7 +13,7 @@
 # Exit 0 all held · 1 one broken (said) · 2 could not run
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
-dwl=$HOME/.local/src/dwl/dwl keep=
+dwl="" keep=
 while (($#)); do
   case $1 in
     --dwl) dwl=$2; shift 2 ;;
@@ -21,6 +21,7 @@ while (($#)); do
     *) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0" >&2; exit 2 ;;
   esac
 done
+[[ -n $dwl ]] || dwl=$(bash "$here/dwl-today.sh") || exit 2
 cfg=$(dirname "$dwl")/config.h
 [[ -f $cfg ]] || cfg=$here/../src/dwl/config.h
 out=$(mktemp -d /dev/shm/anim-check.XXXXXX)

@@ -18,8 +18,9 @@ out=$(mktemp -d /dev/shm/regress-wash.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 fail=0
 no() { echo "wash: $*" >&2; fail=1; }
-dwl=$HOME/.local/src/dwl/dwl
+dwl=""
 for a; do [[ ${prev:-} == --dwl ]] && dwl=$a; prev=$a; done
+[[ -n $dwl ]] || dwl=$(bash "$here/../dwl-today.sh") || exit 2
 magick -size 1920x1080 xc:'#c03020' "$out/old.png" && magick -size 1920x1080 xc:'#2040c0' "$out/new.png" \
   || { echo "wash: no ImageMagick" >&2; exit 2; }
 

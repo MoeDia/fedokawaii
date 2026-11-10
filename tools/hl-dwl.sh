@@ -7,14 +7,14 @@
 # `wtype -s 1000 …` lets the virtual keyboard register before its first key); dwl ends when
 # SCRIPT ends. Nothing is left behind.
 #   bash tools/hl-dwl.sh SCRIPT [--dwl BIN] [--asan] [--time S] [--keep DIR] [--size WxH@HZ]
-#     --dwl   the binary (default ~/.local/src/dwl/dwl)
+#     --dwl   the binary (default tools/dwl-today.sh's: the repository's patch, built once per change)
 #     --asan  that tree built once more with AddressSanitizer (in /tmp, the tree untouched);
 #             its reports end up in DIR/asan.* with --keep
 #     --time  the longest it may run, seconds (default 60): then it is stopped (exit 124)
 #     --keep  DIR gets frames.log (tools/framestat.py), dwl.log, script.log (and asan.*)
 # Exit: SCRIPT's own status · 124 out of time · 2 misuse.
 set -u
-script="" bin=$HOME/.local/src/dwl/dwl asan=0 limit=60 keep="" size=1920x1080@144Hz
+script="" bin="" asan=0 limit=60 keep="" size=1920x1080@144Hz
 while (($#)); do
   case $1 in
     --dwl) bin=$2; shift 2 ;;
@@ -28,6 +28,7 @@ while (($#)); do
   esac
 done
 [[ -f $script ]] || { echo "usage: bash tools/hl-dwl.sh SCRIPT [--dwl BIN] [--asan] [--time S] [--keep DIR]" >&2; exit 2; }
+[[ -n $bin ]] || bin=$(bash "$(dirname "$0")/dwl-today.sh") || exit 2
 # (the render node of the card the desktop draws on — start-dwl's rule: the most video memory, or
 # the only card; never a fixed renderD128: the numbers move with the cards switched on. None — a
 # VM's plain virtio screen —: pixman, as the desktop there draws too)

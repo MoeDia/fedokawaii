@@ -12,7 +12,7 @@
 #   killed, a press      keep() starts it again, hidden; one window; no question about old windows
 #   no display           a press from a shell with none opens nothing
 # Nothing of the session or of the real home is read or written.
-#   bash tools/regress/browser-login.sh [--keep DIR] [DWL]   (default hl-dwl's: ~/.local/src/dwl/dwl)
+#   bash tools/regress/browser-login.sh [--keep DIR] [DWL]   (default hl-dwl's: tools/dwl-today.sh)
 # (a dwl without r28-f15b's fix fails "press4" on purpose: Helium started after wtype's keyboard went
 # segfaults, its window gone at once)
 # Exit 0 held · 1 broken (each said) · 2 could not run

@@ -2,6 +2,7 @@
 
 | tool | what | call |
 |---|---|---|
+| `dwl-today.sh` | the path of a dwl built from the repository's `src/dwl/dwl.patch` + `config.h` on the pinned commit (DWL_MAKE, the kept wlroots), once per sha256 of those, in `~/.cache/r28/dwl-today/`: every headless tool's default dwl, never the stale `~/.local/src/dwl` | `bash tools/dwl-today.sh` |
 | `hl-dwl.sh` | a headless dwl on the real GPU (1920x1080@144, own runtime dir, a PID namespace of its own — ps and kill inside see only the run —, wtype input, frame log on); `--asan` builds the tree with AddressSanitizer in /tmp | `bash tools/hl-dwl.sh SCRIPT [--dwl BIN] [--asan] [--time S] [--keep DIR]` |
 | dwl's frame log | every frame, present, key, button, move, new window, animation step (F/H/P/K/B/M/W/A lines, µs on CLOCK_MONOTONIC) | `DWL_FRAMELOG=FILE dwl …`, or `kill -USR2 $(pgrep -x dwl)` on/off → `$XDG_RUNTIME_DIR/dwl-frames.log` |
 | `framestat.py` | reads the frame log: dropped frames in moving streaks, build µs, key→glass, press→window; `--anim` each animation's steps; `--strict` exit 3 on a drop | `python3 tools/framestat.py LOG [--from T --to T] [--hz N] [--anim] [--strict] [--json]` |
