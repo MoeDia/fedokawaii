@@ -119,4 +119,4 @@ Next: the last lessons on scripts.
 ## checked
 - Bash Reference Manual, redirections, 5.3: https://www.gnu.org/software/bash/manual/html_node/Redirections.html
 - Bash Reference Manual, pipelines, 5.3: https://www.gnu.org/software/bash/manual/html_node/Pipelines.html
-- GNU coreutils manual, sort invocation, 9.10: https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html
+- GNU coreutils manual, sort invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html

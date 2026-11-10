@@ -130,4 +130,4 @@ Next: a remote, a copy of the repository kept somewhere else, and the key that l
 - Git manual (git switch), 2.56: https://git-scm.com/docs/git-switch
 - Git manual (git merge, fast-forward), 2.56: https://git-scm.com/docs/git-merge
 - Git manual (git branch, -d), 2.56: https://git-scm.com/docs/git-branch
-- Git book (branches in a nutshell), v2: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+- Git glossary (branch, HEAD, ref), 2.56: https://git-scm.com/docs/gitglossary

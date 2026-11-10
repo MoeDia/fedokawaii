@@ -128,3 +128,4 @@ Next: handling errors, so a script stops with a message, not a traceback.
 ## checked
 - The Python Standard Library (http.server), 3.15: https://docs.python.org/3.15/library/http.server.html
 - MDN Web Docs, An overview of HTTP, 2026: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+- RFC 9110, HTTP Semantics (IETF, 2022): https://www.rfc-editor.org/rfc/rfc9110

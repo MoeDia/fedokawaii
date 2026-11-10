@@ -133,4 +133,5 @@ Next: a branch, a safe place to try an idea.
 - Git manual (git diff), 2.56: https://git-scm.com/docs/git-diff
 - Git manual (git log), 2.56: https://git-scm.com/docs/git-log
 - Git manual (git commit, -a), 2.56: https://git-scm.com/docs/git-commit
-- Git book (Git internals, objects), v2: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
+- Git cat-file (object contents), 2.56: https://git-scm.com/docs/git-cat-file
+- Git core tutorial (the object database), 2.56: https://git-scm.com/docs/gitcore-tutorial

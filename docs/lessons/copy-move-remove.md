@@ -110,5 +110,5 @@ Next: every command answers with an exit code, and the prompt shows it when one 
 
 ## checked
 - The fedokawaii Guide §11.5, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- GNU coreutils manual, cp, mv and rm invocation, 9.10: https://www.gnu.org/software/coreutils/manual/html_node/Basic-operations.html
+- GNU coreutils manual, cp, mv and rm invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/Basic-operations.html
 - GIO gio(1), 2.88: https://docs.gtk.org/gio/gio.html

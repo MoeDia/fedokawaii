@@ -103,4 +103,4 @@ Next: bash loops, which repeat one command over a list of items.
 
 ## checked
 - man-db manual, man(1), 2.13: https://man7.org/linux/man-pages/man1/man.1.html
-- GNU coreutils manual, wc invocation, 9.10: https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html
+- GNU coreutils manual, wc invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html

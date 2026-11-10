@@ -105,4 +105,4 @@ Next: bash pipes and redirects, which join commands and send their answers to fi
 ## checked
 - Bash Reference Manual, programmable completion and readline, 5.3: https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion.html
 - Bash Reference Manual, command history, 5.3: https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html
-- GNU Readline, searching and completion, 8.2: https://tiswww.case.edu/php/chet/readline/rluserman.html
+- GNU Readline Library, searching and completion, 8.3: https://tiswww.cwru.edu/php/chet/readline/rluserman.html
