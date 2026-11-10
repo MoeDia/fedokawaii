@@ -27,7 +27,7 @@ setup() {
   UI=$HOME/.config/fedokawaii/lock.ui
   argv gtklock "$FAKE_LOCK"
   argv wlopm
-  stub logger
+  stub logger; stub pw-play
   stub kawa-rgb; stub kawa-display
   MOD=$HOME/.local/lib/fedokawaii/kawa-lockmod.so   # (theme.sh builds it: src/kawa-lockmod)
   mkdir -p "${MOD%/*}"; : >"$MOD"
@@ -63,6 +63,8 @@ case_ "the password: gtklock ends well, the keeper with it — unlocked, said so
 unlock
 called '^logger -t kawa-lock -- unlocked$'
 called '^kawa-rgb unlock$'
+sleep 0.3; called "^pw-play $XDG_RUNTIME_DIR/kawa-unlock.wav$"   # (the chime: 0.2 s, 8 bit, 8 kHz)
+[[ $(python3 -I -c 'import wave,sys;w=wave.open(sys.argv[1]);print(w.getnframes(),w.getframerate(),w.getsampwidth())' "$XDG_RUNTIME_DIR/kawa-unlock.wav") == '1600 8000 1' ]] && _ok || _no "the unlock chime is not a 0.2 s 8-bit WAV"
 [[ ! -e $XDG_RUNTIME_DIR/kawa-lock.locked ]] && _ok || _no "still marked locked after the password"
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
