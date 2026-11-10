@@ -134,11 +134,20 @@ def mix(a, b):
     return f"{a};{b}" if a and b else a or b
 
 
-TOKEN = re.compile(r"(`+)(.+?)\1|\*\*(.+?)\*\*|(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])", re.S)
+TOKEN = re.compile(r"(`+)(.+?)\1|\[\[([^\]\s]+)\]\]|\*\*(.+?)\*\*|(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])", re.S)
 
 
 CHORD = re.compile(r"\b((?:(?:Super|Shift|Ctrl|Alt)\+)+(?:[A-Z][a-z]+|[A-Za-z0-9]|F\d+))(?![\w+])")
 CAP_NAME = {"escape": "esc", "return": "enter", "backspace": "bksp", "delete": "del"}
+
+
+def tiles(chord):
+    """a chord's keys (Super+Shift+Print, Enter, +) as keycap tiles of Sumi Icons Term"""
+    out = ""
+    for k in (chord.split("+") if chord != "+" else ["+"]):
+        k = k.lower() if len(k) > 1 else k
+        out += "\U000FF001" + "".join(chr(0xFF000 + ord(c)) for c in CAP_NAME.get(k, k)) + "\U000FF002"
+    return out
 
 
 def caps(s, sgr):
@@ -148,11 +157,7 @@ def caps(s, sgr):
     for m in CHORD.finditer(s):
         if m.start() > at:
             out.append((s[at:m.start()], sgr))
-        tiles = ""
-        for k in m[1].split("+"):
-            k = k.lower() if len(k) > 1 else k
-            tiles += "\U000FF001" + "".join(chr(0xFF000 + ord(c)) for c in CAP_NAME.get(k, k)) + "\U000FF002"
-        out.append((tiles, mix(sgr, MUTED)))
+        out.append((tiles(m[1]), mix(sgr, MUTED)))
         at = m.end()
     if at < len(s):
         out.append((s[at:], sgr))
@@ -160,17 +165,20 @@ def caps(s, sgr):
 
 
 def inline(s, sgr=""):
-    """a paragraph's words as runs: **strong**, *aside*, `code` (nothing inside it read); a chord its keycaps"""
+    """a paragraph's words as runs: **strong**, *aside*, `code` (nothing inside it read); a chord, or a key
+    written [[Enter]] (the lessons' markup, docs/lesson-standard.md), its keycaps"""
     out, at = [], 0
     for m in TOKEN.finditer(s):
         if m.start() > at:
             out.extend(caps(s[at:m.start()], sgr))
         if m[1]:
             out.append((m[2], mix(sgr, BAND)))
-        elif m[3] is not None:
-            out.extend(inline(m[3], STRONG if not sgr else mix(sgr, STRONG)))
+        elif m[3]:
+            out.append((tiles(m[3]), mix(sgr, MUTED)))
+        elif m[4] is not None:
+            out.extend(inline(m[4], STRONG if not sgr else mix(sgr, STRONG)))
         else:
-            out.extend(inline(m[4], mix(sgr, MUTED + ";" + ITALIC)))
+            out.extend(inline(m[5], mix(sgr, MUTED + ";" + ITALIC)))
         at = m.end()
     if at < len(s):
         out.extend(caps(s[at:], sgr))

@@ -28,6 +28,9 @@ clean() { rm -rf "$ST" "$DOJO"; mkdir -p "$ST"; }
 case_ "every lesson laid out at 120, 88, 60, 40, 20 and 9 columns: nothing wider than the window, no word lost"
 out=$(python3 -B -I "$C/learn_walk.py" "$REPO" "$FIX" 120 88 60 40 20 9 2>&1) && _ok || _no "$(tail -n 6 <<<"$out")"
 
+case_ "S90.2: every real lesson (docs/lessons) laid out at 120, 60 and 20: no [[key]] markup left raw on screen, its keys keycaps"
+out=$(python3 -B -I "$C/learn_walk.py" "$REPO" "$REPO/docs/lessons" 120 60 20 2>&1) && _ok || _no "$(tail -n 6 <<<"$out")"
+
 case_ "the day: today's pair, a mark on the first to do, what comes next told, how far; no ellipsis"
 clean; s=$(pty 118x40 l '!dump' | screens)
 has "$s" "day 1"; has "$s" "1 of 3"; has "$s" "the panel"; has "$s" "a program that says hello"; has "$s" "10 min"
@@ -162,13 +165,17 @@ has "$(cat "$REPO/bin/kawa-learn")" '"accent_hi" if hot else "accent" if done el
 case_ "ten seconds of anything: keys, the mouse, sizes from one cell to the whole screen — no Traceback"
 out=$(pty 118x40 '!fuzz' 10 "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -600}"
 
-case_ "a chord in a lesson's words is drawn as keycaps (ends U+FF001/U+FF002, letters U+FF000 + sign); code stays words"
+case_ "a chord or a [[key]] in a lesson's words is drawn as keycaps (ends U+FF001/U+FF002, letters U+FF000 + sign); code stays words"
 python3 -B -c '
 import importlib.machinery, importlib.util, sys
 ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
 r = l.inline("Press Super+Escape or `Ctrl+C`.")
 assert r[1][0] == "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "super") + "\U000ff002\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "esc") + "\U000ff002", r
 assert ("Ctrl+C", l.mix("", l.BAND)) in r, r
+r = l.inline("Then [[Enter]], or [[Super+Return]]; `[[ -n $x ]]` stays code.")
+assert r[1] == ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", l.MUTED), r
+assert r[3][0] == "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "super") + "\U000ff002\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "enter") + "\U000ff002", r
+assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in r if "$" not in t), r
 ' "$REPO/bin/kawa-learn" && _ok || _no "the chord's caps"
 
 case_ "the room (S63.A.1): every part in one list, a letter goes there, Esc comes back, Super+Q resumes, too small says so"

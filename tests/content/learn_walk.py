@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """learn_walk.py REPO FOLDER WIDTH… — every lesson of FOLDER laid out at each width in one run of kawa-learn's own
-code, its answer shown: no line wider than the width, no word of its text lost, nothing dotted that the text does
-not have. Prints what is wrong; says how many lines it read. Exit 1 when something is."""
+code, its answer shown: no line wider than the width, no word of its text lost (a keycap read as its letters),
+nothing dotted that the text does not have, no key markup ([[Enter]]) left raw on screen. Prints what is wrong; says how many lines it read. Exit 1 when something is."""
 import importlib.machinery
 import importlib.util
 import os
@@ -20,7 +20,8 @@ bad = 0
 lines = 0
 for le in course.by_id.values():
     text = k.page_text(le, answer=True)
-    src = re.sub(r"^```\S*$", " ", text, flags=re.M)
+    src = re.sub(r"^```(?:\S*$|term |file )", " ", text, flags=re.M)
+    src = re.sub(r"\[\[([^\]\s]+)\]\]", lambda m: " ".join(k.CAP_NAME.get(x.lower(), x) for x in m[1].split("+")), src)
     want = set(re.findall(r"[^\W_]+", src.lower()))
     for width in map(int, sys.argv[3:]):
         page = k.Page(text, {}, le["title"])
@@ -28,14 +29,20 @@ for le in course.by_id.values():
         out = page.layout(width)
         got = set()
         for ln in out:
-            s = k.plain(ln.runs)
+            s = re.sub("[\U000FF000-\U000FF07F]", lambda c: chr(ord(c[0]) - 0xFF000) if ord(c[0]) > 0xFF002 else " ",
+                       k.plain(ln.runs))
             lines += 1
+            raw = re.findall(r"\[\[[^\]\s]+\]\]", s)
+            if raw:
+                print(f"{le['id']} at {width}: raw key markup {raw[:3]}: {s[:60]}")
+                bad += 1
             got.update(re.findall(r"[^\W_]+", s.lower()))
             if k.run_cols(ln.runs) > width:
                 print(f"{le['id']} at {width}: a line of {k.run_cols(ln.runs)}: {s[:60]}")
                 bad += 1
         # (a word longer than the line is cut across lines: compare what is left without spaces)
-        joined = "".join(k.plain(ln.runs).lstrip("│↳ ") for ln in out).lower()
+        joined = re.sub("[\U000FF000-\U000FF07F]", lambda c: chr(ord(c[0]) - 0xFF000) if ord(c[0]) > 0xFF002 else "",
+                        "".join(k.plain(ln.runs).lstrip("│↳ ") for ln in out)).lower()
         lost = [w for w in want - got if w not in joined]
         if lost:
             print(f"{le['id']} at {width}: lost {sorted(lost)[:8]}")

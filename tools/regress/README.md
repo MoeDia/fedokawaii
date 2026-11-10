@@ -405,3 +405,4 @@ they break.
 | r28-s91b | chess: flat board inks, 20-grid men with a 1 px outline and three tones, Sumi UI coordinates at 3 : 1, thin accent selection | tests/content/test_chess.sh |
 | r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |
 | r28-s91d | one border per surface: the hairline of panels and notices opaque, so a window border under it never draws a second line | tests/static/test_single_border.sh · tools/border-check.py |
+| r28-s90b | a key written [[Enter]] in a lesson is drawn as keycaps, never raw markup on screen, in every real lesson at every width | tests/content/test_learn.sh "S90.2: every real lesson" · tests/content/learn_walk.py |
