@@ -248,6 +248,14 @@ retire() {   # retire FILE PATTERN
 #   ~/.config/gtk-3.0/gtk.css — GTK 3 colours now live in the Fedokawaii themes; the old
 #   file would pin one palette over both
 retire .config/gtk-3.0/gtk.css 'current/gtk3.css'
+#   the lesson's page in Helium (S63: learning is the terminal's alone): its sheet and fonts
+retire .local/share/fedokawaii/learn/lesson.css 'the calm lesson page'
+retire .local/share/fedokawaii/learn/fonts/AtkinsonHyperlegibleNext.woff2 'wOF2'
+retire .local/share/fedokawaii/learn/fonts/DotGothic16.woff2 'wOF2'
+retire .local/share/fedokawaii/learn/fonts/IosevkaTerm.woff2 'wOF2'
+retire .local/share/fedokawaii/learn/fonts/OFL-Atkinson.txt 'Atkinson Hyperlegible'
+retire .local/share/fedokawaii/learn/fonts/OFL-DotGothic16.txt 'DotGothic16'
+retire .local/share/fedokawaii/learn/fonts/OFL-Iosevka.txt 'Belleve Invis'
 #   LazyVim's starter, which setup no longer fetches: the desktop ships its own init.lua
 retire .config/nvim/.gitignore 'tt\.\*'
 retire .config/nvim/.neoconf.json 'neodev'

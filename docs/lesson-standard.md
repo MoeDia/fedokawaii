@@ -41,23 +41,14 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
 - **Accurate to the dot:** every fact from the current primary docs (November 2026), named in
   `checked`; every code example is run by the test suite with its expected output (sb04).
 
-## The page (sb02b builds it; S21)
-Lessons open as a calm local page (offline, in Helium, launched by kawa-learn), pictures, code and
-exercises together. Nothing in the page's look may distract:
-- a text column of 66 characters, line height 1.6, body 20/32 px in Atkinson Hyperlegible Next (20 not 19 so
-  1.6 lands on the grid), headings in DotGothic16 (16 px, its own grid), code 17/24 in Iosevka Term, keycaps in Sumi UI
-  (subset woff2 files in learn/fonts, SIL OFL, licences beside them); everything on one 4 px grid; 48 px between sections;
-- the theme's soft contrast in both moods (never pure black on pure white, no glaring accent);
-  every text/background pair WCAG AA at least (4.5:1 body, 3:1 large), measured by the build;
-- pictures (SVG) in the theme's muted inks, one idea each, only where they teach; step-by-step
-  pictures advance on a click or a key, never by themselves; `prefers-reduced-motion` honoured;
-- the dojo rank and streak (sb03) quiet in a corner or on their own page, never in the lesson's way.
-
-Built: `lib/lessonpage.py` renders it, `tools/build-themes.py` writes the sheet
-(`~/.local/share/fedokawaii/learn/lesson.css`, both moods) and stops if a text pair falls under AA;
-`kawa-learn --page [ID]` (or `p` on the day) writes `~/.cache/fedokawaii/learn/ID.html` and opens it in
-Helium. A step picture is an ```` ```picture ```` holding `<svg>`, its parts `data-step="N"`, its inks the
-classes `ink`, `soft`, `line`, `mark`; the rank and streak stay on kawa-learn's own pages (a, r).
+## The page (S63: the terminal alone)
+Lessons open in kawa-learn, in the terminal, and nowhere else: no browser, no PDF, no HTML. Nothing
+in the page's look may distract:
+- a text column of 88 columns at most (kawa-learn's MEASURE), the theme's soft contrast in both moods
+  (never pure black on pure white, no glaring accent);
+- pictures in the theme's muted inks, one idea each, only where they teach; step-by-step pictures
+  advance on a key, never by themselves;
+- the dojo rank and streak (sb03) on kawa-learn's own pages (a, r), never in the lesson's way.
 
 ## The learning science it follows
 - Worked examples first, then the help fades (Sweller & Cooper 1985; Renkl & Atkinson 2003).
