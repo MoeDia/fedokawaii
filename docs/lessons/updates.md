@@ -29,6 +29,8 @@ held back         none
 ## idea
 Nothing changes under you between updates. An update runs only when you start it, about four times a year.
 
+Why every 90 days: one planned sitting beats small surprises, and each has a way back.
+
 ```term package
 one program's files with its name and version, as Fedora ships them; dnf installs and updates them
 ```
@@ -41,17 +43,21 @@ the core of the system: it runs programs and keeps the files; programs ask it fo
 the days between two updates, 90 unless you change them; then update in the menu says due, in red
 ```
 
-You start it from [[Super+U]], update. It goes in this order:
+You start it from [[Super+U]], update. Too early, it asks update now anyway, y or n. No, and nothing runs.
 
-1. Checks: 10 GB free on /, nothing waiting for a restart. If one fails, it stops before anything changes.
+The order:
+
+1. Checks: 10 GB free, no restart waiting. One fails, it stops.
 2. A snapshot, named before update and the date. No snapshot, no update.
-3. Every package upgraded in one dnf run. It runs as a service, a program the system runs apart from your windows: closing the window cannot cut it in half.
+3. Every package upgraded in one dnf run, as a service apart from your windows: closing the window cannot cut it in half.
 4. What the desktop gained since, its own tools, and neovim's plugins.
 5. verify, every check of the system.
 
-It ends with one word. complete: all done. partial: a part waits for next time. checks: verify found something, so run repair, fedokawaii repair, which puts it right. stopped: it did not finish, and the menu says why.
+It ends with one word. complete: all done. partial: a part waits. checks: verify found something, so run fedokawaii repair. stopped: the menu says why.
 
-If a new kernel came, restart. The one before stays installed as the way back.
+Firmware, the small programs inside your drives, flashes only on a yes after the update.
+
+If a new kernel came, restart. The one before stays installed as the way back. For the system itself, go back in the snapshots tab returns to the before update moment.
 
 ```term boot menu
 the list shown for 5 seconds at every start: the kernels, and the snapshots one entry down
