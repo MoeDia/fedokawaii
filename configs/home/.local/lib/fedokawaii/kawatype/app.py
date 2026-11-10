@@ -1,5 +1,5 @@
 """app.py — kawa-typing's screens: the three tabs (course, practice, progress), a lesson, its result. Text is
-foot's own cells in the palette's numbers, so it follows a theme switch by itself; the keyboard and the hands
+foot's own cells in the palette's numbers, so it follows a theme switch by itself; the faint board and the finger line
 are pictures (canvas.py) repainted as the theme changes. docs/design-system.md §7 is the grammar of all of it.
 """
 import json
@@ -21,7 +21,7 @@ DAY_MINUTES = 20
 HESITATE = 0.9          # (no key for this long: the next key's cap shows over its finger, S91)
 TEXT_LINES = 5          # (the text in view at most: the line just typed, the one under way, three to come)
 FEED_RATE, FEED_SECONDS = 42.0, 0.16   # (the paper feeding a line: a spring with no overshoot)
-ANSWER_STEP = 0.07      # (the hands' answer to a result: a pose each)
+ANSWER_STEP = 0.07      # (the finger line's answer to a result: a pair of dots each)
 CALENDAR_WEEKS, CALENDAR_PITCH = 34, 9      # (× the multiple: a seal 7, 2 of air, the keyboard's 304 from edge to edge)
 SEAL_ON, SEAL_OFF = '●', '○'
 TABS = ('course', 'practice', 'progress')
@@ -390,14 +390,15 @@ class Stage:
     ABOVE = 18      # (the rows over the keyboard, with room: air, the tabs and their line, air, eleven rows of list, air, the words, air)
     WIDEST = 60     # (the column's width where the keyboard does not set it)
 
-    def __init__(self, app, list_rows=0):
-        """list_rows: what must stay over the keyboard, on a screen that lists: in a small window the list goes first"""
+    def __init__(self, app, list_rows=0, extra=art.LINE_H):
+        """list_rows: what must stay over the keyboard, on a screen that lists: in a small window the list goes first.
+        extra: the pixels under the board (the finger line; the progress page's calendar wants more)"""
         self.app = app
         cols, rows, self.cw, self.ch = app.size
         room = max(cols - 4, 1)
         self.scale, self.with_hands, self.pic_rows = 0, False, 0
         for k, hands in ((3, True), (2, True), (1, True), (1, False)):
-            n = math.ceil((art.KEY_H + (art.HANDS_H if hands else 0)) * k / self.ch)
+            n = math.ceil((art.KEY_H + (extra if hands else 0)) * k / self.ch)
             over = max(3 + math.ceil(60 * min(k, 2) / self.ch), list_rows)  # (air, the heading, air, three lines; then the words)
             if art.KEY_W * k <= room * self.cw and over + 1 + n + 1 <= rows:
                 self.scale, self.with_hands, self.pic_rows = k, hands, n
@@ -412,17 +413,23 @@ class Stage:
         self.words_y = (self.pic_y - 2 if self.pic_y - 2 >= over_words else self.pic_y - 1) if self.scale else rows - 1
         self.key_rows = math.ceil(art.KEY_H * self.scale / self.ch)   # (the keyboard's alone: where the hands begin)
 
-    def picture(self, hands=True):
-        """the keyboard and the hands at rest, painted, not yet sent → (Picture, Keyboard, Hands or None)"""
-        k, dark = self.scale, self.app.dark
-        hands = hands and self.with_hands
-        pic = canvas.Picture(art.KEY_W * k, (art.KEY_H + (art.HANDS_H if hands else 0)) * k, (self.cw, self.ch))
-        kb = art.Keyboard(dark)
+    def picture(self):
+        """the faint board and the finger line under it, painted, not yet sent → (Picture, Fingers); the line is
+        left off where the window has no room for it"""
+        k = self.scale
+        fingers = art.Fingers(self.app.dark, True)
+        pic = canvas.Picture(art.KEY_W * k, (art.KEY_H + (art.LINE_H if self.with_hands else 0)) * k, (self.cw, self.ch))
+        fingers.line = self.with_hands
+        fingers.paint(pic, k)
+        return pic, fingers
+
+    def board(self):
+        """the progress page's keyboard, filled by how sure of each key you are → (Picture, Keyboard)"""
+        k = self.scale
+        pic = canvas.Picture(art.KEY_W * k, art.KEY_H * k, (self.cw, self.ch))
+        kb = art.Keyboard(self.app.dark)
         kb.paint(pic, k)
-        drawn = art.Hands(dark) if hands else None
-        if drawn:
-            drawn.paint(pic, k, 0, art.KEY_H * k)
-        return pic, kb, drawn
+        return pic, kb
 
     def send(self, pic):
         return pic.send(self.pic_x + 1, self.pic_y + 1, art.PALETTE[self.app.dark])
@@ -446,31 +453,32 @@ class Home(Screen):
         self.cursor = 0
         self.top = 0
         self.rows = []
-        self.pic = self.kb = self.hands = None
+        self.pic = self.kb = self.fingers = None
         self.tab_spans = []
         self.plan = plan(app)
         self.drum_at = time.monotonic() + 2.5     # (the hands drum their fingers, now and then: alive, even at rest)
         self.drum_i = -1
 
     def wait(self):
-        if self.pic and self.hands and self.app.focused:
+        if self.pic and self.fingers and self.fingers.line and self.app.focused:
             return max(self.drum_at - time.monotonic(), 0.005)
         return None
 
     def tick(self, now):
-        """a finger lifted at a time, little to index, on both hands, every few seconds"""
-        if not (self.pic and self.hands) or now < self.drum_at or not self.app.focused:
+        """a pair of dots filled at a time, little to index, every few seconds: alive, even at rest"""
+        f = self.fingers
+        if not (self.pic and f and f.line) or now < self.drum_at or not self.app.focused:
             return
         self.drum_i += 1
         order = ((0, 9), (1, 8), (2, 7), (3, 6))
         if self.drum_i >= len(order):
-            self.hands.pose = {}
+            f.fill = set()
             self.drum_i = -1
             self.drum_at = now + 3.5
         else:
-            self.hands.pose = {f: (0, 2) for f in order[self.drum_i]}
+            f.fill = set(order[self.drum_i])
             self.drum_at = now + 0.07
-        self.hands.paint(self.pic, self.place.scale, 0, art.KEY_H * self.place.scale)
+        f.paint(self.pic, self.place.scale)
         self.t.write(self.place.send(self.pic))
 
     # ── what each tab lists ──────────────────────────────────────────────────
@@ -546,15 +554,15 @@ class Home(Screen):
         self.build()
         rows = self.app.size[1]
         self.first = 4                          # (a row of air, the tabs, their line, a row of air)
-        pl = self.place = Stage(self.app, self.first + 7)
+        pl = self.place = Stage(self.app, self.first + 7, art.HANDS_H if self.tab == 'progress' else art.LINE_H)
         self.x0, self.W = pl.x, pl.W
         self.visible = max((pl.words_y - 1 if pl.scale else rows - 1) - self.first, 1)
         self.list_w = self.W
-        self.pic = self.kb = self.hands = None
+        self.pic = self.kb = self.fingers = None
         if self.tab == 'progress':
             self.progress_layout()
         elif pl.scale:
-            self.pic, self.kb, self.hands = pl.picture()
+            self.pic, self.fingers = pl.picture()
 
     # ── drawing ──────────────────────────────────────────────────────────────
     def draw_tabs(self):
@@ -663,19 +671,9 @@ class Home(Screen):
             self.at(pl.words_y, self.x0 + self.W - len(place), fg(MUTED) + place + OFF)
         if not self.pic:
             return
-        kb, k = self.kb, pl.scale
-        changed = set(lit) | set(kb.lit) | set(heat) | set(kb.heat)
-        shift = 'lshift' in lit or 'rshift' in lit
-        if shift != kb.shift:
-            kb.shift = shift
-            changed |= {name for name, p in keys.PLACE.items() if p[4] != p[5]}
-        kb.lit, kb.heat = lit, heat
-        for name in changed:
-            kb.paint_key(self.pic, name, k)
-        fingers = set(lit.values())
-        if self.hands and fingers != self.hands.lit:
-            self.hands.lit = fingers
-            self.hands.paint(self.pic, k, 0, art.KEY_H * k)
+        f = self.fingers
+        f.lit, f.heat = lit, heat
+        f.paint(self.pic, pl.scale)
         self.t.write(pl.send(self.pic))
 
     def draw(self):
@@ -785,7 +783,7 @@ class Home(Screen):
         if wide * cw >= 200 and self.chart_rows >= 5:
             self.chart = canvas.Picture(wide * cw, self.chart_rows * ch, (cw, ch))
         if pl.scale:
-            self.pic, self.kb, _ = pl.picture(hands=False)
+            self.pic, self.kb = pl.board()
             self.kb.heat = key_heat(self.app.store.keys)
             self.kb.paint(self.pic, pl.scale)
             self.cal_y = pl.pic_y + pl.key_rows
@@ -1584,7 +1582,7 @@ def slow_keys(run):
 
 class Result(Screen):
     """the seals stamped one after another (§11), the speed in display size, the facts, how it stands against the runs before
-    it; the keyboard where it was, with what slipped on it, and the hands answering; Enter goes on, r again"""
+    it; the faint board where it was, with what slipped on it, and the finger line answering; Enter goes on, r again"""
 
     def __init__(self, app, lesson_screen, wpm, raw, acc, secs, cons, roll, seals, best):
         super().__init__(app)
@@ -1595,13 +1593,13 @@ class Result(Screen):
         self.seals = seals
         self.best = best
         self.passed = not self.les.goal or seals > 0
-        self.top_pic = self.bars = self.pic = self.kb = self.hands = None
+        self.top_pic = self.bars = self.pic = self.fingers = None
         self.began = None
         self.stamped = 0
         self.opened = time.monotonic()
         self.slow = slow_keys(lesson_screen.run)
         self.family_name, self.family_runs = self.family()
-        self.answer = self.hands_answer()    # (the hands' poses still to come, one each ANSWER_STEP)
+        self.answer = self.hands_answer()    # (the dots' wave still to come, a pair each ANSWER_STEP)
         self.answer_at = 0.0
 
     def family(self):
@@ -1617,32 +1615,30 @@ class Result(Screen):
         return les.title, [r for r in h if r['k'] == les.kind and r.get('l') == les.id]
 
     def hands_answer(self):
-        """passed: a wave, little to index on both hands (the gold seal: twice); not passed: they sink a little, and stay"""
-        if not self.les.goal:
+        """passed: a wave of filled dots, little to index (the gold seal: twice); not passed: still, nothing to cheer"""
+        if not self.les.goal or not self.passed:
             return []
-        if not self.passed:
-            return [{f: (0, -3) for f in (0, 1, 2, 3, 6, 7, 8, 9)}]
-        wave = [{f: (0, 4) for f in pair} for pair in ((0, 9), (1, 8), (2, 7), (3, 6))] + [{}]
+        wave = [set(pair) for pair in ((0, 9), (1, 8), (2, 7), (3, 6))] + [set()]
         return wave * 2 if self.seals >= 6 else wave
 
     def layout(self):
         cols, rows, cw, ch = self.app.size
         pl = self.place = Stage(self.app)
         self.x0, self.W = pl.x, pl.W
-        self.pic = self.kb = self.hands = self.top_pic = self.bars = None
+        self.pic = self.fingers = self.top_pic = self.bars = None
         if pl.scale:
-            self.pic, self.kb, self.hands = pl.picture()
+            self.pic, self.fingers = pl.picture()
             for c in self.slow:
-                self.kb.heat[keys.needs(c)[0][0]] = 'flame'
+                self.fingers.heat[keys.needs(c)[0][0]] = 'flame'
             # (what slipped: the worst three in vermilion, the others a step quieter)
             for i, c in enumerate(sorted(self.ls.run.slips, key=self.ls.run.slips.get, reverse=True)):
                 n = keys.needs(c)
                 if n:
                     if i < 3:
-                        self.kb.wrong.add(n[0][0])
+                        self.fingers.slipped.add(n[0][0])
                     else:
-                        self.kb.heat[n[0][0]] = 'flame'
-            self.kb.paint(self.pic, pl.scale)
+                        self.fingers.heat[n[0][0]] = 'flame'
+            self.fingers.paint(self.pic, pl.scale)
         self.foot = pl.words_y if pl.scale else rows - 2     # (the verdict's row)
         room = self.foot - 3
         self.tall = 5 if self.les.goal else 3
@@ -1769,7 +1765,7 @@ class Result(Screen):
         return self.top_pic is not None and self.stamped < min(self.seals, 5)
 
     def wait(self):
-        return 0.03 if self.stamping() or (self.hands and self.answer) else None
+        return 0.03 if self.stamping() or (self.fingers and self.fingers.line and self.answer) else None
 
     def tick(self, now):
         if self.stamping():
@@ -1788,10 +1784,10 @@ class Result(Screen):
                     self.stamped += 1
                 self.t.write(p.send(self.x0 + 1, 4, art.PALETTE[self.app.dark]))
             return
-        if self.hands and self.answer and now >= self.answer_at:      # (when the stamps are down, the hands answer)
+        if self.fingers and self.fingers.line and self.answer and now >= self.answer_at:      # (when the stamps are down, the dots answer)
             self.answer_at = now + ANSWER_STEP
-            self.hands.pose = self.answer.pop(0)
-            self.hands.paint(self.pic, self.place.scale, 0, art.KEY_H * self.place.scale)
+            self.fingers.fill = self.answer.pop(0)
+            self.fingers.paint(self.pic, self.place.scale)
             self.t.write(self.place.send(self.pic))
 
     def key(self, ev):

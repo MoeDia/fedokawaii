@@ -196,6 +196,7 @@ DOT = ('.##.', '#..#', '#..#', '.##.')            # (a finger at rest: a ring; l
 DOTS_H = 12
 CAP_H = 19                                       # (a key-cap: 18 of face and frame, its lip)
 STRIP_AIR = 4                                    # (between the cap or the board and the dots)
+LINE_H = STRIP_AIR + DOTS_H                      # (what the finger line takes under a board: air, the dots)
 
 
 def quiet_ink(dark):
@@ -216,6 +217,10 @@ class Fingers:
         self.lit = {}          # key → finger
         self.wrong = set()     # (keys pressed wrong, until let go: the run's bookkeeping, nothing drawn for them)
         self.cap = False       # (the key-cap shown: he hesitates)
+        self.heat = {}         # key → how sure of it you are (a token): a dash in its ink where it wants work, its legend in asagi where it is his
+        self.slipped = set()   # (the keys that slipped in a run: framed in the accent)
+        self.line = True       # (the dots drawn: a window too small for them has the board alone)
+        self.fill = set()      # (fingers drawn filled, not asked for: a drumming, a wave)
         self.quiet = quiet_ink(dark)
 
     @property
@@ -236,12 +241,13 @@ class Fingers:
             for name, f in self.lit.items():
                 self._cap(pic, name, DOT_X[f], k, ox)
         lit_f = set(self.lit.values())
+        full = lit_f | self.fill
         y0 = self.top_h + STRIP_AIR
-        for f in range(10):
-            ink = INK['accent'] if f in lit_f else self.quiet
+        for f in range(10 if self.line else 0):
+            ink = INK['accent'] if f in lit_f else INK['text'] if f in self.fill else self.quiet
             for dy, row in enumerate(DOT):
                 for dx, c in enumerate(row):
-                    if c == '#' or (f in lit_f and c == '.' and 0 < dy < 3):
+                    if c == '#' or (f in full and c == '.' and 0 < dy < 3):
                         pic.fill(ox + (DOT_X[f] - 2 + dx) * k, (y0 + DOT_Y[f] + dy) * k, k, k, ink)
 
     def _cap(self, pic, name, cx, k, ox):
@@ -269,7 +275,7 @@ class Fingers:
     def _outline_key(self, pic, name, k, ox):
         left, r, w = keys.box(name)
         nxt = name in self.lit
-        frame = INK['accent'] if nxt else INK['edge2']
+        frame = INK['accent'] if nxt or name in self.slipped else INK['edge2']
         face_w = w if left + w == KEY_W else w - 1
         rows = [bytearray(w) for _ in range(20)]
         for y in range(18):
@@ -278,14 +284,19 @@ class Fingers:
         rows[0][0] = rows[0][face_w - 1] = rows[17][0] = rows[17][face_w - 1] = 0
         f = keys.PLACE[name][3]
         mid = face_w // 2
-        rows[16][mid - 3:mid + 3] = bytes([FINGER_INK[f]]) * 6      # (its finger's zone: a short dash of its paper, under the legend)
+        h = self.heat.get(name)
+        if h in ('accent', 'flame'):
+            for y in (15, 16):
+                rows[y][mid - 4:mid + 4] = bytes([INK[h]]) * 8        # (where it wants work: a thicker dash in the ink of how much)
+        else:
+            rows[16][mid - 3:mid + 3] = bytes([FINGER_INK[f]]) * 6      # (its finger's zone: a short dash of its paper, under the legend)
         word = keys.PLACE[name][4]
         if word:
             g, gw = word_rows(word)
             gx = (face_w - gw) // 2
             for y in range(14):
                 for col in g[y]:
-                    rows[y + 1][gx + col] = INK['text'] if nxt else self.quiet
+                    rows[y + 1][gx + col] = INK['text'] if nxt or name in self.slipped else INK['asagi'] if h == 'asagi' else self.quiet
         pic.spans(ox + left * k, r * 20 * k, [[(0, canvas.scale_row(row, k))] for row in rows for _ in range(k)])
 
 

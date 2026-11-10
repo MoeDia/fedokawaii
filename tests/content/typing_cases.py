@@ -1133,7 +1133,7 @@ def case_geometry():
                 checked += 1
                 pl = A.Stage(a)
                 if pl.scale:
-                    n = (art.KEY_W * pl.scale, (art.KEY_H + (art.HANDS_H if pl.with_hands else 0)) * pl.scale)
+                    n = (art.KEY_W * pl.scale, (art.KEY_H + (art.LINE_H if pl.with_hands else 0)) * pl.scale)
                     if pl.pic_x < 0 or pl.pic_y < 0 or pl.pic_x * cw + n[0] > cols * cw or pl.pic_y * ch + n[1] > (rows - 1) * ch:
                         bad.add(f'stage {cols}x{rows} cell {cw}x{ch}: the picture outside the window')
                     if pl.words_y >= pl.pic_y:
