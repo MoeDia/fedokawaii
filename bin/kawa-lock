@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # kawa-lock — locks the screen (Super+Escape, before sleep, the power menu) with gtklock: the
-# mood's scene on every screen, at whole pixels (design-system §9) — LK-2: a Game Boy screen, a tanuki
+# mood's scene (by the clock: light from sunrise to sunset in Sharjah, else dark — kawa-sun) on every screen, at whole pixels (design-system §9) — LK-2: a Game Boy screen, a tanuki
 # guarding a torii (night indigo dark, the old green-grey light), a heart in his box for each character
 # you type. No date, no time, no keys. A wrong password scatters the hearts and he shakes his head.
 # The scene and its marks are kawa-lockmod's (src/kawa-lockmod), drawn from
-# ~/.local/share/fedokawaii/<theme>/lock-scene.png and lock-scene.txt (tools/build-lk2.py: LK-2);
+# ~/.local/share/fedokawaii/<mood>/lock-scene.png and lock-scene.txt (tools/build-lk2.py: LK-2);
 # gtklock's own line takes the keys, unseen (~/.config/fedokawaii/lock.ui, current/gtklock.css).
 #
 # `kawa-lock --sleep` (Super+Escape, the power menu's "lock"): a lock you asked for — still
@@ -112,9 +112,9 @@ case ${1:-} in
   --keep) shift; keep "$@" ;;
 esac
 
-THEME=dark
-# shellcheck source=/dev/null
-[[ -r $HOME/.config/fedokawaii/current/colors.sh ]] && . "$HOME/.config/fedokawaii/current/colors.sh"
+# the lock's mood goes by the clock, not by the desktop's theme (S73): light from sunrise to
+# sunset in Sharjah, dark otherwise (kawa-sun, offline)
+THEME=$(kawa-sun 2>/dev/null) || THEME=dark
 # shellcheck source=/dev/null
 . "$HOME/.config/fedokawaii/icons.sh" 2>/dev/null
 sleep_after=0
@@ -150,7 +150,7 @@ rm -f "$locked"
 # The module finds the mood's scene in KAWA_LOCK_ART; gtklock's two messages (seen only
 # without it) in the desktop's words (LANGUAGE=fk: the catalogue setup installs, art/gtklock.mo)
 setsid -f "$0" --keep env LANGUAGE=fk KAWA_LOCK_ART="$HOME/.local/share/fedokawaii/$THEME" \
-  gtklock -s "$HOME/.config/fedokawaii/current/gtklock.css" "${layout[@]}" -m "$mod" \
+  gtklock -s "$HOME/.config/fedokawaii/themes/$THEME/gtklock.css" "${layout[@]}" -m "$mod" \
   --lock-command "kawa-lock --up" </dev/null >/dev/null 2>&1 9>&-
 # (gone after a second without locking — it could not start: said at once, not after 10 s)
 for ((i = 0; i < 100; i++)); do

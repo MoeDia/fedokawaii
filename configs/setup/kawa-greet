@@ -28,7 +28,7 @@ into greetd's settings (/etc/greetd/fedokawaii.toml), which hand it to this prog
 
 Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, greet-scene.png,
 greet-scene.txt, greet-samurai.png/.txt and its strips — setup installs both themes from configs/setup/greeter), dark or light as the
-desktop is (kawa-theme writes the name into /var/lib/fedokawaii-greeter/theme, a file of yours).
+the clock says (kawa-sun: light from sunrise to sunset in Sharjah, offline; /usr/local/bin/kawa-sun).
 
 greetd's protocol: JSON messages over the socket in $GREETD_SOCK, each after its length
 (4 bytes, the machine's byte order) — create_session, post_auth_message_response,
@@ -39,6 +39,7 @@ import os
 import random
 import socket
 import struct
+import subprocess
 import sys
 import threading
 import time
@@ -53,7 +54,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 SESSION = ["/usr/local/bin/start-dwl"]
 SHARE = "/usr/local/share/fedokawaii/greeter"
-THEME_FILE = "/var/lib/fedokawaii-greeter/theme"
+SUN = "/usr/local/bin/kawa-sun"                # (the mood by the clock)
 GUARD = 2.0                                # seconds after a wake that keys and clicks only wake
 ENTER = (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter)
 GATE_KEY = Gdk.KEY_Tab                     # the secret key: the gate opens
@@ -171,11 +172,11 @@ class Greetd:
 
 
 def theme():
+    """The clock's mood (kawa-sun: light from sunrise to sunset in Sharjah, offline), else dark."""
     try:
-        with open(THEME_FILE) as f:
-            name = f.read().strip()
-    except OSError:
-        name = "dark"                      # (before your first login: the desktop starts dark)
+        name = subprocess.run([SUN], capture_output=True, text=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        name = "dark"
     return name if name in ("dark", "light") else "dark"
 
 

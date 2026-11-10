@@ -26,7 +26,7 @@ class Gdk:                                     # (the keys and the event kind it
     KEY_Return, KEY_KP_Enter, KEY_ISO_Enter, KEY_a, KEY_Tab, KEY_Escape = 0xff0d, 0xff8d, 0xfe34, 0x61, 0xff09, 0xff1b
     class EventType: KEY_PRESS, KEY_RELEASE, BUTTON_PRESS = 8, 9, 4
 EOF
-# drive.py THEME_FILE SCRIPT… — kawa-greet loaded as a module (its main() not run), its
+# drive.py SUN SCRIPT… — kawa-greet loaded as a module (its main() not run), its
 # Greeter's login logic run against fake_greetd answers; prints what was said and asked
 cat >"$G/drive.py" <<'EOF'
 import importlib.machinery, importlib.util, json, os, socket, struct, sys, threading
@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 loader = importlib.machinery.SourceFileLoader("kawa_greet", sys.argv[1])
 spec = importlib.util.spec_from_loader("kawa_greet", loader)
 kg = importlib.util.module_from_spec(spec); loader.exec_module(kg)
-kg.THEME_FILE = sys.argv[2]
+kg.SUN = sys.argv[2]
 mode = sys.argv[3]
 if mode == "theme":
     print(kg.theme()); sys.exit(0)
@@ -177,12 +177,12 @@ eq "$(field ok <<<"$out")" false
 eq "$(field said <<<"$out")" '["could not start"]'
 has "$(field asked <<<"$out")" '{"type": "cancel_session"}'
 
-case_ "its theme: the one you last had (kawa-theme notes it); before your first login, dark"
+case_ "its theme: the clock's mood (kawa-sun: light from sunrise to sunset in Sharjah); no answer, dark"
 th() { python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" theme; }
-rm -f "$TMP/theme"; eq "$(th)" dark
-echo light >"$TMP/theme"; eq "$(th)" light
-echo dark >"$TMP/theme"; eq "$(th)" dark
-echo '../../etc' >"$TMP/theme"; eq "$(th)" dark "a name that is not a theme: dark, never a path"
+rm -f "$TMP/theme"; eq "$(th)" dark "kawa-sun missing: dark"
+printf '#!/bin/sh\necho light\n' >"$TMP/theme"; chmod +x "$TMP/theme"; eq "$(th)" light
+printf '#!/bin/sh\necho dark\n' >"$TMP/theme"; eq "$(th)" dark
+printf '#!/bin/sh\necho ../../etc\n' >"$TMP/theme"; eq "$(th)" dark "a name that is not a mood: dark, never a path"
 
 case_ "the gate (the owner, 4 Nov: \"a secret key opens his mouth; he closes it like he ate the password\"): shut, every key is nothing; Tab opens it; open, keys type and an empty Enter tries nothing; Enter shuts it and only then tries; Esc shuts it, the line cleared"
 eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" gate)" \
@@ -228,12 +228,12 @@ grep -qF 'self.wy0, self.wy1 = map(int, kv["words"][0])' "$g" && grep -qF 'layer
   && grep -qF 'r->y = oy + (int)(n * S.wy0) + ((int)(n * (S.wy1 - S.wy0 + 1)) - h) / 2;' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the line of words not where the lock puts it"
 grep -qF 'self.say("\n".join(notes))' "$g" && _ok || _no "the words not each on its own line (the lock's)"
 
-case_ "kawa-theme notes the theme for it, where setup gave you a folder"
-grep -q '/var/lib/fedokawaii-greeter/theme' "$REPO/bin/kawa-theme" && _ok || _no "kawa-theme does not write the greeter's theme"
+case_ "kawa-theme still notes the theme (the boot splash reads it); the login screen goes by the clock"
+grep -q '/var/lib/fedokawaii-greeter/theme' "$REPO/bin/kawa-theme" && _ok || _no "kawa-theme does not write the theme note"
 
 case_ "setup's greetd settings and verify's check agree (cage on the desktop's card, kawa-greet, your name)"
-grep -qF 'command = "env \$(/usr/local/bin/start-dwl --gpu) \\"XCURSOR_THEME=Sumi-\$(cat /var/lib/fedokawaii-greeter/theme)\\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet $TARGET_USER"' "$REPO/setup.sh" && _ok || _no "setup.sh's greetd command changed"
-grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=Sumi-\$(cat /var/lib/fedokawaii-greeter/theme)\\\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet $TARGET_USER\"' "$REPO/verify.sh" && _ok || _no "verify.sh's check does not match setup's line"
+grep -qF 'command = "env \$(/usr/local/bin/start-dwl --gpu) \\"XCURSOR_THEME=Sumi-\$(/usr/local/bin/kawa-sun)\\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet $TARGET_USER"' "$REPO/setup.sh" && _ok || _no "setup.sh's greetd command changed"
+grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=Sumi-\$(/usr/local/bin/kawa-sun)\\\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet $TARGET_USER\"' "$REPO/verify.sh" && _ok || _no "verify.sh's check does not match setup's line"
 
 case_ "its look: every file it loads is one setup installs (both themes)"
 for t in dark light; do

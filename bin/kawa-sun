@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""kawa-sun — the mood of the clock: "light" from sunrise to sunset in Sharjah, "dark" otherwise.
+
+The lock screen and the login screen wear it (kawa-lock, kawa-greet). Worked out here, offline,
+with the NOAA solar formulas (https://gml.noaa.gov/grad/solcalc/calcdetails.html: the zenith of
+sunrise and sunset is 90.833 degrees, the sun's disc and the air's bend), for Sharjah, 25.35 N
+55.39 E, on the day of that place (UTC+4, no summer time). No network, no files.
+
+  kawa-sun            the mood now
+  kawa-sun --times    today's sunrise and sunset, "HH:MM HH:MM" (Sharjah time)
+  kawa-sun --at SECS  the mood (or, with --times, the day's times) at that Unix time (tests)
+"""
+import math
+import sys
+import time
+
+LAT, LON, ZONE = 25.35, 55.39, 4.0     # north, east (degrees); hours ahead of UTC
+
+
+def sun_minutes(day, rising):
+    """Minutes after midnight UTC of the sun's crossing of the horizon, on this Julian day number (noon UTC)."""
+    t = (day - 2451545.0) / 36525.0
+    l0 = math.radians((280.46646 + t * (36000.76983 + t * 0.0003032)) % 360)
+    m = math.radians(357.52911 + t * (35999.05029 - 0.0001537 * t))
+    e = 0.016708634 - t * (0.000042037 + 0.0000001267 * t)
+    c = math.radians(math.sin(m) * (1.914602 - t * (0.004817 + 0.000014 * t))
+                     + math.sin(2 * m) * (0.019993 - 0.000101 * t) + math.sin(3 * m) * 0.000289)
+    true_long = l0 + c
+    om = math.radians(125.04 - 1934.136 * t)
+    lam = true_long - math.radians(0.00569 + 0.00478 * math.sin(om))
+    eps0 = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60
+    eps = math.radians(eps0 + 0.00256 * math.cos(om))
+    decl = math.asin(math.sin(eps) * math.sin(lam))
+    y = math.tan(eps / 2) ** 2
+    eqtime = 4 * math.degrees(y * math.sin(2 * l0) - 2 * e * math.sin(m)
+                              + 4 * e * y * math.sin(m) * math.cos(2 * l0)
+                              - 0.5 * y * y * math.sin(4 * l0) - 1.25 * e * e * math.sin(2 * m))
+    lat = math.radians(LAT)
+    ha = math.acos(math.cos(math.radians(90.833)) / (math.cos(lat) * math.cos(decl))
+                   - math.tan(lat) * math.tan(decl))
+    ha = math.degrees(ha) if rising else -math.degrees(ha)
+    return 720 - 4 * (LON + ha) - eqtime
+
+
+def day_times(secs):
+    """(sunrise, sunset) as Unix times, for the Sharjah day that holds `secs`."""
+    local = secs + ZONE * 3600
+    midnight_utc = local // 86400 * 86400                      # (UTC midnight of the Sharjah date: the formulas count from it)
+    jd = (midnight_utc + 43200) / 86400 + 2440587.5            # (noon: the formulas' day)
+    return (midnight_utc + sun_minutes(jd, True) * 60, midnight_utc + sun_minutes(jd, False) * 60)
+
+
+def mood(secs):
+    rise, sset = day_times(secs)
+    return "light" if rise <= secs < sset else "dark"
+
+
+def main(argv):
+    now, times = time.time(), False
+    args = list(argv)
+    while args:
+        a = args.pop(0)
+        if a == "--at" and args:
+            now = float(args.pop(0))
+        elif a == "--times":
+            times = True
+        else:
+            print(__doc__, file=sys.stderr)
+            return 2
+    if times:
+        print(" ".join(time.strftime("%H:%M", time.gmtime(s + ZONE * 3600)) for s in day_times(now)))
+    else:
+        print(mood(now))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

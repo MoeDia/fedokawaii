@@ -1336,7 +1336,7 @@ s_session() {
 lock_pam() { cmp -s "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock || install -m 0644 "$REPO_DIR/configs/setup/gtklock.pam" /etc/pam.d/gtklock; }
 greetd_config() {   # the login: the greeter, its look, and greetd pointed at our own file of it
   local t d
-  install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" /usr/local/bin/
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-greet" "$REPO_DIR/bin/kawa-sun" /usr/local/bin/
   rm -f /usr/local/bin/kawa-greeter                      # (the text login before it)
   # its look, both themes (the greeter's own user reads them): its own scene (greet-*, LK-2's twin
   # by tools/build-lk2.py, the tanuki and his own lines: configs/setup/greeter; gtklock.css and its
@@ -1376,7 +1376,7 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
 vt = 1
 
 [default_session]
-command = "env \$(/usr/local/bin/start-dwl --gpu) \\"XCURSOR_THEME=Sumi-\$(cat /var/lib/fedokawaii-greeter/theme)\\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet $TARGET_USER"
+command = "env \$(/usr/local/bin/start-dwl --gpu) \\"XCURSOR_THEME=Sumi-\$(/usr/local/bin/kawa-sun)\\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet $TARGET_USER"
 user = "greetd"
 EOF
   # greetd's own unit with this desktop's drop-in. A login screen that cannot start (its

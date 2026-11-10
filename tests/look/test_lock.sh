@@ -23,11 +23,12 @@ exit 0'
 setup() {
   look
   config .config/fedokawaii/lock.ui .local/share/fedokawaii/dark .local/share/fedokawaii/light
-  SHARE=$HOME/.local/share/fedokawaii CSS=$HOME/.config/fedokawaii/current/gtklock.css
+  SHARE=$HOME/.local/share/fedokawaii CSS=$HOME/.config/fedokawaii/themes/dark/gtklock.css
   UI=$HOME/.config/fedokawaii/lock.ui
   argv gtklock "$FAKE_LOCK"
   argv wlopm
   stub logger; stub pw-play
+  stub kawa-sun 'cat "$FAKE_TMP/mood" 2>/dev/null || echo dark'   # (the clock\'s mood: a note of it)
   stub kawa-rgb; stub kawa-display
   MOD=$HOME/.local/lib/fedokawaii/kawa-lockmod.so   # (theme.sh builds it: src/kawa-lockmod)
   mkdir -p "${MOD%/*}"; : >"$MOD"
@@ -88,12 +89,13 @@ input-label hidden
 message-revealer hidden
 unlock-button hidden" "no time, date, hint or button of gtklock's"
 
-case_ "the light theme: its own stylesheet link and scene"
+case_ "the light mood (the clock says day, whatever the desktop's theme): its own stylesheet and scene"
 setup
-ln -sfn themes/light "$HOME/.config/fedokawaii/current"
+echo light >"$TMP/mood"
+ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
 kawa-lock --now
 eq "$(cat "$TMP/gtklock.env")" "LANGUAGE=fk KAWA_LOCK_ART=$SHARE/light"
-args_eq gtklock 1 -s "$CSS" -x "$UI" -m "$MOD" --lock-command "kawa-lock --up"
+args_eq gtklock 1 -s "$HOME/.config/fedokawaii/themes/light/gtklock.css" -x "$UI" -m "$MOD" --lock-command "kawa-lock --up"
 
 case_ "already locked (a second press, idle while locked): nothing more"
 setup
@@ -368,7 +370,7 @@ case_ "HOME with a space: the stylesheet, layout and scene paths arrive whole"
 setup
 mkdir -p "$TMP/my home"; cp -a "$HOME/." "$TMP/my home/"; export HOME="$TMP/my home"
 kawa-lock --now
-args_eq gtklock 1 -s "$HOME/.config/fedokawaii/current/gtklock.css" -x "$HOME/.config/fedokawaii/lock.ui" -m "$HOME/.local/lib/fedokawaii/kawa-lockmod.so" --lock-command "kawa-lock --up"
+args_eq gtklock 1 -s "$HOME/.config/fedokawaii/themes/dark/gtklock.css" -x "$HOME/.config/fedokawaii/lock.ui" -m "$HOME/.local/lib/fedokawaii/kawa-lockmod.so" --lock-command "kawa-lock --up"
 eq "$(cat "$TMP/gtklock.env")" "LANGUAGE=fk KAWA_LOCK_ART=$HOME/.local/share/fedokawaii/dark"
 
 case_ "--help shows how it is used"

@@ -8216,7 +8216,7 @@ $ cat /etc/greetd/fedokawaii.toml
 vt = 1
 
 [default_session]
-command = "env XCURSOR_THEME=Sumi-$(cat /var/lib/fedokawaii-greeter/theme) cage -d -s -- /usr/local/bin/kawa-greet you"
+command = "env XCURSOR_THEME=Sumi-$(/usr/local/bin/kawa-sun) cage -d -s -- /usr/local/bin/kawa-greet you"
 user = "greetd"
 ```
 
@@ -11063,7 +11063,7 @@ Its settings file:
 vt = 1
 
 [default_session]
-command = "env $(/usr/local/bin/start-dwl --gpu) \"XCURSOR_THEME=Sumi-$(cat /var/lib/fedokawaii-greeter/theme)\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet you"
+command = "env $(/usr/local/bin/start-dwl --gpu) \"XCURSOR_THEME=Sumi-$(/usr/local/bin/kawa-sun)\" systemd-cat -t kawa-greet cage -d -s -- /usr/local/bin/kawa-greet you"
 user = "greetd"
 ```
 
