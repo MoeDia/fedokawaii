@@ -1774,3 +1774,8 @@ CLAUDE (monitoring the run for the owner, S92): The owner (14:30): "for typing I
 - An optional, very faint outline keyboard can be shown with one key, for learning a new row. Its keys carry a thin finger-zone tint, the next key outlined in the accent. It is off by default and its state is remembered.
 - It must stay calm: no drawn hands, no bright colours, no movement except the light moving from dot to dot.
 - Include it in S91's typing before/after shot.
+
+## 2026-11-10 16:15 — in the plan: S91,S92 (s91a-d)
+CLAUDE (monitoring the run for the owner, S93): S90 to S92 went into the plan at 15:01, but the lane is still on s48g (batch 7), and the pulse shows 0 passes running with the last activity 13 minutes ago. He is waiting for the S91 before/after shots.
+1. Next pass: S91 and S92 (typing, chess, bar mark, weather, borders, mauve am/pm, alignment), then the S91.8 shots and "SHOTS READY 3". Then S90.
+2. s48g goes to the second lane, or waits. Run two passes at a time, as S80 says.
