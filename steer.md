@@ -1161,3 +1161,10 @@ The owner (14:30): "for typing I still want the very important ability to know w
 S90 to S92 went into the plan at 15:01, but the lane is still on s48g (batch 7), and the pulse shows 0 passes running with the last activity 13 minutes ago. He is waiting for the S91 before/after shots.
 1. Next pass: S91 and S92 (typing, chess, bar mark, weather, borders, mauve am/pm, alignment), then the S91.8 shots and "SHOTS READY 3". Then S90.
 2. s48g goes to the second lane, or waits. Run two passes at a time, as S80 says.
+
+## S94 2026-11-10 17:25 (from the SHOTS READY 3 images; fix, then S90)
+Claude checked the jump-* images:
+1. Chess, dark: the black men nearly vanish on the dark (lacquer) squares. Give them a light 1 px rim or outline, or lift the dark square a step, until black men on dark squares pass a measured contrast (at least 3:1 for the silhouette). Light mode is good. Re-check every piece on every square in both modes, in a test.
+2. Quick settings: the "after" still shows stray border bits: a short horizontal tick left of the top-left corner, and a short vertical tick below the bottom-right corner (see jump-qs-*-2x.png). Remove them. Then run tools/border-check.py over every menu, popup, notice and the power menu, and add the corner-tick case to it.
+3. Bar: the AM/PM mauve is very faint. Make it clearly mauve while still quiet, measured in both modes.
+4. Re-shoot only jump-chess-dark, jump-qs-* and jump-bar-* as *-v2.png. Put "SHOTS READY 3b" on the pulse's first line. Then do S90.
