@@ -7666,8 +7666,8 @@ Zone names come from `timedatectl list-timezones | rg -i york`.
 > **In this chapter**
 >
 > - open Prowlarr's page: no login, the torrent sites setup gave it already there
-> - search, download and seed with torrra
-> - open magnet links from Helium, and act on torrra's messages when something is wrong
+> - find, download, play while it comes and seed with Torrents
+> - add magnet links and `.torrent` files from anywhere, and act on its messages when something is wrong
 >
 > **You need:** ch. 14 (Helium) and ch. 11 (the terminal).
 
@@ -7680,19 +7680,26 @@ search for all of them.
 > **Word — container.** A program run fenced off from the rest of the system: it sees only its
 > own files and the folders it is given. Chapter 34 tells the whole story.
 
-**torrra** is the program you use: it sends your search to Prowlarr, shows the results, and
-downloads what you pick with libtorrent, the engine behind most torrent clients. One API key
-connects them. Setup made it, and its one master copy is `~/.config/fedokawaii/secrets.sh`:
-Prowlarr receives it as a podman *secret* (podman keeps that copy in
-`~/.local/share/containers/storage/secrets/`, readable by you alone, and `update` renews it
-from secrets.sh should you change the key there), torrra receives it from its wrapper each
-time it starts, and neither program writes it into its own settings.
+**Torrents** (`kawa-torrents`, the desktop's own program) is what you use: a window with two
+tabs — **downloads** and **find** — and, apart from it, an *engine* that downloads with
+libtorrent, the library behind most torrent clients. The window only shows what the engine
+does, so **a download goes on when the window closes**. The engine starts when something asks
+for it (the window, a link, the bar) and ends by itself, everything saved, 30 seconds after no
+window is open and nothing is left to download; at the next login it starts again if a
+download was unfinished. It runs behind walls (`kawa-torrents.service`): of your home it sees
+only `~/downloads`, its own state and its program — never your keys or your browsers.
+
+Only a search needs Prowlarr, and one API key connects them. Setup made it, and its one master
+copy is `~/.config/fedokawaii/secrets.sh`: Prowlarr receives it as a podman *secret* (podman
+keeps that copy in `~/.local/share/containers/storage/secrets/`, readable by you alone, and
+`update` renews it from secrets.sh should you change the key there); Torrents reads it there at
+its first search and writes it nowhere.
 
 | Term | In one line |
 |---|---|
 | torrent | a set of files shared piece by piece among many computers; a small `.torrent` file describes it: names, sizes and a checksum for every piece |
 | peer · seeder · leecher | any computer sharing the same torrent · one that has all of it · one still downloading |
-| `S:L` | torrra's column of seeders:leechers for each result, such as `412:37`; more seeders means a faster, surer download |
+| seeds | the find tab's last column, after the seedling icon: how many seeders a site counts for each result; more seeders means a faster, surer download |
 | magnet link | a link that names a torrent by its fingerprint, the *info-hash*, instead of carrying the `.torrent` file; the rest comes from peers |
 | indexer | a website that lists torrents and answers searches; Prowlarr asks all of yours at once |
 | seeding · ratio | sharing a finished download · uploaded ÷ downloaded: a ratio of 2 means you gave back twice what you took |
@@ -7713,7 +7720,7 @@ while it runs, and your address is visible to every peer.
 
 ## 20.1 The first time: Prowlarr
 
-Setup has already given Prowlarr eight public torrent sites, so torrra's first search finds
+Setup has already given Prowlarr eight public torrent sites, so the first search finds
 something:
 
 | Indexer | For |
@@ -7737,58 +7744,94 @@ browser that gets past those checks, which this desktop does not run.
 Nothing to set up: its page asks for no login and has no first-run questions. It answers on
 this computer only (127.0.0.1), so the container file (`~/.config/containers/systemd/prowlarr.container`)
 tells it so — authentication *External*, Prowlarr's own setting for "no login wanted here";
-programs (torrra) still need its API key. `verify` checks it: *Prowlarr's page opens with no
+programs (Torrents) still need its API key. `verify` checks it: *Prowlarr's page opens with no
 login*. To look at the eight:
 
 1. Open **Prowlarr** from the launcher (**Super+Space**, type `prow`), or type `prowlarr` in a
-   terminal: it wakes Prowlarr (a few seconds) and opens <http://localhost:9696> in Helium once
-   it answers — straight onto its indexers.
-2. **Indexers** lists them; **Test All** checks each one. One that is down for a while is kept:
-   Prowlarr tries it at every search and pauses one that keeps failing. To add another site:
-   **Add Indexer**, filter by language or type, **Test**, save — and skip those marked as
-   needing FlareSolverr. torrra's own documentation asks for **Prefer Magnet URL** in each
-   indexer's settings (**Show Advanced** reveals it): tick it where an indexer offers it.
-3. Optional: **Settings → Apps** is for connecting other programs (Sonarr, Radarr); torrra
+   terminal: it wakes Prowlarr (a few seconds), rests the sites that keep failing and switches
+   back on those that answer again (`kawa-torrents tend`, so the page shows no warning for
+   them), and opens <http://localhost:9696> in Helium once it answers — straight onto its
+   indexers.
+2. **Indexers** lists them; **Test All** checks each one. To add another site: **Add Indexer**,
+   filter by language or type, **Test**, save — and skip those marked as needing FlareSolverr.
+   A site you switch off yourself stays off; one Torrents rested is switched back on once it
+   answers again.
+3. Optional: **Settings → Apps** is for connecting other programs (Sonarr, Radarr); Torrents
    needs nothing there — it already holds the key.
 4. Done with the page: just close it. Prowlarr goes back to sleep 30 minutes later by itself;
-   `prowlarr stop` puts it to sleep at once. A search in torrra wakes it the same way, and it
-   sleeps again 30 minutes after torrra's window closes.
+   `prowlarr stop` puts it to sleep at once. A search in Torrents wakes it the same way, and it
+   sleeps again 30 minutes after Torrents' window closes (`systemctl --user list-timers` shows
+   *prowlarr-idle* and when it comes).
 
-That is all. `verify` warns while one of the eight is missing, and torrra says so plainly
+That is all. `verify` warns while one of the eight is missing, and a search says so plainly
 when none is switched on, instead of showing an empty list.
 
-## 20.2 Searching and downloading with torrra
+## 20.2 Finding and downloading
 
-Open **Torrents** from the launcher, or type `torrra` in a terminal (`torrra search 'debian
-13'` searches straight away; `torrra downloads` shows only the downloads). It opens as a text
-screen of the desktop's — 種 *torrents* over the search line, then its keys — in the
-terminal's own colours (the theme `fedokawaii`), so it follows dark and light: the row under
-the cursor filled vermilion, the frame of what has the focus vermilion, the others quiet. The
-search line is there at once, ready to type in; Prowlarr, if it was asleep, wakes as the
-window opens, and the first search waits for it (a few seconds, its spinner turning). A search waits up to a minute for Prowlarr's answer, which comes once the slowest of the
-eight sites has answered (one slow or blocked here takes its time); torrra's own wait, ten
-seconds tried three times, gave up before that with *Search failed*. Set `timeout` (seconds)
-or `max_retries` in `~/.config/torrra/config.toml` yourself and yours stays.
+Open **Torrents** from the launcher (**Super+Space**, `torrent`), or type `kawa-torrents` in a
+terminal. It opens as a text screen of the desktop's, in the terminal's own colours, so it
+follows dark and light: the two tabs at the top (the download arrow, the magnifier of *find*),
+the tab you are in underlined vermilion, the row under the cursor marked by a vermilion edge,
+and at the bottom only the keys that work where you are. **Tab** (or ← →) changes tab.
 
-| Keys | Does |
+**find.** Type, then **Enter**: every site switched on in Prowlarr is asked at once, each on its
+own, and its results join the list as they come — *12 · 5 of 8 sites* counts them while the
+hourglass turns, *12 found* once all have answered. A slow or blocked site never holds up the
+others. Prowlarr, if it was asleep, wakes first (a few seconds). Each result shows its name, its
+site, its age (`2 y`, `41 w`), its size and its seeds, most seeds first; **s** sorts by seeds,
+size, newest or name in turn, the sort shown beside its key. The same search again within five
+minutes answers at once from memory.
+
+| Keys (find) | Does |
 |---|---|
-| type, then Enter | search all your indexers |
-| j k · ↑ ↓ · Ctrl+D / Ctrl+U · gg · G | move · a page · top · bottom |
-| Enter (or l) · Esc | the torrent's details · close them |
-| Enter, in the details | its file list, every file ticked; **Enter** there starts the download (Space unticks a file; **d** takes all without waiting for the list) |
-| s · S · f · x | sort menu · reverse the order · hide results without seeders · back to your defaults |
-| Tab | the next panel (search, results, downloads) |
-| p | pause or resume a download |
-| f (on a download) | choose which files of it to download (Space selects, Enter confirms) |
-| o | its options: speed limits, ratio, sequential download (for watching while it loads) |
-| d · D | remove the torrent · remove it **and delete its files** |
-| t | "turtle mode": the slow speed limits on / off |
-| Ctrl+T · ? · Ctrl+Q | another colour theme · every key · quit |
+| type, then Enter | search all your sites |
+| Enter, on a result | download it (it appears in *downloads*) |
+| v | download it and play it at once |
+| y | copy its magnet link |
+| s | sort: seeds, size, newest, name |
+| / | back to the search line |
 
-Results are sorted by **seeders** — the number of people sharing the whole file — highest
-first; more seeders means faster and more certain. Downloads go to **`~/downloads`**, which is
-its own Btrfs subvolume, so a film you delete gives its space back at once rather than living
-on in snapshots.
+**downloads.** Every torrent, one row each: its icon (moving while it downloads), its name, and
+— as far as the window is wide — a meter, how far it is, its speed, the time left and its size;
+a finished one shows what it has sent (`↑ 1.2 MB/s`) while it shares. Words stand instead of
+numbers while there are none: *asking the site*, *looking for it* (a magnet link, until peers
+give its files), *looking for peers*, *no one sending*, *checking*, *queued*. A window 132
+columns wide or more shows the details beside the list; a narrower one opens them on **Enter**.
+
+| Keys (downloads) | Does |
+|---|---|
+| j k · ↑ ↓ · Ctrl+D / Ctrl+U · g / G | move · a page · top · bottom |
+| Enter (or l) | its details and its files |
+| a | add: a magnet link, a link, a path or a hash (Ctrl+O picks a `.torrent` in yazi) |
+| y | copy its magnet link |
+| v | play it now, while it comes |
+| o | its folder in yazi |
+| p · P | pause or go on · all of them |
+| r | ask its trackers again, or try a failed one again |
+| c | check its files again |
+| d · D | remove it (the files stay) · remove it **and delete its files**; both ask first: **y** does it |
+| t | slow: the speed held down, or free again |
+| / | only those that contain a word |
+| q · Ctrl+Q | close the window: what downloads goes on |
+
+**Its files** (in the details): **Space** keeps or skips the file under the cursor; **a**, **n**,
+**i** keep all, none, or the other way round; **Enter** plays that file while it comes; **Esc**
+goes back to the list. A file you skip is not downloaded.
+
+**Play while it comes.** **v** (or **Enter** on a file) opens the torrent in mpv straight away:
+the engine fetches the pieces the player needs first and hands them over through a local
+address only this computer reaches; *buffering 40%* stands on its row until mpv can begin. It
+plays as soon as its files are known; *nothing in it to play* when it holds no film or music.
+
+**Paste anything.** Anywhere in the window, a paste — or **Ctrl+V** — of a magnet link, a link
+to a `.torrent`, its path or a bare info-hash adds it at once; text with several links in it
+adds them all. A magnet link waiting in the clipboard, or a `.torrent` that came into
+`~/downloads` during the last day, is offered at the top of *downloads*: **Enter** adds it,
+**x** says not now.
+
+Downloads go to **`~/downloads`**, which is its own Btrfs subvolume, so a film you delete gives
+its space back at once rather than living on in snapshots. When one finishes, a notice says so,
+once; the bar's download icon shows the ones still coming.
 
 **Tip:** when you are done with a torrent, **D** removes it and deletes its files in one
 step. Move anything you keep out of `~/downloads` — nothing there is in a snapshot.
@@ -7796,100 +7839,91 @@ step. Move anything you keep out of `~/downloads` — nothing there is in a snap
 **Try this** (once Prowlarr has an indexer, §20.1). Download a Linux image — the legal way to
 watch torrents work.
 
-1. Open **Torrents** from the launcher. If Prowlarr is not running yet, the window first says
-   `starting Prowlarr… (a few seconds)`; then torrra's search box is there, ready to type in.
-2. Type `debian 13` and press Enter. The results arrive, most seeders first.
-3. **Enter** on one shows its details; **Enter** again lists its files, every one ticked;
-   **Enter** once more starts the download.
-4. **Tab** moves to the next panel, as far as the downloads; there the download grows. **p**
-   pauses it, **p** again resumes it.
-5. **Ctrl+Q** quits, and the download pauses with it. Open **Torrents** again: it carries on
-   where it was.
+1. Open **Torrents** from the launcher; **Tab** to *find*.
+2. Type `debian 13` and press Enter. The sites answer one by one, most seeds first.
+3. **Enter** on one: it starts, and **Tab** shows it in *downloads*, growing.
+4. **Enter** on it shows its details and files; **Esc** goes back. **p** pauses it, **p** again
+   goes on.
+5. **q** closes the window. The bar shows the download still coming; open **Torrents** again:
+   it is further along.
 
-### Magnet links in Helium
+### Magnet links and .torrent files from anywhere
 
-The first magnet link you click makes Helium ask whether to open
-it with *xdg-open*; tick *Always allow* and say yes. From then on a magnet link — or a
-`.torrent` file opened from the downloads (a `file://` link to one too) — starts torrra in its
-own window at that torrent's file list; **Enter** starts the download (pressed before the list has loaded, it takes every
-file). torrra runs one window at a time: if it is already open, a notice says so and
-the link waits on your clipboard — close torrra and click the link again (or, in a terminal,
-`torrra download 'PASTE'`).
+A magnet link clicked in Helium, a `.torrent` opened in yazi or from Helium's downloads, or
+`xdg-open` given either, comes to Torrents (`kawa-torrents --open`): a window opens for it, or,
+when one is already open, the torrent is added there and a notice says so. The first magnet
+link you click makes Helium ask whether to open it with *xdg-open*; tick *Always allow* and say
+yes. In a terminal, `kawa-torrents add LINK…` adds without a window and says each on a line
+(*added: …* or *already here: …*); `kawa-torrents magnet FILE.torrent` prints a `.torrent`'s
+magnet link and puts it on the clipboard.
 
 ## 20.3 How it behaves
 
-**Downloads run only while torrra's window is open.** Close it and they pause; open torrra
-again and they continue where they were. There is no background service.
+**Downloads go on without the window.** The engine keeps them going until they are done; it
+ends 30 seconds after that if no window is open. At the next login it picks up whatever was
+unfinished, with nothing fetched or checked twice.
 
-**Seeding.** A finished download keeps sharing while torrra is open, without a limit by
-default. To stop at a ratio or a time, set it per torrent (**o**), or for all; the torrent
-pauses when it gets there, and `0` removes a limit again:
+**Seeding.** A finished torrent shares while the engine runs — while Torrents' window is open,
+or other downloads are still coming. Its details show its ratio. To stop sharing one, **p**
+pauses it, or **d** removes it and keeps its files.
 
-```sh
-torrra config set seeding.default_max_ratio 2   # once it has shared twice its size
-torrra config set seeding.default_max_time 3d   # or after 3 days (also 12h, 90m)
-```
-
-**Speed.** Unlimited by default. **t** turns *turtle mode* on and off: the slow limits,
-10 KB/s each way until you set your own, with `TURTLE` in the status bar while it is on.
-`torrra config set speed_limit.download_limit 5M` sets one (`500K`, `2M`; `unlimited` turns
-one off), and `speed_limit.upload_limit` the other.
+**Speed.** Unlimited by default. **t** turns *slow* on and off: downloads held to 1 MB/s and
+uploads to 200 KB/s, for when the line is needed for something else.
 
 **Ports.** libtorrent listens on **6881** (TCP and UDP, opened in the firewall by setup: the
 one port the whole internet can reach). It cannot ask your router to forward it: the firewall
-stops UPnP and NAT-PMP on their way out (§33.3). If 6881 is busy, it quietly uses a random port
-the firewall does not open, and fewer peers can reach you.
+stops UPnP and NAT-PMP on their way out (§33.3). If 6881 is busy, fewer peers can reach you;
+the engine's journal says *port not free*.
 
-**One torrra at a time** — a second window would share the same downloads, so it says
-torrra is already open.
+**One engine, any number of windows.** A second window, a link and the bar all talk to the same
+engine (`kawa-torrents.socket`), so nothing is downloaded twice.
 
-**Settings** live in `~/.config/torrra/config.toml` (yours); `torrra config list` shows them,
-`torrra config edit` opens the file in neovim.
+**Its state** lives in `~/.local/state/fedokawaii/torrents` (libtorrent's own resume data, one
+file per torrent); `kawa-torrents --check` looks at the program, its files and libtorrent and
+says what is wrong (exit 1). A machine that once used torrra had its list taken over once, at
+setup (`kawa-torrents inherit`).
 
 ## 20.4 When something is wrong
 
-torrra itself prints a short error in red and closes on a failure — from the launcher, too fast
-to read; its wrapper (`kawa-torrra`) checks Prowlarr first and says what is missing — in the
-terminal, or as a notice when torrra was opened from the launcher or a link:
+Torrents says what is wrong where you are: a search's trouble on the find tab, in place of the
+results after a vermilion cross; a torrent's on its row (the first words) and whole in its details; a link's in
+the terminal, or as a notice when it came from Helium or yazi.
 
 | Message | Do |
 |---|---|
-| Prowlarr is not answering on 127.0.0.1:9696 | `systemctl --user status prowlarr`; `journalctl --user -u prowlarr -e` |
-| Prowlarr refused the key in secrets.sh | `fedokawaii update` hands Prowlarr the key again |
-| Prowlarr has no indexers switched on | `fedokawaii repair` adds the usual eight again (online); or `prowlarr` → **Indexers** to switch yours back on (§20.1) |
-| no PROWLARR_API_KEY in secrets.sh | `fedokawaii update` makes one (only a search needs it: magnet links and .torrent files still download) |
-| secrets.sh is missing | `fedokawaii update` makes it |
-| secrets.sh must be yours and private | `chmod 600 ~/.config/fedokawaii/secrets.sh` |
+| no Prowlarr key in secrets.sh | `fedokawaii repair` makes one (only a search needs it: magnet links and .torrent files still download) |
+| Prowlarr refused the key in secrets.sh | `fedokawaii repair` hands it over again |
 | Prowlarr did not start | `journalctl --user -u prowlarr -e` says why |
-| Prowlarr answered HTTP … (a number) | the same: `journalctl --user -u prowlarr -e` |
-| not installed … · cannot start … | `fedokawaii update` reinstalls torrra |
-| Prowlarr is not set up here | `fedokawaii repair` (podman or the container file is missing) |
-| port 9696, Prowlarr's, is taken by another program | `ss -ltnp 'sport = :9696'` shows which; close it |
-| run torrra inside your session | a terminal of the desktop, or an SSH login — not `su` or a cron job |
-| torrra is already open in another window | close that one first; a link you clicked waits on the clipboard |
-| no such file: … | the .torrent file was moved or deleted before torrra opened it — download it again |
-| not a magnet link or a .torrent file: … | only magnet links, http(s) links to a torrent, and files ending in .torrent open in torrra |
-| a search finds nothing although indexers are set | test them in Prowlarr (**Indexers → Test All**); one may be down or need FlareSolverr |
-| a download stops growing and stays *Stalled* | the disk may be full — torrra does not say so, and `~/downloads` shares the disk with the whole system. `fedokawaii status` shows the free space; make room, then close torrra and open it again: the download carries on |
+| Prowlarr answered HTTP … (a number) · Prowlarr's answer could not be read | the same: `journalctl --user -u prowlarr -e` |
+| Prowlarr has no sites switched on | `fedokawaii repair` adds the usual eight again (online); or `prowlarr` → **Indexers** to switch yours back on (§20.1) |
+| this site gives no magnet link | the result points nowhere Torrents can use; take another of the list |
+| the engine does not answer | `systemctl --user status kawa-torrents`; the window keeps trying by itself |
+| not a magnet link, a .torrent file or a link to one | only those (and a bare info-hash) can be added |
+| the site refused it (HTTP …) · could not reach it · no answer in … s | a link to a `.torrent` that did not come: **r** tries it again, or take another result |
+| its files are gone | they were moved or deleted outside Torrents: **D** removes the torrent, or put them back and **c** checks them |
+| no space left on device (on a row, and as a notice) | the disk is full — `~/downloads` shares it with the whole system. `fedokawaii status` shows the free space; make room, then **r**: the download carries on |
+| a search finds nothing although sites are set | test them in Prowlarr (**Indexers → Test All**); one may be down or need FlareSolverr |
+| libtorrent does not load | `fedokawaii repair` puts the rb_libtorrent-python3 package back |
 
-**Read more:** [torrra's usage guide](https://torrra.readthedocs.io/en/stable/usage.html) (for
-version 2.5.1, the one installed), [Prowlarr's indexer pages](https://wiki.servarr.com/prowlarr/indexers)
-and the [magnet link format](https://bittorrent.org/beps/bep_0009.html).
+**Read more:** [Prowlarr's indexer pages](https://wiki.servarr.com/prowlarr/indexers),
+[libtorrent's documentation](https://www.libtorrent.org/reference.html) (2.0.11, the one
+installed) and the [magnet link format](https://bittorrent.org/beps/bep_0009.html);
+`kawa-torrents --help` lists its commands, and the keys of each tab stand at the window's foot.
 
 **What you learnt**
 
-- Prowlarr searches your indexers; torrra searches through it, downloads and seeds.
+- Prowlarr searches your sites; Torrents' *find* tab searches through it, and its engine downloads and seeds.
 - Setup gave Prowlarr eight public indexers; *Prowlarr* in the launcher (or `prowlarr`) opens its page.
 - Prowlarr sleeps 30 minutes after its last use; `prowlarr stop` puts it to sleep at once.
-- Downloads go to `~/downloads` and run only while torrra's window is open.
-- **D** removes a torrent and its files; a ratio or time limit stops seeding.
-- When something is wrong, torrra's wrapper says what is missing.
+- Downloads go to `~/downloads` and go on with the window closed; **v** plays one while it comes.
+- **D** removes a torrent and its files; **t** holds the speed down.
+- When something is wrong, Torrents says what and where.
 
 **Check yourself**
 
-1. torrra is closed. Are your downloads still running? → *no: they pause, and continue when torrra opens again*
-2. What does the `S:L` column `412:37` mean? → *412 seeders and 37 leechers: plenty of people have the whole file*
-3. A search shows *Prowlarr has no indexers switched on*. What do you do? → *`fedokawaii repair` adds the usual eight again — or open `prowlarr` → Indexers and switch yours on*
+1. You close Torrents' window. Are your downloads still running? → *yes: the engine keeps them going and ends 30 seconds after the last is done*
+2. What does `1312` after the seedling icon on a find result mean? → *1312 seeders: plenty of people have the whole file*
+3. A search shows *Prowlarr has no sites switched on*. What do you do? → *`fedokawaii repair` adds the usual eight again — or open `prowlarr` → Indexers and switch yours on*
 
 # 21. Games and hardware
 
