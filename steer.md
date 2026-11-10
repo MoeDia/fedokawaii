@@ -1217,3 +1217,47 @@ The owner (01:53): "what's the icon left of the skull? I want the skull to have 
    - the chess-piece icon before "game 57 of 730".
    Text only: names in the system font, good spacing, aligned in one column. Check the other learning screens for the same kind of decorative icons and drop them where they add nothing (S63: one coherent, minimal TUI).
 4. Re-shoot the bar (dark and light, with 2x crops), the prompt (2x crop) and the chess screen (dark and light). Post them as img/hi/s99-*.png with "SHOTS READY 5" on the pulse's first line, in the second lane next to s57 (S98).
+
+## S100 2026-11-11 02:15 (small changes; part of S95 and S99)
+The owner (01:55): "add a little more color to the skull and where is the weather icon on the top bar can't see it make it minimal and nice."
+I showed him a mock: ref/s100-skull-weather.png. Build it as shown there.
+1. The skull. This replaces S99.2's outline drawing. It is a classic filled skull, 16 × 16, mirror-symmetric, and the same drawing in the bar and the prompt. '#' is bone; '.' is a hole where the paper shows through. It has two round sockets, the nose and two rows of teeth:
+   .....######.....
+   ...##########...
+   ..############..
+   .##############.
+   .###..####..###.
+   ###....##....###
+   ###....##....###
+   ####..####..####
+   .######..######.
+   ..####....####..
+   ..############..
+   ..#.##.##.##.#..
+   ..############..
+   ...#.##..##.#...
+   ....########....
+   ................
+   - The 1-px gaps between the teeth are deliberate: he asked for more teeth. Note them in art/icons-bar.txt as the one exception to two-pixel strokes.
+   - The bar at rest: bone in the bar's ink (@text). The two sockets are filled with vermilion: dark #f47b58, light #cb6336. Do not use #a84222 in light: it sits too close to the light ink.
+   - The bar while quick settings are open: bone in vermilion (@accent-text), sockets gold (dark #e2b540, light #986f2d), lit like the lanterns.
+   - A glyph has one colour, so draw the sockets as a second glyph with zero advance over the first, in a Pango span of their own colour (the way the download icon's fills work, adv=0 x=0). If waybar cannot do that cleanly, say so on the pulse and leave the sockets as holes. Do not hack it.
+   - The prompt: keep one colour, as now; the terminal draws a glyph in one colour. The sockets stay holes. The prompt keeps its two colours.
+2. The weather. It is missing from his bar and from the s97 shots. kawa-weather --bar prints {"text":""} when nothing is cached ("nothing known yet: no module") or when the place is not set, so the tile vanishes without a trace.
+   - Find out why on his PC. Read ~/.cache/kawa-weather.failed. Check WEATHER_CITY and NIGHT_LIGHT in ~/.config/fedokawaii/env. Run kawa-weather --bar by hand. Check that curl reaches api.open-meteo.com from the session the bar runs in. Fix the cause, not the symptom, and say on the pulse what it was.
+   - Then the tile must never vanish. With no forecast yet, show the sky glyph in @faint and "–°", with a tooltip that says why ("the forecast is coming", "offline", "no place set"). Add a test for each case: fresh, stale, offline before any forecast, place not set.
+   - Keep the look minimal: the sky's monoline glyph and the temperature, nothing else, as in the mock. Colour goes on the glyph only:
+     - the sun: gold (dark #e2b540, light #986f2d);
+     - the moon: the clock's AM/PM mauve (dark #d0aed0, light #845a8e);
+     - the other skies (cloud, rain, fog, snow, storm and the two mixed ones): @muted;
+     - the temperature: the tile's ink;
+     - a stale forecast: everything @muted, as now.
+   - Its place: the last tile of the status group, right before the skull, with 11 px between them (the gap the gear had).
+3. The shots.
+   - If S99's set is not out yet, make one set for S99 and S100 together, img/hi/s100-*.png, with "SHOTS READY 5" on the pulse's first line:
+     - the bar, dark and light, 1:1 and 2x, at rest and with quick settings open;
+     - the prompt, 2x crop;
+     - the weather tile at night (moon) and by day (sun); a fixture cache is fine for the shot, but never leave it behind;
+     - chess, dark and light.
+   - If S99's set is already out, post S100's as "SHOTS READY 6".
+   - Same lane as S99 (S98). The design cleanup keeps going in the other lane.
