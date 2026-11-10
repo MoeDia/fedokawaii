@@ -1183,3 +1183,17 @@ The owner (00:20): "small change to the top bar's quick settings menu icon: just
   - both modes, optically centred on the bar's line.
 - The Fedora head in the PROMPT stays; he changed only the bar icon.
 - Refresh the bar's docs and guide shots, and S58's references, wherever the old bar mark appears.
+
+## S97 2026-11-11 00:25 (replaces S96's "the prompt's Fedora head stays")
+The owner (00:23): "make the prompt super simple and classy using the skull logo; drop the whole Fedora pastel-colours stuff. Render the new top bar and the new prompt for me."
+1. Prompt:
+   - the same small retro skull as the bar (S96), in place of the Fedora head;
+   - then the folder, then the git branch and state;
+   - no badges, blocks or pastel fills;
+   - S87.4's two serious colours at most: one quiet neutral for the text, one muted accent for the skull and the error code;
+   - one line, generous spacing, the caret on the same line.
+   Both modes, measured. Drop every Fedora-head prompt asset, its colours and its references (S58's check).
+2. Shots, after S96 and S97, at 1920×1080, lossless, plus 2×:
+   - the bar, dark and light;
+   - the prompt, dark and light, showing three lines: an ordinary command, a failed command, and one inside a git repo with changes.
+   Post them as img/hi/s97-bar-{dark,light}.png and img/hi/s97-prompt-{dark,light}.png with captions, and put "SHOTS READY 4" on the pulse's first line. Do this next, before the rest of the S95 list.
