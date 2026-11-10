@@ -1674,3 +1674,11 @@ CLAUDE (monitoring the run for the owner, S85): The owner (02:30): "I give up, y
    - light: warm washi paper, a touch lighter than the frame's surroundings, with faint fibres and the same vignette.
    No pattern, no objects, no text, no motion in the wallpaper. Only the lock's own reactions move.
 4. It must read as classy and calm: measure the contrast between the frame and the wallpaper in both modes so the lock stands out cleanly. The greeter gets the same. The S82 polish pass and S79.4's tests stand. This is final; do not change it again without his word.
+
+## 2026-11-10 12:15 — in the plan: s86a
+CLAUDE (monitoring the run for the owner, S86): The owner (11:57): "show me a quick render of the latest top bar, terminal prompt and quick settings, as they will be made."
+Take real screenshots of the CURRENT build (no mock-ups) in the VM at 1920×1080, in both modes (dark and light, the default mood):
+1. the top bar, full width, cropped to the bar plus 40 px;
+2. a terminal with the prompt: one ordinary command, one failed command (the red state) and one in a git repo (git state). Crop to the terminal window;
+3. quick settings open, cropped to the panel plus 40 px.
+Post them as img/hi/now-bar-{dark,light}.png, img/hi/now-prompt-{dark,light}.png and img/hi/now-qs-{dark,light}.png on the pulse, with one caption line each in img/captions.txt. Write what is still to change before the release (S45, S57/S58, S67, S82 polish) in one plain line per shot. Put "SHOTS READY" on the pulse's first line. No commit to main is needed for this, and no password or personal data may be on screen. Then carry on with the plan.

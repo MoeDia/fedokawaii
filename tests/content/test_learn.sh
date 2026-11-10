@@ -221,5 +221,14 @@ case_ "docs/figures: every picture named by the guide, PNG, under 6 MB together;
 for f in "$REPO"/docs/figures/*.png; do n=${f##*/}; grep -qF "<!-- fig:${n%.png} |" "$REPO/docs/fedokawaii-guide.md" && [[ $(head -c 8 "$f" | od -An -tx1 | tr -d ' ') == 89504e470d0a1a0a ]] && _ok || _no "$n: not a picture of the guide, or not PNG"; done
 sz=$(du -cb "$REPO"/docs/figures/*.png | tail -1 | cut -f1); ((sz < 6 * 1024 * 1024)) && _ok || _no "the pictures weigh $sz bytes"
 clean; s=$(KAWA_FIGURES=$REPO/docs/figures LEARN_PTY_CELL=10x20 pty 118x40 h g '\r' '!wait' 0.6 '!sixels'); has "$s" "sixel "
+# (s61e6e: the whole book, every chapter laid out in the reader's own code: each picture of the guide has its rows, fits the
+# view and makes its sixel; PENDING = the guide's pictures not yet made, each a row of the plan: empty it as they come)
+case_ "the handbook's pictures, chapter by chapter at 118x40 and 80x24: each fits its view and makes a sixel; none missing"
+PENDING="app-torrra drives"
+want=$(grep -c '^<!-- fig:' "$REPO/docs/fedokawaii-guide.md"); want=$((want - $(wc -w <<<"$PENDING")))
+for sz in 118x40 80x24; do
+  out=$(KAWA_LEARN=$FIX python3 -B -I "$C/learn_figs.py" "$REPO" "$REPO/docs/figures" $sz 10x20 2>&1) && _ok || _no "$sz: $out"
+  eq "$(tail -n 1 <<<"$out")" "figures $want" "$sz: the walk saw: $(tail -n 3 <<<"$out")"
+done
 
 done_
