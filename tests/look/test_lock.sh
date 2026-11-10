@@ -556,7 +556,7 @@ PY
 )
   eq "$out" "way ok" "$t"
 done
-case_ "the Game Boy's 4 shades (LK-2): the screen exactly 4 colours, the scene only those + the case (ground) + the bezel and its 4 frame inks (s79a: sheen, lit, shade, drop); every strip only the screen's 4, each pixel opaque or clear; the glass the lightest and darkest shade, faint; the label 2 inks"
+case_ "the Game Boy's 4 shades (LK-2): the screen exactly 4 colours, the frame only those + the case (ground) + the bezel and its frame inks (s79a: sheen, lit, shade, drop), the wallpaper the case softly lifted (s85b); every strip only the screen's 4, each pixel opaque or clear; the glass the lightest and darkest shade, faint; the label 2 inks"
 for t in dark light; do
   out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
 import pathlib, sys
@@ -572,8 +572,16 @@ sc = np.asarray(Image.open(d / "lock-scene.png").convert("RGB"))
 shades = cols(sc[63:207, 160:320])
 assert len(shades) == 4, f"the screen has {len(shades)} colours"
 case = tuple(int(kv["ground"][0][0][i:i + 2], 16) for i in (0, 2, 4))
-rest = cols(sc) - shades - {case}
-assert case not in shades and 2 <= len(rest) <= 5, f"outside the screen: {len(rest)} colours besides the case (the bezel, its inks not among the shades)"
+box = np.zeros(sc.shape[:2], bool); box[47:47 + 176 + 6, 140:340] = True   # the bezel and its drop
+rest = cols(sc[box]) - cols(sc[~box]) - shades - {case}   # (the wallpaper shows in its round corner and the drop's dither)
+assert case not in shades and 2 <= len(rest) <= 9, f"the frame: {len(rest)} colours besides the case (the bezel, its inks not among the shades)"
+w = sc[~box].astype(float) / 255   # s85b: the wallpaper, the case lifted by a soft vignette and a grain under 2 %
+lin = np.where(w <= .04045, w / 12.92, ((w + .055) / 1.055) ** 2.4)
+L = np.cbrt(lin @ np.array([[.4122, .5363, .0514], [.2119, .6807, .1074], [.0883, .2817, .6300]]).T) @ np.array([.2105, .7936, -.0041])
+c0 = np.array(case, float) / 255; c0 = np.where(c0 <= .04045, c0 / 12.92, ((c0 + .055) / 1.055) ** 2.4)
+L0 = np.cbrt(np.array([[.4122, .5363, .0514], [.2119, .6807, .1074], [.0883, .2817, .6300]]) @ c0) @ np.array([.2105, .7936, -.0041])
+assert np.percentile(L, 99.5) - np.percentile(L, .5) < .03 and abs(L.mean() - L0) < .015, "the wallpaper: not the case, softly lifted"
+assert abs(L[:2000].mean() - L0) < .006, "the wallpaper's edge is not the case (the lock's own fill beyond it)"
 g = np.asarray(Image.open(d / "lock-glass.png").convert("RGBA"))
 assert g.shape == (144 * 4, 160 * 4, 4) and kv["glass"] == [["160", "63", "160", "144"]], "the glass is not the screen at 4 ×"
 assert 0 < g[..., 3].max() <= 90 and cols(g[g[..., 3] > 0][:, :3]) <= shades, "the glass: not faint, or not the shades"

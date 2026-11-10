@@ -70,6 +70,13 @@ SHEEN = {"dark": (.5, .55), "light": (.28, .4)}   # its densest dither, at the t
 DROP = 6                               # its shadow's depth on the ground, in scene pixels
 GRID_A, INNER_A, BAND_A = .16, (.34, .16), .12   # the gaps' light, the inner shadow's two rows, the band's
 LAYX, LAYY = GX, GY + 144 + 5          # the layout's label (EN or ع, live): under the screen's left edge
+# r28 s85b (S85.3), the wallpaper: almost nothing. The ground token at the edges (where the lock's own fill
+# takes over on a screen of another size), lifted towards the middle by a very soft round vignette (VIG: the
+# middle's lift in OKLab L), under a static grain; in the dark a fine lacquer grain drawn along (brushed),
+# in the light faint washi fibres (FIBRES strokes, each FIBRE_L in L). No pattern, objects, text or motion.
+VIG = {"dark": .018, "light": .022}
+GRAIN = {"dark": .0024, "light": .0022}  # the grain's spread (sd) in OKLab L: peak to peak well under .02
+FIBRES, FIBRE_L = 260, .007
 LAYOUT = {"EN": ["333.3..3", "3...33.3", "33..3.33", "3...3..3", "333.3..3"],
           "ع": ["..33.", ".3...", "..33.", "3....", ".3333"]}   # (ʿayn, hand-drawn: the small head, the wider bowl)
 LAYW = 8
@@ -83,6 +90,26 @@ LENS = (np.array([0xeb, 0x53, 0x24]), (1.14, 1.0, .78, .58, .38))   # the red (t
 GLINT = np.array([0xf7, 0xc4, 0xa8])
 LAMP_STATES = ("steady", "dim", "bright")   # lens scale, glow densities (near, far), glow strength
 LAMP_LOOK = {"steady": (1.0, (.55, .22), .42), "dim": (.5, (.12, 0), .3), "bright": (1.12, (.8, .45), .5)}
+
+
+def oklab(c):
+    """sRGB 0-255 (n × 3) to OKLab (Björn Ottosson's matrices, bottosson.github.io/posts/oklab)"""
+    c = c / 255
+    c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    lms = np.cbrt(c @ np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566],
+                                [.0883024619, .2817188376, .6299787005]]).T)
+    return lms @ np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.4285922050, .4505937099],
+                           [.0259040371, .7827717662, -.8086757660]]).T
+
+
+def unlab(lab):
+    """OKLab back to sRGB 0-255"""
+    lms = (lab @ np.array([[1, .3963377774, .2158037573], [1, -.1055613458, -.0638541728],
+                           [1, -.0894841775, -1.2914855480]]).T) ** 3
+    c = lms @ np.array([[4.0767416621, -3.3077115913, .2309699292], [-1.2684380046, 2.6097574011, -.3413193965],
+                        [-.0041960863, -.7034186147, 1.7076147010]]).T
+    c = np.clip(c, 0, 1)
+    return 255 * np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
 
 
 def rgba(pal, a, alpha):
@@ -100,6 +127,7 @@ class Lock(lk.Dmg):
         t = {k: np.array(lk.rgb(_P[mood][v])) for k, v in FRAME[mood].items()}
         self.ink = t
         fr = self.frame0
+        self.paper(fr)
         bez = lk.rrect(BW, BH, 3)
         bez[-14:, -14:] &= lk.ellipse(28, 28)[14:, 14:]
         yy, xx = np.mgrid[0:BH, 0:BW]
@@ -120,6 +148,32 @@ class Lock(lk.Dmg):
         fr[GY + 144, GX - 1:GX + 161] = t["lit"]             # lit bottom-right
         fr[GY - 1:GY + 145, GX + 160] = t["lit"]
         fr[GY - 1, GX + 160] = fr[GY + 144, GX - 1] = self.p["bezel"]   # (the two corners where they turn)
+
+    def paper(self, fr):
+        """the wallpaper (S85.3) wherever the canvas is the case: vignette, grain and (light) fibres"""
+        bg = np.all(fr == self.p["case"], -1)
+        lab = oklab(fr[bg].astype(float))
+        yy, xx = np.mgrid[0:SH, 0:SW]
+        r = np.hypot((xx + .5 - SW / 2) / (SW / 2), (yy + .5 - SH / 2) / (SH / 2)) / 2 ** .5
+        lift = VIG[self.mood] * (1 - np.clip(r / .92, 0, 1)) ** 2 * (3 - 2 * (1 - np.clip(r / .92, 0, 1)))
+        rng = np.random.default_rng(85)
+        g = rng.normal(0, 1, (SH, SW + 4))
+        if self.mood == "dark":                  # brushed: each grain drawn out along the row
+            g = (g[:, :-4] + g[:, 1:-3] + g[:, 2:-2] + g[:, 3:-1] + g[:, 4:]) / 5 ** .5
+        else:
+            g = g[:, 2:-2]
+        dl = lift + GRAIN[self.mood] * np.clip(g, -2.5, 2.5)
+        if self.mood == "light":                 # the fibres: short, mostly along the sheet, some lighter
+            for _ in range(FIBRES):
+                x, y = rng.uniform(0, SW), rng.uniform(0, SH)
+                a, n = rng.normal(0, .5), int(rng.integers(4, 14))
+                sgn = 1 if rng.random() < .6 else -1
+                for k in range(n):
+                    px, py = int(x + k * np.cos(a)), int(y + k * np.sin(a) + 1.5 * np.sin(k / n * np.pi * rng.uniform(-1, 1)))
+                    if 0 <= px < SW and 0 <= py < SH:
+                        dl[py, px] += sgn * FIBRE_L
+        lab[:, 0] += dl[bg]
+        fr[bg] = np.clip(np.rint(unlab(lab)), 0, 255).astype(np.uint8)
 
     def glass(self):
         """the glass over the screen at 4 × the scene: the dot matrix's gaps in the lightest shade, the recess's
