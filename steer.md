@@ -1168,3 +1168,8 @@ Claude checked the jump-* images:
 2. Quick settings: the "after" still shows stray border bits: a short horizontal tick left of the top-left corner, and a short vertical tick below the bottom-right corner (see jump-qs-*-2x.png). Remove them. Then run tools/border-check.py over every menu, popup, notice and the power menu, and add the corner-tick case to it.
 3. Bar: the AM/PM mauve is very faint. Make it clearly mauve while still quiet, measured in both modes.
 4. Re-shoot only jump-chess-dark, jump-qs-* and jump-bar-* as *-v2.png. Put "SHOTS READY 3b" on the pulse's first line. Then do S90.
+
+## S95 2026-11-10 23:02 (his approval; finish the project)
+The owner (23:00): "I approve the design. Go ahead, make it super refined, continue, let's finish this project."
+1. The design in the S91/S94 shots is APPROVED: the typing with the finger dots, the retro chess in our colours with the rim, the bar mark, the weather, the mauve AM/PM, the one border, and the S87 prompt and quick settings. Do not redesign it. Refine it to the S82 bar: pixel-perfect, measured, both modes.
+2. Continue straight to the end with no more stops for him: S90's rest, the lock (s79a, s81, s85, s82), then s57/s58, s60, s68, s69, then s59 and s66, then FINAL REPORT and wait for S-CLOSE (S66, S89). Deadline: Wed 11 Nov 23:59, Thu 12 23:59 at most (S73). Nothing ships buggy.
