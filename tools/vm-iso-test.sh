@@ -38,6 +38,7 @@ V=$HOME/VM/iso/vm
 VIRSH=(virsh -c qemu:///session)
 KEY=$HOME/VM/harness/id_ed25519
 TEST_USER=fk
+TEST_UID=1000   # the installer's first user; tmpfiles runs before it exists, so it gets the number, not the name
 TEST_PASSWORD=${FK_TEST_PASSWORD:-kawaii-test}
 
 die() { echo "vm-iso-test: $*" >&2; exit 1; }
@@ -109,8 +110,8 @@ do_create() {
   # each start, sshd wanted by a drop-in from the debug generator): the marker hw_test_vm reads, the
   # harness's key for ssh, sudo without a password. A real PC has none of this
   tmp="f /var/lib/fedokawaii/test-vm 0644 root root - 1
-d /home/$TEST_USER/.ssh 0700 $TEST_USER $TEST_USER -
-f+ /home/$TEST_USER/.ssh/authorized_keys 0600 $TEST_USER $TEST_USER - $pub
+d /home/$TEST_USER/.ssh 0700 $TEST_UID $TEST_UID -
+f+ /home/$TEST_USER/.ssh/authorized_keys 0600 $TEST_UID $TEST_UID - $pub
 f+ /etc/sudoers.d/90-iso-test 0440 root root - $sudoers"
   # (built as the PC is, GPU=amd, as tools/vm-smoke.sh builds: the same packages, so what is proven is his)
   local resume
