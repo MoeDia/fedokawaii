@@ -258,7 +258,7 @@ class Replay(Screen):
 
     def panel(self, w, h):
         rec = self.rec
-        out = [heading("SHEET", f"game {self.label}", w, right=self.g.result), ""]
+        out = [heading(f"game {self.label}", w, right=self.g.result), ""]
         word = {"win": "you won", "loss": "you lost", "draw": "a draw"}.get(rec.get("score"), "")
         said = f"{word}: {rec['why']}" if rec.get("why") and word else word or rec.get("why", "")
         out += [[(s, MUTED)] for s in wrap(said, w)] + [""]
@@ -434,7 +434,7 @@ class Review(Screen):
 
     # ── the panel ───────────────────────────────────────────────────────────────────────────
     def panel(self, w, h):
-        out = [heading("SEARCH", self.title, w), ""]
+        out = [heading(self.title, w), ""]
         if self.phase == "reading":
             out += [[("reading" if w < 16 else "reading the game", MUTED)], ""]
             frac = self.an.fraction() if self.an else 0.0

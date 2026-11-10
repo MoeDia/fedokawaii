@@ -85,7 +85,7 @@ def read_year(root, say):
                 drawn = "".join(x[0] if isinstance(x, tuple) else x for x in U.Row(it.icon, it.label, it.value(pr)).spans(USUAL_PANEL))
                 if it.label not in drawn:
                     say(f"day {day}: {it.label!r} does not fit its row in the usual window, beside {it.value(pr)!r}")
-                words = it.details(pr) + it.details(pr, face=True)
+                words = it.details(pr)
                 if it.kind not in ("lesson",) and not words:
                     say(f"day {day}: {it.key}: nothing to say on the row")
                 if it.kind != "game":

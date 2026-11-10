@@ -10,7 +10,7 @@ import board as B
 from app import Screen
 from engine import analysis_request, choose_weak, play_request
 from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, STRONG
-from ui import Face, Row, heading, icon, keys_line, wrap
+from ui import Row, heading, icon, keys_line, span_len, wrap
 
 ALLOWED = set("abcdefghABCDEFGHxXNRQKnrqkO0o-=+#12345678")
 
@@ -210,6 +210,15 @@ def moves_rows(g, w, room, mark):
     return rows[top:top + room]
 
 
+def side_line(name, value, w, ink, value_ink, hg=None):
+    """A player's line, words only (S99): the name at the rows' column (1), the value right-aligned a column in from
+    the content's last, as a row's (§7); the hourglass while they think, a space before the value."""
+    tail = ([(icon(hg), MUTED)] + ([" "] if value else []) if hg else []) + ([(value, value_ink)] if value else [])
+    room = w - 2 - span_len(tail)
+    name = name if len(name) <= room else ""
+    return [" ", (name, ink), " " * max(1, room - len(name)), *tail]
+
+
 def hand_line(hand, w, caret=True):
     """The input line, as §7's search line: the chevron at the rows' icon column, then what is typed, or why it is no
     move, or what is asked, at their names' (a narrow panel drops the words, the mark says it). The caret, a block of the
@@ -361,15 +370,16 @@ class Game(Screen):
         now = time.monotonic()
         # (a narrow panel: "game 57", no dangling "of")
         title = spec["title"] if len(spec["title"]) <= w - 3 else spec["title"].split(" of ")[0]
-        top = [heading("KNIGHT", title, w), ""] if h > 8 else []
-        goal = wrap(spec.get("goal") or "", w) if spec.get("goal") and h >= 24 else []
+        top = [heading(title, w), ""] if h > 8 else []
+        # (every line from column 1, the names' and the moves' column: one edge for the panel's words, S99)
+        goal = wrap(spec.get("goal") or "", w - 2) if spec.get("goal") and h >= 24 else []
         if goal:
-            top += [[(line, MUTED)] for line in goal] + [""]
+            top += [[" ", (line, MUTED)] for line in goal] + [""]
         if spec.get("card") and h >= 28 and w >= 30:     # (the Steps Method's three questions, the first months)
-            top += [[("material? mate? danger?", FAINT)], ""]
+            top += [[" ", ("material? mate? danger?", FAINT)], ""]
         opp_turn = self.g.pos.turn != self.me and not self.g.over()
         hg = f"HG_{int(now * 6) % 5}" if opp_turn and not self.paused else None
-        me = self._side_row("you", self.me, None)
+        me = self._side_row("you", self.me, None, w)
         foot = self._input_lines(w)
         lower = [me, ""] + foot[:1] + ([""] if h >= 24 else []) + foot[1:]
         opp = self._opponent(w, h, hg)
@@ -383,33 +393,20 @@ class Game(Screen):
         return list(self.menu)
 
     def _opponent(self, w, h, hg):
-        """Who sits across: the face and the words beside it, where there is room for them."""
+        """Who sits across, in words only (S99): the name and the clock; under them the level, and the hourglass while
+        they think, where there is room for a second line."""
         side = 1 - self.me
         name = self.spec.get("opponent", "stockfish")
         if w < 26 or h < 20:
-            return [self._side_row(name, side, hg), ""]
-        turn = self.g.pos.turn == side and not self.g.over()
-        left = None
-        if self.clock:
-            left = self.clock[side] - (time.monotonic() - self.t_mark if turn and not self.paused else 0)
-        clock = fmt_clock(left)
-        large = h >= 40 and w >= 40
-        room = w - (Face.LARGE_COLS if large else Face.COLS) + 1
-        title = name + self._ahead(side)
-        pad = room - 1 - len(title) - len(clock)     # (a column in from the content's last, as a row's value: §7)
-        low = f"level {self.spec['elo']}"
-        top = [(title, STRONG if turn else None), " " * max(1, pad), (clock, ACCENT_TEXT if left is not None and left < 30 else STRONG if turn else MUTED)]
-        bottom = [(low, MUTED)]
-        if hg:
-            bottom += [" " * max(1, room - 1 - len(low) - 2), (icon(hg), MUTED)]
-        return [*Face(name, top, bottom, large).lines, ""]
+            return [self._side_row(name, side, hg, w), ""]
+        return [self._side_row(name, side, None, w), side_line(f"level {self.spec['elo']}", "", w, MUTED, MUTED, hg), ""]
 
     def _ahead(self, side):
         """How much material a side is ahead, in pawns: "+3", or nothing."""
         d = sum(B.VALUE[p & 7] * (1 if p >> 3 & 1 == side else -1) for p in self.g.pos.b if p and p & 7 != B.KING)
         return f"  +{d}" if d > 0 else ""
 
-    def _side_row(self, name, side, hg):
+    def _side_row(self, name, side, hg, w):
         name += self._ahead(side)
         turn = self.g.pos.turn == side and not self.g.over()
         left = None
@@ -422,23 +419,22 @@ class Game(Screen):
         vink = STRONG if turn else MUTED
         if left is not None and left < 30:
             vink = ACCENT_TEXT
-        ic = hg or ("USER" if side == self.me else "KNIGHT")
-        return Row(ic, name, clock, ink=ink, value_ink=vink)
+        return side_line(name, clock, w, ink, vink, hg)
 
     def _moves(self, w, room):
         return moves_rows(self.g, w, room, len(self.g.sans) - 1)
 
     def _input_lines(self, w):
         if self.g.over():
-            return [[(self.note or " ", MUTED)], keys_line(w, ("enter", "go on"))]
+            return [[" ", (self.note or " ", MUTED)], keys_line(w, ("enter", "go on"), lead=1)]
         line = hand_line(self.hand, w, self.g.pos.turn == self.me)
         if self.note:
-            return [line, [(self.note, MUTED)]]
+            return [line, [" ", (self.note, MUTED)]]
         if self.menu:
-            return [line, keys_line(w, ("enter", "choose"), ("esc", "back"))]
+            return [line, keys_line(w, ("enter", "choose"), ("esc", "back"), lead=1)]
         left = max(0, int(self.spec.get("hints") or 0) - self.hints_used)
         hint = (("?", "hint", str(left)),) if left else ()
-        return [line, keys_line(w, *hint, ("esc", "menu"))]
+        return [line, keys_line(w, *hint, ("esc", "menu"), lead=1)]
 
     # ── keys ─────────────────────────────────────────────────────────────────────────────────
     def key(self, name):

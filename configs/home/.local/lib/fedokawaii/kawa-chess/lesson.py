@@ -261,7 +261,7 @@ class Lesson(Screen):
     def panel(self, w, h):
         pg = self._page()
         right = f"{self.at + 1} of {len(self.pages)}"
-        out = [heading("BOOK", self.meta["title"], w, right=right), ""]
+        out = [heading(self.meta["title"], w, right=right), ""]
         body = []
         for para in pg.words:
             for line in wrap(para, w):

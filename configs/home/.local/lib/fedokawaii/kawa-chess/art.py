@@ -72,7 +72,6 @@ class Art:
                 self.pal["dark"][i] = hex_percent(dark)
                 self.pal["light"][i] = hex_percent(light)
         self.drawings = _read_blocks(self.folder / "pieces.txt")
-        self.faces = _read_blocks(self.folder / "faces.txt")
         self._men = {}
         self._tex = {}
         self._rims = {}
@@ -116,15 +115,6 @@ class Art:
         rim = self.index[side + "_r"]
         for i in hit:
             px[i] = rim
-
-    def face(self, name):
-        """A face of the ladder as a canvas of its own, 40 × 40; None if it was never drawn."""
-        lines = self.faces.get(name)
-        if lines is None:
-            return None
-        cv = Canvas(GRID, GRID)
-        cv.stamp(Sprite(lines, {c: self.index["face_" + c] for c in "oklwfdreyagbhnui"}), 0, 0)
-        return cv
 
     def fallen(self, piece, step, s):
         """The king toppling: his drawing turned 30° a step about his foot, nearest pixel, whole art pixels."""

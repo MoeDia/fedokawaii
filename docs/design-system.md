@@ -415,6 +415,10 @@ content, inside its margin of one cell:
 - **Text** under a heading (a statement, a question, a message) is a paragraph: at the heading's
   column (0). What it lists — the files it copied, the outcome's row (`✓ finished`) — is a list:
   one cell in (column 1), as rows; the key that closes or goes back, at column 0 again.
+- **Chess** (kawa-chess, S99, owner 11 Nov: "super, super minimal"): no pictures beside words. Its headings are words
+  only, the name from column 1 in `strong` and the rule; no opponent's face, no "you" icon. The game's panel keeps one
+  edge, column 1: the heading, the goal, the players (name and clock on a line, the level `muted` under the opponent's,
+  the hourglass at the value's end while they think), the moves, the input's chevron and the keys.
 - **Facts** (a key and its value: status, the backup's and the drive's panes): the key from the
   heading's name (column 3) in `muted`, padded to the longest, two columns, the value in `text`.
   A value in parts ("1 Nov 2026 · 6 days ago"): what it is in `text`, what follows — when, how long, where to

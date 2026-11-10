@@ -47,12 +47,12 @@ def wrap(text, width):
     return out
 
 
-def heading(ic, name, w, right=None):
-    """Its icon at column 0, its name from column 3, a space, the rule to the last column; a value
+def heading(name, w, right=None):
+    """Words only (S99): its name from column 1, the rows' column, a space, the rule to the last column; a value
     (muted) may stand at the rule's end."""
-    name = _cut(name, max(0, w - 3))
-    used = 3 + len(name)
-    spans = [(icon(ic), ACCENT_TEXT), "  ", (name, STRONG)]
+    name = _cut(name, max(0, w - 1))
+    used = 1 + len(name)
+    spans = [" ", (name, STRONG)]
     room = w - used
     if right and room >= len(right) + 5:      # (a column in from the content's last: over the rows' values, §7)
         rule = room - len(right) - 3
@@ -109,27 +109,6 @@ def _cut(s, n):
     return s[:sp].rstrip() if sp > 0 else ""
 
 
-class Face:
-    """Panel lines with a picture beside them, on the content's first column: 40 × 40 px, five cells by two rows; large
-    (a tall panel, the large board's): 80 × 80, ten cells by four. The words start one cell after it, their two lines in
-    the middle of its rows. The lines after a Face are its other rows (Face.BELOW): Face.lines gives them all."""
-    __slots__ = ("name", "top", "bottom", "large")
-    BELOW = object()
-    COLS = 6
-    LARGE_COLS = 11
-
-    def __init__(self, name, top, bottom, large=False):
-        self.name, self.top, self.bottom, self.large = name, top, bottom, large
-
-    @property
-    def cols(self):
-        return self.LARGE_COLS if self.large else self.COLS
-
-    @property
-    def lines(self):
-        return [self] + [self.BELOW] * (3 if self.large else 1)
-
-
 def tile(key):
     """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's ASCII
     code, then U+FF002: its frame, its lip and its letters one ink, no fill."""
@@ -144,17 +123,19 @@ class Hits(list):
         self.hits = []
 
 
-def keys_line(w, *pairs):
+def keys_line(w, *pairs, lead=0):
     """A screen's own keys on its last line (§7): the key a tile, what it does muted, its state strong, two cells
     between them; as many of them, the first ones, as the panel has room for. Each is its key or a click: the tile and
-    its words; "< >" a half for each way."""
-    out, used = Hits(), 0
+    its words; "< >" a half for each way. lead: columns before the first (the game's panel: 1, its words' edge)."""
+    out, used = Hits(), lead
+    if lead:
+        out.append(" " * lead)
     for p in pairs:
-        need = len(p[0]) + 3 + len(p[1]) + (2 + len(p[2]) if len(p) > 2 else 0) + (2 if out else 0)
+        need = len(p[0]) + 3 + len(p[1]) + (2 + len(p[2]) if len(p) > 2 else 0) + (2 if len(out) > bool(lead) else 0)
         if used + need > w:
             break
-        at = used + 2 if out else used
-        if out:
+        at = used + 2 if len(out) > bool(lead) else used
+        if len(out) > bool(lead):
             out.append("  ")
         out += [tile(p[0]), " ", (p[1], MUTED)]
         if len(p) > 2:

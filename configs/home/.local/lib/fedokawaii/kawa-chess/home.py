@@ -15,7 +15,7 @@ from puzzles import SESSION, Bank, Session, Vision
 from review import Replay, Review, goal_met
 from syllabus import opponent
 from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, STRONG, TEAL
-from ui import Face, Hits, Row, footed, heading, icon, keys_line, window, wrap
+from ui import Hits, Row, footed, heading, icon, keys_line, window, wrap
 
 TABS = (("today", "KNIGHT"), ("lessons", "BOOK"), ("puzzles", "STORM"), ("games", "SHEET"), ("progress", "USAGE"))
 # a day done, on the year: the scroll opens, the seal comes down from high to near to its place, then the board again
@@ -240,7 +240,7 @@ class Home(Screen):
         name = TABS[self.tab][0]
         out += getattr(self, "_head_" + name)(w)
         first = len(out)
-        foot = self._foot(w, rows, h)
+        foot = self._foot(w, rows)
         if h >= 24:      # (§7: a fixed screen with room to spare ends in its keys; a very small one keeps its rows)
             keys = (("enter", "open"), ("tab", "next"), ("esc", "close")) if rows else (("tab", "next"), ("esc", "close"))
             foot = [*foot, "", keys_line(w, *keys)] if foot else [keys_line(w, *keys)]
@@ -264,7 +264,7 @@ class Home(Screen):
     def _head_today(self, w):
         pr = self.pr
         wk = self.course.week(pr.day)
-        out = [heading("KNIGHT", f"day {pr.day} of 365", w, right=f"week {wk.no}"), ""]
+        out = [heading(f"day {pr.day} of 365", w, right=f"week {wk.no}"), ""]
         out += [[(s, None)] for s in wrap(wk.title, w)]
         out.append("")
         if pr.day >= 365 and self.next_open(self.day_items()) is None:
@@ -273,21 +273,21 @@ class Home(Screen):
 
     def _head_lessons(self, w):
         done = sum(1 for lid in self.lib.index if self.pr.lessons.get(lid) == "done")
-        return [heading("BOOK", "lessons", w, right=f"{done} of {len(self.lib.index)}"), ""]
+        return [heading("lessons", w, right=f"{done} of {len(self.lib.index)}"), ""]
 
     def _head_puzzles(self, w):
-        return [heading("STORM", "puzzles", w, right=f"{self.pr.puzzle['r']:.0f}"), ""]
+        return [heading("puzzles", w, right=f"{self.pr.puzzle['r']:.0f}"), ""]
 
     def _head_games(self, w):
         n = len(self.pr.played)
-        return [heading("SHEET", "your games", w, right=f"{n} of 730"), ""]
+        return [heading("your games", w, right=f"{n} of 730"), ""]
 
     def _head_progress(self, w):
         pr = self.pr
         wins = sum(1 for r in pr.played.values() if r.get("score") == "win")
         draws = sum(1 for r in pr.played.values() if r.get("score") == "draw")
         losses = sum(1 for r in pr.played.values() if r.get("score") == "loss")
-        out = [heading("USAGE", "progress", w, right=f"day {pr.day}"), ""]
+        out = [heading("progress", w, right=f"day {pr.day}"), ""]
         out += [Row("KNIGHT", "your level", f"{pr.game['r']:.0f}", value_ink=ACCENT_TEXT),
                 Row("STORM", "puzzle rating", f"{pr.puzzle['r']:.0f}", value_ink=TEAL),
                 Row("CHECK", "days in a row", pr.streak),
@@ -302,7 +302,7 @@ class Home(Screen):
             out += [[(s, MUTED)] for s in wrap(f, w)]
         return out
 
-    def _foot(self, w, rows, h=0):
+    def _foot(self, w, rows):
         """What the row under the cursor is: its goal, its opponent (the pane of §7)."""
         if self.message:
             return [[(s, MUTED)] for s in wrap(self.message, w)]
@@ -312,12 +312,7 @@ class Home(Screen):
         if act and act[0] == "item":
             it = act[1]
             out = []
-            face = it.kind == "game" and w >= 26 and not self.pr.is_done(self.pr.day, it.key)
-            if face:      # (who you are about to meet: the face, as across the board)
-                spec = self.course.game_spec(it.ref, self.pr)
-                who = spec["opponent"]
-                out = [*Face(who, [(who, STRONG)], [(f"level {spec['elo']}", MUTED)], h >= 40 and w >= 40).lines, ""]
-            for ln in it.details(self.pr, face):
+            for ln in it.details(self.pr):
                 out += [[(s, MUTED)] for s in wrap(ln, w)]
             return out
         return []
@@ -580,9 +575,7 @@ class FreeSetup(Screen):
         self._rows = rows
         level = self.LEVELS[self.level]
         who = opponent(level)
-        out = [heading("KNIGHT", "a free game", w), "", Face(who, [(who, STRONG)], [(f"level {level}", MUTED)]), Face.BELOW, ""] + rows
-        if w < 26:
-            out = [heading("KNIGHT", "a free game", w), "", "", "", ""] + rows
+        out = [heading("a free game", w), "", [" ", (who, STRONG)], [" ", (f"level {level}", MUTED)], ""] + rows
         self.cursor = 5 + self.i
         return footed(out, h, keys_line(w, ("< >", "change"), ("esc", "back")))
 
@@ -639,7 +632,7 @@ class Report(Screen):
         draws = sum(1 for r in recs if r.get("score") == "draw")
         losses = sum(1 for r in recs if r.get("score") == "loss")
         acc = [r["accuracy"] for r in recs if r.get("accuracy") is not None]
-        out = [heading("USAGE", f"week {self.week.no}", w), ""]
+        out = [heading(f"week {self.week.no}", w), ""]
         out += [Row("SHEET", "won, drawn, lost", f"{wins} {draws} {losses}"),
                 Row("CROSS", "blunders per 100 moves", self._blunder_rate(recs)),
                 Row("USAGE", "accuracy", f"{sum(acc) / len(acc):.0f} %" if acc else ""),
@@ -650,7 +643,7 @@ class Report(Screen):
             out += [[(s, None)] for s in wrap(m, w)] + [""]
         notes = [t for lb, t in pr.takeaways if lb.isdigit() and first <= int(lb) < first + 14]
         if notes:
-            out.append(heading("NOTE", "what you wrote down", w))
+            out.append(heading("what you wrote down", w))
             out.append("")
             for t in notes:
                 out += [[(s, MUTED)] for s in wrap(t, w)]

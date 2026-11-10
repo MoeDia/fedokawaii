@@ -13,7 +13,7 @@ from canvas import encode
 from engine import Engine
 from store import Store
 from term import ACCENT, MUTED, ON_SELECT, SELECT, Term, Wakeups
-from ui import Face, Hits, Layout, icon, load_icons, span_len, wrap
+from ui import Hits, Layout, icon, load_icons, span_len, wrap
 
 HOME = os.path.expanduser("~")
 DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local/share"), "fedokawaii/chess")
@@ -215,8 +215,6 @@ class App:
         self.hits_at = {}            # panel row on the screen → what a click on its keys or tabs is (ui.Hits)
         self.tracing = bool(os.environ.get("KAWA_CHESS_TRACE"))
         self.pic_key = None          # the picture shown in the board's place, if any
-        self.face_at = None          # the face in the panel: (name, row, column, mood)
-        self.face_rows = set()
         self.paper = None            # (that picture, while it shows)
         self.spark_at = None         # (a capture has landed here: its sparks fly when the board shows it)
         self.drag = None             # (a man held by the pointer)
@@ -270,8 +268,6 @@ class App:
         self.paper = None
         self.on_board = False
         self.drag = None
-        self.face_at = None
-        self.face_rows = set()
         if self.layout.small:
             self.view = None
         else:
@@ -344,24 +340,10 @@ class App:
         self.rows_at = {}
         self.hits_at = {}
         cur = getattr(s, "cursor", None)
-        # (rows that held a picture and hold none now: their words were never drawn over it)
-        rows_now = {lay.pr + i for i, ln in enumerate(lines[:lay.ph]) if isinstance(ln, Face) or ln is Face.BELOW}
-        for row in self.face_rows - rows_now:
-            t.forget(row, lay.pc - 1)
-            t.forget(row, lay.pc + Face.COLS - 1)
-            t.forget(row, lay.pc + Face.LARGE_COLS - 1)
-        self.face_rows = rows_now
-        if not rows_now:
-            self.face_at = None
         for i in range(lay.ph):
             row = lay.pr + i
             if i < len(lines):
                 ln = lines[i]
-                if isinstance(ln, Face):
-                    self._draw_face(ln, row)
-                    continue
-                if ln is Face.BELOW:
-                    continue
                 if hasattr(ln, "spans"):
                     self.rows_at[row] = i
                     sel = cur == i
@@ -380,28 +362,6 @@ class App:
                 t.text(row, lay.pc - 1, [" ", *ln], lay.pw + 2)
             else:
                 t.text(row, lay.pc - 1, [], lay.pw + 2)
-
-    def _draw_face(self, face, row):
-        """A picture and the words beside it; the picture sent only when it or its place changes."""
-        t, lay = self.term, self.layout
-        col = lay.pc - 1
-        rows = len(face.lines)
-        at = (face.name, row, col, self.mood, rows)
-        if at != self.face_at:
-            self.face_at = at
-            for r in range(row, row + rows):
-                t.forget(r, col)
-                t.text(r, col, [], lay.pw + 2)
-                t.forget(r, col)
-                t.forget(r, lay.pc + Face.COLS - 1)
-                t.forget(r, lay.pc + Face.LARGE_COLS - 1)
-            cv = self.art.face(face.name)
-            if cv is not None:
-                t.picture(row, lay.pc, cv.scale(2 if face.large else 1).sixel(self.palette()))
-        w = lay.pw - face.cols + 1
-        first = row + (rows - 2) // 2
-        t.text(first, lay.pc + face.cols - 1, face.top, w)
-        t.text(first + 1, lay.pc + face.cols - 1, face.bottom, w)
 
     def _too_small(self):
         t = self.term
@@ -575,7 +535,6 @@ class App:
                 self.mood = ev[1]
                 self.pic_key = None
                 self.on_board = False
-                self.face_at = None
                 if self.view:
                     self.view.redraw_all()
                 self.touch()
