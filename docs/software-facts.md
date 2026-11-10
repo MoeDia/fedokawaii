@@ -48,6 +48,15 @@ Source: `dnf repoquery --releasever=45 --available NAME` against Fedora 45's own
 | ble.sh not packaged (PACKAGES.md) | true: no match for ble.sh or blesh |
 | grub-btrfs has no Fedora package (manifest.sh, PACKAGES.md) | true: only the COPR answers |
 
+## "Has no X / only does Y" claims — batch 1, re-checked 2026-11-10
+
+| Claim (file) | Result | Source | Checked |
+|---|---|---|---|
+| gtklock's powerbar module is not packaged for Fedora (PACKAGES.md) | true: `dnf repoquery --releasever=45 --available 'gtklock-powerbar*'` empty; Fedora 45 has only gtklock 4.0.0-4.fc45; upstream module exists (jovanlanik/gtklock-powerbar-module, v5.0.1) | Fedora 45 repositories; https://github.com/jovanlanik/gtklock-powerbar-module | 2026-11-10 |
+| fuzzel has no calculator (PACKAGES.md) | true as far as upstream says: README and CHANGELOG name no calculator or maths mode | https://codeberg.org/dnkl/fuzzel (README.md, CHANGELOG.md) | 2026-11-10 |
+| ble.sh tagged releases predate bash 5.3 ("2023") (PACKAGES.md) | true: newest tag v0.4.0-devel3, 2023-04-03 | https://github.com/akinomyoga/ble.sh/releases | 2026-11-10 |
+| grub-btrfs: Fedora has no package (PACKAGES.md) | true: see the table above (COPR only) | Fedora 45 repositories | 2026-11-10 |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the
