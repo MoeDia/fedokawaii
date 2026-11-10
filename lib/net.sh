@@ -164,10 +164,12 @@ _net_sysctl_rows() {
   done <"$REPO_DIR/configs/setup/sysctl-net.conf" | sort -u
 }
 # (NetworkManager loosens the strict path check on every card it handles MPTCP for: its own
-# manual, connection.mptcp-flags, and seen at a boot. Nothing here uses MPTCP: handling off)
+# manual, connection.mptcp-flags, and seen at a boot. Nothing here uses MPTCP: handling off.
+# The connectivity check is off too: NetworkManager.conf(5) says strict rp_filter breaks it on
+# every card but the best route, and with one card and no captive-portal page it tells nothing)
 _net_nm_conf() {
-  printf '%s\n' "# Fedokawaii — no MPTCP handling: NetworkManager would loosen rp_filter on the card for it" \
-    "[connection]" "connection.mptcp-flags=1"
+  printf '%s\n' "# Fedokawaii — no MPTCP handling (NetworkManager would loosen rp_filter on the card), no connectivity check (strict rp_filter breaks it)" \
+    "[connection]" "connection.mptcp-flags=1" "" "[connectivity]" "enabled=false"
 }
 net_sysctl_wrong() {
   local k v have
