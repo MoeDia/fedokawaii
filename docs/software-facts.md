@@ -94,7 +94,14 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 
 | Guide: "zathura rotation has no key, because `r` reloads here"; "imv cannot edit" | true: zathura's own default is `r` rotate, `R` reload (zathura(1) 2026.07.18); our zathurarc line 24 maps `r reload`, so rotate has no key. imv 5.0.1 has rotate/flip as view commands only, no editing or saving (imv(1)) | installed man pages, `rpm -q imv zathura` (read 10 Nov 2026, PC is on F44; same upstream versions as F45 not re-checked) |
 
+## Config comments — batch 9, re-checked 2026-11-10
+
+| Claim (file) | Result | Source |
+|---|---|---|
+| "imv has no include" (themes/*/imv); "wiremix has no include" (themes/*/wiremix.toml) | true: imv(1) 5.0.1 has no include or source directive; the shipped /usr/share/doc/wiremix/wiremix.toml 0.11.0 has none either (its only "include" is about tags) | `man imv`, `rpm -q imv wiremix`, the wiremix.toml in `rpm -ql wiremix` (installed 44 builds; read 2026-11-10) |
+| "Fedora's 7-Zip has no RAR" (yazi.toml, kawa-rar) | true: `7z i` on 7zip 26.04-1.fc44 lists no Rar format; 7zip 26.04-1.fc45 is in the Fedora 45 repo | `7z i`, `dnf --releasever=45 repoquery --available 7zip` |
+| Remaining config comments with "cannot / has no" (zathura key, udiskie, gtk.css) | own-config statements or checked earlier (zathura batch 8); no third-party claim left unchecked | grep of configs/ and bin/, 2026-11-10 |
+
 ## Not yet audited (honest list)
 
-Still to do, in later passes: every other "has no X / only does Y" sentence in README, docs/, the
-lessons, configs comments and tools/.
+Still to do, in later passes: "has no X / only does Y" sentences in the lessons and tools/ (README, guide and configs are done).
