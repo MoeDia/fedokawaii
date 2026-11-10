@@ -4,22 +4,30 @@
     python3 -B tools/border-check.py PNG X Y W H     the frame's box (its hairline's outer edge)
     python3 -B tools/border-check.py PNG --find RRGGBB   the box found: the outermost lines of that ink
 
-A frame passes when its four hairlines are one ink from end to end (the middle 60 % of each edge:
-the corners keep their fittings) — a see-through hairline over a window's border turns a run of it
+A frame passes when its four hairlines are one ink from end to end (the middle 60 % of each edge,
+13 px clear of a corner at least: the corners keep their fittings) — a see-through hairline over a window's border turns a run of it
 another ink (the orange of quick settings' right edge, S91) — and when no second line runs inside
 it: none of the 4 rows or columns within each hairline is one ink, other than the ground, along
-the whole span (an old border left drawn under the new one). Exit 0 single · 1 a double · 2 misuse.
+the whole span (an old border left drawn under the new one) — and when no tick leaves a corner
+(S94.2): a line running on from a hairline past the frame's corner for fewer than 40 px, a
+window's border cut off just outside (a crop's margin, a window ending under the corner). A line
+that runs on 40 px or more, or off the picture, is the window the frame lies on, not a tick. Exit 0 single · 1 a
+double or a tick · 2 misuse.
 """
 import sys
 
 from PIL import Image
 
 
+KANAGU = 13   # the corner fittings: 12 px of brass on the hairline (§4), never part of the span checked
+
+
 def spans(im, x, y, w, h):
     """Each edge's hairline and the 4 lines inside it, as pixel lists over the middle 60 %."""
     px = im.load()
-    xs = range(x + w // 5, x + w - w // 5)
-    ys = range(y + h // 5, y + h - h // 5)
+    cx, cy = max(w // 5, KANAGU), max(h // 5, KANAGU)     # (a short edge: its fittings still left out)
+    xs = range(x + cx, x + w - cx)
+    ys = range(y + cy, y + h - cy)
     edges = {
         "top": [[px[i, y + d] for i in xs] for d in range(5)],
         "bottom": [[px[i, y + h - 1 - d] for i in xs] for d in range(5)],
@@ -44,7 +52,36 @@ def check(im, box):
                 bad.append(f"{name}: a second line {d} px inside the hairline (#{'%02x%02x%02x' % line[0][:3]})")
     if len(inks) > 1:
         bad.append(f"the four hairlines are {len(inks)} inks, not one")
+    for corner, way, n in ticks(im, x, y, w, h):
+        bad.append(f"{corner}: a tick {n} px long runs {way} out of the corner")
     return bad
+
+
+TICK = 40     # a line past a corner shorter than this is a tick; longer, a window's border the frame lies on
+SHADOW = 2    # §4: the shadow under and right of a frame, 2 px: not a tick
+
+
+def ticks(im, x, y, w, h):
+    """Lines that leave a corner along a hairline's axis and stop short: (corner, direction, length)."""
+    W, H = im.size
+    px = im.load()
+    x1, y1 = x + w - 1, y + h - 1
+    out = []
+    # each corner, the two ways out of it along its hairlines; the ground is the pixel 3 px out diagonally
+    for name, cx, cy, sx, sy in (("top-left", x, y, -1, -1), ("top-right", x1, y, 1, -1),
+                                 ("bottom-left", x, y1, -1, 1), ("bottom-right", x1, y1, 1, 1)):
+        gx, gy = cx + 3 * sx, cy + 3 * sy
+        if not (0 <= gx < W and 0 <= gy < H):
+            continue
+        ground = px[gx, gy]
+        for dx, dy in ((sx, 0), (0, sy)):     # along the top or bottom hairline, then along the side
+            n, i, j = 0, cx + dx, cy + dy
+            while 0 <= i < W and 0 <= j < H and px[i, j] != ground and n < TICK:
+                n, i, j = n + 1, i + dx, j + dy
+            shade = SHADOW if dx > 0 or dy > 0 else 0     # right and down, the frame's own shadow first
+            if shade < n < TICK and 0 <= i < W and 0 <= j < H:     # (run off the picture: it goes on)
+                out.append((name, "left" if dx < 0 else "right" if dx > 0 else "up" if dy < 0 else "down", n))
+    return out
 
 
 def find(im, ink):

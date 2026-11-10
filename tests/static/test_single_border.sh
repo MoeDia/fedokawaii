@@ -19,7 +19,7 @@ python3 -B - "$d" <<'TSB_PY'
 import sys
 from PIL import Image, ImageDraw
 d = sys.argv[1]
-def panel(name, bleed=False, inner=False):
+def panel(name, bleed=False, inner=False, tick=False, window=False):
     im = Image.new("RGB", (300, 200), (0x18, 0x17, 0x15))
     g = ImageDraw.Draw(im)
     g.rectangle((50, 20, 249, 179), outline=(0x80, 0x73, 0x5b))
@@ -27,11 +27,23 @@ def panel(name, bleed=False, inner=False):
         g.line((249, 21, 249, 178), fill=(0xe9, 0x91, 0x63))
     if inner:
         g.rectangle((52, 22, 247, 177), outline=(0x2d, 0x25, 0x1e))
+    if tick or window:      # S94.2: a window's border under the frame's top and right, cut 14 px out or running on
+        run = 14 if tick else 45
+        g.line((50 - run, 20, 50, 20), fill=(0xeb, 0x53, 0x24))
+        g.line((249, 179, 249, 179 + run), fill=(0xeb, 0x53, 0x24))
+    g.line((51, 180, 250, 180), fill=(0x14, 0x14, 0x14)); g.line((250, 21, 250, 180), fill=(0x14, 0x14, 0x14))
     im.save(f"{d}/{name}.png")
 panel("one"); panel("bleed", bleed=True); panel("inner", inner=True)
+panel("tick", tick=True); panel("window", window=True)
 TSB_PY
 python3 -B "$REPO/tools/border-check.py" "$d/one.png" --find 80735b >/dev/null && _ok || _no "a single border failed"
 python3 -B "$REPO/tools/border-check.py" "$d/bleed.png" 50 20 200 160 >/dev/null; [[ $? == 1 ]] && _ok || _no "a border showing through passed"
 python3 -B "$REPO/tools/border-check.py" "$d/inner.png" --find 80735b >/dev/null; [[ $? == 1 ]] && _ok || _no "a second line inside passed"
+
+case_ "border-check: a tick out of a corner fails, the window's border running on and the shadow pass"
+python3 -B "$REPO/tools/border-check.py" "$d/tick.png" 50 20 200 160 >"$d/out"; [[ $? == 1 ]] && [[ $(grep -c 'tick 14 px' "$d/out") == 2 ]] \
+  && _ok || _no "a corner tick passed: $(cat "$d/out")"
+python3 -B "$REPO/tools/border-check.py" "$d/window.png" 50 20 200 160 >/dev/null && _ok || _no "a window's border running on failed"
+python3 -B "$REPO/tools/border-check.py" "$d/one.png" 50 20 200 160 >/dev/null && _ok || _no "the frame's shadow read as a tick"
 
 done_
