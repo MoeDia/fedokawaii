@@ -415,3 +415,4 @@ they break.
 | r28-s67d6c1 | dwl offers xdg_toplevel_icon_manager_v1 (icons ignored): foot logs no 'xdg-toplevel-icon' warning | record: headless dwl from the patch, foot's stderr empty and wayland-info lists xdg_toplevel_icon_manager_v1 |
 | r28-s94d | shots for the owner's pick (chess-dark, qs, bar v2) | record: shots for the owner's pick; what they show is held by the rows r28-s94a and r28-s94b |
 | r28-s67d6b | blocked, rolled back: dbus-broker still warns "fr.emersion.mako.service is not named after org.freedesktop.Notifications" (Fedora's mako file); nothing of ours holds | record: two VM proofs red (/tmp/s67d6b/proof-try1.out, proof.out), code reverted |
+| r28-s67d6c6 | the password agent starts with QT_NO_XDG_DESKTOP_PORTAL=1: no "Could not register app ID" from Qt's portal watcher | tests/session/test_autostart.sh "login: the session handed to systemd first, then the display, the theme, the helpers" |

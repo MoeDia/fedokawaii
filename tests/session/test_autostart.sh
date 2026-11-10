@@ -42,7 +42,8 @@ setup() {   # setup [SHELL] — a home with the autostart, every program it star
   stub kawa-state                                  # (what you set, put back: kawa-state restore)
   stub kawa-glass                                  # (the terminal's glass file there before foot: kawa-glass ensure)
   stub kawa-rgb                                    # (a session that died locked: the lights back)
-  daemon lxqt-policykit-agent; mv "$STUBS/lxqt-policykit-agent" "$TMP/root/usr/libexec/"   # (its one place)
+  stub lxqt-policykit-agent "echo \"\${QT_NO_XDG_DESKTOP_PORTAL-unset}\" >\"$TMP/agent-qt\"; trap 'kill \$! 2>/dev/null; exit 0' TERM HUP; \"$TMP/sys/zzz\" 600 & wait \$!"
+  mv "$STUBS/lxqt-policykit-agent" "$TMP/root/usr/libexec/"   # (its one place)
   export WAYLAND_DISPLAY=wayland-1 DISPLAY=:1
 }
 # up — autostart as dwl starts it: setsid, its stdin the status pipe ($TMP/st, fd 6 is dwl's end)
@@ -121,6 +122,7 @@ called "^waybar $"; called "^kawa-panel $"; called "^systemctl --user --no-block
 called "^kawa-display --monitor$"; called "^kawa-rgb unlock$"; called "^kawa-night restore$"; not_called "^gammastep"; called "^lxqt-policykit-agent $"; called "^kawa-drives watch$"; called "^kawa-downloads watch$"; called "^kawa-browser --warm$"
 called "^swayidle -w timeout 900 kawa-idle away resume kawa-idle back timeout 1800 kawa-idle dark resume kawa-idle back; kawa-lock --screens on after-resume kawa-lock --resumed before-sleep kawa-lock --now$"
 called "^kawa-clipkeep $"; not_called "^notify-send"
+eq "$(cat "$TMP/agent-qt")" 1 "the password agent starts without the desktop portal (Qt's empty app id)"
 for d in waybar kawa-panel foot udiskie wl-paste swayidle kawa-dwlstatus kawa-clipkeep; do eq "$(running "$d")" 1 "one $d"; done
 [[ ! -e $XDG_RUNTIME_DIR/dwl-bar/OLD ]] && _ok || _no "the last session's bar state was kept"
 case_ "dwl's status reaches the bar (one monitor)$n"
