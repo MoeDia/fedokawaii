@@ -63,7 +63,9 @@ for mood in dark light; do
   shot "$mood-2-empty"
   word nope; shot "$mood-3-typed"; key KEY_ENTER; sleep 0.6; shot "$mood-4-wrong"; sleep 2
   same && say ok "$mood: a wrong word, still locked" || say red "$mood: a wrong word ended the lock"
-  key KEY_CAPSLOCK; sleep 0.8; shot "$mood-5-caps"; key KEY_CAPSLOCK; sleep 0.8; shot "$mood-6-capsoff"
+  key KEY_CAPSLOCK; sleep 0.8; shot "$mood-5-caps"; word "$pw"; key KEY_ENTER; sleep 2.5   # (Caps on: the right word in capitals is refused)
+  same && say ok "$mood: Caps Lock on, the word in capitals refused" || say red "$mood: Caps Lock on, the capitals opened or ended the lock"
+  key KEY_CAPSLOCK; sleep 0.8; shot "$mood-6-capsoff"
   [[ $mood == dark ]] && { sleep 1; run 'pkill -INT -x wf-recorder' >>"$out/vm.log" 2>&1; }
   sleep 8; s=$(run "$E sh -c 'cat \$XDG_RUNTIME_DIR/kawa-screens'" 2>/dev/null)
   [[ $s == off* ]] && say ok "$mood: the screens dark after 5 s still" || say red "$mood: the screens not dark after 8 s (kawa-screens: ${s:-none})"

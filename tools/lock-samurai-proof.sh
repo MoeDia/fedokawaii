@@ -7,6 +7,8 @@
 # (6 moments) to look at. (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
 #   bash tools/lock-samurai-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
 #   bash tools/lock-samurai-proof.sh light /dev/shm/lk2/light
+#   MEASURE=1 bash tools/lock-samurai-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
+#     tools/framestat.py) and cpu: gtklock's CPU ms over 5 s untouched and over the typing (r28 s79d)
 set -eu
 mood=$1
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -74,38 +76,46 @@ chmod +x "$W/bin/kawa-lock"
 
 cat >"$W/play.sh" <<'PLAY_EOF'
 #!/bin/bash
-W=$1 repo=$2
+W=$1 repo=$2 measure=$3
+ms() { awk '{print ($14 + $15) * 1000 / '"$(getconf CLK_TCK)"'}' "/proc/$1/stat"; }
 wlr-randr --output HEADLESS-1 --custom-mode 1920x1080@144Hz
 LD_PRELOAD=$W/mod/pam.so LANGUAGE=fk KAWA_LOCK_ART=$W/art gtklock -s "$W/gtklock.css" -x "$repo/configs/home/.config/fedokawaii/lock.ui" \
   -m "$W/mod/kawa-lockmod" -m "$W/mod/enter.so" >"$W/gtklock.log" 2>&1 &
 g=$!
 sleep 1.5
+if [[ -n $measure ]]; then
+  a=$(ms "$g"); sleep 5; b=$(ms "$g"); echo "idle5s_ms $((${b%.*} - ${a%.*}))" >"$W/cpu"
+else
 wf-recorder -y -o HEADLESS-1 -c libx264rgb -p crf=0 -p preset=ultrafast -f "$W/rec.mkv" >"$W/rec.log" 2>&1 &
 r=$!
+fi
 sleep 3
+a=$(ms "$g")
 { sleep 1; echo "L 2"; sleep 1; echo "L 0"; sleep .3; } | vkbd; sleep .5
 wtype -s 1000 -d 160 -- "abcdef"; sleep .6
 wtype -k BackSpace; sleep .3; wtype -k BackSpace; sleep .5
 wtype -d 110 -- "gh"; sleep .3
 wtype -k Return; sleep 2
 wtype -d 160 -- "rightword"; sleep .4
+b=$(ms "$g"); echo "typing_ms $((${b%.*} - ${a%.*}))" >>"$W/cpu"
 wtype -k Return
 wait "$g"; echo "gtklock rc $?" >"$W/rc"
 sleep .5
-kill -INT "$r"; wait "$r"
+[[ -n $measure ]] || { kill -INT "$r"; wait "$r"; }
 PLAY_EOF
 
 set +e
 env -i HOME="$W/home" USER="$USER" LOGNAME="$USER" PATH="$W/bin:/usr/local/bin:/usr/bin" XDG_RUNTIME_DIR="$W/run" \
   DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent WLR_BACKENDS=headless WLR_RENDERER=gles2 WLR_LIBINPUT_NO_DEVICES=1 \
   WLR_HEADLESS_OUTPUTS=1 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 XDG_CONFIG_HOME="$W/home/.config" \
-  timeout -k 3 60 dwl -s "bash $W/play.sh $W $repo; touch $W/done" >"$W/dwl.log" 2>&1 &
+  ${MEASURE:+DWL_FRAMELOG=$W/frames.log} timeout -k 3 60 dwl -s "bash $W/play.sh $W $repo ${MEASURE:-''}; touch $W/done" >"$W/dwl.log" 2>&1 &
 d=$!
 until [[ -e $W/done ]] || ! kill -0 "$d" 2>/dev/null; do sleep .2; done
 kill "$d" 2>/dev/null
 wait "$d"
 set -e
 cat "$W/rc"
+[[ -z ${MEASURE:-} ]] || { cat "$W/cpu"; python3 -B "$repo/tools/framestat.py" "$W/frames.log" --hz 144; exit; }
 ffmpeg -nostdin -loglevel error -i "$W/rec.mkv" -fps_mode passthrough "$W/frames/%05d.png"
 ffprobe -loglevel error -select_streams v -show_entries packet=pts_time -of csv=p=0 "$W/rec.mkv" | tr -d , >"$W/times.txt"
 python3 -B - "$W" <<'SHEET_EOF'

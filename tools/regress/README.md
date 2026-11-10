@@ -430,3 +430,4 @@ they break.
 | r28-s85b | the lock's minimal wallpaper (S85): the case at the edges, a soft OKLab vignette, a static grain under 2 % L, faint washi fibres in the light; no pattern or motion; the greeter the same | tests/look/test_lock.sh "the Game Boy's 4 shades (LK-2)" · record: build-lk2.py --look, frame:wall 1.18 dark, 9.3 light |
 | r28-s90g | every ledger id with a behaviour has a row here | record: python3 -IB tools/regress/items.py check said "the list is whole", ledger s90g 23:40 Tue 10 Nov |
 | r28-s91a2 | kawa-typing's Home and Result: the faint outline board and the finger line, no hands, no filled keyboard | record: tests/content/test_typing.sh 126 passed 0 failed (Stage geometry case), ledger s91a2 Tue 10 Nov |
+| r28-s79d | the lock measured (MEASURE=1: CPU idle/typing, frames at 144 Hz) and the VM proof with a Caps check (capitals refused) | tools/lock-vm-proof.sh · record: MEASURE=1 tools/lock-samurai-proof.sh dark/light |
