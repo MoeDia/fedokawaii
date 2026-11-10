@@ -486,7 +486,11 @@ s90	Tue 10	split	S90 (inbox): quick settings lights (RGB) and sound/share-sound 
 s90a	Tue 10	done	S90.1: quick settings lights + share-sound rows missing from now2-qs-*	Tue 10 Nov 17:16	never dropped: the kit shot at 2 s before kawa-quick --state answered (3 s timeout on kawa-brightness --level); kit waits 4.5 s; hi/s90-qs-{dark,light}(-2x).png show both rows. The PC's installed kawa-quick predates them (no apply in r28): they show after the next apply	opus
 s90b	Tue 10	done	S90.2: Learning: render [[Key]] as the h2 key-cap style in every lesson; a check failing on raw [[..]] on screen	17:21	inline() draws [[Key]] as the keycap tiles; learn_walk flags raw markup; real lessons walked	opus
 s90c	Tue 10	done	S90.3: chess game reachable by keys? kit or app; fix; full game by keys in a pty test	Tue 10 Nov 17:46	the app was fine (s87b's kit pass never drove the game): today's game 1 opens with Down+Enter; test_chess S90.3: a free game to mate by arrows+Enter only, every move taken (lost 0); test_chess 14/0	opus
-s90d	Tue 10	now	S90.4: Learning Start screen (today's one step big) and weekly report (pixel week calendar, belt, badges) in the chess/typing frames, header art, meters			opus
+s94a	Tue 10	done	S94.1: chess dark: black men on lacquer squares >=3:1 silhouette contrast (1 px light rim or lift square); every piece on every square both modes in a test	Tue 10 Nov 18:08	rim b_r/w_r on urushi (silhouette px only, whole art px); test: every man x square x mood >=3:1 (was 1.08/1.05)	opus
+s94b	Tue 10	now	S94.2: quick settings stray border ticks (top-left horizontal, bottom-right vertical, jump-qs-*-2x); border-check.py over every menu/popup/notice/power menu + corner-tick case			opus
+s94c	Tue 10	todo	S94.3: bar AM/PM clearly mauve yet quiet, measured both modes			sonnet
+s94d	Tue 10	todo	S94.4: re-shoot jump-chess-dark, jump-qs-*, jump-bar-* as *-v2.png; SHOTS READY 3b on the pulse's first line			sonnet
+s90d	Tue 10	todo	S90.4: Learning Start screen (today's one step big) and weekly report (pixel week calendar, belt, badges) in the chess/typing frames, header art, meters			opus
 s90e	Tue 10	todo	S90.5: typing wpm/accuracy correct on a human-speed pty run (hands/keyboard check moot: S91 removed them)			sonnet
 s90f	Tue 10	todo	S90.6: re-shoot the five learn-* screens 1080p lossless + 2x (after s90b-e)			sonnet
 s90g	Tue 10	todo	regress README: rows for the r28-s48* ids items.py check lists (no row)		found in s90c	haiku

@@ -75,6 +75,8 @@ class Art:
         self.faces = _read_blocks(self.folder / "faces.txt")
         self._men = {}
         self._tex = {}
+        self._rims = {}
+        self._dark = {self.index["sq_d"], self.index["ls_d"]}
 
     def ink(self, name):
         return self.index[name]
@@ -88,6 +90,32 @@ class Art:
             inks = {c: self.index[f"{side}_{c}"] for c in "ofldt"}
             sp = self._men[key] = Sprite(self.drawings[KINDS[piece & 7]], inks).scaled(s)
         return sp
+
+    def put(self, cv, piece, s, x, y, fall=0):
+        """A man stamped on cv at x, y (a toppling king at fall): his outline pixels that lie on a dark square
+        (urushi, or its last-move wash) take his rim, b_r or w_r (S94: iron on urushi read 1.1:1), pixel by pixel,
+        so a man sliding across the board keeps his rim on exactly the dark squares under him. By daylight the
+        rim is the outline's own ink."""
+        sp = self.fallen(piece, fall, s) if fall else self.man(piece, s)
+        side = "b" if piece & 8 else "w"
+        key = (piece, s, fall)
+        pts = self._rims.get(key)
+        if pts is None:
+            o = self.index[side + "_o"]
+            ink = {(dx + k, dy): b for dy, runs in sp.rows for dx, data in runs for k, b in enumerate(data)}
+            # the silhouette only: outline art pixels beside the air, not the drawn lines inside him (a knight's
+            # mane); n, an art pixel (the 20 × 20 drawing doubled into the grid, then scaled)
+            n = 2 * s
+            pts = self._rims[key] = [(x, y) for (x, y), b in ink.items() if b == o and any(
+                (x + dx, y + dy) not in ink for dx, dy in ((n, 0), (-n, 0), (0, n), (0, -n)))]
+        px, W, H = cv.px, cv.w, cv.h
+        dark = self._dark
+        hit = [(x + dx) + (y + dy) * W for dx, dy in pts
+               if 0 <= x + dx < W and 0 <= y + dy < H and px[(x + dx) + (y + dy) * W] in dark]
+        cv.stamp(sp, x, y)
+        rim = self.index[side + "_r"]
+        for i in hit:
+            px[i] = rim
 
     def face(self, name):
         """A face of the ladder as a canvas of its own, 40 × 40; None if it was never drawn."""
@@ -352,10 +380,8 @@ class BoardView:
         if "dot" in marks and not p:
             self._dot(x, y, i["dot_l"] if light else i["dot_d"], 10)
         fall = next((int(m[4:]) for m in marks if m.startswith("fall")), 0)
-        if p and fall:
-            cv.stamp(art.fallen(p, fall, s), x, y)
-        elif p:
-            cv.stamp(art.man(p, s), x, y)
+        if p:
+            art.put(cv, p, s, x, y, fall)
         for name in ("take", "sel", "cur", "hint", "warn", "good", "bad"):
             if name in marks:
                 getattr(self, "_m_" + name)(x, y)
@@ -484,7 +510,7 @@ class BoardView:
         fx1 = min(self.size, -(-x1 // self.cw) * self.cw)
         fy1 = min(self.size, -(-y1 // self.ch) * self.ch)
         part = ground.crop(fx0, fy0, fx1 - fx0, fy1 - fy0)
-        part.stamp(self.art.man(piece, self.s), x - fx0, y - fy0)
+        self.art.put(part, piece, self.s, x - fx0, y - fy0)
         return fx0, fy0, part.sixel(palette)
 
 

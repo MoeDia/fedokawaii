@@ -506,7 +506,7 @@ class App:
         fx1, fy1 = min(v.size, -(-x1 // cw) * cw), min(v.size, -(-y1 // ch) * ch)
         part = an.ground.crop(fx0, fy0, fx1 - fx0, fy1 - fy0)
         for (piece, _a, _b), (x, y) in zip(an.parts, places, strict=True):
-            part.stamp(v.art.man(piece, v.s), x - fx0, y - fy0)
+            v.art.put(part, piece, v.s, x - fx0, y - fy0)
         return [(fx0, fy0, part.sixel(self.palette()))]
 
     # ── a man held by the pointer ─────────────────────────────────────────────────────────────

@@ -464,6 +464,58 @@ print(tinted, repr(words), own, tile, last, stack)
 PY
 )" "True ' b  the rook  5 min ' True True True True"
 
+case_ "every man on every square, both moods, plain and last-move: his silhouette reads 3:1 on the square within one art pixel (S94: iron on urushi, and the bone queen's crown points, read 1.1:1)"
+eq "$(py <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from chess_lib import LIB
+from art import Art, BoardView, GRID
+art = Art(LIB.parent.parent.parent / "share/fedokawaii/chess")
+hexes = {}
+for line in (LIB.parent.parent.parent / "share/fedokawaii/chess/inks.txt").read_text().splitlines():
+    if line and not line.startswith("#"):
+        n, d, l = line.split()
+        hexes[art.index[n]] = {"dark": d, "light": l}
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+def ratio(a, b):
+    a, b = sorted((lum(a), lum(b)))
+    return (b + 0.05) / (a + 0.05)
+worst = {}
+for mood in ("dark", "light"):
+    for piece in [k | c for c in (0, 8) for k in range(1, 7)]:
+        for last in (False, True):
+            v = BoardView(art, 1, mood, 10, 20)
+            v.coords = False
+            v.set(board=[piece] * 64, marks={sq: {"last"} for sq in range(64)} if last else {})
+            v.repaint()
+            px, W = v.cv.px, v.cv.w
+            for sq in range(64):
+                x0, y0 = v.origin(sq)
+                g = px[y0 * W + x0]
+                gh = hexes[g][mood]
+                low = 99.0
+                for y in range(y0, y0 + GRID):
+                    for x in range(x0, x0 + GRID):
+                        i = px[y * W + x]
+                        if i == g:
+                            continue
+                        nb = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+                        if not any(px[yy * W + xx] == g for xx, yy in nb):
+                            continue
+                        # one art pixel in: the 40-grid doubles the 20 × 20 drawing, so two grid pixels each way
+                        inner = [px[(y + dy * n) * W + x + dx * n] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                                 for n in (1, 2, 3) if x0 <= x + dx * n < x0 + GRID and y0 <= y + dy * n < y0 + GRID
+                                 and px[(y + dy * n) * W + x + dx * n] != g]
+                        low = min(low, max([ratio(hexes[i][mood], gh)] + [ratio(hexes[j][mood], gh) for j in inner]))
+                k = (mood, "b" if piece & 8 else "w")
+                worst[k] = min(worst.get(k, 99.0), low)
+print(*(f"{m}-{c}" for (m, c), r in sorted(worst.items()) if r >= 3.0), *(f"{m}-{c}:{r:.2f}" for (m, c), r in sorted(worst.items()) if r < 3.0))
+PY
+)" "dark-b dark-w light-b light-w"
+
 if [[ -n $REAL_SF ]]; then
   case_ "against the real Stockfish, levels from the first to the strong: legal games, PGNs Stockfish replays to the same position"
   eq "$(python3 -I -B "$C/chess_games.py" "$CHESS_TMP/k" "$REAL_SF" 5 2>&1 | tail -1)" "games 5 replayed 5 crash ''"

@@ -34,6 +34,15 @@ def toward(base, ink, ratio):
     raise SystemExit(f"build-chess-inks: {ink} never reaches {ratio}:1 on {base}")
 
 
+def rim(base, ink, o):
+    """base mixed toward ink, the least that reads 3:1 on the dark square and on its last-move wash."""
+    for i in range(101):
+        c = mix(base, ink, i / 100)
+        if min(wada.contrast(c, o["sq_d"]), wada.contrast(c, o["ls_d"])) >= 3.0:
+            return c
+    raise SystemExit(f"build-chess-inks: {ink} never reaches 3:1 on the dark square")
+
+
 def inks(p, mood):
     """p: the mood's palette (tools/wada-palette.py dark() or light())."""
     o = {}
@@ -100,6 +109,11 @@ def inks(p, mood):
         o["b_f"] = mix("Black", "Pale Raw Umber", 0.62)
         o["b_l"] = mix("Pale Raw Umber", "Neutral Gray", 0.62)
         o["b_d"] = mix("Black", "Pale Raw Umber", 0.4)
+        # the rims (S94): a man's outline where it lies on the urushi square (iron on urushi read 1.1:1, and the bone
+        # queen's outline-only crown points with it): iron's fill lifted toward his light, bone's outline toward his
+        # shade, the least that reads 3:1 on the square and on its last-move wash
+        o["b_r"] = rim(o["b_f"], o["b_l"], o)
+        o["w_r"] = rim(o["w_o"], o["w_d"], o)
     else:
         o["w_o"] = mix("Deep Slate Green", "Black", 0.5)
         o["w_f"] = mix("Sulpher Yellow", "White", 0.72)
@@ -109,6 +123,7 @@ def inks(p, mood):
         o["b_f"] = mix("Black", "Deep Slate Green", 0.55)
         o["b_l"] = mix("Deep Slate Green", "Neutral Gray", 0.45)
         o["b_d"] = mix("Black", "Deep Slate Green", 0.2)
+        o["b_r"], o["w_r"] = o["b_o"], o["w_o"]
     o["w_t"], o["b_t"] = o["w_f"], o["b_l"]
     # the faces of the ladder (faces.txt): the same in both moods, they are the opponents, not the room
     o["face_o"] = mix("Black", "Vandyke Brown", 0.05)
