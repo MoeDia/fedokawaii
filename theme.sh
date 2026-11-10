@@ -498,8 +498,10 @@ boot_and_console() {
   # (grub-mkfont 2.12 --no-hinting -s N -n Sumi -r 0x20-0x7E,0xA0-0xFF,0x2010-0x2026, from
   # configs/setup/fonts/SumiUI.ttf); GRUB names it "Sumi Regular N"
   cp "$REPO_DIR/art/grub/sumi-$FS.pf2" "$GT/sumi.pf2"
-  BW=$((560 * GS)) BH=$((124 * GS))          # the menu box: room for Fedora's entry names (68 letters;
-                                             # setup keeps no rescue entry), five rows of 24 tall
+  BW=$((560 * GS)) BH=$((112 * GS + 2))      # the menu box: room for Fedora's entry names (68 letters;
+                                             # setup keeps no rescue entry) and four rows of 24 (two kernels
+                                             # while an update runs, the snapshots, the firmware's settings)
+                                             # between 8·GS of air and the 1 px border, both ends
   {
     printf '# /boot/grub2/themes/sumi/theme.txt — written by theme.sh for a %s screen;\n' "$MODE"
     printf '# re-run theme.sh after changing monitors.\n'
@@ -514,9 +516,11 @@ boot_and_console() {
     printf '    item_height = %d item_padding = %d item_spacing = 0\n' $((24 * GS)) $((8 * GS))
     printf '    item_icon_space = 0 icon_width = 0 icon_height = 0\n    scrollbar = false\n}\n'
     printf '+ progress_bar {\n    id = "__timeout__"\n    left = 50%%-%d top = 50%%+%d width = %d height = %d\n' \
-      $((BW / 2)) $((BH / 2 + 4 * GS - 1)) "$BW" "$PH"
+      $((BW / 2)) $((BH / 2 + 4 * GS)) "$BW" "$PH"
     printf '    bar_style = "bar_*.png" highlight_style = "hl_*.png"\n}\n'
-    printf '+ label {\n    left = 0 top = 50%%+%d width = 100%% align = "center"\n' $((BH / 2 + 18 * GS))   # (below the bar's box)
+    # (below the bar's box; GS/2 px right: GRUB centres the words' advance, and the last e's
+    # GS px of air after its ink would put the ink left of the middle)
+    printf '+ label {\n    left = %d top = 50%%+%d width = 100%% align = "center"\n' $((GS / 2)) $((BH / 2 + 18 * GS))
     printf '    font = "Sumi Regular %d" color = "#%s"\n' "$FS" "$INK_FAINT"
     printf '    text = "enter  boot     e  edit     c  console"\n}\n'
   } >"$GT/theme.txt"
