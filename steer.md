@@ -1197,3 +1197,8 @@ The owner (00:23): "make the prompt super simple and classy using the skull logo
    - the bar, dark and light;
    - the prompt, dark and light, showing three lines: an ordinary command, a failed command, and one inside a git repo with changes.
    Post them as img/hi/s97-bar-{dark,light}.png and img/hi/s97-prompt-{dark,light}.png with captions, and put "SHOTS READY 4" on the pulse's first line. Do this next, before the rest of the S95 list.
+
+## S98 2026-11-11 01:06 (hurry: his words)
+The owner (01:04): "hurry up a little; use a bit more tokens if needed."
+1. Start S96+S97 (the skull on the bar and in the prompt, and the SHOTS READY 4 shots) NOW, in a second lane next to s82a. Don't wait for s82a to end. Opus may judge the skull design (S70.1).
+2. From now until FINAL REPORT, keep two lanes busy whenever two rows are ready and don't share a VM. Spending more tokens is allowed, within S70.1's model split.
