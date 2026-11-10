@@ -3,12 +3,16 @@
 30 minutes together (Super+U → learning → lessons; the launcher's Lessons). A window of its own, tiled, so
 what a lesson asks you to type goes in the terminal next to it (Super+Enter). docs/design-system.md §7.
 
-    kawa-learn            the day: today's pair, how far, what comes next
+    kawa-learn            the learning room: where you were last, else its list (start, the lessons,
+                          the review, chess, typing, the week, the concept map)
     kawa-learn ID         that lesson
     kawa-learn --text [ID] [--cols N]  a lesson as plain text: today's next, or that one (a text
                           console: fedokawaii learn); on a terminal, in less, then its check
     kawa-learn --place    how far you are, a line of words (and the file Super+U's row reads)
 
+The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r c t w m), q closes; Esc
+from anything comes back to it. Super+Q at any point, and the next start is where you were (chess
+and typing keep their own place). A window under 40 × 10 says so and waits for more room.
 The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next one waits for its date).
 A lesson: ↑ ↓ the wheel, Space a page, Enter a page and at its end the check; a check passed stamps
 the lesson, Enter then goes on; ← → the other of the pair; s its answer; Esc back.
@@ -17,7 +21,7 @@ m the concept map, a the week and the rank, e the explain-it-back note of the le
 (~/notes/explain-ID.md, a checklist, opened in $EDITOR). Spaced as docs/lesson-standard.md says.
 The source: docs/lessons, its format and the record's in lib/lessons.py, both in the toolkit
 ($KAWA_TOOLKIT; $KAWA_LEARN another folder of lessons). Kept: ~/.local/state/fedokawaii/days (the
-record), learn.at (where you stopped), learn.place (Super+U's row), reviews (every answer of the review).
+record), learn.at (where you stopped), learn.screen (the room's part you were in), learn.place (Super+U's row), reviews (every answer of the review).
 Exit 0 · 1 the lessons cannot be read (said) · 2 misuse."""
 import math
 import os
@@ -51,6 +55,8 @@ LIST_MIN = 46       # the list's columns at least, where a pane beside it is dra
 BLOCK = LIST_MIN + 3 + PANE + 14   # list and pane together at most: wider, they stay centred
 SEAL_ROWS = 3       # the stamp at a lesson's end: its terminal rows (a 56 px seal, 60 px with its thump)
 SEAL_COLS = 8
+MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks for more
+ROOM_W = 60         # the room's list at most
 UNROLL = 0.30       # a lesson opening, seconds (§11: a scroll, 300)
 
 # the inks: foot's palette past the sixteen (screen.sh), so a theme switch reaches every open page
@@ -965,7 +971,7 @@ class App:
         self.seals = read_seals()
         self.colours = theme_colours()
         self.term = Term()
-        self.screen = "day"
+        self.screen = "home"
         self.day = None
         self.cursor = None
         self.hits = {}
@@ -984,6 +990,9 @@ class App:
         self.mouse = None
         self.pane_seal = None
         self.rv = None
+        self.at = 0             # the room's row under the cursor
+        self.back = "home"      # where Esc from an aside goes
+        self.kept = None        # the part learn.screen says
         self.go_day(self.last_day())
 
     def icon(self, name):
@@ -1152,8 +1161,10 @@ class App:
         if isinstance(k, tuple):
             return self.mouse_day(k)
         pair = self.course.pair(self.day)
-        if k in ("q", "esc", "quit"):
+        if k in ("q", "quit"):
             self.running = False
+        elif k == "esc":
+            self.go_home()
         elif k in ("j", "down", "k", "up", "tab", "btab"):
             self.cursor = pair[0 if self.cursor is pair[-1] else -1]
         elif k in ("g", "home"):
@@ -1167,11 +1178,11 @@ class App:
         elif k == "enter":
             self.open_lesson(self.cursor)
         elif k == "r":
-            self.go_aside("review")
+            self.go_aside("review", "day")
         elif k == "m":
-            self.go_aside("map")
+            self.go_aside("map", "day")
         elif k == "a":
-            self.go_aside("about")
+            self.go_aside("about", "day")
         elif k == "e":
             self.explain(self.cursor)
         return None
@@ -1493,23 +1504,176 @@ class App:
             self.to_block(block)
 
     def draw(self):
-        if self.screen == "day":
+        self.keep()
+        if self.term.cols < MIN_COLS or self.term.rows < MIN_ROWS:
+            self.draw_small()
+        elif self.screen == "home":
+            self.draw_home()
+        elif self.screen == "day":
             self.draw_day()
         elif self.screen in ("review", "map", "about"):
             self.draw_aside()
         else:
             self.draw_page()
 
+    # ── the room: everything of learning, one list (S63.A.1) ─────────────────────────────
+    def rooms(self):
+        """(key, icon, name, value) of the room's rows, in their order"""
+        c = self.course
+        n = c.next_lesson()
+        done, total = self.days_done()
+        due = len(c.due())
+        belt, _ = review.rank(c.done, c.reviews())
+        return [("s", "READ", "start", n["title"] if n else "today's pair is done"),
+                ("l", "MORTARBOARD", "lessons", f"{done} of {total} days"),
+                ("r", "SEAL", "review", f"{due} due" if due else "nothing due"),
+                ("c", "KNIGHT", "chess", ""),
+                ("t", "KEYCAP", "typing", ""),
+                ("w", "CALENDAR", "the week", belt),
+                ("m", "SPROUT", "concept map", "")]
+
+    def go_home(self):
+        self.screen = "home"
+        self.term.wiped = True
+        self.seal_drawn = None
+        self.rv = None
+        self.term.write("\x1b]2;learning\x1b\\")
+
+    def keep(self, part=None):
+        """learn.screen: the part to come back to after Super+Q (a lesson's place is learn.at's)"""
+        part = part or self.screen
+        if part != self.kept:
+            self.kept = part
+            write_file(os.path.join(STATE, "learn.screen"), part + "\n")
+
+    def resume(self):
+        try:
+            with open(os.path.join(STATE, "learn.screen"), encoding="utf-8") as f:
+                part = f.read().strip()
+        except OSError:
+            part = "home"
+        where, _ = self.course.where()
+        if part == "page" and where:
+            self.open_lesson(self.course.by_id[where])
+        elif part == "day":
+            self.screen = "day"
+        elif part in ("review", "map", "about"):
+            self.go_aside(part)
+        elif part in ("chess", "typing"):
+            self.go_home()
+            self.at = 3 if part == "chess" else 4
+            self.play(part)
+
+    def play(self, part):
+        """chess or typing in this terminal, the room waiting; their own place is their own"""
+        self.keep(part)
+        self.term.__exit__()
+        try:
+            subprocess.run([HOME + "/.local/bin/kawa-" + part], check=False)
+        except OSError:
+            pass
+        if not self.running:            # (Super+Q while it ran: the next start goes back into it)
+            return
+        self.term.__enter__()
+        self.resize()
+        self.go_home()
+
+    def draw_home(self):
+        rows = self.term.rows
+        w = min(ROOM_W, self.term.cols - 4)
+        x0 = 2 + (self.term.cols - 4 - w) // 2
+        lines = [[] for _ in range(rows)]
+
+        def put(r, col, runs):
+            if 0 <= r < rows:
+                lines[r].append((" " * col, ""))
+                lines[r].extend(runs)
+
+        done, total = self.days_done()
+        self.heading_row(put, 1, x0, w, "MORTARBOARD", "learning", f"day {min(done + 1, total)} of {total}")
+        self.hits = {}
+        for i, (key, icon, name, value) in enumerate(self.rooms()):
+            self.hits[3 + i] = i
+            room = w - 9 - cols(name) - 3
+            # (the value, cut at a word to what is left; nothing in its place)
+            value = plain(wrap([(value, "")], max(1, room))[0]) if cols(value) > room else value
+            pad = " " * max(2, w - 7 - cols(name) - cols(value))
+            if i == self.at:
+                s = mix(SELECT, ON_SELECT)
+                runs = [(" ", s), (key, s), ("    ", s), (self.icon(icon), s), ("  ", s), (name, s), (pad, s), (value, s), (" ", s)]
+                put(3 + i, x0 - 1, runs)
+            else:
+                put(3 + i, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, ""),
+                                (pad, ""), (value, MUTED)])
+        foot = [("enter", ""), ("  ", ""), ("open", MUTED), ("    ", ""), ("q", ""), ("  ", ""), ("close", MUTED)]
+        put(rows - 2, x0, foot)
+        self.term.write("\x1b[?1000;1003;1006l")
+        self.show([ansi(x) for x in lines], None, False, "\x1b[?25l")
+
+    def key_home(self, k):
+        if isinstance(k, tuple):
+            return
+        rooms = self.rooms()
+        keys = [r[0] for r in rooms]
+        if k in ("q", "esc", "quit"):
+            self.running = False
+            return
+        if k in ("j", "down", "tab"):
+            self.at = (self.at + 1) % len(rooms)
+        elif k in ("k", "up", "btab"):
+            self.at = (self.at - 1) % len(rooms)
+        elif k in ("g", "home"):
+            self.at = 0
+        elif k in ("G", "end"):
+            self.at = len(rooms) - 1
+        elif k == "enter" or k in keys:
+            if k in keys:
+                self.at = keys.index(k)
+            self.enter_room(rooms[self.at][0])
+
+    def enter_room(self, key):
+        if key == "s":
+            n = self.course.next_lesson()
+            if n:
+                self.open_lesson(n)
+            else:
+                self.screen = "day"
+                self.go_day(self.last_day())
+                self.term.wiped = True
+        elif key == "l":
+            self.screen = "day"
+            self.term.wiped = True
+            self.term.write("\x1b]2;lessons\x1b\\")
+        elif key in ("c", "t"):
+            self.play("chess" if key == "c" else "typing")
+        else:
+            self.go_aside({"r": "review", "w": "about", "m": "map"}[key])
+
+    def draw_small(self):
+        """a window under the room's least: said, in the room's inks, centred, nothing else"""
+        rows, c = self.term.rows, self.term.cols
+        w = max(1, c - 2)
+        text = (wrap([(self.icon("SHRINK"), ACCENT_TEXT), ("  ", ""), ("make the window bigger", STRONG)], w)
+                + wrap([(f"{c} × {rows} now, {MIN_COLS} × {MIN_ROWS} at least", MUTED)], w))
+        top = max(0, (rows - len(text)) // 2)
+        lines = [""] * rows
+        for i, runs in enumerate(text[:rows]):
+            lines[top + i if top + i < rows else i] = " " * max(0, (c - run_cols(runs)) // 2) + ansi(runs)
+        self.term.write("\x1b[?1000;1003;1006l")
+        self.seal_drawn = None
+        self.term.draw(lines, "\x1b[?25l")
+
     # ── the review, the map, the week (sb03b) ────────────────────────────────────────────
-    def go_aside(self, screen):
+    def go_aside(self, screen, back="home"):
         self.screen = screen
+        self.back = back
         self.term.wiped = True
         self.seal_drawn = None
         if screen == "review":
             self.rv = {"cards": self.course.due(), "i": 0, "shown": False, "right": 0, "wrong": 0}
 
     def leave_aside(self):
-        self.screen = "day"
+        self.screen = self.back
         self.term.wiped = True
         self.rv = None
 
@@ -1583,7 +1747,10 @@ class App:
     def key_aside(self, k):
         if isinstance(k, tuple):
             return
-        if k in ("q", "esc", "quit") or (k == "enter" and self.screen != "review"):
+        if k == "quit":
+            self.running = False
+            return
+        if k in ("q", "esc") or (k == "enter" and self.screen != "review"):
             self.leave_aside()
             return
         rv = self.rv
@@ -1609,6 +1776,9 @@ class App:
             self.resize()
             if start:
                 self.open_lesson(start)
+            else:
+                self.screen = "home"
+                self.resume()
             self.course.write_place()
             size = (self.term.rows, self.term.cols)
             while self.running:
@@ -1640,6 +1810,11 @@ class App:
                         if isinstance(k, tuple) and k[0] == "theme":
                             self.colours = theme_colours()
                             self.seal_drawn = None
+                        elif self.term.cols < MIN_COLS or self.term.rows < MIN_ROWS:
+                            if k == "quit" or k == "q":
+                                self.running = False
+                        elif self.screen == "home":
+                            self.key_home(k)
                         elif self.screen == "day":
                             self.key_day(k)
                         elif self.screen != "page":

@@ -7,7 +7,7 @@ sandbox
 export PATH=$REPO/bin:$PATH KAWA_TOOLKIT=$REPO
 ST=$XDG_STATE_HOME/fedokawaii
 L=$TMP/course
-pty() { python3 -B -I "$C/learn_pty.py" "$@"; }
+pty() { rm -f "$ST/learn.screen"; python3 -B -I "$C/learn_pty.py" "$@"; }
 screens() { sed -n '/^--- screen/,$p'; }
 . <(awk '/^one_(ask|run|std2)\(\)/{p=1} p{print} /^}/{p=0}' "$C/test_lessons.sh")
 mkdir -p "$L" "$ST" "$HOME/notes"
@@ -30,12 +30,12 @@ rm "$ST/reviews"; pty 118x40 r ' ' n >/dev/null; has "$(cat "$ST/reviews")" "std
 
 case_ "the map lists every lesson with its state; the week page names the rank and the science"
 s=$(pty 118x40 m '!dump' | screens); has "$s" "concept map"; has "$s" "practising"; has "$s" "done"
-s=$(pty 118x40 a '!dump' | screens); has "$s" "this week"; has "$s" "yellow belt"; has "$s" "Cepeda"
+s=$(pty 118x40 w '!dump' | screens); has "$s" "this week"; has "$s" "yellow belt"; has "$s" "Cepeda"
 
 case_ "the explain-it-back note: made for a lesson done, never over his words, none for one not done"
-rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"
-for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"; pty 118x40 e >/dev/null; has "$(cat "$HOME/notes/explain-panel2.md")" "- [ ] I wrote it"
-echo mine >>"$HOME/notes/explain-panel2.md"; pty 118x40 e >/dev/null; has "$(cat "$HOME/notes/explain-panel2.md")" "mine"
+rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 l e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"
+for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"; pty 118x40 l e >/dev/null; has "$(cat "$HOME/notes/explain-panel2.md")" "- [ ] I wrote it"
+echo mine >>"$HOME/notes/explain-panel2.md"; pty 118x40 l e >/dev/null; has "$(cat "$HOME/notes/explain-panel2.md")" "mine"
 
 case_ "small windows: every screen resized to 9x5 and 40x12 puts nothing over the edge and falls over nowhere"
 for k in r m a; do
