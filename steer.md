@@ -1113,3 +1113,37 @@ Claude looked at the SHOTS READY 2 images. Fix these:
    - The Start screen and the weekly report are plain text lists. Give them the same pixel-art frames, header art, meters and badges as chess and typing, so the whole app feels like one game: Start shows today's one step big and clear; the report shows the week as a small pixel calendar, the belt, and badges earned.
    - Typing: check the hands and keyboard line up to the pixel at 1080p, and that the wpm and accuracy read correctly on a human-speed pty run.
    - Then re-shoot the five learn-* screens (1080p, lossless, plus 2×) for the final report.
+
+## S91 2026-11-10 14:30 (his verdict on the S87 shots; HIGH EFFORT, opus judging the design (S70.1); do this before s57)
+The owner (14:26):
+1. Typing: "I don't like the hands or the keyboard looks. Discard this design; do something more minimal, polished and classy."
+   - No hands, and no big drawn keyboard.
+   - The text sits in one calm, well-spaced block. Typed letters are in ink and untyped ones quiet. A mistake gets a thin accent underline, never a red block. The caret is a thin line.
+   - At most one small, quiet hint showing the next key in the key-cap style (the h2 pick), only when he hesitates.
+   - Time, wpm and accuracy go small and aligned in one corner.
+   - Our palette, both modes.
+2. Chess: "the pieces could be more retro pixel-art style, and the board is very ugly; make it follow our colours in light and dark."
+   - New piece sprites in a crisp retro pixel style: clean silhouettes, a 1 px outline and 2 or 3 tones, readable at a glance.
+   - The board in OUR colours, no wood texture:
+     - dark: lacquer with a muted stone square;
+     - light: washi with a soft indigo-grey square.
+   - Thin frame, coordinates in the system font; the last move and the selected square shown in a subtle accent.
+3. Top bar Fedora icon: "the size is nice, but the design is still bad in both modes; think of something more minimal." Same size. A minimal single-colour mark drawn on the pixel grid: monoline, no filled badge or background, in the bar's text colour, with the accent only while its menu is open. Both modes.
+4. Weather: "a more minimal icon, and show the temperature in the top bar; I didn't see it."
+   - Small monoline icons (sun, moon, cloud, rain, wind, fog) in the bar text colour.
+   - The temperature always next to it, for example "☼ 32°". It appeared in the earlier shots but not in now2, because the kit was offline.
+   - Make the shot show it with a fixture. Prove the PC shows it, and that offline it shows the last known value marked as old, never nothing.
+5. Borders: "make sure the borders fit nicely and right. The quick settings menu has 2 borders, the old one and the new one; only the proper new one should render." Remove the old border everywhere it still draws (quick settings, every menu and popup, the power menu, notifications). One border per surface, pixel-aligned at its corners, the same weight everywhere. Add a check that fails on a double border.
+6. Clock: "add some colour to the clock: mauve for the PM and AM." A soft mauve accent for the AM/PM marker only, both modes, contrast measured. The rest stays as S87 (dmg pixel letters, one weight lighter, same size and level as the date).
+7. "Improve alignment overall even further":
+   - every bar item on one centre line and one baseline;
+   - equal gaps;
+   - icons and text optically centred;
+   - menus and quick settings on one grid.
+   Measure it, don't eyeball.
+8. "Render again and show me, but do high effort here; show a clear jump." Post BEFORE and AFTER pairs, side by side, at 1920×1080 lossless, plus 2×:
+   - the bar (dark and light);
+   - quick settings (dark and light);
+   - typing (dark and light);
+   - chess (dark and light).
+   Use img/hi/jump-{bar,qs,typing,chess}-{dark,light}.png, each one image with before on the left and after on the right, labelled. Put "SHOTS READY 3" on the pulse's first line. Also include S90's fixes where they are done.
