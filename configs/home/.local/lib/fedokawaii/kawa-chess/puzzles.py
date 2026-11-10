@@ -166,11 +166,11 @@ class Vision(Screen):
         if self.finished:
             out += [[(f"{self.right} found", STRONG), (f", {self.wrong} missed.", None)], "",
                     [(f"your best: {self.app.progress.vision_best}", MUTED)]]
-            return footed(out, h, keys_line(w, ("enter", "back")))
+            return footed(out, h, keys_line(w, ("enter", "back"), lead=1))
         name = B.sq_name(self.want)
         out += [["find  ", (name, STRONG), "   ", (self.typed, MUTED)], "",
                 Row("CHECK", "found", self.right), Row("CROSS", "missed", self.wrong)]
-        return footed(out, h, keys_line(w, ("esc", "stop")))
+        return footed(out, h, keys_line(w, ("esc", "stop"), lead=1))
 
     def key(self, name):
         if self.finished:
@@ -448,7 +448,7 @@ class Session(Screen):
         if self.finished:
             d = pr.puzzle["r"] - (self.d0 or pr.puzzle["r"])
             out += [[(f"done: {d:+.0f} today", STRONG)]]
-            return footed(out, h, keys_line(w, ("enter", "back")))
+            return footed(out, h, keys_line(w, ("enter", "back"), lead=1))
         if self.won is not None:
             gain = f"  {self.won[1]:+.0f}" if abs(self.won[1]) >= 0.5 else ""
             out += [[" ", (icon("CHECK"), ACCENT_TEXT), "  ", ("solved", STRONG), (gain, MUTED)]]
@@ -458,8 +458,8 @@ class Session(Screen):
             if self.hand.pos is not None:
                 out.append(hand_line(self.hand, w))
             if self.note:
-                out += [[(s, MUTED)] for s in wrap(self.note, w)]
-            return footed(out, h, keys_line(w, ("enter", "go on") if self.showing else ("esc", "show me")))
+                out += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]
+            return footed(out, h, keys_line(w, ("enter", "go on") if self.showing else ("esc", "show me"), lead=1))
         return out
 
     def leave(self):

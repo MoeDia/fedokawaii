@@ -261,16 +261,16 @@ class Replay(Screen):
         out = [heading(f"game {self.label}", w, right=self.g.result), ""]
         word = {"win": "you won", "loss": "you lost", "draw": "a draw"}.get(rec.get("score"), "")
         said = f"{word}: {rec['why']}" if rec.get("why") and word else word or rec.get("why", "")
-        out += [[(s, MUTED)] for s in wrap(said, w)] + [""]
+        out += [[" ", (s, MUTED)] for s in wrap(said, w - 2)] + [""]
         tail = []
         if rec.get("accuracy") is not None:
             tail.append(Row("USAGE", "accuracy", f"{rec['accuracy']:.0f} %"))
         if rec.get("takeaway"):
-            tail += [""] + [[(s, None)] for s in wrap(rec["takeaway"], w)]
+            tail += [""] + [[" ", (s, None)] for s in wrap(rec["takeaway"], w - 2)]
         room = h - len(out) - len(tail) - 1
         out += moves_rows(self.g, w, room, self.at - 1)
         out += [""] * max(0, h - 2 - len(out) - len(tail))
-        return footed(out + tail, h, keys_line(w, ("< >", "walk"), ("enter", "review"), ("esc", "back")))
+        return footed(out + tail, h, keys_line(w, ("< >", "walk"), ("enter", "review"), ("esc", "back"), lead=1))
 
     def key(self, name):
         if name in ("left", "up"):
@@ -439,15 +439,15 @@ class Review(Screen):
             out += [[("reading" if w < 16 else "reading the game", MUTED)], ""]
             frac = self.an.fraction() if self.an else 0.0
             out.append(meter(frac, min(20, w)))
-            return footed(out, h, keys_line(w, ("esc", "later")))
+            return footed(out, h, keys_line(w, ("esc", "later"), lead=1))
         if self.phase == "judge":
             ply = self.judge_plies[self.judge_i]
             pos = self.g.replay(ply)
             san = pos.san(self.g.moves[ply])
             no = f"{pos.full}." if pos.turn == B.WHITE else f"{pos.full}..."
-            out += [[(s, None)] for s in wrap("before the engine speaks: which of your moves would you take back?", w)]
+            out += [[" ", (s, None)] for s in wrap("before the engine speaks: which of your moves would you take back?", w - 2)]
             out += ["", [(no + " ", MUTED), (san, STRONG)], ""]
-            return footed(out, h, keys_line(w, ("< >", "walk"), ("enter", "this one"), ("esc", "skip")))
+            return footed(out, h, keys_line(w, ("< >", "walk"), ("enter", "this one"), ("esc", "skip"), lead=1))
         if self.phase == "moment":
             body = self._moment_lines(w, h - 4)
             if self.step == "find":
@@ -458,7 +458,7 @@ class Review(Screen):
             body = self._summary_lines(w, h - 4)
             keys = [("enter", "keep it"), ("esc", "skip")]
         shown, self.top = window(body, self.top, h - 4)
-        return footed(out + shown, h, keys_line(w, *keys))
+        return footed(out + shown, h, keys_line(w, *keys, lead=1))
 
     def _moment_lines(self, w, h):
         m = self._moment()
@@ -468,17 +468,17 @@ class Review(Screen):
         played = pos.san(B.from_uci(m["uci"]))
         lines = [[(f"moment {self.mi + 1} of {len(self.moments)}", MUTED)], ""]
         if self.judged and self.mi == 0:
-            lines += [[(s, MUTED)] for s in wrap(self.judged, w)] + [""]
+            lines += [[" ", (s, MUTED)] for s in wrap(self.judged, w - 2)] + [""]
         verdict = SAID[m["class"]]
         said = f"{no}{dots} you played {played}: {verdict}."
-        lines += [[f"{no}{dots} you played ", (played, STRONG), f": {verdict}."]] if len(said) <= w else [[(s, None)] for s in wrap(said, w)]
+        lines += [[f" {no}{dots} you played ", (played, STRONG), f": {verdict}."]] if len(said) + 1 <= w else [[" ", (s, None)] for s in wrap(said, w - 2)]
         lines.append("")
         if self.step == "find":
-            lines += [[(s, None)] for s in wrap("find a better move.", w)]
+            lines += [[" ", (s, None)] for s in wrap("find a better move.", w - 2)]
             lines.append("")
             lines.append(hand_line(self.hand, w))
             if self.note:
-                lines += [[(s, MUTED)] for s in wrap(self.note, w)]
+                lines += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]
             return lines
         word = {"found": "you found it.", "close": "close enough: that holds.", "gave": "the move:"}.get(self.result_word, "")
         best = pos.san(B.from_uci(m["best"])) if m["best"] else ""
@@ -487,7 +487,7 @@ class Review(Screen):
         else:
             lines.append([word + " ", (best, STRONG)])
         lines.append("")
-        lines += [[(s, None)] for s in wrap(self.expl, w)]
+        lines += [[" ", (s, None)] for s in wrap(self.expl, w - 2)]
         lines.append("")
         sans, _ = _line_after(pos.fen(), self.line)
         shown = []

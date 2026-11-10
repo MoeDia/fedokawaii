@@ -243,7 +243,7 @@ class Home(Screen):
         foot = self._foot(w, rows)
         if h >= 24:      # (§7: a fixed screen with room to spare ends in its keys; a very small one keeps its rows)
             keys = (("enter", "open"), ("tab", "next"), ("esc", "close")) if rows else (("tab", "next"), ("esc", "close"))
-            foot = [*foot, "", keys_line(w, *keys)] if foot else [keys_line(w, *keys)]
+            foot = [*foot, "", keys_line(w, *keys, lead=1)] if foot else [keys_line(w, *keys, lead=1)]
         room = max(1, h - first - len(foot) - (1 if foot else 0))
         if rows:
             if self.index < self.top:
@@ -265,10 +265,10 @@ class Home(Screen):
         pr = self.pr
         wk = self.course.week(pr.day)
         out = [heading(f"day {pr.day} of 365", w, right=f"week {wk.no}"), ""]
-        out += [[(s, None)] for s in wrap(wk.title, w)]
+        out += [[" ", (s, None)] for s in wrap(wk.title, w - 2)]
         out.append("")
         if pr.day >= 365 and self.next_open(self.day_items()) is None:
-            out += [[(s, STRONG)] for s in wrap("the year is done. now play real people: chess.com, ten minutes.", w)] + [""]
+            out += [[" ", (s, STRONG)] for s in wrap("the year is done. now play real people: chess.com, ten minutes.", w - 2)] + [""]
         return out
 
     def _head_lessons(self, w):
@@ -296,16 +296,16 @@ class Home(Screen):
                 ""]
         m = self.course.milestone(pr.day, pr)
         if m:
-            out += [[(s, MUTED)] for s in wrap(m, w)] + [""]
+            out += [[" ", (s, MUTED)] for s in wrap(m, w - 2)] + [""]
         f = self.course.forecast(pr)
         if f:
-            out += [[(s, MUTED)] for s in wrap(f, w)]
+            out += [[" ", (s, MUTED)] for s in wrap(f, w - 2)]
         return out
 
     def _foot(self, w, rows):
         """What the row under the cursor is: its goal, its opponent (the pane of §7)."""
         if self.message:
-            return [[(s, MUTED)] for s in wrap(self.message, w)]
+            return [[" ", (s, MUTED)] for s in wrap(self.message, w - 2)]
         if not rows or self.index >= len(rows):
             return []
         act = rows[self.index].act or ()
@@ -313,7 +313,7 @@ class Home(Screen):
             it = act[1]
             out = []
             for ln in it.details(self.pr):
-                out += [[(s, MUTED)] for s in wrap(ln, w)]
+                out += [[" ", (s, MUTED)] for s in wrap(ln, w - 2)]
             return out
         return []
 
@@ -577,7 +577,7 @@ class FreeSetup(Screen):
         who = opponent(level)
         out = [heading("a free game", w), "", [" ", (who, STRONG)], [" ", (f"level {level}", MUTED)], ""] + rows
         self.cursor = 5 + self.i
-        return footed(out, h, keys_line(w, ("< >", "change"), ("esc", "back")))
+        return footed(out, h, keys_line(w, ("< >", "change"), ("esc", "back"), lead=1))
 
     def key(self, name):
         if name == "esc":
@@ -640,15 +640,15 @@ class Report(Screen):
                 Row("STORM", "puzzle rating", f"{pr.puzzle['r']:.0f}"), ""]
         m = self.course.milestone(pr.day, pr)
         if m:
-            out += [[(s, None)] for s in wrap(m, w)] + [""]
+            out += [[" ", (s, None)] for s in wrap(m, w - 2)] + [""]
         notes = [t for lb, t in pr.takeaways if lb.isdigit() and first <= int(lb) < first + 14]
         if notes:
             out.append(heading("what you wrote down", w))
             out.append("")
             for t in notes:
-                out += [[(s, MUTED)] for s in wrap(t, w)]
+                out += [[" ", (s, MUTED)] for s in wrap(t, w - 2)]
         shown, self.top = window(out, self.top, h - 2)
-        return footed(shown, h, keys_line(w, ("enter", "go on")))
+        return footed(shown, h, keys_line(w, ("enter", "go on"), lead=1))
 
     def wheel(self, d):
         self.top = max(0, self.top + d)

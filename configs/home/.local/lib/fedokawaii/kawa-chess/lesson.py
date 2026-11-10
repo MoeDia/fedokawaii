@@ -264,8 +264,8 @@ class Lesson(Screen):
         out = [heading(self.meta["title"], w, right=right), ""]
         body = []
         for para in pg.words:
-            for line in wrap(para, w):
-                body.append([line])
+            for line in wrap(para, w - 2):
+                body.append([" ", line])
             body.append("")
         if self.hand.pos is not None:
             body.append(hand_line(self.hand, w))
@@ -273,10 +273,10 @@ class Lesson(Screen):
             body += [[" ", (icon("SEARCH"), ACCENT_TEXT), "  ", (self.find[0], STRONG), "  ", (self.typed, None)], ""]
         if self.note:
             body.append("")
-            body += [[(s, MUTED)] for s in wrap(self.note, w)]
+            body += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]
         shown, self.scroll = window(body, self.scroll, h - 4)
         keys = ("esc", "back") if self.hand.pos is not None or self.find else ("enter", "go on")
-        return footed(out + shown, h, keys_line(w, keys))
+        return footed(out + shown, h, keys_line(w, keys, lead=1))
 
     def _advance(self):
         if self.at + 1 < len(self.pages):
