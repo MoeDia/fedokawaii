@@ -78,7 +78,7 @@ setup_run() {   # setup_run ANSWER — this press's stand-in, the wrapper over t
 run 'sudo fk-inject-pkg fk-inject-a 1.1 post=/usr/local/sbin/fk-foot-wrap' >>"$log" 2>&1
 FIX='{"verdict":"fix","reason":"selection-target no longer takes both","edits":[{"file":"~/.config/foot/foot.ini","search":"selection-target=both","replace":"selection-target=primary"}]}'
 
-setup_run "$FIX"; press update; facts >>"$log" 2>&1
+setup_run "$FIX"; press update; facts >>"$log" 2>&1; run "sudo tail -n 60 $U/cand.log" >>"$log" 2>&1
 ok "the update's run ends well"                       '[[ $INJ_RC == 0 ]]'
 ok "the package went in, not held"                    '[[ $(run "rpm -q --qf %{version} fk-inject-a") == 1.1 ]]'
 ok "the report says what the fixer did"               'run "sudo grep -q \"fixed foot.ini\" '$U'/report"'
@@ -94,7 +94,7 @@ ok "and still says in sync"                           'run "sudo bash ~/fedokawa
 inj_from inject
 run --repo "$src" >>"$log" 2>&1 && run 'sudo bash ~/fedokawaii/setup.sh --toolkit' >>"$log" 2>&1
 run 'sudo fk-inject-pkg fk-inject-a 1.1 post=/usr/local/sbin/fk-foot-wrap' >>"$log" 2>&1
-setup_run '{"verdict":"cannot_fix","reason":"the documentation does not show a new name","edits":[]}'; press update; facts >>"$log" 2>&1
+setup_run '{"verdict":"cannot_fix","reason":"the documentation does not show a new name","edits":[]}'; press update; facts >>"$log" 2>&1; run "sudo tail -n 60 $U/cand.log" >>"$log" 2>&1
 ok "no fix: the run ends well"                        '[[ $INJ_RC == 0 ]]'
 ok "the package is held"                              '[[ $(run "rpm -q --qf %{version} fk-inject-a") == 1.0 ]] && run "sudo grep -q fk-inject-a '$U'/holds"'
 ok "the report says why"                              'run "sudo grep -q \"the fixer: held\" '$U'/report"'
