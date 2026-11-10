@@ -17,8 +17,8 @@ UPSTREAM=(
   "yazi|sxyazi/yazi|v26.9.1|yazi-x86_64-unknown-linux-musl.zip|9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d|ya"
   # (Bluetooth pairing in a terminal; its release file is the binary itself, static — measured 2026-10-16)
   "bluetui|pythops/bluetui|v0.8.2|bluetui-x86_64-linux-musl|b476ee473cb4f7a48cd75d440e991bedc835ff5ac704aac1f1992f8e826222fd|bluetui"
-  # (0.66.2, 2026-10-16: fixes only — measured 2026-10-21, the same as the release's checksums.txt)
-  "lazygit|jesseduffield/lazygit|v0.66.2|lazygit_0.66.2_linux_x86_64.tar.gz|158efc9ddfa1241fab5fb3526bb442c8dc6c4b1904d73213b9e4e93e03c52034|lazygit"
+  # (0.66.3, 2026-11-07: fixes only — sha256 measured 2026-11-10, the same as the release asset digest from the GitHub API)
+  "lazygit|jesseduffield/lazygit|v0.66.3|lazygit_0.66.3_linux_x86_64.tar.gz|0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b|lazygit"
   # (Claude Code sessions side by side, each marked working, blocked or idle: "Agents" in the
   # launcher. Its release file is the binary itself, static — measured 2026-10-19, and the
   # same as the release's own distribution/latest.json)

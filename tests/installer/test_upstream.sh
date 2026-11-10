@@ -44,9 +44,9 @@ eq "$(cat "$W$H/.local/share/fedokawaii/upstream/bluetui")" v0.8.2
 
 case_ "lazygit (its binary at the archive's top, beside LICENSE and README): installed alone, its tag recorded"
 up 'install_upstream_bin "$(printf "%s\n" "${UPSTREAM[@]}" | grep "^lazygit|")"'; eq "$RC" 0
-has "$OUT" "✔ lazygit v0.66.2 → ~/.local/bin (lazygit)"
+has "$OUT" "✔ lazygit v0.66.3 → ~/.local/bin (lazygit)"
 [[ -x $W$H/.local/bin/lazygit && ! -e $W$H/.local/bin/LICENSE && ! -e $W$H/.local/bin/README.md ]] && _ok || _no "lazygit missing, or its LICENSE / README put in ~/.local/bin"
-eq "$(cat "$W$H/.local/share/fedokawaii/upstream/lazygit")" v0.66.2
+eq "$(cat "$W$H/.local/share/fedokawaii/upstream/lazygit")" v0.66.3
 case_ "herdr (its release file is the binary itself, like bluetui's): installed under the tool's name"
 up 'install_upstream_bin "$(printf "%s\n" "${UPSTREAM[@]}" | grep "^herdr|")"'; eq "$RC" 0
 has "$OUT" "verified: herdr-linux-x86_64"; has "$OUT" "✔ herdr v0.9.5 → ~/.local/bin (herdr)"
