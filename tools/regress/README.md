@@ -61,8 +61,8 @@ they break.
 | r26-17 r26-18 r26-19 | the bar's variants he chose from | record: mock-ups, settled by his pick of kami (r26-20) |
 | r27-found-1 | no waybar zombies: nothing sends SIGUSR2 | tests/static/test_barreload.sh "no program, config, installer step" |
 | r27-53-timer | the bar's idle cost: the clock's loop starts no process | tests/menus/test_timer.sh "the bar's loop starts no process" |
-| r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |
-| r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, now the Fedora head (r28-d1) | tests/static/test_heads.sh "no old head on the head's surfaces" · tests/session/test_bar.sh "the Fedora mark (S91.3)" |
+| r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its glyph" · tests/session/test_bar.sh "the mark (S96, S91.3's rules)" · tools/regress/bar-geometry.sh |
+| r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, now the Fedora head (r28-d1) | tests/static/test_heads.sh "no old head on the head's surfaces" · tests/session/test_bar.sh "the mark (S96, S91.3's rules)" |
 | r27-1919-2 | every custom icon alive, unique | open T19q: his design review of the icons (an owner call); the drawn icons' checks, tests/static/test_generated.sh, pass (checked Mon 9 Nov) |
 | r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (the tanzaku, to-do, the rule)" |
 | r24-13 r25-3 r27-bug-3 r27-13a | dropdown rows answer the pointer from the first frame, no click first; static rows never selectable | tools/regress/menu-first-click.sh · tests/menus/test_panel.sh "it opens under the pointer" · tests/menus/test_panel.sh "one light in every panel and menu" |
@@ -405,7 +405,7 @@ they break.
 | r28-s87a | no brightness tile on the bar (quick settings alone) | tests/session/test_bar.sh |
 | r28-s91a | the typing lesson: finger line (f → left index lit, F → plus right little), key-cap, board off by default and remembered | tests/content/test_typing.sh |
 | r28-s91b | chess: flat board inks, 20-grid men with a 1 px outline and three tones, Sumi UI coordinates at 3 : 1, thin accent selection | tests/content/test_chess.sh |
-| r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |
+| r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the mark (S96, S91.3's rules)" · tools/regress/bar-geometry.sh |
 | r28-s91d | one border per surface: the hairline of panels and notices opaque, so a window border under it never draws a second line | tests/static/test_single_border.sh · tools/border-check.py |
 | r28-s90b | a key written [[Enter]] in a lesson is drawn as keycaps, never raw markup on screen, in every real lesson at every width | tests/content/test_learn.sh "S90.2: every real lesson" · tests/content/learn_walk.py |
 | r28-s90c | a chess game is reached and played to mate by keys alone (arrows and Enter), every move taken; today's game 1 opens with Down and Enter | tests/content/test_chess.sh "a whole game by keys alone (S90.3)" |
@@ -432,3 +432,4 @@ they break.
 | r28-s91a2 | kawa-typing's Home and Result: the faint outline board and the finger line, no hands, no filled keyboard | record: tests/content/test_typing.sh 126 passed 0 failed (Stage geometry case), ledger s91a2 Tue 10 Nov |
 | r28-s79d | the lock measured (MEASURE=1: CPU idle/typing, frames at 144 Hz) and the VM proof with a Caps check (capitals refused) | tools/lock-vm-proof.sh · record: MEASURE=1 tools/lock-samurai-proof.sh dark/light |
 | r28-s82a | the lock and the greeter to the pixel in both moods: screen and bezel centred, the bezel's margins even, the box with 3 px of air left, right and under, 5 px inside on every side of the words and the hearts, the lamp centred in its margin 30 % down, the label at the screen's left edge, the greeter the lock but for its words; the hearts crisp (the scene's filter) | tools/regress/lock-geometry.sh · record: tools/lock-samurai-proof.sh dark/light, frame 290 measured |
+| r28-s96 | bar: quick settings' mark a retro pixel skull (16 × 16, two-pixel strokes, mirror-symmetric), the bar's ink, vermilion open, 10 px of paper either side | tests/session/test_bar.sh "the mark (S96, S91.3's rules)" · tools/regress/bar-geometry.sh |

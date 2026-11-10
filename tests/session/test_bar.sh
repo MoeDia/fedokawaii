@@ -393,7 +393,16 @@ for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
 sys.exit(bad)
 EOF
 
-case_ "the Fedora mark (S91.3): monoline, Sumi Icons Bar's face, in the bar's ink, vermilion while quick settings is open; no picture (the earlier heads kept, one switch away)"
+case_ "the mark (S96, S91.3's rules): a retro pixel skull, monoline, Sumi Icons Bar's face, in the bar's ink, vermilion while quick settings is open; no picture (the earlier heads kept, one switch away)"
+eq "$(python3 -I - "$REPO/art/icons-bar.txt" <<'PY'
+import re, sys
+b = dict(re.findall(r"(?m)^@(face|face-open)\n((?:[.#]+\n)+)", open(sys.argv[1]).read()))
+r = b["face"].split()
+ink = [i for i, x in enumerate(r) if "#" in x]
+cols = [i for i in range(24) if any(x[i] == "#" for x in r)]
+print(b["face"] == b["face-open"], all(x == x[::-1] for x in r), ink[0], ink[-1], cols[0], cols[-1])
+PY
+)" "True True 2 17 4 19" "the skull: one drawing open or not, mirror-symmetric, 16 × 16 on the line"
 has "$(grep -E '^#custom-menu +\{ color' "$S_")" "color: @text;"
 has "$(grep -E '^#custom-menu\.active +\{' "$S_")" "color: @accent-text;"
 lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"

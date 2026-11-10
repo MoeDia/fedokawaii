@@ -84,10 +84,10 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-torii { margin-left: 8px; padding-right: 10px; }  /* (its 20 px drawing: ink from the pen, no air) */
 #custom-gear  { margin-left: 11px; }
 #custom-menu  { margin-left: 3px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }  /* (its right hairline on x 1911) */
-/* the mood's mark (S91.3): the Fedora mark monoline, Sumi Icons Bar's face (art/icons-bar.txt: a 16 px ring of
-   two-pixel strokes, its lower right squared, the f inside on the ring's middle column), on the icons' middle
+/* the mood's mark (S96, S91.3's rules): a retro pixel skull, Sumi Icons Bar's face (art/icons-bar.txt: 16 × 16,
+   two-pixel strokes, mirror-symmetric: the cranium, two 3 × 3 sockets, the nose, the jaw's teeth), on the icons' middle
    like every bar icon; in the bar's ink, vermilion while quick settings are open. The 36 px paper as before:
-   10 px of it either side of the ring. The earlier pictures, one switch away: head-bar*.png, head-32*.png */
+   10 px of it either side of the skull. The earlier pictures, one switch away: head-bar*.png, head-32*.png */
 #custom-menu        { color: @text; }
 #custom-menu.active { color: @accent-text; }
 /* quick settings' gear (tools/build-gear.py: 20 × 20 poses 40 rows apart, so the paper's 30 rows only

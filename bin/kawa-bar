@@ -121,7 +121,7 @@ case $item in
          l=""; { IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/${WAYBAR_OUTPUT_NAME:-.}/layout.json" \
                  || IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/layout.json"; } 2>/dev/null
          lit_json "$l" ;;
-  cat)   # quick settings: the Fedora mark, monoline (S91.3: Sumi Icons Bar's face, in the bar's ink,
+  cat)   # quick settings: the retro skull, monoline (S96, S91.3 rules: Sumi Icons Bar's face, in the bar's ink,
          # vermilion while its panel is open — the class; the open glyph the same drawing)
          if ((lit)); then printf '{"text":"%s"%s}\n' "$ICON_FACE_OPEN_BAR" "$cls"
          else printf '{"text":"%s"}\n' "$ICON_FACE_BAR"; fi ;;
