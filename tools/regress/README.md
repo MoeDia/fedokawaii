@@ -384,13 +384,13 @@ they break.
 | r28-s61e6 | docs/figures holds the handbook's pictures (tools/figures.py from the kit's shots): each named by a fig: of the guide, PNG, under 6 MB together, drawn by the reader | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b | the terminal programs' pictures (terminal, colors, app-yazi, app-nvim, app-lazygit, app-btop) in docs/figures, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b2 | the terminal programs' pictures II (fetch, yazi-preview, nvim-split/-picker/-whichkey/-grep/-lsp, lazygit-stage/-commit/-log) in docs/figures, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
-| r28-s61e6b3 | the warm windows' pictures (clipboard, notes) in docs/figures, both themes, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6b4 | the books and wallpaper-picker pictures in docs/figures (dark beside light), put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6b5 | the visidata and wiremix pictures in docs/figures (both themes), floating terminals cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6b6 | the bluetui picture in docs/figures (dark beside light, a stand-in BlueZ on a private bus), cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6c | the menus picture (quick settings, sound, power, calendar; both themes) and the system picture's light half on the update tab, by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6c2 | the osd picture (a critical and an app's notice above the level display; both themes), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6c3 | the lock picture (gtklock with the scene, both themes, the screen halved), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6c4 | the drives menu picture (stubs/lsblk: one open, one closed; dark beside light), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
-| r28-s61e6c5 | the change menu picture (kawa-config, five parts; dark beside light), by tools/figures.py; the guide lists its rows as the menu does | tests/content/test_learn.sh "docs/figures" case |
+| r28-s61e6b3 | the warm windows' pictures (clipboard, notes) in docs/figures, both themes, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6b4 | the books and wallpaper-picker pictures in docs/figures (dark beside light), put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6b5 | the visidata and wiremix pictures in docs/figures (both themes), floating terminals cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6b6 | the bluetui picture in docs/figures (dark beside light, a stand-in BlueZ on a private bus), cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6c | the menus picture (quick settings, sound, power, calendar; both themes) and the system picture's light half on the update tab, by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6c2 | the osd picture (a critical and an app's notice above the level display; both themes), by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6c3 | the lock picture (gtklock with the scene, both themes, the screen halved), by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6c4 | the drives menu picture (stubs/lsblk: one open, one closed; dark beside light), by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6c5 | the change menu picture (kawa-config, five parts; dark beside light), by tools/figures.py; the guide lists its rows as the menu does | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6c6 | the yazi drives, share and file dialog pictures by tools/figures.py; a cut (kawa-panel fit, width.sh cut_cols) never ends on a lone dash | tests/static/test_noellipsis.sh |
