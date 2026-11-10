@@ -1202,7 +1202,7 @@ The setup's work also reaches below the programs, into how the kernel starts:
 |---|---|---|---|
 | `fedokawaii.sh` | the menu for the install | runs the others; nothing of its own | the front desk |
 | `check.sh` | **readiness** | nothing — is this Fedora, online, on Btrfs, with room to work? | the pre-flight check |
-| `setup.sh` | **software** | repositories, packages, drivers, kernel arguments, the dwl binary and its session launcher, services, the performance profile, snapshots — and what software needs before it can run: neovim's plugins, the Prowlarr container file and key, torrra's settings and its key wrapper | the builder |
+| `setup.sh` | **software** | repositories, packages, drivers, kernel arguments, the dwl binary and its session launcher, services, the performance profile, snapshots — and what software needs before it can run: neovim's plugins, the Prowlarr container file and key, the Torrents' settings and its key wrapper | the builder |
 | `theme.sh` | **look and configuration** | every file it ships under `~/.config` and `~/.local` (`bin/kawa-*`, `share/fedokawaii`, `share/applications`, `share/themes`, fonts), `~/.bashrc.d`, the pixel art, `/etc/dconf` defaults, the boot menu theme and `/etc/default/grub`, the console font and colours, dwl rebuilt from `src/dwl/config.h`, two C helpers built from `src/`, Helium's colours (set once in its profile) and its launcher entries (so a screen share can carry sound, and Helium is listed once) | the decorator |
 | `verify.sh` | **proof** | nothing of yours — checks against the manifest and the repository; it only wakes Prowlarr to ask it, and writes its result to `/var/lib/fedokawaii/last-verify` | the inspector |
 | `configs/setup/fedokawaii` | **upkeep** — the system's own control, installed as the `fedokawaii` command (Super+U) | nothing itself: it reads the records and runs the scripts above through `sudo` (§35.1) | the caretaker |
@@ -1307,7 +1307,7 @@ The phases, step by step:
 |---|---|---|
 | **1** | readiness check → record what is installed → DNF tuning → boot-menu and two-kernel policy → full update → base tools → the performance profile → remove nano, vim, rescue kernel → SSH policy → **reboot** | the record lets `verify.sh` spot anything extra later; tuning first so the big update downloads ten at a time; update before any third-party repository so RPM Fusion matches the base libraries; SSH closed before the first reboot, so a run that stops early never leaves it open |
 | **2** | RPM Fusion (its two release packages from its own server — its mirror list only if that does not answer — each checked against RPM Fusion's signing key before it is installed), Helium, Claude Code (key fingerprint checked), COPRs → GPU drivers → this machine's drivers and firmware → full ffmpeg and media tools → **reboot** | drivers before the programs that use them, so nothing pulls the wrong variant; the reboot activates the GPU kernel argument. Near a new release RPM Fusion can be a few days behind Fedora's Mesa, and a COPR may have no build yet: what waits is left out with a note, Fedora's own drivers stand in, and `update` or `repair` adds it later (`verify` warns meanwhile) |
-| **3** | build tools → dwl (pinned commit + patch) → greetd login → desktop → fonts and toolkit themes → apps → release binaries → the yazi file dialog → Prowlarr + torrra → neovim's plugins → the play world → groups → theme (if chosen) → **verify gate** → enable the login, snapshots, baseline | the login is enabled last, only after verification, so a failure never leaves you at a black screen |
+| **3** | build tools → dwl (pinned commit + patch) → greetd login → desktop → fonts and toolkit themes → apps → release binaries → the yazi file dialog → Prowlarr + Torrents → neovim's plugins → the play world → groups → theme (if chosen) → **verify gate** → enable the login, snapshots, baseline | the login is enabled last, only after verification, so a failure never leaves you at a black screen |
 
 What takes tty1 is `fedokawaii-resume.service`, a *systemd unit*: a small file that tells
 systemd what to start at boot. While setup holds tty1 there is no login there. To see how far
@@ -3049,7 +3049,7 @@ The whole list:
 | CSV and TSV tables | VisiData (in a terminal window; §16.7) |
 | Xournal++ notes | Xournal++ (to `file` a note is gzip, so opened from elsewhere it shows in yazi first — Enter there opens Xournal++) |
 | archives (`.zip`, `.tar.gz`, `.7z`, `.rar` …) | yazi, on the archive — Enter unpacks it beside itself |
-| magnet links, `.torrent` files | torrra (ch. 20) |
+| magnet links, `.torrent` files | Torrents (`kawa-torrents`, ch. 20) |
 
 On this desktop `xdg-open` types a file with `file`, which has names of its own for some kinds
 (Python is `text/x-script.python`, C/C++/Go/Rust `text/x-c`); the list names those too, so
@@ -4470,7 +4470,7 @@ remember it.
   | Notes · Clipboard · Books · Wallpaper | Super+N · Super+V · Super+R · Super+W | `notes` · `paste` · `pdf` · `background` |
   | Calculator | qalc | `calc`, `convert` |
   | Backup | restic onto the backup drive (kawa-backup) | `backup` |
-  | Agents · Torrents · Syncplay | herdr · torrra · Syncplay (ch. 20, §15.7) | `claude` · `torrent` · `together` |
+  | Agents · Torrents · Syncplay | herdr · Torrents · Syncplay (ch. 20, §15.7) | `claude` · `torrent` · `together` |
 
   The rest — Helium, LibreOffice, Xournal++, Easy Effects, LocalSend,
   LACT, Stoat and Spotify — are windows of their own. What has no entry is a
@@ -4564,7 +4564,7 @@ Very little, on purpose:
 * **No flags file** — Chromium 140 and later choose Wayland by themselves. Whether videos are
   decoded by the GPU is Helium's own default; `chrome://gpu` → *Video Decode* shows it.
 * Links opened elsewhere — foot's URL mode, lazygit, LibreOffice — open in
-  Helium, and magnet links clicked in Helium open in torrra (ch. 20).
+  Helium, and magnet links clicked in Helium open in Torrents (ch. 20).
 
 ### Worth checking once
 
@@ -6665,7 +6665,7 @@ the list, matched loosely:
 | `update` · `verify` · `repair` | §35.1 |
 | `fedokawaii snapshots` | the snapshot list, with a way back (§37.2) |
 | `dwl-log` | the compositor's log, opened at the end |
-| `torrra` · `prowlarr` | torrra through its key wrapper · Prowlarr's web page (`kawa-prowlarr`): woken first, asleep again 30 minutes later; `prowlarr stop` puts it to sleep at once (ch. 20) |
+| `prowlarr` | Prowlarr's web page (`kawa-prowlarr`): woken first, asleep again 30 minutes later; `prowlarr stop` puts it to sleep at once (ch. 20) |
 | `ssh` | always reaches the server as `xterm-256color`: few servers know foot's own terminal type |
 | `history` | shows the date and time of each command |
 | `EDITOR`, `VISUAL`, `vi` | all neovim; `man` pages open in neovim too (`q` closes; `gO` lists the sections) |
@@ -7880,7 +7880,7 @@ engine (`kawa-torrents.socket`), so nothing is downloaded twice.
 
 **Its state** lives in `~/.local/state/fedokawaii/torrents` (libtorrent's own resume data, one
 file per torrent); `kawa-torrents --check` looks at the program, its files and libtorrent and
-says what is wrong (exit 1). A machine that once used torrra had its list taken over once, at
+says what is wrong (exit 1). A machine that once used the old terminal client had its list taken over once, at
 setup (`kawa-torrents inherit`).
 
 ## 20.4 When something is wrong
@@ -8401,7 +8401,7 @@ The whole picture, place by place, with who writes there and what may go:
 | `~/.local/share` | program data: uv's Pythons, podman's images, the trash, neovim's plugins and Mason tools, the lock screen's pictures and the wallpaper pack | the programs themselves | no, not as a whole; see §38.1 and §38.2 for the parts you can trim |
 | `~/.local/state/fedokawaii/` | theme stamps, each theme's wallpaper choice, `backup/<time>/`, `last-backup` (when kawa-backup last ran, for the menus), `together/` (the servers, rooms, names and server passwords you used watching together, §15.7) | Theme, `update` and the session | the old folders in `backup/` — the theme itself keeps only its newest 10 |
 | `~/.cache` | logs, previews, the scaled wallpapers, the clipboard history, launcher counts | the programs | yes, piece by piece; every program rebuilds its part (§38.2) |
-| `~/downloads` | what Helium, torrra and yt-dlp fetch | the programs | yes — and its space comes back at once: it is its own Btrfs subvolume, outside every snapshot |
+| `~/downloads` | what Helium, Torrents and yt-dlp fetch | the programs | yes — and its space comes back at once: it is its own Btrfs subvolume, outside every snapshot |
 | `~/captures` | Print, Shift+Print, satty's Ctrl+S, mpv's `s` | the screenshot tools | yes, whenever you like |
 | `~/.local/share/fedokawaii/wallpapers` | your own wallpapers, shown on both themes | you | yes |
 | `~/books` | your library: what the books window (Super+R) lists | you (and its Ctrl+A) | yes, book by book — Ctrl+D in the window sends one to the trash |
@@ -10057,7 +10057,7 @@ update never moves them, and a download that differs by one byte is refused.
 | Syncplay | 1.7.6 (its tag's commit) + two fixes of ours | run from its source on Fedora's Python libraries: Fedora's package would bring Qt for a window never used; the fixes (`src/syncplay/syncplay.patch`) are in the recorded pin, so a changed patch is put in by the next update |
 | LocalSend | 1.18.2 | its own release, kept whole in `~/.local/share/localsend`: Fedora does not package it |
 | ble.sh | 0.4.0-devel4+d81fd54 (a commit of 8 Sep 2026) | its own releases (2023) predate the bash 5.3 Fedora ships, and its nightly file is replaced in place, so it is built here from that commit — git checks every file against it |
-| torrra | 2.5.1 | its key wrapper replaces three of its methods; libtorrent under it moves to the newest |
+| Torrents | no pin: Fedora's `python3-libtorrent` | `kawa-torrents`, the desktop's own program (ch. 20); libtorrent comes with Fedora's updates |
 
 dwl is built from a pinned commit (`DWL_COMMIT`), and so is the file dialog's portal
 (`TFC_COMMIT`); Syncplay's source is held at one too (`SYNCPLAY_COMMIT`), and so is ble.sh's
@@ -12226,7 +12226,7 @@ lines are systemd-resolved's stubs; `127.0.0.1:9696` is Prowlarr, while it runs.
   show the result.
 - systemd-resolved turns names into addresses through its stub at `127.0.0.53`, and caches
   them.
-- firewalld lets in only what the zone allows; here, torrra's port 6881 and no SSH.
+- firewalld lets in only what the zone allows; here, the torrent engine's port 6881 and no SSH.
 - When the internet is down, check in order: an address, a route, names, the web.
 
 **Check yourself**
@@ -12386,12 +12386,12 @@ bound to `127.0.0.1` only, the SELinux type `container_t` for its processes and
 
 > **On Windows.** Docker Desktop runs containers there. Here podman does: the same images, and
 > mostly the same commands (`podman ps` for `docker ps`). Nothing on this desktop needs Docker.
-> Installed later, it shares only port numbers with Prowlarr — torrra says so if one takes 9696.
+> Installed later, it shares only port numbers with Prowlarr — Torrents says so if one takes 9696.
 
-podman runs one container here: **Prowlarr**, the indexer service torrra searches through
+podman runs one container here: **Prowlarr**, the indexer service Torrents searches through
 (ch. 20). It runs rootless, as you — you are its user inside too, so every file in
 `~/.config/prowlarr` is yours — holds no capabilities and can gain none, runs **only when
-wanted** (a torrra search or its page wakes it, and it goes back to sleep 30 minutes after the
+wanted** (a Torrents search or its page wakes it, and it goes back to sleep 30 minutes after the
 last use: `prowlarr-idle.timer`, which `systemctl --user list-timers` shows — idle it would
 hold some 300 MB of memory), and listens only on this machine,
 at <http://localhost:9696>. systemd manages it from a *quadlet* file,
@@ -12446,7 +12446,7 @@ $ systemctl --user cat prowlarr.service | head -n 3
 *(for example)* The quadlet names the image, the port (`127.0.0.1:9696`, this machine only), the
 folder (`%h/.config/prowlarr`), the key (a podman secret) and a health check; systemd adds what
 it adds to any service: restart on failure, logs in the journal, start and stop on demand.
-The file has no `[Install]` section, so Prowlarr runs only when a torrra search or
+The file has no `[Install]` section, so Prowlarr runs only when a Torrents search or
 `kawa-prowlarr` (the launcher's *Prowlarr*, the `prowlarr` alias) starts it.
 
 ## 34.7 Good habits
@@ -12675,7 +12675,7 @@ system
   ✔ SELinux enforcing
   ✔ / is Btrfs
   …
-  ! Prowlarr has no indexers yet — open http://localhost:9696 → Indexers → Add Indexer (torrra…
+  ! Prowlarr has no indexers yet — open http://localhost:9696 → Indexers → Add Indexer (Torrents…
   …
 ✔ verified — 179 checks passed, 1 warning(s)
 ```
@@ -12708,7 +12708,7 @@ cat /var/lib/fedokawaii/last-verify    # → 1792039927 179 0 1
 | compositor & login | dwl version and pinned commit, XWayland, its own wlroots and every library, the patch (keys, gaps, frames, centring, layout) · the session launcher and its keyboard layouts · the greetd SELinux module, the login screen (kawa-greet in cage, for you) and its look for both themes · greetd alone on tty1, after the splash, and a login screen that cannot start said on tty1 · the pixel font crisp for every account · the lock's quick wrong-password answer (its PAM file) and its words without its module · the yazi file dialog built and known to the portals |
 | services | greetd, Bluetooth, snapper timers, fstrim, PipeWire · the tuned profile · Wi-Fi power saving off · the Bluetooth dongle's power saving off · ntsync · linger · shutdown's 30 s for your services · `secrets.sh` private · Prowlarr: its key in `secrets.sh`, its container file current, its start waiting on nothing online (no `podman-user-wait-network-online.service`), running, answering, taking the key, its files yours, the usual eight indexers (a warning when one is missing) · podman's database · `~/downloads` outside the snapshots · the SSH policy and firewall ports (6881 for torrents, 53317 for LocalSend) |
 | upstream binaries (lib/upstream.sh) | present, every library resolves, `--version` runs · the desktop's face, Sumi UI, and the terminal's, UDEV Gothic NF · LocalSend · Syncplay · ble.sh |
-| applications | Helium actually starts · Claude Code · neovim · torrra loads and runs through its wrapper, with no key in its config · mpv in the bar · yt-dlp's JavaScript runtime · lazygit · qalc · restic |
+| applications | Helium actually starts · Claude Code · neovim · Torrents whole, on Fedora's python3 and libtorrent, its key only in `secrets.sh` · mpv in the bar · yt-dlp's JavaScript runtime · lazygit · qalc · restic |
 | snapshots | a snapper config for `/` · the baseline snapshot (a warning when it is gone) · a snapshot pair around every DNF run · the snapshots' bounds · the monthly Btrfs scrub, and what the last one found |
 | theme | every file in sync · dwl built from `config.h` · foot accepts its config · waybar config parses · GTK and the portal follow the current theme · no window buttons · default programs · Helium in the desktop's colours · Qt palette · fonts resolve (Arabic, Japanese, Chinese, Korean) · the desktop's face Sumi UI, sharp at 14 px, and the terminal's Sumi Term, UDEV Gothic NF at 16 px, smoothed · mpv's colours · the lock screen's pictures for both themes · the two C helpers built · the clipboard window · the wallpaper pack · the Sumi pointers · the yazi file dialog · cava · the boot menu theme · the boot splash (*starting Fedora*), and in every kernel's boot image (`lsinitrd`) |
 | live session | bar, notifications, terminal server, wallpaper, idle, automount, status readers, polkit agent, clipboard history and keeper, the update reminder · the graphical session known to systemd · the file-dialog and screen-sharing portals · the "Share" sound devices (PipeWire's node `share_sink`) · the refresh rate is the best available · a monitor answers DDC/CI · night light (shown, never a fault: it is yours to switch off) |
@@ -12809,7 +12809,7 @@ every 60, 90 or 120 days, then off.
 | this machine's drivers | the firmware the kernel asked for and did not find, the CPU's microcode, Wi-Fi's and the sound card's parts — whatever this hardware needs (§30.1); device firmware updates are listed, never applied by themselves | each on its own |
 | nothing doubled or fighting | packages left twice removed; what `dnf check` finds brought in line; services that fight the desktop's own switched off; the login made greetd's again; dependencies nothing needs removed; what a stopped run left cleared. Configuration files an update could not merge are listed in `/var/lib/fedokawaii/rpmnew`, never touched | each on its own |
 | the desktop's own parts | dwl's wlroots, the pinned tools and fonts (§27.7), the file dialog | each on its own: one that fails — GitHub down, say — is reported, the rest goes on, and the next update tries it again |
-| torrra · Prowlarr | libtorrent to its newest under torrra; Prowlarr's newest image, then started and checked | |
+| Prowlarr | Prowlarr's newest image, then started and checked | |
 | neovim's plugins | each at the commit of the lock this toolkit brings (`Lazy! restore`), what is off the list gone (`Lazy! clean`), the parsers as `prefetch.lua` lists them, then each plugin checked against the lock | one that is not: reported, the update goes on |
 | verify | every check, the outcome recorded for the menu | |
 
@@ -12829,7 +12829,7 @@ through Mason in neovim (`:Mason`, then `U`).
 
 1. **Super+U** → *update* (its mark reads **due** once the season has come round), or type
    `update`. It snapshots, upgrades every package, installs what the manifest gained, checks
-   the pinned tools and fonts, brings torrra's libtorrent and Prowlarr's image up
+   the pinned tools and fonts, brings Prowlarr's image up
    to date, syncs neovim's plugins, and finishes with `verify` (§36.2).
 2. If it reports a new kernel, restart; the one before stays installed as the way back.
 3. Not included: Mason's tools in neovim (`:Mason`, then `U`). The toolkit itself stays the
@@ -12936,7 +12936,7 @@ everything that needs its new version, security fixes too.
    behaviour without changing its name shows only there; if it does not start, it is rebuilt;
 2. the C helpers and the release tools find their libraries; the login screen and the panel
    load the GTK they ask for;
-3. a new Python (3.15 → 3.16): torrra and Syncplay checked against it;
+3. a new Python (3.15 → 3.16): Torrents and Syncplay checked against it;
 4. a new kernel: its boot image made, the boot's arguments on its entry (two kernels are kept,
    the one before stays until the new one has reached the desktop: §29.5);
 5. a new foot: its own config check;
@@ -12969,7 +12969,7 @@ Fedora's own record of it, the line `SUPPORT_END=YYYY-MM-DD` in `/etc/os-release
    dnf report conflicts, it lists what it would remove and asks — then a restart into
    Fedora's own installation: 20–40 minutes with nothing else running. Leave the computer on.
 5. **After.** Once, by itself, after the restart: the manifest again, packages left twice
-   tidied, torrra for the new Python, the theme (dwl rebuilt if needed), a new baseline
+   tidied, the theme (dwl rebuilt if needed), a new baseline
    snapshot for the new release, the checks — and the outcome, told once in a notice when
    you next log in (nobody is logged in while it runs). Configuration files the new packages could not merge (an
    `.rpmnew` beside yours) and packages no longer in any repository are listed in the
@@ -13496,7 +13496,7 @@ fetched again. Move what you keep into `~/notes` or another folder (§10.2), and
 backup has it.
 
 The rest is what a program would download again by itself: `~/.cache` and the browser's
-caches; the trash; neovim's plugins, torrra's Python environment, Prowlarr's
+caches; the trash; neovim's plugins, Prowlarr's
 container image, the desktop's release binaries and the wallpaper pack (the update fetches
 each again); and `~/Restored` itself. To change the list — say, to back up `~/downloads`
 after all, delete its line — change it in your working copy and apply (chapter 42).
@@ -13605,7 +13605,6 @@ uname -r             # the one running: the newest
 
 | What | Where | Clean with |
 |---|---|---|
-| torrra (uv tool) | `~/.local/share/uv/tools/torrra`, on a Python 3.13 uv fetched for it | nothing to do: torrra stays at its version, and `update` moves libtorrent under it to the newest (`uv tool upgrade torrra`). `uv tool list` shows it; its own `torrra` command is kept in `~/.local/share/uv/tool-bin`, off your PATH, on purpose — `torrra` is `kawa-torrra`; do not `uv tool uninstall` it — `verify` checks it. A machine set up before kept it in pipx: `update` moves it to uv |
 | Prowlarr's image | podman's storage in `~/.local/share/containers` | `podman system df` shows the size; `podman image prune` removes *dangling* images — older versions left without a name when a newer one was pulled (`update` already runs it). Not `podman image prune -a`: Prowlarr's container exists only while it runs, so that would delete its current image too |
 | neovim's tools | Mason, in `~/.local/share/nvim/mason` | `:Mason`, `X` on a tool you no longer use |
 
@@ -13997,7 +13996,7 @@ fedokawaii-report: /home/you/fedokawaii-report.txt (4120 lines) — works, 3 war
 | no music meter | `cava -v`; the meter appears only while an MPRIS player plays (`playerctl -l` lists them); should cava end, it is back half a second later |
 | brightness does nothing | switch **DDC/CI on** in the monitor's own menu, then try Super+]; on a laptop, `ls /sys/class/backlight` should list its screen |
 | Helium not in the desktop's colours | it was open while the theme was applied: close Helium, then **Super+U** → *theme, applied again* (or Settings → Appearance → Theme → GTK) |
-| torrra says Prowlarr has no indexers switched on | `fedokawaii repair` adds the usual eight (online); or *Prowlarr* in the launcher → Indexers (§20.1) |
+| Torrents says Prowlarr has no indexers switched on | `fedokawaii repair` adds the usual eight (online); or *Prowlarr* in the launcher → Indexers (§20.1) |
 | the boot menu has the wrong size | after changing monitors: **Super+U** → *theme, applied again* |
 | a wallpaper-pack picture is missing | `kawa-wallpaper --pack` when online |
 | the theme key does nothing | run `kawa-theme` in a terminal: it says why. "current is a folder, not a link" (a backup or sync tool copied it): **Super+U** → *theme, applied again* |
@@ -14299,9 +14298,9 @@ below read.
 
 | App | Reads the theme by | On a switch |
 |---|---|---|
-| foot (and everything in it: neovim, btop, yazi, lazygit, torrra, bat, nmtui, VisiData, gdu, the clipboard window) | both palettes in `foot.ini`; `include=` picks the one to start in | SIGUSR1 / SIGUSR2 to the foot server switches every window; neovim notices by itself |
+| foot (and everything in it: neovim, btop, yazi, lazygit, bat, nmtui, VisiData, gdu, the clipboard window) | both palettes in `foot.ini`; `include=` picks the one to start in | SIGUSR1 / SIGUSR2 to the foot server switches every window; neovim notices by itself |
 | neovim | kawa, our own scheme (`colors/kawa.lua`, both moods); `background` is never forced | follows the terminal (DEC mode 2031) |
-| yazi, lazygit, bat, torrra, the clipboard window, nmtui | the terminal's 16 colours by name (yazi's `theme.toml`, lazygit's config, bat's `ansi` theme, torrra's `fedokawaii` (made by kawa-torrra from Textual's `ansi-dark`: right on both, the palettes keep "black" a shade of the ground), `NEWT_COLORS` for nmtui) | with foot, at once |
+| yazi, lazygit, bat, the clipboard window, nmtui | the terminal's 16 colours by name (yazi's `theme.toml`, lazygit's config, bat's `ansi` theme, `NEWT_COLORS` for nmtui) | with foot, at once |
 | waybar | `@import` of `current/waybar.css` | SIGUSR2 (reload) |
 | the launcher, the menus, quick settings | `kawa-panel` reads `current/panel.conf` | it watches the link and draws again at once |
 | mako | `include=current/mako` (outside any section, as mako requires); the file carries its own sections for low-urgency, critical and level notices | `makoctl reload` |
@@ -15312,7 +15311,7 @@ will undo it.
 | `~/.bashrc.d/local.sh` (any name but `fedokawaii.sh`) | your aliases, functions and `export`s. Fedora's `~/.bashrc` reads every file in `~/.bashrc.d` by name, so `local.sh` comes after `fedokawaii.sh`, and what you set there wins | by every new terminal |
 | `~/.config/dwl/autostart.local.sh` | programs to start at every login. End each one that keeps running with `&` | at the next login (its output goes to `~/.cache/dwl.log`) |
 | `~/.config/nvim/lua/plugins/local.lua` | your own neovim plugins and settings (§17.22) | at neovim's next start |
-| `~/.local/bin/` — names the desktop does not use there (`kawa-…`, `fetch`, `kawa-browser`, the release tools such as `yazi`, `torrra`) | your own scripts, on your `PATH` | at once |
+| `~/.local/bin/` — names the desktop does not use there (`kawa-…`, `fetch`, `kawa-browser`, the release tools such as `yazi`) | your own scripts, on your `PATH` | at once |
 | the right-hand column of the table in §42.2 | each program's own settings: `mpv/input.conf`, `cava/config`… | by that program |
 
 **Super+Shift+U → yours alone** opens the first three in neovim — the first time, it starts
@@ -15353,7 +15352,7 @@ fedokawaii drift      # the managed configs that differ from the toolkit (change
 
 | Managed by Theme (edit in the working copy) | Yours (edit in place) |
 |---|---|
-| `foot/foot.ini`, `mako/config`, `waybar/`, `btop/btop.conf`, `lazygit/config.yml`, `bat/config`, `mpv/mpv.conf` and `mpv/scripts/kawa-*.lua`, `yt-dlp/config`, `zathura/zathurarc`, `satty/config.toml`, `yazi/yazi.toml`, `yazi/theme.toml`, `yazi/init.lua`, `yazi/keymap.toml` and `yazi/plugins/` (drives, smart-enter, kawa-pdf), `udiskie/config.yml`, `nvim/` (`init.lua`, `lazy-lock.json`, `lua/config/`, `lua/plugins/` but for `local.lua`, `after/ftplugin/`: §17.19), `visidata/config.py`, `readline/inputrc`, `gdu/gdu.yaml`, `mimeapps.list`, `xdg-terminals.list`, the portal files (`xdg-desktop-portal/`, `xdg-desktop-portal-wlr/`, `xdg-desktop-portal-termfilechooser/`), the pointers in `~/.local/share/icons/`, `pipewire/pipewire.conf.d/60-share.conf`, `~/.bashrc.d/fedokawaii.sh`, `blesh/init.sh`, `dwl/autostart.sh`, the launcher entries in `~/.local/share/applications` | every other file in `~/.config/nvim`, `mpv/input.conf`, `cava/config`, `~/.config/fedokawaii/secrets.sh`, `~/.config/torrra/config.toml`, `~/.config/syncplay.ini`, the browser and Steam profiles (except the two Helium settings Theme makes — its colours and its launcher entry, §5.3) |
+| `foot/foot.ini`, `mako/config`, `waybar/`, `btop/btop.conf`, `lazygit/config.yml`, `bat/config`, `mpv/mpv.conf` and `mpv/scripts/kawa-*.lua`, `yt-dlp/config`, `zathura/zathurarc`, `satty/config.toml`, `yazi/yazi.toml`, `yazi/theme.toml`, `yazi/init.lua`, `yazi/keymap.toml` and `yazi/plugins/` (drives, smart-enter, kawa-pdf), `udiskie/config.yml`, `nvim/` (`init.lua`, `lazy-lock.json`, `lua/config/`, `lua/plugins/` but for `local.lua`, `after/ftplugin/`: §17.19), `visidata/config.py`, `readline/inputrc`, `gdu/gdu.yaml`, `mimeapps.list`, `xdg-terminals.list`, the portal files (`xdg-desktop-portal/`, `xdg-desktop-portal-wlr/`, `xdg-desktop-portal-termfilechooser/`), the pointers in `~/.local/share/icons/`, `pipewire/pipewire.conf.d/60-share.conf`, `~/.bashrc.d/fedokawaii.sh`, `blesh/init.sh`, `dwl/autostart.sh`, the launcher entries in `~/.local/share/applications` | every other file in `~/.config/nvim`, `mpv/input.conf`, `cava/config`, `~/.config/fedokawaii/secrets.sh`, `~/.config/syncplay.ini`, the browser and Steam profiles (except the two Helium settings Theme makes — its colours and its launcher entry, §5.3) |
 
 ## 42.3 Where each thing lives
 
@@ -15538,7 +15537,7 @@ lists the areas:
 | `session` | the autostart, the workspaces in the bar, the floating windows, what each key means |
 | `content` | the clipboard, backups, books, notes, `kawa-shrink`, the shell's prompt |
 | `yazi` | yazi, mpv and `kawa-play`, Syncplay |
-| `engine` | `fedokawaii`: the menu, `status`, `copy`, `keep`, `diff`; the login screen, Prowlarr, torrra |
+| `engine` | `fedokawaii`: the menu, `status`, `copy`, `keep`, `diff`; the login screen, Prowlarr, Torrents |
 | `installer` | setup, theme, verify, update and repair, against a stand-in machine |
 | `static` | every script parses; nothing a script calls is missing; drawn files match their source |
 
@@ -16407,7 +16406,7 @@ a package is §42.11.
 | music meter | cava | the only extra process for the bar, asleep in silence |
 | brightness | ddcutil · logind (a laptop's own screen) | the monitor's real backlight |
 | fetch | `fetch` (this repository) | replaces fastfetch: a few milliseconds, pictures drawn here |
-| torrents | torrra + Prowlarr | a terminal client that searches through Prowlarr's hundreds of indexers |
+| torrents | `kawa-torrents` + Prowlarr | the desktop's own window, on libtorrent; it searches through Prowlarr's hundreds of indexers |
 | video | mpv (+ mpv-mpris, yt-dlp, Node.js) · `kawa-play` (this repository) | plays nearly any file, and web links through yt-dlp; Node.js answers YouTube's JavaScript challenges for yt-dlp; `kawa-play` sends what you open to the mpv window already open (Syncplay's first), so one window serves the evening |
 | office | LibreOffice Writer, Calc, Impress (+ libreoffice-gtk3, English and Arabic dictionaries) | opens and edits Word, Excel and PowerPoint files and saves back to them; drawn by GTK, so it follows the theme; only these three of the suite |
 | music | Spotify's web player, in a Helium app window | free or Premium, in a window of its own; it plays through Helium, so the bar's now-playing, its meter and the media keys follow it (Widevine, which it needs, switched on once in Helium) |
@@ -16467,7 +16466,7 @@ follow the XDG folders (§23.3): settings in `~/.config`, data in `~/.local/shar
 
 | Path | What | Notes |
 |---|---|---|
-| `~/downloads/` | arrivals: Helium, torrra and yt-dlp save here | its own Btrfs subvolume, outside every snapshot (§37.2) |
+| `~/downloads/` | arrivals: Helium, Torrents and yt-dlp save here | its own Btrfs subvolume, outside every snapshot (§37.2) |
 | `~/books/` | your library — the books window lists it (Super+R, §16.2) | folders inside are fine |
 | `~/notes/notes.md` | your notes (Super+N, §16.3) | plain Markdown |
 | `~/captures/` | Print, Shift+Print, satty's Ctrl+S, mpv's `s`, recordings | |
@@ -16499,7 +16498,7 @@ $ xdg-user-dir DOWNLOAD
 | drives (udiskie, kawa-drives) | `~/.config/udiskie/config.yml` | — | which drives are open: `$XDG_RUNTIME_DIR/kawa-drives/` (cleared at each login) |
 | zathura | `~/.config/zathura/zathurarc` | `~/.local/share/zathura/bookmarks.sqlite` (each book's page, bookmarks) | |
 | mpv and yt-dlp | `~/.config/mpv/` (`mpv.conf`, `scripts/`) · `~/.config/yt-dlp/config` | — | `~/.local/state/mpv/` (where each video stopped) |
-| torrra (torrents) | `~/.config/torrra/config.toml` — Prowlarr's address, the download folder, colours; never the key | the program: `~/.local/share/uv/tools/torrra/` · downloads: `~/downloads/` | |
+| Torrents | `~/.local/state/fedokawaii/torrents` — libtorrent's resume data; the key only in `secrets.sh` | the program: `~/.local/lib/fedokawaii/kawa-torrents/` · downloads: `~/downloads/` | |
 | Prowlarr | `~/.config/containers/systemd/prowlarr.container` (how it runs) · its key: `secrets.sh` | `~/.config/prowlarr/` (its database: indexers, history) · the image: `~/.local/share/containers/` | `journalctl --user -u prowlarr` |
 | Helium | `~/.config/HeliumSoftware/Helium-Origin/` (profile, settings, extensions) | the same folder | `~/.cache/HeliumSoftware/` |
 | Spotify | Helium's profile (`~/.config/HeliumSoftware/Helium-Origin/`: the sign-in, as for any site); its launcher entry `~/.local/share/applications/spotify.desktop` (Theme's) | | Helium's cache |
@@ -16518,14 +16517,14 @@ $ xdg-user-dir DOWNLOAD
 | Path | What |
 |---|---|
 | `/usr/local/lib/fedokawaii/` | the toolkit: this project, root's own copy, run by every update, repair and move (§5.5) |
-| `/usr/local/bin/` | `fedokawaii` (the control, Super+U), `dwl`, `start-dwl`, `kawa-greet` (the login screen), `kawa-torrra`, `vi` (a link to neovim) |
+| `/usr/local/bin/` | `fedokawaii` (the control, Super+U), `dwl`, `start-dwl`, `kawa-greet` (the login screen), `vi` (a link to neovim) |
 | `/usr/local/lib/fedokawaii-wlroots-0.20/` | dwl's own copy of wlroots, kept from Fedora's build (§36.7) |
 | `/usr/local/sbin/` | `kawa-snap` (the DNF snapshots) |
 | `/usr/local/libexec/xdg-desktop-portal-termfilechooser` (+ its service files under `/usr/local/lib` and `/usr/local/share`) | the yazi file dialog's portal, built by setup |
 | `/etc/dnf/libdnf5.conf.d/90-fedokawaii.conf` · `/etc/dnf/libdnf5-plugins/actions.d/` | DNF's settings · the snapshot around every DNF run |
 | `/etc/tuned/profiles/fedokawaii/` · `/etc/NetworkManager/conf.d/90-fedokawaii.conf` · `/etc/modprobe.d/fedokawaii-btusb.conf` | the performance profile · Wi-Fi power saving off · the Bluetooth dongle's power saving off (§21.1) |
 | `/etc/yum.repos.d/` | the repositories setup adds: Helium's, Claude Code's (its key in `/etc/pki/rpm-gpg/`), the two COPRs; RPM Fusion's come with its release packages (§27.6) |
-| `/etc/profile.d/editor.sh` · `/etc/profile.d/kawa-torrra.sh` · `/etc/modules-load.d/fedokawaii-i2c.conf` | neovim as the editor · `torrra` run through `kawa-torrra` · `i2c-dev` at every start (monitor brightness) |
+| `/etc/profile.d/editor.sh` · `/etc/modules-load.d/fedokawaii-i2c.conf` | neovim as the editor · `i2c-dev` at every start (monitor brightness) |
 | `/etc/systemd/system/fedokawaii-scrub.{service,timer}` | the monthly Btrfs scrub (§38.2) |
 | `/etc/systemd/system/user@.service.d/fedokawaii.conf` | at shutdown, your own systemd gets 30 s to stop Prowlarr and the portals |
 | `/etc/systemd/sleep.conf.d/90-fedokawaii.conf` · `/etc/systemd/logind.conf.d/90-fedokawaii.conf` | sleep is suspend only, no hibernation · the Sleep key left to the desktop, and any other sleep waits up to 15 s for the lock (§6.6) |
@@ -16901,7 +16900,7 @@ The rest are called by the bar, the keys and other programs, not by you; each st
 | `kawa-browser` (in `~/.local/bin`) | Super+B, the launcher and every link you open | Helium, started so a shared screen can carry the computer's sound (§14.4) |
 | `kawa-greet` · `start-dwl` | greetd | the login screen (§6.1) · the session it starts: dwl and its autostart (§29.9) |
 | `kawa-snap` | DNF, around every transaction | the *pre* and *post* snapshots (§37.2) |
-| `kawa-torrra` | the launcher's *Torrents*, and `torrra` typed in a terminal | torrra with the Prowlarr key from `secrets.sh` (ch. 20) |
+| `kawa-torrents` | the launcher's *Torrents*, magnet links, `.torrent` files | the engine and window on libtorrent, the Prowlarr key read from `secrets.sh` (ch. 20) |
 
 # E. Glossary, A–Z
 

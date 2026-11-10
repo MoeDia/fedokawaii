@@ -7,7 +7,7 @@
 #   sudo ./apps.sh                     both themes
 #   sudo ./apps.sh light               one theme
 #   sudo APPS_ONLY="yazi nvim" ./apps.sh dark     only some groups:
-#        yazi nvim lazygit btop mpv zathura filechooser share torrra brave (default: all)
+#        yazi nvim lazygit btop mpv zathura filechooser share brave (default: all)
 #        books notes system wiremix bluetui visidata herdr
 #        nvim-whichkey nvim-picker nvim-grep nvim-split nvim-lsp lazygit-log
 #        lazygit-commit lazygit-stage yazi-preview yazi-drives
@@ -18,14 +18,14 @@
 # The user's home is not written: inside each theme's namespace /home/$K is an overlay whose
 # writes land in apps-cache/run/<theme> (deleted afterwards; APPS_KEEP=1 keeps it). So the
 # demo files, the Prowlarr key in secrets.sh, the theme switch, dconf, Brave's profile,
-# torrra's config, lazygit's state … all stay in there.
+# lazygit's state … all stay in there.
 #
 # Fetched once into apps-cache/ (GitHub releases / git; kept between runs):
 #   opt/     yazi + ya (latest release, as lib/upstream.sh), lazygit, neovim, tree-sitter
 #   nvim/    neovim's plugins, tree-sitter parsers and Mason tools (~/.local/share/nvim)
 #   media/   the test video (ffmpeg) and the demo files
-# Also used: btop and zathura from apt, mpv 0.41 (../media/mpv041/AppDir), torrra 2.5.1
-# (../media/venv313), Brave Origin (../brave/root/opt/brave.com/brave-origin).
+# Also used: btop and zathura from apt, mpv 0.41 (../media/mpv041/AppDir), Brave Origin
+# (../brave/root/opt/brave.com/brave-origin).
 set -uo pipefail
 APPS_SELF=$(readlink -f "$0")
 # shoot.sh, without its main part (the last if … fi): every function and setting it has
@@ -36,14 +36,13 @@ SH=/tmp/shoot-kawa-apps            # staged helpers (readable by $K); shoot.sh's
 X=/tmp/xdg-kawa-apps               # the session's XDG_RUNTIME_DIR
 C=$R/apps-cache
 REPO=${FEDOKAWAII_REPO:-/opt/kit-repo}   # (the copy theme.sh was run from: kit.sh keeps it the merge copy)
-ALL_GROUPS="yazi nvim lazygit btop mpv zathura filechooser share torrra brave books notes system
+ALL_GROUPS="yazi nvim lazygit btop mpv zathura filechooser share brave books notes system
   nvim-whichkey nvim-picker nvim-grep nvim-split nvim-lsp lazygit-log lazygit-commit lazygit-stage yazi-preview
   yazi-drives wiremix bluetui visidata herdr"
 ALL_GROUPS=$(echo $ALL_GROUPS)
 ONLY=${APPS_ONLY:-$ALL_GROUPS}
 KEY=0123456789abcdef0123456789abcdef       # the stand-in Prowlarr's API key
 MPV_APPDIR=${APPS_MPV_APPDIR:-$(readlink -f "$R/../media/mpv041/AppDir")}
-TORRRA_VENV=${APPS_TORRRA_VENV:-$(readlink -f "$R/../media/venv313")}
 BRAVE_DIR=${APPS_BRAVE_DIR:-$(readlink -f "$R/../brave/root/opt/brave.com/brave-origin")}
 CA=/tmp/ca-bundle.crt                      # a CA bundle $K can read (the agent proxy's)
 NETENV=(HTTPS_PROXY="${HTTPS_PROXY:-}" https_proxy="${HTTPS_PROXY:-}" NO_PROXY="${NO_PROXY:-}"
@@ -174,9 +173,7 @@ for_window [app_id="^kawa-dialog$"] floating enable, move position center   # (k
 for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable, move position center
 for_window [app_id="^brave"] floating enable, resize set 1284 804, move position center
 EOF
-  install -d -m 755 "$SH/opt" "$SH/mpv" "$SH/torrra-venv" "$SH/brave" "$SH/bin" "$SH/share-bin"
-  # torrra's wrapper, as setup.sh installs it (/usr/local/bin/kawa-torrra)
-  install -m 755 "$REPO/configs/setup/kawa-torrra" "$SH/bin/kawa-torrra"
+  install -d -m 755 "$SH/opt" "$SH/mpv" "$SH/brave" "$SH/bin" "$SH/share-bin"
   # the screen-share menu's two monitors (the input names DP-1 and HDMI-A-1): wlr-randr
   # answering for them, as on a two-monitor machine
   cat >"$SH/share-bin/wlr-randr" <<'EOF'
@@ -244,7 +241,6 @@ outer_apps() {
     command -v "$b" >/dev/null || miss+=("$b")
   done
   [[ -x $MPV_APPDIR/bin/mpv ]] || miss+=("mpv 0.41 AppDir ($MPV_APPDIR)")
-  [[ -x $TORRRA_VENV/bin/python ]] || miss+=("torrra venv ($TORRRA_VENV)")
   [[ -x $BRAVE_DIR/brave ]] || warn "no Brave Origin at $BRAVE_DIR: the brave group is skipped"
   ((${#miss[@]} == 0)) || die "missing: ${miss[*]} (see README.md)"
   python3 -c 'import PIL' 2>/dev/null || die "python3-PIL missing"
@@ -254,9 +250,6 @@ outer_apps() {
   for b in waybar mako foot swaylock wireplumber sway pipewire; do
     pgrep -u "$K" -x "$b" >/dev/null && { warn "$K also runs $b outside apps.sh (left alone)"; break; }
   done
-  if want torrra && [[ -n $(awk 'NR > 1 && $4 == "0A" && $2 ~ /:25D0$/' /proc/net/tcp) ]]; then
-    die "something already listens on 127.0.0.1:9696 (the stand-in Prowlarr needs it)"
-  fi
   mkdir -p "$OUT" "$LOG" "$C"
   fetch_tools || die "the tools could not be fetched"
   stage
@@ -377,7 +370,7 @@ home_setup() {   # what the user's home holds for the shots (all inside the over
 }
 
 demo_repo() {   # (replaces shoot.sh's) ~/repos/fedokawaii with a history: the repo's files committed
-  # in steps over a few weeks, a merged branch (wallpaper) and an open one (torrra), a remote
+  # in steps over a few weeks, a merged branch (wallpaper) and an open one (torrents), a remote
   # one commit behind; then shoot.sh's work in progress (+1 staged, ~2 modified, ?1 untracked)
   local d=$KH/repos/fedokawaii n=0
   rm -rf "$d" "$KH/repos/.remote"
@@ -409,8 +402,8 @@ demo_repo() {   # (replaces shoot.sh's) ~/repos/fedokawaii with a history: the r
   ci "2026-09-22T21:07:00+04:00" "system: the greeter, snapshots around dnf" configs/setup/kawa-greet configs/setup/kawa-snap
   ci "2026-10-02T20:30:00+04:00" "verify.sh: check every phase and the theme" verify.sh
   ci "2026-10-08T22:15:00+04:00" "docs: the handbook (markdown + PDF)" docs bin/brave-origin
-  g checkout -q -b torrra
-  ci "2026-10-10T19:55:00+04:00" "torrra: kawa-torrra and a Prowlarr container" configs/setup/kawa-torrra configs/setup/kawa-torrra.profile.sh configs/setup/prowlarr.container
+  g checkout -q -b torrents
+  ci "2026-10-10T19:55:00+04:00" "torrents: kawa-torrents and a Prowlarr container" bin/kawa-torrents configs/setup/prowlarr.container
   g checkout -q main
   # whatever the steps above did not name (helpers added since: books, notes, …), so the
   # work in progress below is all the Files panel shows
@@ -822,37 +815,6 @@ shot_share() {   # the screen-share picker: kawa-share fed what xdg-desktop-port
   [[ -f $LT/app-share.log ]] && mv -f "$LT/app-share.log" "$LT/share.log"
 }
 
-shot_torrra() {   # torrra 2.5.1 through kawa-torrra, a stand-in Prowlarr, "ubuntu 24.04" searched
-  local fp
-  python3 -I "$SH/lib/fakeprowlarr.py" "$KEY" 9696 >"$LT/fakeprowlarr.log" 2>&1 &
-  fp=$!
-  waitfor 10 "the stand-in Prowlarr" python3 -I -c 'import socket; socket.create_connection(("127.0.0.1", 9696), 1)'
-  # Prowlarr runs on demand: kawa-torrra asks systemd --user whether it is up and starts it
-  # if not. There is no user manager here, and the stand-in is up already: a systemctl that
-  # says so (for that one question; everything else goes to the real one)
-  install -d -m 755 "$SH/torrra-bin"
-  cat >"$SH/torrra-bin/systemctl" <<'EOF'
-#!/bin/sh
-case "$*" in *is-active*prowlarr*) exit 0 ;; esac
-exec /usr/bin/systemctl "$@"
-EOF
-  chmod 755 "$SH/torrra-bin/systemctl"
-  # as the launcher entry starts it (kawa-term kawa-torrra --open): the search screen
-  TAPP=app-torrra
-  k env PATH="$SH/torrra-bin:$SH/stubs:$STACK/bin:$KH/.local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin" \
-    KAWA_TORRRA_VENV="$SH/torrra-venv" footclient -E -a "$TAPP" -D "$KH" -- "$SH/bin/kawa-torrra" --open >>"$LT/torrra.log" 2>&1 &
-  TPID=$!
-  waitfor 10 "the torrra window" win_geom "$TAPP" || { kill "$fp"; return; }
-  sleep 4
-  python3 -I "$SH/lib/appshot.py" window "$OT/app-torrra-search-full.png" "$OT/app-torrra-search.png" \
-    $(win_geom "$TAPP") --settle 1 --timeout 8 >/dev/null 2>>"$LT/torrra.log"
-  k wtype -s 300 -d 40 "ubuntu 24.04" -k Return >/dev/null 2>&1
-  sleep 4
-  capture torrra "$TAPP" 1.5 15
-  term_close -k Escape -k Escape -M ctrl -k q -m ctrl
-  kill "$fp" 2>/dev/null; wait "$fp" 2>/dev/null
-}
-
 shot_brave() {   # Brave Origin on its new-tab page: GTK mode (theme.sh's Preferences), Fedokawaii
   # --no-first-run: no one-time welcome tab (brave://welcome, "Set Brave as default browser"),
   # which would otherwise come back on every start until answered; --no-default-browser-check:
@@ -1036,7 +998,6 @@ inner_apps() {
   mount_home "$T"
   mount --bind "$SH/dconf-local" /etc/dconf/db/local || warn "$T: dconf defaults bind failed"
   mount --bind "$MPV_APPDIR" "$SH/mpv" || warn "$T: mpv AppDir bind failed"
-  mount --bind "$TORRRA_VENV" "$SH/torrra-venv" || warn "$T: torrra venv bind failed"
   [[ -d $BRAVE_DIR ]] && { mount --bind "$BRAVE_DIR" "$SH/brave" || warn "$T: Brave bind failed"; }
   home_setup
   local ot=$OT; OT=$W                    # (session() saves its wallpaper grab into $OT)
@@ -1049,8 +1010,7 @@ inner_apps() {
   read -r _ _ _ BARH <<<"$(img bbox "$W/wallpaper.ppm" "$W/desk.ppm")"
   [[ $BARH =~ ^[0-9]+$ && $BARH -lt 200 ]] || BARH=27
   { echo "versions:"; cat "$SH/opt/versions"; btop --version; zathura --version 2>&1 | head -1
-    "$SH/mpv/bin/mpv" --version 2>&1 | head -1; "$SH/torrra-venv/bin/python" -m pip --version 2>/dev/null | head -0
-    "$SH/torrra-venv/bin/python" -I -c 'import importlib.metadata as m; print("torrra", m.version("torrra"), "textual", m.version("textual"))'
+    "$SH/mpv/bin/mpv" --version 2>&1 | head -1
     [[ -x $SH/brave/brave ]] && "$SH/brave/brave" --version 2>/dev/null; } >"$LT/versions.txt" 2>&1
   # (debugging: APPS_HOLD=1 keeps the session up until $SH/release exists; enter it with
   #  nsenter -t <this PID 1's pid> -m -p, then run as the user with the session's environment)
@@ -1082,7 +1042,6 @@ inner_apps() {
   want backup-pick && shot_backup_pick
   want ctrlt       && shot_ctrlt
   want system      && shot_system
-  want torrra      && shot_torrra
   want wiremix     && shot_wiremix
   want bluetui     && shot_bluetui
   want visidata    && shot_visidata
