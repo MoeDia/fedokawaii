@@ -317,6 +317,33 @@
 .#.....
 .#.....
 
+# the keys as every keycap shows them (kawa-panel's @key-super, @key-shift: panel-art.txt), for
+# the text that names them (the critical notice's dismiss): Super the torii, Shift its hollow
+# arrow, on the capitals' rows
+= ⛩ ui 3
+#....#.
+######.
+.####..
+.#..#..
+######.
+.#..#..
+.#..#..
+.#..#..
+.#..#..
+.#..#..
+
+= ⇧ ui 3
+...#...
+..#.#..
+.#...#.
+.##.##.
+..#.#..
+..#.#..
+..#.#..
+..#.#..
+..#.#..
+..###..
+
 # Sumi UI 16 (ui16, its bold ui16b): 8 × 20, Shinonome Gothic 16 — capitals and figures on
 # rows 1–13 (baseline under row 13), small letters rows 5–13, the minus and the plus's middle
 # on row 7, the full stop 2 × 2 on rows 12–13 (the bold's 3 × 2); the bold's upright strokes

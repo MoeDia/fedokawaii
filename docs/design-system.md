@@ -649,7 +649,7 @@ the tiles of a group, 12 px between groups.
   (12 px, `accent_text`; the bell for an app that sends none of ours) and the title in `strong`, then the body in `text` on 20 px lines,
   aligned with the title; progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
-  left out), the title `strong`, and a last line with the key that takes it away: its keys in the text screens' form (Pango draws no pictures: ` super ` ` shift ` ` n `, `strong` on `edge`), ` dismiss` `muted`
+  left out), the title `strong`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the torii and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
