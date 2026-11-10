@@ -173,7 +173,7 @@ for th in ("dark", "light"):
         if __import__("os").path.exists(T + th + "/" + old): bad.append(f"{th}/{old}: still there")
     sc = Image.open(T + th + "/kami-scroll.png").convert("RGBA")
     want(f"{th}/kami-scroll.png: its height", sc.size[1], height)
-tiles = ["#custom-torii", "#custom-gear", "#custom-menu", "#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
+tiles = ["#custom-torii", "#custom-menu", "#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
         ["#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-mode", "#custom-drives", "#custom-downloads",
          "#custom-kb", "#custom-mem", "#custom-volume", "#custom-weather"]
 for sel in tiles:
@@ -235,19 +235,12 @@ want("the thump held 60 ms, then the seal (GTK 3's steps(1, start): two frames, 
 gap = lambda s: 1 + box(s)[1][3]
 for sel in [f"#custom-tag{k}" for k in range(2, 10)] + ["#custom-timer", "#custom-volume", "#custom-weather"]:
     want(f"→ {sel} (within a group)", gap(sel), 4)
-for sel in ("#custom-menu",):
-    want(f"→ {sel} (within a group: the gear's)", gap(sel), 4)
-# the gear: a picture, its 20 columns 10 px from the paper (the padding box one column in) either
-# side; its 20 rows the line's, 10–29 (5 of paper above)
-gp = box("#custom-gear")[3].get("background-position", "").split(",")[0].split()
-want("#custom-gear: the paper → its ink", 1 + px(gp[0]), PAD)
-want("#custom-gear: its rows (10–29)", 5 + px(gp[1]), 10)
 # the mark (S96): the monoline retro skull, Sumi Icons Bar's face (16 columns, ink from the pen),
 # 10 px from the paper either side
 want("#custom-menu: the paper → the mark", L("#custom-menu", 0), PAD)
 want("#custom-menu: the mark → the paper's end", (1 + box("#custom-menu")[0][3] + 16 + box("#custom-menu")[0][1]) - (1 + box("#custom-menu")[0][3] + 16), PAD)
 want("#custom-menu: no picture of its own", re.findall(r"head-[a-z0-9-]+\.png", css), [])
-for sel in ("#custom-tag1", "#focused", "#custom-gear"):
+for sel in ("#custom-tag1", "#focused", "#custom-menu"):   # (the skull: quick settings' button, S99: the gear gone)
     want(f"→ {sel} (between groups)", gap(sel), 12)
 want("the screen's left edge → the torii's hairline (x 8)", box("#custom-torii")[1][3], 8)
 want("the face's hairline → the screen's right edge (x 1911: 8 px of air, the shadow's column in them)", 1 + box("#custom-menu")[1][1], 8)

@@ -19,8 +19,8 @@ Three clicks on the bar, each answered by a panel:
 ```keys
 click the date      the calendar drops down under it
 Esc                 it closes
-click the gear      quick settings drops down; the gear turns
-Esc                 it closes, and the gear stands still
+click the skull     quick settings drops down; the skull turns vermilion
+Esc                 it closes, and the skull is ink again
 ```
 ```output
 each tile answers a click with a panel right under it
@@ -29,7 +29,7 @@ each tile answers a click with a panel right under it
 ## idea
 The bar is a row of tiles, like paper laid across the top. Read it from left to right.
 
-On the left, the torii opens the launcher. Then come the desks as numerals, the layout's icon, and the focused window's title. In the middle hangs a scroll with the date, the day and the time. On the right sit the music, the memory, the volume, the brightness and the weather. Then comes the gear, for quick settings, and last the head.
+On the left, the torii opens the launcher. Then come the desks as numerals, the layout's icon, and the focused window's title. In the middle hangs a scroll with the date, the day and the time. On the right sit the music, the memory, the volume and the weather. Last comes the skull: a click on it opens quick settings.
 
 ```term tile
 one part of the bar: an icon, a few words or a number, on its own piece of paper
@@ -42,7 +42,7 @@ Warm-up: Name the tiles aloud, left to right, without clicking. Then point at ea
 
 Real: Click the time and pick 5 min. An hourglass counts down beside the clock. Click the time again and pick cancel the timer. Then point at the volume and turn the mouse wheel one notch at a time. Watch the number and the speaker's waves.
 
-Stretch: Predict first. How much does one notch of the wheel change the volume? Write the number down, turn one notch, and compare. Turn it back. Then click the gear and close quick settings with a click outside it.
+Stretch: Predict first. How much does one notch of the wheel change the volume? Write the number down, turn one notch, and compare. Turn it back. Then click the skull and close quick settings with a click outside it.
 
 ```hint
 The number beside the speaker is the volume in percent. Read it before and after one notch.
@@ -54,8 +54,8 @@ One notch moves the volume by 2. A click anywhere outside a panel closes it, the
 ## check
 ```check
 ask: Which tile near the right end of the bar opens quick settings?
-answer: the gear
-proof: grep -A1 '"custom/gear":' configs/home/.config/waybar/config.jsonc | grep -q '"on-click": "kawa-quick"'
+answer: the skull
+proof: grep -A1 '"custom/menu":' configs/home/.config/waybar/config.jsonc | grep -q '"on-click": "kawa-quick"'
 ```
 
 ## behind

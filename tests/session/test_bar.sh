@@ -311,11 +311,11 @@ import json, re, sys
 c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
 sys.exit("custom/brightness" in c or any("custom/brightness" in g.get("modules", []) for g in c.values() if isinstance(g, dict)) or "custom/brightness" in c["modules-right"])
 EOF
-eq "$(wbexec custom/gear on-click)" "kawa-quick" "the gear: quick settings, asked of the panel"
-python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" <<'EOF' && _ok || _no "the head has a click of its own: the gear's (d4)"
+eq "$(wbexec custom/menu on-click)" "kawa-quick" "the skull: quick settings, asked of the panel (S99)"
+python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" "$REPO/configs/home/.config/waybar/style.css" <<'EOF' && _ok || _no "the gear is back, or the skull is not the right end (S99)"
 import json, re, sys
 c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
-sys.exit("on-click" in c["custom/menu"] or c["modules-right"][-2:] != ["custom/gear", "custom/menu"])
+sys.exit("custom/gear" in c or c["modules-right"] != ["group/status", "custom/menu"] or "gear" in open(sys.argv[2]).read())
 EOF
 eq "$(wbexec custom/mode on-click)" "setsid -f kawa-quick dnd" "the mode tile: do not disturb's own dropdown, apart from the bar (a menu waits for its answer)"
 eq "$(wbexec custom/volume on-click-right) | $(wbexec custom/volume on-scroll-up) | $(wbexec custom/volume on-scroll-down)" "kawa-volume mute | kawa-volume up 2 | kawa-volume down 2"
@@ -324,7 +324,7 @@ eq "$(wbexec custom/weather on-click)" "setsid -f kawa-weather --menu"
 eq "$(wbexec custom/date on-click) $(wbexec custom/day on-click)" "setsid -f kawa-calendar setsid -f kawa-calendar"
 eq "$(wbexec custom/time on-click)" "setsid -f kawa-timer"
 case_ "each lit item's module answers the signal its opener pokes (the panel's: its panels, dropdowns and the launcher)"
-for m in custom/torii:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/menu:15 custom/gear:15 custom/mode:12 custom/layout:9; do
+for m in custom/torii:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/menu:15 custom/mode:12 custom/layout:9; do
   eq "$(wbexec "${m%:*}" signal)" "${m#*:}" "${m%:*}"
 done
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -376,7 +376,7 @@ has "$(st urgent)" "color: @asagi;" "one asking for you: asagi"
 has "$(st selected)" "color: @seal-ink;" "where you are: on the seal, the paper's ink"
 has "$(st selected)" 'url("../fedokawaii/current/kami-seal.png")'
 has "$(grep -E '^\.tag \{' "$S_")" "color: @faint;" "an empty one: faint"
-for m in custom-torii custom-layout custom-menu custom-gear custom-mem custom-volume custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
+for m in custom-torii custom-layout custom-menu custom-mem custom-volume custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
   grep -q "#$m\.active" "$S_" && _ok || _no "#$m has no lit look"
 done
 python3 -I - "$S_" <<'EOF' && _ok || _no "see above"
@@ -389,8 +389,6 @@ for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
         # (lit: a word's ink — a vermilion tile's fill instead: its brighter picture and ground;
         # the mood's face its open frame, the lit fill being the shared rule's)
         if sel.strip() == "#custom-menu.active" and props == {"background-image"}: continue
-        # (the gear turns: its strip of poses, stepped)
-        if sel.strip() == "#custom-gear.active" and props == {"background-image", "animation"}: continue
         if props != ({"border-image", "background-color"} if red else {"color"}): print(sel.strip(), "changes", props); bad = 1
 sys.exit(bad)
 EOF
@@ -410,21 +408,4 @@ has "$(grep -E '^#custom-menu\.active +\{' "$S_")" "color: @accent-text;"
 lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"
 for th in dark light; do compgen -G "$REPO/configs/home/.config/fedokawaii/themes/$th/head-*" >/dev/null && _no "$th: an old head picture is back" || _ok; done
 
-case_ "quick settings' gear (d4, tools/build-gear.py): still at rest, four poses 40 rows apart while open, stepped (no frame between), both moods"
-for th in dark light; do
-  for f in gear gear-turn; do
-    eq "$(python3 -I -c 'import struct,sys; d=open(sys.argv[1],"rb").read(); print(*struct.unpack(">II", d[16:24]), d[25])' "$REPO/configs/home/.config/fedokawaii/themes/$th/$f.png")" "20 160 6" "$th/$f.png: 20 × 160 with alpha"
-  done
-done
-has "$(grep -A4 -E '^#custom-gear \{$' "$S_")" 'url("../fedokawaii/current/gear.png")'
-grep -A4 -E '^#custom-gear \{$' "$S_" | grep -q animation && _no "the gear turns at rest" || _ok
-has "$(grep -A3 -E '^#custom-gear\.active \{$' "$S_")" "animation: kawa-gear 500ms steps(4, start) infinite;" "four poses, 125 ms each, nothing between"
-has "$(grep -E '^@keyframes kawa-gear' "$S_")" "from { background-position: 9px 5px, 0 0; }" "its 20 rows the line's (5 above), 10 px in"
-has "$(grep -E '^@keyframes kawa-gear' "$S_")" "to { background-position: 9px -155px, 0 0; }" "4 × 40 rows up, never a step across"
-setup; setrun
-gear_ex=$(wbexec custom/gear)
-eq "$(sh -c "$gear_ex")" "{\"text\":\"$ICON_SUN_BAR\"}" "at rest: not lit (the glyph unseen, 20 columns)"
-echo $$ >"$R/kawa-panel.open"
-eq "$(sh -c "$gear_ex")" "{\"text\":\"$ICON_SUN_BAR\",\"class\":\"active\"}" "quick settings open: turning"
-rm -f "$R/kawa-panel.open"
 done_

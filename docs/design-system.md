@@ -289,7 +289,7 @@ screen and the bar's paper share one rhythm.
 - **Key**: one row high, `key` fill, 1 px `edge` frame inside the row; its icon and name centred
   by their ink. Two or three share a row, 8 apart, the row the content's width; an icon-only key
   is 20 × 20.
-- **Quick settings** (Super+X, the gear on the bar — the owner, 4 Nov: "over-engineered, a simpler way; forget this
+- **Quick settings** (Super+X, the skull on the bar — the owner, 4 Nov: "over-engineered, a simpler way; forget this
   circle", then "way too simple, improve"): a list with presence. No masthead (S87, the owner 10 Nov: the panel starts with
   the brightness): the two levels as instruments first, 8 px apart. Then the rows (24 px, §3) under their labels: screen (theme, night light, do not disturb,
   screensaver, freesync, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
@@ -618,7 +618,7 @@ and the time to the second (the owner, 4 Nov 21:46).
 | 35 | the hairline |
 | 36–37 | the shadow, a pixel further right each row; the finials down to 38 |
 | 10–29 | the icons (Sumi Icons Bar, 20 px) on the line's rows |
-| 10–29 | the gear (20 × 20) and the skies (20 × 20) on the line's rows, as an icon |
+| 10–29 | the skies (20 × 20) on the line's rows, as an icon |
 
 Across: the outer tiles' hairlines on x 8 and x 1911 — the windows' edges (§12); 10 px from the
 paper's edge to the ink on both sides of every tile, and 10 from an icon's ink to its value's (words
@@ -638,8 +638,7 @@ the tiles of a group, 12 px between groups.
 | do not disturb | its icon (the quiet bell) only while on; a click opens its own dropdown — off · for an hour · until the morning · on, the one in force marked (§4 chosen); a timed one ends by itself |
 | downloads | while something downloads: its icon moving |
 | the others | timer, recording, drives, memory, volume, the weather (no brightness tile: quick settings alone, S87) — each its own tile, icon and value; the weather's icon is a picture of its sky (20 × 20, the bar's weather icons filled: a few inks: the sun vermilion with gold rays, the moon gold with its star, clouds in two tones, rain and snow blue, lightning gold — clear and partly cloudy by day and by night, cloud, fog, rain, snow, storm), laid on the paper 10 px in on the paper's middle, the temperature 10 px after it |
-| quick settings | the gear's tile, 4 px before the right end's: a brass gear of eight teeth (20 × 20, the kanagu brass, `tools/build-gear.py`), still at rest, its hub a rivet; while quick settings are open it turns, a tooth in four poses of 125 ms (a picture stepped, nothing between: waybar 0.4 % of a core), its hub the seal's ink; under the pointer its first pose. The click is the gear's |
-| the mark | the right end's tile: quick settings' mark, the retro pixel skull (S96: Sumi Icons Bar's face, `art/icons-bar.txt` @face, 16 × 16, two-pixel strokes, mirror-symmetric) in the bar's ink, `accent_text` while quick settings are open; the 36 px paper, 10 px of it either side of the skull; no click of its own |
+| quick settings | the right end's tile, 12 px after the status group's: quick settings' button (S99: no gear, no second button), the retro pixel skull (S96: Sumi Icons Bar's face, `art/icons-bar.txt` @face, 16 × 16, two-pixel strokes, mirror-symmetric) in the bar's ink, `accent_text` while quick settings are open; the 36 px paper, 10 px of it either side of the skull; the click opens quick settings |
 | lit | under the pointer, or while what it opened is on screen: `asagi` at once (a vermilion tile: `accent_hi`) |
 
 ## 9. Notices, the level display, the lock, login, screensaver, boot

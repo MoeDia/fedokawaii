@@ -5,8 +5,7 @@
 #   · 39 rows: 4 of air, the hairline, 30 of paper, the hairline, 2 of shadow, a row of air
 #   · the outer tiles' hairlines on x 8 and x 1911; 4 px hairline to hairline within a group,
 #     12 between groups (the shadow's column in the gap)
-#   · 10 px from the paper's edge to the ink, both sides, in every tile (the gear's odd pixel on
-#     its right); the ink on the line's rows (10–29); the head (a picture) centred on the paper (the
+#   · 10 px from the paper's edge to the ink, both sides, in every tile; the ink on the line's rows (10–29); the head (a picture) centred on the paper (the
 #     lighty's points of light 2 px either way)
 #   · the workspace you are on: its seal 26 px across, rows 7–32, 5 px of paper either side, its
 #     numeral (16 wide) 10 px from the paper either side: the two centred on each other
@@ -30,7 +29,7 @@ for th in dark light; do
   [[ " $* " == *" --repo-art "* ]] && fibre=$here/../../configs/home/.config/fedokawaii/themes/$th/kami-fibre.png
   m=$(python3 -I "$here/shots.py" bar "$out/$th/bar.png" "$fibre") || { echo "bar-geometry: no bar measured" >&2; exit 2; }
   [[ $(grep '^rows ' <<<"$m") == "rows 0+4 4+1 5+30 35+1 36+1 37+1 38+1" ]] || no "rows: $(grep '^rows ' <<<"$m") (want 4 air, hairline, 30 paper, hairline, 2 shadow, air)"
-  first=$(grep -m1 '^tile ' <<<"$m"); last=$(grep '^tile ' <<<"$m" | tail -n1); gear=$(grep '^tile ' <<<"$m" | tail -n2 | head -n1)
+  first=$(grep -m1 '^tile ' <<<"$m"); last=$(grep '^tile ' <<<"$m" | tail -n1)
   [[ $(cut -d' ' -f2 <<<"$first") == 8 ]] || no "the left tile's hairline on x $(cut -d' ' -f2 <<<"$first"), not 8"
   [[ $(cut -d' ' -f3 <<<"$last") == 1912 ]] || no "the right tile's shadow column on x $(cut -d' ' -f3 <<<"$last"), not 1912 (its hairline on 1911)"
   read -ra air < <(sed -n 's/^gaps //p' <<<"$m")
@@ -53,11 +52,7 @@ for th in dark light; do
         || no "the head at $a: $l/$r px from the paper, rows $r0–$r1 (want centred)"
       continue
     fi
-    if [[ "tile $a $b " == "$(cut -d' ' -f1-3 <<<"$gear") " ]]; then   # (the gear: 16 columns, 10 to the left, the odd pixel to the right)
-      ((l == 10 && (r == 10 || r == 11))) || no "the gear at $a: $l/$r px from the paper (want 10, 10 or 11)"
-    else
-      ((l == 10 && r == 10)) || no "the tile at $a: $l px paper→ink, $r px ink→paper (want 10, 10)"
-    fi
+    ((l == 10 && r == 10)) || no "the tile at $a: $l px paper→ink, $r px ink→paper (want 10, 10)"
     ((r0 >= 10 && r1 <= 29)) || no "the tile at $a: ink on rows $r0–$r1 (outside the line's 10–29)"
   done < <(grep '^tile ' <<<"$m")
   sc=$(grep ' scroll$' <<<"$m") || { no "no clock"; continue; }

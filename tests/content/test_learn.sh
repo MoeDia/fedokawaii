@@ -203,7 +203,7 @@ s=$(pty 60x10 G '!dump' | screens); has "$s" "concept map"; lacks "$s" "q  close
 rc 2 kawa-learn --part nonsense </dev/null
 # (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
 clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "enter  next"
-s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the gear at the right end of the bar"; has "$s" "close it with"
+s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the skull at the right end of the bar"; has "$s" "close it with"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "7 of 7"; has "$s" "next: Windows, workspaces and keys"; has "$s" "ch. 7"; has "$s" "Tiling, in pictures"
 grep -qx toured "$ST/learn.guide" && _ok || _no "the tour's end not kept"
 s=$(pty 118x40 '!dump' | screens); has "$s" "Windows, workspaces and keys"; has "$s" "seen"

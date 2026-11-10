@@ -10,7 +10,7 @@ software: fedokawaii r28
 ## remember
 ```quiz
 q: Which tile near the right end of the bar opens quick settings?
-a: the gear
+a: the skull
 ```
 
 ## example

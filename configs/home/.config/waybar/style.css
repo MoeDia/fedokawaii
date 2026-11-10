@@ -7,7 +7,6 @@
    and its faint fibre inside: one frame, nothing inside it. tools/build-themes.py draws the
    pictures, per theme, exactly to their box —
      the torii               a vermilion tile at the left end (lit: the brighter vermilion)
-     the gear                quick settings' brass gear on its tile, turning while they are open
      the head                the mood's on the paper of the right end's tile
      the workspaces          a tile each: its numeral (16 × 16) faint while empty, the text's
                              ink while it holds windows, asagi while it asks for you; the one
@@ -57,7 +56,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 /* ── a tile ─────────────────────────────────────────────────────────────────────────── */
 #custom-torii, .tag, #focused, #custom-nowplaying, #custom-timer, #custom-record,
 #custom-mode, #custom-drives, #custom-downloads, #custom-kb, #custom-mem, #custom-volume,
-#custom-weather, #custom-gear, #custom-menu {
+#custom-weather, #custom-menu {
   border-style: solid;
   border-color: transparent;
   border-width: 5px 2px 4px 2px;
@@ -82,34 +81,13 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   color: @strong-on-accent;
 }
 #custom-torii { margin-left: 8px; padding-right: 10px; }  /* (its 20 px drawing: ink from the pen, no air) */
-#custom-gear  { margin-left: 11px; }
-#custom-menu  { margin-left: 3px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }  /* (its right hairline on x 1911) */
+#custom-menu  { margin-left: 11px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }  /* (its right hairline on x 1911) */
 /* the mood's mark (S96, S91.3's rules): a retro pixel skull, Sumi Icons Bar's face (art/icons-bar.txt: 16 × 16,
    two-pixel strokes, mirror-symmetric: the cranium, two 3 × 3 sockets, the nose, the jaw's teeth), on the icons' middle
-   like every bar icon; in the bar's ink, vermilion while quick settings are open. The 36 px paper as before:
+   like every bar icon; quick settings' one button (S99), in the bar's ink, vermilion while they are open. The 36 px paper as before:
    10 px of it either side of the skull. */
 #custom-menu        { color: @text; }
 #custom-menu.active { color: @accent-text; }
-/* quick settings' gear (tools/build-gear.py: 20 × 20 poses 40 rows apart, so the paper's 30 rows only
-   ever hold one): at rest still, its hub a rivet; while they are open it turns, a tooth (45°) in four
-   poses of 125 ms, its hub the seal's ink — a picture stepped up 40 rows a pose, nothing redrawn
-   between, never a step across; under the pointer its first pose, still (GTK 3 reads steps(4, start)
-   as CSS's steps(4, end): pose 1 first, each held its 125 ms). Its 20 columns 10 px from the paper
-   either side (the 20 px of an unseen 20-column drawing, the sun's bar twin, set the tile); its 20
-   rows on the line's (5 above) */
-#custom-gear {
-  background-image: url("../fedokawaii/current/gear.png"), url("../fedokawaii/current/kami-fibre.png");
-  background-repeat: no-repeat, repeat;
-  background-position: 9px 5px, 0 0;
-  padding-right: 10px;
-  color: transparent;
-}
-#custom-gear:hover { background-image: url("../fedokawaii/current/gear-turn.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-gear.active {
-  background-image: url("../fedokawaii/current/gear-turn.png"), url("../fedokawaii/current/kami-fibre.png");
-  animation: kawa-gear 500ms steps(4, start) infinite;
-}
-@keyframes kawa-gear { from { background-position: 9px 5px, 0 0; } to { background-position: 9px -155px, 0 0; } }
 
 /* ── the workspaces ─────────────────────────────────────────────────────────────────── */
 .tag { color: @faint; padding-right: 10px; }   /* (the numerals: 16 × 16, no air of their own) */
