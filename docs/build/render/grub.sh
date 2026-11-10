@@ -30,7 +30,9 @@ menuentry 'Fedora Linux (7.2.15-300.fc45.x86_64) 45 (Forty Five)' { true }
 menuentry 'Fedora Linux (7.2.13-300.fc45.x86_64) 45 (Forty Five)' { true }
 menuentry 'UEFI Firmware Settings' { fwsetup }
 EOF
-grub-mkrescue -o "$W/grub.iso" "$W/iso" >/dev/null 2>&1
+# (Fedora: GRUB_MKRESCUE=grub2-mkrescue GRUB_MODULES=…/usr/lib/grub/x86_64-efi, the modules from
+# grub2-efi-x64-modules unpacked anywhere; OVMF_CODE/OVMF_VARS from /usr/share/edk2/ovmf)
+${GRUB_MKRESCUE:-grub-mkrescue} ${GRUB_MODULES:+-d "$GRUB_MODULES"} -o "$W/grub.iso" "$W/iso" >/dev/null 2>&1
 cp "$VARS" "$W/vars.fd"
 qemu-system-x86_64 -machine q35 -m 512 -display none -vga std \
   -drive "if=pflash,format=raw,readonly=on,file=$CODE" -drive "if=pflash,format=raw,file=$W/vars.fd" \

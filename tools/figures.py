@@ -6,7 +6,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
   app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change yazi-drives app-share
-  app-filechooser pack packsheet icons pointers)
+  app-filechooser pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -29,7 +29,8 @@ list (configs/…/wallpapers.list, in its order, dark then light), each cropped 
 kawa-wallpaper crops it (its side) and reduced (Lanczos), from the fetched pack
 (~/.local/share/fedokawaii/wallpapers) or, for the desktop's own (toolkit:), from the repo;
 icons and pointers, the builders' own sheets (build-icons.py, build-cursors.py --preview), drawn
-from a copy of HEAD so the committed fonts stay untouched. Each is saved with a palette when its
+from a copy of HEAD so the committed fonts stay untouched. grub: KITDIR/grub.png, the boot menu as GRUB
+draws it (docs/build/render/grub.sh, the theme from render/grub-theme.sh), halved. Each is saved with a palette when its
 colours fit in one (the pictures: 256 colours, dithered), to keep the set under 6 MB."""
 import os
 import subprocess
@@ -240,6 +241,8 @@ for n in names:
         im = Image.new("RGB", (rows[0].width, rows[0].height + GAP + rows[1].height), DARK)
         im.paste(rows[0], (0, 0))
         im.paste(rows[1], (0, rows[0].height + GAP))
+    elif n == "grub":    # GRUB's own screen (docs/build/render/grub.sh KITDIR/grub.png), halved: its pixels are 2 px
+        im = Image.open(os.path.join(kit, "grub.png")).convert("RGB").resize((960, 540), Image.BOX)
     elif n == "icons":
         im = built("build-icons.py")
     elif n == "pointers":
