@@ -51,6 +51,7 @@ installed program itself (`--help`, `--version`, `rpm -qi`, `dnf info`). Prefer 
 (vendor, upstream, Fedora) over blogs and forums; for teaching material, published books and
 recognised authorities. Never write "X doesn't exist / isn't supported" without having looked.
 Note the source (URL or command) in the ledger next to each such decision.
+**First-party only:** the source is the project site, its official repo tags/releases, its changelog or the vendor's download page. Third-party pages and memory are leads, never proof. Every fact written into the repo carries its source URL and the date it was read. A source you cannot reach: say so, never fill the gap.
 
 ## Security (hard rules)
 - Never type, store or repeat any password; never unlock his lock screen. (Restarting his session
