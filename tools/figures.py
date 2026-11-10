@@ -5,12 +5,14 @@ under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
-  app-visidata app-wiremix app-bluetui)
+  app-visidata app-wiremix app-bluetui osd)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
 from base.png (power: from its own dim), a row a theme. A warm window (clipboard, notes), the books (books.png dark, books-add.png light: Ctrl+A) and the wallpaper
 picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
+osd: the notices (top right) over the level display (low in the middle) of osd.png, each cut where it
+differs from base.png, dark beside light.
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground."""
 import os
 import sys
@@ -81,6 +83,13 @@ def dimmed(theme, name, pad=24):
     return a.crop((box[0] - pad, box[1] + 60 - pad, box[2] + pad, box[3] + 60 + pad))
 
 
+def part(theme, name, under, box, pad=12):
+    """inside BOX (x0, y0, x1, y1) of the screen: the part of NAME that differs from UNDER, PAD around"""
+    a = shot(theme, name).crop(box)
+    d = ImageChops.difference(a, shot(theme, under).crop(box)).convert("L").point(lambda v: 255 if v > 8 else 0).getbbox()
+    return a.crop((max(0, d[0] - pad), max(0, d[1] - pad), min(a.width, d[2] + pad), min(a.height, d[3] + pad)))
+
+
 def ground_of(theme):
     return shot(theme, "base").getpixel((960, 1000))
 
@@ -118,6 +127,15 @@ for n in names:
                 x += b.width + GAP
             rows.append(row)
         im = stack(rows, ground_of("dark"))
+    elif n == "osd":    # the notices above the level display, a column a theme
+        cols = []
+        for t in ("dark", "light"):
+            notes, level = part(t, n, "base", (1200, 40, 1920, 600)), part(t, n, "base", (560, 700, 1360, 1080))
+            col = Image.new("RGB", (notes.width, notes.height + GAP + level.height), ground_of(t))
+            col.paste(notes, (0, 0))
+            col.paste(level, ((notes.width - level.width) // 2, notes.height + GAP))
+            cols.append(col)
+        im = pair(cols[0], cols[1], ground_of("dark"))
     elif n == "launcher":
         im = pair(cut("dark", n, "full"), cut("light", n, "full"), ground("dark"))
     elif n == "system":    # the status on the dark, the update tab (the next Fedora) on the light
