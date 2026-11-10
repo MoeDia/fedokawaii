@@ -47,13 +47,30 @@ rows() {
   done
 }
 
-# the first line of a script's or source's own description: "name — what it is", the name cut off
-describe() {   # describe FILE
-  local l
-  l=$(sed -n '1,6{/^#!/d;/^\/\*$/d;/^"""/!{/^[#*\/ ]/!d};/—/{s/^[#*\/" ]*[^—]*— *//;p;q}}' "$1")
-  [[ -n $l ]] || l=$(sed -n '1,8{s/^[#*\/" ]*//;/^[A-Za-z]/{p;q}}' "$1")
-  l=${l:0:120}; [[ ${#l} -lt 120 ]] || l=${l% *}
-  printf '%s' "${l%[,:;( ]}"
+# a script's or source's own description: the sentence after "name —" in its header (its
+# comment lines joined), and when that runs past one line of the table, cut at the last clause
+# (", " "; " ": " " — ") outside any brackets that fits MAX: never a word cut, never an open "("
+describe() {   # describe FILE [MAX]
+  LC_ALL=C.UTF-8 awk -v M="${2:-80}" '
+    NR > 12 { exit }
+    { l = $0; sub(/^[#*\/" ]*/, "", l) }
+    !on && /—/ { sub(/^[^—]*— */, "", l); on = 1; t = l; if (t ~ /\.( |$)/) exit; next }
+    on { if (l == "" || $0 ~ /^# {3}/) exit; t = t " " l; if (l ~ /\.( |$)/) exit }
+    END {
+      if (!on) exit
+      if (match(t, /\. /)) t = substr(t, 1, RSTART)
+      sub(/[.,:; ]+$/, "", t)
+      if (length(t) > M) {
+        d = 0; cut = 0
+        for (i = 1; i <= length(t) && i <= M; i++) {
+          ch = substr(t, i, 1)
+          if (ch == "(") d++; else if (ch == ")") d--
+          else if (d == 0 && (substr(t, i, 2) ~ /^[,;:] $/ || substr(t, i, 3) == " — ")) cut = i - 1
+        }
+        if (cut) t = substr(t, 1, cut)
+      }
+      print t
+    }' "$1"
 }
 modified() {
   local f d n hunks l
@@ -103,7 +120,7 @@ menus() {
   for f in "$TK"/bin/kawa-*; do
     grep -qE '^[^#]*([|;(]|^|do|then) *kawa-menu( |$)' "$f" 2>/dev/null || continue
     n=${f##*/}; [[ $n == @(kawa-menu|kawa-panel) ]] && continue
-    printf '%s\t%s\n' "$n" "$(describe "$f")"
+    printf '%s\t%s\n' "$n" "$(describe "$f" 100)"
   done
 }
 
@@ -112,7 +129,7 @@ case ${1:-} in
   menus)    { printf 'MENU\tWHAT IT OPENS\n'; menus; } | table ;;
   --tsv) rows ;;
   --align) table ;;   # (the aligner alone, for the tests)
-  "")    rows | table ;;
+  "")    { printf 'APP\tVERSION\tFROM\tUPDATED BY\n'; rows; } | table ;;
   -h|--help) echo "usage: kawa-inventory [--tsv|modified|menus]" ;;
   *)     echo "usage: kawa-inventory [--tsv|modified|menus]" >&2; exit 2 ;;
 esac

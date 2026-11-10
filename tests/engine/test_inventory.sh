@@ -20,6 +20,7 @@ has "$out" $'yazi\t' "a pinned release"; has "$out" "GitHub sxyazi/yazi" "its so
 has "$out" $'Steam\t-\tFlathub (in ASOBI)\tasobi' "a Flatpak of ASOBI"
 case_ "the aligned table and misuse"
 has "$("$INV")" "pinned with the desktop" "the aligned form"
+eq "$("$INV" | sed -n 1p | tr -s ' ')" "APP VERSION FROM UPDATED BY" "the apps' table has its heading, as the other two"
 case_ "every table fits the window (120 columns less the 2 the caller indents), the last column wrapped at words"
 for t in "" modified menus; do
   w=$(KAWA_INVENTORY_WIDTH=80 "$INV" $t | LC_ALL=C.UTF-8 awk '{ if (length > x) x = length } END { print x + 0 }')
@@ -29,6 +30,8 @@ wrap=$(printf 'a\tb\tone two three four five six seven\n' | KAWA_INVENTORY_WIDTH
 eq "$wrap" "$(printf '%s\n' 'a  b  one two' '      three' '      four' '      five six' '      seven')" "wrapped at words, under its column"
 case_ "what we changed and the menus of our own"
 mod=$("$INV" modified); has "$mod" "yazi" "a patched app"; has "$mod" "patched," "how"; has "$mod" "kawa-saver" "a program written here"
+has "$mod" "after the window you copied it from is closed" "a description is its whole sentence, joined across the header's lines"
+lacks "$mod" "kawa-saver.*(the owner" "a long one cut at its last clause outside brackets"
 men=$("$INV" menus); has "$men" "kawa-power" "a menu"; lacks "$men" "kawa-dwlstatus" "a script that only mentions menus"
 rc 2 "$INV" --x
 rc 0 "$INV" --help
