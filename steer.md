@@ -1324,3 +1324,20 @@ The owner (02:21): "all done from my side, i wanna wake up and find the finished
    - The same Claude Code page warns that, depending on the plan, Fable bills to usage credits rather than the plan's included limits, and that with -p it bills them without asking. Spending his money was never approved.
    - So use Fable only if you can confirm on his PC, first-party, that Fable runs inside his plan's included limits and not on usage credits. If you cannot confirm it, do not use Fable at all, and say so on the pulse in one line.
    - If it is confirmed, use it once, and narrowly: one read-only pass at effort medium that reviews the finished build before the FINAL REPORT. It is a fresh pair of eyes on the musts, the break-it tests and the ISO proof, and it writes a findings list with no edits. The other models fix what it finds. Fable never runs on routine rows.
+
+## S104 2026-11-11 02:45 (placeholder git identities: rewrite them out, guard against them)
+The owner (02:38) saw "xxxxxxxxx" in the repo's contributors and wants it gone. The full history (all branches) holds these placeholder identities:
+- x <x@x> (1ab861d3, a merge into lane-content, 9 Nov 00:51);
+- x <49558059+MoeDia@…> (f6030c8d, 9 Nov 01:02);
+- ME <a@b.c> (2 merges, incl. f6b5528f);
+- trial <trial@x> (124 "train …" commits, 5 Nov).
+1. Say on the pulse, in one line, why these identities were set: which script or pass set them, and in which worktree.
+2. The guard. Every commit is made as Mohamed Eldoush <49558059+MoeDia@users.noreply.github.com>, apart from the pulse's own identity and my steering commits. Add a check (a pre-push hook in the round's tooling, or a step in verify.sh) that refuses any other author or committer. Add a test that has been seen to fail first.
+3. The rewrite. Do it once, as part of S66's final cleanup, right before the FINAL REPORT, when no pass is running:
+   - Back up every branch: git bundle create ~/fedokawaii-pre-rewrite-<date>.bundle --all. Keep the bundle on the PC.
+   - Rewrite every branch with git filter-repo and a mailmap. It maps the four identities above to Mohamed Eldoush <49558059+MoeDia@users.noreply.github.com>, for both author and committer.
+   - Check that git log --all shows only the three allowed identities.
+   - Force-push every branch with --force-with-lease, then re-clone and check.
+   - Then re-point the round's clones (pulse, worktrees). The remote branch is mine: I will re-clone it myself.
+   - GitHub caches the contributors list and may take a while to refresh. Note that on the pulse; do not chase it.
+   This is the only history rewrite the owner has approved. Nothing else in history changes.
