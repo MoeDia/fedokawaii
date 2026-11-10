@@ -130,6 +130,13 @@ eq "$(plain "$(nth 2)")" "#  ~  > (exit 2)"; has "$(nth 2)" $'\e[31m#\e[0m'; lac
 eq "$(plain "$(nth 3)")" "#  ~  2  > exit"; has "$(nth 3)" $'\e[31m#\e[0m'; has "$(nth 3)" $'\e[31m2\e[0m'
 has "$(nth 3)" $'\e[37m~\e[0m'; has "$(nth 3)" $'\e[37m  >\e[0m '
 
+case_ "Agents (herdr inside foot: TERM xterm-256color, HERDR_ENV set): the skull and foot's inks, not the console's marks"
+home
+HERDR_ENV=1 session xterm-256color true; H=$(headers)
+has "$(nth 2)" "$SK"; lacks "$(cat "$TMP/out")" $'\e[31m#'
+session xterm-256color true; H=$(headers)
+has "$(nth 2)" $'\e[31m#\e[0m'
+
 # ── one prompt, one timer ────────────────────────────────────────────────────
 case_ "the prompt is the shell's one PROMPT_COMMAND (Fedora's OSC 3008 hook, set before, is gone); PS0 is its timer"
 home

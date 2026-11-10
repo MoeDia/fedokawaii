@@ -130,7 +130,7 @@ __kawa_git() {
 # the console's 16 colours elsewhere. Colours are raw escapes in \001…\002 (readline: zero
 # width); the line is kept in $__kawa_line and PS1 only *refers* to it, so a folder or a
 # branch named like $(command) is printed, never run.
-if [[ $TERM == foot* ]]; then
+if [[ $TERM == foot* || -n $HERDR_ENV ]]; then   # herdr (Agents) runs inside foot: TERM xterm-256color
   # shellcheck source=/dev/null
   . ~/.config/fedokawaii/icons.sh
   __i_skull="$ICON_SKULL " __i_mark="$ICON_CHEVRON_RIGHT " __i_branch="$ICON_BRANCH  " __i_w=2 __i_bw=3
