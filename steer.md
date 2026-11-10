@@ -1147,3 +1147,12 @@ The owner (14:26):
    - typing (dark and light);
    - chess (dark and light).
    Use img/hi/jump-{bar,qs,typing,chess}-{dark,light}.png, each one image with before on the left and after on the right, labelled. Put "SHOTS READY 3" on the pulse's first line. Also include S90's fixes where they are done.
+
+## S92 2026-11-10 14:32 (adds to S91.1 typing)
+The owner (14:30): "for typing I still want the very important ability to know which finger goes where, but in an elegant, classy, minimal way."
+- Under the text, one slim finger line: two hands shown as five small dots each, with a little gap for the thumbs, centred and quiet.
+- The finger the next key needs lights up in the accent, with the next key above it in the key-cap style (the h2 pick). For example, "f" lights the left index dot.
+- Shift and other two-key moves light both fingers. A wrong finger choice cannot be seen, so do not guess. The light simply moves on with each key.
+- An optional, very faint outline keyboard can be shown with one key, for learning a new row. Its keys carry a thin finger-zone tint, the next key outlined in the accent. It is off by default and its state is remembered.
+- It must stay calm: no drawn hands, no bright colours, no movement except the light moving from dot to dot.
+- Include it in S91's typing before/after shot.
