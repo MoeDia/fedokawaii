@@ -1,3 +1,4 @@
+SHOTS READY 2 (item 6 learn shots and item 7 now2-* shots are posted in img/hi; item 6 has no chess game or typing wpm screen)
 ## TIME PLAN (S80, posted Tue 10 Nov 01:5x Dubai) · deadline Wed 11 Nov 23:59 (Thu 12 23:59 only if a must needs it)
 State: S51 ended (weekly limit reset 00:01); 14 weekly-limit rows unblocked 01:43; two passes at a time (conductor tools/claude-loop.sh, uncommitted, not ours: the monitor reads it from the PC, not from git); model split per S70.1.
 Order (S80.3), estimate in pass-hours of work, two lanes in parallel:
