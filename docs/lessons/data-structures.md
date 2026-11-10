@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [scope]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -112,5 +112,5 @@ a: one
 Next: reading a file, line by line, into the lists and sets you now know.
 
 ## checked
-- The Python Tutorial (Data Structures: Sets, Tuples), 3.14: https://docs.python.org/3.14/tutorial/datastructures.html
-- The Python Standard Library (Built-in Types: Set Types), 3.14: https://docs.python.org/3.14/library/stdtypes.html#set-types-set-frozenset
+- The Python Tutorial (Data Structures: Sets, Tuples), 3.15: https://docs.python.org/3.15/tutorial/datastructures.html
+- The Python Standard Library (Built-in Types: Set Types), 3.15: https://docs.python.org/3.15/library/stdtypes.html#set-types-set-frozenset

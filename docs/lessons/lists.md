@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [comparisons]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -114,5 +114,5 @@ a: False
 Next: loops, doing the same thing once for each value of a list.
 
 ## checked
-- The Python Tutorial, lists, 3.14: https://docs.python.org/3.14/tutorial/introduction.html#lists
-- More on lists, 3.14: https://docs.python.org/3.14/tutorial/datastructures.html
+- The Python Tutorial, lists, 3.15: https://docs.python.org/3.15/tutorial/introduction.html#lists
+- More on lists, 3.15: https://docs.python.org/3.15/tutorial/datastructures.html

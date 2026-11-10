@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [functions]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -117,5 +117,5 @@ a: 2
 Next: a traceback, the lines Python prints when it stops, read from the bottom up.
 
 ## checked
-- The Python Tutorial (Defining Functions), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions
-- The Python Glossary (argument, parameter), 3.14: https://docs.python.org/3.14/glossary.html#term-parameter
+- The Python Tutorial (Defining Functions), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#defining-functions
+- The Python Glossary (argument, parameter), 3.15: https://docs.python.org/3.15/glossary.html#term-parameter

@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [numbers]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -117,6 +117,6 @@ a: SUN
 Next: a program that asks a question and reads the answer.
 
 ## checked
-- The Python Tutorial, 3.14: https://docs.python.org/3.14/tutorial/introduction.html
-- Built-in Types, 3.14: https://docs.python.org/3.14/library/stdtypes.html
-- Lexical analysis, 3.14: https://docs.python.org/3.14/reference/lexical_analysis.html
+- The Python Tutorial, 3.15: https://docs.python.org/3.15/tutorial/introduction.html
+- Built-in Types, 3.15: https://docs.python.org/3.15/library/stdtypes.html
+- Lexical analysis, 3.15: https://docs.python.org/3.15/reference/lexical_analysis.html

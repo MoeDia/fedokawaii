@@ -5,7 +5,7 @@ part: 2
 minutes: 14
 needs: [variables]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -119,5 +119,5 @@ a: 2.25
 Next: text in Python, and what you can do with it.
 
 ## checked
-- The Python Tutorial, 3.14: https://docs.python.org/3.14/tutorial/introduction.html
-- Built-in Types, 3.14: https://docs.python.org/3.14/library/stdtypes.html
+- The Python Tutorial, 3.15: https://docs.python.org/3.15/tutorial/introduction.html
+- Built-in Types, 3.15: https://docs.python.org/3.15/library/stdtypes.html

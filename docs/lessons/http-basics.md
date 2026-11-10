@@ -5,7 +5,7 @@ part: 2
 minutes: 14
 needs: [json-and-csv]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -126,5 +126,5 @@ a: your own PC
 Next: handling errors, so a script stops with a message, not a traceback.
 
 ## checked
-- The Python Standard Library (http.server), 3.14: https://docs.python.org/3.14/library/http.server.html
+- The Python Standard Library (http.server), 3.15: https://docs.python.org/3.15/library/http.server.html
 - MDN Web Docs, An overview of HTTP, 2026: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview

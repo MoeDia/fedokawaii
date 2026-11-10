@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [return-values]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -141,6 +141,6 @@ a: return
 Next: sets and tuples, the other ways to hold data.
 
 ## checked
-- The Python Tutorial (Python Scopes and Namespaces), 3.14: https://docs.python.org/3.14/tutorial/classes.html#python-scopes-and-namespaces
-- The Python Language Reference (Naming and binding), 3.14: https://docs.python.org/3.14/reference/executionmodel.html#naming-and-binding
-- The Python Standard Library (locals), 3.14: https://docs.python.org/3.14/library/functions.html#locals
+- The Python Tutorial (Python Scopes and Namespaces), 3.15: https://docs.python.org/3.15/tutorial/classes.html#python-scopes-and-namespaces
+- The Python Language Reference (Naming and binding), 3.15: https://docs.python.org/3.15/reference/executionmodel.html#naming-and-binding
+- The Python Standard Library (locals), 3.15: https://docs.python.org/3.15/library/functions.html#locals

@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [files-reading]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -132,5 +132,5 @@ a: \n
 Next: JSON and CSV, two ways to write data down that other programs can read.
 
 ## checked
-- The Python Tutorial (Reading and Writing Files), 3.14: https://docs.python.org/3.14/tutorial/inputoutput.html#reading-and-writing-files
-- The Python Standard Library (open, io.TextIOBase.write), 3.14: https://docs.python.org/3.14/library/io.html#io.TextIOBase.write
+- The Python Tutorial (Reading and Writing Files), 3.15: https://docs.python.org/3.15/tutorial/inputoutput.html#reading-and-writing-files
+- The Python Standard Library (open, io.TextIOBase.write), 3.15: https://docs.python.org/3.15/library/io.html#io.TextIOBase.write

@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [review-1]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -134,5 +134,5 @@ a: tea()
 Next: arguments, so one function can greet Aiko, then Ren.
 
 ## checked
-- The Python Tutorial (Defining Functions), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions
-- The Python Language Reference (Function definitions), 3.14: https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions
+- The Python Tutorial (Defining Functions), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#defining-functions
+- The Python Language Reference (Function definitions), 3.15: https://docs.python.org/3.15/reference/compound_stmts.html#function-definitions

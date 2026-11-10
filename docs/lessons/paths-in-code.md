@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [files-writing]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -135,4 +135,4 @@ a: Path.home()
 Next: command-line arguments, the words you type after a program's name, read inside it.
 
 ## checked
-- The Python Standard Library (pathlib), 3.14: https://docs.python.org/3.14/library/pathlib.html
+- The Python Standard Library (pathlib), 3.15: https://docs.python.org/3.15/library/pathlib.html

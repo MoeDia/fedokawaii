@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [loops-2]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -122,6 +122,6 @@ a: 0
 Next: the terminal, and the first script of the shell, bash.
 
 ## checked
-- The Python Tutorial, dictionaries, 3.14: https://docs.python.org/3.14/tutorial/datastructures.html#dictionaries
-- The Python Standard Library, mapping types: dict, 3.14: https://docs.python.org/3.14/library/stdtypes.html#mapping-types-dict
-- The Python Language Reference, object.__hash__ (string hashes are salted), 3.14: https://docs.python.org/3.14/reference/datamodel.html#object.__hash__
+- The Python Tutorial, dictionaries, 3.15: https://docs.python.org/3.15/tutorial/datastructures.html#dictionaries
+- The Python Standard Library, mapping types: dict, frozendict, 3.15: https://docs.python.org/3.15/library/stdtypes.html#mapping-types-dict-frozendict
+- The Python Language Reference, object.__hash__ (string hashes are salted), 3.15: https://docs.python.org/3.15/reference/datamodel.html#object.__hash__

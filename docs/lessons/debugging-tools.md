@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [debugging-bisect]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -112,5 +112,5 @@ a: p total
 Next: all the habits of debugging on one program.
 
 ## checked
-- The Python Standard Library (pdb, breakpoint), 3.14: https://docs.python.org/3.14/library/pdb.html
-- The Python Standard Library (built-in functions: breakpoint), 3.14: https://docs.python.org/3.14/library/functions.html#breakpoint
+- The Python Standard Library (pdb, breakpoint), 3.15: https://docs.python.org/3.15/library/pdb.html
+- The Python Standard Library (built-in functions: breakpoint), 3.15: https://docs.python.org/3.15/library/functions.html#breakpoint

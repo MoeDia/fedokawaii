@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [reading-tracebacks]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -130,5 +130,5 @@ a: return
 Next: scope, why a name made inside a function is gone when it ends.
 
 ## checked
-- The Python Tutorial (Defining Functions), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#defining-functions
-- The Python Language Reference (The return statement), 3.14: https://docs.python.org/3.14/reference/simple_stmts.html#the-return-statement
+- The Python Tutorial (Defining Functions), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#defining-functions
+- The Python Language Reference (The return statement), 3.15: https://docs.python.org/3.15/reference/simple_stmts.html#the-return-statement

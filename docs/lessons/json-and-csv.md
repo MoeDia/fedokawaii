@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [files-writing]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -120,5 +120,5 @@ a: ,
 Next: where a script finds its files, with paths in code.
 
 ## checked
-- The Python Standard Library (json), 3.14: https://docs.python.org/3.14/library/json.html
-- The Python Standard Library (csv), 3.14: https://docs.python.org/3.14/library/csv.html
+- The Python Standard Library (json), 3.15: https://docs.python.org/3.15/library/json.html
+- The Python Standard Library (csv), 3.15: https://docs.python.org/3.15/library/csv.html

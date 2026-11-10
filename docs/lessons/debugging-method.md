@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [small-project]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -114,6 +114,6 @@ a: one
 Next: prints that show what a program sees, step by step.
 
 ## checked
-- The Python Tutorial (The range() Function), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#the-range-function
-- The Python Tutorial (Lists), 3.14: https://docs.python.org/3.14/tutorial/introduction.html#lists
+- The Python Tutorial (The range() Function), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#the-range-function
+- The Python Tutorial (Lists), 3.15: https://docs.python.org/3.15/tutorial/introduction.html#lists
 - Neovim reference manual (f, x), 0.12: https://neovim.io/doc/user/motion.html#f

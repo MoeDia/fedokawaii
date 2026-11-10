@@ -112,6 +112,6 @@ a: :!python3 %
 Next: the debugger, a tool that stops a program at a line.
 
 ## checked
-- The Python Standard Library (str.strip, str.replace, str.title), 3.14: https://docs.python.org/3.14/library/stdtypes.html#string-methods
+- The Python Standard Library (str.strip, str.replace, str.title), 3.15: https://docs.python.org/3.15/library/stdtypes.html#string-methods
 - Neovim reference manual (:!cmd), 0.12: https://neovim.io/doc/user/various.html#%3A%21cmd
 - Git manual (git bisect), 2.56: https://git-scm.com/docs/git-bisect

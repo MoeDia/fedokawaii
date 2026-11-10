@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [try-except]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -137,6 +137,6 @@ a: after every piece
 Next: a method for finding a bug, when a program runs but answers wrong.
 
 ## checked
-- The Python Tutorial (Dictionaries), 3.14: https://docs.python.org/3.14/tutorial/datastructures.html#dictionaries
-- The Python Standard Library (str.split), 3.14: https://docs.python.org/3.14/library/stdtypes.html#str.split
-- The Python Standard Library (collections.Counter), 3.14: https://docs.python.org/3.14/library/collections.html#collections.Counter
+- The Python Tutorial (Dictionaries), 3.15: https://docs.python.org/3.15/tutorial/datastructures.html#dictionaries
+- The Python Standard Library (str.split), 3.15: https://docs.python.org/3.15/library/stdtypes.html#str.split
+- The Python Standard Library (collections.Counter), 3.15: https://docs.python.org/3.15/library/collections.html#collections.Counter

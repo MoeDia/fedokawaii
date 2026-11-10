@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [errors-exceptions]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -135,5 +135,5 @@ a: NameError
 Next: a small project of your own, using everything so far.
 
 ## checked
-- The Python Tutorial (Errors and Exceptions, Handling Exceptions), 3.14: https://docs.python.org/3.14/tutorial/errors.html#handling-exceptions
-- The Python Language Reference (The try statement), 3.14: https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement
+- The Python Tutorial (Errors and Exceptions, Handling Exceptions), 3.15: https://docs.python.org/3.15/tutorial/errors.html#handling-exceptions
+- The Python Language Reference (The try statement), 3.15: https://docs.python.org/3.15/reference/compound_stmts.html#the-try-statement

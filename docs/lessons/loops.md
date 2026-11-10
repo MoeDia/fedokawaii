@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [lists]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -118,5 +118,5 @@ a: once
 Next: loops that build something as they go, a total that grows, and while.
 
 ## checked
-- The Python Tutorial, for statements, 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#for-statements
-- The Python Tutorial, the range() function, 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#the-range-function
+- The Python Tutorial, for statements, 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#for-statements
+- The Python Tutorial, the range() function, 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#the-range-function

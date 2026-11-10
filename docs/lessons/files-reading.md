@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [scope]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -133,5 +133,5 @@ a: 1
 Next: writing a file, so what a program works out is still there tomorrow.
 
 ## checked
-- The Python Tutorial (Reading and Writing Files), 3.14: https://docs.python.org/3.14/tutorial/inputoutput.html#reading-and-writing-files
-- The Python Standard Library (open, enumerate), 3.14: https://docs.python.org/3.14/library/functions.html#open
+- The Python Tutorial (Reading and Writing Files), 3.15: https://docs.python.org/3.15/tutorial/inputoutput.html#reading-and-writing-files
+- The Python Standard Library (open, enumerate), 3.15: https://docs.python.org/3.15/library/functions.html#open

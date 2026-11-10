@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [dictionaries]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -128,5 +128,5 @@ a: for
 Next: a function, one name for a piece of work you can run again and again.
 
 ## checked
-- The Python Tutorial (More Control Flow Tools), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html
-- The Python Tutorial (Dictionaries), 3.14: https://docs.python.org/3.14/tutorial/datastructures.html#dictionaries
+- The Python Tutorial (More Control Flow Tools), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html
+- The Python Tutorial (Dictionaries), 3.15: https://docs.python.org/3.15/tutorial/datastructures.html#dictionaries

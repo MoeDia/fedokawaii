@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [input]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -114,5 +114,5 @@ a: they are indented under it
 Next: all six ways to compare, and joining conditions with and, or, not.
 
 ## checked
-- The Python Tutorial, 3.14: https://docs.python.org/3.14/tutorial/controlflow.html
-- Expressions, 3.14: https://docs.python.org/3.14/reference/expressions.html
+- The Python Tutorial, 3.15: https://docs.python.org/3.15/tutorial/controlflow.html
+- Expressions, 3.15: https://docs.python.org/3.15/reference/expressions.html

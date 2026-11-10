@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [paths-in-code]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -115,5 +115,5 @@ a: -h
 Next: regex, a pattern that finds text, when plain words are not enough.
 
 ## checked
-- The Python Tutorial (Command-line Arguments), 3.14: https://docs.python.org/3.14/tutorial/stdlib.html#command-line-arguments
-- The Python Standard Library (argparse), 3.14: https://docs.python.org/3.14/library/argparse.html
+- The Python Tutorial (Command-line Arguments), 3.15: https://docs.python.org/3.15/tutorial/stdlib.html#command-line-arguments
+- The Python Standard Library (argparse), 3.15: https://docs.python.org/3.15/library/argparse.html

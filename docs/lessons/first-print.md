@@ -4,7 +4,7 @@ title: The first thing the machine says for you
 part: 2
 minutes: 14
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## example
 A file of two lines, run by python3:
@@ -117,6 +117,6 @@ a: the top one
 Next: a variable, a name that holds a value.
 
 ## checked
-- The Python Tutorial, 3.14: https://docs.python.org/3.14/tutorial/introduction.html
-- Using the Python Interpreter, 3.14: https://docs.python.org/3.14/tutorial/interpreter.html
-- dis, 3.14: https://docs.python.org/3.14/library/dis.html
+- The Python Tutorial, 3.15: https://docs.python.org/3.15/tutorial/introduction.html
+- Using the Python Interpreter, 3.15: https://docs.python.org/3.15/tutorial/interpreter.html
+- dis, 3.15: https://docs.python.org/3.15/library/dis.html

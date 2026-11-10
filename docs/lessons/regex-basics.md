@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [cli-arguments]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -107,5 +107,5 @@ a: re.sub
 Next: HTTP, how a browser and a server talk.
 
 ## checked
-- The Python Standard Library (re), 3.14: https://docs.python.org/3.14/library/re.html
-- Regular Expression HOWTO, 3.14: https://docs.python.org/3.14/howto/regex.html
+- The Python Standard Library (re), 3.15: https://docs.python.org/3.15/library/re.html
+- Regular Expression HOWTO, 3.15: https://docs.python.org/3.15/howto/regex.html

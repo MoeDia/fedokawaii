@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [loops]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -130,5 +130,5 @@ a: Ctrl+C
 Next: the dictionary, which finds a value by its name instead of its place.
 
 ## checked
-- The Python Tutorial, for statements and range(), 3.14: https://docs.python.org/3.14/tutorial/controlflow.html#for-statements
-- The Python Tutorial, first steps towards programming (while), 3.14: https://docs.python.org/3.14/tutorial/introduction.html#first-steps-towards-programming
+- The Python Tutorial, for statements and range(), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#for-statements
+- The Python Tutorial, first steps towards programming (while), 3.15: https://docs.python.org/3.15/tutorial/introduction.html#first-steps-towards-programming

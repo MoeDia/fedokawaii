@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [debugging-method]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -111,5 +111,5 @@ a: take them out
 Next: cutting a long program in halves, to find the bad line in few steps.
 
 ## checked
-- The Python Tutorial (Formatted String Literals), 3.14: https://docs.python.org/3.14/tutorial/inputoutput.html#formatted-string-literals
-- The Python Language Reference (f-strings), 3.14: https://docs.python.org/3.14/reference/lexical_analysis.html#f-strings
+- The Python Tutorial (Formatted String Literals), 3.15: https://docs.python.org/3.15/tutorial/inputoutput.html#formatted-string-literals
+- The Python Language Reference (f-strings), 3.15: https://docs.python.org/3.15/reference/lexical_analysis.html#f-strings

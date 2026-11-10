@@ -5,7 +5,7 @@ part: 2
 minutes: 13
 needs: [if-else]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -118,5 +118,5 @@ a: True
 Next: lists, one name for many values, and in, a question that answers True or False.
 
 ## checked
-- The Python Tutorial, 3.14: https://docs.python.org/3.14/tutorial/controlflow.html
-- Expressions, comparisons and boolean operations, 3.14: https://docs.python.org/3.14/reference/expressions.html#comparisons
+- The Python Tutorial, 3.15: https://docs.python.org/3.15/tutorial/controlflow.html
+- Expressions, comparisons and boolean operations, 3.15: https://docs.python.org/3.15/reference/expressions.html#comparisons

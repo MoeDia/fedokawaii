@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [paths-in-code]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -126,5 +126,5 @@ a: raise
 Next: try and except, catching a failure you expected and carrying on.
 
 ## checked
-- The Python Tutorial (Errors and Exceptions), 3.14: https://docs.python.org/3.14/tutorial/errors.html
-- The Python Standard Library (Built-in Exceptions), 3.14: https://docs.python.org/3.14/library/exceptions.html
+- The Python Tutorial (Errors and Exceptions), 3.15: https://docs.python.org/3.15/tutorial/errors.html
+- The Python Standard Library (Built-in Exceptions), 3.15: https://docs.python.org/3.15/library/exceptions.html

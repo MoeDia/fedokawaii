@@ -5,7 +5,7 @@ part: 2
 minutes: 12
 needs: [function-arguments]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -121,6 +121,6 @@ a: 2>&1
 Next: return, so a function can answer with a value instead of printing it.
 
 ## checked
-- The Python Tutorial (Errors and Exceptions), 3.14: https://docs.python.org/3.14/tutorial/errors.html
-- The Python Standard Library (Built-in Exceptions), 3.14: https://docs.python.org/3.14/library/exceptions.html
+- The Python Tutorial (Errors and Exceptions), 3.15: https://docs.python.org/3.15/tutorial/errors.html
+- The Python Standard Library (Built-in Exceptions), 3.15: https://docs.python.org/3.15/library/exceptions.html
 - Bash Reference Manual (Redirections), 5.3: https://www.gnu.org/software/bash/manual/html_node/Redirections.html
