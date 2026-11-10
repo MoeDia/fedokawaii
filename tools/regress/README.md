@@ -384,3 +384,4 @@ they break.
 | r28-s61e6 | docs/figures holds the handbook's pictures (tools/figures.py from the kit's shots): each named by a fig: of the guide, PNG, under 6 MB together, drawn by the reader | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b | the terminal programs' pictures (terminal, colors, app-yazi, app-nvim, app-lazygit, app-btop) in docs/figures, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b2 | the terminal programs' pictures II (fetch, yazi-preview, nvim-split/-picker/-whichkey/-grep/-lsp, lazygit-stage/-commit/-log) in docs/figures, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6b3 | the warm windows' pictures (clipboard, notes) in docs/figures, both themes, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |

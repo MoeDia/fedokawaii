@@ -4,9 +4,10 @@ shots (tools/kit.sh --out DIR/dark, DIR/light): a window cut out where it differ
 under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
-  nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log)
+  nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
-terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt)."""
+terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
+A warm window (clipboard, notes) is cut where NAME.png differs from base.png, the desktop before it opened."""
 import os
 import sys
 
@@ -85,6 +86,8 @@ for n in names:
     elif n in ("launcher", "system", "menus"):
         scene = {"launcher": "launcher", "system": "system", "menus": "quick"}[n]
         im = pair(cut("dark", scene, "full"), cut("light", scene, "full"), ground("dark"))
+    elif n in ("clipboard", "notes"):
+        im = pair(cut("dark", n, "base"), cut("light", n, "base"), shot("dark", "base").getpixel((960, 1000)))
     elif n == "terminal":
         im = written("dark", n)
     elif n == "colors":
