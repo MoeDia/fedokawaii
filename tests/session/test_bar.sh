@@ -43,7 +43,7 @@ eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(date +%d)$SL$(date +%m)$
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v ]]; then builtin printf -v "$2" "$3" 1767225600 1767225600 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
   "{\"text\":\"01${SL}01${SL}2026\"}" "1 January 2026: two figures each, the year whole"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1924992000 1924992000 1924992000; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
-  "{\"text\":\"01${SL}01${SL}2031\",\"class\":\"r4\"}" "2031: a year ending in 1, its 4 px of air in the regular (style.css keeps 18 to the kanji)"
+  "{\"text\":\"01${SL}01${SL}2031\"}" "2031: no class (Sumi UI 14, S73: every figure the same 1 px of air after it)"
 k=(月 火 水 木 金 土 日); d=$(kawa-bar day); u=$(date +%u)
 case $u in 1) eq "$d" '{"text":"月","class":"mon"}' ;; 6) eq "$d" '{"text":"土","class":"sat"}' ;; 7) eq "$d" '{"text":"日","class":"sun"}' ;; *) eq "$d" "{\"text\":\"${k[u - 1]}\"}" ;; esac
 # (each weekday in turn: the clock's day stood in for — printf's %(%u)T, kawa-bar's only clock)
@@ -223,11 +223,13 @@ kawa-timer bar >"$TMP/time" & BG_PIDS+=($!)
 kawa-timer bar timer >"$TMP/tcell" & BG_PIDS+=($!)
 until_ '[[ -s $TMP/tcell ]]'; eq "$(tail -n1 "$TMP/tcell")" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 until_ '[[ -s $TMP/time ]]'
-# (no air class at any hour: Sumi UI 16's 0 and 1 both have one column before their ink)
+# (S73: the seconds' colon blinks — a space as wide on an odd second; 10–12 o'clock "l1": Sumi UI 14's 1
+# has a column of air before its ink the 0 has not)
 # (S91.6: AM/PM in the mood's mauve, colors.sh's C_MAUVE)
 . "$HOME/.config/fedokawaii/current/colors.sh"
-T_RE="(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\""
-TA_RE="(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\",\"class\":\"active\""
+H0="0[0-9]:[0-5][0-9][: ][0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\"" H1="1[0-2]${H0#0\[0-9\]}"
+T_RE="($H0|$H1,\"class\":\"l1\")"
+TA_RE="($H0,\"class\":\"active\"|$H1,\"class\":\[\"l1\",\"active\"\])"
 [[ $(tail -n1 "$TMP/time") =~ ^\{\"text\":\"$T_RE\}$ ]] && _ok || _no "$(tail -n1 "$TMP/time")"
 alive; p=$P; echo "$p kawa-timer" >"$R/kawa-drop.open"; kawa-dwlstatus --wake
 until_ '[[ $(tail -n1 "$TMP/time") == *active* ]]' && _ok || _no "not lit: $(tail -n1 "$TMP/time")"

@@ -69,7 +69,16 @@ eq "$(st)" ""; eq "$(rings)" 0; not_called '^notify-send'
 # ── the bar ──────────────────────────────────────────────────────────────────────────
 case_ "the bar: the clock the time alone, always; the timer a cell of its own — empty while none runs, at once beside the clock when one is set (its colour the class's: style.css)"
 setup; bar_up; bar_up timer
-[[ $(last) =~ ^\{\"text\":\"(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the time (no class at any hour: a 0 and a 1 the same air in the regular): $(last)"
+[[ $(last) =~ ^\{\"text\":\"(0[0-9]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"|1[0-2]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\",\"class\":\"l1\")\}$ ]] && _ok || _no "the time (10–12 o'clock \"l1\": Sumi UI 14's 1 has a column of air the 0 has not): $(last)"
+# (S73: the seconds' colon blinks: there on an even second, a space as wide on an odd one — each
+# line the bar was sent, two seconds of them at least)
+sleep 2.1; bad=""; n=0
+while IFS= read -r l; do
+  [[ $l =~ ^\{\"text\":\"[01][0-9]:[0-5][0-9](.)([0-5][0-9])\  ]] || continue
+  n=$((n + 1)); c=${BASH_REMATCH[1]}; ((10#${BASH_REMATCH[2]} % 2)) && w=' ' || w=':'
+  [[ $c == "$w" ]] || bad+=" ${l:9:8}"
+done <"$TMP/bar.0"
+((n >= 2)) && [[ -z $bad ]] && _ok || _no "the seconds' colon not blinking with the seconds ($n lines):$bad"
 eq "$(last 1)" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 sw() { awk '/^voluntary_ctxt_switches/ { print $2 }' "/proc/$1/status"; }   # sw PID — how often it has slept and woken
 a=$(sw "${BARS[1]}"); sleep 2.2; b=$(sw "${BARS[1]}")

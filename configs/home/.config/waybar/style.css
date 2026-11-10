@@ -151,8 +151,8 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 
 /* ── the middle: the clock, a hanging scroll ───────────────────────────────────────── */
 /* DD∕MM∕YYYY · the day's kanji · HH:MM:SS AM, 18 px of air between them (each glyph's own air
-   counted), 10 px from the time to the right band; the time is 8 px longer than the date, so the
-   date's side has 8 more (18 to the band) and the kanji stands on the screen's middle — the
+   counted), 10 px from the time to the right band; the time is 7 px longer than the date, so the
+   date's side has 7 more (17 to the band) and the kanji stands on the screen's middle — the
    scroll is centred, and the two sides of the kanji weigh the same, whatever the day or hour */
 #when {
   border-style: solid;
@@ -165,24 +165,26 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   background-clip: padding-box;
   background-origin: padding-box;
   padding: 0 9px 0 17px;   /* (the paper from the band's edge, none in the picture: 17 and the
-                              date's first figure's column (a 0, 1 or 2: one in the regular), 18; at the right 9 and M's: 10) */
+                              the date's first figure's column: 17, a 1 first 18; at the right 9 and M's: 10) */
 }
-/* the date and the time one weight lighter than the bar (S87.3): Sumi UI 16 regular, the same 16 px
-   grid, so they read as quiet figures between the kanji and the bands; their air from the regular's
-   own table (width.sh air … r) */
-#custom-date, #custom-time { font-weight: normal; }
+/* the date and the time in the lock's own letters (BW2 "dmg", S73): Sumi UI 14 regular, one weight
+   lighter than the bar (S87.3), its figures 6 × 10 on one size and one baseline — the bar's: the line's
+   14 rows 4 lower than the 20-row line's, so 9 above and 7 under make the same 30 and the same row 21;
+   the seconds on that line, their colon blinking (kawa-timer); their air from Sumi UI 14's own table
+   (width.sh air … 14: every figure 1 px after it, a 1 alone 1 px before) */
 #custom-wing-left, #custom-date, #custom-day, #custom-time, #custom-wing-right {
   padding: 5px 0 5px 0; margin: 0; background: none; border: none;
 }
-#custom-wing-left  { margin-left: -1px; padding-right: 15px; }   /* (its columns' air: 2 px either side) */
+#custom-date, #custom-time { font-family: "Sumi UI"; font-size: 14px; font-weight: normal; padding: 9px 0 7px 0; }
+#custom-wing-left  { margin-left: -2px; padding-right: 16px; }   /* (its columns' air: 2 px either side; 17 from the band, as the date) */
 #custom-date       { padding-right: 17px; }                       /* (the year's last figure: 1 px of air) */
-#custom-date.r4    { padding-left: 3px; padding-right: 14px; }    /* (a year ending in 1: 4 px of air; the 3 go
-                                                                     before the date, the kanji stays on 960) */
-#custom-day        { padding-right: 17px; }                       /* (火 水 木 金: none before, none after; the
-                                                                     hour's first figure, 0 or 1: one in the regular) */
-#custom-day.sat    { padding-right: 16px; }                       /* (土: none before, 1 after) */
-#custom-day.mon    { padding-right: 14px; }                       /* (月: 1 before, 3 after) */
-#custom-day.sun    { margin-left: -3px; padding-right: 14px; }    /* (日: 4 before, 3 after) */
+#custom-day        { padding-right: 18px; }                       /* (火 水 木 金: none before, none after; the
+                                                                     hour's first figure: none, a 1 one: .l1) */
+#custom-day.sat    { padding-right: 17px; }                       /* (土: none before, 1 after) */
+#custom-day.mon    { padding-right: 15px; }                       /* (月: 1 before, 3 after) */
+#custom-day.sun    { margin-left: -3px; padding-right: 15px; }    /* (日: 4 before, 3 after) */
+#custom-time.l1    { margin-left: -1px; }                         /* (10–12 o'clock: the 1's column of air taken
+                                                                     back: 18 to the kanji, M's ink 10 from the band, the scroll a pixel shorter, the kanji unmoved) */
 #custom-wing-right { padding-left: 15px; margin-right: -1px; }    /* (M's air and the column's; its last
                                                                      column's 2 px of air, not M's 1) */
 
