@@ -75,13 +75,13 @@ Plymouth.SetRefreshFunction(refresh_callback);
 # ── a disk's password (an encrypted disk): the lock screen's box, in the word's and the line's place ──
 ask.image = Image("password.png");
 ask.sprite = Sprite(ask.image);
-ask.sprite.SetPosition(cx - Math.Int(ask.image.GetWidth() / 2), cy + Math.Int(180 * k), 2);
+ask.sprite.SetPosition(cx - Math.Int(ask.image.GetWidth() / 2), cy + Math.Int(172 * k), 2);   # (8 px of air under its p, over the box)
 ask.sprite.SetOpacity(0);
 box.image = Image("box.png");                            # 288 × 44
 box.sprite = Sprite(box.image);
 box.sprite.SetPosition(cx - 144, cy + Math.Int(208 * k), 2);
 box.sprite.SetOpacity(0);
-diamond = Image("diamond.png");                          # 22 × 22, set 24 apart as the lock's are
+diamond = Image("diamond.png");                          # its ink alone (10 × 10), set 24 apart as the lock's are
 for (i = 0; i < 10; i++) {
   marks[i] = Sprite(diamond);
   marks[i].SetOpacity(0);
@@ -100,10 +100,10 @@ fun display_password_callback (prompt, bullets) {
   box.sprite.SetOpacity(1);
   shown = bullets;
   if (shown > 10) shown = 10;                            # (the box holds ten; more still count)
-  left = cx - Math.Int((shown * 24 - 2) / 2);
+  left = cx - Math.Int(((shown - 1) * 24 + diamond.GetWidth()) / 2);
   for (i = 0; i < 10; i++) {
     if (i < shown) {
-      marks[i].SetPosition(left + i * 24, cy + Math.Int(208 * k) + 11, 3);    # (the box's middle: 22 − 11)
+      marks[i].SetPosition(left + i * 24, cy + Math.Int(208 * k) + Math.Int((44 - diamond.GetHeight()) / 2), 3);    # (the box's middle)
       marks[i].SetOpacity(1);
     }
     else marks[i].SetOpacity(0);
