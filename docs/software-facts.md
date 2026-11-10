@@ -24,8 +24,32 @@ where marked R, `gh api repos/<repo>/releases/latest` (the project's GitHub rele
 | dwl | v0.9 | v0.9 | https://codeberg.org/dwl/dwl/tags | 2026-11-10 | current (v0.9 is the newest tag) |
 | ble.sh | commit d81fd54 | v0.4.0-devel3 is the newest tag; the project's master is the maintained line | https://github.com/akinomyoga/ble.sh/tags | 2026-11-10 | by design a commit (guide §27.7) |
 
+## Vendor and COPR packages (PACKAGES.md "V" and "C" rows) — audited 2026-11-10
+
+These float with their repository (no pin); "installed" is what `rpm -q` says on this PC, "newest" what the
+vendor's repository or project says today.
+
+| Item | Installed here | Newest stable | Source | Checked | Finding |
+|---|---|---|---|---|---|
+| Claude Code (V) | 2.1.309 | 2.1.311 | https://downloads.claude.ai/claude-code/rpm/stable/repodata/repomd.xml (primary.xml.gz, newest version) | 2026-11-10 | repo is current; the PC is two patch releases behind (a plain `dnf upgrade` brings it; system-level, not touched in round 28) |
+| Helium (C, imput/helium) | 0.20.3.1 (fc44) | 0.21.2.1, COPR build 11296377 with a fedora-45-x86_64 chroot; GitHub tag 0.21.2.1 (2026-11-10) | https://copr.fedorainfracloud.org/coprs/imput/helium/ and https://github.com/imputnet/helium-linux/releases | 2026-11-10 | COPR serves F45; the PC is one minor behind. `tools/packages.evidence` row says 0.20.3.1 (2026-11-04): newer exists, the manifest does not pin it |
+| LACT (C, ilyaz/LACT) | n/a (not asked) | v0.10.1 upstream = COPR 0.10.1-1 on F45 | https://github.com/ilya-zlobintsev/LACT/releases | 2026-11-10 | current |
+| grub-btrfs (C, zzahkaboom24) | n/a | v4.14 upstream (2025-09-17) = COPR 4.14-1.fc45 | https://github.com/Antynea/grub-btrfs/releases | 2026-11-10 | current; `dnf repoquery --releasever=45` shows it only from the COPR, so "Fedora has no package" holds |
+
+## "Not packaged for Fedora" claims — re-checked 2026-11-10
+
+Source: `dnf repoquery --releasever=45 --available NAME` against Fedora 45's own repositories (Fedora 45 - x86_64, Updates).
+
+| Claim (file) | Result |
+|---|---|
+| wl-clip-persist not packaged (PACKAGES.md) | true: no match |
+| xdg-desktop-portal-termfilechooser not packaged (PACKAGES.md, manifest.sh) | true: no match |
+| resvg not packaged (docs/fedokawaii-guide.md) | true: no match |
+| ble.sh not packaged (PACKAGES.md) | true: no match for ble.sh or blesh |
+| grub-btrfs has no Fedora package (manifest.sh, PACKAGES.md) | true: only the COPR answers |
+
 ## Not yet audited (honest list)
 
-Still to do, one pass each, in later passes: Fedora packages against their upstreams (PACKAGES.md "F" rows),
-COPR/vendor rows (Helium, Claude Code), every "has no X / only does Y" sentence in README, docs/, the lessons,
-configs comments and tools/. Until a row above exists for an item, its version is unverified for S48.
+Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the
+"not packaged" claims above are done), and every other "has no X / only does Y" sentence in README, docs/, the
+lessons, configs comments and tools/.
