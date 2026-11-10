@@ -103,3 +103,119 @@ def start_free_game(t, colour=0, level_steps=0):
     t.pump(0.03)
     t.send("\r")
     t.pump(0.3)
+
+
+# ── a whole game by the keyboard alone (S90.3): the player's mind, then its hands on the arrows ──────────────────
+def _material(pos, side):
+    return sum(B.VALUE[p & 7] for p in pos.b if p and p >> 3 & 1 == side and p & 7 != B.KING)
+
+
+def _leaf(pos, me):
+    """After their reply: material, and against a bare king the box the rook or queen leaves it, our king near."""
+    v = 100 * (_material(pos, me) - _material(pos, 1 - me))
+    if _material(pos, 1 - me) == 0:
+        k, heavy = {}, []
+        for q in range(64):
+            p = pos.b[q]
+            if p and p & 7 == B.KING:
+                k[p >> 3 & 1] = q
+            elif p and p >> 3 & 1 == me and p & 7 in (B.ROOK, B.QUEEN):
+                heavy.append(q)
+        kf, kr = k[1 - me] % 8, k[1 - me] // 8
+        area = 64
+        for q in heavy:
+            f, r = q % 8, q // 8
+            w = 8 if f == kf else (f if kf < f else 7 - f)
+            h = 8 if r == kr else (r if kr < r else 7 - r)
+            area = min(area, w * h)
+        near = max(abs(kf - k[me] % 8), abs(kr - k[me] // 8))
+        v -= 10 * area + 4 * near
+    return v
+
+
+def _search(pos, me, depth, a, b):
+    """Negamax over the plies left: a mate is worth more the sooner it comes."""
+    moves = pos.legal()
+    side = 1 if pos.turn == me else -1
+    if not moves:
+        return -(10**6 + depth) if pos.in_check() else 0
+    if depth == 0:
+        return side * _leaf(pos, me)
+    for m in moves:
+        pos.push(m)
+        v = -_search(pos, me, depth - 1, -b, -a)
+        pos.pop()
+        if v > a:
+            a = v
+            if a >= b:
+                break
+    return a
+
+
+def mating_move(pos, seen, rng):
+    """Mate when there is one; never a stalemate; the best of the worst reply, ties broken by chance."""
+    me = pos.turn
+    bare = _material(pos, 1 - me) == 0
+    depth = 2 if bare else 1
+    best, bs = None, None
+    for m in pos.legal():
+        pos.push(m)
+        s = -_search(pos, me, depth, -10**7, 10**7) + (-40 if pos.fen().split()[0] in seen else 0) + rng.random()
+        pos.pop()
+        if bs is None or s > bs:
+            best, bs = m, s
+    return best
+
+
+ARROW = {"up": "\x1b[A", "down": "\x1b[B", "right": "\x1b[C", "left": "\x1b[D"}
+
+
+def walk(t, frm, to):
+    """The board's cursor from one square to another, a key a square (White's view)."""
+    df, dr = to % 8 - frm % 8, to // 8 - frm // 8
+    for _ in range(abs(df)):
+        t.send(ARROW["right" if df > 0 else "left"])
+        t.pump(0.02)
+    for _ in range(abs(dr)):
+        t.send(ARROW["up" if dr > 0 else "down"])
+        t.pump(0.02)
+
+
+def play_by_arrows(t, home, rng, plies=400):
+    """Plays White to the game's end with arrows and Enter only: the cursor wakes on the last move's square (e2 at
+    first), walks to the man, Enter picks him up, walks to the square, Enter puts him down (a promotion: Enter again,
+    the queen). Returns (moves played, moves the app did not take), or None if the game outlived `plies`."""
+    seen, mine, lost = set(), 0, 0
+    for _ in range(plies):
+        saved = None
+        for _ in range(100):                          # (its turn: the engine's answer, at most 10 s)
+            saved = current(home)
+            if saved is None or position_of(saved).turn == saved["spec"]["colour"]:
+                break
+            t.pump(0.1)
+        if saved is None:
+            return mine, lost
+        pos = position_of(saved)
+        if not pos.has_legal():
+            return mine, lost
+        seen.add(pos.fen().split()[0])
+        m = mating_move(pos, seen, rng)
+        home_sq = B.from_uci(saved["moves"][-1]) >> 6 & 63 if saved["moves"] else B.sq_of("e2")
+        t.send(ARROW["left"])                         # (the first arrow only wakes the cursor where it rests)
+        for frm, to in ((home_sq, m & 63), (m & 63, m >> 6 & 63)):
+            walk(t, frm, to)
+            t.send("\r")
+            t.pump(0.03)
+        if m >> 12:
+            t.send("\r")
+        for _ in range(30):                           # (kept once the man has landed: the slide first)
+            t.pump(0.05)
+            after = current(home)
+            if after is None or len(after["moves"]) > len(saved["moves"]):
+                mine += 1
+                break
+        else:
+            lost += 1
+            t.send("\x1b")
+            t.pump(0.1)              # (Esc lets go of what is in hand)
+    return None

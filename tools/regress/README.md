@@ -406,3 +406,7 @@ they break.
 | r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |
 | r28-s91d | one border per surface: the hairline of panels and notices opaque, so a window border under it never draws a second line | tests/static/test_single_border.sh · tools/border-check.py |
 | r28-s90b | a key written [[Enter]] in a lesson is drawn as keycaps, never raw markup on screen, in every real lesson at every width | tests/content/test_learn.sh "S90.2: every real lesson" · tests/content/learn_walk.py |
+| r28-s90c | a chess game is reached and played to mate by keys alone (arrows and Enter), every move taken; today's game 1 opens with Down and Enter | tests/content/test_chess.sh "a whole game by keys alone (S90.3)" · tests/content/chess_lib.py play_by_arrows |
+| r28-s90a | the kit's quick-settings shot waits for kawa-quick --state (4.5 s), so the lights and share-sound rows are in it | tools/kit.sh quick scene (sleep 4.5 before grim) |
+| r28-s67d4b | a play-world start and stop opens no pkexec and logs no pam_systemd "Failed to stat() /run/user" | tools/asobi-proof.sh all in the f45 VM + journal grep (r28-s67d4b) |
+| r28-s48g | package and software claims in PACKAGES.md and docs/software-facts.md match their first-party sources | tools/check-packages · docs/software-facts.md sources |

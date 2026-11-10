@@ -92,6 +92,31 @@ t.close()
 PY
 )" "True True True True 1 True True ''"
 
+case_ "a whole game by keys alone (S90.3): today's game 1 opens with Down and Enter; a free game from the first move to mate by arrows and Enter, every move taken"
+eq "$(py <<'PY'
+import random, sys
+sys.path.insert(0, sys.argv[1])
+from chess_lib import *
+home, env = make_home(sys.argv[2] + "/k1")
+t = open_app(env)
+t.send("\x1b[B"); t.pump(0.2); t.send("\r"); t.pump(0.6)       # (the cursor waits on the lesson: Down is game 1)
+today = t.find("game 1 of 730") and current(home) is not None
+t.close()
+home, env = make_home(sys.argv[2] + "/k2")
+t = open_app(env)
+start_free_game(t, level_steps=-20)
+played = play_by_arrows(t, home, random.Random(1))
+t.pump(0.4)
+won = t.find("you won: checkmate")
+t.send("\r"); t.pump(0.4)
+pgn = sorted(state(home).glob("games/*.pgn"))
+tags, game = B.read_pgn(pgn[0].read_text())
+print(today, played is not None and played[0] > 3, played and played[1], won, len(pgn), tags["Result"], "#" in pgn[0].read_text(),
+      current(home) is None, t.find("a free game"), repr(crash_text(home)))
+t.close()
+PY
+)" "True True 0 True 1 1-0 True True True ''"
+
 case_ "a wrong key stays wrong: Kf3 with no king move is never f3; Enter plays nothing while the line says no such move"
 eq "$(py <<'PY'
 import sys
