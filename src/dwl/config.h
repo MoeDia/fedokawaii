@@ -53,44 +53,18 @@ static float urgentcolor[3][4]             = { PCOLOR(ASAGI), PCOLOR(SHADOW1), P
 static const float fullscreen_bg[]         = {0.059f, 0.055f, 0.047f, 1.0f};
 
 /* animations (dwl.patch; docs/design-system.md §11; the owner: "more movement, fluid like water, calm,
- * Japanese"): springs, no bezier and no parabola — a new window rises from well below its place,
- * growing, and settles; a closed one sinks away, fading; a workspace switch moves both workspaces on
- * one strip, a fusuma's rail between them, a wave through the windows; tiled windows making room flow
- * to their places. Every frame the screen shows is drawn for the moment that frame reaches the
- * screen; never a full-screen window; unlocked, the lock screen dissolves off the desktop (locking: at
- * once). 0: everything at once */
+ * Japanese"): a new window and a closed one in a mosaic (mozaiku, a Super Famicom's), a workspace
+ * switch a dungeon's next room (heya, one speed, wall to wall), a menu or warm window a hanging scroll
+ * (omori, a weight falling and bouncing); tiled windows making room flow to their places. Every frame
+ * the screen shows is drawn for the moment that frame reaches the screen; never a full-screen window;
+ * unlocked, the lock screen dissolves off the desktop (locking: at once). 0: everything at once */
 static const int animations                = 1;
-static const int anim_motion               = MotionMozaiku; /* (his pick a-5, sa28) how a window comes and goes, with its ms:
-                                                    * MotionHop 450/400 · MotionSeal 150/110, a stamp ·
-                                                    * MotionShoji 190/150, a door parting in whole
-                                                    * pixels · MotionKasumi 220/170, cell by cell ·
-                                                    * MotionMado 260/190, a JRPG's window from a line ·
-                                                    * MotionMozaiku 300/220, a Super Famicom's mosaic ·
-                                                    * MotionKushi 240/180, two combs of rows, interlaced ·
-                                                    * MotionMon 300/200, a castle's gate in clunks */
 static const unsigned int anim_open_ms     = 300;  /* a window opening */
-static const int anim_hop_low              = 120;  /* px below its place it starts */
-static const double anim_hop_small         = 0.18; /* how much smaller it starts */
 static const unsigned int anim_close_ms    = 220;  /* …closing */
-static const int anim_fall                 = 64;   /* px it sinks */
-static const int anim_tag_motion           = TagHeya; /* (his pick b-4, sa29) how a workspace comes, with its ms and wave:
-                                                    * TagStrip 450/48 · TagHayate 220/0, a gust ·
-                                                    * TagScroll 420/48, a hanging scroll, top to
-                                                    * bottom · TagFusuma 300/0, the doors parting ·
-                                                    * TagHeya 360/0, a dungeon's next room, one speed ·
-                                                    * TagHitomi 420/0, an iris, closing and opening ·
-                                                    * TagHishi 440/0, diamond tiles, in a sweep ·
-                                                    * TagSuna 340/0, a stone thrown, shedding dust */
 static const unsigned int anim_tag_ms      = 360;  /* a workspace move, all of it */
 static const unsigned int anim_tag_wave    = 0;    /* …ms between the first window's start and the last's */
 static const unsigned int anim_unlock_ms   = 420;  /* the lock screen dissolving off the
                                                     * desktop once the password is right */
-static const int anim_scroll_motion        = ScrollOmori; /* (his pick c-2, sa27) how a menu, a panel, a warm window comes and
-                                                    * goes, with anim_unroll_ms, anim_rollup_ms and
-                                                    * the kawa-panel row below: ScrollRod 300/240 ·
-                                                    * ScrollKakejiku 380/280, two rods and silk edges ·
-                                                    * ScrollOmori 460/240, a weight, falling, bouncing ·
-                                                    * ScrollMakimono 340/260, parting from the middle */
 static const unsigned int anim_unroll_ms   = 460;  /* a warm window shown (Super+U, N, V):
                                                     * it unrolls from its top edge, its rod
                                                     * (the frame's foot) travelling down */
@@ -101,8 +75,8 @@ static const unsigned int anim_wash_ms     = 1200; /* a theme switch, a new wall
                                                     * ink bleeding the old picture away */
 static const unsigned int anim_wash_hold_ms = 3000; /* …a cover never told to go goes then */
 /* layer surfaces, by their namespace (§11): the panels' menus unroll and roll up, as a warm window,
- * and stay a scroll while shown (mounted: the two rods and the silk round the frame, not
- * ScrollRod's); a dialog (its seals) unrolls the same, its own rods drawn in it (sa16);
+ * and stay a scroll while shown (mounted: the two rods and the silk round the frame);
+ * a dialog (its seals) unrolls the same, its own rods drawn in it (sa16);
  * a notice dissolves in and out; the level display comes at once (with its key) and dissolves away;
  * the screensaver dissolves off into what it covered (it comes in its own way). Any other (the bar,
  * the wallpaper, the wash): at once */

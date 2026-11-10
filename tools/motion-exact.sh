@@ -5,7 +5,7 @@
 # Open and close (a workspace: there and back), each twice, half a second's rest after each.
 #   bash tools/motion-exact.sh SET N MOOD [OUT]   (after tools/kit-tree.sh) → OUT/SET-N-MOOD.mp4 -slow.mp4 -strip.png .png; OUT default hi/
 #   python3 -B tools/motion-exact.py pairs ~/.cache/r28/motion [SET]   every pair of the options made so far compared
-# SET N come from the table at the end: a new option needs its row. Exit 0 · 1 a duration off the design by over a frame · 2 could not run
+# SET N come from the table below: the three picks (a 5 mozaiku, b 4 heya, c 2 omori; the other options went with s57f). Exit 0 · 1 a duration off the design by over a frame · 2 could not run
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 repo=${here%/*}
@@ -17,27 +17,13 @@ exact=$here/motion-exact.py
 REST=30
 
 row=$(awk -v s="$st" -v n="$n" '$1 == s && $2 == n' <<'TABLE'
-a 0 MotionHop 450 400
-a 1 MotionSeal 150 110
-a 2 MotionShoji 190 150
-a 3 MotionKasumi 220 170
-a 4 MotionMado 260 190
 a 5 MotionMozaiku 300 220
-a 6 MotionKushi 240 180
-a 7 MotionMon 300 200
-b 0 TagStrip 450 450 48
-b 1 TagHayate 220 220 0
-b 2 TagScroll 420 420 48
-b 3 TagFusuma 300 300 0
 b 4 TagHeya 360 360 0
-b 5 TagHitomi 420 420 0
-b 6 TagHishi 440 440 0
-b 7 TagSuna 340 340 0
 c 2 ScrollOmori 460 240
 TABLE
 )
 [[ $row ]] || { echo "motion-exact: no row for $st $n" >&2; exit 2; }
-read -r _ _ name open close wave <<<"$row"
+read -r _ _ _ open close wave <<<"$row"
 
 # the dwl: the repository's patch on the pinned commit, never the kit tree's older build
 build() {
@@ -49,9 +35,9 @@ build() {
   git -c advice.detachedHead=false clone -q "$tree/src/dwl" "$s" && git -C "$s" -c advice.detachedHead=false checkout -q -f "$pin" && git -C "$s" apply "$repo/src/dwl/dwl.patch" || return 1
   cp "$repo/src/dwl/config.h" "$s/config.h"
   case $st in
-    a) sed -i "s/anim_motion  *= [A-Za-z]*;/anim_motion = $name;/; s/anim_open_ms  *= [0-9]*;/anim_open_ms = $open;/; s/anim_close_ms  *= [0-9]*;/anim_close_ms = $close;/" "$s/config.h" ;;
-    b) sed -i "s/anim_tag_motion  *= [A-Za-z]*;/anim_tag_motion = $name;/; s/anim_tag_ms  *= [0-9]*;/anim_tag_ms = $open;/; s/anim_tag_wave  *= [0-9]*;/anim_tag_wave = $wave;/" "$s/config.h" ;;
-    c) sed -i "s/anim_scroll_motion  *= [A-Za-z]*;/anim_scroll_motion = $name;/; s/anim_unroll_ms  *= [0-9]*;/anim_unroll_ms = $open;/; s/anim_rollup_ms  *= [0-9]*;/anim_rollup_ms = $close;/" "$s/config.h" ;;
+    a) sed -i "s/anim_open_ms  *= [0-9]*;/anim_open_ms = $open;/; s/anim_close_ms  *= [0-9]*;/anim_close_ms = $close;/" "$s/config.h" ;;
+    b) sed -i "s/anim_tag_ms  *= [0-9]*;/anim_tag_ms = $open;/; s/anim_tag_wave  *= [0-9]*;/anim_tag_wave = $wave;/" "$s/config.h" ;;
+    c) sed -i "s/anim_unroll_ms  *= [0-9]*;/anim_unroll_ms = $open;/; s/anim_rollup_ms  *= [0-9]*;/anim_rollup_ms = $close;/" "$s/config.h" ;;
   esac
   make -C "$s" -j"$(nproc)" "${DWL_MAKE[@]}" "XWAYLAND=-DXWAYLAND -DANIM_STEPCLOCK" "WLR_INCS=$(<"/usr/local/lib/fedokawaii-wlroots-$wlr/cflags")" \
     "WLR_LIBS=-L/usr/local/lib/fedokawaii-wlroots-$wlr/lib -lwlroots-$wlr -Wl,--disable-new-dtags,-rpath,/usr/local/lib/fedokawaii-wlroots-$wlr/lib" >"$W/build.log" 2>&1 \

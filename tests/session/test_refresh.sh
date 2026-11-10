@@ -10,9 +10,9 @@ case_ "the key: Super+Ctrl+R, dwl's own action, then the script"
 grep -q 'MODKEY|CTRL,     XKB_KEY_r,                 refresh,          SHCMD("kawa-refresh")' "$REPO/src/dwl/config.h" && _ok || _no "config.h"
 grep -q '^Super+Ctrl+R ' "$REPO/configs/home/.config/fedokawaii/keybinds.txt" && _ok || _no "Super+/ does not list it"
 
-case_ "dwl's half: ghosts, rails, moves and washes gone; colours, pointer, FreeSync, every monitor arranged and drawn whole; the script last"
+case_ "dwl's half: ghosts, moves and washes gone; colours, pointer, FreeSync, every monitor arranged and drawn whole; the script last"
 f=$(sed -n '/^+refresh(const Arg \*arg)$/,/^+}/p' "$P")
-for w in 'ghostfree(g);' 'railfree(r);' 'animstop(c);' 'washend(m);' 'loadcolours();' 'cursorload();' 'updatevrr(m);' 'arrange(m);' \
+for w in 'ghostfree(g);' 'animstop(c);' 'washend(m);' 'loadcolours();' 'cursorload();' 'updatevrr(m);' 'arrange(m);' \
          'wlr_damage_ring_add_whole(&m->scene_output->damage_ring);' 'wlr_output_schedule_frame(m->wlr_output);' 'spawn(arg);'; do
   has "$f" "$w"
 done

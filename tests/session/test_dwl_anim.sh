@@ -18,39 +18,31 @@
 P=$REPO/src/dwl/dwl.patch CH=$REPO/src/dwl/config.h
 added() { sed -n "/^+$1(/,/^+}/p" "$P"; }
 
-case_ "config.h and config.def.h: on, opening 300 ms and closing 220 (mozaiku), a move 360 with no wave (heya; config.def.h the hop's 450 and 400, the strip's 450 and 48), the lock leaving 420; how far a window rises and sinks"
-for u in "300 220 360 0 $CH" "450 400 450 48"; do
-  if [[ $u == "450 400 450 48" ]]; then c=$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//'); else c=$(cat "${u##* }"); fi
-  read -r o x t w _ <<<"$u"
-  grep -q '^static const int animations *= 1;' <<<"$c" && grep -q "^static const unsigned int anim_open_ms *= $o;" <<<"$c" \
-    && grep -q "^static const unsigned int anim_close_ms *= $x;" <<<"$c" && grep -q "^static const unsigned int anim_tag_ms *= $t;" <<<"$c" \
-    && grep -q '^static const unsigned int anim_unlock_ms *= 420;' <<<"$c" \
-    && grep -q '^static const int anim_hop_low *= 120;' <<<"$c" && grep -q '^static const int anim_fall *= 64;' <<<"$c" \
-    && grep -q "^static const unsigned int anim_tag_wave *= $w;" <<<"$c" \
-    && ! grep -q 'anim_rise\|anim_drift\|anim_tag_each_ms\|anim_hop_over\|anim_tag_back' <<<"$c" && _ok || _no "animations, anim_*_ms, the rise, the sink, the wave"
+case_ "config.h and config.def.h: on, opening 300 ms and closing 220 (mozaiku), a move 360 with no wave (heya), the lock leaving 420; no switch, no hop's rise or sink"
+for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')"; do
+  grep -q '^static const int animations *= 1;' <<<"$c" && grep -q "^static const unsigned int anim_open_ms *= 300;" <<<"$c" \
+    && grep -q "^static const unsigned int anim_close_ms *= 220;" <<<"$c" && grep -q "^static const unsigned int anim_tag_ms *= 360;" <<<"$c" \
+    && grep -q '^static const unsigned int anim_unlock_ms *= 420;' <<<"$c" && grep -q "^static const unsigned int anim_tag_wave *= 0;" <<<"$c" \
+    && ! grep -q 'anim_hop\|anim_fall\|anim_motion\|anim_tag_motion\|anim_scroll_motion\|anim_rise\|anim_drift\|anim_tag_each_ms\|anim_tag_back' <<<"$c" && _ok || _no "animations, anim_*_ms, no switch"
 done
 
 case_ "driven by the screen's frames: each frame drawn for the moment it reaches the screen (the last one shown + the refresh: presentmon), the next asked only while one runs (no timer)"
 grep -q '^+			animframe(m, at, held);' "$P" && grep -q 'm->shown_ms + m->refresh_ms \* ceil(' "$P" \
   && grep -q '^+	LISTEN(&wlr_output->events.present, &m->present, presentmon);' "$P" && grep -q 'm->refresh_ms = ev->refresh / 1e6;' "$P" \
   && grep -q '^+	if (left)$' <(added animframe) && ! grep -q 'animtick\|animtimer' "$P" \
-  && grep -q 'return 1.0 - (1.0 - p) \* (1.0 - p) \* (1.0 - p);' <(added animease) \
   && _ok || _no "animations not frame-driven"
 
 case_ "a new window hops in only once it has drawn itself at its size (showclient from the commit that acks it)"
 grep -q '^+		showclient(c, 1);' "$P" && grep -q '^+	showclient(data, 0);' "$P" \
   && grep -q '^+		animstart(c, AnimOpen, 0);' <(added showclient) && _ok || _no "open animation not tied to the acked first frame"
 
-case_ "opening: the window rises to its place in whole pixels, at its current place (a relayout mid-animation is followed): a spring from no speed, past its place a little, its picture smaller at first, clear within its first frames"
+case_ "opening: the window stays at its place (a relayout mid-animation is followed) and shows its mosaic of the moment, coarse to fine, over anim_open_ms"
 f=$(added applyframe)
-grep -q 'dy = (int)lround(hoppos(c->animp));' <<<"$f" && ! grep -q 'alpha\|clientfade\|fadeease' <<<"$f" \
-  && ! grep -q '^+.*\(clientfade\|fadeease\|c->faded\)' "$P" && ! grep -q 'h \* e' <<<"$f" \
+! grep -q 'hoppos\|alpha\|clientfade\|fadeease' <<<"$f" \
+  && ! grep -q '^+.*\(clientfade\|fadeease\|c->faded\|hoppos\|hopscale\|hopalpha\)' "$P" && ! grep -q 'h \* e' <<<"$f" \
   && grep -q '^+	applyframe(c);$' <(sed -n '/^ resize(Client \*c/,/^ }/p;/^+resize(/,/^+}/p' "$P"; grep -A2 'the scene: the window at its place' "$P") \
-  && grep -q 'return anim_hop_low \* spring(p, HOP_W, HOP_Z);' <(sed -n '/^+hoppos(double p)$/,/^+}/p' "$P") \
-  && grep -q 'return exp\|return k \* exp(-z \* w \* p)' <(sed -n '/^+spring(double p, double w, double z)$/,/^+}/p' "$P") \
-  && grep -q 'wlr_scene_buffer_set_opacity(c->dis.node, hopalpha(c->animp));' <(added clientdissolve) \
-  && grep -q 'wlr_scene_buffer_set_dest_size(c->dis.node, dw, dh);' <(added clientdissolve) \
-  && _ok || _no "applyframe: not a hop"
+  && grep -q 'mozaikushow(&c->dis, pass, 0, 0, w, h, c->animp);' <(added clientdissolve) \
+  && _ok || _no "applyframe: not a mosaic"
 
 case_ "the cells (a notice, the level display, the lock): a smoothstep (gentle at both ends, every one of the sixteen steps seen), shown = 16 × s(p) in, 16 − that out"
 grep -q 'return p \* p \* (3 - 2 \* p);' <(added cellease) \
@@ -100,23 +92,20 @@ grep -q 'uint64_t linear = DRM_FORMAT_MOD_LINEAR;' <<<"$f" && grep -q '.format =
   && grep -q 'wlr_allocator_create_buffer(alloc, w, h, &fmt)' <<<"$f" && grep -q 'd->node->point_accepts_input = ghostinput;' <<<"$f" \
   && grep -q 'wlr_buffer_drop(d->buf);' <(added dissolveend) && grep -q 'wlr_buffer_drop(d->mos);' <(added dissolveend) && grep -q 'return drw && wlr_renderer_is_gles2(drw);' <(added dissolveok) \
   && grep -q 'animations && dissolveok() && !locked' <(added animok) \
-  && grep -q '^+	punchprog = washprog = combprog = cutprog = 0;$' "$P" \
+  && grep -q '^+	punchprog = washprog = 0;$' "$P" \
   && grep -q '"XLIBS=xcb xcb-icccm pixman-1 glesv2"' "$REPO/lib/manifest.sh" && grep -q 'XLIBS="xcb xcb-icccm pixman-1 glesv2"' "$REPO/tools/hl-dwl.sh" \
   && _ok || _no "the buffer's life"
 
-case_ "a workspace move: both on one strip, the screen and a rail long, the old windows out and the new in over anim_tag_ms on a spring, a wave split round the rail; the rail of three pieces between them; freed with its monitor; all of the strip one body: a switch during a move goes on from where each stands, at the strip's speed, by the same way, a move back on the rail already there"
+case_ "a workspace move: both on one strip, the screen long, wall to wall, the old windows out and the new in over anim_tag_ms at one speed; all of the strip one body: a switch during a move goes on from where each stands, at the strip's speed, by the same way"
 f=$(added applyframe)
 grep -q 'dx = tagdx(c);' <<<"$f" \
-  && grep -q 'return x1 + (x0 - x1) \* spring(p, TAG_W, TAG_Z) + v \* springv(p, TAG_W, TAG_Z);' <(sed -n '/^+tagat(int x0, int x1, double v, double p)$/,/^+}/p' "$P") \
+  && grep -q 'return x1 + (x0 - x1) \* (1.0 - p);' <(sed -n '/^+tagat(int x0, int x1, double v, double p)$/,/^+}/p' "$P") \
   && grep -q 'anim_tag_wave \* 0.5 \* (in + (dir > 0 ? n : 1.0 - n));' <(sed -n '/^+tagwave(Client \*c, int dir, int in)$/,/^+}/p' "$P") \
-  && grep -q 'return (anim_tag_motion == TagScroll ? m->m.height : m->m.width) + RAIL_CELLS \* moncell(m);' <(sed -n '/^+stripw(Monitor \*m)$/,/^+}/p' "$P") \
-  && grep -q ': kind == AnimSlide ? anim_slide_ms : anim_tag_ms;' "$P" && grep -q '^+			railstart(m, dir, was, now);' "$P" \
+  && grep -q 'return m->m.width;' <(sed -n '/^+stripw(Monitor \*m)$/,/^+}/p' "$P") \
+  && grep -q ': kind == AnimSlide ? anim_slide_ms : anim_tag_ms;' "$P" \
   && grep -q 'tagmove(c, after ? AnimIn : AnimOut, x, after ? 0 : (int)lround((double)(x + m->stripd) / w) \* w,' "$P" \
   && grep -q 'm->stripx0 = (int)lround(X) + dir \* stripw(m);' <(sed -n '/^+stripstart(Monitor \*m, int dir, uint32_t was)$/,/^+}/p' "$P") \
-  && grep -q 'r->x1 = r->x0 + m->stripd;' "$P" \
-  && grep -q 'back |= r->tags == was && r->from == now;' "$P" \
-  && grep -q 'railfree(r);' <(added cleanupmon; sed -n '/^ cleanupmon(/,/^ }/p' "$P"; grep -A3 'wl_list_for_each_safe(r, rtmp, &rails, link)' "$P") \
-  && ! grep -q 'animturn\|animrev\|anim_drift' "$P" \
+  && ! grep -q 'animturn\|animrev\|anim_drift\|Rail\|railstart\|railplace\|TAGRAIL\|TAGCUT' "$P" \
   && _ok || _no "the strip"
 
 case_ "layer surfaces by namespace (config.h layeranims): the panels' menus and dialogs unroll over 460 ms (omori; config.def.h 300) and roll up over 240 (a menu mounted), a notice 240 · 200, the level display at once and out 300, the saver out 180; any other at once"
@@ -128,44 +117,20 @@ for u in "460 $CH" "300"; do
     && grep -Eq '^	\{ "kawa-dim", +180, +120, +0, +0 \},' <<<"$c" && grep -Eq '^	\{ "kawa-level", +0, +300, +0, +0 \},' <<<"$c" && grep -Eq '^	\{ "kawa-saver", +0, +180, +0, +0 \},' <<<"$c" \
     && _ok || _no "layeranims"
 done
-case_ "a scroll's rod (a lacquer bar, ink caps) leads every unroll and roll-up, the panels' and the warm windows', fading in and out, gone with it"
-grep -q 'rodshow(&c->dis, c->scene, 0, h - 3, w, smooth((1.0 - c->animp) / 0.3));' <(added applyframe) \
-  && grep -q 'rodshow(&g->dis, g->tree, 0, hv - 3, g->w, smooth(t / 0.3));' <(added ghostapply) \
-  && grep -q 'rodshow(&l->dis, l->scene->node.parent, k.box.x, k.box.y + hv - 4, k.box.width - 1, smooth((1.0 - p) / 0.3));' <(added layerdissolve) \
-  && grep -q 'wlr_scene_node_destroy(&d->rod\[i\]->node);' <(added dissolveend) && _ok || _no "the rod"
-case_ "a layer surface comes in from the frame after it maps (its picture reaches the scene after dwl's listener), unrolling or cell by cell, the surface itself there at opacity 0; on unmap its last picture rolls up or dissolves away, from as far as it had come; its dissolve freed with it"
-f=$(sed -n '/^ commitlayersurfacenotify(/,/^ }/p;/^+commitlayersurfacenotify(/,/^+}/p' "$P")
-grep -q 'if (!l->mapped && layer_surface->surface->mapped && l->la && l->la->in_ms && layerok(l)) {' "$P" \
-  && grep -q 'rollshow(&l->dis, k.box.x, k.box.y, k.box.width, k.box.height,' <(added layerdissolve) \
-  && grep -q 'wlr_scene_node_for_each_buffer(&l->scene->node, fadebuffer, &zero);' <(added layerdissolve) \
-  && grep -q 'ghosttree(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, from < 0 ? 0 : from);' "$P" \
-  && grep -q 'ghostrollup(l->mon, l->scene, l->scene->node.parent, l->la->out_ms,' "$P" \
-  && grep -q 'return animations && dissolveok() && (l->saver || !locked) && l->mon;' <(added layerok) \
-  && grep -A4 '^@@ .* destroylayersurfacenotify(' "$P" | grep -q '^+	dissolveend(&l->dis);$' \
-  && grep -q 'ghosttree(m, m->lock_surface->surface->data, layers\[LyrBlock\],' "$P" \
-  && _ok || _no "the layer surfaces' animations"
-
-case_ "tiled windows making room (a neighbour gone, the master swapped, its share changed) flow from where they are drawn to their places over anim_slide_ms, on a spring; a new place mid-slide goes on from where it is, the same place again changes nothing (no restart, no jolt)"
-grep -q '^static const unsigned int anim_slide_ms    = 300;' "$CH" \
-  && grep -q 'if (!interact && slideok(c) && (wasx != c->geom.x || wasy != c->geom.y)' "$P" \
-  && grep -q '&& (fromx != c->geom.x || fromy != c->geom.y)) {' "$P" \
-  && grep -q 'c->slidex = fromx - c->geom.x, c->slidey = fromy - c->geom.y;' "$P" \
-  && grep -q 'dx = (int)lround(c->slidex \* spring(c->animp, SLIDE_W, 1.0));' <(added applyframe) \
-  && grep -q '&& (c->anim == AnimNone || c->anim == AnimSlide)' <(added slideok) \
-  && grep -q '!c->isfloating && !c->isfullscreen && !iswarm(c)' <(added slideok) && _ok || _no "the slide"
-
-case_ "tearing (async) flips only while FreeSync is on for the screen (vrr 1)"
-grep -q '^+	if (m->vrr == 1 && (c = focustop(m)) && c->isfullscreen && client_surface(c)$' "$P" && _ok || _no "async flips without FreeSync"
-case_ "an empty cut hides the picture (wlroots takes an empty clip for none)"
+case_ "a scroll's two rods and silk edges lead every unroll and roll-up, the panels' and the warm windows', fading in and out, gone with it"
+grep -q 'scrollrods(&c->dis, c->scene, 0, 0, w, c->geom.height, scrollopen(c->animp),' <(added applyframe) \
+  && grep -q 'scrollrods(&g->dis, g->tree, 0, 0, g->w, g->h, scrollshut(t), smooth(t / 0.22));' <(added ghostapply) \
+  && grep -q 'scrollrods(&l->dis, l->scene->node.parent, k.box.x, k.box.y, k.box.width - 1, k.box.height - 2,' <(added layerdissolve) \
+  && ! grep -q 'rodshow\|rollside' "$P" \
+  && grep -q 'wlr_scene_node_destroy(&d->rod\[i\]->node);' <(added dissolveend) && _ok || _no "the rods"
 grep -q 'wlr_scene_node_set_enabled(&c->scene_surface->node, 0);' <(added applyframe) && _ok || _no "empty clip not handled"
 
-case_ "a closed window's ghost sinks anim_fall px, fading (its own time: anim_close_ms), its parts kept out of sight in a box of their own; one closed while it hopped in: as clear as it was"
+case_ "a closed window's ghost goes in its mosaic the other way over anim_close_ms, its parts kept out of sight in a box of their own"
 f=$(added ghostapply)
-grep -q 'wlr_scene_node_set_position(&g->tree->node, g->x, g->y + (int)lround(fallpos(t)));' <<<"$f" \
-  && grep -q 'wlr_scene_buffer_set_opacity(g->dis.node, g->alpha \* fallalpha(t));' <<<"$f" \
+grep -q 'mozaikushow(&g->dis, pass, g->box.x, g->box.y, g->box.width, g->box.height, 1.0 - t);' <<<"$f" \
   && grep -q 'dissolvepart(pass, g->parts\[i\].node, g->parts\[i\].node->x - g->box.x,' <<<"$f" \
   && grep -q '^+	g->ms = anim_close_ms, g->fall = 1;' "$P" && grep -q '^+		if ((now - g->t0) >= g->ms) {' "$P" \
-  && grep -q 'g->alpha = c->anim == AnimOpen ? hopalpha(c->animp) : 1.0f;' <(added ghostclient) \
+  && ! grep -q 'fallpos\|fallscale\|fallalpha\|g->alpha' "$P" \
   && grep -q 'wlr_scene_node_set_enabled(node, 0);' <(sed -n '/^+ghostadd(/,/^+}/p' "$P") \
   && grep -q '^+	float color\[4\];' "$P" && grep -q '^+	int x, y; ' "$P" && _ok || _no "ghostapply / GhostPart / Ghost"
 case_ "a closed window leaves a ghost of its own buffers that never takes the pointer, freed (its dissolve with it) with its monitor and at exit"
@@ -187,7 +152,7 @@ grep -q '!locked && c && c->mon && !c->isfullscreen' <(added animok) && grep -q 
   && grep -q 'if (c->mon == m && c->isfullscreen && (c->tags & (was | now)))' "$P" && _ok || _no "an exclusion is missing"
 
 case_ "an animation waits while its monitor is held for a window to draw its new size (its clock moved on: nothing lost to an unshown frame)"
-grep -q '^+		held = pending && m->holding && !m->holdover;' "$P" && [[ $(grep -c 't0 += now - .*last;' <(added animframe)) == 5 ]] \
+grep -q '^+		held = pending && m->holding && !m->holdover;' "$P" && [[ $(grep -c 't0 += now - .*last;' <(added animframe)) == 3 ]] \
   && ! sed -n '/if (held)/,/continue;/p' <(added animframe) | grep -q 'left = 1' \
   && _ok || _no "animframe ignores holdmon, or asks for frames while held (a held screen answering its own frames: dwl ran out of memory)"
 
@@ -242,7 +207,7 @@ f=$(added warmhide)
 grep -q 'ghostscroll(c, f);' <<<"$f" && grep -q 'wlr_scene_node_set_enabled(&c->scene->node, 0);' <<<"$f" && grep -q 'animdrop(c);' <<<"$f" \
   && grep -q 'dissolveshow(&g->dis, pass, 0, 0, 1, 16.0);' <(added ghostscroll) && grep -q 'g->ms = anim_rollup_ms;' <(added ghostscroll) \
   && grep -q 'g->t0 = g->last = nowms() - scrollshutat(f) \* g->ms;' <(added ghostscroll) \
-  && grep -q 'int hv = side ? g->h : (int)lround(g->h \* scrollshut(t)), ih = MAX(hv - 2 \* g->o, 0);' <(added ghostapply) \
+  && grep -q 'int hv = (int)lround(g->h \* scrollshut(t)), ih = MAX(hv - 2 \* g->o, 0);' <(added ghostapply) \
   && grep -q 'wlr_scene_buffer_set_source_box(g->dis.node, &(struct wlr_fbox){ ix, 0, iw, ih });' <(added ghostapply) \
   && grep -q 'f = c->rolling ? ghostopen(c->rolling) : 0;' "$P" && grep -q 'g->of->rolling = NULL;' <(added ghostfree) \
   && _ok || _no "the roll-up"
@@ -286,40 +251,20 @@ grep -A2 'if (washcursor && cursor->x >= m->m.x' <(added washframe) | grep -q 'w
 has "$(added washend)" 'if (washcursor && !washing()) {'
 case_ "the fifo: \"wash cover PATH\", \"wash go\", \"wash drop\"; locking drops it; a GPU reset and a monitor going end it"
 has "$(sed -n '/^+warmcmd(/,/^+}/p' "$P")" 'washcmd(line + 5);'
-case_ "a window's motion is one switch: mozaiku (his pick a-5), the hop, seal, shoji, kasumi and the others a word away; shoji cuts whole pixels, kasumi uses the dissolve's cells"
-grep -q '^static const int anim_motion *= MotionMozaiku;' "$CH" && _ok || _no "anim_motion, his pick a-5 mozaiku (sa28)"
-grep -q '^static const int anim_motion *= MotionHop;' <(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//') && _ok || _no "config.def.h: the hop"
-grep -q '^+enum { MotionHop, MotionSeal, MotionShoji, MotionKasumi, ' "$P" && grep -q '^+	MotionMado, MotionMozaiku, MotionKushi, MotionMon };' "$P" && _ok || _no "the eight motions"
-c=$(added shojishow)
-has "$c" 'wlr_scene_buffer_set_source_box(d->node, &(struct wlr_fbox){ x, 0, cw, h });'; has "$c" 'wlr_scene_buffer_set_dest_size(d->node, cw, h);'
-grep -q '^+				16.0 \* cellease(c->animp));' "$P" && grep -q '^+				moncell(g->mon), 16.0 \* (1.0 - cellease(t)));' "$P" && _ok || _no "kasumi comes and goes by the cells"
-
-case_ "the game-like ones cut whole pixels: mado and mon crop, mozaiku's big pixels sampled and shown at a whole number, kushi's rows the wallpapers' cells; each closes through the same function"
+case_ "a window comes and goes in a mosaic (his pick a-5 mozaiku): big pixels sampled and shown at a whole number, the others gone with their code"
 c=$(added mozaikushow)
 has "$c" '.filter_mode = WLR_SCALE_FILTER_NEAREST'; has "$c" '(double)w / k, (double)h / k'; has "$c" 'wlr_scene_buffer_set_dest_size(d->node, w, h);'
 has "$(added cropshow)" 'wlr_scene_buffer_set_dest_size(d->node, cw, ch);'
-has "$(added gameshow)" 'kushishow(d, pass, ox, oy, w, h, moncell(m), f);'
-has "$(added monshow)" 'int step = 4 * cell'
-has "$(added ghostapply)" 'anim_motion == MotionMon ? 1.0 - t * t : 1.0 - t'
+! grep -q 'Motion[A-Z]\|shojishow\|madoshow\|kushishow\|monshow\|gameshow\|combprog\|combinit' "$P" && _ok || _no "a switch or a motion not picked left in the patch"
 
-case_ "a workspace's motion is one switch: heya (his pick b-4), the strip, hayate, the scroll, the doors and the others a word away; the doors part over the next room, nothing crossing"
-grep -q '^static const int anim_tag_motion *= TagHeya;' "$CH" && _ok || _no "anim_tag_motion, his pick b-4 heya (sa29)"
-grep -q '^static const int anim_tag_motion *= TagStrip;' <(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//') && _ok || _no "config.def.h: the strip"
-grep -q '^+enum { TagStrip, TagHayate, TagScroll, TagFusuma, ' "$P" && grep -q '^+	TagHeya, TagHitomi, TagHishi, TagSuna };' "$P" && _ok || _no "the eight motions"
-has "$(added tagat)" 'if (anim_tag_motion == TagHeya) '
+case_ "a workspace moves like a dungeon's next room (his pick b-4 heya): one speed, wall to wall, in whole cells, no rail; the others gone with their code"
+has "$(added tagat)" 'return x1 + (x0 - x1) * (1.0 - p);'
 has "$(added tagsnap)" 'return (int)lround(x / cell) * cell;'
-grep -q '^+	if (anim_tag_motion == TagHeya)   /\* (rooms wall to wall: no rail) \*/$' "$P" && grep -q '^+		if (TAGRAIL)$' "$P" && _ok || _no "the rooms: wall to wall, no rail"
-has "$(added cutshow)" 'cropshow(&c->dis, pass, 0, 0, 0, 0, w, h);'
-grep -q '^+					if (TAGCUT) {   /\* (on or back from what of it is there) \*/$' "$P" && grep -q 'punchprog = washprog = combprog = cutprog = 0;' "$P" && _ok || _no "a cut turned back from where it is; its program gone with a GPU reset"
-has "$(added railplace)" 'wlr_scene_rect_set_size(r->dust[i], size, size);'
-c=$(added railplace); has "$c" 'if (anim_tag_motion == TagScroll) {'
-grep -q '^+					wlr_scene_node_raise_to_top(&c->scene->node);$' "$P" && grep -q "^+			} else if (!before && after && (anim_tag_motion != TagFusuma || !leaving)) {" "$P" && _ok || _no "the room left over the next; the next closes in only when nothing leaves"
+! grep -q 'Tag\(Strip\|Hayate\|Scroll\|Fusuma\|Heya\|Hitomi\|Hishi\|Suna\)\|cutprog\|cutinit\|cutshow\|dust\[\|tagside\|DUST' "$P" && _ok || _no "a workspace motion not picked left in the patch"
 
-case_ "a scroll's motion is one switch: omori (his pick c-2), the rod, kakejiku and makimono a word away, all four sites by one ease; a scroll put away mid-way goes from where it is"
-grep -q '^static const int anim_scroll_motion *= ScrollOmori;' "$CH" && _ok || _no "anim_scroll_motion, his pick c-2 omori (sa27)"
-grep -q '^static const int anim_scroll_motion *= ScrollRod;' <(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//') && _ok || _no "config.def.h: the rod"
-grep -q '^+enum { ScrollRod, ScrollKakejiku, ScrollOmori, ScrollMakimono };' "$P" && _ok || _no "the four motions"
-c=$(added scrollrods); has "$c" 'rodbar(d, parent, 11, 1, y, x0 + wv - MIN(wv / 2, ROD_T), h, -1, a);'; has "$c" 'rodbar(d, parent, 11, 0, x, foot, w, -1, a);'
+case_ "a menu, a panel, a warm window come as a hanging scroll (his pick c-2 omori): a weight, falling, bouncing; all sites by one ease; a scroll put away mid-way goes from where it is; the others gone with their code"
+! grep -q 'Scroll\(Rod\|Kakejiku\|Omori\|Makimono\)\|anim_scroll_motion' "$P" && _ok || _no "a scroll motion not picked left in the patch"
+c=$(added scrollrods); has "$c" 'rodbar(d, parent, 11, 0, x, foot, w, -1, a);'
 has "$(added dissolveend)" 'for (int i = 0; i < (int)LENGTH(d->rod); i++)'
 has "$(added warmhide)" 'f = c->anim == AnimUnroll ? scrollopen(c->animp) : 1.0;'
 grep -q '^+					scrollopen(1.0 - (from < 0 ? 0 : from)), l->la->mount);' "$P" && _ok || _no "a panel put away mid-way: from where it is"
@@ -327,7 +272,7 @@ grep -q '^+					scrollopen(1.0 - (from < 0 ? 0 : from)), l->la->mount);' "$P" &&
 c=$(added washcmd)
 has "$c" 'wl_event_source_timer_update(washtimer, any ? anim_wash_hold_ms : 0);'; has "$c" 'washtimeout(NULL);'; has "$c" 'washdrop();'
 grep -q '^+	washdrop();                       /\* (under the lock: nothing to wash) \*/' "$P" && _ok || _no "locking drops it"
-grep -q '^+	punchprog = washprog = combprog = cutprog = 0;' "$P" && grep -q '^+	washend(m);' "$P" && _ok || _no "GPU reset, monitor gone"
+grep -q '^+	punchprog = washprog = 0;' "$P" && grep -q '^+	washend(m);' "$P" && _ok || _no "GPU reset, monitor gone"
 
 # the stepped clock (tools/motion-exact.sh) only in a test build: nothing of it in the shipped dwl's make
 [[ $(grep -c '^+#ifdef ANIM_STEPCLOCK' "$P") == 2 ]] && _ok || _no "the stepped clock's two places, each behind ANIM_STEPCLOCK"

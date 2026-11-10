@@ -33,7 +33,7 @@ has "$(cat "$REPO/bin/kawa-panel")" 'def build_window(name="kawa-panel"):' 'GtkL
 case_ "s12d: a menu stays a scroll while open (its rods and silk round it, mounted), a dialog draws its own"
 has "$(cat "$REPO/src/dwl/config.h")" '{ "kawa-panel",     460,   240,    1,     1 },' '{ "kawa-dialog",    460,   240,    1,     0 },'
 f=$(fn layermount)
-has "$f" 'anim_scroll_motion == ScrollRod' 'dissolveend(&l->mount);' 'k.box.width - 1, k.box.height - 2, 1.0, 1.0);'
+has "$f" '!l->la->mount || !l->mapped' 'dissolveend(&l->mount);' 'k.box.width - 1, k.box.height - 2, 1.0, 1.0);'
 has "$(fn layerstop)" 'layermount(l);'
 has "$(hunks commitlayersurfacenotify)" "+	layermount(l);"
 has "$(cat "$P")" '+	dissolveend(&l->mount);           /* (the ghost rolling up draws its rods from here) */' '+					scrollopen(1.0 - (from < 0 ? 0 : from)), l->la->mount);'
