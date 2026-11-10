@@ -26,7 +26,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the ISO's samurai (owner, 6 Nov, once the lock's; art/samurai.txt, tools/build-samurai.py, now a module only: his idle pose on the ISO's boot menu, tools/build-iso-art.py; r28 sa31b2c) | a small man in red lacquer and indigo, a brass kuwagata | (the light's gentle woman in white and vermilion: drawn, unused) |
 | the ISO's castle (owner, 6 Nov, once one of the lock's 8 maps; tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py; the other 7 went with the old lock, r28 sa31b2c) | shiro, the castle at night, its catacombs under the hill | — |
 | the hands of the typing app (owner, 6 Nov: no demon or angel but the wallpapers; `tools/build-typing-art.py`) | a ronin's gauntlets: red lacquer, laced lames, a gold rivet on the tekko, a studded iron cuff, chain mail; each finger's cap wears its colour | a shrine priest's bare hands, an almond nail in each finger's colour, the sleeve of asagi tied back with a red cord |
-| the head (quick settings' tile on the bar, the prompt, fetch, the masthead; owner, 6 Nov: no demon or angel anywhere but the wallpapers; docs/art/heads.md, `tools/build-head.py`) | the Fedora logo, bloody: blood-red, bone f, a wet gloss, blood hanging under it; open: it runs, a drop lets go | the Fedora logo, lighty: bright sky, white f, soft gold points of light; open: the light spreads |
+| the head (quick settings' tile on the bar, the prompt, fetch; owner, 6 Nov: no demon or angel anywhere but the wallpapers; docs/art/heads.md, `tools/build-head.py`) | the Fedora logo, bloody: blood-red, bone f, a wet gloss, blood hanging under it; open: it runs, a drop lets go | the Fedora logo, lighty: bright sky, white f, soft gold points of light; open: the light spreads |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -226,8 +226,8 @@ screen and the bar's paper share one rhythm.
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
 | seal | 16 × 16 | 2 | a switch's state (§4): rows 2–17 of its row, at the right inset, or against the row's key, 2 px apart |
 | meter | 158 × 10 | 20 | tairyoku, an HP bar (owner's pick P4 1, colours of n 4 urushi, 7 Nov): a 1 px rim round a trough, 3 px of brass at each end, the fill (152 px between the brass) lit from above, a notch at each quarter; one pixel of fill per 0.66 % |
-| instrument | 2 rows | 40 cells of meter | a level (§4): a picture 32 wide in the first columns, its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset |
-| masthead | 2 rows | — | quick settings' title plate: the content's width, `key` paper in a 1 px `edge2` frame, its corners out, a lip under it; the mood's head centred on x 24 (32 or 48 px), the name and a quiet line at x 50; its right end the mood's pattern, 224 × 38, dissolving toward the words; 7 px of air under the lip |
+| instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 (S87) centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
+| quick row | 24 high | — | quick settings' rows (S87, more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
 | stamp | 26 Ø | — | the workspace's vermilion seal on the bar (an emblem), its numeral 16 × 16 inside (thump 28) |
 | app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row |
@@ -283,10 +283,8 @@ screen and the bar's paper share one rhythm.
   by their ink. Two or three share a row, 8 apart, the row the content's width; an icon-only key
   is 20 × 20.
 - **Quick settings** (Super+X, the head on the bar — the owner, 4 Nov: "over-engineered, a simpler way; forget this
-  circle", then "way too simple, improve"): a list with presence. The masthead (§3), a title plate as on a printed book's cover: the mood's head, shut until
-  its scroll lands, then open (the blood runs, the light spreads); its name; how long the machine has been up; and at
-  its right end the mood's pattern, two moods, not a recolour: uroko, the triangle scales, in the dark, seigaiha, the
-  waves, in the light, each dissolving through an ordered dither toward the words. The two levels as instruments. Then the rows under their labels: screen (theme, night light, do not disturb,
+  circle", then "way too simple, improve"): a list with presence. No masthead (S87, the owner 10 Nov: the panel starts with
+  the brightness): the two levels as instruments first, 8 px apart. Then the rows (24 px, §3) under their labels: screen (theme, night light, do not disturb,
   screensaver, freesync, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
   while it is on, drives, backup), capture (screenshot, record, read text), power (the lights while kawa-quick reports them,
   screen off, power). Each row its own
@@ -295,8 +293,13 @@ screen and the bar's paper share one rhythm.
   column; a switch's seal against it, 2 px apart, every seal in one column. The menu teaches them. Red only for on: a seal inked, a recording's dot. Enter, its
   key or a click switches it in place or opens its own menu.
 - **Instrument** (a level, where it is the point: quick settings, the sound panel, the brightness): two rows, one choice. Its
-  picture alive in the first columns — a chōchin whose glow (`flame`) rises rib by rib with the brightness, a temple bell
-  (bonshō) whose ripples spread with the sound, stilled and struck through while muted —; its name, and its number
+  picture alive in the first columns, 24 × 24, drawn by code from the level and yubi's clock (a pose every 150 ms, only
+  while a panel shows it; kawa-panel `lantern_px`, `furin_px`) — a paper lantern (chōchin), unlit and dark at 0, its paper
+  glowing warmer from the flame out as the level rises (dark: `edge` → `flame` → `strong`; light: `lo` → `gold` →
+  `accent_hi`), a halo of `flame` past 70 %, its flame flickering; a fūrin, glass (`asagi`) with a painted fish (`accent`),
+  its clapper (`gold`) and red paper strip swaying wider and its sound arcs (`muted`, one to three) growing with the sound,
+  still and faint while muted. A click on the picture: the brightness out and back to its last level, the sound muted
+  and back —; its name, and its number
   right-aligned at the top (`strong`, the unit `muted`); under them the meter, the same bar 318 px long, its notches
   under no tick of its own. A click or a drag on the meter sets the level, the wheel anywhere on it ±5; a click on its
   words does what Enter does.

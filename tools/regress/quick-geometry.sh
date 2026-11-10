@@ -4,7 +4,7 @@
 # against docs/design-system.md §3, §4 and §6 to the pixel —
 #   · under the right end: its hairlines on x 1502 and x 1911 (410 wide), the top on y 44 (the
 #     windows' tops), one column and two rows of shadow
-#   · every row's key cap (14 high) centred on its 20 px row, its right edge on one column (x 1886)
+#   · every row's key cap (14 high) centred on its 24 px row (S87), its right edge on one column (x 1886)
 #   · every value right-aligned on one column (x 1832), never into the marks' column
 #   · every row's picture centred by its ink in the icon column (x 1527–1542) and on its row
 #     (within half a pixel)
@@ -25,7 +25,7 @@ im = Image.open(sys.argv[1]).convert("RGB"); px = im.load(); th = sys.argv[2]
 bad = []
 def no(what): bad.append(what)
 X0, Y0, X1 = 1502, 44, 1911
-ground = px[1600, 250]
+ground = px[X0 + 4, 300]                       # (the pad left of the rows: the paper, S87 moved every row)
 hair = px[X0 + 200, Y0]
 outside = px[1919, 900]
 for x, y, what in ((X0, 300, "left hairline"), (X1, 300, "right hairline")):
@@ -59,27 +59,27 @@ caps = [r for r in runs if r[1] - r[0] == 13]      # (the levels' meters end on 
 if len(caps) < 12:
     no(f"only {len(caps)} key caps on x 1886: the marks' column moved")
 for a, b in caps:
-    r0 = a - 3                                   # its row: 20 px, the cap centred on it
+    r0 = a - 5                                   # its row: 24 px (S87), the cap centred on it
     if px[1887, a + 7] != ground:
         no(f"the row at y {r0}: ink right of the marks' column (x 1887)")
     # its picture: ink in the icon column, centred within half a pixel
-    pts = [(x, y) for x in range(1515, 1548) for y in range(r0, r0 + 20) if px[x, y] != ground]
+    pts = [(x, y) for x in range(1515, 1548) for y in range(r0, r0 + 24) if px[x, y] != ground]
     if not pts:
         no(f"the row at y {r0}: no picture in the icon column"); continue
     xs = [q[0] for q in pts]; yy = [q[1] for q in pts]
     if min(xs) < 1527 or max(xs) > 1542:
         no(f"the row at y {r0}: its picture on x {min(xs)}–{max(xs)}, out of the icon column 1527–1542")
-    cx2, cy2 = min(xs) + max(xs) - (1527 + 1542), min(yy) + max(yy) - (2 * r0 + 19)
+    cx2, cy2 = min(xs) + max(xs) - (1527 + 1542), min(yy) + max(yy) - (2 * r0 + 23)
     if abs(cx2) > 1 or abs(cy2) > 1:
         no(f"the row at y {r0}: its picture off centre by {cx2 / 2:+} x, {cy2 / 2:+} y")
     # its value: nothing between the value column's edge and the marks' column
-    if any(px[x, y] != ground for x in range(1833, 1840) for y in range(r0 + 2, r0 + 18)):
+    if any(px[x, y] != ground for x in range(1833, 1840) for y in range(r0 + 4, r0 + 20)):
         no(f"the row at y {r0}: its value runs past x 1832")
 # the values' right edge: every row with a value ends on x 1832
 ends = set()
 for a, b in caps:
-    r0 = a - 3
-    ink = [x for x in range(1700, 1840) if any(px[x, y] != ground for y in range(r0 + 2, r0 + 18))]
+    r0 = a - 5
+    ink = [x for x in range(1700, 1840) if any(px[x, y] != ground for y in range(r0 + 4, r0 + 20))]
     if ink: ends.add(max(ink))
 if ends and ends != {1832}:
     no(f"the values end on x {sorted(ends)}, not one column (1832)")

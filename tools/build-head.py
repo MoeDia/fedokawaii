@@ -9,7 +9,7 @@ art/fedora-head.txt, the blood and the light below; one drawing a size, never a 
     themes/MOOD/head-bar.png, head-bar-open.png the bar's end tile (S87.2): the prompt's head, one ink, 24 × 30 (the
                                               paper's rows), its disc on the line's baseline, the blood a descender's depth
     themes/MOOD/head-32.png, head-32-open.png the bar's earlier head (one switch away), the disc 26 across
-    themes/MOOD/head-48.png, head-48-open.png quick settings' masthead
+    themes/MOOD/head-48.png, head-48-open.png the browser's extension, fetch's source (quick settings' masthead until S87)
     .local/share/fedokawaii/MOOD/head.six     fetch's picture: the 48 at 6 × 6, 288 × 300, 36 cells × 15 lines
 
 At rest the blood hangs and the light is a few still points. Open (the panel, a failed command): the blood runs, a
