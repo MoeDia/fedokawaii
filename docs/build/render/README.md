@@ -231,7 +231,7 @@ and bind-mounted over `/etc/dconf/db/local` (this sandbox's `local.d` still hold
 | `app-filechooser` | `lib/filechooser.c` (GTK 3.24.52 from /opt/fk-stack): GtkFileChooserDialog "Open File", theme from GSettings |
 | `app-share` | `kawa-share` fed four xdg-desktop-portal-wlr 0.8.4 lines; `wlr-randr` answers for DP-1 and HDMI-A-1 |
 | `app-torrra`, `app-torrra-search` | `kawa-torrra --open` (the launcher's way) with `lib/fakeprowlarr.py` on 127.0.0.1:9696; "ubuntu 24.04" typed |
-| `app-brave` | Helium Origin new-tab page, second start, `--no-first-run --no-default-browser-check`, `brave.origin.free_tier_accepted` set (the one-time Origin question answered "Proceed") |
+| `app-brave` | Helium 0.20.3 (Chromium 156) by a kit play (`tools/kit.sh --repo-art --bin bin --play`): its Preferences as theme.sh's BROWSER_SET writes them (no first-start page, the tabs a list at the left), `gtk-theme` and `color-scheme` set by `gsettings` on the kit's own bus (its portal reads the kit's dconf), then `kawa-browser`; `tools/figures.py KITDIR app-brave` |
 | `app-wiremix` | `kawa-term --float --once mixer mixer 96x29 -- wiremix` (Super+A → *mixer*) while `mpv --no-video` plays the test video: one stream on the Playback tab |
 | `app-bluetui` | `kawa-term --float --once pair pair 96x29 -- bluetui` (Super+X → *pair a device*) on a private session bus where `lib/fakebluez.py` answers as BlueZ (adapter `fedokawaii`; a game controller and a headset paired, a phone found nearby), after **s** (scan) |
 | `app-visidata` | `vd weather.csv` in `~/practice` (a small made-up table), a column made numeric (`#`), sorted (`[`), summed (`+` → sum): the frequency line at the bottom |

@@ -397,3 +397,4 @@ they break.
 | r28-s61e6d | the pack, pack sheet, icons and pointers pictures by tools/figures.py (no kit), the set under 6 MB | tests/content/test_learn.sh |
 | r28-s61e6d2 | the boot menu picture, drawn by GRUB in QEMU (render/grub.sh, the theme by render/grub-theme.sh), by tools/figures.py grub | tests/content/test_learn.sh |
 | r28-s61e6d3 | the zathura and mpv pictures by a kit play and tools/figures.py app-zathura app-mpv | tests/content/test_learn.sh |
+| r28-s61e6d4 | Helium's new-tab picture by a kit play (seeded profile, gsettings on the kit's bus) and tools/figures.py app-brave | tests/content/test_learn.sh |

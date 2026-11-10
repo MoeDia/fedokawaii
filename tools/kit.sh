@@ -114,6 +114,9 @@ fi
 # (the launcher's entries as the session has them — the theme's overrides hide Foot, Foot Server
 # and the rest: without them the kit's launcher listed what the live one never shows)
 [[ -d $HOME/.local/share/applications ]] && cp -a "$HOME/.local/share/applications" "$h/.local/share/"
+# (the GTK themes and the browser's folder as installed: Helium's frame and new tab)
+[[ -d $HOME/.local/share/themes ]] && cp -a "$HOME/.local/share/themes" "$h/.local/share/"
+[[ -d $HOME/.local/share/fedokawaii/browser ]] && mkdir -p "$h/.local/share/fedokawaii" && cp -a "$HOME/.local/share/fedokawaii/browser" "$h/.local/share/fedokawaii/"
 # nvim's plugins, linked (702 MB: no copy in /tmp's memory): read, never written — lazy.nvim's
 # checker is off and every plugin is there, so nothing installs; its state and shada go to the
 # kit's own XDG_STATE_HOME. Without them the notes and the editor fell back to nvim's default
@@ -137,6 +140,11 @@ if ((repo_art)); then
   # (foot.ini: the repository's, whole — theme.sh installs it as it is: its colours, a text screen's band and
   # inks, and its settings, selection-target=both since 6 Nov)
   cp "$repo/configs/home/.config/foot/foot.ini" "$h/.config/foot/foot.ini" || exit 2
+  # (the GTK themes, which Helium's GTK mode paints its frame from, and the browser's own folder: its new tab)
+  rm -rf "$h/.local/share/themes" "$h/.local/share/fedokawaii/browser"
+  mkdir -p "$h/.local/share/fedokawaii"
+  cp -a "$repo/configs/home/.local/share/themes" "$h/.local/share/"
+  cp -a "$repo/configs/home/.local/share/fedokawaii/browser" "$h/.local/share/fedokawaii/"
 else
   ln -s "$HOME/.local/share/fonts" "$h/.local/share/fonts"
 fi

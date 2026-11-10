@@ -4522,7 +4522,7 @@ heading comment says how entries are ranked); the entries are the `.desktop` fil
 
 ## 14.2 Helium, the browser
 
-<!-- fig:app-brave | Helium's new-tab page on both themes: the tab strip and toolbar in the palette, no window buttons; the address bar, focused, keeps Helium's own grey (white on paper) and blue ring. -->
+<!-- fig:app-brave | Helium's new tab on both themes: the tabs a list at the left, the address centred in the toolbar, and the desktop's own new tab with its keys. -->
 
 **Super+B**. Helium is Chromium with every Google service taken out (it builds on
 ungoogled-chromium): no analytics, no browser ads, and no request on first launch. Its own

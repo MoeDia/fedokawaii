@@ -6,7 +6,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
   app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change yazi-drives app-share
-  app-filechooser app-zathura app-mpv pack packsheet icons pointers grub)
+  app-filechooser app-zathura app-mpv app-brave pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -25,6 +25,8 @@ around it. app-share: kawa-share's menu (share.png, four portal lines, wlr-randr
 app-filechooser: kawa-pick's dialog, a PDF previewed (pick.png), each cut where it differs from base2.png.
 app-zathura: the guide's PDF at page 6 (zathura.png): its picture and caption at 1:1, the dark one
 (the page is drawn as it is in both); app-mpv: mpv paused on a video, its controller shown (mpv.png), the whole screen halved.
+app-brave: Helium's new tab (helium.png), its profile as theme.sh seeds it, GTK's theme and colour scheme set on
+the kit's own bus: the tab list, the toolbar and the desktop's new tab at 1:1, dark beside light.
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground.
 The art takes no kit (KITDIR -): pack, the two default pictures, and packsheet, every picture of the
 list (configs/…/wallpapers.list, in its order, dark then light), each cropped to the screen as
@@ -205,6 +207,8 @@ for n in names:
         im = shot("dark", "zathura").crop((520, 561, 1400, 1000))    # (the page's edge on the ground: the light one draws the same page)
     elif n == "app-mpv":    # the whole screen halved: the video's own colours, the bar and frame in the dark theme
         im = shot("dark", "mpv").resize((960, 540), Image.BOX)
+    elif n == "app-brave":    # the tab list, the centred address and the new tab's block, at 1:1
+        im = pair(*(shot(t, "helium").crop((0, 46, 1336, 690)) for t in ("dark", "light")), shot("dark", "helium").getpixel((0, 1079)))
     elif n == "lock":    # the whole screen, halved (a 2x2 box each pixel: the scene's pixels are 2 px)
         im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))
     elif n == "launcher":
