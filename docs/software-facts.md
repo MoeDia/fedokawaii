@@ -67,6 +67,13 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 | kylegospo/grub-btrfs "stopped at 38" (PACKAGES.md) | FALSE as written: it lists Fedora 43 to rawhide chroots but its newest builds are from 2022 (git.275). Reworded to "no build since 2022". |
 | libheif cannot read iPhone HEVC (PACKAGES.md) | TRUE for the HEVC codecs: Fedora's libheif.spec (rawhide) BuildRequires only aom, dav1d, openjph, openjp2, openh264, rav1e, SvtAv1Enc: no libde265 or x265, so no HEVC plugin; libheif-ffmpeg only hands HEIF to ffmpeg-free, which the spec does not claim decodes HEVC. libde265 and x265 plugins come from libheif-freeworld (RPM Fusion). Source: https://src.fedoraproject.org/rpms/libheif/raw/rawhide/f/libheif.spec, read 2026-11-10. |
 
+## F rows — batch 4, re-checked 2026-11-10
+
+| Claim (file) | Result | Source |
+|---|---|---|
+| gpu-screen-recorder "is only in COPRs" (PACKAGES.md) | FALSE as written: not in Fedora 45 (`dnf repoquery --releasever=45 --available 'gpu-screen-recorder*'` empty), but upstream also ships a Flatpak and an AppImage. Reworded. | https://git.dec05eba.com/gpu-screen-recorder/about/ |
+| gammastep, wf-recorder, wlopm are Fedora 45 packages (PACKAGES.md) | true: gammastep 2.0.11-9.fc45, wf-recorder 0.6.0-5.fc45, wlopm 1.0.0-5.fc45 | Fedora 45 repositories (dnf repoquery) |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the
