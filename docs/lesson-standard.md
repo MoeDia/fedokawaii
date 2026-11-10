@@ -40,6 +40,9 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
 - **Never "…"**: cut at a word, or fit (as everywhere).
 - **Accurate to the dot:** every fact from the current primary docs (November 2026), named in
   `checked`; every code example is run by the test suite with its expected output (sb04).
+- **No top-tier source (S73):** teach from the best one there is. The lesson says plainly, in its
+  `checked` section, that the source is not top tier and gives its critique (the verdict *best available*
+  in `docs/research/learning-sources.md`). Never drop the lesson, never ask, never hide the gap.
 
 ## The page (S63: the terminal alone)
 Lessons open in kawa-learn, in the terminal, and nowhere else: no browser, no PDF, no HTML. Nothing
