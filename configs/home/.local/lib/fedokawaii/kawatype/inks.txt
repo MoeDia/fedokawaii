@@ -1,4 +1,4 @@
-# written by tools/build-typing-art.py from tools/wada-palette.py: token dark light
+# written by tools/build-typing-inks.py from tools/wada-palette.py: token dark light
 ground 181715 e8e3c2
 surface 1c1916 ecdfb3
 key 221e1a f8f3d8

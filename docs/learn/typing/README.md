@@ -5,12 +5,11 @@ launcher. Twenty minutes a day; the first row always knows what comes next.
 
 ## What you see
 
-One stage on every screen: the keyboard (your own: the K617, 61 keys) and two hands stay where they are, a ronin's gauntlets in the
-dark, a shrine priest's in the light; what the screen is about stands over them: the list, the text you type, a result. The next key
-is lit, and the finger that goes to it wears the same colour: little pink, ring yellow, middle green, index blue, on both
-hands; the thumbs gold, for the space bar. A capital lights two keys: its own, and the shift of the other hand. Keys held on
-the real keyboard go down on the screen. A wrong key flashes red. A run with no slip lifts embers from the gauntlets,
-petals past the priest's hands.
+One calm block on every screen: the text you type, the row of words, and under it ten ring dots in an arc, one for each
+finger, little to index on the left hand, the thumbs low and in, then index to little on the right. The next key's finger
+is filled; wait 0.9 s without a key and that key's cap appears over its finger. A wrong key puts a thin red line under the
+letter. Ctrl+B shows your keyboard (the K617, 61 keys) as a faint outline, a short dash of each finger's colour on every
+key: little pink, ring yellow, middle green, index blue, the thumbs gold, for the space bar.
 
 ## Keys
 

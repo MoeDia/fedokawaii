@@ -1,9 +1,9 @@
-"""art.py — what the typing app draws: his keyboard and the hands on it, in the mood's inks. All of it on one
+"""art.py — what the typing app draws: his faint keyboard and the finger line under it, in the mood's inks. All of it on one
 grid (a key is 20 px, the design's row), and shown at a whole multiple of it: ×1 in a small window, ×2 and ×3
-in larger ones, every pixel staying a square of that size. Inks: tools/build-typing-art.py → inks.txt.
+in larger ones, every pixel staying a square of that size. Inks: tools/build-typing-inks.py → inks.txt.
 
 The fingers wear Wada's four papers (the prompt's: docs/design-system.md §7): little, ring, middle, index, the
-same on both hands; a thumb is the parchment. A key lit and the finger that goes to it are one colour.
+same on both sides; a thumb is the parchment. A key lit and the finger that goes to it are one colour.
 """
 import os
 
@@ -11,9 +11,7 @@ from . import canvas, keys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEY_W, KEY_H = 304, 100          # the keyboard, 15 × 5 keys of 20 px, each row's widest 4 more (keys.box)
-HANDS_H = 84                     # the strip the hands stand in, under it: 12 of headroom, for a finger reaching
-PALM_X, PALM_Y = 38, 12          # (where the palm's grid lies on the strip)
-MIRROR = 270                     # the hands' mirror (twice the home row's middle: a–; on x 45 and 225)
+CAL_H = 84                     # the strip under the board the progress page's calendar stands in
 ORDER = ('little', 'ring', 'middle', 'index')
 
 
@@ -298,172 +296,6 @@ class Fingers:
                 for col in g[y]:
                     rows[y + 1][gx + col] = INK['text'] if nxt or name in self.slipped else INK['asagi'] if h == 'asagi' else self.quiet
         pic.spans(ox + left * k, r * 20 * k, [[(0, canvas.scale_row(row, k))] for row in rows for _ in range(k)])
-
-
-# ── the hands ────────────────────────────────────────────────────────────────
-def load_hands():
-    sprites, place = {}, {}
-    with open(os.path.join(HERE, 'hands.txt')) as f:
-        lines = f.read().splitlines()
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        i += 1
-        if line.startswith('place '):
-            _, n, *v = line.split()
-            place[n] = tuple(map(int, v))
-        elif line.startswith('@'):
-            name, w, h = line[1:].split()
-            sprites[name] = lines[i:i + int(h)]
-            i += int(h)
-    return sprites, place
-
-
-SPRITES, PLACES = load_hands()
-
-
-def _table(mapping):
-    t = bytearray(256)
-    for letter, token in mapping.items():
-        t[ord(letter)] = INK[token]
-    return bytes(t)
-
-
-SKIN = {
-    True: {'o': 'lo', 'h': 'accent', 'b': 'accent', 's': 'accent_lo', 'd': 'edge2', 'k': 'lo', 'n': 'gold', 'i': 'edge2', 'g': 'gold'},
-    False: {'o': 'muted', 'h': 'hi', 'b': 'hi', 's': 'key', 'd': 'edge', 'k': 'edge2', 'n': 'edge', 'r': 'asagi', 'e': 'teal', 'c': 'accent'},
-}
-SWAP = str.maketrans('hd', 'dh')
-
-
-class Hands:
-    """Two hands on the strip under the keyboard. pose: finger → (tip moved across, tip moved up); lit: fingers
-    in their paper; pressed: fingers whose key is down."""
-
-    def __init__(self, dark):
-        self.dark = dark
-        self.mood = 'ronin' if dark else 'priest'
-        self.table = _table(SKIN[dark])
-        self.pose = {}
-        self.lit = set()
-        self.pressed = set()
-        self.wrong = set()
-
-    def _lit_table(self, finger):
-        token = FINGER_TOKEN[finger]
-        nail = 'strong' if self.dark else 'key'
-        return _table({'o': 'paper_ink', 'k': 'paper_ink', 'h': token, 'b': token, 's': token, 'd': token, 'n': nail, 'g': 'paper_ink'})
-
-    def _bad_table(self):
-        return _table({'o': 'accent_lo', 'k': 'accent_lo', 'h': 'accent', 'b': 'accent', 's': 'accent', 'd': 'accent', 'n': 'accent_hi', 'g': 'text_on_accent'})
-
-    def _rest_table(self, finger):
-        """at rest: the nail or finger cap wears the finger's paper, so the colours are learned before they are needed"""
-        return _table({**SKIN[self.dark], 'n': FINGER_TOKEN[finger]})
-
-    def _finger(self, pic, name, finger, k, ox, oy):
-        right = finger >= 5
-        tx, ty, bx, by = PLACES[name]
-        rows = SPRITES[f'{self.mood}.{name}']
-        dx, up = self.pose.get(finger, (0, 0))
-        if finger in self.pressed:
-            up -= 2
-        if right:
-            tx, bx = MIRROR - tx, MIRROR - bx
-            rows = [r[::-1].translate(SWAP) for r in rows]
-        tx += dx
-        n = max(len(rows) + up, 8)
-        cap = min(8, len(rows) // 2)         # (the tip keeps its shape; the length is the shaft's)
-        table = (self._bad_table() if finger in self.wrong else self._lit_table(finger) if finger in self.lit else self._rest_table(finger))
-        for i in range(n):
-            src = i if i < cap else cap + (i - cap) * (len(rows) - cap) // max(n - cap, 1)
-            row = rows[min(src, len(rows) - 1)]
-            a = len(row) - len(row.lstrip('.'))
-            b = len(row.rstrip('.'))
-            if a >= b:
-                continue
-            ink = row[a:b].encode().translate(table)
-            t = (n - 1 - i) / max(n - 1, 1)
-            cx = bx + (tx - bx) * t
-            x = round(cx) - len(row) // 2 + a
-            y = by - n + i
-            if y >= 0:                       # (a long reach stays in its strip: never onto the keys)
-                pic.spans(ox, oy + y * k, [[(x * k, canvas.scale_row(ink, k))]] * k)
-
-    def _palm(self, pic, right, k, ox, oy):
-        rows = SPRITES[f'{self.mood}.palm']
-        for i, row in enumerate(rows):
-            if right:
-                row = row[::-1].translate(SWAP)
-                base = MIRROR - PALM_X - len(row) + 1
-            else:
-                base = PALM_X
-            a = len(row) - len(row.lstrip('.'))
-            b = len(row.rstrip('.'))
-            if a >= b:
-                continue
-            ink = row[a:b].encode().translate(self.table)
-            pic.spans(ox, oy + (i + PALM_Y) * k, [[((base + a) * k, canvas.scale_row(ink, k))]] * k)
-
-    def paint(self, pic, k, ox=0, oy=0, only=None):
-        """only: 'left' or 'right', when the other hand has not changed"""
-        for right, fingers in ((False, (0, 1, 2, 3)), (True, (9, 8, 7, 6))):
-            if only and only != ('right' if right else 'left'):
-                continue
-            half = MIRROR // 2 * k
-            pic.clear(ox + (half if right else 0), oy, KEY_W * k - half if right else half, HANDS_H * k)
-            for f, name in zip(fingers, ORDER, strict=True):
-                self._finger(pic, name, f, k, ox, oy)
-            self._palm(pic, right, k, ox, oy)
-            self._finger(pic, 'thumb', 5 if right else 4, k, ox, oy)
-
-
-class Motes:
-    """What a clean run wakes around the hands, one more for every EVERY keys without a slip, MOST at a time: on the dark embers
-    rising off the palms, past the fingers; on the light petals drifting down past them. A slip and they are gone.
-    Their own little loop, a dozen steps a second, on 1× grid pixels."""
-    EVERY, MOST = 20, 8
-    STEP = 0.08
-    INKS = {True: ('yellow', 'flame', 'accent', 'accent_lo'), False: ('paper_mark', 'paper_mark', 'accent_hi', 'gold')}
-
-    def __init__(self, dark, rng):
-        self.dark, self.rng = dark, rng
-        self.live = []          # [x, y, age, life, sway]
-        self.wanted = 0
-
-    def spawn(self):
-        r = self.rng
-        side = r.random() < 0.5
-        cx = (MIRROR - 84 if side else 84) + r.randint(-44, 44)
-        if self.dark:
-            self.live.append([cx, 56 + r.randint(0, 14), 0, r.randint(12, 22), r.choice((-1, 0, 1))])
-        else:
-            self.live.append([cx, r.randint(0, 8), 0, r.randint(26, 40), r.choice((-1, 1))])
-
-    def step(self):
-        """a step of everyone's life; True if anything is there to draw"""
-        for m in self.live:
-            m[2] += 1
-            m[1] += -2 if self.dark else 1
-            if m[2] % 3 == 0:
-                m[0] += m[4]
-        self.live = [m for m in self.live if m[2] < m[3] and 0 <= m[1] < HANDS_H]
-        if len(self.live) < self.wanted and self.rng.random() < 0.5:
-            self.spawn()
-        return bool(self.live)
-
-    def paint(self, pic, k, ox, oy):
-        inks = self.INKS[self.dark]
-        for x, y, age, life, _ in self.live:
-            at = min(age * len(inks) // life, len(inks) - 1)
-            ink, after = INK[inks[at]], INK[inks[min(at + 1, len(inks) - 1)]]
-            if self.dark:        # (an ember: two across, its tail a step cooler)
-                pic.fill(ox + x * k, oy + y * k, 2 * k, 2 * k, ink)
-                pic.fill(ox + (x + (age & 1)) * k, oy + (y + 2) * k, k, k, after)
-            else:                # (a petal: it turns as it falls)
-                lean = (age // 4) % 2
-                pic.fill(ox + (x + lean) * k, oy + y * k, 2 * k, k, ink)
-                pic.fill(ox + (x + 1 - lean) * k, oy + (y + 1) * k, 2 * k, k, after)
 
 
 # ── seals, the eye, numbers ──────────────────────────────────────────────────

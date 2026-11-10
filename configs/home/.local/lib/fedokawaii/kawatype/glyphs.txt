@@ -1,4 +1,4 @@
-# written by tools/build-typing-art.py: Sumi UI at 14 px, ASCII; the code, then 14 rows of 7 bits in hex
+# written by tools/build-typing-inks.py: Sumi UI at 14 px, ASCII; the code, then 14 rows of 7 bits in hex
 33 0000080808080808080008080000
 34 0000141414000000000000000000
 35 00001414143e14143e1414140000

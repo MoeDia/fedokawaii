@@ -1133,7 +1133,7 @@ def case_geometry():
                 checked += 1
                 pl = A.Stage(a)
                 if pl.scale:
-                    n = (art.KEY_W * pl.scale, (art.KEY_H + (art.LINE_H if pl.with_hands else 0)) * pl.scale)
+                    n = (art.KEY_W * pl.scale, (art.KEY_H + (art.LINE_H if pl.with_line else 0)) * pl.scale)
                     if pl.pic_x < 0 or pl.pic_y < 0 or pl.pic_x * cw + n[0] > cols * cw or pl.pic_y * ch + n[1] > (rows - 1) * ch:
                         bad.add(f'stage {cols}x{rows} cell {cw}x{ch}: the picture outside the window')
                     if pl.words_y >= pl.pic_y:
@@ -1171,7 +1171,7 @@ def case_geometry():
     pl = A.Stage(a)
     if cols % 2 or not rows % 2:
         bad.add(f'the window {cols}x{rows}: not even by odd')
-    if (pl.scale, pl.with_hands) != (2, True) or pl.pic_x * 2 + pl.pic_w != cols or pl.pic_w * 8 != art.KEY_W * 2:
+    if (pl.scale, pl.with_line) != (2, True) or pl.pic_x * 2 + pl.pic_w != cols or pl.pic_w * 8 != art.KEY_W * 2:
         bad.add(f'the window {cols}x{rows}: the keyboard at ×{pl.scale}, from column {pl.pic_x}, {pl.pic_w} wide')
     if any(art.KEY_W * k % 8 for k in (1, 2, 3)):
         bad.add('the keyboard not whole cells at every multiple')

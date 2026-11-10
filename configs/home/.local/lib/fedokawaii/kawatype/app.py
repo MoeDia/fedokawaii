@@ -396,12 +396,12 @@ class Stage:
         self.app = app
         cols, rows, self.cw, self.ch = app.size
         room = max(cols - 4, 1)
-        self.scale, self.with_hands, self.pic_rows = 0, False, 0
+        self.scale, self.with_line, self.pic_rows = 0, False, 0
         for k, hands in ((3, True), (2, True), (1, True), (1, False)):
             n = math.ceil((art.KEY_H + (extra if hands else 0)) * k / self.ch)
             over = max(3 + math.ceil(60 * min(k, 2) / self.ch), list_rows)  # (air, the heading, air, three lines; then the words)
             if art.KEY_W * k <= room * self.cw and over + 1 + n + 1 <= rows:
-                self.scale, self.with_hands, self.pic_rows = k, hands, n
+                self.scale, self.with_line, self.pic_rows = k, hands, n
                 over_words = over
                 break
         self.pic_w = math.ceil(art.KEY_W * self.scale / self.cw)
@@ -418,8 +418,8 @@ class Stage:
         left off where the window has no room for it"""
         k = self.scale
         fingers = art.Fingers(self.app.dark, True)
-        pic = canvas.Picture(art.KEY_W * k, (art.KEY_H + (art.LINE_H if self.with_hands else 0)) * k, (self.cw, self.ch))
-        fingers.line = self.with_hands
+        pic = canvas.Picture(art.KEY_W * k, (art.KEY_H + (art.LINE_H if self.with_line else 0)) * k, (self.cw, self.ch))
+        fingers.line = self.with_line
         fingers.paint(pic, k)
         return pic, fingers
 
@@ -554,7 +554,7 @@ class Home(Screen):
         self.build()
         rows = self.app.size[1]
         self.first = 4                          # (a row of air, the tabs, their line, a row of air)
-        pl = self.place = Stage(self.app, self.first + 7, art.HANDS_H if self.tab == 'progress' else art.LINE_H)
+        pl = self.place = Stage(self.app, self.first + 7, art.CAL_H if self.tab == 'progress' else art.LINE_H)
         self.x0, self.W = pl.x, pl.W
         self.visible = max((pl.words_y - 1 if pl.scale else rows - 1) - self.first, 1)
         self.list_w = self.W
@@ -787,7 +787,7 @@ class Home(Screen):
             self.kb.heat = key_heat(self.app.store.keys)
             self.kb.paint(self.pic, pl.scale)
             self.cal_y = pl.pic_y + pl.key_rows
-            self.cal_rows = pl.pic_rows - pl.key_rows if pl.with_hands else 0
+            self.cal_rows = pl.pic_rows - pl.key_rows if pl.with_line else 0
             px = art.KEY_W * pl.scale
             pitch = CALENDAR_PITCH * pl.scale
             self.cal_tall = math.ceil(7 * pitch / ch)
@@ -1599,7 +1599,7 @@ class Result(Screen):
         self.opened = time.monotonic()
         self.slow = slow_keys(lesson_screen.run)
         self.family_name, self.family_runs = self.family()
-        self.answer = self.hands_answer()    # (the dots' wave still to come, a pair each ANSWER_STEP)
+        self.answer = self.dots_answer()    # (the dots' wave still to come, a pair each ANSWER_STEP)
         self.answer_at = 0.0
 
     def family(self):
@@ -1614,7 +1614,7 @@ class Result(Screen):
             return course.STAGE_NAMES[les.stage], [r for r in h if r.get('l') in ids]
         return les.title, [r for r in h if r['k'] == les.kind and r.get('l') == les.id]
 
-    def hands_answer(self):
+    def dots_answer(self):
         """passed: a wave of filled dots, little to index (the gold seal: twice); not passed: still, nothing to cheer"""
         if not self.les.goal or not self.passed:
             return []

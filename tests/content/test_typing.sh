@@ -74,10 +74,10 @@ print('fine')
 PY
 eq "$(cat "$TMP/inks.out")" "fine"
 
-case_ "the art as its tool makes it: inks, Sumi UI's letters, the hands (tools/build-typing-art.py)"
+case_ "the art as its tool makes it: inks, Sumi UI's letters (tools/build-typing-inks.py)"
 mkdir -p "$TMP/art"
-if python3 -IB "$REPO/tools/build-typing-art.py" --out "$TMP/art" 2>/dev/null; then
-  for f in inks.txt glyphs.txt hands.txt; do cmp -s "$TMP/art/$f" "$KW/$f" && _ok || _no "$f differs: run tools/build-typing-art.py"; done
+if python3 -IB "$REPO/tools/build-typing-inks.py" --out "$TMP/art" 2>/dev/null; then
+  for f in inks.txt glyphs.txt; do cmp -s "$TMP/art/$f" "$KW/$f" && _ok || _no "$f differs: run tools/build-typing-inks.py"; done
 else skip "no Pillow here"; fi
 
 case_ "the terminal's colours it names are the ones screen.sh names"

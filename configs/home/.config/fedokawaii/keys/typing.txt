@@ -1,4 +1,4 @@
-# typing (Super+U, learning): touch typing, the keyboard and the hands in the terminal
+# typing (Super+U, learning): touch typing, the finger dots in the terminal
 # source: configs/home/.local/lib/fedokawaii/kawatype/app.py (Home.key, LessonScreen.key, Result.key)
 ── typing: Super+U → learning ─────────────────────────────────────
 Enter                   go on: the next thing, on every screen
