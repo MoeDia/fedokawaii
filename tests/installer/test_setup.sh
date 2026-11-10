@@ -122,12 +122,6 @@ eq "$(cat "$W/home/fkuser/.local/share/fedokawaii/upstream/syncplay" 2>/dev/null
 [[ -x $W/home/fkuser/.local/bin/syncplay && -f $W/home/fkuser/.local/share/fedokawaii/syncplay/syncplay/client.py ]] && _ok || _no "Syncplay not installed"
 eq "$(cat "$W/home/fkuser/.local/share/fedokawaii/upstream/blesh" 2>/dev/null)" "$(. "$REPO/lib/upstream.sh"; echo "$BLESH_COMMIT")" "ble.sh (3.07e) at its pinned commit"
 [[ -f $W/home/fkuser/.local/share/blesh/ble.sh ]] && _ok || _no "ble.sh not installed"
-# mako's D-Bus file under its name, Fedora's (fr.emersion.mako.service: dbus-broker warns) never
-# installed: rpm's %_netsharedpath, set before the first package
-has "$(cat "$W/etc/rpm/macros.fedokawaii" 2>/dev/null)" "%_netsharedpath /usr/share/dbus-1/services/fr.emersion.mako.service"
-has "$(cat "$W/usr/local/share/dbus-1/services/org.freedesktop.Notifications.service" 2>/dev/null)" "SystemdService=mako.service"
-[[ ! -e $W/usrshare/dbus-1/services/fr.emersion.mako.service ]] && _ok || _no "Fedora's mako D-Bus file installed"
-not_called 'dnf\] .*reinstall'
 # Spotify is its web player (a Helium app window): nothing of lpf's, no step of its own
 pkg_has lpf || pkg_has lpf-spotify-client || pkg_has spotify-client && _no "lpf or a Spotify package installed" || _ok
 lacks "$(ls "$W/var/lib/fedokawaii")" "Spotify" "no Spotify step"

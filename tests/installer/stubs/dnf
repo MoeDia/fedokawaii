@@ -29,9 +29,6 @@ hook() {   # hook install|remove NAME
     adwaita-cursor-theme) f=/usr/share/icons/Adwaita/cursors/default ;;
     nano) f=/usr/bin/nano ;; vim-minimal) f=/usr/bin/vi ;; vim-enhanced) f=/usr/bin/vim ;; emacs) f=/usr/bin/emacs ;;
     flatpak) f=/usr/bin/flatpak ;;
-    # (its D-Bus file, unless rpm's %_netsharedpath names it: then rpm skips it, and leaves it)
-    mako) grep -qs '^%_netsharedpath.*/usr/share/dbus-1/services/fr.emersion.mako.service' /etc/rpm/macros.* \
-            || { [[ $1 == install ]] && f=/usr/share/dbus-1/services/fr.emersion.mako.service; } ;;
     grub-btrfs) f=/etc/grub.d/41_snapshots-btrfs ;;   # (its script: grub2-mkconfig then adds the snapshots' submenu)
     lpf) [[ $1 == remove ]] && rm -rf /usr/share/lpf /etc/sudoers.d/pkg-build ;;   # (its files: the user and /var/lib/lpf stay)
   esac
@@ -69,7 +66,6 @@ case "$a" in
       add coprs "copr:copr.fedorainfracloud.org:${c/\//:}"
       printf '[copr]\ngpgcheck=1\n' >"/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:${c/\//:}.repo"; exit 0;;   # (the plugin's own file: verify asks for its signatures)
   *" advisory list "*) printf '['; sep=""; while read -r x; do printf '%s{"name":"%s","type":"security"}' "$sep" "$x"; sep=,; done < <(cat "$FKH/advisories" 2>/dev/null); printf ']\n'; exit 0 ;;
-  *" reinstall "*) net_on || exit 1; for x in "$@"; do [[ $x == -* || $x == reinstall ]] || hook install "$x"; done; exit 0;;
   *" offline clean "*|*" system-upgrade clean "*|*" clean metadata "*) exit 0;;
   *" check-upgrade "*) net_on || exit 1; r=$(rcfor check-upgrade 0); [[ -s $FKH/pending ]] && r=100
       ((r == 100)) && printf 'bash.x86_64 5.3-1 updates\nkernel-core.x86_64 6.19-1 updates\n'; exit "$r";;

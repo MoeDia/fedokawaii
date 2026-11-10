@@ -205,7 +205,7 @@ dnf_why() {   # dnf_why [TEXT] → lock · missing · disk · gpg · checksum ·
   shopt -s nocasematch
   case $t in
     *"transaction lock"*|*"another transaction is in progress"*|*"lock is held"*|*"waiting for process with pid"*) echo lock ;;
-    *"no match for argument"*|*"installed, but not available"*|*"no package matches"*|*"unable to find a match"*|*"chroot not found"*) echo missing ;;
+    *"no match for argument"*|*"no package matches"*|*"unable to find a match"*|*"chroot not found"*) echo missing ;;
     *"no space left"*|*"not enough free space"*|*"more space needed"*|*"disk space"*) echo disk ;;
     *"gpg check failed"*|*"openpgp check"*|*"signature verification failed"*|*"public key"*"not installed"*|*"import of key"*|*"bad gpg signature"*) echo gpg ;;
     *"checksum doesn't match"*|*"checksum mismatch"*|*"checksum does not match"*|*"interrupted by header callback"*) echo checksum ;;

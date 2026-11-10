@@ -452,15 +452,6 @@ EOF
   # `disable` lasts only until the next one; `systemctl unmask` undoes it. Both are
   # masked whether installed yet or not: on a minimal install the timer arrives with a later
   # package (the first verify found it running), and a mask made ahead holds it from the start
-  # Files of Fedora's packages that are never installed (rpm's %_netsharedpath, /usr/lib/rpm/macros
-  # of rpm 6.0.2: a colon-separated list of paths rpm skips; rpm -V knows them as "net shared"):
-  # mako's D-Bus service file, named fr.emersion.mako.service for the name
-  # org.freedesktop.Notifications, which dbus-broker warns about at every start of the session
-  # bus (upstream mako v1.11.0's meson.build installs it so). s_mako installs it under its name.
-  write_file /etc/rpm/macros.fedokawaii <<'EOF'
-# Fedokawaii (setup.sh: s_dnf) — files rpm never installs; their own copies: s_mako
-%_netsharedpath /usr/share/dbus-1/services/fr.emersion.mako.service
-EOF
   local u
   for u in dnf5-makecache.timer dnf-makecache.timer; do
     [[ $(systemctl is-enabled "$u" 2>/dev/null) == masked ]] && continue
@@ -1605,27 +1596,8 @@ s_filechooser() {
 MAKO_REPO=https://github.com/emersion/mako.git
 MAKO_BIN=/usr/local/bin/mako
 MAKO_DROPIN=/usr/local/lib/systemd/user/mako.service.d/fedokawaii.conf
-# its D-Bus service file under the name it serves (dbus-broker warns about Fedora's, named
-# fr.emersion.mako.service: s_dnf's rpm macro keeps it out); Fedora's lines, so D-Bus starts
-# Fedora's unit, which runs this mako. /usr/local/share comes first in XDG_DATA_DIRS.
-MAKO_DBUS=/usr/local/share/dbus-1/services/org.freedesktop.Notifications.service
-MAKO_DBUS_FEDORA=/usr/share/dbus-1/services/fr.emersion.mako.service
-mako_dbus() {
-  printf '%s\n' "[D-BUS Service]" "Name=org.freedesktop.Notifications" "Exec=/usr/bin/mako" "SystemdService=mako.service" \
-    | write_file "$MAKO_DBUS" || return 1
-  restorecon -R /usr/local/share/dbus-1
-  # (mako installed before the macro: reinstalled, or upgraded when Fedora has a newer one (the
-  # mirrors then no longer carry the installed build: dnf check-upgrade says 100); rpm then knows
-  # the file as net shared and leaves it, so it goes by hand; never again after that)
-  if [[ -e $MAKO_DBUS_FEDORA ]]; then
-    local how=reinstall rc=0
-    dnf -q check-upgrade mako >/dev/null 2>&1 || rc=$?
-    ((rc == 100)) && how=upgrade
-    dnf_do "$how" mako && rm -f "$MAKO_DBUS_FEDORA" || return 1
-  fi
-}
 mako_current() {   # built at MAKO_TAG with the patch, runs, and the unit starts this one
-  [[ -x $MAKO_BIN && -f $MAKO_DROPIN && -f $MAKO_DBUS && ! -e $MAKO_DBUS_FEDORA ]] || return 1
+  [[ -x $MAKO_BIN && -f $MAKO_DROPIN ]] || return 1
   grep -q "^ExecStart=$MAKO_BIN\$" "$MAKO_DROPIN" || return 1
   [[ $(cat "$MAKO_BIN.built" 2>/dev/null) == "$(mako_sum)" ]] || return 1
   as_user "$MAKO_BIN" --help >/dev/null 2>&1
@@ -1663,7 +1635,6 @@ build_mako() {
   printf '%s\n' "# installed by fedokawaii (setup.sh: build_mako) — Fedora's mako.service runs the desktop's mako" \
     "[Service]" "ExecStart=" "ExecStart=$MAKO_BIN" >"$MAKO_DROPIN"
   restorecon -R /usr/local/lib/systemd
-  mako_dbus || die "could not install mako's D-Bus service file $MAKO_DBUS"
   mako_sum >"$MAKO_BIN.built"
   # a user manager already running (linger keeps one) runs the new mako at once: its unit
   # read again, the running one replaced (a notice on screen goes with it)

@@ -437,10 +437,6 @@ else
   check "notices: the desktop's mako ${MAKO_TAG:-?} (src/mako/mako.patch) runs" U bash -c '"$1" --help >/dev/null 2>&1 && grep -q shadow-color "$1"' _ "$mk"
   check "mako.service starts the desktop's mako (its drop-in)" grep -qx "ExecStart=$mk" /usr/local/lib/systemd/user/mako.service.d/fedokawaii.conf
 fi
-# its D-Bus file named after its name (dbus-broker warns about Fedora's fr.emersion.mako.service,
-# which /etc/rpm/macros.fedokawaii keeps out: setup.sh, s_dnf and mako_dbus)
-check "D-Bus finds mako by its name, org.freedesktop.Notifications (no warning)" \
-  test -f /usr/local/share/dbus-1/services/org.freedesktop.Notifications.service -a ! -e /usr/share/dbus-1/services/fr.emersion.mako.service
 # the terminal: the desktop's foot (setup.sh: build_foot — src/foot/foot.patch, the pinned tag)
 ft=/usr/local/bin/foot
 if [[ ! -x $ft || ! -x ${ft}client ]]; then
