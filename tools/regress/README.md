@@ -227,11 +227,11 @@ they break.
 | r26-12a r27-net-2 | ssh keys-only, on through a restart | tests/installer/test_setup.sh "phase 1: a quiet boot" · open T39: lane-network |
 | r27-39-audit r27-net-1 r27-net-3 r27-net-4 r27-net-5 | network: default deny, every service bound, a port scan | open T39: lane-network; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-away | heavy work waits until he is away | record: tools/away.sh, a tool of the round's own |
-| r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | done: the backup is kept in place (lib/asobi.sh:136, folder exists; tests/installer/test_asobi.sh 70/0, checked Tue 10 Nov 03:20); the import-folder move stays open as r27-keep-move |
+| r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | tests/installer/test_asobi.sh "the saves' backup kept" |
 | r24-19 r25-17 | the long course (Python, Rust, AI and Claude Code) is taught in the daily lessons (the old book is gone) | tests/content/test_lessons_course.sh |
 | r27-dec-3a | the workspace stamps: a black numeral, fully inside the red circle, 1–9 | tools/regress/bar-geometry.sh · tests/session/test_dwlstatus.sh "1–3 always; 4–9 only while they hold" |
 | r24-21 r27-bug-14 r27-vm-5a r27-vm-5b r27-vm-6 r27-vm-7 r27-vm-8 r27-vm-9 r27-vm-10 r27-vm-11 r27-vm-12 r27-vm-13 | Blasphemous, the Steam Deck question, the gaming VM | gone T32: the owner dropped the VM (4 Nov 17:38), ASOBI replaces it |
-| r27-vm-2 r27-vm-3 | no gaming on his own account | done: no bin/kawa-steam or game script and no tests/menus/test_steam.sh or test_game.sh left; tests/content/test_asobi.sh 159/0 (checked Tue 10 Nov 03:20) |
+| r27-vm-2 r27-vm-3 | no gaming on his own account | tests/installer/test_theme.sh "gaming left this account" |
 | r25-4 | the bar without boxes | gone T14: kami, then the r27 bar |
 | r24-43 r24-44 r27-0 r27-loop r27-19n r27-19p r27-master-5-done r27-flaky-1 r27-53-flake-panel r27-53-flake-theme r27-rule-1 r27-inbox-2356 r27-run-1 r27-run-8 r27-run-9 r27-run-10 r27-run-11 | how the round is run | record: a standing rule or a piece of the round's work, no behaviour of its own |
 | r27-also-1 | RAM preload | open T40: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
@@ -258,7 +258,7 @@ they break.
 | r27-found-open | Super+/ after any popup: its height follows the app, its middle stays | tools/regress/one-popup.sh |
 | r27-found-start-dwl | a test's dwl beside the session stops no login | tests/session/test_startdwl.sh "a test's dwl beside it" |
 | r27-found-vt-bar | the bar back after a VT switch | open T32: the Steam Deck/gamescope VM was dropped (r28-note-m08d-55.14), so no VT test runs; the cause (a quick double VT switch destroys waybar's output twice, r27-vt-notes) stays unproven; a VT-switch check in the Fedora 45 VM would close it (checked Mon 9 Nov) |
-| r27-manifest-flatpak | Flatpak only inside ASOBI, never removed by a repair | done: flatpak is in PKG_ASOBI, not in FORBIDDEN_PKGS; tests/installer/test_manifest.sh 70/0 (checked Tue 10 Nov 03:20) |
+| r27-manifest-flatpak | Flatpak only inside ASOBI, never removed by a repair | tests/installer/test_manifest.sh "the play world's packages — Flatpak" |
 | r27-regress-bugs | what the new checks found: the bar 1 px taller under a fallback face, a popup taking a window out of fullscreen | tools/regress/bar-titles.sh · tools/regress/popup-fullscreen.sh |
 | r27-session-weight r27-vt-notes | tonight's session weight; wlroots' VT switch read | record: for tonight only (no lanes on the product); notes from the source |
 | r27-run-2 | the research round | open T58: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
@@ -361,7 +361,7 @@ they break.
 | r28-s45a | the never-again list is whole: every item has a row and a check | tests/regress/test_list.sh |
 | r28-s73 | Syncplay starts with no room made for him: the public server, his name, the room row empty (or his last room) | tests/installer/test_theme.sh "Syncplay's settings started: its public server, your name, no room (you type it each time), mpv (yours, 600)" |
 | r28-s67f | every boot/session error or warning of a VM install is fixed or a row of docs/known-messages.md with cause and source; an unknown one fails the run | tests/static/test_tools.sh "boot-messages.py (s67f)" · manual: the "messages:" stage of tools/vm-iso-test.sh run and tools/vm-smoke.sh (messages.txt in the run folder) |
-| r28-s67g | Helium minimal: every managed policy is current and accepted (no deprecated or erroring one); no media key in the toolbar | tests/installer/test_theme_parts.sh "the browser's settings: GTK, onboarded, mokuroku, square, no profile or media key" · manual: python3 -I tools/helium-policy.py in the VM, every set policy Status OK |
+| r28-s67g | Helium minimal: every managed policy is current and accepted (no deprecated or erroring one); no media key in the toolbar | tests/installer/test_theme_parts.sh "the browser's first start answered before it runs" · manual: python3 -I tools/helium-policy.py in the VM, every set policy Status OK |
 | r28-s45c | the launcher to the pixel in both moods: centred 410 × 302, 16 px pad, the rule on row 10 to the content's edge, the typing line 376 × 20 8 px under the heading, ten entries 20 apart, icons centred by their ink, nothing in the bottom pad | tools/regress/launcher-geometry.sh |
 | r28-s45c-notice | the notices to the pixel in both moods: hairlines x 1502/1911 from y 44, 8 rows between, the critical bar 3 px, the seal 18 px on the title's row, an icon before every title (the bell for another app's) and every line's words from x 1540 | tools/regress/notice-geometry.sh |
 | r28-s45c-quick | quick settings to the pixel in both moods: hairlines x 1502/1911, top y 44, one column and two rows of shadow, every key cap centred on its 20 px row ending on x 1886, every value ending on x 1832, every row's picture centred by its ink in x 1527–1542 | tools/regress/quick-geometry.sh |

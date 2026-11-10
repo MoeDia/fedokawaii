@@ -125,7 +125,7 @@ for d in waybar kawa-panel foot udiskie wl-paste swayidle kawa-dwlstatus kawa-cl
 [[ ! -e $XDG_RUNTIME_DIR/dwl-bar/OLD ]] && _ok || _no "the last session's bar state was kept"
 case_ "dwl's status reaches the bar (one monitor)$n"
 block DP-1 1 3 2 0 '[]=' 0 "hello" | tell
-waitfor "$BAR/kb.json"; eq "$(bar title)" '{"text":"<span line_height='"'"'14336'"'"'>hello</span>","class":["l1","r1"]}'
+waitfor "$BAR/kb.json"; eq "$(bar title)" '{"text":"<span line_height='"'"'14336'"'"'>hello</span>","class":["l0","r1"]}'
 case_ "logged out (dwl signals the session): everything it started is gone, its own exit clean$n"
 quit; gone && _ok || _no "$(left) processes outlived the session"; eq "$ASRC" 0
 down
@@ -148,7 +148,7 @@ case_ "two monitors: each bar's files from dwl's status"
 setup; up; settled kawa-dwlstatus
 { block DP-1 0 1 1 0 '[]=' 0 "left"; block HDMI-A-1 1 2 2 0 '|||' 0 "right"; } | tell
 waitfor "$BAR/HDMI-A-1/title.json"; waitfor "$BAR/kb.json"; nap 1
-eq "$(bar DP-1/title)" '{"text":"<span line_height='"'"'14336'"'"'>left</span>","class":["l2","r2"]}'; eq "$(bar HDMI-A-1/title)" '{"text":"<span line_height='"'"'14336'"'"'>right</span>","class":["l2","r2"]}'; eq "$(bar title)" '{"text":"<span line_height='"'"'14336'"'"'>right</span>","class":["l2","r2"]}'
+eq "$(bar DP-1/title)" '{"text":"<span line_height='"'"'14336'"'"'>left</span>","class":["l2","r1"]}'; eq "$(bar HDMI-A-1/title)" '{"text":"<span line_height='"'"'14336'"'"'>right</span>","class":["l2","r1"]}'; eq "$(bar title)" '{"text":"<span line_height='"'"'14336'"'"'>right</span>","class":["l2","r1"]}'
 quit; down
 
 case_ "run by hand while the session runs (its input is no pipe): refused, nothing started or removed"
