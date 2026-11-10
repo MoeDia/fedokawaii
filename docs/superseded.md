@@ -20,14 +20,14 @@ Status: **remove** (still in the tree), **removed** (gone, with the row that did
 | prompt | the skull, the folder, the branch; two colours (S97) | §7 |
 | motion | windows mozaiku (a-5), workspaces heya (b-4), menus omori (c-2) | §11 |
 | learning | typing: calm block, finger dots (S91, S92); chess: pixel men on flat urushi squares (S91.3) | §0, §10 |
-| boot | the ISO menu: the castle (shiro) and the samurai's idle pose; plymouth splash | §0, §9 |
+| boot | the ISO menu: the castle (shiro) and the lock's tanuki on its plate; plymouth splash | §0, §9 |
 
 ## 2. Replaced choices
 
 | old | replaced by | where it still is | status |
 |---|---|---|---|
 | the samurai lock (8 maps, the samurai doll) | LK-2 "dmg" (S35) | gone: the files were `lock-samurai`, `greet-samurai` (and `tools/lock-samurai-proof.sh`), now `lock-tanuki`, `greet-tanuki`, `tools/lock-tanuki-proof.sh`, the scene key `tanuki` | removed (s57c, 11 Nov) |
-| the samurai on the ISO boot menu | — | `art/samurai.txt`, `tools/build-samurai.py`, `tools/build-iso-art.py` | remove: the boot menu carries the lock's world, the tanuki on the castle (s57e) |
+| the samurai on the ISO boot menu | — | gone: `art/samurai.txt`, `tools/build-samurai.py`; `tools/build-iso-art.py` draws the lock's tanuki (tools/lk2-parts.py) on the castle and on the disk page | removed (s57e, 11 Nov) |
 | the Fedora head in the bar | the skull (S96) | gone: `themes/*/head-bar*.png`, `head-32*.png`, `bar-options.py`, the stylesheet's "one switch away" | removed (s57c, 11 Nov) |
 | the Fedora head in the prompt | the skull (S97) | gone with s97a | removed (s97a) |
 | the Fedora head in fetch and Helium's extension | the skull (fetch: `ART_skull` in the half-block pictures; the new tab: `skull-MOOD.png` from build-themes.py) | gone: `head-48*.png`, `head.six`, `browser/head-*.png`; still in `art/fedora-head.txt`, `tools/build-head.py` (a module only), `docs/art/heads.md`: the boot splash and the installer's crest draw it | removed in fetch and Helium (s57c, 11 Nov); the rest with s57g |

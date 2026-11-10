@@ -587,9 +587,9 @@ class Form:
         word = self.fields["disk"].value
         r = message_page(s, "drive", "this disk", wrap(f"{word}: everything on it will be erased."),
                          [("enter", "install"), ("esc", "back")])
-        # the lock's samurai at the gate, his soles on the last key's row, flush with the rule's end
-        for i in range(3):
-            s.at(r - 3 + i, s.left + WIDTH - 4, G["samurai"][i * 4:i * 4 + 4], ACCENT)
+        # the lock's tanuki at the gate, his soles on the last key's row, flush with the rule's end
+        for i in range(2):
+            s.at(r - 2 + i, s.left + WIDTH - 3, G["tanuki"][i * 3:i * 3 + 3], ACCENT)
         while True:
             k = s.key(None)
             if k == "enter":

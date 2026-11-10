@@ -10,12 +10,13 @@ Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here re
         the screens' own tiles in the Private Use Area
     OUTDIR/console/glyphs.py          the names of those tiles, the palette's roles, for iso/screens/
     OUTDIR/grub/…                     the boot menu's theme: shiro, the castle at night (the lock's map) dimmed behind
-        an ink plate, PNG only, words too (under Secure Boot Fedora's GRUB refuses any font but the
+        an ink plate, the lock's tanuki standing guard on it in his own light, PNG only, words too (under Secure Boot Fedora's GRUB refuses any font but the
         Unifont inside its signed image: iso-research.md §5)
     OUTDIR/plymouth/…                 the boot splash of the first stage: configs/setup/plymouth/sumi
     OUTDIR/ground                     the ground's colour, for iso/grub.cfg
 Needs: Pillow. Colours from tools/build-themes.py's dark palette: the boot is always ink.
 """
+import ast
 import importlib.util
 import pathlib
 import struct
@@ -126,7 +127,8 @@ FIRES = (("..#..", "..#..", ".##..", ".###.", "####.", "##.##", "#..##", "#.#.#"
          ("...#.", "..##.", "..##.", ".###.", ".####", "##.##", "#.#.#", "#.#.#", "##.##", ".###."),
          (".#...", ".##..", ".##..", ".###.", "####.", "#.###", "#..##", "#.#.#", "#.#.#", ".###."),
          ("..#..", "..##.", ".###.", ".####", "##.##", "#..##", "#..#.", "#.#.#", "#.#.#", ".###."))
-SAMURAI_COLS, SAMURAI_ROWS = 4, 3
+TANUKI_COLS, TANUKI_ROWS = 3, 2
+LK2 = ROOT / "tools/lk2-parts.py"     # the lock's tanuki, read as text (that module needs numpy, the ISO's build only Pillow)
 
 
 def font_pixels(pic, x0, y0):
@@ -139,19 +141,30 @@ def font_pixels(pic, x0, y0):
     return double(im)
 
 
-def samurai():
-    spec = importlib.util.spec_from_file_location("samurai", ROOT / "tools/build-samurai.py")
-    sam = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(sam)
-    px = {p for p, ink in sam.frame("m", sheath=True).items() if ink != "K"}
+def lk2(name):
+    """A drawing of the lock's (tools/lk2-parts.py): the rows of NAME = [...], or of each sprite([...]) in NAME = [...]."""
+    for node in ast.parse(LK2.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == name:
+            v = node.value
+            if all(isinstance(e, ast.Call) for e in v.elts):
+                return [ast.literal_eval(e.args[0]) for e in v.elts]
+            return ast.literal_eval(v)
+    sys.exit(f"build-iso-art: no {name} in tools/lk2-parts.py")
+
+
+def tanuki():
+    """The lock's tanuki in one ink: all but his outline (3) lit, so the outline's gaps draw his hat's brim, eyes, nose
+    and feet at a letter's scale; on the font's own pixel (×2), flush right, soles on the baseline."""
+    rows = lk2("TANUKI")
+    px = {(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c in "012"}
     x0, x1 = min(x for x, _ in px), max(x for x, _ in px)
     y1 = max(y for _, y in px)
-    w, h = SAMURAI_COLS * CELL_W // 2, SAMURAI_ROWS * CELL_H // 2
+    w, h = TANUKI_COLS * CELL_W // 2, TANUKI_ROWS * CELL_H // 2
     if x1 - x0 + 1 > w or y1 - min(y for _, y in px) + 1 > h - 2:
-        sys.exit("build-iso-art: the samurai outgrew his tiles")
+        sys.exit("build-iso-art: the tanuki outgrew his tiles")
     im = Image.new("1", (w, h), 0)
-    for x, y in px:      # (mirrored, flush right with the rule; his soles on the letters' baseline, row 11 of the last cell)
-        im.putpixel((x1 - x + w - (x1 - x0 + 1), h - 3 - (y1 - y)), 1)
+    for x, y in px:
+        im.putpixel((x - x1 + w - 1, h - 3 - (y1 - y)), 1)
     return double(im)
 
 
@@ -229,11 +242,10 @@ def console(out):
     for i, pic in enumerate(FIRES):
         add(f"fire{i}", [font_pixels(pic, 1, 2)])
     add("caret", [font_pixels(("#",) * 10, 1, 2)])
-    # the lock's samurai in his idle pose (art/samurai.txt via tools/build-samurai.py), one ink, his outline
-    # left out so his eyes stay open; on the font's own pixel (×2), turned to face the words, his soles on
-    # the letters' baseline: a tile once however often it comes, an empty one the space
+    # the lock's tanuki (tools/lk2-parts.py), one ink, on the font's own pixel (×2), his soles on the letters'
+    # baseline: a tile once however often it comes, an empty one the space
     seen, line = {}, []
-    for t in tiles(samurai(), SAMURAI_COLS, SAMURAI_ROWS):
+    for t in tiles(tanuki(), TANUKI_COLS, TANUKI_ROWS):
         if t.getbbox() is None:
             line.append(" ")
             continue
@@ -242,7 +254,7 @@ def console(out):
             glyphs.append((t, [next_cp]))
             next_cp += 1
         line.append(chr(seen[t.tobytes()]))
-    names["samurai"] = "".join(line)
+    names["tanuki"] = "".join(line)
     (out / "sumi-console.psf").write_bytes(psf(glyphs))
     lines = ['"""the console font\'s tiles and the palette\'s roles (written by tools/build-iso-art.py)."""', "G = {"]
     lines += [f"    {k!r}: {v!r}," for k, v in sorted(names.items())]
@@ -287,7 +299,43 @@ def backdrop(path):
     lut = []
     for g in rgb(P["ground"]):
         lut += [round(g + v * 0.25 * (1 - g / 255)) for v in range(256)]
-    im.point(lut).save(path, optimize=True)
+    im = im.point(lut)
+    guard(im)
+    im.save(path, optimize=True)
+
+
+def shades():
+    """The lock's four Game Boy shades in the dark (PAL2["dark"]["s"] of tools/lk2-parts.py), light to dark."""
+    for node in ast.parse(LK2.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "PAL2":
+            dark = node.value.values[[k.value for k in node.value.keys].index("dark")]
+            return [rgb(h) for h in ast.literal_eval(next(k.value for k in dark.keywords if k.arg == "s"))]
+    sys.exit("build-iso-art: no PAL2 in tools/lk2-parts.py")
+
+
+def guard(im):
+    """The lock's tanuki at the gate as the lock draws him (his tail, his staff), in his own light on the dimmed castle,
+    ×3 on the scene's pixel grid, his soles on the plate's top edge, the group centred."""
+    ink = shades()
+    s = 3
+    ox, oy = 1920 // s // 2 - 8, (1080 // 2 + PLATE_TOP) // s - 26
+    d = ImageDraw.Draw(im)
+
+    def dot(x, y, c):
+        d.rectangle([(ox + x) * s, (oy + y) * s, (ox + x) * s + s - 1, (oy + y) * s + s - 1], fill=ink[c])
+
+    for y, r in enumerate(lk2("TTAIL")[0]):
+        for x, c in enumerate(r):
+            if c != ".":
+                dot(x - 5, y + 15, int(c))
+    for y, r in enumerate(lk2("TANUKI")):
+        for x, c in enumerate(r):
+            if c != ".":
+                dot(x, y, int(c))
+    for y in range(-6, 26):
+        dot(19, y, 3)
+    for x in (18, 19, 20):
+        dot(x, -7, 3)
 
 
 def line(path, h, colour):
