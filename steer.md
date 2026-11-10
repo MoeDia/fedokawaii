@@ -1311,3 +1311,16 @@ The owner (02:18): "5 teeth and keep the jaw more narrow and the 'open, light' v
    - light: bone #82241f (accent_lo), sockets #e2b540 (gold), 4.9:1 against the bone (it was 1.3), the bone 8.6:1 against the tile.
    At rest nothing changes: bone in the bar's ink, sockets dark #f47b58, light #cb6336.
 3. The prompt uses the same drawing in one colour, with the sockets and the crack as holes. Everything else in S100 and S101 stands.
+
+## S103 2026-11-11 02:30 (the owner signs off for the night; Fable, only if it costs nothing extra)
+The owner (02:21): "all done from my side, i wanna wake up and find the finished project fully … maybe u can utilize fable 5.2 a little bit while being super conservative with tokens, just an idea".
+1. The design is closed. S102 was the last change, and no more asks are coming tonight. Finish the plan in its order:
+   - S99–S102 first, with their shots;
+   - then the rest;
+   - then the FINAL REPORT.
+   Do not stop or hand over before the FINAL REPORT and my S-CLOSE (S89). Ask nothing: he is asleep. Decide by the docs and the steer, and write each decision on the pulse.
+2. Fable 5.2 (I read these first-party, 11 Nov 2026):
+   - It exists: API id claude-fable-5-2, released 9 Nov 2026 (platform.claude.com/docs/en/models/fable-5-2/overview). Claude Code's alias "fable" resolves to Fable 5.1 (code.claude.com/docs/en/model-config). For 5.2, name it in full: --model claude-fable-5-2. Check that the installed Claude Code accepts it before relying on it.
+   - The same Claude Code page warns that, depending on the plan, Fable bills to usage credits rather than the plan's included limits, and that with -p it bills them without asking. Spending his money was never approved.
+   - So use Fable only if you can confirm on his PC, first-party, that Fable runs inside his plan's included limits and not on usage credits. If you cannot confirm it, do not use Fable at all, and say so on the pulse in one line.
+   - If it is confirmed, use it once, and narrowly: one read-only pass at effort medium that reviews the finished build before the FINAL REPORT. It is a fresh pair of eyes on the musts, the break-it tests and the ISO proof, and it writes a findings list with no edits. The other models fix what it finds. Fable never runs on routine rows.
