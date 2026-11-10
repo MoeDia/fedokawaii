@@ -216,5 +216,10 @@ has "$s" "The desktop on the dark theme"; lacks "$s" "Traceback"
 l=$(sed -n '/^--- screen/,$p' <<<"$s" | sed -n 6p); [[ -z ${l// } ]] && _ok || _no "the picture's rows not kept blank: [$l]"
 clean; s=$(KAWA_FIGURES=$TMP/figs pty 118x40 h g '\r' '!wait' 0.6 '!sixels' '!dump'); lacks "$s" "sixel "
 l=$(grep -F 'The desktop on the dark theme' <<<"$s"); [[ $l =~ ^\ +.\ \ The ]] && _ok || _no "no picture icon before the caption: [$l]"
+# (s61e6: the pictures themselves, by the kit (tools/figures.py): each one a fig: of the guide, PNG, the set under 6 MB)
+case_ "docs/figures: every picture named by the guide, PNG, under 6 MB together; the reader draws the real one"
+for f in "$REPO"/docs/figures/*.png; do n=${f##*/}; grep -qF "<!-- fig:${n%.png} |" "$REPO/docs/fedokawaii-guide.md" && [[ $(head -c 8 "$f" | od -An -tx1 | tr -d ' ') == 89504e470d0a1a0a ]] && _ok || _no "$n: not a picture of the guide, or not PNG"; done
+sz=$(du -cb "$REPO"/docs/figures/*.png | tail -1 | cut -f1); ((sz < 6 * 1024 * 1024)) && _ok || _no "the pictures weigh $sz bytes"
+clean; s=$(KAWA_FIGURES=$REPO/docs/figures LEARN_PTY_CELL=10x20 pty 118x40 h g '\r' '!wait' 0.6 '!sixels'); has "$s" "sixel "
 
 done_
