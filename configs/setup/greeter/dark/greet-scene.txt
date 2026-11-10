@@ -3,13 +3,13 @@ size 480 270
 ground 181715
 plate 240 123 0   # (no gate strip: a plate of no size)
 marks 8 8 1   # greet-marks.png: a heart
-row 175 191 8 17
+row 175 193 8 17
 mark 111314 111314 111314
 caps 9a8767
 caret 111314
 words 227 241
 samurai 266 120
-says 166 167 148 18 4   # greet-says.png: who, caps, wrong, right
+says 166 168 148 18 4   # greet-says.png: who, caps, wrong, right
 opens 220 105 40 50 21 30 300   # greet-opens.png: the right one's doors
 walk 160 63 160 144 130 1000 600 100   # greet-walk.png: and the view through them
 glass 160 63 160 144   # greet-glass.png: over the screen, 4 × (the dot matrix, the recess, the band)

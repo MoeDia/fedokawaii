@@ -663,7 +663,9 @@ the tiles of a group, 12 px between groups.
   frames, out of step), on the dark the stars twinkling (`anim stars`, eight frames); the tanuki at the gate with his
   staff (`lock-samurai.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
   reactions in turn that never tell which key, delete, right: he bows, wrong: eyes shut, he shakes his head); his box
-  at the foot of the screen, a 1 px double frame, his line in it ("Who goes there?"). Each character a heart
+  at the foot of the screen, a 1 px double frame, his line in it ("Who goes there?"): 3 px of air left, right and
+  under the box; inside, 5 px over the words, left of them, between them and the hearts and under the hearts (r28 s82a,
+  `tools/regress/lock-geometry.sh`); the hearts drawn with the scene's filter, never smoothed. Each character a heart
   (`lock-marks.png`, 8 × 8) in the box, 8 px apart, the newest seventeen in sight, in the darkest shade (`caps`, the
   second shade, while Caps Lock is on); the caret a bar as tall as a heart, the same shade. There is no gate strip
   (`plate` of no size, no `gate` in `lock-scene.txt`): the gate stays shut while you type. A wrong password says so at

@@ -43,10 +43,10 @@ SW, SH = 480, 270
 GX, GY = 160, 63                       # the Game Boy screen's top-left, centred
 TX, TY = 112, 66                       # the tanuki's head, in the Game Boy screen
 CX, CY, CW, CH = TX - 6, TY - 9, 28, 40  # his cell
-HEART_Y, PITCH, NSIGHT = 124, 8, 17
+HEART_Y, PITCH, NSIGHT = 126, 8, 17
 SAYS = (lk.SAYS[0], "Whoa, CAPS LOCK!", lk.SAYS[1], lk.SAYS[2])   # his line: at rest, Caps Lock, wrong, right
 GREET_SAYS = ("Ah, you are back!", "Whoa, CAPS LOCK!", "Hmm... not you.", "Come in, come in!")   # the login's (r28 sa31d)
-LX, LY, LW, LH = 6, 104, 148, 18       # the line's place in the box (the strip lock-says.png, a frame a line)
+LX, LY, LW, LH = 6, 105, 148, 18       # the line's place in the box (the strip lock-says.png, a frame a line)
 OX, OY, OW, OH, ON = 60, 42, 40, 50, 21  # the gate's doors, in the Game Boy screen: shut, then a pixel a frame
 OPEN_MS, OPEN_AT = 30, 300             # lk-options Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
 WALK_D, WALK_AT, WALK_MS = 130, 1000, 600   # and from 1.0 s the view 130 px down in 0.6 s, eased
@@ -315,11 +315,11 @@ class Lock(lk.Dmg):
         """the Game Boy screen at rest: backdrop, the gate shut, the box and his line; no tanuki"""
         a = self.scene.copy()
         self.gate(a, 0)
-        a[100:142, 3:157] = 3
-        a[101:141, 4:156] = 0
-        a[102:140, 5:155] = 3
-        a[103:139, 6:154] = 0
-        lk.text(a, self.lines[0], 11, 106, 3)
+        a[101:141, 3:157] = 3                  # the box: 3 px of air left, right and below; inside, 5 over the
+        a[102:140, 4:156] = 0                  # words, left of them, between them and the hearts and under
+        a[103:139, 5:155] = 3                  # the hearts (r28 s82a)
+        a[104:138, 6:154] = 0
+        lk.text(a, self.lines[0], 11, 107, 3)
         return a
 
     def opens(self):
@@ -353,7 +353,7 @@ class Lock(lk.Dmg):
         out = []
         for t in self.lines:
             a = np.zeros((144, 160), np.uint8)
-            lk.text(a, t, 11, 106, 3)
+            lk.text(a, t, 11, 107, 3)
             out.append(a[LY:LY + LH, LX:LX + LW])
         return out
 

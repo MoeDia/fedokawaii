@@ -535,13 +535,19 @@ static void drawn(cairo_t *cr, int f, int x, int y, double zoom, double alpha, c
 	cairo_scale(cr, zoom, zoom);
 	cairo_rectangle(cr, -S.mw / 2, -S.mh / 2, S.mw, S.mh);
 	cairo_clip(cr);
+	cairo_pattern_t *p = cairo_pattern_create_for_surface(S.marks);   /* (the scene's filter: crisp, r28 s82a) */
+	cairo_matrix_t m;
+	cairo_matrix_init_translate(&m, S.mw / 2 + f * S.mw, S.mh / 2);
+	cairo_pattern_set_matrix(p, &m);
+	cairo_pattern_set_filter(p, filter);
 	if (flat) {
 		cairo_set_source_rgba(cr, flat->r, flat->g, flat->b, alpha);
-		cairo_mask_surface(cr, S.marks, -S.mw / 2 - f * S.mw, -S.mh / 2);
+		cairo_mask(cr, p);
 	} else {
-		cairo_set_source_surface(cr, S.marks, -S.mw / 2 - f * S.mw, -S.mh / 2);
+		cairo_set_source(cr, p);
 		cairo_paint_with_alpha(cr, alpha);
 	}
+	cairo_pattern_destroy(p);
 	cairo_restore(cr);
 }
 static void paint_scene(cairo_t *cr, int dx)
