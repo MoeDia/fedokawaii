@@ -1656,7 +1656,7 @@ walks along it from left to right.
 | 13 | **brightness** | a sun from the desktop's Sumi Icons and the monitor's brightness in percent (`☼ 70%`). The sun grows with the level in five steps, as the speaker's waves do: a hollow disc when dim, then fuller, up to the whole sun with its rays when bright; there only while a monitor answers over DDC/CI (§8.1) | the brightness slider, right under it (§8.1) · scroll: ±10 %, as **Super+]** / **Super+[** |
 | 14 | **weather** | the sky's icon and the temperature now (`☼ 31°`) where you are (`NIGHT_LIGHT`'s place, from Open-Meteo); point at it for the city and the sky in words — and, once the reading is over an hour old, how old and why (`offline · 3 h old`) | the week, dropping down under it: 天 and your city, then today and the six days after it — the sky, the weekday, how the day feels and its mean temperature (below) |
 | 15 | **the gear** | quick settings: it turns while the panel or any menu dropping from the bar is on screen | quick settings |
-| 16 | **the head** | the Fedora head, the mood's own: blood by night, light by day; its frame opens while quick settings are open | none |
+| 16 | **the mark** | a small pixel skull, the same one that starts your prompt; it turns vermilion while quick settings are open | none |
 
 There is no tray: the few programs that would put an icon there either have a place of their
 own on the bar or a key. How busy the processor is shows in btop (a click on
