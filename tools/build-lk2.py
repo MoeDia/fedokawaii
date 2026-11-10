@@ -4,6 +4,7 @@ Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixe
 screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
     build-lk2.py [OUT]          OUT/dark, OUT/light (OUT: configs/home/.local/share/fedokawaii, the shipped lock): lock-scene.png/.txt, lock-NAME.png strips,
                                 lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key),
+                                lock-glass.png (the glass, 4 ×), lock-layout.png (EN, ع: s79a),
                                 lock-says.png (his lines), lock-opens.png (the gate sliding open), lock-walk.png (the
                                 view walking through, the open gate and what lies beyond it above)
                                 and GREET/dark, GREET/light (GREET: configs/setup/greeter, or OUT when OUT is given):
@@ -58,6 +59,20 @@ TIERS = ((3, 30), (6, 40), (9, 52), (12, 66))   # each tier's half-width and top
 SWAY = ((0, 0, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0), (1, 1, 1, 0), (1, 1, 0, 0), (1, 0, 0, 0),
         (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0))   # a gust: the top bends a pixel first, then rests
 SWAY_MS = (190, 230)                   # the two out of step
+# r28 s79a (S79.1), the frame refined: a lacquer sheen down the bezel, its bevels (lit top and left, shaded
+# bottom and right), the screen in a recess (a shaded lip top-left, a lit one bottom-right), the device's
+# dithered shadow on the ground below; and over the screen at the screen's own pixels (lock-glass.png,
+# 4 × the scene's): the dot-matrix's gaps, the recess's inner shadow, a faint dithered reflection band
+FRAME = {"dark": dict(sheen="edge2", lit="hi", shade="lo", drop="lo", label="faint"),
+         "light": dict(sheen="art_umber", lit="faint", shade="strong", drop="edge", label="faint")}
+BX, BY, BW, BH = GX - 20, GY - 16, 200, 176   # the bezel (lk-options Dmg: one round corner, bottom right)
+SHEEN = {"dark": (.5, .55), "light": (.28, .4)}   # its densest dither, at the top, and how far down it reaches
+DROP = 6                               # its shadow's depth on the ground, in scene pixels
+GRID_A, INNER_A, BAND_A = .16, (.34, .16), .12   # the gaps' light, the inner shadow's two rows, the band's
+LAYX, LAYY = GX, GY + 144 + 5          # the layout's label (EN or ع, live): under the screen's left edge
+LAYOUT = {"EN": ["333.3..3", "3...33.3", "33..3.33", "3...3..3", "333.3..3"],
+          "ع": ["..33.", ".3...", "..33.", "3....", ".3333"]}   # (ʿayn, hand-drawn: the small head, the wider bowl)
+LAYW = 8
 
 
 def rgba(pal, a, alpha):
@@ -69,6 +84,71 @@ def rgba(pal, a, alpha):
 
 class Lock(lk.Dmg):
     GB = (GX, GY)
+
+    def __init__(self, mood):
+        super().__init__(mood)
+        t = {k: np.array(lk.rgb(_P[mood][v])) for k, v in FRAME[mood].items()}
+        self.ink = t
+        fr = self.frame0
+        bez = lk.rrect(BW, BH, 3)
+        bez[-14:, -14:] &= lk.ellipse(28, 28)[14:, 14:]
+        yy, xx = np.mgrid[0:BH, 0:BW]
+        b = lk.bayer(BH, BW)
+        drop = np.zeros((BH + DROP, BW), bool)    # the shadow: straight down (the light above), a solid first
+        db = lk.bayer(BH + DROP, BW)              # row where it meets the ground, then thinning out
+        for k in range(1, DROP + 1):
+            drop[k:k + BH] |= bez & ((k == 1) | ((1 - (k - 1) / DROP) * .7 > db[k:k + BH]))
+        drop[:BH] &= ~bez
+        fr[BY:BY + BH + DROP, BX:BX + BW][drop] = t["drop"]
+        sheen = bez & ((1 - yy / (BH * SHEEN[mood][1])) * SHEEN[mood][0] > b)   # the lacquer: densest at the top
+        sub = fr[BY:BY + BH, BX:BX + BW]
+        sub[sheen] = t["sheen"]
+        sub[bez & ~(lk.shift(bez, 0, 1) & lk.shift(bez, 1, 0))] = t["lit"]     # the bevels: an edge pixel with
+        sub[bez & ~(lk.shift(bez, 0, -1) & lk.shift(bez, -1, 0))] = t["shade"]  # air above or left lit, below or right shaded
+        fr[GY - 1, GX - 1:GX + 160] = t["shade"]             # the recess: its lip shaded top-left,
+        fr[GY - 1:GY + 144, GX - 1] = t["shade"]
+        fr[GY + 144, GX - 1:GX + 161] = t["lit"]             # lit bottom-right
+        fr[GY - 1:GY + 145, GX + 160] = t["lit"]
+        fr[GY - 1, GX + 160] = fr[GY + 144, GX - 1] = self.p["bezel"]   # (the two corners where they turn)
+
+    def glass(self):
+        """the glass over the screen at 4 × the scene: the dot matrix's gaps in the lightest shade, the recess's
+        inner shadow (two rows of pixels, top and left), a dithered band of light from the upper left"""
+        h, w, n = 144, 160, 4
+        lite, dark = self.pal[0], self.pal[3]
+        a = np.zeros((h * n, w * n, 4), np.float64)
+        yy, xx = np.mgrid[0:h, 0:w]
+        u = xx * .42 + yy                       # the band: across the glass at a slant, soft at both edges
+        band = np.clip(1 - np.abs(u - 46) / 14, 0, 1) * (1 - yy / h)
+        lit = band * 1.4 > lk.bayer(h, w)
+        sh = np.zeros((h, w))
+        for i, al in enumerate(INNER_A):
+            sh[i, :] = np.maximum(sh[i, :], al)
+            sh[:, i] = np.maximum(sh[:, i], al)
+        cell = np.where(sh > 0, 1, 0)
+        def big(m):
+            return m.repeat(n, 0).repeat(n, 1)
+        col = np.where(big(cell)[..., None] == 1, dark, lite).astype(np.float64)
+        al = np.where(big(cell) == 1, big(sh), np.where(big(lit), BAND_A, 0.0))
+        gy, gx = np.mgrid[0:h * n, 0:w * n]
+        gap = (gx % n == n - 1) | (gy % n == n - 1)
+        col[gap & (al == 0)] = lite
+        al = np.where(gap, np.maximum(al, GRID_A), al)
+        a[..., :3] = col
+        a[..., 3] = al
+        return (a * [1, 1, 1, 255]).round().astype(np.uint8)
+
+    def layout(self):
+        """the label's cells: EN, ع, the bezel's ground round them (a strip, each LAYW × 5)"""
+        out = []
+        for g in LAYOUT.values():
+            c = self.frame0[LAYY:LAYY + 5, LAYX:LAYX + LAYW].copy()
+            for y, row in enumerate(g):
+                for x, v in enumerate(row):
+                    if v == "3":
+                        c[y, x] = self.ink["label"]
+            out.append(c)
+        return np.concatenate(out, 1)
 
     def backdrop(self):
         """lk-options' scene, and in the dark the sky without the moon kept (self.sky): the moon a strip"""
@@ -326,7 +406,11 @@ class Lock(lk.Dmg):
         Image.fromarray(np.concatenate([pal[m] for m in self.opens()], 1)).save(d / f"{pre}-opens.png")
         Image.fromarray(pal[self.walk()]).save(d / f"{pre}-walk.png")
         lines += [f"opens {GX + OX} {GY + OY} {OW} {OH} {ON} {OPEN_MS} {OPEN_AT}   # {pre}-opens.png: the right one's doors",
-                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS} {WALK_STEP}   # {pre}-walk.png: and the view through them"]
+                  f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS} {WALK_STEP}   # {pre}-walk.png: and the view through them",
+                  f"glass {GX} {GY} 160 144   # {pre}-glass.png: over the screen, 4 × (the dot matrix, the recess, the band)",
+                  f"layout {LAYX} {LAYY} {LAYW} 5   # {pre}-layout.png: EN, ع (the keyboard's direction, live)"]
+        Image.fromarray(self.glass(), "RGBA").save(d / f"{pre}-glass.png")
+        Image.fromarray(self.layout()).save(d / f"{pre}-layout.png")
         looks = []
         for name, x, y, fr, ms in self.strips():
             hgt, wid = fr[0].shape

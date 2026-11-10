@@ -21,7 +21,7 @@ class _Any:
     def __call__(self, *a, **k): return _Any()
     def __getattr__(self, n): return _Any()
     def __mro_entries__(self, bases): return (object,)
-Gtk = _Any(); GLib = _Any(); Gio = _Any()
+Gtk = _Any(); GLib = _Any(); Gio = _Any(); Pango = _Any()
 class Gdk:                                     # (the keys and the event kind it compares)
     KEY_Return, KEY_KP_Enter, KEY_ISO_Enter, KEY_a, KEY_Tab, KEY_Escape = 0xff0d, 0xff8d, 0xfe34, 0x61, 0xff09, 0xff1b
     class EventType: KEY_PRESS, KEY_RELEASE, BUTTON_PRESS = 8, 9, 4

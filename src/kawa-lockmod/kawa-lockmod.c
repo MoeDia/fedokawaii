@@ -13,6 +13,10 @@
  *  bar as tall as a mark at the next place, once a second, there while the line has the keyboard;
  *  every key flares the newest mark for a moment (an answer too past the row's end).
  *
+ *  The glass and the label (r28 s79a, optional): `glass X Y W H`, lock-glass.png drawn over everything in that
+ *  box at its own pixels (the dot matrix's gaps, the recess's inner shadow, a reflection band); `layout X Y W H`,
+ *  lock-layout.png's two cells, EN and ع: the second while the keyboard's direction is right to left (live).
+ *
  *  The gate (optional: LK-2 has none).
  *  (The owner, 4 Nov: "he faces me; a secret key opens his mouth; I type; he closes his mouth
  *  like he ate it; then he logs me in"). lock-gate.png's frames, shut first,
@@ -274,6 +278,8 @@ static struct {
 	cairo_surface_t *opens, *walk;        /* the right one's doors, its walk */
 	int ox, oy, ow, oh, on, oms, oat;
 	int kx, ky, kw, kh, kd, kat, kms, kstep;
+	cairo_surface_t *glass, *layout;      /* over the screen at its own pixels; the layout's label, EN | ع */
+	int qx, qy, qw, qh, yx, yy, yw, yh;
 } S;
 
 #define STEP_US (48 * 1000)               /* a step of the wrong password's 240 ms */
@@ -393,6 +399,8 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "says %d %d %d %d %d", &S.lx, &S.ly, &S.lw, &S.lh, &S.ln) == 5) ;
 		else if (sscanf(line, "opens %d %d %d %d %d %d %d", &S.ox, &S.oy, &S.ow, &S.oh, &S.on, &S.oms, &S.oat) == 7) ;
 		else if (sscanf(line, "walk %d %d %d %d %d %d %d %d", &S.kx, &S.ky, &S.kw, &S.kh, &S.kd, &S.kat, &S.kms, &S.kstep) >= 7) ;
+		else if (sscanf(line, "glass %d %d %d %d", &S.qx, &S.qy, &S.qw, &S.qh) == 4) ;
+		else if (sscanf(line, "layout %d %d %d %d", &S.yx, &S.yy, &S.yw, &S.yh) == 4) ;
 		else if (sscanf(line, "samurai %d %d", &S.sx, &S.sy) == 2) samurai = TRUE;
 	}
 	fclose(f);
@@ -453,6 +461,18 @@ static gboolean scene_load(const char *dir)
 		S.walk = cairo_image_surface_create_from_png(path);
 		if (cairo_surface_status(S.walk) != CAIRO_STATUS_SUCCESS)
 			cairo_surface_destroy(S.walk), S.walk = NULL;
+	}
+	if (S.qw > 0 && S.qh > 0) {           /* (read now: they are part of the first picture) */
+		g_snprintf(path, sizeof path, "%s/lock-glass.png", dir);
+		S.glass = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.glass) != CAIRO_STATUS_SUCCESS)
+			cairo_surface_destroy(S.glass), S.glass = NULL;
+	}
+	if (S.yw > 0 && S.yh > 0) {
+		g_snprintf(path, sizeof path, "%s/lock-layout.png", dir);
+		S.layout = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.layout) != CAIRO_STATUS_SUCCESS)
+			cairo_surface_destroy(S.layout), S.layout = NULL;
 	}
 	return !samurai || sam_load(dir);
 }
@@ -801,6 +821,28 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		cairo_clip(cr);
 		cairo_set_source_surface(cr, S.walk, S.kx, S.ky - S.kd + k);
 		cairo_pattern_set_filter(cairo_get_source(cr), filter);
+		cairo_paint(cr);
+		cairo_restore(cr);
+	}
+	if (S.layout) {                       /* the keyboard's layout: a right-to-left one (Arabic) the second cell */
+		int i = gdk_keymap_get_direction(km) == PANGO_DIRECTION_RTL;
+		cairo_save(cr);
+		cairo_rectangle(cr, S.yx, S.yy, S.yw, S.yh);
+		cairo_clip(cr);
+		cairo_set_source_surface(cr, S.layout, S.yx - i * S.yw, S.yy);
+		cairo_pattern_set_filter(cairo_get_source(cr), filter);
+		cairo_paint(cr);
+		cairo_restore(cr);
+	}
+	if (S.glass) {                        /* the glass over it all, at its own pixels (4 × the scene's) */
+		double gw = cairo_image_surface_get_width(S.glass), gh = cairo_image_surface_get_height(S.glass);
+		cairo_save(cr);
+		cairo_rectangle(cr, S.qx, S.qy, S.qw, S.qh);
+		cairo_clip(cr);
+		cairo_translate(cr, S.qx, S.qy);
+		cairo_scale(cr, S.qw / gw, S.qh / gh);
+		cairo_set_source_surface(cr, S.glass, 0, 0);
+		cairo_pattern_set_filter(cairo_get_source(cr), n * S.qw == gw ? CAIRO_FILTER_NEAREST : CAIRO_FILTER_GOOD);
 		cairo_paint(cr);
 		cairo_restore(cr);
 	}
@@ -1187,6 +1229,12 @@ static void on_caps(GdkKeymap *k, gpointer data)
 		redraw_row(g->data);
 	says_redraw();
 }
+static void on_direction(GdkKeymap *k, gpointer data)   /* (another layout: its label) */
+{
+	(void)k, (void)data;
+	if (S.layout)
+		redraw_all(S.yx, S.yy, S.yw, S.yh);
+}
 
 void on_activation(struct GtkLock *gtklock, int id)
 {
@@ -1264,6 +1312,8 @@ void on_window_create(struct GtkLock *gtklock, struct Window *win)
 		caps_heard = TRUE;
 		g_signal_connect(gdk_keymap_get_for_display(gtk_widget_get_display(win->window)),
 				"state-changed", G_CALLBACK(on_caps), NULL);
+		g_signal_connect(gdk_keymap_get_for_display(gtk_widget_get_display(win->window)),
+				"direction-changed", G_CALLBACK(on_direction), NULL);
 	}
 	win->module_data[self_id] = l;
 	looks = g_list_prepend(looks, l);

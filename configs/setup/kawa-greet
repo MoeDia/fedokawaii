@@ -48,7 +48,8 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
+gi.require_version("Pango", "1.0")
+from gi.repository import Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 SESSION = ["/usr/local/bin/start-dwl"]
 SHARE = "/usr/local/share/fedokawaii/greeter"
@@ -122,6 +123,11 @@ class Scene:
         self.kx, self.ky, self.kw, self.kh, self.kd, self.kat, self.kms = k[:7]
         self.kstep = k[7] if len(k) > 7 else 0
         self.walk = cairo.ImageSurface.create_from_png(f"{folder}/greet-walk.png") if "walk" in kv else None
+        # (r28 s79a) the glass over the screen at its own pixels, the keyboard layout's label (EN | ع)
+        self.qx, self.qy, self.qw, self.qh = map(int, kv["glass"][0]) if "glass" in kv else (0,) * 4
+        self.glass = cairo.ImageSurface.create_from_png(f"{folder}/greet-glass.png") if self.qw else None
+        self.yx, self.yy, self.yw, self.yh = map(int, kv["layout"][0]) if "layout" in kv else (0,) * 4
+        self.layout = cairo.ImageSurface.create_from_png(f"{folder}/greet-layout.png") if self.yw else None
         self.spawn = [tuple(map(int, b)) for b in kv.get("spawn", [])[:4]]
         sp = kv.get("sparks", [[]])[0]
         self.petals, self.nsparks = sp[:1] == ["petals"], min(int(sp[1]), 64) if sp else 0
@@ -213,6 +219,8 @@ class Greeter(Gtk.Window):
             self.entry.connect("notify::has-focus", lambda *_: self.redraw_row())
             self.entry.connect("notify::sensitive", lambda *_: self.redraw_row())
             Gdk.Keymap.get_for_display(Gdk.Display.get_default()).connect("state-changed", lambda *_: self.caps_changed())
+            Gdk.Keymap.get_for_display(Gdk.Display.get_default()).connect(   # (another layout: its label)
+                "direction-changed", lambda *_: self.scene.layout and self.redraw(*self.layout_box()))
             if self.scene.flames:
                 GLib.timeout_add(1000 // 8, self.flames_tick)
             self.sparks = [{"live": False} for _ in range(self.scene.nsparks)]
@@ -400,6 +408,27 @@ class Greeter(Gtk.Window):
             cr.get_source().set_filter(filt)
             cr.paint()
             cr.restore()
+        if s.layout:                             # the keyboard's layout: a right-to-left one (Arabic) the second cell
+            km = Gdk.Keymap.get_for_display(Gdk.Display.get_default())
+            i = int(km.get_direction() == Pango.Direction.RTL)
+            cr.save()
+            cr.rectangle(s.yx, s.yy, s.yw, s.yh)
+            cr.clip()
+            cr.set_source_surface(s.layout, s.yx - i * s.yw, s.yy)
+            cr.get_source().set_filter(filt)
+            cr.paint()
+            cr.restore()
+        if s.glass:                              # the glass over it all, at its own pixels (4 × the scene's)
+            gw, gh = s.glass.get_width(), s.glass.get_height()
+            cr.save()
+            cr.rectangle(s.qx, s.qy, s.qw, s.qh)
+            cr.clip()
+            cr.translate(s.qx, s.qy)
+            cr.scale(s.qw / gw, s.qh / gh)
+            cr.set_source_surface(s.glass, 0, 0)
+            cr.get_source().set_filter(cairo.FILTER_NEAREST if n * s.qw == gw else cairo.FILTER_GOOD)
+            cr.paint()
+            cr.restore()
         return False
 
     def redraw(self, x, y, w, h):               # a part, in the scene's pixels
@@ -486,6 +515,10 @@ class Greeter(Gtk.Window):
         s = self.scene
         if s.says:
             self.redraw(s.lx, s.ly, s.lw, s.lh)
+
+    def layout_box(self):
+        s = self.scene
+        return s.yx, s.yy, s.yw, s.yh
 
     def caps_changed(self):
         self.redraw_row()

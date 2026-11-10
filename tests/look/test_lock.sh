@@ -556,7 +556,7 @@ PY
 )
   eq "$out" "way ok" "$t"
 done
-case_ "the Game Boy's 4 shades (LK-2): the screen exactly 4 colours, the scene only those + the case (ground) + one bezel; every strip only the screen's 4, each pixel opaque or clear"
+case_ "the Game Boy's 4 shades (LK-2): the screen exactly 4 colours, the scene only those + the case (ground) + the bezel and its 4 frame inks (s79a: sheen, lit, shade, drop); every strip only the screen's 4, each pixel opaque or clear; the glass the lightest and darkest shade, faint; the label 2 inks"
 for t in dark light; do
   out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
 import pathlib, sys
@@ -573,9 +573,14 @@ shades = cols(sc[63:207, 160:320])
 assert len(shades) == 4, f"the screen has {len(shades)} colours"
 case = tuple(int(kv["ground"][0][0][i:i + 2], 16) for i in (0, 2, 4))
 rest = cols(sc) - shades - {case}
-assert case not in shades and len(rest) == 1, f"outside the screen: {len(rest)} colours besides the case"
+assert case not in shades and 2 <= len(rest) <= 5, f"outside the screen: {len(rest)} colours besides the case (the bezel, its inks not among the shades)"
+g = np.asarray(Image.open(d / "lock-glass.png").convert("RGBA"))
+assert g.shape == (144 * 4, 160 * 4, 4) and kv["glass"] == [["160", "63", "160", "144"]], "the glass is not the screen at 4 ×"
+assert 0 < g[..., 3].max() <= 90 and cols(g[g[..., 3] > 0][:, :3]) <= shades, "the glass: not faint, or not the shades"
+lay = np.asarray(Image.open(d / "lock-layout.png").convert("RGB"))
+assert lay.shape == (5, 16, 3) and len(cols(lay)) == 2 and (lay[:, :8] != lay[:, 8:]).any(), "the label: not EN and ع in 2 inks"
 for f in sorted(d.glob("lock-*.png")):
-    if f.name in ("lock-scene.png", "lock-map-shiro.png"): continue
+    if f.name in ("lock-scene.png", "lock-map-shiro.png", "lock-glass.png", "lock-layout.png"): continue
     a = np.asarray(Image.open(f).convert("RGBA"))
     assert set(np.unique(a[..., 3]).tolist()) <= {0, 255}, f"{f.name}: a pixel half see-through"
     seen = cols(a[a[..., 3] == 255][:, :3])
