@@ -120,6 +120,27 @@ stale=()
 for n in "${!EV_DATE[@]}"; do [[ $n == upstream:* || -n ${WHERE[$n]:-} ]] || stale+=("$n"); done
 ((${#stale[@]})) && warn "evidence rows for names the manifest no longer has: ${stale[*]} — remove them"
 ((${#missing[@]} + ${#old[@]} + ${#wrongrepo[@]} + ${#stale[@]})) || pass "every package has evidence, none older than $MAX_AGE_DAYS days"
+# first-party rule (S48): every evidence row names an https source and an ISO checked-on date not in
+# the future; every row of docs/software-facts.md carries the same two (the URL and the day it was read)
+badrow=()
+today=$(date +%F)
+while IFS='|' read -r n _ u d _; do
+  [[ -z $n || $n == \#* ]] && continue
+  [[ $u =~ ^https://[^[:space:]]+$ ]] || { badrow+=("$n: no https source URL"); continue; }
+  [[ $d =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && ! $d > $today ]] || badrow+=("$n: '$d' is no checked-on date")
+done <"$EVIDENCE"
+FACTS=$REPO/docs/software-facts.md
+if [[ -r $FACTS ]]; then
+  while IFS= read -r line; do
+    [[ $line == '|'* && $line != '|---'* && $line != '| Item '* ]] || continue
+    IFS='|' read -ra c <<<"$line"
+    ((${#c[@]} >= 7)) || continue
+    it=${c[1]# } it=${it% }
+    [[ ${c[4]} =~ https://[^[:space:]]+ ]] || badrow+=("software-facts: $it: no source URL")
+    [[ ${c[5]// /} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || badrow+=("software-facts: $it: no checked-on date")
+  done <"$FACTS"
+fi
+if ((${#badrow[@]})); then fail "fact without a first-party source URL and a checked-on date: ${badrow[*]} — read the project's own page, write its URL and the day"; else pass "every evidence row and software fact has a source URL and a checked-on date"; fi
 # the downloads: every pinned release file has its row
 up=$( . "$REPO/lib/upstream.sh" 2>/dev/null; printf '%s\n' "${UPSTREAM[@]}" | cut -d'|' -f1 )
 miss_up=()
