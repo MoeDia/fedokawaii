@@ -192,6 +192,11 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
   Chosen over Iosevka, JetBrains Mono, Maple, Commit Mono and Monaspace by render trials
   (`.claude/notes/r28-font.md`): the only one with the 8 × 20 cell, Japanese and the Nerd glyphs
   in one stable file.
+- **Other people's apps** keep a reading face, not ours: Noto Sans (GTK and Qt apps, mpv's
+  subtitles, imv's overlay, satty's text) and UDEV Gothic NF for their monospace, set once in
+  `configs/home/.config/fontconfig/fonts.conf`, dconf and qt6ct. Sumi UI and Sumi Term belong to
+  the desktop's own surfaces (bar, menus, notices, lock, greeter, terminal); an app never gets Sumi
+  UI, and a desktop surface never gets Noto Sans (audit s57g, 11 Nov 2026: no stray either way).
 - No scaling anywhere at 1080p: dwl's monitors at scale 1; nothing sets GDK_SCALE,
   GDK_DPI_SCALE, QT_SCALE_FACTOR or Xft.dpi — sizes are the pixels written here.
 - Words are lower case (proper names keep theirs: Fedora, Bluetooth, LG ULTRAGEAR).
