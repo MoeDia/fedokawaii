@@ -4,11 +4,13 @@ shots (tools/kit.sh --out DIR/dark, DIR/light): a window cut out where it differ
 under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
-  nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker)
+  nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
+  app-visidata app-wiremix)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 A warm window (clipboard, notes), the books (books.png dark, books-add.png light: Ctrl+A) and the wallpaper
-picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened."""
+picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
+A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix) is cut where it differs from the ground."""
 import os
 import sys
 
@@ -63,6 +65,13 @@ def written(theme, name, pad=16, bottom=None):
     return a.crop((max(0, box[0] + 12 - pad), max(0, box[1] + 46 - pad), min(a.width, box[2] + 12 + pad), min(a.height, box[3] + 46 + pad)))
 
 
+def floating(theme, name, pad=10):
+    """the floating window: below the bar, where NAME differs from the ground, its frame and PAD pixels around"""
+    a = shot(theme, name)
+    box = ImageChops.difference(a.crop((0, 46, a.width, a.height)), Image.new("RGB", (a.width, a.height - 46), a.getpixel((960, 1070)))).getbbox()
+    return a.crop((box[0] - pad, box[1] + 46 - pad, box[2] + pad, box[3] + 46 + pad))
+
+
 def ground(theme):
     return shot(theme, "full").getpixel((960, 1000))
 
@@ -93,6 +102,10 @@ for n in names:
         im = pair(cut("dark", "books", "base"), cut("light", "books-add", "base"), shot("dark", "base").getpixel((960, 1000)))
     elif n == "wallpaper-picker":
         im = pair(cut("dark", "wallpaper", "base"), cut("light", "wallpaper", "base"), shot("dark", "base").getpixel((960, 1000)))
+    elif n == "app-visidata":
+        im = pair(floating("dark", n), floating("light", n), shot("dark", n).getpixel((960, 1070)))
+    elif n == "app-wiremix":
+        im = stack([floating("dark", n), floating("light", n)], shot("dark", n).getpixel((960, 1070)))
     elif n == "terminal":
         im = written("dark", n)
     elif n == "colors":
