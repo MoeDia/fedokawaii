@@ -289,7 +289,7 @@ screen and the bar's paper share one rhythm.
 - **Key**: one row high, `key` fill, 1 px `edge` frame inside the row; its icon and name centred
   by their ink. Two or three share a row, 8 apart, the row the content's width; an icon-only key
   is 20 × 20.
-- **Quick settings** (Super+X, the head on the bar — the owner, 4 Nov: "over-engineered, a simpler way; forget this
+- **Quick settings** (Super+X, the gear on the bar — the owner, 4 Nov: "over-engineered, a simpler way; forget this
   circle", then "way too simple, improve"): a list with presence. No masthead (S87, the owner 10 Nov: the panel starts with
   the brightness): the two levels as instruments first, 8 px apart. Then the rows (24 px, §3) under their labels: screen (theme, night light, do not disturb,
   screensaver, freesync, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
@@ -649,7 +649,7 @@ the tiles of a group, 12 px between groups.
   (12 px, `accent_text`; the bell for an app that sends none of ours) and the title in `strong`, then the body in `text` on 20 px lines,
   aligned with the title; progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
-  left out), the title `strong`, and a last line with the key that takes it away: its keycaps, ` dismiss` `muted`
+  left out), the title `strong`, and a last line with the key that takes it away: its keys in the text screens' form (Pango draws no pictures: ` super ` ` shift ` ` n `, `strong` on `edge`), ` dismiss` `muted`
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
