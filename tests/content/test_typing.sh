@@ -86,6 +86,33 @@ for pair in ACCENT_TEXT:20 ACCENT:16 MUTED:21 FAINT:22 STRONG:23 STITCH:19; do
   has "$(cat "$REPO/configs/home/.config/fedokawaii/screen.sh")" "INK_${pair%:*}=\$'\\e[38;5;${pair#*:}m'"
 done
 
+case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 4.5:1; the board off until asked, then kept"
+python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" "$TMP/fl" <<'PY2' >"$TMP/fl.out" 2>&1
+import sys
+sys.path.insert(0, sys.argv[1])
+from kawatype import art, canvas, keys, store
+def lit(c):
+    return sorted(f for _, f in keys.needs(c))
+assert lit('f') == [3] and lit('F') == [3, 9] and lit(' ') == [5], (lit('f'), lit('F'))
+for dark in (True, False):
+    fi = art.Fingers(dark)
+    fi.lit, fi.cap = dict(keys.needs('f')), True
+    pic = canvas.Picture(art.KEY_W * 2, fi.h * 2, (8, 18))
+    fi.paint(pic, 2)
+    y = (fi.top_h + art.STRIP_AIR + art.DOT_Y[3] + 1) * 2
+    x = art.DOT_X[3] * 2
+    assert pic.rows[y][x - 1] == art.INK['accent'], 'the index dot not lit'
+    assert pic.rows[y][art.DOT_X[6] * 2 - 1] == 0, 'a finger at rest filled'
+    assert any(pic.rows[2 * 2][art.DOT_X[3] * 2 - 4:art.DOT_X[3] * 2 + 4]), 'no key-cap over the finger'
+st = store.Store(sys.argv[2])
+assert st.progress['board'] is False
+st.progress['board'] = True
+st.save()
+assert store.Store(sys.argv[2]).progress['board'] is True
+print('fine')
+PY2
+eq "$(cat "$TMP/fl.out")" "fine"
+
 case_ "no kanji, no \"…\", no capitals in what it says (docs/design-system.md §2, §13)"
 lacks "$(/usr/bin/grep -nP '[\x{3040}-\x{30ff}\x{4e00}-\x{9fff}…]' "$KW"/*.py)" ":" "kanji or an ellipsis in the code"
 

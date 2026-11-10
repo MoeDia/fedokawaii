@@ -18,6 +18,7 @@ from .term import Flags, Focus, Key, Mood, Mouse, Pasted, Resize
 ACCENT, ON_ACCENT, EDGE, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
 OFF = '\x1b[0m'
 DAY_MINUTES = 20
+HESITATE = 0.9          # (no key for this long: the next key's cap shows over its finger, S91)
 TEXT_LINES = 5          # (the text in view at most: the line just typed, the one under way, three to come)
 FEED_RATE, FEED_SECONDS = 42.0, 0.16   # (the paper feeding a line: a spring with no overshoot)
 ANSWER_STEP = 0.07      # (the hands' answer to a result: a pose each)
@@ -928,7 +929,7 @@ class LessonScreen(Screen):
         self.drawn_line = -1
         self.feed = None
         self.spans = []
-        self.kb = self.hands = self.pic = None
+        self.fingers = self.pic = None
         self.caret_on = True
         self.blink_at = 0.0
         self.last_key = 0.0
@@ -938,8 +939,6 @@ class LessonScreen(Screen):
         self.painted_wrong = set()
         self.news = ''             # (a mark passed for the first time: the result says it)
         self.clean = 0             # (keys since the last slip)
-        self.motes = None
-        self.motes_at = 0.0
         self.save_resume()
 
     @classmethod
@@ -984,34 +983,57 @@ class LessonScreen(Screen):
 
     # ── its place on the screen ──────────────────────────────────────────────
     def layout(self):
+        """S91: one calm block, centred: the text, the row of words, air, the finger line (art.Fingers). The board's
+        width is the column (×2, or ×1 in a small window); the text's picture starts one cell left of it, so the
+        caret, a thin line in the air before a letter, has room before a line's first letter too"""
         cols, rows, cw, ch = self.app.size
         self.rows_n = rows
-        pl = self.place = Stage(self.app)
-        self.x0, self.W = pl.x, pl.W
-        self.scale, self.show_hands = pl.scale, pl.with_hands
-        self.letters = art.Letters(min(self.scale, 2) or 1)
-        # (the text and the keyboard one column, one left edge; with no keyboard, up to 76 letters)
-        self.tw_px = art.KEY_W * self.scale if self.scale else min(self.W * cw, 76 * self.letters.w)
-        self.chars = max(self.tw_px // self.letters.w, 1)
-        self.lines_n = max(min((pl.words_y - 3) * ch // self.letters.h, TEXT_LINES), 1)
-        self.back = 1 if self.lines_n >= 3 else 0      # (the line just typed stays in view, above the one under way)
-        self.text_y = max(pl.words_y - math.ceil(self.lines_n * self.letters.h / ch), 0)
-        self.text_x = pl.pic_x if self.scale else self.x0
-        self.notice_y = pl.words_y
-        self.notice_w = self.W - (self.text_x - self.x0) - 3
-        self.tp = canvas.Picture(max(self.tw_px, self.letters.w), self.lines_n * self.letters.h, (cw, ch))
+        room = max(cols - 4, 1)
+        k = next((k for k in (2, 1) if art.KEY_W * k <= room * cw), 0)
+        self.scale = k
+        self.letters = art.Letters(k or 1)
+        lw, lh = self.letters.w, self.letters.h
+        self.pic_w = math.ceil(art.KEY_W * k / cw)
+        self.W = self.pic_w or min(room, Stage.WIDEST)
+        self.x0 = (cols - self.W) // 2
+        self.tw_px = art.KEY_W * k if k else min(self.W * cw, 76 * lw)
+        self.chars = max(self.tw_px // lw, 1)
+        self.fingers = art.Fingers(self.app.dark, self.app.store.progress['board']) if k else None
+        strip = math.ceil(self.fingers.h * k / ch) if k else 0
+        space = rows - 4                   # (rows 3 to the last but one: under the heading and its air, over the foot's air)
+
+        def text_rows(n):
+            return math.ceil(n * lh / ch)
+        n = TEXT_LINES
+        while n > 1 and text_rows(n) + 1 + (strip and strip + 1) > space:
+            n -= 1
+        if strip and text_rows(n) + 2 + strip > space:     # (no room for the line: the row of words names the finger)
+            self.fingers, strip = None, 0
+            n = TEXT_LINES
+            while n > 1 and text_rows(n) + 1 > space:
+                n -= 1
+        self.lines_n = n
+        self.back = 1 if n >= 3 else 0      # (the line just typed stays in view, above the one under way)
+        block = text_rows(n) + 1 + (strip and strip + 1)
+        self.text_y = 3 + max(space - block, 0) // 2
+        self.notice_y = self.text_y + text_rows(n)
+        self.strip_y = self.notice_y + 2
+        self.text_x = self.x0
+        self.lx = cw                        # (the letters' left edge on the text's picture: one cell in)
+        self.tp_x = self.text_x - 1
+        self.notice_w = self.W - 3
+        self.tp = canvas.Picture(self.tw_px + self.lx, n * lh, (cw, ch))
         # (a window that cannot hold one letter shows none: a sixel past the last row would scroll the screen)
-        self.text_fits = self.text_y + math.ceil(self.tp.h / ch) <= rows and self.text_x + math.ceil(self.tp.w / cw) <= cols
+        self.text_fits = self.tp_x >= 0 and self.text_y + math.ceil(self.tp.h / ch) <= rows and self.tp_x + math.ceil(self.tp.w / cw) <= cols
         self.spans = wrap(self.run.text, max(self.chars - 1, 1))     # (its last space or Enter has a whole letter's room)
         self.drawn_line = -1
         self.feed = None
-        self.pic = self.kb = self.hands = self.motes = None
-        self.hand_state = None
-        if self.scale:
-            self.pic, self.kb, self.hands = pl.picture()
-            self.pic_x, self.pic_y = pl.pic_x, pl.pic_y
-            self.painted_wrong = set()
-            self.motes = art.Motes(self.app.dark, course.fresh(self.app.seed)) if self.hands else None
+        self.caret_px = None
+        self.pic = None
+        self.strip_state = None
+        if self.fingers:
+            self.pic = canvas.Picture(art.KEY_W * k, self.fingers.h * k, (cw, ch))
+            self.pic_x, self.pic_y = self.x0, self.strip_y
             self.apply_keys(send=False)
 
     def line_of(self, pos):
@@ -1026,8 +1048,8 @@ class LessonScreen(Screen):
 
     # ── the words ────────────────────────────────────────────────────────────
     def paint_letter(self, i, place=None):
-        """the character at position i as it stands now: typed faint, a wrong one on vermilion, the next one
-        under the caret (the terminal's own: a vermilion block, Sumi Term's §1); the lines far ahead a step quieter"""
+        """the character at position i as it stands now (S91): typed in the text's ink, to come quiet; a wrong one keeps
+        its letter over a thin accent line; the pacer's a quiet line. The caret is not the letter's: paint_caret"""
         place = place or self.place_of(i)
         if not place:
             return
@@ -1035,24 +1057,35 @@ class LessonScreen(Screen):
         c = r.text[i]
         shown = '↵' if c == '\n' else c
         ink = art.INK
+        quiet = art.quiet_ink(self.app.dark)
         if self.dimmed:
             cell = self.letters.cell(shown, ink['edge2'])
-        elif i == r.pos and self.caret_on and self.app.focused:
-            cell = self.letters.cell(shown if c != ' ' else ' ', ink['text_on_accent'], ink['accent'])
         elif i < r.pos:
             got = r.got.get(i)
             if got is None or got == c:
-                cell = self.letters.cell(shown, ink['faint'])
+                cell = self.letters.cell(shown, ink['text'] if c != '\n' else quiet)
             else:
-                cell = self.letters.cell('·' if c == ' ' else shown, ink['text_on_lacquer'], ink['lacquer'])
+                cell = self.letters.cell(shown, ink['text'], 0, ink['accent'])
         elif i == self.pacer_cell:
-            cell = self.letters.cell(shown, ink['text'], ink['edge2'])
-        elif c == '\n':
-            cell = self.letters.cell(shown, ink['faint'])
+            cell = self.letters.cell(shown, quiet, 0, ink['edge2'])
         else:
-            far = place[1] // self.letters.h - self.back >= 2
-            cell = self.letters.cell(shown, ink['muted' if far else 'text'])
+            cell = self.letters.cell(shown, quiet)
         self.tp.spans(place[0], place[1], cell)
+
+    def paint_caret(self):
+        """a thin line in the accent, the letter's height, in the air just before the next letter; steady (S91: calm)"""
+        r, k = self.run, self.letters.k
+        old = self.caret_px
+        at = None
+        if not r.done and not self.dimmed and self.caret_on and self.app.focused:
+            p = self.place_of(r.pos)
+            if p:
+                at = (p[0] - k, p[1] + 3 * k)       # (the em's rows, 3 to 16: clear of the underline)
+        if old and old != at:
+            self.tp.fill(old[0], old[1], k, 14 * k, 0)
+        if at:
+            self.tp.fill(at[0], at[1], k, 14 * k, art.INK['accent'])
+        self.caret_px = at
 
     def place_of(self, pos):
         """where position pos lies on the text's picture"""
@@ -1060,7 +1093,7 @@ class LessonScreen(Screen):
         k = line - self.drawn_line + self.back
         if not 0 <= k < self.lines_n:
             return None
-        return (pos - self.spans[line][0]) * self.letters.w, k * self.letters.h
+        return self.lx + (pos - self.spans[line][0]) * self.letters.w, k * self.letters.h
 
     def draw_text(self, force=False):
         r = self.run
@@ -1075,7 +1108,8 @@ class LessonScreen(Screen):
                 if 0 <= n < len(self.spans):
                     a, b = self.spans[n]
                     for i in range(a, b):
-                        self.paint_letter(i, ((i - a) * self.letters.w, k * self.letters.h))
+                        self.paint_letter(i, (self.lx + (i - a) * self.letters.w, k * self.letters.h))
+            self.caret_px = None
 
     def send_text(self):
         """the text, or on its way up a line: a spring, no overshoot, whole pixels, the old page leaving over the top"""
@@ -1095,7 +1129,7 @@ class LessonScreen(Screen):
                 tp.rows = [old[y + h - left] if y < left else final[y - left] for y in range(len(final))]
                 tp.touch_tiles()
         if self.text_fits:
-            self.t.write(tp.send(self.text_x + 1, self.text_y + 1, pal))
+            self.t.write(tp.send(self.tp_x + 1, self.text_y + 1, pal))
         if final is not None:
             tp.rows = final
 
@@ -1112,9 +1146,10 @@ class LessonScreen(Screen):
         self.touched.clear()
         if not r.done:
             self.paint_letter(r.pos)
+        self.paint_caret()
         self.apply_keys()
         self.draw_heading(now)
-        if not self.notice and (not self.pic or r.correct + r.wrong <= 1):
+        if not self.notice and (not self.fingers or r.correct + r.wrong <= 1):
             self.draw_notice()
         self.send_text()
 
@@ -1138,47 +1173,20 @@ class LessonScreen(Screen):
         return self.lesson.extra if self.lesson.kind == 'anchor' and self.app.releases else None
 
     def apply_keys(self, send=True):
-        """the keyboard's lights and the hands' pose, as the next key and the held ones want them"""
-        if not self.pic:
+        """the finger line as the next key wants it: its fingers lit, and its key-cap while he hesitates (or the board)"""
+        f = self.fingers
+        if not f:
             return
-        kb, hands = self.kb, self.hands
         quiet = self.app.store.progress['quiet']
-        want = [] if quiet else self.wanted()
-        lit = dict(want)
-        # (the legends a shifted key would show: what is held, or what the next key will take)
-        shift = any(k in self.held or k in lit for k in ('lshift', 'rshift'))
-        changed = set(lit) ^ set(kb.lit) | {k for k in lit if kb.lit.get(k) != lit[k]}
-        new_down = {k for k in self.held if k in keys.PLACE}
-        changed |= new_down ^ kb.down
-        changed |= kb.wrong ^ self.painted_wrong
-        self.painted_wrong = set(kb.wrong)
-        if shift != kb.shift:
-            kb.shift = shift
-            changed |= {name for name, p in keys.PLACE.items() if p[4] != p[5]}
-        kb.lit, kb.down = lit, new_down
-        for name in changed:
-            kb.paint_key(self.pic, name, self.scale)
-        if hands:
-            pose = {}
-            lit_f = set()
-            for name, f in want:
-                lit_f.add(f)
-                home = keys.HOME.get(f)
-                if home and name != home:
-                    hx, hy = keys.centre(home)
-                    kx, ky = keys.centre(name)
-                    pose[f] = ((kx - hx) // 2, (hy - ky) // 3 + 3)
-                else:
-                    pose[f] = (0, 3)
-            pressed = {keys.PLACE[k][3] if k != 'space' else self.thumb for k in new_down if k in keys.PLACE}
-            wrong_f = {keys.PLACE[k][3] for k in kb.wrong if k in keys.PLACE}
-            state = (pose, lit_f, pressed, wrong_f)
-            if state != self.hand_state or (self.motes and self.motes.live):
-                self.hand_state = state
-                hands.pose, hands.lit, hands.pressed, hands.wrong = pose, lit_f, pressed, wrong_f
-                hands.paint(self.pic, self.scale, 0, art.KEY_H * self.scale)
-                if self.motes:
-                    self.motes.paint(self.pic, self.scale, 0, art.KEY_H * self.scale)
+        lit = {} if quiet else dict(self.wanted())
+        r = self.run
+        cap = bool(lit) and (r.first is None or time.monotonic() - self.last_key > HESITATE)
+        state = (tuple(sorted(lit.items())), cap, f.board)
+        if state == self.strip_state:
+            return
+        self.strip_state = state
+        f.lit, f.cap = lit, cap
+        f.paint(self.pic, self.scale)
         if send:
             self.t.write(self.pic.send(self.pic_x + 1, self.pic_y + 1, art.PALETTE[self.app.dark]))
 
@@ -1213,7 +1221,7 @@ class LessonScreen(Screen):
             named = [f'{c} {keys.NAMES[keys.needs(c)[0][1]]}' for c in self.lesson.keys if keys.needs(c)]
             home = 'feel the bumps on f and j.  ' if self.lesson.id == 'home.fj.meet' else ''
             return home + '   '.join(named)
-        if not self.pic and not r.done:
+        if not self.fingers and not r.done:
             need = keys.needs(r.text[r.pos], self.thumb)
             if need:
                 return keys.NAMES[need[0][1]] + (' and ' + keys.NAMES[need[1][1]] if len(need) > 1 else '')
@@ -1241,10 +1249,13 @@ class LessonScreen(Screen):
         self.draw_heading()
         self.draw_notice()
         if self.pic:
+            self.strip_state = None
+            self.apply_keys(send=False)
             self.pic.touch_all()
             self.t.write(self.pic.send(self.pic_x + 1, self.pic_y + 1, art.PALETTE[self.app.dark]))
         self.drawn_line = -1
         self.draw_text()
+        self.paint_caret()
         self.tp.touch_all()
         self.send_text()
 
@@ -1252,13 +1263,13 @@ class LessonScreen(Screen):
     def wait(self):
         if self.feed:
             return 0.012
-        if self.motes and (self.motes.live or self.motes.wanted) and self.app.focused:
-            return min(art.Motes.STEP, 0.08)
         if self.notice or self.wrong_until or self.lesson.kind == 'pacer' and self.run.first is not None:
             return 0.08
         if self.run.limit and self.run.first is not None:
             return 0.25
-        return 0.25 if self.app.focused else None     # (the caret's blink)
+        if self.fingers and self.fingers.lit and not self.fingers.cap and self.app.focused:
+            return 0.1                                 # (the key-cap's moment: HESITATE after the last key)
+        return 0.25 if self.app.focused else None     # (a pause seen, the key-cap's moment)
 
     def tick(self, now):
         if self.finished:
@@ -1268,21 +1279,17 @@ class LessonScreen(Screen):
             self.draw_notice()
         if self.wrong_until and now >= self.wrong_until:
             self.wrong_until = 0.0
-            if self.kb and self.kb.wrong:
+            if self.fingers and self.fingers.wrong:
                 if not self.app.releases:      # (no release will ever come for it)
-                    for name in self.kb.wrong:
+                    for name in self.fingers.wrong:
                         self.held.pop(name, None)
-                self.kb.wrong = set()
+                self.fingers.wrong = set()
                 self.stale = True
         r = self.run
         if r.limit and r.first is not None:
             if r.expired(now):
                 self.finish(now)
                 return
-            self.stale = True
-        if self.app.focused and now - self.last_key > 0.6 and now >= self.blink_at and not self.dimmed:
-            self.blink_at = now + 0.5
-            self.caret_on = not self.caret_on
             self.stale = True
         if self.lesson.kind == 'pacer' and r.first is not None:
             self.draw_pacer(now)
@@ -1295,13 +1302,8 @@ class LessonScreen(Screen):
             self.tick_eye(now)
         if self.feed:
             self.stale = True
-        if self.motes and now >= self.motes_at and self.app.focused and (self.motes.live or self.motes.wanted):
-            self.motes_at = now + art.Motes.STEP
-            self.motes.wanted = 0 if r.done or now - self.last_key > 2 else min(self.clean // art.Motes.EVERY, art.Motes.MOST)
-            was = bool(self.motes.live)
-            if self.motes.step() or was:
-                self.hand_state = None       # (the strip is painted again, with them on it)
-                self.stale = True
+        if self.fingers and self.fingers.lit and not self.fingers.cap and now - self.last_key > HESITATE:
+            self.stale = True
         self.render(now)
         if self.want_save:
             self.want_save = False
@@ -1353,8 +1355,8 @@ class LessonScreen(Screen):
         if not on:
             self.run.pause()
             self.held.clear()
-            if self.kb:
-                self.kb.wrong = set()
+            if self.fingers:
+                self.fingers.wrong = set()
             self.want_save = True
         self.caret_on = True
         self.stale = True
@@ -1374,8 +1376,8 @@ class LessonScreen(Screen):
             self.held.pop(name, None)
             self.app.releases = True
             self.run.releases = True
-            if self.kb:
-                self.kb.wrong.discard(name)
+            if self.fingers:
+                self.fingers.wrong.discard(name)
             self.stale = True
             return
         if ev.mods & (term.CTRL | term.ALT | term.SUPER) and name not in MODIFIERS:
@@ -1386,6 +1388,12 @@ class LessonScreen(Screen):
                 p = self.app.store.progress
                 p['quiet'] = not p['quiet']
                 self.stale = True
+            elif ev.mods & term.CTRL and name == 'b' and ev.kind == 'press':   # (the faint board, for a new row: remembered)
+                p = self.app.store.progress
+                p['board'] = not p['board']
+                self.t.write('\x1b[0m\x1b[2J')
+                self.layout()
+                self.draw()
             return
         if name == 'escape':
             self.leave()
@@ -1449,19 +1457,14 @@ class LessonScreen(Screen):
         self.prev_key = name
         self.held[name] = now
         self.clean = self.clean + 1 if ok else 0
-        if self.motes:
-            self.motes.wanted = min(self.clean // art.Motes.EVERY, art.Motes.MOST)
-            if not ok and self.motes.live:   # (a slip: they are gone)
-                self.motes.live.clear()
-                self.hand_state = None
         want_shift = next((k for k, _ in keys.needs(ch) if k in ('lshift', 'rshift')), None)
         if ok and want_shift and want_shift not in self.held and any(s in self.held for s in ('lshift', 'rshift')):
             r.shift_slips += 1
             self.say(f'the {"right" if want_shift == "rshift" else "left"} shift for that one', now)
         if ok and name in keys.PLACE and keys.PLACE[name][3] != 5:
             self.thumb = 5 if keys.PLACE[name][3] < 5 else 4
-        if not ok and self.kb is not None and name in keys.PLACE:
-            self.kb.wrong.add(name)
+        if not ok and self.fingers is not None and name in keys.PLACE:
+            self.fingers.wrong.add(name)
             self.wrong_until = now + 0.18
         if not self.app.releases:
             self.held.pop(name, None)
@@ -1834,14 +1837,15 @@ def status_lines():
     return out
 
 
-HELP = """kawa-typing — touch typing, finger by finger, to 100 words a minute and past it: a terminal program, the keyboard
-and the hands drawn in the terminal itself (Super+U, learning → typing).
+HELP = """kawa-typing — touch typing, finger by finger, to 100 words a minute and past it: a terminal program, the next key's
+finger lit on a line of ten dots under the text (Super+U, learning → typing).
 
     kawa-typing            the course: it goes on where you stopped
     kawa-typing FILE       types a file of your own (code, notes, anything)
     kawa-typing --course   the lessons, as a table
 
-In a lesson: Esc leaves it (it is kept), Ctrl+K quiets the next key's light, Backspace corrects (from the sentences on).
+In a lesson: Esc leaves it (it is kept), Ctrl+K quiets the next key's light, Ctrl+B shows a faint
+board over the dots (for a new row; remembered), Backspace corrects (from the sentences on).
 On the tabs: Tab or the arrows change tab, Enter goes, Esc goes back or closes.
 Everything it keeps: ~/.local/state/fedokawaii/typing. The method and its sources: docs/learn/typing/."""
 

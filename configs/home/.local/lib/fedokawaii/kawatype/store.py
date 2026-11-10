@@ -79,13 +79,14 @@ class Store:
     @staticmethod
     def _progress(d):
         """what was read, every value of the kind it must be"""
-        out = {'lessons': {}, 'baseline': None, 'quiet': False, 'crossed': False, 'mark': 0, 'day': {'date': '', 'seconds': 0.0, 'warm': False, 'test': False}}
+        out = {'lessons': {}, 'baseline': None, 'quiet': False, 'board': False, 'crossed': False, 'mark': 0, 'day': {'date': '', 'seconds': 0.0, 'warm': False, 'test': False}}
         for k, v in (d.get('lessons') or {}).items() if isinstance(d.get('lessons'), dict) else ():
             if isinstance(k, str) and isinstance(v, dict):
                 out['lessons'][k] = {'seals': int(_number(v.get('seals'))) % 7, 'best': _number(v.get('best')),
                                      'tries': int(_number(v.get('tries')))}
         out['baseline'] = _number(d.get('baseline'), None)
         out['quiet'] = d.get('quiet') is True
+        out['board'] = d.get('board') is True
         out['crossed'] = d.get('crossed') is True
         out['mark'] = int(_number(d.get('mark')))
         day = d.get('day')

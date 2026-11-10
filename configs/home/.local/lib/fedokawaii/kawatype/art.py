@@ -84,8 +84,9 @@ class Letters:
         self.w, self.h = 7 * k, 20 * k
         self.cache = {}
 
-    def cell(self, c, ink, ground=0):
-        v = self.cache.get((c, ink, ground))
+    def cell(self, c, ink, ground=0, under=0):
+        """under: a thin line under the whole cell, on row 18: two wrong letters in a row, one unbroken line"""
+        v = self.cache.get((c, ink, ground, under))
         if v is None:
             g = GLYPHS.get(c)
             rows = []
@@ -97,8 +98,10 @@ class Letters:
                     for x in range(7):
                         if bits >> (6 - x) & 1:
                             line[x] = ink
+                if under and y == 18:
+                    line[:] = bytes([under]) * 7
                 rows += [[(0, canvas.scale_row(line, self.k))]] * self.k
-            v = self.cache[(c, ink, ground)] = rows
+            v = self.cache[(c, ink, ground, under)] = rows
         return v
 
 
@@ -184,6 +187,106 @@ class Keyboard:
     def paint(self, pic, k, ox=0, oy=0):
         for name in keys.PLACE:
             self.paint_key(pic, name, k, ox, oy)
+
+
+# ── the finger line (S92) ────────────────────────────────────────────────────
+DOT_Y = (4, 1, 0, 1, 8, 8, 1, 0, 1, 4)        # (each finger's dot, down from the line's top: an arc, a hand's; the thumbs low and in)
+DOT_X = (45, 65, 85, 105, 125, 145, 165, 185, 205, 225)   # (over a s d f, the space bar, j k l ;: the board's own centres)
+DOT = ('.##.', '#..#', '#..#', '.##.')            # (a finger at rest: a ring; lit, filled)
+DOTS_H = 12
+CAP_H = 19                                       # (a key-cap: 18 of face and frame, its lip)
+STRIP_AIR = 4                                    # (between the cap or the board and the dots)
+
+
+def quiet_ink(dark):
+    """the untyped text and the fingers at rest: the quietest ink still 4.5:1 on the ground (faint 4.55 dark, muted 4.79 light)"""
+    return INK['faint'] if dark else INK['muted']
+
+
+class Fingers:
+    """Under the text, one slim line: ten dots, a hand's five each, the thumbs low in the middle. The finger the next key
+    takes is lit in the accent, a shifted key's two at once; over it, when he hesitates, that key as a key-cap (the h2
+    pick's: face, frame, lip, its legend in the text's ink). Or, asked for (Ctrl+B, remembered), a very faint outline of
+    the whole board over the dots, a short dash of its finger's paper under each key, the next key framed in the accent.
+    Painted at ×k on its own picture: the column's width, CAP_H or the board, air, the dots."""
+
+    def __init__(self, dark, board=False):
+        self.dark = dark
+        self.board = board
+        self.lit = {}          # key → finger
+        self.wrong = set()     # (keys pressed wrong, until let go: the run's bookkeeping, nothing drawn for them)
+        self.cap = False       # (the key-cap shown: he hesitates)
+        self.quiet = quiet_ink(dark)
+
+    @property
+    def top_h(self):
+        return KEY_H if self.board else CAP_H
+
+    @property
+    def h(self):
+        return self.top_h + STRIP_AIR + DOTS_H
+
+    def paint(self, pic, k, ox=0):
+        """ox: where the board's left edge lies on the picture, in its pixels"""
+        pic.clear()
+        if self.board:
+            for name in keys.PLACE:
+                self._outline_key(pic, name, k, ox)
+        elif self.cap:
+            for name, f in self.lit.items():
+                self._cap(pic, name, DOT_X[f], k, ox)
+        lit_f = set(self.lit.values())
+        y0 = self.top_h + STRIP_AIR
+        for f in range(10):
+            ink = INK['accent'] if f in lit_f else self.quiet
+            for dy, row in enumerate(DOT):
+                for dx, c in enumerate(row):
+                    if c == '#' or (f in lit_f and c == '.' and 0 < dy < 3):
+                        pic.fill(ox + (DOT_X[f] - 2 + dx) * k, (y0 + DOT_Y[f] + dy) * k, k, k, ink)
+
+    def _cap(self, pic, name, cx, k, ox):
+        p = keys.PLACE[name]
+        word = p[5] if name not in ('lshift', 'rshift') and any(n in ('lshift', 'rshift') for n in self.lit) else p[4]
+        word = word or name
+        g, gw = word_rows(word)
+        w = max(gw + 8, 18)
+        w += w & 1                                       # (an even width, so a centre on a dot is whole pixels)
+        x0 = min(max(cx - w // 2, 0), KEY_W - w)
+        face, frame, lip, ink = INK['key'], INK['edge'], INK['edge2'], INK['text']
+        rows = [bytearray(w) for _ in range(CAP_H)]
+        for y in range(18):
+            rows[y][:] = bytes([face]) * w
+            rows[y][0] = rows[y][w - 1] = frame
+        rows[0][1:w - 1] = rows[17][1:w - 1] = bytes([frame]) * (w - 2)
+        rows[0][0] = rows[0][w - 1] = rows[17][0] = rows[17][w - 1] = 0
+        rows[18][1:w - 1] = bytes([lip]) * (w - 2)
+        gx = (w - gw) // 2
+        for y in range(14):
+            for col in g[y]:
+                rows[y + 2][gx + col] = ink
+        pic.spans(ox + x0 * k, 0, [[(0, canvas.scale_row(r, k))] for r in rows for _ in range(k)])
+
+    def _outline_key(self, pic, name, k, ox):
+        left, r, w = keys.box(name)
+        nxt = name in self.lit
+        frame = INK['accent'] if nxt else INK['edge2']
+        face_w = w if left + w == KEY_W else w - 1
+        rows = [bytearray(w) for _ in range(20)]
+        for y in range(18):
+            rows[y][0] = rows[y][face_w - 1] = frame
+        rows[0][1:face_w - 1] = rows[17][1:face_w - 1] = bytes([frame]) * (face_w - 2)
+        rows[0][0] = rows[0][face_w - 1] = rows[17][0] = rows[17][face_w - 1] = 0
+        f = keys.PLACE[name][3]
+        mid = face_w // 2
+        rows[16][mid - 3:mid + 3] = bytes([FINGER_INK[f]]) * 6      # (its finger's zone: a short dash of its paper, under the legend)
+        word = keys.PLACE[name][4]
+        if word:
+            g, gw = word_rows(word)
+            gx = (face_w - gw) // 2
+            for y in range(14):
+                for col in g[y]:
+                    rows[y + 1][gx + col] = INK['text'] if nxt else self.quiet
+        pic.spans(ox + left * k, r * 20 * k, [[(0, canvas.scale_row(row, k))] for row in rows for _ in range(k)])
 
 
 # ── the hands ────────────────────────────────────────────────────────────────

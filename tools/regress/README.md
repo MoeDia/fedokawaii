@@ -401,3 +401,4 @@ they break.
 | r28-s61e6d4 | Helium's new-tab picture by a kit play (seeded profile, gsettings on the kit's bus) and tools/figures.py app-brave | tests/content/test_learn.sh |
 | r28-s61e6g | the drives notice figure (a stick opened, then safe to unplug) by a kit play and tools/figures.py | tests/content/test_learn.sh |
 | r28-s87a | no brightness tile on the bar (quick settings alone) | tests/session/test_bar.sh |
+| r28-s91a | the typing lesson: finger line (f → left index lit, F → plus right little), key-cap, board off by default and remembered | tests/content/test_typing.sh |
