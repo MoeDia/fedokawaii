@@ -65,7 +65,7 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 |---|---|
 | dejan/lazygit "description says it is no longer maintained" (PACKAGES.md) | FALSE: description and instructions contain no such words; its newest build is 0.66.2-1, ended 2026-10-17. Reworded to the build lag. |
 | kylegospo/grub-btrfs "stopped at 38" (PACKAGES.md) | FALSE as written: it lists Fedora 43 to rawhide chroots but its newest builds are from 2022 (git.275). Reworded to "no build since 2022". |
-| libheif cannot read iPhone HEVC (PACKAGES.md) | not yet checked: Fedora 45 ships libheif 1.23.7; whether it lacks the HEVC decoder is left to s48g |
+| libheif cannot read iPhone HEVC (PACKAGES.md) | TRUE for the HEVC codecs: Fedora's libheif.spec (rawhide) BuildRequires only aom, dav1d, openjph, openjp2, openh264, rav1e, SvtAv1Enc: no libde265 or x265, so no HEVC plugin; libheif-ffmpeg only hands HEIF to ffmpeg-free, which the spec does not claim decodes HEVC. libde265 and x265 plugins come from libheif-freeworld (RPM Fusion). Source: https://src.fedoraproject.org/rpms/libheif/raw/rawhide/f/libheif.spec, read 2026-11-10. |
 
 ## Not yet audited (honest list)
 
