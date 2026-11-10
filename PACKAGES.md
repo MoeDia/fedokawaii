@@ -77,7 +77,7 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Search / view | ripgrep · fd-find · bat | F | rg and fd also power neovim's finder |
 | Performance | tuned | F | the `fedokawaii` profile: throughput-performance for an always-plugged desktop |
 | Fetch | `fetch` (own, pure bash) | repo | ten pixel pictures; replaces fastfetch |
-| Snapshots | snapper · grub-btrfs | F + C | Timeshift can't use Fedora's subvolume names; grub-btrfs (COPR `zzahkaboom24/grub-btrfs`, 4.14 for Fedora 45 — Fedora has no package; kylegospo's COPR stopped at 38) lists the newest ten "before" snapshots in the boot menu, made again by `kawa-snap boot` (no grub-btrfsd daemon); `kawa-snap restore` swaps one in as the system |
+| Snapshots | snapper · grub-btrfs | F + C | Timeshift can't use Fedora's subvolume names; grub-btrfs (COPR `zzahkaboom24/grub-btrfs`, 4.14 for Fedora 45 — Fedora has no package; kylegospo's COPR has had no build since 2022) lists the newest ten "before" snapshots in the boot menu, made again by `kawa-snap boot` (no grub-btrfsd daemon); `kawa-snap restore` swaps one in as the system |
 | Backups | restic · fuse3 | F | your home to a USB drive, an external disk or a restic address, deduplicated and encrypted; `kawa-backup` runs it (quick settings → backup) — nothing on a timer, the drive may not be plugged in; Super+U → restore opens a backup read-only (`restic mount`: fuse3) to pick files from it, or puts all of it back after a new disk |
 | Containers | podman | F | the dojo (the learning sandbox: `dojo`) and Prowlarr |
 | GPU | Mesa freeworld VA-API · LACT · rocm-smi | RF + C + F | amdgpu feature mask for LACT; rocm-smi: the library btop reads the card through (AMD only); while RPM Fusion is behind this Fedora's Mesa, or the COPR has no build for it, they wait (recorded, Fedora's drivers standing in) and update or repair adds them |
@@ -131,7 +131,7 @@ before setup started plus the manifest — anything else is reported by name.
 | EasyEffects, Calf | one sound-processing stack, PipeWire's own: an equaliser is its filter-chain's param_eq when wanted (handbook §15.6) — nothing running beside PipeWire, no Qt program kept for one job |
 | A browser flags file | Helium has none; Chromium ≥ 140 picks Wayland automatically; what it needs is in `kawa-browser` |
 | `keepcache`, `skip_if_unavailable`, `clean_requirements_on_remove` in dnf config | already Fedora's defaults |
-| lazygit's COPR (dejan/lazygit) | its description says it is no longer maintained; lazygit now comes from its GitHub release, pinned (SHA-256) |
+| lazygit's COPR (dejan/lazygit) | its newest build is 0.66.2 (2026-10-17), behind the pinned 0.66.3; lazygit comes from its GitHub release, pinned (SHA-256) |
 | solaar, liquidctl | nothing to drive on this machine: the mouse (on a USB receiver) needs no app, and the cooler is an air cooler — liquidctl is for liquid coolers and fan hubs |
 | AbiWord, Gnumeric | LibreOffice Writer and Calc open *and edit* Word and Excel files, tracked changes and complex layouts included; update removes them |
 | sc-im | one spreadsheet is enough: Calc for formulas, VisiData for looking at data |

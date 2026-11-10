@@ -57,6 +57,16 @@ Source: `dnf repoquery --releasever=45 --available NAME` against Fedora 45's own
 | ble.sh tagged releases predate bash 5.3 ("2023") (PACKAGES.md) | true: newest tag v0.4.0-devel3, 2023-04-03 | https://github.com/akinomyoga/ble.sh/releases | 2026-11-10 |
 | grub-btrfs: Fedora has no package (PACKAGES.md) | true: see the table above (COPR only) | Fedora 45 repositories | 2026-11-10 |
 
+## COPR claims — batch 2, re-checked 2026-11-10
+
+Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/list), read 2026-11-10.
+
+| Claim (file) | Result |
+|---|---|
+| dejan/lazygit "description says it is no longer maintained" (PACKAGES.md) | FALSE: description and instructions contain no such words; its newest build is 0.66.2-1, ended 2026-10-17. Reworded to the build lag. |
+| kylegospo/grub-btrfs "stopped at 38" (PACKAGES.md) | FALSE as written: it lists Fedora 43 to rawhide chroots but its newest builds are from 2022 (git.275). Reworded to "no build since 2022". |
+| libheif cannot read iPhone HEVC (PACKAGES.md) | not yet checked: Fedora 45 ships libheif 1.23.7; whether it lacks the HEVC decoder is left to s48g |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the
