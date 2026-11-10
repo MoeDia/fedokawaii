@@ -1322,6 +1322,8 @@ install_start_dwl() {   # the session launcher, with the keyboard from fedokawai
 
 s_session() {
   dnf_install "${PKG_SESSION[@]}"
+  # (a power cut inside the transaction leaves greetd-selinux installed with its %post, the module load, undone)
+  grep -qw greetd <<<"$(semodule -l)" || { log "greetd SELinux module not loaded — greetd-selinux reinstalled to load it"; dnf reinstall -y greetd-selinux; }
   grep -qw greetd <<<"$(semodule -l)" || die "greetd SELinux module not loaded"
   id greetd >/dev/null 2>&1 || die "greetd user missing"
   install_start_dwl
