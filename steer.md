@@ -1286,3 +1286,28 @@ It is 15 × 15, so the middle column is a real column. '#' is bone. 'e' is a soc
 - Centre it optically in the tile: 15 columns, the old 16-column paper.
 - In the prompt: one colour, the sockets and the crack as holes.
 - Everything else in S100 (the weather, the shots) stands. The shots show this skull.
+
+## S102 2026-11-11 02:25 (the skull's final drawing and its open colours; replaces S101's drawing and S100.1's open colours)
+The owner (02:18): "5 teeth and keep the jaw more narrow and the 'open, light' variant is not contrasty enough". The mock is ref/skull-narrow-jaw.png.
+1. The drawing. It is 17 × 15, with the middle column real. The cranium is two columns wider than S101's and the jaw is the same, so the jaw reads narrower. It keeps five teeth and the crack from the crown into the left socket. '#' is bone, 'e' is a socket, '.' is paper:
+   .......####......
+   ....##.######....
+   ..###..########..
+   .####.##########.
+   .###ee#####ee###.
+   ###eeee###eeee###
+   ###eeee###eeee###
+   .###ee#####ee###.
+   ..######.######..
+   ...####...####...
+   ...###########...
+   ...#.#.#.#.#.#...
+   ...#.#.#.#.#.#...
+   ....#########....
+   ......#####......
+   Centre it optically in the tile. The tile grows by the skull's extra column; keep 10 px of paper on each side as before.
+2. The colours while quick settings are open, for contrast. All of them come from the palette:
+   - dark: bone #eb5324 (accent), sockets #fbe6a0 (HP_HI), 2.9:1 against the bone (it was 1.4);
+   - light: bone #82241f (accent_lo), sockets #e2b540 (gold), 4.9:1 against the bone (it was 1.3), the bone 8.6:1 against the tile.
+   At rest nothing changes: bone in the bar's ink, sockets dark #f47b58, light #cb6336.
+3. The prompt uses the same drawing in one colour, with the sockets and the crack as holes. Everything else in S100 and S101 stands.
