@@ -1085,3 +1085,10 @@ The owner (12:56), on the S86 shots:
    - the weekly report.
    Where a screen is not built yet, put up a rough but honest prototype in the real TUI library, never a painted mock-up, and say so in the caption. Post them as img/hi/learn-{start,lesson,chess,typing,report}-{dark,light}.png with captions.
 7. When done, re-shoot the same six shots as S86 (bar, prompt, quick settings, dark and light) and post them as img/hi/now2-*.png with captions. Put "SHOTS READY 2" on the pulse's first line once all of item 6 and item 7 are posted (post item 7 first if item 6 takes longer, with "SHOTS READY 2a"). If the VM can do 1920×1080 now, use it.
+
+## S88 2026-11-10 13:02 (for S87's shots)
+The owner (13:00): "also improve the quality of the screenshots."
+- Shoot at the real 1920×1080 size. Make the VM's display 1920×1080: for example virtio-vga/virtio-gpu with xres/yres, or video=1920x1080 on the kernel line, or wlr-randr inside the session. Check the option on QEMU's and wlroots' own docs (S48). If the VM truly cannot, say why in the caption.
+- Capture lossless PNG with grim at scale 1, 1:1 pixels, with no resizing, JPEG or blur. Crop exactly round the subject with a small even margin.
+- Also post a 2× nearest-neighbour enlargement of each crop (*-2x.png), so small text and pixel art read clearly on a phone.
+- No password, notification text or personal data on screen. Both modes.
