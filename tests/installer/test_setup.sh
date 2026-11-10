@@ -33,6 +33,7 @@ pkg_has tar && pkg_has grubby && pkg_has diffutils && pkg_has man-db && _ok || _
 pkg_has nano && _no "nano still there" || _ok
 pkg_has systemd-oomd-defaults && _no "systemd-oomd-defaults still there (its kill would take the whole session)" || _ok
 eq "$(grep -v '^#' "$W/etc/modprobe.d/fedokawaii-btusb.conf" 2>/dev/null)" "options btusb enable_autosuspend=0" "the Bluetooth dongle never sleeps"
+eq "$(grep -v '^#' "$W/etc/modprobe.d/fedokawaii-nl80211.conf" 2>/dev/null)" "install net-pf-16-proto-16-family-nl80211 /bin/true" "no cfg80211 load from a netlink request"
 eq "$(grep -v '^#' "$W/etc/modprobe.d/fedokawaii-audio.conf" 2>/dev/null)" "options snd_hda_intel power_save=0" "the sound card's codec never naps (no click as it wakes)"
 eq "$(grep -v '^#' "$W/etc/systemd/logind.conf.d/90-fedokawaii.conf" 2>/dev/null | tr '\n' ' ')" "[Login] HandleSuspendKey=ignore HandleSuspendKeyLongPress=ignore HandleHibernateKey=ignore HandleHibernateKeyLongPress=ignore InhibitDelayMaxSec=25 " "the Sleep key left to dwl (locked first), any sleep waiting for the lock"
 # (Node 22, which neovim brings through tree-sitter-cli's recommendation, never taken as a weak

@@ -758,6 +758,14 @@ EOF
 # Read when btusb loads: from the next start
 options btusb enable_autosuspend=0
 EOF
+  # no Wi-Fi radio, no cfg80211: NetworkManager asks the kernel for the nl80211 netlink family,
+  # which loads cfg80211 (1.7 MB) and makes it look for regulatory.db, a file only a Wi-Fi
+  # machine has (wireless-regdb). A radio's own driver still loads cfg80211 as its dependency
+  write_file /etc/modprobe.d/fedokawaii-nl80211.conf <<'EOF'
+# Fedokawaii — a netlink request for nl80211 no longer loads cfg80211 by itself (no Wi-Fi
+# radio means no regulatory.db to find); a Wi-Fi driver loads it as its dependency
+install net-pf-16-proto-16-family-nl80211 /bin/true
+EOF
   # the sound card's codec never napping: Fedora's kernel lets it power down after a second
   # of silence (power_save=1), and it clicks in the speakers as it wakes — at every volume
   # change, every notice. Off when the driver loads, and off now (no restart needed)
