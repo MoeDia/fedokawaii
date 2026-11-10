@@ -43,7 +43,7 @@ eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(date +%d)$SL$(date +%m)$
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v ]]; then builtin printf -v "$2" "$3" 1767225600 1767225600 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
   "{\"text\":\"01${SL}01${SL}2026\"}" "1 January 2026: two figures each, the year whole"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1924992000 1924992000 1924992000; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
-  "{\"text\":\"01${SL}01${SL}2031\",\"class\":\"r3\"}" "2031: a year ending in 1, its 3 px of air (style.css keeps 18 to the kanji)"
+  "{\"text\":\"01${SL}01${SL}2031\",\"class\":\"r4\"}" "2031: a year ending in 1, its 4 px of air in the regular (style.css keeps 18 to the kanji)"
 k=(月 火 水 木 金 土 日); d=$(kawa-bar day); u=$(date +%u)
 case $u in 1) eq "$d" '{"text":"月","class":"mon"}' ;; 6) eq "$d" '{"text":"土","class":"sat"}' ;; 7) eq "$d" '{"text":"日","class":"sun"}' ;; *) eq "$d" "{\"text\":\"${k[u - 1]}\"}" ;; esac
 # (each weekday in turn: the clock's day stood in for — printf's %(%u)T, kawa-bar's only clock)
@@ -391,16 +391,16 @@ for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
 sys.exit(bad)
 EOF
 
-case_ "the mood's head: the Fedora logo (tools/build-head.py, 32 × 30, the disc 26 across) for both themes, its open frame while quick settings is open, the paper's rows whole, over the tile's fibre"
+case_ "the mood's head: the prompt's Fedora logo (S87.2; tools/build-head.py head-bar, 24 × 30, the disc 16 across) for both themes, its open frame while quick settings is open, the paper's rows whole, over the tile's fibre"
 for th in dark light; do
-  for f in head-32 head-32-open; do
-    eq "$(python3 -I -c 'import struct,sys; d=open(sys.argv[1],"rb").read(); print(*struct.unpack(">II", d[16:24]), d[25])' "$REPO/configs/home/.config/fedokawaii/themes/$th/$f.png")" "32 30 6" "$th/$f.png: 32 × 30 with alpha"
+  for f in head-bar head-bar-open; do
+    eq "$(python3 -I -c 'import struct,sys; d=open(sys.argv[1],"rb").read(); print(*struct.unpack(">II", d[16:24]), d[25])' "$REPO/configs/home/.config/fedokawaii/themes/$th/$f.png")" "24 30 6" "$th/$f.png: 24 × 30 with alpha"
   done
 done
-has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" 'url("../fedokawaii/current/head-32.png")'
-has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" "background-position: 6px 0, 0 0;" "(32 × 30 on the 46 × 30 paper: the disc 10 px in on both sides, the canvas on the paper's rows)"
+has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" 'url("../fedokawaii/current/head-bar.png")'
+has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" "background-position: 5px 0, 0 0;" "(24 × 30 on the 36 × 30 paper: the disc 10 px in on both sides, the canvas on the paper's rows)"
 has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" "color: transparent;" "the emblem's glyph keeps the width, unseen"
-has "$(grep -E '^#custom-menu\.active \{' "$S_")" 'url("../fedokawaii/current/head-32-open.png")'
+has "$(grep -E '^#custom-menu\.active \{' "$S_")" 'url("../fedokawaii/current/head-bar-open.png")'
 
 case_ "quick settings' gear (d4, tools/build-gear.py): still at rest, four poses 40 rows apart while open, stepped (no frame between), both moods"
 for th in dark light; do

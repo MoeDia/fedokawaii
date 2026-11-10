@@ -128,15 +128,18 @@ g = {"__name__": "bi", "__file__": root + "/tools/build-icons.py"}
 exec(compile(src, "build-icons", "exec"), g)
 ic = {i["name"]: i for i in g["parse"](open(root + "/art/icons.txt").read())}
 SUMI = ImageFont.truetype(root + "/configs/home/.local/share/fonts/SumiUI16-Bold.ttf", 16)   # (the bar's words: Bold since sb12)
+SUMIR = ImageFont.truetype(root + "/configs/home/.local/share/fonts/SumiUI16.ttf", 16)        # (the clock's date and time: regular, S87.3)
 # what the bar draws of an icon: its 20 px drawing (art/icons-bar.txt, ink from the pen: no air) where
 # there is one and the module prints its twin, else the icon with its own air
 BAR = {i["name"] for i in g["bar_icons"](g["twins"](g["parse"](open(root + "/art/icons.txt").read())))}
 IL = lambda n: 0 if n in BAR else g["left_air"](ic[n]); IR = lambda n: 0 if n in BAR else g["right_air"](ic[n])
 PAD, PARTS = 10, 18   # (paper to ink in a tile; the clock's parts apart)
-def air(ch):
-    im = Image.new("L", (64, 28)); ImageDraw.Draw(im).text((8, 0), ch, font=SUMI, fill=255)
+def air(ch, face=None):
+    face = face or SUMI
+    im = Image.new("L", (64, 28)); ImageDraw.Draw(im).text((8, 0), ch, font=face, fill=255)
     xs = [x for x in range(64) for y in range(28) if im.getpixel((x, y)) > 128]
-    return min(xs) - 8, int(SUMI.getlength(ch)) - (max(xs) - 8) - 1
+    return min(xs) - 8, int(face.getlength(ch)) - (max(xs) - 8) - 1
+airr = lambda ch: air(ch, SUMIR)
 T = root + "/configs/home/.config/fedokawaii/themes/"
 cfg = re.sub(r"^\s*//.*$", "", open(root + "/configs/home/.config/waybar/config.jsonc").read(), flags=re.M)
 height = int(re.search(r'"height":\s*(\d+)', cfg).group(1)); want("the bar's height", height, 39)
@@ -192,7 +195,7 @@ for sel in ("#custom-layout", "#custom-title"):
 # right the padding is 8 less the last glyph's air (the right slice: the hairline, the shadow)
 L = lambda s, ink: 1 + box(s)[0][3] + ink
 R = lambda s, ink: ink + box(s)[0][1]
-for sel, l, r in (("#custom-torii", IL("torii"), IR("torii")), ("#custom-menu", IL("face"), IR("face")),
+for sel, l, r in (("#custom-torii", IL("torii"), IR("torii")),
                   ("#custom-tag1", IL("ws-1"), IR("ws-1")), ("#custom-tag4", IL("ws-4"), IR("ws-4")),
                   ("#custom-volume", 0, air("%")[1]), ("#custom-mem", 0, air("G")[1]),
                   ("#custom-kb.l0.r1", air("u")[0], air("s")[1]), ("#custom-kb.l0.r1", air("U")[0], air("S")[1]),   # (us, and US with Caps Lock:
@@ -245,6 +248,12 @@ for sel in ("#custom-menu",):
 gp = box("#custom-gear")[3].get("background-position", "").split(",")[0].split()
 want("#custom-gear: the paper → its ink", 1 + px(gp[0]), PAD)
 want("#custom-gear: its rows (10–29)", 5 + px(gp[1]), 10)
+# the head (S87.2): the prompt's 24-column drawing, its disc on columns 4–19, 10 px from the paper either
+# side; the paper set by the unseen face glyph (26 columns) and the padding; the canvas on the paper's rows
+hp = box("#custom-menu")[3].get("background-position", "").split(",")[0].split()
+want("#custom-menu: the paper → the disc", 1 + px(hp[0]) + 4, PAD)
+want("#custom-menu: the disc → the paper's end", (1 + box("#custom-menu")[0][3] + 26 + box("#custom-menu")[0][1]) - (1 + px(hp[0]) + 20), PAD)
+want("#custom-menu: its canvas on the paper's rows", px(hp[1]), 0)
 for sel in ("#custom-tag1", "#focused", "#custom-gear"):
     want(f"→ {sel} (between groups)", gap(sel), 12)
 want("the screen's left edge → the torii's hairline (x 8)", box("#custom-torii")[1][3], 8)
@@ -255,20 +264,23 @@ want("the face's hairline → the screen's right edge (x 1911: 8 px of air, the 
 o = box("#when")[3]
 if "kami-scroll.png" not in o.get("border-image", "") or "5 22 4 22" not in o.get("border-image", ""): bad.append(f"#when: {o.get('border-image')}")
 want("#when's border", box("#when")[2], [5, 22, 4, 22])
-want("the left band → the date's ink: 8, and the 7 the time is longer", 0 + box("#when")[0][3] + box("#custom-date")[0][3] + air("2")[0], PAD + 8)
-want("the time's ink → the right band", air("M")[1] + box("#custom-time")[0][1] + box("#when")[0][1], PAD)
-want("the time 8 px longer than the date (11 figures and letters, 10)", (len("09:14:08 PM") - len("27∕10∕2026")) * int(SUMI.getlength("0")), 8)
+want("the date and the time in the regular (S87.3)", [box(s)[3].get("font-weight") for s in ("#custom-date", "#custom-time")], ["normal", "normal"])
+want("the left band → the date's ink: 8, and the 7 the time is longer", 0 + box("#when")[0][3] + box("#custom-date")[0][3] + airr("2")[0], PAD + 8)
+want("…a 0 or 1 first the same", [airr(c)[0] for c in "01"], [airr("2")[0]] * 2)
+want("the time's ink → the right band", airr("M")[1] + box("#custom-time")[0][1] + box("#when")[0][1], PAD)
+want("the time 8 px longer than the date (11 figures and letters, 10)", (len("09:14:08 PM") - len("27∕10∕2026")) * int(SUMIR.getlength("0")), 8)
+want("the date's ink 8 px shorter than the time's (the kanji on the middle)", (80 - airr("2")[0] - airr("6")[1]) - (88 - airr("0")[0] - airr("M")[1]), -8)
+r4 = box("#custom-date.r4")
+want("2031 (a year ending in 1): the date → the kanji", airr("1")[1] + r4[0][1] + box("#custom-day")[1][3] + box("#custom-day")[0][3] + air("火")[0], PARTS)
+want("…and the date's box as wide as any other year's", r4[0][1] + r4[0][3], box("#custom-date")[0][1] + box("#custom-date")[0][3])
 # each day's kanji: 14 px to the date and to the time (its own air taken back by its class)
 for k, cls in (("火", ""), ("水", ""), ("木", ""), ("金", ""), ("土", ".sat"), ("月", ".mon"), ("日", ".sun")):
     d = box("#custom-day" + cls); al, ar = air(k)
-    want(f"the date → {k}", air("6")[1] + box("#custom-date")[0][1] + d[1][3] + d[0][3] + al, PARTS)
-    want(f"{k} → the time", ar + d[0][1] + box("#custom-time")[0][3] + air("0")[0], PARTS)
-t1 = box("#custom-time.l1")
-want("{kanji} → the time from 10 to 12 o'clock (its 1's air)", air("火")[1] + box("#custom-day")[0][1] + t1[1][3] + t1[0][3] + air("1")[0], PARTS)
-want("…and the time's box as wide as at any other hour", t1[1][3] + t1[0][1], 0)
+    want(f"the date → {k}", airr("6")[1] + box("#custom-date")[0][1] + d[1][3] + d[0][3] + al, PARTS)
+    want(f"{k} → the time", ar + d[0][1] + box("#custom-time")[0][3] + airr("0")[0], PARTS)
 # the wings (while music plays): 14 px to the date and from the time, their columns' air counted
-want("the left wing → the date", IR("eq-0") + box("#custom-wing-left")[0][1] + air("2")[0], PARTS)
-want("the time → the right wing", air("M")[1] + box("#custom-wing-right")[0][3] + IL("eq-0"), PARTS)
+want("the left wing → the date", IR("eq-0") + box("#custom-wing-left")[0][1] + airr("2")[0], PARTS)
+want("the time → the right wing", airr("M")[1] + box("#custom-wing-right")[0][3] + IL("eq-0"), PARTS)
 want("the left band → the left wing's ink", 0 + box("#when")[0][3] + box("#custom-wing-left")[1][3] + IL("eq-0"), PAD + 8)
 want("the right wing's ink → the right band", IR("eq-0") + box("#custom-wing-right")[1][1] + box("#when")[0][1], PAD)
 print("\n".join(bad))

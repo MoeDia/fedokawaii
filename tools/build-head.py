@@ -6,7 +6,9 @@ art/fedora-head.txt, the blood and the light below; one drawing a size, never a 
     python3 tools/build-head.py [--sheet DIR]
 
     art/icons.txt @head-*                     the prompt's glyphs, one ink, 24 × 20 (16 + 8 wide)
-    themes/MOOD/head-32.png, head-32-open.png the bar's end tile, 32 × 30 (the paper's rows), the disc 26 across
+    themes/MOOD/head-bar.png, head-bar-open.png the bar's end tile (S87.2): the prompt's head, one ink, 24 × 30 (the
+                                              paper's rows), its disc on the line's baseline, the blood a descender's depth
+    themes/MOOD/head-32.png, head-32-open.png the bar's earlier head (one switch away), the disc 26 across
     themes/MOOD/head-48.png, head-48-open.png quick settings' masthead
     .local/share/fedokawaii/MOOD/head.six     fetch's picture: the 48 at 6 × 6, 288 × 300, 36 cells × 15 lines
 
@@ -170,6 +172,24 @@ def glyph(mood, state):
     ]
 
 
+def bar_head(mood, state):
+    """the bar's head (the owner, S87.2: smaller, cuter, the prompt's): the prompt's glyph in one ink (the bloody one's
+    lit red, the lighty one's edge blue), its f the tile's own paper; 24 × 30, the paper's rows, the line's on 5–24:
+    the disc's last row on the letters' baseline (the line's row 15), so the blood hangs as deep as a g or a y"""
+    rows = glyph(mood, state)
+    disc = picture(mood, 16, "shut", 24, 20)
+    last = max(y for y in range(20) if any(disc.getpixel((x, y))[3] for x in range(4, 20)) and disc.getpixel((4, y))[3] == 0
+               and sum(1 for x in range(24) if disc.getpixel((x, y))[3]) >= 8)
+    ink = rgba(BLOODY["lit"] if mood == "dark" else LIGHTY["edge"])
+    im = Image.new("RGBA", (24, 30), AIR)
+    dy = 5 + 15 - last
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == "#":
+                im.putpixel((x, y + dy), ink)
+    return im
+
+
 GLYPHS = {"head-bloody": ("dark", "shut"), "head-bloody-run": ("dark", "open"), "head-lighty": ("light", "shut"), "head-lighty-open": ("light", "open")}
 
 
@@ -222,6 +242,7 @@ def write_all():
         d = THEMES / mood
         for suffix, state in (("", "shut"), ("-open", "open")):
             picture(mood, 26, state, 32, 30).save(d / f"head-32{suffix}.png", optimize=True)
+            bar_head(mood, state).save(d / f"head-bar{suffix}.png", optimize=True)
             picture(mood, 40, state, 48, 48).save(d / f"head-48{suffix}.png", optimize=True)
         (SHARE / mood / "head.six").write_text(sixel(fetch_picture(mood)), encoding="ascii")
     write_glyphs()

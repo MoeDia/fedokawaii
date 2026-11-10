@@ -83,17 +83,19 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 }
 #custom-torii { margin-left: 8px; padding-right: 10px; }  /* (its 20 px drawing: ink from the pen, no air) */
 #custom-gear  { margin-left: 11px; }
-#custom-menu  { margin-left: 3px; margin-right: 7px; padding-right: 10px; }    /* (its right hairline on x 1911) */
-/* the mood's head (tools/build-head.py: 32 × 30, the paper's rows; the disc 26 across from its
-   column 3), on the tile's own paper over its fibre: 10 px of paper either side of the disc, the
-   46 px paper set by the emblem's glyph (the disc's 26 columns, from the pen), unseen */
+#custom-menu  { margin-left: 3px; margin-right: 7px; padding-left: 4px; padding-right: 5px; }    /* (its right hairline on x 1911) */
+/* the mood's head, the prompt's own (S87.2; tools/build-head.py head-bar: 24 × 30, the paper's rows, one
+   ink, the f the tile's paper; the disc 16 across from its column 4), on the tile's paper over its fibre:
+   the disc's last row on the letters' baseline (the line's row 15), the blood as deep as a g; 10 px of
+   paper either side of the disc (the lighty's points of light may stand in them), the 36 px paper set
+   by the emblem's glyph (26 columns, unseen) and the padding. The earlier 26 px head: head-32*.png */
 #custom-menu {
-  background-image: url("../fedokawaii/current/head-32.png"), url("../fedokawaii/current/kami-fibre.png");
+  background-image: url("../fedokawaii/current/head-bar.png"), url("../fedokawaii/current/kami-fibre.png");
   background-repeat: no-repeat, repeat;
-  background-position: 6px 0, 0 0;   /* (the disc on the paper's columns 10–35, the canvas on its rows 0–29) */
+  background-position: 5px 0, 0 0;   /* (the disc on the paper's columns 10–25, the canvas on its rows 0–29) */
   color: transparent;
 }
-#custom-menu.active { background-image: url("../fedokawaii/current/head-32-open.png"), url("../fedokawaii/current/kami-fibre.png"); }
+#custom-menu.active { background-image: url("../fedokawaii/current/head-bar-open.png"), url("../fedokawaii/current/kami-fibre.png"); }
 /* quick settings' gear (tools/build-gear.py: 20 × 20 poses 40 rows apart, so the paper's 30 rows only
    ever hold one): at rest still, its hub a rivet; while they are open it turns, a tooth (45°) in four
    poses of 125 ms, its hub the seal's ink — a picture stepped up 40 rows a pose, nothing redrawn
@@ -168,20 +170,25 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   background-repeat: repeat;
   background-clip: padding-box;
   background-origin: padding-box;
-  padding: 0 9px 0 18px;   /* (the paper from the band's edge, none in the picture: 18 and the
-                              date's first figure's column (a 2: none in the bold), 18; at the right 9 and M's: 10) */
+  padding: 0 9px 0 17px;   /* (the paper from the band's edge, none in the picture: 17 and the
+                              date's first figure's column (a 0, 1 or 2: one in the regular), 18; at the right 9 and M's: 10) */
 }
+/* the date and the time one weight lighter than the bar (S87.3): Sumi UI 16 regular, the same 16 px
+   grid, so they read as quiet figures between the kanji and the bands; their air from the regular's
+   own table (width.sh air … r) */
+#custom-date, #custom-time { font-weight: normal; }
 #custom-wing-left, #custom-date, #custom-day, #custom-time, #custom-wing-right {
   padding: 5px 0 5px 0; margin: 0; background: none; border: none;
 }
-#custom-wing-left  { margin-left: -2px; padding-right: 16px; }   /* (its columns' air: 2 px either side) */
+#custom-wing-left  { margin-left: -1px; padding-right: 15px; }   /* (its columns' air: 2 px either side) */
 #custom-date       { padding-right: 17px; }                       /* (the year's last figure: 1 px of air) */
-#custom-date.r3    { padding-left: 2px; padding-right: 15px; }    /* (a year ending in 1: 3 px of air; the 2 go
+#custom-date.r4    { padding-left: 3px; padding-right: 14px; }    /* (a year ending in 1: 4 px of air; the 3 go
                                                                      before the date, the kanji stays on 960) */
-#custom-day        { padding-right: 18px; }                       /* (火 水 木 金: none before, none after) */
-#custom-day.sat    { padding-right: 17px; }                       /* (土: none before, 1 after) */
-#custom-day.mon    { padding-right: 15px; }                       /* (月: 1 before, 3 after) */
-#custom-day.sun    { margin-left: -3px; padding-right: 15px; }    /* (日: 4 before, 3 after) */
+#custom-day        { padding-right: 17px; }                       /* (火 水 木 金: none before, none after; the
+                                                                     hour's first figure, 0 or 1: one in the regular) */
+#custom-day.sat    { padding-right: 16px; }                       /* (土: none before, 1 after) */
+#custom-day.mon    { padding-right: 14px; }                       /* (月: 1 before, 3 after) */
+#custom-day.sun    { margin-left: -3px; padding-right: 14px; }    /* (日: 4 before, 3 after) */
 #custom-wing-right { padding-left: 15px; margin-right: -1px; }    /* (M's air and the column's; its last
                                                                      column's 2 px of air, not M's 1) */
 
@@ -239,7 +246,6 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-date { color: @text; }
 #custom-day  { color: @accent-text; }
 #custom-time { color: @strong; }
-#custom-time.l1 { margin-left: -1px; padding-right: 1px; }   /* (an hour from 10 to 12: a 1 has a column of air before its ink, a 0 none) */
 
 /* ── lit: under the pointer, and open — asagi, at once, whatever its ink at rest ───── */
 .tag:hover, #custom-layout:hover, #custom-nowplaying:hover, #custom-timer:hover,

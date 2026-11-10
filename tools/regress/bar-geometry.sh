@@ -6,7 +6,8 @@
 #   · the outer tiles' hairlines on x 8 and x 1911; 4 px hairline to hairline within a group,
 #     12 between groups (the shadow's column in the gap)
 #   · 10 px from the paper's edge to the ink, both sides, in every tile (the gear's odd pixel on
-#     its right); the ink on the line's rows (10–29); the head (a picture) centred on the paper
+#     its right); the ink on the line's rows (10–29); the head (a picture) centred on the paper (the
+#     lighty's points of light 2 px either way)
 #   · the workspace you are on: its seal 26 px across, rows 7–32, 5 px of paper either side, its
 #     numeral (16 wide) 10 px from the paper either side: the two centred on each other
 #   · the clock: a scroll between two rods; the day's kanji on x 960 (its ink's centre within half
@@ -44,8 +45,12 @@ for th in dark light; do
       [[ ${nl:-} == 10 && ${nr:-} == 10 ]] || no "the seal's numeral at $a: ${nl:-?}/${nr:-?} px from the paper (want 10, 10)"
       continue
     fi
-    if [[ "tile $a $b " == "$(cut -d' ' -f1-3 <<<"$last") " ]]; then   # (the head: a picture, its own art: on the paper's rows, centred — its odd pixel of air at the right)
-      ((r0 >= 5 && r1 <= 34 && (r == l || r == l + 1))) || no "the head at $a: $l/$r px from the paper, rows $r0–$r1 (want centred)"
+    if [[ "tile $a $b " == "$(cut -d' ' -f1-3 <<<"$last") " ]]; then   # (the head: a picture, its own art: on the paper's rows; the bloody one
+      # centred (its odd pixel of air at the right), the lighty's points of light, the prompt's, may stand 2 px further one
+      # side, never nearer than 6 to the paper — its disc 10 and 10: tests/static/test_bargaps.sh, S87.2)
+      lit=0; [[ $th == light ]] && lit=1
+      ((r0 >= 5 && r1 <= 34 && (r == l || r == l + 1 || (lit && l >= 6 && r >= 6 && l - r <= 2 && r - l <= 2)))) \
+        || no "the head at $a: $l/$r px from the paper, rows $r0–$r1 (want centred)"
       continue
     fi
     if [[ "tile $a $b " == "$(cut -d' ' -f1-3 <<<"$gear") " ]]; then   # (the gear: 16 columns, 10 to the left, the odd pixel to the right)

@@ -214,7 +214,7 @@ screen and the bar's paper share one rhythm.
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
 | emblem | 16 × 16 | — | the bar's torii and workspace stamp (glyphs) |
-| face | 18 × 18 | — | quick settings' face on the bar's end tile: a picture in four inks (sumi, ivory, gold, lacquer — tools/build-themes.py FACES), a pixel of paper above and below, the odd pixel of air right |
+| face | 24 × 30 | — | quick settings' head on the bar's end tile (S87.2): the prompt's Fedora head, one ink (bloody `eb5324`, lighty `3f7ea8`), its f the tile's paper; the disc 16 across, its last row on the letters' baseline, the blood as deep as a descender; 10 px of paper either side of the disc (tools/build-head.py head-bar) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
 | right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
 | edge | 2 | — | the cursor's: the seal's red at the band's left |
@@ -617,7 +617,7 @@ the tiles of a group, 12 px between groups.
 | the torii (the launcher) | on a vermilion tile (`accent`), its emblem in `text_on_accent` |
 | a workspace | a tile each, its numeral (10 × 10) `faint` when empty, `text` holding windows; the one you are on: the stamp, its numeral Black; one asking for you `asagi` |
 | the layout and the title | one tile: the layout's mark (an icon alone) `muted`, the window's name `text` |
-| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen: the date `DD/MM/YYYY` in `text` with slashes of our own in `accent_text` (`art/signs.txt`), the day's kanji `accent_text` exactly on the screen's centre line, the time `strong`; 18 px between them, 10 to the bands, the shorter side padded so the kanji stays centred |
+| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen: the date `DD/MM/YYYY` in `text` with slashes of our own in `accent_text` (`art/signs.txt`), the day's kanji `accent_text` exactly on the screen's centre line, the time `strong`; the date and the time in Sumi UI 16 regular, one weight lighter than the bar's bold (S87.3); 18 px between them, 10 to the bands, the shorter side padded so the kanji stays centred |
 | the music's wings | while something plays, inside the scroll either side of the clock: 8 columns a side (2 px wide, 4 apart, 1–10 px tall on the capitals' rows), the lowest notes nearest the clock; inked by height from `accent_lo` to `accent` — our red, rising |
 | what plays | the first tile on the right: its icon moving (§13: a television with its antenna for a video, the cassette for sound), the title `text`, a red rule (1 × 10 px, `accent_text`, on the capitals' rows, 8 px either side), the channel or episode `faint`; paused: still, the title `muted` |
 | the keyboard | `us` in `accent_text`, `ar` in `blue` — capitals while Caps Lock is on (dwl's `kbcaps`); a click switches |
