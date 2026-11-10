@@ -5342,3 +5342,4 @@ r28-note-s67d6c8: NM connectivity check off ([connectivity] enabled=false, lib/n
 r28-note-s67d6c10: dbus-broker eavesdropping notice has a known-messages row; source /usr/share/dbus-1/session.conf (dbus-common-1.16.2) lines 31/33, read 10 Nov 20:25; verified: row present, test_release failure unchanged (s67d6c11)
 r28-s67d6c9 (A2) Tue 10 Nov 20:35: cfg80211 loaded by nl80211 netlink-family autoload (modinfo -F alias cfg80211); setup.sh writes /etc/modprobe.d/fedokawaii-nl80211.conf (install … /bin/true; checked with modprobe -C -n -v); tests/installer/test_setup.sh 242 passed. Not applied to the PC (round 28).
 r28-note-s67d6c9: test_net 3 verify cases fixed (stand-in masks avahi units), test_net 213 pass 20:37; installer area re-run in unit r28-s67d6c9-inst
+r28-s67d6c11: docs/known-messages.md and docs/software-facts.md no longer name Fedora 44 (the PC's release); verified: bash tests/static/test_release.sh 5 passed, 0 failed (Tue 10 Nov 20:37).

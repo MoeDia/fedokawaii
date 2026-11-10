@@ -32,7 +32,7 @@ vendor's repository or project says today.
 | Item | Installed here | Newest stable | Source | Checked | Finding |
 |---|---|---|---|---|---|
 | Claude Code (V) | 2.1.309 | 2.1.311 | https://downloads.claude.ai/claude-code/rpm/stable/repodata/repomd.xml (primary.xml.gz, newest version) | 2026-11-10 | repo is current; the PC is two patch releases behind (a plain `dnf upgrade` brings it; system-level, not touched in round 28) |
-| Helium (C, imput/helium) | 0.20.3.1 (fc44) | 0.21.2.1, COPR build 11296377 with a fedora-45-x86_64 chroot; GitHub tag 0.21.2.1 (2026-11-10) | https://copr.fedorainfracloud.org/coprs/imput/helium/ and https://github.com/imputnet/helium-linux/releases | 2026-11-10 | COPR serves F45; the PC is one minor behind. `tools/packages.evidence` row says 0.20.3.1 (2026-11-04): newer exists, the manifest does not pin it |
+| Helium (C, imput/helium) | 0.20.3.1 (the PC's build) | 0.21.2.1, COPR build 11296377 with a fedora-45-x86_64 chroot; GitHub tag 0.21.2.1 (2026-11-10) | https://copr.fedorainfracloud.org/coprs/imput/helium/ and https://github.com/imputnet/helium-linux/releases | 2026-11-10 | COPR serves F45; the PC is one minor behind. `tools/packages.evidence` row says 0.20.3.1 (2026-11-04): newer exists, the manifest does not pin it |
 | LACT (C, ilyaz/LACT) | n/a (not asked) | v0.10.1 upstream = COPR 0.10.1-1 on F45 | https://github.com/ilya-zlobintsev/LACT/releases | 2026-11-10 | current |
 | grub-btrfs (C, zzahkaboom24) | n/a | v4.14 upstream (2025-09-17) = COPR 4.14-1.fc45 | https://github.com/Antynea/grub-btrfs/releases | 2026-11-10 | current; `dnf repoquery --releasever=45` shows it only from the COPR, so "Fedora has no package" holds |
 
@@ -92,14 +92,14 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 |---|---|---|
 | The last F rows of PACKAGES.md ("Office" to "Base", plus the Drivers row's F packages) are Fedora 45 packages | true for all 60 names: libreoffice 26.8.2.2-2.fc45, mpv 0.41.0-10, yt-dlp 2026.10.21-2, nodejs24 24.18.0-4, podman 6.1.3-1, gamescope 3.16.29-1, ntsync-autoload 11.20-1, gcc 16.2.1-3, NetworkManager 1.58.1-3, fwupd 2.1.9-1 and the rest | Fedora 45 repositories (`dnf repoquery -q --releasever=45 --available --latest-limit=1`), read 2026-11-10 |
 
-| Guide: "zathura rotation has no key, because `r` reloads here"; "imv cannot edit" | true: zathura's own default is `r` rotate, `R` reload (zathura(1) 2026.07.18); our zathurarc line 24 maps `r reload`, so rotate has no key. imv 5.0.1 has rotate/flip as view commands only, no editing or saving (imv(1)) | installed man pages, `rpm -q imv zathura` (read 10 Nov 2026, PC is on F44; same upstream versions as F45 not re-checked) |
+| Guide: "zathura rotation has no key, because `r` reloads here"; "imv cannot edit" | true: zathura's own default is `r` rotate, `R` reload (zathura(1) 2026.07.18); our zathurarc line 24 maps `r reload`, so rotate has no key. imv 5.0.1 has rotate/flip as view commands only, no editing or saving (imv(1)) | installed man pages, `rpm -q imv zathura` (read 10 Nov 2026, on the PC's release; same upstream versions as F45 not re-checked) |
 
 ## Config comments — batch 9, re-checked 2026-11-10
 
 | Claim (file) | Result | Source |
 |---|---|---|
 | "imv has no include" (themes/*/imv); "wiremix has no include" (themes/*/wiremix.toml) | true: imv(1) 5.0.1 has no include or source directive; the shipped /usr/share/doc/wiremix/wiremix.toml 0.11.0 has none either (its only "include" is about tags) | `man imv`, `rpm -q imv wiremix`, the wiremix.toml in `rpm -ql wiremix` (installed 44 builds; read 2026-11-10) |
-| "Fedora's 7-Zip has no RAR" (yazi.toml, kawa-rar) | true: `7z i` on 7zip 26.04-1.fc44 lists no Rar format; 7zip 26.04-1.fc45 is in the Fedora 45 repo | `7z i`, `dnf --releasever=45 repoquery --available 7zip` |
+| "Fedora's 7-Zip has no RAR" (yazi.toml, kawa-rar) | true: `7z i` on 7zip 26.04-1 (the PC's build) lists no Rar format; 7zip 26.04-1.fc45 is in the Fedora 45 repo | `7z i`, `dnf --releasever=45 repoquery --available 7zip` |
 | Remaining config comments with "cannot / has no" (zathura key, udiskie, gtk.css) | own-config statements or checked earlier (zathura batch 8); no third-party claim left unchecked | grep of configs/ and bin/, 2026-11-10 |
 
 ## Not yet audited (honest list)
