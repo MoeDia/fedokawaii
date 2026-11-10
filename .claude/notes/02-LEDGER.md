@@ -5308,3 +5308,4 @@ r28-note-s48g7: batch 7, the last F rows of PACKAGES.md (60 packages) all presen
 r28-note-s48g-9	done	2026-11-10	S48.2 batch 9: config comments (imv/wiremix no include, 7-Zip no RAR) checked against man, shipped docs, 7z i, dnf F45; rows in docs/software-facts.md
 r28-m01-note: m01 parked behind t03; t03 install+verify 276 checks pass, RED only for 12 unknown log lines (read from ~/VM/iso/vm/r27-iso-t03/run/messages.txt, 10 Nov 16:08).
 r28-t03	done	2026-11-10	final ISO VM install: 276 checks pass; 11 of 12 log lines classified in docs/known-messages.md (boot-messages.py rerun on messages.txt: only mako line left, s67d6b); desktop.png clean. Lessons/update button: t03c
+r28-t03c	done	2026-11-10	lessons text (day 1 of 58, rc 0) and update button in the ISO VM: sudo fedokawaii update EXIT=0, 277 checks pass, no failures in the log
