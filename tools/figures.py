@@ -5,12 +5,12 @@ under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
-  app-visidata app-wiremix)
+  app-visidata app-wiremix app-bluetui)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 A warm window (clipboard, notes), the books (books.png dark, books-add.png light: Ctrl+A) and the wallpaper
 picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
-A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix) is cut where it differs from the ground."""
+A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground."""
 import os
 import sys
 
@@ -103,6 +103,8 @@ for n in names:
     elif n == "wallpaper-picker":
         im = pair(cut("dark", "wallpaper", "base"), cut("light", "wallpaper", "base"), shot("dark", "base").getpixel((960, 1000)))
     elif n == "app-visidata":
+        im = pair(floating("dark", n), floating("light", n), shot("dark", n).getpixel((960, 1070)))
+    elif n == "app-bluetui":
         im = pair(floating("dark", n), floating("light", n), shot("dark", n).getpixel((960, 1070)))
     elif n == "app-wiremix":
         im = stack([floating("dark", n), floating("light", n)], shot("dark", n).getpixel((960, 1070)))

@@ -387,3 +387,4 @@ they break.
 | r28-s61e6b3 | the warm windows' pictures (clipboard, notes) in docs/figures, both themes, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6b4 | the books and wallpaper-picker pictures in docs/figures (dark beside light), put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6b5 | the visidata and wiremix pictures in docs/figures (both themes), floating terminals cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
+| r28-s61e6b6 | the bluetui picture in docs/figures (dark beside light, a stand-in BlueZ on a private bus), cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
