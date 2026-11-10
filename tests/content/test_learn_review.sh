@@ -31,6 +31,9 @@ rm "$ST/reviews"; pty 118x40 r ' ' n >/dev/null; has "$(cat "$ST/reviews")" "std
 case_ "the map lists every lesson with its state; the week page names the rank and the science"
 s=$(pty 118x40 m '!dump' | screens); has "$s" "concept map"; has "$s" "practising"; has "$s" "done"
 s=$(pty 118x40 w '!dump' | screens); has "$s" "this week"; has "$s" "yellow belt"; has "$s" "Cepeda"
+case_ "S90.4: the week as seven framed days, today's stamped; the belts' ladder; the badges and the next; the room's today card"
+has "$s" " of 7 days"; has "$s" "┌───┬───┬───┬───┬───┬───┬───┐"; has "$s" "to the orange belt"; has "$s" "next"
+s=$(pty 118x40 '!dump' | screens); has "$s" "today"; has "$s" "┌──────"
 
 case_ "the explain-it-back note: made for a lesson done, never over his words, none for one not done"
 rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 l e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"

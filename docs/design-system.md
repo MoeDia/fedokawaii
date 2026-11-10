@@ -558,6 +558,12 @@ content, inside its margin of one cell:
   the pane, 50 as Super+U's: the lesson's **Heading**, its **Facts** (part, takes, check, stamped, needs), the idea's first
   paragraph when it fits whole, its stamp or the ring waiting for it, and at the pane's foot three **Meters** (system,
   coding, days) and what is left; narrower, the days' Meter alone. No streak, no score: a day missed costs nothing.
+  **The room** (`kawa-learn`'s first screen): under its **Heading**, **Today** — a frame `edge2` spanning the cursor's row,
+  `today` `strong` beside the seal, the day's pair as seals (stamped `accent_text`, waiting `faint`) and the time on the right, the
+  lesson's name `strong` bold, its idea's first sentence `muted` when two lines hold it whole; a window too short for it and the
+  rows, no frame. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
+  `strong`), the counts `muted`; the belts as a ladder of segments lit to his, what the next asks; the badges as stars (won
+  `accent_text`, to come `edge2`) and the next one to win.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as
   you have read, `edge2` the rest, `day 4` `muted`), a row of paper that never scrolls, the idea, then `exercise` and
   `check` as **Headings** with their icons, a row of paper, the screen's own keys (`enter  answer it`, `enter  run it`,

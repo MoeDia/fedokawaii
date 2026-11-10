@@ -142,6 +142,12 @@ def look_back(done, reviews, today):
             "right": sum(1 for r in week if r[2]), "wrong": sum(1 for r in week if not r[2]), "days": len(mine)}
 
 
+def week(done, reviews, today):
+    """the seven days ending today, oldest first: [(date, a lesson stamped or a card answered that day)]"""
+    mine = set(done.values()) | {r[0] for r in reviews}
+    days = [(day(today) - datetime.timedelta(days=k)).isoformat() for k in range(6, -1, -1)]
+    return [(d, d in mine) for d in days]
+
 if __name__ == "__main__":
     folder, record, today = sys.argv[1:4]
     deck = cards(lessons.load(folder))

@@ -63,6 +63,7 @@ SEAL_ROWS = 3       # the stamp at a lesson's end: its terminal rows (a 56 px se
 SEAL_COLS = 8
 MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks for more
 ROOM_W = 60         # the room's list at most
+TODAY_ROWS = 7      # the room's today at most: frame, head, gap, name, two lines of its idea, frame
 PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
          "progress": "p", "badges": "b", "map": "m", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
 ASIDES = ("review", "map", "about", "badges", "progress")   # the room's parts drawn as a page of rows
@@ -1848,14 +1849,18 @@ class App:
         self.heading_row(put, 1, x0, w, "MORTARBOARD", "learning", f"day {min(done + 1, total)} of {total}")
         self.hits = {}
         rooms = self.rooms()
-        # (rows 3 to the foot's row less one; short of them, the foot goes, then the list scrolls
-        # to keep the cursor's row: never a row over another)
-        fit = rows - 3 - (2 if rows - 5 >= len(rooms) else 0)
+        # (today's step in its frame above the rows when the window holds both whole; then rows 3
+        # to the foot's row less one; short of them, the foot goes, then the list scrolls to keep
+        # the cursor's row: never a row over another)
+        top = 3
+        if rows - 5 - TODAY_ROWS - 1 >= len(rooms) and w >= 30:
+            top += self.today_card(put, top, x0, w) + 1
+        fit = rows - top - (2 if rows - top - 2 >= len(rooms) else 0)
         first = min(max(0, self.at - fit + 1), max(0, len(rooms) - fit))
         for i, (key, icon, name, value) in enumerate(rooms):
             if not first <= i < first + fit:
                 continue
-            r = 3 + i - first
+            r = top + i - first
             self.hits[r] = i
             room = w - 9 - cols(name) - 3
             # (the value, cut at a word to what is left; nothing in its place)
@@ -1873,6 +1878,42 @@ class App:
             put(rows - 2, x0, foot)
         self.term.write("\x1b[?1000;1003;1006l")
         self.show([ansi(x) for x in lines], None, False, "\x1b[?25l")
+
+    def today_card(self, put, r, x0, w):
+        """today's one step, big, in a frame (§7 Today): the day's pair as seals, one stamped for each
+        lesson done, and how long; the name strong and bold; its idea's first sentence when two lines
+        hold it whole. The frame spans the cursor's row, x0 - 1 to x0 + w; its rows, returned"""
+        c = self.course
+        n = c.next_lesson()
+        show = c.place()[0]
+        pair = lessons.ids(show) if show else []
+        inner = w
+        edge = [("\u2502", EDGE2)]
+
+        def row(k, runs):
+            pad = " " * max(0, inner - 2 - run_cols(runs))
+            put(r + k, x0 - 1, edge + [("  ", "")] + runs + [(pad, ""), ("\u2502", EDGE2)])
+
+        put(r, x0 - 1, [("\u250c" + "\u2500" * inner + "\u2510", EDGE2)])
+        marks = [(self.icon("SEAL") if lid in c.done else self.icon("BOX_OFF"), ACCENT_TEXT if lid in c.done else FAINT)
+                 for lid in pair]
+        marks = [m for mk in marks for m in (mk, (" ", ""))][:-1]
+        head = [(self.icon("SEAL"), ACCENT_TEXT), ("  ", ""), ("today", STRONG)]
+        tail = marks + ([("   ", ""), (how_long(n["minutes"]), MUTED)] if n else [])
+        row(1, head + [(" " * max(1, inner - 4 - run_cols(head) - run_cols(tail)), "")] + tail)
+        row(2, [])
+        title = n["title"] if n else "today's pair is done"
+        row(3, [(plain(wrap([(title, "")], inner - 4)[0]), mix(STRONG, "1"))])
+        idea = []
+        if n:
+            para = " ".join(n["idea"].split("\n\n")[0].split("\n"))
+            first = re.split(r"(?<=[.!?:])\s", para)[0]
+            idea = wrap([(t, MUTED) for t, _ in inline(first)], inner - 4) if "```" not in first else []
+            idea = idea if len(idea) <= 2 else []
+        for k, ln in enumerate(idea):
+            row(4 + k, ln)
+        put(r + 4 + len(idea), x0 - 1, [("\u2514" + "\u2500" * inner + "\u2518", EDGE2)])
+        return 5 + len(idea)
 
     def key_home(self, k):
         if isinstance(k, tuple):
@@ -1997,18 +2038,47 @@ class App:
                      [], [("left", STRONG)], [(how_long(c.left()), "")]]
             d, t = self.lessons_done()
             return ("USAGE", "progress", f"{d} of {t} lessons", body)
-        wk = review.look_back(c.done, rows, time.strftime("%Y-%m-%d"))
+        today = time.strftime("%Y-%m-%d")
+        wk = review.look_back(c.done, rows, today)
         belt, pts = review.rank(c.done, rows)
-        body = [[("this week", STRONG)],
-                [(f"{wk['lessons']} lessons  ·  {wk['right']} right  ·  {wk['wrong']} to see again  ·  {wk['days']} of 7 days", "")], [],
-                [("rank", STRONG)], [(f"{belt}, {pts} points: a lesson five, a right answer one. It only grows.", "")], [],
-                [("why it works", STRONG)]]
+        body = self.week_cal(review.week(c.done, rows, today), today) + [[],
+                [(f"{wk['lessons']} lessons  ·  {wk['right']} right  ·  {wk['wrong']} to see again", MUTED)], [],
+                [("belt", STRONG)]]
+        # (the belts as a ladder of segments, one a belt, lit to his; then what the next asks)
+        at = [name for _, name in review.RANKS].index(belt)
+        nxt = review.RANKS[at + 1] if at + 1 < len(review.RANKS) else None
+        body.append([(self.icon("READ") * (at + 1), ACCENT_TEXT), (self.icon("READ_OFF") * (len(review.RANKS) - at - 1), EDGE2),
+                     ("\u00a0\u00a0", ""), (belt, ""),
+                     (f"\u00a0\u00a0{pts} points" + (f", {nxt[0] - pts} to the {nxt[1]}" if nxt else ""), MUTED)])
+        body += [[("a lesson five points, a right answer one. It only grows.", FAINT)], [], [("badges", STRONG)]]
+        bs = self.badges()
+        got = sum(1 for _, far, asks in bs if far >= asks)
+        stars = []
+        for _, far, asks in bs:
+            stars += [(self.icon("STAR"), ACCENT_TEXT if far >= asks else EDGE2), ("\u00a0", "")]
+        body.append(stars + [("\u00a0", ""), (f"{got} of {len(bs)}", MUTED)])
+        ahead = next(((name, far, asks) for name, far, asks in bs if far < asks), None)
+        if ahead:
+            body.append([("next\u00a0\u00a0", FAINT), (ahead[0], "")] + ([(f"\u00a0\u00a0{ahead[1]} of {ahead[2]}", MUTED)] if ahead[2] > 1 else []))
+        body += [[], [("why it works", STRONG)]]
         for t in ("Worked examples first (Sweller and Cooper, 1985).",
                   "Asking yourself beats rereading (Roediger and Karpicke, 2006).",
                   "Review after 1, 3, 7, 14 days (Cepeda and others, 2006).",
                   "Words and pictures together (Mayer, Multimedia Learning)."):
             body += wrap([("· " + t, MUTED)], w)
-        return ("MORTARBOARD", "this week", "", body)
+        return ("CALENDAR", "this week", f"{wk['days']} of 7 days", body)
+
+    def week_cal(self, days, today):
+        """the week as a strip of seven framed cells (§7 Week): a day he studied stamped with the seal,
+        `accent_text`; the others empty; under each its day's letter, today's `strong`"""
+        top = "\u250c" + "\u252c".join("\u2500" * 3 for _ in days) + "\u2510"
+        bot = "\u2514" + "\u2534".join("\u2500" * 3 for _ in days) + "\u2518"
+        mid, names = [("\u2502", EDGE2)], [("\u00a0", "")]
+        for d, lit in days:
+            mid += [("\u00a0", ""), (self.icon("SEAL") if lit else "\u00a0", ACCENT_TEXT), ("\u00a0", ""), ("\u2502", EDGE2)]
+            wd = time.strftime("%a", time.strptime(d, "%Y-%m-%d")).lower()[0]
+            names += [("\u00a0", ""), (wd, STRONG if d == today else FAINT), ("\u00a0\u00a0", "")]
+        return [[(top, EDGE2)], mid, [(bot, EDGE2)], names]
 
     def draw_aside(self):
         rows, w = self.term.rows, max(1, min(MEASURE, self.term.cols - 4))
