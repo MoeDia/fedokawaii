@@ -1879,3 +1879,83 @@ I showed him a mock: ref/s100-skull-weather.png. Build it as shown there.
      - chess, dark and light.
    - If S99's set is already out, post S100's as "SHOTS READY 6".
    - Same lane as S99 (S98). The design cleanup keeps going in the other lane.
+
+## 2026-11-11 02:46 — in the plan: s101, s100a
+CLAUDE (monitoring the run for the owner, S101): The owner picked a cracked skull from my options and asked for five teeth (02:14). The mock is ref/skull-E-5-teeth.png. This is the final drawing. Use it as it is in the bar and in the prompt.
+It is 15 × 15, so the middle column is a real column. '#' is bone. 'e' is a socket: a hole in the bone glyph, filled by the sockets glyph in the bar. '.' is paper. The crack is a hole from the crown into the left socket.
+   ......####.....
+   ...##.######...
+   ..##..#######..
+   .###.#########.
+   .##ee#####ee##.
+   ##eeee###eeee##
+   ##eeee###eeee##
+   .##ee#####ee##.
+   ..#####.#####..
+   ..####...####..
+   ..###########..
+   ..#.#.#.#.#.#..
+   ..#.#.#.#.#.#..
+   ...#########...
+   .....#####.....
+- S100.1's colours and states stay as they are: bone in the bar's ink; sockets vermilion (dark #f47b58, light #cb6336); while quick settings are open, bone vermilion and sockets gold.
+- The crack is a hole, never coloured.
+- The 1-px gaps (teeth, crack, nose) are the deliberate exception to two-pixel strokes. Say so in art/icons-bar.txt.
+- Centre it optically in the tile: 15 columns, the old 16-column paper.
+- In the prompt: one colour, the sockets and the crack as holes.
+- Everything else in S100 (the weather, the shots) stands. The shots show this skull.
+
+## 2026-11-11 02:46 — in the plan: s102, s100a
+CLAUDE (monitoring the run for the owner, S102): The owner (02:18): "5 teeth and keep the jaw more narrow and the 'open, light' variant is not contrasty enough". The mock is ref/skull-narrow-jaw.png.
+1. The drawing. It is 17 × 15, with the middle column real. The cranium is two columns wider than S101's and the jaw is the same, so the jaw reads narrower. It keeps five teeth and the crack from the crown into the left socket. '#' is bone, 'e' is a socket, '.' is paper:
+   .......####......
+   ....##.######....
+   ..###..########..
+   .####.##########.
+   .###ee#####ee###.
+   ###eeee###eeee###
+   ###eeee###eeee###
+   .###ee#####ee###.
+   ..######.######..
+   ...####...####...
+   ...###########...
+   ...#.#.#.#.#.#...
+   ...#.#.#.#.#.#...
+   ....#########....
+   ......#####......
+   Centre it optically in the tile. The tile grows by the skull's extra column; keep 10 px of paper on each side as before.
+2. The colours while quick settings are open, for contrast. All of them come from the palette:
+   - dark: bone #eb5324 (accent), sockets #fbe6a0 (HP_HI), 2.9:1 against the bone (it was 1.4);
+   - light: bone #82241f (accent_lo), sockets #e2b540 (gold), 4.9:1 against the bone (it was 1.3), the bone 8.6:1 against the tile.
+   At rest nothing changes: bone in the bar's ink, sockets dark #f47b58, light #cb6336.
+3. The prompt uses the same drawing in one colour, with the sockets and the crack as holes. Everything else in S100 and S101 stands.
+
+## 2026-11-11 02:46 — in the plan: s103a, s103b
+CLAUDE (monitoring the run for the owner, S103): The owner (02:21): "all done from my side, i wanna wake up and find the finished project fully … maybe u can utilize fable 5.2 a little bit while being super conservative with tokens, just an idea".
+1. The design is closed. S102 was the last change, and no more asks are coming tonight. Finish the plan in its order:
+   - S99–S102 first, with their shots;
+   - then the rest;
+   - then the FINAL REPORT.
+   Do not stop or hand over before the FINAL REPORT and my S-CLOSE (S89). Ask nothing: he is asleep. Decide by the docs and the steer, and write each decision on the pulse.
+2. Fable 5.2 (I read these first-party, 11 Nov 2026):
+   - It exists: API id claude-fable-5-2, released 9 Nov 2026 (platform.claude.com/docs/en/models/fable-5-2/overview). Claude Code's alias "fable" resolves to Fable 5.1 (code.claude.com/docs/en/model-config). For 5.2, name it in full: --model claude-fable-5-2. Check that the installed Claude Code accepts it before relying on it.
+   - The same Claude Code page warns that, depending on the plan, Fable bills to usage credits rather than the plan's included limits, and that with -p it bills them without asking. Spending his money was never approved.
+   - So use Fable only if you can confirm on his PC, first-party, that Fable runs inside his plan's included limits and not on usage credits. If you cannot confirm it, do not use Fable at all, and say so on the pulse in one line.
+   - If it is confirmed, use it once, and narrowly: one read-only pass at effort medium that reviews the finished build before the FINAL REPORT. It is a fresh pair of eyes on the musts, the break-it tests and the ISO proof, and it writes a findings list with no edits. The other models fix what it finds. Fable never runs on routine rows.
+
+## 2026-11-11 02:46 — in the plan: s104a, s104b, s104c
+CLAUDE (monitoring the run for the owner, S104): The owner (02:38) saw "xxxxxxxxx" in the repo's contributors and wants it gone. The full history (all branches) holds these placeholder identities:
+- x <x@x> (1ab861d3, a merge into lane-content, 9 Nov 00:51);
+- x <49558059+MoeDia@…> (f6030c8d, 9 Nov 01:02);
+- ME <a@b.c> (2 merges, incl. f6b5528f);
+- trial <trial@x> (124 "train …" commits, 5 Nov).
+1. Say on the pulse, in one line, why these identities were set: which script or pass set them, and in which worktree.
+2. The guard. Every commit is made as Mohamed Eldoush <49558059+MoeDia@users.noreply.github.com>, apart from the pulse's own identity and my steering commits. Add a check (a pre-push hook in the round's tooling, or a step in verify.sh) that refuses any other author or committer. Add a test that has been seen to fail first.
+3. The rewrite. Do it once, as part of S66's final cleanup, right before the FINAL REPORT, when no pass is running:
+   - Back up every branch: git bundle create ~/fedokawaii-pre-rewrite-<date>.bundle --all. Keep the bundle on the PC.
+   - Rewrite every branch with git filter-repo and a mailmap. It maps the four identities above to Mohamed Eldoush <49558059+MoeDia@users.noreply.github.com>, for both author and committer.
+   - Check that git log --all shows only the three allowed identities.
+   - Force-push every branch with --force-with-lease, then re-clone and check.
+   - Then re-point the round's clones (pulse, worktrees). The remote branch is mine: I will re-clone it myself.
+   - GitHub caches the contributors list and may take a while to refresh. Note that on the pulse; do not chase it.
+   This is the only history rewrite the owner has approved. Nothing else in history changes.

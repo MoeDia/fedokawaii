@@ -71,6 +71,9 @@ def colors_sh(m, p):
     lines.append(f"C_HP={hp[0]}   # tairyoku, a meter's fill")
     lines.append(f"C_HP_HI={hp[1]}   # tairyoku, its front column")
     lines.append(f"C_MAUVE={MAUVE[m]}   # the clock's AM/PM (S91.6)")
+    lines.append(f"C_SOCKET={SOCKET[m]}   # the skull's sockets at rest (S100)")
+    lines.append(f"C_SOCKET_LIT={SOCKET_LIT[m]}   # the skull's sockets while quick settings are open (S102)")
+    lines.append(f"C_GOLD={GOLD[m]}   # the lanterns' gold: the sun (S100)")
     wing = " ".join(_mixc(p["accent_lo"], p["accent"], i / 9) for i in range(10))
     lines.append(f'C_WING="{wing}"   # the music meter (the clock\'s wings): 1 … 10 px, accent_lo rising to accent')
     lines.append(f'C_ANSI="{" ".join(ansi(p))}"   # the 16 terminal colours (theme.sh: console palette)')
@@ -81,6 +84,14 @@ def colors_sh(m, p):
 # own token (no word of the palette is one); APCA Lc on the bar's tile, measured by tools/contrast.py's apca()
 # on 10 Nov 2026: dark d0aed0 on 25201a 62.1, light 845a8e on f9f5de 70.8 (a label's 60, design-system §1)
 MAUVE = {"dark": "d0aed0", "light": "845a8e"}
+# the bar's skull (S100, S102, the owner's mocks ref/s100-skull-weather.png, ref/skull-narrow-jaw.png): its sockets
+# vermilion at rest (light not a84222: too close to the light ink); while quick settings are open the bone
+# SKULL_LIT and the sockets SOCKET_LIT, for contrast (S102: the sockets 2.9 : 1 on the dark bone, 4.9 : 1 on the light,
+# the light bone 8.6 : 1 on the tile), every one a colour of the palette; GOLD the lanterns' (the sun, S100)
+SOCKET = {"dark": "f47b58", "light": "cb6336"}
+SOCKET_LIT = {"dark": "fbe6a0", "light": "e2b540"}
+SKULL_LIT = {"dark": "eb5324", "light": "82241f"}
+GOLD = {"dark": "e2b540", "light": "986f2d"}
 
 
 def waybar_css(m, p):
@@ -92,6 +103,7 @@ def waybar_css(m, p):
             ("strong", p["strong"]), ("accent-text", p["accent_text"]), ("strong-on-accent", p["text_on_accent"]),
             ("asagi", p["asagi"]), ("blue", p["blue"]),                  # (blue: the keyboard's AR)
             ("mauve", MAUVE[m]),                                          # (the clock's AM/PM)
+            ("skull-lit", SKULL_LIT[m]),                                  # (the skull while quick settings are open)
             ("tile", TILE[m]), ("kami-red", KAMI[m]["red"]), ("kami-red-lit", p["accent_hi"]),
             ("seal-ink", P["dark"]["lo"])]   # (the numeral on the seal: Wada's Black, both themes)
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]
@@ -1589,9 +1601,9 @@ def _icon(name):
 
 
 def _skull_rows():
-    """The skull's 16 rows of "#" and "." (art/icons.txt @skull, the prompt's mark)."""
+    """The skull's 16 rows of "#" and "." (art/icons.txt @skull, the prompt's mark; S102: 17 wide)."""
     text = (ROOT / "art/icons.txt").read_text()
-    return text.split("\n@skull\n", 1)[1].split("\n\n", 1)[0].split("\n")
+    return re.split(r"\n@skull[^\n]*\n", text, maxsplit=1)[1].split("\n\n", 1)[0].split("\n")
 
 
 def ntp_html():
@@ -1612,7 +1624,7 @@ def ntp_html():
 @media (prefers-color-scheme: dark){{:root{{{mood("dark")}}}}}
 html,body{{height:100%;margin:0;background:var(--ground);color:var(--text);font:16px/20px "Sumi Term";-webkit-font-smoothing:none}}
 main{{position:absolute;left:50%;top:50%;width:448px;margin:-120px 0 0 -224px}}
-.face{{width:48px;height:48px;margin:0 0 20px;background:var(--head);image-rendering:pixelated}}
+.face{{width:51px;height:48px;margin:0 0 20px;background:var(--head);image-rendering:pixelated}}
 i{{font:normal 16px/20px "Sumi Icons Term";width:24px;flex:none}}
 .head{{display:flex;color:var(--strong);margin-bottom:20px}} .head i{{color:var(--accent)}}
 .head s{{flex:1;text-decoration:none;height:1px;background:var(--edge);margin:10px 8px 0}}
@@ -1693,7 +1705,7 @@ def main():
     for m in P:      # the new tab's mark: the bar's skull (art/icons.txt @skull, S97) ×3 in the mood's accent text
         ink = tuple(int(P[m]["accent_text"][i:i + 2], 16) for i in (0, 2, 4)) + (255,)
         rows = [[ink if c == "#" else (0, 0, 0, 0) for c in line for _ in range(3)] for line in skull for _ in range(3)]
-        (ext / f"skull-{m}.png").write_bytes(png(48, 48, rows))
+        (ext / f"skull-{m}.png").write_bytes(png(len(rows[0]), len(rows), rows))
     (HOME / ".config/nvim/lua/plugins").mkdir(parents=True, exist_ok=True)
     (HOME / ".config/nvim/lua/plugins/colorscheme.lua").write_text(nvim_colorscheme())
     (HOME / ".config/nvim/colors").mkdir(parents=True, exist_ok=True)

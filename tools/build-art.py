@@ -20,6 +20,7 @@ The colours come from tools/build-themes.py's palettes (imported), so a colour c
 there is changed here at the next run.
 Needs: Pillow (dnf install python3-pillow). The letters: Sumi UI (configs/setup/fonts/SumiUI.ttf).
 """
+import re
 import pathlib
 import struct
 import sys
@@ -79,17 +80,19 @@ def text_png(font, parts, pad=0):
 def skull_rows():
     """art/icons.txt's @skull: the bar's and the prompt's mark, 16 rows of "#" and "."."""
     text = (ROOT / "art/icons.txt").read_text(encoding="utf-8")
-    return text.split("\n@skull\n", 1)[1].split("\n\n", 1)[0].split("\n")
+    return re.split(r"\n@skull[^\n]*\n", text, maxsplit=1)[1].split("\n\n", 1)[0].split("\n")
 
 
 def skull(ink):
     """The skull ×20 in one ink on the splash's 384 × 400 canvas (centred across, 40 px down)."""
     im = Image.new("RGBA", (384, 400), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    for y, row in enumerate(skull_rows()):
+    rows = skull_rows()
+    ox = (384 - 20 * len(rows[0])) // 2      # (S102: 17 wide — 22 px either side)
+    for y, row in enumerate(rows):
         for x, c in enumerate(row):
             if c == "#":
-                d.rectangle([32 + x * 20, 40 + y * 20, 51 + x * 20, 59 + y * 20], fill=rgb(ink) + (255,))
+                d.rectangle([ox + x * 20, 40 + y * 20, ox + 19 + x * 20, 59 + y * 20], fill=rgb(ink) + (255,))
     return im
 
 

@@ -235,7 +235,7 @@ want("the thump held 60 ms, then the seal (GTK 3's steps(1, start): two frames, 
 gap = lambda s: 1 + box(s)[1][3]
 for sel in [f"#custom-tag{k}" for k in range(2, 10)] + ["#custom-timer", "#custom-volume", "#custom-weather"]:
     want(f"→ {sel} (within a group)", gap(sel), 4)
-# the mark (S96): the monoline retro skull, Sumi Icons Bar's face (16 columns, ink from the pen),
+# the mark (S100): the classic filled skull, Sumi Icons Bar's face (16 columns, ink from the pen),
 # 10 px from the paper either side
 want("#custom-menu: the paper → the mark", L("#custom-menu", 0), PAD)
 want("#custom-menu: the mark → the paper's end", (1 + box("#custom-menu")[0][3] + 16 + box("#custom-menu")[0][1]) - (1 + box("#custom-menu")[0][3] + 16), PAD)

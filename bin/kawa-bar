@@ -121,10 +121,13 @@ case $item in
          l=""; { IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/${WAYBAR_OUTPUT_NAME:-.}/layout.json" \
                  || IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/layout.json"; } 2>/dev/null
          lit_json "$l" ;;
-  cat)   # quick settings: the retro skull, monoline (S96, S91.3 rules: Sumi Icons Bar's face, in the bar's ink,
-         # vermilion while its panel is open — the class; the open glyph the same drawing)
-         if ((lit)); then printf '{"text":"%s"%s}\n' "$ICON_FACE_OPEN_BAR" "$cls"
-         else printf '{"text":"%s"}\n' "$ICON_FACE_BAR"; fi ;;
+  cat)   # quick settings: the cracked skull (S100–S102: Sumi Icons Bar's face, in the bar's ink,
+         # @skull-lit while its panel is open — the class; the open glyph the same drawing), its
+         # sockets a glyph of no advance laid under it in their own span: vermilion, C_SOCKET_LIT while open
+         # shellcheck source=/dev/null
+         . "$HOME/.config/fedokawaii/current/colors.sh"
+         if ((lit)); then printf '{"text":"<span color=\x27#%s\x27>%s</span>%s"%s}\n' "$C_SOCKET_LIT" "$ICON_FACE_SOCKETS" "$ICON_FACE_OPEN_BAR" "$cls"
+         else printf '{"text":"<span color=\x27#%s\x27>%s</span>%s"}\n' "$C_SOCKET" "$ICON_FACE_SOCKETS" "$ICON_FACE_BAR"; fi ;;
   date)  # DD∕MM∕YYYY, its two slashes our own (Sumi UI's ∕: a clean stair on the figures' ten
          # rows — art/signs.txt) in vermilion: the same width every day, figures only
          # shellcheck source=/dev/null

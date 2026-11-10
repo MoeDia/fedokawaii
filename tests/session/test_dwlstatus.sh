@@ -384,8 +384,9 @@ rm -rf "$BAR"; HOME="$TMP/my home" kawa-dwlstatus < <(block DP-1 1 1 1 0 '(@)' 0
 eq "$(bar layout)" "{\"text\":\"$ICON_SPIRAL_BAR\",\"class\":\"spiral\"}"
 case_ "the cat: lit only while quick settings' marker holds a live pid (a pid that died, an empty or broken marker, a dropdown's: dark)"
 cat_ex=$(wbexec custom/menu)
-lit_=$(. "$HOME/.config/fedokawaii/icons.sh"; printf '{"text":"%s","class":"active"}' "$ICON_FACE_OPEN_BAR")
-dark_=$(. "$HOME/.config/fedokawaii/icons.sh"; printf '{"text":"%s"}' "$ICON_FACE_BAR")
+# (S100: the sockets a glyph of their own under the skull, in their span: vermilion, gold while open)
+lit_=$(. "$HOME/.config/fedokawaii/icons.sh"; . "$HOME/.config/fedokawaii/current/colors.sh"; printf '{"text":"<span color=\x27#%s\x27>%s</span>%s","class":"active"}' "$C_SOCKET_LIT" "$ICON_FACE_SOCKETS" "$ICON_FACE_OPEN_BAR")
+dark_=$(. "$HOME/.config/fedokawaii/icons.sh"; . "$HOME/.config/fedokawaii/current/colors.sh"; printf '{"text":"<span color=\x27#%s\x27>%s</span>%s"}' "$C_SOCKET" "$ICON_FACE_SOCKETS" "$ICON_FACE_BAR")
 rm -f "$XDG_RUNTIME_DIR"/kawa-*.open
 eq "$(sh -c "$cat_ex")" "$dark_" "no marker: dark"
 echo $$ >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(sh -c "$cat_ex")" "$lit_" "a live pid: lit"

@@ -70,7 +70,7 @@ def parse(text, src="icons.txt"):
                 if k == "cp" and re.fullmatch(r"[0-9A-F]{5}", v):   # a place of its own (CELLS, below)
                     settings[k] = int(v, 16)
                     continue
-                if k not in ("adv", "x") or not re.fullmatch(r"-?\d+", v):
+                if k not in ("adv", "x", "tx") or not re.fullmatch(r"-?\d+", v):
                     sys.exit(f"{src}:{n}: bad setting {o!r}")
                 settings[k] = int(v)
             cur = {"name": name, "rows": [], "line": n, **settings}
@@ -166,7 +166,7 @@ def build(icons, path=TTF, family="Sumi Icons", raise_px=0, cell=0, upm=UPM, asc
     for ic, name in zip(icons, names[2:], strict=True):
         if cell:                             # (centred in whole cells of the terminal's face)
             adv = -(-ic["w"] // cell) * cell
-            ic = {**ic, "adv": adv, "x": (adv - ic["w"]) // 2}
+            ic = {**ic, "adv": adv, "x": ic.get("tx", (adv - ic["w"]) // 2)}   # (tx: its own place: the skull)
         glyphs[name] = glyph(ic, raise_px, middle)
         metrics[name] = (ic["adv"] * PX, ic["x"] * PX)
     fb.setupGlyf(glyphs)

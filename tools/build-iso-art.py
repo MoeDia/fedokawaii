@@ -16,6 +16,7 @@ Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here re
     OUTDIR/ground                     the ground's colour, for iso/grub.cfg
 Needs: Pillow. Colours from tools/build-themes.py's dark palette: the boot is always ink.
 """
+import re
 import ast
 import importlib.util
 import pathlib
@@ -172,10 +173,10 @@ def crest():
     """The splash's skull as the console can hold it, one ink: art/icons.txt's @skull (the bar's, the prompt's) with each
     pixel a 14 px square, centred on the tiles."""
     text = (ROOT / "art/icons.txt").read_text(encoding="utf-8")
-    rows = text.split("\n@skull\n", 1)[1].split("\n\n", 1)[0].split("\n")
+    rows = re.split(r"\n@skull[^\n]*\n", text, maxsplit=1)[1].split("\n\n", 1)[0].split("\n")
     k = 14
     w, h = CREST_COLS * CELL_W, CREST_ROWS * CELL_H
-    ox, oy = (w - 16 * k) // 2, (h - 16 * k) // 2
+    ox, oy = (w - len(rows[0]) * k) // 2, (h - len(rows) * k) // 2
     im = Image.new("1", (w, h), 0)
     d = ImageDraw.Draw(im)
     for y, row in enumerate(rows):
