@@ -6,7 +6,7 @@ words (the lock's scene is tools/build-lk2.py's, the login's the old painting's 
 
 Writes (committed, so installing needs neither Python nor Pillow):
     configs/setup/plymouth/sumi/*.png   the boot splash's pictures (always ink-dark, like the boot
-        menu), the head (tools/build-head.py's bloody Fedora logo, ×8; its blood runs as the boot goes on):
+        menu), the skull (art/icons.txt @skull ×20; red once the boot is past the half):
         "fedokawaii" (and, as the machine goes down, "shutting down" or "restarting") in Sumi UI
         ×3 — no kanji: the desktop keeps them to the workspace stamps, the lock's quote and the
         clock's day — the slim line with its ember, and for a disk password: its words, the box,
@@ -76,11 +76,21 @@ def text_png(font, parts, pad=0):
     return im
 
 
-def themes_head():
-    spec = importlib.util.spec_from_file_location("build_head", ROOT / "tools/build-head.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
+def skull_rows():
+    """art/icons.txt's @skull: the bar's and the prompt's mark, 16 rows of "#" and "."."""
+    text = (ROOT / "art/icons.txt").read_text(encoding="utf-8")
+    return text.split("\n@skull\n", 1)[1].split("\n\n", 1)[0].split("\n")
+
+
+def skull(ink):
+    """The skull ×20 in one ink on the splash's 384 × 400 canvas (centred across, 40 px down)."""
+    im = Image.new("RGBA", (384, 400), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for y, row in enumerate(skull_rows()):
+        for x, c in enumerate(row):
+            if c == "#":
+                d.rectangle([32 + x * 20, 40 + y * 20, 51 + x * 20, 59 + y * 20], fill=rgb(ink) + (255,))
+    return im
 
 
 def splash(font):
@@ -103,10 +113,8 @@ def splash(font):
             x += ch.width + 2
         return im.resize((im.width * n, im.height * n), Image.NEAREST)
 
-    head = themes_head()
-    for state, name in (("shut", "head.png"), ("open", "head-open.png")):
-        im = head.picture("dark", 40, state, 48, 50)
-        im.resize((im.width * 8, im.height * 8), Image.NEAREST).save(out / name, optimize=True)
+    skull(p["text"]).save(out / "skull.png", optimize=True)
+    skull(p["accent"]).save(out / "skull-open.png", optimize=True)      # (past the half the skull takes the seal's red)
     big("fedokawaii", p["text"]).save(out / "starting.png", optimize=True)
     big("shutting down", p["text"]).save(out / "stopping.png", optimize=True)
     big("restarting", p["text"]).save(out / "restarting.png", optimize=True)

@@ -7,7 +7,8 @@
 
 names=(
   lock-samurai greet-samurai art/samurai.txt build-samurai.py          # the samurai lock and boot menu (s57c, s57e)
-  head-bar head-32 head-48 head.six browser/head-   # the Fedora head in the bar, fetch, Helium (s57c; the splash's and crest's source stays until s57g)
+  head-bar head-32 head-48 head.six browser/head-   # the Fedora head in the bar, fetch, Helium (s57c)
+  fedora-head.txt build-head.py docs/art/heads.md plymouth/sumi/head   # its sources and the splash's pictures (s57c2)
   kawatype/hands.txt build-typing-art.py                                # the typing hands (s57d)
   bar-options.py lock-options.py lk-options.py menu-options.py pixel-options.py helium-options.py   # option sheets (s57c)
 )

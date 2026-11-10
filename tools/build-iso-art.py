@@ -6,7 +6,7 @@
 
 Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here reads the clock):
     OUTDIR/console/sumi-console.psf   Sumi UI ×2 (design system §2: the installer's screens) as a
-        Linux console font, a 14 × 28 cell, with our icons, the head as a crest of 1-bit tiles and
+        Linux console font, a 14 × 28 cell, with our icons, the skull as a crest of 1-bit tiles and
         the screens' own tiles in the Private Use Area
     OUTDIR/console/glyphs.py          the names of those tiles, the palette's roles, for iso/screens/
     OUTDIR/grub/…                     the boot menu's theme: shiro, the castle at night (the lock's map) dimmed behind
@@ -169,22 +169,19 @@ def tanuki():
 
 
 def crest():
-    """The splash's head as the console can hold it, one ink: the bloody Fedora logo's own pixels ×5 (the disc and its
-    blood; the f the air it encloses), centred on the tiles."""
-    spec = importlib.util.spec_from_file_location("build_head", ROOT / "tools/build-head.py")
-    head = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(head)
-    disc, _ = head.silhouettes()[40]
-    run, bead, _ = head.blood(40, disc, "shut")
-    ink = disc | run | bead
-    k = 5
+    """The splash's skull as the console can hold it, one ink: art/icons.txt's @skull (the bar's, the prompt's) with each
+    pixel a 14 px square, centred on the tiles."""
+    text = (ROOT / "art/icons.txt").read_text(encoding="utf-8")
+    rows = text.split("\n@skull\n", 1)[1].split("\n\n", 1)[0].split("\n")
+    k = 14
     w, h = CREST_COLS * CELL_W, CREST_ROWS * CELL_H
-    ox = (w - 40 * k) // 2
-    oy = (h - (max(y for _, y in ink) + 1) * k) // 2
+    ox, oy = (w - 16 * k) // 2, (h - 16 * k) // 2
     im = Image.new("1", (w, h), 0)
     d = ImageDraw.Draw(im)
-    for x, y in ink:
-        d.rectangle([ox + x * k, oy + y * k, ox + x * k + k - 1, oy + y * k + k - 1], fill=1)
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c == "#":
+                d.rectangle([ox + x * k, oy + y * k, ox + x * k + k - 1, oy + y * k + k - 1], fill=1)
     return im
 
 
@@ -212,7 +209,7 @@ def console(out):
 
     for name in ICONS:
         add(name, tiles(icon(name), 2, 1))
-    # the head: a tile once however often it comes, an empty one the space
+    # the skull: a tile once however often it comes, an empty one the space
     seen, line = {}, []
     for t in tiles(crest(), CREST_COLS, CREST_ROWS):
         key = t.tobytes()

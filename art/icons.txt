@@ -2625,7 +2625,7 @@
 ...######...
 ............
 
-# the bar's far right: the head's place (tools/build-head.py draws the picture, themes/MOOD/face*.png); these glyphs are
+# the bar's far right: the skull's place; these glyphs are
 # unseen (color: transparent), they hold the tile's width (ink 15 of 16 columns) and say open or not
 @face adv=16 x=0
 ###############.
