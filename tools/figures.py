@@ -3,9 +3,10 @@
 shots (tools/kit.sh --out DIR/dark, DIR/light): a window cut out where it differs from the shot
 under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
-  terminal colors app-yazi app-nvim app-lazygit app-btop)
+  terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
+  nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
-terminal's written part (terminal, colors)."""
+terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt)."""
 import os
 import sys
 
@@ -50,11 +51,12 @@ def stack(parts, ground):
     return im
 
 
-def written(theme, name, pad=16):
-    """the terminal's written part: below the bar, inside the window's frame, where it differs from its ground"""
+def written(theme, name, pad=16, bottom=None):
+    """the terminal's written part: below the bar, inside the window's frame, where it differs from its
+    ground (above BOTTOM: the prompt left out)"""
     a = shot(theme, name)
     g = a.getpixel((960, 1000))
-    inner = a.crop((12, 46, a.width - 12, a.height - 12))
+    inner = a.crop((12, 46, a.width - 12, bottom or a.height - 12))
     box = ImageChops.difference(inner, Image.new("RGB", inner.size, g)).convert("L").point(lambda v: 255 if v > 8 else 0).getbbox()
     return a.crop((max(0, box[0] + 12 - pad), max(0, box[1] + 46 - pad), min(a.width, box[2] + 12 + pad), min(a.height, box[3] + 46 + pad)))
 
@@ -87,7 +89,10 @@ for n in names:
         im = written("dark", n)
     elif n == "colors":
         im = pair(written("dark", n), written("light", n), shot("dark", n).getpixel((960, 1000)))
-    elif n in ("app-yazi", "app-nvim", "app-lazygit", "app-btop"):
+    elif n == "fetch":
+        im = stack([written("dark", n, bottom=500), written("light", n, bottom=500)], shot("dark", n).getpixel((960, 1000)))
+    elif n in ("app-yazi", "app-nvim", "app-lazygit", "app-btop", "yazi-preview", "nvim-split", "nvim-picker",
+               "nvim-whichkey", "nvim-grep", "nvim-lsp", "lazygit-stage", "lazygit-commit", "lazygit-log"):
         im = shot("dark", n)
     else:
         sys.exit(f"figures: no recipe for {n}")
