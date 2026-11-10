@@ -5,7 +5,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
-  app-visidata app-wiremix app-bluetui osd lock drives menu-drives menu-change yazi-drives app-share
+  app-visidata app-wiremix app-bluetui app-torrents osd lock drives menu-drives menu-change yazi-drives app-share
   app-filechooser app-zathura app-mpv app-brave pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
@@ -29,7 +29,8 @@ app-zathura: the guide's PDF at page 6 (zathura.png): its picture and caption at
 (the page is drawn as it is in both); app-mpv: mpv paused on a video, its controller shown (mpv.png), the whole screen halved.
 app-brave: Helium's new tab (helium.png), its profile as theme.sh seeds it, GTK's theme and colour scheme set on
 the kit's own bus: the tab list, the toolbar and the desktop's new tab at 1:1, dark beside light.
-A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground.
+A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui, app-torrents) is cut where it differs from the ground
+(app-torrents: kawa-torrents after a search, a stand-in Prowlarr answering twelve films; a column a theme).
 The art takes no kit (KITDIR -): pack, the two default pictures, and packsheet, every picture of the
 list (configs/…/wallpapers.list, in its order, dark then light), each cropped to the screen as
 kawa-wallpaper crops it (its side) and reduced (Lanczos), from the fetched pack
@@ -236,6 +237,8 @@ for n in names:
         im = pair(floating("dark", n), floating("light", n), shot("dark", n).getpixel((960, 1070)))
     elif n == "app-bluetui":
         im = pair(floating("dark", n), floating("light", n), shot("dark", n).getpixel((960, 1070)))
+    elif n == "app-torrents":
+        im = stack([floating("dark", n), floating("light", n)], shot("dark", n).getpixel((960, 1070)))
     elif n == "app-wiremix":
         im = stack([floating("dark", n), floating("light", n)], shot("dark", n).getpixel((960, 1070)))
     elif n == "terminal":

@@ -231,7 +231,7 @@ clean; s=$(KAWA_FIGURES=$REPO/docs/figures LEARN_PTY_CELL=10x20 pty 118x40 h g '
 # (s61e6e: the whole book, every chapter laid out in the reader's own code: each picture of the guide has its rows, fits the
 # view and makes its sixel; PENDING = the guide's pictures not yet made, each a row of the plan: empty it as they come)
 case_ "the handbook's pictures, chapter by chapter at 118x40 and 80x24: each fits its view and makes a sixel; none missing"
-PENDING="app-torrra"
+PENDING=""
 want=$(grep -c '^<!-- fig:' "$REPO/docs/fedokawaii-guide.md"); want=$((want - $(wc -w <<<"$PENDING")))
 for sz in 118x40 80x24; do
   out=$(KAWA_LEARN=$FIX python3 -B -I "$C/learn_figs.py" "$REPO" "$REPO/docs/figures" $sz 10x20 2>&1) && _ok || _no "$sz: $out"

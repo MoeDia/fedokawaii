@@ -390,6 +390,7 @@ they break.
 | r28-s61e6b4 | the books and wallpaper-picker pictures in docs/figures (dark beside light), put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b5 | the visidata and wiremix pictures in docs/figures (both themes), floating terminals cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b6 | the bluetui picture in docs/figures (dark beside light, a stand-in BlueZ on a private bus), cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6b7 | the torrents window after a search in docs/figures (kawa-torrents, a stand-in Prowlarr with twelve films; dark over light), cut by tools/figures.py; fig:app-torrents in the guide | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6c | the menus picture (quick settings, sound, power, calendar; both themes) and the system picture's light half on the update tab, by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6c2 | the osd picture (a critical and an app's notice above the level display; both themes), by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6c3 | the lock picture (gtklock with the scene, both themes, the screen halved), by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
@@ -418,3 +419,4 @@ they break.
 | r28-s67d6b | blocked, rolled back: dbus-broker still warns "fr.emersion.mako.service is not named after org.freedesktop.Notifications" (Fedora's mako file); nothing of ours holds | record: two VM proofs red (/tmp/s67d6b/proof-try1.out, proof.out), code reverted |
 | r28-s67d6c6 | the password agent starts with QT_NO_XDG_DESKTOP_PORTAL=1: no "Could not register app ID" from Qt's portal watcher | tests/session/test_autostart.sh "login: the session handed to systemd first, then the display, the theme, the helpers" |
 | r28-s47b2 | Super+U update before its 90-day season asks "update now anyway? y/n" and runs nothing without the yes; firmware only on a yes | tests/engine/test_menu.sh "an update before its season (S47.B2): asked first; no yes, nothing runs" |
+| r28-s47b4 | the updates lesson teaches the 90-day season, "update now anyway" and firmware only on a yes, its examples checked | tests/content/test_lessons.sh |
