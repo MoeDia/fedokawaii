@@ -1509,7 +1509,7 @@ class App:
         else:
             self.said = said
         self.again(self.page.block + 1)
-        self.ptop = len(self.lines)
+        self.ptop = max(0, len(self.lines) - self.body_height())    # (the words said, at the foot: in view)
 
     def again(self, block):
         """the page laid out anew, the words at the top kept"""

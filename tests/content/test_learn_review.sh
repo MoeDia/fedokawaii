@@ -39,6 +39,6 @@ echo mine >>"$HOME/notes/explain-panel2.md"; pty 118x40 l e >/dev/null; has "$(c
 
 case_ "small windows: every screen resized to 9x5 and 40x12 puts nothing over the edge and falls over nowhere"
 for k in r m a; do
-  o=$(pty 118x40 $k =9x5 '!wait 0.1' =40x12 '!wait 0.1' ' ' y 2>&1 >/dev/null); eq "$?" 0 "$k"; eq "$o" "" "$k: $(head -c 200 <<<"$o")"
+  o=$(pty 118x40 $k =9x5 '!wait' '0.1' =40x12 '!wait' '0.1' ' ' y 2>&1 >/dev/null); eq "$?" 0 "$k"; eq "$o" "" "$k: $(head -c 200 <<<"$o")"
 done
 done_

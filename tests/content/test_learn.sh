@@ -44,32 +44,32 @@ for z in 1x1 2x2 5x3 10x4 20x5 30x6 46x8 99x10 100x12 240x70; do
 done
 
 case_ "a lesson: its idea, a table, the exercise, the check; the answer only on s; the end says what Enter does"
-clean; s=$(pty 118x40 '\r' '!wait 0.5' '!dump' | screens)
+clean; s=$(pty 118x40 '\r' '!wait' '0.5' '!dump' | screens)
 has "$s" "the panel"; has "$s" "one key"; has "$s" "exercise"; has "$s" "Which key opens the panel?"; has "$s" "day 1"
 has "$s" "answer it"; lacks "$s" "closes it Super"
-out=$(pty 118x40 '\r' '!wait 0.5' s '!dump' | screens); has "$out" "answer"; has "$out" "Super+U"
+out=$(pty 118x40 '\r' '!wait' '0.5' s '!dump' | screens); has "$out" "answer"; has "$out" "Super+U"
 case_ "an ask: a wrong answer is not stamped, and said; the right one, in any case or spacing, is"
-clean; s=$(pty 118x40 '\r' '!wait 0.5' '\r' 'x' 'y' '\r' '!wait 0.2' '!dump' | screens); has "$s" "not yet"; has "$s" "xy"
+clean; s=$(pty 118x40 '\r' '!wait' '0.5' '\r' 'x' 'y' '\r' '!wait' '0.2' '!dump' | screens); has "$s" "not yet"; has "$s" "xy"
 [[ ! -s $ST/days ]] && _ok || _no "a wrong answer stamped: $(cat "$ST/days")"
-pty 118x40 '\r' '!wait 0.5' '\r' 's' 'u' 'p' 'e' 'r' ' ' '+' ' ' 'u' '\r' '!wait 0.2' >/dev/null
+pty 118x40 '\r' '!wait' '0.5' '\r' 's' 'u' 'p' 'e' 'r' ' ' '+' ' ' 'u' '\r' '!wait' '0.2' >/dev/null
 eq "$(cat "$ST/days")" "$today"$'\t'"the-panel"
 case_ "Esc while answering: back to the page, nothing kept, nothing typed taken for a key"
-clean; pty 118x40 '\r' '!wait 0.5' '\r' 'q' '\x1b' '!wait 0.2' >/dev/null; rc=$?; eq "$rc" 0; [[ ! -s $ST/days ]] && _ok || _no "stamped"
+clean; pty 118x40 '\r' '!wait' '0.5' '\r' 'q' '\x1b' '!wait' '0.2' >/dev/null; rc=$?; eq "$rc" 0; [[ ! -s $ST/days ]] && _ok || _no "stamped"
 case_ "a run check: nothing there, said; the wrong output, shown; the right one stamps; Enter goes on to the other of the pair"
 clean; rec "$today" the-panel
-s=$(pty 118x40 '\r' '!wait 0.5' 'G' '\r' '!wait 0.5' '!dump' | screens); has "$s" "not yet"; has "$s" "is not there yet"; lacks "$(cat "$ST/days")" first-print
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "not yet"; has "$s" "is not there yet"; lacks "$(cat "$ST/days")" first-print
 mkdir -p "$DOJO/hello"; echo 'print("nope")' >"$DOJO/hello/hello.py"
-s=$(pty 118x40 '\r' '!wait 0.5' 'G' '\r' '!wait 0.5' '!dump' | screens); has "$s" "nope"; lacks "$(cat "$ST/days")" first-print
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "nope"; lacks "$(cat "$ST/days")" first-print
 echo 'import sys; sys.exit(4)' >"$DOJO/hello/hello.py"
-s=$(pty 118x40 '\r' '!wait 0.5' 'G' '\r' '!wait 0.5' '!dump' | screens); has "$s" "status 4"
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "status 4"
 echo 'print("hello")' >"$DOJO/hello/hello.py"
-s=$(pty 118x40 '\r' '!wait 0.5' 'G' '\r' '!wait 0.5' '!dump' | screens); has "$s" "the day"; lacks "$s" "not yet"
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "the day"; lacks "$s" "not yet"
 has "$(cat "$ST/days")" first-print; eq "$(cut -f1 "$ST/days" | sort -u)" "$today"
 s=$(pty 118x40 l '!dump' | screens); has "$s" "day 1"; has "$s" "the keys"
 case_ "the pair walked: its first done, Enter opens the other; the second done, Enter is the day"
 clean; rec "$today" first-print
-s=$(pty 118x40 '\r' '!wait 0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait 0.2' '!dump' | screens); has "$s" "the day"
-clean; s=$(pty 118x40 '\r' '!wait 0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait 0.2' '!dump' | screens); has "$s" "next: a program that says hello"
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '!dump' | screens); has "$s" "the day"
+clean; s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '!dump' | screens); has "$s" "next: a program that says hello"
 case_ "one day a date: a day done on an earlier date gives the next; done today, it stays and the next waits"
 clean; rec 2026-01-01 the-panel; rec 2026-01-01 first-print
 s=$(pty 118x40 l '!dump' | screens); has "$s" "the keys"; has "$s" "2 of 3"
@@ -92,26 +92,26 @@ printf '4\t-\tsolo\n' >>"$TMP/l3/days.tsv"
 clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done
 s=$(KAWA_LEARN=$TMP/l3 pty 118x40 l '!dump' j k G g '\t' '!dump' | screens); has "$s" "4 of 4"; has "$s" "a day of its own"; has "$s" "25 min"
 lacks "$s" "a name for a value"; lacks "$s" "Traceback"; lacks "$s" "…"
-s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait 0.5' l h n p '!dump' '\x1b' '!dump' | screens); has "$s" "a day of its own"; lacks "$s" "Traceback"
+s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait' '0.5' l h n p '!dump' '\x1b' '!dump' | screens); has "$s" "a day of its own"; lacks "$s" "Traceback"
 out=$(KAWA_LEARN=$TMP/l3 kawa-learn --text 2>&1); has "$out" "a day of its own — day 4 of 4"
 eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4 · next: a day of its own"
 rec 2026-01-02 solo; eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4" "its one lesson finishes the day"
 case_ "a lesson by name; none by a wrong name; a record that cannot be read: its bad lines passed over"
-clean; s=$(pty 118x40 --arg names '!wait 0.5' '!dump' | screens); has "$s" "a name for a value"
+clean; s=$(pty 118x40 --arg names '!wait' '0.5' '!dump' | screens); has "$s" "a name for a value"
 rc 2 kawa-learn nonsense </dev/null
 clean; printf 'rubbish\n2026-01-01\tthe-panel\nx\ty\tz\n' >"$ST/days"; s=$(pty 118x40 l '!dump' | screens); has "$s" "day 1"
 has "$(cat "$ST/days")" "rubbish" "the file is only added to"
 case_ "where you stopped: closed mid-lesson it opens there; opened from the other, it starts at its top"
-clean; pty 118x20 '\r' '!wait 0.5' G q q >/dev/null; [[ $(cut -f1 "$ST/learn.at") == the-panel ]] && _ok || _no "not kept: $(cat "$ST/learn.at" 2>/dev/null)"
+clean; pty 118x20 '\r' '!wait' '0.5' G q q >/dev/null; [[ $(cut -f1 "$ST/learn.at") == the-panel ]] && _ok || _no "not kept: $(cat "$ST/learn.at" 2>/dev/null)"
 n=$(cut -f2 "$ST/learn.at"); ((n > 0)) && _ok || _no "the block: $n"
 case_ "a window resized under a lesson: nothing over the edge"
-clean; pty 118x40 '\r' '!wait 0.5' =40x12 '!wait 0.1' =9x5 '!wait 0.1' =118x40 >/dev/null; eq "$?" 0
+clean; pty 118x40 '\r' '!wait' '0.5' =40x12 '!wait' '0.1' =9x5 '!wait' '0.1' =118x40 >/dev/null; eq "$?" 0
 case_ "the mouse on the day: a row clicked opens it; in a lesson nothing is taken from the terminal"
-clean; s=$(pty 118x40 l '\x1b[<0;20;5M' '!wait 0.5' '!dump' | screens); has "$s" "A program is a file"
+clean; s=$(pty 118x40 l '\x1b[<0;20;5M' '!wait' '0.5' '!dump' | screens); has "$s" "A program is a file"
 case_ "the theme switches under it: foot's word that it did, nothing falls"
-clean; pty 118x40 '\x1b[?997;2n' '\r' '!wait 0.5' '\x1b[?997;1n' >/dev/null; eq "$?" 0
+clean; pty 118x40 '\x1b[?997;2n' '\r' '!wait' '0.5' '\x1b[?997;1n' >/dev/null; eq "$?" 0
 case_ "a folder for the state that cannot be written: the page goes on, the stamp lasts the window"
-clean; chmod 500 "$ST"; o=$(pty 118x40 '\r' '!wait 0.5' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait 0.2' 2>&1); rc=$?; chmod 700 "$ST"; eq "$rc" 0 "${o: -200}"
+clean; chmod 500 "$ST"; o=$(pty 118x40 '\r' '!wait' '0.5' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' 2>&1); rc=$?; chmod 700 "$ST"; eq "$rc" 0 "${o: -200}"
 
 case_ "as plain text: no escape, today's by itself, one by name, never its answer; a wrong name said"
 clean; out=$(kawa-learn --text 2>&1); has "$out" "the panel — day 1 of 3"; lacks "$out" $'\e'; has "$out" "Which key opens"

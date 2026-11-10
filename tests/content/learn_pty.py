@@ -194,6 +194,10 @@ def main():
             scr.resize(cols, rows)
             winsize(cols, rows)
             pump(0.2)
+        elif st.startswith("!") and len(st) > 1:  # (a step written as one word: refused, never typed as keys)
+            print(f"unknown step {st!r}: !wait takes its seconds as the next argument", file=sys.stderr)
+            os.kill(pid, signal.SIGTERM)
+            return 2
         else:
             send(codecs.decode(st, "unicode_escape").encode("latin1").decode("utf-8", "replace").encode())
             pump(0.25, 3.0)     # (quiet for a moment: a busy machine, a lesson unrolling)
