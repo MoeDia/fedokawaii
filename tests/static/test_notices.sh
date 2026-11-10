@@ -71,4 +71,9 @@ has "$(sed -n '/^\[app-name=downloads\]$/,/^$/p' <<<"$m")" "on-button-left=invok
 has "$(sed -n '/^\[app-name=notices\]$/,/^$/p' <<<"$m")" "on-button-left=invoke-default-action"
 has "$(sed -n '/^\[app-name=foryou\]$/,/^$/p' <<<"$m")" "on-button-left=invoke-default-action"
 eq "$(grep -c '^on-button-left=' <<<"$m")" 5 "five: everyone's, the drives', the downloads', the held notices' (kawa-hush) and yours to do (kawa-foryou)"
+
+case_ "another app's notice (no icon of ours in its title) gets the bell: the mako patch's bytes are icons.sh's ICON_BELL"
+bell=$(sed -n "s/^ICON_BELL=\$'\(.*\)'$/\1/p" "$REPO/configs/home/.config/fedokawaii/icons.sh")
+has "$bell" '\xf3\xbe' "ICON_BELL is a Sumi Icons glyph"
+has "$(cat "$REPO/src/mako/mako.patch")" "static const char bell[] = \"$bell\";"
 done_

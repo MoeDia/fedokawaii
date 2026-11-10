@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# tools/regress/notice-geometry.sh — never again (r28 s45c: the pixel audit; another app's notice,
+# its title with no icon of ours, stood in the icon column with its words 21 px right of it, and a
+# critical one sealed its first letter): the kit's two notices (a critical one, then a plain one,
+# their titles without an icon, as other apps send them) rendered from the tree (tools/kit.sh
+# --tree, the real GPU, both themes) and measured against docs/design-system.md §9 to the pixel —
+#   · the frame: hairlines on x 1502 and x 1911 (410 wide), the first from y 44, the next one
+#     8 rows under the one before (its shadow in them)
+#   · the critical one: a 3 px bar inside its left hairline (x 1503–1505), the seal 18 × 18 on
+#     x 1517–1534, centred on the title's row (y 61–80)
+#   · in both, an icon before the title (the bell, ICON_BELL, for an app that sends none) and
+#     every line's words from x 1540: the title's after the icon, the body's under them
+#   bash tools/regress/notice-geometry.sh [KIT OPTION…]   (default --tree ~/.cache/r28/kit-tree:
+#   bash tools/kit-tree.sh makes it)
+# Exit 0 held · 1 broken (said) · 2 the kit could not run
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+(($#)) || set -- --tree "$HOME/.cache/r28/kit-tree"
+out=$(mktemp -d /dev/shm/regress-notice.XXXXXX)
+[[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
+fail=0
+for th in dark light; do
+  bash "$here/../kit.sh" --theme "$th" "$@" --out "$out/$th" notice >"$out/kit-$th.log" 2>&1 \
+    || { echo "notice-geometry: the kit failed: $(tail -n 2 "$out/kit-$th.log")" >&2; exit 2; }
+  python3 -I - "$out/$th/notice.png" "$th" <<'PYEOF' || fail=1
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB"); px = im.load(); th = sys.argv[2]
+OX, OY = 1380, 30                      # the kit's shot: x 1380–1919, y 30–359
+def P(x, y): return px[x - OX, y - OY]
+bad = []
+def no(what): bad.append(what)
+X0, X1, Y0 = 1502, 1911, 44
+screen = P(1450, 200)
+g = P(1700, Y0 + 26)                   # surface, in the pad
+# each notice's top and bottom hairline down x 1700: runs that are not the screen
+spans, y = [], Y0 - 2
+while y < OY + im.height - 1 and len(spans) < 2:
+    if P(1700, y) != screen and P(1700, y) != P(1700, Y0 - 3) and P(1700, y + 1) == g:
+        top = y
+        bot = next(b for b in range(top + 2, OY + im.height - 1) if P(1700, b) != g and P(1700, b + 1) != g)
+        spans.append((top, bot)); y = bot + 2
+    y += 1
+if len(spans) != 2:
+    no(f"two notices wanted down x 1700, found {spans}")
+else:
+    if spans[0][0] != Y0:
+        no(f"the first notice's top hairline on y {spans[0][0]}, want {Y0}")
+    if spans[1][0] != spans[0][1] + 9:
+        no(f"the second notice's top on y {spans[1][0]}, want 8 rows under the first's bottom {spans[0][1]}")
+for (top, bot), crit in zip(spans, (True, False)):
+    mid = (top + bot) // 2
+    if P(X0 - 1, mid) != screen or P(X0, mid) == screen or P(X1, mid) == screen:
+        no(f"notice at y {top}: hairlines not on x {X0} and {X1}")
+    if P(X1 + 1, mid) in (screen, g):
+        no(f"notice at y {top}: no shadow column on x {X1 + 1}")
+    bar = [P(x, mid) != g for x in range(X0 + 1, X0 + 6)]
+    if crit and bar != [True, True, True, False, False]:
+        no(f"the critical notice's left bar: {bar} on x {X0 + 1}–{X0 + 5}, want 3 px")
+    if not crit and any(bar):
+        no(f"the plain notice has ink inside its left hairline: {bar}")
+    r0 = top + 17                      # the title's row: hairline, 16 of pad
+    def ink(x0, x1, y0, y1):
+        pts = [(x, y) for x in range(x0, x1) for y in range(y0, y1) if P(x, y) != g]
+        return (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts)) if pts else None
+    icon = ink(X0 + 6, 1538, r0, r0 + 20)
+    if crit:
+        if icon != (1517, 1534, r0 + 1, r0 + 18):
+            no(f"the seal: {icon}, want x 1517–1534, y {r0 + 1}–{r0 + 18}")
+    elif icon is None or (icon[0], icon[1]) != (1520, 1531):
+        no(f"the plain notice's title icon: {icon}, want its 12 px on x 1520–1531")
+    words = ink(1535, X1 - 16, r0, r0 + 20)
+    if words is None or words[0] != 1540:
+        no(f"notice at y {top}: the title's words from x {words and words[0]}, want 1540")
+    body = ink(X0 + 6, X1 - 16, r0 + 20, r0 + 40)
+    if body is None or body[0] < 1540 or body[0] > 1542:
+        no(f"notice at y {top}: the body's first line from x {body and body[0]}, not under the title's words (1540)")
+for b in bad:
+    print(f"notice-geometry ({th}): {b}", file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYEOF
+done
+((fail)) || echo "notice-geometry: held (both themes)"
+exit "$fail"

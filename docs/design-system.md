@@ -632,7 +632,7 @@ the tiles of a group, 12 px between groups.
 
 - **Notice** (mako): a panel 47 cells wide (410 px), at the top right — its right hairline on
   x 1911, its top on y 44 — the next one 8 below; solid `surface`; its first row the app's icon
-  (12 px, `accent_text`) and the title in `strong`, then the body in `text` on 20 px lines,
+  (12 px, `accent_text`; the bell for an app that sends none of ours) and the title in `strong`, then the body in `text` on 20 px lines,
   aligned with the title; progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
   left out), the title `strong`, and a last line with the key that takes it away: its keycaps, ` dismiss` `muted`
