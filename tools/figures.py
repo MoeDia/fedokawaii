@@ -6,7 +6,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
   app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change yazi-drives app-share
-  app-filechooser)
+  app-filechooser pack packsheet icons pointers)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -23,15 +23,58 @@ from base.png, dark beside light.
 yazi-drives: M in yazi (ydrives.png, stubs/lsblk first on yazi's PATH): the drives' box, 24 px of yazi
 around it. app-share: kawa-share's menu (share.png, four portal lines, wlr-randr stubbed) and
 app-filechooser: kawa-pick's dialog, a PDF previewed (pick.png), each cut where it differs from base2.png.
-A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground."""
+A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground.
+The art takes no kit (KITDIR -): pack, the two default pictures, and packsheet, every picture of the
+list (configs/…/wallpapers.list, in its order, dark then light), each cropped to the screen as
+kawa-wallpaper crops it (its side) and reduced (Lanczos), from the fetched pack
+(~/.local/share/fedokawaii/wallpapers) or, for the desktop's own (toolkit:), from the repo;
+icons and pointers, the builders' own sheets (build-icons.py, build-cursors.py --preview), drawn
+from a copy of HEAD so the committed fonts stay untouched. Each is saved with a palette when its
+colours fit in one (the pictures: 256 colours, dithered), to keep the set under 6 MB."""
 import os
+import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageChops
 
 kit, names = sys.argv[1], sys.argv[2:]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "figures")
 GAP = 16
+
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+PACK = os.path.expanduser("~/.local/share/fedokawaii/wallpapers")
+DARK = (24, 23, 21)
+
+
+def wallpapers():
+    """the list's pictures, in order: (theme, name, crop side, file)"""
+    for line in open(os.path.join(ROOT, "configs/home/.local/share/fedokawaii/wallpapers.list")):
+        f = line.split()
+        if f and f[0] in ("dark", "light"):
+            own = f[5].startswith("toolkit:")
+            yield f[0], f[1], f[3], os.path.join(ROOT, f[5][8:]) if own else os.path.join(PACK, f[0], f[1] + ".src")
+
+
+def screen(path, side, w, h):
+    """the picture cropped to W×H's shape from the middle (north: from the top), reduced to W×H"""
+    im = Image.open(path).convert("RGB")
+    k = max(w / im.width, h / im.height)
+    cw, ch = round(w / k), round(h / k)
+    x0 = (im.width - cw) // 2
+    y0 = 0 if side == "north" else (im.height - ch) // 2
+    return im.crop((x0, y0, x0 + cw, y0 + ch)).resize((w, h), Image.LANCZOS)
+
+
+def built(tool):
+    """a builder's --preview sheet, drawn in a copy of HEAD"""
+    with tempfile.TemporaryDirectory() as t:
+        git = subprocess.run(["git", "-C", ROOT, "archive", "HEAD"], capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", t], input=git, check=True)
+        subprocess.run([sys.executable, "-B", os.path.join(t, "tools", tool), "--preview", os.path.join(t, "s.png")],
+                       cwd=t, check=True, capture_output=True)
+        return Image.open(os.path.join(t, "s.png")).convert("RGB")
 
 
 def shot(theme, name):
@@ -182,7 +225,30 @@ for n in names:
     elif n in ("app-yazi", "app-nvim", "app-lazygit", "app-btop", "yazi-preview", "nvim-split", "nvim-picker",
                "nvim-whichkey", "nvim-grep", "nvim-lsp", "lazygit-stage", "lazygit-commit", "lazygit-log"):
         im = shot("dark", n)
+    elif n == "pack":
+        pics = {(t, m): (f, side) for t, m, side, f in wallpapers()}
+        im = pair(screen(*pics["dark", "ink-ridges-night"], 768, 432), screen(*pics["light", "ink-ridges"], 768, 432), DARK)
+    elif n == "packsheet":
+        cols, tw, th, g = 14, 96, 54, 4
+        rows = []
+        for theme in ("dark", "light"):
+            pics = [screen(f, side, tw, th) for t, m, side, f in wallpapers() if t == theme]
+            band = Image.new("RGB", (cols * (tw + g) - g, -(-len(pics) // cols) * (th + g) - g), DARK)
+            for i, p in enumerate(pics):
+                band.paste(p, ((i % cols) * (tw + g), (i // cols) * (th + g)))
+            rows.append(band)
+        im = Image.new("RGB", (rows[0].width, rows[0].height + GAP + rows[1].height), DARK)
+        im.paste(rows[0], (0, 0))
+        im.paste(rows[1], (0, rows[0].height + GAP))
+    elif n == "icons":
+        im = built("build-icons.py")
+    elif n == "pointers":
+        im = built("build-cursors.py")
     else:
         sys.exit(f"figures: no recipe for {n}")
+    if im.getcolors(256):
+        im = im.quantize(256, dither=Image.Dither.NONE)                     # exact: every colour kept
+    elif n in ("pack", "packsheet"):
+        im = im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     im.save(os.path.join(out, n + ".png"), optimize=True)
     print(n, im.size, os.path.getsize(os.path.join(out, n + ".png")))
