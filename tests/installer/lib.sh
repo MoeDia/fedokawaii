@@ -612,6 +612,7 @@ built() {
   mkdir -p "$W/etc/snapper/configs"; for c in root home; do echo 'SUBVOLUME="/"' >"$W/etc/snapper/configs/$c"; done
   sed -i 's/^static dnf5-makecache.timer$/masked dnf5-makecache.timer/' "$FKH/units"; echo 'masked dnf-makecache.timer' >>"$FKH/units"   # (both masked, dnf4's ahead of any package)
   for u in dnf-automatic.timer dnf-automatic-download.timer dnf-automatic-install.timer dnf-automatic-notifyonly.timer dnf5-automatic.timer fwupd-refresh.timer podman-auto-update.timer flatpak-update.timer; do echo "masked $u" >>"$FKH/units"; done
+  for u in avahi-daemon.service avahi-daemon.socket; do echo "masked $u" >>"$FKH/units"; done   # (no mDNS responder: the masks verify checks)
   echo fedokawaii >"$FKH/tuned-profile"
   mkdir -p "$W/etc/ssh/sshd_config.d"; printf '%s\n' PasswordAuthentication\ no >"$W/etc/ssh/sshd_config.d/40-fedokawaii.conf"   # (no key: sshd off, its rules in place)
   # (the firewall, the kernel's network settings and the names, as setup's s_network leaves them)
