@@ -176,3 +176,4 @@ Updates
 - E63. After an update that touches dwl or wlroots, the bar shows a small mark "new session needed" until you log out and in? assumed: yes.
 - E64. A broken update (verify fails): repair offers the previous state first, never a half-way state? assumed: yes.
 - E65. docs/known-messages.md lists the harmless upstream boot lines (TDX, REG_WAIT, WQ_NAME_LEN, NGUID); ok to leave them? assumed: yes, they are upstream's and harmless.
+- E66. Helium's 1 px lines reach only 1.3-1.5:1: Chromium mixes them itself (kColorToolbarContentAreaSeparator), no GTK rule reaches them. For 7:1: a one-line patched Helium build, or a theme extension instead of GTK mode (loses live dark/light following)? assumed: neither until you say; lines stay as they are (row s67h blocked).
