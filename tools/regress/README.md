@@ -442,3 +442,4 @@ they break.
 | r28-s57g5 | every ledger id with a behaviour has a row here, every row a check that exists | tests/regress/test_list.sh |
 | r28-s99c | chess: no faces or heading icons; the game's panel words on one edge (column 1), keys' clicks shifted with them | tests/content/test_chess.sh |
 | r28-s100c | bar: the weather tile never vanishes (cloud + –° faint, the tooltip why: coming, offline, no place set); the sky glyph its own colour (sun gold, moon mauve, other skies muted; stale all muted) | tests/status/test_weather.sh "first run" · tests/status/test_weather.sh "offline before any forecast" · tests/status/test_weather.sh "NIGHT_LIGHT not a latitude" · tests/status/test_weather.sh "the bar's picture for every code" |
+| r28-s100b | the weather fetch works from the session (diagnosis: the tile was missing because nothing refetched with no bar running) | tests/status/test_weather.sh "stale cache" · tests/status/test_weather.sh "first run" |
