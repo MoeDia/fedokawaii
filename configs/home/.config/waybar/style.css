@@ -83,19 +83,13 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 }
 #custom-torii { margin-left: 8px; padding-right: 10px; }  /* (its 20 px drawing: ink from the pen, no air) */
 #custom-gear  { margin-left: 11px; }
-#custom-menu  { margin-left: 3px; margin-right: 7px; padding-left: 4px; padding-right: 5px; }    /* (its right hairline on x 1911) */
-/* the mood's head, the prompt's own (S87.2; tools/build-head.py head-bar: 24 × 30, the paper's rows, one
-   ink, the f the tile's paper; the disc 16 across from its column 4), on the tile's paper over its fibre:
-   the disc's last row on the letters' baseline (the line's row 15), the blood as deep as a g; 10 px of
-   paper either side of the disc (the lighty's points of light may stand in them), the 36 px paper set
-   by the emblem's glyph (26 columns, unseen) and the padding. The earlier 26 px head: head-32*.png */
-#custom-menu {
-  background-image: url("../fedokawaii/current/head-bar.png"), url("../fedokawaii/current/kami-fibre.png");
-  background-repeat: no-repeat, repeat;
-  background-position: 5px 0, 0 0;   /* (the disc on the paper's columns 10–25, the canvas on its rows 0–29) */
-  color: transparent;
-}
-#custom-menu.active { background-image: url("../fedokawaii/current/head-bar-open.png"), url("../fedokawaii/current/kami-fibre.png"); }
+#custom-menu  { margin-left: 3px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }  /* (its right hairline on x 1911) */
+/* the mood's mark (S91.3): the Fedora mark monoline, Sumi Icons Bar's face (art/icons-bar.txt: a 16 px ring of
+   two-pixel strokes, its lower right squared, the f inside on the ring's middle column), on the icons' middle
+   like every bar icon; in the bar's ink, vermilion while quick settings are open. The 36 px paper as before:
+   10 px of it either side of the ring. The earlier pictures, one switch away: head-bar*.png, head-32*.png */
+#custom-menu        { color: @text; }
+#custom-menu.active { color: @accent-text; }
 /* quick settings' gear (tools/build-gear.py: 20 × 20 poses 40 rows apart, so the paper's 30 rows only
    ever hold one): at rest still, its hub a rivet; while they are open it turns, a tooth (45°) in four
    poses of 125 ms, its hub the seal's ink — a picture stepped up 40 rows a pose, nothing redrawn
@@ -193,26 +187,10 @@ button, button:hover, button:active, button:checked { background: none; box-shad
                                                                      column's 2 px of air, not M's 1) */
 
 /* ── the right: what the computer is doing, a tile each · the face ─────────────────── */
-/* the weather: its sky drawn (tools/build-themes.py SKY: 20 × 20, a few inks of the palette), laid
-   on the tile's paper by kawa-weather's class — on the line's rows (5 of paper above), 10 px from the paper's
-   edge (its first column is the border's: 9 here), the temperature's ink 10 px after it (a 0, 1
-   or 2 first has a column of air of its own: l1) */
-#custom-weather {
-  background-position: 9px 5px, 0 0;
-  background-repeat: no-repeat, repeat;
-  padding-left: 39px;
-  padding-right: 8px;   /* (° has 2 px of air) */
-}
-#custom-weather.l1 { padding-left: 38px; }
-#custom-weather.sky-clear        { background-image: url("../fedokawaii/current/sky-clear.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-clear-night  { background-image: url("../fedokawaii/current/sky-clear-night.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-partly       { background-image: url("../fedokawaii/current/sky-partly.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-partly-night { background-image: url("../fedokawaii/current/sky-partly-night.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-cloud        { background-image: url("../fedokawaii/current/sky-cloud.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-fog          { background-image: url("../fedokawaii/current/sky-fog.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-rain         { background-image: url("../fedokawaii/current/sky-rain.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-snow         { background-image: url("../fedokawaii/current/sky-snow.png"), url("../fedokawaii/current/kami-fibre.png"); }
-#custom-weather.sky-storm        { background-image: url("../fedokawaii/current/sky-storm.png"), url("../fedokawaii/current/kami-fibre.png"); }
+/* the weather (S91.4): the sky's monoline glyph (Sumi Icons Bar: sun, moon, the two mixed skies, cloud, fog,
+   rain, snow, storm) and the temperature, one text in the tile's ink: kawa-weather keeps 10 px from the
+   glyph's ink to the figures' (a figure's own air taken off the gap) */
+#custom-weather { padding-right: 8px; }   /* (° has 2 px of air) */
 
 #custom-nowplaying        { color: @text; }
 #custom-nowplaying.paused { color: @muted; }

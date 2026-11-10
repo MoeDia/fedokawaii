@@ -203,17 +203,11 @@ for sel, l, r in (("#custom-torii", IL("torii"), IR("torii")),
                   ("#custom-timer", 0, air("5")[1]), ("#custom-mode", 0, 0)):
     want(f"{sel}: the paper → its ink", L(sel, l), PAD)
     want(f"{sel}: its ink → the paper", R(sel, r), PAD)
-# the weather: its sky a picture (20 × 20, by its class) on the line's rows, 10 px from the
-# paper's edge; the temperature's ink 10 px after it (a 0, 1 or 2 first: l1), 10 to the paper's end
-wp = box("#custom-weather")[3].get("background-position", "").split(",")[0].split()
-wx, wy = px(wp[0]), px(wp[1])
-want("#custom-weather: the paper → its sky", 1 + wx, PAD)
-want("#custom-weather: its sky (20) on the line's rows (5 of paper above)", wy, 5)
-want("#custom-weather: its sky → the temperature's ink", (1 + box("#custom-weather")[0][3] + air("5")[0]) - (1 + wx + 20), PAD)
-want("#custom-weather.l1: its sky → a 1's ink", (1 + box("#custom-weather.l1")[0][3] + air("1")[0]) - (1 + wx + 20), PAD)
-want("#custom-weather: its sky → a 2's ink (no air in the bold)", (1 + box("#custom-weather")[0][3] + air("2")[0]) - (1 + wx + 20), PAD)
-want("#custom-weather: its sky → a minus's ink", (1 + box("#custom-weather")[0][3] + air("-")[0]) - (1 + wx + 20), PAD)
+# the weather (S91.4): its sky a glyph of Sumi Icons Bar, ink from the pen, 10 px from the paper's edge;
+# the temperature 10 px after it (kawa-weather's gap: test_weather), 10 to the paper's end
+want("#custom-weather: the paper → its sky", L("#custom-weather", 0), PAD)
 want("#custom-weather: its ink → the paper", R("#custom-weather", air("°")[1]), PAD)
+want("#custom-weather: no picture of its own", re.findall(r"sky-[a-z-]+\.png", css), [])
 # the layout's mark and the window's name in one tile: the mark 8 from the paper, the name 8
 # after the mark (less its first letter's air: the classes l1–l3), 8 to the paper's end
 want("#custom-layout: the paper → the mark", 1 + box("#custom-layout")[0][3] + IL("spiral"), PAD)
@@ -248,12 +242,11 @@ for sel in ("#custom-menu",):
 gp = box("#custom-gear")[3].get("background-position", "").split(",")[0].split()
 want("#custom-gear: the paper → its ink", 1 + px(gp[0]), PAD)
 want("#custom-gear: its rows (10–29)", 5 + px(gp[1]), 10)
-# the head (S87.2): the prompt's 24-column drawing, its disc on columns 4–19, 10 px from the paper either
-# side; the paper set by the unseen face glyph (26 columns) and the padding; the canvas on the paper's rows
-hp = box("#custom-menu")[3].get("background-position", "").split(",")[0].split()
-want("#custom-menu: the paper → the disc", 1 + px(hp[0]) + 4, PAD)
-want("#custom-menu: the disc → the paper's end", (1 + box("#custom-menu")[0][3] + 26 + box("#custom-menu")[0][1]) - (1 + px(hp[0]) + 20), PAD)
-want("#custom-menu: its canvas on the paper's rows", px(hp[1]), 0)
+# the mark (S91.3): the monoline Fedora mark, Sumi Icons Bar's face (16 columns, ink from the pen),
+# 10 px from the paper either side
+want("#custom-menu: the paper → the mark", L("#custom-menu", 0), PAD)
+want("#custom-menu: the mark → the paper's end", (1 + box("#custom-menu")[0][3] + 16 + box("#custom-menu")[0][1]) - (1 + box("#custom-menu")[0][3] + 16), PAD)
+want("#custom-menu: no picture of its own", re.findall(r"head-[a-z0-9-]+\.png", css), [])
 for sel in ("#custom-tag1", "#focused", "#custom-gear"):
     want(f"→ {sel} (between groups)", gap(sel), 12)
 want("the screen's left edge → the torii's hairline (x 8)", box("#custom-torii")[1][3], 8)

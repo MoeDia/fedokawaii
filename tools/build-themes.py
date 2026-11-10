@@ -70,10 +70,17 @@ def colors_sh(m, p):
     hp = hp_inks(m, p)   # (tairyoku's body and its lit front: the bar's download mark)
     lines.append(f"C_HP={hp[0]}   # tairyoku, a meter's fill")
     lines.append(f"C_HP_HI={hp[1]}   # tairyoku, its front column")
+    lines.append(f"C_MAUVE={MAUVE[m]}   # the clock's AM/PM (S91.6)")
     wing = " ".join(_mixc(p["accent_lo"], p["accent"], i / 9) for i in range(10))
     lines.append(f'C_WING="{wing}"   # the music meter (the clock\'s wings): 1 … 10 px, accent_lo rising to accent')
     lines.append(f'C_ANSI="{" ".join(ansi(p))}"   # the 16 terminal colours (theme.sh: console palette)')
     return "\n".join(lines) + "\n"
+
+
+# the clock's AM/PM (S91.6, the owner: "mauve for the PM and AM"): a soft mauve, wisteria's lighter kin, its
+# own token (no word of the palette is one); APCA Lc on the bar's tile, measured by tools/contrast.py's apca()
+# on 10 Nov 2026: dark d0aed0 on 25201a 62.1, light 845a8e on f9f5de 70.8 (a label's 60, design-system §1)
+MAUVE = {"dark": "d0aed0", "light": "845a8e"}
 
 
 def waybar_css(m, p):
@@ -84,6 +91,7 @@ def waybar_css(m, p):
             ("faint", p["faint"]), ("muted", p["muted"]), ("text", p["text"]),
             ("strong", p["strong"]), ("accent-text", p["accent_text"]), ("strong-on-accent", p["text_on_accent"]),
             ("asagi", p["asagi"]), ("blue", p["blue"]),                  # (blue: the keyboard's AR)
+            ("mauve", MAUVE[m]),                                          # (the clock's AM/PM)
             ("tile", TILE[m]), ("kami-red", KAMI[m]["red"]), ("kami-red-lit", p["accent_hi"]),
             ("seal-ink", P["dark"]["lo"])]   # (the numeral on the seal: Wada's Black, both themes)
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]

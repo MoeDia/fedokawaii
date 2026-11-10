@@ -61,8 +61,8 @@ they break.
 | r26-17 r26-18 r26-19 | the bar's variants he chose from | record: mock-ups, settled by his pick of kami (r26-20) |
 | r27-found-1 | no waybar zombies: nothing sends SIGUSR2 | tests/static/test_barreload.sh "no program, config, installer step" |
 | r27-53-timer | the bar's idle cost: the clock's loop starts no process | tests/menus/test_timer.sh "the bar's loop starts no process" |
-| r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its picture" · tests/session/test_bar.sh "the mood's head: the prompt's Fedora logo" · tools/regress/bar-geometry.sh |
-| r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, now the Fedora head (r28-d1) | tests/static/test_heads.sh "no old head on the head's surfaces" · tests/session/test_bar.sh "the mood's head: the prompt's Fedora logo (S87.2" |
+| r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |
+| r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, now the Fedora head (r28-d1) | tests/static/test_heads.sh "no old head on the head's surfaces" · tests/session/test_bar.sh "the Fedora mark (S91.3)" |
 | r27-1919-2 | every custom icon alive, unique | open T19q: his design review of the icons (an owner call); the drawn icons' checks, tests/static/test_generated.sh, pass (checked Mon 9 Nov) |
 | r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (the tanzaku, to-do, the rule)" |
 | r24-13 r25-3 r27-bug-3 r27-13a | dropdown rows answer the pointer from the first frame, no click first; static rows never selectable | tools/regress/menu-first-click.sh · tests/menus/test_panel.sh "it opens under the pointer" · tests/menus/test_panel.sh "one light in every panel and menu" |
@@ -403,3 +403,4 @@ they break.
 | r28-s87a | no brightness tile on the bar (quick settings alone) | tests/session/test_bar.sh |
 | r28-s91a | the typing lesson: finger line (f → left index lit, F → plus right little), key-cap, board off by default and remembered | tests/content/test_typing.sh |
 | r28-s91b | chess: flat board inks, 20-grid men with a 1 px outline and three tones, Sumi UI coordinates at 3 : 1, thin accent selection | tests/content/test_chess.sh |
+| r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |

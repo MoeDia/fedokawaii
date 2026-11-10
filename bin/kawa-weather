@@ -157,12 +157,16 @@ if [[ $mode != menu ]]; then
   ((${#now[@]})) && sky "${now[1]}" "${now[2]}"
   if [[ $mode == bar ]]; then
     if [[ -z $icon ]]; then echo '{"text":""}'; exit 0; fi           # (nothing known yet: no module)
-    # (the sky is the tile's picture, by its class — the words alone are the text; a 1
-    # first has a column of air of its own (the bold's 0 and 2 have none): l1 takes it back, so the picture → the ink stays 10 px)
+    # (S91.4: the sky's monoline glyph — its bar drawing, ink from the pen — then 10 px of paper to the
+    # figures' ink: a figure with a column of air of its own (width.sh) takes one off the gap)
+    case $pic in clear) v=SUN ;; clear-night) v=MOON ;; *) v=${pic^^}; v=${v//-/_} ;; esac; v=ICON_${v}_BAR
+    # shellcheck source=/dev/null
+    . "$HOME/.config/fedokawaii/width.sh"; __air=''; air "${now[0]}"; l=${__air%% *}
+    gap=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP
+    [[ $l == l1 ]] && gap=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP1
     tip="$WEATHER_CITY · $words" class="\"sky\",\"sky-$pic\""
-    [[ ${now[0]} == 1* ]] && class+=',"l1"'
     if ((age > OLD)); then old "$age"; tip+=" · ${failed:+$failed · }$old"; class+=',"stale"'; fi
-    jq -cn --arg t "${now[0]}°" --arg tip "$tip" --argjson c "[$class]" '{text: $t, tooltip: $tip, class: $c}'
+    jq -cn --arg t "${!v}$gap${now[0]}°" --arg tip "$tip" --argjson c "[$class]" '{text: $t, tooltip: $tip, class: $c}'
   elif [[ -n $icon ]]; then
     printf '%s  %s  %s°  %s\n' "$icon" "$WEATHER_CITY" "${now[0]}" "$words"
   else

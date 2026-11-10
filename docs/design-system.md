@@ -216,7 +216,7 @@ screen and the bar's paper share one rhythm.
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
 | emblem | 16 × 16 | — | the bar's torii and workspace stamp (glyphs) |
-| face | 24 × 30 | — | quick settings' head on the bar's end tile (S87.2): the prompt's Fedora head, one ink (bloody `eb5324`, lighty `3f7ea8`), its f the tile's paper; the disc 16 across, its last row on the letters' baseline, the blood as deep as a descender; 10 px of paper either side of the disc (tools/build-head.py head-bar) |
+| face | 16 × 16 | — | quick settings' mark on the bar's end tile (S91.3): the Fedora mark monoline, Sumi Icons Bar's face (art/icons-bar.txt): a 16 px ring of two-pixel strokes, its lower right squared, the f on its middle columns; on the icons' middle, in `text`, `accent_text` while quick settings are open; 10 px of paper either side. Its weather neighbour: the sky's monoline glyph (sun, moon, the two mixed skies, cloud, fog, rain, snow, storm) and the temperature, one text, `muted` once over an hour old; the clock's AM/PM in `mauve` (dark `d0aed0` Lc 62, light `845a8e` Lc 71 on the tile) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
 | right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
 | edge | 2 | — | the cursor's: the seal's red at the band's left |

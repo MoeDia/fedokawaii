@@ -224,8 +224,10 @@ kawa-timer bar timer >"$TMP/tcell" & BG_PIDS+=($!)
 until_ '[[ -s $TMP/tcell ]]'; eq "$(tail -n1 "$TMP/tcell")" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 until_ '[[ -s $TMP/time ]]'
 # (no air class at any hour: Sumi UI 16's 0 and 1 both have one column before their ink)
-T_RE='(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9] [AP]M"'
-TA_RE='(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9] [AP]M","class":"active"'
+# (S91.6: AM/PM in the mood's mauve, colors.sh's C_MAUVE)
+. "$HOME/.config/fedokawaii/current/colors.sh"
+T_RE="(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\""
+TA_RE="(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\",\"class\":\"active\""
 [[ $(tail -n1 "$TMP/time") =~ ^\{\"text\":\"$T_RE\}$ ]] && _ok || _no "$(tail -n1 "$TMP/time")"
 alive; p=$P; echo "$p kawa-timer" >"$R/kawa-drop.open"; kawa-dwlstatus --wake
 until_ '[[ $(tail -n1 "$TMP/time") == *active* ]]' && _ok || _no "not lit: $(tail -n1 "$TMP/time")"
@@ -350,7 +352,7 @@ case_ "the style (紙 kami): no bar of its own — tiles of washi; every colour 
 S_=$REPO/configs/home/.config/waybar/style.css
 grep -q '^window#waybar { background: transparent;' "$S_" && _ok || _no "the bar has a ground of its own"
 toks=" $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/dark/waybar.css" | tr '\n' ' ')"
-eq "$toks" " surface faint muted text strong accent-text strong-on-accent asagi blue tile kami-red kami-red-lit seal-ink " "waybar.css: these and no more"
+eq "$toks" " surface faint muted text strong accent-text strong-on-accent asagi blue mauve tile kami-red kami-red-lit seal-ink " "waybar.css: these and no more"
 eq " $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" | tr '\n' ' ')" "$toks" "light: the same names"
 bad=""; for u in $(grep -o '@[a-z-]*' "$S_" | grep -v '^@import$\|^@keyframes$' | sort -u); do [[ $toks == *" ${u#@} "* ]] || bad+=" $u"; done
 eq "${bad:-none}" none "style.css names a colour waybar.css does not define"
@@ -391,16 +393,11 @@ for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
 sys.exit(bad)
 EOF
 
-case_ "the mood's head: the prompt's Fedora logo (S87.2; tools/build-head.py head-bar, 24 × 30, the disc 16 across) for both themes, its open frame while quick settings is open, the paper's rows whole, over the tile's fibre"
-for th in dark light; do
-  for f in head-bar head-bar-open; do
-    eq "$(python3 -I -c 'import struct,sys; d=open(sys.argv[1],"rb").read(); print(*struct.unpack(">II", d[16:24]), d[25])' "$REPO/configs/home/.config/fedokawaii/themes/$th/$f.png")" "24 30 6" "$th/$f.png: 24 × 30 with alpha"
-  done
-done
-has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" 'url("../fedokawaii/current/head-bar.png")'
-has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" "background-position: 5px 0, 0 0;" "(24 × 30 on the 36 × 30 paper: the disc 10 px in on both sides, the canvas on the paper's rows)"
-has "$(grep -A5 -E '^#custom-menu \{$' "$S_")" "color: transparent;" "the emblem's glyph keeps the width, unseen"
-has "$(grep -E '^#custom-menu\.active \{' "$S_")" 'url("../fedokawaii/current/head-bar-open.png")'
+case_ "the Fedora mark (S91.3): monoline, Sumi Icons Bar's face, in the bar's ink, vermilion while quick settings is open; no picture (the earlier heads kept, one switch away)"
+has "$(grep -E '^#custom-menu +\{ color' "$S_")" "color: @text;"
+has "$(grep -E '^#custom-menu\.active +\{' "$S_")" "color: @accent-text;"
+lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"
+for th in dark light; do [[ -s $REPO/configs/home/.config/fedokawaii/themes/$th/head-bar.png ]] && _ok || _no "$th/head-bar.png kept"; done
 
 case_ "quick settings' gear (d4, tools/build-gear.py): still at rest, four poses 40 rows apart while open, stepped (no frame between), both moods"
 for th in dark light; do

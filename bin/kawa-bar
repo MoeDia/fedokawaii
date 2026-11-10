@@ -121,9 +121,8 @@ case $item in
          l=""; { IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/${WAYBAR_OUTPUT_NAME:-.}/layout.json" \
                  || IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/layout.json"; } 2>/dev/null
          lit_json "$l" ;;
-  cat)   # quick settings: the head, the Fedora logo (bloody by night, lighty by day: the bar's
-         # style draws its picture; these glyphs, the disc's 26 columns, are unseen), its open frame
-         # while its panel is open
+  cat)   # quick settings: the Fedora mark, monoline (S91.3: Sumi Icons Bar's face, in the bar's ink,
+         # vermilion while its panel is open — the class; the open glyph the same drawing)
          if ((lit)); then printf '{"text":"%s"%s}\n' "$ICON_FACE_OPEN_BAR" "$cls"
          else printf '{"text":"%s"}\n' "$ICON_FACE_BAR"; fi ;;
   gear)  # quick settings: the gear (the bar's style draws it, turning while lit; the glyph is unseen,
