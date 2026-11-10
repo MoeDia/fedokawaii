@@ -539,8 +539,8 @@ s57g	Mon 9	split	S57.2 coherence audit, surface by surface (bar, qs, launcher, m
 s57g1	Mon 9	done	S57.2 static coherence: font families and hex accents across bin/ configs/ src/ against the palette and §2; frames are border-image only	Wed 11 02:09	no stray; the app-vs-desktop font rule added to design-system §2	opus
 s57g2	Mon 9	done	S57.2 kit shots both moods, measured against §3/§4: bar, quick settings, launcher, menus, notices; fix what differs	Wed 11 Nov 02:14	kit --repo-art --bin, both moods: bar (tiles x 8..1911, 4/12 gaps, skull 10 px either side on rows 12-27), qs (keys x 1886, rules 1894 as s91e), launcher (centred 755/1164), notices (one border, x 1911, y 44, 8 apart); rods are s12d mount; §4/§9 text fixed	opus
 s57g2b	Mon 9	todo	S57.2 the critical notice's dismiss keys as pictures like every other keycap: a torii and Shift's arrow in Sumi UI (art/signs.txt, build-fonts.py) used in build-themes.py's mako format; kit notice both moods		found by s57g2: words where qs shows the torii	opus
-s57g3	Mon 9	now	S57.2 kit shots both moods, measured: lock, greeter, installer (splash waits for s57c2)			opus
-s57g4	Mon 9	todo	S57.2 kit shots both moods, measured: terminal, nvim, Agents, Helium, learning			opus
+s57g3	Mon 9	done	S57.2 kit shots both moods, measured: lock, greeter, installer (splash waits for s57c2)	Wed 11 Nov 02:18	lock+greeter held both moods (lock-geometry, test_greeter 105/0, tanuki proof sheets); installer centred to the half px; its crest still the Fedora head = s57c2	opus
+s57g4	Mon 9	now	S57.2 kit shots both moods, measured: terminal, nvim, Agents, Helium, learning			opus
 s57h	Mon 9	todo	S57.2 Guide and docs screenshots refreshed where an old design shows			sonnet
 s57i	Mon 9	todo	S58 installed system + ISO: list what an apply would remove on the PC (read only), ISO file list against docs/superseded.md			sonnet
 s57j	Mon 9	todo	S57.4 S56 gates green, never-again rows for what s57 found, before/after shots for the final report; then s57 done			sonnet
