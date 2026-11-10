@@ -74,7 +74,7 @@ case_ "the shared cuts end at a word, adding nothing"
 eq "$(cut_cols "SanDisk Ultra Fit USB 3.1 Flash Drive" 20)" "SanDisk Ultra Fit"
 eq "$(cut_cols "Supercalifragilistic" 10)" "Supercalif" "one word too long: its first letters"
 eq "$(cut_cols "short" 10)" "short"
-eq "$(cut_cols "夜の音楽 — 坂本龍一" 12)" "夜の音楽 —" "wide letters count two"
+eq "$(cut_cols "夜の音楽 — 坂本龍一" 12)" "夜の音楽" "wide letters count two; a cut never ends on a lone dash"
 src=$(sed -n '/^words() {/,/^}/p' "$REPO/bin/kawa-nowplaying"); eval "$src"
 eq "$(LC_ALL=C.UTF-8; words "Ryuichi Sakamoto — async (Live at Park Avenue Armory)" 30)" "Ryuichi Sakamoto — async (Live"
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -82,8 +82,8 @@ sys.dont_write_bytecode = True; sys.modules["gi"] = None
 l = m.SourceFileLoader("kp", sys.argv[1]); k = u.module_from_spec(u.spec_from_loader("kp", l))
 l.exec_module(k)
 print(repr(k.fit("Home Network 5G Extended", 16 * k.CELL)), repr(k.fit("Home Networkingextended5G", 16 * k.CELL)),
-      repr(k.fit("typed text here", 40, tail=True)))' \
-  "$REPO/bin/kawa-panel")" "'Home Network 5G' 'Home' 'here'" \
+      repr(k.fit("typed text here", 40, tail=True)), repr(k.fit("Weekly sync — Helium", 14 * k.CELL)))' \
+  "$REPO/bin/kawa-panel")" "'Home Network 5G' 'Home' 'here' 'Weekly sync'" \
   "the panel: a state cut to 128 px (a cut on a space keeps the word before it; one inside a word drops it), the typed text keeps its end"
 lacks "$(sed -n '/    def text(cr, x, y, s, name/,/return log.width/p' "$REPO/bin/kawa-panel" | grep -v '"""' | grep -v '^\s*#')" '"…"' "the panel's text() adds no …"
 

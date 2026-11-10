@@ -8,7 +8,7 @@ cols() {
   LC_ALL=C.UTF-8 wc -L <<<"$1"
 }
 # cut_cols TEXT N — TEXT in at most N columns: what does not fit goes, at a word's end where
-# one is (a single word too long loses its last letters) — never an "…", never a space at its
+# one is (a single word too long loses its last letters) — never an "…", never a space or a lone dash at its
 # end (counted in letters, whatever the locale)
 cut_cols() {
   local LC_ALL=C.UTF-8 t=$1 n=$2 w
@@ -16,7 +16,11 @@ cut_cols() {
   t=${t:0:n}
   while (( $(cols "$t") > n )); do t=${t%?}; done
   [[ ${1:${#t}:1} != ' ' && $t == *' '* ]] && { w=${t% *}; [[ -n ${w//[ ]/} ]] && t=$w; }
-  printf '%s' "${t%"${t##*[! ]}"}"
+  t=${t%"${t##*[! ]}"}
+  while [[ $t == *' '* ]]; do   # (never ends on a lone dash: "Weekly sync —" reads as cut short)
+    case ${t##* } in —|–|-|·|'|'|/) t=${t% *}; t=${t%"${t##*[! ]}"} ;; *) break ;; esac
+  done
+  printf '%s' "$t"
 }
 # air TEXT → __air: "lN rM", the bar's classes for TEXT on a tile — the empty columns of Sumi
 # UI 16 (the bar's words; __AIR_* are Sumi UI's at 14) before its first letter's ink (N) and after its last's (M), 0–4 px, so style.css

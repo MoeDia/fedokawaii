@@ -393,3 +393,4 @@ they break.
 | r28-s61e6c3 | the lock picture (gtklock with the scene, both themes, the screen halved), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6c4 | the drives menu picture (stubs/lsblk: one open, one closed; dark beside light), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6c5 | the change menu picture (kawa-config, five parts; dark beside light), by tools/figures.py; the guide lists its rows as the menu does | tests/content/test_learn.sh "docs/figures" case |
+| r28-s61e6c6 | the yazi drives, share and file dialog pictures by tools/figures.py; a cut (kawa-panel fit, width.sh cut_cols) never ends on a lone dash | tests/static/test_noellipsis.sh |

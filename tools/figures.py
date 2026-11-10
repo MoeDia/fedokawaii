@@ -5,7 +5,8 @@ under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
-  app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change)
+  app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change yazi-drives app-share
+  app-filechooser)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -19,6 +20,9 @@ menu-drives: the drives' dropdown (drives.png, a play with docs/build/render/stu
 cut where it differs from base.png, dark beside light.
 menu-change: the change menu (change.png, a play: kawa-config, --bin bin --repo-art) cut where it differs
 from base.png, dark beside light.
+yazi-drives: M in yazi (ydrives.png, stubs/lsblk first on yazi's PATH): the drives' box, 24 px of yazi
+around it. app-share: kawa-share's menu (share.png, four portal lines, wlr-randr stubbed) and
+app-filechooser: kawa-pick's dialog, a PDF previewed (pick.png), each cut where it differs from base2.png.
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground."""
 import os
 import sys
@@ -146,6 +150,11 @@ for n in names:
         im = pair(*(part(t, "drives", "base", (1400, 44, 1920, 500), pad=7) for t in ("dark", "light")), ground_of("dark"))
     elif n == "menu-change":    # the change menu (Super+Shift+U) in the middle of the screen, dark beside light
         im = pair(*(part(t, "change", "base", (0, 60, 1920, 1080), pad=7) for t in ("dark", "light")), ground_of("dark"))
+    elif n == "yazi-drives":    # the drives' box (its frame 692,482 to 1212,622 on the screen) and yazi around it
+        im = pair(*(shot(t, "ydrives").crop((668, 458, 1237, 647)) for t in ("dark", "light")), ground_of("dark"))
+    elif n in ("app-share", "app-filechooser"):    # the share menu, the file dialog, in the middle of the screen
+        im = pair(*(part(t, {"app-share": "share", "app-filechooser": "pick"}[n], "base2", (0, 60, 1920, 1080), pad=7)
+                    for t in ("dark", "light")), ground_of("dark"))
     elif n == "lock":    # the whole screen, halved (a 2x2 box each pixel: the scene's pixels are 2 px)
         im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))
     elif n == "launcher":

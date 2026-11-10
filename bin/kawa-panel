@@ -804,6 +804,9 @@ def title_parts(t):
     return mark, words
 
 
+SEPS = ("—", "–", "-", "·", "|", "/")    # a word that only joins two others
+
+
 def fit(t, w, tail=False):
     """t cut to w px — at a word's end where one is (a single word too long loses its last
     letters); tail: its first letters go, the end of what is typed shows. Never an "…": a
@@ -815,7 +818,10 @@ def fit(t, w, tail=False):
         cut = cut[1:] if tail else cut[:-1]
     if not tail and not cut.endswith(" ") and " " in cut.strip() and t[len(cut):len(cut) + 1] != " ":
         cut = cut.rsplit(" ", 1)[0]          # (a cut that ends on a space ends at a word already)
-    return cut.strip()
+    cut = cut.strip()
+    while not tail and " " in cut and cut.rsplit(" ", 1)[1] in SEPS:
+        cut = cut.rsplit(" ", 1)[0].rstrip()   # (never ends on a lone dash: "Weekly sync —" reads as cut short)
+    return cut
 
 
 def fld(f, i):
