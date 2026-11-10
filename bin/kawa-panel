@@ -121,7 +121,6 @@ POINTER = os.path.join(RUN, "dwl-pointer")
 FRESH = 1.0
 EDGE = 8
 TITLE = {"quick": "quick settings", "sound": "sound", "brightness": "brightness", "menu": "menu"}
-COUNTS = os.path.join(HOME, ".cache/fedokawaii/launcher-counts")   # how often each entry was started
 # a dropdown's button (kawa-bar): kawa-drop.open holds this panel's pid and the script that
 # asked for the menu while it is open; its module is poked (SIGRTMIN+N), the timer's woken
 DROP = os.path.join(RUN, "kawa-drop.open")
@@ -1242,12 +1241,12 @@ def rank(app, words):
 
 
 class Launcher(Menu):
-    """The launcher's menu: the entries (App), how often each was started, what is typed, the
-    answer to it when it is a sum (calc), the entries shown (found)."""
+    """The launcher's menu: the entries (App), what is typed, the answer to it when it is a sum
+    (calc), the entries shown (found: best match first, then A to Z, never most-used first)."""
 
-    def __init__(self, apps, counts):
+    def __init__(self, apps):
         Menu.__init__(self, [], prompt="")
-        self.apps, self.counts = apps, counts
+        self.apps = apps
         self.calc = None                     # (the typed text, its answer)
         self.pending = None                  # (the typed text asked as a sum, its answer not come yet)
         self.found = []
@@ -1259,9 +1258,9 @@ class Launcher(Menu):
         for a in self.apps:
             r = rank(a, words) if words else 0
             if r is not None:
-                got.append((r, -self.counts.get(a.id, 0), a.low, a))
-        got.sort(key=lambda t: t[:3])
-        self.found = [t[3] for t in got]
+                got.append((r, a.low, a))
+        got.sort(key=lambda t: t[:2])
+        self.found = [t[2] for t in got]
 
     def answer_now(self):
         """The answer's row: the answer to what is typed now — or, while that is still being
@@ -1321,7 +1320,7 @@ class Calc(Launcher):
 
     def __init__(self):
         Menu.__init__(self, [], prompt="")
-        self.apps, self.counts, self.found = [], {}, []
+        self.apps, self.found = [], []
         self.calc = self.pending = None
         self.copied = None                   # (what Enter just copied, until the next key: said beside it)
         self.enter = None                    # (Enter pressed before its answer came: done when it comes)
@@ -2656,7 +2655,6 @@ def main(argv):
                 argv = ["footclient", "--"] + argv
             # (setsid -f: its own session, no child of the panel's — a panel restarted keeps it)
             self.launch(["setsid", "-f", "--"] + argv)
-            apps.started(app.id)
 
         def copy_answer(self, text):
             self.launch(["bash", "-c", '. "$HOME/.config/fedokawaii/files.sh"; . "$HOME/.config/fedokawaii/icons.sh"\n'
@@ -2742,34 +2740,6 @@ def main(argv):
                 return found.load_icon() if found else None
             except GLib.Error:
                 return None
-
-        @staticmethod
-        def counts():
-            """How often each entry was started (id|count a line) — fuzzel's own record the first
-            time, so the order you were used to stays."""
-            out = {}
-            for path in (COUNTS, os.path.join(HOME, ".cache/fuzzel")):
-                try:
-                    with open(path, encoding="utf-8") as f:
-                        for line in f:
-                            k, _, n = line.rstrip("\n").rpartition("|")
-                            if k and n.isdigit():
-                                out[k] = int(n)
-                    return out
-                except OSError:
-                    continue
-            return out
-
-        def started(self, aid):
-            c = self.counts()
-            c[aid] = c.get(aid, 0) + 1
-            try:
-                os.makedirs(os.path.dirname(COUNTS), exist_ok=True)
-                with open(COUNTS + ".new", "w", encoding="utf-8") as f:
-                    f.writelines(f"{k}|{n}\n" for k, n in sorted(c.items()))
-                os.replace(COUNTS + ".new", COUNTS)
-            except OSError:
-                pass
 
     apps = Apps()
 
@@ -3800,7 +3770,7 @@ def main(argv):
             if len(f) == 2 and f[0] == "toggle" and f[1] in MODES:
                 panel.request(f[1])
             elif f == ["toggle", "launcher"]:
-                panel.request("launcher", Launcher(apps.list(), apps.counts()), None)
+                panel.request("launcher", Launcher(apps.list()), None)
             elif f == ["toggle", "calc"]:
                 panel.request("calc", Calc(), None)
             elif len(f) == 2 and f[0] == "menu" and f[1].isdigit():
@@ -3834,7 +3804,7 @@ def main(argv):
             if mode == "menu":
                 panel.states["menu"] = Menu([f"part\t{ic['calendar']}\tOctober", "row\t\u25a3\tname\tdetail\t42°", "key\t<\tback"])
             elif mode == "launcher":                   # (the entries read, their icons loaded)
-                panel.states["menu"] = Launcher(apps.list(), {})
+                panel.states["menu"] = Launcher(apps.list())
                 mode = "menu"
             panel.mode = mode
             panel.relayout()

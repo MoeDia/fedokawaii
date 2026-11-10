@@ -55,10 +55,12 @@ def typed(text):
 if sys.argv[3].startswith("#calc"):
     p.request("calc", kp.Calc(), None)
 else:
-    p.request("launcher", kp.Launcher(apps, {}), None)
+    p.request("launcher", kp.Launcher(apps), None)
 exec(sys.argv[3])
 PY
 }
+case_ "A to Z, always: no most-used-first (no count is kept); equal matches in name order"
+eq "$(lp 'print([a.name for a in p.menu.found] if hasattr(p, "menu") else [a.name for a in p.states["menu"].found])')" "['Calculator', 'Helium']" "no query: A to Z"
 # the calculator (kawa-panel's Calc): a panel as the launcher, its own keys
 pc() { lp "#calc
 def typed(text):

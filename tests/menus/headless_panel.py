@@ -86,7 +86,7 @@ while True:
         if len(f) == 2 and f[0] == "toggle" and f[1] in kp.MODES:
             panel.request(f[1])
         elif f == ["toggle", "launcher"]:             # (no applications here: an empty list)
-            panel.request("launcher", kp.Launcher([], {}), None)
+            panel.request("launcher", kp.Launcher([]), None)
         elif len(f) == 2 and f[0] == "menu" and f[1].isdigit():
             menu_from(int(f[1]))
         elif f == ["close"]:

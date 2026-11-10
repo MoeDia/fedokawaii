@@ -4445,8 +4445,7 @@ remember it.
   name is shown.
 * Best matches first: a name that starts with what you typed, then a word of the name that
   does, a name that holds it, what the program is or its keywords, and last the letters in
-  that order anywhere in the name. Among equals, the programs you start most often come
-  first (the counts live in `~/.cache/fedokawaii/launcher-counts`).
+  that order anywhere in the name. Among equals, A to Z: the order never changes with use.
 * **Sums and conversions** are answered as you type, in the first row: `15% of 2400` shows
   *360*, `3 ft to cm` shows *91.44 cm*. **Enter** on that row copies the answer, and a notice
   shows what was copied. (One qalc answers them, started at the first sum and ended two
@@ -13693,7 +13692,6 @@ result.
 | scaled wallpapers and picker previews | `rm -r ~/.cache/fedokawaii/wallpaper-screens ~/.cache/fedokawaii/wallpaper-previews` | in the background at the next login, or now: `kawa-wallpaper --cache` |
 | thumbnails other programs share (the freedesktop.org folder; yazi keeps its own previews under `/tmp`, emptied at every restart) | `rm -r ~/.cache/thumbnails` | when a program needs them again |
 | the clipboard history | Super+V, then Ctrl+X (or `cliphist wipe`) | from your next copy |
-| the launcher's counts (a single file) | `rm ~/.cache/fedokawaii/launcher-counts` | the order of programs starts afresh |
 | book covers and page counts | `rm -r ~/.cache/kawa-books` | as the books window (Super+R) draws them again |
 | old config backups | `rm -r ~/.local/state/fedokawaii/backup/<time>` | — keep the newest until you are sure |
 | the trash | **g t** in yazi → *Empty trash bin*, or `gio trash --empty` (`gio trash --list` shows what is there first) | — |

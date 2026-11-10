@@ -152,7 +152,7 @@ eq "$(py 'fresh(); print(p.head, p.heads, p.rules, p.nones, p.view)')" "(17, 17)
 eq "$(py 'out = []
 fresh(); out.append(p.size[0])
 opened("sound", SOUND); out.append(p.size[0])
-fresh(); p.request("launcher", kp.Launcher([], {}), None); out.append(p.size[0])
+fresh(); p.request("launcher", kp.Launcher([]), None); out.append(p.size[0])
 print(out)')" "[410, 410, 410]" "quick settings, the sound panel and the launcher: one width"
 case_ "the window is the frame's box and its shadow — a column at its right, two rows under it (411 × 596) — and never trimmed to its ink"
 eq "$(py 'fresh(); print(*p.win, p.ox, p.dy, kp.SHADOW_R, kp.SHADOW_B)')" "411 596 0 0 1 2"
@@ -379,7 +379,7 @@ for run in range(25):
         if WHAT == "menu":
             p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True), lambda rc, t: replies.append(rc))
         elif WHAT == "launcher":                  # (the torii, Super+Space: kawa-menu --launcher, "toggle launcher")
-            p.request("launcher", kp.Launcher([], {}), None)
+            p.request("launcher", kp.Launcher([]), None)
         else:
             p.request(WHAT)
         on = {p.what} if p.visible else set()
@@ -388,19 +388,19 @@ for run in range(25):
 print(bad or "ok")')" ok "$what"
 done
 case_ "the launcher (the torii, Super+Space): in the middle of the screen, its own marker and poke; its key again closes it; pressed fast, every press counts"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([], {}), None); print(p.visible, p.what, p.mode, p.place, ", ".join(u.calls[:2]))')" \
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.visible, p.what, p.mode, p.place, ", ".join(u.calls[:2]))')" \
   "True launcher menu ('centre', 0, None) show, light launcher on"
 eq "$(py 'fresh(); out = []
-for i in range(7): p.request("launcher", kp.Launcher([], {}), None); out.append(p.visible); u.t += 0.03
+for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the torii's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([], {}), None); print(p.heads, p.size, p.win, p.rules)')" "[('torii_small', 'launcher', 17, 17)] (410, 302) (411, 306) []" "its heading the small torii; always ten rows tall: 17 + 28 + the line typed on (20) + 20 + 200 + 17 = 302"
-eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([], {}), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([], {}), None); print(p.visible)')" False \
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[('torii_small', 'launcher', 17, 17)] (410, 302) (411, 306) []" "its heading the small torii; always ten rows tall: 17 + 28 + the line typed on (20) + 20 + 200 + 17 = 302"
+eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the torii clicked while it is open: that click closed it — its own call does not reopen it"
-eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([], {}), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([], {}), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([], {}), None); print(p.visible)')" True \
+eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
   "the next click opens it, however soon"
-eq "$(py 'fresh(); p.request(); p.request("launcher", kp.Launcher([], {}), None); print(p.what, "light quick off" in u.calls)')" "launcher True" "over quick settings: they close, it opens"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([], {}), None); r = []; p.request("menu kawa-calendar", kp.Menu(["a"], drop=True), lambda rc, t: r.append(rc)); print(p.what, "light launcher off" in u.calls, r)')" \
+eq "$(py 'fresh(); p.request(); p.request("launcher", kp.Launcher([]), None); print(p.what, "light quick off" in u.calls)')" "launcher True" "over quick settings: they close, it opens"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); r = []; p.request("menu kawa-calendar", kp.Menu(["a"], drop=True), lambda rc, t: r.append(rc)); print(p.what, "light launcher off" in u.calls, r)')" \
   "menu kawa-calendar True []" "a dropdown asked for while it is open: the dropdown in its place, the torii dark"
 case_ "a menu opens keyboard-first: the cursor on its first choice (or --select's); the pointer moves that one cursor, it stays where the pointer left it"
 eq "$(py 'fresh(); p.request("menu x", kp.Menu(["a", "b", "c"]), lambda rc, t: 0); print(p.focus)')" 0
@@ -852,7 +852,7 @@ eq "$(py 'opened("sound", SOUND); p.enter(200, 183); print(p.hot); p.refresh(); 
 case_ "one light in every panel and menu: the pointer moves the cursor in the sound panel, in a menu and in the launcher, as in quick settings"
 eq "$(py 'opened("sound", SOUND); p.enter(200, 203); print(p.hot, p.focus)')" "out:73 out:73" "the sound panel"
 eq "$(py 'fresh(); p.request("menu x", kp.Menu(["a", "b", "c"]), lambda rc, t: 0); it = p.item("2"); p.enter(it.x + 2, it.y + 2); print(p.hot, p.focus)')" "2 2" "a menu"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([], {}), None); print(p.hot, p.focus)')" "None None" "the launcher, no entries: nothing to take"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.hot, p.focus)')" "None None" "the launcher, no entries: nothing to take"
 eq "$(py 'fresh(); p.enter(*mid("night")); print(p.hot, p.focus)')" "night None" "a panel not on screen: no cursor to move"
 case_ "the pointer works whether or not the panel has the keyboard: motion, enter and clicks never ask for it"
 lacks "$(sed -n '/^class Panel/,/^def mark/p' "$REPO/bin/kawa-panel")" 'has_focus'
