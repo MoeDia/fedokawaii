@@ -627,6 +627,14 @@ def foot_block():
     return "\n".join(out)
 
 
+def solid_hair(k, ground):
+    """The hairline of what floats, opaque: KAMI's see-through hairline laid on the ground it frames. Seen
+    through, a window's border under it (quick settings and the notices hang with their right hairline
+    on the window's, 8 px in) drew a second line (S91.5, the double border)."""
+    (r, g, b, a), under = k["hair"], bytes.fromhex(ground)
+    return tuple(round((c * a + u * (255 - a)) / 255) for c, u in zip((r, g, b), under, strict=True)) + (0xff,)
+
+
 def mako(m, p):
     k = KAMI[m]
     def hx(c):
@@ -644,7 +652,7 @@ def mako(m, p):
 # synthesised one smears their pixels.
 background-color=#{p['surface']}ff
 text-color=#{p['text']}
-border-color=#{hx(k['hair'])}
+border-color=#{hx(solid_hair(k, p['surface']))}
 shadow-color=#{hx(k['shadow'][0])} #{hx(k['shadow'][1])}
 summary-icon-color=#{p['accent_text']}
 # kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet)
@@ -1507,7 +1515,7 @@ def panel_conf(m, p):
             "asagi", "flame", "gold")
     k = KAMI[m]   # (accent_hi: a tile's seal the moment it is stamped — design-system §11)
     brass = BRASS[m]
-    frame = {"hair": k["hair"], "shadow1": k["shadow"][0], "shadow2": k["shadow"][1], "dim": (0x11, 0x13, 0x14, 0x66)}
+    frame = {"hair": solid_hair(k, p["ground"]), "shadow1": k["shadow"][0], "shadow2": k["shadow"][1], "dim": (0x11, 0x13, 0x14, 0x66)}
     # (sand: a running timer's bar; ai: a Saturday's indigo; yubi_rim: the pointer's rim, the darkest ink on ink, the brightest paper on paper; the dim: Wada's Black at 40 %, a dialog's, in either mood)
     return (f"# {header('~/.config/fedokawaii/current/panel.conf', 'quick settings in ' + NAMES[m])}\n"
             + "".join(f"{k}={p[k]}\n" for k in keys)

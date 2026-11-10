@@ -404,3 +404,4 @@ they break.
 | r28-s91a | the typing lesson: finger line (f → left index lit, F → plus right little), key-cap, board off by default and remembered | tests/content/test_typing.sh |
 | r28-s91b | chess: flat board inks, 20-grid men with a 1 px outline and three tones, Sumi UI coordinates at 3 : 1, thin accent selection | tests/content/test_chess.sh |
 | r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the Fedora mark (S91.3)" · tools/regress/bar-geometry.sh |
+| r28-s91d | one border per surface: the hairline of panels and notices opaque, so a window border under it never draws a second line | tests/static/test_single_border.sh · tools/border-check.py |

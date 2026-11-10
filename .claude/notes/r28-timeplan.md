@@ -1,4 +1,4 @@
-SHOTS READY 2 (item 6 learn shots and item 7 now2-* shots are posted in img/hi; item 6 has no chess game or typing wpm screen)
+SHOTS READY 3 (S91: img/hi/jump-{bar,qs,typing,chess}-{dark,light}.png + -2x, before | after, captions in img/captions.txt; the bar stacked: 1920 wide at 1:1. S90 fixes not in them yet: s90 is next)
 ## TIME PLAN (S80, posted Tue 10 Nov 01:5x Dubai) · deadline Wed 11 Nov 23:59 (Thu 12 23:59 only if a must needs it)
 State: S51 ended (weekly limit reset 00:01); 14 weekly-limit rows unblocked 01:43; two passes at a time (conductor tools/claude-loop.sh, uncommitted, not ours: the monitor reads it from the PC, not from git); model split per S70.1.
 Order (S80.3), estimate in pass-hours of work, two lanes in parallel:
