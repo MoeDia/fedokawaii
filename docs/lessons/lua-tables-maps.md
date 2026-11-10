@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-tables-lists]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -133,6 +133,6 @@ a: Yes
 Next: functions, which are values too, and closures.
 
 ## checked
-- Lua 5.4 Reference Manual §3.4.9 Table Constructors, 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.4.9
-- Lua 5.4 Reference Manual pairs, 5.4.8: https://www.lua.org/manual/5.4/manual.html#pdf-pairs
-- Lua 5.4 Reference Manual §3.2 Variables, 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.2
+- Lua 5.5 Reference Manual §3.4.9 Table Constructors, 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.4.9
+- Lua 5.5 Reference Manual pairs, 5.5.1: https://www.lua.org/manual/5.5/manual.html#pdf-pairs
+- Lua 5.5 Reference Manual §3.2 Variables, 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.2

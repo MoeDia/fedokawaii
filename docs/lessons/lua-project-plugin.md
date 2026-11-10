@@ -54,7 +54,7 @@ text:gmatch(pattern) walks each piece that matches; %S+ is a run of non-space ch
 
 This split is the lesson. The pure function is easy to test. The editor part is a few lines you can read at a glance. test.lua calls count with known text and uses assert, which stops with a message when a result is wrong.
 
-5.1 / 5.4: this runs the same in both. The file is loaded by Neovim's Lua 5.1 with nvim -l, which finds wordcount.lua in the folder you are in.
+5.1 / 5.5: this runs the same in both. The file is loaded by Neovim's Lua 5.1 with nvim -l, which finds wordcount.lua in the folder you are in.
 
 ## exercise
 Warm-up: Predict first. count("a  b") is called. How many pieces does %S+ find, and why is it not 3? Press [[Super+Return]], type cd ~/dojo/lua, press [[Enter]]. Type nvim warm.lua, press [[Enter]], then ggdG and i. Type local n = 0 for _ in ("a  b"):gmatch("%S+") do n = n + 1 end print(n). Press [[Esc]], type :wq, press [[Enter]]. Type nvim --clean -l warm.lua 2>&1, press [[Enter]]. Compare with your prediction.
@@ -163,6 +163,6 @@ a: nvim -l
 Next: Python's functions again, now with a second language behind you.
 
 ## checked
-- Lua 5.4 Reference Manual §6.4.1 Patterns and string.gmatch, 5.4.8: https://www.lua.org/manual/5.4/manual.html#6.4
+- Lua 5.5 Reference Manual §6.4.1 Patterns and string.gmatch, 5.5.1: https://www.lua.org/manual/5.5/manual.html#6.4
 - Neovim API reference (nvim_create_user_command, nvim_buf_get_lines, nvim_buf_set_lines), 0.12.6: https://neovim.io/doc/user/api.html
 - Neovim starting.txt (the -l argument), 0.12.6: https://neovim.io/doc/user/starting.html

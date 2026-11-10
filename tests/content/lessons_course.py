@@ -42,7 +42,7 @@ syllabus_ids = {i for _, a, b in days for i in (a, b)}
 for lid in sorted(course.keys() - syllabus_ids):
     print(f"FAIL {lid} is in no syllabus day")
 
-LUA_BIN = os.environ.get("LESSONS_LUA_BIN", "")  # (Lua 5.4 and Neovim: found before the sandbox narrows PATH)
+LUA_BIN = os.environ.get("LESSONS_LUA_BIN", "")  # (Lua 5.5 and Neovim: found before the sandbox narrows PATH)
 RUNS = {"python": ["python3", "-I", "-B", "-"], "bash": ["bash", "-s"],
         "rust": ["bash", "-c", "cat > main.rs && rustc -o main main.rs && ./main"],
         "sql": ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "dojo-standin", "sql")],

@@ -149,4 +149,4 @@ Next: programs as services, systemd units, sockets and a database.
 - AddressSanitizer, gcc: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
 - Python getrefcount, 3: https://docs.python.org/3/library/sys.html#sys.getrefcount
 - Rust ownership, book: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
-- Lua GC, 5.4: https://www.lua.org/manual/5.4/manual.html#2.5
+- Lua GC, 5.5: https://www.lua.org/manual/5.5/manual.html#2.5

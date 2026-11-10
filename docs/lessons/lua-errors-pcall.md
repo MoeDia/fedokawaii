@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-modules-require]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -128,6 +128,5 @@ a: After the function: pcall(f, a, b)
 Next: iterators, and a first look at metatables.
 
 ## checked
-- Lua 5.4 Reference Manual §2.3 Error Handling, 5.4.8: https://www.lua.org/manual/5.4/manual.html#2.3
-- Lua 5.4 Reference Manual §6.1 (assert, error, pcall), 5.4.8: https://www.lua.org/manual/5.4/manual.html#6.1
-- Programming in Lua §8.4 Error Handling and Exceptions, 1st: https://www.lua.org/pil/8.4.html
+- Lua 5.5 Reference Manual §2.3 Error Handling, 5.5.1: https://www.lua.org/manual/5.5/manual.html#2.3
+- Lua 5.5 Reference Manual §6.2 Basic Functions (assert, error, pcall), 5.5.1: https://www.lua.org/manual/5.5/manual.html#6.2

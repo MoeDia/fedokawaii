@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# tests/content/test_lua_lessons.sh — the Lua track's lessons (docs/lessons/wip/lua-*, days 20 to 30): each reads to
-# standard 2, needs only what is taught before it, no term means two things, its example prints its output on Lua 5.4,
-# its check fails before and passes after. Skipped where no Lua 5.4 is installed (the dojo's image has it).
+# tests/content/test_lua_lessons.sh — the Lua track's lessons (docs/lessons/lua-*, days 20 to 30): each reads to
+# standard 2, needs only what is taught before it, no term means two things, its example prints its output on Lua 5.5,
+# its check fails before and passes after. Skipped where no Lua 5.5 is installed (the dojo's image has it).
 . "$(dirname "$0")/lib.sh"
 REAL_LUA=$(command -v lua 2>/dev/null)   # (found before the sandbox narrows PATH)
 sandbox

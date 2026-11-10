@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-values-nil]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -44,7 +44,7 @@ string.format fills placeholders in a template. A placeholder is a percent sign 
 a spot in a template, such as %s, where string.format puts the next value
 ```
 
-Lua 5.4 keeps two kinds of number. A whole number is an integer. The slash always gives a float, so 10 / 2 is 5.0. Two slashes divide and round down, so 10 // 3 is 3.
+Lua 5.5 keeps two kinds of number. A whole number is an integer. The slash always gives a float, so 10 / 2 is 5.0. Two slashes divide and round down, so 10 // 3 is 3.
 
 ```term integer
 a whole number, written without quotes or a point, such as 7
@@ -53,7 +53,7 @@ a whole number, written without quotes or a point, such as 7
 a number with a decimal point, such as 3.5
 ```
 
-5.1 / 5.4: Neovim's Lua has one number type and no two slashes. There, 10 / 2 prints 5.
+5.1 / 5.5: Neovim's Lua has one number type and no two slashes. There, 10 / 2 prints 5.
 
 ## exercise
 Warm-up: Predict first. What does print(#"Dia") show? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type these lines:
@@ -114,7 +114,7 @@ lua -e 'print(#"cafe", #"café")'
 ## mistakes
 - Using a plus to join text: Lua adds numbers; the joining sign is two dots.
 - A placeholder and its value in a different order: the first placeholder takes the first value.
-- Expecting 10 / 2 to print 5: in Lua 5.4 it prints 5.0.
+- Expecting 10 / 2 to print 5: in Lua 5.5 it prints 5.0.
 
 ## quiz
 ```quiz
@@ -122,7 +122,7 @@ q: Which sign joins two strings?
 a: Two dots, ..
 q: What does #"Lua" give?
 a: 3
-q: What does 7 // 2 give in Lua 5.4?
+q: What does 7 // 2 give in Lua 5.5?
 a: 3
 ```
 
@@ -130,6 +130,6 @@ a: 3
 Next: tables as lists, Lua's one structure for many things.
 
 ## checked
-- Lua 5.4 Reference Manual §3.4.6 Concatenation, 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.4.6
-- Lua 5.4 Reference Manual string.format, 5.4.8: https://www.lua.org/manual/5.4/manual.html#pdf-string.format
-- Lua 5.4 Reference Manual §3.4.1 Arithmetic Operators, 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.4.1
+- Lua 5.5 Reference Manual §3.4.6 Concatenation, 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.4.6
+- Lua 5.5 Reference Manual string.format, 5.5.1: https://www.lua.org/manual/5.5/manual.html#pdf-string.format
+- Lua 5.5 Reference Manual §3.4.1 Arithmetic Operators, 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.4.1

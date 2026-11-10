@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [bash-pipes-redirects]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -134,6 +134,5 @@ a: nil
 Next: strings, the text values, and joining them.
 
 ## checked
-- Lua 5.4 Reference Manual §2.1 Values and Types, 5.4.8: https://www.lua.org/manual/5.4/manual.html#2.1
-- Lua 5.4 Reference Manual §3.3.4 Control Structures, 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.3.4
-- Programming in Lua ch. 1 Getting Started, 4th: https://www.lua.org/pil/
+- Lua 5.5 Reference Manual §2.1 Values and Types, 5.5.1: https://www.lua.org/manual/5.5/manual.html#2.1
+- Lua 5.5 Reference Manual §3.3.4 Control Structures, 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.3.4

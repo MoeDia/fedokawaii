@@ -1,9 +1,9 @@
-"""tests/content/lua_lessons.py REPO — holds the Lua track (docs/lessons/wip/lua-*, days 20 to 30 in the syllabus) to the standard.
+"""tests/content/lua_lessons.py REPO — holds the Lua track (docs/lessons/lua-*, days 20 to 30 in the syllabus) to the standard.
 
 Prints "ok ..." or "FAIL ..." a finding. Held: every lesson reads (standard 2), its id is its file's name, what
-it needs is taught earlier in the folder or in wip, a term never means another thing than in the written course,
-its example runs on the dojo's Lua 5.4 (lua-nvim-* on Neovim's nvim -l) and prints its output exactly, its check fails on an empty folder and
-passes after its answer's steps, its answer's own 5.1 / 5.4 note is checked by the lesson's text.
+it needs is taught earlier in the folder, a term never means another thing than in the written course,
+its example runs on the dojo's Lua 5.5 (lua-nvim-* on Neovim's nvim -l) and prints its output exactly, its check fails on an empty folder and
+passes after its answer's steps, its answer's own 5.1 / 5.5 note is checked by the lesson's text.
 """
 import os
 import re
@@ -15,11 +15,11 @@ repo = sys.argv[1]
 sys.path.insert(0, os.path.join(repo, "lib"))
 import lessons as L  # noqa: E402
 
-wip = folder = os.path.join(repo, "docs", "lessons", "wip")
+folder = os.path.join(repo, "docs", "lessons")
 known, glossary = set(), {}
-for name in sorted(os.listdir(wip)):
+for name in sorted(os.listdir(folder)):
     if name.endswith(".md") and not name.startswith("lua-"):
-        r = L.parse(open(os.path.join(wip, name), encoding="utf-8").read(), name)
+        r = L.parse(open(os.path.join(folder, name), encoding="utf-8").read(), name)
         known.add(r["id"])
         for term, meaning in r.get("terms", {}).items():
             glossary.setdefault(term, (meaning, r["id"]))

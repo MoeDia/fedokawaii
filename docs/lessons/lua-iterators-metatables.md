@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-errors-pcall]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -137,6 +137,5 @@ a: No
 Next: Lua inside Neovim, options and keymaps.
 
 ## checked
-- Lua 5.4 Reference Manual §3.3.5 The for Statement (generic for), 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.3.5
-- Lua 5.4 Reference Manual §2.4 Metatables and Metamethods (__index), 5.4.8: https://www.lua.org/manual/5.4/manual.html#2.4
-- Programming in Lua §7 Iterators and the Generic for, 1st: https://www.lua.org/pil/7.html
+- Lua 5.5 Reference Manual §3.3.5 The for Statement (generic for), 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.3.5
+- Lua 5.5 Reference Manual §2.4 Metatables and Metamethods (__index), 5.5.1: https://www.lua.org/manual/5.5/manual.html#2.4

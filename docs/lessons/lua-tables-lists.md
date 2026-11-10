@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-strings]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -131,6 +131,6 @@ a: The position and the item
 Next: tables as maps, with names for keys.
 
 ## checked
-- Lua 5.4 Reference Manual §3.4.7 The Length Operator, 5.4.8: https://www.lua.org/manual/5.4/manual.html#3.4.7
-- Lua 5.4 Reference Manual table.insert, 5.4.8: https://www.lua.org/manual/5.4/manual.html#pdf-table.insert
-- Lua 5.4 Reference Manual ipairs, 5.4.8: https://www.lua.org/manual/5.4/manual.html#pdf-ipairs
+- Lua 5.5 Reference Manual §3.4.7 The Length Operator, 5.5.1: https://www.lua.org/manual/5.5/manual.html#3.4.7
+- Lua 5.5 Reference Manual table.insert, 5.5.1: https://www.lua.org/manual/5.5/manual.html#pdf-table.insert
+- Lua 5.5 Reference Manual ipairs, 5.5.1: https://www.lua.org/manual/5.5/manual.html#pdf-ipairs

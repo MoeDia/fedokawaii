@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [lua-functions-closures]
 standard: 2
-software: lua 5.4
+software: lua 5.5
 ---
 ## remember
 ```quiz
@@ -125,5 +125,4 @@ a: return M
 Next: errors, and how pcall catches them.
 
 ## checked
-- Lua 5.4 Reference Manual §6.3 Modules (require, package.loaded, package.preload), 5.4.8: https://www.lua.org/manual/5.4/manual.html#6.3
-- Programming in Lua §8.1 The require Function, 1st: https://www.lua.org/pil/8.1.html
+- Lua 5.5 Reference Manual §6.4 Modules (require, package.loaded, package.preload), 5.5.1: https://www.lua.org/manual/5.5/manual.html#6.4
