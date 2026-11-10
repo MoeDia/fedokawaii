@@ -3,7 +3,7 @@
 # prompt rendered headless (tools/kit.sh --play, the real GPU, both themes) in a git folder with
 # changes, after a command that failed in 3 s or more, and measured against docs/design-system.md
 # §7 (the prompt) to the pixel —
-#   · the seal, every paper and the slip exactly the cell's 20 rows, all on one line
+#   · the seal, every paper, the rule between two segments (S87.4) and the slip exactly the cell's 20 rows, all on one line
 #   · the seal five cells (its carved edges, the head's three); each paper starting on the 8 px
 #     grid from the seal: the branch, the code (the lacquer, its own block), the time; the slip's
 #     end on the grid, its eased corners the same top and bottom
@@ -46,7 +46,7 @@ from PIL import Image
 shot, th, ini = sys.argv[1:4]
 sec = re.search(r"^\[colors-%s\]\n(.*?)(?=^\[|\Z)" % th, open(ini).read(), re.S | re.M).group(1)
 col = {int(k): tuple(bytes.fromhex(v)) for k, v in re.findall(r"^(\d+)=([0-9a-f]{6})", sec, re.M)}
-F, G, T, L = col[27], col[28], col[29], col[31]
+F, R, L = col[27], col[28], col[31]; T = F    # (S87.4: one paper, the rule between its segments)
 im = Image.open(shot).convert("RGB"); px = im.load(); W, H = im.size
 bad = []
 def no(what): bad.append(f"{th}: {what}")
@@ -63,18 +63,31 @@ def rows(c, xa, xb):
     r = [y for y in range(y0 - 3, y0 + 23) if any(px[x, y] == c for x in range(xa, xb))]
     return (r[0] - y0, r[-1] - y0) if r else None
 # the papers along the middle row, in order
-order, x = [], x0
+order, rules, brk, x = [], [], False, x0
 while x < W and px[x, mid] != bg:
     c = px[x, mid]
-    if c in (F, G, T, L) and (not order or order[-1][0] != c): order.append([c, x, x])
+    if c == R and order and order[-1][0] == F: rules.append(x); brk = True
+    if c in (F, L) and (not order or order[-1][0] != c or brk): order.append([c, x, x]); brk = False
     if order and c == order[-1][0]: order[-1][2] = x
     x += 1
 end = x - 1
-names = {F: "folder", G: "branch", T: "time", L: "lacquer"}
-seq = [names[c] for c, _, _ in order]
-if seq != ["lacquer", "folder", "branch", "lacquer", "time"]: no(f"blocks {seq}, want seal, folder, branch, code, time")
+seq = ["lacquer" if c == L else "paper" for c, _, _ in order]
+names = {F: "paper", L: "lacquer"}
+if seq != ["lacquer", "paper", "paper", "lacquer", "paper"]: no(f"blocks {seq}, want seal, folder, branch, code, time")
 else:
     seal, fold, br, code, tm = order
+    # the rule: one between the folder and the branch (none at the lacquer), the cell's 20 rows, centred in its cell
+    if not rules or not all(fold[2] < r < br[1] for r in rules) or rules[-1] - rules[0] + 1 != len(rules):
+        no(f"the rule's columns {rules}, want one stroke between the folder (to x {fold[2]}) and the branch (from x {br[1]})")
+    else:
+        cell = x0 + (rules[0] - x0) // 8 * 8
+        # (the paper right of the stroke is the rule's cell: the branch's block starts at its end)
+        if any(px[x, mid] != F for x in range(rules[-1] + 1, cell + 8)): no(f"the rule's cell not paper right of its stroke (x {rules[-1] + 1}–{cell + 7})")
+        br[1] = cell + 8
+        la, ra = rules[0] - cell, cell + 7 - rules[-1]
+        if abs(la - ra) > 1: no(f"the rule {la} px from its cell's left, {ra} from its right")
+        rr = [y for y in range(y0 - 3, y0 + 23) if px[rules[0], y] == R]
+        if (rr[0] - y0, rr[-1] - y0) != (0, 19): no(f"the rule's rows {rr[0] - y0}–{rr[-1] - y0}, want 0–19: the cell's 20")
     for c, a, b in order:
         if rows(c, a + 2, b - 2) != (0, 19): no(f"the {names[c]}'s rows {rows(c, a + 2, b - 2)}, want (0, 19): the cell's 20")
     if fold[1] - x0 not in (38, 39, 40): no(f"the seal {fold[1] - x0} px wide, want 40 (five cells, its carving into the folder)")

@@ -61,16 +61,16 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
 | `select_edge` | `eb5324` | `a84222` | … yubi, the cursor's pointer in the gutter left of the row (the panels; a terminal list: its 2 px edge): the seal's red |
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `713724` a84222 → 121b1b 0.35 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground (APCA Lc 60) |
-| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there) and a failed command's code in the prompt: the lacquer (漆), one in both moods |
+| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there) and the prompt's seal and a failed command's code: the lacquer (漆), one in both moods |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you (a meter's gold and indigo: `hp*`, §4 Meter) |
 | `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a meter's segments over 80 % |
 | `gold` | `c5a56e` Isabella Color | `e2b540` Yellow Ocher | metal and leaf in art only (rod caps, a halo, a demon's eyes, the torches' brass) — never words |
 | `lit` | `e7cfa1` | `122625` | an inverted chip's fill: the editor's selection, a TUI's marked items |
 | `lit_text` | `181715` | `f8f3d8` | ink on `lit` |
-| `paper_folder` | `fdbf68` Cream Yellow | `fdbf68` Cream Yellow | the prompt's folder block (from Wada's combination #300 — the same papers in both moods; foot's 27–29, their ink 30: §7) |
-| `paper_git` | `b5decc` Turquoise Green | `b5decc` Turquoise Green | the prompt's git block |
-| `paper_time` | `78cdd0` Calamine Blue | `78cdd0` Calamine Blue | the prompt's block of the time and the jobs |
+| `paper_folder` | `fdbf68` Cream Yellow | `fdbf68` Cream Yellow | a finger's colour in the typing game (Wada's combination #300, the same in both moods; the prompt's papers until S87.4: §7) |
+| `paper_git` | `b5decc` Turquoise Green | `b5decc` Turquoise Green | a finger's colour in the typing game |
+| `paper_time` | `78cdd0` Calamine Blue | `78cdd0` Calamine Blue | a finger's colour in the typing game |
 | `tile` | `25201a` | `f9f5de` | the bar's paper (§8) |
 
 The 16 terminal colours (foot, the console, every TUI) come from the same families; `ansi0` is
@@ -576,13 +576,15 @@ content, inside its margin of one cell:
   and 8, foot letting a glyph spill into one blank cell only): bloody in the dark mood, lighty in the light; the blood runs,
   the light spreads, when the last command failed; a switch of mood reaches an open terminal at its next prompt. The seal:
   the head in cream (foot's slot 32) on the lacquer (slot 31), an edge cell either side carved by hand (cap-seal-start,
-  cap-seal-end: 8 × 20, the terminal's cell exactly). The blocks: three papers of Wada's combination #300 (Cream Yellow,
-  Turquoise Green, Calamine Blue: `tools/wada-palette.py`'s paper_* tokens, foot's colours 27–29, their ink 30, the same
-  papers in both moods), words at 9.5 : 1 and more (APCA Lc 68 and more): the folder (the one above it too), the branch and
-  its changes, the time of a long command and the background jobs (one block); a failure's code a block of its own on
-  the lacquer, cream words (7.9 : 1). Papers meet plainly, no edge between; the last ends in a slip's eased corners
-  (cap-slip-end) — then a space, `›` and a space. A narrow window gives up the time, the jobs, the branch, the folder
-  above, then the folder's end (`tools/build-themes.py` writes the papers; `configs/home/.bashrc.d/` draws it).
+  cap-seal-end: 8 × 20, the terminal's cell exactly). Two colours in the whole line (the owner, S87.4, 10 Nov): one quiet
+  stone paper (`edge2`, foot's 27) under every segment, its words in the text ink (30: dark `text` 8.5 : 1, light
+  `strong` 9.6 : 1); the muted ink (28 and 21) for the rule `│` where two segments of the paper meet (6.5 and 3.4 : 1)
+  and for the `›` on the ground (9.0 and 4.8 : 1); and the lacquer, the one accent, for the head's seal and a failure's
+  code (cream words, 7.9 and 8.5 : 1). The segments: the folder (the one above it too), the branch and its changes,
+  the time of a long command and the background jobs (one segment); the code a block of its own. The last block ends in
+  a slip's eased corners (cap-slip-end) — then a space, `›` and a space. A text console: red the one colour (the `#`, a
+  failure's code). A narrow window gives up the time, the jobs, the branch, the folder
+  above, then the folder's end (`tools/build-themes.py` writes the paper and inks; `configs/home/.bashrc.d/` draws it).
 
 ## 8. The bar
 

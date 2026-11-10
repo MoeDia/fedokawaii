@@ -4,7 +4,7 @@
 # its scrollback, so a window retiled under a prompt showed the heading twice): eight real foot
 # windows 50 ms apart, each a bash with your prompt (~/.bashrc.d/fedokawaii.sh) and ble.sh, three
 # times; every window must show exactly one prompt line — counted by the folder block's top edge
-# (paper_folder, foot's colour 27: the head before it is a picture that changes with its mood).
+# (the prompt's paper, foot's colour 27: the head before it is a picture that changes with its mood).
 # Headless (tools/kit.sh, the real GPU).
 #   bash tools/regress/prompt-burst.sh [KIT OPTION…]
 # Exit 0 held · 1 a burst showed more or fewer prompts than windows (said) · 2 the kit could not run
@@ -29,7 +29,7 @@ bash "$here/../kit.sh" --theme dark "$@" --out "$out" --play "$out/play.sh" --ti
 # (each prompt's folder block: a row of its paper at least 24 px long with none above it)
 th=$HOME/.config/foot/foot.ini
 [[ " $* " == *" --repo-art "* ]] && th=$here/../../configs/home/.config/foot/foot.ini
-paper=$(sed -n '/^\[colors-dark\]/,/^\[/s/^27=//p' "$th"); [[ $paper =~ ^[0-9a-f]{6}$ ]] || { echo "prompt-burst: no paper_folder in $th" >&2; exit 2; }
+paper=$(sed -n '/^\[colors-dark\]/,/^\[/s/^27=//p' "$th"); [[ $paper =~ ^[0-9a-f]{6}$ ]] || { echo "prompt-burst: no prompt paper in $th" >&2; exit 2; }
 count() { python3 -I -c '
 import sys
 import numpy as np

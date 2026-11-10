@@ -604,10 +604,10 @@ def foot_block():
         out += [f"16={p['accent']}", f"17={p['text_on_accent']}", f"18={p['edge']}", f"19={p['edge2']}",
                 f"20={p['accent_text']}", f"21={p['muted']}", f"22={p['faint']}", f"23={p['strong']}",
                 f"24={p['select']}", f"25={p['text_on_select']}"]
-        # the prompt's three papers (27–29: the folder, git, the time and jobs — tools/wada-palette.py's
-        # paper_* tokens) and the ink its words take on them (30)
-        out += [f"{27 + i}={p['paper_' + k]}" for i, k in enumerate(("folder", "git", "time"))]
-        out += [f"30={p['lo'] if m == 'dark' else p['strong']}"]
+        # the prompt's one quiet paper (27: edge2, every segment — S87.4, two colours in the line), the
+        # rule where two of its segments meet (28: the muted ink, the ›'s) and the ink its words take on it (30)
+        out += [f"27={p['edge2']}", f"28={p['muted']}"]
+        out += [f"30={p['text'] if m == 'dark' else p['strong']}"]
         # (31, 32: the lacquer and its cream: a failed command's code in the prompt)
         out += [f"31={p['lacquer']}", f"32={p['text_on_lacquer']}"]
         # 33 the hairline of what floats (§4: dark, text at 50 %; light, strong at 84 %), for a frame a text
