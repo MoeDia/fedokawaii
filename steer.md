@@ -1092,3 +1092,14 @@ The owner (13:00): "also improve the quality of the screenshots."
 - Capture lossless PNG with grim at scale 1, 1:1 pixels, with no resizing, JPEG or blur. Crop exactly round the subject with a small even margin.
 - Also post a 2× nearest-neighbour enlargement of each crop (*-2x.png), so small text and pixel art read clearly on a phone.
 - No password, notification text or personal data on screen. Both modes.
+
+## S89 2026-11-10 13:40 (URGENT: do not end the round early)
+At 13:15 the pulse showed t04 as [now]: "r28-handover.md … the hold file and the conductor stopped — rule 9". That must NOT happen yet. These musts are still todo:
+- s53 (the cooler), s67c (ELF header), s67d4b and s67d6a-c, s67h;
+- s79a, s79d, s81, s82a/b, s85a/b (the lock);
+- s87a2-a5, s87b, s87c (his changes and the shots);
+- s57/s58 (coherence), s60 (hardening), s68, s69 (performance);
+- s59 (purge, README, release), s66 (independent ISO, S-CLOSE).
+1. t04 never sets the hold file or stops the conductor before S66.3: FINAL REPORT on the pulse, then S-CLOSE from Claude. Fold t04's handover into S66's final report. t02/t03 (two identical builds, the VM install) count as a dry run only. The release ISO is built again at the end, after s57 to s69, and proven again (S59, S66).
+2. Rule 9 (the round's own stop rule) is paused for round 28 until S-CLOSE. The deadline is S80/S73's: Wed 11 Nov 23:59, Thu 12 23:59 at most.
+3. Next: finish S87 and post the shots (SHOTS READY 2a/2), then continue S80's order: the lock (s79a, s81, s85, s82), then s57/s58, s60, s68, s69, then s59/s66.
