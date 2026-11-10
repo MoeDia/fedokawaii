@@ -5285,3 +5285,4 @@ r28-s61e6e (done Tue 10 Nov 12:40 +0400): tests/content/learn_figs.py lays out e
 r28-s86a: S86 shots (bar, prompt, quick settings; dark+light) taken from the f45 VM running HEAD ac5da6bf, posted to pulse img/hi/now-*.png with captions; VM mode 1920x1080 failed to apply (1280x800); viewed each PNG. Tue 10 Nov 12:46
 r28-note-s46: herdr pin v0.9.5 is latest (gh release list -R herdrdev/herdr, 10 Nov 13:0x); unchanged
 r28-note-s47c	done		herdr: keep the TUI v0.9.5; herdr-app v0.1.14 has no GitHub release files (gh api releases: 0), only curl|sh from releases.herdr.dev without checksum, needs window+Vulkan: not installable the checked way and heavier. Sources: gh api repos/herdrdev/herdr-app, herdr --version. Tue 10 Nov 13:02
+r28-t02: final ISO 424ce22e built twice, identical sha256 312488e3...25ec; verified by ~/VM/iso/t02/sums.txt (Tue 10 Nov 13:04)
