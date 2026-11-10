@@ -2,7 +2,10 @@
 """tools/figures.py — the handbook's pictures (docs/figures/NAME.png) put together from the kit's
 shots (tools/kit.sh --out DIR/dark, DIR/light): a window cut out where it differs from the shot
 under it, dark beside light, the bar's three parts at twice their size.
-  python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus)"""
+  python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
+  terminal colors app-yazi app-nvim app-lazygit app-btop)
+A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
+terminal's written part (terminal, colors)."""
 import os
 import sys
 
@@ -47,6 +50,15 @@ def stack(parts, ground):
     return im
 
 
+def written(theme, name, pad=16):
+    """the terminal's written part: below the bar, inside the window's frame, where it differs from its ground"""
+    a = shot(theme, name)
+    g = a.getpixel((960, 1000))
+    inner = a.crop((12, 46, a.width - 12, a.height - 12))
+    box = ImageChops.difference(inner, Image.new("RGB", inner.size, g)).convert("L").point(lambda v: 255 if v > 8 else 0).getbbox()
+    return a.crop((max(0, box[0] + 12 - pad), max(0, box[1] + 46 - pad), min(a.width, box[2] + 12 + pad), min(a.height, box[3] + 46 + pad)))
+
+
 def ground(theme):
     return shot(theme, "full").getpixel((960, 1000))
 
@@ -71,6 +83,12 @@ for n in names:
     elif n in ("launcher", "system", "menus"):
         scene = {"launcher": "launcher", "system": "system", "menus": "quick"}[n]
         im = pair(cut("dark", scene, "full"), cut("light", scene, "full"), ground("dark"))
+    elif n == "terminal":
+        im = written("dark", n)
+    elif n == "colors":
+        im = pair(written("dark", n), written("light", n), shot("dark", n).getpixel((960, 1000)))
+    elif n in ("app-yazi", "app-nvim", "app-lazygit", "app-btop"):
+        im = shot("dark", n)
     else:
         sys.exit(f"figures: no recipe for {n}")
     im.save(os.path.join(out, n + ".png"), optimize=True)
