@@ -534,6 +534,8 @@ checked the same way (§27.7).
 
 **Fedora Media Writer** writes the image onto a stick so the PC can start from it. It is
 Fedora's own tool, and it runs on Windows.
+Use it rather than a multi-image stick such as Ventoy: Ventoy's start-up step loads a
+kernel module the Fedora kernel cannot read, and the screen shows `Invalid ELF header magic`.
 
 > **Careful.** Writing the image **erases the whole stick**. Take a stick with nothing you
 > need on it, and unplug every other USB drive first, so you cannot pick the wrong one.
