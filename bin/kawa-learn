@@ -6,11 +6,13 @@ what a lesson asks you to type goes in the terminal next to it (Super+Enter). do
     kawa-learn            the learning room: where you were last, else its list (start, the lessons,
                           the review, chess, typing, the week, the concept map)
     kawa-learn ID         that lesson
+    kawa-learn --part P   that part of the room: start lessons review chess typing week progress
+                          badges map (Super+U's learning rows)
     kawa-learn --text [ID] [--cols N]  a lesson as plain text: today's next, or that one (a text
                           console: fedokawaii learn); on a terminal, in less, then its check
     kawa-learn --place    how far you are, a line of words (and the file Super+U's row reads)
 
-The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r c t w m), q closes; Esc
+The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r c t w p b m), q closes; Esc
 from anything comes back to it. Super+Q at any point, and the next start is where you were (chess
 and typing keep their own place). A window under 40 × 10 says so and waits for more room.
 The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next one waits for its date).
@@ -57,6 +59,9 @@ SEAL_ROWS = 3       # the stamp at a lesson's end: its terminal rows (a 56 px se
 SEAL_COLS = 8
 MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks for more
 ROOM_W = 60         # the room's list at most
+PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
+         "progress": "p", "badges": "b", "map": "m"}   # --part NAME: the room's row it opens
+ASIDES = ("review", "map", "about", "badges", "progress")   # the room's parts drawn as a page of rows
 UNROLL = 0.30       # a lesson opening, seconds (§11: a scroll, 300)
 
 # the inks: foot's palette past the sixteen (screen.sh), so a theme switch reaches every open page
@@ -1071,6 +1076,41 @@ class App:
     def days_done(self):
         return self.course.place()[2], len(self.course.days)
 
+    def lessons_done(self, part=None):
+        """(stamped, all) of the lessons of the days, of one part or of all"""
+        ids = [lid for d in self.course.days for lid in lessons.ids(d)
+               if part is None or self.course.by_id[lid]["part"] == part]
+        return sum(1 for i in ids if i in self.course.done), len(ids)
+
+    def badges(self):
+        """(name, how far, how far it asks): marks that only ever come, never a streak (§7: a day
+        missed costs nothing)"""
+        c = self.course
+        rows = c.reviews()
+        right = sum(1 for _, _, r in rows if r)
+        learned = sum(1 for v in review.concepts(c.deck, c.done, rows).values() if v == "learned")
+        n, total = self.lessons_done()
+        whole_days = sum(1 for d in c.days if all(i in c.done for i in lessons.ids(d)))
+        _, pts = review.rank(c.done, rows)
+        out = [("the first seal", min(n, 1), 1), ("a whole day", min(whole_days, 1), 1),
+               ("ten seals", min(n, 10), 10), ("the first concept learned", min(learned, 1), 1),
+               ("a hundred right answers", min(right, 100), 100), ("ten concepts learned", min(learned, 10), 10)]
+        for part in (1, 2, 3):
+            d, t = self.lessons_done(part)
+            if t:
+                out.append((f"the {PART_NAME[part]} part, every lesson", d, t))
+        out += [("fifty seals", min(n, 50), 50), ("black belt", min(pts, 800), 800), ("every lesson", n, total)]
+        return out
+
+    def meter_runs(self, name, done, total):
+        """a **Meter** (§4) as runs: the name in 10 columns, ten segments, how many"""
+        n = (done * 10 + total - 1) // total if total else 0
+        whole = done == total and total
+        lit, off = self.icon("READ"), self.icon("READ_OFF")
+        # (no-break spaces: the page's wrap keeps the columns)
+        return [(name + "\u00a0" * max(1, 10 - cols(name)), MUTED), (lit * n, MUTED if whole else ACCENT_TEXT),
+                (off * (10 - n), EDGE2), (f"\u00a0\u00a0{done} of {total}", MUTED)]
+
     def heading_row(self, put, r, x, w, icon, name, value):
         """a **Heading** (§3): the icon, the name, the rule as far as the value, the value muted"""
         rule = w - 3 - cols(name) - 1 - cols(value) - 1
@@ -1511,7 +1551,7 @@ class App:
             self.draw_home()
         elif self.screen == "day":
             self.draw_day()
-        elif self.screen in ("review", "map", "about"):
+        elif self.screen in ASIDES:
             self.draw_aside()
         else:
             self.draw_page()
@@ -1524,12 +1564,15 @@ class App:
         done, total = self.days_done()
         due = len(c.due())
         belt, _ = review.rank(c.done, c.reviews())
-        return [("s", "READ", "start", n["title"] if n else "today's pair is done"),
+        c_done, c_all = self.lessons_done()
+        return [("s", "BOOK", "start", n["title"] if n else "today's pair is done"),
                 ("l", "MORTARBOARD", "lessons", f"{done} of {total} days"),
                 ("r", "SEAL", "review", f"{due} due" if due else "nothing due"),
                 ("c", "KNIGHT", "chess", ""),
                 ("t", "KEYCAP", "typing", ""),
                 ("w", "CALENDAR", "the week", belt),
+                ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
+                ("b", "STAR", "badges", f"{sum(1 for b in self.badges() if b[1] >= b[2])} of {len(self.badges())}"),
                 ("m", "SPROUT", "concept map", "")]
 
     def go_home(self):
@@ -1557,7 +1600,7 @@ class App:
             self.open_lesson(self.course.by_id[where])
         elif part == "day":
             self.screen = "day"
-        elif part in ("review", "map", "about"):
+        elif part in ASIDES:
             self.go_aside(part)
         elif part in ("chess", "typing"):
             self.go_home()
@@ -1592,21 +1635,30 @@ class App:
         done, total = self.days_done()
         self.heading_row(put, 1, x0, w, "MORTARBOARD", "learning", f"day {min(done + 1, total)} of {total}")
         self.hits = {}
-        for i, (key, icon, name, value) in enumerate(self.rooms()):
-            self.hits[3 + i] = i
+        rooms = self.rooms()
+        # (rows 3 to the foot's row less one; short of them, the foot goes, then the list scrolls
+        # to keep the cursor's row: never a row over another)
+        fit = rows - 3 - (2 if rows - 5 >= len(rooms) else 0)
+        first = min(max(0, self.at - fit + 1), max(0, len(rooms) - fit))
+        for i, (key, icon, name, value) in enumerate(rooms):
+            if not first <= i < first + fit:
+                continue
+            r = 3 + i - first
+            self.hits[r] = i
             room = w - 9 - cols(name) - 3
             # (the value, cut at a word to what is left; nothing in its place)
             value = plain(wrap([(value, "")], max(1, room))[0]) if cols(value) > room else value
-            pad = " " * max(2, w - 7 - cols(name) - cols(value))
+            pad = " " * max(2, w - 8 - cols(name) - cols(value))   # (to the heading's last column)
             if i == self.at:
                 s = mix(SELECT, ON_SELECT)
                 runs = [(" ", s), (key, s), ("    ", s), (self.icon(icon), s), ("  ", s), (name, s), (pad, s), (value, s), (" ", s)]
-                put(3 + i, x0 - 1, runs)
+                put(r, x0 - 1, runs)
             else:
-                put(3 + i, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, ""),
+                put(r, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, ""),
                                 (pad, ""), (value, MUTED)])
         foot = [("enter", ""), ("  ", ""), ("open", MUTED), ("    ", ""), ("q", ""), ("  ", ""), ("close", MUTED)]
-        put(rows - 2, x0, foot)
+        if rows - 5 >= len(rooms):
+            put(rows - 2, x0, foot)
         self.term.write("\x1b[?1000;1003;1006l")
         self.show([ansi(x) for x in lines], None, False, "\x1b[?25l")
 
@@ -1647,7 +1699,7 @@ class App:
         elif key in ("c", "t"):
             self.play("chess" if key == "c" else "typing")
         else:
-            self.go_aside({"r": "review", "w": "about", "m": "map"}[key])
+            self.go_aside({"r": "review", "w": "about", "m": "map", "b": "badges", "p": "progress"}[key])
 
     def draw_small(self):
         """a window under the room's least: said, in the room's inks, centred, nothing else"""
@@ -1705,6 +1757,30 @@ class App:
                     body.append([(mark[st[lid]], ink[st[lid]]), ("  ", ""), (c.by_id[lid]["title"], "" if st[lid] != "new" else FAINT),
                                  ("  " + st[lid], MUTED)])
             return ("MORTARBOARD", "concept map", f"{sum(1 for v in st.values() if v == 'learned')} learned", body)
+        if self.screen == "badges":
+            got = 0
+            for name, far, asks in self.badges():
+                won = far >= asks
+                got += won
+                body.append([(self.icon("STAR") if won else self.icon("BOX_OFF"), ACCENT_TEXT if won else FAINT), ("\u00a0\u00a0", ""),
+                             (name, "" if won else MUTED)] + ([] if won or asks == 1 else [(f"\u00a0\u00a0{far} of {asks}", FAINT)]))
+            return ("STAR", "badges", f"{got} of {len(body)}", body)
+        if self.screen == "progress":
+            for part in (1, 2, 3):
+                d, t = self.lessons_done(part)
+                if t:
+                    body.append(self.meter_runs(PART_NAME[part], d, t))
+            body.append(self.meter_runs("days", *self.days_done()))
+            st = review.concepts(c.deck, c.done, rows)
+            if st:
+                body.append(self.meter_runs("concepts", sum(1 for v in st.values() if v == "learned"), len(st)))
+            belt, pts = review.rank(c.done, rows)
+            nxt = [(f, nm) for f, nm in review.RANKS if f > pts]
+            body += [[], [("rank", STRONG)],
+                     [(belt, ""), (f"\u00a0\u00a0{pts} points" + (f", {nxt[0][0] - pts} to the {nxt[0][1]}" if nxt else ""), MUTED)],
+                     [], [("left", STRONG)], [(how_long(c.left()), "")]]
+            d, t = self.lessons_done()
+            return ("USAGE", "progress", f"{d} of {t} lessons", body)
         wk = review.look_back(c.done, rows, time.strftime("%Y-%m-%d"))
         belt, pts = review.rank(c.done, rows)
         body = [[("this week", STRONG)],
@@ -1765,7 +1841,14 @@ class App:
             rv["i"] += 1
             rv["shown"] = False
 
-    def run(self, start=None):
+    def go_part(self, part):
+        """--part NAME: straight into that part of the room (Super+U's learning rows)"""
+        keys = [r[0] for r in self.rooms()]
+        self.go_home()
+        self.at = keys.index(PARTS[part])
+        self.enter_room(PARTS[part])
+
+    def run(self, start=None, part=None):
         r, w = os.pipe()
         os.set_blocking(w, False)
         signal.set_wakeup_fd(w, warn_on_full_buffer=False)
@@ -1776,6 +1859,8 @@ class App:
             self.resize()
             if start:
                 self.open_lesson(start)
+            elif part:
+                self.go_part(part)
             else:
                 self.screen = "home"
                 self.resume()
@@ -1933,16 +2018,21 @@ def main(args):
         n = course.next_lesson()
         print(f"day {show[0] if show else len(course.days)} of {len(course.days)}" + (f" · next: {n['title']}" if n else ""))
         return 0
-    start = None
+    start = part = None
+    if args[:1] == ["--part"]:
+        if len(args) != 2 or args[1] not in PARTS:
+            print("usage: kawa-learn --part " + "|".join(PARTS), file=sys.stderr)
+            return 2
+        part, args = args[1], []
     if args:
         start = course.by_id.get(args[0])
         if not start or len(args) > 1:
-            print("usage: kawa-learn [ID | --text [ID] | --place]", file=sys.stderr)
+            print("usage: kawa-learn [ID | --part NAME | --text [ID] | --place]", file=sys.stderr)
             return 2
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         print("kawa-learn: it needs a terminal (--text prints a lesson)", file=sys.stderr)
         return 2
-    return App(course).run(start)
+    return App(course).run(start, part)
 
 
 if __name__ == "__main__":

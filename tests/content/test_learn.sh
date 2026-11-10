@@ -122,7 +122,7 @@ out=$(kawa-learn --text nonsense 2>&1); eq "$?" 1; has "$out" "no lesson nonsens
 out=$(TERM=linux kawa-learn --text the-panel --cols 40); lacks "$out" "—"; lacks "$out" "│"
 
 case_ "no page in a browser (S63: learning is the terminal's alone): --page is misuse"
-clean; out=$(kawa-learn --page the-panel 2>&1); eq "$?" 2; has "$out" "usage: kawa-learn [ID | --text [ID] | --place]"
+clean; out=$(kawa-learn --page the-panel 2>&1); eq "$?" 2; has "$out" "usage: kawa-learn [ID | --part NAME | --text [ID] | --place]"
 lacks "$(cat "$REPO/bin/kawa-learn")" "helium" "Helium is not called"
 
 case_ "the lessons missing: said, with what puts them back; none yet: said; no terminal: said"
@@ -184,7 +184,15 @@ python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq 
 s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "concept map"
 python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" home
 s=$(pty 39x10 '!dump' | screens); has "$s" "make the window bigger"; has "$s" "39 × 10 now, 40 × 10 at least"; lacks "$s" "lessons"
-s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"; has "$s" "concept map"
+s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"; has "$s" "typing"
 s=$(pty 20x10 '!dump' | screens); has "$s" "make the window"; lacks "$s" "…"
+# (s61e2: progress and badges, the room at a part, a short window scrolls the list under the cursor)
+clean; rec 2026-01-01 the-panel
+s=$(pty 118x40 p '!dump' | screens); has "$s" "1 of 6 lessons"; has "$s" "1 of 3"; has "$s" "white belt"; has "$s" "to the yellow belt"
+s=$(pty 118x40 b '!dump' | screens); has "$s" "the first seal"; has "$s" "1 of 10"; lacks "$s" "Traceback"
+s=$(pty 118x40 '!dump' | screens); has "$s" "progress"; has "$s" "badges"; has "$s" "17 %"
+s=$(pty 118x40 --arg --part --arg badges '!dump' | screens); has "$s" "the first seal"
+s=$(pty 60x10 G '!dump' | screens); has "$s" "concept map"; lacks "$s" "q  close"; lacks "$s" "start "
+rc 2 kawa-learn --part nonsense </dev/null
 
 done_
