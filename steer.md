@@ -1202,3 +1202,18 @@ The owner (00:23): "make the prompt super simple and classy using the skull logo
 The owner (01:04): "hurry up a little; use a bit more tokens if needed."
 1. Start S96+S97 (the skull on the bar and in the prompt, and the SHOTS READY 4 shots) NOW, in a second lane next to s82a. Don't wait for s82a to end. Opus may judge the skull design (S70.1).
 2. From now until FINAL REPORT, keep two lanes busy whenever two rows are ready and don't share a VM. Spending more tokens is allowed, within S70.1's model split.
+
+## S99 2026-11-11 01:58 (small changes; part of the S95 refinement)
+The owner (01:53): "what's the icon left of the skull? I want the skull to have more teeth, classic-looking. And in chess, the character icons like 'tengu', and the chess-piece icon left of 'game': no. It has to be super, super minimal and simple."
+1. The bar: the icon left of the skull is custom/gear, which opens quick settings (kawa-quick). The skull (custom/menu) has no click of its own. He asked for the quick-settings icon to BE the skull (S96), and he wants no redundancy. So:
+   - remove custom/gear from the bar;
+   - make the skull the quick-settings button (on-click kawa-quick, the same signal and state);
+   - keep S91.3's look: the bar's ink, the accent only while quick settings is open.
+   Update the docs, keys and tests that mention the gear.
+2. The skull: more teeth, classic-looking. A clear row of teeth across the jaw (upper and lower), a rounded cranium, two eye sockets and a nose. Still 16×16, two-pixel strokes, monoline, on the pixel grid, the same skull in the bar and the prompt (S97). Optically centred.
+3. Chess: remove every decorative icon from the side panel:
+   - the opponent's character avatar (the tengu and the others);
+   - the "you" icon;
+   - the chess-piece icon before "game 57 of 730".
+   Text only: names in the system font, good spacing, aligned in one column. Check the other learning screens for the same kind of decorative icons and drop them where they add nothing (S63: one coherent, minimal TUI).
+4. Re-shoot the bar (dark and light, with 2x crops), the prompt (2x crop) and the chess screen (dark and light). Post them as img/hi/s99-*.png with "SHOTS READY 5" on the pulse's first line, in the second lane next to s57 (S98).
