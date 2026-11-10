@@ -128,18 +128,23 @@ back() {
 # usr_farm — the fake /usr/bin and /usr/share: links to this machine's, without the editors and
 # the like a Minimal Install does not have (the package hooks of the fake dnf add them back),
 # and with the icon themes, Vulkan drivers and launcher entries Fedora's packages would bring
-# (and a locale folder of its own: setup adds the lock screen's words, art/gtklock.mo)
+# (and a locale folder of its own: setup adds the lock screen's words, art/gtklock.mo; and D-Bus's
+# services without mako's)
 usr_farm() {
   local b=$W/usrbin s=$W/usrshare n
   mkdir -p "$b" "$s"
   (cd /usr/bin && find . -mindepth 1 -maxdepth 1 -printf "$W/.usr/bin/%f\\0") | xargs -0 ln -s -t "$b"
-  (cd /usr/share && find . -mindepth 1 -maxdepth 1 ! -name icons ! -name vulkan ! -name applications ! -name locale ! -name plymouth -printf "$W/.usr/share/%f\\0") | xargs -0 ln -s -t "$s"
+  (cd /usr/share && find . -mindepth 1 -maxdepth 1 ! -name icons ! -name vulkan ! -name applications ! -name locale ! -name plymouth ! -name dbus-1 -printf "$W/.usr/share/%f\\0") | xargs -0 ln -s -t "$s"
   for n in vi vim view vimdiff nano emacs flatpak snap nvim agreety greetd gnome-shell steam gamescope; do rm -f "$b/$n"; done
   mkdir -p "$s/icons" "$s/applications" "$s/vulkan/icd.d" "$s/locale"
   for n in /usr/share/locale/*; do [[ $n == */fk ]] || ln -s "$W/.usr$n" "$s/locale/${n##*/}"; done   # (fk: the lock screen's, setup's own)
   mkdir -p "$s/plymouth/themes"   # (sumi: the boot splash, theme.sh's own — a machine that ran it has one)
   for n in /usr/share/plymouth/*; do [[ -e $n && $n != */themes ]] || continue; ln -s "$W/.usr$n" "$s/plymouth/${n##*/}"; done
   for n in /usr/share/plymouth/themes/*; do [[ -e $n && $n != */sumi ]] || continue; ln -s "$W/.usr$n" "$s/plymouth/themes/${n##*/}"; done
+  # (dbus-1/services: without mako's file, which only the fake dnf's mako brings)
+  mkdir -p "$s/dbus-1/services"
+  for n in /usr/share/dbus-1/*; do [[ $n == */services ]] || ln -s "$W/.usr$n" "$s/dbus-1/${n##*/}"; done
+  for n in /usr/share/dbus-1/services/*; do [[ $n == */fr.emersion.mako.service ]] || ln -s "$W/.usr$n" "$s/dbus-1/services/${n##*/}"; done
   for n in /usr/share/icons/*; do   # (Sumi-*: the pointers, setup's own — a machine that ran theme.sh has them)
     [[ $n == */Papirus* || $n == */Adwaita || $n == */Sumi-* ]] || ln -s "$W/.usr$n" "$s/icons/${n##*/}"
   done
@@ -581,6 +586,9 @@ built() {
   printf '#!/bin/sh\n# shadow-color summary-icon-color hanging-indent\necho "Usage: mako [options...]"\n' >"$W/usr/local/bin/mako"
   chmod 755 "$W/usr/local/bin/mako"
   printf '%s\n' "[Service]" "ExecStart=" "ExecStart=/usr/local/bin/mako" >"$W/usr/local/lib/systemd/user/mako.service.d/fedokawaii.conf"
+  mkdir -p "$W/usr/local/share/dbus-1/services" "$W/etc/rpm"
+  printf '%s\n' "[D-BUS Service]" "Name=org.freedesktop.Notifications" "Exec=/usr/bin/mako" "SystemdService=mako.service" >"$W/usr/local/share/dbus-1/services/org.freedesktop.Notifications.service"
+  echo '%_netsharedpath /usr/share/dbus-1/services/fr.emersion.mako.service' >"$W/etc/rpm/macros.fedokawaii"
   { printf '%s\n' "$(conf_val MAKO_TAG)" "$(conf_val MAKO_COMMIT)"; cat "$REPO/src/mako/mako.patch"; } | sha256sum | cut -d' ' -f1 >"$W/usr/local/bin/mako.built"
   # the terminal's foot, as build_foot leaves it: both binaries, the record of what they were built from
   for b in foot footclient; do printf '#!/bin/sh\necho "%s version: %s -pgo"\n' "$b" "$(conf_val FOOT_TAG)" >"$W/usr/local/bin/$b"; chmod 755 "$W/usr/local/bin/$b"; done
