@@ -110,8 +110,7 @@ def add(v):
 add(wp.palette())
 names = re.search(r"^NAMES=\(([^)]*)\)", src, re.M).group(1).split()
 arts = dict(re.findall(r"^ART_(\w+)=\(\n(.*?)\n\)", src, re.M | re.S))
-heads = {"bloody", "lighty"}   # (their pictures are sixels: tools/build-head.py)
-print("names", " ".join(sorted(set(names) - heads)) == " ".join(sorted(arts)))
+print("names", " ".join(sorted(names)) == " ".join(sorted(arts)))
 for n in arts:
     rows = re.findall(r'"([^"]*)"', arts[n])
     pal = dict(kv.split("=") for kv in rows[0].split())
@@ -120,36 +119,21 @@ for n in arts:
     foreign = [v for v in pal.values() if v.lower() not in own]
     print(n, len(grid), {len(r) for r in grid} == {20}, not bad, foreign or "ok")
 EOF
-has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same ten, and the two heads"
-eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 10 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
-case_ "the two heads: a sixel of 288 × 300, the room made before it, the cursor back, the eight facts by column beside it, in its middle"
-mkdir -p "$HOME/.local/share/fedokawaii"
-cp -r "$REPO/configs/home/.local/share/fedokawaii/dark" "$REPO/configs/home/.local/share/fedokawaii/light" "$HOME/.local/share/fedokawaii/"
-for n in bloody lighty; do
-  out=$(F "$n")
-  has "$out" $'\eP0;1;0q"1;1;288;300' "$n: the sixel, its size"
-  has "$out" $'\e[15A\e7\e[3G\eP' "$n: the room, the place saved, the picture from column 3"
-  has "$out" $'\e\\\e8\n\n\n\e[42G' "$n: back to the place, three lines down, the first fact at column 42"
-  eq "$(grep -c $'\e\\[42G' <<<"$out")" 8 "$n: the eight facts"
-  lacks "$out" "38;2;" "$n: no half blocks"
-done
-eq "$(TERM=xterm F bloody | grep -c $'\eP')" 0 "another terminal: the facts alone, no sixel"
+has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same eleven"
+eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 11 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
 case_ "each picture drawn: 8 lines of 20 cells, two pixels per cell in 24-bit colour"
-for n in neko daruma torii pc fuji onigiri chochin cassette kitsune ramen; do
+for n in skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen; do
   out=$(F "$n")
   eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$out")" 8 "$n"
   lacks "$out" "38;2;;" "$n: a colour missing"
 done
-case_ "no name: the mood's own face — bloody in the dark theme, lighty in the light (THEME in the theme's colors.sh); random: one of the twelve, every time (30 runs)"
-eq "$(F)" "$(F bloody)" "the dark theme: bloody"
-mkdir -p "$HOME/.config/fedokawaii/current" && printf 'THEME=light\n' >"$HOME/.config/fedokawaii/current/colors.sh"
-eq "$(F)" "$(F lighty)" "the light theme: lighty"
-rm -f "$HOME/.config/fedokawaii/current/colors.sh"
-bad=0; for _ in {1..30}; do r=$(F random); [[ $(grep -c $'38;2;' <<<"$r") == 8 || $r == *$'\eP0;1;0q'* ]] || bad=$((bad + 1)); done
+case_ "no name: the skull; random: one of the eleven, every time (30 runs)"
+eq "$(F)" "$(F skull)" "no name: the skull"
+bad=0; for _ in {1..30}; do r=$(F random); [[ $(grep -c $'38;2;' <<<"$r") == 8 ]] || bad=$((bad + 1)); done
 eq "$bad" 0
 
 case_ "misuse and help"
-rc 2 F nyan; has "$(F nyan 2>&1)" "pictures are: bloody lighty neko daruma"
+rc 2 F nyan; has "$(F nyan 2>&1)" "pictures are: skull neko daruma"
 rc 2 F neko extra
 rc 0 F --help; has "$(F --help)" "fetch NAME"
 

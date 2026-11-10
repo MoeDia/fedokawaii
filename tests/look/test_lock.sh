@@ -70,7 +70,7 @@ sleep 0.3; called "^pw-play $XDG_RUNTIME_DIR/kawa-unlock.wav$"   # (the chime: 0
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
 case_ "the layout: every id gtklock reads present, none of its own words or keys shown — the scene is the module's"
-for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,samurai.png,samurai.txt,marks.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
+for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,tanuki.png,tanuki.txt,marks.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
 for id in window-box info-box time-box clock-label date-label body-revealer body-grid input-label input-field \
           message-revealer message-scrolled-window message-box unlock-button error-label warning-label; do
   grep -q "id=\"$id\"" "$UI" && _ok || _no "the layout has no $id"
@@ -541,7 +541,7 @@ for line in open(f"{d}/lock-scene.txt"):
     if w: kv.setdefault(w[0], []).append(w[1:])
 x, y, w, h, n, ms, at = map(int, kv["opens"][0])
 kx, ky, kw, kh, kd, kat, kms, kst = map(int, kv["walk"][0])
-assert (ms, at, kd, kat, kms, kst) == (30, 300, 130, 1000, 600, 100), "not lk-options' times (30 ms a pixel from 0.3 s; 130 px in 0.6 s from 1.0 s, a step 100 ms)"
+assert (ms, at, kd, kat, kms, kst) == (30, 300, 130, 1000, 600, 100), "not lk2-parts' times (30 ms a pixel from 0.3 s; 130 px in 0.6 s from 1.0 s, a step 100 ms)"
 op = np.asarray(Image.open(f"{d}/lock-opens.png").convert("RGB"))
 wk = np.asarray(Image.open(f"{d}/lock-walk.png").convert("RGB"))
 sc = np.asarray(Image.open(f"{d}/lock-scene.png").convert("RGB"))

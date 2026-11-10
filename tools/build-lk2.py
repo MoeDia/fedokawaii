@@ -3,7 +3,7 @@
 Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixel for pixel), the Game Boy
 screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
     build-lk2.py [OUT]          OUT/dark, OUT/light (OUT: configs/home/.local/share/fedokawaii, the shipped lock): lock-scene.png/.txt, lock-NAME.png strips,
-                                lock-samurai.png/.txt (the tanuki), lock-marks.png (a heart a key),
+                                lock-tanuki.png/.txt (the tanuki), lock-marks.png (a heart a key),
                                 lock-glass.png (the glass, 4 ×), lock-layout.png (EN, ع: s79a),
                                 lock-says.png (his lines), lock-opens.png (the gate sliding open), lock-walk.png (the
                                 view walking through, the open gate and what lies beyond it above)
@@ -11,7 +11,7 @@ screen 160 × 144 in its middle, nothing else on the screen (no clock, date or p
                                 the login's twin (kawa-greet), the same parts as greet-NAME, his own lines (GREET_SAYS)
     build-lk2.py [OUT [GREET]]  the same, GREET named
     build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
-Drawing from tools/lk-options.py (the option he picked), the scene re-centred; the colours the theme's own
+Drawing from tools/lk2-parts.py (the option he picked), the scene re-centred; the colours the theme's own
 (S41, "fits the theme colors perfectly"): the four shades, the case and the bezel are tokens of
 tools/wada-palette.py (TOKENS below), the shades lightest to darkest, a step of 0.18-0.27 in OKLab L each."""
 import importlib.util
@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image
 
 sys.dont_write_bytecode = True
-_spec = importlib.util.spec_from_file_location("lk", pathlib.Path(__file__).with_name("lk-options.py"))
+_spec = importlib.util.spec_from_file_location("lk", pathlib.Path(__file__).with_name("lk2-parts.py"))
 lk = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lk)
 _spec = importlib.util.spec_from_file_location("wada", pathlib.Path(__file__).with_name("wada-palette.py"))
@@ -48,13 +48,13 @@ SAYS = (lk.SAYS[0], "Whoa, CAPS LOCK!", lk.SAYS[1], lk.SAYS[2])   # his line: at
 GREET_SAYS = ("Ah, you are back!", "Whoa, CAPS LOCK!", "Hmm... not you.", "Come in, come in!")   # the login's (r28 sa31d)
 LX, LY, LW, LH = 6, 105, 148, 18       # the line's place in the box (the strip lock-says.png, a frame a line)
 OX, OY, OW, OH, ON = 60, 42, 40, 50, 21  # the gate's doors, in the Game Boy screen: shut, then a pixel a frame
-OPEN_MS, OPEN_AT = 30, 300             # lk-options Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
+OPEN_MS, OPEN_AT = 30, 300             # lk2-parts Dmg.gbscreen's right: 30 ms a pixel from 0.3 s
 WALK_D, WALK_AT, WALK_MS = 130, 1000, 600   # and from 1.0 s the view 130 px down in 0.6 s, eased
 WALK_STEP = 100                        # his steps: 6 strides of 100 ms, each eased, the view a pixel lower at each footfall
 MX, MY, MW, MH = 6, 0, 42, 30          # the moon's box (dark): it drifts 5 px right and back, a pixel in 6 s
 MOON_DX, MOON_MS = (0, 1, 2, 3, 4, 5, 4, 3, 2, 1), 6000
 POOL_W, POOL_Y = 25, 90                # each lantern's light on the ground (dark), under its 9 px foot
-PINES, PY0, PY1 = (2, 150), 30, 78     # the two pines (lk-options' x), their crowns' rows: a strip each, swaying
+PINES, PY0, PY1 = (2, 150), 30, 78     # the two pines (lk2-parts' x), their crowns' rows: a strip each, swaying
 TIERS = ((3, 30), (6, 40), (9, 52), (12, 66))   # each tier's half-width and top row, the crown's top first
 SWAY = ((0, 0, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0), (1, 1, 1, 0), (1, 1, 0, 0), (1, 0, 0, 0),
         (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0))   # a gust: the top bends a pixel first, then rests
@@ -65,7 +65,7 @@ SWAY_MS = (190, 230)                   # the two out of step
 # 4 × the scene's): the dot-matrix's gaps, the recess's inner shadow, a faint dithered reflection band
 FRAME = {"dark": dict(sheen="edge2", lit="hi", shade="lo", drop="lo", label="faint"),
          "light": dict(sheen="art_umber", lit="faint", shade="strong", drop="edge", label="faint")}
-BX, BY, BW, BH = GX - 20, GY - 16, 200, 176   # the bezel (lk-options Dmg: one round corner, bottom right)
+BX, BY, BW, BH = GX - 20, GY - 16, 200, 176   # the bezel (lk2-parts Dmg: one round corner, bottom right)
 SHEEN = {"dark": (.5, .55), "light": (.28, .4)}   # its densest dither, at the top, and how far down it reaches
 DROP = 6                               # its shadow's depth on the ground, in scene pixels
 GRID_A, INNER_A, BAND_A = .16, (.34, .16), .12   # the gaps' light, the inner shadow's two rows, the band's
@@ -249,7 +249,7 @@ class Lock(lk.Dmg):
         return np.concatenate(out, 1)
 
     def backdrop(self):
-        """lk-options' scene, and in the dark the sky without the moon kept (self.sky): the moon a strip"""
+        """lk2-parts' scene, and in the dark the sky without the moon kept (self.sky): the moon a strip"""
         a = super().backdrop()
         if self.mood == "dark":
             yy, xx = np.mgrid[0:MH, 0:160]
@@ -265,7 +265,7 @@ class Lock(lk.Dmg):
         return a
 
     def ground(self):
-        """lk-options' sky, hill, field and tufts with no pine: what a swaying crown uncovers"""
+        """lk2-parts' sky, hill, field and tufts with no pine: what a swaying crown uncovers"""
         dark = self.mood == "dark"
         yy, xx = np.mgrid[0:144, 0:160]
         b = lk.bayer(144, 160)
@@ -277,7 +277,7 @@ class Lock(lk.Dmg):
         return a
 
     def pine(self, a, x, sway):
-        """a pine's crown (lk-options' four tiers) with each tier sway[j] px downwind, on bare ground; in
+        """a pine's crown (lk2-parts' four tiers) with each tier sway[j] px downwind, on bare ground; in
         the dark its edge lit a shade where the night hill (the crown's own shade) is behind it"""
         a[PY0:PY1, max(x - 9, 0):x + 18] = self.bare[PY0:PY1, max(x - 9, 0):x + 18]
         crown = np.zeros((144, 160 + 18), bool)       # (room for the right pine's clipped side)
@@ -485,8 +485,8 @@ class Lock(lk.Dmg):
         Image.fromarray(sc).save(d / f"{pre}-scene.png")
         cells = [self.tanuki(**c) for c in self.CELLS]
         strip = np.concatenate([rgba(pal, np.minimum(c, 3), c < 9) for c in cells], 1)
-        Image.fromarray(strip, "RGBA").save(d / f"{pre}-samurai.png")
-        (d / f"{pre}-samurai.txt").write_text(f"cell {CW} {CH} {len(cells)}\n" + "\n".join(self.STATES) + "\n")
+        Image.fromarray(strip, "RGBA").save(d / f"{pre}-tanuki.png")
+        (d / f"{pre}-tanuki.txt").write_text(f"cell {CW} {CH} {len(cells)}\n" + "\n".join(self.STATES) + "\n")
         h = lk.HEARTG
         hm = np.full((8, 8), 9, np.uint8)
         lk.blit(hm, h, 0, 0, {"0": 0, "2": 2, "3": 3})
@@ -498,7 +498,7 @@ class Lock(lk.Dmg):
                  "mark {0} {0} {0}".format(''.join(f'{v:02x}' for v in pal[3])),
                  "caps {0}".format(''.join(f'{v:02x}' for v in pal[1])),
                  "caret {0}".format(''.join(f'{v:02x}' for v in pal[3])),
-                 f"words {GY + 144 + 20} {GY + 144 + 34}", f"samurai {GX + CX} {GY + CY}",
+                 f"words {GY + 144 + 20} {GY + 144 + 34}", f"tanuki {GX + CX} {GY + CY}",
                  f"says {GX + LX} {GY + LY} {LW} {LH} {len(says)}   # {pre}-says.png: who, caps, wrong, right"]
         Image.fromarray(np.concatenate([pal[m] for m in self.says()], 1)).save(d / f"{pre}-says.png")
         Image.fromarray(np.concatenate([pal[m] for m in self.opens()], 1)).save(d / f"{pre}-opens.png")

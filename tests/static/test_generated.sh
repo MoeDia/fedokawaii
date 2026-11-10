@@ -83,7 +83,7 @@ copy
 same
 for m in dark light; do
   for s in idle start ready key0 key1 key2 key3 key4 delete right wrong; do
-    has "$(cat "$REPO/configs/home/.local/share/fedokawaii/$m/lock-samurai.txt")" "$s "
+    has "$(cat "$REPO/configs/home/.local/share/fedokawaii/$m/lock-tanuki.txt")" "$s "
   done
 done
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""tools/build-lockmap.py — the walls behind the lock's samurai (owner, 6 Nov: "super pixel-arty, full,
+"""tools/build-lockmap.py — the walls behind the lock's tanuki (owner, 6 Nov: "super pixel-arty, full,
 very fun, a dense metroidvania-map style"; "4 distinct variants for dark AND 4 for light"). Each world is
 a map laid out by hand below, a letter a room on a 16 × 10 grid, cut open like a doll's house; rooms join
 by doors and ladders, the props are drawn by hand in art/lockmap.txt, and the corner's map is the world's
 own rooms. Whole pixels on the lock's grid: 640 × 360, shown 3 × 3 on 1080p. No demon, no angel: those
-stay on the wallpapers. Z is the samurai's room, the same in every world: its floor is STAGE_FLOOR.
+stay on the wallpapers. Z is the tanuki's room, the same in every world: its floor is STAGE_FLOOR.
 
     python3 tools/build-lockmap.py [--preview DIR]
 
@@ -461,7 +461,7 @@ class Map:
                 x, y = c * CW + self.rng.randrange(1, 28), r * CH + self.rng.randrange(1, 26)
                 if self.free(name, x, y, ch):
                     self.blit(name, x, y)
-        # the samurai's room stays clear: a light at each end, nothing near him
+        # the tanuki's room stays clear: a light at each end, nothing near him
         self.dress_stage()
         y, a, b = STAGE_FLOOR, 5 * CW + WALL + 16, 11 * CW - WALL - 26
         for x in (a, b):

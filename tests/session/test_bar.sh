@@ -408,7 +408,7 @@ PY
 has "$(grep -E '^#custom-menu +\{ color' "$S_")" "color: @text;"
 has "$(grep -E '^#custom-menu\.active +\{' "$S_")" "color: @accent-text;"
 lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"
-for th in dark light; do [[ -s $REPO/configs/home/.config/fedokawaii/themes/$th/head-bar.png ]] && _ok || _no "$th/head-bar.png kept"; done
+for th in dark light; do compgen -G "$REPO/configs/home/.config/fedokawaii/themes/$th/head-*" >/dev/null && _no "$th: an old head picture is back" || _ok; done
 
 case_ "quick settings' gear (d4, tools/build-gear.py): still at rest, four poses 40 rows apart while open, stepped (no frame between), both moods"
 for th in dark light; do

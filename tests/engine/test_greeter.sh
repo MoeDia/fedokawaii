@@ -237,7 +237,7 @@ grep -qF 'command = \"env \$(/usr/local/bin/start-dwl --gpu) \\\"XCURSOR_THEME=S
 
 case_ "its look: every file it loads is one setup installs (both themes)"
 for t in dark light; do
-  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/setup/greeter/$t/"greet-{scene,samurai}.{png,txt} "$REPO/configs/setup/greeter/$t/"greet-{says,opens,walk,marks}.png; do
+  for f in "$REPO/configs/home/.config/fedokawaii/themes/$t/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$REPO/configs/setup/greeter/$t/"greet-{scene,tanuki}.{png,txt} "$REPO/configs/setup/greeter/$t/"greet-{says,opens,walk,marks}.png; do
     [[ -s $f ]] && _ok || _no "no $f"
   done
   while IFS= read -r u; do

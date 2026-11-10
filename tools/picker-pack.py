@@ -1,41 +1,16 @@
 #!/usr/bin/env python3
-"""tools/picker-pack.py — the owner's picker page (r28 f16b), its pictures: each option of the sheets alone, 1:1, on a crop
-of the real wallpaper. tools/picker-pack.sh makes the shots and calls this. No design here: the mock-ups are the sheets'.
+"""tools/picker-pack.py — the pieces of the owner's picker page that stay (S57.3: the option sheets went with the picks):
 
     python3 tools/picker-pack.py wall SRC OUT           # the picture cropped to cover the screen, as swaybg shows it
-    python3 tools/picker-pack.py lock WORK HI           # e-*
-    python3 tools/picker-pack.py bar WORK FONTDIR HI    # f-*
-    python3 tools/picker-pack.py window WORK SHOT HI/NAME MOOD   # the window in SHOT, what differs from the wall, with air
-    python3 tools/picker-pack.py helium RUN WORK HI     # i-*
     python3 tools/picker-pack.py motion REC HI SET N MS CROP  # SET-N-dark.mp4 and .png from a recording of a whole screen
 """
-import importlib.util
 import pathlib
 import sys
 
-from PIL import Image, ImageChops
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
-MOODS = ("dark", "light")
-AIR = 56
-
-
-def tool(name):
-    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), ROOT / f"{name}.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def wall(work, mood):
-    return Image.open(pathlib.Path(work) / f"wall-{mood}.png").convert("RGB")
-
-
-def key(im, ground, under):
-    """im with every pixel of the colour ground replaced by under's."""
-    mask = ImageChops.difference(im, Image.new("RGB", im.size, ground)).convert("L").point(lambda v: 255 if v else 0)
-    return Image.composite(im, under, mask)
 
 
 def cut_wall(src, out):
@@ -44,71 +19,6 @@ def cut_wall(src, out):
     w, h = round(im.width * s), round(im.height * s)
     x, y = (w - 1920) // 2, (h - 1080) // 2
     im.resize((w, h), Image.LANCZOS).crop((x, y, x + 1920, y + 1080)).save(out)
-
-
-def lock(work, hi):
-    work, share = pathlib.Path(work), ROOT.parent / "configs/home/.local/share/fedokawaii"
-    for m in MOODS:
-        files = {0: share / m / "lock-scene.png"} | {n: work / "lock" / f"{m}-{n}.png" for n in (1, 2, 3)}
-        for n, f in files.items():
-            save_jpeg(Image.open(f).convert("RGB"), pathlib.Path(hi) / f"e-{n}-{m}.jpg")
-
-
-def save_jpeg(im, out):
-    for q in range(95, 79, -1):                     # (3 MB each at most)
-        im.save(out, quality=q, subsampling=0, optimize=True)
-        if out.stat().st_size <= 3_000_000:
-            break
-    print(out.name, im.size, "q", q, out.stat().st_size)
-
-
-def save_png(im, out):
-    im.save(out, optimize=True)
-    print(pathlib.Path(out).name, im.size, pathlib.Path(out).stat().st_size)
-    if pathlib.Path(out).stat().st_size > 3_000_000:
-        sys.exit(f"{out}: over 3 MB")
-
-
-def bar(work, fontdir, hi):
-    from PIL import ImageFont
-    B = tool("bar-options")
-    fd = pathlib.Path(fontdir)
-    fonts = (ImageFont.truetype(str(fd / "JF-Dot-Shinonome16.ttf"), 16),
-             ImageFont.truetype(str(fd / "JF-Dot-Shinonome16B.ttf"), 16),
-             ImageFont.truetype(str(fd / "JF-Dot-Shinonome14.ttf"), 14))
-    H = 120
-    for m in MOODS:
-        w = wall(work, m)
-        today = w.crop((0, 0, 1920, H))             # (the kit's bar shot: its own rows, the real wall behind)
-        today.paste(Image.open(pathlib.Path(work) / m / "bar.png").convert("RGB"), (0, 0))
-        save_png(today, f"{hi}/f-0-{m}.png")
-        for n, o in enumerate(B.OPTIONS, 1):
-            b = B.draw(m, o, fonts)
-            strip = w.crop((0, 0, 1920, H))
-            strip.paste(key(b.im, B.rgb(b.p["ground"]), w.crop((0, 0, 1920, b.im.height))), (0, 0))
-            save_png(strip, f"{hi}/f-{n}-{m}.png")
-
-
-def window(work, shot, out, mood):
-    im = Image.open(shot).convert("RGB")
-    w = wall(work, mood)
-    diff = ImageChops.difference(im, w).convert("L").point(lambda v: 255 if v > 2 else 0)
-    x0, y0, x1, y1 = diff.crop((0, 40, 1920, 1080)).getbbox()
-    y0, y1 = y0 + 40, y1 + 40
-    print(pathlib.Path(out).name, "window", x1 - x0, "x", y1 - y0)
-    save_png(im.crop((max(0, x0 - AIR), max(40, y0 - AIR), min(1920, x1 + AIR), min(1080, y1 + AIR))), out)
-
-
-def helium(run, work, hi):
-    run = pathlib.Path(run)
-    names = ("now", "tsuitate", "mokuroku", "noren")
-    for m in MOODS:
-        w = wall(work, m)
-        for n, name in enumerate(names):
-            s = Image.open(run / m / f"{name}.png").convert("RGB")
-            im = w.crop((480 - 40, 240 - 40, 480 + s.width + 40, 240 + s.height + 40))
-            im.paste(s, (40, 40))
-            save_png(im, f"{hi}/i-{n}-{m}.png")
 
 
 def motion(rec, hi, st, n, ms, crop):
@@ -163,5 +73,5 @@ def motion(rec, hi, st, n, ms, crop):
 
 
 if __name__ == "__main__":
-    fn = {"motion": motion, "wall": cut_wall, "lock": lock, "bar": bar, "window": window, "helium": helium}[sys.argv[1]]
+    fn = {"motion": motion, "wall": cut_wall}[sys.argv[1]]
     fn(*sys.argv[2:])

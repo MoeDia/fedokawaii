@@ -51,14 +51,14 @@ rx, ry, pitch, rn = map(int, kv["row"][0])
 mw, mh = (int(v) for v in kv["marks"][0][:2])
 k = 1920 // img.width                           # (the scene's pixel on the 1080p screen)
 want = np.asarray(img.resize((img.width * k, img.height * k), Image.NEAREST)).astype(int)
-# (what is still: all but the anim strips, the samurai's cell and the row)
+# (what is still: all but the anim strips, the tanuki's cell and the row)
 keep = np.ones(want.shape[:2], bool)
 for a in kv.get("anim", []):
     x, y, w, h = (int(v) for v in a[1:5])
     keep[k * y:k * (y + h), k * x:k * (x + w)] = False
-if "samurai" in kv:
-    sx, sy = (int(v) for v in kv["samurai"][0])
-    cw, ch = (int(v) for v in open(f"{art}/lock-samurai.txt").readline().split()[1:3])
+if "tanuki" in kv:
+    sx, sy = (int(v) for v in kv["tanuki"][0])
+    cw, ch = (int(v) for v in open(f"{art}/lock-tanuki.txt").readline().split()[1:3])
     keep[k * sy:k * (sy + ch), k * sx:k * (sx + cw)] = False
 keep[k * (ry - mh):k * (ry + mh), k * (rx - mw):k * (rx + pitch * rn + mw)] = False
 def look(name):

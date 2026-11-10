@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # fetch — a small, cute system summary in the spirit of pfetch and nerdfetch: one of
-# ten pixel pictures drawn for this desktop, beside one icon line per fact.
+# eleven pixel pictures drawn for this desktop, beside one icon line per fact.
 #
-#   fetch            the mood's own head: the Fedora logo, bloody in the dark theme, lighty in the light
+#   fetch            the skull (the bar's mark, as in the prompt)
 #   fetch random     one of the pictures at random
-#   fetch NAME       that one: bloody, lighty, neko (beckoning cat), daruma, torii (sunset over
+#   fetch NAME       that one: skull, neko (beckoning cat), daruma, torii (sunset over
 #                    the sea), pc (a beige computer showing Mt Fuji), fuji (dawn over the
 #                    mountain), onigiri, chochin (a paper lantern), cassette, kitsune (a fox
 #                    mask) or ramen
@@ -12,9 +12,7 @@
 # The pictures are real pixel art: two pixels per character cell, drawn with half
 # blocks in 24-bit colour, which foot renders gap-free. Every colour in them is one of
 # the desktop's own (tools/build-themes.py), and each has an ink outline or its own
-# background, so it reads on the dark and the light theme alike. The two heads are larger
-# (tools/build-head.py), foot draws them pixel for pixel, a sixel of
-# 288 × 300, 36 cells × 15 lines, the eight facts beside them, in their middle. The icons are the desktop's own (Sumi Icons); the
+# background, so it reads on the dark and the light theme alike. The icons are the desktop's own (Sumi Icons); the
 # text uses the terminal's 16 colours.
 # Pure bash reading /proc and /etc: nothing to install, prints in a few milliseconds.
 set -u
@@ -22,6 +20,26 @@ set -u
 # ── the pictures: 20 × 16 pixels, one letter per pixel ('.' = transparent); the first entry of
 #    each is its palette, letter=colour ─────────────────────────────────────
 # shellcheck disable=SC2034  # read through the nameref in picture()
+ART_skull=(
+  "R=eb5324"
+  "......RRRRRRRR......"
+  "....RRRRRRRRRRRR...."
+  "...RRR........RRR..."
+  "...RR..........RR..."
+  "..RR............RR.."
+  "..RR..RRR..RRR..RR.."
+  "..RR..RRR..RRR..RR.."
+  "..RR..RRR..RRR..RR.."
+  "..RR.....RR.....RR.."
+  "...RR...RRRR...RR..."
+  "....RRR......RRR...."
+  ".....RR......RR....."
+  ".....RR..RR..RR....."
+  ".....RR..RR..RR....."
+  ".....RRRRRRRRRR....."
+  "......RRRRRRRR......"
+)
+# shellcheck disable=SC2034
 ART_neko=(
   "O=2d251e W=f5ecc2 w=d4bf9a P=f47b58 R=eb5324 Y=fbe6a0 y=e2b540 K=2d251e"
   "..OO.........OO....."
@@ -221,19 +239,12 @@ ART_ramen=(
   ".....OOrrrrrrOO....."
   ".....OOOOOOOOOO....."
 )
-NAMES=(bloody lighty neko daruma torii pc fuji onigiri chochin cassette kitsune ramen)
+NAMES=(skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen)
 
 rgb() { printf -v "$1" '%d;%d;%d' "0x${2:0:2}" "0x${2:2:2}" "0x${2:4:2}"; }
 
-LOGO=() LOGO_W=0 SIX=''
-HEAD_CELLS=36 HEAD_LINES=15 FACTS_AT=42   # (a head's cells and lines: 288 × 300; the facts' column: 2 + its cells + 3 + 1)
-sixel_head() {      # sixel_head dark|light — the head's sixel, as it comes; its lines left empty for the facts
-  [[ $TERM == foot* && -r $HOME/.local/share/fedokawaii/$1/head.six ]] || return 0
-  SIX=$(<"$HOME/.local/share/fedokawaii/$1/head.six") LOGO_W=$HEAD_CELLS
-  local i; for ((i = 0; i < HEAD_LINES; i++)); do LOGO+=(""); done
-}
+LOGO=() LOGO_W=0
 picture() {   # picture NAME — two pixel rows → one line of ▀ / ▄ cells (fg = upper, bg = lower)
-  case $1 in bloody) sixel_head dark; return ;; lighty) sixel_head light; return ;; esac
   local -n art="ART_$1"
   local -A pal=()
   local kv y x top bot t b line
@@ -292,11 +303,8 @@ INFO=(
 
 # ── print: the picture on the left when the terminal shows 24-bit colour ──────
 [[ ${1:-} == @(-h|--help) ]] && { sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0; }
-# (no name: the mood's face — THEME from the theme's own colors.sh; "random": any of them)
-THEME=dark
-# shellcheck source=/dev/null
-[[ -r $HOME/.config/fedokawaii/current/colors.sh ]] && . "$HOME/.config/fedokawaii/current/colors.sh"
-if (($#)); then pick=$1; elif [[ $THEME == light ]]; then pick=lighty; else pick=bloody; fi
+# (no name: the skull; "random": any of them)
+if (($#)); then pick=$1; else pick=skull; fi
 [[ $pick == random ]] && pick=${NAMES[RANDOM % ${#NAMES[@]}]}
 [[ " ${NAMES[*]} " == *" $pick "* && $# -le 1 ]] || { echo "fetch: pictures are: ${NAMES[*]}" >&2; exit 2; }
 [[ $TERM == foot* || ${COLORTERM:-} == truecolor || ${COLORTERM:-} == 24bit ]] && picture "$pick"
@@ -313,16 +321,7 @@ if ((${#LOGO[@]})) && [[ -t 1 ]]; then
   ((${COLUMNS:-0} > 0 && LOGO_W + 5 + w > COLUMNS)) && LOGO=()
 fi
 echo
-if ((${#LOGO[@]})) && [[ -n $SIX ]]; then
-  # the room first (the screen may scroll now, never while the picture is drawn), the picture from
-  # the saved place, back to it: spaces over a sixel would cut it, so the facts are placed by column
-  printf '\n%.0s' "${LOGO[@]}"
-  printf '\e[%dA\e7\e[3G%s\e8' "$HEAD_LINES" "$SIX"
-  top=$(((HEAD_LINES - ${#INFO[@]}) / 2))       # (the facts in the middle of the portrait)
-  printf '\n%.0s' "${LOGO[@]:0:top}"
-  for f in "${INFO[@]}"; do printf '\e[%dG%s\n' "$FACTS_AT" "$f"; done
-  printf '\n%.0s' "${LOGO[@]:top + ${#INFO[@]}}"   # (below the picture's last line)
-elif ((${#LOGO[@]})); then
+if ((${#LOGO[@]})); then
   top=$(((${#LOGO[@]} - ${#INFO[@]}) / 2))   # (a taller picture: the facts in the middle of it)
   for i in "${!LOGO[@]}"; do
     f=''; ((i >= top)) && f=${INFO[i - top]:-}

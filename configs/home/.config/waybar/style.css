@@ -87,7 +87,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 /* the mood's mark (S96, S91.3's rules): a retro pixel skull, Sumi Icons Bar's face (art/icons-bar.txt: 16 × 16,
    two-pixel strokes, mirror-symmetric: the cranium, two 3 × 3 sockets, the nose, the jaw's teeth), on the icons' middle
    like every bar icon; in the bar's ink, vermilion while quick settings are open. The 36 px paper as before:
-   10 px of it either side of the skull. The earlier pictures, one switch away: head-bar*.png, head-32*.png */
+   10 px of it either side of the skull. */
 #custom-menu        { color: @text; }
 #custom-menu.active { color: @accent-text; }
 /* quick settings' gear (tools/build-gear.py: 20 × 20 poses 40 rows apart, so the paper's 30 rows only

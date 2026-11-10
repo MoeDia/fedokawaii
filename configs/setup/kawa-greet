@@ -27,7 +27,7 @@ There is one person on this computer, so there is no user name to type: setup wr
 into greetd's settings (/etc/greetd/fedokawaii.toml), which hand it to this program.
 
 Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, greet-scene.png,
-greet-scene.txt, greet-samurai.png/.txt and its strips — setup installs both themes from configs/setup/greeter), dark or light as the
+greet-scene.txt, greet-tanuki.png/.txt and its strips — setup installs both themes from configs/setup/greeter), dark or light as the
 the clock says (kawa-sun: light from sunrise to sunset in Sharjah, offline; /usr/local/bin/kawa-sun).
 
 greetd's protocol: JSON messages over the socket in $GREETD_SOCK, each after its length
@@ -103,11 +103,11 @@ class Scene:
         self.anims = [dict(name=a[0], img=None, x=int(a[1]), y=int(a[2]),
                            w=int(a[3]), h=int(a[4]), n=int(a[5]), ms=int(a[6]), frame=0) for a in kv.get("anim", [])]
         # LK-2's (kawa-lockmod's twin): the tanuki, his line, the right one's doors and walk
-        self.sx, self.sy = map(int, kv["samurai"][0]) if "samurai" in kv else (0, 0)
+        self.sx, self.sy = map(int, kv["tanuki"][0]) if "tanuki" in kv else (0, 0)
         self.sam, self.states = None, {}
-        if "samurai" in kv:
-            self.sam = cairo.ImageSurface.create_from_png(f"{folder}/greet-samurai.png")
-            with open(f"{folder}/greet-samurai.txt") as f:
+        if "tanuki" in kv:
+            self.sam = cairo.ImageSurface.create_from_png(f"{folder}/greet-tanuki.png")
+            with open(f"{folder}/greet-tanuki.txt") as f:
                 for line in f:
                     w = line.split()
                     if w[:1] == ["cell"]:
@@ -116,7 +116,7 @@ class Scene:
                         self.states[w[0]] = (w[1] == "loop", [tuple(map(int, t.split(":"))) for t in w[2:]])
             self.scols = max(self.sam.get_width() // self.scw, 1)
             if set(self.states) != set(SAM_NAMES):
-                raise ValueError(f"greet-samurai.txt lacks {' '.join(sorted(set(SAM_NAMES) - set(self.states)))}")
+                raise ValueError(f"greet-tanuki.txt lacks {' '.join(sorted(set(SAM_NAMES) - set(self.states)))}")
         self.lx, self.ly, self.lw, self.lh, self.ln = map(int, kv["says"][0]) if "says" in kv else (0, 0, 0, 0, 0)
         self.says = cairo.ImageSurface.create_from_png(f"{folder}/greet-says.png") if self.ln else None
         self.ox, self.oy, self.ow, self.oh, self.on, self.oms, self.oat = map(int, kv["opens"][0]) if "opens" in kv else (0,) * 7

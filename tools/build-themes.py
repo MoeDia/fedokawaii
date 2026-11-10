@@ -1588,11 +1588,17 @@ def _icon(name):
     return bytes.fromhex(m[1].replace("\\x", "")).decode()
 
 
+def _skull_rows():
+    """The skull's 16 rows of "#" and "." (art/icons.txt @skull, the prompt's mark)."""
+    text = (ROOT / "art/icons.txt").read_text()
+    return text.split("\n@skull\n", 1)[1].split("\n\n", 1)[0].split("\n")
+
+
 def ntp_html():
     def mood(m):
         p = P[m]
         return (f"--ground:#{p['ground']};--text:#{p['text']};--strong:#{p['strong']};--muted:#{p['muted']};"
-                f"--faint:#{p['faint']};--edge:#{p['edge2']};--key:#{p['key']};--accent:#{p['accent_text']};--head:url(head-{m}.png)")
+                f"--faint:#{p['faint']};--edge:#{p['edge2']};--key:#{p['key']};--accent:#{p['accent_text']};--head:url(skull-{m}.png)")
 
     def caps(k):
         return "".join(f"<span>{c}</span>" for c in k.split())
@@ -1683,8 +1689,11 @@ def main():
     ext.mkdir(parents=True, exist_ok=True)
     (ext / "ntp.html").write_text(ntp_html())
     (ext / "ntp.js").write_text(NTP_JS)
-    for m in P:
-        (ext / f"head-{m}.png").write_bytes((ROOT / "configs/home/.config/fedokawaii/themes" / m / "head-48.png").read_bytes())
+    skull = _skull_rows()
+    for m in P:      # the new tab's mark: the bar's skull (art/icons.txt @skull, S97) ×3 in the mood's accent text
+        ink = tuple(int(P[m]["accent_text"][i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+        rows = [[ink if c == "#" else (0, 0, 0, 0) for c in line for _ in range(3)] for line in skull for _ in range(3)]
+        (ext / f"skull-{m}.png").write_bytes(png(48, 48, rows))
     (HOME / ".config/nvim/lua/plugins").mkdir(parents=True, exist_ok=True)
     (HOME / ".config/nvim/lua/plugins/colorscheme.lua").write_text(nvim_colorscheme())
     (HOME / ".config/nvim/colors").mkdir(parents=True, exist_ok=True)

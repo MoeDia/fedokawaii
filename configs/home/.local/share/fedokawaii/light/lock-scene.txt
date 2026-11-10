@@ -8,7 +8,7 @@ mark 122625 122625 122625
 caps b6a175
 caret 122625
 words 227 241
-samurai 266 120
+tanuki 266 120
 says 166 168 148 18 4   # lock-says.png: who, caps, wrong, right
 opens 220 105 40 50 21 30 300   # lock-opens.png: the right one's doors
 walk 160 63 160 144 130 1000 600 100   # lock-walk.png: and the view through them

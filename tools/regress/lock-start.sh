@@ -2,7 +2,7 @@
 # tools/regress/lock-start.sh — the lock comes up (every update proves it: lib/guard.sh
 # desktop_starts): kawa-lock in a headless kit — gtklock with its layout and kawa-lockmod, the
 # installed ones — locks the session within 3 s, and the screen shows the mood's scene at whole
-# pixels, pixel for pixel against lock-scene.png (its anim strips, the samurai and the password's
+# pixels, pixel for pixel against lock-scene.png (its anim strips, the tanuki and the password's
 # row aside: they move) — the instant the lock is up and a second later: not the desktop, not gtklock's own line
 # for a single frame (the master's T20 review 1: it eased in for ~140 ms). Both moods, a kit each.
 # Nothing is written to the journal (logger stood in for). Headless (tools/kit.sh, the real GPU).
@@ -68,9 +68,9 @@ for name in ("first", "lock"):
     for a in kv.get("anim", []):                       # (the strips' boxes: flames, stars)
         ax, ay, aw, ah = map(int, a[1:5])
         keep[n * ay:n * (ay + ah), n * ax:n * (ax + aw)] = False
-    if "samurai" in kv:                                # (his cell: he breathes)
-        sx, sy = map(int, kv["samurai"][0])
-        cw, ch = (int(v) for v in open(f"{art}/lock-samurai.txt").readline().split()[1:3])
+    if "tanuki" in kv:                                # (his cell: he breathes)
+        sx, sy = map(int, kv["tanuki"][0])
+        cw, ch = (int(v) for v in open(f"{art}/lock-tanuki.txt").readline().split()[1:3])
         keep[n * sy:n * (sy + ch), n * sx:n * (sx + cw)] = False
     rx, ry, pitch, rn = map(int, kv["row"][0])
     mw, mh = (int(v) for v in kv.get("marks", [[3, 3]])[0][:2])

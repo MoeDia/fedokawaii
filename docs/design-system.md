@@ -29,7 +29,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the typing lesson (S91, S92, owner 10 Nov: no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
 | the chess board and men (S91, owner 10 Nov: retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI (1 × on squares of 40 and 80, 2 × on 120), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
 | the hands of the typing app (owner, 6 Nov: no demon or angel but the wallpapers; `tools/build-typing-art.py`) | a ronin's gauntlets: red lacquer, laced lames, a gold rivet on the tekko, a studded iron cuff, chain mail; each finger's cap wears its colour | a shrine priest's bare hands, an almond nail in each finger's colour, the sleeve of asagi tied back with a red cord |
-| the head (fetch, the browser's extension; owner, 6 Nov: no demon or angel anywhere but the wallpapers; docs/art/heads.md, `tools/build-head.py`) | the Fedora logo, bloody: blood-red, bone f, a wet gloss, blood hanging under it; open: it runs, a drop lets go | the Fedora logo, lighty: bright sky, white f, soft gold points of light; open: the light spreads |
+| the head (fetch, the browser's new tab; S96, S97: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest still draw the Fedora head, docs/art/heads.md, until s57g) | the skull, monoline, two-pixel strokes, `accent_text`; fetch draws it in vermilion `eb5324` | the same skull in the light's `accent_text` |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -650,14 +650,14 @@ the tiles of a group, 12 px between groups.
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
 - **Lock** (gtklock + kawa-lockmod; LK-2 "dmg", his pick S35, r28 sa31; `tools/build-lk2.py`, drawing and palettes
-  from `tools/lk-options.py`). A 480 × 270 scene shown 4 × on 1080p, pixel for pixel, the Game Boy's case colour
+  from `tools/lk2-parts.py`). A 480 × 270 scene shown 4 × on 1080p, pixel for pixel, the Game Boy's case colour
   round it (`ground`), its bezel `edge` (dark) / `art_ink` (light); nothing but the Game Boy screen in its middle,
   160 × 144 (no clock, no date, no power, no LED: S35, "Focus"). Four shades a mood, nothing else, each a token (S41,
   `TOKENS` in build-lk2.py), lightest first, 0.18–0.27 apart in OKLab L: dark `text` `art_olive` `hi` `lo` (lamp-lit
   sumi, `lo` a step under the case), light `view` `art_olive` `muted` `text` (paper, olive, sage, slate). On it a torii, its
   gate shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
   frames, out of step), on the dark the stars twinkling (`anim stars`, eight frames); the tanuki at the gate with his
-  staff (`lock-samurai.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
+  staff (`lock-tanuki.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
   reactions in turn that never tell which key, delete, right: he bows, wrong: eyes shut, he shakes his head); his box
   at the foot of the screen, a 1 px double frame, his line in it ("Who goes there?"): 3 px of air left, right and
   under the box; inside, 5 px over the words, left of them, between them and the hearts and under the hearts (r28 s82a,
@@ -795,7 +795,6 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
   between a triptych's sheets, no face cut by an edge, the subject in the middle where the print
   allows, and a calm top: the first 14 rows of the picture (42 px, the bar's) one ink, fading into the
   picture over the next 24, as the band a printer wiped across the top of the block (ichimonji-bokashi).
-  The two heads are one character sheet at every size (`docs/art/heads.md`).
 
 ## 14. Surfaces and their owners
 

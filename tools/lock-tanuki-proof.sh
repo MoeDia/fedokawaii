@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# tools/lock-samurai-proof.sh MOOD [DIR] — the lock (LK-2) in the real gtklock and the real module, in a headless
+# tools/lock-tanuki-proof.sh MOOD [DIR] — the lock (LK-2) in the real gtklock and the real module, in a headless
 # dwl fenced off the session (own runtime dir and home, no D-Bus, its own Wayland): types, deletes, a wrong try, the
 # right one. Test-only and nowhere in the install: a PAM stand-in (fake words, no real password is ever near it) and
 # a second module for Enter and BackSpace (wtype's never reach GTK 3's key bindings). DIR: a whole art folder
 # (build-lk2.py's), the shipped configs/home/.local/share/fedokawaii/MOOD when left out. Its frames: sheet.png
 # (6 moments) to look at. (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
-#   bash tools/lock-samurai-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
-#   bash tools/lock-samurai-proof.sh light /dev/shm/lk2/light
-#   MEASURE=1 bash tools/lock-samurai-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
+#   bash tools/lock-tanuki-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
+#   bash tools/lock-tanuki-proof.sh light /dev/shm/lk2/light
+#   MEASURE=1 bash tools/lock-tanuki-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
 #     tools/framestat.py) and cpu: gtklock's CPU ms over 5 s untouched and over the typing (r28 s79d)
 set -eu
 mood=$1

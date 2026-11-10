@@ -37,8 +37,8 @@
  *  `markscale M` (default 1), for a scene drawn pixel for pixel: the caret, the sparks, a cross, the
  *  scatter's steps and the shake drawn M times the size round their points, the sparks M times as fast.
  *
- *  The samurai (the owner, 6 Nov: "reacts, super active, while he types"), only with `samurai X Y` in
- *  lock-scene.txt: the cell's top-left in the scene. lock-samurai.png's frames, lock-samurai.txt's
+ *  The tanuki (the owner, 6 Nov: "reacts, super active, while he types"), only with `tanuki X Y` in
+ *  lock-scene.txt: the cell's top-left in the scene. lock-tanuki.png's frames, lock-tanuki.txt's
  *  states and times: idle, start for the first key, one of three cuts in turn for each next one (the
  *  order of the keys, never which), delete, wrong; the right one plays before gtklock unlocks (a hook on
  *  the application's shutdown, ahead of gtklock's handler, for as long as its frames and no longer).
@@ -271,7 +271,7 @@ static struct {
 	int cx, cy, cr;                       /* the plate */
 	int wy0, wy1;                         /* the rows the line of words is centred in */
 	ink ground, arms, core, corner, caps, caret;
-	cairo_surface_t *sam;                 /* the samurai's frames, row by row */
+	cairo_surface_t *sam;                 /* the tanuki's frames, row by row */
 	int sx, sy, scw, sch, scols;          /* his cell's top-left, its size, the frames in a row */
 	cairo_surface_t *says;                /* his lines: at rest, Caps Lock, wrong, right */
 	int lx, ly, lw, lh, ln;
@@ -317,7 +317,7 @@ static gboolean hexink(const char *s, ink *c)
 	return TRUE;
 }
 
-/* ── the samurai's states (lock-samurai.txt: build-lk2.py's tanuki) ──────────────────────── */
+/* ── the tanuki's states (lock-tanuki.txt: build-lk2.py's tanuki) ──────────────────────── */
 enum { SAM_IDLE, SAM_START, SAM_READY, SAM_KEY0, SAM_KEY1, SAM_KEY2, SAM_KEY3, SAM_KEY4, SAM_DELETE, SAM_RIGHT, SAM_WRONG, SAM_STATES };
 #define SAM_FRAMES 32
 static const char *const sam_names[SAM_STATES] = { "idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong" };
@@ -326,7 +326,7 @@ static struct { gboolean loop; int n, frame[SAM_FRAMES], ms[SAM_FRAMES]; } sam_s
 static gboolean sam_load(const char *dir)
 {
 	char path[PATH_MAX], line[512];
-	g_snprintf(path, sizeof path, "%s/lock-samurai.txt", dir);
+	g_snprintf(path, sizeof path, "%s/lock-tanuki.txt", dir);
 	FILE *f = fopen(path, "re");
 	if (!f)
 		return FALSE;
@@ -349,7 +349,7 @@ static gboolean sam_load(const char *dir)
 			return FALSE;
 	if (S.scw <= 0 || S.sch <= 0 || S.scols <= 0)
 		return FALSE;
-	g_snprintf(path, sizeof path, "%s/lock-samurai.png", dir);
+	g_snprintf(path, sizeof path, "%s/lock-tanuki.png", dir);
 	S.sam = cairo_image_surface_create_from_png(path);
 	if (cairo_surface_status(S.sam) != CAIRO_STATUS_SUCCESS) {
 		cairo_surface_destroy(S.sam);
@@ -363,7 +363,7 @@ static gboolean scene_load(const char *dir)
 {
 	char path[PATH_MAX], line[256], a[16], b[16], c[16], name[32];
 	int ok = 0;
-	gboolean samurai = FALSE;
+	gboolean tanuki = FALSE;
 	g_strlcpy(scene_dir, dir, sizeof scene_dir);
 	g_snprintf(path, sizeof path, "%s/lock-scene.txt", dir);
 	FILE *f = fopen(path, "re");
@@ -404,7 +404,7 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "glass %d %d %d %d", &S.qx, &S.qy, &S.qw, &S.qh) == 4) ;
 		else if (sscanf(line, "lamp %d %d %d %d", &S.ax, &S.ay, &S.aw, &S.ah) == 4) ;
 		else if (sscanf(line, "layout %d %d %d %d", &S.yx, &S.yy, &S.yw, &S.yh) == 4) ;
-		else if (sscanf(line, "samurai %d %d", &S.sx, &S.sy) == 2) samurai = TRUE;
+		else if (sscanf(line, "tanuki %d %d", &S.sx, &S.sy) == 2) tanuki = TRUE;
 	}
 	fclose(f);
 	S.ms = MAX(S.ms, 1);
@@ -483,7 +483,7 @@ static gboolean scene_load(const char *dir)
 		if (cairo_surface_status(S.lamp) != CAIRO_STATUS_SUCCESS)
 			cairo_surface_destroy(S.lamp), S.lamp = NULL;
 	}
-	return !samurai || sam_load(dir);
+	return !tanuki || sam_load(dir);
 }
 
 /* the scene's scale and corner on a widget W × H: all of it, the most the screen holds */
@@ -657,7 +657,7 @@ static gboolean gate_keys(struct Window *win, GdkEventKey *ev)
 }
 
 static gboolean life_load(gpointer data);
-static int sam, sam_f;                    /* the samurai's state, its frame */
+static int sam, sam_f;                    /* the tanuki's state, its frame */
 /* his line (lock-says.png): "Welcome home!" while the right one plays, "...not quite." for SAYS_WRONG_US
  * after a failure (or until the next key), "Whoa, CAPS LOCK!" while it is on, else "Who goes there?" */
 #define SAYS_WRONG_US (1900 * 1000)
@@ -988,7 +988,7 @@ static gboolean life_tick(gpointer data)
 	return G_SOURCE_CONTINUE;
 }
 
-/* the samurai: a frame, then a timer for exactly its time; a state played once goes on to the next */
+/* the tanuki: a frame, then a timer for exactly its time; a state played once goes on to the next */
 static guint sam_src;
 static int sam_len, sam_cut;              /* the line's length; the cut the next key takes */
 static gboolean sam_trying;               /* a password with PAM: the line's clearing is no delete */

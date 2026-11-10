@@ -3,25 +3,17 @@
 "no demon or angel head anywhere"; only the wallpapers keep those). Pixel art, placed by hand: the silhouettes in
 art/fedora-head.txt, the blood and the light below; one drawing a size, never a downscale.
 
-    python3 tools/build-head.py [--sheet DIR]
-
-    themes/MOOD/head-bar.png, head-bar-open.png the bar's end tile (S87.2): the prompt's head, one ink, 24 × 30 (the
-                                              paper's rows), its disc on the line's baseline, the blood a descender's depth
-    themes/MOOD/head-32.png, head-32-open.png the bar's earlier head (one switch away), the disc 26 across
-    themes/MOOD/head-48.png, head-48-open.png the browser's extension, fetch's source (quick settings' masthead until S87)
-    .local/share/fedokawaii/MOOD/head.six     fetch's picture: the 48 at 6 × 6, 288 × 300, 36 cells × 15 lines
+A module only (S57.3): the boot splash (tools/build-art.py) and the installer's crest (tools/build-iso-art.py) still
+draw the head from it until they take the skull (s57g); it writes nothing shipped.
 
 At rest the blood hangs and the light is a few still points. Open (the panel, a failed command): the blood runs, a
 drop has let go; the light spreads. Needs Pillow.
 """
-import argparse
 import pathlib
 
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-THEMES = ROOT / "configs/home/.config/fedokawaii/themes"
-SHARE = ROOT / "configs/home/.local/share/fedokawaii"
 MAPS = ROOT / "art/fedora-head.txt"
 AIR = (0, 0, 0, 0)
 
@@ -161,98 +153,8 @@ def picture(mood, size, state, w, h):
     return drawn(mood, size, state, w, h, ox, (h - size) // 2)
 
 
-def glyph(mood, state):
-    """the prompt's head, one ink: 24 × 20, the disc 16 across on its columns 4–19"""
-    return [
-        "".join("#" if px[3] and px[:3] != rgba(BLOODY["f"] if mood == "dark" else LIGHTY["f"])[:3] else "." for px in (im.getpixel((x, y)) for x in range(24)))
-        for im in [picture(mood, 16, state, 24, 20)] for y in range(20)
-    ]
-
-
-def bar_head(mood, state):
-    """the bar's head (the owner, S87.2: smaller, cuter, the prompt's): the prompt's glyph in one ink (the bloody one's
-    lit red, the lighty one's edge blue), its f the tile's own paper; 24 × 30, the paper's rows, the line's on 5–24:
-    the disc's last row on the letters' baseline (the line's row 15), so the blood hangs as deep as a g or a y"""
-    rows = glyph(mood, state)
-    disc = picture(mood, 16, "shut", 24, 20)
-    last = max(y for y in range(20) if any(disc.getpixel((x, y))[3] for x in range(4, 20)) and disc.getpixel((4, y))[3] == 0
-               and sum(1 for x in range(24) if disc.getpixel((x, y))[3]) >= 8)
-    ink = rgba(BLOODY["lit"] if mood == "dark" else LIGHTY["edge"])
-    im = Image.new("RGBA", (24, 30), AIR)
-    dy = 5 + 15 - last
-    for y, r in enumerate(rows):
-        for x, c in enumerate(r):
-            if c == "#":
-                im.putpixel((x, y + dy), ink)
-    return im
-
-
-def sixel(im):
-    """RGBA → a sixel: the transparent stays the terminal's (P2 = 1), one register an ink, whole"""
-    w, h = im.size
-    px = im.load()
-    inks = sorted({px[x, y][:3] for y in range(h) for x in range(w) if px[x, y][3]})
-    out = ['\x1bP0;1;0q"1;1;%d;%d' % (w, h)]
-    out += ["#%d;2;%d;%d;%d" % (i, *(round(v * 100 / 255) for v in c)) for i, c in enumerate(inks)]
-    for y0 in range(0, h, 6):
-        for i, c in enumerate(inks):
-            cols = [sum(1 << k for k in range(min(6, h - y0)) if px[x, y0 + k][3] and px[x, y0 + k][:3] == c) for x in range(w)]
-            if not any(cols):
-                continue
-            line, x, end = ["#%d" % i], 0, max(k for k in range(w) if cols[k]) + 1
-            while x < end:
-                n = 1
-                while x + n < end and cols[x + n] == cols[x]:
-                    n += 1
-                ch = chr(63 + cols[x])
-                line.append("!%d%s" % (n, ch) if n > 3 else ch * n)
-                x += n
-            out.append("".join(line) + "$")
-        out.append("-")
-    return "".join(out) + "\x1b\\"
-
-
-def fetch_picture(mood):
-    im = Image.new("RGBA", (288, 300), AIR)
-    im.paste(picture(mood, 40, "shut", 48, 48).resize((288, 288), Image.NEAREST), (0, 6))
-    return im
-
-
-def write_all():
-    for mood in ("dark", "light"):
-        d = THEMES / mood
-        for suffix, state in (("", "shut"), ("-open", "open")):
-            picture(mood, 26, state, 32, 30).save(d / f"head-32{suffix}.png", optimize=True)
-            bar_head(mood, state).save(d / f"head-bar{suffix}.png", optimize=True)
-            picture(mood, 40, state, 48, 48).save(d / f"head-48{suffix}.png", optimize=True)
-        (SHARE / mood / "head.six").write_text(sixel(fetch_picture(mood)), encoding="ascii")
-
-
-def sheet(d):
-    """every size and state on its own ground, 1× above, 6× below"""
-    d.mkdir(parents=True, exist_ok=True)
-    grounds = {"dark": ("181715", "26211b"), "light": ("e8e3c2", "f9f5df")}
-    for mood, (term, tile) in grounds.items():
-        ims = [(picture(mood, 26, s, 32, 30), tile) for s in ("shut", "open")] + [(picture(mood, 40, s, 48, 48), tile) for s in ("shut", "open")]
-        out = Image.new("RGB", (sum(i.width * 6 + 16 for i, _ in ims) + 16, 340), rgba(term)[:3])
-        x = 16
-        for im, ground in ims:
-            one = Image.new("RGB", im.size, rgba(ground)[:3])
-            one.paste(im, (0, 0), im)
-            out.paste(one, (x, 8))
-            out.paste(one.resize((im.width * 6, im.height * 6), Image.NEAREST), (x, 60))
-            x += im.width * 6 + 16
-        out.save(d / f"head-{mood}.png")
-
-
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--sheet", type=pathlib.Path)
-    a = ap.parse_args()
-    if a.sheet:
-        sheet(a.sheet)
-    else:
-        write_all()
+    raise SystemExit("build-head.py: a module only (the boot splash and the installer's crest); it writes nothing")
 
 
 if __name__ == "__main__":
