@@ -1,3 +1,4 @@
+SHOTS READY 5 (S99+S100: img/hi/s100-{bar,qs,weather,prompt,chess}-{dark,light}.png + -2x: bar 1920 x 40 at rest, quick settings open, weather tile day (sun) over night (moon) from a fixture, prompt whole screen (-2x the top-left quarter), chess game; captions in img/captions.txt)
 SHOTS READY 4 (S96+S97: img/hi/s97-bar-{dark,light}.png 1920 x 40 at 1:1 + -2x, img/hi/s97-prompt-{dark,light}.png the whole 1920 x 1080 screen + -2x (top-left quarter at 2x): ls, a failed cat, git status in a repo with changes; captions in img/captions.txt)
 SHOTS READY 3b (S94: img/hi/jump-chess-dark-v2, jump-qs-{dark,light}-v2, jump-bar-{dark,light}-v2 (bar identical to v1), each + -2x, captions in img/captions.txt)
 SHOTS READY 3 (S91: img/hi/jump-{bar,qs,typing,chess}-{dark,light}.png + -2x, before | after, captions in img/captions.txt; the bar stacked: 1920 wide at 1:1. S90 fixes not in them yet: s90 is next)
