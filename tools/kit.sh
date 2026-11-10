@@ -62,6 +62,9 @@ while (($#)); do
 done
 [[ $theme == @(dark|light) ]] || { echo "kit: --theme dark|light" >&2; exit 2; }
 ((${#scenes[@]})) || scenes=(bar notice term full)
+# (the repository's dwl found here, under the real home: hl-dwl.sh runs with the kit's HOME, where
+# dwl-today.sh finds no ~/.local/src/dwl)
+[[ -n $dwl_bin ]] || dwl_bin=$(bash "$here/dwl-today.sh") || exit 2
 out=${out:-/dev/shm/r27/kit/$theme}
 mkdir -p "$out"
 K=$(mktemp -d /tmp/kit.XXXXXX)
