@@ -333,4 +333,9 @@ grep -q '^+	punchprog = washprog = combprog = cutprog = 0;' "$P" && grep -q '^+	
 [[ $(grep -c '^+#ifdef ANIM_STEPCLOCK' "$P") == 2 ]] && _ok || _no "the stepped clock's two places, each behind ANIM_STEPCLOCK"
 grep -q 'ANIM_STEPCLOCK' "$REPO/lib/manifest.sh" "$REPO/setup.sh" "$REPO/theme.sh" && _no "the stepped clock in a real build" || _ok
 
+case_ "keypress hides the pointer, a move, press or scroll shows it; nothing draws it while hidden (S73)"
+grep -q '^+		cursorhide(group->keysyms\[0\]);' "$P" && _ok || _no "keypress hides the pointer"
+[[ $(grep -c '^+	cursorshow();\|^+		cursorshow();' "$P") == 3 ]] && _ok || _no "move, press and scroll show the pointer"
+[[ $(grep -c 'focused_client && !cursorhidden' "$P") == 2 ]] && _ok || _no "client cursor requests dropped while hidden"
+
 done_
