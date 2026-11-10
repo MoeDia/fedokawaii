@@ -1665,7 +1665,11 @@ def text_lesson(course, le, width, answer=False):
     page = Page(page_text(le, answer), {}, le["title"])
     page.hl = {}
     place = f"day {course.day_of(le)[0]} of {len(course.days)}"
-    out = "\n".join([f"{le['title']} — {place}", ""] + [plain(ln.runs).rstrip() for ln in page.layout(width)]) + "\n"
+    # (the heading, too narrow a console: wrapped at a word, never past the page's columns; its
+    # place, with the dash before it, kept whole on the last line)
+    head = [plain(r).rstrip().replace("\u00a0", " ") for r in
+            wrap([(f"{le['title']}\u00a0—\u00a0{place.replace(' ', '\u00a0')}", "")], min(width, MEASURE))]
+    out = "\n".join(head + [""] + [plain(ln.runs).rstrip() for ln in page.layout(width)]) + "\n"
     # (a text console's font has few of these signs; a terminal has them all)
     return out.translate(CONSOLE) if os.environ.get("TERM") == "linux" else out
 
