@@ -5357,3 +5357,4 @@ r28-note-s73k (Tue 10 Nov 22:50, main) DONE: S73 rule (no top-tier source: teach
 r28-note-s50b1: error-message audit of 7 bin scripts read; 3 gaps listed in plan s50b2; s50 split (static read, no behaviour change)
 r28-note-s50b2: kawa-wallpaper (2) and kawa-carry (1) error messages now name the next step; test_pack 50, test_carry 36, test_wallpaper 336 pass
 - r28-note-m02b (Tue 10 Nov 23:20): second power pull (reset in phase 3) found a real fault: greetd-selinux left installed with its module unloaded; setup.sh s_session now reinstalls it once. Verified: unit r28-m02b-vm log /tmp/m02b/out.log + dnf5.log in VM r27-iso-m02 (rpm -q ok, semodule lacks greetd); tests/installer/test_setup.sh 242 pass. VM rerun pending.
+- r28-s50b3: tools/walk-vm.sh (fresh-user walk in f45: launcher, quick, calendar, help, power; shots + desktop-up check) started as unit r28-s50b3-vm Tue 10 Nov 23:25; result pending, not yet verified.
