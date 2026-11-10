@@ -86,8 +86,13 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 |---|---|---|
 | The F rows from "Notifications" to "Play world" of PACKAGES.md (mako, libnotify, gtklock, swayidle, swaybg, wlr-randr, wayland-utils, wl-clipboard, cliphist, cava, ddcutil, wtype, both portals, xdg-terminal-exec, lxqt-policykit, udiskie, udisks2, exfatprogs, dosfstools, ntfs-3g, zathura, mupdf, stockfish, qpdf, poppler-utils, ghostscript, xournalpp, tesseract, qrencode, qalculate, mpv, mpv-mpris, yt-dlp, uv, rustup, ShellCheck, btop, visidata, gdu, ripgrep, fd-find, tuned, restic, podman, flatpak, gamescope) are Fedora 45 packages | true, all 47 found: e.g. mako 1.11.0-2.fc45, gtklock 4.0.0-4.fc45, cava 0.10.2-8.fc45, mpv 0.41.0-10.fc45, uv 0.13.5-3.fc45, gamescope 3.16.29-1.fc45, flatpak 1.19.0^really1.18.4-1.fc45 | Fedora 45 repositories (`dnf repoquery --releasever=45 --available`) |
 
+## F rows — batch 7, re-checked 2026-11-10
+
+| Claim (file) | Result | Source |
+|---|---|---|
+| The last F rows of PACKAGES.md ("Office" to "Base", plus the Drivers row's F packages) are Fedora 45 packages | true for all 60 names: libreoffice 26.8.2.2-2.fc45, mpv 0.41.0-10, yt-dlp 2026.10.21-2, nodejs24 24.18.0-4, podman 6.1.3-1, gamescope 3.16.29-1, ntsync-autoload 11.20-1, gcc 16.2.1-3, NetworkManager 1.58.1-3, fwupd 2.1.9-1 and the rest | Fedora 45 repositories (`dnf repoquery -q --releasever=45 --available --latest-limit=1`), read 2026-11-10 |
+
 ## Not yet audited (honest list)
 
-Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the
-"not packaged" claims above are done), and every other "has no X / only does Y" sentence in README, docs/, the
+Still to do, in later passes: every other "has no X / only does Y" sentence in README, docs/, the
 lessons, configs comments and tools/.

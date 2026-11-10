@@ -5304,3 +5304,4 @@ r28-s48g-3: libheif HEVC claim checked against Fedora libheif.spec (TRUE), recor
 r28-note-s48g-b4: gpu-screen-recorder claim fixed in PACKAGES.md; verified by dnf repoquery f45 + upstream page; static tests pass (14:44)
 r28-s48g-b5: batch 5 F rows (fzf zoxide eza bat tldr waybar) true in Fedora 45; verified by dnf repoquery --releasever=45; inbox S90-S92 added to plan (s90 s91 s92)
 r28-note-s48g6: batch 6 of F rows (47 packages) all present in Fedora 45; verified by dnf repoquery --releasever=45, rows in docs/software-facts.md
+r28-note-s48g7: batch 7, the last F rows of PACKAGES.md (60 packages) all present in Fedora 45; verified by dnf repoquery --releasever=45, row in docs/software-facts.md
