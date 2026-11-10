@@ -658,7 +658,7 @@ do_matrix() {
   # a stick with one byte wrong, in a file nothing reads before the check (the 32-bit loader): after the questions, before the disk
   local bad=$dir/damaged.iso lba t0=$SECONDS
   cp --reflink=auto "$iso" "$bad" || return 1
-  lba=$(xorriso -no_rc -indev "$iso" -find /EFI/BOOT/BOOTIA32.EFI -exec report_lba -- 2>/dev/null | awk '/^Report layout/ { next } /BOOTIA32/ { for (i = 1; i <= NF; i++) if ($i ~ /^[0-9]+$/) { print $i; exit } }')
+  lba=$(xorriso -no_rc -indev "$iso" -find /EFI/BOOT/BOOTIA32.EFI -exec report_lba -- 2>/dev/null | awk '/^Report layout/ { next } /^File data lba:/ { gsub(/,/, ""); print $5; exit }')
   [[ $lba =~ ^[0-9]+$ ]] || { echo "vm-iso-test: no address for the file to damage" >&2; return 1; }
   printf 'X' | dd of="$bad" bs=1 seek=$((lba * 2048 + 4096)) conv=notrunc status=none
   do_create "$n" "$bad" --cpus 2 --port 2242 >/dev/null || return 1
