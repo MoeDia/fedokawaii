@@ -241,6 +241,10 @@ SVC_SYSTEM_amd=(lactd.service)
 # yet or not. All updates are one click in Super+U, once in three months (his rule, S47.B).
 NO_AUTO_TIMERS=(dnf-automatic.timer dnf-automatic-download.timer dnf-automatic-install.timer dnf-automatic-notifyonly.timer
                 dnf5-automatic.timer fwupd-refresh.timer podman-auto-update.timer flatpak-update.timer)
+# Masked whether installed yet or not: avahi (mDNS, .local names) arrives with whatever the install
+# brings (cups, nvme-stas …); nothing on this desktop uses it, and a running daemon is RAM and a
+# listener on UDP 5353 for nothing. Masked, its "No NSS support for mDNS" warning never appears.
+NO_MDNS_UNITS=(avahi-daemon.service avahi-daemon.socket)
 SVC_USER_GLOBAL=(pipewire.socket pipewire-pulse.socket wireplumber.service)   # (Fedora's presets enable them; verify checks)
 
 # ── vendor repositories ────────────────────────────────────────────────────

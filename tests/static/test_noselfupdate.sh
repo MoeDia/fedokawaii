@@ -10,6 +10,11 @@ case_ "setup masks every update timer in NO_AUTO_TIMERS, and verify checks them"
 grep -qF '"${NO_AUTO_TIMERS[@]}"; do' "$REPO/setup.sh" && _ok || _no "setup.sh does not mask NO_AUTO_TIMERS"
 grep -qF '"${NO_AUTO_TIMERS[@]}"' "$REPO/verify.sh" && _ok || _no "verify.sh does not check NO_AUTO_TIMERS"
 
+case_ "setup masks avahi (NO_MDNS_UNITS) and verify checks it"
+((${#NO_MDNS_UNITS[@]} == 2)) && _ok || _no "NO_MDNS_UNITS"
+grep -qF '"${NO_MDNS_UNITS[@]}"; do' "$REPO/setup.sh" && _ok || _no "setup.sh does not mask NO_MDNS_UNITS"
+grep -qF '"${NO_MDNS_UNITS[@]}"' "$REPO/verify.sh" && _ok || _no "verify.sh does not check NO_MDNS_UNITS"
+
 case_ "no tracked file enables an updater timer"
 hits=$(git -C "$REPO" ls-files -z -- configs setup.sh theme.sh lib bin | (cd "$REPO" && xargs -0 grep -nIE -- 'enable[^#]*(dnf-automatic|dnf5-automatic|fwupd-refresh|podman-auto-update|flatpak-update)' 2>/dev/null) || true)
 [[ -z $hits ]] && _ok || _no "$hits"

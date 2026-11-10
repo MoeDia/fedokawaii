@@ -465,6 +465,12 @@ EOF
     run systemctl mask "$u"
     if systemctl is-active --quiet "$u"; then run systemctl stop "$u"; fi
   done
+  # no mDNS responder either: nothing here resolves or announces .local names
+  for u in "${NO_MDNS_UNITS[@]}"; do
+    [[ $(systemctl is-enabled "$u" 2>/dev/null) == masked ]] && continue
+    run systemctl mask "$u"
+    if systemctl is-active --quiet "$u"; then run systemctl stop "$u"; fi
+  done
   return 0
 }
 
