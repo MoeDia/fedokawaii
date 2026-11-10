@@ -2,9 +2,9 @@
 """learn_pty.py COLSxROWS [--arg A]… STEP… — kawa-learn in a terminal of its own, what it draws read back as a
 screen would (cursor moves, erases, text by width; colours, titles and sixels passed over, sixels counted).
 Each STEP: a key's text with backslash escapes (j, \\r, \\x1b[B …) · =COLSxROWS the window takes that size ·
-!dump the screen, between lines "--- screen" · !wait S · !term a SIGTERM · !hup a SIGHUP · !walk KEY N the key N
-times, at once · !fuzz SECONDS SEED
-keys, mouse and sizes at random. At the end it presses nothing: without !term it closes with q, q, and its
+!dump the screen, between lines "--- screen" · !sixels where each sixel since the last began, "sixel ROW COL" ·
+!wait S · !term a SIGTERM · !hup a SIGHUP · !walk KEY N the key N times, at once · !fuzz SECONDS SEED
+keys, mouse and sizes at random. LEARN_PTY_CELL=WxH: the window says its cells' pixels (else none). At the end it presses nothing: without !term it closes with q, q, and its
 exit status is the program's (124 still running after 5 s; 125 a Traceback in what it wrote)."""
 import codecs
 import fcntl
@@ -30,6 +30,7 @@ class Screen:
         self.resize(cols, rows)
         self.x = self.y = 0
         self.sixels = 0
+        self.drawn = []
         self.inks = []
         self.buf = ""
 
@@ -96,6 +97,7 @@ class Screen:
                     return
                 if s[i + 1] == "P":
                     self.sixels += 1
+                    self.drawn.append((self.y + 1, self.x + 1))
                     self.inks.extend(re.findall(r"#0;2;(\d+;\d+;\d+)", s[i:end]))
                 i = end + 2
             else:
@@ -113,11 +115,12 @@ def main():
         extra.append(args[1])
         args = args[2:]
     cols, rows = map(int, size.split("x"))
+    cell = tuple(map(int, os.environ.get("LEARN_PTY_CELL", "0x0").split("x")))
     pid, fd = pty.fork()
     if pid == 0:
         os.execvp("kawa-learn", ["kawa-learn"] + extra)
     def winsize(c, r):
-        fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", r, c, 0, 0))
+        fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", r, c, c * cell[0], r * cell[1]))
         os.kill(pid, signal.SIGWINCH)
     winsize(cols, rows)
     scr = Screen(cols, rows)
@@ -152,6 +155,10 @@ def main():
         if st == "!dump":
             print("--- screen")
             print(scr.text())
+        elif st == "!sixels":
+            for y, x in scr.drawn:
+                print(f"sixel {y} {x}")
+            scr.drawn = []
         elif st == "!wait":
             time.sleep(float(args[i]))
             i += 1

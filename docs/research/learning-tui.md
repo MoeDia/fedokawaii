@@ -27,7 +27,7 @@ the desktop's TUIs depend on (Kitty keyboard events, synchronized frames). What 
 
 ## Pictures: what foot supports, by its own docs
 
-The system's terminal is foot 1.27.0 (`foot --version`; `rpm -q foot`: foot-1.27.0-1.fc44).
+The system's terminal is foot 1.27.0 (`foot --version`; `rpm -q foot` on the PC: foot-1.27.0-1).
 - **Sixel: yes.** `/usr/share/doc/foot/README.md` lists "Sixel image support"; `man foot.ini`,
   `[tweak] sixel`: "When enabled, foot will process sixel images. Default: yes" (our foot.ini does
   not change it); `man foot-ctlseqs`: `DCS q <sixel data> ST` emits a sixel at the cursor, DA1 answers

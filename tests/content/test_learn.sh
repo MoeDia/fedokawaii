@@ -206,5 +206,15 @@ clean; python3 -B -I "$C/learn_pty.py" 118x40 h g j j '\r' '!wait' 0.5 ' ' ' ' '
 s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' | screens); has "$s" "ch. 1"; lacks "$s" "Part I — Before"
 s=$(pty 40x10 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' h '!dump' | screens); has "$s" "7 of 7"; lacks "$s" "…"; lacks "$s" "Traceback"
 s=$(KAWA_GUIDE=$TMP/none pty 118x40 h '!dump' '\x1b' f '!dump' | screens); has "$s" "cannot be read"; lacks "$s" "Traceback"
+# (s61e5: the handbook's pictures, docs/figures/NAME.png, a sixel where the window says its cells' pixels:
+# whole pixels (1248 px at 1/2, 624 → 63 of 88 columns, centred), drawn while wholly in sight; else the caption alone)
+case_ "the handbook's pictures: a sixel centred over its rows, gone when it leaves the view, back with it; no size, the caption"
+mkdir -p "$TMP/figs"; cp "$REPO/docs/projects/tui/docs/screenshot.png" "$TMP/figs/desktop-dark.png"
+clean; s=$(KAWA_FIGURES=$TMP/figs LEARN_PTY_CELL=10x20 pty 118x40 h g '\r' '!wait' 0.6 '!sixels' '!dump' j '!wait' 0.3 '!sixels' '!dump' k '!wait' 0.3 '!sixels')
+eq "$(grep -c '^sixel' <<<"$s")" 2 "drawn, wiped, drawn again: $(grep '^sixel' <<<"$s")"; has "$s" "sixel 4 28"
+has "$s" "The desktop on the dark theme"; lacks "$s" "Traceback"
+l=$(sed -n '/^--- screen/,$p' <<<"$s" | sed -n 6p); [[ -z ${l// } ]] && _ok || _no "the picture's rows not kept blank: [$l]"
+clean; s=$(KAWA_FIGURES=$TMP/figs pty 118x40 h g '\r' '!wait' 0.6 '!sixels' '!dump'); lacks "$s" "sixel "
+l=$(grep -F 'The desktop on the dark theme' <<<"$s"); [[ $l =~ ^\ +.\ \ The ]] && _ok || _no "no picture icon before the caption: [$l]"
 
 done_

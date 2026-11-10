@@ -25,11 +25,13 @@ The source: docs/lessons, its format and the record's in lib/lessons.py, both in
 ($KAWA_TOOLKIT; $KAWA_LEARN another folder of lessons). Kept: ~/.local/state/fedokawaii/days (the
 record), learn.at (where you stopped), learn.screen (the room's part you were in), learn.place (Super+U's row), reviews (every answer of the review).
 Exit 0 · 1 the lessons cannot be read (said) · 2 misuse."""
+import fcntl
 import math
 import os
 import re
 import select
 import signal
+import struct
 import subprocess
 import sys
 import termios
@@ -41,6 +43,7 @@ TOOLKIT = os.environ.get("KAWA_TOOLKIT") or "/usr/local/lib/fedokawaii"
 LIB = TOOLKIT + "/lib"
 LEARN = os.environ.get("KAWA_LEARN") or TOOLKIT + "/docs/lessons"
 GUIDE = os.environ.get("KAWA_GUIDE") or TOOLKIT + "/docs/fedokawaii-guide.md"
+FIGURES = os.environ.get("KAWA_FIGURES") or TOOLKIT + "/docs/figures"   # the handbook's pictures, NAME.png
 HOME = os.path.expanduser("~")
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "fedokawaii")
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config"
@@ -226,10 +229,10 @@ def wrap(runs, width):
 
 # ── a piece: Markdown → lines of the page ──────────────────────────────────────────────────
 class Line:
-    __slots__ = ("runs", "block", "seal")
+    __slots__ = ("runs", "block", "seal", "fig")
 
-    def __init__(self, runs, block=0, seal=False):
-        self.runs, self.block, self.seal = runs, block, seal
+    def __init__(self, runs, block=0, seal=False, fig=None):
+        self.runs, self.block, self.seal, self.fig = runs, block, seal, fig
 
 
 FENCE = re.compile(r"^```(\S*) ?(.*)$")
@@ -310,6 +313,7 @@ class Page:
     def __init__(self, text, icons, title):
         self.text, self.icons, self.title = text, icons, title
         self.hl = None
+        self.figure = None      # (name, columns) → (rows, columns in) of its picture, or None: its caption only
 
     def blocks(self):
         return [m for m in re.finditer(r"^```(\S*) ?([^\n]*)\n(.*?)\n```$", self.text, re.M | re.S)]
@@ -474,6 +478,11 @@ class Page:
                     self.gap(1)
                 i += 1
                 continue
+            f = re.match(r"^<!-- fig:([\w-]+) \| (.*) -->$", x)
+            if f:
+                self.fig(lines, f[1], f[2], indent, width)
+                i += 1
+                continue
             if x.startswith("<!--"):
                 while i < n and "-->" not in src[i]:
                     i += 1
@@ -519,6 +528,22 @@ class Page:
             self.paragraph(lines, " ".join(para), indent, width)
             self.gap(1)
             i = j
+
+    def fig(self, lines, name, caption, indent, width):
+        """a picture of the handbook: its rows kept blank for the sixel drawn over them, its caption
+        under it; no picture to draw, the caption alone behind the picture icon"""
+        shape = self.figure(name, width - indent) if self.figure else None
+        self.gap(1)
+        if shape:
+            self.put(lines, [], indent)
+            rows, off = shape
+            lines[-1].fig = (name, 0, indent + off)
+            lines.extend(Line([], self.block, fig=(name, k, indent + off)) for k in range(1, rows))
+            self.para(lines, inline(caption, MUTED), indent, width)
+        else:
+            icon = self.ink_icon("PICTURE", MUTED)
+            self.para(lines, inline(caption, MUTED), indent, width, first=[icon, ("  ", "")], hang=cols(icon[0]) + 2)
+        self.gap(1)
 
     def item(self, lines, text, indent, width):
         m = re.match(r"^([-*]|\d+\.) (.*)$", text)
@@ -911,6 +936,7 @@ class Term:
     def __init__(self):
         self.old = None
         self.rows, self.cols = 24, 80
+        self.cell = (0, 0)      # a cell's pixels, wide and high, as the terminal says (0: it does not)
         self.frame = []
         self.wiped = True       # (the next frame starts from a clean screen: inside it, so no blank one is ever seen)
 
@@ -944,6 +970,8 @@ class Term:
         try:
             sz = os.get_terminal_size(1)
             self.rows, self.cols = max(1, sz.lines), max(1, sz.columns)
+            _, _, xp, yp = struct.unpack("HHHH", fcntl.ioctl(1, termios.TIOCGWINSZ, b"\0" * 8))
+            self.cell = (xp // self.cols, yp // self.rows)
         except OSError:
             pass
         self.frame = []
@@ -1063,6 +1091,8 @@ class App:
         self.ch = 0             # the chapter open
         self.hb_at = None       # the handbook's row under the cursor, and its list's first row in sight
         self.hb_top = 0
+        self.figs = {}          # a picture's shape at this page's width: name → (rows, columns in, its sixel)
+        self.figs_drawn = []    # the pictures on the screen: (row, column, name, rows)
         self.gs = self.guide_state()
         self.go_day(self.last_day())
 
@@ -1353,6 +1383,8 @@ class App:
         if self.screen == "reader":
             c = self.handbook()[self.ch]
             self.page = Page(c["text"], self.icons, c["name"])
+            self.page.figure = self.figure
+            self.figs, self.figs_drawn = {}, []
             self.lines = self.page.layout(w)
             self.lines.append(Line([], self.page.block))
             return
@@ -1363,6 +1395,77 @@ class App:
         self.seal_at = len(self.lines)
         self.lines.extend(Line([], self.page.block, seal=i == 0) for i in range(SEAL_ROWS))
         self.lines.append(Line([], self.page.block))
+
+    def figure(self, name, width):
+        """a picture's rows at this width: scaled by whole pixels, up or down (a screenshot's pixels
+        stay crisp), the page's width at most and the view's height less a row; None where there is
+        no picture, or the terminal gives no cell size (its caption is drawn instead)"""
+        cw, ch = self.term.cell
+        path = os.path.join(FIGURES, name + ".png")
+        if not cw or not ch or not os.path.isfile(path):
+            return None
+        try:
+            with open(path, "rb") as f:
+                head = f.read(24)
+            iw, ih = struct.unpack(">II", head[16:24])
+        except (OSError, struct.error):
+            return None
+        room_w, room_h = width * cw, (self.body_height() - 1) * ch
+        if not iw or not ih or room_w < 1 or room_h < 1:
+            return None
+        if iw <= room_w and ih <= room_h:
+            up = max(1, min(room_w // iw, room_h // ih, 2))     # (twice at most: a small picture, not a giant one)
+            pw, ph = iw * up, ih * up
+            scale = ["-sample", f"{pw}x{ph}!"]
+        else:
+            n = max(-(-iw // room_w), -(-ih // room_h))
+            pw, ph = iw // n, ih // n
+            scale = ["-filter", "Box", "-resize", f"{pw}x{ph}!"]
+        rows = -(-(-(-ph // 6) * 6) // ch)     # (a sixel band is six pixels: its last one counted whole)
+        off = (width - -(-pw // cw)) // 2
+        self.figs[name] = (rows, off, [path] + scale)
+        return rows, off
+
+    def figure_sixel(self, name):
+        rows, off, args = self.figs[name]
+        if isinstance(args, list):
+            try:
+                args = subprocess.run(["magick", *args, "sixel:-"], capture_output=True, timeout=10,
+                                      check=True).stdout.decode("latin-1")
+            except (OSError, subprocess.SubprocessError):
+                args = ""
+            self.figs[name] = (rows, off, args)
+        return args
+
+    def figures_paint(self, lines, x0, view):
+        """the pictures wholly in sight, drawn over their blank rows; one gone or moved: the rows it
+        covered written again, which wipes it (§ the seal)"""
+        t = self.term
+        if t.wiped:
+            self.figs_drawn = []
+        want = []
+        for k in range(view):
+            at = self.ptop + k
+            if at >= len(self.lines):
+                break
+            f = self.lines[at].fig
+            if f and f[1] == 0 and f[0] in self.figs and k + self.figs[f[0]][0] <= view:
+                want.append((4 + k, x0 + f[2] + 1, f[0], self.figs[f[0]][0]))
+        if len(t.frame) != len(lines):
+            t.frame = [None] * len(lines)
+        for item in self.figs_drawn:
+            if item not in want:
+                for r in range(item[0] - 1, min(item[0] - 1 + item[3], len(t.frame))):
+                    t.frame[r] = None
+        paint = ""
+        for item in want:
+            r, c, name, n = item
+            if item not in self.figs_drawn or any(t.frame[i] != lines[i] for i in range(r - 1, r - 1 + n)):
+                six = self.figure_sixel(name)
+                if six:
+                    paint += f"\x1b[{r};{c}H" + six
+        self.figs_drawn = want
+        return paint
 
     def body_height(self):
         return max(1, self.term.rows - 6)
@@ -1425,6 +1528,7 @@ class App:
             if r < rows and at < total:
                 lines[r] = margin + ansi(self.lines[at].runs)
         if shown < view:
+            self.figs_drawn = []
             if rod and 3 + shown < rows:
                 lines[3 + shown] = margin + ansi([("▂" * w, LACQUER)])
             self.show(lines, None, False, "\x1b[?25l")
@@ -1433,7 +1537,7 @@ class App:
         if self.screen == "reader":
             if rows > 4:
                 lines[rows - 2] = margin + ansi(self.reader_footer(w))
-            self.show(lines, None, False, tail)
+            self.show(lines, None, False, self.figures_paint(lines, x0, view) + tail)
             return
         if rows > 4:
             lines[rows - 2] = margin + ansi(self.footer(w))
