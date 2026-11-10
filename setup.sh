@@ -1614,9 +1614,15 @@ mako_dbus() {
   printf '%s\n' "[D-BUS Service]" "Name=org.freedesktop.Notifications" "Exec=/usr/bin/mako" "SystemdService=mako.service" \
     | write_file "$MAKO_DBUS" || return 1
   restorecon -R /usr/local/share/dbus-1
-  # (mako installed before the macro: reinstalled, rpm then knows the file as net shared and
-  # leaves it, so it goes by hand; never again after that)
-  if [[ -e $MAKO_DBUS_FEDORA ]]; then dnf_do reinstall mako && rm -f "$MAKO_DBUS_FEDORA" || return 1; fi
+  # (mako installed before the macro: reinstalled, or upgraded when Fedora has a newer one (the
+  # mirrors then no longer carry the installed build: dnf check-upgrade says 100); rpm then knows
+  # the file as net shared and leaves it, so it goes by hand; never again after that)
+  if [[ -e $MAKO_DBUS_FEDORA ]]; then
+    local how=reinstall rc=0
+    dnf -q check-upgrade mako >/dev/null 2>&1 || rc=$?
+    ((rc == 100)) && how=upgrade
+    dnf_do "$how" mako && rm -f "$MAKO_DBUS_FEDORA" || return 1
+  fi
 }
 mako_current() {   # built at MAKO_TAG with the patch, runs, and the unit starts this one
   [[ -x $MAKO_BIN && -f $MAKO_DROPIN && -f $MAKO_DBUS && ! -e $MAKO_DBUS_FEDORA ]] || return 1

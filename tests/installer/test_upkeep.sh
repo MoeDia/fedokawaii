@@ -87,6 +87,10 @@ back built; mkdir -p "$W/usrshare/dbus-1/services"; : >"$W/usrshare/dbus-1/servi
 tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '|')"; called 'dnf\] .*reinstall .*mako'
 [[ ! -e $W/usrshare/dbus-1/services/fr.emersion.mako.service && -f $W/usr/local/share/dbus-1/services/org.freedesktop.Notifications.service ]] && _ok || _no "Fedora's file still there"
 reset_calls; tk --update; eq "$RC" 0; not_called 'dnf\] .*reinstall'
+case_ "the same, once Fedora has a newer mako (its installed build off the mirrors: check-upgrade 100): mako upgraded, not reinstalled"
+back built; mkdir -p "$W/usrshare/dbus-1/services"; : >"$W/usrshare/dbus-1/services/fr.emersion.mako.service"; echo "mako 1.11.0-1 1.11.0-2" >"$FKH/pending"; reset_calls
+tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '|')"; called 'dnf\] .*upgrade .*mako'; not_called 'dnf\] .*reinstall'
+[[ ! -e $W/usrshare/dbus-1/services/fr.emersion.mako.service ]] && _ok || _no "Fedora's file still there"; rm -f "$FKH/pending"
 case_ "the notices' mako off its pin (a toolkit with a new patch): the update builds it before the theme writes its config; in place: left alone"
 back built; reset_calls; tk --update; eq "$RC" 0; not_called 'git\] .*clone .*mako'
 back built; echo stale >"$W/usr/local/bin/mako.built"; reset_calls
