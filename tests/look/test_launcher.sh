@@ -144,7 +144,9 @@ has "$seal" 'glyph(cr, it.x + GLYPH_X, ty, pic_, lk["glyph"] if lk["edge"] else 
 has "$seal" 'pic_ = ic["calc"] if it.app is None else it.app.pic' "the answer's row: the calculator's icon"
 lacks "$seal" 'frame(cr, ix, iy' "no box round it (§4: never a second frame)"
 has "$seal" 'Gdk.cairo_set_source_pixbuf(cr, pic_, ix, iy)' "an app's own icon as it is, centred in the row"
-has "$(sed -n '/    def list(self):/,/return self.cache/p' "$P")" 'a.pic = (ic[a.mark.replace("-", "_")] if a.mark else self.icon(theme, info)) or ic["window"]' "ours by name, else the program's own, else a window's"
+lst=$(sed -n '/    def list(self):/,/return self.cache/p' "$P")
+has "$lst" 'a.pic = ((ic[a.mark.replace("-", "_")] if a.mark else self.icon(theme, info))' "ours by name, else the program's own"
+has "$lst" 'or (ic["gamepad"] if game else ic["window"]))' "else a game's gamepad, else a window's"
 lacks "$(cat "$P")" '"窓"' "no kanji for a window any more"
 has "$(key "$A/syncplay.desktop" Icon)" "/.local/share/fedokawaii/syncplay/syncplay/resources/hicolor/" "Syncplay's own, from its copy"
 has "$(key "$A/localsend.desktop" Icon)" "/.local/share/localsend/data/flutter_assets/assets/img/logo-" "LocalSend's own, from its release"

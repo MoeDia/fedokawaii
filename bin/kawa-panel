@@ -1202,7 +1202,7 @@ def layout(s, mode="quick"):
 # order; equals, the one started more often first, then by name. Ten rows show; more scroll.
 # Each its icon (16 px, shown 1:1): a window program's own (the icon theme's, hicolor), or one
 # of the desktop's pixel icons (X-Fedokawaii-Icon: its name in art/icons.txt) for a program in a
-# terminal — a window's for one with none; the answer's row, the calculator's. Enter (or a click) starts it — the answer's
+# terminal — a game with none at 16 px: the gamepad; a window's for any other; the answer's row, the calculator's. Enter (or a click) starts it — the answer's
 # row copies the answer (a notice says so, with it) — and text that finds nothing runs as a
 # command when its first word is one. The same key or the torii again closes it, as every
 # panel; it opens in the middle of the screen, its size fixed while you type.
@@ -2724,7 +2724,10 @@ def main(argv):
                             info.get_keywords(), info.get_string("X-Fedokawaii-Icon"), info)
                     # (ours by name — test_launcher holds every name to a real icon; none at all:
                     # a window's)
-                    a.pic = (ic[a.mark.replace("-", "_")] if a.mark else self.icon(theme, info)) or ic["window"]
+                    # (a game whose icon has no 16 px: the gamepad, ours, never the plain window)
+                    game = "Game" in (info.get_categories() or "").split(";")
+                    a.pic = ((ic[a.mark.replace("-", "_")] if a.mark else self.icon(theme, info))
+                             or (ic["gamepad"] if game else ic["window"]))
                     got.append(a)
                 self.cache = got
             return self.cache
