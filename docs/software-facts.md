@@ -74,6 +74,12 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 | gpu-screen-recorder "is only in COPRs" (PACKAGES.md) | FALSE as written: not in Fedora 45 (`dnf repoquery --releasever=45 --available 'gpu-screen-recorder*'` empty), but upstream also ships a Flatpak and an AppImage. Reworded. | https://git.dec05eba.com/gpu-screen-recorder/about/ |
 | gammastep, wf-recorder, wlopm are Fedora 45 packages (PACKAGES.md) | true: gammastep 2.0.11-9.fc45, wf-recorder 0.6.0-5.fc45, wlopm 1.0.0-5.fc45 | Fedora 45 repositories (dnf repoquery) |
 
+## F rows — batch 5, re-checked 2026-11-10
+
+| Claim (file) | Result | Source |
+|---|---|---|
+| fzf, zoxide, eza, bat, tldr, waybar are Fedora 45 packages (PACKAGES.md rows "Shell helpers", "Bar") | true: fzf 0.74.5-1.fc45, zoxide 0.9.8-3.fc45, eza 0.23.5-1.fc45, bat 0.26.1-4.fc45, tldr 3.4.4-3.fc45, waybar 0.15.0-6.fc45 | Fedora 45 repositories (`dnf repoquery --releasever=45 --available`) |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: the ~150 Fedora (F) rows of PACKAGES.md against their upstreams (only the

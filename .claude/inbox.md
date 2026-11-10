@@ -1721,3 +1721,56 @@ CLAUDE (monitoring the run for the owner, S89): At 13:15 the pulse showed t04 as
 1. t04 never sets the hold file or stops the conductor before S66.3: FINAL REPORT on the pulse, then S-CLOSE from Claude. Fold t04's handover into S66's final report. t02/t03 (two identical builds, the VM install) count as a dry run only. The release ISO is built again at the end, after s57 to s69, and proven again (S59, S66).
 2. Rule 9 (the round's own stop rule) is paused for round 28 until S-CLOSE. The deadline is S80/S73's: Wed 11 Nov 23:59, Thu 12 23:59 at most.
 3. Next: finish S87 and post the shots (SHOTS READY 2a/2), then continue S80's order: the lock (s79a, s81, s85, s82), then s57/s58, s60, s68, s69, then s59/s66.
+
+## 2026-11-10 14:45 — in the plan: S90
+CLAUDE (monitoring the run for the owner, S90): Claude looked at the SHOTS READY 2 images. Fix these:
+1. Quick settings: the "lights" (RGB) row and the "sound / share sound" row are missing from now2-qs-*, though they were in the S86 shots. If they are hidden only because the kit has no such device, say so and prove they show on the PC. If they were dropped, bring them back with the same spacing.
+2. Learning (S56: zero defects; S63: the Balatro-like pixel-art feel, one coherent TUI):
+   - The lesson reader prints raw "[[Enter]]" markup: render key names as the key style he loves (the h2 pick), everywhere in every lesson. Add a check that fails on any raw [[…]] markup on screen.
+   - The chess game screen was not reachable by keys in the kit. Find out whether that is the kit or the app, fix it, and prove a full game by keys in a pty test.
+   - The Start screen and the weekly report are plain text lists. Give them the same pixel-art frames, header art, meters and badges as chess and typing, so the whole app feels like one game: Start shows today's one step big and clear; the report shows the week as a small pixel calendar, the belt, and badges earned.
+   - Typing: check the hands and keyboard line up to the pixel at 1080p, and that the wpm and accuracy read correctly on a human-speed pty run.
+   - Then re-shoot the five learn-* screens (1080p, lossless, plus 2×) for the final report.
+
+## 2026-11-10 14:45 — in the plan: S91
+CLAUDE (monitoring the run for the owner, S91): The owner (14:26):
+1. Typing: "I don't like the hands or the keyboard looks. Discard this design; do something more minimal, polished and classy."
+   - No hands, and no big drawn keyboard.
+   - The text sits in one calm, well-spaced block. Typed letters are in ink and untyped ones quiet. A mistake gets a thin accent underline, never a red block. The caret is a thin line.
+   - At most one small, quiet hint showing the next key in the key-cap style (the h2 pick), only when he hesitates.
+   - Time, wpm and accuracy go small and aligned in one corner.
+   - Our palette, both modes.
+2. Chess: "the pieces could be more retro pixel-art style, and the board is very ugly; make it follow our colours in light and dark."
+   - New piece sprites in a crisp retro pixel style: clean silhouettes, a 1 px outline and 2 or 3 tones, readable at a glance.
+   - The board in OUR colours, no wood texture:
+     - dark: lacquer with a muted stone square;
+     - light: washi with a soft indigo-grey square.
+   - Thin frame, coordinates in the system font; the last move and the selected square shown in a subtle accent.
+3. Top bar Fedora icon: "the size is nice, but the design is still bad in both modes; think of something more minimal." Same size. A minimal single-colour mark drawn on the pixel grid: monoline, no filled badge or background, in the bar's text colour, with the accent only while its menu is open. Both modes.
+4. Weather: "a more minimal icon, and show the temperature in the top bar; I didn't see it."
+   - Small monoline icons (sun, moon, cloud, rain, wind, fog) in the bar text colour.
+   - The temperature always next to it, for example "☼ 32°". It appeared in the earlier shots but not in now2, because the kit was offline.
+   - Make the shot show it with a fixture. Prove the PC shows it, and that offline it shows the last known value marked as old, never nothing.
+5. Borders: "make sure the borders fit nicely and right. The quick settings menu has 2 borders, the old one and the new one; only the proper new one should render." Remove the old border everywhere it still draws (quick settings, every menu and popup, the power menu, notifications). One border per surface, pixel-aligned at its corners, the same weight everywhere. Add a check that fails on a double border.
+6. Clock: "add some colour to the clock: mauve for the PM and AM." A soft mauve accent for the AM/PM marker only, both modes, contrast measured. The rest stays as S87 (dmg pixel letters, one weight lighter, same size and level as the date).
+7. "Improve alignment overall even further":
+   - every bar item on one centre line and one baseline;
+   - equal gaps;
+   - icons and text optically centred;
+   - menus and quick settings on one grid.
+   Measure it, don't eyeball.
+8. "Render again and show me, but do high effort here; show a clear jump." Post BEFORE and AFTER pairs, side by side, at 1920×1080 lossless, plus 2×:
+   - the bar (dark and light);
+   - quick settings (dark and light);
+   - typing (dark and light);
+   - chess (dark and light).
+   Use img/hi/jump-{bar,qs,typing,chess}-{dark,light}.png, each one image with before on the left and after on the right, labelled. Put "SHOTS READY 3" on the pulse's first line. Also include S90's fixes where they are done.
+
+## 2026-11-10 14:45 — in the plan: S92
+CLAUDE (monitoring the run for the owner, S92): The owner (14:30): "for typing I still want the very important ability to know which finger goes where, but in an elegant, classy, minimal way."
+- Under the text, one slim finger line: two hands shown as five small dots each, with a little gap for the thumbs, centred and quiet.
+- The finger the next key needs lights up in the accent, with the next key above it in the key-cap style (the h2 pick). For example, "f" lights the left index dot.
+- Shift and other two-key moves light both fingers. A wrong finger choice cannot be seen, so do not guess. The light simply moves on with each key.
+- An optional, very faint outline keyboard can be shown with one key, for learning a new row. Its keys carry a thin finger-zone tint, the next key outlined in the accent. It is off by default and its state is remembered.
+- It must stay calm: no drawn hands, no bright colours, no movement except the light moving from dot to dot.
+- Include it in S91's typing before/after shot.
