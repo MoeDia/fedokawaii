@@ -5,7 +5,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
-  app-visidata app-wiremix app-bluetui osd)
+  app-visidata app-wiremix app-bluetui osd lock)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -13,6 +13,8 @@ from base.png (power: from its own dim), a row a theme. A warm window (clipboard
 picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
 osd: the notices (top right) over the level display (low in the middle) of osd.png, each cut where it
 differs from base.png, dark beside light.
+lock: the whole lock screen (lock2.png: gtklock with the module, its scene a few seconds in) at half its
+size, dark beside light.
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground."""
 import os
 import sys
@@ -136,6 +138,8 @@ for n in names:
             col.paste(level, ((notes.width - level.width) // 2, notes.height + GAP))
             cols.append(col)
         im = pair(cols[0], cols[1], ground_of("dark"))
+    elif n == "lock":    # the whole screen, halved (a 2x2 box each pixel: the scene's pixels are 2 px)
+        im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))
     elif n == "launcher":
         im = pair(cut("dark", n, "full"), cut("light", n, "full"), ground("dark"))
     elif n == "system":    # the status on the dark, the update tab (the next Fedora) on the light

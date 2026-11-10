@@ -390,3 +390,4 @@ they break.
 | r28-s61e6b6 | the bluetui picture in docs/figures (dark beside light, a stand-in BlueZ on a private bus), cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6c | the menus picture (quick settings, sound, power, calendar; both themes) and the system picture's light half on the update tab, by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6c2 | the osd picture (a critical and an app's notice above the level display; both themes), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
+| r28-s61e6c3 | the lock picture (gtklock with the scene, both themes, the screen halved), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
