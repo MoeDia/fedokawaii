@@ -172,7 +172,7 @@ for th in ("dark", "light"):
     want(f"{th}/kami-scroll.png: its height", sc.size[1], height)
 tiles = ["#custom-torii", "#custom-gear", "#custom-menu", "#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
         ["#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-mode", "#custom-drives", "#custom-downloads",
-         "#custom-kb", "#custom-mem", "#custom-volume", "#custom-brightness", "#custom-weather"]
+         "#custom-kb", "#custom-mem", "#custom-volume", "#custom-weather"]
 for sel in tiles:
     p_, m_, b_, o = box(sel)
     kind = "kami-red.png" if sel == "#custom-torii" else "kami-tile.png"

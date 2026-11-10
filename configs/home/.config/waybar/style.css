@@ -57,7 +57,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 /* ── a tile ─────────────────────────────────────────────────────────────────────────── */
 #custom-torii, .tag, #focused, #custom-nowplaying, #custom-timer, #custom-record,
 #custom-mode, #custom-drives, #custom-downloads, #custom-kb, #custom-mem, #custom-volume,
-#custom-brightness, #custom-weather, #custom-gear, #custom-menu {
+#custom-weather, #custom-gear, #custom-menu {
   border-style: solid;
   border-color: transparent;
   border-width: 5px 2px 4px 2px;
@@ -221,7 +221,6 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-mem.high     { color: @accent-text; }
 #custom-volume       { color: @text; }
 #custom-volume.muted { color: @accent-text; }
-#custom-brightness   { color: @text; }
 #custom-weather      { color: @text; }
 #custom-weather.stale { color: @muted; }   /* a forecast over an hour old: said quietly */
 /* the mode — the quiet bell, the sharing monitor — an icon alone: quiet in muted ink, a shared
@@ -245,10 +244,10 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 /* ── lit: under the pointer, and open — asagi, at once, whatever its ink at rest ───── */
 .tag:hover, #custom-layout:hover, #custom-nowplaying:hover, #custom-timer:hover,
 #custom-record:hover, #custom-mode:hover, #custom-drives:hover, #custom-downloads:hover,
-#custom-kb:hover, #custom-mem:hover, #custom-volume:hover, #custom-brightness:hover,
+#custom-kb:hover, #custom-mem:hover, #custom-volume:hover,
 #custom-weather:hover, #custom-date:hover, #custom-day:hover, #custom-time:hover,
 #custom-layout.active, #custom-mode.active, #custom-drives.active, #custom-downloads.active,
-#custom-mem.active, #custom-volume.active, #custom-brightness.active, #custom-weather.active,
+#custom-mem.active, #custom-volume.active, #custom-weather.active,
 #custom-date.active, #custom-day.active, #custom-time.active { color: @asagi; }
 
 /* a vermilion tile lit: its fill the brighter vermilion, the emblem keeps its ink */

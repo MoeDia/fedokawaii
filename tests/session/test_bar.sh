@@ -302,7 +302,11 @@ for k, v in c.items():
 sys.exit(bad)
 EOF
 eq "$(wbexec custom/volume on-click)" "kawa-quick sound"
-eq "$(wbexec custom/brightness on-click)" "kawa-quick brightness"
+python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" <<'EOF' && _ok || _no "no brightness tile on the bar: it lives in quick settings alone (S87)"
+import json, re, sys
+c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
+sys.exit("custom/brightness" in c or any("custom/brightness" in g.get("modules", []) for g in c.values() if isinstance(g, dict)) or "custom/brightness" in c["modules-right"])
+EOF
 eq "$(wbexec custom/gear on-click)" "kawa-quick" "the gear: quick settings, asked of the panel"
 python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" <<'EOF' && _ok || _no "the head has a click of its own: the gear's (d4)"
 import json, re, sys
@@ -316,7 +320,7 @@ eq "$(wbexec custom/weather on-click)" "setsid -f kawa-weather --menu"
 eq "$(wbexec custom/date on-click) $(wbexec custom/day on-click)" "setsid -f kawa-calendar setsid -f kawa-calendar"
 eq "$(wbexec custom/time on-click)" "setsid -f kawa-timer"
 case_ "each lit item's module answers the signal its opener pokes (the panel's: its panels, dropdowns and the launcher)"
-for m in custom/torii:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/brightness:14 custom/menu:15 custom/gear:15 custom/mode:12 custom/layout:9; do
+for m in custom/torii:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/menu:15 custom/gear:15 custom/mode:12 custom/layout:9; do
   eq "$(wbexec "${m%:*}" signal)" "${m#*:}" "${m%:*}"
 done
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -333,7 +337,7 @@ python3 -B - "$REPO/tests/static" "$C" <<'EOF' && _ok || _no "see above"
 import json, sys
 sys.path.insert(0, sys.argv[1]); import parsecheck as p
 c = json.loads(p.strip_jsonc(open(sys.argv[2]).read())); bad = 0
-says = {"custom/mode", "custom/mem", "custom/volume", "custom/brightness", "custom/weather"}
+says = {"custom/mode", "custom/mem", "custom/volume", "custom/weather"}
 for k, v in c.items():
     if not isinstance(v, dict) or not k.startswith("custom/") or "exec" not in v and "format" not in v: continue
     if k in says:
@@ -368,7 +372,7 @@ has "$(st urgent)" "color: @asagi;" "one asking for you: asagi"
 has "$(st selected)" "color: @seal-ink;" "where you are: on the seal, the paper's ink"
 has "$(st selected)" 'url("../fedokawaii/current/kami-seal.png")'
 has "$(grep -E '^\.tag \{' "$S_")" "color: @faint;" "an empty one: faint"
-for m in custom-torii custom-layout custom-menu custom-gear custom-mem custom-volume custom-brightness custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
+for m in custom-torii custom-layout custom-menu custom-gear custom-mem custom-volume custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
   grep -q "#$m\.active" "$S_" && _ok || _no "#$m has no lit look"
 done
 python3 -I - "$S_" <<'EOF' && _ok || _no "see above"

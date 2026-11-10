@@ -9,7 +9,7 @@
 //           one right
 //   right:  now playing · a timer (while one runs) · recording (while one runs) · the quiet
 //           bell or the sharing monitor · drives · downloads (while one runs) · the keyboard
-//           layout (click: the next) · memory · volume · brightness · weather, a tile each ·
+//           layout (click: the next) · memory · volume · weather, a tile each ·
 //           quick settings' gear (brass; it turns while they are open) · the mood's head (the Fedora
 //           logo, bloody by night, lighty by day; its blood runs, its light spreads while they are open)
 // Network, Bluetooth, night light, theme… live in the quick-settings dropdown,
@@ -28,7 +28,7 @@
 // open) would hold its button's light back. A module that only answers its signal has no
 // "interval" (waybar then never waits for its clicks at all).
 // Signals (SIGRTMIN+N, kawa-dwlstatus --poke): 8 workspaces · 9 layout · 10 title · 11
-// keyboard layout · 12 mode · 13 drives · 14 brightness · 15 the face · 18 weather ·
+// keyboard layout · 12 mode · 13 drives · 15 the face · 18 weather ·
 // 19 date and day · 20 torii · 21 downloads · 22 recording; the long-running modules (time, memory, volume) are woken
 // through a fifo of their own instead.
 // Tooltips: only where the glyph does not say it all — what it is · click · right-click ·
@@ -63,7 +63,7 @@
   "modules-center": ["group/when"],
   "modules-right": ["group/status", "custom/gear", "custom/menu"],
   "group/status": { "orientation": "horizontal",
-                    "modules": ["custom/nowplaying", "custom/timer", "custom/record", "custom/mode", "custom/drives", "custom/downloads", "custom/kb", "custom/mem", "custom/volume", "custom/brightness", "custom/weather"] },
+                    "modules": ["custom/nowplaying", "custom/timer", "custom/record", "custom/mode", "custom/drives", "custom/downloads", "custom/kb", "custom/mem", "custom/volume", "custom/weather"] },
   "group/when":   { "orientation": "horizontal", "modules": ["custom/wing-left", "custom/date", "custom/day", "custom/time", "custom/wing-right"] },
   "group/focused": { "orientation": "horizontal", "modules": ["custom/layout", "custom/title"] },
 
@@ -144,13 +144,7 @@
                      "exec-on-event": false, "on-click": "kawa-quick sound", "on-click-right": "kawa-volume mute",
                      "on-scroll-up": "kawa-volume up 2", "on-scroll-down": "kawa-volume down 2" },
 
-  // the monitor's brightness beside the sound's level, drawn the same way: the sun in five
-  // steps (a hollow disc when dim … every ray when bright) and the level. Only while a monitor
-  // answers over DDC/CI (hidden otherwise). Click: its slider · scroll: ±10 %, as Super+] /
-  // Super+[. Long-running: every change pushed to it the moment it is made (the slider
-  // dragged, a key — kawa-bar's bar_push), drawn within a frame; lit by its slider (a wake)
-  "custom/brightness": { "exec": "kawa-brightness --bar", "return-type": "json", "restart-interval": 5, "signal": 14,
-                         "exec-on-event": false, "on-click": "kawa-quick brightness", "on-scroll-up": "kawa-brightness +10", "on-scroll-down": "kawa-brightness -10" },
+  // (no brightness tile: the monitor's brightness lives in quick settings alone — S87)
 
   // the weather: the sky's icon and the temperature (the city and the words in the tooltip);
   // click: the forecast for the days ahead, a dropdown

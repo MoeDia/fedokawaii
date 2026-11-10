@@ -5287,3 +5287,4 @@ r28-note-s46: herdr pin v0.9.5 is latest (gh release list -R herdrdev/herdr, 10 
 r28-note-s47c	done		herdr: keep the TUI v0.9.5; herdr-app v0.1.14 has no GitHub release files (gh api releases: 0), only curl|sh from releases.herdr.dev without checksum, needs window+Vulkan: not installable the checked way and heavier. Sources: gh api repos/herdrdev/herdr-app, herdr --version. Tue 10 Nov 13:02
 r28-t02: final ISO 424ce22e built twice, identical sha256 312488e3...25ec; verified by ~/VM/iso/t02/sums.txt (Tue 10 Nov 13:04)
 r28-note-s87-intake: inbox S87/S88 became rows s87a-c; t04 (handover) held back until they and t03 finish; verified by the plan's single now row (s87a).
+- r28-s87a (done Tue 10 Nov 13:22 +0400): brightness tile off the bar (S87.1; config.jsonc, style.css, design-system, tests); verified by test_bar 278/0 and test_bargaps 6/0 (Tue 10 Nov 13:22); live bar unchanged (no apply in r28); S87.2-5 split into s87a2/a4/a5
