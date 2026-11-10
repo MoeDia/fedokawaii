@@ -29,5 +29,7 @@ case "$*" in
   "-J -o MOUNTPOINTS -- "*) node "$dev" ;;
   "-nlpso NAME,TYPE -- "*) case $dev in /dev/sd?[0-9]*) printf '%s part\n%s disk\n' "$dev" "${dev%%[0-9]*}" ;; *) printf '%s disk\n' "$dev" ;; esac ;;
   "-ndo SIZE,FSTYPE -- "*) node "$dev" | jq -r '.blockdevices[0] | "\(.size) \(.fstype // "")"' ;;
+  "-dn -o NAME -- "*) printf '%s\n' "$dev" ;;
+  "-dno RM -- "*) node "$dev" | jq -r '.blockdevices[0].rm' | sed 's/true/1/;s/false/0/' ;;
   *) exec /usr/bin/lsblk "$@" ;;
 esac

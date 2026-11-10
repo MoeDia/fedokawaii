@@ -5,7 +5,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   python3 -B tools/figures.py KITDIR NAME…   (NAME: desktop-dark desktop-light bar launcher system menus
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
-  app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change yazi-drives app-share
+  app-visidata app-wiremix app-bluetui osd lock drives menu-drives menu-change yazi-drives app-share
   app-filechooser app-zathura app-mpv app-brave pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
@@ -16,6 +16,8 @@ osd: the notices (top right) over the level display (low in the middle) of osd.p
 differs from base.png, dark beside light.
 lock: the whole lock screen (lock2.png: gtklock with the module, its scene a few seconds in) at half its
 size, dark beside light.
+drives: the notice of a stick that opened (dstick.png) over eject's "safe to unplug" (dsafe.png), each cut where it differs
+from base.png, a column a theme (a play: the repo's mako, stubs/lsblk and udiskie-umount first on PATH).
 menu-drives: the drives' dropdown (drives.png, a play with docs/build/render/stubs/lsblk first on PATH)
 cut where it differs from base.png, dark beside light.
 menu-change: the change menu (change.png, a play: kawa-config, --bin bin --repo-art) cut where it differs
@@ -192,6 +194,15 @@ for n in names:
             col = Image.new("RGB", (notes.width, notes.height + GAP + level.height), ground_of(t))
             col.paste(notes, (0, 0))
             col.paste(level, ((notes.width - level.width) // 2, notes.height + GAP))
+            cols.append(col)
+        im = pair(cols[0], cols[1], ground_of("dark"))
+    elif n == "drives":    # the stick's notice above eject's, a column a theme
+        cols = []
+        for t in ("dark", "light"):
+            notes = [part(t, s, "base", (1200, 40, 1920, 300), pad=7) for s in ("dstick", "dsafe")]
+            col = Image.new("RGB", (max(b.width for b in notes), sum(b.height for b in notes) + GAP), ground_of(t))
+            col.paste(notes[0], (0, 0))
+            col.paste(notes[1], (0, notes[0].height + GAP))
             cols.append(col)
         im = pair(cols[0], cols[1], ground_of("dark"))
     elif n == "menu-drives":    # the drives' dropdown (stubs/lsblk: a stick open, a disk closed), dark beside light
