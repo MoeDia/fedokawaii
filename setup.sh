@@ -2972,6 +2972,11 @@ step_on() {   # step_on WHAT FN… — one contained step; a failure is remember
 # update_steps — the desktop's own steps after the packages, each contained (one that fails is
 # reported, the rest goes on): the system values of fedokawaii.conf again, the manifest, the
 # tools at their pins, the theme
+# lessons_versions — each lesson names the program and version it teaches; one older than what
+# this update installed gets the installed version in its line (tools/lesson-versions.py --bump)
+lessons_versions() {
+  python3 -B -I "$TOOLKIT/tools/lesson-versions.py" --bump "$TOOLKIT/docs/lessons/wip"
+}
 update_steps() {
   # (fedokawaii.conf: edit it — fedokawaii settings — then update; keyboard layouts at the next login)
   step_on "the toolkit's command" install_toolkit
@@ -3020,6 +3025,7 @@ update_steps() {
   clean_caches || true                              # (what this update downloaded and no longer needs)
   step_on "neovim's plugins" nvim_plugins
   step_on "Python (uv), Rust (rustup) and neovim's tools for them" dev_update
+  step_on "the lessons' version lines (what is installed now)" lessons_versions
   step_on "one kernel" old_kernels_out desktop                 # (last season's, once this start has proven the newest; this update's new one waits for a restart)
   step_on "the kernels' boot images (dracut)" kernel_images   # (a new kernel whose scriptlet failed)
   # the desktop's configs as this toolkit has them (yours kept in the theme's backup), then

@@ -4,6 +4,8 @@
 
   lesson-versions.py [DIR]            fails when a lesson has no version line, an unknown name, or a
                                       version older than the one installed here (exit 1)
+  lesson-versions.py --bump [DIR]     the update's step: a lesson whose version is older than the one
+                                      installed gets that version in its line (printed, one per lesson)
   lesson-versions.py --upstream [DIR] also asks each upstream page (network) and writes the lessons
                                       behind it to ~/.local/state/fedokawaii/learn/behind.tsv
                                       (the monthly timer runs this; kawa-learn marks them)"""
@@ -59,7 +61,7 @@ def latest(page, regex):
 
 
 def main(argv):
-    upstream = "--upstream" in argv
+    upstream, bump = "--upstream" in argv, "--bump" in argv
     args = [a for a in argv if not a.startswith("--")]
     folder = args[0] if args else os.path.join(ROOT, "docs/lessons/wip")
     soft, bad, behind, seen, first = table(), [], [], {}, {}
@@ -86,6 +88,13 @@ def main(argv):
         here, newest = seen[name]
         if upstream and fn == first[name]:
             print(f"{name}: lessons {version}, installed {here or '-'}, upstream {newest or '-'}")
+        if here and bump and key(version) < key(here):
+            path = os.path.join(folder, fn)
+            text = open(path, encoding="utf-8").read()
+            old = f"\nsoftware: {name} {version}\n"
+            open(path, "w", encoding="utf-8").write(text.replace(old, f"\nsoftware: {name} {here}\n", 1))
+            print(f"{fn}: {name} {version} -> {here}")
+            version = here
         if here and key(version) < key(here):
             bad.append(f"{fn}: teaches {name} {version}, {here} is installed")
         if newest and key(version) < key(newest):

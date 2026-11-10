@@ -26,6 +26,13 @@ lesson "software: python 2.7"; out=$(check "$D") && _no "passed: $out" || has "$
 case_ "a version newer than the installed one passes"
 lesson "software: python 99.1"; out=$(check "$D") && eq "$out" "" || _no "refused: $out"
 
+case_ "--bump writes the installed version into a stale lesson, and the check then passes"
+lesson "software: python 2.7"; out=$(check --bump "$D")
+has "$out" "a.md: python 2.7 -> " && has "$(cat "$D/a.md")" "software: python 3." && check "$D" >/dev/null || _no "bump: $out"
+
+case_ "--bump leaves a current lesson as it is"
+lesson "software: python 99.1"; out=$(check --bump "$D"); eq "$out" "" && has "$(cat "$D/a.md")" "python 99.1"
+
 case_ "the parser refuses a software line that is not NAME VERSION"
 lesson "software: Bash"; out=$(python3 -B -I "$REPO/lib/lessons.py" "$D" 2>&1) && _no "parsed: $out" || has "$out" "software is"
 
