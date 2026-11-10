@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/menus/test_pick.sh — kawa-pick, the yazi file dialog, called exactly as
-# xdg-desktop-portal-termfilechooser 1.4.3 calls it (portal.py: the same command line through
-# /bin/sh, the same stand-in file for a save, the same reading of the answer into file://
+# xdg-desktop-portal-termfilechooser 1.5.0 calls it (portal.py: the same arguments, exec'd
+# without a shell, the same stand-in file for a save, the same reading of the answer into file://
 # URIs). yazi is fake_yazi (told what you do in it); the floating window runs the dialog at once.
 # Open one or several files, a folder or several, save (under the suggested name, over a name
 # that is taken, into a folder, under a new name), cancel; odd names; what is left behind.

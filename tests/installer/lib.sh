@@ -570,7 +570,7 @@ built() {
   : >"$W/etc/systemd/system/fedokawaii-after-dnf.service"
   mkdir -p "$W/etc/systemd/system"; ln -sfn ../../../usr/lib/systemd/system/greetd.service "$W/etc/systemd/system/display-manager.service"
   mkdir -p "$W/usr/local/libexec" "$W/usr/local/lib/systemd/user" "$W/usr/local/share/dbus-1/services" "$W/usr/local/share/xdg-desktop-portal/portals"
-  printf '#!/bin/sh\necho "xdg-desktop-portal-termfilechooser 1.4.3"\n' >"$W/usr/local/libexec/xdg-desktop-portal-termfilechooser"
+  printf '#!/bin/sh\necho "xdg-desktop-portal-termfilechooser 1.5.0"\n' >"$W/usr/local/libexec/xdg-desktop-portal-termfilechooser"
   chmod 755 "$W/usr/local/libexec/xdg-desktop-portal-termfilechooser"
   : >"$W/usr/local/lib/systemd/user/xdg-desktop-portal-termfilechooser.service"
   : >"$W/usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.termfilechooser.service"

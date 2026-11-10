@@ -143,7 +143,7 @@ called "^fkuser\[rustup-init\] -y --no-modify-path --default-toolchain stable --
 [[ -x $W/home/fkuser/.local/share/cargo/bin/rust-analyzer && -d $W/home/fkuser/.local/share/rustup/toolchains ]] && _ok || _no "not in ~/.local/share/cargo and ~/.local/share/rustup"
 called "uv\] python install"
 case_ "the gate's second tries: the yazi file dialog and neovim's plugins, each put in place there"
-has "$OUT" "no file dialog yet: termfilechooser did not build"; has "$OUT" "file dialogs: yazi (termfilechooser v1.4.3)"
+has "$OUT" "no file dialog yet: termfilechooser did not build"; has "$OUT" "file dialogs: yazi (termfilechooser v1.5.0)"
 called "nvim\] --headless \+Lazy! restore \+Lazy! clean \+qa"
 [[ -d $W/home/fkuser/.local/share/nvim/lazy/snacks.nvim && -x $W/usr/local/libexec/xdg-desktop-portal-termfilechooser ]] && _ok || _no "neovim's plugins or the file dialog missing"
 case_ "neovim: the desktop's own config and lock in place before the plugins, each plugin at the lock's commit; no starter fetched, nothing floats"

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""tests/menus/portal.py — xdg-desktop-portal-termfilechooser 1.4.3 (the version setup.sh
-builds: src/filechooser/filechooser.c at cb8cec0) as it calls its wrapper, without D-Bus:
+"""tests/menus/portal.py — xdg-desktop-portal-termfilechooser 1.5.0 (the version setup.sh
+builds: src/filechooser/filechooser.c at ed89c16) as it calls its wrapper, without D-Bus:
 
   portal.py open MULTIPLE DIRECTORY FOLDER     an OpenFile request
   portal.py save FOLDER NAME                   a SaveFile request (create_help_file=1)
 
-It runs  "$CMD MULTIPLE DIRECTORY WRITING 'PATH' 'OUT' DEBUG"  through /bin/sh, as system()
-does ("'" in PATH written as '\\''), then reads OUT as the portal does and prints what the
+It execs  CMD MULTIPLE DIRECTORY WRITING PATH OUT DEBUG  directly (no shell since 1.5.0, so
+PATH needs no quoting; execvp, then the words of $TERMCMD, default "kitty --title
+'termfilechooser'", follow as extra arguments), then reads OUT as the portal does and prints what the
 app would get: "uri FILE-URI" lines, or "cancelled" / "error: …". For a save it first makes
 the stand-in file (adding "_" while the name is taken) and afterwards removes it unless it is
 the answer, printing "made PATH" and "removed PATH". Settings from the environment:
 PORTAL_CMD (the wrapper), PORTAL_OUT (default /tmp/termfilechooser-UID.portal), PORTAL_DEBUG.
 """
 import os
+import shlex
 import stat
 import subprocess
 import sys
@@ -37,20 +39,16 @@ INSTRUCTIONS = (
 )
 
 
-def escape_path(p: bytes) -> bytes:
-    return p.replace(b"'", b"'\\''")
-
-
 def run(writing, multiple, directory, path: bytes):
     """exec_filechooser: None on error, else the list of URIs (maybe empty)."""
     cmd = os.environ["PORTAL_CMD"].encode()
     out = os.environ.get("PORTAL_OUT", "/tmp/termfilechooser-%d.portal" % os.getuid()).encode()
     debug = os.environ.get("PORTAL_DEBUG", "0")
-    line = b"%s %d %d %d '%s' '%s' %s" % (cmd, multiple, directory, writing,
-                                           escape_path(path), out, debug.encode())
+    argv = [cmd, b"%d" % multiple, b"%d" % directory, b"%d" % writing, path, out, debug.encode()]
+    argv += [os.fsencode(w) for w in shlex.split(os.environ.get("TERMCMD", "kitty --title 'termfilechooser'"))]
     if os.path.exists(out):
         open(out, "w").close()                          # cleared, if it is there
-    r = subprocess.run([b"/bin/sh", b"-c", line])
+    r = subprocess.run(argv)
     if r.returncode != 0:
         try:
             os.remove(out)

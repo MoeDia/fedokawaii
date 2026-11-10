@@ -1125,7 +1125,7 @@ GPU="amd"` — and so is a setting written twice or missing. After the install, 
 | `BOOT_MENU_SECONDS` | `5` | how long the themed boot menu shows at every start (0–10), the snapshots one entry down; `0` (about 5 s faster) = hidden: hold Shift or press F8 as the machine starts to see it (it also shows by itself after a failed boot) |
 | `DNF_PARALLEL` | `10` | parallel downloads (1–20) |
 | `DWL_TAG`, `DWL_COMMIT`, `DWL_WLROOTS` | `v0.9`, pinned, `0.20` | dwl is built from exactly this commit, against wlroots 0.20; should the tag point anywhere else, setup refuses to build |
-| `TFC_TAG`, `TFC_COMMIT` | `v1.4.3`, pinned | the yazi file dialog's portal is built from exactly this commit |
+| `TFC_TAG`, `TFC_COMMIT` | `v1.5.0`, pinned | the yazi file dialog's portal is built from exactly this commit |
 
 *Read more:* keyboard layout names and switches — [localectl(1)](https://man7.org/linux/man-pages/man1/localectl.1.html).
 
