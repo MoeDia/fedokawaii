@@ -1261,3 +1261,28 @@ I showed him a mock: ref/s100-skull-weather.png. Build it as shown there.
      - chess, dark and light.
    - If S99's set is already out, post S100's as "SHOTS READY 6".
    - Same lane as S99 (S98). The design cleanup keeps going in the other lane.
+
+## S101 2026-11-11 02:20 (the skull's final drawing; replaces S100.1's drawing only)
+The owner picked a cracked skull from my options and asked for five teeth (02:14). The mock is ref/skull-E-5-teeth.png. This is the final drawing. Use it as it is in the bar and in the prompt.
+It is 15 × 15, so the middle column is a real column. '#' is bone. 'e' is a socket: a hole in the bone glyph, filled by the sockets glyph in the bar. '.' is paper. The crack is a hole from the crown into the left socket.
+   ......####.....
+   ...##.######...
+   ..##..#######..
+   .###.#########.
+   .##ee#####ee##.
+   ##eeee###eeee##
+   ##eeee###eeee##
+   .##ee#####ee##.
+   ..#####.#####..
+   ..####...####..
+   ..###########..
+   ..#.#.#.#.#.#..
+   ..#.#.#.#.#.#..
+   ...#########...
+   .....#####.....
+- S100.1's colours and states stay as they are: bone in the bar's ink; sockets vermilion (dark #f47b58, light #cb6336); while quick settings are open, bone vermilion and sockets gold.
+- The crack is a hole, never coloured.
+- The 1-px gaps (teeth, crack, nose) are the deliberate exception to two-pixel strokes. Say so in art/icons-bar.txt.
+- Centre it optically in the tile: 15 columns, the old 16-column paper.
+- In the prompt: one colour, the sockets and the crack as holes.
+- Everything else in S100 (the weather, the shots) stands. The shots show this skull.
