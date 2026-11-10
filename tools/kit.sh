@@ -19,7 +19,8 @@
 #                pointer, the keys, shots by name): a menu opened by a click, hovered, used
 #     --time     the longest the whole run may take, seconds (default 120: a long play needs more)
 #     --bin      DIR first on the kit's PATH (the repository's bin/: its scripts tried before
-#                they are applied; everything else stays the installed state)
+#                they are applied, and configs/setup/fedokawaii as fedokawaii: Super+U in kawa-warm's
+#                size; everything else stays the installed state)
 #     --dwl      the dwl binary (default the edited tree's, ~/.local/src/dwl/dwl; the session's
 #                own: /usr/local/bin/dwl)
 #     --repo-art the repository's drawn files in place of the installed ones: icons.sh, the icon
@@ -105,6 +106,8 @@ cp -a "$HOME/.bashrc" "$h/" 2>/dev/null
 if [[ -n $bin ]]; then   # (--bin: first for a login shell too: ~/.bashrc puts ~/.local/bin first; never writes through to the real one)
   mkdir -p "$h/.local/bin"
   for f in "$HOME"/.local/bin/* "$bin"/*; do ln -sf "$f" "$h/.local/bin/"; done
+  # (the repository's own menu too: Super+U's popup is configs/setup/fedokawaii, not a kawa-* script)
+  [[ -f $bin/../configs/setup/fedokawaii ]] && ln -sf "$(realpath "$bin/../configs/setup/fedokawaii")" "$h/.local/bin/fedokawaii"
 else
   ln -s "$HOME/.local/bin" "$h/.local/bin"
 fi
@@ -183,8 +186,10 @@ for f in "${fonts[@]}"; do
     || { echo "kit: --font $f: ${f%%=*} is still drawn with $(kit_fc fc-match -f '%{family}' "${f%%=*}")" >&2; exit 2; }
 done
 
-# Super+U's window: the size kawa-warm opens it at (the installed one: what the desktop runs)
-sys_size=$(sed -n 's/^ *system) .*size=\([0-9]*x[0-9]*\) .*/\1/p' "$(command -v kawa-warm)")
+# Super+U's window: the size kawa-warm opens it at (the installed one: what the desktop runs;
+# --bin's own when it has one — else the repository's popup measured in the old window)
+warm=$(command -v kawa-warm); [[ -n $bin && -f $bin/kawa-warm ]] && warm=$bin/kawa-warm
+sys_size=$(sed -n 's/^ *system) .*size=\([0-9]*x[0-9]*\) .*/\1/p' "$warm")
 [[ $sys_size =~ ^[0-9]+x[0-9]+$ ]] || { echo "kit: no size for the system window in kawa-warm" >&2; exit 1; }
 
 # inside the headless dwl: the kit's environment, then each scene and its shot
