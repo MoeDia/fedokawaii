@@ -38,6 +38,8 @@ CUR=$RUN/kawa-clip.current SOCK=$RUN/kawa-clip.sock  # (the open window: see abo
 . "$HOME/.config/fedokawaii/current/colors.sh"
 # shellcheck source=/dev/null
 . "$HOME/.config/fedokawaii/screen.sh"
+# shellcheck source=/dev/null
+. "$HOME/.config/fedokawaii/width.sh"
 # every list of the desktop looks alike: one options file (rules, colours, the chevron)
 export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts; unset FZF_DEFAULT_OPTS
 # ImageMagick reads its format names ("info:") through the locale's letter case: in
@@ -114,7 +116,11 @@ case ${1:-} in
         printf '%s\t%s\n' "$id" "$(screen_row "$ICON_BOX_OFF" data "not text" "$w")"
       else      # an escape in a copy is shown as ^[ — fzf would act on it (other control
                 # characters fzf itself shows as ^G, ^H…); a long one fzf cuts at the edge
-        printf '%s\t %s%s%s  %s\n' "$id" "$INK_MUTED" "$ICON_CLIPBOARD" "$INK_OFF" "${rest//$'\e'/^[}"   # (screen_row's columns)
+        rest=${rest//$'\e'/^[}
+        # (fits the list's columns less the icon's four: cut at a word, never fzf's mid-word edge; a
+        # short one, the usual, costs no call)
+        ((${#rest} > w - 4)) && rest=$(cut_cols "$rest" $((w - 4)))
+        printf '%s\t %s%s%s  %s\n' "$id" "$INK_MUTED" "$ICON_CLIPBOARD" "$INK_OFF" "$rest"   # (screen_row's columns)
       fi
     done
     exit 0 ;;

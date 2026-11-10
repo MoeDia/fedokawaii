@@ -517,4 +517,9 @@ rc 2 kawa-clip --bogus; rc 2 kawa-clip list
 has "$(kawa-clip --bogus 2>&1)" "usage: kawa-clip"
 rc 0 kawa-clip --help; has "$(kawa-clip --help)" "Super+V"
 
+case_ "a long text row is cut at a word to the list's columns (never fzf's mid-word edge)"
+put 'then the bridge: the rook can go to d7 and the king is lost for good because of the pin'
+row=$(FZF_COLUMNS=60 kawa-clip --list | head -1 | cut -f2 | sed -e $'s/\e\\[[0-9;]*m//g')
+eq "${row:4}" "then the bridge: the rook can go to d7 and the king is"
+
 done_
