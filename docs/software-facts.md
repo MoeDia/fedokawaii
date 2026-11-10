@@ -92,6 +92,8 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 |---|---|---|
 | The last F rows of PACKAGES.md ("Office" to "Base", plus the Drivers row's F packages) are Fedora 45 packages | true for all 60 names: libreoffice 26.8.2.2-2.fc45, mpv 0.41.0-10, yt-dlp 2026.10.21-2, nodejs24 24.18.0-4, podman 6.1.3-1, gamescope 3.16.29-1, ntsync-autoload 11.20-1, gcc 16.2.1-3, NetworkManager 1.58.1-3, fwupd 2.1.9-1 and the rest | Fedora 45 repositories (`dnf repoquery -q --releasever=45 --available --latest-limit=1`), read 2026-11-10 |
 
+| Guide: "zathura rotation has no key, because `r` reloads here"; "imv cannot edit" | true: zathura's own default is `r` rotate, `R` reload (zathura(1) 2026.07.18); our zathurarc line 24 maps `r reload`, so rotate has no key. imv 5.0.1 has rotate/flip as view commands only, no editing or saving (imv(1)) | installed man pages, `rpm -q imv zathura` (read 10 Nov 2026, PC is on F44; same upstream versions as F45 not re-checked) |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: every other "has no X / only does Y" sentence in README, docs/, the
