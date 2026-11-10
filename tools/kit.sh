@@ -230,8 +230,10 @@ for s in ${scenes[*]}; do
       footclient -W 100x24 -- bash -i >/dev/null 2>&1 &
       sleep 2; wtype -s 1200 -d 30 "ls --color=always /usr/share | head -5"; wtype -k Return; sleep 1.5
       grim "$out/term.png" ;;
-    quick)    # quick settings (Super+X: kawa-quick → kawa-panel), its whole window
-      kawa-quick >/dev/null 2>&1 & sleep 2; grim "$out/quick.png"; wtype -k Escape; sleep 0.5 ;;
+    quick)    # quick settings (Super+X: kawa-quick → kawa-panel), its whole window — shot once its first
+      # state read is in (kawa-quick --state waits up to 3 s on kawa-brightness --level: a shot at 2 s
+      # drew the panel's empty first state, no lights or share-sound row, the network "offline")
+      kawa-quick >/dev/null 2>&1 & sleep 4.5; grim "$out/quick.png"; wtype -k Escape; sleep 0.5 ;;
     tui)      # --tui's script in a floating terminal of its size
       footclient -a float -T tui -W "${tui%%:*}" -- bash "${tui#*:}" >/dev/null 2>&1 &
       sleep "$tui_wait"; grim "$out/tui.png"; wtype -k Escape; sleep 0.5 ;;
