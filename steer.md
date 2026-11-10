@@ -1173,3 +1173,13 @@ Claude checked the jump-* images:
 The owner (23:00): "I approve the design. Go ahead, make it super refined, continue, let's finish this project."
 1. The design in the S91/S94 shots is APPROVED: the typing with the finger dots, the retro chess in our colours with the rim, the bar mark, the weather, the mauve AM/PM, the one border, and the S87 prompt and quick settings. Do not redesign it. Refine it to the S82 bar: pixel-perfect, measured, both modes.
 2. Continue straight to the end with no more stops for him: S90's rest, the lock (s79a, s81, s85, s82), then s57/s58, s60, s68, s69, then s59 and s66, then FINAL REPORT and wait for S-CLOSE (S66, S89). Deadline: Wed 11 Nov 23:59, Thu 12 23:59 at most (S73). Nothing ships buggy.
+
+## S96 2026-11-11 00:22 (small change, part of the S95 refinement)
+The owner (00:20): "small change to the top bar's quick settings menu icon: just make it a simple retro skull instead of the Fedora logo."
+- The bar's Fedora mark (custom/menu, the one that opens quick settings; it sits at the bar's right end) becomes a simple retro pixel skull.
+- Keep the S91.3 size and rules:
+  - drawn on the pixel grid, monoline and minimal, no badge or background;
+  - in the bar's text colour, the accent only while quick settings is open;
+  - both modes, optically centred on the bar's line.
+- The Fedora head in the PROMPT stays; he changed only the bar icon.
+- Refresh the bar's docs and guide shots, and S58's references, wherever the old bar mark appears.
