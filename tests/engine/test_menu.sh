@@ -123,7 +123,7 @@ for a in update snapshots remind; do
   [[ $l == *$'\e[38;5;21m'*[!\ ]$'\e[0m' ]] && _ok || _no "$a: the value muted, at the end: $l"
   eq "$(widest "$l")" 32 "$a: the value's last letter a column in from the row's 33"
 done
-has "$(row update)" "in 4 days"; has "$(row snapshots)" "14"; has "$(row verify)" "2 to fix"; has "$(row remind)" "every 14 days"
+has "$(row update)" "in 80 days"; has "$(row snapshots)" "14"; has "$(row verify)" "2 to fix"; has "$(row remind)" "every 90 days"
 lacks "$(row status)" "Fedora" "status: no value (the pane beside it is the status: the release is its first line)"; eq "$(row upgrade)" "" "the move is the update's: no row of its own"
 case_ "rows: away from the desktop (a text console, ssh) — change, keys and the to-do are screens of the desktop"
 eq "$(env -u WAYLAND_DISPLAY fedokawaii --rows system | cut -f1 | tr '\n' ' ')" "status verify repair drift theme settings remind log inventory "
@@ -329,6 +329,7 @@ case_ "status: shown, then finished"
 fresh; out=$(tty_free fedokawaii --run status </dev/null 2>&1)
 has "$out" $'\e[H\e[2J'; has "$out" "release   Fedora 45"; has "$out" "finished"; has "$out" "any key goes back to the menu"
 case_ "the outcome line says what each exit status means"
+rec last-update-done "$(ago_s 100)"   # (the update due: before its season it asks first)
 for a in update verify repair theme drift; do
   echo 0 >"$R/rc-$a"; has "$(outcome "$a")" "finished" "$a 0"
   echo 1 >"$R/rc-$a"; has "$(outcome "$a")" "it ended with an error (1)" "$a 1"
@@ -338,8 +339,13 @@ echo 4 >"$R/rc-drift"; has "$(outcome drift)" "done · some things still need yo
 for a in update theme; do echo 3 >"$R/rc-$a"; has "$(outcome "$a")" "error (3)" "$a 3 is no outcome of its"; done
 echo 4 >"$R/rc-verify"; has "$(outcome verify)" "error (4)" "only drift has a 4"
 echo 130 >"$R/rc-update"; has "$(outcome update)" "error (130)"
+case_ "an update before its season (S47.B2): asked first; no yes, nothing runs"
+fresh; rec last-update-done "$(ago_s 10)"; reset_calls
+out=$(tty_free fedokawaii --run update </dev/null 2>&1)
+has "$out" "the next update is due in 80 days"; has "$out" "update now anyway? y/n"; has "$out" "nothing changed"
+eq "$(front_calls)" "" "no update without the yes"; has "$out" "finished"
 case_ "every line a run prints fits the 88-column window (nothing wraps)"
-fresh; all=""
+fresh; all=""; rec last-update-done "$(ago_s 100)"
 for a in update verify repair drift; do for r in 0 1 3 4 130; do echo "$r" >"$R/rc-$a"; all+=$(outcome "$a")$'\n'; done; done
 : >"$R/sudo-refused"; all+=$(tty_free fedokawaii --run update </dev/null 2>&1)$'\n'; rm -f "$R/sudo-refused"
 echo ext4 >"$R/fstype"; all+=$(tty_free fedokawaii --run snapshots </dev/null 2>&1)$'\n'
@@ -559,7 +565,7 @@ out=$(fedokawaii snapshots 2>&1); eq "$?" 1; has "$out" "/ is ext4"
 
 case_ "reminders: each Enter the next step — 14, 30, 60 days, off, back to 14"
 fresh
-for want in "EVERY=30" "EVERY=60" "REMIND=no" "EVERY=14"; do
+for want in "EVERY=30" "EVERY=60" "REMIND=no" "EVERY=90"; do
   tty_free fedokawaii --run remind </dev/null >/dev/null 2>&1
   has "$(cat "$HOME/.config/fedokawaii/upkeep.conf")" "$want"
 done
@@ -640,7 +646,7 @@ out=$(tty_free fedokawaii </dev/null 2>&1); eq "$?" 0 "end of input"
 has "$out" "FEDOKAWAII"; has "$out" "release   Fedora 45"; has "$out" " 1  status"; has "$out" " 8  log"; has "$out" " 9  inventory"; has "$out" "10  update"; has "$out" "11  go back"
 has "$out" "12  a file, back"; has "$out" "13  back up now"; has "$out" "14  restore"; has "$out" "15  the drive"; has "$out" "16  before you wipe"; has "$out" "17  the installer"; has "$out" "18  bring back"; has "$out" "19  lessons"; lacks "$out" "soon" "nothing that is not built yet"; has "$out" "backup    no drive"
 case_ "plain menu: a number runs its entry, then the menu again"
-out=$(printf '10\nq\n' | tty_free fedokawaii 2>&1)
+rec last-update-done "$(ago_s 100)"; out=$(printf '10\nq\n' | tty_free fedokawaii 2>&1)
 eq "$(front_calls)" "front update"; eq "$(grep -c FEDOKAWAII <<<"$out")" 2
 case_ "plain menu: a wrong answer says what is wanted, and runs nothing"
 console; out=$(printf '0\n20\nx\n1x\n-1\n\n' | tty_free fedokawaii 2>&1)
@@ -670,7 +676,7 @@ case_ "Super+U's popup: a quick entry still runs in place, and comes back to the
 reset_calls; out=$(FEDOKAWAII_POPUP=yes tty_free fedokawaii --run status </dev/null 2>&1)
 has "$out" "finished"; has "$out" "any key goes back to the menu"; not_called 'fedokawaii --job'
 case_ "the job's window: a dialog, one at a time; inside, the job, then a key that closes it"
-fresh; rc 0 fedokawaii --job update
+fresh; rec last-update-done "$(ago_s 100)"; rc 0 fedokawaii --job update
 called "^kawa-term --float --once system-job --dialog system · update 100x27 -- .*fedokawaii --job-run update$"; not_called '^notify-send'
 out=$(FEDOKAWAII_POPUP=yes tty_free fedokawaii --job-run update </dev/null 2>&1)
 eq "$(front_calls)" "front update" "run inside, never handed on again"; has "$out" "finished"; has "$out" "any key closes this window"

@@ -22,7 +22,7 @@
 #   fedokawaii inventory   every app: version, where it comes from, what updates it (kawa-inventory)
 #   fedokawaii settings    fedokawaii.conf (keyboard, refresh rate, city…), applied by update
 #   fedokawaii remind [every DAYS | wait DAYS | on | off | check]
-#                          the reminder of the update season (default: every 14 days) — and
+#                          the reminder of the update season (default: every 90 days) — and
 #                          of a backup older than BACKUP_REMIND_DAYS (fedokawaii.conf)
 #   fedokawaii learn       the lessons: their window (kawa-learn); on a text console, the next as text
 #   fedokawaii freesync    whether FreeSync works, now: a line a screen, from the card itself
@@ -80,7 +80,7 @@ fi
 [[ $BACKUP_REMIND_DAYS =~ ^[0-9]{1,3}$ ]] || BACKUP_REMIND_DAYS=7   # (fedokawaii.conf edited by hand into no number)
 
 # ── settings: how often, and how long to let a new Fedora settle ───────────────────────
-EVERY=14 WAIT=7 REMIND=yes
+EVERY=90 WAIT=7 REMIND=yes
 load_conf() {
   local k v
   [[ -r $CONF ]] || return 0
@@ -1144,6 +1144,28 @@ inventory_view() {   # the table, in less as you (-S: a row is never wrapped; q 
   { kawa-inventory; printf '\n  what we changed or wrote\n\n'; kawa-inventory modified
     printf '\n  the menus of our own\n\n'; kawa-inventory menus; } | sed 's/^/  /' | less -S
 }
+# early_ok — an update before its season runs only on a yes (S47.B2: nothing without your word);
+# one already running is followed, never asked about
+early_ok() {
+  local d c
+  systemctl is-active --quiet fedokawaii-update.service && return 0
+  d=$(due_at); ((d > now)) || return 0
+  printf '  the next update is due %s (%s) — update now anyway? y/n ' "$(inn "$d")" "$(day "$d")"
+  read -rsn1 c </dev/tty 2>/dev/null || c=n; echo
+  [[ $c == [yY] ]] && return 0
+  echo "  nothing changed"; return 1
+}
+# fw_offer — the device firmware fwupd found during the update (setup.sh s_hardware writes
+# STATE/fw-updates; it never flashes), applied by fwupdmgr only on a yes
+fw_offer() {
+  local c
+  [[ -s $STATE/fw-updates ]] && command -v fwupdmgr >/dev/null || return 0
+  printf '\n  firmware for this machine'\''s devices:\n'; sed 's/^/    /' -- "$STATE/fw-updates"
+  printf '  flash it now (it may restart the computer)? y/n '
+  read -rsn1 c </dev/tty 2>/dev/null || c=n; echo
+  [[ $c == [yY] ]] || { echo "  the firmware waits: the next update asks again"; return 0; }
+  root fwupdmgr update
+}
 run() {   # run ACTION — in the menu's window: the work, its outcome, a key back to the menu
   local a=$1 rc=0
   # (Super+U's popup: a job goes to a window of its own, and the menu ends — dwl would close
@@ -1153,7 +1175,7 @@ run() {   # run ACTION — in the menu's window: the work, its outcome, a key ba
   [[ $a == @($JOBS|status) ]] && job_head "$a"
   case $a in
     status)    status_rows; rc=0 ;;
-    update)    as_root update; rc=$? ;;
+    update)    if early_ok; then as_root update; rc=$?; ((rc)) || fw_offer; fi ;;
     verify)    as_root verify; rc=$? ;;
     repair)    as_root repair; rc=$? ;;
     snapshots) snapshots; rc=$? ;;
@@ -1167,7 +1189,7 @@ run() {   # run ACTION — in the menu's window: the work, its outcome, a key ba
     theme)     as_root theme; rc=$? ;;
     drift)     as_root drift; rc=$? ;;
     settings)  edit_settings; rc=$? ;;
-    remind)    case $REMIND:$EVERY in yes:14) EVERY=30 ;; yes:30) EVERY=60 ;; yes:60) REMIND=no ;; *) REMIND=yes EVERY=14 ;; esac
+    remind)    case $REMIND:$EVERY in yes:90) EVERY=30 ;; yes:30) EVERY=60 ;; yes:60) REMIND=no ;; *) REMIND=yes EVERY=90 ;; esac
                save_conf; return 0 ;;
     log)       log_view; return 0 ;;   # (as `fedokawaii log`)
     inventory) inventory_view; return 0 ;;
