@@ -2218,7 +2218,7 @@ one menu is open at a time: another menu's key closes the one on screen and open
 | help | **Super+/** | every keybinding under its part's kanji, the key, then what it does in a column; type to filter |
 | shrink | **Super+Z** | 縮 shrink, with what you copied and its size: for an email, a chat, a size you type; 形 as another kind (JPEG, WebP, PNG); 紙 PDF at three sizes (§12.6) |
 | file tools | **Super+D**, *File tools* in the launcher | 解 unpack · 紙 pages · 抜 take out · 変 change · 署 sign · 包 pack, only the parts that fit what you copied, with its size at the first heading's end; then 圧 compression, 序 order, 頁 page, 回 rotate or 隅 corner when a choice needs one (§12.8) |
-| change | **Super+Shift+U**, the Super+U menu → *change the desktop* | every part of the desktop by name, in five headed parts — 見 *look* (colours, bar, bar look, icons, notifications, launcher) · 手 *use* (keys, terminal, shell, files, drives, autostart) · 系 *system* (settings, packages, yours alone) · 史 *history* (what changed, history, apply) · 案 *help* (learn) — each opened in your working copy, then applied (chapter 42) |
+| change | **Super+Shift+U**, the Super+U menu → *change the desktop* | every part of the desktop by name, in five headed parts — 見 *look* (colours, bar, bar look, icons, notifications, menus and launcher, transparency) · 手 *use* (keys, terminal, shell, files, drives, autostart) · 系 *system* (settings, packages, yours alone) · 史 *history* (what changed, history, apply, update fedokawaii) · 案 *help* (learn) — each opened in your working copy, then applied (chapter 42) |
 
 **Try this.** Open each menu once, change one thing, and close it.
 
@@ -15258,7 +15258,7 @@ about learning the languages these files are written in.
 <!-- fig:menu-change | The change menu (Super+Shift+U) on both themes, in its five parts: look, use, system, history and help. -->
 
 The menu (**Super+Shift+U**, or `fedokawaii change`) holds every part of the desktop by name, in five
-parts: 見 *look* (colours, bar, bar look, icons, notifications, launcher) · 手 *use* (keys, terminal, shell, files, drives, autostart) · 系 *system* (settings, packages, yours alone) · 史 *history* (what changed, history, apply) · 案 *help* (learn).
+parts: 見 *look* (colours, bar, bar look, icons, notifications, menus and launcher, transparency) · 手 *use* (keys, terminal, shell, files, drives, autostart) · 系 *system* (settings, packages, yours alone) · 史 *history* (what changed, history, apply, update fedokawaii) · 案 *help* (learn).
 
 ## 42.1 Two kinds of change
 

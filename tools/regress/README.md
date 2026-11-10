@@ -392,3 +392,4 @@ they break.
 | r28-s61e6c2 | the osd picture (a critical and an app's notice above the level display; both themes), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6c3 | the lock picture (gtklock with the scene, both themes, the screen halved), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
 | r28-s61e6c4 | the drives menu picture (stubs/lsblk: one open, one closed; dark beside light), by tools/figures.py | tests/content/test_learn.sh "docs/figures" case |
+| r28-s61e6c5 | the change menu picture (kawa-config, five parts; dark beside light), by tools/figures.py; the guide lists its rows as the menu does | tests/content/test_learn.sh "docs/figures" case |
