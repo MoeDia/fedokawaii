@@ -579,8 +579,11 @@ assert g.shape == (144 * 4, 160 * 4, 4) and kv["glass"] == [["160", "63", "160",
 assert 0 < g[..., 3].max() <= 90 and cols(g[g[..., 3] > 0][:, :3]) <= shades, "the glass: not faint, or not the shades"
 lay = np.asarray(Image.open(d / "lock-layout.png").convert("RGB"))
 assert lay.shape == (5, 16, 3) and len(cols(lay)) == 2 and (lay[:, :8] != lay[:, 8:]).any(), "the label: not EN and ع in 2 inks"
+lamp = np.asarray(Image.open(d / "lock-lamp.png").convert("RGBA"))
+assert lamp.shape == (17, 51, 4) and (lamp[..., 3] == 255).all() and kv["lamp"] == [["141", "73", "17", "17"]], "the power lamp: not three opaque 17 x 17 cells at the margin"
+assert len({tuple(lamp[8, 8 + 17 * i, :3]) for i in range(3)}) == 3 and lamp[8, 8, 0] > lamp[8, 8, 1] * 2, "the lamp: steady, dim, bright not three reds"
 for f in sorted(d.glob("lock-*.png")):
-    if f.name in ("lock-scene.png", "lock-map-shiro.png", "lock-glass.png", "lock-layout.png"): continue
+    if f.name in ("lock-scene.png", "lock-map-shiro.png", "lock-glass.png", "lock-layout.png", "lock-lamp.png"): continue
     a = np.asarray(Image.open(f).convert("RGBA"))
     assert set(np.unique(a[..., 3]).tolist()) <= {0, 255}, f"{f.name}: a pixel half see-through"
     seen = cols(a[a[..., 3] == 255][:, :3])

@@ -73,6 +73,16 @@ LAYX, LAYY = GX, GY + 144 + 5          # the layout's label (EN or ع, live): un
 LAYOUT = {"EN": ["333.3..3", "3...33.3", "33..3.33", "3...3..3", "333.3..3"],
           "ع": ["..33.", ".3...", "..33.", "3....", ".3333"]}   # (ʿayn, hand-drawn: the small head, the wider bowl)
 LAYW = 8
+# r28 s81 (S81, his: "bring back the dot on the left"): the power lamp in the bezel's left margin, ~30% down the
+# scene, centred in the margin; lock-lamp.png three 17 × 17 cells (steady, dim: a wrong try, bright: the right one)
+# baked over the lacquer; the same red in both modes. Socket ring 9 px (shaded top-left, lit bottom-right), the
+# lens a 5-step dome (highlight up-left), a glint, a shade bottom-right, a two-step dithered glow on the lacquer
+LAMP_R = 8                             # the cell is 2 R + 1 square
+LAMP_X, LAMP_Y = BX + 9, SH * 3 // 10   # its centre pixel
+LENS = (np.array([0xeb, 0x53, 0x24]), (1.14, 1.0, .78, .58, .38))   # the red (theme's, dark) and the dome's 5 steps
+GLINT = np.array([0xf7, 0xc4, 0xa8])
+LAMP_STATES = ("steady", "dim", "bright")   # lens scale, glow densities (near, far), glow strength
+LAMP_LOOK = {"steady": (1.0, (.55, .22), .42), "dim": (.5, (.12, 0), .3), "bright": (1.12, (.8, .45), .5)}
 
 
 def rgba(pal, a, alpha):
@@ -147,6 +157,40 @@ class Lock(lk.Dmg):
                 for x, v in enumerate(row):
                     if v == "3":
                         c[y, x] = self.ink["label"]
+            out.append(c)
+        return np.concatenate(out, 1)
+
+    def lamp(self):
+        """the power lamp's three cells (LAMP_STATES), each the lacquer behind it and the lamp over it"""
+        n = 2 * LAMP_R + 1
+        yy, xx = np.mgrid[-LAMP_R:LAMP_R + 1, -LAMP_R:LAMP_R + 1]
+        r = np.hypot(xx, yy)
+        b = lk.bayer(n, n)
+        red, steps = LENS
+        out = []
+        for name in LAMP_STATES:
+            k, (d1, d2), mix = LAMP_LOOK[name]
+            c = self.frame0[LAMP_Y - LAMP_R:LAMP_Y + LAMP_R + 1, LAMP_X - LAMP_R:LAMP_X + LAMP_R + 1].copy()
+            base = c.astype(np.float64)
+            glow = ((r > 4.5) & (r <= 6.5) & (d1 > b)) | ((r > 6.5) & (r <= LAMP_R + .5) & (d2 > b))
+            c[glow] = (base[glow] * (1 - mix) + red * mix).round().astype(np.uint8)
+            lit, shade = self.ink["lit"], self.ink["shade"]
+            for y in range(n):
+                for x in range(n):
+                    dx, dy = x - LAMP_R, y - LAMP_R
+                    if 3.5 < r[y, x] <= 4.5:                 # the socket: dark up-left, lit down-right
+                        if dx + dy < 0:
+                            c[y, x] = shade
+                        elif dx + dy > 0:
+                            c[y, x] = lit
+                    elif r[y, x] <= 3.5:                     # the lens, the dome's light from up-left
+                        d = np.hypot(dx + 1.2, dy + 1.2)
+                        st = min(int(d / 1.5), 4)
+                        c[y, x] = np.clip(red * steps[st] * k, 0, 255).round()
+                        if dx + dy >= 3:                     # the shade inside the dome, down-right
+                            c[y, x] = np.clip(red * steps[4] * k, 0, 255).round()
+            for dx, dy in ((-2, -1), (-1, -2)):              # the glint, a crescent up-left
+                c[LAMP_R + dy, LAMP_R + dx] = np.clip(GLINT * (.45 + .55 * k), 0, 255).round() if k < 1 else GLINT
             out.append(c)
         return np.concatenate(out, 1)
 
@@ -408,9 +452,11 @@ class Lock(lk.Dmg):
         lines += [f"opens {GX + OX} {GY + OY} {OW} {OH} {ON} {OPEN_MS} {OPEN_AT}   # {pre}-opens.png: the right one's doors",
                   f"walk {GX} {GY} 160 144 {WALK_D} {WALK_AT} {WALK_MS} {WALK_STEP}   # {pre}-walk.png: and the view through them",
                   f"glass {GX} {GY} 160 144   # {pre}-glass.png: over the screen, 4 × (the dot matrix, the recess, the band)",
+                  f"lamp {LAMP_X - LAMP_R} {LAMP_Y - LAMP_R} {2 * LAMP_R + 1} {2 * LAMP_R + 1}   # {pre}-lamp.png: steady, dim (wrong), bright (right)",
                   f"layout {LAYX} {LAYY} {LAYW} 5   # {pre}-layout.png: EN, ع (the keyboard's direction, live)"]
         Image.fromarray(self.glass(), "RGBA").save(d / f"{pre}-glass.png")
         Image.fromarray(self.layout()).save(d / f"{pre}-layout.png")
+        Image.fromarray(self.lamp()).save(d / f"{pre}-lamp.png")
         looks = []
         for name, x, y, fr, ms in self.strips():
             hgt, wid = fr[0].shape

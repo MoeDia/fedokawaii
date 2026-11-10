@@ -280,6 +280,8 @@ static struct {
 	int kx, ky, kw, kh, kd, kat, kms, kstep;
 	cairo_surface_t *glass, *layout;      /* over the screen at its own pixels; the layout's label, EN | ع */
 	int qx, qy, qw, qh, yx, yy, yw, yh;
+	cairo_surface_t *lamp;                /* the power lamp's three cells: steady, dim (wrong), bright (right) */
+	int ax, ay, aw, ah;
 } S;
 
 #define STEP_US (48 * 1000)               /* a step of the wrong password's 240 ms */
@@ -400,6 +402,7 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "opens %d %d %d %d %d %d %d", &S.ox, &S.oy, &S.ow, &S.oh, &S.on, &S.oms, &S.oat) == 7) ;
 		else if (sscanf(line, "walk %d %d %d %d %d %d %d %d", &S.kx, &S.ky, &S.kw, &S.kh, &S.kd, &S.kat, &S.kms, &S.kstep) >= 7) ;
 		else if (sscanf(line, "glass %d %d %d %d", &S.qx, &S.qy, &S.qw, &S.qh) == 4) ;
+		else if (sscanf(line, "lamp %d %d %d %d", &S.ax, &S.ay, &S.aw, &S.ah) == 4) ;
 		else if (sscanf(line, "layout %d %d %d %d", &S.yx, &S.yy, &S.yw, &S.yh) == 4) ;
 		else if (sscanf(line, "samurai %d %d", &S.sx, &S.sy) == 2) samurai = TRUE;
 	}
@@ -473,6 +476,12 @@ static gboolean scene_load(const char *dir)
 		S.layout = cairo_image_surface_create_from_png(path);
 		if (cairo_surface_status(S.layout) != CAIRO_STATUS_SUCCESS)
 			cairo_surface_destroy(S.layout), S.layout = NULL;
+	}
+	if (S.aw > 0 && S.ah > 0) {
+		g_snprintf(path, sizeof path, "%s/lock-lamp.png", dir);
+		S.lamp = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.lamp) != CAIRO_STATUS_SUCCESS)
+			cairo_surface_destroy(S.lamp), S.lamp = NULL;
 	}
 	return !samurai || sam_load(dir);
 }
@@ -654,6 +663,8 @@ static int says_line(gboolean caps)
 	return MIN(i, S.ln - 1);
 }
 static void says_redraw(void);
+static int lamp_cell(void);
+static void lamp_redraw(void);
 /* the way in: since when (µs, monotonic; 0 not yet), the doors' frame, the rows walked; and the frame and rows
  * way_tick last showed, the ones drawn (a pine's or a flame's part redrawn between two ticks stays in step) */
 static gint64 way_t0;
@@ -834,6 +845,15 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		cairo_paint(cr);
 		cairo_restore(cr);
 	}
+	if (S.lamp) {                         /* the power lamp: its cell by the state */
+		cairo_save(cr);
+		cairo_rectangle(cr, S.ax, S.ay, S.aw, S.ah);
+		cairo_clip(cr);
+		cairo_set_source_surface(cr, S.lamp, S.ax - lamp_cell() * S.aw, S.ay);
+		cairo_pattern_set_filter(cairo_get_source(cr), filter);
+		cairo_paint(cr);
+		cairo_restore(cr);
+	}
 	if (S.glass) {                        /* the glass over it all, at its own pixels (4 × the scene's) */
 		double gw = cairo_image_surface_get_width(S.glass), gh = cairo_image_surface_get_height(S.glass);
 		cairo_save(cr);
@@ -863,6 +883,25 @@ static void redraw_all(int x, int y, int w, int h)
 {
 	for (GList *g = looks; g; g = g->next)
 		redraw(((struct look *)g->data)->area, x, y, w, h);
+}
+/* the power lamp (r28 s81): steady; dims once for LAMP_DIM_US after a wrong try; brightens for the right one */
+#define LAMP_DIM_US (450 * 1000)
+static int lamp_cell(void)
+{
+	if (sam == SAM_RIGHT && S.sam)
+		return 2;
+	return says_wrong && g_get_monotonic_time() - says_wrong < LAMP_DIM_US ? 1 : 0;
+}
+static void lamp_redraw(void)
+{
+	if (S.lamp)
+		redraw_all(S.ax, S.ay, S.aw, S.ah);
+}
+static gboolean lamp_end(gpointer data)
+{
+	(void)data;
+	lamp_redraw();
+	return G_SOURCE_REMOVE;
 }
 static void says_redraw(void)
 {
@@ -1014,6 +1053,7 @@ static gboolean sam_right(GSignalInvocationHint *hint, guint n, const GValue *pa
 		}
 		gint64 end = g_get_monotonic_time() + ms * 1000;
 		sam_go(SAM_RIGHT);
+		lamp_redraw();
 		g_timeout_add(ms + 1, sam_wake, NULL);
 		while (g_get_monotonic_time() < end)
 			g_main_context_iteration(NULL, TRUE);
@@ -1215,6 +1255,8 @@ static void on_error(GObject *o, GParamSpec *p, gpointer data)   /* gtklock's er
 		g_source_remove(says_src);
 	says_src = g_timeout_add(SAYS_WRONG_US / 1000, says_end, NULL);
 	says_redraw();
+	lamp_redraw();
+	g_timeout_add(LAMP_DIM_US / 1000 + 1, lamp_end, NULL);
 	sam_trying = FALSE;
 	sam_go(SAM_WRONG);
 	if (!l->tick)

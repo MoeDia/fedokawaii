@@ -60,6 +60,7 @@ GATE_KEY = Gdk.KEY_Tab                     # the secret key: the gate opens
 GATE_S = 0.34                              # opening, shutting: all its frames
 GATE_SHUT, GATE_OPENING, GATE_OPEN, GATE_SHUTTING = range(4)
 WRONG = "wrong password"                    # (said by the scene: the marks scatter, the face shakes)
+LAMP_DIM = 0.45                             # the power lamp's single dim after a wrong try (s), as kawa-lockmod's
 STEP, STEPS = 0.048, 5                      # the wrong password's steps (s), as kawa-lockmod's
 FLARE = 0.090                               # a key's answer: the newest mark flares (s), as kawa-lockmod's
 SAM_NAMES = ("idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong")
@@ -128,6 +129,9 @@ class Scene:
         self.glass = cairo.ImageSurface.create_from_png(f"{folder}/greet-glass.png") if self.qw else None
         self.yx, self.yy, self.yw, self.yh = map(int, kv["layout"][0]) if "layout" in kv else (0,) * 4
         self.layout = cairo.ImageSurface.create_from_png(f"{folder}/greet-layout.png") if self.yw else None
+        # (r28 s81) the power lamp: three cells, steady | dim (a wrong try) | bright (the right one)
+        self.ax, self.ay, self.aw, self.ah = map(int, kv["lamp"][0]) if "lamp" in kv else (0,) * 4
+        self.lamp = cairo.ImageSurface.create_from_png(f"{folder}/greet-lamp.png") if self.aw else None
         self.spawn = [tuple(map(int, b)) for b in kv.get("spawn", [])[:4]]
         sp = kv.get("sparks", [[]])[0]
         self.petals, self.nsparks = sp[:1] == ["petals"], min(int(sp[1]), 64) if sp else 0
@@ -418,6 +422,14 @@ class Greeter(Gtk.Window):
             cr.get_source().set_filter(filt)
             cr.paint()
             cr.restore()
+        if s.lamp:                               # the power lamp: its cell by the state
+            cr.save()
+            cr.rectangle(s.ax, s.ay, s.aw, s.ah)
+            cr.clip()
+            cr.set_source_surface(s.lamp, s.ax - self.lamp_cell() * s.aw, s.ay)
+            cr.get_source().set_filter(filt)
+            cr.paint()
+            cr.restore()
         if s.glass:                              # the glass over it all, at its own pixels (4 × the scene's)
             gw, gh = s.glass.get_width(), s.glass.get_height()
             cr.save()
@@ -516,6 +528,21 @@ class Greeter(Gtk.Window):
         if s.says:
             self.redraw(s.lx, s.ly, s.lw, s.lh)
 
+    def lamp_cell(self):
+        """steady; dim for LAMP_DIM s after a wrong try; bright for the right one"""
+        if self.sam == "right" and self.scene.sam:
+            return 2
+        return int(bool(self.says_wrong) and time.monotonic() - self.says_wrong < LAMP_DIM)
+
+    def lamp_redraw(self):
+        s = self.scene
+        if s.lamp:
+            self.redraw(s.ax, s.ay, s.aw, s.ah)
+
+    def lamp_end(self):
+        self.lamp_redraw()
+        return False
+
     def layout_box(self):
         s = self.scene
         return s.yx, s.yy, s.yw, s.yh
@@ -607,6 +634,7 @@ class Greeter(Gtk.Window):
             ms = max(ms, s.oat + s.on * s.oms if s.opens else 0, s.kat + s.kms if s.walk else 0)
             GLib.timeout_add(1000 // 60, self.way_tick)
         self.sam_go("right")
+        self.lamp_redraw()
         GLib.timeout_add(ms + 1, Gtk.main_quit)
 
     def caret_tick(self):
@@ -791,6 +819,8 @@ class Greeter(Gtk.Window):
                 self.says_src = GLib.timeout_add(int(SAYS_WRONG * 1000), self.says_end)
                 self.sam_go("wrong")
                 self.says_redraw()
+                self.lamp_redraw()
+                GLib.timeout_add(int(LAMP_DIM * 1000) + 1, self.lamp_end)
         if self.scene and self.scene.gn:       # (spat out: open again, the line empty)
             self.gate_go(GATE_OPENING)
         self.say("\n".join(notes))           # (each its own line: kawa-lockmod's twin)
