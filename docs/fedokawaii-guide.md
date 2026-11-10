@@ -4188,7 +4188,7 @@ The notice stays 8 seconds; after that the drive mark is the way in. The mark si
 only while a drive is plugged in: quiet while every drive is closed, lit once one is open, and
 with a number beside it for two drives or more.
 
-<!-- fig:menu-drives | The drives menu, from the bar's drive mark (the 2: two drives plugged in): one open, one closed, each to eject. -->
+<!-- fig:menu-drives | The drives menu, from the bar's drive mark: one open (lit), one closed, each to eject. -->
 
 The **drives menu** drops from the bar's drive mark in two headed parts: 盤 *drives*, a line for
 each file system — its name, its size, *open* or *closed* — and 出 *eject*, a line for each
