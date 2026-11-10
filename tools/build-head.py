@@ -5,7 +5,6 @@ art/fedora-head.txt, the blood and the light below; one drawing a size, never a 
 
     python3 tools/build-head.py [--sheet DIR]
 
-    art/icons.txt @head-*                     the prompt's glyphs, one ink, 24 × 20 (16 + 8 wide)
     themes/MOOD/head-bar.png, head-bar-open.png the bar's end tile (S87.2): the prompt's head, one ink, 24 × 30 (the
                                               paper's rows), its disc on the line's baseline, the blood a descender's depth
     themes/MOOD/head-32.png, head-32-open.png the bar's earlier head (one switch away), the disc 26 across
@@ -17,14 +16,12 @@ drop has let go; the light spreads. Needs Pillow.
 """
 import argparse
 import pathlib
-import re
 
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THEMES = ROOT / "configs/home/.config/fedokawaii/themes"
 SHARE = ROOT / "configs/home/.local/share/fedokawaii"
-ICONS = ROOT / "art/icons.txt"
 MAPS = ROOT / "art/fedora-head.txt"
 AIR = (0, 0, 0, 0)
 
@@ -190,22 +187,6 @@ def bar_head(mood, state):
     return im
 
 
-GLYPHS = {"head-bloody": ("dark", "shut"), "head-bloody-run": ("dark", "open"), "head-lighty": ("light", "shut"), "head-lighty-open": ("light", "open")}
-
-
-def write_glyphs():
-    """into art/icons.txt, as its two glyphs each, 16 and 8 wide"""
-    text = ICONS.read_text(encoding="utf-8")
-    for icon, (mood, state) in GLYPHS.items():
-        rows = glyph(mood, state)
-        for suffix, cut in (("", (0, 16)), ("-2", (16, 24))):
-            block = f"@{icon}{suffix}\n" + "\n".join(r[cut[0]:cut[1]] for r in rows) + "\n"
-            text, n = re.subn(rf"^@{re.escape(icon)}{re.escape(suffix)}\n(?:[.#]+\n)+", lambda _, b=block: b, text, flags=re.M)
-            if n != 1:
-                raise SystemExit(f"art/icons.txt: @{icon}{suffix} found {n} times")
-    ICONS.write_text(text, encoding="utf-8")
-
-
 def sixel(im):
     """RGBA → a sixel: the transparent stays the terminal's (P2 = 1), one register an ink, whole"""
     w, h = im.size
@@ -245,7 +226,6 @@ def write_all():
             bar_head(mood, state).save(d / f"head-bar{suffix}.png", optimize=True)
             picture(mood, 40, state, 48, 48).save(d / f"head-48{suffix}.png", optimize=True)
         (SHARE / mood / "head.six").write_text(sixel(fetch_picture(mood)), encoding="ascii")
-    write_glyphs()
 
 
 def sheet(d):
@@ -254,16 +234,6 @@ def sheet(d):
     grounds = {"dark": ("181715", "26211b"), "light": ("e8e3c2", "f9f5df")}
     for mood, (term, tile) in grounds.items():
         ims = [(picture(mood, 26, s, 32, 30), tile) for s in ("shut", "open")] + [(picture(mood, 40, s, 48, 48), tile) for s in ("shut", "open")]
-        glyphs = []
-        for s in ("shut", "open"):
-            g = Image.new("RGBA", (24, 20), AIR)
-            ink = BLOODY["lit"] if mood == "dark" else LIGHTY["edge"]
-            for y, r in enumerate(glyph(mood, s)):
-                for x, c in enumerate(r):
-                    if c == "#":
-                        g.putpixel((x, y), rgba(ink))
-            glyphs.append((g, term))
-        ims = glyphs + ims
         out = Image.new("RGB", (sum(i.width * 6 + 16 for i, _ in ims) + 16, 340), rgba(term)[:3])
         x = 16
         for im, ground in ims:

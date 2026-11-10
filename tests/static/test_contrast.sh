@@ -23,11 +23,11 @@ out=$(python3 -I "$G/tools/contrast.py" --quiet 2>&1); rc=$?
 eq "$rc" 1 "a 5.1 : 1 row passed"
 has "$out" "the row under the cursor: its words"
 
-case_ "it fails the prompt's ink moved off its papers (foot's 30 dark the faint grey: the segments under)"
-sed -i '/^\[colors-dark\]/,/^\[/s/^30=.*/30=907e5d/' "$G/configs/home/.config/foot/foot.ini"
+case_ "it fails the prompt's accent gone back to the plain vermilion (foot's 26 dark eb5324: a code's words under 7 : 1)"
+sed -i '/^\[colors-dark\]/,/^\[/s/^26=.*/26=eb5324/' "$G/configs/home/.config/foot/foot.ini"
 out=$(python3 -I "$G/tools/contrast.py" --quiet 2>&1); rc=$?
-eq "$rc" 1 "the prompt's words at a grey ink passed"
-has "$out" "the segments' words on their paper"
+eq "$rc" 1 "the prompt's code at 4.9 : 1 passed"
+has "$out" "a failure's code on the ground"
 
 case_ "tools/contrast.py --apca: every role and pair at its APCA level, both themes (T19m: light words on sumi)"
 out=$(python3 -I "$REPO/tools/contrast.py" --apca --quiet 2>&1); rc=$?

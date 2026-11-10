@@ -73,18 +73,18 @@ home
 # changes, exit 2, 4.2s, a job) at COLS, as it reads (I a pixel icon)
 lay() { fn "COLUMNS=$1; __kawa_place=fedokawaii __kawa_above=repos/ __g_branch=main __g_dirty='*' __kawa_ok=0 __kawa_rc=2 __kawa_took=4.2s __kawa_jobs='jobs 1'
   __kawa_layout; printf '%s' \"\$__kawa_line\"" | sed 's/\x01\|\x02//g; s/\x1b\[[0-9;]*m//g' | plain; }
-# (the blocks: the seal I, the head I I, the seal's other edge I; each block's words between two spaces, no edge between
-# papers; the end's edge I, a space, the › I and its second half, a space)
+# (S97: the skull I and its second half, two spaces; each part two spaces before it; then two spaces, the › I and its
+# second half, a space)
 case_ "__kawa_layout: all of it while it fits a column short of the edge; then the time goes, the jobs, the branch, the folder above, then the folder's end — never an ellipsis"
-eq "$(lay 56)" "II II repos/fedokawaii  I  main*  2  4.2s  jobs 1 I I  " "56 columns: everything (55 wide; the time and the jobs one block)"
-eq "$(lay 55)" "II II repos/fedokawaii  I  main*  2  jobs 1 I I  " "the time first"
-eq "$(lay 50)" "II II repos/fedokawaii  I  main*  2  jobs 1 I I  "
-eq "$(lay 49)" "II II repos/fedokawaii  I  main*  2 I I  " "then the jobs"
-eq "$(lay 41)" "II II repos/fedokawaii  2 I I  " "then the branch"
-eq "$(lay 31)" "II II fedokawaii  2 I I  " "then the folder above"
-eq "$(lay 22)" "II II fedoka  2 I I  " "then the folder's end"
-for c in 80 56 55 49 41 31 22 20; do w=$(width "$(lay "$c")"); ((w <= c - 1)) && _ok || _no "$c columns: $w wide"; done
-lacks "$(lay 19)" "…"; [[ $(lay 19) == "II II "?*"  2 I I  " ]] && _ok || _no "a letter of the folder kept at least: [$(lay 19)]"
+eq "$(lay 53)" "I   repos/fedokawaii  I  main*  2  4.2s  jobs 1  I  " "53 columns: everything (52 wide)"
+eq "$(lay 52)" "I   repos/fedokawaii  I  main*  2  jobs 1  I  " "the time first"
+eq "$(lay 47)" "I   repos/fedokawaii  I  main*  2  jobs 1  I  "
+eq "$(lay 46)" "I   repos/fedokawaii  I  main*  2  I  " "then the jobs"
+eq "$(lay 38)" "I   repos/fedokawaii  2  I  " "then the branch"
+eq "$(lay 28)" "I   fedokawaii  2  I  " "then the folder above"
+eq "$(lay 19)" "I   fedoka  2  I  " "then the folder's end"
+for c in 80 53 52 46 38 28 19 17; do w=$(width "$(lay "$c")"); ((w <= c - 1)) && _ok || _no "$c columns: $w wide"; done
+lacks "$(lay 14)" "…"; [[ $(lay 14) == "I   "?*"  2  I  " ]] && _ok || _no "a letter of the folder kept at least: [$(lay 14)]"
 
 # ── real prompts at every tile's width ────────────────────────────────────────
 for c in $WIDTHS; do
@@ -96,12 +96,12 @@ for c in $WIDTHS; do
     h=${h%" I  "*}; w=$(width "$h")             # (the line up to its › — the last " I  ": what is typed after it is not the prompt)
     ((w + 4 <= c - 1)) && _ok || _no "$((w + 4)) wide: [$h]"
   done <<<"$H"
-  [[ $(sed -n 3p <<<"$H") == *'  3 I'* ]] && _ok || _no "header 3: [$(sed -n 3p <<<"$H")]"
+  [[ $(sed -n 3p <<<"$H") == *'  3  I'* ]] && _ok || _no "header 3: [$(sed -n 3p <<<"$H")]"
   [[ $(sed -n 2p <<<"$H") == *'.config'* ]] && _ok || _no "the folder: [$(sed -n 2p <<<"$H")]"
 done
 case_ "deep in a repository: the folder and the one above it, the branch while there is room"
-eq "$(headers 80 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p)" "II II home/.config  I  main* I I  exit"
-eq "$(headers 24 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p | tr -d '\r' | sed 's/ *$//')" "II II .config I I  exit" "24 columns (the typed word ends on the last column: the terminal's wrap mark taken off)"
+eq "$(headers 80 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p)" "I   home/.config  I  main*  I  exit"
+eq "$(headers 20 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p | tr -d '\r' | sed 's/ *$//')" "I   .config  I  exit" "20 columns (the typed word ends on the last column: the terminal's wrap mark taken off)"
 
 # ── laid out anew when the width changes (ble.sh runs the prompt command again) ──
 case_ "a second run under the same prompt (ble.sh's line number unchanged) only lays the line out for the new width — its result and time kept, nothing printed"
@@ -182,7 +182,7 @@ if [[ -n $BLESH_PIN && $(bash "$BLESH_DIR/ble.sh" --version 2>/dev/null) == *"+$
     h=${h#LINE[} h=${h%] C=*}
     w=$(width "$h")
     ((w <= ${to%x*} - 1)) && _ok || _no "$w wide: [$h]"
-    [[ $h == *'  3 I'* ]] && _ok || _no "the code: [$h]"
+    [[ $h == *'  3  I'* ]] && _ok || _no "the code: [$h]"
   done 2>/dev/null
 else
   case_ "ble.sh resize"; skip "no ble.sh ${BLESH_PIN:0:7} at $BLESH_DIR (FEDOKAWAII_BLESH names one)"

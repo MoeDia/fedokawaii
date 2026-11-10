@@ -31,22 +31,14 @@ stills() {
   [[ -f $W/lock/light-3.png ]] || python3 -B "$here/lock-options.py" render "$W/lock"
   pack lock "$W" "$HI"
   books_play
-  # the mocks' words and the throw-away prompt font
-  python3 -B "$here/prompt-options.py" gen "$W/prompt"
+  # the menu mocks' cover
   pdftoppm -f 1 -l 1 -singlefile -png -r 72 <(magick -size 595x842 xc:white pdf:-) "$W/cover"
-  local m n f o
+  local m n o
   for m in dark light; do
     kit --theme "$m" --wall "$W/wall-$m.png" --out "$W/$m" system || return 1
     kit --theme "$m" --wall "$W/wall-$m.png" --out "$W/$m" --time 60 --play "$W/books.sh" play || return 1
     pack window "$W" "$W/$m/system.png" "$HI/h1-0-$m.png" "$m"
     pack window "$W" "$W/$m/books.png" "$HI/h2-0-$m.png" "$m"
-    n=0
-    for f in now:now one:'1 tanzaku' two:'2 obi' three:'3 rakkan'; do
-      sed "s/^for o in .*; do\$/for o in '$f'; do/" "$W/prompt/mock-$m.sh" >"$W/prompt/one-$m.sh"
-      kit --theme "$m" --wall "$W/wall-$m.png" --fontdir "$W/prompt/font" --out "$W/$m/p" --tui "66x6:$W/prompt/one-$m.sh" tui || return 1
-      pack window "$W" "$W/$m/p/tui.png" "$HI/d-$n-$m.png" "$m"
-      n=$((n + 1))
-    done
     for o in u1:1:86x13:h1 u2:2:98x11:h1 r1:1:86x17:h2 r2:2:66x19:h2; do
       IFS=: read -r l n sz s <<<"$o"
       printf 'exec bash %q %q %q\n' "$here/menu-options.mock" "$l" "$W/cover.png" >"$W/menu-$l.sh"

@@ -3147,7 +3147,7 @@ Two more words come up as soon as you type anything:
 | Term | In one line | Here |
 |---|---|---|
 | variable · environment variable | a named value, read as `$NAME` · one marked with `export`, so every program started from this shell gets a copy | `$HOME` · `EDITOR=nvim` |
-| exit status | the number a command ends with: 0 is success, anything else a failure | `$?`; the prompt's torii, green or vermilion |
+| exit status | the number a command ends with: 0 is success, anything else a failure | `$?`; the prompt shows the code after a failure |
 
 **Try this.**
 
@@ -3177,53 +3177,56 @@ The rest of the shell's words you will meet bit by bit; each is explained in ch.
 ## 11.3 The prompt
 
 You met the **prompt** at the console (§4.3): the text the shell prints when it is
-ready for your next command. In a terminal on the desktop it is one short line — a few words,
-and colour that says how the last command went — and you type right after it.
+ready for your next command. In a terminal on the desktop it is one quiet line — a few words
+in the terminal's own ink, one accent — and you type right after it.
 
 Three prompts, and what each says. **In your home**, in a new terminal:
 
 ```text
-⛩ ~  › 
+☠  ~  › 
 ```
 
-The torii starts the line, green; `~` is the folder you are in; `›` is where you type. An
-empty line sets each entry apart from the output above it — except in a window under 10 rows
-high (the spiral's smallest tiles), where every row is needed for what you type.
+The skull starts the line (the same small pixel skull as the bar's quick-settings mark);
+`~` is the folder you are in; `›` is where you type. An empty line sets each entry apart
+from the output above it — except in a window under 10 rows high (the spiral's smallest
+tiles), where every row is needed for what you type.
 
 **After a command that failed**, in `~/dojo/practice`:
 
 ```text
-⛩ dojo/practice  1  › 
+☠  dojo/practice  1  › 
 ```
 
-The torii turns vermilion and the exit status, `1`, stands in vermilion beside it: the last
-command failed. After one that succeeded the torii is green again and the number is gone.
-Pressing Enter on an empty line runs nothing, so it changes neither.
+The exit status, `1`, stands in the accent beside the folder: the last command failed. After
+one that succeeded the number is gone. Pressing Enter on an empty line runs nothing, so it
+changes nothing.
 
 **In a git repository with changes**, after a command that took 4.2 seconds and succeeded:
 
 ```text
-⛩ dojo/site  ⑂ main*  4.2s  › 
+☠  dojo/site  ⑂ main*  4.2s  › 
 ```
 
 You are in `site`, inside `dojo`; on the branch `main`, and the `*` says something in it is
-not committed yet (git is ch. 41); the command succeeded (a green torii) and took 4.2 s.
+not committed yet (git is ch. 41); the command took 4.2 s.
 
-<!-- fig:terminal | A real terminal: the prompt per command — a green torii after commands that worked, a vermilion one with the code after one that failed, a command that took over three seconds — fetch, and ls in a git repository with changes. -->
+<!-- fig:terminal | A real terminal: the prompt per command — an ordinary command, one that failed with its code, and one in a git repository with changes — fetch, and ls. -->
 
 | Part | Shows |
 |---|---|
-| torii | green when the last command worked, vermilion when it failed |
-| folder | the one you are in, in the strongest ink, after the one above it in a faint ink (`dojo/site`; at home `~`, at the root `/`) — the whole path is the window's title, on the bar |
+| skull | where a command line starts, in the accent |
+| folder | the one you are in, after the one above it (`dojo/site`; at home `~`, at the root `/`) — the whole path is the window's title, on the bar |
 | git | the branch mark, the branch, and `*` when anything is not committed — one `git status` call, parsed in bash |
-| the outcome | the exit code in vermilion when it failed; the time it took, muted, when that was 3 s or more (`4.2s`, `1m05s`) |
-| jobs | `jobs 1`, muted, while a program waits in the background (§26.3) |
-| `›` | the chevron you type after, in vermilion — the same one the desktop's list windows (the clipboard, the wallpapers, the system's control) show |
+| the outcome | the exit code in the accent when it failed; the time it took when that was 3 s or more (`4.2s`, `1m05s`) |
+| jobs | `jobs 1` while a program waits in the background (§26.3) |
+| `›` | the chevron you type after — the same one the desktop's list windows (the clipboard, the wallpapers, the system's control) show |
 
-(The terminal's "vermilion" and "green" follow the theme like everything else in it.) The
-torii, the branch mark and `›` are the desktop's own pixel icons, two cells wide, so each
-carries a space of its own after it and nothing touches it. Outside a git repository the
-prompt runs entirely inside bash — it starts no process to draw itself.
+Two colours in the whole line: the terminal's own ink for the words and `›`, and one muted
+accent (a soft vermilion in the dark theme, a deep lacquer brown in the light) for the skull
+and a failure's code; both follow the theme. The skull, the branch mark and `›` are the
+desktop's own pixel icons, two cells wide, so each carries a space of its own after it and
+nothing touches it. Outside a git repository the prompt runs entirely inside bash — it starts
+no process to draw itself.
 
 ### At every width
 
@@ -3699,7 +3702,7 @@ screen and nothing jumps when windows come and go. What changes with the window 
 | half (spiral's big one: 115) | 92–115 × 43 | everything | 1 : 4 : 3 | panels beside the diff | all five boxes |
 | a third, a quarter (tall) | 44–69 × 43 | everything | the list above the preview | panels above the diff | CPU, card and processes (69) · CPU over processes (60) · processes (44) |
 | spiral's middle | 69 × 26 | everything | list and preview side by side | panels beside the diff | CPU over processes |
-| spiral's small ones | 24–41 × 4–15 | torii, folder | the list alone | too small: `+` | memory (41 × 15) · too small under 36 × 6 |
+| spiral's small ones | 24–41 × 4–15 | skull, folder | the list alone | too small: `+` | memory (41 × 15) · too small under 36 × 6 |
 
 * **The prompt** — §11.3, *At every width*.
 * **yazi** chooses its panes again whenever its window changes size: the preview gets the most

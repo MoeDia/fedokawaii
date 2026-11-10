@@ -117,15 +117,12 @@ def glass_pairs(m):
 
 
 def prompt_pairs(m):
-    """The prompt (S87.4: two colours): the head's cream (32) in its lacquer seal (31), the ink (30) on
-    the one stone paper (27) every segment shares, the rule (28) between two of them, a failure's code
-    in the cream on the lacquer, and the › (21, the muted ink) on the ground — foot's slots."""
+    """The prompt (S97: one quiet line, two colours, on the terminal's ground): its words and the ›
+    in the terminal's own ink, the skull and a failure's code in its accent (foot's 26)."""
     pal, fg, bg = foot_colours(m)
-    return [("the prompt", "the head's cream in its seal", pal[32], pal[31], LARGE),
-            ("the prompt", "the segments' words on their paper", pal[30], pal[27], WORDS),
-            ("the prompt", "the rule between two segments", pal[28], pal[27], SHAPE),
-            ("the prompt", "the › on the ground", pal[21], bg, ICON),
-            ("the prompt", "a failure's code on the lacquer", pal[32], pal[31], WORDS)]
+    return [("the prompt", "its words on the ground", fg, bg, WORDS),
+            ("the prompt", "the skull on the ground", pal[26], bg, ICON),
+            ("the prompt", "a failure's code on the ground", pal[26], bg, WORDS)]
 
 
 YAZI_NAMES = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "gray", "darkgray", "lightred",

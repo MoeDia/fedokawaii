@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/static/test_heads.sh — the head: the Fedora logo, bloody and lighty (tools/build-head.py, docs/art/heads.md; the
-# owner, 6 Nov): each file its size and alpha, whole inks, its states apart; the prompt's glyphs one ink and what the tool
-# writes; fetch's sixels read back at whole pixels; nothing left of the old heads.
+# owner, 6 Nov): each file its size and alpha, whole inks, its states apart (the prompt's glyphs gone: S97's skull);
+# fetch's sixels read back at whole pixels; nothing left of the old heads.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
 
@@ -38,30 +38,6 @@ print("pictures done")
 PY
 )
 eq "$out" "pictures done"
-
-case_ "the prompt's glyphs: one ink, 24 × 20, a row of air above and below, its states apart, in the fonts' source as the tool writes them"
-G=$TMP/gen; mkdir -p "$G"; cp -r "$REPO"/{tools,art} "$G/"
-out=$(cd "$G" && python3 -I -B - <<'PY'
-import importlib.util
-sp = importlib.util.spec_from_file_location("bh", "tools/build-head.py")
-bh = importlib.util.module_from_spec(sp); sp.loader.exec_module(bh)
-rows = {name: bh.glyph(*how) for name, how in bh.GLYPHS.items()}
-for name, r in rows.items():
-    if len(r) != 20 or {len(x) for x in r} != {24} or set("".join(r)) - set(".#"):
-        print("SHAPE", name)
-    ink = [y for y, x in enumerate(r) if "#" in x]
-    if ink[0] < 1 or ink[-1] > 18:
-        print("AIR", name, ink[0], ink[-1])
-for a, b in (("head-bloody", "head-bloody-run"), ("head-lighty", "head-lighty-open")):
-    if rows[a] == rows[b]:
-        print("SAME", a)
-bh.write_glyphs()
-print("glyphs done")
-PY
-)
-eq "$out" "glyphs done"
-d=$(diff -q "$REPO/art/icons.txt" "$G/art/icons.txt" 2>&1)
-[[ -z $d ]] && _ok || _no "$d"
 
 case_ "fetch's sixels: 288 × 300, as the tool makes them, in blocks of 6 × 6; fetch's room for them"
 out=$(python3 -I -B - "$REPO" <<'PY'

@@ -612,12 +612,9 @@ def foot_block():
         out += [f"16={p['accent']}", f"17={p['text_on_accent']}", f"18={p['edge']}", f"19={p['edge2']}",
                 f"20={p['accent_text']}", f"21={p['muted']}", f"22={p['faint']}", f"23={p['strong']}",
                 f"24={p['select']}", f"25={p['text_on_select']}"]
-        # the prompt's one quiet paper (27: edge2, every segment — S87.4, two colours in the line), the
-        # rule where two of its segments meet (28: the muted ink, the ›'s) and the ink its words take on it (30)
-        out += [f"27={p['edge2']}", f"28={p['muted']}"]
-        out += [f"30={p['text'] if m == 'dark' else p['strong']}"]
-        # (31, 32: the lacquer and its cream: a failed command's code in the prompt)
-        out += [f"31={p['lacquer']}", f"32={p['text_on_lacquer']}"]
+        # 26 the prompt's one accent (S97: its skull and a failure's code; its words the foreground): the
+        # vermilion made words, as a selected row's (dark 8.9 : 1, light 7.1 : 1: words, not a mark)
+        out += [f"26={p['text_on_select']}"]
         # 33 the hairline of what floats (§4: dark, text at 50 %; light, strong at 84 %), for a frame a text
         # screen draws itself: the ring of yazi's pop-ups (the patched yazi, its theme.toml)
         out += [f"33={_mixc(p['ground'], p['text'], 0.5) if m == 'dark' else _mixc(p['ground'], p['strong'], 0.84)}"]

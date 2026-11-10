@@ -78,32 +78,29 @@ __kawa_glass() {
 unset -f __kawa_glass
 
 # ── prompt ──────────────────────────────────────────────────────────────────
-# The mood's head, then one short line of paper blocks, a strip of stamps — the stamp edge of each
-# reaching into the next — and only a block's colour tells what it is:
+# One quiet line (the owner, S97, 11 Nov: "super simple and classy"): the bar's skull, the
+# folder, git, the caret — words on the terminal's own ground, no blocks, no fills:
 #
-#   head [dojo/fedokawaii │ ⑂ main* ] ›  ls             in foot: the blocks on their paper
-#   head [dojo/fedokawaii │ ⑂ main* | 2 | 4.2s ] ›      it failed (exit 2, after 4.2 s)
+#   skull  dojo/fedokawaii  ⑂ main*  ›  ls          in foot
+#   skull  dojo/fedokawaii  ⑂ main*  2  4.2s  ›     it failed (exit 2, after 4.2 s)
 #
-# Two colours in the whole line (the owner, S87.4, 10 Nov): one quiet stone paper (the theme's
-# edge2, foot's 27) for every segment, its words in the text ink (30), a rule in the muted ink (28) where
-# two segments of it meet; and one muted accent, the lacquer (31), for the head's seal and a
-# failure's code. The › is the muted ink (21) on the ground: no third colour.
+# Two colours in the whole line (S87.4, S97): the terminal's own ink for every word and the
+# caret (the neutral: 11.8 : 1 dark, 12.2 : 1 light); one muted accent, foot's 26 (the vermilion
+# made words: 8.9 : 1, 7.1 : 1), for the skull and a failure's code — words want 7 : 1 here
+# (tools/contrast.py), which the muted ink and the plain vermilion miss in the light.
 #
-#   head     the Fedora logo in its lacquer seal, cream (32): bloody in the dark mood, lighty in
-#            the light one (the bar's crest in one ink, three cells, the line's whole height):
-#            where a command line starts; the blood runs, the light spreads, when the last command failed
+#   skull    the bar's quick-settings mark (art/icons.txt @skull, 16 × 16, two cells): where
+#            a command line starts
 #   folder   the one you are in, after the one above it (~ at home, / at the root) — the whole
 #            path is the window's title, in the bar
 #   branch   in git: its mark, the branch, * when anything is not committed
-#   the code only when the command failed: its own block, the lacquer, cream words
-#   the time when it took 3 s or more, and "jobs 1" while a program waits in the background, one segment
-#   ›        the desktop's pixel chevron, in the muted ink
-# A block is its words with a space either side; two blocks of the paper meet at the rule, a cell
-# of its own; the line's last paper ends in the slip's corners (art/icons.txt cap-slip). A
-# narrow window gives up the time, then the jobs, then the branch, then the folder above, then
-# the folder's end. The line is the same once its command has run, so the history above reads as a column
-# of them. On a text console (no foot) the same words, plain: '#' for the mark, '>' for the ›,
-# red the only colour (the mark and a failure's code).
+#   the code only when the command failed; the time when it took 3 s or more; "jobs 1" while
+#            a program waits in the background
+#   ›        the desktop's pixel chevron
+# Two spaces between the parts. A narrow window gives up the time, then the jobs, then the
+# branch, then the folder above, then the folder's end. The line is the same once its
+# command has run, so the history above reads as a column of them. On a text console (no
+# foot) the same words: '#' for the skull, '>' for the ›, red the only colour.
 # Cost: pure bash outside git repositories (one git call inside); the timer is stamped by PS0
 # without a fork. A blank line separates each command's output from the next.
 __kawa_in_git() {                              # pure bash: no fork outside repositories
@@ -136,35 +133,18 @@ __kawa_git() {
 if [[ $TERM == foot* ]]; then
   # shellcheck source=/dev/null
   . ~/.config/fedokawaii/icons.sh
-  __kawa_blocks=1 __i_mark="$ICON_CHEVRON_RIGHT " __i_branch="$ICON_BRANCH  " __i_w=2 __i_bw=3
-  __i_seal=$ICON_CAP_SEAL_START __i_seal1=$ICON_CAP_SEAL_END __i_slip=$ICON_CAP_SLIP_END
-  __c_mark=$'\001\e[38;5;21m\002'
+  __i_skull="$ICON_SKULL " __i_mark="$ICON_CHEVRON_RIGHT " __i_branch="$ICON_BRANCH  " __i_w=2 __i_bw=3
+  __c_a=$'\001\e[38;5;26m\002' __c_q=$'\001\e[39m\002'
 else
-  __kawa_blocks=0 __i_torii='#' __i_mark='>' __i_branch='' __i_w=1 __i_bw=0
-  __c_ok=$'\001\e[31m\002' __c_bad=$'\001\e[31m\002' __c_here=$'\001\e[1;37m\002'
-  __c_dim=$'\001\e[37m\002' __c_dirty=$'\001\e[37m\002' __c_mark=$'\001\e[90m\002'
-  __c_faint=$'\001\e[90m\002'
+  __i_skull='#' __i_mark='>' __i_branch='' __i_w=1 __i_bw=0
+  __c_a=$'\001\e[31m\002' __c_q=$'\001\e[37m\002'
 fi
 __c_off=$'\001\e[0m\002'
-__kawa_one=x __kawa_fresh=1 __kawa_j='\j' __kawa_line='' __kawa_prev='' __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
+__kawa_one=x __kawa_fresh=1 __kawa_j='\j' __kawa_line='' __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
 __kawa_ok=1 __kawa_rc=0 __kawa_took='' __kawa_jobs='' __kawa_place='' __kawa_above='' __g_branch='' __g_dirty=''
 # __kawa_t0: when the command being run started (PS0 stamps it; 0: no command since the
 # last prompt — a new window, or Enter on an empty line)
 __kawa_t0=0
-
-# __kawa_head → the prompt's head for the mood of this moment (a theme switch reaches an open terminal
-# at its next prompt; the third line of colors.sh names it: read, not a fork) and the last result
-__kawa_head() {
-  local _ mood=''
-  { IFS= read -r _; IFS= read -r _; IFS= read -r mood; } 2>/dev/null <"$HOME/.config/fedokawaii/current/colors.sh"
-  if [[ $mood == THEME=light ]]; then
-    __i_head="$ICON_HEAD_LIGHTY $ICON_HEAD_LIGHTY_2"
-    ((__kawa_ok)) || __i_head="$ICON_HEAD_LIGHTY_OPEN $ICON_HEAD_LIGHTY_OPEN_2"
-  else
-    __i_head="$ICON_HEAD_BLOODY $ICON_HEAD_BLOODY_2"
-    ((__kawa_ok)) || __i_head="$ICON_HEAD_BLOODY_RUN $ICON_HEAD_BLOODY_RUN_2"
-  fi
-}
 
 # __kawa_w TEXT → __w: the columns TEXT takes in foot — Japanese, Chinese and Korean
 # letters and emoji take two, so a folder or a branch named in them counts twice
@@ -174,22 +154,6 @@ __kawa_w() {
   local rest=${1//[\ -~]/}
   local wide=${rest//[!ᄀ-ᅟ⺀-〾ぁ-㏿㐀-䶿一-鿿ꀀ-꓏가-힣豈-﫿︰-﹏！-｠￠-￦🌀-🙏🚀-🛿🤀-🧿𠀀-𿿽]/}
   __w=$(( ${#1} + ${#wide} ))
-}
-
-# __kawa_blk PAPER INK TEXT — a block of the line: TEXT between a space either side on PAPER
-# (foot's colours: 27 the stone paper, 31 the lacquer); two blocks of one paper meet at the
-# rule (28, the muted ink, a cell of its own), two papers meet plainly
-__kawa_blk() {
-  [[ $__kawa_prev == "$1" ]] && __kawa_line+=$'\001\e[38;5;28;48;5;'"$1"$'m\002│'
-  __kawa_line+=$'\001\e[38;5;'"$2;48;5;$1"$'m\002'" $3 "
-  __kawa_prev=$1
-}
-
-# __kawa_sw → sw: the columns the time and the jobs take (tw, jw, cw, gap: __kawa_layout's; in
-# foot the rule before them unless the code's lacquer is)
-__kawa_sw() {
-  if ((__kawa_blocks)); then sw=$(( tw || jw ? tw + jw + (tw && jw ? 2 : 0) + gap + !cw : 0 ))
-  else sw=$(( (tw ? tw + gap : 0) + (jw ? jw + gap : 0) )); fi
 }
 
 # __kawa_layout → __kawa_line, from the pieces and $COLUMNS now: what does not fit goes
@@ -204,45 +168,28 @@ __kawa_layout() {
   __kawa_w "$place"; pw=$__w; __kawa_w "$above"; aw=$__w; __kawa_w "$git"; gw=$__w
   ((gw)) && gw=$((gw + __i_bw))
   cw=${#code} tw=${#took} jw=${#jobs}
-  # the fixed part — foot: the head (three cells) and a space, the folder's frame (its edge, a
-  # space either side) and the end (its edge, a space, the ›, a space); each other block its edge
-  # and a space either side. The console: the mark and its space, the two spaces and the › and its space
-  local fixed=$((2 * __i_w + 4)) gap=2
-  ((__kawa_blocks)) && fixed=$((__i_w + 10)) gap=2
-  # (the time and the jobs: one block on its paper in foot — two blocks on one paper would lose
-  # the edge between them —, two parts on the console)
-  # (git in foot: the rule before it too)
-  local extra=$(( (gw ? gw + gap + __kawa_blocks : 0) + (cw ? cw + gap : 0) )) sw
-  __kawa_sw
-  if ((fixed + aw + pw + extra + sw > c && tw)); then took='' tw=0; __kawa_sw; fi
-  if ((fixed + aw + pw + extra + sw > c && jw)); then jobs='' jw=0; __kawa_sw; fi
-  if ((fixed + aw + pw + extra + sw > c && gw)); then extra=$((extra - gw - gap - __kawa_blocks)) git=''; fi
+  # the fixed part: the skull (two cells in foot, '#' on the console) and two spaces, then two
+  # spaces, the › (the same) and a space; each other part two spaces and its words
+  local fixed=$((2 * __i_w + 5)) gap=2
+  local extra=$(( (gw ? gw + gap : 0) + (cw ? cw + gap : 0) )) sw=0
+  ((sw = (tw ? tw + gap : 0) + (jw ? jw + gap : 0)))
+  if ((fixed + aw + pw + extra + sw > c && tw)); then took='' sw=$((sw - tw - gap)) tw=0; fi
+  if ((fixed + aw + pw + extra + sw > c && jw)); then jobs='' sw=$((sw - jw - gap)) jw=0; fi
+  if ((fixed + aw + pw + extra + sw > c && gw)); then extra=$((extra - gw - gap)) git=''; fi
   ((fixed + aw + pw + extra + sw > c)) && above='' aw=0
   while ((fixed + pw + extra + sw > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
-  if ((__kawa_blocks)); then
-    __kawa_head
-    # the rakkan: the head cream on a lacquer seal (31, ink 32), its edges carved, then the first paper
-    __kawa_line=$'\001\e[38;5;31;49m\002'"$__i_seal"$'\001\e[38;5;32;48;5;31m\002'"$__i_head"
-    __kawa_line+=$'\001\e[38;5;31;48;5;27m\002'"$__i_seal1" __kawa_prev=''
-    __kawa_blk 27 30 "$above$place"
-    [[ -n $git ]] && __kawa_blk 27 30 "$__i_branch$git"
-    [[ -n $code ]] && __kawa_blk 31 32 "$code"                 # (the lacquer and its cream: 7.9 : 1 and more)
-    [[ -n $took$jobs ]] && __kawa_blk 27 30 "$took${took:+${jobs:+  }}$jobs"
-    __kawa_line+=$'\001\e[38;5;'"$__kawa_prev"$';49m\002'"$__i_slip"$'\001\e[0m\002'" $__c_mark$__i_mark$__c_off "
-    return 0
-  fi
-  local t=$__c_ok; ((__kawa_ok)) || t=$__c_bad
-  __kawa_line="$t$__i_torii$__c_off $__c_faint$above$__c_here$place$__c_off"
-  [[ -n $git ]] && __kawa_line+="  $__c_faint$__i_branch$__c_dim${git%\*}$__c_off${__g_dirty:+$__c_dirty*$__c_off}"
-  [[ -n $code ]] && __kawa_line+="  $__c_bad$code$__c_off"
-  [[ -n $took ]] && __kawa_line+="  $__c_dim$took$__c_off"
-  [[ -n $jobs ]] && __kawa_line+="  $__c_dim$jobs$__c_off"
-  __kawa_line+="  $__c_mark$__i_mark$__c_off "
+  # (the skull and a code in the accent, all else the quiet ink: one escape each way)
+  __kawa_line="$__c_a$__i_skull$__c_off  $__c_q$above$place"
+  [[ -n $git ]] && __kawa_line+="  $__i_branch$git"
+  [[ -n $code ]] && __kawa_line+="$__c_off  $__c_a$code$__c_off$__c_q"
+  [[ -n $took ]] && __kawa_line+="  $took"
+  [[ -n $jobs ]] && __kawa_line+="  $jobs"
+  __kawa_line+="  $__i_mark$__c_off "
   return 0
 }
 
 # the line once its command has run (ble.sh's final prompt): the same line — the history
-# above reads as a column of them, each with its blocks (a failure's code among them)
+# above reads as a column of them (a failure's code among them)
 __kawa_finalize() { __kawa_final="${__kawa_gap:+$'\n'}$__kawa_line"; }
 
 __kawa_prompt() {

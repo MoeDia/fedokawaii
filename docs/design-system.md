@@ -29,7 +29,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the typing lesson (S91, S92, owner 10 Nov: no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
 | the chess board and men (S91, owner 10 Nov: retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI (1 × on squares of 40 and 80, 2 × on 120), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
 | the hands of the typing app (owner, 6 Nov: no demon or angel but the wallpapers; `tools/build-typing-art.py`) | a ronin's gauntlets: red lacquer, laced lames, a gold rivet on the tekko, a studded iron cuff, chain mail; each finger's cap wears its colour | a shrine priest's bare hands, an almond nail in each finger's colour, the sleeve of asagi tied back with a red cord |
-| the head (quick settings' tile on the bar, the prompt, fetch; owner, 6 Nov: no demon or angel anywhere but the wallpapers; docs/art/heads.md, `tools/build-head.py`) | the Fedora logo, bloody: blood-red, bone f, a wet gloss, blood hanging under it; open: it runs, a drop lets go | the Fedora logo, lighty: bright sky, white f, soft gold points of light; open: the light spreads |
+| the head (fetch, the browser's extension; owner, 6 Nov: no demon or angel anywhere but the wallpapers; docs/art/heads.md, `tools/build-head.py`) | the Fedora logo, bloody: blood-red, bone f, a wet gloss, blood hanging under it; open: it runs, a drop lets go | the Fedora logo, lighty: bright sky, white f, soft gold points of light; open: the light spreads |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -64,7 +64,7 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
 | `select_edge` | `eb5324` | `a84222` | … yubi, the cursor's pointer in the gutter left of the row (the panels; a terminal list: its 2 px edge): the seal's red |
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `713724` a84222 → 121b1b 0.35 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground (APCA Lc 60) |
-| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there) and the prompt's seal and a failed command's code: the lacquer (漆), one in both moods |
+| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there) (the prompt's seal until S97): the lacquer (漆), one in both moods |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you (a meter's gold and indigo: `hp*`, §4 Meter) |
 | `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a meter's segments over 80 % |
@@ -583,20 +583,16 @@ content, inside its margin of one cell:
   opening unrolls in the window (§11): its rows come from the top behind a rod (`▂` in `select`, a row wide, in the
   characters' grain), any key ending it at once. Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
-- **The prompt** (the owner's pick d 3, rakkan, 6 Nov): the mood's head set in a lacquer seal, then one short line of paper
-  blocks. The head (§0's crest in one ink, the terminal's whole 20 rows, three cells: two glyphs of `art/icons.txt`, 16 px
-  and 8, foot letting a glyph spill into one blank cell only): bloody in the dark mood, lighty in the light; the blood runs,
-  the light spreads, when the last command failed; a switch of mood reaches an open terminal at its next prompt. The seal:
-  the head in cream (foot's slot 32) on the lacquer (slot 31), an edge cell either side carved by hand (cap-seal-start,
-  cap-seal-end: 8 × 20, the terminal's cell exactly). Two colours in the whole line (the owner, S87.4, 10 Nov): one quiet
-  stone paper (`edge2`, foot's 27) under every segment, its words in the text ink (30: dark `text` 8.5 : 1, light
-  `strong` 9.6 : 1); the muted ink (28 and 21) for the rule `│` where two segments of the paper meet (6.5 and 3.4 : 1)
-  and for the `›` on the ground (9.0 and 4.8 : 1); and the lacquer, the one accent, for the head's seal and a failure's
-  code (cream words, 7.9 and 8.5 : 1). The segments: the folder (the one above it too), the branch and its changes,
-  the time of a long command and the background jobs (one segment); the code a block of its own. The last block ends in
-  a slip's eased corners (cap-slip-end) — then a space, `›` and a space. A text console: red the one colour (the `#`, a
-  failure's code). A narrow window gives up the time, the jobs, the branch, the folder
-  above, then the folder's end (`tools/build-themes.py` writes the paper and inks; `configs/home/.bashrc.d/` draws it).
+- **The prompt** (the owner, S97, 11 Nov: "super simple and classy"): one line of words on the terminal's own ground,
+  no blocks, no papers, no fills: the skull, the folder (the one above it too), the branch and its changes, a failure's
+  code, the time of a command of 3 s or more, the background jobs, then `›`, a space and what you type, the caret on
+  the same line. The skull is the bar's quick-settings mark (§8, `art/icons.txt` @skull: 16 × 16, two cells, the
+  capitals' middle). Two colours in the whole line (S87.4, S97): the terminal's own ink for every word and the `›`
+  (11.8 : 1 dark, 12.2 : 1 light); one muted accent, foot's 26 (`text_on_select`, the vermilion made words: 8.9 and
+  7.1 : 1) for the skull and a failure's code — words want 7 : 1 (`tools/contrast.py`), which the muted ink and the
+  plain vermilion miss in the light. Two spaces between the parts. A text console: `#`
+  and `>`, red the accent, white the rest. A narrow window gives up the time, the jobs, the branch, the folder above,
+  then the folder's end (`configs/home/.bashrc.d/` draws it).
 
 ## 8. The bar
 

@@ -3,8 +3,8 @@
 # (r26-7: "misalignment when many terminals open quickly" — foot's clear pushed the screen into
 # its scrollback, so a window retiled under a prompt showed the heading twice): eight real foot
 # windows 50 ms apart, each a bash with your prompt (~/.bashrc.d/fedokawaii.sh) and ble.sh, three
-# times; every window must show exactly one prompt line — counted by the folder block's top edge
-# (the prompt's paper, foot's colour 27: the head before it is a picture that changes with its mood).
+# times; every window must show exactly one prompt line — counted by its skull (S97: the cranium's
+# top, 8 px of the prompt's accent, foot's 26, with nothing of it above and the 12 px row two below).
 # Headless (tools/kit.sh, the real GPU).
 #   bash tools/regress/prompt-burst.sh [KIT OPTION…]
 # Exit 0 held · 1 a burst showed more or fewer prompts than windows (said) · 2 the kit could not run
@@ -26,10 +26,10 @@ done
 PLAY
 sed -i "1i REAL=$HOME" "$out/play.sh"
 bash "$here/../kit.sh" --theme dark "$@" --out "$out" --play "$out/play.sh" --time 160 play >"$out/kit.log" 2>&1 || { echo "prompt-burst: the kit failed: $(tail -n 2 "$out/kit.log")" >&2; exit 2; }
-# (each prompt's folder block: a row of its paper at least 24 px long with none above it)
+# (each prompt's skull, art/icons.txt @skull)
 th=$HOME/.config/foot/foot.ini
 [[ " $* " == *" --repo-art "* ]] && th=$here/../../configs/home/.config/foot/foot.ini
-paper=$(sed -n '/^\[colors-dark\]/,/^\[/s/^27=//p' "$th"); [[ $paper =~ ^[0-9a-f]{6}$ ]] || { echo "prompt-burst: no prompt paper in $th" >&2; exit 2; }
+paper=$(sed -n '/^\[colors-dark\]/,/^\[/s/^26=//p' "$th"); [[ $paper =~ ^[0-9a-f]{6}$ ]] || { echo "prompt-burst: no accent in $th" >&2; exit 2; }
 count() { python3 -I -c '
 import sys
 import numpy as np
@@ -46,7 +46,7 @@ for y in range(41, m.shape[0]):
         x1 = x
         while x1 < m.shape[1] and row[x1]:
             x1 += 1
-        n += x1 - x >= 24 and not above[x + 10]
+        n += x1 - x == 8 and not above[x:x1].any() and y + 2 < m.shape[0] and x >= 2 and m[y + 2, x - 2:x + 10].all()
         x = x1
 print(n)' "$1" "$paper"; }
 for b in 1 2 3; do
