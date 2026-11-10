@@ -1103,3 +1103,13 @@ At 13:15 the pulse showed t04 as [now]: "r28-handover.md … the hold file and t
 1. t04 never sets the hold file or stops the conductor before S66.3: FINAL REPORT on the pulse, then S-CLOSE from Claude. Fold t04's handover into S66's final report. t02/t03 (two identical builds, the VM install) count as a dry run only. The release ISO is built again at the end, after s57 to s69, and proven again (S59, S66).
 2. Rule 9 (the round's own stop rule) is paused for round 28 until S-CLOSE. The deadline is S80/S73's: Wed 11 Nov 23:59, Thu 12 23:59 at most.
 3. Next: finish S87 and post the shots (SHOTS READY 2a/2), then continue S80's order: the lock (s79a, s81, s85, s82), then s57/s58, s60, s68, s69, then s59/s66.
+
+## S90 2026-11-10 14:30 (from the S87 shots; do before s57)
+Claude looked at the SHOTS READY 2 images. Fix these:
+1. Quick settings: the "lights" (RGB) row and the "sound / share sound" row are missing from now2-qs-*, though they were in the S86 shots. If they are hidden only because the kit has no such device, say so and prove they show on the PC. If they were dropped, bring them back with the same spacing.
+2. Learning (S56: zero defects; S63: the Balatro-like pixel-art feel, one coherent TUI):
+   - The lesson reader prints raw "[[Enter]]" markup: render key names as the key style he loves (the h2 pick), everywhere in every lesson. Add a check that fails on any raw [[…]] markup on screen.
+   - The chess game screen was not reachable by keys in the kit. Find out whether that is the kit or the app, fix it, and prove a full game by keys in a pty test.
+   - The Start screen and the weekly report are plain text lists. Give them the same pixel-art frames, header art, meters and badges as chess and typing, so the whole app feels like one game: Start shows today's one step big and clear; the report shows the week as a small pixel calendar, the belt, and badges earned.
+   - Typing: check the hands and keyboard line up to the pixel at 1080p, and that the wpm and accuracy read correctly on a human-speed pty run.
+   - Then re-shoot the five learn-* screens (1080p, lossless, plus 2×) for the final report.
