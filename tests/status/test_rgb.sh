@@ -37,6 +37,10 @@ EOF
   echo 61375 >"$M/sys/class/hwmon/hwmon4/temp1_input"
   echo connected >"$M/sys/class/drm/card0-HDMI-A-1/status"
   echo On >"$M/sys/class/drm/card0-HDMI-A-1/dpms"
+  mkdir -p "$M/sys/bus/usb/devices/1-12/power" "$M/sys/bus/usb/devices/1-12:1.1"   # the display's USB device, and one of its interfaces
+  echo 1a2c >"$M/sys/bus/usb/devices/1-12/idVendor"; echo 4184 >"$M/sys/bus/usb/devices/1-12/idProduct"
+  echo 1 >"$M/sys/bus/usb/devices/1-12/authorized"; echo on >"$M/sys/bus/usb/devices/1-12/power/control"
+  echo 2000 >"$M/sys/bus/usb/devices/1-12/power/autosuspend_delay_ms"
 }
 hid() {   # hid NODE VID PID PHYS
   mkdir -p "$M/sys/class/hidraw/$1/device"
@@ -165,6 +169,20 @@ K lock; echo On >"$M/sys/class/drm/card0-HDMI-A-1/dpms"; secs 2; eq "$(now_of ke
 eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 6 | od -An -tx1 | tr -d ' \n')" 07ffff000601 "the display back at once, on the lock too"
 K unlock; echo disconnected >"$M/sys/class/drm/card0-HDMI-A-1/status"; secs 2.5; eq "$(now_of keyboard)" 0,0,0 "the monitor gone from the cable: off"
 stop
+
+case_ "the cooler's off found by eyes (kawa-cooler-test): suspend, or off on the bus; back: on again, digits"
+U=sys/bus/usb/devices/1-12
+for how in suspend authorized; do
+  machine; echo "$how" >"$M/var/lib/fedokawaii-greeter/cooler-off"; start; secs 2; K off; secs 2.5
+  if [[ $how == suspend ]]; then eq "$(cat "$M/$U/power/control")" auto "$how: the device asleep"; eq "$(cat "$M/$U/power/autosuspend_delay_ms")" 0 "$how: at once"
+  else eq "$(cat "$M/$U/authorized")" 0 "$how: off on the bus"; fi
+  d=$(size hidraw6); secs 2.5; eq "$(size hidraw6)" "$d" "$how: nothing sent to it"
+  K on; secs 3; eq "$(cat "$M/$U/authorized")" 1 "$how: on the bus again"; eq "$(cat "$M/$U/power/control")" on "$how: awake"
+  eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 3 | od -An -tx1 | tr -d ' \n')" 07ffff "$how: the digits back"
+  K off; secs 2.5; stop; eq "$(cat "$M/$U/authorized")$(cat "$M/$U/power/control")" 1on "$how: the service stopped, the display left usable"
+done
+machine; echo 'report 0000' >"$M/var/lib/fedokawaii-greeter/cooler-off"; start; secs 2; K off; secs 2.5; stop
+eq "$(tail -c 64 "$M/dev/hidraw6" | head -c 6 | od -An -tx1 | tr -d ' \n')" 0700000a0a0a "the other bytes before the digits"
 
 case_ "the monitor switched off: out quickly (the owner, 19:26: a delay): a look ten times a second, 250 ms to be sure, two steps"
 machine; start; secs 2; echo Off >"$M/sys/class/drm/card0-HDMI-A-1/dpms"; t0=$(date +%s%N)

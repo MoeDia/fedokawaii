@@ -280,6 +280,7 @@ they break.
 | r28-f20 | no script or config the desktop ships names an old home folder; only kawa-tidy and its table in lib/common.sh do | tests/static/test_home.sh |
 | r28-d1 | the head is the Fedora logo, bloody in dark, lighty in light, in the bar, the prompt, fetch and the masthead; no old head on those surfaces | tests/static/test_heads.sh |
 | r28-c1 | with the lights off the cooler's display is told it is out once a second, not every ten: left alone its firmware blinks a 99 | tests/status/test_rgb.sh |
+| r28-s53 | the cooler display's dark mode: kawa-cooler-test finds what really blanks it (eyes), kawa-rgb uses the answer and undoes it on the way back | tests/status/test_cooler_test.sh |
 | r28-d1c | no demon or angel in the typing hands, the boot splash or the ISO's crest and boot menu: a ronin's and a priest's hands; the head's own pixels on the splash (×8) and crest (×5); shiro behind the boot menu | tests/static/test_heads.sh · tests/content/test_typing.sh |
 | r28-d2 | sketching gone: no FireAlpaca, no Sketch, no tablet in the desktop, dwl or the lessons | tests/regress/test_gone.sh "sketching stays gone" |
 | r28-d2b | the to-do's heading wears its own tanzaku after d1's new icon numbers; the saver's scene built on the lock's art as it is | tests/content/test_notes.sh · tests/look/test_saver.sh |

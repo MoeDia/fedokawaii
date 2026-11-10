@@ -85,6 +85,7 @@ static const char *LOCKED = "/var/lib/fedokawaii-greeter/rgb-locked";
 static const char *STATUS = "/run/kawa-rgb/status";
 static const char *SLEEPING = "/run/kawa-rgb/sleeping";
 static const char *BASE_MARK = "/var/lib/kawa-rgb/card";
+static const char *COOLER_OFF = "/var/lib/fedokawaii-greeter/cooler-off";   /* what kawa-cooler-test found */
 
 static int slurp(const char *path, char *out, size_t n)
 {
@@ -493,17 +494,65 @@ static bool disp_open(double now)
     }
     return disp_fd >= 0;
 }
+static uint8_t disp_head[2] = {0xff, 0xff};   /* the report's two bytes before the digits */
 static void disp_send(uint8_t a, uint8_t b, uint8_t c)
 {
-    uint8_t rep[64] = {0x07, 0xff, 0xff, a, b, c};
+    uint8_t rep[64] = {0x07, disp_head[0], disp_head[1], a, b, c};
     if (report_out(disp_fd, rep, sizeof rep)) {
         close(disp_fd);
         disp_fd = -1;
     }
 }
+/* its USB device (not an interface): the one directory whose ids are the display's */
+static char *disp_usb(void)
+{
+    static char path[300];
+    char buf[16];
+    DIR *d = opendir(at("/sys/bus/usb/devices"));
+    path[0] = 0;
+    for (struct dirent *e; d && !path[0] && (e = readdir(d));) {
+        if (e->d_name[0] == '.' || strchr(e->d_name, ':'))
+            continue;
+        if (slurp(at("/sys/bus/usb/devices/%s/idVendor", e->d_name), buf, sizeof buf) > 0 && !strncmp(buf, "1a2c", 4) &&
+            slurp(at("/sys/bus/usb/devices/%s/idProduct", e->d_name), buf, sizeof buf) > 0 && !strncmp(buf, "4184", 4))
+            snprintf(path, sizeof path, "/sys/bus/usb/devices/%s", e->d_name);
+    }
+    if (d)
+        closedir(d);
+    return path;
+}
+static void usb_put(const char *dir, const char *file, const char *v)
+{
+    int fd = open(at("%s/%s", dir, file), O_WRONLY | O_TRUNC | O_CLOEXEC);
+    if (fd >= 0) {
+        if (write(fd, v, strlen(v)) < 0)
+            fprintf(stderr, "kawa-rgb: %s/%s: %s\n", dir, file, strerror(errno));
+        close(fd);
+    }
+}
+/* how the display goes dark, as the owner's eyes found (kawa-cooler-test): "suspend" (its USB device
+ * asleep), "authorized" (switched off on the bus), "report HHHH" (the two bytes before the digits),
+ * or nothing: digits it does not know (its firmware shows a 99 for them: 7 Nov) */
+static char disp_how[32];
+static bool disp_parked;
+static void disp_unpark(void)
+{
+    if (!disp_parked)
+        return;
+    char *dir = disp_usb();
+    if (dir[0]) {
+        usb_put(dir, "authorized", "1");
+        usb_put(dir, "power/control", "on");
+    }
+    disp_parked = false;
+    disp_look = 0;
+}
 static void disp_tick(double now)
 {
     char buf[32];
+    disp_unpark();
+    disp_how[0] = 0;
+    disp_head[0] = disp_head[1] = 0xff;
     if (!disp_open(now))
         return;
     if (temp_fd < 0)
@@ -522,10 +571,32 @@ static void disp_tick(double now)
     disp_again = 0;
     disp_send((uint8_t)(v / 100), (uint8_t)(v / 10 % 10), (uint8_t)(v % 10));
 }
-/* out with the lights: no digit it knows, so no digit lit; told once a second, as the digits are,
- * or its firmware takes over and blinks (a write that fails, a replug: at once) */
 static void disp_out(double now)
 {
+    if (!disp_how[0] && slurp(at("%s", COOLER_OFF), disp_how, sizeof disp_how) <= 0)
+        strcpy(disp_how, "none");
+    unsigned h;
+    if (!strncmp(disp_how, "suspend", 7) || !strncmp(disp_how, "authorized", 10)) {
+        char *dir = disp_usb();
+        if (disp_parked || !dir[0])
+            return;
+        if (disp_fd >= 0)
+            close(disp_fd);
+        disp_fd = -1;
+        if (disp_how[0] == 's') {
+            usb_put(dir, "power/autosuspend_delay_ms", "0");
+            usb_put(dir, "power/control", "auto");
+        } else
+            usb_put(dir, "authorized", "0");
+        disp_parked = true;
+        return;
+    }
+    if (!strncmp(disp_how, "report", 6) && sscanf(disp_how + 6, "%4x", &h) == 1) {
+        disp_head[0] = (uint8_t)(h >> 8);
+        disp_head[1] = (uint8_t)h;
+    }
+    /* told once a second, as the digits are, or its firmware takes over and blinks (a write that
+     * fails, a replug: at once) */
     if (disp_open(now) && now >= disp_again) {
         disp_send(DISP_NONE, DISP_NONE, DISP_NONE);
         disp_again = disp_fd >= 0 ? now + 1 : 0;
@@ -691,6 +762,7 @@ static int run(const char *trace_path)
             if (disp_fd >= 0)
                 close(disp_fd);
             disp_fd = -1;
+            disp_parked = false;
             disp_look = disp_again = 0;
             next_scan = 0;
         }
@@ -794,6 +866,7 @@ static int run(const char *trace_path)
     }
     if (disp_fd >= 0)
         disp_send(DISP_NONE, DISP_NONE, DISP_NONE);
+    disp_unpark();   /* never leave it unusable */
     if (trace)
         fclose(trace);
     return 0;
