@@ -1177,10 +1177,10 @@ run() {   # run ACTION — in the menu's window: the work, its outcome, a key ba
     learn|typing|chess)   # (the learning room; chess and typing, the room at that part: S63.A.1)
                local part=; [[ $a == learn ]] || part=$a
                if [[ ${FEDOKAWAII_POPUP:-} == yes ]]; then   # (the popup gone: why it did not open, in a notice)
-                 local why; why=$(learn $part 2>&1) || notify-send -a desktop -u critical -- "${ICON_BOOK:-·}  lessons" "${why#  }"
+                 local why; why=$(learn ${part:+"$part"} 2>&1) || notify-send -a desktop -u critical -- "${ICON_BOOK:-·}  lessons" "${why#  }"
                  return 0
                fi
-               learn $part && return 0; rc=1 ;;   # (lessons that cannot open say why, and wait)
+               learn ${part:+"$part"} && return 0; rc=1 ;;   # (lessons that cannot open say why, and wait)
     *)         return 0 ;;
   esac
   pause "$rc" "$a"

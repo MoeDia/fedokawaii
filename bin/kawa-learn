@@ -40,6 +40,7 @@ import unicodedata
 TOOLKIT = os.environ.get("KAWA_TOOLKIT") or "/usr/local/lib/fedokawaii"
 LIB = TOOLKIT + "/lib"
 LEARN = os.environ.get("KAWA_LEARN") or TOOLKIT + "/docs/lessons"
+GUIDE = os.environ.get("KAWA_GUIDE") or TOOLKIT + "/docs/fedokawaii-guide.md"
 HOME = os.path.expanduser("~")
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or HOME + "/.local/state", "fedokawaii")
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config"
@@ -60,13 +61,15 @@ SEAL_COLS = 8
 MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks for more
 ROOM_W = 60         # the room's list at most
 PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
-         "progress": "p", "badges": "b", "map": "m"}   # --part NAME: the room's row it opens
+         "progress": "p", "badges": "b", "map": "m", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
 ASIDES = ("review", "map", "about", "badges", "progress")   # the room's parts drawn as a page of rows
 UNROLL = 0.30       # a lesson opening, seconds (§11: a scroll, 300)
+PRESS = 0.09        # a tour page's keys held down, seconds: 13 frames at 144 Hz, then up (§11: a press)
 
 # the inks: foot's palette past the sixteen (screen.sh), so a theme switch reaches every open page
 ACCENT, ON_ACCENT, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = \
     "38;5;16", "38;5;17", "38;5;19", "38;5;20", "38;5;21", "38;5;22", "38;5;23", "48;5;24", "38;5;25"
+FACE = "48;5;19"    # edge2 as a ground: a tour's key's face
 BAND = "48;5;0"     # the terminal's black: what a code word lies on (§1: it carries text, strong)
 PART_ICON = {1: "TERMINAL", 2: "CODE", 3: "CODE"}
 PART_NAME = {1: "system", 2: "coding", 3: "harmony"}
@@ -786,6 +789,61 @@ def pretty_date(iso):
     return time.strftime("%-d %b", t) if t.tm_year == time.localtime().tm_year else time.strftime("%-d %b %Y", t)
 
 
+# ── the handbook (docs/fedokawaii-guide.md) and its first tour, as pages (S63.A.1) ─────────
+def read_guide(path=None):
+    """the handbook's chapters, in order: {label, name, text, part}; a Part's own rows too, its words its
+    text (empty: a label only); a # line inside a fence is code; the pictures before the first heading
+    go to the first chapter, which speaks of them"""
+    try:
+        with open(path or GUIDE, encoding="utf-8") as f:
+            src = f.read().split("\n")
+    except OSError:
+        return []
+    if src[:1] == ["---"]:
+        src = src[next((i for i in range(1, len(src)) if src[i] == "---"), 0) + 1:]
+    heads, pre, fence = [], [], False
+    for x in src:
+        if x.startswith("```"):
+            fence = not fence
+        if not fence and x.startswith("# "):
+            heads.append((x[2:].strip(), []))
+        else:
+            (heads[-1][1] if heads else pre).append(x)
+    out = []
+    for i, (head, body) in enumerate(heads):
+        m = re.match(r"^(\d+|[A-Z])\. (.+)$", head)
+        text = "\n".join((pre if i == 0 else []) + body).strip("\n")
+        out.append({"label": m[1] if m else "", "name": m[2] if m else head, "text": text,
+                    "part": not m and (head.startswith("Part ") or head == "Appendices")})
+    return out
+
+
+def cells(row):
+    return [c.strip() for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
+
+
+def tour_pages(guide):
+    """the first tour (§6.3): its opening words, then a page per key, from the two tables there — what you
+    get, what you see, how it closes; and the chapter it hands on to"""
+    at = next((i for i, c in enumerate(guide) if "**A first tour.**" in c["text"]), None)
+    if at is None:
+        return None
+    sec = guide[at]["text"].split("**A first tour.**", 1)[1].split("\n## ", 1)[0]
+    tables = [[cells(r) for r in t.strip().split("\n")[2:]] for t in re.findall(r"(?:^\|.*\n?)+", sec, re.M)]
+    if len(tables) < 2:
+        return None
+    first = sec.split("\n|", 1)[0].strip()
+    pages = []
+    for press, get in tables[0]:
+        keys, _, aside = press.partition(", or ")
+        combos = [k.replace("**", "").strip() for k in keys.split(" · ")]
+        seen = next((r for r in tables[1] if r[0].replace("**", "").strip() in combos), ["", "", ""])
+        pages.append({"combos": combos, "or": aside, "get": get, "see": seen[1], "close": seen[2]})
+    end = sec.rstrip().rsplit("\n", 1)[-1].strip()
+    nxt = next((i for i in range(at + 1, len(guide)) if guide[i]["text"] and not guide[i]["part"]), None)
+    return {"first": first, "pages": pages, "end": end if not end.startswith("|") else "", "next": nxt}
+
+
 # ── the seal: one ink, painted at each draw in the mood's colours ───────────────────────────
 def theme_colours():
     """the mood's inks, as the theme writes them for the panel (a sixel's colours are its own, no palette's)"""
@@ -998,6 +1056,14 @@ class App:
         self.at = 0             # the room's row under the cursor
         self.back = "home"      # where Esc from an aside goes
         self.kept = None        # the part learn.screen says
+        self.guide = None       # the handbook's chapters, read when first opened
+        self.tour = None
+        self.tour_i = 0         # the tour's page
+        self.press = 0          # a tour page's keys going down, since then (monotonic)
+        self.ch = 0             # the chapter open
+        self.hb_at = None       # the handbook's row under the cursor, and its list's first row in sight
+        self.hb_top = 0
+        self.gs = self.guide_state()
         self.go_day(self.last_day())
 
     def icon(self, name):
@@ -1284,6 +1350,12 @@ class App:
 
     def relayout(self):
         _, w = self.page_shape()
+        if self.screen == "reader":
+            c = self.handbook()[self.ch]
+            self.page = Page(c["text"], self.icons, c["name"])
+            self.lines = self.page.layout(w)
+            self.lines.append(Line([], self.page.block))
+            return
         self.page = Page(page_text(self.lesson, self.answer, self.said), self.icons, self.lesson["title"])
         self.lines = self.page.layout(w)
         # the place for the stamp, its rows blank: the seal is drawn over them while they are all in sight
@@ -1317,12 +1389,21 @@ class App:
         lines = [""] * rows
         margin = " " * x0
         # the heading: its part's icon, the lesson's name, the rule — vermilion as far as you have read — and its day
-        place = f"day {self.course.day_of(le)[0]}"
-        name = plain(wrap([(le["title"], "")], max(1, w - 3 - (cols(place) + 3)))[0])
+        if self.screen == "reader":
+            c = self.handbook()[self.ch]
+            title, icon = c["name"], "PAGES"
+            place = ("ch. " if c["label"].isdigit() else "appendix ") + c["label"] if c["label"] else ""
+            if self.at_end() and c["name"] not in self.gs["read"]:
+                self.gs["read"].add(c["name"])
+                self.keep_guide()
+        else:
+            title, icon = le["title"], PART_ICON[le["part"]]
+            place = f"day {self.course.day_of(le)[0]}"
+        name = plain(wrap([(title, "")], max(1, w - 3 - (cols(place) + 3)))[0])
         room = w - 3 - cols(name) - 1 - (cols(place) + 1)
         seen = min(1.0, (self.ptop + view) / total)
         red = room if self.at_end() else int(room * seen)
-        head = [(self.icon(PART_ICON[le["part"]]), ACCENT_TEXT), ("  ", ""), (name, STRONG)]
+        head = [(self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, STRONG)]
         if room >= 1:      # (a tile too narrow for them: the name alone)
             head += [(" ", ""), ("─" * red, ACCENT), ("─" * (room - red), EDGE2), (" ", ""), (place, MUTED)]
         if rows > 1:
@@ -1349,6 +1430,11 @@ class App:
             self.show(lines, None, False, "\x1b[?25l")
             return
         tail = "\x1b[?25l"
+        if self.screen == "reader":
+            if rows > 4:
+                lines[rows - 2] = margin + ansi(self.reader_footer(w))
+            self.show(lines, None, False, tail)
+            return
         if rows > 4:
             lines[rows - 2] = margin + ansi(self.footer(w))
             if self.asking is not None:
@@ -1441,22 +1527,8 @@ class App:
             if k == "quit":
                 self.running = False
             self.leave_page()
-        elif k in ("j", "down"):
-            self.ptop += 1
-        elif k in ("k", "up"):
-            self.ptop -= 1
-        elif k in (" ", "pgdn", "f"):
-            self.ptop += max(1, view - 2)
-        elif k in ("b", "pgup"):
-            self.ptop -= max(1, view - 2)
-        elif k == "d":
-            self.ptop += max(1, view // 2)
-        elif k == "u":
-            self.ptop -= max(1, view // 2)
-        elif k in ("g", "home"):
-            self.ptop = 0
-        elif k in ("G", "end"):
-            self.ptop = len(self.lines)
+        elif self.scroll(k):
+            pass
         elif k == "enter":
             if not self.at_end():
                 self.ptop += max(1, view - 2)
@@ -1476,6 +1548,22 @@ class App:
             self.again(self.top_block())
         self.clamp()
         return None
+
+    def scroll(self, k):
+        """a page's moving keys (a lesson's, a chapter's): True when k was one"""
+        view = self.body_height()
+        page, half = max(1, view - 2), max(1, view // 2)
+        step = {"j": 1, "down": 1, "k": -1, "up": -1, " ": page, "pgdn": page, "f": page,
+                "b": -page, "pgup": -page, "d": half, "u": -half}
+        if k in step:
+            self.ptop += step[k]
+        elif k in ("g", "home"):
+            self.ptop = 0
+        elif k in ("G", "end"):
+            self.ptop = len(self.lines)
+        else:
+            return False
+        return True
 
     def key_asking(self, k):
         if k in ("esc", "quit"):
@@ -1538,7 +1626,7 @@ class App:
         self.term.size()
         self.term.wiped = True
         self.seal_drawn = None
-        if self.screen == "page":
+        if self.screen in ("page", "reader"):
             block = self.top_block()
             self.relayout()
             self.to_block(block)
@@ -1553,6 +1641,10 @@ class App:
             self.draw_day()
         elif self.screen in ASIDES:
             self.draw_aside()
+        elif self.screen == "handbook":
+            self.draw_handbook()
+        elif self.screen == "tour":
+            self.draw_tour()
         else:
             self.draw_page()
 
@@ -1573,7 +1665,9 @@ class App:
                 ("w", "CALENDAR", "the week", belt),
                 ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
                 ("b", "STAR", "badges", f"{sum(1 for b in self.badges() if b[1] >= b[2])} of {len(self.badges())}"),
-                ("m", "SPROUT", "concept map", "")]
+                ("m", "SPROUT", "concept map", ""),
+                ("f", "TORII", "first tour", "seen" if self.gs["toured"] else ""),
+                ("h", "PAGES", "handbook", self.gs["chapter"])]
 
     def go_home(self):
         self.screen = "home"
@@ -1602,6 +1696,12 @@ class App:
             self.screen = "day"
         elif part in ASIDES:
             self.go_aside(part)
+        elif part == "tour":
+            self.go_tour(self.gs["tour"])
+        elif part in ("handbook", "reader"):
+            self.go_handbook()
+            if part == "reader" and self.hb_at is not None:
+                self.open_chapter(self.hb_at, self.gs["block"])
         elif part in ("chess", "typing"):
             self.go_home()
             self.at = 3 if part == "chess" else 4
@@ -1698,6 +1798,10 @@ class App:
             self.term.write("\x1b]2;lessons\x1b\\")
         elif key in ("c", "t"):
             self.play("chess" if key == "c" else "typing")
+        elif key == "f":
+            self.go_tour(0)
+        elif key == "h":
+            self.go_handbook()
         else:
             self.go_aside({"r": "review", "w": "about", "m": "map", "b": "badges", "p": "progress"}[key])
 
@@ -1841,6 +1945,315 @@ class App:
             rv["i"] += 1
             rv["shown"] = False
 
+    # ── the handbook and its first tour (S63.A.1) ──────────────────────────────────────────
+    def handbook(self):
+        if self.guide is None:
+            self.guide = read_guide()
+            self.tour = tour_pages(self.guide)
+        return self.guide
+
+    def guide_state(self):
+        """learn.guide: the chapter open and its place, the tour's page, the chapters read to their end"""
+        st = {"chapter": "", "block": 0, "tour": 0, "toured": False, "read": set()}
+        try:
+            with open(os.path.join(STATE, "learn.guide"), encoding="utf-8") as f:
+                for ln in f.read().split("\n"):
+                    k, _, v = ln.partition(" ")
+                    if k == "read" and v:
+                        st["read"].add(v)
+                    elif k == "chapter":
+                        st["chapter"] = v
+                    elif k in ("block", "tour") and v.isdigit():
+                        st[k] = int(v)
+                    elif k == "toured":
+                        st["toured"] = True
+        except OSError:
+            pass
+        return st
+
+    def keep_guide(self):
+        st = self.gs
+        write_file(os.path.join(STATE, "learn.guide"),
+                   f"chapter {st['chapter']}\nblock {st['block']}\ntour {st['tour']}\n" + ("toured\n" if st["toured"] else "")
+                   + "".join(f"read {n}\n" for n in sorted(st["read"])))
+
+    def hb_rows(self):
+        """(chapter index or None, a row's runs builder input): a Part's row has a blank row above it"""
+        out = []
+        for i, c in enumerate(self.handbook()):
+            if c["part"] and out:
+                out.append(None)
+            out.append(i)
+        return out
+
+    def hb_open(self, i):
+        return bool(self.guide[i]["text"])
+
+    def go_handbook(self):
+        g = self.handbook()
+        self.screen = "handbook"
+        self.term.wiped = True
+        self.seal_drawn = None
+        self.term.write("\x1b]2;handbook\x1b\\")
+        if self.hb_at is None and g:
+            self.hb_at = next((i for i, c in enumerate(g) if c["name"] == self.gs["chapter"]), 0)
+
+    def draw_handbook(self):
+        g = self.handbook()
+        rows = self.term.rows
+        w = min(ROOM_W, self.term.cols - 4)
+        x0 = 2 + (self.term.cols - 4 - w) // 2
+        lines = [[] for _ in range(rows)]
+
+        def put(r, col, runs):
+            if 0 <= r < rows:
+                lines[r].append((" " * col, ""))
+                lines[r].extend(runs)
+
+        self.heading_row(put, 1, x0, w, "PAGES", "handbook", f"{len(self.gs['read'] & {c['name'] for c in g})} of {sum(1 for c in g if c['text'])} read")
+        if not g:
+            put(3, x0, wrap([(f"The handbook cannot be read ({GUIDE}): fedokawaii repair puts it back.", MUTED)], w)[0])
+        show = self.hb_rows()
+        fit = max(1, rows - 6)
+        cur = show.index(self.hb_at) if self.hb_at in show else 0
+        lead = cur - 1 if cur and show[cur - 1] is not None and g[show[cur - 1]]["part"] else cur   # (its Part in sight)
+        lead = cur - 2 if cur >= 2 and show[cur - 1] is None else lead
+        self.hb_top = min(self.hb_top, lead)
+        self.hb_top = max(self.hb_top, cur - fit + 1, 0)
+        self.hb_top = min(self.hb_top, max(0, len(show) - fit))
+        for k, i in enumerate(show[self.hb_top:self.hb_top + fit]):
+            if i is None:
+                continue
+            c = g[i]
+            r = 3 + k
+            mark = [(self.icon("CHECK"), MUTED)] if c["name"] in self.gs["read"] else []
+            lead_runs = [] if c["part"] else [(c["label"].rjust(2), FAINT), ("   ", "")]
+            room = w - run_cols(lead_runs) - 2 - run_cols(mark)
+            name = plain(wrap([(c["name"], "")], max(1, room))[0])
+            pad = " " * max(2, w - run_cols(lead_runs) - cols(name) - run_cols(mark))
+            ink = STRONG if c["part"] else ""
+            if i == self.hb_at:
+                sel = mix(SELECT, ON_SELECT)
+                put(r, x0 - 1, [(" ", sel)] + [(t, sel) for t, _ in lead_runs + [(name, ""), (pad, "")] + mark] + [(" ", sel)])
+            else:
+                put(r, x0, lead_runs + [(name, ink if c["text"] else MUTED), (pad, "")] + mark)
+        if rows > 4:
+            put(rows - 2, x0, [("enter", ""), ("  ", ""), ("read", MUTED), ("    ", ""), ("esc", ""), ("  ", ""), ("back", MUTED)])
+        self.term.write("\x1b[?1000;1003;1006l")
+        self.show([ansi(x) for x in lines], None, False, "\x1b[?25l")
+
+    def key_handbook(self, k):
+        if isinstance(k, tuple):
+            return
+        g = self.handbook()
+        if k == "quit":
+            self.running = False
+            return
+        if k in ("q", "esc", "h", "left"):
+            self.go_home()
+            return
+        if not g:
+            return
+        can = [i for i in range(len(g)) if self.hb_open(i)]
+        at = can.index(self.hb_at) if self.hb_at in can else 0
+        fit = max(1, self.term.rows - 6)
+        move = {"j": 1, "down": 1, "tab": 1, "k": -1, "up": -1, "btab": -1, "pgdn": fit, " ": fit, "pgup": -fit, "b": -fit}
+        if k in move:
+            at = max(0, min(len(can) - 1, at + move[k]))
+        elif k in ("g", "home"):
+            at = 0
+        elif k in ("G", "end"):
+            at = len(can) - 1
+        elif k in ("enter", "l", "right"):
+            self.hb_at = can[at]
+            self.open_chapter(self.hb_at, self.gs["block"] if g[self.hb_at]["name"] == self.gs["chapter"] else 0)
+            return
+        self.hb_at = can[at]
+
+    def open_chapter(self, i, block=0):
+        c = self.handbook()[i]
+        self.ch = self.hb_at = i
+        self.screen = "reader"
+        self.gs["chapter"], self.gs["block"] = c["name"], block
+        self.keep_guide()
+        self.relayout()
+        self.ptop = 0
+        self.unroll = time.monotonic()
+        if block:
+            self.to_block(block)
+        self.term.write(f"\x1b[?1000;1003;1006l\x1b]2;{c['name']}\x1b\\")
+        self.term.wiped = True
+        self.seal_drawn = None
+
+    def next_chapter(self, step):
+        g = self.handbook()
+        i = self.ch + step
+        while 0 <= i < len(g) and not g[i]["text"]:
+            i += step
+        return i if 0 <= i < len(g) else None
+
+    def reader_footer(self, w):
+        out = []
+        if self.at_end():
+            n = self.next_chapter(1)
+            out = [("enter", ""), ("  ", ""), ("next: " + self.guide[n]["name"] if n is not None else "the chapters", MUTED), ("    ", "")]
+        out += [("esc", ""), ("  ", ""), ("chapters", MUTED)]
+        if run_cols(out) > w:           # (the chapter's name goes before the words fold: "next" alone)
+            out = ([("enter", ""), ("  ", ""), ("next", MUTED), ("    ", "")] if self.at_end() else []) + out[-3:]
+        return out
+
+    def key_reader(self, k):
+        if isinstance(k, tuple):
+            return
+        self.gs["block"] = self.top_block()
+        if k == "quit":         # (the place kept as the run ends: the next start opens the chapter there)
+            self.running = False
+            return
+        if k in ("q", "esc"):
+            self.keep_guide()
+            self.go_handbook()
+            return
+        if self.scroll(k):
+            pass
+        elif k == "enter" and not self.at_end():
+            self.ptop += max(1, self.body_height() - 2)
+        elif k in ("enter", "n", "right", "l", "p", "left", "h"):
+            n = self.next_chapter(-1 if k in ("p", "left", "h") else 1)
+            if n is not None:
+                self.open_chapter(n)
+            elif k == "enter":
+                self.keep_guide()
+                self.go_handbook()
+            return
+        self.clamp()
+
+    def go_tour(self, i):
+        self.handbook()
+        self.screen = "tour"
+        self.tour_i = max(0, min(i, len(self.tour["pages"]) if self.tour else 0))
+        self.gs["tour"] = self.tour_i
+        self.keep_guide()
+        self.press = time.monotonic()
+        self.term.wiped = True
+        self.seal_drawn = None
+        self.term.write("\x1b[?1000;1003;1006l\x1b]2;first tour\x1b\\")
+
+    def big_caps(self, combos, w, down):
+        """the page's keys as solid pixel keys (§4's keycap, grown): a face of edge2 a cell and a half high, the
+        name on it in strong, a lip of vermilion lacquer under it; pressed, the face sinks a row onto its lip.
+        A + between a chord's keys, a · between chords; too wide, a chord a line"""
+        groups = []
+        for combo in combos:
+            keys = combo.split("+") if combo != "+" else ["+"]
+            rows = [[], [], []]
+            for j, key in enumerate(keys):
+                if j:
+                    for r, t in enumerate(("   ", " + ", "   ")):
+                        rows[r].append((t, MUTED))
+                n = cols(key) + 4
+                if down:
+                    rows[0].append((" " * n, ""))
+                    rows[1].append(("▄" * n, EDGE2))
+                    rows[2].append(("  " + key + "  ", mix(FACE, STRONG)))
+                else:
+                    rows[0].append(("▄" * n, EDGE2))
+                    rows[1].append(("  " + key + "  ", mix(FACE, STRONG)))
+                    rows[2].append(("▀" * n, ACCENT))
+            groups.append(rows)
+        out, line = [], None
+        for rows in groups:
+            if line and run_cols(line[0]) + 5 + run_cols(rows[0]) <= w:
+                for r, t in enumerate(("     ", "  ·  ", "     ")):
+                    line[r] += [(t, MUTED)] + rows[r]
+            else:
+                if line:
+                    out.append(line)
+                line = [list(r) for r in rows]
+        if line:
+            out.append(line)
+        lines = []
+        for rows in out:
+            lines += rows
+        return lines
+
+    def draw_tour(self):
+        rows = self.term.rows
+        x0, w = self.page_shape()
+        t = self.tour
+        lines = [""] * rows
+        margin = " " * x0
+        pages = t["pages"] if t else []
+        n = len(pages) + 1
+        i = self.tour_i
+        down = bool(self.press) and time.monotonic() - self.press < PRESS
+        if self.press and not down:
+            self.press = 0
+        value = f"{i + 1} of {n}"
+        rule = w - 3 - cols("first tour") - 1 - cols(value) - 1
+        head = [(self.icon("TORII"), ACCENT_TEXT), ("  ", ""), ("first tour", STRONG)]
+        if rule >= 1:
+            head += [(" ", ""), ("─" * rule, EDGE2), (" ", ""), (value, MUTED)]
+        lines[1] = margin + ansi(head)
+        body = []
+        if not t:
+            body = wrap([(f"The tour cannot be read ({GUIDE}): fedokawaii repair puts it back.", MUTED)], w)
+        elif i == 0:
+            body = self.big_caps(["Super"], w, down) + [[]] + wrap(inline(t["first"]), w)
+        else:
+            p = pages[i - 1]
+            body = self.big_caps(p["combos"], w, down)
+            if p["or"]:
+                body += wrap([("or " + p["or"], MUTED)], w)
+            body += [[]] + wrap(inline(p["get"], STRONG), w) + [[]]
+            label = 15
+            for name, text in (("you see", p["see"]), ("close it with", p["close"])):
+                if text:
+                    for k, ln in enumerate(wrap(inline(text), max(1, w - label))):
+                        body.append(([(name.ljust(label), MUTED)] if k == 0 else [(" " * label, "")]) + ln)
+            if i == n - 1 and t["end"]:
+                body += [[]] + wrap([(t["end"], MUTED)], w)
+        for k, runs in enumerate(body[:max(0, rows - 7)]):
+            lines[3 + k] = margin + ansi(runs)
+        if rows > 6:       # (the pages as beads: the one open in vermilion, those seen in ink)
+            pips = []
+            for k in range(n):
+                pips += [(self.icon("SEG") if k <= i else self.icon("SEG_HOLLOW"), ACCENT if k == i else (MUTED if k < i else FAINT)), (" ", "")]
+            lines[rows - 4] = margin + ansi(pips[:-1])
+        foot = []
+        if i < n - 1:
+            foot = [("enter", ""), ("  ", ""), ("next", MUTED), ("    ", "")]
+        elif t and t["next"] is not None:
+            foot = [("enter", ""), ("  ", ""), ("next: " + self.guide[t["next"]]["name"], MUTED), ("    ", "")]
+        foot += [("esc", ""), ("  ", ""), ("back", MUTED)]
+        if run_cols(foot) > w:          # (the chapter's name goes before the words fold: "next" alone)
+            foot = [("enter", ""), ("  ", ""), ("next", MUTED), ("    ", ""), ("esc", ""), ("  ", ""), ("back", MUTED)]
+        if rows > 4:
+            lines[rows - 2] = margin + ansi(foot)
+        self.term.draw(lines, "\x1b[?25l")
+
+    def key_tour(self, k):
+        if isinstance(k, tuple):
+            return
+        n = len(self.tour["pages"]) + 1 if self.tour else 1
+        if k == "quit":
+            self.running = False
+        elif k in ("q", "esc"):
+            self.go_home()
+        elif k in ("enter", " ", "l", "right", "j", "down", "n"):
+            if self.tour_i < n - 1:
+                self.go_tour(self.tour_i + 1)
+            elif k == "enter":
+                self.gs["toured"] = True
+                if self.tour and self.tour["next"] is not None:
+                    self.open_chapter(self.tour["next"])
+                else:
+                    self.keep_guide()
+                    self.go_home()
+        elif k in ("h", "left", "k", "up", "p", "b") and self.tour_i:
+            self.go_tour(self.tour_i - 1)
+        elif k in ("g", "home"):
+            self.go_tour(0)
+
     def go_part(self, part):
         """--part NAME: straight into that part of the room (Super+U's learning rows)"""
         keys = [r[0] for r in self.rooms()]
@@ -1871,7 +2284,7 @@ class App:
                 wait = None
                 if self.thump:
                     wait = max(0.0, self.thump - time.monotonic())
-                if self.unroll:
+                if self.unroll or self.press:
                     wait = 0.007        # (a frame of its own, at every refresh: nothing waits for it)
                 ready, _, _ = select.select([0, r], [], [], wait)
                 if self.thump and time.monotonic() >= self.thump:
@@ -1902,12 +2315,21 @@ class App:
                             self.key_home(k)
                         elif self.screen == "day":
                             self.key_day(k)
+                        elif self.screen == "handbook":
+                            self.key_handbook(k)
+                        elif self.screen == "reader":
+                            self.key_reader(k)
+                        elif self.screen == "tour":
+                            self.key_tour(k)
                         elif self.screen != "page":
                             self.key_aside(k)
                         else:
                             self.key_page(k)
             if self.screen == "page":
                 self.course.keep_where(self.lesson, self.top_block())
+            elif self.screen == "reader":
+                self.gs["block"] = self.top_block()
+                self.keep_guide()
         return 0
 
 

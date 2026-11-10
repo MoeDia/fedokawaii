@@ -194,5 +194,17 @@ s=$(pty 118x40 '!dump' | screens); has "$s" "progress"; has "$s" "badges"; has "
 s=$(pty 118x40 --arg --part --arg badges '!dump' | screens); has "$s" "the first seal"
 s=$(pty 60x10 G '!dump' | screens); has "$s" "concept map"; lacks "$s" "q  close"; lacks "$s" "start "
 rc 2 kawa-learn --part nonsense </dev/null
+# (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
+clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "enter  next"
+s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the gear at the right end of the bar"; has "$s" "close it with"
+s=$(pty 118x40 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "7 of 7"; has "$s" "next: Windows, workspaces and keys"; has "$s" "ch. 7"; has "$s" "Tiling, in pictures"
+grep -qx toured "$ST/learn.guide" && _ok || _no "the tour's end not kept"
+s=$(pty 118x40 '!dump' | screens); has "$s" "Windows, workspaces and keys"; has "$s" "seen"
+s=$(pty 118x40 h '!dump' | screens); has "$s" "handbook"; has "$s" "Part I — Before you start"; has "$s" "What this is"
+s=$(pty 118x40 h g '\r' '!wait' 0.5 G '!dump' '\x1b' '!dump' | screens); has "$s" "How to read this book"; has "$s" "next: Part I — Before you start"; has "$s" "1 of 58 read"
+clean; python3 -B -I "$C/learn_pty.py" 118x40 h g j j '\r' '!wait' 0.5 ' ' ' ' '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" reader
+s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' | screens); has "$s" "ch. 1"; lacks "$s" "Part I — Before"
+s=$(pty 40x10 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' h '!dump' | screens); has "$s" "7 of 7"; lacks "$s" "…"; lacks "$s" "Traceback"
+s=$(KAWA_GUIDE=$TMP/none pty 118x40 h '!dump' '\x1b' f '!dump' | screens); has "$s" "cannot be read"; lacks "$s" "Traceback"
 
 done_
