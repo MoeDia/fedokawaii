@@ -402,3 +402,4 @@ they break.
 | r28-s61e6g | the drives notice figure (a stick opened, then safe to unplug) by a kit play and tools/figures.py | tests/content/test_learn.sh |
 | r28-s87a | no brightness tile on the bar (quick settings alone) | tests/session/test_bar.sh |
 | r28-s91a | the typing lesson: finger line (f → left index lit, F → plus right little), key-cap, board off by default and remembered | tests/content/test_typing.sh |
+| r28-s91b | chess: flat board inks, 20-grid men with a 1 px outline and three tones, Sumi UI coordinates at 3 : 1, thin accent selection | tests/content/test_chess.sh |

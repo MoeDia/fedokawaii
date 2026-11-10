@@ -1,6 +1,6 @@
-"""The board as a picture: wood, the men, marks, arrows; only the squares that changed are drawn again.
+"""The board as a picture: flat squares, the men, marks, arrows; only the squares that changed are drawn again.
 
-One set of men drawn on a 40 × 40 grid (pieces.txt), at whole multiples only: a square of 40, 80 or
+One set of men drawn on a 40 × 40 grid (pieces.txt, from art/chess-men.txt's 20 × 20), at whole multiples only: a square of 40, 80 or
 120 px is 5 × 2, 10 × 4 or 15 × 6 cells of the terminal's 8 × 20, so every square lies on the cell
 grid and the wallpapers' 3 px pixel is the largest board's. Inks: inks.txt, by name, both moods.
 """
@@ -14,7 +14,7 @@ KINDS = " pnbrqk"
 MARGIN = 8           # the canvas beyond the squares: hairline and shadow (§4), on the left and top a pixel's air
 ARROW_OFF, ARROW_HEAD, ARROW_HALF = 9, 11, 7.5   # an arrow's art: where it starts from the man's middle, its head's length and half width
 
-# coordinates: the same 5 × 7 stroke as the bar's digits, at the art's pixel
+# coordinates: the same 5 × 7 stroke as the bar's digits, at the art's pixel (the year's scroll)
 _GLYPHS = {
     "a": ".....|.###.|....#|.####|#...#|#...#|.####",
     "b": "#....|#....|####.|#...#|#...#|#...#|####.",
@@ -33,6 +33,27 @@ _GLYPHS = {
     "6": ".###.|#....|#....|####.|#...#|#...#|.###.",
     "7": "#####|....#|...#.|..#..|..#..|.#...|.#...",
     "8": ".###.|#...#|#...#|.###.|#...#|#...#|.###.",
+}
+
+# the board's coordinates (S91): Sumi UI's own letters and digits at its 14 px, one screen pixel a pixel, from its cap
+# line down (rows 2 to 13 of its em; g reaches below the baseline), as the bar and the menus draw them
+_UI = {
+    "a": "......|......|......|.####.|#....#|.....#|.#####|#....#|#....#|.#####",
+    "b": "#.....|#.....|#.....|#.###.|##...#|#....#|#....#|#....#|##...#|#.###.",
+    "c": "......|......|......|.####.|#....#|#.....|#.....|#.....|#....#|.####.",
+    "d": ".....#|.....#|.....#|.###.#|#...##|#....#|#....#|#....#|#...##|.###.#",
+    "e": "......|......|......|.####.|#....#|#....#|######|#.....|#....#|.####.",
+    "f": "...##.|..#..#|..#...|..#...|#####.|..#...|..#...|..#...|..#...|..#...",
+    "g": "......|......|......|.###.#|#...#.|#...#.|#...#.|.###..|.#....|#.###.|#....#|.####.",
+    "h": "#.....|#.....|#.....|#.###.|##...#|#....#|#....#|#....#|#....#|#....#",
+    "1": "...#..|..##..|.#.#..|...#..|...#..|...#..|...#..|...#..|...#..|.#####",
+    "2": ".####.|#....#|#....#|.....#|....#.|....#.|...#..|..#...|.#....|######",
+    "3": "######|.....#|....#.|...#..|..###.|.....#|.....#|#....#|#....#|.####.",
+    "4": "....#.|...##.|..#.#.|..#.#.|.#..#.|.#..#.|#...#.|######|....#.|....#.",
+    "5": "######|#.....|#.....|#####.|#....#|.....#|.....#|#....#|#....#|.####.",
+    "6": "..###.|.#....|#.....|#.....|#.###.|##...#|#....#|#....#|#....#|.####.",
+    "7": "######|.....#|....#.|....#.|...#..|...#..|..#...|..#...|.#....|.#....",
+    "8": ".####.|#....#|#....#|.#..#.|..##..|.#..#.|#....#|#....#|#....#|.####.",
 }
 
 
@@ -88,13 +109,13 @@ class Art:
             sp = self._men[key] = Sprite(lines, inks).scaled(s)
         return sp
 
-    def texture(self, seed, tone, s):
-        """A square of wood at scale s: tone 'sq_l' 'sq_d' (or the last move's 'ls_l' 'ls_d'), its
-        grain its own for each seed; list of rows (bytes), to lay on the canvas quickly."""
-        key = (seed, tone, s)
+    def texture(self, tone, s):
+        """A square at scale s, one flat ink: 'sq_l' 'sq_d' (or the last move's 'ls_l' 'ls_d'); list of rows (bytes),
+        to lay on the canvas quickly."""
+        key = (tone, s)
         tx = self._tex.get(key)
         if tx is None:
-            tx = self._tex[key] = _wood(self, seed, tone, s)
+            tx = self._tex[key] = [bytes([self.index[tone]]) * (GRID * s)] * (GRID * s)
         return tx
 
 
@@ -130,37 +151,9 @@ def _read_blocks(path):
     return out
 
 
-def _wood(art, seed, tone, s):
-    """Horizontal streaks of a darker ink, a line of light along the top and left: the same for the
-    same seed, so a square never changes under a piece."""
-    base, grain = art.index[tone], art.index[tone[:3] + tone[3:] + "2"]
-    rows = [bytearray([base]) * GRID for _ in range(GRID)]
-    x = (seed * 2654435761 + 97) & 0xffffffff
-    for y in range(1, GRID - 1, 3):
-        x = (x * 1103515245 + 12345) & 0x7fffffff
-        if x >> 16 & 1:
-            continue
-        start = x >> 8 & 31
-        length = 6 + (x >> 18 & 15)
-        wiggle = 1 if x >> 3 & 3 == 0 else 0
-        for i in range(start, min(GRID, start + length)):
-            rows[min(GRID - 1, y + (wiggle if i > start + length // 2 else 0))][i] = grain
-    if tone.startswith("sq"):
-        lit = art.index[tone + "3"]
-        for i in range(GRID):
-            rows[0][i] = lit
-        for r in rows:
-            r[0] = lit
-    wide = []
-    for r in rows:
-        line = b"".join(bytes([p]) * s for p in r)
-        wide.extend([line] * s)
-    return wide
-
-
-def glyph(cv, ch, x, y, s, ink):
-    """A letter or digit of the board's 5 × 7, every pixel s × s."""
-    for dy, line in enumerate(_GLYPHS[ch].split("|")):
+def glyph(cv, ch, x, y, s, ink, face=_GLYPHS):
+    """A letter or digit of the 5 × 7 (face=_UI: of the system font), every pixel s × s."""
+    for dy, line in enumerate(face[ch].split("|")):
         for dx, c in enumerate(line):
             if c == "#":
                 cv.fill(x + dx * s, y + dy * s, s, s, ink)
@@ -273,18 +266,15 @@ class BoardView:
         self.full = True
 
     def _frame(self):
-        """The frame round the squares (§4): a hairline, its corners left out; two rows of shadow
-        under it, each a pixel further right; a column beside it."""
+        """The frame round the squares (S91): one hairline a pixel out, closed at its corners; no shadow, the board
+        lies flat in the window as the panels' surfaces do (one border a surface)."""
         cv, ink = self.cv, self.art.index
         n, a = 8 * self.S, MARGIN - 1
-        hair, sh1, sh2 = ink["hair"], ink["sh1"], ink["sh2"]
-        cv.fill(a + 1, a, n, 1, hair)
-        cv.fill(a + 1, a + n + 1, n, 1, hair)
+        hair = ink["hair"]
+        cv.fill(a, a, n + 2, 1, hair)
+        cv.fill(a, a + n + 1, n + 2, 1, hair)
         cv.fill(a, a + 1, 1, n, hair)
         cv.fill(a + n + 1, a + 1, 1, n, hair)
-        cv.fill(a + 2, a + n + 2, n, 1, sh1)
-        cv.fill(a + 3, a + n + 3, n, 1, sh2)
-        cv.fill(a + n + 2, a + 2, 1, n, sh2)
 
     # ── drawing ───────────────────────────────────────────────────────────────────────────────
     def _key(self, sq):
@@ -347,7 +337,7 @@ class BoardView:
         light = (sq % 8 + sq // 8) % 2 == 1
         marks = self.marks.get(sq) or ()
         tone = ("ls_l" if light else "ls_d") if "last" in marks else ("sq_l" if light else "sq_d")
-        tex = art.texture(sq, tone, s)
+        tex = art.texture(tone, s)
         px, W = cv.px, cv.w
         o = y * W + x
         for row in tex:
@@ -380,17 +370,17 @@ class BoardView:
                     cv.fill(x + gx * s, y + gy * s, s, s, ink)
 
     def _coords(self, sq, x, y, light):
-        """The rank on the left file's squares, the file on the bottom rank's, as they are seen."""
+        """The rank in the top left corner of the left file's squares, the file in the bottom right corner of the bottom
+        rank's, as they are seen: the system font at a whole multiple of its size, the other square's ink, an art pixel and a
+        font pixel's air from the edges (the file's letters on one baseline; g hangs below it)."""
         f, r = sq % 8, sq // 8
         ink = self.art.index["co_l" if light else "co_d"]
-        s = self.s
+        k = max(1, self.s - 1)                     # (the font at 1 ×, 1 ×, 2 × on squares of 40, 80, 120)
+        pad = self.s + k
         if f == (7 if self.flipped else 0):
-            self._glyph(str(r + 1), x + 2 * s, y + 2 * s, ink)
+            glyph(self.cv, str(r + 1), x + pad, y + pad, k, ink, _UI)
         if r == (7 if self.flipped else 0):
-            self._glyph("abcdefgh"[f], x + self.S - 7 * s, y + self.S - 9 * s, ink)
-
-    def _glyph(self, ch, x, y, ink):
-        glyph(self.cv, ch, x, y, self.s, ink)
+            glyph(self.cv, "abcdefgh"[f], x + self.S - pad - 6 * k, y + self.S - pad - 10 * k, k, ink, _UI)
 
     def _dot(self, x, y, ink, n):
         s, cv = self.s, self.cv
@@ -420,18 +410,22 @@ class BoardView:
             cv.fill(x + S - w, y + S - s - yy, w, s, ink)
 
     def _m_sel(self, x, y):
-        """The man picked up: the lacquer round its square."""
+        """The man picked up: a thin line of the accent round its square, an art pixel."""
         s, cv, S = self.s, self.cv, self.S
-        ink = self.art.index["select"]
-        t = 2 * s
+        ink = self._sel_ink(x, y)
+        t = s
         cv.fill(x, y, S, t, ink)
         cv.fill(x, y + S - t, S, t, ink)
         cv.fill(x, y + t, t, S - 2 * t, ink)
         cv.fill(x + S - t, y + t, t, S - 2 * t, ink)
 
     def _m_cur(self, x, y):
-        """The keyboard's place: the lacquer's corners, a line of its ink beside them."""
-        self._corners(x, y, self.art.index["select"], 12, 3)
+        """The keyboard's place: the accent's four corners, as thin as the picked-up man's line."""
+        self._corners(x, y, self._sel_ink(x, y), 8, 1)
+
+    def _sel_ink(self, x, y):
+        sq = self.at(x, y)
+        return self.art.index["sel_l" if (sq % 8 + sq // 8) % 2 == 1 else "sel_d"]
 
     def _m_hint(self, x, y):
         self._corners(x, y, self.art.index["asagi"], 14, 3)

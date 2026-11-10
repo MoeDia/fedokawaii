@@ -692,13 +692,13 @@ def year_picture(view, pr, course, stamp=None):
     def box(gx, gy, w, h, colour):
         cv.fill(x0 + gx * s, y0 + gy * s, w * s, h * s, colour)
 
-    box(0, 0, side, side, ink["sq_l"])
+    box(0, 0, side, side, ink["paper"])
     # fibres in the paper, the same every time
     r = 7
     for gy in range(0, side, 2):
         r = (r * 1103515245 + 12345) & 0x7fffffff
         if r >> 16 & 3 == 0:
-            box((r >> 3) % (side - 12), gy, 2 + (r >> 9) % 7, 1, ink["sq_l2"] if r >> 20 & 1 else ink["sq_l3"])
+            box((r >> 3) % (side - 12), gy, 2 + (r >> 9) % 7, 1, ink["paper2"] if r >> 20 & 1 else ink["paper3"])
     # the rods: a line of light, the lacquer, its dark, gold at the ends; the upper one's shadow on the paper
     rod = 5
     for gy in (0, side - rod):
@@ -708,7 +708,7 @@ def year_picture(view, pr, course, stamp=None):
         for gx in (0, side - 4):
             box(gx, gy, 4, rod, ink["gold"])
             box(gx, gy + rod - 1, 4, 1, ink["b_t"])
-    box(0, rod, side, 1, ink["sq_l2"])
+    box(0, rod, side, 1, ink["paper2"])
     # the days: a seal of five with its corners off, on a pitch of six: 312 across, four to spare on each side
     cell, seal, left, top = 6, 5, 4, rod + 5
     done = {}
@@ -726,7 +726,7 @@ def year_picture(view, pr, course, stamp=None):
         gx, gy = left + col * cell, top + row * cell
         if d == pr.day:
             continue
-        stamped(gx, gy, seal, ink["accent"] if d in done and d < pr.day else ink["sq_l2"])
+        stamped(gx, gy, seal, ink["accent"] if d in done and d < pr.day else ink["paper2"])
     base = top + 7 * cell
     for wk in course.weeks:
         if wk.milestone:
@@ -743,10 +743,10 @@ def year_picture(view, pr, course, stamp=None):
 
     for level in (500, 1000, 1500, 2000):
         gy = ypos(level)
-        box(left, gy, cell * 52, 1, ink["sq_l2"])
+        box(left, gy, cell * 52, 1, ink["paper2"])
         label = str(level)
         for i, ch in enumerate(label):      # (at the right: the year's path starts at the left)
-            glyph(cv, ch, x0 + (left + cell * 52 - len(label) * 6 + 1 + i * 6) * s, y0 + (gy - 8) * s, s, ink["co_l"])
+            glyph(cv, ch, x0 + (left + cell * 52 - len(label) * 6 + 1 + i * 6) * s, y0 + (gy - 8) * s, s, ink["paper_ink"])
     pts = [(1, 450)] + [(wk.no * 7, wk.milestone["level"]) for wk in course.weeks if wk.milestone]
     plan = [(xpos(d), ypos(r)) for d, r in pts]
     for (ax, ay), (bx, by) in zip(plan, plan[1:], strict=False):
