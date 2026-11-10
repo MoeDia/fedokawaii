@@ -8,7 +8,8 @@ under it, dark beside light, the bar's three parts at twice their size.
   app-visidata app-wiremix app-bluetui)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
-A warm window (clipboard, notes), the books (books.png dark, books-add.png light: Ctrl+A) and the wallpaper
+menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
+from base.png (power: from its own dim), a row a theme. A warm window (clipboard, notes), the books (books.png dark, books-add.png light: Ctrl+A) and the wallpaper
 picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground."""
 import os
@@ -72,6 +73,18 @@ def floating(theme, name, pad=10):
     return a.crop((box[0] - pad, box[1] + 46 - pad, box[2] + pad, box[3] + 46 + pad))
 
 
+def dimmed(theme, name, pad=24):
+    """a window over the dimmed screen (the power menu): where NAME differs from its own dim, PAD of the dim around"""
+    a = shot(theme, name)
+    low = a.crop((0, 60, a.width, a.height))
+    box = ImageChops.difference(low, Image.new("RGB", low.size, a.getpixel((100, 1000)))).convert("L").point(lambda v: 255 if v > 8 else 0).getbbox()
+    return a.crop((box[0] - pad, box[1] + 60 - pad, box[2] + pad, box[3] + 60 + pad))
+
+
+def ground_of(theme):
+    return shot(theme, "base").getpixel((960, 1000))
+
+
 def ground(theme):
     return shot(theme, "full").getpixel((960, 1000))
 
@@ -93,9 +106,22 @@ for n in names:
                 y += p.height
             blocks.append(blk)
         im = stack(blocks, ground("dark"))
-    elif n in ("launcher", "system", "menus"):
-        scene = {"launcher": "launcher", "system": "system", "menus": "quick"}[n]
-        im = pair(cut("dark", scene, "full"), cut("light", scene, "full"), ground("dark"))
+    elif n == "menus":
+        # quick settings, the sound panel, the power menu, the calendar: a row a theme (a play: base.png first)
+        rows = []
+        for t in ("dark", "light"):
+            bits = [cut(t, s, "base") for s in ("quick", "sound")] + [dimmed(t, "power"), cut(t, "calendar", "base")]
+            row = Image.new("RGB", (sum(b.width for b in bits) + GAP * 3, max(b.height for b in bits)), ground_of(t))
+            x = 0
+            for b in bits:
+                row.paste(b, (x, 0))
+                x += b.width + GAP
+            rows.append(row)
+        im = stack(rows, ground_of("dark"))
+    elif n == "launcher":
+        im = pair(cut("dark", n, "full"), cut("light", n, "full"), ground("dark"))
+    elif n == "system":    # the status on the dark, the update tab (the next Fedora) on the light
+        im = pair(cut("dark", n, "full"), cut("light", "system-1", "full"), ground("dark"))
     elif n in ("clipboard", "notes"):
         im = pair(cut("dark", n, "base"), cut("light", n, "base"), shot("dark", "base").getpixel((960, 1000)))
     elif n == "books":
