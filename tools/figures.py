@@ -6,7 +6,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   terminal colors app-yazi app-nvim app-lazygit app-btop fetch yazi-preview nvim-split nvim-picker
   nvim-whichkey nvim-grep nvim-lsp lazygit-stage lazygit-commit lazygit-log clipboard notes books wallpaper-picker
   app-visidata app-wiremix app-bluetui osd lock menu-drives menu-change yazi-drives app-share
-  app-filechooser pack packsheet icons pointers grub)
+  app-filechooser app-zathura app-mpv pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
 terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
@@ -23,6 +23,8 @@ from base.png, dark beside light.
 yazi-drives: M in yazi (ydrives.png, stubs/lsblk first on yazi's PATH): the drives' box, 24 px of yazi
 around it. app-share: kawa-share's menu (share.png, four portal lines, wlr-randr stubbed) and
 app-filechooser: kawa-pick's dialog, a PDF previewed (pick.png), each cut where it differs from base2.png.
+app-zathura: the guide's PDF at page 6 (zathura.png): its picture and caption at 1:1, the dark one
+(the page is drawn as it is in both); app-mpv: mpv paused on a video, its controller shown (mpv.png), the whole screen halved.
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui) is cut where it differs from the ground.
 The art takes no kit (KITDIR -): pack, the two default pictures, and packsheet, every picture of the
 list (configs/…/wallpapers.list, in its order, dark then light), each cropped to the screen as
@@ -199,6 +201,10 @@ for n in names:
     elif n in ("app-share", "app-filechooser"):    # the share menu, the file dialog, in the middle of the screen
         im = pair(*(part(t, {"app-share": "share", "app-filechooser": "pick"}[n], "base2", (0, 60, 1920, 1080), pad=7)
                     for t in ("dark", "light")), ground_of("dark"))
+    elif n == "app-zathura":    # page 6 at 1:1: its picture of the desktop and the caption under it
+        im = shot("dark", "zathura").crop((520, 561, 1400, 1000))    # (the page's edge on the ground: the light one draws the same page)
+    elif n == "app-mpv":    # the whole screen halved: the video's own colours, the bar and frame in the dark theme
+        im = shot("dark", "mpv").resize((960, 540), Image.BOX)
     elif n == "lock":    # the whole screen, halved (a 2x2 box each pixel: the scene's pixels are 2 px)
         im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))
     elif n == "launcher":
@@ -251,7 +257,7 @@ for n in names:
         sys.exit(f"figures: no recipe for {n}")
     if im.getcolors(256):
         im = im.quantize(256, dither=Image.Dither.NONE)                     # exact: every colour kept
-    elif n in ("pack", "packsheet"):
+    elif n in ("pack", "packsheet", "app-mpv"):
         im = im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     im.save(os.path.join(out, n + ".png"), optimize=True)
     print(n, im.size, os.path.getsize(os.path.join(out, n + ".png")))
