@@ -71,7 +71,7 @@ Note the source (URL or command) in the ledger next to each such decision.
 | `src/dwl/` | `dwl.patch` + `config.h` against dwl v0.9 @ 98bea2c (wlroots 0.20); `src/kawa-saver`, `src/kawa-lockmod`, … C helpers |
 | `configs/` | home and system files theme.sh installs · `configs/setup/` fonts, plymouth, greeter, report |
 | `art/` | `icons.txt` (pixel icons → `tools/build-icons.py`), `signs.txt` (hand-drawn glyphs → `tools/build-fonts.py`) |
-| `tools/` | font/icon/theme/cursor builders, selftest, package audit |
+| `tools/` | font/icon/theme/cursor builders, selftest, package audit (each one's call: `tools/README-tools.md`) |
 | `tests/` | `bash tests/run.sh [area]` — every script against stand-ins in a throw-away home |
 | `docs/` | design system, the Guide and Learn sources + PDFs, `docs/build/` (how the PDFs are made) |
 | `.claude/notes/` | the ledger, round notes, the owner's raw notes — your memory between sessions |

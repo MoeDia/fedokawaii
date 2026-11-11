@@ -225,9 +225,9 @@ art/chess-men.txt	used	configs/home/.local/lib/fedokawaii/kawa-chess/art.py; con
 art/cursor-names.txt	used	docs/fedokawaii-guide.md; tests/installer/test_theme.sh (+3)
 art/cursors.txt	used	PACKAGES.md; README.md (+21)
 art/grub/pattern.xpm	used	.shellcheckrc; art/masters/SOURCES.md (+50)
-art/grub/sumi-28.pf2	check	its folder is read by docs/fedokawaii-guide.md; theme.sh
-art/grub/sumi-42.pf2	check	its folder is read by docs/fedokawaii-guide.md; theme.sh
-art/grub/sumi-56.pf2	check	its folder is read by docs/fedokawaii-guide.md; theme.sh
+art/grub/sumi-28.pf2	used	waived with its reader in tests/static/unused.waive (s59b)
+art/grub/sumi-42.pf2	used	waived with its reader in tests/static/unused.waive (s59b)
+art/grub/sumi-56.pf2	used	waived with its reader in tests/static/unused.waive (s59b)
 art/grub/torii.xpm	used	theme.sh; tools/regress/grub-geometry.sh
 art/gtklock.mo	used	CLAUDE.md; PACKAGES.md (+54)
 art/icons-bar.txt	used	art/icons.txt; bin/kawa-downloads (+10)
@@ -674,34 +674,34 @@ configs/setup/fedokawaii-report	used	README.md; bin/kawa-theme (+21)
 configs/setup/fedokawaii-split	used	configs/setup/fedokawaii-report; configs/setup/kawa-snap (+13)
 configs/setup/fonts/LICENSE	used	configs/setup/kawa-fixer; docs/lessons/wip/proj-bookshelf.md (+20)
 configs/setup/fonts/SumiUI.ttf	used	configs/setup/fedokawaii-report; docs/fedokawaii-guide.md (+18)
-configs/setup/greeter/dark/greet-flame0.png	check	its folder is read by tests/engine/test_greeter.sh
-configs/setup/greeter/dark/greet-flame1.png	check	its folder is read by tests/engine/test_greeter.sh
+configs/setup/greeter/dark/greet-flame0.png	used	waived with its reader in tests/static/unused.waive (s59b)
+configs/setup/greeter/dark/greet-flame1.png	used	waived with its reader in tests/static/unused.waive (s59b)
 configs/setup/greeter/dark/greet-glass.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/dark/greet-lamp.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/dark/greet-layout.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/dark/greet-marks.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
-configs/setup/greeter/dark/greet-moon.png	check	its folder is read by tests/engine/test_greeter.sh
+configs/setup/greeter/dark/greet-moon.png	used	waived with its reader in tests/static/unused.waive (s59b)
 configs/setup/greeter/dark/greet-opens.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
-configs/setup/greeter/dark/greet-pine0.png	check	its folder is read by tests/engine/test_greeter.sh
-configs/setup/greeter/dark/greet-pine1.png	check	its folder is read by tests/engine/test_greeter.sh
-configs/setup/greeter/dark/greet-pool0.png	check	its folder is read by tests/engine/test_greeter.sh
-configs/setup/greeter/dark/greet-pool1.png	check	its folder is read by tests/engine/test_greeter.sh
+configs/setup/greeter/dark/greet-pine0.png	used	waived with its reader in tests/static/unused.waive (s59b)
+configs/setup/greeter/dark/greet-pine1.png	used	waived with its reader in tests/static/unused.waive (s59b)
+configs/setup/greeter/dark/greet-pool0.png	used	waived with its reader in tests/static/unused.waive (s59b)
+configs/setup/greeter/dark/greet-pool1.png	used	waived with its reader in tests/static/unused.waive (s59b)
 configs/setup/greeter/dark/greet-says.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+3)
 configs/setup/greeter/dark/greet-scene.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+4)
 configs/setup/greeter/dark/greet-scene.txt	used	configs/setup/greeter/light/greet-scene.txt; configs/setup/kawa-greet (+3)
-configs/setup/greeter/dark/greet-stars.png	check	its folder is read by tests/engine/test_greeter.sh
+configs/setup/greeter/dark/greet-stars.png	used	waived with its reader in tests/static/unused.waive (s59b)
 configs/setup/greeter/dark/greet-tanuki.png	used	configs/setup/kawa-greet; docs/superseded.md (+1)
 configs/setup/greeter/dark/greet-tanuki.txt	used	configs/setup/kawa-greet; docs/superseded.md (+1)
 configs/setup/greeter/dark/greet-walk.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
-configs/setup/greeter/light/greet-flame0.png	check	its folder is read by tests/engine/test_greeter.sh
-configs/setup/greeter/light/greet-flame1.png	check	its folder is read by tests/engine/test_greeter.sh
+configs/setup/greeter/light/greet-flame0.png	used	waived with its reader in tests/static/unused.waive (s59b)
+configs/setup/greeter/light/greet-flame1.png	used	waived with its reader in tests/static/unused.waive (s59b)
 configs/setup/greeter/light/greet-glass.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/light/greet-lamp.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/light/greet-layout.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/light/greet-marks.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
 configs/setup/greeter/light/greet-opens.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+1)
-configs/setup/greeter/light/greet-pine0.png	check	its folder is read by tests/engine/test_greeter.sh
-configs/setup/greeter/light/greet-pine1.png	check	its folder is read by tests/engine/test_greeter.sh
+configs/setup/greeter/light/greet-pine0.png	used	waived with its reader in tests/static/unused.waive (s59b)
+configs/setup/greeter/light/greet-pine1.png	used	waived with its reader in tests/static/unused.waive (s59b)
 configs/setup/greeter/light/greet-says.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+3)
 configs/setup/greeter/light/greet-scene.png	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/greeter/light/greet-scene.txt (+4)
 configs/setup/greeter/light/greet-scene.txt	used	configs/setup/greeter/dark/greet-scene.txt; configs/setup/kawa-greet (+3)
@@ -805,7 +805,7 @@ docs/build/render/lib/appshot.py	used	docs/build/render/apps.sh
 docs/build/render/lib/clip-sample.png	used	docs/build/render/stubs/cliphist
 docs/build/render/lib/curl-github-archive	used	docs/build/render/README.md; docs/build/render/apps.sh
 docs/build/render/lib/fakebluez.py	used	docs/build/README.md; docs/build/render/README.md (+2)
-docs/build/render/lib/fakeprowlarr.py	check	its folder is read by docs/build/README.md; ruff.toml
+docs/build/render/lib/fakeprowlarr.py	done	deleted (s59b): torrra's stand-in; torrra is gone
 docs/build/render/lib/fakestat.py	used	docs/build/render/README.md; docs/build/render/shoot.sh
 docs/build/render/lib/filechooser.c	used	PACKAGES.md; bin/kawa-pick (+25)
 docs/build/render/lib/imgtool.py	used	docs/build/render/lib/appshot.py; docs/build/render/shoot.sh
@@ -848,9 +848,9 @@ docs/figures/colors.png	used	bin/kawa-bar; bin/kawa-books (+93)
 docs/figures/desktop-dark.png	used	docs/fedokawaii-guide.md; tests/content/test_learn.sh (+2)
 docs/figures/desktop-light.png	used	docs/fedokawaii-guide.md; tools/figures.py (+1)
 docs/figures/drives.png	used	PACKAGES.md; README.md (+85)
-docs/figures/fetch.png	check	its folder is read by bin/kawa-learn; tests/content/test_learn.sh
+docs/figures/fetch.png	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/figures/grub.png	used	docs/build/README.md; tools/figures.py
-docs/figures/icons.png	check	its folder is read by bin/kawa-learn; tests/content/test_learn.sh
+docs/figures/icons.png	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/figures/launcher.png	used	PACKAGES.md; README.md (+133)
 docs/figures/lazygit-commit.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+2)
 docs/figures/lazygit-log.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+2)
@@ -858,15 +858,15 @@ docs/figures/lazygit-stage.png	used	docs/build/render/README.md; docs/build/rend
 docs/figures/lock.png	used	docs/build/render/README.md; docs/build/render/shoot.sh (+6)
 docs/figures/menu-change.png	used	docs/build/render/README.md; docs/build/render/shoot.sh (+2)
 docs/figures/menu-drives.png	used	docs/build/render/README.md; docs/build/render/shoot.sh (+2)
-docs/figures/menus.png	check	its folder is read by bin/kawa-learn; tests/content/test_learn.sh
-docs/figures/notes.png	check	its folder is read by bin/kawa-learn; tests/content/test_learn.sh
+docs/figures/menus.png	used	waived with its reader in tests/static/unused.waive (s59b)
+docs/figures/notes.png	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/figures/nvim-grep.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+2)
 docs/figures/nvim-lsp.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+3)
 docs/figures/nvim-picker.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+2)
 docs/figures/nvim-split.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+3)
 docs/figures/nvim-whichkey.png	used	docs/build/render/README.md; docs/build/render/apps.sh (+2)
 docs/figures/osd.png	used	tools/figures.py
-docs/figures/pack.png	check	its folder is read by bin/kawa-learn; tests/content/test_learn.sh
+docs/figures/pack.png	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/figures/packsheet.png	used	docs/fedokawaii-guide.md; tools/figures.py
 docs/figures/pointers.png	used	PACKAGES.md; README.md (+29)
 docs/figures/system.png	used	CLAUDE.md; PACKAGES.md (+419)
@@ -1081,20 +1081,20 @@ docs/projects/bookshelf/pyproject.toml	used	configs/home/.config/lazygit/config.
 docs/projects/bookshelf/schema.sql	used	configs/home/.local/lib/fedokawaii/kawa-torrents/prowlarr.py; configs/setup/kawa-fixer (+13)
 docs/projects/bookshelf/seed.sql	used	docs/projects/bookshelf/README.md; docs/projects/bookshelf/tests/test_bookshelf.py
 docs/projects/bookshelf/tests/__init__.py	used	bin/kawa-learn; bin/kawa-panel (+64)
-docs/projects/bookshelf/tests/test_bookshelf.py	check	found by convention (pytest/cargo test discovery or a fixture dir): s59b confirms
+docs/projects/bookshelf/tests/test_bookshelf.py	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/projects/captures/.gitignore	used	configs/home/.bashrc.d/fedokawaii.sh; docs/fedokawaii-guide.md (+9)
 docs/projects/captures/LICENSE	used	configs/setup/kawa-fixer; docs/lessons/wip/proj-bookshelf.md (+20)
 docs/projects/captures/README.md	used	CLAUDE.md; README.md (+50)
 docs/projects/captures/captures/__init__.py	used	bin/kawa-learn; bin/kawa-panel (+64)
 docs/projects/captures/captures/__main__.py	used	bin/kawa-chess; bin/kawa-downloads (+99)
 docs/projects/captures/captures/cli.py	used	tests/static/test_notices.sh
-docs/projects/captures/captures/dupes.py	check	found by convention (pytest/cargo test discovery or a fixture dir): s59b confirms
+docs/projects/captures/captures/dupes.py	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/projects/captures/captures/naming.py	used	bin/kawa-clip; bin/kawa-quick (+35)
 docs/projects/captures/captures/organise.py	used	docs/fedokawaii-guide.md; docs/projects/captures/README.md (+2)
 docs/projects/captures/docs/screenshot.png	used	CLAUDE.md; PACKAGES.md (+73)
 docs/projects/captures/pyproject.toml	used	configs/home/.config/lazygit/config.yml; configs/home/.config/nvim/lua/config/lsp.lua (+1)
 docs/projects/captures/tests/__init__.py	used	bin/kawa-learn; bin/kawa-panel (+64)
-docs/projects/captures/tests/test_captures.py	check	found by convention (pytest/cargo test discovery or a fixture dir): s59b confirms
+docs/projects/captures/tests/test_captures.py	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/projects/dupefind/.gitignore	used	configs/home/.bashrc.d/fedokawaii.sh; docs/fedokawaii-guide.md (+9)
 docs/projects/dupefind/Cargo.toml	used	configs/home/.config/lazygit/config.yml; configs/home/.config/nvim/lua/config/lsp.lua (+2)
 docs/projects/dupefind/LICENSE	used	configs/setup/kawa-fixer; docs/lessons/wip/proj-bookshelf.md (+20)
@@ -1103,7 +1103,7 @@ docs/projects/dupefind/bench.sh	used	docs/projects/dupefind/README.md
 docs/projects/dupefind/docs/screenshot.png	used	CLAUDE.md; PACKAGES.md (+73)
 docs/projects/dupefind/src/lib.rs	used	src/yazi/yazi.patch
 docs/projects/dupefind/src/main.rs	used	docs/fedokawaii-guide.md; docs/lessons/wip/proj-dupefind.md (+4)
-docs/projects/dupefind/tests/find.rs	check	found by convention (pytest/cargo test discovery or a fixture dir): s59b confirms
+docs/projects/dupefind/tests/find.rs	used	waived with its reader in tests/static/unused.waive (s59b)
 docs/projects/site/.gitignore	used	configs/home/.bashrc.d/fedokawaii.sh; docs/fedokawaii-guide.md (+9)
 docs/projects/site/LICENSE	used	configs/setup/kawa-fixer; docs/lessons/wip/proj-bookshelf.md (+20)
 docs/projects/site/README.md	used	CLAUDE.md; README.md (+50)
@@ -1132,10 +1132,10 @@ docs/projects/tui/habits/app.py	used	bin/kawa-chess; configs/home/.config/fedoka
 docs/projects/tui/habits/store.py	used	configs/home/.local/lib/fedokawaii/kawatype/store.py; tests/static/atomicwrite.waive
 docs/projects/tui/tests/__init__.py	used	bin/kawa-learn; bin/kawa-panel (+64)
 docs/projects/tui/tests/test_habits.py	used	docs/lessons/wip/proj-habits.md
-docs/repo-structure.md	check	its folder is read by CLAUDE.md; README.md
+docs/repo-structure.md	done	moved to .claude/notes/r28-repo-structure.md (s59b): a round plan
 docs/research/ai-failure-modes.md	used	tests/static/flagaudit.py; tests/static/test_atomicwrite.sh (+3)
 docs/research/learning-sources.md	used	docs/lesson-standard.md; docs/lua-track.md (+3)
-docs/research/learning-tui.md	check	its folder is read by docs/lesson-standard.md; docs/lua-track.md
+docs/research/learning-tui.md	used	used (s59b): named in docs/lesson-standard.md
 docs/research/learning-wording.md	used	docs/plans/next-learning.md; tests/content/test_lesson_wording.sh (+1)
 docs/software-facts.md	used	tests/installer/test_torture.sh; tools/check-packages (+1)
 docs/superseded.md	used	tests/static/test_superseded.sh; tools/regress/README.md
@@ -1210,7 +1210,7 @@ tests/content/fake_stockfish.py	used	tests/content/chess_lib.py; tests/content/t
 tests/content/fixtures/lessons/days.tsv	used	configs/setup/fedokawaii; docs/lessons/syllabus.tsv (+8)
 tests/content/fixtures/lessons/first-print.md	used	docs/lessons/days.tsv; docs/lessons/first-print.md (+10)
 tests/content/fixtures/lessons/keeping-it-well-and-why-a-long-name-wraps.md	used	tests/content/fixtures/lessons/days.tsv; tests/content/test_learn.sh
-tests/content/fixtures/lessons/loops.md	check	its folder is read by tests/content/test_learn.sh; tools/regress/learn-grid.sh
+tests/content/fixtures/lessons/loops.md	used	waived with its reader in tests/static/unused.waive (s59b)
 tests/content/fixtures/lessons/names.md	used	tests/content/test_learn.sh
 tests/content/fixtures/lessons/the-keys.md	used	tests/content/fixtures/lessons/days.tsv; tests/content/test_learn.sh
 tests/content/fixtures/lessons/the-panel.md	used	tests/content/fixtures/lessons/days.tsv; tests/content/fixtures/lessons/first-print.md (+2)
@@ -1268,7 +1268,7 @@ tests/drives/fake_lsblk.py	used	tests/drives/test_drives.sh
 tests/drives/fixtures/disks.json	used	tests/drives/test_drives.sh
 tests/drives/fixtures/losetup.json	used	bin/kawa-drives; tests/drives/test_drives.sh (+2)
 tests/drives/test_drives.sh	used	tests/run.sh area
-tests/engine/fixtures/pins.py	check	found by convention (pytest/cargo test discovery or a fixture dir): s59b confirms
+tests/engine/fixtures/pins.py	done	deleted (s59b): nothing calls it
 tests/engine/lib.sh	used	configs/setup/kawa-fixer; docs/build/render/lib/fakeprowlarr.py (+214)
 tests/engine/test_cand_check.sh	used	tests/run.sh area
 tests/engine/test_configs.sh	used	tests/run.sh area
@@ -1548,13 +1548,13 @@ tests/status/fixtures/pw-owner.json	used	tests/status/test_audio.sh
 tests/status/fixtures/pw.json	used	tests/status/lib.sh; tests/status/test_audio.sh (+1)
 tests/status/fixtures/randr/1080p144.json	used	tests/status/test_brightness.sh; tests/status/test_display.sh
 tests/status/fixtures/randr/1440p165.json	used	tests/status/test_display.sh
-tests/status/fixtures/randr/edp.json	check	its folder is read by tests/status/test_brightness.sh; tests/status/test_display.sh
-tests/status/fixtures/randr/g240.json	check	its folder is read by tests/status/test_brightness.sh; tests/status/test_display.sh
+tests/status/fixtures/randr/edp.json	used	waived with its reader in tests/static/unused.waive (s59b)
+tests/status/fixtures/randr/g240.json	used	waived with its reader in tests/static/unused.waive (s59b)
 tests/status/fixtures/randr/noedid.json	used	tests/status/test_display.sh
-tests/status/fixtures/randr/off.json	check	its folder is read by tests/status/test_brightness.sh; tests/status/test_display.sh
-tests/status/fixtures/randr/three.json	check	its folder is read by tests/status/test_brightness.sh; tests/status/test_display.sh
-tests/status/fixtures/randr/tv4k.json	check	its folder is read by tests/status/test_brightness.sh; tests/status/test_display.sh
-tests/status/fixtures/randr/two.json	check	its folder is read by tests/status/test_brightness.sh; tests/status/test_display.sh
+tests/status/fixtures/randr/off.json	used	waived with its reader in tests/static/unused.waive (s59b)
+tests/status/fixtures/randr/three.json	used	waived with its reader in tests/static/unused.waive (s59b)
+tests/status/fixtures/randr/tv4k.json	used	waived with its reader in tests/static/unused.waive (s59b)
+tests/status/fixtures/randr/two.json	used	waived with its reader in tests/static/unused.waive (s59b)
 tests/status/lib.sh	used	configs/setup/kawa-fixer; docs/build/render/lib/fakeprowlarr.py (+214)
 tests/status/test_audio.sh	used	tests/run.sh area
 tests/status/test_brightness.sh	used	tests/run.sh area
@@ -1584,10 +1584,10 @@ tools/README-tools.md	used	docs/repo-structure.md
 tools/anim-check.sh	used	tools/motion-review.sh; tools/regress/anim.sh (+1)
 tools/apps-review-measure.py	used	tools/README-tools.md; tools/apps-review.sh
 tools/apps-review.sh	used	tests/static/test_nolearnbrowser.sh; tools/README-tools.md (+1)
-tools/art-pack.py	used	docs/repo-structure.md
+tools/art-pack.py	done	deleted (s59b): fed design-review's remote page (fk-remote retired)
 tools/asobi-proof.sh	used	configs/setup/asobi/kawa-asobi-world; docs/fedokawaii-guide.md (+5)
 tools/asobi-step.sh	used	tests/installer/test_asobi.sh; tools/README-tools.md
-tools/audit-pads.py	used	docs/repo-structure.md
+tools/audit-pads.py	done	deleted (s59b): T19m's one-off audit
 tools/away.sh	used	docs/performance.md; docs/repo-structure.md (+2)
 tools/bar-zombies.sh	used	tests/static/test_barreload.sh
 tools/boot-messages.py	used	docs/known-messages.md; tests/static/test_tools.sh (+3)
@@ -1612,7 +1612,7 @@ tools/build-typing-inks.py	used	configs/home/.local/lib/fedokawaii/kawatype/art.
 tools/build-typing.py	used	configs/home/.local/lib/fedokawaii/kawatype/art.py; configs/home/.local/lib/fedokawaii/kawatype/glyphs.txt (+5)
 tools/check-chess-lessons.py	used	configs/home/.local/share/fedokawaii/chess/lessons.txt
 tools/check-packages	used	PACKAGES.md; configs/setup/fedokawaii-report (+10)
-tools/chess-gallery.sh	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
+tools/chess-gallery.sh	used	documented in tools/README-tools.md (s59b)
 tools/chess-ladder.py	used	configs/home/.local/lib/fedokawaii/kawa-chess/engine.py; docs/learn/chess/ladder.md
 tools/claude-loop.sh	round	round machinery (T62/S59.1)
 tools/container-trial.sh	used	PACKAGES.md; configs/setup/fedokawaii (+6)
@@ -1626,11 +1626,11 @@ tools/dwl-today.sh	used	tools/README-tools.md; tools/anim-check.sh (+5)
 tools/figures.py	used	art/signs.txt; bin/kawa-bar (+30)
 tools/fixer-bench.py	used	configs/setup/kawa-fixer; tests/installer/test_fixer.sh (+2)
 tools/fixer-frames.sh	used	tools/README-tools.md
-tools/font-specimen.py	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
-tools/font-try.sh	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
+tools/font-specimen.py	done	deleted (s59b): a round font probe, font-try.sh covers it
+tools/font-try.sh	used	documented in tools/README-tools.md (s59b)
 tools/framestat.py	used	docs/performance.md; docs/repo-structure.md (+10)
 tools/gallery.sh	used	configs/home/.local/lib/fedokawaii/kawatype/words.txt; docs/lessons/wip/textual-widgets.md (+6)
-tools/greet-proof.sh	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
+tools/greet-proof.sh	used	documented in tools/README-tools.md (s59b)
 tools/grub-scene.py	used	theme.sh
 tools/helium-policy.py	used	tools/regress/README.md
 tools/hl-dwl.sh	used	lib/manifest.sh; tests/installer/lib.sh (+22)
@@ -1658,10 +1658,10 @@ tools/motion-review.sh	used	tools/design-review.sh
 tools/net-proof.sh	used	docs/fedokawaii-guide.md; docs/repo-structure.md
 tools/nvim-bench.py	used	docs/repo-structure.md; tools/README-tools.md (+2)
 tools/packages.evidence	used	PACKAGES.md; README.md (+91)
-tools/panel-measure.py	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
+tools/panel-measure.py	used	documented in tools/README-tools.md (s59b)
 tools/panel-review.sh	used	tools/panel-measure.py; tools/regress/README.md
 tools/perf-load.sh	used	docs/performance.md
-tools/perf-vm.sh	check	its folder is read by .shellcheckrc; CLAUDE.md
+tools/perf-vm.sh	used	documented in tools/README-tools.md (s59b)
 tools/perf.sh	used	docs/performance.md; src/dwl/dwl.patch (+2)
 tools/picker-pack.py	used	docs/superseded.md; tools/README-tools.md (+1)
 tools/portscan.sh	used	configs/setup/net-allow.list; docs/fedokawaii-guide.md (+2)
@@ -1669,7 +1669,7 @@ tools/prepush.sh	used	docs/repo-structure.md; tests/regress/test_wiring.sh (+3)
 tools/proc-load.py	used	docs/repo-structure.md; tests/static/test_tools.sh
 tools/protocols/virtual-keyboard-unstable-v1.xml	used	tools/lock-tanuki-proof.sh
 tools/protocols/wlr-virtual-pointer-unstable-v1.xml	used	tools/regress/wheel-notch.sh; tools/vpointer.c
-tools/ptytime.py	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
+tools/ptytime.py	done	deleted (s59b): nvim-bench.py's pty answers as foot does
 tools/px.py	used	docs/design-system.md; docs/repo-structure.md (+7)
 tools/ram-check.c	used	docs/repo-structure.md; tools/README-tools.md (+1)
 tools/regress/README.md	used	CLAUDE.md; README.md (+50)
@@ -1761,7 +1761,7 @@ tools/vkbd.c	used	docs/repo-structure.md; tools/README-tools.md (+1)
 tools/vm-clone.sh	used	tools/README-tools.md
 tools/vm-create.sh	used	iso/ks.cfg; tests/engine/test_preflight.sh (+11)
 tools/vm-inject/f45-checks.sh	used	tests/engine/test_preflight.sh; tools/vm-preflight.sh
-tools/vm-inject/fixer-candidate.sh	check	its folder is read by configs/setup/fedokawaii-split; configs/setup/kawa-fixer
+tools/vm-inject/fixer-candidate.sh	used	documented in tools/README-tools.md (s59b)
 tools/vm-inject/lib.sh	used	configs/setup/kawa-fixer; docs/build/render/lib/fakeprowlarr.py (+214)
 tools/vm-inject/overlay-restore.sh	used	tools/vm-inject/run-all.sh
 tools/vm-inject/probation.sh	used	configs/home/.local/lib/fedokawaii/kawatype/passages.txt; configs/home/.local/lib/fedokawaii/kawatype/words.txt (+12)
@@ -1774,7 +1774,7 @@ tools/vm-inject/update-green.sh	used	tools/README-tools.md; tools/regress/README
 tools/vm-iso-test.sh	used	docs/known-messages.md; iso/screens/questions.py (+4)
 tools/vm-preflight.sh	used	lib/update/move.sh; tests/engine/test_preflight.sh (+4)
 tools/vm-restart.sh	used	tools/surfaces.sh; tools/vm-iso-test.sh
-tools/vm-run-back.sh	candidate	only CLAUDE.md/.shellcheckrc name its folder: a round dev tool, s59b deletes it unless a doc needs it
+tools/vm-run-back.sh	done	deleted (s59b): round machinery's reboot test (tools/run)
 tools/vm-run.sh	used	tests/engine/test_preflight.sh; tests/installer/test_vm_tools.sh (+18)
 tools/vm-smoke.sh	used	check.sh; docs/known-messages.md (+8)
 tools/vm-snap.sh	used	tests/engine/test_preflight.sh; tests/installer/test_vm_tools.sh (+18)

@@ -50,7 +50,7 @@ in the page's look may distract:
 - a text column of 88 columns at most (kawa-learn's MEASURE), the theme's soft contrast in both moods
   (never pure black on pure white, no glaring accent);
 - pictures in the theme's muted inks, one idea each, only where they teach; step-by-step pictures
-  advance on a key, never by themselves;
+  advance on a key, never by themselves (how the TUI draws them, and why that library: `docs/research/learning-tui.md`);
 - the dojo rank and streak (sb03) on kawa-learn's own pages (a, r), never in the lesson's way.
 
 ## The learning science it follows
