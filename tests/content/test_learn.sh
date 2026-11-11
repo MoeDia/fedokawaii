@@ -99,6 +99,19 @@ s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait' '0.5' l h n p '!dump' '\x1b' '!du
 out=$(KAWA_LEARN=$TMP/l3 kawa-learn --text 2>&1); has "$out" "a day of its own — day 4 of 4"
 eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4 · next: a day of its own"
 rec 2026-01-02 solo; eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4" "its one lesson finishes the day"
+
+case_ "s60e3: --text: --cols without a number is a usage error (2), under 8 columns laid out at 8, on a terminal with no keyboard (stdin not a tty) it stops after the lesson"
+clean; out=$(kawa-learn --text --cols x 2>&1); rc=$?; eq "$rc" 2; has "$out" "usage: kawa-learn --text"
+eq "$(kawa-learn --text --cols 3 2>&1)" "$(kawa-learn --text --cols 8 2>&1)" "3 columns is not laid out as 8"
+stub less 'cat >/dev/null'
+rc=$(python3 -B -I -c '
+import os, pty, subprocess, sys
+m, s = pty.openpty()
+try:
+    print(subprocess.run(sys.argv[1:], stdin=subprocess.DEVNULL, stdout=s, stderr=s, timeout=20).returncode)
+except subprocess.TimeoutExpired:
+    print("hung")' kawa-learn --text)
+eq "$rc" 0 "no keyboard: $rc"
 case_ "a lesson by name; none by a wrong name; a record that cannot be read: its bad lines passed over"
 clean; s=$(pty 118x40 --arg names '!wait' '0.5' '!dump' | screens); has "$s" "a name for a value"
 rc 2 kawa-learn nonsense </dev/null
@@ -150,7 +163,7 @@ python3 -B -c '
 import os, sys, tempfile, time
 sys.path.insert(0, sys.argv[1] + "/lib")
 import lessons as l
-assert l.same_answer(" super + u.", "Super+U") and l.same_answer("`Super+U`", "Super+U") and not l.same_answer("", "x") and not l.same_answer("Super+I", "Super+U")
+assert l.same_answer(" super + u.", "Super+U") and l.same_answer("`Super+U`", "Super+U") and not l.same_answer("", "x") and not l.same_answer("", "") and not l.same_answer("` .", "''") and not l.same_answer("Super+I", "Super+U")
 d = tempfile.mkdtemp(); os.mkdir(d + "/f"); l.RUN_SECONDS = 1
 c = {"in": "f", "expect": "a\nb", "exit": 3}
 got = l.run_check({**c, "run": "printf \"a\\nb\\n\"; echo oops >&2; exit 3"}, d); assert got["passed"] and got["err"] == "oops\n", got

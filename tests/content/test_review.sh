@@ -59,4 +59,13 @@ print(r.streak(done, r.read_reviews('$R'), '2026-01-04'), r.streak(done, r.read_
 print(r.rank(done, r.read_reviews('$R')), r.rank({}, []))
 print(r.look_back(done, r.read_reviews('$R'), '2026-01-07'))")
 eq "$out" $'2\n3\n4 4 0\n(\'white belt\', 7) (\'white belt\', 0)\n{\'lessons\': 1, \'right\': 2, \'wrong\': 1, \'days\': 4}' "numbers"
+case_ "s60e3: a day counts once, its wrong answer first (two wrongs one step down, a right after a wrong still back next day); never below step 0"
+out=$(rv "$DECK
+done = {'aa': '2026-01-01'}
+st = lambda rows: (lambda s: (s['step'], s['due']))(r.states(deck, done, rows)['aa#1'])
+rows = [('2026-01-02', 'aa#1', True), ('2026-01-05', 'aa#1', True)]
+print(st(rows + [('2026-01-12', 'aa#1', False), ('2026-01-12', 'aa#1', True)]))
+print(st(rows + [('2026-01-12', 'aa#1', False), ('2026-01-12', 'aa#1', False)]))
+print(st([('2026-01-01', 'aa#1', False), ('2026-01-02', 'aa#1', False), ('2026-01-03', 'aa#1', True)]))")
+eq "$out" $'(1, \'2026-01-13\')\n(1, \'2026-01-13\')\n(1, \'2026-01-06\')' "one answer a day"
 done_

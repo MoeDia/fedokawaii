@@ -68,17 +68,15 @@ def states(deck, done, reviews):
             out[card] = {"step": 0, "last": done[lid]}
     for date, card, right in sorted(reviews):
         s = out.get(card)
-        if s is None or date < s["last"]:
-            continue
-        if right and date > s["last"]:
-            s["step"] += 1
-        elif not right:
-            s["step"] = max(0, s["step"] - 1)
-            s["last"] = date
-            s["wrong"] = True
+        if s is None or date <= s["last"]:     # a day counts once: its first answer (a wrong one sorts first)
             continue
         s["last"] = date
-        s.pop("wrong", None)
+        if right:
+            s["step"] += 1
+            s.pop("wrong", None)
+        else:
+            s["step"] = max(0, s["step"] - 1)
+            s["wrong"] = True
     for s in out.values():
         gap = 1 if s.get("wrong") else STEPS[min(s["step"], len(STEPS) - 1)]
         s["due"] = (day(s["last"]) + datetime.timedelta(days=gap)).isoformat()
@@ -87,10 +85,9 @@ def states(deck, done, reviews):
 
 def due(deck, done, reviews, today, limit=SESSION):
     """the day's review: due cards, the longest overdue first, taken in turn from different lessons
-    (interleaving), at most limit; a card answered today waits for another day"""
+    (interleaving), at most limit; a card answered today is due tomorrow at the soonest, by its schedule"""
     st = states(deck, done, reviews)
-    answered = {c for d, c, _ in reviews if d == today}
-    late = sorted((s["due"], card) for card, s in st.items() if s["due"] <= today and card not in answered)
+    late = sorted((s["due"], card) for card, s in st.items() if s["due"] <= today)
     by_lesson = {}
     for _, card in late:
         by_lesson.setdefault(deck[card][2], []).append(card)
