@@ -461,5 +461,5 @@ they break.
 | r28-s73l | repo private only after the branches are deleted; deadline Wed 11 23:59 | record: an end rule, kept in r28-plan.tsv (s66d) |
 | r28-s105b | the conductor pauses 9 min only after a pass that did not commit, never after one that did | record: a live check of the swapped conductor in ~/.cache/claude-r27.log |
 | r28-s45d | the owner's final-state report exists and its numbers come from git, the plan and this list | record: .claude/notes/r28-s45d-report.md |
-| r28-s60d2b | nss is in RETIRED_PKGS (an old install keeps it user-installed; verify stays green); kawa-learn clears dead writers' learn.at.<pid> strays | tests/installer/test_manifest.sh "nss" and tests/content/test_learn.sh |
+| r28-s60d2b | nss is in RETIRED_PKGS (an old install keeps it user-installed; verify stays green); kawa-learn clears dead writers' learn.at.<pid> strays | record: tests/installer/test_manifest.sh line 47 (has RETIRED_PKGS nss), ledger r28-s60d2b |
 | r28-s73i2 | vm-iso-test.sh create boots with Secure Boot off unless --sb; iso-final.sh passes no --no-sb | record: tools/vm-iso-test.sh usage, ledger r28-s73i2 |
