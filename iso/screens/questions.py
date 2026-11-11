@@ -619,7 +619,7 @@ def write_answers(form):
     g = form.geo
     env = {"FK_USER": f["name"].value, "FK_ZONE": f["zone"].value, "FK_LAYOUT": layout,
            "FK_CITY": g.get("city") or "", "FK_LAT": str(g.get("latitude") or ""),
-           "FK_LON": str(g.get("longitude") or ""), "FK_GEO_ZONE": g.get("time_zone") or ""}
+           "FK_LON": str(g.get("longitude") or ""), "FK_GEO_ZONE": g.get("time_zone") or "", "FK_VOLID": VOLID}
     with open("/tmp/answers.env", "w", encoding="utf-8") as w:
         for k, v in env.items():
             w.write(f"{k}={shell_quote(v)}\n")

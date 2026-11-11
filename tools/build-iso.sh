@@ -78,6 +78,15 @@ say "the toolkit"
 eval "$(sed -n '/^ROUND_ONLY=(/,/)$/p' "$work/src/lib/common.sh")"
 git -C "$repo" archive --format=tar "$commit" -- . "${ROUND_ONLY[@]/#/:(exclude)}" | xz -T1 -6 --check=crc32 >"$work/toolkit.tar.xz"
 
+# ── the pinned release files (lib/upstream.sh pinned_files): on the stick, so an install reaches no GitHub
+say "the pinned release files"
+mkdir -p "$cache/pinned" "$work/pinned"
+while read -r url sum; do
+  fetch "$url" "$cache/pinned/$sum" "$sum"
+  cp --reflink=auto "$cache/pinned/$sum" "$work/pinned/$sum"
+done < <(set +u; source "$work/src/lib/upstream.sh" && pinned_files)
+(($(find "$work/pinned" -type f | wc -l))) || { echo "build-iso: no pinned release file" >&2; exit 1; }
+
 # ── stage 2's files: images/product.img ─────────────────────────────────────
 say "images/product.img"
 p=$work/product/usr/share/fedokawaii-iso
@@ -178,6 +187,7 @@ cp "$work/grub.cfg" "$mine/EFI/BOOT/BOOT.conf"
 cp "$work/grub.cfg" "$mine/boot/grub2/grub.cfg"
 cp "$work/rpm/usr/lib/grub/x86_64-efi/gfxterm_background.mod" "$mine/boot/grub2/x86_64-efi/"
 cp -r "$work/art/grub" "$mine/boot/grub2/themes/fedokawaii"
+cp -r "$work/pinned" "$mine/pinned"
 # (not the three files we replace, nor the BIOS boot image: xorriso writes its boot table into that one)
 { grep -vE '  \./(EFI/BOOT/(grub\.cfg|BOOT\.conf)|boot/grub2/grub\.cfg|images/eltorito\.img)$' "$sums"
   (cd "$mine" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum); } | LC_ALL=C sort -k2 >"$work/fk-sums"
@@ -196,6 +206,7 @@ xorriso -no_rc -indev "$netinst" -outdev "$iso" -boot_image any replay \
   -map "$work/product.img" /images/product.img \
   -map "$work/fedokawaii-boot.img" /images/pxeboot/fedokawaii-boot.img \
   -map "$work/art/grub" /boot/grub2/themes/fedokawaii \
+  -map "$work/pinned" /pinned \
   -map "$work/rpm/usr/lib/grub/x86_64-efi/gfxterm_background.mod" /boot/grub2/x86_64-efi/gfxterm_background.mod \
   -alter_date_r b "=$SOURCE_DATE_EPOCH" / -- \
   >"$work/xorriso.log" 2>&1 || { tail -n 20 "$work/xorriso.log" >&2; exit 1; }

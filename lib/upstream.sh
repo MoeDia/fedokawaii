@@ -100,13 +100,38 @@ record_tag() {   # (every write into the home is the user's own: user_put)
   printf '%s\n' "$2" | user_put 0644 "$(up_state_dir)/$1"
 }
 
-# fetch_pinned URL SHA256 [NAME] → downloaded, checked, unpacked into a fresh dir; sets REL_DIR.
-# A release file that is no archive (bluetui's is the binary itself) is put there as NAME.
-# Returns 1 (nothing installed) when the download fails or its checksum is not the pinned one.
+# The installer stick brings every release file below (tools/build-iso.sh fetches each by its
+# pinned SHA-256; iso/screens/post.sh puts them here, each named by that sum): an install from it
+# reaches no GitHub, and neither does a repair or an update while the pins stay the same. (Super+U's
+# update takes no newer release of these: a pin is a version measured with the desktop, and a newer
+# one comes with the next toolkit — a pin the stick never brought is the one file fetched again.)
+pinned_dir() { echo "${STATE_DIR:-/var/lib/fedokawaii}/pinned"; }
+up_url() { echo "https://github.com/$1/releases/download/$2/$3"; }   # up_url REPO TAG FILE
+# pinned_files — "URL SHA256", one a line: every file fetch_pinned takes (tools/build-iso.sh reads it)
+pinned_files() {
+  local e name repo tag asset sum bins
+  for e in "${UPSTREAM[@]}"; do
+    IFS='|' read -r name repo tag asset sum bins <<<"$e"
+    echo "$(up_url "$repo" "$tag" "$asset") $sum"
+  done
+  echo "$TERM_FACE_URL $TERM_FACE_SUM"
+  echo "$(up_url localsend/localsend "$LOCALSEND_TAG" "$LOCALSEND_ASSET") $LOCALSEND_SHA256"
+  echo "$(up_url stoatchat/for-desktop "$STOAT_TAG" "$STOAT_ASSET") $STOAT_SHA256"
+}
+
+# fetch_pinned URL SHA256 [NAME] → the stick's copy (pinned_dir) or else downloaded, checked,
+# unpacked into a fresh dir; sets REL_DIR. A release file that is no archive (bluetui's is the
+# binary itself) is put there as NAME. Returns 1 (nothing installed) when the download fails or
+# its checksum is not the pinned one.
 fetch_pinned() {
-  local url=$1 want=$2 file
+  local url=$1 want=$2 file copy
   REL_DIR=$(mktemp -d "$KAWA_TMP/rel.XXXXXX"); file="$REL_DIR/${url##*/}"
-  retry 3 10 "${CURL[@]}" -o "$file" "$url" || { log "download failed: $url"; return 1; }
+  copy=$(pinned_dir)/$want
+  if [[ -f $copy ]]; then
+    cp -- "$copy" "$file" || { log "could not read ${copy}"; return 1; }
+  else
+    retry 3 10 "${CURL[@]}" -o "$file" "$url" || { log "download failed: $url"; return 1; }
+  fi
   [[ $(sha256sum "$file" | cut -d' ' -f1) == "$want" ]] \
     || { log "${file##*/}: its SHA-256 is not the pinned one — refused"; return 1; }
   log "verified: ${file##*/}"
@@ -168,7 +193,7 @@ install_upstream_bin() {
     if ((have)); then log "$name $tag — in place"; return 0; fi
     log "$name $tag lacks a library — fetching it again"
   fi
-  fetch_pinned "https://github.com/$repo/releases/download/$tag/$asset" "$sum" "${list[0]}" || return 1
+  fetch_pinned "$(up_url "$repo" "$tag" "$asset")" "$sum" "${list[0]}" || return 1
   for b in "${list[@]}"; do
     src=$(find "$REL_DIR/x" -type f -name "$b" -print -quit)
     [[ -n $src ]] || { log "$b not found inside the $name $tag archive"; return 1; }
@@ -192,7 +217,7 @@ install_localsend() {   # the pinned release, whole, into ~/.local/share/localse
      && [[ -z $(missing_libs "$dir/localsend_app") ]]; then
     log "LocalSend $LOCALSEND_TAG — in place"; return 0
   fi
-  fetch_pinned "https://github.com/localsend/localsend/releases/download/$LOCALSEND_TAG/$LOCALSEND_ASSET" "$LOCALSEND_SHA256" || return 1
+  fetch_pinned "$(up_url localsend/localsend "$LOCALSEND_TAG" "$LOCALSEND_ASSET")" "$LOCALSEND_SHA256" || return 1
   [[ -f $REL_DIR/x/localsend_app ]] || { log "localsend_app not found inside the LocalSend $LOCALSEND_TAG archive"; return 1; }
   libs_for "$REL_DIR/x/localsend_app" || return 1      # (its tray: libayatana-appindicator)
   # the new folder made beside the old one, then put in its place: never half of each
@@ -214,7 +239,7 @@ install_stoat() {   # the pinned release, whole, into ~/.local/share/stoat (your
      && [[ -z $(missing_libs "$dir/$bin") ]]; then
     log "Stoat $STOAT_TAG — in place"; return 0
   fi
-  fetch_pinned "https://github.com/stoatchat/for-desktop/releases/download/$STOAT_TAG/$STOAT_ASSET" "$STOAT_SHA256" || return 1
+  fetch_pinned "$(up_url stoatchat/for-desktop "$STOAT_TAG" "$STOAT_ASSET")" "$STOAT_SHA256" || return 1
   src=$(find "$REL_DIR/x" -type f -name "$bin" -print -quit)
   [[ -n $src ]] || { log "$bin not found inside the Stoat $STOAT_TAG archive"; return 1; }
   libs_for "$src" || return 1

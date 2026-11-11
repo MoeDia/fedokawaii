@@ -295,6 +295,10 @@ lacks "$(grep -n 'source file\|source dev' "$REPO/tools/vm-iso-test.sh")" "/dev/
 case_ "the builder: a file that is not the pinned one is refused"
 has "$(cat "$REPO/tools/build-iso.sh")" 'is not the pinned file'
 has "$(cat "$REPO/tools/build-iso.sh")" 'anaconda.service.d' "Anaconda's second copy never asks again"
+has "$(cat "$REPO/tools/build-iso.sh")" 'pinned_files)' "the pinned release files on the stick (lib/upstream.sh)"
+has "$(cat "$REPO/tools/build-iso.sh")" '-map "$work/pinned" /pinned' "…mapped, and in fk-sums"
+has "$(cat "$REPO/iso/screens/post.sh")" 'cp -r --no-preserve=all /tmp/fk-pinned/pinned "$STATE/pinned"' "…and into the installed system (pinned_dir)"
+has "$(cat "$REPO/iso/screens/questions.py")" '"FK_VOLID": VOLID' "post.sh finds the stick by its name"
 has "$(cat "$REPO/iso/grub.cfg")" 'gfxmode=1920x1080,auto' "no EDID from a firmware: 800x600 otherwise"
 
 case_ "the form drawn (tools/iso-render.py): yubi on the cursor row, its middle on the icon's; a picker opens under the form's head"

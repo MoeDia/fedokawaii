@@ -78,6 +78,20 @@ up "install_upstream_bin $satty"; eq "$RC" 1; [[ ! -e $W$H/.local/bin/satty ]] &
 case_ "a transfer that times out once: the second try installs it"
 back start; fkh fail-curl-satty-x86_64-unknown-linux-gnu.tar.gz 1
 up "install_upstream_bin $satty"; eq "$RC" 0; has "$OUT" "attempt 1/3 failed"; [[ -x $W$H/.local/bin/satty ]] && _ok || _no "not installed"
+case_ "installed from the stick: the release file it brought (pinned_dir, named by its sum), nothing downloaded — offline too"
+back start; fkh net off
+up 'IFS="|" read -r _ _ _ _ s _ <<<"${UPSTREAM[0]}"; printf %s "$s"'; sum=$OUT
+mkdir -p "$W/var/lib/fedokawaii/pinned"; cp "$dl/satty-x86_64-unknown-linux-gnu.tar.gz" "$W/var/lib/fedokawaii/pinned/$sum"
+reset_calls; up "install_upstream_bin $satty"; eq "$RC" 0; not_called curl
+has "$OUT" "verified: satty-x86_64-unknown-linux-gnu.tar.gz"; [[ -x $W$H/.local/bin/satty ]] && _ok || _no "not installed from the stick's copy"
+case_ "…the stick's copy altered: refused (exit 1), nothing installed, and no download in its place"
+back start; mkdir -p "$W/var/lib/fedokawaii/pinned"; { cat "$dl/satty-x86_64-unknown-linux-gnu.tar.gz"; printf x; } >"$W/var/lib/fedokawaii/pinned/$sum"
+reset_calls; up "install_upstream_bin $satty"; eq "$RC" 1; not_called curl
+has "$OUT" "its SHA-256 is not the pinned one — refused"; [[ ! -e $W$H/.local/bin/satty ]] && _ok || _no "an altered copy installed"
+case_ "pinned_files: every release file fetch_pinned takes (tools/build-iso.sh puts each on the stick), a URL and a SHA-256 each"
+up 'pinned_files; echo "${#UPSTREAM[@]}"'; eq "$RC" 0
+n=$(tail -n1 <<<"$OUT"); eq "$(sed '$d' <<<"$OUT" | grep -cE '^https://github\.com/[^ ]+ [0-9a-f]{64}$')" "$((n + 3))" "$OUT"
+eq "$(grep -c 'fetch_pinned "' "$REPO/lib/upstream.sh")" 4 "a new fetch_pinned call needs its line in pinned_files"
 case_ "the release renamed its binary: said, nothing installed (exit 1)"
 back start; up 'e=${UPSTREAM[0]%|*}; install_upstream_bin "$e|satty-gtk"'; eq "$RC" 1
 has "$OUT" "satty-gtk not found inside the satty v0.22.0 archive"

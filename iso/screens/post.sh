@@ -34,6 +34,12 @@ printf '%s\n' "$FK_USER" >"$STATE/user"
 printf '1\n' >"$STATE/phase"      # (and what tells a stick booted again that a disk is taken: questions.py)
 : >"$STATE/with-theme"
 if [[ -s $S/toolkit-release ]]; then cp "$S/toolkit-release" "$STATE/toolkit-release"; fi
+# the pinned release files the stick brought (lib/upstream.sh pinned_dir): setup reaches no GitHub for them
+mkdir -p /tmp/fk-pinned
+mount -o ro "$(blkid -L "$FK_VOLID")" /tmp/fk-pinned
+cp -r --no-preserve=all /tmp/fk-pinned/pinned "$STATE/pinned"
+umount /tmp/fk-pinned
+for f in "$STATE"/pinned/*; do [[ $(sha256sum "$f" | cut -d' ' -f1) == "${f##*/}" ]] || exit 1; done
 
 # the first start's look: the splash in the installed boot image, before theme.sh's turn comes
 mkdir -p "$R/usr/share/plymouth/themes/sumi"
