@@ -44,13 +44,13 @@ as not top tier, with this critique).
 | L16 | Helium: its repository (github.com/imputnet/helium) plus Chrome Help and the Chromium source for what Helium inherits | imputnet (Helium); Google (Chromium) | Helium 0.20.3.1 = Chromium 156 | Helium has no manual of its own; Chrome Help describes Chrome, not Helium | **best available**: Chrome Help is Chromium's own vendor documentation, each Helium difference is checked in Helium's source; the four Helium lessons say so |
 | L17 | uBlock Origin wiki, DuckDuckGo bangs, GitHub Docs (SSH) | the vendors and the author (R. Hill) themselves | uBO 1.75.0; pages of Nov 2026 | none | **kept** |
 | L18 | MDN Web Docs, "An overview of HTTP" (http-basics) | Mozilla and Open Web Docs, edited by named reviewers | Nov 2026 | not the standard | **kept as the reading**, the standard added beside it: RFC 9110, HTTP Semantics (IETF, 2022), which is what the facts are checked against (s61b3) |
-| L19 | the fedokawaii Guide, `src/dwl/config.h`, kawa-fixer, dwl's `config.def.h` (55 + 3 lines) | this project and dwl's authors | r28 / dwl v0.9 | the Guide is our own writing: it is right only where the tests hold it | **kept**: for this desktop's own keys and behaviour the code is the primary source, and S60 re-reads each named key in `config.h` |
+| L19 | the fedokawaii Guide, `src/dwl/config.h`, kawa-fixer, dwl's `config.def.h` (55 + 3 lines) | this project and dwl's authors | r28 / dwl v0.9 | the Guide is our own writing: it is right only where the tests hold it | **kept**: for this desktop's own keys and behaviour the code is the primary source, and S60 re-reads each named key in `config.h`: done 11 Nov 2026 (s60e4b), all 39 Super keys the lessons name are bound there, the nine desk keys through TAGKEYS |
 
 ## 2. Chess
 
 | # | Source | Who, standing | Weaknesses | Verdict |
 |---|---|---|---|---|
-| C1 | FIDE Laws of Chess (handbook.fide.com), the rules, notation (Appendix C), draws | FIDE, the world body | the edition in force must be re-read: S60 records its date | **kept**: the rules in `board.py` cite it (9.2, 5.2.2) |
+| C1 | FIDE Laws of Chess (handbook.fide.com), the rules, notation (Appendix C), draws | FIDE, the world body | the edition in force: the Laws taking effect from 1 January 2023 (approved by the General Assembly 7 Aug 2022), still the newest in the Handbook's E.01 list (handbook.fide.com/chapter/E012023, read 11 Nov 2026, S60 s60e4b) | **kept**: the rules in `board.py` cite it (9.2, 5.2.2); both articles re-read there: 9.2's third occurrence of the same position with the en passant condition (9.2.3), 5.2.2's position where neither player can checkmate |
 | C2 | Y. Seirawan, *Winning Chess* series (Microsoft Press, later Everyman) | grandmaster, four-time US champion | read through publisher and catalogue pages only (D28 to D31), not the book | **kept as the order of topics**; every fact taught is a rule or an engine-checked position, never a quote |
 | C3 | J. Silman, *Silman's Complete Endgame Course* (Silman-James, 2007) | international master, chess author | as C2 (D32, D33: the Library of Congress contents) | **kept**, as C2 |
 | C4 | R. Brunia, C. van Wijgerden, the Steps Method (stappenmethode.nl) | Dutch federation trainers; the national method of the Netherlands | read from the method's own site and a sample of the trainer's handbook | **kept** |
@@ -60,7 +60,7 @@ as not top tier, with this critique).
 | C7 | Lichess puzzle database (database.lichess.org), the puzzle bank | lichess.org; every puzzle generated and verified by Stockfish, then voted on | positions are engine-made, themes are machine tags | **kept** as data (CC0, recorded in SOURCES B1 on 4 Nov), bundled |
 | C8 | Stockfish docs and source (A1 to A7), Stockfish 19 | the Stockfish team | none for the engine's options | **kept** for the levels (`ladder.md`), measured here, not quoted |
 | C9 | chess.com help pages, forums, TalkChess, lichess forums, blogs (A13 to A17, C1 to C19, D13, D17, D35 to D37, F1) | vendors, users, marketing | not traceable to a named expert, or marketing | **rejected** as sources: they appear only in the research digest as background; nothing taught rests on them (`ladder.md` cites only A4 and C6, the latter only to say chess.com's ratings cannot be converted) |
-| C10 | Wikipedia (D27, D30, E10) | anonymous editors | not traceable to a named expert | **rejected**: E10's four stages are re-sourced to de Groot, *Thought and Choice in Chess* (1965/1978) when S60 re-checks them |
+| C10 | Wikipedia (D27, D30, E10) | anonymous editors | not traceable to a named expert | **rejected**: E10's four stages re-sourced by S60 (s60e4b, 11 Nov 2026) to de Groot, *Thought and Choice in Chess*, 2nd ed. 1978 (Mouton; reissued by Amsterdam University Press), read in the book itself: the four Phases of orientation, exploration, investigation and proof (Section 52, p. 269), and "the depth of calculation cannot be the prime distinguishing characteristic between the grandmaster and the expert player" (p. 319); the candidate-moves lesson holds as written |
 | C11 | peer-reviewed chess and learning studies (E1 to E9, E11 to E23) | named researchers, peer-reviewed journals | some read from abstracts only (as SOURCES.md says) | **kept**; only what the abstract or the read pages state is used |
 
 ## 3. Typing
@@ -82,7 +82,7 @@ as not top tier, with this critique).
 | Sweller & Cooper 1985 (*Cognition and Instruction*); Renkl & Atkinson 2003 (*Educational Psychologist*) | peer-reviewed: worked examples, fading | **kept** |
 | Roediger & Karpicke 2006 (*Psychological Science*) | peer-reviewed: retrieval practice | **kept** |
 | Cepeda et al. 2006 (*Psychological Bulletin*), 2008 (*Psychological Science*) | a peer-reviewed meta-analysis and study: spacing | **kept** |
-| Mayer, *Multimedia Learning* (Cambridge University Press) | the theory's own author, from his peer-reviewed experiments | **kept**; S60 records the newest edition |
+| Mayer, *Multimedia Learning* (Cambridge University Press) | the theory's own author, from his peer-reviewed experiments | **kept**; the newest edition is the 3rd (Cambridge University Press 2020; ISBN 9781107187504 hardback, 9781316638088 paperback), marked "current edition" at cambridge.org/highereducation/books/multimedia-learning/FB7E79A165D24D47CEACEB4D2C426ECD (read 11 Nov 2026, S60 s60e4b) |
 | Rohrer & Taylor 2007 (*Instructional Science*) | peer-reviewed: interleaving | **kept** |
 
 ## What follows from it (plan rows)
