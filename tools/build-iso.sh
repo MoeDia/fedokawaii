@@ -23,7 +23,7 @@ while (($#)); do
     *) echo "build-iso: unknown option $1" >&2; exit 2 ;;
   esac
 done
-for t in xorriso mcopy mdir cpio xz git curl rpm2cpio python3 sha256sum; do
+for t in xorriso mcopy mdir cpio xz git curl rpm2cpio python3 sha256sum cargo zstd; do
   command -v "$t" >/dev/null || { echo "build-iso: $t is missing" >&2; exit 1; }
 done
 # shellcheck source=iso/inputs.sh
@@ -108,6 +108,24 @@ while read -r name url ref; do
   cp --reflink=auto "$b" "$work/pinned-git/$name.bundle"
 done < <(set +u; source "$work/fedokawaii.conf" && source "$work/src/lib/upstream.sh" && pinned_repos)
 (($(find "$work/pinned-git" -type f | wc -l) == 6)) || { echo "build-iso: a pinned git source is missing" >&2; exit 1; }
+# ── yazi's crates (lib/upstream.sh YAZI_CRATES_SHA256): crates.io's and its ratatui fork on GitHub,
+# vendored at YAZI_COMMIT with cargo's own source replacement, so its build reaches neither; made the
+# same bytes each time (a sorted tar, no times or owners, zstd on one thread), refused if not the pin
+say "yazi's crates"
+crates=$(set +u; source "$work/src/lib/upstream.sh" && echo "$YAZI_CRATES_SHA256")
+c=$cache/crates/yazi-$crates.tar.zst
+if [[ ! -s $c ]]; then
+  y=$work/yazi-crates
+  git clone -q --branch "$(set +u; source "$work/fedokawaii.conf" && echo "$YAZI_TAG")" "$cache/git/yazi.git" "$y"
+  mkdir -p "$y/.cargo" "$cache/crates"
+  (cd "$y" && CARGO_HOME=$work/cargo-home cargo vendor --locked --versioned-dirs vendor >.cargo/config.toml 2>"$work/vendor.log") \
+    || { tail -n5 "$work/vendor.log" >&2; exit 1; }   # (its config on stdout: not with -q, which drops it)
+  tar -C "$y" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --format=gnu \
+    -cf - .cargo/config.toml vendor | zstd -q -T1 -12 >"$c.part"
+  mv "$c.part" "$c"; rm -rf "$y" "$work/cargo-home"
+fi
+[[ $(sha256sum "$c" | cut -d' ' -f1) == "$crates" ]] || { echo "build-iso: yazi's crates are not the pinned bytes (sha256)" >&2; rm -f "$c"; exit 1; }
+cp --reflink=auto "$c" "$work/pinned/$crates"
 
 # ── stage 2's files: images/product.img ─────────────────────────────────────
 say "images/product.img"

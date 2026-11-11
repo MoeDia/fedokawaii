@@ -1733,7 +1733,7 @@ yazi_current() {   # built at YAZI_TAG with the patch, and runs
 }
 yazi_fail() { as_user rm -rf -- "$1"; die "$2"; }   # yazi_fail CHECKOUT WORDS — said, and no checkout left behind (with its target, up to 2 GB)
 build_yazi() {
-  local src=$TARGET_HOME/.local/src/yazi built jobs mem from
+  local src=$TARGET_HOME/.local/src/yazi built jobs mem from crates
   [[ ${YAZI_TAG:-} =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ && ${YAZI_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] \
     || die "fedokawaii.conf: YAZI_TAG must look like v26.9.1, YAZI_COMMIT be its 40-character commit"
   command -v cargo >/dev/null || die "cargo is missing (lib/manifest.sh, PKG_BUILD) — update installs it"
@@ -1744,10 +1744,16 @@ build_yazi() {
   [[ $(as_user git -C "$src" rev-parse "$YAZI_TAG^{commit}") == "$YAZI_COMMIT" ]] \
     || yazi_fail "$src" "yazi's tag $YAZI_TAG does not point at the pinned commit $YAZI_COMMIT — refusing to build"
   as_user git -C "$src" apply - <"$REPO_DIR/src/yazi/yazi.patch" || yazi_fail "$src" "src/yazi/yazi.patch does not apply to yazi $YAZI_TAG"
-  # (crates.io, as the clone: a network that drops is tried again, not a failed build)
-  # shellcheck disable=SC2016  # (the inner shell's words)
-  retry 3 10 as_user env CARGO_HOME="$src/.cargo" bash -c 'cd "$1" && cargo fetch --locked' _ "$src" >>"$LOG_FILE" 2>&1 \
-    || yazi_fail "$src" "could not fetch yazi's crates (the last lines of $LOG_FILE say why)"
+  crates=$(pinned_dir)/$YAZI_CRATES_SHA256
+  if [[ -f $crates ]]; then   # (the stick's crates and cargo's source replacement: no crates.io, no GitHub)
+    [[ $(sha256sum "$crates" | cut -d' ' -f1) == "$YAZI_CRATES_SHA256" ]] || yazi_fail "$src" "$crates is not yazi's pinned crates (sha256)"
+    as_user tar -C "$src" --zstd -xf "$crates" .cargo/config.toml vendor || yazi_fail "$src" "could not unpack yazi's crates ($crates)"
+  else
+    # (crates.io, as the clone: a network that drops is tried again, not a failed build)
+    # shellcheck disable=SC2016  # (the inner shell's words)
+    retry 3 10 as_user env CARGO_HOME="$src/.cargo" bash -c 'cd "$1" && cargo fetch --locked' _ "$src" >>"$LOG_FILE" 2>&1 \
+      || yazi_fail "$src" "could not fetch yazi's crates (the last lines of $LOG_FILE say why)"
+  fi
   jobs=$(nproc 2>/dev/null) || jobs=1
   mem=$(awk '/^MemAvailable:/ { print int($2 / 1024 / 1536) }' /proc/meminfo 2>/dev/null)   # (1.5 GB a job, at worst)
   [[ $mem =~ ^[0-9]+$ ]] && ((mem < jobs)) && jobs=$mem

@@ -126,6 +126,10 @@ pinned_files() {
 TFC_REPO=https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser.git
 MAKO_REPO=https://github.com/emersion/mako.git
 YAZI_REPO=https://github.com/sxyazi/yazi.git
+# yazi's crates, crates.io's and its ratatui fork's on GitHub: one tar.zst of `cargo vendor --locked
+# --versioned-dirs` at YAZI_COMMIT and its .cargo/config.toml (tools/build-iso.sh makes it, the same
+# bytes each time, and refuses any other sum), in pinned_dir by this sum; a new YAZI_COMMIT, a new sum
+YAZI_CRATES_SHA256=436f47e690c4c486dbbe673437023bceff7c690553fcd092d0e0d07000e7c904
 BLESH_CONTRIB_REPO=https://github.com/akinomyoga/blesh-contrib.git
 # pinned_repos — "NAME URL REF", one a line: every bundle pinned_git reads (tools/build-iso.sh makes
 # each: a tag, or the commit for ble.sh, whose contrib/ submodule comes at the commit ble.sh names)
@@ -150,6 +154,7 @@ pinned_all_here() {
   local url sum name rest
   while IFS=" " read -r url sum; do [[ -f $(pinned_dir)/$sum ]] || return 1; done < <(pinned_files)
   while IFS=" " read -r name rest; do [[ -f $(pinned_dir)-git/$name.bundle ]] || return 1; done < <(pinned_repos)
+  [[ -f $(pinned_dir)/$YAZI_CRATES_SHA256 ]]   # (its ratatui comes from GitHub too)
 }
 
 # fetch_pinned URL SHA256 [NAME] → the stick's copy (pinned_dir) or else downloaded, checked,

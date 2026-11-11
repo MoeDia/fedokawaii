@@ -106,6 +106,16 @@ case_ "…crates that cannot be fetched: three tries, said, no build, its checko
 back built; echo stale >"$YREC"; fkh fail-cargo 3; reset_calls
 tk --update; has "$OUT" "could not fetch yazi's crates"; eq "$(grep -c 'cargo\] fetch --locked' "$CALLS")" 3 "three tries"; not_called 'cargo\] build'
 [[ ! -e $W/home/fkuser/.local/src/yazi ]] && _ok || _no "the checkout left behind"
+case_ "…crates from the stick (pinned_dir, YAZI_CRATES_SHA256): unpacked, cargo's source replacement with them, nothing fetched; other bytes under its name refused"
+mkdir -p "$TMP/cr/.cargo" "$TMP/cr/vendor/a-1.0"; echo '[source.crates-io]' >"$TMP/cr/.cargo/config.toml"; : >"$TMP/cr/vendor/a-1.0/lib.rs"
+tar -C "$TMP/cr" --zstd -cf "$TMP/cr.tar.zst" .cargo/config.toml vendor; CS=$(sha256sum "$TMP/cr.tar.zst" | cut -d' ' -f1)
+back built; echo stale >"$YREC"; fk_plain sed -i "s/^YAZI_CRATES_SHA256=.*/YAZI_CRATES_SHA256=$CS/" "$W$TK/lib/upstream.sh"
+fk_plain install -D -m 644 "$TMP/cr.tar.zst" "$W/var/lib/fedokawaii/pinned/$CS"; reset_calls
+tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '|')"; not_called 'cargo\] fetch'; called 'cargo\] build --release --locked -p yazi-fm'
+[[ $(cat "$YREC") != stale ]] && _ok || _no "not recorded as built"
+back built; echo stale >"$YREC"; fk_plain sed -i "s/^YAZI_CRATES_SHA256=.*/YAZI_CRATES_SHA256=$CS/" "$W$TK/lib/upstream.sh"
+echo other >"$TMP/cr.other"; fk_plain install -D -m 644 "$TMP/cr.other" "$W/var/lib/fedokawaii/pinned/$CS"; reset_calls
+tk --update; has "$OUT" "is not yazi's pinned crates (sha256)"; not_called 'cargo\] '; eq "$(cat "$YREC")" stale "not recorded as built"
 case_ "a machine where lpf built Spotify's app: verify says so; the update hands lpf, the recipe and the app to dnf's clean-up, then takes lpf's account and folder"
 back built; fk bash -c '. /usr/local/bin/_lib.sh; fake_lpf_era'
 fkrun bash "$TK/verify.sh"; has "$OUT" "lpf and Spotify's old app are still installed"
