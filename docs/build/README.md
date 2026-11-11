@@ -15,10 +15,9 @@ installs them and captured to the pixel — nothing is a mock-up.
 | `render/README.md` | the render kit in detail: what is real, what stands in, every output file |
 | `render/lib/`, `render/stubs/` | small helpers and stand-ins for hardware the sandbox lacks (Bluetooth, DDC/CI, a player, a monitor list; `lib/fakebluez.py` answers as BlueZ for bluetui) |
 
-## Where it ran
+## Running it
 
-The kit was written for the sandbox it was made in (Ubuntu, no GPU, no monitor) and is kept as it ran
-there: paths at the top of each script point into that sandbox's scratch folder (`S=…`), and
+Paths at the top of each script point into a scratch folder (`S=…`), and
 `render/stubs/` expects an fzf 0.74 binary beside the scripts (not kept here: 5 MB). To run elsewhere,
 set those paths, build the stack once (`sudo render/build.sh`), then:
 

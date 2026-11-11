@@ -21,14 +21,14 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
-| the lock (LK-2 "dmg", his pick S35; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a red-less torii, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, torii, pines and lanterns, no stars |
-| the lock's wallpaper (S85, final: changed only on his word; `build-lk2.py` paper()) | deep lacquer: the ground `181715` at the edges, lifted OKLab L +.018 to the middle by a soft round vignette, a fine brushed grain (sd .0024 L, under 2 % peak to peak); the frame `2d251e` stands 1.18:1 above it, its lit bevel 1.59:1 | warm washi: the ground `e8e3c2` lifted +.022 to the middle, a grain and 260 faint fibres (±.007 L); the frame `36382e` 9.3:1 |
+| the lock (LK-2 "dmg"; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a red-less torii, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, torii, pines and lanterns, no stars |
+| the lock's wallpaper (`build-lk2.py` paper()) | deep lacquer: the ground `181715` at the edges, lifted OKLab L +.018 to the middle by a soft round vignette, a fine brushed grain (sd .0024 L, under 2 % peak to peak); the frame `2d251e` stands 1.18:1 above it, its lit bevel 1.59:1 | warm washi: the ground `e8e3c2` lifted +.022 to the middle, a grain and 260 faint fibres (±.007 L); the frame `36382e` 9.3:1 |
 | its words | the tanuki's line in his box: "Who goes there?" | the same |
-| the ISO's tanuki (S57.2, 11 Nov: the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py; the samurai went, s57e) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
-| the ISO's castle (owner, 6 Nov, once one of the lock's 8 maps; tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py; the other 7 went with the old lock, r28 sa31b2c) | shiro, the castle at night, its catacombs under the hill | — |
-| the typing lesson (S91, S92, owner 10 Nov: no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
-| the chess board and men (S91, owner 10 Nov: retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI (1 × on squares of 40 and 80, 2 × on 120), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
-| the head (fetch, the browser's new tab; S96, S97: the bar's skull, art/icons.txt `@skull`; the boot splash (×20, red past the half) and the installer's crest (×14) draw the same skull) | the skull (S100: classic, filled, its sockets holes), `accent_text`; fetch draws it in vermilion `eb5324` | the same skull in the light's `accent_text` |
+| the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
+| the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
+| the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
+| the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI (1 × on squares of 40 and 80, 2 × on 120), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
+| the head (fetch, the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash (×20, red past the half) and the installer's crest (×14) draw the same skull) | the skull (classic, filled, its sockets holes), `accent_text`; fetch draws it in vermilion `eb5324` | the same skull in the light's `accent_text` |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -59,18 +59,18 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
 | `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: a heading's icon, the day's kanji, the date's slashes, US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
-| `select` | `181715` ground (no band) | `e8e3c2` ground (no band) | what is selected (§4): NO band — it is the ground itself; the cursor changes colour (`text_on_select`), it does not fill (the owner, 7 Nov 17:35) |
+| `select` | `181715` ground (no band) | `e8e3c2` ground (no band) | what is selected (§4): NO band — it is the ground itself; the cursor changes colour (`text_on_select`), it does not fill |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
 | `select_edge` | `eb5324` | `a84222` | … yubi, the cursor's pointer in the gutter left of the row (the panels; a terminal list: its 2 px edge): the seal's red |
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `713724` a84222 → 121b1b 0.35 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground (APCA Lc 60) |
-| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there) (the prompt's seal until S97): the lacquer (漆), one in both moods |
+| `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there): the lacquer (漆), one in both moods |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you (a meter's gold and indigo: `hp*`, §4 Meter) |
 | `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a meter's segments over 80 % |
 | `gold` | `c5a56e` Isabella Color | `e2b540` Yellow Ocher | metal and leaf in art only (rod caps, a halo, a demon's eyes, the torches' brass) — never words |
 | `lit` | `e7cfa1` | `122625` | an inverted chip's fill: the editor's selection, a TUI's marked items |
 | `lit_text` | `181715` | `f8f3d8` | ink on `lit` |
-| `paper_folder` | `fdbf68` Cream Yellow | `fdbf68` Cream Yellow | a finger's colour in the typing game (Wada's combination #300, the same in both moods; the prompt's papers until S87.4: §7) |
+| `paper_folder` | `fdbf68` Cream Yellow | `fdbf68` Cream Yellow | a finger's colour in the typing game (Wada's combination #300, the same in both moods) |
 | `paper_git` | `b5decc` Turquoise Green | `b5decc` Turquoise Green | a finger's colour in the typing game |
 | `paper_time` | `78cdd0` Calamine Blue | `78cdd0` Calamine Blue | a finger's colour in the typing game |
 | `tile` | `25201a` | `f9f5de` | the bar's paper (§8) |
@@ -100,7 +100,7 @@ muted or faint ones; in the light mood it is a step lighter than the frames' `ed
 .claude/notes/design-research.md rule 14 (APCA in a Nutshell). APCA ties Lc 75 to 16 px at weight
 500 or 14 px at 700; we hold 14 px Sumi UI at regular weight to it because a pixel face draws every
 stem one whole pixel at full coverage, with no smoothing to thin it — it reads as a heavier weight
-does (T19m (b) 1, 1 Nov).
+does.
 
 The steps, so the order reads at a glance: each word ink ≥ 15 Lc below the one above it on the
 ground — dark: strong 94 · text 78 · muted 63 · faint 34; light: text 86 · muted 64 · faint 43, with
@@ -190,13 +190,13 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
   16 px down, capitals on rows 4–15 (their middle the line's); foot draws box drawing itself,
   so `─` is one pixel on the line's row 10, the same row as a panel's rule (§4).
   Chosen over Iosevka, JetBrains Mono, Maple, Commit Mono and Monaspace by render trials
-  (`.claude/notes/r28-font.md`): the only one with the 8 × 20 cell, Japanese and the Nerd glyphs
+ : the only one with the 8 × 20 cell, Japanese and the Nerd glyphs
   in one stable file.
 - **Other people's apps** keep a reading face, not ours: Noto Sans (GTK and Qt apps, mpv's
   subtitles, imv's overlay, satty's text) and UDEV Gothic NF for their monospace, set once in
   `configs/home/.config/fontconfig/fonts.conf`, dconf and qt6ct. Sumi UI and Sumi Term belong to
   the desktop's own surfaces (bar, menus, notices, lock, greeter, terminal); an app never gets Sumi
-  UI, and a desktop surface never gets Noto Sans (audit s57g, 11 Nov 2026: no stray either way).
+  UI, and a desktop surface never gets Noto Sans.
 - No scaling anywhere at 1080p: dwl's monitors at scale 1; nothing sets GDK_SCALE,
   GDK_DPI_SCALE, QT_SCALE_FACTOR or Xft.dpi — sizes are the pixels written here.
 - Words are lower case (proper names keep theirs: Fedora, Bluetooth, LG ULTRAGEAR).
@@ -221,7 +221,7 @@ screen and the bar's paper share one rhythm.
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
 | emblem | 16 × 16 | — | the bar's torii and workspace stamp (glyphs) |
-| face | 16 × 16 | — | quick settings' mark on the bar's end tile (S96, the owner 11 Nov; S91.3's rules): his pick, the cracked skull (S100–S102, ref/skull-narrow-jaw.png), Sumi Icons Bar's face (art/icons-bar.txt): 17 × 15, its middle column real, a pixel low (its mass on the line's middle), filled: a wide cranium, a crack from the crown into the left socket, two round sockets, the nose, a narrow jaw of five teeth (the 1-px gaps the one exception to two-pixel strokes); the bone in `text`; the sockets a glyph of no advance under it (@face-sockets, its own Pango span), vermilion at rest (dark `f47b58`, light `cb6336`, colors.sh `C_SOCKET`); while quick settings are open the bone `skull-lit` (dark `eb5324`, light `82241f`) and the sockets `C_SOCKET_LIT` (dark `fbe6a0` 2.9 : 1 on the bone, light `e2b540` 4.9 : 1); the crack a hole, never coloured; the prompt's skull the same drawing in one colour, its sockets holes; 10 px of paper either side. Its weather neighbour, the status group's last tile, 11 px before it: the sky's monoline glyph (sun, moon, the two mixed skies, cloud, fog, rain, snow, storm) and the temperature, colour on the glyph alone (S100.2: the sun `gold` dark `e2b540` light `986f2d`, the moon `mauve`, every other sky `muted`; the figures in `text`), all `muted` once over an hour old; never gone: with no forecast (coming, offline, no place set) the cloud and `–°` in `faint`, the tooltip why; the clock's AM/PM in `mauve` (dark `d0aed0` Lc 62, light `845a8e` Lc 71 on the tile) |
+| face | 16 × 16 | — | quick settings' mark on the bar's end tile: the cracked skull (ref/skull-narrow-jaw.png), Sumi Icons Bar's face (art/icons-bar.txt): 17 × 15, its middle column real, a pixel low (its mass on the line's middle), filled: a wide cranium, a crack from the crown into the left socket, two round sockets, the nose, a narrow jaw of five teeth (the 1-px gaps the one exception to two-pixel strokes); the bone in `text`; the sockets a glyph of no advance under it (@face-sockets, its own Pango span), vermilion at rest (dark `f47b58`, light `cb6336`, colors.sh `C_SOCKET`); while quick settings are open the bone `skull-lit` (dark `eb5324`, light `82241f`) and the sockets `C_SOCKET_LIT` (dark `fbe6a0` 2.9 : 1 on the bone, light `e2b540` 4.9 : 1); the crack a hole, never coloured; the prompt's skull the same drawing in one colour, its sockets holes; 10 px of paper either side. Its weather neighbour, the status group's last tile, 11 px before it: the sky's monoline glyph (sun, moon, the two mixed skies, cloud, fog, rain, snow, storm) and the temperature, colour on the glyph alone (the sun `gold` dark `e2b540` light `986f2d`, the moon `mauve`, every other sky `muted`; the figures in `text`), all `muted` once over an hour old; never gone: with no forecast (coming, offline, no place set) the cloud and `–°` in `faint`, the tooltip why; the clock's AM/PM in `mauve` (dark `d0aed0` Lc 62, light `845a8e` Lc 71 on the tile) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
 | right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
 | edge | 2 | — | the cursor's: the seal's red at the band's left |
@@ -232,9 +232,9 @@ screen and the bar's paper share one rhythm.
 | key | 20 high | 1 row | a key button: its 1 px frame inside the row |
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
 | seal | 16 × 16 | 2 | a switch's state (§4): rows 2–17 of its row, at the right inset, or against the row's key, 2 px apart |
-| meter | 158 × 10 | 20 | tairyoku, an HP bar (owner's pick P4 1, colours of n 4 urushi, 7 Nov): a 1 px rim round a trough, 3 px of brass at each end, the fill (152 px between the brass) lit from above, a notch at each quarter; one pixel of fill per 0.66 % |
-| instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 (S87) centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
-| quick row | 24 high | — | quick settings' rows (S87, more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
+| meter | 158 × 10 | 20 | tairyoku, an HP bar: a 1 px rim round a trough, 3 px of brass at each end, the fill (152 px between the brass) lit from above, a notch at each quarter; one pixel of fill per 0.66 % |
+| instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
+| quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
 | stamp | 26 Ø | — | the workspace's vermilion seal on the bar (an emblem), its numeral 16 × 16 inside (thump 28) |
 | app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row |
@@ -250,14 +250,14 @@ screen and the bar's paper share one rhythm.
   pixel in to under the right hairline, the second, lighter, a pixel further right — and one
   column, lighter, right of the right hairline from its second row down. The hairline's ink: dark — `text` at 50 %; light — `strong` at 84 %; the shadow's: dark —
   Black at 67 % then 31 %; light — umber at 43 % then 19 % (`KAMI` in `tools/wada-palette.py`).
-  Panels and the level display carry **kanagu** (owner's pick P3, 6 Nov): a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). Windows carry them too (dwl: four 12 px scene buffers over the hairline, the brass read from dwl.colors, composed once per theme; the pointer goes through them; a dissolve and a closing ghost take them along). Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them). Bar tiles carry a 6 px variant (`KANAGU_T` in tools/build-themes.py: arms of 5 on the hairline, a rivet pixel in the crook, the corner pixel clear), drawn into `kami-tile/red/red-lit.png` (16 wide; the picture sliced 9 7 8 6, laid 1 : 1 by `border-image-width`, the paper only in its first column, the background paints the rest).
-  Never rounded, never a second frame inside (no inner rule, no bevel). On panels and notices the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line (S91.5). One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner; S94.2) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh). Designed inner lines are not doubles: the power dialog's 2 px silk (the scroll's mount), the critical notice's 3 px bar.
+  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). Windows carry them too (dwl: four 12 px scene buffers over the hairline, the brass read from dwl.colors, composed once per theme; the pointer goes through them; a dissolve and a closing ghost take them along). Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them). Bar tiles carry a 6 px variant (`KANAGU_T` in tools/build-themes.py: arms of 5 on the hairline, a rivet pixel in the crook, the corner pixel clear), drawn into `kami-tile/red/red-lit.png` (16 wide; the picture sliced 9 7 8 6, laid 1 : 1 by `border-image-width`, the paper only in its first column, the background paints the rest).
+  Never rounded, never a second frame inside (no inner rule, no bevel). On panels and notices the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line. One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh). Designed inner lines are not doubles: the power dialog's 2 px silk (the scroll's mount), the critical notice's 3 px bar.
 - **Panel**: `ground` at the terminals' see-through (kawa-glass, the owner's transparency: what
   lies under it — the wallpaper, a window and its words — shows faintly, at 4 %; everything the
   panel draws is opaque), the frame, 16 px of pad, content on the grid. Sized to its content in
   whole cells.
 - **Heading**: its icon (12 px) in `accent_text` in the icon column at the content's first cell,
-  its name in `strong` from cell 3 (x 24), 8 px, then the **rule** — **waku** (owner's pick P1 4, S12): the
+  its name in `strong` from cell 3 (x 24), 8 px, then the **rule** — **waku**: the
   1 px `edge2` rail on the row's row 10 (the minus's), a 1 × 3 brass stop at each end, a brass stud (a plus, 3 × 3)
   every 17 px, centred so the rule is its own mirror, in the corners' kanagu inks; never taller than 3 rows, no red —
   to the content's right edge. Only a heading carries it: a section label's rule stays plain `edge2`; the bar, the
@@ -269,7 +269,7 @@ screen and the bar's paper share one rhythm.
   more after the widest name; nothing there (§5) `faint`. A row that only shows (a week of weather, a help line) is
   never a choice: the cursor and the pointer pass it by. Pictures only where they differ: an icon repeated on every
   row is noise (the timer's lengths have none).
-- **Cursor** (the keyboard's place; the owner's page, 00f RIGHT): the row's place — the content's width, the heading's
+- **Cursor** (the keyboard's place): the row's place — the content's width, the heading's
   own, so band and rule end on one line — tinted `select`, its first 2 px `select_edge`; the name and the picture
   `text_on_select`; everything else keeps its own ink, so a thing that is on stays so and red never fights a band. Held
   down by the pointer the ink goes strong (no band).
@@ -289,8 +289,7 @@ screen and the bar's paper share one rhythm.
 - **Key**: one row high, `key` fill, 1 px `edge` frame inside the row; its icon and name centred
   by their ink. Two or three share a row, 8 apart, the row the content's width; an icon-only key
   is 20 × 20.
-- **Quick settings** (Super+X, the skull on the bar — the owner, 4 Nov: "over-engineered, a simpler way; forget this
-  circle", then "way too simple, improve"): a list with presence. No masthead (S87, the owner 10 Nov: the panel starts with
+- **Quick settings** (Super+X, the skull on the bar): a list with presence. No masthead (the panel starts with
   the brightness): the two levels as instruments first, 8 px apart. Then the rows (24 px, §3) under their labels: screen (theme, night light, do not disturb,
   screensaver, freesync, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
   while it is on, drives, backup), capture (screenshot, record, read text), power (the lights while kawa-quick reports them,
@@ -310,7 +309,7 @@ screen and the bar's paper share one rhythm.
   right-aligned at the top (`strong`, the unit `muted`); under them the meter, the same bar 318 px long, its notches
   under no tick of its own. A click or a drag on the meter sets the level, the wheel anywhere on it ±5; a click on its
   words does what Enter does.
-- **Meter** (tairyoku, owner's pick P4 1; colours n 4 urushi, 7 Nov): its icon and name as a row's, then the bar (158 × 10, §3),
+- **Meter** (tairyoku): its icon and name as a row's, then the bar (158 × 10, §3),
   right-aligned before the value. Trough `hp_trough` in a 1 px `hp_rim`, 3 px of brass (`kanagu_hi`, `kanagu`, `kanagu_lo`) at each end,
   the fill 152 px between them: top row `hp_hi`, middle `hp`, two foot rows `hp_lo`, its front column `hp_hi`; past 80 % of the run
   `hp_fire`, `hp_fire_hi`, `hp_fire_lo` (it reddens as it rises). Dark: maki-e, gold (`yellow`, `byellow`, the light mood's yellow) and vermilion on
@@ -415,7 +414,7 @@ content, inside its margin of one cell:
 - **Text** under a heading (a statement, a question, a message) is a paragraph: at the heading's
   column (0). What it lists — the files it copied, the outcome's row (`✓ finished`) — is a list:
   one cell in (column 1), as rows; the key that closes or goes back, at column 0 again.
-- **Chess** (kawa-chess, S99, owner 11 Nov: "super, super minimal"): no pictures beside words. Its headings are words
+- **Chess** (kawa-chess, minimal): no pictures beside words. Its headings are words
   only, the name from column 1 in `strong` and the rule; no opponent's face, no "you" icon. The game's panel keeps one
   edge, column 1: the heading, the goal, the players (name and clock on a line, the level `muted` under the opponent's,
   the hourglass at the value's end while they think), the moves, the input's chevron and the keys.
@@ -511,7 +510,7 @@ content, inside its margin of one cell:
 - **Footer**: any screen with a key of its own shows that one on its last line — the key a tile (**Keys**), what it does
   in `muted`, its state in `strong`. Keys every list has (enter, tab, esc) are not one: a menu shut tight (Super+U,
   ichimai) has no footer. The rest of the app's keys are in Super+/ (it knows the app).
-- **The menus' grid** (ichimai, one sheet — r28 sa13; the other menus follow it, sa14 on): the window is its content and
+- **The menus' grid** (ichimai, one sheet; the other menus follow it): the window is its content and
   nothing more, measured in cells (8 × 20 px) from the inside out. Super+U: **88 × 15** cells, **723 × 320 px** —
   fzf's margin row, the tab bar's 2, the longest tab's rows (system: 11), the margin row; the list **36** columns (its
   rows 33: the value a column in from the band's end), the pane **50** (the lessons' too), its last column paper. The
@@ -531,7 +530,7 @@ content, inside its margin of one cell:
   (fzf's pointer; two spaces where no fzf draws): the cursor's fill starts 16 px inside the
   window's hairline (x 17), column 0 one cell further (x 25), rows' icons at x 33 — a panel's pad,
   cursor and indent (§3, §4), measured in Super+U, Super+W and the job windows.
-- **The page** (Super+N's notes and to-do — a notebook, T21): portrait, 64 × 40. The heading on
+- **The page** (Super+N's notes and to-do — a notebook): portrait, 64 × 40. The heading on
   the editor's top row (the tabline), its rule running to the page's edge; under it a blank row
   that never scrolls. Every text row ruled on its cell's 19th pixel row in `edge2`, from the
   words' column to the page's edge — the page below the last line ruled to its foot, so the end
@@ -591,11 +590,11 @@ content, inside its margin of one cell:
   opening unrolls in the window (§11): its rows come from the top behind a rod (`▂` in `select`, a row wide, in the
   characters' grain), any key ending it at once. Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
-- **The prompt** (the owner, S97, 11 Nov: "super simple and classy"): one line of words on the terminal's own ground,
+- **The prompt**: one line of words on the terminal's own ground,
   no blocks, no papers, no fills: the skull, the folder (the one above it too), the branch and its changes, a failure's
   code, the time of a command of 3 s or more, the background jobs, then `›`, a space and what you type, the caret on
   the same line. The skull is the bar's quick-settings mark (§8, `art/icons.txt` @skull: 16 × 16, two cells, the
-  capitals' middle). Two colours in the whole line (S87.4, S97): the terminal's own ink for every word and the `›`
+  capitals' middle). Two colours in the whole line: the terminal's own ink for every word and the `›`
   (11.8 : 1 dark, 12.2 : 1 light); one muted accent, foot's 26 (`text_on_select`, the vermilion made words: 8.9 and
   7.1 : 1) for the skull and a failure's code — words want 7 : 1 (`tools/contrast.py`), which the muted ink and the
   plain vermilion miss in the light. Two spaces between the parts. A text console: `#`
@@ -604,15 +603,15 @@ content, inside its margin of one cell:
 
 ## 8. The bar
 
-紙 kami: no bar — tiles of washi floating along the top of the wallpaper (the owner, 4 Nov 18:07: fully floating, no band
+紙 kami: no bar — tiles of washi floating along the top of the wallpaper (fully floating, no band
 behind them, ever; `style.css`; every picture drawn by `tools/build-themes.py`, per mood, exactly to its box). Each mood has
 its own paper (`tile`): ink-dyed on the dark, kinari on the light. A tile is the frame (§4) round the paper and a faint
 fibre in it — one frame, nothing inside it. Between tiles: 4 px inside a group, 12 between groups, whatever the group. The
 workspaces: one tile each; its numeral (一–九) faint while empty, the words' ink while it holds windows, `asagi` while it
 asks; the one you are on stamped with the red seal, its numeral black inside it. The clock shows the date, the day's kanji
-and the time to the second (the owner, 4 Nov 21:46).
+and the time to the second.
 
-39 rows (the jikusaki bar, round 28), every tile alike:
+39 rows (the jikusaki bar), every tile alike:
 
 | rows | what |
 |---|---|
@@ -635,14 +634,14 @@ the tiles of a group, 12 px between groups.
 | the torii (the launcher) | on a vermilion tile (`accent`), its emblem in `text_on_accent` |
 | a workspace | a tile each, its numeral (10 × 10) `faint` when empty, `text` holding windows; the one you are on: the stamp, its numeral Black; one asking for you `asagi` |
 | the layout and the title | one tile: the layout's mark (an icon alone) `muted`, the window's name `text` |
-| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen: the date `DD/MM/YYYY` in `text` with slashes of our own in `accent_text` (`art/signs.txt`), the day's kanji `accent_text` exactly on the screen's centre line, the time `strong`; the date and the time in the lock's own letters (BW2 "dmg", S73): Sumi UI 14 regular, one weight lighter than the bar's bold (S87.3), figures 6 × 10 on one size and the bar's baseline (the module's row 21), the seconds on that line, their colon blinking (there on an even second, a space as wide on an odd one; `kawa-timer bar`); 18 px between them, 10 to the right band, the date's side padded (17, the wings 17 too) so the kanji stays centred; 10–12 o'clock the 1's column taken back (`l1`), the scroll a pixel shorter on its right, the kanji unmoved |
+| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen: the date `DD/MM/YYYY` in `text` with slashes of our own in `accent_text` (`art/signs.txt`), the day's kanji `accent_text` exactly on the screen's centre line, the time `strong`; the date and the time in the lock's own letters (BW2 "dmg"): Sumi UI 14 regular, one weight lighter than the bar's bold, figures 6 × 10 on one size and the bar's baseline (the module's row 21), the seconds on that line, their colon blinking (there on an even second, a space as wide on an odd one; `kawa-timer bar`); 18 px between them, 10 to the right band, the date's side padded (17, the wings 17 too) so the kanji stays centred; 10–12 o'clock the 1's column taken back (`l1`), the scroll a pixel shorter on its right, the kanji unmoved |
 | the music's wings | while something plays, inside the scroll either side of the clock: 8 columns a side (2 px wide, 4 apart, 1–10 px tall on the capitals' rows), the lowest notes nearest the clock; inked by height from `accent_lo` to `accent` — our red, rising |
 | what plays | the first tile on the right: its icon moving (§13: a television with its antenna for a video, the cassette for sound), the title `text`, a red rule (1 × 10 px, `accent_text`, on the capitals' rows, 8 px either side), the channel or episode `faint`; paused: still, the title `muted` |
 | the keyboard | `us` in `accent_text`, `ar` in `blue` — capitals while Caps Lock is on (dwl's `kbcaps`); a click switches |
 | do not disturb | its icon (the quiet bell) only while on; a click opens its own dropdown — off · for an hour · until the morning · on, the one in force marked (§4 chosen); a timed one ends by itself |
 | downloads | while something downloads: its icon moving |
-| the others | timer, recording, drives, memory, volume, the weather (no brightness tile: quick settings alone, S87) — each its own tile, icon and value; the weather's icon is a picture of its sky (20 × 20, the bar's weather icons filled: a few inks: the sun vermilion with gold rays, the moon gold with its star, clouds in two tones, rain and snow blue, lightning gold — clear and partly cloudy by day and by night, cloud, fog, rain, snow, storm), laid on the paper 10 px in on the paper's middle, the temperature 10 px after it |
-| quick settings | the right end's tile, 12 px after the status group's: quick settings' button (S99: no gear, no second button), the cracked skull (S100–S102: Sumi Icons Bar's face, `art/icons-bar.txt` @face, 17 × 15, sockets vermilion) in the bar's ink, `skull-lit` with `C_SOCKET_LIT` sockets while quick settings are open; the 36 px paper, 10 px of it either side of the skull; the click opens quick settings |
+| the others | timer, recording, drives, memory, volume, the weather (no brightness tile: quick settings alone) — each its own tile, icon and value; the weather's icon is a picture of its sky (20 × 20, the bar's weather icons filled: a few inks: the sun vermilion with gold rays, the moon gold with its star, clouds in two tones, rain and snow blue, lightning gold — clear and partly cloudy by day and by night, cloud, fog, rain, snow, storm), laid on the paper 10 px in on the paper's middle, the temperature 10 px after it |
+| quick settings | the right end's tile, 12 px after the status group's: quick settings' button (no gear, no second button), the cracked skull (Sumi Icons Bar's face, `art/icons-bar.txt` @face, 17 × 15, sockets vermilion) in the bar's ink, `skull-lit` with `C_SOCKET_LIT` sockets while quick settings are open; the 36 px paper, 10 px of it either side of the skull; the click opens quick settings |
 | lit | under the pointer, or while what it opened is on screen: `asagi` at once (a vermilion tile: `accent_hi`) |
 
 ## 9. Notices, the level display, the lock, login, screensaver, boot
@@ -656,10 +655,10 @@ the tiles of a group, 12 px between groups.
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
-- **Lock** (gtklock + kawa-lockmod; LK-2 "dmg", his pick S35, r28 sa31; `tools/build-lk2.py`, drawing and palettes
+- **Lock** (gtklock + kawa-lockmod; LK-2 "dmg"; `tools/build-lk2.py`, drawing and palettes
   from `tools/lk2-parts.py`). A 480 × 270 scene shown 4 × on 1080p, pixel for pixel, the Game Boy's case colour
   round it (`ground`), its bezel `edge` (dark) / `art_ink` (light); nothing but the Game Boy screen in its middle,
-  160 × 144 (no clock, no date, no power, no LED: S35, "Focus"). Four shades a mood, nothing else, each a token (S41,
+  160 × 144 (no clock, no date, no power, no LED: "Focus"). Four shades a mood, nothing else, each a token (S41,
   `TOKENS` in build-lk2.py), lightest first, 0.18–0.27 apart in OKLab L: dark `text` `art_olive` `hi` `lo` (lamp-lit
   sumi, `lo` a step under the case), light `view` `art_olive` `muted` `text` (paper, olive, sage, slate). On it a torii, its
   gate shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
@@ -667,8 +666,8 @@ the tiles of a group, 12 px between groups.
   staff (`lock-tanuki.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
   reactions in turn that never tell which key, delete, right: he bows, wrong: eyes shut, he shakes his head); his box
   at the foot of the screen, a 1 px double frame, his line in it ("Who goes there?"): 3 px of air left, right and
-  under the box; inside, 5 px over the words, left of them, between them and the hearts and under the hearts (r28 s82a,
-  `tools/regress/lock-geometry.sh`); the hearts drawn with the scene's filter, never smoothed. Each character a heart
+  under the box; inside, 5 px over the words, left of them, between them and the hearts and under the hearts
+  (`tools/regress/lock-geometry.sh`); the hearts drawn with the scene's filter, never smoothed. Each character a heart
   (`lock-marks.png`, 8 × 8) in the box, 8 px apart, the newest seventeen in sight, in the darkest shade (`caps`, the
   second shade, while Caps Lock is on); the caret a bar as tall as a heart, the same shade. There is no gate strip
   (`plate` of no size, no `gate` in `lock-scene.txt`): the gate stays shut while you type. A wrong password says so at
@@ -677,12 +676,12 @@ the tiles of a group, 12 px between groups.
   40 × 50), and from 1.0 s the view walks through, the screen 130 px down in 0.6 s, smoothstep, 60 frames a second
   as a Game Boy's (`walk`, `lock-walk.png`: the open screen without the box, beyond it above); then dwl dissolves
   the scene off the desktop. What PAM says is one line of words under the screen (`words`).
-  Still to come (r28 sa31c): the moon, wind in the pines.
-- **Login** (greetd + kawa-greet): LK-2's twin (r28 sa31d; `tools/build-lk2.py` writes `greet-*` into
+  Still to come: the moon, wind in the pines.
+- **Login** (greetd + kawa-greet): LK-2's twin (`tools/build-lk2.py` writes `greet-*` into
   `configs/setup/greeter/`): the same gate and tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
   "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
   motion (§11).
-- **Screensaver** (kawa-saver): the old lock's painting, asleep: `saver-wall.png` (once `lock-scene.png`, kept under the saver's name, r28 sa31b2a), and over it one patch, the figure at rest (`saver-lids.png`: the mask's eyes shut, re-cut by the lock's own engraver; the angel's shut, her head bowed, her halo down to a trace). `saver-scene.txt`: tools/build-saver.py. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
+- **Screensaver** (kawa-saver): the old lock's painting, asleep: `saver-wall.png`, and over it one patch, the figure at rest (`saver-lids.png`: the mask's eyes shut, re-cut by the lock's own engraver; the angel's shut, her head bowed, her halo down to a trace). `saver-scene.txt`: tools/build-saver.py. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
   fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the old lock's flames burn in it (saver-flame.png); on the dark, smoke curls off each flame up to the beam and embers
   rise, cooling; on the light, gold dust hangs in the air and petals fall. Twelve steps a second, each thing a layer of its own, the
   small ones scaled up smooth by the compositor. The time is a seal, 168 × 228 px, cut from worn stone, its digits
@@ -709,7 +708,7 @@ reference, stays in the repository and has no PDF.
 
 ## 11. Motion
 
-Fluid like water, calm, Japanese, with movement in it (the owner, 4 Nov 17:48, 18:12): **springs** where a thing flows (tiled windows making room), never a bezier; the picked motions below are
+Fluid like water, calm, Japanese, with movement in it: **springs** where a thing flows (tiled windows making room), never a bezier; the picked motions below are
 game-like, whole pixels. A window **pixelates in**, a workspace **moves** like a dungeon's
 next room, a menu **unrolls** like a hanging scroll, a quiet thing **dissolves** (an ordered dither at the wallpapers'
 3 px pixel), a choice is **stamped**. Each kind means one thing: a mosaic is a window arriving, the strip is a place left for
@@ -720,11 +719,11 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 
 | what | how | ms |
 |---|---|---|
-| a window opens | a Super Famicom's mosaic (mozaiku, his pick a-5): the picture in pixels of 32, 16, 8, 4, 2, a fifth of the way each, sampled, never averaged, the first 40 % coming big pixel by big pixel in Bayer order; the window stays at its place, whole pixels, no fade | 300 |
+| a window opens | a Super Famicom's mosaic (mozaiku): the picture in pixels of 32, 16, 8, 4, 2, a fifth of the way each, sampled, never averaged, the first 40 % coming big pixel by big pixel in Bayer order; the window stays at its place, whole pixels, no fade | 300 |
 | a window closes | the same mosaic the other way, from where it stood | 220 |
-| a workspace move (heya, his pick b-4) | a dungeon's next room: both workspaces on one strip, wall to wall, the screen long: to a higher one the strip moves left, to a lower one right; one speed, in whole cells of the wallpapers, stopping dead; no rail, no wave; a switch during a move lays the next workspace beyond the last of the front one's windows and goes on from where each stands, at the strip's speed; the bar's stamp lifts and stamps down on the new numeral; the wallpaper stays | 360 |
+| a workspace move (heya) | a dungeon's next room: both workspaces on one strip, wall to wall, the screen long: to a higher one the strip moves left, to a lower one right; one speed, in whole cells of the wallpapers, stopping dead; no rail, no wave; a switch during a move lays the next workspace beyond the last of the front one's windows and goes on from where each stands, at the strip's speed; the bar's stamp lifts and stamps down on the new numeral; the wallpaper stays | 360 |
 | tiled windows making room | flow to their new places on a spring, no overshoot | 300 |
-| a menu, panel or popup, a warm window (Super+U, N, V), a floating terminal (Super+R, W …) shown · put away | a hanging scroll (omori, his pick c-2): two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges, closed the rods lie one on the other; unrolling, the top rod stays and the other falls like a weight, bounces twice; rolls up into its top edge, pulled up gathering speed; a menu (kawa-panel) keeps its rods and silk, full, for as long as it is open (mounted, s12d; a dialog, kawa-dialog, has its own rods); a warm window's fade out over an unroll's last 22 %, in over a roll-up's first 22 % | 460 · 240 |
+| a menu, panel or popup, a warm window (Super+U, N, V), a floating terminal (Super+R, W …) shown · put away | a hanging scroll (omori): two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges, closed the rods lie one on the other; unrolling, the top rod stays and the other falls like a weight, bounces twice; rolls up into its top edge, pulled up gathering speed; a menu (kawa-panel) keeps its rods and silk, full, for as long as it is open (mounted; a dialog, kawa-dialog, has its own rods); a warm window's fade out over an unroll's last 22 %, in over a roll-up's first 22 % | 460 · 240 |
 | a notice | its frame at once, its words dissolving in; dissolves away | 240 · 200 |
 | the level display | at once with the key; dissolves away | 0 · 300 |
 | the lock comes | at once | 0 |
@@ -750,7 +749,7 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 - The dissolve is a threshold against a 4 × 4 Bayer matrix in 3 px blocks, done in the private
   wlroots' GLES2 texture shader (a flag on the scene node), so any window, panel or layer can
   dissolve at no cost.
-- The lights in the case do not move (the owner, 4 Nov 18:45: the card's logo cannot stay in step with the others, so
+- The lights in the case do not move (the card's logo cannot stay in step with the others, so
   no animation across devices): one steady red, a value per device so they look the same by eye, matched by the owner
   (`/etc/fedokawaii/rgb.conf`). They change on events only, a second's fade each way: the lock screen to about 30 % of
   how they look, screens off or a sleep to dark (a sleep at once), unlocked or awake back to full (`src/kawa-rgb`).
@@ -777,7 +776,7 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
   cursor), `%` a level's (lit from below), one letter a role for a second ink. Every one centred by its ink.
 - One ink: an icon takes its words' ink (state colours from §5); art pieces (the head, the masters,
   the seals' numerals, the weather's pictures on the bar: tools/build-themes.py SKY) may use more,
-  from the palette only. Quick settings' row pictures are art pieces too (s12c2): `#` keeps the state's ink and each
+  from the palette only. Quick settings' row pictures are art pieces too: `#` keeps the state's ink and each
   takes one second ink of its own, a few pixels with a meaning (the moon's star and the sun's disc gold, the screensaver's z's
   and the wave's curl asagi, the power stem a lit wick in flame …); red only for on (recording's lamp).
 - **Kanji appear in three places only**: the workspace stamps (一–九), the bar's day kanji, and
@@ -800,33 +799,33 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 
 ## 14. Surfaces and their owners
 
-Every surface, what draws it, and the task of round 27 that rebuilds it to this file. A surface
-rebuilt is listed in `BUILT` in `tests/static/test_design_doc.sh`, which from then on checks its
+Every surface and what draws it. A surface
+built to this file is listed in `BUILT` in `tests/static/test_design_doc.sh`, which from then on checks its
 numbers here against its files.
 
-| surface | opened by | drawn by | rebuilt in |
-|---|---|---|---|
-| the palette, every theme file | `kawa-theme` | `tools/wada-palette.py`, `tools/build-themes.py` | T08 |
-| Sumi UI, Sumi Icons, the signs, the width tables | — | `tools/build-fonts.py`, `tools/build-icons.py` | T10 |
-| Sumi Term, foot, the TUIs' columns | Super+Enter | `configs/home/.config/foot/foot.ini`, `bin/kawa-term` | T11 |
-| the system menu | Super+U | `configs/setup/fedokawaii` in `bin/kawa-warm` | T12 |
-| quick settings, sound, the bar's dropdowns, the power dialog | the right end, Super+X, Super+A, Super+Shift+E | `bin/kawa-panel` + `panel-art.txt` (state: `bin/kawa-quick`) | T13, lane-pixels |
-| the bar | — | `configs/home/.config/waybar/`, `bin/kawa-bar` | T14 |
-| windows' frames; notices; the level display; tooltips | — | `src/dwl/`; `src/mako/mako.patch` (the desktop's mako: the frame, the title's icon ink, the hanging indent, no "…") + mako's `config`; `bin/kawa-osd` | T15 |
-| neovim's font, 2 px over the terminal's (18 of 16; rows 23 px, 44 of them, 8 px left under the last at full height: only 24 px fits exactly, too big) | — | `src/foot/foot.patch` (the escape `OSC 7700;N`) + `configs/home/.config/nvim/lua/plugins/colorscheme.lua` (the notes page not) | f24b |
-| books, wallpapers, clipboard, the launcher | Super+R, W, V, Space | `bin/kawa-books`, `bin/kawa-wallpaper`, `bin/kawa-clip`, `bin/kawa-menu` | T16 |
-| art: wallpapers (the old masters as pixel art), the lock's scenes, quick settings' face | — | `tools/build-masters.py` (art/masters), `tools/build-art.py` | T18 |
-| motion | — | `src/dwl/`, the private wlroots, `src/kawa-saver` | T19 |
-| lock, login, screensaver | idle, Super+Escape, boot | `bin/kawa-lock`, `src/kawa-lockmod`, `configs/setup/kawa-greet`, `src/kawa-saver` | T20 |
-| notes and the to-do list | Super+N | `bin/kawa-notes` | T21 |
-| files | Super+E | yazi, built with `src/yazi/yazi.patch` (`configs/home/.config/yazi/`) | T22 |
-| the calculator | the launcher's Calculator | `bin/kawa-panel` (`Calc`), `bin/kawa-calc` | T19s |
-| the system monitor | the bar's memory, the launcher | btop (`configs/home/.config/btop/btop.conf`, its theme from `tools/build-themes.py`) | T19s |
-| help | Super+/ | `bin/kawa-help` | T23 |
-| torrents | the launcher, a magnet link, the bar's mark | `bin/kawa-torrents` (`.local/lib/fedokawaii/kawa-torrents`) | T29 |
-| the prompt | every terminal | `configs/home/.bashrc.d/` | T24 |
-| the lessons | Super+U → learning, the launcher | `bin/kawa-learn`, on `lib/lessons.py` and `docs/lessons/` | r28-f26 |
-| the play world's app (ASOBI, the koma; its own screen is Steam's and gamescope's) | Super+G, Super+U → asobi | `bin/kawa-asobi`, `configs/setup/asobi/` | T33 |
+| surface | opened by | drawn by |
+|---|---|---|
+| the palette, every theme file | `kawa-theme` | `tools/wada-palette.py`, `tools/build-themes.py` |
+| Sumi UI, Sumi Icons, the signs, the width tables | — | `tools/build-fonts.py`, `tools/build-icons.py` |
+| Sumi Term, foot, the TUIs' columns | Super+Enter | `configs/home/.config/foot/foot.ini`, `bin/kawa-term` |
+| the system menu | Super+U | `configs/setup/fedokawaii` in `bin/kawa-warm` |
+| quick settings, sound, the bar's dropdowns, the power dialog | the right end, Super+X, Super+A, Super+Shift+E | `bin/kawa-panel` + `panel-art.txt` (state: `bin/kawa-quick`) |
+| the bar | — | `configs/home/.config/waybar/`, `bin/kawa-bar` |
+| windows' frames; notices; the level display; tooltips | — | `src/dwl/`; `src/mako/mako.patch` (the desktop's mako: the frame, the title's icon ink, the hanging indent, no "…") + mako's `config`; `bin/kawa-osd` |
+| neovim's font, 2 px over the terminal's (18 of 16; rows 23 px, 44 of them, 8 px left under the last at full height: only 24 px fits exactly, too big) | — | `src/foot/foot.patch` (the escape `OSC 7700;N`) + `configs/home/.config/nvim/lua/plugins/colorscheme.lua` (the notes page not) |
+| books, wallpapers, clipboard, the launcher | Super+R, W, V, Space | `bin/kawa-books`, `bin/kawa-wallpaper`, `bin/kawa-clip`, `bin/kawa-menu` |
+| art: wallpapers (the old masters as pixel art), the lock's scenes, quick settings' face | — | `tools/build-masters.py` (art/masters), `tools/build-art.py` |
+| motion | — | `src/dwl/`, the private wlroots, `src/kawa-saver` |
+| lock, login, screensaver | idle, Super+Escape, boot | `bin/kawa-lock`, `src/kawa-lockmod`, `configs/setup/kawa-greet`, `src/kawa-saver` |
+| notes and the to-do list | Super+N | `bin/kawa-notes` |
+| files | Super+E | yazi, built with `src/yazi/yazi.patch` (`configs/home/.config/yazi/`) |
+| the calculator | the launcher's Calculator | `bin/kawa-panel` (`Calc`), `bin/kawa-calc` |
+| the system monitor | the bar's memory, the launcher | btop (`configs/home/.config/btop/btop.conf`, its theme from `tools/build-themes.py`) |
+| help | Super+/ | `bin/kawa-help` |
+| torrents | the launcher, a magnet link, the bar's mark | `bin/kawa-torrents` (`.local/lib/fedokawaii/kawa-torrents`) |
+| the prompt | every terminal | `configs/home/.bashrc.d/` |
+| the lessons | Super+U → learning, the launcher | `bin/kawa-learn`, on `lib/lessons.py` and `docs/lessons/` |
+| the play world's app (ASOBI, the koma; its own screen is Steam's and gamescope's) | Super+G, Super+U → asobi | `bin/kawa-asobi`, `configs/setup/asobi/` |
 
 ## 15. The grill list
 

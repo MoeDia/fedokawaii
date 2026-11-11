@@ -1,4 +1,4 @@
-# Software facts (S48)
+# Software facts
 
 Rule (CLAUDE.md): a fact about software is read from the first-party source on the day, with its URL.
 Third-party pages and memory are leads only. Columns: item, ours, latest stable, source, checked on, finding.

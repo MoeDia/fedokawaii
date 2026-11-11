@@ -3,7 +3,7 @@
 # (no open questions, every section where scripts cite it, every file it names there), its
 # palette equal to tools/wada-palette.py's, its contrast table equal to the measured one — and,
 # for every surface already rebuilt to it (BUILT, §14), its numbers in that surface's files.
-# A task of round 27 that rebuilds a surface adds it to BUILT with a check of its own below.
+# A change that rebuilds a surface adds it to BUILT with a check of its own below.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
 DOC=$REPO/docs/design-system.md

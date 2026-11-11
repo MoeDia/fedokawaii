@@ -43,7 +43,7 @@
 | `greet-proof.sh` | the login (kawa-greet) in a fenced headless dwl against a stand-in greetd (no real password near it): rest, keys, wrong, the doors, the walk | `bash tools/greet-proof.sh dark\|light` → /dev/shm/r28/greet/MOOD/sheet.png |
 | `font-try.sh` | a candidate font in the real surfaces (kit), both moods, beside today's | `bash tools/font-try.sh ui NAME PX FONTFILE…` · `term NAME PX LINE FONTFILE…` |
 | `iso-final.sh` | the installer that ships, in one command: built from one commit, proven in a fresh VM (`vm-iso-test.sh` whole), the refusals, a second install over the finished disk, released | `bash tools/iso-final.sh COMMIT` |
-| `start.sh` / `claude-loop.sh` | round 27's autonomous loop (a user service) | `bash tools/start.sh [stop\|status]` |
+| `start.sh` / `claude-loop.sh` | the autonomous loop (a user service) | `bash tools/start.sh [stop\|status]` |
 | `build-*.py` | fonts, icons, themes, cursors, art from the repo's sources | each prints `--help` |
 
 Rules: timing comes from the frame log only (a recorder perturbs frames); big recordings go to /dev/shm

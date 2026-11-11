@@ -2,8 +2,7 @@
 
 Part 2, right after Bash (days 12 to 19), before Python's functions and files. Lua first because
 his Neovim is written in it: every later track (Python, git, Neovim) gets a language he can bend.
-Eleven days: ten lessons (days 20 to 29) and a project (day 30). Every day after Bash moved down by 11 (Python, functions
-and files starts on day 31 instead of day 20; done in lu05: syllabus.tsv, and the "day N" mentions in the lessons). The Lua days are Part 2 alone (Part 1 resumes on day 31), 25 minutes each.
+Eleven days: ten lessons (days 20 to 29) and a project (day 30). Python, functions and files starts on day 31. The Lua days are Part 2 alone (Part 1 resumes on day 31), 25 minutes each.
 
 ## Which Lua
 Two Luas, one course. Both are checked against official sources (November 2026):

@@ -2,7 +2,7 @@
 
 Every lesson, Part 1 and Part 2, is written to this page. `lib/lessons.py` holds a lesson marked
 `standard: 2` to every rule below that a program can check; a fresh-context review (opus) checks the
-rest before a lesson ships. The owner's words: inbox S18 to S21, S24, S25 (7 Nov 2026).
+rest before a lesson ships.
 
 ## Who it is for
 A slow, careful learner who learns from examples and practice and stops at any word nobody defined.
@@ -32,7 +32,7 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
   one line, "a private folder of Python packages for one project" (100 columns at most). A word has
   one meaning in the whole course: the glossary (`load()["glossary"]`) is collected from the boxes,
   and a second, different definition is refused.
-- **Keys are keycaps:** written `[[Super+R]]`, drawn as the keycaps of h2 (S2, S25). A bare
+- **Keys are keycaps:** written `[[Super+R]]`, drawn as the keycaps of h2. A bare
   `Super+…`, `Ctrl+…`, `Alt+…`, `Shift+…` in prose is refused.
 - **Real, relatable examples:** his folders, his notes, his books, his desktop.
 - **Puzzles that make him think:** predict the output before running it, find the bug, fill in the
@@ -40,11 +40,11 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
 - **Never "…"**: cut at a word, or fit (as everywhere).
 - **Accurate to the dot:** every fact from the current primary docs (November 2026), named in
   `checked`; every code example is run by the test suite with its expected output (sb04).
-- **No top-tier source (S73):** teach from the best one there is. The lesson says plainly, in its
+- **No top-tier source:** teach from the best one there is. The lesson says plainly, in its
   `checked` section, that the source is not top tier and gives its critique (the verdict *best available*
   in `docs/research/learning-sources.md`). Never drop the lesson, never ask, never hide the gap.
 
-## The page (S63: the terminal alone)
+## The page (the terminal alone)
 Lessons open in kawa-learn, in the terminal, and nowhere else: no browser, no PDF, no HTML. Nothing
 in the page's look may distract:
 - a text column of 88 columns at most (kawa-learn's MEASURE), the theme's soft contrast in both moods

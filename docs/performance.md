@@ -34,10 +34,10 @@ failing: it is a regression, fixed or the budget changed with a reason in the le
 
 ## 3. Metrics and budgets
 
-Baseline: round 27's "before", `~/.cache/fedokawaii-perf/r27-before/` (27 Oct 2026, the PC,
+Baseline: `~/.cache/fedokawaii-perf/r27-before/` (27 Oct 2026, the PC,
 dark, idle, `tools/perf.sh` and `tools/perf-load.sh`). Each budget says why.
 
-| Metric | Where | r27 before | Budget | Why |
+| Metric | Where | Baseline | Budget | Why |
 |---|---|---|---|---|
 | Boot: firmware + loader + kernel + initrd + userspace | VM and PC (`systemd-analyze`, `critical-chain`) | 10.7 + 1.9 + 1.7 + 3.5 + 2.6 s | userspace ≤ 3 s; kernel + initrd ≤ 6 s | firmware is the board's; our part must not add a second |
 | Login to a usable desktop (greeter submit → bar drawn) | VM | not measured | ≤ 1.5 s | the bar is the first thing he sees |
@@ -83,9 +83,9 @@ log and `tools/framestat.py` (ours), and two new ones for load:
   https://github.com/ColinIanKing/stress-ng)
 - `fio` 3.40, Fedora (`dnf info fio`, 11 Nov 2026; upstream https://git.kernel.dk/?p=fio.git)
 
-Installed in the VM only; never on the PC this round.
+Installed in the VM only, never on the PC.
 
 ## 7. Report
 
-Each round's report has a before and after table for every metric in §3: median, p95, MAD,
+Each report has a before and after table for every metric in §3: median, p95, MAD,
 runs, seed, conditions, pass or fail.
