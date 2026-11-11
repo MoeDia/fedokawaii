@@ -307,6 +307,10 @@ eq "$(set +u; . "$REPO/lib/upstream.sh"; nvim_pins | awk '$2 ~ /^https:\/\/githu
   "$(grep -c '"commit"' "$REPO/configs/home/.config/nvim/lazy-lock.json")" "nvim_pins: every plugin of the lock, its repository from its spec, at its commit (on the stick)"
 has "$(sed -n '/^nvim_restore() {/,/^}/p' "$REPO/setup.sh")" 'nvim_seed' "neovim's plugins come from the stick's bundles before lazy.nvim starts"
 has "$(sed -n 66p "$REPO/tools/build-iso.sh")" 'configs/home/.config/nvim' "build-iso has the lock nvim_pins reads"
+has "$(cat "$REPO/tools/build-iso.sh")" '"+MasonInstall $ghtools"' "build-iso installs Mason's GitHub tools (NVIM_GH_TOOLS) and the parsers in a scratch home…"
+has "$(cat "$REPO/tools/build-iso.sh")" '-cf - mason site | zstd -q -T1 -19 >"$work/pinned/nvim-tools.tar.zst"' "…on the stick as nvim-tools.tar.zst"
+has "$(sed -n '/^dev_mason() {/,/^}/p' "$REPO/setup.sh")" 'nvim_tools_unpack' "setup unpacks them before Mason and the parsers run"
+eq "$(set +u; . "$REPO/lib/upstream.sh"; for t in $NVIM_GH_TOOLS; do [[ " $(sed -n 's/^MASON_TOOLS="\(.*\)"/\1/p' "$REPO/setup.sh") " == *" $t "* ]] || echo "$t"; done)" "" "NVIM_GH_TOOLS: each one of MASON_TOOLS"
 has "$(cat "$REPO/iso/screens/questions.py")" '"FK_VOLID": VOLID' "post.sh finds the stick by its name"
 has "$(cat "$REPO/iso/grub.cfg")" 'gfxmode=1920x1080,auto' "no EDID from a firmware: 800x600 otherwise"
 

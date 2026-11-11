@@ -215,6 +215,17 @@ back built; v=$W/home/fkuser/.local/share/nvim/mason/packages/debugpy/venv/bin; 
 tk --repair; has "$OUT" "neovim's Python tools ran on an earlier Fedora's Python"; called 'nvim\] .*MasonInstall basedpyright ruff debugpy codelldb'
 back built; v=$W/home/fkuser/.local/share/nvim/mason/packages/debugpy/venv/bin; mkdir -p "$v"; ln -s /bin/sh "$v/python"; reset_calls
 tk --repair; lacks "$OUT" "neovim's Python tools ran on"; not_called 'MasonInstall'
+case_ "repair: neovim's tools from the stick (nvim-tools.tar.zst): unpacked, the build's home made the user's, only the tools it lacks to Mason; one an update moved stays"
+mkdir -p "$TMP/nt/mason/packages/taplo" "$TMP/nt/mason/packages/ruff" "$TMP/nt/site/parser" "$TMP/nt/mason/registries/github/mason-org/mason-registry"
+printf 'exec "@HOME@/.local/share/nvim/mason/packages/taplo/t"\n' >"$TMP/nt/mason/packages/taplo/taplo"; echo stick >"$TMP/nt/mason/packages/ruff/ruff"; : >"$TMP/nt/site/parser/c.so"
+echo '{"download_timestamp":1,"version":"x"}' >"$TMP/nt/mason/registries/github/mason-org/mason-registry/info.json"
+tar -C "$TMP/nt" --zstd -cf "$TMP/nt.tar.zst" mason site
+back built; fk_plain install -D -m 644 "$TMP/nt.tar.zst" "$W/var/lib/fedokawaii/pinned/nvim-tools.tar.zst"
+n=$W/home/fkuser/.local/share/nvim; rm -rf "$n/mason"; mkdir -p "$n/mason/packages/ruff"; echo moved >"$n/mason/packages/ruff/ruff"; reset_calls
+tk --repair; called 'nvim\] .*MasonInstall basedpyright debugpy codelldb lua-language-server \+'; not_called 'MasonInstall.*(taplo|ruff)'
+eq "$(cat "$n/mason/packages/taplo/taplo")" 'exec "/home/fkuser/.local/share/nvim/mason/packages/taplo/t"' "the build's home made the user's"
+eq "$(cat "$n/mason/packages/ruff/ruff")" moved "the update's ruff stays"; [[ -f $n/site/parser/c.so ]] && _ok || _no "the parsers not unpacked"
+lacks "$(cat "$n/mason/registries/github/mason-org/mason-registry/info.json")" '"download_timestamp":1,' "its registry counted as fetched now"
 
 case_ "repair: a new kernel (waiting for its restart) without its boot image gets one (dracut --kver), and verify passes after"
 back built; fkh kernels "99.1.1-200.fc45.x86_64" "$(uname -r)"; echo vmlinuz >"$W/boot/vmlinuz-99.1.1-200.fc45.x86_64"

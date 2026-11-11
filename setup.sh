@@ -2103,11 +2103,32 @@ s_dev() {
 # network, in the background)
 MASON_TOOLS="basedpyright ruff debugpy codelldb lua-language-server taplo"
 dev_mason() {   # neovim's tools (Mason loaded first — it loads on demand — then :MasonInstall,
-                # which waits when headless), and the parsers (config/prefetch.lua lists them)
+                # which waits when headless), and the parsers (config/prefetch.lua lists them):
+                # the stick's first, then only the tools still missing installed
   [[ -f $TARGET_HOME/.config/nvim/init.lua ]] || return 0
+  nvim_tools_unpack
+  local t p missing=() IFS=' '   # (setup's IFS splits no list on spaces)
+  for t in $MASON_TOOLS; do   # (one whose venv's Python is gone counts as missing: r_dev)
+    p=$TARGET_HOME/.local/share/nvim/mason/packages/$t
+    as_user test -d "$p" && { [[ ! -L $p/venv/bin/python ]] || as_user test -e "$p/venv/bin/python"; } || missing+=("$t")
+  done
   run as_user env PATH="$TARGET_HOME/.local/share/cargo/bin:$TARGET_HOME/.local/bin:$PATH" "${GIT_ENV[@]}" timeout 900 \
-    nvim --headless '+Lazy! load mason.nvim' "+MasonInstall $MASON_TOOLS" \
+    nvim --headless '+Lazy! load mason.nvim' ${missing[@]:+"+MasonInstall ${missing[*]}"} \
       '+Lazy! load nvim-treesitter' '+lua require("config.prefetch").sync()' +qa
+}
+# nvim_tools_unpack — the stick's Mason tools and parsers (lib/upstream.sh NVIM_GH_TOOLS), each
+# file only where neovim has none yet (what an update moved on stays), the build's home in them
+# made yours; a registry it brings counts as fetched now (Mason refreshes one a day old, from GitHub)
+nvim_tools_unpack() {
+  local a d f fresh=0
+  a=$(pinned_dir)/nvim-tools.tar.zst d=$TARGET_HOME/.local/share/nvim
+  [[ -f $a ]] || return 0
+  as_user test -f "$d/mason/registries/github/mason-org/mason-registry/info.json" || fresh=1
+  as_user mkdir -p "$d"
+  as_user tar -I zstd -xf "$a" -C "$d" --skip-old-files || { log "neovim's tools from the stick: not unpacked"; return 0; }
+  while IFS= read -r f; do as_user sed -i "s|@HOME@|$TARGET_HOME|g" "$f"; done < <(as_user grep -rlIF @HOME@ "$d/mason" "$d/site" 2>/dev/null)
+  ((fresh)) && as_user sed -i "s/\"download_timestamp\":[0-9]*/\"download_timestamp\":$(date +%s)/" "$d/mason/registries/github/mason-org/mason-registry/info.json"
+  return 0
 }
 dev_update() {   # update: the CPython uv installed to its newest release, Rust's stable, Mason's tools
   local rc=0

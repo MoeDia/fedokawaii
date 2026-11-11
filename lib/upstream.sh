@@ -156,6 +156,12 @@ nvim_pins() {
     echo "$name https://github.com/$slug.git $commit $branch"
   done < <(sed -n 's/^ *"\([^"]*\)": *{ *"branch": *"\([^"]*\)", *"commit": *"\([0-9a-f]\{40\}\)".*/\1 \2 \3/p' "$nv/lazy-lock.json")
 }
+# NVIM_GH_TOOLS — Mason's tools that come from GitHub's releases: tools/build-iso.sh installs them
+# (and treesitter's parsers, config/prefetch.lua) in a scratch home and puts mason/ and site/ on the
+# stick as nvim-tools.tar.zst, the build's home in their files written @HOME@; setup unpacks it
+# (nvim_tools_unpack). basedpyright and debugpy are PyPI's: their venvs are made at install, on the
+# new system's own python3 (a venv names its Python's version and its home's path)
+NVIM_GH_TOOLS="codelldb lua-language-server ruff taplo"
 # pinned_git NAME URL → GIT_FROM: the stick's bundle of NAME, or else URL; GIT_DEPTH: --depth 1
 # for GitHub, nothing for a bundle (it has no shallow form)
 pinned_git() {
@@ -169,7 +175,8 @@ pinned_all_here() {
   local url sum name rest
   while IFS=" " read -r url sum; do [[ -f $(pinned_dir)/$sum ]] || return 1; done < <(pinned_files)
   while IFS=" " read -r name rest; do [[ -f $(pinned_dir)-git/$name.bundle ]] || return 1; done < <(pinned_repos)
-  [[ -f $(pinned_dir)/$YAZI_CRATES_SHA256 ]]   # (its ratatui comes from GitHub too)
+  [[ -f $(pinned_dir)/$YAZI_CRATES_SHA256 ]] || return 1   # (its ratatui comes from GitHub too)
+  [[ -f $(pinned_dir)/nvim-tools.tar.zst ]]   # (Mason's GitHub tools and treesitter's parsers)
 }
 
 # fetch_pinned URL SHA256 [NAME] → the stick's copy (pinned_dir) or else downloaded, checked,

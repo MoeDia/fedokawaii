@@ -8,7 +8,7 @@
 # xorriso with only what nobody signs changed: the menu's grub.cfg, a kickstart, our screens as
 # images/product.img (Anaconda overlays it on its stage 2), the boot splash as a second initrd, the
 # toolkit as a tarball in the first. Same inputs (iso/inputs.sh) and same commit = the same bytes.
-# Written up in .claude/notes/iso-design.md. Needs: xorriso, mtools, cpio, xz, git, curl, python3-pillow.
+# Written up in .claude/notes/iso-design.md. Needs: xorriso, mtools, cpio, xz, git, curl, python3-pillow, neovim, tree-sitter-cli, gcc.
 # Exit: 0 built (fedokawaii-DATE-COMMIT.iso + .sha256) · 1 failed (the line above says why) · 2 misuse.
 set -Eeuo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -23,7 +23,7 @@ while (($#)); do
     *) echo "build-iso: unknown option $1" >&2; exit 2 ;;
   esac
 done
-for t in xorriso mcopy mdir cpio xz git curl rpm2cpio python3 sha256sum cargo zstd; do
+for t in xorriso mcopy mdir cpio xz git curl rpm2cpio python3 sha256sum cargo zstd nvim tree-sitter cc; do
   command -v "$t" >/dev/null || { echo "build-iso: $t is missing" >&2; exit 1; }
 done
 # shellcheck source=iso/inputs.sh
@@ -126,6 +126,32 @@ if [[ ! -s $c ]]; then
 fi
 [[ $(sha256sum "$c" | cut -d' ' -f1) == "$crates" ]] || { echo "build-iso: yazi's crates are not the pinned bytes (sha256)" >&2; rm -f "$c"; exit 1; }
 cp --reflink=auto "$c" "$work/pinned/$crates"
+# ── neovim's tools from GitHub (lib/upstream.sh NVIM_GH_TOOLS) and treesitter's parsers: the commit's
+# config in a scratch home, its plugins from the bundles above, Mason and prefetch.lua run there; then
+# mason/ and site/ as one sorted tar, the scratch home in their files written @HOME@ (setup makes it
+# the user's). Their versions are the day's (Mason takes the registry's newest): the sum is in this log
+say "neovim's tools and parsers"
+h=$work/nvim-home nd=$work/nvim-home/.local/share/nvim
+mkdir -p "$h/.config" "$nd/lazy"
+cp -r "$work/src/configs/home/.config/nvim" "$h/.config/nvim"
+while read -r name url sha branch; do
+  git -c advice.defaultBranchName=false clone -q --no-checkout "$work/pinned-git/nvim-$name.bundle" "$nd/lazy/$name"
+  git -C "$nd/lazy/$name" checkout -q -B "$branch" "$sha"
+done < <(source "$work/src/lib/upstream.sh" && nvim_pins)
+ghtools=$(set +u; source "$work/src/lib/upstream.sh" && echo "$NVIM_GH_TOOLS")
+env -i HOME="$h" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_CONFIG_HOME="$h/.config" XDG_DATA_HOME="$h/.local/share" \
+  XDG_STATE_HOME="$h/.local/state" XDG_CACHE_HOME="$h/.cache" timeout 1800 nvim --headless '+Lazy! load mason.nvim' \
+  "+MasonInstall $ghtools" '+Lazy! load nvim-treesitter' '+lua require("config.prefetch").sync()' +qa >"$work/nvim.log" 2>&1 \
+  || { tail -n5 "$work/nvim.log" >&2; exit 1; }
+for t in $ghtools; do [[ -d $nd/mason/packages/$t ]] || { echo "build-iso: Mason's $t did not install" >&2; exit 1; }; done
+np=$(sed -n "/^local PARSERS = {/,/^}/p" "$h/.config/nvim/lua/config/prefetch.lua" | grep -oE '"[a-z_]+"' | wc -l)
+(($(find "$nd/site/parser" -name '*.so' | wc -l) == np)) || { echo "build-iso: not all $np of treesitter's parsers built" >&2; exit 1; }
+rm -rf "$nd/mason/staging" "$nd/mason/packages/lua-language-server/libexec/log"
+grep -rlIF "$h" "$nd/mason" "$nd/site" | while IFS= read -r f; do sed -i "s|$h|@HOME@|g" "$f"; done
+tar -C "$nd" --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --format=gnu \
+  -cf - mason site | zstd -q -T1 -19 >"$work/pinned/nvim-tools.tar.zst"
+say "nvim-tools.tar.zst $(sha256sum "$work/pinned/nvim-tools.tar.zst" | cut -d' ' -f1) ($ghtools; $np parsers)"
+rm -rf "$h"
 
 # ── stage 2's files: images/product.img ─────────────────────────────────────
 say "images/product.img"
