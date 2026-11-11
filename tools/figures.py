@@ -93,14 +93,14 @@ def cut(theme, name, under, pad=12):
     """the part of NAME that differs from UNDER (the window that opened), PAD pixels around it"""
     a, b = shot(theme, name), shot(theme, under)
     d = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v else 0)
-    d = d.crop((12, 58, d.width - 12, d.height - 12))    # (the bar's clock ticks; the frame under it greys)
+    d = d.crop((12, 44, d.width - 12, d.height - 12))    # (the bar's clock ticks; the frame under it greys)
     # the window: the rows and columns with a long run of change (a cursor's blink is a few pixels)
     w, h = d.size
     px = d.load()
     rows = [y for y in range(h) if sum(1 for x in range(0, w, 2) if px[x, y]) > 40]
     cols = [x for x in range(w) if sum(1 for y in range(0, h, 2) if px[x, y]) > 40]
-    x0, y0, x1, y1 = cols[0] + 12, rows[0] + 58, cols[-1] + 13, rows[-1] + 59
-    return a.crop((max(0, x0 - pad), max(46, y0 - pad), min(a.width, x1 + pad), min(a.height, y1 + pad)))
+    x0, y0, x1, y1 = cols[0] + 12, rows[0] + 44, cols[-1] + 13, rows[-1] + 45
+    return a.crop((max(0, x0 - pad), max(44, y0 - pad), min(a.width, x1 + pad), min(a.height, y1 + pad)))
 
 
 def pair(a, b, ground):
