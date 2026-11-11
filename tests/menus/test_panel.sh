@@ -117,6 +117,10 @@ eq "$(py 'fresh(); p.request(); u.drawn.clear(); u.answer(STATE); print(u.drawn,
 case_ "parse_state and percent: KEY<TAB>VALUE a line, a line without a tab skipped, a value keeps its own tabs, the last of a key stands; 70% is 70, anything else (no DDC/CI, muted, no output) is no level"
 eq "$(py 'print(kp.parse_state("theme\tdark\nnoise\nwallpaper\ta b\tc\nnight\toff\nnight\ton\n\n"))')" "{'theme': 'dark', 'wallpaper': 'a b\tc', 'night': 'on'}"
 eq "$(py 'print([kp.percent(v) for v in ("70%", "100%", "0%", "no DDC/CI", "muted", "no output", "", "7x%", "%")])')" "[70, 100, 0, None, None, None, None, None, None]"
+case_ "S60.4: a number is ASCII digits (str.isdigit takes \"²\", int() refuses it: on the FIFO that ended its reader)"
+eq "$(py 'print([kp.digits(v) for v in ("50", "0050", "", "²", "٣", "5²")], kp.percent("²%"), kp.percent("٣%"))')" "[True, True, False, False, False, False] None None"
+eq "$(py 'print([kp.menu_request(t) for t in ("x\n²\nrow\n", "x\n2\n--width\n²\n")])')" "[None, None]"
+eq "$(py 'print(kp.parse_sound("output\t²\t1\ta\tb\tc\td\te\tf\nsound\t40%\n")["outputs"])')" "[]"
 case_ "the captures: record (on while one runs: a click stops it) and read text, each closing the panel for its own picker"
 eq "$(py 'fresh(); t = p.item("record"); print(t.glyph, "|", t.value, "|", t.on, "|", p.item("ocr").glyph, p.item("ocr").name)')" "@record |  | False | @scroll read text"
 eq "$(py 'fresh(STATE + "record\ton\n"); t = p.item("record"); print(t.glyph, t.value, t.on)')" "@record-on recording True"
@@ -1405,7 +1409,7 @@ eq "$(py 'print(kp.LEVEL_W, kp.LEVEL_H, kp.LEVEL_CONTENT, kp.LEVEL_CONTENT // kp
 eq "$(py 'print(kp.LEVEL_SEG_X + kp.SPAN + kp.GAP + 4 * kp.COL <= kp.LEVEL_CONTENT, kp.LEVEL_SEG_X == kp.GLYPH_COL + kp.GAP)')" "True True" "the meter, a gap and \"100%\" fit; the meter a gap after the icon's column"
 case_ "…asked through the fifo (level ICON PCT [off]: anything else ignored), a window of its own — the overlay layer, its own namespace (dwl's one-menu rule leaves it alone), no keyboard, no input region —, the panel's segments and frame, a marker while it shows"
 P_=$(cat "$REPO/bin/kawa-panel")
-has "$P_" 'elif len(f) in (3, 4) and f[0] == "level" and f[2].isdigit() and f[3:] in ([], ["off"]):'
+has "$P_" 'elif len(f) in (3, 4) and f[0] == "level" and digits(f[2]) and f[3:] in ([], ["off"]):'
 has "$P_" 'GtkLayerShell.set_namespace(win, "kawa-level")'
 has "$P_" 'GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.NONE)'
 has "$P_" 'w.input_shape_combine_region(cairo.Region())'

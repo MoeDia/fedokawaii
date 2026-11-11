@@ -476,7 +476,7 @@ def parse_sound(text):
     devs = []
     for line in text.splitlines():
         f = line.split("\t")
-        if f[0] in ("output", "input") and len(f) == 9 and f[1].isdigit():
+        if f[0] in ("output", "input") and len(f) == 9 and digits(f[1]):
             devs.append(f)
         elif len(f) == 2:
             s[f[0]] = f[1]
@@ -487,9 +487,15 @@ def parse_sound(text):
     return s
 
 
+def digits(v):
+    """v is a number in ASCII digits (str.isdigit() also takes "²", which int() refuses: on the
+    FIFO that ended its reader, Super+X deaf for the session)."""
+    return v.isascii() and v.isdigit()
+
+
 def percent(v):
     """'70%' → 70; anything else (no DDC/CI, muted, no output) → None."""
-    return int(v[:-1]) if v.endswith("%") and v[:-1].isdigit() else None
+    return int(v[:-1]) if v.endswith("%") and digits(v[:-1]) else None
 
 
 # ── a meter: tairyoku, the HP bar (docs/design-system.md §4) ──────────────────────────────
@@ -2486,7 +2492,7 @@ def menu_args(args):
             return None
         v = args[i + 1]
         if a in ("--width", "--lines", "--select"):
-            if not v.isdigit():
+            if not digits(v):
                 return None
             v = int(v)
         req[a[2:]] = v
@@ -2500,7 +2506,7 @@ def menu_request(text):
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()                               # (the last line's own end)
-    if len(lines) < 2 or not lines[1].isdigit() or len(lines) < 2 + int(lines[1]):
+    if len(lines) < 2 or not digits(lines[1]) or len(lines) < 2 + int(lines[1]):
         return None
     n = int(lines[1])
     req = menu_args(lines[2:2 + n])
@@ -3323,8 +3329,8 @@ def main(argv):
             text(cr, x + (w - lw.width) // 2 - lw.x, y + (ROW - LINE) // 2, t, ink)
         elif k == "sand":                         # (a running timer: the sand bar, the time left)
             _, x, y, w, end, total = m
-            left = max(0, int(end) - int(time.time())) if end.isdigit() else 0
-            tot = max(1, int(total)) if total.isdigit() else 1
+            left = max(0, int(end) - int(time.time())) if digits(end) else 0
+            tot = max(1, int(total)) if digits(total) else 1
             ty = y + (ROW - LINE) // 2
             right = x + w - RIGHT_IN
             tw = text(cr, right, ty, clock_words(left), "strong", right=True)
@@ -3336,7 +3342,7 @@ def main(argv):
             ty = y + (ROW - LINE) // 2
             row_icon(cr, x + GLYPH_X, y, "@stopwatch", "accent_text")
             text(cr, x + NAME_X, ty, "stopwatch", "text")
-            text(cr, x + w - RIGHT_IN, ty, clock_words(max(0, int(time.time()) - int(start))) if start.isdigit() else "", "strong", right=True)
+            text(cr, x + w - RIGHT_IN, ty, clock_words(max(0, int(time.time()) - int(start))) if digits(start) else "", "strong", right=True)
 
     def big_layout(cr, s):
         lay = PangoCairo.create_layout(cr)
@@ -3878,13 +3884,13 @@ def main(argv):
                 panel.request("launcher", Launcher(apps.list()), None)
             elif f == ["toggle", "calc"]:
                 panel.request("calc", Calc(), None)
-            elif len(f) == 2 and f[0] == "menu" and f[1].isdigit():
+            elif len(f) == 2 and f[0] == "menu" and digits(f[1]):
                 menu_from(int(f[1]))
             elif len(f) == 2 and f[0] == "done":
                 panel.done("menu " + f[1])
             elif f == ["close"]:
                 panel.close("chosen")
-            elif len(f) in (3, 4) and f[0] == "level" and f[2].isdigit() and f[3:] in ([], ["off"]):
+            elif len(f) in (3, 4) and f[0] == "level" and digits(f[2]) and f[3:] in ([], ["off"]):
                 level(f[1], int(f[2]), f[3:] == ["off"])
         return True
     GLib.io_add_watch(GLib.IOChannel.unix_new(fifo), GLib.PRIORITY_DEFAULT, GLib.IOCondition.IN, on_fifo)
