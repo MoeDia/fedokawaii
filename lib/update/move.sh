@@ -277,7 +277,7 @@ do_after_upgrade() {
   # (.rpmnew beside yours), and packages no longer in any repository
   n=$(find /etc \( -name '*.rpmnew' -o -name '*.rpmsave' \) 2>/dev/null | tee "$STATE_DIR/rpmnew" | wc -l) || n=0
   ((n == 0)) || log "$n configuration file(s) to compare (list: $STATE_DIR/rpmnew)"
-  dnf -q repoquery --installed --extras --exclude='kernel*,gpg-pubkey' --qf '%{name}\n' 2>/dev/null >"$STATE_DIR/extras" || true
+  dnf -q repoquery --installed --extras --exclude='kernel*,gpg-pubkey' --qf '%{name}\n' 2>/dev/null | write_file "$STATE_DIR/extras" 0644 || true
   record last-update "$(date +%s) $result"
   record last-update-done "$(date +%s)"
   record_snapshots

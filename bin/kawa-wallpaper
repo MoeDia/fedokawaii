@@ -716,11 +716,11 @@ case ${1:-menu} in
     apply "$c"; r=$?
     [[ -n ${WAYLAND_DISPLAY:-} ]] && kawa-wash go 8>&-
     ((r == 0)) || { echo "kawa-wallpaper: cannot show '$c' (not there, or not a picture file): pick another with Super+W" >&2; exit 1; }
-    printf '%s\n' "$c" >"$STATE_DIR/wallpaper-$THEME"
+    printf '%s\n' "$c" >"$STATE_DIR/wallpaper-$THEME.$$" && mv -f "$STATE_DIR/wallpaper-$THEME.$$" "$STATE_DIR/wallpaper-$THEME"
     kawa-state set wallpaper-changed "$EPOCHSECONDS" 2>/dev/null   # (changing by itself counts from here, a pick of yours too)
     if [[ $c == pack:* && -n ${L_PAIR[${c#pack:}]:-} && ${L_PAIR[${c#pack:}]} != - ]]; then   # the same place, other theme
       other=dark; [[ $THEME == dark ]] && other=light
-      printf 'pack:%s\n' "${L_PAIR[${c#pack:}]}" >"$STATE_DIR/wallpaper-$other"
+      printf 'pack:%s\n' "${L_PAIR[${c#pack:}]}" >"$STATE_DIR/wallpaper-$other.$$" && mv -f "$STATE_DIR/wallpaper-$other.$$" "$STATE_DIR/wallpaper-$other"
     fi
     took "set $c" ;;
   --pack)

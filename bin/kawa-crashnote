@@ -13,7 +13,7 @@ state=${XDG_STATE_HOME:-$HOME/.local/state}/fedokawaii
 mkdir -p "$state" 2>/dev/null
 prev='' prevpid=''
 read -r prev prevpid _ 2>/dev/null <"$state/session-start"
-printf '%s %s\n' "$(date +%s)" "${1:-}" >"$state/session-start" 2>/dev/null
+printf '%s %s\n' "$(date +%s)" "${1:-}" 2>/dev/null >"$state/session-start.$$" && mv -f "$state/session-start.$$" "$state/session-start" 2>/dev/null
 [[ $prev =~ ^[0-9]+$ && $prevpid =~ ^[0-9]+$ ]] || exit 0
 # (a line: DAY DATE TIME TZ PID UID GID SIG COREFILE EXE SIZE — that dwl's, his own)
 line=$(coredumpctl --no-pager --no-legend --since "@$prev" list /usr/local/bin/dwl 2>/dev/null \

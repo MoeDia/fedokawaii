@@ -409,7 +409,7 @@ s_ready() {
 }
 
 s_baseline() {          # what the installer + you put there, so verify.sh can spot extras later
-  dnf repoquery --userinstalled --qf '%{name}\n' | sort -u >"$STATE_DIR/baseline-userinstalled"
+  dnf repoquery --userinstalled --qf '%{name}\n' | sort -u | write_file "$STATE_DIR/baseline-userinstalled" 0644
   log "$(wc -l <"$STATE_DIR/baseline-userinstalled") packages were user-installed before setup"
 }
 
@@ -1123,7 +1123,7 @@ amd_arg_everywhere() {   # every boot entry carries it
   ! grep -vqF -- "$AMDGPU_ARG" <<<"$a"
 }
 s_gpu() {
-  local gpu; gpu=$(detect_gpu); echo "$gpu" >"$STATE_DIR/gpu"
+  local gpu; gpu=$(detect_gpu); echo "$gpu" | write_file "$STATE_DIR/gpu" 0644
   [[ $gpu == amd || $gpu == intel ]] \
     || die "no AMD or Intel GPU found (the cards are: $gpu) — the desktop is built on their open drivers; a card the kernel does not drive yet: set GPU= in fedokawaii.conf"
   log "GPU: $gpu"

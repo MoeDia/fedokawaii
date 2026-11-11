@@ -1212,8 +1212,9 @@ def run_case(case, sock, out_path, logdir, server_args):
             server.stop()
         report["secs"] = round(time.time() - t0, 1)
         if out_path:
-            with open(out_path, "w") as f:
+            with open(out_path + ".tmp", "w") as f:
                 json.dump(report, f, indent=1, ensure_ascii=False)
+            os.replace(out_path + ".tmp", out_path)
     print(line_of(report))
     return 0 if report["verdict"] == "fixed" else 3
 
@@ -1236,8 +1237,9 @@ def keep(out_path, fixes):
     name = time.strftime("%Y%m%d-%H%M%S") + "-" + "-".join(r.get("programs") or ["fix"]) + ".json"
     rec = {"date": time.strftime("%F %T"), "programs": r.get("programs"), "packages": r.get("packages"),
            "edits": r["edits"], "before": r.get("before", {}), "reason": r.get("reason", ""), "model": r.get("model")}
-    with open(f"{fixes}/{name}", "w") as f:
+    with open(f"{fixes}/{name}.tmp", "w") as f:
         json.dump(rec, f, indent=1, ensure_ascii=False)
+    os.replace(f"{fixes}/{name}.tmp", f"{fixes}/{name}")
     print(f"kept: {name}")
     return 0
 

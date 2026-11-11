@@ -25,7 +25,7 @@ power=off warmth=4000
 read -r p w 2>/dev/null <"$STATE"
 [[ ${p:-} == @(on|off) ]] && power=$p
 [[ " ${STEPS[*]} " == *" ${w:-} "* ]] && warmth=$w
-keep() { mkdir -p "${STATE%/*}" && printf '%s %s\n' "$power" "$warmth" >"$STATE"; }
+keep() { mkdir -p "${STATE%/*}" && printf '%s %s\n' "$power" "$warmth" >"$STATE.$$" && mv -f "$STATE.$$" "$STATE"; }
 
 stop() {   # every gammastep of yours ended, and gone before this returns (-r: no fade on the way out)
   pkill -xu "$UID" gammastep || return 0

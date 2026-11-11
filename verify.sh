@@ -411,7 +411,7 @@ if [[ $(cat "$STATE_DIR/dwl-started" 2>/dev/null) == "$dwl_key" ]]; then pass "d
 elif U bash -c 'd=$(mktemp -d) || exit 1; env -i HOME="$HOME" PATH=/usr/bin:/bin XDG_RUNTIME_DIR="$d" WLR_BACKENDS=headless WLR_RENDERER=pixman \
     WLR_LIBINPUT_NO_DEVICES=1 timeout 20 /usr/local/bin/dwl -s "touch $d/started; sleep 1; kill -TERM \$PPID" >/dev/null 2>&1; r=$?
     test -e "$d/started"; s=$?; rm -rf "$d"; [ "$r" = 0 ] && [ "$s" = 0 ]' >/dev/null 2>&1; then
-  pass "dwl starts (headless, once)"; printf '%s\n' "$dwl_key" >"$STATE_DIR/dwl-started" 2>/dev/null || true
+  pass "dwl starts (headless, once)"; printf '%s\n' "$dwl_key" | write_file "$STATE_DIR/dwl-started" 0644 2>/dev/null || true
 else rm -f "$STATE_DIR/dwl-started"; fail "dwl starts (headless, once)" "fedokawaii repair rebuilds it"; fi
 check "session launcher (start-dwl)"                   test -x /usr/local/bin/start-dwl
 check "keyboard layouts $KB_LAYOUTS"                   grep -q "XKB_DEFAULT_LAYOUT=\"$KB_LAYOUTS\"" /usr/local/bin/start-dwl

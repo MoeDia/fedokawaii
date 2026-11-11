@@ -207,7 +207,7 @@ tidy() {
   leftovers || rc=1
   systemd-tmpfiles --user --clean || { say "systemd-tmpfiles could not age ~/.cache out"; rc=1; }
   trim || rc=1
-  mkdir -p -- "$STATE" && date +%s >"$STATE/tidy.last"
+  mkdir -p -- "$STATE" && date +%s >"$STATE/tidy.last.$$" && mv -f "$STATE/tidy.last.$$" "$STATE/tidy.last"
   ((SAID)) || echo "kawa-tidy: all in place"
   return "$rc"
 }

@@ -1,0 +1,16 @@
+# FILE<TAB>PART OF THE WRITE<TAB>why a plain write is right there — every write tests/static/atomicwrite.py finds into a lasting-looking path, read by hand (s60b4, 11 Nov 2026)
+bin/kawa-drives	remember()	STATE is $XDG_RUNTIME_DIR/kawa-drives: gone at logout, one short line, a torn one only misreads one unplug
+bin/kawa-panel	open(PIDFILE	$XDG_RUNTIME_DIR, a pid file rewritten by each start
+bin/kawa-panel	open(LEVEL_MARK	$XDG_RUNTIME_DIR, a shown-once mark: its being there is the whole message
+bin/kawa-sharesound	open(PID	STATE is $XDG_RUNTIME_DIR/kawa-sharesound: runtime, rewritten each share
+bin/kawa-sharesound	open(BEFORE	STATE is $XDG_RUNTIME_DIR/kawa-sharesound: runtime, rewritten each share
+bin/kawa-sharesound	open(MODE	STATE is $XDG_RUNTIME_DIR/kawa-sharesound: runtime, rewritten each share
+configs/home/.config/yazi/init.lua	io.open(run .. "/kawa-yazi."	$XDG_RUNTIME_DIR, one yazi's pid while it runs
+configs/home/.local/lib/fedokawaii/kawa-chess/home.py	store.write_text(	Store.write_text (kawa-chess/store.py) is itself temp + os.replace
+configs/home/.local/lib/fedokawaii/kawa-torrents/engine.py	open(new, "wb")	new is path + ".new", os.replace after: the atomic helper itself
+configs/home/.local/lib/fedokawaii/kawa-torrents/engine.py	open(path, "w").close()	an empty marker: nothing to lose half of
+configs/setup/fedokawaii-report	DEV-05	a > inside the quoted check text, not a write of ours
+configs/setup/kawa-fixer	CACHEDIR.TAG	a fixed tag file, made again whenever missing or wrong
+configs/setup/kawa-fixer	try-{report	a log of one try, read by eye only
+configs/setup/kawa-snap	>"$state")	state is /run/kawa-snap.pre: runtime, one dnf transaction
+setup.sh	>"$STATE_DIR/lock"	the flock file: the lock is the point, its text only says which mode holds it
