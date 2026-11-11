@@ -96,6 +96,7 @@ try:
     known = json.load(open(os.path.join(cache, "pages.json")))
 except Exception:
     known = {}
+if not isinstance(known, dict): known = {}    # (a file of another shape: all counted again)
 fresh, todo = {}, []
 for path, kind in found:
     try:
@@ -103,7 +104,9 @@ for path, kind in found:
     except OSError:
         continue
     k = known.get(path)
-    if k and k[0] == st.st_size and k[1] == int(st.st_mtime):
+    # (kept only as written: size, time, a count that is a whole number of pages or none)
+    if type(k) is list and len(k) == 3 and k[:2] == [st.st_size, int(st.st_mtime)] \
+       and (k[2] is None or type(k[2]) is int and k[2] > 0):
         fresh[path] = k
     else:
         fresh[path] = [st.st_size, int(st.st_mtime), None]; todo.append((path, kind))
@@ -126,6 +129,9 @@ read, by_name = {}, {}
 try:
     con = sqlite3.connect(f"file:{urllib.parse.quote(db)}?mode=ro", uri=True, timeout=1)
     for file, page, when in con.execute("SELECT file, page, time FROM fileinfo"):
+        if not isinstance(file, str): continue
+        # (a page that is no page — text, negative, past a million — is the first)
+        if type(page) is not int or not 0 <= page < 10 ** 6: page = 0
         try:
             t = calendar.timegm(time.strptime(when, "%Y-%m-%d %H:%M:%S"))   # (zathura writes UTC)
         except Exception:
@@ -176,6 +182,7 @@ for path, kind in found:
         # where you are, one way for every book: "87/120" — "37/–" where the book has no
         # fixed pages (an EPUB's depend on the window); "done"
         mark = "done" if done else (f"{page}/{pages}" if pages else f"{page}/–")
+        if len(mark) > 9: mark = f"{100 * page // pages} %"   # (a book past 9999 pages: how far, in percent)
         info1 = f"read {ago(seen[1])}"         # (the page, and whether it is done: the list's)
         color, key = (G if done else O), (1, seen[1])
         goto = str(page) if seen[2] else ""     # (found by name: moved since, so open it there)

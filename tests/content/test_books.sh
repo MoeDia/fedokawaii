@@ -407,4 +407,7 @@ case_ "misuse and help"
 rc 2 kawa-books --bogus; rc 2 kawa-books list
 rc 0 kawa-books --help; has "$(kawa-books --help)" "Super+R"
 
+case_ "S60.3: its kept memory of every size and shape (pages.json: missing, a folder, noise, another type, odd counts; bookmarks.sqlite: noise, another schema, text/NULL/huge pages, no time) — the list always comes, every row as wide as asked"
+out=$(python3 -B -I "$(dirname "$0")/books_state_fuzz.py" "$REPO/bin/kawa-books" "$TMP/bfuzz" --rounds 120 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
+
 done_
