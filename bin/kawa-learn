@@ -702,10 +702,29 @@ class Course:
         write_file(os.path.join(STATE, "learn.at"), f"{le['id']}\t{block}\n")
 
 
+def clear_strays(path):
+    """a kill between open and os.replace leaves PATH.<pid>: drop those whose writer is gone (s60d2c)"""
+    d, base = os.path.split(path)
+    for name in os.listdir(d):
+        pid = name[len(base) + 1:]
+        if not (name.startswith(base + ".") and pid.isascii() and pid.isdigit()) or int(pid) == os.getpid():
+            continue
+        try:
+            os.kill(int(pid), 0)
+        except ProcessLookupError:
+            try:
+                os.unlink(os.path.join(d, name))
+            except OSError:
+                pass
+        except (PermissionError, OverflowError, ValueError):
+            pass
+
+
 def write_file(path, text):
     tmp = f"{path}.{os.getpid()}"
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        clear_strays(path)
         with open(tmp, "w", encoding="utf-8") as f:
             f.write(text)
         os.replace(tmp, path)

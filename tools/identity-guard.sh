@@ -30,6 +30,7 @@ else
 fi
 bad=0
 for r in "${ranges[@]}"; do
+  # shellcheck disable=SC2086  # a range is one or three words (--not --remotes)
   while IFS=$'\t' read -r sha a c; do
     for who in "$a" "$c"; do
       ok=0; for al in "${ALLOWED[@]}"; do [[ $who == "$al" ]] && ok=1; done

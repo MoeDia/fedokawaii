@@ -179,6 +179,23 @@ case_ "ten seconds of anything: keys, the mouse, sizes from one cell to the whol
 out=$(pty 118x40 '!fuzz' 10 "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -600}"
 case_ "S60.3: its kept files of every size and shape (missing, a folder, unreadable, 4 MB, noise, not UTF-8, impossible dates, other digits) — the room, --place and --text: no Traceback, no hang"
 out=$(python3 -B -I "$C/learn_state_fuzz.py" "$REPO" "$REPO/docs/lessons" --rounds 30 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
+case_ "s60d2c: a kill between open and os.replace leaves learn.at.<pid>: the next write clears the dead writers' strays, never a live one's"
+python3 -B -c '
+import importlib.machinery, importlib.util, os, random, signal, subprocess, sys, tempfile, time
+ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
+d = tempfile.mkdtemp(); at = os.path.join(d, "learn.at")
+for n in range(60):
+    pid = os.fork()
+    if pid == 0:
+        while True:
+            l.write_file(at, "x\t%d\n" % n * 2000)
+    time.sleep(random.random() / 200); os.kill(pid, signal.SIGKILL); os.waitpid(pid, 0)
+live = subprocess.Popen(["sleep", "30"]); open(f"{at}.{live.pid}", "w").close(); open(at + ".old", "w").close()
+l.write_file(at, "a\t1\n")
+left = sorted(os.listdir(d)); live.kill()
+assert left == sorted(["learn.at", "learn.at.old", f"learn.at.{live.pid}"]), left
+assert open(at).read() == "a\t1\n"
+' "$REPO/bin/kawa-learn" && _ok || _no "strays left"
 case_ "S60.3: a record's date is a real day in ASCII digits, 1970 to 9000 (2026-13-45 crashed the room)"
 python3 -B -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import lessons as l
 assert l.is_date("2026-11-11") and l.is_date("2024-02-29") and l.is_date("9000-12-31")
