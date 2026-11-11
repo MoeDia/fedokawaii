@@ -96,5 +96,5 @@ a: ss -tuln
 Next: keeping a system healthy over time, and the notices that ask for you.
 
 ## checked
-- firewalld, 2.4: https://firewalld.org/documentation/
-- ss(8) of iproute2, 6.17: https://man7.org/linux/man-pages/man8/ss.8.html
+- firewalld, 2.5: https://firewalld.org/documentation/
+- ss(8) of iproute2, 7.0: https://man7.org/linux/man-pages/man8/ss.8.html

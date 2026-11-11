@@ -109,4 +109,4 @@ Next: playing, saving and undoing: the world's own window, its snapshots, and th
 
 ## checked
 - The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- Control Group v2 (cgroup.freeze) in the kernel docs, 7.2: https://docs.kernel.org/admin-guide/cgroup-v2.html
+- Control Group v2 (cgroup.freeze) in the kernel docs, 7.3: https://docs.kernel.org/admin-guide/cgroup-v2.html

@@ -112,4 +112,4 @@ Next: copy, move and remove files, each named by a path.
 - The fedokawaii Guide §11.4, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - Bash Reference Manual, Bourne shell builtins (cd), 5.3: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html
 - Bash Reference Manual, tilde expansion, 5.3: https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html
-- util-linux namei(1), 2.41: https://man7.org/linux/man-pages/man1/namei.1.html
+- util-linux namei(1), 2.42: https://man7.org/linux/man-pages/man1/namei.1.html

@@ -103,5 +103,5 @@ Next: the terminal, where you type commands and the computer answers.
 ## checked
 - fedokawaii's kawa-calc, r28: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-calc
 - The fedokawaii Guide §10.2, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- Qalculate! manual, 5.9: https://qalculate.github.io/manual/
+- Qalculate! manual, 5.11: https://qalculate.github.io/manual/
 - btrfs-subvolume(8) from btrfs-progs, 7.1: https://btrfs.readthedocs.io/en/latest/btrfs-subvolume.html

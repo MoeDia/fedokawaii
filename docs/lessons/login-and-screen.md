@@ -102,4 +102,4 @@ Next: six keys that open nearly everything on this desktop.
 ## checked
 - The fedokawaii Guide, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - Linux-PAM, 1.7.2: https://github.com/linux-pam/linux-pam
-- shadow(5), shadow-utils-4.19: https://man7.org/linux/man-pages/man5/shadow.5.html
+- shadow(5), shadow-utils-4.20: https://man7.org/linux/man-pages/man5/shadow.5.html

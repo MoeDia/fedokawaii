@@ -135,5 +135,5 @@ Next: Neovim, and how never to be stuck in it.
 - Git manual (git remote), 2.56: https://git-scm.com/docs/git-remote
 - Git manual (git push, -u), 2.56: https://git-scm.com/docs/git-push
 - Git manual (git init, --bare), 2.56: https://git-scm.com/docs/git-init
-- ssh-keygen(1), OpenSSH-10.2p1: https://man.openbsd.org/ssh-keygen
+- ssh-keygen(1), OpenSSH-10.5p1: https://man.openbsd.org/ssh-keygen
 - GitHub Docs (connecting with SSH), current: https://docs.github.com/en/authentication/connecting-to-github-with-ssh
