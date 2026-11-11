@@ -457,3 +457,6 @@ they break.
 | r28-s60e2e | kawa-weather reads any kept forecast and .failed soundly (no 1e+17°, no stray words, nothing on stderr); kawa-drives reads any STATE file (no arithmetic on a time, a pulled stick always forgotten) | tests/status/test_weather.sh "S60.3: what it keeps fuzzed" · tests/drives/test_drives.sh "S60.3: its kept marks fuzzed" |
 | r28-s60f1 | the bar's volume module survives any pushed line: a bad mute or junk changes nothing, a leading zero reads as the number | tests/session/test_bar.sh "a pushed level that is not one" |
 | r28-s60f2 | a leading zero in dwl's status or the timer's state never ends the bar's reader or the clock: read as decimal, or passed over | tests/session/test_dwlstatus.sh "a leading zero" · tests/menus/test_timer.sh "a state with a leading zero" |
+| r28-s60f4 | the panel's FIFO and menu paths take only ASCII digits: "²" or "٣" never ends the reader, never reaches int() | tests/menus/test_panel.sh "S60.4: a number is ASCII digits" |
+| r28-s73l | repo private only after the branches are deleted; deadline Wed 11 23:59 | record: an end rule, kept in r28-plan.tsv (s66d) |
+| r28-s105b | the conductor pauses 9 min only after a pass that did not commit, never after one that did | record: a live check of the swapped conductor in ~/.cache/claude-r27.log |
