@@ -57,6 +57,8 @@ eq "$(kawa-backup status)" never
 record 0; eq "$(kawa-backup status)" today; record 1; eq "$(kawa-backup status)" yesterday; record 12; eq "$(kawa-backup status)" "12 days ago"
 printf 'garbage\n' >"$HOME/$REC"; eq "$(kawa-backup status)" never "a corrupt record reads as none"
 toolkit BACKUP_TARGET=""; eq "$(kawa-backup status)" "not set up"
+case_ "the record fuzzed (S60.3): kawa-backup's status and the fedokawaii reminder agree on every shape, seed logged"
+out=$(python3 -B -I "$(dirname "$0")/backup_record_fuzz.py" "$REPO/bin/kawa-backup" "$REPO/configs/setup/fedokawaii" "$TMP/rfuzz" --rounds 150 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
 case_ "no toolkit (its one place for the settings): said, exit 1"
 rm -rf "$KAWA_TOOLKIT"; rc 1 kawa-backup status; has "$(kawa-backup status 2>&1)" "cannot read the toolkit"
 

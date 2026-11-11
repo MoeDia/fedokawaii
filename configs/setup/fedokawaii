@@ -227,9 +227,10 @@ last_done() {   # the last update that reached its end — a run that stopped (a
   read -r t res < <(last_update) && [[ $res != stopped ]] && { echo "$t"; return 0; }
   return 1
 }
-last_backup() {   # the epoch of the last backup that ended (1: none yet)
-  local t _
-  IFS=$'\t' read -r t _ 2>/dev/null <"$BACKUP_REC" && num "$t" && { echo "$t"; return 0; }
+last_backup() {   # the epoch of the last backup that ended (1: none yet, or no time — as kawa-backup's last)
+  local t="" _
+  IFS=$'\t' read -r t _ 2>/dev/null <"$BACKUP_REC" || [[ -n $t ]] || return 1
+  [[ $t =~ ^[0-9]{1,12}$ ]] && ((10#$t <= now + DAY)) && { echo $((10#$t)); return 0; }
   return 1
 }
 backup_late() {   # the last backup is older than BACKUP_REMIND_DAYS (or there is none); 0 days: never late

@@ -106,9 +106,11 @@ ago() {   # ago EPOCH → today · yesterday · 12 days ago
   local d=$(( (EPOCHSECONDS - $1) / DAY ))
   if ((d <= 0)); then echo today; elif ((d == 1)); then echo yesterday; else echo "$d days ago"; fi
 }
-last() {   # last → the epoch of the last backup (1: none yet)
-  local t _
-  IFS=$'\t' read -r t _ 2>/dev/null <"$RECORD" && [[ $t =~ ^[0-9]+$ ]] && { echo "$t"; return 0; }
+last() {   # last → the epoch of the last backup (1: none yet, or no time: 08 is no octal, 20 digits
+           # would wrap, one over a day ahead was written by a wrong clock); no final newline is fine
+  local t="" _
+  IFS=$'\t' read -r t _ 2>/dev/null <"$RECORD" || [[ -n $t ]] || return 1
+  [[ $t =~ ^[0-9]{1,12}$ ]] && ((10#$t <= EPOCHSECONDS + DAY)) && { echo $((10#$t)); return 0; }
   return 1
 }
 status() {
