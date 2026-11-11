@@ -451,7 +451,7 @@ up_never_began() {
   local was now run
   was=$(cat "$UPD/hist" 2>/dev/null) || return 1
   [[ $was =~ ^[0-9]+$ ]] || return 1
-  run=$(systemctl list-units --plain --no-legend --state=running 'fedokawaii-dnf-*.service' 2>/dev/null) || return 1
+  run=$(systemctl list-units --plain --legend=no --state=running 'fedokawaii-dnf-*.service' 2>/dev/null) || return 1
   [[ -z $run ]] || return 1
   now=$(up_hist) || return 1
   [[ $now == "$was" ]]

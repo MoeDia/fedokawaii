@@ -1215,7 +1215,7 @@ urun "the session's bus: portals, notices, players" bash -c 'busctl --user list 
 # ════ 10. the journal: errors, warnings, crashes, denials ════════════════════════════════
 sec "10. the journal and the system's health"
 run "system units that failed" systemctl --failed --no-pager
-if nsf=$(systemctl --failed --no-legend 2>/dev/null | grep -c .); [[ -d /run/systemd/system ]]; then
+if nsf=$(systemctl --failed --legend=no 2>/dev/null | grep -c .); [[ -d /run/systemd/system ]]; then
   ((nsf)) && fail "$nsf system units failed" "send the report" || good "no system unit failed"
 fi
 sub "errors this boot (most frequent first)"

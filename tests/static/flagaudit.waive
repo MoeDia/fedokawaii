@@ -1,0 +1,2 @@
+# PROG FLAG reason — flags tests/static/flagaudit.py cannot find in the man page or --help, each checked by hand
+nvim --remote-expr documented in nvim's :help remote (/usr/share/nvim/runtime/doc/remote.txt:52, neovim-0.12.6, read 11 Nov 2026); nvim --help lists only "--remote[-subcommand]"

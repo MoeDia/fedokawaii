@@ -39,8 +39,8 @@ end
 LUAEOF
 out=$(python3 -B "$gate" "$t/ok.lua") && _ok || _no "$out"
 
-case_ "no tracked Lua file breaks under 5.5"
-mapfile -t files < <(git -C "$REPO" ls-files '*.lua' | grep -v '^\.claude/')
+case_ "no Lua file of ours breaks under 5.5"
+mapfile -t files < <(cd "$REPO" && find . -name '*.lua' -not -path './.claude/*' -not -path './.git/*' | sort)   # (run.sh: a copy, no .git)
 (( ${#files[@]} > 20 )) && _ok || _no "only ${#files[@]} Lua files found"
 out=$(cd "$REPO" && python3 -B "$gate" "${files[@]}") && _ok || _no "$out"
 

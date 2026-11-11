@@ -46,6 +46,7 @@ class Sink:
 
     def __init__(self):
         self.calls, self.guards, self.funcs = [], set(), set()
+        self.argv = []                       # (line, name, [literal or None per argument]): flagaudit.py
 
 
 class Lexer:
@@ -467,12 +468,13 @@ class Parser:
     def __init__(self, toks, sink):
         self.t, self.sink, self.fallback = toks, sink, False
 
-    def call(self, name, line):
+    def call(self, name, line, args=()):
         if name.startswith(("/usr/bin/", "/bin/", "/usr/sbin/", "/sbin/", "/usr/local/bin/", "/usr/local/sbin/", "/usr/libexec/")):
             name = name.rsplit("/", 1)[1]
         elif name.startswith("~/.local/bin/"):
             name = name.rsplit("/", 1)[1]
         self.sink.calls.append((line, name, self.fallback))
+        self.sink.argv.append((line, name, [a.lit for a in args]))
 
     def command(self, i):
         """the simple command at I (its name a literal): recorded with what it runs; returns
@@ -503,7 +505,7 @@ class Parser:
         elif name in self.sink.funcs:
             pass
         else:
-            self.call(name, line)
+            self.call(name, line, args)
         lits = [a.lit for a in args]
         # checks that make a program optional
         if name == "command" and lits[:1] in (["-v"], ["-V"]):
