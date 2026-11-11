@@ -45,7 +45,7 @@ iso=$(compgen -G "$dir/fedokawaii-*-$short.iso") || { say "RED: no ISO in $dir";
 say "built: $(cat "$iso.sha256")"
 vm=(bash "$frozen/tools/vm-iso-test.sh")
 "${vm[@]}" carry-make "$dir/carry.qcow2" >/dev/null || { say "RED: the drive of test things"; exit 1; }
-"${vm[@]}" whole r27-iso "$iso" "$dir/carry.qcow2" --no-sb; rc=$?
+"${vm[@]}" whole r27-iso "$iso" "$dir/carry.qcow2"; rc=$?
 cp -a "$HOME/VM/iso/vm/r27-iso/run" "$dir/run" 2>/dev/null
 "${vm[@]}" stop r27-iso >/dev/null 2>&1
 ((rc == 0)) || { say "RED: the whole path, exit $rc: $dir/run/log"; exit 1; }
