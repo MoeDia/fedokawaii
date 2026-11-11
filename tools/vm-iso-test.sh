@@ -5,7 +5,7 @@
 # virsh send-key, the setup, the login. No answer file, nothing of the harness in the ISO: the VM's
 # test marker, ssh and sudo reach the installed system through SMBIOS (systemd credentials), which a
 # real PC never has.
-#   bash tools/vm-iso-test.sh create NAME ISO [--disk GB] [--ram MIB] [--cpus N] [--port P] [--no-sb] [--bios] [--no-net] [--no-github] [--cd-first] [--usb QCOW2]
+#   bash tools/vm-iso-test.sh create NAME ISO [--disk GB] [--ram MIB] [--cpus N] [--port P] [--sb] [--bios] [--no-net] [--no-github] [--cd-first] [--usb QCOW2]
 #   bash tools/vm-iso-test.sh start|stop|destroy|state NAME
 #   bash tools/vm-iso-test.sh shot NAME OUT.png        the display, as it is
 #   bash tools/vm-iso-test.sh keys NAME TEXT…          letters typed; words in <> are keys: <enter> <tab> <down>
@@ -71,14 +71,14 @@ credential() {   # credential NAME TEXT — an SMBIOS type 11 string systemd imp
 
 do_create() {
   local name=$1 iso=$2; shift 2
-  local disk=80 ram=4096 cpus=6 port="" sb=yes fw=efi link=up cdfirst=0 usb="" nogh=0     # (the owner, 18:15: 4 GiB at most)
+  local disk=80 ram=4096 cpus=6 port="" sb=no fw=efi link=up cdfirst=0 usb="" nogh=0     # (the owner, 18:15: 4 GiB at most; S73: Secure Boot off)
   while (($#)); do
     case $1 in
       --disk) disk=$2; shift 2 ;;
       --ram) ram=$2; shift 2 ;;
       --cpus) cpus=$2; shift 2 ;;
       --port) port=$2; shift 2 ;;
-      --no-sb) sb=no; shift ;;
+      --sb) sb=yes; shift ;;
       --bios) fw=bios; shift ;;
       --no-net) link=down; shift ;;
       --no-github) nogh=1; shift ;;
