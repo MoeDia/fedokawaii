@@ -310,6 +310,14 @@ has "$(sed -n 66p "$REPO/tools/build-iso.sh")" 'configs/home/.config/nvim' "buil
 has "$(cat "$REPO/tools/build-iso.sh")" '"+MasonInstall $ghtools"' "build-iso installs Mason's GitHub tools (NVIM_GH_TOOLS) and the parsers in a scratch home…"
 has "$(cat "$REPO/tools/build-iso.sh")" '-cf - mason site | zstd -q -T1 -19 >"$work/pinned/nvim-tools.tar.zst"' "…on the stick as nvim-tools.tar.zst"
 has "$(sed -n '/^dev_mason() {/,/^}/p' "$REPO/setup.sh")" 'nvim_tools_unpack' "setup unpacks them before Mason and the parsers run"
+has "$(cat "$REPO/tools/build-iso.sh")" '(cd "$work/pinned" && sha256sum nvim-tools.tar.zst) >"$p/nvim-tools.sha256"' "build-iso writes nvim-tools.tar.zst's sum on the stick"
+# (s66c2 runs 4-7: post.sh asked every pinned file to be named by its sum, nvim-tools.tar.zst is not: the install failed)
+chk=$(sed -n '/^# (each named by its sum/,/nvim-tools.tar.zst is not the file/p' "$REPO/iso/screens/post.sh")
+pc=$TMP/postcheck; mkdir -p "$pc/st/pinned" "$pc/s"; printf a >"$pc/st/pinned/$(printf a | sha256sum | cut -d' ' -f1)"
+printf t >"$pc/st/pinned/nvim-tools.tar.zst"; (cd "$pc/st/pinned" && sha256sum nvim-tools.tar.zst) >"$pc/s/nvim-tools.sha256"
+STATE=$pc/st S=$pc/s bash -c "$chk" 2>/dev/null && _ok || _no "post.sh takes the stick's pinned files, nvim-tools.tar.zst by its written sum"
+printf u >"$pc/st/pinned/nvim-tools.tar.zst"
+out=$(STATE=$pc/st S=$pc/s bash -c "$chk" 2>&1) && _no "post.sh takes a changed nvim-tools.tar.zst" || has "$out" "post.sh: nvim-tools.tar.zst is not the file the stick was made with" "…and refuses a changed one, in words failed.py shows"
 eq "$(set +u; . "$REPO/lib/upstream.sh"; for t in $NVIM_GH_TOOLS; do [[ " $(sed -n 's/^MASON_TOOLS="\(.*\)"/\1/p' "$REPO/setup.sh") " == *" $t "* ]] || echo "$t"; done)" "" "NVIM_GH_TOOLS: each one of MASON_TOOLS"
 has "$(cat "$REPO/iso/screens/questions.py")" '"FK_VOLID": VOLID' "post.sh finds the stick by its name"
 has "$(cat "$REPO/iso/grub.cfg")" 'gfxmode=1920x1080,auto' "no EDID from a firmware: 800x600 otherwise"

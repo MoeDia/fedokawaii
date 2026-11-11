@@ -175,6 +175,7 @@ cp "$work/src/iso/screens/"* "$p/"
 cp "$work/art/console/sumi-console.psf" "$work/art/console/glyphs.py" "$p/"
 cp "$work/toolkit.tar.xz" "$p/"
 (cd "$work" && sha256sum toolkit.tar.xz) >"$p/toolkit.sha256"
+(cd "$work/pinned" && sha256sum nvim-tools.tar.zst) >"$p/nvim-tools.sha256"   # (post.sh: the one pinned file not named by its sum)
 # (anaconda.target wants plymouth-quit: the picture must stay until our first page is ready behind it)
 ln -s /dev/null "$work/product/etc/systemd/system/plymouth-quit.service"
 ln -s /dev/null "$work/product/etc/systemd/system/plymouth-quit-wait.service"

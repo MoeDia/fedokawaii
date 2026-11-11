@@ -41,7 +41,12 @@ mount -o ro "$(blkid -L "$FK_VOLID")" /tmp/fk-pinned
 cp -r --no-preserve=all /tmp/fk-pinned/pinned "$STATE/pinned"
 cp -r --no-preserve=all /tmp/fk-pinned/pinned-git "$STATE/pinned-git"   # (each checked by its commit as it is read)
 umount /tmp/fk-pinned
-for f in "$STATE"/pinned/*; do [[ $(sha256sum "$f" | cut -d' ' -f1) == "${f##*/}" ]] || exit 1; done
+# (each named by its sum; neovim's tools, made by the build, by the sum it wrote beside the toolkit's)
+for f in "$STATE"/pinned/*; do
+  [[ ${f##*/} == nvim-tools.tar.zst ]] && continue
+  [[ $(sha256sum "$f" | cut -d' ' -f1) == "${f##*/}" ]] || { echo "post.sh: ${f##*/} is not the file the stick was made with" >&2; exit 1; }
+done
+(cd "$STATE/pinned" && sha256sum --quiet -c "$S/nvim-tools.sha256") || { echo "post.sh: nvim-tools.tar.zst is not the file the stick was made with" >&2; exit 1; }
 
 # the first start's look: the splash in the installed boot image, before theme.sh's turn comes
 mkdir -p "$R/usr/share/plymouth/themes/sumi"

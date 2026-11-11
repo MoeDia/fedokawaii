@@ -1,6 +1,7 @@
 """iso/screens/failed.py — the kickstart's %onerror, and what runs in place of Anaconda's second copy
 (--if-unfinished: nothing, when %post has finished and the reboot is on its way): what failed, in our
 screen, its own words."""
+import fcntl
 import glob
 import os
 import re
@@ -9,7 +10,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from console import WIDTH, Screen, message_page, power_off, stop_progress, wrap  # noqa: E402
 
-LOGS = ("/tmp/fk-pre.log", "/tmp/anaconda.log", "/tmp/packaging.log", "/tmp/storage.log", "/tmp/program.log")
+# (fk-post.log: %post's own, in the installed system; s66c2: post.sh's exit was on no page, the last key import was)
+LOGS = ("/tmp/fk-pre.log", "/mnt/sysimage/var/log/fk-post.log", "/tmp/anaconda.log", "/tmp/packaging.log",
+        "/tmp/storage.log", "/tmp/program.log")
 ERASED = "/tmp/fk-disk-erased"     # (questions.py: the disk it erased)
 PACKAGING = ["/tmp/packaging.log"] + sorted(glob.glob("/tmp/dnf*.log"))
 # (the lines about keys and signatures, which name the key's URL and the package; s66c2: "Failed to import the GPG key" alone said neither)
@@ -24,7 +27,7 @@ def reason():
         try:
             with open(path, encoding="utf-8", errors="replace") as f:
                 for line in f:
-                    if re.search(r"\b(ERR|ERROR|CRIT|CRITICAL)\b", line):
+                    if re.search(r"\b(ERR|ERROR|CRIT|CRITICAL)\b|^post\.sh: ", line):
                         found.append(re.sub(r"^[0-9:,]+ \w+ [\w.]+: ?", "", line.strip()))
         except OSError:
             pass
@@ -67,8 +70,12 @@ def to_serial(lines):
     out = ["", "fedokawaii: the install failed"] + lines
     for path in dict.fromkeys(LOGS + tuple(PACKAGING)):
         out += [f"--- {path}"] + tail(path, 40)
+    # (opened without blocking, for a port with nobody on it; written blocking: s66c2 run 7's tail was cut after two logs)
+    fcntl.fcntl(fd, fcntl.F_SETFL, fcntl.fcntl(fd, fcntl.F_GETFL) & ~os.O_NONBLOCK)
+    data = ("\r\n".join(out) + "\r\n").encode("utf-8", "replace")
     try:
-        os.write(fd, ("\r\n".join(out) + "\r\n").encode("utf-8", "replace"))
+        while data:
+            data = data[os.write(fd, data):]
     except OSError:
         pass
     os.close(fd)
