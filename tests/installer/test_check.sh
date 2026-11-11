@@ -83,6 +83,15 @@ chk; eq "$RC" 0; has "$OUT" "!  ~/.bashrc does not load ~/.bashrc.d"
 case_ "offline: the repositories cannot be asked — every host ✘, the wlroots question a warning"
 back fresh; fkh net off
 chk; eq "$RC" 1; has "$OUT" "✘  unreachable: mirrors.fedoraproject.org"; has "$OUT" "!  could not ask the repositories for wlroots 0.20"
+case_ "GitHub blocked: ✘ — unless the stick brought every pinned file and bundle (then a note, ready)"
+back fresh; fkh unreachable api.github.com github.com release-assets.githubusercontent.com raw.githubusercontent.com
+chk; eq "$RC" 1; has "$OUT" "✘  unreachable: github.com"
+( source "$W/home/fkuser/fedokawaii/lib/common.sh"; source "$W/home/fkuser/fedokawaii/lib/upstream.sh"; read_conf "$W/home/fkuser/fedokawaii/fedokawaii.conf"; STATE_DIR=$W/var/lib/fedokawaii
+  d=$(pinned_dir); mkdir -p "$d" "$d-git"
+  pinned_files | while IFS=" " read -r u s; do : >"$d/$s"; done; pinned_repos | while IFS=" " read -r n r; do : >"$d-git/$n.bundle"; done )
+chk; eq "$RC" 0 "$(grep '✘' <<<"$OUT" | head -n3 | tr '\n' '|')"; has "$OUT" "·  unreachable: github.com — the stick brings every file setup takes from it"; lacks "$OUT" "✘"
+rm -f "$W/var/lib/fedokawaii/pinned-git/mako.bundle"
+chk; eq "$RC" 1 "one bundle missing: GitHub needed again"; has "$OUT" "✘  unreachable: github.com"
 case_ "a wrong clock: every site's certificate refused — the clock named, not DNS or a firewall"
 back fresh; fkh clock wrong
 chk; eq "$RC" 1; has "$OUT" "✘  unreachable: mirrors.fedoraproject.org — its certificate is refused: the clock is wrong?"

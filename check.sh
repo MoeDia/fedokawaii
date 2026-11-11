@@ -21,6 +21,7 @@ done
 [[ $EUID -eq 0 ]] || { echo "run with sudo: sudo bash check.sh" >&2; exit 2; }
 LOG_FILE=/var/log/fedokawaii-check.log; : >"$LOG_FILE"
 source "$REPO_DIR/lib/common.sh"
+source "$REPO_DIR/lib/upstream.sh"
 read_conf "$REPO_DIR/fedokawaii.conf"
 STATE_DIR=/var/lib/fedokawaii
 
@@ -189,6 +190,8 @@ for h in mirrors.fedoraproject.org download1.rpmfusion.org copr.fedorainfracloud
          api.github.com github.com release-assets.githubusercontent.com raw.githubusercontent.com \
          lscr.io ghcr.io pypi.org files.pythonhosted.org; do
   if reachable "$h"; then pass "reachable: $h"
+  # (GitHub serves setup only the pinned files and sources: a stick that brought them all needs none)
+  elif [[ $h == *github* ]] && ((CURL_RC != 60)) && pinned_all_here; then info "unreachable: $h — the stick brings every file setup takes from it"
   # (60: the site answered, its certificate was refused — a clock years off does that to every site)
   elif ((CURL_RC == 60)); then fail "unreachable: $h" "its certificate is refused: the clock is wrong? ($(date '+%F %H:%M') — timedatectl set-ntp true)"
   else fail "unreachable: $h" "DNS, firewall or proxy?"; fi

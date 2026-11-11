@@ -144,6 +144,14 @@ pinned_git() {
   [[ -f $GIT_FROM ]] || GIT_FROM=$2 GIT_DEPTH=(--depth 1)
 }
 
+# pinned_all_here — the stick brought every pinned file and every bundle: setup needs no GitHub
+# (check.sh asks before it calls GitHub's hosts a reason to stop)
+pinned_all_here() {
+  local url sum name rest
+  while IFS=" " read -r url sum; do [[ -f $(pinned_dir)/$sum ]] || return 1; done < <(pinned_files)
+  while IFS=" " read -r name rest; do [[ -f $(pinned_dir)-git/$name.bundle ]] || return 1; done < <(pinned_repos)
+}
+
 # fetch_pinned URL SHA256 [NAME] → the stick's copy (pinned_dir) or else downloaded, checked,
 # unpacked into a fresh dir; sets REL_DIR. A release file that is no archive (bluetui's is the
 # binary itself) is put there as NAME. Returns 1 (nothing installed) when the download fails or
