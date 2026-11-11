@@ -248,6 +248,7 @@ world() {   # world fresh|built [--themed]
   cp -a --no-preserve=ownership "$TI/stubs/." "$W/usr/local/bin/"
   mkdir -p "$W/home/fkuser/fedokawaii"
   (cd "$REPO" && tar --exclude=./docs --exclude=./tests --exclude=./.git -cf - .) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"
+  (cd "$REPO" && tar -cf - ./tests/static/sete.waive) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the static checks' report reads it)
   (cd "$REPO" && tar -cf - ./docs/lessons) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the lessons step reads them)
   printf '%s\n' "# .bashrc" 'if [ -d ~/.bashrc.d ]; then for rc in ~/.bashrc.d/*; do . "$rc"; done; fi' >"$W/home/fkuser/.bashrc"
   # the desktop's start check (the update's: tools/regress) as it would see this machine, which has
@@ -568,7 +569,7 @@ built() {
   printf '%s\n' "pre_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard pre" "post_transaction::::mode=json:/usr/local/sbin/kawa-dnf-guard post" \
     >"$W/etc/dnf/libdnf5-plugins/actions.d/fedokawaii-guard.actions"
   printf '%s\n' "wlroots 0.20" "libxcb.so.1 libxcb build" >"$S/needs"
-  : >"$W/etc/systemd/system/fedokawaii-after-dnf.service"
+  printf '%s\n' '[Unit]' 'Description=Fedokawaii after dnf' '[Service]' 'Type=oneshot' 'ExecStart=/usr/bin/true' >"$W/etc/systemd/system/fedokawaii-after-dnf.service"
   mkdir -p "$W/etc/systemd/system"; ln -sfn ../../../usr/lib/systemd/system/greetd.service "$W/etc/systemd/system/display-manager.service"
   mkdir -p "$W/usr/local/libexec" "$W/usr/local/lib/systemd/user" "$W/usr/local/share/dbus-1/services" "$W/usr/local/share/xdg-desktop-portal/portals"
   printf '#!/bin/sh\necho "xdg-desktop-portal-termfilechooser 1.5.0"\n' >"$W/usr/local/libexec/xdg-desktop-portal-termfilechooser"
