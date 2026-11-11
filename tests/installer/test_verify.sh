@@ -91,6 +91,13 @@ back built
 rm -f "$W/usr/local/libexec/xdg-desktop-portal-termfilechooser"
 V; eq "$RC" 3 "a failure: verify ran, something needs you"; has "$OUT" "✘  yazi file dialog not built (termfilechooser)"
 
+case_ "ShellCheck with a warning in the toolkit: a failure, counted, the first one named; clean: a pass"
+back built; V; has "$OUT" "✔  ShellCheck: no warning in the toolkit's scripts"
+back built
+printf '%s\n' "setup.sh:12:3: warning: x is referenced but not assigned. [SC2154]" "lib/net.sh:4:1: warning: y appears unused. [SC2034]" >"$FKH/shellcheck-out"
+V; eq "$RC" 3 "a failure"; has "$OUT" "✘  ShellCheck: 2 warning(s)"; has "$OUT" "setup.sh:12:3: warning: x is referenced"
+rm -f "$FKH/shellcheck-out"
+
 case_ "dwl's source without the whole patch (it would not come off cleanly): a failure, named"
 back built; echo 1 >"$FKH/rc-git-reverse"
 V; eq "$RC" 3; has "$OUT" "✘  dwl.patch applied"
