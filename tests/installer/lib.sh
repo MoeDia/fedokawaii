@@ -488,6 +488,9 @@ asobi_world() {
   mkdir -p "$W/etc/pam.d" "$W/etc/polkit-1/rules.d" "$W/etc/xkb/symbols" "$W/etc/systemd/system"
   cp "$REPO/configs/setup/asobi/kawa-asobi.pam" "$W/etc/pam.d/kawa-asobi"; cp "$REPO/configs/setup/asobi/xkb-symbols" "$W/etc/xkb/symbols/kawa-asobi"
   cp "$REPO/configs/setup/asobi/kawa-asobi.service" "$W/etc/systemd/system/kawa-asobi.service"
+  mkdir -p "$W/usr/local/sbin" "$W/usr/local/bin"   # (the programs its unit starts, as asobi_system puts them: verify's systemd-analyze looks for them)
+  install -m 0755 "$REPO/configs/setup/asobi/kawa-asobi-root" "$W/usr/local/sbin/kawa-asobi-root"
+  install -m 0755 "$REPO/configs/setup/asobi/kawa-asobi-session" "$W/usr/local/bin/kawa-asobi-session"
   mkdir -p "$W/etc/systemd/system/user@$au.service.d"; printf '[Service]\nProtectHome=tmpfs\n' >"$W/etc/systemd/system/user@$au.service.d/50-kawa-asobi.conf"   # (its walls: its manager's alone)
   sed 's/DESK_USER/fkuser/g' "$REPO/configs/setup/asobi/kawa-asobi.rules" >"$W/etc/polkit-1/rules.d/60-kawa-asobi.rules"
 }

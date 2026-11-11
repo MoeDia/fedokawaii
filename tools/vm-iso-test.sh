@@ -5,7 +5,7 @@
 # virsh send-key, the setup, the login. No answer file, nothing of the harness in the ISO: the VM's
 # test marker, ssh and sudo reach the installed system through SMBIOS (systemd credentials), which a
 # real PC never has.
-#   bash tools/vm-iso-test.sh create NAME ISO [--disk GB] [--ram MIB] [--cpus N] [--port P] [--no-sb] [--bios] [--no-net] [--cd-first] [--usb QCOW2]
+#   bash tools/vm-iso-test.sh create NAME ISO [--disk GB] [--ram MIB] [--cpus N] [--port P] [--no-sb] [--bios] [--no-net] [--no-github] [--cd-first] [--usb QCOW2]
 #   bash tools/vm-iso-test.sh start|stop|destroy|state NAME
 #   bash tools/vm-iso-test.sh shot NAME OUT.png        the display, as it is
 #   bash tools/vm-iso-test.sh keys NAME TEXT…          letters typed; words in <> are keys: <enter> <tab> <down>
@@ -71,7 +71,7 @@ credential() {   # credential NAME TEXT — an SMBIOS type 11 string systemd imp
 
 do_create() {
   local name=$1 iso=$2; shift 2
-  local disk=80 ram=4096 cpus=6 port="" sb=yes fw=efi link=up cdfirst=0 usb=""     # (the owner, 18:15: 4 GiB at most)
+  local disk=80 ram=4096 cpus=6 port="" sb=yes fw=efi link=up cdfirst=0 usb="" nogh=0     # (the owner, 18:15: 4 GiB at most)
   while (($#)); do
     case $1 in
       --disk) disk=$2; shift 2 ;;
@@ -81,6 +81,7 @@ do_create() {
       --no-sb) sb=no; shift ;;
       --bios) fw=bios; shift ;;
       --no-net) link=down; shift ;;
+      --no-github) nogh=1; shift ;;
       --cd-first) cdfirst=1; shift ;;
       --usb) usb=$2; shift 2 ;;
       *) echo "vm-iso-test: create: unknown option $1" >&2; exit 2 ;;
@@ -113,6 +114,15 @@ do_create() {
 d /home/$TEST_USER/.ssh 0700 $TEST_UID $TEST_UID -
 f+ /home/$TEST_USER/.ssh/authorized_keys 0600 $TEST_UID $TEST_UID - $pub
 f+ /etc/sudoers.d/90-iso-test 0440 root root - $sudoers"
+  # --no-github: GitHub's hosts resolve to nowhere on the installed system (/etc/hosts, appended at
+  # each start; passt has no filter of its own): setup must take every pinned source from the stick
+  local h
+  if ((nogh)); then
+    for h in github.com api.github.com codeload.github.com raw.githubusercontent.com objects.githubusercontent.com \
+      release-assets.githubusercontent.com github-releases.githubusercontent.com; do
+      tmp+=$'\n'"w+ /etc/hosts - - - - 0.0.0.0 $h\\n"
+    done
+  fi
   # (built as the PC is, GPU=amd, as tools/vm-smoke.sh builds: the same packages, so what is proven is his)
   local resume
   resume=$(printf '%s\n' '[Service]' "ExecStartPre=-/usr/bin/sed -i 's/^GPU=\"auto\"/GPU=\"amd\"/' /usr/local/lib/fedokawaii/fedokawaii.conf")
