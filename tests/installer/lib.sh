@@ -248,6 +248,7 @@ world() {   # world fresh|built [--themed]
   cp -a --no-preserve=ownership "$TI/stubs/." "$W/usr/local/bin/"
   mkdir -p "$W/home/fkuser/fedokawaii"
   (cd "$REPO" && tar --exclude=./docs --exclude=./tests --exclude=./.git -cf - .) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"
+  (cd "$REPO" && tar -cf - ./docs/lessons) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the lessons step reads them)
   printf '%s\n' "# .bashrc" 'if [ -d ~/.bashrc.d ]; then for rc in ~/.bashrc.d/*; do . "$rc"; done; fi' >"$W/home/fkuser/.bashrc"
   # the desktop's start check (the update's: tools/regress) as it would see this machine, which has
   # no screen — in the project as the user cloned it, so every toolkit made from it (setup's, a
