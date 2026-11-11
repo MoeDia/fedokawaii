@@ -140,6 +140,21 @@ pinned_repos() {
   echo "yazi $YAZI_REPO refs/tags/$YAZI_TAG"
   echo "blesh $BLESH_REPO $BLESH_COMMIT"
   echo "blesh-contrib $BLESH_CONTRIB_REPO $BLESH_COMMIT:contrib@blesh"
+  nvim_pins | while IFS=" " read -r name url commit branch; do echo "nvim-$name $url $commit"; done
+}
+# nvim_pins — "NAME URL COMMIT BRANCH", one a line: lazy.nvim and every plugin of the desktop's own
+# lazy-lock.json at its locked commit (the repository from the plugin's spec in lua/plugins/, which
+# names it "owner/NAME"; lazy.nvim's own is folke's). On the stick as bundles nvim-NAME: setup puts
+# each in neovim's lazy/ folder before lazy.nvim starts, so neither its first start nor
+# `Lazy! restore` reaches GitHub (a commit the stick's bundle has is never fetched)
+nvim_pins() {
+  local nv name commit branch slug
+  nv="$(cd "${BASH_SOURCE[0]%/*}/.." && pwd)/configs/home/.config/nvim"
+  while IFS=" " read -r name branch commit; do
+    if [[ $name == lazy.nvim ]]; then slug=folke/lazy.nvim
+    else slug=$(grep -rhoE "\"[A-Za-z0-9_.-]+/${name//./\\.}\"" "$nv/lua/plugins" | sed -n '1s/"//gp'); fi
+    echo "$name https://github.com/$slug.git $commit $branch"
+  done < <(sed -n 's/^ *"\([^"]*\)": *{ *"branch": *"\([^"]*\)", *"commit": *"\([0-9a-f]\{40\}\)".*/\1 \2 \3/p' "$nv/lazy-lock.json")
 }
 # pinned_git NAME URL → GIT_FROM: the stick's bundle of NAME, or else URL; GIT_DEPTH: --depth 1
 # for GitHub, nothing for a bundle (it has no shallow form)

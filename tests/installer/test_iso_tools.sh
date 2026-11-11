@@ -303,6 +303,10 @@ has "$(cat "$REPO/tools/build-iso.sh")" '-map "$work/pinned-git" /pinned-git' "â
 has "$(cat "$REPO/iso/screens/post.sh")" 'cp -r --no-preserve=all /tmp/fk-pinned/pinned-git "$STATE/pinned-git"' "â€¦and into the installed system (pinned_git)"
 eq "$(set +u; . "$REPO/fedokawaii.conf"; . "$REPO/lib/upstream.sh"; pinned_repos | awk '$2 !~ /^https:\/\/github\.com\/.*\.git$/ || NF != 3' | wc -l)" 0 "pinned_repos: a name, a GitHub URL and a ref each"
 eq "$(grep -c 'pinned_git [a-z-]* "\$' "$REPO/lib/upstream.sh" "$REPO/setup.sh" | awk -F: '{ n += $2 } END { print n }')" 6 "a new pinned_git call needs its line in pinned_repos"
+eq "$(set +u; . "$REPO/lib/upstream.sh"; nvim_pins | awk '$2 ~ /^https:\/\/github\.com\/[^\/]+\/[^\/]+\.git$/ && $3 ~ /^[0-9a-f]{40}$/ && NF == 4' | wc -l)" \
+  "$(grep -c '"commit"' "$REPO/configs/home/.config/nvim/lazy-lock.json")" "nvim_pins: every plugin of the lock, its repository from its spec, at its commit (on the stick)"
+has "$(sed -n '/^nvim_restore() {/,/^}/p' "$REPO/setup.sh")" 'nvim_seed' "neovim's plugins come from the stick's bundles before lazy.nvim starts"
+has "$(sed -n 66p "$REPO/tools/build-iso.sh")" 'configs/home/.config/nvim' "build-iso has the lock nvim_pins reads"
 has "$(cat "$REPO/iso/screens/questions.py")" '"FK_VOLID": VOLID' "post.sh finds the stick by its name"
 has "$(cat "$REPO/iso/grub.cfg")" 'gfxmode=1920x1080,auto' "no EDID from a firmware: 800x600 otherwise"
 

@@ -63,7 +63,7 @@ done
 # ── the pictures ─────────────────────────────────────────────────────────────
 # (from the commit, not the working tree: the same bytes whatever lies around)
 mkdir "$work/src"
-git -C "$repo" archive "$commit" -- art configs/setup tools iso lib configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png | tar -xf - -C "$work/src"
+git -C "$repo" archive "$commit" -- art configs/setup configs/home/.config/nvim tools iso lib configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png | tar -xf - -C "$work/src"
 python3 -B "$work/src/tools/build-iso-art.py" "$work/art" "fedokawaii $(date -u -d "@$SOURCE_DATE_EPOCH" +%Y.%m.%d) · ${commit:0:7} · Fedora $ISO_RELEASE"
 
 # reproducible <dir> <out>: a directory as a newc cpio, sorted, its times the commit's, root's
@@ -107,7 +107,7 @@ while read -r name url ref; do
   git -C "$bare" bundle verify -q "$b" >/dev/null 2>&1
   cp --reflink=auto "$b" "$work/pinned-git/$name.bundle"
 done < <(set +u; source "$work/fedokawaii.conf" && source "$work/src/lib/upstream.sh" && pinned_repos)
-(($(find "$work/pinned-git" -type f | wc -l) == 6)) || { echo "build-iso: a pinned git source is missing" >&2; exit 1; }
+(($(find "$work/pinned-git" -type f | wc -l) == $(set +u; source "$work/fedokawaii.conf" && source "$work/src/lib/upstream.sh" && pinned_repos | wc -l))) || { echo "build-iso: a pinned git source is missing" >&2; exit 1; }
 # ── yazi's crates (lib/upstream.sh YAZI_CRATES_SHA256): crates.io's and its ratatui fork on GitHub,
 # vendored at YAZI_COMMIT with cargo's own source replacement, so its build reaches neither; made the
 # same bytes each time (a sorted tar, no times or owners, zstd on one thread), refused if not the pin

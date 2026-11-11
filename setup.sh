@@ -2053,7 +2053,26 @@ user_dirs() {
 # tested together, moved only with this toolkit): the missing cloned, the moved checked out, what
 # is no longer listed gone. Never anything that floats to a plugin's newest: only the lock moves them
 nvim_restore() {
-  run as_user env "${GIT_ENV[@]}" timeout 900 nvim --headless '+Lazy! restore' '+Lazy! clean' +qa
+  nvim_seed
+  if nvim_at_lock; then run as_user timeout 900 nvim --headless '+Lazy! clean' +qa   # (restore fetches each one: not when all are there)
+  else run as_user env "${GIT_ENV[@]}" timeout 900 nvim --headless '+Lazy! restore' '+Lazy! clean' +qa; fi
+}
+# nvim_seed — each plugin the stick brought (nvim_pins: a bundle at its locked commit) put in neovim's
+# lazy/ folder at that commit, on the lock's branch, its origin the plugin's GitHub (where a later
+# toolkit's lock may move it); one already at its commit, or with no bundle here, is left as it is
+nvim_seed() {
+  local name url commit branch dir bundle
+  while IFS=" " read -r name url commit branch; do
+    dir=$TARGET_HOME/.local/share/nvim/lazy/$name bundle=$(pinned_dir)-git/nvim-$name.bundle
+    [[ -f $bundle ]] || continue
+    [[ $(as_user git -C "$dir" rev-parse HEAD 2>/dev/null) == "$commit" ]] && continue
+    if [[ ! -d $dir/.git ]]; then
+      as_user rm -rf "$dir"; as_user mkdir -p "${dir%/*}"
+      as_user git -c advice.defaultBranchName=false clone -q --no-checkout "$bundle" "$dir" || { log "neovim's $name: its bundle would not clone"; continue; }
+    else as_user git -C "$dir" fetch -q "$bundle" refs/heads/pinned || { log "neovim's $name: its bundle would not fetch"; continue; }; fi
+    as_user git -C "$dir" checkout -q -B "$branch" "$commit" && as_user git -C "$dir" remote set-url origin "$url" \
+      || log "neovim's $name: not put at its commit from the stick"
+  done < <(nvim_pins)
 }
 s_nvim_plugins() {   # (the config comes first, as the theme will install it: it names the plugins and their commits)
   if [[ ! -f $TARGET_HOME/.config/nvim/init.lua ]]; then
