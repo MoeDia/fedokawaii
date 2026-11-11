@@ -16,7 +16,7 @@ Goes: `.ruff_cache/` (stray, ignored, never committed).
 | `configs/setup/` | (su03b, done) what was `system/`: units, helpers and files installed outside `$HOME` (`fedokawaii-*`, `kawa-dnf-guard`, `kawa-fixer`, `kawa-greet`, `kawa-snap`, `start-dwl`, `plymouth/`, `fonts/`, `asobi/`, sysctl, tuned, pam). Helpers that are executables go to `bin/` when they are `kawa-*`, to `configs/system/usr/local/bin/` otherwise; `configs/system/` stays the mirror of `/` that theme.sh walks, so these files sit beside it, not in it | the second "system" name |
 | `art/` | pixel sources only: `icons*.txt`, `signs.txt`, `cursors.txt`, heads, `ink/`, `masters/`, `grub/` | generated output (fonts, PNGs) |
 | `iso/` | kickstart, grub.cfg, inputs, `screens/` | |
-| `docs/` | `design-system.md` (the truth), Guide and Learn sources and PDFs, `lessons/`, `learn/`, `build/`, `art/`, and this page | notes of a round (→ `.claude/notes/`) |
+| `docs/` | `design-system.md` (the truth), `performance.md` (how speed is measured), Guide and Learn sources and PDFs, `lessons/`, `learn/`, `build/`, `art/`, and this page | notes of a round (→ `.claude/notes/`) |
 | `tests/` | `tests/<area>/test_*.sh`, `lib/`, `run.sh` | tools that are not tests |
 | `tools/` | builders and proofs, in **sub-folders by job** (below) | |
 | `.claude/` | `notes/`, `inbox.md`, `plan.md`, `review/`, conductor units | nothing the product needs at run time |

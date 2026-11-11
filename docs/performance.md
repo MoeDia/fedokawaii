@@ -1,0 +1,91 @@
+# Performance — how fedokawaii is measured
+
+The one method for every speed, frame and memory claim (owner, 9 Nov 2026, inbox S68 and
+S69). A number not measured this way is a lead, never a result.
+
+## 1. A measurement
+
+- **Repeated.** At least 10 runs; 30 for anything that takes under a second.
+- **Warm-up thrown away.** The first 3 runs of a warm series are dropped. A *cold* start
+  (first after boot or `echo 3 > drop_caches`, VM only) and a *warm* start (the program ran
+  before, its files in the page cache) are two separate metrics, never mixed.
+- **Reported as a distribution:** median, p95 (the slowest run in 20) and spread
+  (MAD: the median distance from the median; and min to max). Never one number.
+- **Conditions written down** in the run's header: mood (dark/light), mode, kernel, dwl build,
+  machine (PC or VM name), what else was running (`ps` count and the top 5 by CPU), load level.
+- **Seeded.** Order and conditions are shuffled from a seed printed in the header (S69), so a
+  run can be replayed exactly. Before/after pairs are interleaved A B B A and so on, never all of A then
+  all of B.
+- **Timed inside the source.** Frames from dwl's own frame log (`DWL_FRAMELOG`,
+  `tools/framestat.py`), never from a recorder: wf-recorder's readback perturbs timing and is
+  used only to look at frames.
+
+## 2. Pass or fail
+
+Every metric has a saved baseline (its runs, not only the median) and a budget.
+A run **fails** when either:
+1. its median exceeds the budget, or
+2. its median is worse than the baseline's median by more than the noise, where
+   noise = 3 × the baseline's MAD, at least 1 % of the median, and for anything seen on the
+   glass at least one refresh (6.94 ms at 144 Hz): a frame cannot be late by less.
+
+A failing run is re-measured once, interleaved with the old build (A B B A, 10 pairs). Still
+failing: it is a regression, fixed or the budget changed with a reason in the ledger.
+
+## 3. Metrics and budgets
+
+Baseline: round 27's "before", `~/.cache/fedokawaii-perf/r27-before/` (27 Oct 2026, the PC,
+dark, idle, `tools/perf.sh` and `tools/perf-load.sh`). Each budget says why.
+
+| Metric | Where | r27 before | Budget | Why |
+|---|---|---|---|---|
+| Boot: firmware + loader + kernel + initrd + userspace | VM and PC (`systemd-analyze`, `critical-chain`) | 10.7 + 1.9 + 1.7 + 3.5 + 2.6 s | userspace ≤ 3 s; kernel + initrd ≤ 6 s | firmware is the board's; our part must not add a second |
+| Login to a usable desktop (greeter submit → bar drawn) | VM | not measured | ≤ 1.5 s | the bar is the first thing he sees |
+| Idle CPU after login, 30 s | PC idle, VM | 0.18 % | ≤ 0.5 % | nothing polls; a busy idle is a bug |
+| Idle wake-ups per s (`/proc/*/schedstat` deltas) | VM | not measured | ≤ 50 for the desktop's processes | wake-ups cost the CPU's deep sleep |
+| Desktop PSS (dwl, waybar, kawa-*, foot server) | PC idle, VM | 132 MiB | ≤ 160 MiB; growth after 8 h ≤ 5 % | RAM is paramount; growth is a leak |
+| Terminal: press → first frame (warm) | PC idle | p50 ≈ 12 ms, max 14.7 | p95 ≤ 2 refreshes after dwl gets the key | a window must feel instant |
+| Launcher, Super+U, quick settings, lock, greeter, learning TUI: press → glass (cold and warm) | PC idle (glass), VM (cold) | menus p50 8.4 · p95 25 ms | warm p95 ≤ 4 refreshes (28 ms); cold ≤ 300 ms | p95 over 4 refreshes is a visible hitch |
+| Helium first start / later start | VM, throw-away profile | not measured | cold ≤ 1.5 s, warm ≤ 0.6 s | a browser is the heaviest thing he opens |
+| Frames: bar, lock animations, learning TUI pixel art (S63) | PC idle, headless gles2 | 0 dropped (1 970 streak frames idle, 10 305 under load) | 0 dropped, interval p99 ≤ 1.01 refresh | one dropped frame at 144 Hz is visible to him |
+| Frame build in dwl | every frame run | p99 ≤ 422 µs | p99 ≤ 1 ms | leaves the GPU 6 of 6.94 ms |
+| Typing: key → glass | PC idle | p50 18.6 · p95 24 ms | p95 ≤ 4 refreshes | typing must not lag the hand |
+| Super+U update time, its rollback time | VM | not measured | rollback ≤ the update's time | a rollback is the rescue |
+| Disk after install; growth after a week of logs | VM | not measured | journal ≤ 200 MiB a week (journald caps) | a full disk breaks everything quietly |
+
+"not measured" rows get their baseline in their first run; the budget stands from then.
+
+## 4. Intensity
+
+- **Under load:** every frame and latency metric is measured again with heavy load:
+  a big compile (`make -j$(nproc)` of the kernel tree or dwl in a loop), many Helium tabs
+  (`tools/perf-load.sh`'s scene), heavy disk I/O (`fio`, random 4 k read/write), CPU
+  (`stress-ng --cpu 0`). Budgets under load: 0 dropped frames, input p95 ≤ 6 refreshes, the
+  lock's animation unchanged.
+- **Spam:** each launcher key pressed 20 times fast (`wtype`, 10 ms apart): exactly one window
+  or menu opens; the 20 presses add no frame over budget.
+- **Random (S69):** load level, window count, timing gaps (instant to minutes) and inputs
+  drawn from the seed; the monkey and chaos runs run in the VM only.
+
+## 5. Safety
+
+Tests that need his hardware (the GPU, 144 Hz) run on the PC only while it is idle
+(`tools/away.sh`), locked, and none of his apps open; nothing of his is stopped or closed.
+A run stops at once if input arrives, or a temperature reaches its vendor's documented limit
+(read from the hwmon `*_crit` value the driver exposes). Everything else runs in the VM.
+
+## 6. Tools
+
+Only what Fedora ships, checked against their own docs before use:
+systemd-analyze (systemd 259, `man systemd-analyze`), `/proc` (`man 5 proc`), wtype, dwl's frame
+log and `tools/framestat.py` (ours), and two new ones for load:
+- `stress-ng` 0.22.01, Fedora updates (`dnf info stress-ng`, 11 Nov 2026; upstream
+  https://github.com/ColinIanKing/stress-ng)
+- `fio` 3.40, Fedora (`dnf info fio`, 11 Nov 2026; upstream https://git.kernel.dk/?p=fio.git)
+
+Installed in the VM only; never on the PC this round.
+
+## 7. Report
+
+Each round's report has a before and after table for every metric in §3: median, p95, MAD,
+runs, seed, conditions, pass or fail.
