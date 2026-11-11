@@ -311,6 +311,9 @@ has "$(cat "$REPO/tools/build-iso.sh")" '"+MasonInstall $ghtools"' "build-iso in
 has "$(cat "$REPO/tools/build-iso.sh")" '-cf - mason site | zstd -q -T1 -19 >"$work/pinned/nvim-tools.tar.zst"' "…on the stick as nvim-tools.tar.zst"
 has "$(sed -n '/^dev_mason() {/,/^}/p' "$REPO/setup.sh")" 'nvim_tools_unpack' "setup unpacks them before Mason and the parsers run"
 has "$(cat "$REPO/tools/build-iso.sh")" '(cd "$work/pinned" && sha256sum nvim-tools.tar.zst) >"$p/nvim-tools.sha256"' "build-iso writes nvim-tools.tar.zst's sum on the stick"
+# (s59d: Mason's receipts hold times and the day's registry: two builds of 748325a differed in nvim-tools.tar.zst alone)
+has "$(cat "$REPO/tools/build-iso.sh")" '[[ $(sha256sum "$n" | cut -d' "' '"' -f1) == "$ntools" ]] || { echo "build-iso: neovim'"'"'s tools are not the pinned bytes (sha256)"' "build-iso takes neovim's tools only as the pinned bytes"
+[[ $(set +u; source "$REPO/lib/upstream.sh" && echo "$NVIM_TOOLS_SHA256") =~ ^[0-9a-f]{64}$ ]] && _ok || _no "lib/upstream.sh pins NVIM_TOOLS_SHA256"
 # (s66c2 runs 4-7: post.sh asked every pinned file to be named by its sum, nvim-tools.tar.zst is not: the install failed)
 chk=$(sed -n '/^# (each named by its sum/,/nvim-tools.tar.zst is not the file/p' "$REPO/iso/screens/post.sh")
 pc=$TMP/postcheck; mkdir -p "$pc/st/pinned" "$pc/s"; printf a >"$pc/st/pinned/$(printf a | sha256sum | cut -d' ' -f1)"

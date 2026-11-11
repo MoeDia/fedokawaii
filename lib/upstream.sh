@@ -162,6 +162,9 @@ nvim_pins() {
 # (nvim_tools_unpack). basedpyright and debugpy are PyPI's: their venvs are made at install, on the
 # new system's own python3 (a venv names its Python's version and its home's path)
 NVIM_GH_TOOLS="codelldb lua-language-server ruff taplo"
+# NVIM_TOOLS_SHA256 — that nvim-tools.tar.zst's sum: Mason's are the day's builds, so one is kept
+# (tools/build-iso.sh's cache) and every ISO carries the same bytes (S42); this one is s66c2 run 9's
+NVIM_TOOLS_SHA256=96a054507272850d849a7b5bb28814b790a1caa1fb9ae5f06294b56c7a31c4b0
 # pinned_git NAME URL → GIT_FROM: the stick's bundle of NAME, or else URL; GIT_DEPTH: --depth 1
 # for GitHub, nothing for a bundle (it has no shallow form)
 pinned_git() {

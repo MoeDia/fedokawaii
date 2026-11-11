@@ -129,29 +129,38 @@ cp --reflink=auto "$c" "$work/pinned/$crates"
 # ── neovim's tools from GitHub (lib/upstream.sh NVIM_GH_TOOLS) and treesitter's parsers: the commit's
 # config in a scratch home, its plugins from the bundles above, Mason and prefetch.lua run there; then
 # mason/ and site/ as one sorted tar, the scratch home in their files written @HOME@ (setup makes it
-# the user's). Their versions are the day's (Mason takes the registry's newest): the sum is in this log
+# the user's). Mason takes the registry's newest and its receipts hold times: never the same bytes
+# twice, so the one tar is pinned (lib/upstream.sh NVIM_TOOLS_SHA256) and kept in the cache; a new
+# one is built only when the cache lacks it, refused if not the pin (adopt it: its sum, in this log)
 say "neovim's tools and parsers"
-h=$work/nvim-home nd=$work/nvim-home/.local/share/nvim
-mkdir -p "$h/.config" "$nd/lazy"
-cp -r "$work/src/configs/home/.config/nvim" "$h/.config/nvim"
-while read -r name url sha branch; do
-  git -c advice.defaultBranchName=false clone -q --no-checkout "$work/pinned-git/nvim-$name.bundle" "$nd/lazy/$name"
-  git -C "$nd/lazy/$name" checkout -q -B "$branch" "$sha"
-done < <(source "$work/src/lib/upstream.sh" && nvim_pins)
-ghtools=$(set +u; source "$work/src/lib/upstream.sh" && echo "$NVIM_GH_TOOLS")
-env -i HOME="$h" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_CONFIG_HOME="$h/.config" XDG_DATA_HOME="$h/.local/share" \
-  XDG_STATE_HOME="$h/.local/state" XDG_CACHE_HOME="$h/.cache" timeout 1800 nvim --headless '+Lazy! load mason.nvim' \
-  "+MasonInstall $ghtools" '+Lazy! load nvim-treesitter' '+lua require("config.prefetch").sync()' +qa >"$work/nvim.log" 2>&1 \
-  || { tail -n5 "$work/nvim.log" >&2; exit 1; }
-for t in $ghtools; do [[ -d $nd/mason/packages/$t ]] || { echo "build-iso: Mason's $t did not install" >&2; exit 1; }; done
-np=$(sed -n "/^local PARSERS = {/,/^}/p" "$h/.config/nvim/lua/config/prefetch.lua" | grep -oE '"[a-z_]+"' | wc -l)
-(($(find "$nd/site/parser" -name '*.so' | wc -l) == np)) || { echo "build-iso: not all $np of treesitter's parsers built" >&2; exit 1; }
-rm -rf "$nd/mason/staging" "$nd/mason/packages/lua-language-server/libexec/log"
-grep -rlIF "$h" "$nd/mason" "$nd/site" | while IFS= read -r f; do sed -i "s|$h|@HOME@|g" "$f"; done
-tar -C "$nd" --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --format=gnu \
-  -cf - mason site | zstd -q -T1 -19 >"$work/pinned/nvim-tools.tar.zst"
-say "nvim-tools.tar.zst $(sha256sum "$work/pinned/nvim-tools.tar.zst" | cut -d' ' -f1) ($ghtools; $np parsers)"
-rm -rf "$h"
+ntools=$(set +u; source "$work/src/lib/upstream.sh" && echo "$NVIM_TOOLS_SHA256")
+n=$cache/nvim/nvim-tools-$ntools.tar.zst
+if [[ ! -s $n ]]; then
+  h=$work/nvim-home nd=$work/nvim-home/.local/share/nvim
+  mkdir -p "$h/.config" "$nd/lazy"
+  cp -r "$work/src/configs/home/.config/nvim" "$h/.config/nvim"
+  while read -r name url sha branch; do
+    git -c advice.defaultBranchName=false clone -q --no-checkout "$work/pinned-git/nvim-$name.bundle" "$nd/lazy/$name"
+    git -C "$nd/lazy/$name" checkout -q -B "$branch" "$sha"
+  done < <(source "$work/src/lib/upstream.sh" && nvim_pins)
+  ghtools=$(set +u; source "$work/src/lib/upstream.sh" && echo "$NVIM_GH_TOOLS")
+  env -i HOME="$h" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_CONFIG_HOME="$h/.config" XDG_DATA_HOME="$h/.local/share" \
+    XDG_STATE_HOME="$h/.local/state" XDG_CACHE_HOME="$h/.cache" timeout 1800 nvim --headless '+Lazy! load mason.nvim' \
+    "+MasonInstall $ghtools" '+Lazy! load nvim-treesitter' '+lua require("config.prefetch").sync()' +qa >"$work/nvim.log" 2>&1 \
+    || { tail -n5 "$work/nvim.log" >&2; exit 1; }
+  for t in $ghtools; do [[ -d $nd/mason/packages/$t ]] || { echo "build-iso: Mason's $t did not install" >&2; exit 1; }; done
+  np=$(sed -n "/^local PARSERS = {/,/^}/p" "$h/.config/nvim/lua/config/prefetch.lua" | grep -oE '"[a-z_]+"' | wc -l)
+  (($(find "$nd/site/parser" -name '*.so' | wc -l) == np)) || { echo "build-iso: not all $np of treesitter's parsers built" >&2; exit 1; }
+  rm -rf "$nd/mason/staging" "$nd/mason/packages/lua-language-server/libexec/log"
+  grep -rlIF "$h" "$nd/mason" "$nd/site" | while IFS= read -r f; do sed -i "s|$h|@HOME@|g" "$f"; done
+  tar -C "$nd" --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --format=gnu \
+    -cf - mason site | zstd -q -T1 -19 >"$work/pinned/nvim-tools.tar.zst"
+  say "nvim-tools.tar.zst $(sha256sum "$work/pinned/nvim-tools.tar.zst" | cut -d' ' -f1) ($ghtools; $np parsers)"
+  rm -rf "$h"
+  mkdir -p "$cache/nvim" && cp --reflink=auto "$work/pinned/nvim-tools.tar.zst" "$n.part" && mv "$n.part" "$n"
+fi
+[[ $(sha256sum "$n" | cut -d' ' -f1) == "$ntools" ]] || { echo "build-iso: neovim's tools are not the pinned bytes (sha256)" >&2; rm -f "$n"; exit 1; }
+cp --reflink=auto "$n" "$work/pinned/nvim-tools.tar.zst"
 
 # ── stage 2's files: images/product.img ─────────────────────────────────────
 say "images/product.img"
