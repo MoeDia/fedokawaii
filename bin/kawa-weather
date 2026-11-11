@@ -180,8 +180,10 @@ if [[ $mode != menu ]]; then
     # shellcheck source=/dev/null
     . "$HOME/.config/fedokawaii/current/colors.sh"
     case $pic in clear) c=$C_GOLD ;; clear-night) c=$C_MAUVE ;; *) c=$C_MUTED ;; esac
-    g="<span color='#$c'>${!v}</span>"
-    if ((age > OLD)); then old "$age"; tip+=" · ${failed:+$failed · }$old"; class+=',"stale"'; g=${!v}; fi
+    # (S100.5: one cell for every sky: the moon is 16 px wide, the others 20: 2 px of paper each side)
+    pad=''; [[ $pic == clear-night ]] && pad=$ICON_GAP
+    g="$pad<span color='#$c'>${!v}</span>$pad"
+    if ((age > OLD)); then old "$age"; tip+=" · ${failed:+$failed · }$old"; class+=',"stale"'; g=$pad${!v}$pad; fi
     jq -cn --arg t "$g$gap${now[0]}°" --arg tip "$tip" --argjson c "[$class]" '{text: $t, tooltip: $tip, class: $c}'
   elif [[ -n $icon ]]; then
     printf '%s  %s  %s°  %s\n' "$icon" "$WEATHER_CITY" "${now[0]}" "$words"

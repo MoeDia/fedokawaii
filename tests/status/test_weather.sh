@@ -141,7 +141,17 @@ for c in 0:1:clear 1:1:clear 0:0:clear-night 1:0:clear-night 2:1:partly 2:0:part
   jq -c --argjson c "$code" --argjson d "$day" '.current.weather_code = $c | .current.is_day = $d' "$CACHE" >"$CACHE.x" && mv "$CACHE.x" "$CACHE"
   j=$(bar); eq "$(jq -c .class <<<"$j")" "[\"sky\",\"sky-$pic\"]" "code $code, is_day $day"
   case $pic in clear) c=$C_GOLD v=SUN ;; clear-night) c=$C_MAUVE v=MOON ;; *) c=$C_MUTED v=${pic^^}; v=${v//-/_} ;; esac; v=ICON_${v}_BAR
-  eq "$(text_of "$j")" "$(span "$c" "${!v}")${G5}33°" "code $code, is_day $day: the glyph's colour"
+  pad=''; [[ $pic == clear-night ]] && pad=$ICON_GAP
+  eq "$(text_of "$j")" "$pad$(span "$c" "${!v}")$pad${G5}33°" "code $code, is_day $day: the glyph's colour"
+  w=$(python3 -B -I - "$REPO/configs/home/.local/share/fonts/SumiIconsBar.ttf" "$(text_of "$j" | sed -E 's/<[^>]*>//g; s/33°//')" <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+t = TTFont(sys.argv[1]); cm = t.getBestCmap(); h = t["hmtx"]
+print(sum(h[cm[ord(c)]][0] for c in sys.argv[2] if ord(c) in cm) - 5 * h[cm[0xFE053]][0])
+PY
+)
+  [[ $c != "$C_GOLD" ]] || sunw=$w
+  [[ ${sunw:-} == "$w" ]] && _ok || _no "sky-$pic: glyph cell $w, the sun's ${sunw:-?}: the tile would change width"
 done
 case_ "every sky the bar can show has its glyph in Sumi Icons Bar (S91.4: the earlier pictures kept, one switch away)"
 skies=$(grep -o 'pic=[a-z]*' "$REPO/bin/kawa-weather" | cut -d= -f2 | sort -u)
