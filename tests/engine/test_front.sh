@@ -96,6 +96,10 @@ has "$out" "F E D O K A W A I I"; has "$out" "setup: not started · theme: not a
 echo 2 >"$R/state/phase"; has "$(printf 'q\n' | front 2>&1)" "setup: phase 2 of 3"
 echo 'done' >"$R/state/phase"; mkdir -p "$HOME/.local/state/fedokawaii"; : >"$HOME/.local/state/fedokawaii/theme-applied"
 has "$(printf 'q\n' | front 2>&1)" "setup: complete · theme: applied"
+# (read as setup.sh's phase() reads it: an editor's CRLF or blank is no matter, an empty file is phase 1)
+printf 'done\r\n' >"$R/state/phase"; has "$(printf 'q\n' | front 2>&1)" "setup: complete · theme: applied"
+printf ' 2 \r\n' >"$R/state/phase"; has "$(printf 'q\n' | front 2>&1)" "setup: phase 2 of 3"
+: >"$R/state/phase"; has "$(printf 'q\n' | front 2>&1)" "setup: phase 1 of 3"
 case_ "the menu: every number runs its action, then the menu again"
 fresh
 printf '1\n2\n3\n4\n5\n6\n7\n8\n9\nq\n' | front >/dev/null 2>&1

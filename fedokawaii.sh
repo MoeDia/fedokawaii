@@ -63,9 +63,12 @@ user=$(head -n1 "$STATE_DIR/user" 2>/dev/null | tr -d '[:space:]') || true
 [[ -n $user ]] || user=${conf_user:-${SUDO_USER:-}}
 [[ $user == root ]] && user=""
 
+# the phase setup is in, as setup.sh's phase() reads it (a line end from another editor is no
+# matter, an empty file is phase 1); nothing when none is recorded
+phase_rec() { [[ -e $STATE_DIR/phase ]] || return 0; local p; p=$(head -n1 "$STATE_DIR/phase" 2>/dev/null | tr -d '[:space:]') || p=""; echo "${p:-1}"; }
 state_line() {
   local p t
-  p=$(cat "$STATE_DIR/phase" 2>/dev/null || echo "not started")
+  p=$(phase_rec); [[ -n $p ]] || p="not started"
   case $p in 'done') p="complete" ;; "not started") ;; *) p="phase $p of 3" ;; esac
   t="not applied"
   [[ -n $user && -f $(getent passwd "$user" | cut -d: -f6)/.local/state/fedokawaii/theme-applied ]] && t="applied"
@@ -73,7 +76,7 @@ state_line() {
 }
 
 # run from a working copy (not the toolkit), on a finished install
-from_copy() { [[ $REPO_DIR != "$TOOLKIT" && $(cat "$STATE_DIR/phase" 2>/dev/null) == "done" && -d $TOOLKIT ]]; }
+from_copy() { [[ $REPO_DIR != "$TOOLKIT" && $(phase_rec) == "done" && -d $TOOLKIT ]]; }
 as_desk() { runuser -u "$user" -- "$@"; }   # the desktop user (who owns the working copy)
 
 # apply — your working copy made the desktop's: every script parsed first (nothing applied
@@ -183,7 +186,7 @@ dry_run() {
   ok "fedokawaii.conf: every value is valid"
   case $a in
     setup|all)
-      ph=$(cat "$STATE_DIR/phase" 2>/dev/null) || ph=1
+      ph=$(phase_rec); ph=${ph:-1}
       if [[ $ph == "done" ]]; then ok "already built: setup would change nothing (update or repair keep it so)"; return 0; fi
       [[ $ph == [123] ]] || { log "$STATE_DIR/phase says '$ph' — setup would stop and say so (sudo bash setup.sh --status)"; return 1; }
       log "setup would carry on at phase $ph of 3 (restarting the computer between phases)"
@@ -195,12 +198,12 @@ dry_run() {
       log "the configs theme would replace (each kept in a backup first):"
       bash "$REPO_DIR/theme.sh" --user "$user" --check ;;
     update)
-      [[ $(cat "$STATE_DIR/phase" 2>/dev/null) == "done" ]] || { log "the build is not finished: update would refuse — setup carries on"; return 1; }
+      [[ $(phase_rec) == "done" ]] || { log "the build is not finished: update would refuse — setup carries on"; return 1; }
       log "the package updates waiting (dnf check-upgrade):"
       p=$(dnf -q check-upgrade 2>&1); case $? in 0) ok "no package update waiting" ;; 100) indent "$p" ;; *) log "dnf could not ask the repositories: $p" ;; esac
       dry_packages ;;
     repair)
-      [[ $(cat "$STATE_DIR/phase" 2>/dev/null) == "done" ]] || { log "the build is not finished: repair would refuse — setup carries on"; return 1; }
+      [[ $(phase_rec) == "done" ]] || { log "the build is not finished: repair would refuse — setup carries on"; return 1; }
       log "what verify finds is what repair would put right:"
       bash "$REPO_DIR/verify.sh" ;;
   esac
