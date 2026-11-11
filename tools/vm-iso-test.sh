@@ -318,6 +318,11 @@ do_follow() {
   while :; do
     ((SECONDS - T0 > 21600)) && { stage "RED: setup not done after 6 h (phase $last)"; return 1; }
     sleep 20
+    # (a VM that is gone ends the run: its virtqemud went with a restarted conductor, 11 Nov 15:55, and this
+    # waited an hour on a dead domain)
+    if ! "${VIRSH[@]}" domstate "$name" 2>/dev/null | grep -qE 'running|paused|in shutdown'; then
+      stage "RED: the VM is gone in phase ${last:-?} ($("${VIRSH[@]}" domstate "$name" 2>&1 | head -n1))"; return 1
+    fi
     ph=$(vm_ssh "$name" 'sudo head -n1 /var/lib/fedokawaii/phase 2>/dev/null') || continue
     if [[ $ph != "$last" ]]; then stage "phase: ${ph:-none yet}"; last=$ph; since=$SECONDS; fi
     [[ $ph == "done" ]] && break
