@@ -44,6 +44,7 @@ has "$f" SwayNotificationCenter; grep -qx swaync <<<"$f" && _no "swaync is a com
 case_ "lazygit from its own release, pinned like yazi (its COPR is no longer kept): no package, no COPR"
 lacks "$(all amd)" lazygit; eq "$(m 'echo "${COPRS[*]}"')" "ilyaz/LACT zzahkaboom24/grub-btrfs imput/helium"
 has "$(m 'printf "%s\n" "${RETIRED_PKGS[@]}"')" lazygit
+has "$(m 'printf "%s\n" "${RETIRED_PKGS[@]}"')" nss   # r28-s60d2: an old install's nss went red in verify
 u=$( . "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}" )
 grep -qE '^lazygit\|jesseduffield/lazygit\|v[0-9.]+\|lazygit_[0-9.]+_linux_x86_64\.tar\.gz\|[0-9a-f]{64}\|lazygit$' <<<"$u" && _ok || _no "lazygit not pinned in lib/upstream.sh"
 case_ "one sound-processing stack, PipeWire's own: EasyEffects and Calf retired (dnf's clean-up), nothing in the manifest brings another"

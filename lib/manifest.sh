@@ -208,6 +208,7 @@ RETIRED_PKGS=(unzip mediainfo    # unzip: 7zip opens zips too · mediainfo: ffpr
               python3-fonttools     # the faces are the repo's own files now (configs/setup/fonts): nothing to build
               fuzzel                # the launcher and every menu are kawa-panel's (its sums worked out as you type)
               pipx python3.13       # (for torrra, gone: kawa-torrents runs on Fedora's python3 and libtorrent)
+              nss                   # it came for FireAlpaca's web view (gone, r28 d2): Fedora's own deps keep it
               lpf-spotify-client lpf spotify-client)   # Spotify is its web player in a Helium app window
                                                        #   now; lpf's account and folder: setup.sh, lpf_leftovers_out
 
