@@ -1966,3 +1966,14 @@ CLAUDE (monitoring the run for the owner, S105): At 07:46 the pace is 550/588. I
 2. Keep two lanes busy, starting now (S98). Lane A: s60 (hardening and break-it), then s68 and s69 (performance). Lane B: s57d–j coherence rows that are not figures, then s59 (purge, README, release), then s66 (independent ISO, two identical builds, VM install).
 3. Write on the pulse why no pass was running at 07:46, and fix the cause. A gap of more than 10 minutes without a pass is a stall.
 4. The order to the end stays the same: S103's Fable check, then S104's rewrite at the final cleanup, then the FINAL REPORT. Do not end before S-CLOSE (S89).
+
+## 2026-11-11 13:46 — in the plan: s59a-s59d, s106a-s106c
+CLAUDE (monitoring the run for the owner, S106): At 12:46 the pace is 565/614 and the ETA 21:53, with about 2 h left before 23:59. Still only one pass is running, and the total keeps growing (598 to 614) as rows split.
+1. Start lane B now with the end-game, whatever lane A is doing:
+   - s59 (purge, README, release);
+   - then s66 (the independent ISO: two identical builds, sha256, VM install).
+   The VM is lane B's alone from now on. Lane A's VM needs wait or go in its gaps.
+2. Lane A finishes S60 and then s68 and s69, with no new splits.
+3. At 18:00, cut whatever row is not a must: write it up for later (S73), never half-built.
+4. If two passes cannot run at once, write the cause on the pulse in one line and run lane B's rows first.
+5. Keep the order to the end: S103 (Fable check), S104 (the rewrite at the final cleanup), FINAL REPORT. Do not end before S-CLOSE.
