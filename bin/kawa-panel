@@ -346,14 +346,23 @@ def glass():
     return 1.0
 
 
+INK = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)=([0-9a-fA-F]{6}|[0-9a-fA-F]{8})", re.ASCII)
+
+
 def colours(path):
     """panel.conf: NAME=rrggbb → NAME: (r, g, b) in 0…1; NAME=rrggbbaa (the frame's hairline
-    and shadow) → (r, g, b, a)."""
+    and shadow) → (r, g, b, a). Any other line is passed over, a file it cannot read gives
+    nothing (S60.3: a hand-edited or half-written file never stops the panel)."""
     out = {}
-    for line in open(path, encoding="utf-8"):
-        line = line.strip()
-        if line and not line.startswith("#") and "=" in line:
-            k, v = line.split("=", 1)
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return out
+    for line in lines:
+        m = INK.fullmatch(line.strip())
+        if m:
+            k, v = m.groups()
             out[k] = tuple(int(v[i:i + 2], 16) / 255 for i in range(0, len(v), 2))
     return out
 
@@ -2559,8 +2568,7 @@ def main(argv):
     pics = read_pics()                # the panels' own pictures (panel-art.txt)
     drawn = {}                        # … each as drawn so far, in its inks: (name, ink, level) → a surface
 
-    def restyle():
-        pal.clear()
+    def restyle():                  # (an ink the new file lacks keeps its last: never a KeyError mid-draw)
         pal.update(colours(os.path.join(CURRENT, "panel.conf")))
         drawn.clear()
 

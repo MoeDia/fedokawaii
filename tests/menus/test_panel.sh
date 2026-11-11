@@ -1413,4 +1413,8 @@ has "$P_" 'segments(cr, lvl["off"], x0 + LEVEL_SEG_X'
 has "$P_" 'frame(cr, 0, 0, W, H, "hair", cut=True)'
 has "$P_" 'LEVEL_MARK = os.path.join(RUN, "kawa-level.shown")'
 
+case_ "S60.3: panel.conf of every size and shape (missing, a folder, unreadable, 4 MB, noise, not UTF-8, odd lengths, other digits) — colours() never raises, takes only NAME=rrggbb[aa]"
+out=$(python3 -B -I "$(dirname "$0")/panel_conf_fuzz.py" "$REPO/bin/kawa-panel" "$P" "$TMP/pconf" --rounds 300 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
+has "$P_" 'pal.update(colours(os.path.join(CURRENT, "panel.conf")))'
+
 done_
