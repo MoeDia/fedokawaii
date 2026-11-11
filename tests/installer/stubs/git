@@ -3,24 +3,29 @@
 # resolve to the pinned commits
 # ($FKH/tag-TAG overrides); $FKH/fail-git-fetch = N fails the fetch N times. A commit fetched
 # into a new repository whose origin is ble.sh's is checked out as fake_blesh_source;
-# $FKH/fail-git-submodule = N fails its submodule update N times
+# $FKH/fail-git-submodule = N fails its submodule update N times. A bundle (the stick's: a path,
+# not a URL) needs no network
 . /usr/local/bin/_lib.sh
+shopt -s extglob
 fkh_log "$*"
 [[ -f $FKH/real-git ]] && exec /usr/bin/git "$@"
 dir=. ; [[ $1 == -C ]] && { dir=$2; shift 2; }
 while [[ $1 == -c ]]; do shift 2; done
+bundle() { [[ " $* " == *".bundle "* || $(cat "$dir/.git/fk-origin" 2>/dev/null) == *.bundle ]]; }
 case $1 in
   init)  d=${*: -1}; [[ $d == /* ]] && { mkdir -p "$d/.git"; echo "ref: refs/heads/main" >"$d/.git/HEAD"; }; exit 0 ;;
   remote) [[ $2 == add ]] && printf '%s\n' "$4" >"$dir/.git/fk-origin"; exit 0 ;;
-  checkout) [[ $(cat "$dir/.git/fk-origin" 2>/dev/null) == */ble.sh.git ]] && fake_blesh_source "$dir"; exit 0 ;;
-  submodule) net_on || { echo "fatal: unable to access 'https://github.com/akinomyoga/blesh-contrib.git/'" >&2; exit 128; }
+  checkout) [[ $(cat "$dir/.git/fk-origin" 2>/dev/null) == */@(ble.sh.git|blesh.bundle) ]] && fake_blesh_source "$dir"; exit 0 ;;
+  config) [[ $2 == submodule.contrib.url ]] && printf '%s\n' "$3" >"$dir/.git/fk-contrib"; exit 0 ;;
+  submodule) [[ $2 == init ]] && exit 0
+         [[ $(cat "$dir/.git/fk-contrib" 2>/dev/null) == /*.bundle ]] || net_on || { echo "fatal: unable to access 'https://github.com/akinomyoga/blesh-contrib.git/'" >&2; exit 128; }
          countdown git-submodule && { echo "fatal: unable to access: timed out" >&2; exit 128; }
          mkdir -p "$dir/contrib"; exit 0 ;;
   ls-remote)   # (fedokawaii's release tags, newest first: $FKH/release-tags, a tag a line)
          net_on || { echo "fatal: unable to access" >&2; exit 128; }
          [[ -f $FKH/fail-git-ls-remote ]] && exit 128
          while read -r t; do printf '%040d\trefs/tags/%s\n' 1 "$t"; done < <(cat "$FKH/release-tags" 2>/dev/null); exit 0 ;;
-  clone) net_on || { echo "fatal: unable to access" >&2; exit 128; }
+  clone) bundle "$@" || net_on || { echo "fatal: unable to access" >&2; exit 128; }
          countdown git-clone && { echo "fatal: unable to access: timed out" >&2; exit 128; }
          d=${*: -1}; mkdir -p "$d/.git"; echo "ref: refs/heads/main" >"$d/.git/HEAD"
          if [[ " $* " == *MoeDia/fedokawaii* ]]; then   # (the release: the toolkit as it is, marked; its checks' stand-in)
@@ -30,10 +35,10 @@ case $1 in
            [[ -e $FKH/toolkit-syntax ]] && echo 'if' >>"$d/lib/update/update.sh"
            exit 0
          fi
-         if [[ " $* " == *Syncplay/syncplay* ]]; then fake_syncplay_source "$d"
+         if [[ " $* " == *@(Syncplay/syncplay|/syncplay.bundle)* ]]; then fake_syncplay_source "$d"
          else printf 'static const unsigned int gappx = 5;\nstatic float bordercolor[3][4];\n' >"$d/config.def.h"; fi
          exit 0 ;;
-  fetch) net_on || { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/'" >&2; exit 128; }
+  fetch) bundle "$@" || net_on || { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/'" >&2; exit 128; }
          countdown git-fetch && { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/': Operation timed out" >&2; exit 128; }
          exit 0 ;;
   rev-parse)

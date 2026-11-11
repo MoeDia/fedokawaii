@@ -298,6 +298,11 @@ has "$(cat "$REPO/tools/build-iso.sh")" 'anaconda.service.d' "Anaconda's second 
 has "$(cat "$REPO/tools/build-iso.sh")" 'pinned_files)' "the pinned release files on the stick (lib/upstream.sh)"
 has "$(cat "$REPO/tools/build-iso.sh")" '-map "$work/pinned" /pinned' "…mapped, and in fk-sums"
 has "$(cat "$REPO/iso/screens/post.sh")" 'cp -r --no-preserve=all /tmp/fk-pinned/pinned "$STATE/pinned"' "…and into the installed system (pinned_dir)"
+has "$(cat "$REPO/tools/build-iso.sh")" 'pinned_repos)' "the pinned git sources on the stick, a bundle each (lib/upstream.sh)"
+has "$(cat "$REPO/tools/build-iso.sh")" '-map "$work/pinned-git" /pinned-git' "…mapped, and in fk-sums"
+has "$(cat "$REPO/iso/screens/post.sh")" 'cp -r --no-preserve=all /tmp/fk-pinned/pinned-git "$STATE/pinned-git"' "…and into the installed system (pinned_git)"
+eq "$(set +u; . "$REPO/fedokawaii.conf"; . "$REPO/lib/upstream.sh"; pinned_repos | awk '$2 !~ /^https:\/\/github\.com\/.*\.git$/ || NF != 3' | wc -l)" 0 "pinned_repos: a name, a GitHub URL and a ref each"
+eq "$(grep -c 'pinned_git [a-z-]* "\$' "$REPO/lib/upstream.sh" "$REPO/setup.sh" | awk -F: '{ n += $2 } END { print n }')" 6 "a new pinned_git call needs its line in pinned_repos"
 has "$(cat "$REPO/iso/screens/questions.py")" '"FK_VOLID": VOLID' "post.sh finds the stick by its name"
 has "$(cat "$REPO/iso/grub.cfg")" 'gfxmode=1920x1080,auto' "no EDID from a firmware: 800x600 otherwise"
 

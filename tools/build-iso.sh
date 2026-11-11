@@ -86,6 +86,28 @@ while read -r url sum; do
   cp --reflink=auto "$cache/pinned/$sum" "$work/pinned/$sum"
 done < <(set +u; source "$work/src/lib/upstream.sh" && pinned_files)
 (($(find "$work/pinned" -type f | wc -l))) || { echo "build-iso: no pinned release file" >&2; exit 1; }
+# ── the pinned git sources (lib/upstream.sh pinned_repos): a bundle each, so an install clones no GitHub
+# (a mirror of each kept in the cache; a bundle made once per commit, so a second build is the same bytes)
+say "the pinned git sources"
+git -C "$repo" show "$commit:fedokawaii.conf" >"$work/fedokawaii.conf"
+mkdir -p "$cache/git" "$work/pinned-git"
+while read -r name url ref; do
+  bare=$cache/git/$name.git
+  [[ -d $bare ]] || git clone -q --bare "$url" "$bare"
+  if [[ $ref == *@* ]]; then   # (REV:PATH@OTHER — the submodule commit OTHER's REV names at PATH)
+    ref=$(git -C "$cache/git/${ref#*@}.git" rev-parse --verify "${ref%@*}")
+  fi
+  git -C "$bare" rev-parse -q --verify "$ref^{commit}" >/dev/null || git -C "$bare" fetch -q origin '+refs/*:refs/*'
+  sha=$(git -C "$bare" rev-parse --verify "$ref^{commit}")
+  b=$cache/git/$name-$sha.bundle
+  if [[ ! -s $b ]]; then
+    [[ $ref == refs/tags/* ]] || { git -C "$bare" update-ref refs/heads/pinned "$sha"; ref=refs/heads/pinned; }
+    git -C "$bare" -c pack.threads=1 bundle create -q "$b.part" "$ref" && mv "$b.part" "$b"
+  fi
+  git -C "$bare" bundle verify -q "$b" >/dev/null 2>&1
+  cp --reflink=auto "$b" "$work/pinned-git/$name.bundle"
+done < <(set +u; source "$work/fedokawaii.conf" && source "$work/src/lib/upstream.sh" && pinned_repos)
+(($(find "$work/pinned-git" -type f | wc -l) == 6)) || { echo "build-iso: a pinned git source is missing" >&2; exit 1; }
 
 # ── stage 2's files: images/product.img ─────────────────────────────────────
 say "images/product.img"
@@ -188,6 +210,7 @@ cp "$work/grub.cfg" "$mine/boot/grub2/grub.cfg"
 cp "$work/rpm/usr/lib/grub/x86_64-efi/gfxterm_background.mod" "$mine/boot/grub2/x86_64-efi/"
 cp -r "$work/art/grub" "$mine/boot/grub2/themes/fedokawaii"
 cp -r "$work/pinned" "$mine/pinned"
+cp -r "$work/pinned-git" "$mine/pinned-git"
 # (not the three files we replace, nor the BIOS boot image: xorriso writes its boot table into that one)
 { grep -vE '  \./(EFI/BOOT/(grub\.cfg|BOOT\.conf)|boot/grub2/grub\.cfg|images/eltorito\.img)$' "$sums"
   (cd "$mine" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum); } | LC_ALL=C sort -k2 >"$work/fk-sums"
@@ -207,6 +230,7 @@ xorriso -no_rc -indev "$netinst" -outdev "$iso" -boot_image any replay \
   -map "$work/fedokawaii-boot.img" /images/pxeboot/fedokawaii-boot.img \
   -map "$work/art/grub" /boot/grub2/themes/fedokawaii \
   -map "$work/pinned" /pinned \
+  -map "$work/pinned-git" /pinned-git \
   -map "$work/rpm/usr/lib/grub/x86_64-efi/gfxterm_background.mod" /boot/grub2/x86_64-efi/gfxterm_background.mod \
   -alter_date_r b "=$SOURCE_DATE_EPOCH" / -- \
   >"$work/xorriso.log" 2>&1 || { tail -n 20 "$work/xorriso.log" >&2; exit 1; }

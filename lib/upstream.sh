@@ -119,6 +119,31 @@ pinned_files() {
   echo "$(up_url stoatchat/for-desktop "$STOAT_TAG" "$STOAT_ASSET") $STOAT_SHA256"
 }
 
+# The git sources setup builds from GitHub come on the stick as well: one git bundle each (its pinned
+# ref and the history behind it; a shallow copy cannot be bundled), in pinned_dir's -git twin. No sum
+# pins a bundle: the commit does — every one is checked out by its 40-character hash or a tag that
+# must resolve to it, and git checks every object it reads from the bundle against that hash.
+TFC_REPO=https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser.git
+MAKO_REPO=https://github.com/emersion/mako.git
+YAZI_REPO=https://github.com/sxyazi/yazi.git
+BLESH_CONTRIB_REPO=https://github.com/akinomyoga/blesh-contrib.git
+# pinned_repos — "NAME URL REF", one a line: every bundle pinned_git reads (tools/build-iso.sh makes
+# each: a tag, or the commit for ble.sh, whose contrib/ submodule comes at the commit ble.sh names)
+pinned_repos() {
+  echo "syncplay $SYNCPLAY_REPO refs/tags/$SYNCPLAY_TAG"
+  echo "termfilechooser $TFC_REPO refs/tags/$TFC_TAG"
+  echo "mako $MAKO_REPO refs/tags/$MAKO_TAG"
+  echo "yazi $YAZI_REPO refs/tags/$YAZI_TAG"
+  echo "blesh $BLESH_REPO $BLESH_COMMIT"
+  echo "blesh-contrib $BLESH_CONTRIB_REPO $BLESH_COMMIT:contrib@blesh"
+}
+# pinned_git NAME URL → GIT_FROM: the stick's bundle of NAME, or else URL; GIT_DEPTH: --depth 1
+# for GitHub, nothing for a bundle (it has no shallow form)
+pinned_git() {
+  GIT_FROM="$(pinned_dir)-git/$1.bundle" GIT_DEPTH=()
+  [[ -f $GIT_FROM ]] || GIT_FROM=$2 GIT_DEPTH=(--depth 1)
+}
+
 # fetch_pinned URL SHA256 [NAME] → the stick's copy (pinned_dir) or else downloaded, checked,
 # unpacked into a fresh dir; sets REL_DIR. A release file that is no archive (bluetui's is the
 # binary itself) is put there as NAME. Returns 1 (nothing installed) when the download fails or
@@ -428,15 +453,16 @@ syncplay_current() {
 # commit, takes the patch, and the new folder must load before it replaces the old one; then
 # the two starters. Returns 1, having changed nothing, when any of that fails.
 install_syncplay() {
-  local d src
+  local d src from
   d=$(syncplay_dir)
   if [[ $(up_tag syncplay) == "$(syncplay_pin)" ]] && syncplay_runs; then
     syncplay_starters || return 1
     log "Syncplay $SYNCPLAY_TAG — in place"; return 0
   fi
   src=$(as_user mktemp -d) || return 1
-  if ! retry 3 10 as_user git "${GIT_NET[@]}" -c advice.detachedHead=false clone --quiet --depth 1 --branch "$SYNCPLAY_TAG" "$SYNCPLAY_REPO" "$src/s"; then
-    log "could not fetch Syncplay $SYNCPLAY_TAG ($SYNCPLAY_REPO)"; as_user rm -rf "$src"; return 1
+  pinned_git syncplay "$SYNCPLAY_REPO"; from=$GIT_FROM   # (the stick's bundle, or GitHub)
+  if ! retry 3 10 as_user git "${GIT_NET[@]}" -c advice.detachedHead=false clone --quiet "${GIT_DEPTH[@]}" --branch "$SYNCPLAY_TAG" "$from" "$src/s"; then
+    log "could not fetch Syncplay $SYNCPLAY_TAG ($from)"; as_user rm -rf "$src"; return 1
   fi
   if [[ $(as_user git -C "$src/s" rev-parse "$SYNCPLAY_TAG^{commit}") != "$SYNCPLAY_COMMIT" ]]; then
     log "Syncplay's tag $SYNCPLAY_TAG is not the pinned commit $SYNCPLAY_COMMIT — refused"; as_user rm -rf "$src"; return 1
@@ -487,16 +513,20 @@ with tempfile.NamedTemporaryFile("w") as rc:
 # (its terminal caches then warmed: blesh_warm). Returns 1, having changed nothing, when any
 # of that fails.
 install_blesh() {
-  local d src
+  local d src from sub
   d=$(blesh_dir)
   if blesh_current; then log "ble.sh ${BLESH_COMMIT:0:7} — in place"; return 0; fi
   src=$(as_user mktemp -d) || return 1
-  as_user git init -q "$src/s" && as_user git -C "$src/s" remote add origin "$BLESH_REPO" \
+  pinned_git blesh-contrib "$BLESH_CONTRIB_REPO"; sub=$GIT_FROM   # (the stick's bundles, or GitHub: contrib/'s
+  pinned_git blesh "$BLESH_REPO"; from=$GIT_FROM                   # own URL is relative to ble.sh's, hence named)
+  as_user git init -q "$src/s" && as_user git -C "$src/s" remote add origin "$from" \
     || { as_user rm -rf "$src"; return 1; }
-  if ! retry 3 10 as_user git -C "$src/s" "${GIT_NET[@]}" fetch -q --depth 1 origin "$BLESH_COMMIT" \
+  if ! retry 3 10 as_user git -C "$src/s" "${GIT_NET[@]}" fetch -q "${GIT_DEPTH[@]}" origin "$BLESH_COMMIT" \
      || ! as_user git -C "$src/s" -c advice.detachedHead=false checkout -q FETCH_HEAD \
-     || ! retry 3 10 as_user git -C "$src/s" "${GIT_NET[@]}" submodule update -q --init --depth 1; then
-    log "could not fetch ble.sh ${BLESH_COMMIT:0:7} ($BLESH_REPO)"; as_user rm -rf "$src"; return 1
+     || ! as_user git -C "$src/s" submodule init -q \
+     || ! as_user git -C "$src/s" config submodule.contrib.url "$sub" \
+     || ! retry 3 10 as_user git -C "$src/s" "${GIT_NET[@]}" -c protocol.file.allow=always submodule update -q "${GIT_DEPTH[@]}"; then
+    log "could not fetch ble.sh ${BLESH_COMMIT:0:7} ($from)"; as_user rm -rf "$src"; return 1
   fi
   if ! as_user make -C "$src/s" install INSDIR="$src/new" >>"$LOG_FILE" 2>&1; then
     log "ble.sh ${BLESH_COMMIT:0:7} did not build ($LOG_FILE says why)"; as_user rm -rf "$src"; return 1

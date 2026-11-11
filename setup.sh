@@ -1542,7 +1542,6 @@ lpf_leftovers_out() {
 # It is the only file dialog (wlroots-portals.conf names no other, and GTK apps go through the
 # portal: GTK_USE_PORTAL=1): if any of it fails, nothing is installed, verify says so as a
 # failure, and update and repair build it again.
-TFC_REPO=https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser.git
 TFC_BIN=/usr/local/libexec/xdg-desktop-portal-termfilechooser
 TFC_FILES=(/usr/local/lib/systemd/user/xdg-desktop-portal-termfilechooser.service
            /usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.termfilechooser.service
@@ -1553,7 +1552,7 @@ tfc_current() {   # installed at TFC_TAG, runs, and the portals, D-Bus and syste
   for f in "${TFC_FILES[@]}"; do [[ -f $f ]] || return 1; done
 }
 build_filechooser() {
-  local src=$TARGET_HOME/.local/src/xdg-desktop-portal-termfilechooser stage f
+  local src=$TARGET_HOME/.local/src/xdg-desktop-portal-termfilechooser stage f from
   [[ ${TFC_TAG:-} =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ && ${TFC_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] \
     || die "fedokawaii.conf: TFC_TAG must look like v1.4.3, TFC_COMMIT be its 40-character commit"
   { command -v meson >/dev/null && pkg-config --exists inih libsystemd; } \
@@ -1561,8 +1560,9 @@ build_filechooser() {
   stage=$src/build/stage
   as_user mkdir -p "$TARGET_HOME/.local/src"
   checkout_sound "$src"
-  [[ -d $src/.git ]] || retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet "$TFC_REPO" "$src" || die "could not clone $TFC_REPO"
-  retry 3 10 as_user git -C "$src" "${GIT_NET[@]}" fetch --quiet --tags --force || die "could not fetch $TFC_REPO"
+  pinned_git termfilechooser "$TFC_REPO"; from=$GIT_FROM   # (the stick's bundle, or GitHub)
+  [[ -d $src/.git ]] || retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet --no-checkout "$from" "$src" || die "could not clone $from"
+  retry 3 10 as_user git -C "$src" "${GIT_NET[@]}" fetch --quiet --force "$from" "+refs/tags/$TFC_TAG:refs/tags/$TFC_TAG" || die "could not fetch $from"
   [[ $(as_user git -C "$src" rev-parse "$TFC_TAG^{commit}") == "$TFC_COMMIT" ]] \
     || die "termfilechooser tag $TFC_TAG does not point at the pinned commit $TFC_COMMIT — refusing to build"
   as_user git -C "$src" checkout --quiet --force "$TFC_COMMIT"
@@ -1609,7 +1609,6 @@ s_filechooser() {
 # for the first notice too) runs it — a drop-in in /usr/local/lib/systemd/user. Fedora's mako
 # package stays: its unit, D-Bus name and makoctl. If any of it fails, nothing is installed,
 # verify says so as a failure, and update and repair build it again.
-MAKO_REPO=https://github.com/emersion/mako.git
 MAKO_BIN=/usr/local/bin/mako
 MAKO_DROPIN=/usr/local/lib/systemd/user/mako.service.d/fedokawaii.conf
 mako_current() {   # built at MAKO_TAG with the patch, runs, and the unit starts this one
@@ -1622,7 +1621,7 @@ mako_sum() {   # what the build was made from: the pins and the patch
   { printf '%s\n' "${MAKO_TAG:-}" "${MAKO_COMMIT:-}"; cat "$REPO_DIR/src/mako/mako.patch"; } | sha256sum | cut -d' ' -f1
 }
 build_mako() {
-  local src=$TARGET_HOME/.local/src/mako stage
+  local src=$TARGET_HOME/.local/src/mako stage from
   [[ ${MAKO_TAG:-} =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ && ${MAKO_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] \
     || die "fedokawaii.conf: MAKO_TAG must look like v1.11.0, MAKO_COMMIT be its 40-character commit"
   { command -v meson >/dev/null && pkg-config --exists cairo pangocairo wayland-client wayland-protocols libsystemd gdk-pixbuf-2.0; } \
@@ -1630,8 +1629,9 @@ build_mako() {
   stage=$src/build/stage
   as_user mkdir -p "$TARGET_HOME/.local/src"
   checkout_sound "$src"
-  [[ -d $src/.git ]] || retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet "$MAKO_REPO" "$src" || die "could not clone $MAKO_REPO"
-  retry 3 10 as_user git -C "$src" "${GIT_NET[@]}" fetch --quiet --tags --force || die "could not fetch $MAKO_REPO"
+  pinned_git mako "$MAKO_REPO"; from=$GIT_FROM   # (the stick's bundle, or GitHub)
+  [[ -d $src/.git ]] || retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet --no-checkout "$from" "$src" || die "could not clone $from"
+  retry 3 10 as_user git -C "$src" "${GIT_NET[@]}" fetch --quiet --force "$from" "+refs/tags/$MAKO_TAG:refs/tags/$MAKO_TAG" || die "could not fetch $from"
   [[ $(as_user git -C "$src" rev-parse "$MAKO_TAG^{commit}") == "$MAKO_COMMIT" ]] \
     || die "mako's tag $MAKO_TAG does not point at the pinned commit $MAKO_COMMIT — refusing to build"
   as_user git -C "$src" checkout --quiet --force "$MAKO_COMMIT"
@@ -1722,7 +1722,6 @@ s_foot() {
 # small machine must come through); then ~/.local/bin/yazi, the record of what it was built from, and the checkout, its crates and
 # its objects gone (some 2 GB: made again from the pins if the patch ever changes). If it fails nothing is installed, verify says
 # so as a failure, and update and repair build it again.
-YAZI_REPO=https://github.com/sxyazi/yazi.git
 yazi_bin() { printf '%s' "$TARGET_HOME/.local/bin/yazi"; }
 yazi_record() { printf '%s' "$TARGET_HOME/.local/share/fedokawaii/upstream/yazi.built"; }
 yazi_sum() {   # what the build was made from: the pins and the patch
@@ -1734,13 +1733,14 @@ yazi_current() {   # built at YAZI_TAG with the patch, and runs
 }
 yazi_fail() { as_user rm -rf -- "$1"; die "$2"; }   # yazi_fail CHECKOUT WORDS — said, and no checkout left behind (with its target, up to 2 GB)
 build_yazi() {
-  local src=$TARGET_HOME/.local/src/yazi built jobs mem
+  local src=$TARGET_HOME/.local/src/yazi built jobs mem from
   [[ ${YAZI_TAG:-} =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ && ${YAZI_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] \
     || die "fedokawaii.conf: YAZI_TAG must look like v26.9.1, YAZI_COMMIT be its 40-character commit"
   command -v cargo >/dev/null || die "cargo is missing (lib/manifest.sh, PKG_BUILD) — update installs it"
   as_user mkdir -p "$TARGET_HOME/.local/src"
   as_user rm -rf -- "$src"                       # (what a stopped run left: this build keeps no checkout)
-  retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet --depth 1 --branch "$YAZI_TAG" "$YAZI_REPO" "$src" || yazi_fail "$src" "could not clone $YAZI_REPO"
+  pinned_git yazi "$YAZI_REPO"; from=$GIT_FROM   # (the stick's bundle, or GitHub)
+  retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet "${GIT_DEPTH[@]}" --branch "$YAZI_TAG" "$from" "$src" || yazi_fail "$src" "could not clone $from"
   [[ $(as_user git -C "$src" rev-parse "$YAZI_TAG^{commit}") == "$YAZI_COMMIT" ]] \
     || yazi_fail "$src" "yazi's tag $YAZI_TAG does not point at the pinned commit $YAZI_COMMIT — refusing to build"
   as_user git -C "$src" apply - <"$REPO_DIR/src/yazi/yazi.patch" || yazi_fail "$src" "src/yazi/yazi.patch does not apply to yazi $YAZI_TAG"

@@ -264,6 +264,11 @@ case_ "a starter gone, or one an older toolkit wrote: written again, nothing fet
 back syncplay; rm -f "$W$H/.local/bin/syncplay-server"; sed -i 's/ -I -u -c / -I -c /' "$W$H/.local/bin/syncplay"; reset_calls
 up 'install_syncplay'; eq "$RC" 0; has "$OUT" "Syncplay v1.7.6 — in place"; not_called 'git.* clone'
 [[ -x $W$H/.local/bin/syncplay-server ]] && _ok || _no "syncplay-server not put back"
+case_ "Syncplay from the stick (pinned_git): its bundle cloned whole (a bundle has no shallow form), nothing fetched — offline too"
+back start; fkh net off; mkdir -p "$W/var/lib/fedokawaii/pinned-git"; : >"$W/var/lib/fedokawaii/pinned-git/syncplay.bundle"; reset_calls
+up 'install_syncplay'; eq "$RC" 0; eq "$(cat "$spt")" "$PIN"
+called '^fkuser\[git\] -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 -c advice.detachedHead=false clone --quiet --branch v1.7.6 /var/lib/fedokawaii/pinned-git/syncplay.bundle '
+rm -rf "$W/var/lib/fedokawaii/pinned-git"; rm -f "$FKH/net"
 has "$(cat "$W$H/.local/bin/syncplay")" 'exec "$py" -I -u -c' "the older starter not written again"
 case_ "Fedora's Twisted missing: said what the manifest installs, the copy there stays (exit 1)"
 back syncplay; mv "$FK_PYLIBS/twisted" "$TMP/twisted.away"; echo 1111111111111111111111111111111111111111 >"$spt"
@@ -292,7 +297,9 @@ called "^fkuser\[git\] init -q /tmp/[^ ]*/s$"
 called "^fkuser\[git\] -C /tmp/[^ ]*/s remote add origin https://github.com/akinomyoga/ble.sh.git$"
 called "^fkuser\[git\] -C /tmp/[^ ]*/s -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 fetch -q --depth 1 origin $BLESH$"
 called "^fkuser\[git\] -C /tmp/[^ ]*/s -c advice.detachedHead=false checkout -q FETCH_HEAD$"
-called "^fkuser\[git\] -C /tmp/[^ ]*/s -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 submodule update -q --init --depth 1$"
+called "^fkuser\[git\] -C /tmp/[^ ]*/s submodule init -q$"
+called "^fkuser\[git\] -C /tmp/[^ ]*/s config submodule.contrib.url https://github.com/akinomyoga/blesh-contrib.git$"
+called "^fkuser\[git\] -C /tmp/[^ ]*/s -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 -c protocol.file.allow=always submodule update -q --depth 1$"
 called "^fkuser\[make\] -C /tmp/[^ ]*/s install INSDIR=/tmp/[^ ]*/new$"
 eq "$(fk stat -c %U "$H/.local/share/blesh/ble.sh")" fkuser
 eq "$(cat "$bt")" "$BLESH"
@@ -321,6 +328,14 @@ case_ "offline: three tries (the pause stubbed), then said; nothing installed (e
 back start; fkh net off
 up 'install_blesh'; eq "$RC" 1; has "$OUT" "attempt 3/3 failed"; has "$OUT" "could not fetch ble.sh ${BLESH:0:7}"
 [[ ! -e $bd && ! -e $bt ]] && _ok || _no "something installed while offline"
+case_ "from the stick (pinned_git): ble.sh and its contrib/ part from the bundles it brought, nothing fetched — offline too"
+back start; fkh net off; pg=$W/var/lib/fedokawaii/pinned-git; mkdir -p "$pg"; : >"$pg/blesh.bundle"; : >"$pg/blesh-contrib.bundle"; reset_calls
+up 'install_blesh'; eq "$RC" 0; eq "$(cat "$bt")" "$BLESH"
+called "^fkuser\[git\] -C /tmp/[^ ]*/s remote add origin /var/lib/fedokawaii/pinned-git/blesh.bundle$"
+called "^fkuser\[git\] -C /tmp/[^ ]*/s -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 fetch -q origin $BLESH$"
+called "^fkuser\[git\] -C /tmp/[^ ]*/s config submodule.contrib.url /var/lib/fedokawaii/pinned-git/blesh-contrib.bundle$"
+not_called 'github\.com'
+rm -rf "$pg"; rm -f "$FKH/net"
 
 # ── Widevine: Google's module, by way of Mozilla's update service ───────────────────────────
 wv=$W/usr/local/lib/fedokawaii-widevine
