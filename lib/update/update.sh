@@ -224,7 +224,7 @@ u_fetch() {   # → 0 a transaction stored in UPD/tx · 1 nothing to update
     UPDATE_STEPS_FAILED+=("third-party packages (a repository failed: dnf repo list; the next update tries again)")
   fi
   [[ -s $UPD/tx/transaction.json ]] || return 1    # (only held packages had updates)
-  up_set "$UPD/tx" >"$UPD/set"
+  up_set "$UPD/tx" >"$UPD/set" || die "the update's package list could not be written ($UPD/set) — nothing changed"
   log "$(wc -l <"$UPD/set") packages to update"
 }
 up_set() {   # up_set TXDIR → NAME OLD NEW, a line a package (OLD "-": new · NEW "-": removed)

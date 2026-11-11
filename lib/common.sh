@@ -511,18 +511,18 @@ wlr_keep() {   # (root) Fedora's wlroots copied, once — 1: neither the copy no
   inc=$(pkg-config --variable=includedir "wlroots-$v")/wlroots-$v
   lib=$(pkg-config --variable=libdir "wlroots-$v")/libwlroots-$v.so
   [[ -d $inc && -e $lib ]] || return 1
-  mkdir -p "${h%/*}"
+  # (each step checked: setup calls this under ||, where errexit is off)
+  mkdir -p "${h%/*}" || return 1
   tmp=$(mktemp -d "${h%/*}/.wlroots.XXXXXX") || return 1
-  mkdir -p "$tmp/lib" "$tmp/include"
-  if ! { cp -a "$inc" "$tmp/include/" && cp -L "$lib" "$tmp/lib/"; }; then rm -rf "$tmp"; return 1; fi
+  if ! { mkdir -p "$tmp/lib" "$tmp/include" && cp -a "$inc" "$tmp/include/" && cp -L "$lib" "$tmp/lib/"; }; then rm -rf "$tmp"; return 1; fi
   while IFS=' ' read -r so path; do
     cp -L "$path" "$tmp/lib/$so" || { rm -rf "$tmp"; return 1; }
   done < <(ldd "$lib" | awk '$1 ~ /^lib(display-info|liftoff|xcb-errors)\.so/ && $3 ~ /^\// { print $1, $3 }')
   # its compile flags (the other libraries' headers stay the system's), pointing at the copy
   pkg-config --cflags "wlroots-$v" | sed -E "s#-I$inc( |\$)#-I$h/include/wlroots-$v\1#" >"$tmp/cflags"
   grep -qF -- "-I$h/include/wlroots-$v" "$tmp/cflags" || { rm -rf "$tmp"; return 1; }
-  chmod -R u=rwX,go=rX "$tmp"
-  rm -rf "$h"; mv "$tmp" "$h"
+  chmod -R u=rwX,go=rX "$tmp" || { rm -rf "$tmp"; return 1; }
+  rm -rf "$h" && mv "$tmp" "$h" || { rm -rf "$tmp"; return 1; }
   restorecon -R "$h" 2>/dev/null || true
 }
 # dwl_make_args → make's arguments for every dwl build: XWayland on, and the kept wlroots,

@@ -221,7 +221,7 @@ install_stoat() {   # the pinned release, whole, into ~/.local/share/stoat (your
   as_user rm -rf -- "$dir.new" && as_user mkdir -p -- "$dir.new" || return 1
   (cd "${src%/*}" && tar -cf - .) | as_user tar -xf - -C "$dir.new" --no-same-owner \
     || { as_user rm -rf -- "$dir.new"; log "could not write ${dir/#$TARGET_HOME/\~} (is the disk full?)"; return 1; }
-  as_user chmod 0755 "$dir.new/$bin"
+  as_user chmod 0755 "$dir.new/$bin" || { as_user rm -rf -- "$dir.new"; return 1; }
   as_user rm -rf -- "$dir" && as_user mv -T -- "$dir.new" "$dir" || return 1
   as_user mkdir -p "$TARGET_HOME/.local/bin"
   as_user ln -sfn "../share/stoat/$bin" "$TARGET_HOME/.local/bin/stoat" || return 1

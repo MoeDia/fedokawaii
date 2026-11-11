@@ -269,8 +269,8 @@ act() {
             [[ -z $p ]] || { rm -f "$t"; die "not saved — fedokawaii.conf would have:"$'\n'"$(indent "$p")"; }
             if [[ $f != "$REPO_DIR/fedokawaii.conf" ]] && ! cmp -s "$t" "$REPO_DIR/fedokawaii.conf"; then
               # (the settings before, kept: one command puts them back)
-              mkdir -p "$STATE_DIR"; cp -- "$REPO_DIR/fedokawaii.conf" "$STATE_DIR/fedokawaii.conf.before"
-              write_file "$REPO_DIR/fedokawaii.conf" 0644 <"$t"
+              mkdir -p "$STATE_DIR" && cp -- "$REPO_DIR/fedokawaii.conf" "$STATE_DIR/fedokawaii.conf.before" \
+                && write_file "$REPO_DIR/fedokawaii.conf" 0644 <"$t" || { rm -f "$t"; die "not saved: could not write $REPO_DIR/fedokawaii.conf (is the disk full?)"; }
               log "the settings before this change: $STATE_DIR/fedokawaii.conf.before — sudo bash $REPO_DIR/fedokawaii.sh conf $STATE_DIR/fedokawaii.conf.before puts them back"
             fi
             rm -f "$t"

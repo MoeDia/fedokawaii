@@ -446,3 +446,4 @@ they break.
 | r28-s100b | the weather fetch works from the session (diagnosis: the tile was missing because nothing refetched with no bar running) | tests/status/test_weather.sh "stale cache" · tests/status/test_weather.sh "first run" |
 | r28-s60b | no tracked Lua file uses `global` as a name or assigns a `for` control variable (Lua 5.5 breaks) | tests/static/test_lua55.sh "no Lua file of ours breaks under 5.5" |
 | r28-s60b2 | every literal flag our shell passes to another program is in its installed man page or --help (or waived with its source) | tests/static/test_flagaudit.sh "every flag our shell passes is documented (or waived with its source)" |
+| r28-s60b3 | every function our errexit scripts call in a condition (where set -e is off) was read and judged, its steps that matter guarded | tests/static/test_sete.sh "every function our errexit scripts call in a condition was judged (sete.waive)" |

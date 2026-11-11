@@ -1460,7 +1460,7 @@ s_upstream() {
 # for it, its runtime and model in the user's ~/.local, checksum-pinned. A big download: never a
 # reason to stop — without it a broken config is only held and told; update and repair try again
 install_fixer() {
-  install -m 0755 "$REPO_DIR/configs/setup/kawa-fixer" "$FIXER"
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-fixer" "$FIXER" || return 1
   as_user "$FIXER" install --home "$TARGET_HOME"
 }
 s_fixer() {
@@ -1780,22 +1780,23 @@ s_yazi() {
 prowlarr_image() { sed -n 's/^Image=//p' "$REPO_DIR/configs/setup/prowlarr.container"; }   # (the one place it is named)
 prowlarr_key() {   # → the key, made in secrets.sh the first time (or if it is not valid)
   local sec=$TARGET_HOME/.config/fedokawaii/secrets.sh key
-  as_user install -d -m 700 "$TARGET_HOME/.config/fedokawaii"
+  # (each step checked: this runs inside $( ), where errexit is off)
+  as_user install -d -m 700 "$TARGET_HOME/.config/fedokawaii" || return 1
   # a plain file of yours, never followed through a link (this runs as root)
   [[ -L $sec ]] && die "$sec is a symbolic link — make it a plain file (mode 600) and run again"
-  [[ -e $sec ]] || as_user install -m 600 /dev/null "$sec"
-  [[ $(stat -c %u "$sec") == "$TARGET_UID" ]] || chown -h "$TARGET_UID:$TARGET_GID" "$sec"
-  as_user chmod 600 "$sec"
+  [[ -e $sec ]] || as_user install -m 600 /dev/null "$sec" || return 1
+  [[ $(stat -c %u "$sec") == "$TARGET_UID" ]] || chown -h "$TARGET_UID:$TARGET_GID" "$sec" || return 1
+  as_user chmod 600 "$sec" || return 1
   # shellcheck disable=SC2016  # expanded by the user's bash, after sourcing the file
   key=$(as_user bash -c '. "$1" >/dev/null 2>&1; printf %s "${PROWLARR_API_KEY:-}"' _ "$sec")
   if [[ ! $key =~ ^[0-9a-f]{32}$ ]]; then
     # 32 hex characters starting with a letter: nothing along the way can take it for a number
     key=""
     until [[ $key =~ ^[a-f][0-9a-f]{31}$ ]]; do key=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n'); done
-    as_user sed -i -e '/^# Prowlarr ↔ /d' -e '/^[[:space:]]*\(export[[:space:]]\+\)\?PROWLARR_API_KEY=/d' "$sec"
+    as_user sed -i -e '/^# Prowlarr ↔ /d' -e '/^[[:space:]]*\(export[[:space:]]\+\)\?PROWLARR_API_KEY=/d' "$sec" || return 1
     if [[ -s $sec && -n $(tail -c1 "$sec") ]]; then printf '\n' | as_user tee -a "$sec" >/dev/null; fi
     printf '# Prowlarr ↔ kawa-torrents (made by setup.sh; Prowlarr is handed it again at every update)\nPROWLARR_API_KEY=%s\n' "$key" \
-      | as_user tee -a "$sec" >/dev/null
+      | as_user tee -a "$sec" >/dev/null || return 1
   fi
   # (not exported: only kawa-torrents reads it, from this file, so no other program you start
   # carries it in its environment)
@@ -2331,8 +2332,9 @@ EOF
 # one that made them
 s_layout() {
   local f=/var/lib/fedokawaii/split.failed st
-  install -m 0755 "$REPO_DIR/configs/setup/fedokawaii-split" /usr/local/sbin/fedokawaii-split
-  write_file /etc/systemd/system/fedokawaii-split.service <<'UNIT'
+  # (each write checked: repair calls this under ||, where errexit is off)
+  install -m 0755 "$REPO_DIR/configs/setup/fedokawaii-split" /usr/local/sbin/fedokawaii-split || return 1
+  write_file /etc/systemd/system/fedokawaii-split.service <<'UNIT' || return 1
 # installed by setup.sh — the disk's flat layout, made once in systemd's offline mode
 # (systemd.offline-updates(7)): /system-update points at /var/lib/fedokawaii/split
 [Unit]
@@ -2351,7 +2353,7 @@ ExecStart=/usr/local/sbin/fedokawaii-split run
 FailureAction=reboot
 UNIT
   # (the first start on the flat layout: /home's own snapper config, there before the first report)
-  write_file /etc/systemd/system/fedokawaii-home-snapshots.service <<UNIT
+  write_file /etc/systemd/system/fedokawaii-home-snapshots.service <<UNIT || return 1
 # installed by setup.sh — /home's snapshots, once it is a subvolume of its own
 [Unit]
 Description=Fedokawaii: /home's snapper config, after the disk's new layout
@@ -2368,11 +2370,11 @@ ExecStart=/usr/bin/bash $TOOLKIT/setup.sh --home-snapshots
 [Install]
 WantedBy=multi-user.target
 UNIT
-  systemctl is-enabled --quiet fedokawaii-home-snapshots.service || systemctl enable --quiet fedokawaii-home-snapshots.service
-  mkdir -p /etc/systemd/system/system-update.target.wants
-  ln -sfn ../fedokawaii-split.service /etc/systemd/system/system-update.target.wants/fedokawaii-split.service
+  systemctl is-enabled --quiet fedokawaii-home-snapshots.service || systemctl enable --quiet fedokawaii-home-snapshots.service || return 1
+  mkdir -p /etc/systemd/system/system-update.target.wants \
+    && ln -sfn ../fedokawaii-split.service /etc/systemd/system/system-update.target.wants/fedokawaii-split.service || return 1
   restorecon -R /usr/local/sbin /etc/systemd/system 2>/dev/null || true
-  systemctl daemon-reload
+  systemctl daemon-reload || return 1
   st=$(/usr/local/sbin/fedokawaii-split state) || { log "the disk's layout could not be read (sudo fedokawaii-split state says why)"; return 1; }
   case $st in
     flat*)  { snapper_configs && snapper_limits; } || return 1   # (/home's own snapshots, now that it is a subvolume)
