@@ -103,10 +103,11 @@ OLD=3600                                # seconds: older, it is shown with its a
 API=https://api.open-meteo.com/v1/forecast
 ASK="current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_mean,apparent_temperature_mean&timezone=auto&forecast_days=7"
 # a forecast is this, nothing else: an error page, a captive portal's, a cut-off answer, a
-# cache of another place (NIGHT_LIGHT changed) is never shown
-VALID='def num: type == "number";
-  (.current | (.temperature_2m | num) and (.weather_code | num) and (.is_day == 0 or .is_day == 1))
-  and (.utc_offset_seconds | num)
+# cache of another place (NIGHT_LIGHT changed) is never shown; nor a degree of four figures
+# or more (none on Earth: a broken one, S60.3), a code that is no whole number, an offset past 18 h
+DEFS='def num: type == "number"; def deg: num and . >= -999.5 and . < 999.5; def code: num and . == floor and . >= 0 and . < 100;'
+VALID='(.current | (.temperature_2m | deg) and (.weather_code | code) and (.is_day == 0 or .is_day == 1))
+  and (.utc_offset_seconds | num and fabs <= 64800)
   and (.daily | (.time | length) as $n | $n >= 1
        and all(.time[]; type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
        and all(.weather_code, .temperature_2m_mean, .apparent_temperature_mean; type == "array" and length == $n))'
@@ -119,7 +120,7 @@ refresh() {   # the forecast fetched and checked, then kept — or why not, in $
   # (an HTTP error is Open-Meteo's own; no answer, or an answer that is no forecast — a hotel
   # Wi-Fi's login page, a cut-off line — is no way out to it: offline)
   if ((r == 22)); then echo "Open-Meteo down" >"$FAILED"; return 0; fi
-  if ((r != 0)) || ! jq -e "$VALID" >/dev/null 2>&1 <<<"$json"; then echo offline >"$FAILED"; return 0; fi
+  if ((r != 0)) || ! jq -e "$DEFS $VALID" >/dev/null 2>&1 <<<"$json"; then echo offline >"$FAILED"; return 0; fi
   jq -c --arg p "$NIGHT_LIGHT" '{place: $p} + .' <<<"$json" >"$CACHE.tmp" 2>/dev/null \
     && mv -f "$CACHE.tmp" "$CACHE" && rm -f "$FAILED"
 }
@@ -130,14 +131,14 @@ refresh() {   # the forecast fetched and checked, then kept — or why not, in $
 read_cache() {
   [[ -s $CACHE ]] || return 0
   jq -r --arg p "$NIGHT_LIGHT" --argjson now "$EPOCHSECONDS" '
-    def deg: . + 0.5 | floor;
+    def whole: . + 0.5 | floor; '"$DEFS"'
     select(.place == $p and ('"$VALID"'))
     | ((($now + .utc_offset_seconds) | strftime("%Y-%m-%d"))) as $today
-    | "now \(.current.temperature_2m | deg) \(.current.weather_code) \(.current.is_day)",
+    | "now \(.current.temperature_2m | whole) \(.current.weather_code | floor) \(.current.is_day | floor)",
       (.daily | range(0; .time | length) as $i
        | select(.time[$i] >= $today)
-       | select([.weather_code[$i], .temperature_2m_mean[$i], .apparent_temperature_mean[$i]] | all(type == "number"))
-       | "day \(.time[$i] | strptime("%Y-%m-%d") | mktime | strftime("%a")) \(.time[$i][8:] | tonumber) \(.weather_code[$i]) \(.temperature_2m_mean[$i] | deg) \(.apparent_temperature_mean[$i] | deg)")
+       | select((.weather_code[$i] | code) and ([.temperature_2m_mean[$i], .apparent_temperature_mean[$i]] | all(deg)))
+       | "day \(.time[$i] | strptime("%Y-%m-%d") | mktime | strftime("%a")) \(.time[$i][8:] | tonumber) \(.weather_code[$i] | floor) \(.temperature_2m_mean[$i] | whole) \(.apparent_temperature_mean[$i] | whole)")
   ' "$CACHE" 2>/dev/null
 }
 
@@ -147,7 +148,9 @@ while read -r kind rest; do
 done < <(read_cache)
 age=0 failed=""
 if ((${#now[@]})); then age=$((EPOCHSECONDS - $(stat -c %Y "$CACHE"))); fi
-[[ -s $FAILED ]] && read -r failed <"$FAILED"   # (read before the next fetch can change it)
+# (read before the next fetch can change it; only the words refresh writes, else none)
+[[ -f $FAILED ]] && read -r -n 16 failed <"$FAILED" 2>/dev/null
+case $failed in offline|"Open-Meteo down") ;; *) failed="" ;; esac
 if ((${#now[@]} == 0 || age > FRESH)); then
   refresh &>/dev/null & disown
 fi

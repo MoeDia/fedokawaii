@@ -205,7 +205,7 @@ eject_dev() {   # eject_dev DEVICE — its whole drive
       err=$(grep -m1 'failed to \(unmount\|lock\)' <<<"${err:-}")   # (not the refused power-off after it)
       say -t 10000 "${r[@]}" "$ICON_EJECT  $label is in use" "${err:+${err##*: } — }close what uses it, then eject again"
     fi
-    rm -f -- "$STATE/eject.${disk##*/}"
+    rm -f -- "$STATE/eject.${disk##*/}" 2>/dev/null
     poke; return 1
   fi
   forget "$disk"                                  # (its eject mark stays: the drive is going now)
@@ -226,7 +226,8 @@ files_dev() {   # files_dev DEVICE — opened, then yazi on it
 # STATE/<device> = "DISK<tab>LABEL<tab>open|closed<tab>SECONDS" for each file system opened
 # since it was plugged in; STATE/eject.<disk> while eject is at work on that drive. A device
 # that goes away while open — or closed only a moment before, as the system closes one that
-# has already gone — and not being ejected, was pulled out.
+# has already gone — and not being ejected, was pulled out. (Read as kept or not at all: a
+# line with no end, a NUL, a time that is no time — S60.3.)
 # shellcheck disable=SC2174  # (its parent, $XDG_RUNTIME_DIR, is there already)
 state_dir() { [[ -d $STATE ]] || mkdir -p -m 0700 -- "$STATE" 2>/dev/null; }
 remember() { state_dir && printf '%s\t%s\topen\t%s\n' "$2" "$3" "$EPOCHSECONDS" >"$STATE/${1##*/}"; }
@@ -234,14 +235,14 @@ forget() {   # forget DISK — every line of that drive (an eject mark stays: it
   local f d
   for f in "$STATE"/*; do
     [[ -f $f && ${f##*/} != eject.* && ${f##*/} != asked.* ]] || continue
-    IFS=$'\t' read -r d _ <"$f" && [[ $d == "$1" ]] && rm -f -- "$f"
+    IFS=$'\t' read -r d _ <"$f" 2>/dev/null; [[ $d == "$1" ]] && rm -f -- "$f"
   done
 }
 remembered() {   # remembered DISK — a file system of that drive is in STATE
   local f d
   for f in "$STATE"/*; do
     [[ -f $f && ${f##*/} != eject.* && ${f##*/} != asked.* ]] || continue
-    IFS=$'\t' read -r d _ <"$f" && [[ $d == "$1" ]] && return 0
+    IFS=$'\t' read -r d _ <"$f" 2>/dev/null; [[ $d == "$1" ]] && return 0
   done
   return 1
 }
@@ -283,17 +284,18 @@ event() {
     device_unmounted)
       f=$STATE/${dev##*/}
       if [[ -f $f ]]; then
-        IFS=$'\t' read -r disk label state t <"$f"
+        IFS=$'\t' read -r disk label state t <"$f" 2>/dev/null
         printf '%s\t%s\tclosed\t%s\n' "$disk" "$label" "$EPOCHSECONDS" >"$f"
       fi
       poke ;;
     device_removed)
       f=$STATE/${dev##*/}
       if [[ -f $f ]]; then
-        IFS=$'\t' read -r disk label state t <"$f"
-        ejecting=0; recent "$STATE/eject.${disk##*/}" && ejecting=1
-        forget "$disk"
-        if ((!ejecting)) && { [[ $state == open ]] || ((EPOCHSECONDS - t <= PULLED)); }; then
+        IFS=$'\t' read -r disk label state t <"$f" 2>/dev/null
+        ejecting=0; [[ -n $disk ]] && recent "$STATE/eject.${disk##*/}" && ejecting=1
+        [[ -n $disk ]] && forget "$disk"
+        rm -f -- "$f"                              # (gone: whatever its line said)
+        if ((!ejecting)) && { [[ $state == open ]] || { [[ $t =~ ^[0-9]{1,12}$ ]] && ((EPOCHSECONDS - 10#$t <= PULLED)); }; }; then
           say -u critical "$ICON_DRIVE  $label was pulled out while open" \
             "what was still being written to it may be lost — eject first next time (the bar's drive mark, or M in yazi)"
         fi
@@ -301,12 +303,12 @@ event() {
       poke ;;
     device_added)                                  # (a drive by that name before: forgotten,
       forget "$dev"                                #  with its eject and open marks — this is
-      rm -f -- "$STATE/eject.${dev##*/}" "$STATE/asked.${dev##*/}"   # another drive, or it again)
+      rm -f -- "$STATE/eject.${dev##*/}" "$STATE/asked.${dev##*/}" 2>/dev/null   # another drive, or it again)
       # a card in a reader comes as its partition only (the reader's disk stays): the marks
       # of that disk were the card before's. (Not an unlocked volume: its open was asked for.)
       if [[ $(lsblk -ndo TYPE -- "$dev" 2>/dev/null) == part ]]; then
         disk=$(disk_of "$dev")
-        [[ -n $disk ]] && rm -f -- "$STATE/eject.${disk##*/}" "$STATE/asked.${disk##*/}"
+        [[ -n $disk ]] && rm -f -- "$STATE/eject.${disk##*/}" "$STATE/asked.${disk##*/}" 2>/dev/null
       fi
       poke ;;
     *) poke ;;

@@ -394,4 +394,9 @@ for l in "Added /org/freedesktop/UDisks2/jobs/7" "Added /org/freedesktop/UDisks2
   reset_calls; kawa-drives watch; sleep 0.3; grep -q "^kawa-carry" "$CALLS" && _no "a hint from udisks' line: $l" || _ok
 done
 
+case_ "S60.3: its kept marks fuzzed (STATE of every shape): closed, pulled out and plugged in read them soundly, seed logged"
+setup
+out=$(python3 -B -I "$D/drives_state_fuzz.py" "$(command -v kawa-drives)" "$TMP/dfuzz" --rounds "${DFUZZ_ROUNDS:-80}" --seed "${DFUZZ_SEED:-$RANDOM}" 2>&1); r=$?
+((r == 0)) && _ok || _no "exit $r: ${out: -3000}"; [[ -z ${DFUZZ_LOG:-} ]] || printf '%s\n' "$out" >"$DFUZZ_LOG"
+
 done_

@@ -111,7 +111,9 @@ for i, (k, t, n) in enumerate(cases):
             why.append("fits, but was cut")
     elif k == "air":
         L, R = (T["AIR16_L"], T["AIR16_R"]) if n == "r" else (T["AIR16B_L"], T["AIR16B_R"])
-        lo = lambda ch, tab: tab[ord(ch) - 33] if 32 < ord(ch) < 127 else "0"
+        def lo(ch, tab):
+            return tab[ord(ch) - 33] if 32 < ord(ch) < 127 else "0"
+
         want = "l%s r%s" % (lo(t[0], L), lo(t[-1], R)) if t else "l0 r0"
         if o != want:
             why.append("%r, not %r" % (o, want))

@@ -292,4 +292,9 @@ out=$(kawa-weather --help); r=$?; eq "$r" 0; has "$out" "kawa-weather --menu"
 rc 2 kawa-weather Tokyo; rc 2 kawa-weather --forecast; rc 2 kawa-weather --bar extra
 /bin/sleep 0.2; not_called curl
 
+case_ "S60.3: what it keeps fuzzed (the forecast, why it failed): every shape read, line, bar and menu sound, seed logged"
+setup; stub curl 'exit 7'
+out=$(python3 -B -I "$SD/weather_cache_fuzz.py" "$(command -v kawa-weather)" "$TMP/answer" "$TMP/wfuzz" --rounds "${WFUZZ_ROUNDS:-60}" --seed "${WFUZZ_SEED:-$RANDOM}" 2>&1); r=$?
+((r == 0)) && _ok || _no "exit $r: ${out: -3000}"; [[ -z ${WFUZZ_LOG:-} ]] || printf '%s\n' "$out" >"$WFUZZ_LOG"
+
 done_
