@@ -232,6 +232,7 @@ wait_words() {
     do_say "$name" "$what" 2>/dev/null && return 0
     if [[ $what != "the install failed" ]] && python3 -I -B "$here/iso-shot.py" "$V/$name/say.png" "$(console_font)" "the install failed" 2>/dev/null; then
       echo "vm-iso-test: $name: the installer's failure page came up while waiting for '$what' (screen: $V/$name/say.png)" >&2
+      sed -n '/^fedokawaii: the install failed/,$p' "$V/$name/serial.log" 2>/dev/null | tr -d '\r' | head -n 12 >&2     # (failed.py's serial copy: the reason, the key, the package)
       return 1
     fi
     sleep 2
