@@ -317,6 +317,12 @@ do_follow() {
   until vm_ssh "$name" true 2>/dev/null; do
     ((SECONDS - T0 > 3600)) && { stage "RED: the installed system never answered"; return 1; }
     "${VIRSH[@]}" domstate "$name" | grep -q running || "${VIRSH[@]}" start "$name" >/dev/null 2>&1
+    # (the installer's failure page waits for a key: runs 4 to 6 of s66c2 waited here an hour on it)
+    if do_say "$name" "the install failed" 2>/dev/null; then
+      stage "RED: the installer's failure page (screen: $V/$name/say.png)"
+      sed -n '/^fedokawaii: the install failed/,$p' "$V/$name/serial.log" 2>/dev/null | tr -d '\r' | head -n 12 >&2
+      return 1
+    fi
     sleep 5
   done
   stage "the installed system answers"

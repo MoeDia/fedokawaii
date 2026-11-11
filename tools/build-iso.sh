@@ -162,6 +162,13 @@ mkdir -p "$p" "$work/product/etc/systemd/system"
 mkdir -p "$work/product/etc/systemd/system/anaconda.service.d"
 printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=' 'ExecStart=/usr/bin/python3 /usr/share/fedokawaii-iso/failed.py --if-unfinished' \
   >"$work/product/etc/systemd/system/anaconda.service.d/fedokawaii.conf"
+# (Fedora 45's fedora-gpg-keys keeps its keys in /usr/share/pki/rpm-gpg, /etc/pki/rpm-gpg stays empty, and its
+# repo files point there; Anaconda's fedora profile still imports from /etc: "Failed to import the GPG key",
+# read 12 Nov 2026 from fedora-gpg-keys-45-1 and github.com/rhinstaller/anaconda data/profile.d/fedora.conf.
+# conf.d is read after the profile: pyanaconda/core/configuration/anaconda.py set_from_files)
+mkdir -p "$work/product/etc/anaconda/conf.d"
+printf '%s\n' '[Payload]' 'default_rpm_gpg_keys =' '    /usr/share/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch' \
+  >"$work/product/etc/anaconda/conf.d/90-fedokawaii.conf"
 # (the console's font is ours from the first screen: Anaconda's keyboard step reloads it through localed)
 ln -s /dev/null "$work/product/etc/systemd/system/systemd-vconsole-setup.service"
 cp "$work/src/iso/screens/"* "$p/"
