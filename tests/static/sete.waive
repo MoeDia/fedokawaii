@@ -11,7 +11,7 @@
 one: amd_arg_everywhere as_desk blesh_current boot_sum changed conf_problems dnf_q dwl_current
 one: foot_current foot_sum from_copy fwupdmgr grubby home_folder hostnamectl hw_discrete_amd
 one: hy_dnf_problems install_fixer is_rpm localsend_current mako_sum nvim_at_lock nvim_restore
-one: online on_the_system phase pkg_installed pkg_provided R record repos_enabled set_aside
+one: online on_the_system phase phase_rec pkg_installed pkg_provided R record repos_enabled set_aside
 one: smart_said snapper_has ssh_wanted stoat_current syncplay_current systemctl tfc_current
 one: third_party tidy_duplicates timedatectl tool_current tool_dest torrents_cmd U user_put waiting
 one: wlr_home wlr_kept yazi_bin yazi_current yazi_record yazi_sum
