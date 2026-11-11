@@ -3,6 +3,6 @@
 # answer instead — $FKH/shellcheck-out (warnings in gcc format) when a test wants some, else clean.
 # The real ShellCheck over the whole tree runs once, in tests/static.
 . /usr/local/bin/_lib.sh
-fkh_log "$*"
+fkh_log "$# arguments"   # (not the file names: a test matching a name, vm-preflight, would see it)
 if [[ -s $FKH/shellcheck-out ]]; then cat "$FKH/shellcheck-out"; exit 1; fi
 exit 0
