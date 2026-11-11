@@ -2,7 +2,8 @@
 # tools/iso-final.sh — the installer that ships, in one command: built from one commit, proven in a fresh VM, released.
 #   bash tools/iso-final.sh COMMIT                 the build, the owner's whole path (tools/vm-iso-test.sh whole), the refusals,
 #                                                  a second install over the finished disk, its snapshots on it (over)
-#   bash tools/iso-final.sh --release COMMIT       after a green proof of that commit: its tag pushed, the GitHub release
+#   bash tools/iso-final.sh --release COMMIT       after a green proof of that commit: the ISO + sha256 into ~/fedokawaii-installer-TAG/,
+#                                                  its tag pushed, the GitHub release (notes and sha256 only: the ISO stays here)
 # It tags the commit vYYYY.MM.DD (its own date) here before the build, for the toolkit in the ISO to know which release it is;
 # the tag leaves this PC only with --release, because the update button adopts every v… tag it finds on GitHub. The tools run
 # from a copy of the commit (bash reads a running script from disk), the ISO and the record go under ~/VM/iso/final/SHORT/.
@@ -20,9 +21,13 @@ tag=v$(TZ=UTC git -C "$repo" log -1 --date=format-local:%Y.%m.%d --format=%cd "$
 if ((release)); then
   [[ -s $dir/green ]] || { echo "iso-final: no green proof of $short in $dir" >&2; exit 1; }
   iso=$(cat "$dir/green")
+  # (S73: the ISO never goes online; the release carries the notes and the sha256, the ISO waits in one folder here)
+  keep=$HOME/fedokawaii-installer-$tag
+  mkdir -p "$keep" && cp --reflink=auto "$iso" "$iso.sha256" "$keep/" && (cd "$keep" && sha256sum --quiet -c "${iso##*/}.sha256") || exit 1
   git -C "$repo" push origin "refs/tags/$tag" || exit 1
-  gh release create "$tag" "$iso" "$iso.sha256" --repo MoeDia/fedokawaii --title "fedokawaii ${tag#v}" \
-    --notes "The installer, built from $short: README, From the ISO. Proven whole: $(sed -n 's/^.*GREEN: //p' "$dir/record" | tail -n1)" || exit 1
+  gh release create "$tag" "$iso.sha256" --repo MoeDia/fedokawaii --title "fedokawaii ${tag#v}" \
+    --notes "The installer, built from $short: README, Install from the ISO. sha256: $(cut -d' ' -f1 "$iso.sha256"). The ISO itself is not published. Proven whole: $(sed -n 's/^.*GREEN: //p' "$dir/record" | tail -n1)" || exit 1
+  echo "iso-final: $keep holds the ISO and its sha256: copy both to a USB stick and a backup drive before wiping the PC"
   exit 0
 fi
 

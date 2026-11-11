@@ -42,7 +42,7 @@
 | `chess-gallery.sh` | kawa-chess's screens in the kit from fixture positions, at the sizes that matter | `bash tools/chess-gallery.sh [--theme dark\|light] [--sf PATH] [--out DIR] [--repo-art]` |
 | `greet-proof.sh` | the login (kawa-greet) in a fenced headless dwl against a stand-in greetd (no real password near it): rest, keys, wrong, the doors, the walk | `bash tools/greet-proof.sh dark\|light` → /dev/shm/r28/greet/MOOD/sheet.png |
 | `font-try.sh` | a candidate font in the real surfaces (kit), both moods, beside today's | `bash tools/font-try.sh ui NAME PX FONTFILE…` · `term NAME PX LINE FONTFILE…` |
-| `iso-final.sh` | the installer that ships, in one command: built from one commit, proven in a fresh VM (`vm-iso-test.sh` whole), the refusals, a second install over the finished disk, released | `bash tools/iso-final.sh COMMIT` |
+| `iso-final.sh` | the installer that ships, in one command: built from one commit, proven in a fresh VM (`vm-iso-test.sh` whole), the refusals, a second install over the finished disk; `--release`: ISO + sha256 into `~/fedokawaii-installer-TAG/`, the release carries the sha256 only | `bash tools/iso-final.sh COMMIT` |
 | `start.sh` / `claude-loop.sh` | the autonomous loop (a user service) | `bash tools/start.sh [stop\|status]` |
 | `build-*.py` | fonts, icons, themes, cursors, art from the repo's sources | each prints `--help` |
 
