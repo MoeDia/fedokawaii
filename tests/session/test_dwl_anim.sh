@@ -247,6 +247,10 @@ has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" 'if (!strcmp(key, "ink")) {' "the
 has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '"kanagu_rivet"' "the kanagu brass from dwl.colors"
 for t in dark light; do grep -q '^kanagu_rivet [0-9a-f]\{6\}$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: no kanagu in dwl.colors"; done
 for t in dark light; do grep -q '^ink [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: no ink in dwl.colors"; done
+case_ "dwl.colors: a value of hex digits only — %x alone took \"0x12ab\", \"-12345\", \"12zz56\" as some other colour (s60f7)"
+has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '|| val[strspn(val, "0123456789abcdefABCDEF")] || sscanf(val, "%x", &hex) != 1)' "the digits checked before %x"
+case_ "vrr: the file removed is the default (games) again, not the last word read (s60f7)"
+has "$(sed -n '/^+updatevrr(/,/^+}/p' "$P")" $'if (stat(path, &st) != 0) {           /* (gone: the default again, not the last word read) */\n+\t\tmode = 1;' "a gone file resets the mode"
 case_ "the pointer takes a theme switch's new pointer as the ink reaches it (washcursor), or as the wash ends; none waits without a wash"
 has "$(sed -n '/^+reloadcursors(/,/^+}/p' "$P")" 'if (washing())' "under a wash: it waits"
 grep -A2 'if (washcursor && cursor->x >= m->m.x' <(added washframe) | grep -q 'w->noise\[(size_t)cy \* w->gw + cx\] < p' <(added washframe) && _ok || _no "the ink at the pointer"

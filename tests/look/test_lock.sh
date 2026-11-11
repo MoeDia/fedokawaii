@@ -284,6 +284,27 @@ EOF
     eq "$("$TMP/marks")" ".....kak.....|.....aca.....|..kkkaaakkk..|..aaacccaaa..|"
   else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
 else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
+case_ "a scene's ink (hexink): six hex digits or no ink — never \"ff\", \"0x12ab\", \"12zz56\" read as some other colour (s60f7)"
+if command -v cc >/dev/null && pkg-config --exists gtk+-3.0 2>/dev/null; then
+  cat >"$TMP/ink.c" <<'EOF'
+#include "kawa-lockmod.c"
+#include <stdio.h>
+int main(int argc, char **argv) {
+	for (int i = 1; i < argc; i++) {
+		ink c = { -1, -1, -1 };
+		gboolean ok = hexink(argv[i], &c);
+		printf("%s=", argv[i]);
+		if (ok) printf("%02x%02x%02x ", (int)(c.r * 255 + .5), (int)(c.g * 255 + .5), (int)(c.b * 255 + .5));
+		else printf("no ");
+	}
+	return 0;
+}
+EOF
+  # shellcheck disable=SC2046  # (pkg-config's words)
+  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/ink" "$TMP/ink.c" $(pkg-config --libs gtk+-3.0) 2>"$TMP/cc.log"; then
+    eq "$("$TMP/ink" c8102e C8102E ff 0x12ab 12zz56 -12345 c8102e00 '')" "c8102e=c8102e C8102E=c8102e ff=no 0x12ab=no 12zz56=no -12345=no c8102e00=no =no "
+  else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
+else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
 case_ "kawa-lock --resumed notes the wake as \"resumed\" (the lock's 2 s after a sleep), --screens on as \"on\""
 setup
 stub kawa-dwlstatus

@@ -311,8 +311,8 @@ static cairo_filter_t filter = CAIRO_FILTER_NEAREST;   /* whole times the scene'
 static gboolean hexink(const char *s, ink *c)
 {
 	unsigned v;
-	if (!s || sscanf(s, "%6x", &v) != 1)
-		return FALSE;
+	if (!s || strlen(s) != 6 || s[strspn(s, "0123456789abcdefABCDEF")] || sscanf(s, "%6x", &v) != 1)
+		return FALSE;                     /* (six hex digits: %x alone takes "ff", "0x12", "12zz56") */
 	c->r = ((v >> 16) & 255) / 255.0, c->g = ((v >> 8) & 255) / 255.0, c->b = (v & 255) / 255.0;
 	return TRUE;
 }

@@ -2306,8 +2306,8 @@
 +	 * shadow's two inks, every state's. Kept premultiplied, as the scene draws them */
 +	while (fgets(line, sizeof(line), f)) {
 +		if (sscanf(line, "%15s %15s", key, val) != 2 || (strlen(val) != 6 && strlen(val) != 8)
-+				|| sscanf(val, "%x", &hex) != 1)
-+			continue;
++				|| val[strspn(val, "0123456789abcdefABCDEF")] || sscanf(val, "%x", &hex) != 1)
++			continue;             /* (hex digits only: %x alone takes "0x12", "-1234", "12zz56") */
 +		if (strlen(val) == 6)
 +			hex = hex << 8 | 0xff;
 +		if (!strcmp(key, "ink")) {        /* (the wash's: the mood's darkest) */
@@ -2979,7 +2979,7 @@
  void
  startdrag(struct wl_listener *listener, void *data)
  {
-@@ -2879,38 +4615,2170 @@ tagmon(const Arg *arg)
+@@ -2879,38 +4615,2173 @@ tagmon(const Arg *arg)
  		setmon(sel, dirtomon(arg->i), 0);
  }
  
@@ -3309,20 +3309,22 @@
 +			warmhide(c, 1);
 +		else
 +			warmshow(c);
- 		return;
++		return;
 +	}
 +	/* not there: started, and shown as it maps — a press meanwhile undoes this one (an
 +	 * even number of presses leaves it away); started again if it never came (3 s) */
 +	if (!strcmp(warmpend.name, name) && warmage() < 3000) {
 +		warmpend.want = !warmpend.want;
-+		return;
+ 		return;
 +	}
 +	snprintf(warmpend.name, sizeof(warmpend.name), "%s", name);
 +	warmpend.want = 1;
 +	clock_gettime(CLOCK_MONOTONIC, &warmpend.at);
 +	spawn(&(Arg){.v = argv});
 +}
-+
+ 
+-	if (n > m->nmaster)
+-		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
 +static int
 +warmname(const char *s)
 +{
@@ -3518,9 +3520,7 @@
 +	p = p < 0 ? 0 : p > 1 ? 1 : p;
 +	return p * p * (3 - 2 * p);
 +}
- 
--	if (n > m->nmaster)
--		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
++
 +/* how long a window's animation of that kind lasts, from its start to its end (config.h) */
 +static unsigned int
 +animlen(int kind)
@@ -4149,7 +4149,11 @@
  	wl_list_for_each(c, &clients, link) {
 -		if (!VISIBLEON(c, m) || c->isfloating || c->isfullscreen)
 +		if (!c->anim || c->mon != m)
-+			continue;
+ 			continue;
+-		if (i < m->nmaster) {
+-			resize(c, (struct wlr_box){.x = m->w.x, .y = m->w.y + my, .width = mw,
+-				.height = (m->w.height - my) / (MIN(n, m->nmaster) - i)}, 0);
+-			my += c->geom.height;
 +		if (held) {                /* (the hold's end asks for the next frame itself) */
 +			c->animt0 += now - c->animlast;
 +			c->animlast = now;
@@ -4172,11 +4176,7 @@
 +	}
 +	wl_list_for_each_safe(g, tmp, &ghosts, link) {
 +		if (g->mon != m)
- 			continue;
--		if (i < m->nmaster) {
--			resize(c, (struct wlr_box){.x = m->w.x, .y = m->w.y + my, .width = mw,
--				.height = (m->w.height - my) / (MIN(n, m->nmaster) - i)}, 0);
--			my += c->geom.height;
++			continue;
 +		if (held) {
 +			g->t0 += now - g->last;
 +			g->last = now;
@@ -4350,8 +4350,7 @@
 +		if (!dissolvebegin(&l->dis, l->scene->node.parent, k.box.width, k.box.height)) {
 +			layerstop(l);
 +			return;
- 		}
--		i++;
++		}
 +		wlr_scene_node_place_above(&l->dis.node->node, &l->scene->node);
 +	}
 +	wlr_scene_node_for_each_buffer(&l->scene->node, fadebuffer, &zero);
@@ -4366,7 +4365,7 @@
 +		scrollrods(&l->dis, l->scene->node.parent, k.box.x, k.box.y, k.box.width - 1, k.box.height - 2,
 +				scrollopen(p), l->la->mount ? 1.0 : smooth((1.0 - p) / 0.22));
 +		return;
- 	}
++	}
 +	wlr_scene_node_set_position(&l->dis.node->node, k.box.x, k.box.y);
 +	dissolveshow(&l->dis, k.pass, k.box.x, k.box.y, moncell(l->mon), 16.0 * cellease(p));
 +}
@@ -5137,7 +5136,10 @@
 +		const char *home = getenv("HOME");
 +		snprintf(path, sizeof(path), "%s/.config/fedokawaii/vrr", home ? home : "");
 +	}
-+	if (stat(path, &st) == 0 && (st.st_mtim.tv_sec != seen.tv_sec || st.st_mtim.tv_nsec != seen.tv_nsec)) {
++	if (stat(path, &st) != 0) {           /* (gone: the default again, not the last word read) */
++		mode = 1;
++		seen = (struct timespec){0};
++	} else if (st.st_mtim.tv_sec != seen.tv_sec || st.st_mtim.tv_nsec != seen.tv_nsec) {
 +		char buf[16] = {0};
 +		FILE *f = fopen(path, "r");
 +		seen = st.st_mtim;
@@ -5145,8 +5147,9 @@
 +			if (fgets(buf, sizeof(buf), f))
 +				mode = !strncmp(buf, "off", 3) ? 0 : !strncmp(buf, "always", 6) ? 2 : 1;
 +			fclose(f);
-+		}
-+	}
+ 		}
+-		i++;
+ 	}
 +	if (!m->wlr_output->enabled)
 +		return;
 +	if (!m->wlr_output->adaptive_sync_supported) {
@@ -5168,7 +5171,7 @@
  }
  
  void
-@@ -2961,6 +6829,9 @@ void
+@@ -2961,6 +6832,9 @@ void
  unlocksession(struct wl_listener *listener, void *data)
  {
  	SessionLock *lock = wl_container_of(listener, lock, unlock);
@@ -5178,7 +5181,7 @@
  	destroylock(lock, 1);
  }
  
-@@ -2968,7 +6839,21 @@ void
+@@ -2968,7 +6842,21 @@ void
  unmaplayersurfacenotify(struct wl_listener *listener, void *data)
  {
  	LayerSurface *l = wl_container_of(listener, l, unmap);
@@ -5200,7 +5203,7 @@
  	l->mapped = 0;
  	wlr_scene_node_set_enabled(&l->scene->node, 0);
  	if (l == exclusive_focus)
-@@ -2977,6 +6862,14 @@ unmaplayersurfacenotify(struct wl_listen
+@@ -2977,6 +6865,14 @@ unmaplayersurfacenotify(struct wl_listen
  		arrangelayers(l->mon);
  	if (l->layer_surface->surface == seat->keyboard_state.focused_surface)
  		focusclient(focustop(selmon), 1);
@@ -5215,7 +5218,7 @@
  	motionnotify(0, NULL, 0, 0, 0, 0);
  }
  
-@@ -2985,12 +6878,27 @@ unmapnotify(struct wl_listener *listener
+@@ -2985,12 +6881,27 @@ unmapnotify(struct wl_listener *listener
  {
  	/* Called when the surface is unmapped, and should no longer be shown. */
  	Client *c = wl_container_of(listener, c, unmap);
@@ -5243,7 +5246,7 @@
  
  	if (client_is_unmanaged(c)) {
  		if (c == exclusive_focus) {
-@@ -3110,10 +7018,12 @@ updatemons(struct wl_listener *listener,
+@@ -3110,10 +7021,12 @@ updatemons(struct wl_listener *listener,
  	}
  
  	if (selmon && selmon->wlr_output->enabled) {
@@ -5256,7 +5259,7 @@
  		focusclient(focustop(selmon), 1);
  		if (selmon->lock_surface) {
  			client_notify_enter(selmon->lock_surface->surface,
-@@ -3168,13 +7078,74 @@ urgent(struct wl_listener *listener, voi
+@@ -3168,13 +7081,74 @@ urgent(struct wl_listener *listener, voi
  void
  view(const Arg *arg)
  {
@@ -5336,7 +5339,7 @@
  	printstatus();
  }
  
-@@ -3231,8 +7202,12 @@ xytonode(double x, double y, struct wlr_
+@@ -3231,8 +7205,12 @@ xytonode(double x, double y, struct wlr_
  					wlr_scene_buffer_from_node(node))->surface;
  	}
  
@@ -5350,7 +5353,7 @@
  }
  
  void
-@@ -3279,6 +7254,23 @@ activatex11(struct wl_listener *listener
+@@ -3279,6 +7257,23 @@ activatex11(struct wl_listener *listener
  		wlr_xwayland_surface_activate(c->surface.xwayland, 1);
  }
  
@@ -5374,7 +5377,7 @@
  void
  associatex11(struct wl_listener *listener, void *data)
  {
-@@ -3293,8 +7285,9 @@ configurex11(struct wl_listener *listene
+@@ -3293,8 +7288,9 @@ configurex11(struct wl_listener *listene
  {
  	Client *c = wl_container_of(listener, c, configure);
  	struct wlr_xwayland_surface_configure_event *event = data;
@@ -5385,7 +5388,7 @@
  		wlr_xwayland_surface_configure(c->surface.xwayland,
  				event->x, event->y, event->width, event->height);
  		return;
-@@ -3325,6 +7318,7 @@ createnotifyx11(struct wl_listener *list
+@@ -3325,6 +7321,7 @@ createnotifyx11(struct wl_listener *list
  	LISTEN(&xsurface->events.destroy, &c->destroy, destroynotify);
  	LISTEN(&xsurface->events.dissociate, &c->dissociate, dissociatex11);
  	LISTEN(&xsurface->events.request_activate, &c->activate, activatex11);
