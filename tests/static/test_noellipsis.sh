@@ -87,4 +87,8 @@ print(repr(k.fit("Home Network 5G Extended", 16 * k.CELL)), repr(k.fit("Home Net
   "the panel: a state cut to 128 px (a cut on a space keeps the word before it; one inside a word drops it), the typed text keeps its end"
 lacks "$(sed -n '/    def text(cr, x, y, s, name/,/return log.width/p' "$REPO/bin/kawa-panel" | grep -v '"""' | grep -v '^\s*#')" '"…"' "the panel's text() adds no …"
 
+case_ "width.sh fuzzed (S60.3): cut_cols ends, one line, a prefix in N columns, at a word; air from the tables; seed logged"
+fz=$(mktemp -d); out=$(timeout 120 python3 -B -I "$REPO/tests/menus/width_fuzz.py" "$REPO/configs/home/.config/fedokawaii/width.sh" "$fz" --rounds 400 --seed "$RANDOM" 2>&1); r=$?; rm -rf "$fz"
+((r == 0)) && _ok || _no "exit $r: ${out: -900}"
+
 done_

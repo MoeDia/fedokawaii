@@ -9,13 +9,15 @@ cols() {
 }
 # cut_cols TEXT N — TEXT in at most N columns: what does not fit goes, at a word's end where
 # one is (a single word too long loses its last letters) — never an "…", never a space or a lone dash at its
-# end (counted in letters, whatever the locale)
+# end (counted in letters, whatever the locale); one line: a newline, a tab or another control
+# sign is a space; an N that is not a plain number is 0 (a negative one looped forever, S60.3)
 cut_cols() {
-  local LC_ALL=C.UTF-8 t=$1 n=$2 w
+  local LC_ALL=C.UTF-8 u=${1//[[:cntrl:]]/ } t n=$2 w; t=$u
+  [[ $n =~ ^[0-9]{1,6}$ ]] && n=$((10#$n)) || n=0
   (( $(cols "$t") <= n )) && { printf '%s' "$t"; return; }
   t=${t:0:n}
   while (( $(cols "$t") > n )); do t=${t%?}; done
-  [[ ${1:${#t}:1} != ' ' && $t == *' '* ]] && { w=${t% *}; [[ -n ${w//[ ]/} ]] && t=$w; }
+  [[ ${u:${#t}:1} != ' ' && $t == *' '* ]] && { w=${t% *}; [[ -n ${w//[ ]/} ]] && t=$w; }
   t=${t%"${t##*[! ]}"}
   while [[ $t == *' '* ]]; do   # (never ends on a lone dash: "Weekly sync —" reads as cut short)
     case ${t##* } in —|–|-|·|'|'|/) t=${t% *}; t=${t%"${t##*[! ]}"} ;; *) break ;; esac
