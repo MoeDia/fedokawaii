@@ -145,7 +145,8 @@ fresh; swap "$L/first-print.md" "in: hello" "in: ../hello"; refused "says run, i
 fresh; swap "$L/first-print.md" "expect: HELLO
 expect:
 " ""; refused "says run, in"
-fresh; swap "$L/first-print.md" "exit: 3" "exit: no"; refused "exit is a number"
+fresh; swap "$L/first-print.md" "exit: 3" "exit: no"; refused "exit is a status, 0 to 255"
+fresh; swap "$L/first-print.md" "exit: 3" "exit: 300"; refused "exit is a status, 0 to 255"
 fresh; python3 -B -I -c 'import sys; p = sys.argv[1]; t = open(p).read(); open(p, "w").write(t[:t.index("## answer")])' "$L/first-print.md"; refused "needs its ## answer"
 fresh; printf '\n## answer\nNo.\n' >>"$L/panel.md"; refused "no ## answer"
 

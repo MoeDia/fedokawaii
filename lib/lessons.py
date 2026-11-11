@@ -204,8 +204,8 @@ def parse_check(section, name):
             raise Fault(f"{name}:{at}: a run check with {sorted(extra)[0]}")
         if "expect" not in check or not check["run"].strip() or not FOLDER.fullmatch(check.get("in", "")):
             raise Fault(f"{name}:{at}: a run check says run, in (a folder of ~/dojo) and expect")
-        if not re.fullmatch(r"\d{1,3}", check.get("exit", "0")):
-            raise Fault(f"{name}:{at}: exit is a number: {check['exit']}")
+        if not re.fullmatch(r"[0-9]{1,3}", check.get("exit", "0")) or int(check.get("exit", "0")) > 255:
+            raise Fault(f"{name}:{at}: exit is a status, 0 to 255: {check['exit']}")   # (300 never passes)
         return {"kind": "run", "run": check["run"], "in": check["in"], "expect": "\n".join(check["expect"]),
                 "exit": int(check.get("exit", "0"))}
     if "ask" in check:
