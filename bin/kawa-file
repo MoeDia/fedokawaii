@@ -67,8 +67,8 @@ job() {
 meter() {
   local l n last=-1
   while IFS= read -r l; do
-    if [[ $l =~ ^\ *([0-9]+)%  ]]; then n=$(($2 * BASH_REMATCH[1] / 100))
-    elif [[ $l =~ ^tar:\ ([0-9]+)$ ]]; then n=$((BASH_REMATCH[1] * 10240)); ((n > $2)) && n=$2
+    if [[ $l =~ ^\ *([0-9]+)%  ]]; then n=$(($2 * 10#${BASH_REMATCH[1]} / 100))
+    elif [[ $l =~ ^tar:\ ([0-9]+)$ ]]; then n=$((10#${BASH_REMATCH[1]} * 10240)); ((n > $2)) && n=$2
     elif [[ $l =~ ^\ *[0-9] ]]; then continue          # (7z's other counters: "0M Scan")
     else [[ -n ${l// } ]] && printf '%s\n' "$l" >>"$LOG"; continue; fi
     ((n != last)) && { job "$1" "$n" "$2" "$3"; last=$n; }
@@ -429,7 +429,7 @@ level() {
   case $fmt in zst) val=("level 3" "level 10" "level 19 · long") ;; 7z) val=(mx1 mx5 "mx9 · solid") ;; *) val=(mx1 mx5 mx9) ;; esac
   last=$(kawa-state get "$key" 2>/dev/null) || last=balanced
   for i in 0 1 2; do [[ $last == "${names[i]}" ]] && sel=$((i + 1)); done
-  [[ $last =~ ^[0-9]+$ ]] && ((last >= lo && last <= hi)) && sel=4
+  [[ $last =~ ^[0-9]{1,2}$ ]] && last=$((10#$last)) && ((last >= lo && last <= hi)) && sel=4   # (decimal: "08" too)
   i=$({ printf 'part\t%s\tcompression\t%s\n' "$ICON_ARCHIVE" ".${fmt/zst/tar.zst}"
         for c in 0 1 2; do printf 'row\t%s\t%s\t%s\t%s\n' "$ICON_SLIDERS" "${names[c]}" "${det[c]}" "${val[c]}"; done
         printf 'row\t%s\t%s\t%s\t%s\n' "$ICON_SLIDERS" "a level of your own" "type $lo to $hi" "$( ((sel == 4)) && echo "level $last")"; } |

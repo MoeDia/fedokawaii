@@ -171,6 +171,8 @@ answers zip "a level of your own" 0; rc 0 kawa-file "$A/folder"; called '^7z a -
 answers zip "a level of your own" 10; rc 1 kawa-file "$A/folder"
 answers tar.zst smallest; rc 0 kawa-file "$A/folder"; called '^zstd -T0 -19 --long'
 answers tar.zst fast; rc 0 kawa-file "$A/folder"; called '^zstd -T0 -3'
+printf 'pack-zst=08\n' >"$TMP/state"           # (a hand-edited state: read as decimal, not octal)
+answers tar.zst balanced; kf "$A/folder"; has "$(cat "$TMP/menu.2.args")" "--select 4"; has "$(menu 2)" "level 8"
 
 case_ "several things: one archive named after their folder, beside them"
 setup; textpdf "$A/x.pdf" x; answers 7z fast; rc 0 kawa-file "$A/folder" "$A/x.pdf"
