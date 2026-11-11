@@ -267,6 +267,15 @@ alive; p=$P; echo "$p" >"$R/kawa-panel-sound.open"; kawa-dwlstatus --poke 16
 until_ '[[ $(tail -n1 "$TMP/v") == *active* ]]' && _ok || _no "not lit by the sound panel: $(tail -n1 "$TMP/v")"
 kill -9 "$p"; wait "$p" 2>/dev/null; kawa-dwlstatus --poke 16
 until_ '[[ $(tail -n1 "$TMP/v") != *active* ]]' && _ok || _no "still lit: $(tail -n1 "$TMP/v")"
+case_ "a pushed level that is not one (bad mute, leading zero, junk) changes nothing and never ends the module (s60f1)"
+echo "Volume: 0.40" >"$TMP/vol"; printf 'changed:\n\ttype: PipeWire:Interface:Node (version 3)\n' >&7
+until_ '[[ $(tail -n1 "$TMP/v") == *"40<span"* ]]'
+for l in "volume 40 0" "volume 1000 0" "volume abc 0" "volume 50 1 2" "volume 50 x"; do printf '%s\n' "$l" 1<>"$R/kawa-bar.volume.$vp"; done
+printf '\n' 1<>"$R/kawa-bar.wake.$vp"; nap 0.5
+kill -0 "$vp" 2>/dev/null && _ok || _no "the module ended on a bad push"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_2""40<span fgalpha='55%'>%</span>\",\"tooltip\":\"volume 40%\"}"
+printf 'volume 08 0\n' 1<>"$R/kawa-bar.volume.$vp"
+until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"$ICON_BAR_VOL_1""8<span"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
 case_ "PipeWire gone (pw-mon ends): the module ends, its feeder and fifo with it (waybar starts it again)"
 exec 7>&-                                    # (pw-mon's stand-in reads the end of its pipe)
 until_ '! kill -0 '"$vp"' 2>/dev/null' && _ok || _no "still running"

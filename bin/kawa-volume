@@ -81,12 +81,12 @@ bar() {
     else
       IFS= read -r -u "$fd" line || exit 0
     fi
-    local ev=0 got=0
+    local ev=0 got=0 v m
     while :; do                                    # (every line waiting now, the newest wins)
       case $line in
         END) exit 0 ;;
-        "volume "*) read -r _ t muted <<<"$line"
-                    [[ $t =~ ^[0-9]{1,3}$ && $muted =~ ^[01]$ ]] && { pct=$t; got=1; pushed=${EPOCHREALTIME/[.,]/}; } ;;
+        "volume "*) read -r _ v m <<<"$line"          # (checked before kept: a bad line changes nothing)
+                    [[ $v =~ ^[0-9]{1,3}$ && $m =~ ^[01]$ ]] && { pct=$((10#$v)) muted=$m got=1; pushed=${EPOCHREALTIME/[.,]/}; } ;;
         *) ev=1 ;;
       esac
       read -r -t 0 -u "$fd" || break
