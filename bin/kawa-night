@@ -10,7 +10,7 @@
 #   kawa-night warmer     one step warmer (on), 500 K a step: 5500 … 2500 K
 #   kawa-night cooler     one step cooler (on)
 #   kawa-night restore    as last set (autostart, at login)
-# Exit: 0 · 1 gammastep missing or would not start (said in a notice) · 2 wrong use.
+# Exit: 0 · 1 gammastep missing (said in a notice) · 2 wrong use.
 set -u
 case ${1:-} in
   ""|toggle|on|off|warmer|cooler|restore) ;;

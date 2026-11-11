@@ -38,7 +38,8 @@ clock() {   # clock VAR SECONDS → VAR: 04:05 · 24:59 · 1:02:03 (hours only p
 running() {   # running → KIND A B C from the state (1: none, or a timer already over)
   local k a b c
   read -r k a b c 2>/dev/null <"$STATE" || return 1
-  [[ $a =~ ^[0-9]+$ ]] || return 1
+  [[ $a =~ ^[1-9][0-9]*$ ]] || return 1                   # (a leading zero: octal in $(( )), the end of the bar)
+  [[ $k != timer || ${b:-} =~ ^[1-9][0-9]{0,3}$ ]] || return 1
   [[ $k == stopwatch ]] || { [[ $k == timer ]] && ((a > EPOCHSECONDS)); } || return 1
   printf '%s %s %s %s\n' "$k" "$a" "${b:-}" "${c:-}"
 }
@@ -132,7 +133,7 @@ bar() {
     # (the time in Sumi UI 14, S73: a 1 first has a column of air the 0 has not — "l1", style.css takes it back)
     [[ $cell == time && $now == 1* ]] && cls='"l1"'
     # (the colours are style.css's: vermilion left, asagi gone by — the classes say which)
-    if [[ $cell == timer ]] && read -r k a b c 2>/dev/null <"$STATE" && [[ $a =~ ^[0-9]+$ ]]; then
+    if [[ $cell == timer ]] && read -r k a b c 2>/dev/null <"$STATE" && [[ $a =~ ^[1-9][0-9]*$ ]]; then
       if [[ $k == timer ]] && ((a > EPOCHSECONDS)); then
         clock t $((a - EPOCHSECONDS)); tm=$ICON_BAR_HOURGLASS$t cls='"timer"'
       elif [[ $k == stopwatch ]]; then

@@ -181,8 +181,9 @@ emit() {   # emit MONITOR — its files (and the focused one's at the top), then
 while IFS=' ' read -r mon kind rest; do
   case $kind in
     tags)   IFS=' ' read -r occ sel _ urg <<<"$rest"
-            [[ $occ$sel${urg:-0} =~ ^[0-9]+$ ]] || continue   # numbers only: they go into (( ))
-            OCC[$mon]=$occ; SEL[$mon]=$sel; URG[$mon]=${urg:-0} ;;
+            urg=${urg:-0}                                   # numbers only, each: they go into (( )),
+            [[ $occ =~ ^[0-9]{1,10}$ && $sel =~ ^[0-9]{1,10}$ && $urg =~ ^[0-9]{1,10}$ ]] || continue
+            OCC[$mon]=$((10#$occ)); SEL[$mon]=$((10#$sel)); URG[$mon]=$((10#$urg)) ;;   # (a cut line's "08": decimal)
     title)  TITLE[$mon]=$rest ;;
     appid)  APPID[$mon]=$rest ;;
     layout|kblayout)                       # layout ends an unpatched dwl's block, kblayout ours
@@ -191,7 +192,7 @@ while IFS=' ' read -r mon kind rest; do
               LAYOUT[$mon]=$rest
             else
               [[ $rest =~ ^[0-9]{1,2}$ ]] || continue
-              KB[$mon]=$rest
+              KB[$mon]=$((10#$rest))         # ("08" as an index would end this reader: octal)
             fi
             [[ $mon =~ ^[[:alnum:]][[:alnum:]_.-]*$ ]] && emit "$mon" ;;   # (the name becomes a folder)
     kbcaps) [[ $rest == [01] ]] && CAPS[$mon]=$rest ;;

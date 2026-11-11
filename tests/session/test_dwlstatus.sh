@@ -151,6 +151,12 @@ rm -rf "$BAR"; { block DP-1 1 1023 1 0 '(@)' 0 x; printf 'DP-1 tags\nDP-1 tags a
 eq "$(tagrow)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
 eq "$(json_ok)" ""
 
+case_ "a leading zero (a cut line's digits: \"08\"): read as decimal, the reader lives on (an index of 08 ended it)"
+rm -rf "$BAR"; { block DP-1 1 8 1 0 '(@)' 08 x; block DP-1 1 8 1 0 '(@)' 1 y; } | sed 's/ tags 8 1 0 0$/ tags 08 01 0 00/' | kawa-dwlstatus
+eq "$(tagrow)" "1:sel 2:emp 3:emp 4:occ 5:- 6:- 7:- 8:- 9:-"
+eq "$(jtext title)" "y" "the next block read"
+eq "$(bar kb)" '{"text":"ar","class":["other","l0","r1"]}'
+
 # ── the layout ───────────────────────────────────────────────────────────────
 case_ "each of dwl's layout symbols as its pixel icon (a window's name beside it: the mark not alone)"
 for t in "(@)#$ICON_SPIRAL_BAR#spiral" "|||#$ICON_TILE_BAR#columns" "><>#$ICON_FLOAT_BAR#float"; do

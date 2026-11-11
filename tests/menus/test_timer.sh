@@ -89,7 +89,7 @@ within 300 "$TMP/bar.1" '"class":"timer"' && _ok || _no "no timer on the bar 0.3
 # should a second turn meanwhile)
 [[ $(last 1) == '{"text":"'"${ICON_BAR_HOURGLASS}"@(10:00|09:59)'","class":"timer"}' ]] && _ok || _no "the hourglass and the time left: $(last 1)"
 within 2500 "$TMP/bar.1" "${ICON_BAR_HOURGLASS}09:59" && _ok || _no "the second after: $(last 1)"
-[[ $(last) =~ ^\{\"text\":\"(0[0-9]|1[0-2]):[0-5][0-9]:[0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the clock keeps to the time: $(last)"
+[[ $(last) =~ ^\{\"text\":\"(0[0-9]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"|1[0-2]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\",\"class\":\"l1\")\}$ ]] && _ok || _no "the clock keeps to the time (its colon blinking, \"l1\" from 10 to 12): $(last)"
 case_ "two monitors, two bars: both draw it, both at once"
 bar_up timer; within 300 "$TMP/bar.2" "${ICON_BAR_HOURGLASS}09:5" && _ok || _no "the second bar: $(last 2)"
 case_ "waybar restarted: the new bar reads the timer from the runtime folder"
@@ -109,6 +109,16 @@ within 1500 "$TMP/bar.3" "${ICON_BAR_HOURGLASS}1:02:0" && _ok || _no "$(last 3)"
 answer esc; kawa-timer
 T=$'\t'; [[ $(fz_rows | sed -n 2p) =~ ^watch${T}[0-9]+$ ]] && _ok || _no "the stopwatch, ticking under the heading: $(fz_rows | sed -n 2p)"
 has "$(fz_rows)" "row	@cross	cancel the stopwatch			c"
+case_ "a state with a leading zero (\"stopwatch 0089\", a timer of \"08\" min): none runs, the bar and the menu live on (\$(( )) read it as octal)"
+printf 'stopwatch 0089\n' >"$XDG_RUNTIME_DIR/kawa-timer"
+for w in "$XDG_RUNTIME_DIR"/kawa-bar.wake.*; do printf '\n' 1<>"$w"; done
+settles 1500 "$TMP/bar.3" '^\{"text":""\}$' && _ok || _no "$(last 3)"
+printf 'timer %s 08 09:00 AM\n' $((EPOCHSECONDS + 600)) >"$XDG_RUNTIME_DIR/kawa-timer"
+answer esc; kawa-timer; eq "$?" 0 "the menu"
+has "$(fz_rows)" "row	@stopwatch	stopwatch			s"
+kawa-timer stopwatch
+settles 1500 "$TMP/bar.3" "^\\{\"text\":\"${ICON_BAR_HOURGLASS}00:0[0-2]\",\"class\":\"stopwatch\"\\}\$" && _ok || _no "the bar alive after: $(last 3)"
+kawa-timer cancel
 bars_down
 rc 2 kawa-timer bar clock; rc 2 kawa-timer bar timer x
 
