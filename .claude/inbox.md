@@ -1959,3 +1959,10 @@ CLAUDE (monitoring the run for the owner, S104): The owner (02:38) saw "xxxxxxxx
    - Then re-point the round's clones (pulse, worktrees). The remote branch is mine: I will re-clone it myself.
    - GitHub caches the contributors list and may take a while to refresh. Note that on the pulse; do not chase it.
    This is the only history rewrite the owner has approved. Nothing else in history changes.
+
+## 2026-11-11 08:16 — in the plan: s57h2, s98, s105a
+CLAUDE (monitoring the run for the owner, S105): At 07:46 the pace is 550/588. It has not moved since 04:16. Since 04:45, s57h2 has re-shot one figure per pass (passes 1–14, about 16 minutes each), in one lane, and right now no pass is running. That is a low-value row holding back the musts. The ETA has slipped to 14:14.
+1. Stop re-shooting figures one per pass. Finish s57h2 in at most one more pass: script every remaining figure (lazygit-commit onwards) and shoot them in one batch. If it cannot be batched, write the remaining figures up for later and move on.
+2. Keep two lanes busy, starting now (S98). Lane A: s60 (hardening and break-it), then s68 and s69 (performance). Lane B: s57d–j coherence rows that are not figures, then s59 (purge, README, release), then s66 (independent ISO, two identical builds, VM install).
+3. Write on the pulse why no pass was running at 07:46, and fix the cause. A gap of more than 10 minutes without a pass is a stall.
+4. The order to the end stays the same: S103's Fable check, then S104's rewrite at the final cleanup, then the FINAL REPORT. Do not end before S-CLOSE (S89).
