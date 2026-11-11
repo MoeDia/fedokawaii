@@ -15,7 +15,7 @@ if [[ -t 0 ]] && saved=$(stty -g 2>/dev/null); then
   printf '\e[16t' >/dev/tty
   # (-d t: the answer "ESC [ 6 ; H ; W t" ends in a t). The wait is read's own -t: with
   # -d, read sets the terminal to wait for a first byte for ever, whatever stty said
-  # shellcheck disable=SC2034
+  # shellcheck disable=SC2034  # (_ takes the reply's leading field, never read)
   IFS=";" read -r -t 0.5 -d "t" _ ch cw </dev/tty
   stty "$saved"
   [[ ${ch:-} =~ ^[0-9]{1,3}$ && ${cw:-} =~ ^[0-9]{1,3}$ ]] && ((cw >= 4 && ch >= 8)) && cell=${cw}x${ch}

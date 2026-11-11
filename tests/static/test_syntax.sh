@@ -41,7 +41,7 @@ if command -v shellcheck >/dev/null; then
   for f in "${SH[@]}"; do
     if grep -q "^$f:" "$TMP/sc"; then _no "$(grep "^$f:" "$TMP/sc" | head -n 3 | tr '\n' ' ')"; else _ok; fi
   done
-else skipped "shellcheck is not installed (dnf install ShellCheck)"; fi
+else _no "shellcheck is not installed (setup installs ShellCheck: required, never skipped)"; fi
 
 case_ "the shell inside the configs parses: waybar's exec and clicks, dwl's keys, mako, the portals, Exec="
 n=0
@@ -68,7 +68,7 @@ if command -v shellcheck >/dev/null; then
   while IFS= read -r -d '' where && IFS= read -r -d '' text; do
     out=$(printf '%s\n' "$text" | shellcheck -s sh -S warning -f gcc - 2>&1) && _ok || _no "$where: ${out:0:200}"
   done < <(python3 "$S/deps.py" snippets "$REPO")
-else skipped "shellcheck is not installed"; fi
+else _no "shellcheck is not installed (required, never skipped)"; fi
 
 # ── data files ───────────────────────────────────────────────────────────────────────────
 case_ "every JSON, TOML, YAML, INI, desktop, XML and option file reads as its format"

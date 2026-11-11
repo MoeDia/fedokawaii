@@ -8,7 +8,7 @@
 . "$(dirname "$0")/../lib/harness.sh"
 S=$(cd "$(dirname "$0")" && pwd)
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
-command -v shellcheck >/dev/null || { printf '  – skipped: shellcheck is not installed\n'; done_; exit; }
+command -v shellcheck >/dev/null || { _no "shellcheck is not installed (required, never skipped)"; done_; exit; }
 
 # called FILE… — the name of each function ShellCheck finds called in a condition, one a line
 called() {

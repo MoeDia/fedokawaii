@@ -797,6 +797,25 @@ if ((PRE == 0)); then
   fi
 fi
 
+# ── the static checks (S60.3, r28-s60c): required here, never skipped ───────────
+# ShellCheck over the toolkit's shell, systemd-analyze verify over Fedokawaii's system units, and
+# tools/waivers.py: the Fedora tools used and every warning waived with its reason, written whole
+# to /var/log/fedokawaii-static.txt (the VM and ISO proofs keep it beside verify's log)
+section "the static checks"
+if [[ -x $(command -v shellcheck) ]]; then
+  sc=$(cd "$REPO_DIR" && shellcheck -S warning -x -f gcc setup.sh theme.sh verify.sh check.sh fedokawaii.sh lib/*.sh lib/*/*.sh tools/*.sh configs/setup/fedokawaii configs/setup/fedokawaii-report 2>&1)
+  [[ -z $sc ]] && pass "ShellCheck: no warning in the toolkit's scripts" \
+    || fail "ShellCheck: $(grep -c ':' <<<"$sc") warning(s)" "$(head -n 1 <<<"$sc")"
+else fail "ShellCheck is not installed" "sudo dnf install ShellCheck (lib/manifest.sh: required, never skipped)"; fi
+mapfile -t units < <(find /etc/systemd/system -maxdepth 1 -type f \( -name 'fedokawaii-*' -o -name 'kawa-*' \) \( -name '*.service' -o -name '*.timer' -o -name '*.path' -o -name '*.socket' \) ! -name '*@*' | sort)
+if ((${#units[@]} == 0)); then fail "systemd-analyze verify: no Fedokawaii unit in /etc/systemd/system"
+elif sa=$(systemd-analyze verify --man=no "${units[@]}" 2>&1) && [[ -z $sa ]]; then pass "systemd-analyze verify: ${#units[@]} units load cleanly"
+else fail "systemd-analyze verify" "$(head -n 1 <<<"${sa:-exit non-zero}")"; fi
+if wv=$(python3 -I -B "$REPO_DIR/tools/waivers.py" "$REPO_DIR" 2>&1); then pass "every waived warning has its reason ($(grep -oE 'waived in place: [0-9]+' <<<"$wv"))"
+else fail "the static checks' report" "$(grep -m1 '✘' <<<"$wv") — the whole of it: /var/log/fedokawaii-static.txt"; fi
+printf '%s\n' "$wv" >/var/log/fedokawaii-static.txt
+while IFS= read -r l; do info "${l#  }"; done < <(sed -n '2,/^$/{/^  /p}' <<<"$wv")
+
 # ── theme (only once applied) ────────────────────────────────────────────────
 section "theme"
 if ((THEMED == 0)); then

@@ -39,7 +39,7 @@ ART_skull=(
   ".....RRRRRRRRRR....."
   "......RRRRRRRR......"
 )
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # (the art tables are read by name, ART_$which)
 ART_neko=(
   "O=2d251e W=f5ecc2 w=d4bf9a P=f47b58 R=eb5324 Y=fbe6a0 y=e2b540 K=2d251e"
   "..OO.........OO....."

@@ -61,13 +61,13 @@ static gboolean on_key(GtkWidget *w, GdkEventKey *ev, gpointer data) {
 }
 void on_window_create(void *g, struct Window *win) { (void)g; g_signal_connect(win->window, "key-press-event", G_CALLBACK(on_key), win); }
 ENTER_EOF
-# shellcheck disable=SC2046
+# shellcheck disable=SC2046  # (pkg-config's flags split into words on purpose)
 gcc -O1 -shared -fPIC -o "$W/mod/enter.so" "$W/mod/enter.c" $(pkg-config --cflags --libs gtk+-3.0)
 
 # Caps Lock really locked (wtype's Caps_Lock never locks it): tools/vkbd.c, a keyboard of its own
 wayland-scanner client-header "$repo/tools/protocols/virtual-keyboard-unstable-v1.xml" "$W/mod/vk-protocol.h"
 wayland-scanner private-code "$repo/tools/protocols/virtual-keyboard-unstable-v1.xml" "$W/mod/vk-protocol.c"
-# shellcheck disable=SC2046
+# shellcheck disable=SC2046  # (pkg-config's flags split into words on purpose)
 gcc -O1 -I"$W/mod" -o "$W/bin/vkbd" "$repo/tools/vkbd.c" "$W/mod/vk-protocol.c" $(pkg-config --cflags --libs wayland-client xkbcommon)
 
 # (the 5 s dark: only asked for, nothing to answer it here)

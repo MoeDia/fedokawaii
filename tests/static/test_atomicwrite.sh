@@ -31,7 +31,8 @@ eq "$got" $'printf \'%s\\n\' "$pick" >"$STATE_DIR/wallpaper-dark"\nwith open(PRO
 
 case_ "every plain write into a lasting path in what we ship was judged (atomicwrite.waive)"
 cd "$REPO" || exit 1
-mapfile -t F < <(git ls-files bin lib configs setup.sh theme.sh verify.sh fedokawaii.sh)
+# (the tree, not git ls-files: tests/run.sh reads a copy without .git)
+mapfile -t F < <(find bin lib configs setup.sh theme.sh verify.sh fedokawaii.sh -name __pycache__ -prune -o -type f -print | sort)
 ((${#F[@]} > 200)) && _ok || _no "only ${#F[@]} files to read: the list lost some"
 hits=$(python3 -B "$S/atomicwrite.py" "${F[@]}")
 new='' gone=''

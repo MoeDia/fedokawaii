@@ -50,7 +50,7 @@ host_guard() {
 W="" FKH="" OUT="" RC=0
 FK_UID=31000
 conf_val() { sed -n "s/^$1=\"\\([^\"]*\\)\".*/\\1/p" "$REPO/fedokawaii.conf"; }
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # (the test files use them)
 DWL_COMMIT=$(conf_val DWL_COMMIT) TFC_COMMIT=$(conf_val TFC_COMMIT)
 
 # the commands inside the namespace: the fake machine mounted over this one's paths
@@ -105,7 +105,7 @@ fk() {
   ((EUID == 0)) || ns=(unshare --map-root-user --map-users=auto --map-groups=auto -m -n --propagation private)
   "${ns[@]}" bash -c "$FK_INNER" _ "$W" "$@"
 }
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # (OUT and RC are read by the test files)
 fkrun() { OUT=$(fk "$@" 2>&1); RC=$?; OUT=$(sed 's/\x1b\[[0-9;]*m//g' <<<"$OUT"); }
 # fk_plain CMD… — CMD with the fake machine's ids but none of its mounts (so $W/.usr and $W/.dev
 # are the empty folders they are out here: never this machine's /usr/bin or /dev)

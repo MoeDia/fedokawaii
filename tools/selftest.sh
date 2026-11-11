@@ -4,7 +4,7 @@
 #   sudo bash /usr/local/lib/fedokawaii/tools/selftest.sh [--sandbox]
 #
 #   · the settings: every value of fedokawaii.conf valid
-#   · the toolkit: every script parses (bash -n), and ShellCheck has no warning (when installed)
+#   · the toolkit: every script parses (bash -n), and ShellCheck has no warning (required)
 #   · setup's own records: phase, user, GPU, the step markers, no resume unit after the build
 #   · the last run's log: no ✘, no retry, no warning since the last setup, update or repair began
 #   · packages: nothing dnf could not install, the manifest audit (tools/check-packages), and a
@@ -45,7 +45,7 @@ if ((${#bad[@]})); then fail "scripts that do not parse" "${bad[*]} — fedokawa
 if command -v shellcheck >/dev/null; then
   n=$(cd "$TK" && shellcheck -S warning -x -f gcc setup.sh theme.sh verify.sh check.sh fedokawaii.sh lib/*.sh lib/*/*.sh tools/*.sh 2>/dev/null | grep -c ':' || true)
   ((n == 0)) && pass "ShellCheck: no warning" || warn "ShellCheck: $n warning(s)" "cd $TK && shellcheck -S warning -x setup.sh lib/*.sh — send them"
-else info "ShellCheck is not installed (dnf install ShellCheck): its look at the scripts skipped"; fi
+else fail "ShellCheck is not installed" "sudo dnf install ShellCheck (lib/manifest.sh: required, never skipped)"; fi
 
 section "setup's own records"
 ph=$(cat "$STATE_DIR/phase" 2>/dev/null) || ph=""

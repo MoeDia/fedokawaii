@@ -9,7 +9,7 @@ C=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # the real programs, as the caller's PATH has them (before the sandbox's PATH): empty if missing
 # shellcheck disable=SC2034  # (the test files use them)
 REAL_FZF=$(command -v fzf 2>/dev/null)
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # (the test files use it)
 REAL_NVIM=$(command -v nvim 2>/dev/null)
 # shellcheck disable=SC2034  # (the tables' program and gdu: Fedora's packages, or a venv's vd put first on PATH)
 REAL_VD=$(command -v vd 2>/dev/null) REAL_GDU=$(command -v gdu 2>/dev/null)

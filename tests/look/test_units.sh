@@ -79,7 +79,7 @@ EOF
   out=$(cd "$U" && SYSTEMD_UNIT_PATH=$U systemd-analyze verify --user --man=no xdg-desktop-portal-gtk.service 2>&1)
   has "$out" "session.conf" "(the check reads the settings portal's drop-in)"
 else
-  echo "  (skipped: no systemd-analyze here — the checks below still read the units)"
+  _no "systemd-analyze is not here (systemd ships it: required, never skipped)"
 fi
 
 case_ "the settings portal: activated with nobody at the screen it is skipped, not started to die"
@@ -90,7 +90,7 @@ if command -v systemd-analyze >/dev/null; then
   c="ConditionEnvironment=$(key "$D" ConditionEnvironment)"
   env -u WAYLAND_DISPLAY systemd-analyze condition --user "$c" >/dev/null 2>&1 && _no "no display: the condition holds" || _ok
   WAYLAND_DISPLAY=wayland-1 systemd-analyze condition --user "$c" >/dev/null 2>&1 && _ok || _no "a display: the condition fails"
-fi
+else _no "systemd-analyze is not here (required, never skipped)"; fi
 
 # ── the update season's reminder ─────────────────────────────────────────────
 case_ "the reminder: the timer exists, starts its own service, which runs the engine's quiet check"

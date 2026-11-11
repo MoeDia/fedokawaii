@@ -37,7 +37,7 @@ DP-2 "BenQ GW2480 (DP-2)"
   Enabled: no
   Modes:
     1920x1080 px, 60.000000 Hz (preferred)'
-# shellcheck disable=SC2090
+# shellcheck disable=SC2090  # (RANDR is exported for the stub, quotes and all)
 setup() { menus_sandbox; export RANDR; stub wlr-randr 'printf "%s\n" "$RANDR"'; }
 share() { printf '%s\n' "$@" | kawa-share; }
 M1='Monitor: DP-1 Dell Inc. DELL U2720Q 1234 (DP-1)' M2='Monitor: HDMI-A-1 LG Electronics LG ULTRAGEAR 0x0004 (HDMI-A-1)'

@@ -185,7 +185,7 @@ case_ "the harness's guard: this machine's accounts changed during a test file a
 # shellcheck disable=SC2034  # (read by host_sums and host_guard)
 ( HOST_FILES=("$TMP/acct"); echo a >"$TMP/acct"; HOST_SUMS=$(host_sums); echo b >>"$TMP/acct"; host_guard ) 2>"$TMP/guard"
 eq "$?" 1; has "$(cat "$TMP/guard")" "THIS MACHINE CHANGED: $TMP/acct"
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # (read by host_sums and host_guard)
 ( HOST_FILES=("$TMP/acct"); HOST_SUMS=$(host_sums); host_guard ); eq "$?" 0 "unchanged: quiet"
 
 done_

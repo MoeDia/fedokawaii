@@ -24,7 +24,7 @@ inj_from() {
   { bash "$here/vm-snap.sh" "$vm" revert "$1" && bash "$here/vm-snap.sh" "$vm" start && bash "$here/vm-snap.sh" "$vm" nice 10; } >>"$log" 2>&1 \
     || { echo "$name: the VM did not start from $1" >&2; exit 2; }
 }
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # (INJ_RC and INJ_OUT are read by the inject scripts)
 INJ_RC=""; INJ_OUT=""
 press_bg() {   # (detached: a move restarts the VM under it)
   local a=(update); (($#)) && a=("$@")
@@ -33,7 +33,7 @@ press_bg() {   # (detached: a move restarts the VM under it)
 press_wait() {   # press_wait [S] → 0 ended · 1 not within S seconds (3600)
   local end=$((SECONDS + ${1:-3600}))
   while ((SECONDS < end)); do
-    # shellcheck disable=SC2034
+    # shellcheck disable=SC2034  # (INJ_RC is read by the inject scripts)
     run 'test -s /tmp/press.rc' 2>/dev/null && { INJ_RC=$(run 'cat /tmp/press.rc'); press_words; return 0; }
     sleep 5
   done
@@ -69,6 +69,6 @@ inj_desktop_always() {
 }
 row() {
   printf '%-22s %-7s %s\n' "$name" "$1" "$2" | tee -a "$out/row"
-  # shellcheck disable=SC2034
+  # shellcheck disable=SC2034  # (INJ_BAD is read by run-all.sh)
   [[ $1 == held ]] || INJ_BAD=1
 }

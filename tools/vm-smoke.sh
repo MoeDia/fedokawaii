@@ -99,6 +99,8 @@ note "first report: $(grep -m1 '^VERDICT' "$out/first-report.txt")"
 # (verify with the session up, as on the PC: its session checks — the bar, the portals, sound — run too)
 run 'sudo fedokawaii verify' >"$out/verify.log" 2>&1
 vrc=$?
+# (the static checks' report: the Fedora tools used, every waived warning and why: r28-s60c)
+run 'cat /var/log/fedokawaii-static.txt' >"$out/static-report.txt" 2>&1
 counts=$(sed 's/\x1b\[[0-9;]*m//g' "$out/verify.log" | grep -oE '[0-9]+ checks passed|[0-9]+ of [0-9]+ checks failed' | tail -n 1)
 counts="$counts · $(grep -c 'skipped: the test harness' "$out/verify.log") named skips"
 note "verify: exit $vrc ${counts:+· $counts} (the failing lines: grep ✘ $out/verify.log)"

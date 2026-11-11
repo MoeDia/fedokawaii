@@ -346,6 +346,7 @@ do_follow() {
   do_shot "$name" "$R/desktop.png"
   vm_ssh "$name" 'sudo fedokawaii verify' >"$R/verify.log" 2>&1
   local rc=$?
+  vm_ssh "$name" 'cat /var/log/fedokawaii-static.txt' >"$R/static-report.txt" 2>&1   # (r28-s60c)
   stage "verify: exit $rc, $(sed 's/\x1b\[[0-9;]*m//g' "$R/verify.log" | grep -oE '[0-9]+ checks passed|[0-9]+ of [0-9]+ checks failed' | tail -n1), the failing lines: grep ✘ $R/verify.log"
   # (every error and warning of the boot and the session, shown on the boot screen or not: fixed,
   # or a row of docs/known-messages.md with its cause and source; any other fails the run, s67f)

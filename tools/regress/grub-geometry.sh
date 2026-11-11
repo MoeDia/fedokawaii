@@ -22,7 +22,7 @@ for mode in 1920x1080 3840x2160; do
   GS=$((MH / 720)); ((GS < 2)) && GS=2; ((GS > 4)) && GS=4
   # shellcheck disable=SC2034  # read by the eval of theme.sh's lines below
   FS=$((14 * GS)) PH=$((14 * GS)) MODE=$mode GT=$(mktemp -d)
-  # shellcheck disable=SC2034
+  # shellcheck disable=SC2034  # (the INK_ values are read by the theme.sh lines it runs)
   INK_GROUND=000000 INK_TEXT=111111 INK_STRONG=222222 INK_FAINT=333333
   # the lines of theme.sh that size the box and write theme.txt, run as they are
   eval "$(sed -n '/^  BW=\$((560 \* GS))/,/^  } >"\$GT\/theme.txt"/p' "$repo/theme.sh")"

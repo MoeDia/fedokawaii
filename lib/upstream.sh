@@ -148,7 +148,7 @@ libs_for() {
   dnf -y -q install $miss >>"$LOG_FILE" 2>&1 || true
   # the packages that gave them belong to the desktop from now on: the manifest lists them
   # (lib/manifest.sh, manifest_all), so verify never takes them for something you added
-  # shellcheck disable=SC2086
+  # shellcheck disable=SC2086  # (the missing names split into words on purpose: one rpm argument each)
   { cat "$STATE_DIR/upstream-libs" 2>/dev/null; rpm -q --qf '%{name}\n' --whatprovides $miss 2>/dev/null | grep -v ' '; } \
     | sort -u | grep . | write_file "$STATE_DIR/upstream-libs" 0644 || true
   miss=$(missing_libs "$1")
