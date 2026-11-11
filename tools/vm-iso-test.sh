@@ -230,6 +230,10 @@ wait_words() {
   local name=$1 what=$2 end=$((SECONDS + $3))
   while ((SECONDS < end)); do
     do_say "$name" "$what" 2>/dev/null && return 0
+    if [[ $what != "the install failed" ]] && python3 -I -B "$here/iso-shot.py" "$V/$name/say.png" "$(console_font)" "the install failed" 2>/dev/null; then
+      echo "vm-iso-test: $name: the installer's failure page came up while waiting for '$what' (screen: $V/$name/say.png)" >&2
+      return 1
+    fi
     sleep 2
   done
   echo "vm-iso-test: $name: no '$what' on the screen within $3 s (last: $V/$name/say.png)" >&2
