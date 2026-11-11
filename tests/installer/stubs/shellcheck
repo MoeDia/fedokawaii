@@ -1,8 +1,10 @@
 #!/bin/bash
 # verify's ShellCheck over the toolkit (26 s for the real one, at every verify): the fake machine's
-# answer instead — $FKH/shellcheck-out (warnings in gcc format) when a test wants some, else clean.
+# answer instead — $FKH/shellcheck-out (warnings in gcc format) when a test wants some, else clean;
+# $FKH/rc-shellcheck: an exit status of a run that did not finish (137: the OOM killer).
 # The real ShellCheck over the whole tree runs once, in tests/static.
 . /usr/local/bin/_lib.sh
 fkh_log "$# arguments"   # (not the file names: a test matching a name, vm-preflight, would see it)
+[[ -s $FKH/rc-shellcheck ]] && exit "$(cat "$FKH/rc-shellcheck")"
 if [[ -s $FKH/shellcheck-out ]]; then cat "$FKH/shellcheck-out"; exit 1; fi
 exit 0

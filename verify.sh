@@ -803,9 +803,13 @@ fi
 # to /var/log/fedokawaii-static.txt (the VM and ISO proofs keep it beside verify's log)
 section "the static checks"
 if [[ -x $(command -v shellcheck) ]]; then
-  sc=$(cd "$REPO_DIR" && shellcheck -S warning -x -f gcc setup.sh theme.sh verify.sh check.sh fedokawaii.sh lib/*.sh lib/*/*.sh tools/*.sh configs/setup/fedokawaii configs/setup/fedokawaii-report 2>&1)
-  [[ -z $sc ]] && pass "ShellCheck: no warning in the toolkit's scripts" \
-    || fail "ShellCheck: $(grep -c ':' <<<"$sc") warning(s)" "$(head -n 1 <<<"$sc")"
+  # (no dataflow analysis here: 2.2 GB and 26 s with it, 157 MB and 9 s without (ShellCheck 0.11, 12 Nov);
+  # a 4 GB VM's OOM killer ended it mid-verify, s66c2 run 8. tests/static runs the full analysis at
+  # every push. Exit 0 clean, 1 warnings, anything else: ShellCheck itself did not finish)
+  scrc=0; sc=$(cd "$REPO_DIR" && shellcheck --extended-analysis=false -S warning -x -f gcc setup.sh theme.sh verify.sh check.sh fedokawaii.sh lib/*.sh lib/*/*.sh tools/*.sh configs/setup/fedokawaii configs/setup/fedokawaii-report 2>&1) || scrc=$?
+  if ((scrc == 0)) && [[ -z $sc ]]; then pass "ShellCheck: no warning in the toolkit's scripts"
+  elif ((scrc == 1)); then fail "ShellCheck: $(grep -c ':' <<<"$sc") warning(s)" "$(head -n 1 <<<"$sc")"
+  else fail "ShellCheck did not finish (exit $scrc)" "${sc:+$(head -n 1 <<<"$sc") — }journalctl -k -g 'Out of memory' shows whether the kernel ended it"; fi
 else fail "ShellCheck is not installed" "sudo dnf install ShellCheck (lib/manifest.sh: required, never skipped)"; fi
 mapfile -t units < <(find /etc/systemd/system -maxdepth 1 -type f \( -name 'fedokawaii-*' -o -name 'kawa-*' \) \( -name '*.service' -o -name '*.timer' -o -name '*.path' -o -name '*.socket' \) ! -name '*@*' | sort)
 if ((${#units[@]} == 0)); then fail "systemd-analyze verify: no Fedokawaii unit in /etc/systemd/system"

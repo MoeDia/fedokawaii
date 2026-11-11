@@ -98,6 +98,11 @@ printf '%s\n' "setup.sh:12:3: warning: x is referenced but not assigned. [SC2154
 V; eq "$RC" 3 "a failure"; has "$OUT" "✘  ShellCheck: 2 warning(s)"; has "$OUT" "setup.sh:12:3: warning: x is referenced"
 rm -f "$FKH/shellcheck-out"
 
+case_ "ShellCheck ended before it finished (the OOM killer: no output, exit 137): a failure, never a clean pass"
+back built; echo 137 >"$FKH/rc-shellcheck"
+V; eq "$RC" 3 "a failure"; has "$OUT" "✘  ShellCheck did not finish (exit 137)"; lacks "$OUT" "✔  ShellCheck: no warning"
+rm -f "$FKH/rc-shellcheck"
+
 case_ "dwl's source without the whole patch (it would not come off cleanly): a failure, named"
 back built; echo 1 >"$FKH/rc-git-reverse"
 V; eq "$RC" 3; has "$OUT" "✘  dwl.patch applied"
