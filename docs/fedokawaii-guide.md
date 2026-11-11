@@ -615,7 +615,7 @@ decides which disk to start from. To start the installer, you ask it for the USB
 | firmware | the program in the PC's own chips that starts first, before any operating system; it has a settings screen of its own |
 | UEFI | the modern kind of firmware, in every PC from the last ten years; the old kind is called BIOS, or *Legacy* / *CSM* in UEFI's settings |
 | boot menu | the firmware's one-time list of disks to start from, opened by a key as the PC starts |
-| Secure Boot | a UEFI setting that starts only signed programs; Fedora's are signed, so it may stay on |
+| Secure Boot | a UEFI setting that starts only signed programs; fedokawaii wants it off (step 3) |
 
 **1.** Plug the installer stick into the PC. Keep the project stick aside for now.
 
@@ -639,8 +639,8 @@ Advanced options → UEFI Firmware Settings → Restart*. In the firmware's sett
 *Boot* page and put the USB stick first.
 
 **3.** In the list, choose the stick. If it is listed twice, choose the line that begins with
-**UEFI:**. Secure Boot may stay on: Fedora's start-up programs are signed (ch. 29
-explains how).
+**UEFI:**. Turn Secure Boot off first, on the firmware's *Security* or *Boot* page:
+fedokawaii is made and tested that way (ch. 29 explains what it checks).
 
 **What you should see:** a dark screen with a short menu — *Install Fedora 45*, *Test this
 media & install Fedora 45* and *Troubleshooting*. That is the installer's start, and ch.
