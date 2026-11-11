@@ -690,9 +690,9 @@ class Course:
 
     def where(self):
         try:
-            with open(os.path.join(STATE, "learn.at"), encoding="utf-8") as f:
+            with open(os.path.join(STATE, "learn.at"), encoding="utf-8", errors="replace") as f:
                 c = f.read().strip().split("\t")
-            if len(c) == 2 and c[0] in self.by_id and c[1].isdigit():
+            if len(c) == 2 and c[0] in self.by_id and c[1].isascii() and c[1].isdigit():
                 return c[0], int(c[1])
         except (OSError, ValueError):
             pass
@@ -773,7 +773,7 @@ def behind():
     by kawa-lessons-upkeep.timer (tools/lesson-versions.py --upstream)"""
     out = {}
     try:
-        with open(os.path.join(STATE, "learn", "behind.tsv"), encoding="utf-8") as f:
+        with open(os.path.join(STATE, "learn", "behind.tsv"), encoding="utf-8", errors="replace") as f:
             for row in f:
                 lid, name, taught, newest = row.rstrip("\n").split("\t")
                 out[lid] = (name, newest, taught)
@@ -796,7 +796,7 @@ def page_text(le, answer=False, said=None):
 def read_icons():
     icons = {}
     try:
-        with open(os.path.join(CONFIG, "fedokawaii/icons.sh"), encoding="utf-8") as f:
+        with open(os.path.join(CONFIG, "fedokawaii/icons.sh"), encoding="utf-8", errors="replace") as f:
             for m in re.finditer(r"^ICON_(\w+)=\$'((?:\\x[0-9a-f]{2})+)'", f.read(), re.M):
                 icons[m[1]] = bytes.fromhex(m[2].replace("\\x", "")).decode()
     except (OSError, ValueError):
@@ -882,7 +882,7 @@ def tour_pages(guide):
 def theme_colours():
     """the mood's inks, as the theme writes them for the panel (a sixel's colours are its own, no palette's)"""
     try:
-        with open(os.path.join(CONFIG, "fedokawaii/current/panel.conf"), encoding="utf-8") as f:
+        with open(os.path.join(CONFIG, "fedokawaii/current/panel.conf"), encoding="utf-8", errors="replace") as f:
             return dict(re.findall(r"^(\w+)=#?([0-9a-fA-F]{6})\b", f.read(), re.M))
     except OSError:
         return {}
@@ -1798,7 +1798,7 @@ class App:
 
     def resume(self):
         try:
-            with open(os.path.join(STATE, "learn.screen"), encoding="utf-8") as f:
+            with open(os.path.join(STATE, "learn.screen"), encoding="utf-8", errors="replace") as f:
                 part = f.read().strip()
         except OSError:
             part = "home"
@@ -2138,14 +2138,14 @@ class App:
         """learn.guide: the chapter open and its place, the tour's page, the chapters read to their end"""
         st = {"chapter": "", "block": 0, "tour": 0, "toured": False, "read": set()}
         try:
-            with open(os.path.join(STATE, "learn.guide"), encoding="utf-8") as f:
+            with open(os.path.join(STATE, "learn.guide"), encoding="utf-8", errors="replace") as f:
                 for ln in f.read().split("\n"):
                     k, _, v = ln.partition(" ")
                     if k == "read" and v:
                         st["read"].add(v)
                     elif k == "chapter":
                         st["chapter"] = v
-                    elif k in ("block", "tour") and v.isdigit():
+                    elif k in ("block", "tour") and v.isascii() and v.isdigit():
                         st[k] = int(v)
                     elif k == "toured":
                         st["toured"] = True

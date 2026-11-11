@@ -45,6 +45,7 @@ added to. A line it cannot read is passed over, and an id no longer taught stays
 
 Run alone, `python3 lib/lessons.py [FOLDER]` holds a folder to all this: says the first fault, exit 1.
 """
+import datetime
 import os
 import re
 import select
@@ -54,7 +55,7 @@ import sys
 import time
 
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-DATE = re.compile(r"\d{4}-\d\d-\d\d")
+DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 FOLDER = re.compile(r"[a-z0-9][a-z0-9-]*")
 FILENAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*")
 SECTIONS = ("idea", "exercise", "check", "answer")
@@ -439,6 +440,17 @@ def load(folder):
     return {"days": days, "lessons": lessons, "glossary": glossary}
 
 
+def is_date(text):
+    """a day a record can hold: YYYY-MM-DD in ASCII digits, on the calendar, a year from 1970 to 9000
+    (a wrong clock's 9999-12-31 plus a review's gap would be past the calendar's end; S60.3 fuzz)"""
+    if not DATE.fullmatch(text):
+        return False
+    try:
+        return 1970 <= datetime.date.fromisoformat(text).year <= 9000
+    except ValueError:
+        return False
+
+
 def read_record(path):
     """{id: the date it was first done}; a line it cannot read is passed over"""
     done = {}
@@ -446,7 +458,7 @@ def read_record(path):
         with open(path, encoding="utf-8", errors="replace") as f:
             for row in f:
                 c = row.rstrip("\n").split("\t")
-                if len(c) == 2 and DATE.fullmatch(c[0]) and ID.fullmatch(c[1]):
+                if len(c) == 2 and is_date(c[0]) and ID.fullmatch(c[1]):
                     done[c[1]] = min(c[0], done.get(c[1], c[0]))
     except OSError:
         pass

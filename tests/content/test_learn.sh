@@ -164,6 +164,12 @@ case_ "the design's page: the stamp's inks are the mood's own"
 has "$(cat "$REPO/bin/kawa-learn")" '"accent_hi" if hot else "accent" if done else "edge2"'
 case_ "ten seconds of anything: keys, the mouse, sizes from one cell to the whole screen — no Traceback"
 out=$(pty 118x40 '!fuzz' 10 "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -600}"
+case_ "S60.3: its kept files of every size and shape (missing, a folder, unreadable, 4 MB, noise, not UTF-8, impossible dates, other digits) — the room, --place and --text: no Traceback, no hang"
+out=$(python3 -B -I "$C/learn_state_fuzz.py" "$REPO" "$REPO/docs/lessons" --rounds 30 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
+case_ "S60.3: a record's date is a real day in ASCII digits, 1970 to 9000 (2026-13-45 crashed the room)"
+python3 -B -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import lessons as l
+assert l.is_date("2026-11-11") and l.is_date("2024-02-29") and l.is_date("9000-12-31")
+assert not any(map(l.is_date, ["2026-13-45", "2026-02-29", "0000-00-00", "9999-12-31", "1969-12-31", "２０２６-１１-１１", "2026-11-1"]))' "$REPO/lib" && _ok || _no "is_date"
 
 case_ "a chord or a [[key]] in a lesson's words is drawn as keycaps (ends U+FF001/U+FF002, letters U+FF000 + sign); code stays words"
 python3 -B -c '

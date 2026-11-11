@@ -24,7 +24,7 @@ LEARNED = 3             # right answers on different days
 SESSION = 5             # cards in a review: five minutes
 RANKS = ((0, "white belt"), (10, "yellow belt"), (40, "orange belt"), (100, "green belt"),
          (200, "blue belt"), (400, "brown belt"), (800, "black belt"))
-CARD = re.compile(lessons.ID.pattern + r"#[1-9]\d*")
+CARD = re.compile(lessons.ID.pattern + r"#[1-9][0-9]*")
 
 
 def day(iso):
@@ -47,7 +47,7 @@ def read_reviews(path):
         with open(path, encoding="utf-8", errors="replace") as f:
             for row in f:
                 c = row.rstrip("\n").split("\t")
-                if len(c) == 3 and lessons.DATE.fullmatch(c[0]) and CARD.fullmatch(c[1]) and c[2] in ("right", "wrong"):
+                if len(c) == 3 and lessons.is_date(c[0]) and CARD.fullmatch(c[1]) and c[2] in ("right", "wrong"):
                     rows.append((c[0], c[1], c[2] == "right"))
     except OSError:
         pass
