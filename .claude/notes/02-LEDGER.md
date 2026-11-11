@@ -5453,3 +5453,5 @@ r28-s60cx: running 11:14 — installer-world stubs fixed (valid after-dnf unit, 
 r28-note-s59c2	other docs trimmed of round talk and history (design-system, superseded, performance, lua-track, known-messages, lesson-standard, software-facts, build README, tools README); verified: test_design_doc 63 ok, test_superseded 42 ok (Wed 11 Nov 14:13 +0400)
 r28-note-s59c3: phase_rec judged one in tests/static/sete.waive; test_sete 4/4 on this PC (11 Nov 14:15)
 - r28-note-s59d — Wed 11 Nov 14:16: s59d (release) cannot run before s66: its tag carries the sha256 of s66's ISO and an install from that file; s59d back to todo after s66, s66 now (plan check: s66 status todo, no ISO built yet).
+- r28-note-s60e3 — Wed 11 Nov 14:17: mutation sweep closed: 7 of 20 survived, 6 tests added, R1 fixed, R3's dead guard removed; the 6 re-run on /tmp/s60e3b all KILLED (/dev/shm/r27/master/s60e3/mut2.log).
+- r28-note-s60f5 — Wed 11 Nov 14:17: installer fresh-eyes closed: phase_rec() (test_front 150/150 earlier); unit r28-s60f5 toolkit_move, torture, syntax all rc=0 (/dev/shm/r28/s60f5.result).
