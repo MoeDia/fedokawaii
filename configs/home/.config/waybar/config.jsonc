@@ -4,7 +4,7 @@
 //           (+ any others in use), a tile each, the one you are on stamped with a vermilion seal
 //           · the layout's mark (click: the next layout, right-click: the one before) and the
 //           window's name, on one tile (group/focused)
-//   centre: the clock mounted as a hanging scroll: date · the day's kanji · time — and while
+//   centre: the clock mounted as a hanging scroll: "Thu 12 Nov  12:35:48 PM" — and while
 //           music plays, its spectrum inside it either side, the left channel left, the right
 //           one right
 //   right:  now playing · a timer (while one runs) · recording (while one runs) · the quiet
@@ -63,7 +63,7 @@
   "modules-right": ["group/status", "custom/menu"],
   "group/status": { "orientation": "horizontal",
                     "modules": ["custom/nowplaying", "custom/timer", "custom/record", "custom/mode", "custom/drives", "custom/downloads", "custom/kb", "custom/mem", "custom/volume", "custom/weather"] },
-  "group/when":   { "orientation": "horizontal", "modules": ["custom/wing-left", "custom/date", "custom/day", "custom/time", "custom/wing-right"] },
+  "group/when":   { "orientation": "horizontal", "modules": ["custom/wing-left", "custom/date", "custom/time", "custom/wing-right"] },
   "group/focused": { "orientation": "horizontal", "modules": ["custom/layout", "custom/title"] },
 
   // the hanging scroll: the launcher (kawa-menu --launcher, in the middle of the screen; Super+Space the same)
@@ -144,14 +144,11 @@
   "custom/weather": { "exec": "kawa-bar weather -- kawa-weather --bar", "return-type": "json", "interval": 600, "signal": 18,
                       "exec-on-event": false, "on-click": "setsid -f kawa-weather --menu" },
 
-  // the date ("Mon 19 Oct", in English whatever the system language) and the day of the
-  // week as its kanji seal (月 火 水 木 金 土 日) — one click, the calendar; the time to the
-  // second, and beside it while one runs the hourglass and what is left (vermilion: a timer)
-  // or gone by (asagi: a stopwatch) — its click, the timer's menu. The time is one
-  // long-running script that sleeps between seconds; the timer's state outlives the bar
+  // the date ("Thu 12 Nov", in English whatever the system language) — one click, the calendar;
+  // two spaces on, the time to the second, AM/PM in mauve (S109.3c) — its click, the timer's
+  // menu. The time is one long-running script that sleeps between seconds; the timer's state
+  // outlives the bar
   "custom/date": { "exec": "kawa-bar date", "return-type": "json", "interval": 60, "signal": 19, "tooltip": false,
-                   "exec-on-event": false, "on-click": "setsid -f kawa-calendar" },
-  "custom/day":  { "exec": "kawa-bar day", "return-type": "json", "interval": 60, "signal": 19, "tooltip": false,
                    "exec-on-event": false, "on-click": "setsid -f kawa-calendar" },
   "custom/time": { "exec": "kawa-timer bar", "return-type": "json", "restart-interval": 5, "tooltip": false,
                    "exec-on-event": false, "on-click": "setsid -f kawa-timer" },

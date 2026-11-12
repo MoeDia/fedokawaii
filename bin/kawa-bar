@@ -2,7 +2,7 @@
 # kawa-bar — the bar's buttons, each lit (its class "active": its glyph and text drawn in
 # vermilion) while what a click on it opened is on screen. waybar runs it for its modules:
 #
-#   kawa-bar launcher | layout | date | day | mode | cat
+#   kawa-bar launcher | layout | date | mode | cat
 #                                                 that item, drawn here (waybar JSON)
 #   kawa-bar ITEM -- CMD [ARG…]                   CMD's own line (its module's JSON), with
 #                                                 "active" added to its class while ITEM is lit
@@ -18,7 +18,7 @@
 # with its own pid as it shows one and takes it away as it hides it — the light is what is on
 # screen, not a guess.
 #   launcher    the launcher               kawa-launcher.open                 kawa-menu --launcher
-#   date, day   the calendar               kawa-drop.open  "PID kawa-calendar" (kawa-menu --drop)
+#   date        the calendar               kawa-drop.open  "PID kawa-calendar" (kawa-menu --drop)
 #   time        the timer's menu           kawa-drop.open  "PID kawa-timer"
 #   drives      the drives menu            kawa-drop.open  "PID kawa-drives"
 #   downloads   the downloads menu         kawa-drop.open  "PID kawa-downloads"
@@ -40,7 +40,7 @@ bar_lit() {
   local -a marks
   case $1 in
     launcher)    marks=("kawa-launcher.open") ;;
-    date|day)    marks=("kawa-drop.open kawa-calendar") ;;
+    date)        marks=("kawa-drop.open kawa-calendar") ;;
     time)        marks=("kawa-drop.open kawa-timer") ;;
     drives)      marks=("kawa-drop.open kawa-drives") ;;
     downloads)   marks=("kawa-drop.open kawa-downloads") ;;
@@ -77,7 +77,7 @@ bar_push() {
 
 set -u
 LC_ALL=C.UTF-8                      # English day and month names, whatever the system's language
-usage() { echo "usage: kawa-bar launcher|layout|date|day|mode|cat · kawa-bar ITEM -- CMD… · kawa-bar --lit ITEM" >&2; exit 2; }
+usage() { echo "usage: kawa-bar launcher|layout|date|mode|cat · kawa-bar ITEM -- CMD… · kawa-bar --lit ITEM" >&2; exit 2; }
 case ${1:-} in
   -h|--help) sed -n '2,/^# Exit status/{s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
   --lit)     (($# == 2)) || usage; bar_lit "$2"; exit ;;
@@ -144,23 +144,10 @@ case $item in
            fi
            lit=0; bar_lit cat && lit=1
          done ;;
-  date)  # DD∕MM∕YYYY, its two slashes our own (Sumi UI's ∕: a clean stair on the figures' ten
-         # rows — art/signs.txt) in vermilion: the same width every day, figures only
-         # shellcheck source=/dev/null
-         . "$HOME/.config/fedokawaii/current/colors.sh"
-         s="<span color='#$C_ACCENT_TEXT'>∕</span>"
-         printf -v d "%(%d)T$s%(%m)T$s%(%Y)T" -1 -1 -1
-         # (set in the lock's letters, S73: Sumi UI 14, every figure 1 px of air after it — no class a year)
+  date)  # "Thu 12 Nov" (S109.3c): the day's and the month's short English names, the day of the
+         # month as written, no leading 0 — in the bar's words (Sumi UI 16 Bold, muted: style.css)
+         printf -v d '%(%a %-d %b)T' -1
          printf '{"text":"%s"%s}\n' "$d" "$cls" ;;
-  day)   # the day of the week as its kanji: 月 火 水 木 金 土 日, Monday first
-         # (月 土 and 日 have air of their own that the others do not: a class each, so style.css
-         # keeps 18 px to the date and to the time)
-         k=(月 火 水 木 金 土 日); printf -v u '%(%u)T' -1
-         c=""; ((u == 1)) && c=mon; ((u == 6)) && c=sat; ((u == 7)) && c=sun
-         if [[ -n $c ]]; then
-           if [[ -n $cls ]]; then printf '{"text":"%s","class":["%s","active"]}\n' "${k[u - 1]}" "$c"
-           else printf '{"text":"%s","class":"%s"}\n' "${k[u - 1]}" "$c"; fi
-         else printf '{"text":"%s"%s}\n' "${k[u - 1]}" "$cls"; fi ;;
   mode)  # what is held back: the quiet bell while "do not disturb" is on (its end in the
          # tooltip when it is timed: kawa-quick dnd), the monitor while a screen is shared;
          # nothing otherwise (hidden). A click: do not disturb's own dropdown. Each an icon

@@ -69,7 +69,7 @@ eq "$(st)" ""; eq "$(rings)" 0; not_called '^notify-send'
 # ── the bar ──────────────────────────────────────────────────────────────────────────
 case_ "the bar: the clock the time alone, always; the timer a cell of its own — empty while none runs, at once beside the clock when one is set (its colour the class's: style.css)"
 setup; bar_up; bar_up timer
-[[ $(last) =~ ^\{\"text\":\"(0[0-9]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"|1[0-2]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\",\"class\":\"l1\")\}$ ]] && _ok || _no "the time (10–12 o'clock \"l1\": Sumi UI 14's 1 has a column of air the 0 has not): $(last)"
+[[ $(last) =~ ^\{\"text\":\"(0[0-9]|1[0-2]):[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the time, no class at any hour (S109.3c): $(last)"
 # (S73: the seconds' colon blinks: there on an even second, a space as wide on an odd one — each
 # line the bar was sent, two seconds of them at least)
 sleep 2.1; bad=""; n=0
@@ -89,7 +89,7 @@ within 300 "$TMP/bar.1" '"class":"timer"' && _ok || _no "no timer on the bar 0.3
 # should a second turn meanwhile)
 [[ $(last 1) == '{"text":"'"${ICON_BAR_HOURGLASS}"@(10:00|09:59)'","class":"timer"}' ]] && _ok || _no "the hourglass and the time left: $(last 1)"
 within 2500 "$TMP/bar.1" "${ICON_BAR_HOURGLASS}09:59" && _ok || _no "the second after: $(last 1)"
-[[ $(last) =~ ^\{\"text\":\"(0[0-9]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"|1[0-2]:[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\",\"class\":\"l1\")\}$ ]] && _ok || _no "the clock keeps to the time (its colon blinking, \"l1\" from 10 to 12): $(last)"
+[[ $(last) =~ ^\{\"text\":\"(0[0-9]|1[0-2]):[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the clock keeps to the time (its colon blinking): $(last)"
 case_ "two monitors, two bars: both draw it, both at once"
 bar_up timer; within 300 "$TMP/bar.2" "${ICON_BAR_HOURGLASS}09:5" && _ok || _no "the second bar: $(last 2)"
 case_ "waybar restarted: the new bar reads the timer from the runtime folder"
@@ -144,8 +144,8 @@ case_ "waybar: the time's click is the timer, the date's and the day's the calen
 wb() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); import parsecheck as p
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(eval(sys.argv[3]))' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1"; }
 eq "$(wb 'c["custom/time"]["on-click"]')" "setsid -f kawa-timer"
-eq "$(wb 'c["custom/date"]["on-click"]')" "setsid -f kawa-calendar"; eq "$(wb 'c["custom/day"]["on-click"]')" "setsid -f kawa-calendar"
-eq "$(wb '" ".join(c["group/when"]["modules"])')" "custom/wing-left custom/date custom/day custom/time custom/wing-right" "the clock and the music's wings, one scroll"
+eq "$(wb 'c["custom/date"]["on-click"]')" "setsid -f kawa-calendar"; eq "$(wb '"custom/day" in c')" "False" "no day's kanji (S109.3c)"
+eq "$(wb '" ".join(c["group/when"]["modules"])')" "custom/wing-left custom/date custom/time custom/wing-right" "the clock and the music's wings, one scroll"
 eq "$(wb 'c["custom/time"]["exec"]')" "kawa-timer bar"; eq "$(wb 'c["custom/timer"]["exec"]')" "kawa-timer bar timer"
 eq "$(wb 'c["custom/timer"]["on-click"]')" "setsid -f kawa-timer"; eq "$(wb 'c["custom/timer"]["exec-on-event"]')" False
 eq "$(wb '" ".join(c["group/status"]["modules"][:2])')" "custom/nowplaying custom/timer"

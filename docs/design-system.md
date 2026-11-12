@@ -58,7 +58,7 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `accent` | `eb5324` Jasper Red | `a84222` Brick Red | vermilion fill: the bar's end tiles, the workspace stamp, the focused window's hairline |
 | `accent_hi` | `f47b58` Jasper Red → White 0.2 | `cb6336` Brick Red → Apricot Orange 0.45 | vermilion lit: a vermilion tile under the pointer, a key held down, a stamp's thump (§11) |
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
-| `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: a heading's icon, the day's kanji, the date's slashes, US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
+| `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: a heading's icon, US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
 | `select` | `181715` ground (no band) | `e8e3c2` ground (no band) | what is selected (§4): NO band — it is the ground itself; the cursor changes colour (`text_on_select`), it does not fill |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
@@ -609,8 +609,8 @@ behind them, ever; `style.css`; every picture drawn by `tools/build-themes.py`, 
 its own paper (`tile`): ink-dyed on the dark, kinari on the light. A tile is the frame (§4) round the paper and a faint
 fibre in it — one frame, nothing inside it. Between tiles: 4 px inside a group, 12 between groups, whatever the group. The
 workspaces: one tile each; its numeral (一–三) faint while empty, the words' ink while it holds windows, `asagi` while it
-asks; the one you are on stamped with the red seal, its numeral black inside it. The clock shows the date, the day's kanji
-and the time to the second.
+asks; the one you are on stamped with the red seal, its numeral black inside it. The clock shows the date and the time to
+the second.
 
 39 rows (the jikusaki bar), every tile alike:
 
@@ -636,7 +636,7 @@ stands free on x 10–37 (rows 4–35), the first workspace's hairline 8 px afte
 | the launcher | the hanging scroll (掛軸 kakejiku, S109.3a), no tile: 14 × 16 at 2× (`kakejiku.png`, tools/build-themes.py), outline dark `6b5a45` / light `122625`, paper `fbe6a0` / `fffbe8`, red band `f47b58` / `cb6336`, gold rods `e2b540` / `b08a3a`; lit (hover, open) its outline `asagi` |
 | a workspace | a tile each, its numeral (10 × 10) `faint` when empty, `text` holding windows; the one you are on: the stamp, its numeral Black; one asking for you `asagi` |
 | the layout and the title | one tile: the layout's mark (an icon alone) `muted`, the window's name `text` |
-| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen: the date `DD/MM/YYYY` in `text` with slashes of our own in `accent_text` (`art/signs.txt`), the day's kanji `accent_text` exactly on the screen's centre line, the time `strong`; the date and the time in the lock's own letters (BW2 "dmg"): Sumi UI 14 regular, one weight lighter than the bar's bold, figures 6 × 10 on one size and the bar's baseline (the module's row 21), the seconds on that line, their colon blinking (there on an even second, a space as wide on an odd one; `kawa-timer bar`); 18 px between them, 10 to the right band, the date's side padded (17, the wings 17 too) so the kanji stays centred; 10–12 o'clock the 1's column taken back (`l1`), the scroll a pixel shorter on its right, the kanji unmoved |
+| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen (S109.3c): `Thu 12 Nov  12:35:48 PM` in the bar's words (Sumi UI 16 Bold), the date `muted`, the time `text`, AM/PM `mauve`; the date and the time two spaces (16 px) apart, each letter's own air kept; the ink 10 px from either band (a day's first letter has none before it, M 1 after); the seconds' colon blinks (there on an even second, a space as wide on an odd one; `kawa-timer bar`); while music plays its wings 10 px from the bands, 18 to the words |
 | the music's wings | while something plays, inside the scroll either side of the clock: 8 columns a side (2 px wide, 4 apart, 1–10 px tall on the capitals' rows), the lowest notes nearest the clock; inked by height from `accent_lo` to `accent` — our red, rising |
 | what plays | the first tile on the right: its icon moving (§13: a television with its antenna for a video, the cassette for sound), the title `text`, a red rule (1 × 10 px, `accent_text`, on the capitals' rows, 8 px either side), the channel or episode `faint`; paused: still, the title `muted` |
 | the keyboard | `us` in `accent_text`, `ar` in `blue` — capitals while Caps Lock is on (dwl's `kbcaps`); a click switches |

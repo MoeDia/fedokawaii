@@ -9,9 +9,8 @@
 #   · the lantern (S109.3b): its cord's knot on x 1897–1898 of row 0 (the lantern at rest on 1886–1909)
 #   · the workspace you are on: its seal 26 px across, rows 7–32, 5 px of paper either side, its
 #     numeral (16 wide) 10 px from the paper either side: the two centred on each other
-#   · the clock: a scroll between two rods; the day's kanji on x 960 (its ink's centre within half
-#     a pixel), 18 px from the date to the kanji and from the kanji to the time, 10 from the time
-#     to the right band, at least 10 from the left band to the date (that side padded)
+#   · the clock (S109.3c): a scroll between two rods centred on the screen (its centre within half
+#     a pixel of x 960), 10 px from either band to "Thu 12 Nov  12:35:48 PM"'s ink
 #   bash tools/regress/bar-geometry.sh [KIT OPTION…]   (e.g. --bin bin --repo-art before an apply)
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
 set -u
@@ -51,17 +50,10 @@ print(*[x for x in range(1860, 1920) if im.getpixel((x, 0)) != g])' "$out/$th/ba
     ((r0 >= 10 && r1 <= 29)) || no "the tile at $a: ink on rows $r0–$r1 (outside the line's 10–29)"
   done < <(grep '^tile ' <<<"$m")
   sc=$(grep ' scroll$' <<<"$m") || { no "no clock"; continue; }
-  read -r _ _ _ _ _ _ _ _ _ _ _ _ _ sl _ sr _ <<<"$sc"
-  ((sl >= 10)) || no "the left band → the date: $sl px, under 10"
+  read -r _ a b _ _ _ _ _ _ _ _ _ _ sl _ sr _ <<<"$sc"
+  ((sl == 10)) || no "the left band → the date: $sl px, not 10"
   ((sr == 10)) || no "the time → the right band: $sr px, not 10"
-  read -ra parts < <(grep '^clock ' <<<"$m" | sed 's/^clock //; s/ gaps.*//')
-  k=-1
-  for i in "${!parts[@]}"; do p0=${parts[i]%-*}; p1=${parts[i]#*-}; ((p0 <= 960 && p1 >= 959)) && k=$i; done
-  if ((k < 1 || k + 1 >= ${#parts[@]})); then no "no kanji on x 960 between the date and the time: ${parts[*]}"; continue; fi
-  p0=${parts[k]%-*}; p1=${parts[k]#*-}
-  ((p0 + p1 >= 1918 && p0 + p1 <= 1920)) || no "the kanji's ink $p0–$p1: its centre not on x 960 (×2: $((p0 + p1)), want 1919 ± 1)"
-  dk=$((p0 - ${parts[k - 1]#*-} - 1)) kt=$((${parts[k + 1]%-*} - p1 - 1))
-  ((dk == 18 && kt == 18)) || no "the clock's gaps: $dk date→kanji, $kt kanji→time (want 18, 18)"
+  ((a + b >= 1918 && a + b <= 1920)) || no "the scroll $a–$b: its centre not on x 960 (×2: $((a + b)), want 1919 ± 1)"
 done
 ((fail)) && exit 1
-echo "bar-geometry: held — 39 rows, the left hairline on x 46, the weather 11 px before the lantern, its cord on 1897–1898, gaps 4/12, 10 px to the ink in every tile, the seal round its numeral, the kanji on 960, the clock 18·18·10, both themes"
+echo "bar-geometry: held — 39 rows, the left hairline on x 46, the weather 11 px before the lantern, its cord on 1897–1898, gaps 4/12, 10 px to the ink in every tile, the seal round its numeral, the clock's scroll on 960, 10·10 to its bands, both themes"

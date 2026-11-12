@@ -306,7 +306,7 @@ EOF
   # lit: the launcher and the calendar open (their markers), the bar poked — the stamped seals
   k bash -c 'echo $$ >"$XDG_RUNTIME_DIR/kawa-launcher.open"; echo "$$ kawa-calendar" >"$XDG_RUNTIME_DIR/kawa-drop.open"; exec sleep 60' &
   local lp=$!; sleep 0.3
-  k kawa-dwlstatus --poke 20; k kawa-dwlstatus --poke 19; sleep 1.5; { k kawa-bar launcher; k kawa-bar day; ls -l "$X"/kawa-launcher.open; pgrep -a waybar; } >"$LT/lit.log" 2>&1
+  k kawa-dwlstatus --poke 20; k kawa-dwlstatus --poke 19; sleep 1.5; { k kawa-bar launcher; k kawa-bar date; ls -l "$X"/kawa-launcher.open; pgrep -a waybar; } >"$LT/lit.log" 2>&1
   img grab "$W/lit.ppm"
   python3 -I -c 'import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert("RGB"); h = int(sys.argv[3]); w = im.width
 im.crop((0, 0, w, h)).save(sys.argv[2] + "/bar-lit.png"); im.crop((0, 0, w * 2 // 5, h)).save(sys.argv[2] + "/bar-left-lit.png"); im.crop((w * 3 // 10, 0, w * 7 // 10, h)).save(sys.argv[2] + "/bar-center-lit.png")' "$W/lit.ppm" "$OT" "$BARH"

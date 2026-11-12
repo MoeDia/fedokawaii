@@ -130,8 +130,6 @@ bar() {
       2>/dev/null <"$HOME/.config/fedokawaii/current/colors.sh"
     printf -v k '%(%p)T' -1; now+=" <span color='#$C_MAUVE'>$k</span>"
     tm="" cls=""
-    # (the time in Sumi UI 14, S73: a 1 first has a column of air the 0 has not — "l1", style.css takes it back)
-    [[ $cell == time && $now == 1* ]] && cls='"l1"'
     # (the colours are style.css's: vermilion left, asagi gone by — the classes say which)
     if [[ $cell == timer ]] && read -r k a b c 2>/dev/null <"$STATE" && [[ $a =~ ^[1-9][0-9]*$ ]]; then
       if [[ $k == timer ]] && ((a > EPOCHSECONDS)); then

@@ -303,7 +303,7 @@
 ...#...
 ...#...
 
-# the date's slash (the bar: DD∕MM∕YYYY, in vermilion): a clean 2 : 1 stair on the figures'
+# the date's slash (the bar's DD∕MM∕YYYY until S109.3c): a clean 2 : 1 stair on the figures'
 # own ten rows — the face's "/" runs 13 rows, past them, in uneven steps
 = ∕ ui 3
 .....#.

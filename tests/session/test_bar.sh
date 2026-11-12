@@ -30,7 +30,7 @@ wbexec() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); impor
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(c[sys.argv[3]][sys.argv[4]])' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1" "${2:-exec}"; }
 
 # ── kawa-bar: each item, lit by its marker's live pid ─────────────────────────────────
-case_ "the items at rest: the launcher (a zero-width space: its picture the style's), the lantern (its frames), the date DD∕MM∕YYYY (its slashes Sumi UI's own ∕, in vermilion), the day's kanji"
+case_ "the items at rest: the launcher (a zero-width space: its picture the style's), the lantern (its frames), the date "Thu 12 Nov""
 setup; setrun
 ZW=$'\u200b'
 eq "$(kawa-bar launcher)" "{\"text\":\"$ZW\"}"
@@ -38,22 +38,14 @@ eq "$(kawa-bar launcher)" "{\"text\":\"$ZW\"}"
 timeout -s TERM 2.3 kawa-bar cat >"$TMP/cat" 2>&1; eq "$?" 124 "the lantern runs on (waybar's long-running module)"
 eq "$(sed -n '1p;12p;13p;14p' "$TMP/cat" | tr '\n' ' ')" "{\"text\":\"$ZW\",\"class\":\"f0\"} {\"text\":\"$ZW\",\"class\":\"f11\"} {\"text\":\"$ZW\",\"class\":\"f0\"} {\"text\":\"$ZW\",\"class\":\"f1\"} " "f0 … f11, then f0 again"
 compgen -G "$R/kawa-bar.wake.*" >/dev/null && _no "its fifo left behind" || _ok
-. "$HOME/.config/fedokawaii/current/colors.sh"; SL="<span color='#$C_ACCENT_TEXT'>∕</span>"
-eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(date +%d)$SL$(date +%m)$SL$(date +%Y)\"}" "today, in figures whatever the language"
-eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v ]]; then builtin printf -v "$2" "$3" 1767225600 1767225600 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
-  "{\"text\":\"01${SL}01${SL}2026\"}" "1 January 2026: two figures each, the year whole"
-eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1924992000 1924992000 1924992000; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
-  "{\"text\":\"01${SL}01${SL}2031\"}" "2031: no class (Sumi UI 14, S73: every figure the same 1 px of air after it)"
-k=(月 火 水 木 金 土 日); d=$(kawa-bar day); u=$(date +%u)
-case $u in 1) eq "$d" '{"text":"月","class":"mon"}' ;; 6) eq "$d" '{"text":"土","class":"sat"}' ;; 7) eq "$d" '{"text":"日","class":"sun"}' ;; *) eq "$d" "{\"text\":\"${k[u - 1]}\"}" ;; esac
-# (each weekday in turn: the clock's day stood in for — printf's %(%u)T, kawa-bar's only clock)
-onday() { DAY=$1 bash -c 'printf() { if [[ $1 == -v && $3 == "%(%u)T" ]]; then builtin printf -v "$2" %s "$DAY"; else builtin printf "$@"; fi; }
-  export -f printf; kawa-bar day'; }
-eq "$(onday 1)" '{"text":"月","class":"mon"}' "Monday: 月 (a column of air before it, two after) a class of its own, so style.css keeps the 18 px either side"
-eq "$(onday 7)" '{"text":"日","class":"sun"}' "Sunday: 日 (three before, two after) the same"
-eq "$(onday 2) $(onday 3) $(onday 6)" '{"text":"火"} {"text":"水"} {"text":"土","class":"sat"}'
+eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %-d %b')\"}" "today, in English whatever the language"
+eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
+  '{"text":"Thu 1 Jan"}' "1 January 2026: the day of the month as written, no leading 0 (S109.3c)"
+eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1794441600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
+  '{"text":"Thu 12 Nov"}' "12 November 2026: the owner's own"
+kawa-bar day >/dev/null 2>&1; eq "$?" 2 "no day's kanji any more (S109.3c): kawa-bar day is no item"
 alive; echo "$P kawa-calendar" >"$R/kawa-drop.open"
-eq "$(onday 1) $(onday 3)" '{"text":"月","class":["mon","active"]} {"text":"水","class":"active"}' "lit while the calendar is open"
+eq "$(kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %-d %b')\",\"class\":\"active\"}" "lit while the calendar is open"
 rm -f "$R/kawa-drop.open"
 
 case_ "each item and its marker: lit only while the pid in it lives (and, for a dropdown, only its own script's)"
@@ -69,7 +61,6 @@ while read -r item mark name; do
 done <<'EOF'
 launcher kawa-launcher.open -
 date kawa-drop.open kawa-calendar
-day kawa-drop.open kawa-calendar
 time kawa-drop.open kawa-timer
 drives kawa-drop.open kawa-drives
 weather kawa-drop.open kawa-weather
@@ -173,8 +164,7 @@ until_ '[[ -s $TMP/cat && $(tail -n 1 "$TMP/cat") != *active* ]]' && _ok || _no 
 kill "$cm"; wait "$cm" 2>/dev/null
 case_ "the panel killed with kill -9 under a dropdown: its button dark at the next run (the marker's pid dead)"
 alive; p=$P; echo "$p kawa-calendar" >"$R/kawa-drop.open"
-. "$HOME/.config/fedokawaii/current/colors.sh"; SL="<span color='#$C_ACCENT_TEXT'>∕</span>"
-d="$(date +%d)$SL$(date +%m)$SL$(date +%Y)"
+d=$(LC_ALL=C date '+%a %-d %b')
 eq "$(kawa-bar date)" "{\"text\":\"$d\",\"class\":\"active\"}"
 kill -9 "$p"; wait "$p" 2>/dev/null
 eq "$(kawa-bar date)" "{\"text\":\"$d\"}" "dark at the next run"
@@ -232,13 +222,13 @@ kawa-timer bar >"$TMP/time" & BG_PIDS+=($!)
 kawa-timer bar timer >"$TMP/tcell" & BG_PIDS+=($!)
 until_ '[[ -s $TMP/tcell ]]'; eq "$(tail -n1 "$TMP/tcell")" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 until_ '[[ -s $TMP/time ]]'
-# (S73: the seconds' colon blinks — a space as wide on an odd second; 10–12 o'clock "l1": Sumi UI 14's 1
-# has a column of air before its ink the 0 has not)
+# (S73: the seconds' colon blinks — a space as wide on an odd second; S109.3c: no class at any hour,
+# the bar's words keep each letter's own air)
 # (S91.6: AM/PM in the mood's mauve, colors.sh's C_MAUVE)
 . "$HOME/.config/fedokawaii/current/colors.sh"
 H0="0[0-9]:[0-5][0-9][: ][0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\"" H1="1[0-2]${H0#0\[0-9\]}"
-T_RE="($H0|$H1,\"class\":\"l1\")"
-TA_RE="($H0,\"class\":\"active\"|$H1,\"class\":\[\"l1\",\"active\"\])"
+T_RE="($H0|$H1)"
+TA_RE="($H0|$H1),\"class\":\"active\""
 [[ $(tail -n1 "$TMP/time") =~ ^\{\"text\":\"$T_RE\}$ ]] && _ok || _no "$(tail -n1 "$TMP/time")"
 alive; p=$P; echo "$p kawa-timer" >"$R/kawa-drop.open"; kawa-dwlstatus --wake
 until_ '[[ $(tail -n1 "$TMP/time") == *active* ]]' && _ok || _no "not lit: $(tail -n1 "$TMP/time")"
@@ -339,10 +329,10 @@ eq "$(wbexec custom/mode on-click)" "setsid -f kawa-quick dnd" "the mode tile: d
 eq "$(wbexec custom/volume on-click-right) | $(wbexec custom/volume on-scroll-up) | $(wbexec custom/volume on-scroll-down)" "kawa-volume mute | kawa-volume up 2 | kawa-volume down 2"
 eq "$(wbexec custom/launcher on-click)" "setsid -f kawa-menu --launcher"
 eq "$(wbexec custom/weather on-click)" "setsid -f kawa-weather --menu"
-eq "$(wbexec custom/date on-click) $(wbexec custom/day on-click)" "setsid -f kawa-calendar setsid -f kawa-calendar"
+eq "$(wbexec custom/date on-click)" "setsid -f kawa-calendar"
 eq "$(wbexec custom/time on-click)" "setsid -f kawa-timer"
 case_ "each lit item's module answers the signal its opener pokes (the panel's: its panels, dropdowns and the launcher)"
-for m in custom/launcher:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/mode:12 custom/layout:9; do
+for m in custom/launcher:20 custom/date:19 custom/drives:13 custom/weather:18 custom/mode:12 custom/layout:9; do
   eq "$(wbexec "${m%:*}" signal)" "${m#*:}" "${m%:*}"
 done
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -394,7 +384,7 @@ has "$(st urgent)" "color: @asagi;" "one asking for you: asagi"
 has "$(st selected)" "color: @seal-ink;" "where you are: on the seal, the paper's ink"
 has "$(st selected)" 'url("../fedokawaii/current/kami-seal.png")'
 has "$(grep -E '^\.tag \{' "$S_")" "color: @faint;" "an empty one: faint"
-for m in custom-launcher custom-layout custom-menu custom-mem custom-volume custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
+for m in custom-launcher custom-layout custom-menu custom-mem custom-volume custom-weather custom-drives custom-date custom-time custom-mode; do
   grep -q "#$m\.active" "$S_" && _ok || _no "#$m has no lit look"
 done
 python3 -I - "$S_" <<'EOF' && _ok || _no "see above"

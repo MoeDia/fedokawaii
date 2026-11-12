@@ -13,7 +13,7 @@
 #     counted); 4 px hairline to hairline within a group, 12 between groups, the outer
 #     hairlines on x 8 and x 1911
 #   · the layout's mark and the window's name one tile; the stamp's seal centred on its
-#     numeral; the clock's parts in one scroll, 14 px of air apart
+#     numeral; the clock's date and time in one scroll, two spaces apart
 # (tools/regress/bar-geometry.sh measures the same on a real bar, headless.)
 . "$(dirname "$0")/../lib/harness.sh"
 
@@ -87,7 +87,7 @@ case_ "no module of the bar holds a fixed width"
 bad=$(grep -nE 'min-width: *[0-9]+px' "$CSS" | grep -vE 'min-width: *(0|1)px')
 [[ -z $bad ]] && _ok || _no "$bad"
 
-case_ "the tiles, from the style and the drawings: 39 rows (the frame of §4), 8 px paper to ink, 4 / 12 px hairline to hairline, the outer hairlines on x 8 and x 1911, the stamp's numeral inside its seal, the clock's parts 14 px apart"
+case_ "the tiles, from the style and the drawings: 39 rows (the frame of §4), 8 px paper to ink, 4 / 12 px hairline to hairline, the outer hairlines on x 8 and x 1911, the stamp's numeral inside its seal, the clock's words 10 px from its bands"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import re, sys
 from PIL import Image, ImageFont, ImageDraw
@@ -268,38 +268,25 @@ for th in ("dark", "light"):
     for n in ("kakejiku.png", "kakejiku-lit.png"):
         want(f"{th}/{n}: 28 × 32", Image.open(T + th + "/" + n).size, (28, 32))
 # the clock: the scroll sliced 5 22 4 22 (the rod and its brocade band each side, the finials
-# above and below); 8 px from the bands to the ink; 14 px of air between its parts, each
-# letter's own air counted
+# above and below) round the date and the time (S109.3c, no day's kanji)
 o = box("#when")[3]
 if "kami-scroll.png" not in o.get("border-image", "") or "5 22 4 22" not in o.get("border-image", ""): bad.append(f"#when: {o.get('border-image')}")
 want("#when's border", box("#when")[2], [5, 22, 4, 22])
-# the date and the time in the lock's letters (S73): Sumi UI 14 regular, its figures on the bar's
-# baseline (row 21 of the module: 5 + the 20-row line's 16 above it = 9 + the 14-row line's 12)
-want("the date and the time in Sumi UI 14 regular (S73, S87.3)", [(box(s)[3].get("font-family"), box(s)[3].get("font-size"), box(s)[3].get("font-weight")) for s in ("#custom-date", "#custom-time")], [('"Sumi UI"', "14px", "normal")] * 2)
-want("…on the bar's baseline, the module 30 rows", [(box(s)[0][0] + 12, box(s)[0][0] + 14 + box(s)[0][2]) for s in ("#custom-date", "#custom-time")], [(5 + 16, 30)] * 2)
-want("…its figures 6 × 10, on its baseline", [SUMIR.getbbox(c, anchor="ls") for c in "0123456789"], [(0, -10, 7, 0)] * 10)
-want("the left band → the date's ink: 10, and the 7 the time is longer", 0 + box("#when")[0][3] + box("#custom-date")[0][3] + airr("2")[0], PAD + 7)
-want("…every figure 1 px after its ink, a 1 alone 1 before it", [airr(c) for c in "0123456789"], [(1 if c == "1" else 0, 1) for c in "0123456789"])
-want("the time's ink → the right band", airr("M")[1] + box("#custom-time")[0][1] + box("#when")[0][1], PAD)
-want("the time 7 px longer than the date (11 figures and letters, 10)", (len("09:14:08 PM") - len("27∕10∕2026")) * int(SUMIR.getlength("0")), 7)
-want("the date's ink 7 px shorter than the time's (the kanji on the middle)", (70 - airr("2")[0] - airr("6")[1]) - (77 - airr("0")[0] - airr("M")[1]), -7)
-want("the blinking colon's space as wide as the colon", int(SUMIR.getlength(" ")), int(SUMIR.getlength(":")))
-# 10–12 o'clock ("l1", kawa-timer): the 1's column taken back before it, M still 10 from the band — the
-# scroll a pixel shorter on its right, the kanji unmoved (bar-geometry measures it on 960)
-l1 = box("#custom-time.l1")
-want("10 o'clock: the kanji → the time", air("火")[1] + box("#custom-day")[0][1] + l1[1][3] + l1[0][3] + airr("1")[0], PARTS)
-want("…and the time's ink → the right band as at any other hour", airr("M")[1] + l1[0][1] + box("#when")[0][1], PAD)
-want("…the time's box a pixel shorter", l1[1][3] + l1[0][3] + l1[0][1], box("#custom-time")[0][3] + box("#custom-time")[0][1] - 1)
-# each day's kanji: 14 px to the date and to the time (its own air taken back by its class)
-for k, cls in (("火", ""), ("水", ""), ("木", ""), ("金", ""), ("土", ".sat"), ("月", ".mon"), ("日", ".sun")):
-    d = box("#custom-day" + cls); al, ar = air(k)
-    want(f"the date → {k}", airr("6")[1] + box("#custom-date")[0][1] + d[1][3] + d[0][3] + al, PARTS)
-    want(f"{k} → the time", ar + d[0][1] + box("#custom-time")[0][3] + airr("0")[0], PARTS)
-# the wings (while music plays): 14 px to the date and from the time, their columns' air counted
-want("the left wing → the date", IR("eq-0") + box("#custom-wing-left")[0][1] + airr("2")[0], PARTS)
-want("the time → the right wing", airr("M")[1] + box("#custom-wing-right")[0][3] + IL("eq-0"), PARTS)
-want("the left band → the left wing's ink (as to the date's)", 0 + box("#when")[0][3] + box("#custom-wing-left")[1][3] + IL("eq-0"), PAD + 7)
-want("…the left wing's box as wide as before the lock's letters (the scroll's two sides even)", box("#custom-wing-left")[1][3] + box("#custom-wing-left")[0][1], 14)
+# "Thu 12 Nov  12:35:48 PM" (S109.3c): the bar's words (Sumi UI 16 Bold, the style's default: no font of
+# their own), on the 20-row line (5 rows of paper above and below); the date and the time two spaces apart,
+# the ink 10 px from either band — so the words sit on the scroll's middle, whatever the day or hour's air
+want("the date and the time in the bar's words (no face of their own)", [k for s_ in ("#custom-date", "#custom-time") for k in ("font-family", "font-size", "font-weight") if k in box(s_)[3]], [])
+want("…on the 20-row line, the module 30 rows", [(box(s_)[0][0], box(s_)[0][2]) for s_ in ("#custom-date", "#custom-time")], [(5, 5)] * 2)
+want("two spaces between the date and the time", box("#custom-date")[0][1] + box("#custom-time")[0][3], 2 * int(SUMI.getlength(" ")))
+for d in "MTWFS":
+    want(f"the left band → {d}'s ink", box("#when")[0][3] + box("#custom-date")[0][3] + air(d)[0], PAD)
+want("the time's ink → the right band", air("M")[1] + box("#custom-time")[0][1] + box("#when")[0][1], PAD)
+want("the blinking colon's space as wide as the colon", int(SUMI.getlength(" ")), int(SUMI.getlength(":")))
+want("…and every figure as wide (the time the same width each second)", {int(SUMI.getlength(c)) for c in "0123456789: "}, {8})
+# the wings (while music plays): 18 px to the date and from the time, their columns' air counted
+want("the left wing → the date", IR("eq-0") + box("#custom-wing-left")[0][1] + box("#custom-date")[0][3] + air("T")[0], PARTS)
+want("the time → the right wing", air("M")[1] + box("#custom-wing-right")[0][3] + IL("eq-0"), PARTS)
+want("the left band → the left wing's ink", box("#when")[0][3] + box("#custom-wing-left")[1][3] + IL("eq-0"), PAD)
 want("the right wing's ink → the right band", IR("eq-0") + box("#custom-wing-right")[1][1] + box("#when")[0][1], PAD)
 print("\n".join(bad))
 EOF

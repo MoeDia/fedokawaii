@@ -1632,7 +1632,7 @@ tile has a printer's rule a pixel inside its edge, a hairline round it and a sof
 under it, so it stands out on any wallpaper, bright or dark. The spacing is the same
 everywhere: 8 pixels from the paper's edge to the words on both sides, 4 between the tiles
 of a group, 10 between groups. The clock hangs in the middle as a scroll between two
-lacquered rods with gold caps, its kanji exactly on the screen's centre line. Point at
+lacquered rods with gold caps, centred on the screen. Point at
 anything on the bar and its icon and words turn asagi (a pale teal) — no box is drawn behind
 them; on a vermilion tile they turn the other ink instead. Whatever a click opened keeps its
 button lit while it is on screen. Here it is at twice its size, in three pieces; the table below
@@ -1646,7 +1646,7 @@ walks along it from left to right.
 | 2 | **workspaces** | kanji numerals: 一 二 三 (1, 2, 3), always there. Each is a tile of its own: its numeral faint = empty; in ink = windows on it; stamped with a vermilion seal, its numeral pale = the one you are on; asagi = something there wants attention | goes to it |
 | 3 | **layout icon** | spiral (the default), columns or floating — §7.1 | spiral ⇄ columns (from floating: spiral · right: columns) |
 | 4 | **title** | the focused window | |
-| 5 | **date, day, time** | `Wed 21 Oct`  水  `08:52:07 PM` in the middle, on the hanging scroll: the date, the day of the week as a kanji in vermilion (月 火 水 木 金 土 日, Monday to Sunday; asagi while you point at it or the calendar is open), the time to the second. While a timer runs, a tile of its own on the right: the hourglass and what is left (`24:59`, vermilion) — a stopwatch's time gone by in asagi | date or day: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime |
+| 5 | **date and time** | `Thu 12 Nov  12:35:48 PM` in the middle, on the hanging scroll: the date in a quieter ink, the time to the second, AM or PM in mauve (asagi while you point at it or the calendar is open). While a timer runs, a tile of its own on the right: the hourglass and what is left (`24:59`, vermilion) — a stopwatch's time gone by in asagi | date: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime |
 | 6 | **now playing** | the first tile on the right: a cassette whose reels turn while sound plays, then the title and, quieter, the artist; and the music's *wings*: its spectrum inside the scroll either side of the clock, eight thin columns a side rising and falling in one warm grey — the taller, the brighter — the left channel on the left, the right on the right, the lowest notes nearest the clock | play/pause (the wings too) · right: next · middle: previous |
 | 7 | **mode** | a bell with a line through it while do-not-disturb holds notices back, and a monitor while the screen is being shared; nothing otherwise | quick settings |
 | 8 | **drive mark** | the drive icon while a USB stick, disk or SD card is plugged in: quiet, then lit once one of them is open; a number beside it for two or more | the drives menu: open or eject (ch. 13) |
