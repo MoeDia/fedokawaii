@@ -6,7 +6,7 @@ words (the lock's scene is tools/build-lk2.py's, the login's the old painting's 
 
 Writes (committed, so installing needs neither Python nor Pillow):
     configs/setup/plymouth/sumi/*.png   the boot splash's pictures (always ink-dark, like the boot
-        menu), the skull (art/icons.txt @skull ×20; red once the boot is past the half):
+        menu), the logo (art/logo.txt ×26; its red seal stamped once the boot is past the half):
         "fedokawaii" (and, as the machine goes down, "shutting down" or "restarting") in Sumi UI
         ×3 — no kanji: the desktop keeps them to the workspace stamps, the lock's quote and the
         clock's day — the slim line with its ember, and for a disk password: its words, the box,
@@ -36,6 +36,9 @@ spec = importlib.util.spec_from_file_location("themes", ROOT / "tools/build-them
 themes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(themes)
 P = themes.P
+spec = importlib.util.spec_from_file_location("logo", ROOT / "tools/build-logo.py")
+LOGO = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(LOGO)
 
 
 def rgb(h):
@@ -77,22 +80,23 @@ def text_png(font, parts, pad=0):
     return im
 
 
-def skull_rows():
-    """art/icons.txt's @skull: the bar's and the prompt's mark, 16 rows of "#" and "."."""
-    text = (ROOT / "art/icons.txt").read_text(encoding="utf-8")
-    return re.split(r"\n@skull[^\n]*\n", text, maxsplit=1)[1].split("\n\n", 1)[0].split("\n")
-
-
-def skull(ink):
-    """The skull ×20 in one ink on the splash's 384 × 400 canvas (centred across, 40 px down)."""
+def logo(sealed):
+    """The logo (art/logo.txt, tools/build-logo.py's dark inks) ×26 on the splash's 384 × 400 canvas: centred
+    across (338 wide, as the skull was), its foot on y 360. Unsealed, the seal's cell is the label's."""
+    rows = LOGO.grid()
+    x0, y0, x1, y1 = LOGO.bbox(rows)
+    ink = LOGO.INK["dark"]
     im = Image.new("RGBA", (384, 400), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    rows = skull_rows()
-    ox = (384 - 20 * len(rows[0])) // 2      # (S102: 17 wide — 22 px either side)
-    for y, row in enumerate(rows):
-        for x, c in enumerate(row):
-            if c == "#":
-                d.rectangle([ox + x * 20, 40 + y * 20, ox + 19 + x * 20, 59 + y * 20], fill=rgb(ink) + (255,))
+    ox, oy = (384 - 26 * (x1 - x0)) // 2, 360 - 26 * (y1 - y0)
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            c = rows[y][x]
+            if c == ".":
+                continue
+            c = "w" if c == "r" and not sealed else c
+            px, py = ox + (x - x0) * 26, oy + (y - y0) * 26
+            d.rectangle([px, py, px + 25, py + 25], fill=rgb(ink[c]) + (255,))
     return im
 
 
@@ -116,8 +120,8 @@ def splash(font):
             x += ch.width + 2
         return im.resize((im.width * n, im.height * n), Image.NEAREST)
 
-    skull(p["text"]).save(out / "skull.png", optimize=True)
-    skull(p["accent"]).save(out / "skull-open.png", optimize=True)      # (past the half the skull takes the seal's red)
+    logo(False).save(out / "logo.png", optimize=True)
+    logo(True).save(out / "logo-sealed.png", optimize=True)      # (past the half the seal is stamped)
     big("fedokawaii", p["text"]).save(out / "starting.png", optimize=True)
     big("shutting down", p["text"]).save(out / "stopping.png", optimize=True)
     big("restarting", p["text"]).save(out / "restarting.png", optimize=True)

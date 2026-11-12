@@ -6,7 +6,7 @@
 
 Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here reads the clock):
     OUTDIR/console/sumi-console.psf   Sumi UI ×2 (design system §2: the installer's screens) as a
-        Linux console font, a 14 × 28 cell, with our icons, the skull as a crest of 1-bit tiles and
+        Linux console font, a 14 × 28 cell, with our icons, the logo as a crest of 1-bit tiles and
         the screens' own tiles in the Private Use Area
     OUTDIR/console/glyphs.py          the names of those tiles, the palette's roles, for iso/screens/
     OUTDIR/grub/…                     the boot menu's theme: shiro, the castle at night (the lock's map) dimmed behind
@@ -31,6 +31,9 @@ spec = importlib.util.spec_from_file_location("themes", ROOT / "tools/build-them
 themes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(themes)
 P = themes.P["dark"]
+spec = importlib.util.spec_from_file_location("logo", ROOT / "tools/build-logo.py")
+LOGO = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(LOGO)
 FONT = ROOT / "configs/setup/fonts/SumiUI.ttf"
 SCENE = ROOT / "configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png"  # the castle at night, 640 × 360
 CELL_W, CELL_H = 14, 28           # Sumi UI's fixed 7 px letter on its 14 px em, twice
@@ -170,20 +173,22 @@ def tanuki():
 
 
 def crest():
-    """The splash's skull as the console can hold it, one ink: art/icons.txt's @skull (the bar's, the prompt's) with each
-    pixel a 14 px square, centred on the tiles."""
-    text = (ROOT / "art/icons.txt").read_text(encoding="utf-8")
-    rows = re.split(r"\n@skull[^\n]*\n", text, maxsplit=1)[1].split("\n\n", 1)[0].split("\n")
-    k = 14
+    """The splash's logo as the console can hold it: art/logo.txt, each cell a 22 px square, centred across the tiles; the
+    label is the ground (it is near the ground's ink), the frame one picture, the red seal another (its own tiles,
+    drawn in the accent)."""
+    rows = LOGO.grid()
+    x0, y0, x1, y1 = LOGO.bbox(rows)
+    k = 22
     w, h = CREST_COLS * CELL_W, CREST_ROWS * CELL_H
-    ox, oy = (w - len(rows[0]) * k) // 2, (h - len(rows) * k) // 2
-    im = Image.new("1", (w, h), 0)
-    d = ImageDraw.Draw(im)
-    for y, row in enumerate(rows):
-        for x, c in enumerate(row):
-            if c == "#":
-                d.rectangle([ox + x * k, oy + y * k, ox + x * k + k - 1, oy + y * k + k - 1], fill=1)
-    return im
+    ox, oy = (w - (x1 - x0) * k) // 2, 0      # (on the tiles' top: the 10 px left over go under it, air over our name)
+    ink, seal = Image.new("1", (w, h), 0), Image.new("1", (w, h), 0)
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            im = {"#": ink, "r": seal}.get(rows[y][x])
+            if im:
+                px, py = ox + (x - x0) * k, oy + (y - y0) * k
+                ImageDraw.Draw(im).rectangle([px, py, px + k - 1, py + k - 1], fill=1)
+    return ink, seal
 
 
 def console(out):
@@ -210,9 +215,15 @@ def console(out):
 
     for name in ICONS:
         add(name, tiles(icon(name), 2, 1))
-    # the skull: a tile once however often it comes, an empty one the space
-    seen, line = {}, []
-    for t in tiles(crest(), CREST_COLS, CREST_ROWS):
+    # the logo: a tile once however often it comes, an empty one the space; the seal's tiles share none with the frame
+    seen, line, sealed = {}, [], []
+    ink, seal = crest()
+    for t, r in zip(tiles(ink, CREST_COLS, CREST_ROWS), tiles(seal, CREST_COLS, CREST_ROWS)):
+        if r.getbbox() is not None:
+            if t.getbbox() is not None:
+                sys.exit("build-iso-art: the seal shares a tile with the frame")
+            t = r
+            sealed.append(len(line))
         key = t.tobytes()
         if t.getbbox() is None:
             line.append(" ")
@@ -223,6 +234,7 @@ def console(out):
             next_cp += 1
         line.append(chr(seen[key]))
     names["crest"] = "".join(line)
+    names["crest_seal"] = "".join(line[i] for i in sealed)
     # the meter (design system §7): segments, a cell each — solid, and hollow for what is to come
     add("seg_on", [icon("read", 1)])
     add("seg_off", [icon("read-off", 1)])

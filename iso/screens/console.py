@@ -176,11 +176,17 @@ class Screen:
         return (CREST_ROWS if self.rows >= CREST_ROWS + 15 else 0) + 2
 
     def crest(self, row):
-        """The head of the splash, in the one ink a cell has, centred, and our name under it."""
+        """The logo, the splash's head: the frame strong, the seal red (a cell has one ink), centred, our name under it."""
         if self.head > 2:
             col = (self.cols - CREST_COLS) // 2
             for r in range(CREST_ROWS):
-                self.at(row, col, G["crest"][r * CREST_COLS:(r + 1) * CREST_COLS], STRONG)
+                out, ink = "", STRONG
+                for ch in G["crest"][r * CREST_COLS:(r + 1) * CREST_COLS]:   # (an ink's change alone: a page redraws on every key)
+                    want = ACCENT if ch in G["crest_seal"] else STRONG
+                    if want != ink:
+                        out, ink = out + sgr(want), want
+                    out += ch
+                self.at(row, col, out, STRONG)
                 row += 1
         name = " ".join("fedokawaii")     # (tracked, an odd count of cells: on the head's axis)
         self.at(row, (self.cols - len(name)) // 2, name, MUTED)
