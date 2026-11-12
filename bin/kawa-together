@@ -224,7 +224,7 @@ rows() {
   [[ -n $name ]] || j="first choose your name"
   [[ -n $room ]] || j="first choose a room"
   [[ -n $server ]] || j="first choose a server"
-  line join "$ICON_TORII" join "$j"
+  line join "$ICON_KAKEJIKU" join "$j"
   if is_public "$server"; then line server "$ICON_LINK" server "$server · public"
   else line server "$ICON_LINK" server "${server:-—}"; fi
   line room "$ICON_DOOR" room "${room:-—}"

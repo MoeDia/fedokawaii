@@ -610,7 +610,7 @@ pull() {   # git pull, then the update from the clone, repair if verify still fi
   case $rc in 0) res=ok ;; 3) res=checks ;; *) res=failed ;; esac
   printf '%s %s %s\n' "$(date +%s)" "$res" "$(git -C "$COPY" rev-parse --short HEAD 2>/dev/null)" >"$PULL_REC"
   f=normal; ((rc == 0)) || f=critical
-  notify-send -a desktop -u "$f" -- "${ICON_TORII:-·}  fedokawaii pull" \
+  notify-send -a desktop -u "$f" -- "${ICON_KAKEJIKU:-·}  fedokawaii pull" \
     "$(case $res in ok) echo "up to date with GitHub — every check passed" ;; checks) echo "updated; something still needs you — fedokawaii verify" ;;
        *) echo "stopped — the log: ${PULL_LOG/#$HOME/\~}" ;; esac)" 2>/dev/null || true
   return "$rc"
@@ -775,7 +775,7 @@ held_count() { local n; n=$(holds | grep -c .) && ((n)) && echo "$n"; return 0; 
 icon_of() {   # icon_of ACTION → its row's icon (a job window's heading)
   local s a g l m
   while IFS=$'\t' read -r s a g l m; do [[ $a == "$1" ]] && { printf '%s' "$g"; return 0; }; done < <(rows)
-  printf '%s' "${ICON_TORII:-·}"
+  printf '%s' "${ICON_KAKEJIKU:-·}"
 }
 # the tab the menu shows (a file of its own: fzf's bindings and its reloads read it); a menu
 # starts on the first
@@ -1129,9 +1129,9 @@ job_window() {   # job_window ACTION — the dialog (one at a time), or a notice
   kawa-term --float --once system-job --dialog "system · $1" 100x27 -- "$0" --job-run "$1"; rc=$?
   case $rc in
     0) ;;
-    3) notify-send -a desktop -- "${ICON_TORII:-·}  upkeep" "a job of the system menu is running in its window — it stays open until it ends" ;;
-    1) notify-send -a desktop -u critical -- "${ICON_TORII:-·}  upkeep" "the terminal server is not running — fedokawaii repair puts it back" ;;
-    *) notify-send -a desktop -u critical -- "${ICON_TORII:-·}  upkeep" "the job's window could not open (kawa-term --float: $rc) — fedokawaii repair puts it back" ;;
+    3) notify-send -a desktop -- "${ICON_KAKEJIKU:-·}  upkeep" "a job of the system menu is running in its window — it stays open until it ends" ;;
+    1) notify-send -a desktop -u critical -- "${ICON_KAKEJIKU:-·}  upkeep" "the terminal server is not running — fedokawaii repair puts it back" ;;
+    *) notify-send -a desktop -u critical -- "${ICON_KAKEJIKU:-·}  upkeep" "the job's window could not open (kawa-term --float: $rc) — fedokawaii repair puts it back" ;;
   esac
   return "$rc"
 }

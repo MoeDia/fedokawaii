@@ -33,14 +33,14 @@ eq "$(fz_rows | grep '^info')" "$(python3 -I -c "$LINES" "$K")"
 has "$(fz_rows)" "info		Super+1…3	"
 case_ "every part under its icon and name: what follows a colon or is in brackets at the heading's end"
 eq "$(fz_rows | grep -vc -e '^part	' -e '^info	')" 0 "nothing but parts and info rows (the panel spaces its parts)"
-eq "$(fz_rows | head -n1)" "part	$ICON_TORII_SMALL	launch	" "the sheet starts with its first heading"
+eq "$(fz_rows | head -n1)" "part	$ICON_KAKEJIKU_SMALL	launch	" "the sheet starts with its first heading"
 has "$(fz_rows)" "part	$ICON_CAMERA	screenshots	clipboard + ~/captures"
 has "$(fz_rows)" "part	$ICON_DRIVE	drives	USB sticks, disks, SD cards"
 has "$(fz_rows)" "part	$ICON_SPEAKER	sound, music, monitor	"
 eq "$(fz_rows | grep -c '^part')" "$(grep -c '^─' "$K")"
 case_ "each part's icon follows the first word of its name: launch the small torii, screenshots the camera, windows the window, workspaces the tile, sound the speaker, terminal the terminal, drives the drive, session the power icon, drawing the brush — the sheet's own nine, in order (yazi's keys are its own sheet's)"
 eq "$(fz_rows | grep '^part' | cut -f2 | tr '\n' ' ')" \
-  "$ICON_TORII_SMALL $ICON_CAMERA $ICON_WINDOW $ICON_TILE $ICON_SPEAKER $ICON_TERMINAL $ICON_DRIVE $ICON_POWER " \
+  "$ICON_KAKEJIKU_SMALL $ICON_CAMERA $ICON_WINDOW $ICON_TILE $ICON_SPEAKER $ICON_TERMINAL $ICON_DRIVE $ICON_POWER " \
   "launch, screenshots, windows, workspaces, sound, terminal, drives, session"
 eq "$(fz_rows | grep '^part' | cut -f2 | sort -u | wc -l)" 8 "no two parts share an icon"
 case_ "a part of your own: the keycap"

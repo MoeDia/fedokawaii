@@ -31,7 +31,7 @@ export LC_ALL=C.UTF-8                            # (a column a character)
 # press, the one that closes it too)
 part_icon() {
   case ${1%%[^a-z-]*} in
-    launch) K=$ICON_TORII_SMALL ;; screenshots) K=$ICON_CAMERA ;; windows) K=$ICON_WINDOW ;; workspaces) K=$ICON_TILE ;;
+    launch) K=$ICON_KAKEJIKU_SMALL ;; screenshots) K=$ICON_CAMERA ;; windows) K=$ICON_WINDOW ;; workspaces) K=$ICON_TILE ;;
     sound) K=$ICON_SPEAKER ;; terminal) K=$ICON_TERMINAL ;; files|yazi) K=$ICON_FOLDER ;; drives) K=$ICON_DRIVE ;;
     session) K=$ICON_POWER ;;
     nvim) K=$ICON_CODE ;; lazygit) K=$ICON_BRANCH ;; btop) K=$ICON_CPU ;; wiremix) K=$ICON_SLIDERS ;;

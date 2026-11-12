@@ -91,7 +91,7 @@ rows() {   # rows main|snaps W — WHAT<TAB>ROW a line
   local k a b c s w=$2
   if [[ $1 == main ]]; then
     s=$(state)
-    printf '%s\t%s\n' enter "$(screen_row "$ICON_TORII_SMALL" enter "$(state_word "$s")" "$w")"
+    printf '%s\t%s\n' enter "$(screen_row "$ICON_KAKEJIKU_SMALL" enter "$(state_word "$s")" "$w")"
     printf '%s\t%s\n' bottles "$(screen_row "$ICON_TOKKURI" bottles "" "$w")"
     [[ $s != off ]] && printf '%s\t%s\n' close "$(screen_row "$ICON_DOOR" close "" "$w")"
     printf '%s\t%s\n' snapshot "$(screen_row "$ICON_CAMERA" "snapshot now" "" "$w")"

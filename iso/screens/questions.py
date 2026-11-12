@@ -424,7 +424,7 @@ class Form:
         s = self.s
         s.clear()
         s.crest(self.top)
-        s.heading(self.top + s.head, "torii-small", "a new home")
+        s.heading(self.top + s.head, "kakejiku-small", "a new home")
         for i in range(len(self.rows)):
             self.draw_row(i, i == self.cur)
         self.draw_go(self.cur == len(self.rows))

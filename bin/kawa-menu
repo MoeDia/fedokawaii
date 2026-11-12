@@ -16,7 +16,7 @@
 #               lit while it is open; otherwise in the middle of the screen
 #   --middle    with --drop: from the bar's middle, where the date is — whether a click or a
 #               key opened it (the calendar, the timer)
-#   --launcher  the launcher itself (the panel's: the torii and Super+Space), in the middle
+#   --launcher  the launcher itself (the panel's: the hanging scroll and Super+Space), in the middle
 #               of the screen — open, or closed when it is open
 #   --calc      the calculator (the panel's: "Calculator" in the launcher, kawa-calc), the same
 #   --title     a quiet line above the list

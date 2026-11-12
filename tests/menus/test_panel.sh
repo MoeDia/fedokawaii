@@ -327,7 +327,7 @@ eq "$(py 'fresh(); names = [i.name for i in p.items if i.kind == "row"]; print(m
 eq "$(py 'fresh(); print({i.vcol for i in p.items if i.kind == "row"}, 17 + kp.INNER - kp.RIGHT_IN - kp.QUICK_MARKS - kp.GAP)')" "{331} 331" "the values one column, right-aligned, whatever the row's marks"
 eq "$(py 'fresh(); raw = {r[0]: r[3] for _, g in kp.quick_rows(kp.parse_state(STATE)) for r in g}; print(all(p.item(k).value == v for k, v in raw.items()))')" True "the usual states are shown whole, as the machine says them"
 case_ "the icons by name, from icons.sh (none hard-coded): the launcher's and the level display's own, all there"
-eq "$(py 'i = kp.icons(); need = ["torii_small", "calc", "window"] + [f"bri_{n}" for n in range(5)] + [f"vol_{n}" for n in range(5)] + ["vol_mute"]; print(len(i) > 40, sorted(k for k in need if k not in i))')" "True []"
+eq "$(py 'i = kp.icons(); need = ["kakejiku_small", "calc", "window"] + [f"bri_{n}" for n in range(5)] + [f"vol_{n}" for n in range(5)] + ["vol_mute"]; print(len(i) > 40, sorted(k for k in need if k not in i))')" "True []"
 
 # ── opening and closing ───────────────────────────────────────────────────────────────
 case_ "its key opens it: it shows, the bar's cat lights, the state is read"
@@ -399,7 +399,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the torii's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[('torii_small', 'launcher', 17, 17)] (410, 302) (411, 306) []" "its heading the small torii; always ten rows tall: 17 + 28 + the line typed on (20) + 20 + 200 + 17 = 302"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[('kakejiku_small', 'launcher', 17, 17)] (410, 302) (411, 306) []" "its heading the small hanging scroll; always ten rows tall: 17 + 28 + the line typed on (20) + 20 + 200 + 17 = 302"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the torii clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \

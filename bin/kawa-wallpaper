@@ -594,7 +594,7 @@ rows() {   # every choice for this theme: "CHOICE<TAB>KEY<TAB>ROW" (KEY: the pre
       source_of "pack:$name" || continue
       if [[ pack:$name == "$dflt" ]]; then
         p=default; [[ $cur == default ]] && p="current · default"
-        printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_TORII" "$name" "$p" "$W")"
+        printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_KAKEJIKU" "$name" "$p" "$W")"
         continue
       fi
       p=""; [[ ${L_PAIR[$name]} != - ]] && p=$ICON_THEME

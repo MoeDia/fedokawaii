@@ -1798,7 +1798,7 @@ class App:
                 ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
                 ("b", "STAR", "badges", f"{sum(1 for b in self.badges() if b[1] >= b[2])} of {len(self.badges())}"),
                 ("m", "SPROUT", "concept map", ""),
-                ("f", "TORII", "first tour", "seen" if self.gs["toured"] else ""),
+                ("f", "KAKEJIKU", "first tour", "seen" if self.gs["toured"] else ""),
                 ("h", "PAGES", "handbook", self.gs["chapter"])]
 
     def go_home(self):
@@ -2391,7 +2391,7 @@ class App:
             self.press = 0
         value = f"{i + 1} of {n}"
         rule = w - 3 - cols("first tour") - 1 - cols(value) - 1
-        head = [(self.icon("TORII"), ACCENT_TEXT), ("  ", ""), ("first tour", STRONG)]
+        head = [(self.icon("KAKEJIKU"), ACCENT_TEXT), ("  ", ""), ("first tour", STRONG)]
         if rule >= 1:
             head += [(" ", ""), ("─" * rule, EDGE2), (" ", ""), (value, MUTED)]
         lines[1] = margin + ansi(head)

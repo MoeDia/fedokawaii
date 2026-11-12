@@ -108,7 +108,7 @@ MODES = ("quick", "sound", "brightness")
 MARKS = {"quick": os.path.join(RUN, "kawa-panel.open"),
          "sound": os.path.join(RUN, "kawa-panel-sound.open"),
          "brightness": os.path.join(RUN, "kawa-panel-brightness.open"),
-         "launcher": os.path.join(RUN, "kawa-launcher.open")}   # (the torii's)
+         "launcher": os.path.join(RUN, "kawa-launcher.open")}   # (the scroll's)
 MARK = MARKS["quick"]
 POKE = {"quick": 15, "sound": 16, "brightness": 14, "launcher": 20}  # the bar's module told (SIGRTMIN+N)
 # where each hangs, 8 px under the bar. Opened by a click on the bar: centred under the
@@ -551,7 +551,7 @@ def snap(now, d):
 # ── keys drawn as keycaps (§4): a chord's caps side by side, 2 px apart ────────────────────
 # A sheet writes its keys as words ("Super+Shift+E", "Ctrl+C / X / V", "g g / G", "1 to 9"): each
 # chord becomes caps, the words between ("/", "or", "to", "then", "·") stay words; a line with
-# any other word ("the wheel", "a click on a tab") is words alone. Super is the torii, Shift its arrow.
+# any other word ("the wheel", "a click on a tab") is words alone. Super is the hanging scroll, Shift its arrow.
 CAP_WORDS = {"super": "@key-super", "shift": "@key-shift", "ctrl": "ctrl", "alt": "alt", "tab": "tab", "esc": "esc",
              "escape": "esc", "enter": "enter", "return": "enter", "space": "space", "print": "print",
              "backspace": "bksp", "delete": "del", "left": "←", "right": "→", "up": "↑", "down": "↓", "end": "end", "home": "home"}
@@ -1289,8 +1289,8 @@ def layout(s, mode="quick"):
             "menu": layout_menu}[mode](s)
 
 
-# ── the launcher (the torii, Super+Space) ─────────────────────────────────────────────────
-# A menu of its own kind: under its heading (the torii, launcher) the line you type on, then — while what
+# ── the launcher (the hanging scroll, Super+Space) ─────────────────────────────────────────────────
+# A menu of its own kind: under its heading (the small scroll, launcher) the line you type on, then — while what
 # you typed is a sum, a percentage or a conversion — its answer, worked out as you type (qalc,
 # one for the session's panel: the calculator's own), then the programs it finds, best first:
 # a name that starts with it, a word of the name that does, a name that holds it, what the
@@ -1300,7 +1300,7 @@ def layout(s, mode="quick"):
 # of the desktop's pixel icons (X-Fedokawaii-Icon: its name in art/icons.txt) for a program in a
 # terminal — a game with none at 16 px: the gamepad; a window's for any other; the answer's row, the calculator's. Enter (or a click) starts it — the answer's
 # row copies the answer (a notice says so, with it) — and text that finds nothing runs as a
-# command when its first word is one. The same key or the torii again closes it, as every
+# command when its first word is one. The same key or the scroll again closes it, as every
 # panel; it opens in the middle of the screen, its size fixed while you type.
 APP_ICON = 16                        # an entry's icon: an app's own, at its native 16 px, centred in the row
 LAUNCH_ROWS = 10
@@ -1375,7 +1375,7 @@ def layout_launcher(m):
     x0 = BORDER + PAD
     w = INNER
     y = x0
-    heads = [("torii_small", "launcher", x0, y)]
+    heads = [("kakejiku_small", "launcher", x0, y)]
     y += HEAD_H
     marks = [("input", x0, y, w, KEY_H, "", m.query, "")]
     y += KEY_H + SECTION

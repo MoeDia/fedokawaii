@@ -10,7 +10,7 @@
 # beside words an icon sits as the letters do, at 14 px, 28 px, 42 px…:
 #   12 × 12   beside words (on the em's rows 1–12)
 #   14 × 14   alone: where no words follow (the layouts, a tile's picture) — the em's rows
-#   16 × 16   the bar's two emblems: the torii, the stamp (its face: a picture, 18 × 18)
+#   16 × 16   the two emblems: the hanging scroll (kakejiku), the stamp (its face: a picture, 18 × 18)
 #   18 × 12   the wide ones: the volume's ladder, the cassette
 #
 # tools/build-icons.py turns this file into
@@ -22,23 +22,23 @@
 #   configs/home/.config/fedokawaii/icons.sh            ICON_<NAME> variables for the scripts
 # Append new icons at the end: inserting one in the middle renumbers the ones after it.
 
-@torii adv=16 x=0
-##............##
-################
+@kakejiku adv=16 x=0
+.......##.......
+......#..#......
 .##############.
-...##..##..##...
-...##..##..##...
-################
-...##......##...
-...##......##...
-...##......##...
-...##......##...
-...##......##...
-...##......##...
-...##......##...
-...##......##...
-...##......##...
-..####....####..
+..#..........#..
+..#.########.#..
+..#..........#..
+..#..#####...#..
+..#..........#..
+..#..######..#..
+..#..........#..
+..#...####...#..
+..#..........#..
+..#..........#..
+.##############.
+....#......#....
+....#......#....
 
 @tile
 ##############
@@ -1335,19 +1335,19 @@
 ...######...
 ..########..
 
-# the prompt's mark (the terminal's torii line): the torii at the height of the words beside
-# it, so the line under it (❯ and what you type) has the air every line has
-@torii-small
-##........##
-############
+# the hanging scroll small (S109.2c: the torii's place, beside words: the launcher's heading,
+# the help's launch part, the desktop's notices) — 12 × 10 as the mark it replaces
+@kakejiku-small
+.....##.....
 .##########.
-..#..##..#..
-############
 ..#......#..
+..#.####.#..
 ..#......#..
+..#.###..#..
 ..#......#..
-..#......#..
-..#......#..
+..#..###.#..
+.##########.
+...#....#...
 
 # a meter's square (the level display, kawa-osd): quick settings' own — 14 × 10 on a 16 px
 # pitch, its foot on the baseline, so on a 20 px row it stands where the panel draws it;

@@ -318,18 +318,19 @@
 .#.....
 
 # the keys as every keycap shows them (kawa-panel's @key-super, @key-shift: panel-art.txt), for
-# the text that names them (the critical notice's dismiss): Super the torii, Shift its hollow
-# arrow, on the capitals' rows
+# the text that names them (the critical notice's dismiss): Super the hanging scroll (S109.2c; at
+# the torii's code point, which the notices' text already carries), Shift its hollow arrow, on the
+# capitals' rows
 = ⛩ ui 3
-#....#.
+..##...
 ######.
+.#..#..
 .####..
 .#..#..
+.#..#..
+.#..#..
+.#..#..
 ######.
-.#..#..
-.#..#..
-.#..#..
-.#..#..
 .#..#..
 
 = ⇧ ui 3
