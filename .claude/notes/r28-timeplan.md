@@ -1,5 +1,11 @@
-SHOTS READY 7
-FINAL REPORT re-posted Thu 12 Nov 07:13 (S107.3): waiting for S-CLOSE
+SHOTS READY 8
+FINAL REPORT re-posted Fri 13 Nov 00:52 (S110.4): waiting for S-CLOSE
+
+## Release proof S110.4 (r28-s110d, Fri 13 Nov)
+- Two builds of 30353c9a byte-identical: sha256 978dec1eedf052aa93e3c2b174577281dbefada87b15179f4a7e47b843b40be9 (1777139712 B).
+- That file installed in a clean VM (r27-iso-s66c2): verify exit 0, 278 checks passed, 0 unknown boot lines, RUN-EXIT 0 (00:46).
+- Shots: img/hi/s110-splash.png (S109.1 logo on the splash), s110-fetch-dark.png, s110-fetch-light.png (fetch draws the logo, no oni).
+- Not re-tagged: v2026.11.11 stays as below; the proven ISO is ~/VM/iso/s110d/1/.
 
 
 # Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56)
