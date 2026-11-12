@@ -1655,7 +1655,7 @@ walks along it from left to right.
 | 12 | **volume** | the speaker, its waves showing the level (none at 0, then one to four as it rises), and the number; *off* with the speaker crossed out (as the level display says) | the sound panel, right under it (§8.1): the volume, mute, the outputs and inputs · right: mute · scroll: ±2 % |
 | 13 | **brightness** | a sun from the desktop's Sumi Icons and the monitor's brightness in percent (`☼ 70%`). The sun grows with the level in five steps, as the speaker's waves do: a hollow disc when dim, then fuller, up to the whole sun with its rays when bright; there only while a monitor answers over DDC/CI (§8.1) | the brightness slider, right under it (§8.1) · scroll: ±10 %, as **Super+]** / **Super+[** |
 | 14 | **weather** | the sky's icon and the temperature now (`☼ 31°`) where you are (`NIGHT_LIGHT`'s place, from Open-Meteo); point at it for the city and the sky in words — and, once the reading is over an hour old, how old and why (`offline · 3 h old`) | the week, dropping down under it: 天 and your city, then today and the six days after it — the sky, the weekday, how the day feels and its mean temperature (below) |
-| 15 | **the skull** | quick settings' button: a small pixel skull, the same one that starts your prompt; it turns vermilion while quick settings are open | quick settings |
+| 15 | **the skull** | quick settings' button: a small pixel skull; it turns vermilion while quick settings are open | quick settings |
 
 There is no tray: the few programs that would put an icon there either have a place of their
 own on the bar or a key. How busy the processor is shows in btop (a click on
@@ -3099,7 +3099,7 @@ yourself — do not paste — and look at what comes back.
 
 ## 11.1 Terminal, shell and console: five words
 
-Press **Super+Return**. A window opens with a line of text across the top and a `›` below it,
+Press **Super+Return**. A window opens with a line of text across the top and a `$` below it,
 the cursor waiting: a terminal. Five words describe what you are looking at, and they are often
 mixed up:
 
@@ -3121,7 +3121,7 @@ $ tty            # in a foot window
 *(for example; on a text console it prints `/dev/tty2`)*
 
 `tty` names the terminal device you are typing into: a PTY, as this is a window. In this book
-a command is written after `$ `; on your screen you type it after `›`. Do not type the `$`.
+a command is written after `$ `, as your screen shows it too. Do not type the `$`.
 
 > **On Windows.** Windows Terminal is the window and PowerShell the shell inside it — the same
 > split as foot and bash here. The console, full-screen text with no windows at all, has no
@@ -3173,24 +3173,27 @@ The rest of the shell's words you will meet bit by bit; each is explained in ch.
 ## 11.3 The prompt
 
 You met the **prompt** at the console (§4.3): the text the shell prints when it is
-ready for your next command. In a terminal on the desktop it is one quiet line — a few words
-in the terminal's own ink, one accent — and you type right after it.
+ready for your next command. In a terminal on the desktop it is two lines joined by a small
+bevelled gold corner: where you are on the first, the `$` and what you type on the second.
 
-Three prompts, and what each says. **In your home**, in a new terminal:
+Three prompts, and what each says (the corner, drawn in gold on screen, is `┏ ┗` here). **In
+your home**, in a new terminal:
 
 ```text
-☠  ~  › 
+┏ ~
+┗ $ 
 ```
 
-The skull starts the line (the same small pixel skull as the bar's quick-settings mark);
-`~` is the folder you are in; `›` is where you type. An empty line sets each entry apart
-from the output above it — except in a window under 10 rows high (the spiral's smallest
-tiles), where every row is needed for what you type.
+`~` is the folder you are in; `$` is where you type. As root (after `sudo -i`) the `$`
+becomes `#` by itself: a reminder that every command now runs with full power. An empty line
+sets each entry apart from the output above it — except in a window under 10 rows high (the
+spiral's smallest tiles), where every row is needed for what you type.
 
 **After a command that failed**, in `~/dojo/practice`:
 
 ```text
-☠  dojo/practice  1  › 
+┏ dojo/practice  1
+┗ $ 
 ```
 
 The exit status, `1`, stands in the accent beside the folder: the last command failed. After
@@ -3200,38 +3203,40 @@ changes nothing.
 **In a git repository with changes**, after a command that took 4.2 seconds and succeeded:
 
 ```text
-☠  dojo/site  ⑂ main*  4.2s  › 
+┏ dojo/site  on main +2 ~1  4.2s
+┗ $ 
 ```
 
-You are in `site`, inside `dojo`; on the branch `main`, and the `*` says something in it is
-not committed yet (git is ch. 41); the command took 4.2 s.
+You are in `site`, inside `dojo`; on the branch `main`, with two changes staged (`+2`) and
+one changed but not staged (`~1`; `?1` would be a new file git does not track yet — git is
+ch. 41); the command took 4.2 s.
 
 <!-- fig:terminal | A real terminal: the prompt per command — an ordinary command, one that failed with its code, and one in a git repository with changes — fetch, and ls. -->
 
 | Part | Shows |
 |---|---|
-| skull | where a command line starts, in the accent |
+| the corner | joins the two lines of one prompt: gold, lit on its outer edge, shaded on its inner one |
 | folder | the one you are in, after the one above it (`dojo/site`; at home `~`, at the root `/`) — the whole path is the window's title, on the bar |
-| git | the branch mark, the branch, and `*` when anything is not committed — one `git status` call, parsed in bash |
+| git | `on` and the branch, then the counts: `+` staged, `~` changed, `?` untracked — one `git status` call, parsed in bash |
 | the outcome | the exit code in the accent when it failed; the time it took when that was 3 s or more (`4.2s`, `1m05s`) |
 | jobs | `jobs 1` while a program waits in the background (§26.3) |
-| `›` | the chevron you type after — the same one the desktop's list windows (the clipboard, the wallpapers, the system's control) show |
+| `$` / `#` | where you type: `$` for you, `#` for root, a pixel sign drawn twice its size in the accent |
 
-Two colours in the whole line: the terminal's own ink for the words and `›`, and one muted
-accent (a soft vermilion in the dark theme, a deep lacquer brown in the light) for the skull
-and a failure's code; both follow the theme. The skull, the branch mark and `›` are the
-desktop's own pixel icons, two cells wide, so each carries a space of its own after it and
+The folder is in the terminal's own ink; `on`, the counts and the time in a muted one; the
+branch and a failure's code in a soft vermilion (a deep lacquer brown in the light theme); all
+follow the theme. The corner is a small picture the terminal draws (a sixel image), the `$` the
+desktop's own pixel sign, two cells wide, so it carries a space of its own after it and
 nothing touches it. Outside a git repository the prompt runs entirely inside bash — it starts
 no process to draw itself.
 
 ### At every width
 
 A terminal is as wide as the place the tiling gives it, and that changes whenever a window
-opens or closes beside it (§7.1). The line stays one line and ends a column short of the edge;
-when it would not, it gives up, in this order and only as far as it must: the time the
-command took, the branch, the folder above, and at last the folder's own end. The ›
-and the code — how the last command went — are never given up. Once its command runs, an entry
-keeps its line as it was, so the history above reads as a column of them. Lines already
+opens or closes beside it (§7.1). The first line stays one line and ends a column short of the
+edge; when it would not, it gives up, in this order and only as far as it must: the time the
+command took, the jobs, the counts, the branch, the folder above, and at last the folder's own
+end. The `$` and the code — how the last command went — are never given up. Once its command
+runs, an entry keeps its two lines as they were, so the history above reads as a column of them. Lines already
 printed are the terminal's: when a window narrows, foot re-wraps what is above the prompt to
 the new width, and joins it again when the window widens.
 

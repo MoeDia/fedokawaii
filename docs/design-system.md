@@ -591,16 +591,19 @@ content, inside its margin of one cell:
   opening unrolls in the window (§11): its rows come from the top behind a rod (`▂` in `select`, a row wide, in the
   characters' grain), any key ending it at once. Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
-- **The prompt**: one line of words on the terminal's own ground,
-  no blocks, no papers, no fills: the skull, the folder (the one above it too), the branch and its changes, a failure's
-  code, the time of a command of 3 s or more, the background jobs, then `›`, a space and what you type, the caret on
-  the same line. The skull is the bar's quick-settings mark (§8, `art/icons.txt` @skull: 16 × 16, two cells, the
-  capitals' middle). Two colours in the whole line: the terminal's own ink for every word and the `›`
-  (11.8 : 1 dark, 12.2 : 1 light); one muted accent, foot's 26 (`text_on_select`, the vermilion made words: 8.9 and
-  7.1 : 1) for the skull and a failure's code — words want 7 : 1 (`tools/contrast.py`), which the muted ink and the
-  plain vermilion miss in the light. Two spaces between the parts. A text console: `#`
-  and `>`, red the accent, white the rest. A narrow window gives up the time, the jobs, the branch, the folder above,
-  then the folder's end (`configs/home/.bashrc.d/` draws it).
+- **The prompt** (S109.4, 12 Nov 2026): two lines on the terminal's own ground, joined by a bevelled gold corner. Line
+  1: the folder (the one above it too) in the ink, then `on` (`muted`, foot's 21) and the branch bold in foot's 26
+  (`text_on_select`, the vermilion made words: 8.9 and 7.1 : 1), the counts `+staged ~changed ?untracked` in `muted`,
+  a failure's code in 26, the time of a command of 3 s or more and the background jobs in `muted`. Line 2: the
+  symbol, `$` for a user and `#` for root (by itself, EUID), 7 × 10 and 8 × 8 drawn 2× (`art/icons.txt`
+  @prompt-user, @prompt-root: two cells, the line's middle) in the accent (foot's 16), a space, what you type. The
+  corner takes both rows' first two cells: a sixel image (`tools/build-prompt-corner.py`; a glyph has one colour), a
+  2 px stroke (dark `e2b540`, light `b08a3a`), a 1 px highlight outside (`fbe6a0` / `e8c870`), a 1 px shadow inside
+  (`7a5a20` / `4a3612`); its top arm on row 1's capitals (rows 4–7), its bottom arm on the symbol's middle (rows
+  28–31 of the 40), each arm stopping 8 px before the symbol; drawn once both rows hold their text (text printed
+  over an image cuts it), the cursor saved and put back. Two spaces between the parts. A text console: no corner,
+  `$`/`#`, red the accent, white the rest; herdr (no sixel): the symbols, no corner. A narrow window gives up the
+  time, the jobs, the counts, the branch, the folder above, then the folder's end (`configs/home/.bashrc.d/` draws it).
 
 ## 8. The bar
 

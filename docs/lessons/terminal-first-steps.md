@@ -47,7 +47,7 @@ one line for the shell: a program's name first, then the words it is given
 the text the shell prints when it is ready for the next command
 ```
 
-The prompt starts with a small skull, then the folder you are in, then the › mark where you type. [[Enter]] sends the line. The program runs, prints its answer, and the prompt comes back.
+The prompt has two lines: the folder you are in, then the $ where you type. [[Enter]] sends the line. The program runs, prints its answer, and the prompt comes back.
 
 ```term home
 your own folder, /home/ and your name, written ~ for short

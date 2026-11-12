@@ -78,29 +78,26 @@ __kawa_glass() {
 unset -f __kawa_glass
 
 # ── prompt ──────────────────────────────────────────────────────────────────
-# One quiet line (the owner, S97, 11 Nov: "super simple and classy"): the bar's skull, the
-# folder, git, the caret — words on the terminal's own ground, no blocks, no fills:
+# Two lines joined by a bevelled gold corner (the owner, S109.4, 12 Nov; ref/prompt-bevel.png):
 #
-#   skull  dojo/fedokawaii  ⑂ main*  ›  ls          in foot
-#   skull  dojo/fedokawaii  ⑂ main*  2  4.2s  ›     it failed (exit 2, after 4.2 s)
+#   ┏ repos/fedokawaii  on main +2 ~1          the folder above and the folder, the branch
+#   ┗ $ git status                             the symbol and what you type
 #
-# Two colours in the whole line (S87.4, S97): the terminal's own ink for every word and the
-# caret (the neutral: 11.8 : 1 dark, 12.2 : 1 light); one muted accent, foot's 26 (the vermilion
-# made words: 8.9 : 1, 7.1 : 1), for the skull and a failure's code — words want 7 : 1 here
-# (tools/contrast.py), which the muted ink and the plain vermilion miss in the light.
-#
-#   skull    the bar's quick-settings mark (art/icons.txt @skull, 16 × 16, two cells): where
-#            a command line starts
-#   folder   the one you are in, after the one above it (~ at home, / at the root) — the whole
-#            path is the window's title, in the bar
-#   branch   in git: its mark, the branch, * when anything is not committed
-#   the code only when the command failed; the time when it took 3 s or more; "jobs 1" while
-#            a program waits in the background
-#   ›        the desktop's pixel chevron
+#   the corner  a sixel image in foot (tools/build-prompt-corner.py → prompt-corner.sh): a 2 px
+#               gold stroke, highlight outside, shadow inside, over the first two cells of both
+#               rows; its bottom arm on the symbol's middle, 8 px before it
+#   folder      the one you are in, after the one above it (~ at home, / at the root), the ink
+#   branch      "on" in the muted ink, the branch in the accent's words ink (26), bold; then the
+#               counts in muted: +staged ~changed ?untracked (each only when not 0)
+#   then        the code when the command failed (the accent), the time when it took 3 s or
+#               more and "jobs 1" while a program waits in the background (muted)
+#   symbol      $ for you, # for root (by itself: EUID) — 7 × 10 and 8 × 8 drawn 2× (art/icons.txt
+#               @prompt-user, @prompt-root), in the accent (16)
 # Two spaces between the parts. A narrow window gives up the time, then the jobs, then the
-# branch, then the folder above, then the folder's end. The line is the same once its
-# command has run, so the history above reads as a column of them. On a text console (no
-# foot) the same words: '#' for the skull, '>' for the ›, red the only colour.
+# counts, then the branch, then the folder above, then the folder's end. The lines stay the
+# same once their command has run (the corner drawn again), so the history reads as a column
+# of them. On a text console (no foot) the same words, no corner, '$'/'#', red the only colour;
+# under herdr (in foot, no sixel) the symbols without the corner.
 # Cost: pure bash outside git repositories (one git call inside); the timer is stamped by PS0
 # without a fork. A blank line separates each command's output from the next.
 __kawa_in_git() {                              # pure bash: no fork outside repositories
@@ -108,39 +105,48 @@ __kawa_in_git() {                              # pure bash: no fork outside repo
   while :; do [[ -e $d/.git ]] && return 0; [[ -z $d ]] && return 1; d=${d%/*}; done
 }
 
-# git: one porcelain-v2 call → the branch (__g_branch) and whether anything is not
-# committed (__g_dirty). bash's own read: ble.sh's handles signals while it waits — a
+# git: one porcelain-v2 call → the branch (__g_branch) and the counts (__g_dirty: "+2 ~1"). bash's own read: ble.sh's handles signals while it waits — a
 # window retiled while git answered then redrew the prompt from the middle of making it
 __kawa_git() {
-  local line
+  local line st=0 ch=0 un=0
   __g_branch='' __g_dirty=''
   while IFS= builtin read -r line; do
     case $line in
       '# branch.head '*) __g_branch=${line#\# branch.head } ;;
-      '1 '*|'2 '*|'u '*|'? '*) __g_dirty='*' ;;
+      '1 '*|'2 '*) [[ ${line:2:1} != . ]] && ((st++)); [[ ${line:3:1} != . ]] && ((ch++)) ;;
+      'u '*) ((ch++)) ;;
+      '? '*) ((un++)) ;;
     esac
   done < <(git --no-optional-locks status --porcelain=v2 --branch 2>/dev/null)
+  ((st)) && __g_dirty+=" +$st"; ((ch)) && __g_dirty+=" ~$ch"; ((un)) && __g_dirty+=" ?$un"
+  __g_dirty=${__g_dirty# }
   [[ $__g_branch == '(detached)' ]] && __g_branch=detached
   __g_branch=${__g_branch//[[:cntrl:]]/?}
   return 0
 }
 
-# the marks and inks: the desktop's pixel icons and the theme's colours in foot (a pixel
-# icon is two columns of ink: each carries a space for its second half); plain text and
-# the console's 16 colours elsewhere. Colours are raw escapes in \001…\002 (readline: zero
-# width); the line is kept in $__kawa_line and PS1 only *refers* to it, so a folder or a
-# branch named like $(command) is printed, never run.
+# the symbols and inks: the desktop's pixel symbols and the theme's colours in foot (a symbol
+# is two columns of ink: each carries a space for its second half), the corner a sixel image
+# by theme (chosen at each prompt: a theme switched since is followed) and by user; plain
+# text and the console's 16 colours elsewhere. Colours are raw escapes in \001…\002 (readline:
+# zero width); the lines are kept in $__kawa_line and PS1 only *refers* to it, so a folder or
+# a branch named like $(command) is printed, never run.
+__kawa_who=USER __i_sym='$'; ((EUID)) || __kawa_who=ROOT __i_sym='#'
+__kawa_cfg=${BASH_SOURCE[0]%/*}/../.config/fedokawaii
+__kawa_corner=0
 if [[ $TERM == foot* || -n $HERDR_ENV ]]; then   # herdr (Agents) runs inside foot: TERM xterm-256color
   # shellcheck source=/dev/null
-  . ~/.config/fedokawaii/icons.sh
-  __i_skull="$ICON_SKULL " __i_mark="$ICON_CHEVRON_RIGHT " __i_branch="$ICON_BRANCH  " __i_w=2 __i_bw=3
-  __c_a=$'\001\e[38;5;26m\002' __c_q=$'\001\e[39m\002'
+  . "$__kawa_cfg"/icons.sh
+  if ((EUID)); then __i_sym="$ICON_PROMPT_USER "; else __i_sym="$ICON_PROMPT_ROOT "; fi
+  __c_a=$'\001\e[38;5;26m\002' __c_q=$'\001\e[39m\002' __c_m=$'\001\e[38;5;21m\002'
+  __c_b=$'\001\e[1;38;5;26m\002' __c_s=$'\001\e[38;5;16m\002'
+  # shellcheck source=/dev/null
+  [[ -z $HERDR_ENV ]] && . "$__kawa_cfg"/prompt-corner.sh 2>/dev/null && __kawa_corner=2
 else
-  __i_skull='#' __i_mark='>' __i_branch='' __i_w=1 __i_bw=0
-  __c_a=$'\001\e[31m\002' __c_q=$'\001\e[37m\002'
+  __c_a=$'\001\e[31m\002' __c_q=$'\001\e[37m\002' __c_m=$__c_q __c_b=$'\001\e[1;31m\002' __c_s=$__c_a
 fi
 __c_off=$'\001\e[0m\002'
-__kawa_one=x __kawa_fresh=1 __kawa_j='\j' __kawa_line='' __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
+__kawa_one=x __kawa_fresh=1 __kawa_j='\j' __kawa_line='' __kawa_l1w=0 __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
 __kawa_ok=1 __kawa_rc=0 __kawa_took='' __kawa_jobs='' __kawa_place='' __kawa_above='' __g_branch='' __g_dirty=''
 # __kawa_t0: when the command being run started (PS0 stamps it; 0: no command since the
 # last prompt — a new window, or Enter on an empty line)
@@ -156,35 +162,45 @@ __kawa_w() {
   __w=$(( ${#1} + ${#wide} ))
 }
 
-# __kawa_layout → __kawa_line, from the pieces and $COLUMNS now: what does not fit goes
-# (the time, then the jobs, then the branch, then the folder above, then the folder's end), a
-# column kept free at the right
+# __kawa_layout → __kawa_line, from the pieces and $COLUMNS now: what does not fit on the
+# first line goes (the time, then the jobs, then the counts, then the branch, then the folder
+# above, then the folder's end), a column kept free at the right
 __kawa_layout() {
   if ((!__kawa_ran)) || [[ ${COLUMNS-} != +([0-9]) ]]; then __kawa_winsize || return 0; fi
   [[ ${LC_ALL-} == C.UTF-8 ]] || local LC_ALL=C.UTF-8
-  local c=$((COLUMNS - 1)) place=$__kawa_place above=$__kawa_above git='' code='' took=$__kawa_took jobs=$__kawa_jobs pw aw gw cw tw jw
-  [[ -n $__g_branch ]] && git=$__g_branch$__g_dirty
+  local c=$((COLUMNS - 1)) place=$__kawa_place above=$__kawa_above br=$__g_branch dirty=$__g_dirty code='' took=$__kawa_took jobs=$__kawa_jobs
+  local pw aw bw dw cw tw jw gap=2
   ((__kawa_ok)) || code=$__kawa_rc
-  __kawa_w "$place"; pw=$__w; __kawa_w "$above"; aw=$__w; __kawa_w "$git"; gw=$__w
-  ((gw)) && gw=$((gw + __i_bw))
+  __kawa_w "$place"; pw=$__w; __kawa_w "$above"; aw=$__w; __kawa_w "$br"; bw=$__w
+  ((bw)) && bw=$((bw + 5))                      # "  on " and the branch
+  dw=${#dirty}; ((dw && bw)) && dw=$((dw + 1)) || dw=0
   cw=${#code} tw=${#took} jw=${#jobs}
-  # the fixed part: the skull (two cells in foot, '#' on the console) and two spaces, then two
-  # spaces, the › (the same) and a space; each other part two spaces and its words
-  local fixed=$((2 * __i_w + 5)) gap=2
-  local extra=$(( (gw ? gw + gap : 0) + (cw ? cw + gap : 0) )) sw=0
-  ((sw = (tw ? tw + gap : 0) + (jw ? jw + gap : 0)))
-  if ((fixed + aw + pw + extra + sw > c && tw)); then took='' sw=$((sw - tw - gap)) tw=0; fi
-  if ((fixed + aw + pw + extra + sw > c && jw)); then jobs='' sw=$((sw - jw - gap)) jw=0; fi
-  if ((fixed + aw + pw + extra + sw > c && gw)); then extra=$((extra - gw - gap)) git=''; fi
-  ((fixed + aw + pw + extra + sw > c)) && above='' aw=0
-  while ((fixed + pw + extra + sw > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
-  # (the skull and a code in the accent, all else the quiet ink: one escape each way)
-  __kawa_line="$__c_a$__i_skull$__c_off  $__c_q$above$place"
-  [[ -n $git ]] && __kawa_line+="  $__i_branch$git"
-  [[ -n $code ]] && __kawa_line+="$__c_off  $__c_a$code$__c_off$__c_q"
+  ((cw)) && cw=$((cw + gap)); ((tw)) && tw=$((tw + gap)); ((jw)) && jw=$((jw + gap))
+  local fixed=$__kawa_corner
+  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && tw)); then took='' tw=0; fi
+  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && jw)); then jobs='' jw=0; fi
+  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && dw)); then dirty='' dw=0; fi
+  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && bw)); then br='' bw=0 dirty='' dw=0; fi
+  ((fixed + aw + pw + bw + dw + cw + tw + jw > c)) && above='' aw=0
+  while ((fixed + pw + bw + dw + cw + tw + jw > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
+  __kawa_l1w=$((fixed + aw + pw + bw + dw + cw + tw + jw))
+  local pad=''; ((__kawa_corner)) && pad='  '
+  __kawa_line="$pad$__c_q$above$place"
+  [[ -n $br ]] && __kawa_line+="  $__c_m""on $__c_b$br$__c_off"
+  [[ -n $dirty ]] && __kawa_line+=" $__c_m$dirty"
+  [[ -n $code ]] && __kawa_line+="  $__c_a$code"
+  [[ -n $took$jobs ]] && __kawa_line+="$__c_m"
   [[ -n $took ]] && __kawa_line+="  $took"
   [[ -n $jobs ]] && __kawa_line+="  $jobs"
-  __kawa_line+="  $__i_mark$__c_off "
+  # the second line: the symbol, then the corner drawn over both rows' first two cells, which
+  # already hold their spaces (text printed over an image would cut it): the cursor saved,
+  # one row up, the image, the cursor back
+  __kawa_line+="$__c_off"$'\n'"$pad$__c_s$__i_sym$__c_off "
+  if ((__kawa_corner)); then
+    local img=KAWA_CORNER_DARK_$__kawa_who
+    [[ $__kawa_cfg/current -ef $__kawa_cfg/themes/light ]] && img=KAWA_CORNER_LIGHT_$__kawa_who
+    __kawa_line+=$'\001\e7\e[A\r'"${!img}"$'\e8\002'
+  fi
   return 0
 }
 
@@ -317,6 +333,7 @@ __kawa_reflow() {
   local c=$COLUMNS ow=${_ble_app_winsize[0]:-0} proy=${_ble_prompt_ps1_data[4]:-0}
   local y=${_ble_canvas_y:-0} x=${_ble_canvas_x:-0} w rows=0 off
   local -a above=(); [[ -n $__kawa_gap ]] && above=(0)
+  above+=("$__kawa_l1w")                      # (the first line: the folder and the branch)
   ((c > 0 && ow > 0 && proy == ${#above[@]} && y >= proy && y < ${_ble_canvas_panel_height[0]:-0})) || return 1
   [[ -z ${_ble_prompt_rps1_shown-} ]] || return 1
   for w in "${above[@]}"; do rows=$((rows + (w > c ? (w + c - 1) / c : 1))); done

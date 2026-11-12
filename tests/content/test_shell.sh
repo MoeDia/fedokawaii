@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # tests/content/test_shell.sh — the shell (~/.bashrc.d/fedokawaii.sh and ble.sh's settings,
 # ~/.config/blesh/init.sh), read by a real bash in a terminal of its own (pty_run.py), as
-# Fedora's ~/.bashrc reads it. The prompt — one short line: the › green after a
-# command that went well, vermilion after one that failed (and its code, vermilion), the
-# folder after the one above it, the branch and * for changes, the time a slow command took,
-# the jobs waiting, then the › — in foot and on the text consoles, in a git repository and
-# in a folder named in Japanese. Then the aliases, what loads in which order (ble.sh first,
+# Fedora's ~/.bashrc reads it. The prompt — two lines joined by a gold corner (a sixel): the
+# folder after the one above it, "on" and the branch, the counts, a failure's code, the time a
+# slow command took, the jobs waiting; then the $ — in foot and on the text consoles, in a git
+# repository and in a folder named in Japanese. Then the aliases, what loads in which order (ble.sh first,
 # attached last), zoxide learning folders, and ble.sh's colours: the terminal's 16 only.
 # (ble.sh itself is not here: a stand-in records what the shell asks of it, and its
 # settings are read with stand-ins for its three commands.)
@@ -17,7 +16,7 @@ COLS=110
 
 home() {   # home — a fresh home: Fedora's ~/.bashrc, the shell's files, stand-ins for its tools
   sandbox
-  config .bashrc.d/fedokawaii.sh .config/readline/inputrc .config/blesh .config/fedokawaii/fzf.opts .config/bat
+  config .bashrc.d/fedokawaii.sh .config/fedokawaii/prompt-corner.sh .config/readline/inputrc .config/blesh .config/fedokawaii/fzf.opts .config/bat
   export INPUTRC=$HOME/.config/readline/inputrc   # (/etc/profile.d/fedokawaii-home.sh, on the machine)
   cat >"$HOME/.bashrc" <<'EOF'
 # .bashrc — Fedora's /etc/skel/.bashrc, as far as ~/.bashrc.d goes
@@ -73,69 +72,77 @@ nth() { sed -n "$1p" <<<"$H"; }
 home
 session foot true '(exit 3)' '' '__kawa_t0=$((__kawa_t0 - 4200000))' '__kawa_t0=$((__kawa_t0 - 125000000))' 'sleep 0'
 H=$(headers)
-# (each prompt as it reads: the line up to its ›, the › and its space, then what was typed)
-P() { local l=$1; l=${l%%"$ICON_CHEVRON_RIGHT"*}; plain "$l"; }
-# (S97: one quiet line — the skull and a failure's code in the accent (26), every other word and
-# the › in the terminal's own ink, two spaces between the parts; no blocks, no papers, no head)
-SK="$ICON_SKULL " Q=$'\e[39m' A=$'\e[38;5;26m' O=$'\e[0m'
-END="  $ICON_CHEVRON_RIGHT $O "
-case_ "foot: a new window's prompt — the skull in the accent, the folder, the › in the quiet ink and its second half, a space"
+# (each prompt's first line as it reads, the colours dropped)
+P() { plain "$1"; }
+. "$REPO/configs/home/.config/fedokawaii/prompt-corner.sh"
+# (S109.4: two lines — the folder in the terminal's own ink, "on" and the counts muted (21), the
+# branch bold in the words' accent (26), a failure's code in it too; the symbol in the accent
+# (16) on the second line, the gold corner drawn over both rows' first two cells)
+Q=$'\e[39m' A=$'\e[38;5;26m' M=$'\e[38;5;21m' O=$'\e[0m'
+SYM=$'\e[38;5;16m'"$ICON_PROMPT_USER "$'\e[0m \e7\e[A\r'"$KAWA_CORNER_DARK_USER"$'\e8'
+case_ "foot: a new window's prompt — the corner's room, the folder in the quiet ink; then the \$ in the accent and the gold corner (a sixel image: the cursor saved, a row up, back)"
 eq "$(wc -l <<<"$H")" 7 "seven prompts: $(plain "$H")"
-eq "$(plain "$(nth 1)")" "$SK  ~  $ICON_CHEVRON_RIGHT  true"
-has "$(nth 1)" "$A$SK$O  $Q~$END"
+eq "$(P "$(nth 1)")" "  ~"
+has "$(nth 1)" "  $Q~$O"
+eq "$(grep -cF -- "$SYM" "$TMP/out")" 7 "the symbol and the corner at each prompt"
 case_ "foot: after a success the same; no ✓, no code"
-eq "$(P "$(nth 2)")" "$SK  ~  "; lacks "$(cat "$TMP/out")" "$ICON_CHECK"
-case_ "foot: after a failure the code in the accent, the skull as ever; foot told the status (OSC 133;D)"
-eq "$(P "$(nth 3)")" "$SK  ~  3  "
-has "$(nth 3)" "$A$SK$O  $Q~$O  ${A}3$O$Q$END"
+eq "$(P "$(nth 2)")" "  ~"; lacks "$(cat "$TMP/out")" "$ICON_CHECK"
+case_ "foot: after a failure the code in the accent; foot told the status (OSC 133;D)"
+eq "$(P "$(nth 3)")" "  ~  3"
+has "$(nth 3)" "  $Q~  ${A}3$O"
 has "$(cat "$TMP/out")" $'\e]133;D;3\e\\'
 case_ "foot: Enter on an empty line ran nothing: the result before it stands"
-eq "$(P "$(nth 4)")" "$SK  ~  3  "
-case_ "foot: a command of 3 s or more: the time it took, in the quiet ink; 10 s or more: a notice too"
-eq "$(P "$(nth 5)")" "$SK  ~  4.2s  "
-has "$(nth 5)" "$Q~  4.2s$END"
-has "$(nth 6)" "$Q~  2m05s$END"
+eq "$(P "$(nth 4)")" "  ~  3"
+case_ "foot: a command of 3 s or more: the time it took, muted; 10 s or more: a notice too"
+eq "$(P "$(nth 5)")" "  ~  4.2s"
+has "$(nth 5)" "$Q~$M  4.2s$O"
+has "$(nth 6)" "$Q~$M  2m05s$O"
 has "$(cat "$TMP/out")" $'\e]777;notify;done in 2m05s;'
 lacks "$(cat "$TMP/out")" "done in 4.2s"
 case_ "foot: a quick command: no time"
-eq "$(P "$(nth 7)")" "$SK  ~  "
-case_ "foot: two colours only — no background anywhere in the line, no old head, no seal or slip"
+eq "$(P "$(nth 7)")" "  ~"
+case_ "foot: the theme's inks only — no background anywhere in the line, no old head, no seal or slip, no skull or ›"
 lacks "$H" $'\e[48;5;'; lacks "$H" "49m"
 for n in HEAD_BLOODY HEAD_LIGHTY CAP_SEAL_START CAP_SLIP_END; do lacks "$(cat "$REPO/configs/home/.config/fedokawaii/icons.sh")" "ICON_$n="; done
-eq "$(grep -o $'\e\\[38;5;[0-9]*m' <<<"$H" | sort -u | wc -l)" 1 "one ink besides the terminal's own"; has "$H" "$A"; has "$H" "$Q"
-case_ "foot: one short line — no heading over it, nothing padded, no clock, no rule"
+lacks "$(cat "$TMP/out")" "$ICON_SKULL"; lacks "$(cat "$TMP/out")" "$ICON_CHEVRON_RIGHT"
+eq "$(grep -o $'\e\\[38;5;[0-9]*m' <<<"$H" | sort -u | wc -l)" 2 "two inks besides the terminal's own (no git here: the code's, the time's)"; has "$H" "$A"; has "$H" "$M"; has "$H" "$Q"
+case_ "foot: two short lines — no heading over them, nothing padded, no clock, no rule"
 eq "$(grep -c $'\e]133;A' "$TMP/out")" 7 "one mark a prompt"
 for i in 1 2 3 4 5 6 7; do h=$(P "$(nth "$i")"); (($(width "$h") < 24)) && _ok || _no "prompt $i: [$h]"; done
 lacks "$(plain "$H")" "─"; lacks "$(plain "$H")" "╌"
 lacks "$(grep -v '^ *#' "$REPO/configs/home/.bashrc.d/fedokawaii.sh")" "\$(date" "no date started at each prompt"
 lacks "$(cat "$TMP/out")" "❯"
+case_ "foot: the corner's two arms — 8 px before the \$ (17 px in), 8 px before the # (16)"
+has "$KAWA_CORNER_DARK_USER" '!8_'; has "$KAWA_CORNER_DARK_ROOT" '!7_'; has "$KAWA_CORNER_LIGHT_USER" '#1;2;69;54;23'
+python3 -B "$REPO/tools/build-prompt-corner.py" --check && _ok || _no "prompt-corner.sh is build-prompt-corner.py's"
 
-case_ "foot, in a git repository and a folder named in Japanese: the branch after the folder, its mark and * for changes; the folder above before the folder"
+case_ "foot, in a git repository and a folder named in Japanese: the folder above and the folder, \"on\" and the branch, the counts (+staged ~changed ?untracked)"
 home; mkdir -p "$HOME/repo/sub" "$HOME/日本語のフォルダ"
 git -C "$HOME/repo" init -q -b main; echo a >"$HOME/repo/a"; git -C "$HOME/repo" add a
 session foot 'cd ~/repo' 'echo b >b' 'cd sub' 'cd ~/日本語のフォルダ'
 H=$(headers)
-eq "$(P "$(nth 2)")" "$SK  repo  $ICON_BRANCH  main*  " "a file staged: changes"
-has "$(nth 2)" "$Q""repo  $ICON_BRANCH  main*$END"
-eq "$(P "$(nth 4)")" "$SK  repo/sub  $ICON_BRANCH  main*  " "the folder and the one above it"
-eq "$(P "$(nth 5)")" "$SK  日本語のフォルダ  "
+eq "$(P "$(nth 2)")" "  repo  on main +1" "a file staged"
+has "$(nth 2)" "  $Q""repo  $M""on "$'\e[1;38;5;26m'"main$O $M+1$O"
+eq "$(P "$(nth 3)")" "  repo  on main +1 ?1" "and one untracked"
+eq "$(P "$(nth 4)")" "  repo/sub  on main +1 ?1" "the folder and the one above it"
+eq "$(P "$(nth 5)")" "  日本語のフォルダ"
 
 # ── the prompt on the text consoles ──────────────────────────────────────────
-case_ "a text console (TERM=linux): plain marks — # for the skull, > for the › — red for the mark and a failure's code, the rest one quiet white"
+case_ "a text console (TERM=linux): plain words — no corner, \$ in red, red for a failure's code, the rest one quiet white"
 home
 session linux true '(exit 2)'
 H=$(headers)
-lacks "$(cat "$TMP/out")" $'\xf3\xbe'
-eq "$(plain "$(nth 2)")" "#  ~  > (exit 2)"; has "$(nth 2)" $'\e[31m#\e[0m'; lacks "$(cat "$TMP/out")" $'\e[32m'; lacks "$(cat "$TMP/out")" $'\e[33m'
-eq "$(plain "$(nth 3)")" "#  ~  2  > exit"; has "$(nth 3)" $'\e[31m#\e[0m'; has "$(nth 3)" $'\e[31m2\e[0m'
-has "$(nth 3)" $'\e[37m~\e[0m'; has "$(nth 3)" $'\e[37m  >\e[0m '
+lacks "$(cat "$TMP/out")" $'\xf3\xbe'; lacks "$(cat "$TMP/out")" $'\eP'
+eq "$(plain "$(nth 2)")" "~"; has "$(nth 2)" $'\e[37m~\e[0m'; lacks "$(cat "$TMP/out")" $'\e[32m'; lacks "$(cat "$TMP/out")" $'\e[33m'
+eq "$(plain "$(nth 3)")" "~  2"; has "$(nth 3)" $'\e[37m~  \e[31m2\e[0m'
+has "$(cat "$TMP/out")" $'\e[31m$\e[0m exit'
 
-case_ "Agents (herdr inside foot: TERM xterm-256color, HERDR_ENV set): the skull and foot's inks, not the console's marks"
+case_ "Agents (herdr inside foot: TERM xterm-256color, HERDR_ENV set): the pixel \$ and foot's inks, no sixel"
 home
 HERDR_ENV=1 session xterm-256color true; H=$(headers)
-has "$(nth 2)" "$SK"; lacks "$(cat "$TMP/out")" $'\e[31m#'
+has "$(cat "$TMP/out")" "$ICON_PROMPT_USER"; lacks "$(cat "$TMP/out")" $'\e[31m$'; lacks "$(cat "$TMP/out")" $'\eP'
 session xterm-256color true; H=$(headers)
-has "$(nth 2)" $'\e[31m#\e[0m'
+has "$(cat "$TMP/out")" $'\e[31m$\e[0m '
 
 # ── one prompt, one timer ────────────────────────────────────────────────────
 case_ "the prompt is the shell's one PROMPT_COMMAND (Fedora's OSC 3008 hook, set before, is gone); PS0 is its timer"
