@@ -1,4 +1,4 @@
-SHOTS READY 8
+SHOTS READY 9
 FINAL REPORT re-posted Fri 13 Nov 00:52 (S110.4): waiting for S-CLOSE
 
 ## Release proof S110.4 (r28-s110d, Fri 13 Nov)
@@ -53,6 +53,8 @@ Thu 12 Nov 07:07: 56 of 58 remote refs force-pushed; trees unchanged; a fresh cl
 3. Teardown items the run cannot do without sudo: listed at teardown.
 
 
+SHOTS READY 9 (S111: img/hi/s111-tour.mp4 139 s 1080p60 H.264 CRF 20, no sound: the 12 scenes in order, each dark then light, 5-6.5 s each (long ones sped up): 1 GRUB, splash with the logo, greeter (VM, dark only); 2 lock then unlock (VM demo account); 3 bar; 4 launcher opens, launches the terminal; 5 quick settings; 6 terminal: prompt, a command, sudo -i #, fetch logo; 7 Learning Today + a lesson; 8 chess board + a move; 9 typing with the finger line; 10 Helium empty start page; 11 tiled windows, 3 workspaces; 12 installer (VM, dark only). img/hi/s111-tour-sheet.png: 4 x 4, one frame per scene (16 tiles, all 12 scenes), timestamps on each. The lock draws its night gate in both themes at night (time-driven art).)
+SHOTS READY 8 (S110.4: img/hi/s110-splash.png, s110-fetch-{dark,light}.png)
 SHOTS READY 7 (S109.8: img/hi/s109-tour.mp4 65 s 1080p H.264 CRF 20, no sound: dark 32 s then light 32 s (bar, quick settings, terminal with fetch logo, ls, a failed command, git); stills s109-{bar,qs,prompt}-{dark,light}.png, s109-splash.png, s109-installer-{start,progress}.png; not in it: root prompt (sudo needs a password, VM proof s109f4), Helium start page, splash and installer drawn headless not from a VM; captions in img/captions.txt)
 SHOTS READY 6 (S102: img/hi/s107-bar-{dark,light}.png: the cracked skull with five teeth at the right end of the bar, 8x crop; captions in img/captions.txt)
 SHOTS READY 5 (S99+S100: img/hi/s100-{bar,qs,weather,prompt,chess}-{dark,light}.png + -2x: bar 1920 x 40 at rest, quick settings open, weather tile day (sun) over night (moon) from a fixture, prompt whole screen (-2x the top-left quarter), chess game; captions in img/captions.txt)
