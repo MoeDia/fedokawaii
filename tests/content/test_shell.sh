@@ -292,4 +292,22 @@ case_ "init.sh: ble.sh's own exit and time lines off (the prompt shows them), no
 for o in exec_errexit_mark= exec_elapsed_mark= edit_bell=; do grep -qx "$o" "$TMP/opts" && _ok || _no "bleopt $o missing"; done
 eq "$(sort "$TMP/imports" | tr '\n' ' ')" "-d integration/fzf-completion -d integration/fzf-key-bindings -d integration/zoxide "
 
+case_ "theme.sh: root's ~/.bashrc reads the owner's prompt file in place, once; a run again changes nothing; no root home, no write"
+blk=$(sed -n '/^ROOT_HOME=\${FEDOKAWAII_ROOT_HOME/,/^# ── 6\. live session/p' "$REPO/theme.sh" | sed '$d')
+[[ -n $blk ]] && _ok || _no "the root block is not in theme.sh"
+rh=$TMP/roothome; mkdir -p "$rh"; printf '# root bashrc\nalias x=y\n' >"$rh/.bashrc"
+root_block() { FEDOKAWAII_ROOT_HOME=$1 TARGET_HOME=$HOME CHECK=${2:-0} bash -c 'log() { :; }; die() { echo "$*" >&2; exit 1; }; '"$blk"; }
+root_block "$rh"; sum=$(cksum <"$rh/.bashrc"); root_block "$rh"
+eq "$(cksum <"$rh/.bashrc")" "$sum"
+eq "$(grep -c '^# >>> fedokawaii prompt' "$rh/.bashrc")" 1
+has "$(cat "$rh/.bashrc")" "[ -r $HOME/.bashrc.d/fedokawaii.sh ] && . $HOME/.bashrc.d/fedokawaii.sh"
+has "$(cat "$rh/.bashrc")" 'alias x=y'
+printf '# root bashrc\n# >>> fedokawaii prompt (theme.sh; removed with this block)\nold\n# <<< fedokawaii prompt\n' >"$rh/.bashrc"
+root_block "$rh"; lacks "$(cat "$rh/.bashrc")" old
+eq "$(grep -c '^# >>> fedokawaii prompt' "$rh/.bashrc")" 1
+rm -f "$rh/.bashrc"; root_block "$rh" 1; [[ -e $rh/.bashrc ]] && _no "a --check run wrote root's file" || _ok
+root_block "$TMP/nohome"; [[ -e $TMP/nohome ]] && _no "a missing root home was created" || _ok
+case_ 'the prompt file still decides the sign by EUID (root gets the #)'
+grep -q 'EUID' "$HOME/.bashrc.d/fedokawaii.sh" && _ok || _no "the prompt file no longer looks at EUID"
+
 done_
