@@ -1,4 +1,6 @@
-FINAL REPORT READY (S66.3, Thu 12 Nov 03:56 Dubai): waiting for S-CLOSE
+FINAL REPORT (03:56) being re-done per S107: S-CLOSE held for s67d6c7, s67d6b, s67h, s107b
+
+S104 rewrite done (Thu 12 Nov 07:07, s104c): 56 of 58 remote refs force-pushed (--atomic, --force-with-lease each); every tree unchanged; git log --all on a fresh mirror clone: only Mohamed Eldoush, fedokawaii pulse, Claude (steering), GitHub (committer of his early web merges). Backup: ~/fedokawaii-pre-rewrite-20261112-0703.bundle (666 MB, verified). Tag v2026.11.11 now -> 37361d83 (tree 207fcc40, the same tree as 47ec3dd; the ISO is unchanged, its build commit 47ec3dd is now outside the history). pulse and remote untouched (nothing to map). GitHub caches the contributors list: it may take a while to refresh, not chased.
 
 # Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56)
 
