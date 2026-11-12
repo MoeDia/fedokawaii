@@ -1,4 +1,4 @@
-SHOTS READY 6
+SHOTS READY 7
 
 # Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56)
 
@@ -38,6 +38,7 @@ Thu 12 Nov 07:07: 56 of 58 remote refs force-pushed; trees unchanged; a fresh cl
 - s66c: superseded by s66c2, green. t04: folded into this report.
 
 
+SHOTS READY 7 (S109.8: img/hi/s109-tour.mp4 65 s 1080p H.264 CRF 20, no sound: dark 32 s then light 32 s (bar, quick settings, terminal with fetch logo, ls, a failed command, git); stills s109-{bar,qs,prompt}-{dark,light}.png, s109-splash.png, s109-installer-{start,progress}.png; not in it: root prompt (sudo needs a password, VM proof s109f4), Helium start page, splash and installer drawn headless not from a VM; captions in img/captions.txt)
 SHOTS READY 6 (S102: img/hi/s107-bar-{dark,light}.png: the cracked skull with five teeth at the right end of the bar, 8x crop; captions in img/captions.txt)
 
 ## [you] list

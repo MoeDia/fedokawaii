@@ -1,4 +1,4 @@
-SHOTS READY 6
+SHOTS READY 7
 FINAL REPORT re-posted Thu 12 Nov 07:13 (S107.3): waiting for S-CLOSE
 
 
@@ -47,6 +47,7 @@ Thu 12 Nov 07:07: 56 of 58 remote refs force-pushed; trees unchanged; a fresh cl
 3. Teardown items the run cannot do without sudo: listed at teardown.
 
 
+SHOTS READY 7 (S109.8: img/hi/s109-tour.mp4 65 s 1080p H.264 CRF 20, no sound: dark 32 s then light 32 s (bar, quick settings, terminal with fetch logo, ls, a failed command, git); stills s109-{bar,qs,prompt}-{dark,light}.png, s109-splash.png, s109-installer-{start,progress}.png; not in it: root prompt (sudo needs a password, VM proof s109f4), Helium start page, splash and installer drawn headless not from a VM; captions in img/captions.txt)
 SHOTS READY 6 (S102: img/hi/s107-bar-{dark,light}.png: the cracked skull with five teeth at the right end of the bar, 8x crop; captions in img/captions.txt)
 SHOTS READY 5 (S99+S100: img/hi/s100-{bar,qs,weather,prompt,chess}-{dark,light}.png + -2x: bar 1920 x 40 at rest, quick settings open, weather tile day (sun) over night (moon) from a fixture, prompt whole screen (-2x the top-left quarter), chess game; captions in img/captions.txt)
 SHOTS READY 4 (S96+S97: img/hi/s97-bar-{dark,light}.png 1920 x 40 at 1:1 + -2x, img/hi/s97-prompt-{dark,light}.png the whole 1920 x 1080 screen + -2x (top-left quarter at 2x): ls, a failed cat, git status in a repo with changes; captions in img/captions.txt)
