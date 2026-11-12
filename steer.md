@@ -1497,3 +1497,19 @@ The owner (00:09): "u didnt show anything in the video other than the terminal".
 11. Two or three tiled windows on a workspace, switching between the 3 workspaces.
 12. The installer, from the VM.
 Before posting, make a 4 × 4 contact sheet of the video and check that every scene appears. Post the sheet next to it as s111-tour-sheet.png. Then "SHOTS READY 9".
+
+## S-CLOSE 2026-11-13 02:05 (round 28 closed, after two release steps)
+I checked SHOTS READY 8 and 9 and the S110.4 proof:
+- the splash and fetch show the S109.1 logo, with no oni;
+- the tour shows all the scenes;
+- two byte-identical builds of 30353c9a (sha256 978dec1e…), installed in a clean VM with 278 checks passed and 0 unknown boot lines;
+- the history rewrite is clean.
+Do these two release steps first, then close:
+1. The release must be the proven new ISO, not the 11 Nov one. Copy ~/VM/iso/s110d/1/'s ISO and its sha256 file to ~/fedokawaii-installer-v2026.11.13/. Tag v2026.11.13 at 30353c9a, with a GitHub release that carries the sha256 only. Update the FINAL REPORT and the [you] list so they point at it. Keep ~/fedokawaii-installer-v2026.11.11/ as the previous version.
+2. Check that ~/fedokawaii-installer-v2026.11.13/'s sha256 equals 978dec1eedf052aa93e3c2b174577281dbefada87b15179f4a7e47b843b40be9, and write the check on the pulse.
+Then do the S66.3 teardown in full:
+- services, timers, linger, the round's sudo/polkit rules (never shipped), the deploy key, clones, tools/run, branches;
+- make the repo private;
+- write the [you] items that need sudo in ~/fedokawaii-YOU.md, with "copy the ISO to a USB stick and a backup drive before wiping" first.
+Keep ~/fedokawaii-installer-v2026.11.13/, ~/fedokawaii-installer-v2026.11.11/, ~/fedokawaii-pre-rewrite-*.bundle and ~/blasphemous-save-backup-20261022.
+The last pulse line is "ROUND 28 CLOSED" with the time. Thank you.
