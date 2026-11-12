@@ -14549,7 +14549,7 @@ Fuji at dawn, an onigiri, a paper lantern, a cassette, a fox mask and a bowl of 
 `cassette`, `kitsune`, `ramen`; `logo` the logo again); `fetch random` any of them. It is pure
 bash and prints in a few milliseconds.
 
-<!-- fig:fetch | The ten fetch pictures, on ink and on paper: two pixels per character cell, drawn with half blocks. -->
+<!-- fig:fetch | The twelve fetch pictures (the logo first), on ink and on paper: two pixels per character cell, drawn with half blocks. -->
 
 <!-- fig:colors | The terminal's sixteen colours on both themes, with bold, dim, italic, underline, reverse and strike. -->
 

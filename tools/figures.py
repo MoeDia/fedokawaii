@@ -8,7 +8,7 @@ under it, dark beside light, the bar's three parts at twice their size.
   app-visidata app-wiremix app-bluetui app-torrents osd lock drives menu-drives menu-change yazi-drives app-share
   app-filechooser app-zathura app-mpv app-brave pack packsheet icons pointers grub)
 A terminal program's shot is NAME.png in the kit's OUT: the whole screen (a full-screen program), or the
-terminal's written part (terminal, colors; fetch: the ten pictures in two rows, above the prompt).
+terminal's written part (terminal, colors; fetch: the twelve pictures in two rows of six, above the prompt).
 menus: quick settings, sound, power and calendar (quick.png … calendar.png) cut where they differ
 from base.png (power: from its own dim), a row a theme. A warm window (clipboard, notes), the books (books.png dark, books-add.png light: Ctrl+A) and the wallpaper
 picker (wallpaper.png) are cut where they differ from base.png, the desktop before they opened.
@@ -125,6 +125,10 @@ def written(theme, name, pad=16, bottom=None):
     a = shot(theme, name)
     g = a.getpixel((960, 1000))
     inner = a.crop((12, 46, a.width - 12, bottom or a.height - 12))
+    for x in (0, inner.width - 8):    # the frame's corner ornaments reach 6 px into it: not writing
+        inner.paste(g, (x, 0, x + 8, 8))
+        if not bottom:
+            inner.paste(g, (x, inner.height - 8, x + 8, inner.height))
     box = ImageChops.difference(inner, Image.new("RGB", inner.size, g)).convert("L").point(lambda v: 255 if v > 8 else 0).getbbox()
     return a.crop((max(0, box[0] + 12 - pad), max(0, box[1] + 46 - pad), min(a.width, box[2] + 12 + pad), min(a.height, box[3] + 46 + pad)))
 
