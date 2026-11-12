@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # fetch — a small, cute system summary in the spirit of pfetch and nerdfetch: one of
-# eleven pixel pictures drawn for this desktop, beside one icon line per fact.
+# twelve pixel pictures drawn for this desktop, beside one icon line per fact.
 #
-#   fetch            the skull (the bar's mark, as in the prompt)
+#   fetch            the inventory (a game's six slots: sword, potion, heart, gem, key, chest)
 #   fetch random     one of the pictures at random
-#   fetch NAME       that one: skull, neko (beckoning cat), daruma, torii (sunset over
+#   fetch NAME       that one: inventory, skull, neko (beckoning cat), daruma, torii (sunset over
 #                    the sea), pc (a beige computer showing Mt Fuji), fuji (dawn over the
 #                    mountain), onigiri, chochin (a paper lantern), cassette, kitsune (a fox
 #                    mask) or ramen
@@ -20,6 +20,28 @@ set -u
 # ── the pictures: 20 × 16 pixels, one letter per pixel ('.' = transparent); the first entry of
 #    each is its palette, letter=colour ─────────────────────────────────────
 # shellcheck disable=SC2034  # read through the nameref in picture()
+# the inventory: a game's 3 × 2 slots (sword, potion, heart; gem, key, chest) in a
+# frame with its shadow; provisional (S108), the final art comes with the next steer
+ART_inventory=(
+  "n=1c1916 B=3c2f22 u=65583f W=f5ecc2 w=d4bf9a y=e2b540 Y=fbe6a0 d=a84222 r=82241f R=eb5324 P=f47b58 F=006eb8 c=a7d4e4 G=96d1aa a=00978d"
+  "uuuuuuuuuuuuuuuuuuu."
+  "uBBWBBuBwwwBuBBBBBun"
+  "uBBWBBuBBWBBuRRBRRun"
+  "uBBWBBuBWFWBuRPRRRun"
+  "uByyyBuWFcFWuRRRRRun"
+  "uBBdBBuWFFFWuBRRRBun"
+  "uBByBBuBWWWBuBBRBBun"
+  "uuuuuuuuuuuuuuuuuuun"
+  "uBBBBBuByyyBuBBBBBun"
+  "uBGGGBuByByBuBdddBun"
+  "uGGGGGuByyyBudddddun"
+  "uaaaaauBByBBuyyyyyun"
+  "uBaaaBuBByyBuddYddun"
+  "uBBaBBuBByyBurrrrrun"
+  "uuuuuuuuuuuuuuuuuuun"
+  ".nnnnnnnnnnnnnnnnnnn"
+)
+# shellcheck disable=SC2034
 ART_skull=(
   "R=eb5324"
   "......RRRRRRRR......"
@@ -239,7 +261,7 @@ ART_ramen=(
   ".....OOrrrrrrOO....."
   ".....OOOOOOOOOO....."
 )
-NAMES=(skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen)
+NAMES=(inventory skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen)
 
 rgb() { printf -v "$1" '%d;%d;%d' "0x${2:0:2}" "0x${2:2:2}" "0x${2:4:2}"; }
 
@@ -303,8 +325,8 @@ INFO=(
 
 # ── print: the picture on the left when the terminal shows 24-bit colour ──────
 [[ ${1:-} == @(-h|--help) ]] && { sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0; }
-# (no name: the skull; "random": any of them)
-if (($#)); then pick=$1; else pick=skull; fi
+# (no name: the inventory; "random": any of them)
+if (($#)); then pick=$1; else pick=inventory; fi
 [[ $pick == random ]] && pick=${NAMES[RANDOM % ${#NAMES[@]}]}
 [[ " ${NAMES[*]} " == *" $pick "* && $# -le 1 ]] || { echo "fetch: pictures are: ${NAMES[*]}" >&2; exit 2; }
 [[ $TERM == foot* || ${COLORTERM:-} == truecolor || ${COLORTERM:-} == 24bit ]] && picture "$pick"

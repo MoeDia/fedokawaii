@@ -176,7 +176,7 @@ they break.
 | r27-4 r27-1848-3 | the performance baseline | record: .claude/notes/perf-before.md (tools/perf.sh is the protocol) |
 | r27-1848-4 r27-run-4 | the performance test, before and after | open T60: tools/perf.sh; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-18 r27-18-walls r27-18-mf1 r27-18-mf3 r27-18-mf4a r27-18-mf4b r27-18-sf69 r27-18-sf8 r27-18-fix-1 r27-dec-4e r27-dec-4f | the old masters: committed, by checksum, indexed, no print margin; ten and more of each | tests/static/test_masters.sh "every picture the list takes from the toolkit" · tests/static/test_masters.sh "no paper at any picture's edges" · tests/regress/test_counts.sh "ten demons and ten angels" |
-| r27-dec-4h | fetch: the mood's face | tests/content/test_fetch.sh "no name: the skull; random: one of the eleven, every time (30 runs)" |
+| r27-dec-4h | fetch: the mood's face | tests/content/test_fetch.sh "no name: the inventory; random: one of the twelve, every time (30 runs)" |
 | r27-found-lockpng | the lock's pictures rebuild as committed | tests/static/test_generated.sh "build-art.py on a copy" |
 | r25-10 | the best sound: 48 kHz and the music's own rate, the resampler at 14, the best codecs | tests/status/test_configs.sh "50-quality.conf" · tests/status/test_configs.sh "the resampler at quality 14" · tests/status/test_configs.sh "50-bluetooth-quality.conf" |
 | r24-33 r27-1427-2 | no clean mic: nothing left of it | tests/static/test_syntax.sh "the clean mic is gone" · tests/status/test_configs.sh "the clean mic is taken out" · tests/session/test_state.sh "a setting the desktop no longer has" |
@@ -467,3 +467,4 @@ they break.
 | r28-s108b | no Fedora mark on any surface (bar, prompt, fetch, Helium's new tab, boot splash, installer crest): the skull; fetch names the OS in text only | tests/static/test_superseded.sh "no tracked file draws or describes the Fedora mark (S108.2)" · tests/content/test_fetch.sh |
 | r28-s107b | the final report re-posted in r28-timeplan.md | record: a report, ledger r28-s107b |
 | r28-s66c2 | the --no-github ISO install proof | record: blocked (Anaconda GPG import), ledger r28-s66c2; its follow-up rows carry the checks |
+| r28-s108c | fetch with no name draws the inventory (3 × 2 game slots, the desktop's colours); twelve pictures by name | tests/content/test_fetch.sh "no name: the inventory; random: one of the twelve, every time (30 runs)" |
