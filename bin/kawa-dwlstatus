@@ -20,8 +20,8 @@
 #   <mon> kbcaps 0|1        Caps Lock locked (before kblayout, which ends the block)
 #   <mon> kblayout <n>      the active keyboard layout, 0 = first of XKB_DEFAULT_LAYOUT
 #
-# Workspaces: 1–3 are always shown; 4–9 appear only while they hold a window, are
-# selected or are urgent. Each is its own waybar module (custom/tag1 … tag9) so the
+# Workspaces: exactly three (dwl's TAGCOUNT), always shown. Each is its own waybar module
+# (custom/tag1 … tag3) so the
 # stylesheet can draw it as a key: raised when occupied, pressed when selected.
 # Each monitor's bar shows that monitor: its workspaces, layout and window title go to
 # dwl-bar/<monitor>/ (waybar names the bar's monitor to the module: WAYBAR_OUTPUT_NAME);
@@ -80,11 +80,10 @@ esac
 . "$HOME/.config/fedokawaii/width.sh"   # air: the title's first and last letters' own air
 __air=''                                  # (air's answer)
 # the workspaces by their kanji numerals, as the bar shows them: drawn 16 × 16 for it, so the
-# one you are on stands wholly inside its 26 px seal (art/icons-bar.txt ws-1 … ws-9, at their bar twins)
-KANJI=("$ICON_WS_1_BAR" "$ICON_WS_2_BAR" "$ICON_WS_3_BAR" "$ICON_WS_4_BAR" "$ICON_WS_5_BAR" "$ICON_WS_6_BAR" "$ICON_WS_7_BAR" "$ICON_WS_8_BAR" "$ICON_WS_9_BAR")
+# one you are on stands wholly inside its 26 px seal (art/icons-bar.txt ws-1 … ws-3, at their bar twins)
+KANJI=("$ICON_WS_1_BAR" "$ICON_WS_2_BAR" "$ICON_WS_3_BAR")
 DIR="${XDG_RUNTIME_DIR:?}/dwl-bar"
 mkdir -p "$DIR" || exit 1
-ALWAYS=3
 
 declare -A OCC SEL URG TITLE APPID LAYOUT KB CAPS LAST
 SELMON=""
@@ -115,16 +114,14 @@ emit() {   # emit MONITOR — its files (and the focused one's at the top), then
     [[ -d $DIR ]] || LAST=()       # the whole folder gone (deleted under it): write everything again
     mkdir -p "$DIR/$mon" 2>/dev/null || return 0
   fi
-  for ((i = 1; i <= 9; i++)); do
+  for ((i = 1; i <= 3; i++)); do
     bit=$((1 << (i - 1)))
     if   (( ${URG[$mon]:-0} & bit )); then cls=urgent
     elif (( ${SEL[$mon]:-0} & bit )); then cls=selected
     elif (( ${OCC[$mon]:-0} & bit )); then cls=occupied
-    elif (( i <= ALWAYS ));            then cls=empty
-    else cls=""; fi
+    else                                    cls=empty; fi
     for at in "${to[@]}"; do
-      if [[ -n $cls ]]; then put "${at}tag$i" "{\"text\":\"${KANJI[i - 1]}\",\"class\":[\"tag\",\"$cls\"]}" && tg=1
-      else put "${at}tag$i" '{"text":""}' && tg=1; fi
+      put "${at}tag$i" "{\"text\":\"${KANJI[i - 1]}\",\"class\":[\"tag\",\"$cls\"]}" && tg=1
     done
   done
   # the layout as a pixel icon, its bar twin (dwl's symbols: (@) spiral, ||| columns, ><> floating)

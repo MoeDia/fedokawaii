@@ -1577,7 +1577,7 @@ name (**Super+Space**), move between windows with keys, and close one with **Sup
 |---|---|
 | the taskbar and the system tray | the bar; there is no tray |
 | the Start menu: press Windows, type a name | the launcher: **Super+Space**, type a name |
-| Task View's virtual desktops (**Win+Tab**) | workspaces 1–9, **Super+1…9** |
+| Task View's virtual desktops (**Win+Tab**) | workspaces 1–3, **Super+1…3** |
 | Quick Settings (**Win+A**) | quick settings, **Super+X** |
 | the ✕ in a window's corner | **Super+Q** |
 | the Windows key | **Super** — the same key |
@@ -1643,7 +1643,7 @@ walks along it from left to right.
 | # | Part | What it shows | Click |
 |---|---|---|---|
 | 1 | **torii key** | the torii, on a vermilion tile at the far left | opens the launcher |
-| 2 | **workspaces** | kanji numerals: 一 二 三 (1, 2, 3) always; 四 to 九 (4–9) only while they hold a window, are the one you are on or want attention. Each is a tile of its own: its numeral faint = empty; in ink = windows on it; stamped with a vermilion seal, its numeral pale = the one you are on; asagi = something there wants attention | goes to it |
+| 2 | **workspaces** | kanji numerals: 一 二 三 (1, 2, 3), always there. Each is a tile of its own: its numeral faint = empty; in ink = windows on it; stamped with a vermilion seal, its numeral pale = the one you are on; asagi = something there wants attention | goes to it |
 | 3 | **layout icon** | spiral (the default), columns or floating — §7.1 | spiral ⇄ columns (from floating: spiral · right: columns) |
 | 4 | **title** | the focused window | |
 | 5 | **date, day, time** | `Wed 21 Oct`  水  `08:52:07 PM` in the middle, on the hanging scroll: the date, the day of the week as a kanji in vermilion (月 火 水 木 金 土 日, Monday to Sunday; asagi while you point at it or the calendar is open), the time to the second. While a timer runs, a tile of its own on the right: the hourglass and what is left (`24:59`, vermilion) — a stopwatch's time gone by in asagi | date or day: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime |
@@ -2007,8 +2007,8 @@ a two-page selection to keep beside the keyboard.
 
 | Keys | Does |
 |---|---|
-| **Super+1…9 · Shift+1…9** | go to a workspace · send the window to it |
-| Super+Ctrl+1…9 · Ctrl+Shift+1…9 | also show a workspace · also show the window there |
+| **Super+1…3 · Shift+1…3** | go to a workspace · send the window to it |
+| Super+Ctrl+1…3 · Ctrl+Shift+1…3 | also show a workspace · also show the window there |
 | Super+Tab · Super+0 · Shift+0 | previous workspace · all of them · the window on every one |
 
 **System**
@@ -2035,12 +2035,12 @@ Windows carry no title-bar buttons anywhere — not in GTK apps, not in Helium: 
 Super+Q closes them.
 
 > **On Windows.** Some habits carry over: **Win+V** is the clipboard history there too, and here
-> it is **Super+V**. Others change meaning: **Win+1…9** starts taskbar programs, **Super+1…9**
+> it is **Super+V**. Others change meaning: **Win+1…9** starts taskbar programs, **Super+1…3**
 > goes to a workspace; **Alt+F4** closes a window, **Super+Q** does here.
 
 ## 7.3 Workspaces
 
-A **workspace** is a separate screenful of windows. There are nine, numbered 1–9, and each
+A **workspace** is a separate screenful of windows. There are three, numbered 1–3, and each
 monitor shows one at a time; dwl calls them *tags*. Press **Super+2** and the screen shows
 workspace 2: empty at first, with the windows of workspace 1 waiting, untouched, until you come
 back with **Super+1**.
@@ -2056,17 +2056,14 @@ there.** A few more keys round it off:
 | **Super+Ctrl+Shift+3** | put the focused window on workspace 3 *as well* — one window can live on several |
 | **Super+Shift+0** | the focused window on every workspace (a music player you always want in view) |
 
-The bar names them in kanji numerals — 一 二 三 四 五 六 七 八 九, one to nine. It shows 一, 二
-and 三 always, and the others only while they hold a window, are the one you are on, or want
-attention: a numeral in ink holds windows, the one under the vermilion seal is yours, a teal
-one wants attention (§6.5).
+The bar names them in kanji numerals — 一 二 三, one to three, always there: a numeral in ink
+holds windows, the one under the vermilion seal is yours, a teal one wants attention (§6.5).
 
 **A layout to copy.** Give each kind of work its own number, the same every day, and your hands
-learn where things are: **1** the browser · **2** terminals · **3** files · **4** reading ·
-**9** anything you want out of the way.
+learn where things are: **1** the browser · **2** terminals · **3** files and reading.
 
 > **On Windows.** Task View's virtual desktops are made and closed by hand (**Win+Ctrl+D**) and
-> visited in a row (**Win+Ctrl+←/→**). Here nine always exist, each one key away, and a window
+> visited in a row (**Win+Ctrl+←/→**). Here three always exist, each one key away, and a window
 > can be on two at once.
 
 **Try this.** Spread three windows over three workspaces.
@@ -2113,7 +2110,7 @@ If the new screen is now the one the machine starts on, apply the theme again (*
 - Windows wind inward in a golden spiral: the first keeps the largest place, each new one takes the next.
 - **Super+J/K** move the focus; **Super+Shift+Return** moves a window into the first place.
 - **Super+T** sets columns, **Super+S** the spiral again; **Super+Shift+Space** floats one.
-- Nine workspaces: **Super+1…9** to go, **Super+Shift+1…9** to send a window, **Super+Tab** to go back.
+- Three workspaces: **Super+1…3** to go, **Super+Shift+1…3** to send a window, **Super+Tab** to go back.
 - **Super+/** lists every key; the vermilion frame marks the window you type into.
 
 **Check yourself**
@@ -4369,7 +4366,7 @@ up — and when you cannot, **Super+/** and `tldr` are one key away.
 |---|---|---|
 | log in, lock, log out and shut down | the login screen · **Super+Escape** · **Super+Shift+E** | ch. 6 |
 | open, arrange and close windows | **Super+Return**, **Super+Space** · **Super+J/K**, **Super+Shift+Return** · **Super+Q** | ch. 7 |
-| keep each job on its own workspace | **Super+1…9** · **Super+Shift+1…9** | §7.3 |
+| keep each job on its own workspace | **Super+1…3** · **Super+Shift+1…3** | §7.3 |
 | change settings, get online, pair headphones | **Super+X** · **Super+A** | ch. 8 |
 | switch the theme and the wallpaper | **Super+Shift+W** · **Super+W** | ch. 9 |
 | find, copy, rename and restore files | yazi, **Super+E** | ch. 10 |
@@ -16434,7 +16431,7 @@ report.
 | NetworkManager-tui | `nmtui`, NetworkManager's menu in a terminal | the *network* window of quick settings (§8.2) |
 | libva-utils | `vainfo` | verify asks it whether the graphics card decodes video (§27.8) |
 | grim · slurp | a screenshot of an output or a region · drawing that region with the mouse | the two halves of `kawa-screenshot` (§12.2) |
-| wtype | types keys as if from the keyboard | a click on a workspace in the bar presses Super+1…9 (`kawa-tag`) |
+| wtype | types keys as if from the keyboard | a click on a workspace in the bar presses Super+1…3 (`kawa-tag`) |
 | gtk-layer-shell | lets a GTK window sit on a layer of the screen, as the bar does | quick settings' panel (`kawa-panel`) drops from the bar (§31.4) |
 | exfatprogs · dosfstools · ntfs-3g | the tools to check, repair and name exFAT, FAT and NTFS drives | a USB stick or SD card checked or renamed (§13.6) |
 | xdg-terminal-exec | the standard way for a program to ask for "a terminal" | such a program gets foot (`~/.config/xdg-terminals.list`) |
@@ -16560,7 +16557,7 @@ the full lists are in §7.2 (and on screen with **Super+/**) for the desktop, §
 | Super+H / L | the spiral's first window narrower · wider |
 | **Super+Shift+Return** · F · Shift+Space | move to the first (largest) place · fullscreen · float or unfloat |
 | Super+S / T / Y | spiral · columns · floating |
-| **Super+1…9 · Shift+1…9** | go to a workspace · send the window there |
+| **Super+1…3 · Shift+1…3** | go to a workspace · send the window there |
 | Super+Tab | back to the previous workspace |
 | **Super+Escape · Super+Shift+E** | lock · power menu |
 | **Super+Shift+W** | dark ⇄ light theme |
@@ -16892,7 +16889,7 @@ The rest are called by the bar, the keys and other programs, not by you; each st
 | Command | Who runs it | Does |
 |---|---|---|
 | `kawa-osd` | the volume, microphone and brightness keys | the level display at the bottom centre (§8.1) |
-| `kawa-tag` | a click on a workspace or the layout icon in the bar | presses Super+1…9, or switches between spiral and columns |
+| `kawa-tag` | a click on a workspace or the layout icon in the bar | presses Super+1…3, or switches between spiral and columns |
 | `kawa-dwlstatus` | the session, reading dwl's status | the bar's workspaces, layout, title and keyboard layout |
 | `kawa-nowplaying` · `kawa-mem` | the bar | *now playing* (and its clicks) · the memory figure |
 | `kawa-panel` | the session, hidden until asked · `--sound` (Super+A, the bar's volume) · `--brightness` (the bar's brightness) | draws quick settings, the sound panel and the brightness slider, one at a time; `kawa-quick` knows the machine behind them |

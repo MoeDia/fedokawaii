@@ -6,7 +6,7 @@
 config.h: keys[] (with TAGKEYS and CHVT expanded), buttons[], axes[]. keybinds.txt: the
 sections of dwl's keys (launch, screenshots, windows, workspaces, sound/music/monitor, session);
 the terminal's and the drives' sections are other programs' keys and are left out. A help line
-names its keys as "Super+J / K", "Super+1…9", "Super+] / Super+[", "Volume · Mute · Mic"…
+names its keys as "Super+J / K", "Super+1…3", "Super+] / Super+[", "Volume · Mute · Mic"…
 One key of the sheet is not dwl's own: Alt+Shift (the keyboard layout: XKB's option, from
 fedokawaii.conf) — checked where it is set.
 """

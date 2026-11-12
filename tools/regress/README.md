@@ -229,7 +229,7 @@ they break.
 | r27-away | heavy work waits until he is away | record: tools/away.sh, a tool of the round's own |
 | r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | tests/installer/test_asobi.sh "the saves' backup kept" |
 | r24-19 r25-17 | the long course (Python, Rust, AI and Claude Code) is taught in the daily lessons (the old book is gone) | tests/content/test_lessons_course.sh |
-| r27-dec-3a | the workspace stamps: a black numeral, fully inside the red circle, 1–9 | tools/regress/bar-geometry.sh · tests/session/test_dwlstatus.sh "1–3 always; 4–9 only while they hold" |
+| r27-dec-3a | the workspace stamps: a black numeral, fully inside the red circle, 1–3 | tools/regress/bar-geometry.sh · tests/session/test_dwlstatus.sh "exactly three, always shown" |
 | r24-21 r27-bug-14 r27-vm-5a r27-vm-5b r27-vm-6 r27-vm-7 r27-vm-8 r27-vm-9 r27-vm-10 r27-vm-11 r27-vm-12 r27-vm-13 | Blasphemous, the Steam Deck question, the gaming VM | gone T32: the owner dropped the VM (4 Nov 17:38), ASOBI replaces it |
 | r27-vm-2 r27-vm-3 | no gaming on his own account | tests/installer/test_theme.sh "gaming left this account" |
 | r25-4 | the bar without boxes | gone T14: kami, then the r27 bar |
@@ -463,3 +463,6 @@ they break.
 | r28-s45d | the owner's final-state report exists and its numbers come from git, the plan and this list | record: .claude/notes/r28-s45d-report.md |
 | r28-s60d2b | nss is in RETIRED_PKGS (an old install keeps it user-installed; verify stays green); kawa-learn clears dead writers' learn.at.<pid> strays | record: tests/installer/test_manifest.sh line 47 (has RETIRED_PKGS nss), ledger r28-s60d2b |
 | r28-s73i2 | vm-iso-test.sh create boots with Secure Boot off unless --sb; iso-final.sh passes no --no-sb | record: tools/vm-iso-test.sh usage, ledger r28-s73i2 |
+| r28-s108a | exactly three workspaces: TAGCOUNT 3, Super+1…3, the bar's three tiles always shown, kawa-tag 1-3 | tests/session/test_tag.sh "workspaces 1–3: Super held, N pressed, Super let go; exit 0" · tests/session/test_dwlstatus.sh "exactly three, always shown: empty, holding windows, shown, asking for attention" |
+| r28-s107b | the final report re-posted in r28-timeplan.md | record: a report, ledger r28-s107b |
+| r28-s66c2 | the --no-github ISO install proof | record: blocked (Anaconda GPG import), ledger r28-s66c2; its follow-up rows carry the checks |

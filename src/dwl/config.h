@@ -91,7 +91,7 @@ static const LayerAnim layeranims[] = {
 };
 
 /* tagging - TAGCOUNT must be no greater than 31 */
-#define TAGCOUNT (9)
+#define TAGCOUNT (3)   /* exactly three workspaces (owner, S108, 12 Nov 2026) */
 
 /* logging */
 static int log_level = WLR_ERROR;
@@ -253,12 +253,6 @@ static const Key keys[] = {
 	TAGKEYS(           XKB_KEY_1,                 0),
 	TAGKEYS(           XKB_KEY_2,                 1),
 	TAGKEYS(           XKB_KEY_3,                 2),
-	TAGKEYS(           XKB_KEY_4,                 3),
-	TAGKEYS(           XKB_KEY_5,                 4),
-	TAGKEYS(           XKB_KEY_6,                 5),
-	TAGKEYS(           XKB_KEY_7,                 6),
-	TAGKEYS(           XKB_KEY_8,                 7),
-	TAGKEYS(           XKB_KEY_9,                 8),
 	/* ── monitors ── */
 	{ MODKEY,          XKB_KEY_comma,             focusmon,         {.i = WLR_DIRECTION_LEFT} },
 	{ MODKEY,          XKB_KEY_period,            focusmon,         {.i = WLR_DIRECTION_RIGHT} },

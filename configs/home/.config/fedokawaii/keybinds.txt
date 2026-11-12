@@ -44,10 +44,10 @@ Super+T                 layout: columns, left to right
 Super+Y                 layout: floating
 Super+Shift+T           the tiling layout used before
 ── workspaces ─────────────────────────────────────────────────────
-Super+1…9               go to workspace (or click it in the bar)
-Super+Shift+1…9         send window to workspace
-Super+Ctrl+1…9          also show workspace
-Super+Ctrl+Shift+1…9    also show the window on workspace
+Super+1…3               go to workspace (or click it in the bar)
+Super+Shift+1…3         send window to workspace
+Super+Ctrl+1…3          also show workspace
+Super+Ctrl+Shift+1…3    also show the window on workspace
 Super+Tab               previous workspace
 Super+0                 all workspaces at once
 Super+Shift+0           the window on every workspace

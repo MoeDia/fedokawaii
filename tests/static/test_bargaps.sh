@@ -196,7 +196,7 @@ for sel in ("#custom-layout", "#custom-title"):
 L = lambda s, ink: 1 + box(s)[0][3] + ink
 R = lambda s, ink: ink + box(s)[0][1]
 for sel, l, r in (("#custom-torii", IL("torii"), IR("torii")),
-                  ("#custom-tag1", IL("ws-1"), IR("ws-1")), ("#custom-tag4", IL("ws-4"), IR("ws-4")),
+                  ("#custom-tag1", IL("ws-1"), IR("ws-1")), ("#custom-tag3", IL("ws-3"), IR("ws-3")),
                   ("#custom-volume", 0, air("%")[1]), ("#custom-mem", 0, air("G")[1]),
                   ("#custom-kb.l0.r1", air("u")[0], air("s")[1]), ("#custom-kb.l0.r1", air("U")[0], air("S")[1]),   # (us, and US with Caps Lock:
                   ("#custom-kb.l0.r1", air("a")[0], air("r")[1]), ("#custom-kb.l2.r1", air("i")[0], air("r")[1]),  #  their air, width.sh's classes)

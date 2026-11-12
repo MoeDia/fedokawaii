@@ -22,7 +22,7 @@ MODS = {"MODKEY": "Super", "SHIFT": "Shift", "CTRL": "Ctrl", "WLR_MODIFIER_ALT":
 # an action: "spawn:COMMAND" (the words dwl runs; "spawnheld:COMMAND" when a held key goes on
 # repeating it — only the volume and the brightness: any key that opens a window must be one
 # press however long it is held, so it toggles once a press), or "FUNCTION:ARGUMENT" (dwl's own)
-TAGS = [f"{1 << i}" for i in range(9)]
+TAGS = [f"{1 << i}" for i in range(3)]
 ROWS = {
     "Super+Return":            ("terminal (foot)", ["spawn:footclient"]),
     "Super+Space":             ("launcher", ["spawn:kawa-menu --launcher"]),
@@ -68,10 +68,10 @@ ROWS = {
     "Super+T":                 ("layout: columns, left to right", ["setlayout:&layouts[1]"]),
     "Super+Y":                 ("layout: floating", ["setlayout:&layouts[2]"]),
     "Super+Shift+T":           ("the tiling layout used before", ["setlayout:0"]),
-    "Super+1…9":               ("go to workspace", [f"view:{t}" for t in TAGS]),
-    "Super+Shift+1…9":         ("send window to workspace", [f"tag:{t}" for t in TAGS]),
-    "Super+Ctrl+1…9":          ("also show workspace", [f"toggleview:{t}" for t in TAGS]),
-    "Super+Ctrl+Shift+1…9":    ("also show the window on workspace", [f"toggletag:{t}" for t in TAGS]),
+    "Super+1…3":               ("go to workspace", [f"view:{t}" for t in TAGS]),
+    "Super+Shift+1…3":         ("send window to workspace", [f"tag:{t}" for t in TAGS]),
+    "Super+Ctrl+1…3":          ("also show workspace", [f"toggleview:{t}" for t in TAGS]),
+    "Super+Ctrl+Shift+1…3":    ("also show the window on workspace", [f"toggletag:{t}" for t in TAGS]),
     "Super+Tab":               ("previous workspace", ["view:0"]),
     "Super+0":                 ("all workspaces at once", ["view:~0"]),
     "Super+Shift+0":           ("the window on every workspace", ["tag:~0"]),

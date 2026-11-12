@@ -340,7 +340,7 @@ screen and the bar's paper share one rhythm.
   running out) and its time, a stopwatch's picture and its time. Then the lengths, aligned, no icons, the unit `muted`, each
   with its key (1–5); the stopwatch with its own picture (s); cancel while one runs (c).
 - **Stamp** (the bar's workspace seal): a round vermilion seal 26 px across (28 as it lands), clean-edged, its
-  numeral (一 to 九, drawn 16 × 16 for it) in Black, wholly inside the circle.
+  numeral (一 to 三, drawn 16 × 16 for it) in Black, wholly inside the circle.
 - **Chosen** (one of several: an output, a mode): a vermilion dot, 6 px round, in the row's
   value column — the hanko's mark.
 - **Tooltip**: a panel one row high on the solid `surface`, pad 8, words only (the bar's: GTK's
@@ -607,7 +607,7 @@ content, inside its margin of one cell:
 behind them, ever; `style.css`; every picture drawn by `tools/build-themes.py`, per mood, exactly to its box). Each mood has
 its own paper (`tile`): ink-dyed on the dark, kinari on the light. A tile is the frame (§4) round the paper and a faint
 fibre in it — one frame, nothing inside it. Between tiles: 4 px inside a group, 12 between groups, whatever the group. The
-workspaces: one tile each; its numeral (一–九) faint while empty, the words' ink while it holds windows, `asagi` while it
+workspaces: one tile each; its numeral (一–三) faint while empty, the words' ink while it holds windows, `asagi` while it
 asks; the one you are on stamped with the red seal, its numeral black inside it. The clock shows the date, the day's kanji
 and the time to the second.
 
@@ -779,7 +779,7 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
   from the palette only. Quick settings' row pictures are art pieces too: `#` keeps the state's ink and each
   takes one second ink of its own, a few pixels with a meaning (the moon's star and the sun's disc gold, the screensaver's z's
   and the wave's curl asagi, the power stem a lit wick in flame …); red only for on (recording's lamp).
-- **Kanji appear in three places only**: the workspace stamps (一–九), the bar's day kanji, and
+- **Kanji appear in three places only**: the workspace stamps (一–三), the bar's day kanji, and
   the lock's quote. Everywhere else — headings, menus, TUIs, the launcher — a pixel icon.
 - Each thing its own picture: no two icons alike (the weather's sun is not brightness's).
 - Icons that move (frames `name-0` … in icons.txt, at the rate given): the television with its

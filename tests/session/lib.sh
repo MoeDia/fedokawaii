@@ -88,13 +88,13 @@ jtext() {
   [[ $j == "<span line_height='14336'>"*"</span>" ]] && { j=${j#"<span line_height='14336'>"}; j=${j%"</span>"}; }
   printf '%s\n' "$j"
 }
-# tagrow [MON/] — the nine workspaces as the bar shows them: "1:sel 2:occ 3:emp 4:- …" (- hidden;
+# tagrow [MON/] — the three workspaces as the bar shows them: "1:sel 2:occ 3:emp" (- hidden;
 # each is its kanji numeral on the bar)
-# the workspaces' numerals as the bar draws them: 一 … 九 drawn 16 × 16 (icons.sh's ws-1 … ws-9 bar twins)
-mapfile -t KANJI_DIGITS < <(. "$REPO/configs/home/.config/fedokawaii/icons.sh"; for n in 1 2 3 4 5 6 7 8 9; do v=ICON_WS_${n}_BAR; printf '%s\n' "${!v}"; done)
+# the workspaces' numerals as the bar draws them: 一 … 三 drawn 16 × 16 (icons.sh's ws-1 … ws-3 bar twins)
+mapfile -t KANJI_DIGITS < <(. "$REPO/configs/home/.config/fedokawaii/icons.sh"; for n in 1 2 3; do v=ICON_WS_${n}_BAR; printf '%s\n' "${!v}"; done)
 tagrow() {
   local i j c out=""
-  for i in 1 2 3 4 5 6 7 8 9; do
+  for i in 1 2 3; do
     rd j "${1:-}tag$i"
     if [[ $j == '{"text":""}' ]]; then c=-
     elif [[ $j =~ \"class\":\[\"tag\",\"([a-z]+)\"\] && $j == *"\"text\":\"${KANJI_DIGITS[i - 1]}\""* ]]; then c=${BASH_REMATCH[1]:0:3}

@@ -4,13 +4,13 @@
 . "$(dirname "$0")/../lib/harness.sh"
 . "$(dirname "$0")/lib.sh"
 
-case_ "workspaces 1–9: Super held, N pressed, Super let go; exit 0"
+case_ "workspaces 1–3: Super held, N pressed, Super let go; exit 0"
 sandbox; stub wtype
-for n in 1 2 3 4 5 6 7 8 9; do rc 0 kawa-tag "$n"; called "^wtype -M logo -k $n -m logo$"; done
-eq "$(wc -l <"$CALLS")" 9
+for n in 1 2 3; do rc 0 kawa-tag "$n"; called "^wtype -M logo -k $n -m logo$"; done
+eq "$(wc -l <"$CALLS")" 3
 case_ "the bar's own clicks: every custom/tagN runs kawa-tag N"
 eq "$(grep -oE '"custom/tag[1-9]": \{.*"on-click": "kawa-tag [1-9]"' "$REPO/configs/home/.config/waybar/config.jsonc" \
-  | sed -E 's/"custom\/tag([1-9])".*"kawa-tag ([1-9])"/\1=\2/' | tr '\n' ' ')" "1=1 2=2 3=3 4=4 5=5 6=6 7=7 8=8 9=9 "
+  | sed -E 's/"custom\/tag([1-9])".*"kawa-tag ([1-9])"/\1=\2/' | tr '\n' ' ')" "1=1 2=2 3=3 "
 
 case_ "the layout icon: next / the one before, from the layout shown — spiral ⇄ columns only"
 sandbox; stub wtype; mkdir -p "$XDG_RUNTIME_DIR/dwl-bar/DP-2"
@@ -30,9 +30,9 @@ case_ "…on the clicked bar's monitor: its own layout, not the focused one's"
 lay spiral; lay columns DP-2/; reset_calls
 WAYBAR_OUTPUT_NAME=DP-2 kawa-tag layout next; called "^wtype -M logo -k s -m logo$" "DP-2: columns → spiral"
 WAYBAR_OUTPUT_NAME=HDMI-A-1 kawa-tag layout next; called "^wtype -M logo -k t -m logo$" "no file of its own: the focused one's"
-case_ "anything but 1–9: exit 2, usage said, no key pressed"
+case_ "anything but 1–3 (there are exactly three): exit 2, usage said, no key pressed"
 sandbox; stub wtype
-for a in 0 10 -1 a "" " 1" "1 " $'1\n2' 01 "\$(touch $TMP/pwned)" '1;id' '*'; do
+for a in 0 4 9 10 -1 a "" " 1" "1 " $'1\n2' 01 "\$(touch $TMP/pwned)" '1;id' '*'; do
   rc 2 kawa-tag "$a"; has "$(kawa-tag "$a" 2>&1)" "usage"
 done
 rc 2 kawa-tag; rc 2 kawa-tag 1 2
@@ -47,7 +47,7 @@ eq "$r" 1; has "$out" "wtype"
 called "^notify-send -a desktop .*wtype"
 case_ "wtype failing (no virtual keyboard: not dwl, or not running): its failure passed on"
 sandbox; stub wtype 'echo "Compositor does not support the virtual keyboard protocol" >&2; exit 1'
-rc 1 kawa-tag 4
+rc 1 kawa-tag 3
 
 case_ "a held click (20 in a row): 20 presses, each whole"
 sandbox; stub wtype

@@ -29,11 +29,11 @@ two desks, one window each; in the bar 二 is in ink, and 三 is under the seal
 ```
 
 ## idea
-One screen fills up fast. So you have nine desks, and the screen shows one at a time. The other eight wait exactly as you left them.
+One screen fills up fast. So you have three desks, and the screen shows one at a time. The other two wait exactly as you left them.
 
-[[Super+1]] to [[Super+9]] go to a desk. [[Super+Shift+1]] to [[Super+Shift+9]] send the focused window to a desk, and you stay where you are. [[Super+Tab]] goes back to the desk you were on before. Press it again to return.
+[[Super+1]] to [[Super+3]] go to a desk. [[Super+Shift+1]] to [[Super+Shift+3]] send the focused window to a desk, and you stay where you are. [[Super+Tab]] goes back to the desk you were on before. Press it again to return.
 
-The bar keeps count. 一, 二 and 三 always show; 四 to 九 appear only once used. A faint numeral is an empty desk. A numeral in ink holds windows. The vermilion seal marks the desk you are on.
+The bar keeps count: 一, 二 and 三, always there. A faint numeral is an empty desk. A numeral in ink holds windows. The vermilion seal marks the desk you are on.
 
 ```term send
 move the focused window to another desk without going there yourself
@@ -46,13 +46,13 @@ Warm-up: Press [[Super+2]], then [[Super+Return]]. Press [[Super+3]], then [[Sup
 
 Real: Press [[Super+Tab]] twice, slowly, and watch the seal hop between 二 and 三. Stay on desk 3. Press [[Super+Shift+2]]: the files window leaves, and desk 3 is empty. Press [[Super+2]] to find it beside the terminal, in the spiral.
 
-Stretch: Predict first. You are on desk 2 with two windows. You press [[Super+Shift+5]], then [[Super+Tab]]. Write down where you are and what you see. Then try it. Close the windows with [[Super+Q]] when you are done.
+Stretch: Predict first. You are on desk 2 with two windows. You press [[Super+Shift+1]], then [[Super+Tab]]. Write down where you are and what you see. Then try it. Close the windows with [[Super+Q]] when you are done.
 
 ```hint
 Sending moves a window, not you. Super+Tab remembers the desk you came from.
 ```
 ```hint
-After Super+Shift+5 you are still on 2, with one window. You had come to 2 from 3, so Super+Tab takes you to 3, which is empty now. The sent window waits on 5.
+After Super+Shift+1 you are still on 2, with one window. You had come to 2 from 3, so Super+Tab takes you to 3, which is empty now. The sent window waits on 1, beside the browser.
 ```
 
 ## check
@@ -63,7 +63,7 @@ proof: grep -Eq 'MODKEY\|SHIFT, +KEY, +tag,' src/dwl/config.h
 ```
 
 ## behind
-dwl calls a desk a tag. Each window carries a small mark, one of nine. The screen shows the windows whose mark matches the desk you are on. [[Super+3]] changes which mark is shown. [[Super+Shift+3]] changes the window's own mark. Nothing is closed or moved in memory; hidden windows just are not drawn.
+dwl calls a desk a tag. Each window carries a small mark, one of three. The screen shows the windows whose mark matches the desk you are on. [[Super+3]] changes which mark is shown. [[Super+Shift+3]] changes the window's own mark. Nothing is closed or moved in memory; hidden windows just are not drawn.
 
 ```picture
 <svg viewBox="0 0 400 120" role="img" aria-label="three windows carry marks 1, 2 and 2; the screen shows the windows whose mark matches the desk you are on">
@@ -85,8 +85,8 @@ grep -n 'TAGCOUNT (' ~/.local/src/dwl/config.h
 
 ## quiz
 ```quiz
-q: Which chord goes to desk 4?
-a: Super+4
+q: Which chord goes to desk 1?
+a: Super+1
 q: What does a faint numeral in the bar mean?
 a: the desk is empty
 q: Which chord returns to the desk you were on before?

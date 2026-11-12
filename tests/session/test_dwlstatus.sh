@@ -75,16 +75,16 @@ mkdir -p "$TMP/locale"; cp -r /usr/lib/locale/C.utf8 "$TMP/locale/" 2>/dev/null 
 LOCPID=$!; BG_PIDS+=("$LOCPID")
 case_ "a whole recorded session (one monitor, real dwl): the bar ends where dwl did, every file valid JSON"
 rc 0 status "$F/one-monitor.status"
-eq "$(tagrow)" "1:emp 2:sel 3:emp 4:- 5:- 6:- 7:- 8:- 9:-" "after quitting: no windows, workspace 2 shown"
+eq "$(tagrow)" "1:emp 2:sel 3:emp" "after quitting: no windows, workspace 2 shown"
 eq "$(bar layout)" "{\"text\":\"$ICON_SPIRAL_BAR\",\"class\":[\"spiral\",\"alone\"]}" "no window: the mark alone in the tile (it takes the tile's 8 px of paper after it)"
 eq "$(bar title)" '{"text":"","class":["l0","r0"]}'
 eq "$(bar kb)" '{"text":"us","class":["first","l0","r1"]}'
 eq "$(json_ok)" ""
 eq "$(find "$BAR" -name '*.tmp' | wc -l)" 0 "no half-written file left"
 
-case_ "recorded: a window asks for attention on workspace 1 while 2 is shown; 5 holds a window"
+case_ "recorded: a window asks for attention on workspace 1 while 2 is shown; 5 (an older nine-workspace stream) never shown"
 rm -rf "$BAR"; blk "$F/one-monitor.status" "tags 19 2 2 1" | kawa-dwlstatus
-eq "$(tagrow)" "1:urg 2:sel 3:emp 4:- 5:occ 6:- 7:- 8:- 9:-"
+eq "$(tagrow)" "1:urg 2:sel 3:emp"
 eq "$(jtext title)" "日本語のタイトル・テスト"
 case_ "recorded: monocle's [2] (an older session; monocle is gone): a symbol it does not know, as text; then the floating layout"
 rm -rf "$BAR"; blk "$F/one-monitor.status" "layout [2]" | kawa-dwlstatus
@@ -106,18 +106,18 @@ eq "$(bar title)" '{"text":"","class":["l0","r0"]}'
 case_ "recorded hot-plug: two monitors, each bar its own, the top files the focused one's"
 rm -rf "$BAR"; upto "$F/hotplug.status" "HEADLESS-3" | head -n -8 | kawa-dwlstatus
 m=("$BAR"/HEADLESS-*); eq "${#m[@]}" 2
-eq "$(tagrow HEADLESS-1/)" "1:occ 2:emp 3:sel 4:- 5:- 6:- 7:- 8:- 9:-" "HEADLESS-1: workspace 3 shown, windows on 1 and 3"
-eq "$(tagrow HEADLESS-2/)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
+eq "$(tagrow HEADLESS-1/)" "1:occ 2:emp 3:sel" "HEADLESS-1: workspace 3 shown, windows on 1 and 3"
+eq "$(tagrow HEADLESS-2/)" "1:sel 2:emp 3:emp"
 eq "$(tagrow)" "$(tagrow HEADLESS-2/)" "the focused monitor (HEADLESS-2) at the top"
 case_ "recorded hot-plug: a third monitor plugged in gets its own bar files"
 rm -rf "$BAR"; upto "$F/hotplug.status" "HEADLESS-3 kblayout" | kawa-dwlstatus
-eq "$(tagrow HEADLESS-3/)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
+eq "$(tagrow HEADLESS-3/)" "1:sel 2:emp 3:emp"
 eq "$(tagrow)" "$(tagrow HEADLESS-2/)" "the focus stays where it was"
 case_ "recorded hot-plug: the focused monitor pulled out — the top follows the focus to the next one"
 rm -rf "$BAR"; upto "$F/hotplug.status" "HEADLESS-3 selmon 1" | kawa-dwlstatus
 eq "$(tagrow)" "$(tagrow HEADLESS-3/)"
 eq "$(jtext title)" "$(jtext HEADLESS-3/title)"
-eq "$(tagrow HEADLESS-3/)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-" "its window moved over"
+eq "$(tagrow HEADLESS-3/)" "1:sel 2:emp 3:emp" "its window moved over"
 case_ "recorded hot-plug, whole: four monitors seen, every file valid JSON, focus back on HEADLESS-1"
 rm -rf "$BAR"; rc 0 status "$F/hotplug.status"
 eq "$(cd "$BAR" && ls -d HEADLESS-* | tr '\n' ' ')" "HEADLESS-1 HEADLESS-2 HEADLESS-3 HEADLESS-4 "
@@ -129,31 +129,32 @@ rm -rf "$BAR"
 sed -e 's/^HEADLESS-1 /DP-1 /; s/^HEADLESS-2 /HDMI-A-1 /; s/^HEADLESS-3 /eDP-1 /; s/^HEADLESS-4 /DP-10 /' \
   "$F/hotplug.status" | kawa-dwlstatus
 eq "$(cd "$BAR" && ls -d */ | tr '\n' ' ')" "DP-1/ DP-10/ HDMI-A-1/ eDP-1/ "
-eq "$(tagrow DP-1/)" "1:emp 2:emp 3:sel 4:- 5:- 6:- 7:- 8:- 9:-"
-eq "$(tagrow DP-10/)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
+eq "$(tagrow DP-1/)" "1:emp 2:emp 3:sel"
+eq "$(tagrow DP-10/)" "1:sel 2:emp 3:emp"
 eq "$(tagrow)" "$(tagrow DP-1/)"
 eq "$(json_ok)" ""
 
 # ── the workspaces ───────────────────────────────────────────────────────────
-case_ "1–3 always; 4–9 only while they hold a window, are shown or ask for attention"
-rm -rf "$BAR"; block DP-1 1 $((1 << 5)) 1 $((1 << 7)) '(@)' 0 x | kawa-dwlstatus
-eq "$(tagrow)" "1:sel 2:emp 3:emp 4:- 5:- 6:occ 7:- 8:urg 9:-"
-rm -rf "$BAR"; block DP-1 1 0 $((1 << 8)) 0 '(@)' 0 | kawa-dwlstatus
-eq "$(tagrow)" "1:emp 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:sel" "an empty workspace 9 you went to"
-case_ "a workspace that leaves the bar again when its last window goes"
-rm -rf "$BAR"; { block DP-1 1 $((1 << 4 | 1)) 1 0 '(@)' 0 x; block DP-1 1 1 1 0 '(@)' 0 x; } | kawa-dwlstatus
-eq "$(bar tag5)" '{"text":""}'
+case_ "exactly three, always shown: empty, holding windows, shown, asking for attention"
+rm -rf "$BAR"; block DP-1 1 $((1 << 1)) 1 $((1 << 2)) '(@)' 0 x | kawa-dwlstatus
+eq "$(tagrow)" "1:sel 2:occ 3:urg"
+rm -rf "$BAR"; block DP-1 1 0 $((1 << 2)) 0 '(@)' 0 | kawa-dwlstatus
+eq "$(tagrow)" "1:emp 2:emp 3:sel" "an empty workspace 3 you went to"
+case_ "a workspace whose last window goes: faint again, still there"
+rm -rf "$BAR"; { block DP-1 1 $((1 << 1 | 1)) 1 0 '(@)' 0 x; block DP-1 1 1 1 0 '(@)' 0 x; } | kawa-dwlstatus
+eq "$(tagrow)" "1:sel 2:emp 3:emp"
 case_ "Super+0 (all at once): every workspace shown as selected; urgent wins over selected"
-rm -rf "$BAR"; block DP-1 1 511 511 4 '(@)' 0 x | kawa-dwlstatus
-eq "$(tagrow)" "1:sel 2:sel 3:urg 4:sel 5:sel 6:sel 7:sel 8:sel 9:sel"
-case_ "tags past the ninth (a mask dwl would never print) and odd lines are no harm"
+rm -rf "$BAR"; block DP-1 1 7 7 4 '(@)' 0 x | kawa-dwlstatus
+eq "$(tagrow)" "1:sel 2:sel 3:urg"
+for n in 4 5 6 7 8 9; do [[ -e $BAR/tag$n.json ]] && _no "a file for workspace $n" || _ok; done
+case_ "tags past the third (a mask dwl would never print) and odd lines are no harm"
 rm -rf "$BAR"; { block DP-1 1 1023 1 0 '(@)' 0 x; printf 'DP-1 tags\nDP-1 tags a b c d\nDP-1 tags 1 $(id) 0 0\n'; block DP-1 1 1 1 0 '(@)' 0 x; } | kawa-dwlstatus
-eq "$(tagrow)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
+eq "$(tagrow)" "1:sel 2:emp 3:emp"
 eq "$(json_ok)" ""
 
 case_ "a leading zero (a cut line's digits: \"08\"): read as decimal, the reader lives on (an index of 08 ended it)"
 rm -rf "$BAR"; { block DP-1 1 8 1 0 '(@)' 08 x; block DP-1 1 8 1 0 '(@)' 1 y; } | sed 's/ tags 8 1 0 0$/ tags 08 01 0 00/' | kawa-dwlstatus
-eq "$(tagrow)" "1:sel 2:emp 3:emp 4:occ 5:- 6:- 7:- 8:- 9:-"
+eq "$(tagrow)" "1:sel 2:emp 3:emp"
 eq "$(jtext title)" "y" "the next block read"
 eq "$(bar kb)" '{"text":"ar","class":["other","l0","r1"]}'
 
@@ -235,14 +236,14 @@ for loc in tr_TR.UTF-8 ar_EG.UTF-8 tr_TR.UTF-8:locale-tr; do
   { CAPS=1 block HDMI-A-1 1 1 1 0 '(@)' 1 "قائمة — liste ışık"; } | XKB_DEFAULT_LAYOUT=fi,ir LOCPATH=$TMP/$d LC_ALL=$l kawa-dwlstatus 2>/dev/null
   eq "$(bar kb)" '{"text":"IR","class":["other","l2","r1"]}' "$loc, Caps Lock"
   eq "$(title_is "قائمة — liste ışık")" "" "$loc"
-  eq "$(tagrow HDMI-A-1/)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-" "$loc: HDMI-A-1 (an i in its name) has its own files"
+  eq "$(tagrow HDMI-A-1/)" "1:sel 2:emp 3:emp" "$loc: HDMI-A-1 (an i in its name) has its own files"
 done
 
 # ── the per-monitor files, as each bar reads them ────────────────────────────
 case_ "each bar shows its own monitor; a bar told no name, or a monitor not reported yet: the focused one's"
 rm -rf "$BAR"
-{ block DP-1 0 3 1 0 '(@)' 0 "on the left"; block HDMI-A-1 1 $((1 << 4)) $((1 << 4)) 0 '><>' 0 "on the right"; } | kawa-dwlstatus
-for m in tag1 tag5 layout title; do
+{ block DP-1 0 3 1 0 '(@)' 0 "on the left"; block HDMI-A-1 1 $((1 << 2)) $((1 << 2)) 0 '><>' 0 "on the right"; } | kawa-dwlstatus
+for m in tag1 tag3 layout title; do
   ex=$(wbexec "custom/$m")
   eq "$(WAYBAR_OUTPUT_NAME=DP-1 sh -c "$ex")" "$(bar "DP-1/$m")" "$m on DP-1"
   eq "$(WAYBAR_OUTPUT_NAME=HDMI-A-1 sh -c "$ex")" "$(bar "HDMI-A-1/$m")" "$m on HDMI-A-1"
@@ -283,7 +284,7 @@ rm -rf "$BAR"
   printf 'DP-1 tags 7 1 1 0\nDP-1 kblayout 1\n'; } | kawa-dwlstatus
 eq "$(bar layout)" "{\"text\":\"$ICON_SPIRAL_BAR\",\"class\":\"spiral\"}" "the layout stays the last good one"
 eq "$(bar kb)" '{"text":"ar","class":["other","l0","r1"]}' "the keyboard stays the last good one"
-eq "$(tagrow)" "1:sel 2:occ 3:occ 4:- 5:- 6:- 7:- 8:- 9:-" "the next whole tags line counts"
+eq "$(tagrow)" "1:sel 2:occ 3:occ" "the next whole tags line counts"
 eq "$(json_ok)" ""
 case_ "a burst of 1125 lines (125 title changes at once): all read, the last one shown, quickly"
 rm -rf "$BAR"; pokes >/dev/null
@@ -318,7 +319,7 @@ rm -rf "$BAR"; block DP-1 1 1 1 0 '(@)' 0 x | kawa-dwlstatus; rc 0 kawa-dwlstatu
 kill -0 "$WBPID" 2>/dev/null && _ok || _no "waybar was killed by a poke"
 eq "$(json_ok)" "" "the files are written all the same: waybar reads them when it is up"
 case_ "waybar not running: the files are written, nothing fails"
-waybar_down; rm -rf "$BAR"; rc 0 status "$F/one-monitor.status"; eq "$(tagrow)" "1:emp 2:sel 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
+waybar_down; rm -rf "$BAR"; rc 0 status "$F/one-monitor.status"; eq "$(tagrow)" "1:emp 2:sel 3:emp"
 case_ "waybar restarted (a new PID) while the reader runs: the new one is found and poked"
 waybar_up; rm -rf "$BAR"; mkfifo "$TMP/p2"; kawa-dwlstatus <"$TMP/p2" & sp=$!; exec 7>"$TMP/p2"
 block DP-1 1 1 1 0 '(@)' 0 a >&7; sleep 0.5; pokes >/dev/null
@@ -356,7 +357,7 @@ case_ "the bar's folder deleted under it: the files come back with the next stat
 mkfifo "$TMP/p4"; kawa-dwlstatus <"$TMP/p4" & sp=$!; exec 7>"$TMP/p4"
 block DP-1 1 1 1 0 '(@)' 0 "same" >&7; sleep 0.5; rm -rf "$BAR"
 block DP-1 1 1 1 0 '(@)' 0 "same" >&7; exec 7>&-; wait "$sp"
-eq "$(jtext title)" "same"; eq "$(tagrow)" "1:sel 2:emp 3:emp 4:- 5:- 6:- 7:- 8:- 9:-"
+eq "$(jtext title)" "same"; eq "$(tagrow)" "1:sel 2:emp 3:emp"
 case_ "a runtime folder with a space in its path"
 mkdir -p "$TMP/run time"; XDG_RUNTIME_DIR="$TMP/run time" kawa-dwlstatus < <(block DP-1 1 1 1 0 '(@)' 0 "spaced")
 eq "$(cat "$TMP/run time/dwl-bar/title.json")" '{"text":"<span line_height='"'"'14336'"'"'>spaced</span>","class":["l0","r1"]}'

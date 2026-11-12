@@ -21,7 +21,7 @@ if [[ $# == 2 && $1 == kb && $2 == next ]]; then
   [[ -p $f ]] || exit 1
   { printf 'kb next\n' 1<>"$f"; } 2>/dev/null || exit 1     # (opened read-write: never waits)
   exit 0
-elif [[ $# == 1 && $1 =~ ^[1-9]$ ]]; then key=$1
+elif [[ $# == 1 && $1 =~ ^[1-3]$ ]]; then key=$1
 elif [[ $# == 2 && $1 == layout && $2 =~ ^(next|prev)$ ]]; then
   # the layout shown now (kawa-dwlstatus: the monitor's own file, else the focused one's)
   order=(spiral columns); keys=(s t); n=${#order[@]}; now=-1
@@ -32,7 +32,7 @@ elif [[ $# == 2 && $1 == layout && $2 =~ ^(next|prev)$ ]]; then
     if [[ $2 == next ]]; then key=${keys[0]}; else key=${keys[n - 1]}; fi
   elif [[ $2 == next ]]; then key=${keys[(now + 1) % n]}; else key=${keys[(now + n - 1) % n]}; fi
 else
-  echo "usage: kawa-tag 1-9 · kawa-tag layout next|prev · kawa-tag kb next" >&2; exit 2
+  echo "usage: kawa-tag 1-3 · kawa-tag layout next|prev · kawa-tag kb next" >&2; exit 2
 fi
 # (a click that does nothing would say nothing: the bar's clicks have no terminal to print to)
 command -v wtype >/dev/null || {

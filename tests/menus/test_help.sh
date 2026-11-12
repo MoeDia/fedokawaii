@@ -30,7 +30,7 @@ eq "$(fz_rows | sed -n 2p)" "info		Super+Return	terminal (foot)" "line 1 is a bi
 eq "$(fz_arg drop)" "" "centred"; fits
 case_ "every binding an info row: no glyph, the key as its name, what it does as its detail (the panel's column), as the sheet says"
 eq "$(fz_rows | grep '^info')" "$(python3 -I -c "$LINES" "$K")"
-has "$(fz_rows)" "info		Super+1…9	"
+has "$(fz_rows)" "info		Super+1…3	"
 case_ "every part under its icon and name: what follows a colon or is in brackets at the heading's end"
 eq "$(fz_rows | grep -vc -e '^part	' -e '^info	')" 0 "nothing but parts and info rows (the panel spaces its parts)"
 eq "$(fz_rows | head -n1)" "part	$ICON_TORII_SMALL	launch	" "the sheet starts with its first heading"
