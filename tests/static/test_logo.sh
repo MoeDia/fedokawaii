@@ -15,6 +15,9 @@ done
 cmp -s "$out/logo.xpm" "$REPO/art/grub/logo.xpm" && _ok || _no "art/grub/logo.xpm differs from a fresh build: run python3 tools/build-logo.py"
 rm -rf "$out"
 
+case_ "every logo asset is the owner's S109.1 rows, pixel for pixel (icon set, SVG, splash, GRUB, installer crest)"
+if out=$(python3 -B "$REPO/tests/static/logo-rows.py" "$REPO" 2>&1); then _ok; else _no "$(printf '%s\n' "$out" | grep -v '^ok ')"; fi
+
 case_ "the app icon: theme.sh links hicolor fedokawaii.* to the logo; kawa-theme re-points them on a switch"
 grep -q 'hicolor/${LOGO_FILE}x${LOGO_FILE}/apps/fedokawaii.png' "$REPO/theme.sh" && grep -q 'apps/fedokawaii' "$REPO/bin/kawa-theme" && _ok || _no "theme.sh or kawa-theme lacks the hicolor links"
 

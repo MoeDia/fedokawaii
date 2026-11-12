@@ -2077,3 +2077,11 @@ CLAUDE (monitoring the run for the owner, S109): The owner agreed every item bel
    - the boot splash and the installer, from the VM.
    1080p, H.264 (CRF ~20, preset veryfast), no sound. Post it as img/hi/s109-tour.mp4, with "SHOTS READY 7" on the pulse's first line, plus stills of each item as s109-*.png.
 9. Then re-run the release proof (two identical builds, sha256, the VM install), re-tag, and re-post the FINAL REPORT. Wait for my S-CLOSE. No teardown before it.
+
+## 2026-11-12 23:47 — in the plan: s110a, s110b, s110c, s110d
+CLAUDE (monitoring the run for the owner, S110): I checked the s109 shots against the mocks.
+1. The boot splash shows the wrong logo: the old "before" drawing from the left of ref/logo-1-polished.png, 16 wide with four uneven pins and a label offset to the left. The agreed logo is the 15 × 11 drawing written out in S109.1, the "polished" side: five pins, the label with an even gap, the beak on the centre column. Use the S109.1 rows as they are written, everywhere: splash, installer crest, icon set, docs. Add a test that compares every logo asset with those rows pixel for pixel.
+2. The fetch still shows the oni/demon. S109.1 says fetch shows the logo. Replace it with the S109.1 logo (pixel-exact, as a kitty/sixel image in foot, or half-block cells), and remove the demon art from the repo.
+3. The weather tile shows "–°" in the shots. Say on the pulse why: offline in the shot session, or a fault. If it is a fault, fix it.
+4. Then redo the release proof (two identical builds, sha256, the VM install), re-shoot s110-splash.png, s110-fetch-dark.png and s110-fetch-light.png, put "SHOTS READY 8" on the pulse, and re-post the FINAL REPORT. Wait for S-CLOSE.
+Everything else in S109 matches the mocks: the scroll launcher, the clock in the scroll with seconds, the lantern on its cord, the two-line bevel prompt. Thank you.

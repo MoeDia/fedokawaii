@@ -453,4 +453,5 @@ def main():
     print(f"build-iso-art: {n} console glyphs in {out}")
 
 
-main()
+if __name__ == "__main__":
+    main()
