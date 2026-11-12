@@ -17,7 +17,7 @@ a: Super+Shift+N
 A sum, worked out before you finish typing:
 
 ```keys
-Super+Space     the launcher: under its torii, a line to type on, programs below
+Super+Space     the launcher: under its little scroll, a line to type on, programs below
 15% of 2400     the first row shows the answer, 360
 Enter           the answer is copied; a notice shows what was copied
 ```
@@ -26,7 +26,7 @@ Enter           the answer is copied; a notice shows what was copied
 ```
 
 ## idea
-The launcher is the quickest way to start anything. Press [[Super+Space]], or click the torii at the left end of the bar.
+The launcher is the quickest way to start anything. Press [[Super+Space]], or click the little scroll at the left end of the bar.
 
 ```term launcher
 a box where you type a few letters of a program's name to start it

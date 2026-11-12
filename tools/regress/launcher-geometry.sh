@@ -4,7 +4,7 @@
 # both themes) and measured against docs/design-system.md §3, §4 and §6 to the pixel —
 #   · centred on the screen: its hairlines on x 755 and x 1164, y 389 and y 690 (410 × 302),
 #     two rows of shadow (x 1165, y 691–692)
-#   · 16 px of pad: the heading's torii from y 406, the content 376 wide (x 772–1147)
+#   · 16 px of pad: the heading's scroll from y 406, the content 376 wide (x 772–1147)
 #   · the heading's rule on its row's row 10 (y 416), ending on the content's right edge
 #   · the line you type on: 20 high, the content's width, 8 px under the heading (y 434–453)
 #   · ten entries 20 apart (it never jumps while you type), each icon in the icon column
@@ -53,10 +53,10 @@ def run(y, a=X0 + 2, b=X1 - 1):
 def rows(a, b, x0, x1):
     ys = [y for y in range(a, b) if any(px[x, y] != ground for x in range(x0, x1))]
     return (min(ys), max(ys)) if ys else None
-# the heading: torii (12 px, accent) in the icon column, the rule on y 416 to the content's edge
+# the heading: scroll (12 px, accent) in the icon column, the rule on y 416 to the content's edge
 tor = rows(Y0 + 2, Y0 + 40, C0, C0 + 16)
 if tor is None or tor[0] < Y0 + 17 or tor[1] > Y0 + 36:
-    no(f"the heading's torii on rows {tor}, not inside its row ({Y0 + 17}–{Y0 + 36})")
+    no(f"the heading's scroll on rows {tor}, not inside its row ({Y0 + 17}–{Y0 + 36})")
 rule = [x for x in range(C0 + 100, X1) if px[x, Y0 + 27] != ground]
 if not rule or max(rule) != C1:
     no(f"the heading's rule ends on x {max(rule) if rule else None}, not the content's edge {C1}")

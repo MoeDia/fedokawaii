@@ -125,11 +125,11 @@ for n in arts:
         print(n, len(grid) + 5, grid == logo and set(light) == set(pal), not bad, foreign or "ok"); continue
     print(n, len(grid), {len(r) for r in grid} == {20}, not bad, foreign or "ok")
 EOF
-has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same thirteen"
-eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 13 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
+has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same twelve (logo among them)"
+eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 12 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
 case_ "each picture drawn: 8 lines of 20 cells, two pixels per cell in 24-bit colour"
 eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 11 "logo: 11 lines"
-for n in inventory skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen; do
+for n in inventory skull neko daruma pc fuji onigiri chochin cassette kitsune ramen; do
   out=$(F "$n")
   eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$out")" 8 "$n"
   lacks "$out" "38;2;;" "$n: a colour missing"
@@ -161,7 +161,7 @@ ln -sfn "$HOME/.config/fedokawaii/themes/dark" "$HOME/.config/fedokawaii/current
 eq "$(F | logo_px '#=e7cfa1 w=2c2a26 r=eb5324')" "$want" "dark"
 out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 11
 eq "$(sed -n '3p;10p' <<<"$out" | grep -c '@\|●')" 2 "the facts on the logo's lines 2 to 9"
-case_ "no name: the logo; random: one of the thirteen, every time (30 runs)"
+case_ "no name: the logo; random: one of the twelve, every time (30 runs)"
 eq "$(F)" "$(F logo)" "no name: the logo"
 bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 11 ]] || bad=$((bad + 1)); done
 eq "$bad" 0

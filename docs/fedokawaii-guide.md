@@ -1514,7 +1514,7 @@ that start things, and the right ways to leave.
 ## 6.1 Logging in
 
 After the restart the login screen fills the display: the lock screen's own scene (§6.6) — the
-Game Boy screen, the torii shut, the tanuki at the gate — and his box: "Ah, you are back!".
+Game Boy screen, the temple gate shut, the tanuki at the gate — and his box: "Ah, you are back!".
 There is one person on this computer, so there is no user name to type: just type your
 password.
 
@@ -1642,7 +1642,7 @@ walks along it from left to right.
 
 | # | Part | What it shows | Click |
 |---|---|---|---|
-| 1 | **torii key** | the torii, on a vermilion tile at the far left | opens the launcher |
+| 1 | **scroll key** | the hanging scroll, on a vermilion tile at the far left | opens the launcher |
 | 2 | **workspaces** | kanji numerals: 一 二 三 (1, 2, 3), always there. Each is a tile of its own: its numeral faint = empty; in ink = windows on it; stamped with a vermilion seal, its numeral pale = the one you are on; asagi = something there wants attention | goes to it |
 | 3 | **layout icon** | spiral (the default), columns or floating — §7.1 | spiral ⇄ columns (from floating: spiral · right: columns) |
 | 4 | **title** | the focused window | |
@@ -1701,11 +1701,11 @@ while it waits is in ch. 40.
 
 ## 6.6 Locking the screen
 
-<!-- fig:lock | The lock screen in both themes: a Game Boy screen at night, the torii shut, two stone lanterns, the tanuki at the gate with his staff and his box at the foot (dark: lamp-lit ink, stars; light: paper, olive, sage, slate). -->
+<!-- fig:lock | The lock screen in both themes: a Game Boy screen at night, the temple gate shut, two stone lanterns, the tanuki at the gate with his staff and his box at the foot (dark: lamp-lit ink, stars; light: paper, olive, sage, slate). -->
 
 The **lock screen** (gtklock, started by `kawa-lock`) is a picture, not a form: a Game Boy
 screen, 160 × 144 of its own pixels, each of them 4 × 4 on a 1080p screen, in four shades of
-the theme and nothing else. A torii stands shut between pines, two stone lanterns flicker beside
+the theme and nothing else. A roofed temple gate stands shut between pines, two stone lanterns flicker beside
 it (on the dark, the stars twinkle), and at the gate waits a tanuki with his staff, his box at
 the foot of the screen: "Who goes there?". No date, no time, no keys.
 
@@ -3229,8 +3229,8 @@ no process to draw itself.
 A terminal is as wide as the place the tiling gives it, and that changes whenever a window
 opens or closes beside it (§7.1). The line stays one line and ends a column short of the edge;
 when it would not, it gives up, in this order and only as far as it must: the time the
-command took, the branch, the folder above, and at last the folder's own end. The torii and
-the code — how the last command went — are never given up. Once its command runs, an entry
+command took, the branch, the folder above, and at last the folder's own end. The ›
+and the code — how the last command went — are never given up. Once its command runs, an entry
 keeps its line as it was, so the history above reads as a column of them. Lines already
 printed are the terminal's: when a window narrows, foot re-wraps what is above the prompt to
 the new width, and joins it again when the window widens.
@@ -4420,9 +4420,9 @@ setting in a call that decides what the others hear.
 
 ## 14.1 The launcher
 
-<!-- fig:launcher | The launcher (Super+Space): under its torii, the line you type on, then each entry's icon — a window program's own, or the desktop's seal — and its name, on both themes. -->
+<!-- fig:launcher | The launcher (Super+Space): under its scroll, the line you type on, then each entry's icon — a window program's own, or the desktop's seal — and its name, on both themes. -->
 
-**Super+Space**, or the torii key at the left of the bar. Type part of a name, Enter starts
+**Super+Space**, or the scroll key at the left of the bar. Type part of a name, Enter starts
 it, Esc closes.
 
 > **On Windows.** This is the Start menu's search box: press the key, type, Enter. It looks
@@ -4432,7 +4432,7 @@ it, Esc closes.
 remember it.
 
 1. Press **Super+Space**. A panel opens in the middle of the screen, drawn as every menu is:
-   its heading — the torii and *launcher* —, the line you type on, and programs below, ten
+   its heading — the hanging scroll and *launcher* —, the line you type on, and programs below, ten
    rows of them (more scroll). It keeps its size while you type, so nothing jumps.
 2. Type `fil`. The list shrinks to the names that match, **Files** among them; move to it with
    **↓** if it is not the first.
@@ -4515,7 +4515,7 @@ remember it.
 | Up · Down · Tab | move in the list (the first one lands on the first row) |
 | Enter | start the highlighted program, or the first when none is highlighted; on the answer's row, copy it |
 | the mouse | the row under the pointer lights at once; a click starts it, the wheel scrolls |
-| Esc · Super+Space · the torii | close |
+| Esc · Super+Space · the scroll | close |
 
 **Read more:** the launcher is part of the desktop's own panel, `bin/kawa-panel` (its
 heading comment says how entries are ranked); the entries are the `.desktop` files of
@@ -10868,7 +10868,7 @@ Fedora's installer does.
 
 The **boot menu** is a GRUB theme in the same language, at your monitor's native resolution:
 plain sumi ink with a hem of seigaiha waves along the bottom edge, fading upwards in an ordered
-dither; the torii above a quiet box of entries, the chosen one filled vermilion with its words
+dither; the hanging scroll above a quiet box of entries, the chosen one filled vermilion with its words
 in paper, a thin vermilion line counting down, and under it one faint line of keys: *enter
 boot · e edit · c console*. Its text is Sumi UI at two to four times its 16-pixel grid (32 px
 up to 1440p, 48 on a 4K screen, 64 on 5K), in GRUB's own bitmap format (`art/grub/sumi-*.pf2`).
@@ -14397,7 +14397,7 @@ and the style in quotes. `monospace` and `sans-serif` are the generic names prog
 Every icon is drawn as text in `art/icons.txt` — `#` for a pixel, `.` for nothing — on the same
 16 px grid as Sumi UI, weighted as its letters are (upright strokes 2 px, level ones 1 px).
 Two shapes: an even-sized icon beside words — most are 14 × 14 — is centred on the middle of
-the capital letters; an odd one, fifteen rows tall — the torii, the layouts, the gamepad, the
+the capital letters; an odd one, fifteen rows tall — the hanging scroll, the layouts, the gamepad, the
 cat — is *seal-sized*, standing as the font's kanji do, so in the bar kanji and icons sit
 alike.
 `tools/build-icons.py` merges each drawing into a few rectangles and writes
@@ -14411,25 +14411,26 @@ space, so a module's padding is the paper before its icon's ink and 8 px the pap
 icon and its value, whatever the icon. Each font carries one harmless hinting instruction, so FreeType
 never auto-hints it: every pixel lands exactly where it is drawn.
 
-A drawing is a block that starts with `@name`; this is the first in the file, the torii:
+A drawing is a block that starts with `@name`; this is the first in the file, the hanging scroll:
 
 ```text
-@torii
-##...........##
-###############
-.#############.
-...##.....##...
-...##.....##...
-###############
-...##.....##...
-...##.....##...
-...##.....##...
-...##.....##...
-...##.....##...
-...##.....##...
-...##.....##...
-...##.....##...
-...##.....##...
+@kakejiku adv=16 x=0
+.......##.......
+......#..#......
+.##############.
+..#..........#..
+..#.########.#..
+..#..........#..
+..#..#####...#..
+..#..........#..
+..#..######..#..
+..#..........#..
+..#...####...#..
+..#..........#..
+..#..........#..
+.##############.
+....#......#....
+....#......#....
 ```
 
 To change an icon:
@@ -14537,9 +14538,9 @@ The prompt sends four, and foot acts on them:
 
 `fetch` prints the fedokawaii logo, twice its size and in the theme's own ink, beside the
 system facts. `fetch NAME` draws one of twelve pictures instead — a game's inventory, a skull,
-a beckoning cat, a daruma, a torii at sunset over the sea, a beige computer showing Mt Fuji,
+a beckoning cat, a daruma, a beige computer showing Mt Fuji,
 Fuji at dawn, an onigiri, a paper lantern, a cassette, a fox mask and a bowl of ramen
-(`inventory`, `skull`, `neko`, `daruma`, `torii`, `pc`, `fuji`, `onigiri`, `chochin`,
+(`inventory`, `skull`, `neko`, `daruma`, `pc`, `fuji`, `onigiri`, `chochin`,
 `cassette`, `kitsune`, `ramen`; `logo` the logo again); `fetch random` any of them. It is pure
 bash and prints in a few milliseconds.
 
@@ -16399,7 +16400,7 @@ a package is §42.11.
 | launcher and every menu | `kawa-panel` (this repository, Python and GTK), through `kawa-menu` | one look for the launcher, every menu and quick settings, one process; its sums answered as you type |
 | terminal | foot | fast, live dark/light palettes, prompt integration, pictures (Sixel) |
 | login | greetd + `kawa-greet` (this repository, Python and GTK) in cage | the lock screen's twin: your password only, in the theme you last had; cage is the smallest compositor that shows one window |
-| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — a Game Boy screen, a tanuki at a torii, the password as hearts in his box — and the login screen is its twin; wlopm powers the screens off without moving windows |
+| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — a Game Boy screen, a tanuki at a temple gate, the password as hearts in his box — and the login screen is its twin; wlopm powers the screens off without moving windows |
 | quick settings | `kawa-panel` (this repository, Python and GTK) · `kawa-quick` | a panel of tiles and meters, drawn on the pixel grid in the theme's colours; the launcher and the menus are the same panel's |
 | clipboard | wl-clipboard · cliphist · fzf · `kawa-clipkeep` (this repository, C) | history of text and pictures with a searchable window and picture previews (ImageMagick, as sixels); copies that outlive their program — the one clipboard keeper for wlroots is not packaged for Fedora, and a small one is quick to check |
 | notifications | mako | |

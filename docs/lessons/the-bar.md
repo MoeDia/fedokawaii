@@ -29,7 +29,7 @@ each tile answers a click with a panel right under it
 ## idea
 The bar is a row of tiles, like paper laid across the top. Read it from left to right.
 
-On the left, the torii opens the launcher. Then come the desks as numerals, the layout's icon, and the focused window's title. In the middle hangs a scroll with the date, the day and the time. On the right sit the music, the memory, the volume and the weather. Last comes the skull: a click on it opens quick settings.
+On the left, a little hanging scroll opens the launcher. Then come the desks as numerals, the layout's icon, and the focused window's title. In the middle hangs a scroll with the date, the day and the time. On the right sit the music, the memory, the volume and the weather. Last comes the skull: a click on it opens quick settings.
 
 ```term tile
 one part of the bar: an icon, a few words or a number, on its own piece of paper

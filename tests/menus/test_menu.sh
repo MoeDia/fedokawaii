@@ -3,7 +3,7 @@
 # (its fifo: the request, the caller; the panel decides one menu at a time — test_panel), what
 # it prints back, wrong use; and the launcher (the panel's: kawa-menu --launcher writes one
 # "toggle launcher" a press — every press reaches the panel, however fast, nothing waited for;
-# the panel decides the rest: centred, its key or the torii again closes it, the click that
+# the panel decides the rest: centred, its key or the scroll again closes it, the click that
 # closed it does not reopen it, lit while open — test_panel). The panel is fake_panel (a
 # stand-in that reads the fifo and answers as each case says).
 . "$(dirname "$0")/../lib/harness.sh"

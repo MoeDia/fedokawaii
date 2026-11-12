@@ -21,7 +21,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
-| the lock (LK-2 "dmg"; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a red-less torii, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, torii, pines and lanterns, no stars |
+| the lock (LK-2 "dmg"; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, gate, pines and lanterns, no stars |
 | the lock's wallpaper (`build-lk2.py` paper()) | deep lacquer: the ground `181715` at the edges, lifted OKLab L +.018 to the middle by a soft round vignette, a fine brushed grain (sd .0024 L, under 2 % peak to peak); the frame `2d251e` stands 1.18:1 above it, its lit bevel 1.59:1 | warm washi: the ground `e8e3c2` lifted +.022 to the middle, a grain and 260 faint fibres (±.007 L); the frame `36382e` 9.3:1 |
 | its words | the tanuki's line in his box: "Who goes there?" | the same |
 | the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
@@ -275,7 +275,7 @@ screen and the bar's paper share one rhythm.
   `text_on_select`; everything else keeps its own ink, so a thing that is on stays so and red never fights a band. Held
   down by the pointer the ink goes strong (no band).
 - **Keycap** (wherever a key is named): a small tile, `key` paper in a 1 px `edge2` frame with its corners left out, a
-  lip of `edge2` under it, its label in `muted` centred by its ink. Super is the torii, Shift its arrow, 10 × 8 and 8 × 8,
+  lip of `edge2` under it, its label in `muted` centred by its ink. Super is the hanging scroll, Shift its arrow, 10 × 8 and 8 × 8,
   pictures of `panel-art.txt`; a letter as the sheet writes it (case is meaning); the other keys a short word (enter, tab,
   print). A row's own key stands at its right end and does the row; a menu with the sheet's words as names draws them so
   (`kawa-menu --caps`). In a text screen a key is a cell-high tile: ` key ` in `strong` on `edge`, foot's slots (§7).
@@ -346,7 +346,7 @@ screen and the bar's paper share one rhythm.
   value column — the hanko's mark.
 - **Tooltip**: a panel one row high on the solid `surface`, pad 8, words only (the bar's: GTK's
   tooltip window keeps a border of its own, so `style.css` pads the label by what is left).
-- **The launcher** (Super+Space or the torii): a panel 47 cells wide and always ten rows tall (it
+- **The launcher** (Super+Space or the scroll): a panel 47 cells wide and always ten rows tall (it
   never jumps while you type): the line you type on, then the entries — each an app's own 16 px
   icon, or ours for what has none (a terminal program, a page, a helper); a sum or a conversion
   is answered live in the first row and copied by Enter.
@@ -653,7 +653,7 @@ stands free on x 10–37 (rows 4–35), the first workspace's hairline 8 px afte
   (12 px, `accent_text`; the bell for an app that sends none of ours) and the title in `strong`, then the body in `text` on 20 px lines,
   aligned with the title; progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
-  left out), the title `strong`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the torii and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
+  left out), the title `strong`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
@@ -662,8 +662,8 @@ stands free on x 10–37 (rows 4–35), the first workspace's hairline 8 px afte
   round it (`ground`), its bezel `edge` (dark) / `art_ink` (light); nothing but the Game Boy screen in its middle,
   160 × 144 (no clock, no date, no power, no LED: "Focus"). Four shades a mood, nothing else, each a token (S41,
   `TOKENS` in build-lk2.py), lightest first, 0.18–0.27 apart in OKLab L: dark `text` `art_olive` `hi` `lo` (lamp-lit
-  sumi, `lo` a step under the case), light `view` `art_olive` `muted` `text` (paper, olive, sage, slate). On it a torii, its
-  gate shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
+  sumi, `lo` a step under the case), light `view` `art_olive` `muted` `text` (paper, olive, sage, slate). On it a roofed temple gate,
+  shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
   frames, out of step), on the dark the stars twinkling (`anim stars`, eight frames); the tanuki at the gate with his
   staff (`lock-tanuki.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
   reactions in turn that never tell which key, delete, right: he bows, wrong: eyes shut, he shakes his head); his box
@@ -696,7 +696,7 @@ stands free on x 10–37 (rows 4–35), the first workspace's hairline 8 px afte
   night (the lock's map, ×3, a quarter of its light), the lock's tanuki in his own light standing on the menu plate; the splash is the bloody head at ×8 (`head.png`, past the half of the boot `head-open.png`: its blood runs), the console's crest the same head at ×5 in one ink; its words PNG (Secure Boot loads no font), three
   lines, a 2 px bar counting down under a panel of the same width. Then the Linux console on a VT of its
   own: Sumi UI ×2 as a font, a 14 × 28 cell, §7's grammar in those cells on a page 72 columns wide, centred:
-  torii (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
+  the hanging scroll (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
   cursor, reaching one column beyond the page each side; what must be read at once in `text`, what is not
   there yet in `faint`. One page for all the questions (the password rows in the lock's grammar: a small fire a character in the seal's red, the newest eight, the caret a bar as tall as a fire), one for the disk (the lock's tanuki, 3 × 2 console tiles in one ink, flush with the rule's end, his soles on the last key's baseline), one for each refusal; progress is the
   five stages one a row (done ✓ `muted`, the one at work its hourglass turning, words `text`, its count at the right edge;
@@ -773,7 +773,7 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 
 - Every icon is ours, drawn in `art/icons.txt` on Sumi UI's grid in its weight: 1 px strokes both
   ways. **12 × 12** beside words, on the em's rows 1–12, centred on the capitals (§2);
-  **14 × 14** alone; the torii and Super+U's tabs **16 × 16**; the mood's head is a picture on the bar's end tile, 20 rows. Sumi Icons Term draws the same pixels,
+  **14 × 14** alone; the hanging scroll and Super+U's tabs **16 × 16**; the mood's head is a picture on the bar's end tile, 20 rows. Sumi Icons Term draws the same pixels,
   centred in two terminal cells. The panels' own pictures (`configs/home/.config/fedokawaii/panel-art.txt`: quick settings' rows on the
   **16 px** grid, in 1 px strokes, an instrument's 32 wide, a seal tile's 40 × 40, the seals, the keys' pictures, the months' flowers) are
   drawn by kawa-panel pixel for pixel in the theme's inks: `#` the row's ink (`muted` at rest, `strong` on or under the

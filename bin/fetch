@@ -4,8 +4,7 @@
 #
 #   fetch            the fedokawaii logo, at twice its size, in the current theme's ink
 #   fetch random     one of the pictures at random
-#   fetch NAME       that one: logo, inventory (a game's six slots), skull, neko (beckoning cat), daruma, torii (sunset over
-#                    the sea), pc (a beige computer showing Mt Fuji), fuji (dawn over the
+#   fetch NAME       that one: logo, inventory (a game's six slots), skull, neko (beckoning cat), daruma, pc (a beige computer showing Mt Fuji), fuji (dawn over the
 #                    mountain), onigiri, chochin (a paper lantern), cassette, kitsune (a fox
 #                    mask) or ramen
 #
@@ -118,26 +117,6 @@ ART_daruma=(
   "..ORRRRRRRRRRRRRRO.."
   "...OrrrrrrrrrrrrO..."
   "....OOOOOOOOOOOO...."
-)
-# shellcheck disable=SC2034  # read through the nameref in picture()
-ART_torii=(
-  "a=2d251e b=66629c c=82241f d=a84222 e=e2b540 S=fbe6a0 K=1c1916 T=eb5324 t=82241f s=005b8d z=a7d4e4 m=4f4086"
-  "aaaaaaaaaaaaaaaaaaaa"
-  "aaaKaaaaaaaaaaaaKaaa"
-  "bbbKKKKKKKKKKKKKKbbb"
-  "bbbbTTTTTTTTTTTTbbbb"
-  "cccccTTccccccTTccccc"
-  "cccTTTTTTTTTTTTTTccc"
-  "dddddTTdSSSSdTTddddd"
-  "eeeeeTTSSSSSSTTeeeee"
-  "mmmmeTTSSSSSSTTemmmm"
-  "sssssTTeeeeeeTTsssss"
-  "ssssstteeeeeettsssss"
-  "szssstteeeeesttsszss"
-  "ssssssssseesssssssss"
-  "sssszsssssssssszssss"
-  "ssssssssszzsssssssss"
-  "ssssssssssssssssssss"
 )
 # shellcheck disable=SC2034  # read through the nameref in picture()
 ART_pc=(
@@ -279,7 +258,7 @@ ART_ramen=(
   ".....OOrrrrrrOO....."
   ".....OOOOOOOOOO....."
 )
-NAMES=(logo inventory skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen)
+NAMES=(logo inventory skull neko daruma pc fuji onigiri chochin cassette kitsune ramen)
 
 rgb() { printf -v "$1" '%d;%d;%d' "0x${2:0:2}" "0x${2:2:2}" "0x${2:4:2}"; }
 

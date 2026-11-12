@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/content/test_shell.sh — the shell (~/.bashrc.d/fedokawaii.sh and ble.sh's settings,
 # ~/.config/blesh/init.sh), read by a real bash in a terminal of its own (pty_run.py), as
-# Fedora's ~/.bashrc reads it. The prompt — one short line: the torii green after a
+# Fedora's ~/.bashrc reads it. The prompt — one short line: the › green after a
 # command that went well, vermilion after one that failed (and its code, vermilion), the
 # folder after the one above it, the branch and * for changes, the time a slow command took,
 # the jobs waiting, then the › — in foot and on the text consoles, in a git repository and

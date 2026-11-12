@@ -96,7 +96,7 @@ GOLD = {"dark": "e2b540", "light": "986f2d"}
 
 def waybar_css(m, p):
     # what style.css takes: the words' inks, lit (asagi: under the pointer, or open), and the
-    # tiles (紙 kami) — their paper, the vermilion of the torii's, and the seal's,
+    # tiles (紙 kami) — their paper, the vermilion of the scroll key's, and the seal's,
     # the words on the seal
     rows = [("surface", p["surface"]),                               # (a tooltip's solid ground)
             ("faint", p["faint"]), ("muted", p["muted"]), ("text", p["text"]),
@@ -129,7 +129,7 @@ def png(w, h, rows):
 # words in sumi. A tile is the frame every floating thing has (docs/design-system.md §4: a
 # hairline round the paper, its corner pixels left out, and the shadow — light from the top
 # left — two rows under it and a column at its right) with the paper (TILE) and its faint fibre
-# inside: one frame, nothing inside it (no second rule). The torii and the cat on vermilion;
+# inside: one frame, nothing inside it (no second rule). The scroll key and the cat on vermilion;
 # the workspace you are on stamped with a round vermilion seal; the clock mounted as a hanging
 # scroll between brocade bands on rods with turned gold finials (軸先 jikusaki, f12's pick 3).
 # The bar's 39 rows, every tile alike (§8):

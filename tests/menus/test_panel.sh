@@ -383,7 +383,7 @@ for run in range(25):
             p.close("lost")                       # (dwl took the keyboard: the press on the bar)
         if WHAT == "menu":
             p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True), lambda rc, t: replies.append(rc))
-        elif WHAT == "launcher":                  # (the torii, Super+Space: kawa-menu --launcher, "toggle launcher")
+        elif WHAT == "launcher":                  # (the scroll, Super+Space: kawa-menu --launcher, "toggle launcher")
             p.request("launcher", kp.Launcher([]), None)
         else:
             p.request(WHAT)
@@ -392,21 +392,21 @@ for run in range(25):
     if p.visible != (40 % 2 == 1): bad.append((run, "end", p.visible))
 print(bad or "ok")')" ok "$what"
 done
-case_ "the launcher (the torii, Super+Space): in the middle of the screen, its own marker and poke; its key again closes it; pressed fast, every press counts"
+case_ "the launcher (the scroll, Super+Space): in the middle of the screen, its own marker and poke; its key again closes it; pressed fast, every press counts"
 eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.visible, p.what, p.mode, p.place, ", ".join(u.calls[:2]))')" \
   "True launcher menu ('centre', 0, None) show, light launcher on"
 eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
-eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the torii's module poked with SIGRTMIN+20"
+eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
 eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[('kakejiku_small', 'launcher', 17, 17)] (410, 302) (411, 306) []" "its heading the small hanging scroll; always ten rows tall: 17 + 28 + the line typed on (20) + 20 + 200 + 17 = 302"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
-  "the torii clicked while it is open: that click closed it — its own call does not reopen it"
+  "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
   "the next click opens it, however soon"
 eq "$(py 'fresh(); p.request(); p.request("launcher", kp.Launcher([]), None); print(p.what, "light quick off" in u.calls)')" "launcher True" "over quick settings: they close, it opens"
 eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); r = []; p.request("menu kawa-calendar", kp.Menu(["a"], drop=True), lambda rc, t: r.append(rc)); print(p.what, "light launcher off" in u.calls, r)')" \
-  "menu kawa-calendar True []" "a dropdown asked for while it is open: the dropdown in its place, the torii dark"
+  "menu kawa-calendar True []" "a dropdown asked for while it is open: the dropdown in its place, the scroll dark"
 case_ "a menu opens keyboard-first: the cursor on its first choice (or --select's); the pointer moves that one cursor, it stays where the pointer left it"
 eq "$(py 'fresh(); p.request("menu x", kp.Menu(["a", "b", "c"]), lambda rc, t: 0); print(p.focus)')" 0
 eq "$(py 'fresh(); p.request("menu x", kp.Menu(["a", "b", "c"], select=2), lambda rc, t: 0); print(p.focus)')" 2
@@ -1022,7 +1022,7 @@ print(u.calls, p.visible)')" "['light sound off'] False"
 case_ "the markers: each mode's file, holding the panel's pid while open, gone when closed; one left by a panel gone, cleared as it starts"
 eq "$(py 'import os; print(*[os.path.basename(kp.MARKS[m]) for m in kp.MODES])')" \
   "kawa-panel.open kawa-panel-sound.open kawa-panel-brightness.open"
-eq "$(py 'print(kp.POKE)')" "{'quick': 15, 'sound': 16, 'brightness': 14, 'launcher': 20}" "the cat +15 · a new +16 for the sound · the brightness module's own +14 · the torii's +20 for the launcher"
+eq "$(py 'print(kp.POKE)')" "{'quick': 15, 'sound': 16, 'brightness': 14, 'launcher': 20}" "the cat +15 · a new +16 for the sound · the brightness module's own +14 · the scroll's +20 for the launcher"
 R=$TMP/rt; mkdir -p "$R"
 eq "$(XDG_RUNTIME_DIR=$R py '
 import os
