@@ -32,3 +32,23 @@ Evidence, read 12 Nov 2026:
 Why not fixed downstream this round: two tries (Tue 10 Nov, VM proofs red, rolled back) with rpm `%_netsharedpath` to skip Fedora's file plus our own `/usr/local/share/dbus-1/services/org.freedesktop.Notifications.service`. A clean install would take it, but an installed machine has to reinstall mako to drop the file, and that fails whenever its build has left the mirrors ("installed, but not available"); deleting the file by hand breaks `rpm -V`. The cut rule (S73) says never half-built.
 
 What would fix it, for a later round: (a) mako built in setup (beside build_mako) installing only `org.freedesktop.Notifications.service`, replacing Fedora's package (one tool still: it is mako); or (b) `%_netsharedpath` from the first install on (the ISO sets the macro before dnf installs mako), with the reinstall only on the next mako update, so no reinstall of a vanished build is ever needed. (b) is smaller; it needs a VM proof of a clean install and of one mako update.
+
+## s67h, Helium's 1 px lines: written up for later (inbox S107.2; Thu 12 Nov 2026)
+
+The ask (S67.B2-4): Helium flat and square, its 1 px lines at 7:1 or more in both moods.
+Measured on the built look (Tue 10 Nov, headless dwl, both moods): light #c8c7ab on its
+surface 1.29:1 (tab list edge) and 1.51:1 (toolbar edge); dark #37322a 1.38-1.41:1.
+Before shots (dark, light, top crops): `~/.local/share/r28/s67h-before/` (copied from /dev/shm/s67h/before).
+No after shots: nothing could change the lines, so nothing shipped changed.
+
+Evidence (chromium.googlesource.com, tag 157.0.8103.38 = Helium 0.21.1.1's Chromium, read 10 Nov 2026):
+- `chrome/browser/ui/color/material_chrome_color_mixer.cc` (line 539): kColorToolbarContentAreaSeparator = kColorSysSurfaceVariant; `chrome/browser/ui/color/chrome_color_mixer.cc`: the other edge is AlphaBlend(icon, toolbar, 0x3A). Chromium mixes both itself.
+- `ui/gtk/gtk_color_mixers.cc`: the GTK nodes Chromium samples in GTK mode; none feeds these two colours. Tried: GTK overrides on `separator.chromium` and `frame.chromium > border`, re-shot: unchanged, rolled back.
+
+Why not fixed this round: the owner's rule is no patched build; GTK mode cannot reach the colours.
+
+What would fix it, for a later round (questionnaire E66 asks him which): (a) Helium built with a
+one-line colour mixer patch (kColorToolbarContentAreaSeparator and the tab list edge from the
+theme's line token); or (b) a theme extension in place of GTK mode, with a light and a dark
+build swapped by the theme switch (it loses live dark/light following). Widevine and screen-share
+audio need a re-test after either.
