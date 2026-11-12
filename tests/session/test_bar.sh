@@ -30,9 +30,10 @@ wbexec() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); impor
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(c[sys.argv[3]][sys.argv[4]])' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1" "${2:-exec}"; }
 
 # ── kawa-bar: each item, lit by its marker's live pid ─────────────────────────────────
-case_ "the items at rest: the torii, the cat, the date DD∕MM∕YYYY (its slashes Sumi UI's own ∕, in vermilion), the day's kanji"
+case_ "the items at rest: the launcher (a zero-width space: its picture the style's), the cat, the date DD∕MM∕YYYY (its slashes Sumi UI's own ∕, in vermilion), the day's kanji"
 setup; setrun
-eq "$(kawa-bar torii)" "{\"text\":\"$ICON_TORII\"}"
+ZW=$'\u200b'
+eq "$(kawa-bar launcher)" "{\"text\":\"$ZW\"}"
 C_SOCKET=f47b58 C_SOCKET_LIT=fbe6a0   # (S100, S102: the skull's sockets, vermilion; HP_HI while open)
 eq "$(kawa-bar cat)" "{\"text\":\"<span color='#$C_SOCKET'>$ICON_FACE_SOCKETS</span>$ICON_FACE_BAR\"}" "the dark mood: the skull, its sockets vermilion"
 # (the light mood: lighty — the theme's own colors.sh says which mood: THEME)
@@ -70,7 +71,7 @@ while read -r item mark name; do
   echo "$d${name/#-/}" >"$R/$mark"; [[ $name != - ]] && echo "$d $name" >"$R/$mark"; rc 1 kawa-bar --lit "$item"
   for junk in "" "-1" "0" "abc" "x $p"; do printf '%s\n' "$junk" >"$R/$mark"; rc 1 kawa-bar --lit "$item"; done
 done <<'EOF'
-torii kawa-launcher.open -
+launcher kawa-launcher.open -
 date kawa-drop.open kawa-calendar
 day kawa-drop.open kawa-calendar
 time kawa-drop.open kawa-timer
@@ -175,29 +176,29 @@ eq "$(kawa-bar date)" "{\"text\":\"$d\"}" "dark at the next run"
 rm -f "$R/kawa-drop.open"
 
 # ── the launcher: the panel's, lit while it shows it ──────────────────────────────────
-case_ "the launcher (the torii, Super+Space): the panel's — kawa-menu --launcher asks it (\"toggle launcher\"), nothing else; the torii's click runs only that"
+case_ "the launcher (the hanging scroll, Super+Space): the panel's — kawa-menu --launcher asks it (\"toggle launcher\"), nothing else; the scroll's click runs only that"
 setup; setrun; menus_sandbox; setrun
 reset_calls; rc 0 kawa-menu --launcher
 until_ 'grep -q "^kawa-panel toggle launcher$" "$CALLS"' && _ok || _no "the panel was not asked: $(tr '\n' '|' <"$CALLS")"
 eq "$(grep -c . "$CALLS")" 1 "one line, no menu of its own"
-eq "$(wbexec custom/torii on-click)" "setsid -f kawa-menu --launcher"
+eq "$(wbexec custom/launcher on-click)" "setsid -f kawa-menu --launcher"
 rc 2 kawa-menu --launcher --drop
-case_ "the torii lit exactly while the panel shows the launcher: its marker written by the panel's own mark() (its pid), read by kawa-bar; dark once it is taken away, or its pid dead"
+case_ "the scroll lit exactly while the panel shows the launcher: its marker written by the panel's own mark() (its pid), read by kawa-bar; dark once it is taken away, or its pid dead"
 out=$(python3 -I -B - "$REPO/bin/kawa-panel" <<'EOF' 2>&1
 import importlib.machinery as m, importlib.util as u, os, subprocess, sys
 sys.modules["gi"] = None
 l = m.SourceFileLoader("kp", sys.argv[1]); k = u.module_from_spec(u.spec_from_loader("kp", l)); l.exec_module(k)
-lit = lambda: subprocess.call(["kawa-bar", "--lit", "torii"])
-drawn = lambda: subprocess.check_output(["kawa-bar", "torii"], text=True).strip()
+lit = lambda: subprocess.call(["kawa-bar", "--lit", "launcher"])
+drawn = lambda: subprocess.check_output(["kawa-bar", "launcher"], text=True).strip()
 k.mark("launcher", True)
 print(lit(), open(k.MARKS["launcher"]).read().strip() == str(os.getpid()), drawn())
 k.mark("launcher", False)
 print(lit(), os.path.exists(k.MARKS["launcher"]), drawn())
 EOF
 )
-eq "$out" "0 True {\"text\":\"$ICON_TORII\",\"class\":\"active\"}
-1 False {\"text\":\"$ICON_TORII\"}"
-dead >"$R/kawa-launcher.open"; rc 1 kawa-bar --lit torii; rm -f "$R/kawa-launcher.open"
+eq "$out" "0 True {\"text\":\"$ZW\",\"class\":\"active\"}
+1 False {\"text\":\"$ZW\"}"
+dead >"$R/kawa-launcher.open"; rc 1 kawa-bar --lit launcher; rm -f "$R/kawa-launcher.open"
 
 # ── the pokes and the wakes ──────────────────────────────────────────────────────────
 case_ "kawa-dwlstatus --poke N pokes those alone (+15 no longer the mode tile's: it has its own dropdown); every poke wakes the long-running modules' fifos"
@@ -331,12 +332,12 @@ sys.exit("custom/gear" in c or c["modules-right"] != ["group/status", "custom/me
 EOF
 eq "$(wbexec custom/mode on-click)" "setsid -f kawa-quick dnd" "the mode tile: do not disturb's own dropdown, apart from the bar (a menu waits for its answer)"
 eq "$(wbexec custom/volume on-click-right) | $(wbexec custom/volume on-scroll-up) | $(wbexec custom/volume on-scroll-down)" "kawa-volume mute | kawa-volume up 2 | kawa-volume down 2"
-eq "$(wbexec custom/torii on-click)" "setsid -f kawa-menu --launcher"
+eq "$(wbexec custom/launcher on-click)" "setsid -f kawa-menu --launcher"
 eq "$(wbexec custom/weather on-click)" "setsid -f kawa-weather --menu"
 eq "$(wbexec custom/date on-click) $(wbexec custom/day on-click)" "setsid -f kawa-calendar setsid -f kawa-calendar"
 eq "$(wbexec custom/time on-click)" "setsid -f kawa-timer"
 case_ "each lit item's module answers the signal its opener pokes (the panel's: its panels, dropdowns and the launcher)"
-for m in custom/torii:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/menu:15 custom/mode:12 custom/layout:9; do
+for m in custom/launcher:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/menu:15 custom/mode:12 custom/layout:9; do
   eq "$(wbexec "${m%:*}" signal)" "${m#*:}" "${m%:*}"
 done
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -347,7 +348,7 @@ print(*[f"{c}:{k.poke_sigs("menu " + c)}" for c in ("kawa-calendar", "kawa-drive
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
 sys.modules["gi"] = None
 l = m.SourceFileLoader("kp", sys.argv[1]); k = u.module_from_spec(u.spec_from_loader("kp", l)); l.exec_module(k)
-print(k.POKE["launcher"], k.poke_sigs("launcher"))' "$REPO/bin/kawa-panel")" "20 [20]" "the launcher: the panel pokes the torii's +20"
+print(k.POKE["launcher"], k.poke_sigs("launcher"))' "$REPO/bin/kawa-panel")" "20 [20]" "the launcher: the panel pokes the scroll's +20"
 case_ "tooltips: a module either says what it is and does (a string from its JSON), or none at all (\"tooltip\": false) — never a JSON false (waybar shows the word)"
 python3 -B - "$REPO/tests/static" "$C" <<'EOF' && _ok || _no "see above"
 import json, sys
@@ -388,7 +389,7 @@ has "$(st urgent)" "color: @asagi;" "one asking for you: asagi"
 has "$(st selected)" "color: @seal-ink;" "where you are: on the seal, the paper's ink"
 has "$(st selected)" 'url("../fedokawaii/current/kami-seal.png")'
 has "$(grep -E '^\.tag \{' "$S_")" "color: @faint;" "an empty one: faint"
-for m in custom-torii custom-layout custom-menu custom-mem custom-volume custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
+for m in custom-launcher custom-layout custom-menu custom-mem custom-volume custom-weather custom-drives custom-date custom-day custom-time custom-mode; do
   grep -q "#$m\.active" "$S_" && _ok || _no "#$m has no lit look"
 done
 python3 -I - "$S_" <<'EOF' && _ok || _no "see above"
@@ -397,11 +398,11 @@ css = re.sub(r"/\*.*?\*/", "", open(sys.argv[1]).read(), flags=re.S); bad = 0
 for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
     if ".active" in sel:
         props = {p.split(":")[0].strip() for p in body.split(";") if ":" in p}
-        red = all(x.strip().startswith("#custom-torii") for x in sel.split(","))
-        # (lit: a word's ink — a vermilion tile's fill instead: its brighter picture and ground;
+        pic = all(x.strip().startswith("#custom-launcher") for x in sel.split(","))
+        # (lit: a word's ink — the launcher's scroll instead: its lit picture;
         # the mood's face its open frame, the lit fill being the shared rule's)
         if sel.strip() == "#custom-menu.active" and props == {"background-image"}: continue
-        if props != ({"border-image", "background-color"} if red else {"color"}): print(sel.strip(), "changes", props); bad = 1
+        if props != ({"background-image"} if pic else {"color"}): print(sel.strip(), "changes", props); bad = 1
 sys.exit(bad)
 EOF
 

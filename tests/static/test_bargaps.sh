@@ -173,12 +173,12 @@ for th in ("dark", "light"):
         if __import__("os").path.exists(T + th + "/" + old): bad.append(f"{th}/{old}: still there")
     sc = Image.open(T + th + "/kami-scroll.png").convert("RGBA")
     want(f"{th}/kami-scroll.png: its height", sc.size[1], height)
-tiles = ["#custom-torii", "#custom-menu", "#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
+tiles = ["#custom-menu", "#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
         ["#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-mode", "#custom-drives", "#custom-downloads",
          "#custom-kb", "#custom-mem", "#custom-volume", "#custom-weather"]
 for sel in tiles:
     p_, m_, b_, o = box(sel)
-    kind = "kami-red.png" if sel == "#custom-torii" else "kami-tile.png"
+    kind = "kami-tile.png"
     bi = o.get("border-image", "")
     if kind not in bi or not bi.split(")")[1].strip().startswith("10 7 9 6 / 10px 7px 9px 6px"): bad.append(f"{sel}: border-image {bi}")
     want(f"{sel}: its border (the air, the hairline, the shadow)", b_, [5, 2, 4, 2])
@@ -195,8 +195,7 @@ for sel in ("#custom-layout", "#custom-title"):
 # right the padding is 8 less the last glyph's air (the right slice: the hairline, the shadow)
 L = lambda s, ink: 1 + box(s)[0][3] + ink
 R = lambda s, ink: ink + box(s)[0][1]
-for sel, l, r in (("#custom-torii", IL("torii"), IR("torii")),
-                  ("#custom-tag1", IL("ws-1"), IR("ws-1")), ("#custom-tag3", IL("ws-3"), IR("ws-3")),
+for sel, l, r in (("#custom-tag1", IL("ws-1"), IR("ws-1")), ("#custom-tag3", IL("ws-3"), IR("ws-3")),
                   ("#custom-volume", 0, air("%")[1]), ("#custom-mem", 0, air("G")[1]),
                   ("#custom-kb.l0.r1", air("u")[0], air("s")[1]), ("#custom-kb.l0.r1", air("U")[0], air("S")[1]),   # (us, and US with Caps Lock:
                   ("#custom-kb.l0.r1", air("a")[0], air("r")[1]), ("#custom-kb.l2.r1", air("i")[0], air("r")[1]),  #  their air, width.sh's classes)
@@ -240,9 +239,19 @@ for sel in [f"#custom-tag{k}" for k in range(2, 10)] + ["#custom-timer", "#custo
 want("#custom-menu: the paper → the mark", L("#custom-menu", 0), PAD)
 want("#custom-menu: the mark → the paper's end", (1 + box("#custom-menu")[0][3] + 16 + box("#custom-menu")[0][1]) - (1 + box("#custom-menu")[0][3] + 16), PAD)
 want("#custom-menu: no picture of its own", re.findall(r"head-[a-z0-9-]+\.png", css), [])
-for sel in ("#custom-tag1", "#focused", "#custom-menu"):   # (the skull: quick settings' button, S99: the gear gone)
+for sel in ("#focused", "#custom-menu"):   # (the skull: quick settings' button, S99: the gear gone)
     want(f"→ {sel} (between groups)", gap(sel), 12)
-want("the screen's left edge → the torii's hairline (x 8)", box("#custom-torii")[1][3], 8)
+# the launcher (S109.3a): the hanging scroll standing free, no tile — kakejiku.png (28 × 32: 14 × 16 at
+# 2×) on x 10–37, on the bar's rows 4–35 (the tiles' hairline to hairline), 8 px before the first tile
+o = box("#custom-launcher")[3]
+want("#custom-launcher: no tile (no border), the picture's width its padding", (box("#custom-launcher")[2], box("#custom-launcher")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 28], False))
+want("#custom-launcher: its picture at rest, 0 4px, its size, once", o.get("background"), 'url("../fedokawaii/current/kakejiku.png") 0 4px / 28px 32px no-repeat')
+want("the screen's left edge → the scroll (x 10)", box("#custom-launcher")[1][3], 10)
+want("the scroll → the first tile's hairline (8 px: x 46)", box("#custom-launcher")[1][3] + box("#custom-launcher")[0][3] + box("#custom-tag1")[1][3], 46)
+want("lit: kakejiku-lit.png", box("#custom-launcher:hover, #custom-launcher.active")[3].get("background-image"), 'url("../fedokawaii/current/kakejiku-lit.png")')
+for th in ("dark", "light"):
+    for n in ("kakejiku.png", "kakejiku-lit.png"):
+        want(f"{th}/{n}: 28 × 32", Image.open(T + th + "/" + n).size, (28, 32))
 want("the face's hairline → the screen's right edge (x 1911: 8 px of air, the shadow's column in them)", 1 + box("#custom-menu")[1][1], 8)
 # the clock: the scroll sliced 5 22 4 22 (the rod and its brocade band each side, the finials
 # above and below); 8 px from the bands to the ink; 14 px of air between its parts, each

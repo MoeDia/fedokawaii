@@ -167,7 +167,7 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 
 /* commands */
 static const char *termcmd[]     = { "footclient", NULL };
-static const char *menucmd[]     = { "kawa-menu", "--launcher", NULL };   /* the torii's: one menu at a time */
+static const char *menucmd[]     = { "kawa-menu", "--launcher", NULL };   /* the bar's scroll's: one menu at a time */
 static const char *browsercmd[]  = { "kawa-browser", NULL };
 static const char *filescmd[]    = { "footclient", "yazi", NULL };
 

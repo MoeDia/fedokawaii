@@ -221,7 +221,7 @@ screen and the bar's paper share one rhythm.
 | shadow | 2 | — | two rows under a hairline (each a pixel further right), one column beside it (§4) |
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
-| emblem | 16 × 16 | — | the bar's torii and workspace stamp (glyphs) |
+| emblem | 16 × 16 | — | the bar's workspace stamp (glyphs) |
 | face | 16 × 16 | — | quick settings' mark on the bar's end tile: the cracked skull (ref/skull-narrow-jaw.png), Sumi Icons Bar's face (art/icons-bar.txt): 17 × 15, its middle column real, a pixel low (its mass on the line's middle), filled: a wide cranium, a crack from the crown into the left socket, two round sockets, the nose, a narrow jaw of five teeth (the 1-px gaps the one exception to two-pixel strokes); the bone in `text`; the sockets a glyph of no advance under it (@face-sockets, its own Pango span), vermilion at rest (dark `f47b58`, light `cb6336`, colors.sh `C_SOCKET`); while quick settings are open the bone `skull-lit` (dark `eb5324`, light `82241f`) and the sockets `C_SOCKET_LIT` (dark `fbe6a0` 2.9 : 1 on the bone, light `e2b540` 4.9 : 1); the crack a hole, never coloured; the prompt's skull the same drawing in one colour, its sockets holes; 10 px of paper either side. Its weather neighbour, the status group's last tile, 11 px before it: the sky's monoline glyph (sun, moon, the two mixed skies, cloud, fog, rain, snow, storm) and the temperature, colour on the glyph alone (the sun `gold` dark `e2b540` light `986f2d`, the moon `mauve`, every other sky `muted`; the figures in `text`), all `muted` once over an hour old; never gone: with no forecast (coming, offline, no place set) the cloud and `–°` in `faint`, the tooltip why; the clock's AM/PM in `mauve` (dark `d0aed0` Lc 62, light `845a8e` Lc 71 on the tile) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
 | right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
@@ -628,11 +628,12 @@ Across: the outer tiles' hairlines on x 8 and x 1911 — the windows' edges (§1
 paper's edge to the ink on both sides of every tile, and 10 from an icon's ink to its value's (words
 that change carry their first and last letters' own air in Sumi UI 16, `width.sh`'s `air`, so the
 10 px holds whatever the words); 4 px between
-the tiles of a group, 12 px between groups.
+the tiles of a group, 12 px between groups. At the left end no tile: the launcher's hanging scroll
+stands free on x 10–37 (rows 4–35), the first workspace's hairline 8 px after it, on x 46.
 
 | part | look |
 |---|---|
-| the torii (the launcher) | on a vermilion tile (`accent`), its emblem in `text_on_accent` |
+| the launcher | the hanging scroll (掛軸 kakejiku, S109.3a), no tile: 14 × 16 at 2× (`kakejiku.png`, tools/build-themes.py), outline dark `6b5a45` / light `122625`, paper `fbe6a0` / `fffbe8`, red band `f47b58` / `cb6336`, gold rods `e2b540` / `b08a3a`; lit (hover, open) its outline `asagi` |
 | a workspace | a tile each, its numeral (10 × 10) `faint` when empty, `text` holding windows; the one you are on: the stamp, its numeral Black; one asking for you `asagi` |
 | the layout and the title | one tile: the layout's mark (an icon alone) `muted`, the window's name `text` |
 | the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen: the date `DD/MM/YYYY` in `text` with slashes of our own in `accent_text` (`art/signs.txt`), the day's kanji `accent_text` exactly on the screen's centre line, the time `strong`; the date and the time in the lock's own letters (BW2 "dmg"): Sumi UI 14 regular, one weight lighter than the bar's bold, figures 6 × 10 on one size and the bar's baseline (the module's row 21), the seconds on that line, their colon blinking (there on an even second, a space as wide on an odd one; `kawa-timer bar`); 18 px between them, 10 to the right band, the date's side padded (17, the wings 17 too) so the kanji stays centred; 10–12 o'clock the 1's column taken back (`l1`), the scroll a pixel shorter on its right, the kanji unmoved |

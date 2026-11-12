@@ -145,9 +145,9 @@ built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbe
   has "$doc" "4 px between
 the tiles of a group, 12 px between groups" "the doc's gaps"
   has "$css" "margin: 0 0 0 3px;" "within a group: 3 and the shadow's column (4)"
-  has "$css" "#custom-tag1 { margin-left: 11px; }" "between groups: 11 and the shadow's column (12)"
+  has "$css" "#custom-tag1 { margin-left: 8px; }" "the first tile 8 px after the launcher's scroll (S109.3a)"
   has "$doc" "the outer tiles' hairlines on x 8 and x 1911" "the doc's edges"
-  has "$css" "#custom-torii { margin-left: 8px;" "the torii's hairline on x 8"
+  has "$css" "margin: 0 0 0 10px;" "the launcher's scroll 10 px from the screen's edge (S109.3a)"
   has "$css" "#custom-menu  { margin-left: 11px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }" "the skull's on x 1911 (its shadow's column and 7 to the edge), 12 px after the status group's (S99)"
   lacks "$css" "kami-seal-narrow" "one seal for every numeral (10 × 10, §4)"
 }

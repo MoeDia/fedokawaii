@@ -211,7 +211,7 @@ bar_shown() {   # bar_shown NAME — the bar's row on the screen has its colours
   desk_env || { no "$1: no bar process"; return 1; }
   # (a compositor without its socket, its runtime folder remade under it: nothing can look at the screen)
   [[ -S /run/user/$DESK_UID/$DESK_WL ]] || { printf '  --    %s: not looked at, the desktop has no Wayland socket\n' "$1"; return 0; }
-  # (the bar's left end, its torii and its workspace stamps: stable, and a window drawn there instead is not it)
+  # (the bar's left end, its scroll and its workspace stamps: stable, and a window drawn there instead is not it)
   for t in {1..24}; do
     as_desk grim -g "0,0 150x27" - 2>/dev/null >"$OUT/$1.png"
     [[ $1 == bar-before ]] && { cp "$OUT/$1.png" "$OUT/bar-model.png"; n=0; break; }

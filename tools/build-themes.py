@@ -563,6 +563,42 @@ def sky(m, p, art):
     return png(len(rows[0]), len(rows), [[_rgb(ink[c]) if c != "." else (0, 0, 0, 0) for c in r] for r in rows])
 
 
+# the launcher (S109.3a, his pick 12 Nov): the hanging scroll (掛軸 kakejiku) standing free on the
+# bar's left end, no tile — 14 × 16 drawn at 2×, its 32 rows on the bar's 4–35 (hairline to
+# hairline of the tiles beside it). '#' outline, 'w' paper, 'r' the red band, 'g' the gold rods;
+# lit (under the pointer, or the launcher open) its outline in asagi, as every lit thing on the bar
+KAKEJIKU = """\
+......##......
+.....#..#.....
+..##########..
+.#gggggggggg#.
+..#wwwwwwww#..
+..#wrrrrrrw#..
+..#wwwwwwww#..
+..#w#####ww#..
+..#wwwwwwww#..
+..#w####www#..
+..#wwwwwwww#..
+..#ww#####w#..
+..#wwwwwwww#..
+.#gggggggggg#.
+..##########..
+....#....#....
+"""
+KAKEJIKU_INK = {"dark": {"#": "6b5a45", "w": "fbe6a0", "r": "f47b58", "g": "e2b540"},
+                "light": {"#": "122625", "w": "fffbe8", "r": "cb6336", "g": "b08a3a"}}
+
+
+def kakejiku(m, p, lit=False, s=2):
+    """The launcher's scroll, a PNG at s×, nearest-neighbour; '.' transparent."""
+    ink = dict(KAKEJIKU_INK[m], **({"#": p["asagi"]} if lit else {}))
+    rows = []
+    for r in KAKEJIKU.strip("\n").split("\n"):
+        line = [_rgb(ink[c]) if c != "." else (0, 0, 0, 0) for c in r for _ in range(s)]
+        rows += [line] * s
+    return png(len(rows[0]), len(rows), rows)
+
+
 def ornaments(m, p):
     """Every picture of the bar, name → bytes."""
     k = KAMI[m]
@@ -571,6 +607,8 @@ def ornaments(m, p):
         "kami-tile.png": kami_tile(m, fill, ),
         "kami-red.png": kami_tile(m, k["red"], ),
         "kami-red-lit.png": kami_tile(m, p["accent_hi"], ),   # (a vermilion tile under the pointer or open)
+        "kakejiku.png": kakejiku(m, p),                          # (the launcher, S109.3a)
+        "kakejiku-lit.png": kakejiku(m, p, lit=True),
         "kami-fibre.png": kami_fibre(m, fill),
         "kami-tip.png": kami_tip(m, p["surface"]),
         "kami-seal.png": kami_seal(m),
@@ -1485,6 +1523,8 @@ COPIES = ["bin/kawa-books", "bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", 
 def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
+    # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch) and the launcher's scroll
+    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in KAKEJIKU_INK.values() for v in d.values()}
     bad = []
     for rel in COPIES:
         text = (ROOT / rel).read_text()

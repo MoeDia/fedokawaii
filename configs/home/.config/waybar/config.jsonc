@@ -1,6 +1,6 @@
 // ~/.config/waybar/config.jsonc — waybar 0.15. No bar: washi tiles floating along the top of
 // the screen (紙 kami — style.css), each part of the desktop on a tile of its own.
-//   left:   the torii key (opens the launcher) on a vermilion tile · the workspaces 一 二 三
+//   left:   the hanging scroll (opens the launcher), free-standing, no tile · the workspaces 一 二 三
 //           (+ any others in use), a tile each, the one you are on stamped with a vermilion seal
 //           · the layout's mark (click: the next layout, right-click: the one before) and the
 //           window's name, on one tile (group/focused)
@@ -29,7 +29,7 @@
 // "interval" (waybar then never waits for its clicks at all).
 // Signals (SIGRTMIN+N, kawa-dwlstatus --poke): 8 workspaces · 9 layout · 10 title · 11
 // keyboard layout · 12 mode · 13 drives · 15 the face · 18 weather ·
-// 19 date and day · 20 torii · 21 downloads · 22 recording; the long-running modules (time, memory, volume) are woken
+// 19 date and day · 20 launcher · 21 downloads · 22 recording; the long-running modules (time, memory, volume) are woken
 // through a fifo of their own instead.
 // Tooltips: only where the glyph does not say it all — what it is · click · right-click ·
 // scroll, from the module's own JSON; every other module has "tooltip": false.
@@ -55,7 +55,7 @@
   "reload_style_on_change": true,
 
   "modules-left": [
-    "custom/torii",
+    "custom/launcher",
     "custom/tag1", "custom/tag2", "custom/tag3",
     "group/focused"
   ],
@@ -66,9 +66,9 @@
   "group/when":   { "orientation": "horizontal", "modules": ["custom/wing-left", "custom/date", "custom/day", "custom/time", "custom/wing-right"] },
   "group/focused": { "orientation": "horizontal", "modules": ["custom/layout", "custom/title"] },
 
-  // the torii: the launcher (kawa-menu --launcher, in the middle of the screen; Super+Space the same)
-  "custom/torii": { "exec": "kawa-bar torii", "return-type": "json", "signal": 20, "tooltip": false,
-                    "exec-on-event": false, "on-click": "setsid -f kawa-menu --launcher" },
+  // the hanging scroll: the launcher (kawa-menu --launcher, in the middle of the screen; Super+Space the same)
+  "custom/launcher": { "exec": "kawa-bar launcher", "return-type": "json", "signal": 20, "tooltip": false,
+                       "exec-on-event": false, "on-click": "setsid -f kawa-menu --launcher" },
 
   // workspaces: written by kawa-dwlstatus, which pokes only what changed — SIGRTMIN+8 workspaces,
   // +9 layout, +10 title, +11 keyboard layout; an empty text hides the module. Each monitor's

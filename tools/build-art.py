@@ -20,7 +20,6 @@ The colours come from tools/build-themes.py's palettes (imported), so a colour c
 there is changed here at the next run.
 Needs: Pillow (dnf install python3-pillow). The letters: Sumi UI (configs/setup/fonts/SumiUI.ttf).
 """
-import re
 import pathlib
 import struct
 import sys

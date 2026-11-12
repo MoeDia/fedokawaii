@@ -37,7 +37,7 @@ ART_logo=(
   ".#############."
 )
 LOGO_LIGHT="#=122625 w=fffbe8 r=c8401c"
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # read through the nameref in picture()
 # the inventory: a game's 3 × 2 slots (sword, potion, heart; gem, key, chest) in a
 # frame with its shadow (S108; the logo is the default since S109.1)
 ART_inventory=(
@@ -59,7 +59,7 @@ ART_inventory=(
   "uuuuuuuuuuuuuuuuuuun"
   ".nnnnnnnnnnnnnnnnnnn"
 )
-# shellcheck disable=SC2034
+# shellcheck disable=SC2034  # read through the nameref in picture()
 ART_skull=(
   "R=eb5324"
   "......RRRRRRRR......"

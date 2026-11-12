@@ -6,7 +6,8 @@
    under it (two rows, a pixel further right each) and a column at its right — with the paper
    and its faint fibre inside: one frame, nothing inside it. tools/build-themes.py draws the
    pictures, per theme, exactly to their box —
-     the torii               a vermilion tile at the left end (lit: the brighter vermilion)
+     the launcher            the hanging scroll (掛軸 kakejiku) standing free at the left end, no
+                             tile: kakejiku.png, 28 × 32 (14 × 16 at 2×), lit kakejiku-lit.png
      the head                the mood's on the paper of the right end's tile
      the workspaces          a tile each: its numeral (16 × 16) faint while empty, the text's
                              ink while it holds windows, asagi while it asks for you; the one
@@ -54,7 +55,7 @@ window#waybar { background: transparent; color: @text; }
 button, button:hover, button:active, button:checked { background: none; box-shadow: none; border: none; }
 
 /* ── a tile ─────────────────────────────────────────────────────────────────────────── */
-#custom-torii, .tag, #focused, #custom-nowplaying, #custom-timer, #custom-record,
+.tag, #focused, #custom-nowplaying, #custom-timer, #custom-record,
 #custom-mode, #custom-drives, #custom-downloads, #custom-kb, #custom-mem, #custom-volume,
 #custom-weather, #custom-menu {
   border-style: solid;
@@ -73,14 +74,17 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   padding: 5px 9px 5px 9px;
   margin: 0 0 0 3px;
 }
-/* the left end's vermilion tile: the torii, its emblem in the ground's ink */
-#custom-torii {
-  border-image: url("../fedokawaii/current/kami-red.png") 10 7 9 6 / 10px 7px 9px 6px stretch;
-  background-color: @kami-red;
-  background-image: none;
-  color: @strong-on-accent;
+/* the left end: the launcher, the hanging scroll standing free (S109.3a) — no tile, its picture
+   on x 10–37 (10 px from the screen's edge) and on the bar's rows 4–35 (the tiles' hairline to
+   hairline); its text a zero-width space (kawa-bar launcher), the width the picture's */
+#custom-launcher {
+  margin: 0 0 0 10px;
+  padding: 0 0 0 28px;   /* (the picture's width: the label itself none) */
+  background: url("../fedokawaii/current/kakejiku.png") 0 4px / 28px 32px no-repeat;
 }
-#custom-torii { margin-left: 8px; padding-right: 10px; }  /* (its 20 px drawing: ink from the pen, no air) */
+#custom-launcher:hover, #custom-launcher.active {
+  background-image: url("../fedokawaii/current/kakejiku-lit.png");
+}
 #custom-menu  { margin-left: 11px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }  /* (its right hairline on x 1911) */
 /* the mood's mark (S96, S91.3's rules): the classic filled skull (S100), Sumi Icons Bar's face (art/icons-bar.txt: 16 wide,
    mirror-symmetric: the cranium, two round sockets, the nose, two rows of teeth), on the icons' middle like every bar
@@ -92,7 +96,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 
 /* ── the workspaces ─────────────────────────────────────────────────────────────────── */
 .tag { color: @faint; padding-right: 10px; }   /* (the numerals: 16 × 16, no air of their own) */
-#custom-tag1 { margin-left: 11px; }
+#custom-tag1 { margin-left: 8px; }   /* (8 px after the scroll: its hairline on x 46) */
 .tag.occupied { color: @text; }
 .tag.urgent   { color: @asagi; }
 /* where you are: the seal centred on the numeral (its ink on the paper's columns 10–25, the
@@ -216,11 +220,6 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-mem.active, #custom-volume.active, #custom-weather.active,
 #custom-date.active, #custom-day.active, #custom-time.active { color: @asagi; }
 
-/* a vermilion tile lit: its fill the brighter vermilion, the emblem keeps its ink */
-#custom-torii:hover, #custom-torii.active {
-  border-image: url("../fedokawaii/current/kami-red-lit.png") 10 7 9 6 / 10px 7px 9px 6px stretch;
-  background-color: @kami-red-lit;
-}
 /* on the seal: the other ink there is (never asagi on red) */
 .tag.selected:hover { color: @strong; }
 

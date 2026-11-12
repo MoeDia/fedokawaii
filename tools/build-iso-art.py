@@ -16,7 +16,6 @@ Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here re
     OUTDIR/ground                     the ground's colour, for iso/grub.cfg
 Needs: Pillow. Colours from tools/build-themes.py's dark palette: the boot is always ink.
 """
-import re
 import ast
 import importlib.util
 import pathlib
@@ -218,7 +217,7 @@ def console(out):
     # the logo: a tile once however often it comes, an empty one the space; the seal's tiles share none with the frame
     seen, line, sealed = {}, [], []
     ink, seal = crest()
-    for t, r in zip(tiles(ink, CREST_COLS, CREST_ROWS), tiles(seal, CREST_COLS, CREST_ROWS)):
+    for t, r in zip(tiles(ink, CREST_COLS, CREST_ROWS), tiles(seal, CREST_COLS, CREST_ROWS), strict=True):
         if r.getbbox() is not None:
             if t.getbbox() is not None:
                 sys.exit("build-iso-art: the seal shares a tile with the frame")
