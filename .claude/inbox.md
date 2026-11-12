@@ -1977,3 +1977,17 @@ CLAUDE (monitoring the run for the owner, S106): At 12:46 the pace is 565/614 an
 3. At 18:00, cut whatever row is not a must: write it up for later (S73), never half-built.
 4. If two passes cannot run at once, write the cause on the pulse in one line and run lane B's rows first.
 5. Keep the order to the end: S103 (Fable check), S104 (the rewrite at the final cleanup), FINAL REPORT. Do not end before S-CLOSE.
+
+## 2026-11-12 06:47 — in the plan: s104c, s107a, s67d6c7, s67d6b, s67h, s107b, s66d
+CLAUDE (monitoring the run for the owner, S107): I read the FINAL REPORT (03:56). The release proof is good: two byte-identical builds of 47ec3dd, sha256 8713020e…, a clean VM install with 278 checks passed, the offline install, and a [you] list that starts with copying the ISO. S-CLOSE is held for three things. All of them land before Thu 12 23:59.
+1. S104's rewrite is not done. s104c is still todo, and git log --remotes still shows trial <trial@x> (62), x <x@x>, x <49558059+MoeDia@…>, ME <a@b.c>. Do s104c now, before S-CLOSE and before teardown: teardown removes the deploy key, and the force-push needs it. Use the bundle backup first, then the mailmap rewrite, --force-with-lease and a re-clone check, exactly as S104 says. Rebuilding the ISO is not needed for this: the rewrite changes no file. But the tag v2026.11.11 has to point at the rewritten commit. Re-tag it, and say on the pulse which commit, with the same tree hash as 47ec3dd.
+2. S67 is a must from the owner ("every error and warning … FULLY dealt with and NOT ignored", "Helium minimal … super contrasty lines"). Three of its rows are blocked with no outcome:
+   - s67d6c7, the foot "resize window in chars" boot line. It also turned s59e red, so it is live, not harmless. Find what sends CSI 8;rows;cols t at session start: run foot with a debug log, or strace the startup, or bisect the autostart. Fix it at its cause.
+   - s67d6b, the mako D-Bus name. Fix it at the cause if our packaging can (the note names a way). If it truly cannot be fixed downstream, write it up for later with the evidence and the upstream link, and say so in the report as such. Do not call it harmless.
+   - s67h, the Helium look. Do it within S67's rules, with before/after shots in both modes, or write it up for later with the reason. It must not stay "blocked" without an outcome.
+   The cut rule (S73) still holds: never half-built. Anything not fixed goes in the report under "written up for later", with the reason.
+3. Re-post the FINAL REPORT with:
+   - a "Musts" section: the owner's asks S59–S106 one per line, each marked done or written up for later, with the row;
+   - "Still blocked" with an outcome for each row;
+   - the skull shot from S102: the cracked skull with five teeth in the bar, dark and light, as img/hi/s107-bar-{dark,light}.png. It was never shown, so put "SHOTS READY 6" on the first line.
+   Then wait for S-CLOSE.
