@@ -1,3 +1,5 @@
+<p align="center"><img src="configs/home/.local/share/fedokawaii/dark/logo/fedokawaii-128.png" width="128" height="128" alt="the fedokawaii logo" style="image-rendering: pixelated"></p>
+
 # Fedokawaii
 
 *Fedora + kawaii (かわいい, "cute").* A complete desktop for one PC, made from a minimal Fedora 45

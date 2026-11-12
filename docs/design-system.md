@@ -768,6 +768,8 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 
 ## 13. Icons and art
 
+- **The logo** (`art/logo.txt`, 15 × 11 cells, `tools/build-logo.py`) is the application icon: `Icon=fedokawaii` in hicolor (16–256 px PNG and SVG), links theme.sh makes to the mood in use and kawa-theme re-points on a switch. The README shows the dark one at 128 px.
+
 - Every icon is ours, drawn in `art/icons.txt` on Sumi UI's grid in its weight: 1 px strokes both
   ways. **12 × 12** beside words, on the em's rows 1–12, centred on the capitals (§2);
   **14 × 14** alone; the torii and Super+U's tabs **16 × 16**; the mood's head is a picture on the bar's end tile, 20 rows. Sumi Icons Term draws the same pixels,

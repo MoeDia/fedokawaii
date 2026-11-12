@@ -393,6 +393,25 @@ if [[ $(readlink "$DEFAULT" 2>/dev/null) != "/usr/share/icons/Sumi-$MODE" ]]; th
     U rm -rf -- "$DEFAULT"; U ln -sfn "/usr/share/icons/Sumi-$MODE" "$DEFAULT"; CHANGED+=("$DEFAULT → /usr/share/icons/Sumi-$MODE")
   fi
 fi
+# The fedokawaii icon (the logo, art/logo.txt): ~/.local/share/icons/hicolor/<N>x<N>/apps/fedokawaii.png
+# and scalable/apps/fedokawaii.svg, links to the pictures of the theme in use (share/fedokawaii/
+# dark|light/logo); kawa-theme re-points them with every switch. Windows and desktop entries
+# say Icon=fedokawaii.
+for LOGO_FILE in 16 32 48 64 128 256 svg; do
+  if [[ $LOGO_FILE == svg ]]; then
+    LOGO_LINK=$TARGET_HOME/.local/share/icons/hicolor/scalable/apps/fedokawaii.svg
+    LOGO_TO=$TARGET_HOME/.local/share/fedokawaii/$MODE/logo/fedokawaii.svg
+  else
+    LOGO_LINK=$TARGET_HOME/.local/share/icons/hicolor/${LOGO_FILE}x${LOGO_FILE}/apps/fedokawaii.png
+    LOGO_TO=$TARGET_HOME/.local/share/fedokawaii/$MODE/logo/fedokawaii-$LOGO_FILE.png
+  fi
+  TOTAL=$((TOTAL + 1))
+  LOGO_NOW=$(readlink "$LOGO_LINK" 2>/dev/null) || LOGO_NOW=""
+  # (either mood's picture is right: kawa-theme keeps it with the mood in use)
+  [[ $LOGO_NOW == "$LOGO_TO" || $LOGO_NOW == "${LOGO_TO/\/$MODE\//\/$([[ $MODE == dark ]] && echo light || echo dark)\/}" ]] && continue
+  if ((CHECK)); then DRIFT+=("$LOGO_LINK (not a link to $LOGO_TO)"); continue; fi
+  U mkdir -p "${LOGO_LINK%/*}"; U ln -sfn "$LOGO_TO" "$LOGO_LINK"; CHANGED+=("$LOGO_LINK → $LOGO_TO")
+done
 # the pointers before Sumi (~/.local/share/icons/Fedokawaii, while its index.theme still
 # says so): replaced whole, so they go
 OLD_POINTERS=$TARGET_HOME/.local/share/icons/Fedokawaii

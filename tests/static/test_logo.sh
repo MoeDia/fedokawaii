@@ -14,4 +14,7 @@ for t in dark light; do
 done
 rm -rf "$out"
 
+case_ "the app icon: theme.sh links hicolor fedokawaii.* to the logo; kawa-theme re-points them on a switch"
+grep -q 'hicolor/${LOGO_FILE}x${LOGO_FILE}/apps/fedokawaii.png' "$REPO/theme.sh" && grep -q 'apps/fedokawaii' "$REPO/bin/kawa-theme" && _ok || _no "theme.sh or kawa-theme lacks the hicolor links"
+
 done_
