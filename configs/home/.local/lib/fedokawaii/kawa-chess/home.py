@@ -20,17 +20,17 @@ from ui import Hits, Row, footed, heading, icon, keys_line, window, wrap
 TABS = (("today", "KNIGHT"), ("lessons", "BOOK"), ("puzzles", "STORM"), ("games", "SHEET"), ("progress", "USAGE"))
 # a day done, on the year: the scroll opens, the seal comes down from high to near to its place, then the board again
 STAMP = ((0.47, "open"), (0.55, "high"), (0.63, "near"), (2.9, "down"))
-# the gate at the end of the year's path
-TORII = ("##...........##",
-         "###############",
-         ".#############.",
-         "...##.....##...",
-         ".#############.",
-         "...##.....##...",
-         "...##.....##...",
-         "...##.....##...",
-         "...##.....##...",
-         "...##.....##...")
+# the gate at the end of the year's path: a roofed temple gate, as on the lock (no torii: S109.2)
+GATE = ("....#######....",
+        "#.###########.#",
+        "###############",
+        "...............",
+        "..###########..",
+        "...##.....##...",
+        "...##.....##...",
+        "...##.....##...",
+        "...##.....##...",
+        "..###.....###..")
 
 
 class Home(Screen):
@@ -747,9 +747,9 @@ def year_picture(view, pr, course, stamp=None):
             if gx % 6 < 4:
                 box(gx, ay + (by - ay) * (gx - ax) // max(1, bx - ax), 1, 1, ink["co_l"])
     # the gate where the path ends
-    gate = Sprite(TORII, {"#": ink["accent"]}).scaled(s)
+    gate = Sprite(GATE, {"#": ink["accent"]}).scaled(s)
     end_x, end_y = plan[-1]
-    cv.stamp(gate, x0 + (min(end_x, left + cell * 52 - 15)) * s, y0 + (end_y - len(TORII) + 1) * s)
+    cv.stamp(gate, x0 + (min(end_x, left + cell * 52 - 15)) * s, y0 + (end_y - len(GATE) + 1) * s)
     # your own two lines; where each stands now, a seal of its ink
     last = {}
     for line in pr.history:

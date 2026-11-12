@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kawa-lock — locks the screen (Super+Escape, before sleep, the power menu) with gtklock: the
 # mood's scene (by the clock: light from sunrise to sunset in Sharjah, else dark — kawa-sun) on every screen, at whole pixels (design-system §9) — LK-2: a Game Boy screen, a tanuki
-# guarding a torii (night indigo dark, the old green-grey light), a heart in his box for each character
+# guarding a roofed gate (night indigo dark, the old green-grey light), a heart in his box for each character
 # you type. No date, no time, no keys. A wrong password scatters the hearts and he shakes his head.
 # The scene and its marks are kawa-lockmod's (src/kawa-lockmod), drawn from
 # ~/.local/share/fedokawaii/<mood>/lock-scene.png and lock-scene.txt (tools/build-lk2.py: LK-2);

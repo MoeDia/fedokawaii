@@ -196,9 +196,9 @@ HEARTS = sprite(["3.3", "333", ".3."])
 HEARTB = sprite([".33..33.", "3203.223", "3222.223", ".322.23.", "..32.3..", "...3...."])
 PAL2 = {
     "dark": dict(s=("cdd0ee", "8a8fc8", "464b8a", "14173a"), case="111119", bezel="23233a", label="5d6098",
-                 clock="a3a7dc", date="5d6098", ledoff="3a2430", ledon="ff5a78", torii=1),
+                 clock="a3a7dc", date="5d6098", ledoff="3a2430", ledon="ff5a78", trim=1),
     "light": dict(s=("d2d9b2", "98a47c", "57634a", "1e281e"), case="d9d6ce", bezel="5f6072", label="a9aabb",
-                  clock="4b4c5e", date="85869a", ledoff="4a3b44", ledon="ff3b5c", torii=2),
+                  clock="4b4c5e", date="85869a", ledoff="4a3b44", ledon="ff3b5c", trim=2),
 }
 SAYS = ("Who goes there?", "...not quite.", "Welcome home!")
 
@@ -217,7 +217,7 @@ class Dmg:
         q = PAL2[mood]
         self.pal = np.array([rgb(c) for c in q["s"]])
         self.p = {k: rgb(v) for k, v in q.items() if isinstance(v, str)}
-        self.torii = q["torii"]
+        self.trim = q["trim"]
         self.scene = self.backdrop()
         gx, gy = self.GB
         fr = np.zeros((H // 4, W // 4, 3), np.uint8)
@@ -263,7 +263,7 @@ class Dmg:
         return a
 
     def gate(self, a, open_px):
-        c = self.torii
+        c = self.trim
         beyond = np.zeros((50, 40), np.uint8)
         for y in range(50):
             beyond[y] = 0 if (y % 6) else 1
@@ -280,23 +280,37 @@ class Dmg:
             for x in range(20):
                 if 60 <= x0 + x < 100:
                     a[42:92, x0 + x] = panel[:, x]
-        a[30:92, 54:60] = 3
-        a[30:92, 101:107] = 3
-        a[30:88, 55] = c
-        a[30:88, 102] = c
+        a[34:92, 54:60] = 3
+        a[34:92, 101:107] = 3
+        a[34:88, 55] = c
+        a[34:88, 102] = c
         a[86:92, 52:62] = 3
         a[86:92, 99:109] = 3
-        a[38:42, 49:112] = 3
-        a[39, 50:111] = c
-        a[30:32, 47:114] = 3
-        a[25:30, 44:117] = 3
-        a[26:28, 45:116] = c
-        a[23:25, 41:45] = 3
-        a[23:25, 116:120] = 3
-        a[25, 42:44] = c
-        a[25, 117:119] = c
-        a[31:38, 76:85] = 3
-        a[32:37, 77:84] = 1 if c == 2 else 0
+        a[34:42, 52:109] = 3                    # the beam under the roof, its lit edge
+        a[38, 53:108] = c
+        for y in range(21, 33):                 # the roof: tiles, its eaves curving up at the ends
+            hw = 17 + round(21 * ((y - 21) / 11) ** 1.7)
+            a[y, 80 - hw:80 + hw + 1] = 3
+            if 23 <= y <= 30:
+                a[y, 80 - hw + 2:80 + hw - 1:3] = 2
+        a[19:21, 60:101] = 3                    # the ridge
+        a[18, 58:61] = 3
+        a[18, 100:103] = 3
+        a[31, 42:119] = c                       # the eave's lit edge
+        a[30:32, 38:42] = 3
+        a[30:32, 119:123] = 3
+        a[29, 37:39] = 3
+        a[29, 122:124] = 3
+        was = 16
+        for y in range(21, 31):                 # its lit edges against the sky, unbroken
+            hw = 17 + round(21 * ((y - 21) / 11) ** 1.7)
+            a[y, 80 - hw:80 - was] = c
+            a[y, 81 + was:81 + hw] = c
+            a[y, 80 - hw] = a[y, 80 + hw] = c
+            was = hw
+        a[19, 60:101] = c
+        a[18, 58:61] = a[18, 100:103] = c
+        a[29, 37:39] = a[29, 122:124] = c
 
     def gbscreen(self, t):
         a = self.scene.copy()

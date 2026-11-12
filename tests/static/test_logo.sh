@@ -12,6 +12,7 @@ for t in dark light; do
       && _ok || _no "$t/logo/$f differs from a fresh build: run python3 tools/build-logo.py"
   done
 done
+cmp -s "$out/logo.xpm" "$REPO/art/grub/logo.xpm" && _ok || _no "art/grub/logo.xpm differs from a fresh build: run python3 tools/build-logo.py"
 rm -rf "$out"
 
 case_ "the app icon: theme.sh links hicolor fedokawaii.* to the logo; kawa-theme re-points them on a switch"

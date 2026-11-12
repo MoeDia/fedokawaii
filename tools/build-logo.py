@@ -3,7 +3,8 @@
 
     python3 tools/build-logo.py [OUTROOT]      default: configs/home/.local/share/fedokawaii
 
-Writes OUTROOT/{dark,light}/logo/fedokawaii-{16,32,48,64,128,256}.png and fedokawaii.svg.
+Writes OUTROOT/{dark,light}/logo/fedokawaii-{16,32,48,64,128,256}.png and fedokawaii.svg, and
+art/grub/logo.xpm (the boot menu's, always ink-dark: dark inks, cut to the ink; theme.sh enlarges it).
 Whole-number scale, nearest-neighbour, transparent ground (owner, S109.1). In an N px square the
 ink (13 × 11 cells: the grid's outer columns are empty) takes the largest scale that leaves at least
 an eighth of N free; an odd pixel left over goes left (the notch lightens the top right) and below
@@ -71,6 +72,18 @@ def svg(rows, theme):
     return "\n".join(out + ["</svg>", ""])
 
 
+def xpm(rows):
+    x0, y0, x1, y1 = bbox(rows)
+    keys = {".": ".", "#": "k", "w": "w", "r": "r"}
+    out = ["/* XPM */", "/* the fedokawaii logo above the boot menu: tools/build-logo.py from art/logo.txt, dark inks.",
+           "   theme.sh enlarges it by a whole number into /boot/grub2/themes/sumi/logo.png */",
+           "static char *logo[] = {", f'"{x1 - x0} {y1 - y0} 4 1",', '". c None",']
+    out += [f'"{keys[c]} c #{INK["dark"][c]}",' for c in "#wr"]
+    out += [f'"{"".join(keys[c] for c in r[x0:x1])}",' for r in rows[y0:y1]]
+    out[-1] = out[-1].rstrip(",")
+    return "\n".join(out + ["};", ""])
+
+
 def main():
     root = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "configs/home/.local/share/fedokawaii"
     rows = grid()
@@ -81,6 +94,10 @@ def main():
             png(rows, theme, n).save(d / f"fedokawaii-{n}.png", optimize=True)
         (d / "fedokawaii.svg").write_text(svg(rows, theme))
         print(d)
+    if len(sys.argv) <= 1:
+        (ROOT / "art/grub/logo.xpm").write_text(xpm(rows))
+    else:
+        (root / "logo.xpm").write_text(xpm(rows))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+/* XPM */
+/* the fedokawaii logo above the boot menu: tools/build-logo.py from art/logo.txt, dark inks.
+   theme.sh enlarges it by a whole number into /boot/grub2/themes/sumi/logo.png */
+static char *logo[] = {
+"13 11 4 1",
+". c None",
+"k c #e7cfa1",
+"w c #2c2a26",
+"r c #eb5324",
+"kkkkkkkkkkk..",
+"k..........k.",
+"k.wwwwwwwww.k",
+"k.wkkwwwkkw.k",
+"k.wkkwwwkkw.k",
+"k.wwwwrwwww.k",
+"k.wwwwwwwww.k",
+"k...........k",
+"k.kkkkkkkkk.k",
+"k.k.k.k.k.k.k",
+"kkkkkkkkkkkkk"
+};

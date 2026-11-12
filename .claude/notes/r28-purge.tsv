@@ -228,7 +228,7 @@ art/grub/pattern.xpm	used	.shellcheckrc; art/masters/SOURCES.md (+50)
 art/grub/sumi-28.pf2	used	waived with its reader in tests/static/unused.waive (s59b)
 art/grub/sumi-42.pf2	used	waived with its reader in tests/static/unused.waive (s59b)
 art/grub/sumi-56.pf2	used	waived with its reader in tests/static/unused.waive (s59b)
-art/grub/torii.xpm	used	theme.sh; tools/regress/grub-geometry.sh
+art/grub/logo.xpm	used	theme.sh; tools/regress/grub-geometry.sh; tools/build-logo.py
 art/gtklock.mo	used	CLAUDE.md; PACKAGES.md (+54)
 art/icons-bar.txt	used	art/icons.txt; bin/kawa-downloads (+10)
 art/icons.txt	used	CLAUDE.md; README.md (+24)

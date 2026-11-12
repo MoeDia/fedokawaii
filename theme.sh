@@ -463,7 +463,7 @@ boot_and_console() {
   # ── 3c. boot menu (GRUB) and text-console font ───────────────────────────────
   # GRUB gets a pixel theme in the desktop's own language, at the monitor's native
   # resolution: plain sumi ink with a hem of seigaiha waves along the bottom edge, fading
-  # upwards in an ordered dither (the grain of the desktop's transitions); the torii above
+  # upwards in an ordered dither (the grain of the desktop's transitions); the logo above
   # a quiet box of boot entries in Sumi UI (2×, 3× or 4× its pixel grid: 28, 42 or
   # 56 px), the chosen entry filled whole in vermilion — the desktop's one sign of what is
   # active — and a thin vermilion line counting down. Once an entry is chosen, nothing: the
@@ -501,7 +501,7 @@ boot_and_console() {
        \( -size "${HW}x$HH" gradient:black-white -ordered-dither o8x8 \) \
        -alpha off -compose CopyOpacity -composite -scale "$((GS * 100))%" \) \
     -gravity south -compose over -composite "${PNG[@]}" "PNG24:$GT/background.png"
-  magick "$REPO_DIR/art/grub/torii.xpm" -scale "$((GS * 400))%" "${PNG[@]}" "PNG32:$GT/torii.png"
+  magick "$REPO_DIR/art/grub/logo.xpm" -scale "$((GS * 400))%" "${PNG[@]}" "PNG32:$GT/logo.png"
   for px in "menu_c:$INK_SURFACE" {menu_n,menu_s,menu_e,menu_w,menu_nw,menu_ne,menu_sw,menu_se}":$INK_EDGE" \
             "select_c:$INK_ACCENT"; do
     magick -size 1x1 "xc:#${px#*:}" "${PNG[@]}" "PNG24:$GT/${px%%:*}.png"
@@ -534,8 +534,8 @@ boot_and_console() {
     printf '# re-run theme.sh after changing monitors.\n'
     printf 'desktop-image: "background.png"\ndesktop-color: "#%s"\ntitle-text: ""\n' "$INK_GROUND"
     printf 'terminal-font: "Sumi Regular %d"\nterminal-box: "term_*.png"\n\n' "$FS"
-    printf '+ image {\n    left = 50%%-%d top = 50%%-%d\n    file = "torii.png"\n}\n' \
-      $((22 * GS)) $((BH / 2 + 60 * GS))   # (44·GS square: 11 pixels × 4·GS; 16·GS above the box)
+    printf '+ image {\n    left = 50%%-%d top = 50%%-%d\n    file = "logo.png"\n}\n' \
+      $((26 * GS)) $((BH / 2 + 60 * GS))   # (52 × 44·GS: 13 × 11 pixels × 4·GS; 16·GS above the box)
     printf '+ boot_menu {\n    left = 50%%-%d top = 50%%-%d width = %d height = %d\n' $((BW / 2)) $((BH / 2)) "$BW" "$BH"
     printf '    menu_pixmap_style = "menu_*.png"\n    selected_item_pixmap_style = "select_*.png"\n'
     printf '    item_font = "Sumi Regular %d"\n    selected_item_font = "Sumi Regular %d"\n' "$FS" "$FS"
