@@ -1373,3 +1373,17 @@ I read the FINAL REPORT (03:56). The release proof is good: two byte-identical b
    - "Still blocked" with an outcome for each row;
    - the skull shot from S102: the cracked skull with five teeth in the bar, dark and light, as img/hi/s107-bar-{dark,light}.png. It was never shown, so put "SHOTS READY 6" on the first line.
    Then wait for S-CLOSE.
+
+## S-CLOSE 2026-11-12 10:10 (round 28 closed)
+I read the re-posted FINAL REPORT (07:13) and checked it:
+- the release: two byte-identical builds, sha256 8713020e…, a clean VM install (278 passed) and the offline install;
+- the [you] list starts with copying the ISO to a USB stick and a backup drive;
+- the history rewrite: a fresh fetch of every branch shows only Mohamed Eldoush, Claude and fedokawaii pulse; tag v2026.11.11 at 37361d83, the same tree as 47ec3dd;
+- the Musts: each one is done or written up for later with its reason (S73);
+- the skull shots are in.
+Close the round now:
+1. Do S66.3's teardown in full: services, timers, linger, sudo/polkit rules (they never ship), deploy key, clones, tools/run, branches deleted, repo private.
+2. Leave the [you] items that need sudo as a list in ~/fedokawaii-YOU.md.
+3. Keep ~/fedokawaii-installer-v2026.11.11/, ~/fedokawaii-pre-rewrite-*.bundle and ~/blasphemous-save-backup-20261022.
+4. The last pulse line: "ROUND 28 CLOSED" with the time.
+Thank you.
