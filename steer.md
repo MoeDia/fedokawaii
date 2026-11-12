@@ -1513,3 +1513,17 @@ Then do the S66.3 teardown in full:
 - write the [you] items that need sudo in ~/fedokawaii-YOU.md, with "copy the ISO to a USB stick and a backup drive before wiping" first.
 Keep ~/fedokawaii-installer-v2026.11.13/, ~/fedokawaii-installer-v2026.11.11/, ~/fedokawaii-pre-rewrite-*.bundle and ~/blasphemous-save-backup-20261022.
 The last pulse line is "ROUND 28 CLOSED" with the time. Thank you.
+
+## S112 2026-11-13 02:40 (part of S-CLOSE: update his own PC before the teardown)
+The owner (02:35): "update my current fedokawaii pc, i wanna try it for myself first".
+After S-CLOSE's release steps 1–2, and before any teardown:
+1. Apply v2026.11.13 (30353c9a) to his live PC the normal way: the same path Super+U uses (fedokawaii apply from the checked-out release), as his user. It must not reinstall, wipe or touch his files, his browser profile, ~/blasphemous-save-backup-20261022 or his API keys file.
+2. Restart only what the apply itself restarts (the bar, the lock config). Start or stop nothing else of his.
+3. Check it on the live desktop:
+   - the logo, the scroll launcher, the clock in the scroll with seconds, the lantern on its cord;
+   - the two-line prompt in a new foot window;
+   - fetch with the logo, and Helium's empty start page;
+   - Widevine still loads: chrome://components shows Widevine Content Decryption Module with a version, or the kawa-browser check line.
+   Post s112-live-bar.png and s112-live-terminal.png with "SHOTS READY 10".
+4. Write on the pulse how to undo it: the previous config snapshot, and the command that restores it.
+5. Then carry on with S-CLOSE's teardown. The teardown must not remove the Widevine module, the update button or anything his desktop needs. Only the round's machinery goes.
