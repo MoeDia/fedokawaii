@@ -1481,3 +1481,19 @@ I checked the s109 shots against the mocks.
 3. The weather tile shows "–°" in the shots. Say on the pulse why: offline in the shot session, or a fault. If it is a fault, fix it.
 4. Then redo the release proof (two identical builds, sha256, the VM install), re-shoot s110-splash.png, s110-fetch-dark.png and s110-fetch-light.png, put "SHOTS READY 8" on the pulse, and re-post the FINAL REPORT. Wait for S-CLOSE.
 Everything else in S109 matches the mocks: the scroll launcher, the clock in the scroll with seconds, the lantern on its cord, the two-line bevel prompt. Thank you.
+
+## S111 2026-11-13 00:15 (the tour video misses most of S109.8: redo it)
+The owner (00:09): "u didnt show anything in the video other than the terminal". I checked a contact sheet of s109-tour.mp4: it shows only the bar, quick settings and the terminal with fetch. S109.8 asked for much more. Re-record it after S110, with the logo fixed, as img/hi/s111-tour.mp4. Show these scenes in this order, about 4–6 s each, in both themes:
+1. The boot splash with the logo (from the VM).
+2. The lock screen, then unlocking. Use a demo account in the VM, never his.
+3. The bar: the launcher, the clock ticking, the weather, and the lantern swaying.
+4. The launcher opening and launching an app.
+5. Quick settings: the lantern lamp and the sound slider.
+6. The terminal: the prompt, a command, sudo -i with #, and fetch with the logo.
+7. Learning: the Today card and one lesson.
+8. Chess: the board and a move.
+9. Typing: a few words with the finger line.
+10. Helium's empty start page.
+11. Two or three tiled windows on a workspace, switching between the 3 workspaces.
+12. The installer, from the VM.
+Before posting, make a 4 × 4 contact sheet of the video and check that every scene appears. Post the sheet next to it as s111-tour-sheet.png. Then "SHOTS READY 9".
