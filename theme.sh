@@ -1061,6 +1061,23 @@ RC
   # shellcheck disable=SC2088  # literal ~ in a message
   log "~/.bashrc did not read ~/.bashrc.d — Fedora's lines for that are added at its end"
 fi
+# root (sudo -i, su -) gets the same prompt: its ~/.bashrc reads the owner's prompt file in
+# place (that file finds its icons and corner by BASH_SOURCE; EUID gives it the #). Only as
+# root (or into FEDOKAWAII_ROOT_HOME, which the tests use): a user run has no sudo to write /root
+ROOT_HOME=${FEDOKAWAII_ROOT_HOME:-}
+[[ -z $ROOT_HOME && $EUID -eq 0 ]] && ROOT_HOME=$(getent passwd root | cut -d: -f6)
+if ((CHECK == 0)) && [[ -n $ROOT_HOME && -d $ROOT_HOME && $TARGET_HOME != "$ROOT_HOME" ]]; then
+  rb=$ROOT_HOME/.bashrc
+  want=$(printf '%s\n' '# >>> fedokawaii prompt (theme.sh; removed with this block)' \
+    "[ -r $TARGET_HOME/.bashrc.d/fedokawaii.sh ] && . $TARGET_HOME/.bashrc.d/fedokawaii.sh" \
+    '# <<< fedokawaii prompt')
+  have=$(sed -n '/^# >>> fedokawaii prompt/,/^# <<< fedokawaii prompt/p' "$rb" 2>/dev/null)
+  if [[ $have != "$want" ]]; then
+    sed -i '/^# >>> fedokawaii prompt/,/^# <<< fedokawaii prompt/d' "$rb" 2>/dev/null || true
+    printf '\n%s\n' "$want" >>"$rb" || die "could not add the prompt to $rb"
+    log "root's $rb reads the owner's prompt"
+  fi
+fi
 
 # ── 6. live session: reload what can reload ─────────────────────────────────
 if pgrep -u "$TARGET_UID" -x dwl >/dev/null; then
