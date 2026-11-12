@@ -3889,7 +3889,7 @@
 ............
 ............
 
-# the prompt's mark (S97, the owner 11 Nov: the bar's skull in place of the Fedora head; S100 the classic filled
+# the prompt's mark (S97, the owner 11 Nov: the bar's skull in place of the old head; S100 the classic filled
 # one; S102 his pick, 17 × 15, cracked): the bar's @face (art/icons-bar.txt), in the accent, its sockets and
 # crack holes; tx=0: in the terminal from its cell's left edge (the text's column), 1 px into the space after;
 # "$ICON_SKULL " — two cells, the second its space

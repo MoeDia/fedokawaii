@@ -62,7 +62,7 @@ they break.
 | r27-found-1 | no waybar zombies: nothing sends SIGUSR2 | tests/static/test_barreload.sh "no program, config, installer step" |
 | r27-53-timer | the bar's idle cost: the clock's loop starts no process | tests/menus/test_timer.sh "the bar's loop starts no process" |
 | r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its glyph" · tests/session/test_bar.sh "the mark (S100, S91.3's rules)" · tools/regress/bar-geometry.sh |
-| r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, now the Fedora head (r28-d1) | tests/session/test_bar.sh "the mark (S100, S91.3's rules)" |
+| r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, then the Fedora head (r28-d1), now the skull (S100, S108.2) | tests/session/test_bar.sh "the mark (S100, S91.3's rules)" |
 | r27-1919-2 | every custom icon alive, unique | open T19q: his design review of the icons (an owner call); the drawn icons' checks, tests/static/test_generated.sh, pass (checked Mon 9 Nov) |
 | r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (the tanzaku, to-do, the rule)" |
 | r24-13 r25-3 r27-bug-3 r27-13a | dropdown rows answer the pointer from the first frame, no click first; static rows never selectable | tools/regress/menu-first-click.sh · tests/menus/test_panel.sh "it opens under the pointer" · tests/menus/test_panel.sh "one light in every panel and menu" |
@@ -278,7 +278,7 @@ they break.
 | r28-f06j | the first report shows nothing on the first login (as --quick); BOOT-22 knows the split's start and a shutdown ending at the disks; RES-04 skips the report's own pipes; PERF-01 looks again while the machine settles | tests/installer/test_report.sh "the first start: waits" · tests/installer/test_report_rows.sh "BOOT-22" · tests/installer/test_report_rows.sh "RES-04" |
 | r28-f19 | an old home's folders move to ~/downloads ~/captures ~/notes ~/books ~/dojo, nothing overwritten, what remembers a path follows; xdg-user-dirs set, no other folder made | tests/content/test_tidy.sh "your home's old folders" · tests/installer/test_verify.sh |
 | r28-f20 | no script or config the desktop ships names an old home folder; only kawa-tidy and its table in lib/common.sh do | tests/static/test_home.sh |
-| r28-d1 | the head is the Fedora logo, bloody in dark, lighty in light, in the bar, the prompt, fetch and the masthead; no old head on those surfaces | tests/static/test_superseded.sh "docs/superseded.md still lists every name below as a row" |
+| r28-d1 | the head (once the Fedora logo, the skull since S100 and S108.2) in the bar, the prompt, fetch and the masthead; no old head on those surfaces | tests/static/test_superseded.sh "docs/superseded.md still lists every name below as a row" |
 | r28-c1 | with the lights off the cooler's display is told it is out once a second, not every ten: left alone its firmware blinks a 99 | tests/status/test_rgb.sh |
 | r28-s53 | the cooler display's dark mode: kawa-cooler-test finds what really blanks it (eyes), kawa-rgb uses the answer and undoes it on the way back | tests/status/test_cooler_test.sh |
 | r28-d1c | no demon or angel in the typing hands, the boot splash or the ISO's crest and boot menu: a ronin's and a priest's hands; the head's own pixels on the splash (×8) and crest (×5); shiro behind the boot menu | tests/content/test_typing.sh |
@@ -405,7 +405,7 @@ they break.
 | r28-s87a | no brightness tile on the bar (quick settings alone) | tests/session/test_bar.sh |
 | r28-s91a | the typing lesson: finger line (f → left index lit, F → plus right little), key-cap, board off by default and remembered | tests/content/test_typing.sh |
 | r28-s91b | chess: flat board inks, 20-grid men with a 1 px outline and three tones, Sumi UI coordinates at 3 : 1, thin accent selection | tests/content/test_chess.sh |
-| r28-s91c | bar: the Fedora mark a monoline glyph (ink, vermilion open), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the mark (S100, S91.3's rules)" · tools/regress/bar-geometry.sh |
+| r28-s91c | bar: the mark a monoline glyph (ink, vermilion open; the skull since S100), the weather glyph 10 px before its temperature and muted when old, the clock's AM/PM in mauve | tests/status/test_weather.sh "the bar: the sky's monoline glyph" · tests/session/test_bar.sh "the mark (S100, S91.3's rules)" · tools/regress/bar-geometry.sh |
 | r28-s91d | one border per surface: the hairline of panels and notices opaque, so a window border under it never draws a second line | tests/static/test_single_border.sh · tools/border-check.py |
 | r28-s90b | a key written [[Enter]] in a lesson is drawn as keycaps, never raw markup on screen, in every real lesson at every width | tests/content/test_learn.sh "S90.2: every real lesson" · tests/content/learn_walk.py |
 | r28-s90c | a chess game is reached and played to mate by keys alone (arrows and Enter), every move taken; today's game 1 opens with Down and Enter | tests/content/test_chess.sh "a whole game by keys alone (S90.3)" |
@@ -464,5 +464,6 @@ they break.
 | r28-s60d2b | nss is in RETIRED_PKGS (an old install keeps it user-installed; verify stays green); kawa-learn clears dead writers' learn.at.<pid> strays | record: tests/installer/test_manifest.sh line 47 (has RETIRED_PKGS nss), ledger r28-s60d2b |
 | r28-s73i2 | vm-iso-test.sh create boots with Secure Boot off unless --sb; iso-final.sh passes no --no-sb | record: tools/vm-iso-test.sh usage, ledger r28-s73i2 |
 | r28-s108a | exactly three workspaces: TAGCOUNT 3, Super+1…3, the bar's three tiles always shown, kawa-tag 1-3 | tests/session/test_tag.sh "workspaces 1–3: Super held, N pressed, Super let go; exit 0" · tests/session/test_dwlstatus.sh "exactly three, always shown: empty, holding windows, shown, asking for attention" |
+| r28-s108b | no Fedora mark on any surface (bar, prompt, fetch, Helium's new tab, boot splash, installer crest): the skull; fetch names the OS in text only | tests/static/test_superseded.sh "no tracked file draws or describes the Fedora mark (S108.2)" · tests/content/test_fetch.sh |
 | r28-s107b | the final report re-posted in r28-timeplan.md | record: a report, ledger r28-s107b |
 | r28-s66c2 | the --no-github ISO install proof | record: blocked (Anaconda GPG import), ledger r28-s66c2; its follow-up rows carry the checks |

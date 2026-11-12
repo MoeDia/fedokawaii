@@ -27,4 +27,10 @@ for n in "${names[@]}"; do
   [[ -z $hit && -z $refs ]] && _ok || _no "still there: ${hit//$'\n'/ } ${refs//$'\n'/ }"
 done
 
+# S108.2 (the owner, 12 Nov: "we ditched that fully"): no surface draws or names Fedora's mark; the skull or nothing,
+# the OS name as text only (allowed besides the above: the regress list's history)
+case_ "no tracked file draws or describes the Fedora mark (S108.2)"
+refs=$(cd "$REPO" && grep -vxF tools/regress/README.md <<<"$files" | tr '\n' '\0' | xargs -0 /usr/bin/grep -lIiE -- 'fedora[ _-]?(head|logo|mark)' 2>/dev/null | head -n 5 || true)
+[[ -z $refs ]] && _ok || _no "still there: ${refs//$'\n'/ }"
+
 done_

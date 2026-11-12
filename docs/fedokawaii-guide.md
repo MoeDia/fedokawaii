@@ -10879,9 +10879,9 @@ apply the theme again (**Super+U** → *theme, applied again*) so it matches the
 
 After the menu comes the **boot splash**: Plymouth, the program that draws the screen while
 the system starts (the `rhgb` argument below asks for it), with this desktop's own theme,
-**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with the head alone in the dark (the
-Fedora logo, bloody, as on the bar), **fedokawaii** under it, and a slim line: red as far as the boot has come,
-a coal running on along the rest; past the half the blood runs and a drop lets go. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
+**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with the skull alone in the dark (the
+bar's, ×20), **fedokawaii** under it, and a slim line: red as far as the boot has come,
+a coal running on along the rest; past the half the skull turns red. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
 driver is in the boot image — and stays on it, so the screen changes mode only once (starting
 it first on the firmware's screen and moving it to amdgpu after was one change more: a black
 flick before the login); `ShowDelay=0` in `/etc/plymouth/plymouthd.conf` shows it without a

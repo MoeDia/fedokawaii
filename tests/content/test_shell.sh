@@ -99,7 +99,7 @@ has "$(cat "$TMP/out")" $'\e]777;notify;done in 2m05s;'
 lacks "$(cat "$TMP/out")" "done in 4.2s"
 case_ "foot: a quick command: no time"
 eq "$(P "$(nth 7)")" "$SK  ~  "
-case_ "foot: two colours only — no background anywhere in the line, no Fedora head, no seal or slip"
+case_ "foot: two colours only — no background anywhere in the line, no old head, no seal or slip"
 lacks "$H" $'\e[48;5;'; lacks "$H" "49m"
 for n in HEAD_BLOODY HEAD_LIGHTY CAP_SEAL_START CAP_SLIP_END; do lacks "$(cat "$REPO/configs/home/.config/fedokawaii/icons.sh")" "ICON_$n="; done
 eq "$(grep -o $'\e\\[38;5;[0-9]*m' <<<"$H" | sort -u | wc -l)" 1 "one ink besides the terminal's own"; has "$H" "$A"; has "$H" "$Q"
