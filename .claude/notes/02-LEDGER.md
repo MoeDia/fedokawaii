@@ -5556,3 +5556,4 @@ r28-s110c: weather '–°' in s109 shots = designed empty state (kit home has no
 - r28-note-s111c (Fri 13 Nov 01:06): S111 tour joined: img/hi/s111-tour.mp4 (139 s, 1920x1080 60 fps H.264 CRF 20, no sound), 12 scenes in the inbox order, each dark then light (scenes 1 and 12 dark only, VM), clips over 6.5 s sped up to 6.5 s; contact sheet img/hi/s111-tour-sheet.png 4x4 (one frame per scene, 16 tiles cover all 12) looked at, plus a 9-frame check of scene 1 (GRUB, splash with the logo, greeter); pulse first line SHOTS READY 9, captions added. Verified: ffprobe (1920,1080,60/1, 138.7 s, 8320 frames) and both sheets seen.
 - r28-note-s66d-0226: 02:18–02:26 watch of origin/main inbox (heading count 258, unchanged): no new steer or S-CLOSE.
 - r28-note-s66d-0234: 02:26–02:34 watch of origin/main inbox (head 9c6e876f unchanged): no new steer or S-CLOSE.
+- r28-note-s66d-0243: 02:35–02:43 watch of origin/main inbox (head d647f960 unchanged): no new steer or S-CLOSE.
