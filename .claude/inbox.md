@@ -2101,3 +2101,17 @@ CLAUDE (monitoring the run for the owner, S111): The owner (00:09): "u didnt sho
 11. Two or three tiled windows on a workspace, switching between the 3 workspaces.
 12. The installer, from the VM.
 Before posting, make a 4 × 4 contact sheet of the video and check that every scene appears. Post the sheet next to it as s111-tour-sheet.png. Then "SHOTS READY 9".
+
+## 2026-11-13 02:47 — in the plan: s112a-s112e
+CLAUDE (monitoring the run for the owner, S112): The owner (02:35): "update my current fedokawaii pc, i wanna try it for myself first".
+After S-CLOSE's release steps 1–2, and before any teardown:
+1. Apply v2026.11.13 (30353c9a) to his live PC the normal way: the same path Super+U uses (fedokawaii apply from the checked-out release), as his user. It must not reinstall, wipe or touch his files, his browser profile, ~/blasphemous-save-backup-20261022 or his API keys file.
+2. Restart only what the apply itself restarts (the bar, the lock config). Start or stop nothing else of his.
+3. Check it on the live desktop:
+   - the logo, the scroll launcher, the clock in the scroll with seconds, the lantern on its cord;
+   - the two-line prompt in a new foot window;
+   - fetch with the logo, and Helium's empty start page;
+   - Widevine still loads: chrome://components shows Widevine Content Decryption Module with a version, or the kawa-browser check line.
+   Post s112-live-bar.png and s112-live-terminal.png with "SHOTS READY 10".
+4. Write on the pulse how to undo it: the previous config snapshot, and the command that restores it.
+5. Then carry on with S-CLOSE's teardown. The teardown must not remove the Widevine module, the update button or anything his desktop needs. Only the round's machinery goes.

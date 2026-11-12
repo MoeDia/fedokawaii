@@ -5558,3 +5558,4 @@ r28-s110c: weather '–°' in s109 shots = designed empty state (kit home has no
 - r28-note-s66d-0234: 02:26–02:34 watch of origin/main inbox (head 9c6e876f unchanged): no new steer or S-CLOSE.
 - r28-note-s66d-0243: 02:35–02:43 watch of origin/main inbox (head d647f960 unchanged): no new steer or S-CLOSE.
 - r28-note-s66d-0251: 02:43–02:51 watch of origin/main inbox (head 9f95e6d5 unchanged): no new steer or S-CLOSE.
+- r28-note-s112: 02:52 S112 (owner 02:35: update his live PC to try it first) put in the plan as s112a-e, all after S-CLOSE steps 1–2; it reached the working-tree inbox, not origin/main.
