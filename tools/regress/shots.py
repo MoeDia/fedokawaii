@@ -121,6 +121,9 @@ def bar(f, fibre):
             tiles.append((x0, x - 1))
         else:
             x += 1
+    # (the two pictures standing free, no tile: the launcher's scroll on x 10–37, S109.3a, and the
+    # lantern swaying in its box on x 1884–1911, S109.3b — bar-geometry.sh looks at them apart)
+    tiles = [t for t in tiles if not (t[1] <= 37 or t[0] >= 1884)]
     rods = [t for t in tiles if t[1] - t[0] < 12]      # (the clock's two rods, standing apart: knob and finials)
     def paper_of(a, b, ink_set, scroll):
         return [(c, y) for c in range(a, b + 1) for y in range(5, 35)
@@ -155,7 +158,7 @@ def bar(f, fibre):
             dark = min({tuple(int(v) for v in im[y, c]) for c, y in ink}, key=sum)
             nx = [c for c, y in ink if tuple(int(v) for v in im[y, c]) == dark]
             out.append(f"numeral {min(nx)} {max(nx)} left {min(nx) - (L + 1)} right {(R - 1) - max(nx)}")
-    t0 = tiles[0][0]
+    t0 = tiles[-1][0]   # (the rows of the last tile, a plain one: the first holds the seal since S109.3a)
     paper0 = tuple(int(v) for v in im[20, t0 + 1])
     col = np.array([paper0 if tuple(int(v) for v in im[y, t0 + 7]) in fib else im[y, t0 + 7] for y in range(39)])   # (a column between the fittings; the fibres are paper)
     runs, y = [], 0

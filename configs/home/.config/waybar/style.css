@@ -57,7 +57,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 /* ── a tile ─────────────────────────────────────────────────────────────────────────── */
 .tag, #focused, #custom-nowplaying, #custom-timer, #custom-record,
 #custom-mode, #custom-drives, #custom-downloads, #custom-kb, #custom-mem, #custom-volume,
-#custom-weather, #custom-menu {
+#custom-weather {
   border-style: solid;
   border-color: transparent;
   border-width: 5px 2px 4px 2px;
@@ -85,14 +85,31 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-launcher:hover, #custom-launcher.active {
   background-image: url("../fedokawaii/current/kakejiku-lit.png");
 }
-#custom-menu  { margin-left: 11px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }  /* (its right hairline on x 1911) */
-/* the mood's mark (S96, S91.3's rules): the classic filled skull (S100), Sumi Icons Bar's face (art/icons-bar.txt: 16 wide,
-   mirror-symmetric: the cranium, two round sockets, the nose, two rows of teeth), on the icons' middle like every bar
-   icon; quick settings' one button (S99), in the bar's ink, vermilion while they are open; its sockets kawa-bar's own
-   span (vermilion, gold while open). The 36 px paper as before:
-   10 px of it either side of the skull. */
-#custom-menu        { color: @text; }
-#custom-menu.active { color: @skull-lit; }  /* (S102: dark the accent, light accent_lo — contrast) */
+/* the right end: quick settings' button (S109.3b), the red paper lantern hanging from the screen's
+   top edge on its red-and-gold cord, no tile — lantern.png, a strip of 12 frames of 28 × 36 (the
+   lantern 24 × 24 at 2× on the bar's rows 12–35, its cord on 0–11, 2 px either side for the
+   sway). At rest the lantern on x 1886–1909 (10 px from the screen's edge) and 11 px after the
+   weather's tile (its shadow's column); the box 2 px wider each side. kawa-bar cat names the
+   frame (f0 … f11, about 6 a second) and lights it ("active": lantern-lit.png, its outline asagi) */
+#custom-menu {
+  margin: 0 8px 0 9px;
+  padding: 0 0 0 28px;   /* (the frame's width: the label itself none) */
+  background: url("../fedokawaii/current/lantern.png") 0 0 / 336px 36px no-repeat;
+}
+#custom-menu.f1 { background-position: -28px 0; }
+#custom-menu.f2 { background-position: -56px 0; }
+#custom-menu.f3 { background-position: -84px 0; }
+#custom-menu.f4 { background-position: -112px 0; }
+#custom-menu.f5 { background-position: -140px 0; }
+#custom-menu.f6 { background-position: -168px 0; }
+#custom-menu.f7 { background-position: -196px 0; }
+#custom-menu.f8 { background-position: -224px 0; }
+#custom-menu.f9 { background-position: -252px 0; }
+#custom-menu.f10 { background-position: -280px 0; }
+#custom-menu.f11 { background-position: -308px 0; }
+#custom-menu:hover, #custom-menu.active {
+  background-image: url("../fedokawaii/current/lantern-lit.png");
+}
 
 /* ── the workspaces ─────────────────────────────────────────────────────────────────── */
 .tag { color: @faint; padding-right: 10px; }   /* (the numerals: 16 × 16, no air of their own) */

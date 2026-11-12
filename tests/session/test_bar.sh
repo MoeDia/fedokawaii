@@ -30,18 +30,14 @@ wbexec() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); impor
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(c[sys.argv[3]][sys.argv[4]])' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1" "${2:-exec}"; }
 
 # ── kawa-bar: each item, lit by its marker's live pid ─────────────────────────────────
-case_ "the items at rest: the launcher (a zero-width space: its picture the style's), the cat, the date DD∕MM∕YYYY (its slashes Sumi UI's own ∕, in vermilion), the day's kanji"
+case_ "the items at rest: the launcher (a zero-width space: its picture the style's), the lantern (its frames), the date DD∕MM∕YYYY (its slashes Sumi UI's own ∕, in vermilion), the day's kanji"
 setup; setrun
 ZW=$'\u200b'
 eq "$(kawa-bar launcher)" "{\"text\":\"$ZW\"}"
-C_SOCKET=f47b58 C_SOCKET_LIT=fbe6a0   # (S100, S102: the skull's sockets, vermilion; HP_HI while open)
-eq "$(kawa-bar cat)" "{\"text\":\"<span color='#$C_SOCKET'>$ICON_FACE_SOCKETS</span>$ICON_FACE_BAR\"}" "the dark mood: the skull, its sockets vermilion"
-# (the light mood: lighty — the theme's own colors.sh says which mood: THEME)
-cp "$REPO/configs/home/.config/fedokawaii/themes/light/colors.sh" "$HOME/.config/fedokawaii/current/colors.sh"
-C_SOCKET=cb6336   # (light: not a84222, too close to the ink)
-eq "$(kawa-bar cat)" "{\"text\":\"<span color='#$C_SOCKET'>$ICON_FACE_SOCKETS</span>$ICON_FACE_BAR\"}" "the light mood: the same glyph, its sockets the light vermilion"
-cp "$REPO/configs/home/.config/fedokawaii/themes/dark/colors.sh" "$HOME/.config/fedokawaii/current/colors.sh"
-C_SOCKET=f47b58
+# the lantern (S109.3b): it runs on, a frame's class every 167 ms, the twelfth back to the first
+timeout -s TERM 2.3 kawa-bar cat >"$TMP/cat" 2>&1; eq "$?" 124 "the lantern runs on (waybar's long-running module)"
+eq "$(sed -n '1p;12p;13p;14p' "$TMP/cat" | tr '\n' ' ')" "{\"text\":\"$ZW\",\"class\":\"f0\"} {\"text\":\"$ZW\",\"class\":\"f11\"} {\"text\":\"$ZW\",\"class\":\"f0\"} {\"text\":\"$ZW\",\"class\":\"f1\"} " "f0 … f11, then f0 again"
+compgen -G "$R/kawa-bar.wake.*" >/dev/null && _no "its fifo left behind" || _ok
 . "$HOME/.config/fedokawaii/current/colors.sh"; SL="<span color='#$C_ACCENT_TEXT'>∕</span>"
 eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(date +%d)$SL$(date +%m)$SL$(date +%Y)\"}" "today, in figures whatever the language"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v ]]; then builtin printf -v "$2" "$3" 1767225600 1767225600 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
@@ -88,7 +84,14 @@ rm -f "$R"/kawa-*.open
 
 case_ "lit: the cat smiles, the others take the class \"active\"; a module's own line keeps its classes"
 alive; p=$P; echo "$p" >"$R/kawa-panel.open"
-eq "$(kawa-bar cat)" "{\"text\":\"<span color='#$C_SOCKET_LIT'>$ICON_FACE_SOCKETS</span>$ICON_FACE_OPEN_BAR\",\"class\":\"active\"}" "open: bone @skull-lit (the class), sockets C_SOCKET_LIT"
+eq "$(timeout -s TERM 0.1 kawa-bar cat)" "{\"text\":\"$ZW\",\"class\":[\"f0\",\"active\"]}" "open: the lantern lit (its frame and the class)"
+kawa-bar cat >"$TMP/cat" 2>&1 & cp_=$!; BG_PIDS+=("$cp_")
+until_ 'compgen -G "$R/kawa-bar.wake.$cp_" >/dev/null' || _no "no fifo"
+rm -f "$R/kawa-panel.open"; kawa-dwlstatus --wake
+until_ '[[ $(tail -n 1 "$TMP/cat") != *active* ]]' && _ok || _no "closed and woken, the lantern still lit: $(tail -n 1 "$TMP/cat")"
+echo "$p" >"$R/kawa-panel.open"; kawa-dwlstatus --wake
+until_ '[[ $(tail -n 1 "$TMP/cat") == *active* ]]' && _ok || _no "opened and woken, the lantern not lit"
+kill "$cp_"; wait "$cp_" 2>/dev/null
 echo "$p" >"$R/kawa-panel-brightness.open"
 eq "$(kawa-bar brightness -- echo '{"text":"x","class":"a"}')" '{"text":"x","class":["a","active"]}'
 eq "$(kawa-bar brightness -- echo '{"text":"x","class":["a","count"]}')" '{"text":"x","class":["active","a","count"]}'
@@ -162,10 +165,12 @@ printf '#!/bin/bash\necho $$ >"$XDG_RUNTIME_DIR/kawa-panel.open"\nkawa-dwlstatus
 "$TMP/bin/kawa-panel" & kp=$!; BG_PIDS+=("$kp")
 until_ '[[ -s $R/kawa-panel.open ]]'; nap 0.2
 eq "$(pokes)" "15" "the cat poked (the mode tile not: it has a dropdown of its own)"
-eq "$(sh -c "$cat_ex")" "{\"text\":\"<span color='#$C_SOCKET_LIT'>$ICON_FACE_SOCKETS</span>$ICON_FACE_OPEN_BAR\",\"class\":\"active\"}" "lit while it runs"
+sh -c "exec $cat_ex" >"$TMP/cat" 2>&1 & cm=$!; BG_PIDS+=("$cm")   # (the lantern runs on: its last line is what the bar shows)
+until_ '[[ $(tail -n 1 "$TMP/cat") == *active* ]]' && _ok || _no "not lit while it runs"
 kill -9 "$kp"; wait "$kp" 2>/dev/null
-kawa-dwlstatus --poke 15; pokes >/dev/null  # the next poke, whoever sends it: the module runs again
-eq "$(sh -c "$cat_ex")" "{\"text\":\"<span color='#$C_SOCKET'>$ICON_FACE_SOCKETS</span>$ICON_FACE_BAR\"}" "dark: its marker is left, its pid dead"
+kawa-dwlstatus --poke 15; pokes >/dev/null  # the next poke, whoever sends it: the module looks again (its fifo woken)
+until_ '[[ -s $TMP/cat && $(tail -n 1 "$TMP/cat") != *active* ]]' && _ok || _no "lit still: its marker is left, its pid dead"
+kill "$cm"; wait "$cm" 2>/dev/null
 case_ "the panel killed with kill -9 under a dropdown: its button dark at the next run (the marker's pid dead)"
 alive; p=$P; echo "$p kawa-calendar" >"$R/kawa-drop.open"
 . "$HOME/.config/fedokawaii/current/colors.sh"; SL="<span color='#$C_ACCENT_TEXT'>∕</span>"
@@ -324,8 +329,8 @@ import json, re, sys
 c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
 sys.exit("custom/brightness" in c or any("custom/brightness" in g.get("modules", []) for g in c.values() if isinstance(g, dict)) or "custom/brightness" in c["modules-right"])
 EOF
-eq "$(wbexec custom/menu on-click)" "kawa-quick" "the skull: quick settings, asked of the panel (S99)"
-python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" "$REPO/configs/home/.config/waybar/style.css" <<'EOF' && _ok || _no "the gear is back, or the skull is not the right end (S99)"
+eq "$(wbexec custom/menu on-click)" "kawa-quick" "the lantern: quick settings, asked of the panel (S99, S109.3b)"
+python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" "$REPO/configs/home/.config/waybar/style.css" <<'EOF' && _ok || _no "the gear is back, or the lantern is not the right end (S99)"
 import json, re, sys
 c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
 sys.exit("custom/gear" in c or c["modules-right"] != ["group/status", "custom/menu"] or "gear" in open(sys.argv[2]).read())
@@ -337,7 +342,7 @@ eq "$(wbexec custom/weather on-click)" "setsid -f kawa-weather --menu"
 eq "$(wbexec custom/date on-click) $(wbexec custom/day on-click)" "setsid -f kawa-calendar setsid -f kawa-calendar"
 eq "$(wbexec custom/time on-click)" "setsid -f kawa-timer"
 case_ "each lit item's module answers the signal its opener pokes (the panel's: its panels, dropdowns and the launcher)"
-for m in custom/launcher:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/menu:15 custom/mode:12 custom/layout:9; do
+for m in custom/launcher:20 custom/date:19 custom/day:19 custom/drives:13 custom/weather:18 custom/mode:12 custom/layout:9; do
   eq "$(wbexec "${m%:*}" signal)" "${m#*:}" "${m%:*}"
 done
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -367,7 +372,7 @@ case_ "the style (紙 kami): no bar of its own — tiles of washi; every colour 
 S_=$REPO/configs/home/.config/waybar/style.css
 grep -q '^window#waybar { background: transparent;' "$S_" && _ok || _no "the bar has a ground of its own"
 toks=" $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/dark/waybar.css" | tr '\n' ' ')"
-eq "$toks" " surface faint muted text strong accent-text strong-on-accent asagi blue mauve skull-lit tile kami-red kami-red-lit seal-ink " "waybar.css: these and no more"
+eq "$toks" " surface faint muted text strong accent-text strong-on-accent asagi blue mauve tile kami-red kami-red-lit seal-ink " "waybar.css: these and no more"
 eq " $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" | tr '\n' ' ')" "$toks" "light: the same names"
 bad=""; for u in $(grep -o '@[a-z-]*' "$S_" | grep -v '^@import$\|^@keyframes$' | sort -u); do [[ $toks == *" ${u#@} "* ]] || bad+=" $u"; done
 eq "${bad:-none}" none "style.css names a colour waybar.css does not define"
@@ -398,26 +403,16 @@ css = re.sub(r"/\*.*?\*/", "", open(sys.argv[1]).read(), flags=re.S); bad = 0
 for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
     if ".active" in sel:
         props = {p.split(":")[0].strip() for p in body.split(";") if ":" in p}
-        pic = all(x.strip().startswith("#custom-launcher") for x in sel.split(","))
-        # (lit: a word's ink — the launcher's scroll instead: its lit picture;
-        # the mood's face its open frame, the lit fill being the shared rule's)
-        if sel.strip() == "#custom-menu.active" and props == {"background-image"}: continue
+        pic = all(x.strip().startswith(("#custom-launcher", "#custom-menu")) for x in sel.split(","))
+        # (lit: a word's ink — the launcher's scroll and the lantern instead: their lit picture)
         if props != ({"background-image"} if pic else {"color"}): print(sel.strip(), "changes", props); bad = 1
 sys.exit(bad)
 EOF
 
-case_ "the mark (S100, S91.3's rules): the classic filled skull, its sockets their own glyph, Sumi Icons Bar's face, in the bar's ink, vermilion while quick settings is open; no picture (the earlier heads kept, one switch away)"
-eq "$(python3 -I - "$REPO/art/icons-bar.txt" <<'PY'
-import re, sys
-b = dict(re.findall(r"(?m)^@(face|face-open)\n((?:[.#]+\n)+)", open(sys.argv[1]).read()))
-r = b["face"].split()
-ink = [i for i, x in enumerate(r) if "#" in x]
-cols = [i for i in range(24) if any(x[i] == "#" for x in r)]
-print(b["face"] == b["face-open"], ink[0], ink[-1], cols[0], cols[-1])
-PY
-)" "True 3 17 4 20" "the skull (S102): one drawing open or not, filled, cracked (not mirror-symmetric), 17 wide, its 15 rows a pixel low (its mass on the line's middle)"
-has "$(grep -E '^#custom-menu +\{ color' "$S_")" "color: @text;"
-has "$(grep -E '^#custom-menu\.active +\{' "$S_")" "color: @skull-lit;"
+case_ "the lantern (S109.3b): quick settings' button, a picture of 12 frames (lantern.png), its outline asagi while open or under the pointer; no glyph"
+has "$(grep -E -A3 '^#custom-menu +\{' "$S_" | tr -d '\n')" 'url("../fedokawaii/current/lantern.png") 0 0 / 336px 36px no-repeat'
+for i in 1 5 11; do has "$(grep -E "^#custom-menu\.f$i +\{" "$S_")" "background-position: -$((28 * i))px 0;" "frame $i"; done
+has "$(grep -E -A1 '^#custom-menu:hover, #custom-menu\.active +\{' "$S_")" 'url("../fedokawaii/current/lantern-lit.png")'
 lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"
 for th in dark light; do compgen -G "$REPO/configs/home/.config/fedokawaii/themes/$th/head-*" >/dev/null && _no "$th: an old head picture is back" || _ok; done
 

@@ -3,10 +3,10 @@
 # cream frame, the numeral leaving its seal; r28 sa25d: the jikusaki bar): the bar rendered headless
 # (tools/kit.sh, the real GPU, both themes) and measured against docs/design-system.md §8 to the pixel —
 #   · 39 rows: 4 of air, the hairline, 30 of paper, the hairline, 2 of shadow, a row of air
-#   · the outer tiles' hairlines on x 8 and x 1911; 4 px hairline to hairline within a group,
+#   · the left tile's hairline on x 46 (8 px after the scroll), the right tile (the weather's) 11 px before the lantern; 4 px hairline to hairline within a group,
 #     12 between groups (the shadow's column in the gap)
-#   · 10 px from the paper's edge to the ink, both sides, in every tile; the ink on the line's rows (10–29); the head (a picture) centred on the paper (the
-#     lighty's points of light 2 px either way)
+#   · 10 px from the paper's edge to the ink, both sides, in every tile; the ink on the line's rows (10–29)
+#   · the lantern (S109.3b): its cord's knot on x 1897–1898 of row 0 (the lantern at rest on 1886–1909)
 #   · the workspace you are on: its seal 26 px across, rows 7–32, 5 px of paper either side, its
 #     numeral (16 wide) 10 px from the paper either side: the two centred on each other
 #   · the clock: a scroll between two rods; the day's kanji on x 960 (its ink's centre within half
@@ -30,8 +30,11 @@ for th in dark light; do
   m=$(python3 -I "$here/shots.py" bar "$out/$th/bar.png" "$fibre") || { echo "bar-geometry: no bar measured" >&2; exit 2; }
   [[ $(grep '^rows ' <<<"$m") == "rows 0+4 4+1 5+30 35+1 36+1 37+1 38+1" ]] || no "rows: $(grep '^rows ' <<<"$m") (want 4 air, hairline, 30 paper, hairline, 2 shadow, air)"
   first=$(grep -m1 '^tile ' <<<"$m"); last=$(grep '^tile ' <<<"$m" | tail -n1)
-  [[ $(cut -d' ' -f2 <<<"$first") == 8 ]] || no "the left tile's hairline on x $(cut -d' ' -f2 <<<"$first"), not 8"
-  [[ $(cut -d' ' -f3 <<<"$last") == 1912 ]] || no "the right tile's shadow column on x $(cut -d' ' -f3 <<<"$last"), not 1912 (its hairline on 1911)"
+  [[ $(cut -d' ' -f2 <<<"$first") == 46 ]] || no "the left tile's hairline on x $(cut -d' ' -f2 <<<"$first"), not 46 (8 px after the launcher's scroll, x 10–37)"
+  [[ $(cut -d' ' -f3 <<<"$last") == 1874 ]] || no "the right tile's shadow column on x $(cut -d' ' -f3 <<<"$last"), not 1874 (11 px before the lantern at rest, x 1886)"
+  knot=$(python3 -I -c 'from PIL import Image; import sys; im = Image.open(sys.argv[1]).convert("RGB"); g = im.getpixel((1919, 0))
+print(*[x for x in range(1860, 1920) if im.getpixel((x, 0)) != g])' "$out/$th/bar.png")
+  [[ $knot == "1897 1898" ]] || no "the lantern's cord on row 0 at x ${knot:-nowhere}, not 1897 1898"
   read -ra air < <(sed -n 's/^gaps //p' <<<"$m")
   for g in "${air[@]}"; do
     ((g == 2 || g == 3 || g == 11 || g > 100)) || no "a gap of $g px of air between tiles (3 within a group, 11 between: + the shadow's column; 2 to the clock's rods)"
@@ -42,14 +45,6 @@ for th in dark light; do
       ((l == 5 && r == 5 && r0 == 7 && r1 == 32)) || no "the seal at $a: $l/$r px from the paper, rows $r0–$r1"
       read -r _ _ _ _ nl _ nr < <(grep -A1 "^tile $a $b " <<<"$m" | grep '^numeral ')
       [[ ${nl:-} == 10 && ${nr:-} == 10 ]] || no "the seal's numeral at $a: ${nl:-?}/${nr:-?} px from the paper (want 10, 10)"
-      continue
-    fi
-    if [[ "tile $a $b " == "$(cut -d' ' -f1-3 <<<"$last") " ]]; then   # (the head: a picture, its own art: on the paper's rows; the bloody one
-      # centred (its odd pixel of air at the right), the lighty's points of light, the prompt's, may stand 2 px further one
-      # side, never nearer than 6 to the paper — its disc 10 and 10: tests/static/test_bargaps.sh, S87.2)
-      lit=0; [[ $th == light ]] && lit=1
-      ((r0 >= 5 && r1 <= 34 && (r == l || r == l + 1 || (lit && l >= 6 && r >= 6 && l - r <= 2 && r - l <= 2)))) \
-        || no "the head at $a: $l/$r px from the paper, rows $r0–$r1 (want centred)"
       continue
     fi
     ((l == 10 && r == 10)) || no "the tile at $a: $l px paper→ink, $r px ink→paper (want 10, 10)"
@@ -69,4 +64,4 @@ for th in dark light; do
   ((dk == 18 && kt == 18)) || no "the clock's gaps: $dk date→kanji, $kt kanji→time (want 18, 18)"
 done
 ((fail)) && exit 1
-echo "bar-geometry: held — 39 rows, hairlines on x 8 and 1911, gaps 4/12, 10 px to the ink in every tile, the seal round its numeral, the kanji on 960, the clock 18·18·10, both themes"
+echo "bar-geometry: held — 39 rows, the left hairline on x 46, the weather 11 px before the lantern, its cord on 1897–1898, gaps 4/12, 10 px to the ink in every tile, the seal round its numeral, the kanji on 960, the clock 18·18·10, both themes"

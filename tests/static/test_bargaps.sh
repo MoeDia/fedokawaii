@@ -173,7 +173,7 @@ for th in ("dark", "light"):
         if __import__("os").path.exists(T + th + "/" + old): bad.append(f"{th}/{old}: still there")
     sc = Image.open(T + th + "/kami-scroll.png").convert("RGBA")
     want(f"{th}/kami-scroll.png: its height", sc.size[1], height)
-tiles = ["#custom-menu", "#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
+tiles = ["#focused"] + [f"#custom-tag{k}" for k in range(1, 10)] + \
         ["#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-mode", "#custom-drives", "#custom-downloads",
          "#custom-kb", "#custom-mem", "#custom-volume", "#custom-weather"]
 for sel in tiles:
@@ -234,13 +234,28 @@ want("the thump held 60 ms, then the seal (GTK 3's steps(1, start): two frames, 
 gap = lambda s: 1 + box(s)[1][3]
 for sel in [f"#custom-tag{k}" for k in range(2, 10)] + ["#custom-timer", "#custom-volume", "#custom-weather"]:
     want(f"→ {sel} (within a group)", gap(sel), 4)
-# the mark (S100): the classic filled skull, Sumi Icons Bar's face (16 columns, ink from the pen),
-# 10 px from the paper either side
-want("#custom-menu: the paper → the mark", L("#custom-menu", 0), PAD)
-want("#custom-menu: the mark → the paper's end", (1 + box("#custom-menu")[0][3] + 16 + box("#custom-menu")[0][1]) - (1 + box("#custom-menu")[0][3] + 16), PAD)
-want("#custom-menu: no picture of its own", re.findall(r"head-[a-z0-9-]+\.png", css), [])
-for sel in ("#focused", "#custom-menu"):   # (the skull: quick settings' button, S99: the gear gone)
-    want(f"→ {sel} (between groups)", gap(sel), 12)
+want("→ #focused (between groups)", gap("#focused"), 12)
+# quick settings (S109.3b): the lantern hanging free, no tile — lantern.png, 12 frames of 28 × 36 (the
+# lantern 24 wide, 2 px either side for its sway); at rest 11 px after the weather's tile (its shadow's
+# column the box's last), 10 px from the screen's right edge
+o = box("#custom-menu")[3]
+want("#custom-menu: no tile (no border), the frame's width its padding", (box("#custom-menu")[2], box("#custom-menu")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 28], False))
+want("#custom-menu: its first frame, 0 0, the strip's size, once", o.get("background"), 'url("../fedokawaii/current/lantern.png") 0 0 / 336px 36px no-repeat')
+want("the weather's tile → the lantern at rest (11 px)", box("#custom-menu")[1][3] + 2, 11)
+want("the lantern at rest → the screen's right edge (10 px: x 1909 its last)", box("#custom-menu")[1][1] + 2, 10)
+for i in range(1, 12):
+    want(f"#custom-menu.f{i}: its frame", box(f"#custom-menu.f{i}")[3].get("background-position"), f"-{28 * i}px 0")
+want("lit: lantern-lit.png", box("#custom-menu:hover, #custom-menu.active")[3].get("background-image"), 'url("../fedokawaii/current/lantern-lit.png")')
+SWAY = (0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1)
+for th in ("dark", "light"):
+    for n in ("lantern.png", "lantern-lit.png"):
+        im = Image.open(T + th + "/" + n).convert("RGBA")
+        want(f"{th}/{n}: 12 frames of 28 × 36", im.size, (336, 36))
+        for f_, d in enumerate(SWAY):
+            cols = [x for x in range(28) for y in range(12, 36) if im.getpixel((f_ * 28 + x, y))[3]]
+            rows = [y for y in range(36) for x in range(28) if im.getpixel((f_ * 28 + x, y))[3]]
+            want(f"{th}/{n} f{f_}: the lantern on columns {2 + d}–{25 + d}, rows 0–35 (its cord from the top)", (min(cols), max(cols), min(rows), max(rows)), (2 + d, 25 + d, 0, 35))
+            want(f"{th}/{n} f{f_}: the cord's knot over the lantern at rest", [x for x in range(28) if im.getpixel((f_ * 28 + x, 0))[3]], [13, 14])
 # the launcher (S109.3a): the hanging scroll standing free, no tile — kakejiku.png (28 × 32: 14 × 16 at
 # 2×) on x 10–37, on the bar's rows 4–35 (the tiles' hairline to hairline), 8 px before the first tile
 o = box("#custom-launcher")[3]
@@ -252,7 +267,6 @@ want("lit: kakejiku-lit.png", box("#custom-launcher:hover, #custom-launcher.acti
 for th in ("dark", "light"):
     for n in ("kakejiku.png", "kakejiku-lit.png"):
         want(f"{th}/{n}: 28 × 32", Image.open(T + th + "/" + n).size, (28, 32))
-want("the face's hairline → the screen's right edge (x 1911: 8 px of air, the shadow's column in them)", 1 + box("#custom-menu")[1][1], 8)
 # the clock: the scroll sliced 5 22 4 22 (the rod and its brocade band each side, the finials
 # above and below); 8 px from the bands to the ink; 14 px of air between its parts, each
 # letter's own air counted

@@ -86,11 +86,10 @@ def colors_sh(m, p):
 MAUVE = {"dark": "d0aed0", "light": "845a8e"}
 # the bar's skull (S100, S102, the owner's mocks ref/s100-skull-weather.png, ref/skull-narrow-jaw.png): its sockets
 # vermilion at rest (light not a84222: too close to the light ink); while quick settings are open the bone
-# SKULL_LIT and the sockets SOCKET_LIT, for contrast (S102: the sockets 2.9 : 1 on the dark bone, 4.9 : 1 on the light,
+# the sockets SOCKET_LIT, for contrast (S102: the sockets 2.9 : 1 on the dark bone, 4.9 : 1 on the light,
 # the light bone 8.6 : 1 on the tile), every one a colour of the palette; GOLD the lanterns' (the sun, S100)
 SOCKET = {"dark": "f47b58", "light": "cb6336"}
 SOCKET_LIT = {"dark": "fbe6a0", "light": "e2b540"}
-SKULL_LIT = {"dark": "eb5324", "light": "82241f"}
 GOLD = {"dark": "e2b540", "light": "986f2d"}
 
 
@@ -103,7 +102,6 @@ def waybar_css(m, p):
             ("strong", p["strong"]), ("accent-text", p["accent_text"]), ("strong-on-accent", p["text_on_accent"]),
             ("asagi", p["asagi"]), ("blue", p["blue"]),                  # (blue: the keyboard's AR)
             ("mauve", MAUVE[m]),                                          # (the clock's AM/PM)
-            ("skull-lit", SKULL_LIT[m]),                                  # (the skull while quick settings are open)
             ("tile", TILE[m]), ("kami-red", KAMI[m]["red"]), ("kami-red-lit", p["accent_hi"]),
             ("seal-ink", P["dark"]["lo"])]   # (the numeral on the seal: Wada's Black, both themes)
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]
@@ -599,6 +597,57 @@ def kakejiku(m, p, lit=False, s=2):
     return png(len(rows[0]), len(rows), rows)
 
 
+# quick settings (S109.3b, his pick 12 Nov, ref/lantern-rope.gif): a red paper lantern with a yellow bolt
+# hanging from the screen's top edge on a braided red-and-gold cord, no tile — 12 × 12 drawn at 2×, its
+# 24 rows on the bar's 12–35 (its foot on the tiles' lower hairline), the cord 2 px wide on rows 0–11,
+# red and gold every 2 rows. It sways: SWAY's 12 steps (px, kawa-bar cat steps one about every 167 ms),
+# the cord a straight line from its knot (fixed, over the lantern at rest) to the lantern's cap, so it
+# leans with it. One strip of 12 frames, 28 × 36 each (the lantern's 24 and 2 either side for the
+# sway), style.css picks the frame by kawa-bar's class f0 … f11; '#' outline, 'w' the paper, 'y' the
+# bolt, 'g' the caps; lit (under the pointer, or quick settings open) its outline in asagi, as the scroll's
+LANTERN = """\
+....#gg#....
+..########..
+.#wwwwwwww#.
+#wwwwwyywww#
+#wwwwyywwww#
+#wwwyyyywww#
+#wwwwyywwww#
+#wwwyywwwww#
+.#wwwwwwww#.
+..########..
+....#gg#....
+.....##.....
+"""
+LANTERN_INK = {"dark": {"#": "e2b540", "w": "eb5324", "y": "ffe27a", "g": "fbe6a0"},
+               "light": {"#": "122625", "w": "d4471c", "y": "ffe27a", "g": "b08a3a"}}
+CORD = {"dark": ("eb5324", "e2b540"), "light": ("a84222", "b08a3a")}   # (red, gold: rows 0–1 red, 2–3 gold …)
+SWAY = (0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1)
+
+
+def lantern(m, p, lit=False, s=2):
+    """The lantern's 12 frames side by side (12 × 28 by 36), a PNG; transparent round them."""
+    ink = dict(LANTERN_INK[m], **({"#": p["asagi"]} if lit else {}))
+    art = LANTERN.strip("\n").split("\n")
+    w, h, top = 28, 36, 12
+    rows = [[(0, 0, 0, 0)] * (w * len(SWAY)) for _ in range(h)]
+    for f, d in enumerate(SWAY):
+        x0 = f * w + 2 + d
+        for y in range(top):   # the cord: from its knot over the lantern at rest to the cap, a straight line
+            t = d * (y + 1) / top
+            sh = int(abs(t) + 0.5) * (1 if t >= 0 else -1)
+            c = _rgb(CORD[m][(y // 2) % 2])
+            for x in (f * w + 2 + 11 + sh, f * w + 2 + 12 + sh):
+                rows[y][x] = c
+        for j, r in enumerate(art):
+            for i, c in enumerate(r):
+                if c != ".":
+                    for dy in range(s):
+                        for dx in range(s):
+                            rows[top + j * s + dy][x0 + i * s + dx] = _rgb(ink[c])
+    return png(len(rows[0]), h, rows)
+
+
 def ornaments(m, p):
     """Every picture of the bar, name → bytes."""
     k = KAMI[m]
@@ -609,6 +658,8 @@ def ornaments(m, p):
         "kami-red-lit.png": kami_tile(m, p["accent_hi"], ),   # (a vermilion tile under the pointer or open)
         "kakejiku.png": kakejiku(m, p),                          # (the launcher, S109.3a)
         "kakejiku-lit.png": kakejiku(m, p, lit=True),
+        "lantern.png": lantern(m, p),                            # (quick settings, S109.3b)
+        "lantern-lit.png": lantern(m, p, lit=True),
         "kami-fibre.png": kami_fibre(m, fill),
         "kami-tip.png": kami_tip(m, p["surface"]),
         "kami-seal.png": kami_seal(m),
@@ -1524,7 +1575,8 @@ def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
     # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch) and the launcher's scroll
-    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in KAKEJIKU_INK.values() for v in d.values()}
+    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in KAKEJIKU_INK.values() for v in d.values()} \
+        | {v for d in LANTERN_INK.values() for v in d.values()} | {v for c in CORD.values() for v in c}
     bad = []
     for rel in COPIES:
         text = (ROOT / rel).read_text()

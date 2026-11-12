@@ -148,7 +148,7 @@ the tiles of a group, 12 px between groups" "the doc's gaps"
   has "$css" "#custom-tag1 { margin-left: 8px; }" "the first tile 8 px after the launcher's scroll (S109.3a)"
   has "$doc" "the outer tiles' hairlines on x 8 and x 1911" "the doc's edges"
   has "$css" "margin: 0 0 0 10px;" "the launcher's scroll 10 px from the screen's edge (S109.3a)"
-  has "$css" "#custom-menu  { margin-left: 11px; margin-right: 7px; padding-left: 9px; padding-right: 10px; }" "the skull's on x 1911 (its shadow's column and 7 to the edge), 12 px after the status group's (S99)"
+  has "$css" "  margin: 0 8px 0 9px;" "the lantern's box on x 1884–1911 (8 to the edge), the lantern at rest 11 px after the weather's tile (S109.3b)"
   lacks "$css" "kami-seal-narrow" "one seal for every numeral (10 × 10, §4)"
 }
 built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl's config and colours

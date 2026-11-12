@@ -391,18 +391,19 @@ rm -rf "$BAR"; HOME="$TMP/my home" kawa-dwlstatus < <(block DP-1 1 1 1 0 '(@)' 0
 eq "$(bar layout)" "{\"text\":\"$ICON_SPIRAL_BAR\",\"class\":\"spiral\"}"
 case_ "the cat: lit only while quick settings' marker holds a live pid (a pid that died, an empty or broken marker, a dropdown's: dark)"
 cat_ex=$(wbexec custom/menu)
-# (S100: the sockets a glyph of their own under the skull, in their span: vermilion, gold while open)
-lit_=$(. "$HOME/.config/fedokawaii/icons.sh"; . "$HOME/.config/fedokawaii/current/colors.sh"; printf '{"text":"<span color=\x27#%s\x27>%s</span>%s","class":"active"}' "$C_SOCKET_LIT" "$ICON_FACE_SOCKETS" "$ICON_FACE_OPEN_BAR")
-dark_=$(. "$HOME/.config/fedokawaii/icons.sh"; . "$HOME/.config/fedokawaii/current/colors.sh"; printf '{"text":"<span color=\x27#%s\x27>%s</span>%s"}' "$C_SOCKET" "$ICON_FACE_SOCKETS" "$ICON_FACE_BAR")
+# (S109.3b: the lantern runs on, its frames a class each — its first line is the one asked about)
+cat1() { timeout -s TERM 0.3 sh -c "exec $cat_ex" | head -n 1; }
+lit_='{"text":"​","class":["f0","active"]}'
+dark_='{"text":"​","class":"f0"}'
 rm -f "$XDG_RUNTIME_DIR"/kawa-*.open
-eq "$(sh -c "$cat_ex")" "$dark_" "no marker: dark"
-echo $$ >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(sh -c "$cat_ex")" "$lit_" "a live pid: lit"
+eq "$(cat1)" "$dark_" "no marker: dark"
+echo $$ >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(cat1)" "$lit_" "a live pid: lit"
 sleep 0 & dead=$!; wait "$dead"; echo "$dead" >"$XDG_RUNTIME_DIR/kawa-panel.open"
-eq "$(sh -c "$cat_ex")" "$dark_" "a dead pid: dark"
-for junk in "" "-1" "x"; do printf '%s\n' "$junk" >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(sh -c "$cat_ex")" "$dark_" "[$junk]: dark"; done
+eq "$(cat1)" "$dark_" "a dead pid: dark"
+for junk in "" "-1" "x"; do printf '%s\n' "$junk" >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(cat1)" "$dark_" "[$junk]: dark"; done
 rm -f "$XDG_RUNTIME_DIR/kawa-panel.open"; echo "$$ kawa-calendar" >"$XDG_RUNTIME_DIR/kawa-drop.open"
-eq "$(sh -c "$cat_ex")" "$dark_" "a dropdown lights its own button, not the cat"
-lacks "$(bash -c "$cat_ex" 2>&1)" "No such" "no error from a dead marker"
+eq "$(cat1)" "$dark_" "a dropdown lights its own button, not the cat"
+lacks "$(timeout -s TERM 0.3 bash -c "$cat_ex" 2>&1)" "No such" "no error from a dead marker"
 rm -f "$XDG_RUNTIME_DIR"/kawa-*.open
 
 case_ "no runtime folder at all: exit 1, said"

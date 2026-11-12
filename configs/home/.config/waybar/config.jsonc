@@ -10,8 +10,8 @@
 //   right:  now playing · a timer (while one runs) · recording (while one runs) · the quiet
 //           bell or the sharing monitor · drives · downloads (while one runs) · the keyboard
 //           layout (click: the next) · memory · volume · weather, a tile each ·
-//           the skull: quick settings' button (S100: a filled pixel skull, in the bar's ink,
-//           vermilion while they are open, its sockets vermilion, gold while open)
+//           the lantern: quick settings' button (S109.3b), a red paper lantern swaying on its cord,
+//           its outline asagi while they are open
 // Network, Bluetooth, night light, theme… live in the quick-settings dropdown,
 // so the bar stays quiet. No tray: the desktop's own modules stand for what apps would put
 // there. Its style reloads by itself when style.css or the theme's waybar.css changes
@@ -160,8 +160,8 @@
   "custom/timer": { "exec": "kawa-timer bar timer", "return-type": "json", "restart-interval": 5, "tooltip": false,
                     "exec-on-event": false, "on-click": "setsid -f kawa-timer" },
 
-  // the skull at the right end: quick settings' button (kawa-panel; S99: the gear is gone), lit while
-  // they are open
-  "custom/menu": { "exec": "kawa-bar cat", "return-type": "json", "signal": 15, "tooltip": false,
+  // the lantern at the right end: quick settings' button (kawa-panel; S109.3b), swaying (kawa-bar cat
+  // runs on, a frame about every 167 ms), lit while they are open (woken through its fifo)
+  "custom/menu": { "exec": "kawa-bar cat", "return-type": "json", "restart-interval": 5, "tooltip": false,
                    "exec-on-event": false, "on-click": "kawa-quick" }
 }

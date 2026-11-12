@@ -123,13 +123,27 @@ case $item in
          l=""; { IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/${WAYBAR_OUTPUT_NAME:-.}/layout.json" \
                  || IFS= read -r l <"$XDG_RUNTIME_DIR/dwl-bar/layout.json"; } 2>/dev/null
          lit_json "$l" ;;
-  cat)   # quick settings: the cracked skull (S100–S102: Sumi Icons Bar's face, in the bar's ink,
-         # @skull-lit while its panel is open — the class; the open glyph the same drawing), its
-         # sockets a glyph of no advance laid under it in their own span: vermilion, C_SOCKET_LIT while open
-         # shellcheck source=/dev/null
-         . "$HOME/.config/fedokawaii/current/colors.sh"
-         if ((lit)); then printf '{"text":"<span color=\x27#%s\x27>%s</span>%s"%s}\n' "$C_SOCKET_LIT" "$ICON_FACE_SOCKETS" "$ICON_FACE_OPEN_BAR" "$cls"
-         else printf '{"text":"<span color=\x27#%s\x27>%s</span>%s"}\n' "$C_SOCKET" "$ICON_FACE_SOCKETS" "$ICON_FACE_BAR"; fi ;;
+  cat)   # quick settings: the lantern (S109.3b), a picture, the style's (lantern.png, a strip of 12
+         # frames); the text a zero-width space. It runs on (waybar's long-running module): the
+         # next frame's class (f0 … f11) every 167 ms (12 steps, about 6 a second), and lit at once
+         # when its panel opens or closes — kawa-dwlstatus and the panel wake it through its fifo
+         # ($XDG_RUNTIME_DIR/kawa-bar.wake.PID). Bash alone between frames: a read that times out,
+         # the marker read again (bar_lit); no process started
+         w=${XDG_RUNTIME_DIR:?}/kawa-bar.wake.$$
+         mkfifo -m 600 -- "$w" && exec {fd}<>"$w" || exit 1
+         trap 'rm -f -- "$w"' EXIT
+         trap 'exit 0' TERM HUP INT PIPE
+         f=0
+         while :; do
+           if ((lit)); then printf '{"text":"\u200b","class":["f%d","active"]}\n' "$f" || exit 0
+           else printf '{"text":"\u200b","class":"f%d"}\n' "$f" || exit 0; fi
+           if IFS= read -r -t 0.167 -u "$fd" _; then
+             while IFS= read -r -t 0 -u "$fd" _ && IFS= read -r -u "$fd" _; do :; done   # (every wake waiting: one look)
+           else
+             f=$(((f + 1) % 12))
+           fi
+           lit=0; bar_lit cat && lit=1
+         done ;;
   date)  # DD∕MM∕YYYY, its two slashes our own (Sumi UI's ∕: a clean stair on the figures' ten
          # rows — art/signs.txt) in vermilion: the same width every day, figures only
          # shellcheck source=/dev/null
