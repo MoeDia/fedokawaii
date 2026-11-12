@@ -1,0 +1,14 @@
+# The fedokawaii logo, 15 × 11 (owner, S109.1, agreed 12 Nov 2026; mock ref/logo-1-polished.png on origin/remote 50c9e05).
+# '#' ink, 'w' label, 'r' red seal, '.' transparent. Scale only by whole numbers, nearest-neighbour.
+# tools/build-logo.py reads this file; the colours per theme are its INK table.
+.###########...
+.#..........#..
+.#.wwwwwwwww.#.
+.#.w##www##w.#.
+.#.w##www##w.#.
+.#.wwwwrwwww.#.
+.#.wwwwwwwww.#.
+.#...........#.
+.#.#########.#.
+.#.#.#.#.#.#.#.
+.#############.
