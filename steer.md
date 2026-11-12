@@ -1395,3 +1395,81 @@ Already decided, start now:
 2. The Fedora mark goes everywhere: the Helium start page, the boot splash, the installer's crest, and anything else that draws it. The owner: "we ditched that fully". The fetch keeps the OS name as text only. Replace each mark with the skull or nothing, whichever the surface already suggests, and list every place you changed on the pulse.
 3. The fetch art: no oni/demon or angel/demon art anywhere. A pixel-art game inventory replaces it (ref/fetch-inventory.png: a 3 × 2 grid of slots with a sword, potion, heart, gem, key and chest, in our colours). The final art comes with the next steer.
 His picks for the quick-settings icon, the prompt symbol, the clock size and the terminal's see-through level come in the next steer. Do not start those yet.
+
+## S109 2026-11-12 20:45 (the owner's final design pass: build all of this, then the video, then a new FINAL REPORT)
+The owner agreed every item below between 11:10 and 20:43. The mocks are in ref/. Match them to the pixel. This replaces S108's "skull or nothing": the new logo is the mark everywhere.
+1. The official fedokawaii logo (ref/logo-1-polished.png, "polished"). It is 15 × 11, one ink colour plus red. '#' is the theme's ink (dark #e7cfa1, light #122625), 'w' is the label (dark #2c2a26, light #fffbe8), 'r' is red (dark #eb5324, light #c8401c), '.' is transparent:
+   .###########...
+   .#..........#..
+   .#.wwwwwwwww.#.
+   .#.w##www##w.#.
+   .#.w##www##w.#.
+   .#.wwwwrwwww.#.
+   .#.wwwwwwwww.#.
+   .#...........#.
+   .#.#########.#.
+   .#.#.#.#.#.#.#.
+   .#############.
+   Scale it only by whole numbers, nearest-neighbour. It goes everywhere the Fedora mark or the torii was: the boot splash, the installer crest, the fetch art (replacing the demon/inventory art; S108.3 is superseded), the lock screen if it showed one, the docs and the README, and the app and window icons. Make an SVG/PNG icon set from it at 16/32/48/64/128/256 px.
+2. The torii goes from everywhere (owner: "ditch it from anywhere"): the bar, the lock screen, the splash, the installer, fetch, docs, the learning screens, icons and figures. Grep the whole repo, and list every place on the pulse.
+3. The bar (ref/bar-full-2x.png, ref/clock-scroll.png, ref/lantern-rope.gif).
+   - Launcher, far left, replacing the torii button: the hanging scroll (kakejiku) standing free, with no tile. It is drawn at 2× from this 14 × 16, 10 px from the left edge and 8 px before the first tile. '#' outline (dark #6b5a45, light #122625), 'w' paper (#fbe6a0 / #fffbe8), 'r' red band (#f47b58 / #cb6336), 'g' gold rods (#e2b540 / #b08a3a):
+     ......##......
+     .....#..#.....
+     ..##########..
+     .#gggggggggg#.
+     ..#wwwwwwww#..
+     ..#wrrrrrrw#..
+     ..#wwwwwwww#..
+     ..#w#####ww#..
+     ..#wwwwwwww#..
+     ..#w####www#..
+     ..#wwwwwwww#..
+     ..#ww#####w#..
+     ..#wwwwwwww#..
+     .#gggggggggg#.
+     ..##########..
+     ....#....#....
+   - Quick settings, far right, replacing the skull: a red paper lantern with a yellow bolt, hanging from the top edge of the screen on a braided red-and-gold cord, swaying gently. It is drawn at 2× from this 12 × 12. '#' outline (dark #e2b540, light #122625), 'w' body (#eb5324 / #d4471c), 'y' bolt (#ffe27a both), 'g' caps (#fbe6a0 / #b08a3a). The bolt is centred: columns 4–7 of 0–11.
+     ....#gg#....
+     ..########..
+     .#wwwwwwww#.
+     #wwwwwyywww#
+     #wwwwyywwww#
+     #wwwyyyywww#
+     #wwwwyywwww#
+     #wwwyywwwww#
+     .#wwwwwwww#.
+     ..########..
+     ....#gg#....
+     .....##.....
+     The cord runs from y=0 to the lantern's top at y=12, 2 px wide, alternating red and gold every 2 px (dark #eb5324/#e2b540, light #a84222/#b08a3a). It sways with an offset of 0,1,2,2,2,1,0,-1,-2,-2,-2,-1 px (12 steps, about 6 steps/s, looping), and the cord bends with it. The lantern sits 10 px from the right edge, 11 px after the weather tile. It is still the quick-settings button: click it to open kawa-quick, and it uses the accent state while open. Measure the CPU at rest, as the lock screen's lamp was measured; it must stay under 1%.
+   - Clock, centre: back inside the real scroll ends (the rods and red ends, as today), with the 水 removed. The format is "Thu 12 Nov  12:35:48 PM": seconds included, in the same font, size and weight as the other bar text (Sumi UI 16 Bold). The date is in the muted ink, the time in the ink, AM/PM in the mauve. Centred on the screen.
+4. The prompt (ref/prompt-bevel.png and ref/prompt-bevel-zoom.png).
+   - Two lines. Line 1: path, then "on", then the branch in the accent, then the status counts ("+2 ~1") in muted. Line 2: the symbol and the input.
+   - A thin bevelled gold corner joins the lines, drawn as a sixel/kitty image or a Nerd Font-free equivalent that renders pixel-exact in foot. If neither renders cleanly in foot, say so on the pulse with a shot and propose the closest box-drawing version. The corner is a 2 px gold stroke (#e2b540 / #b08a3a) with a 1 px highlight on the outer edges (#fbe6a0 / #e8c870) and a 1 px shadow on the inner edges (#7a5a20 / #4a3612). Its bottom arm stops 8 px before the symbol, at the symbol's vertical centre.
+   - The symbols are drawn 2× from these, in the accent. '$' is for the user, '#' for root, switching by itself:
+     $ (7 × 10):          # (8 × 8):
+     ...#...              ..#..#..
+     .#####.              ..#..#..
+     ##.#...              ########
+     ##.#...              ..#..#..
+     .####..              ..#..#..
+     ..####.              ########
+     ...#.##              ..#..#..
+     ...#.##              ..#..#..
+     .#####.
+     ...#...
+5. Helium's start page is completely empty: nothing at all. Apply the same minimalism wherever it fits.
+6. The terminal's see-through stays at 0.99. Workspaces are 3 and the gaps stay 8 px (S108).
+7. The installer already asks for the PC name (host), which is also the network name. Keep it, and say so on its screen in one plain line.
+8. Then the video. Record a 60-second screen video of the finished desktop in use, both themes:
+   - the bar (launcher, clock, weather, the swaying lantern opening quick settings);
+   - the terminal with the new prompt, including sudo -i;
+   - fetch with the new logo;
+   - the lock screen;
+   - learning, chess and typing;
+   - Helium's empty start page;
+   - the boot splash and the installer, from the VM.
+   1080p, H.264 (CRF ~20, preset veryfast), no sound. Post it as img/hi/s109-tour.mp4, with "SHOTS READY 7" on the pulse's first line, plus stills of each item as s109-*.png.
+9. Then re-run the release proof (two identical builds, sha256, the VM install), re-tag, and re-post the FINAL REPORT. Wait for my S-CLOSE. No teardown before it.
