@@ -312,6 +312,7 @@ class Field:
 
 
 NAME_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
+HOST_NOTE = "this is also the name other PCs see on the network."
 HOST_RE = re.compile(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")
 
 
@@ -419,6 +420,8 @@ class Form:
         s.clear_row(r, s.left - 1, WIDTH + 2)
         if self.msg:
             s.at(r, s.left, self.msg, ACCENT_TEXT)
+        elif self.cur < len(self.rows) and self.rows[self.cur].key == "host":
+            s.at(r, s.left, HOST_NOTE, MUTED)
 
     def draw(self):
         s = self.s
@@ -441,6 +444,7 @@ class Form:
             self.draw_row(self.cur, True)
         else:
             self.draw_go(True)
+        self.draw_msg()
 
     # ── pickers ──────────────────────────────────────────────────────────────
     def picker(self, title, icon, items, current, faint=None):

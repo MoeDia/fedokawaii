@@ -215,9 +215,11 @@ eq "$(jq -r '.allowed_origins[0]' "$C/NativeMessagingHosts/fedokawaii.downloads.
 eq "$(jq -c .permissions "$HOME/.local/share/fedokawaii/browser/manifest.json")" '["downloads","nativeMessaging"]' "nothing more than it needs"
 x=$REPO/configs/home/.local/share/fedokawaii/browser
 eq "$(jq -r .chrome_url_overrides.newtab "$x/manifest.json")" ntp.html "the new tab is ours (r28 sa20)"
-for f in ntp.html ntp.js skull-dark.png skull-light.png; do [[ -s $x/$f ]] && _ok || _no "the new tab's $f missing"; done
+[[ -s $x/ntp.html ]] && _ok || _no "the new tab's ntp.html missing"
+lacks "$(ls "$x")" ntp.js "the new tab has no script file (S109.5: empty)"
 has "$(cat "$x/ntp.html")" "prefers-color-scheme: dark" "both moods in one page: it follows the switch"
 lacks "$(cat "$x/ntp.html")" "<script>" "no inline script (an extension page runs none)"
-has "$(cat "$x/ntp.html")" '<script src="ntp.js">'
+lacks "$(cat "$x/ntp.html")" "<body" "the new tab shows nothing: no body, no text"
+lacks "$(cat "$x/ntp.html")" "<script" "no script at all"
 
 done_

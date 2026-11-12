@@ -1677,71 +1677,20 @@ def dwl_colors(m, p):
 
 
 # Helium's new tab (the desktop's extension, ~/.local/share/fedokawaii/browser: chrome_url_overrides):
-# a text screen of ours (design system §7) in Sumi Term, both moods in one page — Helium's pages
-# follow the portal's dark/light, so the page follows every switch live. The head is the quick
-# settings' masthead; the hour in the section line ticks once a minute (ntp.js: an extension page
-# runs no inline script); the rows are Chromium's own keys, the ones a new tab is for, each a keycap
-# as the panel draws one (§4: 16 rows from the row's row 2, its corners out, a lip under it).
-NTP_ROWS = [("ICON_CHEVRON", "a place or a search", "ctrl l"), ("ICON_WINDOW", "a new tab", "ctrl t"),
-            ("ICON_RESTART", "the tab just closed", "ctrl shift t"), ("ICON_HOURGLASS", "history", "ctrl h"),
-            ("ICON_FOLDER", "downloads", "ctrl j")]
-
-
-def _icon(name):
-    m = re.search(rf"^{name}=\$'((?:\\x[0-9a-f]{{2}})+)'", (HOME / ".config/fedokawaii/icons.sh").read_text(), re.M)
-    return bytes.fromhex(m[1].replace("\\x", "")).decode()
-
-
-def _skull_rows():
-    """The skull's 16 rows of "#" and "." (art/icons.txt @skull, the prompt's mark; S102: 17 wide)."""
-    text = (ROOT / "art/icons.txt").read_text()
-    return re.split(r"\n@skull[^\n]*\n", text, maxsplit=1)[1].split("\n\n", 1)[0].split("\n")
-
-
+# nothing at all (owner, S109.5): the mood's ground, both moods in one page, following the portal's
+# dark/light live. No text, no script, no image.
 def ntp_html():
     def mood(m):
-        p = P[m]
-        return (f"--ground:#{p['ground']};--text:#{p['text']};--strong:#{p['strong']};--muted:#{p['muted']};"
-                f"--faint:#{p['faint']};--edge:#{p['edge2']};--key:#{p['key']};--accent:#{p['accent_text']};--head:url(skull-{m}.png)")
+        return f"--ground:#{P[m]['ground']}"
 
-    def caps(k):
-        return "".join(f"<span>{c}</span>" for c in k.split())
-
-    rows = "".join(f'<div class="row"><i>{_icon(i)}</i><b>{n}</b><kbd>{caps(k)}</kbd></div>' for i, n, k in NTP_ROWS)
     return f"""<!doctype html>
-<!-- {header("~/.local/share/fedokawaii/browser/ntp.html", "Helium's new tab, both moods")} -->
+<!-- {header("~/.local/share/fedokawaii/browser/ntp.html", "Helium's new tab: empty, both moods")} -->
 <meta charset="utf-8"><title>new tab</title><meta name="color-scheme" content="light dark">
 <style>
 :root{{{mood("light")}}}
 @media (prefers-color-scheme: dark){{:root{{{mood("dark")}}}}}
-html,body{{height:100%;margin:0;background:var(--ground);color:var(--text);font:16px/20px "Sumi Term";-webkit-font-smoothing:none}}
-main{{position:absolute;left:50%;top:50%;width:448px;margin:-120px 0 0 -224px}}
-.face{{width:51px;height:48px;margin:0 0 20px;background:var(--head);image-rendering:pixelated}}
-i{{font:normal 16px/20px "Sumi Icons Term";width:24px;flex:none}}
-.head{{display:flex;color:var(--strong);margin-bottom:20px}} .head i{{color:var(--accent)}}
-.head s{{flex:1;text-decoration:none;height:1px;background:var(--edge);margin:10px 8px 0}}
-.head time{{color:var(--muted)}}
-.row{{display:flex;padding:0 8px}} .row i{{color:var(--muted)}} .row b{{font-weight:normal}}
-kbd{{margin-left:auto;display:flex;gap:2px;font:inherit;color:var(--muted)}}
-kbd span{{margin-top:2px;height:17px;padding:0 4px;font-size:14px;line-height:14px;background:
- linear-gradient(var(--edge),var(--edge)) 1px 0/calc(100% - 2px) 1px,linear-gradient(var(--edge),var(--edge)) 0 1px/1px 14px,
- linear-gradient(var(--edge),var(--edge)) 100% 1px/1px 14px,linear-gradient(var(--edge),var(--edge)) 1px 15px/calc(100% - 2px) 2px,
- linear-gradient(var(--key),var(--key)) 1px 1px/calc(100% - 2px) 14px;background-repeat:no-repeat}}
+html,body{{height:100%;margin:0;background:var(--ground)}}
 </style>
-<main><div class="face"></div><div class="head"><i>{_icon("ICON_BRANCH")}</i>today<s></s><time id="t"></time></div>
-{rows}</main><script src="ntp.js"></script>
-"""
-
-
-NTP_JS = """// Helium's new tab: the hour in the section line, to the minute (tools/build-themes.py writes this)
-const t = document.getElementById("t");
-const tick = () => {
-  const d = new Date();
-  t.textContent = d.toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"}).toLowerCase()
-    + "  " + d.toTimeString().slice(0, 5);
-  setTimeout(tick, 60000 - d.getSeconds() * 1000 - d.getMilliseconds());
-};
-tick();
 """
 
 
@@ -1792,12 +1741,6 @@ def main():
     ext = HOME / ".local/share/fedokawaii/browser"
     ext.mkdir(parents=True, exist_ok=True)
     (ext / "ntp.html").write_text(ntp_html())
-    (ext / "ntp.js").write_text(NTP_JS)
-    skull = _skull_rows()
-    for m in P:      # the new tab's mark: the bar's skull (art/icons.txt @skull, S97) ×3 in the mood's accent text
-        ink = tuple(int(P[m]["accent_text"][i:i + 2], 16) for i in (0, 2, 4)) + (255,)
-        rows = [[ink if c == "#" else (0, 0, 0, 0) for c in line for _ in range(3)] for line in skull for _ in range(3)]
-        (ext / f"skull-{m}.png").write_bytes(png(len(rows[0]), len(rows), rows))
     (HOME / ".config/nvim/lua/plugins").mkdir(parents=True, exist_ok=True)
     (HOME / ".config/nvim/lua/plugins/colorscheme.lua").write_text(nvim_colorscheme())
     (HOME / ".config/nvim/colors").mkdir(parents=True, exist_ok=True)
