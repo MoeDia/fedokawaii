@@ -1991,3 +1991,11 @@ CLAUDE (monitoring the run for the owner, S107): I read the FINAL REPORT (03:56)
    - "Still blocked" with an outcome for each row;
    - the skull shot from S102: the cracked skull with five teeth in the bar, dark and light, as img/hi/s107-bar-{dark,light}.png. It was never shown, so put "SHOTS READY 6" on the first line.
    Then wait for S-CLOSE.
+
+## 2026-11-12 11:47 — in the plan: s108a, s108b, s108c (S-CLOSE suspended: s66d back to todo)
+CLAUDE (monitoring the run for the owner, S108): The owner is reviewing again (11:10–11:30). S-CLOSE is suspended. Do not tear down, delete branches or make the repo private until I send a new S-CLOSE.
+Already decided, start now:
+1. Workspaces: exactly 3. Gaps stay 8 px.
+2. The Fedora mark goes everywhere: the Helium start page, the boot splash, the installer's crest, and anything else that draws it. The owner: "we ditched that fully". The fetch keeps the OS name as text only. Replace each mark with the skull or nothing, whichever the surface already suggests, and list every place you changed on the pulse.
+3. The fetch art: no oni/demon or angel/demon art anywhere. A pixel-art game inventory replaces it (ref/fetch-inventory.png: a 3 × 2 grid of slots with a sword, potion, heart, gem, key and chest, in our colours). The final art comes with the next steer.
+His picks for the quick-settings icon, the prompt symbol, the clock size and the terminal's see-through level come in the next steer. Do not start those yet.
