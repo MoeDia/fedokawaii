@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/content/test_fetch.sh — fetch, the system summary, in a terminal of its own from 20 to
-# 300 columns: the picture beside the facts only where both fit, never a wrapped line; its ten
-# pictures checked pixel by pixel against the desktop's palette; odd facts (no os-release, a
+# 300 columns: the picture beside the facts only where both fit, never a wrapped line; the logo
+# (art/logo.txt at 2×, both themes) and the twelve pictures checked pixel by pixel against the desktop's palette; odd facts (no os-release, a
 # long host name, single quotes, a fresh boot, a day's uptime); misuse. The machine's facts
 # come from a made-up root: fetch is run as a copy reading its files there.
 . "$(dirname "$0")/lib.sh"
@@ -95,7 +95,7 @@ has_picture "$(TERM=xterm-256color F neko)" && _no "a picture in 256 colours" ||
 has_picture "$(TERM=xterm-256color COLORTERM=truecolor F neko)" && _ok || _no "no picture with COLORTERM"
 
 # ── the pictures ─────────────────────────────────────────────────────────────
-case_ "every picture: 20 × 16 pixels, every letter in its palette, every colour the desktop's own"
+case_ "every picture: 20 × 16 pixels (the logo 15 × 11), every letter in its palette, every colour the desktop's own"
 python3 -I - "$REPO/bin/fetch" "$REPO/tools/wada-palette.py" <<'EOF' >"$TMP/art.txt"
 import importlib.util, re, sys
 src = open(sys.argv[1]).read()
@@ -108,6 +108,7 @@ def add(v):
     elif isinstance(v, (tuple, list)): [add(x) for x in v]
     elif isinstance(v, dict): [add(x) for x in v.values()]
 add(wp.palette())
+own |= set(re.findall(r'"([0-9a-f]{6})"', open(sys.argv[2].replace("wada-palette", "build-logo")).read().split("INK = {")[1].split("}\n}")[0]))   # (the logo's: the owner's, S109.1)
 names = re.search(r"^NAMES=\(([^)]*)\)", src, re.M).group(1).split()
 arts = dict(re.findall(r"^ART_(\w+)=\(\n(.*?)\n\)", src, re.M | re.S))
 print("names", " ".join(sorted(names)) == " ".join(sorted(arts)))
@@ -117,23 +118,56 @@ for n in arts:
     grid = rows[1:]
     bad = [c for r in grid for c in r if c != "." and c not in pal]
     foreign = [v for v in pal.values() if v.lower() not in own]
+    if n == "logo":
+        light = dict(kv.split("=") for kv in re.search(r'^LOGO_LIGHT="([^"]*)"', src, re.M).group(1).split())
+        logo = [l for l in open(sys.argv[1].replace("bin/fetch", "art/logo.txt")).read().splitlines() if l and l[0] != "#"]
+        foreign += [v for v in light.values() if v.lower() not in own]
+        print(n, len(grid) + 5, grid == logo and set(light) == set(pal), not bad, foreign or "ok"); continue
     print(n, len(grid), {len(r) for r in grid} == {20}, not bad, foreign or "ok")
 EOF
-has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same twelve"
-eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 12 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
+has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same thirteen"
+eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 13 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
 case_ "each picture drawn: 8 lines of 20 cells, two pixels per cell in 24-bit colour"
+eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 11 "logo: 11 lines"
 for n in inventory skull neko daruma torii pc fuji onigiri chochin cassette kitsune ramen; do
   out=$(F "$n")
   eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$out")" 8 "$n"
   lacks "$out" "38;2;;" "$n: a colour missing"
 done
-case_ "no name: the inventory; random: one of the twelve, every time (30 runs)"
-eq "$(F)" "$(F inventory)" "no name: the inventory"
-bad=0; for _ in {1..30}; do r=$(F random); [[ $(grep -c $'38;2;' <<<"$r") == 8 ]] || bad=$((bad + 1)); done
+case_ "the logo: art/logo.txt at 2× (each pixel 2 × 2), 11 lines of 30 cells, the facts beside lines 2-9"
+# the cells back to pixels: ▀ fg over bg, ▄ bg-less below, ' ' clear; colours to the grid's letters
+logo_px() { python3 -I -c 'import re, sys
+pal = dict((tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)), k) for k, v in (kv.split("=") for kv in sys.argv[1].split()))
+rows = []
+for line in sys.stdin.read().split("\n")[1:12]:
+    up, lo = "", ""
+    for m in re.finditer(r"\x1b\[([0-9;]*)m(.)", line[2:]):
+        n = [int(x) for x in m.group(1).split(";") if x]; ch = m.group(2)
+        fg = tuple(n[n.index(38) + 2:n.index(38) + 5]) if 38 in n else None
+        bg = tuple(n[n.index(48) + 2:n.index(48) + 5]) if 48 in n else None
+        if ch == " ": up += "."; lo += "."
+        elif ch == "\u2580": up += pal[fg]; lo += pal[bg] if bg else "."
+        else: up += "."; lo += pal[fg]
+        if len(up) == 30: break
+    rows += [up, lo]
+print("\n".join(r[::2] for r in rows[::2]))
+print(all(r[0::2] == r[1::2] for r in rows) and rows[0::2] == rows[1::2])' "$1"; }
+want=$(grep -v '^#' "$REPO/art/logo.txt"; echo True)
+eq "$(F | logo_px '#=e7cfa1 w=2c2a26 r=eb5324')" "$want" "dark: no theme chosen yet"
+mkdir -p "$HOME/.config/fedokawaii/themes/"{dark,light}
+ln -sfn "$HOME/.config/fedokawaii/themes/light" "$HOME/.config/fedokawaii/current"
+eq "$(F | logo_px '#=122625 w=fffbe8 r=c8401c')" "$want" "light"
+ln -sfn "$HOME/.config/fedokawaii/themes/dark" "$HOME/.config/fedokawaii/current"
+eq "$(F | logo_px '#=e7cfa1 w=2c2a26 r=eb5324')" "$want" "dark"
+out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 11
+eq "$(sed -n '3p;10p' <<<"$out" | grep -c '@\|●')" 2 "the facts on the logo's lines 2 to 9"
+case_ "no name: the logo; random: one of the thirteen, every time (30 runs)"
+eq "$(F)" "$(F logo)" "no name: the logo"
+bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 11 ]] || bad=$((bad + 1)); done
 eq "$bad" 0
 
 case_ "misuse and help"
-rc 2 F nyan; has "$(F nyan 2>&1)" "pictures are: inventory skull neko"
+rc 2 F nyan; has "$(F nyan 2>&1)" "pictures are: logo inventory skull neko"
 rc 2 F neko extra
 rc 0 F --help; has "$(F --help)" "fetch NAME"
 

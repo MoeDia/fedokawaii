@@ -14535,11 +14535,13 @@ The prompt sends four, and foot acts on them:
 
 ## 40.8 fetch and the sixteen colours
 
-`fetch` prints one of ten pictures drawn for this desktop — a beckoning cat, a daruma, a torii
-at sunset over the sea, a beige computer showing Mt Fuji, Fuji at dawn, an onigiri, a paper
-lantern, a cassette, a fox mask and a bowl of ramen — beside the system facts. `fetch NAME`
-picks one (`neko`, `daruma`, `torii`, `pc`, `fuji`, `onigiri`, `chochin`, `cassette`,
-`kitsune`, `ramen`). It is pure bash and prints in a few milliseconds.
+`fetch` prints the fedokawaii logo, twice its size and in the theme's own ink, beside the
+system facts. `fetch NAME` draws one of twelve pictures instead — a game's inventory, a skull,
+a beckoning cat, a daruma, a torii at sunset over the sea, a beige computer showing Mt Fuji,
+Fuji at dawn, an onigiri, a paper lantern, a cassette, a fox mask and a bowl of ramen
+(`inventory`, `skull`, `neko`, `daruma`, `torii`, `pc`, `fuji`, `onigiri`, `chochin`,
+`cassette`, `kitsune`, `ramen`; `logo` the logo again); `fetch random` any of them. It is pure
+bash and prints in a few milliseconds.
 
 <!-- fig:fetch | The ten fetch pictures, on ink and on paper: two pixels per character cell, drawn with half blocks. -->
 
