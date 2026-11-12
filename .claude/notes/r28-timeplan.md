@@ -1,6 +1,6 @@
-FINAL REPORT (03:56) being re-done per S107: S-CLOSE held for s67d6c7, s67d6b, s67h, s107b
+SHOTS READY 6
+FINAL REPORT re-posted Thu 12 Nov 07:13 (S107.3): waiting for S-CLOSE
 
-S104 rewrite done (Thu 12 Nov 07:07, s104c): 56 of 58 remote refs force-pushed (--atomic, --force-with-lease each); every tree unchanged; git log --all on a fresh mirror clone: only Mohamed Eldoush, fedokawaii pulse, Claude (steering), GitHub (committer of his early web merges). Backup: ~/fedokawaii-pre-rewrite-20261112-0703.bundle (666 MB, verified). Tag v2026.11.11 now -> 37361d83 (tree 207fcc40, the same tree as 47ec3dd; the ISO is unchanged, its build commit 47ec3dd is now outside the history). pulse and remote untouched (nothing to map). GitHub caches the contributors list: it may take a while to refresh, not chased.
 
 # Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56)
 
@@ -10,14 +10,44 @@ Round 28 ran from Fri 6 Nov 00:30 to Thu 12 Nov (Dubai). Plan: 627 rows done, 10
 - Tag: v2026.11.11 (https://github.com/MoeDia/fedokawaii/releases/tag/v2026.11.11, sha256 only). ISO: ~/fedokawaii-installer-v2026.11.11/ (sha256 8713020e98d4c86302d68a17e0b2ce10262be11d193100814c72d3f7dc782829). Two builds of 47ec3dd came out byte-identical (r28-s59e), and that exact file's clean VM install green: verify 278 passed, 0 unknown boot lines (r28-s59f).
 - Install proven offline too: the same commit, built before its tag, installed in a VM with GitHub blocked (r28-s59d). Records: ~/VM/iso/final/47ec3dd/.
 
-## Still blocked (each row's note says what unblocks it)
-su13d, su14, m09, s45a2 (VM test harness) · sb13q (Helium FAQ) · s67d6b (mako D-Bus name), s67d6c7 (foot warning, harmless) · s67h (Helium look) · s66c (superseded by s66c2, green) · t04 (folded into this report).
+## History rewrite (s104c, s107a)
+Thu 12 Nov 07:07: 56 of 58 remote refs force-pushed; trees unchanged; a fresh clone shows only the three allowed identities. Tag v2026.11.11 now at 37361d83, tree 207fcc40 = the tree of 47ec3dd.
+
+## Musts (owner asks S59-S106; row ids in brackets)
+- S59 release, purge, README, ISO sha256, install from that file: done (s59a-s59e, s59f line is s67d6c7 below)
+- S60 research + break-it + fuzz + fresh-eyes review: done (s60a-s60cx, s60e/e2/f); the VM-only break-its (full disk, wrong clock, Super+Q spam, 8 h soak) are written up for later (r28-later.md: s60d3-s60d6, S106.3)
+- S61 Learning TUI (Balatro-like pixel art): done (s61*)
+- S66 ISO free of round machinery, install proven with GitHub blocked: done (s66c2, s59d); teardown after S-CLOSE (s66d)
+- S67 every boot/session error and warning: done except the three below
+- S68 performance method + baselines: done (s68, docs/performance.md); VM baselines, intensity runs and PC glass runs written up for later (s68b2, s68c, s68d)
+- S69 randomised performance/robustness testing: first round done; the 4 h monkey session written up for later (r28-later.md s69)
+- S73-S77 lock and greeter handheld, BW2 clock, Learning look: done (s73-s77, s79a-s79d, s81, s82, s85)
+- S86-S87 shots, S90-S92 quick settings lights, typing redesign, finger line: done (s86a, s87a-c, s90*, s91*, s92)
+- S94 chess/qs/bar fixes: done (s94a-d)
+- S96-S102 bar skull (cracked, five teeth, 17x15, open colours), prompt, weather, chess: done (s96, s97, s99-s102); shots below
+- S103 Fable check: done; S104 identity guard and rewrite: done (s104a-c)
+- S105-S106 lanes and the cut: done (s105, s106a, s106b); s106c and s98 are process rows with no deliverable
+- S107: s104c, s107a done; s67d6c7, s67d6b, s67h below; this report is s107b
+
+## Still blocked, with an outcome per row
+- s67d6c7 (foot "resize window in chars"): written up for later. Not reproduced headless on the real GPU with notes, clip, system and kawa-warm through foot --server (no CSI 8 t); nvim in a pty at 0x0, 1x1, 24x80 sends none. Seen once, in a VM journal at login (10 Nov 02:39:31). It is a real boot line, listed in docs/known-messages.md, not called harmless. Next step: a foot --server -d info journal from a VM login to see the client.
+- s67d6b (mako D-Bus name): fixed at the cause in packaging: rpm %_netsharedpath (/etc/rpm/macros.fedokawaii), mako_dbus in build_mako, verify check and NOTE-05 updated; proven in a throw-away rpm root, test_setup 245/0, test_upkeep 327/0.
+- s67h (Helium look): written up for later. The 1 px toolbar and tab-list lines (1.29-1.51:1) are Chromium's own colour mix (kColorToolbarContentAreaSeparator, tag 157.0.8103.38), not a GTK node; GTK overrides cannot reach them. Before shots: /dev/shm/s67h/before.
+- su13d, su14 (VM update/fixer proofs): written up for later, one VM slot each; su14's red is in the dnf replay copy, not the fixer.
+- m09 (44 regress kits): needs dbus-daemon in the f45 kits (m09b), then re-run.
+- s45a2 (prepush full suite red): superseded by the later green runs (s60cx, s66c1b); follow-ups s45a3-s45a5.
+- sb13q (Helium FAQ): helium.computer/faq 404; written up for later.
+- s66c: superseded by s66c2, green. t04: folded into this report.
+
+
 
 ## [you] list
 1. FIRST: copy ~/fedokawaii-installer-v2026.11.11/ (ISO + sha256) to a USB stick and a backup drive BEFORE you wipe the PC.
 2. Fill in .claude/notes/r28-questionnaire.md (each line says what was assumed).
 3. Teardown items the run cannot do without sudo: listed at teardown.
 
+
+SHOTS READY 6 (S102: img/hi/s107-bar-{dark,light}.png: the cracked skull with five teeth at the right end of the bar, 8x crop; captions in img/captions.txt)
 SHOTS READY 5 (S99+S100: img/hi/s100-{bar,qs,weather,prompt,chess}-{dark,light}.png + -2x: bar 1920 x 40 at rest, quick settings open, weather tile day (sun) over night (moon) from a fixture, prompt whole screen (-2x the top-left quarter), chess game; captions in img/captions.txt)
 SHOTS READY 4 (S96+S97: img/hi/s97-bar-{dark,light}.png 1920 x 40 at 1:1 + -2x, img/hi/s97-prompt-{dark,light}.png the whole 1920 x 1080 screen + -2x (top-left quarter at 2x): ls, a failed cat, git status in a repo with changes; captions in img/captions.txt)
 SHOTS READY 3b (S94: img/hi/jump-chess-dark-v2, jump-qs-{dark,light}-v2, jump-bar-{dark,light}-v2 (bar identical to v1), each + -2x, captions in img/captions.txt)
