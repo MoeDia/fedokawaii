@@ -75,6 +75,7 @@ Plan: 39 done, 1 now, 1 owner, 54 todo
 ## Last commits
 
 ```
+0b2afe43 Fri 20:20 r29: S126 to S140 in the plan; short sittings from here
 f9dd84d3 Fri 20:17 splash: the boot's progress is the desktop's own meter (S114.14); the splash centred again (its regress read the skull's file and had not run)
 c61ca8aa Fri 19:50 windows: the unfocused hairline opaque, the same on every window (S114.7); focus changes measured at 60 fps: one frame
 20c20565 Fri 19:42 launcher: its icons in the row's own ink, as quick settings' rows (S114.9)
@@ -89,7 +90,6 @@ b34c74e7 Fri 17:17 session: a helper that ends cleanly while the session runs co
 fd600ff8 Fri 17:04 one source of colour, held by a test; the play world's splash on the palette
 72fd3b22 Fri 16:58 tests: the design doc's check follows the lantern's box; the contrast tool clean for ruff
 cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
-19d94feb Fri 16:50 r29: the plan's doubled rows out
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
