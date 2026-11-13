@@ -1,11 +1,12 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
-ROUND 29, Fri 19:00: built clean, verify red only on his damaged video (Death Note 05). Of his 15 items done so far: 1 the bar (33 rows, light words), 2 no teal or blue for lit things, 3 the lantern (and the scroll) hold on any wallpaper, 8 the prompt, 11 the screensaver is the lock asleep, 12 the cooler display is fed by the product (his eyes confirm), 13 fetch's logo square to the pixel. Sheets: i01, d01, d1b, i02, i11, i13, p00. Next: 9 the launcher, 4 and 5 every surface and function, 6 and 7 transitions and borders, 14 and 15 the boot.
+ROUND 29, Fri 20:20, S126 to S140 read (round ends Tue 17 Nov 03:00; short sittings, long rests from now). Of his items done: bar (33 rows, light words), no teal or blue for lit or filled, lantern and scroll on any wallpaper, borders one opaque rule, prompt, launcher icons, screensaver = the lock asleep, cooler display fed by the product (his eyes confirm), fetch logo square, boot meter (a real boot's proof later). Open of his items: lock-to-desktop, the boot's black box, every function clicked. Then: measuring script, clean-up and wallpapers, Firefox, stress, the Minimal skin. No release before he picks.
 
-# Round 29 pulse, Fri 13 Nov 20:15 Dubai
+# Round 29 pulse, Fri 13 Nov 20:20 Dubai
 
-Plan: 39 done, 1 now, 46 todo
+Plan: 39 done, 1 now, 1 owner, 54 todo
 
-- **now** d03: S123.1 the surface registry: one list of every surface and state, each with its 2x shots in dark and light (tools/surfaces.sh exists: start from it); what draws and is not on the list is found by grep and by use (17:35: the registry is docs/surfaces.tsv (36 rows so far: 29 shown live, 7 shot elsewhere: the lock, login, screensaver, boot menu, splash, installer) and tools/surface-shots.sh shoots every live one whole in both themes in 6 min with nobody in the loop (58 shots in ~/.local/share/r29/d03/, contact sheets sheet1/2-dark/light.png). Measured from them: every popup opens centred at the same place each time (Super+U 599,399 722 x 318 on all five tabs). Seen: the notice and the level display left no picture (shown too briefly: the rows need a wait of their own). NEXT: each surface at full size against the design system (borders, radius, font, spacing), the states (hover, active, urgent), the rows missing from the list found by grep for what draws, and the 7 that are shot in the kit or a VM.)
+- **now** s126: S126: the bar: one font, one regular weight, one small size for every piece of text, fixed-width digits (no jitter in the clock), text, icons and scroll ends on one optical height and baseline, measured; the same scale in the tokens (done by i01 so far: Regular everywhere, 33 rows. LEFT for one sitting: 1. every text on the bar at one size (measure each tile, the workspace marks, counters on a live shot); 2. the clock's digits one width (measure 60 s of shots); 3. write the numbers here.)
+- **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
 
@@ -74,6 +75,7 @@ Plan: 39 done, 1 now, 46 todo
 ## Last commits
 
 ```
+f9dd84d3 Fri 20:17 splash: the boot's progress is the desktop's own meter (S114.14); the splash centred again (its regress read the skull's file and had not run)
 c61ca8aa Fri 19:50 windows: the unfocused hairline opaque, the same on every window (S114.7); focus changes measured at 60 fps: one frame
 20c20565 Fri 19:42 launcher: its icons in the row's own ink, as quick settings' rows (S114.9)
 a3626cda Fri 19:35 tests: the update flow's kernels relative to the running one; the release test without the tree's git; the report's hover check knows the lantern's lit picture
@@ -88,7 +90,6 @@ fd600ff8 Fri 17:04 one source of colour, held by a test; the play world's splash
 72fd3b22 Fri 16:58 tests: the design doc's check follows the lantern's box; the contrast tool clean for ruff
 cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
 19d94feb Fri 16:50 r29: the plan's doubled rows out
-c4c29089 Fri 16:50 bar: the lantern holds on any wallpaper (a keyline round it); lit by a glow, not teal
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
