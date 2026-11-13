@@ -6,3 +6,6 @@ d1b-scroll-sheet.jpg the launcher's scroll with its keyline: dark live, lit, on 
 i02-sliders-light.jpg quick settings in the light theme: the sliders before (indigo) and after (gold, as in the dark theme), live 2x
 i01-bar-before.jpg the bar before (dark, live, 2x): 39 rows, bold words
 i01-bar-after.jpg the bar after (dark and light, live, 2x): 33 rows, light words; the scroll and the lantern hang from the top edge
+i11-saver-before.jpg the screensaver before (live): the old lock painting, the oni
+i11-saver-after.jpg the screensaver after (live, dark and light): the lock asleep, the same Game Boy
+i13-fetch-after.jpg fetch after (live, both themes): the logo with square pixels, 0 pixels off the art
