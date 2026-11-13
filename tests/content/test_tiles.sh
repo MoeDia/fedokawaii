@@ -73,85 +73,88 @@ home
 # changes, exit 2, 4.2s, a job) at COLS, as it reads (I a pixel icon)
 lay() { fn "COLUMNS=$1; __kawa_place=fedokawaii __kawa_above=repos/ __g_branch=main __g_dirty='*' __kawa_ok=0 __kawa_rc=2 __kawa_took=4.2s __kawa_jobs='jobs 1'
   __kawa_layout; printf '%s' \"\$__kawa_line\"" | sed 's/\x01\|\x02//g; s/\x1b\[[0-9;]*m//g' | plain; }
-# (S97: the skull I and its second half, two spaces; each part two spaces before it; then two spaces, the › I and its
-# second half, a space)
-case_ "__kawa_layout: all of it while it fits a column short of the edge; then the time goes, the jobs, the branch, the folder above, then the folder's end — never an ellipsis"
-eq "$(lay 53)" "I   repos/fedokawaii  I  main*  2  4.2s  jobs 1  I  " "53 columns: everything (52 wide)"
-eq "$(lay 52)" "I   repos/fedokawaii  I  main*  2  jobs 1  I  " "the time first"
-eq "$(lay 47)" "I   repos/fedokawaii  I  main*  2  jobs 1  I  "
-eq "$(lay 46)" "I   repos/fedokawaii  I  main*  2  I  " "then the jobs"
-eq "$(lay 38)" "I   repos/fedokawaii  2  I  " "then the branch"
-eq "$(lay 28)" "I   fedokawaii  2  I  " "then the folder above"
-eq "$(lay 19)" "I   fedoka  2  I  " "then the folder's end"
-for c in 80 53 52 46 38 28 19 17; do w=$(width "$(lay "$c")"); ((w <= c - 1)) && _ok || _no "$c columns: $w wide"; done
-lacks "$(lay 14)" "…"; [[ $(lay 14) == "I   "?*"  2  I  " ]] && _ok || _no "a letter of the folder kept at least: [$(lay 14)]"
+# (S109.4, S124: two lines — the gold corner's upper half, a space, the parts two spaces apart; then the
+# corner's lower half, the symbol I in its one cell, a space)
+l1() { lay "$1" | head -n1; }
+case_ "__kawa_layout: all of it while it fits a column short of the edge; then the time goes, the jobs, the counts and the branch, the folder above, then the folder's end — never an ellipsis"
+eq "$(l1 47)" "┌ repos/fedokawaii  on main *  2  4.2s  jobs 1" "47 columns: everything (46 wide)"
+eq "$(l1 46)" "┌ repos/fedokawaii  on main *  2  jobs 1" "the time first"
+eq "$(l1 41)" "┌ repos/fedokawaii  on main *  2  jobs 1"
+eq "$(l1 40)" "┌ repos/fedokawaii  on main *  2" "then the jobs"
+eq "$(l1 28)" "┌ repos/fedokawaii  2" "then the counts and the branch"
+eq "$(l1 19)" "┌ fedokawaii  2" "then the folder above"
+eq "$(l1 14)" "┌ fedokawa  2" "then the folder's end"
+eq "$(lay 80 | sed -n 2p)" "└ I " "the second line: the corner's lower half, the symbol, a space — the same at every width"
+eq "$(lay 14 | sed -n 2p)" "└ I "
+for c in 80 47 46 40 28 19 17 14; do w=$(width "$(l1 "$c")"); ((w <= c - 1)) && _ok || _no "$c columns: $w wide"; done
+lacks "$(lay 14)" "…"; [[ $(l1 14) == "┌ "?*"  2" ]] && _ok || _no "a letter of the folder kept at least: [$(l1 14)]"
 
 # ── real prompts at every tile's width ────────────────────────────────────────
 for c in $WIDTHS; do
   H=$(headers "$c" 'cd ~/dojo/fedokawaii/configs/home/.config' '(exit 3)' 'cd ~/a-folder-whose-name-is-far-longer-than-any-small-tile-is-wide' \
       'cd ~/日本語のフォルダ' '__kawa_t0=$((__kawa_t0 - 4200000))')
-  case_ "$c columns: every prompt one short line, never as wide as the window; the code after a failure kept while the folder can make room"
+  case_ "$c columns: every prompt's first line short, never as wide as the window; the code after a failure kept while the folder can make room"
   eq "$(wc -l <<<"$H")" 6 "six prompts: $H"
   while IFS= read -r h; do
-    h=${h%" I  "*}; w=$(width "$h")             # (the line up to its › — the last " I  ": what is typed after it is not the prompt)
-    ((w + 4 <= c - 1)) && _ok || _no "$((w + 4)) wide: [$h]"
+    w=$(width "$h"); ((w <= c - 1)) && _ok || _no "$w wide: [$h]"
   done <<<"$H"
-  [[ $(sed -n 3p <<<"$H") == *'  3  I'* ]] && _ok || _no "header 3: [$(sed -n 3p <<<"$H")]"
+  [[ $(sed -n 3p <<<"$H") == *'  3' ]] && _ok || _no "header 3: [$(sed -n 3p <<<"$H")]"
   [[ $(sed -n 2p <<<"$H") == *'.config'* ]] && _ok || _no "the folder: [$(sed -n 2p <<<"$H")]"
 done
 case_ "deep in a repository: the folder and the one above it, the branch while there is room"
-eq "$(headers 80 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p)" "I   home/.config  I  main*  I  exit"
-eq "$(headers 20 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p | tr -d '\r' | sed 's/ *$//')" "I   .config  I  exit" "20 columns (the typed word ends on the last column: the terminal's wrap mark taken off)"
+eq "$(headers 80 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p)" "┌ home/.config  on main +1 ?1"
+eq "$(headers 20 'cd ~/dojo/fedokawaii/configs/home/.config' | sed -n 2p | tr -d '\r' | sed 's/ *$//')" "┌ home/.config" "20 columns: the branch and its counts gone, the folder and the one above it kept"
 
 # ── laid out anew when the width changes (ble.sh runs the prompt command again) ──
 case_ "a second run under the same prompt (ble.sh's line number unchanged) only lays the line out for the new width — its result and time kept, nothing printed"
 out=$(fn '_ble_edit_lineno=7; COLUMNS=156; cd ~/dojo/fedokawaii/configs/home/.config
-  __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 4200000 )); (exit 3); __kawa_prompt >"$TMP/o1"; a=$__kawa_line
-  COLUMNS=24; (exit 0); __kawa_prompt >"$TMP/o2"; b=$__kawa_line
-  COLUMNS=156; __kawa_prompt >"$TMP/o3"; c=$__kawa_line
+  __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 4200000 )); (exit 3); __kawa_prompt >"$TMP/o1"; nl=$(printf "\nx"); nl=${nl%x}; a=${__kawa_line%%"$nl"*}
+  COLUMNS=24; (exit 0); __kawa_prompt >"$TMP/o2"; b=${__kawa_line%%"$nl"*}
+  COLUMNS=156; __kawa_prompt >"$TMP/o3"; c=${__kawa_line%%"$nl"*}
   printf "%s\n" "$a" "$b" "$c" | sed "s/\x01\|\x02//g; s/\x1b\[[0-9;]*m//g"
   wc -c <"$TMP/o2"; wc -c <"$TMP/o3"')
 a=$(sed -n 1p <<<"$out") b=$(sed -n 2p <<<"$out") c=$(sed -n 3p <<<"$out")
-[[ $a == *" 3  4."[2-9]"s "* ]] && _ok || _no "the first width: [$a]"
-((${#b} < ${#a})) && _ok || _no "narrower: [$b]"; has "$b" " 3 " "its code kept (the run of exit 0 between is a redraw, not a command)"
+[[ $a == *"  3  4."[2-9]"s" ]] && _ok || _no "the first width: [$a]"
+((${#b} < ${#a})) && _ok || _no "narrower: [$b]"; has "$b" "  3" "its code kept (the run of exit 0 between is a redraw, not a command)"
 eq "$c" "$a" "back to the first width: the same line"
 eq "$(sed -n 4p <<<"$out")" 0 "nothing printed on a redraw (no OSC 133;D again, no title, no notice)"
 eq "$(sed -n 5p <<<"$out")" 0
 case_ "… and a new prompt (a new line number) is a new entry: its own result, foot told the status"
 out=$(fn '_ble_edit_lineno=7; COLUMNS=80; __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 10 )); (exit 3); __kawa_prompt >/dev/null
   _ble_edit_lineno=8; __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 10 )); (exit 0); __kawa_prompt; printf "\n%s\n" "$__kawa_line" | sed "s/\x01\|\x02//g; s/\x1b\[[0-9;]*m//g"')
-has "$out" $'\e]133;D;0\e\\'; lacks "$(tail -n1 <<<"$out")" " 3 "
+has "$out" $'\e]133;D;0\e\\'; lacks "$(tail -n2 <<<"$out" | head -n1)" "  3"
 case_ "without ble.sh every prompt is a new entry (bash never runs the prompt command twice)"
 out=$(fn 'COLUMNS=80; __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 10 )); (exit 3); __kawa_prompt >/dev/null; (exit 0); __kawa_prompt')
 has "$out" $'\e]133;D;0\e\\'
 
 # ── foot's reflow: where the prompt starts after the width changed ────────────
-case_ "__kawa_reflow: nothing above the line typed on but the blank line — ble.sh goes up past it, the line typed on rewrapped"
+case_ "__kawa_reflow: above the line typed on, the blank line and the prompt's first line — ble.sh goes up past both, the line typed on rewrapped"
 # (ble.sh's state as it stands when a window is resized: the prompt drawn at the old width,
 # the cursor on the line typed on; the stand-in for its cursor movement prints where it
 # believes the cursor is when it goes to the prompt's top)
-reflow() {   # reflow OLD NEW GAP Y X [PROY] [RPS1] → "y x" handed to ble.sh, or "theirs"
-  fn "COLUMNS=$2 _ble_app_winsize=($1 30) _ble_canvas_panel_height=(4 0) _ble_prompt_ps1_data=(0 '' '' 0 ${6:-$((${3:-0} ? 1 : 0))})
+reflow() {   # [L1W=N] reflow OLD NEW GAP Y X [PROY] [RPS1] → "y x" handed to ble.sh, or "theirs" (L1W: the first line's width)
+  fn "COLUMNS=$2 _ble_app_winsize=($1 30) _ble_canvas_panel_height=(5 0) _ble_prompt_ps1_data=(0 '' '' 0 ${6:-$((${3:-0} ? 2 : 1))}) __kawa_l1w=${L1W:-20}
     _ble_prompt_rps1_shown=${7-} __kawa_gap=$3 _ble_canvas_y=$4 _ble_canvas_x=$5
     ble/canvas/panel#goto.draw() { printf '%s %s\n' \"\$_ble_canvas_y\" \"\$_ble_canvas_x\"; }
     ble/canvas/bflush.draw() { :; }
     __kawa_reflow || echo theirs"
 }
-eq "$(reflow 95 50 1 1 30)" "1 30" "the blank line, then the line typed on: short enough, nothing wraps"
-eq "$(reflow 95 50 1 1 70)" "2 20" "a line typed past 50 columns wraps: the cursor a row further down"
-eq "$(reflow 95 50 '' 0 70)" "1 20" "no blank line (after clear, a short tile)"
-eq "$(reflow 95 50 1 2 10)" "3 5" "a line on two rows at 95: 105 columns of it, three rows at 50"
-eq "$(reflow 50 156 1 1 30)" "1 30" "wider: as it was"
-eq "$(reflow 95 50 1 1 2 2)" theirs "another prompt (another number of rows): ble.sh's own redraw"
-eq "$(reflow 95 50 1 1 2 '' 1)" theirs "a right-hand prompt: ble.sh's own"
-eq "$(reflow 95 50 1 5 2)" theirs "the cursor below the prompt's panel (a menu): ble.sh's own"
+eq "$(reflow 95 50 1 2 30)" "2 30" "the blank line, the first line, then the line typed on: short enough, nothing wraps"
+eq "$(reflow 95 50 1 2 70)" "3 20" "a line typed past 50 columns wraps: the cursor a row further down"
+eq "$(reflow 95 50 '' 1 70)" "2 20" "no blank line (after clear, a short tile)"
+eq "$(reflow 95 50 1 3 10)" "4 5" "a line on two rows at 95: 105 columns of it, three rows at 50"
+eq "$(reflow 50 156 1 2 30)" "2 30" "wider: as it was"
+eq "$(L1W=70 reflow 95 50 1 2 10)" "3 10" "a first line of 70 columns takes two rows at 50: the line typed on a row further down"
+eq "$(reflow 95 50 1 3 2 3)" theirs "another prompt (another number of rows): ble.sh's own redraw"
+eq "$(reflow 95 50 1 2 2 '' 1)" theirs "a right-hand prompt: ble.sh's own"
+eq "$(reflow 95 50 1 6 2)" theirs "the cursor below the prompt's panel (a menu): ble.sh's own"
 case_ "a window nothing has run in yet (opened in a burst, retiled again and again): drawn again from the top, its width let settle first"
 out=$(TERM=foot bash -ic "COLUMNS=50 _ble_app_winsize=(95 30) _ble_canvas_y=3 _ble_canvas_x=2
   ble/util/msleep() { echo sleep >>\"\$HOME/sleeps\"; }; ble/textarea#invalidate() { :; }; ble/canvas/panel/goto-top-dock.draw() { :; }
   ble/canvas/bflush.draw() { :; }; ble/util/buffer() { printf '%q' \"\$1\"; }; _ble_term_clear=CLEAR
   __kawa_reflow && printf ' %s %s' \"\$_ble_canvas_y\" \"\$_ble_canvas_x\"" 2>/dev/null)
 eq "$out" "\$'CLEAR\\E[3J' 0 0" "the screen cleared, then its scrollback (3J after the clear: foot brings no row of the old heading back down)"; rm -f "$HOME/sleeps"
-case_ "an entry once its command runs (ble.sh's final prompt): the same line, its ›'s colour and all — the history a column of them"
+case_ "an entry once its command runs (ble.sh's final prompt): the same two lines, colours and all — the history a column of them"
 got=$(fn 'cd ~/dojo/fedokawaii; COLUMNS=120; __kawa_prompt >/dev/null; __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 10 )); (exit 3); __kawa_prompt >/dev/null; [[ $__kawa_final == $'"'"'\n'"'"'"$__kawa_line" ]] && echo same')
 eq "$got" same "the blank line, then the line itself"
 got=$(fn 'cd ~/dojo/fedokawaii; COLUMNS=188; __kawa_prompt >/dev/null; a=$__kawa_final; _ble_edit_lineno=1 __kawa_lineno=1 COLUMNS=20 __kawa_prompt; [[ $a != "$__kawa_final" ]] && echo relaid')
@@ -176,13 +179,13 @@ if [[ -n $BLESH_PIN && $(bash "$BLESH_DIR/ble.sh" --version 2>/dev/null) == *"+$
     # (the line the prompt shows: what a command typed next still sees of it)
     out=$(cd "$HOME/dojo/fedokawaii/configs/home/.config" && LANG=C.UTF-8 TERM=foot python3 -I "$REPO/tests/lib/pty_run.py" \
       --cols "${from%x*}" --rows "${from#*x}" --timeout 60 --quiet 1 --each '\x1b]133;A' --line '(exit 3)' --line-resize "$to" \
-      --line 'printf "LINE[%s] C=%s\\n" "$__kawa_line" "$COLUMNS"' --line exit -- bash -i 2>&1)
+      --line 'printf "LINE[%s] C=%s\\n" "${__kawa_line%%$'"'"'\\n'"'"'*}" "$COLUMNS"' --line exit -- bash -i 2>&1)
     h=$(grep -a -o 'LINE\[.*\] C=[0-9]*' <<<"$out" | tail -n1 | sed 's/\x01\|\x02//g; s/\x1b\[[0-9;]*m//g' | plain)
     eq "${h##* C=}" "${to%x*}" "the shell knows the new width: $h"
     h=${h#LINE[} h=${h%] C=*}
     w=$(width "$h")
     ((w <= ${to%x*} - 1)) && _ok || _no "$w wide: [$h]"
-    [[ $h == *'  3  I'* ]] && _ok || _no "the code: [$h]"
+    [[ $h == *'  3' ]] && _ok || _no "the code: [$h]"
   done 2>/dev/null
 else
   case_ "ble.sh resize"; skip "no ble.sh ${BLESH_PIN:0:7} at $BLESH_DIR (FEDOKAWAII_BLESH names one)"
