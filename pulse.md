@@ -1,6 +1,6 @@
 ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
 
-# Round 29 pulse, Fri 13 Nov 13:15 Dubai
+# Round 29 pulse, Fri 13 Nov 13:20 Dubai
 
 Plan: 6 done, 1 now, 44 todo
 
