@@ -1711,3 +1711,10 @@ Extends S131 down to the smallest level (owner, 14:56): "even on the smallest le
 2. **Every window and surface the same way**: the distance from any border to the first letter or icon inside it, the same on all four sides where it should be and from one surface to the next; text never touching a border, a separator, an icon or a scrollbar; the caret and selection in every input field (launcher search, dialogs, Firefox's address bar, the greeter and lock fields) sitting clear of the edges.
 3. **Between windows and the screen**: the 8 px gaps exact on every side of every tiled layout, borders one thickness everywhere, the bar's distance from the top edge and from the windows below it deliberate and equal to the scale.
 4. These go into S131.5's measuring script as their own checks (terminal padding per size, cursor geometry, border-to-content distance per surface), with 2x crops in the S125 sets for each.
+
+## S134
+Tokens again (owner, 14:57): "go even slower and more conservative on the tokens. I give you access to Haiku if you think it will not impact quality at all. Fable 5.2 is fully in control." This replaces S122.A's "no weaker model" and S115.3's "do not hand work to a weaker model".
+1. Fable 5.2 decides, designs, finds root causes, writes the fixes that matter, looks at the shots and reviews everything. Nothing ships that Fable has not read.
+2. Haiku only for work where the outcome is checked mechanically and cannot lower quality: running and babysitting scripts, collecting numbers, renaming and moving files by a rule Fable wrote, filling tables from command output, first-pass sorting. Never for design, visual judgement, fixes, docs he reads, or deciding that something passed. If in doubt, Fable does it.
+3. Slower still: fewer, longer sleeps while jobs run; no polling in a loop; one careful pass over a problem instead of several quick ones; short rows, short commits, short pulse. Read the steering once per row finished, not more often.
+4. Put a tokens line on the pulse (per model, last 6 hours and since the start), as round 28 did, so the spend is visible.
