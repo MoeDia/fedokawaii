@@ -126,6 +126,14 @@ A long job of yours (a test, scrub, build, VM over 10 min; S32): never wait for 
 
 Older decisions, research, bug lists and the owner's words of round 27: `.claude/notes/r27-digest.md` (read the part a task needs), `.claude/plan.md` (232 KB: grep it), `.claude/notes/02-LEDGER.md` (grep it; add lines at its end, a new `r28-*` id with a behaviour needs a row in `tools/regress/README.md`, or use `r28-note-*`).
 
+## Round 29 — the audit and fix round (owner, Fri 13 Nov 2026; the brief in full: `.claude/notes/r29-brief.md`)
+Round 28 is closed; its section above is history. Where the two differ, this one wins:
+- He applied v2026.11.13 to this PC and found it not good enough. The work is **on his live desktop**: live `grim` shots at 2x in both themes (before and after), measured numbers, behaviour tested. A green test with a wrong screen is a fail.
+- The plan: `.claude/notes/r29-plan.tsv` (same columns as round 28, one `now`). The checklist: `.claude/notes/r29-audit.tsv` (689 rows of the round-28 plan; fill LIVE RESULT, evidence, fix commit). Ledger ids `r29-note-<id>`.
+- He **approves the look**: mocks or shots of every visual change before it counts as done (this replaces "never ask" for looks; elsewhere decide and say what). Kept exactly as approved: the logo (15 × 11), the scroll and lantern drawings, the clock with seconds, the two-line prompt layout.
+- Commit small and often, push `main`; the pulse (`~/.local/share/r29/r29-pulse`, a user timer) pushes progress to branch `pulse` and brings numbered steering blocks (`## S114` onwards, `steer.md` on branch `remote`) into `.claude/inbox.md`. Round tooling never ships and goes at the close; nothing the product needs at runtime may depend on it.
+- `fedokawaii apply` and system-level work are allowed again, after a backup and a snapshot, never touching: his files, Steam, `~/blasphemous-save-backup-20261022`, `secrets.sh`, the browser profile. No password is ever typed: where root is needed and not given, stop and ask him.
+
 ## Design: an artwork
 He cares about the design more than anything: accuracy, beauty, alignment, spacing, motion.
 The goal is work that would impress millions — an artwork. Spend the time. For every visual
