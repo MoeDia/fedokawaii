@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29 (S115 to S123 read): the clean install is built, verify 264 of 265; the one red is his: a damaged video in ~/downloads (Death Note 05), found by the disk check. Now: real reboots to prove the session comes back by itself with no login.
 
-# Round 29 pulse, Fri 13 Nov 14:44 Dubai
+# Round 29 pulse, Fri 13 Nov 14:50 Dubai
 
-Plan: 8 done, 1 now, 49 todo
+Plan: 9 done, 1 now, 50 todo
 
-- **now** s116: S116 (inbox, 13:36): the auto-continue must bring the session back after every boot with nothing typed (claude -c, no permission prompts, Remote Control, Fable 5.2); why it left no log at the 12:55 boot; a real reboot as the test (Cause and first fix: commit 811a4d47's note (kmscon: the getty auto-login never ran, the hook's tty test false on pts/0). The boot of 13:43 showed the next hole: setup held tty1, he had to press Alt+F2 and log in (14:14); and with greetd back there is no console login at all. SO NOW: r29-continue.service on the lingering user manager, no login and no screen (r29-pty gives the terminal; proven 14:43 with a throw-away session that wrote /tmp/r29-proof), --resume of the id in ~/.local/share/r29/session, Restart=always after 5 min, r29-watch.timer restarts one silent for 30 min. TEST: real reboots; each must leave a 'continue from service' line in continue.log with nothing typed. Reboot 1 at 14:52.)
+- **now** z08: a fresh VM install of the same commit; compare with the PC file by file; each difference is an apply bug with a test that fails first
 
 ## Audit (r29-audit.tsv)
 
@@ -39,10 +39,12 @@ Plan: 8 done, 1 now, 49 todo
 - z05 (Fri 13 Nov 13:20): ~/.local/share/r29/z05/z05-home.sh ran after the owner approved it: 301 paths removed, 0 refused (the list with sizes: z05/removed.txt). Left in ~: secrets.sh alone in ~/.config/fedokawaii, the browser profiles, gh, git, libvirt, his own tools (opencode, uncork, qBittorrent, agy, getit, httpx, game-shelf), Steam, his podman images (uncork-wine, py315, the fedora bases), ~/.local/share/fedokawaii/models (a 12 GB gguf the repo does not name), the round caches in ~/.cache, the r29 units; ~/.local/src and ~/.local/lib/fedokawaii are gone
 - z06 (Fri 13 Nov 13:40): z06/z06-system.sh ran as root after the owner approved it: 118 paths removed, 0 refused (z06/removed.txt; a copy of the old /var/lib/fedokawaii in z06/var-lib-fedokawaii.before). /usr/local/bin holds ollama only; no fedokawaii or kawa file left in /etc units, /usr/local/lib, /usr/share/icons, plymouth; the network is up, 0 failed units. Decided: the packages stay (each replaced by its Fedora 45 build at 12:55, only rpm's files); kept until setup writes them whole again, compared in z08: fstab (with the updater's subvolume fk at /var/lib/fedokawaii/update, emptied), /etc/default/grub, /etc/kernel/cmdline, /boot/grub2 with the sumi menu theme, snapper, zram, the repo files, firewalld, NetworkManager; never: ollama, the asobi user and /home/asobi (Steam), /etc/ssh
 - z07 (Fri 13 14:50): Built from the repo, phase done 14:21, login (greetd) enabled, the resume unit gone; verify 264 of 265. Three stops on the way, each fixed with a test: 1. a system Flatpak remote made before the mask (a0607338); 2. 1244 files of a round-27 test under ~/.cache/r27-main owned by a sub-id (removed: ours); 3. the build's end died on the last scrub's errors and would start again at every boot (3125ebf9). STILL RED, and his: one checksum error in ~/downloads, Death Note 05 .mkv (scrub 14:38, csum=1; the two damaged round VM disks pf-45 and r27-updates removed, 63 GB). Not mine to delete or re-fetch; verify stays red on it by design. The installer's baseline is back (54 packages). The restart into the login screen is s116's test.
+- s116 (Fri 13 14:46): Cause and first fix: commit 811a4d47's note (kmscon: the getty auto-login never ran, the hook's tty test false on pts/0). The boot of 13:43 showed the next hole: setup held tty1, he had to press Alt+F2 and log in (14:14); and with greetd back there is no console login at all. SO NOW: r29-continue.service on the lingering user manager, no login and no screen (r29-pty gives the terminal; proven 14:43 with a throw-away session that wrote /tmp/r29-proof), --resume of the id in ~/.local/share/r29/session, Restart=always after 5 min, r29-watch.timer restarts one silent for 30 min. TEST: real reboots; each must leave a 'continue from service' line in continue.log with nothing typed. Reboot 1 at 14:52. RESULT: reboot at 14:44, continue.log 'Fri 13 14:45 continue from service (boot 8 s up)', nothing typed, greetd's greeter on tty1, page and pulse up. Every later reboot of the round is one more proof (the log keeps the lines). For the 30-reboot stress: take ~/.local/share/r29/continue away for its length, or each boot starts a session.
 
 ## Last commits
 
 ```
+c4810dcf Fri 14:45 r29: s116 done (the session came back by itself after a real reboot); S124, S125 in the plan; z08 now
 655ad702 Fri 14:44 r29: z07 done (built, verify 264 of 265); S117 to S123 in the plan; s116 now (reboot proof)
 3125ebf9 Fri 14:33 setup: what the last scrub found is said at the end of a build, and no longer stops it
 a0607338 Fri 14:18 asobi: the system-wide Flatpak remotes the package's service made before the mask go too
@@ -57,7 +59,6 @@ ecb6b2e6 Fri 12:49 r29: S114 read and in the plan
 bddaf21b Fri 12:49 r29: z04b: rebooting into the Fedora 45 upgrade; what to do after the boot is on the row
 a7fb3dd5 Fri 12:48 r29: z02 done (before shots, drift evidence); z04b ready for the upgrade reboot
 c787d770 Fri 12:39 r29: z04b: the Fedora 45 upgrade is downloaded and stored for the offline reboot
-76e6a657 Fri 12:35 r29: z03 done (backup and undo); z04b: the PC goes to Fedora 45, download running
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
