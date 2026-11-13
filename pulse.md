@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
-ROUND 29, Fri 17:55: built clean, verify red only on his damaged video (Death Note 05). Done today: auto-return after a boot; the prompt (small $, plain corner); the bar shorter and lighter (33 rows for 39, light words: i01 sheets); the lantern and the scroll hold on any wallpaper (measured on all 237); no teal or blue for what is lit or filled; one palette held by a test; the terminal server comes back after a kill; red tests green; repo 1809 to 1596 files, README one screen. Now: the surface registry, then the rest of his 15 items.
+ROUND 29, Fri 19:00: built clean, verify red only on his damaged video (Death Note 05). Of his 15 items done so far: 1 the bar (33 rows, light words), 2 no teal or blue for lit things, 3 the lantern (and the scroll) hold on any wallpaper, 8 the prompt, 11 the screensaver is the lock asleep, 12 the cooler display is fed by the product (his eyes confirm), 13 fetch's logo square to the pixel. Sheets: i01, d01, d1b, i02, i11, i13, p00. Next: 9 the launcher, 4 and 5 every surface and function, 6 and 7 transitions and borders, 14 and 15 the boot.
 
-# Round 29 pulse, Fri 13 Nov 18:55 Dubai
+# Round 29 pulse, Fri 13 Nov 19:00 Dubai
 
 Plan: 35 done, 1 now, 48 todo
 
@@ -70,6 +70,7 @@ Plan: 35 done, 1 now, 48 todo
 ## Last commits
 
 ```
+fe403be9 Fri 18:57 fetch: the logo with square pixels in foot (S114.13); the screensaver is the lock asleep, not the old painting (S114.11)
 d64918f2 Fri 17:52 tests: the bar-gap case says 33 rows
 b99a4eaf Fri 17:50 bar: shorter and lighter (S114.1): 33 rows for 39, tiles 26 px, the words Regular; the scroll and the lantern hang from the top edge
 8739f750 Fri 17:31 the surface registry (docs/surfaces.tsv) and its shooter; keep's run-once helpers marked by a variable (the dependency check read the flag as a program)
@@ -84,7 +85,6 @@ c4c29089 Fri 16:50 bar: the lantern holds on any wallpaper (a keyline round it);
 61a58d82 Fri 16:41 r29: c0e measured (setup's 27 min by step), parked behind the design rows; d00 split into d01 to d06; d01 now (the lantern)
 89a8ff3d Fri 16:39 release: the ISO itself goes on the GitHub release; README on one screen
 f07453be Fri 16:33 r29: c0i done (GitHub lists one contributor; every ref read); c0h now
-9f322ecc Fri 16:32 r29: c0c done (docs: one unreferenced plan out, the rest decided and kept); c0i now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
