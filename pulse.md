@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
-ROUND 29, Fri 18:35: built clean (verify 285 of 286; the one red is his: a damaged video in ~/downloads, Death Note 05). Done today: the session returns by itself after a boot; the prompt (small $ and #, a plain gold corner that cannot break; shots p00-*); the suite's red tests; the lessons on Python 3.15. Now: the clean-up of the repo (1809 files to 1610 so far).
+ROUND 29, Fri 21:10: built clean, verify 285 of 286 (the one red is his: a damaged video, Death Note 05). Done: auto-return after a boot; the prompt (small $, plain corner); red tests green; lessons on Python 3.15; repo 1809 to 1594 files, README one screen, the ISO will be on the release; the lantern now holds on any wallpaper (measured on all 237: sheet d01). Now: the launcher's scroll and the tiles through the same measure; then one active colour instead of the teal.
 
-# Round 29 pulse, Fri 13 Nov 16:50 Dubai
+# Round 29 pulse, Fri 13 Nov 16:55 Dubai
 
-Plan: 25 done, 1 now, 55 todo
+Plan: 28 done, 1 now, 54 todo
 
-- **now** d01: S123.2 the lantern (he said it twice: not contrasty enough, dark and light): the bar floats, so it sits on the wallpaper: measure it at its real place over every wallpaper of both themes, worst pixels; make it hold on any ground (keyline, outline, stronger body) keeping the drawing and the sway; the scroll, the clock and every bar element through the same test; the contrast numbers on the row; a test
+- **now** d02: S123.1 one source of truth: every colour, font, weight, size, radius, border, gap and animation time in one tokens file that every surface reads; a test that fails when a surface hardcodes a value the tokens define; first the inventory of where values live now
 
 ## Audit (r29-audit.tsv)
 
@@ -55,11 +55,17 @@ Plan: 25 done, 1 now, 55 todo
 - c0h (Fri 13 19:45): tools/iso-final.sh --release now puts the ISO itself on the GitHub release beside its sha256 (this replaces S73's 'the ISO never goes online'). GitHub's own page: 'Each file included in a release must be under 2 GiB' (docs.github.com/en/repositories/releasing-projects-on-github/about-releases, read 13 Nov 2026); the last ISO is 1 777 139 712 bytes (1.66 GiB): it fits, no parts. 2 GiB or more: refused with one plain line before anything is pushed. Test first (red 3, then test_iso_tools 84/0). The release itself, and the deletion of the older releases and tags (S123.5), happen at r01 so he is never left with none.
 - c0i (Fri 13 19:25): Every ref on GitHub read (git ls-remote: main, pulse, remote, tags v2026.11.11 and v2026.11.13): main and both tags carry one author and committer, Mohamed Eldoush (plus GitHub as committer of 31 web merges); round 28 had rewritten the stray identity by mailmap (ledger r28-note-s104c-rewrite). GitHub's own lists today: `gh api repos/MoeDia/fedokawaii/contributors` (also ?anon=1) and stats/contributors: MoeDia alone, 3019. Signed out the API answers 404 (the repo is private), so nobody else sees a list at all. Nothing destroyed, no recreation needed. Not checkable from here: the rendered page in his browser (it reads the same list). Note: the round's branches pulse and remote carry 'fedokawaii pulse' and 'Claude' as authors: they go at the close (r03).
 - d00 (Fri 13 19:55): split into d01 to d06; the return page (S123.7) is row p01, the final shots sh00.
+- d01 (Fri 13 21:05): THE LANTERN, measured over the pack's 237 wallpapers at its real place (tools/wallpaper-contrast.py, new): before, the edge under 3:1 was 23.6 % on average in the dark (all of it on 30 wallpapers: gold on pale skies) and 19.1 % in the light (28 wallpapers: ink on dark pictures). NOW a 1 px keyline runs round it and its cord (0c0c0b in the dark, the ground e8e3c2 in the light; the outline 9:1 or more against it): 2.7 % and 6.3 %, no wallpaper with over a quarter; what is left is the cord's stripes and the foot's last row (the bar ends there). The drawing, its place (x 1886 to 1909) and the sway are as they were; the frame is 30 px (was 28). Lit: the paper glows (f47b58; in the dark the outline a paler gold), no teal. Live 2x shots in both themes: ~/.local/share/r29/d01/lantern-after.png, lit-sheet.png. Tests: test_bargaps (the keyline case red first, then 6/0), test_bar 256/0. FOUND, own rows: d1b the launcher's scroll fails far worse (dark: 73.7 % of its edge under 3:1, its brown outline 6b5a45; 101 of 117 wallpapers); i02 'lit = asagi' is the whole bar's and the menus' rule (30 uses in build-themes.py, 7 in style.css): the teal he does not want as an active colour.
+- d1b (Fri 13 21:40): THE SCROLL (launcher): before, 73.7 % of its edge under 3:1 in the dark (101 of 117 wallpapers over a quarter; its frame 6b5a45 is 2.7:1 on the ground itself) and 13.5 % in the light. NOW the frame is a pale wood (cab596) in the dark, the ink in the light, the written lines keep their inks (their own letter in the art), a keyline runs round it (one row above it: the picture 28 x 33 at 0 3px, the scroll where it was): 0.0 % in both themes, lowest pair 3.14:1. Lit: gold frame and glowing rods (dark), vermilion frame (light), no teal. test_bargaps 6/0 (the new checks red first), test_bar 256/0; live shots ~/.local/share/r29/d01/scroll-after.png. The lantern with the shared helper: 1.8 % (dark), 5.7 % (light). LEFT, row d1c: the tiles and the clock's scroll (a filled tile is two-tone by itself: hairline over fill; to be measured, not assumed).
+- i03 (Fri 13 21:05): done in d01, on the wallpaper where it sits (the bar has no band): numbers there.
 - i08 (Fri 13 16:45): done as p00 and q01 (S124 replaced the mock: smaller than prompt-bevel.png, the corner plain); tmux, ssh not tried (neither is on this PC); su and sudo -i: the # shown, row q02 for its blank line.
 
 ## Last commits
 
 ```
+cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
+19d94feb Fri 16:50 r29: the plan's doubled rows out
+c4c29089 Fri 16:50 bar: the lantern holds on any wallpaper (a keyline round it); lit by a glow, not teal
 61a58d82 Fri 16:41 r29: c0e measured (setup's 27 min by step), parked behind the design rows; d00 split into d01 to d06; d01 now (the lantern)
 89a8ff3d Fri 16:39 release: the ISO itself goes on the GitHub release; README on one screen
 f07453be Fri 16:33 r29: c0i done (GitHub lists one contributor; every ref read); c0h now
@@ -72,9 +78,6 @@ fa210732 Fri 16:27 notes: 199 files of rounds 27 and 28 that nothing refers to l
 3422712e Fri 16:24 r29: the plan's ids put right (my new rows had taken x01, x02, p01, p02, which exist: now g01, g02, q01, q02; the report row p01 is todo again)
 93c5e4ed Fri 16:23 theme: a root home with no ~/.bashrc no longer stops the run
 bd456569 Fri 16:22 lessons: Python 3.15 where 3.14 was taught; the C library example lists the name, not an address
-c1364516 Fri 16:06 tests: the tile test reads the two-line prompt (36 cases were red since round 28)
-8a91b75b Fri 16:01 r29: p01 done (the prompt's pixel test and live sweep); p02 (root's blank line); t01 now
-4aec9b09 Fri 16:00 regress: the prompt to the pixel, for the new corner and symbol (it measured the round-28 seal)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)

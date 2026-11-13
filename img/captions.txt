@@ -1,3 +1,5 @@
 p00-before-dark.jpg the prompt before (live, 2x): the 2x $ and the bevelled corner, missing on the first prompt and cut in the history
 p00-after-both.jpg the prompt after (live, 1:1, dark and light): the small $ and #, the 1 px gold corner from the terminal itself
 p01-big-font.jpg the prompt after clear at a larger font size (live): the corner still joins
+d01-lantern-sheet.jpg the lantern with its keyline: dark at rest, lit, on a brown ground; light at rest, lit, on a dark ground (8x)
+d1b-scroll-sheet.jpg the launcher's scroll with its keyline: dark live, lit, on brown; light live, lit, on a dark ground (7x)
