@@ -1740,3 +1740,6 @@ More time (owner, 15:13): "I will give you 3.5 days instead of 2." The round now
 1. Use the time to go slower and deeper, not to add scope: the same list, done more carefully, with longer soaks. S134's token rules stand.
 2. S130's order stands, but step 7 no longer gives way: the Minimal skin is finished to the same standard as Refined, with its full shot set.
 3. The live page (S121) is still first after the install: he wants its address the moment it answers. Keep "LIVE PAGE: http://…" as the first pulse line from then on.
+
+## S138
+`owner-register.tsv` is on this branch, as S135.2 promised: 574 rows from the conversation's side and from S1 to S134 of this file (id, when, area, kind, his words, requirement, the S-blocks that carry it, what replaced it). 110 rows are marked superseded; check those against what replaced them. It was built by a cheap clerk and is not yet verified: treat a row as a claim to check, not as truth, and where it disagrees with this file or his quoted words, his words win. Merge it with your own register from the repo's history; rows only one side has are the ones to look at first.
