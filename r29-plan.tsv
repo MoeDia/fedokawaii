@@ -1,0 +1,51 @@
+id	day	status	task	when	note	model
+z01	Fri 13	now	reconnect: the brief (.claude/notes/r29-brief.md), the checklist (.claude/notes/r29-audit.tsv, 689 rows), this plan, CLAUDE.md's Round 29; the pulse (branch pulse, every 5 min) and steering (branch remote, steer.md, S114 onwards) back as round tooling outside the tree			opus
+z02	Fri 13	todo	before anything is removed: 2x live shots of every surface in both themes (the 'before' set) and an inventory of what the live PC runs against what the repo ships (file by file: ~ and system-wide), kept for the causes (c rows)			opus
+z03	Fri 13	todo	the backup: one dated folder outside the cleaned paths with every config, cache and state file about to go, plus the package lists (rpm, flatpak, cargo, uv); the undo command printed and on the pulse			opus
+z04	Fri 13	todo	sudo: the round's NOPASSWD rule went with the teardown and no password is ever typed here; the owner gives root for the round (his own hands), a snapper pair is taken first			opus
+z05	Fri 13	todo	remove everything fedokawaii installed or wrote in ~ (configs, caches, fonts, themes, units, built binaries); never: his files, Steam, ~/blasphemous-save-backup-20261022, secrets.sh, the browser profile, anything not ours			opus
+z06	Fri 13	todo	remove everything fedokawaii installed system-wide (/usr/local, /etc, units, plymouth, greeter, GRUB theme, packages it added), after z04			opus
+z07	Fri 13	todo	install again from the repo exactly as the ISO's first boot does; nothing survives from an older version			opus
+z08	Fri 13	todo	a fresh VM install of the same commit; compare with the PC file by file; each difference is an apply bug with a test that fails first			opus
+c01	Fri 13	todo	the causes, written down before any symptom is fixed (audit rule 3): what the VM and shot sessions ran against what apply put on the PC: stale configs in ~, files the apply skips, caches, fonts, GTK and menu themes, the compositor build; one test per cause			opus
+i01		todo	item 1: the bar shorter, all bar text light weight (clock, tiles, weather); text and icon heights measured in px; mock to the owner first			opus
+i02		todo	item 2: launcher (scroll) and quick settings (lantern) active state in vermilion or gold, never blue			opus
+i03		todo	item 3: the lantern in dark mode: outline, body and bolt at 3:1 or more against the bar, measured			opus
+i04		todo	item 4: every menu, picker, launcher and app window on the same borders, radius, fonts, spacing and colours; the list of surfaces with a shot each			opus
+i05		todo	item 5: every bar element, quick-settings control, menu entry and app shortcut clicked or run; the works / does not work table; the failures fixed			opus
+i06		todo	item 6: lock to desktop one smooth fade, no flicker, black frame or bar pop-in; recorded at 60 fps, dropped frames 0			opus
+i07		todo	item 7: one border rule (focused, unfocused, urgent), instant on focus change; recorded at 60 fps			opus
+i08		todo	item 8: $ and # at the agreed size (prompt-bevel.png); the corner clean in foot at every font size and width, after resize and clear, in tmux, ssh, sudo -i, with scrollback; a box-drawing corner beside it for his choice			opus
+i09		todo	item 9: the app launcher redesigned to match bar and menus; mock to the owner before building			opus
+i10		todo	item 10: everything else: every element one by one, each flaw listed with a shot (with v01)			opus
+i11		todo	item 11: the screensaver: what the live PC runs against what the repo ships, and why the apply left the old one			opus
+i12		todo	item 12: the CPU cooler display still shows 99: the fix into the shipped product (kawa-rgb or its own unit), at boot, across suspend and resume; the owner looks			opus
+i13		todo	item 13: fetch draws the agreed 15x11 logo pixel for pixel in both themes; compared with logo-1-polished.png			opus
+i14		todo	item 14: the boot progress bar redesigned in the desktop's style; mock to the owner before building			opus
+i15		todo	item 15: no black box after picking a boot entry: clean hand-over from the boot menu to the splash; filmed (camera request) or captured in a VM with the same firmware path, said which			opus
+a01		todo	audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a02		todo	audit: quick settings, 12 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a03		todo	audit: lock and login, 85 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a04		todo	audit: terminal and prompt, 50 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a05		todo	audit: launcher and menus, 46 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a06		todo	audit: windows and compositor, 49 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a07		todo	audit: learning, 112 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a08		todo	audit: chess, 4 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a09		todo	audit: typing, 3 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a10		todo	audit: Helium and apps, 22 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a11		todo	audit: installer and ISO, 43 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a12		todo	audit: boot and system, 26 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a13		todo	audit: performance, 8 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a14		todo	audit: hardening and tests, 29 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a15		todo	audit: docs and figures, 17 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a16		todo	audit: other, 89 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit			opus
+a17		todo	audit: S112 and S113 (the live update and the close), which came after the checklist's copy			opus
+v01		todo	the visual sweep no row covers (audit rule 4): every app, menu, dialog, picker, notification; every bar element at rest, hover, active, urgent; lock, unlock, first login, suspend and resume; 2 and 3 tiled windows on each of the 3 workspaces; every inconsistency listed against the design rules			opus
+x01		todo	fixes, in order: broken functions			opus
+x02		todo	fixes: glitches and lag (transitions, borders, the prompt corner)			opus
+x03		todo	fixes: inconsistent looks			opus
+x04		todo	fixes: polish; the 10 blocked rows get a real outcome			opus
+p01		todo	the report to the owner: a table per area (checked, passed, failed, fixed) with the shots; he looks before any release			opus
+r01		todo	the release: a new tag and ISO, built twice and byte-identical, installed in a VM			opus
+r02		todo	his PC updated the Super+U way, with an undo path			opus
+r03		todo	the close: the round's tooling (pulse, steering) removed; nothing of it in the product			opus
