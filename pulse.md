@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 21:10: built clean, verify 285 of 286 (the one red is his: a damaged video, Death Note 05). Done: auto-return after a boot; the prompt (small $, plain corner); red tests green; lessons on Python 3.15; repo 1809 to 1594 files, README one screen, the ISO will be on the release; the lantern now holds on any wallpaper (measured on all 237: sheet d01). Now: the launcher's scroll and the tiles through the same measure; then one active colour instead of the teal.
 
-# Round 29 pulse, Fri 13 Nov 16:55 Dubai
+# Round 29 pulse, Fri 13 Nov 17:00 Dubai
 
 Plan: 28 done, 1 now, 54 todo
 
@@ -63,6 +63,7 @@ Plan: 28 done, 1 now, 54 todo
 ## Last commits
 
 ```
+72fd3b22 Fri 16:58 tests: the design doc's check follows the lantern's box; the contrast tool clean for ruff
 cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
 19d94feb Fri 16:50 r29: the plan's doubled rows out
 c4c29089 Fri 16:50 bar: the lantern holds on any wallpaper (a keyline round it); lit by a glow, not teal
@@ -77,7 +78,6 @@ fa210732 Fri 16:27 notes: 199 files of rounds 27 and 28 that nothing refers to l
 912572bf Fri 16:24 r29: c00 measured and split into c0a to c0i; i08 done by p00
 3422712e Fri 16:24 r29: the plan's ids put right (my new rows had taken x01, x02, p01, p02, which exist: now g01, g02, q01, q02; the report row p01 is todo again)
 93c5e4ed Fri 16:23 theme: a root home with no ~/.bashrc no longer stops the run
-bd456569 Fri 16:22 lessons: Python 3.15 where 3.14 was taught; the C library example lists the name, not an address
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
