@@ -1726,3 +1726,11 @@ The owner has left and will not touch or say anything until he is back (14:58): 
 3. **Regressions are the point.** For every row once solved, check it is still true on the cleaned, rebuilt system; the clean-up, the two skins and the Firefox switch can each undo an old fix. A row that was solved and is broken again is a failure of this round, to fix before anything new. Superseded rows are checked against what replaced them.
 4. The clerk runs again after each large change (clean-up, each skin, Firefox) and before the final shots, and only reports differences: new rows, rows now broken. Fable reads only that diff.
 5. The return page (S123.7) carries the count: rows in the register, true now, superseded, not met and why.
+
+## S136
+An addition to the design DNA (owner, 15:13): "I want things to be highly contrasty!" It joins the DNA lines of S129.2 and holds for both skins.
+1. Text against its background: at least 7:1 for anything he reads (body text, menu rows, the terminal's default foreground, the clock), and never below 4.5:1 for anything, muted and disabled text included. Icons, borders, separators, focus and active marks, the cursor and selection: at least 3:1 against what is next to them, and clearly more where they carry state.
+2. Dark is dark and light is light: no grey-on-grey, no low-contrast pastel states, no translucent text. Active, focused and urgent states differ from rest by an obvious step, not a hint (and never by blue).
+3. Over the wallpaper (the floating bar, the lantern, the scroll, the clock, notifications) the numbers hold on the worst pixels of every shipped wallpaper, as S123.2 says; S127's wallpaper cut uses the same test.
+4. High contrast is not harsh: keep the palette and the calm. Raise contrast with value and weight of line before reaching for more colours or thicker text (the bar stays unbolded, S126).
+5. The S131.5 script reports the lowest contrast ratio per surface for both skins and both themes, and fails below these floors; the numbers go on the return page.
