@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
-ROUND 29, Fri 17:20: built clean, verify 285 of 286 (the one red is his: a damaged video, Death Note 05). Done: auto-return after a boot; the prompt (small $, plain corner); red tests green; lessons on Python 3.15; repo 1809 to 1594 files, README one screen, the ISO will be on the release; the lantern now holds on any wallpaper (measured on all 237: sheet d01). Now: the launcher's scroll and the tiles through the same measure; then one active colour instead of the teal.
+ROUND 29, Fri 17:55: built clean, verify red only on his damaged video (Death Note 05). Done today: auto-return after a boot; the prompt (small $, plain corner); the bar shorter and lighter (33 rows for 39, light words: i01 sheets); the lantern and the scroll hold on any wallpaper (measured on all 237); no teal or blue for what is lit or filled; one palette held by a test; the terminal server comes back after a kill; red tests green; repo 1809 to 1596 files, README one screen. Now: the surface registry, then the rest of his 15 items.
 
-# Round 29 pulse, Fri 13 Nov 17:50 Dubai
+# Round 29 pulse, Fri 13 Nov 17:55 Dubai
 
 Plan: 32 done, 1 now, 51 todo
 
@@ -67,6 +67,8 @@ Plan: 32 done, 1 now, 51 todo
 ## Last commits
 
 ```
+d64918f2 Fri 17:52 tests: the bar-gap case says 33 rows
+b99a4eaf Fri 17:50 bar: shorter and lighter (S114.1): 33 rows for 39, tiles 26 px, the words Regular; the scroll and the lantern hang from the top edge
 8739f750 Fri 17:31 the surface registry (docs/surfaces.tsv) and its shooter; keep's run-once helpers marked by a variable (the dependency check read the flag as a program)
 0734e5bb Fri 17:17 r29: the plan's times put right (I had estimated them; the commits' own times stand now)
 b34c74e7 Fri 17:17 session: a helper that ends cleanly while the session runs comes back (the terminal server after a pkill)
@@ -80,8 +82,6 @@ c4c29089 Fri 16:50 bar: the lantern holds on any wallpaper (a keyline round it);
 89a8ff3d Fri 16:39 release: the ISO itself goes on the GitHub release; README on one screen
 f07453be Fri 16:33 r29: c0i done (GitHub lists one contributor; every ref read); c0h now
 9f322ecc Fri 16:32 r29: c0c done (docs: one unreferenced plan out, the rest decided and kept); c0i now
-b2383930 Fri 16:31 tools: one naming rule, written; hotplug-test and monitor-power-test are -proof like the others
-4eac7d88 Fri 16:31 tools: the autonomous loop and the owner-review flows of rounds 27 and 28 leave the tree (15 files)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
