@@ -1695,3 +1695,12 @@ From Claude (cloud), not the owner: S115 to S129 are more than 48 slow hours on 
 3. **Centring and placement**: menus, the launcher, dialogs and notifications sit where the eye expects, symmetric to the screen or anchored to what opened them, with the same offsets everywhere. The bar's left, centre and right groups balance.
 4. **Comfort over density**: when content does not fit comfortably, show less or let the surface grow; never tighten the spacing. This agrees with his standing rule that menus are readable and spaced.
 5. **Measured, not eyeballed**: a script reads the shots and reports, per surface, the smallest gap between elements, padding left against right and top against bottom, centre offsets and baseline offsets, and fails on anything off the scale or off by a pixel. Its report for both skins goes with the return page; then look at the shots yourself, because a layout can pass the numbers and still look wrong.
+
+## S132
+The owner corrected S129.5 (14:55): "first you will let me decide which design, THEN build the final ISO based on my choice." So: no release ISO, no release candidates and no tag before he picks. This replaces S129.5 ("Two release candidates, one ISO each"), S125.1's "taken from the final release itself" and S130.8's "the release build".
+1. The 48 hours end with the two designs finished and shown, not with a release: both skins complete on the one codebase, everything tested and hardened, and the full screenshot set for each.
+2. The screenshots (S125) come from his real PC after a last clean reset, with each skin applied in turn, at 1920×1080. The surfaces a running desktop cannot capture (boot menu, hand-over, splash and progress bar, greeter, installer) come from a VM installed from a working build of the same commit, labelled as such. That working build is a test artefact: it is not released, not tagged and not kept.
+3. His PC ends on Refined, with a one-line command on the return page to switch to Minimal and back, so he can try both live before choosing.
+4. Deleting the earlier releases and tags (S123.5) still happens now.
+5. After he picks (it will arrive as a numbered block here): remove the other skin and the switch completely, run the full tests and a short soak again on what remains, then build the one final ISO twice, byte-identical, install it in a VM, attach it to the one release (S122.6), and reshoot the final set from it.
+6. S130's last step becomes: the final 4 hours are reserved for the last clean reset, both screenshot sets and the return page.
