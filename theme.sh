@@ -331,6 +331,7 @@ retire .local/share/fonts/SumiSealPaper.ttf ''
 for _m in dark light; do   # (the screensaver's whole-pixel pictures: it shows the lock's painting now)
   retire ".local/share/fedokawaii/$_m/saver-scene.ppm" ''
   retire ".local/share/fedokawaii/$_m/saver-flame.ppm" ''
+  retire ".local/share/fedokawaii/$_m/saver-flame.png" ''   # (the old painting's torches: the saver is the lock LK-2 asleep, S114.11)
 done
 for OLD_THEME in dark light; do
   retire ".config/fedokawaii/themes/$OLD_THEME/fuzzel.ini" ''

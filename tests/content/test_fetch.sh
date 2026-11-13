@@ -128,30 +128,39 @@ EOF
 has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same twelve (logo among them)"
 eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 12 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
 case_ "each picture drawn: 8 lines of 20 cells, two pixels per cell in 24-bit colour"
-eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 11 "logo: 11 lines"
+eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 9 "logo: 9 lines in foot (square pixels)"
+eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(TERM=xterm COLORTERM=truecolor F logo)")" 11 "logo: 11 lines of half blocks in another terminal"
 for n in inventory skull neko daruma pc fuji onigiri chochin cassette kitsune ramen; do
   out=$(F "$n")
   eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$out")" 8 "$n"
   lacks "$out" "38;2;;" "$n: a colour missing"
 done
-case_ "the logo: art/logo.txt at 2× (each pixel 2 × 2), 11 lines of 30 cells, the facts beside lines 2-9"
-# the cells back to pixels: ▀ fg over bg, ▄ bg-less below, ' ' clear; colours to the grid's letters
+case_ "the logo in foot: art/logo.txt 16× with square pixels (S114.13) — 9 lines of 30 cells, each a glyph that fills the cell's upper or lower 4, 8, 12 or 16 rows; the facts beside lines 1-8"
+# the cells back to pixels, four rows of the screen to a unit (a cell: five units; a logo pixel: four by four)
 logo_px() { python3 -I -c 'import re, sys
 pal = dict((tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)), k) for k, v in (kv.split("=") for kv in sys.argv[1].split()))
-rows = []
-for line in sys.stdin.read().split("\n")[1:12]:
-    up, lo = "", ""
-    for m in re.finditer(r"\x1b\[([0-9;]*)m(.)", line[2:]):
-        n = [int(x) for x in m.group(1).split(";") if x]; ch = m.group(2)
-        fg = tuple(n[n.index(38) + 2:n.index(38) + 5]) if 38 in n else None
-        bg = tuple(n[n.index(48) + 2:n.index(48) + 5]) if 48 in n else None
-        if ch == " ": up += "."; lo += "."
-        elif ch == "\u2580": up += pal[fg]; lo += pal[bg] if bg else "."
-        else: up += "."; lo += pal[fg]
-        if len(up) == 30: break
-    rows += [up, lo]
-print("\n".join(r[::2] for r in rows[::2]))
-print(all(r[0::2] == r[1::2] for r in rows) and rows[0::2] == rows[1::2])' "$1"; }
+names = dict(l.strip().split("=", 1) for l in open(sys.argv[2]) if l.startswith("ICON_LOGO_") and "_BAR" not in l.split("=")[0])
+glyph = {}
+for n, v in names.items():
+    ch = eval("b\"" + v[2:-1] + "\"").decode()
+    glyph[ch] = (n[10:13].lower(), int(n[13:]))
+units = []
+for line in sys.stdin.read().split("\n")[1:10]:
+    cols = []
+    for m in re.finditer(r"\x1b\[([0-9;]*)m(.)(.)?", line[2:]):
+        n = [int(x) for x in m.group(1).split(";") if x]
+        fg = pal.get(tuple(n[n.index(38) + 2:n.index(38) + 5])) if 38 in n else None
+        bg = pal.get(tuple(n[n.index(48) + 2:n.index(48) + 5])) if 48 in n else "."
+        if len(cols) >= 30: break
+        for ch in (m.group(2), m.group(3)):
+            if ch == " ": cols.append("." * 5)
+            elif ch == "█": cols.append(fg * 5)
+            elif glyph[ch][0] == "top": cols.append(fg * (glyph[ch][1] // 4) + bg * (5 - glyph[ch][1] // 4))
+            else: cols.append("." * (5 - glyph[ch][1] // 4) + fg * (glyph[ch][1] // 4))
+    assert len(cols) == 30, len(cols)
+    units += ["".join(c[u] for c in cols) for u in range(5)]
+print("\n".join(units[r * 4][::2] for r in range(11)))
+print(all(units[r * 4 + k] == units[r * 4] for r in range(11) for k in range(4)) and all(u[0::2] == u[1::2] for u in units) and units[44] == "." * 30)' "$1" "$REPO/configs/home/.config/fedokawaii/icons.sh"; }
 want=$(grep -v '^#' "$REPO/art/logo.txt"; echo True)
 eq "$(F | logo_px '#=e7cfa1 w=2c2a26 r=eb5324')" "$want" "dark: no theme chosen yet"
 mkdir -p "$HOME/.config/fedokawaii/themes/"{dark,light}
@@ -159,11 +168,11 @@ ln -sfn "$HOME/.config/fedokawaii/themes/light" "$HOME/.config/fedokawaii/curren
 eq "$(F | logo_px '#=122625 w=fffbe8 r=c8401c')" "$want" "light"
 ln -sfn "$HOME/.config/fedokawaii/themes/dark" "$HOME/.config/fedokawaii/current"
 eq "$(F | logo_px '#=e7cfa1 w=2c2a26 r=eb5324')" "$want" "dark"
-out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 11
-eq "$(sed -n '3p;10p' <<<"$out" | grep -c '@\|●')" 2 "the facts on the logo's lines 2 to 9"
+out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 9
+eq "$(sed -n '2p;9p' <<<"$out" | grep -c '@\|●')" 2 "the facts on the logo's lines 1 to 8"
 case_ "no name: the logo; random: one of the twelve, every time (30 runs)"
 eq "$(F)" "$(F logo)" "no name: the logo"
-bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 11 ]] || bad=$((bad + 1)); done
+bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 9 ]] || bad=$((bad + 1)); done
 eq "$bad" 0
 
 case_ "misuse and help"

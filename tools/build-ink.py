@@ -6,7 +6,7 @@
 
 Made from art/ink/SOURCES.md's plates and sources, cut in tools/ink_engrave.py's one hand. Writes the old
 lock's painting and its layers into DIR/MOOD/lock-* (never configs/: the lock is LK-2's, tools/build-lk2.py;
-the painting lives on as the saver's saver-wall.png and the greeter's greet-*, r28 sa31b2a/c) and the heads for
+the painting lives on as the greeter's greet-* (the saver's until S114.11), r28 sa31b2a/c) and the heads for
 menus and the bar (themes/MOOD/face*.png).
 Needs Pillow, numpy and scipy.
 """

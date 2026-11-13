@@ -2,7 +2,7 @@
 # fetch — a small, cute system summary in the spirit of pfetch and nerdfetch: one of
 # twelve pixel pictures drawn for this desktop, beside one icon line per fact.
 #
-#   fetch            the fedokawaii logo, at twice its size, in the current theme's ink
+#   fetch            the fedokawaii logo, 16× with square pixels in foot (at twice its size in half blocks elsewhere), in the current theme's ink
 #   fetch random     one of the pictures at random
 #   fetch NAME       that one: logo, inventory (a game's six slots), skull, neko (beckoning cat), daruma, pc (a beige computer showing Mt Fuji), fuji (dawn over the
 #                    mountain), onigiri, chochin (a paper lantern), cassette, kitsune (a fox
@@ -263,14 +263,44 @@ NAMES=(logo inventory skull neko daruma pc fuji onigiri chochin cassette kitsune
 rgb() { printf -v "$1" '%d;%d;%d' "0x${2:0:2}" "0x${2:2:2}" "0x${2:4:2}"; }
 
 LOGO=() LOGO_W=0
+# logo_exact PALETTE — the logo 16× with square pixels in foot (S114.13: "the fetch icon is not the same as the
+# logo" — its cell is 8 × 20, so half blocks drew every pixel 16 × 20). A logo pixel is two cells wide; down, a
+# cell holds the last k rows of one logo row over the first 20 − k of the next (k 4, 8, 12, 16 or the whole
+# cell): the upper part is the glyph's ink (Sumi Icons Term's ICON_LOGO_TOPk), the lower the cell's ground;
+# with nothing above, the lower part alone (ICON_LOGO_BOTk). 30 columns, 9 rows, 240 × 176 px. Glyphs, not a
+# sixel picture: ble.sh moves the lines of a prompt, and a picture in the scrollback went with them.
+logo_exact() {
+  # shellcheck disable=SC2153  # (the eight names are icons.sh's, read above)
+  local -A pal=() top=([4]=$ICON_LOGO_TOP4 [8]=$ICON_LOGO_TOP8 [12]=$ICON_LOGO_TOP12 [16]=$ICON_LOGO_TOP16) \
+              bot=([4]=$ICON_LOGO_BOT4 [8]=$ICON_LOGO_BOT8 [12]=$ICON_LOGO_BOT12 [16]=$ICON_LOGO_BOT16)
+  local -n rows=ART_logo
+  local kv cy x r k t b ct cb line
+  for kv in $1; do pal[${kv%%=*}]=${kv#*=}; done
+  for ((cy = 0; cy < 9; cy++)); do
+    r=$((cy * 20 / 16)) k=$(((r + 1) * 16 - cy * 20)) line=""
+    for ((x = 0; x < 15; x++)); do
+      t=${rows[r + 1]:x:1} b=.
+      ((k < 20 && r + 2 < ${#rows[@]})) && b=${rows[r + 2]:x:1}
+      ((k >= 20)) && b=$t
+      if [[ $t == . && $b == . ]]; then line+=$'\e[0m  '
+      elif [[ $t == "$b" ]]; then rgb ct "${pal[$t]}"; line+=$'\e[0;38;2;'"${ct}m██"
+      elif [[ $t == . ]]; then rgb cb "${pal[$b]}"; line+=$'\e[0;38;2;'"${cb}m${bot[$((20 - k))]}${bot[$((20 - k))]}"
+      elif [[ $b == . ]]; then rgb ct "${pal[$t]}"; line+=$'\e[0;38;2;'"${ct}m${top[$k]}${top[$k]}"
+      else rgb ct "${pal[$t]}"; rgb cb "${pal[$b]}"; line+=$'\e[38;2;'"${ct};48;2;${cb}m${top[$k]}${top[$k]}"; fi
+    done
+    LOGO+=("$line"$'\e[0m')
+  done
+  LOGO_W=30
+}
 picture() {   # picture NAME — two pixel rows → one line of ▀ / ▄ cells (fg = upper, bg = lower)
   local -n src="ART_$1"
   local -A pal=()
   local -a art=("${src[@]}")
   local kv y x top bot t b line pals=${src[0]} r
-  if [[ $1 == logo ]]; then      # whole-number scale only: each pixel twice, across and down
+  if [[ $1 == logo ]]; then      # whole-number scale only
     [[ $HOME/.config/fedokawaii/current -ef $HOME/.config/fedokawaii/themes/light ]] && pals=$LOGO_LIGHT
-    art=("$pals")
+    if [[ -n ${ICON_LOGO_TOP4:-} ]]; then logo_exact "$pals"; return; fi   # (foot: square pixels, below)
+    art=("$pals")                # (elsewhere each pixel twice, across and down: half blocks, a quarter too tall)
     for r in "${src[@]:1}"; do
       line=""; for ((x = 0; x < ${#r}; x++)); do line+=${r:x:1}${r:x:1}; done
       art+=("$line" "$line")

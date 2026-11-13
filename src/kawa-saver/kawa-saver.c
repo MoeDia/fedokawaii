@@ -1,6 +1,6 @@
 /*
- * kawa-saver — the screensaver: the lock's own painting, asleep (the owner, 4 Nov: "an upgrade to match the
- * new design"; one world with the lock; 19:11: a painting, never pixels).
+ * kawa-saver — the screensaver: the lock asleep (the owner, 4 Nov: "an upgrade to match the new design"; one
+ * world with the lock — since S114.11, 13 Nov, the lock LK-2's own pixel scene: tools/build-saver.py).
  *
  *   kawa-saver         now (a look at it: any input ends it, nothing locks)
  *   kawa-saver --idle  away 15 minutes (kawa-idle, from swayidle: never while something

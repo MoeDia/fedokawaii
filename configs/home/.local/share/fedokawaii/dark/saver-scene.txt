@@ -1,17 +1,24 @@
-# saver-scene.txt — for kawa-saver: tools/build-saver.py wrote it from its own art; in the painting's pixels.
+# saver-scene.txt — for kawa-saver: tools/build-saver.py wrote it from the lock's parts; in the screen's pixels.
 size 1920 1080
-wall saver-wall.png   # the old lock's painting, the saver's own
-patch saver-lids.png 696 383   # over it, the figure asleep
-centre 960 565   # the figure's place: where the world opens
-rest 560   # how far the sleeper's own light reaches
-spot 1330 720   # where the seal lands
-spot 560 400   # where the seal lands
-spot 1360 400   # where the seal lands
-spot 590 720   # where the seal lands
-anim saver-flame.png 52 85 120 186 12 125   # a strip: file, place, a frame's size, frames, ms a frame
-anim saver-flame.png 1732 82 120 186 12 138   # a strip: file, place, a frame's size, frames, ms a frame
-torch 112 178 560   # a fire: its middle, how far its pool reaches
-torch 1792 175 560   # a fire: its middle, how far its pool reaches
-ceiling 40   # what stops the smoke
+wall saver-wall.png   # the lock's scene, 4×, its words gone
+patch saver-lids.png 1104 544   # over it, the tanuki's eyes shut
+centre 1120 560   # the tanuki's place: where the world opens
+rest 220   # how far the sleeper's own light reaches
+spot 330 330   # where the seal lands
+spot 1590 330   # where the seal lands
+spot 330 750   # where the seal lands
+spot 1590 750   # where the seal lands
+anim saver-pine0.png 640 372 80 192 10 190   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-pine1.png 1204 372 76 192 10 230   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-moon.png 664 252 168 120 10 6000   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-stars.png 640 252 640 160 8 260   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-flame0.png 708 584 12 8 4 140   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-pool0.png 664 612 100 24 4 140   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-flame1.png 1200 584 12 8 4 170   # a strip: file, place, a frame's size, frames, ms a frame
+anim saver-pool1.png 1156 612 100 24 4 170   # a strip: file, place, a frame's size, frames, ms a frame
+torch 714 588 200   # a stone lantern: its middle, how far its pool reaches
+torch 1206 588 200   # a stone lantern: its middle, how far its pool reaches
+ceiling 40   # (where smoke would stop)
+haze off   # no smoke: a stone lantern's flame is two pixels
 seal 168 228 68 92   # saver-seal.png, its alpha: the seal, then the ten digits
-art 32ae306e337912d8   # the art it was built from (tests/look/test_saver.sh)
+art 5d2ee84d979c587e   # the lock's art it was built from (tests/look/test_saver.sh)

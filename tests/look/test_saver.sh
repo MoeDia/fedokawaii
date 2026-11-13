@@ -74,7 +74,7 @@ if [[ -n $SAVER ]]; then
   ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
 fi
 
-case_ "the scene, both moods: its words built from its own art as it is now (tools/build-saver.py after any change to it); the painting its own saver-wall.png, the figure asleep a patch over it"
+case_ "the scene, both moods: built from the lock's parts as they are now (tools/build-saver.py after tools/build-lk2.py) — the lock's own scene 4× with its words gone, the tanuki asleep a patch over it, the seal's spots on the dark either side of the Game Boy (S114.11)"
 for t in dark light; do
   d=$REPO/configs/home/.local/share/fedokawaii/$t
   python3 -I - "$d" "$t" <<'PY' && _ok || _no "$t: run tools/build-saver.py"
@@ -87,12 +87,16 @@ for line in open(d / "saver-scene.txt", encoding="utf-8"):
     if w:
         kv.setdefault(w[0], []).append(w[1:])
 sums = hashlib.sha256()
-for f in (d / "saver-wall.png", d / "saver-flame.png"):
+for f in (d / "lock-scene.png", d / "lock-tanuki.png"):
     sums.update(f.name.encode() + f.read_bytes())
-assert kv["art"][0][0] == sums.hexdigest()[:16], "the saver's art changed since"
+assert kv["art"][0][0] == sums.hexdigest()[:16], "the lock's art changed since"
 W, H = map(int, kv["size"][0])
 assert kv["wall"][0][0] == "saver-wall.png", "the painting is not the saver's own"
-assert Image.open(d / kv["wall"][0][0]).size == (W, H), "the painting's size"
+wall = Image.open(d / kv["wall"][0][0]).convert("RGB")
+assert wall.size == (W, H), "the painting's size"
+scene = Image.open(d / "lock-scene.png").convert("RGB")
+assert all(wall.getpixel((x * 4 + dx, y * 4 + dy)) == scene.getpixel((x, y)) for x, y in ((150, 60), (239, 120), (170, 200), (330, 100), (5, 5), (470, 260)) for dx in (0, 3) for dy in (0, 3)), "the wall is not the lock's scene, 4 px a pixel"
+assert not (d / "saver-flame.png").exists(), "the old painting's flames are still there"
 assert len(kv["torch"]) >= 1, "no fire"
 assert len(kv["patch"]) == 1, "the sleeper: one patch"
 name, x, y = kv["patch"][0][0], int(kv["patch"][0][1]), int(kv["patch"][0][2])
@@ -103,7 +107,7 @@ assert x <= cx <= x + pw + W // 4 and y <= cy + H // 3, "the patch is not on the
 assert 2 <= len(kv["spot"]) <= 4, "the seal's spots"
 sw, sh = int(kv["seal"][0][0]), int(kv["seal"][0][1])
 for sx, sy in ((int(a), int(b)) for a, b in kv["spot"]):
-    assert W * .25 < sx < W * .75 and H * .25 < sy < H * .75 and abs(sx - W / 2) > W * .15, f"a spot not near a third of the frame: {sx} {sy}"
+    assert abs(sx - W / 2) - sw // 2 - 56 >= 400 and H * .25 < sy < H * .75, f"a spot on the Game Boy (x 560–1360), or out of the frame's middle: {sx} {sy}"
     assert 0 <= sx - sw // 2 - 56 and sx + sw // 2 + 56 <= W and 0 <= sy - sh // 2 - 56 and sy + sh // 2 + 56 <= H, f"the seal leaves the frame at {sx} {sy}"
 for a in kv.get("anim", []):
     assert not a[0].startswith("lock-fig-"), "a strip tied to the figure"
@@ -117,7 +121,7 @@ done
 if [[ -n $RENDER ]]; then
   mkdir -p "$HOME/.config/fedokawaii"
   for t in dark light; do
-    case_ "$t: the world with no screen: asleep the painting lies in the dark but round its fires, the figure shut-eyed and breathing, its air moves, a seal holds the time; a step costs next to nothing"
+    case_ "$t: the world with no screen: asleep the lock's scene lies in the dark but round its lanterns, the tanuki shut-eyed and breathing, its air moves, a seal holds the time; a step costs next to nothing"
     ln -sfn "themes/$t" "$HOME/.config/fedokawaii/current"
     o=$TMP/r-$t; mkdir -p "$o"
     out=$("$RENDER" "$o" --steps 730 --every 43 --fall --wake --frames 60 --clock 09:41 --seed 3 2>&1); rc=$?
@@ -185,7 +189,7 @@ PY
     read -r _ w0 w1 <<<"$(sed -n 's/^wake/wake/p' <<<"$py")"
     python3 -I -c "import sys; a, b = float(sys.argv[1]), float(sys.argv[2]); sys.exit(0 if a < 0.01 and b > 0.9 else 1)" "$w0" "$w1" && _ok || _no "the wake: from the painting whole ($w0 clear) to the lock all clear of it ($w1 clear)"
     read -r _ sleeper <<<"$(sed -n 's/^sleeper/sleeper/p' <<<"$py")"
-    if [[ $t == dark ]]; then lo=0.15 hi=0.75; else lo=0.75 hi=0.97; fi   # (the dark: a dim shape in it; the light: the gold hour, only a veil)
+    if [[ $t == dark ]]; then lo=0.50 hi=0.99; else lo=0.90 hi=1.01; fi   # (the tanuki sleeps beside a stone lantern: in its pool, never black; the light: only a veil)
     python3 -I -c "import sys; v, a, b = map(float, sys.argv[1:]); sys.exit(0 if a < v < b else 1)" "$sleeper" "$lo" "$hi" && _ok || _no "the sleeper: its middle at $sleeper of its own painting's light (want $lo–$hi)"
     read -r _ breath <<<"$(sed -n 's/^breath/breath/p' <<<"$py")"
     python3 -I -c "import sys; sys.exit(0 if float(sys.argv[1]) > 0.8 else 1)" "$breath" && _ok || _no "the sleeper does not breathe ($breath levels over a breath)"
