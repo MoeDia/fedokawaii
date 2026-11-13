@@ -1,9 +1,9 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 21:10: built clean, verify 285 of 286 (the one red is his: a damaged video, Death Note 05). Done: auto-return after a boot; the prompt (small $, plain corner); red tests green; lessons on Python 3.15; repo 1809 to 1594 files, README one screen, the ISO will be on the release; the lantern now holds on any wallpaper (measured on all 237: sheet d01). Now: the launcher's scroll and the tiles through the same measure; then one active colour instead of the teal.
 
-# Round 29 pulse, Fri 13 Nov 17:10 Dubai
+# Round 29 pulse, Fri 13 Nov 17:15 Dubai
 
-Plan: 28 done, 1 now, 54 todo
+Plan: 29 done, 1 now, 53 todo
 
 - **now** d02: S123.1 one source of truth: every colour, font, weight, size, radius, border, gap and animation time in one tokens file that every surface reads; a test that fails when a surface hardcodes a value the tokens define; first the inventory of where values live now (22:25, part a (colour) done: the one source is the palette in tools/build-themes.py, which writes every surface's theme file (76 files, foot, GTK, Qt, nvim). Inventory: 336 colour literals in the shipped files; off the palette were only the play world's splash (a near-miss vermilion e9542b for the accent eb5324, b0301c for a84222, two shades: now the accent and the edge) and 14 picture inks inside the builder. Held now by tests/static/test_palette.sh (red first; 32 literals waived by name: ioctls, masks, dwl's stock config in the patch's context, the editor's mixed diff grounds). LEFT, part b: the values that are not colours (fonts, weights, sizes, radii, borders, gaps, animation times): today docs/design-system.md is their truth and test_design_doc.sh reads 63 of them back from the surfaces' files; list which surfaces it does not cover yet (BUILT names 8) and bring them under it.)
 
@@ -57,12 +57,14 @@ Plan: 28 done, 1 now, 54 todo
 - d00 (Fri 13 19:55): split into d01 to d06; the return page (S123.7) is row p01, the final shots sh00.
 - d01 (Fri 13 21:05): THE LANTERN, measured over the pack's 237 wallpapers at its real place (tools/wallpaper-contrast.py, new): before, the edge under 3:1 was 23.6 % on average in the dark (all of it on 30 wallpapers: gold on pale skies) and 19.1 % in the light (28 wallpapers: ink on dark pictures). NOW a 1 px keyline runs round it and its cord (0c0c0b in the dark, the ground e8e3c2 in the light; the outline 9:1 or more against it): 2.7 % and 6.3 %, no wallpaper with over a quarter; what is left is the cord's stripes and the foot's last row (the bar ends there). The drawing, its place (x 1886 to 1909) and the sway are as they were; the frame is 30 px (was 28). Lit: the paper glows (f47b58; in the dark the outline a paler gold), no teal. Live 2x shots in both themes: ~/.local/share/r29/d01/lantern-after.png, lit-sheet.png. Tests: test_bargaps (the keyline case red first, then 6/0), test_bar 256/0. FOUND, own rows: d1b the launcher's scroll fails far worse (dark: 73.7 % of its edge under 3:1, its brown outline 6b5a45; 101 of 117 wallpapers); i02 'lit = asagi' is the whole bar's and the menus' rule (30 uses in build-themes.py, 7 in style.css): the teal he does not want as an active colour.
 - d1b (Fri 13 21:40): THE SCROLL (launcher): before, 73.7 % of its edge under 3:1 in the dark (101 of 117 wallpapers over a quarter; its frame 6b5a45 is 2.7:1 on the ground itself) and 13.5 % in the light. NOW the frame is a pale wood (cab596) in the dark, the ink in the light, the written lines keep their inks (their own letter in the art), a keyline runs round it (one row above it: the picture 28 x 33 at 0 3px, the scroll where it was): 0.0 % in both themes, lowest pair 3.14:1. Lit: gold frame and glowing rods (dark), vermilion frame (light), no teal. test_bargaps 6/0 (the new checks red first), test_bar 256/0; live shots ~/.local/share/r29/d01/scroll-after.png. The lantern with the shared helper: 1.8 % (dark), 5.7 % (light). LEFT, row d1c: the tiles and the clock's scroll (a filled tile is two-tone by itself: hairline over fill; to be measured, not assumed).
+- i02 (Fri 13 22:55): ONE ACTIVE LANGUAGE, warm: 1. the scroll and the lantern lit by gold or a glow (d01, d1b); 2. every bar tile lit (under the pointer, or open) in the vermilion made for words (accent-text), was teal (style.css; test_bar: the new case red first, 258/0); 3. the light theme's sliders and meters filled gold like the dark one's (were Hokusai's indigo 005b8d: a strong blue on every slider; hp_inks in build-themes.py); live shots of quick settings in both themes before and after: ~/.local/share/r29/i02/qs-*.png. KEPT TEAL, decided: what asks for you (an urgent tag, an urgent window's border), a stopwatch against a timer, the meters' calm end in btop, the editor's types: a hue of the palette there, not an active state. static 29 files and menus 11 files green.
 - i03 (Fri 13 21:05): done in d01, on the wallpaper where it sits (the bar has no band): numbers there.
 - i08 (Fri 13 16:45): done as p00 and q01 (S124 replaced the mock: smaller than prompt-bevel.png, the corner plain); tmux, ssh not tried (neither is on this PC); su and sudo -i: the # shown, row q02 for its blank line.
 
 ## Last commits
 
 ```
+80f76a95 Fri 17:10 no blue for what is lit or filled: bar tiles lit in the vermilion for words, the light theme's meters gold
 fd600ff8 Fri 17:04 one source of colour, held by a test; the play world's splash on the palette
 72fd3b22 Fri 16:58 tests: the design doc's check follows the lantern's box; the contrast tool clean for ruff
 cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
@@ -77,7 +79,6 @@ b2383930 Fri 16:31 tools: one naming rule, written; hotplug-test and monitor-pow
 67c485dc Fri 16:27 r29: c0a done (the before numbers), c0b partly (199 notes out); c0d now
 fa210732 Fri 16:27 notes: 199 files of rounds 27 and 28 that nothing refers to leave the tree; the regress list whole again
 912572bf Fri 16:24 r29: c00 measured and split into c0a to c0i; i08 done by p00
-3422712e Fri 16:24 r29: the plan's ids put right (my new rows had taken x01, x02, p01, p02, which exist: now g01, g02, q01, q02; the report row p01 is todo again)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
