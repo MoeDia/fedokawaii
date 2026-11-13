@@ -1,12 +1,12 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29 (S115 to S123 read): the clean install is built, verify 264 of 265; the one red is his: a damaged video in ~/downloads (Death Note 05), found by the disk check. Now: real reboots to prove the session comes back by itself with no login.
 
-# Round 29 pulse, Fri 13 Nov 15:55 Dubai
+# Round 29 pulse, Fri 13 Nov 16:00 Dubai
 
 Plan: 11 done, 2 now, 52 todo
 
-- **now** p01: the prompt, the rest of S124: 1:1 and 2x shots after a resize, clear, scrollback, in a narrow tile, under ssh and sudo -i at each font size foot allows; a pixel test (tools/regress/prompt-geometry.sh still measures the round-28 seal: replace it); as root a command with no output is followed by two blank lines instead of one (seen in cond-dark-1x.png); apply to the PC with fedokawaii apply (the home files were copied by hand for the shots)
-- **now** p01: the report to the owner: a table per area (checked, passed, failed, fixed) with the shots; he looks before any release
+- **now** p01: the prompt, the rest of S124: 1:1 and 2x shots after a resize, clear, scrollback, in a narrow tile, under ssh and sudo -i at each font size foot allows; a pixel test (tools/regress/prompt-geometry.sh still measures the round-28 seal: replace it); as root a command with no output is followed by two blank lines instead of one (seen in cond-dark-1x.png); apply to the PC with fedokawaii apply (the home files were copied by hand for the shots) (16:25: applied to the PC (fedokawaii apply, snapshot 447 before); verify 285 of 286 (the one red: his damaged video). On the way: verify named 7 packages outside the manifest after the old baseline came back: qbittorrent is his own install of 28 Oct (dnf history 74; added to the baseline), flatpak-selinux and xdg-dbus-proxy marked as dependencies, wireless-regdb removed (a fresh install has none). MY MISTAKE: I also removed the three libayatana packages as leaves; LocalSend (an upstream binary, so dnf sees no need) lost its tray library, verify said so, fedokawaii repair put them back (libs_for) and records them in /var/lib/fedokawaii/needs. Left: the sweep shots (resize, clear, scrollback, narrow tile, font sizes), the pixel test, and as root an extra blank line after a command with no output in foot (root-crop.png; the shell itself prints one, measured in a pty: the terminal side adds the other).)
+- **now** p01: the report to the owner: a table per area (checked, passed, failed, fixed) with the shots; he looks before any release (16:25: applied to the PC (fedokawaii apply, snapshot 447 before); verify 285 of 286 (the one red: his damaged video). On the way: verify named 7 packages outside the manifest after the old baseline came back: qbittorrent is his own install of 28 Oct (dnf history 74; added to the baseline), flatpak-selinux and xdg-dbus-proxy marked as dependencies, wireless-regdb removed (a fresh install has none). MY MISTAKE: I also removed the three libayatana packages as leaves; LocalSend (an upstream binary, so dnf sees no need) lost its tray library, verify said so, fedokawaii repair put them back (libs_for) and records them in /var/lib/fedokawaii/needs. Left: the sweep shots (resize, clear, scrollback, narrow tile, font sizes), the pixel test, and as root an extra blank line after a command with no output in foot (root-crop.png; the shell itself prints one, measured in a pty: the terminal side adds the other).)
 
 ## Audit (r29-audit.tsv)
 
@@ -47,6 +47,7 @@ Plan: 11 done, 2 now, 52 todo
 ## Last commits
 
 ```
+f0b6d533 Fri 15:56 r29: p01: the prompt applied to the PC, verify 285 of 286
 5918fcd1 Fri 15:50 r29: z08 done (a fresh VM install, verify 280 of 280, compared with the PC); rows x01, x02; p01 now
 afa04b39 Fri 15:42 prompt: the sixel corner's builder and file leave the tree
 9f71b7f1 Fri 15:41 prompt: the $ and # small, one cell, on the baseline; the corner the terminal's own box drawing (S124)
@@ -61,7 +62,6 @@ c6eead32 Fri 13:28 r29: z06 done (118 system paths of ours out); z07 now
 694af352 Fri 13:03 r29: z05 done (301 paths of ours out of the home); z06 now
 5d7bfa3f Fri 13:00 r29: z05: the home clean-up list is ready; its run waits for the owner's approval
 62bd0267 Fri 12:57 r29: z04b done (the PC is on Fedora 45); z05 now
-ecb6b2e6 Fri 12:49 r29: S114 read and in the plan
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
