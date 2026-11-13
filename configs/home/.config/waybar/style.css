@@ -31,7 +31,7 @@
    the last glyph's air on the right); 4 px hairline to hairline between the tiles of a group
    (the shadow's column and 3), 12 between groups; the outer tiles' hairlines on x 8 and x 1911,
    where the windows' edges are (§12). The bar's exclusive zone ends on its lower hairline
-   (config.jsonc: margin-bottom -3): the windows' tops 8 px under it, on y 44.
+   (config.jsonc: margin-bottom -3): the windows' tops 8 px under it, on y 38.
    Colours and pictures come from the current theme (ink or paper): kawa-theme switches
    ~/.config/fedokawaii/current and the bar loads its style anew. Sumi UI 16 and Sumi Icons Bar are drawn
    on a 16 px grid (100 units a pixel): keep font-size at 16px so every pixel lands whole.
@@ -42,7 +42,7 @@
 * {
   font-family: "Sumi UI 16", "Sumi Icons Bar", "Sumi UI", "Sumi Icons", "Noto Kufi Arabic";
   font-size: 16px;
-  font-weight: bold;   /* Sumi UI 16 Bold: one weight heavier, the same 16 px grid (r28 sb12) */
+  font-weight: normal;  /* Sumi UI 16 Regular: light words, 1 px strokes (S114.1: the bar was too tall, its words too bold) */
   min-height: 0;
   border: none;
   border-radius: 0;
@@ -71,23 +71,23 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   /* the 20-row line on the paper's rows 5–24 (the bar's 10–29); 10 px paper to ink:
      one column of it in the picture, 9 here — and on the right 10 less the last glyph's own
      column of air (every figure and letter of Sumi UI 16 has one) */
-  padding: 5px 9px 5px 9px;
+  padding: 2px 9px 2px 9px;
   margin: 0 0 0 3px;
 }
 /* the left end: the launcher, the hanging scroll standing free (S109.3a) — no tile, its picture
-   on x 10–37 (10 px from the screen's edge) and on the bar's rows 4–35 (the tiles' hairline to
-   hairline); its text a zero-width space (kawa-bar launcher), the width the picture's */
+   on x 10–37 (10 px from the screen's edge) and on the bar's rows 1–32: it hangs from the screen's
+   top edge, as the lantern does, its feet on the bar's last row (the tiles: rows 4–29); its text a zero-width space (kawa-bar launcher), the width the picture's */
 #custom-launcher {
   margin: 0 0 0 10px;
   padding: 0 0 0 28px;   /* (the picture's width: the label itself none) */
-  background: url("../fedokawaii/current/kakejiku.png") 0 3px / 28px 33px no-repeat;   /* (its keyline's row, then the scroll) */
+  background: url("../fedokawaii/current/kakejiku.png") 0 0 / 28px 33px no-repeat;   /* (its keyline's row, then the scroll: rows 1–32, hanging from the top edge) */
 }
 #custom-launcher:hover, #custom-launcher.active {
   background-image: url("../fedokawaii/current/kakejiku-lit.png");
 }
 /* the right end: quick settings' button (S109.3b), the red paper lantern hanging from the screen's
-   top edge on its red-and-gold cord, no tile — lantern.png, a strip of 12 frames of 30 × 36 (the
-   lantern 24 × 24 at 2× on the bar's rows 12–35, its cord on 0–11, 2 px either side for the
+   top edge on its red-and-gold cord, no tile — lantern.png, a strip of 12 frames of 30 × 33 (the
+   lantern 24 × 24 at 2× on the bar's rows 9–32, its cord on 0–8, 2 px either side for the
    sway and 1 for its keyline in the theme's ground: it holds on any wallpaper). At rest the lantern
    on x 1886–1909 (10 px from the screen's edge) and 11 px after the weather's tile (its shadow's
    column); the box 3 px wider each side. kawa-bar cat names the frame (f0 … f11, about 6 a second)
@@ -95,7 +95,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-menu {
   margin: 0 7px 0 8px;
   padding: 0 0 0 30px;   /* (the frame's width: the label itself none) */
-  background: url("../fedokawaii/current/lantern.png") 0 0 / 360px 36px no-repeat;
+  background: url("../fedokawaii/current/lantern.png") 0 0 / 360px 33px no-repeat;
 }
 #custom-menu.f1 { background-position: -30px 0; }
 #custom-menu.f2 { background-position: -60px 0; }
@@ -118,11 +118,11 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 .tag.occupied { color: @text; }
 .tag.urgent   { color: @asagi; }
 /* where you are: the seal centred on the numeral (its ink on the paper's columns 10–25, the
-   seal's 26 on 5–30: 5 of paper either side; on the paper's middle, rows 2–27), the numeral on it in Black */
+   seal's 20 on 8–27: 8 of paper either side; on the paper's middle, rows 2–21 of its 24), the numeral on it in Black */
 .tag.selected {
   color: @seal-ink;
   background-image: url("../fedokawaii/current/kami-seal.png"), url("../fedokawaii/current/kami-fibre.png");
-  background-position: 4px 2px, 0 0;
+  background-position: 7px 2px, 0 0;
   background-repeat: no-repeat, repeat;
   animation: kawa-stamp 60ms steps(1, start);
 }
@@ -132,14 +132,14 @@ button, button:hover, button:active, button:checked { background: none; box-shad
    state held to the end — measured, 606 ms at 600; steps(1, end) jumped after one frame) */
 @keyframes kawa-stamp {
   from { background-image: url("../fedokawaii/current/kami-seal-thump.png"), url("../fedokawaii/current/kami-fibre.png");
-         background-position: 3px 1px, 0 0; }
+         background-position: 6px 1px, 0 0; }
   to   { background-image: url("../fedokawaii/current/kami-seal.png"), url("../fedokawaii/current/kami-fibre.png");
-         background-position: 4px 2px, 0 0; }
+         background-position: 7px 2px, 0 0; }
 }
 
 /* ── the layout's mark and the window's name: one tile ─────────────────────────────── */
 #focused { margin-left: 11px; padding: 0; }
-#custom-layout, #custom-title { padding: 5px 0 5px 0; margin: 0; background: none; border: none; }
+#custom-layout, #custom-title { padding: 2px 0 2px 0; margin: 0; background: none; border: none; }
 #custom-layout { color: @muted; padding-left: 9px; }        /* (an icon alone: 20 px, no air) */
 #custom-layout.alone { padding-right: 10px; }                 /* (no window: the mark alone) */
 #custom-title { color: @text; padding-left: 10px; padding-right: 10px; }
@@ -168,7 +168,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   padding: 0 9px 0 10px;
 }
 #custom-wing-left, #custom-date, #custom-time, #custom-wing-right {
-  padding: 5px 0 5px 0; margin: 0; background: none; border: none;
+  padding: 2px 0 2px 0; margin: 0; background: none; border: none;
 }
 #custom-date       { padding-right: 16px; }                       /* (two spaces) */
 #custom-wing-left  { margin-left: -2px; padding-right: 16px; }   /* (its columns' air: 2 px either side; 10 from the band, 18 to the date) */
@@ -248,4 +248,4 @@ tooltip label { color: @text; padding: 6px 3px 8px 3px; margin: 0; }
 
 /* (a window title or what plays in a fallback face, Arabic, emoji, Thai, taller than ours: the bar keeps
    its 39 rows, the words on their rows) */
-#custom-title, #custom-nowplaying { padding-top: 5px; padding-bottom: 5px; min-height: 20px; }
+#custom-title, #custom-nowplaying { padding-top: 2px; padding-bottom: 2px; min-height: 20px; }

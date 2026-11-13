@@ -142,31 +142,31 @@ def air(ch, face=None):
 airr = lambda ch: air(ch, SUMIR)
 T = root + "/configs/home/.config/fedokawaii/themes/"
 cfg = re.sub(r"^\s*//.*$", "", open(root + "/configs/home/.config/waybar/config.jsonc").read(), flags=re.M)
-height = int(re.search(r'"height":\s*(\d+)', cfg).group(1)); want("the bar's height", height, 39)
+height = int(re.search(r'"height":\s*(\d+)', cfg).group(1)); want("the bar's height (33: 39 until S114.1, too tall)", height, 33)
 want("its margin under it (the exclusive zone ends on the lower hairline)", int(re.search(r'"margin-bottom":\s*(-?\d+)', cfg).group(1)), -3)
-# the pictures (§4's frame): air on rows 0–3, the hairline on 4 and 35 (its corners left out),
-# the paper 5–34, the shadow 36–37 a pixel further right each, a column at the right from row 6
+# the pictures (§4's frame): air on rows 0–3, the hairline on 4 and 29 (its corners left out),
+# the paper 5–28, the shadow 30–31 a pixel further right each, a column at the right from row 6
 for th in ("dark", "light"):
     for n in ("kami-tile.png", "kami-red.png", "kami-red-lit.png"):
         im = Image.open(T + th + "/" + n).convert("RGBA"); a = lambda x, y: im.getpixel((x, y)); w = im.size[0]
         want(f"{th}/{n}: its height", im.size[1], height)
         hair = a(0, 10)
-        if any(a(x, y)[3] for x in range(w) for y in (0, 1, 2, 3, 38)): bad.append(f"{th}/{n}: ink in the air above the hairline or under the shadow")
-        if not (a(7, 4) == hair == a(7, 35) == a(w - 2, 10) and not a(0, 4)[3] and not a(w - 2, 4)[3] and not a(0, 35)[3]):
-            bad.append(f"{th}/{n}: the hairline not on rows 4 and 35, columns 0 and {w - 2}, its corners left out")
+        if any(a(x, y)[3] for x in range(w) for y in (0, 1, 2, 3, 32)): bad.append(f"{th}/{n}: ink in the air above the hairline or under the shadow")
+        if not (a(7, 4) == hair == a(7, 29) == a(w - 2, 10) and not a(0, 4)[3] and not a(w - 2, 4)[3] and not a(0, 29)[3]):
+            bad.append(f"{th}/{n}: the hairline not on rows 4 and 29, columns 0 and {w - 2}, its corners left out")
         fill = a(1, 10)
-        if not all(a(1, y) == fill for y in range(11, 29)) or any(a(x, y)[3] for x in range(2, w - 2) for y in range(11, 29)):
+        if not all(a(1, y) == fill for y in range(11, 23)) or any(a(x, y)[3] for x in range(2, w - 2) for y in range(11, 23)):
             bad.append(f"{th}/{n}: more than the paper's one column inside the hairline (the background paints the rest)")
         if not (a(0, 4)[3] == 0 and a(1, 4) == a(w - 3, 4) != hair and a(5, 4)[3] and a(1, 5)[3] and a(5, 5)[3] and a(3, 6)[3] and a(2, 7)[3]):
             bad.append(f"{th}/{n}: the brass fitting (6 px) not in the corner")
-        s1, s2 = a(1, 36), a(2, 37)
-        if not (s1[3] and s2[3] and not a(1, 37)[3] and a(w - 2, 36) == s1 and not a(w - 1, 36)[3] and a(w - 1, 37) == s2
+        s1, s2 = a(1, 30), a(2, 31)
+        if not (s1[3] and s2[3] and not a(1, 31)[3] and a(w - 2, 30) == s1 and not a(w - 1, 30)[3] and a(w - 1, 31) == s2
                 and a(w - 1, 6) == s2 and not a(w - 1, 5)[3]):
             bad.append(f"{th}/{n}: not §4's shadow (two rows, the second a pixel further right; the column from the hairline's second row)")
     seal = Image.open(T + th + "/kami-seal.png").convert("RGBA")
-    want(f"{th}/kami-seal.png: its size", seal.size, (26, 26))
+    want(f"{th}/kami-seal.png: its size", seal.size, (20, 20))
     thump = Image.open(T + th + "/kami-seal-thump.png").convert("RGBA")
-    want(f"{th}/kami-seal-thump.png: a pixel larger all round", thump.size, (28, 28))
+    want(f"{th}/kami-seal-thump.png: a pixel larger all round", thump.size, (22, 22))
     lit = Image.open(T + th + "/kami-red-lit.png").convert("RGBA").getpixel((1, 10))   # (accent_hi: the lit tile's fill)
     want(f"{th}/kami-seal-thump.png: one ink, the lit vermilion", sorted(c for _, c in thump.getcolors() if c[3]), [lit])
     for old in ("kami-seal-narrow.png", "washi.png", "hems.png", "seam.png", "cell-bare-36.png", "clock.png", "stitch.png", "hem.png"):
@@ -184,10 +184,10 @@ for sel in tiles:
     want(f"{sel}: its border (the air, the hairline, the shadow)", b_, [5, 2, 4, 2])
     inner = sel == "#focused"
     # (what plays, whatever face draws it: a height, not padding round a line a fallback face makes taller)
-    if sel == "#custom-nowplaying": want(f"{sel}: the line's 20 rows on the paper's middle", (p_[0], p_[2], box(sel)[3].get("min-height")), (5, 5, "20px"))
-    elif not inner: want(f"{sel}: the 20-row line on the paper's middle (5 rows above and below)", (p_[0], p_[2]), (5, 5))
-want("#custom-layout (inside one tile): its line", (box("#custom-layout")[0][0], box("#custom-layout")[0][2]), (5, 5))
-want("#custom-title (inside one tile): its line's 20 rows", (box("#custom-title")[0][0], box("#custom-title")[0][2], box("#custom-title")[3].get("min-height")), (5, 5, "20px"))
+    if sel == "#custom-nowplaying": want(f"{sel}: the line's 20 rows on the paper's middle", (p_[0], p_[2], box(sel)[3].get("min-height")), (2, 2, "20px"))
+    elif not inner: want(f"{sel}: the 20-row line on the paper's middle (2 rows above and below)", (p_[0], p_[2]), (2, 2))
+want("#custom-layout (inside one tile): its line", (box("#custom-layout")[0][0], box("#custom-layout")[0][2]), (2, 2))
+want("#custom-title (inside one tile): its line's 20 rows", (box("#custom-title")[0][0], box("#custom-title")[0][2], box("#custom-title")[3].get("min-height")), (2, 2, "20px"))
 for sel in ("#custom-layout", "#custom-title"):
     want(f"{sel} (inside one tile): no frame of its own", box(sel)[2], [0, 0, 0, 0])
 # 8 px from the paper's edge to the ink: the paper's first column is in the picture (the left
@@ -221,9 +221,9 @@ for n in (1, 2, 3):
 p_ = box("#custom-tag1")[0]
 sp = box(".tag.selected")[3].get("background-position", "").split(",")[0].split()
 sx, sy = px(sp[0]), px(sp[1])
-want("the seal across: centred on the numeral", (1 + sx) + 13, 1 + p_[3] + IL("ws-1") + 8)
-want("the seal down: rows 7–32 (2 of paper above and below it)", 5 + sy, 7)
-# its thump as it lands (§11 the stamp): 28 px laid a pixel up and left — the same middle, rows 6–33
+want("the seal across: centred on the numeral (its 20 px: 10 to its middle)", (1 + sx) + 10, 1 + p_[3] + IL("ws-1") + 8)
+want("the seal down: rows 7–26 (2 of paper above and below it)", 5 + sy, 7)
+# its thump as it lands (§11 the stamp): 22 px laid a pixel up and left — the same middle, rows 6–27
 kf = re.search(r"@keyframes kawa-stamp \{\s*from\s+\{([^}]*)\}\s*to\s+\{([^}]*)\}", css)
 fr = kf and re.search(r"background-position: *([0-9]+)px ([0-9]+)px", kf.group(1))
 want("the thump: kami-seal-thump.png, a pixel up and left of the seal", bool(kf) and "kami-seal-thump.png" in kf.group(1)
@@ -240,7 +240,7 @@ want("→ #focused (between groups)", gap("#focused"), 12)
 # column the box's last), 10 px from the screen's right edge
 o = box("#custom-menu")[3]
 want("#custom-menu: no tile (no border), the frame's width its padding", (box("#custom-menu")[2], box("#custom-menu")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 30], False))
-want("#custom-menu: its first frame, 0 0, the strip's size, once", o.get("background"), 'url("../fedokawaii/current/lantern.png") 0 0 / 360px 36px no-repeat')
+want("#custom-menu: its first frame, 0 0, the strip's size, once", o.get("background"), 'url("../fedokawaii/current/lantern.png") 0 0 / 360px 33px no-repeat')
 want("the weather's tile → the lantern at rest (11 px)", box("#custom-menu")[1][3] + 3, 11)
 want("the lantern at rest → the screen's right edge (10 px: x 1909 its last)", box("#custom-menu")[1][1] + 3, 10)
 for i in range(1, 12):
@@ -261,28 +261,28 @@ for th in ("dark", "light"):
         W_ = im.size[0] // 12; weak = 0; ring = set()
         line = {"dark": (0xfb, 0xe6, 0xa0) if "lit" in n else (0xe2, 0xb5, 0x40), "light": (0x12, 0x26, 0x25)}[th]
         for f_ in range(12):
-            def at(x, y): return im.getpixel((x, y)) if f_ * W_ <= x < (f_ + 1) * W_ and 0 <= y < 36 else (0, 0, 0, 0)
-            for y in range(35):
+            def at(x, y): return im.getpixel((x, y)) if f_ * W_ <= x < (f_ + 1) * W_ and 0 <= y < im.size[1] else (0, 0, 0, 0)
+            for y in range(im.size[1] - 1):
                 for x in range(f_ * W_, (f_ + 1) * W_):
                     c = at(x, y)
-                    near = [at(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy <= 34]   # (the screen's top edge and the bar's last row: nothing beyond)
+                    near = [at(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy <= im.size[1] - 2]   # (the screen's top edge and the bar's last row: nothing beyond)
                     if not c[3] or all(q[3] for q in near): continue          # (clear, or inside)
                     ring.add(c[:3])                                           # (an outermost pixel: the keyline's)
                     inks = [q for q in near if q[3] and q[:3] != c[:3]]       # (what it runs along)
                     if not inks or any(_cr(c, q) < (9 if q[:3] == line else 3) for q in inks): weak += 1
         want(f"{th}/{n}: a keyline round every frame, one colour, the outline inside it 9:1 against it (cord and caps 3:1)", (weak, len(ring)), (0, 1))
-        want(f"{th}/{n}: 12 frames of 30 × 36", im.size, (360, 36))
+        want(f"{th}/{n}: 12 frames of 30 × 33", im.size, (360, 33))
         for f_, d in enumerate(SWAY):
-            cols = [x for x in range(30) for y in range(12, 36) if im.getpixel((f_ * 30 + x, y))[3]]
-            rows = [y for y in range(36) for x in range(30) if im.getpixel((f_ * 30 + x, y))[3]]
-            want(f"{th}/{n} f{f_}: the lantern on columns {3 + d}–{26 + d} inside its keyline ({2 + d}–{27 + d}), rows 0–35 (its cord from the top)", (min(cols), max(cols), min(rows), max(rows)), (2 + d, 27 + d, 0, 35))
+            cols = [x for x in range(30) for y in range(9, 33) if im.getpixel((f_ * 30 + x, y))[3]]
+            rows = [y for y in range(33) for x in range(30) if im.getpixel((f_ * 30 + x, y))[3]]
+            want(f"{th}/{n} f{f_}: the lantern on columns {3 + d}–{26 + d} inside its keyline ({2 + d}–{27 + d}), rows 0–32 (its cord from the top)", (min(cols), max(cols), min(rows), max(rows)), (2 + d, 27 + d, 0, 32))
             want(f"{th}/{n} f{f_}: the cord's knot over the lantern at rest, a keyline either side", [x for x in range(30) if im.getpixel((f_ * 30 + x, 0))[3]], [13, 14, 15, 16])
 # the launcher (S109.3a): the hanging scroll standing free, no tile — kakejiku.png (28 × 33: 14 × 16 at
 # 2× under one row of keyline) on x 10–37, the scroll on the bar's rows 4–35 (the tiles' hairline to
 # hairline), 8 px before the first tile
 o = box("#custom-launcher")[3]
 want("#custom-launcher: no tile (no border), the picture's width its padding", (box("#custom-launcher")[2], box("#custom-launcher")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 28], False))
-want("#custom-launcher: its picture at rest, 0 3px (its keyline's row, then the scroll from row 4), its size, once", o.get("background"), 'url("../fedokawaii/current/kakejiku.png") 0 3px / 28px 33px no-repeat')
+want("#custom-launcher: its picture at rest, 0 0 (its keyline's row, then the scroll on rows 1–32: hanging from the top edge), its size, once", o.get("background"), 'url("../fedokawaii/current/kakejiku.png") 0 0 / 28px 33px no-repeat')
 want("the screen's left edge → the scroll (x 10)", box("#custom-launcher")[1][3], 10)
 want("the scroll → the first tile's hairline (8 px: x 46)", box("#custom-launcher")[1][3] + box("#custom-launcher")[0][3] + box("#custom-tag1")[1][3], 46)
 want("lit: kakejiku-lit.png", box("#custom-launcher:hover, #custom-launcher.active")[3].get("background-image"), 'url("../fedokawaii/current/kakejiku-lit.png")')
@@ -310,11 +310,11 @@ for th in ("dark", "light"):
 o = box("#when")[3]
 if "kami-scroll.png" not in o.get("border-image", "") or "5 22 4 22" not in o.get("border-image", ""): bad.append(f"#when: {o.get('border-image')}")
 want("#when's border", box("#when")[2], [5, 22, 4, 22])
-# "Thu 12 Nov  12:35:48 PM" (S109.3c): the bar's words (Sumi UI 16 Bold, the style's default: no font of
-# their own), on the 20-row line (5 rows of paper above and below); the date and the time two spaces apart,
+# "Thu 12 Nov  12:35:48 PM" (S109.3c): the bar's words (Sumi UI 16 Regular, the style's default: no font of
+# their own), on the 20-row line (2 rows of paper above and below); the date and the time two spaces apart,
 # the ink 10 px from either band — so the words sit on the scroll's middle, whatever the day or hour's air
 want("the date and the time in the bar's words (no face of their own)", [k for s_ in ("#custom-date", "#custom-time") for k in ("font-family", "font-size", "font-weight") if k in box(s_)[3]], [])
-want("…on the 20-row line, the module 30 rows", [(box(s_)[0][0], box(s_)[0][2]) for s_ in ("#custom-date", "#custom-time")], [(5, 5)] * 2)
+want("…on the 20-row line, the module 24 rows", [(box(s_)[0][0], box(s_)[0][2]) for s_ in ("#custom-date", "#custom-time")], [(2, 2)] * 2)
 want("two spaces between the date and the time", box("#custom-date")[0][1] + box("#custom-time")[0][3], 2 * int(SUMI.getlength(" ")))
 for d in "MTWFS":
     want(f"the left band → {d}'s ink", box("#when")[0][3] + box("#custom-date")[0][3] + air(d)[0], PAD)

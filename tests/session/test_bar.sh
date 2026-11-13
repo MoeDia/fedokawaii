@@ -402,8 +402,8 @@ for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
 sys.exit(bad)
 EOF
 
-case_ "the lantern (S109.3b): quick settings' button, a picture of 12 frames (lantern.png), its outline asagi while open or under the pointer; no glyph"
-has "$(grep -E -A3 '^#custom-menu +\{' "$S_" | tr -d '\n')" 'url("../fedokawaii/current/lantern.png") 0 0 / 360px 36px no-repeat'
+case_ "the lantern (S109.3b): quick settings' button, a picture of 12 frames (lantern.png), its paper glowing while open or under the pointer; no glyph"
+has "$(grep -E -A3 '^#custom-menu +\{' "$S_" | tr -d '\n')" 'url("../fedokawaii/current/lantern.png") 0 0 / 360px 33px no-repeat'
 for i in 1 5 11; do has "$(grep -E "^#custom-menu\.f$i +\{" "$S_")" "background-position: -$((30 * i))px 0;" "frame $i"; done
 has "$(grep -E -A1 '^#custom-menu:hover, #custom-menu\.active +\{' "$S_")" 'url("../fedokawaii/current/lantern-lit.png")'
 lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"

@@ -130,20 +130,20 @@ def png(w, h, rows):
 # inside: one frame, nothing inside it (no second rule). The scroll key and the cat on vermilion;
 # the workspace you are on stamped with a round vermilion seal; the clock mounted as a hanging
 # scroll between brocade bands on rods with turned gold finials (軸先 jikusaki, f12's pick 3).
-# The bar's 39 rows, every tile alike (§8):
-#    0 – 3    air (the wallpaper)       35        the hairline
-#    4        the hairline              36 – 37   the shadow (two rows, a pixel further right
-#    5 – 34   the paper: a 20-row line             each)
-#             with 5 rows above and below it  38  air (the clock's finials reach from 1 to 38)
-# (the words on the paper's rows 5–24: Sumi UI 16's line). Columns: the hairline, then the
+# The bar's 33 rows, every tile alike (§8; 39 with 5 rows of paper round the line until S114.1: "too tall"):
+#    0 – 3    air (the wallpaper)       29        the hairline
+#    4        the hairline              30 – 31   the shadow (two rows, a pixel further right
+#    5 – 28   the paper: a 20-row line             each)
+#             with 2 rows above and below it  32  air (the clock's finials reach from 1 to 32)
+# (the words on the paper's rows 2–21: Sumi UI 16's line). Columns: the hairline, then the
 # paper; at the right the hairline, then the shadow's column. style.css lays each on as a
 # border-image sliced k_pic() (the corners whole with their brass fittings) over a border of
 # 5 2 4 2 (top right bottom left: the air and the hairline · the hairline and the shadow's
 # column · the hairline, the shadow's two rows and a row of air · the hairline and the paper's
 # first column),
-# the paper's colour and fibres as the background inside. The windows' tops on y 44 (the
+# the paper's colour and fibres as the background inside. The windows' tops on y 38 (the
 # exclusive zone ends on the lower hairline, 8 px of gap under it).
-JIKUSAKI = {"h": 39, "hair_t": 4, "top": 5, "bot": 34, "hair_b": 35}
+JIKUSAKI = {"h": 33, "hair_t": 4, "top": 5, "bot": 28, "hair_b": 29}
 
 def _rgb(h, a=255):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
@@ -238,7 +238,7 @@ def kami_fibre(m, fill, s=1):
     return png(12 * s, 7 * s, _scaled(c, s))
 
 
-def kami_seal(m, d=26, ink=None):
+def kami_seal(m, d=20, ink=None):
     """The seal of the workspace you are on (§4 Stamp): vermilion, round, clean-edged, d px
     across — style.css lays it on the paper centred on the numeral (16 × 16, Black, wholly
     inside it). Its thump as it lands on a new workspace (§11 the stamp): a pixel larger all
@@ -615,10 +615,11 @@ def kakejiku(m, p, lit=False, s=2):
 
 # quick settings (S109.3b, his pick 12 Nov, ref/lantern-rope.gif): a red paper lantern with a yellow bolt
 # hanging from the screen's top edge on a braided red-and-gold cord, no tile — 12 × 12 drawn at 2×, its
-# 24 rows on the bar's 12–35 (its foot on the tiles' lower hairline), the cord 2 px wide on rows 0–11,
-# red and gold every 2 rows. It sways: SWAY's 12 steps (px, kawa-bar cat steps one about every 167 ms),
+# 24 rows on the bar's 9–32 (its foot on the bar's last row, where the scroll's feet and the clock's finials
+# end: the three things that hang; the tiles end on row 29), the cord 2 px wide on rows 0–8, red and gold
+# every 2 rows. It sways: SWAY's 12 steps (px, kawa-bar cat steps one about every 167 ms),
 # the cord a straight line from its knot (fixed, over the lantern at rest) to the lantern's cap, so it
-# leans with it. One strip of 12 frames, 30 × 36 each (the lantern's 24, 2 either side for the sway
+# leans with it. One strip of 12 frames, 30 × 33 each (the lantern's 24, 2 either side for the sway
 # and 1 for the keyline), style.css picks the frame by kawa-bar's class f0 … f11; '#' outline, 'w' the
 # paper, 'y' the bolt, 'g' the caps. It hangs on the wallpaper, any wallpaper (S123.2: measured on the
 # 237 of the pack, a quarter of its edge or more under 3:1 on 63 of them), so a keyline (KEYLINE: the
@@ -651,10 +652,10 @@ SWAY = (0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1)
 
 
 def lantern(m, p, lit=False, s=2):
-    """The lantern's 12 frames side by side (12 × 30 by 36), a PNG; transparent round them."""
+    """The lantern's 12 frames side by side (12 × 30 by 33), a PNG; transparent round them."""
     ink = dict(LANTERN_INK[m], **(LANTERN_LIT[m] if lit else {}))
     art = LANTERN.strip("\n").split("\n")
-    w, h, top = 30, 36, 12
+    w, h, top = 30, 33, 9
     rows = [[(0, 0, 0, 0)] * (w * len(SWAY)) for _ in range(h)]
     for f, d in enumerate(SWAY):
         x0 = f * w + 3 + d
@@ -689,7 +690,7 @@ def ornaments(m, p):
         "kami-fibre.png": kami_fibre(m, fill),
         "kami-tip.png": kami_tip(m, p["surface"]),
         "kami-seal.png": kami_seal(m),
-        "kami-seal-thump.png": kami_seal(m, 28, p["accent_hi"]),
+        "kami-seal-thump.png": kami_seal(m, 22, p["accent_hi"]),
         **{f"sky-{n}.png": sky(m, p, a) for n, a in SKY.items()},
         "kami-scroll.png": kami_knob(m, fill, p),
         # the lock and login screens' scroll (sliced 12 16 12 16), until T20 draws them anew

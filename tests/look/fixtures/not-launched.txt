@@ -204,6 +204,7 @@ kawa-calendar                   a menu: the bar's date (Super+C)
 kawa-cell                       a part of the windows' pictures
 kawa-clipfiles                  files on the clipboard: yazi's Ctrl+C / Ctrl+V
 kawa-config                     a menu: Super+Shift+U, "change the desktop" in Super+U
+kawa-cooler-test                a test run by hand in a terminal: which command darkens the cooler's display
 kawa-crashnote                  at login: says when the desktop crashed (autostart.sh)
 kawa-display                    the outputs' modes, at login
 kawa-downloads                  a menu: the bar's download mark
@@ -234,6 +235,7 @@ kawa-share                      the screen share's chooser
 kawa-shrink                     a menu: Super+Z, yazi's Alt+S
 kawa-sixel                      a part of the windows' pictures
 kawa-state                      the settings' store
+kawa-sun                        a part of the lock and the login screen: the mood by the clock
 kawa-tag                        the bar's workspaces
 kawa-term                       the terminal windows' opener
 kawa-theme                      dark ⇄ light: quick settings' theme
