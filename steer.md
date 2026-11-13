@@ -1751,3 +1751,9 @@ The owner (16:22): "slow down on token usage even MORE". On top of S122.A and S1
 3. Look at images only when a judgement needs it, at the smallest size that shows the thing, and once. Let the measuring scripts sort the shots first so only the failing or borderline ones reach a model.
 4. Keep steering reads to this file's new blocks only. Keep the pulse, rows and commits to a line or two.
 5. If the time ends with the list unfinished, that is accepted (S130's order decides what is done). Report the tokens line as S134.4 says.
+
+## S140
+The owner (19:58): "tell it to run a full ultraview in the very end when I say everything is perfect." Read as Claude Code's ultrareview (the deep, multi-agent code review); check Claude Code's own documentation that day for what it is called, how it is started, what it needs and what it costs, and name the page.
+1. Not now and not on your own decision. It runs once, at the very end: after he has picked the design (S132.5), the other skin is removed, and he says in a numbered block here that everything is perfect.
+2. Then: the full review over the final tree, every finding read by Fable, real ones fixed with a test that fails first, the rest answered in one line each; tests and a short soak again; only then the final ISO of S132.5.
+3. If the review cannot be started from an unattended session, or it bills outside his plan, do not start it: put the exact short thing for him to type, and the cost as the documentation states it, on the first pulse line.
