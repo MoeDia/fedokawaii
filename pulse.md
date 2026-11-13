@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 20:20, S126 to S140 read (round ends Tue 17 Nov 03:00; short sittings, long rests from now). Of his items done: bar (33 rows, light words), no teal or blue for lit or filled, lantern and scroll on any wallpaper, borders one opaque rule, prompt, launcher icons, screensaver = the lock asleep, cooler display fed by the product (his eyes confirm), fetch logo square, boot meter (a real boot's proof later). Open of his items: the launcher (S141: too big, being redesigned), lock-to-desktop, the boot black box, every function clicked. Then: measuring script, clean-up and wallpapers, Firefox, stress, the Minimal skin. No release before he picks.
 
-# Round 29 pulse, Fri 13 Nov 23:25 Dubai
+# Round 29 pulse, Fri 13 Nov 23:30 Dubai
 
 Plan: 40 done, 1 now, 1 owner, 57 todo
 
-- **now** s141: S141: his item 9 is NOT done (he saw the live launcher at 22:29: "too big and ugly for no reason at all"): measure it at 1:1 beside the bar and a menu (size, row, icon, font, padding: what makes it big), then redesign it as one of the family: the bar's text, the spacing scale, icon and name only, as wide and tall as its content needs, no decoration that does nothing; shots 1:1 and 2x, both themes, empty, typed with few results, the longest name; before and after sizes (known from d03's shots: 422 x 306 px at 749,386 (10 rows of 20 px, a heading row with a studded rule, a field row, blank rows between). Next sitting: 1. one 2x crop with a ruler script (rows, paddings); 2. decide the cut (heading and rule out, rows and width to content); 3. build, shoot, measure.)
+- **now** s141: S141: his item 9 is NOT done (he saw the live launcher at 22:29: "too big and ugly for no reason at all"): measure it at 1:1 beside the bar and a menu (size, row, icon, font, padding: what makes it big), then redesign it as one of the family: the bar's text, the spacing scale, icon and name only, as wide and tall as its content needs, no decoration that does nothing; shots 1:1 and 2x, both themes, empty, typed with few results, the longest name; before and after sizes (MEASURED (d03's live shots, kawa-panel's constants): 422 x 306 px; always ten rows of 20 px (LAUNCH_ROWS = 10) whatever is found, a heading row with its studded rule, the field, blank rows between; words Sumi UI 14 in 20 px rows, icons 16 px. What makes it big: the fixed ten rows and the heading, not the font. DECIDED for the next sitting (bin/kawa-panel, the launcher's layout near line 1378, LAUNCH_ROWS): 1. no heading and no rule: the field is its first row; 2. as many rows as it finds, eight at most, the panel as tall as that; 3. as wide as the longest name shown needs plus the scale's padding, never under the field's comfortable width; then shots 1:1 and 2x in both themes (empty, typed, the longest name), sizes here, the menus area green.)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
@@ -76,6 +76,8 @@ Plan: 40 done, 1 now, 1 owner, 57 todo
 ## Last commits
 
 ```
+09ead1ff Fri 23:28 r29: s141: the launcher measured, the cut decided for the next sitting
+6bf9e5d8 Fri 23:26 r29: S141 to S144 in the plan; the launcher reopened (s141 now)
 49a06338 Fri 21:37 r29: i06b: the animation regress started; what to read is on the row
 9d8e4fe0 Fri 21:35 r29: s126 done (one font rule on the bar, fixed-width digits measured); i06b now
 0b2afe43 Fri 20:20 r29: S126 to S140 in the plan; short sittings from here
@@ -89,8 +91,6 @@ b99a4eaf Fri 17:50 bar: shorter and lighter (S114.1): 33 rows for 39, tiles 26 p
 8739f750 Fri 17:31 the surface registry (docs/surfaces.tsv) and its shooter; keep's run-once helpers marked by a variable (the dependency check read the flag as a program)
 0734e5bb Fri 17:17 r29: the plan's times put right (I had estimated them; the commits' own times stand now)
 b34c74e7 Fri 17:17 session: a helper that ends cleanly while the session runs comes back (the terminal server after a pkill)
-80f76a95 Fri 17:10 no blue for what is lit or filled: bar tiles lit in the vermilion for words, the light theme's meters gold
-fd600ff8 Fri 17:04 one source of colour, held by a test; the play world's splash on the palette
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
