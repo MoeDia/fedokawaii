@@ -238,7 +238,7 @@ screen and the bar's paper share one rhythm.
 | quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
 | stamp | 26 Ø | — | the workspace's vermilion seal on the bar (an emblem), its numeral 16 × 16 inside (thump 28) |
-| app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row |
+| app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row; one of ours (a character of the icon font) in the row's own ink — `muted` at rest, the select ink under the cursor, as quick settings' rows (S114.9: until 13 Nov 2026 every one was vermilion, the one loud column among the menus) |
 | bar | 33 | — | 4 air, hairline, 24 paper, hairline, 2 shadow, 1 air (the clock's finials: rows 1–32) (§8) |
 | window gap | 8 | 1 | 8 px between hairlines: window and window, window and the screen's edge, the bar and a window (the windows' tops on y 38) |
 

@@ -3674,7 +3674,9 @@ def main(argv):
             ix, iy = it.x + GLYPH_X, it.y + (it.h - APP_ICON) // 2
             pic_ = ic["calc"] if it.app is None else it.app.pic
             if isinstance(pic_, str):             # (one of ours: a character of the icon font)
-                glyph(cr, it.x + GLYPH_X, ty, pic_, lk["glyph"] if lk["edge"] else "accent_text")
+                # (the row's own ink, as quick settings' rows: a column of vermilion icons was the one loud thing
+                # among the menus — S114.9, S114.4; the row under the cursor carries the vermilion)
+                glyph(cr, it.x + GLYPH_X, ty, pic_, lk["glyph"])
             else:
                 Gdk.cairo_set_source_pixbuf(cr, pic_, ix, iy)
                 cr.paint()
