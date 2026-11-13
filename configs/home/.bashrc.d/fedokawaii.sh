@@ -78,26 +78,24 @@ __kawa_glass() {
 unset -f __kawa_glass
 
 # ── prompt ──────────────────────────────────────────────────────────────────
-# Two lines joined by a bevelled gold corner (the owner, S109.4, 12 Nov; ref/prompt-bevel.png):
+# Two lines joined by a gold corner (the owner, S109.4, 12 Nov; made plain and small, S124, 13 Nov):
 #
-#   ┏ repos/fedokawaii  on main +2 ~1          the folder above and the folder, the branch
-#   ┗ $ git status                             the symbol and what you type
+#   ┌ repos/fedokawaii  on main +2 ~1          the folder above and the folder, the branch
+#   └ $ git status                             the symbol and what you type
 #
-#   the corner  a sixel image in foot (tools/build-prompt-corner.py → prompt-corner.sh): a 2 px
-#               gold stroke, highlight outside, shadow inside, over the first two cells of both
-#               rows; its bottom arm on the symbol's middle, 8 px before it
+#   the corner  ┌ over └ in the gold (the palette's yellow, 3: C_GOLD in both themes), 1 px like the symbol's strokes: the terminal's own box drawing, one cell each, drawn by
+#               foot to the cell's edges, so the two join at every font size and window width
 #   folder      the one you are in, after the one above it (~ at home, / at the root), the ink
 #   branch      "on" in the muted ink, the branch in the accent's words ink (26), bold; then the
 #               counts in muted: +staged ~changed ?untracked (each only when not 0)
 #   then        the code when the command failed (the accent), the time when it took 3 s or
 #               more and "jobs 1" while a program waits in the background (muted)
-#   symbol      $ for you, # for root (by itself: EUID) — 7 × 10 and 8 × 8 drawn 2× (art/icons.txt
-#               @prompt-user, @prompt-root), in the accent (16)
+#   symbol      $ for you, # for root (by itself: EUID): small, one cell, on the baseline, no taller
+#               than the lowercase letters (art/icons.txt @prompt-user, @prompt-root), in the accent (16)
 # Two spaces between the parts. A narrow window gives up the time, then the jobs, then the
 # counts, then the branch, then the folder above, then the folder's end. The lines stay the
-# same once their command has run (the corner drawn again), so the history reads as a column
+# same once their command has run, so the history reads as a column
 # of them. On a text console (no foot) the same words, no corner, '$'/'#', red the only colour;
-# under herdr (in foot, no sixel) the symbols without the corner.
 # Cost: pure bash outside git repositories (one git call inside); the timer is stamped by PS0
 # without a fork. A blank line separates each command's output from the next.
 __kawa_in_git() {                              # pure bash: no fork outside repositories
@@ -125,23 +123,21 @@ __kawa_git() {
   return 0
 }
 
-# the symbols and inks: the desktop's pixel symbols and the theme's colours in foot (a symbol
-# is two columns of ink: each carries a space for its second half), the corner a sixel image
-# by theme (chosen at each prompt: a theme switched since is followed) and by user; plain
+# the symbols and inks: the desktop's pixel symbols and the theme's colours in foot (the prompt's
+# symbol is one cell, the corner the terminal's own box drawing); plain
 # text and the console's 16 colours elsewhere. Colours are raw escapes in \001…\002 (readline:
 # zero width); the lines are kept in $__kawa_line and PS1 only *refers* to it, so a folder or
 # a branch named like $(command) is printed, never run.
-__kawa_who=USER __i_sym='$'; ((EUID)) || __kawa_who=ROOT __i_sym='#'
+__i_sym='$'; ((EUID)) || __i_sym='#'
 __kawa_cfg=${BASH_SOURCE[0]%/*}/../.config/fedokawaii
 __kawa_corner=0
 if [[ $TERM == foot* || -n $HERDR_ENV ]]; then   # herdr (Agents) runs inside foot: TERM xterm-256color
   # shellcheck source=/dev/null
   . "$__kawa_cfg"/icons.sh
-  if ((EUID)); then __i_sym="$ICON_PROMPT_USER "; else __i_sym="$ICON_PROMPT_ROOT "; fi
+  if ((EUID)); then __i_sym=$ICON_PROMPT_USER; else __i_sym=$ICON_PROMPT_ROOT; fi
   __c_a=$'\001\e[38;5;26m\002' __c_q=$'\001\e[39m\002' __c_m=$'\001\e[38;5;21m\002'
-  __c_b=$'\001\e[1;38;5;26m\002' __c_s=$'\001\e[38;5;16m\002'
-  # shellcheck source=/dev/null
-  [[ -z $HERDR_ENV ]] && . "$__kawa_cfg"/prompt-corner.sh 2>/dev/null && __kawa_corner=2
+  __c_b=$'\001\e[1;38;5;26m\002' __c_s=$'\001\e[38;5;16m\002' __c_g=$'\001\e[33m\002'
+  __kawa_corner=2
 else
   __c_a=$'\001\e[31m\002' __c_q=$'\001\e[37m\002' __c_m=$__c_q __c_b=$'\001\e[1;31m\002' __c_s=$__c_a
 fi
@@ -184,23 +180,15 @@ __kawa_layout() {
   ((fixed + aw + pw + bw + dw + cw + tw + jw > c)) && above='' aw=0
   while ((fixed + pw + bw + dw + cw + tw + jw > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
   __kawa_l1w=$((fixed + aw + pw + bw + dw + cw + tw + jw))
-  local pad=''; ((__kawa_corner)) && pad='  '
-  __kawa_line="$pad$__c_q$above$place"
+  local top='' bottom=''; ((__kawa_corner)) && top="$__c_g┌ " bottom="$__c_g└ "
+  __kawa_line="$top$__c_q$above$place"
   [[ -n $br ]] && __kawa_line+="  $__c_m""on $__c_b$br$__c_off"
   [[ -n $dirty ]] && __kawa_line+=" $__c_m$dirty"
   [[ -n $code ]] && __kawa_line+="  $__c_a$code"
   [[ -n $took$jobs ]] && __kawa_line+="$__c_m"
   [[ -n $took ]] && __kawa_line+="  $took"
   [[ -n $jobs ]] && __kawa_line+="  $jobs"
-  # the second line: the symbol, then the corner drawn over both rows' first two cells, which
-  # already hold their spaces (text printed over an image would cut it): the cursor saved,
-  # one row up, the image, the cursor back
-  __kawa_line+="$__c_off"$'\n'"$pad$__c_s$__i_sym$__c_off "
-  if ((__kawa_corner)); then
-    local img=KAWA_CORNER_DARK_$__kawa_who
-    [[ $__kawa_cfg/current -ef $__kawa_cfg/themes/light ]] && img=KAWA_CORNER_LIGHT_$__kawa_who
-    __kawa_line+=$'\001\e7\e[A\r'"${!img}"$'\e8\002'
-  fi
+  __kawa_line+="$__c_off"$'\n'"$bottom$__c_s$__i_sym$__c_off "
   return 0
 }
 

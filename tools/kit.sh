@@ -131,7 +131,7 @@ if ((repo_art)); then
   for f in "$HOME/.local/share/fonts"/*; do [[ ${f##*/} == Sumi@(Icons|UI16)* ]] || ln -s "$f" "$h/.local/share/fonts/"; done
   cp "$repo"/configs/home/.local/share/fonts/Sumi{Icons,UI16}*.ttf "$h/.local/share/fonts/"
   cp "$repo/configs/home/.config/fedokawaii/icons.sh" "$h/.config/fedokawaii/icons.sh"
-  cp "$repo/configs/home/.config/fedokawaii/screen.sh" "$repo/configs/home/.config/fedokawaii/width.sh" "$repo/configs/home/.config/fedokawaii/panel-art.txt" "$repo/configs/home/.config/fedokawaii/prompt-corner.sh" "$h/.config/fedokawaii/"
+  cp "$repo/configs/home/.config/fedokawaii/screen.sh" "$repo/configs/home/.config/fedokawaii/width.sh" "$repo/configs/home/.config/fedokawaii/panel-art.txt" "$h/.config/fedokawaii/"
   mkdir -p "$h/.bashrc.d" && cp "$repo/configs/home/.bashrc.d/fedokawaii.sh" "$h/.bashrc.d/"
   # (fzf.opts as theme.sh writes it: its prompt's chevron filled in)
   sed -e "s|@ICON_CHEVRON_RIGHT@|$(. "$repo/configs/home/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_CHEVRON_RIGHT")|g" \

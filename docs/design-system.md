@@ -595,13 +595,13 @@ content, inside its margin of one cell:
   1: the folder (the one above it too) in the ink, then `on` (`muted`, foot's 21) and the branch bold in foot's 26
   (`text_on_select`, the vermilion made words: 8.9 and 7.1 : 1), the counts `+staged ~changed ?untracked` in `muted`,
   a failure's code in 26, the time of a command of 3 s or more and the background jobs in `muted`. Line 2: the
-  symbol, `$` for a user and `#` for root (by itself, EUID), 7 × 10 and 8 × 8 drawn 2× (`art/icons.txt`
-  @prompt-user, @prompt-root: two cells, the line's middle) in the accent (foot's 16), a space, what you type. The
-  corner takes both rows' first two cells: a sixel image (`tools/build-prompt-corner.py`; a glyph has one colour), a
-  2 px stroke (dark `e2b540`, light `b08a3a`), a 1 px highlight outside (`fbe6a0` / `e8c870`), a 1 px shadow inside
-  (`7a5a20` / `4a3612`); its top arm on row 1's capitals (rows 4–7), its bottom arm on the symbol's middle (rows
-  28–31 of the 40), each arm stopping 8 px before the symbol; drawn once both rows hold their text (text printed
-  over an image cuts it), the cursor saved and put back. Two spaces between the parts. A text console: no corner,
+  symbol, `$` for a user and `#` for root (by itself, EUID): small, one cell, 5 × 9 and 5 × 7 px on the baseline, no
+  taller than the lowercase letters (9 px), 1 px strokes (`art/icons.txt` @prompt-user, @prompt-root) in the accent
+  (foot's 16), a space, what you type. The corner is `┌` over `└`, the first cell of each row, then a space: the
+  terminal's own box drawing (foot draws it to the cell's edges: the two join at every font size and width), 1 px,
+  in the gold (the palette's yellow, 3: `C_GOLD`, dark `e2b540`, light `986f2d`). S124 (13 Nov 2026) replaced the
+  2× symbols and the bevelled sixel corner (highlight and shadow given up: it broke on the first prompt and lost its
+  lower arm in the history). Two spaces between the parts. A text console: no corner,
   `$`/`#`, red the accent, white the rest; herdr (no sixel): the symbols, no corner. A narrow window gives up the
   time, the jobs, the counts, the branch, the folder above, then the folder's end (`configs/home/.bashrc.d/` draws it).
 

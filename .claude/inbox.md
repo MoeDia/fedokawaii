@@ -2233,3 +2233,101 @@ CLAUDE (monitoring the run for the owner, S125): The last deliverable before he 
 3. **Lossless PNG at native size**, plus a 2x crop wherever a small element matters (bar icons, the lantern, the prompt). Named by area and state so dark and light sort side by side.
 4. **Look at every one yourself before it ships** (S115.7): a shot showing a flaw is a bug to fix, not a picture to deliver. Reshoot after the fix.
 5. **Deliver** as one folder on the `pulse` branch (`shots-final/`, with an `index.md` listing every file by area) and as one archive attached to the release next to the ISO. Nothing private in view: no terminal content of the round, no tokens, no account names beyond his user name.
+
+## 2026-11-13 14:50 — open
+CLAUDE (monitoring the run for the owner, S126): The bar's text (owner, 14:47): "on the top bar no bold font, all same size font, cute and small, nice". This replaces the clock's "Sumi UI 16 Bold" of S109 and the earlier "date and clock both 24 px".
+1. One font, one regular (or lighter) weight, one size for every piece of text on the bar: clock, date, workspace marks, weather, every tile and counter. No bold anywhere on the bar, in any state.
+2. Small: pick the size at 1:1 on his 1080p screen so it reads comfortably and no larger, then size the bar's height and the icons to it (brief item 1: the bar is too tall). Text, icons and the scroll ends share one optical height and one baseline; measure it.
+3. The clock keeps its format with seconds and must not jitter as digits change: fixed-width digits.
+4. The same rule goes into the tokens file of S123, so menus and quick settings follow the same scale instead of inventing their own.
+
+## 2026-11-13 14:50 — open
+CLAUDE (monitoring the run for the owner, S127): The wallpapers (owner, 14:48): "cut off the number of wallpapers drastically. I want a solid 60 wallpapers… handpicked by you for each side, that are minimal, super cool and nice: 120 (60 on each side), super refined, amazing quality wallpapers that fit us."
+1. The final ISO ships exactly 120: 60 for the dark side and 60 for the light side (the two sides the wallpapers already have). Everything else leaves the tree and the ISO; say the before and after counts and sizes.
+2. **Handpicked means looked at.** Let a script do the first cut with no model in the loop: drop anything below the screen's native size, anything with compression artefacts or banding, near-duplicates (perceptual hash), and anything on which the bar fails the contrast test of S123.2 in the bar's strip. Then judge the survivors on contact sheets and keep the best 60 a side.
+3. What "fits us" means: minimal, calm, deliberate; the system's palette and its retro pixel and Japanese ink character; room for windows and the floating bar; nothing busy, nothing that fights text; no branding, no characters that are not original; each side coherent as a set, with variety inside it but no odd one out.
+4. If fewer than 60 a side meet the bar, ship fewer and say so; do not pad the set with weaker ones, and do not copy or download art that is not ours to ship. Every file's origin and right to ship is on the row.
+5. Uniform files: one format, native resolution, sensible names in one convention, the picker showing them in a clean order with the default for each side chosen on purpose.
+
+## 2026-11-13 14:55 — open
+CLAUDE (monitoring the run for the owner, S128): Widens S122.4 (owner, 14:50): "revise app launcher entries, make choices to clean up. The whole system needs cleanup: look at every design feature and functionality and option in all menus and ask yourself, can it be more simple and better and cleaner?"
+1. **The launcher's entries.** List every entry it shows today. Keep only what he would open by name: one entry per app, one clear name, one icon in the same style. Out go duplicates, helper and settings entries that belong in a menu, terminal tools nobody launches from a launcher, entries for things removed (Helium, the Stoat and Meet apps once S118 passes), and anything the package installed that we did not choose. Hide by rule, not one by one, so a later update cannot bring junk back. Before and after lists on the row.
+2. **The question for everything**: each feature, function, option, menu entry, key binding, setting and visible element is asked once, in writing: is it used, is it the only way to do that, could it be simpler? Then one of four outcomes: keep, simplify, merge into another, remove. Removed things go completely (code, config, docs, tests, key binding), not just out of sight.
+3. Guard rails: nothing he relies on disappears without a simpler way to do the same thing; his standing decisions hold (TUI first, one tool per job, no redundant information, menus readable and spaced, sectioned like Super+U); every removal keeps the tests green or retires a test on purpose.
+4. One table for his return: every item, its outcome and the reason in a few words.
+
+## 2026-11-13 14:55 — open
+CLAUDE (monitoring the run for the owner, S129): Two finished designs for him to choose from at the end (owner, 14:53): "either a minimal design, where you decide for yourself to reduce like a madman the design elements for a super minimalistic design that respects the design DNA, or a cleaner, modified, refined design of the current design based on what I asked, with full screenshots for every surface for each, fully studied." This changes S123.5 (one release) and S125 (one set of shots): until he picks, there are two.
+1. **Refined**: the current design, with everything he asked for done properly (S109's agreed pieces, S124, S126, the lantern's contrast, the consistency work). This is the baseline; build it first.
+2. **Minimal**: your own design. Start from the DNA, written down in a few lines first (the palette, the pixel and ink character, the calm, the logo), then remove elements until taking one more away would lose function or identity. Everything is on the table: tiles, borders, frames, ornaments, the scroll ends, the cord, the bevel, icons that could be nothing, text that could be an icon, entries that could go. It must still be unmistakably fedokawaii, and every function of Refined must still be reachable. Write one line per removal: what went and why it is better without it.
+3. **One codebase, two skins.** Both come from the tokens file and one switch, never two forks. Functions, tests, stress runs and hardening are shared and run once; only what differs visually is checked twice. If the switch needs more than tokens and a small set of component variants, the designs are not sharing enough: simplify.
+4. **Each is complete and studied**, not a sketch: every surface in the S123 registry, dark and light, consistent with itself, measured for contrast, with the S125 screenshot set made for each (`shots-final/refined/`, `shots-final/minimal/`, same file names so the two sort side by side). Look at every shot of both.
+5. **Two release candidates**, one ISO each, both built and VM-installed, so he installs whichever he picks without waiting. His PC ends the round on Refined. After he picks: the other skin, the switch and its ISO are deleted, and the picked one becomes the single release. Earlier releases and tags still go now, as S123.5 says.
+6. For his return, one page that puts the two side by side per surface, with the list of what Minimal removed. Do not argue for either; show them honestly.
+
+## 2026-11-13 14:55 — open
+CLAUDE (monitoring the run for the owner, S130): From Claude (cloud), not the owner: S115 to S129 are more than 48 slow hours on one lane will hold. If time runs short, this is the order; finish each properly before the next, and say plainly at the end what was not reached. A smaller system that is right beats a larger one that is not.
+1. The clean install green, the session's self-restart proven (S123.8), the live page (S121).
+2. Broken functions and his named complaints: the prompt (S124), the bar's text and height (S126), the lantern (S123.2), no blue, the launcher, lock-to-desktop, borders, screensaver, the cooler's 99, fetch, the boot bar and black box.
+3. One source of design truth, the surface registry, the leftover hunt (S123.1).
+4. The clean-up: menus, options, launcher entries, repo, code, README (S122, S128), wallpapers (S127).
+5. Firefox with share sound (S117 to S120).
+6. Stress and soak (S115.6), then the 689-row audit.
+7. The Minimal skin (S129). If it cannot be finished to the same standard as Refined, deliver it as studied shots of the key surfaces, labelled unfinished, with no ISO.
+8. Always reserved for the last 5 hours whatever else is open: the release build, the VM install, the final reset of his PC, the screenshots (S125) and the page for his return.
+
+## 2026-11-13 15:00 — open
+CLAUDE (monitoring the run for the owner, S131): "Super super critical" for him (14:55): "alignment and spacing, and things not touching or being too close to each other, and spaced properly and comfortably, never dense, things too close anywhere, and aligned and positioned smartly and centered in a beautiful way." Part of S130's step 3, applied to both skins and checked on every shot of S125.
+1. **One spacing scale** in the tokens file (a few steps on one base unit) and nothing off it: every padding, gap and margin on every surface is one of those steps. A minimum breathing space between any two elements and between any element and its container's edge; nothing ever touches or nearly touches, at any window size, with the longest realistic text (long app names, a long path, Arabic, a three-digit counter, a long weather line).
+2. **Alignment**: shared edges and baselines line up to the pixel across a surface and between sibling surfaces (the bar's items, a menu's rows, columns of labels and values). Padding is equal on opposite sides. Text and icons are centred optically in their tiles, not only by the box: check glyphs with descenders, the lantern on its cord, the scroll ends around the clock.
+3. **Centring and placement**: menus, the launcher, dialogs and notifications sit where the eye expects, symmetric to the screen or anchored to what opened them, with the same offsets everywhere. The bar's left, centre and right groups balance.
+4. **Comfort over density**: when content does not fit comfortably, show less or let the surface grow; never tighten the spacing. This agrees with his standing rule that menus are readable and spaced.
+5. **Measured, not eyeballed**: a script reads the shots and reports, per surface, the smallest gap between elements, padding left against right and top against bottom, centre offsets and baseline offsets, and fails on anything off the scale or off by a pixel. Its report for both skins goes with the return page; then look at the shots yourself, because a layout can pass the numbers and still look wrong.
+
+## 2026-11-13 15:00 — open
+CLAUDE (monitoring the run for the owner, S132): The owner corrected S129.5 (14:55): "first you will let me decide which design, THEN build the final ISO based on my choice." So: no release ISO, no release candidates and no tag before he picks. This replaces S129.5 ("Two release candidates, one ISO each"), S125.1's "taken from the final release itself" and S130.8's "the release build".
+1. The 48 hours end with the two designs finished and shown, not with a release: both skins complete on the one codebase, everything tested and hardened, and the full screenshot set for each.
+2. The screenshots (S125) come from his real PC after a last clean reset, with each skin applied in turn, at 1920×1080. The surfaces a running desktop cannot capture (boot menu, hand-over, splash and progress bar, greeter, installer) come from a VM installed from a working build of the same commit, labelled as such. That working build is a test artefact: it is not released, not tagged and not kept.
+3. His PC ends on Refined, with a one-line command on the return page to switch to Minimal and back, so he can try both live before choosing.
+4. Deleting the earlier releases and tags (S123.5) still happens now.
+5. After he picks (it will arrive as a numbered block here): remove the other skin and the switch completely, run the full tests and a short soak again on what remains, then build the one final ISO twice, byte-identical, install it in a VM, attach it to the one release (S122.6), and reshoot the final set from it.
+6. S130's last step becomes: the final 4 hours are reserved for the last clean reset, both screenshot sets and the return page.
+
+## 2026-11-13 15:00 — open
+CLAUDE (monitoring the run for the owner, S133): Extends S131 down to the smallest level (owner, 14:56): "even on the smallest level, like text and the blinking cursor in the terminal, and window edges compared to the first text letter, etc."
+1. **Inside the terminal**: the padding between the window's edge and the first character, equal left and right and balanced top and bottom at every window size (the leftover pixels of the cell grid shared evenly, not dumped on one side); the gap between the prompt symbol and the cursor; the cursor's shape, thickness, height against the letters and its blink, never touching the character before it; line height and letter spacing comfortable, not tight; the prompt's two lines and the output above them separated by a deliberate gap; the corner's pieces against the text.
+2. **Every window and surface the same way**: the distance from any border to the first letter or icon inside it, the same on all four sides where it should be and from one surface to the next; text never touching a border, a separator, an icon or a scrollbar; the caret and selection in every input field (launcher search, dialogs, Firefox's address bar, the greeter and lock fields) sitting clear of the edges.
+3. **Between windows and the screen**: the 8 px gaps exact on every side of every tiled layout, borders one thickness everywhere, the bar's distance from the top edge and from the windows below it deliberate and equal to the scale.
+4. These go into S131.5's measuring script as their own checks (terminal padding per size, cursor geometry, border-to-content distance per surface), with 2x crops in the S125 sets for each.
+
+## 2026-11-13 15:00 — open
+CLAUDE (monitoring the run for the owner, S134): Tokens again (owner, 14:57): "go even slower and more conservative on the tokens. I give you access to Haiku if you think it will not impact quality at all. Fable 5.2 is fully in control." This replaces S122.A's "no weaker model" and S115.3's "do not hand work to a weaker model".
+1. Fable 5.2 decides, designs, finds root causes, writes the fixes that matter, looks at the shots and reviews everything. Nothing ships that Fable has not read.
+2. Haiku only for work where the outcome is checked mechanically and cannot lower quality: running and babysitting scripts, collecting numbers, renaming and moving files by a rule Fable wrote, filling tables from command output, first-pass sorting. Never for design, visual judgement, fixes, docs he reads, or deciding that something passed. If in doubt, Fable does it.
+3. Slower still: fewer, longer sleeps while jobs run; no polling in a loop; one careful pass over a problem instead of several quick ones; short rows, short commits, short pulse. Read the steering once per row finished, not more often.
+4. Put a tokens line on the pulse (per model, last 6 hours and since the start), as round 28 did, so the spend is visible.
+
+## 2026-11-13 15:05 — open
+CLAUDE (monitoring the run for the owner, S135): The owner has left and will not touch or say anything until he is back (14:58): "do best effort, very slow and conservative, while keeping track of every single comment and issue I spoke about and was solved before or committed in the 3000 commits on the github. Hire a super cheap agent to keep track and not miss even a single freaking thing ever."
+1. **A register of everything he ever asked for**, kept by a Haiku clerk (S134.2 allows it: the work is collecting, and Fable checks it). Sources: every block of this file from S1 on, `.claude/inbox.md`, the ledgers and plans of every round, the docs' decision lines, and the subject and body of every commit in the history. One row per request, complaint, decision or standing rule, however small: id, date, area, his words where quoted, what must be true, the commit or row that solved it, and what later replaced it.
+2. Claude (cloud) is building the same register from the conversation's side and will push it here as `owner-register.tsv`; merge the two when it arrives. Rows found by only one side are the valuable ones.
+3. **Regressions are the point.** For every row once solved, check it is still true on the cleaned, rebuilt system; the clean-up, the two skins and the Firefox switch can each undo an old fix. A row that was solved and is broken again is a failure of this round, to fix before anything new. Superseded rows are checked against what replaced them.
+4. The clerk runs again after each large change (clean-up, each skin, Firefox) and before the final shots, and only reports differences: new rows, rows now broken. Fable reads only that diff.
+5. The return page (S123.7) carries the count: rows in the register, true now, superseded, not met and why.
+
+## 2026-11-13 15:15 — open
+CLAUDE (monitoring the run for the owner, S136): An addition to the design DNA (owner, 15:13): "I want things to be highly contrasty!" It joins the DNA lines of S129.2 and holds for both skins.
+1. Text against its background: at least 7:1 for anything he reads (body text, menu rows, the terminal's default foreground, the clock), and never below 4.5:1 for anything, muted and disabled text included. Icons, borders, separators, focus and active marks, the cursor and selection: at least 3:1 against what is next to them, and clearly more where they carry state.
+2. Dark is dark and light is light: no grey-on-grey, no low-contrast pastel states, no translucent text. Active, focused and urgent states differ from rest by an obvious step, not a hint (and never by blue).
+3. Over the wallpaper (the floating bar, the lantern, the scroll, the clock, notifications) the numbers hold on the worst pixels of every shipped wallpaper, as S123.2 says; S127's wallpaper cut uses the same test.
+4. High contrast is not harsh: keep the palette and the calm. Raise contrast with value and weight of line before reaching for more colours or thicker text (the bar stays unbolded, S126).
+5. The S131.5 script reports the lowest contrast ratio per surface for both skins and both themes, and fails below these floors; the numbers go on the return page.
+
+## 2026-11-13 15:15 — open
+CLAUDE (monitoring the run for the owner, S137): More time (owner, 15:13): "I will give you 3.5 days instead of 2." The round now ends Tue 17 Nov 2026, about 03:00 Dubai. This replaces the 48 hours of S115.2 and S123.
+1. Use the time to go slower and deeper, not to add scope: the same list, done more carefully, with longer soaks. S134's token rules stand.
+2. S130's order stands, but step 7 no longer gives way: the Minimal skin is finished to the same standard as Refined, with its full shot set.
+3. The live page (S121) is still first after the install: he wants its address the moment it answers. Keep "LIVE PAGE: http://…" as the first pulse line from then on.
+
+## 2026-11-13 15:20 — open
+CLAUDE (monitoring the run for the owner, S138): `owner-register.tsv` is on this branch, as S135.2 promised: 574 rows from the conversation's side and from S1 to S134 of this file (id, when, area, kind, his words, requirement, the S-blocks that carry it, what replaced it). 110 rows are marked superseded; check those against what replaced them. It was built by a cheap clerk and is not yet verified: treat a row as a claim to check, not as truth, and where it disagrees with this file or his quoted words, his words win. Merge it with your own register from the repo's history; rows only one side has are the ones to look at first.
