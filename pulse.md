@@ -1,10 +1,10 @@
 ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
 
-# Round 29 pulse, Fri 13 Nov 13:25 Dubai
+# Round 29 pulse, Fri 13 Nov 13:30 Dubai
 
-Plan: 6 done, 1 now, 44 todo
+Plan: 7 done, 1 now, 43 todo
 
-- **now** z06: remove everything fedokawaii installed system-wide (/usr/local, /etc, units, plymouth, greeter, GRUB theme, packages it added), after z04 (13:35: inventory in ~/.local/share/r29/z06/ (unowned.txt: 2419 system files no package owns); the list is ready as z06/z06-system.sh (logs to z06/removed.txt; a copy of /var/lib/fedokawaii stays in z06/). Goes: /usr/local bin, lib/fedokawaii*, wlroots, widevine, fonts, share; our units, drop-ins and masks; /etc/fedokawaii and every fedokawaii-/kawa- file in /etc; /var/lib/fedokawaii*; the Sumi icon themes, the plymouth theme, root's prompt block. Decided: the packages stay (each was replaced by its Fedora 45 build at 12:55 and holds only rpm's files); kept until setup writes them whole again, then compared in z08: fstab, /etc/default/grub, /etc/kernel/cmdline, /boot/grub2 with the sumi menu theme, snapper, zram, the repo files, firewalld, NetworkManager (the PC must boot and reach the network unattended); never: ollama, the asobi user and /home/asobi (Steam), /etc/ssh. WAITING FOR THE OWNER: the permission check refused the run ("Irreversible Local Destruction"); he approves it in /permissions, then: sudo -n bash /home/dia/.local/share/r29/z06/z06-system.sh. z07 after it: setup from ~/dojo/fedokawaii as iso/screens/post.sh prepares it (toolkit in /usr/local/lib/fedokawaii, phase 1, the resume unit))
+- **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version
 
 ## Audit (r29-audit.tsv)
 
@@ -36,10 +36,12 @@ Plan: 6 done, 1 now, 44 todo
 - z04 (Fri 13 Nov 12:31): the owner gave root in the session (12:30: a test PC, no data critical); used per command, never written to the tree, the ledger or the pulse; no standing sudo rule; snapper pair before any change: root #441, home #246 ("r29 before the clean slate")
 - z04b (Fri 13 Nov 12:57): Fedora 45 since the boot of 12:55 (VERSION_ID=45, kernel 7.3.3-300.fc45): the offline transaction ran 3872 steps and ended "Transaction complete", 0 failed units, 1942 fc45 packages, 11 fc44 left (to look at in z06); tty1 logged dia in and r29-continue reopened the session; greetd stays disabled until z07 ends. Never in z05/z06: his files, Steam, ~/blasphemous-save-backup-20261022, ~/.config/fedokawaii/secrets.sh, browser profiles, ~/.local/share/r29, ~/dojo, /usr/local/lib/ollama, /usr/local/bin/ollama, /etc/fstab, GRUB/snapper/zram/dnf repo files (setup rewrites those); sudo is passwordless through /etc/sudoers.d/r29-round; undo: ~/fedokawaii-r29-backup-20261113/UNDO.md
 - z05 (Fri 13 Nov 13:20): ~/.local/share/r29/z05/z05-home.sh ran after the owner approved it: 301 paths removed, 0 refused (the list with sizes: z05/removed.txt). Left in ~: secrets.sh alone in ~/.config/fedokawaii, the browser profiles, gh, git, libvirt, his own tools (opencode, uncork, qBittorrent, agy, getit, httpx, game-shelf), Steam, his podman images (uncork-wine, py315, the fedora bases), ~/.local/share/fedokawaii/models (a 12 GB gguf the repo does not name), the round caches in ~/.cache, the r29 units; ~/.local/src and ~/.local/lib/fedokawaii are gone
+- z06 (Fri 13 Nov 13:40): z06/z06-system.sh ran as root after the owner approved it: 118 paths removed, 0 refused (z06/removed.txt; a copy of the old /var/lib/fedokawaii in z06/var-lib-fedokawaii.before). /usr/local/bin holds ollama only; no fedokawaii or kawa file left in /etc units, /usr/local/lib, /usr/share/icons, plymouth; the network is up, 0 failed units. Decided: the packages stay (each replaced by its Fedora 45 build at 12:55, only rpm's files); kept until setup writes them whole again, compared in z08: fstab (with the updater's subvolume fk at /var/lib/fedokawaii/update, emptied), /etc/default/grub, /etc/kernel/cmdline, /boot/grub2 with the sumi menu theme, snapper, zram, the repo files, firewalld, NetworkManager; never: ollama, the asobi user and /home/asobi (Steam), /etc/ssh
 
 ## Last commits
 
 ```
+c6eead32 Fri 13:28 r29: z06 done (118 system paths of ours out); z07 now
 9bbd92a7 Fri 13:05 r29: z06: the system clean-up list is ready; its run waits for the owner's approval
 694af352 Fri 13:03 r29: z05 done (301 paths of ours out of the home); z06 now
 5d7bfa3f Fri 13:00 r29: z05: the home clean-up list is ready; its run waits for the owner's approval
@@ -54,7 +56,6 @@ ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the mana
 db29d992 Fri 12:17 r29: z02 started: live bin/ equals HEAD, 3 October strays; i11 first finding (the saver's source is from 6 Nov)
 23834865 Fri 12:16 r29: z01 round 29 opened: the brief, the 689-row checklist, the plan, CLAUDE.md's Round 29
 d64de8e5 Fri 05:42 r28: ROUND 28 CLOSED (Fri 13 Nov 05:42): s66d teardown, s112e, s113c done; tools/run deleted
-af6a2657 Fri 05:38 r28: s112d done (UNDO S112 on the pulse: config/toolkit tarballs, snapper undochange 418/237); s66d now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
