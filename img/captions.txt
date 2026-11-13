@@ -1,0 +1,2 @@
+p00-before-dark.jpg the prompt before (live, 2x): the 2x $ and the bevelled corner, missing on the first prompt and cut in the history
+p00-after-both.jpg the prompt after (live, 1:1, dark and light): the small $ and #, the 1 px gold corner from the terminal itself
