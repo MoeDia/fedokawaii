@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 17:55: built clean, verify red only on his damaged video (Death Note 05). Done today: auto-return after a boot; the prompt (small $, plain corner); the bar shorter and lighter (33 rows for 39, light words: i01 sheets); the lantern and the scroll hold on any wallpaper (measured on all 237); no teal or blue for what is lit or filled; one palette held by a test; the terminal server comes back after a kill; red tests green; repo 1809 to 1596 files, README one screen. Now: the surface registry, then the rest of his 15 items.
 
-# Round 29 pulse, Fri 13 Nov 18:05 Dubai
+# Round 29 pulse, Fri 13 Nov 18:10 Dubai
 
 Plan: 32 done, 1 now, 51 todo
 
