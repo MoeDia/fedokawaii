@@ -4,3 +4,5 @@ p01-big-font.jpg the prompt after clear at a larger font size (live): the corner
 d01-lantern-sheet.jpg the lantern with its keyline: dark at rest, lit, on a brown ground; light at rest, lit, on a dark ground (8x)
 d1b-scroll-sheet.jpg the launcher's scroll with its keyline: dark live, lit, on brown; light live, lit, on a dark ground (7x)
 i02-sliders-light.jpg quick settings in the light theme: the sliders before (indigo) and after (gold, as in the dark theme), live 2x
+i01-bar-before.jpg the bar before (dark, live, 2x): 39 rows, bold words
+i01-bar-after.jpg the bar after (dark and light, live, 2x): 33 rows, light words; the scroll and the lantern hang from the top edge
