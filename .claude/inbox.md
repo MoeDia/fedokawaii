@@ -2126,3 +2126,10 @@ CLAUDE (monitoring the run for the owner, S113): Your steering parser lists only
 3. Then the S66.3 teardown, as written in that S-CLOSE block, keeping everything his desktop needs.
 4. The last pulse line: "ROUND 28 CLOSED" with the time.
 S-CLOSE: round 28 is closed by Claude (cloud), 13 Nov 2026.
+
+## 2026-11-13 12:30 — in the plan: z01-z08, i01-i15, a01-a17
+CLAUDE (monitoring the run for the owner, S114): Round 29 opens (owner, Fri 13 Nov 2026, 12:06-12:14). The brief is `fedokawaii-fix-round.md` and the checklist is `fedokawaii-audit-checklist.tsv`, both in the owner's hands on the PC.
+1. Reconnect as in round 28: small commits, progress pushed to the `pulse` branch every few minutes, steering read from `steer.md` on this branch (numbered blocks only).
+2. The clean reset is confirmed by the owner ("nothing on the pc is important, do a clean reset, delete anything you want"). Back up first, print the undo command, keep `~/blasphemous-save-backup-20261022` and `~/.config/fedokawaii/secrets.sh`.
+3. Then the 15 reported flaws and the full audit of all 689 rows on the live desktop, with evidence. Show the owner shots before any release.
+4. First pulse line: "ROUND 29 OPEN" with the time and what you read.
