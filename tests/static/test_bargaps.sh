@@ -277,17 +277,34 @@ for th in ("dark", "light"):
             rows = [y for y in range(36) for x in range(30) if im.getpixel((f_ * 30 + x, y))[3]]
             want(f"{th}/{n} f{f_}: the lantern on columns {3 + d}–{26 + d} inside its keyline ({2 + d}–{27 + d}), rows 0–35 (its cord from the top)", (min(cols), max(cols), min(rows), max(rows)), (2 + d, 27 + d, 0, 35))
             want(f"{th}/{n} f{f_}: the cord's knot over the lantern at rest, a keyline either side", [x for x in range(30) if im.getpixel((f_ * 30 + x, 0))[3]], [13, 14, 15, 16])
-# the launcher (S109.3a): the hanging scroll standing free, no tile — kakejiku.png (28 × 32: 14 × 16 at
-# 2×) on x 10–37, on the bar's rows 4–35 (the tiles' hairline to hairline), 8 px before the first tile
+# the launcher (S109.3a): the hanging scroll standing free, no tile — kakejiku.png (28 × 33: 14 × 16 at
+# 2× under one row of keyline) on x 10–37, the scroll on the bar's rows 4–35 (the tiles' hairline to
+# hairline), 8 px before the first tile
 o = box("#custom-launcher")[3]
 want("#custom-launcher: no tile (no border), the picture's width its padding", (box("#custom-launcher")[2], box("#custom-launcher")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 28], False))
-want("#custom-launcher: its picture at rest, 0 4px, its size, once", o.get("background"), 'url("../fedokawaii/current/kakejiku.png") 0 4px / 28px 32px no-repeat')
+want("#custom-launcher: its picture at rest, 0 3px (its keyline's row, then the scroll from row 4), its size, once", o.get("background"), 'url("../fedokawaii/current/kakejiku.png") 0 3px / 28px 33px no-repeat')
 want("the screen's left edge → the scroll (x 10)", box("#custom-launcher")[1][3], 10)
 want("the scroll → the first tile's hairline (8 px: x 46)", box("#custom-launcher")[1][3] + box("#custom-launcher")[0][3] + box("#custom-tag1")[1][3], 46)
 want("lit: kakejiku-lit.png", box("#custom-launcher:hover, #custom-launcher.active")[3].get("background-image"), 'url("../fedokawaii/current/kakejiku-lit.png")')
 for th in ("dark", "light"):
     for n in ("kakejiku.png", "kakejiku-lit.png"):
-        want(f"{th}/{n}: 28 × 32", Image.open(T + th + "/" + n).size, (28, 32))
+        im = Image.open(T + th + "/" + n).convert("RGBA")
+        want(f"{th}/{n}: 28 × 33", im.size, (28, 33))
+        # (S123.2, as the lantern: a keyline round it — but under its last row, the bar's edge —, the frame
+        # inside it 9:1 or more against it at rest, 4.5:1 lit; the rods' ends and the feet, small parts, 3:1)
+        frame = {("dark", False): (0xca, 0xb5, 0x96), ("dark", True): (0xe2, 0xb5, 0x40), ("light", False): (0x12, 0x26, 0x25), ("light", True): (0xa8, 0x42, 0x22)}[th, "lit" in n]
+        def at(x, y): return im.getpixel((x, y)) if 0 <= x < im.size[0] and 0 <= y < im.size[1] else (0, 0, 0, 0)
+        weak = 0; ring = set()
+        for y in range(32):
+            for x in range(28):
+                c = at(x, y)
+                near = [at(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if y + dy <= 31]
+                if not c[3] or all(q[3] for q in near): continue
+                ring.add(c[:3])
+                inks = [q for q in near if q[3] and q[:3] != c[:3]]
+                if not inks or any(_cr(c, q) < ((4.5 if "lit" in n else 9) if q[:3] == frame else 3) for q in inks): weak += 1
+        want(f"{th}/{n}: a keyline round it, one colour, the frame inside it 9:1 against it (lit 4.5:1)", (weak, len(ring)), (0, 1))
+        want(f"{th}/{n}: lit without teal", [c for c in {im.getpixel((x, y))[:3] for x in range(im.size[0]) for y in range(im.size[1]) if im.getpixel((x, y))[3]} if c[1] > c[0] + 20 and c[2] > c[0] + 20], [])
 # the clock: the scroll sliced 5 22 4 22 (the rod and its brocade band each side, the finials
 # above and below) round the date and the time (S109.3c, no day's kanji)
 o = box("#when")[3]

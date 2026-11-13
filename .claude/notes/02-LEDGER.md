@@ -5591,3 +5591,4 @@ r28-s112a: v2026.11.13 applied to live PC; verified by ~/.local/share/r28/s112a-
 - r29-f01 (Fri 13 Nov 17:50) theme.sh and a root home without ~/.bashrc: see r29-note-f01.
 - r29-c0h (Fri 13 Nov 19:45) the ISO on the GitHub release (S122.6): tools/iso-final.sh --release uploads it with its sha256, refuses 2 GiB or more first; GitHub's limit read on docs.github.com the same day; test_iso_tools 84/0. r29-note-c0g: README 94 to 34 lines.
 - r29-d01 (Fri 13 Nov 21:05) the lantern holds on any wallpaper (S123.2): a keyline round it, 9:1 under its outline; the edge under 3:1 over the 237 wallpapers 23.6 % to 2.7 % (dark), 19.1 % to 6.3 % (light) by tools/wallpaper-contrast.py; lit by a glow, no teal; test_bargaps 6/0, test_bar 256/0; live shots ~/.local/share/r29/d01/.
+- r29-d1b (Fri 13 Nov 21:40) the launcher's scroll holds on any wallpaper: the edge under 3:1 over the 237 wallpapers 73.7 % to 0 (dark), 13.5 % to 0 (light); lit without teal; test_bargaps 6/0.

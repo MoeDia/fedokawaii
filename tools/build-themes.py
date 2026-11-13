@@ -563,8 +563,12 @@ def sky(m, p, art):
 
 # the launcher (S109.3a, his pick 12 Nov): the hanging scroll (掛軸 kakejiku) standing free on the
 # bar's left end, no tile — 14 × 16 drawn at 2×, its 32 rows on the bar's 4–35 (hairline to
-# hairline of the tiles beside it). '#' outline, 'w' paper, 'r' the red band, 'g' the gold rods;
-# lit (under the pointer, or the launcher open) its outline in asagi, as every lit thing on the bar
+# hairline of the tiles beside it). '#' the frame, 'l' the written lines, 'w' paper, 'r' the red band,
+# 'g' the gold rods. Like the lantern it stands on the wallpaper (S123.2: in the dark 74 % of its edge
+# was under 3:1 over the pack's wallpapers, its frame a brown 2.7:1 on the ground): the frame is a pale
+# wood in the dark, the ink on the paper, and a keyline (KEYLINE) runs round it, one row above it too
+# (none under its feet: the bar's edge). Lit (under the pointer, or the launcher open) the frame turns
+# gold and the rods glow in the dark, the frame vermilion on the paper: never teal (S115.7)
 KAKEJIKU = """\
 ......##......
 .....#..#.....
@@ -573,28 +577,40 @@ KAKEJIKU = """\
 ..#wwwwwwww#..
 ..#wrrrrrrw#..
 ..#wwwwwwww#..
-..#w#####ww#..
+..#wlllllww#..
 ..#wwwwwwww#..
-..#w####www#..
+..#wllllwww#..
 ..#wwwwwwww#..
-..#ww#####w#..
+..#wwlllllw#..
 ..#wwwwwwww#..
 .#gggggggggg#.
 ..##########..
 ....#....#....
 """
-KAKEJIKU_INK = {"dark": {"#": "6b5a45", "w": "fbe6a0", "r": "f47b58", "g": "e2b540"},
-                "light": {"#": "122625", "w": "fffbe8", "r": "cb6336", "g": "b08a3a"}}
+KAKEJIKU_INK = {"dark": {"#": "cab596", "l": "6b5a45", "w": "fbe6a0", "r": "f47b58", "g": "e2b540"},
+                "light": {"#": "122625", "l": "122625", "w": "fffbe8", "r": "cb6336", "g": "986f2d"}}
+KAKEJIKU_LIT = {"dark": {"#": "e2b540", "g": "ffe27a"}, "light": {"#": "a84222"}}
+
+
+def keyline(rows, colour, x0=0, x1=None):
+    """rows with every clear pixel beside an inked one (in columns x0 to x1) inked in colour: the keyline."""
+    x1 = len(rows[0]) if x1 is None else x1
+    h = len(rows)
+    near = [(x, y) for y in range(h) for x in range(x0, x1) if rows[y][x][3] == 0 and any(
+        0 <= y + dy < h and x0 <= x + dx < x1 and rows[y + dy][x + dx][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    for x, y in near:
+        rows[y][x] = _rgb(colour)
+    return rows
 
 
 def kakejiku(m, p, lit=False, s=2):
     """The launcher's scroll, a PNG at s×, nearest-neighbour; '.' transparent."""
-    ink = dict(KAKEJIKU_INK[m], **({"#": p["asagi"]} if lit else {}))
-    rows = []
+    ink = dict(KAKEJIKU_INK[m], **(KAKEJIKU_LIT[m] if lit else {}))
+    rows = [[(0, 0, 0, 0)] * (len(KAKEJIKU.split("\n")[0]) * s)]      # (a row above it for the keyline)
     for r in KAKEJIKU.strip("\n").split("\n"):
         line = [_rgb(ink[c]) if c != "." else (0, 0, 0, 0) for c in r for _ in range(s)]
-        rows += [line] * s
-    return png(len(rows[0]), len(rows), rows)
+        rows += [list(line) for _ in range(s)]
+    return png(len(rows[0]), len(rows), keyline(rows, KEYLINE[m]))
 
 
 # quick settings (S109.3b, his pick 12 Nov, ref/lantern-rope.gif): a red paper lantern with a yellow bolt
@@ -654,13 +670,7 @@ def lantern(m, p, lit=False, s=2):
                     for dy in range(s):
                         for dx in range(s):
                             rows[top + j * s + dy][x0 + i * s + dx] = _rgb(ink[c])
-        # the keyline: every clear pixel of this frame beside an inked one (rows 0–34: row 35 is the bar's edge)
-        key = _rgb(KEYLINE[m])
-        near = [(x, y) for y in range(h - 1) for x in range(f * w, (f + 1) * w) if rows[y][x][3] == 0 and any(
-            0 <= y + dy < h and f * w <= x + dx < (f + 1) * w and rows[y + dy][x + dx][3]
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
-        for x, y in near:
-            rows[y][x] = key
+        keyline(rows, KEYLINE[m], f * w, (f + 1) * w)   # (this frame's alone)
     return png(len(rows[0]), h, rows)
 
 

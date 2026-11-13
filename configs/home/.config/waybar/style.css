@@ -80,7 +80,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-launcher {
   margin: 0 0 0 10px;
   padding: 0 0 0 28px;   /* (the picture's width: the label itself none) */
-  background: url("../fedokawaii/current/kakejiku.png") 0 4px / 28px 32px no-repeat;
+  background: url("../fedokawaii/current/kakejiku.png") 0 3px / 28px 33px no-repeat;   /* (its keyline's row, then the scroll) */
 }
 #custom-launcher:hover, #custom-launcher.active {
   background-image: url("../fedokawaii/current/kakejiku-lit.png");
