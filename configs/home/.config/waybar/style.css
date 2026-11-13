@@ -86,27 +86,28 @@ button, button:hover, button:active, button:checked { background: none; box-shad
   background-image: url("../fedokawaii/current/kakejiku-lit.png");
 }
 /* the right end: quick settings' button (S109.3b), the red paper lantern hanging from the screen's
-   top edge on its red-and-gold cord, no tile — lantern.png, a strip of 12 frames of 28 × 36 (the
+   top edge on its red-and-gold cord, no tile — lantern.png, a strip of 12 frames of 30 × 36 (the
    lantern 24 × 24 at 2× on the bar's rows 12–35, its cord on 0–11, 2 px either side for the
-   sway). At rest the lantern on x 1886–1909 (10 px from the screen's edge) and 11 px after the
-   weather's tile (its shadow's column); the box 2 px wider each side. kawa-bar cat names the
-   frame (f0 … f11, about 6 a second) and lights it ("active": lantern-lit.png, its outline asagi) */
+   sway and 1 for its keyline in the theme's ground: it holds on any wallpaper). At rest the lantern
+   on x 1886–1909 (10 px from the screen's edge) and 11 px after the weather's tile (its shadow's
+   column); the box 3 px wider each side. kawa-bar cat names the frame (f0 … f11, about 6 a second)
+   and lights it ("active": lantern-lit.png, its paper glowing) */
 #custom-menu {
-  margin: 0 8px 0 9px;
-  padding: 0 0 0 28px;   /* (the frame's width: the label itself none) */
-  background: url("../fedokawaii/current/lantern.png") 0 0 / 336px 36px no-repeat;
+  margin: 0 7px 0 8px;
+  padding: 0 0 0 30px;   /* (the frame's width: the label itself none) */
+  background: url("../fedokawaii/current/lantern.png") 0 0 / 360px 36px no-repeat;
 }
-#custom-menu.f1 { background-position: -28px 0; }
-#custom-menu.f2 { background-position: -56px 0; }
-#custom-menu.f3 { background-position: -84px 0; }
-#custom-menu.f4 { background-position: -112px 0; }
-#custom-menu.f5 { background-position: -140px 0; }
-#custom-menu.f6 { background-position: -168px 0; }
-#custom-menu.f7 { background-position: -196px 0; }
-#custom-menu.f8 { background-position: -224px 0; }
-#custom-menu.f9 { background-position: -252px 0; }
-#custom-menu.f10 { background-position: -280px 0; }
-#custom-menu.f11 { background-position: -308px 0; }
+#custom-menu.f1 { background-position: -30px 0; }
+#custom-menu.f2 { background-position: -60px 0; }
+#custom-menu.f3 { background-position: -90px 0; }
+#custom-menu.f4 { background-position: -120px 0; }
+#custom-menu.f5 { background-position: -150px 0; }
+#custom-menu.f6 { background-position: -180px 0; }
+#custom-menu.f7 { background-position: -210px 0; }
+#custom-menu.f8 { background-position: -240px 0; }
+#custom-menu.f9 { background-position: -270px 0; }
+#custom-menu.f10 { background-position: -300px 0; }
+#custom-menu.f11 { background-position: -330px 0; }
 #custom-menu:hover, #custom-menu.active {
   background-image: url("../fedokawaii/current/lantern-lit.png");
 }

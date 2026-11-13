@@ -602,9 +602,14 @@ def kakejiku(m, p, lit=False, s=2):
 # 24 rows on the bar's 12–35 (its foot on the tiles' lower hairline), the cord 2 px wide on rows 0–11,
 # red and gold every 2 rows. It sways: SWAY's 12 steps (px, kawa-bar cat steps one about every 167 ms),
 # the cord a straight line from its knot (fixed, over the lantern at rest) to the lantern's cap, so it
-# leans with it. One strip of 12 frames, 28 × 36 each (the lantern's 24 and 2 either side for the
-# sway), style.css picks the frame by kawa-bar's class f0 … f11; '#' outline, 'w' the paper, 'y' the
-# bolt, 'g' the caps; lit (under the pointer, or quick settings open) its outline in asagi, as the scroll's
+# leans with it. One strip of 12 frames, 30 × 36 each (the lantern's 24, 2 either side for the sway
+# and 1 for the keyline), style.css picks the frame by kawa-bar's class f0 … f11; '#' outline, 'w' the
+# paper, 'y' the bolt, 'g' the caps. It hangs on the wallpaper, any wallpaper (S123.2: measured on the
+# 237 of the pack, a quarter of its edge or more under 3:1 on 63 of them), so a keyline (KEYLINE: the
+# theme's ground, a shade darker in the dark) runs round it and its cord: the outline is 9:1 or more against the keyline, and whatever lies
+# behind, one of the two stands 3:1 or more against it. On the theme's own grounds the keyline is not
+# seen. Lit (under the pointer, or quick settings open) the paper glows — a brighter vermilion, in the
+# dark the outline a paler gold: never blue (S115.7)
 LANTERN = """\
 ....#gg#....
 ..########..
@@ -620,24 +625,28 @@ LANTERN = """\
 .....##.....
 """
 LANTERN_INK = {"dark": {"#": "e2b540", "w": "eb5324", "y": "ffe27a", "g": "fbe6a0"},
-               "light": {"#": "122625", "w": "d4471c", "y": "ffe27a", "g": "b08a3a"}}
-CORD = {"dark": ("eb5324", "e2b540"), "light": ("a84222", "b08a3a")}   # (red, gold: rows 0–1 red, 2–3 gold …)
+               "light": {"#": "122625", "w": "d4471c", "y": "ffe27a", "g": "986f2d"}}
+# (the keyline of what is drawn on the wallpaper: in the dark a shade under the ground, so the gold outline is
+# 9.4:1 against it (the ground itself gives 8.6); on the paper the ground as it is, 12:1 under the ink)
+KEYLINE = {"dark": "0c0c0b", "light": "e8e3c2"}
+LANTERN_LIT = {"dark": {"#": "fbe6a0", "w": "f47b58"}, "light": {"w": "f47b58"}}
+CORD = {"dark": ("eb5324", "e2b540"), "light": ("a84222", "986f2d")}   # (red, gold: rows 0–1 red, 2–3 gold …)
 SWAY = (0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1)
 
 
 def lantern(m, p, lit=False, s=2):
-    """The lantern's 12 frames side by side (12 × 28 by 36), a PNG; transparent round them."""
-    ink = dict(LANTERN_INK[m], **({"#": p["asagi"]} if lit else {}))
+    """The lantern's 12 frames side by side (12 × 30 by 36), a PNG; transparent round them."""
+    ink = dict(LANTERN_INK[m], **(LANTERN_LIT[m] if lit else {}))
     art = LANTERN.strip("\n").split("\n")
-    w, h, top = 28, 36, 12
+    w, h, top = 30, 36, 12
     rows = [[(0, 0, 0, 0)] * (w * len(SWAY)) for _ in range(h)]
     for f, d in enumerate(SWAY):
-        x0 = f * w + 2 + d
+        x0 = f * w + 3 + d
         for y in range(top):   # the cord: from its knot over the lantern at rest to the cap, a straight line
             t = d * (y + 1) / top
             sh = int(abs(t) + 0.5) * (1 if t >= 0 else -1)
             c = _rgb(CORD[m][(y // 2) % 2])
-            for x in (f * w + 2 + 11 + sh, f * w + 2 + 12 + sh):
+            for x in (f * w + 3 + 11 + sh, f * w + 3 + 12 + sh):
                 rows[y][x] = c
         for j, r in enumerate(art):
             for i, c in enumerate(r):
@@ -645,6 +654,13 @@ def lantern(m, p, lit=False, s=2):
                     for dy in range(s):
                         for dx in range(s):
                             rows[top + j * s + dy][x0 + i * s + dx] = _rgb(ink[c])
+        # the keyline: every clear pixel of this frame beside an inked one (rows 0–34: row 35 is the bar's edge)
+        key = _rgb(KEYLINE[m])
+        near = [(x, y) for y in range(h - 1) for x in range(f * w, (f + 1) * w) if rows[y][x][3] == 0 and any(
+            0 <= y + dy < h and f * w <= x + dx < (f + 1) * w and rows[y + dy][x + dx][3]
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+        for x, y in near:
+            rows[y][x] = key
     return png(len(rows[0]), h, rows)
 
 

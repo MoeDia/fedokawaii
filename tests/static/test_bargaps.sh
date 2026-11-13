@@ -239,23 +239,44 @@ want("→ #focused (between groups)", gap("#focused"), 12)
 # lantern 24 wide, 2 px either side for its sway); at rest 11 px after the weather's tile (its shadow's
 # column the box's last), 10 px from the screen's right edge
 o = box("#custom-menu")[3]
-want("#custom-menu: no tile (no border), the frame's width its padding", (box("#custom-menu")[2], box("#custom-menu")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 28], False))
-want("#custom-menu: its first frame, 0 0, the strip's size, once", o.get("background"), 'url("../fedokawaii/current/lantern.png") 0 0 / 336px 36px no-repeat')
-want("the weather's tile → the lantern at rest (11 px)", box("#custom-menu")[1][3] + 2, 11)
-want("the lantern at rest → the screen's right edge (10 px: x 1909 its last)", box("#custom-menu")[1][1] + 2, 10)
+want("#custom-menu: no tile (no border), the frame's width its padding", (box("#custom-menu")[2], box("#custom-menu")[0], "kami-" in o.get("border-image", "")), ([0, 0, 0, 0], [0, 0, 0, 30], False))
+want("#custom-menu: its first frame, 0 0, the strip's size, once", o.get("background"), 'url("../fedokawaii/current/lantern.png") 0 0 / 360px 36px no-repeat')
+want("the weather's tile → the lantern at rest (11 px)", box("#custom-menu")[1][3] + 3, 11)
+want("the lantern at rest → the screen's right edge (10 px: x 1909 its last)", box("#custom-menu")[1][1] + 3, 10)
 for i in range(1, 12):
-    want(f"#custom-menu.f{i}: its frame", box(f"#custom-menu.f{i}")[3].get("background-position"), f"-{28 * i}px 0")
+    want(f"#custom-menu.f{i}: its frame", box(f"#custom-menu.f{i}")[3].get("background-position"), f"-{30 * i}px 0")
 want("lit: lantern-lit.png", box("#custom-menu:hover, #custom-menu.active")[3].get("background-image"), 'url("../fedokawaii/current/lantern-lit.png")')
 SWAY = (0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1)
 for th in ("dark", "light"):
     for n in ("lantern.png", "lantern-lit.png"):
         im = Image.open(T + th + "/" + n).convert("RGBA")
-        want(f"{th}/{n}: 12 frames of 28 × 36", im.size, (336, 36))
+        # (S123.2: the lantern hangs on the wallpaper, any wallpaper: its outermost ring is a keyline in the
+        # theme's ground, the outline inside it 9:1 or more against it — so whatever lies behind, one of the
+        # two stands 3:1 or more against it. Held on every frame (rows 0–34: under row 35 is the bar's
+        # edge, no room for a keyline); the cord's stripes and the caps, small parts in red and gold, 3:1)
+        def _l(c):
+            f = lambda v: v / 255 / 12.92 if v / 255 <= 0.03928 else ((v / 255 + 0.055) / 1.055) ** 2.4
+            return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+        def _cr(a_, b_): return (max(_l(a_), _l(b_)) + 0.05) / (min(_l(a_), _l(b_)) + 0.05)
+        W_ = im.size[0] // 12; weak = 0; ring = set()
+        line = {"dark": (0xfb, 0xe6, 0xa0) if "lit" in n else (0xe2, 0xb5, 0x40), "light": (0x12, 0x26, 0x25)}[th]
+        for f_ in range(12):
+            def at(x, y): return im.getpixel((x, y)) if f_ * W_ <= x < (f_ + 1) * W_ and 0 <= y < 36 else (0, 0, 0, 0)
+            for y in range(35):
+                for x in range(f_ * W_, (f_ + 1) * W_):
+                    c = at(x, y)
+                    near = [at(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= y + dy <= 34]   # (the screen's top edge and the bar's last row: nothing beyond)
+                    if not c[3] or all(q[3] for q in near): continue          # (clear, or inside)
+                    ring.add(c[:3])                                           # (an outermost pixel: the keyline's)
+                    inks = [q for q in near if q[3] and q[:3] != c[:3]]       # (what it runs along)
+                    if not inks or any(_cr(c, q) < (9 if q[:3] == line else 3) for q in inks): weak += 1
+        want(f"{th}/{n}: a keyline round every frame, one colour, the outline inside it 9:1 against it (cord and caps 3:1)", (weak, len(ring)), (0, 1))
+        want(f"{th}/{n}: 12 frames of 30 × 36", im.size, (360, 36))
         for f_, d in enumerate(SWAY):
-            cols = [x for x in range(28) for y in range(12, 36) if im.getpixel((f_ * 28 + x, y))[3]]
-            rows = [y for y in range(36) for x in range(28) if im.getpixel((f_ * 28 + x, y))[3]]
-            want(f"{th}/{n} f{f_}: the lantern on columns {2 + d}–{25 + d}, rows 0–35 (its cord from the top)", (min(cols), max(cols), min(rows), max(rows)), (2 + d, 25 + d, 0, 35))
-            want(f"{th}/{n} f{f_}: the cord's knot over the lantern at rest", [x for x in range(28) if im.getpixel((f_ * 28 + x, 0))[3]], [13, 14])
+            cols = [x for x in range(30) for y in range(12, 36) if im.getpixel((f_ * 30 + x, y))[3]]
+            rows = [y for y in range(36) for x in range(30) if im.getpixel((f_ * 30 + x, y))[3]]
+            want(f"{th}/{n} f{f_}: the lantern on columns {3 + d}–{26 + d} inside its keyline ({2 + d}–{27 + d}), rows 0–35 (its cord from the top)", (min(cols), max(cols), min(rows), max(rows)), (2 + d, 27 + d, 0, 35))
+            want(f"{th}/{n} f{f_}: the cord's knot over the lantern at rest, a keyline either side", [x for x in range(30) if im.getpixel((f_ * 30 + x, 0))[3]], [13, 14, 15, 16])
 # the launcher (S109.3a): the hanging scroll standing free, no tile — kakejiku.png (28 × 32: 14 × 16 at
 # 2×) on x 10–37, on the bar's rows 4–35 (the tiles' hairline to hairline), 8 px before the first tile
 o = box("#custom-launcher")[3]
