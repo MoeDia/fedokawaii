@@ -1,5 +1,11 @@
 SHOTS READY 10
 S112 live check (s112c, Fri 13 Nov 05:37): v2026.11.13 applied to his PC (apply EXIT 3 = the gaming line for him only). Shots img/hi/s112-live-bar.png, s112-live-terminal.png: installed dwl+waybar+foot rendered headless on the real GPU, as HDMI-A-1 is off and the screen stays off. Seen: scroll launcher, clock with seconds in the scroll, lantern on cord, skull fetch, two-line prompt. Widevine: /usr/local/lib/fedokawaii-widevine = WidevineCdm 4.10.3112.0, Helium's hint file points at it. Helium's start page not opened (his profile left untouched; opening it headless would lock the profile).
+
+UNDO S112 (s112d, Fri 13 Nov 05:40): snapshots taken right before the apply (05:24:59) — snapper root #418, home #237 ("before s112a apply v2026.11.13"); tarballs ~/.local/share/r28/config-before-s112a.tgz (his ~/.config) and /var/tmp/fk-before-s112a-toolkit.tgz (old /usr/local/lib/fedokawaii).
+- Only the configs back: `tar -xzf ~/.local/share/r28/config-before-s112a.tgz -C ~` then log out/in.
+- Only the old toolkit/menu back: `sudo tar -xzf /var/tmp/fk-before-s112a-toolkit.tgz -C /`
+- Everything back (packages, dwl, /usr/local, home incl. ~/dojo → ~/repos move): `sudo snapper -c root undochange 418..0 && sudo snapper -c home undochange 237..0`, then log out/in (old dwl). Note: home undochange also reverts anything he changed in ~ after 05:25.
+
 FINAL REPORT re-posted Fri 13 Nov 00:52 (S110.4): waiting for S-CLOSE
 
 ## Release proof S110.4 (r28-s110d, Fri 13 Nov)
