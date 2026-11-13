@@ -9,3 +9,4 @@ i01-bar-after.jpg the bar after (dark and light, live, 2x): 33 rows, light words
 i11-saver-before.jpg the screensaver before (live): the old lock painting, the oni
 i11-saver-after.jpg the screensaver after (live, dark and light): the lock asleep, the same Game Boy
 i13-fetch-after.jpg fetch after (live, both themes): the logo with square pixels, 0 pixels off the art
+i09-launcher.jpg the launcher before (above) and after (below), dark and light, live: its icons in the row ink, the row under the cursor vermilion
