@@ -5561,3 +5561,4 @@ r28-s110c: weather '–°' in s109 shots = designed empty state (kit home has no
 - r28-note-s112: 02:52 S112 (owner 02:35: update his live PC to try it first) put in the plan as s112a-e, all after S-CLOSE steps 1–2; it reached the working-tree inbox, not origin/main.
 - r28-note-s66d-0301: 02:52–03:01 one 8-min watch of the inbox on origin/main (git fetch each minute): no open block, no S-CLOSE.
 - r28-note-s66d-0328: 03:28–03:36 one 8-min watch of the inbox on origin/main (git fetch every 30 s), working-tree inbox checked too: no open block, no S-CLOSE.
+- r28-note-s66d-0445: 04:37–04:45 watch of origin/main inbox (8 fetches, head bbd06970 unchanged): no new steer or S-CLOSE; s66d stays now.
