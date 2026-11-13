@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 19:00: built clean, verify red only on his damaged video (Death Note 05). Of his 15 items done so far: 1 the bar (33 rows, light words), 2 no teal or blue for lit things, 3 the lantern (and the scroll) hold on any wallpaper, 8 the prompt, 11 the screensaver is the lock asleep, 12 the cooler display is fed by the product (his eyes confirm), 13 fetch's logo square to the pixel. Sheets: i01, d01, d1b, i02, i11, i13, p00. Next: 9 the launcher, 4 and 5 every surface and function, 6 and 7 transitions and borders, 14 and 15 the boot.
 
-# Round 29 pulse, Fri 13 Nov 19:10 Dubai
+# Round 29 pulse, Fri 13 Nov 19:15 Dubai
 
 Plan: 35 done, 1 now, 48 todo
 
