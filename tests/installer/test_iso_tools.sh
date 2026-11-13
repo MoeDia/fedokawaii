@@ -388,17 +388,20 @@ eq "$?" 0
 
 # ── the release: the ISO itself on GitHub (S122.6) ────────────────────────────
 case_ "iso-final --release: the ISO goes on the GitHub release beside its sha256 (one file to download); 2 GiB or more is said before anything is pushed"
-h=$TMP/rel; c=$(git -C "$REPO" rev-parse HEAD); d=$h/home/VM/iso/final/${c:0:7}; mkdir -p "$h/bin" "$d"
+# (the tool asks git for the commit: a small repository of its own here — the suite runs in a copy with none)
+h=$TMP/rel; r=$h/repo; mkdir -p "$r/tools" "$h/bin"; cp "$REPO/tools/iso-final.sh" "$r/tools/"
+/usr/bin/git -C "$r" init -q -b main && /usr/bin/git -C "$r" add -A && /usr/bin/git -C "$r" -c user.name=t -c user.email=t@t.invalid commit -qm one
+c=$(/usr/bin/git -C "$r" rev-parse HEAD); d=$h/home/VM/iso/final/${c:0:7}; mkdir -p "$d"
 echo iso >"$d/fedokawaii-test.iso"; (cd "$d" && sha256sum fedokawaii-test.iso >fedokawaii-test.iso.sha256)
 echo "$d/fedokawaii-test.iso" >"$d/green"; echo "x GREEN: whole" >"$d/record"
 printf '#!/bin/bash\necho "$*" >>"%s/gh.log"\n' "$h" >"$h/bin/gh"
 printf '#!/bin/bash\ncase " $* " in *" push "*) echo "$*" >>"%s/push.log"; exit 0 ;; esac\nexec /usr/bin/git "$@"\n' "$h" >"$h/bin/git"
 chmod 755 "$h/bin/gh" "$h/bin/git"
-HOME=$h/home PATH=$h/bin:$PATH bash "$REPO/tools/iso-final.sh" --release "$c" >"$h/out" 2>&1; eq "$?" 0 "$(cat "$h/out")"
+HOME=$h/home PATH=$h/bin:$PATH bash "$r/tools/iso-final.sh" --release "$c" >"$h/out" 2>&1; eq "$?" 0 "$(cat "$h/out")"
 has "$(cat "$h/gh.log" 2>/dev/null)" "fedokawaii-test.iso $d/fedokawaii-test.iso.sha256"
 lacks "$(cat "$h/gh.log" 2>/dev/null)" "not published"
 rm -f "$h/gh.log" "$h/push.log"; truncate -s 2147483648 "$d/fedokawaii-test.iso"
-HOME=$h/home PATH=$h/bin:$PATH bash "$REPO/tools/iso-final.sh" --release "$c" >"$h/out" 2>&1; eq "$?" 1
+HOME=$h/home PATH=$h/bin:$PATH bash "$r/tools/iso-final.sh" --release "$c" >"$h/out" 2>&1; eq "$?" 1
 has "$(cat "$h/out")" "2 GiB"; [[ ! -e $h/gh.log && ! -e $h/push.log ]] && _ok || _no "pushed or released all the same"
 
 done_

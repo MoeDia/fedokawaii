@@ -335,7 +335,9 @@ up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"; eq "$(report)" ok
 n=$(grep -c 'systemctl\] show -p ActiveState' "$CALLS"); ((n >= 4)) && _ok || _no "asked $n times"
 
 # ── the start after an update: its probation (up_probation, setup.sh --boot-good) ─────────────
-K=$(uname -r) NEWK=7.2.99-200.fc46.x86_64
+# (the kernel that comes is newer than the one this machine runs, whatever that is: the test passed on a
+# Fedora 44 host and failed on Fedora 45's 7.3 with a fixed 7.2.99)
+K=$(uname -r) NEWK=$((${K%%.*} + 1)).0.1-200.fc99.x86_64
 good() { fkrun bash "$TK/setup.sh" --boot-good; }
 env_has() { grep -qx -- "$1" "$FKH/grubenv" && _ok || _no "grubenv lacks $1: $(tr '\n' ' ' <"$FKH/grubenv")"; }
 case_ "a green update that brought a kernel: its next start on trial — GRUB counts three, no rescue shell, a panic restarts, the watchdog on"
@@ -382,7 +384,7 @@ good; eq "$RC" 0; not_called 'grub2-editenv\] - unset'; not_called 'snapper\] -c
 fkh grubenv boot_success=0 boot_counter=2; echo "7 $K 2026-11-01" >"$U/probation"; reset_calls
 good; eq "$RC" 0; not_called 'grub2-editenv\] - unset'; [[ -s $U/probation ]] && _ok || _no "closed before a good start"
 case_ "a mark the path unit missed: the kernels run, a quarter of an hour in, closes the probation — and only then takes the one before"
-OLDK=6.19.1-200.fc46.x86_64
+OLDK=$((${K%%.*} - 1)).19.1-200.fc40.x86_64
 back built; reset_calls; mkdir -p "$U"; fkh kernels "$OLDK" "$K"; echo "7 $K 2026-11-01" >"$U/probation"; fkh grubenv boot_success=1 boot_counter=2
 fkrun bash "$TK/setup.sh" --kernels; eq "$RC" 0 "$OUT"
 u=$(grep -n 'grub2-editenv\] - unset boot_counter' "$CALLS" | cut -d: -f1); r=$(grep -n "dnf\] .*remove .*kernel-core-$OLDK" "$CALLS" | cut -d: -f1)
