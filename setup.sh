@@ -2683,7 +2683,7 @@ phase3() {
   step "3.12b one kernel (the newest)"                 one_kernel
   step "3.13 verify gate"                              s_gate
   step "3.14 enable login, snapshots, baseline"        s_finalize
-  bash "$REPO_DIR/verify.sh" || die "final verification failed — see above"
+  VERIFY_HEALTH=warn bash "$REPO_DIR/verify.sh" || die "final verification failed — see above"   # (the disk's health: said, not the build's to mend)
   clone_done || true
   run_summary "phase 3 of 3 done — Fedokawaii is built"
   hdr "Fedokawaii is built — rebooting into the login screen in 15 s"

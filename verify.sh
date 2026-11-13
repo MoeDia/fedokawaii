@@ -793,6 +793,10 @@ if ((PRE == 0)); then
     if [[ -z $sc || $sc == *"no stats available"* || $sc != *"Error summary"* ]]; then
       info "no scrub has run yet (the first comes within a month)"
     elif [[ $sc == *"no errors found"* ]]; then pass "the last scrub found no errors"
+    # (at the end of a build — setup.sh, VERIFY_HEALTH=warn — said, never what stops it: the errors are in
+    # files that were on the disk before, the build cannot mend them, and a build that never ends starts
+    # again at every start of the computer. Every verify after it fails on them, as here)
+    elif [[ ${VERIFY_HEALTH:-} == warn ]]; then warn "the last scrub found errors" "$(grep -m1 'Error summary' <<<"$sc") — copy what you keep to another disk now, then: sudo btrfs device stats /"
     else fail "the last scrub found errors" "$(grep -m1 'Error summary' <<<"$sc") — copy what you keep to another disk now, then: sudo btrfs device stats /"; fi
   fi
 fi

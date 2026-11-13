@@ -143,6 +143,9 @@ has "$OUT" "✘  Syncplay is not the pinned v1.7.6"; has "$OUT" "✘  ble.sh d81
 has "$OUT" "✘  boot success marked by the desktop, not at boot"
 has "$OUT" "checks failed:"; has "$OUT" "most of these fix themselves: fedokawaii repair"
 read -r _ _ f _ <"$W/var/lib/fedokawaii/last-verify"; ((f >= 11)) && _ok || _no "$f failures recorded"
+case_ "at the end of a build (VERIFY_HEALTH=warn): what a scrub found is said, and is not what stops the build"
+fkrun env VERIFY_HEALTH=warn bash "$TK/verify.sh"
+has "$OUT" "!  the last scrub found errors"; lacks "$OUT" "✘  the last scrub found errors"
 case_ "in the input group by your own choice (a controller, handbook §21.1): no failure"
 back built; fk usermod -aG input fkuser
 V; eq "$RC" 0 "$(grep '✘' <<<"$OUT" | head -n3 | tr '\n' '|')"; has "$OUT" "✔  user in video, render"
