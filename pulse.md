@@ -1,9 +1,8 @@
-# Round 29 pulse, Fri 13 Nov 12:45 Dubai
+# Round 29 pulse, Fri 13 Nov 12:49 Dubai
 
-Plan: 3 done, 1 now, 1 running, 46 todo
+Plan: 4 done, 1 now, 46 todo
 
-- **running** z02: before anything is removed: 2x live shots of every surface in both themes (the 'before' set) and an inventory of what the live PC runs against what the repo ships (file by file: ~ and system-wide), kept for the causes (c rows) (~/.local/share/r29/z02/: bin-diff.txt (67 bin/ scripts equal HEAD; strays kawa-browser.flood-bak, kawa-float, kawa-sketch from October), theme-check.txt (theme.sh --check as root: 8 of 788 files differ, all __pycache__/*.pyc of kawa-torrents and kawatype): the managed files on the PC ARE the repo, so the difference from the proofs is elsewhere (c01: the PC is Fedora 44 with waybar 0.15.0, foot 1.27.0, gtk3 3.24.52, the proofs ran on 45; unmanaged strays; caches); shots still to take (never with this session's terminal in view) | the before shots wait until this session's terminal is off the screen)
-- **now** z04b: the owner (12:38): upgrade the PC to Fedora 45 and carry on by itself after each boot. dnf5 system-upgrade download --releasever=45 (log /var/tmp/r29-f45-download.log), then z05 and z06, then the offline upgrade reboot, then z07 on 45 (download done Fri 13 Nov 12:39 (EXIT 0, /var/tmp/r29-f45-download.log): 1906 upgraded, 42 installed, 1 removed (protobuf-compiler, with --allowerasing), gh and python3-pyOpenSSL to 45's own; the transaction waits for dnf5 offline reboot | the after-boot hook (r29-continue) still needs the owner's yes; the before shots (z02) come before the removal)
+- **now** z04b: the owner (12:38): upgrade the PC to Fedora 45 and carry on by itself after each boot. dnf5 system-upgrade download --releasever=45 (log /var/tmp/r29-f45-download.log), then z05 and z06, then the offline upgrade reboot, then z07 on 45 (REBOOT INTO THE UPGRADE started Fri 13 Nov 12:49 (greetd disabled, dnf5 offline reboot). AFTER THE BOOT (console, tty1 logs dia in by itself, r29-continue reopens the session in auto mode): 1. check `. /etc/os-release; echo $VERSION_ID` = 45 and `dnf5 offline log --last`; a failed upgrade: read the log, fix, again; 2. mark this row done, z05 now; 3. z05 and z06 from the console (never: his files, Steam, ~/blasphemous-save-backup-20261022, ~/.config/fedokawaii/secrets.sh, browser profiles, ~/.local/share/r29, ~/dojo, /usr/local/lib/ollama, /usr/local/bin/ollama, /etc/fstab, GRUB/snapper/zram/dnf repo files: setup rewrites those); 4. z07: setup from ~/dojo/fedokawaii as the ISO's first boot does (it resumes itself over its reboots; greetd comes back at its end); sudo is passwordless through /etc/sudoers.d/r29-round; undo: ~/fedokawaii-r29-backup-20261113/UNDO.md)
 
 ## Audit (r29-audit.tsv)
 
@@ -30,12 +29,15 @@ Plan: 3 done, 1 now, 1 running, 46 todo
 ## Done rows
 
 - z01 (Fri 13 Nov 12:16): brief, checklist and plan in the tree; branch pulse on origin (first c6b9e0a3); r29-pulse.timer on since 12:27, every 5 min; main pushed 12:24; branch remote not on origin yet; sudo asks a password (z04)
+- z02 (Fri 13 Nov 12:48): ~/.local/share/r29/z02/ (bin-diff.txt, theme-check.txt: the managed files equal the repo) and ~/.local/share/r29/before/: 12 live shots, dark and light: desktop, launcher, quick settings, Super+U, power, terminal with fetch (local only: the session's terminal is in view, so never on the pulse). Seen: Super+3 by wtype did not change the workspace; quick-settings sliders are blue in both themes; the launcher is a bare list
 - z03 (Fri 13 Nov 12:35): ~/fedokawaii-r29-backup-20261113/: home.tar.zst (962 MB: ~/.config, ~/.local without the big stores, .bashrc*), system.tar.zst (57 MB: /etc, /var/lib/fedokawaii, /usr/local bin sbin lib/fedokawaii share), rpm-qa.txt (1938), rpm-userinstalled.txt, repolist, cargo, units, usr-local-files.txt (3687); UNDO.md there and on the pulse; whole-system undo = snapper root #441, home #246
 - z04 (Fri 13 Nov 12:31): the owner gave root in the session (12:30: a test PC, no data critical); used per command, never written to the tree, the ledger or the pulse; no standing sudo rule; snapper pair before any change: root #441, home #246 ("r29 before the clean slate")
 
 ## Last commits
 
 ```
+bddaf21b Fri 12:49 r29: z04b: rebooting into the Fedora 45 upgrade; what to do after the boot is on the row
+a7fb3dd5 Fri 12:48 r29: z02 done (before shots, drift evidence); z04b ready for the upgrade reboot
 c787d770 Fri 12:39 r29: z04b: the Fedora 45 upgrade is downloaded and stored for the offline reboot
 76e6a657 Fri 12:35 r29: z03 done (backup and undo); z04b: the PC goes to Fedora 45, download running
 ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the managed files on the PC equal the repo
@@ -49,8 +51,6 @@ c902ab13 Fri 05:34 r28: s112b done (only the apply's restarts: waybar, kawa-rgb,
 c4005721 Fri 05:34 r28: s112a done (apply finished, EXIT 3 = gaming line for owner); s112b now
 c1bb4422 Fri 05:33 r28: s112a still running at 05:35 (theme reload)
 e9eccc63 Fri 05:32 r28: s112a still running at 05:33 (repair at Prowlarr)
-01846543 Fri 05:31 r28: s112a still running at 05:31 (repair at yazi)
-14a3f05d Fri 05:30 r28: s112a still running at 05:31 (past repair, ble.sh/LocalSend)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
