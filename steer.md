@@ -1652,3 +1652,11 @@ The bar's text (owner, 14:47): "on the top bar no bold font, all same size font,
 2. Small: pick the size at 1:1 on his 1080p screen so it reads comfortably and no larger, then size the bar's height and the icons to it (brief item 1: the bar is too tall). Text, icons and the scroll ends share one optical height and one baseline; measure it.
 3. The clock keeps its format with seconds and must not jitter as digits change: fixed-width digits.
 4. The same rule goes into the tokens file of S123, so menus and quick settings follow the same scale instead of inventing their own.
+
+## S127
+The wallpapers (owner, 14:48): "cut off the number of wallpapers drastically. I want a solid 60 wallpapers… handpicked by you for each side, that are minimal, super cool and nice: 120 (60 on each side), super refined, amazing quality wallpapers that fit us."
+1. The final ISO ships exactly 120: 60 for the dark side and 60 for the light side (the two sides the wallpapers already have). Everything else leaves the tree and the ISO; say the before and after counts and sizes.
+2. **Handpicked means looked at.** Let a script do the first cut with no model in the loop: drop anything below the screen's native size, anything with compression artefacts or banding, near-duplicates (perceptual hash), and anything on which the bar fails the contrast test of S123.2 in the bar's strip. Then judge the survivors on contact sheets and keep the best 60 a side.
+3. What "fits us" means: minimal, calm, deliberate; the system's palette and its retro pixel and Japanese ink character; room for windows and the floating bar; nothing busy, nothing that fights text; no branding, no characters that are not original; each side coherent as a set, with variety inside it but no odd one out.
+4. If fewer than 60 a side meet the bar, ship fewer and say so; do not pad the set with weaker ones, and do not copy or download art that is not ours to ship. Every file's origin and right to ship is on the row.
+5. Uniform files: one format, native resolution, sensible names in one convention, the picker showing them in a clean order with the default for each side chosen on purpose.
