@@ -1,6 +1,6 @@
 ROUND 29 (S115, S116 read 13:45): the setup's phase 1 runs again (it was cut by the 13:31 reboot); the PC restarts by itself after it and the session comes back with nothing typed (the console's auto-login and hook are fixed for Fedora 45's kmscon). If a boot ever stops at a login prompt, type: dia
 
-# Round 29 pulse, Fri 13 Nov 13:50 Dubai
+# Round 29 pulse, Fri 13 Nov 13:55 Dubai
 
 Plan: 7 done, 1 now, 45 todo
 
