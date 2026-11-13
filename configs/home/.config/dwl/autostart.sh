@@ -56,13 +56,16 @@ fi
 # (the timer stops with the session: one that ends sooner leaves the boot unmarked)
 systemctl --user start grub-boot-success.timer 2>/dev/null
 
-# keep CMD… — run a session helper and start it again should it ever crash; a clean exit
-# (status 0) ends it, and five crashes inside a minute give up with a notice rather than
+# keep [--once] CMD… — run a session helper and start it again whenever it stops while the
+# session runs: a crash, and a clean end too (foot --server answers a pkill with status 0, and
+# Super+Return then opened nothing until the next login). --once: its clean end is its work
+# done (the browser's warm-up, dwl's status read to its end). Five stops inside a minute give up with a notice rather than
 # loop; one that is not installed is said once. swayidle alone is never given up on (it locks
 # the screen before every sleep): five crashes in a minute pause it 30 s instead, with sleep
 # blocked meanwhile (systemd-inhibit), and a notice the first time. dwl ends every one of
 # these with the session (they share its process group).
 keep() {
+  once=0; [ "$1" = --once ] && { once=1; shift; }
   always=0; [ "$1" = swayidle ] && always=1
   command -v "$1" >/dev/null || {
     notify-send -a desktop -u critical -- "$SEAL  $1 is not installed" "the session runs without it; fedokawaii repair puts it back" 2>/dev/null
@@ -70,7 +73,7 @@ keep() {
   }
   n=0 t0=$(date +%s) said=0
   while :; do
-    "$@" && return 0
+    "$@" && [ "$once" = 1 ] && return 0
     now=$(date +%s)
     [ $((now - t0)) -gt 60 ] && n=0 t0=$now
     n=$((n + 1))
@@ -138,7 +141,7 @@ QT_NO_XDG_DESKTOP_PORTAL=1 keep /usr/libexec/lxqt-policykit-agent </dev/null &  
 keep udiskie </dev/null &                          # drives: open when plugged in (~/.config/udiskie, kawa-drives)
 keep kawa-drives watch </dev/null &               # the bar's USB mark and ~/Drives, on every change
 keep kawa-downloads watch </dev/null &            # the bar's download mark, and a notice as one finishes
-{ sleep 8; keep kawa-browser --warm; } </dev/null >/dev/null 2>&1 &   # the browser, no window: Super+B a word to it (after the login's rush)
+{ sleep 8; keep --once kawa-browser --warm; } </dev/null >/dev/null 2>&1 &   # the browser, no window: Super+B a word to it (after the login's rush)
 keep kawa-clipkeep </dev/null &                   # a copy outlives the app it came from
 kawa-carry hint </dev/null &                       # a fresh install, the drive with your things plugged in: said once
 keep wl-paste --watch kawa-clip --store </dev/null &   # clipboard history (Super+V): text and pictures
@@ -172,5 +175,5 @@ trap leave TERM HUP
 
 # the bar's workspaces, layout, title and keyboard layout, from dwl's status on stdin (should
 # the reader give up, the stream is still read to its end: the session lasts while dwl does)
-keep kawa-dwlstatus || cat >/dev/null
+keep --once kawa-dwlstatus || cat >/dev/null
 leave

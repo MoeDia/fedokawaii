@@ -159,7 +159,7 @@ out=$(PATH="$STUBS:$TMP/kbin:$TMP/sys" "$SETSID" "$TMP/shbin/sh" "$AS" </dev/nul
 eq "$r" 2; has "$out" "log out and in"
 eq "$(cat "$CALLS")" "" "nothing started"; [[ -d $BAR/DP-1 ]] && _ok || _no "the running session's bar files were removed"
 
-case_ "a helper that crashes comes back; a clean exit is left alone"
+case_ "a helper that crashes comes back"
 setup; printf '0\n' >"$TMP/n"
 stub udiskie 'n=$(cat "'"$TMP"'/n"); echo $((n + 1)) >"'"$TMP"'/n"; [ "$n" -lt 2 ] && exit 1; trap "exit 0" TERM; "'"$TMP"'/sys/zzz" 600 & wait $!'
 up; settled waybar; ncalls udiskie 3; settled udiskie; nap 0.5
@@ -167,6 +167,13 @@ eq "$(grep -c '^udiskie' "$CALLS")" 3 "two crashes, then it stays"
 eq "$(grep -c '^sleep 1$' "$CALLS")" 2 "a second's pause before each restart"
 eq "$(grep -c 'start mako.service' "$CALLS")" 1 "mako: its unit started once, never kept here (D-Bus starts it again)"
 not_called "keeps stopping"; quit; down
+case_ "a helper ended cleanly while the session runs (a SIGTERM answered with status 0, as foot --server answers a pkill) comes back too"
+setup; printf '0\n' >"$TMP/n"
+stub foot 'n=$(cat "'"$TMP"'/n"); echo $((n + 1)) >"'"$TMP"'/n"; [ "$n" -lt 1 ] && exit 0; trap "exit 0" TERM; "'"$TMP"'/sys/zzz" 600 & wait $!'
+up; settled waybar; ncalls foot 2; settled foot; nap 0.5
+eq "$(grep -c '^foot --server' "$CALLS")" 2 "ended once, started again: Super+Return still opens a terminal"
+not_called "keeps stopping"; quit; down
+
 case_ "a helper that keeps crashing: given up after five in a minute, with a notice that says so"
 setup; stub waybar 'exit 1'; up; settled foot swayidle
 until_has "$CALLS" 'keeps stopping'
