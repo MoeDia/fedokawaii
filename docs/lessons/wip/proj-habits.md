@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [proj-site]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz

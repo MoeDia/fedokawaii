@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [git-remote]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -140,6 +140,6 @@ a: fail
 Next: pytest, a tool that finds every test and runs it for you.
 
 ## checked
-- The Python Language Reference (the assert statement), 3.14: https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement
-- The Python Language Reference (the import statement), 3.14: https://docs.python.org/3.14/reference/simple_stmts.html#the-import-statement
-- Python Setup and Usage (command line, -O), 3.14: https://docs.python.org/3.14/using/cmdline.html#cmdoption-O
+- The Python Language Reference (the assert statement), 3.15: https://docs.python.org/3.15/reference/simple_stmts.html#the-assert-statement
+- The Python Language Reference (the import statement), 3.15: https://docs.python.org/3.15/reference/simple_stmts.html#the-import-statement
+- Python Setup and Usage (command line, -O), 3.15: https://docs.python.org/3.15/using/cmdline.html#cmdoption-O

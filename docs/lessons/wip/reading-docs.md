@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [security-basics-2]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -109,8 +109,8 @@ a: -B 1
 Next: SQL, a database and a first question to it.
 
 ## checked
-- The Python Standard Library (json.tool, command line interface), 3.14: https://docs.python.org/3.14/library/json.html#module-json.tool
-- The Python Standard Library (argparse, mutual exclusion), 3.14: https://docs.python.org/3.14/library/argparse.html#mutual-exclusion
-- The Python Standard Library (pydoc), 3.14: https://docs.python.org/3.14/library/pydoc.html
+- The Python Standard Library (json.tool, command line interface), 3.15: https://docs.python.org/3.15/library/json.html#module-json.tool
+- The Python Standard Library (argparse, mutual exclusion), 3.15: https://docs.python.org/3.15/library/argparse.html#mutual-exclusion
+- The Python Standard Library (pydoc), 3.15: https://docs.python.org/3.15/library/pydoc.html
 - GNU grep manual (context line control), 3.12: https://www.gnu.org/software/grep/manual/grep.html#Context-Line-Control
 - GNU coreutils manual (sort invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html

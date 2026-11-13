@@ -5,7 +5,7 @@ part: 2
 minutes: 15
 needs: [tests-pytest]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz
@@ -133,4 +133,4 @@ Next: security, the basics: where a secret belongs, and where it never goes.
 - Linux man-pages (execve(2), interpreter scripts), 6.19: https://man7.org/linux/man-pages/man2/execve.2.html
 - GNU coreutils manual (env invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/env-invocation.html
 - GNU coreutils manual (chmod invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html
-- The Python Standard Library (pathlib, Path.home), 3.14: https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.home
+- The Python Standard Library (pathlib, Path.home), 3.15: https://docs.python.org/3.15/library/pathlib.html#pathlib.Path.home

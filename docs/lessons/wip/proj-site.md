@@ -5,7 +5,7 @@ part: 2
 minutes: 25
 needs: [proj-bookshelf]
 standard: 2
-software: python 3.14
+software: python 3.15
 ---
 ## remember
 ```quiz

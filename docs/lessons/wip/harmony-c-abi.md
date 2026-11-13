@@ -21,13 +21,13 @@ Build one C function into a library and list what it offers to other programs:
 ```bash
 printf 'int add(int a, int b) { return a + b; }\n' > add.c
 gcc -shared -fPIC -o libadd.so add.c
-nm -D libadd.so | grep ' T '
+nm -D --defined-only --just-symbols libadd.so
 ```
 
 nm lists the names the library shows to the world:
 
 ```output
-0000000000000389 T add
+add
 ```
 
 ## idea
@@ -125,7 +125,7 @@ a: A shared library
 Next: memory side by side, who owns a thing and who frees it.
 
 ## checked
-- nm(1), binutils: https://man7.org/linux/man-pages/man1/nm.1.html
+- nm, GNU Binutils, 2.47: https://sourceware.org/binutils/docs/binutils/nm.html
 - Python ctypes, 3: https://docs.python.org/3/library/ctypes.html
 - Rust FFI, nomicon: https://doc.rust-lang.org/nomicon/ffi.html
 - LuaJIT FFI, 2.1: https://luajit.org/ext_ffi.html
