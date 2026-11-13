@@ -76,6 +76,7 @@ Plan: 40 done, 1 now, 1 owner, 57 todo
 ## Last commits
 
 ```
+026d76fb Sat 00:20 launcher: no heading, as tall as what it finds (eight rows at most), 256 px of content (S141)
 09ead1ff Fri 23:28 r29: s141: the launcher measured, the cut decided for the next sitting
 6bf9e5d8 Fri 23:26 r29: S141 to S144 in the plan; the launcher reopened (s141 now)
 49a06338 Fri 21:37 r29: i06b: the animation regress started; what to read is on the row
@@ -90,7 +91,6 @@ d64918f2 Fri 17:52 tests: the bar-gap case says 33 rows
 b99a4eaf Fri 17:50 bar: shorter and lighter (S114.1): 33 rows for 39, tiles 26 px, the words Regular; the scroll and the lantern hang from the top edge
 8739f750 Fri 17:31 the surface registry (docs/surfaces.tsv) and its shooter; keep's run-once helpers marked by a variable (the dependency check read the flag as a program)
 0734e5bb Fri 17:17 r29: the plan's times put right (I had estimated them; the commits' own times stand now)
-b34c74e7 Fri 17:17 session: a helper that ends cleanly while the session runs comes back (the terminal server after a pkill)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
