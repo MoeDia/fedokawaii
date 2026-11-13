@@ -87,7 +87,7 @@ case_ "no module of the bar holds a fixed width"
 bad=$(grep -nE 'min-width: *[0-9]+px' "$CSS" | grep -vE 'min-width: *(0|1)px')
 [[ -z $bad ]] && _ok || _no "$bad"
 
-case_ "the tiles, from the style and the drawings: 39 rows (the frame of §4), 8 px paper to ink, 4 / 12 px hairline to hairline, the outer hairlines on x 8 and x 1911, the stamp's numeral inside its seal, the clock's words 10 px from its bands"
+case_ "the tiles, from the style and the drawings: 33 rows (the frame of §4), 8 px paper to ink, 4 / 12 px hairline to hairline, the outer hairlines on x 8 and x 1911, the stamp's numeral inside its seal, the clock's words 10 px from its bands"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import re, sys
 from PIL import Image, ImageFont, ImageDraw
