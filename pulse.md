@@ -1,10 +1,11 @@
-ROUND 29 (S115, S116 read 13:45): the setup's phase 1 runs again (it was cut by the 13:31 reboot); the PC restarts by itself after it and the session comes back with nothing typed (the console's auto-login and hook are fixed for Fedora 45's kmscon). If a boot ever stops at a login prompt, type: dia
+LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
+ROUND 29 (S115 to S123 read): the clean install is built, verify 264 of 265; the one red is his: a damaged video in ~/downloads (Death Note 05), found by the disk check. Now: real reboots to prove the session comes back by itself with no login.
 
-# Round 29 pulse, Fri 13 Nov 14:40 Dubai
+# Round 29 pulse, Fri 13 Nov 14:44 Dubai
 
-Plan: 7 done, 1 now, 48 todo
+Plan: 8 done, 1 now, 49 todo
 
-- **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version (RESTARTED Fri 13 Nov 13:55 as the user unit r29-z07 (sudo -n bash fedokawaii.sh all; log ~/.local/share/r29/z07-phase1.log, appended): the first run was cut at 13:31 in step 1.4 (dnf upgrade, the helium download; no transaction begun, helium-bin still 0.21.2.1) by a reboot typed on the console; steps 1.0 to 1.3 are marked done, the resume service was not yet installed. Setup restarts the PC itself after phases 1 and 2 and carries on alone (fedokawaii-resume.service, log /var/log/fedokawaii.log); at its end greetd comes back and the PC restarts into the login screen. AFTER EACH BOOT a session of the round (r29-continue brings it): 1. sudo bash /usr/local/lib/fedokawaii/setup.sh --status (before phase 1's end: sudo bash ~/dojo/fedokawaii/setup.sh --status) and tail the log; a stopped step: read why, fix the cause in the repo with a test, run again; 2. once the phase is done: verify (fedokawaii verify), then put the installer's own baseline back (z06/var-lib-fedokawaii.before/baseline-userinstalled, 54 packages: this run recorded every package as his), mark done, z08 now. Step 3.10 moves Steam from this account into the play world (the product's own design; games and saves are copied first): a copy-on-write copy of ~/.steam* and ~/.local/share/Steam is in ~/fedokawaii-r29-backup-20261113/steam-host (13 GB, UNDO.md says how back).)
+- **now** s116: S116 (inbox, 13:36): the auto-continue must bring the session back after every boot with nothing typed (claude -c, no permission prompts, Remote Control, Fable 5.2); why it left no log at the 12:55 boot; a real reboot as the test (Cause and first fix: commit 811a4d47's note (kmscon: the getty auto-login never ran, the hook's tty test false on pts/0). The boot of 13:43 showed the next hole: setup held tty1, he had to press Alt+F2 and log in (14:14); and with greetd back there is no console login at all. SO NOW: r29-continue.service on the lingering user manager, no login and no screen (r29-pty gives the terminal; proven 14:43 with a throw-away session that wrote /tmp/r29-proof), --resume of the id in ~/.local/share/r29/session, Restart=always after 5 min, r29-watch.timer restarts one silent for 30 min. TEST: real reboots; each must leave a 'continue from service' line in continue.log with nothing typed. Reboot 1 at 14:52.)
 
 ## Audit (r29-audit.tsv)
 
@@ -37,10 +38,12 @@ Plan: 7 done, 1 now, 48 todo
 - z04b (Fri 13 Nov 12:57): Fedora 45 since the boot of 12:55 (VERSION_ID=45, kernel 7.3.3-300.fc45): the offline transaction ran 3872 steps and ended "Transaction complete", 0 failed units, 1942 fc45 packages, 11 fc44 left (to look at in z06); tty1 logged dia in and r29-continue reopened the session; greetd stays disabled until z07 ends. Never in z05/z06: his files, Steam, ~/blasphemous-save-backup-20261022, ~/.config/fedokawaii/secrets.sh, browser profiles, ~/.local/share/r29, ~/dojo, /usr/local/lib/ollama, /usr/local/bin/ollama, /etc/fstab, GRUB/snapper/zram/dnf repo files (setup rewrites those); sudo is passwordless through /etc/sudoers.d/r29-round; undo: ~/fedokawaii-r29-backup-20261113/UNDO.md
 - z05 (Fri 13 Nov 13:20): ~/.local/share/r29/z05/z05-home.sh ran after the owner approved it: 301 paths removed, 0 refused (the list with sizes: z05/removed.txt). Left in ~: secrets.sh alone in ~/.config/fedokawaii, the browser profiles, gh, git, libvirt, his own tools (opencode, uncork, qBittorrent, agy, getit, httpx, game-shelf), Steam, his podman images (uncork-wine, py315, the fedora bases), ~/.local/share/fedokawaii/models (a 12 GB gguf the repo does not name), the round caches in ~/.cache, the r29 units; ~/.local/src and ~/.local/lib/fedokawaii are gone
 - z06 (Fri 13 Nov 13:40): z06/z06-system.sh ran as root after the owner approved it: 118 paths removed, 0 refused (z06/removed.txt; a copy of the old /var/lib/fedokawaii in z06/var-lib-fedokawaii.before). /usr/local/bin holds ollama only; no fedokawaii or kawa file left in /etc units, /usr/local/lib, /usr/share/icons, plymouth; the network is up, 0 failed units. Decided: the packages stay (each replaced by its Fedora 45 build at 12:55, only rpm's files); kept until setup writes them whole again, compared in z08: fstab (with the updater's subvolume fk at /var/lib/fedokawaii/update, emptied), /etc/default/grub, /etc/kernel/cmdline, /boot/grub2 with the sumi menu theme, snapper, zram, the repo files, firewalld, NetworkManager; never: ollama, the asobi user and /home/asobi (Steam), /etc/ssh
+- z07 (Fri 13 14:50): Built from the repo, phase done 14:21, login (greetd) enabled, the resume unit gone; verify 264 of 265. Three stops on the way, each fixed with a test: 1. a system Flatpak remote made before the mask (a0607338); 2. 1244 files of a round-27 test under ~/.cache/r27-main owned by a sub-id (removed: ours); 3. the build's end died on the last scrub's errors and would start again at every boot (3125ebf9). STILL RED, and his: one checksum error in ~/downloads, Death Note 05 .mkv (scrub 14:38, csum=1; the two damaged round VM disks pf-45 and r27-updates removed, 63 GB). Not mine to delete or re-fetch; verify stays red on it by design. The installer's baseline is back (54 packages). The restart into the login screen is s116's test.
 
 ## Last commits
 
 ```
+655ad702 Fri 14:44 r29: z07 done (built, verify 264 of 265); S117 to S123 in the plan; s116 now (reboot proof)
 3125ebf9 Fri 14:33 setup: what the last scrub found is said at the end of a build, and no longer stops it
 a0607338 Fri 14:18 asobi: the system-wide Flatpak remotes the package's service made before the mask go too
 811a4d47 Fri 13:41 r29: S116 read (row s116): the console auto-continue fixed for Fedora 45's kmscon; z07 phase 1 started again
@@ -55,7 +58,6 @@ bddaf21b Fri 12:49 r29: z04b: rebooting into the Fedora 45 upgrade; what to do a
 a7fb3dd5 Fri 12:48 r29: z02 done (before shots, drift evidence); z04b ready for the upgrade reboot
 c787d770 Fri 12:39 r29: z04b: the Fedora 45 upgrade is downloaded and stored for the offline reboot
 76e6a657 Fri 12:35 r29: z03 done (backup and undo); z04b: the PC goes to Fedora 45, download running
-ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the managed files on the PC equal the repo
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
