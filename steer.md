@@ -1757,3 +1757,10 @@ The owner (19:58): "tell it to run a full ultraview in the very end when I say e
 1. Not now and not on your own decision. It runs once, at the very end: after he has picked the design (S132.5), the other skin is removed, and he says in a numbered block here that everything is perfect.
 2. Then: the full review over the final tree, every finding read by Fable, real ones fixed with a test that fails first, the rest answered in one line each; tests and a short soak again; only then the final ISO of S132.5.
 3. If the review cannot be started from an unattended session, or it bills outside his plan, do not start it: put the exact short thing for him to type, and the cost as the documentation states it, on the first pulse line.
+
+## S141
+The launcher, seen by the owner on the live PC (22:29): "it's too big and ugly for no reason at all". His item 9 is not done by recolouring the icons (20c20565); do not count it done.
+1. Shoot the live launcher at 1:1 next to the bar and a menu and measure it: its width and height against the screen, row height, icon size, font size, padding. Say on the row what makes it big (a fixed size, oversized rows or icons, a font off the scale, empty space).
+2. Redesign it as one of the family, not a restyle: the bar's text size and weight (S126), the spacing scale (S131), the same border, radius, ink and contrast as the menus (S136), icon and app name only (his standing rule), the search field with its caret clear of the edges (S133). Small and calm: as wide and as tall as its content needs and no more, a comfortable number of rows visible, centred where the eye expects.
+3. No decoration that does nothing. Every pixel of it is asked the S128 question.
+4. Prove it with 1:1 and 2x shots, dark and light, empty search, a typed search with few results, and the longest app name; put the before and after sizes on the row. The Minimal skin (S129) gets its own, barer version later.
