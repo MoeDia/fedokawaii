@@ -1592,3 +1592,10 @@ Replaces S119.3's "the same set the repo already sets up for Helium" (owner, 13:
 1. The extensions are exactly two: uBlock Origin and Proton Pass, each from Mozilla's own add-on site, installed and enabled by policy, pinned in the toolbar, no prompts.
 2. Decided for him (zero redundancy, one tool per job): nothing else. Firefox's own strict tracking protection and HTTPS-only mode already do what Privacy Badger, HTTPS Everywhere and the CDN-replacement add-ons did, and a dark-mode add-on would fight the design. If testing shows a real gap an add-on would close, name it on the pulse with the reason instead of adding it quietly.
 3. Never type, store or see his Proton password: the extension is installed signed-out and he signs in himself.
+
+## S121
+The owner wants his live web page back (14:04: "I want a web portal, deal with that"), as round 28 had with r28-track's page. Do this now, alongside the install, before anything else new:
+1. `r29-track`: a small read-only page served from the PC to his home network, refreshing itself every few seconds. It shows: what is being done right now and since when; whether a session is alive (last transcript activity, in seconds); the install's phase and step with the log's last lines; the plan (done, now, todo); the audit table per area; the newest done rows; the last commits; the newest shots as thumbnails; anything that needs him, at the very top in red.
+2. Read-only: no buttons, no commands, no steering through it (`fk-remote` stays retired). Reachable on the home network only, on one port opened for that, nothing exposed to the internet. Never show the terminal's content, secrets or tokens.
+3. It starts at boot and survives every reboot of the round, so the page is there even when no session is. It is round tooling: never in the ISO, removed at the close.
+4. Put its address on the first pulse line as "LIVE PAGE: http://<the PC's address>:<port>" the moment it answers from another device's point of view (check with the firewall rule in place), and keep that line there.
