@@ -1071,7 +1071,7 @@ if ((CHECK == 0)) && [[ -n $ROOT_HOME && -d $ROOT_HOME && $TARGET_HOME != "$ROOT
   want=$(printf '%s\n' '# >>> fedokawaii prompt (theme.sh; removed with this block)' \
     "[ -r $TARGET_HOME/.bashrc.d/fedokawaii.sh ] && . $TARGET_HOME/.bashrc.d/fedokawaii.sh" \
     '# <<< fedokawaii prompt')
-  have=$(sed -n '/^# >>> fedokawaii prompt/,/^# <<< fedokawaii prompt/p' "$rb" 2>/dev/null)
+  have=$(sed -n '/^# >>> fedokawaii prompt/,/^# <<< fedokawaii prompt/p' "$rb" 2>/dev/null) || have=''   # (no ~/.bashrc there yet: made below)
   if [[ $have != "$want" ]]; then
     sed -i '/^# >>> fedokawaii prompt/,/^# <<< fedokawaii prompt/d' "$rb" 2>/dev/null || true
     printf '\n%s\n' "$want" >>"$rb" || die "could not add the prompt to $rb"

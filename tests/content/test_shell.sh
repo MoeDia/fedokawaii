@@ -305,6 +305,11 @@ root_block "$rh"; lacks "$(cat "$rh/.bashrc")" old
 eq "$(grep -c '^# >>> fedokawaii prompt' "$rh/.bashrc")" 1
 rm -f "$rh/.bashrc"; root_block "$rh" 1; [[ -e $rh/.bashrc ]] && _no "a --check run wrote root's file" || _ok
 root_block "$TMP/nohome"; [[ -e $TMP/nohome ]] && _no "a missing root home was created" || _ok
+case_ "theme.sh: a root home with no ~/.bashrc yet (theme.sh stops at any failing line: set -e): the file is made, the run goes on"
+rh2=$TMP/roothome2; mkdir -p "$rh2"
+FEDOKAWAII_ROOT_HOME=$rh2 TARGET_HOME=$HOME CHECK=0 bash -ec 'log() { :; }; die() { echo "$*" >&2; exit 1; }; '"$blk"'; echo went-on' >"$TMP/rb2" 2>&1
+has "$(cat "$TMP/rb2")" went-on
+eq "$(grep -c '^# >>> fedokawaii prompt' "$rh2/.bashrc" 2>/dev/null)" 1
 case_ 'the prompt file still decides the sign by EUID (root gets the #)'
 grep -q 'EUID' "$HOME/.bashrc.d/fedokawaii.sh" && _ok || _no "the prompt file no longer looks at EUID"
 
