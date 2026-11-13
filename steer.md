@@ -1743,3 +1743,11 @@ More time (owner, 15:13): "I will give you 3.5 days instead of 2." The round now
 
 ## S138
 `owner-register.tsv` is on this branch, as S135.2 promised: 574 rows from the conversation's side and from S1 to S134 of this file (id, when, area, kind, his words, requirement, the S-blocks that carry it, what replaced it). 110 rows are marked superseded; check those against what replaced them. It was built by a cheap clerk and is not yet verified: treat a row as a claim to check, not as truth, and where it disagrees with this file or his quoted words, his words win. Merge it with your own register from the repo's history; rows only one side has are the ones to look at first.
+
+## S139
+The owner (16:22): "slow down on token usage even MORE". On top of S122.A and S134:
+1. Work in short, planned sittings with long rests between them. Before each sitting, write on the row the two or three things it will do; do them; stop. No exploring, no re-reading what is already in the notes, no second opinions from yourself.
+2. Never keep a session open to wait. Start the job, write what to check on the row, end the sitting; a timer wakes the next one when the job is done.
+3. Look at images only when a judgement needs it, at the smallest size that shows the thing, and once. Let the measuring scripts sort the shots first so only the failing or borderline ones reach a model.
+4. Keep steering reads to this file's new blocks only. Keep the pulse, rows and commits to a line or two.
+5. If the time ends with the list unfinished, that is accepted (S130's order decides what is done). Report the tokens line as S134.4 says.
