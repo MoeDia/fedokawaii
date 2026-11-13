@@ -1,3 +1,5 @@
+ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
+
 # Round 29 pulse, Fri 13 Nov 12:49 Dubai
 
 Plan: 4 done, 1 now, 46 todo
@@ -36,6 +38,7 @@ Plan: 4 done, 1 now, 46 todo
 ## Last commits
 
 ```
+ecb6b2e6 Fri 12:49 r29: S114 read and in the plan
 bddaf21b Fri 12:49 r29: z04b: rebooting into the Fedora 45 upgrade; what to do after the boot is on the row
 a7fb3dd5 Fri 12:48 r29: z02 done (before shots, drift evidence); z04b ready for the upgrade reboot
 c787d770 Fri 12:39 r29: z04b: the Fedora 45 upgrade is downloaded and stored for the offline reboot
@@ -50,7 +53,6 @@ af6a2657 Fri 05:38 r28: s112d done (UNDO S112 on the pulse: config/toolkit tarba
 c902ab13 Fri 05:34 r28: s112b done (only the apply's restarts: waybar, kawa-rgb, RGB off); s112c now
 c4005721 Fri 05:34 r28: s112a done (apply finished, EXIT 3 = gaming line for owner); s112b now
 c1bb4422 Fri 05:33 r28: s112a still running at 05:35 (theme reload)
-e9eccc63 Fri 05:32 r28: s112a still running at 05:33 (repair at Prowlarr)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
