@@ -1775,3 +1775,11 @@ Two things from the owner (22:33).
 4. Zoomed crops (4x, nearest-neighbour) of every icon, before and after, in the S125 sets; the S131.5 script flags any icon whose edges are soft.
 
 **B. The Minimal skin** (S129): "go as minimal as possible, even prompt wise, on EVERY level". No level is exempt: the prompt (down to a bare symbol if that is what remains), the bar, the launcher, menus, borders, icons, the lock, boot, fetch, notifications, wording, even how many things are on screen at once. Remove until only function and the DNA's barest trace are left, then check that every function is still reachable and that contrast and spacing still hold. Refined keeps the agreed prompt and pieces; Minimal owes them nothing.
+
+## S143
+More on the Minimal skin (owner, 22:37): "even 0 transparency. Strip down the design butt naked, to a massive PERFORMANCE JUMP." Minimal is now also the fast skin; this adds to S142.B and S129.2.
+1. **Nothing that costs frames or watts for looks**: no transparency anywhere (the terminal's 0.99 becomes fully opaque, in Minimal only), no blur, no shadows, no rounded corners if they cost a shader pass, no animations or transitions (changes are instant), no swaying lantern or anything else that redraws while idle, no gradients, a flat-colour or single still background if a wallpaper costs anything measurable. An idle desktop redraws nothing.
+2. **Fewer things running**: every process, timer, poll and bar module that Minimal can live without is off in it. Polling becomes event-driven or slower where it must stay.
+3. **Measure the jump, both skins, same machine, same steps**: frame time and dropped frames while moving, resizing and switching windows at 144 Hz; idle CPU and GPU use and wake-ups per second; compositor and bar memory; cold boot to greeter and login to usable desktop; launcher and menu open latency; input latency if it can be measured honestly. Numbers before and after on the row and side by side on the return page. If a removal buys nothing measurable, say so; it can still go for the look, but do not claim speed for it.
+4. The one switch of S129.3 may need to turn features off as well as swap tokens; keep it one switch and keep the shared code shared.
+5. Whatever proves to be pure gain with no visible loss goes into Refined too (S123.3: keep what is faster).
