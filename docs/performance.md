@@ -70,7 +70,7 @@ dark, idle, `tools/perf.sh` and `tools/perf-load.sh`). Each budget says why.
 ## 5. Safety
 
 Tests that need his hardware (the GPU, 144 Hz) run on the PC only while it is idle
-(`tools/away.sh`), locked, and none of his apps open; nothing of his is stopped or closed.
+(the round's own away mode), locked, and none of his apps open; nothing of his is stopped or closed.
 A run stops at once if input arrives, or a temperature reaches its vendor's documented limit
 (read from the hwmon `*_crit` value the driver exposes). Everything else runs in the VM.
 
