@@ -1,11 +1,12 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29 (S115 to S123 read): the clean install is built, verify 264 of 265; the one red is his: a damaged video in ~/downloads (Death Note 05), found by the disk check. Now: real reboots to prove the session comes back by itself with no login.
 
-# Round 29 pulse, Fri 13 Nov 15:50 Dubai
+# Round 29 pulse, Fri 13 Nov 15:55 Dubai
 
-Plan: 10 done, 1 now, 52 todo
+Plan: 11 done, 2 now, 52 todo
 
-- **now** z08: a fresh VM install of the same commit; compare with the PC file by file; each difference is an apply bug with a test that fails first
+- **now** p01: the prompt, the rest of S124: 1:1 and 2x shots after a resize, clear, scrollback, in a narrow tile, under ssh and sudo -i at each font size foot allows; a pixel test (tools/regress/prompt-geometry.sh still measures the round-28 seal: replace it); as root a command with no output is followed by two blank lines instead of one (seen in cond-dark-1x.png); apply to the PC with fedokawaii apply (the home files were copied by hand for the shots)
+- **now** p01: the report to the owner: a table per area (checked, passed, failed, fixed) with the shots; he looks before any release
 
 ## Audit (r29-audit.tsv)
 
@@ -40,11 +41,13 @@ Plan: 10 done, 1 now, 52 todo
 - z06 (Fri 13 Nov 13:40): z06/z06-system.sh ran as root after the owner approved it: 118 paths removed, 0 refused (z06/removed.txt; a copy of the old /var/lib/fedokawaii in z06/var-lib-fedokawaii.before). /usr/local/bin holds ollama only; no fedokawaii or kawa file left in /etc units, /usr/local/lib, /usr/share/icons, plymouth; the network is up, 0 failed units. Decided: the packages stay (each replaced by its Fedora 45 build at 12:55, only rpm's files); kept until setup writes them whole again, compared in z08: fstab (with the updater's subvolume fk at /var/lib/fedokawaii/update, emptied), /etc/default/grub, /etc/kernel/cmdline, /boot/grub2 with the sumi menu theme, snapper, zram, the repo files, firewalld, NetworkManager; never: ollama, the asobi user and /home/asobi (Steam), /etc/ssh
 - z07 (Fri 13 14:50): Built from the repo, phase done 14:21, login (greetd) enabled, the resume unit gone; verify 264 of 265. Three stops on the way, each fixed with a test: 1. a system Flatpak remote made before the mask (a0607338); 2. 1244 files of a round-27 test under ~/.cache/r27-main owned by a sub-id (removed: ours); 3. the build's end died on the last scrub's errors and would start again at every boot (3125ebf9). STILL RED, and his: one checksum error in ~/downloads, Death Note 05 .mkv (scrub 14:38, csum=1; the two damaged round VM disks pf-45 and r27-updates removed, 63 GB). Not mine to delete or re-fetch; verify stays red on it by design. The installer's baseline is back (54 packages). The restart into the login screen is s116's test.
 - s116 (Fri 13 14:46): Cause and first fix: commit 811a4d47's note (kmscon: the getty auto-login never ran, the hook's tty test false on pts/0). The boot of 13:43 showed the next hole: setup held tty1, he had to press Alt+F2 and log in (14:14); and with greetd back there is no console login at all. SO NOW: r29-continue.service on the lingering user manager, no login and no screen (r29-pty gives the terminal; proven 14:43 with a throw-away session that wrote /tmp/r29-proof), --resume of the id in ~/.local/share/r29/session, Restart=always after 5 min, r29-watch.timer restarts one silent for 30 min. TEST: real reboots; each must leave a 'continue from service' line in continue.log with nothing typed. Reboot 1 at 14:52. RESULT: reboot at 14:44, continue.log 'Fri 13 14:45 continue from service (boot 8 s up)', nothing typed, greetd's greeter on tty1, page and pulse up. Every later reboot of the round is one more proof (the log keeps the lines). For the 30-reboot stress: take ~/.local/share/r29/continue away for its length, or each boot starts a session.
+- z08 (Fri 13 16:05): tools/vm-smoke.sh f45 from the fresh Fedora 45 (14:46 to 15:13, 27 min): built, verify 280 of 280, desktop up; 'red' only for 2 unknown log lines (ACPI IRQ 4 override; ddcutil's sleep cache), both the VM's hardware. Manifests of both machines (/etc, /usr/local, the home's configs, unit states, packages; ~/.local/share/r29/z08/): 4455 files in the VM, 53 only there, 118 differ, almost all identity (keys, ids, passwd), hardware (grub, btop's gpu box, mpv's profile) or his own (browser profiles, Ollama: ledger line 4233, his tools). REAL DIFFERENCES, each a row: x01 a fresh install keeps what the PC does not have (avahi, passim, systemd-networkd, nilfs, f2fs and udf tools, the modem firmware plugin: 27 packages) and Fedora 45's new sockets on (systemd-report*, journalctl-metrics), while the PC keeps getty@ and systemd-tpm2-clear on: one state for both, set by setup; x02 the toolkit copy on the PC carries 228 untracked files of the working copy (docs/projects).
 - p00 (Fri 13 15:50): WHY IT BROKE (live 1:1 shot, pixels counted): the $ was 14 x 20 px, two cells, against lowercase letters of 9 px; the sixel corner was missing on a window's first prompt and lost its lower arm on every prompt in the history. NOW: $ 5 x 9 and # 5 x 7 px, one cell, 1 px strokes, last row on the baseline (rows 140 to 148, the same as the letter a beside it); the corner is the terminal's own box drawing, a 1 px gold bracket (the palette's yellow: e2b540 dark, 986f2d light), one cell on each row, joined with no gap, on every prompt. GIVEN UP: the bevel's highlight and shadow and the 2 px stroke (the heavy box glyph is 3 px and outweighs the small $; index 34, tried first, is blue in light). Out of the tree: build-prompt-corner.py, prompt-corner.sh. Live 1:1 shots, both themes, as user, as root, after a failure, in a path of 150 characters: ~/.local/share/r29/p00/cond-*.png (img: p00-before-dark, p00-after-both). test_shell 218/0. Open: p01.
 
 ## Last commits
 
 ```
+5918fcd1 Fri 15:50 r29: z08 done (a fresh VM install, verify 280 of 280, compared with the PC); rows x01, x02; p01 now
 afa04b39 Fri 15:42 prompt: the sixel corner's builder and file leave the tree
 9f71b7f1 Fri 15:41 prompt: the $ and # small, one cell, on the baseline; the corner the terminal's own box drawing (S124)
 c4810dcf Fri 14:45 r29: s116 done (the session came back by itself after a real reboot); S124, S125 in the plan; z08 now
@@ -59,7 +62,6 @@ c6eead32 Fri 13:28 r29: z06 done (118 system paths of ours out); z07 now
 5d7bfa3f Fri 13:00 r29: z05: the home clean-up list is ready; its run waits for the owner's approval
 62bd0267 Fri 12:57 r29: z04b done (the PC is on Fedora 45); z05 now
 ecb6b2e6 Fri 12:49 r29: S114 read and in the plan
-bddaf21b Fri 12:49 r29: z04b: rebooting into the Fedora 45 upgrade; what to do after the boot is on the row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
