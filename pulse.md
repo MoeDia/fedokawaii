@@ -1,8 +1,8 @@
 ROUND 29 (S115, S116 read 13:45): the setup's phase 1 runs again (it was cut by the 13:31 reboot); the PC restarts by itself after it and the session comes back with nothing typed (the console's auto-login and hook are fixed for Fedora 45's kmscon). If a boot ever stops at a login prompt, type: dia
 
-# Round 29 pulse, Fri 13 Nov 14:30 Dubai
+# Round 29 pulse, Fri 13 Nov 14:35 Dubai
 
-Plan: 7 done, 1 now, 45 todo
+Plan: 7 done, 1 now, 48 todo
 
 - **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version (RESTARTED Fri 13 Nov 13:55 as the user unit r29-z07 (sudo -n bash fedokawaii.sh all; log ~/.local/share/r29/z07-phase1.log, appended): the first run was cut at 13:31 in step 1.4 (dnf upgrade, the helium download; no transaction begun, helium-bin still 0.21.2.1) by a reboot typed on the console; steps 1.0 to 1.3 are marked done, the resume service was not yet installed. Setup restarts the PC itself after phases 1 and 2 and carries on alone (fedokawaii-resume.service, log /var/log/fedokawaii.log); at its end greetd comes back and the PC restarts into the login screen. AFTER EACH BOOT a session of the round (r29-continue brings it): 1. sudo bash /usr/local/lib/fedokawaii/setup.sh --status (before phase 1's end: sudo bash ~/dojo/fedokawaii/setup.sh --status) and tail the log; a stopped step: read why, fix the cause in the repo with a test, run again; 2. once the phase is done: verify (fedokawaii verify), then put the installer's own baseline back (z06/var-lib-fedokawaii.before/baseline-userinstalled, 54 packages: this run recorded every package as his), mark done, z08 now. Step 3.10 moves Steam from this account into the play world (the product's own design; games and saves are copied first): a copy-on-write copy of ~/.steam* and ~/.local/share/Steam is in ~/fedokawaii-r29-backup-20261113/steam-host (13 GB, UNDO.md says how back).)
 
@@ -41,6 +41,7 @@ Plan: 7 done, 1 now, 45 todo
 ## Last commits
 
 ```
+3125ebf9 Fri 14:33 setup: what the last scrub found is said at the end of a build, and no longer stops it
 a0607338 Fri 14:18 asobi: the system-wide Flatpak remotes the package's service made before the mask go too
 811a4d47 Fri 13:41 r29: S116 read (row s116): the console auto-continue fixed for Fedora 45's kmscon; z07 phase 1 started again
 232fe2f8 Fri 13:30 r29: z07 started (setup from the repo, phase 1); S115 read, its row s115 in the plan
@@ -55,7 +56,6 @@ a7fb3dd5 Fri 12:48 r29: z02 done (before shots, drift evidence); z04b ready for 
 c787d770 Fri 12:39 r29: z04b: the Fedora 45 upgrade is downloaded and stored for the offline reboot
 76e6a657 Fri 12:35 r29: z03 done (backup and undo); z04b: the PC goes to Fedora 45, download running
 ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the managed files on the PC equal the repo
-9df94e75 Fri 12:27 r29: z01 note: the pulse timer is on, main pushed
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
