@@ -1764,3 +1764,14 @@ The launcher, seen by the owner on the live PC (22:29): "it's too big and ugly f
 2. Redesign it as one of the family, not a restyle: the bar's text size and weight (S126), the spacing scale (S131), the same border, radius, ink and contrast as the menus (S136), icon and app name only (his standing rule), the search field with its caret clear of the edges (S133). Small and calm: as wide and as tall as its content needs and no more, a comfortable number of rows visible, centred where the eye expects.
 3. No decoration that does nothing. Every pixel of it is asked the S128 question.
 4. Prove it with 1:1 and 2x shots, dark and light, empty search, a typed search with few results, and the longest app name; put the before and after sizes on the row. The Minimal skin (S129) gets its own, barer version later.
+
+## S142
+Two things from the owner (22:33).
+
+**A. Icons**: "improve the contrast and res sharpness of all icons". Every icon on every surface: bar, quick settings, menus, launcher, notifications, lock, the app icons.
+1. Sharp at 1:1 on his 1080p screen: each icon drawn or rendered at the exact size it is shown, on the pixel grid, never scaled by a fractional factor and never blurred by the toolkit. Pixel art only at whole multiples. Vector icons snapped so strokes land on whole pixels. Find where blur comes from (a scaled bitmap, a font glyph at an odd size, a filter, a theme fallback) before redrawing anything.
+2. One stroke weight and one optical size per context, so a row of icons reads as one set; app icons in one style, with anything that falls back to a stock theme found and replaced.
+3. Contrast by S136's floors, measured on the surface behind each icon in both themes, and over the wallpapers where it applies.
+4. Zoomed crops (4x, nearest-neighbour) of every icon, before and after, in the S125 sets; the S131.5 script flags any icon whose edges are soft.
+
+**B. The Minimal skin** (S129): "go as minimal as possible, even prompt wise, on EVERY level". No level is exempt: the prompt (down to a bare symbol if that is what remains), the bar, the launcher, menus, borders, icons, the lock, boot, fetch, notifications, wording, even how many things are on screen at once. Remove until only function and the DNA's barest trace are left, then check that every function is still reachable and that contrast and spacing still hold. Refined keeps the agreed prompt and pieces; Minimal owes them nothing.
