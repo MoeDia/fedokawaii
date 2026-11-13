@@ -1,8 +1,8 @@
-# Round 29 pulse, Fri 13 Nov 12:30 Dubai
+# Round 29 pulse, Fri 13 Nov 12:35 Dubai
 
-Plan: 1 done, 1 now, 48 todo
+Plan: 2 done, 1 now, 47 todo
 
-- **now** z02: before anything is removed: 2x live shots of every surface in both themes (the 'before' set) and an inventory of what the live PC runs against what the repo ships (file by file: ~ and system-wide), kept for the causes (c rows) (started 12:17: ~/.local/share/r29/z02/bin-diff.txt: all 67 bin/ scripts on the PC equal HEAD; 5 live-only files in ~/.local/bin (kawa-browser.flood-bak, kawa-float, kawa-sketch from October: strays the apply never removes; kawa-clipkeep, kawa-saver: built tools); theme.sh --check needs root (z04); shots not taken yet)
+- **now** z02: before anything is removed: 2x live shots of every surface in both themes (the 'before' set) and an inventory of what the live PC runs against what the repo ships (file by file: ~ and system-wide), kept for the causes (c rows) (~/.local/share/r29/z02/: bin-diff.txt (67 bin/ scripts equal HEAD; strays kawa-browser.flood-bak, kawa-float, kawa-sketch from October), theme-check.txt (theme.sh --check as root: 8 of 788 files differ, all __pycache__/*.pyc of kawa-torrents and kawatype): the managed files on the PC ARE the repo, so the difference from the proofs is elsewhere (c01: the PC is Fedora 44 with waybar 0.15.0, foot 1.27.0, gtk3 3.24.52, the proofs ran on 45; unmanaged strays; caches); shots still to take (never with this session's terminal in view))
 
 ## Audit (r29-audit.tsv)
 
@@ -29,10 +29,12 @@ Plan: 1 done, 1 now, 48 todo
 ## Done rows
 
 - z01 (Fri 13 Nov 12:16): brief, checklist and plan in the tree; branch pulse on origin (first c6b9e0a3); r29-pulse.timer on since 12:27, every 5 min; main pushed 12:24; branch remote not on origin yet; sudo asks a password (z04)
+- z04 (Fri 13 Nov 12:31): the owner gave root in the session (12:30: a test PC, no data critical); used per command, never written to the tree, the ledger or the pulse; no standing sudo rule; snapper pair before any change: root #441, home #246 ("r29 before the clean slate")
 
 ## Last commits
 
 ```
+ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the managed files on the PC equal the repo
 9df94e75 Fri 12:27 r29: z01 note: the pulse timer is on, main pushed
 db29d992 Fri 12:17 r29: z02 started: live bin/ equals HEAD, 3 October strays; i11 first finding (the saver's source is from 6 Nov)
 23834865 Fri 12:16 r29: z01 round 29 opened: the brief, the 689-row checklist, the plan, CLAUDE.md's Round 29
@@ -47,5 +49,12 @@ e9eccc63 Fri 05:32 r28: s112a still running at 05:33 (repair at Prowlarr)
 14a3f05d Fri 05:30 r28: s112a still running at 05:31 (past repair, ble.sh/LocalSend)
 2826b22f Fri 05:30 r28: s112a still running at 05:31 (repair at flatpaks)
 c0114726 Fri 05:29 r28: s112a still running at 05:30; the apply moved ~/repos to ~/dojo
-97eb432f Fri 05:28 r28: s112a still running at 05:31 (stockfish install in the apply)
 ```
+
+# Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
+Everything back as it was at 12:30 (packages, /usr/local, /etc, home), from a console as dia:
+    sudo snapper -c root undochange 441..0 && sudo snapper -c home undochange 246..0 && sudo systemctl reboot
+(the home part also reverts anything changed in ~ after 12:30)
+Only the home configs, state, scripts and sources:  tar --zstd -xf ~/fedokawaii-r29-backup-20261113/home.tar.zst -C ~
+Only /etc, /var/lib/fedokawaii, /usr/local/{bin,sbin,lib/fedokawaii,share}:  sudo tar --zstd -xf ~/fedokawaii-r29-backup-20261113/system.tar.zst -C /
+Package lists: rpm-qa.txt, rpm-userinstalled.txt, repolist.txt, cargo-bin.txt, units-*.txt. Not in the tarballs (in the snapshots only): the big caches and ~/.local/share/fedokawaii (12 GB).
