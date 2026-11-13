@@ -1,4 +1,4 @@
-/* tools/xconf.c — an X11 window for tools/hotplug-test.sh (built there: cc xconf.c -lxcb).
+/* tools/xconf.c — an X11 window for tools/hotplug-proof.sh (built there: cc xconf.c -lxcb).
  *   xconf [NAME]     a 300×200 window titled NAME (default "xconf"), then on a signal:
  *     SIGUSR1  40 configure requests for new sizes (the request dwl crashed on, 26 Oct 12:22,
  *              while no monitor was there)

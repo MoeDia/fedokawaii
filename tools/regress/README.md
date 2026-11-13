@@ -116,9 +116,9 @@ they break.
 | r26-14 | no tearing on the desktop: async flips only under FreeSync | tests/session/test_dwl_anim.sh "tearing (async) flips only while FreeSync" |
 | r26-fu-7 | layout holds: 60 ms at the most, dwl never blocked | tests/regress/test_dwl.sh "the layout's holds" |
 | r24-34 r26-26 | a game shown again after a switch: told it is not minimised | tests/session/test_dwl_anim.sh "arrange: an X11 window shown again" |
-| r27-1 r27-rep-1 r27-rep-2 r27-rep-3b | the random restart: dwl with no monitor, NULL-safe | tests/session/test_hotplug.sh "an X11 window asking for a size while no monitor" · tests/session/test_hotplug.sh "the other paths that run with no monitor" · tools/hotplug-test.sh |
+| r27-1 r27-rep-1 r27-rep-2 r27-rep-3b | the random restart: dwl with no monitor, NULL-safe | tests/session/test_hotplug.sh "an X11 window asking for a size while no monitor" · tests/session/test_hotplug.sh "the other paths that run with no monitor" · tools/hotplug-proof.sh |
 | r27-rep-3a r27-crashnote-pid | a crash says so once, only his session's | tests/session/test_crashnote.sh "his session's dwl crashed" · tests/session/test_crashnote.sh "a dwl of his own under another pid crashed" |
-| r27-2 r27-rep-4a r27-rep-4b r27-02b r27-02b-fixes r27-02b-sf6 | monitor on: back on the workspace it was, by name, with its layout and focus | tools/regress/monitor-state.sh · tests/session/test_hotplug.sh "kept under its name as it goes" · tests/session/test_hotplug.sh "back as it was (createmon)" · tests/session/test_hotplug.sh "back after it dropped off" · tools/hotplug-test.sh |
+| r27-2 r27-rep-4a r27-rep-4b r27-02b r27-02b-fixes r27-02b-sf6 | monitor on: back on the workspace it was, by name, with its layout and focus | tools/regress/monitor-state.sh · tests/session/test_hotplug.sh "kept under its name as it goes" · tests/session/test_hotplug.sh "back as it was (createmon)" · tests/session/test_hotplug.sh "back after it dropped off" · tools/hotplug-proof.sh |
 | r27-stuck-notice r27-stuck-notice-fix | no picture outlives its surface | tools/regress/notice-unplug.sh · tests/session/test_hotplug.sh "its ghosts go with it, last" |
 | r27-dwl-noxwayland | dwl with no XWayland: exits clean | tools/regress/no-xwayland-exit.sh |
 | r27-dwl-termburst | a burst of new terminals never crashes dwl | tools/regress/term-burst.sh |

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# tools/monitor-power-test.sh — the monitor really switched off and on, over DDC/CI (VCP D6 04,
+# tools/monitor-proof.sh — the monitor really switched off and on, over DDC/CI (VCP D6 04,
 # then 01), with the desktop running: the connector as DRM reports it each second while it is off,
 # then the workspace, the layout, the window in focus and the mode compared with before (the
 # monitor's state kept by name: MonKept in dwl). Puts his screen out for SECONDS (default 12): a
 # notice first. If the monitor does not answer D6 01 it says so: the monitor's own button then.
-#   bash tools/monitor-power-test.sh [SECONDS]
+#   bash tools/monitor-proof.sh [SECONDS]
 # Exit 0 · 1 something differs · 2 no session · 3 the monitor did not come back by itself
 set -uo pipefail
 secs=${1:-12}

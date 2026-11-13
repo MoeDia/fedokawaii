@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tools/hotplug-test.sh — a monitor dropping off the cable and coming back, for real: a test
+# tools/hotplug-proof.sh — a monitor dropping off the cable and coming back, for real: a test
 # dwl on the graphics card the desktop does not draw on, one of that card's screen sockets
 # forced connected (sysfs status "on", with the desktop monitor's own EDID: the same modes),
 # then disconnected and connected again (amdgpu's trigger_hotplug sends the event: the sysfs
@@ -27,19 +27,19 @@
 #   5 locked (gtklock), turned off, dropped off, back dark, a key: the picture waits for the
 #     lock to have drawn itself on the new output (D lock drawn before D whole), then the
 #     lock on the screen — not the desktop
-#   sudo bash tools/hotplug-test.sh [DWL]     DWL: the binary to test (default: the invoking
+#   sudo bash tools/hotplug-proof.sh [DWL]     DWL: the binary to test (default: the invoking
 #                                             user's ~/.local/src/dwl/dwl); CYCLES=N in the env
 # Exit 0 every check passed · 1 one failed (each printed) · 2 cannot run here
 set -u
-[[ $EUID -eq 0 ]] || { echo "hotplug-test: needs root (a card of its own, debugfs): sudo bash $0" >&2; exit 2; }
+[[ $EUID -eq 0 ]] || { echo "hotplug-proof: needs root (a card of its own, debugfs): sudo bash $0" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 user=${SUDO_USER:-$(logname 2>/dev/null)}
 uhome=$(getent passwd "$user" | cut -d: -f6)
 dwl=${1:-$uhome/.local/src/dwl/dwl}
 cycles=${CYCLES:-5}
-[[ -x $dwl ]] || { echo "hotplug-test: no dwl at $dwl" >&2; exit 2; }
+[[ -x $dwl ]] || { echo "hotplug-proof: no dwl at $dwl" >&2; exit 2; }
 for t in wlr-randr wlopm wtype cc grim swaybg waybar dbus-run-session gtklock; do
-  command -v "$t" >/dev/null || { echo "hotplug-test: $t is missing" >&2; exit 2; }
+  command -v "$t" >/dev/null || { echo "hotplug-proof: $t is missing" >&2; exit 2; }
 done
 
 # the card the desktop draws on (its dwl's WLR_DRM_DEVICES) is left alone; the test takes
@@ -57,10 +57,10 @@ for d in /sys/class/drm/card[0-9]*; do
     break 2
   done
 done
-[[ -n $card ]] || { echo "hotplug-test: no free card with an empty screen socket (the desktop uses ${live:-?})" >&2; exit 2; }
+[[ -n $card ]] || { echo "hotplug-proof: no free card with an empty screen socket (the desktop uses ${live:-?})" >&2; exit 2; }
 status=/sys/class/drm/$card-$conn/status
 dbg=/sys/kernel/debug/dri/${card#card}/$conn
-[[ -e $dbg/edid_override ]] || { echo "hotplug-test: no debugfs for $card $conn" >&2; exit 2; }
+[[ -e $dbg/edid_override ]] || { echo "hotplug-proof: no debugfs for $card $conn" >&2; exit 2; }
 edid=""
 for e in /sys/class/drm/"${live##*/}"-*/edid; do      # (sysfs says size 0: read a byte)
   [[ -n $(head -c1 "$e" 2>/dev/null | od -An) ]] && { edid=$e; break; }
@@ -142,9 +142,9 @@ xwin() {     # xwin NAME — a window titled NAME, mapped
   wait_for 10 grep -qs mapped "$T/x.$1"
 }
 
-echo "hotplug-test: $dwl on $card ($conn${edid:+, the EDID of ${edid%/edid}}), desktop on ${live:-?}, $cycles cycles"
+echo "hotplug-proof: $dwl on $card ($conn${edid:+, the EDID of ${edid%/edid}}), desktop on ${live:-?}, $cycles cycles"
 if ! wait_for 15 enabled yes || ! wait_for 10 test -s "$T/display"; then
-  echo "hotplug-test: the test dwl did not come up — its log:" >&2; tail -n 15 "$T/dwl.err" >&2; exit 2
+  echo "hotplug-proof: the test dwl did not come up — its log:" >&2; tail -n 15 "$T/dwl.err" >&2; exit 2
 fi
 sleep 1
 # (4) the desktop's own layer clients on it, cut off from everything else as dwl is: a
@@ -181,7 +181,7 @@ printf '<busconfig><type>session</type><listen>unix:dir=%s</listen><auth>EXTERNA
 client dbus-run-session --config-file="$T/bus.conf" -- sh -c 'waybar -c "$1/bar.json" -s "$1/bar.css" >"$1/waybar.log" 2>&1 &
 waybar -c "$1/spin.json" -s "$1/spin.css" >"$1/spin.log" 2>&1 & wait' sh "$T" >/dev/null 2>&1 & barpid=$!
 for b in waybar spin; do
-  wait_for 15 grep -qs "Bar configured" "$T/$b.log" || { echo "hotplug-test: the bar ($b) did not come up — its log:" >&2; tail -n 5 "$T/$b.log" >&2; exit 2; }
+  wait_for 15 grep -qs "Bar configured" "$T/$b.log" || { echo "hotplug-proof: the bar ($b) did not come up — its log:" >&2; tail -n 5 "$T/$b.log" >&2; exit 2; }
 done
 sleep 0.5
 # (set up) a mode other than the preferred one; tag 3; A and B tiled in the spiral, its mfact
@@ -191,7 +191,7 @@ kept=$(randr | sed -n 's/^ *\([0-9]*x[0-9]*\) px, \([0-9.]*\) Hz.*/\1@\2/p' | gr
 [[ -n $kept ]] && wl wlr-randr --output "$conn" --mode "${kept%@*}@${kept#*@}Hz" 2>/dev/null
 first_lt=$(last layout)
 key -M logo -k 3 -m logo
-{ xwin A && xwin B; } || { echo "hotplug-test: the X11 windows did not map" >&2; exit 2; }
+{ xwin A && xwin B; } || { echo "hotplug-proof: the X11 windows did not map" >&2; exit 2; }
 sleep 0.5
 a0=$(geom A)
 key -M logo -k l -m logo; key -M logo -k l -m logo; sleep 0.5
@@ -205,7 +205,7 @@ want_tags=$(seltags) want_lt=$(last layout) want_mode=$(current) want_title=$(la
 # (each a state the monitor would not get by itself — else a pass would prove nothing)
 if [[ $want_tags != 4 || $want_lt == "$first_lt" || -z $want_mode || $want_mode == "$pref" \
       || $want_title != C || $a_mfact == "$a0" || -z $want_c ]]; then
-  echo "hotplug-test: could not set the state up (tags ${want_tags:-?}, layout ${want_lt:-?} from ${first_lt:-?}, mode ${want_mode:-?}, preferred ${pref:-?}, focus ${want_title:-?}, A ${a0:-?} → ${a_mfact:-?}, C ${want_c:-?})" >&2
+  echo "hotplug-proof: could not set the state up (tags ${want_tags:-?}, layout ${want_lt:-?} from ${first_lt:-?}, mode ${want_mode:-?}, preferred ${pref:-?}, focus ${want_title:-?}, A ${a0:-?} → ${a_mfact:-?}, C ${want_c:-?})" >&2
   exit 2
 fi
 echo "  (state: tag 3, layout $want_lt, $want_mode, focus C at $want_c, A $a_mfact)"
@@ -369,7 +369,7 @@ for n, h in enumerate(holds, 1):
 FL
 )
 
-((fails == 0)) && { echo "hotplug-test: all passed"; exit 0; }
-echo "hotplug-test: $fails failed — the test dwl's log: $T/dwl.err (kept)"; trap - EXIT
+((fails == 0)) && { echo "hotplug-proof: all passed"; exit 0; }
+echo "hotplug-proof: $fails failed — the test dwl's log: $T/dwl.err (kept)"; trap - EXIT
 kill "$pid" 2>/dev/null; restore
 exit 1

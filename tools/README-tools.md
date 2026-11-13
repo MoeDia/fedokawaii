@@ -1,5 +1,10 @@
 # tools/ — how each is called (one screen)
 
+Names say the kind first or last, nothing else: `build-X` writes a file of the tree from its source · `vm-X` acts on
+the harness VM · `kit*` and `hl-dwl.sh` draw the real surfaces headless · `X-proof.sh` proves something on the real
+hardware or a real VM, changing nothing for good · `regress/X.sh` holds one reported fault · the rest measure
+(`px.py`, `framestat.py`, `perf*.sh`, `contrast.py`) or check the tree (`check-*`, `lesson-*`, `deadcode.sh`).
+
 | tool | what | call |
 |---|---|---|
 | `dwl-today.sh` | the path of a dwl built from the repository's `src/dwl/dwl.patch` + `config.h` on the pinned commit (DWL_MAKE, the kept wlroots), once per sha256 of those, in `~/.cache/r28/dwl-today/`: every headless tool's default dwl, never the stale `~/.local/src/dwl` | `bash tools/dwl-today.sh` |
@@ -17,9 +22,9 @@
 | `asobi-proof.sh` | the play world's promises tried for real, from inside (root): `walls`, `reset`, and on the real screen, with a dead man's switch, `vt`, `vt2`, `cycles` | `sudo bash tools/asobi-proof.sh walls` |
 | `asobi-step.sh` | setup's `s_asobi` alone, or one of `lib/asobi.sh`'s functions, from this tree | `sudo bash tools/asobi-step.sh asobi_system` |
 | `vkbd.c` | one virtual keyboard that stays, for a play with an X11 program (Xwayland never keeps up with wtype's, whose keyboard comes and goes): its protocol in `protocols/` | build it as `vpointer.c` |
-| `hotplug-test.sh` | a real monitor unplug/replug on the free GPU (root) with X11 windows (`xconf.c`) | `sudo bash tools/hotplug-test.sh [DWL]` (`CYCLES=N`) |
+| `hotplug-proof.sh` | a real monitor unplug/replug on the free GPU (root) with X11 windows (`xconf.c`) | `sudo bash tools/hotplug-proof.sh [DWL]` (`CYCLES=N`) |
 | `vrr-proof.sh` | FreeSync on the real screen: the card (DRM), dwl's presents, the monitor's own word at 100, 60, 40 fps and with it off (a full-screen picture for a minute: a notice first) | `bash tools/vrr-proof.sh [OUTDIR]` |
-| `monitor-power-test.sh` | the monitor really off and on over DDC/CI (VCP D6): workspace, layout, focus, mode compared (the screen out for seconds: a notice first) | `bash tools/monitor-power-test.sh [SECONDS]` |
+| `monitor-proof.sh` | the monitor really off and on over DDC/CI (VCP D6): workspace, layout, focus, mode compared (the screen out for seconds: a notice first) | `bash tools/monitor-proof.sh [SECONDS]` |
 | `fixer-bench.py` | the local AI fixer's graded breakages (T47): the real model, each program's real check, graded by what the file says afterwards; nothing of the session touched | `python3 -B -I tools/fixer-bench.py --model FILE [--runs N] [--only a,b] [--self]` (`--list` the cases) |
 | `fixer-frames.sh` | does the model make the desktop stutter? dwl's own frame log, a headless dwl on the same card, without and with it generating | `bash tools/fixer-frames.sh MODEL --reasoning-budget 1500` |
 | `dwl-patch.sh` | `src/dwl/dwl.patch` from the edited tree — before `fedokawaii apply` | `bash tools/dwl-patch.sh [TREE]` |
@@ -44,5 +49,5 @@
 
 Rules: timing comes from the frame log only (a recorder perturbs frames); big recordings go to /dev/shm
 and are deleted; nothing here touches the live session except `perf.sh`/`shot.sh` (they drive or
-read it), `hotplug-test.sh` (another card, root), `vrr-proof.sh` and `monitor-power-test.sh` (his real screen).
+read it), `hotplug-proof.sh` (another card, root), `vrr-proof.sh` and `monitor-proof.sh` (his real screen).
 | `picker-pack.py` | the picker page's two pieces that stay: `wall` (a picture cropped to cover the screen, as swaybg shows it) and `motion` (an MP4 and a still from a recording); used by `motion-exact.sh` |

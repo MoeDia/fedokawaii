@@ -3,7 +3,7 @@
 # 14:07; r27-2): a headless dwl with a window on workspace 3, the layout changed, then the monitor off and
 # on as the desktop does it: power off (wlopm, the idle and the quick-settings' key; a key lights it) and output
 # off (wlr-randr, what a monitor's own button looks like to the session): back on workspace 3, the same
-# window focused, every pixel of the screen as it was. The real cable's cut: tools/hotplug-test.sh (root).
+# window focused, every pixel of the screen as it was. The real cable's cut: tools/hotplug-proof.sh (root).
 #   bash tools/regress/monitor-state.sh [KIT OPTION…]
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
 set -u

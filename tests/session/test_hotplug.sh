@@ -5,7 +5,7 @@
 # read c->mon with no monitor there: the session ended, "a random restart"), and every time
 # the monitor came back on tag 1. Kept here as the code that fixes it; the real thing — a test
 # dwl on the other graphics card, its socket forced on and off by the kernel's own hotplug —
-# is tools/hotplug-test.sh (root), which the old dwl fails at its first check.
+# is tools/hotplug-proof.sh (root), which the old dwl fails at its first check.
 . "$(dirname "$0")/../lib/harness.sh"
 
 P=$REPO/src/dwl/dwl.patch
@@ -79,13 +79,13 @@ grep -Pzq '\+		int part = !l->saver && \(layer_surface->current.layer\n\+					==
   && grep -Pzq '\+			m->wakemode = NULL;\n\+			wholearm\(m\);' "$P" \
   && _ok || _no "the settle, the paced frames, the client's light"
 
-case_ "the runtime check exists and fails the old way: tools/hotplug-test.sh (root, a free card)"
-t=$REPO/tools/hotplug-test.sh
+case_ "the runtime check exists and fails the old way: tools/hotplug-proof.sh (root, a free card)"
+t=$REPO/tools/hotplug-proof.sh
 [[ -f $t && -f $REPO/tools/xconf.c ]] && grep -q 'kill -USR1' "$t" && grep -q 'echo 1 >"$dbg/trigger_hotplug"' "$t" && grep -q 'focus $want_title · C at $want_c' "$t" \
   && grep -q "ok = s\[1\] == 'settled' and h\['F'\] == 0" "$t" && grep -q "dbus-run-session --config-file=\"\$T/bus.conf\" -- sh -c 'waybar -c \"\$1/bar.json\"" "$t" \
   && grep -q '"custom/late": { "exec": "sleep 0.04; echo late"' "$t" \
   && grep -q 'wl wlr-randr --output "$conn" --on --mode' "$t" && grep -q '"exclusive": false' "$t" \
   && grep -q '#custom-spin { animation: spin 0.5s linear infinite; }' "$t" && grep -q 'client gtklock -s "$T/lock.css"' "$t" \
   && grep -q "paced = h\['L'\] <= ms(s\[0\]) \* hz / 1000 + 15" "$t" && grep -q "h\['lock'\] <= h\['whole'\]" "$t" \
-  && bash -n "$t" && _ok || _no "tools/hotplug-test.sh"
+  && bash -n "$t" && _ok || _no "tools/hotplug-proof.sh"
 done_
