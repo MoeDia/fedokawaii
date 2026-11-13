@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 18:35: built clean (verify 285 of 286; the one red is his: a damaged video in ~/downloads, Death Note 05). Done today: the session returns by itself after a boot; the prompt (small $ and #, a plain gold corner that cannot break; shots p00-*); the suite's red tests; the lessons on Python 3.15. Now: the clean-up of the repo (1809 files to 1610 so far).
 
-# Round 29 pulse, Fri 13 Nov 16:40 Dubai
+# Round 29 pulse, Fri 13 Nov 16:45 Dubai
 
-Plan: 23 done, 1 now, 51 todo
+Plan: 25 done, 1 now, 55 todo
 
-- **now** c0e: the code: dead paths, fallbacks and options nobody sets (Fedora 44 words, old designs, compatibility); setup timed before and after (27 min in the VM); the suite green at every commit
+- **now** d01: S123.2 the lantern (he said it twice: not contrasty enough, dark and light): the bar floats, so it sits on the wallpaper: measure it at its real place over every wallpaper of both themes, worst pixels; make it hold on any ground (keyline, outline, stronger body) keeping the drawing and the sway; the scroll, the clock and every bar element through the same test; the contrast numbers on the row; a test
 
 ## Audit (r29-audit.tsv)
 
@@ -50,14 +50,17 @@ Plan: 23 done, 1 now, 51 todo
 - c0a (Fri 13 18:15): in ~/.local/share/r29/c00-before.txt: Super+U shows 11 entries in its first 15 rows (status, verify, repair, drift, change the desktop, asobi, the theme anew, settings, reminders, log, inventory); fedokawaii.sh 12 actions; 26 settings; 73 key bindings; 67 scripts in bin; 37 desktop entries; 55 setup steps; 286 verify checks; 201 packages; boot 24.99 s (firmware 10.7, loader 6.0, kernel 1.6, initrd 3.8, userspace 2.8). Launcher, menu and theme-switch times: with d00 (the timing harness).
 - c0c (Fri 13 19:15): docs is the product's content, not notes: 180 lesson files, 66 of the learn book's projects, 46 figures (each named by the render scripts), 30 build files, the guide. Out: docs/plans/next-learning.md (named by nothing). Kept, each decided: docs/research (4 files) and lesson-standard, software-facts, superseded, known-messages, performance: tests and tools read their rules from them (named by 1 to 7 files each). The guide's own length (12 000 lines) is content he reads as a PDF: not cut blind; its true-and-needed pass belongs to the audit of docs (a15).
 - c0d (Fri 13 19:05): 18:55, step 1: 15 files out, all process tooling of rounds 27 and 28 (the autonomous loop: claude-loop.sh, start.sh; away.sh, master-brief.sh, review-gather.sh; the owner-review flows design-review.*, motion-review.sh, apps-review*, saver-review.*; font-try.sh; ram-check.c). Kept: every proof and measuring tool the hardening will run (kit, hl-dwl, framestat, px, vm-*, regress, panel-review with panel-measure, walk-vm.sh: an open item needs it). static area 28 files green, test_iso_tools 78/0, test_list 24/0. Step 2: the 15 tools named by no other file are builders (called by hand) and proofs the hardening runs (monitor off and on, FreeSync, the greeter, torrents, VM injections): kept, each decided. The naming rule is the first paragraph of tools/README-tools.md; the two that broke it renamed (hotplug-proof.sh, monitor-proof.sh). tools: 197 to 182 files.
+- c0f (Fri 13 19:55): folded into d05 (the menus are surfaces: cut and redrawn in one go).
 - c0g (Fri 13 19:45): README.md: 94 lines to 34: what it is, one picture, install (download the ISO from the release, dd, one page of questions), update (Super+U), undo (Super+U, snapshots; the boot menu's list). The tests that read it pass (test_learn, test_pull, test_upstream, test_superseded, test_unused, test_list). Until r01 publishes an ISO, step 1 names a file the newest release does not hold yet.
 - c0h (Fri 13 19:45): tools/iso-final.sh --release now puts the ISO itself on the GitHub release beside its sha256 (this replaces S73's 'the ISO never goes online'). GitHub's own page: 'Each file included in a release must be under 2 GiB' (docs.github.com/en/repositories/releasing-projects-on-github/about-releases, read 13 Nov 2026); the last ISO is 1 777 139 712 bytes (1.66 GiB): it fits, no parts. 2 GiB or more: refused with one plain line before anything is pushed. Test first (red 3, then test_iso_tools 84/0). The release itself, and the deletion of the older releases and tags (S123.5), happen at r01 so he is never left with none.
 - c0i (Fri 13 19:25): Every ref on GitHub read (git ls-remote: main, pulse, remote, tags v2026.11.11 and v2026.11.13): main and both tags carry one author and committer, Mohamed Eldoush (plus GitHub as committer of 31 web merges); round 28 had rewritten the stray identity by mailmap (ledger r28-note-s104c-rewrite). GitHub's own lists today: `gh api repos/MoeDia/fedokawaii/contributors` (also ?anon=1) and stats/contributors: MoeDia alone, 3019. Signed out the API answers 404 (the repo is private), so nobody else sees a list at all. Nothing destroyed, no recreation needed. Not checkable from here: the rendered page in his browser (it reads the same list). Note: the round's branches pulse and remote carry 'fedokawaii pulse' and 'Claude' as authors: they go at the close (r03).
+- d00 (Fri 13 19:55): split into d01 to d06; the return page (S123.7) is row p01, the final shots sh00.
 - i08 (Fri 13 16:45): done as p00 and q01 (S124 replaced the mock: smaller than prompt-bevel.png, the corner plain); tmux, ssh not tried (neither is on this PC); su and sudo -i: the # shown, row q02 for its blank line.
 
 ## Last commits
 
 ```
+61a58d82 Fri 16:41 r29: c0e measured (setup's 27 min by step), parked behind the design rows; d00 split into d01 to d06; d01 now (the lantern)
 89a8ff3d Fri 16:39 release: the ISO itself goes on the GitHub release; README on one screen
 f07453be Fri 16:33 r29: c0i done (GitHub lists one contributor; every ref read); c0h now
 9f322ecc Fri 16:32 r29: c0c done (docs: one unreferenced plan out, the rest decided and kept); c0i now
@@ -72,7 +75,6 @@ bd456569 Fri 16:22 lessons: Python 3.15 where 3.14 was taught; the C library exa
 c1364516 Fri 16:06 tests: the tile test reads the two-line prompt (36 cases were red since round 28)
 8a91b75b Fri 16:01 r29: p01 done (the prompt's pixel test and live sweep); p02 (root's blank line); t01 now
 4aec9b09 Fri 16:00 regress: the prompt to the pixel, for the new corner and symbol (it measured the round-28 seal)
-f0b6d533 Fri 15:56 r29: p01: the prompt applied to the PC, verify 285 of 286
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
