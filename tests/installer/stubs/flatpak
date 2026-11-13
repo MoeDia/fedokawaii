@@ -6,5 +6,7 @@ fkh_log "$*"
 case " $* " in
   *" install "*) for a; do [[ $a == *.*.* && $a != -* && $a != http* ]] && add flatpak-apps "$a"; done ;;
   *" list "*)    cat "$FKH/flatpak-apps" 2>/dev/null ;;
+  *" remotes --system "*)       cat "$FKH/flatpak-system-remotes" 2>/dev/null ;;   # (what the package's own service made, where a test says so)
+  *" remote-delete --system "*) sed -i "/^${*: -1}\$/d" "$FKH/flatpak-system-remotes" 2>/dev/null ;;
 esac
 exit 0

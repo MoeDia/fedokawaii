@@ -57,6 +57,10 @@ called '^asobi\[flatpak\] --user remote-add --if-not-exists flathub https://dl.f
 called '^asobi\[flatpak\] --user install .*com.valvesoftware.Steam com.usebottles.bottles'
 called '^asobi\[flatpak\] --user override com.valvesoftware.Steam .*--nofilesystem=/mnt .*--filesystem=/home/.asobi/drop'
 called 'systemctl\] mask .*flatpak-add-fedora-repos.service'
+case_ "flatpak there before this step (its service ran at a start, before the mask): the remotes it made go"
+printf 'fedora\nfedora-testing\n' >"$W/var/lib/fkh/flatpak-system-remotes"
+step asobi_system; eq "$RC" 0 "$OUT"
+eq "$(cat "$W/var/lib/fkh/flatpak-system-remotes")" ""
 case_ "the drop folder: a group of two, set-group-id; the snapshots root's; your link to it"
 eq "$(fk stat -c %a:%G /home/.asobi/drop)" 2770:asobi-drop
 eq "$(fk stat -c %a:%U /home/.asobi/snapshots)" 700:root
