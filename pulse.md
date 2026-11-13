@@ -1,10 +1,10 @@
 ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
 
-# Round 29 pulse, Fri 13 Nov 12:50 Dubai
+# Round 29 pulse, Fri 13 Nov 13:00 Dubai
 
-Plan: 4 done, 1 now, 46 todo
+Plan: 5 done, 1 now, 45 todo
 
-- **now** z04b: the owner (12:38): upgrade the PC to Fedora 45 and carry on by itself after each boot. dnf5 system-upgrade download --releasever=45 (log /var/tmp/r29-f45-download.log), then z05 and z06, then the offline upgrade reboot, then z07 on 45 (REBOOT INTO THE UPGRADE started Fri 13 Nov 12:49 (greetd disabled, dnf5 offline reboot). AFTER THE BOOT (console, tty1 logs dia in by itself, r29-continue reopens the session in auto mode): 1. check `. /etc/os-release; echo $VERSION_ID` = 45 and `dnf5 offline log --last`; a failed upgrade: read the log, fix, again; 2. mark this row done, z05 now; 3. z05 and z06 from the console (never: his files, Steam, ~/blasphemous-save-backup-20261022, ~/.config/fedokawaii/secrets.sh, browser profiles, ~/.local/share/r29, ~/dojo, /usr/local/lib/ollama, /usr/local/bin/ollama, /etc/fstab, GRUB/snapper/zram/dnf repo files: setup rewrites those); 4. z07: setup from ~/dojo/fedokawaii as the ISO's first boot does (it resumes itself over its reboots; greetd comes back at its end); sudo is passwordless through /etc/sudoers.d/r29-round; undo: ~/fedokawaii-r29-backup-20261113/UNDO.md)
+- **now** z05: remove everything fedokawaii installed or wrote in ~ (configs, caches, fonts, themes, units, built binaries); never: his files, Steam, ~/blasphemous-save-backup-20261022, secrets.sh, the browser profile, anything not ours
 
 ## Audit (r29-audit.tsv)
 
@@ -34,10 +34,12 @@ Plan: 4 done, 1 now, 46 todo
 - z02 (Fri 13 Nov 12:48): ~/.local/share/r29/z02/ (bin-diff.txt, theme-check.txt: the managed files equal the repo) and ~/.local/share/r29/before/: 12 live shots, dark and light: desktop, launcher, quick settings, Super+U, power, terminal with fetch (local only: the session's terminal is in view, so never on the pulse). Seen: Super+3 by wtype did not change the workspace; quick-settings sliders are blue in both themes; the launcher is a bare list
 - z03 (Fri 13 Nov 12:35): ~/fedokawaii-r29-backup-20261113/: home.tar.zst (962 MB: ~/.config, ~/.local without the big stores, .bashrc*), system.tar.zst (57 MB: /etc, /var/lib/fedokawaii, /usr/local bin sbin lib/fedokawaii share), rpm-qa.txt (1938), rpm-userinstalled.txt, repolist, cargo, units, usr-local-files.txt (3687); UNDO.md there and on the pulse; whole-system undo = snapper root #441, home #246
 - z04 (Fri 13 Nov 12:31): the owner gave root in the session (12:30: a test PC, no data critical); used per command, never written to the tree, the ledger or the pulse; no standing sudo rule; snapper pair before any change: root #441, home #246 ("r29 before the clean slate")
+- z04b (Fri 13 Nov 12:57): Fedora 45 since the boot of 12:55 (VERSION_ID=45, kernel 7.3.3-300.fc45): the offline transaction ran 3872 steps and ended "Transaction complete", 0 failed units, 1942 fc45 packages, 11 fc44 left (to look at in z06); tty1 logged dia in and r29-continue reopened the session; greetd stays disabled until z07 ends. Never in z05/z06: his files, Steam, ~/blasphemous-save-backup-20261022, ~/.config/fedokawaii/secrets.sh, browser profiles, ~/.local/share/r29, ~/dojo, /usr/local/lib/ollama, /usr/local/bin/ollama, /etc/fstab, GRUB/snapper/zram/dnf repo files (setup rewrites those); sudo is passwordless through /etc/sudoers.d/r29-round; undo: ~/fedokawaii-r29-backup-20261113/UNDO.md
 
 ## Last commits
 
 ```
+62bd0267 Fri 12:57 r29: z04b done (the PC is on Fedora 45); z05 now
 ecb6b2e6 Fri 12:49 r29: S114 read and in the plan
 bddaf21b Fri 12:49 r29: z04b: rebooting into the Fedora 45 upgrade; what to do after the boot is on the row
 a7fb3dd5 Fri 12:48 r29: z02 done (before shots, drift evidence); z04b ready for the upgrade reboot
@@ -52,7 +54,6 @@ af6a2657 Fri 05:38 r28: s112d done (UNDO S112 on the pulse: config/toolkit tarba
 5d281250 Fri 05:36 r28: s112c done (SHOTS READY 10: live install rendered headless, screen stays off); s112d now
 c902ab13 Fri 05:34 r28: s112b done (only the apply's restarts: waybar, kawa-rgb, RGB off); s112c now
 c4005721 Fri 05:34 r28: s112a done (apply finished, EXIT 3 = gaming line for owner); s112b now
-c1bb4422 Fri 05:33 r28: s112a still running at 05:35 (theme reload)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
