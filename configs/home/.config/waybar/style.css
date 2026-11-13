@@ -151,7 +151,7 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-title.r4, #custom-nowplaying.r4 { padding-right: 6px; }  /* (' , . end on four in the bold) */
 
 /* ── the middle: the clock, a hanging scroll ───────────────────────────────────────── */
-/* "Thu 12 Nov  12:35:48 PM" (S109.3c) in the bar's words, Sumi UI 16 Bold on its 20-row line: the
+/* "Thu 12 Nov  12:35:48 PM" (S109.3c) in the bar's words, Sumi UI 16 Regular on its 20-row line: the
    date and the time two spaces apart (16 px, as one line typed: each letter's own air kept), the
    ink 10 px from either band (a day's first letter M T W F S has no air before it, M 1 after it),
    so the words sit on the scroll's middle and the scroll on the screen's */
