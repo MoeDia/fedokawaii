@@ -5,7 +5,7 @@ FINAL REPORT re-posted Fri 13 Nov 00:52 (S110.4): waiting for S-CLOSE
 - Two builds of 30353c9a byte-identical: sha256 978dec1eedf052aa93e3c2b174577281dbefada87b15179f4a7e47b843b40be9 (1777139712 B).
 - That file installed in a clean VM (r27-iso-s66c2): verify exit 0, 278 checks passed, 0 unknown boot lines, RUN-EXIT 0 (00:46).
 - Shots: img/hi/s110-splash.png (S109.1 logo on the splash), s110-fetch-dark.png, s110-fetch-light.png (fetch draws the logo, no oni).
-- Not re-tagged: v2026.11.11 stays as below; the proven ISO is ~/VM/iso/s110d/1/.
+- Tagged v2026.11.13 at 30353c9a (S-CLOSE, r28-s113a); ISO in ~/fedokawaii-installer-v2026.11.13/.
 
 
 # Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56)
@@ -13,7 +13,8 @@ FINAL REPORT re-posted Fri 13 Nov 00:52 (S110.4): waiting for S-CLOSE
 Round 28 ran from Fri 6 Nov 00:30 to Thu 12 Nov (Dubai). Plan: 627 rows done, 10 blocked, 13 split into child rows, 4 standing or after-round (counted Thu 12 Nov 02:47).
 
 ## The release
-- Tag: v2026.11.11 (https://github.com/MoeDia/fedokawaii/releases/tag/v2026.11.11, sha256 only). ISO: ~/fedokawaii-installer-v2026.11.11/ (sha256 8713020e98d4c86302d68a17e0b2ce10262be11d193100814c72d3f7dc782829). Two builds of 47ec3dd came out byte-identical (r28-s59e), and that exact file's clean VM install green: verify 278 passed, 0 unknown boot lines (r28-s59f).
+- Tag: v2026.11.13 (https://github.com/MoeDia/fedokawaii/releases/tag/v2026.11.13, sha256 only) at 30353c9a. ISO: ~/fedokawaii-installer-v2026.11.13/fedokawaii-20261112-30353c9.iso (sha256 978dec1eedf052aa93e3c2b174577281dbefada87b15179f4a7e47b843b40be9). Two builds of 30353c9a came out byte-identical and that exact file's clean VM install green: verify 278 passed, 0 unknown boot lines, RUN-EXIT 0 (r28-s110d, ~/VM/iso/s110d/run.log; copied and checked r28-s113a).
+- Previous: v2026.11.11 (37361d83), kept in ~/fedokawaii-installer-v2026.11.11/ (sha256 8713020e98d4c86302d68a17e0b2ce10262be11d193100814c72d3f7dc782829; r28-s59e, r28-s59f).
 - Install proven offline too: the same commit, built before its tag, installed in a VM with GitHub blocked (r28-s59d). Records: ~/VM/iso/final/47ec3dd/.
 
 ## History rewrite (s104c, s107a)
@@ -48,7 +49,7 @@ Thu 12 Nov 07:07: 56 of 58 remote refs force-pushed; trees unchanged; a fresh cl
 
 
 ## [you] list
-1. FIRST: copy ~/fedokawaii-installer-v2026.11.11/ (ISO + sha256) to a USB stick and a backup drive BEFORE you wipe the PC.
+1. FIRST: copy ~/fedokawaii-installer-v2026.11.13/ (ISO + sha256) to a USB stick and a backup drive BEFORE you wipe the PC. ~/fedokawaii-installer-v2026.11.11/ is the previous release: keep it until v2026.11.13 has installed on the PC.
 2. Fill in .claude/notes/r28-questionnaire.md (each line says what was assumed).
 3. Teardown items the run cannot do without sudo: listed at teardown.
 

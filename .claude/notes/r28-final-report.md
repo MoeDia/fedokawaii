@@ -1,11 +1,12 @@
 SHOTS READY 7
 
-# Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56)
+# Round 28 — FINAL REPORT (s66d, Thu 12 Nov 03:56; release updated s113b, Fri 13 Nov)
 
 Round 28 ran from Fri 6 Nov 00:30 to Thu 12 Nov (Dubai). Plan: 627 rows done, 10 blocked, 13 split into child rows, 4 standing or after-round (counted Thu 12 Nov 02:47).
 
 ## The release
-- Tag: v2026.11.11 (https://github.com/MoeDia/fedokawaii/releases/tag/v2026.11.11, sha256 only). ISO: ~/fedokawaii-installer-v2026.11.11/ (sha256 8713020e98d4c86302d68a17e0b2ce10262be11d193100814c72d3f7dc782829). Two builds of 47ec3dd came out byte-identical (r28-s59e), and that exact file's clean VM install green: verify 278 passed, 0 unknown boot lines (r28-s59f).
+- Tag: v2026.11.13 (https://github.com/MoeDia/fedokawaii/releases/tag/v2026.11.13, sha256 only) at 30353c9a. ISO: ~/fedokawaii-installer-v2026.11.13/fedokawaii-20261112-30353c9.iso (sha256 978dec1eedf052aa93e3c2b174577281dbefada87b15179f4a7e47b843b40be9). Two builds of 30353c9a came out byte-identical and that exact file's clean VM install green: verify 278 passed, 0 unknown boot lines, RUN-EXIT 0 (r28-s110d, ~/VM/iso/s110d/run.log; copied and checked r28-s113a).
+- Previous: v2026.11.11 (37361d83), kept in ~/fedokawaii-installer-v2026.11.11/ (sha256 8713020e98d4c86302d68a17e0b2ce10262be11d193100814c72d3f7dc782829; r28-s59e, r28-s59f).
 - Install proven offline too: the same commit, built before its tag, installed in a VM with GitHub blocked (r28-s59d). Records: ~/VM/iso/final/47ec3dd/.
 
 ## History rewrite (s104c, s107a)
@@ -42,6 +43,6 @@ SHOTS READY 7 (S109.8: img/hi/s109-tour.mp4 65 s 1080p H.264 CRF 20, no sound: d
 SHOTS READY 6 (S102: img/hi/s107-bar-{dark,light}.png: the cracked skull with five teeth at the right end of the bar, 8x crop; captions in img/captions.txt)
 
 ## [you] list
-1. FIRST: copy ~/fedokawaii-installer-v2026.11.11/ (ISO + sha256) to a USB stick and a backup drive BEFORE you wipe the PC.
+1. FIRST: copy ~/fedokawaii-installer-v2026.11.13/ (ISO + sha256) to a USB stick and a backup drive BEFORE you wipe the PC. ~/fedokawaii-installer-v2026.11.11/ is the previous release: keep it until v2026.11.13 has installed on the PC.
 2. Fill in .claude/notes/r28-questionnaire.md (each line says what was assumed).
 3. Teardown items the run cannot do without sudo: listed at teardown.
