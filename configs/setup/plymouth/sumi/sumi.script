@@ -1,7 +1,7 @@
 # /usr/share/plymouth/themes/sumi/sumi.script — the boot splash, after the boot menu: the logo
 # (art/logo.txt, whole pixels ×26), alone on the sumi ink; "fedokawaii" under it, and one
-# slim line: red as far as the boot has come, a coal running on along the rest; past the half the
-# logo's red seal is stamped. At a
+# meter, the desktop's own (quick settings' sliders): gold as far as the boot has come, a glint of pale gold
+# running on along the rest, a tick at each quarter; past the half the logo's red seal is stamped. At a
 # power-off or a restart the same splash comes back with its own words: "shutting down", "restarting"
 # (Plymouth.GetMode: plymouth-poweroff/-reboot.service start plymouthd in those modes).
 # A disk that asks for its password gets the lock screen's box: "the disk's password", and a vermilion ◆ for each character typed.
@@ -22,7 +22,7 @@ if (k < 1) {
   head.open = head.open.Scale(Math.Int(384 * k), Math.Int(400 * k));
 }
 head.sprite = Sprite(head.image);
-head.sprite.SetPosition(cx - Math.Int(192 * k), cy - Math.Int(252 * k), 0);
+head.sprite.SetPosition(cx - Math.Int(192 * k), cy - Math.Int(289 * k), 0);
 head.running = 0;
 
 mode = Plymouth.GetMode();
@@ -30,11 +30,11 @@ if (mode == "shutdown") words.image = Image("stopping.png");
 else if (mode == "reboot") words.image = Image("restarting.png");
 else words.image = Image("starting.png");
 words.sprite = Sprite(words.image);
-words.sprite.SetPosition(cx - Math.Int(words.image.GetWidth() / 2), cy + Math.Int(180 * k), 1);
+words.sprite.SetPosition(cx - Math.Int(words.image.GetWidth() / 2), cy + Math.Int(143 * k), 1);
 
-# the line: 320 × 2, under the word
+# the meter: 320 × 10, under the word
 line_x = cx - 160;
-line_y = cy + Math.Int(242 * k);
+line_y = cy + Math.Int(205 * k);
 track = Sprite(Image("line-off.png"));
 track.SetPosition(line_x, line_y, 1);
 filled.image = Image("line-on.png");
@@ -43,6 +43,8 @@ filled.sprite.SetPosition(line_x, line_y, 2);
 ember.image = Image("ember.png");
 ember.sprite = Sprite(ember.image);
 ember.sprite.SetPosition(line_x, line_y, 3);
+ticks = Sprite(Image("line-ticks.png"));
+ticks.SetPosition(line_x, line_y, 4);
 
 progress = 0;
 drawn = 0;
@@ -63,10 +65,10 @@ fun refresh_callback () {
   n = Math.Int(progress * 320);
   if (n > 320) n = 320;
   if (n > drawn) {
-    filled.sprite.SetImage(filled.image.Scale(n, 2));
+    filled.sprite.SetImage(filled.image.Scale(n, 10));
     drawn = n;
   }
-  room = 320 - drawn - 48;                              # (a walk of 2 s, 50 frames a second, from where the red ends)
+  room = 320 - drawn - 48 - 2;                          # (a walk of 2 s, 50 frames a second, from where the gold ends to the stop)
   if (room < 0) room = 0;
   ember.sprite.SetX(line_x + drawn + Math.Int(room * ((frame % 100) / 100)));
 }
@@ -75,11 +77,11 @@ Plymouth.SetRefreshFunction(refresh_callback);
 # ── a disk's password (an encrypted disk): the lock screen's box, in the word's and the line's place ──
 ask.image = Image("password.png");
 ask.sprite = Sprite(ask.image);
-ask.sprite.SetPosition(cx - Math.Int(ask.image.GetWidth() / 2), cy + Math.Int(172 * k), 2);   # (8 px of air under its p, over the box)
+ask.sprite.SetPosition(cx - Math.Int(ask.image.GetWidth() / 2), cy + Math.Int(135 * k), 2);   # (8 px of air under its p, over the box)
 ask.sprite.SetOpacity(0);
 box.image = Image("box.png");                            # 288 × 44
 box.sprite = Sprite(box.image);
-box.sprite.SetPosition(cx - 144, cy + Math.Int(208 * k), 2);
+box.sprite.SetPosition(cx - 144, cy + Math.Int(171 * k), 2);
 box.sprite.SetOpacity(0);
 diamond = Image("diamond.png");                          # its ink alone (10 × 10), set 24 apart as the lock's are
 for (i = 0; i < 10; i++) {
@@ -92,6 +94,7 @@ fun line_opacity (o) {
   track.SetOpacity(o);
   filled.sprite.SetOpacity(o);
   ember.sprite.SetOpacity(o);
+  ticks.SetOpacity(o);
 }
 
 fun display_password_callback (prompt, bullets) {
@@ -103,7 +106,7 @@ fun display_password_callback (prompt, bullets) {
   left = cx - Math.Int(((shown - 1) * 24 + diamond.GetWidth()) / 2);
   for (i = 0; i < 10; i++) {
     if (i < shown) {
-      marks[i].SetPosition(left + i * 24, cy + Math.Int(208 * k) + Math.Int((44 - diamond.GetHeight()) / 2), 3);    # (the box's middle)
+      marks[i].SetPosition(left + i * 24, cy + Math.Int(171 * k) + Math.Int((44 - diamond.GetHeight()) / 2), 3);    # (the box's middle)
       marks[i].SetOpacity(1);
     }
     else marks[i].SetOpacity(0);

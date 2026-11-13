@@ -126,12 +126,31 @@ def splash(font):
     big("restarting", p["text"]).save(out / "restarting.png", optimize=True)
     pw = text_png(font, [("the disk's password", p["muted"])])
     pw.crop((0, 0, pw.getbbox()[2], pw.height)).save(out / "password.png", optimize=True)   # (to its ink: centred by it)
-    Image.new("RGBA", (320, 2), rgb(p["edge2"]) + (255,)).save(out / "line-off.png", optimize=True)
-    Image.new("RGBA", (1, 2), rgb(p["accent"]) + (255,)).save(out / "line-on.png", optimize=True)
-    ember = Image.new("RGBA", (48, 2), (0, 0, 0, 0))      # (a coal on the line: a tail that fades, its head bright)
+    # the boot's progress: the desktop's own meter (quick settings' sliders, §4 Meter), not a 2 px red line
+    # (S114.14: "the boot progress bar looks bad"): a trough 320 × 10 between two rims, a brass stop at each end,
+    # its fill gold with a lighter top row and a darker foot, a tick at each quarter laid over it, and a glint
+    # of pale gold running on along what is still empty
+    q = P["light"]
+    off = Image.new("RGBA", (320, 10), rgb(p["lo"]) + (255,))
+    d = ImageDraw.Draw(off)
+    d.line([(0, 0), (319, 0)], fill=rgb(p["edge2"]))
+    d.line([(0, 9), (319, 9)], fill=rgb(p["edge2"]))
+    for x in (0, 1, 318, 319):
+        d.line([(x, 0), (x, 9)], fill=rgb(p["yellow"]))
+    off.save(out / "line-off.png", optimize=True)
+    on = Image.new("RGBA", (1, 10), (0, 0, 0, 0))
+    for y, c in enumerate((None, p["byellow"], *([p["yellow"]] * 6), q["yellow"], None)):
+        if c:
+            on.putpixel((0, y), rgb(c) + (255,))
+    on.save(out / "line-on.png", optimize=True)
+    ticks = Image.new("RGBA", (320, 10), (0, 0, 0, 0))
+    for x in (80, 160, 240):
+        ImageDraw.Draw(ticks).line([(x, 1), (x, 8)], fill=rgb(p["lo"]))
+    ticks.save(out / "line-ticks.png", optimize=True)
+    ember = Image.new("RGBA", (48, 10), (0, 0, 0, 0))      # (the glint: a tail that fades, its head bright)
     for x in range(48):
-        for y in (0, 1):
-            ember.putpixel((x, y), rgb(p["accent"]) + (round(255 * ((x + 1) / 48) ** 2),))
+        for y in range(2, 8):
+            ember.putpixel((x, y), rgb(p["byellow"]) + (round(150 * ((x + 1) / 48) ** 2),))
     ember.save(out / "ember.png", optimize=True)
     box = Image.new("RGBA", (288, 44), rgb(p["edge2"]) + (255,))      # the lock screen's box
     ImageDraw.Draw(box).rectangle([2, 2, 285, 41], fill=rgb(p["surface"]))
