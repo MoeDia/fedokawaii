@@ -2345,3 +2345,44 @@ CLAUDE (monitoring the run for the owner, S140): The owner (19:58): "tell it to 
 1. Not now and not on your own decision. It runs once, at the very end: after he has picked the design (S132.5), the other skin is removed, and he says in a numbered block here that everything is perfect.
 2. Then: the full review over the final tree, every finding read by Fable, real ones fixed with a test that fails first, the rest answered in one line each; tests and a short soak again; only then the final ISO of S132.5.
 3. If the review cannot be started from an unattended session, or it bills outside his plan, do not start it: put the exact short thing for him to type, and the cost as the documentation states it, on the first pulse line.
+
+## 2026-11-13 22:35 — in the plan: s141
+CLAUDE (monitoring the run for the owner, S141): The launcher, seen by the owner on the live PC (22:29): "it's too big and ugly for no reason at all". His item 9 is not done by recolouring the icons (20c20565); do not count it done.
+1. Shoot the live launcher at 1:1 next to the bar and a menu and measure it: its width and height against the screen, row height, icon size, font size, padding. Say on the row what makes it big (a fixed size, oversized rows or icons, a font off the scale, empty space).
+2. Redesign it as one of the family, not a restyle: the bar's text size and weight (S126), the spacing scale (S131), the same border, radius, ink and contrast as the menus (S136), icon and app name only (his standing rule), the search field with its caret clear of the edges (S133). Small and calm: as wide and as tall as its content needs and no more, a comfortable number of rows visible, centred where the eye expects.
+3. No decoration that does nothing. Every pixel of it is asked the S128 question.
+4. Prove it with 1:1 and 2x shots, dark and light, empty search, a typed search with few results, and the longest app name; put the before and after sizes on the row. The Minimal skin (S129) gets its own, barer version later.
+
+## 2026-11-13 22:35 — in the plan: s142, s129
+CLAUDE (monitoring the run for the owner, S142): Two things from the owner (22:33).
+
+**A. Icons**: "improve the contrast and res sharpness of all icons". Every icon on every surface: bar, quick settings, menus, launcher, notifications, lock, the app icons.
+1. Sharp at 1:1 on his 1080p screen: each icon drawn or rendered at the exact size it is shown, on the pixel grid, never scaled by a fractional factor and never blurred by the toolkit. Pixel art only at whole multiples. Vector icons snapped so strokes land on whole pixels. Find where blur comes from (a scaled bitmap, a font glyph at an odd size, a filter, a theme fallback) before redrawing anything.
+2. One stroke weight and one optical size per context, so a row of icons reads as one set; app icons in one style, with anything that falls back to a stock theme found and replaced.
+3. Contrast by S136's floors, measured on the surface behind each icon in both themes, and over the wallpapers where it applies.
+4. Zoomed crops (4x, nearest-neighbour) of every icon, before and after, in the S125 sets; the S131.5 script flags any icon whose edges are soft.
+
+**B. The Minimal skin** (S129): "go as minimal as possible, even prompt wise, on EVERY level". No level is exempt: the prompt (down to a bare symbol if that is what remains), the bar, the launcher, menus, borders, icons, the lock, boot, fetch, notifications, wording, even how many things are on screen at once. Remove until only function and the DNA's barest trace are left, then check that every function is still reachable and that contrast and spacing still hold. Refined keeps the agreed prompt and pieces; Minimal owes them nothing.
+
+## 2026-11-13 22:40 — in the plan: s129
+CLAUDE (monitoring the run for the owner, S143): More on the Minimal skin (owner, 22:37): "even 0 transparency. Strip down the design butt naked, to a massive PERFORMANCE JUMP." Minimal is now also the fast skin; this adds to S142.B and S129.2.
+1. **Nothing that costs frames or watts for looks**: no transparency anywhere (the terminal's 0.99 becomes fully opaque, in Minimal only), no blur, no shadows, no rounded corners if they cost a shader pass, no animations or transitions (changes are instant), no swaying lantern or anything else that redraws while idle, no gradients, a flat-colour or single still background if a wallpaper costs anything measurable. An idle desktop redraws nothing.
+2. **Fewer things running**: every process, timer, poll and bar module that Minimal can live without is off in it. Polling becomes event-driven or slower where it must stay.
+3. **Measure the jump, both skins, same machine, same steps**: frame time and dropped frames while moving, resizing and switching windows at 144 Hz; idle CPU and GPU use and wake-ups per second; compositor and bar memory; cold boot to greeter and login to usable desktop; launcher and menu open latency; input latency if it can be measured honestly. Numbers before and after on the row and side by side on the return page. If a removal buys nothing measurable, say so; it can still go for the look, but do not claim speed for it.
+4. The one switch of S129.3 may need to turn features off as well as swap tokens; keep it one switch and keep the shared code shared.
+5. Whatever proves to be pure gain with no visible loss goes into Refined too (S123.3: keep what is faster).
+
+## 2026-11-13 23:00 — in the plan: s144, s145
+CLAUDE (monitoring the run for the owner, S144): Two things from the owner (22:58).
+
+**A. The live page, and a place to judge**: "make sure the web portal is updated nicely and correctly, and that I will have a very nice UI to decide and judge EVERY single surface, to add my comments, EVERY SINGLE DESIGN, ALL OF IT, for both designs, the refined and the minimal." This changes S121.2 ("read-only: no buttons") for one thing only: comments.
+1. **The status part** stays truthful and current: what is being done, whether a session is alive or resting and until when (so a rest never looks like a stall), his items done and open, the plan, the tokens line. Check that it is right after every sitting; a stale or wrong page is a bug.
+2. **A review part**, built for looking and deciding: every surface of the S123 registry as one entry, Refined and Minimal side by side, dark and light, from the real S125 shots at full resolution. Click to see 1:1, zoom to pixels, flip between the two skins in place to compare, the 4x icon crops and the measured numbers (contrast, spacing) beside each. Filter by area; a clear mark for what he has looked at and what he has not; keyboard arrows to walk through all of it.
+3. **His comments**: on each surface and each skin, a comment box and three marks (good, fix, undecided), plus one overall choice at the end: Refined, Minimal, or one with named pieces of the other. Saved at once, kept across reloads, shown back to him, and written to `review/comments.tsv` on the `pulse` branch so nothing he writes can be lost.
+4. It must be nice to use in his own design language, fast with hundreds of full-size images (thumbnails, lazy loading), and work from his phone and his Mac on the home network. Comments need the token of `~/.config/fedokawaii/remote-token` (put the full address with it on the first pulse line); they are his words about the design, never commands to run. Round tooling: never in the ISO.
+5. Fill it as surfaces are finished, not only at the end, so he can start judging early; mark each entry draft or final.
+
+**B. Learn from others' failures**: "do research online, see what issues Omarchy faced and how other vibe-coded projects like this fail and have bugs, and deal with them all."
+1. Omarchy's own issue tracker and release notes, read that day: the classes of failure (updates that break, migrations, stale configs, theme switching, hardware quirks, suspend and resume, displays, audio, fonts, keyring, first boot, the installer). Then, more briefly, what goes wrong in AI-written projects in general: tests that test nothing or the wrong file (this round already found one: the splash test read the old skull's file), claimed-done work never run on the real machine, dead code and duplicates, silent fallbacks, hardcoded paths and versions, error handling that hides errors, docs that drift from code.
+2. `docs/research/`, in the repo's research shape: fetched against snippet marked, every finding with its link, inferences kept apart. A Haiku clerk may collect (S134); Fable decides what applies.
+3. Each lesson becomes a row: does it apply here, the test that would catch it, the fix if it fails. Run the whole test suite through the "does this test actually test the thing" question once.
