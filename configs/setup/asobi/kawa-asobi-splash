@@ -9,8 +9,8 @@ import sys
 import time
 
 GROUND = {"dark": 0x181715, "light": 0xe8e3c2}
-INK = {"dark": 0xe9542b, "light": 0xb0301c}
-SHADE = {"dark": 0x2a2522, "light": 0xd2cba6}
+INK = {"dark": 0xeb5324, "light": 0xa84222}     # (the accent, as everywhere: tools/build-themes.py)
+SHADE = {"dark": 0x2d251e, "light": 0xdfcc9c}   # (edge)
 SCALE, TICK = 10, 0.1
 # the top, turning: its body's band runs round, its handle and its point stay on the axis
 FRAMES = (

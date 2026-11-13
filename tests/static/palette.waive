@@ -1,0 +1,33 @@
+# tests/static/palette.waive — what test_palette.sh lets stand: FILE<TAB>VALUE<TAB>WHY (a number that is no colour, or a colour not ours)
+bin/kawa-display	401064	a DRM ioctl number
+bin/kawa-display	c02064	a DRM ioctl number
+bin/kawa-display	c04064	a DRM ioctl number
+bin/kawa-display	c0c0c0	a DRM ioctl number
+bin/kawa-display	cccccc	a DRM ioctl number
+configs/home/.config/gdu/gdu.yaml	2479d0	a comment quoting gdu's own colours
+configs/home/.config/gdu/gdu.yaml	e67100	a comment quoting gdu's own colours
+configs/home/.config/nvim/colors/kawa.lua	2c352d	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	38301c	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	3b2a27	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	405345	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	b3c099	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	ced2ae	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	dbd0aa	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.config/nvim/colors/kawa.lua	dec9a8	a diff ground mixed from two palette values by tools/build-themes.py
+configs/home/.local/lib/fedokawaii/kawa-chess/home.py	7fffff	a random number generator's mask
+configs/home/.local/lib/fedokawaii/kawa-chess/play.py	123456	letters of a move, not a colour
+configs/home/.local/lib/fedokawaii/kawatype/term.py	110000	the last Unicode code point
+configs/setup/asobi/kawa-asobi-root	61736f	the play world's packet mark ("aso")
+lib/common.sh	fff7bf	amdgpu's feature mask
+lib/common.sh	fff7ff	amdgpu's feature mask
+src/dwl/dwl.patch	00384f	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	005577	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	222222	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	333333	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	444444	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	4f8fb0	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	555555	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	a00000	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	ff0000	dwl's stock config.def.h in the patch's context: config.h is ours
+src/dwl/dwl.patch	ff5555	dwl's stock config.def.h in the patch's context: config.h is ours
+theme.sh	c73e1d	a comment quoting Chromium's colour
