@@ -247,6 +247,9 @@ has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" 'if (!strcmp(key, "ink")) {' "the
 has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '"kanagu_rivet"' "the kanagu brass from dwl.colors"
 for t in dark light; do grep -q '^kanagu_rivet [0-9a-f]\{6\}$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: no kanagu in dwl.colors"; done
 for t in dark light; do grep -q '^ink [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: no ink in dwl.colors"; done
+case_ "a window's hairline is opaque in both themes: seen through, it took the wallpaper's tone under it and no two windows' borders were alike (S114.7, measured: 128 117 95 over one part of the wallpaper, 153 141 120 over another)"
+for t in dark light; do grep -q '^border [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: the border is seen through: $(grep '^border' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")"; done
+grep -q '^#define HAIR  *0x[0-9a-f]\{6\}ff ' "$REPO/src/dwl/config.h" && _ok || _no "config.h: HAIR is seen through"
 case_ "dwl.colors: a value of hex digits only — %x alone took \"0x12ab\", \"-12345\", \"12zz56\" as some other colour (s60f7)"
 has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '|| val[strspn(val, "0123456789abcdefABCDEF")] || sscanf(val, "%x", &hex) != 1)' "the digits checked before %x"
 case_ "vrr: the file removed is the default (games) again, not the last word read (s60f7)"

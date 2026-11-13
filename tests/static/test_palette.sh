@@ -26,6 +26,7 @@ known |= {c for p in bt.P.values() for c in bt.ansi(p)} | set(bt.EDITOR.values()
 for name in ("KAKEJIKU_INK", "KAKEJIKU_LIT", "LANTERN_INK", "LANTERN_LIT"):
     known |= {v for d in getattr(bt, name).values() for v in d.values()}
 known |= {v for c in bt.CORD.values() for v in c} | set(bt.KEYLINE.values())
+known |= {"".join(f"{c:02x}" for c in bt.solid_hair(bt.KAMI[m], bt.P[m]["ground"])[:3]) for m in bt.P}   # (a window's opaque hairline)
 known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"}   # (the logo's inks, the owner's own: tools/build-logo.py INK)
 waive = {}
 for ln in open(repo + "/tests/static/palette.waive", encoding="utf-8"):

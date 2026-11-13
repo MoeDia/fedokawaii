@@ -1604,6 +1604,7 @@ def check_copies():
     # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch) and the launcher's scroll
     known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in KAKEJIKU_INK.values() for v in d.values()} \
         | {v for d in LANTERN_INK.values() for v in d.values()} | {v for c in CORD.values() for v in c}
+    known |= {"".join(f"{c:02x}" for c in solid_hair(KAMI[m], P[m]["ground"])[:3]) for m in P}   # (a window's hairline, opaque: dwl's default in config.h)
     bad = []
     for rel in COPIES:
         text = (ROOT / rel).read_text()
@@ -1699,7 +1700,7 @@ def dwl_colors(m, p):
             p["lo"] if dark else p["edge"], p["text"], p["accent"], p["accent_text"]]
     ink = min(inks, key=lambda c: sum(int(c[i:i + 2], 16) for i in (0, 2, 4)))
     return (f"# {header('~/.config/fedokawaii/current/dwl.colors', 'the window frames in ' + NAMES[m])}\n"
-            f"focus {p['accent']}ff\nborder {hx(k['hair'])}\nurgent {p['asagi']}ff\n"
+            f"focus {p['accent']}ff\nborder {hx(solid_hair(k, p['ground']))}\nurgent {p['asagi']}ff\n"
             f"shadow1 {hx(k['shadow'][0])}\nshadow2 {hx(k['shadow'][1])}\nink {ink}ff\nlacquer {p['lacquer']}ff\n"
             + "".join(f"{n} {v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), BRASS[m], strict=True)))
 
