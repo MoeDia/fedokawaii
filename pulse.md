@@ -1,10 +1,10 @@
-ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
+ROUND 29 (S115, S116 read 13:45): the setup's phase 1 runs again (it was cut by the 13:31 reboot); the PC restarts by itself after it and the session comes back with nothing typed (the console's auto-login and hook are fixed for Fedora 45's kmscon). If a boot ever stops at a login prompt, type: dia
 
-# Round 29 pulse, Fri 13 Nov 13:40 Dubai
+# Round 29 pulse, Fri 13 Nov 13:50 Dubai
 
-Plan: 7 done, 1 now, 44 todo
+Plan: 7 done, 1 now, 45 todo
 
-- **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version (STARTED Fri 13 Nov 13:45: sudo bash fedokawaii.sh all from ~/dojo/fedokawaii (phase 1 of 3, with the theme; the dry run: 40 steps, 0 done, every manifest package already installed). Setup restarts the PC itself after phases 1 and 2 and carries on alone on tty1 (fedokawaii-resume.service, log /var/log/fedokawaii.log); at its end greetd comes back and the PC restarts into the login screen. AFTER EACH BOOT a session of the round: 1. sudo bash /usr/local/lib/fedokawaii/setup.sh --status and tail the log; a stopped step: read why, fix the cause in the repo with a test, run again; 2. once the phase is done: verify (fedokawaii verify), then put the installer's own baseline back (z06/var-lib-fedokawaii.before/baseline-userinstalled, 54 packages: this run recorded every package as his), mark done, z08 now. Step 3.10 moves Steam from this account into the play world (the product's own design; games and saves are copied first): a copy-on-write copy of ~/.steam* and ~/.local/share/Steam is in ~/fedokawaii-r29-backup-20261113/steam-host (13 GB, UNDO.md says how back). The session to resume is in ~/.local/share/r29/session; the console auto-continue left no log at the 12:55 boot (the owner started this session by hand): to check)
+- **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version (RESTARTED Fri 13 Nov 13:55 as the user unit r29-z07 (sudo -n bash fedokawaii.sh all; log ~/.local/share/r29/z07-phase1.log, appended): the first run was cut at 13:31 in step 1.4 (dnf upgrade, the helium download; no transaction begun, helium-bin still 0.21.2.1) by a reboot typed on the console; steps 1.0 to 1.3 are marked done, the resume service was not yet installed. Setup restarts the PC itself after phases 1 and 2 and carries on alone (fedokawaii-resume.service, log /var/log/fedokawaii.log); at its end greetd comes back and the PC restarts into the login screen. AFTER EACH BOOT a session of the round (r29-continue brings it): 1. sudo bash /usr/local/lib/fedokawaii/setup.sh --status (before phase 1's end: sudo bash ~/dojo/fedokawaii/setup.sh --status) and tail the log; a stopped step: read why, fix the cause in the repo with a test, run again; 2. once the phase is done: verify (fedokawaii verify), then put the installer's own baseline back (z06/var-lib-fedokawaii.before/baseline-userinstalled, 54 packages: this run recorded every package as his), mark done, z08 now. Step 3.10 moves Steam from this account into the play world (the product's own design; games and saves are copied first): a copy-on-write copy of ~/.steam* and ~/.local/share/Steam is in ~/fedokawaii-r29-backup-20261113/steam-host (13 GB, UNDO.md says how back).)
 
 ## Audit (r29-audit.tsv)
 
@@ -41,6 +41,7 @@ Plan: 7 done, 1 now, 44 todo
 ## Last commits
 
 ```
+811a4d47 Fri 13:41 r29: S116 read (row s116): the console auto-continue fixed for Fedora 45's kmscon; z07 phase 1 started again
 232fe2f8 Fri 13:30 r29: z07 started (setup from the repo, phase 1); S115 read, its row s115 in the plan
 c6eead32 Fri 13:28 r29: z06 done (118 system paths of ours out); z07 now
 9bbd92a7 Fri 13:05 r29: z06: the system clean-up list is ready; its run waits for the owner's approval
@@ -55,7 +56,6 @@ c787d770 Fri 12:39 r29: z04b: the Fedora 45 upgrade is downloaded and stored for
 ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the managed files on the PC equal the repo
 9df94e75 Fri 12:27 r29: z01 note: the pulse timer is on, main pushed
 db29d992 Fri 12:17 r29: z02 started: live bin/ equals HEAD, 3 October strays; i11 first finding (the saver's source is from 6 Nov)
-23834865 Fri 12:16 r29: z01 round 29 opened: the brief, the 689-row checklist, the plan, CLAUDE.md's Round 29
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
