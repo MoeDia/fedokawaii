@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29 (S115 to S123 read): the clean install is built, verify 264 of 265; the one red is his: a damaged video in ~/downloads (Death Note 05), found by the disk check. Now: real reboots to prove the session comes back by itself with no login.
 
-# Round 29 pulse, Fri 13 Nov 15:45 Dubai
+# Round 29 pulse, Fri 13 Nov 15:50 Dubai
 
 Plan: 10 done, 1 now, 52 todo
 
