@@ -1573,3 +1573,9 @@ The owner wants to move from Helium to Firefox (13:46): "use firefox instead of 
 2. **Prove it with recordings**, not by reading code: a Meet call in Firefox and a Stoat call, each recorded from the receiving side, with the far end hearing both his voice and the shared sound. Known going in, from the vendors' own pages read 13 Nov: Mozilla's audio-sharing bug 1541425 is still open, and Electron documents system-audio loopback as Windows only, so do not assume Stoat or any browser does this by itself on Linux. Test what Stoat really does.
 3. **If the proof passes: Firefox becomes the one browser.** Helium, `kawa-browser`'s Widevine hint and `install_widevine` go completely (one tool per job, no fallback). Firefox from Fedora's own package, never a Flatpak. Widevine and the H.264/AAC path checked against Mozilla's and Fedora's own pages, then proven with real protected video. Start page fully empty, the chrome minimal and in the desktop's design language (dark and light), uBlock Origin, nothing that phones home beyond what he would expect, no auto-update outside Super+U. Every browser row in the audit is redone for Firefox; the docs change in the same sitting, quoting what was replaced.
 4. **If the proof fails:** stay on Helium, say plainly why on the pulse, and keep the share-sound work only if it is solid.
+
+## S118
+Adds to S117 (owner, 13:49): "if I can screen share audio directly from firefox then no need for the stoat webapp or the google meet webapp, we can get rid of them".
+1. The S117 proof now runs in Firefox for both: Google Meet in Firefox and Stoat's web client in Firefox, each recorded from the receiving side.
+2. If both pass: the installed Stoat app and any Meet web app go completely, with their launcher entries, icons, configs and docs lines. He uses both in Firefox. No Chromium or Electron shell stays on the system for calls.
+3. If only one passes, keep what the failing one still needs and say so plainly on the pulse.
