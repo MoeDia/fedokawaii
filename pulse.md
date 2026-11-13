@@ -1,10 +1,10 @@
 ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
 
-# Round 29 pulse, Fri 13 Nov 13:30 Dubai
+# Round 29 pulse, Fri 13 Nov 13:35 Dubai
 
-Plan: 7 done, 1 now, 43 todo
+Plan: 7 done, 1 now, 44 todo
 
-- **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version
+- **now** z07: install again from the repo exactly as the ISO's first boot does; nothing survives from an older version (STARTED Fri 13 Nov 13:45: sudo bash fedokawaii.sh all from ~/dojo/fedokawaii (phase 1 of 3, with the theme; the dry run: 40 steps, 0 done, every manifest package already installed). Setup restarts the PC itself after phases 1 and 2 and carries on alone on tty1 (fedokawaii-resume.service, log /var/log/fedokawaii.log); at its end greetd comes back and the PC restarts into the login screen. AFTER EACH BOOT a session of the round: 1. sudo bash /usr/local/lib/fedokawaii/setup.sh --status and tail the log; a stopped step: read why, fix the cause in the repo with a test, run again; 2. once the phase is done: verify (fedokawaii verify), then put the installer's own baseline back (z06/var-lib-fedokawaii.before/baseline-userinstalled, 54 packages: this run recorded every package as his), mark done, z08 now. Step 3.10 moves Steam from this account into the play world (the product's own design; games and saves are copied first): a copy-on-write copy of ~/.steam* and ~/.local/share/Steam is in ~/fedokawaii-r29-backup-20261113/steam-host (13 GB, UNDO.md says how back). The session to resume is in ~/.local/share/r29/session; the console auto-continue left no log at the 12:55 boot (the owner started this session by hand): to check)
 
 ## Audit (r29-audit.tsv)
 
@@ -41,6 +41,7 @@ Plan: 7 done, 1 now, 43 todo
 ## Last commits
 
 ```
+232fe2f8 Fri 13:30 r29: z07 started (setup from the repo, phase 1); S115 read, its row s115 in the plan
 c6eead32 Fri 13:28 r29: z06 done (118 system paths of ours out); z07 now
 9bbd92a7 Fri 13:05 r29: z06: the system clean-up list is ready; its run waits for the owner's approval
 694af352 Fri 13:03 r29: z05 done (301 paths of ours out of the home); z06 now
@@ -55,7 +56,6 @@ ee25fe8a Fri 12:31 r29: z04 done (snapshots root #441, home #246); z02: the mana
 9df94e75 Fri 12:27 r29: z01 note: the pulse timer is on, main pushed
 db29d992 Fri 12:17 r29: z02 started: live bin/ equals HEAD, 3 October strays; i11 first finding (the saver's source is from 6 Nov)
 23834865 Fri 12:16 r29: z01 round 29 opened: the brief, the 689-row checklist, the plan, CLAUDE.md's Round 29
-d64de8e5 Fri 05:42 r28: ROUND 28 CLOSED (Fri 13 Nov 05:42): s66d teardown, s112e, s113c done; tools/run deleted
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
