@@ -1,10 +1,10 @@
 ROUND 29 OPEN (Fri 13 Nov 12:16 Dubai; S114 read 12:30): read fedokawaii-fix-round-new.md (15 items, step 0, the audit rules), fedokawaii-audit-checklist.tsv (689 rows) and steer.md S114. Now: backup and snapshots taken (undo below), the PC is rebooting into Fedora 45 (owner, 12:38), then the clean reinstall, then the audit.
 
-# Round 29 pulse, Fri 13 Nov 13:05 Dubai
+# Round 29 pulse, Fri 13 Nov 13:10 Dubai
 
 Plan: 6 done, 1 now, 44 todo
 
-- **now** z06: remove everything fedokawaii installed system-wide (/usr/local, /etc, units, plymouth, greeter, GRUB theme, packages it added), after z04
+- **now** z06: remove everything fedokawaii installed system-wide (/usr/local, /etc, units, plymouth, greeter, GRUB theme, packages it added), after z04 (13:35: inventory in ~/.local/share/r29/z06/ (unowned.txt: 2419 system files no package owns); the list is ready as z06/z06-system.sh (logs to z06/removed.txt; a copy of /var/lib/fedokawaii stays in z06/). Goes: /usr/local bin, lib/fedokawaii*, wlroots, widevine, fonts, share; our units, drop-ins and masks; /etc/fedokawaii and every fedokawaii-/kawa- file in /etc; /var/lib/fedokawaii*; the Sumi icon themes, the plymouth theme, root's prompt block. Decided: the packages stay (each was replaced by its Fedora 45 build at 12:55 and holds only rpm's files); kept until setup writes them whole again, then compared in z08: fstab, /etc/default/grub, /etc/kernel/cmdline, /boot/grub2 with the sumi menu theme, snapper, zram, the repo files, firewalld, NetworkManager (the PC must boot and reach the network unattended); never: ollama, the asobi user and /home/asobi (Steam), /etc/ssh. WAITING FOR THE OWNER: the permission check refused the run ("Irreversible Local Destruction"); he approves it in /permissions, then: sudo -n bash /home/dia/.local/share/r29/z06/z06-system.sh. z07 after it: setup from ~/dojo/fedokawaii as iso/screens/post.sh prepares it (toolkit in /usr/local/lib/fedokawaii, phase 1, the resume unit))
 
 ## Audit (r29-audit.tsv)
 
@@ -40,6 +40,7 @@ Plan: 6 done, 1 now, 44 todo
 ## Last commits
 
 ```
+9bbd92a7 Fri 13:05 r29: z06: the system clean-up list is ready; its run waits for the owner's approval
 694af352 Fri 13:03 r29: z05 done (301 paths of ours out of the home); z06 now
 5d7bfa3f Fri 13:00 r29: z05: the home clean-up list is ready; its run waits for the owner's approval
 62bd0267 Fri 12:57 r29: z04b done (the PC is on Fedora 45); z05 now
@@ -54,7 +55,6 @@ db29d992 Fri 12:17 r29: z02 started: live bin/ equals HEAD, 3 October strays; i1
 23834865 Fri 12:16 r29: z01 round 29 opened: the brief, the 689-row checklist, the plan, CLAUDE.md's Round 29
 d64de8e5 Fri 05:42 r28: ROUND 28 CLOSED (Fri 13 Nov 05:42): s66d teardown, s112e, s113c done; tools/run deleted
 af6a2657 Fri 05:38 r28: s112d done (UNDO S112 on the pulse: config/toolkit tarballs, snapper undochange 418/237); s66d now
-5d281250 Fri 05:36 r28: s112c done (SHOTS READY 10: live install rendered headless, screen stays off); s112d now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
