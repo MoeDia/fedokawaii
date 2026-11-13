@@ -1624,13 +1624,14 @@ def check_copies():
 BRASS = {"dark": ("d6c09a", "c5a56e", "746346", "111314"), "light": ("ebcb79", "e2b540", "957d38", "f8f3d8")}   # P3 kanagu: the chest fittings in each corner (lit, body, shade, rivet)
 
 
-# P4 tairyoku (7 Nov, m9's urushi): dark, maki-e gold and vermilion on black lacquer; light, a print in Hokusai's indigo and the seal's red on washed
-# paper. Palette roles only: (body, top, foot) of the fill, the same of the fire past 80 %, the trough, its keyline
+# P4 tairyoku (7 Nov, m9's urushi): maki-e gold and vermilion, on black lacquer in the dark and on washed paper in the light — one
+# language in both (S115.7, 13 Nov: the light mood's fill was Hokusai's indigo, a blue on every slider and meter; no blue for
+# what is switched on or filled). Palette roles only: (body, top, foot) of the fill, the same of the fire past 80 %, the trough, its keyline
 def hp_inks(m, p):
     q = P["light" if m == "dark" else "dark"]
     if m == "dark":
         return (p["yellow"], p["byellow"], q["yellow"], p["accent"], p["accent_hi"], p["lacquer"], p["lo"], p["edge2"])
-    return (p["bblue"], p["blue"], p["bteal"], p["accent"], p["accent_hi"], p["lacquer"], p["key"], p["lo"])
+    return (p["yellow"], q["yellow"], p["byellow"], p["accent"], p["accent_hi"], p["lacquer"], p["key"], p["lo"])
 
 
 def panel_conf(m, p):

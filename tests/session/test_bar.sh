@@ -381,6 +381,9 @@ done
 st() { grep -E "^\.tag\.$1 *\{" -A4 "$S_" | tr -d '\n'; }
 has "$(st occupied)" "color: @text;" "a workspace with windows: its numeral in the text's ink"
 has "$(st urgent)" "color: @asagi;" "one asking for you: asagi"
+case_ "lit (under the pointer, or open): the vermilion made for words, never the teal (S115.7: no blue for an active state)"
+lit=$(sed -n '/^\/\* ── lit: under the pointer/,/^$/p' "$S_")
+has "$lit" "#custom-time.active { color: @accent-text; }"; lacks "$lit" "@asagi"
 has "$(st selected)" "color: @seal-ink;" "where you are: on the seal, the paper's ink"
 has "$(st selected)" 'url("../fedokawaii/current/kami-seal.png")'
 has "$(grep -E '^\.tag \{' "$S_")" "color: @faint;" "an empty one: faint"

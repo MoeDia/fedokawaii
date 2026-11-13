@@ -213,16 +213,17 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 #custom-date { color: @muted; }
 #custom-time { color: @text; }
 
-/* ── lit: under the pointer, and open — asagi, at once, whatever its ink at rest ───── */
+/* ── lit: under the pointer, and open — the vermilion made for words (accent-text), at once,
+   whatever its ink at rest; never the teal (S115.7: no blue for an active state) ───── */
 .tag:hover, #custom-layout:hover, #custom-nowplaying:hover, #custom-timer:hover,
 #custom-record:hover, #custom-mode:hover, #custom-drives:hover, #custom-downloads:hover,
 #custom-kb:hover, #custom-mem:hover, #custom-volume:hover,
 #custom-weather:hover, #custom-date:hover, #custom-time:hover,
 #custom-layout.active, #custom-mode.active, #custom-drives.active, #custom-downloads.active,
 #custom-mem.active, #custom-volume.active, #custom-weather.active,
-#custom-date.active, #custom-time.active { color: @asagi; }
+#custom-date.active, #custom-time.active { color: @accent-text; }
 
-/* on the seal: the other ink there is (never asagi on red) */
+/* on the seal: the other ink there is (never vermilion on red) */
 .tag.selected:hover { color: @strong; }
 
 /* ── a tooltip: a panel one row high (design-system §4) — the solid surface in the frame of
