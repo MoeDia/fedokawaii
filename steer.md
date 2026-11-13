@@ -1579,3 +1579,10 @@ Adds to S117 (owner, 13:49): "if I can screen share audio directly from firefox 
 1. The S117 proof now runs in Firefox for both: Google Meet in Firefox and Stoat's web client in Firefox, each recorded from the receiving side.
 2. If both pass: the installed Stoat app and any Meet web app go completely, with their launcher entries, icons, configs and docs lines. He uses both in Firefox. No Chromium or Electron shell stays on the system for calls.
 3. If only one passes, keep what the failing one still needs and say so plainly on the pulse.
+
+## S119
+Adds to S117.3 (owner, 13:49): "I want firefox to be stripped down and hardened and have my extensions ready".
+1. **Stripped down.** Everything he did not ask for is off or removed through Firefox's own enterprise policies and preferences: sponsored content, Pocket, the new-tab feeds, Firefox accounts prompts, studies, telemetry, AI panels, default-browser nags, the what's-new pages, built-in search suggestions he would not expect. Read Mozilla's own policy and preference documentation that day and name the pages; never copy a third-party hardening file blindly.
+2. **Hardened, without breaking what he uses.** Strict tracking protection, HTTPS-only, DNS and network settings chosen with a written reason each. Nothing may break Widevine video, Google Meet, Stoat, the share-sound microphone, WebRTC calls, logins that must persist, or Arabic text. Each hardening setting gets a line in the docs with what it does and what it would break; test the list above after applying.
+3. **His extensions ready on first start**, installed and enabled by policy with no prompts: the same set the repo already sets up for Helium (read it from the repo, list it on the row), with each one's Firefox edition from Mozilla's own add-on site, plus uBlock Origin. Where one has no Firefox edition, name the closest and say so on the pulse. Pinned versions follow the Super+U rule: nothing updates by itself.
+4. A clean first start: no welcome tabs, no import prompt, the empty start page, his design in dark and light.
