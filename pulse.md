@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 18:35: built clean (verify 285 of 286; the one red is his: a damaged video in ~/downloads, Death Note 05). Done today: the session returns by itself after a boot; the prompt (small $ and #, a plain gold corner that cannot break; shots p00-*); the suite's red tests; the lessons on Python 3.15. Now: the clean-up of the repo (1809 files to 1610 so far).
 
-# Round 29 pulse, Fri 13 Nov 16:30 Dubai
+# Round 29 pulse, Fri 13 Nov 16:35 Dubai
 
-Plan: 18 done, 1 now, 56 todo
+Plan: 21 done, 1 now, 53 todo
 
-- **now** c0d: tools: 197 files: each asked three times; dead ones out, near-duplicates folded, one naming rule written in one paragraph and applied; tools/README-tools.md follows
+- **now** c0h: the ISO on the GitHub release itself (one file to download, no checksum step for him; over the per-file limit: solved without joining parts by hand, or said plainly); older releases, tags and stray branches deleted (S123.5), pulse and remote kept
 
 ## Audit (r29-audit.tsv)
 
@@ -48,11 +48,18 @@ Plan: 18 done, 1 now, 56 todo
 - l01 (Fri 13 17:40): 1. Nine lessons said python 3.14, Fedora 45 has 3.15.2: their 7 documentation links exist for 3.15 with the same anchors (docs.python.org, fetched 13 Nov 2026), their examples run on 3.15 (the course check): version line and links moved to 3.15. 2. The course check failed from day 68 on because the lessons' image localhost/dojo:f45 was gone with the clean-up (z05): `dojo build` made it again (setup does not build it: the first lesson that needs it says so). 3. harmony-c-abi printed a symbol's address, which differs with the linker's layout (0389 written, 10f9 here): the example now lists the name alone (nm -D --defined-only --just-symbols; sourceware.org/binutils/docs/binutils/nm.html read 13 Nov, replacing a man7.org link). test_lessons_course 5/0, test_lesson_versions 10/0, test_lessons 74/0, test_lesson_wording 8/0.
 - c00 (Fri 13 18:00): split into c0a to c0i. BEFORE (18:00, ~/.local/share/r29/c00-before.txt): 1809 tracked files in 187 folders, about 290 000 lines (configs 68 499, tests 52 184, docs 50 402, .claude 34 400, tools 28 341, bin 18 455, src 13 701, art 8 987, lib 4 623), README 94 lines, a fresh VM install 27 min.
 - c0a (Fri 13 18:15): in ~/.local/share/r29/c00-before.txt: Super+U shows 11 entries in its first 15 rows (status, verify, repair, drift, change the desktop, asobi, the theme anew, settings, reminders, log, inventory); fedokawaii.sh 12 actions; 26 settings; 73 key bindings; 67 scripts in bin; 37 desktop entries; 55 setup steps; 286 verify checks; 201 packages; boot 24.99 s (firmware 10.7, loader 6.0, kernel 1.6, initrd 3.8, userspace 2.8). Launcher, menu and theme-switch times: with d00 (the timing harness).
+- c0c (Fri 13 19:15): docs is the product's content, not notes: 180 lesson files, 66 of the learn book's projects, 46 figures (each named by the render scripts), 30 build files, the guide. Out: docs/plans/next-learning.md (named by nothing). Kept, each decided: docs/research (4 files) and lesson-standard, software-facts, superseded, known-messages, performance: tests and tools read their rules from them (named by 1 to 7 files each). The guide's own length (12 000 lines) is content he reads as a PDF: not cut blind; its true-and-needed pass belongs to the audit of docs (a15).
+- c0d (Fri 13 19:05): 18:55, step 1: 15 files out, all process tooling of rounds 27 and 28 (the autonomous loop: claude-loop.sh, start.sh; away.sh, master-brief.sh, review-gather.sh; the owner-review flows design-review.*, motion-review.sh, apps-review*, saver-review.*; font-try.sh; ram-check.c). Kept: every proof and measuring tool the hardening will run (kit, hl-dwl, framestat, px, vm-*, regress, panel-review with panel-measure, walk-vm.sh: an open item needs it). static area 28 files green, test_iso_tools 78/0, test_list 24/0. Step 2: the 15 tools named by no other file are builders (called by hand) and proofs the hardening runs (monitor off and on, FreeSync, the greeter, torrents, VM injections): kept, each decided. The naming rule is the first paragraph of tools/README-tools.md; the two that broke it renamed (hotplug-proof.sh, monitor-proof.sh). tools: 197 to 182 files.
+- c0i (Fri 13 19:25): Every ref on GitHub read (git ls-remote: main, pulse, remote, tags v2026.11.11 and v2026.11.13): main and both tags carry one author and committer, Mohamed Eldoush (plus GitHub as committer of 31 web merges); round 28 had rewritten the stray identity by mailmap (ledger r28-note-s104c-rewrite). GitHub's own lists today: `gh api repos/MoeDia/fedokawaii/contributors` (also ?anon=1) and stats/contributors: MoeDia alone, 3019. Signed out the API answers 404 (the repo is private), so nobody else sees a list at all. Nothing destroyed, no recreation needed. Not checkable from here: the rendered page in his browser (it reads the same list). Note: the round's branches pulse and remote carry 'fedokawaii pulse' and 'Claude' as authors: they go at the close (r03).
 - i08 (Fri 13 16:45): done as p00 and q01 (S124 replaced the mock: smaller than prompt-bevel.png, the corner plain); tmux, ssh not tried (neither is on this PC); su and sudo -i: the # shown, row q02 for its blank line.
 
 ## Last commits
 
 ```
+f07453be Fri 16:33 r29: c0i done (GitHub lists one contributor; every ref read); c0h now
+9f322ecc Fri 16:32 r29: c0c done (docs: one unreferenced plan out, the rest decided and kept); c0i now
+b2383930 Fri 16:31 tools: one naming rule, written; hotplug-test and monitor-power-test are -proof like the others
+4eac7d88 Fri 16:31 tools: the autonomous loop and the owner-review flows of rounds 27 and 28 leave the tree (15 files)
 67c485dc Fri 16:27 r29: c0a done (the before numbers), c0b partly (199 notes out); c0d now
 fa210732 Fri 16:27 notes: 199 files of rounds 27 and 28 that nothing refers to leave the tree; the regress list whole again
 912572bf Fri 16:24 r29: c00 measured and split into c0a to c0i; i08 done by p00
@@ -64,10 +71,6 @@ c1364516 Fri 16:06 tests: the tile test reads the two-line prompt (36 cases were
 4aec9b09 Fri 16:00 regress: the prompt to the pixel, for the new corner and symbol (it measured the round-28 seal)
 f0b6d533 Fri 15:56 r29: p01: the prompt applied to the PC, verify 285 of 286
 5918fcd1 Fri 15:50 r29: z08 done (a fresh VM install, verify 280 of 280, compared with the PC); rows x01, x02; p01 now
-afa04b39 Fri 15:42 prompt: the sixel corner's builder and file leave the tree
-9f71b7f1 Fri 15:41 prompt: the $ and # small, one cell, on the baseline; the corner the terminal's own box drawing (S124)
-c4810dcf Fri 14:45 r29: s116 done (the session came back by itself after a real reboot); S124, S125 in the plan; z08 now
-655ad702 Fri 14:44 r29: z07 done (built, verify 264 of 265); S117 to S123 in the plan; s116 now (reboot proof)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
