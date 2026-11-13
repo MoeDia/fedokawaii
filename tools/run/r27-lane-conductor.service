@@ -1,8 +1,0 @@
-[Unit]
-Description=fedokawaii r27 conductor (main + lanes, across reboots)
-[Service]
-ExecStart=%h/.local/bin/r27-conductor
-ExecStopPost=/bin/sh -c 'systemctl is-system-running | grep -q stopping || systemctl --user disable r27-lane-conductor'
-Restart=on-failure
-[Install]
-WantedBy=default.target
