@@ -157,7 +157,7 @@ eq "$(py 'out = []
 fresh(); out.append(p.size[0])
 opened("sound", SOUND); out.append(p.size[0])
 fresh(); p.request("launcher", kp.Launcher([]), None); out.append(p.size[0])
-print(out)')" "[410, 410, 410]" "quick settings, the sound panel and the launcher: one width"
+print(out)')" "[410, 410, 290]" "quick settings and the sound panel one width; the launcher its own, narrower (256 of content: S141)"
 case_ "the window is the frame's box and its shadow — a column at its right, two rows under it (411 × 668) — and never trimmed to its ink"
 eq "$(py 'fresh(); print(*p.win, p.ox, p.dy, kp.SHADOW_R, kp.SHADOW_B)')" "411 668 0 0 1 2"
 eq "$(py 'fresh(); print(p.win == (p.size[0] + kp.SHADOW_R, p.size[1] + kp.SHADOW_B), p.rules); opened("sound", SOUND); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules); opened("brightness", "brightness\t70%\n"); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules)')" "$(printf 'True []\nTrue []\nTrue []')"
@@ -399,7 +399,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[('kakejiku_small', 'launcher', 17, 17)] (410, 302) (411, 306) []" "its heading the small hanging scroll; always ten rows tall: 17 + 28 + the line typed on (20) + 20 + 200 + 17 = 302"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (290, 82) (291, 86) []" "no heading (S141: ten rows always under a heading was too big); as tall as what it finds, one row at least: 17 + the line typed on (20) + 8 + 20 + 17 = 82"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \

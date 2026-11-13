@@ -1303,7 +1303,8 @@ def layout(s, mode="quick"):
 # command when its first word is one. The same key or the scroll again closes it, as every
 # panel; it opens in the middle of the screen, its size fixed while you type.
 APP_ICON = 16                        # an entry's icon: an app's own, at its native 16 px, centred in the row
-LAUNCH_ROWS = 10
+LAUNCH_ROWS = 8                      # the most it shows at once (S141: ten rows always, under a heading, was "too big")
+LAUNCH_W = 32 * CELL                 # 256: its content, a name of 26 letters after the icon
 
 
 class App:
@@ -1372,13 +1373,14 @@ class Launcher(Menu):
 
 
 def layout_launcher(m):
+    # (S141: no heading and no rule — the line you type on is its first row; as tall as what it finds, eight
+    # rows at most; a row of air between the line and the list)
     x0 = BORDER + PAD
-    w = INNER
+    w = LAUNCH_W
     y = x0
-    heads = [("kakejiku_small", "launcher", x0, y)]
-    y += HEAD_H
+    heads = []
     marks = [("input", x0, y, w, KEY_H, "", m.query, "")]
-    y += KEY_H + SECTION
+    y += KEY_H + GAP
     top = y
     items, r = [], 0
     ans = m.answer_now()
@@ -1394,7 +1396,7 @@ def layout_launcher(m):
         marks.append(("none", x0, y))        # (Enter: what was typed runs, its first word a program)
         y += METER_H
     height = y - top
-    view_h = LAUNCH_ROWS * ROW
+    view_h = max(1, min(LAUNCH_ROWS, len(rows))) * ROW
     lay = Layout(items, (x0, x0), [], (w + 2 * (PAD + BORDER), top + view_h + PAD + BORDER), heads,
                  [], marks, (top, view_h, max(height, view_h)) if height > view_h else (top, view_h, view_h))
     lay.fixed = True                         # (its size kept while typing: never trimmed to its ink)
