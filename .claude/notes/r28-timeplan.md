@@ -1,4 +1,5 @@
-SHOTS READY 9
+SHOTS READY 10
+S112 live check (s112c, Fri 13 Nov 05:37): v2026.11.13 applied to his PC (apply EXIT 3 = the gaming line for him only). Shots img/hi/s112-live-bar.png, s112-live-terminal.png: installed dwl+waybar+foot rendered headless on the real GPU, as HDMI-A-1 is off and the screen stays off. Seen: scroll launcher, clock with seconds in the scroll, lantern on cord, skull fetch, two-line prompt. Widevine: /usr/local/lib/fedokawaii-widevine = WidevineCdm 4.10.3112.0, Helium's hint file points at it. Helium's start page not opened (his profile left untouched; opening it headless would lock the profile).
 FINAL REPORT re-posted Fri 13 Nov 00:52 (S110.4): waiting for S-CLOSE
 
 ## Release proof S110.4 (r28-s110d, Fri 13 Nov)
