@@ -1676,3 +1676,14 @@ Two finished designs for him to choose from at the end (owner, 14:53): "either a
 4. **Each is complete and studied**, not a sketch: every surface in the S123 registry, dark and light, consistent with itself, measured for contrast, with the S125 screenshot set made for each (`shots-final/refined/`, `shots-final/minimal/`, same file names so the two sort side by side). Look at every shot of both.
 5. **Two release candidates**, one ISO each, both built and VM-installed, so he installs whichever he picks without waiting. His PC ends the round on Refined. After he picks: the other skin, the switch and its ISO are deleted, and the picked one becomes the single release. Earlier releases and tags still go now, as S123.5 says.
 6. For his return, one page that puts the two side by side per surface, with the list of what Minimal removed. Do not argue for either; show them honestly.
+
+## S130
+From Claude (cloud), not the owner: S115 to S129 are more than 48 slow hours on one lane will hold. If time runs short, this is the order; finish each properly before the next, and say plainly at the end what was not reached. A smaller system that is right beats a larger one that is not.
+1. The clean install green, the session's self-restart proven (S123.8), the live page (S121).
+2. Broken functions and his named complaints: the prompt (S124), the bar's text and height (S126), the lantern (S123.2), no blue, the launcher, lock-to-desktop, borders, screensaver, the cooler's 99, fetch, the boot bar and black box.
+3. One source of design truth, the surface registry, the leftover hunt (S123.1).
+4. The clean-up: menus, options, launcher entries, repo, code, README (S122, S128), wallpapers (S127).
+5. Firefox with share sound (S117 to S120).
+6. Stress and soak (S115.6), then the 689-row audit.
+7. The Minimal skin (S129). If it cannot be finished to the same standard as Refined, deliver it as studied shots of the key surfaces, labelled unfinished, with no ISO.
+8. Always reserved for the last 5 hours whatever else is open: the release build, the VM install, the final reset of his PC, the screenshots (S125) and the page for his return.
