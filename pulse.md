@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 21:10: built clean, verify 285 of 286 (the one red is his: a damaged video, Death Note 05). Done: auto-return after a boot; the prompt (small $, plain corner); red tests green; lessons on Python 3.15; repo 1809 to 1594 files, README one screen, the ISO will be on the release; the lantern now holds on any wallpaper (measured on all 237: sheet d01). Now: the launcher's scroll and the tiles through the same measure; then one active colour instead of the teal.
 
-# Round 29 pulse, Fri 13 Nov 17:00 Dubai
+# Round 29 pulse, Fri 13 Nov 17:05 Dubai
 
 Plan: 28 done, 1 now, 54 todo
 
-- **now** d02: S123.1 one source of truth: every colour, font, weight, size, radius, border, gap and animation time in one tokens file that every surface reads; a test that fails when a surface hardcodes a value the tokens define; first the inventory of where values live now
+- **now** d02: S123.1 one source of truth: every colour, font, weight, size, radius, border, gap and animation time in one tokens file that every surface reads; a test that fails when a surface hardcodes a value the tokens define; first the inventory of where values live now (22:25, part a (colour) done: the one source is the palette in tools/build-themes.py, which writes every surface's theme file (76 files, foot, GTK, Qt, nvim). Inventory: 336 colour literals in the shipped files; off the palette were only the play world's splash (a near-miss vermilion e9542b for the accent eb5324, b0301c for a84222, two shades: now the accent and the edge) and 14 picture inks inside the builder. Held now by tests/static/test_palette.sh (red first; 32 literals waived by name: ioctls, masks, dwl's stock config in the patch's context, the editor's mixed diff grounds). LEFT, part b: the values that are not colours (fonts, weights, sizes, radii, borders, gaps, animation times): today docs/design-system.md is their truth and test_design_doc.sh reads 63 of them back from the surfaces' files; list which surfaces it does not cover yet (BUILT names 8) and bring them under it.)
 
 ## Audit (r29-audit.tsv)
 
@@ -63,6 +63,7 @@ Plan: 28 done, 1 now, 54 todo
 ## Last commits
 
 ```
+fd600ff8 Fri 17:04 one source of colour, held by a test; the play world's splash on the palette
 72fd3b22 Fri 16:58 tests: the design doc's check follows the lantern's box; the contrast tool clean for ruff
 cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
 19d94feb Fri 16:50 r29: the plan's doubled rows out
@@ -77,7 +78,6 @@ b2383930 Fri 16:31 tools: one naming rule, written; hotplug-test and monitor-pow
 fa210732 Fri 16:27 notes: 199 files of rounds 27 and 28 that nothing refers to leave the tree; the regress list whole again
 912572bf Fri 16:24 r29: c00 measured and split into c0a to c0i; i08 done by p00
 3422712e Fri 16:24 r29: the plan's ids put right (my new rows had taken x01, x02, p01, p02, which exist: now g01, g02, q01, q02; the report row p01 is todo again)
-93c5e4ed Fri 16:23 theme: a root home with no ~/.bashrc no longer stops the run
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
