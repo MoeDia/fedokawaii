@@ -1586,3 +1586,9 @@ Adds to S117.3 (owner, 13:49): "I want firefox to be stripped down and hardened 
 2. **Hardened, without breaking what he uses.** Strict tracking protection, HTTPS-only, DNS and network settings chosen with a written reason each. Nothing may break Widevine video, Google Meet, Stoat, the share-sound microphone, WebRTC calls, logins that must persist, or Arabic text. Each hardening setting gets a line in the docs with what it does and what it would break; test the list above after applying.
 3. **His extensions ready on first start**, installed and enabled by policy with no prompts: the same set the repo already sets up for Helium (read it from the repo, list it on the row), with each one's Firefox edition from Mozilla's own add-on site, plus uBlock Origin. Where one has no Firefox edition, name the closest and say so on the pulse. Pinned versions follow the Super+U rule: nothing updates by itself.
 4. A clean first start: no welcome tabs, no import prompt, the empty start page, his design in dark and light.
+
+## S120
+Replaces S119.3's "the same set the repo already sets up for Helium" (owner, 13:51): "for the addons it was ublock origin, proton pass, and any other critical add on you think is essential".
+1. The extensions are exactly two: uBlock Origin and Proton Pass, each from Mozilla's own add-on site, installed and enabled by policy, pinned in the toolbar, no prompts.
+2. Decided for him (zero redundancy, one tool per job): nothing else. Firefox's own strict tracking protection and HTTPS-only mode already do what Privacy Badger, HTTPS Everywhere and the CDN-replacement add-ons did, and a dark-mode add-on would fight the design. If testing shows a real gap an add-on would close, name it on the pulse with the reason instead of adding it quietly.
+3. Never type, store or see his Proton password: the extension is installed signed-out and he signs in himself.
