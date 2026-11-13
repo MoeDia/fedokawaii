@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 19:00: built clean, verify red only on his damaged video (Death Note 05). Of his 15 items done so far: 1 the bar (33 rows, light words), 2 no teal or blue for lit things, 3 the lantern (and the scroll) hold on any wallpaper, 8 the prompt, 11 the screensaver is the lock asleep, 12 the cooler display is fed by the product (his eyes confirm), 13 fetch's logo square to the pixel. Sheets: i01, d01, d1b, i02, i11, i13, p00. Next: 9 the launcher, 4 and 5 every surface and function, 6 and 7 transitions and borders, 14 and 15 the boot.
 
-# Round 29 pulse, Fri 13 Nov 19:50 Dubai
+# Round 29 pulse, Fri 13 Nov 19:55 Dubai
 
 Plan: 38 done, 1 now, 47 todo
 
@@ -73,6 +73,7 @@ Plan: 38 done, 1 now, 47 todo
 ## Last commits
 
 ```
+c61ca8aa Fri 19:50 windows: the unfocused hairline opaque, the same on every window (S114.7); focus changes measured at 60 fps: one frame
 20c20565 Fri 19:42 launcher: its icons in the row's own ink, as quick settings' rows (S114.9)
 a3626cda Fri 19:35 tests: the update flow's kernels relative to the running one; the release test without the tree's git; the report's hover check knows the lantern's lit picture
 fe403be9 Fri 18:57 fetch: the logo with square pixels in foot (S114.13); the screensaver is the lock asleep, not the old painting (S114.11)
@@ -87,7 +88,6 @@ fd600ff8 Fri 17:04 one source of colour, held by a test; the play world's splash
 cb6bb56d Fri 16:54 bar: the launcher's scroll holds on any wallpaper (a paler frame in the dark, a keyline); lit in gold or vermilion, not teal
 19d94feb Fri 16:50 r29: the plan's doubled rows out
 c4c29089 Fri 16:50 bar: the lantern holds on any wallpaper (a keyline round it); lit by a glow, not teal
-61a58d82 Fri 16:41 r29: c0e measured (setup's 27 min by step), parked behind the design rows; d00 split into d01 to d06; d01 now (the lantern)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
