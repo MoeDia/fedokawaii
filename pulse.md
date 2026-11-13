@@ -1,11 +1,11 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
-ROUND 29 (S115 to S123 read): the clean install is built, verify 264 of 265; the one red is his: a damaged video in ~/downloads (Death Note 05), found by the disk check. Now: real reboots to prove the session comes back by itself with no login.
+ROUND 29, Fri 18:35: built clean (verify 285 of 286; the one red is his: a damaged video in ~/downloads, Death Note 05). Done today: the session returns by itself after a boot; the prompt (small $ and #, a plain gold corner that cannot break; shots p00-*); the suite's red tests; the lessons on Python 3.15. Now: the clean-up of the repo (1809 files to 1610 so far).
 
-# Round 29 pulse, Fri 13 Nov 16:25 Dubai
+# Round 29 pulse, Fri 13 Nov 16:30 Dubai
 
-Plan: 17 done, 1 now, 57 todo
+Plan: 18 done, 1 now, 56 todo
 
-- **now** c0a: measure the rest before anything goes: every menu and its entries (Super+U and the others), quick-settings controls, fedokawaii.sh actions and flags, settings in fedokawaii.conf, key bindings; boot, login, launcher, menu, theme-switch times on the PC. The numbers into ~/.local/share/r29/c00-before.txt and this row
+- **now** c0d: tools: 197 files: each asked three times; dead ones out, near-duplicates folded, one naming rule written in one paragraph and applied; tools/README-tools.md follows
 
 ## Audit (r29-audit.tsv)
 
@@ -47,11 +47,14 @@ Plan: 17 done, 1 now, 57 todo
 - t01 (Fri 13 17:05): tests/content/test_tiles.sh 141/0 (was 102/36 since round 28's two-line prompt): the layout at each width, the real prompts at every tile width, the redraw under ble.sh and __kawa_reflow's rows now read the two-line prompt (the first line counted above the line typed on; a new case: a first line that wraps). The code needed no change: __kawa_reflow already counted the first line. The suite's other two red files are row l01.
 - l01 (Fri 13 17:40): 1. Nine lessons said python 3.14, Fedora 45 has 3.15.2: their 7 documentation links exist for 3.15 with the same anchors (docs.python.org, fetched 13 Nov 2026), their examples run on 3.15 (the course check): version line and links moved to 3.15. 2. The course check failed from day 68 on because the lessons' image localhost/dojo:f45 was gone with the clean-up (z05): `dojo build` made it again (setup does not build it: the first lesson that needs it says so). 3. harmony-c-abi printed a symbol's address, which differs with the linker's layout (0389 written, 10f9 here): the example now lists the name alone (nm -D --defined-only --just-symbols; sourceware.org/binutils/docs/binutils/nm.html read 13 Nov, replacing a man7.org link). test_lessons_course 5/0, test_lesson_versions 10/0, test_lessons 74/0, test_lesson_wording 8/0.
 - c00 (Fri 13 18:00): split into c0a to c0i. BEFORE (18:00, ~/.local/share/r29/c00-before.txt): 1809 tracked files in 187 folders, about 290 000 lines (configs 68 499, tests 52 184, docs 50 402, .claude 34 400, tools 28 341, bin 18 455, src 13 701, art 8 987, lib 4 623), README 94 lines, a fresh VM install 27 min.
+- c0a (Fri 13 18:15): in ~/.local/share/r29/c00-before.txt: Super+U shows 11 entries in its first 15 rows (status, verify, repair, drift, change the desktop, asobi, the theme anew, settings, reminders, log, inventory); fedokawaii.sh 12 actions; 26 settings; 73 key bindings; 67 scripts in bin; 37 desktop entries; 55 setup steps; 286 verify checks; 201 packages; boot 24.99 s (firmware 10.7, loader 6.0, kernel 1.6, initrd 3.8, userspace 2.8). Launcher, menu and theme-switch times: with d00 (the timing harness).
 - i08 (Fri 13 16:45): done as p00 and q01 (S124 replaced the mock: smaller than prompt-bevel.png, the corner plain); tmux, ssh not tried (neither is on this PC); su and sudo -i: the # shown, row q02 for its blank line.
 
 ## Last commits
 
 ```
+67c485dc Fri 16:27 r29: c0a done (the before numbers), c0b partly (199 notes out); c0d now
+fa210732 Fri 16:27 notes: 199 files of rounds 27 and 28 that nothing refers to leave the tree; the regress list whole again
 912572bf Fri 16:24 r29: c00 measured and split into c0a to c0i; i08 done by p00
 3422712e Fri 16:24 r29: the plan's ids put right (my new rows had taken x01, x02, p01, p02, which exist: now g01, g02, q01, q02; the report row p01 is todo again)
 93c5e4ed Fri 16:23 theme: a root home with no ~/.bashrc no longer stops the run
@@ -65,8 +68,6 @@ afa04b39 Fri 15:42 prompt: the sixel corner's builder and file leave the tree
 9f71b7f1 Fri 15:41 prompt: the $ and # small, one cell, on the baseline; the corner the terminal's own box drawing (S124)
 c4810dcf Fri 14:45 r29: s116 done (the session came back by itself after a real reboot); S124, S125 in the plan; z08 now
 655ad702 Fri 14:44 r29: z07 done (built, verify 264 of 265); S117 to S123 in the plan; s116 now (reboot proof)
-3125ebf9 Fri 14:33 setup: what the last scrub found is said at the end of a build, and no longer stops it
-a0607338 Fri 14:18 asobi: the system-wide Flatpak remotes the package's service made before the mask go too
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
