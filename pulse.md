@@ -1,8 +1,8 @@
-# Round 29 pulse, Fri 13 Nov 12:16 Dubai
+# Round 29 pulse, Fri 13 Nov 12:30 Dubai
 
-Plan: 1 now, 49 todo
+Plan: 1 done, 1 now, 48 todo
 
-- **now** z01: reconnect: the brief (.claude/notes/r29-brief.md), the checklist (.claude/notes/r29-audit.tsv, 689 rows), this plan, CLAUDE.md's Round 29; the pulse (branch pulse, every 5 min) and steering (branch remote, steer.md, S114 onwards) back as round tooling outside the tree
+- **now** z02: before anything is removed: 2x live shots of every surface in both themes (the 'before' set) and an inventory of what the live PC runs against what the repo ships (file by file: ~ and system-wide), kept for the causes (c rows) (started 12:17: ~/.local/share/r29/z02/bin-diff.txt: all 67 bin/ scripts on the PC equal HEAD; 5 live-only files in ~/.local/bin (kawa-browser.flood-bak, kawa-float, kawa-sketch from October: strays the apply never removes; kawa-clipkeep, kawa-saver: built tools); theme.sh --check needs root (z04); shots not taken yet)
 
 ## Audit (r29-audit.tsv)
 
@@ -28,10 +28,14 @@ Plan: 1 now, 49 todo
 
 ## Done rows
 
+- z01 (Fri 13 Nov 12:16): brief, checklist and plan in the tree; branch pulse on origin (first c6b9e0a3); r29-pulse.timer on since 12:27, every 5 min; main pushed 12:24; branch remote not on origin yet; sudo asks a password (z04)
 
 ## Last commits
 
 ```
+9df94e75 Fri 12:27 r29: z01 note: the pulse timer is on, main pushed
+db29d992 Fri 12:17 r29: z02 started: live bin/ equals HEAD, 3 October strays; i11 first finding (the saver's source is from 6 Nov)
+23834865 Fri 12:16 r29: z01 round 29 opened: the brief, the 689-row checklist, the plan, CLAUDE.md's Round 29
 d64de8e5 Fri 05:42 r28: ROUND 28 CLOSED (Fri 13 Nov 05:42): s66d teardown, s112e, s113c done; tools/run deleted
 af6a2657 Fri 05:38 r28: s112d done (UNDO S112 on the pulse: config/toolkit tarballs, snapper undochange 418/237); s66d now
 5d281250 Fri 05:36 r28: s112c done (SHOTS READY 10: live install rendered headless, screen stays off); s112d now
@@ -44,7 +48,4 @@ e9eccc63 Fri 05:32 r28: s112a still running at 05:33 (repair at Prowlarr)
 2826b22f Fri 05:30 r28: s112a still running at 05:31 (repair at flatpaks)
 c0114726 Fri 05:29 r28: s112a still running at 05:30; the apply moved ~/repos to ~/dojo
 97eb432f Fri 05:28 r28: s112a still running at 05:31 (stockfish install in the apply)
-9a5725cf Fri 05:28 r28: s112a still running at 05:28 (apply mid-transaction)
-0c29355f Fri 05:25 r28: s112a: apply of v2026.11.13 to the live PC running (r28-s112a-apply); snapshots root #418, home #237 first
-101745bc Fri 05:22 r28: s113b: FINAL REPORT and [you] list point at v2026.11.13; v2026.11.11 kept as previous
 ```
