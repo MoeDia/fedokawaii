@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Fri 20:20, S126 to S140 read (round ends Tue 17 Nov 03:00; short sittings, long rests from now). Of his items done: bar (33 rows, light words), no teal or blue for lit or filled, lantern and scroll on any wallpaper, borders one opaque rule, prompt, launcher icons, screensaver = the lock asleep, cooler display fed by the product (his eyes confirm), fetch logo square, boot meter (a real boot's proof later). Open of his items: lock-to-desktop, the boot's black box, every function clicked. Then: measuring script, clean-up and wallpapers, Firefox, stress, the Minimal skin. No release before he picks.
 
-# Round 29 pulse, Fri 13 Nov 21:00 Dubai
+# Round 29 pulse, Fri 13 Nov 21:05 Dubai
 
 Plan: 39 done, 1 now, 1 owner, 54 todo
 
