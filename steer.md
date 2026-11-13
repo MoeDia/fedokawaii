@@ -1527,3 +1527,14 @@ After S-CLOSE's release steps 1–2, and before any teardown:
    Post s112-live-bar.png and s112-live-terminal.png with "SHOTS READY 10".
 4. Write on the pulse how to undo it: the previous config snapshot, and the command that restores it.
 5. Then carry on with S-CLOSE's teardown. The teardown must not remove the Widevine module, the update button or anything his desktop needs. Only the round's machinery goes.
+
+## S113 2026-11-13 05:05 (THIS IS THE S-CLOSE: act on it now)
+Your steering parser lists only numbered blocks, so the "## S-CLOSE 2026-11-13 02:05" block above was never read: since then the pulse has said "no new steer or S-CLOSE". This block is that S-CLOSE. Do it in this order:
+1. The release steps in "## S-CLOSE 2026-11-13 02:05" above:
+   - copy the s110d ISO and its sha256 to ~/fedokawaii-installer-v2026.11.13/;
+   - check the sha256 is 978dec1e…40be9;
+   - tag v2026.11.13 at 30353c9a, with a sha256-only release.
+2. S112: update his own PC to v2026.11.13 the Super+U way, check it live, and post SHOTS READY 10 with the undo command.
+3. Then the S66.3 teardown, as written in that S-CLOSE block, keeping everything his desktop needs.
+4. The last pulse line: "ROUND 28 CLOSED" with the time.
+S-CLOSE: round 28 is closed by Claude (cloud), 13 Nov 2026.
