@@ -1734,3 +1734,9 @@ An addition to the design DNA (owner, 15:13): "I want things to be highly contra
 3. Over the wallpaper (the floating bar, the lantern, the scroll, the clock, notifications) the numbers hold on the worst pixels of every shipped wallpaper, as S123.2 says; S127's wallpaper cut uses the same test.
 4. High contrast is not harsh: keep the palette and the calm. Raise contrast with value and weight of line before reaching for more colours or thicker text (the bar stays unbolded, S126).
 5. The S131.5 script reports the lowest contrast ratio per surface for both skins and both themes, and fails below these floors; the numbers go on the return page.
+
+## S137
+More time (owner, 15:13): "I will give you 3.5 days instead of 2." The round now ends Tue 17 Nov 2026, about 03:00 Dubai. This replaces the 48 hours of S115.2 and S123.
+1. Use the time to go slower and deeper, not to add scope: the same list, done more carefully, with longer soaks. S134's token rules stand.
+2. S130's order stands, but step 7 no longer gives way: the Minimal skin is finished to the same standard as Refined, with its full shot set.
+3. The live page (S121) is still first after the install: he wants its address the moment it answers. Keep "LIVE PAGE: http://…" as the first pulse line from then on.
