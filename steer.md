@@ -1645,3 +1645,10 @@ The last deliverable before he installs the ISO himself (14:43): "a real, high-r
 3. **Lossless PNG at native size**, plus a 2x crop wherever a small element matters (bar icons, the lantern, the prompt). Named by area and state so dark and light sort side by side.
 4. **Look at every one yourself before it ships** (S115.7): a shot showing a flaw is a bug to fix, not a picture to deliver. Reshoot after the fix.
 5. **Deliver** as one folder on the `pulse` branch (`shots-final/`, with an `index.md` listing every file by area) and as one archive attached to the release next to the ISO. Nothing private in view: no terminal content of the round, no tokens, no account names beyond his user name.
+
+## S126
+The bar's text (owner, 14:47): "on the top bar no bold font, all same size font, cute and small, nice". This replaces the clock's "Sumi UI 16 Bold" of S109 and the earlier "date and clock both 24 px".
+1. One font, one regular (or lighter) weight, one size for every piece of text on the bar: clock, date, workspace marks, weather, every tile and counter. No bold anywhere on the bar, in any state.
+2. Small: pick the size at 1:1 on his 1080p screen so it reads comfortably and no larger, then size the bar's height and the icons to it (brief item 1: the bar is too tall). Text, icons and the scroll ends share one optical height and one baseline; measure it.
+3. The clock keeps its format with seconds and must not jitter as digits change: fixed-width digits.
+4. The same rule goes into the tokens file of S123, so menus and quick settings follow the same scale instead of inventing their own.
