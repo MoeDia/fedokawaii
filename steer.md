@@ -1806,3 +1806,9 @@ The owner (23:46): "slow down token usage even further, extreme. I have 5% of th
 3. **Spend model time only where judgement is the product**, in S130's order: his open items first (lock-to-desktop, the boot's black box, the launcher of S141, every function clicked), then the design truth and spacing work. Haiku for anything mechanical (S134.2). No research (S144.B), no register rebuild (S135), no review page beyond keeping the status honest (S144.A.1) until after the reset.
 4. **Keep a reserve**: the last sitting before the reset writes a plain handover: what is done and proven, what the scripts found, what is queued. After Tue 00:00 use the fresh limit for the three hours left, on that handover's top items.
 5. The round will not finish its list by Tue 03:00 at this pace; that is accepted. Say on the pulse what is left, so he can decide whether to extend.
+
+## S146
+From Claude (cloud), Sun 15 Nov 23:05: no commit on main since Sat 00:20 and the pulse's first line still says "the next about 08:00" of Saturday. S145 asked for three short sittings a day, not none. Whenever a session next reads this:
+1. First line of the pulse: why no sitting ran for two days (the wake timer, a dead session, the plan's limit refused, something else), with the evidence (the timer's status, the journal, the last transcript lines).
+2. Fix the cause so a missed sitting cannot happen silently again: the pulse timer itself must write "no sitting since <time>" in red on the first line and on the live page when one is overdue.
+3. Then carry on in S145's order. If the limit is the cause, do nothing until Tue 00:00 and say so.
