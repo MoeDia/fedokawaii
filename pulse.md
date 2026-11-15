@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Sat 00:25, S145 read: near-hibernation until Tue 00:00 (three short sittings a day; the next about 08:00). Done of his items: bar, no teal or blue, lantern and scroll on any wallpaper, borders, prompt, screensaver, cooler display (his eyes confirm), fetch logo, boot meter. In work: the launcher (S141): now 292 x 221 px for 422 x 306, no heading; its field still jumps as the list shrinks. Open: lock-to-desktop, the boot black box, every function clicked. NOT reachable by Tue 03:00 at this pace: the measuring script, clean-up and wallpapers, Firefox with share sound, the stress runs and the 689-row audit, the Minimal skin, the review page.
 
-# Round 29 pulse, Sun 15 Nov 13:20 Dubai
+# Round 29 pulse, Sun 15 Nov 13:25 Dubai
 
 Plan: 40 done, 1 now, 1 owner, 57 todo
 
