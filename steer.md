@@ -1826,3 +1826,13 @@ The owner (Mon 16 Nov, 14:42): "whenever I will run claude in the future on that
 2. Prove it: a fresh `claude` started with no flags, in a folder outside this repo, shows the mode. Then a reboot and the same check.
 3. It is his personal setting, not the product: never in the repo, the ISO or setup; and `~/.claude` joins the never-touch list of every clean reset, so a reset cannot undo it.
 4. One line on the pulse when done, with how to turn it off again.
+
+## S149
+The owner (Mon 16 Nov, 14:50): "in case you didn't: create a learning section where it teaches how to utilize Claude Code + herdr optimally and the right, proper way."
+1. First look at what the learning program already has on Claude Code and on herdr ("Agents"). Say on the row what exists. If a section exists, bring it to this standard; if not, write it.
+2. One section, in the program's own form (TUI only, lessons with practice, no reminders, nothing that updates by itself), taught on his own machine and setup, not in the abstract. From zero to working well:
+   - Claude Code: how a session works; CLAUDE.md and what belongs in it; permission modes and what each risks; plan mode; context (what fills it, compacting, clearing, when to start fresh); subagents and when they waste more than they save; skills, hooks and MCP in one honest paragraph each; headless runs; worktrees; Remote Control; checkpoints and undo; choosing a model; and reading and budgeting usage and limits, since that is what stopped this round for two days.
+   - herdr: what it is for, running and watching several agents in it, giving each a clear job, keeping them from colliding in one repo, reading their state at a glance, stopping and resuming, and the habits that make it worth using over one plain session.
+   - Together: a small real task done end to end in herdr with Claude Code, then the same task done badly on purpose (vague ask, no plan, no check) so the difference is felt.
+3. Sources by the program's rule: Anthropic's own Claude Code documentation and herdr's own documentation and repository, read that day, each claim tied to its page; where the documentation is silent, test it on this PC and say it was tested, not read. Versions named; a line on how to re-check when either tool changes (by hand, at Super+U time).
+4. It belongs with the learning area in S130's order (after his open items and the design work), not before them.
