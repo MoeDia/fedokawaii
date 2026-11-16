@@ -1862,3 +1862,9 @@ What it is (read by Claude (cloud) at commit 03045a0, 16 Nov): https://github.co
 6. **Do not change the one-md repository.** It is public and used on its own. Where you think one-md itself should improve (something unclear, a rule that fails in practice, a claim whose source does not hold), list it on the return page for him: the line, the change, the reason.
 7. Tests: setup installs it; a second run changes nothing; a different existing file is kept; a symlink is left alone; the addendum is loaded (ask a fresh session something only the addendum knows); the vendored file's hash matches the pin; one-md's own `test.sh` still passes on the vendored copy.
 8. Order: after his open items, with the clean-up of S122 (it is small, and it lets the repo's CLAUDE.md shrink).
+
+## S152
+The owner clarified S151 (15:43): "the one-md I want for when we finish the fedokawaii project, for me later in the future when using the system, not for now." one-md is part of the finished product, not a rulebook for this round.
+1. Build and test the integration as S151 says, so the final install carries it. Do not let it govern the round: this round keeps running by this file and the repo's own CLAUDE.md. Drop S151.4's last clause (the pulse keeps its own words).
+2. Do not install one-md into the live `~/.claude/` of the account the round's sessions run in while the round is running; test it in a VM or a throw-away home. It lands on his real account with the last clean reset before the final shots, as the product would install it.
+3. Still worth doing now, for the round's own sake and whatever one-md says: check how the round's sittings are started and whether headless loops are costing more of his limit than interactive sessions would (S151.3, fourth point).
