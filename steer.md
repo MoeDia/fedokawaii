@@ -1893,3 +1893,31 @@ The owner looked at the live PC (Mon 16 Nov, 19:23) and said: "things I don't li
 12. **"Overall more minimalism in the system is needed, and more simplification."** This is Refined he is talking about: Refined moves toward minimal on every surface; the Minimal skin (S129, S142.B, S143) goes further still.
 
 After these, back to S130's order. The S125 shots, the registry and the register follow every change above.
+
+## S155
+The owner picked a direction from Claude (cloud)'s renders (Mon 16 Nov, 19:28 to 21:17). His words on the way: the ornate bar is "too much", "go as minimal and cute as possible"; of three minimal choices, "A is very nice, just needs a few adjustments: reduce overall bar size, and make sure all text font size in it is the same, unified, and move the weather stuff to be integrated nicely in the center with the date and time, and make the prompt single line only, minimal, nicer… and polish the design proportions, like workspace box sizes etc., and colors, and show me with the proper terminal font." This settles S154's points 2, 3, 4 and 7 and replaces S109's bar (tiles with gold corners, scroll ends, kanji workspace tiles), S126.1 and S124. Reference pictures on this branch: `design/A-small.png` and `design/A-tiny.png` (mock-ups at 1920×1080, drawn by hand, not screenshots; the wallpaper in them is only a backdrop).
+
+**The bar** (this is now the one design; the Refined and Minimal skins of S129 both start from it):
+1. Bare: no tiles, no plates, no band, no ornaments, no scroll, no lantern, no launcher icon. Text and icons sit directly on the wallpaper, each with a 1 px dark keyline so they hold on any wallpaper (S123.2, S136).
+2. One custom pixel font of our own, capitals, digits and the few signs the bar needs, one size for every piece of text, fixed-width digits. Icons drawn on the same grid, as tall as the capitals. Two sizes are drawn for him to choose between; build the font so the size is one token: "small" (5×7 grid at 2 device px, 14 px tall, as in A-small) and "tiny" (3×5 grid at 2 px, 10 px tall, as in A-tiny). WAITS for his word on which; build "small" first.
+3. Left: the three workspaces as small squares the height of the text's body (10 px, 2 px stroke): the current one filled in gold, the others hollow in the ink colour. Centre, as one group: date, time with seconds and AM/PM, then the weather (sun or its icon, and the degrees), separated by a small faint dot: `MON 16 NOV · 7:23:05 PM · ☀ 27°`. Right: keyboard layout, memory, volume, then a small solid down arrow that opens quick settings (the arrow lit in gold while it is open). The transient modules (now playing, timer, recording, mode, drives, downloads) keep their place on the right, in the same font and icon grid, shown only while active.
+4. One accent, gold; no red or mauve words on the bar. 5 px from the top edge, 10 px from the sides; windows start 8 px under the text. Measure spacing by S131.
+
+**The prompt**: a single line, nothing above it: the folder's own name in the muted colour, the branch in the faint colour when in a repository, then a small chunky pixel `$` in gold about as tall as a capital letter (`#` in red for root), then the command. No corner, no frame, no second line, in both skins. In `~` it is just `~ $`. The grid he liked for the `$` (8×12, drawn at 1:1):
+```
+...##...
+.######.
+##.##.##
+##.##...
+##.##...
+.#####..
+..#####.
+...##.##
+...##.##
+##.##.##
+.######.
+...##...
+```
+**Wallpapers, first thing when you wake**: he has asked three times to see the 120. Before anything else in this block, do S154.1: the first cut, your pick of 60 a side, and the contact sheets on the pulse (`wallpapers/sheet-*.png`, every file named), plus a second set of sheets with the ones you would drop, so he can rescue any.
+
+Everything else in S154 (points 5, 6, 8 to 12) stands.
