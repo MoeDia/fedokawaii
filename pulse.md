@@ -4,7 +4,7 @@ READY TO TRY: 1. THE BAR (v8, S169) is on the desktop now as a trial: look at th
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 00:02 Dubai
+# Round 29 pulse, Tue 17 Nov 00:05 Dubai
 
 Plan: 50 done, 1 now, 2 owner, 65 todo
 
@@ -90,6 +90,7 @@ Plan: 50 done, 1 now, 2 owner, 65 todo
 ## Last commits
 
 ```
+860babb4 Tue 00:02 r29: the bar's row: where the v8 build stands (live as a trial, the tree uncommitted)
 abc6d4bd Mon 23:39 r29: S154 to S167 in the plan (the approved design, rows v00 to vk); the undo: tag pre-v6-trial
 efe1e601 Mon 16:59 tools: measure-shots.py, a first version (box, centring, air on four sides); a sweep and a measure are running
 fc22f61f Mon 16:41 r29: times as read
@@ -104,7 +105,6 @@ fc22f61f Mon 16:41 r29: times as read
 1705ec65 Mon 14:50 dwl: a dissolve's cell comes over its own step: the unlock in 70 pictures, not sixteen jumps (S114.6)
 f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what to read is on the row
 31aba8fb Mon 14:39 launcher: hung by its top so the field never moves; its test follows the row ink (S141)
-ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the watch on its own stamp now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
