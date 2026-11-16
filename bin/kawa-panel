@@ -2660,6 +2660,13 @@ def main(argv):
         side, margin, out_x = panel.place
         if side == "centre":                     # (the screen's own middle: not the area the bar leaves — 13 px lower)
             GtkLayerShell.set_exclusive_zone(win, -1)
+            if panel.mode == "launcher":         # (S141: as tall as what it finds — hung by its top where its eight
+                # rows would be centred, so the line you type on never moves as the list shrinks)
+                disp = Gdk.Display.get_default()
+                mon = disp.get_primary_monitor() or disp.get_monitor(0)
+                full = 2 * (BORDER + PAD) + KEY_H + GAP + LAUNCH_ROWS * ROW + 4
+                GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
+                GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, max(0, (mon.get_geometry().height - full) // 2))
         if side == "middle":                     # (the top alone: centred on its output)
             GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
             GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 8)
