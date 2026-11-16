@@ -1921,3 +1921,10 @@ The owner picked a direction from Claude (cloud)'s renders (Mon 16 Nov, 19:28 to
 **Wallpapers, first thing when you wake**: he has asked three times to see the 120. Before anything else in this block, do S154.1: the first cut, your pick of 60 a side, and the contact sheets on the pulse (`wallpapers/sheet-*.png`, every file named), plus a second set of sheets with the ones you would drop, so he can rescue any.
 
 Everything else in S154 (points 5, 6, 8 to 12) stands.
+
+## S156
+The owner (Mon 16 Nov, 21:21): "let's go with a tiny, but terminal font is still dogshit, pick some proper nerd font, good readability, solid choice… we will decide the final design now, and ditch the design minimal vs refined thing."
+1. **The bar's size is "tiny"** (S155.2): the 3×5 grid at 2 device px, 10 px tall, as in `design/A-tiny.png`. Draw the full letter set with care at that size (M, N, W and K are the hard ones); legibility at 1:1 on his screen is the test.
+2. **One design, not two.** S129 (Refined and Minimal), S142.B, S143's "Minimal is the fast skin" and the skin switch are cancelled; S132's "he picks between two" becomes "he approves the one". Keep what was good in them for the single design: no transparency or effects that cost frames for nothing, measure performance before and after (S143.3), and nothing redrawing while idle.
+3. **The terminal font changes**: Sumi Term goes; a readable Nerd Font from the Nerd Fonts project's own latest release takes its place, 16 px, in the terminal and in the menus. WAITS for his pick among four that Claude (cloud) is showing him (JetBrains Mono, Hack, Commit Mono, Iosevka Term). The bar keeps its own pixel font.
+4. The menus, quick settings, notes, launcher and the lock screen are being decided with him now from Claude (cloud)'s mock-ups; a numbered block will carry the result with the pictures. Until then, of S154: do the wallpaper sheets (first), the animations (11), the launcher entries (8) and the cutting of options (5, 12); leave the lock (10), notes (9) and the look of the menus (6) for that block.
