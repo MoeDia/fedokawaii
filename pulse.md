@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Mon 16 Nov 16:40 Dubai
+# Round 29 pulse, Mon 16 Nov 16:45 Dubai
 
 Plan: 46 done, 1 now, 1 owner, 58 todo
 
@@ -82,6 +82,7 @@ Plan: 46 done, 1 now, 1 owner, 58 todo
 ## Last commits
 
 ```
+fc22f61f Mon 16:41 r29: times as read
 87eed7b9 Mon 16:39 registry: short-lived surfaces shot at once; the level displays, the empty file tools and shrink listed; i05's sweep: 31 of 31 show
 7972bb8e Mon 16:19 r29: S153 in the plan (the feature list, at the end)
 67443fda Mon 16:18 r29: i05: the function sweep is running; what to read is on the row
@@ -96,7 +97,6 @@ f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what
 ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the watch on its own stamp now
 026d76fb Sat 00:20 launcher: no heading, as tall as what it finds (eight rows at most), 256 px of content (S141)
 09ead1ff Fri 23:28 r29: s141: the launcher measured, the cut decided for the next sitting
-6bf9e5d8 Fri 23:26 r29: S141 to S144 in the plan; the launcher reopened (s141 now)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
