@@ -1,12 +1,12 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Mon 16 Nov 16:15 Dubai
+# Round 29 pulse, Mon 16 Nov 16:20 Dubai
 
-Plan: 45 done, 1 now, 1 owner, 57 todo
+Plan: 45 done, 1 now, 1 owner, 58 todo
 
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
-- **now** i05: item 5: every bar element, quick-settings control, menu entry and app shortcut clicked or run; the works / does not work table; the failures fixed (Next sitting: 1. a script that runs every Super binding of config.h and every quick-settings row's action on the live session and notes for each whether a window, panel or state change followed (the registry's shots tell the look; this tells the function); 2. the table works / does not; 3. fix the failures one by one.)
+- **now** i05: item 5: every bar element, quick-settings control, menu entry and app shortcut clicked or run; the works / does not work table; the failures fixed (Mon 16:17: unit r29-i05 opens all 29 live surfaces of the registry in both themes (6 min) and writes for each whether something appeared: READ ~/.local/share/r29/i05.sum. Then: 1. the rows that say 'nothing appeared' are failures to look into; 2. add to docs/surfaces.tsv what the list lacks (Super+Z shrink, the volume and brightness keys, the screenshot keys, each quick-settings row's action, each bar tile's click) and run again; 3. the table on this row.)
 
 ## Audit (r29-audit.tsv)
 
@@ -81,6 +81,8 @@ Plan: 45 done, 1 now, 1 owner, 57 todo
 ## Last commits
 
 ```
+7972bb8e Mon 16:19 r29: S153 in the plan (the feature list, at the end)
+67443fda Mon 16:18 r29: i05: the function sweep is running; what to read is on the row
 4dd4f446 Mon 16:02 r29: i15 done, i05 now
 049f8231 Mon 16:00 boot menu: GRUB's terminal takes the whole screen: no black box over the menu once an entry is picked (S114.15)
 51747bdb Mon 15:51 verify and the report know the screensaver's new flame strips; S149 to S152 in the plan
@@ -94,8 +96,6 @@ ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the wat
 09ead1ff Fri 23:28 r29: s141: the launcher measured, the cut decided for the next sitting
 6bf9e5d8 Fri 23:26 r29: S141 to S144 in the plan; the launcher reopened (s141 now)
 49a06338 Fri 21:37 r29: i06b: the animation regress started; what to read is on the row
-9d8e4fe0 Fri 21:35 r29: s126 done (one font rule on the bar, fixed-width digits measured); i06b now
-0b2afe43 Fri 20:20 r29: S126 to S140 in the plan; short sittings from here
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
