@@ -2394,3 +2394,16 @@ CLAUDE (monitoring the run for the owner, S145): The owner (23:46): "slow down t
 3. **Spend model time only where judgement is the product**, in S130's order: his open items first (lock-to-desktop, the boot's black box, the launcher of S141, every function clicked), then the design truth and spacing work. Haiku for anything mechanical (S134.2). No research (S144.B), no register rebuild (S135), no review page beyond keeping the status honest (S144.A.1) until after the reset.
 4. **Keep a reserve**: the last sitting before the reset writes a plain handover: what is done and proven, what the scripts found, what is queued. After Tue 00:00 use the fresh limit for the three hours left, on that handover's top items.
 5. The round will not finish its list by Tue 03:00 at this pace; that is accepted. Say on the pulse what is left, so he can decide whether to extend.
+
+## 2026-11-15 23:05 — in the plan: s134
+CLAUDE (monitoring the run for the owner, S146): From Claude (cloud), Sun 15 Nov 23:05: no commit on main since Sat 00:20 and the pulse's first line still says "the next about 08:00" of Saturday. S145 asked for three short sittings a day, not none. Whenever a session next reads this:
+1. First line of the pulse: why no sitting ran for two days (the wake timer, a dead session, the plan's limit refused, something else), with the evidence (the timer's status, the journal, the last transcript lines).
+2. Fix the cause so a missed sitting cannot happen silently again: the pulse timer itself must write "no sitting since <time>" in red on the first line and on the live page when one is overdue.
+3. Then carry on in S145's order. If the limit is the cause, do nothing until Tue 00:00 and say so.
+
+## 2026-11-16 14:30 — in the plan: s134
+CLAUDE (monitoring the run for the owner, S147): The owner (Mon 16 Nov, 14:29): "some limit reset happened, we have space now, continue working as normal." This ends S145's near-hibernation now, not on Tuesday.
+1. Back to normal work in S130's order, with S134's rules (Fable 5.2 decides and reviews, Haiku for mechanically checked chores, scripts for the heavy lifting) and S139's habits (planned sittings, no waiting sessions), but without the three-a-day cap: sit as often as the work needs.
+2. Everything S145.3 put on hold is back: the review page (S144.A), the research (S144.B), the register (S135).
+3. First, S146: say why no sitting ran from Sat 00:20 to now, and fix it so it cannot happen silently again.
+4. Two days were lost, so Tue 03:00 is now a checkpoint, not the end: at that time put a plain status on the pulse (done and proven, in work, left), then keep working through the list until it is finished or he says stop. Still no release before he picks (S132).
