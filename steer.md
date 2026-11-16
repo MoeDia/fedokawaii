@@ -1945,3 +1945,25 @@ The lock screen again (owner, Mon 16 Nov, 21:36): "create a much simpler scene f
 2. The password as plain round marks, one per character, small and evenly spaced under the horizon, with a short caret after the last. No stars, no hearts.
 3. Reactions stay, kept small: the subject answers each key with one tiny motion; a wrong password shakes the marks and clears them; a right one lets the scene brighten into the desktop with the same motion language as S154.11.
 4. The subject WAITS for his pick among three Claude (cloud) is showing him: the tanuki sitting under the moon, the moon alone with its reflection, or one stone lantern with a small flame.
+
+## S159
+The owner's picks (Mon 16 Nov, 21:51 to 21:56, answered in prompts and two messages). Reference pictures on this branch, drawn by Claude (cloud) as mock-ups, not screenshots: `design/FINAL-1-desktop.png`, `design/FINAL-2-menus.png`, `design/lock-lantern.mp4`.
+
+1. **Bar text one size bigger**: the "small" size after all (the 5×7 grid at 2 device px, 14 px tall, `design/A-small.png`), not tiny. This replaces S156.1. Everything else about the bar is S155 with S157.1's accent.
+2. **Lock screen: the stone lantern.** S158's quiet scene with one stone lantern and a small flame as the subject, plain round password marks, no clock, date, frame or box. `design/lock-lantern.mp4` shows the intended motion: the flame flickers; each key lifts the glow for a moment and adds a mark; a wrong password turns the marks red, shakes them and lets them fall away; a right one fades the marks, the glow grows and the desktop comes through.
+3. **Logo: the "chick" penguin**, 7×8, our own drawing. `#` body (dark ink), `e` eye (the light colour), `o` beak and feet (the accent), `w` belly (the light colour), `.` transparent; in the dark theme it carries a 1 px light keyline round the silhouette. Whole-number scaling only. It replaces the cartridge in `art/logo.txt` and everywhere the logo is used.
+```
+.#####.
+#######
+#e###e#
+##ooo##
+#wwwww#
+#wwwww#
+#wwwww#
+.o...o.
+```
+4. **Menus**: his words: "tighten the app launcher and Super+U, make it not take lots of unnecessary space, and don't lose functionality with the reduction of the options, and improve spacing and proportions and alignment"; and "upgrade the menus' font to match the top bar, more COHERENT and consistent". So: the old frames stay (S157); each menu is only as wide and tall as its content plus even padding; the menus' text is set in the bar's pixel font at the bar's size (so that font needs the full letter set, lower case too if a menu shows names that need it; decide and say); every function that had an entry stays reachable (fold, don't delete: an entry that goes must be reachable one level down or by its key, and the row says where); spacing by S131.
+5. **Window borders stay decorated**: "don't forget the window borders themselves used to be decorated". If this round thinned them to a plain rule (the hairline change of 13 Nov), put the decoration back as it was, with focus shown as before; keep only the fix that made focus changes instant.
+6. **The new animations** for opening and closing windows that fit the workspace change (S154.11) stand.
+7. **"Do a quick consistency run"**: after the above, one pass over every surface for font, size, weight, accent, borders, spacing and alignment against the bar and the menus, each difference fixed or listed; shots on the pulse.
+8. **Wallpapers**: he asked to see the 120. Claude (cloud) fetched the pack from its list and made a first pick of 60 dark and 60 light, shown to him as contact sheets; the pick is `design/wallpapers-pick.tsv` (theme, name, keep or drop). Treat it as the proposal: apply nothing until he says so in a numbered block, and do not spend a sitting redoing the pick. The bar's contrast test (S123.2) still has to be run over the kept ones; report any that fail.
