@@ -7,7 +7,8 @@ calendar	menus	the calendar (Super+C)	chord logo c	key Escape	bin/kawa-calendar
 help	menus	the keys' help (Super+/)	chord logo slash	key Escape	bin/kawa-help
 wallpaper	menus	the wallpaper picker (Super+W)	chord logo w	key Escape	bin/kawa-wallpaper
 clip	menus	the clipboard's history (Super+V)	chord logo v	key Escape	bin/kawa-clip (a warm window)
-file	menus	find a file (Super+D)	chord logo d	key Escape	bin/kawa-file
+file	menus	the file tools with nothing copied (Super+D): a notice says so	chord logo d; quick	key Escape	bin/kawa-file
+shrink	menus	shrink or convert with nothing copied (Super+Z): a notice says so	chord logo z; quick	:	bin/kawa-shrink
 books	apps	the books (Super+R)	chord logo r	key q	bin/kawa-books
 notes	apps	the notes (Super+N)	chord logo n	chord logo n	bin/kawa-notes (a warm window)
 system	system	Super+U, system	chord logo u	key Escape	configs/setup/fedokawaii --popup
@@ -26,7 +27,8 @@ nvim	apps	Neovim on a file of the tree	chord logo Return; nap 2; text 'nvim ~/do
 tiles-2	windows	two terminals tiled	chord logo Return; nap 1.5; chord logo Return	chord logo q; nap 1; chord logo q	dwl's borders and gaps
 tiles-3	windows	three terminals tiled	chord logo Return; nap 1.5; chord logo Return; nap 1.5; chord logo Return	chord logo q; nap 1; chord logo q; nap 1; chord logo q	the same
 notice	notices	a notice	run notify-send -t 9000 -a desktop 'a notice' 'its second line, long enough to wrap onto a second row of words'	run makoctl dismiss -a	mako, themes/*/mako
-osd-volume	notices	the level display (volume)	run kawa-volume up; run kawa-volume down	:	bin/kawa-osd
+osd-volume	notices	the level display (volume)	run kawa-volume up; run kawa-volume down; quick	:	bin/kawa-osd
+osd-brightness	notices	the level display (brightness)	run kawa-brightness +10; run kawa-brightness -10; quick	:	bin/kawa-osd
 lock	lock	the lock (never on the live session: its test session in the kit)	-	-	bin/kawa-lock, gtklock (patched)
 greeter	login	the login screen (a VM of the ISO, or the kit)	-	-	kawa-greet
 saver	screensaver	the screensaver (the kit)	-	-	src/kawa-saver
