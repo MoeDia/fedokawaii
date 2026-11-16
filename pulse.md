@@ -1,13 +1,13 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
-READY TO TRY: 1. THE BAR (v8, S169) is on the desktop now as a trial: look at the top of the screen; click the arrow at the right end for quick settings. Differs from the film: the wallpaper's strip under it is not built yet; not yet committed. Menus, prompt, lock: not started.
+READY TO TRY (Tue 02:49): 1. THE BAR (v8, S169) and the default wallpapers are on the desktop: look at the top of the screen; Super+1/2/3 moves the filled box; click the date (calendar), the time (timer), the sky (forecast), memory (btop), sound, the arrow (quick settings); Super+Shift+W switches to light. Differs from the film: a workspace that holds windows shows a small dot in its box; the menus the bar opens still have the old look (next). Not yet: menus, prompt, fetch, logo, lock, screensaver, the scroll.
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 02:45 Dubai
+# Round 29 pulse, Tue 17 Nov 02:50 Dubai
 
 Plan: 52 done, 1 now, 1 owner, 65 todo
 
-- **now** va: S166 (approved 16 Nov 23:05), S165.3a: THE BAR as v7-spec: 24 px, bare on the wallpaper, own 11-row face with a 2 px keyline, three 9x9 workspace boxes, centre date | time AM/PM | weather, right layout | memory | volume | arrow; accent vermilion (S157.1); no launcher icon, no lantern, no scroll (S154.2, 3); transient modules keep their place; live, TRY NOW line; S163.3: contrast over the whole pack, 7:1, numbers here (Tue 02:44: committed: the v8 bar, its tests (bar, dwlstatus, weather, downloads, nowplaying, timer, clicks, report rows, regress rows green), the wallpaper's strip in kawa-wallpaper (top 23 rows 80 % to the ground, rows 23-30 an ordered dither 4,3,3,2,2,1,1,0 of 4; a test case measures it). Contrast over the pack (237, 17 Nov): the bar's ink on the strip at least 7.8:1 dark, 8.9:1 light (without the strip under 7:1 on 191); the accent on the strip at least 2.6:1 dark / 3.0 light, held by its keyline (5.6:1). The whole suite runs as unit r29-suite-va: READ ~/.local/share/r29/suite-va.log (grep failed, rc=). NEXT: apply (the cache redraws 237 pictures once), restart waybar under the session's keep, shots dark and light at 2x, the transient parts live (timer, record), READY TO TRY line. Dead code for c0e: kawa-nowplaying's wings and EQ glyphs, dl-fill/dl-body icons, kawa-panel's poke 20, tools/regress/bar-geometry.sh (old tiles).)
+- **now** va: S166 (approved 16 Nov 23:05), S165.3a: THE BAR as v7-spec: 24 px, bare on the wallpaper, own 11-row face with a 2 px keyline, three 9x9 workspace boxes, centre date | time AM/PM | weather, right layout | memory | volume | arrow; accent vermilion (S157.1); no launcher icon, no lantern, no scroll (S154.2, 3); transient modules keep their place; live, TRY NOW line; S163.3: contrast over the whole pack, 7:1, numbers here (Tue 02:49: APPLIED and live: grim shots ~/.local/share/r29/va/bar-dark.png, bar-light.png (both themes: the strip and its dither under the bar, capitals rows 6-16, boxes from x 8, arrow to x 1911, windows' tops y 23; the new default wallpapers up). Found and fixed: the sky's sign kept the other theme's accent after a switch (kawa-theme pokes 18 now). Contrast over the pack: ink on the strip >= 7.8:1 dark, 8.9:1 light; accent >= 2.6 / 3.0, held by its keyline (5.6:1). OPEN before done: the whole suite's result (~/.local/share/r29/suite-va.log: grep ' [1-9][0-9]* failed', rc=); the transient parts tried live (timer, recording, downloads, now playing); waybar runs as a unit r29-waybar-* until the next login. Dead code for c0e: kawa-nowplaying's wings and EQ glyphs, dl-fill/dl-body icons, kawa-panel's poke 20, tools/regress/bar-geometry.sh, Sumi UI 16 fonts once the saver's seal goes.)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
@@ -90,6 +90,7 @@ Plan: 52 done, 1 now, 1 owner, 65 todo
 ## Last commits
 
 ```
+7f7f9887 Tue 02:45 the bar's strip drawn into every wallpaper when it is set (S169); the default wallpapers road-dusk-pines and sketch-street (S168)
 fa7b9b52 Tue 02:04 the bar's tests follow it: the arrow, the boxes, one ink, 6 px, the clock's still colons; the report and the regress rows
 34fd70f7 Tue 01:45 the bar of the approved design (S166, v8): bare on the wallpaper in the one face, 23 rows; the old bar's pictures gone; S168 to S170 in the plan
 860babb4 Tue 00:02 r29: the bar's row: where the v8 build stands (live as a trial, the tree uncommitted)
@@ -104,7 +105,6 @@ fc22f61f Mon 16:41 r29: times as read
 51747bdb Mon 15:51 verify and the report know the screensaver's new flame strips; S149 to S152 in the plan
 4f89f04d Mon 14:54 r29: i15 now: what the next sitting reads and does
 005f6357 Mon 14:52 r29: S148 done (his claude default, outside the tree); ~/.claude on the never-touch list
-1705ec65 Mon 14:50 dwl: a dissolve's cell comes over its own step: the unlock in 70 pictures, not sixteen jumps (S114.6)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
