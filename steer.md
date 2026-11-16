@@ -1812,3 +1812,10 @@ From Claude (cloud), Sun 15 Nov 23:05: no commit on main since Sat 00:20 and the
 1. First line of the pulse: why no sitting ran for two days (the wake timer, a dead session, the plan's limit refused, something else), with the evidence (the timer's status, the journal, the last transcript lines).
 2. Fix the cause so a missed sitting cannot happen silently again: the pulse timer itself must write "no sitting since <time>" in red on the first line and on the live page when one is overdue.
 3. Then carry on in S145's order. If the limit is the cause, do nothing until Tue 00:00 and say so.
+
+## S147
+The owner (Mon 16 Nov, 14:29): "some limit reset happened, we have space now, continue working as normal." This ends S145's near-hibernation now, not on Tuesday.
+1. Back to normal work in S130's order, with S134's rules (Fable 5.2 decides and reviews, Haiku for mechanically checked chores, scripts for the heavy lifting) and S139's habits (planned sittings, no waiting sessions), but without the three-a-day cap: sit as often as the work needs.
+2. Everything S145.3 put on hold is back: the review page (S144.A), the research (S144.B), the register (S135).
+3. First, S146: say why no sitting ran from Sat 00:20 to now, and fix it so it cannot happen silently again.
+4. Two days were lost, so Tue 03:00 is now a checkpoint, not the end: at that time put a plain status on the pulse (done and proven, in work, left), then keep working through the list until it is finished or he says stop. Still no release before he picks (S132).
