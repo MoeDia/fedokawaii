@@ -534,7 +534,11 @@ boot_and_console() {
     printf '# /boot/grub2/themes/sumi/theme.txt — written by theme.sh for a %s screen;\n' "$MODE"
     printf '# re-run theme.sh after changing monitors.\n'
     printf 'desktop-image: "background.png"\ndesktop-color: "#%s"\ntitle-text: ""\n' "$INK_GROUND"
-    printf 'terminal-font: "Sumi Regular %d"\nterminal-box: "term_*.png"\n\n' "$FS"
+    # (the terminal GRUB shows once an entry is picked: the whole screen, no border — its default is a black box
+    # of 70 % over the menu, the "black box" of S114.15; GRUB manual, Theme file format: terminal-left, -top,
+    # -width, -height, -border, gnu.org/software/grub/manual/grub/html_node/Theme-file-format.html, read 16 Nov 2026)
+    printf 'terminal-font: "Sumi Regular %d"\nterminal-box: "term_*.png"\n' "$FS"
+    printf 'terminal-left: "0"\nterminal-top: "0"\nterminal-width: "100%%"\nterminal-height: "100%%"\nterminal-border: "0"\n\n'
     printf '+ image {\n    left = 50%%-%d top = 50%%-%d\n    file = "logo.png"\n}\n' \
       $((26 * GS)) $((BH / 2 + 60 * GS))   # (52 × 44·GS: 13 × 11 pixels × 4·GS; 16·GS above the box)
     printf '+ boot_menu {\n    left = 50%%-%d top = 50%%-%d width = %d height = %d\n' $((BW / 2)) $((BH / 2)) "$BW" "$BH"

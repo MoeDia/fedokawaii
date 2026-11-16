@@ -133,6 +133,9 @@ fk cp /boot/grub2/themes/sumi/select_c.png /boot/grub2/themes/sumi/select_n.png;
 theme --check; eq "$RC" 3; has "$OUT" "select_n.png: left over"; has "$OUT" "departure.pf2: left over"
 theme; eq "$RC" 0
 [[ ! -e $G/select_n.png && ! -e $G/departure.pf2 && -s $G/select_c.png && -s $G/select_w.png && -s $G/theme.txt ]] && _ok || _no "in the folder: $(ls "$G" | tr '\n' ' ')"
+# (S114.15, captured in a VM: after an entry is picked GRUB shows its terminal, a black 70 % box over the menu — the
+# terminal takes the whole screen instead, so the menu gives way to one dark screen and no box is ever seen)
+for want in 'terminal-left: "0"' 'terminal-top: "0"' 'terminal-width: "100%"' 'terminal-height: "100%"' 'terminal-border: "0"'; do grep -qxF "$want" "$G/theme.txt" && _ok || _no "theme.txt lacks [$want]: a black box after the entry is picked"; done
 theme --check; eq "$RC" 0
 case_ "BOOT_MENU_SECONDS=0 beside Windows: the menu stays shown (the other system must stay reachable)"
 echo "Windows Boot Manager" >"$W/var/lib/fedokawaii/other-os"
