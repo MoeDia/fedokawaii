@@ -1,12 +1,12 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Mon 16 Nov 16:35 Dubai
+# Round 29 pulse, Mon 16 Nov 16:40 Dubai
 
-Plan: 45 done, 1 now, 1 owner, 58 todo
+Plan: 46 done, 1 now, 1 owner, 58 todo
 
+- **now** s131: S131, S133, S136: one measuring script over the registry's shots: smallest gap, padding left against right and top against bottom, centre and baseline offsets, the terminal's padding and cursor, border to content, the lowest contrast per surface (7:1 text, 4.5:1 floor, 3:1 marks); fails off the scale; its report with the return page (Next sitting: 1. tools/measure-shots.py over ~/.local/share/r29/d03b: for each popup its box against the screen's centre (left gap, right gap), its inner padding on four sides (first ink to the hairline), the smallest gap between two inks; one line a surface, FAIL off the scale (multiples of 4); 2. run, read the fails only; 3. the terminal's padding and the cursor (S133) as their own checks.)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
-- **now** i05: item 5: every bar element, quick-settings control, menu entry and app shortcut clicked or run; the works / does not work table; the failures fixed (Mon 16:17: unit r29-i05 opens all 29 live surfaces of the registry in both themes (6 min) and writes for each whether something appeared: READ ~/.local/share/r29/i05.sum. Then: 1. the rows that say 'nothing appeared' are failures to look into; 2. add to docs/surfaces.tsv what the list lacks (Super+Z shrink, the volume and brightness keys, the screenshot keys, each quick-settings row's action, each bar tile's click) and run again; 3. the table on this row.)
 
 ## Audit (r29-audit.tsv)
 
@@ -68,6 +68,7 @@ Plan: 45 done, 1 now, 1 owner, 58 todo
 - s148 (Mon 16 14:52): `permissions.defaultMode: bypassPermissions` merged into ~/.claude/settings.json (the file before: ~/.local/share/r29/before/claude-settings.json.before-s148). Source read 16 Nov 2026: code.claude.com/docs/en/permission-modes ('permissions.defaultMode in a settings file'; bypassPermissions takes effect from user settings, not project ones: code.claude.com/docs/en/settings). PROOF: a plain `claude -p` with no flags in /tmp/r29-s148 ran a shell command and made its file. After a reboot: to check at the next one. CLAUDE.md's never-touch line names ~/.claude. To turn it off: remove the defaultMode line from ~/.claude/settings.json.
 - t02 (Fri 13 19:35): Each red file run alone and settled: test_setup, test_upkeep green alone (they ran while I was editing the tree); test_generated and test_launcher fixed earlier (a stray .ruff_cache; the fixture); test_iso_tools: my new case asked git in a copy with none: it makes a small repository of its own now, 84/0; test_update_flow 392/0: its 'new' kernel was a fixed 7.2.99, older than Fedora 45's running 7.3: now relative to the running one; test_report_rows 282/0: the product's own report row BAR-11 took the lantern's lit picture for a hover box (a false warning on every installed system since the lantern came): it knows lantern-lit now; test_state_keep, test_theme_parts and the rest of the 13: the theme.sh fault of f01. LEFT RED: yazi/test_syncplay, one case, row m01.
 - i03 (Fri 13 16:50): done in d01, on the wallpaper where it sits (the bar has no band): numbers there.
+- i05 (Mon 16 16:37): SWEEP on the live session, both themes (tools/surface-shots.sh over docs/surfaces.tsv, each shot against the empty desktop's): 31 of 31 surfaces show what they should: launcher, quick settings, sound, calendar, help, wallpaper, clipboard, books, notes, Super+U's five tabs, the parts by name, power, a terminal (prompt, fetch, root), files, btop, nvim, two and three tiles, a notice, the browser, the level display for volume and brightness; the file tools and shrink with nothing copied say so in a notice (by design; first read as failures: they showed for under 2.5 s, the shooter now takes short-lived things at once). Table: ~/.local/share/r29/i05.sum, shots ~/.local/share/r29/d03b/. NOT in this sweep, row i05c: what needs a pointer or changes state: each bar tile's click, each quick-settings row's action, the screenshot and record keys, the timer, drives and downloads tiles.
 - i06 (Mon 16 14:48): done as i06b.
 - i07 (Fri 13 19:46): RECORDED live at 60 fps (wf-recorder, lossless, 310 frames; three tiled terminals, focus moved 8 times, 0.4 s apart): every change lands in ONE frame, the old border off and the new on in the same frame, never two or none focused, no colour between: no lag, no animation. THE INCONSISTENCY, measured in those frames: an unfocused window's hairline was seen through (text at 50 %), so it took the tone of the wallpaper under it: 128 117 95 on one window, 153 141 120 on another, and it changed as windows moved. NOW the hairline is opaque (dark 80735b, light 343a35: the same ink laid on the ground once): 128 115 91 at every place sampled on three windows (dark), 52 58 53 (light), the focused one vermilion (235 83 36; light 168 66 34), a window asking for attention teal. One rule: focused, unfocused, urgent. tools/build-themes.py (dwl.colors), src/dwl/config.h's default; test_dwl_anim 89/0 (the new case red first). Shots ~/.local/share/r29/i07/.
 - i08 (Fri 13 16:01): done as p00 and q01 (S124 replaced the mock: smaller than prompt-bevel.png, the corner plain); tmux, ssh not tried (neither is on this PC); su and sudo -i: the # shown, row q02 for its blank line.
@@ -81,6 +82,7 @@ Plan: 45 done, 1 now, 1 owner, 58 todo
 ## Last commits
 
 ```
+87eed7b9 Mon 16:39 registry: short-lived surfaces shot at once; the level displays, the empty file tools and shrink listed; i05's sweep: 31 of 31 show
 7972bb8e Mon 16:19 r29: S153 in the plan (the feature list, at the end)
 67443fda Mon 16:18 r29: i05: the function sweep is running; what to read is on the row
 4dd4f446 Mon 16:02 r29: i15 done, i05 now
@@ -95,7 +97,6 @@ ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the wat
 026d76fb Sat 00:20 launcher: no heading, as tall as what it finds (eight rows at most), 256 px of content (S141)
 09ead1ff Fri 23:28 r29: s141: the launcher measured, the cut decided for the next sitting
 6bf9e5d8 Fri 23:26 r29: S141 to S144 in the plan; the launcher reopened (s141 now)
-49a06338 Fri 21:37 r29: i06b: the animation regress started; what to read is on the row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
