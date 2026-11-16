@@ -687,9 +687,9 @@ stands free on x 10–37 (rows 1–32: it hangs from the screen's top edge, as t
   "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
   motion (§11).
 - **Screensaver** (kawa-saver): the lock asleep — one world with the lock (S114.11: until 13 Nov 2026 it still showed the old lock's engraved painting, the oni and the angel). `saver-wall.png` is the lock's own scene 4× (the Game Boy, its words gone from the box), over it one patch, the tanuki's eyes shut (`saver-lids.png`), the scene's own moving parts (pines, moon, stars, the stone lanterns' flames and pools: `saver-NAME.png`), the time a pixel seal (4 × 4 px a pixel, Sumi UI 16 Bold's digits) stamped on the dark either side of the Game Boy, no smoke. `saver-scene.txt`: tools/build-saver.py, from the lock's parts. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
-  fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the old lock's flames burn in it (saver-flame.png); on the dark, smoke curls off each flame up to the beam and embers
-  rise, cooling; on the light, gold dust hangs in the air and petals fall. Twelve steps a second, each thing a layer of its own, the
-  small ones scaled up smooth by the compositor. The time is a seal, 168 × 228 px, cut from worn stone, its digits
+  fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the stone lanterns' own flames burn in it (saver-flame0.png, saver-flame1.png); on the dark, embers
+  rise, cooling (no smoke: a lantern's flame is two pixels); on the light, gold dust hangs in the air and petals fall. Twelve steps a second, each thing a layer of its own, the
+  small ones scaled up smooth by the compositor. The time is a seal, 168 × 228 px, a square of 4 px pixels with its corners cut (the worn stone went with the painting), its digits
   (12-hour, two rows of two) cut out: the painting shows faintly through them. Every minute it is struck at another third of the frame (`spot`, clear of the figure, in turn across the frame, a little aside each time) in the hot ink, and cools in a second. Away (`--idle`) the
   lock comes up under it once the painting covers the screen; the first key or move wakes the world (§11), no key reaches anything.
   The screens dark: no step, no frame, no CPU.

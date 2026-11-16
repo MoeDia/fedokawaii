@@ -894,8 +894,8 @@ else
   art=$TARGET_HOME/.local/share/fedokawaii
   check "the screensaver's scene, both themes (saver-scene.txt, its painting, the sleeper, the flames, its seal)" \
     bash -c 'for t in dark light; do [[ -s $1/$t/saver-scene.txt && -s $1/$t/saver-seal.png ]] || exit 1; for f in $(sed -n "s/^\(wall\|patch\|anim\) \([^ ]*\).*/\2/p" "$1/$t/saver-scene.txt"); do [[ -s $1/$t/$f ]] || exit 1; done; done' _ "$art"
-  check "the lock screen's and the saver's scenes, both themes (lock-scene.png and .txt, saver-wall.png, saver-flame.png)" \
-    bash -c 'for t in dark light; do for f in lock-scene.png lock-scene.txt saver-wall.png saver-flame.png; do [[ -s $1/$t/$f ]] || exit 1; done; done' _ "$art"
+  check "the lock screen's and the saver's scenes, both themes (lock-scene.png and .txt, saver-wall.png, saver-flame0.png)" \
+    bash -c 'for t in dark light; do for f in lock-scene.png lock-scene.txt saver-wall.png saver-flame0.png; do [[ -s $1/$t/$f ]] || exit 1; done; done' _ "$art"
   if [[ $WALLPAPER_PACK == yes ]]; then
     want=$(grep -cE '^(dark|light) ' "$art/wallpapers.list" 2>/dev/null || echo 0)
     have=$(find "$art/wallpapers" -name '*.src' 2>/dev/null | wc -l)
