@@ -78,24 +78,20 @@ __kawa_glass() {
 unset -f __kawa_glass
 
 # ── prompt ──────────────────────────────────────────────────────────────────
-# Two lines joined by a gold corner (the owner, S109.4, 12 Nov; made plain and small, S124, 13 Nov):
+# One line, nothing above it (the design he approved, S155, S166, 16 Nov 2026):
 #
-#   ┌ repos/fedokawaii  on main +2 ~1          the folder above and the folder, the branch
-#   └ $ git status                             the symbol and what you type
+#   fedokawaii main $ git status
 #
-#   the corner  ┌ over └ in the gold (the palette's yellow, 3: C_GOLD in both themes), 1 px like the symbol's strokes: the terminal's own box drawing, one cell each, drawn by
-#               foot to the cell's edges, so the two join at every font size and window width
-#   folder      the one you are in, after the one above it (~ at home, / at the root), the ink
-#   branch      "on" in the muted ink, the branch in the accent's words ink (26), bold; then the
-#               counts in muted: +staged ~changed ?untracked (each only when not 0)
-#   then        the code when the command failed (the accent), the time when it took 3 s or
-#               more and "jobs 1" while a program waits in the background (muted)
-#   symbol      $ for you, # for root (by itself: EUID): small, one cell, on the baseline, no taller
-#               than the lowercase letters (art/icons.txt @prompt-user, @prompt-root), in the accent (16)
-# Two spaces between the parts. A narrow window gives up the time, then the jobs, then the
-# counts, then the branch, then the folder above, then the folder's end. The lines stay the
-# same once their command has run, so the history reads as a column
-# of them. On a text console (no foot) the same words, no corner, '$'/'#', red the only colour;
+#   folder      the one you are in, its own name alone (~ at home, / at the root), the muted ink (21)
+#   branch      in a repository: its branch in the faint ink (22), a * after it while anything is
+#               changed, staged or untracked
+#   then        the code when the command failed, in the accent's words ink (26)
+#   symbol      $ for you, # for root (by itself: EUID): the design's own 8 × 12 drawing, one cell, as tall
+#               as a capital (art/icons.txt @prompt-user, @prompt-root), in the accent (16)
+# One space between the parts. A narrow window gives up the branch, then the folder's end: a third
+# of the width at most is the prompt's. The line stays the same once its command has run, so the
+# history reads as a column of them. On a text console (no foot) the same words, '$'/'#', red the
+# only colour. How long a command took is told by a notice when it was 10 s or more (below).
 # Cost: pure bash outside git repositories (one git call inside); the timer is stamped by PS0
 # without a fork. A blank line separates each command's output from the next.
 __kawa_in_git() {                              # pure bash: no fork outside repositories
@@ -103,47 +99,40 @@ __kawa_in_git() {                              # pure bash: no fork outside repo
   while :; do [[ -e $d/.git ]] && return 0; [[ -z $d ]] && return 1; d=${d%/*}; done
 }
 
-# git: one porcelain-v2 call → the branch (__g_branch) and the counts (__g_dirty: "+2 ~1"). bash's own read: ble.sh's handles signals while it waits — a
+# git: one porcelain-v2 call → the branch (__g_branch) and whether anything waits (__g_dirty: "*"). bash's own read: ble.sh's handles signals while it waits — a
 # window retiled while git answered then redrew the prompt from the middle of making it
 __kawa_git() {
-  local line st=0 ch=0 un=0
+  local line
   __g_branch='' __g_dirty=''
   while IFS= builtin read -r line; do
     case $line in
       '# branch.head '*) __g_branch=${line#\# branch.head } ;;
-      '1 '*|'2 '*) [[ ${line:2:1} != . ]] && ((st++)); [[ ${line:3:1} != . ]] && ((ch++)) ;;
-      'u '*) ((ch++)) ;;
-      '? '*) ((un++)) ;;
+      [12u?]' '*) __g_dirty='*' ;;
     esac
   done < <(git --no-optional-locks status --porcelain=v2 --branch 2>/dev/null)
-  ((st)) && __g_dirty+=" +$st"; ((ch)) && __g_dirty+=" ~$ch"; ((un)) && __g_dirty+=" ?$un"
-  __g_dirty=${__g_dirty# }
   [[ $__g_branch == '(detached)' ]] && __g_branch=detached
   __g_branch=${__g_branch//[[:cntrl:]]/?}
   return 0
 }
 
 # the symbols and inks: the desktop's pixel symbols and the theme's colours in foot (the prompt's
-# symbol is one cell, the corner the terminal's own box drawing); plain
+# symbol is one cell); plain
 # text and the console's 16 colours elsewhere. Colours are raw escapes in \001…\002 (readline:
 # zero width); the lines are kept in $__kawa_line and PS1 only *refers* to it, so a folder or
 # a branch named like $(command) is printed, never run.
 __i_sym='$'; ((EUID)) || __i_sym='#'
 __kawa_cfg=${BASH_SOURCE[0]%/*}/../.config/fedokawaii
-__kawa_corner=0
 if [[ $TERM == foot* || -n $HERDR_ENV ]]; then   # herdr (Agents) runs inside foot: TERM xterm-256color
   # shellcheck source=/dev/null
   . "$__kawa_cfg"/icons.sh
   if ((EUID)); then __i_sym=$ICON_PROMPT_USER; else __i_sym=$ICON_PROMPT_ROOT; fi
-  __c_a=$'\001\e[38;5;26m\002' __c_q=$'\001\e[39m\002' __c_m=$'\001\e[38;5;21m\002'
-  __c_b=$'\001\e[1;38;5;26m\002' __c_s=$'\001\e[38;5;16m\002' __c_g=$'\001\e[33m\002'
-  __kawa_corner=2
+  __c_a=$'\001\e[38;5;26m\002' __c_m=$'\001\e[38;5;21m\002' __c_f=$'\001\e[38;5;22m\002' __c_s=$'\001\e[38;5;16m\002'
 else
-  __c_a=$'\001\e[31m\002' __c_q=$'\001\e[37m\002' __c_m=$__c_q __c_b=$'\001\e[1;31m\002' __c_s=$__c_a
+  __c_a=$'\001\e[31m\002' __c_m=$'\001\e[37m\002' __c_f=$__c_m __c_s=$__c_a
 fi
 __c_off=$'\001\e[0m\002'
-__kawa_one=x __kawa_fresh=1 __kawa_j='\j' __kawa_line='' __kawa_l1w=0 __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
-__kawa_ok=1 __kawa_rc=0 __kawa_took='' __kawa_jobs='' __kawa_place='' __kawa_above='' __g_branch='' __g_dirty=''
+__kawa_one=x __kawa_fresh=1 __kawa_line='' __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
+__kawa_ok=1 __kawa_rc=0 __kawa_place='' __g_branch='' __g_dirty=''
 # __kawa_t0: when the command being run started (PS0 stamps it; 0: no command since the
 # last prompt — a new window, or Enter on an empty line)
 __kawa_t0=0
@@ -158,37 +147,21 @@ __kawa_w() {
   __w=$(( ${#1} + ${#wide} ))
 }
 
-# __kawa_layout → __kawa_line, from the pieces and $COLUMNS now: what does not fit on the
-# first line goes (the time, then the jobs, then the counts, then the branch, then the folder
-# above, then the folder's end), a column kept free at the right
+# __kawa_layout → __kawa_line, from the pieces and $COLUMNS now: the prompt takes a third of the
+# width at most — the branch goes first, then the folder's end
 __kawa_layout() {
   if ((!__kawa_ran)) || [[ ${COLUMNS-} != +([0-9]) ]]; then __kawa_winsize || return 0; fi
   [[ ${LC_ALL-} == C.UTF-8 ]] || local LC_ALL=C.UTF-8
-  local c=$((COLUMNS - 1)) place=$__kawa_place above=$__kawa_above br=$__g_branch dirty=$__g_dirty code='' took=$__kawa_took jobs=$__kawa_jobs
-  local pw aw bw dw cw tw jw gap=2
+  local c=$((COLUMNS / 3)) place=$__kawa_place br=$__g_branch$__g_dirty code='' pw bw cw
   ((__kawa_ok)) || code=$__kawa_rc
-  __kawa_w "$place"; pw=$__w; __kawa_w "$above"; aw=$__w; __kawa_w "$br"; bw=$__w
-  ((bw)) && bw=$((bw + 5))                      # "  on " and the branch
-  dw=${#dirty}; ((dw && bw)) && dw=$((dw + 1)) || dw=0
-  cw=${#code} tw=${#took} jw=${#jobs}
-  ((cw)) && cw=$((cw + gap)); ((tw)) && tw=$((tw + gap)); ((jw)) && jw=$((jw + gap))
-  local fixed=$__kawa_corner
-  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && tw)); then took='' tw=0; fi
-  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && jw)); then jobs='' jw=0; fi
-  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && dw)); then dirty='' dw=0; fi
-  if ((fixed + aw + pw + bw + dw + cw + tw + jw > c && bw)); then br='' bw=0 dirty='' dw=0; fi
-  ((fixed + aw + pw + bw + dw + cw + tw + jw > c)) && above='' aw=0
-  while ((fixed + pw + bw + dw + cw + tw + jw > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
-  __kawa_l1w=$((fixed + aw + pw + bw + dw + cw + tw + jw))
-  local top='' bottom=''; ((__kawa_corner)) && top="$__c_g┌ " bottom="$__c_g└ "
-  __kawa_line="$top$__c_q$above$place"
-  [[ -n $br ]] && __kawa_line+="  $__c_m""on $__c_b$br$__c_off"
-  [[ -n $dirty ]] && __kawa_line+=" $__c_m$dirty"
-  [[ -n $code ]] && __kawa_line+="  $__c_a$code"
-  [[ -n $took$jobs ]] && __kawa_line+="$__c_m"
-  [[ -n $took ]] && __kawa_line+="  $took"
-  [[ -n $jobs ]] && __kawa_line+="  $jobs"
-  __kawa_line+="$__c_off"$'\n'"$bottom$__c_s$__i_sym$__c_off "
+  __kawa_w "$place"; pw=$__w; __kawa_w "$br"; bw=$__w
+  ((bw)) && bw=$((bw + 1)); cw=${#code}; ((cw)) && cw=$((cw + 1))
+  if ((pw + bw + cw + 2 > c && bw)); then br='' bw=0; fi
+  while ((pw + cw + 2 > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
+  __kawa_line="$__c_m$place"
+  [[ -n $br ]] && __kawa_line+=" $__c_f$br"
+  [[ -n $code ]] && __kawa_line+=" $__c_a$code"
+  __kawa_line+=" $__c_s$__i_sym$__c_off "
   return 0
 }
 
@@ -197,7 +170,7 @@ __kawa_layout() {
 __kawa_finalize() { __kawa_final="${__kawa_gap:+$'\n'}$__kawa_line"; }
 
 __kawa_prompt() {
-  local rc=$? now dt t p
+  local rc=$? now dt t p took
   local LC_ALL=C.UTF-8                          # count characters, not bytes
   # ble.sh runs PROMPT_COMMAND again when the window's width changes under a prompt that is
   # already up (its line number is the same): then the line is only laid out anew
@@ -218,28 +191,20 @@ __kawa_prompt() {
     __kawa_pwd=$PWD
     ((__kawa_z)) && zoxide add -- "$PWD" 2>/dev/null
   fi
-  # the folder, and the one above it (none at ~ or /, nor for a folder right in them: ~/x, /x)
-  __kawa_above=''
-  case $p in
-    '~'|/) __kawa_place=$p ;;
-    *) __kawa_place=${p##*/}; local up=${p%/*}; up=${up##*/}
-       [[ -n $up && $up != '~' ]] && __kawa_above=$up/ ;;
-  esac
+  # the folder: its own name (~ at home, / at the root)
+  case $p in '~'|/) __kawa_place=$p ;; *) __kawa_place=${p##*/} ;; esac
   __g_branch='' __g_dirty=''
   __kawa_in_git && __kawa_git
-  t=${__kawa_j@P}; __kawa_jobs=''; ((t)) && __kawa_jobs="jobs $t"
 
-  # the result: the code when it failed; the time when it was 3 s or more
-  __kawa_took=''
+  # the result: the code when it failed
   if ((__kawa_t0)); then
     __kawa_ok=$((rc == 0)) __kawa_rc=$rc
     now=${EPOCHREALTIME/[.,]/}; dt=$(( (now - __kawa_t0) / 100000 ))    # tenths of a second
-    if ((dt >= 600)); then printf -v __kawa_took '%dm%02ds' $((dt / 600)) $((dt / 10 % 60))
-    elif ((dt >= 30)); then __kawa_took="$((dt / 10)).$((dt % 10))s"; fi
     # 10 s or more: a notice, which foot shows only while its window is not the one you
     # are in — start an upgrade, go elsewhere, and hear when it is done (and where)
     if ((dt >= 100)) && [[ $TERM == foot* ]]; then
-      if ((rc)); then t="failed ($rc) after $__kawa_took"; else t="done in $__kawa_took"; fi
+      if ((dt >= 600)); then printf -v took '%dm%02ds' $((dt / 600)) $((dt / 10 % 60)); else took="$((dt / 10)).$((dt % 10))s"; fi
+      if ((rc)); then t="failed ($rc) after $took"; else t="done in $took"; fi
       printf '\e]777;notify;%s;%s\e\\' "$t" "${p//;/,}"
     fi
     __kawa_t0=0
@@ -267,8 +232,8 @@ PROMPT_COMMAND=(__kawa_prompt)
 PS0='${__kawa_one:$((__kawa_t0 = ${EPOCHREALTIME/[.,]/}, __kawa_ran = 1, 0)):0}\e]133;C\e\\'
 
 # ── the prompt through a change of width ────────────────────────────────────
-# foot reflows its lines when a window gets narrower: the header, which fills the old
-# width, wraps onto two rows or more. ble.sh, redrawing the prompt for the new width, went
+# foot reflows its lines when a window gets narrower: a line that filled the old
+# width wraps onto two rows or more. ble.sh, redrawing the prompt for the new width, went
 # back up only by the rows it had drawn — so the header's first part stayed above the new
 # prompt, and every retile added another (stacked headers, the clock alone on a row). It is
 # told where the prompt starts now: each row of the prompt above the line you type on
@@ -321,7 +286,6 @@ __kawa_reflow() {
   local c=$COLUMNS ow=${_ble_app_winsize[0]:-0} proy=${_ble_prompt_ps1_data[4]:-0}
   local y=${_ble_canvas_y:-0} x=${_ble_canvas_x:-0} w rows=0 off
   local -a above=(); [[ -n $__kawa_gap ]] && above=(0)
-  above+=("$__kawa_l1w")                      # (the first line: the folder and the branch)
   ((c > 0 && ow > 0 && proy == ${#above[@]} && y >= proy && y < ${_ble_canvas_panel_height[0]:-0})) || return 1
   [[ -z ${_ble_prompt_rps1_shown-} ]] || return 1
   for w in "${above[@]}"; do rows=$((rows + (w > c ? (w + c - 1) / c : 1))); done

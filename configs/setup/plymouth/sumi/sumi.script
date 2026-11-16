@@ -1,7 +1,7 @@
 # /usr/share/plymouth/themes/sumi/sumi.script — the boot splash, after the boot menu: the logo
 # (art/logo.txt, whole pixels ×26), alone on the sumi ink; "fedokawaii" under it, and one
 # meter, the desktop's own (quick settings' sliders): gold as far as the boot has come, a glint of pale gold
-# running on along the rest, a tick at each quarter; past the half the logo's red seal is stamped. At a
+# running on along the rest, a tick at each quarter; past the half the logo's beak and feet take the accent. At a
 # power-off or a restart the same splash comes back with its own words: "shutting down", "restarting"
 # (Plymouth.GetMode: plymouth-poweroff/-reboot.service start plymouthd in those modes).
 # A disk that asks for its password gets the lock screen's box: "the disk's password", and a vermilion ◆ for each character typed.
@@ -15,7 +15,7 @@ cy = Math.Int(Window.GetHeight() / 2);
 k = 1;                                                  # (the picture is for 1080 rows: less than that, it shrinks)
 if (Window.GetHeight() < 1080) k = Window.GetHeight() / 1080;
 
-head.image = Image("logo.png");                         # 384 × 400: the 13 × 11 logo ×26 (338 across), its foot on 360
+head.image = Image("logo.png");                         # 384 × 400: the logo in its keyline, 9 × 10 cells ×26 (234 across), its foot on 360
 head.open = Image("logo-sealed.png");
 if (k < 1) {
   head.image = head.image.Scale(Math.Int(384 * k), Math.Int(400 * k));

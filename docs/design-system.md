@@ -28,8 +28,8 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
 | the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI (1 × on squares of 40 and 80, 2 × on 120), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
-| the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt: splash ×26 in tools/build-logo.py's dark inks, its seal stamped red past the half; crest ×22 in console tiles, frame `strong`, seal `accent`, label the ground; S109.1); `fetch NAME` keeps it as `skull`) | the skull (classic, filled, its sockets holes), `accent_text`; fetch's skull in vermilion `eb5324` | the same skull in the light's `accent_text` |
-| fetch's picture (no name: the logo, S109.1; `fetch inventory` keeps S108's inventory) | the logo (art/logo.txt) at 2×, 30 × 22 px in half blocks: ink `e7cfa1`, label `2c2a26`, seal `eb5324` (tools/build-logo.py's INK); the facts beside its lines 2 to 9 | ink `122625`, label `fffbe8`, seal `c8401c` (by `~/.config/fedokawaii/current`) |
+| the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt, the penguin in its keyline: splash ×26 in tools/build-logo.py's dark inks, its beak and feet taking the accent past the half; crest ×28 in console tiles, two a cell: keyline, eyes and belly `strong`, beak and feet `accent`, the body the ground); `fetch NAME` keeps it as `skull`) | the skull (classic, filled, its sockets holes), `accent_text`; fetch's skull in vermilion `eb5324` | the same skull in the light's `accent_text` |
+| fetch's picture (no name: the logo; `fetch inventory` keeps S108's inventory) | the logo (art/logo.txt, the chick penguin) 16× with square pixels in foot, 144 × 160 px with its keyline: body `111314`, eye, belly and keyline `e7cfa1`, beak and feet `eb5324` (tools/build-logo.py's INK); the facts beside it in plain words: who@where in the accent, the system, the kernel, the uptime, the session, bash, six dots | body `122625`, eye and belly `fffbe8`, beak and feet `c8401c`, no keyline (by `~/.config/fedokawaii/current`) |
 
 Both quotes are proverbs about keeping words in — the right thing to read where a password is
 typed (sources: kotobank — デジタル大辞泉, 精選版 日本国語大辞典; the earliest uses 1252 and 1729).
@@ -587,19 +587,15 @@ content, inside its margin of one cell:
   opening unrolls in the window (§11): its rows come from the top behind a rod (`▂` in `select`, a row wide, in the
   characters' grain), any key ending it at once. Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
-- **The prompt** (S109.4, 12 Nov 2026): two lines on the terminal's own ground, joined by a bevelled gold corner. Line
-  1: the folder (the one above it too) in the ink, then `on` (`muted`, foot's 21) and the branch bold in foot's 26
-  (`text_on_select`, the vermilion made words: 8.9 and 7.1 : 1), the counts `+staged ~changed ?untracked` in `muted`,
-  a failure's code in 26, the time of a command of 3 s or more and the background jobs in `muted`. Line 2: the
-  symbol, `$` for a user and `#` for root (by itself, EUID): small, one cell, 5 × 9 and 5 × 7 px on the baseline, no
-  taller than the lowercase letters (9 px), 1 px strokes (`art/icons.txt` @prompt-user, @prompt-root) in the accent
-  (foot's 16), a space, what you type. The corner is `┌` over `└`, the first cell of each row, then a space: the
-  terminal's own box drawing (foot draws it to the cell's edges: the two join at every font size and width), 1 px,
-  in the gold (the palette's yellow, 3: `C_GOLD`, dark `e2b540`, light `986f2d`). S124 (13 Nov 2026) replaced the
-  2× symbols and the bevelled sixel corner (highlight and shadow given up: it broke on the first prompt and lost its
-  lower arm in the history). Two spaces between the parts. A text console: no corner,
-  `$`/`#`, red the accent, white the rest; herdr (no sixel): the symbols, no corner. A narrow window gives up the
-  time, the jobs, the counts, the branch, the folder above, then the folder's end (`configs/home/.bashrc.d/` draws it).
+- **The prompt** (the design he approved, S155 and S166, 16 Nov 2026): one line on the terminal's own ground,
+  nothing above it: `fedokawaii main $ git status`. The folder's own name (`~` at home, `/` at the root) in `muted`
+  (foot's 21); in a repository its branch in `faint` (22), a `*` after it while anything is changed, staged or
+  untracked; a failure's code in foot's 26 (`text_on_select`, the vermilion made words); then the sign, `$` for a
+  user and `#` for root (by itself, EUID): the design's own 8 × 12 drawing, one cell, as tall as a capital
+  (`art/icons.txt` @prompt-user, @prompt-root), in the accent (foot's 16); a space, what you type. One space
+  between the parts; the prompt takes a third of the width at most (the branch goes first, then the folder's end).
+  No corner, no second line, no time, no jobs: a command of 10 s or more ends with a notice. A text console:
+  the same words, `$`/`#`, red the accent, white the rest (`configs/home/.bashrc.d/` draws it).
 
 ## 8. The bar
 
@@ -761,7 +757,7 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 
 ## 13. Icons and art
 
-- **The logo** (`art/logo.txt`, 15 × 11 cells, `tools/build-logo.py`) is the application icon: `Icon=fedokawaii` in hicolor (16–256 px PNG and SVG), links theme.sh makes to the mood in use and kawa-theme re-points on a switch. The README shows the dark one at 128 px.
+- **The logo** (`art/logo.txt`: the chick penguin, 7 × 8 cells, our own drawing — his pick, S159.3, 16 Nov 2026; body the dark ink, eye and belly the light, beak and feet the accent; on the dark theme a keyline of the light, one cell wide, round it; `tools/build-logo.py`) is the application icon: `Icon=fedokawaii` in hicolor (16–256 px PNG and SVG), links theme.sh makes to the mood in use and kawa-theme re-points on a switch. The README shows the dark one at 128 px.
 
 - Every icon is ours, drawn in `art/icons.txt` on Sumi UI's grid in its weight: 1 px strokes both
   ways. **12 × 12** beside words, on the em's rows 1–12, centred on the capitals (§2);

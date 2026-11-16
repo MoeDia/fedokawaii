@@ -2,7 +2,7 @@
 # fetch — a small, cute system summary in the spirit of pfetch and nerdfetch: one of
 # twelve pixel pictures drawn for this desktop, beside one icon line per fact.
 #
-#   fetch            the fedokawaii logo, 16× with square pixels in foot (at twice its size in half blocks elsewhere), in the current theme's ink
+#   fetch            the fedokawaii logo (the chick penguin), 16× with square pixels in foot (at twice its size in half blocks elsewhere), in the current theme's ink
 #   fetch random     one of the pictures at random
 #   fetch NAME       that one: logo, inventory (a game's six slots), skull, neko (beckoning cat), daruma, pc (a beige computer showing Mt Fuji), fuji (dawn over the
 #                    mountain), onigiri, chochin (a paper lantern), cassette, kitsune (a fox
@@ -16,26 +16,25 @@
 # Pure bash reading /proc and /etc: nothing to install, prints in a few milliseconds.
 set -u
 
-# ── the pictures: the logo (art/logo.txt, 15 × 11, drawn at 2×: owner, S109.1) and 20 × 16 pixels, one letter per pixel ('.' = transparent); the first entry of
+# ── the pictures: the logo (art/logo.txt, the chick penguin 7 × 8 in a cell of air: owner, S159.3) and 20 × 16 pixels, one letter per pixel ('.' = transparent); the first entry of
 #    each is its palette, letter=colour ─────────────────────────────────────
 # shellcheck disable=SC2034  # read through the nameref in picture()
-# the logo: '#' the theme's ink, 'w' the label, 'r' the red seal (dark here, light below;
-# tools/build-logo.py's INK)
+# the logo: '#' the body, 'e' the eye, 'w' the belly, 'o' the beak and feet, 'k' the keyline round it (the
+# dark theme's alone: air on the light) — dark here, light below; tools/build-logo.py's INK and grid()
 ART_logo=(
-  "#=e7cfa1 w=2c2a26 r=eb5324"
-  ".###########..."
-  ".#..........#.."
-  ".#.wwwwwwwww.#."
-  ".#.w##www##w.#."
-  ".#.w##www##w.#."
-  ".#.wwwwrwwww.#."
-  ".#.wwwwwwwww.#."
-  ".#...........#."
-  ".#.#########.#."
-  ".#.#.#.#.#.#.#."
-  ".#############."
+  "#=111314 e=e7cfa1 w=e7cfa1 o=eb5324 k=e7cfa1"
+  ".kkkkkkk."
+  "kk#####kk"
+  "k#######k"
+  "k#e###e#k"
+  "k##ooo##k"
+  "k#wwwww#k"
+  "k#wwwww#k"
+  "k#wwwww#k"
+  "kkokkkokk"
+  ".kkk.kkk."
 )
-LOGO_LIGHT="#=122625 w=fffbe8 r=c8401c"
+LOGO_LIGHT="#=122625 e=fffbe8 w=fffbe8 o=c8401c"
 # shellcheck disable=SC2034  # read through the nameref in picture()
 # the inventory: a game's 3 × 2 slots (sword, potion, heart; gem, key, chest) in a
 # frame with its shadow (S108; the logo is the default since S109.1)
@@ -267,18 +266,18 @@ LOGO=() LOGO_W=0
 # logo" — its cell is 8 × 20, so half blocks drew every pixel 16 × 20). A logo pixel is two cells wide; down, a
 # cell holds the last k rows of one logo row over the first 20 − k of the next (k 4, 8, 12, 16 or the whole
 # cell): the upper part is the glyph's ink (Sumi Icons Term's ICON_LOGO_TOPk), the lower the cell's ground;
-# with nothing above, the lower part alone (ICON_LOGO_BOTk). 30 columns, 9 rows, 240 × 176 px. Glyphs, not a
+# with nothing above, the lower part alone (ICON_LOGO_BOTk). 18 columns, 8 rows, 144 × 160 px. Glyphs, not a
 # sixel picture: ble.sh moves the lines of a prompt, and a picture in the scrollback went with them.
 logo_exact() {
   # shellcheck disable=SC2153  # (the eight names are icons.sh's, read above)
   local -A pal=() top=([4]=$ICON_LOGO_TOP4 [8]=$ICON_LOGO_TOP8 [12]=$ICON_LOGO_TOP12 [16]=$ICON_LOGO_TOP16) \
               bot=([4]=$ICON_LOGO_BOT4 [8]=$ICON_LOGO_BOT8 [12]=$ICON_LOGO_BOT12 [16]=$ICON_LOGO_BOT16)
   local -n rows=ART_logo
-  local kv cy x r k t b ct cb line
+  local kv cy x r k t b ct cb line n=$((${#rows[@]} - 1)) w=${#rows[1]}
   for kv in $1; do pal[${kv%%=*}]=${kv#*=}; done
-  for ((cy = 0; cy < 9; cy++)); do
+  for ((cy = 0; cy < (n * 16 + 19) / 20; cy++)); do
     r=$((cy * 20 / 16)) k=$(((r + 1) * 16 - cy * 20)) line=""
-    for ((x = 0; x < 15; x++)); do
+    for ((x = 0; x < w; x++)); do
       t=${rows[r + 1]:x:1} b=.
       ((k < 20 && r + 2 < ${#rows[@]})) && b=${rows[r + 2]:x:1}
       ((k >= 20)) && b=$t
@@ -290,7 +289,7 @@ logo_exact() {
     done
     LOGO+=("$line"$'\e[0m')
   done
-  LOGO_W=30
+  LOGO_W=$((w * 2))
 }
 picture() {   # picture NAME — two pixel rows → one line of ▀ / ▄ cells (fg = upper, bg = lower)
   local -n src="ART_$1"
@@ -298,7 +297,9 @@ picture() {   # picture NAME — two pixel rows → one line of ▀ / ▄ cells 
   local -a art=("${src[@]}")
   local kv y x top bot t b line pals=${src[0]} r
   if [[ $1 == logo ]]; then      # whole-number scale only
-    [[ $HOME/.config/fedokawaii/current -ef $HOME/.config/fedokawaii/themes/light ]] && pals=$LOGO_LIGHT
+    if [[ $HOME/.config/fedokawaii/current -ef $HOME/.config/fedokawaii/themes/light ]]; then
+      pals=$LOGO_LIGHT; ART_logo=("${ART_logo[@]//k/.}"); art=("${ART_logo[@]}")   # (no keyline on the paper)
+    fi
     if [[ -n ${ICON_LOGO_TOP4:-} ]]; then logo_exact "$pals"; return; fi   # (foot: square pixels, below)
     art=("$pals")                # (elsewhere each pixel twice, across and down: half blocks, a quarter too tall)
     for r in "${src[@]:1}"; do
@@ -332,30 +333,24 @@ read -r host </proc/sys/kernel/hostname
 read -r up _ </proc/uptime; up=${up%.*}
 d=$((up / 86400)) h=$((up / 3600 % 24)) m=$((up / 60 % 60))
 uptime="${m}m"; ((h)) && uptime="${h}h $uptime"; ((d)) && uptime="${d}d $uptime"
-total=0 avail=0
-while read -r k v _; do
-  case $k in MemTotal:) total=$v ;; MemAvailable:) avail=$v; break ;; esac
-done </proc/meminfo
-gib() { local t=$(( $2 * 10 / 1048576 )); printf -v "$1" '%d.%d' $((t / 10)) $((t % 10)); }
-mu="" mt=""; gib mu $((total - avail)); gib mt "$total"
 
 R=$'\e[0m'
 c() { printf -v "$1" '\e[38;5;%sm' "$2"; }          # palette colour (foot's 16)
-c V 7; c K 8; c B 15; c I1 9; c I2 12; c I3 7; c I4 10; c I5 11; c I6 13; c I7 14
-dots=""; for i in 9 3 2 6 4 5 7 15; do c d "$i"; dots+="$d● "; done
+c V 7; c K 8; c A 1
+dots=""; for i in 1 3 2 6 5 7; do c d "$i"; dots+="$d● "; done
 
-# icons: the desktop's own in foot (the terminal with the icon font), none anywhere else
-ICON_USER="" ICON_HAT="" ICON_CPU="" ICON_HOURGLASS="" ICON_WINDOW="" ICON_TERMINAL="" ICON_MEMORY=""
+# the logo's glyphs: the desktop's own in foot (the terminal with the icon font), none anywhere else
 # shellcheck source=/dev/null
 [[ $TERM == foot* ]] && . ~/.config/fedokawaii/icons.sh
+# the facts, as the design of 16 Nov 2026 has them: who and where in the accent, then plain words, no
+# signs, the palette's six dots
 INFO=(
-  "$I1$ICON_USER $R ${B}${USER:-?}${K}@${B}${host}$R"
-  "$I2$ICON_HAT $R ${V}${name,,}${ver:+ $ver}$R"
-  "$I3$ICON_CPU $R ${V}${kernel}$R"
-  "$I4$ICON_HOURGLASS $R ${V}${uptime}$R"
-  "$I5$ICON_WINDOW $R ${V}${XDG_SESSION_DESKTOP:-tty}${K} · ${V}${TERM_PROGRAM:-${TERM:-?}}$R"
-  "$I6$ICON_TERMINAL $R ${V}bash ${BASH_VERSION%%(*}$R"
-  "$I7$ICON_MEMORY $R ${V}${mu} ${K}/${V} ${mt} GiB$R"
+  "${A}${USER:-?}@${host}$R"
+  "${V}${name,,}${ver:+ $ver}$R"
+  "${V}${kernel}$R"
+  "${V}${uptime}$R"
+  "${V}${XDG_SESSION_DESKTOP:-tty}${K} · ${V}${TERM_PROGRAM:-${TERM:-?}}$R"
+  "${V}bash ${BASH_VERSION%%(*}$R"
   "${dots% }$R"
 )
 
@@ -374,7 +369,7 @@ if ((${#LOGO[@]})) && [[ -t 1 ]]; then
   shopt -s checkwinsize extglob; (:)
   w=0
   for i in "${INFO[@]}"; do
-    i=${i//$'\e'\[*([0-9;])m/}; ((${#i} + 1 > w)) && w=$((${#i} + 1))   # (+1: the icon is two wide)
+    i=${i//$'\e'\[*([0-9;])m/}; ((${#i} > w)) && w=${#i}
   done
   ((${COLUMNS:-0} > 0 && LOGO_W + 5 + w > COLUMNS)) && LOGO=()
 fi

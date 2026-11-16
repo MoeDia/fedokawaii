@@ -80,10 +80,11 @@ def text_png(font, parts, pad=0):
 
 
 def logo(sealed):
-    """The logo (art/logo.txt, tools/build-logo.py's dark inks) ×26 on the splash's 384 × 400 canvas: centred
-    across (338 wide, as the skull was), its foot on y 360. Unsealed, the seal's cell is the label's."""
-    rows = LOGO.grid()
-    x0, y0, x1, y1 = LOGO.bbox(rows)
+    """The logo (art/logo.txt, the chick penguin with its keyline: tools/build-logo.py's dark grid and inks) ×26
+    on the splash's 384 × 400 canvas: centred across, its foot on y 360. Unsealed, the beak and the feet are
+    the belly's ink: they take the accent once the boot is past the half."""
+    rows = LOGO.grid("dark")
+    x0, y0, x1, y1 = 0, 0, len(rows[0]), len(rows)
     ink = LOGO.INK["dark"]
     im = Image.new("RGBA", (384, 400), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -93,7 +94,7 @@ def logo(sealed):
             c = rows[y][x]
             if c == ".":
                 continue
-            c = "w" if c == "r" and not sealed else c
+            c = "w" if c == "o" and not sealed else c
             px, py = ox + (x - x0) * 26, oy + (y - y0) * 26
             d.rectangle([px, py, px + 25, py + 25], fill=rgb(ink[c]) + (255,))
     return im

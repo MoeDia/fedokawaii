@@ -123,7 +123,7 @@ def psf(glyphs):
     return bytes(data)
 
 
-CREST_COLS, CREST_ROWS = 21, 9    # (the console keeps 256 glyphs: the largest whose different tiles still fit)
+CREST_COLS, CREST_ROWS = 18, 10   # (the logo with its keyline, 9 × 10 cells, each two tiles wide and one high)
 
 
 FIRES = (("..#..", "..#..", ".##..", ".###.", "####.", "##.##", "#..##", "#.#.#", "#.#.#", ".###."),
@@ -172,18 +172,19 @@ def tanuki():
 
 
 def crest():
-    """The splash's logo as the console can hold it: art/logo.txt, each cell a 22 px square, centred across the tiles; the
-    label is the ground (it is near the ground's ink), the frame one picture, the red seal another (its own tiles,
-    drawn in the accent)."""
-    rows = LOGO.grid()
-    x0, y0, x1, y1 = LOGO.bbox(rows)
-    k = 22
+    """The logo as the console can hold it: art/logo.txt with its keyline (tools/build-logo.py's dark grid), each
+    cell a 28 px square — two tiles wide, one high, so no tile holds two inks. The body is the ground; the
+    keyline, the eyes and the belly one picture (the words' ink), the beak and the feet another (their own
+    tiles, drawn in the accent)."""
+    rows = LOGO.grid("dark")
+    x0, y0, x1, y1 = 0, 0, len(rows[0]), len(rows)
+    k = CELL_H
     w, h = CREST_COLS * CELL_W, CREST_ROWS * CELL_H
-    ox, oy = (w - (x1 - x0) * k) // 2, 0      # (on the tiles' top: the 10 px left over go under it, air over our name)
+    ox, oy = 0, 0
     ink, seal = Image.new("1", (w, h), 0), Image.new("1", (w, h), 0)
     for y in range(y0, y1):
         for x in range(x0, x1):
-            im = {"#": ink, "r": seal}.get(rows[y][x])
+            im = {"k": ink, "e": ink, "w": ink, "o": seal}.get(rows[y][x])
             if im:
                 px, py = ox + (x - x0) * k, oy + (y - y0) * k
                 ImageDraw.Draw(im).rectangle([px, py, px + k - 1, py + k - 1], fill=1)

@@ -41,7 +41,7 @@ session() {
   (cd "$HOME" && TERM=$term python3 -I "$REPO/tests/lib/pty_run.py" --cols "$COLS" --rows 30 --timeout 30 --each '\x1b]133;A' \
     "${a[@]}" -- bash -i >"$TMP/out" 2>&1)
 }
-# headers — each prompt's header line (from its OSC 133;A mark to the line's end), one per line
+# headers — each prompt (from its OSC 133;A mark to its sign's end), one per line
 headers() { python3 -I - "$TMP/out" <<'PY'
 import re, sys
 raw = open(sys.argv[1], "rb").read().decode("utf-8", "replace")
@@ -49,6 +49,7 @@ parts, out = raw.split("\x1b]133;A\x1b\\"), []
 seen = lambda t: len(re.sub(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x1b]*\x1b\\\\|[\x01\x02]", "", t))
 for prev, seg in zip(parts, parts[1:]):
     line = re.sub(r"\x1b\[[0-9;?]*[A-LN-Za-ln-z]", "", seg.split("\n")[0].rstrip("\r"))   # (cursor moves out, colours kept)
+    line = line.split("\x1b[0m ")[0] + ("\x1b[0m" if "\x1b[0m " in line else "")   # (the prompt alone: what is typed after it left out)
     # readline 8.3 draws the line again over itself as keys come (a carriage return, then the
     # prompt with its mark anew, on the same row): the same prompt, its fullest drawing kept
     if out and prev.endswith("\r"):
@@ -72,70 +73,71 @@ nth() { sed -n "$1p" <<<"$H"; }
 home
 session foot true '(exit 3)' '' '__kawa_t0=$((__kawa_t0 - 4200000))' '__kawa_t0=$((__kawa_t0 - 125000000))' 'sleep 0'
 H=$(headers)
-# (each prompt's first line as it reads, the colours dropped)
+# (each prompt as it reads, the colours dropped)
 P() { plain "$1"; }
-# (S109.4: two lines — the folder in the terminal's own ink, "on" and the counts muted (21), the
-# branch bold in the words' accent (26), a failure's code in it too; the symbol in the accent
-# (16) on the second line, one cell; the gold corner ┌ over └ (the palette's yellow) in each row's first cell)
-Q=$'\e[39m' A=$'\e[38;5;26m' M=$'\e[38;5;21m' O=$'\e[0m'
-G=$'\e[33m'
-SYM="$G└ "$'\e[38;5;16m'"$ICON_PROMPT_USER"$'\e[0m '
-case_ "foot: a new window's prompt — the corner's room, the folder in the quiet ink; then the small \$ in the accent after the corner's lower half; no image, no cursor moved"
+# (the design of 16 Nov 2026: one line — the folder muted (21), the branch faint (22), a failure's code in
+# the words' accent (26), then the sign in the accent (16), one cell, and what you type)
+A=$'\e[38;5;26m' M=$'\e[38;5;21m' F=$'\e[38;5;22m' O=$'\e[0m'
+S=$ICON_PROMPT_USER
+SYM=$'\e[38;5;16m'"$S"$'\e[0m '
+case_ "foot: a new window's prompt — one line: the folder in the muted ink, then the \$ in the accent; no corner, nothing above it, no image, no cursor moved"
 eq "$(wc -l <<<"$H")" 7 "seven prompts: $(plain "$H")"
-eq "$(P "$(nth 1)")" "┌ ~"
-has "$(nth 1)" "$G┌ $Q~$O"
+eq "$(P "$(nth 1)")" "~ $S"
+has "$(nth 1)" "$M~ "$'\e[38;5;16m'"$S$O"
 lacks "$(cat "$TMP/out")" $'\eP'; lacks "$(cat "$TMP/out")" $'\e7'
-eq "$(grep -cF -- "$SYM" "$TMP/out")" 7 "the symbol and the corner at each prompt"
+lacks "$(cat "$TMP/out")" "┌"; lacks "$(cat "$TMP/out")" "└"
+eq "$(grep -cF -- "$SYM" "$TMP/out")" 7 "the sign at each prompt"
 case_ "foot: after a success the same; no ✓, no code"
-eq "$(P "$(nth 2)")" "┌ ~"; lacks "$(cat "$TMP/out")" "$ICON_CHECK"
+eq "$(P "$(nth 2)")" "~ $S"; lacks "$(cat "$TMP/out")" "$ICON_CHECK"
 case_ "foot: after a failure the code in the accent; foot told the status (OSC 133;D)"
-eq "$(P "$(nth 3)")" "┌ ~  3"
-has "$(nth 3)" "$G┌ $Q~  ${A}3$O"
+eq "$(P "$(nth 3)")" "~ 3 $S"
+has "$(nth 3)" "$M~ ${A}3 "$'\e[38;5;16m'"$S$O"
 has "$(cat "$TMP/out")" $'\e]133;D;3\e\\'
 case_ "foot: Enter on an empty line ran nothing: the result before it stands"
-eq "$(P "$(nth 4)")" "┌ ~  3"
-case_ "foot: a command of 3 s or more: the time it took, muted; 10 s or more: a notice too"
-eq "$(P "$(nth 5)")" "┌ ~  4.2s"
-has "$(nth 5)" "$Q~$M  4.2s$O"
-has "$(nth 6)" "$Q~$M  2m05s$O"
+eq "$(P "$(nth 4)")" "~ 3 $S"
+case_ "foot: a long command: no time in the line; 10 s or more: a notice"
+eq "$(P "$(nth 5)")" "~ $S"
+eq "$(P "$(nth 6)")" "~ $S"
 has "$(cat "$TMP/out")" $'\e]777;notify;done in 2m05s;'
 lacks "$(cat "$TMP/out")" "done in 4.2s"
-case_ "foot: a quick command: no time"
-eq "$(P "$(nth 7)")" "┌ ~"
+case_ "foot: a quick command: the same line"
+eq "$(P "$(nth 7)")" "~ $S"
 case_ "foot: the theme's inks only — no background anywhere in the line, no old head, no seal or slip, no skull or ›"
 lacks "$H" $'\e[48;5;'; lacks "$H" "49m"
 for n in HEAD_BLOODY HEAD_LIGHTY CAP_SEAL_START CAP_SLIP_END; do lacks "$(cat "$REPO/configs/home/.config/fedokawaii/icons.sh")" "ICON_$n="; done
 lacks "$(cat "$TMP/out")" "$ICON_SKULL"; lacks "$(cat "$TMP/out")" "$ICON_CHEVRON_RIGHT"
-eq "$(grep -o $'\e\\[38;5;[0-9]*m' <<<"$H" | sort -u | wc -l)" 2 "two inks besides the terminal's own (no git here: the code's, the time's)"; has "$H" "$A"; has "$H" "$M"; has "$H" "$Q"
-case_ "foot: two short lines — no heading over them, nothing padded, no clock, no rule"
+eq "$(grep -o $'\e\\[38;5;[0-9]*m' <<<"$H" | sort -u | wc -l)" 3 "three inks (no git here: the folder's, the code's, the sign's)"; has "$H" "$A"; has "$H" "$M"
+case_ "foot: one short line — no heading over it, nothing padded, no clock, no rule"
 eq "$(grep -c $'\e]133;A' "$TMP/out")" 7 "one mark a prompt"
-for i in 1 2 3 4 5 6 7; do h=$(P "$(nth "$i")"); (($(width "$h") < 24)) && _ok || _no "prompt $i: [$h]"; done
+for i in 1 2 3 4 5 6 7; do h=$(P "$(nth "$i")"); (($(width "$h") < 8)) && _ok || _no "prompt $i: [$h]"; done
 lacks "$(plain "$H")" "─"; lacks "$(plain "$H")" "╌"
 lacks "$(grep -v '^ *#' "$REPO/configs/home/.bashrc.d/fedokawaii.sh")" "\$(date" "no date started at each prompt"
 lacks "$(cat "$TMP/out")" "❯"
 
-case_ "foot, in a git repository and a folder named in Japanese: the folder above and the folder, \"on\" and the branch, the counts (+staged ~changed ?untracked)"
-home; mkdir -p "$HOME/repo/sub" "$HOME/日本語のフォルダ"
+case_ "foot, in a git repository and a folder named in Japanese: the folder's own name, the branch in the faint ink, a * while anything waits"
+home; mkdir -p "$HOME/repo/sub" "$HOME/日本語のフォルダ" "$HOME/clean"
 git -C "$HOME/repo" init -q -b main; echo a >"$HOME/repo/a"; git -C "$HOME/repo" add a
-session foot 'cd ~/repo' 'echo b >b' 'cd sub' 'cd ~/日本語のフォルダ'
+git -C "$HOME/clean" init -q -b trunk
+session foot 'cd ~/repo' 'echo b >b' 'cd sub' 'cd ~/日本語のフォルダ' 'cd ~/clean'
 H=$(headers)
-eq "$(P "$(nth 2)")" "┌ repo  on main +1" "a file staged"
-has "$(nth 2)" "$G┌ $Q""repo  $M""on "$'\e[1;38;5;26m'"main$O $M+1$O"
-eq "$(P "$(nth 3)")" "┌ repo  on main +1 ?1" "and one untracked"
-eq "$(P "$(nth 4)")" "┌ repo/sub  on main +1 ?1" "the folder and the one above it"
-eq "$(P "$(nth 5)")" "┌ 日本語のフォルダ"
+eq "$(P "$(nth 2)")" "repo main* $S" "a file staged"
+has "$(nth 2)" "$M""repo $F""main* "$'\e[38;5;16m'"$S$O"
+eq "$(P "$(nth 3)")" "repo main* $S" "and one untracked: the same mark"
+eq "$(P "$(nth 4)")" "sub main* $S" "the folder alone, not the one above it"
+eq "$(P "$(nth 5)")" "日本語のフォルダ $S"
+eq "$(P "$(nth 6)")" "clean trunk $S" "nothing waits: no mark"
 
 # ── the prompt on the text consoles ──────────────────────────────────────────
-case_ "a text console (TERM=linux): plain words — no corner, \$ in red, red for a failure's code, the rest one quiet white"
+case_ "a text console (TERM=linux): plain words — \$ in red, red for a failure's code, the rest one quiet white"
 home
 session linux true '(exit 2)'
 H=$(headers)
 lacks "$(cat "$TMP/out")" $'\xf3\xbe'; lacks "$(cat "$TMP/out")" $'\eP'
-eq "$(plain "$(nth 2)")" "~"; has "$(nth 2)" $'\e[37m~\e[0m'; lacks "$(cat "$TMP/out")" $'\e[32m'; lacks "$(cat "$TMP/out")" $'\e[33m'
-eq "$(plain "$(nth 3)")" "~  2"; has "$(nth 3)" $'\e[37m~  \e[31m2\e[0m'
+eq "$(plain "$(nth 2)")" "~ \$"; has "$(nth 2)" $'\e[37m~ \e[31m$\e[0m'; lacks "$(cat "$TMP/out")" $'\e[32m'; lacks "$(cat "$TMP/out")" $'\e[33m'
+eq "$(plain "$(nth 3)")" "~ 2 \$"; has "$(nth 3)" $'\e[37m~ \e[31m2 \e[31m$\e[0m'
 has "$(cat "$TMP/out")" $'\e[31m$\e[0m exit'
 
-case_ "Agents (herdr inside foot: TERM xterm-256color, HERDR_ENV set): the same prompt: the small \$, the corner, foot's inks"
+case_ "Agents (herdr inside foot: TERM xterm-256color, HERDR_ENV set): the same prompt: the drawn \$, foot's inks"
 home
 HERDR_ENV=1 session xterm-256color true; H=$(headers)
 has "$(cat "$TMP/out")" "$ICON_PROMPT_USER"; lacks "$(cat "$TMP/out")" $'\e[31m$'; lacks "$(cat "$TMP/out")" $'\eP'
