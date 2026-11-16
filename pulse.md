@@ -3,7 +3,7 @@ READY TO TRY: 1. THE BAR (v8, S169) is on the desktop now as a trial: look at th
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 02:00 Dubai
+# Round 29 pulse, Tue 17 Nov 02:05 Dubai
 
 Plan: 51 done, 1 now, 1 owner, 66 todo
 
@@ -89,6 +89,7 @@ Plan: 51 done, 1 now, 1 owner, 66 todo
 ## Last commits
 
 ```
+fa7b9b52 Tue 02:04 the bar's tests follow it: the arrow, the boxes, one ink, 6 px, the clock's still colons; the report and the regress rows
 34fd70f7 Tue 01:45 the bar of the approved design (S166, v8): bare on the wallpaper in the one face, 23 rows; the old bar's pictures gone; S168 to S170 in the plan
 860babb4 Tue 00:02 r29: the bar's row: where the v8 build stands (live as a trial, the tree uncommitted)
 abc6d4bd Mon 23:39 r29: S154 to S167 in the plan (the approved design, rows v00 to vk); the undo: tag pre-v6-trial
@@ -103,7 +104,6 @@ fc22f61f Mon 16:41 r29: times as read
 4f89f04d Mon 14:54 r29: i15 now: what the next sitting reads and does
 005f6357 Mon 14:52 r29: S148 done (his claude default, outside the tree); ~/.claude on the never-touch list
 1705ec65 Mon 14:50 dwl: a dissolve's cell comes over its own step: the unlock in 70 pictures, not sixteen jumps (S114.6)
-f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what to read is on the row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
