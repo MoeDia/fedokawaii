@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""tools/measure-shots.py DIR [ID…] — the surfaces of docs/surfaces.tsv measured on their shots (tools/surface-shots.sh's
+DIR: ID-dark.png, ID-light.png, with desktop-*.png): for each thing that floats over the desktop, its box, how far its
+middle is from the screen's (a centred one: 0), and the air between its frame and its ink on the four sides (S131:
+equal on opposite sides, on the scale of 4). One line a surface and theme; a line starting FAIL names what is off.
+Exit 1 with any FAIL."""
+import csv
+import pathlib
+import sys
+
+from PIL import Image, ImageChops
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIMS = {"power"}     # (lays a shade over the whole screen: its box is not readable from a difference)
+ANCHORED = {"quick", "quick-sound", "calendar", "notice", "file", "shrink", "osd-volume", "osd-brightness"}   # (hung under the bar or at an edge: not centred)
+FRAME = 8            # the frame's own band inside the box (rods, hairline, fittings): not ink
+
+
+def box_of(im, base):
+    d = ImageChops.difference(im, base).crop((0, 34, im.width, im.height)).point(lambda v: 255 if v > 40 else 0)
+    b = d.getbbox()
+    return None if not b else (b[0], b[1] + 34, b[2], b[3] + 34)
+
+
+def air(im, box):
+    """the ground inside the box (its commonest colour) and the first ink from each side, past the frame's band"""
+    x0, y0, x1, y1 = box[0] + FRAME, box[1] + FRAME, box[2] - FRAME, box[3] - FRAME
+    inner = im.crop((x0, y0, x1, y1))
+    ground = max(inner.getcolors(inner.width * inner.height), key=lambda c: c[0])[1]
+    ink = ImageChops.difference(inner, Image.new("RGB", inner.size, ground)).point(lambda v: 255 if v > 48 else 0).getbbox()
+    if not ink:
+        return None
+    return ink[0] + FRAME, inner.width - ink[2] + FRAME, ink[1] + FRAME, inner.height - ink[3] + FRAME
+
+
+def main():
+    d = pathlib.Path(sys.argv[1])
+    only = set(sys.argv[2:])
+    bad = 0
+    for th in ("dark", "light"):
+        base = Image.open(d / f"desktop-{th}.png").convert("RGB")
+        for r in csv.reader(open(ROOT / "docs/surfaces.tsv", encoding="utf-8"), delimiter="\t"):
+            sid = r[0]
+            f = d / f"{sid}-{th}.png"
+            if sid in ("id", "desktop") or sid in DIMS or r[3] == "-" or (only and sid not in only) or not f.exists():
+                continue
+            im = Image.open(f).convert("RGB")
+            b = box_of(im, base)
+            if not b:
+                print(f"FAIL {sid} {th}: nothing on the shot")
+                bad += 1
+                continue
+            w, h = b[2] - b[0], b[3] - b[1]
+            if w > im.width * 0.9:
+                continue                       # (a tiled window: the terminal's own checks)
+            off = (b[0] + b[2]) / 2 - im.width / 2
+            a = air(im, b)
+            notes = []
+            if sid not in ANCHORED and abs(off) > 1:
+                notes.append(f"its middle {off:+.1f} px from the screen's")
+            if a and abs(a[0] - a[1]) > 12:
+                notes.append(f"air left {a[0]} against right {a[1]}")
+            line = f"{sid} {th}: {w}x{h} at {b[0]},{b[1]} middle {off:+.1f} air L{a[0]} R{a[1]} T{a[2]} B{a[3]}" if a else f"{sid} {th}: {w}x{h} at {b[0]},{b[1]}"
+            if notes:
+                bad += 1
+                line = "FAIL " + line + " — " + "; ".join(notes)
+            print(line)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
