@@ -3,7 +3,7 @@ READY TO TRY (Tue 03:10): 1. THE BAR and the default wallpapers: the top of the 
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 03:45 Dubai
+# Round 29 pulse, Tue 17 Nov 03:50 Dubai
 
 Plan: 53 done, 1 now, 1 owner, 65 todo
 
@@ -91,6 +91,7 @@ Plan: 53 done, 1 now, 1 owner, 65 todo
 ## Last commits
 
 ```
+664e174c Tue 03:47 the terminal's face: JetBrains Mono Nerd Font v3.5.1, pinned (S157.2); its cell 10 × 20: the icons' cells, the keycaps, fetch's logo in full blocks; UDEV Gothic NF goes
 1e6be31a Tue 03:11 the splash's words for the penguin; the plan: the bar done, the prompt and logo applied, the terminal font's facts and what its cell changes
 79dd93ee Tue 03:06 the prompt on one line with the approved sign; the logo is the chick penguin (icon set, boot menu, splash, crest, fetch); fetch in plain words
 aec0039e Tue 02:51 the theme switch draws the sky's sign anew (its accent is the mood's); the bar's row: applied, shots in both themes
@@ -105,7 +106,6 @@ fc22f61f Mon 16:41 r29: times as read
 7972bb8e Mon 16:19 r29: S153 in the plan (the feature list, at the end)
 67443fda Mon 16:18 r29: i05: the function sweep is running; what to read is on the row
 4dd4f446 Mon 16:02 r29: i15 done, i05 now
-049f8231 Mon 16:00 boot menu: GRUB's terminal takes the whole screen: no black box over the menu once an entry is picked (S114.15)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
