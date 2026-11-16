@@ -4,12 +4,11 @@ READY TO TRY: 1. THE BAR (v8, S169) is on the desktop now as a trial: look at th
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 01:40 Dubai
+# Round 29 pulse, Tue 17 Nov 01:45 Dubai
 
-Plan: 50 done, 1 now, 2 owner, 65 todo
+Plan: 50 done, 1 now, 1 owner, 67 todo
 
-- **now** va: S166 (approved 16 Nov 23:05), S165.3a: THE BAR as v7-spec: 24 px, bare on the wallpaper, own 11-row face with a 2 px keyline, three 9x9 workspace boxes, centre date | time AM/PM | weather, right layout | memory | volume | arrow; accent vermilion (S157.1); no launcher icon, no lantern, no scroll (S154.2, 3); transient modules keep their place; live, TRY NOW line; S163.3: contrast over the whole pack, 7:1, numbers here (IN WORK, usage limit hit Tue 00:01. S168 and S169 read (v8-spec replaces v7; defaults road-dusk-pines / sketch-street; NOT yet marked in the inbox or the plan: do that first). Built to v8 and LIVE on his desktop by hand copies (waybar runs as unit r29-waybar-*, not under the session's keep): 23 rows, capitals on 6-16, boxes from x 8, arrow ends x 1911, windows' tops y 23, measured on a grim shot. UNCOMMITTED in the tree: art/face.txt, art/icons-bar.txt, SumiBar.ttf, build-icons.py, build-themes.py (old bar pictures gone), waybar config and style, kawa-bar/-timer/-weather/-volume/-nowplaying/-downloads/-dwlstatus, theme.sh retires, 60-fedokawaii-pixel.conf, design-system §8, tests bargaps/palette/generated/design_doc. NEXT: 1. bash tests/run.sh static until green, then tests/session/test_bar.sh, tests/status/test_weather.sh, report rows (BAR-11), tools/regress/README rows (lantern s109d); 2. commit, fedokawaii apply, restart waybar under keep; 3. the wallpaper strip (v8-spec 3: top 23 rows 80 % to the ground, rows 23-30 dithered, cached, in kawa-wallpaper) and the contrast run over the pack; 4. light theme shot; kawa-nowplaying wings and layout/title files are dead code now.)
-- **owner** ve: S166.5: the default wallpaper: HIS pick from the numbered pack; nothing changes until a numbered block names it
+- **now** va: S166 (approved 16 Nov 23:05), S165.3a: THE BAR as v7-spec: 24 px, bare on the wallpaper, own 11-row face with a 2 px keyline, three 9x9 workspace boxes, centre date | time AM/PM | weather, right layout | memory | volume | arrow; accent vermilion (S157.1); no launcher icon, no lantern, no scroll (S154.2, 3); transient modules keep their place; live, TRY NOW line; S163.3: contrast over the whole pack, 7:1, numbers here (Tue 01:45: the v8 bar (S169) committed with the static area green; live on his desktop as a trial (measured: 23 rows, capitals 6-16, boxes from x 8, arrow ends x 1911, windows' tops y 23). STILL RED, next: tests/session/test_bar.sh (launcher, lantern, layout items gone; the arrow), tests/status/test_weather.sh (6 px, accent, no air), then test_dwlstatus, test_volume, test_downloads, test_nowplaying, test_clicks, report rows (BAR-11), regress README rows of the old bar; then apply; the wallpaper strip (v8-spec 3) in kawa-wallpaper and the contrast run over the pack; the light shot. Dead now: kawa-nowplaying's wings, dwlstatus's layout/title files (row c0e).)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
@@ -90,6 +89,7 @@ Plan: 50 done, 1 now, 2 owner, 65 todo
 ## Last commits
 
 ```
+34fd70f7 Tue 01:45 the bar of the approved design (S166, v8): bare on the wallpaper in the one face, 23 rows; the old bar's pictures gone; S168 to S170 in the plan
 860babb4 Tue 00:02 r29: the bar's row: where the v8 build stands (live as a trial, the tree uncommitted)
 abc6d4bd Mon 23:39 r29: S154 to S167 in the plan (the approved design, rows v00 to vk); the undo: tag pre-v6-trial
 efe1e601 Mon 16:59 tools: measure-shots.py, a first version (box, centring, air on four sides); a sweep and a measure are running
@@ -104,7 +104,6 @@ fc22f61f Mon 16:41 r29: times as read
 005f6357 Mon 14:52 r29: S148 done (his claude default, outside the tree); ~/.claude on the never-touch list
 1705ec65 Mon 14:50 dwl: a dissolve's cell comes over its own step: the unlock in 70 pictures, not sixteen jumps (S114.6)
 f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what to read is on the row
-31aba8fb Mon 14:39 launcher: hung by its top so the field never moves; its test follows the row ink (S141)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
