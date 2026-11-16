@@ -5,7 +5,7 @@
 #            python3 with warnings as errors, and each module they import loaded with
 #            DeprecationWarning as an error — a fresh interpreter a module
 #   fonts    our families as fontconfig answers them (configs/setup/60-fedokawaii-pixel.conf, the home's
-#            fonts.conf): Sumi UI and the icons themselves, Sumi Term and monospace → UDEV Gothic NF,
+#            fonts.conf): Sumi UI and the icons themselves, Sumi Term and monospace → JetBrainsMono Nerd Font,
 #            sans-serif → Noto Sans; Sumi UI drawn without smoothing
 #   tty1     no kmscon on tty1 (setup resumes on tty1: its autologin is a getty's)
 #   prowlarr started as a search in Torrents starts it (on demand: no [Install]), its /ping answering
@@ -73,7 +73,7 @@ else say red "python: $v — $(sed -n 2p "$out/python.txt") ($out/python.txt)"; 
 
 # fonts — as dia, after the theme put them in
 run 'for q in "Sumi UI" "Sumi Icons" "Sumi Icons Term" "Sumi Term" monospace sans-serif; do printf "%s\t%s\n" "$q" "$(fc-match -f "%{family[0]}" "$q")"; done; printf "aa\t%s\n" "$(fc-match -f "%{antialias}" "Sumi UI:pixelsize=14")"' >"$out/fonts.txt" 2>&1
-want=$'Sumi UI\tSumi UI\nSumi Icons\tSumi Icons\nSumi Icons Term\tSumi Icons Term\nSumi Term\tUDEV Gothic NF\nmonospace\tUDEV Gothic NF\nsans-serif\tNoto Sans\naa\tFalse'
+want=$'Sumi UI\tSumi UI\nSumi Icons\tSumi Icons\nSumi Icons Term\tSumi Icons Term\nSumi Term\tJetBrainsMono Nerd Font\nmonospace\tJetBrainsMono Nerd Font\nsans-serif\tNoto Sans\naa\tFalse'
 if [[ $(cat "$out/fonts.txt") == "$want" ]]; then say ok "fonts: every family as ours say (Sumi UI unsmoothed)"
 else say red "fonts: $(diff <(printf '%s\n' "$want") "$out/fonts.txt" | grep '^>' | tr '\n' ' ')"; fi
 

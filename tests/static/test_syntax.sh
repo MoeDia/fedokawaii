@@ -155,9 +155,9 @@ if v=$(real desktop-file-validate); then
   done
 else skipped "desktop-file-validate is not installed (the spec's rules above still ran)"; fi
 
-case_ "the mixer's marks (wiremix's one-cell slots) are one cell in the terminal's face (Sumi Term: UDEV Gothic NF, 8 px at 16) — or a half block foot draws itself"
+case_ "the mixer's marks (wiremix's one-cell slots) are one cell in the terminal's face (Sumi Term: JetBrains Mono Nerd Font, 9.6 px at 16: foot's 10 px cell) — or a half block foot draws itself"
 f=$(fc-match -f '%{file}' 'Sumi Term' 2>/dev/null)
-if [[ $f == *UDEVGothicNF* ]]; then
+if [[ $f == *JetBrainsMonoNerdFont* ]]; then
   for m in dark light; do
     t=$REPO/configs/home/.config/fedokawaii/themes/$m/wiremix.toml
     grep -q '^char_set = "fedokawaii"$' "$t" && _ok || _no "$m: no char_set of ours"
@@ -167,20 +167,20 @@ from PIL import ImageFont
 F = ImageFont.truetype(sys.argv[1], 16)
 for k, v in re.findall(r'^(default_device|default_stream|list_more|dropdown_more|help_more) = "(.*)"$', open(sys.argv[2]).read(), re.M):
     for ch in v:
-        if not 0x2580 <= ord(ch) <= 0x259F and F.getlength(ch) != 8:
+        if not 0x2580 <= ord(ch) <= 0x259F and F.getlength(ch) != 9.6:
             print(k, ch, F.getlength(ch))
 PY
 )
     eq "$out" "" "$m: every mark one cell"
   done
 else skipped "the terminal's face is not installed here (fc-match 'Sumi Term': ${f:-none}) — fedokawaii repair puts it in"; fi
-case_ "Sumi Term (UDEV Gothic NF, installed as it comes): what a terminal gives one cell is drawn in one cell (8 px at 16), a wide letter in two"
-if [[ $f == *UDEVGothicNF* ]]; then
+case_ "Sumi Term (JetBrains Mono Nerd Font, installed as it comes): what a terminal gives one cell is drawn in one cell (9.6 px at 16: foot's 10 px cell)"
+if [[ $f == *JetBrainsMonoNerdFont* ]]; then
   out=$(python3 -I - "$f" <<'PY'
 import sys
 from PIL import ImageFont
 F = ImageFont.truetype(sys.argv[1], 16)
-for ch, w in (("a", 8), ("@", 8), ("↑", 8), ("▼", 8), ("—", 8), ("─", 8), ("·", 8), ("設", 16), ("ア", 16), ("鍵", 16)):
+for ch, w in (("a", 9.6), ("@", 9.6), ("↑", 9.6), ("▼", 9.6), ("—", 9.6), ("─", 9.6), ("·", 9.6)):
     if F.getlength(ch) != w:
         print(ch, F.getlength(ch))
 PY

@@ -129,39 +129,30 @@ EOF
 has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same twelve (logo among them)"
 eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 12 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
 case_ "each picture drawn: 8 lines of 20 cells, two pixels per cell in 24-bit colour"
-eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 8 "logo: 8 lines in foot (square pixels)"
+eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 10 "logo: 10 lines in foot (square pixels)"
 eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(TERM=xterm COLORTERM=truecolor F logo)")" 10 "logo: 10 lines of half blocks in another terminal"
 for n in inventory skull neko daruma pc fuji onigiri chochin cassette kitsune ramen; do
   out=$(F "$n")
   eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$out")" 8 "$n"
   lacks "$out" "38;2;;" "$n: a colour missing"
 done
-case_ "the logo in foot: art/logo.txt in its keyline 16× with square pixels (S114.13) — 8 lines of 18 cells, each a glyph that fills the cell's upper or lower 4, 8, 12 or 16 rows; the facts beside lines 1-7"
-# the cells back to pixels, four rows of the screen to a unit (a cell: five units; a logo pixel: four by four)
+case_ "the logo in foot: art/logo.txt in its keyline 20× with square pixels (S114.13) — 10 lines of 18 cells, a logo pixel two cells of one line (the cell is 10 × 20), full blocks; the facts beside it"
+# the cells back to pixels: two cells a logo pixel, a line a row
 logo_px() { python3 -I -c 'import re, sys
 pal = dict((tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)), k) for k, v in (kv.split("=") for kv in sys.argv[1].split()))
-names = dict(l.strip().split("=", 1) for l in open(sys.argv[2]) if l.startswith("ICON_LOGO_") and "_BAR" not in l.split("=")[0])
-glyph = {}
-for n, v in names.items():
-    ch = eval("b\"" + v[2:-1] + "\"").decode()
-    glyph[ch] = (n[10:13].lower(), int(n[13:]))
-units = []
-for line in sys.stdin.read().split("\n")[1:9]:
-    cols = []
+rows = []
+for line in sys.stdin.read().split("\n")[1:11]:
+    cells = ""
     for m in re.finditer(r"\x1b\[([0-9;]*)m(.)(.)?", line[2:]):
+        if len(cells) >= 18: break
         n = [int(x) for x in m.group(1).split(";") if x]
         fg = pal.get(tuple(n[n.index(38) + 2:n.index(38) + 5])) if 38 in n else None
-        bg = pal.get(tuple(n[n.index(48) + 2:n.index(48) + 5])) if 48 in n else "."
-        if len(cols) >= 18: break
         for ch in (m.group(2), m.group(3)):
-            if ch == " ": cols.append("." * 5)
-            elif ch == "█": cols.append(fg * 5)
-            elif glyph[ch][0] == "top": cols.append(fg * (glyph[ch][1] // 4) + bg * (5 - glyph[ch][1] // 4))
-            else: cols.append("." * (5 - glyph[ch][1] // 4) + fg * (glyph[ch][1] // 4))
-    assert len(cols) == 18, len(cols)
-    units += ["".join(c[u] for c in cols) for u in range(5)]
-print("\n".join(units[r * 4][::2] for r in range(10)))
-print(all(units[r * 4 + k] == units[r * 4] for r in range(10) for k in range(4)) and all(u[0::2] == u[1::2] for u in units) and len(units) == 40)' "$1" "$REPO/configs/home/.config/fedokawaii/icons.sh"; }
+            cells += "." if ch == " " else fg if ch == "█" else "?"
+    assert len(cells) == 18, len(cells)
+    rows.append(cells)
+print("\n".join(r[::2] for r in rows))
+print(len(rows) == 10 and all(r[0::2] == r[1::2] for r in rows))' "$1"; }
 # (the figure in a cell of air; on the dark theme that air beside it is the keyline: tools/build-logo.py's grid)
 grid_of() { python3 -I -B -c 'import importlib.util, sys
 sp = importlib.util.spec_from_file_location("bl", sys.argv[1]); bl = importlib.util.module_from_spec(sp); sp.loader.exec_module(bl)
@@ -175,11 +166,11 @@ ln -sfn "$HOME/.config/fedokawaii/themes/light" "$HOME/.config/fedokawaii/curren
 eq "$(F | logo_px "$LIGHT_INK" | same_ink)" "$(grid_of light | same_ink)" "light: no keyline"
 ln -sfn "$HOME/.config/fedokawaii/themes/dark" "$HOME/.config/fedokawaii/current"
 eq "$(F | logo_px "$DARK_INK" | same_ink)" "$(grid_of dark | same_ink)" "dark"
-out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 8
-eq "$(sed -n '2p;8p' <<<"$out" | grep -c '@\|●')" 2 "the facts on the logo's lines 1 to 7"
+out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 10
+eq "$(sed -n '3p;9p' <<<"$out" | grep -c '@\|●')" 2 "the facts in the logo's middle: its lines 2 to 8"
 case_ "no name: the logo; random: one of the twelve, every time (30 runs)"
 eq "$(F)" "$(F logo)" "no name: the logo"
-bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 9 ]] || bad=$((bad + 1)); done
+bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 10 ]] || bad=$((bad + 1)); done
 eq "$bad" 0
 
 case_ "misuse and help"

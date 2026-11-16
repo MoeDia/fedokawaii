@@ -57,7 +57,7 @@ done
 case_ "zathurarc: r reloads (the guide's §16.1), Ctrl+r recolours, the font is the terminal's (Sumi Term, 16 px — the legibility floor is 14: 10 pt was 13.3 px, a password typed in a corner)"
 has "$(cat "$Z")" $'map r reload'; has "$(cat "$Z")" $'map <C-r> recolor'
 has "$(cat "$Z")" 'set font "Sumi Term 12"'
-has "$(cat "$REPO/configs/home/.config/fontconfig/fonts.conf")" "<family>UDEV Gothic NF</family>"
+has "$(cat "$REPO/configs/home/.config/fontconfig/fonts.conf")" "<family>JetBrainsMono Nerd Font</family>"
 if command -v zathura >/dev/null; then
   case_ "zathurarc: every option it sets is one this zathura knows (its binary, and girara's for the window's)"
   zbin=("$(command -v zathura)"); while read -r l; do zbin+=("$l"); done < <(ldd "${zbin[0]}" 2>/dev/null | grep -o '/[^ ]*girara[^ ]*')

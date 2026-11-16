@@ -96,13 +96,13 @@ class Term:
         self.poke()
 
     def size(self):
-        """columns, rows, a cell's width and height in pixels (8 × 20 where the terminal does not say)"""
+        """columns, rows, a cell's width and height in pixels (10 × 20 where the terminal does not say)"""
         try:
             rows, cols, xp, yp = struct.unpack('HHHH', fcntl.ioctl(self.out, termios.TIOCGWINSZ, b'\0' * 8))
         except OSError:
             rows, cols, xp, yp = 24, 80, 0, 0
         rows, cols = max(rows, 1), max(cols, 1)
-        cw, ch = (xp // cols, yp // rows) if xp and yp else (8, 20)
+        cw, ch = (xp // cols, yp // rows) if xp and yp else (10, 20)
         return cols, rows, max(cw, 1), max(ch, 1)
 
     # ── output ───────────────────────────────────────────────────────────────

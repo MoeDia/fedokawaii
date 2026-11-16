@@ -7,8 +7,8 @@ other one-cell characters (Greek, Cyrillic, the rarer signs) are Cozette 1.30.0'
 (Copyright (c) 2020, Ines <ines@moonwit.ch> — MIT License). Sumi UI is under the MIT License
 below, as Cozette is.
 
-(The terminal's face, Sumi Term, is UDEV Gothic NF, installed as it comes from its own
-release — github.com/yuru7/udev-gothic, SIL Open Font License 1.1 — by lib/upstream.sh.)
+(The terminal's face, Sumi Term, is JetBrains Mono Nerd Font, installed as it comes from the Nerd Fonts
+project's own release — github.com/ryanoasis/nerd-fonts, SIL Open Font License 1.1 — by lib/upstream.sh.)
 
 -----------------------------------------------------------
 MIT License

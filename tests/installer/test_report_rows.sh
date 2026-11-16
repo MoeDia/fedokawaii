@@ -243,8 +243,8 @@ F=$TMP/faces; mkdir -p "$F"; sed -i "s|^FACES_DIR=.*|FACES_DIR=$F|" "$TMP/tk/lib
 while IFS='|' read -r f sum; do printf 'face %s\n' "$f" >"$F/$f"; sed -i "s/$sum/$(sha256sum "$F/$f" | cut -d' ' -f1)/" "$TMP/tk/lib/upstream.sh"
 done < <(. "$REPO/lib/upstream.sh"; printf '%s\n' "${TERM_FACE_FILES[@]}")
 run "FONT-17 the terminal's face at its pin"; eq "$RC" 0 "$OUT"
-printf x >>"$F/UDEVGothicNF-Bold.ttf"; run "FONT-17 the terminal's face at its pin"; eq "$RC" 1 "a file changed"
-printf 'face %s\n' UDEVGothicNF-Bold.ttf >"$F/UDEVGothicNF-Bold.ttf"; mkdir -p "$HOME/.local/share/fonts/JetBrainsMonoNerd"
+printf x >>"$F/JetBrainsMonoNerdFont-Bold.ttf"; run "FONT-17 the terminal's face at its pin"; eq "$RC" 1 "a file changed"
+printf 'face %s\n' JetBrainsMonoNerdFont-Bold.ttf >"$F/JetBrainsMonoNerdFont-Bold.ttf"; mkdir -p "$HOME/.local/share/fonts/JetBrainsMonoNerd"
 run "FONT-17 the terminal's face at its pin"; eq "$RC" 1 "the Nerd Font before it still there"; rm -rf "$HOME/.local/share/fonts/JetBrainsMonoNerd"
 run "UPK-22 the timing harness is the toolkit's and runs"; eq "$RC" 0 "$OUT"
 
@@ -332,9 +332,9 @@ case_ "DWL-08: a screen with no adaptive sync has nothing to follow (a VM's, dwl
 mkdir -p "$HOME/.cache"; echo 'vrr: Virtual-1 has no adaptive sync' >"$HOME/.cache/dwl.log"
 run "DWL-08 FreeSync: a round trip"; eq "$RC" 0 "$OUT"; has "$OUT" "no adaptive sync"; rm -f "$HOME/.cache/dwl.log"
 
-case_ "KEY-11 and FONT-02: the rows follow the desktop (the warm system window; Sumi Term the alias of UDEV Gothic NF)"
+case_ "KEY-11 and FONT-02: the rows follow the desktop (the warm system window; Sumi Term the alias of JetBrainsMono Nerd Font)"
 has "$(row "KEY-11 Super+U is the system menu")" 'warm'
-has "$(row "FONT-02 the dot faces are crisp")" 'UDEV Gothic NF'
+has "$(row "FONT-02 the dot faces are crisp")" 'JetBrainsMono Nerd Font'
 
 case_ "FETCH-01: the shell asked on a terminal of its own (python's pty: no util-linux-script on a Server install) — never stopped, never without a terminal"
 mkdir -p "$HOME/.local/share/blesh"

@@ -104,14 +104,14 @@ built_term-face() {   # §2: Sumi Term as the doc's table gives it — in foot, 
   local row px cell line
   row=$(grep -E '^\| \*\*Sumi Term\*\* \|' "$DOC")
   px=$(awk -F' \\| ' '{print $4}' <<<"$row"); cell=$(awk -F' \\| ' '{print $5}' <<<"$row"); line=$(awk -F' \\| ' '{print $6}' <<<"$row")
-  eq "$px|$cell|$line" "16 px|8 × 20|20" "the doc's row (size, cell, line)"
+  eq "$px|$cell|$line" "16 px|10 × 20|20" "the doc's row (size, cell, line)"
   local ini=$REPO/configs/home/.config/foot/foot.ini
   has "$(cat "$ini")" "font=Sumi Term:pixelsize=${px% px},"; has "$(cat "$ini")" "line-height=${line}px"
   has "$(cat "$ini")" "pad=8x8" "foot's pad: 8, the screen's own cell of margin making 16"
   has "$(cat "$REPO/configs/setup/60-fedokawaii-pixel.conf")" "<family>Sumi Term</family>
-    <prefer><family>UDEV Gothic NF</family></prefer>" "the alias"
+    <prefer><family>JetBrainsMono Nerd Font</family></prefer>" "the alias"
   eq "$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${TERM_FACE_FILES[@]}" | cut -d'|' -f1 | paste -sd ' ')" \
-     "UDEVGothicNF-Regular.ttf UDEVGothicNF-Bold.ttf UDEVGothicNF-Italic.ttf UDEVGothicNF-BoldItalic.ttf" "its four files pinned"
+     "JetBrainsMonoNerdFont-Regular.ttf JetBrainsMonoNerdFont-Bold.ttf JetBrainsMonoNerdFont-Italic.ttf JetBrainsMonoNerdFont-BoldItalic.ttf" "its four files pinned"
 }
 built_menus() {   # §3–§4: the panels' and menus' grid — the doc's table read, kawa-panel's numbers the same
   eq "$(python3 -I - "$REPO/bin/kawa-panel" "$DOC" <<'PY'

@@ -646,7 +646,7 @@ case $(up_tag blesh) in
   "$BLESH_COMMIT") check "ble.sh ${BLESH_COMMIT:0:7} loads (the shell's colours, suggestions and menus)" blesh_runs ;;
   *) fail "ble.sh is not the pinned ${BLESH_COMMIT:0:7}" "update and repair put it in" ;;
 esac
-check "UDEV Gothic NF v2.2.0, the terminal's face (its four files as pinned)" \
+check "JetBrains Mono Nerd Font v3.5.1, the terminal's face (its four files as pinned)" \
   bash -c 'for e; do f=${e%%|*}; [[ $(sha256sum "'"$FACES_DIR"'/$f" 2>/dev/null | cut -d" " -f1) == "${e#*|}" ]] || exit 1; done' _ "${TERM_FACE_FILES[@]}"
 
 # ── applications (do they actually start?) ──────────────────────────────────
@@ -869,7 +869,7 @@ else
   else warn "Helium not in the desktop's colours" "your choice in Helium — or Settings → Appearance → Theme → GTK"; fi
   check "magnet links and .torrent files open in Torrents" test "$(U xdg-mime query default x-scheme-handler/magnet) $(U xdg-mime query default application/x-bittorrent)" = "kawa-torrents.desktop kawa-torrents.desktop"
   check "GTK 3 themes find adw-gtk3"                   bash -c 'for t in "" -dark; do f=$(sed -n "s|.*url(\"file://\([^\"]*\)\").*|\1|p" "$1/Fedokawaii$t/gtk-3.0/gtk.css"); [[ -r $f ]] || exit 1; done' _ "$TARGET_HOME/.local/share/themes"
-  check "monospace and Sumi Term → UDEV Gothic NF"      U bash -c '[[ $(fc-match monospace) == *"UDEV Gothic NF"* && $(fc-match "Sumi Term") == *"UDEV Gothic NF"* ]]'
+  check "monospace and Sumi Term → JetBrainsMono Nerd Font"      U bash -c '[[ $(fc-match monospace) == *"JetBrainsMono Nerd Font"* && $(fc-match "Sumi Term") == *"JetBrainsMono Nerd Font"* ]]'
   check "Arabic → Noto Naskh Arabic"                   grep -q Naskh <<<"$(U fc-match 'sans-serif:lang=ar' 2>&1)"
   check "Japanese / Chinese / Korean → Noto Sans CJK"  U bash -c 'for l in ja zh-cn ko; do [[ $(fc-match "sans-serif:lang=$l") == *"Noto Sans CJK"* ]] || exit 1; done'
   check "mpv: the theme's colours, players follow switches" test -r "$TARGET_HOME/.config/fedokawaii/current/mpv.conf" -a -f "$TARGET_HOME/.config/mpv/scripts/kawa-ipc.lua"
@@ -884,7 +884,7 @@ else
              m=$(readlink "$2"); m=${m%/}; [[ ${m##*/} == light ]] && m=light || m=dark
              [[ $(readlink "$3") == "$1/Sumi-$m" ]]' _ /usr/share/icons "$TARGET_HOME/.config/fedokawaii/current" "$TARGET_HOME/.local/share/icons/default"
   check "desktop font → Sumi UI (Shinonome 14), crisp at 14 px (no smoothing)" grep -q '^Sumi UI False$' <<<"$(U fc-match -f '%{family[0]} %{antialias}' 'Sumi UI:pixelsize=14' 2>&1)"
-  check "terminal font → Sumi Term: UDEV Gothic NF at 16 px, smoothed in grey" grep -q '^UDEV Gothic NF True 1$' <<<"$(U fc-match -f '%{family[0]} %{antialias} %{hintstyle}' 'Sumi Term:pixelsize=16' 2>&1)"
+  check "terminal font → Sumi Term: JetBrainsMono Nerd Font at 16 px, smoothed in grey" grep -q '^JetBrainsMono Nerd Font True 1$' <<<"$(U fc-match -f '%{family[0]} %{antialias} %{hintstyle}' 'Sumi Term:pixelsize=16' 2>&1)"
   check "pixel icons → Sumi Icons"                     grep -q 'Sumi Icons' <<<"$(U fc-match 'Sumi Icons' 2>&1)"
   check "pixel icons in the terminal → Sumi Icons Term"  grep -q 'Sumi Icons Term' <<<"$(U fc-match 'Sumi Icons Term' 2>&1)"
   check "screensaver (kawa-saver) runnable"             U "$TARGET_HOME/.local/bin/kawa-saver" --help

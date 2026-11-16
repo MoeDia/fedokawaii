@@ -7,8 +7,8 @@
 Outputs (all committed, so a normal install needs neither Python nor fontTools):
     configs/home/.local/share/fonts/SumiIcons.ttf       "Sumi Icons": bar, menus, notices
     configs/home/.local/share/fonts/SumiIconsTerm.ttf   "Sumi Icons Term": the same drawings
-        beside the terminal's face, Sumi Term (UDEV Gothic NF at 16 px: a 16 px em, so every
-        drawing pixel is one screen pixel), each centred in whole 8 px cells (a 12 px icon in
+        beside the terminal's face, Sumi Term (JetBrains Mono Nerd Font at 16 px: a 16 px em, so every
+        drawing pixel is one screen pixel), each centred in whole 10 px cells (a 12 px icon in
         two: foot draws it from its cell's left edge, into the space after it) and its middle
         on the capitals' middle (11.6 px tall: a 12 px icon from the baseline up)
     configs/home/.config/fedokawaii/icons.sh
@@ -37,7 +37,7 @@ SRC = ROOT / "art" / "icons.txt"
 TTF = ROOT / "configs/home/.local/share/fonts/SumiIcons.ttf"
 TERM_TTF = ROOT / "configs/home/.local/share/fonts/SumiIconsTerm.ttf"
 TERM_RAISE = 1                    # pixels: Sumi Term's capitals stand 11.6 px on the baseline (their middle 6)
-TERM_CELL = 8                     # Sumi Term's cell: each drawing centred in whole cells
+TERM_CELL = 10                    # Sumi Term's cell (JetBrains Mono at 16 px: 10 × 20): each drawing centred in whole cells
 TERM_UPM, TERM_ASC, TERM_DESC = 1600, 1600, -400  # Sumi Term's em and foot's line: 16 up, 4 down
 SH = ROOT / "configs/home/.config/fedokawaii/icons.sh"
 UPM, PX = 1400, 100               # Sumi UI's grid: a 14 px em, 100 units per pixel
@@ -294,7 +294,7 @@ def right_air(ic):
 
 
 def key_cells():
-    """The keycaps' middles (docs/design-system.md §7 Keys): every ASCII sign a whole terminal cell, 8 × 20 — the
+    """The keycaps' middles (docs/design-system.md §7 Keys): every ASCII sign a whole terminal cell, 10 × 20 — the
     tile's top (row 1) and its bottom with its lip (rows 17, 18), the sign from Sumi UI's own pixels, its ink
     centred in the cell, the capitals on rows 4–13. In one ink, on any ground: never a filled block, so tiles on
     two rows running stand 2 px apart (a row's two free rows, 0 and 19)."""
@@ -302,20 +302,20 @@ def key_cells():
     face = ImageFont.truetype(str(ROOT / "configs/setup/fonts/SumiUI.ttf"), 14)
     out = []
     for c in range(0x20, 0x7F):
-        grid = [["."] * 8 for _ in range(20)]
-        for x in range(8):
+        grid = [["."] * TERM_CELL for _ in range(20)]
+        for x in range(TERM_CELL):
             grid[1][x] = grid[17][x] = grid[18][x] = "#"
         if c != 0x20:
             mask = face.getmask(chr(c), mode="1")
             w, h = mask.size
             left, top = face.getbbox(chr(c))[:2]
-            ox, oy = (8 - w) // 2, top - 12 + 12 + 2          # (the em's row 0 on the cell's row 2)
+            ox, oy = (TERM_CELL - w) // 2, top - 12 + 12 + 2  # (the em's row 0 on the cell's row 2)
             for y in range(h):
                 for x in range(w):
-                    if mask.getpixel((x, y)) and 0 <= y + oy < 17 and 0 <= x + ox < 8:
+                    if mask.getpixel((x, y)) and 0 <= y + oy < 17 and 0 <= x + ox < TERM_CELL:
                         grid[y + oy][x + ox] = "#"
-        out.append({"name": f"key-{c:02x}", "rows": ["".join(r) for r in grid], "line": 0, "adv": 8, "x": 0,
-                    "w": 8, "h": 20, "twin": True, "code": CELLS + c})
+        out.append({"name": f"key-{c:02x}", "rows": ["".join(r) for r in grid], "line": 0, "adv": TERM_CELL, "x": 0,
+                    "w": TERM_CELL, "h": 20, "twin": True, "code": CELLS + c})
     return out
 
 

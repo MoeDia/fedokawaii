@@ -147,7 +147,7 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
 | face | built from | licence | size | cell | line | where |
 |---|---|---|---|---|---|---|
 | **Sumi UI** | JF Dot 東雲 Shinonome Gothic 14, the regular weight, repaired; Latin Extended-A composed from its own letters; Cozette 1.30.0 for Greek, Cyrillic and the rarer signs (`tools/build-fonts.py`) | public domain + MIT | 14 px | 7 px a letter, 14 a kanji or kana | 20 (a row) | the bar, panels, menus, the launcher, notices, the level display, lock, login, saver, boot |
-| **Sumi Term** | UDEV Gothic NF 2.2.0, regular, no ligatures (JetBrains Mono's letters, BIZ UDGothic's Japanese, Nerd Fonts) | OFL 1.1 | 16 px | 8 × 20 | 20 | foot: every terminal screen, the TUIs, Neovim |
+| **Sumi Term** | JetBrains Mono Nerd Font 3.5.1, regular (JetBrains Mono's letters, the Nerd Fonts symbols; his pick, S157.2) | OFL 1.1 | 16 px | 10 × 20 | 20 | foot: every terminal screen, the TUIs, Neovim |
 | **Sumi Icons** | ours: `art/icons.txt` → `tools/build-icons.py` | ours | Sumi UI's grid | — | — | beside Sumi UI |
 | **Sumi Icons Term** | the same drawings, pixel for pixel, centred in two cells | ours | — | 16 × 20 | — | beside Sumi Term |
 
@@ -184,17 +184,17 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
 - **Display size** — the one exception: Sumi UI at a whole multiple of 14 px, never smoothed:
   ×2 (28 px) for the boot splash, the boot menu (GRUB), the installer's screens and the calculator's
   answer (§4). The lock's quote is not set in a font at all: it is lettered by hand, pixel by pixel (§9).
-- **Sumi Term** is UDEV Gothic NF installed as it comes (`lib/upstream.sh`, its files pinned by
-  SHA-256; "UDEV Gothic" is its licence's reserved name) and named "Sumi Term" by fontconfig's
+- **Sumi Term** is JetBrains Mono Nerd Font installed as it comes (`lib/upstream.sh`, its files pinned by
+  SHA-256, from the Nerd Fonts project's release) and named "Sumi Term" by fontconfig's
   alias (`configs/setup/60-fedokawaii-pixel.conf`), drawn smoothed in grey with light hinting. In
   foot's 20 px line (`line-height=20px`) its ascent and descent round to 16 + 4: the baseline
   16 px down, capitals on rows 4–15 (their middle the line's); foot draws box drawing itself,
   so `─` is one pixel on the line's row 10, the same row as a panel's rule (§4).
   Chosen over Iosevka, JetBrains Mono, Maple, Commit Mono and Monaspace by render trials
- : the only one with the 8 × 20 cell, Japanese and the Nerd glyphs
+ : the only one with the terminal's cell and the Nerd glyphs
   in one stable file.
 - **Other people's apps** keep a reading face, not ours: Noto Sans (GTK and Qt apps, mpv's
-  subtitles, imv's overlay, satty's text) and UDEV Gothic NF for their monospace, set once in
+  subtitles, imv's overlay, satty's text) and JetBrainsMono Nerd Font for their monospace, set once in
   `configs/home/.config/fontconfig/fonts.conf`, dconf and qt6ct. Sumi UI and Sumi Term belong to
   the desktop's own surfaces (bar, menus, notices, lock, greeter, terminal); an app never gets Sumi
   UI, and a desktop surface never gets Noto Sans.
@@ -206,13 +206,13 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
 
 ## 3. Grid (pixels, at 1×)
 
-**The cell is the terminal's: 8 × 20.** Every surface — panels drawn in pixels and screens drawn
-in characters alike — lays its columns on 8 px and its rows on 20 px, so a menu, a terminal
-screen and the bar's paper share one rhythm.
+**The terminal's cell is 10 × 20** (JetBrains Mono Nerd Font at 16 px, since 17 Nov 2026; 8 × 20 before it):
+a screen drawn in characters lays its columns on 10 px and its rows on 20 px. The panels drawn in pixels keep
+their own columns (8 px) on the same 20 px rows until they take the one face (§8's, the menus' row of the plan).
 
 | name | px | cells | use |
 |---|---|---|---|
-| cell | 8 × 20 | 1 | a column and a row |
+| cell | 8 × 20 | 1 | a column and a row (a panel's; the terminal's cell is 10 × 20) |
 | row | 20 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
 | words in a row | — | — | the em on the row's rows 3–16: capitals on 5–14 (5 rows of air above and below), the rule on 10 |
 | gap | 8 | 1 | between tiles and keys; an icon's column and its words; between windows; windows from the screen's edges |
@@ -400,7 +400,7 @@ Motion — how any of these changes over time — is §11.
 
 ## 7. Text screens (terminal: foot, fzf, the TUIs)
 
-The same grammar in characters (Sumi Term, 8 × 20 cells); columns counted from the screen's
+The same grammar in characters (Sumi Term, 10 × 20 cells); columns counted from the screen's
 content, inside its margin of one cell:
 - **Heading**: its icon (Sumi Icons Term, two cells) at column 0 in `accent_text`, its name from
   column 3 in `strong`, a space, then `─` in `edge2` to the content's last column. A blank line

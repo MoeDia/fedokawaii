@@ -426,7 +426,7 @@ releases() {
   local r=$TMP/rel d f sum name file old
   rm -rf "$r"; mkdir -p "$r"
   tool() { printf '#!/bin/sh\necho "%s %s"\n' "$1" "$2" >"$3"; chmod 755 "$3"; }
-  mkdir -p "$r/satty" "$r/yazi/yazi-x86_64-unknown-linux-musl" "$r/lg" "$r/ud/UDEVGothic_NF_v2.2.0"
+  mkdir -p "$r/satty" "$r/yazi/yazi-x86_64-unknown-linux-musl" "$r/lg" "$r/jb"
   tool satty 0.22.0 "$r/satty/satty"; tool yazi 26.9.1 "$r/yazi/yazi-x86_64-unknown-linux-musl/yazi"; tool ya 26.9.1 "$r/yazi/yazi-x86_64-unknown-linux-musl/ya"
   tool bluetui 0.8.2 "$FKH/dl/bluetui-x86_64-linux-musl"     # (no archive: the release file is the binary)
   fake_herdr "$FKH/dl/herdr-linux-x86_64"                    # (no archive either)
@@ -435,8 +435,8 @@ releases() {
   lgfile=$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}" | awk -F'|' '$1 == "lazygit" { print $4 }')
   lsv=$(. "$REPO/lib/upstream.sh"; echo "${LOCALSEND_TAG#v}")
   tool lazygit "$(sed -E 's/^lazygit_([0-9.]+)_.*/\1/' <<<"$lgfile")" "$r/lg/lazygit"; echo licence >"$r/lg/LICENSE"; echo readme >"$r/lg/README.md"   # (as its release: beside them)
-  for f in Regular Bold Italic BoldItalic; do fake_face "UDEVGothicNF-$f.ttf" >"$r/ud/UDEVGothic_NF_v2.2.0/UDEVGothicNF-$f.ttf"; done
-  echo other >"$r/ud/UDEVGothic_NF_v2.2.0/UDEVGothic35NF-Regular.ttf"   # (a variant the archive has too: not taken)
+  for f in Regular Bold Italic BoldItalic; do fake_face "JetBrainsMonoNerdFont-$f.ttf" >"$r/jb/JetBrainsMonoNerdFont-$f.ttf"; done
+  echo other >"$r/jb/JetBrainsMonoNerdFontMono-Regular.ttf"   # (a variant the archive has too: not taken)
   # Widevine: Mozilla's answer and Google's package (a zip behind a CRX3 header)
   widevine_release 4.10.1 "$FKH/dl"
   # LocalSend: its release folder (the app, its libraries, its data)
@@ -450,7 +450,7 @@ releases() {
   tar -czf "$FKH/dl/satty-x86_64-unknown-linux-gnu.tar.gz" -C "$r/satty" .
   (cd "$r/yazi" && python3 -m zipfile -c "$FKH/dl/yazi-x86_64-unknown-linux-musl.zip" yazi-x86_64-unknown-linux-musl)
   tar -czf "$FKH/dl/$lgfile" -C "$r/lg" LICENSE README.md lazygit
-  (cd "$r/ud" && python3 -m zipfile -c "$FKH/dl/UDEVGothic_NF_v2.2.0.zip" UDEVGothic_NF_v2.2.0)
+  tar -cJf "$FKH/dl/JetBrainsMono.tar.xz" -C "$r/jb" .   # (as the Nerd Fonts release: the faces at its top)
   echo "-----BEGIN PGP PUBLIC KEY BLOCK-----" >"$FKH/dl/claude-code.asc"
   # the fake machine's copies of the project, pinned to these files
   for d in "$W/home/fkuser/fedokawaii" "$W/usr/local/lib/fedokawaii"; do
@@ -459,7 +459,7 @@ releases() {
       sum=$(sha256sum "$FKH/dl/$file" | cut -d' ' -f1); sed -i "s/$old/$sum/" "$f"
     done < <(. "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}")
     # (the terminal's face: its archive's sum and each of its four files', the stand-ins')
-    old=$(. "$REPO/lib/upstream.sh"; echo "$TERM_FACE_SUM"); sum=$(sha256sum "$FKH/dl/UDEVGothic_NF_v2.2.0.zip" | cut -d' ' -f1)
+    old=$(. "$REPO/lib/upstream.sh"; echo "$TERM_FACE_SUM"); sum=$(sha256sum "$FKH/dl/JetBrainsMono.tar.xz" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
     old=$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_ASSET")" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
@@ -675,7 +675,7 @@ built() {
   printf '#!/bin/bash\n. /usr/local/bin/_lib.sh\nfkh_log "$*"\nexit 0\n' >"$U/.local/share/cargo/bin/rustup"; chmod 755 "$U/.local/share/cargo/bin/rustup"   # (says what update asks of it)
   for b in basedpyright ruff debugpy codelldb lua-language-server taplo; do printf '#!/bin/sh\nexit 0\n' >"$U/.local/share/nvim/mason/bin/$b"; chmod 755 "$U/.local/share/nvim/mason/bin/$b"; done
   cp "$REPO"/configs/setup/fonts/{SumiUI.ttf,LICENSE} "$W/usr/local/share/fonts/fedokawaii/"   # (install_faces')
-  for f in Regular Bold Italic BoldItalic; do fake_face "UDEVGothicNF-$f.ttf" >"$W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-$f.ttf"; done   # (install_term_face's)
+  for f in Regular Bold Italic BoldItalic; do fake_face "JetBrainsMonoNerdFont-$f.ttf" >"$W/usr/local/share/fonts/fedokawaii/JetBrainsMonoNerdFont-$f.ttf"; done   # (install_term_face's)
   pin_faces
   mkdir -p "$U/.local/bin"; printf '#!/bin/bash
 exit 0

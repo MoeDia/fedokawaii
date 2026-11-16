@@ -166,31 +166,33 @@ fkrun bash -c 'LOG_FILE=/dev/null; . /home/fkuser/fedokawaii/lib/common.sh; expo
 has "$OUT" "rc=1"; [[ ! -e $W/etc/fk-new ]] && _ok || _no "the user wrote into /etc"
 
 # ── fonts ────────────────────────────────────────────────────────────────────
-case_ "the terminal's face (UDEV Gothic NF): its four files from the pinned archive into the faces' folder, root's, read by all; the Nerd Font before it gone; the caches made"
+case_ "the terminal's face (JetBrainsMono Nerd Font): its four files from the pinned archive into the faces' folder, root's, read by all; the Nerd Font before it gone; the caches made"
 back start; mkdir -p "$W$H/.local/share/fonts/JetBrainsMonoNerd" "$W$H/.local/share/fedokawaii/upstream"
 : >"$W$H/.local/share/fonts/JetBrainsMonoNerd/a.ttf"; echo v3.5.1 >"$W$H/.local/share/fedokawaii/upstream/nerd-JetBrainsMono"
 fk chown -R fkuser:fkuser "$H/.local"
+mkdir -p "$W/usr/local/share/fonts/fedokawaii"; : >"$W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-Regular.ttf"   # (the face before it)
 reset_calls; up 'install_term_face'; eq "$RC" 0
-has "$OUT" "UDEV Gothic NF v2.2.0"; has "$OUT" "verified: UDEVGothic_NF_v2.2.0.zip"
-eq "$(cd "$W/usr/local/share/fonts/fedokawaii" && printf '%s ' UDEV*)" "UDEVGothicNF-Bold.ttf UDEVGothicNF-BoldItalic.ttf UDEVGothicNF-Italic.ttf UDEVGothicNF-Regular.ttf " \
+has "$OUT" "JetBrains Mono Nerd Font v3.5.1"; has "$OUT" "verified: JetBrainsMono.tar.xz"
+[[ ! -e $W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-Regular.ttf ]] && _ok || _no "the face before it (UDEV Gothic NF) left beside it"
+eq "$(cd "$W/usr/local/share/fonts/fedokawaii" && printf '%s ' JetBrainsMono*)" "JetBrainsMonoNerdFont-Bold.ttf JetBrainsMonoNerdFont-BoldItalic.ttf JetBrainsMonoNerdFont-Italic.ttf JetBrainsMonoNerdFont-Regular.ttf " \
   "the four NF files, no other variant of the archive"
 for f in Regular Bold Italic BoldItalic; do
-  eq "$(cat "$W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-$f.ttf")" "$(fake_face "UDEVGothicNF-$f.ttf")" "$f"
+  eq "$(cat "$W/usr/local/share/fonts/fedokawaii/JetBrainsMonoNerdFont-$f.ttf")" "$(fake_face "JetBrainsMonoNerdFont-$f.ttf")" "$f"
 done
-eq "$(stat -c '%U %a' "$W"/usr/local/share/fonts/fedokawaii/UDEV* | sort -u)" "root 644"
+eq "$(stat -c '%U %a' "$W"/usr/local/share/fonts/fedokawaii/JetBrainsMono* | sort -u)" "root 644"
 [[ ! -e $W$H/.local/share/fonts/JetBrainsMonoNerd && ! -e $W$H/.local/share/fedokawaii/upstream/nerd-JetBrainsMono ]] \
   && _ok || _no "the Nerd Font before it left in the home"
 called '^root\[fc-cache\] -f$'; called '^fkuser\[fc-cache\] -f$'
 case_ "…a second run: in place, known by its bytes — nothing downloaded, no cache made again"
 reset_calls; up 'install_term_face'; eq "$RC" 0; not_called curl; not_called 'fc-cache'
 case_ "…one of the four changed on disk: fetched again and put right"
-printf changed >"$W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-Bold.ttf"
+printf changed >"$W/usr/local/share/fonts/fedokawaii/JetBrainsMonoNerdFont-Bold.ttf"
 reset_calls; up 'install_term_face'; eq "$RC" 0; called curl
-eq "$(cat "$W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-Bold.ttf")" "$(fake_face UDEVGothicNF-Bold.ttf)"
+eq "$(cat "$W/usr/local/share/fonts/fedokawaii/JetBrainsMonoNerdFont-Bold.ttf")" "$(fake_face JetBrainsMonoNerdFont-Bold.ttf)"
 case_ "the download altered: refused (exit 1), nothing installed"
-back start; printf 'x' >>"$dl/UDEVGothic_NF_v2.2.0.zip"
+back start; printf 'x' >>"$dl/JetBrainsMono.tar.xz"
 up 'install_term_face'; eq "$RC" 1
-[[ ! -e $W/usr/local/share/fonts/fedokawaii/UDEVGothicNF-Regular.ttf ]] && _ok || _no "an altered download installed"
+[[ ! -e $W/usr/local/share/fonts/fedokawaii/JetBrainsMonoNerdFont-Regular.ttf ]] && _ok || _no "an altered download installed"
 case_ "a file that cannot be written (a full home; here a folder you cannot write): failed and said, no tag — also where errexit is off (repair calls these under ||)"
 back start; mkdir -p "$W$H/.local/bin" "$W$H/.local/share/fonts"; fk chown -R fkuser:fkuser "$H/.local"
 fk chmod 555 "$H/.local/bin" "$H/.local/share/fonts"

@@ -1,7 +1,7 @@
 """The board as a picture: flat squares, the men, marks, arrows; only the squares that changed are drawn again.
 
 One set of men drawn on a 40 × 40 grid (pieces.txt, from art/chess-men.txt's 20 × 20), at whole multiples only: a square of 40, 80 or
-120 px is 5 × 2, 10 × 4 or 15 × 6 cells of the terminal's 8 × 20, so every square lies on the cell
+120 px is 4 × 2, 8 × 4 or 12 × 6 cells of the terminal's 10 × 20, so every square lies on the cell
 grid and the wallpapers' 3 px pixel is the largest board's. Inks: inks.txt, by name, both moods.
 """
 import math

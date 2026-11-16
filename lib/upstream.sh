@@ -29,18 +29,19 @@ UPSTREAM=(
 # setup.sh) — taken out of ~/.local/bin, with their records, by update and repair
 UPSTREAM_RETIRED=(presenterm spotify_player)
 # the terminal's face and every program's monospace — "Sumi Term" (docs/design-system.md §2):
-# UDEV Gothic NF, JetBrains Mono's letters, BIZ UDGothic's Japanese and the Nerd Font symbols,
-# its 1:2 build without ligatures (github.com/yuru7/udev-gothic, SIL OFL 1.1 with "UDEV Gothic"
-# a reserved name: installed as it comes, called "Sumi Term" by fontconfig's alias,
-# configs/setup/60-fedokawaii-pixel.conf). From the release's own archive, checksum-pinned, and each
-# of its four files pinned too: a face in place is known by its bytes, nothing to remember.
-TERM_FACE_URL=https://github.com/yuru7/udev-gothic/releases/download/v2.2.0/UDEVGothic_NF_v2.2.0.zip
-TERM_FACE_SUM=45faeef7b5d8bc591bcc5887a2ca0c5fb9028066f18a5a52cd6f10b7d655ba37
+# JetBrains Mono Nerd Font (his pick, S157.2, 16 Nov 2026): JetBrains Mono with the Nerd Font symbols, from the
+# Nerd Fonts project's own release (github.com/ryanoasis/nerd-fonts v3.5.1, published 2026-08-21, read
+# 17 Nov 2026 from its releases; SIL OFL 1.1), installed as it comes, called "Sumi Term" by fontconfig's
+# alias (configs/setup/60-fedokawaii-pixel.conf). Japanese falls to Noto Sans CJK (lib/manifest.sh). From the
+# release's own archive, checksum-pinned (GitHub's digest of it, the same), and each of its four files pinned
+# too: a face in place is known by its bytes, nothing to remember.
+TERM_FACE_URL=https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.tar.xz
+TERM_FACE_SUM=04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf
 TERM_FACE_FILES=(
-  "UDEVGothicNF-Regular.ttf|b11bbf183d025a67afd4a5b1b7d930925f80b15c2f52f3642c4660d2b6d6d851"
-  "UDEVGothicNF-Bold.ttf|63617ebfd7b73c79933b65d7f4cb50ba67b2831c68bc46052997dfe795207d18"
-  "UDEVGothicNF-Italic.ttf|13587ad92d30c07a2625405b73275387ae08e17fb3e15a5ed1509d77be1d9e95"
-  "UDEVGothicNF-BoldItalic.ttf|fff1d74bef9aab8a77dde68ef73bd5b067e408ec7fd696271847200cd392986b"
+  "JetBrainsMonoNerdFont-Regular.ttf|1c680e8cde9fcf8b88a5605ce8d1fb94dd3fb15841f7ca7bf4c55664855e5611"
+  "JetBrainsMonoNerdFont-Bold.ttf|e490660ad75e0b152c93b1604c2ea1a4ea675f1b8a3fe0d005b1998568f99f1f"
+  "JetBrainsMonoNerdFont-Italic.ttf|71d5466cc3ab31bee38b4e2c5cc99c2b41a749c4973ed4579b814ec992b0738e"
+  "JetBrainsMonoNerdFont-BoldItalic.ttf|19a2e3af8ccf99954941ea07e0a29df27574500f12016d86d6c4c059b825ffe1"
 )
 # the desktop's own face, Sumi UI (tools/build-fonts.py: the classic Japanese dot font
 # Shinonome 14), is the repo's own file (configs/setup/fonts): installed for every account
@@ -372,7 +373,7 @@ retire_upstream() {   # UPSTREAM_RETIRED out: each binary (only one its record s
   log "FireAlpaca — no longer part of the desktop: its folder and its skin taken out"
 }
 
-install_term_face() {   # UDEV Gothic NF → FACES_DIR, its four files as pinned; the Nerd Font before it gone
+install_term_face() {   # JetBrains Mono Nerd Font → FACES_DIR, its four files as pinned; the face before it gone
   local e f sum src ok=1 ch=0
   for e in "${TERM_FACE_FILES[@]}"; do
     IFS='|' read -r f sum <<<"$e"
@@ -392,13 +393,15 @@ install_term_face() {   # UDEV Gothic NF → FACES_DIR, its four files as pinned
     done
     rm -rf "$REL_DIR"; ch=1
   fi
-  # the Nerd Font before it (JetBrains Mono, in the home): one coding face, never two
+  # the face before it (UDEV Gothic NF, until 17 Nov 2026): one coding face, never two
+  for f in "$FACES_DIR"/UDEVGothicNF-*.ttf; do [[ -e $f ]] && { rm -f -- "$f"; ch=1; }; done
+  # an older Nerd Font still (JetBrains Mono, in the home)
   if [[ -e $TARGET_HOME/.local/share/fonts/JetBrainsMonoNerd ]]; then
     as_user rm -rf "$TARGET_HOME/.local/share/fonts/JetBrainsMonoNerd"; ch=1
   fi
   as_user rm -f "$(up_state_dir)/nerd-JetBrainsMono"
   if ((ch)); then touch "$FACES_DIR"; fc-cache -f >/dev/null; as_user fc-cache -f >/dev/null; session_fonts_reload; fi
-  ok "UDEV Gothic NF v2.2.0 (the terminal's face: Sumi Term)"
+  ok "JetBrains Mono Nerd Font v3.5.1 (the terminal's face: Sumi Term)"
 }
 
 install_faces() {   # configs/setup/fonts → FACES_DIR (only what changed), the faces before them gone
@@ -411,7 +414,7 @@ install_faces() {   # configs/setup/fonts → FACES_DIR (only what changed), the
     ch=1
   done
   if [[ -d $FACES_OLD ]]; then rm -rf "$FACES_OLD"; ch=1; fi
-  # Sumi Term's own file from before (Kappa 20: the terminal's face is UDEV Gothic NF now)
+  # Sumi Term's own file from before (Kappa 20: the terminal's face is JetBrainsMono Nerd Font now)
   if [[ -e $FACES_DIR/SumiTerm.ttf ]]; then rm -f "$FACES_DIR/SumiTerm.ttf"; ch=1; fi
   # the pixel fonts before them in the home (Fusion Pixel's era and the one before it): never
   # a second dot font beside the faces — Pango's fallback would take one for a letter

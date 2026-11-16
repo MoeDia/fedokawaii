@@ -13,7 +13,7 @@ puts it in /usr/local/share/fonts/fedokawaii, for every account — the login sc
     configs/home/.local/share/fonts/SumiUI16.ttf, SumiUI16-Bold.ttf   "Sumi UI 16": the bar's
         words, Shinonome Gothic 16 and 16 Bold on the bar's 20-row line (16 up, 4 down), the
         same way, its own signs and Latin Extended-A; their air tables in width.sh (__AIR16_*, __AIR16B_*)
-(The terminal's face, Sumi Term, is UDEV Gothic NF as it comes: lib/upstream.sh.)
+(The terminal's face, Sumi Term, is JetBrainsMono Nerd Font as it comes: lib/upstream.sh.)
 
 It is drawn for its one size and nothing else: every pixel of the source becomes one square
 of the outline, 100 units a pixel, so at 14 px — and at its whole multiples — each lands on
