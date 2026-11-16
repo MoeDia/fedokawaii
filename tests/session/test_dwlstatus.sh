@@ -243,14 +243,13 @@ done
 case_ "each bar shows its own monitor; a bar told no name, or a monitor not reported yet: the focused one's"
 rm -rf "$BAR"
 { block DP-1 0 3 1 0 '(@)' 0 "on the left"; block HDMI-A-1 1 $((1 << 2)) $((1 << 2)) 0 '><>' 0 "on the right"; } | kawa-dwlstatus
-for m in tag1 tag3 layout title; do
+for m in tag1 tag3; do   # (the layout's mark and the title are not on the bar: kawa-tag and kawa-help read their files)
   ex=$(wbexec "custom/$m")
   eq "$(WAYBAR_OUTPUT_NAME=DP-1 sh -c "$ex")" "$(bar "DP-1/$m")" "$m on DP-1"
   eq "$(WAYBAR_OUTPUT_NAME=HDMI-A-1 sh -c "$ex")" "$(bar "HDMI-A-1/$m")" "$m on HDMI-A-1"
   eq "$(env -u WAYBAR_OUTPUT_NAME sh -c "$ex")" "$(bar "HDMI-A-1/$m")" "$m with no name: the focused monitor's"
   eq "$(WAYBAR_OUTPUT_NAME=DP-3 sh -c "$ex")" "$(bar "HDMI-A-1/$m")" "$m on a monitor not reported yet"
 done
-eq "$(WAYBAR_OUTPUT_NAME=DP-1 sh -c "$(wbexec custom/title)")" '{"text":"<span line_height='"'"'14336'"'"'>on the left</span>","class":["l0","r1"]}'
 eq "$(WAYBAR_OUTPUT_NAME=DP-1 sh -c "$(wbexec custom/kb)")" '{"text":"us","class":["first","l0","r1"]}' "the keyboard: one for all"
 case_ "the focus moves to the other monitor: the top files follow it, in either order dwl lists them"
 rm -rf "$BAR"
@@ -389,12 +388,12 @@ case_ "a home folder with a space"
 mkdir -p "$TMP/my home/.config/fedokawaii"; cp "$HOME/.config/fedokawaii/icons.sh" "$HOME/.config/fedokawaii/width.sh" "$TMP/my home/.config/fedokawaii/"
 rm -rf "$BAR"; HOME="$TMP/my home" kawa-dwlstatus < <(block DP-1 1 1 1 0 '(@)' 0 "home")
 eq "$(bar layout)" "{\"text\":\"$ICON_SPIRAL_BAR\",\"class\":\"spiral\"}"
-case_ "the cat: lit only while quick settings' marker holds a live pid (a pid that died, an empty or broken marker, a dropdown's: dark)"
+case_ "the arrow: lit only while quick settings' marker holds a live pid (a pid that died, an empty or broken marker, a dropdown's: dark)"
 cat_ex=$(wbexec custom/menu)
-# (S109.3b: the lantern runs on, its frames a class each — its first line is the one asked about)
+# (the arrow runs on, asleep until woken — its first line is the one asked about)
 cat1() { timeout -s TERM 0.3 sh -c "exec $cat_ex" | head -n 1; }
-lit_='{"text":"​","class":["f0","active"]}'
-dark_='{"text":"​","class":"f0"}'
+lit_="{\"text\":\"$ICON_ARROW_DOWN_BAR\",\"class\":\"active\"}"
+dark_="{\"text\":\"$ICON_ARROW_DOWN_BAR\"}"
 rm -f "$XDG_RUNTIME_DIR"/kawa-*.open
 eq "$(cat1)" "$dark_" "no marker: dark"
 echo $$ >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(cat1)" "$lit_" "a live pid: lit"
@@ -402,7 +401,7 @@ sleep 0 & dead=$!; wait "$dead"; echo "$dead" >"$XDG_RUNTIME_DIR/kawa-panel.open
 eq "$(cat1)" "$dark_" "a dead pid: dark"
 for junk in "" "-1" "x"; do printf '%s\n' "$junk" >"$XDG_RUNTIME_DIR/kawa-panel.open"; eq "$(cat1)" "$dark_" "[$junk]: dark"; done
 rm -f "$XDG_RUNTIME_DIR/kawa-panel.open"; echo "$$ kawa-calendar" >"$XDG_RUNTIME_DIR/kawa-drop.open"
-eq "$(cat1)" "$dark_" "a dropdown lights its own button, not the cat"
+eq "$(cat1)" "$dark_" "a dropdown lights its own button, not the arrow"
 lacks "$(timeout -s TERM 0.3 bash -c "$cat_ex" 2>&1)" "No such" "no error from a dead marker"
 rm -f "$XDG_RUNTIME_DIR"/kawa-*.open
 

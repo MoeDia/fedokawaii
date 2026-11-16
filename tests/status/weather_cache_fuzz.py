@@ -8,7 +8,7 @@ Run inside test_weather.sh's box (HOME, the stubs, MENU for fake_menu). The fetc
 this holds the cache's lock, so a background refresh gives up at once.
 Checks, each mode: exit 0, nothing on stderr. The line: "ICON  CITY  T°  WORDS" for a forecast
 that is good (by the rules below), else the city alone. The bar: JSON, its text ending in a
-whole degree of at most two digits or "–°", the tooltip one line of text. The menu: the city's
+whole degree of at most two digits or "-°", the tooltip one line of text. The menu: the city's
 heading, then at most 7 days "info ICON Ddd N FEEL T°" or one "off" row.
 A good forecast: for this place, the temperature now a number under 1000° either way, its code a
 WMO code, is_day 0 or 1, an offset of at most 18 h, 1+ dates, three arrays as long. A day is
@@ -204,7 +204,7 @@ for i in range(a.rounds):
     else:
         try:
             b = json.loads(p.stdout)
-            if not (re.search(r"(?:^|[^0-9-])-?[0-9]{1,3}°$|–°$", b["text"]) and "\n" not in b["tooltip"]
+            if not (re.search(r"(?:^|[^0-9-])-?[0-9]{1,3}°$|-°$", b["text"]) and "\n" not in b["tooltip"]
                     and len(b["tooltip"]) < 200 and isinstance(b["class"], list)):
                 errs.append("bar: %r" % b)
         except (ValueError, KeyError, TypeError):

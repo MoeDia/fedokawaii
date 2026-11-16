@@ -30,8 +30,8 @@ answer_file() { stub curl 'cat "$TMP/answer"; r='"$1"'; : >"$TMP/curl.done"; exi
 fetched() { waitfor 5 test -e "$TMP/curl.done" || { _no "no fetch was started"; return 1; }; /bin/sleep 0.3; rm -f "$TMP/curl.done"; }
 cached() { setup; kawa-weather >/dev/null; fetched; }      # a fresh, good cache
 bar() { kawa-weather --bar; }
-# nothing known: the cloud, 10 px, "–°", faint (the class), the tooltip TIP (S100.2)
-NONE() { jq -cn --arg t "$ICON_CLOUD_BAR$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP–°" --arg tip "$1" '{text: $t, tooltip: $tip, class: ["sky", "none"]}'; }
+# nothing known: the cloud, 6 px, "-°" (the class says none), the tooltip TIP (S100.2)
+NONE() { jq -cn --arg t "$ICON_BAR_CLOUD-°" --arg tip "$1" '{text: $t, tooltip: $tip, class: ["sky", "none"]}'; }
 # the glyph in its own colour (themes/dark: the sun gold, the moon mauve, the other skies muted)
 . "$REPO/configs/home/.config/fedokawaii/themes/dark/colors.sh"
 span() { printf "<span color='#%s'>%s</span>" "$1" "$2"; }
@@ -48,7 +48,7 @@ URL='https://api.open-meteo.com/v1/forecast\?latitude=25.35&longitude=55.40&curr
 case_ "first run (no cache): the city at once, never waiting for the network; the forecast fetched behind"
 setup
 eq "$(kawa-weather)" "Sharjah"
-eq "$(bar)" "$(NONE "Sharjah · the forecast is coming")" "the bar: never vanishes (S100.2) — the cloud, –°, why"
+eq "$(bar)" "$(NONE "Sharjah · the forecast is coming")" "the bar: never vanishes (S100.2) — the cloud, -°, why"
 fetched
 called "^curl -fsS --proto =https --max-time 8 $URL$"
 eq "$(jq -r .place "$CACHE")" "25.35:55.40" "kept with the place it is for"
@@ -97,15 +97,15 @@ kawa-weather >/dev/null; fetched
 [[ -e $HOME/.cache/kawa-weather.failed ]] && _no "the reason stayed" || _ok
 
 # ── the bar ──────────────────────────────────────────────────────────────────
-G5=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP G4=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP
+G6=$ICON_GAP$ICON_GAP$ICON_GAP   # (6 px: a sign to its value, the design of 16 Nov 2026)
 fig() { local s=$1; s=${s##*"$ICON_GAP"}; s=${s##*"$ICON_GAP1"}; printf '%s' "$s"; }   # (the figures alone)
-case_ "the bar: the sky's monoline glyph, 10 px, the temperature now (S91.4); the sky as its class; the city and the sky in words as its tooltip"
+case_ "the bar: the sky's sign in the accent, 6 px, the temperature now; the sky as its class; the city and the sky in words as its tooltip"
 cached; j=$(bar); json_lines "$j"
-eq "$j" "$(jq -cn --arg t "$(span "$C_GOLD" "$ICON_SUN_BAR")${G5}33°" '{text: $t, tooltip: "Sharjah · clear", class: ["sky", "sky-clear"]}')"
+eq "$j" "$(jq -cn --arg t "$(span "$C_ACCENT" "$ICON_SUN_BAR")${G6}33°" '{text: $t, tooltip: "Sharjah · clear", class: ["sky", "sky-clear"]}')"
 case_ "the bar over an hour old (offline): its age in the tooltip, and a class to show it by"
 touch -d '-3 hours' "$CACHE"; answer '' 6
 j=$(bar); eq "$(tip "$j")" "Sharjah · clear · 3 h old"; eq "$(jq -c .class <<<"$j")" '["sky","sky-clear","stale"]'
-eq "$(text_of "$j")" "$ICON_SUN_BAR${G5}33°" "stale: no colour of its own on the glyph, all muted (the class)"
+eq "$(text_of "$j")" "$ICON_SUN_BAR${G6}33°" "stale: no colour of its own on the sign (the class)"
 fetched; eq "$(tip "$(bar)")" "Sharjah · clear · offline · 3 h old" "and why, once the fetch failed"
 fetched
 case_ "whole degrees, rounded half up: 29.5 → 30, -0.4 → 0 (never -0), -5.5 → -5, -5.6 → -6"
@@ -113,12 +113,10 @@ for t in 29.5:30 29.4:29 -0.4:0 -0.5:0 -5.5:-5 -5.6:-6 0:0; do
   setup; forecast ".current.temperature_2m = ${t%:*}"; kawa-weather >/dev/null; fetched
   eq "$(fig "$(text_of "$(bar)")")" "${t#*:}°" "${t%:*}"
 done
-case_ "a temperature starting with a 1: its first column of air taken off the gap (9 px of it, not 10), no other"
-for t in 33:no 15:l1 100:l1 -5:no 0:no 9:no 21:no -12:no; do
-  setup; forecast ".current.temperature_2m = ${t%:*}"; kawa-weather >/dev/null; fetched
-  x=$(text_of "$(bar)")
-  S=$(span "$C_GOLD" "$ICON_SUN_BAR")
-  if [[ ${t#*:} == l1 ]]; then eq "$x" "$S$G4$ICON_GAP1${t%:*}°" "${t%:*}"; else eq "$x" "$S$G5${t%:*}°" "${t%:*}"; fi
+case_ "the gap holds whatever the figures: 6 px, no figure's air counted (every digit of the face as wide)"
+for t in 33 15 100 -5 0 9 -12; do
+  setup; forecast ".current.temperature_2m = $t"; kawa-weather >/dev/null; fetched
+  eq "$(text_of "$(bar)")" "$(span "$C_ACCENT" "$ICON_SUN_BAR")$G6$t°" "$t"
 done
 case_ "the sky: every WMO code Open-Meteo sends, its icon and words; the moon for a clear night"
 setup; kawa-weather >/dev/null; fetched
@@ -140,20 +138,10 @@ for c in 0:1:clear 1:1:clear 0:0:clear-night 1:0:clear-night 2:1:partly 2:0:part
   IFS=: read -r code day pic <<<"$c"
   jq -c --argjson c "$code" --argjson d "$day" '.current.weather_code = $c | .current.is_day = $d' "$CACHE" >"$CACHE.x" && mv "$CACHE.x" "$CACHE"
   j=$(bar); eq "$(jq -c .class <<<"$j")" "[\"sky\",\"sky-$pic\"]" "code $code, is_day $day"
-  case $pic in clear) c=$C_GOLD v=SUN ;; clear-night) c=$C_MAUVE v=MOON ;; *) c=$C_MUTED v=${pic^^}; v=${v//-/_} ;; esac; v=ICON_${v}_BAR
-  pad=''; [[ $pic == clear-night ]] && pad=$ICON_GAP
-  eq "$(text_of "$j")" "$pad$(span "$c" "${!v}")$pad${G5}33°" "code $code, is_day $day: the glyph's colour"
-  w=$(python3 -B -I - "$REPO/configs/home/.local/share/fonts/SumiIconsBar.ttf" "$(text_of "$j" | sed -E 's/<[^>]*>//g; s/33°//')" <<'PY'
-import sys
-from fontTools.ttLib import TTFont
-t = TTFont(sys.argv[1]); cm = t.getBestCmap(); h = t["hmtx"]
-print(sum(h[cm[ord(c)]][0] for c in sys.argv[2] if ord(c) in cm) - 5 * h[cm[0xFE053]][0])
-PY
-)
-  [[ $c != "$C_GOLD" ]] || sunw=$w
-  [[ ${sunw:-} == "$w" ]] && _ok || _no "sky-$pic: glyph cell $w, the sun's ${sunw:-?}: the tile would change width"
+  case $pic in clear) v=SUN ;; clear-night) v=MOON ;; *) v=${pic^^}; v=${v//-/_} ;; esac; v=ICON_${v}_BAR
+  eq "$(text_of "$j")" "$(span "$C_ACCENT" "${!v}")${G6}33°" "code $code, is_day $day: the sign in the accent"
 done
-case_ "every sky the bar can show has its glyph in Sumi Icons Bar (S91.4: the earlier pictures kept, one switch away)"
+case_ "every sky the bar can show has its sign in Sumi Bar, 9 px wide (the tile never changes width)"
 skies=$(grep -o 'pic=[a-z]*' "$REPO/bin/kawa-weather" | cut -d= -f2 | sort -u)
 skies=$(printf '%s\n' $skies clear-night partly-night | sort -u | tr '\n' ' ')
 eq "$skies" "clear clear-night cloud fog partly partly-night rain snow storm " "nine skies"

@@ -110,19 +110,19 @@ case_ "a song plays: the cassette, the title, a red rule, then the artist in the
 setup; step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"
 out=$(bar)
 json_lines "$out"; markup_ok "$out"
-eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Plastic Love${ICON_NP_RULE}Mariya Takeuchi"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Plastic Love - Mariya Takeuchi"
 eq "$(cat "$XDG_RUNTIME_DIR/kawa-nowplaying.player")" spotify "the player shown, kept for the keys"
 eq "$(tail -n 1 <<<"$out" | python3 -c 'import json,sys; print(json.load(sys.stdin)["class"])')" "['playing', 'r3']" "its class: playing, and the last letter's own air (the i of Takeuchi, bold: 3 px)"
 setup; step "$(P mpv Playing '' 'holiday.mkv')"; eq "$(bar | tail -n 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["class"])')" "['playing', 'r1']" "no artist: the title's last letter (v: its column of air, as every letter's)"
 setup; step "$(P spotify Paused 'Cool' 'Song')"; eq "$(bar | tail -n 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["class"])')" "['paused', 'r3']" "paused; l (of Cool), bold: 3 px of air"
 setup; step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"; out=$(bar)
-has "$(tail -n 1 <<<"$out")" "\"${ICON_BAR_CASSETTE_A}<span line_height='14336'>Plastic Love<span color='#$(colour C_ACCENT_TEXT)'>${ICON_NP_RULE}</span><span color='#$(colour C_FAINT)'>Mariya Takeuchi</span></span>\"" "the rule in the accent text colour, the artist quieter than the title"
+has "$(tail -n 1 <<<"$out")" "\"${ICON_BAR_CASSETTE_A}<span line_height='14336'>Plastic Love - Mariya Takeuchi</span>\"" "one ink: a dash, then the artist"
 
 case_ "… with sound: the meter in the wings either side of the clock (8 thin columns each, 0–9 — a pixel a level, 1 to 10 px —, lowest notes nearest the clock), each column in its height's ink — our red rising, dim at the floor to bright at the top; the label the cassette and the words alone"
 setup; printf '%s\n' "0;1;2;3;4;5;6;4;3;2;1;0;0;1;2;6;" "0;2;4;7;8;9;6;3;9;3;1;0;0;5;8;6;" >"$NP/frames"
 step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"
 wings_up; out=$(bar); wings_down
-json_lines "$out"; eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Plastic Love${ICON_NP_RULE}Mariya Takeuchi"
+json_lines "$out"; eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Plastic Love - Mariya Takeuchi"
 L=$(cat "$TMP/wing-left") Rw=$(cat "$TMP/wing-right")
 json_lines "$L"; json_lines "$Rw"; markup_ok "$L"; markup_ok "$Rw"
 eq "$(head -n 1 <<<"$L")" '{"text":""}' "a wing starts empty"
@@ -143,7 +143,7 @@ L=$(cat "$TMP/wing-left") Rw=$(cat "$TMP/wing-right")
 dark=$(. "$HOME/.config/fedokawaii/themes/dark/colors.sh"; printf '%s %s %s' "$C_WING" "$C_FAINT" "$C_ACCENT_TEXT")
 eq "$(tail -n 1 <<<"$L")" "{\"text\":\"$(columns 0 2 4 7 8 9 6 3)\",\"class\":\"playing\"}" "the left wing: the light ladder"
 eq "$(tail -n 1 <<<"$Rw")" "{\"text\":\"$(columns 9 3 1 0 0 5 8 6)\",\"class\":\"playing\"}" "the right wing: the light ladder"
-has "$(tail -n 1 <<<"$out")" "Plastic Love<span color='#$(colour C_ACCENT_TEXT)'>${ICON_NP_RULE}</span><span color='#$(colour C_FAINT)'>Mariya Takeuchi</span>" "the light accent text and the light faint"
+has "$(tail -n 1 <<<"$out")" "Plastic Love - Mariya Takeuchi</span>" "the label: no colour of its own"
 for c in $dark; do lacks "$out$L$Rw" "$c" "the dark theme's $c"; done
 case_ "… a switch from the dark theme to the light while it runs: the next label and the wings are in the new theme's inks (read again)"
 setup; : >"$NP/hold"; printf '%s\n' "0;2;4;7;8;9;6;3;9;3;1;0;0;5;8;6;" >"$NP/frames"
@@ -159,8 +159,6 @@ first=$(grep -m 1 '"playing"' "$TMP/wing-right"); later=$(tail -n 1 "$TMP/wing-r
 has "$first" "<span color='#${dk[9]}'>$ICON_EQ_9</span>" "the wing's first frame: the dark ladder"
 has "$later" "<span color='#${lt[9]}'>$ICON_EQ_9</span>" "the wing after the switch: the light ladder"
 lacks "$later" "${dk[9]}" "nothing of the dark ladder left"
-has "$(grep -m 1 'Plastic Love<' "$TMP/out")" "<span color='#$(colour C_FAINT dark)'>Mariya" "the label before: the dark faint"
-has "$(grep 'Love II' "$TMP/out" | tail -n 1)" "<span color='#$(colour C_FAINT light)'>Mariya" "the label after: the light faint"
 case_ "the wings: a module of their own each (--wing left|right), reading a fifo of its own; another side: misuse"
 for w in left right; do
   [[ -p $XDG_RUNTIME_DIR/kawa-nowplaying/wing-$w && ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/wing-$w.pid ]] && _ok || _no "$w: its fifo, or a pid file left behind"
@@ -170,7 +168,7 @@ rc 2 kawa-nowplaying --wing middle; rc 2 kawa-nowplaying --wing
 case_ "no wing running (the bar of a monitor without the clock): the label all the same, nothing written to a fifo nobody reads"
 setup; printf '%s\n' "5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;" >"$NP/frames"
 step "$(P spotify Playing A Song)"
-out=$(bar); eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}A"; [[ ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/wing-left ]] && _ok || _no "a fifo made for a wing that never ran"
+out=$(bar); eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song - A"; [[ ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/wing-left ]] && _ok || _no "a fifo made for a wing that never ran"
 case_ "… the reels turn while there is sound (every 12th frame: 5 a second at 60), not in silence"
 setup; cava_frames 24
 step "$(P spotify Playing A Song)"
@@ -208,7 +206,7 @@ eq "$(last "$(cat "$TMP/wing-left")") $(last "$(cat "$TMP/wing-right")")" "playi
 
 case_ "no artist (a video): the television and just the title — no rule"
 setup; step "$(P mpv Playing '' 'holiday.mkv' file:///home/dia/downloads/holiday.mkv)"
-out=$(bar); eq "$(last "$out")" "playing|${ICON_BAR_TV_0}holiday.mkv"; lacks "$out" "$ICON_NP_RULE" "no artist, no rule"
+out=$(bar); eq "$(last "$out")" "playing|${ICON_BAR_TV_0}holiday.mkv"; lacks "$out" " - " "no artist, no dash"
 
 # ── a video or sound ─────────────────────────────────────────────────────────
 # One run of the bar over many players, each playing a title of its own (k1, k2 …: no two labels
@@ -273,7 +271,7 @@ step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
 wings_up; out=$(bar); wings_down
 eq "$(tail -n 1 "$TMP/wing-left") $(tail -n 1 "$TMP/wing-right")" '{"text":""} {"text":""}' 
 json_lines "$out"
-eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}A"
+eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song - A"
 waitfor 2 eval '! alive "$NP/cava.pids"' && _ok || _no "cava still runs while paused (2 s on)"
 case_ "paused after the picture had moved: back to its first frame and still — the reels (sound), the television (video)"
 setup; cava_frames 12
@@ -281,7 +279,7 @@ step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
 step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
 out=$( export NP_GAP=0.8; bar ); json_lines "$out"
 eq "$(pics "$out")" aba "playing: the second reel at the 12th frame; paused: the first again"
-eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}A"
+eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song - A"
 setup; cava_frames 20
 step "$(P mpv Playing '' film.mkv "$FILM")" "$(P mpv Playing '' film.mkv "$FILM")"
 step "$(P mpv Paused '' film.mkv "$FILM")" "$(P mpv Paused '' film.mkv "$FILM")"
@@ -319,7 +317,7 @@ step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
 mkdir -p "$XDG_RUNTIME_DIR/kawa-nowplaying"; printf '%s\n' "${EPOCHREALTIME/./}" >"$XDG_RUNTIME_DIR/kawa-nowplaying/click"
 wings_up; kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
 waitfor 3 test -s "$NP/cava.pids"; sleep 0.5
-eq "$(last "$(cat "$TMP/out")")" "paused|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}A" "a click from before the player paused: not a play (its sound is the fading song)"
+eq "$(last "$(cat "$TMP/out")")" "paused|${ICON_BAR_CASSETTE_A}Song - A" "a click from before the player paused: not a play (its sound is the fading song)"
 printf '%s\n' "${EPOCHREALTIME/./}" >"$XDG_RUNTIME_DIR/kawa-nowplaying/click"
 kill "$(head -n 1 "$NP/cava.pids")"                 # (cava again: its frames, the sound, come after the click)
 waitfor 3 eval 'grep -q "\"playing\"" "$TMP/out"' && _ok || _no "the label did not follow the click's sound"
@@ -352,7 +350,7 @@ setup; bv=$(P chromium.instance42 Paused 'Some Channel' 'A video' '' "$(art 1280
 step "$(P spotify Playing Artist Song)" "$(P spotify Playing Artist Song)"
 step "$bv" "$bv" "$(P spotify Playing Artist Song)"
 out=$(bar)
-eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}Artist"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song - Artist"
 eq "$(cat "$XDG_RUNTIME_DIR/kawa-nowplaying.player")" spotify
 case_ "both paused: the last one paused is shown (a video: its television, still)"
 setup; fv=$(P mpv Paused '' film.mkv "$FILM")
@@ -365,7 +363,7 @@ step "$mv" "$(P spotify Paused Artist Song)" "$mv"
 step "$(P spotify Paused Artist Song)" "$(P spotify Paused Artist Song)"
 out=$(bar)
 has "$(shown "$out")" "playing|${ICON_BAR_TV_0}film.mkv" "the video first"
-eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}Artist"
+eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song - Artist"
 case_ "the last player quits: hidden"
 setup
 step "$(P mpv Playing '' film.mkv)" "$(P mpv Playing '' film.mkv)"
@@ -384,26 +382,26 @@ setup
 step "$(P spotify Playing "Tom & Jerry's \"Band\"" "<Live> 'Hall' \\ & more")"
 out=$(bar)
 json_lines "$out"; markup_ok "$out"
-eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}<Live> 'Hall' \\ & more${ICON_NP_RULE}Tom & Jerry's" "(an artist over 16 letters: cut at a word's end)"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}<Live> 'Hall' \\ & more - Tom & Jerry's" "(an artist over 16 letters: cut at a word's end)"
 case_ "… also while paused"
 setup; step "$(P spotify Paused "A&B" "<x>")"
 out=$(bar); json_lines "$out"; markup_ok "$out"
-eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}<x>${ICON_NP_RULE}A&B"
+eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}<x> - A&B"
 case_ "control characters (tab, ESC, CR) in a title: spaces, still valid JSON"
 setup; step "$(P spotify Playing $'Art\tist' $'Ti\x1btle\rhere')"
 out=$(bar); json_lines "$out"
-eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Ti tle here${ICON_NP_RULE}Art ist"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Ti tle here - Art ist"
 case_ "a title with a line break: the first line shown, the rest skipped, nothing stops"
 setup; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"
 step "$(P mpv Playing '' $'Part one\nPart two')" "$(P mpv Playing '' 'Part one')"
 wings_up; out=$(bar); wings_down; json_lines "$out"
 eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Part one"
 eq "$(last "$(cat "$TMP/wing-left")") $(last "$(cat "$TMP/wing-right")")" "playing|$(EQ 1 1 1 1 1 1 1 1) playing|$(EQ 1 1 1 1 1 1 1 1)"
-case_ "a very long title: the artist cut at a word's end to 16 letters or fewer, the title to what is left of 40 (the rule between them counts for two) — never an ellipsis"
+case_ "a very long title: the artist cut at a word's end to 16 letters or fewer, the title to what is left of 40 (the dash between them counts for two) — never an ellipsis"
 setup; step "$(P spotify Playing 'Some Extremely Long Artist Name That Goes On' 'An Even Longer Title Of A Song That Never Ends At All')"
 t=$(last "$(bar)"); t=$(strip "$t")
-eq "$t" "An Even Longer Title Of${ICON_NP_RULE}Some Extremely"
-((${#t} + 1 <= 40)) && _ok || _no "${#t} characters and the rule, which counts for two"; lacks "$t" "…"
+eq "$t" "An Even Longer Title Of - Some Extremely"
+((${#t} - 1 <= 40)) && _ok || _no "${#t} characters with the dash and its spaces, which count for two"; lacks "$t" "…"
 case_ "one long word: its last letters go (never half a letter: an accent stays with its letter)"
 setup; step "$(P spotify Playing '' "Abcdefghijklmnopqrstuvwxyzabcdefghijklm"$'e\u0301'"xyz")"
 t=$(last "$(bar)"); t=$(strip "$t")
@@ -412,20 +410,20 @@ case_ "Arabic and Japanese: counted in characters (never cut mid-letter), valid 
 setup; step "$(P spotify Playing 'فيروز' 'نسم علينا الهوى من مفرق الوادي يا هوى دخل الهوى خدني على بلادي')"
 out=$(bar); json_lines "$out"
 t=$(last "$out"); t=$(strip "$t")
-eq "$t" "نسم علينا الهوى من مفرق الوادي يا${ICON_NP_RULE}فيروز" "Arabic is written with spaces: cut at a word's end"
+eq "$t" "نسم علينا الهوى من مفرق الوادي يا - فيروز" "Arabic is written with spaces: cut at a word's end"
 setup; step "$(P spotify Playing '竹内まりや' 'プラスティック・ラヴ（2021リマスター・エクステンデッド・クラブ・ミックス・バージョン）')"
 out=$(bar); json_lines "$out"
 t=$(last "$out"); t=$(strip "$t")
-eq "$t" "プラスティック・ラヴ（2021リマスター・エクステンデッド・クラブ${ICON_NP_RULE}竹内まりや" "Japanese has no spaces: cut at a character, all 33 that are left of the 40 (the artist 5, the rule 2)"
+eq "$t" "プラスティック・ラヴ（2021リマスター・エクステンデッド・クラブ - 竹内まりや" "Japanese has no spaces: cut at a character, all 33 that are left of the 40 (the artist 5, the rule 2)"
 case_ "… also when the session's locale is C (byte counting would cut a letter in half)"
 setup; step "$(P spotify Playing '竹内まりや' 'プラスティック・ラヴ（2021リマスター・エクステンデッド・クラブ・ミックス・バージョン）')"
 out=$(LC_ALL=C bar); json_lines "$out"
 t=$(last "$out"); t=$(strip "$t")
-eq "$t" "プラスティック・ラヴ（2021リマスター・エクステンデッド・クラブ${ICON_NP_RULE}竹内まりや"
+eq "$t" "プラスティック・ラヴ（2021リマスター・エクステンデッド・クラブ - 竹内まりや"
 setup; step "$(P spotify Playing 'คาราบาว' 'เมดอินไทยแลนด์เวอร์ชันพิเศษที่ยาวมากจนต้องตัดออกบ้าง')"
 out=$(LC_ALL=C bar); json_lines "$out"
 t=$(last "$out"); t=$(strip "$t")
-eq "${#t}" 39 "Thai has no spaces either: a character's edge (31 of the title, the rule, 7 of the artist)"; eq "$t" "เมดอินไทยแลนด์เวอร์ชันพิเศษที่ย${ICON_NP_RULE}คาราบาว"
+eq "${#t}" 41 "Thai has no spaces either: a character's edge (31 of the title, the dash, 7 of the artist)"; eq "$t" "เมดอินไทยแลนด์เวอร์ชันพิเศษที่ย - คาราบาว"
 
 # ── the program around it ────────────────────────────────────────────────────
 case_ "playerctl missing: the module hidden, and the script ends (waybar starts it again a second later)"
@@ -436,7 +434,7 @@ case_ "cava missing: the cassette and the title, no meter"
 setup; rm "$STUBS/cava"; printf '%s\n' "5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;" >"$NP/frames"
 step "$(P spotify Playing A Song)"
 out=$(PATH=$(minipath bash cat timeout pkill pgrep cp cut grep head) bar)
-eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song${ICON_NP_RULE}A"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song - A"
 case_ "the bar goes away (waybar killed: SIGPIPE ignored, the next write fails): the script ends, playerctl and cava with it"
 setup; : >"$NP/hold"; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"
 step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"

@@ -69,16 +69,15 @@ eq "$(st)" ""; eq "$(rings)" 0; not_called '^notify-send'
 # ── the bar ──────────────────────────────────────────────────────────────────────────
 case_ "the bar: the clock the time alone, always; the timer a cell of its own — empty while none runs, at once beside the clock when one is set (its colour the class's: style.css)"
 setup; bar_up; bar_up timer
-[[ $(last) =~ ^\{\"text\":\"(0[0-9]|1[0-2]):[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the time, no class at any hour (S109.3c): $(last)"
-# (S73: the seconds' colon blinks: there on an even second, a space as wide on an odd one — each
-# line the bar was sent, two seconds of them at least)
+[[ $(last) =~ ^\{\"text\":\"(1[0-2]|[1-9]):[0-5][0-9]:[0-5][0-9][^\<]{1,16}\<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the time, no class at any hour (S109.3c): $(last)"
+# ("7:23:05 PM", the design of 16 Nov 2026: the colons stand still — each line the bar was sent, two
+# seconds of them at least)
 sleep 2.1; bad=""; n=0
 while IFS= read -r l; do
-  [[ $l =~ ^\{\"text\":\"[01][0-9]:[0-5][0-9](.)([0-5][0-9])\  ]] || continue
-  n=$((n + 1)); c=${BASH_REMATCH[1]}; ((10#${BASH_REMATCH[2]} % 2)) && w=' ' || w=':'
-  [[ $c == "$w" ]] || bad+=" ${l:9:8}"
+  [[ $l =~ ^\{\"text\":\"[0-9]{1,2}:[0-5][0-9](.)[0-5][0-9] ]] || continue
+  n=$((n + 1)); [[ ${BASH_REMATCH[1]} == : ]] || bad+=" ${l:9:8}"
 done <"$TMP/bar.0"
-((n >= 2)) && [[ -z $bad ]] && _ok || _no "the seconds' colon not blinking with the seconds ($n lines):$bad"
+((n >= 2)) && [[ -z $bad ]] && _ok || _no "the seconds' colon not there at every second ($n lines):$bad"
 eq "$(last 1)" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 sw() { awk '/^voluntary_ctxt_switches/ { print $2 }' "/proc/$1/status"; }   # sw PID — how often it has slept and woken
 a=$(sw "${BARS[1]}"); sleep 2.2; b=$(sw "${BARS[1]}")
@@ -89,7 +88,7 @@ within 300 "$TMP/bar.1" '"class":"timer"' && _ok || _no "no timer on the bar 0.3
 # should a second turn meanwhile)
 [[ $(last 1) == '{"text":"'"${ICON_BAR_HOURGLASS}"@(10:00|09:59)'","class":"timer"}' ]] && _ok || _no "the hourglass and the time left: $(last 1)"
 within 2500 "$TMP/bar.1" "${ICON_BAR_HOURGLASS}09:59" && _ok || _no "the second after: $(last 1)"
-[[ $(last) =~ ^\{\"text\":\"(0[0-9]|1[0-2]):[0-5][0-9][:\ ][0-5][0-9]\ \<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the clock keeps to the time (its colon blinking): $(last)"
+[[ $(last) =~ ^\{\"text\":\"(1[0-2]|[1-9]):[0-5][0-9]:[0-5][0-9][^\<]{1,16}\<span\ color=\'#[0-9a-f]{6}\'\>[AP]M\</span\>\"\}$ ]] && _ok || _no "the clock keeps to the time: $(last)"
 case_ "two monitors, two bars: both draw it, both at once"
 bar_up timer; within 300 "$TMP/bar.2" "${ICON_BAR_HOURGLASS}09:5" && _ok || _no "the second bar: $(last 2)"
 case_ "waybar restarted: the new bar reads the timer from the runtime folder"
@@ -145,7 +144,7 @@ wb() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); import pa
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(eval(sys.argv[3]))' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1"; }
 eq "$(wb 'c["custom/time"]["on-click"]')" "setsid -f kawa-timer"
 eq "$(wb 'c["custom/date"]["on-click"]')" "setsid -f kawa-calendar"; eq "$(wb '"custom/day" in c')" "False" "no day's kanji (S109.3c)"
-eq "$(wb '" ".join(c["group/when"]["modules"])')" "custom/wing-left custom/date custom/time custom/wing-right" "the clock and the music's wings, one scroll"
+eq "$(wb '" ".join(c["group/when"]["modules"])')" "custom/date custom/time custom/weather" "the date, the time, the sky: one group in the middle"
 eq "$(wb 'c["custom/time"]["exec"]')" "kawa-timer bar"; eq "$(wb 'c["custom/timer"]["exec"]')" "kawa-timer bar timer"
 eq "$(wb 'c["custom/timer"]["on-click"]')" "setsid -f kawa-timer"; eq "$(wb 'c["custom/timer"]["exec-on-event"]')" False
 eq "$(wb '" ".join(c["group/status"]["modules"][:2])')" "custom/nowplaying custom/timer"

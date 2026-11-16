@@ -1,6 +1,6 @@
 ── launch ─────────────────────────────────────────────────────────
 Super+Return            terminal (foot)
-Super+Space             launcher (also the scroll in the bar)
+Super+Space             launcher
 Super+B                 browser (Helium)
 Super+E                 files (yazi)
 Super+X                 quick settings (also the face at the bar's right end)

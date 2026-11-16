@@ -88,16 +88,17 @@ jtext() {
   [[ $j == "<span line_height='14336'>"*"</span>" ]] && { j=${j#"<span line_height='14336'>"}; j=${j%"</span>"}; }
   printf '%s\n' "$j"
 }
-# tagrow [MON/] — the three workspaces as the bar shows them: "1:sel 2:occ 3:emp" (- hidden;
-# each is its kanji numeral on the bar)
-# the workspaces' numerals as the bar draws them: 一 … 三 drawn 16 × 16 (icons.sh's ws-1 … ws-3 bar twins)
-mapfile -t KANJI_DIGITS < <(. "$REPO/configs/home/.config/fedokawaii/icons.sh"; for n in 1 2 3; do v=ICON_WS_${n}_BAR; printf '%s\n' "${!v}"; done)
+# tagrow [MON/] — the three workspaces as the bar shows them: "1:sel 2:occ 3:emp" (- hidden): each a box on the
+# bar, and the box its state's (icons.sh's ws-box signs: filled where you are, a dot inside one that holds
+# windows or asks, an outline else)
+declare -A WS_BOXES
+eval "$(. "$REPO/configs/home/.config/fedokawaii/icons.sh"; printf 'WS_BOXES=([selected]=%q [occupied]=%q [urgent]=%q [empty]=%q)' "$ICON_WS_BOX_ON_BAR" "$ICON_WS_BOX_HELD_BAR" "$ICON_WS_BOX_HELD_BAR" "$ICON_WS_BOX_BAR")"
 tagrow() {
   local i j c out=""
   for i in 1 2 3; do
     rd j "${1:-}tag$i"
     if [[ $j == '{"text":""}' ]]; then c=-
-    elif [[ $j =~ \"class\":\[\"tag\",\"([a-z]+)\"\] && $j == *"\"text\":\"${KANJI_DIGITS[i - 1]}\""* ]]; then c=${BASH_REMATCH[1]:0:3}
+    elif [[ $j =~ \"class\":\[\"tag\",\"([a-z]+)\"\] && $j == *"\"text\":\"${WS_BOXES[${BASH_REMATCH[1]}]:-none}\""* ]]; then c=${BASH_REMATCH[1]:0:3}
     else c="?"; fi
     out+="$i:$c "
   done

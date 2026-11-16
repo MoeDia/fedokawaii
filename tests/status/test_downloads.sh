@@ -80,50 +80,24 @@ fake_tool rsync "$HOME/copy.iso" 2000000; eq "$(kawa-downloads list)" ""; kill "
 case_ "the mark: the percent of all, bytes over bytes (no count, no sizes); the mark alone while no total is known; a job of any name counts"
 world; dl Hades 400 1600
 I=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_BAR_DL_0")   # (at rest: the arrow's first frame)
-F=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_DL_FILL_5")   # (25 %: five steps of the tray's fill)
-T=$(sed -n 's/^C_HP_HI=\([0-9a-f]*\).*/\1/p' "$HOME/.config/fedokawaii/current/colors.sh")
-H=$(sed -n 's/^C_HP=\([0-9a-f]*\).*/\1/p' "$HOME/.config/fedokawaii/current/colors.sh")
-F4=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_DL_FILL_4")
-eq "$(mark)" '{"text": "<span color='"'#$T'"'>'"$F"'</span><span color='"'#$H'"'>'"$F4"'</span>'"$I"'25<span fgalpha='"'"'55%'"'"'>%</span>", "class": "downloading"}'
+eq "$(mark)" '{"text": "'"$I"'25%", "class": "downloading"}'
 : >"$D/a.crdownload"
-out=$(mark); has "$out" "$I""25<span"; lacks "$out" count
+out=$(mark); has "$out" "$I""25%"; lacks "$out" count
 sleep 600 & job=$!; on_exit "kill $job 2>/dev/null"; mkdir -p "$XDG_RUNTIME_DIR/kawa-downloads"
 printf 'a.zip\t1600\t1600\t/tmp/a.zip\n' >"$XDG_RUNTIME_DIR/kawa-downloads/pack.$job"
-has "$(mark)" "$I""62<span"
+has "$(mark)" "$I""62%"
 rm -f "$XDG_RUNTIME_DIR/kawa-downloads/pack.$job"; world; : >"$D/b.crdownload"
 has "$(mark)" '"bare"'
-B=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_DL_0_BAR")   # (its bar twin: the 20 px drawing, no air)
+B=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_DL_0_BAR")   # (the sign alone)
 has "$(mark)" "\"text\": \"$B\"" "the mark alone: its bar twin"
-case_ "…under 10 %: an unseen digit before it, so the tile keeps its width as the percent grows"
-world; dl Hades 80 1600; has "$(mark)" "$I<span fgalpha='1'>0</span>5<span"
-world; dl Hades 400 1600; lacks "$(mark)" "fgalpha='1'"
 case_ "…lit while its menu is open (its button's marker, its pid alive)"
 sleep 600 & p=$!; on_exit "kill $p 2>/dev/null"; printf '%s kawa-downloads\n' "$p" >"$XDG_RUNTIME_DIR/kawa-drop.open"
 has "$(mark)" '"active"'
 printf '%s kawa-weather\n' "$p" >"$XDG_RUNTIME_DIR/kawa-drop.open"; lacks "$(mark)" '"active"' "another script's menu: not lit"
 rm -f "$XDG_RUNTIME_DIR/kawa-drop.open"
 
-case_ "the percent inside the mark: its tray filled from the left, 5 % a step (dl_fill_N, no advance, before the mark) in tairyoku's inks — its front hp_hi (the last column, whole or its bottom pixel) under the body (every other column, whole) in hp, no fire; none under 5 %; strong while lit"
-fills() { python3 -I -c 'import json, re, sys
-t = json.loads(sys.stdin.read())["text"]
-print(" ".join(f"{c}:{ord(g):X}" for c, g in re.findall(r"<span color=.#([0-9a-f]+).>(.)</span>", t)) or "none")'; }
-code() { (. "$HOME/.config/fedokawaii/icons.sh"; v=ICON_DL_${2:-FILL}_$1; printf '%X' "'${!v}"); }
-col() { sed -n "s/^$1=\([0-9a-f]*\).*/\1/p" "$HOME/.config/fedokawaii/current/colors.sh"; }
-world; T=$(col C_HP_HI) H=$(col C_HP) S=$(col C_STRONG)
-[[ -n $T && -n $H ]] && _ok || _no "no C_HP, C_HP_HI in colors.sh"
-world; dl Hades 40 1600; eq "$(mark | fills)" none "2 %: no fill yet"
-world; dl Hades 80 1600; eq "$(mark | fills)" "$T:$(code 1)" "5 %: the first step (the first column's bottom pixel), the front"
-world; dl Hades 160 1600; eq "$(mark | fills)" "$T:$(code 2) $H:$(code 1)" "10 %: the first column the body, the second's bottom pixel the front"
-world; dl Hades 240 1600; eq "$(mark | fills)" "$T:$(code 3) $H:$(code 2 BODY)" "15 %: two whole columns no step has (dl_body_2), the third's bottom pixel the front"
-world; dl Hades 1000 1600; eq "$(mark | fills)" "$T:$(code 12) $H:$(code 11)" "62 %: twelve steps, nine whole columns the body, the tenth's bottom pixel the front"
-world; dl Hades 1360 1600; eq "$(mark | fills)" "$T:$(code 17) $H:$(code 16)" "85 %: no fire (nearly done is no danger)"
-world; dl Hades 1600 1600; eq "$(mark | fills)" "$T:$(code 20) $H:$(code 19)" "100 %: all twenty, the sixteenth column the front"
-world; dl Hades 1280 1600; eq "$(mark | fills)" "$T:$(code 16) $H:$(code 15)" "80 %: the front one column (it was four)"
-world; dl Hades 1000 1600; sleep 600 & p=$!; on_exit "kill $p 2>/dev/null"
-printf '%s kawa-downloads\n' "$p" >"$XDG_RUNTIME_DIR/kawa-drop.open"; eq "$(mark | fills)" "$S:$(code 12)" "lit (its icon teal): the fill strong"
-rm -f "$XDG_RUNTIME_DIR/kawa-drop.open"
-world; dl Hades 1000 1600; rm -f "$HOME/.config/fedokawaii/current/colors.sh"; eq "$(mark | fills)" none "no theme at hand: the mark alone, as before"
-has "$(cat "$REPO/art/icons.txt")" "@dl-fill-20 adv=0 x=0" "drawn with no advance (art/icons.txt)"
+case_ "one ink: no colour, no fill, nothing unseen in the mark at any percent (the design of 16 Nov 2026)"
+for b in 0 80 400 1200 1600; do world; dl Hades "$b" 1600; lacks "$(mark)" "<span" "$b of 1600"; done
 
 case_ "bar --follow (what the bar runs): while anything downloads the arrow drops into its tray — six frames, 8 a second, each its own glyph; the percent beside it"
 world; dl Hades 400 1600
@@ -134,10 +108,10 @@ n=$(grep -c . "$TMP/follow"); ((n >= 7 && n <= 12)) && _ok || _no "$n lines in 1
 frames=$(python3 -I -c 'import json, re, sys
 for l in open(sys.argv[1]): print(re.sub(r"^(<span [^>]*>.</span>)*", "", json.loads(l)["text"])[0])' "$TMP/follow" | sort -u | wc -l)
 eq "$frames" 6 "all six frames shown (the arrow after the tray's fill)"
-has "$(head -n1 "$TMP/follow")" "$ICON_BAR_DL_0""25<span" "the first at rest, then the percent"
+has "$(head -n1 "$TMP/follow")" "$ICON_BAR_DL_0""25%" "the first at rest, then the percent"
 case_ "…the files looked at every 2 s while moving (not 8 times a second): the percent follows"
 dl Hades 800 1600; sleep 2.4
-has "$(tail -n1 "$TMP/follow")" '50<span' "the new percent within 2 s"
+has "$(tail -n1 "$TMP/follow")" '50%' "the new percent within 2 s"
 case_ "…idle: hidden, and asleep — not a line more, nothing done (a select on its fifo)"
 rm -f "$D/Hades.crdownload"; sleep 2.4
 eq "$(tail -n1 "$TMP/follow")" '{"text":""}' "hidden"
@@ -146,7 +120,7 @@ eq "$(awk '{print $3}' "/proc/$f/stat")" S "asleep (S)"
 case_ "…woken by kawa-dwlstatus (the watcher's poke, a menu's wake): a download that starts shows at once"
 w=$(ls "$XDG_RUNTIME_DIR"/kawa-bar.wake.* 2>/dev/null); eq "$w" "$XDG_RUNTIME_DIR/kawa-bar.wake.$f" "its fifo, named by its pid"
 dl Celeste 100 400; printf '\n' 1<>"$w"; sleep 0.4
-has "$(tail -n1 "$TMP/follow")" '25<span' "shown within 0.4 s of the word"
+has "$(tail -n1 "$TMP/follow")" '25%' "shown within 0.4 s of the word"
 case_ "…lit as its menu opens (woken: kawa-panel wakes the bar's long-running modules)"
 sleep 600 & m=$!; on_exit "kill $m 2>/dev/null"; printf '%s kawa-downloads\n' "$m" >"$XDG_RUNTIME_DIR/kawa-drop.open"; printf '\n' 1<>"$w"; sleep 0.4
 has "$(tail -n1 "$TMP/follow")" '"active"'

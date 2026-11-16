@@ -30,13 +30,12 @@ wbexec() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); impor
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(c[sys.argv[3]][sys.argv[4]])' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1" "${2:-exec}"; }
 
 # ── kawa-bar: each item, lit by its marker's live pid ─────────────────────────────────
-case_ "the items at rest: the launcher (a zero-width space: its picture the style's), the lantern (its frames), the date "Thu 12 Nov""
+case_ "the items at rest: the arrow (it runs on, asleep until woken), the date \"Thu 12 Nov\""
 setup; setrun
-ZW=$'\u200b'
-eq "$(kawa-bar launcher)" "{\"text\":\"$ZW\"}"
-# the lantern (S109.3b): it runs on, a frame's class every 167 ms, the twelfth back to the first
-timeout -s TERM 2.3 kawa-bar cat >"$TMP/cat" 2>&1; eq "$?" 124 "the lantern runs on (waybar's long-running module)"
-eq "$(sed -n '1p;12p;13p;14p' "$TMP/cat" | tr '\n' ' ')" "{\"text\":\"$ZW\",\"class\":\"f0\"} {\"text\":\"$ZW\",\"class\":\"f11\"} {\"text\":\"$ZW\",\"class\":\"f0\"} {\"text\":\"$ZW\",\"class\":\"f1\"} " "f0 … f11, then f0 again"
+ARROW="{\"text\":\"$ICON_ARROW_DOWN_BAR\"}"; ARROW_LIT="{\"text\":\"$ICON_ARROW_DOWN_BAR\",\"class\":\"active\"}"
+# the arrow: one line, then nothing until a wake (no frames, no timer: an idle bar draws nothing)
+timeout -s TERM 1.2 kawa-bar menu >"$TMP/cat" 2>&1; eq "$?" 124 "the arrow runs on (waybar's long-running module)"
+eq "$(cat "$TMP/cat")" "$ARROW" "one line at rest, no other in 1.2 s"
 compgen -G "$R/kawa-bar.wake.*" >/dev/null && _no "its fifo left behind" || _ok
 eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %-d %b')\"}" "today, in English whatever the language"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
@@ -68,20 +67,20 @@ layout kawa-drop.open kawa-tag
 memory kawa-term-btop.open -
 volume kawa-panel-sound.open -
 brightness kawa-panel-brightness.open -
-cat kawa-panel.open -
+menu kawa-panel.open -
 mode kawa-drop.open kawa-quick
 EOF
 rm -f "$R"/kawa-*.open
 
-case_ "lit: the cat smiles, the others take the class \"active\"; a module's own line keeps its classes"
+case_ "lit: the arrow and the others take the class \"active\"; a module's own line keeps its classes"
 alive; p=$P; echo "$p" >"$R/kawa-panel.open"
-eq "$(timeout -s TERM 0.1 kawa-bar cat)" "{\"text\":\"$ZW\",\"class\":[\"f0\",\"active\"]}" "open: the lantern lit (its frame and the class)"
-kawa-bar cat >"$TMP/cat" 2>&1 & cp_=$!; BG_PIDS+=("$cp_")
+eq "$(timeout -s TERM 0.1 kawa-bar menu)" "$ARROW_LIT" "open: the arrow lit"
+kawa-bar menu >"$TMP/cat" 2>&1 & cp_=$!; BG_PIDS+=("$cp_")
 until_ 'compgen -G "$R/kawa-bar.wake.$cp_" >/dev/null' || _no "no fifo"
 rm -f "$R/kawa-panel.open"; kawa-dwlstatus --wake
-until_ '[[ $(tail -n 1 "$TMP/cat") != *active* ]]' && _ok || _no "closed and woken, the lantern still lit: $(tail -n 1 "$TMP/cat")"
+until_ '[[ $(tail -n 1 "$TMP/cat") != *active* ]]' && _ok || _no "closed and woken, the arrow still lit: $(tail -n 1 "$TMP/cat")"
 echo "$p" >"$R/kawa-panel.open"; kawa-dwlstatus --wake
-until_ '[[ $(tail -n 1 "$TMP/cat") == *active* ]]' && _ok || _no "opened and woken, the lantern not lit"
+until_ '[[ $(tail -n 1 "$TMP/cat") == *active* ]]' && _ok || _no "opened and woken, the arrow not lit"
 kill "$cp_"; wait "$cp_" 2>/dev/null
 echo "$p" >"$R/kawa-panel-brightness.open"
 eq "$(kawa-bar brightness -- echo '{"text":"x","class":"a"}')" '{"text":"x","class":["a","active"]}'
@@ -104,7 +103,7 @@ stub makoctl 'printf "do-not-disturb\nsharing\n"'
 has "$(kawa-bar mode)" "\"text\":\"$ICON_SHARE_BAR\"" "both held back: the screen being shared is what shows"
 stub makoctl 'echo default'; eq "$(kawa-bar mode)" '{"text":""}' "nothing held back: nothing (the module hidden)"
 lacks "$(kawa-bar mode)" "$ICON_TILE_BELL_OFF_BAR"
-case_ "the mode tile is lit by its own dropdown (kawa-quick dnd: kawa-drop.open naming kawa-quick), its tooltip emptied — not by quick settings' panel (the cat's), not by another script's dropdown"
+case_ "the mode tile is lit by its own dropdown (kawa-quick dnd: kawa-drop.open naming kawa-quick), its tooltip emptied — not by quick settings' panel (the arrow's), not by another script's dropdown"
 stub makoctl 'echo do-not-disturb'
 alive; p=$P
 echo "$p kawa-quick" >"$R/kawa-drop.open"
@@ -113,8 +112,8 @@ rc 0 kawa-bar --lit mode
 echo "$p kawa-calendar" >"$R/kawa-drop.open"
 eq "$(kawa-bar mode)" "{\"text\":\"$ICON_TILE_BELL_OFF_BAR\",\"class\":\"dnd\",\"tooltip\":\"do not disturb\"}" "another script's dropdown open: not lit"
 rm -f "$R/kawa-drop.open"; echo "$p" >"$R/kawa-panel.open"
-eq "$(kawa-bar mode)" "{\"text\":\"$ICON_TILE_BELL_OFF_BAR\",\"class\":\"dnd\",\"tooltip\":\"do not disturb\"}" "quick settings open: the cat is lit, this tile is not"
-rc 1 kawa-bar --lit mode; rc 0 kawa-bar --lit cat
+eq "$(kawa-bar mode)" "{\"text\":\"$ICON_TILE_BELL_OFF_BAR\",\"class\":\"dnd\",\"tooltip\":\"do not disturb\"}" "quick settings open: the arrow is lit, this tile is not"
+rc 1 kawa-bar --lit mode; rc 0 kawa-bar --lit menu
 rm -f "$R/kawa-panel.open"
 echo "$p kawa-quick" >"$R/kawa-drop.open"; kill -9 "$p"; wait "$p" 2>/dev/null
 eq "$(kawa-bar mode)" "{\"text\":\"$ICON_TILE_BELL_OFF_BAR\",\"class\":\"dnd\",\"tooltip\":\"do not disturb\"}" "its opener killed: dark at the next run"
@@ -139,24 +138,18 @@ eq "$(kawa-bar mode)" "{\"text\":\"$ICON_TILE_BELL_OFF_BAR\",\"class\":\"dnd\",\
 echo "$end hour" >"$R/kawa-dnd.until"; stub makoctl 'printf "sharing\n"'
 eq "$(kawa-bar mode)" "{\"text\":\"$ICON_SHARE_BAR\",\"class\":\"share\",\"tooltip\":\"sharing screen\"}" "sharing: its own words, a timed record or not"
 rm -f "$R/kawa-dnd.until"
-case_ "the layout: kawa-dwlstatus's own line for this bar's monitor, lit by a layout menu"
-mkdir -p "$R/dwl-bar/DP-1"; echo '{"text":"L","class":"spiral"}' >"$R/dwl-bar/DP-1/layout.json"; echo '{"text":"F","class":"float"}' >"$R/dwl-bar/layout.json"
-eq "$(WAYBAR_OUTPUT_NAME=DP-1 kawa-bar layout)" '{"text":"L","class":"spiral"}'
-eq "$(WAYBAR_OUTPUT_NAME=HDMI-A-1 kawa-bar layout)" '{"text":"F","class":"float"}' "another monitor: the focused one's"
-alive; echo "$P kawa-tag" >"$R/kawa-drop.open"; eq "$(WAYBAR_OUTPUT_NAME=DP-1 kawa-bar layout)" '{"text":"L","class":["spiral","active"]}'
-rm -f "$R/kawa-drop.open"
 case_ "misuse"
 rc 2 kawa-bar; rc 2 kawa-bar frobnicate; rc 2 kawa-bar --lit; rc 2 kawa-bar drives x; rc 0 kawa-bar --help
 
 # ── kill -9: the button dark within one poke ─────────────────────────────────────────
-case_ "quick settings killed with kill -9 (no trap runs): the cat dark at the next poke"
+case_ "quick settings killed with kill -9 (no trap runs): the arrow dark at the next poke"
 setup; setrun
 cat_ex=$(wbexec custom/menu)
 printf '#!/bin/bash\necho $$ >"$XDG_RUNTIME_DIR/kawa-panel.open"\nkawa-dwlstatus --poke 15\nexec sleep 300\n' >"$TMP/bin/kawa-panel"; chmod 755 "$TMP/bin/kawa-panel"
 "$TMP/bin/kawa-panel" & kp=$!; BG_PIDS+=("$kp")
 until_ '[[ -s $R/kawa-panel.open ]]'; nap 0.2
-eq "$(pokes)" "15" "the cat poked (the mode tile not: it has a dropdown of its own)"
-sh -c "exec $cat_ex" >"$TMP/cat" 2>&1 & cm=$!; BG_PIDS+=("$cm")   # (the lantern runs on: its last line is what the bar shows)
+eq "$(pokes)" "15" "the arrow poked (the mode tile not: it has a dropdown of its own)"
+sh -c "exec $cat_ex" >"$TMP/cat" 2>&1 & cm=$!; BG_PIDS+=("$cm")   # (the arrow runs on: its last line is what the bar shows)
 until_ '[[ $(tail -n 1 "$TMP/cat") == *active* ]]' && _ok || _no "not lit while it runs"
 kill -9 "$kp"; wait "$kp" 2>/dev/null
 kawa-dwlstatus --poke 15; pokes >/dev/null  # the next poke, whoever sends it: the module looks again (its fifo woken)
@@ -171,28 +164,26 @@ eq "$(kawa-bar date)" "{\"text\":\"$d\"}" "dark at the next run"
 rm -f "$R/kawa-drop.open"
 
 # ── the launcher: the panel's, lit while it shows it ──────────────────────────────────
-case_ "the launcher (the hanging scroll, Super+Space): the panel's — kawa-menu --launcher asks it (\"toggle launcher\"), nothing else; the scroll's click runs only that"
+case_ "the launcher (Super+Space; no button on the bar): the panel's — kawa-menu --launcher asks it (\"toggle launcher\"), nothing else"
 setup; setrun; menus_sandbox; setrun
 reset_calls; rc 0 kawa-menu --launcher
 until_ 'grep -q "^kawa-panel toggle launcher$" "$CALLS"' && _ok || _no "the panel was not asked: $(tr '\n' '|' <"$CALLS")"
 eq "$(grep -c . "$CALLS")" 1 "one line, no menu of its own"
-eq "$(wbexec custom/launcher on-click)" "setsid -f kawa-menu --launcher"
 rc 2 kawa-menu --launcher --drop
-case_ "the scroll lit exactly while the panel shows the launcher: its marker written by the panel's own mark() (its pid), read by kawa-bar; dark once it is taken away, or its pid dead"
+case_ "the launcher's marker, there exactly while the panel shows it: written by the panel's own mark() (its pid), read by kawa-bar; dark once it is taken away, or its pid dead"
 out=$(python3 -I -B - "$REPO/bin/kawa-panel" <<'EOF' 2>&1
 import importlib.machinery as m, importlib.util as u, os, subprocess, sys
 sys.modules["gi"] = None
 l = m.SourceFileLoader("kp", sys.argv[1]); k = u.module_from_spec(u.spec_from_loader("kp", l)); l.exec_module(k)
 lit = lambda: subprocess.call(["kawa-bar", "--lit", "launcher"])
-drawn = lambda: subprocess.check_output(["kawa-bar", "launcher"], text=True).strip()
 k.mark("launcher", True)
-print(lit(), open(k.MARKS["launcher"]).read().strip() == str(os.getpid()), drawn())
+print(lit(), open(k.MARKS["launcher"]).read().strip() == str(os.getpid()))
 k.mark("launcher", False)
-print(lit(), os.path.exists(k.MARKS["launcher"]), drawn())
+print(lit(), os.path.exists(k.MARKS["launcher"]))
 EOF
 )
-eq "$out" "0 True {\"text\":\"$ZW\",\"class\":\"active\"}
-1 False {\"text\":\"$ZW\"}"
+eq "$out" "0 True
+1 False"
 dead >"$R/kawa-launcher.open"; rc 1 kawa-bar --lit launcher; rm -f "$R/kawa-launcher.open"
 
 # ── the pokes and the wakes ──────────────────────────────────────────────────────────
@@ -222,13 +213,12 @@ kawa-timer bar >"$TMP/time" & BG_PIDS+=($!)
 kawa-timer bar timer >"$TMP/tcell" & BG_PIDS+=($!)
 until_ '[[ -s $TMP/tcell ]]'; eq "$(tail -n1 "$TMP/tcell")" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 until_ '[[ -s $TMP/time ]]'
-# (S73: the seconds' colon blinks — a space as wide on an odd second; S109.3c: no class at any hour,
-# the bar's words keep each letter's own air)
-# (S91.6: AM/PM in the mood's mauve, colors.sh's C_MAUVE)
+# ("7:23:05 PM", the design of 16 Nov 2026: no leading 0, no class at any hour; AM/PM 6 px on, in the
+# mood's accent, colors.sh's C_ACCENT)
 . "$HOME/.config/fedokawaii/current/colors.sh"
-H0="0[0-9]:[0-5][0-9][: ][0-5][0-9] <span color='#$C_MAUVE'>[AP]M</span>\"" H1="1[0-2]${H0#0\[0-9\]}"
-T_RE="($H0|$H1)"
-TA_RE="($H0|$H1),\"class\":\"active\""
+H0="(1[0-2]|[1-9]):[0-5][0-9]:[0-5][0-9]$ICON_GAP$ICON_GAP$ICON_GAP1<span color='#$C_ACCENT'>[AP]M</span>\""
+T_RE="($H0)"
+TA_RE="($H0),\"class\":\"active\""
 [[ $(tail -n1 "$TMP/time") =~ ^\{\"text\":\"$T_RE\}$ ]] && _ok || _no "$(tail -n1 "$TMP/time")"
 alive; p=$P; echo "$p kawa-timer" >"$R/kawa-drop.open"; kawa-dwlstatus --wake
 until_ '[[ $(tail -n1 "$TMP/time") == *active* ]]' && _ok || _no "not lit: $(tail -n1 "$TMP/time")"
@@ -248,13 +238,13 @@ mkfifo "$TMP/pw"; exec 7<>"$TMP/pw"
 stub pw-mon 'exec cat "$TMP/pw"'
 kawa-volume bar >"$TMP/v" 7>&- & vp=$!; BG_PIDS+=("$vp")
 until_ '[[ -s $TMP/v ]]'
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_3""62<span fgalpha='55%'>%</span>\",\"tooltip\":\"volume 62%\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_3""62%\",\"tooltip\":\"volume 62%\"}"
 echo "Volume: 0.25 [MUTED]" >"$TMP/vol"; n=$(wc -l <"$TMP/v")
 printf 'added:\n\tid: 50\n\ttype: PipeWire:Interface:Client (version 3)\n' >&7; nap 0.3
 eq "$(wc -l <"$TMP/v")" "$n" "a Client (every wpctl is one) changes nothing: no loop"
 printf 'changed:\n\tid: 43\n\ttype: PipeWire:Interface:Node (version 3)\n' >&7
 until_ '[[ $(tail -n1 "$TMP/v") == *off* ]]' && _ok || _no "the mute not drawn: $(tail -n1 "$TMP/v")"
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_MUTE<span fgalpha='55%'>off</span>\",\"tooltip\":\"muted\",\"class\":\"muted\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"${ICON_BAR_VOL_MUTE}off\",\"tooltip\":\"muted\",\"class\":\"muted\"}"
 for l in 0.00:$ICON_BAR_VOL_0 0.01:$ICON_BAR_VOL_1 0.25:$ICON_BAR_VOL_1 0.26:$ICON_BAR_VOL_2 0.50:$ICON_BAR_VOL_2 0.51:$ICON_BAR_VOL_3 0.76:$ICON_BAR_VOL_4 1.20:$ICON_BAR_VOL_4; do
   echo "Volume: ${l%%:*}" >"$TMP/vol"; printf 'changed:\n\ttype: PipeWire:Interface:Metadata (version 3)\n' >&7
   until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"${l#*:}"[0-9]* && $(tail -n1 "$TMP/v") != *off* ]]' && _ok || _no "at ${l%%:*}: $(tail -n1 "$TMP/v")"
@@ -269,9 +259,9 @@ until_ '[[ $(tail -n1 "$TMP/v") == *"40<span"* ]]'
 for l in "volume 40 0" "volume 1000 0" "volume abc 0" "volume 50 1 2" "volume 50 x"; do printf '%s\n' "$l" 1<>"$R/kawa-bar.volume.$vp"; done
 printf '\n' 1<>"$R/kawa-bar.wake.$vp"; nap 0.5
 kill -0 "$vp" 2>/dev/null && _ok || _no "the module ended on a bad push"
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_2""40<span fgalpha='55%'>%</span>\",\"tooltip\":\"volume 40%\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_2""40%\",\"tooltip\":\"volume 40%\"}"
 printf 'volume 08 0\n' 1<>"$R/kawa-bar.volume.$vp"
-until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"$ICON_BAR_VOL_1""8<span"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
+until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"$ICON_BAR_VOL_1""8%"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
 case_ "PipeWire gone (pw-mon ends): the module ends, its feeder and fifo with it (waybar starts it again)"
 exec 7>&-                                    # (pw-mon's stand-in reads the end of its pipe)
 until_ '! kill -0 '"$vp"' 2>/dev/null' && _ok || _no "still running"
@@ -319,20 +309,19 @@ import json, re, sys
 c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
 sys.exit("custom/brightness" in c or any("custom/brightness" in g.get("modules", []) for g in c.values() if isinstance(g, dict)) or "custom/brightness" in c["modules-right"])
 EOF
-eq "$(wbexec custom/menu on-click)" "kawa-quick" "the lantern: quick settings, asked of the panel (S99, S109.3b)"
-python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" "$REPO/configs/home/.config/waybar/style.css" <<'EOF' && _ok || _no "the gear is back, or the lantern is not the right end (S99)"
+eq "$(wbexec custom/menu on-click)" "kawa-quick" "the arrow: quick settings, asked of the panel (S99)"
+python3 -I - "$REPO/configs/home/.config/waybar/config.jsonc" "$REPO/configs/home/.config/waybar/style.css" <<'EOF' && _ok || _no "the gear is back, or the arrow is not the right end (S99)"
 import json, re, sys
 c = json.loads(re.sub(r"(?m)^\s*//.*$", "", open(sys.argv[1]).read()))
 sys.exit("custom/gear" in c or c["modules-right"] != ["group/status", "custom/menu"] or "gear" in open(sys.argv[2]).read())
 EOF
 eq "$(wbexec custom/mode on-click)" "setsid -f kawa-quick dnd" "the mode tile: do not disturb's own dropdown, apart from the bar (a menu waits for its answer)"
 eq "$(wbexec custom/volume on-click-right) | $(wbexec custom/volume on-scroll-up) | $(wbexec custom/volume on-scroll-down)" "kawa-volume mute | kawa-volume up 2 | kawa-volume down 2"
-eq "$(wbexec custom/launcher on-click)" "setsid -f kawa-menu --launcher"
 eq "$(wbexec custom/weather on-click)" "setsid -f kawa-weather --menu"
 eq "$(wbexec custom/date on-click)" "setsid -f kawa-calendar"
 eq "$(wbexec custom/time on-click)" "setsid -f kawa-timer"
 case_ "each lit item's module answers the signal its opener pokes (the panel's: its panels, dropdowns and the launcher)"
-for m in custom/launcher:20 custom/date:19 custom/drives:13 custom/weather:18 custom/mode:12 custom/layout:9; do
+for m in custom/date:19 custom/drives:13 custom/weather:18 custom/mode:12; do
   eq "$(wbexec "${m%:*}" signal)" "${m#*:}" "${m%:*}"
 done
 eq "$(python3 -I -B -c 'import importlib.machinery as m, importlib.util as u, sys
@@ -358,55 +347,30 @@ for k, v in c.items():
 sys.exit(bad)
 EOF
 lacks "$(grep -h -- '"tooltip":false\|tooltip: false\|"tooltip": false' "$REPO"/bin/kawa-* 2>/dev/null)" tooltip "a script's JSON with a tooltip of false"
-case_ "the style (紙 kami): no bar of its own — tiles of washi; every colour one of waybar.css's tokens; no ring anywhere; the workspaces by their numeral's ink, where you are a seal; every lit item recoloured, nothing else"
+case_ "the style (the design of 16 Nov 2026): no ground of its own, no picture but a tooltip's frame; every colour one of waybar.css's tokens; one accent, no blue, no teal; every lit item recoloured, nothing else; nothing animated"
 S_=$REPO/configs/home/.config/waybar/style.css
 grep -q '^window#waybar { background: transparent;' "$S_" && _ok || _no "the bar has a ground of its own"
 toks=" $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/dark/waybar.css" | tr '\n' ' ')"
-eq "$toks" " surface faint muted text strong accent-text strong-on-accent asagi blue mauve tile kami-red kami-red-lit seal-ink " "waybar.css: these and no more"
+eq "$toks" " surface text bar-ink bar-key bar-hair accent accent-text " "waybar.css: these and no more"
 eq " $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" | tr '\n' ' ')" "$toks" "light: the same names"
-bad=""; for u in $(grep -o '@[a-z-]*' "$S_" | grep -v '^@import$\|^@keyframes$' | sort -u); do [[ $toks == *" ${u#@} "* ]] || bad+=" $u"; done
+bad=""; for u in $(sed 's#/\*.*\*/##' "$S_" | grep -o '@[a-z-]*' | grep -v '^@import$' | sort -u); do [[ $toks == *" ${u#@} "* ]] || bad+=" $u"; done
 eq "${bad:-none}" none "style.css names a colour waybar.css does not define"
-bad=$(grep -nE 'background(-color)?: *@' "$S_" | grep -vE '@(tile|kami-red|kami-red-lit);')
-eq "$bad" "$(grep -nE '^  background-color: @surface;' "$S_")" "a ground other than the paper's or the corners' vermilion (lit: the brighter one) — but the tooltip's"
-eq "$(grep -B1 -E '^  background-color: @surface;' "$S_" | head -n 1)" "tooltip {" "the surface (what floats) only under the tooltip: the bar's own tiles stay washi"
-grep -q 'box-shadow: *inset' "$S_" && _no "a ring is back" || _ok
-# (foot's 24 and 25 are the lacquer and its words since T19k-2 — every selected row's, never the bar's tile)
-for th in dark light; do
-  ini=$(sed -n "/^\[colors-$th\]/,/^\[/p" "$REPO/configs/home/.config/foot/foot.ini")
-  eq "$(sed -n 's/^24=//p' <<<"$ini") $(sed -n 's/^25=//p' <<<"$ini")" \
-    "$(sed -n 's/^select=//p' "$REPO/configs/home/.config/fedokawaii/themes/$th/panel.conf") $(sed -n 's/^text_on_select=//p' "$REPO/configs/home/.config/fedokawaii/themes/$th/panel.conf")" \
-    "$th: foot's 24 and 25 are the lacquer and its words (select, text_on_select)"
-  lacks "$ini" "=$(sed -n 's/^@define-color tile *#//p' "$REPO/configs/home/.config/fedokawaii/themes/$th/waybar.css" | tr -d ';')"$'\n' "$th: foot's palette has no tile colour of the bar's"
-done
-st() { grep -E "^\.tag\.$1 *\{" -A4 "$S_" | tr -d '\n'; }
-has "$(st occupied)" "color: @text;" "a workspace with windows: its numeral in the text's ink"
-has "$(st urgent)" "color: @asagi;" "one asking for you: asagi"
-case_ "lit (under the pointer, or open): the vermilion made for words, never the teal (S115.7: no blue for an active state)"
-lit=$(sed -n '/^\/\* ── lit: under the pointer/,/^$/p' "$S_")
-has "$lit" "#custom-time.active { color: @accent-text; }"; lacks "$lit" "@asagi"
-has "$(st selected)" "color: @seal-ink;" "where you are: on the seal, the paper's ink"
-has "$(st selected)" 'url("../fedokawaii/current/kami-seal.png")'
-has "$(grep -E '^\.tag \{' "$S_")" "color: @faint;" "an empty one: faint"
-for m in custom-launcher custom-layout custom-menu custom-mem custom-volume custom-weather custom-drives custom-date custom-time custom-mode; do
-  grep -q "#$m\.active" "$S_" && _ok || _no "#$m has no lit look"
+eq "$(grep -c 'url(' "$S_")" 2 "two pictures named: the theme's colours and a tooltip's frame"
+lacks "$(cat "$S_")" "@keyframes" "no animation in the style"
+lacks "$(grep -v '^ *\(/\*\|\*\)' "$S_")" "transition" "no transition in the style"
+lacks "$(grep -v '^ *\(/\*\|\*\)' "$S_")" "opacity" "nothing fades (S162.1)"
+has "$(cat "$S_")" ".tag.selected, .tag.urgent { color: @accent; }" "where you are: the accent"
+for m in custom-menu custom-mem custom-volume custom-weather custom-date custom-time custom-kb; do
+  grep -q "#$m:hover" "$S_" && _ok || _no "#$m has no lit look"
 done
 python3 -I - "$S_" <<'EOF' && _ok || _no "see above"
 import re, sys
 css = re.sub(r"/\*.*?\*/", "", open(sys.argv[1]).read(), flags=re.S); bad = 0
 for sel, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
-    if ".active" in sel:
+    if ".active" in sel or ":hover" in sel:
         props = {p.split(":")[0].strip() for p in body.split(";") if ":" in p}
-        pic = all(x.strip().startswith(("#custom-launcher", "#custom-menu")) for x in sel.split(","))
-        # (lit: a word's ink — the launcher's scroll and the lantern instead: their lit picture)
-        if props != ({"background-image"} if pic else {"color"}): print(sel.strip(), "changes", props); bad = 1
+        if "button" not in sel and props != {"color"}: print(sel.strip(), "changes", props); bad = 1
 sys.exit(bad)
 EOF
-
-case_ "the lantern (S109.3b): quick settings' button, a picture of 12 frames (lantern.png), its paper glowing while open or under the pointer; no glyph"
-has "$(grep -E -A3 '^#custom-menu +\{' "$S_" | tr -d '\n')" 'url("../fedokawaii/current/lantern.png") 0 0 / 360px 33px no-repeat'
-for i in 1 5 11; do has "$(grep -E "^#custom-menu\.f$i +\{" "$S_")" "background-position: -$((30 * i))px 0;" "frame $i"; done
-has "$(grep -E -A1 '^#custom-menu:hover, #custom-menu\.active +\{' "$S_")" 'url("../fedokawaii/current/lantern-lit.png")'
-lacks "$(grep -F 'url(' "$S_")" "/head-" "no head picture drawn"
-for th in dark light; do compgen -G "$REPO/configs/home/.config/fedokawaii/themes/$th/head-*" >/dev/null && _no "$th: an old head picture is back" || _ok; done
 
 done_

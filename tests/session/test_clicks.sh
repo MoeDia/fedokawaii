@@ -32,7 +32,7 @@ for m, v in c.items():
             if k in v: print(f"{m}\t{k}\t{v[k]}")' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" >"$TMP/clicks"
 
 case_ "the bar has its clicks (the list is read, not empty)"
-(( $(wc -l <"$TMP/clicks") >= 25 )) && _ok || _no "only $(wc -l <"$TMP/clicks") clicks found in config.jsonc"
+(( $(wc -l <"$TMP/clicks") >= 21 )) && _ok || _no "only $(wc -l <"$TMP/clicks") clicks found in config.jsonc"
 # dwl's fifo (the keyboard tile's click, kawa-tag kb next): a line read from it is what happens
 mkfifo "$XDG_RUNTIME_DIR/dwl-warm"
 # (it holds no output of the test's — nothing for run.sh to wait on — and goes with the test)

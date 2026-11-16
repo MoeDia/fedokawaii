@@ -22,7 +22,7 @@ before=$(kids)
 for i in 1 2 3; do printf '\n/* bar-zombies %s */\n' "$i" >>"$HOME/.config/waybar/style.css"; nap 1; done
 for i in 1 2 3 4 5 6 7 8 9 10; do kawa-dwlstatus --poke 8 9 10 11 12 13 14 15 18 19 20 21 22; kawa-dwlstatus --wake; done
 nap 2
-printf '\n#custom-launcher { color: #00ff00; }\n' >>"$HOME/.config/waybar/style.css"; nap 3
+printf '\n#custom-date { color: #00ff00; }\n' >>"$HOME/.config/waybar/style.css"; nap 3
 shot bar 0,0 1920x40
 say "alive $(kill -0 "$wb" 2>/dev/null && echo yes || echo no)"
 # (every child it had still its own — an interval module's command may come and go meanwhile)
