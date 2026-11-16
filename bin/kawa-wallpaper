@@ -18,9 +18,8 @@
 # (--tui, --keys, --preview C, --warm and --cache-one are the picker's and the cache's own parts)
 #
 # Each theme (dark, light) remembers its own wallpaper. The choices are:
-#   default   the theme's picture from the pack, one place by night and by day: ink-ridges-night
-#             (ink ridges under a pale moon) on the dark theme, ink-ridges (the same ridges
-#             under a vermilion sun, on paper) on the light. Before the pack is fetched: the
+#   default   the theme's picture from the pack, his pick of 16 Nov 2026 (S168): road-dusk-pines
+#             on the dark theme, sketch-street on the light. Before the pack is fetched: the
 #             theme's plain ground
 #   the pack  pictures listed in ~/.local/share/fedokawaii/wallpapers.list, fetched from
 #             GitHub (checked by SHA-256) and kept as they came. Some come in pairs (the
@@ -42,6 +41,11 @@
 #   wallpaper-previews/SCREEN-CELL-GROUND/KEY.COLSxROWS.six
 #                                   the picker's preview of each, already a sixel at the
 #                                   window's exact size: showing one is a cat
+# Every picture is drawn with the bar's strip (the design of 16 Nov 2026, S169): the bar has no ground of
+# its own, so the picture's top 23 rows are mixed 80 % towards the theme's ground and rows 23–30 fall away
+# by an ordered dither (a 4 × 8 tile, each row fewer pixels than the one above), never by transparency — once, here; nothing is drawn for it while the desktop
+# runs. Measured over the pack on 17 Nov 2026: the bar's ink on the strip 7.8 : 1 at the least on the dark
+# theme, 8.9 : 1 on the light (without it under 7 : 1 on 191 of 237).
 # KEY is the picture's name, the first 16 hex digits of its SHA-256 (the list's, for the pack;
 # your own are read once and remembered by size and time in wallpaper-sums) and its crop.
 #
@@ -97,6 +101,12 @@ SCREENS=$CACHE/wallpaper-screens PREVIEWS=$CACHE/wallpaper-previews SUMS=$CACHE/
 GEOMETRY=$CACHE/wallpaper-previews/geometry          # the picker's last preview area: "CELL COLSxROWS"
 PACK_TMP=""
 mkdir -p "$WALLPAPER_DIR" "$STATE_DIR" "$SCREENS" "$PREVIEWS"
+BAR_ROWS=23                 # the bar's rows (waybar's height): the strip's
+# (the strip's fall under the bar: this tile, white where the picture is mixed, from 4 of 4 to none in its 8
+# rows; pictures drawn before the strip was: gone once, drawn again as they are asked for)
+STRIP_TILE=$SCREENS/.bar-strip
+[[ -s $STRIP_TILE ]] || { rm -f -- "$SCREENS"/*/*.png
+                          printf 'P1\n4 8\n0000\n0001\n0100\n0101\n1010\n0111\n1101\n1111\n' >"$STRIP_TILE"; }
 
 outputs() {   # "NAME WxH" for every enabled output, as it stands (a turned screen: H×W)
   wlr-randr 2>/dev/null | awk '
@@ -162,11 +172,11 @@ own_key() {   # own_key FILE → KEY of a picture of your own (its SHA-256 read 
     sum=$(sha256sum <"$f" 2>/dev/null) || return 1; sum=${sum%% *}
     [[ $f != *$'\n'* ]] && printf '%s %s %s\n' "$st" "$sum" "$f" >>"$SUMS"
   fi
-  printf '%s.%s.center' "$(safe_name "$f")" "${sum:0:16}"
+  printf '%s.%s.center-%s' "$(safe_name "$f")" "${sum:0:16}" "$THEME"   # (the theme's: its strip is)
 }
 
 # shellcheck disable=SC2034  # read through ${!d} in resolve()
-DEFAULT_dark=ink-ridges-night DEFAULT_light=ink-ridges
+DEFAULT_dark=road-dusk-pines DEFAULT_light=sketch-street
 resolve() {   # resolve CHOICE → pack:NAME or a file ("default" is the theme's pack picture)
   local d=DEFAULT_$THEME
   if [[ $1 == default ]]; then printf 'pack:%s' "${!d}"; else printf '%s' "$1"; fi
@@ -190,7 +200,7 @@ cover() {   # cover WxH → SRC reduced to cover WxH and cropped to it (drawn on
   # enlarged by the smallest whole number that covers it, each pixel a square of the screen's
   # (3 × 3 at 1080p), never smoothed. A picture replaced under the same name since (newer than
   # its drawing) is drawn again
-  local w=${1%x*} h=${1#*x} out=$SCREENS/$1/$KEY.png sw=0 sh=0 k fit
+  local w=${1%x*} h=${1#*x} out=$SCREENS/$1/$KEY.png sw=0 sh=0 k fit g mask
   if [[ ! -s $out || $SRC -nt $out ]]; then
     mkdir -p "${out%/*}"
     read -r sw sh < <(magick "${SRC}[0]" -format '%w %h\n' info: 2>/dev/null)
@@ -200,7 +210,15 @@ cover() {   # cover WxH → SRC reduced to cover WxH and cropped to it (drawn on
     else
       fit=(-colorspace RGB -filter Lanczos -resize "${w}x${h}^" -colorspace sRGB)
     fi
-    magick "${SRC}[0]" -auto-orient "${fit[@]}" -gravity "$GRAV" -extent "${w}x${h}" -strip "PNG24:$out.$BASHPID.tmp" 2>/dev/null \
+    # (the bar's strip: the picture again, 80 % of it the ground, laid through a mask — white on the bar's
+    # rows, the tile's 8 rows under them — drawn once for a screen's size)
+    g=$(ground_of "$THEME") || return 1
+    mask=$SCREENS/$1/.bar-mask
+    [[ -s $mask ]] || { magick -size "${w}x${h}" xc:black -fill white -draw "rectangle 0,0 $((w - 1)),$((BAR_ROWS - 1))" \
+                               \( -size "${w}x8" "tile:pbm:$STRIP_TILE" \) -geometry "+0+$BAR_ROWS" -composite "PNG:$mask.$BASHPID.tmp" 2>/dev/null \
+                          && mv -f "$mask.$BASHPID.tmp" "$mask"; } || return 1
+    magick "${SRC}[0]" -auto-orient "${fit[@]}" -gravity "$GRAV" -extent "${w}x${h}" -strip \
+           \( +clone -fill "#$g" -colorize 80 \) "png:$mask" -composite "PNG24:$out.$BASHPID.tmp" 2>/dev/null \
       && mv -f "$out.$BASHPID.tmp" "$out" || { rm -f "$out.$BASHPID.tmp"; return 1; }
   fi
   printf '%s' "$out"
@@ -463,7 +481,7 @@ tidy() {   # drawings of pictures no longer there (retired from the pack, your o
       [[ $line =~ ^([0-9]+)\ ([0-9]+)\ ([0-9a-f]{64})\ (.+)$ ]] || continue
       p=${BASH_REMATCH[4]}
       [[ $(stat -L -c '%s %Y' -- "$p" 2>/dev/null) == "${BASH_REMATCH[1]} ${BASH_REMATCH[2]}" ]] || continue
-      want[$(safe_name "$p").${BASH_REMATCH[3]:0:16}.center]=1; kept+=("$line")
+      for k in dark light; do want[$(safe_name "$p").${BASH_REMATCH[3]:0:16}.center-$k]=1; done; kept+=("$line")
     done <"$SUMS"
     { ((${#kept[@]} == 0)) || printf '%s\n' "${kept[@]}"; } >"$SUMS.$$" && mv -f "$SUMS.$$" "$SUMS"
   fi
@@ -612,7 +630,7 @@ rows() {   # every choice for this theme: "CHOICE<TAB>KEY<TAB>ROW" (KEY: the pre
   find -L "$WALLPAPER_DIR" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
     ! -name $'*\t*' ! -name $'*\n*' -printf '%p\t%s %T@\n' | sort | while IFS=$'\t' read -r f st; do
       sum=${OWN_SUM["${st%.*} $f"]:-} p=""
-      [[ -n $sum ]] && p="$(safe_name "$f").${sum:0:16}.center"
+      [[ -n $sum ]] && p="$(safe_name "$f").${sum:0:16}.center-$THEME"
       t=""; [[ $f == "$cur" ]] && t=current
       printf '%s\t%s\t' "$f" "$p"; screen_row "$ICON_FOLDER" "${f#"$WALLPAPER_DIR"/}" "$t" "$W"; printf '\n'   # (no subshell a row)
     done
