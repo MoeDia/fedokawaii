@@ -1,7 +1,7 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Mon 14:45, S146 and S147 read. WHY NO SITTING ran from Sat 00:20 to Mon 14:30: the wake timer ran every 10 min but judged silence by the session's transcript file, whose time stayed fresh while nothing was written by a sitting, so it never fired and the session sat idle. Fixed: the timer now goes by the round's own stamp (every start, every commit) and starts a session after 45 min; this line and the live page turn red after 3 h without one. Back to normal work: the launcher (S141) first, then lock-to-desktop, the boot black box, every function clicked.
 
-# Round 29 pulse, Mon 16 Nov 14:40 Dubai
+# Round 29 pulse, Mon 16 Nov 14:45 Dubai
 
 Plan: 41 done, 1 now, 1 owner, 57 todo
 
@@ -77,6 +77,7 @@ Plan: 41 done, 1 now, 1 owner, 57 todo
 ## Last commits
 
 ```
+f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what to read is on the row
 31aba8fb Mon 14:39 launcher: hung by its top so the field never moves; its test follows the row ink (S141)
 ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the watch on its own stamp now
 026d76fb Sat 00:20 launcher: no heading, as tall as what it finds (eight rows at most), 256 px of content (S141)
@@ -91,7 +92,6 @@ c61ca8aa Fri 19:50 windows: the unfocused hairline opaque, the same on every win
 a3626cda Fri 19:35 tests: the update flow's kernels relative to the running one; the release test without the tree's git; the report's hover check knows the lantern's lit picture
 fe403be9 Fri 18:57 fetch: the logo with square pixels in foot (S114.13); the screensaver is the lock asleep, not the old painting (S114.11)
 d64918f2 Fri 17:52 tests: the bar-gap case says 33 rows
-b99a4eaf Fri 17:50 bar: shorter and lighter (S114.1): 33 rows for 39, tiles 26 px, the words Regular; the scroll and the lantern hang from the top edge
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
