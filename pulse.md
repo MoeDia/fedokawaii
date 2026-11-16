@@ -2,7 +2,7 @@ LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.6
 USAGE LIMIT REACHED Mon 16 Nov 17:00: all model work stopped, no retries. The wake timer is off and comes back by itself Tue 17 Nov 00:10 (after the reset S145 named); to start sooner: systemctl --user start r29-watch.timer. Running without the model: a sweep and measurement of every surface (result: ~/.local/share/r29/s131.sum).
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Mon 16 Nov 18:05 Dubai
+# Round 29 pulse, Mon 16 Nov 18:10 Dubai
 
 Plan: 46 done, 1 now, 1 owner, 58 todo
 
