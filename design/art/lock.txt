@@ -1,4 +1,4 @@
-# The lock of design v7. @name, then rows.
+# The lock of design v8 (unchanged from v7). @name, then rows.
 # lantern: drawn 6x, centred; columns 0-8 in the lit stone colour, 9-14 in the shaded one; row 3 is the roof's light edge.
 # flame-N: drawn 6x in the light box (rows 6-9, columns 4-10 of the lantern), top row gold, the rest red; four frames, 6 a second.
 # bird-up, bird-down: drawn 1x, the two wing beats of the light lock's birds.
