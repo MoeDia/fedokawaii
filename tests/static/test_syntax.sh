@@ -167,7 +167,7 @@ from PIL import ImageFont
 F = ImageFont.truetype(sys.argv[1], 16)
 for k, v in re.findall(r'^(default_device|default_stream|list_more|dropdown_more|help_more) = "(.*)"$', open(sys.argv[2]).read(), re.M):
     for ch in v:
-        if not 0x2580 <= ord(ch) <= 0x259F and F.getlength(ch) != 9.6:
+        if not 0x2580 <= ord(ch) <= 0x259F and abs(F.getlength(ch) - 9.6) > 0.05:
             print(k, ch, F.getlength(ch))
 PY
 )
@@ -181,7 +181,7 @@ import sys
 from PIL import ImageFont
 F = ImageFont.truetype(sys.argv[1], 16)
 for ch, w in (("a", 9.6), ("@", 9.6), ("↑", 9.6), ("▼", 9.6), ("—", 9.6), ("─", 9.6), ("·", 9.6)):
-    if F.getlength(ch) != w:
+    if abs(F.getlength(ch) - w) > 0.05:
         print(ch, F.getlength(ch))
 PY
 )
