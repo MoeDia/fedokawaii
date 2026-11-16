@@ -2,7 +2,7 @@ LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.6
 ROUND 29, Mon 14:45, S146 and S147 read. WHY NO SITTING ran from Sat 00:20 to Mon 14:30: the wake timer ran every 10 min but judged silence by the session's transcript file, whose time stayed fresh while nothing was written by a sitting, so it never fired and the session sat idle. Fixed: the timer now goes by the round's own stamp (every start, every commit) and starts a session after 45 min; this line and the live page turn red after 3 h without one. Back to normal work: the launcher (S141) first, then lock-to-desktop, the boot black box, every function clicked.
 S148 done: plain `claude` now starts with permissions skipped (permissions.defaultMode in ~/.claude/settings.json; to turn it off, remove that line). Lock-to-desktop: its sixteen jumps are 70 steps now; on the PC after the apply running now.
 
-# Round 29 pulse, Mon 16 Nov 15:50 Dubai
+# Round 29 pulse, Mon 16 Nov 15:55 Dubai
 
 Plan: 44 done, 1 now, 1 owner, 58 todo
 
@@ -81,6 +81,7 @@ Plan: 44 done, 1 now, 1 owner, 58 todo
 ## Last commits
 
 ```
+51747bdb Mon 15:51 verify and the report know the screensaver's new flame strips; S149 to S152 in the plan
 4f89f04d Mon 14:54 r29: i15 now: what the next sitting reads and does
 005f6357 Mon 14:52 r29: S148 done (his claude default, outside the tree); ~/.claude on the never-touch list
 1705ec65 Mon 14:50 dwl: a dissolve's cell comes over its own step: the unlock in 70 pictures, not sixteen jumps (S114.6)
@@ -95,7 +96,6 @@ ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the wat
 0b2afe43 Fri 20:20 r29: S126 to S140 in the plan; short sittings from here
 f9dd84d3 Fri 20:17 splash: the boot's progress is the desktop's own meter (S114.14); the splash centred again (its regress read the skull's file and had not run)
 c61ca8aa Fri 19:50 windows: the unfocused hairline opaque, the same on every window (S114.7); focus changes measured at 60 fps: one frame
-20c20565 Fri 19:42 launcher: its icons in the row's own ink, as quick settings' rows (S114.9)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
