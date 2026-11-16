@@ -54,7 +54,9 @@ f=$(sed -n '/^+punchinit(void)$/,/^+}/p' "$P")
 grep -q 'float m(vec2 a) { return mod(2.0 \* a.x + 3.0 \* a.y, 4.0); }' <<<"$f" \
   && grep -q 'vec2 c = floor((gl_FragCoord.xy + origin) / cell);' <<<"$f" \
   && grep -q 'float rank = 4.0 \* m(mod(c, 2.0)) + m(mod(floor(c / 2.0), 2.0));' <<<"$f" \
-  && grep -q 'if (rank < shown) discard;' <<<"$f" && grep -q 'gl_FragColor = vec4(0.0);' <<<"$f" \
+  && grep -q 'float there = clamp(shown - rank, 0.0, 1.0);' <<<"$f" && grep -q 'if (there >= 1.0) discard;' <<<"$f" \
+  && grep -q 'gl_FragColor = vec4(0.0, 0.0, 0.0, there);' <<<"$f" && grep -q 'glBlendFunc(GL_ZERO, GL_SRC_ALPHA);' <(added dissolveshow) \
+  && grep -q 'glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);' <(added dissolveshow) \
   && grep -q 'glDisable(GL_BLEND);' <(added dissolveshow) && grep -q 'glDisableVertexAttribArray(punchpos);' <(added dissolveshow) \
   && grep -q 'wlr_render_pass_submit(pass);' <(added dissolveshow) \
   && grep -q 'wlr_scene_buffer_set_buffer_with_damage(d->node, d->buf, NULL);' <(added dissolveshow) \
