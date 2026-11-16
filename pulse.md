@@ -92,6 +92,7 @@ Plan: 54 done, 1 now, 1 owner, 64 todo
 ## Last commits
 
 ```
+48ef4ed1 Tue 03:55 the one-cell checks read the face's real advance; r29: the prompt, logo and terminal face done and applied; the menus next
 664e174c Tue 03:47 the terminal's face: JetBrains Mono Nerd Font v3.5.1, pinned (S157.2); its cell 10 × 20: the icons' cells, the keycaps, fetch's logo in full blocks; UDEV Gothic NF goes
 1e6be31a Tue 03:11 the splash's words for the penguin; the plan: the bar done, the prompt and logo applied, the terminal font's facts and what its cell changes
 79dd93ee Tue 03:06 the prompt on one line with the approved sign; the logo is the chick penguin (icon set, boot menu, splash, crest, fetch); fetch in plain words
@@ -106,7 +107,6 @@ fc22f61f Mon 16:41 r29: times as read
 87eed7b9 Mon 16:39 registry: short-lived surfaces shot at once; the level displays, the empty file tools and shrink listed; i05's sweep: 31 of 31 show
 7972bb8e Mon 16:19 r29: S153 in the plan (the feature list, at the end)
 67443fda Mon 16:18 r29: i05: the function sweep is running; what to read is on the row
-4dd4f446 Mon 16:02 r29: i15 done, i05 now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
