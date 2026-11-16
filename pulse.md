@@ -2,7 +2,7 @@ LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.6
 ROUND 29, Mon 14:45, S146 and S147 read. WHY NO SITTING ran from Sat 00:20 to Mon 14:30: the wake timer ran every 10 min but judged silence by the session's transcript file, whose time stayed fresh while nothing was written by a sitting, so it never fired and the session sat idle. Fixed: the timer now goes by the round's own stamp (every start, every commit) and starts a session after 45 min; this line and the live page turn red after 3 h without one. Back to normal work: the launcher (S141) first, then lock-to-desktop, the boot black box, every function clicked.
 S148 done: plain `claude` now starts with permissions skipped (permissions.defaultMode in ~/.claude/settings.json; to turn it off, remove that line). Lock-to-desktop: its sixteen jumps are 70 steps now; on the PC after the apply running now.
 
-# Round 29 pulse, Mon 16 Nov 15:20 Dubai
+# Round 29 pulse, Mon 16 Nov 15:25 Dubai
 
 Plan: 44 done, 1 now, 1 owner, 55 todo
 
