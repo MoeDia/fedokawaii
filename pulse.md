@@ -1,11 +1,12 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
+USAGE LIMIT REACHED Mon 16 Nov 17:00: all model work stopped, no retries. The wake timer is off and comes back by itself Tue 17 Nov 00:10 (after the reset S145 named); to start sooner: systemctl --user start r29-watch.timer. Running without the model: a sweep and measurement of every surface (result: ~/.local/share/r29/s131.sum).
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Mon 16 Nov 16:55 Dubai
+# Round 29 pulse, Mon 16 Nov 16:59 Dubai
 
 Plan: 46 done, 1 now, 1 owner, 58 todo
 
-- **now** s131: S131, S133, S136: one measuring script over the registry's shots: smallest gap, padding left against right and top against bottom, centre and baseline offsets, the terminal's padding and cursor, border to content, the lowest contrast per surface (7:1 text, 4.5:1 floor, 3:1 marks); fails off the scale; its report with the return page (Next sitting: 1. tools/measure-shots.py over ~/.local/share/r29/d03b: for each popup its box against the screen's centre (left gap, right gap), its inner padding on four sides (first ink to the hairline), the smallest gap between two inks; one line a surface, FAIL off the scale (multiples of 4); 2. run, read the fails only; 3. the terminal's padding and the cursor (S133) as their own checks.)
+- **now** s131: S131, S133, S136: one measuring script over the registry's shots: smallest gap, padding left against right and top against bottom, centre and baseline offsets, the terminal's padding and cursor, border to content, the lowest contrast per surface (7:1 text, 4.5:1 floor, 3:1 marks); fails off the scale; its report with the return page (Mon 17:00: tools/measure-shots.py, first version: for each floating surface its box, its middle against the screen's, the air from its frame to its ink on four sides; FAIL lines. A sweep and a measure run as unit r29-s131 into ~/.local/share/r29/d03c: READ ~/.local/share/r29/s131.sum (FAIL lines first). Learned: a surface must be measured against the desktop shot of the SAME run (shots minutes apart differ across the whole width: find out what moves on an idle desktop: that is also S143's 'an idle desktop redraws nothing'). Still to write: the scale check (multiples of 4), the smallest gap between two inks, the terminal's padding and cursor (S133), contrast per surface (S136).)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
@@ -82,6 +83,7 @@ Plan: 46 done, 1 now, 1 owner, 58 todo
 ## Last commits
 
 ```
+efe1e601 Mon 16:59 tools: measure-shots.py, a first version (box, centring, air on four sides); a sweep and a measure are running
 fc22f61f Mon 16:41 r29: times as read
 87eed7b9 Mon 16:39 registry: short-lived surfaces shot at once; the level displays, the empty file tools and shrink listed; i05's sweep: 31 of 31 show
 7972bb8e Mon 16:19 r29: S153 in the plan (the feature list, at the end)
@@ -96,7 +98,6 @@ f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what
 31aba8fb Mon 14:39 launcher: hung by its top so the field never moves; its test follows the row ink (S141)
 ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the watch on its own stamp now
 026d76fb Sat 00:20 launcher: no heading, as tall as what it finds (eight rows at most), 256 px of content (S141)
-09ead1ff Fri 23:28 r29: s141: the launcher measured, the cut decided for the next sitting
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
