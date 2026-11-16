@@ -1938,3 +1938,10 @@ The owner corrected the direction (Mon 16 Nov, 21:30 and 21:31): "we will go wit
 3. **Lock screen**: no clock and no date anywhere on it (the red seal with the time goes), no console frame. It keeps the existing pixel style (the four-tone dithered scene, the tanuki) with a new scene in place of the village, the password shown as custom pixel stars in a small box, and clearer reactions to typing, a wrong and a right password. The scene WAITS for his pick among three Claude (cloud) is showing him (fishing from a pier, a campfire, a rooftop with a cat).
 4. **Logo**: the cartridge logo is replaced by a minimal pixel penguin of our own (not Tux), everywhere the logo appears. WAITS for his pick.
 5. S156.2 stands: one design. S156.3 is settled by point 2.
+
+## S158
+The lock screen again (owner, Mon 16 Nov, 21:36): "create a much simpler scene for the lockscreen, more minimal, and don't use stars, use password mark, normal, nice." This replaces S157.3's three scenes and S154.10's stars.
+1. One very quiet scene in the existing four-tone pixel style: a dark ground, a few faint stars, one thin horizon line, and one small subject on it. Nothing else: no frame, no box, no clock, no date, no text.
+2. The password as plain round marks, one per character, small and evenly spaced under the horizon, with a short caret after the last. No stars, no hearts.
+3. Reactions stay, kept small: the subject answers each key with one tiny motion; a wrong password shakes the marks and clears them; a right one lets the scene brighten into the desktop with the same motion language as S154.11.
+4. The subject WAITS for his pick among three Claude (cloud) is showing him: the tanuki sitting under the moon, the moon alone with its reflection, or one stone lantern with a small flame.
