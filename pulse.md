@@ -1,12 +1,13 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
 ROUND 29, Mon 14:45, S146 and S147 read. WHY NO SITTING ran from Sat 00:20 to Mon 14:30: the wake timer ran every 10 min but judged silence by the session's transcript file, whose time stayed fresh while nothing was written by a sitting, so it never fired and the session sat idle. Fixed: the timer now goes by the round's own stamp (every start, every commit) and starts a session after 45 min; this line and the live page turn red after 3 h without one. Back to normal work: the launcher (S141) first, then lock-to-desktop, the boot black box, every function clicked.
+S148 done: plain `claude` now starts with permissions skipped (permissions.defaultMode in ~/.claude/settings.json; to turn it off, remove that line). Lock-to-desktop: its sixteen jumps are 70 steps now; on the PC after the apply running now.
 
-# Round 29 pulse, Mon 16 Nov 14:50 Dubai
+# Round 29 pulse, Mon 16 Nov 14:54 Dubai
 
-Plan: 43 done, 1 now, 1 owner, 55 todo
+Plan: 44 done, 1 now, 1 owner, 55 todo
 
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
-- **now** i15: item 15: no black box after picking a boot entry: clean hand-over from the boot menu to the splash; filmed (camera request) or captured in a VM with the same firmware path, said which
+- **now** i15: item 15: no black box after picking a boot entry: clean hand-over from the boot menu to the splash; filmed (camera request) or captured in a VM with the same firmware path, said which (NEXT SITTING, first read ~/.local/share/r29/apply3.sum (the apply with the new dwl, verify, the session started again: 'desktop up' and the two dwl sums equal). Then this row: 1. the theme's terminal box is nine 1 px clear pictures already (theme.sh:522) so the black box is something else: capture it: boot the f45 harness VM (state-built) with a screenshot every 100 ms from the menu's Enter to the splash (virsh or qemu screendump: see tools/vm-iso-test.sh for how it shoots); 2. find the first frame with a black rectangle and what draws it (GRUB's gfxterm clearing, the kernel's console, the mode set); 3. fix in theme.sh or the boot args, capture again.)
 
 ## Audit (r29-audit.tsv)
 
@@ -65,6 +66,7 @@ Plan: 43 done, 1 now, 1 owner, 55 todo
 - s126 (Fri 13 21:35): The bar has one font rule (style.css: Sumi UI 16, 16 px, normal) and no size or weight markup in any module (kawa-bar, kawa-dwlstatus, config.jsonc: none found). Digits, colon, space and letters all advance 8 px (SumiUI16.ttf's hmtx): over 4 s of live shots the clock's ink starts on the same column (185) every second, rows 10 to 22: no jitter. Height and what hangs: i01. Left for s131's script: the optical height of icons against the words, and the title's padding classes (their comment still speaks of the bold's air: to be measured, not assumed).
 - s141 (Mon 16 14:39): BEFORE 422 x 306 px always (a heading with its rule, ten rows whatever it found). NOW 292 x 221 at most: no heading, the line you type on first, as many rows as it finds (eight at most), 256 px of content; hung by its top where eight rows would be centred, so the field stays at y 428 while the list shrinks (measured: the frame's top on 428 empty and typed, dark and light). The longest of the 46 names is 19 letters (LibreOffice Impress); the row holds 26. Its icons in the row ink (i09). Live shots, both themes, empty and typed: ~/.local/share/r29/s141-after.png. test_panel 798/0, test_launcher 295/0. The launcher's ENTRIES (46 shown: which stay) are row s128.
 - i06b (Mon 16 14:48): MEASURED (a headless test lock on the real GPU, a PAM stand-in, dwl's own frame log; never his lock): the unlock ran its 420 ms in 70 steps, none skipped, no frame dropped, no black frame, never a step back (recorded frames compared with the desktop). CAUSE of 'choppy': the dissolve showed its cells in SIXTEEN jumps (a 4 x 4 Bayer order, each cell wholly there or not): one visible change every 26 ms on a 144 Hz screen. NOW each cell comes over its own step (the shader scales it by how far it is there): 70 different pictures in the same 420 ms, the same pixel dissolve, for the lock and every window that comes or goes. dwl.patch (122 hunks, built from ~/.local/src/dwl); test_dwl_anim 89/0, tools/regress/anim.sh held, framestat --strict rc 0 in both moods (~/.local/share/r29/i06b.sum). On the PC from its next session (apply and a session restart: unit r29-apply3). Not judged by a recording: the recorder repeats frames.
+- s148 (Mon 16 14:52): `permissions.defaultMode: bypassPermissions` merged into ~/.claude/settings.json (the file before: ~/.local/share/r29/before/claude-settings.json.before-s148). Source read 16 Nov 2026: code.claude.com/docs/en/permission-modes ('permissions.defaultMode in a settings file'; bypassPermissions takes effect from user settings, not project ones: code.claude.com/docs/en/settings). PROOF: a plain `claude -p` with no flags in /tmp/r29-s148 ran a shell command and made its file. After a reboot: to check at the next one. CLAUDE.md's never-touch line names ~/.claude. To turn it off: remove the defaultMode line from ~/.claude/settings.json.
 - t02 (Fri 13 19:35): Each red file run alone and settled: test_setup, test_upkeep green alone (they ran while I was editing the tree); test_generated and test_launcher fixed earlier (a stray .ruff_cache; the fixture); test_iso_tools: my new case asked git in a copy with none: it makes a small repository of its own now, 84/0; test_update_flow 392/0: its 'new' kernel was a fixed 7.2.99, older than Fedora 45's running 7.3: now relative to the running one; test_report_rows 282/0: the product's own report row BAR-11 took the lantern's lit picture for a hover box (a false warning on every installed system since the lantern came): it knows lantern-lit now; test_state_keep, test_theme_parts and the rest of the 13: the theme.sh fault of f01. LEFT RED: yazi/test_syncplay, one case, row m01.
 - i03 (Fri 13 16:50): done in d01, on the wallpaper where it sits (the bar has no band): numbers there.
 - i06 (Mon 16 14:48): done as i06b.
@@ -79,6 +81,8 @@ Plan: 43 done, 1 now, 1 owner, 55 todo
 ## Last commits
 
 ```
+4f89f04d Mon 14:54 r29: i15 now: what the next sitting reads and does
+005f6357 Mon 14:52 r29: S148 done (his claude default, outside the tree); ~/.claude on the never-touch list
 1705ec65 Mon 14:50 dwl: a dissolve's cell comes over its own step: the unlock in 70 pictures, not sixteen jumps (S114.6)
 f0c31c83 Mon 14:41 r29: i06b: the unlock is being measured (unit r29-i06b); what to read is on the row
 31aba8fb Mon 14:39 launcher: hung by its top so the field never moves; its test follows the row ink (S141)
@@ -92,8 +96,6 @@ ae2af308 Mon 14:35 r29: S146, S147: why no sitting ran for two days, and the wat
 f9dd84d3 Fri 20:17 splash: the boot's progress is the desktop's own meter (S114.14); the splash centred again (its regress read the skull's file and had not run)
 c61ca8aa Fri 19:50 windows: the unfocused hairline opaque, the same on every window (S114.7); focus changes measured at 60 fps: one frame
 20c20565 Fri 19:42 launcher: its icons in the row's own ink, as quick settings' rows (S114.9)
-a3626cda Fri 19:35 tests: the update flow's kernels relative to the running one; the release test without the tree's git; the report's hover check knows the lantern's lit picture
-fe403be9 Fri 18:57 fetch: the logo with square pixels in foot (S114.13); the screensaver is the lock asleep, not the old painting (S114.11)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
