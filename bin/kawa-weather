@@ -32,8 +32,7 @@ case :$PATH: in *":$HOME/.local/bin:"*) ;; *) PATH=$HOME/.local/bin:$PATH ;; esa
 # the bar's tile with nothing to show (S100.2: it never vanishes): the cloud and "–°", faint
 # (the class), the tooltip why — "the forecast is coming", "offline", "no place set"
 unknown() {
-  local g=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP   # (– has no air of its own)
-  jq -cn --arg t "$ICON_CLOUD_BAR$g–°" --arg tip "$1" '{text: $t, tooltip: $tip, class: ["sky", "none"]}'
+  jq -cn --arg t "$ICON_BAR_CLOUD-°" --arg tip "$1" '{text: $t, tooltip: $tip, class: ["sky", "none"]}'
 }
 if [[ -z ${WEATHER_CITY:-} || ! ${NIGHT_LIGHT:-} =~ ^-?[0-9]+(\.[0-9]+)?:-?[0-9]+(\.[0-9]+)?$ ]]; then
   [[ $mode == bar ]] && { unknown "no place set"; exit 0; }   # (the bar's module: 0, else waybar hides it)
@@ -167,23 +166,15 @@ if [[ $mode != menu ]]; then
   ((${#now[@]})) && sky "${now[1]}" "${now[2]}"
   if [[ $mode == bar ]]; then
     if [[ -z $icon ]]; then unknown "$WEATHER_CITY · ${failed:-the forecast is coming}"; exit 0; fi
-    # (S91.4: the sky's monoline glyph — its bar drawing, ink from the pen — then 10 px of paper to the
-    # figures' ink: a figure with a column of air of its own (width.sh) takes one off the gap)
+    # (the design of 16 Nov 2026: the sky's sign, the bar's own 9 × 9, in the accent — its own span —
+    # then 6 px and the degrees; a stale forecast: the sign in the words' ink)
     case $pic in clear) v=SUN ;; clear-night) v=MOON ;; *) v=${pic^^}; v=${v//-/_} ;; esac; v=ICON_${v}_BAR
-    # shellcheck source=/dev/null
-    . "$HOME/.config/fedokawaii/width.sh"; __air=''; air "${now[0]}"; l=${__air%% *}
-    gap=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP
-    [[ $l == l1 ]] && gap=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP1
+    gap=$ICON_GAP$ICON_GAP$ICON_GAP
     tip="$WEATHER_CITY · $words" class="\"sky\",\"sky-$pic\""
-    # (S100.2: colour on the glyph alone, its own span — the sun the lanterns' gold, the moon the
-    # clock's AM/PM mauve, every other sky @muted; a stale forecast all @muted, the class)
     # shellcheck source=/dev/null
     . "$HOME/.config/fedokawaii/current/colors.sh"
-    case $pic in clear) c=$C_GOLD ;; clear-night) c=$C_MAUVE ;; *) c=$C_MUTED ;; esac
-    # (S100.5: one cell for every sky: the moon is 16 px wide, the others 20: 2 px of paper each side)
-    pad=''; [[ $pic == clear-night ]] && pad=$ICON_GAP
-    g="$pad<span color='#$c'>${!v}</span>$pad"
-    if ((age > OLD)); then old "$age"; tip+=" · ${failed:+$failed · }$old"; class+=',"stale"'; g=$pad${!v}$pad; fi
+    g="<span color='#$C_ACCENT'>${!v}</span>"
+    if ((age > OLD)); then old "$age"; tip+=" · ${failed:+$failed · }$old"; class+=',"stale"'; g=${!v}; fi
     jq -cn --arg t "$g$gap${now[0]}°" --arg tip "$tip" --argjson c "[$class]" '{text: $t, tooltip: $tip, class: $c}'
   elif [[ -n $icon ]]; then
     printf '%s  %s  %s°  %s\n' "$icon" "$WEATHER_CITY" "${now[0]}" "$words"

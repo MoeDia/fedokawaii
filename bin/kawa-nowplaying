@@ -224,13 +224,11 @@ show() {
     esc body "$t"
     if [[ -n $a ]]; then
       esc a "$a"
-      # (the red rule, 8 px either side, then the artist or the channel in the quiet ink: the
-      # title is what you look for)
-      # shellcheck disable=SC2089  # pango markup going into JSON: single quotes on purpose
-      body+="<span color='#$C_ACCENT_TEXT'>$ICON_NP_RULE</span><span color='#$C_FAINT'>$a</span>"
+      # (a dash, then the artist or the channel: the bar's one ink, the design of 16 Nov 2026)
+      body+=" - $a"
     fi
-    # (the line held at 14 px, as kawa-dwlstatus holds the title's: a song's name in a script
-    # Sumi UI lacks would grow the bar)
+    # (the line held at the face's 14 px: a song's name in a script its face lacks would grow the bar)
+    # shellcheck disable=SC2089  # pango markup going into JSON: single quotes on purpose
     body="<span line_height='14336'>$body</span>"
     # (ICON_BAR_*: the icon's ink, then exactly 8 px to the words) — its frame while it
     # plays, the first one still while paused

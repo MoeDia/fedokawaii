@@ -70,9 +70,6 @@ def colors_sh(m, p):
     hp = hp_inks(m, p)   # (tairyoku's body and its lit front: the bar's download mark)
     lines.append(f"C_HP={hp[0]}   # tairyoku, a meter's fill")
     lines.append(f"C_HP_HI={hp[1]}   # tairyoku, its front column")
-    lines.append(f"C_MAUVE={MAUVE[m]}   # the clock's AM/PM (S91.6)")
-    lines.append(f"C_SOCKET={SOCKET[m]}   # the skull's sockets at rest (S100)")
-    lines.append(f"C_SOCKET_LIT={SOCKET_LIT[m]}   # the skull's sockets while quick settings are open (S102)")
     lines.append(f"C_GOLD={GOLD[m]}   # the lanterns' gold: the sun (S100)")
     wing = " ".join(_mixc(p["accent_lo"], p["accent"], i / 9) for i in range(10))
     lines.append(f'C_WING="{wing}"   # the music meter (the clock\'s wings): 1 … 10 px, accent_lo rising to accent')
@@ -80,30 +77,21 @@ def colors_sh(m, p):
     return "\n".join(lines) + "\n"
 
 
-# the clock's AM/PM (S91.6, the owner: "mauve for the PM and AM"): a soft mauve, wisteria's lighter kin, its
-# own token (no word of the palette is one); APCA Lc on the bar's tile, measured by tools/contrast.py's apca()
-# on 10 Nov 2026: dark d0aed0 on 25201a 62.1, light 845a8e on f9f5de 70.8 (a label's 60, design-system §1)
-MAUVE = {"dark": "d0aed0", "light": "845a8e"}
-# the bar's skull (S100, S102, the owner's mocks ref/s100-skull-weather.png, ref/skull-narrow-jaw.png): its sockets
-# vermilion at rest (light not a84222: too close to the light ink); while quick settings are open the bone
-# the sockets SOCKET_LIT, for contrast (S102: the sockets 2.9 : 1 on the dark bone, 4.9 : 1 on the light,
-# the light bone 8.6 : 1 on the tile), every one a colour of the palette; GOLD the lanterns' (the sun, S100)
-SOCKET = {"dark": "f47b58", "light": "cb6336"}
-SOCKET_LIT = {"dark": "fbe6a0", "light": "e2b540"}
+# GOLD: the lanterns' gold (the sun, S100)
 GOLD = {"dark": "e2b540", "light": "986f2d"}
 
 
+# the bar's own inks (the design he approved, S166, 16 Nov 2026: design v7's colours): its words the brightest
+# (the darkest) the mood allows, the keyline round every word and sign, the hairline between its parts
+BAR = {"dark": {"ink": "f5e8c4", "key": "080709", "hair": "96886e"},
+       "light": {"ink": "0a1818", "key": "fefaec", "hair": "6e685a"}}
+
+
 def waybar_css(m, p):
-    # what style.css takes: the words' inks, lit (asagi: under the pointer, or open), and the
-    # tiles (紙 kami) — their paper, the vermilion of the scroll key's, and the seal's,
-    # the words on the seal
-    rows = [("surface", p["surface"]),                               # (a tooltip's solid ground)
-            ("faint", p["faint"]), ("muted", p["muted"]), ("text", p["text"]),
-            ("strong", p["strong"]), ("accent-text", p["accent_text"]), ("strong-on-accent", p["text_on_accent"]),
-            ("asagi", p["asagi"]), ("blue", p["blue"]),                  # (blue: the keyboard's AR)
-            ("mauve", MAUVE[m]),                                          # (the clock's AM/PM)
-            ("tile", TILE[m]), ("kami-red", KAMI[m]["red"]), ("kami-red-lit", p["accent_hi"]),
-            ("seal-ink", P["dark"]["lo"])]   # (the numeral on the seal: Wada's Black, both themes)
+    # what style.css takes: the bar's inks, the accent (lit: under the pointer, or open), a tooltip's
+    rows = [("surface", p["surface"]), ("text", p["text"]),          # (a tooltip's solid ground and words)
+            ("bar-ink", BAR[m]["ink"]), ("bar-key", BAR[m]["key"]), ("bar-hair", BAR[m]["hair"]),
+            ("accent", p["accent"]), ("accent-text", p["accent_text"])]
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]
     out += [f"@define-color {k:<17}#{v};" for k, v in rows]
     return "\n".join(out) + "\n"
@@ -121,30 +109,6 @@ def png(w, h, rows):
             + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
 
 
-# ── the bar: 紙 kami — washi tiles floating along the top (waybar's style.css) ─────────────
-# No bar: every part of it is a tile of washi on the wallpaper — on the ink theme paper dyed
-# in ink (墨染め sumizome), pale words; on the paper theme the paper as it comes (生成り kinari),
-# words in sumi. A tile is the frame every floating thing has (docs/design-system.md §4: a
-# hairline round the paper, its corner pixels left out, and the shadow — light from the top
-# left — two rows under it and a column at its right) with the paper (TILE) and its faint fibre
-# inside: one frame, nothing inside it (no second rule). The scroll key and the cat on vermilion;
-# the workspace you are on stamped with a round vermilion seal; the clock mounted as a hanging
-# scroll between brocade bands on rods with turned gold finials (軸先 jikusaki, f12's pick 3).
-# The bar's 33 rows, every tile alike (§8; 39 with 5 rows of paper round the line until S114.1: "too tall"):
-#    0 – 3    air (the wallpaper)       29        the hairline
-#    4        the hairline              30 – 31   the shadow (two rows, a pixel further right
-#    5 – 28   the paper: a 20-row line             each)
-#             with 2 rows above and below it  32  air (the clock's finials reach from 1 to 32)
-# (the words on the paper's rows 2–21: Sumi UI 16's line). Columns: the hairline, then the
-# paper; at the right the hairline, then the shadow's column. style.css lays each on as a
-# border-image sliced k_pic() (the corners whole with their brass fittings) over a border of
-# 5 2 4 2 (top right bottom left: the air and the hairline · the hairline and the shadow's
-# column · the hairline, the shadow's two rows and a row of air · the hairline and the paper's
-# first column),
-# the paper's colour and fibres as the background inside. The windows' tops on y 38 (the
-# exclusive zone ends on the lower hairline, 8 px of gap under it).
-JIKUSAKI = {"h": 33, "hair_t": 4, "top": 5, "bot": 28, "hair_b": 29}
-
 def _rgb(h, a=255):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
 
@@ -154,52 +118,6 @@ def _mixc(a, b, t):
                    for i in (0, 2, 4))
 
 
-# kanagu on the bar's tiles (P3, 6 px: the 20 px paper's size of the panels' 12): one arm along each
-# edge on the hairline, a rivet in the crook (h lit, o brass, s shade, # rivet); the corner pixel stays clear
-KANAGU_T = (".hhhhh",
-            "hoooos",
-            "hoo#s.",
-            "hoos..",
-            "hos...",
-            "hs....")
-K_FIT = len(KANAGU_T)
-
-def k_pic(g):
-    """A tile picture's slices (top right bottom left) on geometry g: the corners whole with their fittings."""
-    return (g["hair_t"] + K_FIT, K_FIT + 1, g["h"] - (g["hair_b"] - K_FIT + 1), K_FIT)
-
-
-def kami_tile(m, fill, w=16, g=JIKUSAKI):
-    """A tile's picture, w px wide (the middle stretched by style.css): rows as above; the
-    hairline in column 0 and w − 2, the shadow's column w − 1 — the frame of §4 to the pixel, as
-    kawa-panel draws its panels' (the shadow's first row from a pixel in to under the right
-    hairline, the second a pixel further right, the column from the right hairline's second row
-    down) — and a brass fitting (KANAGU_T) in each corner. Only the paper's column inside the left
-    hairline is in the picture (the background paints the rest); style.css lays it on as a
-    border-image sliced k_pic(g) (1 : 1 with border-image-width), so the corners are whole."""
-    k = KAMI[m]
-    none = (0, 0, 0, 0)
-    c = [[none] * w for _ in range(g["h"])]
-    L, R = 0, w - 2                     # the hairline's columns
-    for y in range(g["top"], g["bot"] + 1):
-        c[y][L + 1] = _rgb(fill)
-    for x in range(L + 1, R):           # the hairline, its corners left out
-        c[g["hair_t"]][x] = c[g["hair_b"]][x] = k["hair"]
-    for y in range(g["top"], g["bot"] + 1):
-        c[y][L] = c[y][R] = k["hair"]
-    for x in range(L + 1, R + 1):       # the shadow: a row from a pixel in to under the hairline,
-        c[g["hair_b"] + 1][x] = k["shadow"][0]
-    for x in range(L + 2, R + 2):       # a row a pixel further right,
-        c[g["hair_b"] + 2][x] = k["shadow"][1]
-    for y in range(g["top"] + 1, g["hair_b"] + 1):   # and the column from the hairline's second row
-        c[y][R + 1] = k["shadow"][1]
-    ink = dict(zip("hos#", map(_rgb, BRASS[m]), strict=True))
-    for fx, fy, sx, sy in ((L, g["hair_t"], 1, 1), (R, g["hair_t"], -1, 1), (L, g["hair_b"], 1, -1), (R, g["hair_b"], -1, -1)):
-        for j, line in enumerate(KANAGU_T):
-            for i, ch in enumerate(line):
-                if ch != ".":
-                    c[fy + sy * j][fx + sx * i] = ink[ch]
-    return png(w, g["h"], c)
 
 
 def kami_tip(m, fill, w=12):
@@ -238,70 +156,9 @@ def kami_fibre(m, fill, s=1):
     return png(12 * s, 7 * s, _scaled(c, s))
 
 
-def kami_seal(m, d=20, ink=None):
-    """The seal of the workspace you are on (§4 Stamp): vermilion, round, clean-edged, d px
-    across — style.css lays it on the paper centred on the numeral (16 × 16, Black, wholly
-    inside it). Its thump as it lands on a new workspace (§11 the stamp): a pixel larger all
-    round, d + 2, in accent_hi, for the stamp's 60 ms (kami-seal-thump.png)."""
-    k = KAMI[m]
-    none = (0, 0, 0, 0)
-    r = d / 2
-    return png(d, d, [[_rgb(ink or k["red"]) if (x + 0.5 - r) ** 2 + (y + 0.5 - r) ** 2 <= r * r else none
-                       for x in range(d)] for y in range(d)])
-
-
 def _scaled(c, s):
     """Rows of pixels enlarged s times, each pixel an s × s square (pixel art: whole numbers only)."""
     return [[px for px in row for _ in range(s)] for row in c for _ in range(s)]
-
-
-def kami_knob(m, fill, p, w=48, g=JIKUSAKI):
-    """The jikusaki bar's clock (f12's pick 3): the paper and its hairlines (a tile's rows) between
-    two brocade bands (一文字 ichimonji, 10 px: the lacquer, gold at its edges and in a lattice of
-    gold pixels), each band held by a rod with turned gold finials (軸先 jikusaki, 12 px)
-    standing three rows proud of the hairlines; the paper's shadow (two rows) under the paper and
-    the bands, between the rods. Light from the top left: each rod lit a column left of its
-    middle, each finial on its third column. Sliced 5 22 4 22 by style.css (the rod and its band
-    each side; the middle columns are the hairlines and the shadow's rows only, so they stretch
-    evenly); w px wide."""
-    k = KAMI[m]
-    none = (0, 0, 0, 0)
-    c = [[none] * w for _ in range(g["h"])]
-    rod, band = 12, 10
-    x0, x1 = rod + band, w - rod - band - 1          # the paper's first and last columns
-    for y in range(g["top"], g["bot"] + 1):
-        for x in range(x0, x1 + 1):
-            c[y][x] = _rgb(fill)
-    for x in range(rod, w - rod):                     # the hairlines (under the bands' gold too),
-        c[g["hair_t"]][x] = c[g["hair_b"]][x] = k["hair"]
-        c[g["hair_b"] + 1][x] = k["shadow"][0]        # the shadow's first row,
-        if x > rod:
-            c[g["hair_b"] + 2][x] = k["shadow"][1]    # its second a pixel further right
-    gold, dark = k["gold"], k["rod_dk"]
-    edge = _rgb(gold)
-    for bx in (rod, w - rod - band):                  # the bands
-        for y in range(g["hair_t"], g["hair_b"] + 1):
-            for i in range(band):
-                d = y - g["hair_t"]            # the motif: gold pixels in a lozenge lattice, 4 rows a step
-                lattice = (d % 4 == 2 and i in (2, band - 3)) or (d % 4 == 0 and i in (band // 2 - 1, band // 2))
-                c[y][bx + i] = edge if y in (g["hair_t"], g["hair_b"]) or i in (0, band - 1) or lattice else _rgb(p["lacquer"])
-    hi, lo = _rgb(_mixc(gold, "ffffff", .5)), _rgb(_mixc(gold, dark, .55))
-    prof = (8, 12, 12, 8, 6, 12, 6)                   # the turned finial, from its tip in
-    body = (None, None, "rod_dk", "rod", "rod_hi", "rod_hi", "rod", "rod", "rod", "rod_dk", None, None)
-    y0, y1 = g["hair_t"] - 3, g["hair_b"] + 3
-    for rx in (0, w - rod):                           # the rods
-        for y in range(y0, y1 + 1):
-            d = min(y - y0, y1 - y)
-            if d < len(prof):
-                wid = prof[d]
-                for i in range((rod - wid) // 2, (rod + wid) // 2):
-                    t = i - (rod - wid) // 2
-                    c[y][rx + i] = lo if t in (0, wid - 1) else hi if t == 2 or (d == 0 and t == 3) else edge
-            else:
-                for i, name in enumerate(body):
-                    if name:
-                        c[y][rx + i] = _rgb(k[name])
-    return png(w, g["h"], c)
 
 
 def lock_scroll(m, fill, rule, s=2):
@@ -561,138 +418,13 @@ def sky(m, p, art):
     return png(len(rows[0]), len(rows), [[_rgb(ink[c]) if c != "." else (0, 0, 0, 0) for c in r] for r in rows])
 
 
-# the launcher (S109.3a, his pick 12 Nov): the hanging scroll (掛軸 kakejiku) standing free on the
-# bar's left end, no tile — 14 × 16 drawn at 2×, its 32 rows on the bar's 4–35 (hairline to
-# hairline of the tiles beside it). '#' the frame, 'l' the written lines, 'w' paper, 'r' the red band,
-# 'g' the gold rods. Like the lantern it stands on the wallpaper (S123.2: in the dark 74 % of its edge
-# was under 3:1 over the pack's wallpapers, its frame a brown 2.7:1 on the ground): the frame is a pale
-# wood in the dark, the ink on the paper, and a keyline (KEYLINE) runs round it, one row above it too
-# (none under its feet: the bar's edge). Lit (under the pointer, or the launcher open) the frame turns
-# gold and the rods glow in the dark, the frame vermilion on the paper: never teal (S115.7)
-KAKEJIKU = """\
-......##......
-.....#..#.....
-..##########..
-.#gggggggggg#.
-..#wwwwwwww#..
-..#wrrrrrrw#..
-..#wwwwwwww#..
-..#wlllllww#..
-..#wwwwwwww#..
-..#wllllwww#..
-..#wwwwwwww#..
-..#wwlllllw#..
-..#wwwwwwww#..
-.#gggggggggg#.
-..##########..
-....#....#....
-"""
-KAKEJIKU_INK = {"dark": {"#": "cab596", "l": "6b5a45", "w": "fbe6a0", "r": "f47b58", "g": "e2b540"},
-                "light": {"#": "122625", "l": "122625", "w": "fffbe8", "r": "cb6336", "g": "986f2d"}}
-KAKEJIKU_LIT = {"dark": {"#": "e2b540", "g": "ffe27a"}, "light": {"#": "a84222"}}
-
-
-def keyline(rows, colour, x0=0, x1=None):
-    """rows with every clear pixel beside an inked one (in columns x0 to x1) inked in colour: the keyline."""
-    x1 = len(rows[0]) if x1 is None else x1
-    h = len(rows)
-    near = [(x, y) for y in range(h) for x in range(x0, x1) if rows[y][x][3] == 0 and any(
-        0 <= y + dy < h and x0 <= x + dx < x1 and rows[y + dy][x + dx][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
-    for x, y in near:
-        rows[y][x] = _rgb(colour)
-    return rows
-
-
-def kakejiku(m, p, lit=False, s=2):
-    """The launcher's scroll, a PNG at s×, nearest-neighbour; '.' transparent."""
-    ink = dict(KAKEJIKU_INK[m], **(KAKEJIKU_LIT[m] if lit else {}))
-    rows = [[(0, 0, 0, 0)] * (len(KAKEJIKU.split("\n")[0]) * s)]      # (a row above it for the keyline)
-    for r in KAKEJIKU.strip("\n").split("\n"):
-        line = [_rgb(ink[c]) if c != "." else (0, 0, 0, 0) for c in r for _ in range(s)]
-        rows += [list(line) for _ in range(s)]
-    return png(len(rows[0]), len(rows), keyline(rows, KEYLINE[m]))
-
-
-# quick settings (S109.3b, his pick 12 Nov, ref/lantern-rope.gif): a red paper lantern with a yellow bolt
-# hanging from the screen's top edge on a braided red-and-gold cord, no tile — 12 × 12 drawn at 2×, its
-# 24 rows on the bar's 9–32 (its foot on the bar's last row, where the scroll's feet and the clock's finials
-# end: the three things that hang; the tiles end on row 29), the cord 2 px wide on rows 0–8, red and gold
-# every 2 rows. It sways: SWAY's 12 steps (px, kawa-bar cat steps one about every 167 ms),
-# the cord a straight line from its knot (fixed, over the lantern at rest) to the lantern's cap, so it
-# leans with it. One strip of 12 frames, 30 × 33 each (the lantern's 24, 2 either side for the sway
-# and 1 for the keyline), style.css picks the frame by kawa-bar's class f0 … f11; '#' outline, 'w' the
-# paper, 'y' the bolt, 'g' the caps. It hangs on the wallpaper, any wallpaper (S123.2: measured on the
-# 237 of the pack, a quarter of its edge or more under 3:1 on 63 of them), so a keyline (KEYLINE: the
-# theme's ground, a shade darker in the dark) runs round it and its cord: the outline is 9:1 or more against the keyline, and whatever lies
-# behind, one of the two stands 3:1 or more against it. On the theme's own grounds the keyline is not
-# seen. Lit (under the pointer, or quick settings open) the paper glows — a brighter vermilion, in the
-# dark the outline a paler gold: never blue (S115.7)
-LANTERN = """\
-....#gg#....
-..########..
-.#wwwwwwww#.
-#wwwwwyywww#
-#wwwwyywwww#
-#wwwyyyywww#
-#wwwwyywwww#
-#wwwyywwwww#
-.#wwwwwwww#.
-..########..
-....#gg#....
-.....##.....
-"""
-LANTERN_INK = {"dark": {"#": "e2b540", "w": "eb5324", "y": "ffe27a", "g": "fbe6a0"},
-               "light": {"#": "122625", "w": "d4471c", "y": "ffe27a", "g": "986f2d"}}
-# (the keyline of what is drawn on the wallpaper: in the dark a shade under the ground, so the gold outline is
-# 9.4:1 against it (the ground itself gives 8.6); on the paper the ground as it is, 12:1 under the ink)
-KEYLINE = {"dark": "0c0c0b", "light": "e8e3c2"}
-LANTERN_LIT = {"dark": {"#": "fbe6a0", "w": "f47b58"}, "light": {"w": "f47b58"}}
-CORD = {"dark": ("eb5324", "e2b540"), "light": ("a84222", "986f2d")}   # (red, gold: rows 0–1 red, 2–3 gold …)
-SWAY = (0, 1, 2, 2, 2, 1, 0, -1, -2, -2, -2, -1)
-
-
-def lantern(m, p, lit=False, s=2):
-    """The lantern's 12 frames side by side (12 × 30 by 33), a PNG; transparent round them."""
-    ink = dict(LANTERN_INK[m], **(LANTERN_LIT[m] if lit else {}))
-    art = LANTERN.strip("\n").split("\n")
-    w, h, top = 30, 33, 9
-    rows = [[(0, 0, 0, 0)] * (w * len(SWAY)) for _ in range(h)]
-    for f, d in enumerate(SWAY):
-        x0 = f * w + 3 + d
-        for y in range(top):   # the cord: from its knot over the lantern at rest to the cap, a straight line
-            t = d * (y + 1) / top
-            sh = int(abs(t) + 0.5) * (1 if t >= 0 else -1)
-            c = _rgb(CORD[m][(y // 2) % 2])
-            for x in (f * w + 3 + 11 + sh, f * w + 3 + 12 + sh):
-                rows[y][x] = c
-        for j, r in enumerate(art):
-            for i, c in enumerate(r):
-                if c != ".":
-                    for dy in range(s):
-                        for dx in range(s):
-                            rows[top + j * s + dy][x0 + i * s + dx] = _rgb(ink[c])
-        keyline(rows, KEYLINE[m], f * w, (f + 1) * w)   # (this frame's alone)
-    return png(len(rows[0]), h, rows)
-
-
 def ornaments(m, p):
     """Every picture of the bar, name → bytes."""
     k = KAMI[m]
     fill = TILE[m]
     return {
-        "kami-tile.png": kami_tile(m, fill, ),
-        "kami-red.png": kami_tile(m, k["red"], ),
-        "kami-red-lit.png": kami_tile(m, p["accent_hi"], ),   # (a vermilion tile under the pointer or open)
-        "kakejiku.png": kakejiku(m, p),                          # (the launcher, S109.3a)
-        "kakejiku-lit.png": kakejiku(m, p, lit=True),
-        "lantern.png": lantern(m, p),                            # (quick settings, S109.3b)
-        "lantern-lit.png": lantern(m, p, lit=True),
-        "kami-fibre.png": kami_fibre(m, fill),
         "kami-tip.png": kami_tip(m, p["surface"]),
-        "kami-seal.png": kami_seal(m),
-        "kami-seal-thump.png": kami_seal(m, 22, p["accent_hi"]),
         **{f"sky-{n}.png": sky(m, p, a) for n, a in SKY.items()},
-        "kami-scroll.png": kami_knob(m, fill, p),
         # the lock and login screens' scroll (sliced 12 16 12 16), until T20 draws them anew
         "lock-scroll.png": lock_scroll(m, fill, k["rule"]),
         "lock-fibre.png": kami_fibre(m, fill, 2),
@@ -1601,9 +1333,8 @@ COPIES = ["bin/kawa-books", "bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", 
 def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
-    # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch) and the launcher's scroll
-    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in KAKEJIKU_INK.values() for v in d.values()} \
-        | {v for d in LANTERN_INK.values() for v in d.values()} | {v for c in CORD.values() for v in c}
+    # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's inks
+    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in BAR.values() for v in d.values()}
     known |= {"".join(f"{c:02x}" for c in solid_hair(KAMI[m], P[m]["ground"])[:3]) for m in P}   # (a window's hairline, opaque: dwl's default in config.h)
     bad = []
     for rel in COPIES:

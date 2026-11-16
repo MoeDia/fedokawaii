@@ -12,8 +12,10 @@ Outputs (all committed, so a normal install needs neither Python nor fontTools):
         two: foot draws it from its cell's left edge, into the space after it) and its middle
         on the capitals' middle (11.6 px tall: a 12 px icon from the baseline up)
     configs/home/.config/fedokawaii/icons.sh
-    configs/home/.local/share/fonts/SumiIconsBar.ttf    "Sumi Icons Bar": art/icons-bar.txt, the bar's
-        own drawings on its 16 px grid (r28 sa25), each at the bar twin of the icon it is named after
+    configs/home/.local/share/fonts/SumiBar.ttf         "Sumi Bar": the bar's face — the desktop's one face
+        (art/face.txt: capitals 11 px tall, every stroke 1 px), a small letter drawing its capital — and its
+        signs (art/icons-bar.txt, 9 × 9 on the capitals' rows 1–9), each sign at the bar twin of the icon it
+        is named after, or at a place of its own (the design he approved, S166, refined S169)
 
 The font copies Sumi UI's grid: 1400 units per em, 100 units per pixel, so at 14 px (or 28,
 42…) every pixel of the drawing lands on exactly one screen pixel.
@@ -45,16 +47,20 @@ TWIN = 0xFE800                    # its bar twin at TWIN + the same place: a ran
 CELLS = 0xFF000                   # whole terminal cells at fixed places, for what cannot read icons.sh (a
                                   # patched yazi, its Lua, a script): the frame's ring (art/icons.txt, cp=) and
                                   # the keycaps: U+FF000 + a key's ASCII code, its ends U+FF001 and U+FF002 (§7)
-BAR_GAP = 10                      # the bar: from an icon's ink to its value's (a column of the grid)
+BAR_GAP = 6                       # the bar: from a sign's ink to its value's
 BAR_SRC = ROOT / "art" / "icons-bar.txt"
-BAR_TTF = ROOT / "configs/home/.local/share/fonts/SumiIconsBar.ttf"
-BAR_UPM, BAR_ASC, BAR_DESC = 1600, 1600, -400     # the bar's 16 px em, its line: 16 up, 4 down (20 rows)
-BAR_MIDDLE = 6                    # the bar's icon's middle over the baseline (art/icons-bar.txt)
+FACE = ROOT / "art" / "face.txt"
+FACE_ROWS, FACE_UP = 14, 11       # the face's rows: 11 up from the baseline (capitals, ascenders), 3 under
+BAR_TTF = ROOT / "configs/home/.local/share/fonts/SumiBar.ttf"
+BAR_UPM, BAR_ASC, BAR_DESC = 1400, 1100, -300     # the face's 14 px em, its line: 11 up, 3 down
+BAR_MIDDLE = 6                    # a sign's middle over the baseline: a 9-row sign on the capitals' rows 1–9
+BAR_SPACE = 3                     # a space on the bar, in pixels
+BAR_OWN = 0xFEF00                 # the bar's own signs (no icon of icons.txt): BAR_OWN + its place among them
 MIDDLE = 5                        # an icon's middle in pixels above the baseline: the middle of
                                   # Sumi UI's capitals (10 px tall on it)
 
 
-def parse(text, src="icons.txt"):
+def parse(text, src="icons.txt", even=True):
     icons, cur = [], None
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.rstrip()
@@ -95,9 +101,9 @@ def parse(text, src="icons.txt"):
         w, h = widths.pop(), len(rows)
         # even × even, its middle on the capitals' middle (12 beside words, 14 alone, 16 the
         # emblems); a part laid by the pixel (x given: the meters' pieces) any width
-        if h % 2:
+        if even and h % 2:
             sys.exit(f"{src}:{ic['line']}: {name} is {h} rows; heights are even")
-        if "x" not in ic and w % 2:
+        if even and "x" not in ic and w % 2:
             sys.exit(f"{src}:{ic['line']}: {name} is {w} × {h}; even × even")
         ic["w"], ic["h"] = w, h
         ic.setdefault("adv", -(-w // 7) * 7)    # whole 7 px columns of Sumi UI: a 12 or 14 px icon two
@@ -132,7 +138,7 @@ def rectangles(rows):
 
 def glyph(ic, raise_px=0, middle=MIDDLE):
     pen = TTGlyphPen(None)
-    top = middle + raise_px + ic["h"] // 2   # pixel row 0 sits just below this line
+    top = ic.get("top", middle + raise_px + ic["h"] // 2)   # pixel row 0 sits just below this line
     x = ic["x"]
     for x0, y0, x1, y1 in rectangles(ic["rows"]):
         L, R = (x + x0) * PX, (x + x1) * PX
@@ -145,7 +151,7 @@ def glyph(ic, raise_px=0, middle=MIDDLE):
     return pen.glyph()
 
 
-def build(icons, path=TTF, family="Sumi Icons", raise_px=0, cell=0, upm=UPM, asc=ASC, desc=DESC, middle=MIDDLE):
+def build(icons, path=TTF, family="Sumi Icons", raise_px=0, cell=0, upm=UPM, asc=ASC, desc=DESC, middle=MIDDLE, space=8):
     names = [".notdef", "space"] + ["i_" + ic["name"].replace("-", "_") for ic in icons]
     fb = FontBuilder(upm, isTTF=True)
     fb.setupGlyphOrder(names)
@@ -162,7 +168,7 @@ def build(icons, path=TTF, family="Sumi Icons", raise_px=0, cell=0, upm=UPM, asc
     notdef.lineTo((200, 1200))
     notdef.closePath()
     glyphs = {".notdef": notdef.glyph(), "space": TTGlyphPen(None).glyph()}
-    metrics = {".notdef": (800, 100), "space": (800, 0)}
+    metrics = {".notdef": (800, 100), "space": (space * PX, 0)}
     for ic, name in zip(icons, names[2:], strict=True):
         if cell:                             # (centred in whole cells of the terminal's face)
             adv = -(-ic["w"] // cell) * cell
@@ -205,7 +211,7 @@ def build(icons, path=TTF, family="Sumi Icons", raise_px=0, cell=0, upm=UPM, asc
     fb.save(str(path))
 
 
-def write_sh(icons):
+def write_sh(icons, own=()):
     out = [
         "# ~/.config/fedokawaii/icons.sh — the desktop's pixel icons (font \"Sumi Icons\").",
         "# Generated by tools/build-icons.py from art/icons.txt: edit the drawing, not this file.",
@@ -233,6 +239,11 @@ def write_sh(icons):
             continue
         name = ic["name"]
         out.append(f"ICON_BAR_{name.upper().replace('-', '_')}=$'{esc(code[name + '-bar'] + spaces(BAR_GAP))}'")
+    out.append("# the bar's own signs (art/icons-bar.txt): the sign alone, and before a value")
+    for ic in own:
+        var, b = ic["name"].upper().replace("-", "_"), chr(ic["code"]).encode()
+        out.append(f"ICON_{var}_BAR=$'{esc(b)}'")
+        out.append(f"ICON_BAR_{var}=$'{esc(b + spaces(BAR_GAP))}'")
     SH.parent.mkdir(parents=True, exist_ok=True)
     SH.write_text("\n".join(out) + "\n")
 
@@ -327,22 +338,43 @@ def twins(icons):
                     for k, ic in enumerate(icons) if not ic["name"].startswith("gap")] + fixed + key_cells()
 
 
+def bar_face():
+    """art/face.txt as the bar sets it: @character, then its rows — each letter as wide as drawn and a pixel of
+    air after it; capitals, digits and signs, a small letter drawing its capital"""
+    out, cur = [], None
+    for n, line in enumerate(FACE.read_text(encoding="utf-8").splitlines(), 1):
+        if line.startswith("@") and len(line) == 2:
+            cur = {"name": f"u{ord(line[1]):04x}", "rows": [], "line": n, "code": ord(line[1]), "x": 0, "top": FACE_UP}
+            out.append(cur)
+        elif cur is not None and re.fullmatch(r"[#.]+", line):
+            cur["rows"].append(line)
+        elif line and not line.startswith("#"):
+            sys.exit(f"face.txt:{n}: neither a character nor a row: {line!r}")
+    for ic in out:
+        if len(ic["rows"]) != FACE_ROWS or len({len(r) for r in ic["rows"]}) != 1:
+            sys.exit(f"face.txt:{ic['line']}: {chr(ic['code'])} is not {FACE_ROWS} rows of one width")
+        ic["w"], ic["h"] = len(ic["rows"][0]), len(ic["rows"])
+        ic["adv"] = ic["w"] + 1
+    out = [ic for ic in out if not chr(ic["code"]).islower()]
+    small = [{**ic, "name": ic["name"] + "s", "code": ord(chr(ic["code"]).lower())}
+             for ic in out if chr(ic["code"]).isupper()]
+    return out + small
+
+
 def bar_icons(icons):
-    """art/icons-bar.txt's drawings at the bar twins' places of the icons they are named after (an
-    icon's own code for the gaps and the overlays, laid as drawn): ink from the pen, no air, as the
-    twins are"""
+    """art/icons-bar.txt's drawings, each as wide as drawn (no air added, none taken): at the bar twin's place
+    of the icon it is named after, or, the bar's own (no icon of that name), at BAR_OWN + its place among those
+    (appended: one more moves no other); then the bar's letters and the two gaps"""
     place = {ic["name"]: ic for ic in icons if not ic.get("twin")}
-    out = []
-    for ic in parse(BAR_SRC.read_text(), "icons-bar.txt"):
-        if ic["name"] not in place:
-            sys.exit(f"icons-bar.txt:{ic['line']}: {ic['name']} is no icon of icons.txt")
-        if place[ic["name"]]["adv"] == 0:       # an overlay (dl-fill-N): at its own code, laid by
-            out.append({**ic, "code": place[ic["name"]]["code"]})   # the pixel as drawn
-            continue
-        cols = [i for r in ic["rows"] for i, v in enumerate(r) if v == "#"]
-        out.append({**ic, "x": -min(cols), "adv": max(cols) - min(cols) + 1,
-                    "code": TWIN + place[ic["name"]]["code"] - FIRST})
-    return out + [{**place[g]} for g in ("gap", "gap1")]
+    out, own = [], 0
+    for ic in parse(BAR_SRC.read_text(), "icons-bar.txt", even=False):
+        ic = {**ic, "x": 0, "adv": ic["w"]}
+        if ic["name"] in place:
+            out.append({**ic, "code": TWIN + place[ic["name"]]["code"] - FIRST})
+        else:
+            out.append({**ic, "code": BAR_OWN + own, "own": True})
+            own += 1
+    return out + bar_face() + [{**place[g]} for g in ("gap", "gap1")]
 
 
 def main():
@@ -353,8 +385,8 @@ def main():
     build(icons)
     build(icons, TERM_TTF, "Sumi Icons Term", TERM_RAISE, TERM_CELL, TERM_UPM, TERM_ASC, TERM_DESC)
     bar = bar_icons(icons)
-    build(bar, BAR_TTF, "Sumi Icons Bar", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE)
-    write_sh(icons)
+    build(bar, BAR_TTF, "Sumi Bar", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE, space=BAR_SPACE)
+    write_sh(icons, [ic for ic in bar if ic.get("own")])
     print(f"{len(icons)} icons → {TTF.relative_to(ROOT)}, {TERM_TTF.relative_to(ROOT)}, {SH.relative_to(ROOT)}; "
           f"{len(bar)} → {BAR_TTF.relative_to(ROOT)}")
     if a.preview:

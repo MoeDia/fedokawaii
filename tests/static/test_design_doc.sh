@@ -96,7 +96,7 @@ adv = {round(f.getlength(c)) for c in "Hil0@~"} | {round(f.getlength("漢")) // 
 print(len(table), bad, sorted(adv))
 PY
 )" "5 [] [7]" "the em's rows and the cell, read from the doc's table, measured on the font"
-  has "$(cat "$REPO/configs/home/.config/waybar/style.css")" "font-size: 16px;" "the bar (Sumi UI 16 and Sumi Icons Bar, round 28)"
+  has "$(cat "$REPO/configs/home/.config/waybar/style.css")" "font-size: 14px;" "the bar (Sumi Bar: the one face's 14 px em)"
   has "$(cat "$REPO/configs/home/.config/mako/config")" "14px" "the notices"
   eq "$(sed -n 's/^LINE = \([0-9]*\).*/\1/p; s/^COL = \([0-9]*\).*/\1/p' "$REPO/bin/kawa-panel" | paste -sd ' ')" "7 14" "kawa-panel's COL and LINE"
 }
@@ -134,22 +134,21 @@ PY
   has "$(cat "$REPO/configs/home/.config/mako/config")" "width=410" "a notice as wide as the sound panel (§3: 410 with pad and hairlines)"
   lacks "$(grep -n 'part[^a-z]*[一-龯]' "$REPO"/bin/kawa-* 2>/dev/null)" "part" "no kanji heading in any menu (§13)"
 }
-built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbers in waybar's config, its style and its pictures
+built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbers in waybar's config and its style
   local doc cfg css
   doc=$(cat "$DOC"); cfg=$(sed 's#^ *//.*##' "$REPO/configs/home/.config/waybar/config.jsonc"); css=$(cat "$REPO/configs/home/.config/waybar/style.css")
-  has "$doc" "| bar | 33 | — | 4 air, hairline, 24 paper, hairline, 2 shadow, 1 air (the clock's finials: rows 1–32) (§8) |" "the doc's bar: 33 rows"
-  has "$cfg" '"height": 33,' "waybar's height: 33"
-  has "$cfg" '"margin-bottom": -3,' "its zone ends on the lower hairline (the windows' tops on y 44)"
+  has "$doc" "| bar | 23 | — | 6 air, the capitals' 11, 6 air; the windows' tops on y 23 (§8) |" "the doc's bar: 23 rows"
+  has "$cfg" '"height": 23,' "waybar's height: 23"
+  has "$cfg" '"margin-bottom": -8,' "its zone ends 8 px higher (the windows' tops on y 23)"
   has "$(cat "$REPO/src/dwl/config.h")" "outergappx       = 8;" "dwl's outer gap: the doc's 8 (§12)"
-  eq "$(python3 -I -c 'from PIL import Image; import sys; print(Image.open(sys.argv[1]).size[1])' "$REPO/configs/home/.config/fedokawaii/themes/dark/kami-tile.png")" 33 "the tile's picture: 33 rows"
-  has "$doc" "4 px between
-the tiles of a group, 12 px between groups" "the doc's gaps"
-  has "$css" "margin: 0 0 0 3px;" "within a group: 3 and the shadow's column (4)"
-  has "$css" "#custom-tag1 { margin-left: 8px; }" "the first tile 8 px after the launcher's scroll (S109.3a)"
-  has "$doc" "the outer tiles' hairlines on x 8 and x 1911" "the doc's edges"
-  has "$css" "margin: 0 0 0 10px;" "the launcher's scroll 10 px from the screen's edge (S109.3a)"
-  has "$css" "  margin: 0 7px 0 8px;" "the lantern's box on x 1883–1912 (7 to the edge, its keyline's column each side), the lantern at rest on x 1886–1909, 11 px after the weather's tile (S109.3b, S123.2)"
-  lacks "$css" "kami-seal-narrow" "one seal for every numeral (10 × 10, §4)"
+  has "$doc" "the first workspace's box on x 8 and the arrow's end on x 1912" "the doc's edges"
+  has "$css" "#custom-tag1 { margin-left: 8px; }" "the first box on x 8"
+  has "$css" "#custom-menu { color: @accent; margin-right: 8px; }" "the arrow's end on x 1912"
+  has "$doc" "a hairline (1 × 9, \`bar-hair\`, a pixel of keyline round it)" "the doc's hairline"
+  has "$css" "background-size: 1px 9px, 3px 11px;" "a hairline 1 × 9, its keyline's block 3 × 11"
+  for t in dark light; do
+    has "$doc" "$(sed -n 's/^@define-color bar-ink *#\([0-9a-f]*\);/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/waybar.css")" "$t: the doc names the bar's ink"
+  done
 }
 built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl's config and colours
   local doc ch
@@ -176,7 +175,6 @@ built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, 
     has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "summary-icon-color=#" "$t: the title's icon in its own ink"
   done
   for t in dark light; do has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "kanagu-color=#" "$t: kanagu in the notice's corners"; done
-  has "$(cat "$REPO/tools/build-themes.py")" "KANAGU_T" "bar tiles: the 6 px kanagu"
   has "$(cat "$REPO/src/mako/mako.patch")" "shadow-color" "the desktop's mako draws them (src/mako/mako.patch)"
 }
 built_lessons() {   # §7: the page's 88 columns, the pane's 50 (Super+U's), the seal 56 × 56 mirrored, the star a cell

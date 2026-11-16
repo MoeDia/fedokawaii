@@ -328,6 +328,12 @@ retire .local/share/applications/whatsapp.desktop 'web.whatsapp.com'
 retire .config/fuzzel/fuzzel.ini 'fedokawaii/current/fuzzel.ini'
 retire .local/share/fonts/SumiSealInk.ttf ''
 retire .local/share/fonts/SumiSealPaper.ttf ''
+retire .local/share/fonts/SumiIconsBar.ttf ''   # (the bar's face and signs are Sumi Bar: the design of 16 Nov 2026)
+for _m in dark light; do   # (the tiles, the seal, the scroll and the lantern of the bar before it)
+  for _p in kami-tile kami-red kami-red-lit kakejiku kakejiku-lit lantern lantern-lit kami-fibre kami-seal kami-seal-thump kami-scroll; do
+    retire ".config/fedokawaii/themes/$_m/$_p.png" ''
+  done
+done
 for _m in dark light; do   # (the screensaver's whole-pixel pictures: it shows the lock's painting now)
   retire ".local/share/fedokawaii/$_m/saver-scene.ppm" ''
   retire ".local/share/fedokawaii/$_m/saver-flame.ppm" ''

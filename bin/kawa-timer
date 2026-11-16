@@ -121,14 +121,13 @@ bar() {
   mkfifo -m 600 -- "$w" && exec {fd}<>"$w" || return 1
   trap 'rm -f -- "$w"' EXIT
   while :; do
-    # (BW2 "dmg", S73: the seconds' colon blinks — there on an even second, a space as wide on an odd one)
-    printf -v now '%(%I:%M:%S)T' -1
-    ((10#${now:6} % 2)) && now="${now:0:5} ${now:6}"
-    # (S91.6: AM/PM in a soft mauve, the mood's own: read each tick, so a new theme takes it at once)
-    C_MAUVE=""
-    while IFS='=' read -r a k; do [[ $a == C_MAUVE ]] && { C_MAUVE=${k%%[^0-9a-f]*}; break; }; done \
+    # "7:23:05 PM" (the design of 16 Nov 2026): no leading 0; AM/PM 6 px on, in the accent, the mood's
+    # own: read each tick, so a new theme takes it at once
+    printf -v now '%(%-I:%M:%S)T' -1
+    C_ACCENT=""
+    while IFS='=' read -r a k; do [[ $a == C_ACCENT ]] && { C_ACCENT=${k%%[^0-9a-f]*}; break; }; done \
       2>/dev/null <"$HOME/.config/fedokawaii/current/colors.sh"
-    printf -v k '%(%p)T' -1; now+=" <span color='#$C_MAUVE'>$k</span>"
+    printf -v k '%(%p)T' -1; now+="$ICON_GAP$ICON_GAP$ICON_GAP1<span color='#$C_ACCENT'>$k</span>"
     tm="" cls=""
     # (the colours are style.css's: vermilion left, asagi gone by — the classes say which)
     if [[ $cell == timer ]] && read -r k a b c 2>/dev/null <"$STATE" && [[ $a =~ ^[1-9][0-9]*$ ]]; then

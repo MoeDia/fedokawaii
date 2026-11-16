@@ -222,7 +222,6 @@ screen and the bar's paper share one rhythm.
 | icon | 12 × 12 | — | beside words, on the em's rows 1–12 (centred on the capitals) |
 | icon alone | 14 × 14 | — | where no words follow: the layouts, an icon-only key |
 | emblem | 16 × 16 | — | the bar's workspace stamp (glyphs) |
-| lantern | 24 × 33 | — | quick settings' button, free-standing at the bar's right end, no tile (S109.3b): a red paper lantern with a yellow bolt, 12 × 12 at 2× (tools/build-themes.py LANTERN: outline dark `e2b540` light `122625`, paper `eb5324` / `d4471c`, bolt `ffe27a`, caps `fbe6a0` / `986f2d`) on the bar's rows 9–32, hanging from the screen's top edge on a 2 px cord (rows 0–8, red and gold every 2 rows: dark `eb5324`/`e2b540`, light `a84222`/`986f2d`); it sways 0 1 2 2 2 1 0 −1 −2 −2 −2 −1 px, a step every 167 ms (kawa-bar cat names the frame f0–f11 of lantern.png, 12 × 30 × 33: 1 px more each side for the keyline), the cord a straight line from its fixed knot to the cap; at rest on x 1886–1909 (10 px from the screen's edge), 11 px after the weather's tile; a keyline runs round it and its cord (`0c0c0b` in the dark, the ground `e8e3c2` on the paper: the outline 9:1 or more against it, so on any wallpaper one of the two stands 3:1 or more; measured over the pack's 237 wallpapers, S123.2: the edge under 3:1 fell from 24 % to 3 % in the dark and from 19 % to 6 % in the light, what is left the cord's stripes and the foot's last row); lit (open, or under the pointer) its paper glows `f47b58`, in the dark its outline a paler gold `fbe6a0`, never blue (lantern-lit.png); the click opens quick settings; measured at rest under 1 % CPU (ledger r28-s109d). Its weather neighbour, the status group's last tile, 11 px before it: the sky's monoline glyph (sun, moon, the two mixed skies, cloud, fog, rain, snow, storm) and the temperature, colour on the glyph alone (the sun `gold` dark `e2b540` light `986f2d`, the moon `mauve`, every other sky `muted`; the figures in `text`), all `muted` once over an hour old; never gone: with no forecast (coming, offline, no place set) the cloud and `–°` in `faint`, the tooltip why; the clock's AM/PM in `mauve` (dark `d0aed0` Lc 62, light `845a8e` Lc 71 on the tile) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
 | right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
 | edge | 2 | — | the cursor's: the seal's red at the band's left |
@@ -237,9 +236,8 @@ screen and the bar's paper share one rhythm.
 | instrument | 2 rows | 40 cells of meter | a level (§4): its picture 24 × 24 centred in the first 32 columns (x 12–35) and on its two rows (8 px above and below), its name and number, the meter (318 px) on the second row, from x 50 of the content to its right inset; two instruments 8 px apart |
 | quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
-| stamp | 26 Ø | — | the workspace's vermilion seal on the bar (an emblem), its numeral 16 × 16 inside (thump 28) |
 | app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row; one of ours (a character of the icon font) in the row's own ink — `muted` at rest, the select ink under the cursor, as quick settings' rows (S114.9: until 13 Nov 2026 every one was vermilion, the one loud column among the menus) |
-| bar | 33 | — | 4 air, hairline, 24 paper, hairline, 2 shadow, 1 air (the clock's finials: rows 1–32) (§8) |
+| bar | 23 | — | 6 air, the capitals' 11, 6 air; the windows' tops on y 23 (§8) |
 | window gap | 8 | 1 | 8 px between hairlines: window and window, window and the screen's edge, the bar and a window (the windows' tops on y 38) |
 
 ## 4. Parts
@@ -340,8 +338,6 @@ screen and the bar's paper share one rhythm.
 - **The timer**: the hourglass in the heading alone. While one runs, under it, alive, each second: a timer's sand bar (`sand`,
   running out) and its time, a stopwatch's picture and its time. Then the lengths, aligned, no icons, the unit `muted`, each
   with its key (1–5); the stopwatch with its own picture (s); cancel while one runs (c).
-- **Stamp** (the bar's workspace seal): a round vermilion seal 20 px across (22 as it lands), clean-edged, its
-  numeral (一 to 三, drawn 16 × 16 for it) in Black, wholly inside the circle.
 - **Chosen** (one of several: an output, a mode): a vermilion dot, 6 px round, in the row's
   value column — the hanko's mark.
 - **Tooltip**: a panel one row high on the solid `surface`, pad 8, words only (the bar's: GTK's
@@ -607,47 +603,40 @@ content, inside its margin of one cell:
 
 ## 8. The bar
 
-紙 kami: no bar — tiles of washi floating along the top of the wallpaper (fully floating, no band
-behind them, ever; `style.css`; every picture drawn by `tools/build-themes.py`, per mood, exactly to its box). Each mood has
-its own paper (`tile`): ink-dyed on the dark, kinari on the light. A tile is the frame (§4) round the paper and a faint
-fibre in it — one frame, nothing inside it. Between tiles: 4 px inside a group, 12 between groups, whatever the group. The
-workspaces: one tile each; its numeral (一–三) faint while empty, the words' ink while it holds windows, `asagi` while it
-asks; the one you are on stamped with the red seal, its numeral black inside it. The clock shows the date and the time to
-the second.
+The design he approved on 16 Nov 2026 (S166, refined S169): no band, no tiles, no ornament, no background of its
+own. Words and signs stand on the wallpaper itself (`style.css`), in the desktop's one face (`art/face.txt`, as
+"Sumi Bar": capitals 11 px tall, every stroke 1 px, a small letter drawing its capital) and its one sign set
+(`art/icons-bar.txt`, 9 × 9), both written by `tools/build-icons.py`. What makes it hold on any wallpaper is done
+to the wallpaper, once, when it is set (the bar's strip: its top rows drawn towards the ground), and to every
+word and sign: a keyline, the 8 places a pixel round it in `bar-key`, under the ink.
 
-33 rows (the jikusaki bar), every tile alike (39 until S114.1 — "the bar is too tall and its font too bold": the line kept its 20 rows, the paper round it went from 5 rows to 2, the words from Bold to Regular):
+23 rows:
 
 | rows | what |
 |---|---|
-| 0–3 | air (the wallpaper); the clock's finials from row 1 |
-| 4 | the hairline (its corners left out) |
-| 5–28 | the paper: Sumi UI 16 Regular's 20-row line on 7–26, two rows of paper above it and two below |
-| 29 | the hairline |
-| 30–31 | the shadow, a pixel further right each row; the finials, the scroll's feet and the lantern's foot down to 32 |
-| 7–26 | the icons (Sumi Icons Bar, 20 px) on the line's rows |
-| 10–29 | the skies (20 × 20) on the line's rows, as an icon |
+| 0–5 | air |
+| 6–16 | the capitals (the face's line is 14 rows: 3 more under the baseline, for the small letters' tails) |
+| 7–15 | a sign, a workspace's box, a hairline (9 rows) |
+| 17–22 | air; the windows' tops on y 23 (the bar's zone ends 8 px higher: dwl's outer gap begins there) |
 
-Across: the outer tiles' hairlines on x 8 and x 1911 — the windows' edges (§12); 10 px from the
-paper's edge to the ink on both sides of every tile, and 10 from an icon's ink to its value's (words
-that change carry their first and last letters' own air in Sumi UI 16, `width.sh`'s `air`, so the
-10 px holds whatever the words); 4 px between
-the tiles of a group, 12 px between groups. At the left end no tile: the launcher's hanging scroll
-stands free on x 10–37 (rows 1–32: it hangs from the screen's top edge, as the lantern does), the first workspace's hairline 8 px after it, on x 46.
+Across: the first workspace's box on x 8 and the arrow's end on x 1912 — the windows' outer borders (§12); the
+boxes 16 px apart; 6 px from a sign to its value; a hairline (1 × 9, `bar-hair`, a pixel of keyline round it)
+between the parts of a group, 12 px of air either side of it.
 
 | part | look |
 |---|---|
-| the launcher | the hanging scroll (掛軸 kakejiku, S109.3a), no tile: 14 × 16 at 2× under one row of keyline (`kakejiku.png` 28 × 33, tools/build-themes.py), frame dark `cab596` / light `122625`, its written lines `6b5a45` / `122625`, paper `fbe6a0` / `fffbe8`, red band `f47b58` / `cb6336`, gold rods `e2b540` / `986f2d`; a keyline round it (`0c0c0b` / `e8e3c2`, the frame 9:1 or more against it: it holds on any wallpaper — the edge under 3:1 over the pack's 237 fell from 74 % to 0 in the dark, 13.5 % to 0 in the light, S123.2); lit (hover, open) the frame gold `e2b540` and the rods `ffe27a` in the dark, the frame vermilion `a84222` in the light, never teal |
-| a workspace | a tile each, its numeral (10 × 10) `faint` when empty, `text` holding windows; the one you are on: the stamp, its numeral Black; one asking for you `asagi` |
-| the layout and the title | one tile: the layout's mark (an icon alone) `muted`, the window's name `text` |
-| the clock | a hanging scroll (`kami-scroll.png`: the paper between two lacquered rods, gold caps) centred on the screen (S109.3c): `Thu 12 Nov  12:35:48 PM` in the bar's words (Sumi UI 16 Bold), the date `muted`, the time `text`, AM/PM `mauve`; the date and the time two spaces (16 px) apart, each letter's own air kept; the ink 10 px from either band (a day's first letter has none before it, M 1 after); the seconds' colon blinks (there on an even second, a space as wide on an odd one; `kawa-timer bar`); while music plays its wings 10 px from the bands, 18 to the words |
-| the music's wings | while something plays, inside the scroll either side of the clock: 8 columns a side (2 px wide, 4 apart, 1–10 px tall on the capitals' rows), the lowest notes nearest the clock; inked by height from `accent_lo` to `accent` — our red, rising |
-| what plays | the first tile on the right: its icon moving (§13: a television with its antenna for a video, the cassette for sound), the title `text`, a red rule (1 × 10 px, `accent_text`, on the capitals' rows, 8 px either side), the channel or episode `faint`; paused: still, the title `muted` |
-| the keyboard | `us` in `accent_text`, `ar` in `blue` — capitals while Caps Lock is on (dwl's `kbcaps`); a click switches |
-| do not disturb | its icon (the quiet bell) only while on; a click opens its own dropdown — off · for an hour · until the morning · on, the one in force marked (§4 chosen); a timed one ends by itself |
-| downloads | while something downloads: its icon moving |
-| the others | timer, recording, drives, memory, volume, the weather (no brightness tile: quick settings alone) — each its own tile, icon and value; the weather's icon is a picture of its sky (20 × 20, the bar's weather icons filled: a few inks: the sun vermilion with gold rays, the moon gold with its star, clouds in two tones, rain and snow blue, lightning gold — clear and partly cloudy by day and by night, cloud, fog, rain, snow, storm), laid on the paper 10 px in on the paper's middle, the temperature 10 px after it |
-| quick settings | quick settings' button, free-standing at the bar's right end, no tile (S109.3b): a red paper lantern with a yellow bolt, 12 × 12 at 2× (tools/build-themes.py LANTERN: outline dark `e2b540` light `122625`, paper `eb5324` / `d4471c`, bolt `ffe27a`, caps `fbe6a0` / `986f2d`) on the bar's rows 9–32, hanging from the screen's top edge on a 2 px cord (rows 0–8, red and gold every 2 rows: dark `eb5324`/`e2b540`, light `a84222`/`986f2d`); it sways 0 1 2 2 2 1 0 −1 −2 −2 −2 −1 px, a step every 167 ms (kawa-bar cat names the frame f0–f11 of lantern.png, 12 × 30 × 33: 1 px more each side for the keyline), the cord a straight line from its fixed knot to the cap; at rest on x 1886–1909 (10 px from the screen's edge), 11 px after the weather's tile; a keyline runs round it and its cord (`0c0c0b` in the dark, the ground `e8e3c2` on the paper: the outline 9:1 or more against it, so on any wallpaper one of the two stands 3:1 or more; measured over the pack's 237 wallpapers, S123.2: the edge under 3:1 fell from 24 % to 3 % in the dark and from 19 % to 6 % in the light, what is left the cord's stripes and the foot's last row); lit (open, or under the pointer) its paper glows `f47b58`, in the dark its outline a paler gold `fbe6a0`, never blue (lantern-lit.png); the click opens quick settings; measured at rest under 1 % CPU (ledger r28-s109d) |
-| lit | under the pointer, or while what it opened is on screen: `accent_text` at once, the vermilion made for words; the scroll and the lantern by their own glow; teal stays for what asks for you (an urgent tag or window) and the meters' calm end (a vermilion tile: `accent_hi`) |
+| a workspace | a 9 × 9 box: the one you are on filled in `accent`, the others an outline in `bar-ink` — with a 3 × 3 dot inside while it holds windows; one asking for you an outline in `accent` |
+| the date, the time, the sky | centred as one group: `MON 16 NOV` | `7:23:05` and, 6 px on, `PM` in `accent` | the sky's sign in `accent`, 6 px, the degrees; a click: the calendar, the timer's menu, the forecast |
+| what runs | on the right, only while it runs, each closed by a hairline: what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `bar-ink`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads (the arrow dropping, the percent) |
+| the keyboard | `US`; another layout in `accent`; a click switches |
+| memory, sound | the sign, 6 px, the value; memory in `accent` when high, sound when muted |
+| quick settings | the arrow (9 × 5) in `accent`, at the right end |
+| lit | under the pointer, or while what it opened is on screen: `accent_text` |
+
+The bar's inks (`tools/build-themes.py` BAR): `bar-ink` dark `f5e8c4` light `0a1818` — the brightest (the darkest)
+the mood allows; `bar-key` `080709` / `fefaec`; `bar-hair` `96886e` / `6e685a`. One accent, the mood's vermilion; no
+second colour on the bar. The launcher has no button (Super+Space); the layout's mark and the window's name are not
+on the bar. A character the face lacks (Arabic, kana, an accented letter in a song's name) is drawn in Sumi UI.
 
 ## 9. Notices, the level display, the lock, login, screensaver, boot
 
