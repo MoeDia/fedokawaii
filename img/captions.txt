@@ -12,3 +12,4 @@ i13-fetch-after.jpg fetch after (live, both themes): the logo with square pixels
 i09-launcher.jpg the launcher before (above) and after (below), dark and light, live: its icons in the row ink, the row under the cursor vermilion
 i14-splash.jpg the boot splash with its new progress meter at 30 % and 75 % (composed from its files; a real boot in the release VM later), the meter 4x below
 s141-launcher.jpg the launcher after S141 (live 1:1): empty and typed, dark and light: 292 x 221 px for 422 x 306, no heading
+i15-blackbox-before.jpg the boot in a VM, shot every 100 ms: the menu, then the black box over it once the entry is picked (found: GRUB own terminal area)
