@@ -1819,3 +1819,10 @@ The owner (Mon 16 Nov, 14:29): "some limit reset happened, we have space now, co
 2. Everything S145.3 put on hold is back: the review page (S144.A), the research (S144.B), the register (S135).
 3. First, S146: say why no sitting ran from Sat 00:20 to now, and fix it so it cannot happen silently again.
 4. Two days were lost, so Tue 03:00 is now a checkpoint, not the end: at that time put a plain status on the pulse (done and proven, in work, left), then keep working through the list until it is finished or he says stop. Still no release before he picks (S132).
+
+## S148
+The owner (Mon 16 Nov, 14:42): "whenever I will run claude in the future on that PC I want it to run claude --dangerously-skip-permissions every single time. Always." His choice for his own machine.
+1. Make plain `claude` start in that mode for his user on this PC, the way Claude Code's own documentation gives for a per-user default (read the permission-modes and settings pages that day and name them; on 13 Nov they gave `permissions.defaultMode` in `~/.claude/settings.json`). Merge into the file; do not replace what is there.
+2. Prove it: a fresh `claude` started with no flags, in a folder outside this repo, shows the mode. Then a reboot and the same check.
+3. It is his personal setting, not the product: never in the repo, the ISO or setup; and `~/.claude` joins the never-touch list of every clean reset, so a reset cannot undo it.
+4. One line on the pulse when done, with how to turn it off again.
