@@ -132,7 +132,7 @@ Round 28 is closed; its section above is history. Where the two differ, this one
 - The plan: `.claude/notes/r29-plan.tsv` (same columns as round 28, one `now`). The checklist: `.claude/notes/r29-audit.tsv` (689 rows of the round-28 plan; fill LIVE RESULT, evidence, fix commit). Ledger ids `r29-note-<id>`.
 - He **approves the look**: mocks or shots of every visual change before it counts as done (this replaces "never ask" for looks; elsewhere decide and say what). Kept exactly as approved: the logo (15 × 11), the scroll and lantern drawings, the clock with seconds, the two-line prompt layout.
 - Commit small and often, push `main`; the pulse (`~/.local/share/r29/r29-pulse`, a user timer) pushes progress to branch `pulse` and brings numbered steering blocks (`## S114` onwards, `steer.md` on branch `remote`) into `.claude/inbox.md`. Round tooling never ships and goes at the close; nothing the product needs at runtime may depend on it.
-- `fedokawaii apply` and system-level work are allowed again, after a backup and a snapshot, never touching: his files, Steam, `~/blasphemous-save-backup-20261022`, `secrets.sh`, the browser profile. No password is ever typed: where root is needed and not given, stop and ask him.
+- `fedokawaii apply` and system-level work are allowed again, after a backup and a snapshot, never touching: his files, Steam, `~/blasphemous-save-backup-20261022`, `secrets.sh`, the browser profile, `~/.claude` (his own Claude Code settings: S148, 16 Nov). No password is ever typed: where root is needed and not given, stop and ask him.
 
 ## Design: an artwork
 He cares about the design more than anything: accuracy, beauty, alignment, spacing, motion.
