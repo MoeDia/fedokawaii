@@ -2038,3 +2038,19 @@ Owner, Mon 16 Nov 23:05: "think of something else other than zooming into the de
 5. **The default wallpaper is not decided.** `dragon-tattoo` and `ink-dragon` in the film are placeholders: S165.3(e) is withdrawn. Do not change the default on his PC or in the product until a numbered block names it. He has been sent the whole pack numbered to choose from.
 6. **Then continue the run**: the plan where it stopped, S125's real screenshots of every surface in both themes, S153's feature list, and the release steps (S132: the design is now chosen, so the ISO may be built once the approved design is in the product and verified, except the default wallpaper, which waits for item 5). S140's ultrareview still waits for his word that everything is perfect.
 7. **Pace** as S165.6.
+
+## S167
+Owner, Mon 16 Nov 23:15: "i will go for now u continue working on the fedora pc right now use this time while am gone go hard".
+
+1. **He is away and wants the time used.** From the moment a sitting starts, work back to back at full pace (S150), Fable 5.2 deciding and reviewing, without waiting for him on anything but the items marked his (the default wallpaper, S166.5; the ultrareview, S140). S153 to S167 are all unread: read them in order; where they disagree the later one wins, and S166 is the approved design.
+2. **`design/art/` holds the faces and signs as grids, in the repo's own `@name` way (as `art/signs.txt`, `art/lockmap.txt`)**, so they are built by the tools and not redrawn by eye from the film:
+   - `bar-font.txt`: the bar's face, 57 characters (capitals, digits, signs), 11 rows.
+   - `menu-font.txt`: the menus' face, 55 characters (lower case, digits, signs), 9 rows, drawn 2x.
+   - `signs.txt`: the menu signs (9 x 9), the bar signs, the workspace boxes, the hairline, the pointer.
+   - `lock.txt`: the lantern, its four flames, the bird's two wing beats, the typed star and its flash.
+   - `logo-prompt.txt`: the chick penguin, and the prompt's `$` and a matching `#` for root.
+   - `proof.png`: all of it drawn once, to compare a build against.
+   A character these files lack (the Arabic layout sign, accented letters, kana) falls back to Sumi UI; list the ones that do on the review page.
+3. **Fit it into what is there.** The lock is gtklock with kawa-lockmod and its scene file, the screensaver kawa-saver, the menus kawa-menu, the bar waybar: change those. No new program, service or dependency unless one of them cannot do it, and then say which and why in the pulse first.
+4. **Function wins over the picture.** The film shows a few rows of each menu. Every function the menus have today that S128 and S154 kept (the calendar, the timer, the power choices, the layout sign, the rest) stays reachable, in the same family. He asked for fewer options, not lost functions.
+5. **For his return:** keep one block at the top of the pulse and the live page, "READY TO TRY", with each part of S165.3 as it lands, what to press, and what differs from the film.
