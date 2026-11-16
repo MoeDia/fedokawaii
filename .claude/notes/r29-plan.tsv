@@ -101,5 +101,6 @@ x03		todo	fixes: inconsistent looks			opus
 x04		todo	fixes: polish; the 10 blocked rows get a real outcome			opus
 p01		todo	the report to the owner: a table per area (checked, passed, failed, fixed) with the shots; he looks before any release			opus
 r01		todo	the release: a new tag and ISO, built twice and byte-identical, installed in a VM			opus
+s153	Mon 16	todo	S153: at the very end, from the final ISO: one feature list in plain words by area (what it does, how the system behaves differently from plain Fedora, the key or menu, its cost or risk), checked against the registry, the function inventory and the owner register with the counts shown; what the clean-up removed in a short list of its own; it goes with the release		after his pick and the final ISO.	opus
 r02		todo	his PC updated the Super+U way, with an undo path			opus
 r03		todo	the close: the round's tooling (pulse, steering) removed; nothing of it in the product			opus

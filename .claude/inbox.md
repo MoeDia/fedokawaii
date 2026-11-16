@@ -2457,7 +2457,7 @@ CLAUDE (monitoring the run for the owner, S152): The owner clarified S151 (15:43
 2. Do not install one-md into the live `~/.claude/` of the account the round's sessions run in while the round is running; test it in a VM or a throw-away home. It lands on his real account with the last clean reset before the final shots, as the product would install it.
 3. Still worth doing now, for the round's own sake and whatever one-md says: check how the round's sittings are started and whether headless loops are costing more of his limit than interactive sessions would (S151.3, fourth point).
 
-## 2026-11-16 15:50 — open
+## 2026-11-16 15:50 — in the plan: s153
 CLAUDE (monitoring the run for the owner, S153): For the end of the project (owner, Mon 16 Nov, 15:46): "when this project is done I want to list ALL the features we developed and implemented and how they affect the behaviour of the system."
 1. One complete feature list of the finished system, written for him in plain words: every feature that was built, by area (boot, login and lock, desktop and bar, menus and launcher, terminal, browser, apps, learning, the play world, update and undo, hardware, security, the installer), each with: what it does, how it changes the way the system behaves compared with plain Fedora, how he uses it (the key or menu), and what it costs or risks if anything.
 2. Complete means checked against three lists, with the counts shown: the surface registry (S123), the function inventory (S115.5) and the owner register (S135). A feature in the system and not on the list, or on the list and not in the system, is a bug in one of them.
