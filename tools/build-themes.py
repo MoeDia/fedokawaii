@@ -83,14 +83,15 @@ GOLD = {"dark": "e2b540", "light": "986f2d"}
 
 # the bar's own inks (the design he approved, S166, 16 Nov 2026: design v7's colours): its words the brightest
 # (the darkest) the mood allows, the keyline round every word and sign, the hairline between its parts
-BAR = {"dark": {"ink": "f5e8c4", "key": "080709", "hair": "96886e"},
-       "light": {"ink": "0a1818", "key": "fefaec", "hair": "6e685a"}}
+# the bar is a window (S172, 17 Nov 2026): its border the thin rules' and unfocused borders' ink of design v9
+# (v9-spec 2: 96, 40, 30 on the ink, 176, 120, 100 on the paper)
+RULE = {"dark": "60281e", "light": "b07864"}
 
 
 def waybar_css(m, p):
     # what style.css takes: the bar's inks, the accent (lit: under the pointer, or open), a tooltip's
     rows = [("surface", p["surface"]), ("text", p["text"]),          # (a tooltip's solid ground and words)
-            ("bar-ink", BAR[m]["ink"]), ("bar-key", BAR[m]["key"]), ("bar-hair", BAR[m]["hair"]),
+            ("ground", p["ground"]), ("faint", p["faint"]), ("rule", RULE[m]), ("gold", GOLD[m]),
             ("accent", p["accent"]), ("accent-text", p["accent_text"])]
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]
     out += [f"@define-color {k:<17}#{v};" for k, v in rows]
@@ -1335,8 +1336,8 @@ COPIES = ["bin/kawa-books", "bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", 
 def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
-    # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's inks
-    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in BAR.values() for v in d.values()} \
+    # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's border
+    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | set(RULE.values()) \
         | {v for d in FAMILY.values() for v in d.values()}
     known |= {"".join(f"{c:02x}" for c in solid_hair(KAMI[m], P[m]["ground"])[:3]) for m in P}   # (a window's hairline, opaque: dwl's default in config.h)
     bad = []

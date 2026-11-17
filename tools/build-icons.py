@@ -50,7 +50,7 @@ TWIN = 0xFE800                    # its bar twin at TWIN + the same place: a ran
 CELLS = 0xFF000                   # whole terminal cells at fixed places, for what cannot read icons.sh (a
                                   # patched yazi, its Lua, a script): the frame's ring (art/icons.txt, cp=) and
                                   # the keycaps: U+FF000 + a key's ASCII code, its ends U+FF001 and U+FF002 (§7)
-BAR_GAP = 7                       # the bar: from a sign to its value (the value 16 px after the sign's left edge)
+BAR_GAP = 6                       # the bar: from a sign's ink to its value's (bar-and-fetch.md, S172)
 BAR_SRC = ROOT / "art" / "icons-bar.txt"
 FACE = ROOT / "art" / "face.txt"
 FACE_ROWS, FACE_UP = 12, 9        # the face's rows: 9 up from the baseline (capitals, ascenders), 3 under
@@ -59,6 +59,14 @@ FACE_TTF = ROOT / "configs/home/.local/share/fonts/SumiFace.ttf"   # the same fa
 BAR_UPM, BAR_ASC, BAR_DESC = 1200, 900, -300      # the face's 12 px em, its line: 9 up, 3 down
 BAR_MIDDLE = 5                    # a sign's middle over the baseline: a 9-row sign on the capitals' 9 rows
 BAR_SPACE = 8                     # a space on the bar, in pixels: a character's advance
+# the bar's own face (S172, 17 Nov 2026: "the tiny chunky font"): art/bar-face.txt, a 3 × 5 grid drawn 2x —
+# letters 6 wide and 10 tall, 2 px between them, a space 4 px — and its signs on 5 × 5, the same way
+CHUNKY = ROOT / "art" / "bar-face.txt"
+CHUNKY_K = 2                      # a drawn cell, in pixels
+CHUNKY_ASC, CHUNKY_DESC = 1000, -200              # its line in the 12 px em: 10 up, 2 down
+CHUNKY_SPACE = 4
+CHUNKY_AS = {"sign-clear": "sun", "workspace-current": "ws-box-on", "workspace-other": "ws-box",
+             "workspace-other-with-windows": "ws-box-held"}   # the design file's names: the signs they are here
 BAR_OWN = 0xFEF00                 # the bar's own signs (no icon of icons.txt): BAR_OWN + its place among them
 MIDDLE = 5                        # an icon's middle in pixels above the baseline: the middle of
                                   # Sumi UI's capitals (10 px tall on it)
@@ -366,6 +374,53 @@ def bar_face(small=False):
                   for ic in out if chr(ic["code"]).isupper()]
 
 
+def chunky():
+    """art/bar-face.txt: (letters, signs) — @character or @name, then its rows; every cell CHUNKY_K px. A letter
+    as wide as drawn and a cell of air after it, a small letter drawing its capital; a sign as wide as drawn,
+    its middle on the letters' middle"""
+    blocks, cur = [], None
+    for n, line in enumerate(CHUNKY.read_text(encoding="utf-8").splitlines(), 1):
+        if line.startswith("@") and len(line) > 1:
+            cur = {"name": line[1:], "rows": [], "line": n}
+            blocks.append(cur)
+        elif cur is not None and re.fullmatch(r"[#.]+", line):
+            cur["rows"].append(line)
+        elif line and not line.startswith("# "):
+            sys.exit(f"bar-face.txt:{n}: neither a name nor a row: {line!r}")
+    letters, signs = [], {}
+    for b in blocks:
+        if not b["rows"] or len({len(r) for r in b["rows"]}) != 1:
+            sys.exit(f"bar-face.txt:{b['line']}: {b['name']} is not rows of one width")
+        rows = ["".join(c * CHUNKY_K for c in r) for r in b["rows"] for _ in range(CHUNKY_K)]
+        ic = {"rows": rows, "w": len(rows[0]), "h": len(rows), "x": 0, "line": b["line"]}
+        if len(b["name"]) == 1:
+            if len(b["rows"]) != 5:
+                sys.exit(f"bar-face.txt:{b['line']}: {b['name']} is not 5 rows")
+            letters.append({**ic, "name": f"u{ord(b['name']):04x}", "code": ord(b["name"]), "top": ic["h"], "adv": ic["w"] + CHUNKY_K})
+        else:
+            signs[CHUNKY_AS.get(b["name"], b["name"])] = {**ic, "top": 5 * CHUNKY_K - (5 * CHUNKY_K - ic["h"]) // 2, "adv": ic["w"]}
+    letters += [{**ic, "name": ic["name"] + "s", "code": ord(chr(ic["code"]).lower())} for ic in letters if chr(ic["code"]).isupper()]
+    return letters, signs
+
+
+def chunky_bar(icons):
+    """"Sumi Bar": the bar's letters and its signs in the chunky face — each sign at the place it has in Sumi Face
+    (icons.sh's ICON_…_BAR and ICON_BAR_… name one sign in both), every sign of art/icons-bar.txt the bar shows
+    drawn again here (the menus' sign-…, the old tick and the hourglass's steps are not the bar's)"""
+    letters, signs = chunky()
+    out = []
+    for ic in bar_icons(icons, small=True):
+        if ic["name"] in signs:
+            out.append({**ic, **signs.pop(ic["name"])})
+        elif ic["name"].startswith("gap"):
+            out.append(ic)
+        elif "top" not in ic and not ic["name"].startswith(("sign-", "hg-")) and ic["name"] != "tick":
+            sys.exit(f"bar-face.txt: no drawing of {ic['name']} (art/icons-bar.txt has it: the bar would show the menus' thin one)")
+    if signs:
+        sys.exit(f"bar-face.txt: {', '.join(signs)}: no sign of that name in art/icons-bar.txt")
+    return out + letters
+
+
 def bar_icons(icons, small=False):
     """art/icons-bar.txt's drawings, each as wide as drawn (no air added, none taken): at the bar twin's place
     of the icon it is named after, or, the bar's own (no icon of that name), at BAR_OWN + its place among those
@@ -390,7 +445,7 @@ def main():
     build(icons)
     build(icons, TERM_TTF, "Sumi Icons Term", TERM_RAISE, TERM_CELL, TERM_UPM, TERM_ASC, TERM_DESC)
     bar = bar_icons(icons)
-    build(bar, BAR_TTF, "Sumi Bar", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE, space=BAR_SPACE)
+    build(chunky_bar(icons), BAR_TTF, "Sumi Bar", upm=BAR_UPM, asc=CHUNKY_ASC, desc=CHUNKY_DESC, space=CHUNKY_SPACE)
     build(bar_icons(icons, small=True), FACE_TTF, "Sumi Face", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE, space=BAR_SPACE)
     write_sh(icons, [ic for ic in bar if ic.get("own")])
     print(f"{len(icons)} icons → {TTF.relative_to(ROOT)}, {TERM_TTF.relative_to(ROOT)}, {SH.relative_to(ROOT)}; "

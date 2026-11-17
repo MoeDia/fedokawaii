@@ -23,7 +23,7 @@ except SystemExit:
     pass
 known = {v for p in bt.P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
 known |= {c for p in bt.P.values() for c in bt.ansi(p)} | set(bt.EDITOR.values())
-known |= {v for d in bt.BAR.values() for v in d.values()}   # (the bar's inks: the design of 16 Nov 2026)
+known |= set(bt.RULE.values())   # (the bar's border, design v9's thin rule: S172, 17 Nov 2026)
 known |= {v for d in bt.FAMILY.values() for v in d.values()}   # (the family's band and inset: design v9)
 known |= {"".join(f"{c:02x}" for c in bt.solid_hair(bt.KAMI[m], bt.P[m]["ground"])[:3]) for m in bt.P}   # (a window's opaque hairline)
 known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"}   # (the logo's inks, the owner's own: tools/build-logo.py INK)

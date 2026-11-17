@@ -166,10 +166,10 @@ if [[ $mode != menu ]]; then
   ((${#now[@]})) && sky "${now[1]}" "${now[2]}"
   if [[ $mode == bar ]]; then
     if [[ -z $icon ]]; then unknown "$WEATHER_CITY · ${failed:-the forecast is coming}"; exit 0; fi
-    # (the design of 16 Nov 2026: the sky's sign, the bar's own 9 × 9, in the accent — its own span —
-    # then 7 px and the degrees (16 px from the sign's left edge); a stale forecast: the sign in the words' ink)
+    # (the design of 17 Nov 2026, S172: the sky's sign, the bar's own 10 × 10, in the accent — its own span —
+    # then 6 px and the degrees, in the label's faint; a stale forecast: the sign faint too)
     case $pic in clear) v=SUN ;; clear-night) v=MOON ;; *) v=${pic^^}; v=${v//-/_} ;; esac; v=ICON_${v}_BAR
-    gap=$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP1
+    gap=$ICON_GAP$ICON_GAP$ICON_GAP
     tip="$WEATHER_CITY · $words" class="\"sky\",\"sky-$pic\""
     # shellcheck source=/dev/null
     . "$HOME/.config/fedokawaii/current/colors.sh"

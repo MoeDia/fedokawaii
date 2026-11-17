@@ -255,7 +255,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | quick row | 24 high | — | quick settings' rows (more air): a row's contents centred on it (the 20 px row 2 px down); 16 px of air above a section's label, 4 under it |
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
 | app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row; one of ours (a character of the icon font) in the row's own ink — `muted` at rest, the select ink under the cursor, as quick settings' rows (S114.9: until 13 Nov 2026 every one was vermilion, the one loud column among the menus) |
-| bar | 23 | — | 7 air, 9 of content, 7 air; the windows' tops on y 23 (§8) |
+| bar | 26 | — | the border, 7 air, the letters' 10, 7 air, the border; its box on y 8 to 33, the windows' tops on y 42 (§8) |
 | window gap | 8 | 1 | 8 px between hairlines: window and window, window and the screen's edge, the bar and a window (the windows' tops on y 38) |
 
 ## 4. Parts
@@ -625,44 +625,40 @@ content, inside its margin of one cell:
 
 ## 8. The bar
 
-The design he approved on 16 Nov 2026 (S166), refined on 17 Nov (S171): no band, no tiles, no ornament, no
-background of its own. Words and signs stand on the wallpaper itself (`style.css`), in the desktop's one face
-(`art/face.txt`, as "Sumi Bar": the square pixel letters, thin — capitals 9 px tall and 7 wide, every stroke 1 px,
-8 px a character; a small letter drawing its capital) and its one sign set (`art/icons-bar.txt`, 9 × 9, a
-capital's height), both written by `tools/build-icons.py`. What makes it hold on any wallpaper is done to the
-wallpaper, once, when it is set (the bar's strip: its top rows drawn towards the ground), and to every word and
-sign: a keyline, the 8 places a pixel round it in `bar-key`, under the ink.
+The bar is a window (he chose it step by step on 17 Nov 2026, S172, S173: "amazing lovely super clean"; its
+design: `bar-and-fetch.md`). Its box stands 8 px from the screen's top and sides like any window — x 8 to 1911,
+y 8 to 33 —, filled with the windows' own ground (`ground`), a 1 px border in the thin rules' ink (`rule`:
+`60281e` on the ink, `b07864` on the paper — an unfocused window's; it never takes the focus colour) and a small
+gold corner (`gold`) in each corner: a stair of 4, 3, 2 and 1 px, a pixel inside the border. Windows start at
+y 42. Wallpapers are shown untouched: no strip under the bar, no keyline round its letters.
 
-23 rows:
+Its face is its own, the one exception to the desktop's one face: `art/bar-face.txt`, a 3 × 5 grid drawn 2x
+("Sumi Bar", written by `tools/build-icons.py`) — letters 6 px wide and 10 tall, strokes 2 px, 2 px between
+letters, a space 4; capitals, digits and a few signs, a small letter drawing its capital; its signs on 5 × 5
+the same way, 10 × 10 (the arrow 10 × 6). The menus keep `art/face.txt`.
 
-| rows | what |
+26 rows:
+
+| rows (screen y) | what |
 |---|---|
-| 0–6 | air |
-| 7–15 | the content: every letter, sign and box, 9 px tall (the face's line is 12 rows: 3 more under the baseline, for the small letters' tails) |
-| 9–13 | the arrow and a tick (5 rows, the content's middle) |
-| 16–22 | air; the windows' tops on y 23 (the bar's zone ends 8 px higher: dwl's outer gap begins there) |
-
-Across, on a grid of 8: the workspaces' boxes on x 8, 24 and 40 and the arrow's end on x 1912 — the windows'
-outer borders (§12); 24 px from ink to ink between two groups, a tick (1 × 5, `bar-hair`, a pixel of keyline round
-it) their middle; a value 16 px after its sign's left edge, right-aligned in a slot four characters wide (31 px),
-so a sign never moves when its value changes. The clock stands on the screen's middle and never moves: two
-figures each, the date's part before it and the sky's after it as wide as each other.
+| 8 | the border |
+| 9–15 | air |
+| 16–25 | the letters, the signs and the boxes, 10 px tall (the arrow on 18–23) |
+| 26–32 | air |
+| 33 | the border; the windows' tops on y 42 |
 
 | part | look |
 |---|---|
-| a workspace | a 9 × 9 box: the one you are on filled in `accent`, the others an outline in `bar-ink` — with a 3 × 3 dot inside while it holds windows; one asking for you an outline in `accent` |
-| the date, the time, the sky | `MON 06 NOV` (ten characters always), a tick, `07:23:05` and, 8 px on, `PM` in `accent`, a tick, the sky's sign in `accent`, the degrees; a click: the calendar, the timer's menu, the forecast |
-| what runs | on the right, only while it runs, each closed by a tick: what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `bar-ink`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads (the arrow dropping, the percent) |
-| the keyboard | `US`; another layout in `accent`; a click switches |
-| memory, sound | the sign, the value in its slot (memory to a tenth under 10 G, whole from there); memory in `accent` when high, sound when muted |
-| quick settings | the arrow (9 × 5) in `accent`, at the right end |
+| a workspace | a 10 × 10 box, the first on x 21 (where a terminal's text starts), 16 from box to box: the one you are on filled in `accent`, the others a 2 px outline in `text` — with a 2 × 2 dot inside while it holds windows; one asking for you an outline in `accent` |
+| the middle ("wings") | the clock to the second, two figures each (`07:23:05`), 6 px, AM/PM in `accent`: its ink on x 923 to 996, the screen's middle, and it never moves. The date (`MON 16 NOV`, ten characters always) ends 16 px before it, the sky's sign (`accent`) starts 16 px after it, 6 px, the degrees — the date and the degrees in `faint`. A click: the calendar, the timer's menu, the forecast |
+| the right | only the arrow (10 × 6) in `accent`, its last column on x 1898, the first box's mirror: quick settings |
+| what runs | before the arrow, only while it runs, 16 px apart: what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `text`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads |
+| what changed | sound and the keyboard's layout show there for two seconds when they change (a volume key, a switch, Caps Lock), memory while it is above 85 %; the three live in quick settings |
 | lit | under the pointer, or while what it opened is on screen: `accent_text` |
 
-The bar's inks (`tools/build-themes.py` BAR): `bar-ink` dark `f5e8c4` light `0a1818` — the brightest (the darkest)
-the mood allows; `bar-key` `080709` / `fefaec`; `bar-hair` (the tick's) `96886e` / `6e685a`. One accent, the mood's
-vermilion; no second colour on the bar. The launcher has no button (Super+Space); the layout's mark and the
-window's name are not on the bar. A character the face lacks (Arabic, kana, an accented letter in a song's name)
-is drawn in Sumi UI.
+One accent, the mood's vermilion; gold only in the corners. The launcher has no button (Super+Space); the
+layout's mark and the window's name are not on the bar. A character the face lacks (Arabic, kana, a small
+accented letter in a song's name) is drawn in Sumi UI.
 
 ## 9. Notices, the level display, the lock, login, screensaver, boot
 

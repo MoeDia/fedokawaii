@@ -12,7 +12,7 @@
 #   · the face: a capital and a sign on the line's rows 0–8, every letter and digit 8 px on
 . "$(dirname "$0")/../lib/harness.sh"
 
-case_ "ICON_BAR_*: each icon's ink from the pen, 7 px from it to the value's"
+case_ "ICON_BAR_*: each icon's ink from the pen, 6 px from it to the value's (S172)"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import re, sys
 root = sys.argv[1]
@@ -41,7 +41,7 @@ for line in open(root + "/configs/home/.config/fedokawaii/icons.sh"):
     name = m.group(1).lower()
     if first != 0:
         bad.append(f"{name}: its ink starts {first} px from the pen")
-    if x - ink[1] - 1 != g["BAR_GAP"] or g["BAR_GAP"] != 7:
+    if x - ink[1] - 1 != g["BAR_GAP"] or g["BAR_GAP"] != 6:
         bad.append(f"{name}: {x - ink[1] - 1} px to the value")
 if n < 40:
     bad.append(f"only {n} ICON_BAR_* found")
@@ -84,7 +84,7 @@ case_ "no module of the bar holds a fixed width — but the date's part and the 
 bad=$(grep -nE 'min-width: *[0-9]+px' "$CSS" | grep -vE 'min-width: *(0|1)px|^[0-9]+:#custom-(date|weather) \{ min-width')
 [[ -z $bad ]] && _ok || _no "$bad"
 
-case_ "the bar, from the style and the face: 23 rows (7, 9 of content, 7), the windows' tops on y 23, the boxes on x 8, 24, 40, the arrow's end on x 1912, 24 px between groups with a tick their middle, the keyline 8 places round, the clock on the screen's middle"
+case_ "the bar is a window (S172), from the style and the face: its box 8 px from the top and the sides, 26 rows (the border, 7, the letters' 10, 7, the border), the windows' tops on y 42; its ground the windows', its border the thin rule's, a gold stair in each corner; the boxes on x 21, 37, 53, the arrow's end on x 1898; the clock's ink on the screen's middle, the date 16 px before it and the sky 16 px after; no keyline, no tick"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import json, re, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -110,40 +110,47 @@ def ink(text):
     return b[0] - 10, b[1] - 5, b[2] - 10, b[3] - 5
 line = sum(font.getmetrics())
 want("the face's line", line, 12)
-want("a capital's rows", ink("M")[1::2], (0, 9))
-want("a letter's and a digit's advance", {font.getlength(c) for c in "AMWabz0189"}, {8.0})
+want("a letter's rows", ink("M")[1::2], (0, 10))
+want("a letter's width and its advance", (ink("M")[2] - ink("M")[0], {font.getlength(c) for c in "AMWabz0189"}), (6, {8.0}))
+want("a space, a colon", (font.getlength(" "), font.getlength(":")), (4.0, 4.0))
 sh = open(root + "/configs/home/.config/fedokawaii/icons.sh").read()
 def sign(name):
     m = re.search(rf"^{name}=\$'([^']*)'", sh, re.M)
     return bytes(int(h, 16) for h in m.group(1).split("\\x")[1:]).decode()
-want("a sign's rows", ink(sign("ICON_WS_BOX_BAR"))[1::2], (0, 9))
-want("the arrow's and the tick's rows", (ink(sign("ICON_ARROW_DOWN_BAR"))[1::2], ink(sign("ICON_TICK_BAR"))[1::2]), ((2, 7), (2, 7)))
-want("a box's width", font.getlength(sign("ICON_WS_BOX_BAR")), 9)
+want("a sign's rows and width", (ink(sign("ICON_WS_BOX_BAR"))[1::2], font.getlength(sign("ICON_WS_BOX_BAR")), font.getlength(sign("ICON_SUN_BAR"))), ((0, 10), 10.0, 10.0))
+want("the arrow: 10 x 6 on the letters' middle", (ink(sign("ICON_ARROW_DOWN_BAR"))[1::2], font.getlength(sign("ICON_ARROW_DOWN_BAR"))), ((2, 8), 10.0))
+# the box: waybar's margins and height; GTK lays the modules over the box's border and padding
+box = rules["window#waybar"]
+want("the box's place", (conf["margin-top"], conf["margin-left"], conf["margin-right"], conf["height"], "margin-bottom" in conf), (8, 8, 8, 26, False))
+want("its ground, border and padding", (box["background-color"], box["border"], box["padding"], box["background-origin"]), ("@ground", "1px solid @rule", "1px", "content-box"))
+sizes = [t.strip() for t in box["background-size"].split(",")]
+places = [t.strip() for t in box["background-position"].split(",")]
+want("the corners: four stairs of 4, 3, 2, 1", sizes, ["4px 1px", "3px 2px", "2px 3px", "1px 4px"] * 4)
+want("each in its corner", places, ["0% 0%"] * 4 + ["100% 0%"] * 4 + ["0% 100%"] * 4 + ["100% 100%"] * 4)
+want("all gold", box["background-image"].count("linear-gradient(@gold, @gold)"), 16)
 top, bottom = px("label", "padding-top"), px("label", "padding-bottom")
-want("the air over the content", top, 7)
-want("the bar's rows", top + line + bottom, 23)
-want("waybar's height", conf["height"], 23)
-want("the air under the content", conf["height"] - top - 9, 7)
-want("the windows' tops (the zone and dwl's 8 px gap)", conf["height"] + conf["margin-bottom"] + 8, 23)
-want("the first box", px("#custom-tag1", "margin-left"), 8)
-want("box to box", 9 + px(".tag", "padding-right"), 16)
-want("the arrow's end from the screen's", px("#custom-menu", "margin-right"), 8)
-# a tick before: the last ink ends a pixel before the label (a letter's air); 11 px, the tick, 12 px: 24
-pos = rules["#custom-time"]["background-position"].split()
-x_tick = int(pos[0].removesuffix("px"))
-want("ink to a tick before", 1 + x_tick, 11)
-want("a tick before to the ink", px("#custom-time", "padding-left") - x_tick - 1, 12)
-want("the tick's rows", (int(pos[1].rstrip(",").removesuffix("px")), rules["#custom-time"]["background-size"].split(",")[0].strip()), (9, "1px 5px"))
-# after: the 3 px block at the padding's right end, the tick its middle column
-pr, mr = px("#custom-timer", "padding-right"), px("#custom-timer", "margin-right")
-want("ink to a tick after", 1 + pr - 2, 11)
-want("a tick after to the ink", 1 + mr, 12)
-# the clock on the screen's middle: the date's ten characters and their pixel of air; the sky's part 2 less
-want("the date's part", px("#custom-date", "min-width"), 10 * 8)
-want("the sky's part", px("#custom-weather", "min-width"), 10 * 8 - 2)
+want("the rows: 8 to the letters (the border, 7 of air), their 10, 2 under the baseline and 6", (top, line, bottom, top + line + bottom), (8, 12, 6, 26))
+want("the letters' rows on the screen", (conf["margin-top"] + top, conf["margin-top"] + top + 9), (16, 25))
+want("the windows' tops (the margin, the height, dwl's 8 px gap)", conf["margin-top"] + conf["height"] + 8, 42)
+want("the first box", conf["margin-left"] + px("#custom-tag1", "margin-left"), 21)
+want("box to box", 10 + px(".tag", "padding-right"), 16)
+want("the arrow's last column", 1920 - conf["margin-right"] - px("#custom-menu", "margin-right") - 1, 1898)
+want("the arrow's end the first box's mirror", 1919 - 1898, 21)
+# the middle: the group is the date's cell, the clock's, the sky's; its middle the box's (x 960)
+dw, ww = px("#custom-date", "min-width"), px("#custom-weather", "min-width")
+pl, pr = px("#custom-time", "padding-left"), px("#custom-time", "padding-right")
+gap = sign("ICON_GAP")
+clock = font.getlength("07:23:05") + 2 * font.getlength(gap) + font.getlength("PM")
+left = 960 - (dw + pl + clock + pr + ww) / 2 + dw + pl          # the clock's first column
+want("the clock's ink", (left, left + clock - 2 - 1), (923, 996))
+want("its middle the screen's", (left + left + clock - 2) / 2, 960)
+want("figures to AM/PM, ink to ink", 2 + 2 * font.getlength(gap), 6)
+want("the date: ten characters, its ink's end 16 px before the clock", (font.getlength("MON 16 NOV"), dw, left - (left - pl - 2)), (72.0, 72, 16))
+want("the sky: its sign 16 px after the clock's ink", (left + clock + pr) - (left + clock - 2), 16)
 want("the date to the right, the sky to the left", (conf["custom/date"]["align"], conf["custom/weather"]["align"]), (1, 0))
-offs = set(re.findall(r"(-?\d+)px (-?\d+)px @bar-key", rules["label"]["text-shadow"]))
-want("the keyline's places", offs, {(str(x), str(y)) for x in (-1, 0, 1) for y in (-1, 0, 1)} - {("0", "0")})
+want("the date and the degrees faint", (rules["#custom-date"]["color"], rules["#custom-weather"]["color"]), ("@faint", "@faint"))
+want("what runs: 16 px before the next", {px(m, "padding-right") for m in ("#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-mode", "#custom-drives", "#custom-downloads", "#custom-kb", "#custom-mem", "#custom-volume")}, {16})
+want("no keyline, no tick in the style", ("text-shadow" in css.split("tooltip")[0], "bar-key" in css, "bar-hair" in css, "background-position: 10px" in css), (False, False, False, False))
 print("\n".join(bad))
 EOF
 )

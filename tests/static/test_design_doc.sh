@@ -137,17 +137,20 @@ PY
 built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbers in waybar's config and its style
   local doc cfg css
   doc=$(cat "$DOC"); cfg=$(sed 's#^ *//.*##' "$REPO/configs/home/.config/waybar/config.jsonc"); css=$(cat "$REPO/configs/home/.config/waybar/style.css")
-  has "$doc" "| bar | 23 | — | 7 air, 9 of content, 7 air; the windows' tops on y 23 (§8) |" "the doc's bar: 23 rows"
-  has "$cfg" '"height": 23,' "waybar's height: 23"
-  has "$cfg" '"margin-bottom": -8,' "its zone ends 8 px higher (the windows' tops on y 23)"
+  has "$doc" "| bar | 26 | — | the border, 7 air, the letters' 10, 7 air, the border; its box on y 8 to 33, the windows' tops on y 42 (§8) |" "the doc's bar: 26 rows"
+  has "$cfg" '"height": 26,' "waybar's height: 26"
+  has "$cfg" '"margin-top": 8,' "its box 8 px from the screen's top"; has "$cfg" '"margin-left": 8,'; has "$cfg" '"margin-right": 8,'
+  lacks "$cfg" '"margin-bottom"' "no zone trick: the margin and the height are the zone (the windows' tops on y 42)"
   has "$(cat "$REPO/src/dwl/config.h")" "outergappx       = 8;" "dwl's outer gap: the doc's 8 (§12)"
-  has "$doc" "the workspaces' boxes on x 8, 24 and 40 and the arrow's end on x 1912" "the doc's edges"
-  has "$css" "#custom-tag1 { margin-left: 8px; }" "the first box on x 8"
-  has "$css" "#custom-menu { color: @accent; margin-right: 8px; }" "the arrow's end on x 1912"
-  has "$doc" "a tick (1 × 5, \`bar-hair\`, a pixel of keyline round" "the doc's tick"
-  has "$css" "background-size: 1px 5px, 3px 7px;" "a tick 1 × 5, its keyline's block 3 × 7"
+  has "$doc" "a 10 × 10 box, the first on x 21" "the doc's first box"; has "$doc" "its last column on x 1898, the first box's mirror" "the doc's arrow"
+  has "$css" "#custom-tag1 { margin-left: 13px; }" "the first box on x 21 (the box's 8 and 13)"
+  has "$css" "#custom-menu { color: @accent; margin-right: 13px; }" "the arrow's last column on x 1898"
+  has "$doc" "its ink on x 923 to 996, the screen's middle" "the doc's clock"
+  has "$css" "border: 1px solid @rule;" "the box's border: the thin rule's"; has "$css" "background-color: @ground;" "its ground the windows'"
+  lacks "$css" "text-shadow:
+" "no keyline"; lacks "$doc" "bar-key" "the doc: no keyline"; lacks "$doc" "the bar's strip" "the doc: no strip"
   for t in dark light; do
-    has "$doc" "$(sed -n 's/^@define-color bar-ink *#\([0-9a-f]*\);/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/waybar.css")" "$t: the doc names the bar's ink"
+    has "$doc" "$(sed -n 's/^@define-color rule *#\([0-9a-f]*\);/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/waybar.css")" "$t: the doc names the border's ink"
   done
 }
 built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl's config and colours

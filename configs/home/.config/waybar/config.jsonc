@@ -1,12 +1,13 @@
-// ~/.config/waybar/config.jsonc — waybar 0.15. The bar he approved on 16 Nov 2026 (S166): words and signs
-// on the wallpaper itself, no band, no tiles (style.css).
+// ~/.config/waybar/config.jsonc — waybar 0.15. The bar he chose on 17 Nov 2026 (S172): the bar is a window —
+// its own box 8 px from the screen's top and sides, in its own small chunky face (style.css).
 //   left:   the three workspaces, a box each: the one you are on filled, one that holds windows a dot
 //           inside (a click: go there)
 //   centre: the date (click: the calendar) | the time to the second, AM/PM in the accent (click: the
 //           timer's menu) | the sky's sign and the degrees (click: the forecast)
-//   right:  what runs, only while it runs: now playing · a timer · recording · the quiet bell or the
-//           sharing monitor · drives · downloads; then the keyboard layout (click: the next) | memory
-//           (click: btop) | sound (click: the sound panel) | the arrow: quick settings
+//   right:  only the arrow: quick settings. Before it, what runs, only while it runs: now playing · a
+//           timer · recording · the quiet bell or the sharing monitor · drives · downloads; and for two
+//           seconds when they change: the keyboard layout (click: the next) · memory (also while it is
+//           high; click: btop) · sound (click: the sound panel)
 // Network, Bluetooth, night light, theme… live in the quick-settings dropdown, so the bar stays quiet.
 // The launcher has no button: Super+Space. No tray: the desktop's own modules stand for what apps
 // would put there. Its style reloads by itself when style.css or the theme's waybar.css changes
@@ -33,16 +34,18 @@
 // the click opened. While lit a module's tooltip is empty (kawa-bar), so none shows over its
 // own menu.
 //
-// The words and signs are drawn in "Sumi Bar" (art/face.txt, art/icons-bar.txt); kawa-bar and
-// the modules' own scripts write them (icons.sh).
+// The words and signs are drawn in "Sumi Bar" (art/bar-face.txt); kawa-bar and the modules' own
+// scripts write them (icons.sh).
 {
   "layer": "top",
   "position": "top",
-  // 23 px: 7 of air, 9 of content (rows 7–15), 7 of air (style.css: the rows). Its exclusive zone ends
-  // 8 px higher, on row 14: the windows' 8 px gap (dwl's outergappx) begins there, so their tops are on y 23
-  // (gtk-layer-shell's auto zone: the height plus this margin)
-  "height": 23,
-  "margin-bottom": -8,
+  // its box: y 8 to 33 (26 rows: the border, 7 of air, the letters' 10, 7 of air, the border — style.css),
+  // x 8 to 1911. Its exclusive zone is the margin and the height, 34: the windows' 8 px gap (dwl's outergappx)
+  // begins there, so their tops are on y 42
+  "height": 26,
+  "margin-top": 8,
+  "margin-left": 8,
+  "margin-right": 8,
   "spacing": 0,
   "reload_style_on_change": true,
 

@@ -90,6 +90,16 @@ SELMON=""
 # keyboard layouts as the session set them (start-dwl): "us,ara" → US AR
 IFS=, read -r -a KBNAMES <<<"${XKB_DEFAULT_LAYOUT:-us}"
 
+# the layout's name leaves the bar two seconds after it changed (the design of 17 Nov 2026, S172: it shows
+# when it changes — a switch, Caps Lock — and lives in quick settings): the file emptied, its module poked;
+# a change within the two seconds starts them again
+KB_LEAVE=""
+kb_leave() {
+  [[ -n $KB_LEAVE ]] && kill "$KB_LEAVE" 2>/dev/null
+  ( sleep 2; { printf '%s\n' '{"text":""}' >"$DIR/kb.leave" && mv -f "$DIR/kb.leave" "$DIR/kb.json"; } 2>/dev/null; poke 11 ) &
+  KB_LEAVE=$!
+}
+
 put() {   # put NAME JSON — DIR/NAME.json (NAME may be MONITOR/…): atomic, and only when it changed;
   # remembered only once written, so a write that failed (the runtime folder full) is tried
   # again with the next status instead of leaving the bar behind for good
@@ -162,7 +172,7 @@ emit() {   # emit MONITOR — its files (and the focused one's at the top), then
     name=${KBNAMES[k]:-?}; name=${name:0:2}; ((k)) && which=other
     if [[ ${CAPS[$mon]:-0} == 1 ]]; then name=${name^^}; else name=${name,,}; fi
     air "$name"   # (its letters' own air: the tile's 10 px of paper to the ink whatever the name)
-    put kb "{\"text\":\"$name\",\"class\":[\"$which\",\"${__air/ /\",\"}\"]}" && kc=1
+    put kb "{\"text\":\"$name\",\"class\":[\"$which\",\"${__air/ /\",\"}\"]}" && { kc=1; kb_leave; }
   else
     put kb '{"text":""}' && kc=1
   fi

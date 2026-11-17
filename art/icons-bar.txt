@@ -498,6 +498,7 @@
 ...###...
 ....#....
 
+# (the tick: no bar draws it since the bar is a window, S172 — kept, so every sign after it keeps its place in the font)
 @tick
 #
 #

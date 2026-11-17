@@ -20,8 +20,7 @@ INFO=${KAWA_PROC_MEMINFO:-/proc/meminfo} EVERY=${KAWA_MEM_EVERY:-3}
 # shellcheck source=/dev/null
 . "$HOME/.config/fedokawaii/icons.sh"
 # shellcheck source=kawa-bar
-. "${BASH_SOURCE[0]%/*}/kawa-bar"                   # bar_lit, bar_slot (bash alone)
-__slot=''                                            # (bar_slot's answer)
+. "${BASH_SOURCE[0]%/*}/kawa-bar"                   # bar_lit (bash alone)
 wake=${XDG_RUNTIME_DIR:?}/kawa-bar.wake.$$
 mkfifo -m 600 -- "$wake" && exec {quiet}<>"$wake" || exit 1
 trap 'rm -f -- "$wake"' EXIT
@@ -41,10 +40,12 @@ while :; do
     printf -v tip 'RAM %d%% of %d GB' "$pct" $(( (all10 + 5) / 10 ))
     # (lit: btop open — no tooltip, which would show behind it)
     bar_lit memory && cls="[$cls,\"active\"]" tip=""
-    # (its slot: four characters — a tenth under 10 G, whole from there; right-aligned, the sign never moves)
+    # (the design of 17 Nov 2026, S172: memory is not on the bar all the time — only while it is high, above
+    # 85 %, or while btop is open from it; it lives in quick settings. A tenth under 10 G, whole from there)
     if ((t10 < 100)); then val="$((t10 / 10)).$((t10 % 10))G"; else val="$(((t10 + 5) / 10))G"; fi
-    bar_slot "$val"
-    printf -v out '{"text":"%s%s%s","class":%s,"tooltip":"%s"}' "$ICON_BAR_MEMORY" "$__slot" "$val" "$cls" "$tip"
+    if ((pct > 85)) || [[ $cls == *active* ]]; then
+      printf -v out '{"text":"%s%s","class":%s,"tooltip":"%s"}' "$ICON_BAR_MEMORY" "$val" "$cls" "$tip"
+    else out='{"text":""}'; fi
     [[ $out != "$last" ]] && { printf '%s\n' "$out" || exit 0; last=$out; }
   fi
   read -r -t "$EVERY" -u "$quiet" _

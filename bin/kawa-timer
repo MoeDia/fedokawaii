@@ -121,13 +121,13 @@ bar() {
   mkfifo -m 600 -- "$w" && exec {fd}<>"$w" || return 1
   trap 'rm -f -- "$w"' EXIT
   while :; do
-    # "07:23:05 PM" (the design of 17 Nov 2026, S171): two figures always, so nothing moves; AM/PM 8 px
-    # on, in the accent, the mood's own: read each tick, so a new theme takes it at once
+    # "07:23:05 PM" (the design of 17 Nov 2026, S172): two figures always, so nothing moves; AM/PM 6 px
+    # on from ink to ink (the last figure's 2 px of air and 4), in the accent, the mood's own: read each tick, so a new theme takes it at once
     printf -v now '%(%I:%M:%S)T' -1
     C_ACCENT=""
     while IFS='=' read -r a k; do [[ $a == C_ACCENT ]] && { C_ACCENT=${k%%[^0-9a-f]*}; break; }; done \
       2>/dev/null <"$HOME/.config/fedokawaii/current/colors.sh"
-    printf -v k '%(%p)T' -1; now+="$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP1<span color='#$C_ACCENT'>$k</span>"
+    printf -v k '%(%p)T' -1; now+="$ICON_GAP$ICON_GAP<span color='#$C_ACCENT'>$k</span>"
     tm="" cls=""
     # (the colours are style.css's: vermilion left, asagi gone by — the classes say which)
     if [[ $cell == timer ]] && read -r k a b c 2>/dev/null <"$STATE" && [[ $a =~ ^[1-9][0-9]*$ ]]; then

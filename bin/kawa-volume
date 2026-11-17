@@ -22,8 +22,7 @@ bar() {
   local w=${XDG_RUNTIME_DIR:?}/kawa-bar.wake.$$ p=$XDG_RUNTIME_DIR/kawa-bar.volume.$$ fd feeder line last=""
   local pct="" muted=0 pushed=0 due=0 now t frac
   # shellcheck source=kawa-bar
-  . "${BASH_SOURCE[0]%/*}/kawa-bar"                 # bar_lit, bar_slot (bash alone)
-  local __slot=''                                    # (bar_slot's answer)
+  . "${BASH_SOURCE[0]%/*}/kawa-bar"                 # bar_lit (bash alone)
   mkfifo -m 600 -- "$w" && exec {fd}<>"$w" && ln -sfn -- "${w##*/}" "$p" || return 1
   # PipeWire's changes, as a line into the same fifo: pw-mon writes a block per change of any
   # object; a Node's (a level, a mute) or the Metadata's (the default output) are this one's —
@@ -50,13 +49,13 @@ bar() {
     local icon cls="" tip line
     if [[ -n $pct ]]; then
       if ((muted)); then
-        # (ICON_BAR_*, no space: 7 px after the sign, then the value right-aligned in its slot)
-        bar_slot off; line="${ICON_BAR_VOL_MUTE}${__slot}off" cls='"muted"' tip="muted"
+        # (ICON_BAR_*, no space: the sign, 6 px, the value)
+        line="${ICON_BAR_VOL_MUTE}off" cls='"muted"' tip="muted"
       else
         if ((pct == 0)); then icon=$ICON_BAR_VOL_0; elif ((pct <= 25)); then icon=$ICON_BAR_VOL_1
         elif ((pct <= 50)); then icon=$ICON_BAR_VOL_2; elif ((pct <= 75)); then icon=$ICON_BAR_VOL_3
         else icon=$ICON_BAR_VOL_4; fi
-        bar_slot "$pct%"; line="$icon$__slot$pct%" tip="volume $pct%"
+        line="$icon$pct%" tip="volume $pct%"
       fi
       # (lit: its panel open under it — no tooltip, which would show behind the panel)
       bar_lit volume && cls="[${cls:+$cls,}\"active\"]" tip=""
@@ -64,8 +63,15 @@ bar() {
     else
       line='{"text":""}'                           # (no output: hidden)
     fi
-    [[ $line == "$last" ]] || { printf '%s\n' "$line" || exit 0; last=$line; }
+    # (the design of 17 Nov 2026, S172: sound is not on the bar all the time — it shows for two seconds when
+    # it changes, and lives in quick settings; as the bar starts, nothing)
+    [[ $line == "$last" ]] && return 0
+    last=$line
+    if ((first)); then first=0; printf '%s\n' '{"text":""}' || exit 0; return 0; fi
+    printf '%s\n' "$line" || exit 0
+    hide=$((${EPOCHREALTIME/[.,]/} + 2000000))
   }
+  local first=1 hide=0 next
   look; draw
   # Each line in the fifo: "volume PCT MUTED" pushed by whoever changed it (the sound panel's
   # meter dragged, a volume key — bar_push) is drawn at once, no process asked; an empty one
@@ -74,10 +80,16 @@ bar() {
   # the steps that were set a moment ago, older than the newest pushed, so it is asked once,
   # 300 ms after the last push (the level the meter, the key's display and the bar agree on)
   while :; do
-    if ((due)); then
-      now=${EPOCHREALTIME/[.,]/}; t=$((due - now)); printf -v frac '%06d' $((t % 1000000))
-      if ((t <= 0)) || ! IFS= read -r -t "$((t / 1000000)).$frac" -u "$fd" line; then
-        due=0; look; draw; continue
+    next=$due; ((hide && (next == 0 || hide < next))) && next=$hide
+    if ((next)); then
+      now=${EPOCHREALTIME/[.,]/}; t=$((next - now)); ((t < 0)) && t=0; printf -v frac '%06d' $((t % 1000000))
+      if ((t == 0)) || ! IFS= read -r -t "$((t / 1000000)).$frac" -u "$fd" line; then
+        now=${EPOCHREALTIME/[.,]/}
+        if ((due && now >= due)); then due=0; look; draw; fi
+        if ((hide && now >= hide)); then           # (its two seconds are over: gone — while its panel is open, it stays)
+          if bar_lit volume; then hide=$((now + 1000000)); else hide=0; printf '%s\n' '{"text":""}' || exit 0; fi
+        fi
+        continue
       fi
     else
       IFS= read -r -u "$fd" line || exit 0
