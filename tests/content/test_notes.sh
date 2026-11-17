@@ -188,20 +188,20 @@ else
   case_ "notes.lua: a page — no numbers, signs or spell marks, the words four columns in behind the margin, where a written line's first row wears its mark in the accent (S163.4), lines wrapped at words"
   eq "$(ask '{vim.wo.number, vim.wo.relativenumber, vim.wo.signcolumn, vim.wo.foldcolumn, vim.wo.wrap, vim.wo.linebreak, vim.wo.spell, vim.wo.cursorline}')" \
      '{ false, false, "no", "0", true, true, false, false }'
-  eq "$(ask vim.wo.statuscolumn)" '"%#KawaGround#  %#KawaMargin#%{v:lua.kawa_notes_mark()}%#KawaGround# "'
+  eq "$(ask vim.wo.statuscolumn)" '"%#KawaGround#                    %#KawaMargin#%{v:lua.kawa_notes_mark()}%#KawaGround# "'
   case_ "notes.lua: the heading in the tabline (never scrolled; the design he approved, S163.4: the page's name in the accent's words ink, today's date quiet at the right, an accent rule under the row) with a blank row under it; at the foot a blank row and 'saved', quiet, at the right — floats over the window's last two rows, the pen kept above them"
-  has "$(ask vim.o.tabline)" "%#KawaGround#  %#KawaHead#notes%#KawaHeadFill#%=%#KawaHeadDate#"
+  has "$(ask vim.o.tabline)" "%#KawaGround#  %#KawaColumnHead#notes         %#KawaGround#  %#KawaGround#  %#KawaHead#today%#KawaHeadFill#%=%#KawaHeadDate#" "(over the column the word notes, quiet, on its thin rule; the diary's page is today, as its slot)"
   [[ $(ask vim.o.tabline) =~ %#KawaHeadDate#(SUN|MON|TUE|WED|THU|FRI|SAT)\ [0-3][0-9]\ (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)%#KawaGround#\ \ \"$ ]] && _ok || _no "the date, as the bar writes it: $(ask vim.o.tabline)"
   eq "$(ask 'vim.api.nvim_strwidth(vim.api.nvim_eval_statusline(vim.o.tabline, {use_tabline = true}).str)')" 80 "(the row full: its rule to two columns short of the edge)"
   eq "$(ask '(function() local t = {} for _, n in ipairs({"KawaHead", "KawaHeadFill", "KawaHeadDate", "KawaRule"}) do local h = vim.api.nvim_get_hl(0, {name = n}) t[#t + 1] = (h.underline and "line" or h.underdotted and "dots" or "none") end return table.concat(t, " ") end)()')" '"line line line dots"' "the heading's rule a line, the paper's rules dotted"
   eq "$(ask '(function() vim.api.nvim_buf_set_lines(0, 0, -1, false, {"## 2026-10-16 · Fri", "words", "", "more"}) local t = {} for l = 1, 4 do t[#t + 1] = vim.api.nvim_eval_statusline("%{v:lua.kawa_notes_mark()}", {use_statuscol_lnum = l}).str end return table.concat(t, "|") end)()')" '" |▪| |▪"' "a mark before a written line: none on a day's line or a blank one"
   has "$(cat "$REPO/configs/home/.config/fedokawaii/notes.lua")" 'if vim.v.virtnum ~= 0 then return " " end' "…nor on a wrapped row or the ruled rows under the text"
   eq "$(ask '{vim.o.showtabline, vim.wo.winbar}')" '{ 2, "%#KawaGround# " }'
-  eq "$(ask '(function() local t = {} for _, w in ipairs(vim.api.nvim_list_wins()) do local c = vim.api.nvim_win_get_config(w) if c.relative ~= "" then t[#t + 1] = (vim.o.lines - c.row) .. ":" .. vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end end table.sort(t) return t end)()')" '{ "1:                                                                         saved", "2:" }'
+  eq "$(ask '(function() local t = {} for _, w in ipairs(vim.api.nvim_list_wins()) do local c = vim.api.nvim_win_get_config(w) if c.relative ~= "" then t[#t + 1] = (vim.o.lines - c.row) .. ":" .. vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end end table.sort(t) return t end)()')" '{ "1:                                                       saved", "23:                 │", "2:" }' "(and the column: a float from the row under the heading to the window's foot)"
   eq "$(ask '{vim.o.laststatus, vim.o.cmdheight, vim.o.scrolloff}')" "{ 0, 0, 5 }"
   case_ "notes.lua: the page shows what was typed — a \"[ ]\", a link's address, \"**\" as written (markdown's own conceal off: the master, 2 Nov); a day's \"## \" alone hidden"
   printf '%s\n' '[ ] a task' '[a link](https://example.org/x)' '**bold** and `code`' '## 2026-11-01 · Sun' >"$TMP/c2.md"
-  eq "$(ask '(function() vim.cmd("redraw") local t = {} for r = 3, 6 do local s = "" for c = 5, 44 do s = s .. vim.fn.screenstring(r, c) end t[#t + 1] = (s:gsub("%s+$", "")) end return table.concat(t, "|") end)()' "$TMP/c2.md")" \
+  eq "$(ask '(function() vim.cmd("redraw") local t = {} for r = 3, 6 do local s = "" for c = 23, 62 do s = s .. vim.fn.screenstring(r, c) end t[#t + 1] = (s:gsub("%s+$", "")) end return table.concat(t, "|") end)()' "$TMP/c2.md")" \
     '"[ ] a task|[a link](https://example.org/x)|**bold** and `code`|2026-11-01 · Sun"'
   case_ "notes.lua: ...and after a reload (a change on disk taken in — the day's heading kawa-notes writes at each first show of a day is one): still no markdown highlighting, the page ruled to its new last line"
   printf '%s\n' '# notes' '' '## 2026-11-01 · Sun' '' 'a line' >"$TMP/r.md"
@@ -337,11 +337,11 @@ SCROLLLUA
   diary "$TMP/v.md"
   eq "$(VDUMP="46 127" scrolls "$TMP/v.md" '<Tab>' 'abc' '<ScrollWheelUp>' '<ScrollWheelUp>' 'lua:kawa_notes_hidden()' 'lua:kawa_notes_shown()' 'q' 'r' | cut -d'|' -f3)" " 127:3 46= 127=qr" "(the notes' line 46 — the item's number in the to-do — untouched; the words on the fresh line)"
   case_ "...a look, then a click: the pen goes where the pointer is — the line the same click picks after the same scroll in normal mode (putting it back first scrolled the page under the pointer: verdict 8's must-fix 2)"
-  diary "$TMP/v.md"; look=$(VDUMP="0" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><10,9>' | cut -d'|' -f3)
-  diary "$TMP/v.md"; norm=$(VDUMP="0" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<Esc><ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><10,9>' | cut -d'|' -f3)
+  diary "$TMP/v.md"; look=$(VDUMP="0" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><30,9>' | cut -d'|' -f3)
+  diary "$TMP/v.md"; norm=$(VDUMP="0" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<Esc><ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><30,9>' | cut -d'|' -f3)
   eq "$look" "$norm" "(typing: $look · normal mode: $norm)"
   case_ "...a look, then a click that places no pen — the heading's row (the tabline), the blank row under it (the winbar), the foot's two rows: the pen back, the next key on his line, as with no look (the master, verdict 9's must-fix 1: \"qx\" on 147)"
-  for at in '<20,0>' '<20,1>' '<10,38>' '<10,39>'; do
+  for at in '<20,0>' '<20,1>' '<30,38>' '<30,39>'; do
     diary "$TMP/v.md"; look=$(VDUMP="147 156" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' "<LeftMouse>$at" 'q' | cut -d'|' -f3)
     diary "$TMP/v.md"; none=$(VDUMP="147 156" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" "<LeftMouse>$at" 'q' | cut -d'|' -f3)
     eq "$look" " 156:2 147=x 156=q" "a click at $at after a look"; eq "$none" "$look" "(at $at with no look: $none)"
@@ -361,8 +361,8 @@ SCROLLLUA
   eq "$(VDUMP="40 46" scrolls "$TMP/v.md" '<Tab>' 'abc' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><20,0>' 'q' | cut -d'|' -f3)" " 46:9 40=[ ] thing 40 46=[ ] abcq"
   case_ "...a look, then the middle button (in typing neovim pastes at the cursor, not at the pointer): the words at the pen, as with no look (verdict 9: they went into line 147)"
   clip='lua:vim.g.clipboard = { name = "t", copy = { ["+"] = "cat >/dev/null", ["*"] = "cat >/dev/null" }, paste = { ["+"] = "echo PRIMARY", ["*"] = "echo PRIMARY" } }'
-  diary "$TMP/v.md"; look=$(VDUMP="147 156 157" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" "$clip" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<MiddleMouse><10,9>' 'q' | cut -d'|' -f3)
-  diary "$TMP/v.md"; none=$(VDUMP="147 156 157" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" "$clip" '<MiddleMouse><10,9>' 'q' | cut -d'|' -f3)
+  diary "$TMP/v.md"; look=$(VDUMP="147 156 157" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" "$clip" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<MiddleMouse><30,9>' 'q' | cut -d'|' -f3)
+  diary "$TMP/v.md"; none=$(VDUMP="147 156 157" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" "$clip" '<MiddleMouse><30,9>' 'q' | cut -d'|' -f3)
   eq "$look" "$none" "(after a look: $look · with none: $none)"; has "$look" "147=x" "line 147 untouched"; has "$look" "PRIMARY"
   case_ "...a look, a bare pointer move (a plugin may ask for every move one day), then two keys: the look holds through the move, the keys on his line (verdict 9's should-fix 3)"
   diary "$TMP/v.md"
@@ -535,7 +535,7 @@ io.stdout:write(a .. " " .. b .. " " .. c)' -c 'qa!' -- "$TMP/i.md" 2>/dev/null)
   out=$(nvim --headless -c 'luafile ~/.config/fedokawaii/notes.lua' -c 'e ~/notes/trip.md' \
     -c "lua io.stdout:write(vim.inspect({vim.api.nvim_eval_statusline(vim.o.tabline, {use_tabline = true}).str, (function() local t = {} for _, w in ipairs(vim.api.nvim_list_wins()) do local c = vim.api.nvim_win_get_config(w) if c.relative ~= \"\" then t[#t + 1] = (vim.o.lines - c.row) .. \":\" .. vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end end table.sort(t) return t end)(), vim.wo.number, vim.wo.foldcolumn, vim.wo.wrap}))" \
     -c 'qa!' -- "$N" 2>/dev/null)
-  has "$out" '"  trip '; lacks "$out" '"  notes '; has "$out" 'saved", "2:" }'; has "$out" 'false, "0", true }'
+  has "$out" '"  notes             trip '; lacks "$out" 'today '; has "$out" 'saved", "23:                 │", "2:" }'; has "$out" 'false, "0", true }'
   # the warm page: put away (kawa-warm --hidden) and shown again the next day (--shown),
   # through its socket as kawa-warm does — saved and tidied as it goes, today's note as it shows
   case_ "warm: put away — saved and tidied; shown the next day — its heading, the cursor under it, typing"
@@ -580,7 +580,7 @@ local function marks()
   return table.concat(t, " ")
 end
 local function changed() vim.api.nvim_exec_autocmds("TextChanged", { buffer = 0 }) end
-local function foot() return table.concat(vim.tbl_map(function(w) return vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end, vim.tbl_filter(function(w) return vim.api.nvim_win_get_config(w).relative ~= "" end, vim.api.nvim_list_wins())), "") end
+local function foot() return table.concat(vim.tbl_map(function(w) return vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end, vim.tbl_filter(function(w) local c = vim.api.nvim_win_get_config(w) return c.relative ~= "" and c.zindex ~= 45 end, vim.api.nvim_list_wins())), "") end   -- (the foot's two floats: not the column's)
 local function at() local r, c = unpack(vim.api.nvim_win_get_cursor(0)); return r .. "," .. c .. " " .. vim.api.nvim_get_mode().mode end
 -- (keys() ends typing when its keys run out, as :normal does: what is seen while typing is taken inside the keys)
 _G.seen = function(label) out(label .. ": " .. vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t") .. " " .. lines() .. " " .. marks() .. " " .. at() .. " " .. foot()) end
@@ -615,7 +615,7 @@ TODOLUA
   setup; rm -f "$STUBS/nvim"; config .config/fedokawaii/notes.lua; config .config/nvim/lua/config/clipboard.lua
   stub nvim "exec '$REAL_NVIM' --clean \"\$@\""
   out=$(todo_steps)
-  has "$out" "first: todo.md [ ]  ${ICON_BOX_OFF}KawaIcon+3@0.0 1,4 i   ~/notes/todo.md  ·  esc: the list  ·  tab: the notes" "(empty: one item, its box, typing)"
+  has "$out" "first: todo.md [ ]  ${ICON_BOX_OFF}KawaIcon+3@0.0 1,4 i   esc: the list  ·  tab: the next page" "(empty: one item, its box, typing)"
   has "$out" "typed: [ ] buy rice|[ ] call the bank ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_OFF}KawaIcon+3@1.0"
   case_ "...space ticks: the box filled and muted, the words muted and struck through (KawaDone); space again unticks"
   has "$out" "ticked: [ ] buy rice|[x] call the bank ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_ON}KawaMuted+3@1.0 KawaDone@1.4-17"
@@ -629,12 +629,12 @@ TODOLUA
   has "$out" "backspace on an empty one: [ ] tea|[x] call the bank!"
   has "$out" "enter mid-words: [ ] tea|[ ] ou|[x] call the bank!" "(no space left either side of the cut)"
   case_ "...its heading (to-do, as the notes' — S163.4) and footer; tab turns to the notes and back"
-  has "$out" "heading: %#KawaGround#  %#KawaHead#to-do%#KawaHeadFill#%=%#KawaHeadDate#"
-  has "$out" "footer:   ~/notes/todo.md  ·  space ticks  ·  tab: the notes"
+  has "$out" "heading: %#KawaGround#  %#KawaColumnHead#notes         %#KawaGround#  %#KawaGround#  %#KawaHead#to-do%#KawaHeadFill#%=%#KawaHeadDate#"
+  has "$out" "footer:   space ticks  ·  tab: the next page"
   has "$out" "tab: notes.md at the end: true" "(the notes again at their end, as they open)"
   case_ "...with items it opens the same: a fresh one at the end, typing; esc gives the list — the fresh one, left with no words, gone — and the footer's keys change with it"
-  has "$out" "reopened: todo.md [ ] tea|[ ] ou|[x] call the bank!|[ ]  ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_OFF}KawaIcon+3@1.0 ${ICON_BOX_ON}KawaMuted+3@2.0 KawaDone@2.4-18 ${ICON_BOX_OFF}KawaIcon+3@3.0 4,4 i   ~/notes/todo.md  ·  esc: the list  ·  tab: the notes"
-  has "$out" "left: [ ] tea|[ ] ou|[x] call the bank! 3,4 n   ~/notes/todo.md  ·  space ticks  ·  tab: the notes"
+  has "$out" "reopened: todo.md [ ] tea|[ ] ou|[x] call the bank!|[ ]  ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_OFF}KawaIcon+3@1.0 ${ICON_BOX_ON}KawaMuted+3@2.0 KawaDone@2.4-18 ${ICON_BOX_OFF}KawaIcon+3@3.0 4,4 i   esc: the list  ·  tab: the next page"
+  has "$out" "left: [ ] tea|[ ] ou|[x] call the bank! 3,4 n   space ticks  ·  tab: the next page"
   has "$out" "typing on the to-do, tab turns it: notes.md"
   has "$out" "typing on the notes, tab turns it: todo.md, the notes keep no tab: true" "(the notes open typing: a tab there turns the page, never goes into the text)"
   case_ "...saved as you go, an item left empty tidied away as the window goes"

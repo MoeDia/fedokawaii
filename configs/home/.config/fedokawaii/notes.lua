@@ -50,6 +50,13 @@ end
 local where = os.getenv("KAWA_NOTES_WHERE") or "~/notes/notes.md"   -- (shown as it is: the footer is a float, no statusline's %)
 local BOX = { [false] = "\243\190\128\179", [true] = "\243\190\128\178" }   -- box-off (U+FE033), box-on (U+FE032)
 local TODO = os.getenv("KAWA_TODO") or vim.fn.expand("~/notes/todo.md")
+-- the left column (the design he approved, v9-spec 5): the notes numbered — today's, the to-do, then every other
+-- .md of the folder —, the open one on the band with the pointer, "+ new" at its foot, a line between it and
+-- the page. A float over the editor's first COLUMN columns: the page stays one window, its margin that much
+-- further right. A window too narrow for both has the page alone
+local COLUMN = 18
+local DIR = os.getenv("KAWA_NOTES_DIR") or vim.fs.dirname(TODO)
+local function col_w() return vim.o.columns >= COLUMN + 24 and COLUMN or 0 end
 
 local function colours()
   -- the theme's inks (colors.sh, written by tools/build-themes.py): the current one's, or —
@@ -68,6 +75,25 @@ local function colours()
     if not v then error("notes: the theme has no C_" .. k .. " (~/.config/fedokawaii/current/colors.sh)") end
   end
   local g = "#" .. c.GROUND
+  -- (the selected row's band: the family's, panel.conf — the menus' own)
+  local band = g
+  local pf = io.open(vim.fn.expand("~/.config/fedokawaii/current/panel.conf"))
+    or io.open(vim.fn.expand("~/.config/fedokawaii/themes/dark/panel.conf"))
+  if pf then
+    for line in pf:lines() do
+      local v = line:match("^band=(%x%x%x%x%x%x)$")
+      if v then band = "#" .. v end
+    end
+    pf:close()
+  end
+  vim.api.nvim_set_hl(0, "KawaSlotNo", { fg = "#" .. c.FAINT, bg = g })
+  vim.api.nvim_set_hl(0, "KawaSlot", { fg = "#" .. c.TEXT, bg = g })
+  vim.api.nvim_set_hl(0, "KawaBand", { bg = band })
+  vim.api.nvim_set_hl(0, "KawaBandNo", { fg = "#" .. c.FAINT, bg = band })
+  vim.api.nvim_set_hl(0, "KawaBandName", { fg = "#" .. c.ACCENT_TEXT, bg = band })
+  vim.api.nvim_set_hl(0, "KawaBandPointer", { fg = "#" .. c.ACCENT, bg = band })
+  vim.api.nvim_set_hl(0, "KawaDivide", { fg = "#" .. c.EDGE2, bg = g })
+  vim.api.nvim_set_hl(0, "KawaColumnHead", { fg = "#" .. c.FAINT, bg = g, underline = true, sp = "#" .. c.EDGE2 })
   for name, k in pairs({ KawaIcon = "ACCENT_TEXT", KawaMuted = "MUTED" }) do
     vim.api.nvim_set_hl(0, name, { fg = "#" .. c[k], bg = g })
   end
@@ -95,8 +121,9 @@ end
 
 -- the bottom line, as every text screen's footer: the file and the keys, muted, two columns in
 -- (the notes: "saved" alone, quiet, at the right — v9-spec 5; the file's own place is the page's name above)
-local function footer_of(_) return string.rep(" ", math.max(2, vim.o.columns - 2 - #"saved")) .. "saved" end
+local function footer_of(_) return string.rep(" ", math.max(2, vim.o.columns - col_w() - 2 - #"saved")) .. "saved" end
 local function todo_footer(name, typing)   -- (the keys of the moment: an item typed, or the list)
+  if col_w() > 0 then return "  " .. (typing and "esc: the list" or "space ticks") .. "  ·  tab: the next page" end
   return "  " .. name .. (typing and "  ·  esc: the list" or "  ·  space ticks") .. "  ·  tab: the notes"
 end
 -- the page's foot (T21: margins that never move): no statusline — the window runs to the last
@@ -112,7 +139,7 @@ local function foot_rows(text)
     vim.api.nvim_buf_set_lines(f.buf, 0, -1, false, { line })
     vim.api.nvim_buf_clear_namespace(f.buf, -1, 0, -1)
     if hl and #line > 2 then vim.api.nvim_buf_set_extmark(f.buf, vim.api.nvim_create_namespace("kawa_foot"), 0, 2, { end_col = #line, hl_group = line:match("saved$") and "KawaFaint" or hl }) end
-    local cfg = { relative = "editor", row = row, col = 0, width = vim.o.columns, height = 1, focusable = false, style = "minimal", zindex = 40 }
+    local cfg = { relative = "editor", row = row, col = i == 2 and col_w() or 0, width = vim.o.columns - (i == 2 and col_w() or 0), height = 1, focusable = false, style = "minimal", zindex = 40 }
     if f.win and vim.api.nvim_win_is_valid(f.win) then vim.api.nvim_win_set_config(f.win, cfg)
     else f.win = vim.api.nvim_open_win(f.buf, false, cfg) end
     vim.wo[f.win].winhighlight = "Normal:KawaGround,NormalFloat:KawaGround,EndOfBuffer:KawaGround"
@@ -163,6 +190,89 @@ function _G.kawa_notes_mark()
   local line = vim.fn.getline(vim.v.lnum)
   return (line == "" or line:match("^## %d%d%d%d%-%d%d%-%d%d")) and " " or "▪"
 end
+-- the notes, in the column's order: today's (the file the window was started on), the to-do, the folder's others
+local function note_list()
+  local function real(f) return vim.uv.fs_realpath(f) or f end
+  local out = { { name = "today", path = vim.api.nvim_buf_get_name(notes) }, { name = "to-do", path = TODO } }
+  local seen = { [real(out[1].path)] = true, [real(TODO)] = true }
+  local rest = vim.fn.globpath(DIR, "*.md", false, true)
+  table.sort(rest)
+  for _, f in ipairs(rest) do
+    if not seen[real(f)] then
+      seen[real(f)] = true
+      out[#out + 1] = { name = vim.fn.fnamemodify(f, ":t:r"), path = f }
+    end
+  end
+  return out
+end
+local function note_at(list)                  -- the open one's number
+  local here = vim.api.nvim_buf_get_name(0)
+  here = vim.uv.fs_realpath(here) or here
+  for i, n in ipairs(list or note_list()) do
+    if (vim.uv.fs_realpath(n.path) or n.path) == here then return i end
+  end
+  return 1
+end
+-- a name in W columns: whole, or cut at a word's end (- _ . or a space), or at W — never an ellipsis
+local function fit(name, w)
+  if vim.fn.strdisplaywidth(name) <= w then return name end
+  local cut = vim.fn.strcharpart(name, 0, w)
+  while vim.fn.strdisplaywidth(cut) > w do cut = vim.fn.strcharpart(cut, 0, vim.fn.strchars(cut) - 1) end
+  local word = cut:match("^(.*[^%-_%. ])[%-_%. ][^%-_%. ]*$")
+  return word and #word >= 3 and word or cut
+end
+local column = { first = 1, slots = 0 }
+local colns = vim.api.nvim_create_namespace("kawa_column")
+local function column_rows()
+  local w, h = col_w(), vim.o.lines - 1
+  if w == 0 or h < 4 then
+    if column.win and vim.api.nvim_win_is_valid(column.win) then vim.api.nvim_win_close(column.win, true) end
+    column.win = nil
+    return
+  end
+  if not (column.buf and vim.api.nvim_buf_is_valid(column.buf)) then column.buf = vim.api.nvim_create_buf(false, true) end
+  local list = note_list()
+  local at = note_at(list)
+  -- (a blank row, the slots, a blank row, "+ new" on the window's last: more notes than rows, the open one kept in sight)
+  local slots = h - 3
+  local first = math.max(1, math.min(at - math.floor(slots / 2), #list - slots + 1))
+  column.first, column.slots = first, slots
+  local lines, marks = {}, {}
+  local function row(pieces)                  -- a row of the column: its pieces, the air, the line
+    local text, at_col, used = "", 0, 0
+    for _, pc in ipairs(pieces) do
+      marks[#marks + 1] = { #lines, at_col, at_col + #pc[1], pc[2] }
+      text, at_col, used = text .. pc[1], at_col + #pc[1], used + vim.fn.strdisplaywidth(pc[1])
+    end
+    local air = string.rep(" ", math.max(0, w - 1 - used))
+    marks[#marks + 1] = { #lines, at_col, at_col + #air, pieces.band and "KawaBand" or "KawaGround" }
+    marks[#marks + 1] = { #lines, at_col + #air, at_col + #air + #"│", "KawaDivide" }
+    lines[#lines + 1] = text .. air .. "│"
+  end
+  row({})
+  for i = first, first + slots - 1 do
+    local n = list[i]
+    if not n then row({})
+    elseif i == at then
+      row({ { " ", "KawaGround" }, { "▸", "KawaBandPointer" }, { " ", "KawaBand" }, { ("%02d"):format(i), "KawaBandNo" },
+        { " ", "KawaBand" }, { fit(n.name, w - 8), "KawaBandName" }, band = true })
+    else
+      row({ { "   ", "KawaGround" }, { ("%02d"):format(i), "KawaSlotNo" }, { " ", "KawaGround" }, { fit(n.name, w - 8), "KawaSlot" } })
+    end
+  end
+  row({})
+  row({ { "   +  new", "KawaSlotNo" } })
+  vim.api.nvim_buf_set_lines(column.buf, 0, -1, false, lines)
+  vim.api.nvim_buf_clear_namespace(column.buf, colns, 0, -1)
+  for _, m in ipairs(marks) do
+    if m[3] > m[2] then vim.api.nvim_buf_set_extmark(column.buf, colns, m[1], m[2], { end_col = m[3], hl_group = m[4] }) end
+  end
+  local cfg = { relative = "editor", row = 1, col = 0, width = w, height = h, focusable = false, style = "minimal", zindex = 45 }
+  if column.win and vim.api.nvim_win_is_valid(column.win) then vim.api.nvim_win_set_config(column.win, cfg)
+  else column.win = vim.api.nvim_open_win(column.buf, false, cfg) end
+  vim.wo[column.win].winhighlight = "Normal:KawaGround,NormalFloat:KawaGround,EndOfBuffer:KawaGround"
+  vim.wo[column.win].wrap = false
+end
 local function plain(b)
   pcall(vim.treesitter.stop, b)
   vim.bo[b].syntax = "OFF"
@@ -176,7 +286,7 @@ local function page()
   -- the margin: two columns of paper, a written line's mark (a small square in the accent: a line's first
   -- row alone, never a blank line's, a wrapped row's or the ruled rows under the text), a column — the
   -- words at the fourth, where a list row's glyph stands
-  vim.opt_local.statuscolumn = "%#KawaGround#  %#KawaMargin#%{v:lua.kawa_notes_mark()}%#KawaGround# "
+  vim.opt_local.statuscolumn = "%#KawaGround#" .. string.rep(" ", col_w()) .. "  %#KawaMargin#%{v:lua.kawa_notes_mark()}%#KawaGround# "
   vim.opt_local.foldcolumn = "0"
   vim.opt_local.foldmethod = "manual"
   vim.opt_local.foldenable = false
@@ -198,13 +308,16 @@ local function page()
   -- (the design he approved, S163.4: the page's name in the accent's words ink, today's date quiet at the
   -- right, an accent rule under the whole row — the row's own underline, to its last column but the margins)
   -- (another file opened in the window — :e ~/notes/trip.md —: its own name, without its ending)
-  local word = is_todo and "to-do" or b == notes and "notes" or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
+  -- (with the column: the word "notes" quiet over it on its own thin rule, and the diary's page is "today", as its slot)
+  local word = is_todo and "to-do" or b == notes and (col_w() > 0 and "today" or "notes") or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
+  local over = col_w() > 0 and ("%#KawaGround#  %#KawaColumnHead#notes" .. string.rep(" ", COLUMN - 9) .. "%#KawaGround#  ") or ""
   vim.o.showtabline = 2
-  vim.o.tabline = "%#KawaGround#  %#KawaHead#" .. word .. "%#KawaHeadFill#%=%#KawaHeadDate#"
+  vim.o.tabline = over .. "%#KawaGround#  %#KawaHead#" .. word:gsub("%%", "%%%%") .. "%#KawaHeadFill#%=%#KawaHeadDate#"
     .. today_words() .. "%#KawaGround#  "
   vim.opt_local.winbar = "%#KawaGround# "
   foot_text = is_todo and todo_footer(name, vim.api.nvim_get_mode().mode:sub(1, 1) == "i") or footer_of(name)
   foot_rows(foot_text)
+  column_rows()
 end
 -- the paper's rules (T21, .claude/notes/notes-notebook.md): every line ruled across the whole
 -- row (line_hl_group: wrapped rows too), the page below the last line ruled to its foot
@@ -431,7 +544,19 @@ end, vim.api.nvim_create_namespace("kawa_look"))
 -- next letters commands — verdict 10), in every mode with a cursor to place; the middle button
 -- outside typing (in typing it pastes at the pen, wherever it is pressed). (An operator waiting for
 -- its motion is left to neovim, as ctrl- and alt-clicks are)
-local function foot(k) return function() return vim.fn.getmousepos().screenrow > vim.o.lines - 2 and "" or k end end
+local function foot(k)
+  return function()
+    local m = vim.fn.getmousepos()
+    if col_w() > 0 and m.screencol <= COLUMN and m.screenrow > 1 then   -- (the column: a slot opened, "+ new"; no pen put there)
+      if k == "<LeftMouse>" then
+        local r = m.screenrow
+        vim.schedule(function() kawa_notes_click(r) end)
+      end
+      return ""
+    end
+    return m.screenrow > vim.o.lines - 2 and "" or k
+  end
+end
 for _, n in ipairs({ "", "2-", "3-", "4-" }) do
   for _, b in ipairs({ "LeftMouse", "RightMouse" }) do
     vim.keymap.set({ "n", "i", "x", "s" }, "<" .. n .. b .. ">", foot("<" .. n .. b .. ">"), { expr = true })
@@ -697,7 +822,7 @@ todo_open = function()
     vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "BufEnter" }, {
       group = group, buffer = todo, callback = todo_marks,
     })
-    vim.keymap.set({ "n", "i" }, "<Tab>", notes_open, { buffer = todo })
+    vim.keymap.set({ "n", "i" }, "<Tab>", function() kawa_notes_turn(1) end, { buffer = todo })
     -- typing ended: an item left with no words goes; the footer names the keys of the moment
     vim.api.nvim_create_autocmd("InsertLeave", {
       group = group, buffer = todo, callback = function() todo_tidy(); todo_marks(); rule(todo); off_box() end,
@@ -718,4 +843,54 @@ todo_open = function()
   vim.cmd("startinsert!")
 end
 -- tab turns the page, typing or not (the notes open typing: a tab there would be typed)
-vim.keymap.set({ "n", "i" }, "<Tab>", function() todo_open() end, { buffer = buf })
+-- (tab: the next page of the column — with the notes and the to-do alone, to the to-do and back; shift+tab: the one
+-- before; a click on a slot: that one; ctrl+n, or a click on "+ new": a new note, its name asked)
+local function open_note(i)
+  local list = note_list()
+  i = (i - 1) % #list + 1
+  local here = vim.api.nvim_get_current_buf()
+  if i == 1 then
+    if here ~= buf then
+      if here ~= todo then save_all() end
+      notes_open()
+    end
+  elseif i == 2 then
+    if here ~= todo then
+      save_all()
+      todo_open()
+    end
+  elseif i ~= note_at(list) then
+    todo_tidy()
+    save_all()
+    vim.cmd("silent! edit " .. vim.fn.fnameescape(list[i].path))
+    local b = vim.api.nvim_get_current_buf()
+    rule(b)
+    local n = vim.api.nvim_buf_line_count(b)
+    vim.api.nvim_win_set_cursor(0, { n, #vim.api.nvim_buf_get_lines(b, n - 1, n, false)[1] })
+    vim.cmd("startinsert!")
+  end
+  column_rows()
+end
+function _G.kawa_notes_turn(by) open_note(note_at() + by) end
+function _G.kawa_notes_new()
+  local ok, name = pcall(vim.fn.input, { prompt = "  new note: " })
+  name = ok and vim.trim(name or ""):gsub("[/%z]", ""):gsub("%.md$", "") or ""
+  if name == "" or name:sub(1, 1) == "." then return column_rows() end
+  local path = DIR .. "/" .. name .. ".md"
+  if not vim.uv.fs_stat(path) then
+    vim.fn.mkdir(DIR, "p")
+    vim.fn.writefile({}, path)
+  end
+  local real = vim.uv.fs_realpath(path) or path
+  for i, n in ipairs(note_list()) do
+    if (vim.uv.fs_realpath(n.path) or n.path) == real then return open_note(i) end
+  end
+end
+function _G.kawa_notes_click(row)             -- a click in the column, on the screen's ROW
+  if row >= vim.o.lines then return kawa_notes_new() end
+  local i = column.first + row - 3
+  if row >= 3 and row < 3 + column.slots and note_list()[i] then open_note(i) end
+end
+vim.keymap.set({ "n", "i" }, "<Tab>", function() kawa_notes_turn(1) end)
+vim.keymap.set({ "n", "i" }, "<S-Tab>", function() kawa_notes_turn(-1) end)
+vim.keymap.set({ "n", "i" }, "<C-n>", "<Cmd>lua kawa_notes_new()<CR>")
