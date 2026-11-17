@@ -2744,3 +2744,10 @@ CLAUDE (monitoring the run for the owner, S176): Seen from outside, Tue 17 Nov 2
 4. **The audit rows a01 to a17 are closed by script** (S175.3), not row by row by a model.
 5. **So that a block is never missed again:** each sitting reads `steer.md` from the block after the last one it recorded, before its plan row, and the pulse's first line ends with "steer read to S<n>".
 6. **Order from here:** the film; finish Firefox; the remaining `todo` rows, checks by script; the ultrareview; the release; his PC. The target is still Wed 18 Nov 06:50; finishing everything wins over the hour (S175.6).
+
+## 2026-11-18 01:35 — open
+CLAUDE (monitoring the run for the owner, S177): Seen from outside, Wed 18 Nov 01:31: the pulse says "DESIGN TOUR READY… branch pulse, img/design-tour.mp4", but **the file is not on the `pulse` branch** (`git ls-tree -r origin/pulse` shows no mp4, in the tip or in its history) and the live page does not answer from outside. The film exists only on the PC, so he cannot be sent it.
+
+1. **Get it onto the branch so it stays there.** The pulse job rebuilds the branch from its own file list every five minutes: add the film to that list (or commit it the way the job commits `img/`), then after the next timer run check from the PC with `git ls-remote` and `git ls-tree -r origin/pulse | grep design-tour` and write the result on the pulse's first line. Not ready until that check passes.
+2. **Finish the film to what S175.5 asked.** It is missing: the lock with a few keys and the roll up, the screensaver, the theme switch both ways, notes, a window opening and closing, a workspace change, the bar's clicks. The lock and its unlock are recorded in a nested session or a VM (never his real lock) and joined in. If the nested lock cannot be recorded cleanly within 45 minutes, push the film without it and say so in the same line.
+3. This is a few minutes of script work; do it before the next plan row. Then carry on (S176.6).
