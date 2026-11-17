@@ -5,7 +5,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 00:05 Dubai
+# Round 29 pulse, Wed 18 Nov 00:10 Dubai
 
 Plan: 73 done, 1 now, 1 running, 63 todo
 
@@ -113,6 +113,7 @@ Plan: 73 done, 1 now, 1 running, 63 todo
 ## Last commits
 
 ```
+637c1dec Wed 00:05 g01: plan row running (VM unit), q02 now, ledger
 6fbb4f98 Wed 00:03 g01: a fresh install and this PC hold the same packages: 22 Server extras removed by setup and forbidden after; the two VM-only log lines into known-messages
 675e452c Tue 23:44 film: design tour recorded, plan and ledger
 8d75c656 Tue 23:25 s185: Firefox's Fedora desktop id org.mozilla.firefox.desktop; plan bookkeeping S176 (after->todo, film row, s140), ROUGH.md
@@ -127,7 +128,6 @@ db6fcb70 Tue 21:30 s179: test_browser and theme_parts tests for Firefox; regress
 bafe75e4 Tue 20:40 s117d: kawa-sharesound names Firefox; remaining Helium refs listed on the row
 243cec89 Tue 20:27 s117c: Spotify opens in Firefox, launcher fixtures; Helium test debt listed on the row
 70998b86 Tue 19:59 s117b: Widevine installer, its step, tests and VM line removed (Firefox needs none from us)
-97312f76 Tue 19:44 s117a: Firefox replaces Helium in the manifest, policy file, kawa-browser, theme entry, verify; rest of Helium refs listed on the row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
