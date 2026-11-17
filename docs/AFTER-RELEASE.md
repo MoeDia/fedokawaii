@@ -12,3 +12,4 @@ notes leave the tree).
 | The keep, simplify, remove table of every feature | S174.4 | rows s128, d05 |
 | The Claude Code and herdr lesson | S174.4 | row s149 |
 | The research on other projects' failures | S174.4 | row s145 |
+- the iris centre from a wallpaper side file (another wallpaper set: the circle starts mid-screen, design w6); the iris on the live desktop after his next login: frame check

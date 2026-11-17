@@ -2994,7 +2994,7 @@
  void
  startdrag(struct wl_listener *listener, void *data)
  {
-@@ -2879,38 +4626,2222 @@ tagmon(const Arg *arg)
+@@ -2879,38 +4626,2195 @@ tagmon(const Arg *arg)
  		setmon(sel, dirtomon(arg->i), 0);
  }
  
@@ -3324,20 +3324,22 @@
 +			warmhide(c, 1);
 +		else
 +			warmshow(c);
- 		return;
++		return;
 +	}
 +	/* not there: started, and shown as it maps — a press meanwhile undoes this one (an
 +	 * even number of presses leaves it away); started again if it never came (3 s) */
 +	if (!strcmp(warmpend.name, name) && warmage() < 3000) {
 +		warmpend.want = !warmpend.want;
-+		return;
+ 		return;
 +	}
 +	snprintf(warmpend.name, sizeof(warmpend.name), "%s", name);
 +	warmpend.want = 1;
 +	clock_gettime(CLOCK_MONOTONIC, &warmpend.at);
 +	spawn(&(Arg){.v = argv});
 +}
-+
+ 
+-	if (n > m->nmaster)
+-		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
 +static int
 +warmname(const char *s)
 +{
@@ -3541,9 +3543,7 @@
 +	return kind == AnimOpen ? anim_open_ms : kind == AnimUnroll ? anim_unroll_ms
 +			: kind == AnimSlide ? anim_slide_ms : anim_tag_ms;
 +}
- 
--	if (n > m->nmaster)
--		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
++
 +/* how far a window's animation is, t ms after its start: 0 … 1 */
 +static double
 +animprogress(int kind, double t)
@@ -4175,7 +4175,11 @@
 +		if (held) {                /* (the hold's end asks for the next frame itself) */
 +			c->animt0 += now - c->animlast;
 +			c->animlast = now;
-+			continue;
+ 			continue;
+-		if (i < m->nmaster) {
+-			resize(c, (struct wlr_box){.x = m->w.x, .y = m->w.y + my, .width = mw,
+-				.height = (m->w.height - my) / (MIN(n, m->nmaster) - i)}, 0);
+-			my += c->geom.height;
 +		}
 +		c->animlast = now;
 +		c->animp = animprogress(c->anim, now - c->animt0);
@@ -4194,11 +4198,7 @@
 +	}
 +	wl_list_for_each_safe(g, tmp, &ghosts, link) {
 +		if (g->mon != m)
- 			continue;
--		if (i < m->nmaster) {
--			resize(c, (struct wlr_box){.x = m->w.x, .y = m->w.y + my, .width = mw,
--				.height = (m->w.height - my) / (MIN(n, m->nmaster) - i)}, 0);
--			my += c->geom.height;
++			continue;
 +		if (held) {
 +			g->t0 += now - g->last;
 +			g->last = now;
@@ -4799,7 +4799,7 @@
 + * goes on over it (ghostlift); the drag icon, the lock and the saver lie above it. None at
 + * all with animations off, without GLES 2, locked, on a screen that is off: "covered" at
 + * once, the change seen as it is made */
-+#define WASH_RIM 0.035f   /* the wet rim: how far behind the front the ink still lies */
++#define WASH_RIM 0.0f   /* the wet rim: how far behind the front the ink still lies */
 +
 +/* the scene as it draws it, from node up, into pass: every node shown, bottom to top, at
 + * x, y in the picture (the screen's corner taken off) */
@@ -4821,53 +4821,26 @@
 +	}
 +}
 +
-+/* each cell's moment, 0 … 1: the nearest of five ink drops (one in the middle, four about
-+ * it, a moment later) — blooms that spread and meet, as ink dropped on wet paper — broken
-+ * up by a paper grain (value noise, three octaves), spread over the whole range so the
-+ * bleed goes on for all of its time. (kawa-saver's wash before it, the same field) */
++/* each cell's moment: its distance from the sun/moon's place (art pixel 226, 62 of 320 x 180,
++ * the same spot in both wallpapers), over the distance to the farthest corner: the new theme
++ * grows from there in a circle, stepped on the cell grid (the iris, design S173) */
 +static float *
-+washnoise(int gw, int gh, unsigned seed)
++washnoise(int gw, int gh, int cell)
 +{
-+	static const int cell[3] = { 48, 16, 6 };
-+	static const float amp[3] = { 0.55f, 0.30f, 0.15f };
-+	float *n = malloc((size_t)gw * (size_t)gh * sizeof(*n)), lo = 1e9f, hi = -1e9f;
-+	float cx = (gw - 1) / 2.0f, cy = (gh - 1) / 2.0f, rmax = sqrtf(cx * cx + cy * cy);
-+	float dx[5], dy[5];
-+	int x, y, k, d;
-+	size_t i;
++	float *n = malloc((size_t)gw * (size_t)gh * sizeof(*n));
++	float sx = (226.5f / 320.0f) * gw * cell, sy = (62.5f / 180.0f) * gh * cell, rmax = 0;
++	int x, y, k;
 +	if (!n)
 +		return NULL;
-+	for (d = 0; d < 5; d++) {
-+		dx[d] = d ? cx + (float)((int)((seed * 2654435761u + (unsigned)d * 40503u) % 1000u) - 500)
-+				/ 1000.0f * cx * 1.4f : cx;
-+		dy[d] = d ? cy + (float)((int)((seed * 97u + (unsigned)d * 2246822519u) % 1000u) - 500)
-+				/ 1000.0f * cy * 1.4f : cy;
++	for (k = 0; k < 4; k++) {
++		float ex = (k & 1 ? gw * cell : 0) - sx, ey = (k & 2 ? gh * cell : 0) - sy;
++		rmax = MAX(rmax, sqrtf(ex * ex + ey * ey));
 +	}
-+#define WASHHASH(a, b) ((float)((((unsigned)(a) * 73856093u) ^ ((unsigned)(b) * 19349663u) \
-+		^ (seed * 83492791u + (unsigned)k * 2654435761u)) % 1024u) / 1023.0f)
 +	for (y = 0; y < gh; y++)
 +		for (x = 0; x < gw; x++) {
-+			float v = 0, r = 9;
-+			for (k = 0; k < 3; k++) {
-+				int c = cell[k], ix = x / c, iy = y / c;
-+				float fx = (float)(x % c) / c, fy = (float)(y % c) / c;
-+				float a = WASHHASH(ix, iy), b = WASHHASH(ix + 1, iy);
-+				float e = WASHHASH(ix, iy + 1), f = WASHHASH(ix + 1, iy + 1);
-+				fx = fx * fx * (3 - 2 * fx), fy = fy * fy * (3 - 2 * fy);
-+				v += amp[k] * ((a * (1 - fx) + b * fx) * (1 - fy) + (e * (1 - fx) + f * fx) * fy);
-+			}
-+			for (d = 0; d < 5; d++) {
-+				float ex = x - dx[d], ey = (y - dy[d]) * 1.6f;
-+				float rr = sqrtf(ex * ex + ey * ey) / (rmax * 1.25f) + (d ? 0.08f : 0);
-+				r = rr < r ? rr : r;
-+			}
-+			v = 0.62f * r + 0.38f * v;
-+			n[(size_t)y * gw + x] = v;
-+			lo = v < lo ? v : lo, hi = v > hi ? v : hi;
++			float ex = (x + 0.5f) * cell - sx, ey = (y + 0.5f) * cell - sy;
++			n[(size_t)y * gw + x] = MIN(sqrtf(ex * ex + ey * ey) / rmax, 0.9999f);
 +		}
-+#undef WASHHASH
-+	for (i = 0; i < (size_t)gw * (size_t)gh; i++)
-+		n[i] = hi > lo ? (n[i] - lo) / (hi - lo) : 0;
 +	return n;
 +}
 +
@@ -4890,7 +4863,7 @@
 +		"  vec4 n = texture2D(noise, (floor(gl_FragCoord.xy / cell) + 0.5) / grid);\n"
 +		"  float v = (floor(n.r * 255.0 + 0.5) * 256.0 + floor(n.g * 255.0 + 0.5)) / 65535.0;\n"
 +		"  if (v >= p + rim) discard;\n"
-+		"  gl_FragColor = v < p ? vec4(0.0) : vec4(ink * 0.55, 0.55);\n"
++		"  gl_FragColor = vec4(0.0);\n"
 +		"}\n";
 +	if (!(washprog = glprogram(vs, fs))) {
 +		wlr_log(WLR_ERROR, "the wash's shader would not build: a switch is seen as it is made");
@@ -4927,7 +4900,7 @@
 +		return 0;
 +	w->cell = moncell(m);
 +	w->gw = (W + w->cell - 1) / w->cell, w->gh = (H + w->cell - 1) / w->cell;
-+	if (!(w->noise = washnoise(w->gw, w->gh, (unsigned)time(NULL) ^ (unsigned)getpid()))
++	if (!(w->noise = washnoise(w->gw, w->gh, w->cell))
 +			|| !(px = malloc((size_t)w->gw * (size_t)w->gh * 4)))
 +		goto fail;
 +	for (i = 0; i < (size_t)w->gw * (size_t)w->gh; i++) {
@@ -5235,7 +5208,7 @@
  }
  
  void
-@@ -2961,6 +6892,9 @@ void
+@@ -2961,6 +6865,9 @@ void
  unlocksession(struct wl_listener *listener, void *data)
  {
  	SessionLock *lock = wl_container_of(listener, lock, unlock);
@@ -5245,7 +5218,7 @@
  	destroylock(lock, 1);
  }
  
-@@ -2968,7 +6902,26 @@ void
+@@ -2968,7 +6875,26 @@ void
  unmaplayersurfacenotify(struct wl_listener *listener, void *data)
  {
  	LayerSurface *l = wl_container_of(listener, l, unmap);
@@ -5272,7 +5245,7 @@
  	l->mapped = 0;
  	wlr_scene_node_set_enabled(&l->scene->node, 0);
  	if (l == exclusive_focus)
-@@ -2977,6 +6930,14 @@ unmaplayersurfacenotify(struct wl_listen
+@@ -2977,6 +6903,14 @@ unmaplayersurfacenotify(struct wl_listen
  		arrangelayers(l->mon);
  	if (l->layer_surface->surface == seat->keyboard_state.focused_surface)
  		focusclient(focustop(selmon), 1);
@@ -5287,7 +5260,7 @@
  	motionnotify(0, NULL, 0, 0, 0, 0);
  }
  
-@@ -2985,12 +6946,27 @@ unmapnotify(struct wl_listener *listener
+@@ -2985,12 +6919,27 @@ unmapnotify(struct wl_listener *listener
  {
  	/* Called when the surface is unmapped, and should no longer be shown. */
  	Client *c = wl_container_of(listener, c, unmap);
@@ -5315,7 +5288,7 @@
  
  	if (client_is_unmanaged(c)) {
  		if (c == exclusive_focus) {
-@@ -3110,10 +7086,12 @@ updatemons(struct wl_listener *listener,
+@@ -3110,10 +7059,12 @@ updatemons(struct wl_listener *listener,
  	}
  
  	if (selmon && selmon->wlr_output->enabled) {
@@ -5328,7 +5301,7 @@
  		focusclient(focustop(selmon), 1);
  		if (selmon->lock_surface) {
  			client_notify_enter(selmon->lock_surface->surface,
-@@ -3168,13 +7146,74 @@ urgent(struct wl_listener *listener, voi
+@@ -3168,13 +7119,74 @@ urgent(struct wl_listener *listener, voi
  void
  view(const Arg *arg)
  {
@@ -5408,7 +5381,7 @@
  	printstatus();
  }
  
-@@ -3231,8 +7270,12 @@ xytonode(double x, double y, struct wlr_
+@@ -3231,8 +7243,12 @@ xytonode(double x, double y, struct wlr_
  					wlr_scene_buffer_from_node(node))->surface;
  	}
  
@@ -5422,7 +5395,7 @@
  }
  
  void
-@@ -3279,6 +7322,23 @@ activatex11(struct wl_listener *listener
+@@ -3279,6 +7295,23 @@ activatex11(struct wl_listener *listener
  		wlr_xwayland_surface_activate(c->surface.xwayland, 1);
  }
  
@@ -5446,7 +5419,7 @@
  void
  associatex11(struct wl_listener *listener, void *data)
  {
-@@ -3293,8 +7353,9 @@ configurex11(struct wl_listener *listene
+@@ -3293,8 +7326,9 @@ configurex11(struct wl_listener *listene
  {
  	Client *c = wl_container_of(listener, c, configure);
  	struct wlr_xwayland_surface_configure_event *event = data;
@@ -5457,7 +5430,7 @@
  		wlr_xwayland_surface_configure(c->surface.xwayland,
  				event->x, event->y, event->width, event->height);
  		return;
-@@ -3325,6 +7386,7 @@ createnotifyx11(struct wl_listener *list
+@@ -3325,6 +7359,7 @@ createnotifyx11(struct wl_listener *list
  	LISTEN(&xsurface->events.destroy, &c->destroy, destroynotify);
  	LISTEN(&xsurface->events.dissociate, &c->dissociate, dissociatex11);
  	LISTEN(&xsurface->events.request_activate, &c->activate, activatex11);

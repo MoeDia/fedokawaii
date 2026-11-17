@@ -235,8 +235,8 @@ grep -q '^+enum { LyrBg, LyrBottom, LyrTile, LyrFloat, LyrTop, LyrFS, LyrPopup, 
   && grep -q 'return c->isfullscreen ? LyrFS : ispopup(c) ? LyrPopup : c->isfloating ? LyrFloat : LyrTile;' <(added clientlayer) \
   && grep -q '|| c->scene->node.parent == layers\[LyrPopup\])' "$P" \
   && grep -q 'wlr_scene_node_reparent(&c->scene->node, layers\[clientlayer(c)\]);' "$P" && _ok || _no "the popup layer"
-case_ "the wash (a theme switch, a new wallpaper — kawa-wash): config.h 1200 ms, a cover never told to go goes after 3 s"
-grep -q '^static const unsigned int anim_wash_ms *= 1200;' "$CH" && grep -q '^static const unsigned int anim_wash_hold_ms *= 3000;' "$CH" \
+case_ "the wash (a theme switch, a new wallpaper — kawa-wash): config.h 700 ms, a cover never told to go goes after 3 s"
+grep -q '^static const unsigned int anim_wash_ms *= 700;' "$CH" && grep -q '^static const unsigned int anim_wash_hold_ms *= 3000;' "$CH" \
   && _ok || _no "anim_wash_ms, anim_wash_hold_ms"
 case_ "the wash's cover: each screen composed once, as the scene draws it, up to its own layer (LyrWash: over the desktop, under the drag icon, the lock and the saver) — what was going away lifted above it first (ghostlift) — then \"covered\" into the caller's fifo"
 grep -q '^+	LyrIMPopup, LyrWash, LyrWashOver, LyrBlock, LyrSaver, NUM_LAYERS }; ' "$P" \
@@ -250,12 +250,13 @@ w=$(sed -n '/^+washreply(/,/^+}/p' "$P")
 has "$w" 'strncmp(path, run, n) || path[n] != '"'"'/'"'"' || strstr(path, "/../")' "the answer only into the runtime folder"
 has "$w" 'O_WRONLY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW' "never blocking on a fifo no one reads"
 has "$w" 'S_ISFIFO(st.st_mode) && st.st_uid == getuid()' "a fifo of this user's"
-case_ "the bleed: five ink drops' moments, 16 bits a cell (moncell), spread over the whole range; one quad of a GLES 2 shader — cleared once its moment is past, the wet rim (55 % of dwl.colors' ink) just behind the front, the old picture elsewhere; smootherstep over anim_wash_ms, each frame drawn for its refresh"
-has "$(added washnoise)" 'n[i] = hi > lo ? (n[i] - lo) / (hi - lo) : 0;' "normalised: the bleed lasts all its time"
+case_ "the iris: each cell's moment is its distance from the sun/moon's place (art pixel 226, 62 of 320 x 180) over the farthest corner's, 16 bits a cell (moncell); one quad of a GLES 2 shader — cleared once its moment is past (a hard edge on the cell grid, no rim, no ink), the old picture elsewhere; smootherstep over anim_wash_ms, each frame drawn for its refresh"
+has "$(added washnoise)" 'n[(size_t)y * gw + x] = MIN(sqrtf(ex * ex + ey * ey) / rmax, 0.9999f);' "the distance from the sun, normalised"
+has "$(added washnoise)" 'float sx = (226.5f / 320.0f) * gw * cell, sy = (62.5f / 180.0f) * gh * cell, rmax = 0;' "the sun's place"
 has "$(added washcover)" 'px[i] = 0xff000000u | (v & 0xff) << 8 | v >> 8;'
 has "$(added washcover)" 'wlr_texture_from_pixels(drw, DRM_FORMAT_ABGR8888,'
 f=$(sed -n '/^+washinit(/,/^+}/p' "$P")
-has "$f" 'if (v >= p + rim) discard;'; has "$f" 'gl_FragColor = v < p ? vec4(0.0) : vec4(ink * 0.55, 0.55);'
+has "$f" 'if (v >= p + rim) discard;'; has "$f" 'gl_FragColor = vec4(0.0);'
 has "$(added washframe)" 't = t * t * t * (t * (t * 6 - 15) + 10);' "smootherstep"
 has "$(added washframe)" 'p = (float)(t * (1.0 + 2 * WASH_RIM) - WASH_RIM);'
 has "$(added animframe)" 'left |= washframe(m, now, held);' "driven by the screen's frames, held with the rest"

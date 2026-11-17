@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # kawa-wash — the one transition of a theme switch or a new wallpaper, drawn by dwl itself
 # (dwl.patch: the wash; docs/design-system.md §11): the screen as it is laid over everything,
-# the change made under it, then five drops of the new mood's darkest ink land on the old
-# picture and bleed it away along a paper grain, in the wallpapers' 3 px pixels, over 1.2 s —
-# the pointer taking the new theme the moment the ink reaches it. Clicks go through it all.
+# the change made under it, then the new theme grows in a circle from the sun or moon over the old
+# picture, a hard edge on the wallpapers pixel grid, over 0.7 s —
+# the pointer taking the new theme the moment the circle reaches it. Clicks go through it all.
 #
 #   kawa-wash cover   lay it (returns once it is on, 1 s at most: a change is never held up)
 #   kawa-wash go      wash it off (the change is made)
