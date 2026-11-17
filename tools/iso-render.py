@@ -94,6 +94,15 @@ class Shown(console.Screen):
         super().__init__(tty=os.ttyname(slave), keys=False)
         self.shown, self.script = True, list(script)
 
+    def write(self, s):
+        # (read as it is written: a page that draws more than a pty holds between two keys — the form's first
+        # picture with the crest of 17 Nov 2026 — would wait for ever on a reader that reads only at a shot)
+        data = s.encode("utf-8")
+        while data:
+            n = os.write(self.fd, data[:1024])
+            data = data[n:]
+            drain()
+
     def key(self, timeout=None):
         if not self.script:
             raise Stop("end of the script")

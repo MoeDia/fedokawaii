@@ -372,7 +372,7 @@ cw, ch = 14, 28
 left = (im.width // cw - 73) // 2
 def cells(row):
     return [c for c in range(left + 16, left + 40) if any(red(im.getpixel((c * cw + x, row * ch + y))) for x in range(cw) for y in range(ch))]
-rows = [r for r in range(im.height // ch) if len(cells(r)) >= 6]
+rows = [r for r in range(im.height // ch) if len(cells(r)) >= 6][-2:]   # (the last two: the crest over the form is the accent's too)
 assert [len(cells(r)) for r in rows] == [8, 6], [len(cells(r)) for r in rows]
 caret = [y for x in range(cw) for y in range(ch) if im.getpixel(((left + 22) * cw + x, rows[1] * ch + y)) != im.getpixel(((left + 22) * cw, rows[1] * ch))]
 assert (min(caret), max(caret)) == (4, 23), caret  # (as tall as a fire: the capitals' rows 2-11, doubled)
