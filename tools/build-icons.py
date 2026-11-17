@@ -17,6 +17,8 @@ Outputs (all committed, so a normal install needs neither Python nor fontTools):
         drawing its capital — and its signs (art/icons-bar.txt, 9 × 9, a capital's height), each sign at the
         bar twin of the icon it is named after, or at a place of its own (the design he approved, S166,
         refined S171)
+    configs/home/.local/share/fonts/SumiFace.ttf        "Sumi Face": the same face and signs with its small
+        letters their own: the menus', notices' and labels' (capitals on the bar, small letters in menus)
 
 The font copies Sumi UI's grid: 1400 units per em, 100 units per pixel, so at 14 px (or 28,
 42…) every pixel of the drawing lands on exactly one screen pixel.
@@ -53,6 +55,7 @@ BAR_SRC = ROOT / "art" / "icons-bar.txt"
 FACE = ROOT / "art" / "face.txt"
 FACE_ROWS, FACE_UP = 12, 9        # the face's rows: 9 up from the baseline (capitals, ascenders), 3 under
 BAR_TTF = ROOT / "configs/home/.local/share/fonts/SumiBar.ttf"
+FACE_TTF = ROOT / "configs/home/.local/share/fonts/SumiFace.ttf"   # the same face and signs, every letter its own: the menus'
 BAR_UPM, BAR_ASC, BAR_DESC = 1200, 900, -300      # the face's 12 px em, its line: 9 up, 3 down
 BAR_MIDDLE = 5                    # a sign's middle over the baseline: a 9-row sign on the capitals' 9 rows
 BAR_SPACE = 8                     # a space on the bar, in pixels: a character's advance
@@ -339,8 +342,8 @@ def twins(icons):
                     for k, ic in enumerate(icons) if not ic["name"].startswith("gap")] + fixed + key_cells()
 
 
-def bar_face():
-    """art/face.txt as the bar sets it: @character, then its rows — each letter as wide as drawn and a pixel of
+def bar_face(small=False):
+    """art/face.txt as the bar sets it (small: as the menus do, every letter its own): @character, then its rows — each letter as wide as drawn and a pixel of
     air after it; capitals, digits and signs, a small letter drawing its capital"""
     out, cur = [], None
     for n, line in enumerate(FACE.read_text(encoding="utf-8").splitlines(), 1):
@@ -356,13 +359,14 @@ def bar_face():
             sys.exit(f"face.txt:{ic['line']}: {chr(ic['code'])} is not {FACE_ROWS} rows of one width")
         ic["w"], ic["h"] = len(ic["rows"][0]), len(ic["rows"])
         ic["adv"] = ic["w"] + 1
+    if small:
+        return out
     out = [ic for ic in out if not chr(ic["code"]).islower()]
-    small = [{**ic, "name": ic["name"] + "s", "code": ord(chr(ic["code"]).lower())}
-             for ic in out if chr(ic["code"]).isupper()]
-    return out + small
+    return out + [{**ic, "name": ic["name"] + "s", "code": ord(chr(ic["code"]).lower())}
+                  for ic in out if chr(ic["code"]).isupper()]
 
 
-def bar_icons(icons):
+def bar_icons(icons, small=False):
     """art/icons-bar.txt's drawings, each as wide as drawn (no air added, none taken): at the bar twin's place
     of the icon it is named after, or, the bar's own (no icon of that name), at BAR_OWN + its place among those
     (appended: one more moves no other); then the bar's letters and the two gaps"""
@@ -375,7 +379,7 @@ def bar_icons(icons):
         else:
             out.append({**ic, "code": BAR_OWN + own, "own": True})
             own += 1
-    return out + bar_face() + [{**place[g]} for g in ("gap", "gap1")]
+    return out + bar_face(small) + [{**place[g]} for g in ("gap", "gap1")]
 
 
 def main():
@@ -387,6 +391,7 @@ def main():
     build(icons, TERM_TTF, "Sumi Icons Term", TERM_RAISE, TERM_CELL, TERM_UPM, TERM_ASC, TERM_DESC)
     bar = bar_icons(icons)
     build(bar, BAR_TTF, "Sumi Bar", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE, space=BAR_SPACE)
+    build(bar_icons(icons, small=True), FACE_TTF, "Sumi Face", upm=BAR_UPM, asc=BAR_ASC, desc=BAR_DESC, middle=BAR_MIDDLE, space=BAR_SPACE)
     write_sh(icons, [ic for ic in bar if ic.get("own")])
     print(f"{len(icons)} icons → {TTF.relative_to(ROOT)}, {TERM_TTF.relative_to(ROOT)}, {SH.relative_to(ROOT)}; "
           f"{len(bar)} → {BAR_TTF.relative_to(ROOT)}")
