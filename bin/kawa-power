@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# kawa-power — Super+Shift+E (or "power" in quick settings): lock, sleep, log out, restart,
-# shut down. A dialog of its own, the desktop dimmed behind it (docs/design-system.md §4): five seal
-# tiles in a row, the word under each, the one under the cursor inked; restart and shut down ask for a
-# second press, in the foot's place, never an accidental power-off. Its foot: how long the machine has
-# been up. Esc cancels (--help: this text).
+# kawa-power — Super+Shift+E: lock, sleep / restart, shut down. A menu of its own in the family
+# (docs/design-system.md §3; the design of 17 Nov 2026): a row each, the one under the cursor on its band;
+# restart and shut down ask for a second press, in their own row, never an accidental power-off.
+# Esc cancels (--help: this text). Log out: Super+Ctrl+Shift+Q.
 #   kawa-power         the menu
 #   kawa-power sleep   locked, then asleep, with no menu (a keyboard's Sleep key)
 # A choice the system refuses (another user logged in, something inhibiting it, no password
@@ -40,28 +39,22 @@ case ${1:-} in
   -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
   *) echo "usage: kawa-power [sleep]" >&2; exit 2 ;;
 esac
-# the dialog (kawa-menu, the panel's line format: docs/design-system.md): a seal a choice, how long the
-# machine has been up in its foot — "up 03h 07m", "up 04d 03h", "up 15w 02d"; it opens on lock
-read -r up _ </proc/uptime; up=${up%.*}
-h=$((up / 3600)) d=$((up / 86400))
-if ((h < 24)); then printf -v t 'up %02dh %02dm' "$h" $((up / 60 % 60))
-elif ((d < 100)); then printf -v t 'up %02dd %02dh' "$d" $((h % 24))
-else w=$((d / 7)) r=$((d % 7)); ((w > 99)) && w=99 r=6        # (as far as it can count)
-     printf -v t 'up %02dw %02dd' "$w" "$r"; fi
+# the menu (kawa-menu --family, the panel's line format: v9-spec 4, S171): lock, sleep / restart, shut down —
+# a row each with its sign and its own letter, two groups; restart and shut down say "again to …" at the
+# first press and do it at the second. It opens on lock. No dim behind it, no foot. (Log out is not here:
+# its key, Super+Ctrl+Shift+Q.)
 rows=()
 line() { local IFS=$'\t'; rows+=("$*"); }
-line seal @t-lock lock "" l
-line seal @t-sleep sleep "" s
-line seal @t-logout "log out" "" o
-line seal @t-restart restart "press again to restart" r
-line seal @t-off "shut down" "press again to shut down" d
-line foot "$t"
+line row "$ICON_SIGN_LOCK_BAR" lock "" "" l
+line row "$ICON_SIGN_NIGHT_BAR" sleep "" "" s
+line ""
+line row "$ICON_SIGN_RESTART_BAR" restart "" "" r "again to restart"
+line row "$ICON_SIGN_POWER_BAR" "shut down" "" "" d "again to shut down"
 
-i=$(printf '%s\n' "${rows[@]}" | kawa-menu --index --dim) || exit 0
+i=$(printf '%s\n' "${rows[@]}" | kawa-menu --index --family) || exit 0
 case $i in
   0) exec kawa-lock --sleep ;;                     # (still locked 90 s later: sleep)
   1) sleep_now ;;
-  2) exec pkill -xu "$UID" dwl ;;
   3) act restart reboot ;;
   4) act "shut down" poweroff ;;
 esac

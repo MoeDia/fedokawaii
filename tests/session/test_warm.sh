@@ -39,8 +39,10 @@ grep -q '"%s/dwl-warm"' "$P" && _ok || _no "no dwl-warm fifo"
 grep -q 'O_RDWR | O_NONBLOCK | O_CLOEXEC' "$P" && _ok || _no "not held open read-write"
 f=$(sed -n '/^+warmcmd(/,/^+}/p' "$P"); has "$f" '"toggle "'; has "$f" '"hide "'
 has "$(sed -n '/^+warmname(/,/^+}/p' "$P")" '"abcdefghijklmnopqrstuvwxyz0123456789-"'
-case_ "config.h: Super+N, Super+V and Super+U are warm toggles"
-for kn in n:notes v:clip u:system; do
+case_ "config.h: Super+N and Super+V are warm toggles; Super+U opens the system's menu (kawa-system), which shows the warm system screen"
+grep -Eq '\{ MODKEY, +XKB_KEY_u, +spawn, +SHCMD\("kawa-system"\) \}' "$CH" && _ok || _no "Super+U is not kawa-system"
+has "$(cat "$REPO/bin/kawa-system")" "exec kawa-warm system"
+for kn in n:notes v:clip; do
   grep -Eq "\{ MODKEY, +XKB_KEY_${kn%%:*}, +warm, +\{\.v = \"${kn#*:}\"\} \}" "$CH" && _ok || _no "Super+${kn%%:*} is not warm ${kn#*:}"
 done
 

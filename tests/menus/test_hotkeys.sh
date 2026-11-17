@@ -20,8 +20,8 @@ CH=$REPO/src/dwl/config.h
 # a panel menu), launcher, picker, warm (a warm window: dwl's warm toggle)
 declare -A TOGGLE=(
   [Super+x]=panel [Super+a]=panel [Super+c]=panel [Super+slash]=panel [Super+Shift+e]=panel
-  [Super+Shift+u]=panel [Super+d]=panel [Super+space]=launcher
-  [Super+r]=float [Super+w]=float [Super+v]=warm [Super+n]=warm [Super+u]=warm
+  [Super+Shift+u]=panel [Super+d]=panel [Super+space]=launcher [Super+u]=panel
+  [Super+r]=float [Super+w]=float [Super+v]=warm [Super+n]=warm
   [Print]=picker [Super+Print]=picker [Super+Shift+Print]=picker
   [Super+Shift+s]=picker [Super+Shift+a]=picker [Super+Shift+x]=picker
 )
@@ -65,7 +65,7 @@ while IFS=$'\t' read -r f k c; do
   [[ $HELD == *" $k "* ]] && _no "$k should repeat while held, but is $f"
 done < <(bindings)
 ((n > 30)) && _ok || _no "only $n bindings read from config.h"
-case_ "the warm keys (Super+N, Super+V, Super+U): dwl's warm toggle, each on a window kawa-warm knows"
+case_ "the warm keys (Super+N, Super+V): dwl's warm toggle, each on a window kawa-warm knows (Super+U: a menu of the panel's, kawa-system)"
 sandbox; w=""
 while IFS=$'\t' read -r f k c; do
   [[ $f == warm ]] || { [[ ${TOGGLE[$k]:-} == warm ]] && _no "$k is $f ($c), not warm"; continue; }
@@ -73,7 +73,7 @@ while IFS=$'\t' read -r f k c; do
   [[ ${TOGGLE[$k]:-} == warm ]] || _no "$k is warm here but not in TOGGLE"
   XDG_RUNTIME_DIR=$TMP kawa-warm "$c" 2>/dev/null; [[ $? == 1 ]] && _ok || _no "kawa-warm does not know \"$c\" ($k)"
 done < <(bindings)
-eq "$w" "Super+v:clip Super+n:notes Super+u:system "
+eq "$w" "Super+v:clip Super+n:notes "
 
 # ── the stand-ins ─────────────────────────────────────────────────────────────────────────
 setup() {

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# tests/menus/test_system.sh — kawa-system (Super+U): the menu's lines (the panel's format, in the
+# family) and what each choice starts (the system's screen, the lessons, typing, chess and the play
+# world are stand-ins).
+. "$(dirname "$0")/../lib/harness.sh"
+. "$(dirname "$0")/lib.sh"
+
+setup() {
+  menus_sandbox
+  stub fedokawaii; stub kawa-warm; stub kawa-term; stub kawa-chess; stub kawa-asobi
+}
+. "$REPO/configs/home/.config/fedokawaii/icons.sh"
+T=$'\t'
+
+case_ "the menu, in the family (v9-spec 4, S154.5: few choices): update, undo last update / learn, typing, chess, play — a row each with its sign and its own letter, two groups; nothing about power; centred"
+setup; answer esc; rc 0 kawa-system
+eq "$(fz_rows | tr '\n' '|')" "row$T$ICON_SIGN_UPDATE_BAR${T}update$T$T${T}u|row$T$ICON_SIGN_UNDO_BAR${T}undo last update$T$T${T}n||row$T$ICON_SIGN_LEARN_BAR${T}learn$T$T${T}l|row$T$ICON_SIGN_TYPING_BAR${T}typing$T$T${T}t|row$T$ICON_SIGN_CHESS_BAR${T}chess$T$T${T}c|row$T$ICON_SIGN_PLAY_BAR${T}play$T$T${T}p|"
+eq "$(fz_arg family)" set "in the family"; eq "$(fz_arg index)" set; eq "$(fz_arg drop)" "" "centred"; eq "$(fz_arg dim)" ""
+lacks "$(fz_rows)" "power"; lacks "$(fz_rows)" "shut"
+not_called '^(fedokawaii|kawa-warm|kawa-term|kawa-chess|kawa-asobi)' "(Esc: nothing started)"
+case_ "no two rows share a letter, none is the cursor's (h j k l … but learn's own l: a menu's letters choose)"
+eq "$(fz_rows | cut -f6 | grep . | sort | uniq -d)" ""
+case_ "a name fits its row (22 letters of the face from the label's column to the controls' edge)"
+while IFS=$T read -r _ _ name _; do ((${#name} <= 22)) && _ok || _no "$name"; done < <(fz_rows | grep .)
+
+act() { setup; answer "pick $1"; kawa-system; }
+case_ "update: the system's screen on its update page — its other pages still a Tab away (nothing lost: S167.4)"
+act update; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --tab update|kawa-warm system|"
+case_ "undo last update: the same screen on its snapshots"
+act "undo last update"; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --tab snapshots|kawa-warm system|"
+has "$(sed -n '/^SECTIONS=/p' "$REPO/configs/setup/fedokawaii")" "update"; has "$(sed -n '/^SECTIONS=/p' "$REPO/configs/setup/fedokawaii")" "snapshots" "the two pages are the screen's own"
+case_ "learn, typing, chess, play: each as its launcher entry starts it"
+act learn; called '^kawa-term --app kawa-learn lessons kawa-learn$'
+act typing; called '^kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing$'
+act chess; called '^kawa-chess --window$'
+act play; called '^kawa-asobi --window$'
+for e in learn:'--app kawa-learn lessons' typing:'--float --once typing --dialog typing 80x39 --' chess:'kawa-chess --window' asobi:'kawa-asobi --window'; do
+  has "$(grep '^Exec=' "$REPO/configs/home/.local/share/applications/kawa-${e%%:*}.desktop")" "${e#*:}" "${e%%:*}: the entry's own command"
+done
+case_ "--help: what it is, exit 0; anything else: exit 2, no menu"
+setup; has "$(kawa-system --help)" "update, undo last update / learn, typing, chess,"; rc 0 kawa-system --help
+rc 2 kawa-system now; eq "$(fz_n)" 0
+
+done_

@@ -823,11 +823,12 @@ class Menu:
 
     def __init__(self, lines, drop=False, title="", width=0, lines_shown=0, select=None,
                  prompt=None, index=False, stay=False, password=False, middle=False, fuzzy=False,
-                 ghost="", caps=False, dim=False):
+                 ghost="", caps=False, dim=False, family=False):
         self.lines = [parse_line(i, ln) for i, ln in enumerate(lines)]
         self.ghost = ghost        # (the field's words while nothing is typed, faint)
         self.caps = caps          # (each row's name is a key: drawn as keycaps, §4)
         self.dim = dim            # (the desktop dimmed behind it: a dialog of its own)
+        self.family = family      # (drawn in the family, v9-spec 4: Super+U, power — layout_family)
         self.stay = stay          # (its keys answer and keep it on screen: the next page in place)
         self.drop, self.title, self.width, self.shown = drop, title, width, lines_shown
         self.middle = middle      # (dropped from the bar's middle: the date's place)
@@ -1032,6 +1033,25 @@ def ranked(m, lines):
     for _, _, p, rows in sorted(groups.values(), key=lambda g: (-g[0], g[1])):
         out += ([p] if p is not None else []) + [ln for _, _, ln in sorted(rows)]
     return out
+
+
+def layout_family(m):
+    """A menu in the family (v9-spec 4: Super+U, power): its rows 24 apart in a box 256 wide, an empty line the
+    8 px between two groups, 20 px of the panel above the first row and under the last. A row: its sign (a
+    character of the face's own), its name, its words (quiet, at its right end), its own key; a seventh field:
+    what it says in its name's place at the first press — it asks a second (restart, shut down)."""
+    y, items, r, gap = FAM_PAD, [], 0, False
+    for i, kind, f in m.lines:
+        if kind == "blank":
+            gap = bool(items)
+        elif kind in ("row", "on"):
+            y += FAM_GROUP if gap else 0
+            gap = False
+            items.append(Item(str(i), "row", FAM_X, y, FAM_BAND_W, FAM_H, r, fam=True, glyph=f[0], name=fld(f, 1),
+                              value=fld(f, 3), accel=fld(f, 4), confirm=fld(f, 5), lit=kind == "on"))
+            y += ROW
+            r += 1
+    return Layout(items, (FAM_X, FAM_PAD), [], (FAM_W, y - (ROW - FAM_H) + FAM_PAD), [], [], [])
 
 
 def layout_menu(m):
@@ -1349,6 +1369,8 @@ def layout(s, mode="quick"):
         return layout_calc(s)
     if mode == "menu" and isinstance(s, Launcher):
         return layout_launcher(s)
+    if mode == "menu" and s.family:
+        return layout_family(s)
     return {"quick": layout_quick, "sound": layout_sound, "brightness": layout_brightness,
             "menu": layout_menu}[mode](s)
 
@@ -2099,8 +2121,8 @@ class Panel:
         # (a row's own key, a footer's: at once; with Ctrl, Alt or Super held it is some other key)
         hit = None if mods else next((i for i in self.items if i.accel and name in i.accel.split("|")), None)
         if hit:
-            if hit.kind == "seal":                # (a seal's letter: the cursor goes to it — one seal lit, never two)
-                self.focus = hit.key
+            if hit.kind == "seal" or hit.confirm:   # (a seal's letter, a row's that asks: the cursor goes to it — the
+                self.focus = hit.key              # one asked is the one lit, and Enter is its second press, no other row's)
             self.activate(hit.key)
             return
         if self.view and not self.items:
@@ -2556,14 +2578,14 @@ def ask(line):
 
 def menu_args(args):
     """A menu's options (kawa-menu's, as it passes them) → the request's, or None (wrong use):
-    --drop, --middle, --index, --stay, --password, --fuzzy, --caps, --dim, --title TEXT, --width N,
+    --drop, --middle, --index, --stay, --password, --fuzzy, --caps, --dim, --family, --title TEXT, --width N,
     --lines N, --select N, --prompt TEXT, --ghost TEXT."""
     req = {"drop": False, "middle": False, "index": False, "stay": False, "password": False, "fuzzy": False,
-           "caps": False, "dim": False, "title": "", "width": 0, "lines": 0, "select": None, "prompt": None, "ghost": ""}
+           "caps": False, "dim": False, "family": False, "title": "", "width": 0, "lines": 0, "select": None, "prompt": None, "ghost": ""}
     i = 0
     while i < len(args):
         a = args[i]
-        if a in ("--drop", "--middle", "--index", "--stay", "--password", "--fuzzy", "--caps", "--dim"):
+        if a in ("--drop", "--middle", "--index", "--stay", "--password", "--fuzzy", "--caps", "--dim", "--family"):
             req[a[2:]] = True
             i += 1
             continue
@@ -2594,7 +2616,7 @@ def menu_request(text):
     return lines[0], Menu(lines[2 + n:], drop=req["drop"], title=req["title"], width=req["width"],
                           lines_shown=req["lines"], select=req["select"], prompt=req["prompt"],
                           index=req["index"], stay=req["stay"], password=req["password"],
-                          middle=req["middle"], fuzzy=req["fuzzy"], ghost=req["ghost"], caps=req["caps"], dim=req["dim"])
+                          middle=req["middle"], fuzzy=req["fuzzy"], ghost=req["ghost"], caps=req["caps"], dim=req["dim"], family=req["family"])
 
 
 # ── on screen ─────────────────────────────────────────────────────────────────────────────
@@ -3832,10 +3854,15 @@ def main(argv):
                 box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")
         ty = it.y + 6
         ink = lk["label"] if focused else "faint" if it.absent and it.kind != "meter" else "text"
-        sign = ic.get(it.glyph, "") if it.glyph else ""
+        # (its sign: icons.sh's by name — quick settings' — or the character itself, a menu's)
+        sign = (ic.get(it.glyph) or (it.glyph if len(it.glyph) == 1 else "")) if it.glyph else ""
         if sign:
             glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)
-        text(cr, FAM_LABEL, ty, it.name, ink)
+        # (a row that asks a second press: at the first its question in its name's place)
+        asking = it.confirm and panel.armed == it.key
+        text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)
+        if asking:
+            return
         right = FAM_END
         if it.kind == "meter":
             pct = percent(it.value)

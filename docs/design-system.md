@@ -211,7 +211,7 @@ a screen drawn in characters lays its columns on 10 px and its rows on 20 px. Th
 on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance in "Sumi Face" (`art/face.txt`,
 12 px em: capitals 9 tall) — and 24 px a row. What the face lacks (·, —, kana, an accented letter) is drawn in
 Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
-**The family** (quick settings; Super+U, power and the launcher follow): a box 256 wide, no heading, no rule;
+**The family** (quick settings, Super+U and power; the launcher follows): a box 256 wide, no heading, no rule;
 rows 24 apart, the selected one a band 21 tall from x 16 to the box's width less 17, the one pointer (5 × 9)
 centred on x 24, a row's sign (9 × 9) on x 40, its label from x 56, its control ending 24 px from the right —
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
@@ -334,14 +334,13 @@ function lost).
 - **The sound panel**: sound — the level as quick settings has it, mute and the mixer as rows with their keys (m, x) ·
   output and input — a row a device under its own short name and picture (a screen, a jack, headphones, a microphone),
   the one in use with the hanko's dot · at the input's foot mute microphone and test mic (n, t).
-- **Dialog** (the power menu, Super+Shift+E): centred on the screen, the desktop dimmed 40 % behind it (Wada's Black, a window
-  of its own, no key, no click). Five seal tiles in a row (lock, sleep, log out, restart, shut down), their pictures carved
-  at 40 × 40 in 2 px strokes, the word under each and its key's keycap under the word (l s o r d, `muted`; `text`
-  on the tile under the cursor). Under the cursor a tile is inked (`accent`, its picture carved out in
-  `text_on_accent`); blank else (`key` paper in a 2 px `edge2` rim, its corners stepped, its picture `muted`); both chipped
-  by one hand. Its foot: how long the machine has been up, `muted`, centred. What cannot be undone asks twice: the first
-  press lights the seal (`accent_hi`) and says "press again to shut down" in the foot's place, `strong`; moving away takes
-  it back; a held key's repeat or a double click (under 350 ms) is no second press.
+- **Power** (Super+Shift+E) and **Super+U** are menus of the family (§3; `kawa-menu --family`), centred on the
+  screen, nothing dimmed behind them. Power: lock, sleep / restart, shut down, each with its sign and its own
+  letter (l s r d); what cannot be undone asks twice — the first press (Enter, a click or its letter, which
+  takes the cursor to it) says "again to shut down" in the row's own place; moving away takes it back; a held
+  key's repeat or a double click (under 350 ms) is no second press. Log out is its own key (Super+Ctrl+Shift+Q).
+  Super+U: update, undo last update / learn, typing, chess, play (u n l t c p); update and undo open the
+  system's screen on that page, its other pages a Tab away.
 - **The calendar**: the month's flower in the heading (the twelve of the hanafuda: pine, plum, cherry, wisteria, iris,
   peony, bush clover, pampas under the moon, chrysanthemum, maple, willow, paulownia), the week it is at the heading's
   end. Sunday in `accent_text`, Saturday in `ai` (indigo), as a Japanese calendar has them; today a filled seal, the row's

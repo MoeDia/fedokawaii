@@ -857,7 +857,7 @@ has "$d" 'box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_e
 eq "$(py 'print([min(j, 8 - j) + 1 for j in range(9)], kp.FAM_POINTER - 2, kp.FAM_POINTER - 2 + 5 - 1)')" "[1, 2, 3, 4, 5, 4, 3, 2, 1] 22 26" "… 5 × 9, centred on x 24"
 has "$d" 'ty = it.y + 6'
 has "$d" 'glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)' "the sign: its ink centred in the 9 px from x 36"
-has "$d" 'text(cr, FAM_LABEL, ty, it.name, ink)'
+has "$d" 'text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)' "its name from x 56 — at the first press of a row that asks, its question there"
 eq "$(py 'i = row("night"); a, b = kp.look(i, True, False), kp.look(i, True, False, True); print(a["label"], a["glyph"], b["label"], b["glyph"])')" "text_on_select text_on_select strong strong" "the selected ink (look's); held down by the pointer: strong"
 has "$d" 'box(cr, sx + i * PIP_PITCH, ty, PIP_W, PIP_H, "muted" if it.muted else "text")'
 has "$d" 'box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, "faint")' "an empty pip: one dot"
@@ -1546,5 +1546,22 @@ has "$P_" 'LEVEL_MARK = os.path.join(RUN, "kawa-level.shown")'
 case_ "S60.3: panel.conf of every size and shape (missing, a folder, unreadable, 4 MB, noise, not UTF-8, odd lengths, other digits) — colours() never raises, takes only NAME=rrggbb[aa]"
 out=$(python3 -B -I "$(dirname "$0")/panel_conf_fuzz.py" "$REPO/bin/kawa-panel" "$P" "$TMP/pconf" --rounds 300 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
 has "$P_" 'pal.update(colours(os.path.join(CURRENT, "panel.conf")))'
+
+# ── a menu in the family (kawa-menu --family: Super+U, power) ─────────────────────────────────────────────
+case_ "a menu in the family (v9-spec 4): its rows 24 apart at x 16, 223 wide and 21 tall, an empty line the 8 px between two groups, 20 px above the first and under the last, the box 256 wide; a row's sign the character itself, its own letter, what it asks"
+F='["row\tA\tlock\t\t\tl", "row\tB\tsleep\t\t\ts", "", "row\tC\trestart\t\t\tr\tagain to restart", "row\tD\tshut down\t\t\td\tagain to shut down"]'
+eq "$(py "lay = kp.layout(kp.Menu($F, index=True, family=True), 'menu'); print([(i.key, i.kind, i.x, i.y, i.w, i.h, i.row, i.fam, i.glyph, i.accel, i.confirm) for i in lay.items]); print(lay.size, lay.marks, lay.heads)")" \
+  "$(printf '%s\n' "[('0', 'row', 16, 20, 223, 21, 0, True, 'A', 'l', ''), ('1', 'row', 16, 44, 223, 21, 1, True, 'B', 's', ''), ('3', 'row', 16, 76, 223, 21, 2, True, 'C', 'r', 'again to restart'), ('4', 'row', 16, 100, 223, 21, 3, True, 'D', 'd', 'again to shut down')]" "(256, 141) [] []")" \
+  "four rows in two groups: 20 + 2 × 24 + 8 + 2 × 24 − 3 + 20 = 141"
+eq "$(py "print(kp.menu_args(['--family', '--index'])['family'], kp.menu_args(['--index'])['family'], kp.layout(kp.Menu($F, index=True), 'menu').size[0] != 256)")" "True False True" "--family asks for it; without it the menu as before"
+eq "$(py "lay = kp.layout_family(kp.Menu(['', 'row\tA\tone', '', '', 'row\tB\ttwo', ''], family=True)); print([(i.key, i.y) for i in lay.items], lay.size)")" "[('1', 20), ('4', 52)] (256, 93)" "empty lines before the first row and after the last, or two running: one gap, no more"
+case_ "… a row that asks (restart, shut down): the first press only asks, in its own row; a second, 350 ms on or later, does it; moving away takes it back; Esc: nothing"
+A="fresh(); r = []; p.request('menu x', kp.Menu($F, index=True, family=True), lambda rc, t: r.append((rc, t)))"
+eq "$(py "$A; p.key('d', 'd'); p.key_up(); print(p.focus, p.armed, r, p.visible); u.t += 0.2; p.key('d', 'd'); p.key_up(); print(r, p.visible); u.t += 0.4; p.key('d', 'd'); print(r, p.visible)")" \
+  "$(printf '%s\n' "4 4 [] True" "[] True" "[(0, '4')] False")" "its letter: asked; again at once: nothing; 400 ms after the last: done"
+eq "$(py "$A; p.key('d', 'd'); p.key_up(); p.key('Up'); print(p.focus, p.armed); u.t += 1; p.key('Return'); print(p.armed, r, p.visible)")" \
+  "$(printf '%s\n' "3 None" "3 [] True")" "moved to restart: shut down no longer asked; Enter there: restart asks in its turn"
+eq "$(py "$A; p.key('l', 'l'); print(r, p.visible)")" "[(0, '0')] False" "a row that asks nothing: at once"
+eq "$(py "$A; p.key('d', 'd'); p.key_up(); u.t += 1; p.key('Escape'); print(r, p.visible)")" "[(1, '')] False" "Esc after the first press: dismissed, nothing done"
 
 done_

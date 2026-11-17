@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # tests/menus/test_power.sh — kawa-power: each choice (systemctl, loginctl and the lock are
-# stand-ins), a choice the system refuses, the uptime in its title at the edges of each form
-# (/proc/uptime replaced in a namespace of its own), and the menu's lines (the panel's format).
+# stand-ins), a choice the system refuses, and the menu's lines (the panel's format, in the family).
 . "$(dirname "$0")/../lib/harness.sh"
 . "$(dirname "$0")/lib.sh"
 
@@ -9,25 +8,22 @@ setup() {
   menus_sandbox
   stub systemctl; stub loginctl; stub kawa-lock; stub pkill; stub logger; stub wlopm
 }
-power() {   # power [SECONDS] — kawa-power, the machine up for SECONDS (default: as it is)
-  if [[ -n ${1:-} ]] && ((NS)); then
-    printf '%s.37 1234.56\n' "$1" >"$TMP/uptime"
-    ns "mount --bind '$TMP/uptime' /proc/uptime" kawa-power
-  else kawa-power; fi
-}
+power() { kawa-power; }
 . "$REPO/configs/home/.config/fedokawaii/icons.sh"
 
 # ── the choices ───────────────────────────────────────────────────────────────────────
-case_ "the dialog: five seals, each its drawn picture and its word, the uptime in its foot; the desktop dimmed; centred; restart and shut down ask for a second press"
+case_ "the menu, in the family (v9-spec 4, S171): lock, sleep / restart, shut down — a row each with its sign and its own letter, two groups; restart and shut down ask for a second press in their own row; no dim, no foot; centred; it opens on lock"
 setup; answer esc; power
-eq "$(fz_rows | sed '$d' | tr '\n' '|')" "seal	@t-lock	lock		l|seal	@t-sleep	sleep		s|seal	@t-logout	log out		o|seal	@t-restart	restart	press again to restart	r|seal	@t-off	shut down	press again to shut down	d|" "a seal a choice, its letter underlined"
-eq "$(fz_rows | tail -n1 | cut -f1)" foot; eq "$(fz_rows | tail -n1 | cut -f2 | cut -c1-3)" "up " "the uptime in its foot"
+T=$'\t'
+eq "$(fz_rows | tr '\n' '|')" "row$T$ICON_SIGN_LOCK_BAR${T}lock$T$T${T}l|row$T$ICON_SIGN_NIGHT_BAR${T}sleep$T$T${T}s||row$T$ICON_SIGN_RESTART_BAR${T}restart$T$T${T}r${T}again to restart|row$T$ICON_SIGN_POWER_BAR${T}shut down$T$T${T}d${T}again to shut down|"
 eq "$(fz_arg select)" "" "it opens on lock, the first"
-eq "$(fz_arg dim)" set "the desktop dimmed"
+eq "$(fz_arg family)" set "in the family"; eq "$(fz_arg dim)" "" "no dim behind it (v9-spec 4)"
 eq "$(fz_arg width)" ""; eq "$(fz_arg lines)" ""; eq "$(fz_arg title)" ""; eq "$(fz_arg index)" set; eq "$(fz_arg drop)" "" "centred"
-fits
-case_ "…and each seal's picture is drawn (panel-art.txt)"
-for n in t-lock t-sleep t-logout t-restart t-off; do grep -q "^@$n\$" "$REPO/configs/home/.config/fedokawaii/panel-art.txt" && _ok || _no "no $n"; done
+case_ "…what a row asks fits its row (22 letters of the face from the label's column to the controls' edge)"
+for a in "again to restart" "again to shut down"; do ((${#a} <= 22)) && _ok || _no "$a: ${#a} letters"; done
+case_ "log out is not in the menu (S171: lock, sleep, restart, shut down): its own key ends dwl"
+lacks "$(fz_rows)" "log out"
+has "$(cat "$REPO/src/dwl/config.h")" '{ MODKEY|CTRL|SHIFT, XKB_KEY_q,               spawn,            SHCMD("exec pkill -xu \"$(id -u)\" dwl") },'
 
 act() { setup; answer "pick $1"; power; }
 case_ "lock: the lock screen"
@@ -42,9 +38,6 @@ case_ "sleep, but the lock screen did not come up: no suspend (never an unlocked
 setup; stub kawa-lock '[ "$1" = --now ] && exit 1; exit 0'; answer "pick sleep"; power; not_called '^systemctl suspend'
 called '^kawa-lock --screens on$'
 called '^logger -t kawa-power -- not locked — no sleep$'
-case_ "log out: dwl ended at once (nothing waited for first)"
-setup; answer "pick log out"; power
-eq "$(grep -E '^pkill' "$CALLS" | tr '\n' '|')" "pkill -xu $UID dwl|"
 case_ "restart, shut down: systemctl reboot / poweroff"
 act restart; called '^systemctl reboot$'; not_called '^pkill' "(restart: logind tells the programs)"
 act "shut down"; called '^systemctl poweroff$'
@@ -80,31 +73,7 @@ case_ "kawa-power sleep, but the lock screen did not come up: no suspend"
 setup; stub kawa-lock '[ "$1" = --now ] && exit 1; exit 0'; kawa-power sleep; not_called '^systemctl suspend'
 
 case_ "--help: what it is, exit 0; anything else: exit 2, no menu"
-setup; has "$(kawa-power --help)" "lock, sleep, log out"; rc 0 kawa-power --help
+setup; has "$(kawa-power --help)" "lock, sleep / restart, shut down"; rc 0 kawa-power --help
 rc 2 kawa-power now; eq "$(fz_n)" 0
-
-# ── the uptime in its foot ─────────────────────────────────────────────────────────────────────
-if ((NS)); then
-  up() { setup; answer esc; power "$1"; fz_rows | tail -n1 | cut -f2; }
-  case_ "uptime: always 'up' and ten characters, at the edges of each form"
-  eq "$(up 0)" "up 00h 00m" "just booted"
-  eq "$(up 59)" "up 00h 00m"
-  eq "$(up 60)" "up 00h 01m"
-  eq "$(up $((23 * 3600 + 59 * 60 + 59)))" "up 23h 59m" "a second short of a day"
-  eq "$(up 86400)" "up 01d 00h" "a day"
-  eq "$(up $((99 * 86400 + 23 * 3600 + 59 * 60)))" "up 99d 23h" "the last of the days form"
-  eq "$(up $((100 * 86400)))" "up 14w 02d" "100 days: weeks"
-  eq "$(up $((99 * 7 * 86400 + 6 * 86400)))" "up 99w 06d" "the most it can say"
-  eq "$(up $((100 * 7 * 86400 + 3 * 86400)))" "up 99w 06d" "more than 99 weeks: the most it can say, not a wrong remainder"
-  eq "$(up $((2000 * 7 * 86400)))" "up 99w 06d"
-  case_ "a Turkish or Arabic locale: the same ten characters"
-  for loc in tr_TR.UTF-8 ar_EG.UTF-8; do
-    setup; printf '90061.5 0\n' >"$TMP/uptime"; answer esc
-    ns "mount --bind '$TMP/uptime' /proc/uptime" env "$(locale_ "$loc")" LC_ALL="$loc" kawa-power 2>/dev/null
-    eq "$(fz_rows | tail -n1 | cut -f2)" "up 01d 01h" "$loc"; fits "" "$loc"
-  done
-else
-  echo "  (uptime cases skipped: no user namespaces here to stand in for /proc/uptime)"
-fi
 
 done_

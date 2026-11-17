@@ -193,7 +193,7 @@ static const Key keys[] = {
 	{ MODKEY,          XKB_KEY_d,                 spawn,            SHCMD("kawa-file") },
 	{ MODKEY,          XKB_KEY_r,                 spawn,            SHCMD("kawa-books") },
 	{ MODKEY,          XKB_KEY_n,                 warm,             {.v = "notes"} },
-	{ MODKEY,          XKB_KEY_u,                 warm,             {.v = "system"} },
+	{ MODKEY,          XKB_KEY_u,                 spawn,            SHCMD("kawa-system") },
 	{ MODKEY|SHIFT,    XKB_KEY_u,                 spawn,            SHCMD("kawa-config") },
 	/* the play world on its own VT (ASOBI, kawa-asobi); the same chord in there comes back */
 	{ MODKEY,          XKB_KEY_g,                 spawn,            SHCMD("kawa-asobi enter") },
