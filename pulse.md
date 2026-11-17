@@ -3,7 +3,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 13:00 Dubai
+# Round 29 pulse, Tue 17 Nov 13:05 Dubai
 
 Plan: 59 done, 1 now, 1 owner, 65 todo
 
@@ -97,6 +97,7 @@ Plan: 59 done, 1 now, 1 owner, 65 todo
 ## Last commits
 
 ```
+68888088 Tue 13:00 tests: the launcher's names in small letters in the calculator's file; r29: what is left of t07
 96b26895 Tue 12:48 the prompt keeps to a third of the window exactly (its sign's three columns counted); the tiles test's cases for the one line
 6c4ec8df Tue 12:34 r29: the prompt's resize check next (vc2), before the features table
 a9c9ae96 Tue 12:32 tests: the hotplug hold's line as the lock's scroll left it; r29: the lock's row done on its suite, a row for two other red files
@@ -111,7 +112,6 @@ e95ee713 Tue 10:57 theme.sh takes the old lock's last file off; r29: the lock ap
 e34d3bd8 Tue 10:41 the saver sleeps in the lock's mood (by the clock, from kawa-idle); the design doc, the guide and the headers say the lock of design v9
 0d36bf99 Tue 10:36 kawa-saver: a plain scene over the lock leaves once the waking key is up again
 5c0614b3 Tue 10:16 r29: the full suite started as a unit; where its result is
-cd923c4b Tue 10:14 the lock and the screensaver of design v9 in the tree: their art from tools/build-lock.py, the Game Boy lock's and its sleep's files retired, the tests rewritten for the night and the sun
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
