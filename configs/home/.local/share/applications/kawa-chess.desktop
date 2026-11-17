@@ -3,6 +3,8 @@
 # review of each, in a terminal window of its own. Its icon: our knight (the launcher draws it: X-Fedokawaii-Icon).
 Type=Application
 Name=Chess
+# (not in the launcher: Super+U lists it — S154.8, 16 Nov 2026; the entry stays for its window\'s name and icon)
+NoDisplay=true
 GenericName=Chess course
 Comment=From the first move to 1800: a game a sitting, lessons, puzzles, a review of every game
 X-Fedokawaii-Icon=knight

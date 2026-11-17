@@ -41,17 +41,13 @@ stoat                  stoat                                   stoat
 # installed by setup.sh another way
 prowlarr               kawa-prowlarr                           prowlarr
 # the desktop's own helpers that open a window of their own
-kawa-asobi             kawa-asobi                              kawa-asobi
 kawa-torrents          kawa-torrents                           kawa-torrents
 kawa-backup            kawa-backup                             kawa-backup
 kawa-books             kawa-books                              kawa-books
-kawa-chess             kawa-chess                              kawa-chess
 kawa-clip              kawa-clip                               kawa-clip
 kawa-git               kawa-git                                kawa-git
-kawa-learn             kawa-learn                              kawa-learn
 kawa-notes             kawa-notes                              kawa-notes
 kawa-prowlarr          kawa-prowlarr                           kawa-prowlarr
-kawa-typing            kawa-typing                             kawa-typing
 kawa-file              kawa-file                               kawa-file
 kawa-together          syncplay                                kawa-together
 kawa-wallpaper         kawa-wallpaper                          kawa-wallpaper

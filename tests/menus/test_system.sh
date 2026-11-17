@@ -37,6 +37,10 @@ act play; called '^kawa-asobi --window$'
 for e in learn:'--app kawa-learn lessons' typing:'--float --once typing --dialog typing 80x39 --' chess:'kawa-chess --window' asobi:'kawa-asobi --window'; do
   has "$(grep '^Exec=' "$REPO/configs/home/.local/share/applications/kawa-${e%%:*}.desktop")" "${e#*:}" "${e%%:*}: the entry's own command"
 done
+case_ "…and none of the four is in the launcher any more (S154.8: they are here): its entry kept, not listed"
+for e in learn typing chess asobi; do
+  grep -q '^NoDisplay=true$' "$REPO/configs/home/.local/share/applications/kawa-$e.desktop" && _ok || _no "kawa-$e.desktop is still listed"
+done
 case_ "--help: what it is, exit 0; anything else: exit 2, no menu"
 setup; has "$(kawa-system --help)" "update, undo last update / learn, typing, chess,"; rc 0 kawa-system --help
 rc 2 kawa-system now; eq "$(fz_n)" 0

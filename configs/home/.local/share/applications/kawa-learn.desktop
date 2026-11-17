@@ -4,6 +4,8 @@
 # it. Its icon: the mortarboard (the launcher draws it: X-Fedokawaii-Icon).
 Type=Application
 Name=Lessons
+# (not in the launcher: Super+U lists it — S154.8, 16 Nov 2026; the entry stays for its window\'s name and icon)
+NoDisplay=true
 GenericName=The lessons
 Comment=Short lessons, one by one: the terminal, the desktop, the programs, Python, working with AI, Rust
 X-Fedokawaii-Icon=mortarboard

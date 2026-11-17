@@ -3,6 +3,8 @@
 # drawn in the terminal itself. Its icon: ours (the launcher draws it: X-Fedokawaii-Icon).
 Type=Application
 Name=Typing
+# (not in the launcher: Super+U lists it — S154.8, 16 Nov 2026; the entry stays for its window\'s name and icon)
+NoDisplay=true
 GenericName=Touch typing course
 Comment=Touch typing from the home row to 100 words a minute
 X-Fedokawaii-Icon=keyboard
