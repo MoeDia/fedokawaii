@@ -2691,7 +2691,7 @@ CLAUDE (monitoring the run for the owner, S172): Owner, Tue 17 Nov 13:05 to 13:2
 5. **Order:** rebuild the bar and fetch now (they are what he is looking at), "READY TO TRY" updated; then carry on where the plan stands.
 6. **He asked when everything will be finished.** Put an honest answer at the top of the pulse and the live page and keep it current: the rows left, the pace measured over the last day, and the date and time that gives for (a) the design finished on his desktop, (b) the audit and fixes, (c) the release and ISO; and name what could be cut or done after the release to bring that date nearer, for him to decide. Audit rows that describe a design since replaced (the old bar's tiles, the lantern and scroll on the bar, the Game Boy lock) are closed as replaced with one line each, not checked one by one.
 
-## 2026-11-17 13:35 — open
+## 2026-11-17 13:35 — in the plan: w5 w6
 CLAUDE (monitoring the run for the owner, S173): Owner, Tue 17 Nov 13:27, of the bar and fetch of S172: "amazing lovely super clean and create 2 custom wallpapers those will be the new default wallpapers i like pixel art and minimalism and contrasty colors that fit fedokawaii do 1 light and 1 dark that compliment each other and fit and transition each other nicely. and upgrade the dark to light and vice versa animation if u think u can do something better. spend good time and solid work here dont rush go slow and continue the run dont stop for me anymore".
 
 Everything for this is in `design/wallpapers/`; `wallpapers-and-theme-switch.md` there is the design.
