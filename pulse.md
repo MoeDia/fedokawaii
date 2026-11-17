@@ -4,7 +4,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 13:40 Dubai
+# Round 29 pulse, Tue 17 Nov 13:45 Dubai
 
 Plan: 60 done, 1 now, 1 owner, 68 todo
 
@@ -99,6 +99,7 @@ Plan: 60 done, 1 now, 1 owner, 68 todo
 ## Last commits
 
 ```
+93188b36 Tue 13:41 r29: the bar's row surveyed (S172); its face comes into the tree with its builder
 dfe71e37 Tue 13:37 r29: S172 in the plan (the bar a window, fetch on the cells, the strip gone, when it is finished); the first honest answer on the pulse
 149e261e Tue 13:19 the installer's renderer reads its terminal as it writes (the form with the new crest filled the pty and it waited for ever); its test's password rows the form's last two
 68888088 Tue 13:00 tests: the launcher's names in small letters in the calculator's file; r29: what is left of t07
@@ -113,7 +114,6 @@ bf1d2dd2 Tue 11:38 r29: the notes' left column decided (a float in the one windo
 d68c253e Tue 11:36 r29: the lock's row waits on its suite; the notes' left column decided (a float in the one window), its steps on its row
 4a37235b Tue 11:17 the lock's line of system words: no halo on its flat ground, in the desktop's one face
 e95ee713 Tue 10:57 theme.sh takes the old lock's last file off; r29: the lock applied, ready to try; the tiles test's row
-e34d3bd8 Tue 10:41 the saver sleeps in the lock's mood (by the clock, from kawa-idle); the design doc, the guide and the headers say the lock of design v9
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
