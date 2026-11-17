@@ -29,7 +29,7 @@ chk --help; eq "$RC" 0; has "$OUT" "is this machine ready for setup"
 
 case_ "everything an installer or a machine can get wrong at once: each a ✘ line, not ready (exit 1)"
 osr VERSION_ID 43; osr VARIANT_ID workstation
-fkh_add installed gnome-shell firefox
+fkh_add installed gnome-shell chromium
 fkh fstype-_ xfs; fkh df-free-gb 15
 printf 'MemTotal:        3000000 kB\n' >"$W/proc/meminfo"
 sed -i 's/^\(wheel:[^:]*:[^:]*:\).*/\1/' "$W/etc/group"
@@ -39,7 +39,7 @@ chk; eq "$RC" 1
 has "$OUT" "✘  Fedora 43 — too old — fedokawaii is made for Fedora 45"
 has "$OUT" "!  edition is 'workstation'"
 has "$OUT" "✘  a desktop environment is installed — gnome-shell"
-has "$OUT" "✘  installed, but the desktop has its own: firefox — sudo dnf remove firefox"
+has "$OUT" "✘  installed, but the desktop has its own: chromium — sudo dnf remove chromium"
 has "$OUT" "✘  / is xfs, not Btrfs"; has "$OUT" "✘  15 GB free on / — needs at least 20 GB"
 has "$OUT" "✘  3 GB RAM — needs 4 GB+"; has "$OUT" "✘  fkuser is an administrator (wheel)"
 has "$OUT" "✘  SELinux is permissive"; has "$OUT" "✘  could not query updates"
