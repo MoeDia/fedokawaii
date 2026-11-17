@@ -5645,3 +5645,4 @@ r29-note-s117a: Firefox slice 1 (package, policy file with per-setting docs, kaw
 r29-note-s117-s178: kawa-downloads on Firefox .part (no total), kawa-tidy firefox cache, policy DefaultDownloadDirectory; verified by tests/status/test_downloads.sh (68) and tests/content/test_tidy.sh (81); not yet applied.
 r29-note-s117-s179: Firefox test debt cleared (test_browser 14, test_theme_parts 135 green, regress list whole); Chromium extension dir still to remove
 r29-note-s117b: Helium refs in bin/configs comments, carry.list, backup-exclude, keybinds moved to Firefox; verified: static suite + 11 area tests green (Tue 17 Nov 22:3x).
+r29-note-s117-s183	Firefox lessons: not rewritten yet; support.mozilla.org unreachable (curl, fetch: bot page 17 Nov 22:5x), nothing written from memory; row note names the next step
