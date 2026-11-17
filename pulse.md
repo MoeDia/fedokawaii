@@ -5,11 +5,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 00:00 Dubai
+# Round 29 pulse, Wed 18 Nov 00:05 Dubai
 
-Plan: 73 done, 1 now, 64 todo
+Plan: 73 done, 1 now, 1 running, 63 todo
 
-- **now** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (belongs with c00 (measure first))
+- **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
+- **now** q02: as root in foot a command with no output is followed by two blank lines, as the user by one (~/.local/share/r29/p00/root-crop.png). The shell prints one (a pty capture shows \r\r\n once), so find what adds the other in foot (root has no ble.sh: readline redraws the two-line prompt), a failing test, the fix
 
 ## Audit (r29-audit.tsv)
 
@@ -112,6 +113,7 @@ Plan: 73 done, 1 now, 64 todo
 ## Last commits
 
 ```
+6fbb4f98 Wed 00:03 g01: a fresh install and this PC hold the same packages: 22 Server extras removed by setup and forbidden after; the two VM-only log lines into known-messages
 675e452c Tue 23:44 film: design tour recorded, plan and ledger
 8d75c656 Tue 23:25 s185: Firefox's Fedora desktop id org.mozilla.firefox.desktop; plan bookkeeping S176 (after->todo, film row, s140), ROUGH.md
 7f6cd073 Tue 23:02 s184: plan row s117 note: apply running, snapshot 468
@@ -126,7 +128,6 @@ bafe75e4 Tue 20:40 s117d: kawa-sharesound names Firefox; remaining Helium refs l
 243cec89 Tue 20:27 s117c: Spotify opens in Firefox, launcher fixtures; Helium test debt listed on the row
 70998b86 Tue 19:59 s117b: Widevine installer, its step, tests and VM line removed (Firefox needs none from us)
 97312f76 Tue 19:44 s117a: Firefox replaces Helium in the manifest, policy file, kawa-browser, theme entry, verify; rest of Helium refs listed on the row
-e43bd17c Tue 19:19 s121 closed: the live page answers; s117 now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
