@@ -6,7 +6,7 @@ with one sun. No clock, no words, no frame. In the screen's own pixels (1920 × 
   lock-scene.png    the ground (the sky's stars are the lock's own: lock-scene.txt's `sky`); light: the sun on it
   lock-lantern.png  dark: the lantern's strip — its four flames, 6 a second, on its two heights 6 px apart
                     (it rises and falls slowly): 24 frames 90 × 114
-  lock-fill.png     dark: the right password's — the flame filling the light box, five frames 42 × 24
+  lock-opens.png     dark: the right password's — the flame filling the light box, five frames 42 × 24
   lock-typed.png    what a typed key lights: dark, the star and its flash (two frames 14 × 14); light, the
                     bird's two wing beats (18 × 8)
   lock-scene.txt    where each goes, for kawa-lockmod
@@ -27,12 +27,13 @@ BOX = (4, 6, 7, 4)                         # the light box in the lantern's cell
 # design v9's colours (v9-spec 2 and 6; the stills' own pixels)
 INK = {
     "dark": {"ground": "100e0d", "lit": "8c7c60", "shade": "685c46", "edge": "e7cfa1", "box": "482414",
-             "flame": "eb5324", "tip": "e2b540", "star": "423b32", "star_hi": "685e4e", "typed": "fff4d6"},
-    "light": {"ground": "f0ead6", "sun": "ce481e", "bird": "343e3c"},
+             "flame": "eb5324", "tip": "e2b540", "star": "423b32", "star_hi": "685e4e", "typed": "fff4d6", "caps": "eb5324"},
+    "light": {"ground": "f0ead6", "sun": "ce481e", "bird": "343e3c", "caps": "ce481e"},
 }
 STARS, CLEAR = 54, 230                     # the night's stars; none this near the middle
 TYPED_MIN, TYPED_APART, FLASH_MS = 210, 150, 300   # a typed star: from the middle, from the others; its flash
 GATHER_MS, FILL_MS = 500, 40               # the right one: the stars travel in; a frame of the flame filling the box
+SHAKE, SHAKE_MS = 6, 80                    # the wrong one: the middle one lantern's pixel left, then right, each this long
 SUN_R = 78
 
 
@@ -111,13 +112,15 @@ def cut(rows, col, size=None):
 def build(d, mood, g):
     ink = INK[mood]
     scene = Image.new("RGB", (W, H), rgb(ink["ground"]))
-    out = [f"size {W} {H}", f"ground {ink['ground']}", "words 1000 1040   # (what the system says on the way: one line, low)"]
+    out = [f"size {W} {H}", f"ground {ink['ground']}", "words 1000 1040   # (what the system says on the way: one line, low)",
+           f"shake {SHAKE} {SHAKE_MS}   # the wrong one: the middle left, then right, once",
+           f"caps {ink['caps']}   # a key's mark while Caps Lock is on: the accent"]
     if mood == "dark":
         frames = [lantern(g, ink, i % 4, BOB if i < BOB_FRAMES else 0) for i in range(2 * BOB_FRAMES)]
         lw, lh = frames[0].size
         lx, ly = (W - lw) // 2, (H - (lh - BOB)) // 2 - BOB // 2
         strip(frames).save(d / "lock-lantern.png", optimize=True)
-        fill(ink).save(d / "lock-fill.png", optimize=True)
+        fill(ink).save(d / "lock-opens.png", optimize=True)
         fw, fh = len(g["star-flash"][0]), len(g["star-flash"])
         strip([cut(g["star-typed"], ink["typed"], (fw, fh)), cut(g["star-flash"], ink["typed"])]).save(d / "lock-typed.png", optimize=True)
         bx, by, bw, bh = BOX
@@ -125,13 +128,14 @@ def build(d, mood, g):
                 f"anim lantern {lx} {ly} {lw} {lh} {len(frames)} {FLAME_MS}   # lock-lantern.png: the lantern alone, its flame, rising and falling",
                 f"typed {fw} {fh} 2 {TYPED_MIN} {TYPED_APART} {FLASH_MS}   # lock-typed.png: a key's star and its flash; from the middle, from the others, the flash's ms",
                 f"gather {W // 2} {ly + BOB + (by + bh - 2) * K} {GATHER_MS}   # the right one: the stars travel into the flame",
-                f"opens {lx + bx * K} {ly + BOB + by * K} {bw * K} {bh * K} 5 {FILL_MS} {GATHER_MS}   # lock-fill.png: then the flame fills the light box"]
+                f"opens {lx + bx * K} {ly + BOB + by * K} {bw * K} {bh * K} 5 {FILL_MS} {GATHER_MS}   # lock-opens.png: then the flame fills the light box"]
     else:
         ImageDraw.Draw(scene).ellipse((W // 2 - SUN_R, H // 2 - SUN_R, W // 2 + SUN_R - 1, H // 2 + SUN_R - 1), fill=rgb(ink["sun"]))
         bw, bh = len(g["bird-up"][0]), len(g["bird-up"])
         strip([cut(g["bird-up"], ink["bird"]), cut(g["bird-down"], ink["bird"], (bw, bh))]).save(d / "lock-typed.png", optimize=True)
         out += [f"typed {bw} {bh} 2 {TYPED_MIN} {TYPED_APART} 0 400   # lock-typed.png: a key's bird, its two wing beats (400 ms a beat); from the middle, from the others",
-                f"gather {W // 2} {H // 2} {GATHER_MS}   # the right one: the birds fly into the sun"]
+                f"gather {W // 2} {H // 2} {GATHER_MS}   # the right one: the birds fly into the sun",
+                f"plate {W // 2} {H // 2} {SUN_R + SHAKE}   # what shakes: the sun's disc"]
     scene.save(d / "lock-scene.png", optimize=True)
     (d / "lock-scene.txt").write_text(
         "# lock-scene.txt — for kawa-lockmod: tools/build-lock.py wrote it (design v9: v9-spec 6); in the screen's pixels.\n"

@@ -13,6 +13,17 @@
  *  bar as tall as a mark at the next place, once a second, there while the line has the keyboard;
  *  every key flares the newest mark for a moment (an answer too past the row's end).
  *
+ *  The night and the sun (design v9, 17 Nov 2026: tools/build-lock.py; a scene with `typed` is this one, and
+ *  needs no row, mark or plate). `sky N CLEAR INK INK2`: N stars of 2 or 3 px, the same places every time
+ *  (sky_make: kawa-saver's sky is this one), none within CLEAR of the middle, about one in ten in INK2,
+ *  others every 2 s. `typed W H N MIN APART FLASH_MS [BEAT_MS]`: lock-typed.png's cells; every key puts
+ *  one somewhere (never where the key is: g_random), MIN from the middle and APART from the others;
+ *  delete takes the last; the newest shows cell 1 for FLASH_MS, or with BEAT_MS all of them beat their
+ *  cells (a bird's wings); in `caps`'s ink while Caps Lock is on. Wrong: they fall off the screen's
+ *  foot in 400 ms and the middle (`shake PX MS`: the anims, and the plate's disc) goes PX left, PX
+ *  right, each for MS. Right: they travel to `gather X Y` in its MS, the anims on their first frame,
+ *  then `opens` plays (the flame fills the lantern's box). Nothing fades.
+ *
  *  The glass and the label (r28 s79a, optional): `glass X Y W H`, lock-glass.png drawn over everything in that
  *  box at its own pixels (the dot matrix's gaps, the recess's inner shadow, a reflection band); `layout X Y W H`,
  *  lock-layout.png's two cells, EN and ع: the second while the keyboard's direction is right to left (live).
@@ -282,7 +293,21 @@ static struct {
 	int qx, qy, qw, qh, yx, yy, yw, yh;
 	cairo_surface_t *lamp;                /* the power lamp's three cells: steady, dim (wrong), bright (right) */
 	int ax, ay, aw, ah;
+	int sky_n, sky_clear;                 /* design v9: the night's stars, none this near the middle */
+	ink star, star_hi;
+	cairo_surface_t *typed;               /* a key's mark: its cells */
+	int tw, th, tn, tmin, tapart, tflash, tbeat;
+	int hx, hy, hms;                      /* where the right one gathers them, in how long */
+	int shake, shake_ms;                  /* the wrong one: the middle this far left, then right, each this long */
+	gboolean capsink;                     /* `caps` was given */
 } S;
+#define MAX_STARS 96
+#define MAX_TYPED 96
+#define FALL_US (400 * 1000)              /* a wrong password's marks: off the screen's foot */
+static struct { short x, y, s; gboolean hi; } star[MAX_STARS];
+static struct { short x, y; } typed[MAX_TYPED], fell[MAX_TYPED];   /* each one's cell, its top-left */
+static int ntyped, nfell;
+static guint sky_timer, beat_timer;
 
 #define STEP_US (48 * 1000)               /* a step of the wrong password's 240 ms */
 #define STEPS 5
@@ -359,6 +384,25 @@ static gboolean sam_load(const char *dir)
 	return TRUE;
 }
 
+/* the night's stars: the same sky every time (kawa-saver draws this one too: the same numbers) */
+static void sky_make(void)
+{
+	guint r = 0x9E3779B9u;
+	int n = 0;
+	for (int t = 0; n < MIN(S.sky_n, MAX_STARS) && t < 4000 && S.w > 3 && S.h > 3; t++) {
+		r ^= r << 13, r ^= r >> 17, r ^= r << 5;
+		int x = (int)(r % (guint)(S.w - 3));
+		r ^= r << 13, r ^= r >> 17, r ^= r << 5;
+		int y = (int)(r % (guint)(S.h - 3));
+		r ^= r << 13, r ^= r >> 17, r ^= r << 5;
+		int dx = x - S.w / 2, dy = y - S.h / 2;
+		if (dx * dx + dy * dy < S.sky_clear * S.sky_clear)
+			continue;
+		star[n].x = (short)x, star[n].y = (short)y, star[n].s = (short)(2 + r % 2), star[n].hi = n % 10 == 4;
+		n++;
+	}
+	S.sky_n = n;
+}
 static gboolean scene_load(const char *dir)
 {
 	char path[PATH_MAX], line[256], a[16], b[16], c[16], name[32];
@@ -394,7 +438,14 @@ static gboolean scene_load(const char *dir)
 		else if (sscanf(line, "row %d %d %d %d", &S.rx, &S.ry, &S.pitch, &S.rn) == 4) ok |= 4;
 		else if (sscanf(line, "mark %15s %15s %15s", a, b, c) == 3)
 			ok |= (hexink(a, &S.arms) && hexink(b, &S.core) && hexink(c, &S.corner)) << 3;
-		else if (sscanf(line, "caps %15s", a) == 1) hexink(a, &S.caps);
+		else if (sscanf(line, "caps %15s", a) == 1) S.capsink = hexink(a, &S.caps);
+		else if (sscanf(line, "sky %d %d %15s %15s", &S.sky_n, &S.sky_clear, a, b) == 4) {
+			if (!hexink(a, &S.star) || !hexink(b, &S.star_hi))
+				S.sky_n = 0;
+		}
+		else if (sscanf(line, "typed %d %d %d %d %d %d %d", &S.tw, &S.th, &S.tn, &S.tmin, &S.tapart, &S.tflash, &S.tbeat) >= 6) ;
+		else if (sscanf(line, "gather %d %d %d", &S.hx, &S.hy, &S.hms) == 3) ;
+		else if (sscanf(line, "shake %d %d", &S.shake, &S.shake_ms) == 2) ;
 		else if (sscanf(line, "caret %15s", a) == 1) hexink(a, &S.caret);
 		else if (sscanf(line, "plate %d %d %d", &S.cx, &S.cy, &S.cr) == 3) ok |= 16;
 		else if (sscanf(line, "words %d %d", &S.wy0, &S.wy1) == 2) ok |= 32;
@@ -409,7 +460,10 @@ static gboolean scene_load(const char *dir)
 	fclose(f);
 	S.ms = MAX(S.ms, 1);
 	/* (the cross's inks only without drawn marks, the plate only without a gate) */
-	if ((ok & 39) != 39 || (!S.mn && !(ok & 8)) || (!S.gn && !(ok & 16)) || S.w <= 0 || S.h <= 0 || S.rn <= 0 || S.wy1 < S.wy0)
+	gboolean v9 = S.tn > 0 && S.tw > 0 && S.th > 0;   /* (the night: no row, no cross, no plate needed) */
+	if (S.w <= 0 || S.h <= 0 || S.wy1 < S.wy0)
+		return FALSE;
+	if (v9 ? (ok & 35) != 35 : (ok & 39) != 39 || (!S.mn && !(ok & 8)) || (!S.gn && !(ok & 16)) || S.rn <= 0)
 		return FALSE;
 	g_snprintf(path, sizeof path, "%s/lock-scene.png", dir);
 	S.img = cairo_image_surface_create_from_png(path);
@@ -446,6 +500,17 @@ static gboolean scene_load(const char *dir)
 			S.marks = NULL;
 			return FALSE;
 		}
+	}
+	if (v9) {
+		g_snprintf(path, sizeof path, "%s/lock-typed.png", dir);
+		S.typed = cairo_image_surface_create_from_png(path);
+		if (cairo_surface_status(S.typed) != CAIRO_STATUS_SUCCESS) {
+			cairo_surface_destroy(S.typed);
+			S.typed = NULL;
+			return FALSE;
+		}
+		S.hms = MAX(S.hms, 1), S.shake_ms = MAX(S.shake_ms, 1);
+		sky_make();
 	}
 	if (S.ln > 0 && S.lw > 0 && S.lh > 0) {   /* (read now: Caps Lock may be on at the first frame) */
 		g_snprintf(path, sizeof path, "%s/lock-says.png", dir);
@@ -508,6 +573,11 @@ static int mark_w(void) { return S.marks ? S.mw : 3 * S.ms; }
 static int mark_h(void) { return S.marks ? S.mh : 3 * S.ms; }
 static void redraw_row(struct look *l)    /* (a mark's flare fits in the margin) */
 {
+	if (S.typed) {                        /* (the night: each mark's own cell) */
+		for (int i = 0; i < ntyped; i++)
+			redraw(l->area, typed[i].x, typed[i].y, S.tw, S.th);
+		return;
+	}
 	redraw(l->area, S.rx - mark_w(), S.ry - mark_h(), S.pitch * S.rn + 2 * mark_w(), 2 * mark_h());
 }
 
@@ -546,6 +616,27 @@ static void drawn(cairo_t *cr, int f, int x, int y, double zoom, double alpha, c
 	} else {
 		cairo_set_source(cr, p);
 		cairo_paint_with_alpha(cr, alpha);
+	}
+	cairo_pattern_destroy(p);
+	cairo_restore(cr);
+}
+/* the night's mark: cell f of lock-typed.png, its top-left on (x, y); Caps Lock: its shape in that ink */
+static void typed_paint(cairo_t *cr, int f, int x, int y, const ink *flat)
+{
+	cairo_save(cr);
+	cairo_rectangle(cr, x, y, S.tw, S.th);
+	cairo_clip(cr);
+	cairo_pattern_t *p = cairo_pattern_create_for_surface(S.typed);
+	cairo_matrix_t m;
+	cairo_matrix_init_translate(&m, f * S.tw - x, -y);
+	cairo_pattern_set_matrix(p, &m);
+	cairo_pattern_set_filter(p, filter);
+	if (flat) {
+		cairo_set_source_rgb(cr, flat->r, flat->g, flat->b);
+		cairo_mask(cr, p);
+	} else {
+		cairo_set_source(cr, p);
+		cairo_paint(cr);
 	}
 	cairo_pattern_destroy(p);
 	cairo_restore(cr);
@@ -696,6 +787,18 @@ static int way_walked(gint64 now)         /* -1: not walking yet */
 	return S.kstep > 0 && t >= S.kstep && t < S.kms && f < 0.3 ? MIN(k + 1, S.kd) : k;
 }
 
+static void paint_opens(cairo_t *cr)
+{
+	if (!S.opens || !way_t0)
+		return;
+	cairo_save(cr);
+	cairo_rectangle(cr, S.ox, S.oy, S.ow, S.oh);
+	cairo_clip(cr);
+	cairo_set_source_surface(cr, S.opens, S.ox - way_door_was * S.ow, S.oy);
+	cairo_pattern_set_filter(cairo_get_source(cr), filter);
+	cairo_paint(cr);
+	cairo_restore(cr);
+}
 static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 {
 	struct look *l = data;
@@ -712,9 +815,19 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 	cairo_translate(cr, ox, oy);
 	cairo_scale(cr, n, n);
 	paint_scene(cr, 0);
+	for (int i = 0; i < S.sky_n; i++) {
+		const ink *c = star[i].hi ? &S.star_hi : &S.star;
+		cairo_set_source_rgb(cr, c->r, c->g, c->b);
+		cairo_rectangle(cr, star[i].x, star[i].y, star[i].s, star[i].s);
+		cairo_fill(cr);
+	}
 	/* a wrong password: its step (0 … STEPS-1), the gate (or the plate) a pixel aside on the odd ones */
 	int step = -1, dx = 0;
-	if (l->wrong) {
+	gint64 fall = -1;                     /* the night's: how long its marks have been falling (µs) */
+	if (l->wrong && S.typed) {            /* (the middle left, then right, once) */
+		fall = g_get_monotonic_time() - l->wrong;
+		dx = fall < S.shake_ms * 1000 ? -S.shake : fall < 2 * S.shake_ms * 1000 ? S.shake : 0;
+	} else if (l->wrong) {
 		step = (int)((g_get_monotonic_time() - l->wrong) / STEP_US);
 		if (step >= STEPS)
 			step = -1;
@@ -729,7 +842,7 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		cairo_pattern_set_filter(cairo_get_source(cr), filter);
 		cairo_paint(cr);
 		cairo_restore(cr);
-	} else if (dx) {
+	} else if (dx && S.cr > 0) {
 		cairo_save(cr);
 		cairo_set_antialias(cr, CAIRO_ANTIALIAS_NONE);   /* (the rim in whole pixels: no blended ink) */
 		cairo_arc(cr, S.cx + dx, S.cy, S.cr, 0, 2 * G_PI);
@@ -737,15 +850,8 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		paint_scene(cr, dx);
 		cairo_restore(cr);
 	}
-	if (S.opens && way_t0) {
-		cairo_save(cr);
-		cairo_rectangle(cr, S.ox, S.oy, S.ow, S.oh);
-		cairo_clip(cr);
-		cairo_set_source_surface(cr, S.opens, S.ox - way_door_was * S.ow, S.oy);
-		cairo_pattern_set_filter(cairo_get_source(cr), filter);
-		cairo_paint(cr);
-		cairo_restore(cr);
-	}
+	if (!S.typed)
+		paint_opens(cr);
 	for (int i = 0; S.flame && i < S.nflames; i++) {
 		int f = (frame + 3 * i) % S.frames;   /* (the two out of step) */
 		cairo_set_source_surface(cr, S.flame, S.fx[i] - f * S.fw, S.fy[i]);
@@ -757,14 +863,17 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 		struct anim *an = &S.anim[i];
 		if (!an->img)
 			continue;
+		int ax = an->x + (S.typed ? dx : 0);
 		cairo_save(cr);
-		cairo_rectangle(cr, an->x, an->y, an->w, an->h);
+		cairo_rectangle(cr, ax, an->y, an->w, an->h);
 		cairo_clip(cr);
-		cairo_set_source_surface(cr, an->img, an->x - an->frame * an->w, an->y);
+		cairo_set_source_surface(cr, an->img, ax - an->frame * an->w, an->y);
 		cairo_pattern_set_filter(cairo_get_source(cr), filter);
 		cairo_paint(cr);
 		cairo_restore(cr);
 	}
+	if (S.typed && g_get_monotonic_time() - way_t0 >= S.oat * 1000)   /* (the night: over the lantern, once they are in) */
+		paint_opens(cr);
 	for (int i = 0; i < S.nsparks; i++) {
 		struct spark *sp = &S.spark[i];
 		if (sp->live)
@@ -793,10 +902,24 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 	GtkWidget *e = win->input_field;
 	gboolean open = gate == GATE_OPEN;    /* the marks in the mouth while it is open… */
 	gboolean eating = gate == GATE_SHUTTING && gate_try && gate_frame >= S.gn / 2;   /* …until the jaws meet */
-	int len = e ? (int)gtk_entry_get_text_length(GTK_ENTRY(e)) : 0, shown = open || eating ? MIN(len, S.rn) : 0;
+	int len = e ? (int)gtk_entry_get_text_length(GTK_ENTRY(e)) : 0, shown = !S.typed && (open || eating) ? MIN(len, S.rn) : 0;
 	GdkKeymap *km = gdk_keymap_get_for_display(gtk_widget_get_display(a));
 	gboolean caps = gdk_keymap_get_caps_lock_state(km);
 	const ink *arms = caps ? &S.caps : &S.arms;
+	if (S.typed) {                        /* the night's marks: where each landed; travelling in; falling */
+		gint64 now = g_get_monotonic_time();
+		const ink *flat = caps && S.capsink ? &S.caps : NULL;
+		int beat = S.tbeat > 0 ? (int)(now / 1000 / S.tbeat) : 0;
+		double u = way_t0 ? MIN((double)(now - way_t0) / (S.hms * 1000.0), 1) : 0, v = MAX(fall, 0) / (double)FALL_US;
+		for (int i = 0; i < ntyped && u < 1; i++) {   /* (ease in: slow away, fast into the light) */
+			int f = S.tbeat > 0 ? (beat + i) % S.tn : !way_t0 && i == ntyped - 1 && now < l->flare;
+			typed_paint(cr, MIN(f, S.tn - 1), typed[i].x + (int)((S.hx - S.tw / 2 - typed[i].x) * u * u),
+					typed[i].y + (int)((S.hy - S.th / 2 - typed[i].y) * u * u), flat);
+		}
+		for (int i = 0; fall >= 0 && i < nfell; i++)
+			typed_paint(cr, S.tbeat > 0 ? (beat + i) % S.tn : 0, fell[i].x + dx,
+					fell[i].y + (int)((S.h - fell[i].y) * v * v), flat);
+	}
 	if (eating) {
 		cairo_save(cr);
 		cairo_rectangle(cr, S.gx, S.gy, S.gw, S.gh);
@@ -826,7 +949,7 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 	}
 	if (eating)
 		cairo_restore(cr);
-	if (caret_on && open && step < 0 && e && gtk_widget_has_focus(e) && gtk_widget_is_sensitive(e)) {
+	if (caret_on && !S.typed && open && step < 0 && e && gtk_widget_has_focus(e) && gtk_widget_is_sensitive(e)) {
 		cairo_set_source_rgb(cr, S.caret.r, S.caret.g, S.caret.b);
 		cairo_rectangle(cr, S.rx + S.pitch * shown - S.ms / 2, S.ry - mark_h() / 2, S.ms, mark_h());   /* (a mark's height) */
 		cairo_fill(cr);
@@ -941,7 +1064,7 @@ static gboolean life_tick(gpointer data)
 	(void)data;
 	for (int i = 0; i < S.nanims; i++) {
 		struct anim *an = &S.anim[i];
-		int f = (int)(ms / an->ms % an->n);
+		int f = S.typed && way_t0 ? 0 : (int)(ms / an->ms % an->n);   /* (the night's right one: held on the first) */
 		if (an->img && f != an->frame) {
 			an->frame = f;
 			redraw_all(an->x, an->y, an->w, an->h);
@@ -986,6 +1109,69 @@ static gboolean life_tick(gpointer data)
 			redraw_all(sp->px - S.ms / 2, sp->py - S.ms / 2, S.ms, S.ms);
 	}
 	return G_SOURCE_CONTINUE;
+}
+
+/* the night: every 2 s about one star in ten is the brighter ink; a bird's wings, a beat each */
+static gboolean sky_tick(gpointer data)
+{
+	(void)data;
+	for (int i = 0; i < S.sky_n; i++) {
+		gboolean hi = !life_rnd(10);
+		if (hi != star[i].hi) {
+			star[i].hi = hi;
+			redraw_all(star[i].x, star[i].y, star[i].s, star[i].s);
+		}
+	}
+	return G_SOURCE_CONTINUE;
+}
+static gboolean beat_tick(gpointer data)
+{
+	(void)data;
+	if (!ntyped) {
+		beat_timer = 0;
+		return G_SOURCE_REMOVE;
+	}
+	for (int i = 0; i < ntyped; i++)
+		redraw_all(typed[i].x, typed[i].y, S.tw, S.th);
+	return G_SOURCE_CONTINUE;
+}
+/* a key's mark: a place of its own — never the key's: chance alone — MIN from the middle, APART from the
+ * others (a crowded sky: the freest of 300 places), a margin from the screen's edges */
+static void typed_add(void)
+{
+	int m = 48, bx = 0, by = 0;
+	gint64 best = -1;
+	if (ntyped >= MAX_TYPED || S.w <= 2 * m + S.tw || S.h <= 2 * m + S.th)
+		return;
+	for (int t = 0; t < 300; t++) {
+		int x = m + g_random_int_range(0, S.w - 2 * m - S.tw), y = m + g_random_int_range(0, S.h - 2 * m - S.th);
+		gint64 cx = x + S.tw / 2 - S.w / 2, cy = y + S.th / 2 - S.h / 2, near = G_MAXINT64;
+		if (cx * cx + cy * cy < (gint64)S.tmin * S.tmin)
+			continue;
+		for (int i = 0; i < ntyped; i++) {
+			gint64 ex = x - typed[i].x, ey = y - typed[i].y;
+			near = MIN(near, ex * ex + ey * ey);
+		}
+		if (near > best)
+			best = near, bx = x, by = y;
+		if (near >= (gint64)S.tapart * S.tapart)
+			break;
+	}
+	if (best < 0)
+		return;
+	typed[ntyped].x = (short)bx, typed[ntyped].y = (short)by;
+	ntyped++;
+}
+static void typed_sync(int len)           /* as many marks as the line is long */
+{
+	while (ntyped > len) {
+		ntyped--;
+		redraw_all(typed[ntyped].x, typed[ntyped].y, S.tw, S.th);
+	}
+	for (int n = MIN(len, MAX_TYPED) - ntyped; n > 0; n--)
+		typed_add();
+	if (S.tbeat > 0 && ntyped && !beat_timer && !asleep)
+		beat_timer = g_timeout_add(S.tbeat, beat_tick, NULL);
 }
 
 /* the tanuki: a frame, then a timer for exactly its time; a state played once goes on to the next */
@@ -1045,9 +1231,28 @@ static gboolean sam_wake(gpointer data)
 }
 /* the application's shutdown, before gtklock's handler unlocks: a password was with PAM and no failure
  * came, so it was right. Its frames, on this thread's own loop, for their time and not a moment more */
+static gboolean right_tick(gpointer data)   /* the night's: every frame of it whole */
+{
+	(void)data;
+	way_door_was = way_door(g_get_monotonic_time());
+	redraw_all(0, 0, S.w, S.h);
+	return G_SOURCE_CONTINUE;
+}
 static gboolean sam_right(GSignalInvocationHint *hint, guint n, const GValue *params, gpointer data)
 {
 	(void)hint, (void)n, (void)params, (void)data;
+	if (S.typed && sam_trying && !asleep) {   /* the night: the marks into the light, then the flame fills its box */
+		int ms = S.hms + (S.opens ? S.on * S.oms : 0) + 40;   /* (and the last picture seen) */
+		way_t0 = g_get_monotonic_time(), way_door_was = 0;
+		for (int i = 0; i < S.nanims; i++)
+			S.anim[i].frame = 0;
+		guint src = g_timeout_add(7, right_tick, NULL);
+		gint64 end = way_t0 + ms * 1000;
+		while (g_get_monotonic_time() < end)
+			g_main_context_iteration(NULL, TRUE);
+		g_source_remove(src);
+		return FALSE;
+	}
 	if (S.sam && sam_trying && !asleep) {
 		int ms = 0;
 		for (int i = 0; i < sam_st[SAM_RIGHT].n; i++)
@@ -1080,7 +1285,7 @@ static void caret_restart(void)           /* (solid while typing: the blink star
 	caret_on = TRUE;
 	if (caret_timer)
 		g_source_remove(caret_timer);
-	caret_timer = asleep ? 0 : g_timeout_add(500, caret_tick, NULL);
+	caret_timer = asleep || S.typed ? 0 : g_timeout_add(500, caret_tick, NULL);
 }
 /* the strips, read once the first picture is up; then the scene's life starts */
 static gboolean life_load(gpointer data)
@@ -1115,14 +1320,23 @@ static void scene_sleep(gboolean sleep)
 			g_source_remove(sam_src);
 		if (says_src)                     /* (back from dark: his question again) */
 			g_source_remove(says_src);
-		flame_timer = life_timer = caret_timer = sam_src = says_src = 0, says_wrong = 0;
+		if (sky_timer)
+			g_source_remove(sky_timer);
+		if (beat_timer)
+			g_source_remove(beat_timer);
+		flame_timer = life_timer = caret_timer = sam_src = says_src = sky_timer = beat_timer = 0, says_wrong = 0;
 		return;
 	}
+	if (S.sky_n)
+		sky_timer = g_timeout_add(2000, sky_tick, NULL);
+	if (S.tbeat > 0 && ntyped)
+		beat_timer = g_timeout_add(S.tbeat, beat_tick, NULL);
 	if (S.nflames)
 		flame_timer = g_timeout_add(1000 / 8, flames_tick, NULL);
 	if (life_loaded && (S.nanims || S.nsparks))
 		life_timer = g_timeout_add(40, life_tick, NULL);
-	caret_timer = g_timeout_add(500, caret_tick, NULL);
+	if (!S.typed)
+		caret_timer = g_timeout_add(500, caret_tick, NULL);
 	if (S.sam)
 		sam_show();
 	redraw_all(0, 0, S.w, S.h);
@@ -1132,6 +1346,13 @@ static gboolean wrong_tick(GtkWidget *a, GdkFrameClock *clock, gpointer data)
 {
 	struct look *l = data;
 	(void)clock;
+	if (S.typed) {                        /* the night: all of it, until the last mark is off the foot */
+		redraw(a, 0, 0, S.w, S.h);
+		if (g_get_monotonic_time() - l->wrong < FALL_US)
+			return G_SOURCE_CONTINUE;
+		l->wrong = 0, l->tick = 0, nfell = 0;
+		return G_SOURCE_REMOVE;
+	}
 	if (S.gn)
 		redraw(a, S.gx - 2 * S.ms, S.gy - 2 * S.ms, S.gw + 4 * S.ms, S.gh + 4 * S.ms);
 	else
@@ -1153,12 +1374,15 @@ static void on_changed(GtkEditable *e, gpointer data)
 	struct look *l = data;
 	int len = (int)gtk_entry_get_text_length(GTK_ENTRY(e));
 	if (len > l->typed) {                 /* (a key typed: its answer, also past the seventh) */
+		gint64 us = S.typed ? S.tflash * 1000 : FLARE_US;
 		says_back();
-		l->flare = g_get_monotonic_time() + FLARE_US;
+		l->flare = g_get_monotonic_time() + us;
 		if (l->flare_src)                 /* (a key within the last one's flare: it ends later) */
 			g_source_remove(l->flare_src);
-		l->flare_src = g_timeout_add(FLARE_US / 1000 + 1, flare_end, l);
+		l->flare_src = g_timeout_add((guint)(us / 1000 + 1), flare_end, l);
 	}
+	if (S.typed && !sam_trying)           /* (the line emptied for PAM: its marks stay until the answer) */
+		typed_sync(len);
 	if (!sam_trying && gtk_widget_has_focus(GTK_WIDGET(e))) {   /* (only that a key came: never which) */
 		if (len > sam_len)
 			sam_go(sam_len ? SAM_KEY0 + sam_cut++ % 5 : SAM_START);
@@ -1256,6 +1480,10 @@ static void on_error(GObject *o, GParamSpec *p, gpointer data)   /* gtklock's er
 	if (!t || !*t)
 		return;
 	l->wrong = g_get_monotonic_time();
+	if (S.typed) {                        /* (the night: what was typed falls) */
+		memcpy(fell, typed, sizeof fell);
+		nfell = ntyped, ntyped = 0;
+	}
 	says_wrong = l->wrong;
 	if (says_src)
 		g_source_remove(says_src);
@@ -1300,11 +1528,14 @@ void on_activation(struct GtkLock *gtklock, int id)
 		gate = GATE_SHUT;
 	if (S.nflames)
 		flame_timer = g_timeout_add(1000 / 8, flames_tick, NULL);
-	caret_timer = g_timeout_add(500, caret_tick, NULL);
-	if (S.sam) {
+	if (S.sky_n)
+		sky_timer = g_timeout_add(2000, sky_tick, NULL);
+	if (!S.typed)
+		caret_timer = g_timeout_add(500, caret_tick, NULL);
+	if (S.sam)
 		sam_go(SAM_IDLE);
+	if (S.sam || S.typed)
 		g_signal_add_emission_hook(g_signal_lookup("shutdown", G_TYPE_APPLICATION), 0, sam_right, NULL, NULL);
-	}
 }
 
 void on_window_create(struct GtkLock *gtklock, struct Window *win)
