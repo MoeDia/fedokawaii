@@ -5,11 +5,11 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 19:40 Dubai
+# Round 29 pulse, Tue 17 Nov 19:45 Dubai
 
 Plan: 33 after, 71 done, 1 now, 1 owner, 31 todo
 
-- **now** s117: S117 to S120 (inbox, 13:46 to 13:51): share sound as a system-level quick-settings toggle (a PipeWire virtual microphone: his microphone plus the system sound, no echo, off by default); proven by recordings from the receiving side (Meet and Stoat web, both in Firefox); if it passes Firefox is the one browser (Fedora package, policies: stripped, hardened with a reason per setting, uBlock Origin and Proton Pass only, signed out, pinned, nothing self-updating; empty start page; both themes) and Helium, the Widevine hint, install_widevine, the Stoat app and any Meet web app go, docs in the same sitting; if it fails stay on Helium and say why (after the clean install is green (S117), so behind z08. First-party pages to read that day: PipeWire and WirePlumber docs (virtual devices, loopback), Mozilla policy-templates and add-on pages, Fedora on Widevine and H.264.)
+- **now** s117: S117 to S120 (inbox, 13:46 to 13:51): share sound as a system-level quick-settings toggle (a PipeWire virtual microphone: his microphone plus the system sound, no echo, off by default); proven by recordings from the receiving side (Meet and Stoat web, both in Firefox); if it passes Firefox is the one browser (Fedora package, policies: stripped, hardened with a reason per setting, uBlock Origin and Proton Pass only, signed out, pinned, nothing self-updating; empty start page; both themes) and Helium, the Widevine hint, install_widevine, the Stoat app and any Meet web app go, docs in the same sitting; if it fails stay on Helium and say why (after the clean install is green (S117), so behind z08. First-party pages to read that day: PipeWire and WirePlumber docs (virtual devices, loopback), Mozilla policy-templates and add-on pages, Fedora on Widevine and H.264. || S175 (Helium goes whatever): slice 1 DONE Tue 17 Nov 19:5x: manifest firefox in/helium forbidden, /etc/firefox/policies/policies.json (names read at mozilla.github.io/policy-templates 17 Nov; add-on ids/files from addons.mozilla.org API), docs/firefox-policy.md, kawa-browser = plain Firefox launcher, theme.sh 4a firefox.desktop copy (old Chromium prefs block gone), verify/mimeapps/dojo/tests; static suite green. TODO next: remove install_widevine+s_widevine+Spotify/Helium app windows (kawa-play, spotify.desktop), kawa-sharesound's Chromium monitor logic -> virtual-mic only, Stoat/Meet apps, helium lessons/docs (docs/lessons/helium-*.md), other bin/ refs (grep -il helium), dwl/waybar/portal confs; then apply+prove share sound in Firefox.)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
@@ -111,6 +111,7 @@ Plan: 33 after, 71 done, 1 now, 1 owner, 31 todo
 ## Last commits
 
 ```
+97312f76 Tue 19:44 s117a: Firefox replaces Helium in the manifest, policy file, kawa-browser, theme entry, verify; rest of Helium refs listed on the row
 e43bd17c Tue 19:19 s121 closed: the live page answers; s117 now
 c0c17ba6 Tue 18:59 w4: the finish-time line by script; audit rows of replaced designs closed
 55866258 Tue 18:41 w6: the theme switch is an iris from the sun/moon (700 ms, hard stepped edge); verified headless
@@ -125,7 +126,6 @@ f77731ee Tue 15:50 w3: the wallpaper strip removed (wallpapers untouched; old ca
 f767b01b Tue 15:03 r29: S174 — the deadline of Wed 06:50: the order and how to work in one handover, the cut rows on docs/AFTER-RELEASE.md, the checks' rows; the bar as a window's rows closed
 c281ac86 Tue 14:57 r29: the bar as a window done and live, ready to try; its regress row; the strip next
 c0346e9b Tue 14:53 tests: the bar's modules as the window bar has them (memory only while high, sound and the layout two seconds on a change, the 6 px gaps, the style's tokens)
-46fa58e1 Tue 14:30 the bar is a window (S172): its own box, border and gold corners, its own chunky face, the clock on the middle between the date and the sky, only the arrow on the right; sound, memory and the layout show when they change
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
