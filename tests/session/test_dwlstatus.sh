@@ -8,6 +8,7 @@
 . "$(dirname "$0")/../lib/harness.sh"
 . "$(dirname "$0")/lib.sh"
 F=$SD/fixtures
+export KAWA_KB_STAY=0   # (the layout's name stays in its file: what it is — its two seconds on the bar have a case of their own)
 # shellcheck source=/dev/null
 . "$REPO/configs/home/.config/fedokawaii/icons.sh"
 
@@ -305,6 +306,12 @@ block DP-1 1 3 2 0 '(@)' 0 x >"$TMP/b"; eq "$(delta "$TMP/a" "$TMP/b")" "8" "ano
 block DP-1 1 1 1 0 '|||' 0 x >"$TMP/b"; eq "$(delta "$TMP/a" "$TMP/b")" "9" "another layout"
 block DP-1 1 1 1 0 '(@)' 1 x >"$TMP/b"; eq "$(delta "$TMP/a" "$TMP/b")" "11" "Alt+Shift"
 block DP-1 1 3 2 0 '|||' 0 y >"$TMP/b"; eq "$(delta "$TMP/a" "$TMP/b")" "8 9 10" "a window sent away"
+case_ "the layout's name is on the bar while it is news (S172): two seconds after a change its file is emptied and its module poked again — it lives in quick settings"
+rm -rf "$BAR"
+{ block DP-1 1 1 1 0 '(@)' 1 x; sleep 1; } | KAWA_KB_STAY=0.3 kawa-dwlstatus
+eq "$(bar kb)" '{"text":""}' "0.3 s on (the test's two seconds): gone from the bar"
+has " $(pokes) " " 11 " "its module poked"
+grep -qF 'KB_LEAVE="" KB_STAY=${KAWA_KB_STAY:-2}' "$REPO/bin/kawa-dwlstatus" && _ok || _no "not two seconds"
 case_ "two monitors: a change on the one not focused still pokes (its own bar shows it)"
 { block DP-1 1 1 1 0 '(@)' 0 x; block HDMI-A-1 0 1 1 0 '(@)' 0 z; } >"$TMP/a"
 { block DP-1 1 1 1 0 '(@)' 0 x; block HDMI-A-1 0 1 1 0 '(@)' 0 z2; } >"$TMP/b"

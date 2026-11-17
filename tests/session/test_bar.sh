@@ -29,9 +29,6 @@ until_() { local i; for ((i = 0; i < 1000; i++)); do eval "$1" && return 0; nap 
 wbexec() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); import parsecheck as p
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(c[sys.argv[3]][sys.argv[4]])' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1" "${2:-exec}"; }
 
-# slot VALUE — the gap that puts VALUE's right end on its slot's (four characters, 31 px: a letter or a digit
-# 8, a point 2, the last pixel of air not counted), in 2 px and 1 px gaps
-slot() { local v=$1 d=${1//[!.:]/} n o=''; n=$((31 - ((${#v} - ${#d}) * 8 + ${#d} * 2 - 1))); while ((n >= 2)); do o+=$ICON_GAP; n=$((n - 2)); done; ((n)) && o+=$ICON_GAP1; printf '%s' "$o"; }
 # ── kawa-bar: each item, lit by its marker's live pid ─────────────────────────────────
 case_ "the items at rest: the arrow (it runs on, asleep until woken), the date \"Thu 06 Nov\""
 setup; setrun
@@ -201,25 +198,25 @@ kawa-dwlstatus --poke 16; read -r -t 1 -u 6 && _ok || _no "--poke: no wake"
 rc 2 kawa-dwlstatus --wake x
 exec 6<&-; rm -f "$R/kawa-bar.wake.$$"
 
-case_ "memory: lit while btop's window (kawa-term --float --once btop) is open, dark at the next wake once its pid is gone"
+case_ "memory: not on the bar while it is calm (S172) — there, and lit, while btop's window (kawa-term --float --once btop) is open; gone at the next wake once its pid is"
 printf 'MemTotal: 33554432 kB\nMemAvailable: 27262976 kB\n' >"$TMP/mi"
 KAWA_PROC_MEMINFO=$TMP/mi KAWA_MEM_EVERY=30 kawa-mem >"$TMP/mem" & BG_PIDS+=($!)
-until_ '[[ -s $TMP/mem ]]'; lacks "$(tail -n1 "$TMP/mem")" active
-has "$(tail -n1 "$TMP/mem")" '"tooltip":"RAM 18% of 32 GB"'
+until_ '[[ -s $TMP/mem ]]'; eq "$(tail -n1 "$TMP/mem")" '{"text":""}' "calm, 18 %: nothing"
 alive; p=$P; echo "$p" >"$R/kawa-term-btop.open"; kawa-dwlstatus --wake
 until_ 'grep -q active "$TMP/mem"' && _ok || _no "not lit after a wake: $(tail -n1 "$TMP/mem")"
-has "$(tail -n1 "$TMP/mem")" '"class":["calm","active"]'
+has "$(tail -n1 "$TMP/mem")" '"class":["calm","active"]'; has "$(tail -n1 "$TMP/mem")" "\"text\":\"${ICON_BAR_MEMORY}6.0G\""
 kill -9 "$p"; wait "$p" 2>/dev/null; kawa-dwlstatus --wake
 until_ '[[ $(tail -n1 "$TMP/mem") != *active* ]]' && _ok || _no "still lit: $(tail -n1 "$TMP/mem")"
+eq "$(tail -n1 "$TMP/mem")" '{"text":""}' "btop gone: off the bar again"
 case_ "the time: the clock and its menu's light (kawa-timer bar); the timer a cell of its own (kawa-timer bar timer), lit with it, empty while none runs"
 kawa-timer bar >"$TMP/time" & BG_PIDS+=($!)
 kawa-timer bar timer >"$TMP/tcell" & BG_PIDS+=($!)
 until_ '[[ -s $TMP/tcell ]]'; eq "$(tail -n1 "$TMP/tcell")" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 until_ '[[ -s $TMP/time ]]'
-# ("07:23:05 PM", the design of 17 Nov 2026: two figures always, no class at any hour; AM/PM 8 px on, in the
-# mood's accent, colors.sh's C_ACCENT)
+# ("07:23:05 PM", the design of 17 Nov 2026, S172: two figures always, no class at any hour; AM/PM 6 px on from
+# ink to ink — the last figure's 2 px of air and 4 —, in the mood's accent, colors.sh's C_ACCENT)
 . "$HOME/.config/fedokawaii/current/colors.sh"
-H0="(0[1-9]|1[0-2]):[0-5][0-9]:[0-5][0-9]$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP1<span color='#$C_ACCENT'>[AP]M</span>\""
+H0="(0[1-9]|1[0-2]):[0-5][0-9]:[0-5][0-9]$ICON_GAP$ICON_GAP<span color='#$C_ACCENT'>[AP]M</span>\""
 T_RE="($H0)"
 TA_RE="($H0),\"class\":\"active\""
 [[ $(tail -n1 "$TMP/time") =~ ^\{\"text\":\"$T_RE\}$ ]] && _ok || _no "$(tail -n1 "$TMP/time")"
@@ -234,37 +231,39 @@ until_ '[[ $(tail -n1 "$TMP/time") != *active* && $(tail -n1 "$TMP/tcell") != *a
 has "$(tail -n1 "$TMP/tcell")" '"class":"timer"'
 kawa-timer cancel
 until_ '[[ $(tail -n1 "$TMP/tcell") == "{\"text\":\"\"}" ]]' && _ok || _no "cancelled, still shown: $(tail -n1 "$TMP/tcell")"
-case_ "the volume: PipeWire's level, mute and default output as they change (pw-mon's Node and Metadata blocks), lit by the sound panel"
+case_ "the volume: not on the bar as it starts (S172); PipeWire's level, mute and default output shown as they change (pw-mon's Node and Metadata blocks) — the sign, 6 px, the value —, lit by the sound panel, and gone two seconds after the last change"
 echo "Volume: 0.62" >"$TMP/vol"
 stub wpctl 'cat "$TMP/vol"'
 mkfifo "$TMP/pw"; exec 7<>"$TMP/pw"
 stub pw-mon 'exec cat "$TMP/pw"'
 kawa-volume bar >"$TMP/v" 7>&- & vp=$!; BG_PIDS+=("$vp")
 until_ '[[ -s $TMP/v ]]'
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_3$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP""62%\",\"tooltip\":\"volume 62%\"}" "62 %: three characters, 8 px before them in the slot"
+eq "$(tail -n1 "$TMP/v")" '{"text":""}' "as it starts: nothing (the level is in quick settings)"
 echo "Volume: 0.25 [MUTED]" >"$TMP/vol"; n=$(wc -l <"$TMP/v")
 printf 'added:\n\tid: 50\n\ttype: PipeWire:Interface:Client (version 3)\n' >&7; nap 0.3
 eq "$(wc -l <"$TMP/v")" "$n" "a Client (every wpctl is one) changes nothing: no loop"
 printf 'changed:\n\tid: 43\n\ttype: PipeWire:Interface:Node (version 3)\n' >&7
 until_ '[[ $(tail -n1 "$TMP/v") == *off* ]]' && _ok || _no "the mute not drawn: $(tail -n1 "$TMP/v")"
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"${ICON_BAR_VOL_MUTE}$(slot off)off\",\"tooltip\":\"muted\",\"class\":\"muted\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"${ICON_BAR_VOL_MUTE}off\",\"tooltip\":\"muted\",\"class\":\"muted\"}"
 for l in 0.00:$ICON_BAR_VOL_0 0.01:$ICON_BAR_VOL_1 0.25:$ICON_BAR_VOL_1 0.26:$ICON_BAR_VOL_2 0.50:$ICON_BAR_VOL_2 0.51:$ICON_BAR_VOL_3 0.76:$ICON_BAR_VOL_4 1.20:$ICON_BAR_VOL_4; do
   echo "Volume: ${l%%:*}" >"$TMP/vol"; printf 'changed:\n\ttype: PipeWire:Interface:Metadata (version 3)\n' >&7
-  until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"${l#*:}$ICON_GAP"*[0-9]%* && $(tail -n1 "$TMP/v") != *off* ]]' && _ok || _no "at ${l%%:*}: $(tail -n1 "$TMP/v")"
+  until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"${l#*:}"[0-9]*%* && $(tail -n1 "$TMP/v") != *off* ]]' && _ok || _no "at ${l%%:*}: $(tail -n1 "$TMP/v")"
 done
 alive; p=$P; echo "$p" >"$R/kawa-panel-sound.open"; kawa-dwlstatus --poke 16
 until_ '[[ $(tail -n1 "$TMP/v") == *active* ]]' && _ok || _no "not lit by the sound panel: $(tail -n1 "$TMP/v")"
 kill -9 "$p"; wait "$p" 2>/dev/null; kawa-dwlstatus --poke 16
 until_ '[[ $(tail -n1 "$TMP/v") != *active* ]]' && _ok || _no "still lit: $(tail -n1 "$TMP/v")"
+has "$(tail -n1 "$TMP/v")" "\"text\":\"${ICON_BAR_VOL_4}120%\"" "(still there: its two seconds are not over)"
+nap 2.4; eq "$(tail -n1 "$TMP/v")" '{"text":""}' "two seconds after the last change: gone"
 case_ "a pushed level that is not one (bad mute, leading zero, junk) changes nothing and never ends the module (s60f1)"
 echo "Volume: 0.40" >"$TMP/vol"; printf 'changed:\n\ttype: PipeWire:Interface:Node (version 3)\n' >&7
-until_ '[[ $(tail -n1 "$TMP/v") == *"40<span"* ]]'
+until_ '[[ $(tail -n1 "$TMP/v") == *"40%"* ]]'
 for l in "volume 40 0" "volume 1000 0" "volume abc 0" "volume 50 1 2" "volume 50 x"; do printf '%s\n' "$l" 1<>"$R/kawa-bar.volume.$vp"; done
 printf '\n' 1<>"$R/kawa-bar.wake.$vp"; nap 0.5
 kill -0 "$vp" 2>/dev/null && _ok || _no "the module ended on a bad push"
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_2$(slot 40%)40%\",\"tooltip\":\"volume 40%\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"${ICON_BAR_VOL_2}40%\",\"tooltip\":\"volume 40%\"}"
 printf 'volume 08 0\n' 1<>"$R/kawa-bar.volume.$vp"
-until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"$ICON_BAR_VOL_1$(slot 8%)8%"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
+until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"${ICON_BAR_VOL_1}8%"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
 case_ "PipeWire gone (pw-mon ends): the module ends, its feeder and fifo with it (waybar starts it again)"
 exec 7>&-                                    # (pw-mon's stand-in reads the end of its pipe)
 until_ '! kill -0 '"$vp"' 2>/dev/null' && _ok || _no "still running"
@@ -350,11 +349,12 @@ for k, v in c.items():
 sys.exit(bad)
 EOF
 lacks "$(grep -h -- '"tooltip":false\|tooltip: false\|"tooltip": false' "$REPO"/bin/kawa-* 2>/dev/null)" tooltip "a script's JSON with a tooltip of false"
-case_ "the style (the design of 16 Nov 2026): no ground of its own, no picture but a tooltip's frame; every colour one of waybar.css's tokens; one accent, no blue, no teal; every lit item recoloured, nothing else; nothing animated"
+case_ "the style (the bar is a window, S172): its ground the windows', its border the thin rule's, gold only in its corners; no picture but a tooltip's frame; every colour one of waybar.css's tokens; one accent, no blue, no teal; every lit item recoloured, nothing else; nothing animated"
 S_=$REPO/configs/home/.config/waybar/style.css
-grep -q '^window#waybar { background: transparent;' "$S_" && _ok || _no "the bar has a ground of its own"
+grep -q '^  background-color: @ground;$' "$S_" && grep -q '^  border: 1px solid @rule;$' "$S_" && _ok || _no "the bar's box: not the windows' ground and the thin rule's border"
+eq "$(grep -o '@gold' "$S_" | wc -l)" 32 "gold: the sixteen blocks of the four corners, nothing else"
 toks=" $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/dark/waybar.css" | tr '\n' ' ')"
-eq "$toks" " surface text bar-ink bar-key bar-hair accent accent-text " "waybar.css: these and no more"
+eq "$toks" " surface text ground faint rule gold accent accent-text " "waybar.css: these and no more"
 eq " $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" | tr '\n' ' ')" "$toks" "light: the same names"
 bad=""; for u in $(sed 's#/\*.*\*/##' "$S_" | grep -o '@[a-z-]*' | grep -v '^@import$' | sort -u); do [[ $toks == *" ${u#@} "* ]] || bad+=" $u"; done
 eq "${bad:-none}" none "style.css names a colour waybar.css does not define"

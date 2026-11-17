@@ -93,10 +93,12 @@ IFS=, read -r -a KBNAMES <<<"${XKB_DEFAULT_LAYOUT:-us}"
 # the layout's name leaves the bar two seconds after it changed (the design of 17 Nov 2026, S172: it shows
 # when it changes — a switch, Caps Lock — and lives in quick settings): the file emptied, its module poked;
 # a change within the two seconds starts them again
-KB_LEAVE=""
+# (KAWA_KB_STAY: the seconds, for the tests; 0: it stays)
+KB_LEAVE="" KB_STAY=${KAWA_KB_STAY:-2}
 kb_leave() {
   [[ -n $KB_LEAVE ]] && kill "$KB_LEAVE" 2>/dev/null
-  ( sleep 2; { printf '%s\n' '{"text":""}' >"$DIR/kb.leave" && mv -f "$DIR/kb.leave" "$DIR/kb.json"; } 2>/dev/null; poke 11 ) &
+  [[ $KB_STAY == 0 ]] && return 0
+  ( sleep "$KB_STAY"; { printf '%s\n' '{"text":""}' >"$DIR/kb.leave" && mv -f "$DIR/kb.leave" "$DIR/kb.json"; } 2>/dev/null; poke 11 ) &
   KB_LEAVE=$!
 }
 
