@@ -47,7 +47,7 @@ export QT_QPA_PLATFORMTHEME=qt6ct
 export GDK_BACKEND="wayland,x11"
 # file dialogs through the portal, so they are the desktop's (yazi, see wlroots-portals.conf):
 # GTK 3 programs only with this (it also sends their print dialog through the portal — the
-# same GTK dialog); GTK 4 (4.22) and Helium use the portal by themselves whenever it runs
+# same GTK dialog); GTK 4 (4.22) and Firefox use the portal by themselves whenever it runs
 export GTK_USE_PORTAL=1
 # SDL_VIDEODRIVER is deliberately not set: games bundling an older SDL2 fail to start
 # when it is, and SDL3 already picks Wayland by itself.

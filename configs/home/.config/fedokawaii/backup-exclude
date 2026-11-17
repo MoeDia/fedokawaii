@@ -20,13 +20,7 @@
 # the desktop's release binaries and the wallpaper pack: update and Theme fetch them again
 @HOME@/.local/share/fedokawaii/upstream
 @HOME@/.local/share/fedokawaii/wallpapers
-# the browser's caches (its bookmarks, passwords and settings stay in)
-@HOME@/.config/net.imput.helium/*/Cache
-@HOME@/.config/net.imput.helium/*/Code Cache
-@HOME@/.config/net.imput.helium/*/GPUCache
-@HOME@/.config/net.imput.helium/*/Service Worker/CacheStorage
-@HOME@/.config/net.imput.helium/*/DawnGraphiteCache
-@HOME@/.config/net.imput.helium/*/DawnWebGPUCache
-@HOME@/.config/net.imput.helium/ShaderCache
+# the browser's caches (Firefox keeps them in ~/.cache/mozilla/firefox, outside the backup anyway)
+@HOME@/.cache/mozilla/firefox
 # a backup of a backup: what restore put back is already in one
 @HOME@/Restored

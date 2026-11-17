@@ -13,7 +13,7 @@
 #   dojo db              start PostgreSQL inside the box (127.0.0.1:5432, user dojo, no password
 #                        needed from inside; plain psql there reaches it; the data lives in the
 #                        box, reset drops it)
-#   dojo open [PORT]     open http://localhost:PORT (default 8000) in Helium
+#   dojo open [PORT]     open http://localhost:PORT (default 8000) in Firefox
 #   dojo status          what is built and running, in a few lines
 #   dojo doctor          check the box, the database and the mounts; fix what it can, say what it did
 #   dojo build           build the image now (it is built once, from Fedora's own release;
