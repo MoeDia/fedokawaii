@@ -4,7 +4,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 14:30 Dubai
+# Round 29 pulse, Tue 17 Nov 14:35 Dubai
 
 Plan: 60 done, 1 now, 1 owner, 70 todo
 
@@ -99,6 +99,7 @@ Plan: 60 done, 1 now, 1 owner, 70 todo
 ## Last commits
 
 ```
+46fa58e1 Tue 14:30 the bar is a window (S172): its own box, border and gold corners, its own chunky face, the clock on the middle between the date and the sky, only the arrow on the right; sound, memory and the layout show when they change
 a560762d Tue 14:04 r29: the bar's row: step 1 written and measured on the stills, what step 2 sets
 b241a487 Tue 13:56 r29: S173 in the plan (the lantern-lake wallpapers, the theme switch's iris)
 93188b36 Tue 13:41 r29: the bar's row surveyed (S172); its face comes into the tree with its builder
@@ -113,7 +114,6 @@ e7330d78 Tue 12:29 r29: the notes' column done and applied, ready to try; the ne
 704bcea6 Tue 12:20 tests: the notes' column — its rows and order, the band, tab's round, a new note, a click, many notes, a narrow window
 ca0963f9 Tue 12:03 the notes' left column (v9-spec 5): the notes numbered in the one window, the open one on the band, + new; tab and shift+tab turn the pages, a click opens one
 bf1d2dd2 Tue 11:38 r29: the notes' left column decided (a float in the one window), its steps on its row
-d68c253e Tue 11:36 r29: the lock's row waits on its suite; the notes' left column decided (a float in the one window), its steps on its row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
