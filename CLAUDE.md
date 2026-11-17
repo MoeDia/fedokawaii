@@ -127,6 +127,7 @@ A long job of yours (a test, scrub, build, VM over 10 min; S32): never wait for 
 Older decisions, research, bug lists and the owner's words of round 27: `.claude/notes/r27-digest.md` (read the part a task needs), `.claude/plan.md` (232 KB: grep it), `.claude/notes/02-LEDGER.md` (grep it; add lines at its end, a new `r28-*` id with a behaviour needs a row in `tools/regress/README.md`, or use `r28-note-*`).
 
 ## Round 29 — the audit and fix round (owner, Fri 13 Nov 2026; the brief in full: `.claude/notes/r29-brief.md`)
+**Since Tue 17 Nov 14:50 (S174): a deadline, Wed 18 Nov 06:50 Dubai — the release tagged, the ISO built, his PC on it. Read `.claude/notes/r29-handover.md` first, every sitting: the order, the cuts (what moved behind the release: `docs/AFTER-RELEASE.md`), how to work here.**
 Round 28 is closed; its section above is history. Where the two differ, this one wins:
 - He applied v2026.11.13 to this PC and found it not good enough. The work is **on his live desktop**: live `grim` shots at 2x in both themes (before and after), measured numbers, behaviour tested. A green test with a wrong screen is a fail.
 - The plan: `.claude/notes/r29-plan.tsv` (same columns as round 28, one `now`). The checklist: `.claude/notes/r29-audit.tsv` (689 rows of the round-28 plan; fill LIVE RESULT, evidence, fix commit). Ledger ids `r29-note-<id>`.

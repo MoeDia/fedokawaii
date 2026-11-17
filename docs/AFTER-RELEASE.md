@@ -1,0 +1,14 @@
+# After the release
+
+What the deadline of Wed 18 Nov 2026 06:50 (S174) moved behind the release, so nothing is lost. One list;
+each line says what, and where its notes are (the plan's row in `.claude/notes/r29-plan.tsv` until the round's
+notes leave the tree).
+
+| What | Why it moved | Notes |
+|---|---|---|
+| The row-by-row live audit of the 689-row checklist beyond what the scripts cover | S174.4: the scripts (the suite, the gallery, the measuring script, the function sweep) stand for it before the release; rows about a replaced design are closed as replaced, the rest are not rechecked | rows a01 to a17, v01, i04, i10 |
+| The boot and the login in the lock's scene | S174.4: they keep today's look with the new logo | row vi |
+| The guide's PDFs and figures | S174.4 | rows sh00 (figures), d1c |
+| The keep, simplify, remove table of every feature | S174.4 | rows s128, d05 |
+| The Claude Code and herdr lesson | S174.4 | row s149 |
+| The research on other projects' failures | S174.4 | row s145 |
