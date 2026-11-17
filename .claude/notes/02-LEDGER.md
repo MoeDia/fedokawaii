@@ -5640,3 +5640,4 @@ r29-note-vf: scroll rods' fade (the last opacity ramp) removed, rods full streng
 r29-note-w5: lantern-lake wallpapers applied (rc=0); live grim both themes = masters 6x, 0 diff px of 1497600 (below the bar).
 - w6 (r29-note-w6): the iris replaces the wash (centre art pixel 226,62; 700 ms); verified headless frames + framestat (114 steps, 0 dropped); live at next login
 r29-note-w4: when-line script counts plan and audit and rewrites first-line; 37 audit rows closed as replaced; verified by running it (output line in first-line)
+r29-note-s121: r29-track answers 200 on 127.0.0.1:8029 (curl, 17 Nov); other-device proof pending the phone.
