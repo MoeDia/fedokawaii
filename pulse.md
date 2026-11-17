@@ -3,7 +3,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 08:50 Dubai
+# Round 29 pulse, Tue 17 Nov 08:55 Dubai
 
 Plan: 56 done, 1 now, 1 owner, 66 todo
 
@@ -94,6 +94,7 @@ Plan: 56 done, 1 now, 1 owner, 66 todo
 ## Last commits
 
 ```
+da084385 Tue 08:51 the lock module learns design v9's scene: the night's stars, a key's star or bird at a place of its own, the wrong one's fall and shake, the right one's gathering and the flame filling its box (old scenes as before)
 3130ddeb Tue 08:24 the lock of design v9, its art: art/lock.txt and tools/build-lock.py (the lantern alone, its flames, the typed star, the bird, the sun); kawa-lockmod's words next
 3908c95d Tue 08:03 r29: the menus' row closed (its leftovers on rows vn, vi, vf); the lock surveyed, its plan on its row
 1cee5e9b Tue 07:41 the notes page's look (S163.4): the name in the accent with the date and its rule, dotted rules, a mark before each written line, saved at the foot
@@ -108,7 +109,6 @@ d25f4928 Tue 05:59 r29: quick settings in the family is in; what comes next for 
 01fcecd0 Tue 05:09 r29: the menus' row: the engine on the v9 grid and quick settings in the family, built and live; its tests next (the panel's change is not committed yet)
 57215fb5 Tue 04:45 r29: the menus' row: how the panel takes the face, step by step
 a3455607 Tue 04:42 Sumi Face: the one face with its small letters and the one sign set, for the menus (v9); the menus' plan on its row
-d3cf69f5 Tue 04:24 r29: the v9 bar applied and shot in both themes; the menus next
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
