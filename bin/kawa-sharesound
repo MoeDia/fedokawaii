@@ -40,7 +40,7 @@ RUN = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
 STATE = os.path.join(RUN, "kawa-sharesound")
 MODE, BEFORE, PID = (os.path.join(STATE, n) for n in ("mode", "before", "watch.pid"))
 MIX, MIC = "kawa_share_mix", "kawa_share_mic"
-BROWSERS = {"helium"}                                        # (application.process.binary)
+BROWSERS = {"firefox"}                                        # (application.process.binary)
 LIVE = 0.015                                                 # a stream's buffer at most this long (s): live
 SETTLE = 0.08                                                # a burst of PipeWire's events: one look
 

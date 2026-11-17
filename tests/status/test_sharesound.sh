@@ -33,11 +33,11 @@ write() {
     "${NODES[*]}${PORTS:+,${PORTS[*]}}${LINKS:+,${LINKS[*]}}" "$DEFAULT" >"$G"
 }
 look() { write; : >"$CALLS"; kawa-sharesound watch; }
-PULSE='"application.process.binary":"helium","application.process.id":77'
+PULSE='"application.process.binary":"firefox","application.process.id":77'
 mpv()    { node 100 mpv Stream/Output/Audio '"application.name":"mpv","application.process.id":50' output_FL output_FR; }
-film()   { node 110 Helium Stream/Output/Audio "$PULSE,\"application.name\":\"Helium\",\"node.latency\":\"1024/48000\"" output_FL output_FR; }
-callsd() { node 120 Helium Stream/Output/Audio "$PULSE,\"application.name\":\"Helium\",\"node.latency\":\"512/48000\"" output_FL output_FR; }
-rec()    { node 130 'Helium input' Stream/Input/Audio "$PULSE,\"stream.capture.sink\":true,\"target.object\":\"alsa_out\"" input_FL input_FR; }
+film()   { node 110 Firefox Stream/Output/Audio "$PULSE,\"application.name\":\"Firefox\",\"node.latency\":\"1024/48000\"" output_FL output_FR; }
+callsd() { node 120 Firefox Stream/Output/Audio "$PULSE,\"application.name\":\"Firefox\",\"node.latency\":\"512/48000\"" output_FL output_FR; }
+rec()    { node 130 'Firefox input' Stream/Input/Audio "$PULSE,\"stream.capture.sink\":true,\"target.object\":\"alsa_out\"" input_FL input_FR; }
 mix()    { node 70 kawa_share_mix Audio/Sink '' playback_FL playback_FR monitor_FL monitor_FR; }
 mic()    { node 80 kawa_share_mic Audio/Source/Virtual '' input_FL input_FR capture_FL capture_FR; }
 
@@ -60,7 +60,7 @@ case_ "…a link no longer wanted (a stream that is the call now): taken away"
 setup; callsd; rec; mix; link 70 130 703 1301; link 120 70 1201 701; look
 called '^pw-link -d 1201 701$'
 case_ "…a stream with no latency of its own is no call: linked"
-setup; node 140 Other Stream/Output/Audio '"application.process.binary":"helium"' output_FL output_FR; rec; mix; look
+setup; node 140 Other Stream/Output/Audio '"application.process.binary":"firefox"' output_FL output_FR; rec; mix; look
 called '^pw-link 1401 701$'
 case_ "…a stream wired by hand, half of a loopback: none of a program's sound, not linked"
 setup; node 141 byhand Stream/Output/Audio '"node.autoconnect":false' output_FL; node 142 loop Stream/Output/Audio '"node.link-group":"g1"' output_FL; rec; mix; look
@@ -105,7 +105,7 @@ called '^kawa-quick --do input 60$'; called '^pw-cli destroy 70$'; called '^pw-c
 case_ "the row's menu: off, the desktop's sound, each program (once); the one in use marked; a choice done"
 setup; mpv; film; callsd; write
 stub kawa-menu 'cat >"$TMP/menu.in"'; kawa-sharesound menu
-eq "$(cut -f1,3,5 "$TMP/menu.in")" "$(printf 'part\tshare sound\nrow\toff\ton\nrow\tthe desktop'"'"'s sound\t\nrow\tmpv\t\nrow\tHelium\t')"
+eq "$(cut -f1,3,5 "$TMP/menu.in")" "$(printf 'part\tshare sound\nrow\toff\ton\nrow\tthe desktop'"'"'s sound\t\nrow\tmpv\t\nrow\tFirefox\t')"
 stub kawa-menu 'cat >/dev/null; echo 3'; stub pw-cli; mic; write; kawa-sharesound menu; eq "$(cat "$S/mode")" mpv "row 3: mpv"
 case_ "…dismissed: nothing changes"
 stub kawa-menu 'cat >/dev/null'; kawa-sharesound menu; eq "$(cat "$S/mode")" mpv
