@@ -2680,7 +2680,7 @@
 +	framelayout(w, h, o, r);
 +	if (c->anim == AnimUnroll)
 +		scrollrods(&c->dis, c->scene, 0, 0, w, c->geom.height, scrollopen(c->animp),
-+				smooth((1.0 - c->animp) / 0.22));
++				1.0);
 +	/* (whole pixels: nothing is ever cut by a moving edge; the dissolve draws it meanwhile) */
 +	if ((c->anim == AnimIn || c->anim == AnimOut) && c->mon) {
 +		dx = tagdx(c);
@@ -4386,7 +4386,7 @@
 +		dissolveshow(&l->dis, k.pass, 0, 0, 1, 16.0);
 +		rollshow(&l->dis, k.box.x, k.box.y, k.box.width, k.box.height, hv);
 +		scrollrods(&l->dis, l->scene->node.parent, k.box.x, k.box.y, k.box.width - 1, k.box.height - 2,
-+				scrollopen(p), l->la->mount ? 1.0 : smooth((1.0 - p) / 0.22));
++				scrollopen(p), 1.0);
 +		return;
 +	}
 +	wlr_scene_node_set_position(&l->dis.node->node, k.box.x, k.box.y);
@@ -4707,7 +4707,7 @@
 +		int ix = 0, iw = g->w - 2 * g->o;
 +		struct wlr_box cut = { 0, 0, g->w + g->o, hv + 2 * g->o }, part;
 +		framelayout(g->w, hv, g->o, r);
-+		scrollrods(&g->dis, g->tree, 0, 0, g->w, g->h, scrollshut(t), smooth(t / 0.22));
++		scrollrods(&g->dis, g->tree, 0, 0, g->w, g->h, scrollshut(t), 1.0);
 +		for (i = 0; i < 7; i++) {
 +			if (!wlr_box_intersection(&part, &r[i], &cut))
 +				part = (struct wlr_box){ r[i].x, r[i].y, 0, 0 };
@@ -4730,7 +4730,7 @@
 +		int hv = (int)lround(g->box.height * scrollshut(t));
 +		rollshow(&g->dis, g->box.x, g->box.y, g->box.width, g->box.height, hv);
 +		scrollrods(&g->dis, g->tree, g->box.x, g->box.y, g->box.width - 1, g->box.height - 2,
-+				scrollshut(t), g->rollup == 2 ? 1.0 : smooth(t / 0.22));
++				scrollshut(t), 1.0);
 +		return;
 +	}
 +	if (!(pass = dissolvepass(&g->dis)))

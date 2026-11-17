@@ -38,8 +38,8 @@ has "$(fn layerstop)" 'layermount(l);'
 has "$(hunks commitlayersurfacenotify)" "+	layermount(l);"
 has "$(cat "$P")" '+	dissolveend(&l->mount);           /* (the ghost rolling up draws its rods from here) */' '+					scrollopen(1.0 - (from < 0 ? 0 : from)), l->la->mount);'
 has "$(hunks destroylayersurfacenotify)" 'dissolveend(&l->mount);'
-has "$(fn layerdissolve)" 'scrollopen(p), l->la->mount ? 1.0 : smooth((1.0 - p) / 0.22));'
-has "$(fn ghostapply)" 'scrollshut(t), g->rollup == 2 ? 1.0 : smooth(t / 0.22));'
+has "$(fn layerdissolve)" 'scrollopen(p), 1.0);'
+has "$(fn ghostapply)" 'scrollshut(t), 1.0);'
 
 case_ "a layer surface's commit (mapped, gone, moved): the pointer re-checked once the commit is done"
 f=$(hunks commitlayersurfacenotify)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/session/test_dwl_anim.sh — dwl's animations (src/dwl/dwl.patch, config.h; docs/design-system.md
 # §11; the owner: "more movement, fluid like water, calm"): springs — a new window rises from well below
-# its place, growing, and settles; a closed one sinks away, fading; a workspace switch moves both
+# its place, growing, and settles; a closed one sinks away; a workspace switch moves both
 # workspaces on one strip, a lacquer rail between them, a wave through the windows; every popup
 # (panels' menus, warm windows, "float" ones) unrolls and rolls up behind its rod — every frame the screen
 # shows, drawn for the moment that frame reaches the screen, never a full-screen window, never one
@@ -119,9 +119,11 @@ lacks "$(sed -n '/^static const LayerAnim layeranims/,/^};/p' "$CH")" '"kawa-lev
 lacks "$(sed -n '/^static const LayerAnim layeranims/,/^};/p' "$CH")" '"kawa-dim"' "no dim layer (the power menu dims nothing: v9-spec 4)"
 c=$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')
 grep -Eq '^	\{ "kawa-panel", +300, +240, +1, +1 \},' <<<"$c" && grep -Eq '^	\{ "kawa-dialog", +300, +240, +1, +0 \},' <<<"$c" && _ok || _no "config.def.h's layeranims"
-case_ "a scroll's two rods and silk edges lead every unroll and roll-up, the panels' and the warm windows', fading in and out, gone with it"
+case_ "no opacity ramp anywhere in the patch's animations: the rods take no fade term"
+! grep -q 'smooth(.*/ 0\.22)' "$P" && _ok || _no "a fade term (/ 0.22) is back"
+case_ "a scroll's two rods and silk edges lead every unroll and roll-up, the panels' and the warm windows', at full strength from the first frame to the last (no fade, S162), gone with it"
 grep -q 'scrollrods(&c->dis, c->scene, 0, 0, w, c->geom.height, scrollopen(c->animp),' <(added applyframe) \
-  && grep -q 'scrollrods(&g->dis, g->tree, 0, 0, g->w, g->h, scrollshut(t), smooth(t / 0.22));' <(added ghostapply) \
+  && grep -q 'scrollrods(&g->dis, g->tree, 0, 0, g->w, g->h, scrollshut(t), 1.0);' <(added ghostapply) \
   && grep -q 'scrollrods(&l->dis, l->scene->node.parent, k.box.x, k.box.y, k.box.width - 1, k.box.height - 2,' <(added layerdissolve) \
   && ! grep -q 'rodshow\|rollside' "$P" \
   && grep -q 'wlr_scene_node_destroy(&d->rod\[i\]->node);' <(added dissolveend) && _ok || _no "the rods"
