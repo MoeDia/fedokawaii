@@ -3,7 +3,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 09:50 Dubai
+# Round 29 pulse, Tue 17 Nov 09:55 Dubai
 
 Plan: 56 done, 1 now, 1 owner, 66 todo
 
@@ -94,6 +94,7 @@ Plan: 56 done, 1 now, 1 owner, 66 todo
 ## Last commits
 
 ```
+45391013 Tue 09:51 the screensaver's design v9: the lock asleep as a plain scene (stars still, the lantern dimmed with an ember; the sun a ring), coming down and leaving as the lock's scroll
 eee85d4f Tue 09:25 dwl: locking, the lock's scroll comes down over the desktop on its lacquer rod (0.9 s), as it rolls up again on the right password
 81d44ec5 Tue 09:12 dwl: the lock rolls up off the desktop, a hanging scroll on a lacquer rod, in 0.9 s (design v9) instead of dissolving
 da084385 Tue 08:51 the lock module learns design v9's scene: the night's stars, a key's star or bird at a place of its own, the wrong one's fall and shake, the right one's gathering and the flame filling its box (old scenes as before)
@@ -108,7 +109,6 @@ af5e9b07 Tue 06:51 the scroll's times (v9-spec 8): a menu, a notice and a warm w
 557413df Tue 06:25 power and Super+U as menus of the family (kawa-menu --family): few rows, their signs and letters; restart and shut down ask twice in their own row
 d25f4928 Tue 05:59 r29: quick settings in the family is in; what comes next for the menus
 2b010ed4 Tue 05:55 the panels on the v9 grid in the one face; quick settings in the family: six rows, pips and switches, a second page for the rest; the signs of both pages
-01fcecd0 Tue 05:09 r29: the menus' row: the engine on the v9 grid and quick settings in the family, built and live; its tests next (the panel's change is not committed yet)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
