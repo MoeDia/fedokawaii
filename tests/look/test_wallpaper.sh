@@ -106,7 +106,7 @@ rc 0 kawa-wallpaper --restore
 eq "$(size_of "$(shown)")" 1920x1080
 eq "$(python3 -I -c 'import sys; from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB"); bad = 0
-for by in range(37, 1080, 37):   # (under the strip of the bar: the top 31 rows are a case of their own)
+for by in range(37, 1080, 37):   # (no strip under the bar now)
     for bx in range(0, 1920, 41):
         sx, sy = bx // 3, by // 3; want = (0xeb, 0x53, 0x24) if (sx + sy) % 2 else (0x18, 0x17, 0x15)
         bad += im.getpixel((bx, by)) != want
@@ -166,22 +166,16 @@ for o in DP-1:2560x1440 HDMI-A-1:3840x2160 DP-2:1080x1920; do   # (the copies th
 done
 lacks "$a" DP-3 "a switched-off monitor is left out"
 
-case_ "the bar's strip (S169): the top 23 rows mixed 80 % towards the theme's ground, rows 23–30 falling away by the ordered dither (4 of 4 pixels, then 3, 3, 2, 2, 1, 1, none), never a half-mixed pixel; nothing under them touched; the light theme's towards its own ground"
-setup; mkdir -p "$PACK/dark"
+case_ "no strip under the bar (S172.2): the picture is shown untouched to its first row; the old strip's tile, masks and pictures go once"
+setup; mkdir -p "$PACK/dark" "$SCREENS/1920x1080"
+: >"$SCREENS/.bar-strip"; : >"$SCREENS/1920x1080/.bar-mask"; : >"$SCREENS/1920x1080/old.png"
 python3 -I -c 'import sys; from PIL import Image
 Image.new("RGB", (1920, 1080), (200, 100, 50)).save(sys.argv[1], "PNG")' "$PACK/dark/road-dusk-pines.src"
 kawa-wallpaper --restore
 eq "$(python3 -I -c 'import sys; from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGB"); g = (0x18, 0x17, 0x15); src = (200, 100, 50)
-mix = tuple(round(0.2 * s + 0.8 * c) for s, c in zip(src, g))
-near = lambda a, b: all(abs(x - y) <= 1 for x, y in zip(a, b))
-bad = sum(not near(im.getpixel((x, y)), mix) for y in range(23) for x in range(0, 1920, 7))
-rows = [sum(near(im.getpixel((x, 23 + i)), mix) for x in range(400, 404)) for i in range(8)]
-half = sum(not near(im.getpixel((x, y)), mix) and im.getpixel((x, y)) != src for y in range(23, 31) for x in range(0, 1920, 3))
-under = sum(im.getpixel((x, y)) != src for y in range(31, 1080, 13) for x in range(0, 1920, 11))
-print(bad, rows, half, under)' "$(shown)")" "0 [4, 3, 3, 2, 2, 1, 1, 0] 0 0"
-[[ -s $SCREENS/1920x1080/.bar-mask ]] && _ok || _no "the mask not kept for the next picture"
-eq "$(find "$SCREENS/1920x1080" -maxdepth 1 -name '*.png' | wc -l)" 1 "the mask is no picture of the cache (not counted, not tidied)"
+im = Image.open(sys.argv[1]).convert("RGB")
+print(sum(im.getpixel((x, y)) != (200, 100, 50) for y in range(0, 40) for x in range(0, 1920, 7)))' "$(shown)")" 0 "the top rows untouched"
+[[ ! -e $SCREENS/.bar-strip && ! -e $SCREENS/1920x1080/.bar-mask && ! -e $SCREENS/1920x1080/old.png ]] && _ok || _no "the old strip's files not retired"
 
 case_ "the crop: from the middle, or towards the side the list names"
 setup
@@ -190,7 +184,7 @@ art "$PACK/dark/tall-one.src" 1920x2160 split; art "$PACK/dark/tall-two.src" 192
 kawa-wallpaper --set pack:tall-one
 [[ $(px "$(shown)" 960 40) =~ ^srgb\(2[0-9][0-9],[0-9],[0-9]\)$ ]] && _ok || _no "north: the top (red) not kept: $(px "$(shown)" 960 40)"
 kawa-wallpaper --set pack:tall-two
-[[ $(px "$(shown)" 960 40) =~ ^srgb\([0-9],[0-9],2[0-9][0-9]\)$ ]] && _ok || _no "centre: not the middle (blue under the bar's strip): $(px "$(shown)" 960 40)"
+[[ $(px "$(shown)" 960 40) =~ ^srgb\([0-9],[0-9],2[0-9][0-9]\)$ ]] && _ok || _no "centre: not the middle (blue): $(px "$(shown)" 960 40)"
 
 case_ "a custom mode with no refresh rate; no wlr-randr at all: the plain ground"
 setup
