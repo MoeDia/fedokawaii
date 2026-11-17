@@ -542,13 +542,14 @@ content, inside its margin of one cell:
   (fzf's pointer; two spaces where no fzf draws): the cursor's fill starts 16 px inside the
   window's hairline (x 17), column 0 one cell further (x 25), rows' icons at x 33 — a panel's pad,
   cursor and indent (§3, §4), measured in Super+U, Super+W and the job windows.
-- **The page** (Super+N's notes and to-do — a notebook): portrait, 64 × 40. The heading on
-  the editor's top row (the tabline), its rule running to the page's edge; under it a blank row
-  that never scrolls. Every text row ruled on its cell's 19th pixel row in `edge2`, from the
-  words' column to the page's edge — the page below the last line ruled to its foot, so the end
-  of the notes is always a fresh page; the margin a 1 px rule in `accent` at the cursor's column,
-  the old notebook's red line. At the foot an unruled row of paper (the page's bottom margin, as
-  the blank row under the heading is its top), then the footer (`muted`). A day's line shows its
+- **The page** (Super+N's notes and to-do — a notebook; the design he approved, S163.4, v9-spec 5, as a
+  terminal holds it): portrait, 64 × 40. The heading on the editor's top row (the tabline): the page's
+  name in `accent_text`, today's date `faint` at the right (as the bar writes it), an `accent` rule under
+  the whole row; under it a blank row that never scrolls. Every text row on a dotted rule in `edge2`, from
+  the words' column to the page's edge — the page below the last line ruled to its foot, so the end of
+  the notes is always a fresh page; before a written line's first row a small square in `accent`, in the
+  margin. At the foot an unruled row of paper (the page's bottom margin, as the blank row under the
+  heading is its top), then `saved`, `faint`, at the right (the to-do: its keys, `muted`). A day's line shows its
   date alone, in `accent_text`; everything else exactly as typed (no markdown styling, nothing
   hidden). The pen keeps three ruled rows of fresh paper ahead of it — typing, after a Return, an
   `o`, a `p`, a `:put`, a paste. The page scrolls by lines: a wrapped line leaves the top whole.

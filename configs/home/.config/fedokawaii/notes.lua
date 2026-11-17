@@ -48,15 +48,13 @@ do
 end
 
 local where = os.getenv("KAWA_NOTES_WHERE") or "~/notes/notes.md"   -- (shown as it is: the footer is a float, no statusline's %)
-local ICON_NOTE = "\243\190\128\188" -- Sumi Icons: note (U+FE03C), as in icons.sh
-local ICON_TODO = "\243\190\131\138" -- Sumi Icons: todo (U+FE0CA), as in icons.sh: the tanzaku
 local BOX = { [false] = "\243\190\128\179", [true] = "\243\190\128\178" }   -- box-off (U+FE033), box-on (U+FE032)
 local TODO = os.getenv("KAWA_TODO") or vim.fn.expand("~/notes/todo.md")
 
 local function colours()
   -- the theme's inks (colors.sh, written by tools/build-themes.py): the current one's, or —
   -- no theme switched on yet — the dark one's, from its own file (no colour is written here)
-  local c = { GROUND = false, EDGE2 = false, MUTED = false, TEXT = false, ACCENT = false, ACCENT_TEXT = false }
+  local c = { GROUND = false, EDGE2 = false, FAINT = false, MUTED = false, TEXT = false, ACCENT = false, ACCENT_TEXT = false }
   local f = io.open(vim.fn.expand("~/.config/fedokawaii/current/colors.sh"))
     or io.open(vim.fn.expand("~/.config/fedokawaii/themes/dark/colors.sh"))
   if f then
@@ -70,15 +68,20 @@ local function colours()
     if not v then error("notes: the theme has no C_" .. k .. " (~/.config/fedokawaii/current/colors.sh)") end
   end
   local g = "#" .. c.GROUND
-  for name, k in pairs({ KawaIcon = "ACCENT_TEXT", KawaName = "TEXT", KawaStitch = "EDGE2", KawaMuted = "MUTED" }) do
+  for name, k in pairs({ KawaIcon = "ACCENT_TEXT", KawaMuted = "MUTED" }) do
     vim.api.nvim_set_hl(0, name, { fg = "#" .. c[k], bg = g })
   end
   vim.api.nvim_set_hl(0, "KawaGround", { bg = g })
-  -- the paper (T21, .claude/notes/notes-notebook.md): a rule under every row in edge2, the margin
-  -- rule in vermilion, a day's line in accent_text on its rule
-  vim.api.nvim_set_hl(0, "KawaRule", { underline = true, sp = "#" .. c.EDGE2 })
+  -- the paper (the design he approved, S163.4, v9-spec 5): a dotted rule under every row in edge2, a small
+  -- mark in the accent before each written line, a day's line in accent_text on its rule; the heading: the
+  -- page's name in accent_text and the date quiet at the right, an accent rule under the whole row
+  vim.api.nvim_set_hl(0, "KawaRule", { underdotted = true, sp = "#" .. c.EDGE2 })
   vim.api.nvim_set_hl(0, "KawaMargin", { fg = "#" .. c.ACCENT, bg = g })
-  vim.api.nvim_set_hl(0, "KawaDay", { fg = "#" .. c.ACCENT_TEXT, underline = true, sp = "#" .. c.EDGE2 })
+  vim.api.nvim_set_hl(0, "KawaDay", { fg = "#" .. c.ACCENT_TEXT, underdotted = true, sp = "#" .. c.EDGE2 })
+  vim.api.nvim_set_hl(0, "KawaHead", { fg = "#" .. c.ACCENT_TEXT, bg = g, underline = true, sp = "#" .. c.ACCENT })
+  vim.api.nvim_set_hl(0, "KawaHeadFill", { bg = g, underline = true, sp = "#" .. c.ACCENT })
+  vim.api.nvim_set_hl(0, "KawaHeadDate", { fg = "#" .. c.FAINT, bg = g, underline = true, sp = "#" .. c.ACCENT })
+  vim.api.nvim_set_hl(0, "KawaFaint", { fg = "#" .. c.FAINT, bg = g })
   vim.api.nvim_set_hl(0, "TabLine", { bg = g }); vim.api.nvim_set_hl(0, "TabLineFill", { bg = g })
   vim.api.nvim_set_hl(0, "TabLineSel", { bg = g }); vim.api.nvim_set_hl(0, "NormalFloat", { bg = g })
   vim.api.nvim_set_hl(0, "KawaDone", { fg = "#" .. c.MUTED, bg = g, strikethrough = true })   -- (a to-do done)
@@ -91,7 +94,8 @@ local function colours()
 end
 
 -- the bottom line, as every text screen's footer: the file and the keys, muted, two columns in
-local function footer_of(name) return "  " .. name .. "  ·  saved as you go  ·  super+n puts it away" end
+-- (the notes: "saved" alone, quiet, at the right — v9-spec 5; the file's own place is the page's name above)
+local function footer_of(_) return string.rep(" ", math.max(2, vim.o.columns - 2 - #"saved")) .. "saved" end
 local function todo_footer(name, typing)   -- (the keys of the moment: an item typed, or the list)
   return "  " .. name .. (typing and "  ·  esc: the list" or "  ·  space ticks") .. "  ·  tab: the notes"
 end
@@ -107,7 +111,7 @@ local function foot_rows(text)
     if not (f.buf and vim.api.nvim_buf_is_valid(f.buf)) then f.buf = vim.api.nvim_create_buf(false, true) end
     vim.api.nvim_buf_set_lines(f.buf, 0, -1, false, { line })
     vim.api.nvim_buf_clear_namespace(f.buf, -1, 0, -1)
-    if hl and #line > 2 then vim.api.nvim_buf_set_extmark(f.buf, vim.api.nvim_create_namespace("kawa_foot"), 0, 2, { end_col = #line, hl_group = hl }) end
+    if hl and #line > 2 then vim.api.nvim_buf_set_extmark(f.buf, vim.api.nvim_create_namespace("kawa_foot"), 0, 2, { end_col = #line, hl_group = line:match("saved$") and "KawaFaint" or hl }) end
     local cfg = { relative = "editor", row = row, col = 0, width = vim.o.columns, height = 1, focusable = false, style = "minimal", zindex = 40 }
     if f.win and vim.api.nvim_win_is_valid(f.win) then vim.api.nvim_win_set_config(f.win, cfg)
     else f.win = vim.api.nvim_open_win(f.buf, false, cfg) end
@@ -146,6 +150,19 @@ local notes = vim.api.nvim_get_current_buf()
 -- syntax back, so that goes off after it. Conceal hides a day's "## " alone: the rules' extmark.
 -- Again after a reload — the day's heading written by kawa-notes is one —: the reload's FileType
 -- starts markdown's highlighting anew)
+-- today as the bar writes it ("MON 16 NOV"): English whatever the locale, the day in two figures
+local DAYS = { "SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT" }
+local MONTHS = { "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC" }
+local function today_words()
+  local t = os.date("*t")
+  return ("%s %02d %s"):format(DAYS[t.wday], t.day, MONTHS[t.month])
+end
+-- a written line's mark (statuscolumn, above): its first row alone
+function _G.kawa_notes_mark()
+  if vim.v.virtnum ~= 0 then return " " end
+  local line = vim.fn.getline(vim.v.lnum)
+  return (line == "" or line:match("^## %d%d%d%d%-%d%d%-%d%d")) and " " or "▪"
+end
 local function plain(b)
   pcall(vim.treesitter.stop, b)
   vim.bo[b].syntax = "OFF"
@@ -156,10 +173,10 @@ local function page()
   vim.opt_local.number = false
   vim.opt_local.relativenumber = false
   vim.opt_local.signcolumn = "no"
-  -- the margin: two columns of paper, the vermilion rule, a column — the words at the fourth, where
-  -- a list row's glyph stands (as the fold column's four did); drawn on the ruled rows below the
-  -- text too (statuscolumn runs for virtual lines)
-  vim.opt_local.statuscolumn = "%#KawaGround#  %#KawaMargin#│%#KawaGround# "
+  -- the margin: two columns of paper, a written line's mark (a small square in the accent: a line's first
+  -- row alone, never a blank line's, a wrapped row's or the ruled rows under the text), a column — the
+  -- words at the fourth, where a list row's glyph stands
+  vim.opt_local.statuscolumn = "%#KawaGround#  %#KawaMargin#%{v:lua.kawa_notes_mark()}%#KawaGround# "
   vim.opt_local.foldcolumn = "0"
   vim.opt_local.foldmethod = "manual"
   vim.opt_local.foldenable = false
@@ -178,11 +195,13 @@ local function page()
   -- (the tabline fills %= with spaces, not the winbar's ─: the rule is drawn out, edge2, from after
   -- the name to the page's right edge, where the paper's rules end too — a notebook's lines run to
   -- its edge — again at each resize)
-  local icon, word = is_todo and ICON_TODO or ICON_NOTE, is_todo and "to-do" or "notes"
-  local n = vim.o.columns - vim.api.nvim_strwidth("  " .. icon .. "  " .. word .. " ")
+  -- (the design he approved, S163.4: the page's name in the accent's words ink, today's date quiet at the
+  -- right, an accent rule under the whole row — the row's own underline, to its last column but the margins)
+  -- (another file opened in the window — :e ~/notes/trip.md —: its own name, without its ending)
+  local word = is_todo and "to-do" or b == notes and "notes" or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
   vim.o.showtabline = 2
-  vim.o.tabline = "%#KawaGround#  %#KawaIcon#" .. icon .. "%#KawaGround#  %#KawaName#" .. word
-    .. " %#KawaStitch#" .. string.rep("─", math.max(2, n))
+  vim.o.tabline = "%#KawaGround#  %#KawaHead#" .. word .. "%#KawaHeadFill#%=%#KawaHeadDate#"
+    .. today_words() .. "%#KawaGround#  "
   vim.opt_local.winbar = "%#KawaGround# "
   foot_text = is_todo and todo_footer(name, vim.api.nvim_get_mode().mode:sub(1, 1) == "i") or footer_of(name)
   foot_rows(foot_text)

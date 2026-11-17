@@ -64,7 +64,7 @@ they break.
 | r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its sign" · tests/session/test_bar.sh "the style (the design of 16 Nov 2026)" · tools/regress/bar-geometry.sh |
 | r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, then the Fedora head (r28-d1), now the skull (S100, S108.2) | tests/session/test_bar.sh "the style (the design of 16 Nov 2026)" |
 | r27-1919-2 | every custom icon alive, unique | open T19q: his design review of the icons (an owner call); the drawn icons' checks, tests/static/test_generated.sh, pass (checked Mon 9 Nov) |
-| r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (the tanzaku, to-do, the rule)" |
+| r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (to-do, as the notes'" |
 | r24-13 r25-3 r27-bug-3 r27-13a | dropdown rows answer the pointer from the first frame, no click first; static rows never selectable | tools/regress/menu-first-click.sh · tests/menus/test_panel.sh "it opens under the pointer" · tests/menus/test_panel.sh "one light in every panel and menu" |
 | r27-bug-7 | Super+C opens centred under the date | tools/regress/calendar-middle.sh · tests/menus/test_panel.sh "--middle (the calendar, the timer)" |
 | r27-bug-8 | one popup at a time, every combination | tools/regress/one-popup.sh · tests/session/test_popups.sh "a popup raised over a menu" · tests/menus/test_panel.sh "opening one closes the one open" |
