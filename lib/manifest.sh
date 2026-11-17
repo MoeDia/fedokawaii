@@ -36,6 +36,10 @@ PKG_BASE=(
 )
 PKG_REMOVE=(nano nano-default-editor vim-minimal vim-enhanced vim-default-editor   # one editor: neovim
             dracut-config-rescue                                                   # no rescue boot entry
+            avahi libdaemon f2fs-tools nilfs-utils udftools ntfs-3g-system-compression   # a Server install's extras, the PC never had them (r29 g01)
+            systemd-networkd passim ipset ipset-libs whois-nls mkpasswd wcurl memstrack rpm-plugin-audit
+            polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3
+            pkcs11-provider p11-kit-server fwupd-plugin-modem-manager
             systemd-oomd-defaults)                                                 # no whole-session kills (FORBIDDEN_PKGS)
 
 # ── phase 2 ─────────────────────────────────────────────────────────────────
@@ -232,6 +236,10 @@ FORBIDDEN_PKGS=(
   dracut-config-rescue                                                         # no rescue image
   ffmpeg-free                                                                  # RPM Fusion ffmpeg only
   mesa-vulkan-drivers-freeworld                                                # Vulkan: Fedora's own (PKG_GPU_COMMON)
+  avahi libdaemon f2fs-tools nilfs-utils udftools ntfs-3g-system-compression   # not a desktop's: PKG_REMOVE
+  systemd-networkd passim ipset ipset-libs whois-nls mkpasswd wcurl memstrack rpm-plugin-audit
+  polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3
+  pkcs11-provider p11-kit-server fwupd-plugin-modem-manager
 )
 FORBIDDEN_amd=(mesa-va-drivers)                                                 # VA-API: the freeworld build only
 

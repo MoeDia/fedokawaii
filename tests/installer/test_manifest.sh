@@ -42,7 +42,7 @@ case_ "forbidden by the names Fedora's packages have, not by their commands (rpm
 f=$(m 'printf "%s\n" "${FORBIDDEN_PKGS[@]}"')
 has "$f" SwayNotificationCenter; grep -qx swaync <<<"$f" && _no "swaync is a command: its package is SwayNotificationCenter" || _ok
 case_ "lazygit from its own release, pinned like yazi (its COPR is no longer kept): no package, no COPR"
-lacks "$(all amd)" lazygit; eq "$(m 'echo "${COPRS[*]}"')" "ilyaz/LACT zzahkaboom24/grub-btrfs imput/helium"
+lacks "$(all amd)" lazygit; eq "$(m 'echo "${COPRS[*]}"')" "ilyaz/LACT zzahkaboom24/grub-btrfs"
 has "$(m 'printf "%s\n" "${RETIRED_PKGS[@]}"')" lazygit
 has "$(m 'printf "%s\n" "${RETIRED_PKGS[@]}"')" nss   # r28-s60d2: an old install's nss went red in verify
 u=$( . "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}" )
@@ -51,6 +51,11 @@ case_ "one sound-processing stack, PipeWire's own: EasyEffects and Calf retired 
 for p in easyeffects calf; do lacks " $(all amd | tr '\n' ' ') " " $p "; has "$(m 'printf "%s\n" "${RETIRED_PKGS[@]}"')" "$p"; done
 case_ "every package setup removes is also forbidden afterwards (verify keeps it out)"
 eq "$(comm -23 <(m 'printf "%s\n" "${PKG_REMOVE[@]}"' | sort -u) <(m 'printf "%s\n" "${FORBIDDEN_PKGS[@]}"' | sort -u))" ""
+case_ "a Server install's extras (r29 g01: avahi, networkd, passim, the f2fs/nilfs/udf tools …) are removed by setup and forbidden after, so a fresh install and this PC hold the same packages"
+for p in avahi systemd-networkd passim f2fs-tools nilfs-utils udftools wcurl; do
+  grep -qx "$p" <<<"$(m 'printf "%s\n" "${PKG_REMOVE[@]}"')" && _ok || _no "$p not in PKG_REMOVE"
+  grep -qx "$p" <<<"$(m 'printf "%s\n" "${FORBIDDEN_PKGS[@]}"')" && _ok || _no "$p not in FORBIDDEN_PKGS"
+done
 case_ "systemd-oomd's rules (systemd-oomd-defaults): removed in phase 1 and forbidden after — its kill takes a whole cgroup, the session"
 grep -qx systemd-oomd-defaults <<<"$(m 'printf "%s\n" "${PKG_REMOVE[@]}"')" && _ok || _no "not in PKG_REMOVE"
 grep -qx systemd-oomd-defaults <<<"$(m 'printf "%s\n" "${FORBIDDEN_PKGS[@]}"')" && _ok || _no "not in FORBIDDEN_PKGS"
