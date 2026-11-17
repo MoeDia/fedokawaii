@@ -65,10 +65,10 @@ static const unsigned int anim_tag_ms      = 360;  /* a workspace move, all of i
 static const unsigned int anim_tag_wave    = 0;    /* …ms between the first window's start and the last's */
 static const unsigned int anim_unlock_ms   = 420;  /* the lock screen dissolving off the
                                                     * desktop once the password is right */
-static const unsigned int anim_unroll_ms   = 460;  /* a warm window shown (Super+U, N, V):
+static const unsigned int anim_unroll_ms   = 200;  /* a warm window shown (Super+N, V; v9-spec 8):
                                                     * it unrolls from its top edge, its rod
                                                     * (the frame's foot) travelling down */
-static const unsigned int anim_rollup_ms   = 240;  /* …put away: rolls up into its top edge */
+static const unsigned int anim_rollup_ms   = 130;  /* …put away: rolls up into its top edge */
 static const unsigned int anim_slide_ms    = 300;  /* tiled windows making room: each slides
                                                     * from where it was to its new place */
 static const unsigned int anim_wash_ms     = 1200; /* a theme switch, a new wallpaper: the
@@ -77,16 +77,15 @@ static const unsigned int anim_wash_hold_ms = 3000; /* …a cover never told to 
 /* layer surfaces, by their namespace (§11): the panels' menus unroll and roll up, as a warm window,
  * and stay a scroll while shown (mounted: the two rods and the silk round the frame);
  * a dialog (its seals) unrolls the same, its own rods drawn in it (sa16);
- * a notice dissolves in and out; the level display comes at once (with its key) and dissolves away;
- * the screensaver dissolves off into what it covered (it comes in its own way). Any other (the bar,
- * the wallpaper, the wash): at once */
+ * a notice unrolls and rolls up the same (v9-spec 8: one motion, the scroll; nothing fades, S162); the
+ * level display comes and goes at once (with its key);
+ * the screensaver dissolves off into what it covered (it comes in its own way: the lock's row of the
+ * plan makes both the scroll). Any other (the bar, the wallpaper, the wash): at once */
 static const LayerAnim layeranims[] = {
 	/* namespace        in ms  out ms  rolls  mounted */
-	{ "kawa-panel",     460,   240,    1,     1 },
-	{ "kawa-dialog",    460,   240,    1,     0 },
-	{ "kawa-dim",       180,   120,    0,     0 },
-	{ "notifications",  240,   200,    0,     0 },
-	{ "kawa-level",     0,     300,    0,     0 },
+	{ "kawa-panel",     200,   130,    1,     1 },
+	{ "kawa-dialog",    200,   130,    1,     0 },
+	{ "notifications",  200,   130,    1,     0 },
 	{ "kawa-saver",     0,     180,    0,     0 },
 };
 
