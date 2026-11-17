@@ -635,7 +635,7 @@ do_facts() {
     printf "round tooling: units %s, sudo rule %s, polkit rule %s, worktrees %s\n" "$(systemctl --user list-unit-files 2>/dev/null | grep -c "^r27-")" \
       "$(ls /etc/sudoers.d/90-claude-temp 2>/dev/null | wc -l)" "$(ls /etc/polkit-1/rules.d/00-fedokawaii-round.rules 2>/dev/null | wc -l)" "$(ls -d ~/repos/fk-* 2>/dev/null | wc -l)"
     printf "in user@.service.d (his, all users): "; ls /etc/systemd/system/user@.service.d/ 2>/dev/null | tr "\n" " "; echo
-    printf "the browser: "; rpm -q helium-bin; printf "its Widevine: "; jq -r .version /usr/local/lib/fedokawaii-widevine/manifest.json 2>/dev/null || echo none
+    printf "the browser: "; rpm -q firefox
     printf "the play world: "; id asobi 2>/dev/null | cut -d" " -f1; sudo flatpak --system list --columns=application 2>/dev/null | tr "\n" " "; echo
     printf "Flatpaks in this account: "; flatpak --user list 2>/dev/null | wc -l
     printf "snapshots: "; sudo snapper list-configs 2>/dev/null | sed 1,2d | cut -d" " -f1 | tr "\n" " "; rpm -q grub-btrfs

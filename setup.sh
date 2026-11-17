@@ -1445,7 +1445,7 @@ i2c_dev() {   # i2c-dev at every boot (monitor brightness over DDC/CI), and now:
 }
 s_look()    { dnf_install "${PKG_LOOK[@]}"; }
 # (tree-sitter-cli recommends "nodejs", Node 22: never taken — exclude_from_weak, s_dnf)
-s_apps()    { local p; mapfile -t p < <(not_waiting "${PKG_APPS[@]}"); dnf_install "${p[@]}"; s_widevine; }   # (a COPR's waits: grub-btrfs)
+s_apps()    { local p; mapfile -t p < <(not_waiting "${PKG_APPS[@]}"); dnf_install "${p[@]}"; }   # (a COPR's waits: grub-btrfs)
 s_virt()    { dnf_install "${PKG_VIRT[@]}"; }       # (libvirt's daemons start on demand: nothing to enable)
 
 s_upstream() {
@@ -1476,11 +1476,6 @@ s_localsend() {
 s_stoat() {
   contained install_stoat
   ((CONTAINED_RC == 0)) || log "Stoat is not installed yet (why: above, or $LOG_FILE) — update and repair try again"
-}
-# Widevine (lib/upstream.sh): never a reason to stop — update and repair try again
-s_widevine() {
-  contained install_widevine
-  ((CONTAINED_RC == 0)) || log "Widevine is not installed yet (why: above, or $LOG_FILE): Spotify waits for it — update and repair try again"
 }
 # Syncplay (lib/upstream.sh): never a reason to stop — update and repair try again
 s_syncplay() {
@@ -3056,7 +3051,6 @@ update_steps() {
   step_on "LocalSend" install_localsend
   step_on "Stoat" install_stoat
   step_on "the local AI fixer" install_fixer
-  step_on "Widevine (Spotify's player)" install_widevine
   step_on "ble.sh" install_blesh
   step_on "the tools this desktop no longer has" retire_upstream
   step_on "the play world (its Flatpaks at their newest)" s_asobi
@@ -3403,7 +3397,6 @@ r_upstream() {   # release binaries and fonts present (each is a no-op when curr
   install_blesh || rc=1
   install_localsend || rc=1
   install_stoat || rc=1
-  install_widevine || rc=1
   return "$rc"
 }
 # dwl itself: its own wlroots, the libraries under both, and the binary — built again from the
