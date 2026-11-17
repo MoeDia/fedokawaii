@@ -5650,3 +5650,4 @@ r29-note-s117: Firefox 160.0 installed by apply; desktop id org.mozilla.firefox.
 r29-note-film: design tour film recorded live by script (88 s, 60 fps, 1.9 MB), pushed to pulse img/design-tour.mp4; verified by contact sheet of frames; lock not included.
 r29-note-g01: 22 Server-install extras to PKG_REMOVE and FORBIDDEN_PKGS, two VM-only log lines into docs/known-messages.md; verified: tests/installer/test_manifest.sh 85/85, static suite via r29-commit (6fbb4f98); fresh-VM proof running as unit r29-g01-vm (~/.local/share/r29/g01-smoke.log), result read by a later sitting.
 r29-note-q02: root's blank line after a silent command: not reproduced with the one-line prompt; pty capture of sudo -H bash -i in foot: one newline (133;D to 133;A); tests/content/test_shell.sh new case, 222/0
+r29-note-c0b: CLAUDE.md shrunk (round 28 section out), 24 notes files kept until r03; verified: tests/run.sh static via r29-commit
