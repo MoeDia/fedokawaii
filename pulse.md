@@ -93,6 +93,7 @@ Plan: 55 done, 1 now, 1 owner, 65 todo
 ## Last commits
 
 ```
+01fcecd0 Tue 05:09 r29: the menus' row: the engine on the v9 grid and quick settings in the family, built and live; its tests next (the panel's change is not committed yet)
 57215fb5 Tue 04:45 r29: the menus' row: how the panel takes the face, step by step
 a3455607 Tue 04:42 Sumi Face: the one face with its small letters and the one sign set, for the menus (v9); the menus' plan on its row
 d3cf69f5 Tue 04:24 r29: the v9 bar applied and shot in both themes; the menus next
@@ -107,7 +108,6 @@ fa7b9b52 Tue 02:04 the bar's tests follow it: the arrow, the boxes, one ink, 6 p
 34fd70f7 Tue 01:45 the bar of the approved design (S166, v8): bare on the wallpaper in the one face, 23 rows; the old bar's pictures gone; S168 to S170 in the plan
 860babb4 Tue 00:02 r29: the bar's row: where the v8 build stands (live as a trial, the tree uncommitted)
 abc6d4bd Mon 23:39 r29: S154 to S167 in the plan (the approved design, rows v00 to vk); the undo: tag pre-v6-trial
-efe1e601 Mon 16:59 tools: measure-shots.py, a first version (box, centring, air on four sides); a sweep and a measure are running
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
