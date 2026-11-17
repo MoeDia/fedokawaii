@@ -34,6 +34,6 @@ playing() {   # something plays, or holds the idle in logind
 while playing; do sleep 30; done
 exec 9>&-
 case $1 in
-  away) exec kawa-saver --idle ;;
+  away) KAWA_SAVER_MOOD=$(kawa-sun 2>/dev/null) exec kawa-saver --idle ;;   # (the lock's own mood, by the clock: the saver is the lock asleep)
   dark) exec kawa-lock --screens off ;;
 esac

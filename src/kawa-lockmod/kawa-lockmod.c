@@ -2,7 +2,8 @@
  * kawa-lockmod — the lock screen's own part of gtklock (a gtklock 4 module; kawa-lock loads it
  * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). On every screen:
  *
- *  The scene (since r28 sa31 LK-2, tools/build-lk2.py: a Game Boy screen, 480 × 270 shown 4 ×, no gate).
+ *  The scene. (The lock's own is design v9's since 17 Nov 2026 — "The night and the sun" below; what is said
+ *  here of a row of marks, a gate, a tanuki and his lines is a scene's without `typed`: LK-2, tools/build-lk2.py.)
  *  The mood's picture (KAWA_LOCK_ART/
  *  lock-scene.png) drawn under gtklock's layout at the most the screen holds whole — pixel for pixel
  *  at its own size or a whole number of times it, smooth otherwise —, centred, the ground of

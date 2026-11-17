@@ -1,6 +1,8 @@
 /*
  * kawa-saver — the screensaver: the lock asleep (the owner, 4 Nov: "an upgrade to match the new design"; one
- * world with the lock — since S114.11, 13 Nov, the lock LK-2's own pixel scene: tools/build-saver.py).
+ * world with the lock — since design v9, 17 Nov 2026, the night with its lantern out but for an ember, the sun a
+ * ring: a `plain` scene, tools/build-lock.py; it comes as the lock's scroll and leaves at once, world.h. What is
+ * said below of the painting, its shade, air and seal, and of the world waking, is a scene's that is not plain).
  *
  *   kawa-saver         now (a look at it: any input ends it, nothing locks)
  *   kawa-saver --idle  away 15 minutes (kawa-idle, from swayidle: never while something

@@ -240,8 +240,10 @@ static bool read_art(const char *home)
 	if (n <= 0)
 		return false;
 	link[n] = 0;
-	const char *mood = strrchr(link, '/');
+	const char *mood = strrchr(link, '/'), *asked = getenv("KAWA_SAVER_MOOD");
 	mood = mood ? mood + 1 : link;
+	if (asked && (!strcmp(asked, "dark") || !strcmp(asked, "light")))
+		mood = asked;                     /* (kawa-idle: the lock's mood, by the clock — it is the lock asleep) */
 	art.light = !strcmp(mood, "light");
 	art.haze = !art.light;
 	M = &moods[art.light];

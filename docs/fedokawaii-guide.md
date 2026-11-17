@@ -1701,22 +1701,22 @@ while it waits is in ch. 40.
 
 ## 6.6 Locking the screen
 
-<!-- fig:lock | The lock screen in both themes: a Game Boy screen at night, the temple gate shut, two stone lanterns, the tanuki at the gate with his staff and his box at the foot (dark: lamp-lit ink, stars; light: paper, olive, sage, slate). -->
+<!-- fig:lock | The lock screen in both themes: the night with its stars and one stone lantern (dark); the day and one sun (light). A few typed keys: stars lit, birds hovering. -->
 
-The **lock screen** (gtklock, started by `kawa-lock`) is a picture, not a form: a Game Boy
-screen, 160 × 144 of its own pixels, each of them 4 × 4 on a 1080p screen, in four shades of
-the theme and nothing else. A roofed temple gate stands shut between pines, two stone lanterns flicker beside
-it (on the dark, the stars twinkle), and at the gate waits a tanuki with his staff, his box at
-the foot of the screen: "Who goes there?". No date, no time, no keys.
+The **lock screen** (gtklock, started by `kawa-lock`) is a picture, not a form. On the dark
+theme it is a night sky: small stars, and one stone lantern alone in the middle, its flame
+alive, rising and falling slowly. On the light theme it is the day and one sun. No date, no
+time, no words, no keys. It comes down over the desktop like a hanging scroll, on a lacquer
+rod, in under a second.
 
-Each character you type is a small heart in his box — the newest seventeen show — and a bar
-after them blinks once a second while the lock waits for you; he reacts to every key (three
-moves in turn, never telling which key), and to a deleted one. A wrong password: he shuts his
-eyes and shakes his head, the hearts scatter, "...not quite.", and the line is empty again. The
-right one: "Welcome home!", he bows, the gate's doors slide open and the view walks through,
-then the lock dissolves off the desktop. With Caps Lock on, the hearts change shade and he says
-"Whoa, CAPS LOCK!": a password typed in capitals is wrong, so press Caps Lock first. The login
-screen (§6.1) is the lock's twin: the same gate, his own words.
+Each character you type lights one new star somewhere in the sky — or, by day, adds one small
+bird that hovers there. Where it lands is chance; it never tells which key. A deleted
+character takes the last one away. A wrong password: the stars (the birds) drop away and the
+lantern (the sun) shakes once — type it once more. The right one: they travel into the
+lantern's flame (into the sun), the flame fills its box, and the scroll rolls up off the
+desktop, which was there all along. With Caps Lock on, the stars and birds you type are red:
+a password typed in capitals is wrong, so press Caps Lock first. The login screen (§6.1)
+still shows the lock of before: a tanuki at a temple gate.
 
 A wrong password is answered at once — within half a second. Fedora's own setting waits two
 seconds before saying so (to slow down guessing); the lock's own password check
@@ -1737,7 +1737,7 @@ or music plays:
 
 | What you do | What happens |
 |---|---|
-| nothing, for 15 minutes | the screensaver: the lock's own painting asleep, the figure's eyes shut and its dim light breathing, the fires alive, smoke and embers on the dark, gold dust and petals on the light, the time a red seal struck at another third of the frame every minute. The lock comes up under it, so the first key or move of the mouse only wakes the world: the painting opens onto the lock, the figure's eyes open, and the key itself goes nowhere |
+| nothing, for 15 minutes | the screensaver: the lock asleep — the same night with its stars still and the lantern's light out but for one ember that pulses slowly; by day the sun is a ring. It comes down as the lock does. The lock comes up under it, so the first key or move of the mouse only ends it: the lock is there, the lantern lit again, and the key itself goes nowhere |
 | nothing, for 30 minutes | the screens power off (windows stay where they were); the first key wakes them |
 | a video or music playing (the browser, mpv, any player), or a program holding off idleness | none of the two: they wait until it stops |
 | **Super+Escape** (or *lock* in the power menu) | the screen locks; still locked 90 seconds later, the computer sleeps. Unlock before then and it stays awake |
@@ -15388,7 +15388,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | drives | `configs/home/.config/udiskie/config.yml` (what opens by itself, the hook); `bin/kawa-drives` (the notices, the mark, the menu, eject); `configs/home/.config/yazi/plugins/drives.yazi/main.lua` (M in yazi) | YAML · bash · Lua | `kawa-drives` at once; udiskie's file at the next login; M the next time yazi starts | drives |
 | autostart, idle and lock times | `configs/home/.config/dwl/autostart.sh` (the `swayidle` line: seconds) | POSIX sh | next login | autostart |
 | the lock screen | `bin/kawa-lock`; its layout: `configs/home/.config/fedokawaii/lock.ui`; its colours: `configs/home/.config/fedokawaii/themes/{dark,light}/gtklock.css` | bash · GTK UI XML · CSS | the next lock | — |
-| the lock's and login's pictures, the boot splash | `tools/build-lk2.py` draws the two lock scenes (LK-2, a Game Boy screen and its tanuki, nothing fetched); and the login's twin (`greet-*`, `configs/setup/greeter`); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
+| the lock's and login's pictures, the boot splash | `tools/build-lock.py` draws the lock and its sleep from `art/lock.txt` (the night, the lantern, a key's star and bird, the sun; nothing fetched); `tools/build-lk2.py` the login's scene (`greet-*`, `configs/setup/greeter`: a Game Boy screen and its tanuki); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
 | icons | `art/icons.txt` — `#` is a pixel. The menu draws them into the font with `tools/build-icons.py`, fetching fontTools once | text grids | next login | icons |
 | pointers | `art/cursors.txt`, then `python3 tools/build-cursors.py` in the copy | text grids | at the next theme switch (dwl loads them again), else the next login | — |
 | packages | `lib/manifest.sh`, and a row in `PACKAGES.md` | bash lists | apply installs them (repair) | packages |
@@ -16405,7 +16405,7 @@ a package is §42.11.
 | launcher and every menu | `kawa-panel` (this repository, Python and GTK), through `kawa-menu` | one look for the launcher, every menu and quick settings, one process; its sums answered as you type |
 | terminal | foot | fast, live dark/light palettes, prompt integration, pictures (Sixel) |
 | login | greetd + `kawa-greet` (this repository, Python and GTK) in cage | the lock screen's twin: your password only, in the theme you last had; cage is the smallest compositor that shows one window |
-| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — a Game Boy screen, a tanuki at a temple gate, the password as hearts in his box — and the login screen is its twin; wlopm powers the screens off without moving windows |
+| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — a night sky and one stone lantern, or the day and its sun; every typed key a star or a bird —; wlopm powers the screens off without moving windows |
 | quick settings | `kawa-panel` (this repository, Python and GTK) · `kawa-quick` | a panel of tiles and meters, drawn on the pixel grid in the theme's colours; the launcher and the menus are the same panel's |
 | clipboard | wl-clipboard · cliphist · fzf · `kawa-clipkeep` (this repository, C) | history of text and pictures with a searchable window and picture previews (ImageMagick, as sixels); copies that outlive their program — the one clipboard keeper for wlroots is not packaged for Fedora, and a small one is quick to check |
 | notifications | mako | |

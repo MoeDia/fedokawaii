@@ -21,9 +21,11 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
-| the lock (LK-2 "dmg"; `tools/build-lk2.py`) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`): the same tanuki, gate, pines and lanterns, no stars |
-| the lock's wallpaper (`build-lk2.py` paper()) | deep lacquer: the ground `181715` at the edges, lifted OKLab L +.018 to the middle by a soft round vignette, a fine brushed grain (sd .0024 L, under 2 % peak to peak); the frame `2d251e` stands 1.18:1 above it, its lit bevel 1.59:1 | warm washi: the ground `e8e3c2` lifted +.022 to the middle, a grain and 260 faint fibres (±.007 L); the frame `36382e` 9.3:1 |
-| its words | the tanuki's line in his box: "Who goes there?" | the same |
+| the lock (design v9, he approved it 16 Nov 2026, S166, refined S171; `tools/build-lock.py` from `art/lock.txt`) | the night: its ground `100e0d`, 54 small stars (`423b32`, about one in ten at a time `685e4e`), one stone lantern alone in the middle (stone `8c7c60`, its shaded side `685c46`, the roof's lit edge `e7cfa1`, the light box `482414`, the flame `eb5324` tipped `e2b540`); no disc of light, nothing round it | the day: its ground `f0ead6` and one sun, a disc of 78 px in `ce481e` |
+| a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
+| asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
+| the login (LK-2 "dmg", `tools/build-lk2.py`: the lock before design v9, until the login takes the lock's scene) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling; round it deep lacquer (`181715`, a soft vignette, a fine grain) | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`); round it warm washi (`e8e3c2`, a grain, faint fibres) |
+| its words | the tanuki's line in his box: "Ah, you are back!" | the same |
 | the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
@@ -665,38 +667,29 @@ is drawn in Sumi UI.
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
-- **Lock** (gtklock + kawa-lockmod; LK-2 "dmg"; `tools/build-lk2.py`, drawing and palettes
-  from `tools/lk2-parts.py`). A 480 × 270 scene shown 4 × on 1080p, pixel for pixel, the Game Boy's case colour
-  round it (`ground`), its bezel `edge` (dark) / `art_ink` (light); nothing but the Game Boy screen in its middle,
-  160 × 144 (no clock, no date, no power, no LED: "Focus"). Four shades a mood, nothing else, each a token (S41,
-  `TOKENS` in build-lk2.py), lightest first, 0.18–0.27 apart in OKLab L: dark `text` `art_olive` `hi` `lo` (lamp-lit
-  sumi, `lo` a step under the case), light `view` `art_olive` `muted` `text` (paper, olive, sage, slate). On it a roofed temple gate,
-  shut, pines at the edges, two stone lanterns whose windows flicker (`anim flame0`, `flame1`: 3 × 2 lights, four
-  frames, out of step), on the dark the stars twinkling (`anim stars`, eight frames); the tanuki at the gate with his
-  staff (`lock-tanuki.png`/`.txt`: 17 cells of 28 × 40, nine states — idle with a blink, start, ready, three key
-  reactions in turn that never tell which key, delete, right: he bows, wrong: eyes shut, he shakes his head); his box
-  at the foot of the screen, a 1 px double frame, his line in it ("Who goes there?"): 3 px of air left, right and
-  under the box; inside, 5 px over the words, left of them, between them and the hearts and under the hearts
-  (`tools/regress/lock-geometry.sh`); the hearts drawn with the scene's filter, never smoothed. Each character a heart
-  (`lock-marks.png`, 8 × 8) in the box, 8 px apart, the newest seventeen in sight, in the darkest shade (`caps`, the
-  second shade, while Caps Lock is on); the caret a bar as tall as a heart, the same shade. There is no gate strip
-  (`plate` of no size, no `gate` in `lock-scene.txt`): the gate stays shut while you type. A wrong password says so at
-  once (the tanuki's wrong state, the hearts scatter), and the line is empty again; the right one: "Welcome home!",
-  he bows, the gate's doors slide apart a pixel every 30 ms from 0.3 s (`opens`, `lock-opens.png`, 21 frames of
-  40 × 50), and from 1.0 s the view walks through, the screen 130 px down in 0.6 s, smoothstep, 60 frames a second
-  as a Game Boy's (`walk`, `lock-walk.png`: the open screen without the box, beyond it above); then dwl dissolves
-  the scene off the desktop. What PAM says is one line of words under the screen (`words`).
-  Still to come: the moon, wind in the pines.
-- **Login** (greetd + kawa-greet): LK-2's twin (`tools/build-lk2.py` writes `greet-*` into
-  `configs/setup/greeter/`): the same gate and tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
+- **Lock** (gtklock + kawa-lockmod; design v9: `tools/build-lock.py` from `art/lock.txt`, the scene's words in
+  `lock-scene.txt`). The screen's own pixels, 1920 × 1080, drawn 1 : 1. No clock, no date, no words, no frame, no
+  button. Dark: the night — the ground, 54 stars of 2 or 3 px (the same places every time, none within 230 px of the
+  middle; about one in ten shows brighter, others every 2 s) and the stone lantern (`art/lock.txt`, 15 × 18 drawn
+  6 ×) in the middle, alone: its flame four frames, 6 a second, and it rises and falls by one of its pixels, 2 s at
+  each height. Light: the day — the ground and one sun. Every key lights one star (a cross for 0.3 s) or adds one
+  bird (its wings beat every 0.4 s) at a place of its own, by chance alone — never the key's —, at least 210 px
+  from the middle, 150 px from the others, 48 px inside the screen; a delete takes the last. With Caps Lock on
+  they are drawn in the accent (`caps`): the one warning, without a word. A wrong password: they fall off the
+  screen's foot in 0.4 s and the lantern (the sun) goes one of the lantern's pixels left, then right, once. The
+  right one: they travel into the flame (the sun) in 0.5 s, slow away and fast in, the flame fills the light box in
+  0.2 s (five frames), and the scene rolls up (§11). Nothing fades anywhere in it. What PAM says is one line of
+  words low on the screen (`words`). 5 s with nothing happening and the screens go off.
+- **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into
+  `configs/setup/greeter/`; it takes the lock's scene in its own step): a Game Boy screen, a temple gate and its tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
   "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
   motion (§11).
-- **Screensaver** (kawa-saver): the lock asleep — one world with the lock (S114.11: until 13 Nov 2026 it still showed the old lock's engraved painting, the oni and the angel). `saver-wall.png` is the lock's own scene 4× (the Game Boy, its words gone from the box), over it one patch, the tanuki's eyes shut (`saver-lids.png`), the scene's own moving parts (pines, moon, stars, the stone lanterns' flames and pools: `saver-NAME.png`), the time a pixel seal (4 × 4 px a pixel, Sumi UI 16 Bold's digits) stamped on the dark either side of the Game Boy, no smoke. `saver-scene.txt`: tools/build-saver.py, from the lock's parts. The dark lies over it, deep on the dark mood, the gold hour on the light, open round the
-  fires and breathing with them, and the sleeper has its own dim light, breathing slower (a little over 7 s); the stone lanterns' own flames burn in it (saver-flame0.png, saver-flame1.png); on the dark, embers
-  rise, cooling (no smoke: a lantern's flame is two pixels); on the light, gold dust hangs in the air and petals fall. Twelve steps a second, each thing a layer of its own, the
-  small ones scaled up smooth by the compositor. The time is a seal, 168 × 228 px, a square of 4 px pixels with its corners cut (the worn stone went with the painting), its digits
-  (12-hour, two rows of two) cut out: the painting shows faintly through them. Every minute it is struck at another third of the frame (`spot`, clear of the figure, in turn across the frame, a little aside each time) in the hot ink, and cools in a second. Away (`--idle`) the
-  lock comes up under it once the painting covers the screen; the first key or move wakes the world (§11), no key reaches anything.
+- **Screensaver** (kawa-saver): the lock asleep, the same scene (`saver-wall.png`, `saver-scene.txt`: a `plain`
+  scene, `tools/build-lock.py`). Dark: the night with its stars still, the lantern at its lower height, its stone
+  dimmed, its light out but for one ember — one of the lantern's pixels on the box's floor, pulsing in four steps
+  of 0.9 s (`saver-ember.png`), never a fade. Light: the sun a ring 12 px thick. Nothing else: no shade, no air, no
+  time. Away (`--idle`) the lock comes up under it once it covers the screen; the first key or move ends it — that
+  key reaches nothing — and the lock is there, the same picture awake.
   The screens dark: no step, no frame, no CPU.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the
   vermilion seal and the same frame; the installer's screens likewise.
@@ -736,14 +729,13 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 | a menu, panel or popup, a warm window (Super+N, V), a floating terminal (Super+R, W …) shown · put away | a hanging scroll (omori): two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges, closed the rods lie one on the other; unrolling, the top rod stays and the other falls like a weight, bounces twice; rolls up into its top edge, pulled up gathering speed; a menu (kawa-panel) keeps its rods and silk, full, for as long as it is open (mounted; a dialog, kawa-dialog, has its own rods); a warm window's fade out over an unroll's last 22 %, in over a roll-up's first 22 % | 200 · 130 |
 | a notice | unrolls from its top edge and rolls back up, as a menu (v9-spec 8: one motion, the scroll; S162: nothing fades) | 200 · 130 |
 | the level display | at once with the key; gone at once | 0 · 0 |
-| the lock comes | at once | 0 |
-| a key · a delete (LK-2) | a heart in the box, the tanuki's key reaction (one of three in turn) · the last heart goes, he looks round | 100 · 200 |
-| the lock goes (the right password) | the tanuki bows, the doors slide open (0.3 to 0.93 s), the view walks through the gate (1.0 to 1.6 s), then dwl dissolves the scene off the desktop | 1600 · 420 |
-| a wrong password | the hearts scatter, the tanuki shuts his eyes and shakes his head (1.02 s), the line is empty again | 240 |
+| the lock comes | its scroll comes down over the desktop: a lacquer rod 12 rows thick (`3f0b00`, `96493f` × 2, `7f2622` × 4, `742924` × 2, `4a1713` × 2, `200e0c`; a gold block 8 × 10, `e2b540`, at each end) travels from over the screen's top to under its foot, the scene unrolled above it, the desktop still there below; the picture never moves, scales or fades; smoothstep (dwl's `lockroll`) | 900 |
+| a key · a delete | a star lit with its cross, or a bird · the last one gone | 300 · 0 |
+| a wrong password | the stars (birds) fall off the foot, ease in; the lantern (sun) 6 px left, 6 px right, 80 ms each | 400 |
+| the lock goes (the right password) | they gather into the flame (the sun), the flame fills its box, then the scroll rolls up: the rod rises from the foot to over the top, the desktop under it | 500 · 200 · 900 |
 | login → desktop | the scene dissolves into the desktop; the bar's tiles stamp in from left to right, 30 ms apart | 900 |
 | a theme switch · a new wallpaper | the wash (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): five drops of the new mood's darkest ink land on the old picture and bleed out along a paper grain in 3 px pixels, a wet rim at their edge; the pointer's picture changes the moment the wash reaches it | 1200 |
-| the screensaver comes | the painting closes over the desktop from the edges to the figure's place, a soft edge 150 px wide, on a spring | 1200 |
-| a key wakes the world | the seal lifts, the fires leap, the dark lifts and the painting opens from the figure's place outwards, soft-edged, on a spring, onto the lock already under it: the same painting, the figure's eyes open; screens lit by that key, 1000 first while the monitor finds its signal | 440 |
+| the screensaver comes | as the lock: the same scroll, drawn by itself | 900 |
 | the screensaver leaves | no lock under it: the lock's scroll, rolled up off the desktop; over the lock (the same picture, awake): at once | 900 |
 | a screen back (switched on at its button, or woken after it dropped off the cable asleep) | its first picture is the whole desktop: black (the monitor is finding the signal) until its wallpaper and its bar are back and done drawing — 100 ms without a new frame of theirs — never seen being built | 1000 at most |
 | a stamp (the workspace seal, a lesson stamped) | down: the seal 1 px larger all round in `accent_hi`; then as it was, in `accent` | 60 |

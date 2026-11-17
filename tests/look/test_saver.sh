@@ -192,6 +192,17 @@ PY
     us=$(sed -n 's/^a step: \([0-9]*\) µs.*/\1/p' <<<"$out")
     ((us < 4000)) && _ok || _no "a step costs $us µs on average"
   done
+  case_ "the lock's mood, not the desktop's theme (kawa-idle: KAWA_SAVER_MOOD from kawa-sun, the clock): a dark desktop by day sleeps as the sun's ring, the lock under it the day's"
+  ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
+  o=$TMP/r-mood; mkdir -p "$o"
+  KAWA_SAVER_MOOD=light "$RENDER" "$o" --steps 12 --every 12 >/dev/null 2>&1
+  python3 -I -c 'import sys; from PIL import Image, ImageChops
+sys.exit(ImageChops.difference(Image.open(sys.argv[1]).convert("RGB"), Image.open(sys.argv[2]).convert("RGB")).getbbox() is not None)' \
+    "$o/step-000012.ppm" "$REPO/configs/home/.local/share/fedokawaii/light/saver-wall.png" && _ok || _no "KAWA_SAVER_MOOD=light did not show the day's sleep"
+  KAWA_SAVER_MOOD=bogus "$RENDER" "$o" --steps 12 --every 12 >/dev/null 2>&1
+  python3 -I -c 'import sys; from PIL import Image
+sys.exit(Image.open(sys.argv[1]).convert("RGB").getpixel((0, 0)) != (16, 14, 13))' "$o/step-000012.ppm" && _ok || _no "a mood that is none: not the theme's"
+  grep -qF '  away) KAWA_SAVER_MOOD=$(kawa-sun 2>/dev/null) exec kawa-saver --idle ;;' "$REPO/bin/kawa-idle" && _ok || _no "kawa-idle does not hand the saver the lock's mood"
 fi
 grep -q 'if (art.plain)$' "$SRC/world.h" && grep -q '#define PLAIN_FALL_MS 900' "$SRC/world.h" && grep -q '#define PLAIN_ROD 12' "$SRC/world.h" && _ok || _no "world.h: no plain scene"
 grep -Pzq 'if \(lock_up\(\) && !falling && t >= wake_from\) \{\n\t+if \(art.plain\) \{.*\n.*\n\t+if \(held == 0\)\n\t+break;' "$SRC/kawa-saver.c" && _ok || _no "a plain scene does not leave at once over the lock, the waking key up again"
