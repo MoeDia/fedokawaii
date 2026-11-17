@@ -3,7 +3,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 10:40 Dubai
+# Round 29 pulse, Tue 17 Nov 10:45 Dubai
 
 Plan: 56 done, 1 now, 1 owner, 66 todo
 
@@ -94,6 +94,7 @@ Plan: 56 done, 1 now, 1 owner, 66 todo
 ## Last commits
 
 ```
+e34d3bd8 Tue 10:41 the saver sleeps in the lock's mood (by the clock, from kawa-idle); the design doc, the guide and the headers say the lock of design v9
 0d36bf99 Tue 10:36 kawa-saver: a plain scene over the lock leaves once the waking key is up again
 5c0614b3 Tue 10:16 r29: the full suite started as a unit; where its result is
 cd923c4b Tue 10:14 the lock and the screensaver of design v9 in the tree: their art from tools/build-lock.py, the Game Boy lock's and its sleep's files retired, the tests rewritten for the night and the sun
@@ -108,7 +109,6 @@ da084385 Tue 08:51 the lock module learns design v9's scene: the night's stars, 
 8b538591 Tue 07:13 chess, typing, the lessons and play leave the launcher's list: Super+U has them (S154.8)
 af5e9b07 Tue 06:51 the scroll's times (v9-spec 8): a menu, a notice and a warm window unroll in 200 ms and roll up in 130; notices roll instead of dissolving, the level display at once
 5f760ec1 Tue 06:46 the launcher in the family: its search inset and rule, the apps on the family's columns in small letters; the band's and the inset's own inks
-9a124b4a Tue 06:28 r29: power and Super+U in the family are in; the launcher next
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
