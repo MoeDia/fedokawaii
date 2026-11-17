@@ -166,7 +166,7 @@ for e in lpf lpf-gui lpf-notify lpf-spotify-client; do printf '[Desktop Entry]\n
 printf '[Desktop Entry]\n# mine\nName=lpf\n' >"$a/lpf-mine.desktop"
 printf '[Desktop Entry]\nName=WhatsApp\nExec=kawa-browser --app=https://web.whatsapp.com\n' >"$a/whatsapp.desktop"
 fk_perms; theme; eq "$RC" 0
-eq "$(sed -n 's/^Exec=//p' "$a/spotify.desktop")" "$H/.local/bin/kawa-browser --app=https://open.spotify.com"
+eq "$(sed -n 's/^Exec=//p' "$a/spotify.desktop")" "$H/.local/bin/kawa-browser https://open.spotify.com"
 eq "$(sed -n 's/^X-Fedokawaii-Icon=//p' "$a/spotify.desktop")" "music" "our icon (music), the launcher draws it"
 eq "$(grep -c '^Icon=' "$a/spotify.desktop")" 0 "no picture of its own"
 lacks "$(cat "$a/spotify.desktop")" "MimeType" "no spotify: links (nothing here opens them)"

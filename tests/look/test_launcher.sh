@@ -150,7 +150,7 @@ has "$lst" 'or (ic["gamepad"] if game else ic["window"]))' "else a game's gamepa
 lacks "$(cat "$P")" '"窓"' "no kanji for a window any more"
 has "$(key "$A/syncplay.desktop" Icon)" "/.local/share/fedokawaii/syncplay/syncplay/resources/hicolor/" "Syncplay's own, from its copy"
 has "$(key "$A/localsend.desktop" Icon)" "/.local/share/localsend/data/flutter_assets/assets/img/logo-" "LocalSend's own, from its release"
-eq "$(key "$A/spotify.desktop" Exec)" "@HOME@/.local/bin/kawa-browser --app=https://open.spotify.com" "Spotify: a Helium app window"
+eq "$(key "$A/spotify.desktop" Exec)" "@HOME@/.local/bin/kawa-browser https://open.spotify.com" "Spotify: its web player in Firefox"
 eq "$(key "$A/stoat.desktop" Exec)" "@HOME@/.local/bin/stoat" "Stoat: its own program, not a web app"
 [[ ! -e $A/whatsapp.desktop ]] && _ok || _no "a WhatsApp web app is still shipped"
 
