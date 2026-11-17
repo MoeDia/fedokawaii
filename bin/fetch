@@ -19,20 +19,18 @@ set -u
 # ── the pictures: the logo (art/logo.txt, the chick penguin 7 × 8 in a cell of air: owner, S159.3) and 20 × 16 pixels, one letter per pixel ('.' = transparent); the first entry of
 #    each is its palette, letter=colour ─────────────────────────────────────
 # shellcheck disable=SC2034  # read through the nameref in picture()
-# the logo: '#' the body, 'e' the eye, 'w' the belly, 'o' the beak and feet, 'k' the keyline round it (the
-# dark theme's alone: air on the light) — dark here, light below; tools/build-logo.py's INK and grid()
+# the logo (S172.4): '#' the body, 'e' the eye, 'w' the belly, 'o' the beak and feet; no keyline in the terminal.
+# Its body is a slate on the dark ground, the ink on the light (art/logo.txt's rows, tools/build-logo.py's INK)
 ART_logo=(
-  "#=111314 e=e7cfa1 w=e7cfa1 o=eb5324 k=e7cfa1"
-  ".kkkkkkk."
-  "kk#####kk"
-  "k#######k"
-  "k#e###e#k"
-  "k##ooo##k"
-  "k#wwwww#k"
-  "k#wwwww#k"
-  "k#wwwww#k"
-  "kkokkkokk"
-  ".kkk.kkk."
+  "#=485a58 e=e7cfa1 w=e7cfa1 o=eb5324"
+  ".#####."
+  "#######"
+  "#e###e#"
+  "##ooo##"
+  "#wwwww#"
+  "#wwwww#"
+  "#wwwww#"
+  ".o...o."
 )
 LOGO_LIGHT="#=122625 e=fffbe8 w=fffbe8 o=c8401c"
 # shellcheck disable=SC2034  # read through the nameref in picture()
@@ -263,7 +261,7 @@ rgb() { printf -v "$1" '%d;%d;%d' "0x${2:0:2}" "0x${2:2:2}" "0x${2:4:2}"; }
 
 LOGO=() LOGO_W=0
 # logo_exact PALETTE — the logo 20× with square pixels in foot: its cell is 10 × 20, so a logo pixel is two
-# cells of one line (half blocks would draw every pixel 20 × 10). 18 columns, 10 lines, 180 × 200 px. Cells,
+# cells of one line (half blocks would draw every pixel 20 × 10). 14 columns, 8 lines, 140 × 160 px. Cells,
 # not a sixel picture: ble.sh moves the lines of a prompt, and a picture in the scrollback went with them.
 logo_exact() {
   local -A pal=()
@@ -287,7 +285,7 @@ picture() {   # picture NAME — two pixel rows → one line of ▀ / ▄ cells 
   local kv y x top bot t b line pals=${src[0]} r
   if [[ $1 == logo ]]; then      # whole-number scale only
     if [[ $HOME/.config/fedokawaii/current -ef $HOME/.config/fedokawaii/themes/light ]]; then
-      pals=$LOGO_LIGHT; ART_logo=("${ART_logo[@]//k/.}"); art=("${ART_logo[@]}")   # (no keyline on the paper)
+      pals=$LOGO_LIGHT
     fi
     if [[ $TERM == foot* ]]; then logo_exact "$pals"; return; fi   # (foot: square pixels, above)
     art=("$pals")                # (elsewhere each pixel twice, across and down: half blocks, a quarter too tall)
@@ -326,18 +324,22 @@ uptime="${m}m"; ((h)) && uptime="${h}h $uptime"; ((d)) && uptime="${d}d $uptime"
 R=$'\e[0m'
 c() { printf -v "$1" '\e[38;5;%sm' "$2"; }          # palette colour (foot's 16)
 c V 7; c K 8; c A 1
-dots=""; for i in 1 3 2 6 5 7; do c d "$i"; dots+="$d● "; done
+if [[ $HOME/.config/fedokawaii/current -ef $HOME/.config/fedokawaii/themes/light ]]; then RULE=b07864; else RULE=60281e; fi
+rgb RULE "$RULE"; RULE=$'\e[38;2;'"${RULE}m"
+sq=""; for i in 1 3 2 6 5 7; do c d "$i"; sq+="$d▀ "; done   # (a half block of a 10 × 20 cell: a 10 × 10 square, one every two cells)
+printf -v rule '─%.0s' {1..14}
 
-# the facts, as the design of 16 Nov 2026 has them: who and where in the accent, then plain words, no
-# signs, the palette's six dots
+# the facts (S172.4): who and where in the accent, a thin rule, then label (faint, column 17) and value (ink,
+# column 25), the palette's six squares last
 INFO=(
-  "${A}${USER:-?}@${host}$R"
-  "${V}${name,,}${ver:+ $ver}$R"
-  "${V}${kernel}$R"
-  "${V}${uptime}$R"
-  "${V}${XDG_SESSION_DESKTOP:-tty}${K} · ${V}${TERM_PROGRAM:-${TERM:-?}}$R"
-  "${V}bash ${BASH_VERSION%%(*}$R"
-  "${dots% }$R"
+  "${A}${USER:-?}${K}@${A}${host}$R"
+  "${RULE}${rule}$R"
+  "${K}os      ${V}${name,,}${ver:+ $ver}$R"
+  "${K}kernel  ${V}${kernel}$R"
+  "${K}uptime  ${V}${uptime}$R"
+  "${K}wm      ${V}${XDG_SESSION_DESKTOP:-tty}$R"
+  "${K}shell   ${V}bash ${BASH_VERSION%%(*}$R"
+  "${sq% }$R"
 )
 
 # ── print: the picture on the left when the terminal shows 24-bit colour ──────
@@ -351,21 +353,23 @@ if (($#)); then pick=$1; else pick=logo; fi
 # terminal the facts would wrap into the picture's next row — so then the facts alone.
 # The width: bash looks it up (on stderr's terminal) after a child process ends —
 # checkwinsize, here a subshell; not known (stderr elsewhere), the picture stays
+IND=2; [[ $pick == logo ]] && IND=0     # (the logo from column 0, where the prompt starts; the rest as ever)
 if ((${#LOGO[@]})) && [[ -t 1 ]]; then
   shopt -s checkwinsize extglob; (:)
   w=0
   for i in "${INFO[@]}"; do
     i=${i//$'\e'\[*([0-9;])m/}; ((${#i} > w)) && w=${#i}
   done
-  ((${COLUMNS:-0} > 0 && LOGO_W + 5 + w > COLUMNS)) && LOGO=()
+  ((${COLUMNS:-0} > 0 && IND + LOGO_W + 3 + w > COLUMNS)) && LOGO=()
 fi
 echo
 if ((${#LOGO[@]})); then
   top=$(((${#LOGO[@]} - ${#INFO[@]}) / 2))   # (a taller picture: the facts in the middle of it)
   for i in "${!LOGO[@]}"; do
     f=''; ((i >= top)) && f=${INFO[i - top]:-}
-    printf '  %s   %s\n' "${LOGO[i]}" "$f"
+    printf '%*s%s   %s\n' "$IND" '' "${LOGO[i]}" "$f"
   done
 else
-  for i in "${!INFO[@]}"; do printf '  %s\n' "${INFO[i]}"; done
+  for i in "${!INFO[@]}"; do printf '%*s%s\n' "$IND" '' "${INFO[i]}"; done
 fi
+echo

@@ -107,7 +107,7 @@ built_term-face() {   # §2: Sumi Term as the doc's table gives it — in foot, 
   eq "$px|$cell|$line" "16 px|10 × 20|20" "the doc's row (size, cell, line)"
   local ini=$REPO/configs/home/.config/foot/foot.ini
   has "$(cat "$ini")" "font=Sumi Term:pixelsize=${px% px},"; has "$(cat "$ini")" "line-height=${line}px"
-  has "$(cat "$ini")" "pad=8x8" "foot's pad: 8, the screen's own cell of margin making 16"
+  has "$(cat "$ini")" "pad=12x12" "foot's pad: 12 (S172.4: the fetch on the cells)"
   has "$(cat "$REPO/configs/setup/60-fedokawaii-pixel.conf")" "<family>Sumi Term</family>
     <prefer><family>JetBrainsMono Nerd Font</family></prefer>" "the alias"
   eq "$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${TERM_FACE_FILES[@]}" | cut -d'|' -f1 | paste -sd ' ')" \

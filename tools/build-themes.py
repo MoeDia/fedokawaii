@@ -1337,7 +1337,7 @@ def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
     # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's border
-    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | set(RULE.values()) \
+    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c", "485a58"} | set(RULE.values()) \
         | {v for d in FAMILY.values() for v in d.values()}
     known |= {"".join(f"{c:02x}" for c in solid_hair(KAMI[m], P[m]["ground"])[:3]) for m in P}   # (a window's hairline, opaque: dwl's default in config.h)
     bad = []

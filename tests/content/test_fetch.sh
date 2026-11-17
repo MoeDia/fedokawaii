@@ -29,7 +29,7 @@ at() { local c=$1; shift; tty_run "$c" "$TMP/fetch" "$@" | tr -d '\r' | sed 's/\
 # half blocks one each)
 widest() { python3 -I -c 'import sys, unicodedata
 print(max([sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in l) for l in sys.stdin.read().split("\n")] or [0]))'; }
-has_picture() { grep -q '[▀▄]' <<<"$1"; }
+has_picture() { (($(grep -c '[▀▄]' <<<"$1") > 1)); }   # (the facts' six squares are one line of them)
 
 case_ "the copy reads only the made-up machine (fetch reads nothing else from /)"
 setup
@@ -40,46 +40,46 @@ eq "$(grep -oE '<[[:space:]]*/[^ ;)]+' "$TMP/fetch" | grep -v "^<$R/")" "" "a fi
 case_ "the facts: you@the host (no spaces), the system, the kernel, the uptime, the session, bash, the six colours — plain words, no memory (the design of 16 Nov 2026)"
 setup
 out=$(F neko | sed 's/\x1b\[[0-9;]*m//g')
-has "$out" "kawau@fedora"; lacks "$out" "kawau @"; has "$out" "fedora 45"; has "$out" " 6.17.1"
-has "$out" "3h 12m"; has "$out" "dwl · foot"; has "$out" "bash ${BASH_VERSION%%(*}"
-lacks "$out" "GiB"; has "$out" "● ● ● ● ● ●"; lacks "$out" "● ● ● ● ● ● ●"
-eq "$(F neko | grep -c .)" 8 "eight lines between two blank ones"
+has "$out" "kawau@fedora"; lacks "$out" "kawau @"; has "$out" "os      fedora 45"; has "$out" "kernel  6.17.1"
+has "$out" "uptime  3h 12m"; has "$out" "wm      dwl"; has "$out" "shell   bash ${BASH_VERSION%%(*}"
+lacks "$out" "GiB"; has "$out" "──────────────"; lacks "$out" "───────────────"; lacks "$out" "●"
+eq "$(F neko | grep -c .)" 8 "eight lines between two blank ones (rows 2 to 9)"
+eq "$(F neko | grep -c "^$")" 2
 case_ "no sign before a fact, in foot or in another terminal"
 . "$HOME/.config/fedokawaii/icons.sh"
 lacks "$(F neko)" "$ICON_USER"
 lacks "$(TERM=xterm-256color F neko)" "$ICON_USER"
 case_ "uptime: minutes after a fresh boot, days after a long one"
-echo "59.9 1.0" >"$R/proc/uptime"; has "$(F neko | sed 's/\x1b\[[0-9;]*m//g')" " 0m"
+echo "59.9 1.0" >"$R/proc/uptime"; has "$(F neko | sed 's/\x1b\[[0-9;]*m//g')" "uptime  0m"
 echo "90061.0 1.0" >"$R/proc/uptime"; has "$(F neko | sed 's/\x1b\[[0-9;]*m//g')" " 1d 1h 1m"
 echo "86460.0 1.0" >"$R/proc/uptime"; has "$(F neko | sed 's/\x1b\[[0-9;]*m//g')" " 1d 1m"
 
 case_ "os-release: quotes of either kind, a field missing (NAME's own default: Linux)"
 setup
 printf "NAME='Fedora Linux'\nVERSION_ID='45'\n" >"$R/usr/lib/os-release"
-out=$(F neko 2>&1 | sed 's/\x1b\[[0-9;]*m//g'); has "$out" " fedora 45"; lacks "$out" "'"
+out=$(F neko 2>&1 | sed 's/\x1b\[[0-9;]*m//g'); has "$out" "os      fedora 45"; lacks "$out" "'"
 printf 'NAME="Fedora Linux"\n' >"$R/usr/lib/os-release"
-out=$(F neko 2>&1 | sed 's/\x1b\[[0-9;]*m//g'); has "$out" " fedora"$'\n' "no version: no trailing space"
+out=$(F neko 2>&1 | sed 's/\x1b\[[0-9;]*m//g'); has "$out" "os      fedora"$'\n' "no version: no trailing space"
 printf 'VERSION_ID=46\n' >"$R/usr/lib/os-release"
-out=$(F neko 2>&1 | sed 's/\x1b\[[0-9;]*m//g'); has "$out" " linux 46"
+out=$(F neko 2>&1 | sed 's/\x1b\[[0-9;]*m//g'); has "$out" "os      linux 46"
 
 case_ "no USER, no session (a TTY, ssh): the rest still there"
 setup; out=$(env -u USER -u XDG_SESSION_DESKTOP "$TMP/fetch" neko | sed 's/\x1b\[[0-9;]*m//g')
-has "$out" "?@fedora"; has "$out" "tty · foot"
+has "$out" "?@fedora"; has "$out" "wm      tty"
 
 # ── the width ────────────────────────────────────────────────────────────────
-# the facts here are 18 columns at most (+1 for an icon drawn two wide): the picture needs
-# 2 + 20 + 3 + 18 + 1 = 44 columns → beside them from 43 (an icon may spill into the last)
+# the facts are 18 columns at most (the shell row): the picture needs 2 + 20 + 3 + 18 = 43 columns
 case_ "20 to 300 columns: never a line wider than the terminal; the picture only where it fits"
 setup
-for c in 20 25 30 35 36 37 38 40 44 50 60 80 100 120 200 300; do
+for c in 22 25 30 35 36 37 38 40 42 44 50 60 80 100 120 200 300; do
   out=$(at "$c" neko)
   w=$(widest <<<"$out")
   ((w <= c)) && _ok || _no "$c columns: a line of $w"
-  if ((c >= 37)); then has_picture "$out" && _ok || _no "$c columns: no picture"
+  if ((c >= 43)); then has_picture "$out" && _ok || _no "$c columns: no picture"
   else has_picture "$out" && _no "$c columns: the picture (it would wrap)" || _ok; fi
 done
-case_ "under 37 columns: the facts alone, all seven"
-out=$(at 36 neko); eq "$(grep -c . <<<"$out")" 7
+case_ "under 43 columns: the facts alone, all eight"
+out=$(at 42 neko); eq "$(grep -c . <<<"$out")" 8
 case_ "a long host name: the picture gives way sooner, still nothing wraps"
 echo "a-really-quite-long-hostname.example" >"$R/proc/sys/kernel/hostname"
 for c in 60 70 80; do
@@ -95,7 +95,7 @@ has_picture "$(TERM=xterm-256color F neko)" && _no "a picture in 256 colours" ||
 has_picture "$(TERM=xterm-256color COLORTERM=truecolor F neko)" && _ok || _no "no picture with COLORTERM"
 
 # ── the pictures ─────────────────────────────────────────────────────────────
-case_ "every picture: 20 × 16 pixels (the logo 7 × 8 in its keyline), every letter in its palette, every colour the desktop's own"
+case_ "every picture: 20 × 16 pixels (the logo 7 × 8, no keyline), every letter in its palette, every colour the desktop's own"
 python3 -I - "$REPO/bin/fetch" "$REPO/tools/wada-palette.py" <<'EOF' >"$TMP/art.txt"
 import importlib.util, re, sys
 src = open(sys.argv[1]).read()
@@ -122,52 +122,51 @@ for n in arts:
         light = dict(kv.split("=") for kv in re.search(r'^LOGO_LIGHT="([^"]*)"', src, re.M).group(1).split())
         logo = [l for l in open(sys.argv[1].replace("bin/fetch", "art/logo.txt")).read().splitlines() if l and not l.startswith("# ")]
         foreign += [v for v in light.values() if v.lower() not in own]
-        inner = [r[1:-1].replace("k", ".") for r in grid[1:-1]]      # (a cell of keyline round the figure, the dark theme's)
-        print(n, len(grid) + 6, inner == logo and set(light) | {"k"} == set(pal), not bad, foreign or "ok"); continue
+        foreign = [v for v in foreign if v != "485a58"]      # (the dark theme's slate: the owner's, S172.4)
+        print(n, len(grid) + 8, grid == logo and set(light) == set(pal), not bad, foreign or "ok"); continue
     print(n, len(grid), {len(r) for r in grid} == {20}, not bad, foreign or "ok")
 EOF
 has "$(cat "$TMP/art.txt")" "names True" "NAMES and the ART_ arrays list the same twelve (logo among them)"
 eq "$(grep -cE '^[a-z]+ 16 True True ok$' "$TMP/art.txt")" 12 "$(grep -vE ' 16 True True ok$|^names' "$TMP/art.txt" | tr '\n' ' ')"
 case_ "each picture drawn: 8 lines of 20 cells, two pixels per cell in 24-bit colour"
-eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 10 "logo: 10 lines in foot (square pixels)"
-eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(TERM=xterm COLORTERM=truecolor F logo)")" 10 "logo: 10 lines of half blocks in another terminal"
+eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(F logo)")" 8 "logo: 8 lines in foot (square pixels)"
+eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$(TERM=xterm COLORTERM=truecolor F logo)")" 8 "logo: 8 lines of half blocks in another terminal"
 for n in inventory skull neko daruma pc fuji onigiri chochin cassette kitsune ramen; do
   out=$(F "$n")
   eq "$(grep -c $'\e\\[0;38;2;\\|\e\\[38;2;' <<<"$out")" 8 "$n"
   lacks "$out" "38;2;;" "$n: a colour missing"
 done
-case_ "the logo in foot: art/logo.txt in its keyline 20× with square pixels (S114.13) — 10 lines of 18 cells, a logo pixel two cells of one line (the cell is 10 × 20), full blocks; the facts beside it"
+case_ "the logo in foot: art/logo.txt 20× with square pixels, no keyline (S172.4) — 8 lines of 14 cells from column 0, a logo pixel two cells of one line (the cell is 10 × 20), full blocks; the facts from column 17"
 # the cells back to pixels: two cells a logo pixel, a line a row
 logo_px() { python3 -I -c 'import re, sys
 pal = dict((tuple(int(v[i:i + 2], 16) for i in (0, 2, 4)), k) for k, v in (kv.split("=") for kv in sys.argv[1].split()))
 rows = []
-for line in sys.stdin.read().split("\n")[1:11]:
+for line in sys.stdin.read().split("\n")[1:9]:
     cells = ""
-    for m in re.finditer(r"\x1b\[([0-9;]*)m(.)(.)?", line[2:]):
-        if len(cells) >= 18: break
+    for m in re.finditer(r"\x1b\[([0-9;]*)m(.)(.)?", line):
+        if len(cells) >= 14: break
         n = [int(x) for x in m.group(1).split(";") if x]
         fg = pal.get(tuple(n[n.index(38) + 2:n.index(38) + 5])) if 38 in n else None
         for ch in (m.group(2), m.group(3)):
             cells += "." if ch == " " else fg if ch == "█" else "?"
-    assert len(cells) == 18, len(cells)
+    assert len(cells) == 14, len(cells)
     rows.append(cells)
 print("\n".join(r[::2] for r in rows))
-print(len(rows) == 10 and all(r[0::2] == r[1::2] for r in rows))' "$1"; }
-# (the figure in a cell of air; on the dark theme that air beside it is the keyline: tools/build-logo.py's grid)
-grid_of() { python3 -I -B -c 'import importlib.util, sys
-sp = importlib.util.spec_from_file_location("bl", sys.argv[1]); bl = importlib.util.module_from_spec(sp); sp.loader.exec_module(bl)
-print("\n".join(bl.grid(sys.argv[2]))); print(True)' "$REPO/tools/build-logo.py" "$1"; }
-DARK_INK='#=111314 e=e7cfa1 w=e7cfa1 o=eb5324 k=e7cfa1' LIGHT_INK='#=122625 e=fffbe8 w=fffbe8 o=c8401c'
-# (two letters of one colour read back as the first: the eye and the keyline as the belly's)
-same_ink() { sed '$!s/[ek]/w/g'; }
-eq "$(F | logo_px "$DARK_INK" | same_ink)" "$(grid_of dark | same_ink)" "dark: no theme chosen yet"
+print(len(rows) == 8 and all(r[0::2] == r[1::2] for r in rows))' "$1"; }
+art_rows() { grep -v '^# ' "$REPO/art/logo.txt" | grep .; echo True; }
+DARK_INK='#=485a58 e=e7cfa1 w=e7cfa1 o=eb5324' LIGHT_INK='#=122625 e=fffbe8 w=fffbe8 o=c8401c'
+# (two letters of one colour read back as the first: the eye as the belly's)
+same_ink() { sed '$!s/[e]/w/g'; }
+eq "$(F | logo_px "$DARK_INK" | same_ink)" "$(art_rows | same_ink)" "dark: no theme chosen yet"
 mkdir -p "$HOME/.config/fedokawaii/themes/"{dark,light}
 ln -sfn "$HOME/.config/fedokawaii/themes/light" "$HOME/.config/fedokawaii/current"
-eq "$(F | logo_px "$LIGHT_INK" | same_ink)" "$(grid_of light | same_ink)" "light: no keyline"
+eq "$(F | logo_px "$LIGHT_INK" | same_ink)" "$(art_rows | same_ink)" "light"
 ln -sfn "$HOME/.config/fedokawaii/themes/dark" "$HOME/.config/fedokawaii/current"
-eq "$(F | logo_px "$DARK_INK" | same_ink)" "$(grid_of dark | same_ink)" "dark"
-out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 10
-eq "$(sed -n '3p;9p' <<<"$out" | grep -c '@\|●')" 2 "the facts in the logo's middle: its lines 2 to 8"
+eq "$(F | logo_px "$DARK_INK" | same_ink)" "$(art_rows | same_ink)" "dark"
+out=$(F | sed 's/\x1b\[[0-9;]*m//g'); eq "$(grep -c . <<<"$out")" 8 "rows 2 to 9"
+eq "$(python3 -I -c 'import sys
+L = sys.stdin.read().split("\n")
+print(" ".join(l[17:25].rstrip() for l in L[3:8]), L[1][14:17].strip() == "", L[1][17:])' <<<"$out")" "os kernel uptime wm shell True ${USER}@fedora" "labels from column 17, values from column 25; the picture 14 wide from column 0"
 case_ "no name: the logo; random: one of the twelve, every time (30 runs)"
 eq "$(F)" "$(F logo)" "no name: the logo"
 bad=0; for _ in {1..30}; do r=$(F random); n=$(grep -c $'38;2;' <<<"$r"); [[ $n == 8 || $n == 10 ]] || bad=$((bad + 1)); done
