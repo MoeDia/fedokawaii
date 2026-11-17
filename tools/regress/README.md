@@ -108,7 +108,7 @@ they break.
 | r26-fu-9 | a lock that fails never kills another gtklock: only its keeper's child | tests/regress/test_lock.sh "only its keeper's own gtklock" |
 | r26-8 | no busy cursor after an unlock | tests/session/test_dwl_anim.sh "after the unlock the pointer's surface" |
 | r24-29 | sleep and wake with Enter: the wake is no try | tests/look/test_lock.sh "kawa-lockmod: an empty Enter is no try" · tests/engine/test_greeter.sh "the wake guard" · tests/menus/test_power.sh "kawa-power sleep (the Sleep key)" |
-| r27-dec-1d r27-dec-1e | lock → desktop dissolve; greeter → session | tests/session/test_dwl_anim.sh "unlocked: the lock screen dissolves off" · open T19q: the lock's frames are being redone |
+| r27-dec-1d r27-dec-1e | lock → desktop (since r29 vd: the scroll rolls up); greeter → session | tests/session/test_dwl_anim.sh "unlocked: the lock screen rolls up off" · open T19q: the lock's frames are being redone |
 | r27-02b-found | the screens' dark state read right | tests/look/test_lock.sh "--screens on when wlopm fails" |
 | r24-18 r25-15 r26-6 r26-15 r27-dec-1a r27-dec-1b r27-19 | windows open, close, switch: every step a frame, as long as config.h says, no wrong-size frame | tools/regress/anim.sh · tests/session/test_dwl_anim.sh "a new window hops in only once it has drawn itself" · tests/session/test_dwl_anim.sh "driven by the screen's frames" |
 | r27-dec-1c | menus, Super+N and the rest unroll | tests/session/test_dwl_anim.sh "layer surfaces by namespace" · tests/session/test_dwl_anim.sh "a warm window (Super+U, N, V) shown unrolls" |

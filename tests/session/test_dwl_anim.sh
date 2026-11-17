@@ -22,7 +22,7 @@ case_ "config.h and config.def.h: on, opening 300 ms and closing 220 (mozaiku), 
 for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')"; do
   grep -q '^static const int animations *= 1;' <<<"$c" && grep -q "^static const unsigned int anim_open_ms *= 300;" <<<"$c" \
     && grep -q "^static const unsigned int anim_close_ms *= 220;" <<<"$c" && grep -q "^static const unsigned int anim_tag_ms *= 360;" <<<"$c" \
-    && grep -q '^static const unsigned int anim_unlock_ms *= 420;' <<<"$c" && grep -q "^static const unsigned int anim_tag_wave *= 0;" <<<"$c" \
+    && grep -q '^static const unsigned int anim_unlock_ms *= 900;' <<<"$c" && grep -q "^static const unsigned int anim_tag_wave *= 0;" <<<"$c" \
     && ! grep -q 'anim_hop\|anim_fall\|anim_motion\|anim_tag_motion\|anim_scroll_motion\|anim_rise\|anim_drift\|anim_tag_each_ms\|anim_tag_back' <<<"$c" && _ok || _no "animations, anim_*_ms, no switch"
 done
 
@@ -182,13 +182,19 @@ case_ "windows 8 px from the screen's edges and from the bar's lower hairline (o
 grep -q '^static const unsigned int outergappx *= 8;' "$CH" && grep -q '^static const unsigned int gappx *= 8;' "$CH" \
   && grep -q 'int n = 0, gap = (int)outergappx;' "$P" && _ok || _no "the edge gap"
 
-case_ "unlocked: the lock screen dissolves off the desktop (anim_unlock_ms, a ghost of each screen's lock over it all, no sinking); locking: at once"
-grep -q '^static const unsigned int anim_unlock_ms   = 420;' "$REPO/src/dwl/config.h" && grep -q '^+	if (animations && dissolveok()) {$' "$P" \
+case_ "unlocked: the lock screen rolls up off the desktop, a hanging scroll (design v9: anim_unlock_ms 900, a ghost of each screen's lock over it all, its picture never moved or faded, cut at a 12-row lacquer rod with gold ends that rises to the top); locking: at once"
+grep -q '^static const unsigned int anim_unlock_ms   = 900;' "$REPO/src/dwl/config.h" && grep -q '^+	if (animations && dissolveok()) {$' "$P" \
   && _ok || _no "anim_unlock_ms"
-f=$(added ghosttree)
-grep -q 'g->tree = wlr_scene_tree_create(parent);' <<<"$f" && grep -q 'g->ms = ms;' <<<"$f" \
-  && grep -q '^+				ghosttree(m, m->lock_surface->surface->data, layers\[LyrBlock\],$' "$P" \
-  && grep -q '^+						anim_unlock_ms, 0);$' "$P" && _ok || _no "ghosttree for the lock"
+f=$(added ghostrollup)
+grep -q 'g->tree = wlr_scene_tree_create(parent);' <<<"$f" && grep -q 'g->rollup = mounted == 2 ? 3 :' <<<"$f" \
+  && grep -q '^+				ghostrollup(m, m->lock_surface->surface->data, layers\[LyrBlock\],$' "$P" \
+  && grep -q '^+						anim_unlock_ms, 1.0, 2);$' "$P" && _ok || _no "ghostrollup for the lock"
+f=$(added lockroll)
+grep -q '^#define LOCK_ROD 12$' <(sed 's/^+//' "$P") && grep -q 'int foot = (int)lround(h \* (1.0 - p)) - LOCK_ROD, top = MAX(foot, 0), i, y;' <<<"$f" \
+  && grep -q 'static const int rows\[6\] = { 1, 2, 4, 2, 2, 1 };' <<<"$f" && grep -q '{ 63 / 255.f, 11 / 255.f, 0 }' <<<"$f" \
+  && grep -q 'static const float gold\[3\] = { 226 / 255.f, 181 / 255.f, 64 / 255.f };' <<<"$f" \
+  && grep -q 'rodpart(&g->dis, g->tree, 7, 0, x + w - 8, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);' <<<"$f" \
+  && grep -q 'lockroll(g, smooth(t));' "$P" && _ok || _no "the lock's rod: 12 rows in the spec's inks, an 8 x 10 gold block at each end"
 case_ "the screensaver over the lock: its own scene layer above the lock's, for the user's own kawa-saver alone (/proc/PID/exe); the lock holds no frame under it; a saver that does not go is taken off within SAVER_GUARD_MS"
 grep -q '^+	LyrIMPopup, LyrWash, LyrWashOver, LyrBlock, LyrSaver, NUM_LAYERS }; ' "$P" && _ok || _no "LyrSaver above LyrBlock"
 f=$(added issaver)
