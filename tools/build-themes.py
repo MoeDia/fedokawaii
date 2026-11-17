@@ -1445,24 +1445,6 @@ def dwl_colors(m, p):
             + "".join(f"{n} {v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), BRASS[m], strict=True)))
 
 
-# Helium's new tab (the desktop's extension, ~/.local/share/fedokawaii/browser: chrome_url_overrides):
-# nothing at all (owner, S109.5): the mood's ground, both moods in one page, following the portal's
-# dark/light live. No text, no script, no image.
-def ntp_html():
-    def mood(m):
-        return f"--ground:#{P[m]['ground']}"
-
-    return f"""<!doctype html>
-<!-- {header("~/.local/share/fedokawaii/browser/ntp.html", "Helium's new tab: empty, both moods")} -->
-<meta charset="utf-8"><title>new tab</title><meta name="color-scheme" content="light dark">
-<style>
-:root{{{mood("light")}}}
-@media (prefers-color-scheme: dark){{:root{{{mood("dark")}}}}}
-html,body{{height:100%;margin:0;background:var(--ground)}}
-</style>
-"""
-
-
 FILES = {
     "colors.sh": colors_sh, "waybar.css": waybar_css, "foot.ini": foot_mode,
     "mako": mako, "qt6ct-colors.conf": qt_colors, "btop.theme": btop_theme,
@@ -1507,9 +1489,6 @@ def main():
         (t / "gtk-3.0").mkdir(parents=True, exist_ok=True)
         (t / "gtk-3.0/gtk.css").write_text(gtk3_theme(m, p))
         (t / "index.theme").write_text(gtk3_index(m, p))
-    ext = HOME / ".local/share/fedokawaii/browser"
-    ext.mkdir(parents=True, exist_ok=True)
-    (ext / "ntp.html").write_text(ntp_html())
     (HOME / ".config/nvim/lua/plugins").mkdir(parents=True, exist_ok=True)
     (HOME / ".config/nvim/lua/plugins/colorscheme.lua").write_text(nvim_colorscheme())
     (HOME / ".config/nvim/colors").mkdir(parents=True, exist_ok=True)
