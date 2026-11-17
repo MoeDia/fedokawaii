@@ -38,7 +38,7 @@
 {
   "layer": "top",
   "position": "top",
-  // 23 px: 6 of air, the capitals' 11 (rows 6–16), 6 of air (style.css: the rows). Its exclusive zone ends
+  // 23 px: 7 of air, 9 of content (rows 7–15), 7 of air (style.css: the rows). Its exclusive zone ends
   // 8 px higher, on row 14: the windows' 8 px gap (dwl's outergappx) begins there, so their tops are on y 23
   // (gtk-layer-shell's auto zone: the height plus this margin)
   "height": 23,
@@ -115,14 +115,16 @@
 
   // the weather: the sky's icon and the temperature (the city and the words in the tooltip);
   // click: the forecast for the days ahead, a dropdown
-  "custom/weather": { "exec": "kawa-bar weather -- kawa-weather --bar", "return-type": "json", "interval": 600, "signal": 18,
+  // (left-aligned in its room, the date right-aligned in its own: the two as wide, the clock between them
+  // on the screen's middle — style.css)
+  "custom/weather": { "exec": "kawa-bar weather -- kawa-weather --bar", "return-type": "json", "interval": 600, "signal": 18, "align": 0,
                       "exec-on-event": false, "on-click": "setsid -f kawa-weather --menu" },
 
-  // the date ("Thu 12 Nov", in English whatever the system language) — one click, the calendar;
+  // the date ("Thu 06 Nov", ten characters always, in English whatever the system language) — one click, the calendar;
   // a hairline on, the time to the second, AM/PM in the accent — its click, the timer's
   // menu. The time is one long-running script that sleeps between seconds; the timer's state
   // outlives the bar
-  "custom/date": { "exec": "kawa-bar date", "return-type": "json", "interval": 60, "signal": 19, "tooltip": false,
+  "custom/date": { "exec": "kawa-bar date", "return-type": "json", "interval": 60, "signal": 19, "tooltip": false, "align": 1,
                    "exec-on-event": false, "on-click": "setsid -f kawa-calendar" },
   "custom/time": { "exec": "kawa-timer bar", "return-type": "json", "restart-interval": 5, "tooltip": false,
                    "exec-on-event": false, "on-click": "setsid -f kawa-timer" },

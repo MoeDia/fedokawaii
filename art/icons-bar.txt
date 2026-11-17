@@ -1,7 +1,8 @@
-# art/icons-bar.txt — the bar's signs (the design he approved, refined: S169, 16 Nov 2026), one block per sign:
-# '#' = pixel, '.' = empty. One size, 9 × 9, drawn 1:1 on the capitals' rows 1–9 (art/face.txt); the arrow 9 × 5,
-# the hairline 1 × 9. @memory, @sun, @moon, @vol-4, @arrow-down, @ws-box, @ws-box-on and @hairline are the
-# design's own grids (design v8's signs); the others are drawn the same way for what else the bar shows.
+# art/icons-bar.txt — the bar's signs (the design he approved, refined: S171, 17 Nov 2026), one block per sign:
+# '#' = pixel, '.' = empty. One size, 9 × 9, the height of a capital (art/face.txt), drawn 1:1; the arrow 9 × 5
+# and the tick 1 × 5 on the capitals' middle rows. @memory, @sun, @moon, @vol-4, @arrow-down, @ws-box,
+# @ws-box-on and @tick are the design's own grids (design v9's signs); the others are drawn the same way for
+# what else the bar shows.
 #
 # A block named as an icon of art/icons.txt stands for it on the bar (its bar twin's place); another name is the
 # bar's alone (ws-box…). tools/build-icons.py writes them into "Sumi Bar" (SumiBar.ttf), each as wide as drawn.
@@ -497,11 +498,7 @@
 ...###...
 ....#....
 
-@hairline
-#
-#
-#
-#
+@tick
 #
 #
 #

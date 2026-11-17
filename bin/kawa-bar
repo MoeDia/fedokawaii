@@ -73,6 +73,19 @@ bar_push() {
   done
   return 0
 }
+# bar_slot VALUE → __slot: the gap glyphs that put VALUE's right end on its slot's (the design of 17 Nov 2026,
+# S171: a value right-aligned in a slot four characters wide, 31 px, so its sign never moves): a letter or a
+# digit advances 8, a point or a colon 2, the last one's pixel of air not counted. icons.sh's ICON_GAP (2 px)
+# and ICON_GAP1 (1 px) are the caller's. Bash alone
+bar_slot() {
+  local v=$1 narrow n
+  narrow=${v//[!.:]/}
+  n=$((31 - ((${#v} - ${#narrow}) * 8 + ${#narrow} * 2 - 1)))
+  __slot=''
+  while ((n >= 2)); do __slot+=$ICON_GAP; n=$((n - 2)); done
+  ((n == 1)) && __slot+=$ICON_GAP1
+  return 0
+}
 [[ ${BASH_SOURCE[0]} != "$0" ]] && return 0
 
 set -u
@@ -132,14 +145,14 @@ case $item in
            while IFS= read -r -t 0 -u "$fd" _ && IFS= read -r -u "$fd" _; do :; done   # (every wake waiting: one look)
            lit=0; bar_lit menu && lit=1
          done ;;
-  date)  # "Thu 12 Nov": the day's and the month's short English names, the day of the month as
-         # written, no leading 0 (the bar's face draws it in capitals)
-         printf -v d '%(%a %-d %b)T' -1
+  date)  # "Thu 06 Nov": the day's and the month's short English names, the day of the month in two
+         # figures (ten characters always: nothing moves; the bar's face draws it in capitals)
+         printf -v d '%(%a %d %b)T' -1
          printf '{"text":"%s"%s}\n' "$d" "$cls" ;;
   mode)  # what is held back: the quiet bell while "do not disturb" is on (its end in the
          # tooltip when it is timed: kawa-quick dnd), the monitor while a screen is shared;
          # nothing otherwise (hidden). A click: do not disturb's own dropdown. Each a sign
-         # alone (9 × 9, the bar's own)
+         # alone (9 × 9, a capital's height)
          case $(makoctl mode 2>/dev/null) in
            *sharing*)        lit_json "{\"text\":\"$ICON_SHARE_BAR\",\"class\":\"share\",\"tooltip\":\"sharing screen\"}" ;;
            *do-not-disturb*) tip="do not disturb"

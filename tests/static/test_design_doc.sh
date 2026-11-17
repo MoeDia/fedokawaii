@@ -96,7 +96,7 @@ adv = {round(f.getlength(c)) for c in "Hil0@~"} | {round(f.getlength("漢")) // 
 print(len(table), bad, sorted(adv))
 PY
 )" "5 [] [7]" "the em's rows and the cell, read from the doc's table, measured on the font"
-  has "$(cat "$REPO/configs/home/.config/waybar/style.css")" "font-size: 14px;" "the bar (Sumi Bar: the one face's 14 px em)"
+  has "$(cat "$REPO/configs/home/.config/waybar/style.css")" "font-size: 12px;" "the bar (Sumi Bar: the one face's 12 px em)"
   has "$(cat "$REPO/configs/home/.config/mako/config")" "14px" "the notices"
   eq "$(sed -n 's/^LINE = \([0-9]*\).*/\1/p; s/^COL = \([0-9]*\).*/\1/p' "$REPO/bin/kawa-panel" | paste -sd ' ')" "7 14" "kawa-panel's COL and LINE"
 }
@@ -137,15 +137,15 @@ PY
 built_bar() {   # §3, §8, §12: the bar's rows and spacing — the doc's numbers in waybar's config and its style
   local doc cfg css
   doc=$(cat "$DOC"); cfg=$(sed 's#^ *//.*##' "$REPO/configs/home/.config/waybar/config.jsonc"); css=$(cat "$REPO/configs/home/.config/waybar/style.css")
-  has "$doc" "| bar | 23 | — | 6 air, the capitals' 11, 6 air; the windows' tops on y 23 (§8) |" "the doc's bar: 23 rows"
+  has "$doc" "| bar | 23 | — | 7 air, 9 of content, 7 air; the windows' tops on y 23 (§8) |" "the doc's bar: 23 rows"
   has "$cfg" '"height": 23,' "waybar's height: 23"
   has "$cfg" '"margin-bottom": -8,' "its zone ends 8 px higher (the windows' tops on y 23)"
   has "$(cat "$REPO/src/dwl/config.h")" "outergappx       = 8;" "dwl's outer gap: the doc's 8 (§12)"
-  has "$doc" "the first workspace's box on x 8 and the arrow's end on x 1912" "the doc's edges"
+  has "$doc" "the workspaces' boxes on x 8, 24 and 40 and the arrow's end on x 1912" "the doc's edges"
   has "$css" "#custom-tag1 { margin-left: 8px; }" "the first box on x 8"
   has "$css" "#custom-menu { color: @accent; margin-right: 8px; }" "the arrow's end on x 1912"
-  has "$doc" "a hairline (1 × 9, \`bar-hair\`, a pixel of keyline round it)" "the doc's hairline"
-  has "$css" "background-size: 1px 9px, 3px 11px;" "a hairline 1 × 9, its keyline's block 3 × 11"
+  has "$doc" "a tick (1 × 5, \`bar-hair\`, a pixel of keyline round" "the doc's tick"
+  has "$css" "background-size: 1px 5px, 3px 7px;" "a tick 1 × 5, its keyline's block 3 × 7"
   for t in dark light; do
     has "$doc" "$(sed -n 's/^@define-color bar-ink *#\([0-9a-f]*\);/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/waybar.css")" "$t: the doc names the bar's ink"
   done

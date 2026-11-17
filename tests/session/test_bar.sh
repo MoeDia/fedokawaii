@@ -29,22 +29,25 @@ until_() { local i; for ((i = 0; i < 1000; i++)); do eval "$1" && return 0; nap 
 wbexec() { python3 -B -c 'import json,sys; sys.path.insert(0,sys.argv[1]); import parsecheck as p
 c=json.loads(p.strip_jsonc(open(sys.argv[2]).read())); print(c[sys.argv[3]][sys.argv[4]])' "$REPO/tests/static" "$REPO/configs/home/.config/waybar/config.jsonc" "$1" "${2:-exec}"; }
 
+# slot VALUE — the gap that puts VALUE's right end on its slot's (four characters, 31 px: a letter or a digit
+# 8, a point 2, the last pixel of air not counted), in 2 px and 1 px gaps
+slot() { local v=$1 d=${1//[!.:]/} n o=''; n=$((31 - ((${#v} - ${#d}) * 8 + ${#d} * 2 - 1))); while ((n >= 2)); do o+=$ICON_GAP; n=$((n - 2)); done; ((n)) && o+=$ICON_GAP1; printf '%s' "$o"; }
 # ── kawa-bar: each item, lit by its marker's live pid ─────────────────────────────────
-case_ "the items at rest: the arrow (it runs on, asleep until woken), the date \"Thu 12 Nov\""
+case_ "the items at rest: the arrow (it runs on, asleep until woken), the date \"Thu 06 Nov\""
 setup; setrun
 ARROW="{\"text\":\"$ICON_ARROW_DOWN_BAR\"}"; ARROW_LIT="{\"text\":\"$ICON_ARROW_DOWN_BAR\",\"class\":\"active\"}"
 # the arrow: one line, then nothing until a wake (no frames, no timer: an idle bar draws nothing)
 timeout -s TERM 1.2 kawa-bar menu >"$TMP/cat" 2>&1; eq "$?" 124 "the arrow runs on (waybar's long-running module)"
 eq "$(cat "$TMP/cat")" "$ARROW" "one line at rest, no other in 1.2 s"
 compgen -G "$R/kawa-bar.wake.*" >/dev/null && _no "its fifo left behind" || _ok
-eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %-d %b')\"}" "today, in English whatever the language"
+eq "$(LC_ALL=tr_TR.UTF-8 kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %d %b')\"}" "today, in English whatever the language"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1767225600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
-  '{"text":"Thu 1 Jan"}' "1 January 2026: the day of the month as written, no leading 0 (S109.3c)"
+  '{"text":"Thu 01 Jan"}' "1 January 2026: the day in two figures: ten characters always (S171)"
 eq "$(TZ=UTC0 FAKETIME= bash -c 'printf() { if [[ $1 == -v && $3 == *"%("* ]]; then builtin printf -v "$2" "$3" 1794441600; else builtin printf "$@"; fi; }; export -f printf; kawa-bar date')" \
   '{"text":"Thu 12 Nov"}' "12 November 2026: the owner's own"
 kawa-bar day >/dev/null 2>&1; eq "$?" 2 "no day's kanji any more (S109.3c): kawa-bar day is no item"
 alive; echo "$P kawa-calendar" >"$R/kawa-drop.open"
-eq "$(kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %-d %b')\",\"class\":\"active\"}" "lit while the calendar is open"
+eq "$(kawa-bar date)" "{\"text\":\"$(LC_ALL=C date '+%a %d %b')\",\"class\":\"active\"}" "lit while the calendar is open"
 rm -f "$R/kawa-drop.open"
 
 case_ "each item and its marker: lit only while the pid in it lives (and, for a dropdown, only its own script's)"
@@ -157,7 +160,7 @@ until_ '[[ -s $TMP/cat && $(tail -n 1 "$TMP/cat") != *active* ]]' && _ok || _no 
 kill "$cm"; wait "$cm" 2>/dev/null
 case_ "the panel killed with kill -9 under a dropdown: its button dark at the next run (the marker's pid dead)"
 alive; p=$P; echo "$p kawa-calendar" >"$R/kawa-drop.open"
-d=$(LC_ALL=C date '+%a %-d %b')
+d=$(LC_ALL=C date '+%a %d %b')
 eq "$(kawa-bar date)" "{\"text\":\"$d\",\"class\":\"active\"}"
 kill -9 "$p"; wait "$p" 2>/dev/null
 eq "$(kawa-bar date)" "{\"text\":\"$d\"}" "dark at the next run"
@@ -213,10 +216,10 @@ kawa-timer bar >"$TMP/time" & BG_PIDS+=($!)
 kawa-timer bar timer >"$TMP/tcell" & BG_PIDS+=($!)
 until_ '[[ -s $TMP/tcell ]]'; eq "$(tail -n1 "$TMP/tcell")" '{"text":""}' "no timer: an empty cell (waybar hides it)"
 until_ '[[ -s $TMP/time ]]'
-# ("7:23:05 PM", the design of 16 Nov 2026: no leading 0, no class at any hour; AM/PM 6 px on, in the
+# ("07:23:05 PM", the design of 17 Nov 2026: two figures always, no class at any hour; AM/PM 8 px on, in the
 # mood's accent, colors.sh's C_ACCENT)
 . "$HOME/.config/fedokawaii/current/colors.sh"
-H0="(1[0-2]|[1-9]):[0-5][0-9]:[0-5][0-9]$ICON_GAP$ICON_GAP$ICON_GAP1<span color='#$C_ACCENT'>[AP]M</span>\""
+H0="(0[1-9]|1[0-2]):[0-5][0-9]:[0-5][0-9]$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP1<span color='#$C_ACCENT'>[AP]M</span>\""
 T_RE="($H0)"
 TA_RE="($H0),\"class\":\"active\""
 [[ $(tail -n1 "$TMP/time") =~ ^\{\"text\":\"$T_RE\}$ ]] && _ok || _no "$(tail -n1 "$TMP/time")"
@@ -238,16 +241,16 @@ mkfifo "$TMP/pw"; exec 7<>"$TMP/pw"
 stub pw-mon 'exec cat "$TMP/pw"'
 kawa-volume bar >"$TMP/v" 7>&- & vp=$!; BG_PIDS+=("$vp")
 until_ '[[ -s $TMP/v ]]'
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_3""62%\",\"tooltip\":\"volume 62%\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_3$ICON_GAP$ICON_GAP$ICON_GAP$ICON_GAP""62%\",\"tooltip\":\"volume 62%\"}" "62 %: three characters, 8 px before them in the slot"
 echo "Volume: 0.25 [MUTED]" >"$TMP/vol"; n=$(wc -l <"$TMP/v")
 printf 'added:\n\tid: 50\n\ttype: PipeWire:Interface:Client (version 3)\n' >&7; nap 0.3
 eq "$(wc -l <"$TMP/v")" "$n" "a Client (every wpctl is one) changes nothing: no loop"
 printf 'changed:\n\tid: 43\n\ttype: PipeWire:Interface:Node (version 3)\n' >&7
 until_ '[[ $(tail -n1 "$TMP/v") == *off* ]]' && _ok || _no "the mute not drawn: $(tail -n1 "$TMP/v")"
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"${ICON_BAR_VOL_MUTE}off\",\"tooltip\":\"muted\",\"class\":\"muted\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"${ICON_BAR_VOL_MUTE}$(slot off)off\",\"tooltip\":\"muted\",\"class\":\"muted\"}"
 for l in 0.00:$ICON_BAR_VOL_0 0.01:$ICON_BAR_VOL_1 0.25:$ICON_BAR_VOL_1 0.26:$ICON_BAR_VOL_2 0.50:$ICON_BAR_VOL_2 0.51:$ICON_BAR_VOL_3 0.76:$ICON_BAR_VOL_4 1.20:$ICON_BAR_VOL_4; do
   echo "Volume: ${l%%:*}" >"$TMP/vol"; printf 'changed:\n\ttype: PipeWire:Interface:Metadata (version 3)\n' >&7
-  until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"${l#*:}"[0-9]* && $(tail -n1 "$TMP/v") != *off* ]]' && _ok || _no "at ${l%%:*}: $(tail -n1 "$TMP/v")"
+  until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"${l#*:}$ICON_GAP"*[0-9]%* && $(tail -n1 "$TMP/v") != *off* ]]' && _ok || _no "at ${l%%:*}: $(tail -n1 "$TMP/v")"
 done
 alive; p=$P; echo "$p" >"$R/kawa-panel-sound.open"; kawa-dwlstatus --poke 16
 until_ '[[ $(tail -n1 "$TMP/v") == *active* ]]' && _ok || _no "not lit by the sound panel: $(tail -n1 "$TMP/v")"
@@ -259,9 +262,9 @@ until_ '[[ $(tail -n1 "$TMP/v") == *"40<span"* ]]'
 for l in "volume 40 0" "volume 1000 0" "volume abc 0" "volume 50 1 2" "volume 50 x"; do printf '%s\n' "$l" 1<>"$R/kawa-bar.volume.$vp"; done
 printf '\n' 1<>"$R/kawa-bar.wake.$vp"; nap 0.5
 kill -0 "$vp" 2>/dev/null && _ok || _no "the module ended on a bad push"
-eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_2""40%\",\"tooltip\":\"volume 40%\"}"
+eq "$(tail -n1 "$TMP/v")" "{\"text\":\"$ICON_BAR_VOL_2$(slot 40%)40%\",\"tooltip\":\"volume 40%\"}"
 printf 'volume 08 0\n' 1<>"$R/kawa-bar.volume.$vp"
-until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"$ICON_BAR_VOL_1""8%"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
+until_ '[[ $(tail -n1 "$TMP/v") == *"\"text\":\"$ICON_BAR_VOL_1$(slot 8%)8%"* ]]' && _ok || _no "a leading zero: $(tail -n1 "$TMP/v")"
 case_ "PipeWire gone (pw-mon ends): the module ends, its feeder and fifo with it (waybar starts it again)"
 exec 7>&-                                    # (pw-mon's stand-in reads the end of its pipe)
 until_ '! kill -0 '"$vp"' 2>/dev/null' && _ok || _no "still running"

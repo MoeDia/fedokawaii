@@ -2,16 +2,17 @@
 # tests/static/test_bargaps.sh — the bar's spacing, worked out from the drawings and the style,
 # to the pixel (the numbers style.css's header promises, and the bar measures on screen; the design
 # of 16 Nov 2026, refined S169):
-#   · a sign before a value (icons.sh's ICON_BAR_*): exactly 6 px from it to the value
+#   · a sign before a value (icons.sh's ICON_BAR_*): exactly 7 px from it to the value (16 from its left edge)
 #   · every module with a sign and a value draws it with ICON_BAR_*, never "icon value"
-#   · no module holds a fixed width
-#   · the rows: 23 — 6 of air, the capitals' 11, 6 of air; the windows' tops on y 23
-#   · across: the first box on x 8, the boxes 16 px apart, the arrow's end on x 1912; a hairline
-#     12 px from the ink either side; the keyline the 8 places a pixel round
-#   · the face: a capital on the line's rows 0–10, a sign on 1–9, every digit as wide
+#   · no module holds a fixed width but the two beside the clock
+#   · the rows: 23 — 7 of air, 9 of content, 7 of air; the windows' tops on y 23
+#   · across: the first box on x 8, the boxes 16 px apart, the arrow's end on x 1912; 24 px from ink
+#     to ink between groups, a tick their middle; the keyline the 8 places a pixel round; the date's
+#     part and the sky's as wide (the clock on the screen's middle)
+#   · the face: a capital and a sign on the line's rows 0–8, every letter and digit 8 px on
 . "$(dirname "$0")/../lib/harness.sh"
 
-case_ "ICON_BAR_*: each icon's ink from the pen, 6 px from it to the value's"
+case_ "ICON_BAR_*: each icon's ink from the pen, 7 px from it to the value's"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import re, sys
 root = sys.argv[1]
@@ -40,7 +41,7 @@ for line in open(root + "/configs/home/.config/fedokawaii/icons.sh"):
     name = m.group(1).lower()
     if first != 0:
         bad.append(f"{name}: its ink starts {first} px from the pen")
-    if x - ink[1] - 1 != g["BAR_GAP"] or g["BAR_GAP"] != 6:
+    if x - ink[1] - 1 != g["BAR_GAP"] or g["BAR_GAP"] != 7:
         bad.append(f"{name}: {x - ink[1] - 1} px to the value")
 if n < 40:
     bad.append(f"only {n} ICON_BAR_* found")
@@ -79,11 +80,11 @@ done
 grep -q 'ic[f"bar_dl_{frame}"]' "$REPO/bin/kawa-downloads" && _ok || _no "kawa-downloads draws its icon with a space"
 
 CSS=$REPO/configs/home/.config/waybar/style.css
-case_ "no module of the bar holds a fixed width"
-bad=$(grep -nE 'min-width: *[0-9]+px' "$CSS" | grep -vE 'min-width: *(0|1)px')
+case_ "no module of the bar holds a fixed width — but the date's part and the sky's, as wide as each other: the clock between them never moves"
+bad=$(grep -nE 'min-width: *[0-9]+px' "$CSS" | grep -vE 'min-width: *(0|1)px|^[0-9]+:#custom-(date|weather) \{ min-width')
 [[ -z $bad ]] && _ok || _no "$bad"
 
-case_ "the bar, from the style and the face: 23 rows (6, the capitals' 11, 6), the windows' tops on y 23, the first box on x 8, the boxes 16 apart, the arrow's end on x 1912, a hairline 12 px from the ink either side, the keyline 8 places round"
+case_ "the bar, from the style and the face: 23 rows (7, 9 of content, 7), the windows' tops on y 23, the boxes on x 8, 24, 40, the arrow's end on x 1912, 24 px between groups with a tick their middle, the keyline 8 places round, the clock on the screen's middle"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import json, re, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -108,32 +109,39 @@ def ink(text):
     b = im.getbbox()
     return b[0] - 10, b[1] - 5, b[2] - 10, b[3] - 5
 line = sum(font.getmetrics())
-want("the face's line", line, 14)
-want("a capital's rows", ink("M")[1::2], (0, 11))
+want("the face's line", line, 12)
+want("a capital's rows", ink("M")[1::2], (0, 9))
+want("a letter's and a digit's advance", {font.getlength(c) for c in "AMWabz0189"}, {8.0})
 sh = open(root + "/configs/home/.config/fedokawaii/icons.sh").read()
 def sign(name):
     m = re.search(rf"^{name}=\$'([^']*)'", sh, re.M)
     return bytes(int(h, 16) for h in m.group(1).split("\\x")[1:]).decode()
-want("a sign's rows", ink(sign("ICON_WS_BOX_BAR"))[1::2], (1, 10))
+want("a sign's rows", ink(sign("ICON_WS_BOX_BAR"))[1::2], (0, 9))
+want("the arrow's and the tick's rows", (ink(sign("ICON_ARROW_DOWN_BAR"))[1::2], ink(sign("ICON_TICK_BAR"))[1::2]), ((2, 7), (2, 7)))
 want("a box's width", font.getlength(sign("ICON_WS_BOX_BAR")), 9)
-want("the digits' widths", {font.getlength(d) for d in "0123456789"}, {6.0})
 top, bottom = px("label", "padding-top"), px("label", "padding-bottom")
-want("the air over the capitals", top, 6)
+want("the air over the content", top, 7)
 want("the bar's rows", top + line + bottom, 23)
 want("waybar's height", conf["height"], 23)
-want("the air under the capitals", conf["height"] - top - 11, 6)
+want("the air under the content", conf["height"] - top - 9, 7)
 want("the windows' tops (the zone and dwl's 8 px gap)", conf["height"] + conf["margin-bottom"] + 8, 23)
 want("the first box", px("#custom-tag1", "margin-left"), 8)
 want("box to box", 9 + px(".tag", "padding-right"), 16)
 want("the arrow's end from the screen's", px("#custom-menu", "margin-right"), 8)
-# a hairline before: the last ink ends a pixel before the label (a letter's air); the line, then the ink
-x_line = int(rules["#custom-time"]["background-position"].split()[0].removesuffix("px"))
-want("ink to a hairline before", 1 + x_line, 12)
-want("a hairline before to the ink", px("#custom-time", "padding-left") - x_line - 1, 12)
-# after: the 3 px block at the padding's right end, the line its middle column
+# a tick before: the last ink ends a pixel before the label (a letter's air); 11 px, the tick, 12 px: 24
+pos = rules["#custom-time"]["background-position"].split()
+x_tick = int(pos[0].removesuffix("px"))
+want("ink to a tick before", 1 + x_tick, 11)
+want("a tick before to the ink", px("#custom-time", "padding-left") - x_tick - 1, 12)
+want("the tick's rows", (int(pos[1].rstrip(",").removesuffix("px")), rules["#custom-time"]["background-size"].split(",")[0].strip()), (9, "1px 5px"))
+# after: the 3 px block at the padding's right end, the tick its middle column
 pr, mr = px("#custom-timer", "padding-right"), px("#custom-timer", "margin-right")
-want("ink to a hairline after", 1 + pr - 2, 12)
-want("a hairline after to the ink", 1 + mr, 12)
+want("ink to a tick after", 1 + pr - 2, 11)
+want("a tick after to the ink", 1 + mr, 12)
+# the clock on the screen's middle: the date's ten characters and their pixel of air; the sky's part 2 less
+want("the date's part", px("#custom-date", "min-width"), 10 * 8)
+want("the sky's part", px("#custom-weather", "min-width"), 10 * 8 - 2)
+want("the date to the right, the sky to the left", (conf["custom/date"]["align"], conf["custom/weather"]["align"]), (1, 0))
 offs = set(re.findall(r"(-?\d+)px (-?\d+)px @bar-key", rules["label"]["text-shadow"]))
 want("the keyline's places", offs, {(str(x), str(y)) for x in (-1, 0, 1) for y in (-1, 0, 1)} - {("0", "0")})
 print("\n".join(bad))

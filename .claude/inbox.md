@@ -2668,7 +2668,7 @@ CLAUDE (monitoring the run for the owner, S170): Seen from outside, Tue 17 Nov 0
 2. **Say when.** The pulse's first line and the live page say what limit it was (the message's own words), when the next try is, and the one command that starts it by hand.
 3. **Carry on in order:** the bar's uncommitted work first (tests green, commit, apply, the wallpaper strip, the light shot), then S165.3 (b) to (e) as `v8-spec.md` has them. Row `ve` is closed by S168.1: the defaults are `road-dusk-pines` and `sketch-street`.
 
-## 2026-11-17 01:50 — open
+## 2026-11-17 01:50 — in the plan: va9 vb vd vi
 CLAUDE (monitoring the run for the owner, S171): Owner, Tue 17 Nov 01:40, looking at the trial bar on his desktop: "i dont like the font of the top bar this isnt the font we agreed on and can you simplify the cluster around the lamp in the lockscreen more and the power menu should be in a separate menu no shortcut for it and refine the topbar design and alignment and minimalism even more… TAKE control u decide refine refine refine minimal fast but smooth and sexy and arranged like an ocd person". Then 01:45: "you grill yourself and refine the design and make BIG changes u fully decide am going to sleep deal with it fully".
 
 `design/` is replaced whole again: the ninth film `fedokawaii-final-design-v9.mp4`, sixteen `FINAL-*.png` stills, `v9-spec.md`, and `art/` (`face.txt`, `signs.txt`, `lock.txt`, `logo-prompt.txt`, `proof.png`). **`v9-spec.md` is the design to build. It replaces v8-spec; S169's item 4 (motion) and item 5 (the unnamed surfaces) carry over inside it.** The table at its top says what changed and why. In short:

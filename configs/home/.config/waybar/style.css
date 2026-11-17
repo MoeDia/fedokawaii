@@ -1,26 +1,29 @@
-/* ~/.config/waybar/style.css — the bar he approved on 16 Nov 2026 (S166, refined S169; docs/design-system.md
+/* ~/.config/waybar/style.css — the bar he approved on 16 Nov 2026 (S166; refined S171, 17 Nov; docs/design-system.md
    §8): no band, no tiles, no ornament, no background of its own. Words and signs stand on the wallpaper, whose
    top rows the wallpaper's own setter has drawn towards the ground (kawa-wallpaper: the bar's strip), in the
-   desktop's one face (Sumi Bar: capitals 11 px tall, every stroke 1 px; the signs 9 × 9), each drawn first in
-   the keyline's colour at the 8 places a pixel round itself, then in ink.
-     left     the three workspaces, 9 × 9 boxes from x 8 (the windows' outer border), 16 px apart: the one
-              you are on filled in the accent, the others an outline (one that holds windows: a dot inside)
-     centre   the date | the time, AM/PM in the accent | the sky's sign in the accent, the degrees
+   desktop's one face (Sumi Bar: capitals 9 px tall and 7 wide, every stroke 1 px, 8 px a character; the signs
+   9 × 9), each drawn first in the keyline's colour at the 8 places a pixel round itself, then in ink.
+     left     the three workspaces, 9 × 9 boxes on x 8, 24 and 40: the one you are on filled in the accent,
+              the others an outline (one that holds windows: a dot inside)
+     centre   the clock (two figures each, AM/PM in the accent) on the screen's middle, where it never moves:
+              the date ends 24 px before it, the sky's sign (in the accent) starts 24 px after it — the date
+              and the sky's part as wide as each other, so the clock is the group's middle
      right    what runs, only while it runs (now playing, a timer, recording, quiet or sharing, drives,
-              downloads), each closed by a hairline · the layout | memory | sound | the arrow in the accent:
-              quick settings (lit while they are open); it ends on x 1912 (the windows' outer border)
-   The rows (23): 6 of air, the capitals on 6–16, 6 of air (the face's line is 14 rows: 3 under the baseline,
-   for the small letters' tails); a sign on 7–15. A hairline: 1 × 9 on rows 7–15 in its own colour, a pixel of
-   keyline round it, 12 px of air either side of it.
+              downloads), each closed by a tick · the layout | memory | sound | the arrow in the accent:
+              quick settings (lit while they are open); it ends on x 1912. A value stands right-aligned in a
+              slot four characters wide, its sign 16 px before the slot: nothing moves when a value changes
+   The rows (23): 7 of air, 9 of content (rows 7–15: every letter, sign and box), 7 of air (the face's line
+   is 12 rows: 3 under the baseline, for the small letters' tails). A tick: 1 × 5 on rows 9–13 in its own
+   colour, a pixel of keyline round it, in the middle of the 24 px between two groups.
    Colours come from the current theme (kawa-theme switches ~/.config/fedokawaii/current and the bar loads its
-   style anew). Sumi Bar is drawn on a 14 px em (100 units a pixel): keep font-size at 14px so every pixel
+   style anew). Sumi Bar is drawn on a 12 px em (100 units a pixel): keep font-size at 12px so every pixel
    lands whole. A change to this file or the theme's waybar.css is loaded by waybar itself (config.jsonc:
    reload_style_on_change) — never SIGUSR2 (its full reload leaves unreaped children). */
 @import url("../fedokawaii/current/waybar.css");
 
 * {
   font-family: "Sumi Bar", "Sumi UI", "Noto Kufi Arabic";
-  font-size: 14px;
+  font-size: 12px;
   font-weight: normal;
   min-height: 0;
   border: none;
@@ -36,31 +39,37 @@ button, button:hover, button:active, button:checked { background: none; box-shad
 
 /* ── every word and sign: its rows, its keyline ─────────────────────────────────────── */
 label {
-  padding-top: 6px;
-  padding-bottom: 3px;
+  padding-top: 7px;
+  padding-bottom: 4px;
   text-shadow:
     -1px -1px @bar-key, 0px -1px @bar-key, 1px -1px @bar-key, -1px 0px @bar-key,
     1px 0px @bar-key, -1px 1px @bar-key, 0px 1px @bar-key, 1px 1px @bar-key;
 }
 
-/* ── a hairline before or after: the keyline's block (3 × 11) under it ──────────────── */
+/* ── a tick before or after: the keyline's block (3 × 7) under it; 24 px from ink to ink, the tick their
+   middle (11 px, the tick, 12 px) ───────────────────────────────────────────────────── */
 #custom-time, #custom-weather, #custom-mem, #custom-volume, #custom-menu {
-  padding-left: 24px;
+  padding-left: 23px;
   background-image: linear-gradient(@bar-hair, @bar-hair), linear-gradient(@bar-key, @bar-key);
   background-repeat: no-repeat;
-  background-size: 1px 9px, 3px 11px;
-  background-position: 11px 7px, 10px 6px;
+  background-size: 1px 5px, 3px 7px;
+  background-position: 10px 9px, 9px 8px;
 }
 /* (after: GTK 3 places a background from the left or by a share of the room, so the block stands at the
-   padding's right end, the line the middle of its three columns, and the last 11 px of air are a margin) */
+   padding's right end, the tick the middle of its three columns, and the last 11 px of air are a margin) */
 #custom-nowplaying, #custom-timer, #custom-record, #custom-mode, #custom-drives, #custom-downloads {
-  padding-right: 13px;
+  padding-right: 12px;
   margin-right: 11px;
   background-image: linear-gradient(to right, @bar-key 33.4%, @bar-hair 33.4%, @bar-hair 66.6%, @bar-key 66.6%), linear-gradient(@bar-key, @bar-key);
   background-repeat: no-repeat;
-  background-size: 3px 9px, 3px 11px;
-  background-position: 100% 7px, 100% 6px;
+  background-size: 3px 5px, 3px 7px;
+  background-position: 100% 9px, 100% 8px;
 }
+
+/* ── the clock on the screen's middle: the date's part (ten characters) and the sky's as wide as each other —
+   the sky's 2 px less: the pixel of air after the date and the one after AM/PM are no ink ── */
+#custom-date { min-width: 80px; }
+#custom-weather { min-width: 78px; }
 
 /* ── the workspaces ─────────────────────────────────────────────────────────────────── */
 .tag { padding-right: 7px; }

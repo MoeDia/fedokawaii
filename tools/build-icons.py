@@ -13,9 +13,10 @@ Outputs (all committed, so a normal install needs neither Python nor fontTools):
         on the capitals' middle (11.6 px tall: a 12 px icon from the baseline up)
     configs/home/.config/fedokawaii/icons.sh
     configs/home/.local/share/fonts/SumiBar.ttf         "Sumi Bar": the bar's face — the desktop's one face
-        (art/face.txt: capitals 11 px tall, every stroke 1 px), a small letter drawing its capital — and its
-        signs (art/icons-bar.txt, 9 × 9 on the capitals' rows 1–9), each sign at the bar twin of the icon it
-        is named after, or at a place of its own (the design he approved, S166, refined S169)
+        (art/face.txt: capitals 9 px tall and 7 wide, every stroke 1 px, 8 px a character), a small letter
+        drawing its capital — and its signs (art/icons-bar.txt, 9 × 9, a capital's height), each sign at the
+        bar twin of the icon it is named after, or at a place of its own (the design he approved, S166,
+        refined S171)
 
 The font copies Sumi UI's grid: 1400 units per em, 100 units per pixel, so at 14 px (or 28,
 42…) every pixel of the drawing lands on exactly one screen pixel.
@@ -47,14 +48,14 @@ TWIN = 0xFE800                    # its bar twin at TWIN + the same place: a ran
 CELLS = 0xFF000                   # whole terminal cells at fixed places, for what cannot read icons.sh (a
                                   # patched yazi, its Lua, a script): the frame's ring (art/icons.txt, cp=) and
                                   # the keycaps: U+FF000 + a key's ASCII code, its ends U+FF001 and U+FF002 (§7)
-BAR_GAP = 6                       # the bar: from a sign's ink to its value's
+BAR_GAP = 7                       # the bar: from a sign to its value (the value 16 px after the sign's left edge)
 BAR_SRC = ROOT / "art" / "icons-bar.txt"
 FACE = ROOT / "art" / "face.txt"
-FACE_ROWS, FACE_UP = 14, 11       # the face's rows: 11 up from the baseline (capitals, ascenders), 3 under
+FACE_ROWS, FACE_UP = 12, 9        # the face's rows: 9 up from the baseline (capitals, ascenders), 3 under
 BAR_TTF = ROOT / "configs/home/.local/share/fonts/SumiBar.ttf"
-BAR_UPM, BAR_ASC, BAR_DESC = 1400, 1100, -300     # the face's 14 px em, its line: 11 up, 3 down
-BAR_MIDDLE = 6                    # a sign's middle over the baseline: a 9-row sign on the capitals' rows 1–9
-BAR_SPACE = 3                     # a space on the bar, in pixels
+BAR_UPM, BAR_ASC, BAR_DESC = 1200, 900, -300      # the face's 12 px em, its line: 9 up, 3 down
+BAR_MIDDLE = 5                    # a sign's middle over the baseline: a 9-row sign on the capitals' 9 rows
+BAR_SPACE = 8                     # a space on the bar, in pixels: a character's advance
 BAR_OWN = 0xFEF00                 # the bar's own signs (no icon of icons.txt): BAR_OWN + its place among them
 MIDDLE = 5                        # an icon's middle in pixels above the baseline: the middle of
                                   # Sumi UI's capitals (10 px tall on it)

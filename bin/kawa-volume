@@ -22,7 +22,8 @@ bar() {
   local w=${XDG_RUNTIME_DIR:?}/kawa-bar.wake.$$ p=$XDG_RUNTIME_DIR/kawa-bar.volume.$$ fd feeder line last=""
   local pct="" muted=0 pushed=0 due=0 now t frac
   # shellcheck source=kawa-bar
-  . "${BASH_SOURCE[0]%/*}/kawa-bar"                 # bar_lit (bash alone)
+  . "${BASH_SOURCE[0]%/*}/kawa-bar"                 # bar_lit, bar_slot (bash alone)
+  local __slot=''                                    # (bar_slot's answer)
   mkfifo -m 600 -- "$w" && exec {fd}<>"$w" && ln -sfn -- "${w##*/}" "$p" || return 1
   # PipeWire's changes, as a line into the same fifo: pw-mon writes a block per change of any
   # object; a Node's (a level, a mute) or the Metadata's (the default output) are this one's —
@@ -49,13 +50,13 @@ bar() {
     local icon cls="" tip line
     if [[ -n $pct ]]; then
       if ((muted)); then
-        # (ICON_BAR_*, no space: exactly 8 px from the icon's ink to the value's)
-        line="${ICON_BAR_VOL_MUTE}off" cls='"muted"' tip="muted"
+        # (ICON_BAR_*, no space: 7 px after the sign, then the value right-aligned in its slot)
+        bar_slot off; line="${ICON_BAR_VOL_MUTE}${__slot}off" cls='"muted"' tip="muted"
       else
         if ((pct == 0)); then icon=$ICON_BAR_VOL_0; elif ((pct <= 25)); then icon=$ICON_BAR_VOL_1
         elif ((pct <= 50)); then icon=$ICON_BAR_VOL_2; elif ((pct <= 75)); then icon=$ICON_BAR_VOL_3
         else icon=$ICON_BAR_VOL_4; fi
-        line="$icon$pct%" tip="volume $pct%"
+        bar_slot "$pct%"; line="$icon$__slot$pct%" tip="volume $pct%"
       fi
       # (lit: its panel open under it — no tooltip, which would show behind the panel)
       bar_lit volume && cls="[${cls:+$cls,}\"active\"]" tip=""
