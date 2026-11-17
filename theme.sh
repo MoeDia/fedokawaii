@@ -785,87 +785,30 @@ DWL_SUM=${DWL_SUM%% *}
 dwl_current() { [[ -x /usr/local/bin/dwl && $(cat "$DWL_MARK" 2>/dev/null) == "$DWL_SUM" ]]; }
 TOTAL=$((TOTAL + 1))
 
-# ── 4a. The browser: sound with a shared screen ──────────────────────────────
-# ~/.local/bin/kawa-browser starts Helium so that a shared screen carries the computer's sound
-# (its header says all it sets; Helium's own wrapper has no flags file). Super+B and a shell find
-# that first in PATH; links go through its launcher entry, so Helium's own entry is copied to
-# ~/.local/share/applications with its Exec lines pointing there — made again whenever Helium's
-# own entry changes.
-BROWSER_SYS_DESKTOP=/usr/share/applications/helium.desktop
-BROWSER_USR_DESKTOP=$TARGET_HOME/.local/share/applications/helium.desktop
+# ── 4a. The browser: Firefox through kawa-browser ────────────────────────────
+# Links go through Firefox's launcher entry, so it is copied to ~/.local/share/applications with
+# its Exec lines pointing at ~/.local/bin/kawa-browser — made again whenever Firefox's own entry
+# changes. (Its settings are the policy file, /etc/firefox/policies: configs/system, placed above.)
+BROWSER_SYS_DESKTOP=/usr/share/applications/firefox.desktop
+BROWSER_USR_DESKTOP=$TARGET_HOME/.local/share/applications/firefox.desktop
 if [[ -r $BROWSER_SYS_DESKTOP ]]; then
   TOTAL=$((TOTAL + 1))
   BT=$(mktemp)
-  sed -E "s#^Exec=helium( |\$)#Exec=$TARGET_HOME/.local/bin/kawa-browser\1#" "$BROWSER_SYS_DESKTOP" >"$BT"
+  sed -E "s#^Exec=firefox( |\$)#Exec=$TARGET_HOME/.local/bin/kawa-browser\1#" "$BROWSER_SYS_DESKTOP" >"$BT"
   if cmp -s "$BT" "$BROWSER_USR_DESKTOP"; then :
-  elif ((CHECK)); then DRIFT+=("$BROWSER_USR_DESKTOP (the browser's launcher entry: screen-share sound)")
+  elif ((CHECK)); then DRIFT+=("$BROWSER_USR_DESKTOP (the browser's launcher entry)")
   else
     uinstall 0644 "$BT" "$BROWSER_USR_DESKTOP"
-    CHANGED+=("$BROWSER_USR_DESKTOP (the browser starts with screen-share sound)")
+    CHANGED+=("$BROWSER_USR_DESKTOP (the browser starts through kawa-browser)")
   fi
   rm -f "$BT"
 fi
+retire .local/share/applications/helium.desktop 'Helium'
 retire .local/bin/brave-origin 'Brave Origin'
 # (the night the browser changed, stale names led to it until this ran: a link, nothing else)
 if [[ -L /usr/bin/brave-origin-stable ]]; then R rm -f /usr/bin/brave-origin-stable || true; fi
 retire .local/share/applications/brave-origin.desktop 'brave'
 retire .local/share/applications/com.brave.Origin.desktop 'brave'
-
-# ── 4c. The browser: the desktop's colours, its first start ──────────────────
-# Chromium's GTK theme mode paints Helium's tab strip, toolbar, menus and dialogs from the GTK
-# theme (Fedokawaii / -dark: the .chromium rules there are for the browser alone) and follows
-# every switch live; web pages follow the portal's dark/light, its new tab too (the desktop's
-# extension below). The layout is mokuroku (his pick, r28 sa20): the tabs a list at the left, as
-# an index (Helium's vertical tabs, no collapse button), the address centred between three keys
-# each side (the extensions' key among them), square, no profile or media button. Its first-start page is answered:
-# Helium's services on (its web store, uBlock's lists, the spelling dictionaries, all through its
-# anonymous proxy: helium.computer). Its seed colour, what its own pages and focus rings are made
-# from, the desktop's shu (#C73E1D, as Chromium keeps it: a signed ARGB number), never its blue. Old
-# windows never come back: a start opens one new window (restore_on_startup 5, his word of 4 Nov,
-# after windows of an earlier session flooded a login). These are settings of each profile (its Preferences, rewritten
-# by Helium while it runs): set only while it is closed, and before its first start too — once per
-# profile (and again only if this list changes): what you choose in Helium afterwards stays.
-BROWSER_DIR="$TARGET_HOME/.config/net.imput.helium"
-BROWSER_SET='.extensions.theme.system_theme = 1
-  | .helium.completed_onboarding = true | .helium.services.user_consented = true | .helium.services.schema_version = 1
-  | .helium.browser.layout = 2 | .helium.browser.centered_location_bar = true | .helium.browser.rounded_frame = false
-  | .helium.browser.show_vertical_tabs_collapse_button = false
-  | .helium.browser.show_avatar_button = false | .helium.browser.show_extensions_button = true
-  | .helium.browser.show_media_button = false
-  | .browser.theme.user_color2 = -3719651 | .browser.theme.is_grayscale2 = false
-  | .ntp.shortcust_visible = false | .session.restore_on_startup = 5'
-BROWSER_OK='.extensions.theme.system_theme == 1 and .helium.completed_onboarding == true and .helium.browser.layout == 2 and .session.restore_on_startup == 5'
-BROWSER_MARK="mokuroku · square · GTK · shu · services on · no old windows · no media key"      # what the marker below records (a new one: set again)
-BROWSER_PREFS=()
-for BP in "$BROWSER_DIR"/Default/Preferences "$BROWSER_DIR"/Profile\ */Preferences; do
-  [[ -f $BP ]] && BROWSER_PREFS+=("$BP")
-done
-((${#BROWSER_PREFS[@]})) || BROWSER_PREFS=("$BROWSER_DIR/Default/Preferences")   # before the first start
-for BP in "${BROWSER_PREFS[@]}"; do
-  TOTAL=$((TOTAL + 1))
-  BM="$STATE/browser-$(printf '%s' "$BP" | sha1sum | cut -c1-12)"     # set once: what it got
-  if [[ -s $BP ]] && jq -e "$BROWSER_OK" "$BP" >/dev/null 2>&1; then
-    ((CHECK)) || [[ $(cat "$BM" 2>/dev/null) == "$BROWSER_MARK" ]] || { printf '%s\n' "$BROWSER_MARK" | U tee "$BM" >/dev/null; }
-    continue
-  fi
-  [[ $(cat "$BM" 2>/dev/null) == "$BROWSER_MARK" ]] && continue          # changed in Helium since: yours
-  if ((CHECK)); then DRIFT+=("$BP (the browser not in the desktop's colours)")
-  elif U kawa-browser --is-open; then
-    log "the browser is open: its colours and layout are set by the next Theme run"
-  else
-    BT=$(mktemp)
-    if [[ -s $BP ]]; then
-      if ! jq "$BROWSER_SET" "$BP" >"$BT" 2>/dev/null; then
-        log "the browser's Preferences does not read as JSON — left alone ($BP)"; rm -f "$BT"; continue
-      fi
-    else
-      jq -n "$BROWSER_SET" >"$BT"
-    fi
-    uinstall 0600 "$BT" "$BP"; rm -f "$BT"
-    printf '%s\n' "$BROWSER_MARK" | U tee "$BM" >/dev/null
-    CHANGED+=("$BP (the browser: the desktop's colours, its mokuroku layout)")
-  fi
-done
 
 # ── 4d. Syncplay: watching together ──────────────────────────────────────────
 # ~/.config/syncplay.ini is Syncplay's own: it writes the whole file again whenever you change

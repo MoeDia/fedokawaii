@@ -23,7 +23,8 @@ case_ "programs with a version checker have it off"
 grep -q '^version_check = false' "$REPO/configs/home/.config/herdr/config.toml" && _ok || _no "herdr version_check"
 grep -q '^manifest_check = false' "$REPO/configs/home/.config/herdr/config.toml" && _ok || _no "herdr manifest_check"
 grep -q 'checker = { enabled = false }' "$REPO/configs/home/.config/nvim/lua/config/lazy.lua" && _ok || _no "lazy.nvim checker"
-grep -qF -- '--disable-component-update' "$REPO/bin/kawa-browser" && _ok || _no "Helium component updater"
+grep -q '"DisableAppUpdate": true' "$REPO/configs/system/etc/firefox/policies/policies.json" && _ok || _no "Firefox app update"
+grep -q '"ExtensionUpdate": false' "$REPO/configs/system/etc/firefox/policies/policies.json" && _ok || _no "Firefox extension update"
 for u in dnf5-makecache.timer dnf-makecache.timer; do
   grep -qF "$u" "$REPO/setup.sh" && _ok || _no "$u not masked"
 done

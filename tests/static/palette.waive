@@ -30,4 +30,3 @@ src/dwl/dwl.patch	555555	dwl's stock config.def.h in the patch's context: config
 src/dwl/dwl.patch	a00000	dwl's stock config.def.h in the patch's context: config.h is ours
 src/dwl/dwl.patch	ff0000	dwl's stock config.def.h in the patch's context: config.h is ours
 src/dwl/dwl.patch	ff5555	dwl's stock config.def.h in the patch's context: config.h is ours
-theme.sh	c73e1d	a comment quoting Chromium's colour

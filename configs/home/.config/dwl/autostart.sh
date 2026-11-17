@@ -141,7 +141,6 @@ QT_NO_XDG_DESKTOP_PORTAL=1 keep /usr/libexec/lxqt-policykit-agent </dev/null &  
 keep udiskie </dev/null &                          # drives: open when plugged in (~/.config/udiskie, kawa-drives)
 keep kawa-drives watch </dev/null &               # the bar's USB mark and ~/Drives, on every change
 keep kawa-downloads watch </dev/null &            # the bar's download mark, and a notice as one finishes
-{ sleep 8; KEEP_ONCE=1; keep kawa-browser --warm; } </dev/null >/dev/null 2>&1 &   # the browser, no window: Super+B a word to it (after the login's rush)
 keep kawa-clipkeep </dev/null &                   # a copy outlives the app it came from
 kawa-carry hint </dev/null &                       # a fresh install, the drive with your things plugged in: said once
 keep wl-paste --watch kawa-clip --store </dev/null &   # clipboard history (Super+V): text and pictures

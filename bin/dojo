@@ -204,8 +204,8 @@ cmd_db() {
 cmd_open() {
   local port=${1:-8000}
   [[ $port =~ ^[0-9]+$ ]] || die "usage: dojo open [PORT]" 2
-  command -v helium >/dev/null || die "helium is missing — fedokawaii repair puts it back"
-  setsid -f helium "http://localhost:$port" >/dev/null 2>&1
+  command -v firefox >/dev/null || die "firefox is missing — fedokawaii repair puts it back"
+  setsid -f kawa-browser "http://localhost:$port" >/dev/null 2>&1
 }
 cmd_status() {
   need

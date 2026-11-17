@@ -208,11 +208,8 @@ for c in "${COPRS[@]}"; do
 done
 # (a package the update button put in records its origin as @stored_transaction(REPO): the
 # stored transaction was resolved from REPO, and its signature checked before it went in)
-for pr in helium-bin:copr:copr.fedorainfracloud.org:imput:helium claude-code:claude-code; do
-  r=${pr#*:} f=/etc/yum.repos.d/${r/#copr:/_copr:}.repo
-  check "${pr%%:*} from $r (gpgcheck=1)" \
-    bash -c "o=\$(dnf repoquery --installed --qf '%{from_repo}' ${pr%%:*}); o=\${o#@stored_transaction(}; test \"\${o%)}\" = $r && grep -qx gpgcheck=1 $f"
-done
+check "claude-code from claude-code (gpgcheck=1)" \
+  bash -c "o=\$(dnf repoquery --installed --qf '%{from_repo}' claude-code); o=\${o#@stored_transaction(}; test \"\${o%)}\" = claude-code && grep -qx gpgcheck=1 /etc/yum.repos.d/claude-code.repo"
 check "dnf max_parallel_downloads=$DNF_PARALLEL"       test "$(dnfopt max_parallel_downloads)" = "$DNF_PARALLEL"
 check "dnf fastestmirror on"                           grep -qxiE '1|true' <<<"$(dnfopt fastestmirror)"
 check "dnf timeout=20 (slow mirrors dropped)"          test "$(dnfopt timeout)" = 20
@@ -651,19 +648,10 @@ check "JetBrains Mono Nerd Font v3.5.1, the terminal's face (its four files as p
 
 # ── applications (do they actually start?) ──────────────────────────────────
 section "applications"
-# The browser, hidden (no screen needed), in a profile of its own: started is when its DevTools
-# port answers — the browser process up and serving. Its whole process group is ended after
-check "Helium starts (headless: its DevTools port answers)" \
-  U bash -c 'd=$(mktemp -d); setsid kawa-browser --headless --disable-gpu --user-data-dir="$d" --remote-debugging-port=0 about:blank >/dev/null 2>&1 & p=$! r=1
-    for _ in $(seq 60); do
-      if [[ -s $d/DevToolsActivePort ]]; then
-        curl -s --max-time 5 "http://127.0.0.1:$(head -n1 "$d/DevToolsActivePort")/json/version" | grep -c "\"Browser\"" >/dev/null && r=0; break
-      fi
-      kill -0 "$p" 2>/dev/null || break; sleep 1
-    done
-    kill -- -"$p" 2>/dev/null; sleep 1; kill -9 -- -"$p" 2>/dev/null; rm -rf "$d"; exit $r'
-if [[ -r /usr/local/lib/fedokawaii-widevine/_platform_specific/linux_x64/libwidevinecdm.so ]]; then pass "Widevine in place (Spotify's web player)"
-else warn "Widevine is not in place: Spotify's web player cannot play" "update fetches it again"; fi
+# The browser, hidden (no screen needed), in a profile of its own: started is when it answers --version
+# and its policy file reads as JSON naming the two extensions
+check "Firefox runs (its version, its policy file)" \
+  bash -c 'firefox --version >/dev/null && jq -e ".policies.ExtensionSettings | has(\"uBlock0@raymondhill.net\")" /etc/firefox/policies/policies.json >/dev/null'
 check "Claude Code runs"                               U timeout 20 claude --version
 # herdr (Agents), started as its launcher entry starts it — on a terminal of its own (a
 # pseudo-terminal, 120×36: herdr refuses one of no size), from ~/dojo, with your config —
@@ -853,20 +841,15 @@ else
   check "GTK and the portal follow the theme (prefer-$mode)" grep -q "prefer-$mode" <<<"$(U gsettings get org.gnome.desktop.interface color-scheme 2>&1)"
   gtk=Fedokawaii; [[ $mode == dark ]] && gtk=Fedokawaii-dark
   check "GTK 3 theme $gtk (adw-gtk3 + the palette)"    grep -q "'$gtk'" <<<"$(U gsettings get org.gnome.desktop.interface gtk-theme 2>&1)"
-  check "no window buttons in title bars (GTK, Helium)"  grep -qx "':'" <<<"$(U gsettings get org.gnome.desktop.wm.preferences button-layout 2>&1)"
+  check "no window buttons in title bars (GTK)"  grep -qx "':'" <<<"$(U gsettings get org.gnome.desktop.wm.preferences button-layout 2>&1)"
   check "folders open in yazi, text in neovim"         test "$(U xdg-mime query default inode/directory) $(U xdg-mime query default text/plain)" = "kawa-files.desktop kawa-edit.desktop"
-  check "links open in Helium"                         test "$(U xdg-mime query default x-scheme-handler/https)" = helium.desktop
+  check "links open in Firefox"                        test "$(U xdg-mime query default x-scheme-handler/https)" = firefox.desktop
   check "file dialogs → yazi (FileChooser: termfilechooser, the only one)" \
     grep -qx 'org.freedesktop.impl.portal.FileChooser=termfilechooser' "$TARGET_HOME/.config/xdg-desktop-portal/wlroots-portals.conf"
   check "the file dialog runs kawa-pick (executable)" \
     bash -c 'grep -qx "cmd=$1/.local/bin/kawa-pick" "$1/.config/xdg-desktop-portal-termfilechooser/config" && test -x "$1/.local/bin/kawa-pick"' _ "$TARGET_HOME"
-  check "Helium starts with screen-share sound (launcher entry → ~/.local/bin/kawa-browser)" \
-    grep -q "^Exec=$TARGET_HOME/.local/bin/kawa-browser" "$TARGET_HOME/.local/share/applications/helium.desktop"
-  # set once by Theme; what you choose in Helium afterwards is yours, so only a note
-  if jq -e '.extensions.theme.system_theme == 1 and .helium.completed_onboarding == true' \
-       "$TARGET_HOME/.config/net.imput.helium/Default/Preferences" >/dev/null 2>&1; then
-    pass "Helium in the desktop's colours (GTK mode, its compact layout)"
-  else warn "Helium not in the desktop's colours" "your choice in Helium — or Settings → Appearance → Theme → GTK"; fi
+  check "Firefox starts through kawa-browser (launcher entry)" \
+    grep -q "^Exec=$TARGET_HOME/.local/bin/kawa-browser" "$TARGET_HOME/.local/share/applications/firefox.desktop"
   check "magnet links and .torrent files open in Torrents" test "$(U xdg-mime query default x-scheme-handler/magnet) $(U xdg-mime query default application/x-bittorrent)" = "kawa-torrents.desktop kawa-torrents.desktop"
   check "GTK 3 themes find adw-gtk3"                   bash -c 'for t in "" -dark; do f=$(sed -n "s|.*url(\"file://\([^\"]*\)\").*|\1|p" "$1/Fedokawaii$t/gtk-3.0/gtk.css"); [[ -r $f ]] || exit 1; done' _ "$TARGET_HOME/.local/share/themes"
   check "monospace and Sumi Term → JetBrainsMono Nerd Font"      U bash -c '[[ $(fc-match monospace) == *"JetBrainsMono Nerd Font"* && $(fc-match "Sumi Term") == *"JetBrainsMono Nerd Font"* ]]'

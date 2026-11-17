@@ -4,14 +4,14 @@
 # --check then lists it, and running Theme puts this version back)
 [Default Applications]
 # the web: Helium
-x-scheme-handler/http=helium.desktop
-x-scheme-handler/https=helium.desktop
-x-scheme-handler/about=helium.desktop
-x-scheme-handler/unknown=helium.desktop
-text/html=helium.desktop
-application/xhtml+xml=helium.desktop
-application/x-extension-htm=helium.desktop
-application/x-extension-html=helium.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/about=firefox.desktop
+x-scheme-handler/unknown=firefox.desktop
+text/html=firefox.desktop
+application/xhtml+xml=firefox.desktop
+application/x-extension-htm=firefox.desktop
+application/x-extension-html=firefox.desktop
 # folders: yazi in a terminal window
 inode/directory=kawa-files.desktop
 # text and code: neovim in a terminal window
