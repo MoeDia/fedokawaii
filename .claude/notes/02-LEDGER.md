@@ -5653,3 +5653,4 @@ r29-note-q02: root's blank line after a silent command: not reproduced with the 
 r29-note-c0b: CLAUDE.md shrunk (round 28 section out), 24 notes files kept until r03; verified: tests/run.sh static via r29-commit
 - r29-note-c0e: wallpaper pack fetched six at a time; verified tests/look/test_pack.sh 50/50 (Wed 18 Nov 01:20); fresh-install time not yet measured.
 - r29-note-c0e (01:3x): pack fetched six at a time; test_check fixed (chromium as the forbidden stand-in); verified by tests/installer/test_check.sh 87/87, tests/look/test_pack.sh 50/50.
+- r29-note-s177-1: design-tour.mp4 on origin/pulse (git ls-tree -r origin/pulse | grep design-tour, 01:50).
