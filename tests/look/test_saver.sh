@@ -194,7 +194,7 @@ PY
   done
 fi
 grep -q 'if (art.plain)$' "$SRC/world.h" && grep -q '#define PLAIN_FALL_MS 900' "$SRC/world.h" && grep -q '#define PLAIN_ROD 12' "$SRC/world.h" && _ok || _no "world.h: no plain scene"
-grep -Pzq 'if \(lock_up\(\) && !falling && t >= wake_from\) \{\n\t+if \(art.plain\)\n\t+break;' "$SRC/kawa-saver.c" && _ok || _no "a plain scene does not leave at once over the lock"
+grep -Pzq 'if \(lock_up\(\) && !falling && t >= wake_from\) \{\n\t+if \(art.plain\) \{.*\n.*\n\t+if \(held == 0\)\n\t+break;' "$SRC/kawa-saver.c" && _ok || _no "a plain scene does not leave at once over the lock, the waking key up again"
 
 case_ "input: the keyboard held while it shows, every key and button waited out, any of them ends it"
 sc=$(cat "$SRC/kawa-saver.c")

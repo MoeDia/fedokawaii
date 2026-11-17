@@ -793,10 +793,14 @@ int main(int argc, char **argv)
 					break;
 			} else if (!waking) {
 				if (lock_up() && !falling && t >= wake_from) {
-					if (art.plain)
-						break;            /* (a plain scene: gone at once, the lock under it the same picture awake) */
-					wake_begin(t);
-					next = t;             /* (a step at once: the fires leap) */
+					if (art.plain) {      /* (a plain scene: gone at once, the lock under it the same picture awake —
+						                   * once the key that woke it is up again: the lock never sees it) */
+						if (held == 0)
+							break;
+					} else {
+						wake_begin(t);
+						next = t;         /* (a step at once: the fires leap) */
+					}
 				}
 			} else {
 				double f = (t - wake_at) / WAKE_MS;
