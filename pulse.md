@@ -5,7 +5,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 21:30 Dubai
+# Round 29 pulse, Tue 17 Nov 21:35 Dubai
 
 Plan: 33 after, 71 done, 1 now, 1 owner, 31 todo
 
@@ -111,6 +111,7 @@ Plan: 33 after, 71 done, 1 now, 1 owner, 31 todo
 ## Last commits
 
 ```
+db6fcb70 Tue 21:30 s179: test_browser and theme_parts tests for Firefox; regress rows; helium-policy.py removed
 5fe22870 Tue 21:07 s178: kawa-downloads and kawa-tidy on Firefox (.part files, ~/downloads by policy, firefox cache); tests
 bafe75e4 Tue 20:40 s117d: kawa-sharesound names Firefox; remaining Helium refs listed on the row
 243cec89 Tue 20:27 s117c: Spotify opens in Firefox, launcher fixtures; Helium test debt listed on the row
@@ -125,7 +126,6 @@ c0c17ba6 Tue 18:59 w4: the finish-time line by script; audit rows of replaced de
 63667a38 Tue 16:58 vf: the scroll rods no longer fade (the last opacity ramp in dwl); tests and design system follow
 1f4c3a18 Tue 16:45 r29: w5 running (apply), vf next
 7ef0c9d6 Tue 16:43 w5: the lantern-lake wallpapers (night, day) are the defaults: our own 320 x 180 pixel art, shown 6x, a pair; tools/lantern-lake.py, masters, list, tests (shown = master pixel for pixel, both themes)
-2c55804c Tue 16:11 w2: fetch on the terminal's cells — penguin 7 x 8 at 20 px from column 0, no keyline, facts from column 17, rule and six squares; foot pad 12
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
