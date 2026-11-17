@@ -5386,7 +5386,7 @@ pages into the theme's colours for reading at night (§16.1).
 
 ## 16.3 Notes (Super+N)
 
-<!-- fig:notes | The notes window (Super+N): one file, a heading per day, open at the end and ready to type. -->
+<!-- fig:notes | The notes window (Super+N): the notes numbered down the left, today's open — a heading per day, at the end and ready to type. -->
 
 **Super+N** opens your notes in a small floating window; **Super+N again** puts them away.
 It is one plain file, **`~/notes/notes.md`**, that reads top to bottom like a diary: the
@@ -5402,10 +5402,16 @@ goes for the clipboard history (Super+V) and the system menu (Super+U). Each cos
 memory while put away (the notes about 30 MB, the two lists about 15 MB each); Super+Q closes
 one for good, and its key starts it again.
 
+Down the left of the window your notes are listed and numbered: **today** (the diary,
+`notes.md`), **to-do** (`todo.md`), then every other note in `~/notes`, by name. The open
+one is marked. **Tab** turns to the next, **Shift+Tab** to the one before, and a click on a
+name opens it. **Ctrl+N** — or a click on **+ new** at the foot of the list — asks for a
+name and starts a new note, `~/notes/NAME.md`. Each saves itself as you type.
+
 **Try this.** Write a first note, then read it from a terminal.
 
 1. **Super+N**. The window opens with today's date as a heading and the cursor under it; the
-   line along the bottom says *saved as you type · super+n puts it away*.
+   word *saved* stands quietly at the foot.
 2. Type `buy a SIM card for Japan`.
 3. **Super+N** puts the window away. There is nothing to save: it was saved as you typed.
 
@@ -5443,9 +5449,8 @@ Markdown is optional in your notes, but it makes them quicker to scan later:
 
 **Tips.** To find something from any terminal: `rg -i rice ~/notes`. Notes are plain text in
 your home, so the snapshots of `/home` keep their history too (§37.2). Want a separate file
-for a project? Start one in `~/notes` from neovim (`:e ~/notes/japan-trip.md`) — in the
-notes window too, where it saves itself as you type, its name in the line along the bottom; Super+N
-always opens `notes.md`. Add a line from a terminal while the window is open —
+for a project? **Ctrl+N** in the notes window, type `japan-trip`, Enter: it is in the list
+from then on, and saves itself as you type; Super+N always opens today's notes. Add a line from a terminal while the window is open —
 `echo '- call the bank' >> ~/notes/notes.md` — and it appears in the window at once: changes
 made elsewhere (another editor, a sync tool) are taken in, and typing carries on.
 

@@ -545,7 +545,15 @@ content, inside its margin of one cell:
   window's hairline (x 17), column 0 one cell further (x 25), rows' icons at x 33 — a panel's pad,
   cursor and indent (§3, §4), measured in Super+U, Super+W and the job windows.
 - **The page** (Super+N's notes and to-do — a notebook; the design he approved, S163.4, v9-spec 5, as a
-  terminal holds it): portrait, 64 × 40. The heading on the editor's top row (the tabline): the page's
+  terminal holds it): portrait, 64 × 40. Down its left, 18 columns wide, the notes numbered (a float over the
+  one window: the page's margin begins after it): the word `notes` in `faint` on a thin rule in `edge2` over
+  it, then a slot a row — the number `faint`, the name in `text`; today's notes, the to-do, then the folder's
+  other notes by name; a name too long is cut at a word —, the open one on the family's band (§3) with the
+  pointer in `accent`, its name in `accent_text`; `+ new` in `faint` on the last row; a line in `edge2`
+  between the column and the page, 174 px in. Tab turns to the next page, Shift+Tab to the one before, a click
+  on a slot opens it; Ctrl+N, or a click on `+ new`, asks a name. More notes than rows: the open one stays in
+  sight. A window under 42 columns has the page alone. (The still's column is in the pixel face and 176 wide
+  with rows 24 apart: a terminal has one face and its own cell, 10 × 20.) The heading on the editor's top row (the tabline): the page's
   name in `accent_text`, today's date `faint` at the right (as the bar writes it), an `accent` rule under
   the whole row; under it a blank row that never scrolls. Every text row on a dotted rule in `edge2`, from
   the words' column to the page's edge — the page below the last line ruled to its foot, so the end of
