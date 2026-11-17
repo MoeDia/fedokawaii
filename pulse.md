@@ -4,12 +4,11 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 18:15 Dubai
+# Round 29 pulse, Tue 17 Nov 18:20 Dubai
 
-Plan: 33 after, 67 done, 1 now, 1 owner, 1 running, 34 todo
+Plan: 33 after, 68 done, 1 now, 1 owner, 34 todo
 
-- **now** vk: S165.7, S167.5: READY TO TRY at the top of the pulse and the live page: each part as it lands, what to press, what differs from the film; at the end V6 TRIAL IS LIVE
-- **running** w5: S173.1, .5: THE NEW DEFAULT WALLPAPERS (replaces S168.1): lantern-lake-night (dark) and lantern-lake-day (light), one view by night and by day, original pixel art for this project, 320 x 180 shown 6x, drawn by lantern-lake.py (~/.local/share/r29/design/wallpapers/, its design: wallpapers-and-theme-switch.md): the two masters and their tool into the tree the way the in-repo masters are kept (tools/build-masters.py, art/masters: read how), both in the pack, the defaults in the product (bin/kawa-wallpaper's defaults, tests) and on his desktop; road-dusk-pines and sketch-street stay in the pack; never smoothed: whole multiples, nearest neighbour; a test compares the shown wallpaper with the master pixel for pixel (7ef0c9d6: masters+tool+list+defaults+tests green (342 wallpaper tests, shown=master 6x pixel for pixel, both themes); apply running as unit r29-apply-w5 (log ~/.local/share/r29/apply-w5.log, rc= last line); next pass: restart waybar if the log says rc=0, grim both themes, check the default shows, then done)
+- **now** w6: S173.2, .5: THE THEME SWITCH, an iris (design/wallpapers/theme-switch-iris.mp4 and wallpapers-and-theme-switch.md: its numbers and one way to build it): the new theme spreads in a growing circle from the sun or moon, which sit at the same spot in both pictures; 700 ms, a hard stepped edge, no fading; it replaces the wash (dwl's washframe: five ink drops). If it cannot run without a dropped frame, the old theme rolls up like the lock's scroll instead: say which was built. Measured with tools/framestat.py in both directions, with and without windows, before it is called done (dwl.c: washcover/washframe (the cover composed once, a shader): a circle's threshold in cells instead of the drops; the centre from the wallpaper (the sun/moon's place: a word in the wallpaper's side file, or the design's fixed spot))
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
@@ -88,6 +87,7 @@ Plan: 33 after, 67 done, 1 now, 1 owner, 1 running, 34 todo
 - s174 (Tue 15:05): in the plan: the order and how to work in .claude/notes/r29-handover.md (every sitting reads it first); 36 rows moved to status 'after' with docs/AFTER-RELEASE.md; the sitting starter (~/.local/share/r29/r29-continue) starts a NEW session on Sonnet each time (--model sonnet, no --resume: 'start each from the plan row, not from history'); ~/.claude (his own settings) not touched (S148 stands): the model is set on the start line only
 - w3 (Tue 17 Nov 15:48): strip, mask, tile and re-render removed from bin/kawa-wallpaper (old cache retired once on first run); keyline already gone (test_bargaps pins it); test_wallpaper 338/0; live apply with the design rows
 - w2 (Tue 17 Nov 16:20): bin/fetch on the cells: penguin 7x8 at 20 px from column 0 (x 21 = 8+1+12, rows 2..9), no keyline (slate 485a58 dark / 122625 light), text from col 17, values col 25, rule + six 10x10 squares; foot pad 12; headless foot shots both themes measured; tests fetch 107 + design_doc green
+- w5 (Tue 17 Nov 18:25): applied rc=0 (log apply-w5.log); live grim 1x both themes below the bar equal the 320x180 masters at 6x, 0 differing pixels of 1497600 each; waybar running
 - s127 (Mon 23:37): WITHDRAWN by S160.1: all wallpapers stay; every bar element holds on each by its keyline (row va).
 - s129 (Mon 23:37): CANCELLED by S156.2: one design, no skins; kept from it: nothing costs frames for nothing, performance measured before and after, nothing redraws while idle (rows va to vf).
 - s148 (Mon 16 14:52): `permissions.defaultMode: bypassPermissions` merged into ~/.claude/settings.json (the file before: ~/.local/share/r29/before/claude-settings.json.before-s148). Source read 16 Nov 2026: code.claude.com/docs/en/permission-modes ('permissions.defaultMode in a settings file'; bypassPermissions takes effect from user settings, not project ones: code.claude.com/docs/en/settings). PROOF: a plain `claude -p` with no flags in /tmp/r29-s148 ran a shell command and made its file. After a reboot: to check at the next one. CLAUDE.md's never-touch line names ~/.claude. To turn it off: remove the defaultMode line from ~/.claude/settings.json.
@@ -107,6 +107,7 @@ Plan: 33 after, 67 done, 1 now, 1 owner, 1 running, 34 todo
 ## Last commits
 
 ```
+53204ad4 Tue 18:18 w5: applied and verified live (both themes equal the masters); w6 next
 758851f7 Tue 18:07 vh: asobi menu folds disk use into the reset row; lessons and guide follow; plan, ledger
 5a4096e0 Tue 17:18 vg: window borders already carry their brass fittings (verified headless); vh next
 63667a38 Tue 16:58 vf: the scroll rods no longer fade (the last opacity ramp in dwl); tests and design system follow
@@ -121,7 +122,6 @@ c0346e9b Tue 14:53 tests: the bar's modules as the window bar has them (memory o
 a560762d Tue 14:04 r29: the bar's row: step 1 written and measured on the stills, what step 2 sets
 b241a487 Tue 13:56 r29: S173 in the plan (the lantern-lake wallpapers, the theme switch's iris)
 93188b36 Tue 13:41 r29: the bar's row surveyed (S172); its face comes into the tree with its builder
-dfe71e37 Tue 13:37 r29: S172 in the plan (the bar a window, fetch on the cells, the strip gone, when it is finished); the first honest answer on the pulse
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
