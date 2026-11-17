@@ -46,17 +46,17 @@ eq "$(bash "$A" state)" off
 touch "$TMP/running"; eq "$(bash "$A" state)" starting
 echo frozen >"$KAWA_ASOBI_RUN/state"; eq "$(bash "$A" state)" frozen
 
-case_ "the main screen, off: enter, bottles, snapshot, reset, disk, drop; no close, no state word"
+case_ "the main screen, off: enter, bottles, snapshot, reset, drop; no close, no state word"
 rm -f "$TMP/running" "$KAWA_ASOBI_RUN/state"
 OUT=$(rows main)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter bottles snapshot reset disk drop "
-has "$OUT" "world 14 GB · free 764 GB"
+eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter bottles snapshot reset drop "
+has "$OUT" "2 · 14 GB"
 has "$OUT" "empty"
 lacks "$OUT" "…" "nothing is ever cut with an ellipsis"
 
 case_ "running: close appears; asleep when a game is frozen behind the desktop, running when Steam works on"
 touch "$TMP/running"; echo frozen >"$KAWA_ASOBI_RUN/state"; OUT=$(rows main)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter bottles close snapshot reset disk drop "
+eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter bottles close snapshot reset drop "
 has "$(grep -P '^enter\t' <<<"$OUT")" asleep
 echo away >"$KAWA_ASOBI_RUN/state"; has "$(rows main | grep -P '^enter\t')" running
 
@@ -64,7 +64,7 @@ case_ "every row as wide as the screen, less the column screen_row leaves free: 
 . "$HOME/.config/fedokawaii/screen.sh"
 for w in 40 60 90; do
   while IFS=$'\t' read -r k r; do
-    [[ $k == @(reset|disk|drop) ]] && eq "$(screen_cols "$r")" "$((w - 1))" "row of width $(screen_cols "$r") at $w: $r"
+    [[ $k == @(reset|drop) ]] && eq "$(screen_cols "$r")" "$((w - 1))" "row of width $(screen_cols "$r") at $w: $r"
   done < <(bash "$A" --rows main "$w")
 done
 

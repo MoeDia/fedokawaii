@@ -4,7 +4,7 @@
 # nor it of the desktop, but one drop folder. This is the desktop's side of it:
 #
 #   kawa-asobi            the app, in this terminal: enter · bottles · close · snapshot now · reset to
-#                         a snapshot · disk use · the drop folder (a text screen, design system §7)
+#                         a snapshot (its row: how many, and the world's size) · the drop folder (a text screen, design system §7)
 #   kawa-asobi --window   the app in a small window of its own (Super+U; the launcher's ASOBI)
 #   kawa-asobi enter      into the world (Super+G): started if it does not run, back in front if
 #                         it does, a frozen game going on where it stopped. Super+G in there, or
@@ -74,17 +74,11 @@ size() { [[ ${1:-} =~ ^[0-9]+$ ]] && numfmt --to=si --suffix=B --round=nearest -
 # the status root's job wrote: world EXCL TOTAL · snap NAME BORN EXCL TOTAL · free BYTES
 status_lines() { cat -- "$RUN/status" 2>/dev/null; }
 snaps_count() { local n=0 k _; while IFS=$'\t' read -r k _; do [[ $k == snap ]] && ((n++)); done < <(status_lines); echo "$n"; }
-disk_value() {
-  local k a b world="" free=""
-  while IFS=$'\t' read -r k a b _; do
-    case $k in world) world=$b ;; free) free=$a ;; esac
-  done < <(status_lines)
-  printf 'world %s · free %s' "$(size "$world")" "$(size "$free")"
-}
 drop_value() {
   local n; n=$(find -P "$DROP" -mindepth 1 -maxdepth 1 -printf x 2>/dev/null | wc -c)
   case $n in 0) echo empty ;; 1) echo "1 item" ;; *) echo "$n items" ;; esac
 }
+world_bytes() { local k a b _; while IFS=$'\t' read -r k a b _; do [[ $k == world ]] && { echo "$b"; return; }; done < <(status_lines); }
 state_word() { case $1 in starting) echo starting ;; away) echo "running" ;; frozen) echo "asleep" ;; *) echo "" ;; esac; }
 
 rows() {   # rows main|snaps W — WHAT<TAB>ROW a line
@@ -95,8 +89,7 @@ rows() {   # rows main|snaps W — WHAT<TAB>ROW a line
     printf '%s\t%s\n' bottles "$(screen_row "$ICON_TOKKURI" bottles "" "$w")"
     [[ $s != off ]] && printf '%s\t%s\n' close "$(screen_row "$ICON_DOOR" close "" "$w")"
     printf '%s\t%s\n' snapshot "$(screen_row "$ICON_CAMERA" "snapshot now" "" "$w")"
-    printf '%s\t%s\n' reset "$(screen_row "$ICON_UNDO" "reset to a snapshot" "$(snaps_count)" "$w")"
-    printf '%s\t%s\n' disk "$(screen_row "$ICON_DRIVE" "disk use" "$(disk_value)" "$w")"
+    printf '%s\t%s\n' reset "$(screen_row "$ICON_UNDO" "reset to a snapshot" "$(snaps_count) · $(size "$(world_bytes)")" "$w")"
     printf '%s\t%s\n' drop "$(screen_row "$ICON_FOLDER" "drop folder" "$(drop_value)" "$w")"
   else
     while IFS=$'\t' read -r k a b c _; do
@@ -173,7 +166,6 @@ while :; do
     close)    work "closing the world" status; systemctl stop --no-ask-password --quiet "$STEAM_UNIT" "$BOTTLES_UNIT"; : >"$SAID" ;;
     snapshot) work "taking a snapshot" snapshot ;;
     reset)    : >"$SAID"; snaps; : >"$SAID" ;;
-    disk)     work "counting" status; : >"$SAID" ;;
     drop)     setsid -f xdg-open "$DROP" >/dev/null 2>&1 </dev/null; exit 0 ;;
   esac
 done

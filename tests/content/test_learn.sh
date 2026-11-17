@@ -216,10 +216,10 @@ assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in
 
 case_ "the room (S63.A.1): every part in one list, a letter goes there, Esc comes back, Super+Q resumes, too small says so"
 clean; s=$(pty 118x40 '!dump' | screens)
-for w in learning start lessons review chess typing "the week" "concept map" "0 of 3 days" "q  close" "the panel"; do has "$s" "$w"; done
-s=$(pty 118x40 m '!dump' '\x1b' '!dump' | screens); has "$s" "concept map"; has "$s" "typing"
+for w in learning start lessons review "the week" "concept map" "0 of 3 days" "q  close" "the panel"; do has "$s" "$w"; done
+s=$(pty 118x40 m '!dump' '\x1b' '!dump' | screens); has "$s" "concept map"
 s=$(pty 118x40 w '!dump' | screens); has "$s" "Cepeda"
-s=$(pty 118x40 l '\x1b' '!dump' | screens); has "$s" "start"; has "$s" "chess"
+s=$(pty 118x40 l '\x1b' '!dump' | screens); has "$s" "start"
 # (Super+Q is a hang-up: the next start is the part he was in, a lesson at its place)
 clean; python3 -B -I "$C/learn_pty.py" 118x40 '\r' '!wait' 0.5 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" page
 s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' '!hup' | screens); has "$s" "the panel"; has "$s" "Super+U"; lacks "$s" "concept map"
@@ -227,7 +227,7 @@ python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq 
 s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "concept map"
 python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" home
 s=$(pty 39x10 '!dump' | screens); has "$s" "make the window bigger"; has "$s" "39 × 10 now, 40 × 10 at least"; lacks "$s" "lessons"
-s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"; has "$s" "typing"
+s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"
 s=$(pty 20x10 '!dump' | screens); has "$s" "make the window"; lacks "$s" "…"
 # (s61e2: progress and badges, the room at a part, a short window scrolls the list under the cursor)
 clean; rec 2026-01-01 the-panel

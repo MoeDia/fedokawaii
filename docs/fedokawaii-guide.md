@@ -13778,7 +13778,7 @@ catches up once a week. Two more tools exist; neither is needed often:
 4. Big files: `fd -u -S +1g . ~` (`-u` also looks in hidden folders and in what a
    `.gitignore` leaves out, such as build output in a code folder; `-H` alone skips that).
 5. Caches and logs: `podman image prune`, `sudo journalctl --vacuum-size=200M`,
-   `sudo dnf clean all`; the play world's games: Super+U → system → asobi → disk use.
+   `sudo dnf clean all`; the play world's games: Super+U → play: the size of the world is on the reset row.
 
 **Tip:** chapter 38 explains each of these, and which caches are safe to clear (§38.2).
 

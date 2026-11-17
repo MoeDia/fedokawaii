@@ -25,15 +25,14 @@ Enter            the asobi window opens
 enter
 bottles
 snapshot now
-reset to a snapshot                 1
-disk use        world 2 GB · free 812 GB
+reset to a snapshot        1 · 2 GB
 drop folder                     empty
 ```
 
 ## idea
 Everything about the world but the games is in this one small window.
 
-enter goes in, like [[Super+G]]. bottles opens the world's other face, for Windows programs that are not games. close ends Steam properly, so its saves reach its servers; it shows only while the world runs. snapshot now keeps the world as it is. reset to a snapshot puts it back. disk use counts what it holds. drop folder opens the folder you share. While the world runs, enter says running; with a game frozen, asleep.
+enter goes in, like [[Super+G]]. bottles opens the world's other face, for Windows programs that are not games. close ends Steam properly, so its saves reach its servers; it shows only while the world runs. snapshot now keeps the world as it is. reset to a snapshot puts it back; its row says how many snapshots there are and how big the world is. drop folder opens the folder you share. While the world runs, enter says running; with a game frozen, asleep.
 
 ```term snapshot
 a copy of a folder as it was at one moment, kept on the same disk

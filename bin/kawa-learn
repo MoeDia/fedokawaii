@@ -4,17 +4,17 @@
 what a lesson asks you to type goes in the terminal next to it (Super+Enter). docs/design-system.md §7.
 
     kawa-learn            the learning room: where you were last, else its list (start, the lessons,
-                          the review, chess, typing, the week, the concept map)
+                          the review, the week, the concept map)
     kawa-learn ID         that lesson
-    kawa-learn --part P   that part of the room: start lessons review chess typing week progress
+    kawa-learn --part P   that part of the room: start lessons review week progress
                           badges map (Super+U's learning rows)
     kawa-learn --text [ID] [--cols N]  a lesson as plain text: today's next, or that one (a text
                           console: fedokawaii learn); on a terminal, in less, then its check
     kawa-learn --place    how far you are, a line of words (and the file Super+U's row reads)
 
-The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r c t w p b m), q closes; Esc
+The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r w p b m f h), q closes; Esc
 from anything comes back to it. Super+Q at any point, and the next start is where you were (chess
-and typing keep their own place). A window under 40 × 10 says so and waits for more room.
+and typing, from Super+U, keep their own place). A window under 40 × 10 says so and waits for more room.
 The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next one waits for its date).
 A lesson: ↑ ↓ the wheel, Space a page, Enter a page and at its end the check; a check passed stamps
 the lesson, Enter then goes on; ← → the other of the pair; s its answer; Esc back.
@@ -1792,8 +1792,6 @@ class App:
         return [("s", "BOOK", "start", n["title"] if n else "today's pair is done"),
                 ("l", "MORTARBOARD", "lessons", f"{done} of {total} days"),
                 ("r", "SEAL", "review", f"{due} due" if due else "nothing due"),
-                ("c", "KNIGHT", "chess", ""),
-                ("t", "KEYCAP", "typing", ""),
                 ("w", "CALENDAR", "the week", belt),
                 ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
                 ("b", "STAR", "badges", f"{sum(1 for b in self.badges() if b[1] >= b[2])} of {len(self.badges())}"),
@@ -1836,7 +1834,6 @@ class App:
                 self.open_chapter(self.hb_at, self.gs["block"])
         elif part in ("chess", "typing"):
             self.go_home()
-            self.at = 3 if part == "chess" else 4
             self.play(part)
 
     def play(self, part):
@@ -1968,8 +1965,6 @@ class App:
             self.screen = "day"
             self.term.wiped = True
             self.term.write("\x1b]2;lessons\x1b\\")
-        elif key in ("c", "t"):
-            self.play("chess" if key == "c" else "typing")
         elif key == "f":
             self.go_tour(0)
         elif key == "h":
