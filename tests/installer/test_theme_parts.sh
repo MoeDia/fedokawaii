@@ -159,7 +159,7 @@ has "$(cat "$W$H/.config/mpv/mpv.conf")" "# scaling: mpv's own defaults"
 has "$(cat "$W/etc/vconsole.conf")" 'FONT="ter-v16b"'
 
 
-case_ "Spotify: its web player in a Helium app window (our icon); Stoat's entry; an earlier WhatsApp web app retired; the older entry for Spotify's app and lpf's hidden ones replaced or retired"
+case_ "Spotify: its web player as a Firefox tab (our icon); Stoat's entry; an earlier WhatsApp web app retired; the older entry for Spotify's app and lpf's hidden ones replaced or retired"
 back plain; a=$W$H/.local/share/applications; mkdir -p "$a"
 printf '[Desktop Entry]\n# Spotify (lpf)\nName=Spotify\nExec=spotify --ozone-platform=wayland %%U\n' >"$a/spotify.desktop"
 for e in lpf lpf-gui lpf-notify lpf-spotify-client; do printf '[Desktop Entry]\n# with lpf-spotify-client\nName=%s\nNoDisplay=true\n' "$e" >"$a/$e.desktop"; done
@@ -180,33 +180,19 @@ theme --check; lacks "$OUT" "lpf" "in sync without lpf's entries"
 grep -qx 'NoDisplay=true' "$a/qt6ct.desktop" && _ok || _no "qt6ct.desktop not hidden in the home"
 case_ "the browser's launcher entry runs the wrapper (screen-share sound), every Exec of it; an earlier browser's entries and starter retired"
 back plain
-printf '[Desktop Entry]\nName=Helium\nIcon=helium\nExec=helium %%U\n\n[Desktop Action new-window]\nName=New Window\nExec=helium\n\n[Desktop Action new-private-window]\nExec=helium --incognito\n' \
-  >"$W/usrshare/applications/helium.desktop"
+printf '[Desktop Entry]\nName=Firefox\nIcon=firefox\nExec=firefox %%u\n\n[Desktop Action new-window]\nName=New Window\nExec=firefox --new-window %%u\n\n[Desktop Action new-private-window]\nExec=firefox --private-window %%u\n' \
+  >"$W/usrshare/applications/firefox.desktop"
 u=$W$H/.local/share/applications
-mkdir -p "$W$H/.local/bin" "$u"; printf '#!/bin/sh\n# Brave Origin\n' >"$W$H/.local/bin/brave-origin"; printf 'Exec=%s/.local/bin/brave-origin\n' "$H" >"$u/brave-origin.desktop"; fk_perms
+mkdir -p "$W$H/.local/bin" "$u"; printf '#!/bin/sh\n# Brave Origin\n' >"$W$H/.local/bin/brave-origin"; printf 'Exec=%s/.local/bin/brave-origin\n' "$H" >"$u/brave-origin.desktop"
+printf '[Desktop Entry]\nName=Helium\nExec=kawa-browser %%U\n' >"$u/helium.desktop"; fk_perms
 theme; eq "$RC" 0
-has "$(cat "$u/helium.desktop")" "Exec=$H/.local/bin/kawa-browser %U"
-has "$(cat "$u/helium.desktop")" "Exec=$H/.local/bin/kawa-browser --incognito"
-[[ ! -e $W$H/.local/bin/brave-origin && ! -e $u/brave-origin.desktop ]] && _ok || _no "Brave's starter or entry stayed"
+has "$(cat "$u/firefox.desktop")" "Exec=$H/.local/bin/kawa-browser %u"
+has "$(cat "$u/firefox.desktop")" "Exec=$H/.local/bin/kawa-browser --private-window %u"
+[[ ! -e $W$H/.local/bin/brave-origin && ! -e $u/brave-origin.desktop && ! -e $u/helium.desktop ]] && _ok || _no "Brave's starter or entry, or Helium's entry, stayed"
 eq "$(grep '^X-Fedokawaii-Icon=' "$u/kawa-prowlarr.desktop")" "X-Fedokawaii-Icon=search" "Prowlarr's page: its icon (search), the launcher draws it"
-theme --check; lacks "$OUT" "helium.desktop" "in sync once made"
-rm -f "$u/helium.desktop"
-theme --check; has "$OUT" "helium.desktop" "a missing copy is drift"
-
-case_ "the browser's first start answered before it runs: GTK colours, mokuroku (tabs a list at the left, the address centred), square, its first-start page done, once; your choice afterwards stays"
-back plain; pf=$W$H/.config/net.imput.helium/Default/Preferences; rm -rf "$W$H/.config/net.imput.helium"; theme
-eq "$(jq -c '[.extensions.theme.system_theme,.helium.completed_onboarding,.helium.services.user_consented,.helium.browser.layout,.helium.browser.rounded_frame,.helium.browser.show_avatar_button,.helium.browser.centered_location_bar,.helium.browser.show_vertical_tabs_collapse_button,.helium.browser.show_extensions_button,.helium.browser.show_media_button]' "$pf")" '[1,true,true,2,false,false,true,false,true,false]' "the browser's settings: GTK, onboarded, mokuroku, square, no profile or media key"
-eq "$(stat -c %a "$pf")" 600 "private, as Chromium keeps it"
-jq '.helium.browser.layout = 1 | .extensions.theme.system_theme = 0' "$pf" >"$pf.n" && cat "$pf.n" >"$pf" && rm "$pf.n"
-theme; eq "$(jq -c '[.helium.browser.layout,.extensions.theme.system_theme]' "$pf")" '[1,0]' "your choice kept"
-
-case_ "old windows never come back: a start opens one new window; a profile that brought them back (T31a, one evening) moves once; your choice afterwards stays"
-back plain; pf=$W$H/.config/net.imput.helium/Default/Preferences; rm -rf "$W$H/.config/net.imput.helium"; theme
-eq "$(jq -c .session.restore_on_startup "$pf")" 5 "a new profile"
-jq '.session.restore_on_startup = 1' "$pf" >"$pf.n" && cat "$pf.n" >"$pf" && rm "$pf.n"
-theme; eq "$(jq -c .session.restore_on_startup "$pf")" 1 "set in Helium after the mark: yours"
-find "$W" -type f -name 'browser-*' -delete
-theme; eq "$(jq -c .session.restore_on_startup "$pf")" 5 "this evening's profile, its mark older than this list: moved, once"
+theme --check; lacks "$OUT" "firefox.desktop" "in sync once made"
+rm -f "$u/firefox.desktop"
+theme --check; has "$OUT" "firefox.desktop" "a missing copy is drift"
 
 case_ "the key that shows the hidden boot menu (and its snapshots): verify fails when 12_menu_auto_hide is gone or GRUB_TIMEOUT_STYLE is set"
 fkrun bash "$TK/verify.sh"; has "$OUT" "✔  Shift (Esc/F8) at power-on shows the boot menu"; has "$OUT" "✔  nothing takes that key away"
