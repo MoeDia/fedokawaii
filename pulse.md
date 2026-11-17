@@ -4,7 +4,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 15:50 Dubai
+# Round 29 pulse, Tue 17 Nov 15:55 Dubai
 
 Plan: 33 after, 63 done, 1 now, 1 owner, 39 todo
 
@@ -102,6 +102,7 @@ Plan: 33 after, 63 done, 1 now, 1 owner, 39 todo
 ## Last commits
 
 ```
+f77731ee Tue 15:50 w3: the wallpaper strip removed (wallpapers untouched; old cache retired once)
 f767b01b Tue 15:03 r29: S174 — the deadline of Wed 06:50: the order and how to work in one handover, the cut rows on docs/AFTER-RELEASE.md, the checks' rows; the bar as a window's rows closed
 c281ac86 Tue 14:57 r29: the bar as a window done and live, ready to try; its regress row; the strip next
 c0346e9b Tue 14:53 tests: the bar's modules as the window bar has them (memory only while high, sound and the layout two seconds on a change, the 6 px gaps, the style's tokens)
@@ -116,7 +117,6 @@ dfe71e37 Tue 13:37 r29: S172 in the plan (the bar a window, fetch on the cells, 
 6c4ec8df Tue 12:34 r29: the prompt's resize check next (vc2), before the features table
 a9c9ae96 Tue 12:32 tests: the hotplug hold's line as the lock's scroll left it; r29: the lock's row done on its suite, a row for two other red files
 e7330d78 Tue 12:29 r29: the notes' column done and applied, ready to try; the next row
-011791b9 Tue 12:27 the notes' column in the design doc, the guide, the help sheet and kawa-notes' words; its regress row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
