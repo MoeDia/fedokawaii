@@ -57,7 +57,7 @@ case_ "back after it dropped off, its first picture waits for its wallpaper and 
 f=$(added monwhole) g=$(added wholearm) h=$(added wholesettle)
 grep -q 'w |= WHOLE_WALL;' <<<"$f" && grep -q 'l->layer_surface->current.exclusive_zone > 0' <<<"$f" \
   && grep -q 'k->whole = m->fresh || m->wholehold ? m->whole : monwhole(m);' <<<"$(added monkeep)" \
-  && grep -q 'holdmon(m, WHOLE_CAP_MS);' <<<"$g" && grep -q 'm->lockhold = 1;' <<<"$g" \
+  && grep -q 'holdmon(m, WHOLE_CAP_MS);' <<<"$g" && grep -q 'm->lockhold = 1, m->lockroll = 0;' <<<"$g" \
   && grep -q 'WHOLE_SETTLE_MS' <<<"$h" && grep -q '^+#define WHOLE_CAP_MS 1000 ' "$P" \
   && grep -Pzq '\+		m->wakemode = NULL;\n\+		wholearm\(m\);' "$P" \
   && grep -Pzq '\+		if \(wlr_output->enabled\)    /\* \(lit by the cable; one kept dark: as it is woken\) \*/\n\+			wholearm\(m\);' "$P" \
