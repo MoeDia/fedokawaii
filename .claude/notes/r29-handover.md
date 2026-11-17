@@ -24,7 +24,7 @@ files and the rules, write what was decided, go on. Only S140's ultrareview wait
    the clock allows.
 6. **His PC updated the Super+U way with the undo path (`r02`), then the round's tooling removed (`r03`).**
 
-Moved to after the release: `docs/AFTER-RELEASE.md` (one list; add to it whenever a time box cuts something).
+Moved to after the release: `docs/ROUGH.md` (one list; add to it whenever a time box cuts something).
 What never moves: tests green before a commit; nothing buggy shipped (a part that is not clean ships in its
 last clean state and goes on the list); the undo path; never a password, never his lock; no fading.
 

@@ -789,8 +789,8 @@ TOTAL=$((TOTAL + 1))
 # Links go through Firefox's launcher entry, so it is copied to ~/.local/share/applications with
 # its Exec lines pointing at ~/.local/bin/kawa-browser — made again whenever Firefox's own entry
 # changes. (Its settings are the policy file, /etc/firefox/policies: configs/system, placed above.)
-BROWSER_SYS_DESKTOP=/usr/share/applications/firefox.desktop
-BROWSER_USR_DESKTOP=$TARGET_HOME/.local/share/applications/firefox.desktop
+BROWSER_SYS_DESKTOP=/usr/share/applications/org.mozilla.firefox.desktop
+BROWSER_USR_DESKTOP=$TARGET_HOME/.local/share/applications/org.mozilla.firefox.desktop
 if [[ -r $BROWSER_SYS_DESKTOP ]]; then
   TOTAL=$((TOTAL + 1))
   BT=$(mktemp)

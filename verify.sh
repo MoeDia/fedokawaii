@@ -843,13 +843,13 @@ else
   check "GTK 3 theme $gtk (adw-gtk3 + the palette)"    grep -q "'$gtk'" <<<"$(U gsettings get org.gnome.desktop.interface gtk-theme 2>&1)"
   check "no window buttons in title bars (GTK)"  grep -qx "':'" <<<"$(U gsettings get org.gnome.desktop.wm.preferences button-layout 2>&1)"
   check "folders open in yazi, text in neovim"         test "$(U xdg-mime query default inode/directory) $(U xdg-mime query default text/plain)" = "kawa-files.desktop kawa-edit.desktop"
-  check "links open in Firefox"                        test "$(U xdg-mime query default x-scheme-handler/https)" = firefox.desktop
+  check "links open in Firefox"                        test "$(U xdg-mime query default x-scheme-handler/https)" = org.mozilla.firefox.desktop
   check "file dialogs → yazi (FileChooser: termfilechooser, the only one)" \
     grep -qx 'org.freedesktop.impl.portal.FileChooser=termfilechooser' "$TARGET_HOME/.config/xdg-desktop-portal/wlroots-portals.conf"
   check "the file dialog runs kawa-pick (executable)" \
     bash -c 'grep -qx "cmd=$1/.local/bin/kawa-pick" "$1/.config/xdg-desktop-portal-termfilechooser/config" && test -x "$1/.local/bin/kawa-pick"' _ "$TARGET_HOME"
   check "Firefox starts through kawa-browser (launcher entry)" \
-    grep -q "^Exec=$TARGET_HOME/.local/bin/kawa-browser" "$TARGET_HOME/.local/share/applications/firefox.desktop"
+    grep -q "^Exec=$TARGET_HOME/.local/bin/kawa-browser" "$TARGET_HOME/.local/share/applications/org.mozilla.firefox.desktop"
   check "magnet links and .torrent files open in Torrents" test "$(U xdg-mime query default x-scheme-handler/magnet) $(U xdg-mime query default application/x-bittorrent)" = "kawa-torrents.desktop kawa-torrents.desktop"
   check "GTK 3 themes find adw-gtk3"                   bash -c 'for t in "" -dark; do f=$(sed -n "s|.*url(\"file://\([^\"]*\)\").*|\1|p" "$1/Fedokawaii$t/gtk-3.0/gtk.css"); [[ -r $f ]] || exit 1; done' _ "$TARGET_HOME/.local/share/themes"
   check "monospace and Sumi Term → JetBrainsMono Nerd Font"      U bash -c '[[ $(fc-match monospace) == *"JetBrainsMono Nerd Font"* && $(fc-match "Sumi Term") == *"JetBrainsMono Nerd Font"* ]]'

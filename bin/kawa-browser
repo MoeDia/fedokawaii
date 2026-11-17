@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ~/.local/bin/kawa-browser — the browser: Firefox (Fedora's own package; its policy, uBlock Origin and
 # Proton Pass: /etc/firefox/policies/policies.json, every setting's reason in docs/firefox-policy.md).
-# Super+B, links (Theme points the desktop's firefox.desktop here) and `kawa-browser` in a shell all
+# Super+B, links (Theme points the desktop's org.mozilla.firefox.desktop here) and `kawa-browser` in a shell all
 # start it here; a second start is Firefox's own remote call to the one running: the window at once.
 # What the others hear of a share is the system's job, not the browser's: kawa-sharesound.
 #   kawa-browser [ARG…]   Firefox, ARG… as it takes them

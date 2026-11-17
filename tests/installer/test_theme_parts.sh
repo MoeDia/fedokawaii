@@ -181,18 +181,18 @@ grep -qx 'NoDisplay=true' "$a/qt6ct.desktop" && _ok || _no "qt6ct.desktop not hi
 case_ "the browser's launcher entry runs the wrapper (screen-share sound), every Exec of it; an earlier browser's entries and starter retired"
 back plain
 printf '[Desktop Entry]\nName=Firefox\nIcon=firefox\nExec=firefox %%u\n\n[Desktop Action new-window]\nName=New Window\nExec=firefox --new-window %%u\n\n[Desktop Action new-private-window]\nExec=firefox --private-window %%u\n' \
-  >"$W/usrshare/applications/firefox.desktop"
+  >"$W/usrshare/applications/org.mozilla.firefox.desktop"
 u=$W$H/.local/share/applications
 mkdir -p "$W$H/.local/bin" "$u"; printf '#!/bin/sh\n# Brave Origin\n' >"$W$H/.local/bin/brave-origin"; printf 'Exec=%s/.local/bin/brave-origin\n' "$H" >"$u/brave-origin.desktop"
 printf '[Desktop Entry]\nName=Helium\nExec=kawa-browser %%U\n' >"$u/helium.desktop"; fk_perms
 theme; eq "$RC" 0
-has "$(cat "$u/firefox.desktop")" "Exec=$H/.local/bin/kawa-browser %u"
-has "$(cat "$u/firefox.desktop")" "Exec=$H/.local/bin/kawa-browser --private-window %u"
+has "$(cat "$u/org.mozilla.firefox.desktop")" "Exec=$H/.local/bin/kawa-browser %u"
+has "$(cat "$u/org.mozilla.firefox.desktop")" "Exec=$H/.local/bin/kawa-browser --private-window %u"
 [[ ! -e $W$H/.local/bin/brave-origin && ! -e $u/brave-origin.desktop && ! -e $u/helium.desktop ]] && _ok || _no "Brave's starter or entry, or Helium's entry, stayed"
 eq "$(grep '^X-Fedokawaii-Icon=' "$u/kawa-prowlarr.desktop")" "X-Fedokawaii-Icon=search" "Prowlarr's page: its icon (search), the launcher draws it"
-theme --check; lacks "$OUT" "firefox.desktop" "in sync once made"
-rm -f "$u/firefox.desktop"
-theme --check; has "$OUT" "firefox.desktop" "a missing copy is drift"
+theme --check; lacks "$OUT" "org.mozilla.firefox.desktop" "in sync once made"
+rm -f "$u/org.mozilla.firefox.desktop"
+theme --check; has "$OUT" "org.mozilla.firefox.desktop" "a missing copy is drift"
 
 case_ "the key that shows the hidden boot menu (and its snapshots): verify fails when 12_menu_auto_hide is gone or GRUB_TIMEOUT_STYLE is set"
 fkrun bash "$TK/verify.sh"; has "$OUT" "✔  Shift (Esc/F8) at power-on shows the boot menu"; has "$OUT" "✔  nothing takes that key away"
