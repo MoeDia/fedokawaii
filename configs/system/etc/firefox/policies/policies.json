@@ -12,21 +12,55 @@
     "NoDefaultBookmarks": true,
     "OverrideFirstRunPage": "",
     "OverridePostUpdatePage": "",
-    "Homepage": { "StartPage": "none" },
+    "Homepage": {
+      "StartPage": "none"
+    },
     "NewTabPage": false,
-    "FirefoxHome": { "Search": false, "TopSites": false, "SponsoredTopSites": false, "Highlights": false, "Pocket": false, "SponsoredPocket": false, "Snippets": false },
-    "FirefoxSuggest": { "WebSuggestions": false, "SponsoredSuggestions": false, "ImproveSuggest": false },
-    "UserMessaging": { "ExtensionRecommendations": false, "FeatureRecommendations": false, "UrlbarInterventions": false, "SkipOnboarding": true, "MoreFromMozilla": false, "FirefoxLabs": false },
-    "GenerativeAI": { "Enabled": false },
+    "FirefoxHome": {
+      "Search": false,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "Snippets": false
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false
+    },
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "FirefoxLabs": false
+    },
+    "GenerativeAI": {
+      "Enabled": false
+    },
     "SearchSuggestEnabled": false,
     "OfferToSaveLogins": false,
     "PasswordManagerEnabled": false,
-    "EnableTrackingProtection": { "Value": true, "Cryptomining": true, "Fingerprinting": true, "EmailTracking": true, "Locked": false },
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Cryptomining": true,
+      "Fingerprinting": true,
+      "EmailTracking": true,
+      "Locked": false
+    },
     "DefaultDownloadDirectory": "${home}/downloads",
     "HttpsOnlyMode": "enabled",
-    "EncryptedMediaExtensions": { "Enabled": true, "Locked": false },
+    "EncryptedMediaExtensions": {
+      "Enabled": true,
+      "Locked": false
+    },
     "ExtensionSettings": {
-      "*": { "installation_mode": "blocked" },
+      "*": {
+        "installation_mode": "blocked"
+      },
       "uBlock0@raymondhill.net": {
         "installation_mode": "force_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/file/5257481/ublock_origin-1.76.4.xpi",
@@ -36,6 +70,37 @@
         "installation_mode": "force_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/file/5203430/proton_pass-1.43.1.xpi",
         "default_area": "navbar"
+      }
+    },
+    "NetworkPrediction": false,
+    "CaptivePortal": false,
+    "DisableFormHistory": true,
+    "DisableMasterPasswordCreation": true,
+    "AutofillCreditCardEnabled": false,
+    "AutofillAddressEnabled": false,
+    "DisableSystemAddonUpdate": true,
+    "DisableSecurityBypass": {
+      "InvalidCertificate": true,
+      "SafeBrowsing": true
+    },
+    "Permissions": {
+      "Notifications": {
+        "BlockNewRequests": true,
+        "Locked": true
+      },
+      "Location": {
+        "BlockNewRequests": true,
+        "Locked": true
+      },
+      "Autoplay": {
+        "Default": "block-audio-video",
+        "Locked": true
+      }
+    },
+    "Preferences": {
+      "privacy.globalprivacycontrol.enabled": {
+        "Value": true,
+        "Status": "locked"
       }
     }
   }
