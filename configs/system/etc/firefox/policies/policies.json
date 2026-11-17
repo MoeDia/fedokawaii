@@ -22,6 +22,7 @@
     "OfferToSaveLogins": false,
     "PasswordManagerEnabled": false,
     "EnableTrackingProtection": { "Value": true, "Cryptomining": true, "Fingerprinting": true, "EmailTracking": true, "Locked": false },
+    "DefaultDownloadDirectory": "${home}/downloads",
     "HttpsOnlyMode": "enabled",
     "EncryptedMediaExtensions": { "Enabled": true, "Locked": false },
     "ExtensionSettings": {

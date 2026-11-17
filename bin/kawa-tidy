@@ -88,7 +88,7 @@ CACHES=(
   "$XDG_CACHE_HOME/uv|3000|uv|uv's packages"
   "$XDG_CACHE_HOME/thumbnails|500|oldest|thumbnails of your files"
   "$XDG_CACHE_HOME/yt-dlp|200|clear|yt-dlp's player scripts"
-  "$XDG_CACHE_HOME/net.imput.helium|1500|browser|the browser's cache"
+  "$XDG_CACHE_HOME/mozilla/firefox|1500|browser|the browser's cache"
   "$XDG_CACHE_HOME/fedokawaii|1500|own|the wallpapers drawn ahead (kawa-wallpaper keeps the pictures and screens in use)"
   "$XDG_CACHE_HOME/mesa_shader_cache|1100|own|the graphics driver's shaders (Mesa: 1 GB)"
   "$XDG_CACHE_HOME/mesa_shader_cache_db|1100|own|the graphics driver's shaders (Mesa: 1 GB)"

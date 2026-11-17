@@ -1,25 +1,20 @@
 #!/usr/bin/env bash
 # tests/status/test_downloads.sh — kawa-downloads, the downloads centre: what it finds of each
-# source (Torrents' list, any job's, the browser's .crdownload files and what it says of their size,
+# source (Torrents' list, any job's, the browser's .part files and what it says of their size,
 # a download tool's file in a terminal),
 # the bar's mark, the menu and what a click on it opens, the one notice of a finished
 # download, and the watcher: woken by the kernel as a download starts or ends, quiet between.
 . "$(dirname "$0")/lib.sh"
-D=$HOME/downloads B=$HOME/.config/net.imput.helium/Default
+D=$HOME/downloads B=$HOME/.config
 world() {
   sandbox
-  D=$HOME/downloads B=$HOME/.config/net.imput.helium/Default
-  mkdir -p "$D" "$B"
+  D=$HOME/downloads B=$HOME/.config
+  mkdir -p "$D"; rm -f "${XDG_RUNTIME_DIR:-/nonexistent}"/kawa-downloads/browser.*
   stub kawa-term; stub xdg-open; stub kawa-menu
 }
-browser_says() {   # browser_says FILE TOTAL — the browser's word, as Chromium's native messaging brings it: a length, then JSON
-  local m; m=$(jq -nc --arg f "$1" --argjson t "$2" '{file: $f, total: $t}')
-  python3 -I -c 'import sys; m = sys.argv[1].encode(); sys.stdout.buffer.write(len(m).to_bytes(4, "little") + m)' "$m" \
-    | kawa-downloads chrome-extension://mnilamabopllcgmiodochnjmpkiohpie/ --parent-window=0 >"$TMP/host.out"
-}
-dl() {   # dl NAME DONE TOTAL — a browser download under way: DONE bytes of TOTAL (the mark and the menu take every source alike)
-  head -c "$2" /dev/zero >"$D/$1.crdownload"
-  browser_says "$D/$1" "$3"
+dl() {   # dl NAME DONE TOTAL — a download with a known total under way (a job's list under the name "browser": the mark and the menu take every source alike)
+  mkdir -p "$XDG_RUNTIME_DIR/kawa-downloads"
+  printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$D/$1" >"$XDG_RUNTIME_DIR/kawa-downloads/browser.$$"
 }
 torrent_list() {   # torrent_list PID LINE… — Torrents' list, as its engine writes it
   mkdir -p "$XDG_RUNTIME_DIR/kawa-downloads"; local p=$1; shift
@@ -38,24 +33,10 @@ torrent_list 999999 $'stale\t1\t2\t/x'
 eq "$(kawa-downloads list)" $'torrent\tBig Buck Bunny\t250\t1000\t'"$D/Big Buck Bunny"
 [[ ! -e $XDG_RUNTIME_DIR/kawa-downloads/torrent.999999 ]] && _ok || _no "a gone engine's list stayed"
 
-case_ "the browser: a .crdownload — what has come is its size, how much will come what it said (its extension, native messaging: answered, in its framing)"
-world; head -c 300 /dev/zero >"$D/film.mkv.crdownload"; head -c 50 /dev/zero >"$D/Unconfirmed 1234.crdownload"
-browser_says "$D/film.mkv" 1200
+case_ "the browser: a .part in ~/downloads — what has come is its size, no total (Firefox says none)"
+world; head -c 300 /dev/zero >"$D/film.mkv.part"; head -c 50 /dev/zero >"$D/Unconfirmed 1234.part"
 eq "$(kawa-downloads list | sort)" "browser	Unconfirmed 1234	50	0	$D/Unconfirmed 1234
-browser	film.mkv	300	1200	$D/film.mkv"
-eq "$(od -An -c "$TMP/host.out" | tr -s ' ' | cut -c1-30)" " 002 \\0 \\0 \\0 { }" "its answer: two bytes, {}"
-case_ "…its word again (the size known later): the last one holds; a total of -1 (not known): no percent"
-browser_says "$D/film.mkv" 1500; eq "$(kawa-downloads list | grep film | cut -f4)" 1500
-browser_says "$D/film.mkv" -1; eq "$(kawa-downloads list | grep film | cut -f4)" 0
-case_ "…saved elsewhere (Save as): found by what it said, wherever the folder"
-mkdir -p "$TMP/other"; head -c 70 /dev/zero >"$TMP/other/a b.iso.crdownload"; browser_says "$TMP/other/a b.iso" 700
-eq "$(kawa-downloads list | grep 'a b.iso' | cut -f3,4)" $'70\t700'
-case_ "…those that ended leave its record, one by one, never the one just said"
-rm -f "$TMP/other/a b.iso.crdownload"; browser_says "$D/film.mkv" 1200
-lacks "$(cat "$XDG_RUNTIME_DIR/kawa-downloads/browser.totals")" 'a b.iso'
-case_ "…the browser's own download folder when you set one (its settings)"
-mkdir -p "$TMP/elsewhere"; printf '{"download": {"default_directory": "%s"}}' "$TMP/elsewhere" >"$B/Preferences"
-: >"$TMP/elsewhere/x.iso.crdownload"; has "$(kawa-downloads list | cut -f2)" "x.iso"
+browser	film.mkv	300	0	$D/film.mkv"
 
 case_ "a download tool in a terminal: the file it writes (of yours, open for writing), past 1 MB; how much will come is its own: no total; a part's name without .part"
 world
@@ -81,12 +62,12 @@ case_ "the mark: the percent of all, bytes over bytes (no count, no sizes); the 
 world; dl Hades 400 1600
 I=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_BAR_DL_0")   # (at rest: the arrow's first frame)
 eq "$(mark)" '{"text": "'"$I"'25%", "class": "downloading"}'
-: >"$D/a.crdownload"
+: >"$D/a.part"
 out=$(mark); has "$out" "$I""25%"; lacks "$out" count
 sleep 600 & job=$!; on_exit "kill $job 2>/dev/null"; mkdir -p "$XDG_RUNTIME_DIR/kawa-downloads"
 printf 'a.zip\t1600\t1600\t/tmp/a.zip\n' >"$XDG_RUNTIME_DIR/kawa-downloads/pack.$job"
 has "$(mark)" "$I""62%"
-rm -f "$XDG_RUNTIME_DIR/kawa-downloads/pack.$job"; world; : >"$D/b.crdownload"
+rm -f "$XDG_RUNTIME_DIR/kawa-downloads/pack.$job"; world; : >"$D/b.part"
 has "$(mark)" '"bare"'
 B=$(. "$HOME/.config/fedokawaii/icons.sh"; printf %s "$ICON_DL_0_BAR")   # (the sign alone)
 has "$(mark)" "\"text\": \"$B\"" "the mark alone: its bar twin"
@@ -113,7 +94,7 @@ case_ "…the files looked at every 2 s while moving (not 8 times a second): the
 dl Hades 800 1600; sleep 2.4
 has "$(tail -n1 "$TMP/follow")" '50%' "the new percent within 2 s"
 case_ "…idle: hidden, and asleep — not a line more, nothing done (a select on its fifo)"
-rm -f "$D/Hades.crdownload"; sleep 2.4
+rm -f "$XDG_RUNTIME_DIR"/kawa-downloads/browser.*; sleep 2.4
 eq "$(tail -n1 "$TMP/follow")" '{"text":""}' "hidden"
 c1=$(grep -c . "$TMP/follow"); sleep 1.5; eq "$(grep -c . "$TMP/follow")" "$c1" "no line while idle"
 eq "$(awk '{print $3}' "/proc/$f/stat")" S "asleep (S)"
@@ -137,15 +118,16 @@ dl Celeste 0 1200000000
 stub kawa-menu 'cat >"$TMP/menu.in"; echo 1'
 kawa-downloads; rows=$(cat "$TMP/menu.in")
 eq "$rows" "part	@arrow-down	downloads
-row	@magnet	Big Buck Bunny 2008 1080p	2.5 GB of 5.0 GB	50%
 row	@globe	Celeste	0 B of 1.2 GB	0%
+row	@magnet	Big Buck Bunny 2008 1080p	2.5 GB of 5.0 GB	50%
 row	@magnet	torrents			t"
 called '^kawa-menu --drop --index --select 1$'
 case_ "…a click on a torrent: its folder in yazi (the file under the cursor once it is there)"
+stub kawa-menu 'cat >/dev/null; echo 2'; reset_calls; kawa-downloads
 called "^kawa-term yazi $D\$"
 : >"$D/Big.Buck.Bunny.2008.1080p"; reset_calls; kawa-downloads; called "^kawa-term yazi $D/Big.Buck.Bunny.2008.1080p\$"
 case_ "…on a browser download: where it lands (its folder, until the file has its own name)"
-reset_calls; stub kawa-menu 'cat >/dev/null; echo 2'; kawa-downloads; called "^kawa-term yazi $D\$"; not_called '^xdg-open'
+reset_calls; stub kawa-menu 'cat >/dev/null; echo 1'; kawa-downloads; called "^kawa-term yazi $D\$"; not_called '^xdg-open'
 case_ "…the foot's torrents: a window of its own"
 stub kawa-torrents; stub kawa-menu 'cat >/dev/null; echo 3'; kawa-downloads; called '^kawa-torrents --open$'
 case_ "…no torrents key while that window is open (it holds the lock on kawa-torrents.window)"
@@ -196,14 +178,14 @@ case_ "the watcher: the mark poked as a browser download starts, and as it ends"
 world; stub notify-send
 kawa-downloads watch & w=$!; on_exit "kill $w 2>/dev/null"
 waitfor 'grep -q "^kawa-dwlstatus --poke 21$" "$CALLS"' && _ok || _no "not poked at its start"
-: >"$CALLS"; head -c 10 /dev/zero >"$D/song.flac.crdownload"
+: >"$CALLS"; head -c 10 /dev/zero >"$D/song.flac.part"
 waitfor 'grep -q "^kawa-dwlstatus --poke 21$" "$CALLS"' && _ok || _no "not poked as a download began"
 case_ "…finished (renamed to its own name): its notice"
-: >"$CALLS"; mv "$D/song.flac.crdownload" "$D/song.flac"
+: >"$CALLS"; mv "$D/song.flac.part" "$D/song.flac"
 waitfor 'grep -q "^notify-send -a downloads .* song.flac browser" "$CALLS"' && _ok || _no "no notice: $(cat "$CALLS")"
 called '^kawa-dwlstatus --poke 21$'
 case_ "…cancelled (its file gone): no notice"
-: >"$D/x.zip.crdownload"; sleep 0.8; : >"$CALLS"; rm -f "$D/x.zip.crdownload"
+: >"$D/x.zip.part"; sleep 0.8; : >"$CALLS"; rm -f "$D/x.zip.part"
 waitfor 'grep -q "^kawa-dwlstatus --poke 21$" "$CALLS"' && _ok || _no "not poked"; sleep 0.5; not_called '^notify-send'
 case_ "…idle, it sleeps: nothing done for seconds on end"
 : >"$CALLS"; sleep 2.5; eq "$(cat "$CALLS")" ""
