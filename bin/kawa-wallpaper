@@ -332,6 +332,7 @@ pack() {   # download and check every pack picture not here as listed; it is kep
   [[ -r $LIST ]] || { echo "kawa-wallpaper: $LIST is missing (run theme.sh)" >&2; return 1; }
   tmp=$(mktemp -d) || return 1
   PACK_TMP=$tmp; trap 'rm -rf "$PACK_TMP"' EXIT        # (stopped half way: nothing left behind)
+  local -a todo=()       # "MODE NAME SUM URL" of every picture not here as listed
   while read -r mode name pair crop sum url _; do
     [[ $mode == dark || $mode == light ]] || continue          # comments and blank lines
     out="$PACK/$mode/$name.src"
@@ -341,27 +342,41 @@ pack() {   # download and check every pack picture not here as listed; it is kep
       [[ $(sha256sum <"$out") == "$sum "* ]] && { have=$((have + 1)); continue; }
       rm -f -- "$out"
     fi
-    # every picture comes from the same host: three in a row that found no way there (no
-    # network, its name not found, no answer) and the rest are left for the next run —
-    # curl retries each one, so offline the whole list would take minutes
-    if ((offline >= 3)); then fail=$((fail + 1)) untried=$((untried + 1)); continue; fi
-    mkdir -p "$PACK/$mode"
-    # (the desktop's own pictures — the old masters as pixel art, art/masters — come with the
-    # toolkit: "toolkit:PATH", copied and checked as a download is)
-    if [[ $url == toolkit:* ]]; then cp -- "$TK/${url#toolkit:}" "$tmp/src" 2>/dev/null; rc=$?
-    else curl -fsSL --proto '=https' --retry 2 --max-time 180 -o "$tmp/src" "$url"; rc=$?; fi
-    # (a picture ImageMagick cannot read is refused too: a page in its place, say)
-    if ((rc == 0)) && [[ $(sha256sum "$tmp/src") == "$sum "* ]] \
-       && magick "$tmp/src[0]" -format %w info: >/dev/null 2>&1 \
-       && mv -f "$tmp/src" "$out.tmp" && mv -f "$out.tmp" "$out"; then
-      n=$((n + 1)) offline=0
-    else
-      fail=$((fail + 1)); rm -f "$out.tmp"
-      case $rc in 5|6|7|28|35|56) offline=$((offline + 1)) host=${url#*://} ;; *) offline=0 ;; esac
-      echo "kawa-wallpaper: could not fetch or draw '$name' ($url): check the link and your connection, then run it again" >&2
-    fi
-    rm -f "$tmp/src"
+    todo+=("$mode $name $sum $url")
   done <"$LIST"
+  # six at a time (one connection each to the same host: 216 one after another took 167 s).
+  # Three in a row that found no way there (no network, its name not found, no answer) and the
+  # rest are left for the next run — curl retries each one, so offline the whole list would
+  # take minutes; the count runs over a batch's results in list order
+  local i j batch=6 cnt=${#todo[@]} line
+  for ((i = 0; i < cnt; i += batch)); do
+    if ((offline >= 3)); then fail=$((fail + cnt - i)) untried=$((untried + cnt - i)); break; fi
+    for ((j = i; j < i + batch && j < cnt; j++)); do
+      read -r mode name sum url <<<"${todo[j]}"
+      mkdir -p "$PACK/$mode"
+      # (the desktop's own pictures — the old masters as pixel art, art/masters — come with the
+      # toolkit: "toolkit:PATH", copied and checked as a download is)
+      if [[ $url == toolkit:* ]]; then ( cp -- "$TK/${url#toolkit:}" "$tmp/$j.src" 2>/dev/null; echo $? >"$tmp/$j.rc" ) &
+      else ( curl -fsSL --proto '=https' --retry 2 --max-time 180 -o "$tmp/$j.src" "$url" 2>/dev/null; echo $? >"$tmp/$j.rc" ) &
+      fi
+    done
+    wait
+    for ((j = i; j < i + batch && j < cnt; j++)); do
+      read -r mode name sum url <<<"${todo[j]}"; out="$PACK/$mode/$name.src"
+      rc=$(<"$tmp/$j.rc")
+      # (a picture ImageMagick cannot read is refused too: a page in its place, say)
+      if ((rc == 0)) && [[ $(sha256sum "$tmp/$j.src") == "$sum "* ]] \
+         && magick "$tmp/$j.src[0]" -format %w info: >/dev/null 2>&1 \
+         && mv -f "$tmp/$j.src" "$out.tmp" && mv -f "$out.tmp" "$out"; then
+        n=$((n + 1)) offline=0
+      else
+        fail=$((fail + 1)); rm -f "$out.tmp"
+        case $rc in 5|6|7|28|35|56) offline=$((offline + 1)) host=${url#*://} ;; *) offline=0 ;; esac
+        echo "kawa-wallpaper: could not fetch or draw '$name' ($url): check the link and your connection, then run it again" >&2
+      fi
+      rm -f "$tmp/$j.src"
+    done
+  done
   rm -rf "$tmp"
   ((untried)) && echo "kawa-wallpaper: no connection to ${host%%/*} — $untried more not tried" >&2
   # pictures the list no longer names go — and every file of the pack before this one (its

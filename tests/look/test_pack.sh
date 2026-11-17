@@ -62,14 +62,14 @@ eq "$(packline "$(kawa-wallpaper --pack 2>&1)")" "wallpaper pack: 0 fetched, 4 a
 not_called '^curl'
 eq "$(ls -A "$TMPDIR")" "" "no temporary folders left"
 
-case_ "offline: three that cannot reach GitHub, and the rest wait for the next run"
+case_ "offline: the first six (one batch) cannot reach GitHub, and the rest wait for the next run"
 packsetup 10
 : >"$TMP/net"
 start=$SECONDS
 out=$(kawa-wallpaper --pack 2>&1); r=$?
 eq "$r" 1
-eq "$(grep -c '^curl' "$CALLS")" 3 "three tries, not ten"
-has "$out" "no connection to raw.githubusercontent.com — 7 more not tried"
+eq "$(grep -c '^curl' "$CALLS")" 6 "one batch of six, not ten"
+has "$out" "no connection to raw.githubusercontent.com — 4 more not tried"
 eq "$(packline "$out")" "wallpaper pack: 0 fetched, 0 already here, 10 failed"
 ((SECONDS - start < 10)) && _ok || _no "took $((SECONDS - start)) s"
 eq "$(pics)" 0
@@ -78,14 +78,14 @@ case_ "timeouts count as offline too; a missing file (HTTP 404) does not stop th
 packsetup 6
 for i in 1 2 3; do net $i 28; done
 kawa-wallpaper --pack >/dev/null 2>&1
-eq "$(grep -c '^curl' "$CALLS")" 3
+eq "$(grep -c '^curl' "$CALLS")" 6 "one batch"
 packsetup 6
 for i in 1 2 3 4; do net $i 22; done
 out=$(kawa-wallpaper --pack 2>&1)
 eq "$(grep -c '^curl' "$CALLS")" 6 "all six tried"
 eq "$(packline "$out")" "wallpaper pack: 2 fetched, 0 already here, 4 failed"
 
-case_ "a connection that comes and goes: only three failures in a row give up"
+case_ "a connection that comes and goes: three failures in a row (in list order) give up"
 packsetup 7
 net 1 6; net 2 7; net 4 6; net 5 56; net 6 35
 kawa-wallpaper --pack >/dev/null 2>&1
@@ -122,13 +122,13 @@ case_ "interrupted (Ctrl+C) mid-fetch, then run again: it picks up where it was,
 packsetup 4
 echo "https://raw.githubusercontent.com/someone/pics/abc/p3.jpg" >"$TMP/gate.curl.use"
 setsid kawa-wallpaper --pack >/dev/null 2>&1 & k=$!
-at_gate curl || _no "never reached the third picture"
+at_gate curl || _no "never reached the third picture"   # (six at a time: the batch is in flight)
 kill -INT -- -"$k"; kill -TERM "$k"; wait "$k" 2>/dev/null
 for _ in {1..200}; do kill -0 -- -"$k" 2>/dev/null || break; /bin/sleep 0.01; done
 rm -f "$TMP/gate.curl.use"
-eq "$(pics)" 2 "two fetched before the stop"
+eq "$(pics)" 0 "a batch in flight is kept only whole: nothing kept"
 eq "$(ls -A "$TMPDIR")" "" "its temporary folder went with it"
-eq "$(packline "$(kawa-wallpaper --pack 2>&1)")" "wallpaper pack: 2 fetched, 2 already here, 0 failed"
+eq "$(packline "$(kawa-wallpaper --pack 2>&1)")" "wallpaper pack: 4 fetched, 0 already here, 0 failed"
 
 case_ "a half-moved file from a crash: cleared quietly, the picture fetched again"
 packsetup 2
