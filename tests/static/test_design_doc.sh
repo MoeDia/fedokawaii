@@ -98,7 +98,7 @@ PY
 )" "5 [] [7]" "the em's rows and the cell, read from the doc's table, measured on the font"
   has "$(cat "$REPO/configs/home/.config/waybar/style.css")" "font-size: 12px;" "the bar (Sumi Bar: the one face's 12 px em)"
   has "$(cat "$REPO/configs/home/.config/mako/config")" "14px" "the notices"
-  eq "$(sed -n 's/^LINE = \([0-9]*\).*/\1/p; s/^COL = \([0-9]*\).*/\1/p' "$REPO/bin/kawa-panel" | paste -sd ' ')" "7 14" "kawa-panel's COL and LINE"
+  eq "$(sed -n 's/^LINE = \([0-9]*\).*/\1/p; s/^COL = \([0-9]*\).*/\1/p' "$REPO/bin/kawa-panel" | paste -sd ' ')" "8 12" "kawa-panel's COL and LINE (the one face's: v9)"
 }
 built_term-face() {   # §2: Sumi Term as the doc's table gives it — in foot, the alias, the pins
   local row px cell line

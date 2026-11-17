@@ -207,13 +207,25 @@ word, Lc 41 dark, 24 light) — and tests/static/test_contrast.sh fails under an
 ## 3. Grid (pixels, at 1×)
 
 **The terminal's cell is 10 × 20** (JetBrains Mono Nerd Font at 16 px, since 17 Nov 2026; 8 × 20 before it):
-a screen drawn in characters lays its columns on 10 px and its rows on 20 px. The panels drawn in pixels keep
-their own columns (8 px) on the same 20 px rows until they take the one face (§8's, the menus' row of the plan).
+a screen drawn in characters lays its columns on 10 px and its rows on 20 px. The panels drawn in pixels are
+on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance in "Sumi Face" (`art/face.txt`,
+12 px em: capitals 9 tall) — and 24 px a row. What the face lacks (·, —, kana, an accented letter) is drawn in
+Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
+**The family** (quick settings; Super+U, power and the launcher follow): a box 256 wide, no heading, no rule;
+rows 24 apart, the selected one a band 21 tall from x 16 to the box's width less 17, the one pointer (5 × 9)
+centred on x 24, a row's sign (9 × 9) on x 40, its label from x 56, its control ending 24 px from the right —
+a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
+the right when on, hollow at the left and faint when off) with its words before it, the way on (a small
+arrow); groups 8 px apart, 20 px of the panel above the first row and under the last. Quick settings: brightness,
+sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
+page, in the same panel: back / theme, screensaver, freesync, wallpaper / share sound / devices, drives,
+backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
+function lost).
 
 | name | px | cells | use |
 |---|---|---|---|
-| cell | 8 × 20 | 1 | a column and a row (a panel's; the terminal's cell is 10 × 20) |
-| row | 20 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
+| cell | 8 × 24 | 1 | a column and a row (a panel's; the terminal's cell is 10 × 20) |
+| row | 24 | 1 row | a list row; a line of words in a panel or a notice; a terminal line; the bar's paper |
 | words in a row | — | — | the em on the row's rows 3–16: capitals on 5–14 (5 rows of air above and below), the rule on 10 |
 | gap | 8 | 1 | between tiles and keys; an icon's column and its words; between windows; windows from the screen's edges |
 | pad | 16 | 2 | inside a panel, from its hairline to the content, all round (a terminal screen: foot's 8 + the screen's own margin of one cell) |
@@ -229,7 +241,7 @@ their own columns (8 px) on the same 20 px rows until they take the one face (§
 | heading, GUI | 20 + 8 | — | its row, then 8 px of air; 20 px above it (none at the top of a panel) |
 | heading, TUI | 1 + 1 lines | — | its line, then a blank line; two blank lines above it (none at the top) |
 | content | 376 | 47 | a panel's inner width: the sound panel, a notice, the launcher (410 with pad and hairlines) |
-| key | 20 high | 1 row | a key button: its 1 px frame inside the row |
+| key | 24 high | 1 row | a key button: its 1 px frame inside the row |
 | keycap | 16 + 1 high | — | a key named (§4): rows 2–17 of its row, a lip on 18; 14 wide (a letter, a picture), a word its letters and 4 either side; 2 apart in a chord, 4 between two |
 | seal | 16 × 16 | 2 | a switch's state (§4): rows 2–17 of its row, at the right inset, or against the row's key, 2 px apart |
 | meter | 158 × 10 | 20 | tairyoku, an HP bar: a 1 px rim round a trough, 3 px of brass at each end, the fill (152 px between the brass) lit from above, a notch at each quarter; one pixel of fill per 0.66 % |

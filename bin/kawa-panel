@@ -82,6 +82,7 @@ kawa-panel-sound.open and kawa-panel-brightness.open, and a poke (SIGRTMIN+15, +
 Its colours are the theme's (~/.config/fedokawaii/current/panel.conf): a theme switch
 restyles it at once. Exit: 0 · 2 wrong use.
 """
+import html
 import math
 import os
 import re
@@ -129,15 +130,33 @@ DROP_POKE = {"kawa-calendar": "19", "kawa-drives": "13", "kawa-weather": "18",
              "kawa-tag": "9", "kawa-timer": None, "kawa-downloads": "21",
              "kawa-quick": "12"}      # (do not disturb's dropdown: the bar's quiet bell)
 
-# ── the grid (pixels): docs/design-system.md §3–§4 — every column on 8 px, every row 20 ───────
-CELL, ROW = 8, 20                    # the cell: the terminal's, and every surface's
+# ── the grid (pixels): docs/design-system.md §3–§4 — every column on 8 px, every row 24 (v9-spec 1.2, S171) ──
+CELL, ROW = 8, 24                    # the cell: a letter's advance in the one face, and a row
 HAIR, PAD = 1, 16                    # the frame's hairline; the paper from it to the content, all round
 BORDER = HAIR                        # (the content starts BORDER + PAD from the frame's outer edge)
 SHADOW_R, SHADOW_B = 1, 2            # the frame's shadow: a column at its right, two rows under it
 GAP = 8                              # the air between two keys, two groups' halves (§3)
 INNER = 47 * CELL                    # 376: the content (quick settings, the sound panel, the launcher)
-COL = 7                             # a column of Sumi UI: a letter (a kanji or kana: two)
-LINE = 14                            # Sumi UI's em: in a row, on its rows 3–16 (capitals 5–14)
+COL = 8                              # a column of the one face (art/face.txt, "Sumi Face"): a letter or a digit
+LINE = 12                            # the face's em: in a row, on its rows 6–17 (capitals 6–14, their tails under)
+# the face's own characters (art/face.txt: tests/menus/test_panel.sh holds the two alike); a few are narrower
+# than a column; what it lacks (·, —, kana, an accented letter) is drawn in Sumi UI at its own 14 px, 7 px a
+# column (14 a wide one), and an icon of Sumi Icons at its 14 px: never one size for the three — a face made
+# for 14 px is blurred at 12
+FACE = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!\"#%&'()*+,-./:<=>?_° ")
+NARROW = {"!": 2, '"': 4, "'": 2, "(": 4, ")": 4, ",": 3, ".": 2, ":": 2, "°": 5}
+UI_COL, UI_LINE = 7, 14              # Sumi UI's column and em (the fallback's)
+SIGNS = range(0xFEF00, 0xFF000)      # the face's own signs (art/icons-bar.txt's own names: icons.sh's ICON_SIGN_*)
+# ── the family (v9-spec 4, S171: quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no
+# rule; rows 24 apart, the selected one a band 21 tall from x 16 to the box's width less 17; the one pointer
+# centred on x 24, a row's sign on x 40, its label from x 56, its control ending 24 px from the box's right;
+# groups 8 px apart; 20 px of the panel above the first row and under the last
+FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 16, 20, 21, 8
+FAM_BAND_W = FAM_W - 17 - FAM_X      # 223
+FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = 24, 40, 56, FAM_W - 24
+PIPS, PIP_W, PIP_H, PIP_PITCH = 12, 3, 9, 5     # a level: 12 pips 3 × 9, 5 px apart; an empty one a dot
+SWITCH_W, SWITCH_H, KNOB = 18, 9, 5             # a switch: an 18 × 9 outline, its 5 × 5 knob right (on) or left (off)
+MORE = [False]                       # quick settings shows its second page (the row "more")
 METER_H, METER_GAP = ROW, 0          # a row, and the rows' air between them: none (theirs is inside)
 GLYPH_COL = 2 * CELL                 # the icon column: 16 px, an icon centred in it (2 px either side)
 GLYPH_X, NAME_X = CELL, 4 * CELL     # a row's icon column (cell 1: the icon on x 10–21) · its name (cell 4)
@@ -187,7 +206,7 @@ CAP_H, CAP_Y = 16, 2                 # a keycap: 16 rows (the em inside its fram
 CAP_PAD = 3                          # … the paper either side of its label (and its 1 px frame)
 CAP_MIN = 14                         # … at least: a single letter's
 CAP_GAP = 2                          # … 2 px between the caps of one chord
-TILE, TILE_GAP = 64, 12              # a seal tile (the power dialog): 64 square, 12 apart (the longest word fits under it)
+TILE, TILE_GAP = 72, 8               # a seal tile (a dialog's choice): 72 square, 8 apart: 80 from one to the next (the longest word, nine letters of the face, fits under it)
 TILE_PIC = 40                        # … its picture, 12 px of paper round it
 TILE_APART = 28                      # … before the first that asks for a second press: what cannot be undone stands apart
 TILE_IN = 6                          # … at least this much air either side of the row, in the content (23 px from the frame's edge or more)
@@ -664,7 +683,7 @@ class Item:
     def __init__(self, key, kind, x, y, w, h, row, **kw):
         self.key, self.kind, self.x, self.y, self.w, self.h, self.row = key, kind, x, y, w, h, row
         self.icon = self.glyph = self.seal = self.vcol = None
-        self.lit = self.muted = self.scrolls = self.on = self.big = self.absent = False
+        self.lit = self.muted = self.scrolls = self.on = self.big = self.absent = self.fam = self.more = False
         self.name = self.value = self.tip = self.detail = self.keys = self.accel = self.confirm = ""
         self.__dict__.update(kw)
 
@@ -874,10 +893,26 @@ class Menu:
 
 
 def px_of(t):
-    """Its width in the font: a column a letter, two a wide one (a kanji, a kana, a full-width
-    sign: East Asian width W or F — Sumi UI draws exactly that, tools/build-fonts.py); TAIL, what
-    marks a row's muted end, takes none."""
-    return sum(2 * COL if unicodedata.east_asian_width(c) in "WF" else COL for c in t if c != TAIL)
+    """Its width as drawn: a column a letter of the face (a few signs narrower: NARROW); what the face lacks
+    in Sumi UI's own columns, two a wide one (a kanji, a kana, a full-width sign: East Asian width W or F —
+    Sumi UI draws exactly that, tools/build-fonts.py); TAIL, what marks a row's muted end, takes none."""
+    return sum(NARROW.get(c, COL) if c in FACE else 2 * UI_COL if unicodedata.east_asian_width(c) in "WF" else UI_COL
+               for c in t if c != TAIL)
+
+
+def face_runs(s):
+    """s as Pango markup: the face's own characters as they are, an icon (Sumi Icons' private-use places) and
+    whatever else the face lacks (Sumi UI) in a span of its own face at its own 14 px."""
+    out, kind, run = [], None, ""
+    for c in s + "\0":
+        k = "f" if c in FACE or ord(c) in SIGNS else "i" if 0xFE000 <= ord(c) <= 0xFFFFD else "u"
+        if c == "\0" or k != kind:
+            if run:
+                t = html.escape(run, quote=False)
+                out.append(t if kind == "f" else f'<span font_desc="{"Sumi Icons" if kind == "i" else "Sumi UI, Noto Kufi Arabic"} {UI_LINE}px">{t}</span>')
+            kind, run = k, ""
+        run += c
+    return "".join(out)
 
 
 def hint_w(f):
@@ -1204,29 +1239,58 @@ def device_pic(pre, label):
     return "@headphones" if "bluetooth" in low else "@monitor" if "hdmi" in low or "dp" in low.split() else "@jack"
 
 
+def quick_groups(s):
+    """Quick settings' first page (v9-spec 4): [[(key, kind, sign, name, more)]] — the two levels; the network (its
+    name, quiet), bluetooth, the night light and quiet as switches; then the way to the rest."""
+    net = s.get("nettype", "offline")
+    # (wi-fi: a switch, on while it is the link — its name before it; Enter opens the network's menu, where it is
+    # switched and chosen; a wired link or none: its words alone)
+    link = ("network", "row", "sign_wifi_bar" if net == "wifi" else "sign_globe_bar", "wi-fi" if net == "wifi" else "network",
+            {"value": s.get("network", "offline"), "absent": s.get("network", "offline") in ABSENT,
+             **({"seal": True, "on": True} if net == "wifi" else {})})
+    rows = [link]
+    if "bluetooth" in s:
+        rows.append(("bluetooth", "row", "sign_bluetooth_bar", "bluetooth", {"seal": s["bluetooth"] == "on", "on": s["bluetooth"] == "on", "accel": "b"}))
+    night, dnd = s.get("night", "off"), s.get("dnd", "off")
+    rows += [("night", "row", "sign_night_bar", "night light", {"seal": night != "off", "on": night != "off", "accel": "n"}),
+             ("dnd", "row", "sign_quiet_bar", "quiet", {"seal": dnd != "off", "on": dnd != "off", "accel": "d"})]
+    return [[("brightness", "meter", "sign_brightness_bar", "brightness", {"value": s.get("brightness", "")}),
+             ("sound", "meter", "sign_sound_bar", "sound", {"value": s.get("sound", ""), "muted": s.get("muted") == "on"})],
+            rows,
+            [("more", "row", "", "more", {"more": True})]]
+
+
+MORE_SIGNS = {"theme": "sign_theme_bar", "saver": "sign_saver_bar", "vrr": "sign_freesync_bar", "wallpaper": "sign_wallpaper_bar",
+              "sharesound": "sign_share_bar", "devices": "sign_devices_bar", "drives": "sign_drives_bar", "backup": "sign_backup_bar",
+              "rgb": "sign_lights_bar", "screenoff": "sign_screenoff_bar"}
+
+
+def more_groups(s):
+    """Its second page: what the first no longer lists and no key of its own reaches (S167.4: fewer rows, no
+    function lost) — quick_rows()' rows but those of the first page, the captures (Print, Super+Shift+R,
+    Super+Shift+X) and power (its own menu), a way back first."""
+    gone = ("night", "dnd", "network", "bluetooth", "screenshot", "record", "ocr", "power")
+    out = [[("more", "row", "sign_undo_bar", "back", {})]]
+    for _, rows in quick_rows(s):
+        g = [(key, "row", MORE_SIGNS.get(key, ""), name, {"value": fit(value.split(" · ")[0], 12 * COL), "seal": seal, "on": on, "absent": value in ABSENT,
+                                     "accel": keys if len(keys) == 1 else ""})
+             for key, _, name, value, on, seal, keys in rows if key not in gone]
+        if g:
+            out.append(g)
+    return out
+
+
 def layout_quick(s):
-    """Quick settings (§4, S87): no masthead — the two levels as instruments first, 8 px apart, then each
-    section under its label: QUICK_AIR above a label, QUICK_UNDER under it, rows of QUICK_ROW."""
-    x0 = y = BORDER + PAD
-    items, marks, r = [], [], 0
-    items.append(instrument("brightness", x0, y, r, "@lantern", "brightness", s))
-    y += BIG_H + GAP
-    r += 1
-    items.append(instrument("sound", x0, y, r, speaker_pic(s), "sound", s, s.get("muted") == "on"))
-    y += BIG_H
-    r += 1
-    for label, rows in quick_rows(s):
-        y += QUICK_AIR
-        marks.append(("label", x0, y, INNER, label))
-        y += ROW + QUICK_UNDER
-        for key, pic, name, value, on, seal, keys in rows:
-            items.append(Item(key, "row", x0, y, INNER, QUICK_ROW, r, glyph=pic, name=name, on=on, seal=seal, keys=keys,
-                              accel=keys if len(keys) == 1 else "", value=fit(value, QUICK_VALUE), vcol=x0 + INNER - RIGHT_IN - QUICK_MARKS - GAP,
-                              absent=value in ABSENT))
-            y += QUICK_ROW
+    """Quick settings in the family (v9-spec 4): rows 24 apart in groups 8 px apart, 20 px of the panel above
+    and under them; the first page, or — after "more" — the second."""
+    y, items, r = FAM_PAD, [], 0
+    for group in (more_groups(s) if MORE[0] else quick_groups(s)):
+        for key, kind, sign, name, kw in group:
+            items.append(Item(key, kind, FAM_X, y, FAM_BAND_W, FAM_H, r, fam=True, glyph=sign, name=name, **kw))
+            y += ROW
             r += 1
-    y += PAD + BORDER
-    return Layout(items, (x0, x0), [], (INNER + 2 * (PAD + BORDER), y), [], [], marks)
+        y += FAM_GROUP
+    return Layout(items, (FAM_X, FAM_PAD), [], (FAM_W, y - FAM_GROUP - (ROW - FAM_H) + FAM_PAD), [], [], [])
 
 
 def layout_sound(s):
@@ -1681,6 +1745,7 @@ class Panel:
         if self.visible:
             self.close("switched")                    # (one panel or menu at a time)
         self.mode = self.what = mode
+        MORE[0] = False                               # (quick settings opens on its first page)
         self.lost = None
         self.visible = True
         # a new window, nothing remembered: no cursor, nothing hot until the pointer says
@@ -1901,7 +1966,13 @@ class Panel:
             self.close("chosen")
             return
         if self.mode == "quick":
-            if key in SWITCHES:
+            if key == "more":                         # (the second page, and back: the same panel, laid out anew)
+                MORE[0] = not MORE[0]
+                self.focus = None
+                self.relayout()
+                self.rehot()
+                self.ui.redraw()
+            elif key in SWITCHES:
                 self.ui.run(["kawa-quick", "--do", key], lambda rc, out: self.refresh())
             elif key == "sound":
                 self.open("sound")                    # (its own panel: the outputs, the inputs)
@@ -1997,6 +2068,8 @@ class Panel:
     def slider_x(item):
         """Where a meter's segments start (as drawn): right-aligned in its row, the last one's ink
         on the row's right inset."""
+        if item.fam:                                  # (the family's pips: their run ends on the controls' edge)
+            return FAM_END - (PIPS * PIP_PITCH - (PIP_PITCH - PIP_W))
         return item.x + item.w - RIGHT_IN - (BIG_SEGS if item.big else SEGS) * CELL + (CELL - SEG_W)
 
     def meter_at(self, item, x, held=False, y=0):
@@ -2004,6 +2077,10 @@ class Panel:
         them, meaning 0 — or after them, 100); held (a drag): anywhere, past an end that end.
         None: not there (its name: what the name does)."""
         off = x - self.slider_x(item)
+        if item.fam:                                  # (a pip and its air: a twelfth; before them 0, past them 100)
+            if not held and not -PIP_PITCH <= off < PIPS * PIP_PITCH + PIP_PITCH:
+                return None
+            return max(0, min(100, (int(off) // PIP_PITCH + 1) * 100 // PIPS)) if off >= 0 else 0
         segs = BIG_SEGS if item.big else SEGS
         if not held and (not (-CELL <= off < segs * CELL + CELL) or (item.big and y < item.y + ROW)):
             return None                               # (an instrument's name and number: not its meter)
@@ -3002,7 +3079,7 @@ def main(argv):
     fo.set_antialias(cairo.ANTIALIAS_NONE)
     fo.set_hint_style(cairo.HINT_STYLE_FULL)
     fo.set_hint_metrics(cairo.HINT_METRICS_ON)
-    font = Pango.FontDescription.from_string("Sumi UI, Sumi Icons")
+    font = Pango.FontDescription.from_string("Sumi Face")
     font.set_absolute_size(LINE * Pango.SCALE)
     font2 = font.copy()                           # (§2's display size: the same pixels, each a 2 × 2 block)
     font2.set_absolute_size(2 * LINE * Pango.SCALE)
@@ -3075,7 +3152,10 @@ def main(argv):
         lay = PangoCairo.create_layout(cr)
         PangoCairo.context_set_font_options(lay.get_context(), fo)
         lay.set_font_description(font)
-        lay.set_text(s, -1)
+        if all(c in FACE or ord(c) in SIGNS for c in s):
+            lay.set_text(s, -1)
+        else:                                     # (what the face lacks: each run in its own face at its own size)
+            lay.set_markup(face_runs(s), -1)
         return lay
 
     def text(cr, x, y, s, name, right=False, width=None, tail=False):
@@ -3640,6 +3720,8 @@ def main(argv):
         """An item: its fill and frame, its icon, name, value (look() says in which colours)."""
         focused = it.key == panel.focus
         lk = look(it, focused, it.key == panel.hot, it.key == panel.pressed)
+        if it.fam:
+            return fam_row(cr, it, focused, lk)
         if it.kind in ("row", "app", "meter"):
             if lk["fill"]:                        # (held down by the pointer: the ink goes to the strongest cream)
                 box(cr, it.x, it.y, it.w, it.h, lk["fill"])
@@ -3739,6 +3821,49 @@ def main(argv):
 
     # a seal tile's rim: which pixels the carving lost (each seal the same hand), x, y on its 64 × 64
     CHIPS = ((16, 0), (17, 0), (47, 1), (0, 25), (1, 42), (63, 14), (62, 46), (63, 47), (34, 63), (35, 62))
+
+    def fam_row(cr, it, focused, lk):
+        """A row of the family (v9-spec 4): under the cursor its band, the one pointer, its sign and label in the
+        selected ink; its sign centred on x 40, its label from x 56; at its right end its control — a level's
+        twelve pips, a switch, the way on (a small arrow) — and before a switch its words, quiet."""
+        if focused:
+            box(cr, it.x, it.y, it.w, it.h, "key")
+            for j in range(9):                    # (the pointer: 5 × 9, its tip right)
+                box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")
+        ty = it.y + 6
+        ink = lk["label"] if focused else "faint" if it.absent and it.kind != "meter" else "text"
+        sign = ic.get(it.glyph, "") if it.glyph else ""
+        if sign:
+            glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)
+        text(cr, FAM_LABEL, ty, it.name, ink)
+        right = FAM_END
+        if it.kind == "meter":
+            pct = percent(it.value)
+            if pct is None:                       # (no DDC/CI, no output: its words, quiet)
+                text(cr, right, ty, it.value, "faint", right=True)
+                return
+            sx, lit = Panel.slider_x(it), (PIPS * pct + 50) // 100 if pct else 0
+            for i in range(PIPS):
+                if i < lit:
+                    box(cr, sx + i * PIP_PITCH, ty, PIP_W, PIP_H, "muted" if it.muted else "text")
+                else:
+                    box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, "faint")
+            return
+        if it.more:                               # (the way on: a small arrow)
+            for j in range(5):
+                box(cr, right - 3, ty + 2 + j, min(j, 4 - j) + 1, 1, "muted")
+            return
+        if it.seal is not None:                   # (a switch: on, its knob filled at the right; off, hollow at the left, faint)
+            sx, col_ = right - SWITCH_W, "text" if it.seal else "faint"
+            frame(cr, sx, ty, SWITCH_W, SWITCH_H, col_)
+            kx = sx + SWITCH_W - 2 - KNOB if it.seal else sx + 2
+            if it.seal:
+                box(cr, kx, ty + 2, KNOB, KNOB, col_)
+            else:
+                frame(cr, kx, ty + 2, KNOB, KNOB, col_)
+            right = sx - CELL
+        if it.value:
+            text(cr, right, ty, it.value, "faint", right=True, width=right - FAM_LABEL - px_of(it.name) - CELL)
 
     def seal_tile(cr, it, focused):
         """A dialog's tile (§4): a square seal 64 px, its corners stepped. Inked under the cursor — the seal's
