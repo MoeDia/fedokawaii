@@ -339,6 +339,14 @@ for _m in dark light; do   # (the screensaver's whole-pixel pictures: it shows t
   retire ".local/share/fedokawaii/$_m/saver-flame.ppm" ''
   retire ".local/share/fedokawaii/$_m/saver-flame.png" ''   # (the old painting's torches: the saver is the lock LK-2 asleep, S114.11)
 done
+for _m in dark light; do   # (the lock LK-2's parts and its sleep: the lock is the night and the sun, design v9, 17 Nov 2026)
+  for _p in lock-flame0.png lock-flame1.png lock-glass.png lock-lamp.png lock-layout.png lock-marks.png lock-moon.png \
+      lock-pine0.png lock-pine1.png lock-pool0.png lock-pool1.png lock-says.png lock-stars.png lock-tanuki.png lock-tanuki.txt \
+      lock-walk.png saver-flame0.png saver-flame1.png saver-lids.png saver-moon.png saver-pine0.png saver-pine1.png \
+      saver-pool0.png saver-pool1.png saver-seal.png saver-stars.png; do
+    retire ".local/share/fedokawaii/$_m/$_p" ''
+  done
+done
 for OLD_THEME in dark light; do
   retire ".config/fedokawaii/themes/$OLD_THEME/fuzzel.ini" ''
   for OLD_PIC in stitch hem seam-end patch patch-beni patch-asagi clock washi; do

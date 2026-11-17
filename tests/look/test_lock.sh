@@ -70,7 +70,7 @@ sleep 0.3; called "^pw-play $XDG_RUNTIME_DIR/kawa-unlock.wav$"   # (the chime: 0
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
 case_ "the layout: every id gtklock reads present, none of its own words or keys shown — the scene is the module's"
-for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,tanuki.png,tanuki.txt,marks.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
+for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,typed.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
 for id in window-box info-box time-box clock-label date-label body-revealer body-grid input-label input-field \
           message-revealer message-scrolled-window message-box unlock-button error-label warning-label; do
   grep -q "id=\"$id\"" "$UI" && _ok || _no "the layout has no $id"
@@ -457,174 +457,137 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the scene (build-lk2.py → lock-scene.txt): the marks and the caret readable wherever they fall, ≥ 3 : 1 on every pixel under them; every anim strip (stars, flames) its frames' size and inside the picture; the line of words' rows on the painting, its own halo; gtklock's own line hidden only under the module"
+case_ "the scene (design v9, build-lock.py → lock-scene.txt): the screen's own pixels; the dark one ground alone (its stars are the module's), the light one ground and sun; every strip its frames' size and inside the picture; a key's mark ≥ 3 : 1 on the ground, in the accent with Caps Lock; the right one gathers in the lantern's box, or the sun's middle; what shakes holds the sun"
 for t in dark light; do
-  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
-import sys
+  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" "$t" <<'PY' 2>&1
+import pathlib, sys
 from PIL import Image
-d = sys.argv[1]
-img = Image.open(f"{d}/lock-scene.png").convert("RGB"); px = img.load()
-kv = {}
-for line in open(f"{d}/lock-scene.txt"):
-    w = line.split("#")[0].split()
-    if w: kv.setdefault(w[0], []).append(w[1:])
-def lum(c):
-    c = [v / 255 for v in c]; c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+d, mood = pathlib.Path(sys.argv[1]), sys.argv[2]
+w = {}
+for ln in (d / "lock-scene.txt").read_text().splitlines():
+    ln = ln.split("#")[0].split()
+    if ln:
+        w.setdefault(ln[0], []).append(ln[1:])
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 def ratio(a, b):
-    a, b = sorted((lum(a), lum(b)), reverse=True); return (a + 0.05) / (b + 0.05)
-hexc = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-x0, y0, pitch, n = map(int, kv["row"][0]); arms = hexc(kv["mark"][0][0]); caret = hexc(kv["caret"][0][0])
-w, h = map(int, kv["size"][0])
-assert (w, h) == img.size, f"size {w}x{h}, the picture {img.size}"
-worst = min(ratio(arms, px[x0 + pitch * i + dx, y0 + dy]) for i in range(n) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-worst = min(worst, min(ratio(caret, px[x0 + pitch * n, y0 + dy]) for dy in range(-1, 2)))
-print(f"marks {worst:.1f}" if worst >= 3 else f"UNDER {worst:.2f}")
-for name, *v in kv["anim"]:
-    ax, ay, aw, ah, an, ms = map(int, v)
-    strip = Image.open(f"{d}/lock-{name}.png")
-    assert strip.size == (aw * an, ah), f"{name} {strip.size}, not {an} frames of {aw}x{ah}"
-    assert 0 <= ax and ax + aw <= w and 0 <= ay and ay + ah <= h and ms > 0, f"{name} at {ax},{ay} outside"
-print(len(kv["anim"]), "anims inside")
-# the line of words (what PAM says) is centred in its rows, low on the painting: a painting has no flat
-# field, so the words carry their own halo (gtklock.css: window.kawa #error-label, text-shadow)
-wy0, wy1 = map(int, kv["words"][0])
-assert 0 <= wy0 <= wy1 < h and wy1 - wy0 >= 4, f"words {wy0} {wy1}"
-css = open(f"{d}/../../../../.config/fedokawaii/themes/{d.rstrip('/').rsplit('/', 1)[1]}/gtklock.css").read()
-rule = [l for l in css.splitlines() if l.startswith("window.kawa #error-label")]
-print("words clear" if rule and "text-shadow" in rule[0] else "words CROSSED: no halo in gtklock.css")
+    a, b = sorted((lum(a), lum(b)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+hexof = lambda p: "%02x%02x%02x" % p[:3]
+W, H = map(int, w["size"][0])
+assert (W, H) == (1920, 1080), "not the screen's pixels"
+scene = Image.open(d / "lock-scene.png").convert("RGB")
+assert scene.size == (W, H)
+ground = w["ground"][0][0]
+cols = {hexof(c) for _, c in scene.getcolors(1 << 20)}
+assert hexof(scene.getpixel((0, 0))) == ground
+assert w["shake"] == [["6", "80"]], "the shake is not one lantern's pixel, 80 ms a side"
+y0, y1 = map(int, w["words"][0]); assert 0 <= y0 <= y1 < H
+tw, th, tn, tmin, tapart = map(int, w["typed"][0][:5])
+strip = Image.open(d / "lock-typed.png").convert("RGBA")
+assert strip.size == (tw * tn, th), f"lock-typed.png is {strip.size}"
+inks = {hexof(c) for _, c in strip.getcolors(1 << 16) if c[3]}
+assert len(inks) == 1, f"a mark of {len(inks)} inks"
+assert {c[3] for _, c in strip.getcolors(1 << 16)} <= {0, 255}, "a mark's pixel half see-through"
+ink = inks.pop()
+assert ratio(ink, ground) >= 3, f"a mark {ratio(ink, ground):.2f} : 1 on the ground"
+caps = w["caps"][0][0]
+assert caps != ink and ratio(caps, ground) >= 3, f"Caps Lock's ink {ratio(caps, ground):.2f} : 1"
+assert (tmin, tapart) == (210, 150), "a mark's distances are not the design's"
+gx, gy, gms = map(int, w["gather"][0]); assert gms == 500
+if mood == "dark":
+    assert cols == {ground}, "the night's picture holds more than its ground"
+    assert w["sky"][0][:2] == ["54", "230"], "the stars' number or the clear middle"
+    name, ax, ay, aw, ah, an, ams = w["anim"][0]; ax, ay, aw, ah, an = map(int, (ax, ay, aw, ah, an))
+    lant = Image.open(d / f"lock-{name}.png")
+    assert lant.size == (aw * an, ah) and ax >= 0 and ay >= 0 and ax + aw <= W and ay + ah <= H
+    assert ax + aw / 2 == W / 2, "the lantern is not on the screen's middle"
+    assert ay + (ah - 6) / 2 + 3 == H / 2, "…nor, between its two heights, on its middle row"
+    ox, oy, ow, oh, on, oms, oat = map(int, w["opens"][0])
+    assert Image.open(d / "lock-opens.png").size == (ow * on, oh) and oat == gms and on * oms == 200
+    assert ax <= ox and ox + ow <= ax + aw and ay <= oy and oy + oh <= ay + ah, "the fill is not in the lantern"
+    assert ox <= gx < ox + ow and oy <= gy < oy + oh, "the stars do not gather in the light box"
+    assert int(w["typed"][0][5]) == 300, "the flash is not 0.3 s"
+    assert "plate" not in w
+    # no disc of light, nothing round it (S171.4): frame 0's corners are clear
+    f0 = lant.convert("RGBA").crop((0, 0, aw, ah))
+    assert all(f0.getpixel(p)[3] == 0 for p in ((0, 0), (aw - 1, 0), (0, ah - 1), (aw - 1, ah - 1)))
+else:
+    assert len(cols) == 2, f"the day's picture holds {len(cols)} colours"
+    sun = (cols - {ground}).pop()
+    xs = [x for x in range(W) if hexof(scene.getpixel((x, H // 2))) == sun]
+    ys = [y for y in range(H) if hexof(scene.getpixel((W // 2, y))) == sun]
+    assert (xs[0], xs[-1], ys[0], ys[-1]) == (W // 2 - 78, W // 2 + 77, H // 2 - 78, H // 2 + 77), "the sun is not 78 px round the middle"
+    assert (gx, gy) == (W // 2, H // 2), "the birds do not gather in the sun"
+    cx, cy, cr = map(int, w["plate"][0]); assert (cx, cy) == (W // 2, H // 2) and cr == 78 + 6, "what shakes does not hold the sun"
+    assert "sky" not in w and "anim" not in w and "opens" not in w
+    assert w["typed"][0][5:] == ["0", "400"], "a bird's wings: no flash, a beat of 400 ms"
+    assert caps == sun
+print("scene ok")
 PY
 )
-  has "$out" "marks " "$t: $out"; lacks "$out" "UNDER" "$t"
-  has "$out" " anims inside" "$t: $out"
-  has "$out" "words clear" "$t: $out"
-  css=$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css
-  grep -q '^window.kawa #input-field {' "$css" && _ok || _no "$t: gtklock's line not hidden under the module"
-  grep -q '^#input-field {' "$css" && _ok || _no "$t: without the module the line has no look of its own"
-  grep -q 'transition: none;' "$css" && _ok || _no "$t: a transition could ease gtklock's line in for frames"
+  eq "$out" "scene ok" "$t"
 done
-case_ "no gate (LK-2, build-lk2.py): a plate of no size, no gate strip shipped; the row of marks inside the Game Boy screen (160 × 144 at 160,63)"
-for t in dark light; do
-  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
-import os, sys
-d = sys.argv[1]
-kv = {}
-for line in open(f"{d}/lock-scene.txt"):
-    w = line.split("#")[0].split()
-    if w: kv.setdefault(w[0], []).append(w[1:])
-assert "gate" not in kv and kv["plate"][0][2] == "0", "a gate in the scene"
-assert not os.path.exists(f"{d}/lock-gate.png"), "the old gate strip still shipped"
-rx, ry, pitch, rn = map(int, kv["row"][0])
-assert 160 <= rx - 1 and rx + pitch * rn + 1 <= 320 and 63 <= ry - 1 and ry + 1 < 207, "the row outside the Game Boy screen"
-print("no gate ok")
-PY
-)
-  eq "$out" "no gate ok" "$t"
-done
-case_ "his line as states (LK-2, lock-says.png): who, Caps Lock, wrong, right; the first is the scene's own line pixel for pixel, each one ground and one ink, inside the Game Boy's box"
-for t in dark light; do
-  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
+
+case_ "the night's rules (kawa-lockmod on the shipped scenes): both load; a key's mark lands ≥ 210 px from the middle, ≥ 150 px from the others, 48 px inside the screen, over 500 skies of 14 keys; 200 keys are 96 marks, a delete takes the last; the stars 54, none within 230 px of the middle, and the saver's picture has every one where the module puts it"
+if command -v cc >/dev/null && pkg-config --exists gtk+-3.0 2>/dev/null; then
+  cat >"$TMP/night.c" <<'EOF'
+#include "kawa-lockmod.c"
+#include <stdio.h>
+#include <math.h>
+int main(int argc, char **argv) {
+	(void)argc;
+	if (!scene_load(argv[1])) { puts("no scene"); return 1; }
+	double dmin = 1e9, amin = 1e9; int bad = 0;
+	for (int r = 0; r < 500; r++) {
+		ntyped = 0; typed_sync(14);
+		bad += ntyped != 14;
+		for (int i = 0; i < ntyped; i++) {
+			dmin = fmin(dmin, hypot(typed[i].x + S.tw / 2 - S.w / 2, typed[i].y + S.th / 2 - S.h / 2));
+			for (int j = 0; j < i; j++) amin = fmin(amin, hypot(typed[i].x - typed[j].x, typed[i].y - typed[j].y));
+			bad += typed[i].x < 48 || typed[i].y < 48 || typed[i].x + S.tw > S.w - 48 || typed[i].y + S.th > S.h - 48;
+		}
+	}
+	ntyped = 0; typed_sync(200); int many = ntyped;
+	typed_sync(3);
+	double smin = 1e9;
+	for (int i = 0; i < S.sky_n; i++) smin = fmin(smin, hypot(star[i].x - S.w / 2, star[i].y - S.h / 2));
+	printf("%d %d %d %d %d %d %d\n", dmin >= S.tmin, amin >= S.tapart, bad, many, ntyped, S.sky_n, S.sky_n ? smin >= S.sky_clear : 1);
+	for (int i = 0; i < S.sky_n; i++) printf("star %d %d %d %d\n", star[i].x, star[i].y, star[i].s, star[i].hi);
+	return 0;
+}
+EOF
+  # shellcheck disable=SC2046  # (pkg-config's words)
+  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/night" "$TMP/night.c" $(pkg-config --libs gtk+-3.0) -lm 2>"$TMP/cc.log"; then
+    eq "$("$TMP/night" "$REPO/configs/home/.local/share/fedokawaii/dark" | head -n 1)" "1 1 0 96 3 54 1" "dark"
+    eq "$("$TMP/night" "$REPO/configs/home/.local/share/fedokawaii/light" | head -n 1)" "1 1 0 96 3 0 1" "light"
+    "$TMP/night" "$REPO/configs/home/.local/share/fedokawaii/dark" | python3 -I -c '
 import sys
-import numpy as np
 from PIL import Image
-d = sys.argv[1]
-kv = {}
-for line in open(f"{d}/lock-scene.txt"):
-    w = line.split("#")[0].split()
-    if w: kv.setdefault(w[0], []).append(w[1:])
-x, y, w, h, n = map(int, kv["says"][0])
-assert n == 4, f"{n} lines, not 4"
-st = np.asarray(Image.open(f"{d}/lock-says.png").convert("RGB"))
-sc = np.asarray(Image.open(f"{d}/lock-scene.png").convert("RGB"))
-assert st.shape == (h, w * n, 3), f"the strip is {st.shape}"
-assert 160 < x and x + w < 320 and 63 < y and y + h < 207, "the line outside the Game Boy screen"
-assert (st[:, :w] == sc[y:y + h, x:x + w]).all(), "line 0 is not the scene's own"
-for i in range(n):
-    f = st[:, i * w:(i + 1) * w].reshape(-1, 3)
-    inks = {tuple(c) for c in f}
-    assert len(inks) == 2, f"line {i}: {len(inks)} inks"
-    assert (f[[0, -1]] == f[0]).all() and (st[[0, -1], i * w:(i + 1) * w] == f[0]).all(), f"line {i} touches its frame's edge"
-print("says ok")
-PY
-)
-  eq "$out" "says ok" "$t"
-done
-case_ "the way in (LK-2, lock-opens.png, lock-walk.png): the doors shut at frame 0 as the scene has them, a pixel more open each; the walk's view is the open doors' last frame, beyond it above, all in the Game Boy screen"
-for t in dark light; do
-  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
-import sys
-import numpy as np
-from PIL import Image
-d = sys.argv[1]
-kv = {}
-for line in open(f"{d}/lock-scene.txt"):
-    w = line.split("#")[0].split()
-    if w: kv.setdefault(w[0], []).append(w[1:])
-x, y, w, h, n, ms, at = map(int, kv["opens"][0])
-kx, ky, kw, kh, kd, kat, kms, kst = map(int, kv["walk"][0])
-assert (ms, at, kd, kat, kms, kst) == (30, 300, 130, 1000, 600, 100), "not lk2-parts' times (30 ms a pixel from 0.3 s; 130 px in 0.6 s from 1.0 s, a step 100 ms)"
-op = np.asarray(Image.open(f"{d}/lock-opens.png").convert("RGB"))
-wk = np.asarray(Image.open(f"{d}/lock-walk.png").convert("RGB"))
-sc = np.asarray(Image.open(f"{d}/lock-scene.png").convert("RGB"))
-assert op.shape == (h, w * n, 3) and wk.shape == (kh + kd, kw, 3), f"strips {op.shape} {wk.shape}"
-assert (kx, ky, kw, kh) == (160, 63, 160, 144), "the walk is not the Game Boy screen"
-assert 160 <= x and x + w <= 320 and 63 <= y and y + h <= 207, "the doors outside the Game Boy screen"
-assert (op[:, :w] == sc[y:y + h, x:x + w]).all(), "frame 0 is not the scene's shut doors"
-for i in range(1, n):
-    assert (op[:, i * w:(i + 1) * w] != op[:, (i - 1) * w:i * w]).any(), f"frame {i} the same as {i - 1}"
-assert (wk[kd + y - ky:kd + y - ky + h, x - kx:x - kx + w] == op[:, -w:]).all(), "the walk's doors are not the last frame's"
-assert len({tuple(c) for c in wk.reshape(-1, 3)}) <= 4, "more than the Game Boy's 4 shades"
-print("way ok")
-PY
-)
-  eq "$out" "way ok" "$t"
-done
-case_ "the Game Boy's 4 shades (LK-2): the screen exactly 4 colours, the frame only those + the case (ground) + the bezel and its frame inks (s79a: sheen, lit, shade, drop), the wallpaper the case softly lifted (s85b); every strip only the screen's 4, each pixel opaque or clear; the glass the lightest and darkest shade, faint; the label 2 inks"
-for t in dark light; do
-  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" <<'PY' 2>&1
-import pathlib, sys
-import numpy as np
-from PIL import Image
-d = pathlib.Path(sys.argv[1])
-kv = {}
-for line in open(d / "lock-scene.txt"):
-    w = line.split("#")[0].split()
-    if w: kv.setdefault(w[0], []).append(w[1:])
-cols = lambda a: {tuple(c) for c in a.reshape(-1, a.shape[-1]).tolist()}
-sc = np.asarray(Image.open(d / "lock-scene.png").convert("RGB"))
-shades = cols(sc[63:207, 160:320])
-assert len(shades) == 4, f"the screen has {len(shades)} colours"
-case = tuple(int(kv["ground"][0][0][i:i + 2], 16) for i in (0, 2, 4))
-box = np.zeros(sc.shape[:2], bool); box[47:47 + 176 + 6, 140:340] = True   # the bezel and its drop
-rest = cols(sc[box]) - cols(sc[~box]) - shades - {case}   # (the wallpaper shows in its round corner and the drop's dither)
-assert case not in shades and 2 <= len(rest) <= 9, f"the frame: {len(rest)} colours besides the case (the bezel, its inks not among the shades)"
-w = sc[~box].astype(float) / 255   # s85b: the wallpaper, the case lifted by a soft vignette and a grain under 2 %
-lin = np.where(w <= .04045, w / 12.92, ((w + .055) / 1.055) ** 2.4)
-L = np.cbrt(lin @ np.array([[.4122, .5363, .0514], [.2119, .6807, .1074], [.0883, .2817, .6300]]).T) @ np.array([.2105, .7936, -.0041])
-c0 = np.array(case, float) / 255; c0 = np.where(c0 <= .04045, c0 / 12.92, ((c0 + .055) / 1.055) ** 2.4)
-L0 = np.cbrt(np.array([[.4122, .5363, .0514], [.2119, .6807, .1074], [.0883, .2817, .6300]]) @ c0) @ np.array([.2105, .7936, -.0041])
-assert np.percentile(L, 99.5) - np.percentile(L, .5) < .03 and abs(L.mean() - L0) < .015, "the wallpaper: not the case, softly lifted"
-assert abs(L[:2000].mean() - L0) < .006, "the wallpaper's edge is not the case (the lock's own fill beyond it)"
-g = np.asarray(Image.open(d / "lock-glass.png").convert("RGBA"))
-assert g.shape == (144 * 4, 160 * 4, 4) and kv["glass"] == [["160", "63", "160", "144"]], "the glass is not the screen at 4 ×"
-assert 0 < g[..., 3].max() <= 90 and cols(g[g[..., 3] > 0][:, :3]) <= shades, "the glass: not faint, or not the shades"
-lay = np.asarray(Image.open(d / "lock-layout.png").convert("RGB"))
-assert lay.shape == (5, 16, 3) and len(cols(lay)) == 2 and (lay[:, :8] != lay[:, 8:]).any(), "the label: not EN and ع in 2 inks"
-lamp = np.asarray(Image.open(d / "lock-lamp.png").convert("RGBA"))
-assert lamp.shape == (17, 51, 4) and (lamp[..., 3] == 255).all() and kv["lamp"] == [["141", "73", "17", "17"]], "the power lamp: not three opaque 17 x 17 cells at the margin"
-assert len({tuple(lamp[8, 8 + 17 * i, :3]) for i in range(3)}) == 3 and lamp[8, 8, 0] > lamp[8, 8, 1] * 2, "the lamp: steady, dim, bright not three reds"
-for f in sorted(d.glob("lock-*.png")):
-    if f.name in ("lock-scene.png", "lock-map-shiro.png", "lock-glass.png", "lock-layout.png", "lock-lamp.png"): continue
-    a = np.asarray(Image.open(f).convert("RGBA"))
-    assert set(np.unique(a[..., 3]).tolist()) <= {0, 255}, f"{f.name}: a pixel half see-through"
-    seen = cols(a[a[..., 3] == 255][:, :3])
-    assert seen <= shades, f"{f.name}: {len(seen - shades)} colours outside the 4"
-print("shades ok")
-PY
-)
-  eq "$out" "shades ok" "$t"
-done
+im = Image.open(sys.argv[1]).convert("RGB")
+ink = {0: (0x42, 0x3b, 0x32), 1: (0x68, 0x5e, 0x4e)}
+n = 0
+for ln in sys.stdin:
+    f = ln.split()
+    if f[0] != "star": continue
+    x, y, s, hi = map(int, f[1:]); n += 1
+    assert all(im.getpixel((x + i, y + j)) == ink[hi] for i in range(s) for j in range(s)), f"star {n} at {x},{y}"
+print(n)' "$REPO/configs/home/.local/share/fedokawaii/dark/saver-wall.png" >"$TMP/stars" 2>&1
+    eq "$(cat "$TMP/stars")" 54 "the saver's stars"
+  else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
+else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
+case_ "the module's night (kawa-lockmod.c): the scene's words read; wrong: the marks fall for 400 ms and the middle shakes; right: they gather, the strips held, then the fill, on the application's shutdown; nothing of it fades (no alpha but 1)"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
+for v in 'sscanf(line, "sky %d %d %15s %15s"' 'sscanf(line, "typed %d %d %d %d %d %d %d"' 'sscanf(line, "gather %d %d %d"' 'sscanf(line, "shake %d %d"' \
+    '#define FALL_US (400 * 1000)' 'dx = fall < S.shake_ms * 1000 ? -S.shake : fall < 2 * S.shake_ms * 1000 ? S.shake : 0;' \
+    'if (S.typed && !sam_trying)' 'memcpy(fell, typed, sizeof fell);' 'if (S.typed && sam_trying && !asleep) {' \
+    'int f = S.typed && way_t0 ? 0 : (int)(ms / an->ms % an->n);' 'if (S.sam || S.typed)' 'guint r = 0x9E3779B9u;'; do
+  grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
+done
+f=$(sed -n '/^static void typed_paint/,/^}/p' "$m")
+lacks "$f" "paint_with_alpha" "a mark drawn see-through"; lacks "$f" "rgba" "a mark's ink see-through"
 grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
 grep -q 'sscanf(line, "walk %d %d %d %d %d %d %d %d"' "$m" && grep -q 't < S.kms && f < 0.3 ? MIN(k + 1, S.kd) : k;' "$m" && grep -q 'g_timeout_add(1000 / 60, way_tick, NULL);' "$m" && _ok || _no "the module never walks through the gate"
 grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");' "$m" && _ok || _no "the module does not mark its windows"

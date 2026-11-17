@@ -196,15 +196,14 @@ case_ "the lock's twin: its own scene (LK-2 by build-lk2.py, greet-*, both moods
 eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" scene "$REPO/configs/setup/greeter")" \
   "dark 480 270 17 1 0 480 (4.0, 0, 0) (2.8444444444444446, 0, 0) (2.6666666666666665, 0, 40) 11 4 592 21 130 8
 light 480 270 17 1 0 480 (4.0, 0, 0) (2.8444444444444446, 0, 0) (2.6666666666666665, 0, 40) 11 4 592 21 130 4"
-case_ "…the greeter's set is the lock's but for his lines (build-lk2.py: GREET_SAYS)"
+case_ "…the greeter's set is still LK-2's own, whole (build-lk2.py; the lock itself is design v9's since 17 Nov 2026: the login takes its scene in its own row); his lines are the login's (GREET_SAYS)"
 for t in dark light; do
-  for f in "$REPO/configs/home/.local/share/fedokawaii/$t/"lock-*; do
-    n=${f##*/lock-}; [[ $n == map-shiro.png ]] && continue
-    case $n in scene.png|says.png|scene.txt) [[ -s $REPO/configs/setup/greeter/$t/greet-$n ]] && _ok || _no "$t: no greet-$n" ;;
-      *) cmp -s "$f" "$REPO/configs/setup/greeter/$t/greet-$n" && _ok || _no "$t: greet-$n is not lock-$n" ;; esac
+  for n in scene.png scene.txt says.png tanuki.png tanuki.txt marks.png opens.png walk.png glass.png layout.png lamp.png; do
+    [[ -s $REPO/configs/setup/greeter/$t/greet-$n ]] && _ok || _no "$t: no greet-$n"
   done
-  eq "$(sed 's/greet-/lock-/g' "$REPO/configs/setup/greeter/$t/greet-scene.txt")" "$(cat "$REPO/configs/home/.local/share/fedokawaii/$t/lock-scene.txt")" "$t: the scene's words differ from the lock's"
-  cmp -s "$REPO/configs/setup/greeter/$t/greet-says.png" "$REPO/configs/home/.local/share/fedokawaii/$t/lock-says.png" && _no "$t: his lines are the lock's" || _ok
+  for f in $(sed -n 's/^anim \([^ ]*\) .*/\1/p' "$REPO/configs/setup/greeter/$t/greet-scene.txt"); do
+    [[ -s $REPO/configs/setup/greeter/$t/greet-$f.png ]] && _ok || _no "$t: no greet-$f.png"
+  done
 done
 grep -qF 'GREET_SAYS = ("Ah, you are back!", "Whoa, CAPS LOCK!", "Hmm... not you.", "Come in, come in!")' "$REPO/tools/build-lk2.py" && _ok || _no "the login's lines changed"
 case_ "the tanuki (kawa-lockmod's twin): the first key starts him, then five reactions in turn, a delete, never a delete while greetd has the password; his line: Caps, a wrong one until the next key, the right one; the way in ends with the doors open and the view walked"

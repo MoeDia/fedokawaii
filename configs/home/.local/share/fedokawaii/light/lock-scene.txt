@@ -1,21 +1,9 @@
-# lock-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p
-size 480 270
-ground e8e3c2
-plate 240 123 0   # (no gate strip: a plate of no size)
-marks 8 8 1   # lock-marks.png: a heart
-row 175 193 8 17
-mark 122625 122625 122625
-caps b6a175
-caret 122625
-words 227 241
-tanuki 266 120
-says 166 168 148 18 4   # lock-says.png: who, caps, wrong, right
-opens 220 105 40 50 21 30 300   # lock-opens.png: the right one's doors
-walk 160 63 160 144 130 1000 600 100   # lock-walk.png: and the view through them
-glass 160 63 160 144   # lock-glass.png: over the screen, 4 × (the dot matrix, the recess, the band)
-lamp 141 73 17 17   # lock-lamp.png: steady, dim (wrong), bright (right)
-layout 160 212 8 5   # lock-layout.png: EN, ع (the keyboard's direction, live)
-anim pine0 160 93 20 48 10 190
-anim pine1 301 93 19 48 10 230
-anim flame0 177 146 3 2 4 140
-anim flame1 300 146 3 2 4 170
+# lock-scene.txt — for kawa-lockmod: tools/build-lock.py wrote it (design v9: v9-spec 6); in the screen's pixels.
+size 1920 1080
+ground f0ead6
+words 1000 1040   # (what the system says on the way: one line, low)
+shake 6 80   # the wrong one: the middle left, then right, once
+caps ce481e   # a key's mark while Caps Lock is on: the accent
+typed 18 8 2 210 150 0 400   # lock-typed.png: a key's bird, its two wing beats (400 ms a beat); from the middle, from the others
+gather 960 540 500   # the right one: the birds fly into the sun
+plate 960 540 84   # what shakes: the sun's disc

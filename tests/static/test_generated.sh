@@ -77,15 +77,24 @@ for t in build-ink; do
   (cd "$REPO" && python3 -B "tools/$t.py") >"$TMP/log" 2>&1 && _no "$t.py ran with no folder" || has "$(cat "$TMP/log")" "required"
 done
 
-case_ "build-lk2.py on a copy: the lock LK-2 (scene, tanuki, marks, strips), byte for byte; both have every reaction"
+case_ "build-lk2.py on a copy: the login's twin of the lock LK-2 (scene, tanuki, marks, strips), byte for byte; both have every reaction; it writes no lock any more"
 copy
 (cd "$G" && python3 -B tools/build-lk2.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
 for m in dark light; do
   for s in idle start ready key0 key1 key2 key3 key4 delete right wrong; do
-    has "$(cat "$REPO/configs/home/.local/share/fedokawaii/$m/lock-tanuki.txt")" "$s "
+    has "$(cat "$REPO/configs/setup/greeter/$m/greet-tanuki.txt")" "$s "
   done
+  [[ ! -e $G/configs/home/.local/share/fedokawaii/$m/lock-tanuki.png ]] && _ok || _no "$m: it wrote the old lock"
 done
+
+case_ "build-lock.py on a copy: the lock of design v9 and its sleep (the night, the lantern, a key's star or bird, the sun; saver-wall, the ember), byte for byte; nothing of LK-2 or its sleep left in the tree"
+copy
+(cd "$G" && python3 -B tools/build-lock.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
+same
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-lantern.png dark/lock-map-shiro.png dark/lock-opens.png dark/lock-scene.png dark/lock-scene.txt dark/lock-typed.png dark/saver-ember.png dark/saver-scene.txt dark/saver-wall.png"
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-scene.png light/lock-scene.txt light/lock-typed.png light/saver-scene.txt light/saver-wall.png"
+[[ ! -e $REPO/tools/build-saver.py ]] && _ok || _no "build-saver.py is back"
 
 case_ "build-art.py on a copy: the lock's and the boot's pictures, gtklock's words, byte for byte"
 copy

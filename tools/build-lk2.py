@@ -2,15 +2,14 @@
 """tools/build-lk2.py — the lock LK-2 "dmg" (r28 sa31, his pick S35) as kawa-lockmod's parts, at the
 Game Boy's own pixels: a 480 × 270 scene the module shows at 4× on 1080p (pixel for pixel), the Game Boy
 screen 160 × 144 in its middle, nothing else on the screen (no clock, date or power: S35, "Focus").
-    build-lk2.py [OUT]          OUT/dark, OUT/light (OUT: configs/home/.local/share/fedokawaii, the shipped lock): lock-scene.png/.txt, lock-NAME.png strips,
-                                lock-tanuki.png/.txt (the tanuki), lock-marks.png (a heart a key),
-                                lock-glass.png (the glass, 4 ×), lock-layout.png (EN, ع: s79a),
-                                lock-says.png (his lines), lock-opens.png (the gate sliding open), lock-walk.png (the
+Since 17 Nov 2026 the lock itself is design v9's night and sun (tools/build-lock.py): what is left of LK-2 is the
+login's twin (kawa-greet), until the login takes the lock's scene too.
+    build-lk2.py [GREET]        GREET/dark, GREET/light (GREET: configs/setup/greeter): greet-scene.png/.txt,
+                                greet-NAME.png strips, greet-tanuki.png/.txt (the tanuki), greet-marks.png (a heart a
+                                key), greet-glass.png (the glass, 4 ×), greet-layout.png (EN, ع: s79a), greet-says.png
+                                (his lines, GREET_SAYS), greet-opens.png (the gate sliding open), greet-walk.png (the
                                 view walking through, the open gate and what lies beyond it above)
-                                and GREET/dark, GREET/light (GREET: configs/setup/greeter, or OUT when OUT is given):
-                                the login's twin (kawa-greet), the same parts as greet-NAME, his own lines (GREET_SAYS)
-    build-lk2.py [OUT [GREET]]  the same, GREET named
-    build-lk2.py OUT --look     and OUT/MOOD-look.png: every part at its first frame, 4× (to look at)
+    build-lk2.py GREET --look   and GREET/MOOD-look.png: every part at its first frame, 4× (to look at)
 Drawing from tools/lk2-parts.py (the option he picked), the scene re-centred; the colours the theme's own
 (S41, "fits the theme colors perfectly"): the four shades, the case and the bezel are tokens of
 tools/wada-palette.py (TOKENS below), the shades lightest to darkest, a step of 0.18-0.27 in OKLab L each."""
@@ -540,11 +539,9 @@ class Lock(lk.Dmg):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     top = pathlib.Path(__file__).resolve().parent.parent
-    out = pathlib.Path(args[0]) if args else top / "configs/home/.local/share/fedokawaii"
-    greet = pathlib.Path(args[1]) if len(args) > 1 else out if args else top / "configs/setup/greeter"
+    greet = pathlib.Path(args[0]) if args else top / "configs/setup/greeter"
     for mood in ("dark", "light"):
-        Lock(mood).write(out / mood, "--look" in sys.argv)
-        Lock(mood).write(greet / mood, pre="greet", says=GREET_SAYS)   # (the login's twin: its own lines)
+        Lock(mood).write(greet / mood, "--look" in sys.argv, pre="greet", says=GREET_SAYS)   # (the login: its own lines)
 
 
 if __name__ == "__main__":
