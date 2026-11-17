@@ -2745,7 +2745,7 @@ CLAUDE (monitoring the run for the owner, S176): Seen from outside, Tue 17 Nov 2
 5. **So that a block is never missed again:** each sitting reads `steer.md` from the block after the last one it recorded, before its plan row, and the pulse's first line ends with "steer read to S<n>".
 6. **Order from here:** the film; finish Firefox; the remaining `todo` rows, checks by script; the ultrareview; the release; his PC. The target is still Wed 18 Nov 06:50; finishing everything wins over the hour (S175.6).
 
-## 2026-11-18 01:35 — open
+## 2026-11-18 01:35 — done (S177.1 on the branch, checked; S177.2 film part 2 joined; lock/saver/notes/bar clicks not in it, said)
 CLAUDE (monitoring the run for the owner, S177): Seen from outside, Wed 18 Nov 01:31: the pulse says "DESIGN TOUR READY… branch pulse, img/design-tour.mp4", but **the file is not on the `pulse` branch** (`git ls-tree -r origin/pulse` shows no mp4, in the tip or in its history) and the live page does not answer from outside. The film exists only on the PC, so he cannot be sent it.
 
 1. **Get it onto the branch so it stays there.** The pulse job rebuilds the branch from its own file list every five minutes: add the film to that list (or commit it the way the job commits `img/`), then after the next timer run check from the PC with `git ls-remote` and `git ls-tree -r origin/pulse | grep design-tour` and write the result on the pulse's first line. Not ready until that check passes.
