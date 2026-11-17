@@ -156,8 +156,8 @@ __kawa_layout() {
   ((__kawa_ok)) || code=$__kawa_rc
   __kawa_w "$place"; pw=$__w; __kawa_w "$br"; bw=$__w
   ((bw)) && bw=$((bw + 1)); cw=${#code}; ((cw)) && cw=$((cw + 1))
-  if ((pw + bw + cw + 2 > c && bw)); then br='' bw=0; fi
-  while ((pw + cw + 2 > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
+  if ((pw + bw + cw + 3 > c && bw)); then br='' bw=0; fi   # (+ 3: the space, the sign, the space after it)
+  while ((pw + cw + 3 > c && ${#place} > 1)); do place=${place:0:-1}; __kawa_w "$place"; pw=$__w; done
   __kawa_line="$__c_m$place"
   [[ -n $br ]] && __kawa_line+=" $__c_f$br"
   [[ -n $code ]] && __kawa_line+=" $__c_a$code"
