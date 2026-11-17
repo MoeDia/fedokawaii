@@ -639,6 +639,100 @@ TODOLUA
   has "$out" "typing on the notes, tab turns it: todo.md, the notes keep no tab: true" "(the notes open typing: a tab there turns the page, never goes into the text)"
   case_ "...saved as you go, an item left empty tidied away as the window goes"
   eq "$(cat "$HOME/notes/todo.md")" $'[ ] tea\n[ ] ou\n[x] call the bank!'
+
+  # the left column (the design he approved, v9-spec 5): the notes numbered beside the page
+  column_steps() {   # column_steps — the steps, one line of what each shows
+    cat >"$TMP/column.lua" <<'COLUMNLUA'
+local function out(s) io.stdout:write(s .. "\n") end
+local function keys(k) vim.api.nvim_feedkeys(vim.keycode(k), "tx", false) end
+local function col()
+  for _, w in ipairs(vim.api.nvim_list_wins()) do
+    local c = vim.api.nvim_win_get_config(w)
+    if c.zindex == 45 then return w, c end
+  end
+end
+local function rows()                         -- the column's rows that hold something, the line taken off
+  local w = col()
+  if not w then return "none" end
+  local t = {}
+  for _, l in ipairs(vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, -1, false)) do
+    local s = l:gsub("│", ""):gsub("%s+$", "")
+    if s ~= "" then t[#t + 1] = s end
+  end
+  return table.concat(t, "|")
+end
+local function band()                         -- the name on the band
+  local w = col()
+  if not w then return "none" end
+  local b = vim.api.nvim_win_get_buf(w)
+  for _, x in ipairs(vim.api.nvim_buf_get_extmarks(b, -1, 0, -1, { details = true })) do
+    if x[4].hl_group == "KawaBandName" then return vim.api.nvim_buf_get_text(b, x[2], x[3], x[2], x[4].end_col, {})[1] end
+  end
+  return "nothing"
+end
+local function name() return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t") end
+local function answer(a) vim.fn.input = function() return a end end
+kawa_notes_shown()
+out("list: " .. rows())
+local w, c = col()
+out(("place: %d %d %d %d of %d %d"):format(c.row, c.col, c.width, c.height, vim.o.columns, vim.o.lines))
+local every = {}
+for _, l in ipairs(vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, -1, false)) do every[vim.fn.strdisplaywidth(l) .. (l:match("│$") and "" or " no line")] = true end
+out("every row: " .. table.concat(vim.tbl_keys(every), ","))
+out("band: " .. band())
+local round = {}
+for _ = 1, 5 do keys("<Tab>"); round[#round + 1] = name() .. ">" .. band() end
+out("tab: " .. table.concat(round, " "))
+keys("<S-Tab>"); out("shift+tab: " .. name() .. ">" .. band())
+keys("<S-Tab>"); keys("<S-Tab>"); keys("<S-Tab>"); out("back to the to-do: " .. name() .. " " .. vim.o.tabline:match("KawaHead#([^%%]*)"))
+keys("<S-Tab>"); out("and the notes: " .. name() .. " " .. vim.o.tabline:match("KawaHead#([^%%]*)"))
+answer("trips/2027.md"); kawa_notes_new(); keys("ipack the tent<Esc>")
+out("new: " .. name() .. ">" .. band() .. " " .. rows())
+answer("ideas"); kawa_notes_new(); out("one that is there: " .. name() .. " " .. #vim.fn.globpath(vim.fn.expand("~/notes"), "ideas*", false, true))
+answer(""); kawa_notes_new(); answer(".hidden"); kawa_notes_new(); answer("  "); kawa_notes_new()
+out("no name: " .. name() .. " " .. #vim.fn.globpath(vim.fn.expand("~/notes"), "*", false, true) .. " " .. #vim.fn.globpath(vim.fn.expand("~/notes"), ".hid*", false, true))
+kawa_notes_click(4); out("a click on the second slot: " .. name())
+kawa_notes_click(3); out("on the first: " .. name())
+kawa_notes_click(2); kawa_notes_click(20); out("on no slot: " .. name())
+answer("last"); kawa_notes_click(vim.o.lines); out("on + new: " .. name())
+for i = 1, 30 do vim.fn.writefile({}, vim.fn.expand(("~/notes/n%02d.md"):format(i))) end
+for _ = 1, 40 do if name() == "n25.md" then break end keys("<Tab>") end
+local shown = vim.split(rows(), "|")
+out(("many: %s>%s %d rows, the first %s, the pointer on %s"):format(name(), band(), #shown - 1, vim.trim(shown[1]), vim.trim(rows():match("▸[^|]*"))))
+vim.o.columns = 41; vim.cmd("doautocmd <nomodeline> VimResized")
+out("narrow: " .. rows() .. " " .. vim.wo.statuscolumn:sub(1, 30))
+vim.o.columns = 42; vim.cmd("doautocmd <nomodeline> VimResized")
+out("wide again: " .. (col() and "the column" or "none") .. " " .. #vim.wo.statuscolumn:match("^%%#KawaGround#( *)"))
+kawa_notes_hidden()
+COLUMNLUA
+    nvim --headless -n -c 'luafile ~/.config/fedokawaii/notes.lua' -c "luafile $TMP/column.lua" -c 'qa!' -- "$N" 2>&1
+  }
+  case_ "the column (v9-spec 5): today's notes, the to-do, then the folder's other notes by name, numbered — a long name cut at a word, never an ellipsis —, the open one on the band with the pointer, + new at its foot; a float over the window's first 18 columns from under the heading to the last row, every row ending in the line"
+  setup; rm -f "$STUBS/nvim"; config .config/fedokawaii/notes.lua; config .config/nvim/lua/config/clipboard.lua
+  stub nvim "exec '$REAL_NVIM' --clean \"\$@\""
+  mkdir -p "$HOME/notes"; printf 'first\n' >"$N"; printf '[ ] tea\n' >"$HOME/notes/todo.md"
+  printf 'a clock\n' >"$HOME/notes/ideas.md"; printf 'rice\n' >"$HOME/notes/shopping.md"; printf 'x\n' >"$HOME/notes/a-very-long-name-of-a-note.md"
+  printf 'not a note\n' >"$HOME/notes/list.txt"
+  out=$(column_steps)
+  has "$out" "list:  ▸ 01 today|   02 to-do|   03 a-very|   04 ideas|   05 shopping|   +  new"
+  has "$out" "place: 1 0 18 23 of 80 24"; has "$out" "every row: 18" "(18 columns wide, the line its last)"; lacks "$out" "no line"
+  has "$out" "band: today"; lacks "$out" "…"
+  case_ "...tab turns to the next page, round and back to the notes; shift+tab to the one before; the band and the heading follow"
+  has "$out" "tab: todo.md>to-do a-very-long-name-of-a-note.md>a-very ideas.md>ideas shopping.md>shopping notes.md>today"
+  has "$out" "shift+tab: shopping.md>shopping"
+  has "$out" "back to the to-do: todo.md to-do"; has "$out" "and the notes: notes.md today"
+  case_ "...a new note (ctrl+n, or a click on + new): its name asked — no folder in it, no second .md —, the file made in the notes' folder, opened typing, in the list in its place; a name that is there opens that one; no name, or a hidden one: nothing"
+  has "$out" "new: trips2027.md>trips2027    01 today|   02 to-do|   03 a-very|   04 ideas|   05 shopping| ▸ 06 trips2027|   +  new"
+  eq "$(cat "$HOME/notes/trips2027.md")" "pack the tent" "(saved as you go)"
+  has "$out" "one that is there: ideas.md 1"; has "$out" "no name: ideas.md 7 0"
+  grep -qF 'vim.keymap.set({ "n", "i" }, "<C-n>", "<Cmd>lua kawa_notes_new()<CR>")' "$REPO/configs/home/.config/fedokawaii/notes.lua" && _ok || _no "ctrl+n does not ask"
+  case_ "...a click on a slot opens it, on the column's air nothing, on + new asks; a click in the column never puts the pen there"
+  has "$out" "a click on the second slot: todo.md"; has "$out" "on the first: notes.md"; has "$out" "on no slot: notes.md"; has "$out" "on + new: last.md"
+  grep -qF 'if col_w() > 0 and m.screencol <= COLUMN and m.screenrow > 1 then' "$REPO/configs/home/.config/fedokawaii/notes.lua" && _ok || _no "a click in the column goes to the page"
+  case_ "...more notes than rows: twenty in sight, the open one among them; a window under 42 columns: the page alone, its margin where it was; wider again: the column back"
+  has "$out" "many: n25.md>n25 20 rows, the first 18 n13, the pointer on ▸ 30 n25" "(37 notes: the last twenty, the open one among them)"
+  has "$out" "narrow: none %#KawaGround#  %#KawaMargin#"; has "$out" "wide again: the column 20"
+  eq "$(cat "$N")" "$(printf 'first')" "(the notes as they were: nothing typed into them on the way)"
   ours
 fi
 
