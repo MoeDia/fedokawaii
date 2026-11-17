@@ -204,7 +204,7 @@ eq "$(py 'out = []
 fresh(); out.append(p.size[0])
 opened("sound", SOUND); out.append(p.size[0])
 fresh(); p.request("launcher", kp.Launcher([]), None); out.append(p.size[0])
-print(out)')" "[256, 410, 290]" "quick settings the family's width; the sound panel 410; the launcher its own (256 of content: S141)"
+print(out)')" "[256, 410, 256]" "quick settings and the launcher the family's width; the sound panel 410"
 case_ "the window is the frame's box and its shadow — a column at its right, two rows under it (257 × 223) — and never trimmed to its ink"
 eq "$(py 'fresh(); print(*p.win, p.ox, p.dy, kp.SHADOW_R, kp.SHADOW_B)')" "257 223 0 0 1 2"
 eq "$(py 'fresh(); print(p.win == (p.size[0] + kp.SHADOW_R, p.size[1] + kp.SHADOW_B), p.rules); paged(); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules); opened("sound", SOUND); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules); opened("brightness", "brightness\t70%\n"); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules)')" "$(printf 'True []\nTrue []\nTrue []\nTrue []')"
@@ -483,7 +483,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (290, 90) (291, 94) []" "no heading (S141: ten rows always under a heading was too big); as tall as what it finds, one row at least: 17 + the line typed on (24) + 8 + 24 + 17 = 90"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 91) (257, 95) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 20 + the search inset (21) and its rule (1) + 8 + a row (21) + 20 = 91"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
@@ -852,7 +852,7 @@ has "$d" 'sx = x + (w - h) // 2'
 has "$d" '"today": "text_on_accent"'
 case_ "a row of the family, in pixels (v9-spec 4), read from its code: under the cursor its band (the key's paper, the row's place), the one pointer 5 × 9 on x 22–26 (its tip right), its sign and label in the selected ink; else the sign muted, the label text (faint: nothing there); the sign centred on x 40 in 9 px, the label from x 56; a level's pips 3 × 9 lit (muted while muted), an empty one a dot on its middle; a switch 18 × 9 ending on x 232 — on: its 5 × 5 knob filled at the right; off: hollow at the left, faint —, the row's words ending 8 px left of it, faint; more: a small arrow"
 has "$d" 'if it.fam:'; has "$d" 'return fam_row(cr, it, focused, lk)'
-has "$d" 'box(cr, it.x, it.y, it.w, it.h, "key")' "the band"
+has "$d" 'box(cr, it.x, it.y, it.w, it.h, "band")' "the band (the family's own ground: design v9)"
 has "$d" 'box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")' "the pointer: rows 1 2 3 4 5 4 3 2 1 wide from x 22"
 eq "$(py 'print([min(j, 8 - j) + 1 for j in range(9)], kp.FAM_POINTER - 2, kp.FAM_POINTER - 2 + 5 - 1)')" "[1, 2, 3, 4, 5, 4, 3, 2, 1] 22 26" "… 5 × 9, centred on x 24"
 has "$d" 'ty = it.y + 6'
@@ -906,7 +906,7 @@ case_ "kawa-quick failing: the last state stays"
 eq "$(py 'fresh(); p.refresh(); u.answer("", 1); print(p.state["night"])')" on
 case_ "the colours: the theme's panel.conf, every name the drawing uses (surface: the level display's solid ground; accent_hi: the lit vermilion; yubi_rim: the pointer's rim; kanagu*: P3's brass corner fittings; hp*: P4's meter; rod*, cap*: the power dialog's scroll rods, sa16)"
 for m in dark light; do
-  eq "$(py "c = kp.colours('$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf'); print(sorted(c) == sorted(['ground','surface','key','edge','edge2','lo','faint','muted','text','strong','accent','accent_text','accent_hi','accent_lo','text_on_accent','select','select_hi','select_edge','text_on_select','asagi','flame','gold','sand','ai','yubi_rim','kanagu_hi','kanagu','kanagu_lo','kanagu_rivet','hp','hp_hi','hp_lo','hp_fire','hp_fire_hi','hp_fire_lo','hp_trough','hp_rim','rod_end','rod_lo','rod','rod_hi','cap','cap_lo','cap_hi','hair','shadow1','shadow2','dim']), all(0 <= v <= 1 for t in c.values() for v in t), sorted(k for k, t in c.items() if len(t) == 4), sorted({len(t) for t in c.values()}))")" "True True ['dim', 'hair', 'shadow1', 'shadow2'] [3, 4]" "$m: the frame's hairline, its two shadows and a dialog's dim carry an alpha, the rest are plain"
+  eq "$(py "c = kp.colours('$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf'); print(sorted(c) == sorted(['ground','surface','key','edge','edge2','lo','faint','muted','text','strong','accent','accent_text','accent_hi','accent_lo','text_on_accent','select','select_hi','select_edge','text_on_select','asagi','flame','gold','sand','ai','yubi_rim','kanagu_hi','kanagu','kanagu_lo','kanagu_rivet','hp','hp_hi','hp_lo','hp_fire','hp_fire_hi','hp_fire_lo','hp_trough','hp_rim','band','inset','rod_end','rod_lo','rod','rod_hi','cap','cap_lo','cap_hi','hair','shadow1','shadow2','dim']), all(0 <= v <= 1 for t in c.values() for v in t), sorted(k for k, t in c.items() if len(t) == 4), sorted({len(t) for t in c.values()}))")" "True True ['dim', 'hair', 'shadow1', 'shadow2'] [3, 4]" "$m: the frame's hairline, its two shadows and a dialog's dim carry an alpha, the rest are plain"
 done
 case_ "a theme switch while it runs: kawa-theme's rename of the link over current is seen, and the new link's colours read (light after dark)"
 # (watch_theme with a stand-in Gio: the folder's events as GIO gives them for a rename —

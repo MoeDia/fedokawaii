@@ -245,6 +245,7 @@ kawa-stick                      the installer on a USB stick: Super+U → backup
 kawa-tidy                       the home kept clean: its timer runs it
 kawa-warm                       the warm windows (notes, clipboard, system): their keys, in dwl
 kawa-wash                       the theme switch's and a new wallpaper's transition: dwl draws it
+kawa-system                     a menu: Super+U
 kawa-volume                     the volume keys
 kawa-weather                    a menu: the bar's weather
 kbd                             chvt: the screen back on the desktop when the play world ends

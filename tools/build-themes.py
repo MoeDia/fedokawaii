@@ -1334,7 +1334,8 @@ def check_copies():
     known = {v for p in P.values() for v in p.values() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{6}", v)}
     known |= {c for p in P.values() for c in ansi(p)} | set(EDITOR.values())
     # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's inks
-    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in BAR.values() for v in d.values()}
+    known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c"} | {v for d in BAR.values() for v in d.values()} \
+        | {v for d in FAMILY.values() for v in d.values()}
     known |= {"".join(f"{c:02x}" for c in solid_hair(KAMI[m], P[m]["ground"])[:3]) for m in P}   # (a window's hairline, opaque: dwl's default in config.h)
     bad = []
     for rel in COPIES:
@@ -1367,6 +1368,10 @@ def hp_inks(m, p):
     return (p["yellow"], q["yellow"], p["byellow"], p["accent"], p["accent_hi"], p["lacquer"], p["key"], p["lo"])
 
 
+# the family's two grounds (design v9's colours, S171): the selected row's band, the launcher's search inset
+FAMILY = {"dark": {"band": "242321", "inset": "0e0d0b"}, "light": {"band": "d9d3b1", "inset": "f7f1cf"}}
+
+
 def panel_conf(m, p):
     """kawa-panel, quick settings: it draws itself (every square and segment on the pixel grid),
     so it takes the colours by name rather than as CSS — and its frame's, as the bar's tiles have
@@ -1382,6 +1387,7 @@ def panel_conf(m, p):
             + "".join(f"{k}={p[k]}\n" for k in keys)
             + f"sand={p['gold'] if m == 'dark' else p['yellow']}\nai={p['blue'] if m == 'dark' else p['bblue']}\n"
             + f"yubi_rim={p['lo'] if m == 'dark' else p['key']}\n"
+            + f"band={FAMILY[m]['band']}\ninset={FAMILY[m]['inset']}\n"
             + "".join(f"{n}={v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), brass, strict=True))
             + "".join(f"{n}={v}\n" for n, v in zip(("hp", "hp_hi", "hp_lo", "hp_fire", "hp_fire_hi", "hp_fire_lo", "hp_trough", "hp_rim"), hp_inks(m, p), strict=True))
             + "".join(f"{n}={v}\n" for n, v in zip(("rod_end", "rod_lo", "rod", "rod_hi", "cap", "cap_lo", "cap_hi"), rod_inks(m, p), strict=True))

@@ -211,7 +211,7 @@ a screen drawn in characters lays its columns on 10 px and its rows on 20 px. Th
 on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance in "Sumi Face" (`art/face.txt`,
 12 px em: capitals 9 tall) — and 24 px a row. What the face lacks (·, —, kana, an accented letter) is drawn in
 Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
-**The family** (quick settings, Super+U and power; the launcher follows): a box 256 wide, no heading, no rule;
+**The family** (quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no rule;
 rows 24 apart, the selected one a band 21 tall from x 16 to the box's width less 17, the one pointer (5 × 9)
 centred on x 24, a row's sign (9 × 9) on x 40, its label from x 56, its control ending 24 px from the right —
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
@@ -220,7 +220,11 @@ arrow); groups 8 px apart, 20 px of the panel above the first row and under the 
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
 page, in the same panel: back / theme, screensaver, freesync, wallpaper / share sound / devices, drives,
 backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
-function lost).
+function lost). The launcher: on top its search inset, a row's band 21 tall in `inset` — the find sign
+`faint` in the signs' column, what is typed from the labels', a 7 × 11 block cursor in `accent` after it, no
+placeholder word, a 1 px rule (`accent_lo`) under it —, 8 px, then what it finds: a program's own icon (16 px
+as it comes, never scaled) centred on the signs' column, its name in small letters; eight rows at most. The
+selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b` / `f7f1cf` (design v9's).
 
 | name | px | cells | use |
 |---|---|---|---|

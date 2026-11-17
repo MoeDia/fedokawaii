@@ -1459,31 +1459,29 @@ class Launcher(Menu):
 
 
 def layout_launcher(m):
-    # (S141: no heading and no rule — the line you type on is its first row; as tall as what it finds, eight
-    # rows at most; a row of air between the line and the list)
-    x0 = BORDER + PAD
-    w = LAUNCH_W
-    y = x0
-    heads = []
-    marks = [("input", x0, y, w, KEY_H, "", m.query, "")]
-    y += KEY_H + GAP
+    """The launcher in the family (v9-spec 4, S171): the search inset on top — a row's band, 21 tall, a 1 px
+    rule under it — then 8 px, then what it finds, rows 24 apart, eight at most (more scroll); 20 px of the
+    panel above the inset and under the last row. Its size kept while typing."""
+    y = FAM_PAD
+    marks = [("finput", FAM_X, y, FAM_BAND_W, FAM_H, m.query)]
+    y += FAM_H + 1 + FAM_GROUP
     top = y
     items, r = [], 0
     ans = m.answer_now()
     rows = ([("calc", None)] if ans else []) + [(f"a{k}", a) for k, a in enumerate(m.found)]
     for key, a in rows:
-        it = Item(key, "app", x0, y, w, ROW, r, app=a,
-                  name=ans if a is None else a.name, value="copy" if a is None else "")
+        it = Item(key, "app", FAM_X, y, FAM_BAND_W, FAM_H, r, fam=True, app=a,
+                  name=ans if a is None else a.name.lower(), value="copy" if a is None else "")   # (small letters in menus: v9-spec 1.1)
         it.scrolls = True
         items.append(it)
         y += ROW
         r += 1
     if not rows and m.query:
-        marks.append(("none", x0, y))        # (Enter: what was typed runs, its first word a program)
-        y += METER_H
+        marks.append(("none", FAM_LABEL - NAME_X, y))   # (Enter: what was typed runs, its first word a program)
+        y += ROW
     height = y - top
     view_h = max(1, min(LAUNCH_ROWS, len(rows))) * ROW
-    lay = Layout(items, (x0, x0), [], (w + 2 * (PAD + BORDER), top + view_h + PAD + BORDER), heads,
+    lay = Layout(items, (FAM_X, FAM_PAD), [], (FAM_W, top + view_h - (ROW - FAM_H) + FAM_PAD), [],
                  [], marks, (top, view_h, max(height, view_h)) if height > view_h else (top, view_h, view_h))
     lay.fixed = True                         # (its size kept while typing: never trimmed to its ink)
     return lay
@@ -3399,6 +3397,13 @@ def main(argv):
             name = {"today": "text_on_accent", "dim": "faint", "head": "muted", "sun": "accent_text", "sat": "ai",
                     "head-sun": "accent_text", "head-sat": "ai"}.get(state, "text")
             text(cr, x + (w - lw.width) // 2 - lw.x, y + (h - LINE) // 2, t, name)
+        elif k == "finput":                       # (the launcher's search inset, v9-spec 4: the find sign quiet in the
+            _, x, y, w, h, query = m              # signs' column, what is typed from the labels', a 7 × 11 block
+            box(cr, x, y, w, h, "inset")          # cursor in the accent after it, a 1 px rule under the inset)
+            box(cr, x, y + h, w, 1, "accent_lo")
+            glyph(cr, FAM_SIGN - 4, y + 6, ic.get("sign_find_bar", ""), "faint", 9)
+            qw = text(cr, FAM_LABEL, y + 6, query, "text", width=FAM_END - FAM_LABEL - CELL, tail=True) if query else 0
+            box(cr, FAM_LABEL + qw, y + 5, 7, 11, "accent")
         elif k == "input":
             _, x, y, w, h, prompt, query, ghost = m
             box(cr, x, y, w, h, "key")
@@ -3849,13 +3854,23 @@ def main(argv):
         selected ink; its sign centred on x 40, its label from x 56; at its right end its control — a level's
         twelve pips, a switch, the way on (a small arrow) — and before a switch its words, quiet."""
         if focused:
-            box(cr, it.x, it.y, it.w, it.h, "key")
+            box(cr, it.x, it.y, it.w, it.h, "band")
             for j in range(9):                    # (the pointer: 5 × 9, its tip right)
                 box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")
         ty = it.y + 6
         ink = lk["label"] if focused else "faint" if it.absent and it.kind != "meter" else "text"
         # (its sign: icons.sh's by name — quick settings' — or the character itself, a menu's)
         sign = (ic.get(it.glyph) or (it.glyph if len(it.glyph) == 1 else "")) if it.glyph else ""
+        if it.kind == "app":                      # (the launcher's: a program's own icon, 16 px as it comes, or one of
+            pic_ = ic["calc"] if it.app is None else it.app.pic   # ours — centred on the signs' column; the answer's "copy")
+            if isinstance(pic_, str):
+                glyph(cr, FAM_SIGN - 8, ty, pic_, lk["glyph"] if focused else "muted", 16)
+            else:
+                Gdk.cairo_set_source_pixbuf(cr, pic_, FAM_SIGN - APP_ICON // 2, it.y + (it.h - APP_ICON) // 2)
+                cr.paint()
+            vw = text(cr, FAM_END, ty, it.value, "faint", right=True) + CELL if it.value else 0
+            text(cr, FAM_LABEL, ty, it.name, ink, width=FAM_END - FAM_LABEL - vw)
+            return
         if sign:
             glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)
         # (a row that asks a second press: at the first its question in its name's place)
