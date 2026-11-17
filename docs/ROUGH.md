@@ -13,3 +13,4 @@ notes leave the tree).
 | The Claude Code and herdr lesson | S174.4 | row s149 |
 | The research on other projects' failures | S174.4 | row s145 |
 - the iris centre from a wallpaper side file (another wallpaper set: the circle starts mid-screen, design w6); the iris on the live desktop after his next login: frame check
+- Lock segment of the design tour film (nested session/VM) — after release.

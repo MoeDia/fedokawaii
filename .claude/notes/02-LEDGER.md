@@ -5647,3 +5647,4 @@ r29-note-s117-s179: Firefox test debt cleared (test_browser 14, test_theme_parts
 r29-note-s117b: Helium refs in bin/configs comments, carry.list, backup-exclude, keybinds moved to Firefox; verified: static suite + 11 area tests green (Tue 17 Nov 22:3x).
 r29-note-s117-s183	Firefox lessons: not rewritten yet; support.mozilla.org unreachable (curl, fetch: bot page 17 Nov 22:5x), nothing written from memory; row note names the next step
 r29-note-s117: Firefox 160.0 installed by apply; desktop id org.mozilla.firefox.desktop; helium-bin removed; verify.sh from repo 2 fails (r29-track port, btrfs scrub csum=1); share sound unproven (17 Nov 23:25). Verified: tests theme_parts 135, deps 196, policy json parses.
+r29-note-film: design tour film recorded live by script (88 s, 60 fps, 1.9 MB), pushed to pulse img/design-tour.mp4; verified by contact sheet of frames; lock not included.
