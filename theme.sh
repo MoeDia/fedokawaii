@@ -347,6 +347,7 @@ for _m in dark light; do   # (the lock LK-2's parts and its sleep: the lock is t
     retire ".local/share/fedokawaii/$_m/$_p" ''
   done
 done
+retire .local/share/fedokawaii/light/lock-opens.png ''   # (LK-2's doors: the day's lock has no strip of that name)
 for OLD_THEME in dark light; do
   retire ".config/fedokawaii/themes/$OLD_THEME/fuzzel.ini" ''
   for OLD_PIC in stitch hem seam-end patch patch-beni patch-asagi clock washi; do
