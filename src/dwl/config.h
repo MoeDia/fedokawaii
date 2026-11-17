@@ -79,14 +79,14 @@ static const unsigned int anim_wash_hold_ms = 3000; /* …a cover never told to 
  * a dialog (its seals) unrolls the same, its own rods drawn in it (sa16);
  * a notice unrolls and rolls up the same (v9-spec 8: one motion, the scroll; nothing fades, S162); the
  * level display comes and goes at once (with its key);
- * the screensaver dissolves off into what it covered (it comes in its own way: the lock's row of the
- * plan makes both the scroll). Any other (the bar, the wallpaper, the wash): at once */
+ * the screensaver comes as a scroll of its own drawing and goes as the lock's (rolled up off the desktop;
+ * over the lock, the same picture awake, at once). Any other (the bar, the wallpaper, the wash): at once */
 static const LayerAnim layeranims[] = {
 	/* namespace        in ms  out ms  rolls  mounted */
 	{ "kawa-panel",     200,   130,    1,     1 },
 	{ "kawa-dialog",    200,   130,    1,     0 },
 	{ "notifications",  200,   130,    1,     0 },
-	{ "kawa-saver",     0,     180,    0,     0 },
+	{ "kawa-saver",     0,     900,    0,     0 },
 };
 
 /* tagging - TAGCOUNT must be no greater than 31 */

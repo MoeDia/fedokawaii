@@ -10,6 +10,10 @@ with one sun. No clock, no words, no frame. In the screen's own pixels (1920 × 
   lock-typed.png    what a typed key lights: dark, the star and its flash (two frames 14 × 14); light, the
                     bird's two wing beats (18 × 8)
   lock-scene.txt    where each goes, for kawa-lockmod
+  saver-wall.png    the same scene asleep, for kawa-saver: the night's stars still (kawa-lockmod's sky_make: the
+                    same numbers), the lantern dimmed and sunk, its light out but for an ember; light: the sun a ring
+  saver-ember.png   dark: the ember, one of the lantern's pixels, four steps of its slow pulse
+  saver-scene.txt   where each goes, for kawa-saver (a `plain` scene: src/kawa-saver/world.h)
 
     python3 tools/build-lock.py [--art DIR]     DIR: the folder of dark/ and light/ (default the repository's)
 Needs python3-pillow. Nothing reads the clock: the same grids give the same bytes."""
@@ -35,6 +39,10 @@ TYPED_MIN, TYPED_APART, FLASH_MS = 210, 150, 300   # a typed star: from the midd
 GATHER_MS, FILL_MS = 500, 40               # the right one: the stars travel in; a frame of the flame filling the box
 SHAKE, SHAKE_MS = 6, 80                    # the wrong one: the middle one lantern's pixel left, then right, each this long
 SUN_R = 78
+ASLEEP = {"lit": "564c3c", "shade": "40382c", "edge": "786a54"}   # the lantern's stone with its light out
+EMBER, EMBER_MS = ("eb5324", "b5421e", "7f3118", "b5421e"), 900   # its ember's pulse: steps, never a fade
+EMBER_AT = (7, 9)                          # …in the lantern's cells: the box's floor, its middle
+RING = 12                                  # the sun asleep: a ring this thick
 
 
 def rgb(h):
@@ -63,6 +71,8 @@ def lantern(g, ink, flame, dy):
             if c == "#":
                 col = ink["edge"] if y == 3 and x < 9 else ink["lit"] if x < 9 else ink["shade"]
                 d.rectangle((x * K, y * K + dy, x * K + K - 1, y * K + K - 1 + dy), fill=rgb(col) + (255,))
+    if flame is None:                      # (asleep: no flame)
+        return im
     f = g[f"flame-{flame + 1}"]
     fx, fy = bx + (bw - 3) // 2, by + bh - 3          # (the flame on the box's floor, in its middle)
     for y, row in enumerate(f):
@@ -71,6 +81,28 @@ def lantern(g, ink, flame, dy):
                 col = ink["tip"] if y == 0 else ink["flame"]
                 d.rectangle(((fx + x) * K, (fy + y) * K + dy, (fx + x) * K + K - 1, (fy + y) * K + K - 1 + dy), fill=rgb(col) + (255,))
     return im
+
+
+def sky(n, clear):
+    """the night's stars as kawa-lockmod places them (sky_make): x, y, size, the brighter ones"""
+    r, out, tries = 0x9E3779B9, [], 0
+
+    def step(r):
+        r ^= (r << 13) & 0xFFFFFFFF
+        r ^= r >> 17
+        r ^= (r << 5) & 0xFFFFFFFF
+        return r
+    while len(out) < n and tries < 4000:
+        tries += 1
+        r = step(r)
+        x = r % (W - 3)
+        r = step(r)
+        y = r % (H - 3)
+        r = step(r)
+        if (x - W // 2) ** 2 + (y - H // 2) ** 2 < clear * clear:
+            continue
+        out.append((x, y, 2 + r % 2, len(out) % 10 == 4))
+    return out
 
 
 def strip(frames):
@@ -137,6 +169,25 @@ def build(d, mood, g):
                 f"gather {W // 2} {H // 2} {GATHER_MS}   # the right one: the birds fly into the sun",
                 f"plate {W // 2} {H // 2} {SUN_R + SHAKE}   # what shakes: the sun's disc"]
     scene.save(d / "lock-scene.png", optimize=True)
+    # asleep (kawa-saver)
+    wall = Image.new("RGB", (W, H), rgb(ink["ground"]))
+    dw = ImageDraw.Draw(wall)
+    zz = [f"size {W} {H}", "wall saver-wall.png   # the lock's scene asleep", "plain   # nothing but it and its strips; it comes as the lock's scroll"]
+    if mood == "dark":
+        for x, y, size, hi in sky(STARS, CLEAR):
+            dw.rectangle((x, y, x + size - 1, y + size - 1), fill=rgb(ink["star_hi" if hi else "star"]))
+        wall.paste(lantern(g, dict(ink, **ASLEEP), None, BOB), (lx, ly), lantern(g, ink, None, BOB))
+        ex, ey = lx + EMBER_AT[0] * K, ly + BOB + EMBER_AT[1] * K
+        dw.rectangle((ex, ey, ex + K - 1, ey + K - 1), fill=rgb(EMBER[0]))
+        strip([Image.new("RGBA", (K, K), rgb(c) + (255,)) for c in EMBER]).save(d / "saver-ember.png", optimize=True)
+        zz.append(f"anim saver-ember.png {ex} {ey} {K} {K} {len(EMBER)} {EMBER_MS}   # the ember's slow pulse")
+    else:
+        dw.ellipse((W // 2 - SUN_R, H // 2 - SUN_R, W // 2 + SUN_R - 1, H // 2 + SUN_R - 1), fill=rgb(ink["sun"]))
+        dw.ellipse((W // 2 - SUN_R + RING, H // 2 - SUN_R + RING, W // 2 + SUN_R - 1 - RING, H // 2 + SUN_R - 1 - RING), fill=rgb(ink["ground"]))
+    wall.save(d / "saver-wall.png", optimize=True)
+    (d / "saver-scene.txt").write_text(
+        "# saver-scene.txt — for kawa-saver: tools/build-lock.py wrote it (design v9: the lock asleep); in the screen's pixels.\n"
+        + "\n".join(zz) + "\n", encoding="utf-8")
     (d / "lock-scene.txt").write_text(
         "# lock-scene.txt — for kawa-lockmod: tools/build-lock.py wrote it (design v9: v9-spec 6); in the screen's pixels.\n"
         + "\n".join(out) + "\n", encoding="utf-8")

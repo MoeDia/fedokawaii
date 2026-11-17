@@ -10,6 +10,11 @@
  *   the haze       1/4 size: smoke off each flame, curling up to the beam and creeping along it (the dark mood, unless the lock's strips carry smoke)
  *   the air        1/2 size: embers rising (dark), gold dust and petals falling (light)
  *   the seal       the time, stamped at another third of the frame every minute, its digits cut out: the painting shows faintly through them
+ *
+ * A scene that says `plain` (design v9, 17 Nov 2026: tools/build-lock.py — the night with its lantern out but for an ember,
+ * the sun a ring) is the painting and its strips and nothing else: no shade, haze, air or seal, nothing soft. It comes as
+ * the lock does (dwl's lockroll: the same rod, the same inks, PLAIN_FALL_MS), unrolled from the screen's top, and leaves
+ * at once: dwl rolls it up off the desktop, or lets the lock under it — the same picture, awake — show.
  */
 #include <math.h>
 #include <png.h>
@@ -37,6 +42,8 @@
 #define BREATH_STEPS 86  /* the figure's breath: a little over 7 s, far slower than the fires' */
 #define SEAL_ASIDE 56    /* how far the seal lands from its spot, in pixels */
 #define SEAL_COOL 12     /* steps a seal takes to cool from the ink it is struck in */
+#define PLAIN_FALL_MS 900 /* a plain scene's coming: the lock's scroll (dwl: anim_unlock_ms) */
+#define PLAIN_ROD 12     /* …its rod's rows (dwl: LOCK_ROD) */
 #define SEAL_THROUGH 190 /* the digits cut out: this much (of 256) their ink, the rest the painting showing through */
 
 /* ── the inks (current/saver.conf) ──────────────────────────────────────────────────── */
@@ -82,6 +89,7 @@ static struct {
 	int w, h;                     /* the painting's size */
 	bool light;                   /* the light mood: dust and petals, not embers and smoke */
 	bool haze;                    /* smoke of our own */
+	bool plain;                   /* the painting and its strips alone; it comes as a scroll */
 	char wall[64];                /* its file */
 	int cx, cy;                   /* the figure's place: where the world opens */
 	int ceiling;                  /* the beam the smoke stops at */
@@ -246,6 +254,7 @@ static bool read_art(const char *home)
 		struct torch *t = &art.torches[art.nt];
 		struct anim *a = &art.anims[art.na];
 		if (sscanf(line, "size %d %d", &art.w, &art.h) == 2) ;
+		else if (!strncmp(line, "plain", 5)) art.plain = true;
 		else if (sscanf(line, "wall %63s", art.wall) == 1) ;
 		else if (art.np < MAXPATCH && sscanf(line, "patch %63s %d %d", art.patches[art.np].file, &art.patches[art.np].x, &art.patches[art.np].y) == 3)
 			art.np++;
@@ -262,12 +271,17 @@ static bool read_art(const char *home)
 			art.na++;
 	}
 	fclose(f);
+	if (art.plain) {                  /* (no light to place, no seal to stamp: their pictures a pixel or two, empty) */
+		art.haze = false, art.nt = 0, art.ns = 1;
+		art.cx = art.w / 2, art.cy = art.h / 2, art.rest.reach = 1;
+		art.seal_w = art.seal_h = 2, art.digit_w = art.digit_h = 0;
+	}
 	if (art.w <= 0 || art.h <= 0 || !art.wall[0] || art.cx <= 0 || art.rest.reach <= 0 || art.seal_w <= 0 || !art.ns)
 		return false;
 	art.rest.x = art.cx, art.rest.y = art.cy;
 	int sw = art.seal_w + 10 * art.digit_w, sh = art.seal_h;
 	snprintf(p, sizeof p, "%s/saver-seal.png", art.dir);
-	uint32_t *atlas = read_png(p, &sw, &sh, NULL);
+	uint32_t *atlas = art.plain ? calloc((size_t)sw * (size_t)sh, 4) : read_png(p, &sw, &sh, NULL);
 	art.seal = malloc((size_t)sw * (size_t)sh);
 	if (!atlas || !art.seal)
 		return false;
@@ -395,6 +409,8 @@ static float breath(void)
 /* the shade: each texel the fires' light and the figure's, through the table; while the world opens, less and less of it from the middle out */
 static void shade_step(float open_r)
 {
+	if (art.plain)
+		return;
 	int sw = shade.w, sh = shade.h, nt = art.nt;
 	const uint8_t *fall[MAXTORCH + 1];
 	int k[MAXTORCH + 1];
@@ -609,6 +625,8 @@ static void air_step(void);
 /* the sprites; and the air already moving at the first picture, as if it had always been */
 static void air_setup(void)
 {
+	if (art.plain)
+		return;                       /* (no air) */
 	if (art.light)
 		for (int f = 0; f < PETAL_FRAMES; f++) {
 			petal_draw(petal_near[f], f, 6.4f, pal[DRIFT], pal[DRIFT_LO]);
@@ -623,6 +641,8 @@ static void air_setup(void)
 /* what the last step drew off the sheet, this step's on it; the damage: both */
 static void air_step(void)
 {
+	if (art.plain)
+		return;
 	for (int k = 0; k < nair_now; k++)
 		air_was[k] = air_now[k];
 	nair_was = nair_now, nair_now = 0;
@@ -760,6 +780,10 @@ static void anims_step(double now)
 /* one step of the world; open_r: how far from the figure's place it has opened, in pixels: wholly, up to RAMP_PX less (0: shut) */
 static void world_step(double now, float open_r)
 {
+	if (art.plain) {                  /* (the strips alone) */
+		anims_step(now);
+		return;
+	}
 	for (int t = 0; t < art.nt; t++)
 		torch_step(&art.torches[t]);
 	shade_step(open_r);
@@ -775,9 +799,50 @@ static void world_step(double now, float open_r)
  * changed, TILE × TILE pixels */
 #define TILE 64
 static long open_changed;
+/* (gentle at both ends: dwl's smooth) */
+static double smooth(double q)
+{
+	q = q < 0 ? 0 : q > 1 ? 1 : q;
+	return q * q * (3 - 2 * q);
+}
+/* a plain scene's, r of far still open: the painting from the top down to the rod — the lock's own, its six inks and
+ * a gold block 8 × 10 at each end —, clear under it; the rows between where the rod was and where it is */
+static void plain_open(const uint32_t *paint, uint32_t *dst, uint8_t *tiles, float r, float was, float far)
+{
+#define ROD_INK(r, g, b) (0xff000000u | (uint32_t)(r) << 16 | (uint32_t)(g) << 8 | (uint32_t)(b))   /* (v9-spec 6's own, as dwl's lockroll) */
+	static const uint32_t band[PLAIN_ROD] = { ROD_INK(63, 11, 0), ROD_INK(150, 73, 63), ROD_INK(150, 73, 63),
+		ROD_INK(127, 38, 34), ROD_INK(127, 38, 34), ROD_INK(127, 38, 34), ROD_INK(127, 38, 34), ROD_INK(116, 41, 36),
+		ROD_INK(116, 41, 36), ROD_INK(74, 23, 19), ROD_INK(74, 23, 19), ROD_INK(32, 14, 12) };
+	int W = art.w, H = art.h, tw = (W + TILE - 1) / TILE;
+	float q = r / far, qw = was / far;
+	int foot = (int)lround((H + PLAIN_ROD) * (1 - (q < 0 ? 0 : q > 1 ? 1 : q))) - PLAIN_ROD;
+	int foot_was = (int)lround((H + PLAIN_ROD) * (1 - (qw < 0 ? 0 : qw > 1 ? 1 : qw))) - PLAIN_ROD;
+	int a = foot < foot_was ? foot : foot_was, b = (foot > foot_was ? foot : foot_was) + PLAIN_ROD;
+	if (waking)
+		return;                       /* (it leaves whole) */
+	for (int y = a < 0 ? 0 : a; y < b && y < H; y++) {
+		uint32_t *d = dst + (size_t)y * (size_t)W;
+		if (y < foot) {
+			memcpy(d, paint + (size_t)y * (size_t)W, (size_t)W * 4);
+		} else if (y < foot + PLAIN_ROD) {
+			int k = y - foot;
+			for (int x = 0; x < W; x++)
+				d[x] = k >= 1 && k <= PLAIN_ROD - 2 && (x < 8 || x >= W - 8) ? ROD_INK(226, 181, 64) : band[k];
+		} else {
+			memset(d, 0, (size_t)W * 4);
+		}
+		open_changed += W;
+		memset(tiles + (size_t)(y / TILE) * (size_t)tw, 1, (size_t)tw);
+	}
+}
 static void paint_open(const uint32_t *paint, uint32_t *dst, uint8_t *tiles, float r, float was)
 {
 	int W = art.w, H = art.h, cx = art.cx, cy = art.cy, tw = (W + TILE - 1) / TILE;
+	if (art.plain) {                  /* (how far the far corner is: front_max's own) */
+		float fw = fmaxf((float)cx, (float)(W - cx)), fh = fmaxf((float)cy, (float)(H - cy));
+		plain_open(paint, dst, tiles, r, was, hypotf(fw, fh) + RAMP_PX + 2);
+		return;
+	}
 	float lo = fminf(r, was) - RAMP_PX, hi = fmaxf(r, was);
 	if (lo < 0) lo = 0;
 	for (int y = 0; y < H; y++) {

@@ -175,8 +175,9 @@ int main(int argc, char **argv)
 	double frame = 1000.0 / 144, next = 0;
 	float front = front_max(), was = front;
 	if (fall) {
-		for (double t = 0; t < FALL_MS; t += frame) {
-			front = (float)((1 - spring(t / FALL_MS)) * front_max());
+		double fall_ms = art.plain ? PLAIN_FALL_MS : FALL_MS;
+		for (double t = 0; t < fall_ms; t += frame) {
+			front = (float)((1 - (art.plain ? smooth(t / fall_ms) : spring(t / fall_ms))) * front_max());
 			paint_open(paint, opened, tiles, front, was);
 			was = front;
 			clock_ms = t;
@@ -186,7 +187,7 @@ int main(int argc, char **argv)
 				world_step(t, front);
 				note_seal();
 			}
-			if ((frame_no++ % frames_every == 0 || t + frame >= FALL_MS) && !write_frame("fall", (long)(t + 0.5), opened, false, false))
+			if ((frame_no++ % frames_every == 0 || t + frame >= fall_ms) && !write_frame("fall", (long)(t + 0.5), opened, false, false))
 				return 1;
 		}
 	}

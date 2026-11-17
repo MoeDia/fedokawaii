@@ -113,7 +113,7 @@ grep -q 'dx = tagdx(c);' <<<"$f" \
 case_ "layer surfaces by namespace (config.h layeranims; v9-spec 8, S162: one motion, the scroll): the panels' menus, dialogs and notices unroll over 200 ms and roll up over 130 (a menu mounted), the level display at once both ways, the saver out 180; any other at once (config.def.h: dwl's own table as the patch leaves it)"
 c=$(cat "$CH")
 grep -Eq '^	\{ "kawa-panel", +200, +130, +1, +1 \},' <<<"$c" && grep -Eq '^	\{ "kawa-dialog", +200, +130, +1, +0 \},' <<<"$c" \
-  && grep -Eq '^	\{ "notifications", +200, +130, +1, +0 \},' <<<"$c" && grep -Eq '^	\{ "kawa-saver", +0, +180, +0, +0 \},' <<<"$c" \
+  && grep -Eq '^	\{ "notifications", +200, +130, +1, +0 \},' <<<"$c" && grep -Eq '^	\{ "kawa-saver", +0, +900, +0, +0 \},' <<<"$c" \
   && _ok || _no "layeranims"
 lacks "$(sed -n '/^static const LayerAnim layeranims/,/^};/p' "$CH")" '"kawa-level"' "the level display: no entry — at once, in and out (nothing dissolves)"
 lacks "$(sed -n '/^static const LayerAnim layeranims/,/^};/p' "$CH")" '"kawa-dim"' "no dim layer (the power menu dims nothing: v9-spec 4)"
@@ -195,9 +195,12 @@ grep -q '^#define LOCK_ROD 12$' <(sed 's/^+//' "$P") && grep -q 'int foot = (int
   && grep -q 'static const float gold\[3\] = { 226 / 255.f, 181 / 255.f, 64 / 255.f };' <<<"$f" \
   && grep -q 'rodpart(&g->dis, g->tree, 7, 0, x + w - 8, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);' <<<"$f" \
   && grep -q 'lockroll(g, g->rollup == 4 ? smooth(t) : 1.0 - smooth(t));' "$P" && _ok || _no "the lock's rod: 12 rows in the spec's inks, an 8 x 10 gold block at each end"
-grep -q '^+		m->lockroll = !locked && animations && dissolveok();$' "$P" \
+grep -q '^+		m->lockroll = !locked && animations && dissolveok() && !saverup(m);' "$P" \
   && grep -q '^+			if (m->lockroll && m->lock_surface->surface->data)$' "$P" && grep -q '^+						anim_unlock_ms, 1.0, 3);$' "$P" \
   && grep -q '^+	if (g->rollup == 4 && cur_lock) {' "$P" && grep -q '^+	if (g->rollup == 4 && locked) {' "$P" && _ok || _no "the scroll coming down on locking"
+grep -q '^+		m->lockhold = 1, m->lockroll = 0;' "$P" && grep -q '&& !saverup(m);' "$P" && _ok || _no "never over a locked desktop, nor under the saver"
+case_ "the screensaver leaves as the lock's scroll (design v9): rolled up off the desktop over 900 ms; over the lock — the same picture, awake — at once"
+grep -Pzq '\+		if \(l->saver\) \{\n(\+.*\n){2}\+			if \(!locked\)\n\+				ghostrollup\(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, 1.0, 2\);' "$P" && _ok || _no "the saver's leaving"
 case_ "the screensaver over the lock: its own scene layer above the lock's, for the user's own kawa-saver alone (/proc/PID/exe); the lock holds no frame under it; a saver that does not go is taken off within SAVER_GUARD_MS"
 grep -q '^+	LyrIMPopup, LyrWash, LyrWashOver, LyrBlock, LyrSaver, NUM_LAYERS }; ' "$P" && _ok || _no "LyrSaver above LyrBlock"
 f=$(added issaver)

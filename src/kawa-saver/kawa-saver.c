@@ -758,7 +758,7 @@ int main(int argc, char **argv)
 			break;
 		}
 		if (falling) {                    /* (the painting closes over the screen, the middle last) */
-			double f = (t - fall_at) / FALL_MS;
+			double f = (t - fall_at) / (art.plain ? PLAIN_FALL_MS : FALL_MS);
 			if (f >= 1 || leaving) {
 				falling = false;
 				front = 0;
@@ -775,7 +775,7 @@ int main(int argc, char **argv)
 				opaque(true);
 				lock_due = t + 40;        /* (a frame or two shown first) */
 			} else {
-				front = (float)((1 - spring(f)) * front_max());
+				front = (float)((1 - (art.plain ? smooth(f) : spring(f))) * front_max());
 				show_open();
 			}
 		}
@@ -793,6 +793,8 @@ int main(int argc, char **argv)
 					break;
 			} else if (!waking) {
 				if (lock_up() && !falling && t >= wake_from) {
+					if (art.plain)
+						break;            /* (a plain scene: gone at once, the lock under it the same picture awake) */
 					wake_begin(t);
 					next = t;             /* (a step at once: the fires leap) */
 				}
