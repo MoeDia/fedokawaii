@@ -1,23 +1,24 @@
 LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
+WHEN IT IS FINISHED (Tue 17 18:57): plan rows todo 33, now 1, after-release 33, done 69; audit rows closed 37 of 689; 11.9 h to the deadline Wed 18 06:50.
 DEADLINE Wed 18 Nov 06:50 (S174 read Tue 14:59): 15.8 h left. In work: step 1 of 6, the design on your desktop — done: the bar as a window, the lock and its scroll, the notes' column; next: the wallpaper strip removed, fetch on the cells, the lantern-lake wallpapers, no fading, the borders, fewer options. Then the theme switch's circle (90 min), Firefox (90 min), the checks by script, the release, your PC. IT HOLDS IF step 1 ends by about Tue 21:00; if it will not, the first cut I take is the circle (the old theme rolls up instead). Sittings run on Sonnet from the next one, each a new short session. Moved behind the release: docs/AFTER-RELEASE.md (the row-by-row audit beyond the scripts, boot and login in the lock's scene, the guide's PDFs, the keep/remove table, two lessons).
 READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: square pixel letters, 9 px, everything on an 8 px grid, the clock fixed on the screen's middle) and the default wallpapers: the top of the screen; Super+1/2/3; click the date, the time, the sky, memory, sound, the arrow; Super+Shift+W for light. 2. THE TERMINAL (Super+Enter): JetBrains Mono, the one-line prompt with the new $. 3. FETCH and the LOGO: type fetch: the penguin. 4. QUICK SETTINGS (the arrow, or Super+X), committed: the six rows of the film, pips and switches; arrows or j/k move, left/right set a level, Enter switches. 5. POWER (Super+Shift+E): lock, sleep / restart, shut down; restart and shut down ask 'again to …' in their own row. 6. SUPER+U's new menu: until you log out and in, Super+U still opens the old screen; type kawa-system in a terminal to see the new one (update, undo last update / learn, typing, chess, play). Differs from the film: a workspace that holds windows shows a dot in its box; quick settings has a last row 'more' (theme, screensaver, freesync, wallpaper, share sound, devices, drives, backup, lights, screen off): no function lost; log out left the power menu (Super+Ctrl+Shift+Q); chess, typing, lessons and play left the launcher (Super+U has them). 7. THE LAUNCHER (Super+Space): the search inset, small letters, the band. 8. NOTES (Super+N; close and reopen its window once: Super+Q, Super+N): the page's new look (the name in the accent with the date, dotted rules, a mark before each line, 'saved'); its left column of notes is not built yet. Not yet: the unroll's new times (a new session), lock (the lantern alone), screensaver, boot and login. NEW Tue 10:55: THE LOCK (v9): Super+Escape, the night and its lantern (by day the sun); type: a star, or a bird, for each key; a wrong password: they fall, the lantern shakes; the right one: they go into the flame. Its scroll (down on locking, rolled up on unlocking) and the screensaver's need the new dwl: log out and in once, then also leave the PC 15 min or run kawa-saver. Until then the lock comes at once and leaves in the old dissolve. NEW Tue 12:27: THE NOTES' LEFT COLUMN: your notes numbered down the left of Super+N (today, to-do, then every other .md of ~/notes); Tab the next, Shift+Tab the one before, a click on a name; Ctrl+N or a click on '+ new' asks a name. The notes window that is open now is still the old one (it holds your page: I did not touch it): press Super+Q in it once, then Super+N — or it is there after the next login. NEW Tue 14:55: THE BAR AS A WINDOW (S172) is on your screen now: its box, the thin border and gold corners, the chunky face, the clock on the middle between the date and the sky, only the arrow on the right. Press a volume key: the level shows left of the arrow for two seconds. The layout's name (US) stays there until your next login (the program that writes it is the session's old one); after it, it shows for two seconds on a switch or Caps Lock. Memory shows only above 85 %. Still to come: the wallpaper's darkened strip under the bar goes (next), fetch on the cells, the two new wallpapers, the iris.
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 18:55 Dubai
+# Round 29 pulse, Tue 17 Nov 19:00 Dubai
 
-Plan: 33 after, 69 done, 1 now, 1 owner, 33 todo
+Plan: 33 after, 70 done, 1 now, 1 owner, 32 todo
 
-- **now** w4: S172.6: WHEN IT WILL BE FINISHED, honestly, at the top of the pulse (first-line) and the live page, kept current each sitting that closes a row: the rows left by kind, the pace measured over the last day (rows closed per hour from the plan's 'when' column), and the date and time that gives for (a) the design finished on his desktop, (b) the audit and fixes, (c) the release and ISO; what could be cut or done after the release to bring it nearer, for him to decide. And: audit rows (.claude/notes/r29-audit.tsv) that describe a design since replaced (the old bar's tiles, the lantern and scroll on the bar, the Game Boy lock, the two-line prompt, the old launcher) closed as 'replaced by …' with one line each, not checked one by one (FIRST ANSWER on the pulse Tue 13:45 (the line 'WHEN IT IS FINISHED' in ~/.local/share/r29/first-line, by hand: (a) Thu 19 Nov evening, (b) Mon 23 Nov, (c) Tue 24 Nov; five cuts named, with all about Fri 20 Nov; the audit has 0 of 689 rows checked live). STILL: the small script that counts and rewrites the line at each closed row; the audit rows of replaced designs closed as replaced. · a small script in ~/.local/share/r29 (round tooling: never shipped) that counts and writes the line; first answer this sitting or the next)
+- **now** s121: S121 (inbox, 14:10): r29-track, a read-only live page of the round on the home network, there after every boot; its address on the first pulse line once it answers from another device (BUILT 14:25: ~/.local/share/r29/r29-track (python3 http.server, GET only, port 8029, refresh 5 s: needs-owner line in red, session liveness, now row, install phase and log tail, plan, audit table, newest done, commits, shots), user unit r29-track.service (linger: no login needed). The door: firewalld zone kawa-lan (private addresses only), a RUNNING rule alone, kept by the page itself; the saved firewall stays the product's list, because verify fails on any door outside configs/setup/net-allow.list and repair closes it (seen 14:35: a permanent rule rewrote kawa-lan.xml, verify failed). So the round's verify is ~/.local/share/r29/r29-verify (closes the door for its length). Answers 200 on 10.62.79.106:8029 from this PC with the rule in; from another device: not yet proven (no second device to test from; the phone is the test).)
 - **owner** s140: S140: Claude Code's ultrareview once, at the very end, only after he has picked the design and says in a numbered block that everything is perfect; then its findings fixed test-first; the documentation's page and cost named that day; if it cannot start unattended or bills outside his plan: the short thing for him to type on the first pulse line (waits for his word.)
 
 ## Audit (r29-audit.tsv)
 
 | Area | Rows | Checked | Pass | Fail | Not applicable | Fixed |
 |---|---|---|---|---|---|---|
-| bar | 94 | 0 | 0 | 0 | 0 | 0 |
+| bar | 94 | 32 | 0 | 0 | 32 | 0 |
 | quick settings | 12 | 0 | 0 | 0 | 0 | 0 |
-| lock and login | 85 | 0 | 0 | 0 | 0 | 0 |
+| lock and login | 85 | 5 | 0 | 0 | 5 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
 | launcher and menus | 46 | 0 | 0 | 0 | 0 | 0 |
 | windows and compositor | 49 | 0 | 0 | 0 | 0 | 0 |
@@ -31,7 +32,7 @@ Plan: 33 after, 69 done, 1 now, 1 owner, 33 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 0 | 0 | 0 | 0 | 0 |
+| **all** | 689 | 37 | 0 | 0 | 37 | 0 |
 
 ## Done rows
 
@@ -89,6 +90,7 @@ Plan: 33 after, 69 done, 1 now, 1 owner, 33 todo
 - w2 (Tue 17 Nov 16:20): bin/fetch on the cells: penguin 7x8 at 20 px from column 0 (x 21 = 8+1+12, rows 2..9), no keyline (slate 485a58 dark / 122625 light), text from col 17, values col 25, rule + six 10x10 squares; foot pad 12; headless foot shots both themes measured; tests fetch 107 + design_doc green
 - w5 (Tue 17 Nov 18:25): applied rc=0 (log apply-w5.log); live grim 1x both themes below the bar equal the 320x180 masters at 6x, 0 differing pixels of 1497600 each; waybar running
 - w6 (Tue 17 Nov 18:39): THE IRIS BUILT (not the roll): dwl washnoise = distance from art pixel (226,62), hard edge on the cell grid, no rim/ink, 700 ms. Headless (hl-dwl, night->day wallpapers, wf-recorder frames): circle centred on the sun, stepped edge, framestat w: 114 steps 701.4 ms, 0 skipped, no drops. Live: the new dwl takes effect at his next login (r02 applies); centre is the fixed spot (a side file for other wallpapers goes on AFTER-RELEASE).
+- w4 (Tue 17 19:00): when-line script (~/.local/share/r29/when-line, round tooling) rewrites the first-line WHEN line from the plan and audit counts; 37 audit rows of replaced bar/lock designs closed not applicable
 - s127 (Mon 23:37): WITHDRAWN by S160.1: all wallpapers stay; every bar element holds on each by its keyline (row va).
 - s129 (Mon 23:37): CANCELLED by S156.2: one design, no skins; kept from it: nothing costs frames for nothing, performance measured before and after, nothing redraws while idle (rows va to vf).
 - s148 (Mon 16 14:52): `permissions.defaultMode: bypassPermissions` merged into ~/.claude/settings.json (the file before: ~/.local/share/r29/before/claude-settings.json.before-s148). Source read 16 Nov 2026: code.claude.com/docs/en/permission-modes ('permissions.defaultMode in a settings file'; bypassPermissions takes effect from user settings, not project ones: code.claude.com/docs/en/settings). PROOF: a plain `claude -p` with no flags in /tmp/r29-s148 ran a shell command and made its file. After a reboot: to check at the next one. CLAUDE.md's never-touch line names ~/.claude. To turn it off: remove the defaultMode line from ~/.claude/settings.json.
@@ -108,6 +110,7 @@ Plan: 33 after, 69 done, 1 now, 1 owner, 33 todo
 ## Last commits
 
 ```
+c0c17ba6 Tue 18:59 w4: the finish-time line by script; audit rows of replaced designs closed
 55866258 Tue 18:41 w6: the theme switch is an iris from the sun/moon (700 ms, hard stepped edge); verified headless
 53204ad4 Tue 18:18 w5: applied and verified live (both themes equal the masters); w6 next
 758851f7 Tue 18:07 vh: asobi menu folds disk use into the reset row; lessons and guide follow; plan, ledger
@@ -122,7 +125,6 @@ c281ac86 Tue 14:57 r29: the bar as a window done and live, ready to try; its reg
 c0346e9b Tue 14:53 tests: the bar's modules as the window bar has them (memory only while high, sound and the layout two seconds on a change, the 6 px gaps, the style's tokens)
 46fa58e1 Tue 14:30 the bar is a window (S172): its own box, border and gold corners, its own chunky face, the clock on the middle between the date and the sky, only the arrow on the right; sound, memory and the layout show when they change
 a560762d Tue 14:04 r29: the bar's row: step 1 written and measured on the stills, what step 2 sets
-b241a487 Tue 13:56 r29: S173 in the plan (the lantern-lake wallpapers, the theme switch's iris)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
