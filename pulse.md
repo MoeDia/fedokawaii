@@ -4,7 +4,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 18:40 Dubai
+# Round 29 pulse, Tue 17 Nov 18:45 Dubai
 
 Plan: 33 after, 69 done, 1 now, 1 owner, 33 todo
 
@@ -108,6 +108,7 @@ Plan: 33 after, 69 done, 1 now, 1 owner, 33 todo
 ## Last commits
 
 ```
+55866258 Tue 18:41 w6: the theme switch is an iris from the sun/moon (700 ms, hard stepped edge); verified headless
 53204ad4 Tue 18:18 w5: applied and verified live (both themes equal the masters); w6 next
 758851f7 Tue 18:07 vh: asobi menu folds disk use into the reset row; lessons and guide follow; plan, ledger
 5a4096e0 Tue 17:18 vg: window borders already carry their brass fittings (verified headless); vh next
@@ -122,7 +123,6 @@ c0346e9b Tue 14:53 tests: the bar's modules as the window bar has them (memory o
 46fa58e1 Tue 14:30 the bar is a window (S172): its own box, border and gold corners, its own chunky face, the clock on the middle between the date and the sky, only the arrow on the right; sound, memory and the layout show when they change
 a560762d Tue 14:04 r29: the bar's row: step 1 written and measured on the stills, what step 2 sets
 b241a487 Tue 13:56 r29: S173 in the plan (the lantern-lake wallpapers, the theme switch's iris)
-93188b36 Tue 13:41 r29: the bar's row surveyed (S172); its face comes into the tree with its builder
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
