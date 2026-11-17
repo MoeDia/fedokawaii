@@ -3,7 +3,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 07:40 Dubai
+# Round 29 pulse, Tue 17 Nov 07:41 Dubai
 
 Plan: 55 done, 1 now, 1 owner, 66 todo
 
@@ -93,6 +93,7 @@ Plan: 55 done, 1 now, 1 owner, 66 todo
 ## Last commits
 
 ```
+1cee5e9b Tue 07:41 the notes page's look (S163.4): the name in the accent with the date and its rule, dotted rules, a mark before each written line, saved at the foot
 929677e2 Tue 07:15 r29: the launcher's entries done; how notes will be built
 8b538591 Tue 07:13 chess, typing, the lessons and play leave the launcher's list: Super+U has them (S154.8)
 af5e9b07 Tue 06:51 the scroll's times (v9-spec 8): a menu, a notice and a warm window unroll in 200 ms and roll up in 130; notices roll instead of dissolving, the level display at once
@@ -107,7 +108,6 @@ a3455607 Tue 04:42 Sumi Face: the one face with its small letters and the one si
 d3cf69f5 Tue 04:24 r29: the v9 bar applied and shot in both themes; the menus next
 95a15d3d Tue 04:22 the bar in the face he agreed (S171, v9): square pixel letters 9 px tall on an 8 px grid, 7 + 9 + 7 rows, the clock on the screen's middle, values in fixed slots, ticks
 48ef4ed1 Tue 03:55 the one-cell checks read the face's real advance; r29: the prompt, logo and terminal face done and applied; the menus next
-664e174c Tue 03:47 the terminal's face: JetBrains Mono Nerd Font v3.5.1, pinned (S157.2); its cell 10 × 20: the icons' cells, the keycaps, fetch's logo in full blocks; UDEV Gothic NF goes
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
