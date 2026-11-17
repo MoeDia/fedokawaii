@@ -73,7 +73,7 @@ they break.
 | r27-13c | the timed quiet ends by its timer | tests/menus/test_quick.sh "dnd: the timer that ends it" |
 | r24-26 | Alt+F and the share picker: the first option highlighted | tests/menus/test_panel.sh "a menu opens keyboard-first" · tests/menus/test_share.sh "two screens: the link icon" |
 | r24-38 r25-12 | fast clicking counts every click; a launcher click toggles, mouse and keys one | tests/menus/test_panel.sh "a fast clicker: 40 clicks" · tests/menus/test_panel.sh "a click is never a held key" · tests/menus/test_menu.sh "its key pressed fast" |
-| r24-9 | Super+N rapid: every press toggles | tools/regress/warm-rapid.sh · tests/menus/test_hotkeys.sh "pressed fast, every press counts" · tests/menus/test_hotkeys.sh "the warm keys (Super+N, Super+V, Super+U)" |
+| r24-9 | Super+N rapid: every press toggles | tools/regress/warm-rapid.sh · tests/menus/test_hotkeys.sh "pressed fast, every press counts" · tests/menus/test_hotkeys.sh "the warm keys (Super+N, Super+V)" |
 | r24-10 | screen recording in quick settings | tests/menus/test_quick.sh "record: on while kawa-record" |
 | r24-11 | calendar previous, next, today: every press, no glitch | tests/menus/test_calendar.sh "December → next → January" · tests/menus/test_calendar.sh "the cursor stays on the key that paged" · tests/menus/test_panel.sh "--stay (the calendar's months)" |
 | r24-3 r27-21-bug6b r27-bug-6b | the calculator's and the launcher's answers: no flicker, the footer whole | tools/regress/launcher-calc.sh · tests/look/test_calc.sh "bug 6, the rest (seen frame" · tests/look/test_calc.sh "bug 6 (the answer's row flickered" · tests/content/test_notes.sh "nothing written over the footer while typing" |
