@@ -679,7 +679,7 @@ is drawn in Sumi UI.
   screen's foot in 0.4 s and the lantern (the sun) goes one of the lantern's pixels left, then right, once. The
   right one: they travel into the flame (the sun) in 0.5 s, slow away and fast in, the flame fills the light box in
   0.2 s (five frames), and the scene rolls up (§11). Nothing fades anywhere in it. What PAM says is one line of
-  words low on the screen (`words`). 5 s with nothing happening and the screens go off.
+  words low on the screen (`words`), in the desktop's face, 12 px, `strong`, no halo (`window.kawa.plain`). 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into
   `configs/setup/greeter/`; it takes the lock's scene in its own step): a Game Boy screen, a temple gate and its tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
   "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session

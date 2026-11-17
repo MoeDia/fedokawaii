@@ -880,6 +880,8 @@ window.kawa #input-field {{ min-width: 1px; min-height: 1px; font-size: 1px; let
 window.kawa #input-field selection {{ background: none; color: transparent; }}
 /* the login's one line of words (an expiring password, a session that will not start): over a painting, its own halo */
 window.kawa #error-label {{ color: {ink('strong')}; text-shadow: 0 0 3px {ink('ground')}, 0 0 3px {ink('ground')}, 0 0 2px {ink('ground')}, 1px 1px 1px {ink('ground')}, -1px -1px 1px {ink('ground')}; }}
+/* the lock's (kawa-lockmod marks its night and its day `plain`): on the flat ground, the ink alone — nothing soft —, in the desktop's one face */
+window.kawa.plain #error-label {{ text-shadow: none; font-family: "Sumi Face"; font-size: 12px; }}
 """
 
 

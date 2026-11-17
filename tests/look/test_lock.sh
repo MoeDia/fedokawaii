@@ -586,6 +586,10 @@ for v in 'sscanf(line, "sky %d %d %15s %15s"' 'sscanf(line, "typed %d %d %d %d %
     'int f = S.typed && way_t0 ? 0 : (int)(ms / an->ms % an->n);' 'if (S.sam || S.typed)' 'guint r = 0x9E3779B9u;'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done
+grep -Pzq 'add_class\(gtk_widget_get_style_context\(win->window\), "kawa"\);\n\tif \(S.typed\).*\n\t\tgtk_style_context_add_class\(gtk_widget_get_style_context\(win->window\), "plain"\);' "$m" && _ok || _no "the night's window not marked plain"
+for t in dark light; do
+  grep -qF 'window.kawa.plain #error-label { text-shadow: none; font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words on the lock keep the login's halo, or are not in the desktop's face"
+done
 f=$(sed -n '/^static void typed_paint/,/^}/p' "$m")
 lacks "$f" "paint_with_alpha" "a mark drawn see-through"; lacks "$f" "rgba" "a mark's ink see-through"
 grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
