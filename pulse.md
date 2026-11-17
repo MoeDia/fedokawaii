@@ -3,7 +3,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458)
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Tue 17 Nov 10:15 Dubai
+# Round 29 pulse, Tue 17 Nov 10:20 Dubai
 
 Plan: 56 done, 1 now, 1 owner, 66 todo
 
@@ -94,6 +94,7 @@ Plan: 56 done, 1 now, 1 owner, 66 todo
 ## Last commits
 
 ```
+5c0614b3 Tue 10:16 r29: the full suite started as a unit; where its result is
 cd923c4b Tue 10:14 the lock and the screensaver of design v9 in the tree: their art from tools/build-lock.py, the Game Boy lock's and its sleep's files retired, the tests rewritten for the night and the sun
 45391013 Tue 09:51 the screensaver's design v9: the lock asleep as a plain scene (stars still, the lantern dimmed with an ember; the sun a ring), coming down and leaving as the lock's scroll
 eee85d4f Tue 09:25 dwl: locking, the lock's scroll comes down over the desktop on its lacquer rod (0.9 s), as it rolls up again on the right password
@@ -108,7 +109,6 @@ af5e9b07 Tue 06:51 the scroll's times (v9-spec 8): a menu, a notice and a warm w
 5f760ec1 Tue 06:46 the launcher in the family: its search inset and rule, the apps on the family's columns in small letters; the band's and the inset's own inks
 9a124b4a Tue 06:28 r29: power and Super+U in the family are in; the launcher next
 557413df Tue 06:25 power and Super+U as menus of the family (kawa-menu --family): few rows, their signs and letters; restart and shut down ask twice in their own row
-d25f4928 Tue 05:59 r29: quick settings in the family is in; what comes next for the menus
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
