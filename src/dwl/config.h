@@ -57,7 +57,7 @@ static const float fullscreen_bg[]         = {0.059f, 0.055f, 0.047f, 1.0f};
  * switch a dungeon's next room (heya, one speed, wall to wall), a menu or warm window a hanging scroll
  * (omori, a weight falling and bouncing); tiled windows making room flow to their places. Every frame
  * the screen shows is drawn for the moment that frame reaches the screen; never a full-screen window;
- * unlocked, the lock screen rolls up off the desktop, a scroll (locking: at once). 0: everything at once */
+ * the lock screen comes down over the desktop and rolls up off it, a scroll. 0: everything at once */
 static const int animations                = 1;
 static const unsigned int anim_open_ms     = 300;  /* a window opening */
 static const unsigned int anim_close_ms    = 220;  /* …closing */

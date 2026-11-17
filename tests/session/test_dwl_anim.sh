@@ -182,19 +182,22 @@ case_ "windows 8 px from the screen's edges and from the bar's lower hairline (o
 grep -q '^static const unsigned int outergappx *= 8;' "$CH" && grep -q '^static const unsigned int gappx *= 8;' "$CH" \
   && grep -q 'int n = 0, gap = (int)outergappx;' "$P" && _ok || _no "the edge gap"
 
-case_ "unlocked: the lock screen rolls up off the desktop, a hanging scroll (design v9: anim_unlock_ms 900, a ghost of each screen's lock over it all, its picture never moved or faded, cut at a 12-row lacquer rod with gold ends that rises to the top); locking: at once"
+case_ "unlocked: the lock screen rolls up off the desktop, a hanging scroll (design v9: anim_unlock_ms 900, a ghost of each screen's lock over it all, its picture never moved or faded, cut at a 12-row lacquer rod with gold ends that rises to the top); locking: the same scroll comes down over the desktop once the lock has drawn itself, the lock and its ground out of sight until it is down — never over a desktop locked already"
 grep -q '^static const unsigned int anim_unlock_ms   = 900;' "$REPO/src/dwl/config.h" && grep -q '^+	if (animations && dissolveok()) {$' "$P" \
   && _ok || _no "anim_unlock_ms"
 f=$(added ghostrollup)
-grep -q 'g->tree = wlr_scene_tree_create(parent);' <<<"$f" && grep -q 'g->rollup = mounted == 2 ? 3 :' <<<"$f" \
+grep -q 'g->tree = wlr_scene_tree_create(parent);' <<<"$f" && grep -q 'g->rollup = mounted >= 2 ? mounted + 1 :' <<<"$f" \
   && grep -q '^+				ghostrollup(m, m->lock_surface->surface->data, layers\[LyrBlock\],$' "$P" \
   && grep -q '^+						anim_unlock_ms, 1.0, 2);$' "$P" && _ok || _no "ghostrollup for the lock"
 f=$(added lockroll)
-grep -q '^#define LOCK_ROD 12$' <(sed 's/^+//' "$P") && grep -q 'int foot = (int)lround(h \* (1.0 - p)) - LOCK_ROD, top = MAX(foot, 0), i, y;' <<<"$f" \
+grep -q '^#define LOCK_ROD 12$' <(sed 's/^+//' "$P") && grep -q 'int foot = (int)lround((h + LOCK_ROD) \* open) - LOCK_ROD, top = foot < 0 ? 0 : foot > h ? h : foot, i, y;' <<<"$f" \
   && grep -q 'static const int rows\[6\] = { 1, 2, 4, 2, 2, 1 };' <<<"$f" && grep -q '{ 63 / 255.f, 11 / 255.f, 0 }' <<<"$f" \
   && grep -q 'static const float gold\[3\] = { 226 / 255.f, 181 / 255.f, 64 / 255.f };' <<<"$f" \
   && grep -q 'rodpart(&g->dis, g->tree, 7, 0, x + w - 8, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);' <<<"$f" \
-  && grep -q 'lockroll(g, smooth(t));' "$P" && _ok || _no "the lock's rod: 12 rows in the spec's inks, an 8 x 10 gold block at each end"
+  && grep -q 'lockroll(g, g->rollup == 4 ? smooth(t) : 1.0 - smooth(t));' "$P" && _ok || _no "the lock's rod: 12 rows in the spec's inks, an 8 x 10 gold block at each end"
+grep -q '^+		m->lockroll = !locked && animations && dissolveok();$' "$P" \
+  && grep -q '^+			if (m->lockroll && m->lock_surface->surface->data)$' "$P" && grep -q '^+						anim_unlock_ms, 1.0, 3);$' "$P" \
+  && grep -q '^+	if (g->rollup == 4 && cur_lock) {' "$P" && grep -q '^+	if (g->rollup == 4 && locked) {' "$P" && _ok || _no "the scroll coming down on locking"
 case_ "the screensaver over the lock: its own scene layer above the lock's, for the user's own kawa-saver alone (/proc/PID/exe); the lock holds no frame under it; a saver that does not go is taken off within SAVER_GUARD_MS"
 grep -q '^+	LyrIMPopup, LyrWash, LyrWashOver, LyrBlock, LyrSaver, NUM_LAYERS }; ' "$P" && _ok || _no "LyrSaver above LyrBlock"
 f=$(added issaver)
