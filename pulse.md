@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 16:15 Dubai
+# Round 29 pulse, Wed 18 Nov 16:20 Dubai
 
 Plan: 80 done, 1 now, 1 running, 57 todo
 
@@ -122,6 +122,7 @@ Plan: 80 done, 1 now, 1 running, 57 todo
 ## Last commits
 
 ```
+d786477a Wed 16:16 r29: S189 film part 3 recorded and joined; plan row
 b39077a7 Wed 16:13 r29: S188 film part 3 script fixed, rerun started; plan row
 3d86ae1b Wed 15:52 r29: S187 film part 3 script started headless; plan row
 43df235d Wed 15:30 r29: S186 surfaces row system points at bin/kawa-system; plan row
@@ -136,7 +137,6 @@ adf9fb66 Wed 13:25 r29: S180 the default wallpapers are one kanji, 灯 (kanji-ni
 3920fb46 Wed 12:39 r29: k2 gallery done (27 surfaces, both themes); k3 now
 284d39b8 Wed 12:18 r29: k2 gallery rerun with the unit's PATH fixed (note on the row)
 c5df7ace Wed 11:58 k2: gallery unit started; r01 rehearsal waits for codeberg.org
-e5bcf595 Wed 11:38 r01: row: final9 red only because codeberg.org does not resolve (host too); rehearsal to rerun when it answers
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
