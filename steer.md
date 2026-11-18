@@ -2199,3 +2199,10 @@ Owner, Wed 18 Nov 13:20 and 13:29, of the kanji wallpapers: "ya cool this wall w
 
 1. **The kanji pair is confirmed as the default (S180), with its colours taken from the bar's own.** `design/wallpapers/kanji.py` and both pictures are replaced: the night ground is now (16, 14, 13), the warm black of the lock, a step under the bar's ground, where S180 had a cold navy; the night kanji is the bar's ink (231, 207, 161); the day ground stays (241, 235, 215), a step lighter than the bar's; the day kanji is the light theme's accent (200, 64, 28).
 2. **Keep them tied.** The wallpaper's two colours per theme come from the theme's palette, not from numbers of their own: if the palette's ground, ink or accent ever changes, the wallpapers are redrawn from it, and a test compares them.
+
+## S182
+Owner, Wed 18 Nov 16:53: "ditch the freesync toggle in the quick settings just decide the default best behaviour yourself and move quicker refine way faster and conserve even more tokens and make sure that u use fable even less to conserve the limit GO QUICK".
+
+1. **The FreeSync toggle leaves quick settings** (both pages) and nothing replaces it. The default: variable refresh on for a full-screen window on a display that supports it, off on the desktop (no flicker in menus and terminals). If dwl cannot do per-window, pick whichever of always-on or always-off shows no flicker on his monitor in a scripted check, and say which in one line. Its code, test and docs follow.
+2. **Fable: none from now** except the one read-only design review before the tag (S174.1), and that only if the week's limit allows; otherwise skip it. Sonnet and Haiku do everything; Opus only after two Sonnet failures on the same thing.
+3. **Quicker:** one row a sitting, the smallest change that works, tests for what was touched (the whole suite only as the background unit), no re-reading of history, no long write-ups: one line a row in the plan. Rough goes to `docs/ROUGH.md` and on.
