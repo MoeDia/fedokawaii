@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 03:20 Dubai
+# Round 29 pulse, Thu 19 Nov 03:25 Dubai
 
 Plan: 88 done, 1 now, 1 running, 49 todo
 
@@ -130,6 +130,7 @@ Plan: 88 done, 1 now, 1 running, 49 todo
 ## Last commits
 
 ```
+1beac51a Thu 03:21 r29: s128 closed (keep table); d06 now
 acd103a9 Thu 02:57 r29: d05 closed (Super+U 6 rows, quick settings 25 actions); s128 now
 fa59e063 Thu 02:37 r29: d04 closed (ISO scan moves to r01); d05 now
 f636240a Thu 02:17 r29: d04 slice 6 (demon/angel/oni and boot splash pinned)
@@ -144,7 +145,6 @@ b0dd9a3c Thu 00:36 r29: d04 slice 1 (installed scan clean; rest listed)
 61144eda Wed 23:15 r29: d03 absolute pointer in headless found (clamp to 0,0 then move); next hover script
 b16e4a88 Wed 22:55 r29: d03 hover pass tried live: no absolute pointer; next in headless
 608260c0 Wed 22:34 r29: d03 lock row uses the vd shots; next steps on the row
-83de63ab Wed 22:14 r29: d03 lock VM proof skipped (types a password); next steps on the row
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
