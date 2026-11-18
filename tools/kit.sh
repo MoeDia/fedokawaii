@@ -195,11 +195,8 @@ for f in "${fonts[@]}"; do
     || { echo "kit: --font $f: ${f%%=*} is still drawn with $(kit_fc fc-match -f '%{family}' "${f%%=*}")" >&2; exit 2; }
 done
 
-# Super+U's window: the size kawa-warm opens it at (the installed one: what the desktop runs;
-# --bin's own when it has one — else the repository's popup measured in the old window)
-warm=$(command -v kawa-warm); [[ -n $bin && -f $bin/kawa-warm ]] && warm=$bin/kawa-warm
-sys_size=$(sed -n 's/^ *system) .*size=\([0-9]*x[0-9]*\) .*/\1/p' "$warm")
-[[ $sys_size =~ ^[0-9]+x[0-9]+$ ]] || { echo "kit: no size for the system window in kawa-warm" >&2; exit 1; }
+# Super+U's window: kawa-system in a floating foot window (kawa-warm no longer holds it: S191)
+sys_size=88x15
 
 # inside the headless dwl: the kit's environment, then each scene and its shot
 cat >"$K/inside.sh" <<EOF
