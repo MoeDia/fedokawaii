@@ -16,7 +16,7 @@
 # ink and brush
 dark  ink-ridges-night     ink-ridges           center  f7ee97b726eb11da2e879e2fa131001abc8cec6aa927d87409c96a4f9a4f70ed  https://raw.githubusercontent.com/erikrjohansson/omarchy-sumi-night-theme/537b6122eb043795c169a3a5a4d626871ad3ec61/backgrounds/3-ridges.png  Sumi Night theme by Erik Johansson (MIT)
 # the lamp — the desktop's own default, one kanji (灯, a light) by night and by day (pixel art of this project)
-dark  kanji-night        kanji-day            center  b21b821f40ce240bfc09513936e4cfca2df9368b176edcefc8b124028a1ee540  toolkit:art/masters/out/kanji-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/kanji.py), no outside source
+dark  kanji-night        kanji-day            center  d9be2b4bae4fed71839913a990ea22337404f1a929fc2322d1937355c684b33c  toolkit:art/masters/out/kanji-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/kanji.py), no outside source
 # the lantern lake — one view by night and by day (pixel art of this project)
 dark  lantern-lake-night   lantern-lake-day     center  afdc520c670c527f49ab0e74c5b64b1786da93c836c786ab7a42bf613c71b2d8  toolkit:art/masters/out/lantern-lake-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
 # the old masters — the desktop's own pixel art after public-domain prints and paintings: demons, ghosts, the thunder and wind gods
@@ -145,7 +145,7 @@ dark  pond-shed            -                    center  84b24d2612e4c8b6908f26c7
 
 # ── light: 122 ───────────────────────────────────────────────────────────
 # the lamp — the desktop's own default, one kanji (灯, a light) by night and by day (pixel art of this project)
-light kanji-day          kanji-night          center  9ceead7e768df9f57cb7a49968277a7e76fb9ed25245574170e934c047dbf5c8  toolkit:art/masters/out/kanji-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/kanji.py), no outside source
+light kanji-day          kanji-night          center  178b2fbf36689fc17608c0b8b00714777a7c23b6b14749cfa60f360d96e16602  toolkit:art/masters/out/kanji-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/kanji.py), no outside source
 # the lantern lake — one view by night and by day (pixel art of this project)
 light lantern-lake-day    lantern-lake-night   center  dad31028ddeea0d49e103b6b232a7ce5a86a024cb557343c35626026b58a78f1  toolkit:art/masters/out/lantern-lake-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
 # Hokusai: Thirty-six Views of Mount Fuji, bridges and poems

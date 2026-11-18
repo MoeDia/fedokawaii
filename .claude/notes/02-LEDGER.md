@@ -5660,3 +5660,4 @@ r29-note-c0b: CLAUDE.md shrunk (round 28 section out), 24 notes files kept until
 r29-note-k2: gallery.sh ran (27 surfaces, both themes), index.png read at top third; 10 registry ids shot elsewhere.
 
 - r29-note-s180: the default wallpapers are one kanji 灯 (kanji-night/kanji-day, tools/kanji.py); the theme-switch circle starts from the screen middle. Verified: masters = design PNGs pixel for pixel, tests green (masters, wallpaper, dwl_anim), applied, live grim 1x both themes (ground and ink pixel counts). Circle in motion + login needed: not yet shown.
+r29-note-s181: kanji pair recoloured from the palette (night ground 100e0d lock, ink e7cfa1 bar text; day ground f0ead6-ish 241,235,215, ink light accent a84222 = 168,66,34 — palette value, not the brief's 200,64,28, since the brief says 'from the palette'); tools/kanji.py reads wada-palette.py; test_masters compares pictures to the tool. Verified: static masters test. Live shot pending apply.
