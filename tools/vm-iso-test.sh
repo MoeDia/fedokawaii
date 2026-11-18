@@ -388,12 +388,12 @@ do_follow() {
 # of each kind in the home, packed with main's kawa-carry; on the next VM, brought back, every file compared
 CARRY_PASSWORD=carry-test
 # (what a home holds for the test: run in that home, the sums on its output)
-carry_things='cd ~; mkdir -p Notes Documents blasphemous-save-backup-20261022 .ssh .config/net.imput.helium/Default .config/fedokawaii
-    echo "- [ ] the list" >Notes/todo.md; echo "مرحبا 日本語" >"Documents/العربية 日本語.txt"
-    head -c 5000000 /dev/urandom >Documents/big.bin; echo save >blasphemous-save-backup-20261022/savegame
-    echo key >.ssh/id_test; chmod 600 .ssh/id_test; printf "%s\n" "{}" >.config/net.imput.helium/Default/Preferences
+carry_things='cd ~; mkdir -p notes work blasphemous-save-backup-20261022 .ssh .mozilla/firefox/test.default .config/fedokawaii
+    echo "- [ ] the list" >notes/todo.md; echo "مرحبا 日本語" >"work/العربية 日本語.txt"
+    head -c 5000000 /dev/urandom >work/big.bin; echo save >blasphemous-save-backup-20261022/savegame
+    echo key >.ssh/id_test; chmod 600 .ssh/id_test; printf "%s\n" "// prefs" >.mozilla/firefox/test.default/prefs.js
     printf "export TEST_KEY=carried\n" >.config/fedokawaii/secrets.sh; chmod 600 .config/fedokawaii/secrets.sh
-    find Notes Documents blasphemous-save-backup-20261022 .ssh/id_test .config/net.imput.helium .config/fedokawaii/secrets.sh -type f -print0 | sort -z | xargs -0 sha256sum'
+    find notes work blasphemous-save-backup-20261022 .ssh/id_test .mozilla/firefox/test.default .config/fedokawaii/secrets.sh -type f -print0 | sort -z | xargs -0 sha256sum'
 carry_env='export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus; export PATH=$HOME/.local/bin:$PATH'
 do_carry_save() {
   local name=$1 img=$2
