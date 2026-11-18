@@ -17,3 +17,4 @@ notes leave the tree).
 - yazi/test_syncplay save_spot: the solo mpv in the test home stalls at start (cause not found: no strace/gdb symbols; bisect kawa-ipc.lua/kawa-resume.lua/mpris in a copy of the test home) — row t03
 
 - test_lessons_course red on days 78-80/88: `tests/content/dojo-standin/browse` needs helium (not installed since Firefox-only); rewrite the stand-in on Firefox headless + marionette (found k1, 18 Nov).
+- test_status "one row running" (repair, after-dnf, after-upgrade): the count sees the live asobi row (kawa-asobi-root/-session run on this PC) as a second running row; make the test's fresh home isolate asobi's state (found k1, 18 Nov; the update/repair rows themselves are right).
