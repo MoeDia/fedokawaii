@@ -18,7 +18,7 @@ text() { wtype -- "$1"; }
 nap() { /usr/bin/sleep "$1"; }
 run() { "$@" >/dev/null 2>&1; }
 quick() { QUICK=1; }                    # (what shows for a second: shot at once)
-play() { local step; local -a steps; IFS=';' read -ra steps <<<"$1"; for step in "${steps[@]}"; do eval "$step" || true; nap 0.3; done; }
+play() { local step; local -a steps; IFS=';' read -ra steps <<<"$1"; for step in "${steps[@]}"; do eval "$step" || true; ((QUICK)) || nap 0.3; done; }   # (no wait after a quick step: the notice is already fading)
 was=$(kawa-theme get); fail=0
 for th in dark light; do
   if [[ $(kawa-theme get) == "$th" ]]; then kawa-wallpaper --restore >/dev/null 2>&1; nap 2   # (a wallpaper left from the other theme: seen S182)
@@ -26,7 +26,7 @@ for th in dark light; do
   while IFS=$'\t' read -r id _ _ show close _; do
     [[ $id == id || $show == - ]] && continue
     (($#)) && [[ " $* " != *" $id "* ]] && continue
-    QUICK=0; play "$show"; ((QUICK)) && nap 0.4 || nap 2.5
+    QUICK=0; play "$show"; ((QUICK)) && nap 0.15 || nap 2.5
     grim "$out/$id-$th.png" || { echo "surface-shots: no shot of $id ($th)" >&2; fail=1; }
     play "$close"; nap 1.2
   done <"$list"
