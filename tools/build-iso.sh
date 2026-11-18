@@ -12,7 +12,7 @@
 # Exit: 0 built (fedokawaii-DATE-COMMIT.iso + .sha256) · 1 failed (the line above says why) · 2 misuse.
 set -Eeuo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-repo=$(cd "$here/.." && pwd)
+repo=${FK_ISO_REPO:-$(cd "$here/.." && pwd)}   # tools/iso-final.sh runs a frozen copy of the tools (no .git): it names the repository
 ref=HEAD out=$HOME/VM/iso/out dev=0
 while (($#)); do
   case $1 in
