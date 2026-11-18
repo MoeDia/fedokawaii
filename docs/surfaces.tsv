@@ -11,7 +11,7 @@ file	menus	the file tools with nothing copied (Super+D): a notice says so	chord 
 shrink	menus	shrink or convert with nothing copied (Super+Z): a notice says so	chord logo z; quick	:	bin/kawa-shrink
 books	apps	the books (Super+R)	chord logo r	key q	bin/kawa-books
 notes	apps	the notes (Super+N)	chord logo n	chord logo n	bin/kawa-notes (a warm window)
-system	system	Super+U, system	chord logo u	key Escape	configs/setup/fedokawaii --popup
+system	system	Super+U, system	chord logo u	key Escape	bin/kawa-system
 system-update	system	Super+U, update	chord logo u; nap 1; key Right	key Escape	the same, its second tab
 system-snapshots	system	Super+U, snapshots	chord logo u; nap 1; key Right; key Right	key Escape	the same, its third tab
 system-backups	system	Super+U, backups	chord logo u; nap 1; key Right; key Right; key Right	key Escape	the same, its fourth tab
