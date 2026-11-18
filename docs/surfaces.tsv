@@ -12,10 +12,6 @@ shrink	menus	shrink or convert with nothing copied (Super+Z): a notice says so	c
 books	apps	the books (Super+R)	chord logo r	key q	bin/kawa-books
 notes	apps	the notes (Super+N)	chord logo n	chord logo n	bin/kawa-notes (a warm window)
 system	system	Super+U, system	chord logo u	key Escape	bin/kawa-system
-system-update	system	Super+U, update	chord logo u; nap 1; key Right	key Escape	the same, its second tab
-system-snapshots	system	Super+U, snapshots	chord logo u; nap 1; key Right; key Right	key Escape	the same, its third tab
-system-backups	system	Super+U, backups	chord logo u; nap 1; key Right; key Right; key Right	key Escape	the same, its fourth tab
-system-learning	system	Super+U, learning	chord logo u; nap 1; key Right; key Right; key Right; key Right	key Escape	the same, its fifth tab
 config	system	the desktop's parts by name (Super+Shift+U)	chord logo+shift u	key Escape	bin/kawa-config
 power	menus	the power menu (Super+Shift+E)	chord logo+shift e	key Escape	bin/kawa-power
 terminal	terminal	a terminal with the prompt	chord logo Return; nap 2; text 'cd ~/dojo/fedokawaii'; key Return	chord logo q	foot, ~/.bashrc.d/fedokawaii.sh

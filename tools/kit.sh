@@ -243,7 +243,7 @@ for s in ${scenes[*]}; do
       ( . "$here/kit-play.sh"; . "$play" ) || fail=1 ;;
     system|system:[0-9])   # Super+U: its foot window as kawa-warm sizes it (app-id float: dwl puts
       # no warm window away); system:N — Tab pressed N times first (the Nth tab after the first)
-      footclient -a float -T system -W $sys_size -- fedokawaii --popup >/dev/null 2>&1 &
+      footclient -a float -T system -W $sys_size -- kawa-system >/dev/null 2>&1 &
       sleep 3; n=\${s#system}; n=\${n#:}
       for ((i = 0; i < \${n:-0}; i++)); do wtype -k Tab; sleep 0.4; done
       grim "$out/\${s/:/-}.png"; wtype -k Escape; sleep 0.5 ;;

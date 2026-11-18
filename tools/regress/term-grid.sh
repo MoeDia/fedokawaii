@@ -43,7 +43,7 @@ cmd() {
     clip)      set -- kawa-clip --tui ;;
     books)     set -- kawa-books --tui ;;
     wallpaper) set -- kawa-wallpaper --tui "$HOME/pick" ;;
-    system)    set -- fedokawaii --popup ;;
+    system)    set -- kawa-system ;;
     yazi)      set -- yazi "$HOME" ;;
     wide)      set -- yazi "$HOME/Wide" ;;
     lazygit)   set -- sh -c "cd $HOME/dojo/demo && exec lazygit" ;;
