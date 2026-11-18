@@ -18,3 +18,5 @@ notes leave the tree).
 
 - test_lessons_course red on days 78-80/88: `tests/content/dojo-standin/browse` needs helium (not installed since Firefox-only); rewrite the stand-in on Firefox headless + marionette (found k1, 18 Nov).
 - test_status "one row running" (repair, after-dnf, after-upgrade): the count sees the live asobi row (kawa-asobi-root/-session run on this PC) as a second running row; make the test's fresh home isolate asobi's state (found k1, 18 Nov; the update/repair rows themselves are right).
+
+- k1 (Wed 18 Nov 06:46): test_report (3) and test_torture (3) red alone: the foot probe "installed but broken (exit 3)", SPOT-06 web-player entry (spotify.desktop is a plain Firefox tab now, the report's check still expects the old form), and a stopped bash left by the shell probe. test_report_rows is green alone (282/0). Cut at the deadline; fix after the release.
