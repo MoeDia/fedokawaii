@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 07:05 Dubai
+# Round 29 pulse, Wed 18 Nov 07:10 Dubai
 
 Plan: 78 done, 1 now, 1 running, 58 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** r01: the release: a new tag and ISO, built twice and byte-identical, installed in a VM | Wed 06:47: k1 cut at the deadline (reds in ROUGH); k2..k4 not run: say so in the report. Start tools/iso-final.sh --release as a user unit, write what to read here, end. (S166.6: the ISO may be built once the approved design is in the product and verified; the default wallpaper waits for row ve. | Wed 07:05 (S-sitting): started user unit r29-iso-final (tools/iso-final.sh 09beaaf, log ~/.local/share/r29/iso-final.log, record ~/VM/iso/final/09beaaf/record). Next sitting: if ~/VM/iso/final/09beaaf/green exists run tools/iso-final.sh --release 09beaaf, then write the report (k2..k4 not run); if red, read the record, fix, rerun.)
+- **now** r01: the release: a new tag and ISO, built twice and byte-identical, installed in a VM | Wed 06:47: k1 cut at the deadline (reds in ROUGH); k2..k4 not run: say so in the report. Start tools/iso-final.sh --release as a user unit, write what to read here, end. (S166.6: the ISO may be built once the approved design is in the product and verified; the default wallpaper waits for row ve. | Wed 07:08: first run red (frozen tools had no .git) fixed in 8babc722 (FK_ISO_REPO). Unit r29-iso-final2 runs tools/iso-final.sh 8babc722: ISO built (1715666944 bytes, sha 5d01e1c0…), VM proof running; log ~/.local/share/r29/iso-final.log, record ~/VM/iso/final/8babc72/record. Next sitting: if ~/VM/iso/final/8babc72/green exists run bash tools/iso-final.sh --release 8babc722, then the short report (k2..k4 not run, reds in ROUGH); if red, read the record, fix, rerun.)
 
 ## Audit (r29-audit.tsv)
 
@@ -120,6 +120,9 @@ Plan: 78 done, 1 now, 1 running, 58 todo
 ## Last commits
 
 ```
+48f2942e Wed 07:09 r01: plan row, ISO built, VM proof running
+8babc722 Wed 07:07 r01: build-iso run from the frozen tools finds the repository (FK_ISO_REPO)
+3d800341 Wed 07:05 r01: ISO build and VM proof started as a user unit, what to read next
 09beaafc Wed 06:47 k1: report/torture reds moved to ROUGH, release row now
 b9920f9e Wed 06:29 k1: plan row, ledger line
 992094e1 Wed 06:27 k1: firefox evidence row (s117), package audit green
@@ -132,9 +135,6 @@ cc5f4956 Wed 04:14 w3: marked done; t03 now; test_verify rerun running, plan
 6bff2d82 Wed 04:01 c0e: p11-kit-server never a weak dependency (fresh install verify red), plan
 6cdcd349 Wed 03:33 c0e: fresh install VM still in phase 3 at 03:32, plan
 f6b81177 Wed 03:13 c0e: fresh install still in phase 3, plan
-fb3d813e Wed 02:43 c0e: timed fresh install started, inbox S177 closed, plan
-9a33fb85 Wed 02:23 c0e: film part 2 verified on the pulse branch, plan, ledger
-e9990ac0 Wed 02:03 c0e: design film part 2 (workspaces, windows, theme switch), plan
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
