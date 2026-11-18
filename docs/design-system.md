@@ -726,8 +726,8 @@ state stepped by a small rule, not a long drawn loop: it costs little and never 
 
 | what | how | ms |
 |---|---|---|
-| a window opens | a Super Famicom's mosaic (mozaiku): the picture in pixels of 32, 16, 8, 4, 2, a fifth of the way each, sampled, never averaged, the first 40 % coming big pixel by big pixel in Bayer order; the window stays at its place, whole pixels, no fade | 300 |
-| a window closes | the same mosaic the other way, from where it stood | 220 |
+| a window opens | slides in from the right edge: the workspace move's family, one speed, a dead stop, whole cells of the wallpaper, clipped to the screen, no fade | 200 |
+| a window closes | slides out to the right edge the same way, from where it stood | 200 |
 | a workspace move (heya) | a dungeon's next room: both workspaces on one strip, wall to wall, the screen long: to a higher one the strip moves left, to a lower one right; one speed, in whole cells of the wallpapers, stopping dead; no rail, no wave; a switch during a move lays the next workspace beyond the last of the front one's windows and goes on from where each stands, at the strip's speed; the bar's stamp lifts and stamps down on the new numeral; the wallpaper stays | 360 |
 | tiled windows making room | flow to their new places on a spring, no overshoot | 300 |
 | a menu, panel or popup, a warm window (Super+N, V), a floating terminal (Super+R, W …) shown · put away | a hanging scroll (omori): two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges, closed the rods lie one on the other; unrolling, the top rod stays and the other falls like a weight, bounces twice; rolls up into its top edge, pulled up gathering speed; a menu (kawa-panel) keeps its rods and silk, full, for as long as it is open (mounted; a dialog, kawa-dialog, has its own rods); the rods and silk at full strength throughout, never faded (S162) | 200 · 130 |

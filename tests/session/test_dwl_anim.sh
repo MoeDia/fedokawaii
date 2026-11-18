@@ -18,10 +18,10 @@
 P=$REPO/src/dwl/dwl.patch CH=$REPO/src/dwl/config.h
 added() { sed -n "/^+$1(/,/^+}/p" "$P"; }
 
-case_ "config.h and config.def.h: on, opening 200 ms (a slide in) and closing 220 (mozaiku), a move 360 with no wave (heya), the lock leaving 420; no switch, no hop's rise or sink"
+case_ "config.h and config.def.h: on, opening 200 ms (a slide in) and closing 200 (a slide out), a move 360 with no wave (heya), the lock leaving 420; no switch, no hop's rise or sink"
 for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')"; do
   grep -q '^static const int animations *= 1;' <<<"$c" && grep -q "^static const unsigned int anim_open_ms *= 200;" <<<"$c" \
-    && grep -q "^static const unsigned int anim_close_ms *= 220;" <<<"$c" && grep -q "^static const unsigned int anim_tag_ms *= 360;" <<<"$c" \
+    && grep -q "^static const unsigned int anim_close_ms *= 200;" <<<"$c" && grep -q "^static const unsigned int anim_tag_ms *= 360;" <<<"$c" \
     && grep -q '^static const unsigned int anim_unlock_ms *= 900;' <<<"$c" && grep -q "^static const unsigned int anim_tag_wave *= 0;" <<<"$c" \
     && ! grep -q 'anim_hop\|anim_fall\|anim_motion\|anim_tag_motion\|anim_scroll_motion\|anim_rise\|anim_drift\|anim_tag_each_ms\|anim_tag_back' <<<"$c" && _ok || _no "animations, anim_*_ms, no switch"
 done
@@ -129,9 +129,9 @@ grep -q 'scrollrods(&c->dis, c->scene, 0, 0, w, c->geom.height, scrollopen(c->an
   && grep -q 'wlr_scene_node_destroy(&d->rod\[i\]->node);' <(added dissolveend) && _ok || _no "the rods"
 grep -q 'wlr_scene_node_set_enabled(&c->scene_surface->node, 0);' <(added applyframe) && _ok || _no "empty clip not handled"
 
-case_ "a closed window's ghost goes in its mosaic the other way over anim_close_ms, its parts kept out of sight in a box of their own"
+case_ "a closed window's ghost slides out to the right edge in whole cells over anim_close_ms, its parts kept out of sight in a box of their own"
 f=$(added ghostapply)
-grep -q 'mozaikushow(&g->dis, pass, g->box.x, g->box.y, g->box.width, g->box.height, 1.0 - t);' <<<"$f" \
+grep -q 'int dx = tagsnap(g->mon, (edge - g->x) \* t)' <<<"$f" \
   && grep -q 'dissolvepart(pass, g->parts\[i\].node, g->parts\[i\].node->x - g->box.x,' <<<"$f" \
   && grep -q '^+	g->ms = anim_close_ms, g->fall = 1;' "$P" && grep -q '^+		if ((now - g->t0) >= g->ms) {' "$P" \
   && ! grep -q 'fallpos\|fallscale\|fallalpha\|g->alpha' "$P" \
