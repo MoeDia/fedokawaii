@@ -12,7 +12,7 @@ from PIL import Image, ImageChops
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIMS = {"power"}     # (lays a shade over the whole screen: its box is not readable from a difference)
-ANCHORED = {"quick", "quick-sound", "calendar", "notice", "file", "shrink", "osd-volume", "osd-brightness"}   # (hung under the bar or at an edge: not centred)
+ANCHORED = {"quick", "weather", "drives", "downloads", "record", "quick-sound", "calendar", "notice", "file", "shrink", "osd-volume", "osd-brightness"}   # (hung under the bar or at an edge: not centred)
 FRAME = 8            # the frame's own band inside the box (rods, hairline, fittings): not ink
 
 

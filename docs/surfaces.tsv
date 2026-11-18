@@ -35,6 +35,6 @@ browser	apps	the browser's empty start page	chord logo b	chord logo q	bin/kawa-b
 weather	menus	the weather's week (a click on the bar's)	run setsid -f kawa-weather --menu	key Escape	bin/kawa-weather
 drives	menus	the drives menu (a click on the bar's mark)	run setsid -f kawa-drives	key Escape	bin/kawa-drives
 downloads	menus	the downloads menu (a click on the bar's mark)	run setsid -f kawa-downloads	key Escape	bin/kawa-downloads
-torrents	apps	the torrents window (the launcher's Torrents)	run setsid -f kawa-torrents	chord logo q	bin/kawa-torrents
+torrents	apps	the torrents window (the launcher's Torrents)	run setsid -f kawa-torrents --open	chord logo q	bin/kawa-torrents
 record	menus	the recording menu (Super+Shift+R): whole screen or region, sound or none	run setsid -f kawa-record	key Escape	bin/kawa-record
 asobi	apps	the ASOBI window (the launcher's ASOBI)	run setsid -f kawa-asobi --window	chord logo q	bin/kawa-asobi
