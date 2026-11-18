@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 15:10 Dubai
+# Round 29 pulse, Wed 18 Nov 15:15 Dubai
 
 Plan: 80 done, 1 now, 1 running, 57 todo
 
@@ -122,6 +122,7 @@ Plan: 80 done, 1 now, 1 running, 57 todo
 ## Last commits
 
 ```
+914d1ae9 Wed 15:10 r29: S185 s179 row: what remains of the old Super+U screen listed (typed commands only), next steps
 f81141dc Wed 14:53 r29: S179.3 a closing window slides out to the right (200 ms, whole cells, clipped), anim-check holds; design system rows
 ea4535d3 Wed 14:30 r29: S179.3 a window opens with a slide in from the right (200 ms, workspace-move family, no mosaic); close still to do
 3d3f5640 Wed 14:10 r29: S179.4 Super+U's update and undo open their own job windows, the five-tab screen has no way in; plan row
@@ -136,7 +137,6 @@ e5bcf595 Wed 11:38 r01: row: final9 red only because codeberg.org does not resol
 f52ff001 Wed 11:20 r01: row: final9 started, no tag before the owner's order (S178)
 2139e45c Wed 11:18 r01: vm-iso-test keeps the readiness check's failed lines when setup stops (final7 and final8 lost them)
 6315ec23 Wed 10:58 r01: row: final7 red at phase 1 readiness (cause not kept), rerun as final8
-dae3736d Wed 10:46 r01: row: final7 started on 4b4add9d
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
