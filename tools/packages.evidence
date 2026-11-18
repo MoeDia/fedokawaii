@@ -30,6 +30,7 @@ ffmpeg|rpmfusion-free|https://rpmfusion.org/Configuration|2026-10-14|manifest 20
 file|fedora|https://packages.fedoraproject.org/search?query=file|2026-10-14|manifest 2026-10-14
 flatpak|fedora|https://packages.fedoraproject.org/pkgs/flatpak/flatpak/|2026-11-05|flatpak-1.19.0^really1.18.4-1.fc45 from fedora (dnf repoquery); the play world's, per user — no system-wide remote
 fontconfig|fedora|https://packages.fedoraproject.org/search?query=fontconfig|2026-10-14|manifest 2026-10-14
+firefox|fedora|https://packages.fedoraproject.org/pkgs/firefox/firefox/|2026-11-18|dnf info firefox on this PC: 160.0-1.fc45 from updates; upstream https://www.mozilla.org/firefox/
 foot|fedora|https://packages.fedoraproject.org/search?query=foot|2026-10-14|manifest 2026-10-14
 fuse3|fedora|https://packages.fedoraproject.org/pkgs/fuse3/fuse3/|2026-11-04|fuse3-3.18.3-1.fc45 from fedora (dnf repoquery)
 fwupd|fedora|https://packages.fedoraproject.org/search?query=fwupd|2026-10-14|manifest 2026-10-14
