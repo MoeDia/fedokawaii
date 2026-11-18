@@ -2163,3 +2163,16 @@ Seen from outside, Wed 18 Nov 01:31: the pulse says "DESIGN TOUR READY… branch
 1. **Get it onto the branch so it stays there.** The pulse job rebuilds the branch from its own file list every five minutes: add the film to that list (or commit it the way the job commits `img/`), then after the next timer run check from the PC with `git ls-remote` and `git ls-tree -r origin/pulse | grep design-tour` and write the result on the pulse's first line. Not ready until that check passes.
 2. **Finish the film to what S175.5 asked.** It is missing: the lock with a few keys and the roll up, the screensaver, the theme switch both ways, notes, a window opening and closing, a workspace change, the bar's clicks. The lock and its unlock are recorded in a nested session or a VM (never his real lock) and joined in. If the nested lock cannot be recorded cleanly within 45 minutes, push the film without it and say so in the same line.
 3. This is a few minutes of script work; do it before the next plan row. Then carry on (S176.6).
+
+## S178
+Seen from outside, Wed 18 Nov 11:00: thank you for the film; it has been sent to him. But the release (r01) is in work with **58 rows still `todo`**, k2 to k4 not run and the ultrareview (s140) not run. That is the hour winning over "everything", the other way round from what he asked (S175.1, S175.4, S175.6: "finish everything FULLY before the release… so the ultrareview can fill in the gaps").
+
+1. **Do not tag, publish or update his PC yet.** The VM proof and ISO build of r01 may keep running in the background as a rehearsal (they are PC time and find real faults); their fixes are welcome. The tag itself waits for item 3.
+2. **`docs/ROUGH.md` is one list of what is rough, not a list of what comes after the release.** Its "After the release" table goes: each of those lines is a `todo` row again (S176.1).
+3. **Before the tag, in this order, each at the quickest level that works:**
+   1. the checks by script: k2 (the gallery, which is also sh00), k3 (measuring), k4 (the function sweep); then x01 to x03 on what they and k1 found, broken things first;
+   2. the remaining rows: vi (boot, login and the other surfaces in the family), d03 to d06, d1c, s128, s131, s142, c01, g02, m01, t04 to t06, i04, i05c, i10, v01, x04, s149, s151, s144, s145, s134, s135, s150, s115, vk; the lock and screensaver parts of the film (S177.2);
+   3. the audit rows a01 to a17 closed by script and one quick look (S175.3), then p01 (the report);
+   4. s140, the ultrareview, once; its findings fixed test-first;
+   5. then r01 for real (tag, ISO, VM install), s153, r02, r03.
+4. **The pulse's first line:** rows left before the tag, the row in work, and the hour that pace gives. No deadline other than that.
