@@ -31,7 +31,7 @@ for line in open(lst):
     if len(f) < 6 or f[0] not in ("dark", "light") or not f[5].startswith("toolkit:art/masters/out/"):
         continue
     im = Image.open(repo / f[5][len("toolkit:"):])
-    if f[1].startswith("lantern-lake-"):   # the wallpapers of our own: 320 x 180, their own palette (tools/lantern-lake.py)
+    if f[1].startswith(("lantern-lake-", "kanji-")):   # the wallpapers of our own: 320 x 180, their own palette (tools/lantern-lake.py, tools/kanji.py)
         if im.size != (320, 180):
             print(f"{f[1]}: {im.size}, not 320 x 180")
         continue
@@ -49,8 +49,13 @@ tmpd=$(mktemp -d); python3 -I -B "$REPO/tools/lantern-lake.py" "$tmpd"
 cmp -s "$tmpd/lantern-lake-night.png" "$OUT/lantern-lake-night.png" && cmp -s "$tmpd/lantern-lake-day.png" "$OUT/lantern-lake-day.png" && _ok || _no "the committed masters differ from the tool's drawing"
 rm -rf "$tmpd"
 
+case_ "the kanji pair (the default wallpapers) is what tools/kanji.py draws, pixel for pixel"
+tmpd=$(mktemp -d); python3 -I -B "$REPO/tools/kanji.py" "$tmpd"
+cmp -s "$tmpd/kanji-night.png" "$OUT/kanji-night.png" && cmp -s "$tmpd/kanji-day.png" "$OUT/kanji-day.png" && _ok || _no "the committed masters differ from the tool's drawing"
+rm -rf "$tmpd"
+
 case_ "no paper at any picture's edges: no print margin, frame line or mount left at a side (build-masters' edge check; the master's T18 review 1, must-fix 1)"
-out=$(cd "$REPO" && python3 -I -B tools/build-masters.py --check $(ls "$OUT"/*.png | grep -v lantern-lake-) 2>&1)
+out=$(cd "$REPO" && python3 -I -B tools/build-masters.py --check $(ls "$OUT"/*.png | grep -v -e lantern-lake- -e kanji-) 2>&1)
 [[ $? -eq 0 && -z $out ]] && _ok || _no "$out"
 
 case_ "the edge check tells a margin from a plain ground: paper over a darker picture is refused, bare paper with things lying on it is not"

@@ -250,9 +250,9 @@ w=$(sed -n '/^+washreply(/,/^+}/p' "$P")
 has "$w" 'strncmp(path, run, n) || path[n] != '"'"'/'"'"' || strstr(path, "/../")' "the answer only into the runtime folder"
 has "$w" 'O_WRONLY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW' "never blocking on a fifo no one reads"
 has "$w" 'S_ISFIFO(st.st_mode) && st.st_uid == getuid()' "a fifo of this user's"
-case_ "the iris: each cell's moment is its distance from the sun/moon's place (art pixel 226, 62 of 320 x 180) over the farthest corner's, 16 bits a cell (moncell); one quad of a GLES 2 shader — cleared once its moment is past (a hard edge on the cell grid, no rim, no ink), the old picture elsewhere; smootherstep over anim_wash_ms, each frame drawn for its refresh"
+case_ "the iris: each cell's moment is its distance from the middle of the screen over the farthest corner's, 16 bits a cell (moncell); one quad of a GLES 2 shader — cleared once its moment is past (a hard edge on the cell grid, no rim, no ink), the old picture elsewhere; smootherstep over anim_wash_ms, each frame drawn for its refresh"
 has "$(added washnoise)" 'n[(size_t)y * gw + x] = MIN(sqrtf(ex * ex + ey * ey) / rmax, 0.9999f);' "the distance from the sun, normalised"
-has "$(added washnoise)" 'float sx = (226.5f / 320.0f) * gw * cell, sy = (62.5f / 180.0f) * gh * cell, rmax = 0;' "the sun's place"
+has "$(added washnoise)" 'float sx = 0.5f * gw * cell, sy = 0.5f * gh * cell, rmax = 0;' "the middle of the screen"
 has "$(added washcover)" 'px[i] = 0xff000000u | (v & 0xff) << 8 | v >> 8;'
 has "$(added washcover)" 'wlr_texture_from_pixels(drw, DRM_FORMAT_ABGR8888,'
 f=$(sed -n '/^+washinit(/,/^+}/p' "$P")

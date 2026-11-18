@@ -4821,14 +4821,14 @@
 +	}
 +}
 +
-+/* each cell's moment: its distance from the sun/moon's place (art pixel 226, 62 of 320 x 180,
-+ * the same spot in both wallpapers), over the distance to the farthest corner: the new theme
++/* each cell's moment: its distance from the middle of the screen (the default wallpapers' kanji,
++ * design S180), over the distance to the farthest corner: the new theme
 + * grows from there in a circle, stepped on the cell grid (the iris, design S173) */
 +static float *
 +washnoise(int gw, int gh, int cell)
 +{
 +	float *n = malloc((size_t)gw * (size_t)gh * sizeof(*n));
-+	float sx = (226.5f / 320.0f) * gw * cell, sy = (62.5f / 180.0f) * gh * cell, rmax = 0;
++	float sx = 0.5f * gw * cell, sy = 0.5f * gh * cell, rmax = 0;
 +	int x, y, k;
 +	if (!n)
 +		return NULL;
