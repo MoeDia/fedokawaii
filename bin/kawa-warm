@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# kawa-warm — the warm windows: notes (Super+N), the clipboard (Super+V) and the system menu
-# (Super+U). Each is started once, at login, and from then on dwl only shows it and puts it
+# kawa-warm — the warm windows: notes (Super+N) and the clipboard (Super+V).
+# Each is started once, at login, and from then on dwl only shows it and puts it
 # away (dwl.patch: warm) — a press is one frame: no program started, nothing read first.
 # Put away, a list starts afresh behind the scenes (its search empty, its cursor on top) and
 # reads its data again as it shows; the notes page is saved and tidied as it goes, and
 # opens at today's note. Closed outright (Super+Q), its key starts it again.
 #
 #   kawa-warm NAME       show it, or put it away (what its key does)
-#   kawa-warm --start    the three, started put away (autostart.sh, at login)
-#   kawa-warm --renew NAME…   clip or system, closed and opened again put away (theme.sh, after
+#   kawa-warm --start    the two, started put away (autostart.sh, at login)
+#   kawa-warm --renew NAME…   clip, closed and opened again put away (theme.sh, after
 #                        an apply: a new size or program at once, no login); one showing is left
 #                        as it is. Never the notes: they hold your page
 #
@@ -19,13 +19,12 @@
 set -u
 RUN=${XDG_RUNTIME_DIR:?}
 FIFO=$RUN/dwl-warm                       # dwl reads "toggle NAME" and "hide NAME" here
-NAMES=(notes clip system)
+NAMES=(notes clip)
 
 spec() {   # spec NAME — its window's title and size, and what runs in it ($cmd)
   case $1 in
     notes)  title=notes     size=64x40  cmd=(kawa-notes --inside) ;;   # (a page: portrait, the notebook's)
     clip)   title=clipboard size=88x27  cmd=(kawa-clip --tui) ;;
-    system) title=system    size=88x15  cmd=(fedokawaii --popup) ;;
     *) echo "kawa-warm: no warm window \"$1\" (${NAMES[*]})" >&2; return 2 ;;
   esac
 }
@@ -51,7 +50,7 @@ case ${1:-} in
   --renew)
     shift
     for n; do
-      [[ $n == @(clip|system) ]] || { echo "kawa-warm: --renew takes clip and system (the notes hold your page)" >&2; exit 2; }
+      [[ $n == clip ]] || { echo "kawa-warm: --renew takes clip (the notes hold your page)" >&2; exit 2; }
     done
     for n; do
       spec "$n"; [[ -e $RUN/kawa-warm-$n.shown ]] && continue
@@ -69,17 +68,13 @@ case ${1:-} in
     case ${2:-} in
       notes)  nvim --server "$RUN/kawa-notes.nvim" --remote-expr 'v:lua.kawa_notes_shown()' >/dev/null 2>&1 ;;
       clip)   : >"$RUN/kawa-warm-clip.shown"; kawa-clip --poke ;;
-      system) : >"$RUN/kawa-warm-system.shown"
-              curl -s --max-time 2 --unix-socket "$RUN/fedokawaii-menu.sock" \
-                --data-binary 'reload-sync(fedokawaii --items)' http://localhost/ >/dev/null 2>&1
-              setsid -f fedokawaii --tick >/dev/null 2>&1 </dev/null ;;   # (the hourglass, while a job runs)
       *) spec "${2:-}"; exit 2 ;;
     esac
     exit 0 ;;
   --hidden)
     case ${2:-} in
       notes) nvim --server "$RUN/kawa-notes.nvim" --remote-expr 'v:lua.kawa_notes_hidden()' >/dev/null 2>&1 ;;
-      clip|system)
+      clip)
         rm -f "$RUN/kawa-warm-$2.shown"
         # what runs in it ended whole — its process group, the terminal's foreground — and
         # started again (the loop, told by .reset, keeps it away)

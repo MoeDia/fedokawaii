@@ -1498,7 +1498,6 @@ case ${1:-} in
                 menu_fzf; (($? == 2)) && menu_plain
               else menu_plain; fi
               exit 0 ;;
-  --window)   exec kawa-warm system ;;   # (Super+U's popup, warm: kawa-warm runs --popup in it, 88×15 (ichimai) — fzf's margin row, the tab bar's two, the system tab's eleven rows, the margin row; the list 36 columns (snapshots, the widest tab shown, ends 3 short of the pane), the pane 13 rows by 50)
   --rows)     fit_rows "${2:-}" ;;
   --items)    fit_items "${2:-}" ;;
   --tick)     tick ;;

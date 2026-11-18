@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/session/test_warm.sh — the warm windows (notes, the clipboard, the system menu): dwl's
+# tests/session/test_warm.sh — the warm windows (notes, the clipboard): dwl's
 # hidden tag and toggle (src/dwl/dwl.patch: warm), and kawa-warm, which starts them, runs what
 # is in them and answers each show and hide. A press is dwl's alone — no process started —
 # so a window shows or goes within the frame. dwl's part is read from the patch (its
@@ -66,12 +66,11 @@ setup; fifo
 rc 0 kawa-warm notes; eq "$(got)" "toggle notes"
 rc 2 kawa-warm music; eq "$(got 0.1)" "toggle notes"
 rm -f "$FIFO"; out=$(kawa-warm clip 2>&1); eq "$?" 1; has "$out" "dwl is not running"
-case_ "--start (login): the three windows, app-ids warm-NAME, their titles and sizes, parked"
+case_ "--start (login): the two windows, app-ids warm-NAME, their titles and sizes, parked"
 setup; python3 -I -c 'import socket, sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1])' "$XDG_RUNTIME_DIR/foot-wayland-test.sock"
 rc 0 kawa-warm --start
 for w in "warm-notes -T notes -W 64x40 -- $REPO/bin/kawa-warm --inside notes" \
-         "warm-clip -T clipboard -W 88x27 -- $REPO/bin/kawa-warm --inside clip" \
-         "warm-system -T system -W 88x15 -- $REPO/bin/kawa-warm --inside system"; do
+         "warm-clip -T clipboard -W 88x27 -- $REPO/bin/kawa-warm --inside clip"; do
   called "^footclient -a $w\$"
 done
 case_ "--open NAME (its key, none running): the window, shown as it starts"
@@ -92,7 +91,7 @@ setup; fifo
 rc 0 kawa-warm --away clip; eq "$(got)" "hide clip"
 rc 2 kawa-warm --away music
 rm -f "$FIFO"; rc 0 timeout 5 kawa-warm --away clip; [[ ! -e $FIFO ]] && _ok || _no "a plain file made where dwl's fifo goes"
-mkfifo "$FIFO"; rc 0 timeout 5 kawa-warm --away system "(a fifo nobody reads — dwl gone: never a wait)"
+mkfifo "$FIFO"; rc 0 timeout 5 kawa-warm --away clip "(a fifo nobody reads — dwl gone: never a wait)"
 case_ "...one that cannot start: five tries in a row, then the window closes"
 setup; fifo; stub kawa-clip 'echo run >>"$TMP/runs"; exit 1'
 rc 1 kawa-warm --inside clip; eq "$(wc -l <"$TMP/runs")" 5
@@ -119,30 +118,24 @@ eq "$(got 0)" "" "(no hide: it was away already)"
 [[ ! -e $XDG_RUNTIME_DIR/kawa-warm-clip.shown ]] && _ok || _no "the clipboard still marked shown (Super+Z would act on it)"
 for p in $(cat "$TMP/runs"); do kill "$p" 2>/dev/null; done
 
-case_ "--renew clip system (theme.sh, after an apply): one put away — its loop and its run ended, opened again put away at its size; one showing left as it is; the notes never"
+case_ "--renew clip (theme.sh, after an apply): one put away — its loop and its run ended, opened again put away at its size; one showing left as it is; the notes never"
 setup
 stub kawa-clip 'echo $$ >>"$TMP/runs"; exec sleep 30'
 python3 -I "$REPO/tests/lib/pty_run.py" --timeout 5 -- kawa-warm --inside clip >/dev/null 2>&1 & W=$!
 for _ in {1..100}; do [[ -s $TMP/runs ]] && break; sleep 0.05; done
 loop=$(cat "$XDG_RUNTIME_DIR/kawa-warm-clip.pid"); run=$(head -n1 "$TMP/runs")
-: >"$XDG_RUNTIME_DIR/kawa-warm-system.shown"
-rc 0 kawa-warm --renew system clip
+rc 0 kawa-warm --renew clip
 ! kill -0 "$loop" 2>/dev/null && _ok || _no "the clipboard's loop still runs"
 ! kill -0 "$run" 2>/dev/null && _ok || _no "what ran in it still runs"
 called "^footclient --no-wait -a warm-clip -T clipboard -W 88x27 -- $REPO/bin/kawa-warm --inside clip\$"
-not_called "^footclient --no-wait -a warm-system" "the system menu, showing: left as it is"
 wait "$W" 2>/dev/null
 setup; out=$(kawa-warm --renew clip notes 2>&1); eq "$?" 2; has "$out" "the notes hold your page"; not_called '^footclient'
-setup; rc 0 kawa-warm --renew system
-called "^footclient --no-wait -a warm-system -T system -W 88x15 -- $REPO/bin/kawa-warm --inside system\$" "none running: opened, put away"
+setup; rc 0 kawa-warm --renew clip
+called "^footclient --no-wait -a warm-clip -T clipboard -W 88x27 -- $REPO/bin/kawa-warm --inside clip\$" "none running: opened, put away"
 
-case_ "--shown/--hidden: the clipboard and the menu marked shown and their lists read again (the menu's hourglass ticker started: it turns only while a job runs); the notes page told through its socket"
+case_ "--shown/--hidden: the clipboard marked shown and its list read again; the notes page told through its socket"
 setup; stub setsid; rc 0 kawa-warm --shown clip; called '^kawa-clip --poke$'
 [[ -e $XDG_RUNTIME_DIR/kawa-warm-clip.shown ]] && _ok || _no "no shown mark"
-rc 0 kawa-warm --shown system; called "^curl .*--unix-socket $XDG_RUNTIME_DIR/fedokawaii-menu.sock --data-binary reload-sync\(fedokawaii --items\)"
-called '^setsid -f fedokawaii --tick$'
-[[ -e $XDG_RUNTIME_DIR/kawa-warm-system.shown ]] && _ok || _no "the menu: no shown mark"
-rc 0 kawa-warm --hidden system; [[ ! -e $XDG_RUNTIME_DIR/kawa-warm-system.shown ]] && _ok || _no "the menu put away: still marked shown"
 rc 0 kawa-warm --shown notes; called "^nvim --server $XDG_RUNTIME_DIR/kawa-notes.nvim --remote-expr v:lua.kawa_notes_shown\(\)\$"
 rc 0 kawa-warm --hidden notes; called "^nvim --server $XDG_RUNTIME_DIR/kawa-notes.nvim --remote-expr v:lua.kawa_notes_hidden\(\)\$"
 rc 0 kawa-warm --hidden clip   # (none running: nothing to end)
