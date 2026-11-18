@@ -24,11 +24,10 @@ case_ "a name fits its row (22 letters of the face from the label's column to th
 while IFS=$T read -r _ _ name _; do ((${#name} <= 22)) && _ok || _no "$name"; done < <(fz_rows | grep .)
 
 act() { setup; answer "pick $1"; kawa-system; }
-case_ "update: the system's screen on its update page — its other pages still a Tab away (nothing lost: S167.4)"
-act update; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --tab update|kawa-warm system|"
-case_ "undo last update: the same screen on its snapshots"
-act "undo last update"; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --tab snapshots|kawa-warm system|"
-has "$(sed -n '/^SECTIONS=/p' "$REPO/configs/setup/fedokawaii")" "update"; has "$(sed -n '/^SECTIONS=/p' "$REPO/configs/setup/fedokawaii")" "snapshots" "the two pages are the screen's own"
+case_ "update: the update in a window of its own (S179.4: no five-tab screen)"
+act update; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --job update|"
+case_ "undo last update: the snapshots in a window of its own"
+act "undo last update"; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --job snapshots|"
 case_ "learn, typing, chess, play: each as its launcher entry starts it"
 act learn; called '^kawa-term --app kawa-learn lessons kawa-learn$'
 act typing; called '^kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing$'
