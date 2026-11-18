@@ -2176,3 +2176,13 @@ Seen from outside, Wed 18 Nov 11:00: thank you for the film; it has been sent to
    4. s140, the ultrareview, once; its findings fixed test-first;
    5. then r01 for real (tag, ISO, VM install), s153, r02, r03.
 4. **The pulse's first line:** rows left before the tag, the row in work, and the hour that pace gives. No deadline other than that.
+
+## S179
+Owner, Wed 18 Nov 12:45, after the design tour film: "i asked for new dark to light and vice versa animation and the new opening and closing windows animation and the super u menu is still super super cluttered according to the video… also regarding the new wallpaper. make even more minimal and ditch the excessive scenery. Make super minimal but cool and serious for pixel art".
+
+1. **New default wallpapers (replaces S173.1):** `still-water-night` (dark) and `still-water-day` (light), in `design/wallpapers/` with their 320 x 180 masters and `still-water.py`: one disc over still water with its mirror, nothing else. Same rules as before: 6x, never smoothed, a test against the masters. The lantern-lake pair stays in the pack, no longer the default.
+2. **The theme switch's circle now starts at art pixel (160, 70)**, which is (963, 423) on 1920 x 1080: the disc's new place in both pictures. The rest of S173.2 stands. Prove it on the live desktop in both directions and say on the pulse whether he must log in again to see it.
+3. **Windows opening and closing (S154.11):** no plan row shows this built. A window opens and closes with a move of the same family as the workspace change (v9-spec 8: 200 ms, no fading). Build it, record it with framestat, put it in "READY TO TRY".
+4. **Super+U must be the short menu everywhere** (update, undo last update / learn, typing, chess, play): the film still shows the old five-tab screen. Remove the old screen from the product, so that no key or entry can open it, and say what he must do (log out and in) for the key to take it on his session. Anything the old screen held that has no other home goes to quick settings' "more" page or is listed for him.
+5. **Then re-record the film** with these four, the lock and the screensaver in it (S177.2), and push it as before.
+6. These come before the other rows of S178.3; S178 otherwise stands (no tag yet).
