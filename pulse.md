@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 22:55 Dubai
+# Round 29 pulse, Wed 18 Nov 23:00 Dubai
 
 Plan: 84 done, 1 now, 1 running, 53 todo
 
@@ -126,6 +126,7 @@ Plan: 84 done, 1 now, 1 running, 53 todo
 ## Last commits
 
 ```
+b16e4a88 Wed 22:55 r29: d03 hover pass tried live: no absolute pointer; next in headless
 608260c0 Wed 22:34 r29: d03 lock row uses the vd shots; next steps on the row
 83de63ab Wed 22:14 r29: d03 lock VM proof skipped (types a password); next steps on the row
 5ff13dda Wed 21:54 r29: d03 the 7 shot elsewhere: what exists for each, next step on the row
@@ -140,7 +141,6 @@ c3ed4049 Wed 19:12 r29: d1c measured on the kanji grounds, no fix needed; d03 no
 fe7d43e8 Wed 18:56 r29: g02 setup copies tracked files only from a git working copy (copy_project, test); plan row, d1c now
 359fb8f1 Wed 18:41 r29: g02 now (plan row)
 2d49ed44 Wed 18:40 r29: k4 function sweep (tools/sweep.sh, 23 surfaces ok dark), kit system window size; plan row
-ce2beb80 Wed 18:12 r29: k2/k3 closed, k4 function sweep now (plan rows)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
