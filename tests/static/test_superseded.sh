@@ -33,4 +33,11 @@ case_ "no tracked file draws or describes the Fedora mark (S108.2)"
 refs=$(cd "$REPO" && grep -vxF tools/regress/README.md <<<"$files" | tr '\n' '\0' | xargs -0 /usr/bin/grep -lIiE -- 'fedora[ _-]?(head|logo|mark)' 2>/dev/null | head -n 5 || true)
 [[ -z $refs ]] && _ok || _no "still there: ${refs//$'\n'/ }"
 
+# r29 d04: the torii of the old lock and boot art is gone: no file named for it, no code line (comments and the
+# wallpapers' own titles aside) draws or names it
+case_ "no tracked file is named for the torii, no code line names it (d04)"
+refs=$(cd "$REPO" && grep -vxF configs/home/.local/share/fedokawaii/wallpapers.list <<<"$files" | tr '\n' '\0' \
+  | xargs -0 /usr/bin/grep -InE -- '^[^#]*torii' 2>/dev/null | grep -vE '^(docs/|tests/)' | head -n 5 || true)
+[[ -z $refs && -z $(grep -i torii <<<"$files") ]] && _ok || _no "still there: ${refs//$'\n'/ }"
+
 done_
