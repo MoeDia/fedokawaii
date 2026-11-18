@@ -7,11 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 18:40 Dubai
+# Round 29 pulse, Wed 18 Nov 18:45 Dubai
 
-Plan: 82 done, 1 running, 56 todo
+Plan: 82 done, 1 now, 1 running, 55 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
+- **now** g02: from z08: setup from a working copy copies untracked files into the toolkit (/usr/local/lib/fedokawaii/docs/projects: 228 files the tree does not track). The toolkit takes tracked files only when the folder is a git working copy; test first
 
 ## Audit (r29-audit.tsv)
 
@@ -123,6 +124,8 @@ Plan: 82 done, 1 running, 56 todo
 ## Last commits
 
 ```
+359fb8f1 Wed 18:41 r29: g02 now (plan row)
+2d49ed44 Wed 18:40 r29: k4 function sweep (tools/sweep.sh, 23 surfaces ok dark), kit system window size; plan row
 ce2beb80 Wed 18:12 r29: k2/k3 closed, k4 function sweep now (plan rows)
 a7c7847d Wed 17:53 r29: S194 film lock part recorded both moods; plan row, k2 now
 83b57b13 Wed 17:32 r29: S193 old Super+U tab rows out of surfaces, kit/term-grid shoot kawa-system; typed menu kept (ROUGH); plan row
@@ -136,8 +139,6 @@ b39077a7 Wed 16:13 r29: S188 film part 3 script fixed, rerun started; plan row
 914d1ae9 Wed 15:10 r29: S185 s179 row: what remains of the old Super+U screen listed (typed commands only), next steps
 f81141dc Wed 14:53 r29: S179.3 a closing window slides out to the right (200 ms, whole cells, clipped), anim-check holds; design system rows
 ea4535d3 Wed 14:30 r29: S179.3 a window opens with a slide in from the right (200 ms, workspace-move family, no mosaic); close still to do
-3d3f5640 Wed 14:10 r29: S179.4 Super+U's update and undo open their own job windows, the five-tab screen has no way in; plan row
-8bf197f4 Wed 13:52 r29: S181 kanji wallpapers take their colours from the palette (tools/kanji.py), masters and list redrawn; s179 note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
