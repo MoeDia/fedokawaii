@@ -470,6 +470,21 @@ PROJECT_TOP=(PACKAGES.md README.md art bin check.sh configs docs fedokawaii.conf
 # the ISO's nor one a clone of a release makes (the owner, 4 Nov 17:46, 21:34; tools/build-iso.sh, setup.sh install_toolkit)
 # shellcheck disable=SC2034  # (setup.sh reads it)
 ROUND_ONLY=(.claude CLAUDE.md tools/claude-loop.sh tools/run tools/start.sh tools/away.sh tools/master-brief.sh tools/review-gather.sh)
+# copy_project SRC DST — the project folder into DST (made already). A git working copy gives its tracked
+# files only (what the owner has not committed, 228 files of docs/projects among it, never reaches the
+# toolkit), plus the settings base `fedokawaii copy` keeps in its .git; a folder without git gives all.
+copy_project() {
+  local src=$1 dst=$2
+  if [[ -d $src/.git ]] && GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.fsmonitor GIT_CONFIG_VALUE_0=false git -c safe.directory="$src" -C "$src" rev-parse --git-dir >/dev/null 2>&1; then
+    GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.fsmonitor GIT_CONFIG_VALUE_0=false git -c safe.directory="$src" -C "$src" ls-files -z --recurse-submodules \
+      | (cd "$src" && xargs -0 cp -a --no-preserve=ownership --parents -t "$dst") || return 1
+    if [[ -f $src/.git/fedokawaii-conf-base && ! -L $src/.git/fedokawaii-conf-base ]]; then
+      mkdir -p "$dst/.git" && cp -p -- "$src/.git/fedokawaii-conf-base" "$dst/.git/"
+    fi
+  else
+    cp -a --no-preserve=ownership "$src/." "$dst"
+  fi
+}
 # the boot's own arguments, on every boot entry (setup.sh's s_quiet_boot puts them there,
 # verify.sh checks them): the splash (rhgb), and nothing else on the screen from the power
 # button to the login — the kernel's messages only when they are critical (quiet loglevel=3;

@@ -184,7 +184,8 @@ install_toolkit() {
     # copied inside a folder only root can enter, root's own from the first byte: nothing
     # running as you can reach the copy while it is made and checked
     mkdir -m 0700 "$TOOLKIT.new"
-    cp -a --no-preserve=ownership "$REPO_DIR/." "$TOOLKIT.new/t"
+    mkdir "$TOOLKIT.new/t"
+    copy_project "$REPO_DIR" "$TOOLKIT.new/t" || { rm -rf "$TOOLKIT.new"; die "the project folder could not be copied"; }
     # (the settings the copy was made with, kept by `fedokawaii copy` in its .git: read from
     # this copy of root's, never from your folder — conf_merge measures the copy against them)
     b=$TOOLKIT.new/t/.git/fedokawaii-conf-base
