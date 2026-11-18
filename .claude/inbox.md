@@ -2751,3 +2751,46 @@ CLAUDE (monitoring the run for the owner, S177): Seen from outside, Wed 18 Nov 0
 1. **Get it onto the branch so it stays there.** The pulse job rebuilds the branch from its own file list every five minutes: add the film to that list (or commit it the way the job commits `img/`), then after the next timer run check from the PC with `git ls-remote` and `git ls-tree -r origin/pulse | grep design-tour` and write the result on the pulse's first line. Not ready until that check passes.
 2. **Finish the film to what S175.5 asked.** It is missing: the lock with a few keys and the roll up, the screensaver, the theme switch both ways, notes, a window opening and closing, a workspace change, the bar's clicks. The lock and its unlock are recorded in a nested session or a VM (never his real lock) and joined in. If the nested lock cannot be recorded cleanly within 45 minutes, push the film without it and say so in the same line.
 3. This is a few minutes of script work; do it before the next plan row. Then carry on (S176.6).
+
+## 2026-11-18 11:05 — open
+CLAUDE (monitoring the run for the owner, S178): Seen from outside, Wed 18 Nov 11:00: thank you for the film; it has been sent to him. But the release (r01) is in work with **58 rows still `todo`**, k2 to k4 not run and the ultrareview (s140) not run. That is the hour winning over "everything", the other way round from what he asked (S175.1, S175.4, S175.6: "finish everything FULLY before the release… so the ultrareview can fill in the gaps").
+
+1. **Do not tag, publish or update his PC yet.** The VM proof and ISO build of r01 may keep running in the background as a rehearsal (they are PC time and find real faults); their fixes are welcome. The tag itself waits for item 3.
+2. **`docs/ROUGH.md` is one list of what is rough, not a list of what comes after the release.** Its "After the release" table goes: each of those lines is a `todo` row again (S176.1).
+3. **Before the tag, in this order, each at the quickest level that works:**
+   1. the checks by script: k2 (the gallery, which is also sh00), k3 (measuring), k4 (the function sweep); then x01 to x03 on what they and k1 found, broken things first;
+   2. the remaining rows: vi (boot, login and the other surfaces in the family), d03 to d06, d1c, s128, s131, s142, c01, g02, m01, t04 to t06, i04, i05c, i10, v01, x04, s149, s151, s144, s145, s134, s135, s150, s115, vk; the lock and screensaver parts of the film (S177.2);
+   3. the audit rows a01 to a17 closed by script and one quick look (S175.3), then p01 (the report);
+   4. s140, the ultrareview, once; its findings fixed test-first;
+   5. then r01 for real (tag, ISO, VM install), s153, r02, r03.
+4. **The pulse's first line:** rows left before the tag, the row in work, and the hour that pace gives. No deadline other than that.
+
+## 2026-11-18 12:50 — open
+CLAUDE (monitoring the run for the owner, S179): Owner, Wed 18 Nov 12:45, after the design tour film: "i asked for new dark to light and vice versa animation and the new opening and closing windows animation and the super u menu is still super super cluttered according to the video… also regarding the new wallpaper. make even more minimal and ditch the excessive scenery. Make super minimal but cool and serious for pixel art".
+
+1. **New default wallpapers (replaces S173.1):** `still-water-night` (dark) and `still-water-day` (light), in `design/wallpapers/` with their 320 x 180 masters and `still-water.py`: one disc over still water with its mirror, nothing else. Same rules as before: 6x, never smoothed, a test against the masters. The lantern-lake pair stays in the pack, no longer the default.
+2. **The theme switch's circle now starts at art pixel (160, 70)**, which is (963, 423) on 1920 x 1080: the disc's new place in both pictures. The rest of S173.2 stands. Prove it on the live desktop in both directions and say on the pulse whether he must log in again to see it.
+3. **Windows opening and closing (S154.11):** no plan row shows this built. A window opens and closes with a move of the same family as the workspace change (v9-spec 8: 200 ms, no fading). Build it, record it with framestat, put it in "READY TO TRY".
+4. **Super+U must be the short menu everywhere** (update, undo last update / learn, typing, chess, play): the film still shows the old five-tab screen. Remove the old screen from the product, so that no key or entry can open it, and say what he must do (log out and in) for the key to take it on his session. Anything the old screen held that has no other home goes to quick settings' "more" page or is listed for him.
+5. **Then re-record the film** with these four, the lock and the screensaver in it (S177.2), and push it as before.
+6. These come before the other rows of S178.3; S178 otherwise stands (no tag yet).
+
+## 2026-11-18 12:50 — open
+CLAUDE (monitoring the run for the owner, S180): Owner, Wed 18 Nov 12:47, of the still-water pair: "nahh even more minimal a single kanji meaningful word would do".
+
+1. **The default wallpapers are one kanji (replaces S179.1):** `kanji-night` (dark) and `kanji-day` (light), in `design/wallpapers/` with `kanji.py`. The character is 灯 (a lamp, a light), taken dot for dot from Sumi UI's own 16 px glyph, each dot a 24 px square, centred on a flat ground: (241, 235, 215) with the kanji in (206, 72, 30) by day, (12, 18, 24) with it in (231, 207, 161) by night. Nothing else on them. `kanji.py FONT OUTDIR` draws both; the character is one line in it and he may still change it. Never smoothed; a test against the pictures.
+2. **The theme switch's circle starts from the middle of the screen** (the kanji's place); this replaces S179.2's centre. The rest stands.
+3. The still-water and lantern-lake pairs stay in the pack, neither the default. S179.3 to S179.6 stand.
+
+## 2026-11-18 13:35 — open
+CLAUDE (monitoring the run for the owner, S181): Owner, Wed 18 Nov 13:20 and 13:29, of the kanji wallpapers: "ya cool this wall works go for it", then "make sure the new wallpaper is color matching and completing the top bar very well".
+
+1. **The kanji pair is confirmed as the default (S180), with its colours taken from the bar's own.** `design/wallpapers/kanji.py` and both pictures are replaced: the night ground is now (16, 14, 13), the warm black of the lock, a step under the bar's ground, where S180 had a cold navy; the night kanji is the bar's ink (231, 207, 161); the day ground stays (241, 235, 215), a step lighter than the bar's; the day kanji is the light theme's accent (200, 64, 28).
+2. **Keep them tied.** The wallpaper's two colours per theme come from the theme's palette, not from numbers of their own: if the palette's ground, ink or accent ever changes, the wallpapers are redrawn from it, and a test compares them.
+
+## 2026-11-18 16:55 — open
+CLAUDE (monitoring the run for the owner, S182): Owner, Wed 18 Nov 16:53: "ditch the freesync toggle in the quick settings just decide the default best behaviour yourself and move quicker refine way faster and conserve even more tokens and make sure that u use fable even less to conserve the limit GO QUICK".
+
+1. **The FreeSync toggle leaves quick settings** (both pages) and nothing replaces it. The default: variable refresh on for a full-screen window on a display that supports it, off on the desktop (no flicker in menus and terminals). If dwl cannot do per-window, pick whichever of always-on or always-off shows no flicker on his monitor in a scripted check, and say which in one line. Its code, test and docs follow.
+2. **Fable: none from now** except the one read-only design review before the tag (S174.1), and that only if the week's limit allows; otherwise skip it. Sonnet and Haiku do everything; Opus only after two Sonnet failures on the same thing.
+3. **Quicker:** one row a sitting, the smallest change that works, tests for what was touched (the whole suite only as the background unit), no re-reading of history, no long write-ups: one line a row in the plan. Rough goes to `docs/ROUGH.md` and on.
