@@ -53,4 +53,10 @@ case_ "no manifest or setup line installs an old icon set (d04)"
 refs=$(cd "$REPO" && /usr/bin/grep -nIiE -- '^[^#]*(fontawesome|font-awesome|papirus|material-icons|symbols-nerd)' lib/manifest.sh setup.sh theme.sh 2>/dev/null | awk -F: -v r="$(grep -n '^RETIRED_PKGS' "$REPO/lib/manifest.sh" | cut -d: -f1)" '$1!~/manifest/ || $2<r' | head -n 5 || true)
 [[ -z $refs ]] && _ok || _no "still there: ${refs//$'\n'/ }"
 
+# r29 d04: no demon or angel outside the wallpapers (r28-dn01): no code line in bin/, configs/setup, lib or the shell
+# entry points names one, and the boot splash is Sumi's, not a stock theme
+case_ "no code line names the demon or the angel, the boot splash is sumi (d04)"
+refs=$(cd "$REPO" && /usr/bin/grep -InE -- '^[^#]*\b(demon|angel|oni)\b' bin/* configs/setup/kawa-* lib/*.sh setup.sh theme.sh fedokawaii.sh 2>/dev/null | head -n 5 || true)
+[[ -z $refs && -d $REPO/configs/setup/plymouth/sumi && $(ls "$REPO/configs/setup/plymouth") == sumi ]] && _ok || _no "still there: ${refs//$'\n'/ }"
+
 done_
