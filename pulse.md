@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 04:00 Dubai
+# Round 29 pulse, Wed 18 Nov 04:05 Dubai
 
 Plan: 75 done, 1 now, 1 running, 61 todo
 
@@ -117,6 +117,7 @@ Plan: 75 done, 1 now, 1 running, 61 todo
 ## Last commits
 
 ```
+6bff2d82 Wed 04:01 c0e: p11-kit-server never a weak dependency (fresh install verify red), plan
 6cdcd349 Wed 03:33 c0e: fresh install VM still in phase 3 at 03:32, plan
 f6b81177 Wed 03:13 c0e: fresh install still in phase 3, plan
 fb3d813e Wed 02:43 c0e: timed fresh install started, inbox S177 closed, plan
@@ -131,7 +132,6 @@ efc22912 Wed 00:23 q02: root's prompt gap is one blank line (pinned by a test; t
 6fbb4f98 Wed 00:03 g01: a fresh install and this PC hold the same packages: 22 Server extras removed by setup and forbidden after; the two VM-only log lines into known-messages
 675e452c Tue 23:44 film: design tour recorded, plan and ledger
 8d75c656 Tue 23:25 s185: Firefox's Fedora desktop id org.mozilla.firefox.desktop; plan bookkeeping S176 (after->todo, film row, s140), ROUGH.md
-7f6cd073 Tue 23:02 s184: plan row s117 note: apply running, snapshot 468
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
