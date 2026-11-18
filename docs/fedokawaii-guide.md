@@ -2148,7 +2148,7 @@ day, the time, the weather, the volume's and the brightness's numbers). From the
   the wheel over it (5 % a step). *no DDC/CI* or *muted* stands in place of the slider when
   there is no level to show. **Enter** on *sound* (or a click on its
   name) opens the sound panel in its place (below: outputs, inputs, the microphone);
-- **the tiles**: *theme* · *night light* · *freesync* · *network* · *bluetooth* · *devices* (those
+- **the tiles**: *theme* · *night light* · *network* · *bluetooth* · *devices* (those
   two only when the PC has a Bluetooth adapter) · *drives* · *backup* (the last one's age,
   §37.6) · *dnd* (do not disturb) · *screensaver* (on or off). Each shows its icon, its name and
   how it stands, with a kanji seal in its corner that is **stamped in vermilion while the thing
@@ -2157,7 +2157,7 @@ day, the time, the weather, the volume's and the brightness's numbers). From the
   warmer or cooler — and it stays exactly as you leave it, day and night, the next login too (it
   never follows the sun by itself). The screensaver's tile switches it on (*15 min*) or off
   (then the lock comes alone at 15 minutes). A click on a switch — theme, night light,
-  freesync, bluetooth, dnd, screensaver — changes it in place and the panel stays open; the others (network,
+  bluetooth, dnd, screensaver — changes it in place and the panel stays open; the others (network,
   devices, drives, backup) close it and open their own window or menu;
 - **three keys**: *wallpaper* (point at it: the one shown now), *screenshot*, and the power
   icon for the power menu.
@@ -2205,7 +2205,7 @@ one menu is open at a time: another menu's key closes the one on screen and open
 
 | Menu | Open with | Inside |
 |---|---|---|
-| quick settings | the bar's skull, **Super+X** | the panel above: brightness and sound · theme, night light, FreeSync, network, Bluetooth and its devices, drives, backup, dnd · wallpaper, screenshot, power |
+| quick settings | the bar's skull, **Super+X** | the panel above: brightness and sound · theme, night light, network, Bluetooth and its devices, drives, backup, dnd · wallpaper, screenshot, power |
 | power | **Super+Shift+E** | 電 power: lock · sleep · log out · restart · shut down — centred, with your uptime at the heading's end; when the system says no (another user logged in, something holding it off), a notice says why |
 | sound panel | the bar's volume, **Super+A** | a panel, as quick settings: 音 sound — the volume's slider, mute, the full mixer; 出 output and 入 input — every device (not *Share*, which is picked per program, §14.4), picking one moves playing sound to it, and microphone mute. No number of its own: the bar's, right above it |
 | brightness slider | the bar's brightness | the 明 meter alone |
@@ -8041,7 +8041,7 @@ programs, one layer at a time, from the files on the disk to the network.
 
 **What you learnt**
 
-- FreeSync follows a game's frame rate: *in games* by default, in quick settings.
+- FreeSync follows a full-screen window's frame rate on its own; the desktop stays fixed.
 - A game behind the desktop is frozen, costing no CPU and no card; Steam alone goes on working.
 - `kawa-rgb` keeps the lights one steady red, LACT sets the graphics card; both come back at boot
   by themselves. Fan speeds belong to the motherboard's start-up settings.
@@ -13980,7 +13980,7 @@ fedokawaii-report: /home/you/fedokawaii-report.txt (4120 lines) — works, 3 war
   and any password, token or key is shown as `●●●`. The file is yours alone (mode 600). Run
   from a USB stick (`sudo bash fedokawaii-report`), it leaves a copy beside itself too.
 - **It changes nothing for good.** The full report switches the theme to the other one and
-  back, turns FreeSync round once, sends test notices, and opens and closes a menu, the
+  back, sends test notices, and opens and closes a menu, the
   panel, a small window and a file dialog: you see them flash. It copies a few things to the
   clipboard and then puts back what was there, and it removes its test entries from Super+V's
   history. The screenshot it takes and the trial boot image it builds (in `/var/tmp`, never
@@ -16516,7 +16516,7 @@ $ xdg-user-dir DOWNLOAD
 | Spotify | Helium's profile (`~/.config/HeliumSoftware/Helium-Origin/`: the sign-in, as for any site); its launcher entry `~/.local/share/applications/spotify.desktop` (Theme's) | | Helium's cache |
 | LibreOffice | `~/.config/libreoffice/` (its profile: your Tools → Options, recent files, your dictionary words); the Arabic default in `/etc/dconf` (Theme's) | | |
 | btop | `~/.config/btop/btop.conf` | | |
-| quick settings | its colours: `~/.config/fedokawaii/current/panel.conf` (Theme's) | — | `~/.config/fedokawaii/vrr` (the FreeSync setting) |
+| quick settings | its colours: `~/.config/fedokawaii/current/panel.conf` (Theme's) | — | `~/.config/fedokawaii/vrr` (read by dwl, never written by a menu) |
 | LocalSend | its own settings, inside its data folder | the program: `~/.local/share/localsend/` (`~/.local/bin/localsend` points there) · what arrives: `~/downloads/` | |
 | gh (GitHub) | `~/.config/gh/` (your sign-in, made by `gh auth login`) | | |
 | Xournal++ | `~/.config/xournalpp/` | | |

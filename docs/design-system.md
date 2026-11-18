@@ -220,7 +220,7 @@ a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 ou
 the right when on, hollow at the left and faint when off) with its words before it, the way on (a small
 arrow); groups 8 px apart, 20 px of the panel above the first row and under the last. Quick settings: brightness,
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
-page, in the same panel: back / theme, screensaver, freesync, wallpaper / share sound / devices, drives,
+page, in the same panel: back / theme, screensaver, wallpaper / share sound / devices, drives,
 backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
 function lost). The launcher: on top its search inset, a row's band 21 tall in `inset` — the find sign
 `faint` in the signs' column, what is typed from the labels', a 7 × 11 block cursor in `accent` after it, no
@@ -308,7 +308,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   is 20 × 20.
 - **Quick settings** (Super+X, the lantern on the bar): a list with presence. No masthead (the panel starts with
   the brightness): the two levels as instruments first, 8 px apart. Then the rows (24 px, §3) under their labels: screen (theme, night light, do not disturb,
-  screensaver, freesync, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
+  screensaver, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
   while it is on, drives, backup), capture (screenshot, record, read text), power (the lights while kawa-quick reports them,
   screen off, power). Each row its own
   picture, hand-drawn on the 16 px grid; its value in one column (x 331, right-aligned), its marks in another: every row its key at the

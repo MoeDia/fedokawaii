@@ -41,7 +41,7 @@ no masthead since S87): the levels first, then the rows, a row a thing, under th
                   muted) — alive only while a panel shows them; ← → or a click or a drag on the meter set
                   them, the wheel ±5; a click on the picture: the brightness off and back to its last
                   level, the sound muted and back; Enter on sound, or a click on its word: the sound panel
-    screen        theme · night light · do not disturb · screensaver · freesync · wallpaper: Enter or a click
+    screen        theme · night light · do not disturb · screensaver · wallpaper: Enter or a click
                   switches it, the panel stays (the wheel on the night light: its warmth; wallpaper: its menu)
     connect       network · bluetooth · devices (those two only with a Bluetooth adapter; devices
                   while it is on) · drives · backup: their own menus, the panel goes (bluetooth: in place)
@@ -73,7 +73,7 @@ Keys: arrows or h j k l move · on a meter ← → (h l) change it by 5 (the sli
 press: it is all there is) · Enter or Space does it · Tab goes round · a row's own key does it · Esc closes.
 The mouse: a click does it; on a meter a click or a drag sets the level there, the wheel (or a
 touchpad) moves it by 5. A click outside closes it, as with every menu. Switches (theme, night light,
-freesync, bluetooth, dnd, screensaver; mute, an output, an input) stay open and show the new state; the
+bluetooth, dnd, screensaver; mute, an output, an input) stay open and show the new state; the
 rest close it and open their own menu or window. Everything is done by kawa-quick (--state,
 --do), which knows the machine; this only draws it and listens.
 
@@ -694,21 +694,6 @@ class Item:
         return self.x + self.w / 2
 
 
-def vrr_shown(s):
-    """FreeSync's hour: the setting and what the card does this moment (vrrnow, DRM's
-    VRR_ENABLED) — "full screen · off" at the desktop, "full screen · on" with a window full
-    screen, "always · on"; stamped while it is on. "not offered": no screen offers it (the
-    monitor's own menu)."""
-    want, now = s.get("vrr", "full screen"), s.get("vrrnow")
-    if want == "off":
-        return "off", False
-    if now == "none":
-        return "not offered", False
-    if now in ("on", "off"):
-        return want + " · " + now, now == "on"
-    return want, True                      # (unread: the setting alone, as it was asked)
-
-
 def quick_rows(s):
     """Quick settings' rows after the meters, in their sections (§4): [(label, [(key, picture, name,
     value, on, seal, keys)])]. Seal: a switch's state, inked on, blank off (None: no switch, its words say
@@ -717,14 +702,12 @@ def quick_rows(s):
     dark = s.get("theme", "dark") != "light"
     net = s.get("nettype", "offline")
     dnd, night, saver = s.get("dnd", "off"), s.get("night", "off"), s.get("saver", "off")
-    vrr, vrr_on = vrr_shown(s)
     screen = [("theme", "@moon" if dark else "@sun", "theme", "dark" if dark else "light", False, None, "Super+Shift+W"),
               ("night", "@andon" if night == "off" else "@andon-on", "night light", "" if night == "off" else night,
                night != "off", night != "off", "n"),
               ("dnd", "@bell-off" if dnd != "off" else "@bell", "do not disturb", "" if dnd in ("on", "off") else dnd,
                dnd != "off", dnd != "off", "d"),
               ("saver", "@saver", "screensaver", "" if saver == "off" else saver, saver != "off", saver != "off", "s"),
-              ("vrr", "@wave", "freesync", "" if vrr == "off" else vrr, vrr_on, vrr_on, "f"),
               ("wallpaper", "@fuji", "wallpaper", s.get("wallpaper", ""), False, None, "Super+W")]
     links = [("network", {"ethernet": "@ethernet", "wifi": "@wifi"}.get(net, "@offline"), "network",
               s.get("network", "offline"), False, None, "e")]
@@ -1280,7 +1263,7 @@ def quick_groups(s):
             [("more", "row", "", "more", {"more": True})]]
 
 
-MORE_SIGNS = {"theme": "sign_theme_bar", "saver": "sign_saver_bar", "vrr": "sign_freesync_bar", "wallpaper": "sign_wallpaper_bar",
+MORE_SIGNS = {"theme": "sign_theme_bar", "saver": "sign_saver_bar", "wallpaper": "sign_wallpaper_bar",
               "sharesound": "sign_share_bar", "devices": "sign_devices_bar", "drives": "sign_drives_bar", "backup": "sign_backup_bar",
               "rgb": "sign_lights_bar", "screenoff": "sign_screenoff_bar"}
 
@@ -1580,7 +1563,7 @@ def look(it, focused, hot, pressed=False):
             "label": "strong" if it.lit else "text", "value": "strong" if it.on else "faint" if it.absent else "muted", "detail": "text"}
 
 
-SWITCHES = ("theme", "night", "vrr", "bluetooth", "dnd", "saver", "rgb")   # done in place: the panel stays
+SWITCHES = ("theme", "night", "bluetooth", "dnd", "saver", "rgb")   # done in place: the panel stays
 WHEELED = {"night": ("warmer", "cooler")}   # a row the wheel changes: the night light's warmth
 OPENERS = ("network", "devices", "sharesound", "drives", "backup", "wallpaper", "screenshot", "record", "ocr", "screenoff", "power")
 METERS = ("brightness", "sound")

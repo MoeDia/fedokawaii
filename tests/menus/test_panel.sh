@@ -104,8 +104,8 @@ EOF
 # to the rest — and a second: what the first no longer lists. BT_OFF: the adapter off; NO_BT: no adapter)
 P1_ALL="brightness sound network bluetooth night dnd more"
 P1_NO_BT="brightness sound network night dnd more"
-P2_ALL="more theme saver vrr wallpaper devices drives backup screenoff"
-P2_NO_DEV="more theme saver vrr wallpaper drives backup screenoff"
+P2_ALL="more theme saver wallpaper devices drives backup screenoff"
+P2_NO_DEV="more theme saver wallpaper drives backup screenoff"
 case_ "the items, in order: the two levels (brightness, sound), then the network, bluetooth with an adapter, the night light and quiet, then the way to the rest (more) — three groups, a row a thing"
 eq "$(py 'fresh(); print(" ".join(i.key for i in p.items))')" "$P1_ALL"
 eq "$(py 'fresh(NO_BT); print(" ".join(i.key for i in p.items))')" "$P1_NO_BT" "no adapter: no bluetooth row"
@@ -122,12 +122,12 @@ eq "$(py 'fresh(""); i = p.item("network"); print(len(p.items), i.name, i.glyph,
 eq "$(py 'u = UI(); p = kp.Panel(u); print(len(p.items), p.size, p.item("night").seal, [p.item(k).on for k in ("night", "network", "dnd")])')" "6 (256, 197) False [False, False, False]" \
   "before any read: the same rows, nothing on, drawn at once; the read redraws them"
 eq "$(py 'fresh(); p.request(); u.drawn.clear(); u.answer(STATE); print(u.drawn, p.item("night").on)')" "['all'] True"
-case_ "the second page (more): the way back first, then what the first no longer lists, in quick_rows' sections — screen (theme, screensaver, freesync, wallpaper), connect (devices while bluetooth is on, drives, backup), power (screen off); share sound and the lights once kawa-quick reports them"
+case_ "the second page (more): the way back first, then what the first no longer lists, in quick_rows' sections — screen (theme, screensaver, wallpaper), connect (devices while bluetooth is on, drives, backup), power (screen off); share sound and the lights once kawa-quick reports them"
 eq "$(py 'paged(); print(" ".join(i.key for i in p.items))')" "$P2_ALL"
 eq "$(py 'paged(BT_OFF); print(" ".join(i.key for i in p.items))')" "$P2_NO_DEV" "bluetooth off: no devices row"
 eq "$(py 'paged(NO_BT); print(" ".join(i.key for i in p.items))')" "$P2_NO_DEV" "no adapter: none either"
-eq "$(py 'paged(STATE + "rgb\ton\nsharesound\toff\n"); print(" ".join(i.key for i in p.items))')" "more theme saver vrr wallpaper sharesound devices drives backup rgb screenoff" "share sound a group of its own after the screen's, the lights the first of the power group"
-eq "$(py 'print([[r[0] for r in g] for g in kp.more_groups(kp.parse_state(STATE))])')" "[['more'], ['theme', 'saver', 'vrr', 'wallpaper'], ['devices', 'drives', 'backup'], ['screenoff']]" "more_groups: a section whose rows are all on the first page or have keys of their own (capture) is no group"
+eq "$(py 'paged(STATE + "rgb\ton\nsharesound\toff\n"); print(" ".join(i.key for i in p.items))')" "more theme saver wallpaper sharesound devices drives backup rgb screenoff" "share sound a group of its own after the screen's, the lights the first of the power group"
+eq "$(py 'print([[r[0] for r in g] for g in kp.more_groups(kp.parse_state(STATE))])')" "[['more'], ['theme', 'saver', 'wallpaper'], ['devices', 'drives', 'backup'], ['screenoff']]" "more_groups: a section whose rows are all on the first page or have keys of their own (capture) is no group"
 eq "$(py 'paged(); print({i.kind for i in p.items}, [i.row for i in p.items] == list(range(len(p.items))), p.items[0].name, p.items[0].glyph)')" "{'row'} True back sign_undo_bar" "rows all; the first the way back, under the same key"
 case_ "more turns the page and back in the same panel (no close, no new window): the cursor gone, the whole panel drawn again; a state read keeps the page; every open starts on the first"
 eq "$(py 'opened("quick", STATE); p.focus = "more"; p.key("Return"); print(kp.MORE[0], p.items[0].name, p.focus, p.visible, u.calls, u.drawn)')" "True back None True ['redraw'] ['all']"
@@ -136,14 +136,14 @@ eq "$(py 'paged(); p.refresh(); u.answer(BT_OFF); print(kp.MORE[0], " ".join(i.k
 eq "$(py 'paged(); p.activate("saver"); u.answer(); u.answer(STATE + "saver\t15 min\n"); print(kp.MORE[0], p.item("saver").seal)')" "True True" "a switch done there: the page stays"
 eq "$(py 'paged(); p.key("Escape"); u.t += 1; p.request(); print(kp.MORE[0], p.items[0].key, p.size)')" "False brightness (256, 221)" "closed on the second page, opened again: the first"
 eq "$(py 'paged(); p.request("sound"); u.t += 1; p.request(); print(kp.MORE[0], p.items[0].key)')" "False brightness" "another panel between: the same"
-eq "$(py 'opened("quick", STATE); p.press(*mid("more")); print(kp.MORE[0], p.hot, p.focus)')" "True drives drives" "a click on it: the page turns under the pointer — what stands there now is hot, the cursor on it"
-case_ "quick_rows (it feeds the second page): the rows after the levels in their sections, each section (its label, its rows), each row (key, picture, name, value, on, seal, keys) — screen six, connect five (three without an adapter, four with it off), capture three, power two; sound and the lights once kawa-quick reports them"
+eq "$(py 'opened("quick", STATE); p.press(*mid("more")); print(kp.MORE[0], p.hot, p.focus)')" "True backup backup" "a click on it: the page turns under the pointer — what stands there now is hot, the cursor on it"
+case_ "quick_rows (it feeds the second page): the rows after the levels in their sections, each section (its label, its rows), each row (key, picture, name, value, on, seal, keys) — screen five, connect five (three without an adapter, four with it off), capture three, power two; sound and the lights once kawa-quick reports them"
 eq "$(py 'out = []
 for st in (STATE, STATE.replace("bluetooth\ton","bluetooth\toff"), STATE.replace("bluetooth\ton\n","").replace("devices\tnone\n","")):
     g = kp.quick_rows(kp.parse_state(st)); out.append(([len(x) for _, x in g], {len(r) for _, x in g for r in x}))
-print(out)')" "[([6, 5, 3, 2], {7}), ([6, 4, 3, 2], {7}), ([6, 3, 3, 2], {7})]"
+print(out)')" "[([5, 5, 3, 2], {7}), ([5, 4, 3, 2], {7}), ([5, 3, 3, 2], {7})]"
 eq "$(py 'g = kp.quick_rows(kp.parse_state(STATE)); print([l for l, _ in g], [[r[0] for r in x] for _, x in g])')" \
-  "['screen', 'connect', 'capture', 'power'] [['theme', 'night', 'dnd', 'saver', 'vrr', 'wallpaper'], ['network', 'bluetooth', 'devices', 'drives', 'backup'], ['screenshot', 'record', 'ocr'], ['screenoff', 'power']]"
+  "['screen', 'connect', 'capture', 'power'] [['theme', 'night', 'dnd', 'saver', 'wallpaper'], ['network', 'bluetooth', 'devices', 'drives', 'backup'], ['screenshot', 'record', 'ocr'], ['screenoff', 'power']]"
 case_ "parse_state and percent: KEY<TAB>VALUE a line, a line without a tab skipped, a value keeps its own tabs, the last of a key stands; 70% is 70, anything else (no DDC/CI, muted, no output) is no level"
 eq "$(py 'print(kp.parse_state("theme\tdark\nnoise\nwallpaper\ta b\tc\nnight\toff\nnight\ton\n\n"))')" "{'theme': 'dark', 'wallpaper': 'a b\tc', 'night': 'on'}"
 eq "$(py 'print([kp.percent(v) for v in ("70%", "100%", "0%", "no DDC/CI", "muted", "no output", "", "7x%", "%")])')" "[70, 100, 0, None, None, None, None, None, None]"
@@ -170,11 +170,11 @@ eq "$(py 'fresh(); print(" ".join(f"{i.key}:{i.x},{i.y},{i.w},{i.h}" for i in p.
 eq "$(py 'fresh(NO_BT); print(" ".join(f"{i.key}:{i.x},{i.y},{i.w},{i.h}" for i in p.items))')" \
   "brightness:16,20,223,21 sound:16,44,223,21 network:16,76,223,21 night:16,100,223,21 dnd:16,124,223,21 more:16,156,223,21" "no adapter: the rows under it a row up"
 eq "$(py 'paged(); print(" ".join(f"{i.key}:{i.x},{i.y},{i.w},{i.h}" for i in p.items))')" \
-  "more:16,20,223,21 theme:16,52,223,21 saver:16,76,223,21 vrr:16,100,223,21 wallpaper:16,124,223,21 devices:16,156,223,21 drives:16,180,223,21 backup:16,204,223,21 screenoff:16,236,223,21" "the second page: the same grid"
-eq "$(py 'paged(NO_BT); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:20 theme:52 saver:76 vrr:100 wallpaper:124 drives:156 backup:180 screenoff:212"
-eq "$(py 'paged(STATE + "rgb\ton\nsharesound\toff\n"); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:20 theme:52 saver:76 vrr:100 wallpaper:124 sharesound:156 devices:188 drives:212 backup:236 rgb:268 screenoff:292" "five groups"
+  "more:16,20,223,21 theme:16,52,223,21 saver:16,76,223,21 wallpaper:16,100,223,21 devices:16,132,223,21 drives:16,156,223,21 backup:16,180,223,21 screenoff:16,212,223,21" "the second page: the same grid"
+eq "$(py 'paged(NO_BT); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:20 theme:52 saver:76 wallpaper:100 drives:132 backup:156 screenoff:188"
+eq "$(py 'paged(STATE + "rgb\ton\nsharesound\toff\n"); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:20 theme:52 saver:76 wallpaper:100 sharesound:132 devices:164 drives:188 backup:212 rgb:244 screenoff:268" "five groups"
 eq "$(py 'fresh(); a = {(i.x, i.w, i.h, i.fam) for i in p.items}; paged(); print(a, {(i.x, i.w, i.h, i.fam) for i in p.items})')" "{(16, 223, 21, True)} {(16, 223, 21, True)}" "every row alike but its y, the levels too"
-eq "$(py 'fresh(); ys = [i.y for i in p.items]; a = [b - a for a, b in zip(ys, ys[1:])]; paged(); ys = [i.y for i in p.items]; print(a, [b - a for a, b in zip(ys, ys[1:])])')" "[24, 32, 24, 24, 24, 32] [32, 24, 24, 24, 32, 24, 24, 32]" "a row 24; a group starts 8 further down"
+eq "$(py 'fresh(); ys = [i.y for i in p.items]; a = [b - a for a, b in zip(ys, ys[1:])]; paged(); ys = [i.y for i in p.items]; print(a, [b - a for a, b in zip(ys, ys[1:])])')" "[24, 32, 24, 24, 24, 32] [32, 24, 24, 32, 24, 24, 32]" "a row 24; a group starts 8 further down"
 eq "$(py 'print(kp.FAM_W, kp.FAM_X, kp.FAM_PAD, kp.FAM_H, kp.FAM_GROUP, kp.FAM_BAND_W, kp.FAM_X + kp.FAM_BAND_W == kp.FAM_W - 17, kp.FAM_POINTER, kp.FAM_SIGN, kp.FAM_LABEL, kp.FAM_END, kp.FAM_W - kp.FAM_END)')" "256 16 20 21 8 223 True 24 40 56 232 24" \
   "the box 256; the band from x 16, 223 wide: to the width less 17; 20 of pad; a row 21 tall; groups 8 apart; the pointer, the sign, the label, the controls' end 24 from the right"
 eq "$(py 'print((kp.FAM_H - 9) // 2, kp.FAM_H - 9 - (kp.FAM_H - 9) // 2, kp.ROW - kp.FAM_H)')" "6 6 3" "a row: 6 px, the 9 px label, 6 px; 3 px of air to the next"
@@ -186,13 +186,13 @@ for st in (STATE, BT_OFF, NO_BT):
         page(st); its = sorted(p.items, key=lambda i: i.y); w, h = p.size
         out.append((all(a.y + a.h <= b.y for a, b in zip(its, its[1:])), min(i.x for i in p.items), w - max(i.x + i.w for i in p.items), h - max(i.y + i.h for i in p.items)))
 print(set(out), len(out))')" "{(True, 16, 17, 20)} 6"
-case_ "the size: the family's box, 256 wide, as tall as its rows — 20 px, a row every 24 (the last 21), 8 more between two groups, 20 px: the first page 20 + 7 × 24 + 2 × 8 − 3 + 20 = 221 (197 without an adapter), the second 20 + 9 × 24 + 3 × 8 − 3 + 20 = 277 (253 without the devices row)"
+case_ "the size: the family's box, 256 wide, as tall as its rows — 20 px, a row every 24 (the last 21), 8 more between two groups, 20 px: the first page 20 + 7 × 24 + 2 × 8 − 3 + 20 = 221 (197 without an adapter), the second 20 + 8 × 24 + 3 × 8 − 3 + 20 = 253 (229 without the devices row)"
 eq "$(py 'fresh(); print(*p.size)')" "256 221"
 eq "$(py 'fresh(BT_OFF); print(*p.size)')" "256 221"
 eq "$(py 'fresh(NO_BT); print(*p.size)')" "256 197"
-eq "$(py 'paged(); print(*p.size)')" "256 277"
-eq "$(py 'paged(BT_OFF); print(*p.size)')" "256 253"
-eq "$(py 'paged(NO_BT); print(*p.size)')" "256 253"
+eq "$(py 'paged(); print(*p.size)')" "256 253"
+eq "$(py 'paged(BT_OFF); print(*p.size)')" "256 229"
+eq "$(py 'paged(NO_BT); print(*p.size)')" "256 229"
 eq "$(py 'out = []
 for st in (STATE, BT_OFF, NO_BT, STATE + "rgb\ton\nsharesound\toff\n"):
     for page, groups in ((fresh, kp.quick_groups), (paged, kp.more_groups)):
@@ -212,7 +212,7 @@ case_ "an open panel follows its rows: a state read that takes a row away (the a
 eq "$(py 'fresh(); p.request(); print(p.size, p.win); u.answer(NO_BT); print(p.size, p.win)')" \
   "$(printf '%s\n' "(256, 221) (257, 223)" "(256, 197) (257, 199)")"
 eq "$(py 'paged(); print(p.size, p.win); p.refresh(); u.answer(BT_OFF); print(p.size, p.win); p.activate("more"); print(p.size, p.win)')" \
-  "$(printf '%s\n' "(256, 277) (257, 279)" "(256, 253) (257, 255)" "(256, 221) (257, 223)")"
+  "$(printf '%s\n' "(256, 253) (257, 255)" "(256, 229) (257, 231)" "(256, 221) (257, 223)")"
 case_ "notices are as wide as the sound panel: one column under the bar's right end (mako's 410)"
 has "$(cat "$REPO/configs/home/.config/mako/config")" "width=$(py 'opened("sound", SOUND); print(p.size[0])')"
 case_ "the levels (v9-spec 4): a sign, its name, twelve pips 3 × 9, 5 apart — their run from x 174, its last pip's ink on the controls' end (x 232) —, no picture, no number; muted: its pips in the muted ink, the level kept; no level: its words alone"
@@ -271,16 +271,6 @@ eq "$(t 'STATE.replace("night\ton","night\t3500K")' night)" "sign_night_bar | ni
 eq "$(t '' saver)" "sign_saver_bar | screensaver |  | False | s | quiet" "(no saver line: off)"
 eq "$(t 'STATE + "saver\t15 min\n"' saver)" "sign_saver_bar | screensaver | 15 min | True | s | lit"
 eq "$(t 'STATE + "saver\toff\n"' saver)" "sign_saver_bar | screensaver |  | False | s | quiet"
-eq "$(t '' vrr)" "sign_freesync_bar | freesync | full screen | True | f | lit"
-eq "$(t 'STATE.replace("vrr\tfull screen","vrr\toff")' vrr)" "sign_freesync_bar | freesync |  | False | f | quiet"
-case_ "FreeSync's row: its switch on only while the card does it this moment (vrrnow), whatever the setting"
-eq "$(py 'out = []
-for now in ("off", "on"):
-    i = row("vrr", STATE + "vrrnow\t" + now + "\n"); out.append((i.seal, i.on))
-print(out)')" "[(False, False), (True, True)]" "full screen, the card idle at the desktop: off; a window full screen: on"
-eq "$(t 'STATE.replace("vrr\tfull screen","vrr\talways") + "vrrnow\ton\n"' vrr)" "sign_freesync_bar | freesync | always | True | f | lit" "(the setting's word alone: its switch says whether the card does it now)"
-eq "$(t 'STATE + "vrrnow\tnone\n"' vrr)" "sign_freesync_bar | freesync | not offered | False | f | quiet"
-eq "$(t 'STATE.replace("vrr\tfull screen","vrr\toff") + "vrrnow\toff\n"' vrr)" "sign_freesync_bar | freesync |  | False | f | quiet"
 case_ "the network row follows the kind of link: wi-fi (its own sign, its name wi-fi) with the network's name, else network (the globe) — wired, or offline in the faint ink; it opens the network's menu"
 n() { py "i = row('network'${1:+, $1}); print(i.glyph, '|', i.name, '|', i.value, '|', i.absent, '|', repr(i.accel))"; }
 eq "$(n)" "sign_wifi_bar | wi-fi | Home Net 5G | False | ''"
@@ -316,7 +306,7 @@ eq "$(py 'print([q[0] for q in kp.layout_menu(kp.Menu([], title="!\twrong passwo
 eq "$(py 'print([q[0] for q in kp.layout_menu(kp.Menu(["note\tpick one", "row\tI\tfive"])).marks])')" "['note']"
 case_ "a row's own letter does it from anywhere on its page (the owner, 18:49): all different over both pages, none the cursor's h j k l; the rows without one: the network, more and back, and the two with a chord of their own (theme, wallpaper)"
 RGB_SHARE='STATE + "rgb\ton\nsharesound\toff\n"'
-eq "$(py "fresh($RGB_SHARE); ks = [i.accel for i in p.items if i.accel]; a = [i.key for i in p.items if i.kind == 'row' and not i.accel]; paged($RGB_SHARE); ks += [i.accel for i in p.items if i.accel]; print(sorted(ks), len(ks) == len(set(ks)), set(ks) & set('hjkl'), a, [i.key for i in p.items if not i.accel])")" "['a', 'b', 'd', 'f', 'g', 'n', 'o', 'r', 's', 'u', 'v'] True set() ['network', 'more'] ['more', 'theme', 'wallpaper']"
+eq "$(py "fresh($RGB_SHARE); ks = [i.accel for i in p.items if i.accel]; a = [i.key for i in p.items if i.kind == 'row' and not i.accel]; paged($RGB_SHARE); ks += [i.accel for i in p.items if i.accel]; print(sorted(ks), len(ks) == len(set(ks)), set(ks) & set('hjkl'), a, [i.key for i in p.items if not i.accel])")" "['a', 'b', 'd', 'g', 'n', 'o', 'r', 's', 'u', 'v'] True set() ['network', 'more'] ['more', 'theme', 'wallpaper']"
 eq "$(py "fresh($RGB_SHARE); print(sorted(i.accel for i in p.items if i.accel))")" "['b', 'd', 'n']" "the first page's"
 eq "$(py "fresh($RGB_SHARE); seen = []; p.activate = seen.append; p.key('g'); p.key('n'); p.key('b'); p.key('s'); print(seen)")" "['night', 'bluetooth']" "a letter of the other page's rows: nothing"
 eq "$(py "paged($RGB_SHARE); seen = []; p.activate = seen.append; p.key('g'); p.key('n'); p.key('s'); p.key('a'); print(seen)")" "['rgb', 'saver', 'sharesound']"
@@ -347,11 +337,11 @@ for st in S:
     for page in (fresh, paged):
         page(st); names |= {i.glyph for i in p.items if i.glyph}
 print(sorted(names), sorted(n for n in names if n not in ic or len(ic[n]) != 1 or ord(ic[n]) not in kp.SIGNS), kp.SIGNS)')" \
-  "['sign_backup_bar', 'sign_bluetooth_bar', 'sign_brightness_bar', 'sign_devices_bar', 'sign_drives_bar', 'sign_freesync_bar', 'sign_globe_bar', 'sign_lights_bar', 'sign_night_bar', 'sign_quiet_bar', 'sign_saver_bar', 'sign_screenoff_bar', 'sign_share_bar', 'sign_sound_bar', 'sign_theme_bar', 'sign_undo_bar', 'sign_wallpaper_bar', 'sign_wifi_bar'] [] range(1044224, 1044480)"
+  "['sign_backup_bar', 'sign_bluetooth_bar', 'sign_brightness_bar', 'sign_devices_bar', 'sign_drives_bar', 'sign_globe_bar', 'sign_lights_bar', 'sign_night_bar', 'sign_quiet_bar', 'sign_saver_bar', 'sign_screenoff_bar', 'sign_share_bar', 'sign_sound_bar', 'sign_theme_bar', 'sign_undo_bar', 'sign_wallpaper_bar', 'sign_wifi_bar'] [] range(1044224, 1044480)"
 eq "$(py 'out = []
 for st in (STATE, NO_BT):
     fresh(st); signs = [i.glyph for i in p.items if i.glyph]; a = (len(signs), len(set(signs)), [i.key for i in p.items if not i.glyph]); paged(st); b = [i.glyph for i in p.items]; out.append(a + (len(b), len(set(b)), all(b)))
-print(out)')" "[(6, 6, ['more'], 9, 9, True), (5, 5, ['more'], 8, 8, True)]" "the first page: every row its own sign but the way on; the second: every row its own"
+print(out)')" "[(6, 6, ['more'], 8, 8, True), (5, 5, ['more'], 7, 7, True)]" "the first page: every row its own sign but the way on; the second: every row its own"
 eq "$(py 'ic = kp.icons(); print(kp.face_runs(ic["sign_wifi_bar"] + " wi-fi") == ic["sign_wifi_bar"] + " wi-fi", all(c in kp.FACE or ord(c) in kp.SIGNS for c in ic["sign_night_bar"] + "night light"))')" "True True" "a sign and its label: the face's own, set as they are"
 case_ "every picture the sound panel's rows and headings wear is drawn in panel-art.txt (its level's by code: furin_px)"
 eq "$(py 'pics = kp.read_pics("'"$PICS"'"); names = {kp.device_pic(*a) for a in (("out", "x · bluetooth"), ("out", "x · HDMI"), ("out", "analog"), ("in", "rear mic"), ("in", "Yeti"))}
@@ -409,7 +399,7 @@ for st in (STATE, STATE + "rgb\ton\nsharesound\toff\n"):
         page(st); out += [kp.FAM_LABEL + kp.px_of(i.name) + kp.CELL <= (kp.FAM_END - kp.SWITCH_W if i.seal is not None else kp.FAM_END) for i in p.items if i.kind == "row"]
 fresh(); names = [i.name for i in p.items]; paged(); names += [i.name for i in p.items]
 print(set(out), max(names, key=kp.px_of), kp.px_of(max(names, key=kp.px_of)))')" "{True} night light 88" "the label from x 56, a cell of air: before its switch (from x 214), or the controls' end"
-eq "$(py 'raw = {r[0]: r[3] for _, g in kp.quick_rows(kp.parse_state(STATE)) for r in g}; paged(); print(all(i.value == raw[i.key] for i in p.items if i.key != "more"), len(p.items) - 1)')" "True 8" "the usual states are shown whole, as the machine says them"
+eq "$(py 'raw = {r[0]: r[3] for _, g in kp.quick_rows(kp.parse_state(STATE)) for r in g}; paged(); print(all(i.value == raw[i.key] for i in p.items if i.key != "more"), len(p.items) - 1)')" "True 7" "the usual states are shown whole, as the machine says them"
 case_ "the icons by name, from icons.sh (none hard-coded): the launcher's and the level display's own, all there"
 eq "$(py 'i = kp.icons(); need = ["kakejiku_small", "calc", "window"] + [f"bri_{n}" for n in range(5)] + [f"vol_{n}" for n in range(5)] + ["vol_mute"]; print(len(i) > 40, sorted(k for k in need if k not in i))')" "True []"
 
@@ -522,12 +512,12 @@ case_ "closing what is closed does nothing"
 eq "$(py 'fresh(); p.close("lost"); print(u.calls, p.lost)')" "[] None"
 
 # ── doing ─────────────────────────────────────────────────────────────────────────────
-case_ "a switch (bluetooth, night light, quiet on the first page; theme, freesync, the screensaver on the second): done in place, the panel open on its page, the state read after"
+case_ "a switch (bluetooth, night light, quiet on the first page; theme, the screensaver on the second): done in place, the panel open on its page, the state read after"
 for k in bluetooth night dnd; do
   eq "$(py "opened('quick', STATE); p.activate('$k'); u.answer(); print(', '.join(u.calls), p.visible, kp.MORE[0])")" \
     "run kawa-quick --do $k, run kawa-quick --state True False" "$k"
 done
-for k in theme vrr saver; do
+for k in theme saver; do
   eq "$(py "paged(); p.activate('$k'); u.answer(); print(', '.join(u.calls), p.visible, kp.MORE[0])")" \
     "run kawa-quick --do $k, run kawa-quick --state True True" "$k"
 done
@@ -536,7 +526,7 @@ for k in bluetooth night dnd; do
   eq "$(py "opened('quick', STATE); p.focus = '$k'; p.key('Return'); u.answer(); u.answer(STATE); print(', '.join(c for c in u.calls if c != 'redraw'), p.visible, p.focus)")" \
     "run kawa-quick --do $k, run kawa-quick --state True $k" "$k"
 done
-for k in theme vrr saver; do
+for k in theme saver; do
   eq "$(py "paged(); p.focus = '$k'; p.key('Return'); u.answer(); u.answer(STATE); print(', '.join(c for c in u.calls if c != 'redraw'), p.visible, p.focus)")" \
     "run kawa-quick --do $k, run kawa-quick --state True $k" "$k (the second page)"
 done
@@ -594,7 +584,7 @@ for page in fresh paged; do
 for _ in range(len(p.items) - 1): p.key('Down'); seen.append(p.focus)
 for _ in range(len(p.items) - 1): p.key('Up'); seen.append(p.focus)
 keys = [i.key for i in p.items]; n = len(keys)
-print(seen[:n] == keys, seen[n:] == keys[-2::-1], len(set(seen)))")" "True True $([[ $page == fresh ]] && echo 7 || echo 9)" "every row reached by the arrows alone: down the whole list in order, and back up ($page)"
+print(seen[:n] == keys, seen[n:] == keys[-2::-1], len(set(seen)))")" "True True $([[ $page == fresh ]] && echo 7 || echo 8)" "every row reached by the arrows alone: down the whole list in order, and back up ($page)"
 done
 case_ "← → (h l) on a row: nothing — the cursor stays, nothing is done or sent, the panel stays open (a row has no other side)"
 for k in night network bluetooth more; do
@@ -631,7 +621,7 @@ case_ "a state read that takes the focused row away (the adapter gone: no blueto
 eq "$(py 'fresh(); p.request(); p.focus = "bluetooth"; u.answer(NO_BT); print(p.focus, p.item("bluetooth"))')" "None None"
 eq "$(py 'fresh(); p.request(); p.focus = "night"; u.answer(NO_BT); print(p.focus, p.item("night").y)')" "night 100" "(the rows below it move up: the cursor follows its row)"
 eq "$(py 'paged(); p.focus = "devices"; p.refresh(); u.answer(BT_OFF); print(p.focus, p.item("devices"))')" "None None"
-eq "$(py 'paged(); p.focus = "drives"; p.refresh(); u.answer(BT_OFF); print(p.focus, p.item("drives").y)')" "drives 156"
+eq "$(py 'paged(); p.focus = "drives"; p.refresh(); u.answer(BT_OFF); print(p.focus, p.item("drives").y)')" "drives 132"
 
 # ── the mouse ─────────────────────────────────────────────────────────────────────────
 # (quick settings, the default state: every row x 16–238, 21 px high, 3 px of air to the next — night's y

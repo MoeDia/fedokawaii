@@ -328,10 +328,6 @@ run "SEC-04 world-writable files in your home"; eq "$RC" 0 "$OUT"
 touch "$HOME/open"; chmod 666 "$HOME/open"
 run "SEC-04 world-writable files in your home"; eq "$RC" 1; rm -f "$HOME/open"
 
-case_ "DWL-08: a screen with no adaptive sync has nothing to follow (a VM's, dwl's own line says so)"
-mkdir -p "$HOME/.cache"; echo 'vrr: Virtual-1 has no adaptive sync' >"$HOME/.cache/dwl.log"
-run "DWL-08 FreeSync: a round trip"; eq "$RC" 0 "$OUT"; has "$OUT" "no adaptive sync"; rm -f "$HOME/.cache/dwl.log"
-
 case_ "KEY-11 and FONT-02: the rows follow the desktop (the warm system window; Sumi Term the alias of JetBrainsMono Nerd Font)"
 has "$(row "KEY-11 Super+U is the system menu")" 'warm'
 has "$(row "FONT-02 the dot faces are crisp")" 'JetBrainsMono Nerd Font'

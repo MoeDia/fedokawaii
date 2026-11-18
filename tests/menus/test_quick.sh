@@ -77,13 +77,13 @@ case_ "--state: every key, in order, one KEY<TAB>VALUE a line"
 out=$(state); rc 0 quick --state
 keys=$(cut -f1 <<<"$out" | tr '\n' ',')
 if ((NS)); then
-  eq "$keys" "theme,brightness,night,vrr,wallpaper,sound,muted,nettype,network,bluetooth,devices,drives,backup,dnd,saver,record,vrrnow,uptime,rgb,sharesound,"
-else has "$keys" "theme,brightness,night,vrr,wallpaper,sound,muted,nettype,network,"; fi
+  eq "$keys" "theme,brightness,night,wallpaper,sound,muted,nettype,network,bluetooth,devices,drives,backup,dnd,saver,record,uptime,rgb,sharesound,"
+else has "$keys" "theme,brightness,night,wallpaper,sound,muted,nettype,network,"; fi
 eq "$(grep -vc $'^[a-z]*\t' <<<"$out")" 0 "every line a key, a tab, a value"
 case_ "the lights: their switch, on or off, kept by kawa-rgb"
 eq "$(st rgb)" on; rc 0 quick --do rgb; called '^kawa-rgb toggle$'; eq "$(st rgb)" off; rc 0 quick --do rgb; eq "$(st rgb)" on
 eq "$(st theme)" dark; eq "$(st nettype)" ethernet; eq "$(st network)" wired
-eq "$(st brightness)" 70%; eq "$(st sound)" 62%; eq "$(st wallpaper)" default; eq "$(st vrr)" "full screen"
+eq "$(st brightness)" 70%; eq "$(st sound)" 62%; eq "$(st wallpaper)" default
 eq "$(st night)" off; eq "$(st dnd)" off; eq "$(st drives)" none; eq "$(st backup)" never
 eq "$(st weather)" "" "no weather: the bar shows it, right above the panel"
 not_called '^kawa-weather' "the panel never asks for it"
@@ -380,27 +380,8 @@ setup; rc 2 kawa-quick dnd extra; rc 2 kawa-quick dnd sound; eq "$(fz_n)" 0 "no 
 has "$(kawa-quick --help)" "kawa-quick dnd" "--help names it"
 case_ "theme: kawa-theme toggle, and the state follows"
 setup; rc 0 quick --do theme; called '^kawa-theme toggle$'; eq "$(st theme)" light
-case_ "FreeSync: full screen → always → off → full screen, written where dwl reads it"
-setup; a=$(st vrr); quick --do vrr; b=$(st vrr); quick --do vrr; c=$(st vrr); quick --do vrr; d=$(st vrr)
-eq "$a / $b / $c / $d" "full screen / always / off / full screen"
-eq "$(cat "$HOME/.config/fedokawaii/vrr")" games
-grep -q '%s/.config/fedokawaii/vrr' "$REPO/src/dwl/dwl.patch" && _ok || _no "dwl reads another file"
-case_ "FreeSync: dwl told at once (SIGUSR1: it reads the file again) — only a dwl that catches it"
-setup
-python3 -I -c '
-import signal, sys
-signal.signal(signal.SIGUSR1, lambda *a: open(sys.argv[1], "a").write("USR1\n"))
-open(sys.argv[1] + ".up", "w").close()
-while True: signal.pause()' "$TMP/dwl.got" & dwl=$!
-/bin/sleep 300 & old=$!                     # (a dwl without the handler: the signal would end it)
-for _ in {1..300}; do [[ -e $TMP/dwl.got.up ]] && break; /bin/sleep 0.01; done
-# (pgrep -xu UID dwl: in the namespace (ns) kawa-quick's own UID is 0, outside it the user's)
-stub pgrep '[ "$1 $3" = "-xu dwl" ] && { echo '"$dwl"'; echo '"$old"'; exit 0; }; exit 1'
-rc 0 quick --do vrr
-for _ in {1..100}; do [[ -s $TMP/dwl.got ]] && break; /bin/sleep 0.02; done
-eq "$(cat "$TMP/dwl.got" 2>/dev/null)" USR1 "dwl told"
-kill -0 "$old" 2>/dev/null && _ok || _no "a dwl without the handler was killed"
-kill "$dwl" "$old" 2>/dev/null; wait "$dwl" "$old" 2>/dev/null
+case_ "FreeSync: no switch (dwl decides: on for a full-screen window only)"
+setup; rc 2 quick --do vrr
 case_ "brightness N: every monitor set to N % (kawa-brightness), the state following"
 setup; rc 0 quick --do brightness 40; called '^kawa-brightness 40$'; eq "$(st brightness)" 40%
 rc 0 quick --do brightness 0; rc 0 quick --do brightness 100
@@ -469,7 +450,7 @@ not_called '^(kawa-theme|makoctl mode -t|setsid|kawa-term --float|bluetoothctl p
 case_ "a Turkish or Arabic locale: the same keys and values"
 for loc in tr_TR.UTF-8 ar_EG.UTF-8; do
   setup; QENV=("$(locale_ "$loc")" "LC_ALL=$loc")
-  eq "$(state 2>/dev/null | cut -f1 | head -n 6 | tr '\n' ' ')" "theme brightness night vrr wallpaper sound " "$loc"
+  eq "$(state 2>/dev/null | cut -f1 | head -n 5 | tr '\n' ' ')" "theme brightness night wallpaper sound " "$loc"
   eq "$(st dnd)" off "$loc"
 done
 QENV=(LC_ALL=C.UTF-8)

@@ -64,26 +64,26 @@ setup; for i in $(seq 1 20); do kawa-state set "k$i" "$i" & done; wait
 eq "$(kawa-state list | grep -c '^k[0-9]*=')" 20
 
 # ── every setting set through its helper, then a logout and a restart ───────────────
-case_ "set through the helpers: do not disturb, Bluetooth off, brightness 40, night light on warmer, screensaver off, FreeSync always, glass off, the light theme, a wallpaper"
+case_ "set through the helpers: do not disturb, Bluetooth off, brightness 40, night light on warmer, screensaver off, glass off, the light theme, a wallpaper"
 setup
 kawa-quick --do dnd; eq "$(cat "$W/modes")" $'default\ndo-not-disturb'
 kawa-state set bluetooth off; echo 'b false' >"$W/bt"   # (kawa-quick --do bluetooth keeps it: test_quick.sh)
 kawa-state set brightness 40; echo 40 >"$W/bright"       # (kawa-brightness keeps it: test_brightness.sh)
 kawa-night on; kawa-night warmer; eq "$(kawa-night)" 3500K
-kawa-quick --do saver; kawa-quick --do vrr
+kawa-quick --do saver
 kawa-glass off >/dev/null 2>&1
 kawa-quick --do theme
 printf '%s\n' pack:sakura-07 >"$ST/wallpaper-light"
 kawa-state set wallpaper-rotate on                        # (a key of another helper's own: kawa-wallpaper's)
 eq "$(kawa-state list | sort | tr '\n' ' ')" "bluetooth=off brightness=40 dnd=on wallpaper-rotate=on "
-eq "$(cat "$ST/night")" "on 3500"; eq "$(cat "$ST/saver")" off; eq "$(cat "$HOME/.config/fedokawaii/vrr")" always
+eq "$(cat "$ST/night")" "on 3500"; eq "$(cat "$ST/saver")" off
 has "$(cat "$ST/foot-glass.ini")" "alpha=1"; eq "$(readlink "$HOME/.config/fedokawaii/current")" themes/light
-before=$(cd "$HOME" && find .local/state/fedokawaii .config/fedokawaii/vrr -maxdepth 1 \( -type f -o -type l \) ! -name '*.lock' -print0 | sort -z | xargs -0 sha256sum; readlink .config/fedokawaii/current)
+before=$(cd "$HOME" && find .local/state/fedokawaii -maxdepth 1 \( -type f -o -type l \) ! -name '*.lock' -print0 | sort -z | xargs -0 sha256sum; readlink .config/fedokawaii/current)
 
 case_ "logout and restart: the runtime folder empty, mako's modes gone, the adapter powered, the monitors at 100, gammastep not running, a new boot"
 rm -rf "${XDG_RUNTIME_DIR:?}"/*; echo default >"$W/modes"; echo 'b true' >"$W/bt"; echo 100 >"$W/bright"; : >"$W/procs"
 echo boot-2 >"$W/proc/sys/kernel/random/boot_id"; echo 0 >"$W/mako-asked"; echo 3 >"$W/mako-late"   # (mako answers on the 4th ask)
-after=$(cd "$HOME" && find .local/state/fedokawaii .config/fedokawaii/vrr -maxdepth 1 \( -type f -o -type l \) ! -name '*.lock' -print0 | sort -z | xargs -0 sha256sum; readlink .config/fedokawaii/current)
+after=$(cd "$HOME" && find .local/state/fedokawaii -maxdepth 1 \( -type f -o -type l \) ! -name '*.lock' -print0 | sort -z | xargs -0 sha256sum; readlink .config/fedokawaii/current)
 eq "$after" "$before" "every record as it was left"
 
 case_ "login: kawa-state restore and kawa-night restore put each back"
@@ -97,7 +97,7 @@ eq "$(rec wallpaper-rotate)" $'kept\ton' "another helper's key: noted, left to i
 kawa-night restore; eq "$(kawa-night)" 3500K "the night light on, as warm"
 called 'kawa-dwlstatus --poke 12'
 case_ "…and what the programs read themselves stands as left"
-eq "$(kawa-quick --state | sed -n 's/^saver\t//p')" off; eq "$(kawa-quick --state | sed -n 's/^vrr\t//p')" always
+eq "$(kawa-quick --state | sed -n 's/^saver\t//p')" off
 eq "$(kawa-quick --state | sed -n 's/^theme\t//p')" light; eq "$(kawa-quick --state | sed -n 's/^wallpaper\t//p')" sakura-07
 eq "$(kawa-glass)" off
 
@@ -133,7 +133,7 @@ case_ "restore with nothing set: the record says this boot, nothing else"
 setup; rc 0 kawa-state restore; eq "$(cat "$ST/restored")" "boot boot-1"
 
 case_ "the theme ships no file where your settings live (apply copies configs/home as it is)"
-for p in .local/state .config/fedokawaii/vrr .config/fedokawaii/current; do
+for p in .local/state .config/fedokawaii/current; do
   [[ -e $REPO/configs/home/$p ]] && _no "configs/home/$p would be written over yours" || _ok
 done
 case_ "autostart puts it back before the bar draws"
