@@ -352,6 +352,7 @@ do_follow() {
     if do_say "$name" "setup stopped" 2>/dev/null; then
       do_say "$name" >"$R/stopped.txt" 2>/dev/null
       vm_ssh "$name" 'sudo tail -n 60 /var/log/fedokawaii.log' >"$R/setup-tail.log" 2>&1
+      vm_ssh "$name" 'sudo grep -a "✘" /var/log/fedokawaii-check.log; sudo tail -n 40 /var/log/fedokawaii-check.log' >"$R/check-fail.log" 2>&1
       stage "RED: setup stopped in phase ${ph:-?}: $R/stopped.txt, $R/setup-tail.log"
       return 1
     fi
