@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 04:40 Dubai
+# Round 29 pulse, Wed 18 Nov 04:45 Dubai
 
 Plan: 76 done, 1 now, 1 running, 60 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** t03: the suite of Sat 14 Nov (188 files): three red: content/test_backup (1 case, new), look/test_launcher (1 case, after the launcher's cut), yazi/test_syncplay (m01). Each run alone, cause, fix (~/.local/share/r29/suite-sat.log)
+- **now** t03: the suite of Sat 14 Nov (188 files): three red: content/test_backup (1 case, new), look/test_launcher (1 case, after the launcher's cut), yazi/test_syncplay (m01). Each run alone, cause, fix (Sat suite reds, Wed 04:45: content/test_backup 224/0 and look/test_launcher 271/0 pass alone (red only under suite load). yazi/test_syncplay: 90 pass, 1 fail, reproducible: the mpv that save_spot starts (syncplay_pair.py:124) never opens film.mkv (log stops after script load, no Playing; the test's IPC polling from 0.03 s sees no answer; p.wait(10) times out). Same mpv, same config/scripts in a scratch home answers at once, so cause is test-home specific: log at ~/.local/share/r29/mpv-stall.log. Next: run the test with the stuck mpv inspected (gdb -p / strace -f), compare the test home (kawa-test.*/alice) with a scratch one; file may be m01. Not a product bug found.)
 
 ## Audit (r29-audit.tsv)
 
@@ -118,6 +118,7 @@ Plan: 76 done, 1 now, 1 running, 60 todo
 ## Last commits
 
 ```
+c0d3c67f Wed 04:44 t03: backup and launcher pass alone; syncplay's solo mpv stall pinned to the test home, log kept, plan
 cc5f4956 Wed 04:14 w3: marked done; t03 now; test_verify rerun running, plan
 6bff2d82 Wed 04:01 c0e: p11-kit-server never a weak dependency (fresh install verify red), plan
 6cdcd349 Wed 03:33 c0e: fresh install VM still in phase 3 at 03:32, plan
@@ -132,7 +133,6 @@ abff8e66 Wed 01:22 c0e: test_check's forbidden-package case uses chromium (firef
 efc22912 Wed 00:23 q02: root's prompt gap is one blank line (pinned by a test; the old two-line prompt's two are gone), plan, ledger
 637c1dec Wed 00:05 g01: plan row running (VM unit), q02 now, ledger
 6fbb4f98 Wed 00:03 g01: a fresh install and this PC hold the same packages: 22 Server extras removed by setup and forbidden after; the two VM-only log lines into known-messages
-675e452c Tue 23:44 film: design tour recorded, plan and ledger
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
