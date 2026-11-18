@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 23:55 Dubai
+# Round 29 pulse, Thu 19 Nov 00:00 Dubai
 
 Plan: 84 done, 1 now, 1 running, 53 todo
 
@@ -126,6 +126,7 @@ Plan: 84 done, 1 now, 1 running, 53 todo
 ## Last commits
 
 ```
+8cd3df47 Wed 23:56 r29: d03 hover pass fixed (quick rows) and run in both themes
 621a030c Wed 23:38 r29: d03 hover pass built (hover-play.sh, hover-diff.py): bar hovers at 5 places; quick-settings hover not yet
 61144eda Wed 23:15 r29: d03 absolute pointer in headless found (clamp to 0,0 then move); next hover script
 b16e4a88 Wed 22:55 r29: d03 hover pass tried live: no absolute pointer; next in headless
@@ -140,7 +141,6 @@ ffdd8967 Wed 21:14 r29: d03 measure-shots knows the bar-hung popups; torrents ro
 ebaf0557 Wed 19:53 r29: d03 registry +2 surfaces (record menu, ASOBI window) shot live in both themes; S182.1 already true; plan row
 d52a80a5 Wed 19:34 r29: d03 registry +4 surfaces (weather, drives, downloads, torrents); surface-shots restores the theme's wallpaper first
 c3ed4049 Wed 19:12 r29: d1c measured on the kanji grounds, no fix needed; d03 now
-fe7d43e8 Wed 18:56 r29: g02 setup copies tracked files only from a git working copy (copy_project, test); plan row, d1c now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
