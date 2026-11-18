@@ -47,4 +47,10 @@ refs=$(cd "$REPO" && tr '\n' '\0' <<<"$files" | xargs -0 /usr/bin/grep -InE -- '
   | grep -E '^(bin|configs)/' | grep -vE '/(policies|chromium)/' | head -n 5 || true)
 [[ -z $refs && -z $(grep -iE 'fuzzel|swaylock|wofi|bemenu' <<<"$files") ]] && _ok || _no "still there: ${refs//$'\n'/ } $(grep -iE 'fuzzel|swaylock|wofi|bemenu' <<<"$files")"
 
+# r29 d04: the old icon sets are gone: the product's icons are Sumi Icons only; no manifest line installs Font Awesome,
+# Material, Papirus or a Nerd symbols font
+case_ "no manifest or setup line installs an old icon set (d04)"
+refs=$(cd "$REPO" && /usr/bin/grep -nIiE -- '^[^#]*(fontawesome|font-awesome|papirus|material-icons|symbols-nerd)' lib/manifest.sh setup.sh theme.sh 2>/dev/null | awk -F: -v r="$(grep -n '^RETIRED_PKGS' "$REPO/lib/manifest.sh" | cut -d: -f1)" '$1!~/manifest/ || $2<r' | head -n 5 || true)
+[[ -z $refs ]] && _ok || _no "still there: ${refs//$'\n'/ }"
+
 done_

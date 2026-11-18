@@ -5664,3 +5664,4 @@ r29-note-s181: kanji pair recoloured from the palette (night ground 100e0d lock,
 - r29-note-s179.3b: window close = slide out right 200 ms (dwl ghostapply); verified headless anim-check (close 200.0 ms paced, 0 skipped), test_dwl_anim 97/97; live after his next login.
 - r29-note-s182: FreeSync toggle removed from quick settings (panel, kawa-quick, report row DWL-08, docs); dwl default kept (on for a full-screen window, off at the desktop). Verified: tests quick/panel/state/report_rows green; not applied to live.
 r29-note-d04: slice 1, installed-system scan of retired file names and the Fedora mark clean (find/grep on ~/.config ~/.local /usr/local /etc plymouth grub); rest listed on the row
+r29-note-d04: slice 5 old icon sets (Font Awesome rpms removed live, fc-list shows none; test_superseded pins manifest)

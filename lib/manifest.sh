@@ -204,6 +204,7 @@ RETIRED_PKGS=(unzip mediainfo    # unzip: 7zip opens zips too · mediainfo: ffpr
               solaar liquidctl      # nothing here to drive: a mouse on a receiver needs no app; no liquid cooler
               abiword gnumeric sc-im   # office is LibreOffice now: Writer, Calc (and VisiData for CSV)
               papirus-icon-theme       # every app shows its own icon now (hicolor), not an icon pack's
+              fontawesome-7-free-fonts fontawesome-7-brands-fonts   # Sumi Icons are the only icon font
               bsdtar                   # the books window's comics: 7z lists and opens them (one archive tool)
               steam mangohud           # gaming moved into the play world (its own Flatpak); no overlay
               gamemode                 # the card's clocks: kawa-asobi-root sets them as root, no pkexec (r28 s67d4)
