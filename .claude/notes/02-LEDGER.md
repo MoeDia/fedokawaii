@@ -5658,3 +5658,5 @@ r29-note-c0b: CLAUDE.md shrunk (round 28 section out), 24 notes files kept until
 - r29-note-k1: firefox evidence row fixed (check-packages clean); suite at 80 files, reds named in plan row
 - r29-note-r01 (Wed 18 Nov 11:0x): the 0755 home after the carry-back was bin/kawa-carry (cp -a ROOT/. HOME/ copied the old home's mode); fixed, tests/content/test_carry.sh fails before / 37 pass after; the ISO proof reruns.
 r29-note-k2: gallery.sh ran (27 surfaces, both themes), index.png read at top third; 10 registry ids shot elsewhere.
+
+- r29-note-s180: the default wallpapers are one kanji 灯 (kanji-night/kanji-day, tools/kanji.py); the theme-switch circle starts from the screen middle. Verified: masters = design PNGs pixel for pixel, tests green (masters, wallpaper, dwl_anim), applied, live grim 1x both themes (ground and ink pixel counts). Circle in motion + login needed: not yet shown.
