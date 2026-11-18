@@ -24,3 +24,4 @@ notes leave the tree).
 - The typed `fedokawaii` menu (menu_fzf, --popup, --tabs, --items, --tick) is the command-line menu, not Super+U; it stays until a row of its own retires it (tests/engine/test_menu.sh builds on it).
 - film: lock/saver/Super+U/bar-click parts not all in the film (lock in img/film-lock-*.mp4; saver, menu, bar clicks missing)
 - bar-element clicks (vpointer) in the function sweep: tools/sweep.sh covers surfaces only
+- d1c (Wed 18 Nov): measured by palette arithmetic on the kanji grounds (edges 4.2-13.2:1, fills 1.07-1.09 by design); other wallpapers unmeasured, in ROUGH.md.
