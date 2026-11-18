@@ -24,13 +24,14 @@ out=$(kawa-carry pack "$D" 2>&1); r=$?; eq "$r" 0 "exit: $out"; has "$out" "safe
 lacks "$(find "$D" -type f -exec cat {} + 2>/dev/null | tr -d '\0' | grep -a -c 'export KEY=old')" "1" "secrets.sh not readable on the drive"
 
 case_ "back, on a wiped system under another home: all of it there, the rights kept, the new system's own files untouched, secrets.sh yours"
-N=$TMP/newhome; mkdir -p "$N/.config/fedokawaii" "$N/notes"; cp -a "$H1/.config/fedokawaii/." "$N/.config/fedokawaii/"; rm -f "$N/.config/fedokawaii/secrets.sh"
+N=$TMP/newhome; mkdir -p "$N/.config/fedokawaii" "$N/notes"; chmod 0700 "$N"; cp -a "$H1/.config/fedokawaii/." "$N/.config/fedokawaii/"; rm -f "$N/.config/fedokawaii/secrets.sh"
 printf 'empty\n' >"$N/.config/fedokawaii/secrets.sh"; echo "new" >"$N/notes/notes.md"
 HOME=$N XDG_STATE_HOME=$N/.local/state kawa-carry back "$D" >"$TMP/o" 2>&1; eq "$?" 0 "exit: $(cat "$TMP/o")"
 eq "$(cat "$N/notes/todo.md")" todo; eq "$(cat "$N/books/日本語の本.pdf")" book; eq "$(cat "$N/dojo/mine/a.c")" code
 eq "$(cat "$N/notes/notes.md")" new "what the new system has stays"
 eq "$(cat "$N/.config/fedokawaii/secrets.sh")" "export KEY=old" "secrets.sh is yours"
 eq "$(stat -c %a "$N/.ssh/id")" 600; eq "$(stat -c %a "$N/.config/fedokawaii/secrets.sh")" 600
+eq "$(stat -c %a "$N")" 700 "the home's own mode is not the old home's (the drive's folder was $(stat -c %a "$H1"))"
 [[ -e $N/dojo/fk-lane ]] && _no "a lane's worktree came along" || _ok
 [[ -e $N/downloads ]] && _no "downloads came along" || _ok
 [[ -e $N/.local/state/fedokawaii/carried ]] && _ok || _no "not marked as done"

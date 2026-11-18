@@ -120,7 +120,8 @@ back() {
   old=$(restic -r "$repo" snapshots --latest 1 --json | jq -r '[.[-1].tags[] | select(startswith("home:"))][0][5:]')
   root=$tmp$old
   [[ -n $old && -d $root ]] || die "the drive's copy has no home in it: nothing was changed"
-  cp -a --update=none -- "$root"/. "$HOME"/ || die "not all of it could be put back: nothing was removed"
+  # (its contents, not "$root"/. : cp -a would copy the old home's own mode onto this one, 0755 from a drive made elsewhere)
+  find "$root" -mindepth 1 -maxdepth 1 -exec cp -a --update=none -t "$HOME" -- {} + || die "not all of it could be put back: nothing was removed"
   # (secrets.sh: the fresh one is empty; yours wins)
   f=.config/fedokawaii/secrets.sh
   [[ -e $root/$f ]] && install -m 600 -- "$root/$f" "$HOME/$f"
