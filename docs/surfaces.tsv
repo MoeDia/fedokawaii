@@ -32,3 +32,7 @@ boot-menu	boot	the boot menu (a VM of the ISO)	-	-	GRUB theme, art/grub
 splash	boot	the splash and its progress (a VM of the ISO)	-	-	plymouth, configs/setup/plymouth
 installer	installer	the installer's screens (a VM of the ISO)	-	-	iso/screens
 browser	apps	the browser's empty start page	chord logo b	chord logo q	bin/kawa-browser
+weather	menus	the weather's week (a click on the bar's)	run setsid -f kawa-weather --menu	key Escape	bin/kawa-weather
+drives	menus	the drives menu (a click on the bar's mark)	run setsid -f kawa-drives	key Escape	bin/kawa-drives
+downloads	menus	the downloads menu (a click on the bar's mark)	run setsid -f kawa-downloads	key Escape	bin/kawa-downloads
+torrents	apps	the torrents window (the launcher's Torrents)	run setsid -f kawa-torrents	chord logo q	bin/kawa-torrents

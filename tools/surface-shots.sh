@@ -21,7 +21,8 @@ quick() { QUICK=1; }                    # (what shows for a second: shot at once
 play() { local step; local -a steps; IFS=';' read -ra steps <<<"$1"; for step in "${steps[@]}"; do eval "$step" || true; nap 0.3; done; }
 was=$(kawa-theme get); fail=0
 for th in dark light; do
-  [[ $(kawa-theme get) == "$th" ]] || { kawa-theme "$th" >/dev/null 2>&1; nap 6; }
+  if [[ $(kawa-theme get) == "$th" ]]; then kawa-wallpaper --restore >/dev/null 2>&1; nap 2   # (a wallpaper left from the other theme: seen S182)
+  else kawa-theme "$th" >/dev/null 2>&1; nap 6; fi
   while IFS=$'\t' read -r id _ _ show close _; do
     [[ $id == id || $show == - ]] && continue
     (($#)) && [[ " $* " != *" $id "* ]] && continue
