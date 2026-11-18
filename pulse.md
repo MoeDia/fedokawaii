@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 10:45 Dubai
+# Round 29 pulse, Wed 18 Nov 10:50 Dubai
 
 Plan: 78 done, 1 now, 1 running, 58 todo
 
@@ -120,6 +120,7 @@ Plan: 78 done, 1 now, 1 running, 58 todo
 ## Last commits
 
 ```
+dae3736d Wed 10:46 r01: row: final7 started on 4b4add9d
 4b4add9d Wed 10:44 r01: kawa-carry back no longer copies the old home's own mode onto the home (the 0755 of the proof's update)
 1e9ca8ec Wed 10:21 r01: row: final6 red at asobi/home 0755 after the update, next steps
 c8004a2f Wed 09:40 r01: row: proof final6 started
@@ -134,7 +135,6 @@ f6a2b6ce Wed 08:38 r01: plan row, proof rerun as unit r29-iso-final4
 0bb2c1ba Wed 07:25 r01: VM proof at phase 3, waiting for green
 48f2942e Wed 07:09 r01: plan row, ISO built, VM proof running
 8babc722 Wed 07:07 r01: build-iso run from the frozen tools finds the repository (FK_ISO_REPO)
-3d800341 Wed 07:05 r01: ISO build and VM proof started as a user unit, what to read next
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
