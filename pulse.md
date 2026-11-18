@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 02:15 Dubai
+# Round 29 pulse, Thu 19 Nov 02:20 Dubai
 
 Plan: 85 done, 1 now, 1 running, 52 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** d04: S123.1 the leftover hunt: for each retired design (skull, torii, Fedora mark, oni and angel outside wallpapers, the water kanji, old blue accent, bold bar text, old launcher, old screensaver, old boot bar, old icon sets, old names; Helium once Firefox lands) search the tree, the installed system and the ISO; remove every trace; a test each that fails if it comes back (; S184 slice 3: torii pinned by test_superseded (44 pass). Left: old blue accent, old launcher/screensaver/boot bar, old icon sets, oni/angel outside wallpapers, water kanji, ISO scan; ROUGH.md if not done next sitting. S185 slice 4: old launcher (fuzzel) and old menus pinned by test_superseded (45 pass); live: none installed; tree has no old blue accent or water kanji (grep clean). Left: oni/angel outside wallpapers, old icon sets, boot bar, ISO scan. S186 slice 5: old icon sets: Font Awesome 7 rpms (weak deps, orphaned) removed live after snapshot, fc-list clean; test pins no manifest line installs one. Left: oni/angel outside wallpapers, boot bar, ISO scan.)
+- **now** d04: S123.1 the leftover hunt: for each retired design (skull, torii, Fedora mark, oni and angel outside wallpapers, the water kanji, old blue accent, bold bar text, old launcher, old screensaver, old boot bar, old icon sets, old names; Helium once Firefox lands) search the tree, the installed system and the ISO; remove every trace; a test each that fails if it comes back S187 slice 6: demon/angel/oni: no code line names one, no file outside wallpaper masters, plymouth is sumi only; pinned (47 pass). Left: ISO scan (needs the ISO), then close d04. (; S184 slice 3: torii pinned by test_superseded (44 pass). Left: old blue accent, old launcher/screensaver/boot bar, old icon sets, oni/angel outside wallpapers, water kanji, ISO scan; ROUGH.md if not done next sitting. S185 slice 4: old launcher (fuzzel) and old menus pinned by test_superseded (45 pass); live: none installed; tree has no old blue accent or water kanji (grep clean). Left: oni/angel outside wallpapers, old icon sets, boot bar, ISO scan. S186 slice 5: old icon sets: Font Awesome 7 rpms (weak deps, orphaned) removed live after snapshot, fc-list clean; test pins no manifest line installs one. Left: oni/angel outside wallpapers, boot bar, ISO scan.)
 
 ## Audit (r29-audit.tsv)
 
@@ -127,6 +127,7 @@ Plan: 85 done, 1 now, 1 running, 52 todo
 ## Last commits
 
 ```
+f636240a Thu 02:17 r29: d04 slice 6 (demon/angel/oni and boot splash pinned)
 57a0ffb8 Thu 01:59 r29: d04 slice 5 (old icon sets removed live, retired in manifest, pinned)
 3c6982ad Thu 01:37 r29: d04 slice 4 (old launcher and menus pinned; blue accent, water kanji grep clean)
 c3e39b3d Thu 01:16 r29: d04 slice 3 (torii pinned by test_superseded)
@@ -141,7 +142,6 @@ b16e4a88 Wed 22:55 r29: d03 hover pass tried live: no absolute pointer; next in 
 83de63ab Wed 22:14 r29: d03 lock VM proof skipped (types a password); next steps on the row
 5ff13dda Wed 21:54 r29: d03 the 7 shot elsewhere: what exists for each, next step on the row
 f38901f8 Wed 21:34 r29: d03 torrents reshot live in both themes, no measure FAIL; plan row
-ffdd8967 Wed 21:14 r29: d03 measure-shots knows the bar-hung popups; torrents row opens its window (--open)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
