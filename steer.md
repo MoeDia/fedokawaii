@@ -2186,3 +2186,10 @@ Owner, Wed 18 Nov 12:45, after the design tour film: "i asked for new dark to li
 4. **Super+U must be the short menu everywhere** (update, undo last update / learn, typing, chess, play): the film still shows the old five-tab screen. Remove the old screen from the product, so that no key or entry can open it, and say what he must do (log out and in) for the key to take it on his session. Anything the old screen held that has no other home goes to quick settings' "more" page or is listed for him.
 5. **Then re-record the film** with these four, the lock and the screensaver in it (S177.2), and push it as before.
 6. These come before the other rows of S178.3; S178 otherwise stands (no tag yet).
+
+## S180
+Owner, Wed 18 Nov 12:47, of the still-water pair: "nahh even more minimal a single kanji meaningful word would do".
+
+1. **The default wallpapers are one kanji (replaces S179.1):** `kanji-night` (dark) and `kanji-day` (light), in `design/wallpapers/` with `kanji.py`. The character is 灯 (a lamp, a light), taken dot for dot from Sumi UI's own 16 px glyph, each dot a 24 px square, centred on a flat ground: (241, 235, 215) with the kanji in (206, 72, 30) by day, (12, 18, 24) with it in (231, 207, 161) by night. Nothing else on them. `kanji.py FONT OUTDIR` draws both; the character is one line in it and he may still change it. Never smoothed; a test against the pictures.
+2. **The theme switch's circle starts from the middle of the screen** (the kanji's place); this replaces S179.2's centre. The rest stands.
+3. The still-water and lantern-lake pairs stay in the pack, neither the default. S179.3 to S179.6 stand.
