@@ -59,7 +59,7 @@ static const float fullscreen_bg[]         = {0.059f, 0.055f, 0.047f, 1.0f};
  * the screen shows is drawn for the moment that frame reaches the screen; never a full-screen window;
  * the lock screen comes down over the desktop and rolls up off it, a scroll. 0: everything at once */
 static const int animations                = 1;
-static const unsigned int anim_open_ms     = 300;  /* a window opening */
+static const unsigned int anim_open_ms     = 200;  /* a window opening */
 static const unsigned int anim_close_ms    = 220;  /* …closing */
 static const unsigned int anim_tag_ms      = 360;  /* a workspace move, all of it */
 static const unsigned int anim_tag_wave    = 0;    /* …ms between the first window's start and the last's */

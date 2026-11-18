@@ -18,9 +18,9 @@
 P=$REPO/src/dwl/dwl.patch CH=$REPO/src/dwl/config.h
 added() { sed -n "/^+$1(/,/^+}/p" "$P"; }
 
-case_ "config.h and config.def.h: on, opening 300 ms and closing 220 (mozaiku), a move 360 with no wave (heya), the lock leaving 420; no switch, no hop's rise or sink"
+case_ "config.h and config.def.h: on, opening 200 ms (a slide in) and closing 220 (mozaiku), a move 360 with no wave (heya), the lock leaving 420; no switch, no hop's rise or sink"
 for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')"; do
-  grep -q '^static const int animations *= 1;' <<<"$c" && grep -q "^static const unsigned int anim_open_ms *= 300;" <<<"$c" \
+  grep -q '^static const int animations *= 1;' <<<"$c" && grep -q "^static const unsigned int anim_open_ms *= 200;" <<<"$c" \
     && grep -q "^static const unsigned int anim_close_ms *= 220;" <<<"$c" && grep -q "^static const unsigned int anim_tag_ms *= 360;" <<<"$c" \
     && grep -q '^static const unsigned int anim_unlock_ms *= 900;' <<<"$c" && grep -q "^static const unsigned int anim_tag_wave *= 0;" <<<"$c" \
     && ! grep -q 'anim_hop\|anim_fall\|anim_motion\|anim_tag_motion\|anim_scroll_motion\|anim_rise\|anim_drift\|anim_tag_each_ms\|anim_tag_back' <<<"$c" && _ok || _no "animations, anim_*_ms, no switch"
