@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 13:25 Dubai
+# Round 29 pulse, Wed 18 Nov 13:30 Dubai
 
-Plan: 80 done, 1 now, 1 running, 56 todo
+Plan: 80 done, 1 now, 1 running, 57 todo
 
+- **now** s179: S179.3-6 (owner 12:45): windows open and close with a move of the workspace change's family (v9-spec 8: 200 ms, no fading; build in dwl, framestat, READY TO TRY); Super+U is the short menu everywhere, the old five-tab screen removed from the product (leftovers to quick settings 'more' or listed); then re-record the film (lock, screensaver, theme switch both ways, window open/close, workspace change, bar clicks) and push it (DONE S180.1-2 (adf9fb66): default wallpapers kanji-night/kanji-day (灯, tools/kanji.py, masters 320x180 = design PNGs pixel for pixel, tests green), applied; live grim 1x: ground (12,18,24)/(241,235,215), 灯 ink 29376 px = 51 dots x 576; iris centre = screen middle in dwl.c + patch, takes effect at his next login (apply rebuilt /usr/local/bin/dwl). Not yet shot: the circle in motion (new dwl needs a session) -> prove in headless hl-dwl.sh. Apply rc 3 = 2 verify problems left (not looked at: read /tmp/claude-1000/apply.log tail, run fedokawaii verify).)
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** k4: S174.3.4 the function sweep: every menu entry and bar element exercised by script (i05c: a virtual pointer tools/vpointer.c, wtype) in a headless dwl; a table entry → what happened; fix what is broken
 
 ## Audit (r29-audit.tsv)
 
@@ -122,6 +122,7 @@ Plan: 80 done, 1 now, 1 running, 56 todo
 ## Last commits
 
 ```
+adf9fb66 Wed 13:25 r29: S180 the default wallpapers are one kanji, 灯 (kanji-night/kanji-day, tools/kanji.py); the theme switch's circle starts from the middle of the screen
 830c9c1b Wed 12:59 r29: k3 measured the gallery (nothing broken; books, notice, btop listed); measure-shots reads the gallery's layout; k4 now
 3920fb46 Wed 12:39 r29: k2 gallery done (27 surfaces, both themes); k3 now
 284d39b8 Wed 12:18 r29: k2 gallery rerun with the unit's PATH fixed (note on the row)
@@ -136,7 +137,6 @@ dae3736d Wed 10:46 r01: row: final7 started on 4b4add9d
 c8004a2f Wed 09:40 r01: row: proof final6 started
 77975b82 Wed 09:39 r01: known-messages: chronyd KoD RATE (NTP server rate limit), the one unknown line of the proof
 c06d77bb Wed 09:17 r01: row: proof final5 at phase 3 at 09:15
-31c810ac Wed 08:56 r01: row: proof rerun as unit r29-iso-final5 (final4 had no working directory)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
