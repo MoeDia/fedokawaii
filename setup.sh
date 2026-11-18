@@ -429,8 +429,9 @@ defaultyes=True
 # Nor PackageKit, the background updater of software centres (forbidden: dnf only), which
 # PackageKit-Qt6, a library some Qt programs link, recommends. Nor what LibreOffice recommends
 # beyond Writer, Calc and Impress: Java (for its database and old macros — some 200 MB) and
-# its offline help (F1 opens the same help online, in Helium)
-exclude_from_weak=nodejs,nodejs22*,PackageKit,java-*-openjdk-headless,libreoffice-help-*
+# its offline help (F1 opens the same help online, in Helium). Nor p11-kit-server (flatpak
+# recommends it; FORBIDDEN_PKGS: the fresh-install run c0e had verify red on it)
+exclude_from_weak=nodejs,nodejs22*,PackageKit,java-*-openjdk-headless,libreoffice-help-*,p11-kit-server
 EOF
   local k want v dump; dump=$(dnf --dump-main-config 2>/dev/null) || dump=""
   # checked, and reported — never a reason to stop: a later dnf may print a value its own way
@@ -438,7 +439,7 @@ EOF
   # mirror still dropped after timeout=20 s; a list may be shown with a space after each
   # comma: spaces are no difference)
   for k in "max_parallel_downloads:$DNF_PARALLEL" fastestmirror:1 minrate:5120 timeout:20 installonly_limit:2 defaultyes:1 \
-           'exclude_from_weak:nodejs,nodejs22*,PackageKit,java-*-openjdk-headless,libreoffice-help-*'; do
+           'exclude_from_weak:nodejs,nodejs22*,PackageKit,java-*-openjdk-headless,libreoffice-help-*,p11-kit-server'; do
     want=${k#*:}; v=$(sed -n "s/^${k%%:*} *= *//p" <<<"$dump"); v=${v// /}
     [[ $v == "$want" || ( $want == 1 && $v == [Tt]rue ) || ( $want == 5120 && $v == 5[kK] ) ]] \
       || log "dnf shows ${k%%:*}='$v' where the drop-in sets $want — /etc/dnf/dnf.conf may override it"
