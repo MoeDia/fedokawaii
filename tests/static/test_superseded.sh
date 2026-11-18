@@ -40,4 +40,11 @@ refs=$(cd "$REPO" && grep -vxF configs/home/.local/share/fedokawaii/wallpapers.l
   | xargs -0 /usr/bin/grep -InE -- '^[^#]*torii' 2>/dev/null | grep -vE '^(docs/|tests/)' | head -n 5 || true)
 [[ -z $refs && -z $(grep -i torii <<<"$files") ]] && _ok || _no "still there: ${refs//$'\n'/ }"
 
+# r29 d04: the old launcher (fuzzel) and the old lock and menus (swaylock, wofi, bemenu, rofi) are gone: no tracked file
+# is named for them and no script in bin/ or configs/ runs them (theme.sh's retire lines and the docs aside)
+case_ "no file is named for fuzzel or the old menus, no script runs them (d04)"
+refs=$(cd "$REPO" && tr '\n' '\0' <<<"$files" | xargs -0 /usr/bin/grep -InE -- '^[^#]*\b(exec|run|spawn|Popen|"|\x27)?(fuzzel|swaylock|wofi|bemenu)( |"|\x27|$)' 2>/dev/null \
+  | grep -E '^(bin|configs)/' | grep -vE '/(policies|chromium)/' | head -n 5 || true)
+[[ -z $refs && -z $(grep -iE 'fuzzel|swaylock|wofi|bemenu' <<<"$files") ]] && _ok || _no "still there: ${refs//$'\n'/ } $(grep -iE 'fuzzel|swaylock|wofi|bemenu' <<<"$files")"
+
 done_
