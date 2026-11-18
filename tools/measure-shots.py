@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tools/measure-shots.py DIR [ID…] — the surfaces of docs/surfaces.tsv measured on their shots (tools/surface-shots.sh's
-DIR: ID-dark.png, ID-light.png, with desktop-*.png): for each thing that floats over the desktop, its box, how far its
+DIR: dark/ID.png, light/ID.png, with bar.png the empty desktop, the bar at rest): for each thing that floats over the desktop, its box, how far its
 middle is from the screen's (a centred one: 0), and the air between its frame and its ink on the four sides (S131:
 equal on opposite sides, on the scale of 4). One line a surface and theme; a line starting FAIL names what is off.
 Exit 1 with any FAIL."""
@@ -38,11 +38,11 @@ def main():
     only = set(sys.argv[2:])
     bad = 0
     for th in ("dark", "light"):
-        base = Image.open(d / f"desktop-{th}.png").convert("RGB")
+        base = Image.open(d / th / "bar.png").convert("RGB")
         for r in csv.reader(open(ROOT / "docs/surfaces.tsv", encoding="utf-8"), delimiter="\t"):
             sid = r[0]
-            f = d / f"{sid}-{th}.png"
-            if sid in ("id", "desktop") or sid in DIMS or r[3] == "-" or (only and sid not in only) or not f.exists():
+            f = d / th / f"{sid}.png"
+            if sid in ("id", "desktop", "bar", "wallpaper") or sid in DIMS or r[3] == "-" or (only and sid not in only) or not f.exists():
                 continue
             im = Image.open(f).convert("RGB")
             b = box_of(im, base)
