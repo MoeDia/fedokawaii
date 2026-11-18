@@ -41,7 +41,7 @@ say "commit $commit, tag $tag"
 [[ $(git -C "$repo" rev-parse -q --verify "refs/tags/$tag^{commit}") == "$commit" ]] || git -C "$repo" tag -f "$tag" "$commit" >/dev/null || exit 1
 frozen=$dir/tools
 rm -rf "$frozen"; mkdir -p "$frozen"
-git -C "$repo" archive "$commit" tools art configs/setup lib iso bin/kawa-carry fedokawaii.conf \
+git -C "$repo" archive "$commit" tools art docs/known-messages.md configs/setup lib iso bin/kawa-carry fedokawaii.conf \
   configs/home/.config/fedokawaii/icons.sh configs/home/.config/fedokawaii/carry.list | tar -xf - -C "$frozen" || exit 1
 FK_ISO_REPO=$repo nice -n 10 bash "$frozen/tools/build-iso.sh" --ref "$commit" --out "$dir" || { say "RED: the build"; exit 1; }
 iso=$(compgen -G "$dir/fedokawaii-*-$short.iso") || { say "RED: no ISO in $dir"; exit 1; }
