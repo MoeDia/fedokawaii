@@ -15,3 +15,5 @@ notes leave the tree).
 - the iris centre from a wallpaper side file (another wallpaper set: the circle starts mid-screen, design w6); the iris on the live desktop after his next login: frame check
 - Lock segment of the design tour film (nested session/VM) — after release.
 - yazi/test_syncplay save_spot: the solo mpv in the test home stalls at start (cause not found: no strace/gdb symbols; bisect kawa-ipc.lua/kawa-resume.lua/mpris in a copy of the test home) — row t03
+
+- test_lessons_course red on days 78-80/88: `tests/content/dojo-standin/browse` needs helium (not installed since Firefox-only); rewrite the stand-in on Firefox headless + marionette (found k1, 18 Nov).
