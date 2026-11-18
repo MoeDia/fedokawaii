@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Wed 18 Nov 12:15 Dubai
+# Round 29 pulse, Wed 18 Nov 12:20 Dubai
 
 Plan: 78 done, 1 now, 1 running, 58 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** k2: S174.3.4 the gallery: every surface of the registry (d03) shot in both themes into one folder and one contact sheet per area (S125's deliverable too): a script (tools/ or ~/.local/share/r29) that opens each surface in a headless dwl with stand-in data, grims it, and builds the sheets; read the sheets, not the shots (reuse tools/regress/*.sh and tests' drivers where they open a surface | Wed 12:0x: codeberg.org still unresolved (curl 000), r01 rehearsal waits (back to todo). Started unit r29-k2-gallery: tools/gallery.sh --out /dev/shm/r29/gallery (existing tool; 38 registry rows, 6 are shot elsewhere). Next sitting: systemctl --user status r29-k2-gallery; read index.png and the exit code (1 = --check change, 2 = kit failed); cover the registry rows gallery.sh lacks (compare docs/surfaces.tsv ids with its SURFACES) by adding them; tools/surface-shots.sh is the live-session alternative. Then k3 (tools/measure-shots.py).)
+- **now** k2: S174.3.4 the gallery: every surface of the registry (d03) shot in both themes into one folder and one contact sheet per area (S125's deliverable too): a script (tools/ or ~/.local/share/r29) that opens each surface in a headless dwl with stand-in data, grims it, and builds the sheets; read the sheets, not the shots (reuse tools/regress/*.sh and tests' drivers where they open a surface | Wed 12:0x: codeberg.org still unresolved (curl 000), r01 rehearsal waits (back to todo). Started unit r29-k2-gallery: tools/gallery.sh --out /dev/shm/r29/gallery (existing tool; 38 registry rows, 6 are shot elsewhere). Next sitting: systemctl --user status r29-k2-gallery; read index.png and the exit code (1 = --check change, 2 = kit failed); cover the registry rows gallery.sh lacks (compare docs/surfaces.tsv ids with its SURFACES) by adding them; tools/surface-shots.sh is the live-session alternative. Then k3 (tools/measure-shots.py). | Wed 12:3x: first unit failed (exit 2) only because the unit's PATH lacked ~/.local/bin (kawa-warm not found). Restarted as r29-k2-gallery2 with PATH set. Next: systemctl --user status r29-k2-gallery2; read index.png and exit code; then k3.)
 
 ## Audit (r29-audit.tsv)
 
@@ -120,6 +120,7 @@ Plan: 78 done, 1 now, 1 running, 58 todo
 ## Last commits
 
 ```
+284d39b8 Wed 12:18 r29: k2 gallery rerun with the unit's PATH fixed (note on the row)
 c5df7ace Wed 11:58 k2: gallery unit started; r01 rehearsal waits for codeberg.org
 e5bcf595 Wed 11:38 r01: row: final9 red only because codeberg.org does not resolve (host too); rehearsal to rerun when it answers
 f52ff001 Wed 11:20 r01: row: final9 started, no tag before the owner's order (S178)
@@ -134,7 +135,6 @@ c06d77bb Wed 09:17 r01: row: proof final5 at phase 3 at 09:15
 31c810ac Wed 08:56 r01: row: proof rerun as unit r29-iso-final5 (final4 had no working directory)
 f6a2b6ce Wed 08:38 r01: plan row, proof rerun as unit r29-iso-final4
 1a8df898 Wed 08:36 r01: the VM proof's carry files use the home's current folders (notes, work, .mozilla), as carry.list names them
-2ee5bedb Wed 08:16 r01: row: proof 5becb04 still at phase 3 at 08:20
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
