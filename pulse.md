@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 21:45 Dubai
+# Round 29 pulse, Thu 19 Nov 21:50 Dubai
 
 Plan: 98 done, 1 now, 1 running, 44 todo
 
@@ -140,6 +140,7 @@ Plan: 98 done, 1 now, 1 running, 44 todo
 ## Last commits
 
 ```
+1de8f6f7 Thu 21:48 r29: s187 fetch squares on the feet baseline (lower half block)
 5859b906 Thu 21:28 r29: s186 quick settings spacing applied (snapshot 485), next Firefox fit and learning visuals
 bfcdffb3 Thu 21:09 r29: s186 quick settings spacing: band 20 px from the mount all round, controls mirror the signs, panel tests and design system follow
 d46b579f Thu 20:40 r29: s186 lights: ten-toggle 150 ms test, applied (snapshot 484)
@@ -154,7 +155,6 @@ f023a1f7 Thu 18:49 r29: s185 lock art installed in the tree (LOCK4 ground/box/fl
 6afedf68 Thu 17:49 r29: s185 tools/build-lock4.py: the LOCK4 ground, box, flower, caret (pixel-identical to the design); row note
 50f36a45 Thu 17:27 r29: s185 Caps Lock applied and shot live (light); row note
 508c48a8 Thu 17:13 r29: s185 row note: Caps Lock in the tree, live shot and the lock next
-7d9fe06e Thu 17:11 r29: s185 Caps Lock on the bar: the layout always, small faint (us ar) or ink capitals; small letters a r s u in the bar face
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
