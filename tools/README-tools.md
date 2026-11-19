@@ -54,3 +54,4 @@ Rules: timing comes from the frame log only (a recorder perturbs frames); big re
 and are deleted; nothing here touches the live session except `perf.sh`/`shot.sh` (they drive or
 read it), `hotplug-proof.sh` (another card, root), `vrr-proof.sh` and `monitor-proof.sh` (his real screen).
 | `picker-pack.py` | the picker page's two pieces that stay: `wall` (a picture cropped to cover the screen, as swaybg shows it) and `motion` (an MP4 and a still from a recording); used by `motion-exact.sh` |
+| `build-lock4.py` | the lock's pictures of design LOCK4 (S185): the woven ground, the window-built box, the flower, the caret; `--out DIR` |
