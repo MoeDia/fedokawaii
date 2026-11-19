@@ -81,6 +81,13 @@ settings() {   # settings MODE — GTK 3 theme, GTK 4/libadwaita/portal colour s
         || gsettings set org.gnome.desktop.interface "${kv%%=*}" "${kv#*=}" 2>/dev/null; } & pids+=($!)
   done
   for pid in "${pids[@]}"; do wait "$pid" || ok=1; done
+  # the GTK portal serves the scheme to Firefox and GTK 4; one that lost its dconf
+  # connection (days of uptime) keeps the old value for ever: start it again
+  local want=1 got
+  [[ $m == light ]] && want=2
+  got=$(busctl --user call org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop \
+    org.freedesktop.portal.Settings Read ss org.freedesktop.appearance color-scheme 2>/dev/null)
+  [[ -z $got || ${got##* } == "$want" ]] || systemctl --user restart xdg-desktop-portal-gtk 2>/dev/null
   return "$ok"
 }
 
