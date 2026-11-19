@@ -33,6 +33,26 @@ def air(im, box):
     return ink[0] + FRAME, inner.width - ink[2] + FRAME, ink[1] + FRAME, inner.height - ink[3] + FRAME
 
 
+def row_gap(im, box):
+    """the smallest blank band between two inked rows inside the frame (S131): 2 px is two lines almost touching (1 px is a hairline between list rows)"""
+    x0, y0, x1, y1 = box[0] + FRAME, box[1] + FRAME, box[2] - FRAME, box[3] - FRAME
+    inner = im.crop((x0, y0, x1, y1))
+    ground = max(inner.getcolors(inner.width * inner.height), key=lambda c: c[0])[1]
+    d = ImageChops.difference(inner, Image.new("RGB", inner.size, ground)).point(lambda v: 255 if v > 48 else 0).convert("L")
+    w, h = d.size
+    px = d.load()
+    inked = [any(px[x, y] for x in range(w)) for y in range(h)]
+    gaps, run, seen = [], 0, False
+    for v in inked:
+        if v:
+            if seen and run:
+                gaps.append(run)
+            seen, run = True, 0
+        else:
+            run += 1
+    return min((g for g in gaps if g > 1), default=None)
+
+
 def lum(c):
     def f(v):
         return v / 255 / 12.92 if v / 255 <= 0.03928 else ((v / 255 + 0.055) / 1.055) ** 2.4
@@ -82,6 +102,9 @@ def main():
                 notes.append(f"air top {a[2]} against bottom {a[3]}")
             if sid not in ANCHORED and (w % 2 or h % 2):
                 notes.append(f"size {w}x{h} is odd, its middle falls between pixels")
+            g = row_gap(im, b)
+            if g is not None and g < 3:
+                notes.append(f"two inked rows {g} px apart")
             cr = contrast(im, b)
             if cr is not None and cr < 3:
                 notes.append(f"contrast {cr:.1f}:1 under 3:1")
