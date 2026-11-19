@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Fri 20 Nov 02:35 Dubai
+# Round 29 pulse, Fri 20 Nov 02:40 Dubai
 
 Plan: 99 done, 1 now, 1 running, 45 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** s189: S189 (inbox 01:05): notes loses its to-do part entirely (todo.md kept as an ordinary note); asobi minimal (one list screen + launch, GPU defaults set once); clean the system further (list every removal on the review page, keep undo path). (Notes part DONE (360f0795): to-do removed from kawa-notes, notes.lua, keys, help; tests/content/test_notes.sh 178 pass, tests/menus/test_help.sh 150 pass; todo.md stays an ordinary note. Not applied to the live desktop yet, not shot. Next: asobi minimal (bin/kawa-asobi: one list screen + launch, GPU defaults once; list every removal on the review page), then the system clean (item 3), then apply with snapshot.)
+- **now** s189: S189 (inbox 01:05): notes loses its to-do part entirely (todo.md kept as an ordinary note); asobi minimal (one list screen + launch, GPU defaults set once); clean the system further (list every removal on the review page, keep undo path). (Notes part DONE (360f0795). Asobi screen DONE in the tree: bin/kawa-asobi is enter + close only (removed: bottles, snapshot now, reset to a snapshot, delete snapshot, drop folder, size/status counting, said/work screens, root job calls); keys/asobi.txt loses d; window 40x6; tests/content/test_asobi.sh 138 pass, test_help 150 pass. Not applied live, not shot. Next: (1) dead root side of asobi: kawa-asobi-op@ job types snapshot/reset/delete/status + bottles unit + polkit lines + verify.sh/asobi-proof lines (keep the unit that starts Steam and the GPU/performance defaults); (2) list removals on the review page; (3) system clean (item 3, list each removal); (4) apply with snapshot, shoot asobi both themes.)
 
 ## Audit (r29-audit.tsv)
 
@@ -141,6 +141,7 @@ Plan: 99 done, 1 now, 1 running, 45 todo
 ## Last commits
 
 ```
+6f080695 Fri 02:38 r29: s189 asobi minimal: enter and close only (bottles, snapshots, reset, drop folder gone from its screen)
 74961e5a Fri 02:16 r29: s189 row: notes part done, asobi next
 360f0795 Fri 02:14 r29: s189 notes loses its to-do part (todo.md stays an ordinary note); tests follow
 8f1d703b Fri 01:34 r29: s186 closed (learn tests green; look cuts to ROUGH), next row s189
@@ -155,7 +156,6 @@ edaec5ec Thu 22:49 r29: s186 note: s187/s188 applied (snapshot 486)
 9e45b62d Thu 22:38 r29: s188 default wallpaper is the woven ground alone
 a3538776 Thu 22:09 r29: s188 lock marks are squares (ink, newest in the accent, pitch 16)
 1de8f6f7 Thu 21:48 r29: s187 fetch squares on the feet baseline (lower half block)
-5859b906 Thu 21:28 r29: s186 quick settings spacing applied (snapshot 485), next Firefox fit and learning visuals
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
