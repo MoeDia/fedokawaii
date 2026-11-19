@@ -48,6 +48,7 @@ engine_world() {
   echo "$USER" >"$R/state/user"
   printf 'NAME="Fedora Linux"\nID=fedora\nVERSION_ID=45\nSUPPORT_END=2027-12-08\n' >"$R/os-release"
   export FEDOKAWAII_OS_RELEASE=$R/os-release
+  export KAWA_ASOBI_RUN=$R/asobi-run          # (the play world's state: never this machine's)
   # the toolkit: what the engine reads of it (its front is a stand-in unless front_world)
   cp "$REPO/fedokawaii.conf" "$R/toolkit/"; cp "$REPO/lib/common.sh" "$R/toolkit/lib/"   # (the engine reads settings with its parser)
   mkdir -p "$R/toolkit/docs/learn" "$R/toolkit/docs/lessons"; : >"$R/toolkit/docs/lessons/days.tsv"

@@ -733,7 +733,7 @@ rows() {
   e system    drift     "${ICON_BRANCH:-·}"     drift                  ""
   [[ -n $desk ]] && e system change "${ICON_CODE:-·}" "change the desktop" ""
   if [[ -n $desk ]]; then
-    local w=""; IFS= read -r w 2>/dev/null </run/kawa-asobi/state; case $w in front|away) w=running ;; frozen) w=asleep ;; *) w="" ;; esac
+    local w=""; IFS= read -r w 2>/dev/null <"${KAWA_ASOBI_RUN:-/run/kawa-asobi}/state"; case $w in front|away) w=running ;; frozen) w=asleep ;; *) w="" ;; esac
     e system  asobi     "${ICON_KOMA:-·}"       asobi                  "$w"
   fi
   e system    theme     "${ICON_THEME:-·}"      "the theme, anew"      ""
