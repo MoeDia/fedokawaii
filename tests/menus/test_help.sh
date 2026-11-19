@@ -91,10 +91,10 @@ parts() { fz_rows | awk -F'\t' '$1 == "part" && !seen[$3]++ { printf "%s ", $3 }
 ALL="launch screenshots windows workspaces sound, music, monitor terminal drives session "
 case_ "no window focused (no files yet): the desktop's sheet first, then every program's, by its file's name"
 keys_setup; answer esc; rc 0 kawa-help
-eq "$(parts)" "${ALL}asobi bluetui books btop chess clipboard gdu lazygit lessons lesson mpv notes to-do nvim system torrents typing visidata wallpaper wiremix yazi zathura "
+eq "$(parts)" "${ALL}asobi bluetui books btop chess clipboard gdu lazygit lessons lesson mpv notes nvim system torrents typing visidata wallpaper wiremix yazi zathura "
 case_ "yazi in a terminal (it titles itself \"Yazi: …\"): its keys first, then the desktop's, then the rest"
 keys_setup; focus footclient "Yazi: ~/downloads"; answer esc; kawa-help
-eq "$(parts)" "yazi ${ALL}asobi bluetui books btop chess clipboard gdu lazygit lessons lesson mpv notes to-do nvim system torrents typing visidata wallpaper wiremix zathura "
+eq "$(parts)" "yazi ${ALL}asobi bluetui books btop chess clipboard gdu lazygit lessons lesson mpv notes nvim system torrents typing visidata wallpaper wiremix zathura "
 eq "$(fz_rows | head -n2 | tail -n1)" "$(printf 'info\t\tj / k\tnext / previous file (arrow keys too)')" "its first row under its first part"
 case_ "a program the shell named in the title (nvim, lazygit, vd): its keys first; a folder as the title, or a program with no sheet: the desktop's first"
 for t in nvim:nvim lazygit:lazygit vd:visidata; do
@@ -104,7 +104,7 @@ done
 for t in "~/dojo/fedokawaii" "btop2" "Yazi"; do
   keys_setup; focus footclient "$t"; answer esc; kawa-help; eq "$(parts | cut -d' ' -f1)" launch "titled $t"
 done
-case_ "one of ours by its app id: the notes (the to-do beside them), the clipboard, Super+U, Git lazygit, Disk usage gdu, Tables visidata, Torrents its own, zathura, mpv; Helium: the desktop's first"
+case_ "one of ours by its app id: the notes, the clipboard, Super+U, Git lazygit, Disk usage gdu, Tables visidata, Torrents its own, zathura, mpv; Helium: the desktop's first"
 for t in warm-notes:notes warm-clip:clipboard warm-system:system kawa-git:lazygit kawa-disk:gdu kawa-tables:visidata kawa-torrents:torrents org.pwmt.zathura:zathura mpv:mpv helium:launch; do
   keys_setup; focus "${t%%:*}" "a title"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "${t#*:}" "app id ${t%%:*}"
@@ -115,7 +115,7 @@ for t in "float|wallpaper|wallpaper" "float|books|books" "kawa-dialog|open file|
   keys_setup; focus "$a" "$ti"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "$want" "$a titled $ti"
 done
-eq "$(keys_setup; focus warm-notes notes; answer esc; kawa-help; parts | cut -d' ' -f1-3)" "notes to-do launch" "the notes' two parts, then the desktop's"
+eq "$(keys_setup; focus warm-notes notes; answer esc; kawa-help; parts | cut -d' ' -f1-2)" "notes launch" "the notes, then the desktop's"
 case_ "a program another one started titles itself (nvim from yazi or lazygit, lazygit in nvim's terminal): its keys first — in one of ours too, whose own name is back when it ends; quick settings' mixer and pairing windows by what they do"
 for t in "footclient|nvim|nvim" "kawa-git|nvim|nvim" "kawa-git|Git|lazygit" "kawa-disk|nvim|nvim" "foot|lazygit|lazygit" "float|mixer|wiremix" "float|pair a device|bluetui" "warm-notes|nvim|notes"; do
   IFS='|' read -r a ti want <<<"$t"
@@ -129,8 +129,8 @@ eq "$(fz_rows | grep -c '^info')" "$want"
 eq "$(fz_rows | grep -c -e 'source:' -e '^info		# ')" 0 "a sheet's notes shown"
 eq "$(fz_rows | awk -F'\t' '$1 == "part" { print $3 "=" $2 }' | sort -u | grep -E '^(yazi|nvim|lazygit|btop|wiremix|bluetui|visidata|gdu|zathura|mpv)=' | tr '\n' ' ')" \
   "bluetui=$ICON_BLUETOOTH btop=$ICON_CPU gdu=$ICON_USAGE lazygit=$ICON_BRANCH mpv=$ICON_MONITOR nvim=$ICON_CODE visidata=$ICON_SHEET wiremix=$ICON_SLIDERS yazi=$ICON_FOLDER zathura=$ICON_PAGES "
-eq "$(fz_rows | awk -F'\t' '$1 == "part" { print $3 "=" $2 }' | sort -u | grep -E '^(notes|to-do|clipboard|wallpaper|books|system|lessons|lesson)=' | tr '\n' ' ')" \
-  "books=$ICON_BOOK clipboard=$ICON_CLIPBOARD lesson=$ICON_MORTARBOARD lessons=$ICON_MORTARBOARD notes=$ICON_NOTE system=$ICON_SEC_SYSTEM to-do=$ICON_TODO wallpaper=$ICON_PICTURE " "our own screens"
+eq "$(fz_rows | awk -F'\t' '$1 == "part" { print $3 "=" $2 }' | sort -u | grep -E '^(notes|clipboard|wallpaper|books|system|lessons|lesson)=' | tr '\n' ' ')" \
+  "books=$ICON_BOOK clipboard=$ICON_CLIPBOARD lesson=$ICON_MORTARBOARD lessons=$ICON_MORTARBOARD notes=$ICON_NOTE system=$ICON_SEC_SYSTEM wallpaper=$ICON_PICTURE " "our own screens"
 eq "$(fz_rows | awk -F'\t' '$1 == "part" && $2 == "'"$ICON_KEYCAP"'"' | wc -l)" 0 "a program's part under the keycap (a part of your own)"
 case_ "each program's sheet in the sheet's own columns: notes on top (#: the version, its command, its sources), the rules ending in column 67, each description at 24"
 for k in "$SHEETS"/*.txt; do

@@ -332,10 +332,6 @@ SCROLLLUA
   case_ "...a look, then Super+N away and back (calls, no key): the look is over — the next keys on the fresh line the page opens on (the master, verdict 8's must-fix 1: \"helloqr\" on 156)"
   diary "$TMP/v.md"
   eq "$(VDUMP="156 157" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))hello" '<ScrollWheelUp>' '<ScrollWheelUp>' 'lua:kawa_notes_hidden()' 'lua:kawa_notes_shown()' 'q' 'r' | cut -d'|' -f3)" " 157:3 156=hello 157=qr"
-  case_ "...a look in the to-do, then Super+N away and back: the to-do's place never lands in the notes"
-  for i in $(seq 1 45); do echo "[ ] thing $i"; done >"$HOME/notes/todo.md"
-  diary "$TMP/v.md"
-  eq "$(VDUMP="46 127" scrolls "$TMP/v.md" '<Tab>' 'abc' '<ScrollWheelUp>' '<ScrollWheelUp>' 'lua:kawa_notes_hidden()' 'lua:kawa_notes_shown()' 'q' 'r' | cut -d'|' -f3)" " 127:3 46= 127=qr" "(the notes' line 46 — the item's number in the to-do — untouched; the words on the fresh line)"
   case_ "...a look, then a click: the pen goes where the pointer is — the line the same click picks after the same scroll in normal mode (putting it back first scrolled the page under the pointer: verdict 8's must-fix 2)"
   diary "$TMP/v.md"; look=$(VDUMP="0" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><30,9>' | cut -d'|' -f3)
   diary "$TMP/v.md"; norm=$(VDUMP="0" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<Esc><ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><30,9>' | cut -d'|' -f3)
@@ -355,10 +351,6 @@ SCROLLLUA
   done
   diary "$TMP/v.md"; got=$(VMODE=1 VDUMP="156" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" '<Esc>' "$dbl" | cut -d'|' -f3)
   eq "$got" " 156:1 156= mode=n" "(normal mode, no Visual: $got)"
-  case_ "...the same in the to-do: a look, a click on the heading, the next key on the item typed"
-  for i in $(seq 1 45); do echo "[ ] thing $i"; done >"$HOME/notes/todo.md"
-  diary "$TMP/v.md"
-  eq "$(VDUMP="40 46" scrolls "$TMP/v.md" '<Tab>' 'abc' '<ScrollWheelUp>' '<ScrollWheelUp>' '<LeftMouse><20,0>' 'q' | cut -d'|' -f3)" " 46:9 40=[ ] thing 40 46=[ ] abcq"
   case_ "...a look, then the middle button (in typing neovim pastes at the cursor, not at the pointer): the words at the pen, as with no look (verdict 9: they went into line 147)"
   clip='lua:vim.g.clipboard = { name = "t", copy = { ["+"] = "cat >/dev/null", ["*"] = "cat >/dev/null" }, paste = { ["+"] = "echo PRIMARY", ["*"] = "echo PRIMARY" } }'
   diary "$TMP/v.md"; look=$(VDUMP="147 156 157" scrolls "$TMP/v.md" "$(printf 'x<CR>%.0s' $(seq 1 30))" "$clip" '<ScrollWheelUp>' '<ScrollWheelUp>' '<ScrollWheelUp>' '<MiddleMouse><30,9>' 'q' | cut -d'|' -f3)
@@ -379,38 +371,11 @@ SCROLLLUA
   case_ "...typing on a line, a wheel up, Esc: the pen yields up into its room on its own column, as Ctrl+Y's yield keeps it (the master, verdict 6's should-fix 2: Esc's yield put it at the line's start)"
   diary "$TMP/v.md"
   eq "$(VDUMP="152" scrolls "$TMP/v.md" "$(printf 'hello world<CR>%.0s' $(seq 1 29))hello world" '<ScrollWheelUp>' '<Esc>' | cut -d'|' -f3)" " 152:11 152=hello world"
-  case_ "...and on a to-do longer than the page (tab, esc, then Ctrl+Y twice): the list moves up each time"
-  for i in $(seq 1 45); do echo "[ ] thing $i"; done >"$HOME/notes/todo.md"
-  diary "$TMP/v.md"
-  eq "$(scrolls "$TMP/v.md" '<Tab>' '<Esc>' '<C-y>' '<C-y>' | cut -d'|' -f1)" "0 -1 -1 "
-  case_ "...a line typed in long notes, then tab into that to-do: the pen on the fresh item, the last line, and his words go into it (the master, verdict 5's must-fix 1: the notes' remembered top walked the pen up to item 41)"
-  diary "$TMP/v.md"
-  eq "$(KAWA_NOTES_WHERE='~/notes/v.md' nvim --headless -n -c 'luafile ~/.config/fedokawaii/notes.lua' -c 'lua
-vim.o.lines = 40; vim.o.columns = 64
-kawa_notes_shown(); vim.cmd("redraw")
-vim.api.nvim_input("a line of today<CR>")
-vim.defer_fn(function()
-  vim.cmd("redraw")
-  vim.api.nvim_input("<Tab>")
-  vim.defer_fn(function()
-    vim.cmd("redraw")
-    local pen = vim.fn.line(".") .. "/" .. vim.fn.line("$")
-    vim.api.nvim_input("new one")
-    vim.defer_fn(function()
-      io.stdout:write(pen .. " " .. vim.fn.getline(46) .. " | " .. vim.fn.getline(41))
-      vim.cmd("qa!")
-    end, 250)
-  end, 250)
-end, 250)' -- "$TMP/v.md" 2>/dev/null)" "46/46 [ ] new one | [ ] thing 41"
   case_ "notes.lua: the page moves by lines — smoothscroll off: it cut a wrapped line at the top and drew neovim's <<< over the margin (the master, verdict 3's must-fix 1)"
   { cat "$TMP/v.md"; for i in 1 2 3; do echo "a long line $i that runs well past the right edge of this page and wraps onto a second row, then a third row of paper"; done; } >"$TMP/w2.md"
   eq "$(KAWA_NOTES_WHERE='~/notes/w2.md' nvim --headless -n -c 'luafile ~/.config/fedokawaii/notes.lua' -c 'lua kawa_notes_shown()' \
     -c 'lua vim.cmd("redraw") local t = "" for r = 1, 6 do for c = 1, 64 do t = t .. vim.fn.screenstring(r, c) end end io.stdout:write(tostring(vim.wo.smoothscroll) .. " " .. vim.fn.winsaveview().skipcol .. " " .. tostring(t:find("<<<", 1, true) == nil))' \
     -c 'qa!' -- "$TMP/w2.md" 2>/dev/null)" "false 0 true" "(smoothscroll off, no line cut at the top, no <<< anywhere on the first rows)"
-  case_ "notes.lua: a to-do longer than the page — tab opens it with the fresh item and the pen above the floats, three rows of paper ahead; a Return and esc keep it so (the master, 2 Nov: verdict 2's must-fix 2)"
-  for i in $(seq 1 45); do echo "[ ] thing $i"; done >"$HOME/notes/todo.md"
-  diary "$TMP/v.md"
-  eq "$(view "$TMP/v.md" '<Tab>' 'abc<CR>' '<Esc>' | awk '{print $NF}' | tr '\n' ' ')" "room room room "
   case_ "notes.lua: lines typed with Returns each keep their rule — one rule mark a line, the paper's mark of its own (a cleared namespace gave the paper's old id to a rule, and moving the paper took a typed line's rule: the kit's frames, 2 Nov)"
   printf '%s\n' '# notes' '' '## 2026-11-01 · Sun' '' 'buy rice' >"$TMP/r2.md"
   eq "$(KAWA_NOTES_WHERE='~/notes/r2.md' nvim --headless -n -c 'luafile ~/.config/fedokawaii/notes.lua' -c 'lua
@@ -564,82 +529,6 @@ io.stdout:write(a .. " " .. b .. " " .. c)' -c 'qa!' -- "$TMP/i.md" 2>/dev/null)
   eq "$(cat "$N")" $'one\nfrom the phone'
   ours
 
-  # the to-do beside the notes (owner 18:48): the page drawn from ~/notes/todo.md, its keys
-  todo_steps() {   # todo_steps — the steps, one line of what each shows
-    cat >"$TMP/todo.lua" <<'TODOLUA'
-local function out(s) io.stdout:write(s .. "\n") end
-local function lines() return table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "|") end
-local function keys(k) vim.api.nvim_feedkeys(vim.keycode(k), "tx", false) end
-local ns = vim.api.nvim_create_namespace("kawa_todo")
-local function marks()
-  local t = {}
-  for _, x in ipairs(vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { details = true })) do
-    local vt = x[4].virt_text
-    t[#t + 1] = (vt and (vt[1][1] .. vt[1][2] .. "+" .. #vt[2][1] .. "@" .. x[2] .. "." .. x[3]) or (x[4].hl_group .. "@" .. x[2] .. "." .. x[3] .. "-" .. x[4].end_col))
-  end
-  return table.concat(t, " ")
-end
-local function changed() vim.api.nvim_exec_autocmds("TextChanged", { buffer = 0 }) end
-local function foot() return table.concat(vim.tbl_map(function(w) return vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end, vim.tbl_filter(function(w) local c = vim.api.nvim_win_get_config(w) return c.relative ~= "" and c.zindex ~= 45 end, vim.api.nvim_list_wins())), "") end   -- (the foot's two floats: not the column's)
-local function at() local r, c = unpack(vim.api.nvim_win_get_cursor(0)); return r .. "," .. c .. " " .. vim.api.nvim_get_mode().mode end
--- (keys() ends typing when its keys run out, as :normal does: what is seen while typing is taken inside the keys)
-_G.seen = function(label) out(label .. ": " .. vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t") .. " " .. lines() .. " " .. marks() .. " " .. at() .. " " .. foot()) end
-kawa_notes_shown()
-keys("<Tab><Cmd>lua seen('first')<CR>buy rice<CR>call the bank<Esc>"); changed()
-out("typed: " .. lines() .. " " .. marks())
-keys("<Space>"); changed()
-out("ticked: " .. lines() .. " " .. marks())
-keys("<Space>"); changed(); out("unticked: " .. lines()); keys("<Space>"); changed()
-keys("gg0"); vim.api.nvim_exec_autocmds("CursorMoved", { buffer = 0 })
-out("the cursor never on the box: " .. vim.inspect(vim.api.nvim_win_get_cursor(0)))
-keys("A<BS><BS><BS><BS><BS><BS><BS><BS><BS><BS>tea<Esc>")
-out("backspace stops at the box: " .. lines())
-keys("A<CR><CR>"); out("enter on an empty one ends the list: " .. lines() .. " " .. vim.api.nvim_get_mode().mode)
-keys("Go<BS>!<Esc>"); out("backspace on an empty one: " .. lines())
-keys("ggA ou<Left><Left><CR><Esc>"); out("enter mid-words: " .. lines())
-out("heading: " .. vim.o.tabline)
-out("footer: " .. foot())
-local function page() return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t") end
-keys("<Tab>"); out("tab: " .. page() .. " at the end: " .. tostring(vim.api.nvim_win_get_cursor(0)[1] == vim.api.nvim_buf_line_count(0)))
-keys("<Esc><Tab><Cmd>lua seen('reopened')<CR>")
-out("left: " .. lines() .. " " .. at() .. " " .. foot())
-keys("A<Tab>"); out("typing on the to-do, tab turns it: " .. page())
-keys("A<Tab>"); local to = page(); keys("<Tab>")
-out("typing on the notes, tab turns it: " .. to .. ", the notes keep no tab: " .. tostring(not lines():find("\t")))
-keys("<Tab>")
-keys("o"); kawa_notes_hidden()
-TODOLUA
-    nvim --headless -n -c 'luafile ~/.config/fedokawaii/notes.lua' -c "luafile $TMP/todo.lua" -c 'qa!' -- "$N" 2>&1
-  }
-  case_ "the to-do: tab from the notes (its only way in) — it opens typing on a fresh item (the first key a word, never a command: the master, 2 Nov), a box drawn over each item's [ ] (its words two columns after it), the footer naming the keys of the moment"
-  setup; rm -f "$STUBS/nvim"; config .config/fedokawaii/notes.lua; config .config/nvim/lua/config/clipboard.lua
-  stub nvim "exec '$REAL_NVIM' --clean \"\$@\""
-  out=$(todo_steps)
-  has "$out" "first: todo.md [ ]  ${ICON_BOX_OFF}KawaIcon+3@0.0 1,4 i   esc: the list  ·  tab: the next page" "(empty: one item, its box, typing)"
-  has "$out" "typed: [ ] buy rice|[ ] call the bank ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_OFF}KawaIcon+3@1.0"
-  case_ "...space ticks: the box filled and muted, the words muted and struck through (KawaDone); space again unticks"
-  has "$out" "ticked: [ ] buy rice|[x] call the bank ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_ON}KawaMuted+3@1.0 KawaDone@1.4-17"
-  has "$out" "unticked: [ ] buy rice|[ ] call the bank"
-  eq "$(nvim --headless -c 'luafile ~/.config/fedokawaii/notes.lua' -c "lua local h = vim.api.nvim_get_hl(0, {name='KawaDone'}); io.stdout:write(string.format('%06x %s', h.fg, tostring(h.strikethrough)))" -c 'qa!' -- "$TMP/n.md" 2>/dev/null)" \
-     "$(sed -n 's/^C_MUTED=\([0-9a-f]*\).*/\1/p' "$HOME/.config/fedokawaii/themes/dark/colors.sh") true"
-  case_ "...the keys: the cursor never on the box, backspace never into it, enter on an empty item ends the list, enter mid-words takes them along"
-  has "$out" "the cursor never on the box: { 1, 4 }"
-  has "$out" "backspace stops at the box: [ ] tea|[x] call the bank"
-  has "$out" "enter on an empty one ends the list: [ ] tea|[x] call the bank n"
-  has "$out" "backspace on an empty one: [ ] tea|[x] call the bank!"
-  has "$out" "enter mid-words: [ ] tea|[ ] ou|[x] call the bank!" "(no space left either side of the cut)"
-  case_ "...its heading (to-do, as the notes' — S163.4) and footer; tab turns to the notes and back"
-  has "$out" "heading: %#KawaGround#  %#KawaColumnHead#notes         %#KawaGround#  %#KawaGround#  %#KawaHead#to-do%#KawaHeadFill#%=%#KawaHeadDate#"
-  has "$out" "footer:   space ticks  ·  tab: the next page"
-  has "$out" "tab: notes.md at the end: true" "(the notes again at their end, as they open)"
-  case_ "...with items it opens the same: a fresh one at the end, typing; esc gives the list — the fresh one, left with no words, gone — and the footer's keys change with it"
-  has "$out" "reopened: todo.md [ ] tea|[ ] ou|[x] call the bank!|[ ]  ${ICON_BOX_OFF}KawaIcon+3@0.0 ${ICON_BOX_OFF}KawaIcon+3@1.0 ${ICON_BOX_ON}KawaMuted+3@2.0 KawaDone@2.4-18 ${ICON_BOX_OFF}KawaIcon+3@3.0 4,4 i   esc: the list  ·  tab: the next page"
-  has "$out" "left: [ ] tea|[ ] ou|[x] call the bank! 3,4 n   space ticks  ·  tab: the next page"
-  has "$out" "typing on the to-do, tab turns it: notes.md"
-  has "$out" "typing on the notes, tab turns it: todo.md, the notes keep no tab: true" "(the notes open typing: a tab there turns the page, never goes into the text)"
-  case_ "...saved as you go, an item left empty tidied away as the window goes"
-  eq "$(cat "$HOME/notes/todo.md")" $'[ ] tea\n[ ] ou\n[x] call the bank!'
-
   # the left column (the design he approved, v9-spec 5): the notes numbered beside the page
   column_steps() {   # column_steps — the steps, one line of what each shows
     cat >"$TMP/column.lua" <<'COLUMNLUA'
@@ -684,7 +573,7 @@ local round = {}
 for _ = 1, 5 do keys("<Tab>"); round[#round + 1] = name() .. ">" .. band() end
 out("tab: " .. table.concat(round, " "))
 keys("<S-Tab>"); out("shift+tab: " .. name() .. ">" .. band())
-keys("<S-Tab>"); keys("<S-Tab>"); keys("<S-Tab>"); out("back to the to-do: " .. name() .. " " .. vim.o.tabline:match("KawaHead#([^%%]*)"))
+keys("<S-Tab>"); keys("<S-Tab>"); keys("<S-Tab>"); out("back to the third: " .. name() .. " " .. vim.o.tabline:match("KawaHead#([^%%]*)"))
 keys("<S-Tab>"); out("and the notes: " .. name() .. " " .. vim.o.tabline:match("KawaHead#([^%%]*)"))
 answer("trips/2027.md"); kawa_notes_new(); keys("ipack the tent<Esc>")
 out("new: " .. name() .. ">" .. band() .. " " .. rows())
@@ -707,30 +596,30 @@ kawa_notes_hidden()
 COLUMNLUA
     nvim --headless -n -c 'luafile ~/.config/fedokawaii/notes.lua' -c "luafile $TMP/column.lua" -c 'qa!' -- "$N" 2>&1
   }
-  case_ "the column (v9-spec 5): today's notes, the to-do, then the folder's other notes by name, numbered — a long name cut at a word, never an ellipsis —, the open one on the band with the pointer, + new at its foot; a float over the window's first 18 columns from under the heading to the last row, every row ending in the line"
+  case_ "the column (v9-spec 5): today's notes, then the folder's other notes by name, numbered — a long name cut at a word, never an ellipsis —, the open one on the band with the pointer, + new at its foot; a float over the window's first 18 columns from under the heading to the last row, every row ending in the line"
   setup; rm -f "$STUBS/nvim"; config .config/fedokawaii/notes.lua; config .config/nvim/lua/config/clipboard.lua
   stub nvim "exec '$REAL_NVIM' --clean \"\$@\""
-  mkdir -p "$HOME/notes"; printf 'first\n' >"$N"; printf '[ ] tea\n' >"$HOME/notes/todo.md"
+  mkdir -p "$HOME/notes"; printf 'first\n' >"$N"
   printf 'a clock\n' >"$HOME/notes/ideas.md"; printf 'rice\n' >"$HOME/notes/shopping.md"; printf 'x\n' >"$HOME/notes/a-very-long-name-of-a-note.md"
   printf 'not a note\n' >"$HOME/notes/list.txt"
   out=$(column_steps)
-  has "$out" "list:  ▸ 01 today|   02 to-do|   03 a-very|   04 ideas|   05 shopping|   +  new"
+  has "$out" "list:  ▸ 01 today|   02 a-very|   03 ideas|   04 shopping|   +  new"
   has "$out" "place: 1 0 18 23 of 80 24"; has "$out" "every row: 18" "(18 columns wide, the line its last)"; lacks "$out" "no line"
   has "$out" "band: today"; lacks "$out" "…"
   case_ "...tab turns to the next page, round and back to the notes; shift+tab to the one before; the band and the heading follow"
-  has "$out" "tab: todo.md>to-do a-very-long-name-of-a-note.md>a-very ideas.md>ideas shopping.md>shopping notes.md>today"
-  has "$out" "shift+tab: shopping.md>shopping"
-  has "$out" "back to the to-do: todo.md to-do"; has "$out" "and the notes: notes.md today"
+  has "$out" "tab: a-very-long-name-of-a-note.md>a-very ideas.md>ideas shopping.md>shopping notes.md>today a-very-long-name-of-a-note.md>a-very"
+  has "$out" "shift+tab: notes.md>today"
+  has "$out" "back to the third: a-very-long-name-of-a-note.md a-very"; has "$out" "and the notes: notes.md today"
   case_ "...a new note (ctrl+n, or a click on + new): its name asked — no folder in it, no second .md —, the file made in the notes' folder, opened typing, in the list in its place; a name that is there opens that one; no name, or a hidden one: nothing"
-  has "$out" "new: trips2027.md>trips2027    01 today|   02 to-do|   03 a-very|   04 ideas|   05 shopping| ▸ 06 trips2027|   +  new"
+  has "$out" "new: trips2027.md>trips2027    01 today|   02 a-very|   03 ideas|   04 shopping| ▸ 05 trips2027|   +  new"
   eq "$(cat "$HOME/notes/trips2027.md")" "pack the tent" "(saved as you go)"
-  has "$out" "one that is there: ideas.md 1"; has "$out" "no name: ideas.md 7 0"
+  has "$out" "one that is there: ideas.md 1"; has "$out" "no name: ideas.md 6 0"
   grep -qF 'vim.keymap.set({ "n", "i" }, "<C-n>", "<Cmd>lua kawa_notes_new()<CR>")' "$REPO/configs/home/.config/fedokawaii/notes.lua" && _ok || _no "ctrl+n does not ask"
   case_ "...a click on a slot opens it, on the column's air nothing, on + new asks; a click in the column never puts the pen there"
-  has "$out" "a click on the second slot: todo.md"; has "$out" "on the first: notes.md"; has "$out" "on no slot: notes.md"; has "$out" "on + new: last.md"
+  has "$out" "a click on the second slot: a-very-long-name-of-a-note.md"; has "$out" "on the first: notes.md"; has "$out" "on no slot: notes.md"; has "$out" "on + new: last.md"
   grep -qF 'if col_w() > 0 and m.screencol <= COLUMN and m.screenrow > 1 then' "$REPO/configs/home/.config/fedokawaii/notes.lua" && _ok || _no "a click in the column goes to the page"
   case_ "...more notes than rows: twenty in sight, the open one among them; a window under 42 columns: the page alone, its margin where it was; wider again: the column back"
-  has "$out" "many: n25.md>n25 20 rows, the first 18 n13, the pointer on ▸ 30 n25" "(37 notes: the last twenty, the open one among them)"
+  has "$out" "many: n25.md>n25 20 rows, the first 17 n13, the pointer on ▸ 29 n25" "(37 notes: the last twenty, the open one among them)"
   has "$out" "narrow: none %#KawaGround#  %#KawaMargin#"; has "$out" "wide again: the column 20"
   eq "$(cat "$N")" "$(printf 'first')" "(the notes as they were: nothing typed into them on the way)"
   ours

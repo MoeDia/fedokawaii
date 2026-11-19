@@ -48,14 +48,12 @@ do
 end
 
 local where = os.getenv("KAWA_NOTES_WHERE") or "~/notes/notes.md"   -- (shown as it is: the footer is a float, no statusline's %)
-local BOX = { [false] = "\243\190\128\179", [true] = "\243\190\128\178" }   -- box-off (U+FE033), box-on (U+FE032)
-local TODO = os.getenv("KAWA_TODO") or vim.fn.expand("~/notes/todo.md")
--- the left column (the design he approved, v9-spec 5): the notes numbered — today's, the to-do, then every other
+-- the left column (the design he approved, v9-spec 5): the notes numbered — today's, then every other
 -- .md of the folder —, the open one on the band with the pointer, "+ new" at its foot, a line between it and
 -- the page. A float over the editor's first COLUMN columns: the page stays one window, its margin that much
 -- further right. A window too narrow for both has the page alone
 local COLUMN = 18
-local DIR = os.getenv("KAWA_NOTES_DIR") or vim.fs.dirname(TODO)
+local DIR = os.getenv("KAWA_NOTES_DIR") or vim.fn.expand("~/notes")
 local function col_w() return vim.o.columns >= COLUMN + 24 and COLUMN or 0 end
 
 local function colours()
@@ -110,7 +108,6 @@ local function colours()
   vim.api.nvim_set_hl(0, "KawaFaint", { fg = "#" .. c.FAINT, bg = g })
   vim.api.nvim_set_hl(0, "TabLine", { bg = g }); vim.api.nvim_set_hl(0, "TabLineFill", { bg = g })
   vim.api.nvim_set_hl(0, "TabLineSel", { bg = g }); vim.api.nvim_set_hl(0, "NormalFloat", { bg = g })
-  vim.api.nvim_set_hl(0, "KawaDone", { fg = "#" .. c.MUTED, bg = g, strikethrough = true })   -- (a to-do done)
   vim.api.nvim_set_hl(0, "StatusLine", { bg = g })
   vim.api.nvim_set_hl(0, "StatusLineNC", { bg = g })
   -- the margin is plain page, not a strip of its own
@@ -122,10 +119,6 @@ end
 -- the bottom line, as every text screen's footer: the file and the keys, muted, two columns in
 -- (the notes: "saved" alone, quiet, at the right — v9-spec 5; the file's own place is the page's name above)
 local function footer_of(_) return string.rep(" ", math.max(2, vim.o.columns - col_w() - 2 - #"saved")) .. "saved" end
-local function todo_footer(name, typing)   -- (the keys of the moment: an item typed, or the list)
-  if col_w() > 0 then return "  " .. (typing and "esc: the list" or "space ticks") .. "  ·  tab: the next page" end
-  return "  " .. name .. (typing and "  ·  esc: the list" or "  ·  space ticks") .. "  ·  tab: the notes"
-end
 -- the page's foot (T21: margins that never move): no statusline — the window runs to the last
 -- row, and two floats lie over its last two: a row of paper, then the footer; scrolloff keeps the
 -- pen five rows from the edge — never under the floats, three ruled rows of fresh paper ahead of
@@ -190,11 +183,11 @@ function _G.kawa_notes_mark()
   local line = vim.fn.getline(vim.v.lnum)
   return (line == "" or line:match("^## %d%d%d%d%-%d%d%-%d%d")) and " " or "▪"
 end
--- the notes, in the column's order: today's (the file the window was started on), the to-do, the folder's others
+-- the notes, in the column's order: today's (the file the window was started on), the folder's others
 local function note_list()
   local function real(f) return vim.uv.fs_realpath(f) or f end
-  local out = { { name = "today", path = vim.api.nvim_buf_get_name(notes) }, { name = "to-do", path = TODO } }
-  local seen = { [real(out[1].path)] = true, [real(TODO)] = true }
+  local out = { { name = "today", path = vim.api.nvim_buf_get_name(notes) } }
+  local seen = { [real(out[1].path)] = true }
   local rest = vim.fn.globpath(DIR, "*.md", false, true)
   table.sort(rest)
   for _, f in ipairs(rest) do
@@ -296,7 +289,6 @@ local function page()
   vim.opt_local.linebreak = true
   vim.opt_local.fillchars:append({ wbr = " ", eob = " " })   -- (no ~ under the last line: a page ends in paper)
   local name = b == notes and where or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":~")
-  local is_todo = vim.api.nvim_buf_get_name(b) == TODO
   plain(b)
   vim.opt_local.conceallevel = 2
   vim.opt_local.concealcursor = "n"
@@ -309,13 +301,13 @@ local function page()
   -- right, an accent rule under the whole row — the row's own underline, to its last column but the margins)
   -- (another file opened in the window — :e ~/notes/trip.md —: its own name, without its ending)
   -- (with the column: the word "notes" quiet over it on its own thin rule, and the diary's page is "today", as its slot)
-  local word = is_todo and "to-do" or b == notes and (col_w() > 0 and "today" or "notes") or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
+  local word = b == notes and (col_w() > 0 and "today" or "notes") or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
   local over = col_w() > 0 and ("%#KawaGround#  %#KawaColumnHead#notes" .. string.rep(" ", COLUMN - 9) .. "%#KawaGround#  ") or ""
   vim.o.showtabline = 2
   vim.o.tabline = over .. "%#KawaGround#  %#KawaHead#" .. word:gsub("%%", "%%%%") .. "%#KawaHeadFill#%=%#KawaHeadDate#"
     .. today_words() .. "%#KawaGround#  "
   vim.opt_local.winbar = "%#KawaGround# "
-  foot_text = is_todo and todo_footer(name, vim.api.nvim_get_mode().mode:sub(1, 1) == "i") or footer_of(name)
+  foot_text = footer_of(name)
   foot_rows(foot_text)
   column_rows()
 end
@@ -427,7 +419,7 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 })
 vim.api.nvim_create_autocmd("FileChangedShellPost", { group = group, callback = function(ev) plain(ev.buf); rule(ev.buf, true) end })
 -- after every change and every move, the pen keeps its room: scrolloff alone keeps it for a step of
--- one row, but a jump to the end — a paste, lines given at once, the to-do opened at its end — lands
+-- one row, but a jump to the end — a paste, lines given at once — lands
 -- the pen on the window's last row, under the floats, and scrolloff keeps it there (the master, 2 Nov:
 -- verdict 2's must-fix 2). (Safe since the paper moves inside the change: asking the pen's row then
 -- never sees a new line below the old paper)
@@ -672,9 +664,7 @@ local function run(arg)
   vim.fn.system({ "kawa-notes", arg })
   fresh()
 end
-local todo_open, todo_tidy                  -- (the to-do's, below)
 local function notes_open()                 -- the page turned back: the notes, typing at their end
-  todo_tidy()
   vim.api.nvim_win_set_buf(0, buf)
   rule(buf)
   local n = vim.api.nvim_buf_line_count(buf)
@@ -684,7 +674,6 @@ local function notes_open()                 -- the page turned back: the notes, 
 end
 function _G.kawa_notes_hidden()
   look = nil                                  -- (Super+N's hide and show come by RPC: no key ends a look)
-  todo_tidy()
   save_all()
   run("--tidy")
   return ""
@@ -704,146 +693,8 @@ function _G.kawa_notes_shown()
   return ""
 end
 
--- ── the to-do (owner 2026-10-25 18:48): a page beside the notes — dead simple: things to do,
--- each with a box; done ones struck through; nothing else (no dates, no reminders). One file,
--- ~/notes/todo.md, a line a thing: "[ ] call the bank", "[x] buy rice" (readable anywhere). The
--- page draws the box over those four characters — on the notes' text column, the words two
--- columns after it, as a list row's glyph and name stand (docs/design-system.md §7). Tab (not
--- typing) turns from one page to the other. The to-do opens as the notes do: typing, on a fresh
--- item at its end (the master, 2 Nov: the first key a word, never a command); esc or an empty
--- item's enter gives the list — an item left with no words goes —, where space ticks or unticks,
--- enter adds one under the cursor, dd takes one away. Tab is its only way in (owner, 1 Nov:
--- Super+N alone, never Super+U). Saved as you go, as the notes are.
-local ns = vim.api.nvim_create_namespace("kawa_todo")
-local todo                                  -- its buffer, once opened
-local ITEM = "^%[([ xX])%] "                -- an item: its box, a space, its words
-local function todo_marks()
-  if not (todo and vim.api.nvim_buf_is_valid(todo)) then return end
-  vim.api.nvim_buf_clear_namespace(todo, ns, 0, -1)
-  for i, line in ipairs(vim.api.nvim_buf_get_lines(todo, 0, -1, false)) do
-    local m = line:match(ITEM)
-    if m then
-      local done = m ~= " "
-      -- (the icon one cell, drawn across two — foot's overflow into the space after it —, then two of air)
-      vim.api.nvim_buf_set_extmark(todo, ns, i - 1, 0, {
-        virt_text = { { BOX[done], done and "KawaMuted" or "KawaIcon" }, { "   ", "KawaGround" } },
-        virt_text_pos = "overlay",
-      })
-      if done and #line > 4 then
-        vim.api.nvim_buf_set_extmark(todo, ns, i - 1, 4, { end_col = #line, hl_group = "KawaDone" })
-      end
-    end
-  end
-end
-local function item_at(row)                 -- the line, and whether it is an item
-  local line = vim.api.nvim_buf_get_lines(todo, row - 1, row, false)[1] or ""
-  return line, line:match(ITEM) ~= nil
-end
-local function new_item(row, words)         -- an item put in after line ROW, typing at its words
-  local empty = vim.api.nvim_buf_line_count(todo) == 1 and item_at(1) == ""
-  if empty then row = 0 end                 -- (an empty page: its one line becomes the item)
-  vim.api.nvim_buf_set_lines(todo, row, empty and 1 or row, false, { "[ ] " .. (words or "") })
-  if vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
-    vim.api.nvim_win_set_cursor(0, { row + 1, 4 })
-  else                                      -- (from the page: typing at its end, after the box)
-    vim.api.nvim_win_set_cursor(0, { row + 1, 0 })
-    vim.cmd("startinsert!")
-  end
-end
-todo_tidy = function()                      -- an item with no words goes (an enter too many)
-  if not (todo and vim.api.nvim_buf_is_valid(todo)) then return end
-  local lines = vim.api.nvim_buf_get_lines(todo, 0, -1, false)
-  for i = #lines, 1, -1 do
-    if lines[i]:match("^%[[ xX]%] *$") then vim.api.nvim_buf_set_lines(todo, i - 1, i, false, {}) end
-  end
-end
-todo_open = function()
-  if not (todo and vim.api.nvim_buf_is_valid(todo)) then
-    vim.fn.mkdir(vim.fs.dirname(TODO), "p")
-    todo = vim.fn.bufadd(TODO)
-    vim.fn.bufload(todo)
-    vim.bo[todo].buflisted = true
-    local k = function(lhs, fn, modes) vim.keymap.set(modes or "n", lhs, fn, { buffer = todo, nowait = true }) end
-    k("<Space>", function()                  -- tick or untick (a line of words: made an item)
-      local r = vim.api.nvim_win_get_cursor(0)[1]
-      local line, is = item_at(r)
-      if is then
-        local m = line:match(ITEM)
-        vim.api.nvim_buf_set_text(todo, r - 1, 1, r - 1, 2, { m == " " and "x" or " " })
-      elseif line:match("%S") then
-        vim.api.nvim_buf_set_text(todo, r - 1, 0, r - 1, 0, { "[ ] " })
-      end
-    end)
-    k("<CR>", function() new_item(vim.api.nvim_win_get_cursor(0)[1]) end)
-    k("o", function() new_item(vim.api.nvim_win_get_cursor(0)[1]) end)
-    k("O", function() new_item(vim.api.nvim_win_get_cursor(0)[1] - 1) end)
-    -- typing: enter gives the next item (the words after the cursor go with it); on an empty one
-    -- the list ends; backspace never goes into the box — on an empty item it takes the item
-    -- away and goes on at the end of the one before. (Keys returned, not typed again: they act
-    -- in their place, however fast the keys come)
-    local function at() local r, c = unpack(vim.api.nvim_win_get_cursor(0)); return r, c, item_at(r) end
-    _G.kawa_todo = {
-      enter = function()
-        local r, c, line = at()
-        if not line:sub(5):match("%S") then
-          vim.api.nvim_buf_set_lines(todo, r - 1, r, false, {})
-          return vim.cmd("stopinsert")
-        end
-        -- (split at the cursor: no space left at the end of one or the start of the other)
-        local head = line:sub(1, 4) .. line:sub(5, c):gsub("%s+$", "")
-        vim.api.nvim_buf_set_lines(todo, r - 1, r, false, { head })
-        new_item(r, (line:sub(c + 1):gsub("^%s+", "")))
-      end,
-      back = function()
-        local r, _, line = at()
-        if not line:sub(5):match("%S") and r > 1 then
-          vim.api.nvim_buf_set_lines(todo, r - 1, r, false, {})
-          local prev = vim.api.nvim_buf_get_lines(todo, r - 2, r - 1, false)[1]
-          vim.api.nvim_win_set_cursor(0, { r - 1, #prev })
-        end
-      end,
-    }
-    vim.keymap.set("i", "<CR>", function()
-      local _, _, _, is = at()
-      return is and "<Cmd>lua kawa_todo.enter()<CR>" or "<CR>"
-    end, { buffer = todo, expr = true })
-    vim.keymap.set("i", "<BS>", function()
-      local _, c, _, is = at()
-      if is and c <= 4 then return "<Cmd>lua kawa_todo.back()<CR>" end
-      return "<BS>"
-    end, { buffer = todo, expr = true })
-    -- the cursor never on the box: on an item it stays at its words
-    local function off_box()
-      local r, c = unpack(vim.api.nvim_win_get_cursor(0))
-      local _, is = item_at(r)
-      if is and c < 4 then vim.api.nvim_win_set_cursor(0, { r, 4 }) end
-    end
-    vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, { group = group, buffer = todo, callback = off_box })
-    vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "BufEnter" }, {
-      group = group, buffer = todo, callback = todo_marks,
-    })
-    vim.keymap.set({ "n", "i" }, "<Tab>", function() kawa_notes_turn(1) end, { buffer = todo })
-    -- typing ended: an item left with no words goes; the footer names the keys of the moment
-    vim.api.nvim_create_autocmd("InsertLeave", {
-      group = group, buffer = todo, callback = function() todo_tidy(); todo_marks(); rule(todo); off_box() end,
-    })
-    vim.api.nvim_create_autocmd("ModeChanged", {
-      group = group, buffer = todo,
-      callback = function()
-        foot_text = todo_footer(vim.fn.fnamemodify(TODO, ":~"), vim.api.nvim_get_mode().mode:sub(1, 1) == "i")
-        foot_rows(foot_text)
-      end,
-    })
-  end
-  vim.api.nvim_win_set_buf(0, todo)
-  todo_tidy()
-  new_item(vim.api.nvim_buf_line_count(todo))   -- (a fresh one at the end, typing: as the notes open)
-  todo_marks()
-  rule(todo)
-  vim.cmd("startinsert!")
-end
 -- tab turns the page, typing or not (the notes open typing: a tab there would be typed)
--- (tab: the next page of the column — with the notes and the to-do alone, to the to-do and back; shift+tab: the one
+-- (tab: the next page of the column — shift+tab: the one
 -- before; a click on a slot: that one; ctrl+n, or a click on "+ new": a new note, its name asked)
 local function open_note(i)
   local list = note_list()
@@ -851,17 +702,11 @@ local function open_note(i)
   local here = vim.api.nvim_get_current_buf()
   if i == 1 then
     if here ~= buf then
-      if here ~= todo then save_all() end
+      save_all()
       notes_open()
     end
-  elseif i == 2 then
-    if here ~= todo then
-      save_all()
-      todo_open()
-    end
   elseif i ~= note_at(list) then
-    todo_tidy()
-    save_all()
+      save_all()
     vim.cmd("silent! edit " .. vim.fn.fnameescape(list[i].path))
     local b = vim.api.nvim_get_current_buf()
     rule(b)
