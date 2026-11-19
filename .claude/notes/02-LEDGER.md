@@ -5675,3 +5675,4 @@ r29-note-s183 (Thu 19 16:4x): DONE. Firefox layout (policy + default toolbar) an
 - r29-note-s185 Caps Lock on the bar: applied 19 Nov 17:25, live light-theme shot of the bar's right end (small faint 'us'); dark and Caps-on by test only. Lock redesign (LOCK4) still open.
 - r29-note-s185b (Thu 19 Nov 17:50): tools/build-lock4.py writes the LOCK4 ground, box, flower, caret; verified by pixel diff against design/lock/LOCK4-{dark,light}.png (identical but the flower sample strip). Engine and install still to do.
 - r29-note-s185: lock LOCK4 proven headless with the real gtklock + lockmod, both moods (sheets of lock-tanuki-proof.sh: box, flowers, shake, roll-up); apply and live shot pending.
+r29-note-s185: lock LOCK4 + Caps Lock bar: committed, applied 19 Nov (snapshot 483, rc 0); lock proven headless both moods (tools/lock-tanuki-proof.sh), Caps on bar shot live light; his lock never touched.
