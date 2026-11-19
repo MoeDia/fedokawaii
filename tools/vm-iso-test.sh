@@ -482,7 +482,7 @@ do_over() {
 }
 
 # do_session NAME — at the keyboard of a finished install, with the desktop up: Super+Escape locks and the password
-# opens it, the power menu's "log out" (Super+Shift+E, two rows down) ends the session and the greeter takes it back
+# opens it, Super+Ctrl+Shift+Q (log out is not in the power menu, S171) ends the session and the greeter takes it back
 do_session() {
   local name=$1 i
   R=$V/$name/run; [[ -n ${T0:-} ]] || T0=$SECONDS
@@ -501,7 +501,8 @@ do_session() {
   stage "locked and unlocked with the password: $R/locked.png, $R/unlocked.png"
   "${VIRSH[@]}" send-key "$name" KEY_LEFTMETA KEY_LEFTSHIFT KEY_E >/dev/null
   sleep 3; do_shot "$name" "$R/power-menu.png"
-  do_keys "$name" "<down>" "<down>" "<enter>"
+  do_keys "$name" "<esc>"; sleep 1
+  "${VIRSH[@]}" send-key "$name" KEY_LEFTMETA KEY_LEFTCTRL KEY_LEFTSHIFT KEY_Q >/dev/null
   wait_for "$name" 30 "! pgrep -u $TEST_USER -x dwl" || { stage "RED: log out left the session up"; do_shot "$name" "$R/no-logout.png"; return 1; }
   sleep 12; do_shot "$name" "$R/greeter.png"
   do_keys "$name" "<tab>"; sleep 1.5
