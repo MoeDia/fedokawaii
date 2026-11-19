@@ -71,6 +71,21 @@ def contrast(im, box):
     return (b + 0.05) / (a + 0.05)
 
 
+def text_contrast(im, box):
+    """per text (S136): each ink colour (a colour of 15 px or more, under 3% of the box) against the background colour (3% or more) it reads best on; the lowest of them"""
+    inner = im.crop((box[0] + FRAME, box[1] + FRAME, box[2] - FRAME, box[3] - FRAME))
+    n = inner.width * inner.height
+    cols = inner.getcolors(n)
+    grounds = [c for k, c in cols if k >= n * 0.03]
+    inks = [c for k, c in cols if 15 <= k < n * 0.03 and min(sum(abs(a - b) for a, b in zip(c, g, strict=True)) for g in grounds) > 96]
+    worst = None
+    for c in inks:
+        best = max((max(lum(c), lum(g)) + 0.05) / (min(lum(c), lum(g)) + 0.05) for g in grounds)
+        if worst is None or best < worst:
+            worst = best
+    return worst
+
+
 def main():
     d = pathlib.Path(sys.argv[1])
     only = set(sys.argv[2:])
@@ -108,6 +123,9 @@ def main():
             cr = contrast(im, b)
             if cr is not None and cr < 3:
                 notes.append(f"contrast {cr:.1f}:1 under 3:1")
+            tc = text_contrast(im, b)
+            if tc is not None and tc < 3:
+                print(f"LOOK {sid} {th}: the lowest ink colour reads {tc:.1f}:1 (a fill or a faint text: look at the shot)")
             line = f"{sid} {th}: {w}x{h} at {b[0]},{b[1]} middle {off:+.1f} air L{a[0]} R{a[1]} T{a[2]} B{a[3]}" if a else f"{sid} {th}: {w}x{h} at {b[0]},{b[1]}"
             if notes:
                 bad += 1
