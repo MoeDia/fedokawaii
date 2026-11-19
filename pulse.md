@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 19:10 Dubai
+# Round 29 pulse, Thu 19 Nov 19:15 Dubai
 
 Plan: 97 done, 1 now, 1 running, 45 todo
 
@@ -139,6 +139,7 @@ Plan: 97 done, 1 now, 1 running, 45 todo
 ## Last commits
 
 ```
+e383cdcf Thu 19:10 r29: s185 tests of the lock and saver rewritten for LOCK4 (art sizes, module constants, saver wall = lock ground); regress rows follow
 f023a1f7 Thu 18:49 r29: s185 lock art installed in the tree (LOCK4 ground/box/flower/caret, saver wall = ground), v9 lock files and build-lock.py retired; theme.sh retires them; verify/tests/design doc updated
 93d8cdd2 Thu 18:30 r29: s185 row note: lockmod rewritten, the art/tests/saver steps next
 6f85178a Thu 18:28 r29: s185 kawa-lockmod rewritten to LOCK4: ground + box (shake 3x6px/240ms, flowers clear) + flower per key (20 px, max 14) + blinking caret; gate/tanuki/sky/sun engine gone; guard, screens, PAM words kept. Compiles clean; art not yet installed
@@ -153,7 +154,6 @@ eff7c14b Thu 16:09 r29: s183 Firefox profiles.ini owned by the user, userChrome 
 1f17000b Thu 15:47 r29: s183 Firefox colours from the palette (userChrome, both modes), profile and link in theme.sh
 f6af0173 Thu 15:15 r29: s183 Firefox policy: extensions inside the extensions button, no bookmarks bar, no home button
 72ee0ddf Thu 14:54 r29: r01 final13 green (no tag, S178), next row s183 Firefox
-3255fb3f Thu 14:34 r29: r01 note, final13 in phase 3, S185 read
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
