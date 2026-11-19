@@ -70,7 +70,7 @@ sleep 0.3; called "^pw-play $XDG_RUNTIME_DIR/kawa-unlock.wav$"   # (the chime: 0
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
 case_ "the layout: every id gtklock reads present, none of its own words or keys shown — the scene is the module's"
-for f in "$SHARE"/{dark,light}/lock-{ground.png,box.png,flower.png,caret.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
+for f in "$SHARE"/{dark,light}/lock-{ground.png,box.png,flower.png,flower-new.png,caret.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
 for id in window-box info-box time-box clock-label date-label body-revealer body-grid input-label input-field \
           message-revealer message-scrolled-window message-box unlock-button error-label warning-label; do
   grep -q "id=\"$id\"" "$UI" && _ok || _no "the layout has no $id"
@@ -403,10 +403,10 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a flower per key, 20 px apart, none past 14; a blinking caret; wrong: the box shakes three times 6 px in 240 ms; nothing of it fades"
+case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a square per key, 16 px apart, the newest in the accent, none past 14; a blinking caret; wrong: the box shakes three times 6 px in 240 ms; nothing of it fades"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 20' '#define MAX_SHOWN 14' '#define BLINK_MS 600' '#define SHAKE_US (240 * 1000)' '#define SHAKE_PX 6' \
-    '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-caret.png"'; do
+for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' '#define BLINK_MS 600' '#define SHAKE_US (240 * 1000)' '#define SHAKE_PX 6' \
+    '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-flower-new.png"' '"lock-caret.png"'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done
 grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "plain");' "$m" && _ok || _no "the window not marked plain"

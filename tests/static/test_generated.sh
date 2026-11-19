@@ -92,8 +92,8 @@ case_ "build-lock4.py on a copy: the lock of design LOCK4 (ground, box, flower, 
 copy
 (cd "$G" && python3 -B tools/build-lock4.py --out configs/home/.local/share/fedokawaii) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
 same
-eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-box.png dark/lock-caret.png dark/lock-flower.png dark/lock-ground.png dark/lock-map-shiro.png dark/saver-scene.txt dark/saver-wall.png"
-eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-caret.png light/lock-flower.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo dark/lock-* dark/saver-*)" "dark/lock-box.png dark/lock-caret.png dark/lock-flower-new.png dark/lock-flower.png dark/lock-ground.png dark/lock-map-shiro.png dark/saver-scene.txt dark/saver-wall.png"
+eq "$(cd "$REPO/configs/home/.local/share/fedokawaii" && echo light/lock-* light/saver-*)" "light/lock-box.png light/lock-caret.png light/lock-flower-new.png light/lock-flower.png light/lock-ground.png light/saver-scene.txt light/saver-wall.png"
 [[ ! -e $REPO/tools/build-saver.py ]] && _ok || _no "build-saver.py is back"
 
 case_ "build-art.py on a copy: the lock's and the boot's pictures, gtklock's words, byte for byte"

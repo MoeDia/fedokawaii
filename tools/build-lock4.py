@@ -3,8 +3,8 @@
 
 The ground is one even weave (each thread one to three steps from the theme's ground, 3 px a thread, seed 2);
 the box 360 x 40 at y 520 is a window's: ground, the 1 px unfocused border, the 4 px gold corners; a typed key's
-flower is 5 x 5 drawn 2x in the accent. Writes lock-ground.png (the weave alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
-(the box alone, 360 x 40), lock-flower.png, lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
+mark is a 10 x 10 square in the ink, the newest in the accent (S188). Writes lock-ground.png (the weave alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
+(the box alone, 360 x 40), lock-flower.png (the ink square), lock-flower-new.png (the accent one), lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
 """
 import argparse
 import pathlib
@@ -13,10 +13,9 @@ from PIL import Image
 
 W, H = 1920, 1080
 BOX = (780, 520, 360, 40)
-FLOWER = ("..#..", "#.#.#", ".###.", "#.#.#", "..#..")
 INK = {
-    "dark": {"base": (18, 16, 15), "k": 1, "fill": (28, 25, 22), "border": (96, 40, 30), "gold": (226, 181, 64), "accent": (235, 83, 36)},
-    "light": {"base": (241, 235, 215), "k": -1, "fill": (238, 232, 210), "border": (176, 120, 100), "gold": (170, 120, 20), "accent": (200, 64, 28)},
+    "dark": {"base": (18, 16, 15), "k": 1, "fill": (28, 25, 22), "border": (96, 40, 30), "gold": (226, 181, 64), "accent": (235, 83, 36), "ink": (231, 207, 161)},
+    "light": {"base": (241, 235, 215), "k": -1, "fill": (238, 232, 210), "border": (176, 120, 100), "gold": (170, 120, 20), "accent": (200, 64, 28), "ink": (18, 38, 37)},
 }
 
 
@@ -55,14 +54,8 @@ def build(d, mood):
     box(scene, ink)
     bx, by, bw, bh = BOX                     # the box alone (shaken over the ground): a cut of the scene
     scene.crop((bx, by, bx + bw, by + bh)).save(d / "lock-box.png", optimize=True)
-    fl = Image.new("RGBA", (10, 10))
-    for y, r in enumerate(FLOWER):
-        for x, c in enumerate(r):
-            if c == "#":
-                for dy in (0, 1):
-                    for dx in (0, 1):
-                        fl.putpixel((2 * x + dx, 2 * y + dy), ink["accent"] + (255,))
-    fl.save(d / "lock-flower.png", optimize=True)
+    Image.new("RGBA", (10, 10), ink["ink"] + (255,)).save(d / "lock-flower.png", optimize=True)
+    Image.new("RGBA", (10, 10), ink["accent"] + (255,)).save(d / "lock-flower-new.png", optimize=True)
     Image.new("RGBA", (2, 14), ink["accent"] + (255,)).save(d / "lock-caret.png", optimize=True)
     ground.save(d / "saver-wall.png", optimize=True)   # the screensaver: the ground alone, a key brings the box
     (d / "saver-scene.txt").write_text(

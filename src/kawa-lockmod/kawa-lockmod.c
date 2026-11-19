@@ -3,9 +3,9 @@
  * with -m ~/.local/lib/fedokawaii/kawa-lockmod.so). Design LOCK4 (19 Nov 2026, tools/build-lock4.py):
  *
  *  The scene. KAWA_LOCK_ART/lock-ground.png (the woven ground, 1920 x 1080), lock-box.png (the 360 x 40
- *  box, at 780,520 of it), lock-flower.png (10 x 10, one per key), lock-caret.png (2 x 14). The ground
+ *  box, at 780,520 of it), lock-flower.png (10 x 10 ink square, one per key; lock-flower-new.png the newest, in the accent), lock-caret.png (2 x 14). The ground
  *  covers the screen (a whole number of times its size, centred), the box sits in the middle. Typing: a
- *  flower per key, 20 px apart, the row centred in the box, never more than 14 shown. Empty: the caret
+ *  square per key, 16 px apart, the row centred in the box, never more than 14 shown. Empty: the caret
  *  blinks in the middle (0.6 s on, 0.6 s off). Wrong: the box and its flowers shake three times 6 px in
  *  240 ms and the flowers clear. Right: nothing here — gtklock ends and dwl rolls the lock up on its rod.
  *  Nothing fades.
@@ -193,13 +193,13 @@ static void no_icon(GObject *o, GParamSpec *p, gpointer data)
 #define SCENE_H 1080
 #define BOX_X 780
 #define BOX_Y 520
-#define PITCH 20
+#define PITCH 16
 #define MAX_SHOWN 14
 #define BLINK_MS 600
 #define SHAKE_US (240 * 1000)
 #define SHAKE_PX 6
 
-static cairo_surface_t *ground, *box, *flower, *caret;
+static cairo_surface_t *ground, *box, *flower, *flower_new, *caret;
 static int bw, bh, fw, fh, cw, ch;
 static gboolean asleep, caret_on = TRUE;
 static guint caret_timer;
@@ -234,8 +234,9 @@ static gboolean scene_load(const char *dir)
 	ground = load(dir, "lock-ground.png", &w, &h);
 	box = load(dir, "lock-box.png", &bw, &bh);
 	flower = load(dir, "lock-flower.png", &fw, &fh);
+	flower_new = load(dir, "lock-flower-new.png", &fw, &fh);
 	caret = load(dir, "lock-caret.png", &cw, &ch);
-	return ground && box && flower && caret && w == SCENE_W && h == SCENE_H;
+	return ground && box && flower && flower_new && caret && w == SCENE_W && h == SCENE_H;
 }
 /* the scene's scale on this screen (whole, so every pixel stays one block) and its origin */
 static int fit(GtkWidget *a, int *ox, int *oy)
@@ -275,7 +276,7 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 	int k = MIN(l->shown, MAX_SHOWN);
 	int mx = bx + bw * n / 2, my = by + bh * n / 2;
 	for (int i = 0; i < k; i++)
-		put(cr, flower, mx + (-k * PITCH / 2 + i * PITCH + PITCH / 2 - fw / 2) * n, my - fh * n / 2, n);
+		put(cr, i == k - 1 ? flower_new : flower, mx + (-k * PITCH / 2 + i * PITCH + PITCH / 2 - fw / 2) * n, my - fh * n / 2, n);
 	if (!k && caret_on && !l->wrong && gtk_widget_has_focus(l->win->input_field))
 		put(cr, caret, mx - cw * n / 2, my - ch * n / 2, n);
 	return TRUE;
