@@ -70,7 +70,7 @@ sleep 0.3; called "^pw-play $XDG_RUNTIME_DIR/kawa-unlock.wav$"   # (the chime: 0
 rc 0 kawa-lock; eq "$(locks)" 2 "a new lock"; unlock
 
 case_ "the layout: every id gtklock reads present, none of its own words or keys shown — the scene is the module's"
-for f in "$SHARE"/{dark,light}/lock-{scene.png,scene.txt,typed.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
+for f in "$SHARE"/{dark,light}/lock-{ground.png,box.png,flower.png,caret.png}; do [[ -s $f ]] && _ok || _no "missing $f"; done
 for id in window-box info-box time-box clock-label date-label body-revealer body-grid input-label input-field \
           message-revealer message-scrolled-window message-box unlock-button error-label warning-label; do
   grep -q "id=\"$id\"" "$UI" && _ok || _no "the layout has no $id"
@@ -251,60 +251,6 @@ EOF
       "none 0 0|dark long 1 1, again 0 0|just dark 0 1|lit 0 0|resumed 1|resumed 3 s ago 0|idle 6 s 2|just reset 0|under the saver 0|the saver gone 0|dark already 0|"
   else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
 else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
-case_ "markscale (a scene drawn pixel for pixel): a mark's every pixel M times the size, round the same point"
-if command -v cc >/dev/null && pkg-config --exists gtk+-3.0 2>/dev/null; then
-  cat >"$TMP/marks.c" <<'EOF'
-#include "kawa-lockmod.c"
-#include <stdio.h>
-static void row(cairo_surface_t *s, int y) {   /* x 10 to 22 of row y: arms, core, corner or nothing */
-	cairo_surface_flush(s);
-	unsigned char *d = cairo_image_surface_get_data(s);
-	for (int x = 10; x <= 22; x++) {
-		unsigned p = *(unsigned *)(d + y * cairo_image_surface_get_stride(s) + 4 * x) & 0xffffff;
-		putchar(p == 0xff0000 ? 'a' : p == 0x00ff00 ? 'c' : p == 0x0000ff ? 'k' : '.');
-	}
-	putchar('|');
-}
-int main(void) {
-	static const ink arms = { 1, 0, 0 }, core = { 0, 1, 0 }, corner = { 0, 0, 1 };
-	for (S.ms = 1; S.ms <= 3; S.ms += 2) {
-		cairo_surface_t *s = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 32, 32);
-		cairo_t *cr = cairo_create(s);
-		mark(cr, 16, 16, &arms, &core, &corner);
-		cairo_destroy(cr);
-		row(s, 16 - S.ms);
-		row(s, 16);
-		cairo_surface_destroy(s);
-	}
-	return 0;
-}
-EOF
-  # shellcheck disable=SC2046  # (pkg-config's words)
-  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/marks" "$TMP/marks.c" $(pkg-config --libs gtk+-3.0) 2>"$TMP/cc.log"; then
-    eq "$("$TMP/marks")" ".....kak.....|.....aca.....|..kkkaaakkk..|..aaacccaaa..|"
-  else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
-else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
-case_ "a scene's ink (hexink): six hex digits or no ink — never \"ff\", \"0x12ab\", \"12zz56\" read as some other colour (s60f7)"
-if command -v cc >/dev/null && pkg-config --exists gtk+-3.0 2>/dev/null; then
-  cat >"$TMP/ink.c" <<'EOF'
-#include "kawa-lockmod.c"
-#include <stdio.h>
-int main(int argc, char **argv) {
-	for (int i = 1; i < argc; i++) {
-		ink c = { -1, -1, -1 };
-		gboolean ok = hexink(argv[i], &c);
-		printf("%s=", argv[i]);
-		if (ok) printf("%02x%02x%02x ", (int)(c.r * 255 + .5), (int)(c.g * 255 + .5), (int)(c.b * 255 + .5));
-		else printf("no ");
-	}
-	return 0;
-}
-EOF
-  # shellcheck disable=SC2046  # (pkg-config's words)
-  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/ink" "$TMP/ink.c" $(pkg-config --libs gtk+-3.0) 2>"$TMP/cc.log"; then
-    eq "$("$TMP/ink" c8102e C8102E ff 0x12ab 12zz56 -12345 c8102e00 '')" "c8102e=c8102e C8102E=c8102e ff=no 0x12ab=no 12zz56=no -12345=no c8102e00=no =no "
-  else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
-else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
 case_ "kawa-lock --resumed notes the wake as \"resumed\" (the lock's 2 s after a sleep), --screens on as \"on\""
 setup
 stub kawa-dwlstatus
@@ -457,152 +403,33 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the scene (design v9, build-lock.py → lock-scene.txt): the screen's own pixels; the dark one ground alone (its stars are the module's), the light one ground and sun; every strip its frames' size and inside the picture; a key's mark ≥ 3 : 1 on the ground, in the accent with Caps Lock; the right one gathers in the lantern's box, or the sun's middle; what shakes holds the sun"
-for t in dark light; do
-  out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii/$t" "$t" <<'PY' 2>&1
-import pathlib, sys
-from PIL import Image
-d, mood = pathlib.Path(sys.argv[1]), sys.argv[2]
-w = {}
-for ln in (d / "lock-scene.txt").read_text().splitlines():
-    ln = ln.split("#")[0].split()
-    if ln:
-        w.setdefault(ln[0], []).append(ln[1:])
-def lum(h):
-    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-def ratio(a, b):
-    a, b = sorted((lum(a), lum(b)), reverse=True)
-    return (a + 0.05) / (b + 0.05)
-hexof = lambda p: "%02x%02x%02x" % p[:3]
-W, H = map(int, w["size"][0])
-assert (W, H) == (1920, 1080), "not the screen's pixels"
-scene = Image.open(d / "lock-scene.png").convert("RGB")
-assert scene.size == (W, H)
-ground = w["ground"][0][0]
-cols = {hexof(c) for _, c in scene.getcolors(1 << 20)}
-assert hexof(scene.getpixel((0, 0))) == ground
-assert w["shake"] == [["6", "80"]], "the shake is not one lantern's pixel, 80 ms a side"
-y0, y1 = map(int, w["words"][0]); assert 0 <= y0 <= y1 < H
-tw, th, tn, tmin, tapart = map(int, w["typed"][0][:5])
-strip = Image.open(d / "lock-typed.png").convert("RGBA")
-assert strip.size == (tw * tn, th), f"lock-typed.png is {strip.size}"
-inks = {hexof(c) for _, c in strip.getcolors(1 << 16) if c[3]}
-assert len(inks) == 1, f"a mark of {len(inks)} inks"
-assert {c[3] for _, c in strip.getcolors(1 << 16)} <= {0, 255}, "a mark's pixel half see-through"
-ink = inks.pop()
-assert ratio(ink, ground) >= 3, f"a mark {ratio(ink, ground):.2f} : 1 on the ground"
-caps = w["caps"][0][0]
-assert caps != ink and ratio(caps, ground) >= 3, f"Caps Lock's ink {ratio(caps, ground):.2f} : 1"
-assert (tmin, tapart) == (210, 150), "a mark's distances are not the design's"
-gx, gy, gms = map(int, w["gather"][0]); assert gms == 500
-if mood == "dark":
-    assert cols == {ground}, "the night's picture holds more than its ground"
-    assert w["sky"][0][:2] == ["54", "230"], "the stars' number or the clear middle"
-    name, ax, ay, aw, ah, an, ams = w["anim"][0]; ax, ay, aw, ah, an = map(int, (ax, ay, aw, ah, an))
-    lant = Image.open(d / f"lock-{name}.png")
-    assert lant.size == (aw * an, ah) and ax >= 0 and ay >= 0 and ax + aw <= W and ay + ah <= H
-    assert ax + aw / 2 == W / 2, "the lantern is not on the screen's middle"
-    assert ay + (ah - 6) / 2 + 3 == H / 2, "…nor, between its two heights, on its middle row"
-    ox, oy, ow, oh, on, oms, oat = map(int, w["opens"][0])
-    assert Image.open(d / "lock-opens.png").size == (ow * on, oh) and oat == gms and on * oms == 200
-    assert ax <= ox and ox + ow <= ax + aw and ay <= oy and oy + oh <= ay + ah, "the fill is not in the lantern"
-    assert ox <= gx < ox + ow and oy <= gy < oy + oh, "the stars do not gather in the light box"
-    assert int(w["typed"][0][5]) == 300, "the flash is not 0.3 s"
-    assert "plate" not in w
-    # no disc of light, nothing round it (S171.4): frame 0's corners are clear
-    f0 = lant.convert("RGBA").crop((0, 0, aw, ah))
-    assert all(f0.getpixel(p)[3] == 0 for p in ((0, 0), (aw - 1, 0), (0, ah - 1), (aw - 1, ah - 1)))
-else:
-    assert len(cols) == 2, f"the day's picture holds {len(cols)} colours"
-    sun = (cols - {ground}).pop()
-    xs = [x for x in range(W) if hexof(scene.getpixel((x, H // 2))) == sun]
-    ys = [y for y in range(H) if hexof(scene.getpixel((W // 2, y))) == sun]
-    assert (xs[0], xs[-1], ys[0], ys[-1]) == (W // 2 - 78, W // 2 + 77, H // 2 - 78, H // 2 + 77), "the sun is not 78 px round the middle"
-    assert (gx, gy) == (W // 2, H // 2), "the birds do not gather in the sun"
-    cx, cy, cr = map(int, w["plate"][0]); assert (cx, cy) == (W // 2, H // 2) and cr == 78 + 6, "what shakes does not hold the sun"
-    assert "sky" not in w and "anim" not in w and "opens" not in w
-    assert w["typed"][0][5:] == ["0", "400"], "a bird's wings: no flash, a beat of 400 ms"
-    assert caps == sun
-print("scene ok")
-PY
-)
-  eq "$out" "scene ok" "$t"
-done
-
-case_ "the night's rules (kawa-lockmod on the shipped scenes): both load; a key's mark lands ≥ 210 px from the middle, ≥ 150 px from the others, 48 px inside the screen, over 500 skies of 14 keys; 200 keys are 96 marks, a delete takes the last; the stars 54, none within 230 px of the middle, and the saver's picture has every one where the module puts it"
-if command -v cc >/dev/null && pkg-config --exists gtk+-3.0 2>/dev/null; then
-  cat >"$TMP/night.c" <<'EOF'
-#include "kawa-lockmod.c"
-#include <stdio.h>
-#include <math.h>
-int main(int argc, char **argv) {
-	(void)argc;
-	if (!scene_load(argv[1])) { puts("no scene"); return 1; }
-	double dmin = 1e9, amin = 1e9; int bad = 0;
-	for (int r = 0; r < 500; r++) {
-		ntyped = 0; typed_sync(14);
-		bad += ntyped != 14;
-		for (int i = 0; i < ntyped; i++) {
-			dmin = fmin(dmin, hypot(typed[i].x + S.tw / 2 - S.w / 2, typed[i].y + S.th / 2 - S.h / 2));
-			for (int j = 0; j < i; j++) amin = fmin(amin, hypot(typed[i].x - typed[j].x, typed[i].y - typed[j].y));
-			bad += typed[i].x < 48 || typed[i].y < 48 || typed[i].x + S.tw > S.w - 48 || typed[i].y + S.th > S.h - 48;
-		}
-	}
-	ntyped = 0; typed_sync(200); int many = ntyped;
-	typed_sync(3);
-	double smin = 1e9;
-	for (int i = 0; i < S.sky_n; i++) smin = fmin(smin, hypot(star[i].x - S.w / 2, star[i].y - S.h / 2));
-	printf("%d %d %d %d %d %d %d\n", dmin >= S.tmin, amin >= S.tapart, bad, many, ntyped, S.sky_n, S.sky_n ? smin >= S.sky_clear : 1);
-	for (int i = 0; i < S.sky_n; i++) printf("star %d %d %d %d\n", star[i].x, star[i].y, star[i].s, star[i].hi);
-	return 0;
-}
-EOF
-  # shellcheck disable=SC2046  # (pkg-config's words)
-  if cc -std=gnu11 -I"$REPO/src/kawa-lockmod" $(pkg-config --cflags gtk+-3.0) -o "$TMP/night" "$TMP/night.c" $(pkg-config --libs gtk+-3.0) -lm 2>"$TMP/cc.log"; then
-    eq "$("$TMP/night" "$REPO/configs/home/.local/share/fedokawaii/dark" | head -n 1)" "1 1 0 96 3 54 1" "dark"
-    eq "$("$TMP/night" "$REPO/configs/home/.local/share/fedokawaii/light" | head -n 1)" "1 1 0 96 3 0 1" "light"
-    "$TMP/night" "$REPO/configs/home/.local/share/fedokawaii/dark" | python3 -I -c '
-import sys
-from PIL import Image
-im = Image.open(sys.argv[1]).convert("RGB")
-ink = {0: (0x42, 0x3b, 0x32), 1: (0x68, 0x5e, 0x4e)}
-n = 0
-for ln in sys.stdin:
-    f = ln.split()
-    if f[0] != "star": continue
-    x, y, s, hi = map(int, f[1:]); n += 1
-    assert all(im.getpixel((x + i, y + j)) == ink[hi] for i in range(s) for j in range(s)), f"star {n} at {x},{y}"
-print(n)' "$REPO/configs/home/.local/share/fedokawaii/dark/saver-wall.png" >"$TMP/stars" 2>&1
-    eq "$(cat "$TMP/stars")" 54 "the saver's stars"
-  else _no "kawa-lockmod.c does not build: $(head -n 3 "$TMP/cc.log")"; fi
-else echo "  (no cc or GTK 3 headers here: the rules' run skipped)"; fi
-case_ "the module's night (kawa-lockmod.c): the scene's words read; wrong: the marks fall for 400 ms and the middle shakes; right: they gather, the strips held, then the fill, on the application's shutdown; nothing of it fades (no alpha but 1)"
+case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a flower per key, 20 px apart, none past 14; a blinking caret; wrong: the box shakes three times 6 px in 240 ms; nothing of it fades"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in 'sscanf(line, "sky %d %d %15s %15s"' 'sscanf(line, "typed %d %d %d %d %d %d %d"' 'sscanf(line, "gather %d %d %d"' 'sscanf(line, "shake %d %d"' \
-    '#define FALL_US (400 * 1000)' 'dx = fall < S.shake_ms * 1000 ? -S.shake : fall < 2 * S.shake_ms * 1000 ? S.shake : 0;' \
-    'if (S.typed && !sam_trying)' 'memcpy(fell, typed, sizeof fell);' 'if (S.typed && sam_trying && !asleep) {' \
-    'int f = S.typed && way_t0 ? 0 : (int)(ms / an->ms % an->n);' 'if (S.sam || S.typed)' 'guint r = 0x9E3779B9u;'; do
+for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 20' '#define MAX_SHOWN 14' '#define BLINK_MS 600' '#define SHAKE_US (240 * 1000)' '#define SHAKE_PX 6' \
+    '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-caret.png"'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done
-grep -Pzq 'add_class\(gtk_widget_get_style_context\(win->window\), "kawa"\);\n\tif \(S.typed\).*\n\t\tgtk_style_context_add_class\(gtk_widget_get_style_context\(win->window\), "plain"\);' "$m" && _ok || _no "the night's window not marked plain"
+grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "plain");' "$m" && _ok || _no "the window not marked plain"
 for t in dark light; do
-  grep -qF 'window.kawa.plain #error-label { text-shadow: none; font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words on the lock keep the login's halo, or are not in the desktop's face"
+  grep -qF 'window.kawa.plain #error-label { text-shadow: none; font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words keep the login's halo, or are not in the desk"
+  python3 -I - "$SHARE/$t" >"$TMP/art" 2>&1 <<'PY'
+import pathlib, sys
+from PIL import Image
+d = pathlib.Path(sys.argv[1])
+print(*("x".join(map(str, Image.open(d / f).size)) for f in ("lock-ground.png", "lock-box.png", "lock-flower.png", "lock-caret.png")))
+PY
+  eq "$(cat "$TMP/art")" "1920x1080 360x40 10x10 2x14" "$t: the lock's art sizes"
 done
-f=$(sed -n '/^static void typed_paint/,/^}/p' "$m")
+f=$(sed -n '/^static gboolean draw(/,/^}/p' "$m")
 lacks "$f" "paint_with_alpha" "a mark drawn see-through"; lacks "$f" "rgba" "a mark's ink see-through"
-grep -q 'sscanf(line, "says %d %d %d %d %d"' "$m" && _ok || _no "the module never reads his lines"
-grep -q 'sscanf(line, "walk %d %d %d %d %d %d %d %d"' "$m" && grep -q 't < S.kms && f < 0.3 ? MIN(k + 1, S.kd) : k;' "$m" && grep -q 'g_timeout_add(1000 / 60, way_tick, NULL);' "$m" && _ok || _no "the module never walks through the gate"
-grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");' "$m" && _ok || _no "the module does not mark its windows"
 grep -q 'gtk_widget_set_opacity(win->window_box, 0);' "$m" && _ok || _no "gtklock's line could show for frames before the stylesheet hides it (master T20/1)"
 grep -q '"notify::secondary-icon-name", G_CALLBACK(no_icon)' "$m" && _ok || _no "gtklock's eye drawn (and loaded) on the line"
 # (nit 5 of the master's T20 verdict 2) PAM's words — gtklock's info bars in its unseen box — the
-# scene's line of words: read from the box, placed in lock-scene.txt's rows, the newest try's only,
+# scene's line of words: read from the box, placed under the box, the newest try's only,
 # each its own line; and no signal of gtklock's widgets reaches the module's freed look
 grep -q 'g_signal_connect(win->message_box, "add", G_CALLBACK(on_bars), l);' "$m" && _ok || _no "PAM's words have no place on the scene"
 grep -q 'g_signal_connect(win->overlay, "get-child-position", G_CALLBACK(place_words), l);' "$m" && _ok || _no "the line of words not placed by the scene's rows"
-grep -q 'sscanf(line, "words %d %d", &S.wy0, &S.wy1)' "$m" && _ok || _no "lock-scene.txt's words not read"
+grep -q 'r->y = oy + (BOX_Y + bh + 32) \* n;' "$m" && _ok || _no "the words not placed under the box"
 grep -q 'bars_read(l, n, NULL);' "$m" && _ok || _no "every try's words would pile up (gtklock keeps them all)"
 grep -q 's->len ? "\\n" : ""' "$m" && _ok || _no "the words not each on its own line"
 grep -q 'g_signal_handlers_disconnect_by_data(win->input_field, l);' "$m" && _ok || _no "a signal of a destroyed window could reach the freed look"

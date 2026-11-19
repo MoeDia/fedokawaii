@@ -74,64 +74,22 @@ if [[ -n $SAVER ]]; then
   ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
 fi
 
-case_ "the scene, both moods (design v9, tools/build-lock.py): a plain one — the lock asleep: the night's ground and stars, the lantern where the lock's first frame has it, its stone dimmed, its box dark but for the ember (its strip's first step, four steps of 0.9 s, one of the lantern's pixels); the day's: the sun a ring 12 px thick where the sun is; no seal, no patch, no torch"
+case_ "the scene, both moods (LOCK4, tools/build-lock4.py): a plain one — the lock asleep is the lock's ground alone, pixel for pixel; no art, no animation"
 for t in dark light; do
   d=$REPO/configs/home/.local/share/fedokawaii/$t
-  out=$(python3 -I - "$d" "$t" <<'PY' 2>&1
+  out=$(python3 -I - "$d" <<'PY' 2>&1
 import pathlib, sys
 from PIL import Image
-d, mood = pathlib.Path(sys.argv[1]), sys.argv[2]
+d = pathlib.Path(sys.argv[1])
 kv = {}
 for ln in (d / "saver-scene.txt").read_text().splitlines():
     w = ln.split("#")[0].split()
     if w:
         kv.setdefault(w[0], []).append(w[1:])
-lock = {}
-for ln in (d / "lock-scene.txt").read_text().splitlines():
-    w = ln.split("#")[0].split()
-    if w:
-        lock.setdefault(w[0], []).append(w[1:])
-assert kv["size"] == [["1920", "1080"]] and kv["wall"] == [["saver-wall.png"]] and "plain" in kv
-assert not set(kv) & {"seal", "spot", "patch", "torch", "rest", "centre"}, "a word of the old sleep"
+assert kv == {"size": [["1920", "1080"]], "wall": [["saver-wall.png"]], "plain": [[]]}, kv
 wall = Image.open(d / "saver-wall.png").convert("RGB")
-W, H = wall.size; assert (W, H) == (1920, 1080)
-ground = tuple(int(lock["ground"][0][0][i:i + 2], 16) for i in (0, 2, 4))
-assert wall.getpixel((0, 0)) == ground
-cols = {c for _, c in wall.getcolors(1 << 20)}
-if mood == "dark":
-    name, ax, ay, aw, ah, an, ams = lock["anim"][0]; ax, ay, aw, ah = map(int, (ax, ay, aw, ah))
-    f0 = Image.open(d / f"lock-{name}.png").convert("RGBA").crop((0, 0, aw, ah))
-    for y in range(ah):
-        for x in range(aw):
-            assert (f0.getpixel((x, y))[3] > 0) == (wall.getpixel((ax + x, ay + y)) != ground), f"the lantern asleep is not where the lock's is ({x}, {y})"
-    lit = {f0.getpixel((x, y))[:3] for x in range(aw) for y in range(ah) if f0.getpixel((x, y))[3]}
-    dim = {wall.getpixel((ax + x, ay + y)) for x in range(aw) for y in range(ah)} - {ground}
-    assert len(dim & lit) == 2, "the stone asleep is not dimmed (only the box's dark and the ember's ink are the lock's)"
-    [e] = kv["anim"]; assert e[0] == "saver-ember.png"
-    ex, ey, ew, eh, en, ems = map(int, e[1:])
-    assert (ew, eh, en, ems) == (6, 6, 4, 900), "the ember: one of the lantern's pixels, four steps of 0.9 s"
-    strip = Image.open(d / "saver-ember.png").convert("RGBA"); assert strip.size == (ew * en, eh)
-    steps = []
-    for i in range(en):
-        c = strip.crop((i * ew, 0, (i + 1) * ew, eh)).getcolors()
-        assert len(c) == 1 and c[0][1][3] == 255, "a step of the ember is not one flat ink"
-        steps.append(c[0][1][:3])
-    assert len(set(steps)) == 3 and steps[1] == steps[3], "the pulse: bright, less, least, less"
-    assert all(wall.getpixel((ex + i, ey + j)) == steps[0] for i in range(ew) for j in range(eh)), "the picture's ember is not the strip's first step"
-    ox, oy, ow, oh = map(int, lock["opens"][0][:4])
-    assert ox <= ex and ex + ew <= ox + ow and oy <= ey and ey + eh <= oy + oh, "the ember is not in the light box"
-    box = {wall.getpixel((x, y)) for x in range(ox, ox + ow) for y in range(oy, oy + oh)}
-    assert len(box) == 2, "the light box holds more than its dark and the ember"
-    assert len(cols) == 8, f"{len(cols)} colours: ground, two stars', three of the stone, the box, the ember"
-else:
-    assert "anim" not in kv and len(cols) == 2
-    sun = (cols - {ground}).pop()
-    row = [wall.getpixel((x, H // 2)) == sun for x in range(W)]
-    xs = [x for x in range(W) if row[x]]
-    assert (xs[0], xs[-1]) == (W // 2 - 78, W // 2 + 77), "the ring is not the sun's own edge"
-    assert len(xs) == 24 and xs[11] == W // 2 - 67 and xs[12] == W // 2 + 66, "the ring is not 12 px thick"
-    assert wall.getpixel((W // 2, H // 2)) == ground
-    assert sun == Image.open(d / "lock-scene.png").convert("RGB").getpixel((W // 2, H // 2))
+assert wall.size == (1920, 1080)
+assert wall.tobytes() == Image.open(d / "lock-ground.png").convert("RGB").tobytes(), "the saver's wall is not the lock's ground"
 print("asleep ok")
 PY
 )
@@ -201,7 +159,7 @@ sys.exit(ImageChops.difference(Image.open(sys.argv[1]).convert("RGB"), Image.ope
     "$o/step-000012.ppm" "$REPO/configs/home/.local/share/fedokawaii/light/saver-wall.png" && _ok || _no "KAWA_SAVER_MOOD=light did not show the day's sleep"
   KAWA_SAVER_MOOD=bogus "$RENDER" "$o" --steps 12 --every 12 >/dev/null 2>&1
   python3 -I -c 'import sys; from PIL import Image
-sys.exit(Image.open(sys.argv[1]).convert("RGB").getpixel((0, 0)) != (16, 14, 13))' "$o/step-000012.ppm" && _ok || _no "a mood that is none: not the theme's"
+sys.exit(Image.open(sys.argv[1]).convert("RGB").getpixel((0, 0)) != (18, 16, 15))' "$o/step-000012.ppm" && _ok || _no "a mood that is none: not the theme's"
   grep -qF '  away) KAWA_SAVER_MOOD=$(kawa-sun 2>/dev/null) exec kawa-saver --idle ;;' "$REPO/bin/kawa-idle" && _ok || _no "kawa-idle does not hand the saver the lock's mood"
 fi
 grep -q 'if (art.plain)$' "$SRC/world.h" && grep -q '#define PLAIN_FALL_MS 900' "$SRC/world.h" && grep -q '#define PLAIN_ROD 12' "$SRC/world.h" && _ok || _no "world.h: no plain scene"
