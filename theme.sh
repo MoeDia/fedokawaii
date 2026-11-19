@@ -803,6 +803,34 @@ if [[ -r $BROWSER_SYS_DESKTOP ]]; then
   fi
   rm -f "$BT"
 fi
+# ── 4b. Firefox's colours (S183) ───────────────────────────────────────────────
+# Firefox keeps its own layout and font; its colours come from firefox/userChrome.css (built from the
+# palette, both modes in one file: the system's color-scheme picks, as kawa-theme sets it). The profile
+# is ~/.mozilla/firefox/kawa, made here when there is no profiles.ini; with one, its first profile is used.
+FX_DIR=$TARGET_HOME/.mozilla/firefox
+FX_SRC=$TARGET_HOME/.config/fedokawaii/firefox/userChrome.css
+TOTAL=$((TOTAL + 1))
+if [[ ! -f $FX_DIR/profiles.ini ]] && ! ((CHECK)); then
+  U mkdir -p "$FX_DIR/kawa/chrome"
+  printf '[Profile0]\nName=kawa\nIsRelative=1\nPath=kawa\nDefault=1\n\n[General]\nStartWithLastProfile=1\nVersion=2\n' >"$FX_DIR/profiles.ini.new" \
+    && U mv -f "$FX_DIR/profiles.ini.new" "$FX_DIR/profiles.ini"
+  CHANGED+=("$FX_DIR/profiles.ini (the profile kawa)")
+fi
+FX_PROFILE=$(sed -n '/^Path=/{s/^Path=//p;q}' "$FX_DIR/profiles.ini" 2>/dev/null)
+if [[ -n $FX_PROFILE ]]; then
+  U mkdir -p "$FX_DIR/$FX_PROFILE/chrome"
+  if [[ $(readlink "$FX_DIR/$FX_PROFILE/chrome/userChrome.css" 2>/dev/null) != "$FX_SRC" ]]; then
+    if ((CHECK)); then DRIFT+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css (Firefox's colours)")
+    else U ln -sfn "$FX_SRC" "$FX_DIR/$FX_PROFILE/chrome/userChrome.css"; CHANGED+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css → the palette")
+    fi
+  fi
+  FX_USER='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
+  if ! grep -qF "$FX_USER" "$FX_DIR/$FX_PROFILE/user.js" 2>/dev/null; then
+    if ((CHECK)); then DRIFT+=("$FX_DIR/$FX_PROFILE/user.js (the stylesheet switch)")
+    else printf '%s\n' "$FX_USER" | U tee -a "$FX_DIR/$FX_PROFILE/user.js" >/dev/null; CHANGED+=("$FX_DIR/$FX_PROFILE/user.js")
+    fi
+  fi
+fi
 retire .local/share/applications/helium.desktop 'Helium'
 retire .local/bin/brave-origin 'Brave Origin'
 # (the night the browser changed, stale names led to it until this ran: a link, nothing else)

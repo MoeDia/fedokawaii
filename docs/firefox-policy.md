@@ -29,4 +29,6 @@ Proton Pass 1.43.1 (`78272b6fa58f4a1abaac99321d503a20@proton.me`), each pinned b
 
 Not yet proven (row s117): Widevine video, Meet and Stoat share sound, Arabic text, signed-out Proton Pass.
 
-Toolbar layout (back, forward, reload, address bar, extensions button, menu only): no policy sets it; Firefox View, tab-list and sidebar buttons need `browser.uiCustomization.state` as a default pref in `/etc/firefox/pref/` built from a real profile's state (row s183, next).
+| Preferences browser.uiCustomization.state (status default), browser.toolbarbuttons.introduced.sidebar-button | the default toolbar: back, forward, reload, address bar, extensions button (uBlock Origin and Proton Pass inside it), menu; no Firefox View, account, downloads, sidebar or tab-list button | a profile that already has its own layout keeps it |
+
+Toolbar layout proven 19 Nov 2026 on Firefox 160 in a fresh scratch profile (`firefox --profile DIR`, headless, prefs.js read): nav-bar = back, forward, reload, address bar, extensions button; TabsToolbar = tabs, new tab; the two add-ons in unified-extensions-area. `/etc/firefox/pref/*.js` is not read by this build (tried), so the policy's Preferences carries it. Not yet done: the colour theme, 2x shots on his profile.

@@ -1454,6 +1454,28 @@ FILES = {
 }
 
 
+def firefox_chrome():
+    # Firefox keeps its own layout and font (S183); only colours: the browser's own variables, one block
+    # per mode (the system's color-scheme picks it, as kawa-theme sets it), the page's UI too.
+    def block(p):
+        v = [("--lwt-accent-color", p["ground"]), ("--lwt-text-color", p["text"]),
+             ("--toolbar-bgcolor", p["surface"]), ("--toolbar-color", p["text"]),
+             ("--tab-selected-bgcolor", p["surface"]), ("--tab-selected-textcolor", p["strong"]),
+             ("--toolbar-field-background-color", p["ground"]), ("--toolbar-field-color", p["text"]),
+             ("--toolbar-field-focus-background-color", p["ground"]), ("--toolbar-field-focus-color", p["strong"]),
+             ("--toolbar-field-focus-border-color", p["accent"]), ("--toolbar-field-border-color", p["edge"]),
+             ("--arrowpanel-background", p["surface"]), ("--arrowpanel-color", p["text"]),
+             ("--arrowpanel-border-color", p["edge2"]), ("--sidebar-background-color", p["surface"]),
+             ("--sidebar-text-color", p["text"]), ("--chrome-content-separator-color", p["edge"]),
+             ("--urlbarView-highlight-background", p["select_hi"]), ("--urlbarView-highlight-color", p["text_on_select"]),
+             ("--focus-outline-color", p["accent"]), ("--link-color", p["accent_text"])]
+        return "\n".join(f"    {k}: #{c} !important;" for k, c in v)
+    out = [f"/* ~/.mozilla/firefox/kawa/chrome/userChrome.css — Firefox colours. {header('x', 'x').split('. ', 1)[1]} */"]
+    for m in ("light", "dark"):
+        out.append(f"@media (prefers-color-scheme: {m}) {{\n  :root {{\n{block(P[m])}\n  }}\n  #navigator-toolbox, #TabsToolbar {{ background-color: #{P[m]['ground']} !important; }}\n  #nav-bar {{ background-color: #{P[m]['surface']} !important; }}\n}}")
+    return "\n".join(out) + "\n"
+
+
 def main():
     global HOME, THEMES
     import sys
@@ -1496,6 +1518,9 @@ def main():
     if trial:
         print(f"trial: {written} theme files + foot.ini + gtk + nvim under {HOME}")
         return
+    fx = HOME / ".config/fedokawaii/firefox"
+    fx.mkdir(parents=True, exist_ok=True)
+    (fx / "userChrome.css").write_text(firefox_chrome())
     check_copies()
     print(f"{written} theme files + foot.ini + gtk-4.0/gtk.css + 2 GTK 3 themes + nvim written;"
           f" the colours in {len(COPIES)} other files are all the palettes'")
