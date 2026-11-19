@@ -3,8 +3,8 @@
 
 The ground is one even weave (each thread one to three steps from the theme's ground, 3 px a thread, seed 2);
 the box 360 x 40 at y 520 is a window's: ground, the 1 px unfocused border, the 4 px gold corners; a typed key's
-flower is 5 x 5 drawn 2x in the accent. Writes lock-ground.png (the weave alone: the screensaver), lock-scene.png
-(the weave with the empty box), lock-box.png (the box alone, 360 x 40), lock-flower.png, lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
+flower is 5 x 5 drawn 2x in the accent. Writes lock-ground.png (the weave alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
+(the box alone, 360 x 40), lock-flower.png, lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
 """
 import argparse
 import pathlib
@@ -53,7 +53,6 @@ def build(d, mood):
     ground.save(d / "lock-ground.png", optimize=True)
     scene = ground.copy()
     box(scene, ink)
-    scene.save(d / "lock-scene.png", optimize=True)
     bx, by, bw, bh = BOX                     # the box alone (shaken over the ground): a cut of the scene
     scene.crop((bx, by, bx + bw, by + bh)).save(d / "lock-box.png", optimize=True)
     fl = Image.new("RGBA", (10, 10))
@@ -65,6 +64,10 @@ def build(d, mood):
                         fl.putpixel((2 * x + dx, 2 * y + dy), ink["accent"] + (255,))
     fl.save(d / "lock-flower.png", optimize=True)
     Image.new("RGBA", (2, 14), ink["accent"] + (255,)).save(d / "lock-caret.png", optimize=True)
+    ground.save(d / "saver-wall.png", optimize=True)   # the screensaver: the ground alone, a key brings the box
+    (d / "saver-scene.txt").write_text(
+        "# saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.\n"
+        "size 1920 1080\nwall saver-wall.png   # the lock's ground\nplain   # nothing but it\n")
 
 
 if __name__ == "__main__":

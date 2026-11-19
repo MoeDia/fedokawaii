@@ -347,6 +347,11 @@ for _m in dark light; do   # (the lock LK-2's parts and its sleep: the lock is t
     retire ".local/share/fedokawaii/$_m/$_p" ''
   done
 done
+for _m in dark light; do   # (the lock of design v9, replaced by LOCK4: ground, box, flower, caret)
+  for _p in lock-lantern.png lock-opens.png lock-scene.png lock-scene.txt lock-typed.png saver-ember.png; do
+    retire ".local/share/fedokawaii/$_m/$_p" ''
+  done
+done
 retire .local/share/fedokawaii/light/lock-opens.png ''   # (LK-2's doors: the day's lock has no strip of that name)
 for OLD_THEME in dark light; do
   retire ".config/fedokawaii/themes/$OLD_THEME/fuzzel.ini" ''

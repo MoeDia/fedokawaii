@@ -21,7 +21,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
-| the lock (design v9, he approved it 16 Nov 2026, S166, refined S171; `tools/build-lock.py` from `art/lock.txt`) | the night: its ground `100e0d`, 54 small stars (`423b32`, about one in ten at a time `685e4e`), one stone lantern alone in the middle (stone `8c7c60`, its shaded side `685c46`, the roof's lit edge `e7cfa1`, the light box `482414`, the flame `eb5324` tipped `e2b540`); no disc of light, nothing round it | the day: its ground `f0ead6` and one sun, a disc of 78 px in `ce481e` |
+| the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | a woven ground from the mood's ground, threads one to three steps off it; one box 360 × 40 built like a window, one accent flower per key, an accent caret | the same weave on the day's ground and its window box |
 | a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
 | asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
 | the login (LK-2 "dmg", `tools/build-lk2.py`: the lock before design v9, until the login takes the lock's scene) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling; round it deep lacquer (`181715`, a soft vignette, a fine grain) | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`); round it warm washi (`e8e3c2`, a grain, faint fibres) |
@@ -671,30 +671,21 @@ accented letter in a song's name) is drawn in Sumi UI.
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
-- **Lock** (gtklock + kawa-lockmod; design v9: `tools/build-lock.py` from `art/lock.txt`, the scene's words in
-  `lock-scene.txt`). The screen's own pixels, 1920 × 1080, drawn 1 : 1. No clock, no date, no words, no frame, no
-  button. Dark: the night — the ground, 54 stars of 2 or 3 px (the same places every time, none within 230 px of the
-  middle; about one in ten shows brighter, others every 2 s) and the stone lantern (`art/lock.txt`, 15 × 18 drawn
-  6 ×) in the middle, alone: its flame four frames, 6 a second, and it rises and falls by one of its pixels, 2 s at
-  each height. Light: the day — the ground and one sun. Every key lights one star (a cross for 0.3 s) or adds one
-  bird (its wings beat every 0.4 s) at a place of its own, by chance alone — never the key's —, at least 210 px
-  from the middle, 150 px from the others, 48 px inside the screen; a delete takes the last. With Caps Lock on
-  they are drawn in the accent (`caps`): the one warning, without a word. A wrong password: they fall off the
-  screen's foot in 0.4 s and the lantern (the sun) goes one of the lantern's pixels left, then right, once. The
-  right one: they travel into the flame (the sun) in 0.5 s, slow away and fast in, the flame fills the light box in
-  0.2 s (five frames), and the scene rolls up (§11). Nothing fades anywhere in it. What PAM says is one line of
-  words low on the screen (`words`), in the desktop's face, 12 px, `strong`, no halo (`window.kawa.plain`). 5 s with nothing happening and the screens go off.
+- **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
+  The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is one even woven texture (each thread 3 px, one to
+  three steps from the mood's ground); no clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
+  a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one flower in it
+  (5 × 5 drawn 2×, the accent, 20 px apart, the row centred; past 14 it stops growing); empty, a 2 × 14 accent bar
+  blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes three times (6 px, 240 ms) and the flowers clear.
+  The right one: the scene rolls up off the desktop (§11). Nothing fades. What PAM says is one line of words low on
+  the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into
   `configs/setup/greeter/`; it takes the lock's scene in its own step): a Game Boy screen, a temple gate and its tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
   "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
   motion (§11).
-- **Screensaver** (kawa-saver): the lock asleep, the same scene (`saver-wall.png`, `saver-scene.txt`: a `plain`
-  scene, `tools/build-lock.py`). Dark: the night with its stars still, the lantern at its lower height, its stone
-  dimmed, its light out but for one ember — one of the lantern's pixels on the box's floor, pulsing in four steps
-  of 0.9 s (`saver-ember.png`), never a fade. Light: the sun a ring 12 px thick. Nothing else: no shade, no air, no
-  time. Away (`--idle`) the lock comes up under it once it covers the screen; the first key or move ends it — that
-  key reaches nothing — and the lock is there, the same picture awake.
-  The screens dark: no step, no frame, no CPU.
+- **Screensaver** (kawa-saver): the lock's ground alone (`saver-wall.png`, `saver-scene.txt`: a `plain` scene,
+  `tools/build-lock4.py`), the box hidden. Away (`--idle`) the lock comes up under it once it covers the screen; the
+  first key or move ends it — that key reaches nothing — and the lock is there. The screens dark: no step, no frame, no CPU.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the
   vermilion seal and the same frame; the installer's screens likewise.
 - **The installer** (`iso/`, always the dark mood: nobody has chosen one yet): the boot menu on shiro, the castle at

@@ -1,5 +1,4 @@
-# saver-scene.txt — for kawa-saver: tools/build-lock.py wrote it (design v9: the lock asleep); in the screen's pixels.
+# saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.
 size 1920 1080
-wall saver-wall.png   # the lock's scene asleep
-plain   # nothing but it and its strips; it comes as the lock's scroll
-anim saver-ember.png 957 543 6 6 4 900   # the ember's slow pulse
+wall saver-wall.png   # the lock's ground
+plain   # nothing but it

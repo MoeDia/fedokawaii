@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ~/.config/fedokawaii/lock.ui — the lock screen's layout (gtklock, through kawa-lock). The
      lock is a scene, not a form: kawa-lockmod draws the mood's picture under this layout, the
-     torches, and the password as marks in the mood's row (lock-scene.txt; LK-2, r28 sa31); here
+     torches, and the password as marks in the mood's row (LOCK4: lock-flower.png); here
      is only what gtklock needs to take the keys — the password's line, unseen under the
      module (current/gtklock.css: window.kawa) — and the objects it looks for by id, all hidden:
      window-box, info-box, time-box, clock-label, date-label, body-revealer, body-grid,

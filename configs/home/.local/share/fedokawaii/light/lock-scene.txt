@@ -1,9 +1,0 @@
-# lock-scene.txt — for kawa-lockmod: tools/build-lock.py wrote it (design v9: v9-spec 6); in the screen's pixels.
-size 1920 1080
-ground f0ead6
-words 1000 1040   # (what the system says on the way: one line, low)
-shake 6 80   # the wrong one: the middle left, then right, once
-caps ce481e   # a key's mark while Caps Lock is on: the accent
-typed 18 8 2 210 150 0 400   # lock-typed.png: a key's bird, its two wing beats (400 ms a beat); from the middle, from the others
-gather 960 540 500   # the right one: the birds fly into the sun
-plate 960 540 84   # what shakes: the sun's disc
