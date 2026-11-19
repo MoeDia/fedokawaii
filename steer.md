@@ -2287,3 +2287,14 @@ Owner, Fri 20 Nov 01:02: "also integrate and install jellyfin server setup as pa
 3. **One entry point:** "jellyfin" in the launcher opens it in Firefox (`http://localhost:8096`). Nothing on the bar.
 4. **The first-run wizard is his:** it asks for an admin name and password. Do not type, store or choose either: stop at the wizard, and put "JELLYFIN READY: open it from the launcher and make your account" on the pulse.
 5. Tests: the service up after a reboot of the VM, the port reachable from the LAN side and closed on public, the folders' permissions. In the feature list (S153). After S189.
+
+## S191
+Owner, Fri 20 Nov 01:45, on S190: "I will only access it from my TV, Android phone and Mac. For the media folders make films, series and anime; remove music. You create the account fully and set up everything properly with optimal settings; all I want is to download to the 3 media folders."
+
+1. **Folders (replaces S190.2's):** `~/media/films`, `~/media/series`, `~/media/anime`; no music. Three libraries: Films (type movies), Series (shows), Anime (shows; read Jellyfin's metadata docs that day for the best anime provider and ordering, and say what was chosen).
+2. **Clients:** his TV, Android phone and Mac, all on the home network: LAN only stays (S190.2); no remote access. Turn on whatever those three need, nothing else (DLNA off unless the TV app needs it; say which TV app works with it).
+3. **The account (replaces S190.4):** the run creates it and finishes the wizard: user `dia`, admin, **no password** (allowed by Jellyfin, and the server is LAN-only); never type, choose or store a password (his standing rule). Then the pulse says once: "JELLYFIN: set a password if you want one: Settings, Profile, Password". Everything else is set by the run: metadata language English, country AE, libraries scanned on change (real-time monitoring), the transcoding of S190.2, sensible quality defaults for the three clients, the dashboard's news and tips off.
+4. **A short guide in his learning section and in `~/media/README.txt`**, from Jellyfin's naming pages (read that day):
+   - films: `films/Movie Name (2019)/Movie Name (2019).mkv`
+   - series and anime: `series/Show Name (2015)/Season 01/Show Name S01E01.mkv`, specials in `Season 00`.
+5. S190's other items stand.
