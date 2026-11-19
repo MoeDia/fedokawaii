@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 17:10 Dubai
+# Round 29 pulse, Thu 19 Nov 17:15 Dubai
 
 Plan: 97 done, 1 now, 1 running, 45 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** s185: S185 (inbox 14:30): the lock replaced by design/lock/ LOCK4 (woven ground weave.py, 360x40 box at y520 built like a window, flower per key 5x5 accent 20px apart, blinking 2x14 bar when empty, shake on wrong, roll-up on right, screensaver = ground only); Caps Lock on the bar: layout always shown left of the arrow, 16 px, faint lower case (us, ar) when Caps off, ink capitals (US, AR) when on, instant; draw small letters a r s u ... in the 3x5 grid of art/bar-face.txt; test both states. (NOT STARTED. Do Caps Lock first (small, bin/ bar module + art/bar-face.txt + build-icons.py + test), then the lock (gtklock + kawa-lockmod + kawa-saver, proven nested/headless, never his lock). Read design/lock/ via the handover's refresh line.)
+- **now** s185: S185 (inbox 14:30): the lock replaced by design/lock/ LOCK4 (woven ground weave.py, 360x40 box at y520 built like a window, flower per key 5x5 accent 20px apart, blinking 2x14 bar when empty, shake on wrong, roll-up on right, screensaver = ground only); Caps Lock on the bar: layout always shown left of the arrow, 16 px, faint lower case (us, ar) when Caps off, ink capitals (US, AR) when on, instant; draw small letters a r s u ... in the 3x5 grid of art/bar-face.txt; test both states. (Caps Lock part DONE in tree and committed 7d9fe06e (tests: dwlstatus 185 green; art/bar-face.txt a r s u at U+E000+letter so titles still show capitals; module always shows the layout, class caps when on; css faint/ink; no 2 s leave). NOT yet applied/shot live: apply (snapshot first), restart waybar, 4x grim of the bar's right end in both themes, then record. Pre-existing test_autostart failure: kawa-browser --warm call missing (not mine). NEXT: the lock (design/lock/ LOCK4; refresh design via handover line), gtklock + kawa-lockmod + kawa-saver, proven nested/headless, never his lock.)
 
 ## Audit (r29-audit.tsv)
 
@@ -139,6 +139,8 @@ Plan: 97 done, 1 now, 1 running, 45 todo
 ## Last commits
 
 ```
+508c48a8 Thu 17:13 r29: s185 row note: Caps Lock in the tree, live shot and the lock next
+7d9fe06e Thu 17:11 r29: s185 Caps Lock on the bar: the layout always, small faint (us ar) or ink capitals; small letters a r s u in the bar face
 b2186d69 Thu 16:47 r29: s183 done (Firefox both modes shot live); theme.sh repairs a stale profiles.ini install lock; rows s185-s187
 d36aa537 Thu 16:26 r29: s183 kawa-theme restarts a stale GTK portal so Firefox follows the mode; row note
 eff7c14b Thu 16:09 r29: s183 Firefox profiles.ini owned by the user, userChrome palette test, row note (colour mode bug open)
@@ -152,8 +154,6 @@ f6af0173 Thu 15:15 r29: s183 Firefox policy: extensions inside the extensions bu
 d01c8c60 Thu 13:03 r29: r01 note, final12 still running
 996227d9 Thu 12:43 r01: the VM proof logs out with Super+Ctrl+Shift+Q (the power menu has no log out since S171)
 113bbc05 Thu 12:22 r29: r01 note, final11 in phase 3
-cb251a25 Thu 12:04 r29: r01 final11 started
-5d997b43 Thu 12:02 r29: r01 hover-play.sh got its shellcheck shell directive (iso proof final10 red on SC2148)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
