@@ -80,6 +80,8 @@ def main():
                 notes.append(f"air left {a[0]} against right {a[1]}")
             if a and abs(a[2] - a[3]) > 12:
                 notes.append(f"air top {a[2]} against bottom {a[3]}")
+            if sid not in ANCHORED and (w % 2 or h % 2):
+                notes.append(f"size {w}x{h} is odd, its middle falls between pixels")
             cr = contrast(im, b)
             if cr is not None and cr < 3:
                 notes.append(f"contrast {cr:.1f}:1 under 3:1")
