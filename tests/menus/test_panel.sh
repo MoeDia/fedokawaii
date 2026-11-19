@@ -1234,7 +1234,7 @@ for n in (12, 15):
     signal.signal(signal.SIGRTMIN + n, lambda s, f: open(sys.argv[1], "a").write(f"{s - signal.SIGRTMIN}\n"))
 open(sys.argv[1] + ".up", "w").close(); time.sleep(20)' "$TMP/wb.log" & wb=$!
 for _ in {1..100}; do [[ -e $TMP/wb.log.up ]] && break; sleep 0.05; done
-XDG_RUNTIME_DIR=$R3 py 'kp.poke("quick"); kp.poke("sound"); kp.poke("menu kawa-quick")'
+XDG_RUNTIME_DIR=$R3 py "kp._bar[0] = $wb; "'kp.poke("quick"); kp.poke("sound"); kp.poke("menu kawa-quick")'
 # (a wait, not a pause: done the moment both have arrived — 5 s at most, for a loaded machine)
 for _ in {1..100}; do [[ $(wc -l <"$TMP/wb.log" 2>/dev/null) -ge 2 ]] && break; sleep 0.05; done
 eq "$(sort "$TMP/wb.log" | tr '\n' ' ')" "12 15 " "quick settings: +15 alone; do not disturb's dropdown: +12; the sound's +16 not caught: not sent (it would end waybar)"
