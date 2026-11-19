@@ -396,7 +396,10 @@ def chunky():
         if len(b["name"]) == 1:
             if len(b["rows"]) != 5:
                 sys.exit(f"bar-face.txt:{b['line']}: {b['name']} is not 5 rows")
-            letters.append({**ic, "name": f"u{ord(b['name']):04x}", "code": ord(b["name"]), "top": ic["h"], "adv": ic["w"] + CHUNKY_K})
+            # a drawn small letter sits in the private use area (the layout's name on the bar, "us" while Caps Lock is
+            # off: kawa-dwlstatus writes U+E000 + the letter); every other lowercase letter still shows its capital
+            code = ord(b["name"]) + (0xE000 if b["name"].islower() else 0)
+            letters.append({**ic, "name": f"u{code:04x}", "code": code, "top": ic["h"], "adv": ic["w"] + CHUNKY_K})
         else:
             signs[CHUNKY_AS.get(b["name"], b["name"])] = {**ic, "top": 5 * CHUNKY_K - (5 * CHUNKY_K - ic["h"]) // 2, "adv": ic["w"]}
     letters += [{**ic, "name": ic["name"] + "s", "code": ord(chr(ic["code"]).lower())} for ic in letters if chr(ic["code"]).isupper()]

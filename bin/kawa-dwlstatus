@@ -90,18 +90,6 @@ SELMON=""
 # keyboard layouts as the session set them (start-dwl): "us,ara" → US AR
 IFS=, read -r -a KBNAMES <<<"${XKB_DEFAULT_LAYOUT:-us}"
 
-# the layout's name leaves the bar two seconds after it changed (the design of 17 Nov 2026, S172: it shows
-# when it changes — a switch, Caps Lock — and lives in quick settings): the file emptied, its module poked;
-# a change within the two seconds starts them again
-# (KAWA_KB_STAY: the seconds, for the tests; 0: it stays)
-KB_LEAVE="" KB_STAY=${KAWA_KB_STAY:-2}
-kb_leave() {
-  [[ -n $KB_LEAVE ]] && kill "$KB_LEAVE" 2>/dev/null
-  [[ $KB_STAY == 0 ]] && return 0
-  ( sleep "$KB_STAY"; { printf '%s\n' '{"text":""}' >"$DIR/kb.leave" && mv -f "$DIR/kb.leave" "$DIR/kb.json"; } 2>/dev/null; poke 11 ) &
-  KB_LEAVE=$!
-}
-
 put() {   # put NAME JSON — DIR/NAME.json (NAME may be MONITOR/…): atomic, and only when it changed;
   # remembered only once written, so a write that failed (the runtime folder full) is tried
   # again with the next status instead of leaving the bar behind for good
@@ -166,15 +154,25 @@ emit() {   # emit MONITOR — its files (and the focused one's at the top), then
     put "${at}title" "{\"text\":\"$title\",\"class\":[\"$ta\"]}" && tt=1
     put "${at}appid" "{\"text\":\"$ap\"}"     # (no module shows it: no poke)
   done
-  # the keyboard layout, shown only when there is more than one to switch between: in
-  # capitals while Caps Lock is on ("US"), small while it is off ("us") — what the keys
-  # type, at a glance
+  # the keyboard layout, always, when there is more than one to switch between: in ink
+  # capitals while Caps Lock is on ("US"), faint and small while it is off ("us") — what the keys
+  # type, at a glance (S185)
   local k=${KB[$mon]:-0} name="" which=first
   if ((${#KBNAMES[@]} > 1)); then
     name=${KBNAMES[k]:-?}; name=${name:0:2}; ((k)) && which=other
     if [[ ${CAPS[$mon]:-0} == 1 ]]; then name=${name^^}; else name=${name,,}; fi
     air "$name"   # (its letters' own air: the tile's 10 px of paper to the ink whatever the name)
-    put kb "{\"text\":\"$name\",\"class\":[\"$which\",\"${__air/ /\",\"}\"]}" && { kc=1; kb_leave; }
+    local cls="\"$which\",\"${__air/ /\",\"}\"" shown=$name
+    if [[ ${CAPS[$mon]:-0} == 1 ]]; then cls+=',"caps"'
+    else   # the drawn small letters of Sumi Bar: U+E000 + the letter, as UTF-8 bytes (the C locale has no \U)
+      shown=""; local i cp
+      for ((i = 0; i < ${#name}; i++)); do
+        [[ ${name:i:1} == [a-z] ]] || { shown+=${name:i:1}; continue; }
+        printf -v cp '%d' "'${name:i:1}"; ((cp += 0xE000))
+        printf -v cp '\\x%02x\\x%02x\\x%02x' $((0xE0 | cp >> 12)) $((0x80 | cp >> 6 & 0x3F)) $((0x80 | cp & 0x3F)); printf -v cp '%b' "$cp"; shown+=$cp
+      done
+    fi
+    put kb "{\"text\":\"$shown\",\"class\":[$cls]}" && kc=1
   else
     put kb '{"text":""}' && kc=1
   fi

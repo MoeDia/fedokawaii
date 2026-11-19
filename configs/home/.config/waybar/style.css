@@ -84,9 +84,13 @@ label {
 #custom-nowplaying, #custom-timer, #custom-record, #custom-mode, #custom-drives, #custom-downloads,
 #custom-kb, #custom-mem, #custom-volume { padding-right: 16px; }
 
+/* the keyboard layout: faint, small letters (Caps Lock off); ink, capitals (on) */
+#custom-kb { color: @faint; }
+#custom-kb.caps { color: @text; }
+
 /* ── what reacts: the accent ────────────────────────────────────────────────────────── */
 #custom-menu { color: @accent; margin-right: 13px; }   /* (its end on x 1898: the first box's mirror) */
-#custom-kb.other, #custom-mem.high, #custom-volume.muted, #custom-mode.share,
+#custom-mem.high, #custom-volume.muted, #custom-mode.share,
 #custom-record, #custom-timer { color: @accent; }
 #custom-record.paused, #custom-timer.stopwatch { color: @text; }
 /* open, or under the pointer: lit */

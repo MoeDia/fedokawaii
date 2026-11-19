@@ -283,6 +283,32 @@
 ..
 ..
 ..
+# Small letters (S185, 19 Nov 2026: the keyboard layout on the bar, "us" / "ar" while Caps Lock is off): 3 wide, rows 2 to 4 of the grid,
+# sitting on the baseline. A letter not drawn here shows its capital.
+@a
+...
+...
+.##
+#.#
+.##
+@r
+...
+...
+##.
+#..
+#..
+@s
+...
+...
+.##
+.#.
+##.
+@u
+...
+...
+#.#
+#.#
+###
 # The bar's signs, also drawn 2x.
 @sign-clear
 #.#.#
