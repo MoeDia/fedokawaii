@@ -1,5 +1,6 @@
 # tools/hover-play.sh — (named by tools/hover-diff.py) a kit play (tools/kit.sh --play): the pointer over the bar, every 60 px, shot as a strip
 # (compare each with hover-rest by tools/hover-diff.py), and over the quick settings rows (the panel hangs under the bar's right end, rows at x 1660-1910).
+# shellcheck shell=bash
 panel; ready
 shot hover-rest 0,0 1920x40
 for x in $(seq 30 60 1890); do at "$x" 20; nap 0.25; shot "hover-bar-$x" 0,0 1920x40; done
