@@ -1,6 +1,6 @@
 ---
 id: asobi-daily-use
-title: Playing, saving, undoing
+title: Playing and the shared folder
 part: 1
 minutes: 13
 needs: [asobi-first-look]
@@ -23,43 +23,31 @@ Enter            the asobi window opens
 ```
 ```output
 enter
-bottles
-snapshot now
-reset to a snapshot        1 · 2 GB
-drop folder                     empty
 ```
 
 ## idea
-Everything about the world but the games is in this one small window.
+Everything about the world but the games is in this one small window: two rows at most.
 
-enter goes in, like [[Super+G]]. bottles opens the world's other face, for Windows programs that are not games. close ends Steam properly, so its saves reach its servers; it shows only while the world runs. snapshot now keeps the world as it is. reset to a snapshot puts it back; its row says how many snapshots there are and how big the world is. drop folder opens the folder you share. While the world runs, enter says running; with a game frozen, asleep.
+enter goes in, like [[Super+G]]. close ends Steam properly, so its saves reach its servers; it shows only while the world runs. While the world runs, enter says running; with a game frozen, asleep.
 
-```term snapshot
-a copy of a folder as it was at one moment, kept on the same disk
+The world keeps one thing in common with your desktop: the drop folder, ~/Drop for you. The world sees the same folder. Whatever either side puts there, the other can read. Nothing else of yours is reachable from in there.
+
+```term drop folder
+the one folder your account and the play world both read and write
 ```
-
-These snapshots are the world's own: not the system's, and not in your backups. One is called clean: the world as installed. It can never be deleted.
-
-```term reset
-putting the play world back to how a snapshot holds it; what it was just before is kept as one more
-```
-
-So whatever a program did in there, a reset to clean ends it. The snapshot kept just before is the way back. Its name starts with before-reset, then the date and time. Only the newest is kept: a second reset replaces it.
-
-The drop folder is ~/Drop for you. The world sees the same folder. Whatever either side puts there, the other can read.
 
 ## exercise
-Warm-up: Predict first. Last night you saved a game, then reset the world to clean. Is that save gone? Name two places it could still be.
+Warm-up: Predict first. You put a photo in ~/Drop, then close the world. Is the photo still there? Which side can read it?
 
-Real: The world must be closed: in a terminal, kawa-asobi state says off (else type kawa-asobi close). Press [[Super+U]]: the upkeep menu opens on its system tab, the cursor on status. Press [[Down]] five times: the cursor is on asobi. Press [[Enter]]: the asobi window opens. Read its rows. Press [[Down]] four times, to disk use, and press [[Enter]]. An hourglass and counting, then the rows again, the cursor back on enter: read the world's size and the free space. Press [[Down]] three times, to reset to a snapshot, and press [[Enter]]: the list of snapshots, clean among them. Press [[Esc]]: back to the rows, nothing reset. Press [[Esc]] again: the window closes. Press [[Super+Return]]: a terminal opens. Type echo hello > ~/Drop/hello.txt and press [[Enter]]. Type ls ~/Drop and press [[Enter]]: hello.txt is there, for the world to read too.
+Real: In a terminal, kawa-asobi state says off (else type kawa-asobi close). Press [[Super+U]]: the upkeep menu opens on its system tab, the cursor on status. Press [[Down]] five times: the cursor is on asobi. Press [[Enter]]: the asobi window opens. Read its rows: enter alone. Press [[Esc]]: the window closes. Press [[Super+Return]]: a terminal opens. Type echo hello > ~/Drop/hello.txt and press [[Enter]]. Type ls ~/Drop and press [[Enter]]: hello.txt is there, for the world to read too.
 
-Stretch: Choose and say why. You want to try a strange Windows tool in bottles. Do you take a snapshot now before it, after it, or never? Then find the gap: a friend says the world's snapshots keep their saves safe. Name two things that can still lose them.
+Stretch: Choose and say why. A game is frozen behind the desktop and you will not play it today. Do you leave it or press close? Then find the gap: a friend says anything in ~/Drop is private to you. Who else can read it?
 
 ```hint
-In the warm-up, read what a reset keeps before it changes anything. In the stretch, read the snapshot box again: where is the copy kept?
+In the warm-up, the folder lives on the disk, not in the world. In the stretch, read what the idea says about who shares the folder.
 ```
 ```hint
-The warm-up: the save is in the before-reset snapshot, and on Steam's servers if the game keeps it there. The stretch is before: then a reset undoes the tool. A dead disk loses the world and its snapshots together, and a second reset replaces before-reset.
+The warm-up: yes, it is still there, and the world can read it as well as you. The stretch: close lets Steam end properly so saves reach its servers; a frozen game costs no processor either way. The world's user can read the folder too.
 ```
 
 ## check
@@ -82,7 +70,7 @@ The folder belongs to a group, asobi-drop, with two members: you and asobi. It h
 the setgid mark on a folder, the s in ls -l: each new file in it gets the folder's group
 ```
 
-The world's home is a part of the disk that the file system, Btrfs, snapshots whole, in an instant. A snapshot takes room only for what changes after it.
+The world's home is a part of the disk of its own, out of your home's snapshots and your backups.
 
 ```picture
 <svg viewBox="0 0 400 120" role="img" aria-label="your home and the world's home; both reach one shared folder, the drop folder, and nothing else">
@@ -99,18 +87,18 @@ ls -ld ~/Drop /home/.asobi/drop
 ```
 
 ## mistakes
-- Keeping something precious only in the world: a reset to clean, then a second reset, and it is gone.
-- Deleting before-reset at once: it is the way back from a reset.
+- Keeping something precious only in the world: it is not in your backups.
+- Putting something private in ~/Drop: the world can read it.
 - Copying games into ~/Drop: games come again from Steam.
 
 ## quiz
 ```quiz
-q: Which snapshot of the world can never be deleted?
-a: clean
 q: Which row ends Steam properly, so its saves reach its cloud?
 a: close
-q: What does the name of the snapshot a reset keeps just before it start with?
-a: before-reset
+q: What is the name of the one folder in your home that the play world can also read?
+a: Drop
+q: What does kawa-asobi state say while a game is stopped behind the desktop?
+a: frozen
 ```
 
 ## next

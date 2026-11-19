@@ -14,93 +14,84 @@ a: Ctrl+0
 ```
 
 ## example
-A snapshot taken by hand, then the list it joins. Your dates and sizes differ.
+The three words you will read most, from a terminal. Your answer differs with what runs.
 
 ```keys
-Super+U, Down five times, Enter   the asobi window
-Down twice, Enter                 snapshot now: an hourglass, then the rows
-Down three times, Enter           reset to a snapshot: the list, newest first
+kawa-asobi state   the world's state as one word
 ```
 ```output
-20261108-2210                8 Nov 22:10 · 16 kB
-clean                         1 Oct 09:12 · 1 GB
+off
 ```
 
 ## idea
-After a month, look the play world over: how full it is, its snapshots, its walls.
+After a month, look the play world over: what it is doing, what it can reach, what it costs.
 
-Disk use first. Games are large and come again from Steam: uninstall a finished one, in Steam itself.
+kawa-asobi state says off, starting, front, away, or frozen. A frozen game costs no processor and no card; Steam alone, away, works at a small share. close ends Steam as its own menu ends it, so its saves reach its servers.
 
-snapshot now names the snapshot by the minute it was taken: year, month, day, then hour and minute, 20261108-2210. A second one in the same minute is refused. Take one before anything big, a new Windows program in bottles for one.
+Disk use: games are large and come again from Steam. Uninstall a finished one in Steam itself.
 
-In the reset list, each snapshot shows when it was taken and a size. The size is what only that snapshot holds: what you get back by deleting it. A snapshot taken a minute ago holds almost nothing of its own. One a month old, with the world changed a lot since, can hold gigabytes.
-
-[[d]] deletes the snapshot under the cursor at once, with no question. clean refuses: it is the world as installed, and always stays. Keep before-reset until you are sure of the reset.
-
-Last, the walls. The world's user has no password, no shell, no sudo, and sees only the drop folder of your home. If something odd happens in there, a reset to clean ends it.
+Last, the walls. The world's user has no password, no shell, no sudo, and sees only the drop folder of your home. If something odd happens in there, it cannot reach your files.
 
 ## exercise
-Warm-up: Predict first. You take a snapshot now, then install a 40 GB game. A week later, which snapshot has grown in the reset list: the new one or clean? Why?
+Warm-up: Predict first. A game is frozen behind the desktop. What does kawa-asobi state say, and how much of the processor does the game use?
 
-Real: The world must be closed. Press [[Super+Return]]: a terminal opens. Type kawa-asobi state and press [[Enter]]: it says off (else type kawa-asobi close and press [[Enter]]). Press [[Super+U]]: the upkeep menu opens on its system tab. Press [[Down]] five times, to asobi, and [[Enter]]: the asobi window. Press [[Down]] four times, to disk use, and [[Enter]]: read the world's size and what is free; the cursor is back on enter. Press [[Down]] twice, to snapshot now, and [[Enter]]: an hourglass, then the rows again, with snapshot taken under the heading. Press [[Down]] three times, to reset to a snapshot, and [[Enter]]: the list, your new snapshot on top, named by today's date and the minute. clean, the oldest, is the bottom row: press [[Down]] until the light stops moving, on clean, and press [[d]]: it refuses, clean always stays. Press [[Esc]] twice: the window closes, nothing reset.
+Real: Press [[Super+Return]]: a terminal opens. Type kawa-asobi state and press [[Enter]]: read the word. Type df -h /home and press [[Enter]]: the disk the world and your files share. Type ls -ld ~/Drop and press [[Enter]]: the folder the world also reads. Press [[Super+U]], [[Down]] five times, and [[Enter]]: the asobi window, enter alone while the world is off. Press [[Esc]]: it closes.
 
-Stretch: Choose and say why. Your disk is nearly full. The list holds clean, a before-reset from today, and three snapshots from last month at 9 GB each. What do you delete first? Then find the gap: a friend says a snapshot of the world is a backup. What can lose both the world and its snapshots at once?
+Stretch: Choose and say why. Your disk is nearly full and a finished game takes 60 GB. Do you delete it in Steam, or by hand in the world's folder? Then find the gap: a friend says the world cannot see your files at all. What can it see?
 
 ```hint
-In the warm-up, a snapshot's size counts what only it still holds. Does any snapshot hold a file that did not exist when it was taken? In the stretch, read the idea's sizes paragraph and the snapshot box of the last lesson.
+In the warm-up, read what the idea says about a frozen game. In the stretch, read the last paragraph of the idea.
 ```
 ```hint
-The warm-up: neither grows by the game. The game is new, so no snapshot holds it; the snapshots grow only as the files they keep are changed or deleted in the world. The stretch: the old 9 GB ones you no longer need; keep clean and today's before-reset. A dead disk: the snapshots sit on the same disk.
+The warm-up: frozen, and none. The stretch: in Steam itself, which knows its own files and can fetch the game again. The world sees the drop folder, ~/Drop.
 ```
 
 ## check
 ```check
-ask: Which snapshot of the play world is the world as it was installed?
-answer: clean
-proof: grep -qF '`clean` is the world as installed' docs/fedokawaii-guide.md
+ask: What is the name of the one folder in your home that the play world can also read?
+answer: Drop
+proof: grep -qF '`~/Drop` for you' docs/fedokawaii-guide.md
 ```
 
 ## behind
-A Btrfs snapshot is a second name for the same blocks on the disk.
+The world is a user on a screen of its own, not a virtual machine. A game gets the card natively, at no cost in frames.
 
 ```term disk block
 a small fixed piece of the disk, a few kilobytes; every file is stored as a row of them
 ```
- Nothing is copied when it is taken. Only when the world changes a file does Btrfs write the new blocks elsewhere, and the old ones then belong to the snapshot alone. That is why a fresh snapshot is nearly free, and why an old one grows.
 
 ```picture
-<svg viewBox="0 0 400 112" role="img" aria-label="world and snapshot share the same blocks; when the world changes one, the old block stays with the snapshot alone">
-<g data-step="1"><text class="ink" x="8" y="28">world</text><text class="ink" x="8" y="92">snapshot</text><rect class="line" x="104" y="44" width="40" height="24" rx="2"/><rect class="line" x="152" y="44" width="40" height="24" rx="2"/><rect class="line" x="200" y="44" width="40" height="24" rx="2"/></g>
-<g data-step="2"><text class="soft" x="256" y="61">shared, free</text></g>
-<g data-step="3"><rect class="mark" x="200" y="12" width="40" height="24" rx="2"/><text class="mark" x="256" y="29">changed: new block</text><text class="soft" x="256" y="93">old: snapshot only</text></g>
+<svg viewBox="0 0 400 112" role="img" aria-label="your home and the world's home share one disk; only the drop folder is reachable from both">
+<g data-step="1"><rect class="line" x="8" y="24" width="112" height="56" rx="2"/><text class="ink" x="64" y="56" text-anchor="middle">your home</text></g>
+<g data-step="2"><rect class="line" x="280" y="24" width="112" height="56" rx="2"/><text class="ink" x="336" y="56" text-anchor="middle">world's home</text></g>
+<g data-step="3"><path class="mark" d="M120 52 H156 M244 52 H280"/><rect class="mark" x="156" y="32" width="88" height="40" rx="2"/><text class="mark" x="200" y="57" text-anchor="middle">drop</text></g>
 </svg>
 ```
 
-Peek: how full the disk under your home is, the same disk the world and its snapshots share.
+Peek: how full the disk under your home is, the same disk the world shares.
 
 ```peek
 df -h /home
 ```
 
 ## mistakes
-- Keeping snapshots for ever: an old one holds every block changed since.
-- Deleting before-reset right after a reset: it is the only way back.
-- Taking a snapshot for a backup: it dies with the disk.
+- Keeping something precious only in the world: it is not in your backups.
+- Leaving a finished 60 GB game installed.
+- Putting something private in ~/Drop: the world can read it.
 
 ## quiz
 ```quiz
-q: What does the name of the snapshot a reset keeps start with?
-a: before-reset
-q: Which key deletes the snapshot under the cursor in the reset list?
-a: d
-q: Which snapshot can never be deleted?
-a: clean
+q: What does kawa-asobi state say while a game is stopped behind the desktop?
+a: frozen
+q: Which row ends Steam properly, so its saves reach its cloud?
+a: close
+q: What is the one folder of your home the play world can read?
+a: Drop
 ```
 
 ## next
 Next: the whole system once more, from the top.
 
 ## checked
-- kawa-asobi and kawa-asobi-root (snapshot names, the list, d, clean stays), r28: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi
+- kawa-asobi (state words, enter, close), r29: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi
 - The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- Btrfs documentation (subvolumes and snapshots), 7.1: https://btrfs.readthedocs.io/en/latest/Subvolumes.html

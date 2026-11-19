@@ -105,7 +105,7 @@ a: none
 ```
 
 ## next
-Next: playing, saving and undoing: the world's own window, its snapshots, and the one folder you share.
+Next: playing and the shared folder: the world's own window and the one folder you share.
 
 ## checked
 - The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

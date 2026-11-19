@@ -83,41 +83,6 @@ case_ "close: the session stopped"
 reset_calls; rc 0 bash "$A" close; called '^systemctl stop .*kawa-asobi.service'
 
 world
-case_ "snapshot: read-only, named by the time; a name given is used; twice is refused"
-root op snapshot:first; eq "$RC" 0 "$OUT"; [[ -d $KAWA_ASOBI_ROOT/snapshots/first && -e $TMP/ro ]] && _ok || _no "not read-only"
-has "$(cat "$KAWA_ASOBI_RUN/last")" "ok"
-root op snapshot:first; eq "$RC" 1; has "$(cat "$KAWA_ASOBI_RUN/last")" "already"
-root op snapshot; eq "$RC" 0 "$OUT"
-n=$(find "$KAWA_ASOBI_ROOT/snapshots" -mindepth 1 -maxdepth 1 -name '20*' | wc -l); eq "$n" 1
-case_ "a bad name never reaches btrfs: slashes, dots, capitals"
-reset_calls
-for n in '../../etc' 'a/b' '.hidden' 'UP' 'a b'; do root op "reset:$n"; eq "$RC" 1 "reset:$n"; root op "delete:$n"; eq "$RC" 1 "delete:$n"; done
-not_called '^btrfs subvolume (delete|snapshot)'
-case_ "clean always stays; what is not there is said"
-mkdir -p "$KAWA_ASOBI_ROOT/snapshots/clean"; root op delete:clean; eq "$RC" 1; [[ -d $KAWA_ASOBI_ROOT/snapshots/clean ]] && _ok || _no "deleted"
-root op reset:nothing; eq "$RC" 1; has "$(cat "$KAWA_ASOBI_RUN/last")" "no snapshot called nothing"
-
-world
-case_ "reset: the world closed first; a way back kept; the world exactly that snapshot; nothing heaped up"
-mkdir -p "$KAWA_ASOBI_ROOT/snapshots/good" "$KAWA_ASOBI_ROOT/snapshots/before-reset-old"; echo old >"$KAWA_ASOBI_ROOT/snapshots/good/saved"
-echo now >"$KAWA_ASOBI_WORLD/made-later"
-stub pgrep 'exit 1'
-reset_calls; root op reset:good; eq "$RC" 0 "$OUT"
-[[ -e $KAWA_ASOBI_WORLD/saved && ! -e $KAWA_ASOBI_WORLD/made-later ]] && _ok || _no "the world is not the snapshot"
-called '^systemctl stop kawa-asobi.service'; called '^loginctl terminate-user asobi'
-first_stop=$(grep -n '^systemctl stop kawa-asobi' "$CALLS" | head -n1 | cut -d: -f1); first_snap=$(grep -n '^btrfs subvolume snapshot' "$CALLS" | head -n1 | cut -d: -f1)
-((first_stop < first_snap)) && _ok || _no "a snapshot before the world was closed"
-b=$(find "$KAWA_ASOBI_ROOT/snapshots" -mindepth 1 -maxdepth 1 -name 'before-reset-*' -printf '%f\n')
-[[ $b == before-reset-2* && $(wc -l <<<"$b") == 1 ]] && _ok || _no "before-reset: [$b]"
-[[ -e $KAWA_ASOBI_ROOT/snapshots/$b/made-later ]] && _ok || _no "what it replaced was not kept"
-[[ ! -e $KAWA_ASOBI_ROOT/.new && ! -e $KAWA_ASOBI_ROOT/.old ]] && _ok || _no "left beside it"
-case_ "reset: a process that will not end: nothing changes"
-stub pgrep 'exit 0'
-echo keep >"$KAWA_ASOBI_WORLD/keep"
-root op reset:good; eq "$RC" 1; [[ -e $KAWA_ASOBI_WORLD/keep ]] && _ok || _no "changed anyway"
-has "$(cat "$KAWA_ASOBI_RUN/last")" "nothing changed"
-
-world
 case_ "prestart: the world's walls before it starts; the network's rules as they must be; the jobs held back"
 reset_calls; root prestart; eq "$RC" 0 "$OUT"
 n=$(cat "$TMP/nft.in")

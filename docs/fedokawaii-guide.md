@@ -7955,13 +7955,11 @@ FreeSync, and shows Steam's gamepad UI. **Super+G** in there comes back; the des
 
 | What | Where | Why |
 |---|---|---|
-| its home | `/home/asobi`, a Btrfs subvolume | out of `/home`'s snapshots and of your backups; snapshot and reset whole |
-| its snapshots | `/home/.asobi/snapshots` (root's) | `clean` is the world as installed; `before-reset-…` the way back from a reset |
+| its home | `/home/asobi`, a Btrfs subvolume | out of `/home`'s snapshots and of your backups |
 | the one shared folder | `/home/.asobi/drop`, `~/Drop` for you | group `asobi-drop`, the two of you; whatever either side drops, the other can read |
 | its session | `kawa-asobi.service` (VT 8, PAM file `kawa-asobi`) | a real seat session: card, keyboard, sound and controller follow the VT in front (logind) |
 | everything it runs | its user manager, `user@UID.service` | one set of walls: `/etc/systemd/system/user@UID.service.d/50-kawa-asobi.conf` |
-| what only root may do | `kawa-asobi-root`, by `kawa-asobi-op@JOB.service` | polkit lets your user start those units and nothing more |
-| its programs | Steam, Bottles: Flatpaks of its own user, from Flathub | each in its sandbox as well; no Flatpak anywhere else on this machine |
+| its programs | Steam: a Flatpak of its own user, from Flathub | each in its sandbox as well; no Flatpak anywhere else on this machine |
 
 **The walls**, all proved by `sudo bash tools/asobi-proof.sh walls`: no password, no shell, no wheel, no sudo. Inside
 its namespaces `/home` holds only itself; `/tmp`, `/var/tmp`, `/dev/shm` and System V memory are its own;
@@ -7976,8 +7974,7 @@ finishes. In front, the world has the larger share, the card runs at its full cl
 desktop's idle timers wait, and its notices are held back and told at your return.
 
 **Windows games** run through Proton, as Steam ships it: a game page → the gear → Properties → Compatibility.
-ProtonDB (`protondb.com`) lists what others did for each game. **Bottles** is the world's other face, for other
-Windows programs: `kawa-asobi bottles`, or Super+U → system → asobi → bottles (one face at a time: Steam closes first).
+ProtonDB (`protondb.com`) lists what others did for each game.
 
 **Controllers:** Valve's own rules (`steam-devices`, Fedora's package) open them to whoever holds the seat; a
 controller paired or plugged in on the desktop works in the world as soon as it is in front.
@@ -8048,7 +8045,7 @@ programs, one layer at a time, from the files on the disk to the network.
 
 **Check yourself**
 
-1. A Windows program did something strange in the world. How do you undo it? → *Super+U → system → asobi → reset to a snapshot: `clean` is the world as installed*
+1. A game is frozen behind the desktop and you want Steam to save to its cloud and end. What do you do? → *Super+U → system → asobi → close*
 2. What can the world reach of yours? → *the drop folder, and nothing else*
 3. Your lights go out when the screens do. Is something wrong? → *no: `kawa-rgb` puts them out with the screens and brings them back with them*
 
