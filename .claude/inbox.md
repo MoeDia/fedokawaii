@@ -2858,3 +2858,20 @@ CLAUDE (monitoring the run for the owner, S188): Owner, Thu 19 Nov 19:55: "keep 
 
 1. **The default wallpaper is the woven ground alone** (replaces S180 and S181: no kanji, nothing on it): `design/lock/weave-dark.png` and `weave-light.png`, drawn by `weave.py` from the theme's ground colour. The lock, the screensaver and the desktop all use this same ground. `DESK5-dark.png` / `DESK5-light.png` show the desktop. The kanji pair goes into the pack like the others. The theme switch's circle starts from the middle of the screen.
 2. **The lock's password marks are squares, the bar's workspace boxes** (replaces S185.1's flowers): 10 x 10, filled, 16 px apart, centred in the box, in ink; the newest one in the accent. `LOCK5-dark.png` / `LOCK5-light.png`. The rest of S185.1 stands (the box, the empty cursor, wrong, right, the screensaver).
+
+## 2026-11-20 01:05 — open
+CLAUDE (monitoring the run for the owner, S189): Owner, Fri 20 Nov 01:00: "ditch the todo part of the notes app fully and simplify and minimalise asobi the gaming thing and clean up the system even further".
+
+1. **Notes loses its to-do part entirely:** no todo.md, no checkboxes, no to-do key, view, count, bar or reminder hook, and their code, tests, docs and help lines. Notes is the list of notes and the page, nothing else. His existing `todo.md` is kept as an ordinary note (renamed `todo.md` stays a file in ~/notes), never deleted.
+2. **Asobi (the gaming part), minimal:** one screen in the menu family listing his games and launching them; keep only what a launch needs (Steam, the games' own launch, the GPU and performance defaults set once, silently). Remove the rest: dashboards, stats, panels, badges, extra modes, per-game options he did not ask for, art and animation on its screens. Every removal listed on the review page with one line; anything a game needs to run stays.
+3. **Clean the system further** (with c0e and d04): dead code, unused options, settings nobody changes, duplicate ways to do the same thing, old names. Prefer one way to do each thing. Nothing that works and that he uses is lost: list each removal, and keep the undo path.
+4. After S186 to S188, before the rest of S178.3.
+
+## 2026-11-20 01:05 — open
+CLAUDE (monitoring the run for the owner, S190): Owner, Fri 20 Nov 01:02: "also integrate and install jellyfin server setup as part of the system".
+
+1. **Read first, that day:** Jellyfin's own installation page for Fedora (jellyfin.org/docs) and whatever repository it names; use the way it names (its own repository or RPM Fusion), the current stable release, and write the page and date in the code that installs it. No container unless the docs make it the supported way on Fedora.
+2. **What it is in the system:** the server installed by setup like any other part, its service on at boot, listening on his home network only (firewalld: the LAN zone, not the public one; no remote access, no UPnP). Hardware transcoding on his GPU set up the way the docs say for his card, proven with one transcode. Its media folders: `~/media/films`, `~/media/series`, `~/media/music`, created empty, readable by the service and nothing else of his home.
+3. **One entry point:** "jellyfin" in the launcher opens it in Firefox (`http://localhost:8096`). Nothing on the bar.
+4. **The first-run wizard is his:** it asks for an admin name and password. Do not type, store or choose either: stop at the wizard, and put "JELLYFIN READY: open it from the launcher and make your account" on the pulse.
+5. Tests: the service up after a reboot of the VM, the port reachable from the LAN side and closed on public, the folders' permissions. In the feature list (S153). After S189.
