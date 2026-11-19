@@ -7,12 +7,12 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 04:35 Dubai
+# Round 29 pulse, Thu 19 Nov 04:40 Dubai
 
 Plan: 90 done, 1 now, 1 running, 48 todo
 
 - **running** g01: from z08: one package and service state for a fresh install and this PC: the 27 packages only a fresh install has (list: ~/.local/share/r29/z08/pkgs-diff.txt) and the unit states that differ (units-diff.txt): decide each (needed, or out by the manifest), a verify check that fails first, then setup makes both the same; the two VM-only log lines into known-messages.md with their reason (decided: the 22 leaf extras of a Server install (avahi libdaemon f2fs/nilfs/udf tools ntfs-3g-system-compression systemd-networkd passim ipset whois-nls mkpasswd wcurl memstrack rpm-plugin-audit polkit-pkla-compat python-unversioned-command python3-html2text libcap-ng-python3 pkcs11-provider p11-kit-server fwupd-plugin-modem-manager) in PKG_REMOVE+FORBIDDEN_PKGS (verify's forbidden check fails first; setup removes); kept fwupd-efi, uefi-capsule-data (firmware), libmbim/libqmi/libqrtr (ModemManager). PC-only 4 packages and the unit diffs are his own tools or systemd defaults, no change. test_manifest 85/85, committed 6fbb4f98. Running until about 00:55: unit r29-g01-vm, result in ~/.local/share/r29/g01-smoke.log (read: verify count, 'left in place' lines))
-- **now** c01: the causes, written down before any symptom is fixed (audit rule 3): what the VM and shot sessions ran against what apply put on the PC: stale configs in ~, files the apply skips, caches, fonts, GTK and menu themes, the compositor build; one test per cause (S174.4: after the release (docs/AFTER-RELEASE.md). )
+- **now** s142: S142.A: every icon sharp at 1:1 and by S136's contrast floors: find where blur comes from first (a scaled bitmap, a glyph at an odd size, a theme fallback), one stroke weight and optical size per context, app icons in one style; 4x crops before and after; s131's script flags soft edges
 
 ## Audit (r29-audit.tsv)
 
@@ -132,6 +132,7 @@ Plan: 90 done, 1 now, 1 running, 48 todo
 ## Last commits
 
 ```
+eb729119 Thu 04:38 r29: c01 causes written (three dwl builds, drift 2 of 726); next row now
 d855fd2d Thu 04:19 r29: s115 into rows (stress list st01 added); c01 now
 b88f3bb2 Thu 03:57 r29: S182.1 checked (no FreeSync switch, quick tests 370 green); sh00 waits for the final ISO; s115 now
 402d7fc3 Thu 03:38 r29: d06 closed (headless timings, nothing slower); sh00 now
@@ -146,7 +147,6 @@ c225bb97 Thu 00:56 r29: d04 slice 2 (bold bar text pinned by test_nobold)
 b0dd9a3c Thu 00:36 r29: d04 slice 1 (installed scan clean; rest listed)
 9b3f2225 Thu 00:16 r29: d03 closed (hover shots checked 2x both themes); d04 now
 8cd3df47 Wed 23:56 r29: d03 hover pass fixed (quick rows) and run in both themes
-621a030c Wed 23:38 r29: d03 hover pass built (hover-play.sh, hover-diff.py): bar hovers at 5 places; quick-settings hover not yet
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
