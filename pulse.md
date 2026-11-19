@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 21:05 Dubai
+# Round 29 pulse, Thu 19 Nov 21:10 Dubai
 
 Plan: 98 done, 1 now, 1 running, 44 todo
 
@@ -140,6 +140,7 @@ Plan: 98 done, 1 now, 1 running, 44 todo
 ## Last commits
 
 ```
+bfcdffb3 Thu 21:09 r29: s186 quick settings spacing: band 20 px from the mount all round, controls mirror the signs, panel tests and design system follow
 d46b579f Thu 20:40 r29: s186 lights: ten-toggle 150 ms test, applied (snapshot 484)
 96466a10 Thu 20:25 r29: s186 lights: no fade on/off, keyboard memory never before its frame; rgb test green
 e71cc11b Thu 19:47 r29: s185 applied (snapshot 483), row closed, s186 now
@@ -154,7 +155,6 @@ f023a1f7 Thu 18:49 r29: s185 lock art installed in the tree (LOCK4 ground/box/fl
 508c48a8 Thu 17:13 r29: s185 row note: Caps Lock in the tree, live shot and the lock next
 7d9fe06e Thu 17:11 r29: s185 Caps Lock on the bar: the layout always, small faint (us ar) or ink capitals; small letters a r s u in the bar face
 b2186d69 Thu 16:47 r29: s183 done (Firefox both modes shot live); theme.sh repairs a stale profiles.ini install lock; rows s185-s187
-d36aa537 Thu 16:26 r29: s183 kawa-theme restarts a stale GTK portal so Firefox follows the mode; row note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
