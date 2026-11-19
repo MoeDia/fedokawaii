@@ -4,7 +4,6 @@
 #   sudo bash tools/asobi-proof.sh walls    no sudo, no home but its own, no one else's /tmp, /dev/shm or
 #                                           processes, no polkit, no local service, no local network, the
 #                                           Internet yes, the drop folder both ways
-#   sudo bash tools/asobi-proof.sh reset    a snapshot, a change, a reset: the change gone; back again
 #   sudo bash tools/asobi-proof.sh vt       the real thing on the real screen, 60 s at most (a dead man's
 #                                           switch brings the desktop back): gamescope on the card, the mode,
 #                                           FreeSync, the seat's sound and devices following, the way back
@@ -19,7 +18,7 @@
 #                                           F, a Windows program, through the drop folder into a bottle, on the real screen
 #   sudo ASOBI_PROOF_GAME=G bash tools/asobi-proof.sh proton
 #                                           G, a Windows game in the library, through Proton on the real screen, no sign-in
-#   sudo bash tools/asobi-proof.sh all      walls, reset, manager (never vt, cycles: they take the owner's screen)
+#   sudo bash tools/asobi-proof.sh all      walls, manager (never vt, cycles: they take the owner's screen)
 # Writes what it saw to ${ASOBI_PROOF_OUT:-/dev/shm/r27/asobi-proof}. Exit 0 all held · 1 something did not.
 set -u
 export LC_ALL=C.UTF-8 PATH=/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
@@ -63,7 +62,7 @@ walls() {
   never "/home/$DESK, even outside the walls" runuser -u "$WHO" -- ls "$DESK_HOME"
   never "/etc/shadow"                  runuser -u "$WHO" -- cat /etc/shadow
   echo "what the desktop's user may ask of root, and nothing more (no dialog can come: --no-ask-password)"
-  holds "a job of the world's"         runuser -u "$DESK" -- systemctl --no-ask-password start kawa-asobi-op@status.service
+  never "a job of the old kind"        runuser -u "$DESK" -- systemctl --no-ask-password start kawa-asobi-op@status.service
   # (the round's own rule lets the desktop's user do anything: gone at its end, and the two lines mean nothing until then)
   if [[ -e /etc/polkit-1/rules.d/00-fedokawaii-round.rules ]]; then
     echo "  --    another unit: not judged, the round's own polkit rule is in place"
@@ -147,28 +146,6 @@ sys.exit(0 if s.recv(1)[:1]==b'\x01' else 1)"
   never "…and the walls are down again" nft list table inet kawa_asobi
   never "…as is the input wall" test -e /run/udev/rules.d/60-kawa-asobi.rules
   never "…no process of the world is left" pgrep -u "$WHO"
-}
-
-reset_proof() {
-  local s=proof-$$ m=$W/.asobi-proof-marker
-  echo "reset"
-  rm -f "$m"
-  holds "a snapshot"                     /usr/local/sbin/kawa-asobi-root op "snapshot:$s"
-  runuser -u "$WHO" -- touch "$m"
-  holds "the world changed"              test -e "$m"
-  holds "reset to it"                    /usr/local/sbin/kawa-asobi-root op "reset:$s"
-  never "the change is gone"             test -e "$m"
-  holds "still a subvolume, still its own" bash -c 'btrfs subvolume show /home/asobi >/dev/null && [[ $(stat -c %a:%U /home/asobi) == 700:asobi ]]'
-  holds "still its SELinux label"        bash -c '[[ $(stat -c %C /home/asobi) == *user_home_dir_t* ]]'
-  local before; before=$(find "$SNAPS" -mindepth 1 -maxdepth 1 -name 'before-reset-*' -printf '%f\n' | sort | tail -n1)
-  holds "what it replaced was kept ($before)" test -e "$SNAPS/$before/${m##*/}"
-  holds "and a reset back to it"         /usr/local/sbin/kawa-asobi-root op "reset:$before"
-  holds "the change is back"             test -e "$m"
-  rm -f "$m"
-  /usr/local/sbin/kawa-asobi-root op "delete:$s" || no "deleting $s"
-  never "clean cannot be deleted"        /usr/local/sbin/kawa-asobi-root op delete:clean
-  never "a bad name is refused"          /usr/local/sbin/kawa-asobi-root op "reset:../../etc"
-  never "a snapshot that is not there"   /usr/local/sbin/kawa-asobi-root op reset:no-such-one
 }
 
 # The walls belong to the world's own manager. On the template they kept every other user's from starting
@@ -593,7 +570,6 @@ proton_proof() {
 
 case ${1:-} in
   walls) walls ;;
-  reset) reset_proof ;;
   vt)    vt_proof ;;
   cycles) cycles ;;
   vt2)   vt2_proof ;;
@@ -601,8 +577,8 @@ case ${1:-} in
   manager) manager ;;
   windows) windows_proof ;;
   proton) proton_proof ;;
-  all)   walls; reset_proof; manager ;;
-  *) echo "usage: sudo bash tools/asobi-proof.sh walls|reset|vt|vt2|seat|cycles|manager|windows|proton|all" >&2; exit 2 ;;
+  all)   walls; manager ;;
+  *) echo "usage: sudo bash tools/asobi-proof.sh walls|vt|vt2|seat|cycles|manager|windows|proton|all" >&2; exit 2 ;;
 esac
 echo
 if ((fails)); then echo "$fails did not hold"; exit 1; fi

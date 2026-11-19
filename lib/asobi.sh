@@ -67,7 +67,6 @@ asobi_system() {
       -e 's/^Description=ASOBI: the play world/Description=ASOBI: the play world, Bottles in front/' -e 's/^Environment=KAWA_ASOBI_FACE=steam/Environment=KAWA_ASOBI_FACE=bottles/' \
       "$s/kawa-asobi.service" | write_file /etc/systemd/system/kawa-asobi-bottles.service
   write_file /etc/systemd/system/kawa-asobi-watch.service <"$s/kawa-asobi-watch.service"
-  write_file /etc/systemd/system/kawa-asobi-op@.service <"$s/kawa-asobi-op@.service"
   write_file /etc/pam.d/kawa-asobi <"$s/kawa-asobi.pam"
   sed "s/DESK_USER/$TARGET_USER/g" "$s/kawa-asobi.rules" | write_file /etc/polkit-1/rules.d/60-kawa-asobi.rules
   write_file /etc/xkb/rules/kawa-asobi <"$s/xkb-rules"

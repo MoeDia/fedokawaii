@@ -19,7 +19,7 @@ grep -q '^asobi:.*:/home/asobi:/usr/sbin/nologin$' "$W/etc/passwd" && _ok || _no
 for g in wheel sudo; do lacks "$(grep "^$g:" "$W/etc/group")" asobi "asobi in $g"; done
 for v in /home/asobi /home/.asobi/drop /home/.asobi/snapshots/clean; do fk grep -qx "$v" /var/lib/fkh/subvolumes && _ok || _no "no subvolume $v"; done
 u=$(awk -F: '$1 == "asobi" { print $3 }' "$W/etc/passwd")
-for f in kawa-asobi.service kawa-asobi-bottles.service kawa-asobi-watch.service kawa-asobi-op@.service "user@$u.service.d/50-kawa-asobi.conf"; do
+for f in kawa-asobi.service kawa-asobi-bottles.service kawa-asobi-watch.service "user@$u.service.d/50-kawa-asobi.conf"; do
   [[ -s $W/etc/systemd/system/$f ]] && _ok || _no "no $f"
   lacks "$(cat "$W/etc/systemd/system/$f" 2>/dev/null)" ASOBI_UID "$f: the uid not filled in"
 done

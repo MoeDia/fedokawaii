@@ -1,5 +1,5 @@
 // /etc/polkit-1/rules.d/60-kawa-asobi.rules — installed by setup.sh (s_asobi).
-// DESK_USER may enter and close the play world and start its jobs: those units, nothing more.
+// DESK_USER may enter and close the play world its units: those, nothing more.
 // asobi may do nothing an active seat user usually may (no reboot, no disks, no network settings,
 // no packages), but switch the VT back to the desktop, and ask for realtime sound.
 polkit.addRule(function (action, subject) {
@@ -9,7 +9,6 @@ polkit.addRule(function (action, subject) {
     var unit = action.lookup("unit"), verb = action.lookup("verb");
     if ((unit == "kawa-asobi.service" || unit == "kawa-asobi-bottles.service") &&
         (verb == "start" || verb == "stop")) return polkit.Result.YES;
-    if (/^kawa-asobi-op@[a-z]+(:[a-z0-9-]+)?\.service$/.test(unit) && verb == "start") return polkit.Result.YES;
     return polkit.Result.NOT_HANDLED;
   }
   if (subject.user == "asobi") {
