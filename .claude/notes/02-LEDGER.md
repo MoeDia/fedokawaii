@@ -5669,3 +5669,4 @@ r29-note-d04: slice 5 old icon sets (Font Awesome rpms removed live, fc-list sho
 - r29-note-s128 (Thu 19 Nov): docs/s128-keep-table.md (docs/s128-keep-table.md) written by rule from the installed entries; no live change, not shot.
 - r29-note-i04 (19 Nov): i04 closed; light contrast LOOKs (drives, downloads, osd, notes) are faint empty-state words and fills, exempted in measure-shots.py; verified by looking at the drives and osd light shots.
 - r29-note-r01: final13 (9108d71c) green at 14:44 Thu 19 Nov, ISO built, no tag by S178; verified by ~/VM/iso/final/9108d71/green + log. Next row s183 (Firefox).
+- r29-note-s183: policies.json menupanel/bookmarks/home done, layout+theme pending (verified: json parse, static tests via commit)

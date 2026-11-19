@@ -64,12 +64,12 @@
       "uBlock0@raymondhill.net": {
         "installation_mode": "force_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/file/5257481/ublock_origin-1.76.4.xpi",
-        "default_area": "navbar"
+        "default_area": "menupanel"
       },
       "78272b6fa58f4a1abaac99321d503a20@proton.me": {
         "installation_mode": "force_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/file/5203430/proton_pass-1.43.1.xpi",
-        "default_area": "navbar"
+        "default_area": "menupanel"
       }
     },
     "NetworkPrediction": false,
@@ -102,6 +102,8 @@
         "Value": true,
         "Status": "locked"
       }
-    }
+    },
+    "DisplayBookmarksToolbar": "never",
+    "ShowHomeButton": false
   }
 }

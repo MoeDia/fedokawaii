@@ -24,6 +24,9 @@ Proton Pass 1.43.1 (`78272b6fa58f4a1abaac99321d503a20@proton.me`), each pinned b
 | DisableSecurityBypass (certificate, safe browsing) | an invalid certificate or a flagged site cannot be clicked through | a site with a broken certificate does not open |
 | Permissions: notifications and location blocked and locked, autoplay blocks audio and video | no site asks to notify or locate; nothing plays on load (camera and microphone stay askable: Meet needs them) | a site that wants a push or your position cannot get it |
 | Preferences: privacy.globalprivacycontrol.enabled locked on | sites are told not to sell or share data | — |
-| ExtensionSettings: block all, force two | exactly uBlock Origin and Proton Pass, pinned in the toolbar | other add-ons cannot be installed |
+| ExtensionSettings: block all, force two | exactly uBlock Origin and Proton Pass, kept in the extensions button (default_area menupanel, S184) | other add-ons cannot be installed |
+| DisplayBookmarksToolbar never, ShowHomeButton off | fewest toolbar icons (S183); names read at https://mozilla.github.io/policy-templates/ on 19 Nov 2026 | no bookmarks bar, no home button |
 
 Not yet proven (row s117): Widevine video, Meet and Stoat share sound, Arabic text, signed-out Proton Pass.
+
+Toolbar layout (back, forward, reload, address bar, extensions button, menu only): no policy sets it; Firefox View, tab-list and sidebar buttons need `browser.uiCustomization.state` as a default pref in `/etc/firefox/pref/` built from a real profile's state (row s183, next).
