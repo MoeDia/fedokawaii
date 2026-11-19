@@ -13,6 +13,7 @@ from PIL import Image, ImageChops
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIMS = {"power"}     # (lays a shade over the whole screen: its box is not readable from a difference)
 ANCHORED = {"quick", "weather", "drives", "downloads", "record", "quick-sound", "calendar", "notice", "file", "shrink", "osd-volume", "osd-brightness"}   # (hung under the bar or at an edge: not centred)
+TERM_PAD = 12        # (foot.ini pad=12x12; the first glyph's ink may sit a pixel inside its cell, so air counts from the box edge)
 FRAME = 8            # the frame's own band inside the box (rods, hairline, fittings): not ink
 
 
@@ -105,7 +106,14 @@ def main():
                 continue
             w, h = b[2] - b[0], b[3] - b[1]
             if w > im.width * 0.9:
-                continue                       # (a tiled window: the terminal's own checks)
+                if sid.startswith("terminal"):
+                    a = air(im, b)
+                    if a and a[0] != TERM_PAD:
+                        print(f"FAIL {sid} {th}: text starts {a[0]} px from the window's edge, foot's pad is {TERM_PAD}")
+                        bad += 1
+                    elif a:
+                        print(f"{sid} {th}: {w}x{h} at {b[0]},{b[1]} text {a[0]} px from the left edge (pad {TERM_PAD}), {a[2]} from the top")
+                continue                       # (a tiled window: only the terminal's padding)
             off = (b[0] + b[2]) / 2 - im.width / 2
             a = air(im, b)
             notes = []
