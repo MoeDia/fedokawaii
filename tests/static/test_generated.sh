@@ -215,4 +215,21 @@ cp "$REPO/src/dwl/config.h" "$TMP/kb/src/dwl/config.h"
 grep -v '^Super+Q ' "$REPO/configs/home/.config/fedokawaii/keybinds.txt" >"$TMP/kb/configs/home/.config/fedokawaii/keybinds.txt"
 has "$(python3 "$S/keybinds.py" "$TMP/kb")" "config.h binds Super+q, the help sheet never says so"
 
+case_ "Firefox's userChrome.css: each mode's block holds that mode's palette colours, and no other colour"
+out=$(python3 - "$REPO" <<'PY'
+import importlib.util, re, sys, pathlib
+r = pathlib.Path(sys.argv[1])
+s = importlib.util.spec_from_file_location("b", r / "tools/build-themes.py"); b = importlib.util.module_from_spec(s); s.loader.exec_module(b)
+css = (r / "configs/home/.config/fedokawaii/firefox/userChrome.css").read_text()
+for m in ("light", "dark"):
+    blk = re.search(r"prefers-color-scheme: %s\) \{(.*?)\n\}" % m, css, re.S).group(1)
+    got = set(re.findall(r"#([0-9a-f]{6})", blk)); allow = set(b.P[m].values())
+    for c in sorted(got - allow): print(f"{m}: #{c} is not in the {m} palette")
+    for k in ("ground", "surface", "text", "accent"):
+        if b.P[m][k] not in got: print(f"{m}: the palette's {k} is missing")
+PY
+)
+while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
+eq "$out" ""
+
 done_

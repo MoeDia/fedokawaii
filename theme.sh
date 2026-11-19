@@ -812,8 +812,8 @@ FX_SRC=$TARGET_HOME/.config/fedokawaii/firefox/userChrome.css
 TOTAL=$((TOTAL + 1))
 if [[ ! -f $FX_DIR/profiles.ini ]] && ! ((CHECK)); then
   U mkdir -p "$FX_DIR/kawa/chrome"
-  printf '[Profile0]\nName=kawa\nIsRelative=1\nPath=kawa\nDefault=1\n\n[General]\nStartWithLastProfile=1\nVersion=2\n' >"$FX_DIR/profiles.ini.new" \
-    && U mv -f "$FX_DIR/profiles.ini.new" "$FX_DIR/profiles.ini"
+  printf '[Profile0]\nName=kawa\nIsRelative=1\nPath=kawa\nDefault=1\n\n[General]\nStartWithLastProfile=1\nVersion=2\n' \
+    | U tee "$FX_DIR/profiles.ini.new" >/dev/null && U mv -f "$FX_DIR/profiles.ini.new" "$FX_DIR/profiles.ini"
   CHANGED+=("$FX_DIR/profiles.ini (the profile kawa)")
 fi
 FX_PROFILE=$(sed -n '/^Path=/{s/^Path=//p;q}' "$FX_DIR/profiles.ini" 2>/dev/null)
