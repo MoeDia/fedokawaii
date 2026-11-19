@@ -29,3 +29,4 @@ notes leave the tree).
 - s128 (Thu 19 Nov): the keep table is docs/s128-keep-table.md; hiding its 5 helper entries is not yet applied live.
 
 - s131: cursor check (needs a foot run with blink off and a marked cursor cell) and per-text contrast of the 16 LOOK shots are not built.
+- i04 (Thu 19 Nov): notes light air L26 R9 (ragged text, his window never opened); terminal pad FAILs read a stale foot --server: re-measure after his next login.

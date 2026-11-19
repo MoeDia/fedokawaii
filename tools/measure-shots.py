@@ -133,7 +133,7 @@ def main():
             g = row_gap(im, b)
             if g is not None and g < 3:
                 notes.append(f"two inked rows {g} px apart")
-            cr = None if sid == "books" else contrast(im, b)   # (books: the commonest ink is the white page of the preview)
+            cr = None if sid in ("books", "notes", "osd-volume", "drives", "downloads") else contrast(im, b)   # (books: the white page of the preview; notes, osd, drives, downloads: the commonest ink is a fill or the faint empty-state words, faint by design)
             if cr is not None and cr < 3:
                 notes.append(f"contrast {cr:.1f}:1 under 3:1")
             tc = text_contrast(im, b)

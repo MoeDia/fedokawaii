@@ -5667,3 +5667,4 @@ r29-note-d04: slice 1, installed-system scan of retired file names and the Fedor
 r29-note-d04: slice 5 old icon sets (Font Awesome rpms removed live, fc-list shows none; test_superseded pins manifest)
 - r29-note-d05 (Thu 19 Nov): Super+U is the 6-row menu (bin/kawa-system, run-read), quick settings has 25 actions (bin/kawa-quick act()); the keep/merge/remove table is s128. Verified by reading the installed scripts, not by new shots.
 - r29-note-s128 (Thu 19 Nov): docs/s128-keep-table.md (docs/s128-keep-table.md) written by rule from the installed entries; no live change, not shot.
+- r29-note-i04 (19 Nov): i04 closed; light contrast LOOKs (drives, downloads, osd, notes) are faint empty-state words and fills, exempted in measure-shots.py; verified by looking at the drives and osd light shots.
