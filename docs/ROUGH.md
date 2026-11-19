@@ -27,3 +27,5 @@ notes leave the tree).
 - d1c (Wed 18 Nov): measured by palette arithmetic on the kanji grounds (edges 4.2-13.2:1, fills 1.07-1.09 by design); other wallpapers unmeasured, in ROUGH.md.
 - d03 leftovers: urgent state, login/boot/splash/installer shots (need the ISO VM, r01).
 - s128 (Thu 19 Nov): the keep table is docs/s128-keep-table.md; hiding its 5 helper entries is not yet applied live.
+
+- s131: cursor check (needs a foot run with blink off and a marked cursor cell) and per-text contrast of the 16 LOOK shots are not built.
