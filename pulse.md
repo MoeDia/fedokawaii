@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 11:20 Dubai
+# Round 29 pulse, Thu 19 Nov 11:25 Dubai
 
 Plan: 95 done, 1 now, 1 running, 43 todo
 
@@ -137,6 +137,7 @@ Plan: 95 done, 1 now, 1 running, 43 todo
 ## Last commits
 
 ```
+9935f1ff Thu 11:22 r29: r01 proof rerun on 778ad333 (codeberg back)
 778ad333 Thu 11:02 r29: i04 closed, light contrast LOOKs exempted (faint by design), leftovers in ROUGH, next row r01
 361b8050 Thu 10:42 r29: i04 asobi fixed, measure tolerates the designed cursor-band air, clip empty state and books preview exempt
 b603d611 Thu 10:22 r29: i04 asobi window 10 rows (bottom air), clip air is the empty history
@@ -151,7 +152,6 @@ e8e613a7 Thu 07:41 r29: t04 the asobi row of status reads its state from KAWA_AS
 367461b4 Thu 07:20 r29: s131 cursor check not buildable from shots; row noted, next row now
 e42e8cec Thu 06:59 r29: s131 measure-shots checks the terminal's padding against foot's pad
 4e9914c4 Thu 06:39 r29: s131 measure-shots prints LOOK lines for the lowest ink contrast per surface
-0788e5f8 Thu 06:19 r29: s131 measure-shots flags two inked rows 2 px apart
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
