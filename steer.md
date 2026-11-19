@@ -2234,3 +2234,28 @@ Owner, Thu 19 Nov 14:24, after many rounds on the lock: "yes the lockscreen now 
    - Lock, screensaver and login all use this. Built in gtklock + kawa-lockmod + kawa-saver; proven in a nested session, never his lock.
 2. **Caps Lock on the bar** (S172 put the layout on the bar only for 2 s on a change; this replaces that): the layout is shown always, just left of the arrow, 16 px from it, in faint. **Lower case (`us`, `ar`) while Caps Lock is off, capitals (`US`, `AR`) in ink while it is on.** It changes the moment the key is pressed. The bar face has no small letters yet: draw them in the same 3 x 5 grid, 2x, sitting on the baseline: `a .##/#.#/.##` (rows 2 to 4), `r ##./#../#..`, `s .##/.#./##.`, `u #.#/#.#/###`, and the others the same way when needed. A test covers both states.
 3. Both before the other rows (S178.3), after the Firefox work in hand.
+
+## S186
+Owner, Thu 19 Nov 14:34, his own findings on his PC (quoted in short):
+
+1. **Lights, on and off** ("super solid and simple… no transition, high performance, quick response"):
+   - **On:** everything full colour at once: the cooler's display showing the CPU temperature, the keyboard fully lit.
+   - **Off:** everything dark at once. Today the cooler's display stays on "99" and does not go off, and the keyboard lags (its right side stays lit for about a second, then goes). Both are bugs.
+   - No fade, no sweep, no transition, either way. One command per device sent together; the keyboard's whole frame written in one go, not key by key; the cooler's display sent its "off" (find how its protocol blanks it; if it has none, show nothing rather than 99).
+   - A test that toggles ten times and checks every device's state after each, and a timing: on and off each under 150 ms to the last device. Only his eyes can confirm the cooler: say so on the pulse when it is ready to look at.
+2. **Quick settings: spacing and alignment** ("super shit… symmetry, comfortable spacing, reasonable spacing from the border"): measure it from a live shot and fix it.
+   - Equal padding on all four sides inside the frame: 20 px from the border to the band.
+   - Rows on one pitch (24).
+   - The pointer, signs, labels and controls on fixed columns, the controls' right edge exactly mirroring the sign's left edge.
+   - Pips and switches centred on the label's height.
+   - Groups 8 apart.
+   - The "more" page identical in its geometry.
+   - Before and after shots, 4x crops, the measuring script's numbers.
+3. **Firefox against the window border:** its tab strip, toolbar and page must sit cleanly inside our decorated border: no gap or double line at the edge, the same inner margin as a terminal's on the sides and top, the gold corners not covering any of its content, its own corner radius off where it meets our border. Check it at 4x in both themes.
+4. **Learning, chess and typing: fewer visuals, better spacing.**
+   - Remove the "circle where you put your answer and press to show it": answer by typing (or moving the piece), Enter checks, the answer shows inline as one line.
+   - The chessboard's surround becomes plain and quiet: the window's ground, no pattern, no frame art, no glow. Only the board, its coordinates in faint, and one line of text under it.
+   - Typing: just the text to type and the cursor, the stats on one faint line.
+   - In both, all spacing on the 8 px grid, the same padding as the menus.
+5. **Small things:** carry on refining them as the checks of S178.3 find them.
+6. Order: after S185's lock and Caps Lock, before the remaining rows of S178.3. Lights first among these (it is a bug he hits every day).
