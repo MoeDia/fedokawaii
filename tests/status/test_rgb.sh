@@ -262,6 +262,18 @@ eq "$(cat "$M/var/lib/kawa-rgb/card")" f00014 "the card's memory back"
 K toggle; eq "$(K state)" off; K toggle; eq "$(K state)" on; stop
 lacks "$(cat "$M/out")" "kawa-rgb: card"
 
+case_ "ten toggles in a row: every off is in the trace within 150 ms, every on is full light in one step (S186)"
+machine; start; secs 2.5
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  K off; t0=$(date +%s%N); n=0
+  until [[ $(now_of keyboard) == 0,0,0 && $(now_of motherboard) == 0,0,0 && $(now_of card) == 0,0,0 ]]; do /bin/sleep 0.01; n=$((n + 1)); ((n < 100)) || break; done
+  ms=$((($(date +%s%N) - t0) / 1000000)); ((ms <= 150)) && _ok || _no "toggle $i: off after $ms ms"
+  K on; t0=$(date +%s%N); n=0
+  until [[ $(now_of keyboard) == 255,0,0 && $(now_of motherboard) == 200,10,0 && $(now_of card) == 240,0,20 ]]; do /bin/sleep 0.01; n=$((n + 1)); ((n < 100)) || break; done
+  ms=$((($(date +%s%N) - t0) / 1000000)); ((ms <= 150)) && _ok || _no "toggle $i: on after $ms ms"
+done
+stop
+
 case_ "a boot with the switch off (r28-f05): no light, no digit, through everything that lights them"
 machine; K off; blocks "$M/dev/hidraw1" 1 255 0 0; start; secs 2.5
 ex=$(python3 -I -c 'import sys
