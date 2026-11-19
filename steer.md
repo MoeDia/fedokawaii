@@ -2206,3 +2206,11 @@ Owner, Wed 18 Nov 16:53: "ditch the freesync toggle in the quick settings just d
 1. **The FreeSync toggle leaves quick settings** (both pages) and nothing replaces it. The default: variable refresh on for a full-screen window on a display that supports it, off on the desktop (no flicker in menus and terminals). If dwl cannot do per-window, pick whichever of always-on or always-off shows no flicker on his monitor in a scripted check, and say which in one line. Its code, test and docs follow.
 2. **Fable: none from now** except the one read-only design review before the tag (S174.1), and that only if the week's limit allows; otherwise skip it. Sonnet and Haiku do everything; Opus only after two Sonnet failures on the same thing.
 3. **Quicker:** one row a sitting, the smallest change that works, tests for what was touched (the whole suite only as the background unit), no re-reading of history, no long write-ups: one line a row in the plan. Rough goes to `docs/ROUGH.md` and on.
+
+## S183
+Owner, Thu 19 Nov 14:06: "for firefox keep the default design original just minimize the icons and stuff as much as possible and match the colors perfectly the theme in both modes even keep the original font."
+
+1. **Firefox keeps its own layout, shapes and font.** No custom tab or toolbar redesign (no userChrome restyling of shapes).
+2. **Fewest icons:** the toolbar holds back, forward, reload, the address bar, uBlock Origin, Proton Pass and the menu; everything else (Firefox View, the account button, the extensions puzzle, Pocket, the sidebar button, the bookmarks toolbar, the "list all tabs" button) is removed through the policy and the default toolbar layout, not hidden by CSS.
+3. **Colours from the theme, both modes:** a Firefox theme (a static manifest built from the palette, switched with the system theme) where the frame, the tab strip, the selected tab, the toolbar, the address field, the popups and the sidebar take the windows' ground, the inset, the band, the ink, the faint and the accent of the dark and the light palette. When the palette changes the theme is rebuilt from it; a test compares them.
+4. The lock screen is being redesigned again with him; do not touch it until a block says so.
