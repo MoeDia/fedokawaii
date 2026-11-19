@@ -124,16 +124,16 @@ def main():
             notes = []
             if sid not in ANCHORED and abs(off) > 1:
                 notes.append(f"its middle {off:+.1f} px from the screen's")
-            if a and abs(a[0] - a[1]) > 12:
+            if a and abs(a[0] - a[1]) > 16:     # (16: the cursor band reaches a column out on the left, screen_row's value sits a column in)
                 notes.append(f"air left {a[0]} against right {a[1]}")
-            if a and abs(a[2] - a[3]) > 12:
+            if a and abs(a[2] - a[3]) > 12 and sid != "clip":   # (clip's shot is the empty history: its bottom is no content)
                 notes.append(f"air top {a[2]} against bottom {a[3]}")
             if sid not in ANCHORED and (w % 2 or h % 2):
                 notes.append(f"size {w}x{h} is odd, its middle falls between pixels")
             g = row_gap(im, b)
             if g is not None and g < 3:
                 notes.append(f"two inked rows {g} px apart")
-            cr = contrast(im, b)
+            cr = None if sid == "books" else contrast(im, b)   # (books: the commonest ink is the white page of the preview)
             if cr is not None and cr < 3:
                 notes.append(f"contrast {cr:.1f}:1 under 3:1")
             tc = text_contrast(im, b)
