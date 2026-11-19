@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Thu 19 Nov 15:45 Dubai
+# Round 29 pulse, Thu 19 Nov 15:50 Dubai
 
 Plan: 96 done, 1 now, 1 running, 43 todo
 
@@ -138,6 +138,7 @@ Plan: 96 done, 1 now, 1 running, 43 todo
 ## Last commits
 
 ```
+1f17000b Thu 15:47 r29: s183 Firefox colours from the palette (userChrome, both modes), profile and link in theme.sh
 f6af0173 Thu 15:15 r29: s183 Firefox policy: extensions inside the extensions button, no bookmarks bar, no home button
 72ee0ddf Thu 14:54 r29: r01 final13 green (no tag, S178), next row s183 Firefox
 3255fb3f Thu 14:34 r29: r01 note, final13 in phase 3, S185 read
@@ -152,7 +153,6 @@ cb251a25 Thu 12:04 r29: r01 final11 started
 d7d24823 Thu 11:42 r29: r01 note, final10 rehearsal still in phase 3
 9935f1ff Thu 11:22 r29: r01 proof rerun on 778ad333 (codeberg back)
 778ad333 Thu 11:02 r29: i04 closed, light contrast LOOKs exempted (faint by design), leftovers in ROUGH, next row r01
-361b8050 Thu 10:42 r29: i04 asobi fixed, measure tolerates the designed cursor-band air, clip empty state and books preview exempt
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
