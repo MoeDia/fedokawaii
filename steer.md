@@ -2259,3 +2259,8 @@ Owner, Thu 19 Nov 14:34, his own findings on his PC (quoted in short):
    - In both, all spacing on the 8 px grid, the same padding as the menus.
 5. **Small things:** carry on refining them as the checks of S178.3 find them.
 6. Order: after S185's lock and Caps Lock, before the remaining rows of S178.3. Lights first among these (it is a bug he hits every day).
+
+## S187
+Owner, Thu 19 Nov 14:37: "for the spacing of the terminal fetch the color block palette is not aligned and spaced right".
+
+Fetch's row of colour squares sits on the terminal's cells like everything else in fetch (bar-and-fetch.md, "Fetch"): it starts exactly in the facts' column (17); each square is one cell wide and the full height of the character box minus the same top and bottom inset; squares are two cells apart with the gap one cell, so the row's pitch is even; the row is level with the penguin's feet (row 9) and its last square ends on a whole cell. Check it at 4x in both themes and at two terminal widths, with a test that measures the square edges from a capture. With S186's spacing work.
