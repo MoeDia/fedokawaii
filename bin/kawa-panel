@@ -147,13 +147,16 @@ FACE = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789
 NARROW = {"!": 2, '"': 4, "'": 2, "(": 4, ")": 4, ",": 3, ".": 2, ":": 2, "°": 5}
 UI_COL, UI_LINE = 7, 14              # Sumi UI's column and em (the fallback's)
 SIGNS = range(0xFEF00, 0xFF000)      # the face's own signs (art/icons-bar.txt's own names: icons.sh's ICON_SIGN_*)
-# ── the family (v9-spec 4, S171: quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no
-# rule; rows 24 apart, the selected one a band 21 tall from x 16 to the box's width less 17; the one pointer
-# centred on x 24, a row's sign on x 40, its label from x 56, its control ending 24 px from the box's right;
-# groups 8 px apart; 20 px of the panel above the first row and under the last
-FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 16, 20, 21, 8
-FAM_BAND_W = FAM_W - 17 - FAM_X      # 223
-FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = 24, 40, 56, FAM_W - 24
+# ── the family (v9-spec 4, S171, S186.2: quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no
+# rule, in the scroll's mount (dwl's rods: 9 px of the box's top and of its foot are rod and shadow; the hairline
+# 1 px either side); the rows' band 20 px from the mount's edge on all four sides (x 21 to 235, 214 wide); rows 24
+# apart, the selected one a band 21 tall; the one pointer centred 8 px in the band, a row's sign 20 px in (its
+# 9 px ink), its label 40 in, its control ending 20 px before the band's right end — the sign's mirror; groups 8 apart
+FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 21, 20, 21, 8
+MOUNT_T, MOUNT_B = 9, 9              # the rods' cover of the box's top and foot (measured from a live shot, S186)
+FAM_TOP, FAM_FOOT = MOUNT_T + FAM_PAD, FAM_PAD + MOUNT_B   # the first band's y; the foot below the last band
+FAM_BAND_W = FAM_W - 2 * FAM_X       # 214: from x 21 to 235, the same air (20 beyond the hairline) either side
+FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = FAM_X + 8, FAM_X + 24, FAM_X + 40, FAM_X + FAM_BAND_W - 20
 PIPS, PIP_W, PIP_H, PIP_PITCH = 12, 3, 9, 5     # a level: 12 pips 3 × 9, 5 px apart; an empty one a dot
 SWITCH_W, SWITCH_H, KNOB = 18, 9, 5             # a switch: an 18 × 9 outline, its 5 × 5 knob right (on) or left (off)
 MORE = [False]                       # quick settings shows its second page (the row "more")
@@ -1023,7 +1026,7 @@ def layout_family(m):
     8 px between two groups, 20 px of the panel above the first row and under the last. A row: its sign (a
     character of the face's own), its name, its words (quiet, at its right end), its own key; a seventh field:
     what it says in its name's place at the first press — it asks a second (restart, shut down)."""
-    y, items, r, gap = FAM_PAD, [], 0, False
+    y, items, r, gap = FAM_TOP, [], 0, False
     for i, kind, f in m.lines:
         if kind == "blank":
             gap = bool(items)
@@ -1034,7 +1037,7 @@ def layout_family(m):
                               value=fld(f, 3), accel=fld(f, 4), confirm=fld(f, 5), lit=kind == "on"))
             y += ROW
             r += 1
-    return Layout(items, (FAM_X, FAM_PAD), [], (FAM_W, y - (ROW - FAM_H) + FAM_PAD), [], [], [])
+    return Layout(items, (FAM_X, FAM_TOP), [], (FAM_W, y - (ROW - FAM_H) + FAM_FOOT), [], [], [])
 
 
 def layout_menu(m):
@@ -1286,14 +1289,14 @@ def more_groups(s):
 def layout_quick(s):
     """Quick settings in the family (v9-spec 4): rows 24 apart in groups 8 px apart, 20 px of the panel above
     and under them; the first page, or — after "more" — the second."""
-    y, items, r = FAM_PAD, [], 0
+    y, items, r = FAM_TOP, [], 0
     for group in (more_groups(s) if MORE[0] else quick_groups(s)):
         for key, kind, sign, name, kw in group:
             items.append(Item(key, kind, FAM_X, y, FAM_BAND_W, FAM_H, r, fam=True, glyph=sign, name=name, **kw))
             y += ROW
             r += 1
         y += FAM_GROUP
-    return Layout(items, (FAM_X, FAM_PAD), [], (FAM_W, y - FAM_GROUP - (ROW - FAM_H) + FAM_PAD), [], [], [])
+    return Layout(items, (FAM_X, FAM_TOP), [], (FAM_W, y - FAM_GROUP - (ROW - FAM_H) + FAM_FOOT), [], [], [])
 
 
 def layout_sound(s):
@@ -1445,7 +1448,7 @@ def layout_launcher(m):
     """The launcher in the family (v9-spec 4, S171): the search inset on top — a row's band, 21 tall, a 1 px
     rule under it — then 8 px, then what it finds, rows 24 apart, eight at most (more scroll); 20 px of the
     panel above the inset and under the last row. Its size kept while typing."""
-    y = FAM_PAD
+    y = FAM_TOP
     marks = [("finput", FAM_X, y, FAM_BAND_W, FAM_H, m.query)]
     y += FAM_H + 1 + FAM_GROUP
     top = y
@@ -1464,7 +1467,7 @@ def layout_launcher(m):
         y += ROW
     height = y - top
     view_h = max(1, min(LAUNCH_ROWS, len(rows))) * ROW
-    lay = Layout(items, (FAM_X, FAM_PAD), [], (FAM_W, top + view_h - (ROW - FAM_H) + FAM_PAD), [],
+    lay = Layout(items, (FAM_X, FAM_TOP), [], (FAM_W, top + view_h - (ROW - FAM_H) + FAM_FOOT), [],
                  [], marks, (top, view_h, max(height, view_h)) if height > view_h else (top, view_h, view_h))
     lay.fixed = True                         # (its size kept while typing: never trimmed to its ink)
     return lay

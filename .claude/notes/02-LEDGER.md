@@ -5676,3 +5676,4 @@ r29-note-s183 (Thu 19 16:4x): DONE. Firefox layout (policy + default toolbar) an
 - r29-note-s185b (Thu 19 Nov 17:50): tools/build-lock4.py writes the LOCK4 ground, box, flower, caret; verified by pixel diff against design/lock/LOCK4-{dark,light}.png (identical but the flower sample strip). Engine and install still to do.
 - r29-note-s185: lock LOCK4 proven headless with the real gtklock + lockmod, both moods (sheets of lock-tanuki-proof.sh: box, flowers, shake, roll-up); apply and live shot pending.
 r29-note-s185: lock LOCK4 + Caps Lock bar: committed, applied 19 Nov (snapshot 483, rc 0); lock proven headless both moods (tools/lock-tanuki-proof.sh), Caps on bar shot live light; his lock never touched.
+r29-note-s186-qs: quick settings' spacing (S186.2) — family band 20 px from the scroll mount on all sides, controls mirror the signs; verified on the live desktop by a 4x grim crop and pixel measurement (light), test_panel 839/0.

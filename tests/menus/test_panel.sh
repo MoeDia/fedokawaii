@@ -117,9 +117,9 @@ eq "$(py 'fresh(); print([i.row for i in p.items] == list(range(len(p.items))))'
 eq "$(py 'print(*[[[r[0] for r in g] for g in kp.quick_groups(kp.parse_state(st))] for st in (STATE, NO_BT)])')" \
   "[['brightness', 'sound'], ['network', 'bluetooth', 'night', 'dnd'], ['more']] [['brightness', 'sound'], ['network', 'night', 'dnd'], ['more']]" "quick_groups: the three groups, each row (key, kind, sign, name, the rest)"
 eq "$(py 'print({len(r) for st in (STATE, NO_BT) for g in kp.quick_groups(kp.parse_state(st)) + kp.more_groups(kp.parse_state(st)) for r in g})')" "{5}"
-eq "$(py 'fresh(""); i = p.item("network"); print(len(p.items), i.name, i.glyph, i.value, i.absent, repr(p.item("brightness").value), p.size)')" "6 network sign_globe_bar offline True '' (256, 197)" \
+eq "$(py 'fresh(""); i = p.item("network"); print(len(p.items), i.name, i.glyph, i.value, i.absent, repr(p.item("brightness").value), p.size)')" "6 network sign_globe_bar offline True '' (256, 215)" \
   "a state with nothing in it (kawa-quick failed at the first read): the rows as they would be, no adapter, offline"
-eq "$(py 'u = UI(); p = kp.Panel(u); print(len(p.items), p.size, p.item("night").seal, [p.item(k).on for k in ("night", "network", "dnd")])')" "6 (256, 197) False [False, False, False]" \
+eq "$(py 'u = UI(); p = kp.Panel(u); print(len(p.items), p.size, p.item("night").seal, [p.item(k).on for k in ("night", "network", "dnd")])')" "6 (256, 215) False [False, False, False]" \
   "before any read: the same rows, nothing on, drawn at once; the read redraws them"
 eq "$(py 'fresh(); p.request(); u.drawn.clear(); u.answer(STATE); print(u.drawn, p.item("night").on)')" "['all'] True"
 case_ "the second page (more): the way back first, then what the first no longer lists, in quick_rows' sections — screen (theme, screensaver, wallpaper), connect (devices while bluetooth is on, drives, backup), power (screen off); share sound and the lights once kawa-quick reports them"
@@ -131,10 +131,10 @@ eq "$(py 'print([[r[0] for r in g] for g in kp.more_groups(kp.parse_state(STATE)
 eq "$(py 'paged(); print({i.kind for i in p.items}, [i.row for i in p.items] == list(range(len(p.items))), p.items[0].name, p.items[0].glyph)')" "{'row'} True back sign_undo_bar" "rows all; the first the way back, under the same key"
 case_ "more turns the page and back in the same panel (no close, no new window): the cursor gone, the whole panel drawn again; a state read keeps the page; every open starts on the first"
 eq "$(py 'opened("quick", STATE); p.focus = "more"; p.key("Return"); print(kp.MORE[0], p.items[0].name, p.focus, p.visible, u.calls, u.drawn)')" "True back None True ['redraw'] ['all']"
-eq "$(py 'paged(); p.focus = "more"; p.key("Return"); print(kp.MORE[0], " ".join(i.key for i in p.items), p.size, p.focus, p.visible, u.calls)')" "False $P1_ALL (256, 221) None True ['redraw']" "back: the first page as it was"
+eq "$(py 'paged(); p.focus = "more"; p.key("Return"); print(kp.MORE[0], " ".join(i.key for i in p.items), p.size, p.focus, p.visible, u.calls)')" "False $P1_ALL (256, 239) None True ['redraw']" "back: the first page as it was"
 eq "$(py 'paged(); p.refresh(); u.answer(BT_OFF); print(kp.MORE[0], " ".join(i.key for i in p.items))')" "True $P2_NO_DEV" "a state read on the second page: still the second, its rows as the machine says"
 eq "$(py 'paged(); p.activate("saver"); u.answer(); u.answer(STATE + "saver\t15 min\n"); print(kp.MORE[0], p.item("saver").seal)')" "True True" "a switch done there: the page stays"
-eq "$(py 'paged(); p.key("Escape"); u.t += 1; p.request(); print(kp.MORE[0], p.items[0].key, p.size)')" "False brightness (256, 221)" "closed on the second page, opened again: the first"
+eq "$(py 'paged(); p.key("Escape"); u.t += 1; p.request(); print(kp.MORE[0], p.items[0].key, p.size)')" "False brightness (256, 239)" "closed on the second page, opened again: the first"
 eq "$(py 'paged(); p.request("sound"); u.t += 1; p.request(); print(kp.MORE[0], p.items[0].key)')" "False brightness" "another panel between: the same"
 eq "$(py 'opened("quick", STATE); p.press(*mid("more")); print(kp.MORE[0], p.hot, p.focus)')" "True backup backup" "a click on it: the page turns under the pointer — what stands there now is hot, the cursor on it"
 case_ "quick_rows (it feeds the second page): the rows after the levels in their sections, each section (its label, its rows), each row (key, picture, name, value, on, seal, keys) — screen five, connect five (three without an adapter, four with it off), capture three, power two; sound and the lights once kawa-quick reports them"
@@ -166,38 +166,38 @@ done
 eq "$(py 'print(*sorted({r[6] for _, g in kp.quick_rows(kp.parse_state(STATE)) for r in g if len(r[6]) > 1}))')" "Print Super+Shift+E Super+Shift+R Super+Shift+W Super+Shift+X Super+W" "(every chord quick_rows names: looked up above)"
 case_ "the grid (v9-spec 4, S171): every row 223 × 21 from x 16 (its band: to the box's width less 17), 24 apart, a group 8 further; 20 px of the panel above the first row and under the last; no heading, no label, no rule — the pointer on x 24, a sign on x 40, the label from x 56, the controls' end on x 232"
 eq "$(py 'fresh(); print(" ".join(f"{i.key}:{i.x},{i.y},{i.w},{i.h}" for i in p.items))')" \
-  "brightness:16,20,223,21 sound:16,44,223,21 network:16,76,223,21 bluetooth:16,100,223,21 night:16,124,223,21 dnd:16,148,223,21 more:16,180,223,21"
+  "brightness:21,29,214,21 sound:21,53,214,21 network:21,85,214,21 bluetooth:21,109,214,21 night:21,133,214,21 dnd:21,157,214,21 more:21,189,214,21"
 eq "$(py 'fresh(NO_BT); print(" ".join(f"{i.key}:{i.x},{i.y},{i.w},{i.h}" for i in p.items))')" \
-  "brightness:16,20,223,21 sound:16,44,223,21 network:16,76,223,21 night:16,100,223,21 dnd:16,124,223,21 more:16,156,223,21" "no adapter: the rows under it a row up"
+  "brightness:21,29,214,21 sound:21,53,214,21 network:21,85,214,21 night:21,109,214,21 dnd:21,133,214,21 more:21,165,214,21" "no adapter: the rows under it a row up"
 eq "$(py 'paged(); print(" ".join(f"{i.key}:{i.x},{i.y},{i.w},{i.h}" for i in p.items))')" \
-  "more:16,20,223,21 theme:16,52,223,21 saver:16,76,223,21 wallpaper:16,100,223,21 devices:16,132,223,21 drives:16,156,223,21 backup:16,180,223,21 screenoff:16,212,223,21" "the second page: the same grid"
-eq "$(py 'paged(NO_BT); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:20 theme:52 saver:76 wallpaper:100 drives:132 backup:156 screenoff:188"
-eq "$(py 'paged(STATE + "rgb\ton\nsharesound\toff\n"); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:20 theme:52 saver:76 wallpaper:100 sharesound:132 devices:164 drives:188 backup:212 rgb:244 screenoff:268" "five groups"
-eq "$(py 'fresh(); a = {(i.x, i.w, i.h, i.fam) for i in p.items}; paged(); print(a, {(i.x, i.w, i.h, i.fam) for i in p.items})')" "{(16, 223, 21, True)} {(16, 223, 21, True)}" "every row alike but its y, the levels too"
+  "more:21,29,214,21 theme:21,61,214,21 saver:21,85,214,21 wallpaper:21,109,214,21 devices:21,141,214,21 drives:21,165,214,21 backup:21,189,214,21 screenoff:21,221,214,21" "the second page: the same grid"
+eq "$(py 'paged(NO_BT); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:29 theme:61 saver:85 wallpaper:109 drives:141 backup:165 screenoff:197"
+eq "$(py 'paged(STATE + "rgb\ton\nsharesound\toff\n"); print(" ".join(f"{i.key}:{i.y}" for i in p.items))')" "more:29 theme:61 saver:85 wallpaper:109 sharesound:141 devices:173 drives:197 backup:221 rgb:253 screenoff:277" "five groups"
+eq "$(py 'fresh(); a = {(i.x, i.w, i.h, i.fam) for i in p.items}; paged(); print(a, {(i.x, i.w, i.h, i.fam) for i in p.items})')" "{(21, 214, 21, True)} {(21, 214, 21, True)}" "every row alike but its y, the levels too"
 eq "$(py 'fresh(); ys = [i.y for i in p.items]; a = [b - a for a, b in zip(ys, ys[1:])]; paged(); ys = [i.y for i in p.items]; print(a, [b - a for a, b in zip(ys, ys[1:])])')" "[24, 32, 24, 24, 24, 32] [32, 24, 24, 32, 24, 24, 32]" "a row 24; a group starts 8 further down"
-eq "$(py 'print(kp.FAM_W, kp.FAM_X, kp.FAM_PAD, kp.FAM_H, kp.FAM_GROUP, kp.FAM_BAND_W, kp.FAM_X + kp.FAM_BAND_W == kp.FAM_W - 17, kp.FAM_POINTER, kp.FAM_SIGN, kp.FAM_LABEL, kp.FAM_END, kp.FAM_W - kp.FAM_END)')" "256 16 20 21 8 223 True 24 40 56 232 24" \
-  "the box 256; the band from x 16, 223 wide: to the width less 17; 20 of pad; a row 21 tall; groups 8 apart; the pointer, the sign, the label, the controls' end 24 from the right"
+eq "$(py 'print(kp.FAM_W, kp.FAM_X, kp.FAM_PAD, kp.FAM_H, kp.FAM_GROUP, kp.FAM_BAND_W, kp.FAM_X + kp.FAM_BAND_W == kp.FAM_W - 21, kp.FAM_POINTER, kp.FAM_SIGN, kp.FAM_LABEL, kp.FAM_END, kp.FAM_W - kp.FAM_END)')" "256 21 20 21 8 214 True 29 45 61 215 41" \
+  "the box 256; the band from x 21, 214 wide: 20 beyond the hairline either side; 20 of pad; a row 21 tall; groups 8 apart; the pointer 8, the sign 24, the label 40 in the band, the controls' end 20 before its right end"
 eq "$(py 'print((kp.FAM_H - 9) // 2, kp.FAM_H - 9 - (kp.FAM_H - 9) // 2, kp.ROW - kp.FAM_H)')" "6 6 3" "a row: 6 px, the 9 px label, 6 px; 3 px of air to the next"
-eq "$(py 'fresh(); a = (p.head, p.heads, p.rules, p.nones, p.marks, p.view); paged(); print(*a, a == (p.head, p.heads, p.rules, p.nones, p.marks, p.view))')" "(16, 20) [] [] [] [] None True" "no heading, no label, no rule: nothing is drawn but the items"
+eq "$(py 'fresh(); a = (p.head, p.heads, p.rules, p.nones, p.marks, p.view); paged(); print(*a, a == (p.head, p.heads, p.rules, p.nones, p.marks, p.view))')" "(21, 29) [] [] [] [] None True" "no heading, no label, no rule: nothing is drawn but the items"
 case_ "one pixel, one item: no two places overlap — a click means one thing — and each lies inside the box: 16 px from its left, 17 from its right, 20 from its foot, on both pages, with and without the adapter"
 eq "$(py 'out = []
 for st in (STATE, BT_OFF, NO_BT):
     for page in (fresh, paged):
         page(st); its = sorted(p.items, key=lambda i: i.y); w, h = p.size
         out.append((all(a.y + a.h <= b.y for a, b in zip(its, its[1:])), min(i.x for i in p.items), w - max(i.x + i.w for i in p.items), h - max(i.y + i.h for i in p.items)))
-print(set(out), len(out))')" "{(True, 16, 17, 20)} 6"
+print(set(out), len(out))')" "{(True, 21, 21, 29)} 6"
 case_ "the size: the family's box, 256 wide, as tall as its rows — 20 px, a row every 24 (the last 21), 8 more between two groups, 20 px: the first page 20 + 7 × 24 + 2 × 8 − 3 + 20 = 221 (197 without an adapter), the second 20 + 8 × 24 + 3 × 8 − 3 + 20 = 253 (229 without the devices row)"
-eq "$(py 'fresh(); print(*p.size)')" "256 221"
-eq "$(py 'fresh(BT_OFF); print(*p.size)')" "256 221"
-eq "$(py 'fresh(NO_BT); print(*p.size)')" "256 197"
-eq "$(py 'paged(); print(*p.size)')" "256 253"
-eq "$(py 'paged(BT_OFF); print(*p.size)')" "256 229"
-eq "$(py 'paged(NO_BT); print(*p.size)')" "256 229"
+eq "$(py 'fresh(); print(*p.size)')" "256 239"
+eq "$(py 'fresh(BT_OFF); print(*p.size)')" "256 239"
+eq "$(py 'fresh(NO_BT); print(*p.size)')" "256 215"
+eq "$(py 'paged(); print(*p.size)')" "256 271"
+eq "$(py 'paged(BT_OFF); print(*p.size)')" "256 247"
+eq "$(py 'paged(NO_BT); print(*p.size)')" "256 247"
 eq "$(py 'out = []
 for st in (STATE, BT_OFF, NO_BT, STATE + "rgb\ton\nsharesound\toff\n"):
     for page, groups in ((fresh, kp.quick_groups), (paged, kp.more_groups)):
         page(st); g = groups(kp.parse_state(st)); n = sum(len(x) for x in g)
-        out.append(n == len(p.items) and p.size == (kp.FAM_W, kp.FAM_PAD + n * kp.ROW + (len(g) - 1) * kp.FAM_GROUP - (kp.ROW - kp.FAM_H) + kp.FAM_PAD))
+        out.append(n == len(p.items) and p.size == (kp.FAM_W, kp.FAM_TOP + n * kp.ROW + (len(g) - 1) * kp.FAM_GROUP - (kp.ROW - kp.FAM_H) + kp.FAM_FOOT))
 print(out)')" "[True, True, True, True, True, True, True, True]" "the height is the sum of its parts and nothing else: the pad, a row each, the groups' air, the pad"
 eq "$(py 'print(kp.INNER, kp.INNER // kp.CELL, kp.INNER % kp.CELL, kp.INNER + 2 * (kp.PAD + kp.BORDER), kp.BORDER, kp.HAIR, kp.PAD)')" "376 47 0 410 1 1 16" "the sound panel's: 47 whole cells of content, 2 × 16 of pad, 2 × 1 of hairline"
 eq "$(py 'out = []
@@ -205,21 +205,21 @@ fresh(); out.append(p.size[0])
 opened("sound", SOUND); out.append(p.size[0])
 fresh(); p.request("launcher", kp.Launcher([]), None); out.append(p.size[0])
 print(out)')" "[256, 410, 256]" "quick settings and the launcher the family's width; the sound panel 410"
-case_ "the window is the frame's box and its shadow — a column at its right, two rows under it (257 × 223) — and never trimmed to its ink"
-eq "$(py 'fresh(); print(*p.win, p.ox, p.dy, kp.SHADOW_R, kp.SHADOW_B)')" "257 223 0 0 1 2"
+case_ "the window is the frame's box and its shadow — a column at its right, two rows under it (257 × 241) — and never trimmed to its ink"
+eq "$(py 'fresh(); print(*p.win, p.ox, p.dy, kp.SHADOW_R, kp.SHADOW_B)')" "257 241 0 0 1 2"
 eq "$(py 'fresh(); print(p.win == (p.size[0] + kp.SHADOW_R, p.size[1] + kp.SHADOW_B), p.rules); paged(); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules); opened("sound", SOUND); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules); opened("brightness", "brightness\t70%\n"); print(p.win == (p.size[0] + 1, p.size[1] + 2), p.rules)')" "$(printf 'True []\nTrue []\nTrue []\nTrue []')"
 case_ "an open panel follows its rows: a state read that takes a row away (the adapter gone: no bluetooth row; on the second page, bluetooth off: no devices row) gives it the smaller box and window — the drawing resizes its window to match; the page turned: that page's"
 eq "$(py 'fresh(); p.request(); print(p.size, p.win); u.answer(NO_BT); print(p.size, p.win)')" \
-  "$(printf '%s\n' "(256, 221) (257, 223)" "(256, 197) (257, 199)")"
+  "$(printf '%s\n' "(256, 239) (257, 241)" "(256, 215) (257, 217)")"
 eq "$(py 'paged(); print(p.size, p.win); p.refresh(); u.answer(BT_OFF); print(p.size, p.win); p.activate("more"); print(p.size, p.win)')" \
-  "$(printf '%s\n' "(256, 253) (257, 255)" "(256, 229) (257, 231)" "(256, 221) (257, 223)")"
+  "$(printf '%s\n' "(256, 271) (257, 273)" "(256, 247) (257, 249)" "(256, 239) (257, 241)")"
 case_ "notices are as wide as the sound panel: one column under the bar's right end (mako's 410)"
 has "$(cat "$REPO/configs/home/.config/mako/config")" "width=$(py 'opened("sound", SOUND); print(p.size[0])')"
-case_ "the levels (v9-spec 4): a sign, its name, twelve pips 3 × 9, 5 apart — their run from x 174, its last pip's ink on the controls' end (x 232) —, no picture, no number; muted: its pips in the muted ink, the level kept; no level: its words alone"
+case_ "the levels (v9-spec 4): a sign, its name, twelve pips 3 × 9, 5 apart — their run from x 157, its last pip's ink on the controls' end (x 215) —, no picture, no number; muted: its pips in the muted ink, the level kept; no level: its words alone"
 eq "$(py 'fresh(); print(" ".join(f"{i.key}:{i.glyph}:{i.name}:{i.value}:{i.muted}:{i.big}:{i.icon}:{p.slider_x(i)}" for i in p.items if i.kind == "meter"))')" \
-  "brightness:sign_brightness_bar:brightness:70%:False:False:None:174 sound:sign_sound_bar:sound:62%:False:False:None:174"
+  "brightness:sign_brightness_bar:brightness:70%:False:False:None:157 sound:sign_sound_bar:sound:62%:False:False:None:157"
 eq "$(py 'fresh(); print(kp.PIPS, kp.PIP_W, kp.PIP_H, kp.PIP_PITCH, [p.slider_x(i) + (kp.PIPS - 1) * kp.PIP_PITCH + kp.PIP_W == kp.FAM_END for i in p.items if i.kind == "meter"])')" "12 3 9 5 [True, True]" "the last pip's ink ends on the controls' end"
-eq "$(py 'fresh(); print(max(kp.FAM_LABEL + kp.px_of(i.name) for i in p.items if i.kind == "meter") + kp.CELL <= 174 - kp.PIP_PITCH)')" True "the longest name (brightness), a cell of air and the pips' own air before them: clear of the run"
+eq "$(py 'fresh(); print(max(kp.FAM_LABEL + kp.px_of(i.name) for i in p.items if i.kind == "meter") + kp.CELL <= 157 - kp.PIP_PITCH)')" True "the longest name (brightness), a cell of air and the pips' own air before them: clear of the run"
 eq "$(py 'fresh(STATE + "muted\ton\n"); print(p.item("sound").value, p.item("sound").muted, p.item("brightness").muted)')" "62% True False" "muted, as kawa-quick --state says it: its level kept; the brightness does not follow"
 eq "$(py 'fresh(STATE + "muted\ton\n"); p.set_level("sound", 40); print(p.states["quick"]["muted"], p.item("sound").muted)')" "off False" "a level set unmutes here too"
 eq "$(py 'fresh(STATE.replace("70%", "no DDC/CI").replace("62%", "no output")); print(p.item("brightness").value, "|", p.item("sound").value, "|", [kp.percent(i.value) for i in p.items if i.kind == "meter"])')" "no DDC/CI | no output | [None, None]" "no level: the words"
@@ -258,7 +258,7 @@ has "$(cat "$REPO/bin/kawa-panel")" 'font = Pango.FontDescription.from_string("S
 has "$(cat "$REPO/bin/kawa-panel")" 'if all(c in FACE or ord(c) in SIGNS for c in s):'; has "$(cat "$REPO/bin/kawa-panel")" 'lay.set_markup(face_runs(s), -1)'
 case_ "the grid's own constants (the sound panel's, the slider's and the menus'; the family's are above)"
 eq "$(py 'print(kp.CELL, kp.ROW, kp.COL, kp.LINE, kp.UI_COL, kp.UI_LINE, kp.HEAD_H, kp.SECTION, kp.KEY_H, kp.METER_GAP, kp.GAP, kp.BIG_H, kp.BIG_SEGS, kp.PIC_W, kp.WORD_X, kp.YUBI_X, kp.YUBI_BOB, kp.YUBI_MS, kp.RIGHT_IN, kp.SEAL_W, hasattr(kp, "GROUP"))')" "8 24 8 12 7 14 32 24 24 0 8 48 40 32 50 11 (0, 1, 2, 1) 150 8 16 False" "a cell 8, a row 24; the face's column 8 and its em 12, Sumi UI's 7 and 14 (what the face lacks); a heading 32, 24 of air above one that is not first, keys 24, rows touching; an instrument two rows, forty segments; yubi 11 px left of the row, bobbing 0 1 2 1 px, 150 ms a pose, a row's right inset a cell"
-eq "$(py 'print(kp.SWITCH_W, kp.SWITCH_H, kp.KNOB, kp.FAM_END - kp.SWITCH_W)')" "18 9 5 214" "a switch: 18 × 9 from x 214, its knob 5 × 5"
+eq "$(py 'print(kp.SWITCH_W, kp.SWITCH_H, kp.KNOB, kp.FAM_END - kp.SWITCH_W)')" "18 9 5 197" "a switch: 18 × 9 from x 197, its knob 5 × 5"
 
 # ── the rows' signs and words ───────────────────────────────────────────────────────────
 t() { py "i = row('$2'${1:+, $1}); print(i.glyph, '|', i.name, '|', i.value, '|', i.seal, '|', i.accel, '|', 'lit' if i.on else 'quiet')"; }
@@ -398,7 +398,7 @@ for st in (STATE, STATE + "rgb\ton\nsharesound\toff\n"):
     for page in (fresh, paged):
         page(st); out += [kp.FAM_LABEL + kp.px_of(i.name) + kp.CELL <= (kp.FAM_END - kp.SWITCH_W if i.seal is not None else kp.FAM_END) for i in p.items if i.kind == "row"]
 fresh(); names = [i.name for i in p.items]; paged(); names += [i.name for i in p.items]
-print(set(out), max(names, key=kp.px_of), kp.px_of(max(names, key=kp.px_of)))')" "{True} night light 88" "the label from x 56, a cell of air: before its switch (from x 214), or the controls' end"
+print(set(out), max(names, key=kp.px_of), kp.px_of(max(names, key=kp.px_of)))')" "{True} night light 88" "the label from x 61, a cell of air: before its switch (from x 197), or the controls' end"
 eq "$(py 'raw = {r[0]: r[3] for _, g in kp.quick_rows(kp.parse_state(STATE)) for r in g}; paged(); print(all(i.value == raw[i.key] for i in p.items if i.key != "more"), len(p.items) - 1)')" "True 7" "the usual states are shown whole, as the machine says them"
 case_ "the icons by name, from icons.sh (none hard-coded): the launcher's and the level display's own, all there"
 eq "$(py 'i = kp.icons(); need = ["kakejiku_small", "calc", "window"] + [f"bri_{n}" for n in range(5)] + [f"vol_{n}" for n in range(5)] + ["vol_mute"]; print(len(i) > 40, sorted(k for k in need if k not in i))')" "True []"
@@ -473,7 +473,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 91) (257, 95) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 20 + the search inset (21) and its rule (1) + 8 + a row (21) + 20 = 91"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 109) (257, 113) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 29 + the search inset (21) and its rule (1) + 8 + a row (21) + 29 = 109"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
@@ -619,9 +619,9 @@ for _ in range(len(p.items)): p.key("ISO_Left_Tab"); seen.append(p.focus)
 print(seen == [i.key for i in p.items][:1] + [i.key for i in p.items][::-1], len(set(seen)))')" "True 7" "…and Shift+Tab the whole way back"
 case_ "a state read that takes the focused row away (the adapter gone: no bluetooth row; on the second page, bluetooth turned off: no devices row): the cursor goes with it; one that leaves it there keeps it"
 eq "$(py 'fresh(); p.request(); p.focus = "bluetooth"; u.answer(NO_BT); print(p.focus, p.item("bluetooth"))')" "None None"
-eq "$(py 'fresh(); p.request(); p.focus = "night"; u.answer(NO_BT); print(p.focus, p.item("night").y)')" "night 100" "(the rows below it move up: the cursor follows its row)"
+eq "$(py 'fresh(); p.request(); p.focus = "night"; u.answer(NO_BT); print(p.focus, p.item("night").y)')" "night 109" "(the rows below it move up: the cursor follows its row)"
 eq "$(py 'paged(); p.focus = "devices"; p.refresh(); u.answer(BT_OFF); print(p.focus, p.item("devices"))')" "None None"
-eq "$(py 'paged(); p.focus = "drives"; p.refresh(); u.answer(BT_OFF); print(p.focus, p.item("drives").y)')" "drives 132"
+eq "$(py 'paged(); p.focus = "drives"; p.refresh(); u.answer(BT_OFF); print(p.focus, p.item("drives").y)')" "drives 141"
 
 # ── the mouse ─────────────────────────────────────────────────────────────────────────
 # (quick settings, the default state: every row x 16–238, 21 px high, 3 px of air to the next — night's y
@@ -702,7 +702,7 @@ eq "$(py 'print(kp.lit_of(72, 40), kp.lit_of(100, 40), kp.lit_of(1, 40), kp.leve
 eq "$(py 'fresh(); out = []
 for k in ("brightness", "sound"):
     m = p.item(k); x0 = p.slider_x(m); out.append((x0, [p.meter_at(m, x0 + o) for o in (-6, -5, -1, 0, 2, 4, 5, 30, 55, 59, 60, 64, 65)], p.meter_at(m, x0 - 300, held=True), p.meter_at(m, x0 + 900, held=True), p.meter_at(m, x0 + 10, y=m.y + 1) == p.meter_at(m, x0 + 10, y=m.y + m.h - 1) == 25))
-print(out[0] == out[1], *out[0])')" "True 174 [None, 0, 0, 8, 8, 8, 16, 58, 100, 100, 100, 100, None] 0 100 True" "quick settings' levels (v9-spec 4): the pointer counts from a pip's pitch before the run (0) to one after it (100), a pip and the air after it one level, at any height of the row; dragged, anywhere (an end held)"
+print(out[0] == out[1], *out[0])')" "True 157 [None, 0, 0, 8, 8, 8, 16, 58, 100, 100, 100, 100, None] 0 100 True" "quick settings' levels (v9-spec 4): the pointer counts from a pip's pitch before the run (0) to one after it (100), a pip and the air after it one level, at any height of the row; dragged, anywhere (an end held)"
 eq "$(py 'fresh(); m = p.item("sound"); x0 = p.slider_x(m); print([[p.meter_at(m, x0 + k * kp.PIP_PITCH + d) for d in range(kp.PIP_PITCH)] == [(k + 1) * 100 // kp.PIPS] * kp.PIP_PITCH for k in range(kp.PIPS)] == [True] * 12, [p.meter_at(p.item(k), pip(k, j)[0]) for k in ("brightness", "sound") for j in (0, 11)])')" "True [8, 100, 8, 100]" "every pixel of the k-th pip and its air is (k + 1) · 100 // 12 %"
 eq "$(py 'print([(kp.PIPS * ((k + 1) * 100 // kp.PIPS) + 50) // 100 for k in range(kp.PIPS)] == list(range(1, 13)), [(kp.PIPS * v + 50) // 100 for v in (0, 4, 5, 50, 62, 70, 95, 96, 100)])')" "True [0, 0, 1, 6, 7, 8, 11, 12, 12]" "… and that level lights exactly that pip and those before it: a level lights its share of the twelve, half up"
 has "$(cat "$REPO/bin/kawa-panel")" 'sx, lit = Panel.slider_x(it), (PIPS * pct + 50) // 100 if pct else 0' "(the drawing's own rule: the one above)"
@@ -755,7 +755,7 @@ eq "$(py 'fresh(); p.scroll_by(*mid("night"), 0.5); p.scroll_by(*mid("dnd"), 0.5
 eq "$(py 'fresh(); p.scroll_by(*mid("night"), -1.0); p.scroll_by(*mid("night"), 1.0); print([c for c in u.calls if c.startswith("run")])')" "['run kawa-quick --do warmer', 'run kawa-quick --do cooler']" "up warmer, down cooler"
 case_ "...and on the meters: a smooth scroll (a touchpad, GTK's wheel on Wayland) anywhere on the row steps the level, the small parts summed"
 eq "$(py 'fresh(); p.scroll_by(*pip("brightness", 5), -1.0); print(p.state["brightness"])')" "75%" "a whole notch up: 70 → 75"
-eq "$(py 'fresh(); p.scroll_by(*mid("brightness"), -1.0); p.scroll_by(kp.FAM_SIGN, 50, 1.0); print(p.state["brightness"], p.state["sound"])')" "75% 60%" "…also over the sign and the name, not only the pips"
+eq "$(py 'fresh(); p.scroll_by(*mid("brightness"), -1.0); p.scroll_by(kp.FAM_SIGN, 59, 1.0); print(p.state["brightness"], p.state["sound"])')" "75% 60%" "…also over the sign and the name, not only the pips"
 eq "$(py 'fresh(); [p.scroll_by(*pip("sound", 3), 0.25) for _ in range(3)]; a = p.state["sound"]; p.scroll_by(*pip("sound", 3), 0.25); print(a, p.state["sound"])')" "62% 60%" "three quarters: nothing yet; the fourth: a step down (to the next multiple of 5)"
 
 case_ "moving between items redraws only those that changed: the one left and the one entered (the cursor and the hot one together)"
@@ -840,14 +840,14 @@ has "$d" 'dot(cr, it.x + it.w - RIGHT_IN - DOT, it.y + (ROW - DOT) // 2, "accent
 has "$d" 'box(cr, x + 1, y, DOT - 2, DOT, name)'; has "$d" 'box(cr, x, y + 1, DOT, DOT - 2, name)'
 has "$d" 'sx = x + (w - h) // 2'
 has "$d" '"today": "text_on_accent"'
-case_ "a row of the family, in pixels (v9-spec 4), read from its code: under the cursor its band (the key's paper, the row's place), the one pointer 5 × 9 on x 22–26 (its tip right), its sign and label in the selected ink; else the sign muted, the label text (faint: nothing there); the sign centred on x 40 in 9 px, the label from x 56; a level's pips 3 × 9 lit (muted while muted), an empty one a dot on its middle; a switch 18 × 9 ending on x 232 — on: its 5 × 5 knob filled at the right; off: hollow at the left, faint —, the row's words ending 8 px left of it, faint; more: a small arrow"
+case_ "a row of the family, in pixels (v9-spec 4), read from its code: under the cursor its band (the key's paper, the row's place), the one pointer 5 × 9 on x 27–31 (its tip right), its sign and label in the selected ink; else the sign muted, the label text (faint: nothing there); the sign centred on x 45 in 9 px, the label from x 61; a level's pips 3 × 9 lit (muted while muted), an empty one a dot on its middle; a switch 18 × 9 ending on x 215 — on: its 5 × 5 knob filled at the right; off: hollow at the left, faint —, the row's words ending 8 px left of it, faint; more: a small arrow"
 has "$d" 'if it.fam:'; has "$d" 'return fam_row(cr, it, focused, lk)'
 has "$d" 'box(cr, it.x, it.y, it.w, it.h, "band")' "the band (the family's own ground: design v9)"
 has "$d" 'box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")' "the pointer: rows 1 2 3 4 5 4 3 2 1 wide from x 22"
-eq "$(py 'print([min(j, 8 - j) + 1 for j in range(9)], kp.FAM_POINTER - 2, kp.FAM_POINTER - 2 + 5 - 1)')" "[1, 2, 3, 4, 5, 4, 3, 2, 1] 22 26" "… 5 × 9, centred on x 24"
+eq "$(py 'print([min(j, 8 - j) + 1 for j in range(9)], kp.FAM_POINTER - 2, kp.FAM_POINTER - 2 + 5 - 1)')" "[1, 2, 3, 4, 5, 4, 3, 2, 1] 27 31" "… 5 × 9, centred on x 29"
 has "$d" 'ty = it.y + 6'
 has "$d" 'glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)' "the sign: its ink centred in the 9 px from x 36"
-has "$d" 'text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)' "its name from x 56 — at the first press of a row that asks, its question there"
+has "$d" 'text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)' "its name from x 61 — at the first press of a row that asks, its question there"
 eq "$(py 'i = row("night"); a, b = kp.look(i, True, False), kp.look(i, True, False, True); print(a["label"], a["glyph"], b["label"], b["glyph"])')" "text_on_select text_on_select strong strong" "the selected ink (look's); held down by the pointer: strong"
 has "$d" 'box(cr, sx + i * PIP_PITCH, ty, PIP_W, PIP_H, "muted" if it.muted else "text")'
 has "$d" 'box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, "faint")' "an empty pip: one dot"
@@ -884,7 +884,7 @@ case_ "a level being set is shown as asked when the state comes back meanwhile"
 eq "$(py 'fresh(); p.step("sound", 5); p.refresh(); u.pending.pop(1)(0, STATE); print(p.state["sound"])')" 65%
 case_ "the wheel over a meter: ±5"
 eq "$(py 'fresh(); p.wheel(*pip("brightness", 5), True); p.wheel(*pip("sound", 5), False); print(p.state["brightness"], p.state["sound"])')" "75% 60%" "(62 % down: 60, the next multiple of 5)"
-eq "$(py 'fresh(); p.wheel(kp.FAM_SIGN, 27, True); p.wheel(*mid("sound"), False); print(p.state["brightness"], p.state["sound"])')" "75% 60%" "…anywhere on the meter's row, over its sign or name too"
+eq "$(py 'fresh(); p.wheel(kp.FAM_SIGN, 36, True); p.wheel(*mid("sound"), False); print(p.state["brightness"], p.state["sound"])')" "75% 60%" "…anywhere on the meter's row, over its sign or name too"
 eq "$(py 'fresh(); p.wheel(*mid("dnd"), True); p.wheel(*mid("more"), False); print(u.calls)')" "[]" "over a row that has no wheel: nothing"
 eq "$(py 'fresh(); p.wheel(*mid("night"), True); p.wheel(*mid("night"), False); print(u.calls)')" "['run kawa-quick --do warmer', 'run kawa-quick --do cooler']" "… but the night light's: warmer, cooler"
 eq "$(py 'fresh(); p.wheel(*air("sound"), True); p.wheel(100, 10, False); print(p.state["brightness"], p.state["sound"], u.calls)')" "70% 62% []" "over the air between the groups, or the pad: nothing"
@@ -1538,13 +1538,13 @@ out=$(python3 -B -I "$(dirname "$0")/panel_conf_fuzz.py" "$REPO/bin/kawa-panel" 
 has "$P_" 'pal.update(colours(os.path.join(CURRENT, "panel.conf")))'
 
 # ── a menu in the family (kawa-menu --family: Super+U, power) ─────────────────────────────────────────────
-case_ "a menu in the family (v9-spec 4): its rows 24 apart at x 16, 223 wide and 21 tall, an empty line the 8 px between two groups, 20 px above the first and under the last, the box 256 wide; a row's sign the character itself, its own letter, what it asks"
+case_ "a menu in the family (v9-spec 4): its rows 24 apart at x 21, 214 wide and 21 tall, an empty line the 8 px between two groups, 20 px from the mount's edge above the first and under the last, the box 256 wide; a row's sign the character itself, its own letter, what it asks"
 F='["row\tA\tlock\t\t\tl", "row\tB\tsleep\t\t\ts", "", "row\tC\trestart\t\t\tr\tagain to restart", "row\tD\tshut down\t\t\td\tagain to shut down"]'
 eq "$(py "lay = kp.layout(kp.Menu($F, index=True, family=True), 'menu'); print([(i.key, i.kind, i.x, i.y, i.w, i.h, i.row, i.fam, i.glyph, i.accel, i.confirm) for i in lay.items]); print(lay.size, lay.marks, lay.heads)")" \
-  "$(printf '%s\n' "[('0', 'row', 16, 20, 223, 21, 0, True, 'A', 'l', ''), ('1', 'row', 16, 44, 223, 21, 1, True, 'B', 's', ''), ('3', 'row', 16, 76, 223, 21, 2, True, 'C', 'r', 'again to restart'), ('4', 'row', 16, 100, 223, 21, 3, True, 'D', 'd', 'again to shut down')]" "(256, 141) [] []")" \
-  "four rows in two groups: 20 + 2 × 24 + 8 + 2 × 24 − 3 + 20 = 141"
+  "$(printf '%s\n' "[('0', 'row', 21, 29, 214, 21, 0, True, 'A', 'l', ''), ('1', 'row', 21, 53, 214, 21, 1, True, 'B', 's', ''), ('3', 'row', 21, 85, 214, 21, 2, True, 'C', 'r', 'again to restart'), ('4', 'row', 21, 109, 214, 21, 3, True, 'D', 'd', 'again to shut down')]" "(256, 159) [] []")" \
+  "four rows in two groups: 29 + 2 × 24 + 8 + 2 × 24 − 3 + 29 = 159"
 eq "$(py "print(kp.menu_args(['--family', '--index'])['family'], kp.menu_args(['--index'])['family'], kp.layout(kp.Menu($F, index=True), 'menu').size[0] != 256)")" "True False True" "--family asks for it; without it the menu as before"
-eq "$(py "lay = kp.layout_family(kp.Menu(['', 'row\tA\tone', '', '', 'row\tB\ttwo', ''], family=True)); print([(i.key, i.y) for i in lay.items], lay.size)")" "[('1', 20), ('4', 52)] (256, 93)" "empty lines before the first row and after the last, or two running: one gap, no more"
+eq "$(py "lay = kp.layout_family(kp.Menu(['', 'row\tA\tone', '', '', 'row\tB\ttwo', ''], family=True)); print([(i.key, i.y) for i in lay.items], lay.size)")" "[('1', 29), ('4', 61)] (256, 111)" "empty lines before the first row and after the last, or two running: one gap, no more"
 case_ "… a row that asks (restart, shut down): the first press only asks, in its own row; a second, 350 ms on or later, does it; moving away takes it back; Esc: nothing"
 A="fresh(); r = []; p.request('menu x', kp.Menu($F, index=True, family=True), lambda rc, t: r.append((rc, t)))"
 eq "$(py "$A; p.key('d', 'd'); p.key_up(); print(p.focus, p.armed, r, p.visible); u.t += 0.2; p.key('d', 'd'); p.key_up(); print(r, p.visible); u.t += 0.4; p.key('d', 'd'); print(r, p.visible)")" \
