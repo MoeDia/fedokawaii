@@ -18,7 +18,7 @@ and typing, from Super+U, keep their own place). A window under 40 × 10 says so
 The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next one waits for its date).
 A lesson: ↑ ↓ the wheel, Space a page, Enter a page and at its end the check; a check passed stamps
 the lesson, Enter then goes on; ← → the other of the pair; s its answer; Esc back.
-The day, too: r the daily review (five cards, a question, Space shows the answer, y right, n wrong),
+The day, too: r the daily review (five cards, a question, you type it, Enter shows the answer, y right, n wrong),
 m the concept map, a the week and the rank, e the explain-it-back note of the lesson under the cursor
 (~/notes/explain-ID.md, a checklist, opened in $EDITOR). Spaced as docs/lesson-standard.md says.
 The source: docs/lessons, its format and the record's in lib/lessons.py, both in the toolkit
@@ -1993,7 +1993,7 @@ class App:
         self.term.wiped = True
         self.seal_drawn = None
         if screen == "review":
-            self.rv = {"cards": self.course.due(), "i": 0, "shown": False, "right": 0, "wrong": 0}
+            self.rv = {"cards": self.course.due(), "i": 0, "shown": False, "typed": "", "right": 0, "wrong": 0}
 
     def leave_aside(self):
         self.screen = self.back
@@ -2015,6 +2015,7 @@ class App:
                 return ("SEAL", "review", "done", body)
             q, a, lid = c.deck[rv["cards"][rv["i"]]]
             body = [[(c.by_id[lid]["title"], MUTED)], []] + wrap(inline(q), w)
+            body += [[], [("› ", FAINT), (rv["typed"] + ("" if rv["shown"] else "▏"), "")]]
             if rv["shown"]:
                 body += [[], [("─" * min(w, 24), EDGE2)], []] + wrap(inline(a), w)
             return ("SEAL", "review", f"{rv['i'] + 1} of {len(rv['cards'])}", body)
@@ -2118,7 +2119,7 @@ class App:
         rv = self.rv
         if self.screen != "review" or not rv["cards"] or rv["i"] >= len(rv["cards"]):
             return "Esc back"
-        return "y right  ·  n wrong  ·  Esc back" if rv["shown"] else "think of the answer first  ·  Space shows it  ·  Esc back"
+        return "y right  ·  n wrong  ·  Esc back" if rv["shown"] else "type your answer  ·  Enter shows it  ·  Esc back"
 
     def key_aside(self, k):
         if isinstance(k, tuple):
@@ -2126,20 +2127,28 @@ class App:
         if k == "quit":
             self.running = False
             return
-        if k in ("q", "esc") or (k == "enter" and self.screen != "review"):
+        typing = self.screen == "review" and self.rv and not self.rv["shown"] and self.rv["i"] < len(self.rv["cards"])
+        if k == "esc" or (k == "q" and not typing) or (k == "enter" and self.screen != "review"):
             self.leave_aside()
             return
         rv = self.rv
         if self.screen != "review" or not rv["cards"] or rv["i"] >= len(rv["cards"]):
             return
         if not rv["shown"]:
-            if k in (" ", "enter"):
+            if k == "enter":
                 rv["shown"] = True
+            elif k == "backspace":
+                rv["typed"] = rv["typed"][:-1]
+            elif k == "clear":
+                rv["typed"] = ""
+            elif isinstance(k, str) and len(k) == 1:
+                rv["typed"] += k
         elif k in ("y", "n"):
             self.course.answer(rv["cards"][rv["i"]], k == "y")
             rv["right" if k == "y" else "wrong"] += 1
             rv["i"] += 1
             rv["shown"] = False
+            rv["typed"] = ""
 
     # ── the handbook and its first tour (S63.A.1) ──────────────────────────────────────────
     def handbook(self):
