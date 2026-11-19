@@ -33,6 +33,24 @@ def air(im, box):
     return ink[0] + FRAME, inner.width - ink[2] + FRAME, ink[1] + FRAME, inner.height - ink[3] + FRAME
 
 
+def lum(c):
+    def f(v):
+        return v / 255 / 12.92 if v / 255 <= 0.03928 else ((v / 255 + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+
+
+def contrast(im, box):
+    """the commonest ink colour inside the frame against the ground (S136: 3:1 is the floor for a mark)"""
+    inner = im.crop((box[0] + FRAME, box[1] + FRAME, box[2] - FRAME, box[3] - FRAME))
+    cols = sorted(inner.getcolors(inner.width * inner.height), reverse=True)
+    ground = cols[0][1]
+    ink = [c for n, c in cols[1:] if sum(abs(a - b) for a, b in zip(c, ground, strict=True)) > 96]
+    if not ink:
+        return None
+    a, b = sorted((lum(ground), lum(ink[0])))
+    return (b + 0.05) / (a + 0.05)
+
+
 def main():
     d = pathlib.Path(sys.argv[1])
     only = set(sys.argv[2:])
@@ -60,6 +78,11 @@ def main():
                 notes.append(f"its middle {off:+.1f} px from the screen's")
             if a and abs(a[0] - a[1]) > 12:
                 notes.append(f"air left {a[0]} against right {a[1]}")
+            if a and abs(a[2] - a[3]) > 12:
+                notes.append(f"air top {a[2]} against bottom {a[3]}")
+            cr = contrast(im, b)
+            if cr is not None and cr < 3:
+                notes.append(f"contrast {cr:.1f}:1 under 3:1")
             line = f"{sid} {th}: {w}x{h} at {b[0]},{b[1]} middle {off:+.1f} air L{a[0]} R{a[1]} T{a[2]} B{a[3]}" if a else f"{sid} {th}: {w}x{h} at {b[0]},{b[1]}"
             if notes:
                 bad += 1
