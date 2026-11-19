@@ -541,6 +541,8 @@ do_whole() {
   do_session "$name" || return 1
   # (the other half of his trip: the installed system packs, to a new drive; the one brought back from goes out first)
   "${VIRSH[@]}" detach-disk "$name" sdb --live >/dev/null || { stage "RED: the drive would not come out"; return 1; }
+  # (the stick is a drive too, and the packing would ask which: it is out before)
+  "${VIRSH[@]}" change-media "$name" sda --eject --force >/dev/null 2>&1
   sleep 3
   do_carry_save "$name" "$R/carry-new.qcow2" >"$R/carry-new.log" 2>&1 || { stage "RED: packing on the installed system: $R/carry-new.log"; return 1; }
   stage "his things packed to a new drive: $(tail -n1 "$R/carry-new.log" | cut -c1-60)"
