@@ -2214,3 +2214,8 @@ Owner, Thu 19 Nov 14:06: "for firefox keep the default design original just mini
 2. **Fewest icons:** the toolbar holds back, forward, reload, the address bar, uBlock Origin, Proton Pass and the menu; everything else (Firefox View, the account button, the extensions puzzle, Pocket, the sidebar button, the bookmarks toolbar, the "list all tabs" button) is removed through the policy and the default toolbar layout, not hidden by CSS.
 3. **Colours from the theme, both modes:** a Firefox theme (a static manifest built from the palette, switched with the system theme) where the frame, the tab strip, the selected tab, the toolbar, the address field, the popups and the sidebar take the windows' ground, the inset, the band, the ink, the faint and the accent of the dark and the light palette. When the palette changes the theme is rebuilt from it; a test compares them.
 4. The lock screen is being redesigned again with him; do not touch it until a block says so.
+
+## S184
+Owner, Thu 19 Nov 14:11 and 14:16: Firefox as shown is approved ("for firefox all solid"), and "proton pass and ublock should be inside the extensions icon".
+
+This changes S183.2: uBlock Origin and Proton Pass are **not pinned** to the toolbar; they live in Firefox's own extensions button. The toolbar is back, forward, reload, the address bar, the extensions button and the menu, nothing else. Set it in the default toolbar layout (and the policy where it can say so), not by CSS. The rest of S183 stands.
