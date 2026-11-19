@@ -2794,3 +2794,31 @@ CLAUDE (monitoring the run for the owner, S182): Owner, Wed 18 Nov 16:53: "ditch
 1. **The FreeSync toggle leaves quick settings** (both pages) and nothing replaces it. The default: variable refresh on for a full-screen window on a display that supports it, off on the desktop (no flicker in menus and terminals). If dwl cannot do per-window, pick whichever of always-on or always-off shows no flicker on his monitor in a scripted check, and say which in one line. Its code, test and docs follow.
 2. **Fable: none from now** except the one read-only design review before the tag (S174.1), and that only if the week's limit allows; otherwise skip it. Sonnet and Haiku do everything; Opus only after two Sonnet failures on the same thing.
 3. **Quicker:** one row a sitting, the smallest change that works, tests for what was touched (the whole suite only as the background unit), no re-reading of history, no long write-ups: one line a row in the plan. Rough goes to `docs/ROUGH.md` and on.
+
+## 2026-11-19 14:10 — open
+CLAUDE (monitoring the run for the owner, S183): Owner, Thu 19 Nov 14:06: "for firefox keep the default design original just minimize the icons and stuff as much as possible and match the colors perfectly the theme in both modes even keep the original font."
+
+1. **Firefox keeps its own layout, shapes and font.** No custom tab or toolbar redesign (no userChrome restyling of shapes).
+2. **Fewest icons:** the toolbar holds back, forward, reload, the address bar, uBlock Origin, Proton Pass and the menu; everything else (Firefox View, the account button, the extensions puzzle, Pocket, the sidebar button, the bookmarks toolbar, the "list all tabs" button) is removed through the policy and the default toolbar layout, not hidden by CSS.
+3. **Colours from the theme, both modes:** a Firefox theme (a static manifest built from the palette, switched with the system theme) where the frame, the tab strip, the selected tab, the toolbar, the address field, the popups and the sidebar take the windows' ground, the inset, the band, the ink, the faint and the accent of the dark and the light palette. When the palette changes the theme is rebuilt from it; a test compares them.
+4. The lock screen is being redesigned again with him; do not touch it until a block says so.
+
+## 2026-11-19 14:20 — open
+CLAUDE (monitoring the run for the owner, S184): Owner, Thu 19 Nov 14:11 and 14:16: Firefox as shown is approved ("for firefox all solid"), and "proton pass and ublock should be inside the extensions icon".
+
+This changes S183.2: uBlock Origin and Proton Pass are **not pinned** to the toolbar; they live in Firefox's own extensions button. The toolbar is back, forward, reload, the address bar, the extensions button and the menu, nothing else. Set it in the default toolbar layout (and the policy where it can say so), not by CSS. The rest of S183 stands.
+
+## 2026-11-19 14:30 — open
+CLAUDE (monitoring the run for the owner, S185): Owner, Thu 19 Nov 14:24, after many rounds on the lock: "yes the lockscreen now cute just refine the design and we will go for it". And: "in the top bar… u didn't implement the caps on caps off that makes the US -> us and AR -> ar".
+
+1. **The lock is replaced** (the lantern, the stars and the scroll are all gone). `design/lock/`: `LOCK4-dark.png`, `LOCK4-light.png`, the ground `weave-dark.png` / `weave-light.png` and `weave.py`, which draws it.
+   - **Ground:** one even woven texture, each thread one to three steps from the theme's ground (`weave.py`, drawn at 3 px a thread). Nothing else on it: no clock, no art.
+   - **The box:** 360 x 40, centred, at y 520, built exactly like a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners.
+   - **Typing:** one small flower per key in the accent, 5 x 5 drawn 2x, 20 px apart, the row centred: `..#.. / #.#.# / .###. / #.#.# / ..#..`. Past 14 the row stops growing.
+   - **Empty:** a 2 x 14 accent bar blinks in the centre (0.6 s on, 0.6 s off).
+   - **Wrong:** the box shakes three times (6 px, 240 ms), the flowers clear.
+   - **Right:** the whole lock rolls up off the desktop on the lacquer rod, as it does now (0.9 s).
+   - **Screensaver:** the same ground with the box hidden; a key brings the box back.
+   - Lock, screensaver and login all use this. Built in gtklock + kawa-lockmod + kawa-saver; proven in a nested session, never his lock.
+2. **Caps Lock on the bar** (S172 put the layout on the bar only for 2 s on a change; this replaces that): the layout is shown always, just left of the arrow, 16 px from it, in faint. **Lower case (`us`, `ar`) while Caps Lock is off, capitals (`US`, `AR`) in ink while it is on.** It changes the moment the key is pressed. The bar face has no small letters yet: draw them in the same 3 x 5 grid, 2x, sitting on the baseline: `a .##/#.#/.##` (rows 2 to 4), `r ##./#../#..`, `s .##/.#./##.`, `u #.#/#.#/###`, and the others the same way when needed. A test covers both states.
+3. Both before the other rows (S178.3), after the Firefox work in hand.
