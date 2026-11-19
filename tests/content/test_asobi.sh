@@ -38,7 +38,7 @@ root() { OUT=$(bash "$R" "$@" 2>&1); RC=$?; }
 
 world
 case_ "misuse: exit 2, and a word about the use"
-rc 2 bash "$A" --nonsense; rc 2 bash "$A" --rows nothing 60; rc 0 bash "$A" --help
+rc 2 bash "$A" --nonsense; rc 2 bash "$A" --rows nothing 60; rc 2 bash "$A" bottles; rc 0 bash "$A" --help
 rc 2 bash "$R" nonsense; rc 2 bash "$R" op; rc 2 bash "$R" op nosuchjob
 
 case_ "the state: off unless the unit is active; then what root's watch says, starting until it has said"
@@ -46,37 +46,28 @@ eq "$(bash "$A" state)" off
 touch "$TMP/running"; eq "$(bash "$A" state)" starting
 echo frozen >"$KAWA_ASOBI_RUN/state"; eq "$(bash "$A" state)" frozen
 
-case_ "the main screen, off: enter, bottles, snapshot, reset, drop; no close, no state word"
+case_ "the main screen, off: enter only; no close, no state word"
 rm -f "$TMP/running" "$KAWA_ASOBI_RUN/state"
 OUT=$(rows main)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter bottles snapshot reset drop "
-has "$OUT" "2 · 14 GB"
-has "$OUT" "empty"
+eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter "
 lacks "$OUT" "…" "nothing is ever cut with an ellipsis"
 
 case_ "running: close appears; asleep when a game is frozen behind the desktop, running when Steam works on"
 touch "$TMP/running"; echo frozen >"$KAWA_ASOBI_RUN/state"; OUT=$(rows main)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter bottles close snapshot reset drop "
+eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter close "
 has "$(grep -P '^enter\t' <<<"$OUT")" asleep
 echo away >"$KAWA_ASOBI_RUN/state"; has "$(rows main | grep -P '^enter\t')" running
 
 case_ "every row as wide as the screen, less the column screen_row leaves free: value right-aligned, at any width"
 . "$HOME/.config/fedokawaii/screen.sh"
+touch "$TMP/running"; echo frozen >"$KAWA_ASOBI_RUN/state"
 for w in 40 60 90; do
   while IFS=$'\t' read -r k r; do
-    [[ $k == @(reset|drop) ]] && eq "$(screen_cols "$r")" "$((w - 1))" "row of width $(screen_cols "$r") at $w: $r"
+    [[ $k == enter ]] && eq "$(screen_cols "$r")" "$((w - 1))" "row of width $(screen_cols "$r") at $w: $r"
   done < <(bash "$A" --rows main "$w")
 done
 
-case_ "the snapshots: newest first, each its date and the room only it holds"
-OUT=$(rows snaps)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "20261104-1830 clean "
-has "$OUT" "52 MB"; has "$OUT" "310 MB"
-heading_=$(bash "$A" --heading snaps 60); has "$heading_" "reset to a snapshot"
 heading_=$(bash "$A" --heading main 60); has "$heading_" "asobi"
-
-case_ "no status yet: the screen still opens, its sizes not yet counted"
-rm -f "$KAWA_ASOBI_RUN/status"; OUT=$(rows main); has "$OUT" "counting"
 
 world
 case_ "enter: off, the session started (it brings the screen itself); running, the seat switched to its VT"
@@ -88,13 +79,8 @@ rm -f "$TMP/running"; stub systemctl 'case "$*" in *is-active*) exit 1 ;; esac; 
 reset_calls; rc 1 bash "$A" enter; called '^notify-send .*would not start'
 
 world
-case_ "bottles: its own unit (its Conflicts= closes Steam); already in front: the seat switched"
-reset_calls; rc 0 bash "$A" bottles; called '^systemctl start .*kawa-asobi-bottles.service'; not_called '^notify-send'
-# (Steam's own close takes some 20 s: said, or nothing would show for them)
-touch "$TMP/steam-open"; reset_calls; rc 0 bash "$A" bottles; called '^notify-send .*Steam is closing'; called '^systemctl start .*kawa-asobi-bottles.service'; rm -f "$TMP/steam-open"
-touch "$TMP/running"; reset_calls; rc 0 bash "$A" bottles; called '^busctl .*SwitchTo u 8'; not_called '^notify-send'
-case_ "close: both faces stopped"
-reset_calls; rc 0 bash "$A" close; called '^systemctl stop .*kawa-asobi.service kawa-asobi-bottles.service'
+case_ "close: the session stopped"
+reset_calls; rc 0 bash "$A" close; called '^systemctl stop .*kawa-asobi.service'
 
 world
 case_ "snapshot: read-only, named by the time; a name given is used; twice is refused"
@@ -118,7 +104,7 @@ echo now >"$KAWA_ASOBI_WORLD/made-later"
 stub pgrep 'exit 1'
 reset_calls; root op reset:good; eq "$RC" 0 "$OUT"
 [[ -e $KAWA_ASOBI_WORLD/saved && ! -e $KAWA_ASOBI_WORLD/made-later ]] && _ok || _no "the world is not the snapshot"
-called '^systemctl stop kawa-asobi.service kawa-asobi-bottles.service'; called '^loginctl terminate-user asobi'
+called '^systemctl stop kawa-asobi.service'; called '^loginctl terminate-user asobi'
 first_stop=$(grep -n '^systemctl stop kawa-asobi' "$CALLS" | head -n1 | cut -d: -f1); first_snap=$(grep -n '^btrfs subvolume snapshot' "$CALLS" | head -n1 | cut -d: -f1)
 ((first_stop < first_snap)) && _ok || _no "a snapshot before the world was closed"
 b=$(find "$KAWA_ASOBI_ROOT/snapshots" -mindepth 1 -maxdepth 1 -name 'before-reset-*' -printf '%f\n')
