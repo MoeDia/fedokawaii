@@ -8,3 +8,4 @@ Source: `sudo -n FEDOKAWAII_COPY=$PWD fedokawaii drift` (726 files), `ls -l /pro
    `git apply --reverse --check` as the user passes and `tools/dwl-patch.sh` regenerates an identical patch.
    Open: why root's check differs (config.h generated at build? read theme.sh around 764-780). Not yet a test.
 3. The other 724 files (configs, fonts, icons, themes, caches in the manifest) are in sync with the repo: no stale `~` file.
+2b. **Resolved (19 Nov):** `fedokawaii drift` reads the installed toolkit `/usr/local/lib/fedokawaii` (FEDOKAWAII_COPY only feeds apply/update), whose `src/dwl/{dwl.patch,config.h}` are older than the repo's; the user check used the repo. Not a bug: drift is toolkit-vs-live, so apply (which copies the repo into the toolkit) clears it. Source: `diff -q`, /usr/local/bin/fedokawaii lines 395-410, 533.
