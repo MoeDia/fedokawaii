@@ -60,7 +60,6 @@
 #define FADE_MS 125                 /* a step of a fade: 8 a second, the card's register takes 9 */
 #define IDLE_MS 100                 /* a look at the screens and the switch while nothing moves */
 #define FADE_STEP 0.125             /* of the whole way, a step: the lock's fade, about a second */
-#define OUT_STEP 0.5                /* going out with the screens: two steps */
 #define OFF_HOLD 0.25               /* off this long counts: a modeset says off for a moment */
 #define VT_HOLD 2.0                 /* …and for this long after the console in front changed: 120 to 380 ms */
 #define GAMMA 2.2                   /* LEDs are linear, the eye is not: a level is what it looks */
@@ -781,7 +780,8 @@ static int run(const char *trace_path)
         bool dark = !lit && (level < 0 || (now - off_since >= OFF_HOLD && now - vt_at >= VT_HOLD));
         double target = !on || dark || asleep ? 0 : locked() ? dim_level : 1;
         const char *word = asleep ? "off, asleep" : !on ? "switched off" : dark ? "off, screens off" : target < 1 ? "dim" : "full";
-        double step = target == 0 ? OUT_STEP : FADE_STEP;
+        /* the switch, the screens: everything at once; only the lock's dim and its way back are a fade */
+        double step = target == 0 || level == 0 ? 1.0 : FADE_STEP;
         if (level < 0 || asleep || fabs(target - level) <= step)
             level = target;
         else
@@ -816,7 +816,9 @@ static int run(const char *trace_path)
              * the keyboard paints a live frame for a while after taking it, and anything said
              * to it meanwhile cuts the painting short. A write there puts its live state out:
              * sent again */
-            if (!l->remembered && level == target && now - l->sent_at >= 1.0) {
+            uint8_t c[3];
+            paint(l, level, c);
+            if (!l->remembered && level == target && (l->dirty || (c[0] == l->sent[0] && c[1] == l->sent[1] && c[2] == l->sent[2])) && now - l->sent_at >= 1.0) {
                 uint8_t full[3];
                 paint(l, on ? 1 : 0, full);
                 int w = l->remember(l, full);
@@ -826,8 +828,6 @@ static int run(const char *trace_path)
                 if (w > 0)
                     l->dirty = true;
             }
-            uint8_t c[3];
-            paint(l, level, c);
             if (l->dirty || c[0] != l->sent[0] || c[1] != l->sent[1] || c[2] != l->sent[2]) {
                 if (l->send(l, c) < 0) {
                     fprintf(stderr, "kawa-rgb: %s: %s\n", l->name, strerror(errno));
