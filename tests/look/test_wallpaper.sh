@@ -553,9 +553,9 @@ has "$(pics | sed -n 1p)" $'\e[38;5;21mcurrent · default' "the value in muted (
 has "$(pics | sed -n 1p)" $'\e[38;5;21m'"$ICON_KAKEJIKU" "the glyph in muted"
 case_ "the sections: each under a label of its own — its words muted at the icons' column, the rule, how many; the default's first, the old masters next; a label the cursor passes by, nothing picked from it"
 lab=$(grep -a '^§' "$TMP/rows" | cut -f3 | sed 's/\x1b\[[0-9;]*m//g')
-eq "$(sed 's/ ─* / /' <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' lamp 1' ' ink and brush 1')" "(the fetched ones' sections, counted)"
+eq "$(sed 's/ ─* / /' <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' woven ground 1' ' ink and brush 1')" "(the fetched ones' sections, counted)"
 eq "$(grep -a '^§' "$TMP/rows" | cut -f3 | head -n1 | sed 's/\x1b\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 83 "a label's count on the values' column"
-has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mlamp' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m──' "the rule's ink"
+has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mwoven ground' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m──' "the rule's ink"
 a=$(args_of fzf "$(ncalls fzf)")
 has "$a" 'down:down+transform:[[ {1} == § ]] && echo down'; has "$a" 'up:up+transform:[[ {1} == § ]] && echo up'; has "$a" 'focus:transform:[[ {1} == § ]] && echo down' "whatever moved the cursor there"
 out_of_label=$(FZF_PICK=§ kawa-wallpaper --tui "$TMP/out2"; cat "$TMP/out2" 2>/dev/null)

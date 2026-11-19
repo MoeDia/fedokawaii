@@ -5678,3 +5678,4 @@ r29-note-s183 (Thu 19 16:4x): DONE. Firefox layout (policy + default toolbar) an
 r29-note-s185: lock LOCK4 + Caps Lock bar: committed, applied 19 Nov (snapshot 483, rc 0); lock proven headless both moods (tools/lock-tanuki-proof.sh), Caps on bar shot live light; his lock never touched.
 r29-note-s186-qs: quick settings' spacing (S186.2) — family band 20 px from the scroll mount on all sides, controls mirror the signs; verified on the live desktop by a 4x grim crop and pixel measurement (light), test_panel 839/0.
 - r29-note-s188b: lock password marks are 10x10 squares, ink, newest accent, pitch 16 (LOCK5); verified by tests (generated 302/0, lock 194/0) and compile; live shot pending apply.
+- r29-note-s188-1: the default wallpapers are the woven ground alone (tools/kanji.py, same pixels as lock-ground.png; names kept). Verified: test_wallpaper 342/0, test_masters 7/0; live shot after apply still to do.

@@ -31,9 +31,10 @@ for line in open(lst):
     if len(f) < 6 or f[0] not in ("dark", "light") or not f[5].startswith("toolkit:art/masters/out/"):
         continue
     im = Image.open(repo / f[5][len("toolkit:"):])
-    if f[1].startswith(("lantern-lake-", "kanji-")):   # the wallpapers of our own: 320 x 180, their own palette (tools/lantern-lake.py, tools/kanji.py)
-        if im.size != (320, 180):
-            print(f"{f[1]}: {im.size}, not 320 x 180")
+    if f[1].startswith(("lantern-lake-", "kanji-")):   # the wallpapers of our own: 320 x 180 (the weave 640 x 360), their own palette (tools/lantern-lake.py, tools/kanji.py)
+        want = (640, 360) if f[1].startswith("kanji-") else (320, 180)
+        if im.size != want:
+            print(f"{f[1]}: {im.size}, not {want[0]} x {want[1]}")
         continue
     n = len(inks[f[0]]) // 3
     pal = im.getpalette()[:3 * n] if im.mode == "P" else None

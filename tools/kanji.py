@@ -1,51 +1,25 @@
-"""The default wallpapers: one kanji, 灯 (a lamp, a light), on a flat ground. 320 x 180 art pixels, shown 6x (1920 x 1080).
+"""The default wallpapers (S188): the woven ground alone, nothing on it. 640 x 360 art pixels shown 3x (1920 x 1080).
 
-The character is Sumi UI 16's own glyph (SumiUI16.ttf, drawn at 16 px), taken dot for dot; each dot is 4 art
-pixels (24 px on a 1080p screen), centred. Nothing else on the picture. To change the character: put its rows below.
+One even weave: each thread one to three steps from the theme's ground, 3 px a thread, seed 2 - the same ground the lock
+and the screensaver use (tools/build-lock4.py, design/lock/weave.py). The names stay kanji-night / kanji-day (the key a
+saved choice is kept under).
 Call: python3 tools/kanji.py OUTDIR  (writes kanji-night.png and kanji-day.png)"""
-import importlib.util
-import pathlib
+import random
 import sys
 from PIL import Image
-GLYPH = """\
-....#..........
-....#..........
-....#..########
-....#..#...#...
-..#.#..#...#...
-..#.#.#....#...
-..#.#.#....#...
-.#..#......#...
-....#......#...
-....##.....#...
-...#..#....#...
-...#..#....#...
-..#....#...#...
-..#....#...#...
-.#.........#...
-#.........##...""".split("\n")
-W, H, DOT = 320, 180, 4
-# The kanji's ink is the theme's own (tools/wada-palette.py, what the bar is drawn in): the bar's text by night, the
-# accent by day. The grounds sit a step off the bar's: night the lock's warm black (tools/build-lock.py), day the paper.
-_s = importlib.util.spec_from_file_location("wada_palette", pathlib.Path(__file__).with_name("wada-palette.py"))
-_w = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(_w)
-_P = _w.palette()[0]
-def rgb(h):
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-PAL = dict(day=((241, 235, 215), rgb(_P["light"]["accent"])), night=((16, 14, 13), rgb(_P["dark"]["text"])))
-def make(kind):
-    ground, ink = PAL[kind]
-    im = Image.new("RGB", (W, H), ground)
+# the grounds: night the lock's warm black, day the paper; k: which way a thread leaves the ground
+PAL = dict(night=((18, 16, 15), 1), day=((241, 235, 215), -1))
+def make(kind, seed=2, w=640, h=360):
+    base, k = PAL[kind]
+    rs = random.Random(seed)
+    row = [rs.choice((0, 0, 1, 2, 3)) * k for _ in range(h)]
+    col = [rs.choice((0, 0, 1, 2, 3)) * k for _ in range(w)]
+    im = Image.new("RGB", (w, h))
     px = im.load()
-    x0 = (W - len(GLYPH[0]) * DOT) // 2
-    y0 = (H - len(GLYPH) * DOT) // 2
-    for y, row in enumerate(GLYPH):
-        for x, c in enumerate(row):
-            if c == "#":
-                for j in range(DOT):
-                    for i in range(DOT):
-                        px[x0 + x * DOT + i, y0 + y * DOT + j] = ink
+    for y in range(h):
+        for x in range(w):
+            a = row[y] if (x + y) % 2 == 0 else col[x]
+            px[x, y] = tuple(max(0, min(255, v + a)) for v in base)
     return im
 if __name__ == "__main__":
     for k in PAL:

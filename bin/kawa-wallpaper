@@ -18,8 +18,8 @@
 # (--tui, --keys, --preview C, --warm and --cache-one are the picker's and the cache's own parts)
 #
 # Each theme (dark, light) remembers its own wallpaper. The choices are:
-#   default   the theme's picture from the pack, S173: kanji-night
-#             on the dark theme, kanji-day on the light (one view, pixel art of our own). Before the pack is fetched: the
+#   default   the theme's picture from the pack, S188: kanji-night (the woven ground alone)
+#             on the dark theme, kanji-day on the light (nothing on it, pixel art of our own). Before the pack is fetched: the
 #             theme's plain ground
 #   the pack  pictures listed in ~/.local/share/fedokawaii/wallpapers.list, fetched from
 #             GitHub (checked by SHA-256) and kept as they came. Some come in pairs (the
