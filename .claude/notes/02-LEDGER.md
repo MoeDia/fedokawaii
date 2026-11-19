@@ -5674,3 +5674,4 @@ r29-note-s183 (Thu 19 Nov 16:1x): Firefox policy + toolbar + palette userChrome 
 r29-note-s183 (Thu 19 16:4x): DONE. Firefox layout (policy + default toolbar) and palette userChrome in both modes verified by live grim 2x light and dark; portal restart in kawa-theme; profiles.ini stale [Install] lock fixed in theme.sh. Rows s185-s187 added.
 - r29-note-s185 Caps Lock on the bar: applied 19 Nov 17:25, live light-theme shot of the bar's right end (small faint 'us'); dark and Caps-on by test only. Lock redesign (LOCK4) still open.
 - r29-note-s185b (Thu 19 Nov 17:50): tools/build-lock4.py writes the LOCK4 ground, box, flower, caret; verified by pixel diff against design/lock/LOCK4-{dark,light}.png (identical but the flower sample strip). Engine and install still to do.
+- r29-note-s185: lock LOCK4 proven headless with the real gtklock + lockmod, both moods (sheets of lock-tanuki-proof.sh: box, flowers, shake, roll-up); apply and live shot pending.

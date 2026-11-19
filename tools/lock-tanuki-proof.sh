@@ -4,7 +4,7 @@
 # right one. Test-only and nowhere in the install: a PAM stand-in (fake words, no real password is ever near it) and
 # a second module for Enter and BackSpace (wtype's never reach GTK 3's key bindings). DIR: a whole art folder
 # (build-lk2.py's), the shipped configs/home/.local/share/fedokawaii/MOOD when left out. Its frames: sheet.png
-# (6 moments) to look at. (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
+# (6 moments) to look at (LOCK4: ground, box, flowers, caret). (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
 #   bash tools/lock-tanuki-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
 #   bash tools/lock-tanuki-proof.sh light /dev/shm/lk2/light
 #   MEASURE=1 bash tools/lock-tanuki-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
@@ -129,20 +129,4 @@ for i, f in enumerate(pick):
     sheet.paste(Image.open(f).convert("RGB").resize((960, 540), Image.NEAREST), (960 * (i % 3), 540 * (i // 3)))
 sheet.save(f"{W}/sheet.png")
 print(len(fr), "frames, sheet", f"{W}/sheet.png")
-# his line (lock-says.png) in each frame, as runs: which line, from which frame (the scene 4x at 0, 0)
-import numpy as np
-txt = open(f"{W}/art/lock-scene.txt").read().split("\n")
-says = [list(map(int, l.split()[1:6])) for l in txt if l.startswith("says ")]
-if says:
-    x, y, w, h, n = says[0]
-    st = np.asarray(Image.open(f"{W}/art/lock-says.png").convert("RGB"))
-    lines = [st[:, i * w:(i + 1) * w].repeat(4, 0).repeat(4, 1) for i in range(n)]
-    runs = []
-    for i, f in enumerate(fr):
-        a = np.asarray(Image.open(f).convert("RGB"))[4 * y:4 * (y + h), 4 * x:4 * (x + w)]
-        k = next((j for j, m in enumerate(lines) if (a == m).all()), "?")
-        if not runs or runs[-1][0] != k:
-            runs.append([k, i])
-    open(f"{W}/says.txt", "w").write("".join(f"line {k} from frame {i}\n" for k, i in runs))
-    print("says:", " ".join(f"{k}@{i}" for k, i in runs))
 SHEET_EOF
