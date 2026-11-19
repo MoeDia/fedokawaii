@@ -91,6 +91,7 @@ def main():
     d = pathlib.Path(sys.argv[1])
     only = set(sys.argv[2:])
     bad = 0
+    dark_box = {}      # (the same window in both themes: the light shot's shadow ring is not told from its frame by a picture difference, so light takes dark's box when they agree to 40 px)
     for th in ("dark", "light"):
         base = Image.open(d / f"desktop-{th}.png").convert("RGB")
         for r in csv.reader(open(ROOT / "docs/surfaces.tsv", encoding="utf-8"), delimiter="\t"):
@@ -104,6 +105,10 @@ def main():
                 print(f"FAIL {sid} {th}: nothing on the shot")
                 bad += 1
                 continue
+            if th == "dark":
+                dark_box[sid] = b
+            elif sid in dark_box and max(abs(x - y) for x, y in zip(b, dark_box[sid], strict=True)) <= 40:
+                b = dark_box[sid]
             w, h = b[2] - b[0], b[3] - b[1]
             if w > im.width * 0.9:
                 if sid.startswith("terminal"):
