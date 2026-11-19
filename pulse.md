@@ -7,7 +7,7 @@ READY TO TRY (Tue 04:23; S171 read): 1. THE BAR in the face you agreed (v9: squa
 UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-trial = 51747bdb, what the PC ran; snapshot 458); before the lock: snapshot 464, files in ~/.local/state/fedokawaii/backup/20261117-105404; before the notes' column: snapshot 465, ~/.local/state/fedokawaii/backup/20261117-122735; before the bar as a window: snapshot 466, tag pre-bar-window, ~/.local/state/fedokawaii/backup/20261117-145408
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 
-# Round 29 pulse, Fri 20 Nov 00:30 Dubai
+# Round 29 pulse, Fri 20 Nov 00:35 Dubai
 
 Plan: 98 done, 1 now, 1 running, 44 todo
 
@@ -140,6 +140,7 @@ Plan: 98 done, 1 now, 1 running, 44 todo
 ## Last commits
 
 ```
+c91f5f0b Fri 00:30 r29: s186 note: item 4 read, plan for learning/typing/chess visuals
 9848b4c3 Fri 00:11 r29: s186 note: lock squares shot headless both moods
 87c32c59 Thu 23:49 r29: s186 note: Firefox fit measured dark, 8 px on all sides
 22672011 Thu 23:29 r29: s186 note: Firefox fit measured, 8 px on all sides (light)
@@ -154,7 +155,6 @@ d46b579f Thu 20:40 r29: s186 lights: ten-toggle 150 ms test, applied (snapshot 4
 96466a10 Thu 20:25 r29: s186 lights: no fade on/off, keyboard memory never before its frame; rgb test green
 e71cc11b Thu 19:47 r29: s185 applied (snapshot 483), row closed, s186 now
 d85ea2f1 Thu 19:28 r29: s185 lock proven headless in both moods (real gtklock, LOCK4); proof script's stale block cut
-e383cdcf Thu 19:10 r29: s185 tests of the lock and saver rewritten for LOCK4 (art sizes, module constants, saver wall = lock ground); regress rows follow
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
