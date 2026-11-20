@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 03:05 Dubai
+# Round 29 pulse, Sat 21 Nov 03:10 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+18da49a0 Sat 03:06 r29: s193 step 3f try 5: tools are in ~/.local/bin; headless shot still blank, scratch config next
 3c65d727 Sat 02:46 r29: s193 step 3f try 4: cause found (asobi/kawa-term not installed live); apply started
 b42f7bd2 Sat 02:26 r29: s193 step 3f try 3: headless asobi shot still empty; next steps on the row
 fda39fd2 Sat 02:06 r29: s193 step 3f try 2: live asobi shots show gaming mode state only; next steps on the row
@@ -163,7 +164,6 @@ d3c8eb35 Fri 23:25 r29: s193 step 1: umu-launcher, GE-Proton, Bottles read first
 f9c3864a Fri 23:03 r29: s144 waits for the release (todo); s193 now (asobi games, Proton per game, S193-195)
 a435a63e Fri 22:45 r29: s196.1-2: 6881 closed to the internet (lan only), guide and doors lesson say what is true; test_net stand-ins for Jellyfin; s144 now
 3bbcd350 Fri 22:15 r29: p01 done (the report: .claude/notes/r29-report.md, gallery sheet kept outside the tree); s196 now (port 6881, the guide's security part)
-25fe47d9 Fri 21:54 r29: m01 closed: mpv 0.41 hangs at quit without a reachable session bus (harness path), the pair test now runs its own bus; sh00 todo, p01 now (S192.1)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
