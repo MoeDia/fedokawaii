@@ -34,6 +34,10 @@ fi
 if [[ $(cat "$FKH/clock" 2>/dev/null) == wrong ]]; then
   ((code)) && printf '000'; echo "curl: (60) SSL certificate problem: certificate is not yet valid" >&2; exit 60
 fi
+# the newest GE-Proton: the redirect of releases/latest ($FKH/ge-tag names the tag)
+if [[ $url == */proton-ge-custom/releases/latest ]]; then
+  ((code)) && { printf 'https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/%s' "$(cat "$FKH/ge-tag" 2>/dev/null || echo GE-Proton10-99)"; exit 0; }
+fi
 ((code)) && { printf '200'; exit 0; }
 case $url in
   https://mirrors.fedoraproject.org/) exit 0 ;;

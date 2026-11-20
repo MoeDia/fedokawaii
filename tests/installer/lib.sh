@@ -426,6 +426,13 @@ releases() {
   echo pak >"$r/st/Stoat-linux-x64/resources.pak"; echo asar >"$r/st/Stoat-linux-x64/resources/app.asar"
   name=$(. "$REPO/lib/upstream.sh"; echo "$STOAT_ASSET"); (cd "$r/st" && python3 -m zipfile -c "$FKH/dl/$name" Stoat-linux-x64)
   tar -czf "$FKH/dl/satty-x86_64-unknown-linux-gnu.tar.gz" -C "$r/satty" .
+  # umu's zipapp tar (umu/umu-run) and the newest GE-Proton (a folder with `proton`, its .sha512sum beside)
+  mkdir -p "$r/umu/umu"; tool umu-run 1.4.4 "$r/umu/umu/umu-run"
+  name=$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET"); tar -cf "$FKH/dl/$name" -C "$r/umu" umu
+  for old in GE-Proton10-99 GE-Proton11-1; do
+    mkdir -p "$r/ge/$old"; tool proton "$old" "$r/ge/$old/proton"
+    tar -czf "$FKH/dl/$old.tar.gz" -C "$r/ge" "$old"; (cd "$FKH/dl" && sha512sum "$old.tar.gz" >"$old.sha512sum")
+  done
   (cd "$r/yazi" && python3 -m zipfile -c "$FKH/dl/yazi-x86_64-unknown-linux-musl.zip" yazi-x86_64-unknown-linux-musl)
   tar -czf "$FKH/dl/$lgfile" -C "$r/lg" LICENSE README.md lazygit
   tar -cJf "$FKH/dl/JetBrainsMono.tar.xz" -C "$r/jb" .   # (as the Nerd Fonts release: the faces at its top)
@@ -440,6 +447,8 @@ releases() {
     old=$(. "$REPO/lib/upstream.sh"; echo "$TERM_FACE_SUM"); sum=$(sha256sum "$FKH/dl/JetBrainsMono.tar.xz" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
     old=$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_ASSET")" | cut -d' ' -f1)
+    sed -i "s/$old/$sum/" "$f"
+    old=$(. "$REPO/lib/upstream.sh"; echo "$UMU_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET")" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
     old=$(. "$REPO/lib/upstream.sh"; echo "$STOAT_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$STOAT_ASSET")" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"

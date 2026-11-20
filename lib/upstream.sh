@@ -329,7 +329,7 @@ install_umu() {   # the pinned zipapp → ~/.local/share/umu/umu-run (yours; the
   as_user mkdir -p -- "$dir" || return 1
   tar -xf "$REL_DIR/$UMU_ASSET" -C "$REL_DIR/x" --no-same-owner 2>/dev/null || { log "umu archive unreadable"; return 1; }
   [[ -f $REL_DIR/x/umu/umu-run ]] || { log "umu-run not found inside the umu $UMU_TAG archive"; return 1; }
-  as_user install -m 0755 -- "$REL_DIR/x/umu/umu-run" "$dir/umu-run.new" && as_user mv -f -- "$dir/umu-run.new" "$dir/umu-run" || return 1
+  user_put 0755 "$dir/umu-run" <"$REL_DIR/x/umu/umu-run" || return 1   # (root reads its private copy, you write)
   record_tag umu "$UMU_TAG"; rm -rf "$REL_DIR"
   ok "umu $UMU_TAG → ~/.local/share/umu (umu-run)"
 }
@@ -348,7 +348,7 @@ install_ge_proton() {
     || { rm -rf "$tmp"; log "download failed: $url"; return 1; }
   (cd "$tmp" && sha512sum -c --status "$tag.sha512sum") || { rm -rf "$tmp"; log "$tag: its SHA-512 is not the release's — refused"; return 1; }
   as_user mkdir -p -- "$dir" || return 1
-  as_user tar -xzf "$tmp/$tag.tar.gz" -C "$dir" --no-same-owner || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
+  as_user tar -xzf - -C "$dir" --no-same-owner <"$tmp/$tag.tar.gz" || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
   rm -rf "$tmp"; ok "$tag → ~/.local/share/Steam/compatibilitytools.d"
 }
 stoat_current() { [[ $(up_tag stoat) == "$STOAT_TAG" && -x $(stoat_dir)/stoat-desktop ]]; }
