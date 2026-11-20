@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 01:05 Dubai
+# Round 29 pulse, Sat 21 Nov 01:10 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+e560db48 Sat 01:06 r29: s193 step 3d: installer cases for umu and GE-Proton; fix: the user writes them (root's private temp was unreadable)
 c24c1777 Sat 00:48 r29: s193 step 3c: umu zipapp (pinned) and newest GE-Proton fetched by the update path only
 229d1634 Sat 00:29 r29: s193 step 3b: asobi lists his games, a screen per game (play, proton, desktop, remove), install a game asks a name
 339659db Sat 00:04 r29: s193 step 3a: kawa-asobi-game (prefix per game, desktop, exe list, Proton per game, no fetch) with a stand-in test
@@ -163,7 +164,6 @@ fc99715b Fri 12:57 r29: S192: sh00 waits after r01, t05 now; subtitle naming in 
 83cec29c Fri 12:36 r29: sh00 sitting Fri 20 12:35: nothing new, still waits for the final ISO
 f03aa569 Fri 12:16 r29: sh00 sitting Fri 20 12:14: nothing new, still waits for the final ISO
 ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for the final ISO
-35ba5688 Fri 11:36 r29: sh00 sitting Fri 20 11:34: nothing new, still waits for the final ISO
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
