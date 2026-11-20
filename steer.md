@@ -2305,3 +2305,15 @@ Seen from outside, Fri 20 Nov 12:54: since 08:34 every sitting (about one each 2
 1. **A row that waits on another row is not `now`.** Mark sh00 `todo` with "after r01". Take the next `todo` row that can be done today, in the order of S178.3 (the scripted checks k2 to k4, then the remaining rows, the audit rows by script, p01, the ultrareview, then r01).
 2. **The watch must not start a sitting for a row that can only wait.** If the only rows left wait on a running unit, the watch sleeps until that unit ends.
 3. **Add to the subtitle guide** (S191.4): subtitles sit next to the video, named like it with a language code and an optional flag: `Movie Name (2019).en.srt`, `.ar.srt`, `.en.forced.srt`, `.en.sdh.srt`; anime keeps `.ass`. Jellyfin's preferred subtitle language: English.
+
+## S193
+Owner, Fri 20 Nov 12:59, on S189's minimal asobi: "also the ability to quickly install games in ready-made optimised bottles: I click, a super minimal Windows environment pops up, connected to my Linux home folder, where I simply install an exe, then close it and the game is ready in the asobi list (games outside Steam). I want only two ways: enter Steam, or separate games outside it running from those bottles. And important: quickly switch Proton versions per game, just like in Steam, so I can try which one works and stick to it."
+
+1. **Asobi has two kinds of entry and nothing else:** Steam (opens Steam), and his own games (each runs from its own prefix). One list, the menu family.
+2. **"install a game":** one row in asobi.
+   - It asks for the installer (a file picker opening in `~/downloads`) and a name.
+   - It makes a fresh prefix for that game, already set up with the defaults a game needs (DXVK and VKD3D, the fonts and runtimes that installers commonly want, his home folder mapped as a drive), and runs the installer in it. Nothing else of Windows is shown.
+   - When the installer closes, it finds the game's exe (asking only if there is more than one candidate) and adds the game to the list with its icon.
+3. **Proton per game, like Steam:** each game's entry has a "proton" choice listing the versions on the PC (Steam's own Protons and GE-Proton). Changing it takes effect on the next launch and is remembered. A "get the latest GE-Proton" line downloads it only when he picks it (nothing self-updates, his standing rule).
+4. **The tools:** read that day the first-party pages of umu-launcher (Proton outside Steam), GE-Proton and Bottles, choose the simplest that gives items 2 and 3 (umu with a Proton per game is the likely fit), and write the pages and date in the code. Removing a game removes its prefix after asking him.
+5. Test with a real free Windows installer in the VM: install, launch with two Proton versions, remove. Feature list (S153). After the row in hand, before the audit rows.
