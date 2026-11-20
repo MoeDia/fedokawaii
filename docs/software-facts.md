@@ -102,6 +102,20 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 | "Fedora's 7-Zip has no RAR" (yazi.toml, kawa-rar) | true: `7z i` on 7zip 26.04-1 (the PC's build) lists no Rar format; 7zip 26.04-1.fc45 is in the Fedora 45 repo | `7z i`, `dnf --releasever=45 repoquery --available 7zip` |
 | Remaining config comments with "cannot / has no" (zathura key, udiskie, gtk.css) | own-config statements or checked earlier (zathura batch 8); no third-party claim left unchecked | grep of configs/ and bin/, 2026-11-10 |
 
+## asobi: own games (S193), read 2026-11-20
+
+Choice: **umu-launcher with one prefix per game and a GE-Proton or Steam Proton per game** (not Bottles: its CLI exists but it is a GUI-first Flatpak manager with its own runner store, a second tool for the same job).
+
+| Claim | Result | Source |
+|---|---|---|
+| umu runs an exe in a given prefix with a given Proton | true: `WINEPREFIX=~/foo PROTONPATH=~/GE-Proton9-4 umu-run foo.exe`; `GAMEID` arbitrary (default umu-default); a prefix alone: `umu-run ""`; `PROTONPATH` takes a path, a version name or a codename, default UMU-Proton | https://github.com/Open-Wine-Components/umu-launcher and docs/umu.1.scd (no date shown on the pages) |
+| umu fetches the Steam Linux Runtime by itself into `~/.local/share/umu` | true; `UMU_RUNTIME_UPDATE=0` "disables automatic updates"; whether it also blocks the FIRST download is not documented | same README and man page |
+| No-fetch switch for Proton | none documented; a path in `PROTONPATH` means nothing to fetch; only the codename `GE-Proton` or an unset PROTONPATH makes umu download. So asobi always passes a full path, and a test launches with the network off | same man page |
+| GE-Proton outside Steam is supported only via umu; latest GE-Proton11-12, 03 Nov (year not shown); native install into `~/.steam/steam/compatibilitytools.d` | true; the tarball name `GE-Proton11-12-x86_64.tar.gz` is inferred from the README's install script, not seen on the release page | https://github.com/GloriousEggroll/proton-ge-custom and /releases/latest |
+| umu-launcher latest tag 1.4.4, 25 Jul | true; the README lists Nobara (`dnf install umu-launcher`), not Fedora; the Fedora package page was unreachable (404). Package state on Fedora 45: to check with `dnf info umu-launcher` on the PC in step 2 | https://github.com/Open-Wine-Components/umu-launcher/releases/latest |
+| Bottles has a CLI | true: `bottles-cli new/run/edit`, runners by name | https://docs.usebottles.com/advanced/cli.md |
+| Wine's `explorer /desktop=name,WxH` | NOT verified (winehq's wiki blocked the fetch); read `man wine` on the PC in step 2 | unreachable |
+
 ## Not yet audited (honest list)
 
 Still to do, in later passes: "has no X / only does Y" sentences in the lessons and tools/ (README, guide and configs are done).
