@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# kawa-jellyfin-wizard — finishes Jellyfin's first-run wizard over its own API (jellyfin.org/docs,
+# API at /api-docs): user dia, admin, NO password (the server is LAN only; the owner sets one if
+# he wants), metadata English/AE, remote access off, three libraries on ~/media. Safe to run twice.
+set -u
+home=${1:?home}
+B=http://127.0.0.1:8096
+j() { curl -fsS -H 'Content-Type: application/json' "$@"; }
+for _ in $(seq 60); do curl -fsS "$B/health" >/dev/null 2>&1 && break; sleep 1; done
+done_=$(j "$B/System/Info/Public" | python3 -c 'import sys,json;print(json.load(sys.stdin)["StartupWizardCompleted"])')
+if [[ $done_ != True ]]; then
+  j -X POST "$B/Startup/Configuration" -d '{"UICulture":"en-US","MetadataCountryCode":"AE","PreferredMetadataLanguage":"en"}' >/dev/null
+  j "$B/Startup/User" >/dev/null
+  j -X POST "$B/Startup/User" -d '{"Name":"dia"}' >/dev/null
+  j -X POST "$B/Startup/RemoteAccess" -d '{"EnableRemoteAccess":false,"EnableAutomaticPortMapping":false}' >/dev/null
+  j -X POST "$B/Startup/Complete" >/dev/null
+fi
+auth='MediaBrowser Client="fedokawaii", Device="setup", DeviceId="fedokawaii-setup", Version="1"'
+login() { j -X POST "$B/Users/AuthenticateByName" -H "Authorization: $auth" -d "{\"Username\":\"$1\",\"Pw\":\"\"}"; }
+resp=$(login dia) || resp=$(login jellyfin) || exit 1   # a wizard that stopped early left the default name
+tok=$(python3 -c 'import sys,json;print(json.load(sys.stdin)["AccessToken"])' <<<"$resp")
+uid=$(python3 -c 'import sys,json;print(json.load(sys.stdin)["User"]["Id"])' <<<"$resp")
+H="Authorization: $auth, Token=\"$tok\""
+if [[ $(python3 -c 'import sys,json;print(json.load(sys.stdin)["User"]["Name"])' <<<"$resp") != dia ]]; then
+  j -H "$H" "$B/Users/$uid" | python3 -c 'import sys,json;u=json.load(sys.stdin);u["Name"]="dia";print(json.dumps(u))' |
+    j -X POST -H "$H" "$B/Users?userId=$uid" -d @- >/dev/null
+  j -X POST -H "$H" "$B/Users/$uid/Password" -d '{"CurrentPw":"","NewPw":"","ResetPassword":true}' >/dev/null
+fi
+have=$(j -H "$H" "$B/Library/VirtualFolders" | python3 -c 'import sys,json;print(" ".join(f["Name"] for f in json.load(sys.stdin)))')
+for spec in "Films:movies:films" "Series:tvshows:series" "Anime:tvshows:anime"; do
+  IFS=: read -r name type dir <<<"$spec"
+  [[ " $have " == *" $name "* ]] && continue
+  j -X POST -H "$H" "$B/Library/VirtualFolders?name=$name&collectionType=$type&refreshLibrary=true" \
+    -d "{\"LibraryOptions\":{\"PathInfos\":[{\"Path\":\"$home/media/$dir\"}],\"PreferredMetadataLanguage\":\"en\",\"MetadataCountryCode\":\"AE\",\"EnableRealtimeMonitor\":true}}" >/dev/null
+done
+# hardware transcoding: VAAPI on the render node
+j -H "$H" "$B/System/Configuration/encoding" | python3 -c '
+import sys,json
+c=json.load(sys.stdin);c.update(HardwareAccelerationType="vaapi",VaapiDevice="/dev/dri/renderD128",EnableHardwareEncoding=True)
+print(json.dumps(c))' | j -X POST -H "$H" "$B/System/Configuration/encoding" -d @- >/dev/null
+# DLNA off (no plugin in 12.x by default; nothing to do), LAN-only stays in the firewall
+echo "jellyfin wizard: done"

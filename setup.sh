@@ -2338,7 +2338,7 @@ s_jellyfin() {
   [[ -e $TARGET_HOME/media/README.txt ]] || as_user tee "$TARGET_HOME/media/README.txt" >/dev/null <<'TXT'
 Jellyfin reads this folder. One folder per title, the year in brackets:
   films/Spirited Away (2001)/Spirited Away (2001).mkv
-  series/Cowboy Bebop (1998)/Season 01/Cowboy Bebop S01E01.mkv
+  series/Cowboy Bebop (1998)/Season 01/Cowboy Bebop S01E01.mkv   (specials: Season 00)
   anime/ the same as series
 Open http://localhost:8096 (the TV and phone: this PC's address, port 8096).
 TXT
@@ -2346,6 +2346,9 @@ TXT
   setfacl -R -m u:jellyfin:rX "$TARGET_HOME/media"
   setfacl -R -d -m u:jellyfin:rX "$TARGET_HOME/media"
   systemctl enable --now jellyfin.service
+  # the wizard over the API: user dia, no password (LAN only), three libraries, VAAPI
+  install -m 0755 "$REPO_DIR/configs/setup/kawa-jellyfin-wizard" /usr/local/sbin/kawa-jellyfin-wizard
+  /usr/local/sbin/kawa-jellyfin-wizard "$TARGET_HOME" || warn "jellyfin wizard did not finish; run kawa-jellyfin-wizard $TARGET_HOME"
 }
 # s_report — the machine's health in one file (fedokawaii-report: ~/fedokawaii-report.txt),
 # made by itself once, at the first start of the finished desktop: it waits for your session,
