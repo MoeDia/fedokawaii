@@ -178,6 +178,7 @@ PKG_APPS=(
                                                     #   (+ rust-analyzer, clippy, rustfmt) — both in your home (setup.sh: s_dev)
   podman                                            # the dojo (bin/dojo, rootless) and Prowlarr's container
   rb_libtorrent-python3                             # torrents: the engine of kawa-torrents, on Fedora's python3
+  acl                                               # setfacl: the media server reads ~/media, the rest of the home stays closed (setup.sh: s_jellyfin)
   jellyfin                                          # media server for the TV, phone and Mac (LAN only, 8096). Source: RPM Fusion free, the way
                                                     #   jellyfin.org/docs/general/installation/advanced/community names for Fedora (read 2026-11-20)
 )

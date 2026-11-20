@@ -2327,6 +2327,26 @@ smart_said() {   # what smartd found (its environment), as a notice kept until c
   [[ -n ${SMARTD_MESSAGE:-} ]] || return 0
   as_user kawa-foryou add "drive-${SMARTD_FAILTYPE:-health}" "a drive reports a problem (${SMARTD_DEVICE:-unknown})" "${SMARTD_MESSAGE:0:160} · make a backup now: quick settings → backup"
 }
+# s_jellyfin — the media server (lib/manifest.sh, port 8096 LAN only: configs/setup/net-allow.list).
+# Films, series and anime live in ~/media; the service user reads them through an ACL (search
+# only on the home itself, read on ~/media, default entries so new files follow), the rest of the
+# home stays closed. Started, never configured: the first-run wizard is the owner's (S190)
+s_jellyfin() {
+  pkg_installed jellyfin || return 0
+  local d
+  for d in films series anime; do as_user mkdir -p "$TARGET_HOME/media/$d"; done
+  [[ -e $TARGET_HOME/media/README.txt ]] || as_user tee "$TARGET_HOME/media/README.txt" >/dev/null <<'TXT'
+Jellyfin reads this folder. One folder per title, the year in brackets:
+  films/Spirited Away (2001)/Spirited Away (2001).mkv
+  series/Cowboy Bebop (1998)/Season 01/Cowboy Bebop S01E01.mkv
+  anime/ the same as series
+Open http://localhost:8096 (the TV and phone: this PC's address, port 8096).
+TXT
+  setfacl -m u:jellyfin:x "$TARGET_HOME"
+  setfacl -R -m u:jellyfin:rX "$TARGET_HOME/media"
+  setfacl -R -d -m u:jellyfin:rX "$TARGET_HOME/media"
+  systemctl enable --now jellyfin.service
+}
 # s_report — the machine's health in one file (fedokawaii-report: ~/fedokawaii-report.txt),
 # made by itself once, at the first start of the finished desktop: it waits for your session,
 # reads everything (the install, verify, the journal, the session's parts, the network)
@@ -2489,6 +2509,7 @@ s_finalize() {
   systemctl enable --now fstrim.timer              # weekly TRIM (Fedora's preset, made explicit)
   s_scrub                                          # the monthly Btrfs scrub
   s_smart                                          # smartd: a failing drive said at once
+  s_jellyfin                                       # the media server, ~/media, LAN only
   s_report                                         # the health report, after the first start
   # the tidying before the baseline (a snapshot would keep every cached download for good) and
   # before the snapshot hooks (its autoremove is no change worth a snapshot); none of it can
