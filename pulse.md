@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 10:30 Dubai
+# Round 29 pulse, Fri 20 Nov 10:35 Dubai
 
 Plan: 104 done, 1 now, 42 todo
 
-- **now** sh00: S125 (inbox, 14:43): the last deliverable: a real native PNG of every surface and state of the registry in dark and light (count = entries x 2), from the final ISO installed fresh on this PC after the last reset; what cannot be shot here (boot menu, splash, greeter) from a VM of the same ISO, labelled; 2x crops of small elements; each looked at before it ships; shots-final/ with index.md on branch pulse and one archive on the release; nothing private in view (after d00 and the final reset [S182.1 checked Thu 19: quick settings has no FreeSync switch (test_quick: --do vrr rc 2); sh00 waits for the final ISO])
+- **now** sh00: S125 (inbox, 14:43): the last deliverable: a real native PNG of every surface and state of the registry in dark and light (count = entries x 2), from the final ISO installed fresh on this PC after the last reset; what cannot be shot here (boot menu, splash, greeter) from a VM of the same ISO, labelled; 2x crops of small elements; each looked at before it ships; shots-final/ with index.md on branch pulse and one archive on the release; nothing private in view (after d00 and the final reset [S182.1 checked Thu 19: quick settings has no FreeSync switch (test_quick: --do vrr rc 2); sh00 waits for the final ISO; Fri 20 10:40 sitting: inbox S188-S191 all done, no new open block, no final ISO yet (iso-final.log is Wed 18, red on carry-back; old), nothing to shoot])
 
 ## Audit (r29-audit.tsv)
 
