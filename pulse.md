@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 22:40 Dubai
+# Round 29 pulse, Fri 20 Nov 22:45 Dubai
 
 Plan: 107 done, 1 now, 40 todo
 
-- **now** s196: S196.1-2: close 6881 (tcp, udp) in the public zone of configs/setup/net-allow.list, its test first; the guide ch. 33.3 and ch. 34 table say what is true now (zones public and kawa-lan, no UPnP, localhost-only listeners), no "FedoraServer zone" (from inbox S196; the security check (S196.3) comes after the ultrareview)
+- **now** s144: S144.A: the live page checked after every sitting (resting until when, his items done and open, tokens line) and a review part: every registry surface, Refined and Minimal side by side, dark and light, 1:1 and zoom, numbers beside, filter, seen marks, arrow keys; a comment box and three marks per surface and skin plus one overall choice, saved at once and written to review/comments.tsv on branch pulse; comments need the token of ~/.config/fedokawaii/remote-token; never commands; filled as surfaces finish (S174.4: after the release (docs/AFTER-RELEASE.md). )
 
 ## Audit (r29-audit.tsv)
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 40 todo
 ## Last commits
 
 ```
+a435a63e Fri 22:45 r29: s196.1-2: 6881 closed to the internet (lan only), guide and doors lesson say what is true; test_net stand-ins for Jellyfin; s144 now
 3bbcd350 Fri 22:15 r29: p01 done (the report: .claude/notes/r29-report.md, gallery sheet kept outside the tree); s196 now (port 6881, the guide's security part)
 25fe47d9 Fri 21:54 r29: m01 closed: mpv 0.41 hangs at quit without a reachable session bus (harness path), the pair test now runs its own bus; sh00 todo, p01 now (S192.1)
 938aae93 Fri 13:19 r29: t05 test_report green: SPOT-06 check follows the Firefox entry; m01 now
@@ -163,7 +164,6 @@ ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for 
 62e8b7c6 Fri 08:34 r29: g01 closed on the smoke result (verify 276 passed, 0 unknown messages); sh00 stays now, waits for the final ISO
 db17a0ba Fri 08:14 r29: s188/s191 verified (weave default pixel-identical, squares, folders, guide); next row now
 e14eae35 Fri 08:02 r29: s187 fetch squares measured on the cells, test; s188 now; regress rows of the removed to-do dropped
-5db2c799 Fri 07:33 r29: s190 done: guide paragraph, pulse line; s187 now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
