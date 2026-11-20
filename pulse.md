@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 12:35 Dubai
+# Round 29 pulse, Fri 20 Nov 12:40 Dubai
 
 Plan: 104 done, 1 now, 42 todo
 
@@ -146,6 +146,7 @@ Plan: 104 done, 1 now, 42 todo
 ## Last commits
 
 ```
+83cec29c Fri 12:36 r29: sh00 sitting Fri 20 12:35: nothing new, still waits for the final ISO
 f03aa569 Fri 12:16 r29: sh00 sitting Fri 20 12:14: nothing new, still waits for the final ISO
 ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for the final ISO
 35ba5688 Fri 11:36 r29: sh00 sitting Fri 20 11:34: nothing new, still waits for the final ISO
@@ -160,7 +161,6 @@ e14eae35 Fri 08:02 r29: s187 fetch squares measured on the cells, test; s188 now
 65dd2885 Fri 06:54 r29: s190 repair runs s_jellyfin; jellyfin live on this PC
 7e0e9f2d Fri 06:32 r29: s190 sitting 5, apply started
 02a7f05e Fri 06:14 r29: s190 sitting 4 noted on the row
-14437eea Fri 06:12 r29: s190 jellyfin launcher entry (pixel tv), fixtures, verify checks
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
