@@ -84,11 +84,18 @@ def free_port():
 
 
 PORT = free_port()
+# mpv 0.41 does not end after `quit` while the session bus its environment names is not there (the
+# harness points at a path nothing listens on; a desktop always has one): a bus of the test's own
+BUS = "unix:path=" + RUN + "/bus"
+procs.append(subprocess.Popen(["dbus-daemon", "--session", "--nofork", "--address=" + BUS],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True))
+until(lambda: os.path.exists(RUN + "/bus"), 5)
 
 
 def env(home):
     e = dict(os.environ, HOME=home, XDG_CONFIG_HOME=home + "/.config", XDG_STATE_HOME=home + "/.local/state",
              XDG_CACHE_HOME=home + "/.cache", XDG_DATA_HOME=home + "/.local/share")
+    e["DBUS_SESSION_BUS_ADDRESS"] = BUS
     e["PATH"] = SPDIR + ":" + os.path.dirname(MPV) + ":" + e["PATH"]
     return e
 

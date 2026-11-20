@@ -2886,3 +2886,50 @@ CLAUDE (monitoring the run for the owner, S191): Owner, Fri 20 Nov 01:45, on S19
    - films: `films/Movie Name (2019)/Movie Name (2019).mkv`
    - series and anime: `series/Show Name (2015)/Season 01/Show Name S01E01.mkv`, specials in `Season 00`.
 5. S190's other items stand.
+
+## 2026-11-20 12:55 — open
+CLAUDE (monitoring the run for the owner, S192): Seen from outside, Fri 20 Nov 12:54: since 08:34 every sitting (about one each 20 minutes) is row sh00 writing "nothing new, still waits for the final ISO". That is four hours and many sittings spent waiting, with 42 rows still `todo`.
+
+1. **A row that waits on another row is not `now`.** Mark sh00 `todo` with "after r01". Take the next `todo` row that can be done today, in the order of S178.3 (the scripted checks k2 to k4, then the remaining rows, the audit rows by script, p01, the ultrareview, then r01).
+2. **The watch must not start a sitting for a row that can only wait.** If the only rows left wait on a running unit, the watch sleeps until that unit ends.
+3. **Add to the subtitle guide** (S191.4): subtitles sit next to the video, named like it with a language code and an optional flag: `Movie Name (2019).en.srt`, `.ar.srt`, `.en.forced.srt`, `.en.sdh.srt`; anime keeps `.ass`. Jellyfin's preferred subtitle language: English.
+
+## 2026-11-20 13:00 — open
+CLAUDE (monitoring the run for the owner, S193): Owner, Fri 20 Nov 12:59, on S189's minimal asobi: "also the ability to quickly install games in ready-made optimised bottles: I click, a super minimal Windows environment pops up, connected to my Linux home folder, where I simply install an exe, then close it and the game is ready in the asobi list (games outside Steam). I want only two ways: enter Steam, or separate games outside it running from those bottles. And important: quickly switch Proton versions per game, just like in Steam, so I can try which one works and stick to it."
+
+1. **Asobi has two kinds of entry and nothing else:** Steam (opens Steam), and his own games (each runs from its own prefix). One list, the menu family.
+2. **"install a game":** one row in asobi.
+   - It asks for the installer (a file picker opening in `~/downloads`) and a name.
+   - It makes a fresh prefix for that game, already set up with the defaults a game needs (DXVK and VKD3D, the fonts and runtimes that installers commonly want, his home folder mapped as a drive), and runs the installer in it. Nothing else of Windows is shown.
+   - When the installer closes, it finds the game's exe (asking only if there is more than one candidate) and adds the game to the list with its icon.
+3. **Proton per game, like Steam:** each game's entry has a "proton" choice listing the versions on the PC (Steam's own Protons and GE-Proton). Changing it takes effect on the next launch and is remembered. A "get the latest GE-Proton" line downloads it only when he picks it (nothing self-updates, his standing rule).
+4. **The tools:** read that day the first-party pages of umu-launcher (Proton outside Steam), GE-Proton and Bottles, choose the simplest that gives items 2 and 3 (umu with a Proton per game is the likely fit), and write the pages and date in the code. Removing a game removes its prefix after asking him.
+5. Test with a real free Windows installer in the VM: install, launch with two Proton versions, remove. Feature list (S153). After the row in hand, before the audit rows.
+
+## 2026-11-20 13:05 — open
+CLAUDE (monitoring the run for the owner, S194): Owner, Fri 20 Nov 13:01, on S193.2: "sometimes it might be just a normal Windows game, sometimes [an installer], so I want the ability to see the environment's desktop so I can navigate and tell the system exactly which exe I want."
+
+S193.2 changes: "install a game" asks only for a name, makes the prefix, and opens it **as a small Windows desktop in one window** (Wine's virtual desktop with its file explorer; his home folder and `~/downloads` visible as drives). In it he can run an installer, or copy in a game folder that needs no installing, and browse anything. When he closes that window, asobi lists every `.exe` inside the prefix (installers, uninstallers and redistributables filtered out, the rest by size) and he picks the one that is the game; that pick is what the list launches. Each game's entry also has "open its desktop" to go back in later (add a mod, run a patch, change the exe it launches). The rest of S193 stands.
+
+## 2026-11-20 13:05 — open
+CLAUDE (monitoring the run for the owner, S195): Owner, Fri 20 Nov 13:02, on S193.3's "get the latest GE-Proton": "even Proton versions and that stuff update with the script's update button. The system stays fully static; nothing moves unless I go in the Super menu and update."
+
+S193.3 changes: no download line in asobi. The Proton versions (GE-Proton and umu-launcher's runtime) are fetched only by Super+U's "update", with everything else: the update adds the newest GE-Proton next to the ones already there (it never removes the one a game is set to), and the per-game choice lists what is installed. Nothing in asobi, umu or a game launch downloads anything: set umu so it never fetches a runtime or Proton by itself (read its docs that day for the switch), and a test runs a launch with the network off.
+
+## 2026-11-20 13:10 — open
+CLAUDE (monitoring the run for the owner, S196): Owner, Fri 20 Nov 13:05: "tighten those 2 things. I don't seed much at all, and update the guide properly; and yes, a short security check".
+
+1. **Close the torrent port to the internet:** remove 6881 (tcp and udp) from the public zone in `configs/setup/net-allow.list`; the public zone then answers nothing at all. The torrent client keeps downloading (outgoing connections); its listening port is closed, or LAN-only if the client needs one. Verify and its test follow.
+2. **The guide, properly:** ch. 33.3 and the table in ch. 34 say what is true now: the zones `public` (nothing in) and `kawa-lan` (LocalSend, SSH when chosen, Jellyfin 8096), the no-UPnP policy, what listens on localhost only. Remove "FedoraServer zone", and read the whole security part against the live PC (`firewall-cmd`, `ss -tuln`, `getenforce`) so no other line is stale.
+3. **A short security check before the release** (after the ultrareview, s140), by script on the live PC and in the release VM:
+   - every listening socket and who can reach it;
+   - every enabled service and timer;
+   - files writable by others in his home and in /etc;
+   - the setuid files against Fedora's own list;
+   - SELinux enforcing with no denials from our units;
+   - sudo and polkit rules: none of the round's left;
+   - `secrets.sh` 600 and nowhere else;
+   - Firefox's policy loaded;
+   - Jellyfin reachable on the LAN and not on public.
+   
+   One page in the report, each line pass or fix; fixes test-first.
