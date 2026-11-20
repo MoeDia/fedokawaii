@@ -26,7 +26,7 @@ while IFS=' ' read -r p w when rest; do
   [[ $when == @(always|ssh|remote) ]] && _ok || _no "$p: $when is no condition"
   [[ -n $rest ]] && _ok || _no "$p has no reason"
 done < <(grep '^[0-9]' "$REPO/configs/setup/net-allow.list")
-eq "$(grep -v '^#' "$REPO/configs/setup/net-allow.list" | grep -c 'world')" 2 "two world doors, torrents' alone: a new one is a decision, and this test says so"
+eq "$(grep -v '^#' "$REPO/configs/setup/net-allow.list" | grep -c 'world')" 0 "no world door: the public zone answers nothing; a new one is a decision, and this test says so"
 
 case_ "a machine that never had our firewall (Fedora Server's default zone, its stock open services): made in one step, one reload, every door as the list says"
 back built
@@ -36,8 +36,8 @@ printf '<zone>\n  <service name="ssh"/>\n  <service name="cockpit"/>\n</zone>\n'
 : >"$W/etc/firewalld/zones/public.xml.old"
 : >"$CALLS"; step net_firewall; eq "$RC" 0 "$OUT"
 has "$(zone public)" '<zone target="DROP">'
-for d in 'port="6881" protocol="tcp"' 'port="6881" protocol="udp"'; do has "$(zone public)" "$d"; has "$(zone kawa-lan)" "$d"; done
-lacks "$(zone public)" 53317; lacks "$(zone public)" 'service name'; lacks "$(zone public)" '<forward/>'
+for d in 'port="6881" protocol="tcp"' 'port="6881" protocol="udp"'; do lacks "$(zone public)" "$d"; has "$(zone kawa-lan)" "$d"; done
+lacks "$(zone public)" '<port'; lacks "$(zone public)" 53317; lacks "$(zone public)" 'service name'; lacks "$(zone public)" '<forward/>'
 for d in 'port="53317" protocol="tcp"' 'port="53317" protocol="udp"' 'port="546" protocol="udp"'; do has "$(zone kawa-lan)" "$d"; done
 for s in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 fc00::/7 fe80::/10; do has "$(zone kawa-lan)" "<source address=\"$s\"/>"; done
 lacks "$(zone kawa-lan)" 'target='; lacks "$(zone kawa-lan)" '<forward/>'
@@ -142,11 +142,11 @@ rm -f "$FKH/mark" "$FKH/resolv-domains"
 case_ "verify: a sound machine passes; each difference named, and it fails"
 back built
 V; eq "$RC" 0 "$(grep '✘' <<<"$OUT" | head -n4 | tr '\n' '|')"
-has "$OUT" "✔  the firewall: only the list's doors (world: 6881/tcp 6881/udp"
+has "$OUT" "✔  the firewall: only the list's doors (world:  · LAN: "
 has "$OUT" "✔  the kernel's network settings in force"; has "$OUT" "✔  names go over TLS; no LLMNR, no mDNS"
 has "$OUT" "✔  what listens: only the list's doors"; has "$OUT" "✔  no forwarding"; has "$OUT" "✔  sshd off"
 sed -i 's|</zone>|  <port port="22" protocol="tcp"/>\n</zone>|' "$FKH/fw-run/zones/public.xml"
-V; eq "$RC" 3; has "$OUT" "✘  the firewall: zone public opens ports [22/tcp 6881/tcp 6881/udp], the list says [6881/tcp 6881/udp]"
+V; eq "$RC" 3; has "$OUT" "✘  the firewall: zone public opens ports [22/tcp], the list says []"
 back built; sed -i 's|</zone>|  <service name="ssh"/>\n</zone>|' "$FKH/fw-run/zones/kawa-lan.xml"
 V; eq "$RC" 3; has "$OUT" "✘  the firewall: zone kawa-lan opens services: ssh"
 back built; sed -i 's/ target="DROP"//' "$FKH/fw-run/zones/public.xml"

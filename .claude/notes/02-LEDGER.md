@@ -5687,3 +5687,4 @@ r29-note-s187: fetch squares measured from captures (foot in headless dwl, both 
 - r29-note-s188: default wallpaper = weave alone (cache pictures pixel-identical to weave-*.png), square marks, circle from middle; verified 2026-11-20 08:20
 r29-note-s192: sh00 todo after r01, t05 now; subtitle naming added to guide 5.5 (Jellyfin English preference stated in the guide only, not set by setup; checked: text read back).
 r29-note-t05: test_report green (129/0) on this PC Fri 20 Nov 13:30; SPOT-06 check follows the Firefox entry; a stale stopped kawa-nowplaying (Nov 16) killed.
+- r29-note-s196: 6881 lan-only in the list, test_net 218 green, guide security part current; live PC firewall changes at the next apply (verified by test, not yet live).

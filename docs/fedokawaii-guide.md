@@ -7902,8 +7902,8 @@ pauses it, or **d** removes it and keeps its files.
 **Speed.** Unlimited by default. **t** turns *slow* on and off: downloads held to 1 MB/s and
 uploads to 200 KB/s, for when the line is needed for something else.
 
-**Ports.** libtorrent listens on **6881** (TCP and UDP, opened in the firewall by setup: the
-one port the whole internet can reach). It cannot ask your router to forward it: the firewall
+**Ports.** libtorrent listens on **6881** (TCP and UDP, opened by setup to the home network only:
+the internet reaches nothing, and downloads go out through connections this machine opens). It cannot ask your router to forward it: the firewall
 stops UPnP and NAT-PMP on their way out (§33.3). If 6881 is busy, fewer peers can reach you;
 the engine's journal says *port not free*.
 
@@ -12131,8 +12131,8 @@ firewall from it (`lib/net.sh`), and verify and the report hold the machine agai
 
 | Zone | Who | What gets in |
 |---|---|---|
-| `public` | the network card: the whole internet (over IPv6 this machine has a public address, reachable from anywhere) | torrents (6881). All else gets silence: not even a ping is answered |
-| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | also LocalSend (53317) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
+| `public` | the network card: the whole internet (over IPv6 this machine has a public address, reachable from anywhere) | nothing: every port is silent, not even a ping is answered. Downloads work all the same, since they are connections this machine opens |
+| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | LocalSend (53317), Jellyfin (8096), the torrent engine's port (6881) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
 
 ```text
 $ sudo firewall-cmd --get-active-zones
@@ -12141,7 +12141,7 @@ kawa-lan
 public (default)
   interfaces: enp8s0
 $ sudo firewall-cmd --zone=public --list-ports
-6881/tcp 6881/udp
+
 ```
 
 *(for example)* A third piece, the policy `kawa-no-upnp`, stops UPnP and NAT-PMP on their way out:
@@ -12255,7 +12255,7 @@ lines are systemd-resolved's stubs; `127.0.0.1:9696` is Prowlarr, while it runs.
   show the result.
 - systemd-resolved turns names into addresses through its stub at `127.0.0.53`, and caches
   them.
-- firewalld lets in only what the zone allows; here, the torrent engine's port 6881 and no SSH.
+- firewalld lets in only what the zone allows; here nothing from the internet, and from the home network LocalSend, Jellyfin and the torrent port 6881, SSH only when chosen.
 - When the internet is down, check in order: an address, a route, names, the web.
 
 **Check yourself**
@@ -12289,7 +12289,7 @@ Each layer limits a different kind of mistake or attack:
 | permissions (§24.2) | one user's programs touching another's files | your home is yours alone; `secrets.sh` is 600 |
 | users and privilege (§24.1) | ordinary programs changing the system | root only through `sudo` and polkit, after your password |
 | **SELinux** | a program doing what its type may not, even as root | `enforcing`, the *targeted* policy |
-| **firewalld** | connections from outside that nothing asked for | `FedoraServer` zone, no SSH unless chosen |
+| **firewalld** | connections from outside that nothing asked for | zones `public` (nothing in) and `kawa-lan` (the home network), no UPnP, no SSH unless chosen |
 | **Secure Boot** | a changed boot loader or kernel | shim, GRUB and the kernel checked at every start (§29.1) |
 | **signed packages** | a package changed on its way, or from someone else | every repository with `gpgcheck`; keys checked by fingerprint (§27.5) |
 | **rootless containers** | a containerised program reaching the system | Prowlarr as you, in its own user namespace |
@@ -12735,7 +12735,7 @@ cat /var/lib/fedokawaii/last-verify    # → 1792039927 179 0 1
 | GPU & media | hardware video decoding · Vulkan · btop's view of an AMD card (the ROCm SMI library) · ffmpeg encoders |
 | drivers and firmware | every package this hardware needs (microcode, Wi-Fi, sound DSP, missing firmware, Intel's video decoding beside an AMD card; one missing is a warning: update and repair install it) · microcode loaded at boot · every network, display, sound and USB device held by a driver · Wi-Fi managed by NetworkManager · device firmware updates, when fwupd knows of any (shown, never a fault) · udisks answers, so drives open · which driver opens NTFS |
 | compositor & login | dwl version and pinned commit, XWayland, its own wlroots and every library, the patch (keys, gaps, frames, centring, layout) · the session launcher and its keyboard layouts · the greetd SELinux module, the login screen (kawa-greet in cage, for you) and its look for both themes · greetd alone on tty1, after the splash, and a login screen that cannot start said on tty1 · the pixel font crisp for every account · the lock's quick wrong-password answer (its PAM file) and its words without its module · the yazi file dialog built and known to the portals |
-| services | greetd, Bluetooth, snapper timers, fstrim, PipeWire · the tuned profile · Wi-Fi power saving off · the Bluetooth dongle's power saving off · ntsync · linger · shutdown's 30 s for your services · `secrets.sh` private · Prowlarr: its key in `secrets.sh`, its container file current, its start waiting on nothing online (no `podman-user-wait-network-online.service`), running, answering, taking the key, its files yours, the usual eight indexers (a warning when one is missing) · podman's database · `~/downloads` outside the snapshots · the SSH policy and firewall ports (6881 for torrents, 53317 for LocalSend) |
+| services | greetd, Bluetooth, snapper timers, fstrim, PipeWire · the tuned profile · Wi-Fi power saving off · the Bluetooth dongle's power saving off · ntsync · linger · shutdown's 30 s for your services · `secrets.sh` private · Prowlarr: its key in `secrets.sh`, its container file current, its start waiting on nothing online (no `podman-user-wait-network-online.service`), running, answering, taking the key, its files yours, the usual eight indexers (a warning when one is missing) · podman's database · `~/downloads` outside the snapshots · the SSH policy and firewall ports (6881 for torrents and 53317 for LocalSend, home network only) |
 | upstream binaries (lib/upstream.sh) | present, every library resolves, `--version` runs · the desktop's face, Sumi UI, and the terminal's, UDEV Gothic NF · LocalSend · Syncplay · ble.sh |
 | applications | Helium actually starts · Claude Code · neovim · Torrents whole, on Fedora's python3 and libtorrent, its key only in `secrets.sh` · mpv in the bar · yt-dlp's JavaScript runtime · lazygit · qalc · restic |
 | snapshots | a snapper config for `/` · the baseline snapshot (a warning when it is gone) · a snapshot pair around every DNF run · the snapshots' bounds · the monthly Btrfs scrub, and what the last one found |

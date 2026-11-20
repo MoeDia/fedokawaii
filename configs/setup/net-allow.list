@@ -9,8 +9,8 @@
 #        shut   a program binds it on every address; the firewall keeps it closed
 # WHEN   always
 #        ssh    SSH_SERVER=yes and a key in ~/.ssh/authorized_keys (keys only: no key, no sshd)
-6881/tcp    world  always  torrents: peers connect in
-6881/udp    world  always  torrents: DHT and uTP
+6881/tcp    lan    always  torrents: peers on the home network (the internet gets nothing; downloads go out)
+6881/udp    lan    always  torrents: DHT and uTP, home network only
 53317/tcp   lan    always  LocalSend: files coming in
 53317/udp   lan    always  LocalSend: devices finding each other
 8096/tcp    lan    always  Jellyfin: the TV, phone and Mac on the home network

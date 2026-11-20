@@ -38,6 +38,7 @@ case " $* " in
   *" --info-policy="*) p=$(arg info-policy)
     if [[ $p == allow-host-ipv6 && ! -f $FKH/no-allow-host-ipv6 ]] || [[ -f $R/policies/$p.xml ]]; then echo "$p (active)"
     else echo "Error: INVALID_POLICY: $p" >&2; exit 154; fi ;;
+  *" --query-port="*) grep -q "port=\"$(arg query-port | sed 's|/.*||')\" protocol=\"$(arg query-port | sed 's|.*/||')\"" "$R/zones/$(arg zone || default).xml" 2>/dev/null; exit $? ;;
   *" --list-all "*) list_all "$(arg zone || default)" ;;
 esac
 exit 0

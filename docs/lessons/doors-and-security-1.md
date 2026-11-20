@@ -37,7 +37,7 @@ a numbered door on one machine, from 1 to 65535; a program listens at it
 the rules that decide which connections from outside may reach a door
 ```
 
-Most doors here are shut. 6881 is open to the internet for torrents. Other doors, such as LocalSend's 53317, are open only to the private network at home. A program such as Prowlarr listens only on 127.0.0.1, an address that means this machine alone, so nobody outside can reach it.
+Most doors here are shut. No door is open to the internet. Doors such as the torrent client's 6881 and LocalSend's 53317 are open only to the private network at home. A program such as Prowlarr listens only on 127.0.0.1, an address that means this machine alone, so nobody outside can reach it.
 
 ## exercise
 Warm-up: Predict first. A program listens on 127.0.0.1:9696. Can a phone on your home network reach it?
@@ -64,9 +64,9 @@ proof: grep -q 'Prowlarr, Ollama and the rest listen on this machine only' docs/
 A firewall is a list of rules in the kernel. A connection from outside is checked against it before any program sees it, and a door with no rule gets silence. This desktop has two lists, one for the whole internet and one for private addresses. The second is a little more open, because your own devices live there.
 
 ```picture
-<svg viewBox="0 0 440 100" role="img" aria-label="the internet reaches only port 6881; the home network also reaches LocalSend; this machine reaches all">
-<g data-step="1"><rect class="line" x="8" y="12" width="130" height="30" rx="2"/><text class="ink" x="73" y="32" text-anchor="middle">internet: 6881</text></g>
-<g data-step="2"><rect class="line" x="150" y="12" width="150" height="30" rx="2"/><text class="ink" x="225" y="32" text-anchor="middle">home: + 53317</text></g>
+<svg viewBox="0 0 440 100" role="img" aria-label="the internet reaches nothing; the home network reaches the torrent port and LocalSend; this machine reaches all">
+<g data-step="1"><rect class="line" x="8" y="12" width="130" height="30" rx="2"/><text class="ink" x="73" y="32" text-anchor="middle">internet: none</text></g>
+<g data-step="2"><rect class="line" x="150" y="12" width="150" height="30" rx="2"/><text class="ink" x="225" y="32" text-anchor="middle">home: 6881, 53317</text></g>
 <g data-step="3"><rect class="mark" x="312" y="12" width="120" height="30" rx="2"/><text class="mark" x="372" y="32" text-anchor="middle">here: 127.0.0.1</text></g>
 </svg>
 ```
