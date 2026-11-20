@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 13:15 Dubai
+# Round 29 pulse, Fri 20 Nov 13:20 Dubai
 
-Plan: 104 done, 1 now, 42 todo
+Plan: 105 done, 1 now, 41 todo
 
-- **now** t05: installer/test_report: 1 red in the suite of Tue 02:04 (~/.local/share/r29/suite-va.log): read it, settle it; then the whole suite again as a unit after the menus land
+- **now** m01: tests/yazi/test_syncplay.sh: in the pair test mpv 0.41.0 (Fedora 45) does not end within 10 s of `quit` after a seek in the test's home (TimeoutExpired, three times alone); the real mpv with the desktop's config quits at once on a picture. Find which of the two is wrong: the test's wait, or mpv with our scripts on a video (then Together is broken on Fedora 45)
 
 ## Audit (r29-audit.tsv)
 
@@ -118,6 +118,7 @@ Plan: 104 done, 1 now, 42 todo
 - t02 (Fri 13 19:35): Each red file run alone and settled: test_setup, test_upkeep green alone (they ran while I was editing the tree); test_generated and test_launcher fixed earlier (a stray .ruff_cache; the fixture); test_iso_tools: my new case asked git in a copy with none: it makes a small repository of its own now, 84/0; test_update_flow 392/0: its 'new' kernel was a fixed 7.2.99, older than Fedora 45's running 7.3: now relative to the running one; test_report_rows 282/0: the product's own report row BAR-11 took the lantern's lit picture for a hover box (a false warning on every installed system since the lantern came): it knows lantern-lit now; test_state_keep, test_theme_parts and the rest of the 13: the theme.sh fault of f01. LEFT RED: yazi/test_syncplay, one case, row m01.
 - t03 (): Sat suite reds, Wed 04:45: content/test_backup 224/0 and look/test_launcher 271/0 pass alone (red only under suite load). yazi/test_syncplay: 90 pass, 1 fail, reproducible: the mpv that save_spot starts (syncplay_pair.py:124) never opens film.mkv (log stops after script load, no Playing; the test's IPC polling from 0.03 s sees no answer; p.wait(10) times out). Same mpv, same config/scripts in a scratch home answers at once, so cause is test-home specific: log at ~/.local/share/r29/mpv-stall.log. Next: run the test with the stuck mpv inspected (gdb -p / strace -f), compare the test home (kawa-test.*/alice) with a scratch one; file may be m01. Not a product bug found. | Wed 05:10: syncplay red reproduced twice: after quit mpv (solo.sock) stays alive >10 s with no watch_later dir yet, main thread in futex, scripts kawa-ipc/kawa-resume loaded; no strace/socat/gdb frames on the PC. Test-home only, no product bug found: moved to docs/ROUGH.md (m01). backup and launcher pass alone.
 - t04 (): Thu 19: the asobi row read /run/kawa-asobi/state; now KAWA_ASOBI_RUN (engine sandbox sets its own); test_status 220 passed on this PC
+- t05 (): Fri 20 13:30: test_report 129/0. Causes: SPOT-06 in configs/setup/fedokawaii-report still wanted --app= (spotify.desktop is a Firefox tab now: regex fixed); foot probe was the test fixture, fine; the stopped bash was a stale kawa-nowplaying orphan from Nov 16 (pid 3420298, killed; the 2 live ones kept). The whole suite as a unit stays with k1 at the end.
 - t06 (): test names its own waybar (kp._bar set to the stand-in's pid), so the live bar can never be picked; test_panel 839 pass
 - i03 (Fri 13 16:50): done in d01, on the wallpaper where it sits (the bar has no band): numbers there.
 - i05 (Mon 16 16:37): SWEEP on the live session, both themes (tools/surface-shots.sh over docs/surfaces.tsv, each shot against the empty desktop's): 31 of 31 surfaces show what they should: launcher, quick settings, sound, calendar, help, wallpaper, clipboard, books, notes, Super+U's five tabs, the parts by name, power, a terminal (prompt, fetch, root), files, btop, nvim, two and three tiles, a notice, the browser, the level display for volume and brightness; the file tools and shrink with nothing copied say so in a notice (by design; first read as failures: they showed for under 2.5 s, the shooter now takes short-lived things at once). Table: ~/.local/share/r29/i05.sum, shots ~/.local/share/r29/d03b/. NOT in this sweep, row i05c: what needs a pointer or changes state: each bar tile's click, each quick-settings row's action, the screenshot and record keys, the timer, drives and downloads tiles.
@@ -146,6 +147,7 @@ Plan: 104 done, 1 now, 42 todo
 ## Last commits
 
 ```
+938aae93 Fri 13:19 r29: t05 test_report green: SPOT-06 check follows the Firefox entry; m01 now
 fc99715b Fri 12:57 r29: S192: sh00 waits after r01, t05 now; subtitle naming in the guide
 83cec29c Fri 12:36 r29: sh00 sitting Fri 20 12:35: nothing new, still waits for the final ISO
 f03aa569 Fri 12:16 r29: sh00 sitting Fri 20 12:14: nothing new, still waits for the final ISO
@@ -160,7 +162,6 @@ e14eae35 Fri 08:02 r29: s187 fetch squares measured on the cells, test; s188 now
 5db2c799 Fri 07:33 r29: s190 done: guide paragraph, pulse line; s187 now
 60d5c2db Fri 07:14 r29: s190 jellyfin wizard (user dia, three libraries, VAAPI) via API
 65dd2885 Fri 06:54 r29: s190 repair runs s_jellyfin; jellyfin live on this PC
-7e0e9f2d Fri 06:32 r29: s190 sitting 5, apply started
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
