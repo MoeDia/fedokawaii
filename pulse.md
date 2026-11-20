@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 00:00 Dubai
+# Round 29 pulse, Sat 21 Nov 00:05 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
-- **now** s193: S193, S194, S195: asobi has two kinds of entry only: Steam, and his own games each from its own umu prefix. "install a game" asks a name, makes the prefix (DXVK, VKD3D, common runtimes, home and downloads as drives) and opens it as one Wine virtual-desktop window with a file explorer; on close, asobi lists the prefix's .exe (installers, uninstallers, redistributables filtered, rest by size) and he picks the game. Per game: proton choice (Steam Protons and GE-Proton installed), remembered, applied next launch; open its desktop again; remove (asks, deletes the prefix). Proton and umu runtime fetched ONLY by Super+U update (newest GE-Proton added beside the old, never removing one in use); asobi, umu and launches never download (umu's no-fetch switch read from its docs that day; a test launches with the network off). Test in the VM with a real free Windows installer: install, launch with two Protons, remove. Feature list (S153). Before the audit rows. (Step 2 done (20 Nov): umu NOT in Fedora 45 (dnf), upstream zipapp 1.4.4 is the route (Super+U update fetches it); `explorer /desktop` not in wine's man page, test it in the VM with Proton's wine. Step 3 (next): bin/kawa-asobi-game (prefix, desktop, exe list, per-game proton) with a stand-in test; zipapp fetch into the update path; first-run runtime fetch also by update only.)
+- **now** s193: S193, S194, S195: asobi has two kinds of entry only: Steam, and his own games each from its own umu prefix. "install a game" asks a name, makes the prefix (DXVK, VKD3D, common runtimes, home and downloads as drives) and opens it as one Wine virtual-desktop window with a file explorer; on close, asobi lists the prefix's .exe (installers, uninstallers, redistributables filtered, rest by size) and he picks the game. Per game: proton choice (Steam Protons and GE-Proton installed), remembered, applied next launch; open its desktop again; remove (asks, deletes the prefix). Proton and umu runtime fetched ONLY by Super+U update (newest GE-Proton added beside the old, never removing one in use); asobi, umu and launches never download (umu's no-fetch switch read from its docs that day; a test launches with the network off). Test in the VM with a real free Windows installer: install, launch with two Protons, remove. Feature list (S153). Before the audit rows. (Step 2 done (20 Nov): umu NOT in Fedora 45 (dnf), upstream zipapp 1.4.4 is the route (Super+U update fetches it); `explorer /desktop` not in wine's man page, test it in the VM with Proton's wine. Step 3 (next): bin/kawa-asobi-game (prefix, desktop, exe list, per-game proton) with a stand-in test; zipapp fetch into the update path; first-run runtime fetch also by update only. Step 3a done (21 Nov): bin/kawa-asobi-game (new/desktop/exes/pick/protons/proton/run/remove; full PROTONPATH, UMU_RUNTIME_UPDATE=0) + tests/content/test_asobi_game.sh 23 pass against a stand-in umu. Next 3b: the asobi screen rows (games list, install a game, per-game proton/desktop/remove), the zipapp + newest GE-Proton fetch in the Super+U update path, a network-off launch test; then the VM run with a real installer (also checks `explorer /desktop`).)
 
 ## Audit (r29-audit.tsv)
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+339659db Sat 00:04 r29: s193 step 3a: kawa-asobi-game (prefix per game, desktop, exe list, Proton per game, no fetch) with a stand-in test
 bf426084 Fri 23:45 r29: s193 step 2: umu not in Fedora 45 (zipapp is the route), explorer /desktop unverified by man, facts and row updated
 d3c8eb35 Fri 23:25 r29: s193 step 1: umu-launcher, GE-Proton, Bottles read first-party; the choice and sources in software-facts
 f9c3864a Fri 23:03 r29: s144 waits for the release (todo); s193 now (asobi games, Proton per game, S193-195)
@@ -163,7 +164,6 @@ ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for 
 35ba5688 Fri 11:36 r29: sh00 sitting Fri 20 11:34: nothing new, still waits for the final ISO
 610b9d5a Fri 11:16 r29: sh00 sitting Fri 20 11:20: nothing new, still waits for the final ISO
 0d986b85 Fri 10:55 r29: sh00 sitting Fri 20 10:53: nothing new, still waits for the final ISO
-45c492fc Fri 10:35 r29: sh00 sitting Fri 20 10:40: nothing new, still waits for the final ISO
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
