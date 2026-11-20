@@ -1,5 +1,3 @@
-**NO SITTING SINCE Fri 20 Nov 14:05** (the session did not start: look at the PC)
-
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -10,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 21:51 Dubai
+# Round 29 pulse, Fri 20 Nov 21:55 Dubai
 
-Plan: 105 done, 1 now, 41 todo
+Plan: 106 done, 1 now, 40 todo
 
-- **now** m01: tests/yazi/test_syncplay.sh: in the pair test mpv 0.41.0 (Fedora 45) does not end within 10 s of `quit` after a seek in the test's home (TimeoutExpired, three times alone); the real mpv with the desktop's config quits at once on a picture. Find which of the two is wrong: the test's wait, or mpv with our scripts on a video (then Together is broken on Fedora 45)
+- **now** p01: the report to the owner: a table per area (checked, passed, failed, fixed) with the shots; he looks before any release
 
 ## Audit (r29-audit.tsv)
 
@@ -119,6 +117,7 @@ Plan: 105 done, 1 now, 41 todo
 - s148 (Mon 16 14:52): `permissions.defaultMode: bypassPermissions` merged into ~/.claude/settings.json (the file before: ~/.local/share/r29/before/claude-settings.json.before-s148). Source read 16 Nov 2026: code.claude.com/docs/en/permission-modes ('permissions.defaultMode in a settings file'; bypassPermissions takes effect from user settings, not project ones: code.claude.com/docs/en/settings). PROOF: a plain `claude -p` with no flags in /tmp/r29-s148 ran a shell command and made its file. After a reboot: to check at the next one. CLAUDE.md's never-touch line names ~/.claude. To turn it off: remove the defaultMode line from ~/.claude/settings.json.
 - t02 (Fri 13 19:35): Each red file run alone and settled: test_setup, test_upkeep green alone (they ran while I was editing the tree); test_generated and test_launcher fixed earlier (a stray .ruff_cache; the fixture); test_iso_tools: my new case asked git in a copy with none: it makes a small repository of its own now, 84/0; test_update_flow 392/0: its 'new' kernel was a fixed 7.2.99, older than Fedora 45's running 7.3: now relative to the running one; test_report_rows 282/0: the product's own report row BAR-11 took the lantern's lit picture for a hover box (a false warning on every installed system since the lantern came): it knows lantern-lit now; test_state_keep, test_theme_parts and the rest of the 13: the theme.sh fault of f01. LEFT RED: yazi/test_syncplay, one case, row m01.
 - t03 (): Sat suite reds, Wed 04:45: content/test_backup 224/0 and look/test_launcher 271/0 pass alone (red only under suite load). yazi/test_syncplay: 90 pass, 1 fail, reproducible: the mpv that save_spot starts (syncplay_pair.py:124) never opens film.mkv (log stops after script load, no Playing; the test's IPC polling from 0.03 s sees no answer; p.wait(10) times out). Same mpv, same config/scripts in a scratch home answers at once, so cause is test-home specific: log at ~/.local/share/r29/mpv-stall.log. Next: run the test with the stuck mpv inspected (gdb -p / strace -f), compare the test home (kawa-test.*/alice) with a scratch one; file may be m01. Not a product bug found. | Wed 05:10: syncplay red reproduced twice: after quit mpv (solo.sock) stays alive >10 s with no watch_later dir yet, main thread in futex, scripts kawa-ipc/kawa-resume loaded; no strace/socat/gdb frames on the PC. Test-home only, no product bug found: moved to docs/ROUGH.md (m01). backup and launcher pass alone.
+- m01 ():  [Fri 20 14:10: CAUSE: mpv 0.41 does not end after quit when DBUS_SESSION_BUS_ADDRESS names a bus that is not there (the harness's path); reproduced by hand: same config, bogus path = hang, real bus = quits in 1 s, with or without our scripts. The desktop always has a bus, so Together is NOT broken. FIX: syncplay_pair.py starts a private dbus-daemon for the pair; test_syncplay 147 passed, 0 failed]
 - t04 (): Thu 19: the asobi row read /run/kawa-asobi/state; now KAWA_ASOBI_RUN (engine sandbox sets its own); test_status 220 passed on this PC
 - t05 (): Fri 20 13:30: test_report 129/0. Causes: SPOT-06 in configs/setup/fedokawaii-report still wanted --app= (spotify.desktop is a Firefox tab now: regex fixed); foot probe was the test fixture, fine; the stopped bash was a stale kawa-nowplaying orphan from Nov 16 (pid 3420298, killed; the 2 live ones kept). The whole suite as a unit stays with k1 at the end.
 - t06 (): test names its own waybar (kp._bar set to the stand-in's pid), so the live bar can never be picked; test_panel 839 pass
@@ -149,6 +148,7 @@ Plan: 105 done, 1 now, 41 todo
 ## Last commits
 
 ```
+25fe47d9 Fri 21:54 r29: m01 closed: mpv 0.41 hangs at quit without a reachable session bus (harness path), the pair test now runs its own bus; sh00 todo, p01 now (S192.1)
 938aae93 Fri 13:19 r29: t05 test_report green: SPOT-06 check follows the Firefox entry; m01 now
 fc99715b Fri 12:57 r29: S192: sh00 waits after r01, t05 now; subtitle naming in the guide
 83cec29c Fri 12:36 r29: sh00 sitting Fri 20 12:35: nothing new, still waits for the final ISO
@@ -163,7 +163,6 @@ db17a0ba Fri 08:14 r29: s188/s191 verified (weave default pixel-identical, squar
 e14eae35 Fri 08:02 r29: s187 fetch squares measured on the cells, test; s188 now; regress rows of the removed to-do dropped
 5db2c799 Fri 07:33 r29: s190 done: guide paragraph, pulse line; s187 now
 60d5c2db Fri 07:14 r29: s190 jellyfin wizard (user dia, three libraries, VAAPI) via API
-65dd2885 Fri 06:54 r29: s190 repair runs s_jellyfin; jellyfin live on this PC
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
