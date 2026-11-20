@@ -35,6 +35,11 @@ eq "$(bash "$G" proton "Test Game")" "$TMP/p1/Proton-9"
 reset_calls; bash "$G" run "Test Game"; called "umu $C/Games/X/game.exe\|.*\|$TMP/p1/Proton-9\|0"
 case_ "a Proton gone: the newest installed takes its place, never a download"
 rm -rf "$TMP/p1/Proton-9"; reset_calls; bash "$G" run "Test Game"; called "GE-Proton11-12\|0"
+case_ "network off: a launch in an empty network namespace still runs (nothing to fetch)"
+if unshare -rn true 2>/dev/null; then
+  mkdir -p "$TMP/p1/Proton-9"; printf '#!/bin/sh\n' >"$TMP/p1/Proton-9/proton"; chmod +x "$TMP/p1/Proton-9/proton"
+  reset_calls; unshare -rn bash "$G" run "Test Game"; called "umu $C/Games/X/game.exe\|.*\|$TMP/p1/Proton-9\|0"
+else _ok; fi
 case_ "no umu: said, exit 1"
 rm "$KAWA_UMU"; rc 1 bash "$G" run "Test Game"
 case_ "remove: the prefix gone"
