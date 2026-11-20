@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 02:25 Dubai
+# Round 29 pulse, Sat 21 Nov 02:30 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+b42f7bd2 Sat 02:26 r29: s193 step 3f try 3: headless asobi shot still empty; next steps on the row
 fda39fd2 Sat 02:06 r29: s193 step 3f try 2: live asobi shots show gaming mode state only; next steps on the row
 f8c04c69 Sat 01:45 r29: s193 step 3f: headless asobi shot attempt noted on the row
 b2701126 Sat 01:25 r29: s193 step 3e: network-off launch test for asobi games
@@ -163,7 +164,6 @@ a435a63e Fri 22:45 r29: s196.1-2: 6881 closed to the internet (lan only), guide 
 3bbcd350 Fri 22:15 r29: p01 done (the report: .claude/notes/r29-report.md, gallery sheet kept outside the tree); s196 now (port 6881, the guide's security part)
 25fe47d9 Fri 21:54 r29: m01 closed: mpv 0.41 hangs at quit without a reachable session bus (harness path), the pair test now runs its own bus; sh00 todo, p01 now (S192.1)
 938aae93 Fri 13:19 r29: t05 test_report green: SPOT-06 check follows the Firefox entry; m01 now
-fc99715b Fri 12:57 r29: S192: sh00 waits after r01, t05 now; subtitle naming in the guide
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
