@@ -1389,6 +1389,19 @@ Where this book says *the repository* after the install, it means that copy. You
 it directly: to change the desktop for good you change your own *working copy* of it and
 *apply* that (chapter 42) — so every update keeps your change.
 
+**Your media server.** Setup also installs Jellyfin (RPM Fusion's package, as
+jellyfin.org/docs names it for Fedora, read 2026-11-20), already set up with the user `dia`, no
+password, on your home network only. Put files in `~/media/films`, `~/media/series` and
+`~/media/anime`, named the way Jellyfin reads them:
+
+```
+films/Movie Name (2019)/Movie Name (2019).mkv
+series/Show Name (2015)/Season 01/Show Name S01E01.mkv      (specials: Season 00)
+```
+
+Open it from the launcher ("jellyfin"); on the TV, the phone and the Mac use the Jellyfin app
+and the PC's address on your network, port 8096. A password: Settings, Profile, Password.
+
 ## 5.6 If setup stops
 
 Setup stops at the first thing it cannot do, and says so in red. Nothing is lost: every
