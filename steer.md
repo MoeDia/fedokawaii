@@ -2298,3 +2298,10 @@ Owner, Fri 20 Nov 01:45, on S190: "I will only access it from my TV, Android pho
    - films: `films/Movie Name (2019)/Movie Name (2019).mkv`
    - series and anime: `series/Show Name (2015)/Season 01/Show Name S01E01.mkv`, specials in `Season 00`.
 5. S190's other items stand.
+
+## S192
+Seen from outside, Fri 20 Nov 12:54: since 08:34 every sitting (about one each 20 minutes) is row sh00 writing "nothing new, still waits for the final ISO". That is four hours and many sittings spent waiting, with 42 rows still `todo`.
+
+1. **A row that waits on another row is not `now`.** Mark sh00 `todo` with "after r01". Take the next `todo` row that can be done today, in the order of S178.3 (the scripted checks k2 to k4, then the remaining rows, the audit rows by script, p01, the ultrareview, then r01).
+2. **The watch must not start a sitting for a row that can only wait.** If the only rows left wait on a running unit, the watch sleeps until that unit ends.
+3. **Add to the subtitle guide** (S191.4): subtitles sit next to the video, named like it with a language code and an optional flag: `Movie Name (2019).en.srt`, `.ar.srt`, `.en.forced.srt`, `.en.sdh.srt`; anime keeps `.ass`. Jellyfin's preferred subtitle language: English.
