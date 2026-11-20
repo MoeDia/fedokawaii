@@ -42,3 +42,19 @@ Status: **remove** (still in the tree), **removed** (gone, with the row that did
 
 An installed desktop older than the repo may still carry the pieces of section 2; `fedokawaii apply` removes them. The ISO's
 file list is checked against section 2.
+
+## 4. Removed in S189 (owner, 20 Nov: "ditch the todo part of the notes app fully, minimalise asobi, clean up the system further")
+
+Undo path: git history (`360f0795` notes, `6f080695` and `97175dba` asobi) and the snapshot taken before the apply.
+
+| removed | why | status |
+|---|---|---|
+| notes: checkboxes, to-do key, view, count, bar and reminder hook | notes is the list and the page, nothing else; his `todo.md` stays an ordinary note | removed (360f0795) |
+| asobi: bottles | not needed to launch a game | removed (6f080695) |
+| asobi: "snapshot now", "reset to a snapshot", "delete snapshot" and their root jobs, the `op@` unit, the polkit line | a launch does not need them | removed (97175dba) |
+| asobi: drop folder (on its screen; the lesson on dropping files stays) | one list and launch | removed (6f080695) |
+| asobi: size and status counting, the said and work screens | stats and panels | removed (6f080695) |
+| asobi: the `d` key, the 40x6 window keeps enter and close only | minimal screen | removed (6f080695) |
+| asobi-proof: the reset section | its feature is gone | removed (97175dba) |
+
+Kept because a game needs it: Steam, the games' own launch, the GPU and performance defaults set once.
