@@ -5680,3 +5680,4 @@ r29-note-s186-qs: quick settings' spacing (S186.2) — family band 20 px from th
 - r29-note-s188b: lock password marks are 10x10 squares, ink, newest accent, pitch 16 (LOCK5); verified by tests (generated 302/0, lock 194/0) and compile; live shot pending apply.
 - r29-note-s188-1: the default wallpapers are the woven ground alone (tools/kanji.py, same pixels as lock-ground.png; names kept). Verified: test_wallpaper 342/0, test_masters 7/0; live shot after apply still to do.
 r29-note-s186: review screen type-then-reveal (kawa-learn); verified by tests/content/test_learn_review.sh 31/0; not yet shot live
+- r29-note-s190: jellyfin service live on this PC (active, health 200, 8096 closed on public, ~/media made); wizard still to do

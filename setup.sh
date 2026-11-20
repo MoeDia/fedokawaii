@@ -3355,6 +3355,7 @@ r_system() {     # failed units cleared, the session's own system pieces in plac
   guard_hooks
   s_scrub
   s_smart
+  s_jellyfin
   s_report                         # (the first-start report's unit: an install that lost it runs it next start)
   s_tuning
 }
