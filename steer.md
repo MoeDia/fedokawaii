@@ -2327,3 +2327,21 @@ S193.2 changes: "install a game" asks only for a name, makes the prefix, and ope
 Owner, Fri 20 Nov 13:02, on S193.3's "get the latest GE-Proton": "even Proton versions and that stuff update with the script's update button. The system stays fully static; nothing moves unless I go in the Super menu and update."
 
 S193.3 changes: no download line in asobi. The Proton versions (GE-Proton and umu-launcher's runtime) are fetched only by Super+U's "update", with everything else: the update adds the newest GE-Proton next to the ones already there (it never removes the one a game is set to), and the per-game choice lists what is installed. Nothing in asobi, umu or a game launch downloads anything: set umu so it never fetches a runtime or Proton by itself (read its docs that day for the switch), and a test runs a launch with the network off.
+
+## S196
+Owner, Fri 20 Nov 13:05: "tighten those 2 things. I don't seed much at all, and update the guide properly; and yes, a short security check".
+
+1. **Close the torrent port to the internet:** remove 6881 (tcp and udp) from the public zone in `configs/setup/net-allow.list`; the public zone then answers nothing at all. The torrent client keeps downloading (outgoing connections); its listening port is closed, or LAN-only if the client needs one. Verify and its test follow.
+2. **The guide, properly:** ch. 33.3 and the table in ch. 34 say what is true now: the zones `public` (nothing in) and `kawa-lan` (LocalSend, SSH when chosen, Jellyfin 8096), the no-UPnP policy, what listens on localhost only. Remove "FedoraServer zone", and read the whole security part against the live PC (`firewall-cmd`, `ss -tuln`, `getenforce`) so no other line is stale.
+3. **A short security check before the release** (after the ultrareview, s140), by script on the live PC and in the release VM:
+   - every listening socket and who can reach it;
+   - every enabled service and timer;
+   - files writable by others in his home and in /etc;
+   - the setuid files against Fedora's own list;
+   - SELinux enforcing with no denials from our units;
+   - sudo and polkit rules: none of the round's left;
+   - `secrets.sh` 600 and nowhere else;
+   - Firefox's policy loaded;
+   - Jellyfin reachable on the LAN and not on public.
+   
+   One page in the report, each line pass or fix; fixes test-first.
