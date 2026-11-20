@@ -5683,3 +5683,4 @@ r29-note-s186: review screen type-then-reveal (kawa-learn); verified by tests/co
 - r29-note-s190: jellyfin service live on this PC (active, health 200, 8096 closed on public, ~/media made); wizard still to do
 r29-note-s190: Jellyfin wizard run live 2026-11-20 via API (user dia, 3 libraries, VAAPI); verified by authenticating and listing /Library/VirtualFolders and encoding config.
 r29-note-s190: guide 5.5 paragraph on the media server added; verified by static tests via r29-commit.
+r29-note-s187: fetch squares measured from captures (foot in headless dwl, both themes, two widths) — all on the cells; tools/fetch-squares.py + tests/session/test_fetch_squares.sh.

@@ -64,7 +64,7 @@ they break.
 | r27-19k-4 | the weather and the sections drawn anew; the head's picture on the bar | tests/status/test_weather.sh "every sky the bar can show has its sign" · tests/session/test_bar.sh "the style (the bar is a window, S172)" · tools/regress/bar-geometry.sh |
 | r27-1919-1 r27-dec-4g | the bar's far right: was the demon and angel, then the Fedora head (r28-d1), now the skull (S100, S108.2) | tests/session/test_bar.sh "the style (the bar is a window, S172)" |
 | r27-1919-2 | every custom icon alive, unique | open T19q: his design review of the icons (an owner call); the drawn icons' checks, tests/static/test_generated.sh, pass (checked Mon 9 Nov) |
-| r27-1919-4 r27-19k-5 | the to-do's own icon | tests/content/test_notes.sh "its heading (to-do, as the notes'" |
+| r27-1919-4 r27-19k-5 | the to-do's own icon | gone S189: the notes' to-do part is removed (owner, 20 Nov 01:00) |
 | r24-13 r25-3 r27-bug-3 r27-13a | dropdown rows answer the pointer from the first frame, no click first; static rows never selectable | tools/regress/menu-first-click.sh · tests/menus/test_panel.sh "it opens under the pointer" · tests/menus/test_panel.sh "one light in every panel and menu" |
 | r27-bug-7 | Super+C opens centred under the date | tools/regress/calendar-middle.sh · tests/menus/test_panel.sh "--middle (the calendar, the timer)" |
 | r27-bug-8 | one popup at a time, every combination | tools/regress/one-popup.sh · tests/session/test_popups.sh "a popup raised over a menu" · tests/menus/test_panel.sh "opening one closes the one open" |
@@ -128,13 +128,13 @@ they break.
 | r27-bug-2c r27-bug-2d r27-bug-2e r27-21-nb r27-21-nb2 | notes: a lined notebook, the heading's blank row, margins that never move | tools/regress/notes-page.sh · tests/content/test_notes.sh "notes.lua: the heading in the tabline" |
 | r27-21-master-fix | the page: no conceal, the pen in the page on a cold start | tests/content/test_notes.sh "notes.lua: a start on a day already written" |
 | r27-21-sf | the page opens on a day's line | tests/content/test_notes.sh "notes.lua: the page opens on a day's line" |
-| r27-21-master-2-fix | o, yy p, :put never jump the page | tests/content/test_notes.sh "notes.lua: lines typed with Returns each keep their rule" · tests/content/test_notes.sh "notes.lua: a to-do longer than the page" |
+| r27-21-master-2-fix | o, yy p, :put never jump the page | tests/content/test_notes.sh "notes.lua: lines typed with Returns each keep their rule" |
 | r27-21-master-3-fix | the page moves by lines: no smooth scroll over the margin | tests/content/test_notes.sh "notes.lua: the page moves by lines" |
 | r27-21-master-4-fix | a scroll he makes is his | tests/content/test_notes.sh "notes.lua: a scroll he makes is his" |
-| r27-21-master-5-fix r27-21-master-5-left r27-21-master-6-fix r27-21-master-7-fix | a wheel while typing: a look; the pen stays with the text | tests/content/test_notes.sh "typing at the foot, a wheel up, Esc" · tests/content/test_notes.sh "a line typed in long notes, then tab into that to-do" · tests/content/test_notes.sh "a wheel up while typing in a window that has been through normal mode" |
+| r27-21-master-5-fix r27-21-master-5-left r27-21-master-6-fix r27-21-master-7-fix | a wheel while typing: a look; the pen stays with the text | tests/content/test_notes.sh "typing at the foot, a wheel up, Esc" · tests/content/test_notes.sh "a wheel up while typing in a window that has been through normal mode" |
 | r27-21-master-8-fix | the program placing the pen ends a look | tests/content/test_notes.sh "a look, then a click: the pen goes where the pointer is" |
 | r27-21-master-9-fix r27-21-master-10-fix | a click on the head or the foot places no pen; double and triple clicks swallowed | tests/content/test_notes.sh "a look, then a click that places no pen" · tests/content/test_notes.sh "a double and a triple click on the foot" |
-| r27-1848-1 r27-21a | the to-do: a box, done struck through, nothing else | tests/content/test_notes.sh "space ticks: the box filled and muted" |
+| r27-1848-1 r27-21a | the to-do: a box, done struck through, nothing else | gone S189: the notes' to-do part is removed (owner, 20 Nov 01:00) |
 | r27-21t r27-inbox-2227 | the to-do only through Super+N's tab, never in Super+U | tests/content/test_notes.sh "kawa-notes --todo is gone" · tests/engine/test_menu.sh "nor a way in by name" |
 | r27-17c r27-1427-7 | copy and paste everywhere: foot, the primary, a closed window's copy, a picture, 6 MB, neovim, the history | tools/regress/clipboard.sh · tests/content/test_notes.sh "the clipboard (owner 14:27, copy/paste)" · tests/content/test_clip.sh "a picture over cliphist's 5,000,000 bytes" · tests/content/test_clip.sh "a copy kawa-clipkeep offers again" |
 | r24-22 r27-dec-5 r27-22-grid r27-22-nits | yazi on §7's grid, the file picker never jumbled | tests/yazi/test_yazi.sh "init.lua's frame" · tests/menus/test_pick.sh "the dialog's keymap parses" · tests/yazi/test_yazi.sh "yazi follows its window as it is resized" |
