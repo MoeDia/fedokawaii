@@ -103,7 +103,7 @@ OURS="kawa-asobi:koma kawa-typing:keyboard footclient:terminal kawa-edit:code ka
   kawa-notes:note kawa-clip:clipboard kawa-books:book kawa-learn:mortarboard kawa-chess:knight kawa-wallpaper:picture kawa-backup:archive
   kawa-calc:calc kawa-disk:usage kawa-tables:sheet btop:cpu kawa-mixer:sliders
   kawa-network:globe kawa-bluetooth:bluetooth kawa-file:tools kawa-torrents:download
-  kawa-prowlarr:search spotify:music stoat:speech"
+  kawa-prowlarr:search spotify:music stoat:speech jellyfin:tv-0"
 for f in "$A"/*.desktop; do
   [[ $(key "$f" NoDisplay) == true ]] && continue
   i=$(key "$f" Icon) k=$(key "$f" X-Fedokawaii-Icon) n=${f##*/}
@@ -150,6 +150,7 @@ has "$lst" 'or (ic["gamepad"] if game else ic["window"]))' "else a game's gamepa
 lacks "$(cat "$P")" '"窓"' "no kanji for a window any more"
 has "$(key "$A/syncplay.desktop" Icon)" "/.local/share/fedokawaii/syncplay/syncplay/resources/hicolor/" "Syncplay's own, from its copy"
 has "$(key "$A/localsend.desktop" Icon)" "/.local/share/localsend/data/flutter_assets/assets/img/logo-" "LocalSend's own, from its release"
+eq "$(key "$A/jellyfin.desktop" Exec)" "@HOME@/.local/bin/kawa-browser http://localhost:8096" "Jellyfin: its web client in Firefox"
 eq "$(key "$A/spotify.desktop" Exec)" "@HOME@/.local/bin/kawa-browser https://open.spotify.com" "Spotify: its web player in Firefox"
 eq "$(key "$A/stoat.desktop" Exec)" "@HOME@/.local/bin/stoat" "Stoat: its own program, not a web app"
 [[ ! -e $A/whatsapp.desktop ]] && _ok || _no "a WhatsApp web app is still shipped"

@@ -1,0 +1,13 @@
+[Desktop Entry]
+# Jellyfin: the media server's web client (localhost:8096) in Firefox, the one browser, through
+# ~/.local/bin/kawa-browser. The server itself is a system service (setup.sh: s_jellyfin), LAN only;
+# the films are in ~/media. Its icon: our pixel television at rest (the launcher draws it: X-Fedokawaii-Icon).
+Type=Application
+Name=Jellyfin
+GenericName=Media Server
+Comment=Films, series and anime, in Firefox
+X-Fedokawaii-Icon=tv-0
+Exec=@HOME@/.local/bin/kawa-browser http://localhost:8096
+Terminal=false
+Categories=AudioVideo;Video;Player;
+Keywords=jellyfin;films;movies;series;anime;tv;media;

@@ -510,6 +510,9 @@ check "your home's folders are in place, and no other made for nothing (xdg-user
     esac; shift; done' _ "$TARGET_HOME" "${HOME_XDG[@]}" "${HOME_XDG_NONE[@]/:/:none:}"
 check "nothing of an older version in your home, no program's folder in its old place" U bash "$REPO_DIR/bin/kawa-tidy" --check leftovers
 check "secrets.sh private (yours, chmod 600)"          bash -c '[[ ! -e $1 ]] || [[ $(stat -c "%a %U" "$1") == "600 $2" ]]' _ "$TARGET_HOME/.config/fedokawaii/secrets.sh" "$TARGET_USER"
+# Jellyfin: the service runs, 8096 is open on the LAN zone only (setup.sh s_jellyfin, net-allow.list)
+check "Jellyfin runs (media server, LAN only)"         systemctl is-active --quiet jellyfin.service
+check "Jellyfin's port 8096 is not open on the public zone" bash -c '! firewall-cmd --zone=public --query-port=8096/tcp --quiet'
 # torrents: one key, in secrets.sh only; Prowlarr takes it, kawa-torrents reads it there
 # shellcheck disable=SC2016  # expanded by the user's bash, after sourcing the file
 pkey=$(U bash -c '. "$1" >/dev/null 2>&1; printf %s "${PROWLARR_API_KEY:-}"' _ "$TARGET_HOME/.config/fedokawaii/secrets.sh" 2>/dev/null) || pkey=""
