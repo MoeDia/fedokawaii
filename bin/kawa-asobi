@@ -11,16 +11,21 @@
 #   kawa-asobi close      the world closed: Steam ends as its own menu ends it (saves to its cloud)
 #   kawa-asobi state      off · starting · front · away (Steam working behind the desktop) ·
 #                         frozen (a game stopped in time behind the desktop)
-#   kawa-asobi --rows main [W] · --heading main [W]
-#                         the screens' rows and heading, W columns wide (fzf asks at each resize)
+#   kawa-asobi --rows main|game [W] · --heading main [W]
+#                         the screens' rows and heading, W columns wide (fzf asks at each resize);
+#                         game: the rows of one game (its name in $KAWA_ASOBI_GAME)
+# The list holds Steam (enter) and his own games, each from a prefix of its own (kawa-asobi-game):
+# a game's row launches it; "install a game" asks a name and opens the new prefix's desktop; a game's
+# own screen: its Proton, its desktop, remove (asks).
 #
 # Exit: 0 · 1 could not (a notice says why) · 2 misuse.
 set -u
+GAME=$(dirname "$(readlink -f "$0")")/kawa-asobi-game
 STEAM_UNIT=kawa-asobi.service RUN=${KAWA_ASOBI_RUN:-/run/kawa-asobi} WORLD_VT=8
 case ${1:-} in
   -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
   ""|--window|enter|close|state) ;;
-  --rows|--heading) [[ ${2:-} == main ]] || { echo "usage: kawa-asobi $1 main [W]" >&2; exit 2; } ;;
+  --rows|--heading) [[ ${2:-} == main || ${2:-} == game ]] || { echo "usage: kawa-asobi $1 main [W]" >&2; exit 2; } ;;
   *) echo "usage: kawa-asobi [--window | enter | close | state] (kawa-asobi --help)" >&2; exit 2 ;;
 esac
 
@@ -60,11 +65,24 @@ rows() {   # rows main W — WHAT<TAB>ROW a line
   s=$(state)
   printf '%s\t%s\n' enter "$(screen_row "$ICON_KAKEJIKU_SMALL" enter "$(state_word "$s")" "$w")"
   [[ $s != off ]] && printf '%s\t%s\n' close "$(screen_row "$ICON_DOOR" close "" "$w")"
+  local g
+  while IFS= read -r g; do
+    [[ -n $g ]] && printf 'play\t%s\t%s\n' "$g" "$(screen_row "$ICON_KOMA" "$g" "" "$w")"
+  done < <("$GAME" list 2>/dev/null)
+  printf '%s\t%s\n' install "$(screen_row "$ICON_PEN" "install a game" "" "$w")"
 }
-heading() { screen_heading "$ICON_KOMA" asobi "$2"; printf '\n '; }   # heading main W
+game_rows() {   # game_rows W — one game's rows, the game in $KAWA_ASOBI_GAME
+  local g=$KAWA_ASOBI_GAME p
+  p=$("$GAME" proton "$g" 2>/dev/null); p=${p##*/}
+  printf '%s\t%s\n' play "$(screen_row "$ICON_KOMA" play "" "$1")"
+  printf '%s\t%s\n' proton "$(screen_row "$ICON_PEN" proton "$p" "$1")"
+  printf '%s\t%s\n' desktop "$(screen_row "$ICON_KAKEJIKU_SMALL" desktop "" "$1")"
+  printf '%s\t%s\n' remove "$(screen_row "$ICON_DOOR" remove "" "$1")"
+}
+heading() { screen_heading "$ICON_KOMA" "${KAWA_ASOBI_GAME:-asobi}" "$2"; printf '\n '; }   # heading main|game W
 if [[ ${1:-} == --rows || ${1:-} == --heading ]]; then
   w=${3:-}; [[ -n $w ]] || w=$(screen_width) || exit 1
-  if [[ $1 == --rows ]]; then rows "$2" "$w"; else heading "$2" "$w"; fi
+  if [[ $1 == --rows ]]; then if [[ $2 == game ]]; then game_rows "$w"; else rows "$2" "$w"; fi; else heading "$2" "$w"; fi
   exit 0
 fi
 
@@ -72,11 +90,30 @@ command -v fzf >/dev/null || { echo "kawa-asobi: fzf is missing — fedokawaii r
 export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts; unset FZF_DEFAULT_OPTS
 screen_width >/dev/null || { echo "kawa-asobi: no terminal to draw in" >&2; exit 1; }
 self=$(printf '%q' "$0")
+ask() { local a; printf '\n %s ' "$1"; IFS= read -r a || a=""; printf '%s' "$a"; }
+game_screen() {   # game_screen NAME
+  local out p
+  export KAWA_ASOBI_GAME=$1
+  while :; do
+    out=$(fzf --ansi --no-sort --no-input --height=100% --delimiter=$'\t' --with-nth=2 --with-shell='bash -c' \
+      --bind="start,resize:reload-sync[$self --rows game]+transform-header[$self --heading game]" </dev/null) || break
+    case ${out%%$'\t'*} in
+      play) "$GAME" run "$1" >/dev/null 2>&1 & break ;;
+      proton) p=$("$GAME" protons | fzf --no-sort --height=100% --delimiter=/ --with-nth=-1) \
+                && "$GAME" proton "$1" "$p" >/dev/null ;;
+      desktop) "$GAME" desktop "$1" >/dev/null 2>&1 & break ;;
+      remove) [[ $(ask "remove $1 and its prefix? type yes:") == yes ]] && { "$GAME" remove "$1" >/dev/null; break; } ;;
+    esac
+  done
+  unset KAWA_ASOBI_GAME
+}
 while :; do
-  out=$(fzf --ansi --no-sort --no-input --height=100% --delimiter=$'\t' --with-nth=2 --with-shell='bash -c' \
+  out=$(fzf --ansi --no-sort --no-input --height=100% --delimiter=$'\t' --with-nth=-1 --with-shell='bash -c' \
     --bind="start,resize:reload-sync[$self --rows main]+transform-header[$self --heading main]" </dev/null) || exit 0
   case ${out%%$'\t'*} in
     enter) enter; exit ;;
     close) systemctl stop --no-ask-password --quiet "$STEAM_UNIT" ;;
+    play) game_screen "$(cut -f2 <<<"$out")" ;;
+    install) n=$(ask "name:"); [[ -n $n ]] && { "$GAME" new "$n" >/dev/null 2>&1 & exit 0; } ;;
   esac
 done

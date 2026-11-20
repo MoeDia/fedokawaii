@@ -49,12 +49,12 @@ echo frozen >"$KAWA_ASOBI_RUN/state"; eq "$(bash "$A" state)" frozen
 case_ "the main screen, off: enter only; no close, no state word"
 rm -f "$TMP/running" "$KAWA_ASOBI_RUN/state"
 OUT=$(rows main)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter "
+eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter install "
 lacks "$OUT" "…" "nothing is ever cut with an ellipsis"
 
 case_ "running: close appears; asleep when a game is frozen behind the desktop, running when Steam works on"
 touch "$TMP/running"; echo frozen >"$KAWA_ASOBI_RUN/state"; OUT=$(rows main)
-eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter close "
+eq "$(cut -f1 <<<"$OUT" | tr '\n' ' ')" "enter close install "
 has "$(grep -P '^enter\t' <<<"$OUT")" asleep
 echo away >"$KAWA_ASOBI_RUN/state"; has "$(rows main | grep -P '^enter\t')" running
 
@@ -74,6 +74,11 @@ case_ "enter: off, the session started (it brings the screen itself); running, t
 reset_calls; rc 0 bash "$A" enter; called '^systemctl start .*--no-block kawa-asobi.service'; not_called '^busctl'
 touch "$TMP/running"; echo away >"$KAWA_ASOBI_RUN/state"
 reset_calls; rc 0 bash "$A" enter; called '^busctl .*Seat SwitchTo u 8'; not_called '^systemctl start'
+case_ "the games: each its own row before install a game; a game's own screen: play, proton, desktop, remove"
+rm -f "$TMP/running" "$KAWA_ASOBI_RUN/state"; mkdir -p "$TMP/games/Test Game/prefix"; export KAWA_GAMES=$TMP/games
+rows main | cut -f1 | tr '\n' ' ' >"$TMP/r"; eq "$(cat "$TMP/r")" "enter play install "
+eq "$(KAWA_ASOBI_GAME='Test Game' bash "$A" --rows game 60 | cut -f1 | tr '\n' ' ')" "play proton desktop remove "
+
 case_ "enter that fails says so, and fails"
 rm -f "$TMP/running"; stub systemctl 'case "$*" in *is-active*) exit 1 ;; esac; exit 1'
 reset_calls; rc 1 bash "$A" enter; called '^notify-send .*would not start'
