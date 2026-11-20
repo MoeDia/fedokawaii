@@ -5684,3 +5684,4 @@ r29-note-s186: review screen type-then-reveal (kawa-learn); verified by tests/co
 r29-note-s190: Jellyfin wizard run live 2026-11-20 via API (user dia, 3 libraries, VAAPI); verified by authenticating and listing /Library/VirtualFolders and encoding config.
 r29-note-s190: guide 5.5 paragraph on the media server added; verified by static tests via r29-commit.
 r29-note-s187: fetch squares measured from captures (foot in headless dwl, both themes, two widths) — all on the cells; tools/fetch-squares.py + tests/session/test_fetch_squares.sh.
+- r29-note-s188: default wallpaper = weave alone (cache pictures pixel-identical to weave-*.png), square marks, circle from middle; verified 2026-11-20 08:20
