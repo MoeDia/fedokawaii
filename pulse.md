@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 23:45 Dubai
+# Round 29 pulse, Fri 20 Nov 23:50 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+bf426084 Fri 23:45 r29: s193 step 2: umu not in Fedora 45 (zipapp is the route), explorer /desktop unverified by man, facts and row updated
 d3c8eb35 Fri 23:25 r29: s193 step 1: umu-launcher, GE-Proton, Bottles read first-party; the choice and sources in software-facts
 f9c3864a Fri 23:03 r29: s144 waits for the release (todo); s193 now (asobi games, Proton per game, S193-195)
 a435a63e Fri 22:45 r29: s196.1-2: 6881 closed to the internet (lan only), guide and doors lesson say what is true; test_net stand-ins for Jellyfin; s144 now
@@ -163,7 +164,6 @@ ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for 
 610b9d5a Fri 11:16 r29: sh00 sitting Fri 20 11:20: nothing new, still waits for the final ISO
 0d986b85 Fri 10:55 r29: sh00 sitting Fri 20 10:53: nothing new, still waits for the final ISO
 45c492fc Fri 10:35 r29: sh00 sitting Fri 20 10:40: nothing new, still waits for the final ISO
-62e8b7c6 Fri 08:34 r29: g01 closed on the smoke result (verify 276 passed, 0 unknown messages); sh00 stays now, waits for the final ISO
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
