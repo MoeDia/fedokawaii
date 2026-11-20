@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 08:00 Dubai
+# Round 29 pulse, Fri 20 Nov 08:05 Dubai
 
 Plan: 102 done, 1 now, 1 running, 43 todo
 
@@ -145,6 +145,7 @@ Plan: 102 done, 1 now, 1 running, 43 todo
 ## Last commits
 
 ```
+e14eae35 Fri 08:02 r29: s187 fetch squares measured on the cells, test; s188 now; regress rows of the removed to-do dropped
 5db2c799 Fri 07:33 r29: s190 done: guide paragraph, pulse line; s187 now
 60d5c2db Fri 07:14 r29: s190 jellyfin wizard (user dia, three libraries, VAAPI) via API
 65dd2885 Fri 06:54 r29: s190 repair runs s_jellyfin; jellyfin live on this PC
@@ -159,7 +160,6 @@ da98c29e Fri 05:54 r29: s190 sitting 3 noted on the row
 9179bb16 Fri 04:34 r29: s189 applied (snapshot 487); verify findings noted on the row
 3f0cf778 Fri 04:12 r29: s189 removals listed in docs/superseded.md section 4
 f970f1c1 Fri 03:57 r29: s189 asobi lessons and guide follow the minimal window
-03cce674 Fri 02:53 r29: s189 row: root side done, lessons next
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
