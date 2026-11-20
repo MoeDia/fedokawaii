@@ -178,6 +178,8 @@ PKG_APPS=(
                                                     #   (+ rust-analyzer, clippy, rustfmt) — both in your home (setup.sh: s_dev)
   podman                                            # the dojo (bin/dojo, rootless) and Prowlarr's container
   rb_libtorrent-python3                             # torrents: the engine of kawa-torrents, on Fedora's python3
+  jellyfin                                          # media server for the TV, phone and Mac (LAN only, 8096). Source: RPM Fusion free, the way
+                                                    #   jellyfin.org/docs/general/installation/advanced/community names for Fedora (read 2026-11-20)
 )
 PKG_VIRT=(              # virtual machines: the games VM (Windows with the graphics card passed
                         #   through: libvirt + QEMU/KVM, OVMF's UEFI and Secure Boot, swtpm's TPM 2.0
