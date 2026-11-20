@@ -87,6 +87,12 @@ LOCALSEND_SHA256=287690a9a8eb6da9c83cc97b3e3030ac67daf32a7331fcf307d0939300658d1
 STOAT_TAG=v1.5.4
 STOAT_ASSET=Stoat-linux-x64-1.5.4.zip
 STOAT_SHA256=28a08289fd396568f69af47d77c26a538419258baa80fc037756694659b2f71a
+# umu-launcher (S193): runs a Windows game from a prefix with a Proton of its own. Fedora 45 has no package;
+# upstream's zipapp, 1.4.4 (tag of 25 Jul 2026), SHA-256 measured 21 Nov 2026 from the release file
+# https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.4.4
+UMU_TAG=1.4.4
+UMU_ASSET=umu-launcher-1.4.4-zipapp.tar
+UMU_SHA256=eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851
 BLESH_REPO=https://github.com/akinomyoga/ble.sh.git
 BLESH_COMMIT=d81fd54feb0d996fdff20dca27eaf0201f7015cc
 
@@ -115,6 +121,7 @@ pinned_files() {
   echo "$TERM_FACE_URL $TERM_FACE_SUM"
   echo "$(up_url localsend/localsend "$LOCALSEND_TAG" "$LOCALSEND_ASSET") $LOCALSEND_SHA256"
   echo "$(up_url stoatchat/for-desktop "$STOAT_TAG" "$STOAT_ASSET") $STOAT_SHA256"
+  echo "$(up_url Open-Wine-Components/umu-launcher "$UMU_TAG" "$UMU_ASSET") $UMU_SHA256"
 }
 
 # The git sources setup builds from GitHub come on the stick as well: one git bundle each (its pinned
@@ -313,6 +320,36 @@ install_stoat() {   # the pinned release, whole, into ~/.local/share/stoat (your
   as_user ln -sfn "../share/stoat/$bin" "$TARGET_HOME/.local/bin/stoat" || return 1
   record_tag stoat "$STOAT_TAG"; rm -rf "$REL_DIR"
   ok "Stoat $STOAT_TAG → ~/.local/share/stoat (stoat)"
+}
+umu_dir() { echo "$TARGET_HOME/.local/share/umu"; }
+install_umu() {   # the pinned zipapp → ~/.local/share/umu/umu-run (yours; the runtime umu itself keeps there stays)
+  local dir; dir=$(umu_dir)
+  if [[ $(up_tag umu) == "$UMU_TAG" && -x $dir/umu-run ]]; then log "umu $UMU_TAG — in place"; return 0; fi
+  fetch_pinned "$(up_url Open-Wine-Components/umu-launcher "$UMU_TAG" "$UMU_ASSET")" "$UMU_SHA256" || return 1
+  as_user mkdir -p -- "$dir" || return 1
+  tar -xf "$REL_DIR/$UMU_ASSET" -C "$REL_DIR/x" --no-same-owner 2>/dev/null || { log "umu archive unreadable"; return 1; }
+  [[ -f $REL_DIR/x/umu/umu-run ]] || { log "umu-run not found inside the umu $UMU_TAG archive"; return 1; }
+  as_user install -m 0755 -- "$REL_DIR/x/umu/umu-run" "$dir/umu-run.new" && as_user mv -f -- "$dir/umu-run.new" "$dir/umu-run" || return 1
+  record_tag umu "$UMU_TAG"; rm -rf "$REL_DIR"
+  ok "umu $UMU_TAG → ~/.local/share/umu (umu-run)"
+}
+# GE-Proton (S195): the newest release, added beside the ones there — never replacing or removing one (a game
+# may be set to it). Not pinned: it is what the owner updates for; the release's own .sha512sum checks it.
+GE_REPO=GloriousEggroll/proton-ge-custom
+ge_dir() { echo "$TARGET_HOME/.local/share/Steam/compatibilitytools.d"; }
+install_ge_proton() {
+  local tag url dir tmp
+  tag=$("${CURL[@]}" -o /dev/null -w '%{url_effective}' -I -L "https://github.com/$GE_REPO/releases/latest" 2>/dev/null) || tag=
+  tag=${tag##*/}; [[ $tag == GE-Proton* ]] || { log "the newest GE-Proton could not be read"; return 1; }
+  dir=$(ge_dir)
+  if [[ -x $dir/$tag/proton ]]; then log "$tag — in place"; return 0; fi
+  tmp=$(mktemp -d "$KAWA_TMP/ge.XXXXXX"); url=https://github.com/$GE_REPO/releases/download/$tag
+  retry 3 10 "${CURL[@]}" -o "$tmp/$tag.tar.gz" "$url/$tag.tar.gz" && "${CURL[@]}" -o "$tmp/$tag.sha512sum" "$url/$tag.sha512sum" \
+    || { rm -rf "$tmp"; log "download failed: $url"; return 1; }
+  (cd "$tmp" && sha512sum -c --status "$tag.sha512sum") || { rm -rf "$tmp"; log "$tag: its SHA-512 is not the release's — refused"; return 1; }
+  as_user mkdir -p -- "$dir" || return 1
+  as_user tar -xzf "$tmp/$tag.tar.gz" -C "$dir" --no-same-owner || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
+  rm -rf "$tmp"; ok "$tag → ~/.local/share/Steam/compatibilitytools.d"
 }
 stoat_current() { [[ $(up_tag stoat) == "$STOAT_TAG" && -x $(stoat_dir)/stoat-desktop ]]; }
 
