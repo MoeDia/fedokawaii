@@ -1402,6 +1402,16 @@ series/Show Name (2015)/Season 01/Show Name S01E01.mkv      (specials: Season 00
 Open it from the launcher ("jellyfin"); on the TV, the phone and the Mac use the Jellyfin app
 and the PC's address on your network, port 8096. A password: Settings, Profile, Password.
 
+**Subtitles** sit next to the video, named like it plus a language code and, if needed, a flag:
+
+```
+Movie Name (2019).en.srt        Movie Name (2019).ar.srt
+Movie Name (2019).en.forced.srt Movie Name (2019).en.sdh.srt
+```
+
+Anime keeps its `.ass` files, named the same way. Jellyfin's preferred subtitle language is
+English (Settings, Profile, Playback).
+
 ## 5.6 If setup stops
 
 Setup stops at the first thing it cannot do, and says so in red. Nothing is lost: every
