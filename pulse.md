@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 23:20 Dubai
+# Round 29 pulse, Fri 20 Nov 23:25 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
-- **now** s193: S193, S194, S195: asobi has two kinds of entry only: Steam, and his own games each from its own umu prefix. "install a game" asks a name, makes the prefix (DXVK, VKD3D, common runtimes, home and downloads as drives) and opens it as one Wine virtual-desktop window with a file explorer; on close, asobi lists the prefix's .exe (installers, uninstallers, redistributables filtered, rest by size) and he picks the game. Per game: proton choice (Steam Protons and GE-Proton installed), remembered, applied next launch; open its desktop again; remove (asks, deletes the prefix). Proton and umu runtime fetched ONLY by Super+U update (newest GE-Proton added beside the old, never removing one in use); asobi, umu and launches never download (umu's no-fetch switch read from its docs that day; a test launches with the network off). Test in the VM with a real free Windows installer: install, launch with two Protons, remove. Feature list (S153). Before the audit rows. (Step 1 (sitting S196-next): read first-party pages of umu-launcher, GE-Proton, Bottles; write the choice and source URLs with the date in docs/software-facts.md.)
+- **now** s193: S193, S194, S195: asobi has two kinds of entry only: Steam, and his own games each from its own umu prefix. "install a game" asks a name, makes the prefix (DXVK, VKD3D, common runtimes, home and downloads as drives) and opens it as one Wine virtual-desktop window with a file explorer; on close, asobi lists the prefix's .exe (installers, uninstallers, redistributables filtered, rest by size) and he picks the game. Per game: proton choice (Steam Protons and GE-Proton installed), remembered, applied next launch; open its desktop again; remove (asks, deletes the prefix). Proton and umu runtime fetched ONLY by Super+U update (newest GE-Proton added beside the old, never removing one in use); asobi, umu and launches never download (umu's no-fetch switch read from its docs that day; a test launches with the network off). Test in the VM with a real free Windows installer: install, launch with two Protons, remove. Feature list (S153). Before the audit rows. (Step 1 done (docs/software-facts.md, 20 Nov): umu + per-game prefix + GE-Proton by full path. Open: umu in Fedora 45? (dnf info), umu offline with the first runtime, wine explorer /desktop (man wine). Step 2 (next sitting): check those three on the PC, then bin/kawa-asobi-game with a test with stand-ins.)
 
 ## Audit (r29-audit.tsv)
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+d3c8eb35 Fri 23:25 r29: s193 step 1: umu-launcher, GE-Proton, Bottles read first-party; the choice and sources in software-facts
 f9c3864a Fri 23:03 r29: s144 waits for the release (todo); s193 now (asobi games, Proton per game, S193-195)
 a435a63e Fri 22:45 r29: s196.1-2: 6881 closed to the internet (lan only), guide and doors lesson say what is true; test_net stand-ins for Jellyfin; s144 now
 3bbcd350 Fri 22:15 r29: p01 done (the report: .claude/notes/r29-report.md, gallery sheet kept outside the tree); s196 now (port 6881, the guide's security part)
@@ -163,7 +164,6 @@ ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for 
 0d986b85 Fri 10:55 r29: sh00 sitting Fri 20 10:53: nothing new, still waits for the final ISO
 45c492fc Fri 10:35 r29: sh00 sitting Fri 20 10:40: nothing new, still waits for the final ISO
 62e8b7c6 Fri 08:34 r29: g01 closed on the smoke result (verify 276 passed, 0 unknown messages); sh00 stays now, waits for the final ISO
-db17a0ba Fri 08:14 r29: s188/s191 verified (weave default pixel-identical, squares, folders, guide); next row now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
