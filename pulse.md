@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 20 Nov 22:15 Dubai
+# Round 29 pulse, Fri 20 Nov 22:20 Dubai
 
 Plan: 107 done, 1 now, 40 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 40 todo
 ## Last commits
 
 ```
+3bbcd350 Fri 22:15 r29: p01 done (the report: .claude/notes/r29-report.md, gallery sheet kept outside the tree); s196 now (port 6881, the guide's security part)
 25fe47d9 Fri 21:54 r29: m01 closed: mpv 0.41 hangs at quit without a reachable session bus (harness path), the pair test now runs its own bus; sh00 todo, p01 now (S192.1)
 938aae93 Fri 13:19 r29: t05 test_report green: SPOT-06 check follows the Firefox entry; m01 now
 fc99715b Fri 12:57 r29: S192: sh00 waits after r01, t05 now; subtitle naming in the guide
@@ -163,7 +164,6 @@ ae77d1f8 Fri 11:56 r29: sh00 sitting Fri 20 11:54: nothing new, still waits for 
 db17a0ba Fri 08:14 r29: s188/s191 verified (weave default pixel-identical, squares, folders, guide); next row now
 e14eae35 Fri 08:02 r29: s187 fetch squares measured on the cells, test; s188 now; regress rows of the removed to-do dropped
 5db2c799 Fri 07:33 r29: s190 done: guide paragraph, pulse line; s187 now
-60d5c2db Fri 07:14 r29: s190 jellyfin wizard (user dia, three libraries, VAAPI) via API
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
