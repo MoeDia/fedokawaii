@@ -40,3 +40,4 @@ notes leave the tree).
 - s68b, s97b (bar audit): evidence gone, not re-run
 - s100d, s107b, s109h, s111a (bar audit): shots, video and clips not in the tree; re-shoot after release
 - a01 light bar shot: not taken on the live desktop; the k2 gallery holds both themes (Sat 21 Nov).
+- suite 22 Nov: test_lessons_course days 88-90 fail on this PC only (helium, the dojo-standin browser, is not installed here; the VM has it): run there. test_greeter has 3 stale asserts (tanuki twin, markscale, words line) from before the lock became LOCK4 (s185, s188, no tanuki): the greeter twin of the new lock needs its asserts rewritten, after release.
