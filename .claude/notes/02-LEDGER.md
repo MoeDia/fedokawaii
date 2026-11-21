@@ -5692,3 +5692,4 @@ r29-note-t05: test_report green (129/0) on this PC Fri 20 Nov 13:30; SPOT-06 che
 - r29-note-s193: step 3b, asobi screen rows for games + per-game screen + install a game; verified by tests/content/test_asobi.sh (107 pass); live shot still to do (3c).
 r29-note-s193: 3g rerun 21 Nov: VM f45 apply rc=0, umu 1.4.4 + GE-Proton11-12 landed via the repair path (verified: ~/.local/share/r29/asobi-vm.log). Real-installer run is 3h.
 - r29-note-s193: step 3i VM run: runtime lands via update, no download at launch; 7-Zip /S install timed out (rc 124) — display/home-drive suspected; verified by ~/.local/share/r29/asobi-vm3.log; not done.
+- r29-note-s193: CLOSED 21 Nov: vm17 (~/.local/share/r29/asobi-vm11.log) explorer /desktop with winefile alive, 3107 colours; install/pick/two Protons/remove rc=0 (asobi-vm9.log).
