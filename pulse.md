@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 15:55 Dubai
+# Round 29 pulse, Sat 21 Nov 16:00 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+05096972 Sat 15:55 r29: a01 audit tsv keeps its CRLF line endings
 07d2f72d Sat 15:53 r29: a01 bar audit gd01, sb12, dn01 filled
 9c986f7b Sat 15:33 r29: a01 m1 filled (open/close 367 ms vs 360 designed)
 b4325639 Sat 15:13 r29: a01 m1 motion-exact restarted with a working directory
@@ -165,7 +166,6 @@ becfca61 Sat 13:52 r29: a01 bar audit, d1 and s12a(dark) filled
 ad97c918 Sat 12:52 r29: sh00 waits for the final ISO; a01 (bar audit) now, per S197
 cd1a0b60 Sat 12:32 r29: s196 closed (live public zone has no ports; 8029 is the round's own live page); sh00 now
 7372591f Sat 12:12 r29: s193 closed (explorer /desktop with winefile proven in the VM); s196 now
-751f66c4 Sat 11:51 r29: s193 step 3w (explorer /desktop had no program, now winefile; rerun as vm17)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
