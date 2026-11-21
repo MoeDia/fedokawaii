@@ -87,9 +87,9 @@ done
 case_ "tools/check-packages: the manifest clean as it is; a name twice, wanted and forbidden, with no evidence — each said"
 o=$(bash "$REPO/tools/check-packages" 2>&1); eq "$?" 0 "$o"; has "$o" "✔ clean"
 mkdir -p "$TMP/cp/lib" "$TMP/cp/tools"; cp "$REPO/lib/manifest.sh" "$REPO/lib/upstream.sh" "$TMP/cp/lib/"; cp "$REPO/tools/check-packages" "$REPO/tools/packages.evidence" "$TMP/cp/tools/"
-sed -i 's/^  gh  /  gh firefox kitty-nonexistent btop /' "$TMP/cp/lib/manifest.sh"
+sed -i 's/^  gh  /  gh chromium kitty-nonexistent btop /' "$TMP/cp/lib/manifest.sh"
 o=$(bash "$TMP/cp/tools/check-packages" 2>&1); eq "$?" 1
-has "$o" "btop is in two lists"; has "$o" "firefox is wanted and forbidden at once"; has "$o" "no evidence for"; has "$o" "kitty-nonexistent"
+has "$o" "btop is in two lists"; has "$o" "chromium is wanted and forbidden at once"; has "$o" "no evidence for"; has "$o" "kitty-nonexistent"
 case_ "tools/check-packages: an evidence row with no URL, a fact with no date — each said (first-party rule, S48)"
 mkdir -p "$TMP/cp/docs"; cp "$REPO/lib/manifest.sh" "$TMP/cp/lib/"; cp "$REPO/tools/packages.evidence" "$TMP/cp/tools/"
 sed -i 's#^7zip|fedora|[^|]*|[^|]*|#7zip|fedora|not-a-url|soon|#' "$TMP/cp/tools/packages.evidence"

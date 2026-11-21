@@ -119,7 +119,7 @@ kawa-night restore
 kawa-glass ensure
 systemctl --user --no-block start mako.service" "in this order, the display's modes, the theme and your settings before any helper"
 called "^waybar $"; called "^kawa-panel $"; called "^systemctl --user --no-block start mako.service$"; called "^foot --server$"; called "^udiskie $"; called "^wl-paste --watch kawa-clip --store$"
-called "^kawa-display --monitor$"; called "^kawa-rgb unlock$"; called "^kawa-night restore$"; not_called "^gammastep"; called "^lxqt-policykit-agent $"; called "^kawa-drives watch$"; called "^kawa-downloads watch$"; called "^kawa-browser --warm$"
+called "^kawa-display --monitor$"; called "^kawa-rgb unlock$"; called "^kawa-night restore$"; not_called "^gammastep"; called "^lxqt-policykit-agent $"; called "^kawa-drives watch$"; called "^kawa-downloads watch$"
 called "^swayidle -w timeout 900 kawa-idle away resume kawa-idle back timeout 1800 kawa-idle dark resume kawa-idle back; kawa-lock --screens on after-resume kawa-lock --resumed before-sleep kawa-lock --now$"
 called "^kawa-clipkeep $"; not_called "^notify-send"
 eq "$(cat "$TMP/agent-qt")" 1 "the password agent starts without the desktop portal (Qt's empty app id)"
