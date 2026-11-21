@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 14:10 Dubai
+# Round 29 pulse, Sat 21 Nov 14:15 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
-- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; Sat 21 13:55 sitting: d1 (no head on the bar, S172 design) and s12a (dark) filled; next unfilled: f04 (tools/kit-tree.sh, long: user unit), m1 (tools/motion-exact.sh), then the rest; light bar shot not yet])
+- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; Sat 21 13:55 sitting: d1 (no head on the bar, S172 design) and s12a (dark) filled; next unfilled: f04 (tools/kit-tree.sh, long: user unit), m1 (tools/motion-exact.sh), then the rest; light bar shot not yet; Sat 21 14:15 sitting: f04 started as user unit r29-f04-kit, read /dev/shm/r29-f04.log (rc= last line): if rc=0 fill f04 (then bar+menu shot via tools/kit.sh --tree), then m1 (tools/motion-exact.sh b 4 dark, needs kit-tree)])
 
 ## Audit (r29-audit.tsv)
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+be85daf0 Sat 14:12 r29: a01 plan row note, f04 kit build started
 82f710bb Sat 13:54 r29: a01 plan row note
 becfca61 Sat 13:52 r29: a01 bar audit, d1 and s12a(dark) filled
 17ac9ba2 Sat 13:34 r29: a01 bar audit, d4 s12c sa15e2 filled (gear superseded by s99a)
@@ -165,7 +166,6 @@ cd1a0b60 Sat 12:32 r29: s196 closed (live public zone has no ports; 8029 is the 
 c3276207 Sat 10:51 r29: s193 step 3t (vm13 shot was late: explorer exited before it; rerun as vm14 with an early shot)
 c95adb9b Sat 10:30 r29: s193 step 3s (colour count script fixed again, rerun as vm13)
 f633b314 Sat 10:10 r29: s193 step 3r (vm11 desktop rc 0, shot blank-sized, colour script fixed, rerun as vm12)
-35412907 Sat 09:50 r29: s193 asobi desktop calls umu explorer (not umu wine explorer); vm10 two-Proton run ok
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
