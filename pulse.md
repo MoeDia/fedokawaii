@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 01:15 Dubai
+# Round 29 pulse, Sun 22 Nov 01:20 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
-- **now** a03: audit: lock and login, 85 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md).  | S: f06i f06j pass, f11 N/A; Sun 22 Nov: l1 l3 l4 N/A (samurai superseded), l2 d2b pass (repo), package evidence rows fixed (test_report_rows 280/0). Next: f23 (nvim live: start-up, config) then audit row 120 on. | S Sun 22 Nov: f23 pass; dsun dmon dtue s12e l4b s14a s15a N/A (audit rows 120-127). Full suite running as unit r29-suite-0122, log ~/.local/share/r29/suite-0122.log (read its tail for failures). Next: audit row after s15a (d1c on), dsat result from the suite.)
+- **now** a03: audit: lock and login, 85 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md).  | S: f06i f06j pass, f11 N/A; Sun 22 Nov: l1 l3 l4 N/A (samurai superseded), l2 d2b pass (repo), package evidence rows fixed (test_report_rows 280/0). Next: f23 (nvim live: start-up, config) then audit row 120 on. | S Sun 22 Nov: f23 pass; dsun dmon dtue s12e l4b s14a s15a N/A (audit rows 120-127). Full suite running as unit r29-suite-0122, log ~/.local/share/r29/suite-0122.log (read its tail for failures). | S Sun 22 Nov 01:3x: d1c N/A, sa19 pass (repo, policy file live == tree). Suite unit still running (all pass so far). Next: audit row after sa19 (sa-next, row 130 on, the lesson rewrites), then the suite's final tail.)
 
 ## Audit (r29-audit.tsv)
 
@@ -20,7 +20,7 @@ Plan: 111 done, 1 now, 37 todo
 |---|---|---|---|---|---|---|
 | bar | 94 | 94 | 37 | 12 | 45 | 0 |
 | quick settings | 12 | 12 | 9 | 0 | 3 | 0 |
-| lock and login | 85 | 24 | 8 | 0 | 6 | 0 |
+| lock and login | 85 | 26 | 9 | 0 | 6 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
 | launcher and menus | 46 | 0 | 0 | 0 | 0 | 0 |
 | windows and compositor | 49 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 130 | 54 | 12 | 54 | 0 |
+| **all** | 689 | 132 | 55 | 12 | 54 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+a4f20566 Sun 01:20 r29: a03 audit rows d1c N/A, sa19 pass
 9b08ac91 Sun 00:59 r29: a03 audit rows dsun dmon dtue s12e l4b s14a s15a N/A, suite started
 83bf6a67 Sun 00:39 r29: a03 f23 nvim live pass (9 ms start, 34 ms py file)
 abebff21 Sun 00:20 r29: a03 l1-l4 d2b audit rows, package evidence rows acl jellyfin fixed
@@ -167,7 +168,6 @@ f31487dd Sat 22:17 r29: a01 closed, a02 now
 9ce43a0c Sat 21:19 r29: a01 bar audit s108a, s110c pass
 320bacec Sat 20:59 r29: a01 bar audit s100b, s100c, s87a pass
 01390acf Sat 20:37 r29: a01 bar audit s100a pass (dark), s101 n/a filled
-ba0d3df7 Sat 20:17 r29: a01 bar audit s60f2 pass, s68b s97b fail recorded
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
