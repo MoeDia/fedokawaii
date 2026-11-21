@@ -32,3 +32,4 @@ notes leave the tree).
 - i04 (Thu 19 Nov): notes light air L26 R9 (ragged text, his window never opened); terminal pad FAILs read a stale foot --server: re-measure after his next login.
 - s186 left: kawatype keyboard-picture cut and chess 8 px padding need mocks and his approval (r29-note-s186, test_learn 265/0).
 - s193: games list screen unseen in a shot (no games existed); feature-list line (S153) goes in with the release notes.
+- pm02: panel-review dark pass keeps the light ground in 14 shots (kit --theme dark); panel-measure quick() IndexError. After release.
