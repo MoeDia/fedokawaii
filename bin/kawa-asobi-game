@@ -29,10 +29,11 @@ protons() {   # a Proton is a folder with a proton script
     for p in "$d"/*/proton; do [[ -x $p ]] && echo "${p%/proton}"; done
   done
 }
+rt_ok() { compgen -G "$(dirname "$UMU")/steamrt4/steamrt4_platform_*" >/dev/null || die "umu's runtime is not installed: Super+U update fetches it"; }
 umu() { [[ -x $UMU ]] || die "umu is not installed: Super+U update fetches it"; command "$UMU" "$@"; }
 env_for() {   # env_for NAME — sets the umu environment of the game in $D
   [[ -x $UMU ]] || die "umu is not installed: Super+U update fetches it"
-  local p; [[ -r $D/proton ]] && IFS= read -r p <"$D/proton"
+  rt_ok; local p; [[ -r $D/proton ]] && IFS= read -r p <"$D/proton"
   [[ -n ${p:-} && -d $p ]] || { p=$(protons | sort -V | tail -n1); [[ -n $p ]] || die "no Proton installed: Super+U update fetches one"; }
   export WINEPREFIX=$D/prefix PROTONPATH=$p GAMEID=umu-default UMU_RUNTIME_UPDATE=0
 }
@@ -45,7 +46,7 @@ case ${1:-} in
   list) [[ -d $GAMES ]] && for d in "$GAMES"/*/; do [[ -d $d ]] && basename "$d"; done; exit 0 ;;
   protons) protons; exit 0 ;;
   new) name_ok "${2:-}"; D=$GAMES/$2; [[ -e $D ]] && die "a game called $2 is already there"
-       mkdir -p "$D" || exit 1; env_for; umu "" >/dev/null 2>&1 || { rm -rf "$D"; die "the prefix could not be made"; }
+       rt_ok; mkdir -p "$D" || exit 1; env_for; umu "" >/dev/null 2>&1 || { rm -rf "$D"; die "the prefix could not be made"; }
        home_drives; exec "$0" desktop "$2" ;;
   desktop) game "${2:-}"; env_for; home_drives
            exec "$UMU" wine explorer "/desktop=asobi,1280x720" ;;

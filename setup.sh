@@ -3426,6 +3426,7 @@ r_upstream() {   # release binaries and fonts present (each is a no-op when curr
   install_stoat || rc=1
   install_umu || rc=1
   install_ge_proton || rc=1
+  install_umu_runtime || rc=1
   return "$rc"
 }
 # dwl itself: its own wlroots, the libraries under both, and the binary — built again from the

@@ -352,6 +352,19 @@ install_ge_proton() {
   as_user tar -xzf - -C "$dir" --no-same-owner <"$tmp/$asset.tar.gz" || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
   rm -rf "$tmp"; ok "$tag → ~/.local/share/Steam/compatibilitytools.d"
 }
+# umu's own runtime (steamrt4) is fetched by umu on its first launch (VM run 21 Nov: "Downloading steamrt4"), so
+# the update does that first launch, once, with a throw-away prefix; asobi's launches then find it in place (S195).
+install_umu_runtime() {
+  local dir newest p; dir=$(umu_dir)
+  compgen -G "$dir/steamrt4/steamrt4_platform_*" >/dev/null && { log "umu runtime — in place"; return 0; }
+  p=$(printf '%s\n' "$(ge_dir)"/GE-Proton*/ | sort -V | tail -n1); p=${p%/}
+  [[ -x $p/proton ]] || { log "umu runtime: no GE-Proton to fetch it with"; return 1; }
+  newest=$(as_user mktemp -d) || return 1
+  as_user env WINEPREFIX="$newest/prefix" PROTONPATH="$p" GAMEID=umu-default "$dir/umu-run" "" >/dev/null 2>&1
+  as_user rm -rf -- "$newest"
+  compgen -G "$dir/steamrt4/steamrt4_platform_*" >/dev/null || { log "umu runtime could not be fetched"; return 1; }
+  ok "umu runtime (steamrt4) → ~/.local/share/umu"
+}
 stoat_current() { [[ $(up_tag stoat) == "$STOAT_TAG" && -x $(stoat_dir)/stoat-desktop ]]; }
 
 retire_upstream() {   # UPSTREAM_RETIRED out: each binary (only one its record says we put there) and its record

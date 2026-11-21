@@ -10,10 +10,12 @@ export KAWA_GAMES=$TMP/games KAWA_UMU=$TMP/umu-run KAWA_PROTON_DIRS=$TMP/p1:$TMP
 for p in p1/Proton-9 p1/Proton-10 p2/GE-Proton11-12; do mkdir -p "$TMP/$p"; printf '#!/bin/sh\n' >"$TMP/$p/proton"; chmod +x "$TMP/$p/proton"; done
 mkdir -p "$TMP/p1/notproton" "$HOME/downloads"
 printf '#!/bin/sh\nprintf "umu %%s|%%s|%%s|%%s\\n" "$*" "$WINEPREFIX" "$PROTONPATH" "$UMU_RUNTIME_UPDATE" >>"%s"\nmkdir -p "$WINEPREFIX/drive_c"\n' "$CALLS" >"$KAWA_UMU"
-chmod +x "$KAWA_UMU"
+chmod +x "$KAWA_UMU"; mkdir -p "$TMP/steamrt4/steamrt4_platform_1"
 
 case_ "protons: the folders with a proton script, nothing else"
 OUT=$(bash "$G" protons); has "$OUT" Proton-9; has "$OUT" GE-Proton11-12; lacks "$OUT" notproton
+case_ "no umu runtime installed: a launch refuses (the update fetches it), never downloads"
+mv "$TMP/steamrt4" "$TMP/steamrt4.off"; rc 1 bash "$G" new "NoRt"; mv "$TMP/steamrt4.off" "$TMP/steamrt4"
 case_ "names refused"
 rc 1 bash "$G" new '../x'; rc 1 bash "$G" new ''; rc 1 bash "$G" run nothing; rc 2 bash "$G" bogus
 case_ "new: a prefix, the home folder and downloads as drives, the desktop opened, no runtime update"
