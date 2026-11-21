@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 00:35 Dubai
+# Round 29 pulse, Sun 22 Nov 00:40 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -20,7 +20,7 @@ Plan: 111 done, 1 now, 37 todo
 |---|---|---|---|---|---|---|
 | bar | 94 | 94 | 37 | 12 | 45 | 0 |
 | quick settings | 12 | 12 | 9 | 0 | 3 | 0 |
-| lock and login | 85 | 17 | 7 | 0 | 7 | 0 |
+| lock and login | 85 | 17 | 8 | 0 | 6 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
 | launcher and menus | 46 | 0 | 0 | 0 | 0 | 0 |
 | windows and compositor | 49 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 123 | 53 | 12 | 55 | 0 |
+| **all** | 689 | 123 | 54 | 12 | 54 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+83bf6a67 Sun 00:39 r29: a03 f23 nvim live pass (9 ms start, 34 ms py file)
 abebff21 Sun 00:20 r29: a03 l1-l4 d2b audit rows, package evidence rows acl jellyfin fixed
 c82142b2 Sat 23:59 r29: a03 lock audit f06i f06j pass, f11 N/A
 ebf162b7 Sat 23:39 r29: a03 lock audit rows f01 f06d f06h pass (repo)
@@ -167,7 +168,6 @@ f31487dd Sat 22:17 r29: a01 closed, a02 now
 01390acf Sat 20:37 r29: a01 bar audit s100a pass (dark), s101 n/a filled
 ba0d3df7 Sat 20:17 r29: a01 bar audit s60f2 pass, s68b s97b fail recorded
 4caa10b7 Sat 19:56 r29: a01 bar audit s57g2, s57h2 filled
-9a4ede11 Sat 19:37 r29: a01 bar audit s60e2e, s60f1 filled
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
