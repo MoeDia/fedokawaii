@@ -38,3 +38,4 @@ notes leave the tree).
 - s86a, s94d: figure shots (img/hi/now-bar-*, jump-*-v2) are not in the tree; re-shoot after release
 - s60d4 (break-it: wrong clock, corrupt configs and saves in the VM) was cut at 18:00 (S106.3) and never run; audit row says fail (Sat 21 Nov).
 - s68b, s97b (bar audit): evidence gone, not re-run
+- s100d, s107b, s109h, s111a (bar audit): shots, video and clips not in the tree; re-shoot after release
