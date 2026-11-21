@@ -8,18 +8,18 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 22:35 Dubai
+# Round 29 pulse, Sat 21 Nov 22:40 Dubai
 
 Plan: 110 done, 1 now, 38 todo
 
-- **now** a02: audit: quick settings, 12 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md).  | Sat 21 22:3x: set now; inbox S197: three attempts at a failure, then the simplest form, a line in ROUGH, next row.)
+- **now** a02: audit: quick settings rows 99-107 of r29-audit.tsv (rb01 s77 s94e s73c s90 s90a s94b s79c s60f4), each on the live desktop in both themes (S174.4 after the release. Sat 21 22:40: rows s12c2 sa15 sa15e passed live (both themes shot). Open the panel: WAYLAND_DISPLAY=wayland-0, kawa-quick toggles. Rule: three attempts, then simplest form, line in ROUGH.)
 
 ## Audit (r29-audit.tsv)
 
 | Area | Rows | Checked | Pass | Fail | Not applicable | Fixed |
 |---|---|---|---|---|---|---|
 | bar | 94 | 94 | 37 | 12 | 45 | 0 |
-| quick settings | 12 | 0 | 0 | 0 | 0 | 0 |
+| quick settings | 12 | 3 | 3 | 0 | 0 | 0 |
 | lock and login | 85 | 5 | 0 | 0 | 5 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
 | launcher and menus | 46 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 110 done, 1 now, 38 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 99 | 37 | 12 | 50 | 0 |
+| **all** | 689 | 102 | 40 | 12 | 50 | 0 |
 
 ## Done rows
 
@@ -152,6 +152,7 @@ Plan: 110 done, 1 now, 38 todo
 ## Last commits
 
 ```
+f894f5d9 Sat 22:38 r29: a02 quick settings audit s12c2 sa15 sa15e pass live, next rows set
 f31487dd Sat 22:17 r29: a01 closed, a02 now
 426a0a68 Sat 21:57 r29: a01 bar audit complete (last 6 rows filled)
 0a8e1048 Sat 21:37 r29: a01 bar audit s109b, s108b pass by grep
@@ -166,7 +167,6 @@ ba0d3df7 Sat 20:17 r29: a01 bar audit s60f2 pass, s68b s97b fail recorded
 94ef4e1d Sat 18:35 r29: a01 bar audit s73b, s94c filled
 3f4fb12f Sat 18:16 r29: a01 bar audit s67b, s67d4a, s67g, s45c filled; launcher fixture for kawa-asobi-game
 f379eba5 Sat 18:00 r29: a01 bar audit sb04b pass, s45a4 fail (stale harness) recorded
-cc009475 Sat 17:35 r29: a01 bar audit su10d, s73, m12, lk01 filled
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
