@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 02:35 Dubai
+# Round 29 pulse, Sun 22 Nov 02:40 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
-- **now** a03: audit: lock and login, 85 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md).  | S: f06i f06j pass, f11 N/A; Sun 22 Nov: l1 l3 l4 N/A (samurai superseded), l2 d2b pass (repo), package evidence rows fixed (test_report_rows 280/0). Next: f23 (nvim live: start-up, config) then audit row 120 on. | S Sun 22 Nov: f23 pass; dsun dmon dtue s12e l4b s14a s15a N/A (audit rows 120-127). Full suite running as unit r29-suite-0122, log ~/.local/share/r29/suite-0122.log (read its tail for failures). | S Sun 22 Nov 01:3x: d1c N/A, sa19 pass (repo, policy file live == tree). Suite unit still running (all pass so far). Next: audit row after sa19 (sa-next, row 130 on, the lesson rewrites), then the suite's final tail. | S Sun 22 Nov 01:5x: suite so far: lessons_course 88-90 (no helium on PC, run in VM) and greeter 3 stale asserts (LOCK4) -> docs/ROUGH.md. Suite unit r29-suite-0122 still running: read its tail. S Sun 22 Nov 02:1x: audit rows sa31b..sa31c5 pass (repo, test_lock 194/0 and 9/0). Suite unit still running (tail of suite-0122.log: setup_wait 2 repair fails, see ROUGH if still red at end). Next: audit row 144 (sa31d) on; sb04 rm02b rc01 (130-132) not yet judged.)
+- **now** a03: audit: lock and login, 85 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md).  | S: f06i f06j pass, f11 N/A; Sun 22 Nov: l1 l3 l4 N/A (samurai superseded), l2 d2b pass (repo), package evidence rows fixed (test_report_rows 280/0). Next: f23 (nvim live: start-up, config) then audit row 120 on. | S Sun 22 Nov: f23 pass; dsun dmon dtue s12e l4b s14a s15a N/A (audit rows 120-127). Full suite running as unit r29-suite-0122, log ~/.local/share/r29/suite-0122.log (read its tail for failures). | S Sun 22 Nov 01:3x: d1c N/A, sa19 pass (repo, policy file live == tree). Suite unit still running (all pass so far). Next: audit row after sa19 (sa-next, row 130 on, the lesson rewrites), then the suite's final tail. | S Sun 22 Nov 01:5x: suite so far: lessons_course 88-90 (no helium on PC, run in VM) and greeter 3 stale asserts (LOCK4) -> docs/ROUGH.md. Suite unit r29-suite-0122 still running: read its tail. S Sun 22 Nov 02:1x: audit rows sa31b..sa31c5 pass (repo, test_lock 194/0 and 9/0). Suite unit still running (tail of suite-0122.log: setup_wait 2 repair fails, see ROUGH if still red at end). Next: audit row 144 (sa31d) on; sb04 rm02b rc01 (130-132) not yet judged. | S Sun 22 Nov 02:5x: audit rows sb04 rm02b rc01 (130-132) judged. Suite unit r29-suite-0122 still running (status tests ok so far): read its tail. Next: audit row 149 (su10) on, first empty LIVE RESULT after 132; row 120 (dsat) waits for the suite's end.)
 
 ## Audit (r29-audit.tsv)
 
@@ -20,7 +20,7 @@ Plan: 111 done, 1 now, 37 todo
 |---|---|---|---|---|---|---|
 | bar | 94 | 94 | 37 | 12 | 45 | 0 |
 | quick settings | 12 | 12 | 9 | 0 | 3 | 0 |
-| lock and login | 85 | 40 | 22 | 0 | 7 | 0 |
+| lock and login | 85 | 43 | 24 | 0 | 8 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
 | launcher and menus | 46 | 0 | 0 | 0 | 0 | 0 |
 | windows and compositor | 49 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 146 | 68 | 12 | 55 | 0 |
+| **all** | 689 | 149 | 70 | 12 | 56 | 0 |
 
 ## Done rows
 
