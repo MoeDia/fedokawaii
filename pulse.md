@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 10:30 Dubai
+# Round 29 pulse, Sat 21 Nov 10:35 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+c95adb9b Sat 10:30 r29: s193 step 3s (colour count script fixed again, rerun as vm13)
 f633b314 Sat 10:10 r29: s193 step 3r (vm11 desktop rc 0, shot blank-sized, colour script fixed, rerun as vm12)
 35412907 Sat 09:50 r29: s193 asobi desktop calls umu explorer (not umu wine explorer); vm10 two-Proton run ok
 6e46f7e7 Sat 09:30 r29: s193 step 3p restarted (unit vm10b)
@@ -163,7 +164,6 @@ d5cc68ed Sat 07:08 r29: s193 step 3k result (900 s still hangs), 3l started (win
 e8278580 Sat 06:28 r29: s193 step 3j started: VM run 4 with a display for the installer
 78bff0d5 Sat 06:07 r29: s193 step 3i result: runtime lands via update; silent install timed out in the VM, next 3j
 a6f0149e Sat 05:47 r29: s193 step 3i: VM run of the real installer started (7-Zip /S through umu, exes, pick, proton, remove)
-71145f0e Sat 05:31 r29: s193 step 3h: umu fetched its runtime at first launch (VM run); update now fetches it, launches refuse without it
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
