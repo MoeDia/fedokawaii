@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 01:40 Dubai
+# Round 29 pulse, Sun 22 Nov 01:45 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+2a5af469 Sun 01:40 r29: a03 suite failures sorted (helium absent here, greeter asserts stale after LOCK4) to ROUGH
 a4f20566 Sun 01:20 r29: a03 audit rows d1c N/A, sa19 pass
 9b08ac91 Sun 00:59 r29: a03 audit rows dsun dmon dtue s12e l4b s14a s15a N/A, suite started
 83bf6a67 Sun 00:39 r29: a03 f23 nvim live pass (9 ms start, 34 ms py file)
@@ -167,7 +168,6 @@ f31487dd Sat 22:17 r29: a01 closed, a02 now
 0a8e1048 Sat 21:37 r29: a01 bar audit s109b, s108b pass by grep
 9ce43a0c Sat 21:19 r29: a01 bar audit s108a, s110c pass
 320bacec Sat 20:59 r29: a01 bar audit s100b, s100c, s87a pass
-01390acf Sat 20:37 r29: a01 bar audit s100a pass (dark), s101 n/a filled
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
