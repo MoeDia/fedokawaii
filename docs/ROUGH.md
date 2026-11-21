@@ -39,3 +39,4 @@ notes leave the tree).
 - s60d4 (break-it: wrong clock, corrupt configs and saves in the VM) was cut at 18:00 (S106.3) and never run; audit row says fail (Sat 21 Nov).
 - s68b, s97b (bar audit): evidence gone, not re-run
 - s100d, s107b, s109h, s111a (bar audit): shots, video and clips not in the tree; re-shoot after release
+- a01 light bar shot: not taken on the live desktop; the k2 gallery holds both themes (Sat 21 Nov).
