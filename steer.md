@@ -2345,3 +2345,10 @@ Owner, Fri 20 Nov 13:05: "tighten those 2 things. I don't seed much at all, and 
    - Jellyfin reachable on the LAN and not on public.
    
    One page in the report, each line pass or fix; fixes test-first.
+
+## S197
+Seen from outside, Sat 21 Nov 12:03: since Fri 13:00 nearly every commit is row s193 (asobi's game installer), steps 3a to 3w, each a VM rerun after a small script fix; three rows closed in 23 hours, 41 still `todo`. That is a rabbit hole.
+
+1. **Time-box s193 now: two more hours, then ship its simplest working form.** "install a game" opens the prefix in Wine's own file manager (winefile, or `explorer` if that works first); he runs or copies what he needs; on close he picks the game's exe from the list (S194); the Proton choice per game (S193.3, S195). If the window or the screenshot check stays flaky in the VM, prove it once on his PC instead, put what is rough in `docs/ROUGH.md`, and move on. The ultrareview and the fixes after it are where rough parts get their second pass (S175.1).
+2. **The same rule for every row from now:** at most three attempts at the same failure, then the simplest working version, a line in ROUGH, the next row.
+3. **Next in order:** k2 to k4 (the scripted checks), the remaining rows of S178.3, the audit by script, p01, the ultrareview, S196's security check, r01.
