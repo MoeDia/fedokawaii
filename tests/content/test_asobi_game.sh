@@ -22,7 +22,7 @@ case_ "new: a prefix, the home folder and downloads as drives, the desktop opene
 bash "$G" new "Test Game" >/dev/null 2>&1
 eq "$(readlink "$KAWA_GAMES/Test Game/prefix/dosdevices/h:")" "$HOME"
 eq "$(readlink "$KAWA_GAMES/Test Game/prefix/dosdevices/d:")" "$HOME/downloads"
-called 'umu wine explorer /desktop=asobi,1280x720\|.*/Test Game/prefix\|.*GE-Proton11-12\|0'
+called 'umu explorer /desktop=asobi,1280x720\|.*/Test Game/prefix\|.*GE-Proton11-12\|0'
 rc 1 bash "$G" new "Test Game"
 eq "$(bash "$G" list)" "Test Game"
 case_ "exes: installers, uninstallers and redistributables left out, the rest by size"
