@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 14:50 Dubai
+# Round 29 pulse, Sat 21 Nov 14:55 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
-- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; Sat 21 13:55 sitting: d1 (no head on the bar, S172 design) and s12a (dark) filled; next unfilled: f04 (tools/kit-tree.sh, long: user unit), m1 (tools/motion-exact.sh), then the rest; light bar shot not yet; Sat 21 14:15 sitting: f04 started as user unit r29-f04-kit, read /dev/shm/r29-f04.log (rc= last line): if rc=0 fill f04 (then bar+menu shot via tools/kit.sh --tree), then m1 (tools/motion-exact.sh b 4 dark, needs kit-tree); Sat 21 14:35 sitting: f04 filled (bar both moods via kit.sh --tree ~/.cache/r28/kit-tree DIR; menu scene not shot); next: m1 (tools/motion-exact.sh b 4 dark), then the rest])
+- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; Sat 21 13:55 sitting: d1 (no head on the bar, S172 design) and s12a (dark) filled; next unfilled: f04 (tools/kit-tree.sh, long: user unit), m1 (tools/motion-exact.sh), then the rest; light bar shot not yet; Sat 21 14:15 sitting: f04 started as user unit r29-f04-kit, read /dev/shm/r29-f04.log (rc= last line): if rc=0 fill f04 (then bar+menu shot via tools/kit.sh --tree), then m1 (tools/motion-exact.sh b 4 dark, needs kit-tree); Sat 21 14:35 sitting: f04 filled (bar both moods via kit.sh --tree ~/.cache/r28/kit-tree DIR; menu scene not shot); next: m1 (tools/motion-exact.sh b 4 dark), then the rest; Sat 21 14:55 sitting: m1 started as user unit r29-m1-motion (tools/motion-exact.sh b 4 dark), read /dev/shm/r29-m1.log (rc= last line; 0 = fill m1 with the durations printed, 1 = a duration off: say which); then the rest])
 
 ## Audit (r29-audit.tsv)
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+4b4bfbd0 Sat 14:53 r29: a01 m1 motion-exact started (user unit)
 5eea3367 Sat 14:33 r29: a01 f04 bar audit filled (kit-tree, both moods)
 be85daf0 Sat 14:12 r29: a01 plan row note, f04 kit build started
 82f710bb Sat 13:54 r29: a01 plan row note
@@ -165,7 +166,6 @@ cd1a0b60 Sat 12:32 r29: s196 closed (live public zone has no ports; 8029 is the 
 0038364f Sat 11:31 r29: s193 step 3v (vm15 never ran its checks: quote bug fixed, rerun as vm16)
 457ff91e Sat 11:11 r29: s193 step 3u (vm14 read: explorer exits at 7 s; rerun as vm15 with process polling)
 c3276207 Sat 10:51 r29: s193 step 3t (vm13 shot was late: explorer exited before it; rerun as vm14 with an early shot)
-c95adb9b Sat 10:30 r29: s193 step 3s (colour count script fixed again, rerun as vm13)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
