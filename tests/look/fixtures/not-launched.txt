@@ -250,6 +250,7 @@ kawa-typing                     Super+U's menu: typing (its entry kept, not list
 kawa-learn                      Super+U's menu: learn (its entry kept, not listed: S154.8)
 kawa-chess                      Super+U's menu: chess (its entry kept, not listed: S154.8)
 kawa-asobi                      Super+U's menu: play (its entry kept, not listed: S154.8)
+kawa-asobi-game                 the play world's own games: run by the world's session, not a menu entry (S193)
 kawa-system                     a menu: Super+U
 kawa-volume                     the volume keys
 kawa-weather                    a menu: the bar's weather

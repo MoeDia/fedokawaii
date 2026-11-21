@@ -34,3 +34,4 @@ notes leave the tree).
 - s193: games list screen unseen in a shot (no games existed); feature-list line (S153) goes in with the release notes.
 - pm02: panel-review dark pass keeps the light ground in 14 shots (kit --theme dark); panel-measure quick() IndexError. After release.
 - r29 a01 (Sat 21 Nov 18:10): bar-geometry.sh harness stale (shots.py:111 wants themes/dark/kami-fibre.png, gone); lessons days 89 js-fetch, 90 htmx-first example fail in test_lessons_course (day 88 flaky). Fix after release.
+- s45c: bar geometry harness stale (kami-fibre.png gone from shots.py); bar not re-measured
