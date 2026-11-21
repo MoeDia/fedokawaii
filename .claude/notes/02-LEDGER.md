@@ -5693,3 +5693,4 @@ r29-note-t05: test_report green (129/0) on this PC Fri 20 Nov 13:30; SPOT-06 che
 r29-note-s193: 3g rerun 21 Nov: VM f45 apply rc=0, umu 1.4.4 + GE-Proton11-12 landed via the repair path (verified: ~/.local/share/r29/asobi-vm.log). Real-installer run is 3h.
 - r29-note-s193: step 3i VM run: runtime lands via update, no download at launch; 7-Zip /S install timed out (rc 124) — display/home-drive suspected; verified by ~/.local/share/r29/asobi-vm3.log; not done.
 - r29-note-s193: CLOSED 21 Nov: vm17 (~/.local/share/r29/asobi-vm11.log) explorer /desktop with winefile alive, 3107 colours; install/pick/two Protons/remove rc=0 (asobi-vm9.log).
+- r29-note-a01 (Sat 21 19:25): six more bar audit rows filled (s57c, s57c2 pass by ls of removed files; s57g, s60d, s60e2 split rows n/a; s60d4 fail, never run, in docs/ROUGH.md).

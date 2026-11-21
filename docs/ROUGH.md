@@ -36,3 +36,4 @@ notes leave the tree).
 - r29 a01 (Sat 21 Nov 18:10): bar-geometry.sh harness stale (shots.py:111 wants themes/dark/kami-fibre.png, gone); lessons days 89 js-fetch, 90 htmx-first example fail in test_lessons_course (day 88 flaky). Fix after release.
 - s45c: bar geometry harness stale (kami-fibre.png gone from shots.py); bar not re-measured
 - s86a, s94d: figure shots (img/hi/now-bar-*, jump-*-v2) are not in the tree; re-shoot after release
+- s60d4 (break-it: wrong clock, corrupt configs and saves in the VM) was cut at 18:00 (S106.3) and never run; audit row says fail (Sat 21 Nov).
