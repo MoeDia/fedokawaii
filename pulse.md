@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 18:35 Dubai
+# Round 29 pulse, Sat 21 Nov 18:40 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+94ef4e1d Sat 18:35 r29: a01 bar audit s73b, s94c filled
 3f4fb12f Sat 18:16 r29: a01 bar audit s67b, s67d4a, s67g, s45c filled; launcher fixture for kawa-asobi-game
 f379eba5 Sat 18:00 r29: a01 bar audit sb04b pass, s45a4 fail (stale harness) recorded
 cc009475 Sat 17:35 r29: a01 bar audit su10d, s73, m12, lk01 filled
@@ -165,7 +166,6 @@ b4325639 Sat 15:13 r29: a01 m1 motion-exact restarted with a working directory
 4b4bfbd0 Sat 14:53 r29: a01 m1 motion-exact started (user unit)
 5eea3367 Sat 14:33 r29: a01 f04 bar audit filled (kit-tree, both moods)
 be85daf0 Sat 14:12 r29: a01 plan row note, f04 kit build started
-82f710bb Sat 13:54 r29: a01 plan row note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
