@@ -8,11 +8,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 12:50 Dubai
+# Round 29 pulse, Sat 21 Nov 12:55 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
-- **now** sh00: S125 (inbox, 14:43): the last deliverable: a real native PNG of every surface and state of the registry in dark and light (count = entries x 2), from the final ISO installed fresh on this PC after the last reset; what cannot be shot here (boot menu, splash, greeter) from a VM of the same ISO, labelled; 2x crops of small elements; each looked at before it ships; shots-final/ with index.md on branch pulse and one archive on the release; nothing private in view (after r01 (S192.1, Fri 20 12:55: a row that waits is not now); after d00 and the final reset [Fri 20 12:35 sitting: nothing new, no new open block, no final ISO; Fri 20 12:14 sitting: nothing new, no new open block, no final ISO; Fri 20 11:54 sitting: nothing new, no new open block, no final ISO; Fri 20 11:34 sitting: nothing new, still no final ISO; Fri 20 11:20 sitting: nothing new, no final ISO (iso-final.log still Wed 18); S182.1 checked Thu 19: quick settings has no FreeSync switch (test_quick: --do vrr rc 2); sh00 waits for the final ISO; Fri 20 10:53 sitting: same, no new open block, no final ISO; Fri 20 10:40 sitting: inbox S188-S191 all done, no new open block, no final ISO yet (iso-final.log is Wed 18, red on carry-back; old), nothing to shoot])
+- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). )
 
 ## Audit (r29-audit.tsv)
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+ad97c918 Sat 12:52 r29: sh00 waits for the final ISO; a01 (bar audit) now, per S197
 cd1a0b60 Sat 12:32 r29: s196 closed (live public zone has no ports; 8029 is the round's own live page); sh00 now
 7372591f Sat 12:12 r29: s193 closed (explorer /desktop with winefile proven in the VM); s196 now
 751f66c4 Sat 11:51 r29: s193 step 3w (explorer /desktop had no program, now winefile; rerun as vm17)
@@ -165,7 +166,6 @@ f633b314 Sat 10:10 r29: s193 step 3r (vm11 desktop rc 0, shot blank-sized, colou
 184c175a Sat 08:49 r29: s193 step 3o started (vm9 with inner log)
 ae7ac1e5 Sat 08:29 r29: s193 step 3n result (vm8: one Proton run ok, desktop and second Proton unproven), 3o next
 c47e8870 Sat 08:09 r29: s193 step 3n started (VM run 8: desktop, two Protons)
-013f1f00 Sat 07:48 r29: s193 step 3m result (install, exes, pick, remove pass in the VM), 3n next; s196 row added
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
