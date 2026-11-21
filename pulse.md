@@ -8,17 +8,17 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 13:30 Dubai
+# Round 29 pulse, Sat 21 Nov 13:35 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
-- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); next unfilled: f04, d1, m1, s12a, s12c, d4, sa15e2; dark bar shot taken, light not yet])
+- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; next unfilled: f04, d1 (left of the bar shows a vermilion square and two workspace boxes, no Fedora head seen: check by reading kawa-bar menu with a timeout, it never exits), m1, s12a; light bar shot not yet])
 
 ## Audit (r29-audit.tsv)
 
 | Area | Rows | Checked | Pass | Fail | Not applicable | Fixed |
 |---|---|---|---|---|---|---|
-| bar | 94 | 33 | 0 | 0 | 33 | 0 |
+| bar | 94 | 36 | 1 | 0 | 35 | 0 |
 | quick settings | 12 | 0 | 0 | 0 | 0 | 0 |
 | lock and login | 85 | 5 | 0 | 0 | 5 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 109 done, 1 now, 39 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 38 | 0 | 0 | 38 | 0 |
+| **all** | 689 | 41 | 1 | 0 | 40 | 0 |
 
 ## Done rows
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+17ac9ba2 Sat 13:34 r29: a01 bar audit, d4 s12c sa15e2 filled (gear superseded by s99a)
 6f9f7655 Sat 13:14 r29: a01 audit tsv keeps its CRLF line ends
 57ada224 Sat 13:12 r29: a01 bar audit, sa15e3 closed (no battery on this PC)
 ad97c918 Sat 12:52 r29: sh00 waits for the final ISO; a01 (bar audit) now, per S197
@@ -165,7 +166,6 @@ f633b314 Sat 10:10 r29: s193 step 3r (vm11 desktop rc 0, shot blank-sized, colou
 35412907 Sat 09:50 r29: s193 asobi desktop calls umu explorer (not umu wine explorer); vm10 two-Proton run ok
 6e46f7e7 Sat 09:30 r29: s193 step 3p restarted (unit vm10b)
 58aed2f0 Sat 09:09 r29: s193 step 3p started (vm10, quote bug fixed)
-184c175a Sat 08:49 r29: s193 step 3o started (vm9 with inner log)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
