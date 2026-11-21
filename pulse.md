@@ -8,17 +8,17 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 15:50 Dubai
+# Round 29 pulse, Sat 21 Nov 15:55 Dubai
 
 Plan: 109 done, 1 now, 39 todo
 
-- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; Sat 21 13:55 sitting: d1 (no head on the bar, S172 design) and s12a (dark) filled; next unfilled: f04 (tools/kit-tree.sh, long: user unit), m1 (tools/motion-exact.sh), then the rest; light bar shot not yet; Sat 21 14:15 sitting: f04 started as user unit r29-f04-kit, read /dev/shm/r29-f04.log (rc= last line): if rc=0 fill f04 (then bar+menu shot via tools/kit.sh --tree), then m1 (tools/motion-exact.sh b 4 dark, needs kit-tree); Sat 21 14:35 sitting: f04 filled (bar both moods via kit.sh --tree ~/.cache/r28/kit-tree DIR; menu scene not shot); next: m1 (tools/motion-exact.sh b 4 dark), then the rest; Sat 21 14:55 sitting: m1 started as user unit r29-m1-motion (tools/motion-exact.sh b 4 dark), read /dev/shm/r29-m1.log (rc= last line; 0 = fill m1 with the durations printed, 1 = a duration off: say which); then the rest; Sat 21 15:15 sitting: the 14:55 unit failed (rc=127, wrong working directory, no work lost); restarted as user unit r29-m1-motion2 with --working-directory, read /dev/shm/r29-m1.log (rc= last line; 0 = fill m1 with the durations printed, 1 = a duration off: say which); then the rest; Sat 21 15:35 sitting: m1 filled (pass: open/close 367 ms vs 360 designed, rc=0); next: the remaining unfilled bar rows after m1 (awk on r29-audit.tsv area=bar, empty LIVE RESULT), light bar shot])
+- **now** a01: audit: bar, 94 rows of r29-audit.tsv, each on the live desktop in both themes: LIVE RESULT, evidence, later the fix commit (S174.4: after the release (docs/AFTER-RELEASE.md). [Sat 21 13:15 sitting: 33 of 94 filled; sa15e3 closed (no battery on this desktop PC); Sat 21 13:40 sitting: d4, s12c (superseded by s99a, gear off the bar), sa15e2 filled; Sat 21 13:55 sitting: d1 (no head on the bar, S172 design) and s12a (dark) filled; next unfilled: f04 (tools/kit-tree.sh, long: user unit), m1 (tools/motion-exact.sh), then the rest; light bar shot not yet; Sat 21 14:15 sitting: f04 started as user unit r29-f04-kit, read /dev/shm/r29-f04.log (rc= last line): if rc=0 fill f04 (then bar+menu shot via tools/kit.sh --tree), then m1 (tools/motion-exact.sh b 4 dark, needs kit-tree); Sat 21 14:35 sitting: f04 filled (bar both moods via kit.sh --tree ~/.cache/r28/kit-tree DIR; menu scene not shot); next: m1 (tools/motion-exact.sh b 4 dark), then the rest; Sat 21 14:55 sitting: m1 started as user unit r29-m1-motion (tools/motion-exact.sh b 4 dark), read /dev/shm/r29-m1.log (rc= last line; 0 = fill m1 with the durations printed, 1 = a duration off: say which); then the rest; Sat 21 15:15 sitting: the 14:55 unit failed (rc=127, wrong working directory, no work lost); restarted as user unit r29-m1-motion2 with --working-directory, read /dev/shm/r29-m1.log (rc= last line; 0 = fill m1 with the durations printed, 1 = a duration off: say which); then the rest; Sat 21 15:35 sitting: m1 filled (pass: open/close 367 ms vs 360 designed, rc=0); next: the remaining unfilled bar rows after m1 (awk on r29-audit.tsv area=bar, empty LIVE RESULT), light bar shot]; Sat 21 15:55 sitting: gd01 pass, sb12 not applicable (superseded by w1), dn01 pass for the bar; next: pm02, m03, bw2, then the rest of the empty bar rows; light bar shot not yet)
 
 ## Audit (r29-audit.tsv)
 
 | Area | Rows | Checked | Pass | Fail | Not applicable | Fixed |
 |---|---|---|---|---|---|---|
-| bar | 94 | 40 | 5 | 0 | 35 | 0 |
+| bar | 94 | 43 | 7 | 0 | 36 | 0 |
 | quick settings | 12 | 0 | 0 | 0 | 0 | 0 |
 | lock and login | 85 | 5 | 0 | 0 | 5 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 109 done, 1 now, 39 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 45 | 5 | 0 | 40 | 0 |
+| **all** | 689 | 48 | 7 | 0 | 41 | 0 |
 
 ## Done rows
 
@@ -151,6 +151,7 @@ Plan: 109 done, 1 now, 39 todo
 ## Last commits
 
 ```
+07d2f72d Sat 15:53 r29: a01 bar audit gd01, sb12, dn01 filled
 9c986f7b Sat 15:33 r29: a01 m1 filled (open/close 367 ms vs 360 designed)
 b4325639 Sat 15:13 r29: a01 m1 motion-exact restarted with a working directory
 4b4bfbd0 Sat 14:53 r29: a01 m1 motion-exact started (user unit)
@@ -165,7 +166,6 @@ ad97c918 Sat 12:52 r29: sh00 waits for the final ISO; a01 (bar audit) now, per S
 cd1a0b60 Sat 12:32 r29: s196 closed (live public zone has no ports; 8029 is the round's own live page); sh00 now
 7372591f Sat 12:12 r29: s193 closed (explorer /desktop with winefile proven in the VM); s196 now
 751f66c4 Sat 11:51 r29: s193 step 3w (explorer /desktop had no program, now winefile; rerun as vm17)
-0038364f Sat 11:31 r29: s193 step 3v (vm15 never ran its checks: quote bug fixed, rerun as vm16)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
