@@ -431,7 +431,7 @@ releases() {
   name=$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET"); tar -cf "$FKH/dl/$name" -C "$r/umu" umu
   for old in GE-Proton10-99 GE-Proton11-1; do
     mkdir -p "$r/ge/$old"; tool proton "$old" "$r/ge/$old/proton"
-    tar -czf "$FKH/dl/$old.tar.gz" -C "$r/ge" "$old"; (cd "$FKH/dl" && sha512sum "$old.tar.gz" >"$old.sha512sum")
+    tar -czf "$FKH/dl/$old-x86_64.tar.gz" -C "$r/ge" "$old"; (cd "$FKH/dl" && sha512sum "$old-x86_64.tar.gz" >"$old-x86_64.sha512sum")
   done
   (cd "$r/yazi" && python3 -m zipfile -c "$FKH/dl/yazi-x86_64-unknown-linux-musl.zip" yazi-x86_64-unknown-linux-musl)
   tar -czf "$FKH/dl/$lgfile" -C "$r/lg" LICENSE README.md lazygit

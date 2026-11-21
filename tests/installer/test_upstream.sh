@@ -388,9 +388,9 @@ echo GE-Proton10-99 >"$FKH/ge-tag"
 up 'install_ge_proton'; eq "$RC" 0; has "$OUT" "✔ GE-Proton10-99 → ~/.local/share/Steam/compatibilitytools.d"
 [[ -x $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton10-99/proton && -d $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton9-1 ]] && _ok || _no "GE-Proton10-99 missing, or the older one gone"
 eq "$(fk stat -c %U "$H/.local/share/Steam/compatibilitytools.d/GE-Proton10-99/proton")" fkuser
-reset_calls; up 'install_ge_proton'; eq "$RC" 0; has "$OUT" "GE-Proton10-99 — in place"; not_called 'curl.*tar.gz'
+reset_calls; up 'install_ge_proton'; eq "$RC" 0; has "$OUT" "GE-Proton10-99 — in place"; not_called 'curl.*x86_64.tar.gz'
 echo GE-Proton11-1 >"$FKH/ge-tag"; up 'install_ge_proton'; eq "$RC" 0
 [[ -x $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton11-1/proton && -x $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton10-99/proton ]] && _ok || _no "the new one not added beside the old"
 case_ "a GE-Proton whose SHA-512 differs: refused, nothing added"
-echo GE-Proton12-1 >"$FKH/ge-tag"; cp "$FKH/dl/GE-Proton10-99.tar.gz" "$FKH/dl/GE-Proton12-1.tar.gz"; echo "$(printf 'x%.0s' {1..128})  GE-Proton12-1.tar.gz" >"$FKH/dl/GE-Proton12-1.sha512sum"
+echo GE-Proton12-1 >"$FKH/ge-tag"; cp "$FKH/dl/GE-Proton10-99-x86_64.tar.gz" "$FKH/dl/GE-Proton12-1-x86_64.tar.gz"; echo "$(printf 'x%.0s' {1..128})  GE-Proton12-1-x86_64.tar.gz" >"$FKH/dl/GE-Proton12-1-x86_64.sha512sum"
 up 'install_ge_proton'; eq "$RC" 1; has "$OUT" "its SHA-512 is not the release's"; [[ ! -e $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton12-1 ]] && _ok || _no "a refused GE-Proton installed"

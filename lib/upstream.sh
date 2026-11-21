@@ -338,17 +338,18 @@ install_umu() {   # the pinned zipapp → ~/.local/share/umu/umu-run (yours; the
 GE_REPO=GloriousEggroll/proton-ge-custom
 ge_dir() { echo "$TARGET_HOME/.local/share/Steam/compatibilitytools.d"; }
 install_ge_proton() {
-  local tag url dir tmp
+  local tag url dir tmp asset
   tag=$("${CURL[@]}" -o /dev/null -w '%{url_effective}' -I -L "https://github.com/$GE_REPO/releases/latest" 2>/dev/null) || tag=
   tag=${tag##*/}; [[ $tag == GE-Proton* ]] || { log "the newest GE-Proton could not be read"; return 1; }
   dir=$(ge_dir)
   if [[ -x $dir/$tag/proton ]]; then log "$tag — in place"; return 0; fi
-  tmp=$(mktemp -d "$KAWA_TMP/ge.XXXXXX"); url=https://github.com/$GE_REPO/releases/download/$tag
-  retry 3 10 "${CURL[@]}" -o "$tmp/$tag.tar.gz" "$url/$tag.tar.gz" && "${CURL[@]}" -o "$tmp/$tag.sha512sum" "$url/$tag.sha512sum" \
+  # the assets are named TAG-x86_64.tar.gz / .sha512sum (api.github.com/repos/$GE_REPO/releases/latest, read 2026-11-21)
+  tmp=$(mktemp -d "$KAWA_TMP/ge.XXXXXX"); url=https://github.com/$GE_REPO/releases/download/$tag; asset=$tag-x86_64
+  retry 3 10 "${CURL[@]}" -o "$tmp/$asset.tar.gz" "$url/$asset.tar.gz" && "${CURL[@]}" -o "$tmp/$asset.sha512sum" "$url/$asset.sha512sum" \
     || { rm -rf "$tmp"; log "download failed: $url"; return 1; }
-  (cd "$tmp" && sha512sum -c --status "$tag.sha512sum") || { rm -rf "$tmp"; log "$tag: its SHA-512 is not the release's — refused"; return 1; }
+  (cd "$tmp" && sha512sum -c --status "$asset.sha512sum") || { rm -rf "$tmp"; log "$tag: its SHA-512 is not the release's — refused"; return 1; }
   as_user mkdir -p -- "$dir" || return 1
-  as_user tar -xzf - -C "$dir" --no-same-owner <"$tmp/$tag.tar.gz" || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
+  as_user tar -xzf - -C "$dir" --no-same-owner <"$tmp/$asset.tar.gz" || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
   rm -rf "$tmp"; ok "$tag → ~/.local/share/Steam/compatibilitytools.d"
 }
 stoat_current() { [[ $(up_tag stoat) == "$STOAT_TAG" && -x $(stoat_dir)/stoat-desktop ]]; }
