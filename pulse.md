@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 05:30 Dubai
+# Round 29 pulse, Sat 21 Nov 05:35 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+71145f0e Sat 05:31 r29: s193 step 3h: umu fetched its runtime at first launch (VM run); update now fetches it, launches refuse without it
 fec6a027 Sat 05:07 r29: s193 step 3g done: VM apply lands umu and GE-Proton; next 3h real installer run
 a1ca8f57 Sat 04:47 r29: s193 step 3g: GE-Proton assets are TAG-x86_64 (VM run found it); theme.sh survives a home with no profiles.ini
 8c410b07 Sat 04:27 r29: s193 step 3g started: VM run of the umu/GE-Proton fetch as a unit
@@ -163,7 +164,6 @@ f8c04c69 Sat 01:45 r29: s193 step 3f: headless asobi shot attempt noted on the r
 b2701126 Sat 01:25 r29: s193 step 3e: network-off launch test for asobi games
 e560db48 Sat 01:06 r29: s193 step 3d: installer cases for umu and GE-Proton; fix: the user writes them (root's private temp was unreadable)
 c24c1777 Sat 00:48 r29: s193 step 3c: umu zipapp (pinned) and newest GE-Proton fetched by the update path only
-229d1634 Sat 00:29 r29: s193 step 3b: asobi lists his games, a screen per game (play, proton, desktop, remove), install a game asks a name
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
