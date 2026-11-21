@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 21 Nov 11:10 Dubai
+# Round 29 pulse, Sat 21 Nov 11:15 Dubai
 
 Plan: 107 done, 1 now, 41 todo
 
@@ -149,6 +149,7 @@ Plan: 107 done, 1 now, 41 todo
 ## Last commits
 
 ```
+457ff91e Sat 11:11 r29: s193 step 3u (vm14 read: explorer exits at 7 s; rerun as vm15 with process polling)
 c3276207 Sat 10:51 r29: s193 step 3t (vm13 shot was late: explorer exited before it; rerun as vm14 with an early shot)
 c95adb9b Sat 10:30 r29: s193 step 3s (colour count script fixed again, rerun as vm13)
 f633b314 Sat 10:10 r29: s193 step 3r (vm11 desktop rc 0, shot blank-sized, colour script fixed, rerun as vm12)
@@ -163,7 +164,6 @@ e1d087b4 Sat 07:28 r29: s193 step 3l result (no compositor in VM), 3m started (i
 d5cc68ed Sat 07:08 r29: s193 step 3k result (900 s still hangs), 3l started (wineboot alone, VM run 6)
 953b9e69 Sat 06:48 r29: s193 step 3j result, 3k started (VM run 5, 900 s install)
 e8278580 Sat 06:28 r29: s193 step 3j started: VM run 4 with a display for the installer
-78bff0d5 Sat 06:07 r29: s193 step 3i result: runtime lands via update; silent install timed out in the VM, next 3j
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
