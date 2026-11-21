@@ -7,6 +7,7 @@
 #   container trial: tools/container-trial.sh) rewrites every package row from dnf's own answer.
 #   "manifest 2026-10-14": the date lib/manifest.sh's header gives for its whole-list check.
 7zip|fedora|https://packages.fedoraproject.org/pkgs/7zip/7zip/|2026-11-04|7zip-26.04-1.fc45 from updates (dnf repoquery)
+acl|fedora|https://packages.fedoraproject.org/pkgs/acl/acl/|2026-11-22|acl-2.4.0 (dnf info; upstream https://savannah.nongnu.org/projects/acl)
 adw-gtk3-theme|fedora|https://packages.fedoraproject.org/search?query=adw-gtk3-theme|2026-10-14|manifest 2026-10-14
 amd-gpu-firmware|fedora|https://packages.fedoraproject.org/pkgs/linux-firmware/amd-gpu-firmware/|2026-11-04|amd-gpu-firmware-20261019-1.fc45 from updates (dnf repoquery)
 amiri-fonts|fedora|https://packages.fedoraproject.org/search?query=amiri-fonts|2026-10-14|manifest 2026-10-14
@@ -60,7 +61,6 @@ gtk3|fedora|https://packages.fedoraproject.org/search?query=gtk3|2026-10-14|mani
 gtk3-devel|fedora|https://packages.fedoraproject.org/search?query=gtk3-devel|2026-10-14|manifest 2026-10-14
 gtk4|fedora|https://packages.fedoraproject.org/search?query=gtk4|2026-10-14|manifest 2026-10-14
 gtklock|fedora|https://packages.fedoraproject.org/search?query=gtklock|2026-10-14|manifest 2026-10-14
-helium-bin|copr:imput/helium|https://copr.fedorainfracloud.org/coprs/imput/helium/|2026-11-04|the official COPR (helium.computer → github.com/imputnet/helium-linux): gpgcheck=1, key 07BCFCA30AC7E51BCFEDFFF74A3186EA47912C39, F45 chroots; 0.20.3.1 = Chromium 156.0.8078.79
 hunspell-ar|fedora|https://packages.fedoraproject.org/search?query=hunspell-ar|2026-10-14|manifest 2026-10-14
 hunspell-en|fedora|https://packages.fedoraproject.org/search?query=hunspell-en|2026-10-14|manifest 2026-10-14
 ImageMagick|fedora|https://packages.fedoraproject.org/search?query=ImageMagick|2026-10-14|manifest 2026-10-14
@@ -68,6 +68,7 @@ ImageMagick-heic|fedora|https://packages.fedoraproject.org/pkgs/ImageMagick/Imag
 imv|fedora|https://packages.fedoraproject.org/search?query=imv|2026-10-14|manifest 2026-10-14
 inih-devel|fedora|https://packages.fedoraproject.org/search?query=inih-devel|2026-10-14|manifest 2026-10-14
 intel-media-driver|rpmfusion-nonfree|https://admin.rpmfusion.org/pkgdb/package/nonfree/intel-media-driver/|2026-10-14|manifest 2026-10-14
+jellyfin|fedora|https://jellyfin.org/docs/general/installation/advanced/community|2026-11-22|jellyfin 12.4 (dnf info; RPM Fusion free, as the vendor docs name for Fedora)
 jq|fedora|https://packages.fedoraproject.org/search?query=jq|2026-10-14|manifest 2026-10-14
 kbd|fedora|https://packages.fedoraproject.org/pkgs/kbd/kbd/|2026-11-05|kbd-2.10.0-3.fc45 from fedora (dnf repoquery); chvt: the screen back on the desktop when the play world ends
 lact|copr:ilyaz/LACT|https://copr.fedorainfracloud.org/coprs/ilyaz/LACT/|2026-11-04|lact-0.10.1-1 from copr:copr.fedorainfracloud.org:ilyaz:LACT (dnf repoquery)
