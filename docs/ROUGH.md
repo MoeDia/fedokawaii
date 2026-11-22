@@ -53,3 +53,5 @@ notes leave the tree).
 - docs/lessons: 53 mentions of Helium remain (browser is Firefox since s117); rewrite each from the installed Firefox (audit row sb04c).
 
 - audit rows su09 (GRUB scene never seen in a VM boot) and m05d (torrents kit shots gone, re-shoot): to be re-checked after the release.
+
+- r29 audit sa09 (row 352): deployment-basics and security-basics-1 lessons are still in docs/lessons/wip, not shipped.
