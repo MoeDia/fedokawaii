@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 01:30 Dubai
+# Round 29 pulse, Mon 23 Nov 01:35 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -23,7 +23,7 @@ Plan: 111 done, 1 now, 37 todo
 | lock and login | 85 | 84 | 54 | 3 | 13 | 0 |
 | terminal and prompt | 50 | 50 | 43 | 2 | 2 | 0 |
 | launcher and menus | 46 | 46 | 38 | 3 | 5 | 0 |
-| windows and compositor | 49 | 47 | 40 | 1 | 6 | 0 |
+| windows and compositor | 49 | 48 | 40 | 1 | 7 | 0 |
 | learning | 112 | 23 | 21 | 0 | 1 | 0 |
 | chess | 4 | 0 | 0 | 0 | 0 | 0 |
 | typing | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -31,10 +31,10 @@ Plan: 111 done, 1 now, 37 todo
 | installer and ISO | 43 | 0 | 0 | 0 | 0 | 0 |
 | boot and system | 26 | 0 | 0 | 0 | 0 | 0 |
 | performance | 8 | 0 | 0 | 0 | 0 | 0 |
-| hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
+| hardening and tests | 29 | 1 | 0 | 0 | 1 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 357 | 242 | 21 | 76 | 0 |
+| **all** | 689 | 359 | 242 | 21 | 78 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+9d6d26b3 Mon 01:34 r29: audit rows s79a sa31p closed N/A (LK2 superseded), S199 begun
 9ee34961 Mon 01:14 r29: a03 audit row sb03b judged
 b1418063 Mon 00:58 r29: a03 audit rows sb02 sb02b sb03 judged (restores the tsv quoting)
 f7b53da9 Mon 00:56 r29: a03 audit rows sb02 sb02b sb03 judged
@@ -167,7 +168,6 @@ a02e9420 Sun 22:52 r29: a03 audit row f20c judged
 39b1d80b Sun 22:32 r29: a03 audit row f25 judged
 ced5b903 Sun 22:12 r29: a03 audit rows d1b f20b f23b judged; no Fedora-44 words
 bb95df91 Sun 21:52 r29: a03 audit row s109g judged
-5cbe33cf Sun 21:32 r29: a03 audit rows s109a4 s110a judged
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
