@@ -50,3 +50,4 @@ notes leave the tree).
 - s66c (VM install with GitHub blocked): not run; needs s66c1 (bundle the release-asset downloads) first.
 - s87b: round-28 shot folder gone; learn TUI shots both themes to redo live (r29 audit)
 - d3 (audit r254): power-menu keycaps and the new-tab keycaps not shot live; Helium gone
+- docs/lessons: 53 mentions of Helium remain (browser is Firefox since s117); rewrite each from the installed Firefox (audit row sb04c).

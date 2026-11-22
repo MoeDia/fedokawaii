@@ -49,7 +49,7 @@ A copy outlives its program: closing the window you copied from does not empty t
 ## exercise
 Warm-up: Press [[Super+Return]]. Type echo moon sun and press [[Enter]]. Double-click moon, then sun. Press [[Super+V]] and read the first two rows. Press [[Esc]].
 
-Real: Press [[Super+V]]. Type moo, and press [[Enter]]. Press [[Ctrl+Shift+V]]: moon is pasted. Press [[Ctrl+U]] to clear the line. Press [[Super+B]] to open Helium. Double-click a word on the page and press [[Ctrl+C]]. Close Helium with [[Super+Q]]. In the terminal, press [[Ctrl+Shift+V]]: the word is still there.
+Real: Press [[Super+V]]. Type moo, and press [[Enter]]. Press [[Ctrl+Shift+V]]: moon is pasted. Press [[Ctrl+U]] to clear the line. Press [[Super+B]] to open Firefox. Double-click a word on the page and press [[Ctrl+C]]. Close Firefox with [[Super+Q]]. In the terminal, press [[Ctrl+Shift+V]]: the word is still there.
 
 Stretch: Predict first. The launcher copied 360 earlier. Is it still in the history? Press [[Super+V]], type 360, and see.
 
