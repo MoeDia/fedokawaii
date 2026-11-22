@@ -51,3 +51,5 @@ notes leave the tree).
 - s87b: round-28 shot folder gone; learn TUI shots both themes to redo live (r29 audit)
 - d3 (audit r254): power-menu keycaps and the new-tab keycaps not shot live; Helium gone
 - docs/lessons: 53 mentions of Helium remain (browser is Firefox since s117); rewrite each from the installed Firefox (audit row sb04c).
+
+- audit rows su09 (GRUB scene never seen in a VM boot) and m05d (torrents kit shots gone, re-shoot): to be re-checked after the release.
