@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 19:30 Dubai
+# Round 29 pulse, Sun 22 Nov 19:35 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -23,7 +23,7 @@ Plan: 111 done, 1 now, 37 todo
 | lock and login | 85 | 84 | 54 | 3 | 13 | 0 |
 | terminal and prompt | 50 | 50 | 43 | 2 | 2 | 0 |
 | launcher and menus | 46 | 46 | 38 | 3 | 5 | 0 |
-| windows and compositor | 49 | 28 | 24 | 1 | 3 | 0 |
+| windows and compositor | 49 | 34 | 30 | 1 | 3 | 0 |
 | learning | 112 | 0 | 0 | 0 | 0 | 0 |
 | chess | 4 | 0 | 0 | 0 | 0 | 0 |
 | typing | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 315 | 205 | 21 | 72 | 0 |
+| **all** | 689 | 321 | 211 | 21 | 72 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+d3379c06 Sun 19:33 r29: a03 audit rows sb13l sb13m lu05 s48a s61e6b7 s50b2 judged
 20e9c50f Sun 19:13 r29: a03 audit rows 314-316 judged
 7c0d84f3 Sun 18:52 r29: a03 audit rows 311-313 judged
 67585148 Sun 18:32 r29: a03 audit rows 303-310 judged
@@ -167,7 +168,6 @@ be6aeef6 Sun 16:48 r29: a03 audit rows s50b1 s91e2 s57f s60f6 s68c s109b3 judged
 f33cdf87 Sun 15:48 r29: a03 audit rows sb04c su10b m05c m09b s45c1 judged; clipboard lesson names Firefox
 9bebe23a Sun 15:28 r29: a03 audit rows sb01 sb09 sa35 sa34 judged
 052667f7 Sun 15:07 r29: a03 audit rows sa16 sa26 d3b rg01 sa27 judged
-6fd86a2a Sun 14:48 r29: a03 audit row sa14w judged
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
