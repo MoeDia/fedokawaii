@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 08:35 Dubai
+# Round 29 pulse, Sun 22 Nov 08:40 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+ef931bfd Sun 08:35 r29: a03 audit row f22 judged (face pin v3.5.1 is latest)
 4cee564b Sun 08:14 r29: a03 audit row f10 judged
 43255529 Sun 07:54 r29: a03 audit rows 186-192 judged
 f0ef59ee Sun 07:33 r29: a03 audit rows 182-185 judged
@@ -167,7 +168,6 @@ a8c757d1 Sun 04:52 r29: a03 audit rows 154 156-158 judged
 db880849 Sun 04:31 r29: a03 audit row sb13q judged, Guide saved-logins bullet follows the Firefox policy
 4ff23d67 Sun 04:11 r29: a03 audit rows su10 m04 m04b-d judged (149-153)
 816138c5 Sun 03:54 r29: a03 test_hotplug stale animstart assert fixed, three red tests listed in ROUGH
-474648d9 Sun 03:33 r29: a03 four stale Helium test asserts fixed (verify, autostart, keybinds_meaning, torture)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
