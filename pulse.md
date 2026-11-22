@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 16:15 Dubai
+# Round 29 pulse, Sun 22 Nov 16:20 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+4df11cee Sun 16:15 r29: a03 audit rows s47b2 s48d s73d judged
 f33cdf87 Sun 15:48 r29: a03 audit rows sb04c su10b m05c m09b s45c1 judged; clipboard lesson names Firefox
 9bebe23a Sun 15:28 r29: a03 audit rows sb01 sb09 sa35 sa34 judged
 052667f7 Sun 15:07 r29: a03 audit rows sa16 sa26 d3b rg01 sa27 judged
@@ -167,7 +168,6 @@ ac04d9af Sun 13:17 r29: a03 audit rows f13 f14 f14b f16b p3 d2 judged
 928d018f Sun 12:36 r29: a03 audit rows s87a4 s109f s109f2 s109f4 judged
 7f52aad9 Sun 12:20 r29: a03 audit rows s66c2j s87b s108c judged
 7489466b Sun 11:59 r29: a03 audit rows s60b3 s60c s66c1 s66c1b s66c1e judged
-3704929f Sun 11:36 r29: a03 audit rows s61e6b2 s61e6b3 s61e6b5 s61e6b6 s57g4 judged
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
