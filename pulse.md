@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 07:30 Dubai
+# Round 29 pulse, Sun 22 Nov 07:35 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -20,7 +20,7 @@ Plan: 111 done, 1 now, 37 todo
 |---|---|---|---|---|---|---|
 | bar | 94 | 94 | 37 | 12 | 45 | 0 |
 | quick settings | 12 | 12 | 9 | 0 | 3 | 0 |
-| lock and login | 85 | 73 | 46 | 3 | 13 | 0 |
+| lock and login | 85 | 77 | 50 | 3 | 13 | 0 |
 | terminal and prompt | 50 | 0 | 0 | 0 | 0 | 0 |
 | launcher and menus | 46 | 0 | 0 | 0 | 0 | 0 |
 | windows and compositor | 49 | 0 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 179 | 92 | 15 | 61 | 0 |
+| **all** | 689 | 183 | 96 | 15 | 61 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+f0ef59ee Sun 07:33 r29: a03 audit rows 182-185 judged
 36469476 Sun 07:13 r29: a03 audit rows s68d s59f s66 s66c judged
 325af816 Sun 06:56 r29: a03 audit row s60d2c judged
 47f61d61 Sun 06:32 r29: a03 audit rows s79d s57e s57g3 judged
@@ -167,7 +168,6 @@ db880849 Sun 04:31 r29: a03 audit row sb13q judged, Guide saved-logins bullet fo
 474648d9 Sun 03:33 r29: a03 four stale Helium test asserts fixed (verify, autostart, keybinds_meaning, torture)
 19a06537 Sun 03:06 r29: a03 suite final tail read, 8 red files listed in ROUGH
 d2aef729 Sun 02:40 r29: a03 audit rows sb04 rm02b rc01 judged
-24ce253e Sun 02:20 r29: a03 audit rows sa31d to d1d2 judged (repo checks)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
