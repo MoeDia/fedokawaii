@@ -44,3 +44,7 @@ notes leave the tree).
 - suite 22 Nov (final): 11 of 194 files red. Known: lessons_course 88-90 (no helium here), greeter (LOCK4 asserts), report (fixed since). Fixed 22 Nov (stale Helium asserts): test_verify, test_autostart, test_keybinds_meaning, test_torture. Still to sort: test_toolkit_move (project folder could not be copied), test_setup_wait (2 repair cases: "still needs you: release binaries, fonts, Syncplay, ble.sh"), test_hotplug (NULL monitor guards), test_term_float (40x6 asobi popup width/height parity). Each: three attempts, then here.
 - 22 Nov sitting: test_hotplug fixed (animstart patch lost its `int o` line). Still red, one look each: test_term_float (bin/kawa-asobi:53 popup 40x6 is an even height; 40x7 changes the window's look, needs his approval); test_toolkit_move 16 fails ("the project folder could not be copied": copy_project's git ls-files path in the test's stand-in tree); test_setup_wait 2 repair cases (not looked at).
 - s79d (audit 174): greeter wallpaper CPU measure not run live
+
+- s68d (glass runs, before/after table): never started, needs the PC idle; plan in .claude/notes/r28-later.md.
+- s59f (CSI 8 t sender at login): not found on the PC; needs `foot --server -d info` journal from a VM login.
+- s66c (VM install with GitHub blocked): not run; needs s66c1 (bundle the release-asset downloads) first.
