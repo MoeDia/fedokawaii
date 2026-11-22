@@ -4584,10 +4584,8 @@ Very little, on purpose:
   portal (§10.4).
 * **Screen sharing** goes through the portal and the *share what?* menu; a tab's sound always
   travels, and *Also share system audio* is turned on for screens and windows (§14.4).
-* **Saved logins** stay in Helium's *basic* store — the one it uses here anyway, with no
-  keyring running, guarded by your home folder's permissions rather than a password of its
-  own — pinned by the launcher (`--password-store=basic`), so a keyring arriving later can
-  never leave every saved password and cookie unreadable.
+* **No saved logins** — the browser's own password manager is off by policy
+  (`PasswordManagerEnabled`, `OfferToSaveLogins`): Proton Pass is the one password tool.
 * **No flags file** — Chromium 140 and later choose Wayland by themselves. Whether videos are
   decoded by the GPU is Helium's own default; `chrome://gpu` → *Video Decode* shows it.
 * Links opened elsewhere — foot's URL mode, lazygit, LibreOffice — open in
