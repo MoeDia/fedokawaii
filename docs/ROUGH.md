@@ -49,3 +49,4 @@ notes leave the tree).
 - s59f (CSI 8 t sender at login): not found on the PC; needs `foot --server -d info` journal from a VM login.
 - s66c (VM install with GitHub blocked): not run; needs s66c1 (bundle the release-asset downloads) first.
 - s87b: round-28 shot folder gone; learn TUI shots both themes to redo live (r29 audit)
+- d3 (audit r254): power-menu keycaps and the new-tab keycaps not shot live; Helium gone
