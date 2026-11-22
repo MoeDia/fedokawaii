@@ -141,8 +141,8 @@ rc 0 kawa-warm --hidden notes; called "^nvim --server $XDG_RUNTIME_DIR/kawa-note
 rc 0 kawa-warm --hidden clip   # (none running: nothing to end)
 rc 2 kawa-warm --shown music
 
-case_ "autostart starts them at login; help"
-grep -q '^kawa-warm --start ' "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "not in autostart.sh"
+case_ "autostart starts nothing warm (S198); help"
+! grep -q 'kawa-warm --start' "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "still in autostart.sh (S198: nothing warmed at login)"
 has "$(kawa-warm --help)" "Super+N"
 
 done_

@@ -7,7 +7,7 @@
 # opens at today's note. Closed outright (Super+Q), its key starts it again.
 #
 #   kawa-warm NAME       show it, or put it away (what its key does)
-#   kawa-warm --start    the two, started put away (autostart.sh, at login)
+#   kawa-warm --start    the two, started put away (by hand only: not at login, S198)
 #   kawa-warm --renew NAME…   clip, closed and opened again put away (theme.sh, after
 #                        an apply: a new size or program at once, no login); one showing is left
 #                        as it is. Never the notes: they hold your page

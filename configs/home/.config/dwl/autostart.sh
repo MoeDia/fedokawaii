@@ -133,7 +133,6 @@ fi
 # so they follow the theme like everything in foot; every terminal inherits it from here
 export NEWT_COLORS='root=lightgray,default;border=gray,default;window=lightgray,default;shadow=default,default;title=white,default;button=lightgray,black;actbutton=black,red;compactbutton=lightgray,default;checkbox=lightgray,default;actcheckbox=black,brightcyan;entry=white,black;disentry=gray,black;label=lightgray,default;listbox=lightgray,default;actlistbox=white,black;sellistbox=lightgray,black;actsellistbox=black,red;textbox=lightgray,default;acttextbox=white,black;helpline=gray,default;roottext=gray,default;emptyscale=,black;fullscale=,red'
 keep foot --server </dev/null &                    # Super+Return → footclient (instant)
-kawa-warm --start </dev/null >/dev/null 2>&1 &      # notes, the clipboard, the system menu: running, put away (their keys show them in the frame)
 QT_NO_XDG_DESKTOP_PORTAL=1 keep /usr/libexec/lxqt-policykit-agent </dev/null &   # auth dialogs (an app asking for your password;
                                                    # Fedora keeps it out of PATH, in libexec). No portal for it: it needs
                                                    # none, and Qt 6.11 registers it there with an empty app id once the
