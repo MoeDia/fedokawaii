@@ -2370,3 +2370,12 @@ Seen from outside, Mon 23 Nov 00:32: the audit is being done row by row by the m
    - Rows with no test and still current get one batch look from the cheapest model per area, from the gallery's shots.
 2. **The time for a01 to a17 together: one day at most.** Then p01's report gets the counts (replaced, pass, fail, looked at), and the fails go to x01 to x03.
 3. Then the order of S197.3.
+
+## S200
+Owner, Mon 23 Nov 00:34: "you can use a bit more juice and speed; I have some leftover tokens that you can use up in the next 23 hours".
+
+For the next 23 hours (to Tue 24 Nov 00:00 Dubai) this overrides S174.1 and S182.2's thrift:
+1. **Sittings back to back with no gap**, and two lanes at once where the rows touch different files (S150: a second lane in its own worktree, merged after its tests): one lane the audit and its fixes (S199), the other the design rows (vi, i04, i10, v01, x03) and then the rest.
+2. **Models:** Sonnet for the work as now; Opus for anything that failed once with Sonnet and for the fixes after the audit; Fable for the ultrareview's own run and for one read-only review of the whole design diff before the tag.
+3. **Still:** three tries then the simplest working form (S197.2); tests green before a commit; no fading; never a password or his lock. If the week's limit is reached, S170's way back applies.
+4. On the pulse's first line: rows left, the lane each is on, and the finish hour.
