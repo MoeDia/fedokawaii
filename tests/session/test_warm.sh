@@ -105,14 +105,14 @@ setup; stub kawa-notes 'echo "$*" >>"$TMP/runs"; sleep 1.1'
 kawa-warm --inside notes show & L=$!; sleep 1.6; kill "$L"; wait "$L" 2>/dev/null
 eq "$(cat "$TMP/runs")" $'--inside --shown\n--inside'
 
-case_ "--hidden clip in a real terminal: what runs ends whole (its process group), starts again; the window stays"
+case_ "--hidden clip in a real terminal: what runs ends whole (its process group) and the loop with it: the window closes (S198)"
 setup; fifo
 stub kawa-clip 'echo $$ >>"$TMP/runs"; exec sleep 30'
 ( for _ in {1..100}; do [[ -s $TMP/runs ]] && break; sleep 0.05; done
   : >"$XDG_RUNTIME_DIR/kawa-warm-clip.shown"; kawa-warm --hidden clip ) & H=$!
 python3 -I "$REPO/tests/lib/pty_run.py" --timeout 3 -- kawa-warm --inside clip >/dev/null 2>&1
 wait "$H"
-eq "$(wc -l <"$TMP/runs")" 2 "(ended once, started again)"
+eq "$(wc -l <"$TMP/runs")" 1 "(ended once, not started again)"
 first=$(head -n1 "$TMP/runs"); ! kill -0 "$first" 2>/dev/null && _ok || _no "the first run is still there"
 eq "$(got 0)" "" "(no hide: it was away already)"
 [[ ! -e $XDG_RUNTIME_DIR/kawa-warm-clip.shown ]] && _ok || _no "the clipboard still marked shown (Super+Z would act on it)"

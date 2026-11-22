@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
-# kawa-warm — the warm windows: notes (Super+N) and the clipboard (Super+V).
-# Each is started once, at login, and from then on dwl only shows it and puts it
-# away (dwl.patch: warm) — a press is one frame: no program started, nothing read first.
-# Put away, a list starts afresh behind the scenes (its search empty, its cursor on top) and
-# reads its data again as it shows; the notes page is saved and tidied as it goes, and
-# opens at today's note. Closed outright (Super+Q), its key starts it again.
+# kawa-warm — the two windows kept apart by dwl: notes (Super+N) and the clipboard (Super+V).
+# Nothing is started at login (S198): a key opens its window (--open); put away or closed, the window
+# and what runs in it end whole (the notes page saved first), so nothing stays running. Its key opens
+# it afresh: the clipboard with its search empty, the notes at today's note.
 #
 #   kawa-warm NAME       show it, or put it away (what its key does)
 #   kawa-warm --start    the two, started put away (by hand only: not at login, S198)
@@ -74,17 +72,15 @@ case ${1:-} in
   --hidden)
     case ${2:-} in
       notes) nvim --server "$RUN/kawa-notes.nvim" --remote-expr 'v:lua.kawa_notes_hidden()' >/dev/null 2>&1 ;;
-      clip)
-        rm -f "$RUN/kawa-warm-$2.shown"
-        # what runs in it ended whole — its process group, the terminal's foreground — and
-        # started again (the loop, told by .reset, keeps it away)
-        loop "$2" || exit 0
-        st=$(<"/proc/$pid/stat"); read -r -a f <<<"${st##*) }"   # (state ppid pgrp session tty tpgid…)
-        [[ ${f[5]:-} =~ ^[1-9][0-9]*$ && ${f[5]} != "${f[2]}" ]] || exit 0
-        : >"$RUN/kawa-warm-$2.reset"
-        kill -TERM -- "-${f[5]}" 2>/dev/null ;;
+      clip)  rm -f "$RUN/kawa-warm-$2.shown" ;;
       *) spec "${2:-}"; exit 2 ;;
     esac
+    # closed, not kept (S198): the page saved above, what runs in it ended whole — its process
+    # group, the terminal's foreground — and the loop with it: the window closes; its key starts it again
+    loop "$2" || exit 0
+    : >"$RUN/kawa-warm-$2.close"
+    st=$(<"/proc/$pid/stat"); read -r -a f <<<"${st##*) }"   # (state ppid pgrp session tty tpgid…)
+    [[ ${f[5]:-} =~ ^[1-9][0-9]*$ && ${f[5]} != "${f[2]}" ]] && kill -TERM -- "-${f[5]}" 2>/dev/null
     exit 0 ;;
   --away)
     spec "${2:-}" || exit 2
@@ -103,7 +99,8 @@ case ${1:-} in
       t0=$EPOCHSECONDS
       "${cmd[@]}" "${once[@]}"; once=()
       # ended by --hidden: away already; ended by itself (a choice made, Esc, :q): put away
-      if [[ -e $RUN/kawa-warm-$name.reset ]]; then rm -f "$RUN/kawa-warm-$name.reset"
+      if [[ -e $RUN/kawa-warm-$name.close ]]; then rm -f "$RUN/kawa-warm-$name.close"; exit 0
+      elif [[ -e $RUN/kawa-warm-$name.reset ]]; then rm -f "$RUN/kawa-warm-$name.reset"
       elif [[ -p $FIFO ]]; then echo "hide $name" >"$FIFO"; fi
       # (one that cannot start: the window closes after five tries in a row)
       if ((EPOCHSECONDS - t0 < 1)); then ((++fast < 5)) || exit 1; sleep 0.2; else fast=0; fi
