@@ -2360,3 +2360,13 @@ Owner, Sun 22 Nov 18:08: "ditch the whole preloading everything when I log in, n
 2. **What stays at login:** only what must run for the desktop to work (the compositor, the bar, the notification daemon, the audio stack, the lights service, the idle/lock daemon, Jellyfin's service). List every login item before and after on the review page.
 3. **Keep it responsive without warming:** measure the cold open of each surface (launcher, quick settings, Super+U, power, notes, terminal) with a script before and after; anything over 150 ms gets fixed in its own code (lighter start, fewer subprocesses), not by keeping it running.
 4. Its tests, the guide and the help sheet follow. After the row in hand.
+
+## S199
+Seen from outside, Mon 23 Nov 00:32: the audit is being done row by row by the model ("a03 audit rows sa07-sa09 judged", a few rows a sitting); a03 alone has 85 rows and a04 to a17 about 500 more. At this pace the audit alone takes days. S175.3 said: closed by script.
+
+1. **Close the remaining audit rows in bulk, by area, one sitting per area at most:**
+   - Rows describing a design since replaced (the old bar, the lantern and scroll on the bar, the Game Boy, lantern or star lock, the old launcher, the old screensaver, Helium, the to-do part of notes, asobi's removed parts) are closed as `replaced` by a script that matches their words, one line each.
+   - Rows that a test covers are closed as `pass` (or `fail`) from the suite's result, by a script that maps row to test.
+   - Rows with no test and still current get one batch look from the cheapest model per area, from the gallery's shots.
+2. **The time for a01 to a17 together: one day at most.** Then p01's report gets the counts (replaced, pass, fail, looked at), and the fails go to x01 to x03.
+3. Then the order of S197.3.
