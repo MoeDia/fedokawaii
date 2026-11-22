@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sun 22 Nov 23:10 Dubai
+# Round 29 pulse, Sun 22 Nov 23:15 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -24,7 +24,7 @@ Plan: 111 done, 1 now, 37 todo
 | terminal and prompt | 50 | 50 | 43 | 2 | 2 | 0 |
 | launcher and menus | 46 | 46 | 38 | 3 | 5 | 0 |
 | windows and compositor | 49 | 47 | 40 | 1 | 6 | 0 |
-| learning | 112 | 5 | 5 | 0 | 0 | 0 |
+| learning | 112 | 6 | 6 | 0 | 0 | 0 |
 | chess | 4 | 0 | 0 | 0 | 0 | 0 |
 | typing | 3 | 0 | 0 | 0 | 0 | 0 |
 | Helium and apps | 22 | 1 | 0 | 0 | 1 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 0 | 0 | 0 | 0 | 0 |
 | docs and figures | 17 | 0 | 0 | 0 | 0 | 0 |
 | other | 89 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 689 | 339 | 226 | 21 | 75 | 0 |
+| **all** | 689 | 340 | 227 | 21 | 75 | 0 |
 
 ## Done rows
 
