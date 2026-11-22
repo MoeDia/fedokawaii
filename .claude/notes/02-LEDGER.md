@@ -5695,3 +5695,4 @@ r29-note-s193: 3g rerun 21 Nov: VM f45 apply rc=0, umu 1.4.4 + GE-Proton11-12 la
 - r29-note-s193: CLOSED 21 Nov: vm17 (~/.local/share/r29/asobi-vm11.log) explorer /desktop with winefile alive, 3107 colours; install/pick/two Protons/remove rc=0 (asobi-vm9.log).
 - r29-note-a01 (Sat 21 19:25): six more bar audit rows filled (s57c, s57c2 pass by ls of removed files; s57g, s60d, s60e2 split rows n/a; s60d4 fail, never run, in docs/ROUGH.md).
 - r29-note-a03: rows 300-302 judged by repo checks (sb07f pass, su09 fail, m05d re-shoot).
+- r29-note-a03 (22 Nov 22:3x): audit rows d1b f20b f23b pass by repo; test_release back to 5/0 (software-facts fc44 wording, update_flow comment).

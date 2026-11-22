@@ -335,8 +335,8 @@ up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"; eq "$(report)" ok
 n=$(grep -c 'systemctl\] show -p ActiveState' "$CALLS"); ((n >= 4)) && _ok || _no "asked $n times"
 
 # ── the start after an update: its probation (up_probation, setup.sh --boot-good) ─────────────
-# (the kernel that comes is newer than the one this machine runs, whatever that is: the test passed on a
-# Fedora 44 host and failed on Fedora 45's 7.3 with a fixed 7.2.99)
+# (the kernel that comes is newer than the one this machine runs, whatever that is: the test passed on an
+# older host and failed on this release's 7.3 with a fixed 7.2.99)
 K=$(uname -r) NEWK=$((${K%%.*} + 1)).0.1-200.fc99.x86_64
 good() { fkrun bash "$TK/setup.sh" --boot-good; }
 env_has() { grep -qx -- "$1" "$FKH/grubenv" && _ok || _no "grubenv lacks $1: $(tr '\n' ' ' <"$FKH/grubenv")"; }
