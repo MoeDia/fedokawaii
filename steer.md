@@ -2352,3 +2352,11 @@ Seen from outside, Sat 21 Nov 12:03: since Fri 13:00 nearly every commit is row 
 1. **Time-box s193 now: two more hours, then ship its simplest working form.** "install a game" opens the prefix in Wine's own file manager (winefile, or `explorer` if that works first); he runs or copies what he needs; on close he picks the game's exe from the list (S194); the Proton choice per game (S193.3, S195). If the window or the screenshot check stays flaky in the VM, prove it once on his PC instead, put what is rough in `docs/ROUGH.md`, and move on. The ultrareview and the fixes after it are where rough parts get their second pass (S175.1).
 2. **The same rule for every row from now:** at most three attempts at the same failure, then the simplest working version, a line in ROUGH, the next row.
 3. **Next in order:** k2 to k4 (the scripted checks), the remaining rows of S178.3, the audit by script, p01, the ultrareview, S196's security check, r01.
+
+## S198
+Owner, Sun 22 Nov 18:08: "ditch the whole preloading everything when I log in, no need; keep performance high and response [quick]".
+
+1. **Nothing is started ahead of use at login.** Remove the "warm" windows and processes (kawa-warm and every caller of it: the panels, notes, the clipboard, help, the terminal or launcher kept hidden), any prefetch, cache-filling or app started hidden at login or from a timer to make a later open faster. Each opens when he asks for it, and closes when he closes it.
+2. **What stays at login:** only what must run for the desktop to work (the compositor, the bar, the notification daemon, the audio stack, the lights service, the idle/lock daemon, Jellyfin's service). List every login item before and after on the review page.
+3. **Keep it responsive without warming:** measure the cold open of each surface (launcher, quick settings, Super+U, power, notes, terminal) with a script before and after; anything over 150 ms gets fixed in its own code (lighter start, fewer subprocesses), not by keeping it running.
+4. Its tests, the guide and the help sheet follow. After the row in hand.
