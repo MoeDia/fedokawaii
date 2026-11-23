@@ -8,7 +8,12 @@ every sitting (answers.md, read by the pulse). PROTECTED units, never stopped: r
 Tooling done (23 Nov): r29-watch waits 45 min and counts the transcript's growth; overseer timer OnCalendar hourly, the watch
 restarts it if overseer.beat is older than 90 min; r29-commit's trailer is CLAUDE.md's; the pulse prints overseer.md and answers.md.
 The owner's nitpicks (S207.1): `docs/nitpicks.tsv`, one row per steer block, closed only by proof (row n01).
-Still to do (row l00): r29-continue picking the model by lane; the plan rows of O3; docs/nitpicks.tsv (O4).
+**Three lanes at once (O15, 23 Nov):** r29-continue.service is lane C, r29-continue@A / @B lanes A and B; each sitting
+takes the `now` row whose column 8 (`lane`, empty = C) is its letter, the model from column 7 (opus/fable: effort high).
+Each lane: its own lock, session id (`lane-X.session`), stamp (`last-sitting-X`) and watch check; r29-commit serialises
+commits (flock), commits only the named paths and prefixes `r29 X:`. Lanes touch different files; a lane edits only
+its own plan rows (a small python script, the file re-read just before writing). Budget lines start `budget: lane X`.
+Still to do: docs/nitpicks.tsv, the Opus pass (n01, O16), then the Fable check.
 
 (History, the S174 round:)
 **The deadline (S174, his words of Tue 17 Nov 14:50): Wed 18 Nov 06:50 Dubai — the release tagged, the ISO
@@ -48,7 +53,7 @@ last clean state and goes on the list); the undo path; never a password, never h
   him, pushes `main`). A deleted file: name its folder. An untracked file nothing names fails
   `tests/static/test_unused.sh`. `python3 tools/regress/items.py check` must say "the list is whole" (a
   reworded test case: fix its row in `tools/regress/README.md`).
-- **The plan:** `.claude/notes/r29-plan.tsv`, 7 tab columns, exactly one `now`
+- **The plan:** `.claude/notes/r29-plan.tsv`, 8 tab columns (the 8th `lane`), exactly one `now` per lane
   (`awk -F'\t' '$3=="now"' …`); edit it with a small python script (never sed across tabs); a row's note says
   what is done, measured, and next. The ledger: a line at the end of `.claude/notes/02-LEDGER.md`
   (`r29-note-<id>`, how verified).
