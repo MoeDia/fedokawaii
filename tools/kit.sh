@@ -26,7 +26,7 @@
 #     --repo-art the repository's drawn files in place of the installed ones: icons.sh, the icon
 #                fonts, the theme folders (what build-icons.py and build-themes.py just wrote),
 #                Sumi UI (build-fonts.py's) and its air (width.sh), the pixel faces' fontconfig
-#                rules, waybar's and mako's configs, the text screens' grammar (screen.sh,
+#                rules, waybar's, mako's and yazi's configs, the text screens' grammar (screen.sh,
 #                fzf.opts), the shell's prompt
 #     --wall     FILE, a picture of the screen's size, in place of the flat ground
 #     --tree     DIR (tools/kit-tree.sh makes it) the tree with nothing applied: DIR/home in place
@@ -137,8 +137,8 @@ if ((repo_art)); then
       -e "s|@ICON_BAND_EDGE@|$(. "$repo/configs/home/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_BAND_EDGE")|g" \
     "$repo/configs/home/.config/fedokawaii/fzf.opts" >"$h/.config/fedokawaii/fzf.opts"
   cp -a "$repo/configs/home/.config/fedokawaii/themes/." "$h/.config/fedokawaii/themes/"
-  rm -rf "$h/.config/waybar" "$h/.config/mako"
-  cp -a "$repo/configs/home/.config/waybar" "$repo/configs/home/.config/mako" "$h/.config/"
+  rm -rf "$h/.config/waybar" "$h/.config/mako" "$h/.config/yazi"
+  cp -a "$repo/configs/home/.config/waybar" "$repo/configs/home/.config/mako" "$repo/configs/home/.config/yazi" "$h/.config/"
   # (foot.ini: the repository's, whole — theme.sh installs it as it is: its colours, a text screen's band and
   # inks, and its settings, selection-target=both since 6 Nov)
   cp "$repo/configs/home/.config/foot/foot.ini" "$h/.config/foot/foot.ini" || exit 2

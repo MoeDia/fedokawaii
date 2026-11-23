@@ -71,6 +71,18 @@ screen
 quit
 EOF
 )
+case_ "names in the theme's inks alone (v9 rules 1 and 3, B3 F10): folders strong, what starts with a dot muted, a broken link faint and struck; no blue, yellow, magenta or cyan by kind, nothing bold or underlined"
+eq "$(python3 -I -c 'import sys, tomllib
+t = tomllib.load(open(sys.argv[1], "rb"))
+bad = [r for r in t["filetype"]["rules"] if r.get("fg") not in (None, "21", "22", "23") or r.get("bold")]
+def walk(d, at=""):
+    for k, v in d.items():
+        if isinstance(v, dict):
+            if v.get("bold") or v.get("underline"):
+                bad.append(at + k)
+            walk(v, at + k + ".")
+walk(t)
+print(bad or "clean")' "$REPO/configs/home/.config/yazi/theme.toml")" "clean" "theme.toml"
 case_ "yazi starts with the desktop's config: no error, no warning"
 has "$out" "a.txt"
 lacks "$out" "rror"; lacks "$out" "arning"; lacks "$out" "eprecated"
@@ -85,6 +97,24 @@ eq "$(python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv[1]); import driv
 print(sum(drive.width(c) for c in sys.stdin.read().rstrip("\n")))' "$D" <<<"$tail1")" 98 "(the place in the list two columns short of the edge, as the heading's rule)"
 
 # ── Enter: smart-enter.yazi ──────────────────────────────────────────────────────────────
+case_ "names drawn in the theme's inks: a folder strong (23), a file the words' own, what starts with a dot muted (21), a picture no colour of its own"
+setup
+mkdir -p "$W/.dotdir"; : >"$W/.dotfile"
+inks=$(y <<'EOF'
+wait a.txt
+settle
+key <Down>
+settle
+ink sub dir
+ink a.txt
+ink p.png
+ink .dotdir
+ink .dotfile
+quit
+EOF
+)
+rm -rf "$W/.dotdir" "$W/.dotfile"
+eq "$(tr '\n' '|' <<<"$inks")" "sub dir 23|a.txt -|p.png -|.dotdir 21|.dotfile 21|" "the inks"
 case_ "Enter on a folder goes into it (yazi's own Enter would open it in the editor)"
 y <<'EOF'
 wait a.txt
@@ -248,7 +278,7 @@ EOF
 )
 eq "$(grep -c '│      empty' <<<"$out")" 2 "(the word at the names' column: in the empty folder's preview, then in its own list)"
 lacks "$out" "No items"; lacks "$out" "Loading..."
-case_ "two tabs (t t): §7's tab grammar under the heading — each the folder icon, two columns, its folder's name; ▔ under the shown one's name alone; a row of paper; a long name cut, no \"…\""
+case_ "two tabs (t t): §7's tab grammar under the heading — each the folder icon, two columns, its folder's name; no line under the shown one (S203.2); two rows of paper; a long name cut, no \"…\""
 setup
 L="$W/a-folder-whose-name-is-much-too-long-for-its-share-of-a-narrow-window-and-more"; mkdir -p "$L"
 out=$(y 60x10 <<'EOF'
@@ -269,11 +299,9 @@ row3=$(sed -n 3p <<<"$out"); row4=$(sed -n 4p <<<"$out")
 has "$row3" "  $(printf "\363\276\200\261")  work   $(printf "\363\276\200\261")  a-folder-whose" "(two tabs, at the heading's column; the second in the long folder)"
 lacks "$out" "…"
 eq "$(python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv[1]); import drive
-r3, r4 = sys.stdin.read().split("\n")[:2]
-name = r3.split("work   ", 1)[1][3:].rstrip()
-lo = r4.index("▔"); hi = r4.rindex("▔") + 1
-print(len(name) == hi - lo and r4[lo:hi] == "▔" * len(name) and sum(drive.width(c) for c in r3.rstrip()) <= 56)' "$D" <<<"$row3
-$row4")" True "(▔ under the shown name alone, as long as it; the row within the window's 60 less its two-column margins)"
+r3 = sys.stdin.read().split("\n")[0]
+print(sum(drive.width(c) for c in r3.rstrip()) <= 56)' "$D" <<<"$row3")" True "(the row within the window's 60 less its two-column margins)"
+eq "$(tr -d ' ' <<<"$row4")" "" "(no line under the shown tab: a row of paper)"
 eq "$(sed -n 5p <<<"$out" | tr -d ' ')" "" "(a row of paper under the tabs)"
 case_ "Enter in an empty folder does nothing at all"
 reset_calls

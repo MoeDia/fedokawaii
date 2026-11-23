@@ -14,11 +14,14 @@
     ($VARIABLES in a step's argument are the environment's)
     screen               print the screen (one line per row, trailing spaces cut)
     lit                  print, per row, the text drawn on a coloured ground (highlights)
+    ink TEXT             print the ink TEXT's first letter is drawn in: foot's palette number
+                         (38;5;N), or "-" for the terminal's own
     quit [KEY]           KEY (default q), then wait for the program to end (3 s, else killed)
     EOF
 
 The screen is a small VT: cursor moves, erasing, wide (CJK) characters, the alternate
-screen; colours are only kept as "on a coloured ground or not". Of the program's questions
+screen; colours are only kept as "on a coloured ground or not", and a letter's ink as its
+palette number. Of the program's questions
 only "who are you" (DA1) is answered — a VT220 without pictures; yazi waits 5 s for that
 answer when it ends, as it would on a terminal that never says.
 Exit status: 0 every step held; 1 a step timed out (the screen goes to stderr); 2 misuse.
@@ -52,6 +55,7 @@ class Screen:
         self.clear()
         self.x = self.y = 0
         self.bg = False
+        self.fg = None
         self.saved = (0, 0)
         self.pending = ""
         self.replies = []        # answers owed to the program's questions
@@ -61,6 +65,7 @@ class Screen:
     def clear(self):
         self.cells = [[" "] * self.cols for _ in range(self.rows)]
         self.lit = [[False] * self.cols for _ in range(self.rows)]
+        self.ink = [[None] * self.cols for _ in range(self.rows)]
 
     def put(self, ch):
         w = width(ch)
@@ -70,6 +75,7 @@ class Screen:
             self.x, self.y = 0, min(self.y + 1, self.rows - 1)
         self.cells[self.y][self.x] = ch
         self.lit[self.y][self.x] = self.bg
+        self.ink[self.y][self.x] = self.fg
         if w == 2 and self.x + 1 < self.cols:
             self.cells[self.y][self.x + 1] = ""
             self.lit[self.y][self.x + 1] = self.bg
@@ -80,14 +86,22 @@ class Screen:
         i = 0
         while i < len(ps):
             p = ps[i]
-            if p == 0 or p == 49:
+            if p == 0:
+                self.bg, self.fg = False, None
+            elif p == 49:
                 self.bg = False
+            elif p == 39:
+                self.fg = None
+            elif 30 <= p <= 37 or 90 <= p <= 97:
+                self.fg = p - 30 if p < 90 else p - 82
             elif 40 <= p <= 47 or 100 <= p <= 107 or p == 7:
                 self.bg = True
             elif p == 48:
                 self.bg = True
                 i += 4 if i + 1 < len(ps) and ps[i + 1] == 2 else 2
             elif p == 38:
+                if i + 2 < len(ps) and ps[i + 1] == 5:
+                    self.fg = ps[i + 2]
                 i += 4 if i + 1 < len(ps) and ps[i + 1] == 2 else 2
             elif p == 27:
                 self.bg = False
@@ -190,17 +204,24 @@ class Screen:
             self.x, self.y = self.saved
 
     def resize(self, cols, rows):
-        cells, lit = self.cells, self.lit
+        cells, lit, ink = self.cells, self.lit, self.ink
         self.cols, self.rows = cols, rows
         self.clear()
         for y in range(min(rows, len(cells))):
             for x in range(min(cols, len(cells[y]))):
-                self.cells[y][x], self.lit[y][x] = cells[y][x], lit[y][x]
+                self.cells[y][x], self.lit[y][x], self.ink[y][x] = cells[y][x], lit[y][x], ink[y][x]
         self.x, self.y = min(self.x, cols - 1), min(self.y, rows - 1)
         self.changed = time.time()
 
     def text(self):
         return "\n".join("".join(r).rstrip() for r in self.cells)
+
+    def ink_of(self, text):
+        for y in range(self.rows):
+            x = "".join(self.cells[y]).find(text)
+            if x >= 0:
+                return "-" if self.ink[y][x] is None else str(self.ink[y][x])
+        return "absent"
 
     def lit_text(self):
         out = []
@@ -337,6 +358,8 @@ def main(argv):
             print(scr.text())
         elif cmd == "lit":
             print(scr.lit_text())
+        elif cmd == "ink":
+            print(f"{arg} {scr.ink_of(arg)}")
         elif cmd == "quit":
             os.write(fd, keys(arg or "q").encode())
             if not until(ended, 3):

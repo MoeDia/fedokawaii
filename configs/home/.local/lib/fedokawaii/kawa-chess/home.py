@@ -14,7 +14,7 @@ from progress import Progress, today_ordinal
 from puzzles import SESSION, Bank, Session, Vision
 from review import Replay, Review, goal_met
 from syllabus import opponent
-from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, STRONG, TEAL
+from term import ACCENT_TEXT, FAINT, MUTED, STRONG, TEAL
 from ui import Hits, Row, footed, heading, icon, keys_line, window, wrap
 
 TABS = (("today", "KNIGHT"), ("lessons", "BOOK"), ("puzzles", "STORM"), ("games", "SHEET"), ("progress", "USAGE"))
@@ -205,31 +205,27 @@ class Home(Screen):
 
     # ── the panel ─────────────────────────────────────────────────────────────────────────────
     def _tabs(self, w):
-        """Three lines: the tabs, the line under the one shown, a row of paper (§7 Tabs). A click on one goes there."""
-        line, under = Hits(), []
+        """Three lines: the tabs, two rows of paper (§7 Tabs: no line under the one shown). A click on one goes there."""
+        line = Hits()
         cur = 0
         for i, (name, ic) in enumerate(TABS):
             if i:
                 line.append("   ")
-                under.append("   ")
                 cur += 3
             if i == self.tab:
-                line += [(icon(ic), ACCENT_TEXT), "  ", (name, STRONG)]
-                under += ["   ", ("▔" * len(name), ACCENT)]
+                line += [(icon(ic), MUTED), "  ", (name, STRONG)]
                 line.hits.append((cur, cur + 3 + len(name), ("tab", i)))
                 cur += 3 + len(name)
             else:
-                line.append((icon(ic), MUTED))
+                line.append((icon(ic), FAINT))
                 line.append(" ")
-                under.append("  ")
                 line.hits.append((cur, cur + 2, ("tab", i)))
                 cur += 2
         if cur > w:                      # (narrow: the shown tab's icon and name alone)
             name, ic = TABS[self.tab]
             line = Hits()
-            line += [(icon(ic), ACCENT_TEXT), "  ", (name[:max(0, w - 3)], STRONG)]
-            under = ["   ", ("▔" * min(len(name), max(0, w - 3)), ACCENT)]
-        return [line, under, ""]
+            line += [(icon(ic), MUTED), "  ", (name[:max(0, w - 3)], STRONG)]
+        return [line, "", ""]
 
     def panel(self, w, h):
         if not self.ready:

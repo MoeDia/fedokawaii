@@ -3,7 +3,7 @@ Super+Return            terminal (foot)
 Super+Space             launcher
 Super+B                 browser (Firefox)
 Super+E                 files (yazi)
-Super+X                 quick settings (also the face at the bar's right end)
+Super+X                 quick settings (also the arrow at the bar's right end)
 Super+A                 sound panel (also click the volume)
 Super+C                 calendar (also click the date)
 Super+/                 this help

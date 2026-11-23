@@ -9,8 +9,8 @@
 
 [mgr]
 cwd            = { fg = "23" }
-find_keyword   = { fg = "lightred", bold = true, underline = true }
-find_position  = { fg = "lightcyan", bg = "reset", bold = true }
+find_keyword   = { fg = "20" }
+find_position  = { fg = "21", bg = "reset" }
 symlink_target = { fg = "21" }
 # a mark: half a cell of its ink against the row, on the rail's column (copied, cut, marked, selected)
 marker_copied   = { fg = "green" }
@@ -28,7 +28,7 @@ syntect_theme = ""
 # tabs and the mode badge are lit keys, like the bar's: vermilion in normal mode, asagi
 # while selecting, ochre while unselecting
 [tabs]
-active    = { fg = "black", bg = "red", bold = true }
+active    = { fg = "black", bg = "red" }
 inactive  = { fg = "gray", bg = "black" }
 sep_inner = { open = "", close = "" }
 sep_outer = { open = " ", close = "" }   # one free column before the first tab, as on every row
@@ -66,7 +66,7 @@ perm_type       = { fg = "darkgray" }
 perm_read       = { fg = "darkgray" }
 perm_write      = { fg = "darkgray" }
 perm_exec       = { fg = "darkgray" }
-progress_label  = { bold = true }
+progress_label  = { fg = "23" }
 progress_normal = { fg = "red", bg = "black" }
 progress_error  = { fg = "yellow", bg = "red" }
 
@@ -133,28 +133,21 @@ chord   = { fg = "21" }
 action  = {}
 hovered = { bg = "24", fg = "25" }
 
-# file names by kind; folders in blue, like ls — each kind in its brighter slot (in light the
-# brighter slots are the deeper inks): at rest every name ≥ 4.5 : 1 on its ground in both moods
-# (the regular ones fell to 3.5–4.3 on the light paper: pictures, scripts, media, folders).
-# Programs and scripts keep the words' ink: their icon says what they are, and no green of the
-# palette reaches 4.5 : 1 on the light paper (4.09, its brighter one 4.47)
+# file names in the theme's inks alone (v9 rules 1 and 3: one accent, the cursor's; never bold;
+# B3 F10, 23 Nov): a folder strong, a file the words' own ink — its icon says its kind, not a
+# colour (no blue folders, no yellow pictures, no magenta films)
 [filetype]
 rules = [
-	{ mime = "**/image/*", fg = "lightyellow" },
-	{ mime = "**/{audio,video}/*", fg = "lightmagenta" },
-	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "red" },
-	{ mime = "**/application/{pdf,doc,rtf,epub+zip}", fg = "cyan" },
-	{ mime = "vfs/{absent,stale}", fg = "darkgray" },
-	# a broken link, and what cannot be read: vermilion, struck through. (Not ink on a red
-	# bar: under the cursor the row takes the selection ink as its ground, and ink letters
-	# on it would vanish.)
-	{ url = "*", is = "orphan", fg = "red", crossed = true },
-	{ url = "*", is = "dummy", fg = "red", crossed = true },
-	{ url = "*/", is = "dummy", fg = "red", crossed = true },
-	# what starts with a dot steps back (the owner keeps them shown): folders and files muted
-	{ url = ".*/", fg = "21" },
-	{ url = ".*", fg = "21" },
-	{ url = "*/", fg = "lightblue", bold = true },
+	{ mime = "vfs/{absent,stale}", fg = "22" },
+	# a broken link, and what cannot be read: faint, struck through
+	{ url = "*", is = "orphan", fg = "22", crossed = true },
+	{ url = "*", is = "dummy", fg = "22", crossed = true },
+	{ url = "*/", is = "dummy", fg = "22", crossed = true },
+	# what starts with a dot steps back (the owner keeps them shown): folders and files muted (a url
+	# pattern is matched against the whole path: ".*" alone matched nothing; test_yazi reads the inks)
+	{ url = "**/.*/", fg = "21" },
+	{ url = "**/.*", fg = "21" },
+	{ url = "*/", fg = "23" },
 ]
 
 # icons: the desktop's own pixel icons (Sumi Icons, the font of the bar and the menus;

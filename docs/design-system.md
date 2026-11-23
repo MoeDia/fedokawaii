@@ -337,9 +337,10 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   2 px at the top and the foot of the trough: `hp_rim` where unlit, `hp_trough` where the fill passes. Muted: the fill hollow (its top and
   foot rows only). The cursor's tint changes no ink of it. A click or a drag anywhere on it sets the smallest level that lights the pixel under the
   pointer (the brass: 0 or 100). The level display (kawa-osd) draws the same bar to the pixel.
-  Where a meter is glyphs, not pixels, it keeps tairyoku's inks without the brass: the downloads mark's tray in the bar
-  (`C_HP`, its front column `C_HP_HI`) and the ten cells of a text screen's meter (Super+R's books, torrents: foot's 34 the
-  fill, 35 the front cell, 19 `edge2` the hollow). Progress never takes the fire: nearly done is no danger.
+  Where a meter is glyphs, not pixels (the ten cells of a text screen's meter: Super+R's books, torrents), it takes no
+  gold (v9 rule 3: gold is only the frame's corners; B3, F07, 23 Nov): the fill in `strong` (foot's 23), a paused or
+  done one in `muted` or `faint`, the hollow in `edge2` (19); on the cursor's row it keeps its inks.
+  Progress never takes the fire: nearly done is no danger.
 - **The sound panel**: sound — the level as quick settings has it, mute and the mixer as rows with their keys (m, x) ·
   output and input — a row a device under its own short name and picture (a screen, a jack, headphones, a microphone),
   the one in use with the hanko's dot · at the input's foot mute microphone and test mic (n, t).
@@ -477,6 +478,9 @@ content, inside its margin of one cell:
   row a result: its kind's icon, its name, then as they fit the site, its age and its size, last the
   seedling (`sprout`) and how many share it; none: `faint`, last. Opened again while its window stands
   elsewhere, the window asks for you (§5: a bell, its workspace `asagi` on the bar).
+  One accent (v9 rule 3; O5, B3, 23 Nov): the cursor's row alone carries it. The tab shown is its name in `strong`,
+  no line under it, the other tab's icon `faint`; the headings', rows' and lines' signs `muted` (they still move);
+  ✘ and the check of a torrent just finished in `strong`; the speed's columns `muted`; the pieces `muted` on `edge2`.
 - **Cursor**: the row's cells tinted `select` (§4) from the cursor's column to the one beyond the content; that column
   holds its edge, a glyph of Sumi Icons Term (`band-edge`: 2 px of the cell's 8, the line's 20 rows, in `accent`: fzf's
   pointer); the words `text_on_select`, every other ink its own (fzf's `bg+ 24`, `fg+ 25`, `pointer 16`, no `:strip`).
@@ -489,8 +493,9 @@ content, inside its margin of one cell:
   (a folder: how many it holds, at once, the cursor never been over it: `plugins/kawa-count.yazi`, more than ten thousand `10k+`; a list under 52 columns gives up the age, under 36 the
   size); a name too long for its room is cut at a word's end. The cursor's row as above, with a 2 px edge in `accent` at its first column; a place in
   another folder — the one you are in, in the parent column, and where you would land, in the
-  preview's — a band of `edge`, its words `strong`. At rest a row keeps its kind's colour (folders
-  `ansi4`, bold; what starts with a dot `muted`). A mark is half a cell of its ink on the rail's
+  preview's — a band of `edge`, its words `strong`. At rest a row's name is in the theme's inks alone (B3 F10:
+  folders `strong`, files the words' ink, what starts with a dot `muted`, a broken link `faint` struck; never bold,
+  no colour by kind: the icon says the kind). A mark is half a cell of its ink on the rail's
   column. The preview is never empty: a folder's rows, a text, a picture; what has no picture — a
   binary, an empty file — a card of its facts on the names' column (the name `strong`, then
   **Facts**: what, size, changed, rights). The footer: the hovered file's facts, `muted`, `faint` dots
@@ -502,8 +507,8 @@ content, inside its margin of one cell:
   filter that finds nothing — one word in `faint` where a row's name would stand ("empty",
   "loading", "nothing matches"), in the list and in a folder's preview; never centred. Two
   folders or more open (yazi's tabs): the tabs under the heading as **Tabs** above — each the
-  folder icon and its folder's name, the shown one `strong` with `▔` under its name, the others
-  `muted` — then a row of paper.
+  folder icon and its folder's name, the shown one's icon `muted` and name `strong`, the others'
+  icon `faint` and name `muted` — then two rows of paper.
 - **Pop-ups in a text screen** (yazi's: rename and the other inputs, a confirm, help, which, open with, tasks, a notice;
   `src/yazi/yazi.patch`, `yazi-fm/src/frame.rs`): §4's panel in whole cells of Sumi Icons Term (`tools/build-icons.py` CELLS, at
   fixed places): a ring of foot's slot 33 (the hairline of what floats) on the cells' inner edges — x 7 of its left column, x 0
@@ -526,11 +531,11 @@ content, inside its margin of one cell:
   `muted`; its key a tile at the row's end. The key cycles; a click on the row does too.
 - **Sections** of a long list (the wallpaper picker's sets): a row of their own the cursor passes by — the words `muted` at the
   icons' column, the rule on to the values' column, how many it holds `muted`.
-- **Tabs** (a screen of several sections: Super+U): two lines heading the list, at a
-  heading's column (one cell out from the rows, §3 indent) — the tabs, and the line under the one
-  shown (its row the air over the list: no row of paper more). The tab shown: its icon (16 × 16: a pagoda, a shoot, a camera on its legs, the storehouse,
-  an open book) in `accent_text`, two columns, its name in `strong`, and under the name alone `▔` in `accent`, its
-  ends flush with the letters'; the others their icon alone in `muted`. Every icon two columns, every gap three: 24 px of air
+- **Tabs** (a screen of several sections: Super+U, torrents, chess, typing): two lines heading the list, at a
+  heading's column (one cell out from the rows, §3 indent) — the tabs, and a row of paper (the air over the list).
+  The tab shown: its icon (16 × 16: a pagoda, a shoot, a camera on its legs, the storehouse,
+  an open book) in `muted`, two columns, its name in `strong`; the others their icon alone in `faint`. No line under
+  the tab shown (S203.2 rejects the orange underline; v9 rule 3: the accent is the cursor's alone; B3, 23 Nov). Every icon two columns, every gap three: 24 px of air
   between any two tabs. Tab / Shift+Tab, ← / → and a click change it. A pane beside the list
   starts its heading level with the tabs and its first line level with the list's first row.
 - **Footer**: any screen with a key of its own shows that one on its last line — the key a tile (**Keys**), what it does

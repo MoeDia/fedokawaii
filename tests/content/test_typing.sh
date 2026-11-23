@@ -54,6 +54,16 @@ print('fine')
 PY
 eq "$(cat "$TMP/course.out")" "fine"
 
+case_ "the plan's words fit the column under them whole (the keyboard at 2×, 61 columns at JetBrains Mono 16's 10 px): no sentence cut short (B3 F17)"
+python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" <<'PY' >"$TMP/plan.out" 2>&1
+import math, sys
+sys.path.insert(0, sys.argv[1])
+from kawatype import app, art
+room = math.ceil(art.KEY_W * 2 / 10)
+print([w for w in app.PLAN_WORDS.values() if app.width(w) > room] or 'fine')
+PY
+eq "$(cat "$TMP/plan.out")" "fine"
+
 case_ "the inks: as the palette has them (tools/wada-palette.py), nothing written by hand"
 python3 -IB - "$REPO" <<'PY' >"$TMP/inks.out" 2>&1
 import importlib.util, sys

@@ -781,33 +781,29 @@ icon_of() {   # icon_of ACTION → its row's icon (a job window's heading)
 # starts on the first
 tab_now() { local t; t=$(cat -- "${FK_TAB:-/nonexistent}" 2>/dev/null); [[ " ${SECTIONS[*]} " == *" $t "* ]] && printf '%s' "$t" || printf system; }
 tab_set() { [[ -n ${FK_TAB:-} ]] && printf '%s\n' "$1" >"$FK_TAB"; return 0; }
-# tabs [SECTION] — the tab bar over the list, two lines: the section shown its icon in the
-# accent's ink and its name strong, a vermilion line under them (▔: foot draws it at the top of
-# the next row — just under the words, the rest of that row the paper over the list); the others
-# their icon alone, muted, three columns apart. (The pane beside the list starts at the window's top: fzf gives
+# tabs [SECTION] — the tab bar over the list, two lines: the section shown its icon muted and its
+# name strong; the others their icon alone, faint, three columns apart; the second line paper over
+# the list (no line under the tab shown: S203.2, the accent is the cursor's alone). (The pane beside the list starts at the window's top: fzf gives
 # it the whole height, so the bar is as wide as the list — and the entry's heading in the pane
 # stands level with it.)
 TAB_GAP=3
 # The tab bar heads the list as a heading does its rows: one cell further out than they are
-# (docs/design-system.md §3, indent). The tab shown: its icon in the accent's ink, two columns,
-# its name strong, a vermilion line under the name alone (its ends flush with the letters'); the
-# others their icon alone, muted. Every icon is two columns, every gap three: the same air
-# between any two tabs
+# (docs/design-system.md §3, indent). The tab shown: its icon muted, two columns, its name
+# strong; the others their icon alone, faint. Every icon is two columns, every gap three: the
+# same air between any two tabs
 tab_w() { if [[ $1 == "$2" ]]; then echo $((3 + ${#1})); else echo 2; fi; }   # tab_w TAB SHOWN → its columns
 tabs() {
-  local act=${1:-$(tab_now)} t top="" under="" g
+  local act=${1:-$(tab_now)} t top="" g
   printf -v g '%*s' "$TAB_GAP" ''
   for t in "${SECTIONS[@]}"; do
     if [[ $t == "$act" ]]; then
-      top+="${INK_ACCENT_TEXT:-}$(tab_icon "$t")${INK_OFF:-}  ${INK_STRONG:-}$t${INK_OFF:-}$g"
-      under+="   ${INK_ACCENT:-}$(printf '▔%.0s' $(seq "${#t}"))${INK_OFF:-}$g"
+      top+="${INK_MUTED:-}$(tab_icon "$t")${INK_OFF:-}  ${INK_STRONG:-}$t${INK_OFF:-}$g"
     else
-      top+="${INK_MUTED:-}$(tab_icon "$t")${INK_OFF:-} $g"
-      under+=$(printf '%*s' "$((2 + TAB_GAP))" '')
+      top+="${INK_FAINT:-}$(tab_icon "$t")${INK_OFF:-} $g"
     fi
   done
-  top=${top%"$g"}; under=${under%"${under##*[! ]}"}   # (no paper after the last tab, or the line)
-  printf '%s\n%s\n' "${top% }" "${under:- }"       # (ichimai: no row of paper more — the line's row is the air)
+  top=${top%"$g"}                                    # (no paper after the last tab)
+  printf '%s\n \n' "${top% }"                       # (ichimai: the second line is the air over the list)
 }
 tab_at() {   # tab_at COLUMN → the tab drawn there (a click on the bar: fzf counts from 1, the
   # header's first column), nothing between them

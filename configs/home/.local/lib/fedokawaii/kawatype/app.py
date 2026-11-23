@@ -183,6 +183,14 @@ def open_lesson(app, i):
     return LessonScreen(app, i)
 
 
+# what each step of the day's plan is for, under it: whole on the keyboard's column at 2× (61 columns)
+PLAN_WORDS = {'baseline': 'how fast you type today: touch typing will pass it.',
+              'resume': 'it goes on where it stopped.',
+              'warmup': 'a minute on what you own, before anything new.',
+              'test': 'the same test every day: the line you will watch rise.',
+              'practice': 'the course is done. this is what keeps it.'}
+
+
 def at_word(s, w):
     """s in w cells: cut at a word, never an ellipsis (docs/design-system.md §2); a single word too long loses its end"""
     if len(s) <= w:
@@ -573,21 +581,17 @@ class Home(Screen):
             return
         x = self.x0
         s = ''
-        under = None
         for name in TABS:
             icon = self.app.icon(TAB_ICONS[name])
-            if name == self.tab:
-                s += fg(ACCENT_TEXT) + icon + OFF + '  ' + fg(STRONG) + name + OFF + '   '
-                under = (x + 3, len(name))
+            if name == self.tab:            # (no line under it: the name says it, S203.2)
+                s += fg(MUTED) + icon + OFF + '  ' + fg(STRONG) + name + OFF + '   '
                 w = 3 + len(name)
             else:
-                s += fg(MUTED) + icon + OFF + '    '
+                s += fg(FAINT) + icon + OFF + '    '
                 w = 2
             self.tab_spans.append((x, x + w, name))
             x += w + 3
         self.at(1, self.x0, s)
-        if under:
-            self.at(2, under[0], fg(ACCENT) + '▔' * under[1] + OFF)
         if self.tab != 'progress':
             tail = self.today_words()
             if x + width(tail) <= self.x0 + self.W:
@@ -645,11 +649,7 @@ class Home(Screen):
                         for name, f in keys.needs(c):
                             lit.setdefault(name, f)
         elif kind == 'plan':
-            words = {'baseline': 'how fast you are today, however you type: touch typing will pass it.',
-                     'resume': 'it goes on where it stopped.',
-                     'warmup': 'a minute on what you own, before anything new.',
-                     'test': 'the same test every day: the line you will watch rise.',
-                     'practice': 'the course is done. this is what keeps it.'}.get(what, '')
+            words = PLAN_WORDS.get(what, '')
         elif kind in ('words', 'weak'):
             words = what
             if kind == 'weak':
