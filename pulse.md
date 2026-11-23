@@ -49,6 +49,7 @@ budget: lane C, 18:41 23 Nov, sonnet, C1 done (O6: 120 audit rows re-classified 
 budget: lane C, j01 done in one sitting, small (README, one desktop entry, tests); j02 next
 budget: lane A, 23 Nov 19:02, Opus, one sitting (18:21-19:05): A4 done (4 commits), A5 now. Notes for C: docs/nitpicks.tsv S185.1g still says the old shake (three times 6 px, 240 ms) — §11 is now 6 -5 4 -3 2 -1 0 every 40 ms; static test_deps red in the working tree on bin/kawa-jellyfin's qrencode (another lane's uncommitted edit); setup.sh holds another lane's uncommitted media/README hunk.
 budget: lane B, 23 Nov 18:34-19:24 (time from date in this sitting): 1 x opus (high) x ~50 min + 1 web-fetch reader (yazi docs, ~30 k tokens); no Opus/Sonnet limit notice seen (Fable 16:41). B3: m05e done (df441fa6), F07/F09/F10/F17/F20/F21 fixed with tests first and before/after shots both themes (6e10ef7c); B3 stays now (panel findings wait on lane A's kawa-panel, A4). O answers: O5 done (torrents one accent, ROUGH lines dropped); O22 B3 started on Opus; O23 lane B's five wrong times corrected from continue.log; O26 row B4 (fable, not before 21:45) planned.
+budget: lane C, 23 Nov 19:25, 1 x opus sitting: j02 done (Jellyfin connect window + Quick Connect; VM proof 13/13 on Jellyfin 12.4, tests green, shots for his approval in r29/j02), j01 committed with it (it was uncommitted); O23 lane C part: the handover line; O24/O25/O26 already done; next sec1 (security check)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -59,7 +60,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 19:25 Dubai
+# Round 29 pulse, Mon 23 Nov 19:30 Dubai
 
 Plan: 124 done, 3 now, 1 running, 46 todo
 
@@ -220,6 +221,8 @@ Plan: 124 done, 3 now, 1 running, 46 todo
 ## Last commits
 
 ```
+d169d933 Mon 19:28 r29 A: A5 S206.2 magnets: a magnet clicked (xdg-open, the browser, yazi's .torrent) is added where you are with one notice 'added: <name>', no window put in front (an open one asks for you; the launcher still opens it); the clipboard's magnet offered on one line as the window opens ('enter adds it'), Enter adds, any other key leaves it and goes on (j lands on the row under it); Ctrl+V the one key (as before); no watcher. x86_64 one word in names (Fedora's dn read 'x86 64'). Live on HDMI-A-1: Fedora-Server-dvd-x86_64-45's magnet (torrent.fedoraproject.org, 23 Nov) through the repo's --open on his engine: rc 0, one mako notice, then removed with its files. Headless sheets before/after both themes (tools/sheets.sh rows torrents-offer, -offer-left). test_torrents 45/0, test_help 150/0, test_file 297/0
+bbdcc65e Mon 19:26 r29 C: O23: the handover says times come from date run in the sitting; how to commit beside another lane's hunks
 6e10ef7c Mon 19:24 r29 B: B3 F09/F10/F17/F20: no line under the tab shown (chess, typing, yazi, the fzf menu's tab bar: name strong, icon muted, the others faint), design-system §Tabs; yazi names in the theme's inks (folders strong, no colour by kind, nothing bold, dotfiles muted: url globs match the whole path), drive.py reads a letter's ink; typing plan sentences fit the 2x keyboard; help names the arrow; the kit copies the tree's yazi config; tests first: test_chess 16/0, test_typing 126/0, test_menu 743/0, test_yazi 208/0; shots r29/b3/f-batch1
 8a00bceb Mon 19:22 r29 C: j02 S204.3 Jellyfin connect window: kawa-jellyfin --connect (quick settings more: jellyfin, m) in the family: the LAN address as a QR in our pixels (25x25, 6 px modules; dark on a lit paper plate so every camera reads it), the address, the server name, copy (c), Quick Connect (q: code typed, authorized through the API); the wizard turns Quick Connect on; family menus page rows in place (--stay), a field, centred lines; signs media, copy, connect; j01 naming guide (README subtitles, launcher line, guide). Proof: jellyfin-vm-proof 13/13 in fk-f45 (Jellyfin 12.4), test_connect 66/0, test_panel 843/0, test_quick 370/0, menus 13/13, static 33/33; shots decoded by zxing-cpp
 6932dcf3 Mon 19:05 r29 A: A4 done (plan, ledger r29-note-A4); A5 now
@@ -233,8 +236,6 @@ dfa96d33 Mon 18:32 r29 C: O24 the report's sed|cmp Broken pipe (BAK-05, UPK-01);
 304177f4 Mon 18:28 r29 A: A4 S206.4: the lock's wrong-password shake 6 -5 4 -3 2 -1 0 px, a step each 40 ms by GTK's frame clock, the flowers shaking with the box and gone with the last step (headless proof: box x 786 775 784 777 782 779 780, steps 36-43 ms apart); the saver's roll down nagare 720 (PLAIN_FALL_MS, dwl's anim_lock_ms), the spring and smoothstep curves out of the saver; test_saver checks each roll frame's rod against nagare (91/0), test_lock 195/0
 abe174cc Mon 18:24 r29 B: B1: sheets.sh flags shots that drew nothing (O21), timer-running row; lock states from lock-tanuki-proof; ledger correction
 570a9008 Mon 18:15 r29 C: plan n01 t08 done, k5 running (soak until 02:10), C1 now; ledger
-8901e782 Mon 18:13 r29 B: B1: sheets.sh +8 states (list selections up/bottom, calendar prev, workspace fetch, typing errors); row note
-275a73d4 Mon 18:12 r29 C: k5 tools/soak.sh, the 8-hour soak and monkey (S207.4, O8): the kit's desktop driven by a seeded monkey, each process's memory and open files a minute, a verdict (dwl alive, no core, no growth over 5 MB/h); tried 4 min (59 moves) and 1 min; the 8 h run started 18:08 as r29-soak
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
