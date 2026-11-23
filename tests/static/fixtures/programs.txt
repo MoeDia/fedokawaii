@@ -101,6 +101,7 @@ grub2-editenv       minimal   grub2-tools-minimal  # f45 (grub2-tools requires i
 grubby              manifest  grubby
 systemd-nspawn      manifest  systemd-container
 wf-recorder         manifest  wf-recorder
+qrencode            manifest  qrencode
 losetup             minimal   util-linux-core   # f45
 renice              minimal   util-linux-core   # f45
 tuned-adm           manifest  tuned              # setup: the fedokawaii profile; verify and the report ask which is active

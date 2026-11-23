@@ -48,7 +48,7 @@ if [[ \${1:-} == --state ]]; then
            printf 'input\t62\t0\tRyzen\tRear Microphone\tALC1220 Analog\tRyzen HD Audio Controller\tAnalog Stereo\t\n' ;;
     brightness) printf 'brightness\t72%%\n' ;;
     *) printf 'theme\t%s\nbrightness\t72%%\nnight\t4000K\nvrr\tin games\nvrrnow\toff\nwallpaper\tthe-great-wave\nsound\t62%%\nmuted\t%s\n' "\$th" "\$m"
-       printf 'nettype\tethernet\nnetwork\twired\nbluetooth\ton\ndevices\tWH-1000XM4\ndrives\t1 drive\nbackup\t3 days ago\ndnd\toff\nsaver\t15 min\nuptime\tup 03h 07m\nrecord\toff\nrgb\ton\nsharesound\toff\n' ;;
+       printf 'nettype\tethernet\nnetwork\twired\nbluetooth\ton\ndevices\tWH-1000XM4\ndrives\t1 drive\nbackup\t3 days ago\ndnd\toff\nsaver\t15 min\nuptime\tup 03h 07m\nrecord\toff\nrgb\ton\nsharesound\toff\njellyfin\tactive\n' ;;
   esac
   exit 0
 fi
@@ -87,6 +87,13 @@ SURFACES=(
   "system-2|chord logo u; nap 2; key Tab Tab|:|key Escape"
   "system-3|chord logo u; nap 2; key Tab Tab Tab|:|key Escape"
   "system-4|chord logo u; nap 2; key Tab Tab Tab Tab|:|key Escape"
+  "quick-more|setsid -f kawa-quick|key Down Down Down Down Down Down Down Return Up|key Escape"
+  "jellyfin|setsid -f kawa-jellyfin --connect|:|key Escape"
+  "jellyfin-cursor|setsid -f kawa-jellyfin --connect|key Down|key Escape"
+  "jellyfin-copied|setsid -f kawa-jellyfin --connect|key c; nap 0.5|key Escape"
+  "jellyfin-code|setsid -f kawa-jellyfin --connect|key q; nap 0.5|key Escape"
+  "jellyfin-typed|setsid -f kawa-jellyfin --connect|key q; nap 0.5; text '4F2'|key Escape"
+  "jellyfin-wrong|setsid -f kawa-jellyfin --connect|key q; nap 0.5; text '000000'; key Return; nap 1|key Escape"
 )
 {
   echo '. "$HOME/.config/fedokawaii/icons.sh"'

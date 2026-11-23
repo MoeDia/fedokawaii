@@ -227,6 +227,7 @@ kawa-panel                      the panels: quick settings (Super+X), sound (Sup
 kawa-pick                       the file dialog
 kawa-play                       films open in mpv through it
 kawa-power                      a menu: Super+Shift+E, quick settings' power
+kawa-jellyfin                   a window: quick settings' jellyfin (more), to connect a TV or phone
 kawa-quick                      quick settings (the bar's cat); its windows have entries (Network, Bluetooth, Volume mixer)
 kawa-record                     Super+Shift+R, the bar's 録 mark
 kawa-refresh                    Super+Ctrl+R: the desktop's own programs anew

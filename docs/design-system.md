@@ -224,7 +224,7 @@ the right when on, hollow at the left and faint when off) with its words before 
 arrow); groups 8 px apart. Quick settings: brightness,
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
 page, in the same panel: back / theme, screensaver, wallpaper / share sound / devices, drives,
-backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
+backup, jellyfin (where the media server is installed) / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
 function lost). The launcher: on top its search inset, a row's band 21 tall in `inset` — the find sign
 `faint` in the signs' column, what is typed from the labels', a 7 × 11 block cursor in `accent` after it, no
 placeholder word, a 1 px rule (`accent_lo`) under it —, 8 px, then what it finds: a program's own icon (16 px
@@ -350,6 +350,15 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   key's repeat or a double click (under 350 ms) is no second press. Log out is its own key (Super+Ctrl+Shift+Q).
   Super+U: update, undo last update / learn, typing, chess, play (u n l t c p); update and undo open the
   system's screen on that page, its other pages a Tab away.
+- **Jellyfin's connect window** (quick settings' "jellyfin", `kawa-jellyfin --connect`; S204.3) is a menu of the family,
+  centred: the QR code of this PC's address on a plate the band's width and as tall (214 × 214 from x 21, as a band
+  is set, a group's air under it) — 25 × 25 modules of 6 px, 32 px of plate round them (more than the code's 4-module
+  quiet zone); dark: the plate `text` (the paper lit, a talisman in the dungeon), the modules `ground`; light: no
+  plate, the modules `text` on the ground — dark modules on light in both, as every phone camera reads a code —;
+  the address centred on the band in `text` (`http://` dropped past 26 letters), the server's name under it
+  `faint`; then copy address (c, "copied" after) and quick connect (q). Quick connect pages in place to the
+  launcher's inset (the key sign, the faint words "six characters" after the cursor until a key) over a `faint`
+  line that says what to type, then what went wrong ("no such code: try again") until a code signs in.
 - **The calendar**: the month's flower in the heading (the twelve of the hanafuda: pine, plum, cherry, wisteria, iris,
   peony, bush clover, pampas under the moon, chrysanthemum, maple, willow, paulownia), the week it is at the heading's
   end. Sunday in `accent_text`, Saturday in `ai` (indigo), as a Japanese calendar has them; today a filled seal, the row's

@@ -37,7 +37,7 @@
 #               [VALUE [KEY [ASK]]], SIGN a character of the face's own (icons.sh's ICON_SIGN_*_BAR), an
 #               empty line the air between two groups; ASK: what the row says at the first press, the
 #               second does it
-#   --stay      a key line chosen (or, with --prompt, what was typed) is printed and the menu
+#   --stay      a key line chosen (a --family menu's row too; with --prompt, what was typed) is printed and the menu
 #               stays on screen: the caller's next kawa-menu (its next page — the calendar's
 #               months, a password asked again: "wrong password") takes its place in the same
 #               window, at once; keys pressed meanwhile are done on it, none lost. Nothing

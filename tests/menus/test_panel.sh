@@ -292,6 +292,10 @@ eq "$(t 'STATE.replace("dnd\toff","dnd\ton")' dnd)" "sign_quiet_bar | quiet |  |
 eq "$(t '' wallpaper)" "sign_wallpaper_bar | wallpaper | mishima-mist | None |  | quiet"
 eq "$(t '' screenoff)" "sign_screenoff_bar | screen off |  | None | o | quiet"
 eq "$(t '' more)" " | more |  | None |  | quiet"
+case_ "jellyfin (S204.3): on the second page where the media server is installed, its own sign and key; stopped, it says so"
+eq "$(py 'print([r[0] for g in kp.more_groups(kp.parse_state(STATE)) for r in g].count("jellyfin"), [r[0] for g in kp.quick_groups(kp.parse_state(STATE + "jellyfin\tactive\n")) for r in g].count("jellyfin"))')" "0 0" "no media server, no row; never on the first page"
+eq "$(py 'g = kp.more_groups(kp.parse_state(STATE + "jellyfin\tactive\n")); r = [x for x in g[-2] if x[0] == "jellyfin"][0]; print(r[2], r[3], repr(r[4]["value"]), r[4]["accel"], [x[0] for x in g[-2]])')" "sign_media_bar jellyfin '' m ['devices', 'drives', 'backup', 'jellyfin']" "with connect's rows, after backup"
+eq "$(py 'g = kp.more_groups(kp.parse_state(STATE + "jellyfin\tinactive\n")); print([x[4]["value"] for x in g[-2] if x[0] == "jellyfin"])')" "['stopped']"
 eq "$(py 'fresh(); a = p.item("more").more; paged(); print(a, p.item("more").more, [i.key for i in p.items if i.more])')" "True False []" "more: the way on (its small arrow); back: its sign"
 case_ "a state that is nothing there says so in the faint ink (§5: absent) — the row's flag, on either page; a level never"
 eq "$(py 'out = []
@@ -331,13 +335,13 @@ case_ "no day or weather line: the bar's own, right above the panel"
 eq "$(py 'fresh(); print(hasattr(kp, "date_line"), [i.key for i in p.items if i.key in ("date", "day", "weather")])')" "False []" "no day or weather line: the bar shows them, right above"
 case_ "every sign a row can wear is one of icons.sh's, a sign of the face's own (0xFEF00–0xFEFFF: drawn in the face at its size, no span of another), and no two rows of a page wear the same"
 PICS=$REPO/configs/home/.config/fedokawaii/panel-art.txt
-eq "$(py 'ic = kp.icons(); S = [STATE, NO_BT, BT_OFF, STATE.replace("nettype\twifi", "nettype\tethernet"), STATE.replace("nettype\twifi", "nettype\toffline"), STATE.replace("dnd\toff", "dnd\ton") + "muted\ton\n", STATE + "rgb\ton\nsharesound\toff\n"]
+eq "$(py 'ic = kp.icons(); S = [STATE, NO_BT, BT_OFF, STATE.replace("nettype\twifi", "nettype\tethernet"), STATE.replace("nettype\twifi", "nettype\toffline"), STATE.replace("dnd\toff", "dnd\ton") + "muted\ton\n", STATE + "rgb\ton\nsharesound\toff\njellyfin\tactive\n"]
 names = set()
 for st in S:
     for page in (fresh, paged):
         page(st); names |= {i.glyph for i in p.items if i.glyph}
 print(sorted(names), sorted(n for n in names if n not in ic or len(ic[n]) != 1 or ord(ic[n]) not in kp.SIGNS), kp.SIGNS)')" \
-  "['sign_backup_bar', 'sign_bluetooth_bar', 'sign_brightness_bar', 'sign_devices_bar', 'sign_drives_bar', 'sign_globe_bar', 'sign_lights_bar', 'sign_night_bar', 'sign_quiet_bar', 'sign_saver_bar', 'sign_screenoff_bar', 'sign_share_bar', 'sign_sound_bar', 'sign_theme_bar', 'sign_undo_bar', 'sign_wallpaper_bar', 'sign_wifi_bar'] [] range(1044224, 1044480)"
+  "['sign_backup_bar', 'sign_bluetooth_bar', 'sign_brightness_bar', 'sign_devices_bar', 'sign_drives_bar', 'sign_globe_bar', 'sign_lights_bar', 'sign_media_bar', 'sign_night_bar', 'sign_quiet_bar', 'sign_saver_bar', 'sign_screenoff_bar', 'sign_share_bar', 'sign_sound_bar', 'sign_theme_bar', 'sign_undo_bar', 'sign_wallpaper_bar', 'sign_wifi_bar'] [] range(1044224, 1044480)"
 eq "$(py 'out = []
 for st in (STATE, NO_BT):
     fresh(st); signs = [i.glyph for i in p.items if i.glyph]; a = (len(signs), len(set(signs)), [i.key for i in p.items if not i.glyph]); paged(st); b = [i.glyph for i in p.items]; out.append(a + (len(b), len(set(b)), all(b)))
@@ -556,7 +560,7 @@ for key in Return space KP_Enter; do
 done
 case_ "no row is dead and none does both: the switches and the openers divide the rows of both pages between them (more turns the page), whatever the state; listed with no row: the four with keys of their own; the meters are the two METERS"
 eq "$(py 'dead = []; keys = set()
-for st in (STATE, BT_OFF, NO_BT, STATE + "rgb\ton\nsharesound\toff\n"):
+for st in (STATE, BT_OFF, NO_BT, STATE + "rgb\ton\nsharesound\toff\njellyfin\tactive\n"):
     for page in (fresh, paged):
         page(st); rows = [i.key for i in p.items if i.kind == "row" and i.key != "more"]; keys |= set(rows)
         dead += [k for k in rows if k not in kp.SWITCHES + kp.OPENERS]

@@ -157,6 +157,7 @@ MOUNT_T, MOUNT_B = 9, 9              # the rods' cover of the box's top and foot
 FAM_TOP, FAM_FOOT = MOUNT_T + FAM_PAD, FAM_PAD + MOUNT_B   # the first band's y; the foot below the last band
 FAM_BAND_W = FAM_W - 2 * FAM_X       # 214: from x 21 to 235, the same air (20 beyond the hairline) either side
 FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = FAM_X + 8, FAM_X + 24, FAM_X + 40, FAM_X + FAM_BAND_W - 20
+QR_MOD = 6                           # a QR code's module (kawa-jellyfin --connect): 25 of them 150 px, 32 px of plate round it
 PIPS, PIP_W, PIP_H, PIP_PITCH = 12, 3, 9, 5     # a level: 12 pips 3 × 9, 5 px apart; an empty one a dot
 SWITCH_W, SWITCH_H, KNOB = 18, 9, 5             # a switch: an 18 × 9 outline, its 5 × 5 knob right (on) or left (off)
 MORE = [False]                       # quick settings shows its second page (the row "more")
@@ -720,6 +721,8 @@ def quick_rows(s):
             links.append(("devices", "@devices", "devices", s.get("devices", "none"), False, None, "v"))
     links += [("drives", "@drive", "drives", s.get("drives", "none"), False, None, "r"),
               ("backup", "@kura", "backup", s.get("backup", "not set up"), False, None, "u")]
+    if "jellyfin" in s:                       # (the media server: its connect window — the address, its QR, a code)
+        links.append(("jellyfin", "@tv-0", "jellyfin", "" if s["jellyfin"] == "active" else "stopped", False, None, "m"))
     rec = s.get("record") == "on"
     capture = [("screenshot", "@camera", "screenshot", "", False, None, "Print"),
                ("record", "@record-on" if rec else "@record", "record", "recording" if rec else "", rec, None, "Super+Shift+R"),
@@ -779,13 +782,17 @@ class Layout:
 #     label TEXT                    a section's label: its word in muted ink, the rule after it
 #     cell  TEXT   [STATE]          a grid's cell, seven a row (a month): STATE today (stamped,
 #                                   as a lit seal), dim (another month's day), head (a weekday)
-#     note  TEXT                    a quiet line
+#     note  TEXT                    a quiet line (in the family: a line centred on the band, in text)
+#     qr    ROWS                    a QR code (the family's: kawa-jellyfin --connect): ROWS its modules, a row of
+#                                   0 and 1 each, apart by commas; drawn QR_MOD px a module on a plate the band's
+#                                   width and as tall (dark: the paper lit, the modules in the ground; light: ink
+#                                   on the ground), the code centred
 #     (an empty line)               nothing (it keeps the numbering)
 #     any other line                a choice of that text (a plain menu's line, as dmenu's)
 # Printed: the chosen line's number (--index), else its name (with --prompt, Enter on what
 # matches nothing: what was typed). Exit 0 chosen, 1 dismissed (Esc, a click outside, its key
 # again, another menu or panel), 2 wrong use.
-LINE_KINDS = ("part", "row", "on", "off", "info", "key", "cell", "note", "hint", "seal", "foot", "sand", "watch", "label")
+LINE_KINDS = ("part", "row", "on", "off", "info", "key", "cell", "note", "hint", "seal", "foot", "sand", "watch", "label", "qr")
 ROW_KINDS = ("row", "on", "off", "info")
 SHOWN_KINDS = ("off", "info")       # rows drawn but never chosen
 MENU_MAX_H = 1080 - 31 - 8 - 8       # (a list taller than the screen under the bar: it scrolls)
@@ -1025,19 +1032,34 @@ def layout_family(m):
     """A menu in the family (v9-spec 4: Super+U, power): its rows 24 apart in a box 256 wide, an empty line the
     8 px between two groups, 20 px of the panel above the first row and under the last. A row: its sign (a
     character of the face's own), its name, its words (quiet, at its right end), its own key; a seventh field:
-    what it says in its name's place at the first press — it asks a second (restart, shut down)."""
-    y, items, r, gap = FAM_TOP, [], 0, False
+    what it says in its name's place at the first press — it asks a second (restart, shut down). With a prompt:
+    the launcher's inset on top, what is typed in it (Enter gives it: a code asked, kawa-jellyfin's). A QR code:
+    a plate the band's size (214 square) as a band is set, its group's air after it; a note a line centred on
+    the band, in text, a foot the same, faint."""
+    y, items, marks, r, gap = FAM_TOP, [], [], 0, False
+    if m.prompt is not None:
+        marks.append(("finput", FAM_X, y, FAM_BAND_W, FAM_H, m.query, m.ghost, "sign_connect_bar"))
+        y += FAM_H + 1 + FAM_GROUP             # (as the launcher's: the inset, its rule, a group's air)
     for i, kind, f in m.lines:
         if kind == "blank":
-            gap = bool(items)
-        elif kind in ("row", "on"):
-            y += FAM_GROUP if gap else 0
-            gap = False
+            gap = bool(items or marks)
+            continue
+        y += FAM_GROUP if gap else 0
+        gap = False
+        if kind in ("row", "on"):
             items.append(Item(str(i), "row", FAM_X, y, FAM_BAND_W, FAM_H, r, fam=True, glyph=f[0], name=fld(f, 1),
                               value=fld(f, 3), accel=fld(f, 4), confirm=fld(f, 5), lit=kind == "on"))
-            y += ROW
             r += 1
-    return Layout(items, (FAM_X, FAM_TOP), [], (FAM_W, y - (ROW - FAM_H) + FAM_FOOT), [], [], [])
+        elif kind in ("note", "foot"):
+            marks.append(("fline", FAM_X, y, FAM_BAND_W, f[0], "text" if kind == "note" else "faint"))
+        elif kind == "qr":
+            marks.append(("qr", FAM_X, y, FAM_BAND_W, f[0].split(",")))
+            y += FAM_BAND_W - FAM_H                 # (as tall as it is wide: a band 214 tall, its rows' air after it)
+            gap = True
+        else:
+            continue
+        y += ROW
+    return Layout(items, (FAM_X, FAM_TOP), [], (FAM_W, y - (ROW - FAM_H) + FAM_FOOT), [], [], marks)
 
 
 def layout_menu(m):
@@ -1268,7 +1290,7 @@ def quick_groups(s):
 
 MORE_SIGNS = {"theme": "sign_theme_bar", "saver": "sign_saver_bar", "wallpaper": "sign_wallpaper_bar",
               "sharesound": "sign_share_bar", "devices": "sign_devices_bar", "drives": "sign_drives_bar", "backup": "sign_backup_bar",
-              "rgb": "sign_lights_bar", "screenoff": "sign_screenoff_bar"}
+              "rgb": "sign_lights_bar", "screenoff": "sign_screenoff_bar", "jellyfin": "sign_media_bar"}
 
 
 def more_groups(s):
@@ -1568,7 +1590,7 @@ def look(it, focused, hot, pressed=False):
 
 SWITCHES = ("theme", "night", "bluetooth", "dnd", "saver", "rgb")   # done in place: the panel stays
 WHEELED = {"night": ("warmer", "cooler")}   # a row the wheel changes: the night light's warmth
-OPENERS = ("network", "devices", "sharesound", "drives", "backup", "wallpaper", "screenshot", "record", "ocr", "screenoff", "power")
+OPENERS = ("network", "devices", "sharesound", "drives", "backup", "wallpaper", "screenshot", "record", "ocr", "screenoff", "power", "jellyfin")
 METERS = ("brightness", "sound")
 MOVES = ("Left", "h", "Right", "l", "Up", "k", "Down", "j", "Tab", "ISO_Left_Tab")
 ENTER = ("Return", "KP_Enter", "space")
@@ -1959,7 +1981,7 @@ class Panel:
                 if first:
                     self.ui.redraw()
                 return
-            if m.stay and it.kind in ("key", "hint"):
+            if m.stay and (it.kind in ("key", "hint") or m.family):   # (a family menu: its rows page in place too)
                 if self.holding:                      # (the next page not here yet: done on it)
                     self.queued.append(key)
                     return
@@ -3384,12 +3406,30 @@ def main(argv):
                     "head-sun": "accent_text", "head-sat": "ai"}.get(state, "text")
             text(cr, x + (w - lw.width) // 2 - lw.x, y + (h - LINE) // 2, t, name)
         elif k == "finput":                       # (the launcher's search inset, v9-spec 4: the find sign quiet in the
-            _, x, y, w, h, query = m              # signs' column, what is typed from the labels', a 7 × 11 block
-            box(cr, x, y, w, h, "inset")          # cursor in the accent after it, a 1 px rule under the inset)
-            box(cr, x, y + h, w, 1, "accent_lo")
-            glyph(cr, FAM_SIGN - 4, y + 6, ic.get("sign_find_bar", ""), "faint", 9)
+            _, x, y, w, h, query = m[:6]          # signs' column, what is typed from the labels', a 7 × 11 block
+            ghost, sign = (m[6:] + ("", "sign_find_bar"))[:2]   # cursor in the accent after it, a 1 px rule under the
+            box(cr, x, y, w, h, "inset")          # inset; a family menu's field: its own sign, its ghost faint after
+            box(cr, x, y + h, w, 1, "accent_lo")  # the cursor until a key)
+            glyph(cr, FAM_SIGN - 4, y + 6, ic.get(sign, ""), "faint", 9)
             qw = text(cr, FAM_LABEL, y + 6, query, "text", width=FAM_END - FAM_LABEL - CELL, tail=True) if query else 0
             box(cr, FAM_LABEL + qw, y + 5, 7, 11, "accent")
+            if ghost and not query:
+                text(cr, FAM_LABEL + 7 + CELL, y + 6, ghost, "faint", width=FAM_END - FAM_LABEL - 7 - CELL)
+        elif k == "fline":                        # (the family's line: centred on the band)
+            _, x, y, w, t, ink = m
+            lw = text_layout(cr, t).get_pixel_extents()[0]
+            text(cr, x + (w - lw.width) // 2 - lw.x, y + 6, t, ink, width=w)
+        elif k == "qr":                           # (the code: QR_MOD px a module, centred on its plate — the dark
+            _, x, y, w, rows = m                  #  theme's lit paper, its modules the ground; the light's ink on it)
+            dark = sum(pal["ground"][:3]) < 1.5
+            if dark:
+                box(cr, x, y, w, w, "text")
+            n = len(rows)
+            at = (w - n * QR_MOD) // 2
+            for j, rw in enumerate(rows):
+                for i, c in enumerate(rw):
+                    if c == "1":
+                        box(cr, x + at + i * QR_MOD, y + at + j * QR_MOD, QR_MOD, QR_MOD, "ground" if dark else "text")
         elif k == "input":
             _, x, y, w, h, prompt, query, ghost = m
             box(cr, x, y, w, h, "key")

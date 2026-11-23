@@ -2343,11 +2343,15 @@ s_jellyfin() {
   pkg_installed jellyfin || return 0
   local d
   for d in films series anime; do as_user mkdir -p "$TARGET_HOME/media/$d"; done
-  [[ -e $TARGET_HOME/media/README.txt ]] || as_user tee "$TARGET_HOME/media/README.txt" >/dev/null <<'TXT'
+  as_user tee "$TARGET_HOME/media/README.txt" >/dev/null <<'TXT'
 Jellyfin reads this folder. One folder per title, the year in brackets:
   films/Spirited Away (2001)/Spirited Away (2001).mkv
   series/Cowboy Bebop (1998)/Season 01/Cowboy Bebop S01E01.mkv   (specials: Season 00)
   anime/ the same as series
+Subtitles sit next to the video, named like it plus a language code and, if needed, a flag:
+  Spirited Away (2001).en.srt   Spirited Away (2001).ar.srt
+  Spirited Away (2001).en.forced.srt   Spirited Away (2001).en.sdh.srt
+  anime keeps its .ass files, named the same way.
 Open http://localhost:8096 (the TV and phone: this PC's address, port 8096).
 TXT
   setfacl -m u:jellyfin:x "$TARGET_HOME"

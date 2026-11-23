@@ -1399,8 +1399,14 @@ films/Movie Name (2019)/Movie Name (2019).mkv
 series/Show Name (2015)/Season 01/Show Name S01E01.mkv      (specials: Season 00)
 ```
 
-Open it from the launcher ("jellyfin"); on the TV, the phone and the Mac use the Jellyfin app
-and the PC's address on your network, port 8096. A password: Settings, Profile, Password.
+Open it from the launcher ("jellyfin"; "jellyfin: how to name files" opens the same rules as
+`~/media/README.txt`); on the TV, the phone and the Mac use the Jellyfin app
+and the PC's address on your network, port 8096. **To connect a device:** quick settings, more,
+"jellyfin" (or `kawa-jellyfin --connect` in a terminal) shows that address, its QR code for the
+phone's camera and the server's name; c copies the address. On a new TV or phone choose Quick
+Connect on its sign-in screen: it shows six characters; press q in the window, type them, Enter,
+and the device is signed in as you, no password. A password: Settings, Profile, Password (then
+codes go through the web page: Settings, Quick Connect).
 
 **Subtitles** sit next to the video, named like it plus a language code and, if needed, a flag:
 
