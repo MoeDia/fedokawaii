@@ -1360,6 +1360,14 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
   # the theme it wears from the start (THEME); kawa-theme keeps it the one you last had
   [[ -s /var/lib/fedokawaii-greeter/theme ]] \
     || printf '%s\n' "$THEME" | install -m 0644 -o "$TARGET_UID" -g "$TARGET_GID" /dev/stdin /var/lib/fedokawaii-greeter/theme
+  # the login's last picture, handed to the desktop (design-system §11: it rolls up off it on the
+  # lock's rod): the greeter writes it here, dwl reads it and deletes it — a folder of the greeter's
+  # that your group may read and empty, in RAM, made again at every boot
+  write_file /etc/tmpfiles.d/fedokawaii-login.conf <<EOF
+# installed by setup.sh: kawa-greet's last picture for dwl (KAWA_LOGIN_PICTURE), deleted once read
+d /run/kawa-login 2770 greetd $(id -gn "$TARGET_USER") -
+EOF
+  install -d -m 2770 -o greetd -g "$TARGET_GID" /run/kawa-login
   # the lock's and login's two messages in the desktop's words (kawa-lock: LANGUAGE=fk)
   install -D -m 0644 "$REPO_DIR/art/gtklock.mo" /usr/share/locale/fk/LC_MESSAGES/gtklock.mo
   lock_pam
