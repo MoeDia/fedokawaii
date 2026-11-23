@@ -96,6 +96,8 @@ ROWS=(
   "torrents:torrents-row|torrents; nap 3; key Return|chord logo q|1.5"
   "torrents:torrents-find|torrents; nap 3; key Tab|chord logo q|1"
   "torrents:torrents-found|torrents; nap 3; key Tab; nap 0.8; text 'debian'; key Return|chord logo q|4"
+  "torrents:torrents-offer|clip_magnet; torrents|chord logo q|3"
+  "torrents:torrents-offer-left|clip_magnet; torrents; nap 3; key j|chord logo q|0.6"
   "learning:typing|setsid -f kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing|chord logo q|3"
   "learning:lessons|kawa-term --app kawa-learn lessons kawa-learn >/dev/null 2>&1 &|chord logo q|3"
   "learning:lessons-down|kawa-term --app kawa-learn lessons kawa-learn >/dev/null 2>&1 & nap 3; key Down Down|chord logo q|0.6"
@@ -188,6 +190,9 @@ torrents() {
   fi
   PATH=$HOME/stub:$PATH KAWA_TORRENTS_LIB=$HOME/.local/lib/fedokawaii/kawa-torrents footclient -E -N -a kawa-torrents -T Torrents -- kawa-torrents >/dev/null 2>&1 &
 }
+# a magnet on the clipboard as the window opens (S206.2, A5): Fedora's own, legal (torrent.fedoraproject.org, 23 Nov);
+# no .torrent new in ~/downloads, so one offer stands
+clip_magnet() { wl-copy -- 'magnet:?xt=urn:btih:e2cf0c4090c782df4edba38c22ef966fc82ac5df&dn=Fedora-Server-dvd-x86_64-45&tr=http%3a%2f%2ftorrent.fedoraproject.org%3a6969%2fannounce'; sleep 0.2; }
 # the screensaver as a look at it (kawa-saver with no --idle: it draws at once, nothing locks; --idle needs the lock's
 # PAM and the saver switch): keys only, never Return
 chord2() { wtype -s 300 -M logo -M "$1" -k "$2" -m "$1" -m logo; sleep 0.05; }   # (Super with a second key held)

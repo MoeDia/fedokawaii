@@ -195,6 +195,8 @@ _AS_NAMED = {"iso", "img"}
 
 
 def _gap(m):
+    if m[0] == "_" and m.string[:m.start()].lower().endswith("x86") and m.string[m.end():].startswith("64"):
+        return "_"                                 # (x86_64 is one word: Fedora-Server-dvd-x86_64-45, A5 23 Nov)
     if m[0] == ".":
         left, right = re.search(r"\d*$", m.string[:m.start()])[0], re.match(r"\d*", m.string[m.end():])[0]
         if 0 < len(left) <= 2 and 0 < len(right) <= 2:

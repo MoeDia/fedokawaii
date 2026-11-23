@@ -709,6 +709,8 @@ def words():
     eq(cm.reading("Album.Name.5.1.FLAC"), "Album Name 5.1.FLAC", "a file's type at the end")
     eq(cm.reading("fedora-45-x86_64-netinst.iso"), "fedora-45-x86_64-netinst.iso", "a disc's name is a file's")
     eq(cm.reading("Already spaced.name"), "Already spaced.name", "already words")
+    eq(cm.reading("Fedora-Server-dvd-x86_64-45"), "Fedora-Server-dvd-x86_64-45", "x86_64 one word (Fedora's own dn)")
+    eq(cm.reading("Some_Show_x86_64_build"), "Some Show x86_64 build", "underscores else spaces")
     eq(cm.cells("北斎 ab"), 7, "a kanji two")
     eq(cm.cut("北斎漫画全十五編", 5), "北斎", "a kanji is never cut in half")
     eq(cm.cut("one two three four", 9), "one two", "at a word")
@@ -1188,7 +1190,7 @@ def first_view():
 
 
 def offers():
-    """A magnet on the clipboard is offered; Enter adds it; x leaves it; a .torrent just downloaded too; what is already here never."""
+    """A magnet on the clipboard is offered; Enter adds it; any other key leaves it; a .torrent just downloaded too; what is already here never."""
     mock()
     H = "12" * 20
     clip = os.path.join(TMP, "clip")
@@ -1210,11 +1212,18 @@ def offers():
     assert H in a["value"], a
     w.settle(0.2)
     assert not s.find("in the clipboard"), "offered once\n" + s.dump()
+    # the offer on one line: its words say Enter, and nothing about other keys (any other key leaves it)
     w.keys("g")
     y = row_of(w, "in ~/downloads")
-    w.hover(y, 20)
-    w.keys("x")
-    assert not s.find("in ~/downloads"), "x: not now\n" + s.dump()
+    line = "".join(c[0] for c in s.cells[y]).rstrip()
+    assert line.endswith("enter adds it") and "not now" not in line, line
+    assert s.cells[y][0][2] == 24, "g: the offer at the top\n" + s.dump()
+    w.keys("j")
+    w.settle(0.2)
+    assert not s.find("in ~/downloads"), "j: the offer left\n" + s.dump()
+    eq(sum(1 for x in asked() if x["op"] == "add"), 1, "leaving it adds nothing")
+    y = row_of(w, "Tears of Steel")
+    assert s.cells[y][0][2] == 24, "the cursor on what stood under it (the list's first row), not one further\n" + s.dump()
     # back in the window: a focus event looks again: the same is not offered twice
     os.write(w.fd, b"\x1b[O")
     os.write(w.fd, b"\x1b[I")
@@ -1228,15 +1237,25 @@ def offers():
 
 
 def hand_over():
-    """A link opened with no window: a window for it. With one open: added there, a notice, no second window. Each exit right."""
+    """A link clicked with no window: added, one notice, no window (S206.2). The launcher: a window. With one open:
+    added there, a notice, the window asks for you, no second window. Each exit right."""
     mock()
     me = [sys.executable, os.path.join(REPO, "bin/kawa-torrents")]
-    m = "magnet:?xt=urn:btih:" + "34" * 20 + "&dn=From.The.Browser"
-    r = subprocess.run([*me, "--open", m], capture_output=True, text=True, check=False)
+    m0 = "magnet:?xt=urn:btih:" + "56" * 20 + "&dn=Clicked.Alone"
+    r = subprocess.run([*me, "--open", m0], capture_output=True, text=True, check=False)
+    eq(r.returncode, 0, r.stderr)
+    eq(len(calls("kawa-term")), 0, "no window put in front of you for a link")
+    a = next(x for x in reversed(asked()) if x["op"] == "add")
+    eq(a["value"], m0, "added by the engine")
+    n = calls("notify-send")
+    eq(len(n), 1, "one notice")
+    assert "added: Clicked Alone" in n[0], n
+    r = subprocess.run([*me, "--open"], capture_output=True, text=True, check=False)
     eq(r.returncode, 0, r.stderr)
     c = calls("kawa-term")
-    eq(len(c), 1, "a window")
-    assert "--app kawa-torrents Torrents" in c[0] and m in c[0], c
+    eq(len(c), 1, "the launcher: a window")
+    assert "--app kawa-torrents Torrents" in c[0], c
+    m = "magnet:?xt=urn:btih:" + "34" * 20 + "&dn=From.The.Browser"
     w = window(30, 116)
     w.has("finished")
     r = subprocess.run([*me, "--open", m], capture_output=True, text=True, check=False)

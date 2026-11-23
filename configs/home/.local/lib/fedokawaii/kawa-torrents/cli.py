@@ -7,6 +7,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import urllib.parse
 
 import common
 
@@ -96,34 +97,48 @@ def window_open():
 
 
 def open_link(args):
-    """From the launcher and xdg-open: a window of its own, or, while one is open, the link added to it. The
-    window it is added to shows it at once, wherever it stands: a notice says so here too."""
+    """From the launcher and xdg-open. A link (a magnet clicked in the browser, a .torrent opened in yazi) is added
+    where you are, one notice saying so, no window put in front of you for it (S206.2: as easy as copying; the bar's
+    mark shows it coming); while the window stands elsewhere it asks for you. No link: the window, or, while one is
+    open, it asks for you."""
     args = [a for a in args if a]
-    if window_open():
-        for arg in args:
-            found = common.links(arg)
-            if not found:
-                notify("not a magnet link or a .torrent file", "critical")
+    if not args and not window_open():
+        cmd = ["kawa-term", "--app", "kawa-torrents", "Torrents", os.path.realpath(sys.argv[0])]
+        os.execvp(cmd[0], cmd)
+        return 1
+    for arg in args:
+        found = common.links(arg)
+        if not found:
+            notify("not a magnet link or a .torrent file", "critical")
+            return 1
+        for kind, value in found:
+            try:
+                a = ask_engine({"op": "add", **common.asking(kind, value)})
+            except OSError as e:
+                notify(f"{os.path.basename(value)}: {e.strerror}", "critical")
                 return 1
-            for kind, value in found:
-                try:
-                    a = ask_engine({"op": "add", **common.asking(kind, value)})
-                except OSError as e:
-                    notify(f"{os.path.basename(value)}: {e.strerror}", "critical")
-                    return 1
-                if a is None:
-                    notify("the engine does not answer: systemctl --user status kawa-torrents", "critical")
-                    return 1
-                if a.get("err"):
-                    notify(a["err"], "critical")
-                    return 1
-                name = common.reading(common.magnet_name(value) if kind == "magnet" else os.path.basename(value)[:-8])
-                notify(("already here: " if a.get("known") else "added: ") + name)
+            if a is None:
+                notify("the engine does not answer: systemctl --user status kawa-torrents", "critical")
+                return 1
+            if a.get("err"):
+                notify(a["err"], "critical")
+                return 1
+            notify(("already here: " if a.get("known") else "added: ") + name_of(kind, value))
+    if window_open():
         ask_engine({"op": "attention"})            # (the window asks for you: its workspace lit on the bar)
-        return 0
-    cmd = ["kawa-term", "--app", "kawa-torrents", "Torrents", os.path.realpath(sys.argv[0]), *args]
-    os.execvp(cmd[0], cmd)
-    return 1
+    return 0
+
+
+def name_of(kind, value):
+    """A link's name as a notice says it, before the engine knows more: a magnet's dn, a file's or a link's name."""
+    if kind == "magnet":
+        return common.reading(common.magnet_name(value))
+    if kind == "url":
+        u = urllib.parse.urlsplit(value)
+        base = os.path.basename(u.path)
+        return common.reading(base[:-8]) if base.endswith(".torrent") and len(base) > 8 else u.netloc
+    base = os.path.basename(value)
+    return common.reading(base[:-8] if base.endswith(".torrent") else base)
 
 
 def magnet_of_file(path):

@@ -814,11 +814,7 @@ class App:
     def draw_offer(self, item, w, selected):
         o = item["offer"]
         where = "in the clipboard" if o["from"] == "clipboard" else "in ~/downloads"
-        value = "enter adds  x not now"
-        if w < 60:
-            value = "enter adds"
-        if w < 40:
-            value = ""
+        value = "enter adds it" if w >= 40 else ""
         name_w = w - 4 - (cells(value) + 2 if value else 0) - cells(where) - 2
         name = cut(o["name"], name_w)
         filler = w - 4 - cells(where) - 2 - cells(name) - (cells(value) + 2 if value else 0)
@@ -1354,14 +1350,17 @@ class App:
                 self.pane_focus = bool(self.selected_row() and self.files.get(self.cursor_id))
                 return
         o = self.selected_offer()
-        if o:
+        if o:                                      # (S206.2: Enter adds it, any other key leaves it and goes on)
             if k == "enter":
                 self.take_offer(o)
                 return
-            if k in ("x", "delete", "backspace"):
-                self.version += 1
-                self.offers.remove(o)
-                self.declined.add(o["value"])
+            self.version += 1
+            self.offers.remove(o)
+            self.declined.add(o["value"])
+            self.items = self.list_items()
+            ids = [it["id"] for it in self.items if "id" in it]
+            self.cursor_id = ids[0] if ids else None   # (what stood under it takes its place)
+            if k in ("j", "down", "k", "up", "g", "home", "l", "space", "x", "delete", "backspace", "esc"):
                 return
         if self.key_common(k):
             return

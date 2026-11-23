@@ -4,8 +4,9 @@
   kawa-torrents                the window (the launcher's Torrents); where it is open, the torrent
                                given is added to it. A magnet link or a .torrent file opened anywhere
                                (the browser, yazi) comes here:
-  kawa-torrents --open [LINK]  from the launcher and xdg-open: a window opened for it, or, when one is
-                               open, LINK added there with a notice saying so
+  kawa-torrents --open [LINK]  from the launcher and xdg-open: LINK added where you are, one notice
+                               saying so, no window opened for it (an open one asks for you); no LINK:
+                               the window
   kawa-torrents add LINK…      added, no window; each said on a line
   kawa-torrents magnet [FILE]  a .torrent file's magnet link, on the terminal and the clipboard
   kawa-torrents tend           Prowlarr's sites that fail for good rested, those back switched on
