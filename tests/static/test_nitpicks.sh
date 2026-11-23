@@ -52,4 +52,8 @@ for b in S203:4 S204:3 S205:6 S206:6 S207:7 S208:5 S209:5; do
 done
 [[ -z $miss ]] && _ok || _no "missing rows: $miss"
 
+case_ "no done_looks_like asks for an ellipsis (O9, O25: text is cut at a word or fitted, never marked with one)"
+bad=$(awk -F'\t' 'NR>1 && tolower($4) ~ /(without|unmarked|with|needs|shows)( an)? (ellipsis|truncation)/ && tolower($4) !~ /(no|not|never|or) .*ellipsis|or ending in an ellipsis/ {print $1}' "$f" | head -5 | tr '\n' ' ')
+[[ -z $bad ]] && _ok || _no "rows that ask for an ellipsis: $bad"
+
 done_
