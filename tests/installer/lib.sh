@@ -134,7 +134,7 @@ usr_farm() {
   mkdir -p "$b" "$s"
   (cd /usr/bin && find . -mindepth 1 -maxdepth 1 -printf "$W/.usr/bin/%f\\0") | xargs -0 ln -s -t "$b"
   (cd /usr/share && find . -mindepth 1 -maxdepth 1 ! -name icons ! -name vulkan ! -name applications ! -name locale ! -name plymouth -printf "$W/.usr/share/%f\\0") | xargs -0 ln -s -t "$s"
-  for n in vi vim view vimdiff nano emacs flatpak snap nvim agreety greetd gnome-shell steam gamescope; do rm -f "$b/$n"; done
+  for n in vi vim view vimdiff nano emacs flatpak snap nvim agreety greetd gnome-shell steam gamescope firefox; do rm -f "$b/$n"; done
   mkdir -p "$s/icons" "$s/applications" "$s/vulkan/icd.d" "$s/locale"
   for n in /usr/share/locale/*; do [[ $n == */fk ]] || ln -s "$W/.usr$n" "$s/locale/${n##*/}"; done   # (fk: the lock screen's, setup's own)
   mkdir -p "$s/plymouth/themes"   # (sumi: the boot splash, theme.sh's own — a machine that ran it has one)

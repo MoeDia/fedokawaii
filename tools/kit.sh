@@ -117,7 +117,7 @@ fi
 # (the launcher's entries as the session has them — the theme's overrides hide Foot, Foot Server
 # and the rest: without them the kit's launcher listed what the live one never shows)
 [[ -d $HOME/.local/share/applications ]] && cp -a "$HOME/.local/share/applications" "$h/.local/share/"
-# (the GTK themes and the browser's folder as installed: Helium's frame and new tab)
+# (the GTK themes as installed: GTK 3 programs and the portal's dialogs paint from them)
 [[ -d $HOME/.local/share/themes ]] && cp -a "$HOME/.local/share/themes" "$h/.local/share/"
 # nvim's plugins, linked (702 MB: no copy in /tmp's memory): read, never written — lazy.nvim's
 # checker is off and every plugin is there, so nothing installs; its state and shada go to the
@@ -143,7 +143,7 @@ if ((repo_art)); then
   # (foot.ini: the repository's, whole — theme.sh installs it as it is: its colours, a text screen's band and
   # inks, and its settings, selection-target=both since 6 Nov)
   cp "$repo/configs/home/.config/foot/foot.ini" "$h/.config/foot/foot.ini" || exit 2
-  # (the GTK themes, which Helium's GTK mode paints its frame from, and the browser's own folder: its new tab)
+  # (the GTK themes, which GTK 3 programs and the portal's dialogs paint from)
   rm -rf "$h/.local/share/themes"
   mkdir -p "$h/.local/share/fedokawaii"
   cp -a "$repo/configs/home/.local/share/themes" "$h/.local/share/"
@@ -166,6 +166,19 @@ open(sys.argv[2], "w").write(re.sub(r"# >>> colours.*?# <<< colours", lambda _: 
     "$themes/.config/foot/foot.ini" "$h/.config/foot/foot.ini" || exit 2
 fi
 ln -sfn "themes/$theme" "$h/.config/fedokawaii/current"
+# (the browser's profile as theme.sh links it: Firefox's own install profile under ~/.config/mozilla (no
+# ~/.mozilla in the kit), the palette's userChrome.css — the repository's with --repo-art — and the switch
+# that lets Firefox read it; the install's id from the session's profiles.ini, read, never written)
+fxi=$(grep -ho '^\[Install[0-9A-F]*\]' "$HOME/.mozilla/firefox/profiles.ini" "$HOME/.config/mozilla/firefox/profiles.ini" 2>/dev/null | head -1)
+if [[ -n $fxi ]]; then
+  fx=$h/.config/mozilla/firefox
+  mkdir -p "$fx/kit.default-release/chrome" "$h/.config/fedokawaii/firefox"
+  printf '%s\nDefault=kit.default-release\nLocked=1\n\n[Profile0]\nName=default-release\nIsRelative=1\nPath=kit.default-release\nDefault=1\n\n[General]\nStartWithLastProfile=1\nVersion=2\n' "$fxi" >"$fx/profiles.ini"
+  printf '[%s]\nDefault=kit.default-release\nLocked=1\n' "${fxi:8:-1}" >"$fx/installs.ini"
+  ((repo_art)) && cp "$repo/configs/home/.config/fedokawaii/firefox/userChrome.css" "$h/.config/fedokawaii/firefox/"
+  ln -sfn "$h/.config/fedokawaii/firefox/userChrome.css" "$fx/kit.default-release/chrome/userChrome.css"
+  echo 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' >"$fx/kit.default-release/user.js"
+fi
 for e in "${edits[@]}"; do
   f=${e%%:*} x=${e#*:}
   t=$h/.config/$f; [[ $f == .bashrc ]] && t=$h/.bashrc
@@ -205,6 +218,10 @@ export HOME=$h XDG_CONFIG_HOME=$h/.config XDG_CACHE_HOME=$h/.cache XDG_STATE_HOM
 export XDG_DATA_HOME=$h/.local/share FONTCONFIG_FILE=$K/fonts.conf PATH=${bin:+$bin:}$h/.local/bin:/usr/local/bin:/usr/bin:/bin
 export XDG_CURRENT_DESKTOP=wlroots XDG_SESSION_TYPE=wayland
 cd "\$HOME"
+# (the kit's theme to GTK and the browser as kawa-theme tells them: the scheme and the GTK theme, in the
+# kit's copy of dconf — without it every GTK window and Firefox's frame followed the session's mode)
+gsettings set org.gnome.desktop.interface color-scheme prefer-$theme
+gsettings set org.gnome.desktop.interface gtk-theme Fedokawaii$([[ $theme == dark ]] && echo -dark)
 kawa-dwlstatus <&0 >/dev/null 2>&1 &
 # (the theme's own ground under everything, as its plain wallpaper is before the pack: a light
 # surface's dark hairline shows against paper, not lost in the sumi of dwl's root)

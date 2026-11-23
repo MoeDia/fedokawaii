@@ -1,0 +1,11 @@
+#!/bin/bash
+# firefox — Fedora's Firefox 160 as setup meets it: --version; any other start (theme.sh's first one, with
+# no window) makes the install's own profile, under ~/.mozilla/firefox while that folder exists, else
+# ~/.config/mozilla/firefox (Firefox 147+), and names it in profiles.ini's [Install…] section
+. /usr/local/bin/_lib.sh
+fkh_log "$@"
+[[ ${1:-} == --version ]] && { echo "Mozilla Firefox 160.0"; exit 0; }
+d=$HOME/.mozilla/firefox; [[ -d $d ]] || d=$HOME/.config/mozilla/firefox
+grep -qs '^\[Install' "$d/profiles.ini" && exit 0
+mkdir -p "$d/zz9.default-release"
+printf '[Install11457493C5A56847]\nDefault=zz9.default-release\nLocked=1\n\n[Profile0]\nName=default-release\nIsRelative=1\nPath=zz9.default-release\n' >"$d/profiles.ini"

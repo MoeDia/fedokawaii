@@ -194,6 +194,29 @@ theme --check; lacks "$OUT" "org.mozilla.firefox.desktop" "in sync once made"
 rm -f "$u/org.mozilla.firefox.desktop"
 theme --check; has "$OUT" "org.mozilla.firefox.desktop" "a missing copy is drift"
 
+case_ "Firefox's colours go into the profile Firefox opens (its install's Default=), never a profile beside it; with none, Firefox makes it first (~/.config/mozilla while ~/.mozilla is absent)"
+back plain
+fx=$W$H/.mozilla/firefox; fxc=/home/fkuser/.config/fedokawaii/firefox/userChrome.css
+mkdir -p "$fx/kawa/chrome" "$fx/ab12.default-release"
+printf '[Profile0]\nName=kawa\nIsRelative=1\nPath=kawa\nDefault=1\n\n[Install11457493C5A56847]\nDefault=ab12.default-release\nLocked=1\n\n[Profile1]\nName=default-release\nIsRelative=1\nPath=ab12.default-release\n' >"$fx/profiles.ini"
+fk_perms
+theme; eq "$RC" 0
+eq "$(readlink "$fx/ab12.default-release/chrome/userChrome.css")" "$fxc" "the opened profile links the palette's colours"
+grep -qxF 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' "$fx/ab12.default-release/user.js" && _ok || _no "the stylesheet switch is not in the opened profile's user.js"
+[[ ! -e $fx/kawa/chrome/userChrome.css ]] && _ok || _no "a profile Firefox never opens got the colours"
+theme --check; lacks "$OUT" "userChrome.css" "in sync once linked"
+rm -f "$fx/ab12.default-release/chrome/userChrome.css"
+theme --check; has "$OUT" "ab12.default-release/chrome/userChrome.css (Firefox's colours)" "a missing link is drift"
+back plain
+rm -rf "$fx" "$W$H/.config/mozilla"; : >"$FKH/calls.log"   # (stubs/firefox: Firefox 160's first start)
+theme --check; has "$OUT" "Firefox's profile (not made: its colours wait for it)"
+theme; eq "$RC" 0
+has "$(cat "$FKH/calls.log")" "fkuser[firefox] --headless --no-remote --screenshot"
+eq "$(readlink "$W$H/.config/mozilla/firefox/zz9.default-release/chrome/userChrome.css")" "$fxc" "Firefox's own first profile, in ~/.config/mozilla, links the colours"
+[[ ! -e $fx ]] && _ok || _no "the theme made ~/.mozilla/firefox (Firefox would keep its old layout)"
+eq "$(fk stat -c %U /home/fkuser/.config/mozilla/firefox/zz9.default-release/chrome)" fkuser "the profile's chrome folder is yours"
+theme --check; lacks "$OUT" "Firefox's" "in sync after"
+
 case_ "the key that shows the hidden boot menu (and its snapshots): verify fails when 12_menu_auto_hide is gone or GRUB_TIMEOUT_STYLE is set"
 fkrun bash "$TK/verify.sh"; has "$OUT" "✔  Shift (Esc/F8) at power-on shows the boot menu"; has "$OUT" "✔  nothing takes that key away"
 cp "$W/etc/default/grub" "$TMP/grub.keep"; echo 'GRUB_TIMEOUT_STYLE=hidden' >>"$W/etc/default/grub"

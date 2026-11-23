@@ -810,25 +810,34 @@ if [[ -r $BROWSER_SYS_DESKTOP ]]; then
 fi
 # ── 4b. Firefox's colours (S183) ───────────────────────────────────────────────
 # Firefox keeps its own layout and font; its colours come from firefox/userChrome.css (built from the
-# palette, both modes in one file: the system's color-scheme picks, as kawa-theme sets it). The profile
-# is ~/.mozilla/firefox/kawa, made here when there is no profiles.ini; with one, its first profile is used.
-FX_DIR=$TARGET_HOME/.mozilla/firefox
+# palette, both modes in one file: the system's color-scheme picks, as kawa-theme sets it), linked into
+# the profile Firefox opens: its install's own (profiles.ini's [Install…] Default=, which Firefox makes
+# and keeps for itself; a profile beside it is never opened), under ~/.mozilla/firefox while that folder
+# exists, else ~/.config/mozilla/firefox (Firefox 147+, bugzilla.mozilla.org/259356 comment 228, read
+# 23 Nov 2026). With no profile yet Firefox makes it: one start with no window, then the link.
 FX_SRC=$TARGET_HOME/.config/fedokawaii/firefox/userChrome.css
+FX_DIR=$TARGET_HOME/.mozilla/firefox
+[[ -d $FX_DIR ]] || FX_DIR=$TARGET_HOME/.config/mozilla/firefox
+fx_profile() {   # the folder of the profile Firefox opens, or nothing
+  local p=
+  [[ -f $FX_DIR/profiles.ini ]] && p=$(sed -n '/^\[Install/,/^$/{/^Default=/{s///p;q}}' "$FX_DIR/profiles.ini")
+  if [[ -n $p && -d $FX_DIR/$p ]]; then printf '%s' "$p"; fi
+}
 TOTAL=$((TOTAL + 1))
-FX_LOCK=$(sed -n '/^\[Install/,/^$/{s/^Default=//p;q}' "$FX_DIR/profiles.ini" 2>/dev/null) || FX_LOCK=
-# no profiles.ini, or an install lock on a profile folder that is gone ("profile cannot be loaded"): make it again
-if { [[ ! -f $FX_DIR/profiles.ini ]] || { [[ -n $FX_LOCK && ! -d $FX_DIR/$FX_LOCK ]]; }; } && ! ((CHECK)); then
-  U mkdir -p "$FX_DIR/kawa/chrome"
-  printf '[Profile0]\nName=kawa\nIsRelative=1\nPath=kawa\nDefault=1\n\n[General]\nStartWithLastProfile=1\nVersion=2\n' \
-    | U tee "$FX_DIR/profiles.ini.new" >/dev/null && U mv -f "$FX_DIR/profiles.ini.new" "$FX_DIR/profiles.ini"
-  CHANGED+=("$FX_DIR/profiles.ini (the profile kawa)")
+FX_PROFILE=$(fx_profile)
+if [[ -z $FX_PROFILE ]] && command -v firefox >/dev/null && ! ((CHECK)); then
+  FX_SHOT=$(mktemp -u /tmp/fedokawaii-fx.XXXXXX.png)
+  U timeout 60 firefox --headless --no-remote --screenshot "$FX_SHOT" about:blank >>"$LOG_FILE" 2>&1 || true
+  rm -f "$FX_SHOT"
+  FX_DIR=$TARGET_HOME/.mozilla/firefox; [[ -d $FX_DIR ]] || FX_DIR=$TARGET_HOME/.config/mozilla/firefox
+  FX_PROFILE=$(fx_profile)
+  [[ -n $FX_PROFILE ]] && CHANGED+=("$FX_DIR/$FX_PROFILE (Firefox's profile, made by Firefox)")
 fi
-FX_PROFILE=$(sed -n '/^Path=/{s/^Path=//p;q}' "$FX_DIR/profiles.ini" 2>/dev/null)
 if [[ -n $FX_PROFILE ]]; then
-  U mkdir -p "$FX_DIR/$FX_PROFILE/chrome"
   if [[ $(readlink "$FX_DIR/$FX_PROFILE/chrome/userChrome.css" 2>/dev/null) != "$FX_SRC" ]]; then
     if ((CHECK)); then DRIFT+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css (Firefox's colours)")
-    else U ln -sfn "$FX_SRC" "$FX_DIR/$FX_PROFILE/chrome/userChrome.css"; CHANGED+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css → the palette")
+    else U mkdir -p "$FX_DIR/$FX_PROFILE/chrome"; U ln -sfn "$FX_SRC" "$FX_DIR/$FX_PROFILE/chrome/userChrome.css"
+      CHANGED+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css → the palette")
     fi
   fi
   FX_USER='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
@@ -837,6 +846,8 @@ if [[ -n $FX_PROFILE ]]; then
     else printf '%s\n' "$FX_USER" | U tee -a "$FX_DIR/$FX_PROFILE/user.js" >/dev/null; CHANGED+=("$FX_DIR/$FX_PROFILE/user.js")
     fi
   fi
+elif ((CHECK)) && command -v firefox >/dev/null; then
+  DRIFT+=("Firefox's profile (not made: its colours wait for it)")
 fi
 retire .local/share/applications/helium.desktop 'Helium'
 retire .local/bin/brave-origin 'Brave Origin'
