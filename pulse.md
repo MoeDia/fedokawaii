@@ -57,7 +57,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 18:55 Dubai
+# Round 29 pulse, Mon 23 Nov 19:00 Dubai
 
 Plan: 122 done, 3 now, 1 running, 48 todo
 
@@ -216,6 +216,8 @@ Plan: 122 done, 3 now, 1 running, 48 todo
 ## Last commits
 
 ```
+df441fa6 Mon 18:59 r29 B: B3 m05e (O5, F07, F09/F11 torrents): the torrents window one accent, the cursor's row: no tab underline, signs muted, ✘ and just-finished strong, meters strong on edge2 (no gold), trace and pieces muted; books' meter no gold; test first (one_accent over list, results, details: failed on the old code), test_torrents 45/0, test_books 194/0; before/after both themes r29/b3/m05e; ROUGH lines dropped. B3 F21/F10: calendar and weather menus lower case, no Saturday indigo or Sunday red (test_calendar 98/0, test_weather 249/0)
+47e89d8d Mon 18:57 r29 A: A4 S206.4: login -> desktop (§11): kawa-greet keeps its last picture (the walk's end, the window drawn into an RGB24 picture) in /run/kawa-login and hands the session KAWA_LOGIN_PICTURE (greetd start_session env, man 7 greetd-ipc); dwl lays it over everything from its first frame and rolls it up off the desktop on the lock's rod (nagare, anim_unlock_ms 600) once the bar maps, 5 s guard, deletes the file once read (headless: the real picture, 99 steps 597.8 ms 0 skipped). The login's wrong password = the lock's shake 6 -5 4 -3 2 -1 0 every 40 ms, hearts gone with the last step (no scatter, no fade; measured +6 -5 +4 -3 +2 -1 then gone); found and fixed: the hearts were drawn blurred (cairo's default filter at 4x) and the shake's row was never redrawn; test_greeter's 3 stale LK-2 twin pins re-pinned to LOCK4 (110/0). tools/motion-exact.sh/.py rebuilt for §11: stepped clock headless, every frame's edge vs the formula (roll 30 frames, slide 35 frames: 0 px off). test_dwl_anim 197/0; inventory's dwl line without 'dissolve'
 3a71b190 Mon 18:43 r29 C: A? C1: O6 audit closure, 120 rows re-classified with evidence
 a9043160 Mon 18:36 r29 A: A4 S206.4: kawa-learn's lesson opening on §11's unroll: de 1-(1-p)^3 over 180 ms (was a spring over 300), whole rows behind the rod until the page is whole (the rod no longer gone for the last 30 %); pty proof: the rod's row 3+round(34*de) at each ~7 ms frame, page whole at 143 ms; test_learn 126/0 and 265/0
 dfa96d33 Mon 18:32 r29 C: O24 the report's sed|cmp Broken pipe (BAK-05, UPK-01); O25 nitpicks ellipsis wording + test
@@ -229,8 +231,6 @@ abe174cc Mon 18:24 r29 B: B1: sheets.sh flags shots that drew nothing (O21), tim
 842f54c2 Mon 18:03 r29 B: B1: sheets.sh follows the solid desk-colour wallpaper (S206.1); +3 states; row note
 696f6213 Mon 18:01 r29 C: n01 checked by an independent Opus reader (Fable limit reached 16:41, O18): 146 more rows replaced by a later steer (lock designs S154/S185, logo S157/S159, one-line prompt S155, bar S154), 3 reopened, 27 done checks corrected, S175.4b added; test_nitpicks covers S203-S209 (10/0). CLAUDE.md: the kept logo and prompt as the tree has them, S174's deadline marked expired
 3746d7f7 Mon 17:59 r29 C: t08 red tests green (O7): git stand-in reads -c/-C in either order and lists files (test_toolkit_move 52/0, was 36/16); umu stand-in makes its runtime (test_setup_wait 72/0, was 70/2); asobi popup 40x7, odd height, its third row was cut off at 40x6 (test_term_float 116/0; shots ~/.local/share/r29/t08-asobi, both themes); verify: timeout 20 on firefox --version, Firefox cases good/broken/no uBlock/hangs/themed launcher entry, xdg-mime and dnf stand-ins on Firefox (test_verify 205/0); installer area 31/32 + test_report 129/0 alone
-72295adb Mon 17:55 r29 B: B1: sheets.sh +8 states (config-down, power-up, files-choose-down, git-down, nvim-insert, chess-moves, torrents find-empty/down-up); row note
-ab962840 Mon 17:47 r29 B: B1: sheets.sh +15 states (hover/selection/empty/error of menus, launcher, quick, apps, system); row note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
