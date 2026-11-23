@@ -269,7 +269,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   pixel in to under the right hairline, the second, lighter, a pixel further right — and one
   column, lighter, right of the right hairline from its second row down. The hairline's ink: dark — `text` at 50 %; light — `strong` at 84 %; the shadow's: dark —
   Black at 67 % then 31 %; light — umber at 43 % then 19 % (`KAMI` in `tools/wada-palette.py`).
-  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). Windows carry them too (dwl: four 12 px scene buffers over the hairline, the brass read from dwl.colors, composed once per theme; the pointer goes through them; a dissolve and a closing ghost take them along). Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them). Bar tiles carry a 6 px variant (`KANAGU_T` in tools/build-themes.py: arms of 5 on the hairline, a rivet pixel in the crook, the corner pixel clear), drawn into `kami-tile/red/red-lit.png` (16 wide; the picture sliced 9 7 8 6, laid 1 : 1 by `border-image-width`, the paper only in its first column, the background paints the rest).
+  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). Windows carry them too (dwl: four 12 px scene buffers over the hairline, the brass read from dwl.colors, composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11). Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them). Bar tiles carry a 6 px variant (`KANAGU_T` in tools/build-themes.py: arms of 5 on the hairline, a rivet pixel in the crook, the corner pixel clear), drawn into `kami-tile/red/red-lit.png` (16 wide; the picture sliced 9 7 8 6, laid 1 : 1 by `border-image-width`, the paper only in its first column, the background paints the rest).
   Never rounded, never a second frame inside (no inner rule, no bevel). On panels, notices and windows the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py; windows since S114.7: seen through, a window's hairline took the wallpaper's tone under it and no two were alike — dark `80735b`, light `343a35`): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line. One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh). Designed inner lines are not doubles: the power dialog's 2 px silk (the scroll's mount), the critical notice's 3 px bar.
 - **Panel**: `ground` at the terminals' see-through (kawa-glass, the owner's transparency: what
   lies under it — the wallpaper, a window and its words — shows faintly, at 4 %; everything the
@@ -446,8 +446,8 @@ content, inside its margin of one cell:
 - **Meter** (a quantity in a row: Super+R's reading, a torrent's progress): ten segments, a cell each
   (Sumi Icons' `read` and `read-off`, 6 × 10 on the cell's 8 px pitch — the panel's meter in
   characters) — done solid in `accent_text` (`muted` once complete), to do hollow in `edge2`; the
-  segment part-way (`read-1` … `read-7`) keeps `read-off`'s frame and comes in by the Bayer matrix of
-  every dissolve (§11), a seventh more with each; the cursor's row strips the inks, the shapes still
+  segment part-way (`read-1` … `read-7`) keeps `read-off`'s frame and fills by a 4 × 4 Bayer
+  matrix, a seventh more with each; the cursor's row strips the inks, the shapes still
   say it. Nothing yet: no meter at all.
 - **Torrents** (`kawa-torrents`, its two tabs): the list in parts (downloading, paused, finished: a
   heading each, how many and how much at the end of its rule; at the tabs' right end what comes and goes,
@@ -612,8 +612,7 @@ content, inside its margin of one cell:
   steps as blocks. Passed: the stamp (§11) — the mood's seal in `accent`, 56 × 56 in one ink, its halves mirrored
   (`docs/lessons/seals.txt`: the kabuto, the lotus over water; a sixel, so the theme's words reach it through foot's mode
   2031), in the ring's place under the last words. A stamp is never taken off: the record is only added to. A lesson
-  opening unrolls in the window (§11): its rows come from the top behind a rod (`▂` in `select`, a row wide, in the
-  characters' grain), any key ending it at once. Nothing asks the mouse of a page (the terminal's selection stays yours;
+  opening unrolls in the window (§11). Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
 - **The prompt** (the design he approved, S155 and S166, 16 Nov 2026): one line on the terminal's own ground,
   nothing above it: `fedokawaii main $ git status`. The folder's own name (`~` at home, `/` at the root) in `muted`
@@ -678,7 +677,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   three steps from the mood's ground); no clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
   a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one flower in it
   (5 × 5 drawn 2×, the accent, 20 px apart, the row centred; past 14 it stops growing); empty, a 2 × 14 accent bar
-  blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes three times (6 px, 240 ms) and the flowers clear.
+  blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes and the flowers clear (§11).
   The right one: the scene rolls up off the desktop (§11). Nothing fades. What PAM says is one line of words low on
   the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into
@@ -708,50 +707,87 @@ reference, stays in the repository and has no PDF.
 
 ## 11. Motion
 
-Fluid like water, calm, Japanese, with movement in it: **springs** where a thing flows (tiled windows making room), never a bezier; the picked motions below are
-game-like, whole pixels. A window **pixelates in**, a workspace **moves** like a dungeon's
-next room, a menu **unrolls** like a hanging scroll, a quiet thing **dissolves** (an ordered dither at the wallpapers'
-3 px pixel), a choice is **stamped**. Each kind means one thing: a mosaic is a window arriving, the strip is a place left for
-another, a scroll is something opened and put away, a dissolve is a message passing.
+One family, new for S206 (the owner, 23 Nov 2026: "all animations fresh, brand new, nothing at all from the old ones,
+smooth, complementing each other"), written before it is built (plan row A2 rebuilds dwl, kawa-lockmod and the
+greeter to it; until A2 is verified the running desktop still shows the motions this section replaced). Calm, Japanese,
+whole pixels, nothing fades. Five moves, each meaning one thing:
 
-**Alive by a rule:** a new thing that stays alive on the screen for a long time (a flame, a creature, a screensaver's life) is a small
-state stepped by a small rule, not a long drawn loop: it costs little and never repeats the same way. The motions below answer one event and stay as they are.
+- **the unroll**: something opened (a menu, a panel, a notice, a dialog, a window); **its roll-up**, the same
+  move back the other way: that thing put away;
+- **the slide**: a place left for another (a workspace; tiled windows making room);
+- **the roll**: the desk covered and uncovered (the lock, the screensaver, the login);
+- **the circle**: the light changing (a theme switch, a new ground).
 
-| what | how | ms |
-|---|---|---|
-| a window opens | slides in from the right edge: the workspace move's family, one speed, a dead stop, whole cells of the wallpaper, clipped to the screen, no fade | 200 |
-| a window closes | slides out to the right edge the same way, from where it stood | 200 |
-| a workspace move (heya) | a dungeon's next room: both workspaces on one strip, wall to wall, the screen long: to a higher one the strip moves left, to a lower one right; one speed, in whole cells of the wallpapers, stopping dead; no rail, no wave; a switch during a move lays the next workspace beyond the last of the front one's windows and goes on from where each stands, at the strip's speed; the bar's stamp lifts and stamps down on the new numeral; the wallpaper stays | 360 |
-| tiled windows making room | flow to their new places on a spring, no overshoot | 300 |
-| a menu, panel or popup, a warm window (Super+N, V), a floating terminal (Super+R, W …) shown · put away | a hanging scroll (omori): two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges, closed the rods lie one on the other; unrolling, the top rod stays and the other falls like a weight, bounces twice; rolls up into its top edge, pulled up gathering speed; a menu (kawa-panel) keeps its rods and silk, full, for as long as it is open (mounted; a dialog, kawa-dialog, has its own rods); the rods and silk at full strength throughout, never faded (S162) | 200 · 130 |
-| a notice | unrolls from its top edge and rolls back up, as a menu (v9-spec 8: one motion, the scroll; S162: nothing fades) | 200 · 130 |
-| the level display | at once with the key; gone at once | 0 · 0 |
-| the lock comes | its scroll comes down over the desktop: a lacquer rod 12 rows thick (`3f0b00`, `96493f` × 2, `7f2622` × 4, `742924` × 2, `4a1713` × 2, `200e0c`; a gold block 8 × 10, `e2b540`, at each end) travels from over the screen's top to under its foot, the scene unrolled above it, the desktop still there below; the picture never moves, scales or fades; smoothstep (dwl's `lockroll`) | 900 |
-| a key · a delete | a star lit with its cross, or a bird · the last one gone | 300 · 0 |
-| a wrong password | the stars (birds) fall off the foot, ease in; the lantern (sun) 6 px left, 6 px right, 80 ms each | 400 |
-| the lock goes (the right password) | they gather into the flame (the sun), the flame fills its box, then the scroll rolls up: the rod rises from the foot to over the top, the desktop under it | 500 · 200 · 900 |
-| login → desktop | the scene dissolves into the desktop; the bar's tiles stamp in from left to right, 30 ms apart | 900 |
-| a theme switch · a new wallpaper | the iris (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): the new theme grows from the sun's and moon's place (art pixel 226, 62 — the same in both wallpapers) in a circle, its edge hard and stepped on the wallpapers' pixel grid, smootherstep, nothing fading; the pointer's picture changes the moment the circle reaches it | 700 |
-| the screensaver comes | as the lock: the same scroll, drawn by itself | 900 |
-| the screensaver leaves | no lock under it: the lock's scroll, rolled up off the desktop; over the lock (the same picture, awake): at once | 900 |
-| a screen back (switched on at its button, or woken after it dropped off the cable asleep) | its first picture is the whole desktop: black (the monitor is finding the signal) until its wallpaper and its bar are back and done drawing — 100 ms without a new frame of theirs — never seen being built | 1000 at most |
-| a stamp (the workspace seal, a lesson stamped) | down: the seal 1 px larger all round in `accent_hi`; then as it was, in `accent` | 60 |
-| icons that move (§13) | their frames in a loop, only while the state holds | 6–8 a second |
+Everything else changes at once: a selection, the focus and its hairline, a hover, the level display, a key in the
+lock, the bar's workspace seal. **Alive by a rule** stays apart from the family: a thing that stays alive on the screen
+for a long time (a flame, a creature, the screensaver's life, the icons that move, §13) is a small state stepped by a
+small rule, not a long drawn loop: it costs little and never repeats the same way.
 
-- Every frame is drawn at every refresh of the screen (144 a second here) for the moment it
-  reaches the glass (the last frame's presentation time and the refresh), so each step is
-  exactly a refresh apart. Movement is in whole pixels; a dissolve's threshold follows a smoothstep
-  (no pop at either end).
-- No hard edge sweeps across the screen without an object drawn on it — a moving cut reads as a tear: an
-  unrolling scroll's edge is its rod, a moving workspace's its rail.
-- Nothing holds input (§6). Only what changed is drawn again each frame.
-- The dissolve is a threshold against a 4 × 4 Bayer matrix in 3 px blocks, done in the private
-  wlroots' GLES2 texture shader (a flag on the scene node), so any window, panel or layer can
-  dissolve at no cost.
+**Two curves, p the share of the duration gone (0 … 1):**
+
+| curve | formula | for | why |
+|---|---|---|---|
+| **de** (出, coming out) | 1 − (1 − p)³ | the things on the desk: the unroll, the roll-up, the slide | it answers in the first refresh (11 % of the way at 144 Hz in 180 ms) and settles softly; nothing waits for its own start |
+| **nagare** (流れ, the stream) | p³ (6p² − 15p + 10) | the whole screen covered or changed: the roll, the circle | gentle at both ends, so a whole screen never lurches into motion or stops with a jolt |
+
+No springs, no overshoot, no bounce, no linear moves; a roll-up is the unroll's path played the other way with de
+again (it leaves at once and comes to rest in its top edge), never de reversed in time.
+
+| move | what | curve | ms (refreshes at 144 Hz) |
+|---|---|---|---|
+| a menu, panel, popup, notice or dialog shown | **unrolls** from its top edge: two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges; closed, the rods lie one on the other; the top rod stays, the other travels down carrying the paper's edge; the picture never moves or scales, it is uncovered | de | 180 (26) |
+| …put away | **rolls up**: the lower rod travels back up into the top one, then both are gone | de | 140 (21) |
+| a menu (kawa-panel) open | keeps its rods and silk, full, for as long as it is open (mounted); a dialog (kawa-dialog) and a notice show theirs only while they move | — | — |
+| the desktop's own floating windows (kawa-term --float: Super+R, W …; the warm windows Super+N, V) shown · put away | as a menu: they are scrolls, with rods | de | 180 · 140 |
+| an app's window opens | **unrolls** in its place from its top edge: its own frame (§12: hairline, kanagu, shadow) is the edge, its foot travelling down; closed, the frame is its two edges one on the other (the kanagu's 24 px); the picture uncovered, never scaled | de | 180 (26) |
+| an app's window closes | **rolls up** into its top edge the same way, its last picture kept until it is gone | de | 140 (21) |
+| tiled windows making room (a window opening or closing beside them, a layout change) | **slide** to their new places and sizes, starting with the event that caused it, so they land with the new window | de | 180 (26) |
+| notices making room (one put away above them) | slide up to their new place | de | 180 (26) |
+| a workspace move (Super+1 … 3) | **slides**: the next workspace lies a screen's width beyond the last one, to a higher one on the right; every window of both moves as one body, by the same pixels in each refresh, each with its frame; the ground and the bar stay; a window on both stays; the bar's seal on the new numeral at once | de | 260 (38) |
+| the lock comes | **rolls down** over the desktop: a lacquer rod 12 rows thick (`3f0b00`, `96493f` × 2, `7f2622` × 4, `742924` × 2, `4a1713` × 2, `200e0c`; a gold block 8 × 10, `e2b540`, at each end) travels from over the screen's top to under its foot, the lock unrolled above it, the desktop still there below; the lock's picture never moves or scales | nagare | 720 (104) |
+| the lock goes (the right password) | **rolls up**: the rod rises from under the foot to over the top, the desktop under it | nagare | 600 (87) |
+| a wrong password | the box and its flowers shake: 6, −5, 4, −3, 2, −1, 0 px right of its place, a step at the first refresh of each 40 ms; the flowers gone with the last step | steps | 280 |
+| the screensaver comes · leaves | as the lock: rolls down · rolls up (no lock under it); over the lock (the same ground, awake): at once | nagare | 720 · 600 |
+| login → desktop | the login's last picture **rolls up** off the desktop on the lock's rod; the bar is already there under it | nagare | 600 (87) |
+| a theme switch · a new ground | **the circle** (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): the new mood grows from the screen's centre (960, 540 at 1920 × 1080: the lock box's centre) until it covers the farthest corner; each pixel wholly old or new by its centre, its rim 2 px of the new mood's `accent`; the pointer's picture changes the moment the circle reaches it | nagare | 640 (93) |
+| a lesson's page opening (§7) | its rows come from the top behind a rod (`▂` in `select`, a row wide, in the characters' grain), whole rows; any key ends it at once | de | 180 |
+| a stamp (a lesson passed, §7) | down: the seal 1 px larger all round in `accent_hi`; then as it was, in `accent` | steps | 60 |
+| a screen back (switched on at its button, or woken after it dropped off the cable asleep) | not a move: black (the monitor finding the signal) until its ground and its bar are back and done drawing (100 ms without a new frame of theirs), never seen being built | — | 1000 at most |
+
+**How the durations fit:** a key's moves share one beat. Opening (180) is a little slower than putting away (140):
+something new is looked at, something dismissed is already forgotten. What makes room takes the opening's 180, so a
+new window and its neighbours arrive in the same refresh. The slide (260) carries a whole screen's width on the same
+curve. The scene's moves are slower and calm at both ends (the circle 640, the roll 720 down and 600 up), again
+coming quicker than going away.
+
+**The rules every move keeps:**
+
+- **The frame clock.** A move is stepped by the display's own refreshes, never by a timer. Its k-th frame (k = 1 at the
+  first refresh after the event) shows the curve at p = min(1, k · r / D), r the refresh interval, D the duration; a
+  refresh that is missed is skipped, never waited for (the move stays on time, it does not slow down). The last frame is
+  exactly at rest, at k = ⌈D / r⌉.
+- **Whole pixels.** Every edge, rod and window stands on a whole pixel: the start plus the distance × the curve,
+  rounded; a step never goes back past the one before it.
+- **An edge is an object.** No hard edge travels across the screen without something drawn on it: an unroll's edge is
+  its rod or the window's own frame, a sliding window carries its frame (the ground does not move), the lock's edge is
+  its rod, the circle's is its rim.
+- **A move met by another** goes on from where it stands, in this refresh, to the new place, with the full duration
+  of the new move (de starts at its fastest, so there is no stall); a scroll put away while still unrolling rolls up from
+  how far it is open, in that share of the 140.
+- **Nothing holds input** (§6): keys reach the new focus at the event, not at the move's end. Only what moved is drawn
+  again each refresh.
+- **Cheap.** An unroll, a roll-up, a slide and the roll only move and clip scene nodes and size the rods' rectangles:
+  nothing is composed into a buffer of its own, no shader runs for them. The circle is one quad over the cover.
+  A full-screen window (a game) opens, closes and changes workspace at once, and nothing moves on its screen; with
+  `animations` off in dwl, every move is at once.
+- **Proven frame by frame:** dwl's frame log through `tools/framestat.py --anim --strict` (exit 0: no refresh
+  dropped, no step skipped) for each move, 20 times on HDMI-A-1 at 144 Hz, with the build time per frame (p99 under 1 ms)
+  in `docs/performance.md`; `tools/motion-exact.py` compares every frame's edge with the formula above.
 - The lights in the case do not move (the card's logo cannot stay in step with the others, so
   no animation across devices): one steady red, a value per device so they look the same by eye, matched by the owner
   (`/etc/fedokawaii/rgb.conf`). They change on events only, a second's fade each way: the lock screen to about 30 % of
   how they look, screens off or a sleep to dark (a sleep at once), unlocked or awake back to full (`src/kawa-rgb`).
+  (Light in the case, not a picture on the screen: "nothing fades" is the screen's rule.)
 
 ## 12. Windows
 
