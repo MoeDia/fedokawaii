@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 10:40 Dubai
+# Round 29 pulse, Mon 23 Nov 10:45 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -24,7 +24,7 @@ Plan: 111 done, 1 now, 37 todo
 | terminal and prompt | 50 | 50 | 43 | 2 | 2 | 0 |
 | launcher and menus | 46 | 46 | 38 | 3 | 5 | 0 |
 | windows and compositor | 49 | 48 | 40 | 1 | 7 | 0 |
-| learning | 112 | 96 | 75 | 1 | 18 | 0 |
+| learning | 112 | 99 | 78 | 1 | 18 | 0 |
 | chess | 4 | 3 | 3 | 0 | 0 | 0 |
 | typing | 3 | 3 | 3 | 0 | 0 | 0 |
 | Helium and apps | 22 | 11 | 0 | 0 | 11 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 16 | 15 | 0 | 1 | 0 |
 | docs and figures | 17 | 6 | 6 | 0 | 0 | 0 |
 | other | 89 | 61 | 27 | 0 | 34 | 0 |
-| **all** | 689 | 560 | 374 | 26 | 141 | 0 |
+| **all** | 689 | 563 | 377 | 26 | 141 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+66b95dd7 Mon 10:43 r29: a03 audit rows s61e3 s73k s90b pass (test_learn 265/0)
 9cc0d6ff Mon 10:23 r29: a03 audit rows 384 423 pass, 420 N/A (learning tests)
 f74aa9a2 Mon 10:01 r29: a03 restore the TSV quoting of the last commit (rows s48b s48f s45a3 stay pass)
 233a63ec Mon 09:59 r29: a03 rows s48b s48f s45a3 pass by repo
@@ -167,7 +168,6 @@ aa193a08 Mon 08:59 r29: a03 five more audit rows (lf01 lf3 t03 N/A, dmon2a3 dmon
 3654110f Mon 07:17 r29: S199 5 more audit rows closed (process, doc in tree)
 72297a92 Mon 06:57 r29: S199 34 process audit rows closed N/A
 71f0343c Mon 06:39 r29: S199 8 installer audit rows closed by repo checks
-b80247c3 Mon 06:19 r29: S199 8 boot and perf audit rows closed (repo checks, 3 never-run to ROUGH)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
