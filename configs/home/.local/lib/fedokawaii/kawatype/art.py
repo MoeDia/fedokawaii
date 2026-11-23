@@ -219,11 +219,12 @@ class Fingers:
         self.slipped = set()   # (the keys that slipped in a run: framed in the accent)
         self.line = True       # (the dots drawn: a window too small for them has the board alone)
         self.fill = set()      # (fingers drawn filled, not asked for: a drumming, a wave)
+        self.hold = False      # (the board's room kept with the board off: a list's dots stay where they stand, B4 G3-03)
         self.quiet = quiet_ink(dark)
 
     @property
     def top_h(self):
-        return KEY_H if self.board else CAP_H
+        return KEY_H if self.board or self.hold else CAP_H
 
     @property
     def h(self):

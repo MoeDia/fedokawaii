@@ -96,6 +96,24 @@ for pair in ACCENT_TEXT:20 ACCENT:16 MUTED:21 FAINT:22 STRONG:23 STITCH:19; do
   has "$(cat "$REPO/configs/home/.config/fedokawaii/screen.sh")" "INK_${pair%:*}=\$'\\e[38;5;${pair#*:}m'"
 done
 
+case_ "B4 G3-03 (S91.1a \"no big drawn keyboard\", S92.4 the faint board off until asked): the course's lists keep the finger line at its place, alive, and draw the board over it only once Ctrl+B asked for it; the result keeps the board (what slipped is shown on it)"
+out=$(XDG_STATE_HOME=$TMP/b4s XDG_CONFIG_HOME=$TMP/b4c python3 -I - "$KW/.." <<'PY'
+import sys; sys.path.insert(0, sys.argv[1])
+from kawatype import app as A, art
+class T:
+    def write(self, *a): pass
+a = A.App(T(), {}); a.size = (192, 53, 10, 20)
+for board in (False, True):
+    a.store.progress['board'] = board
+    h = A.Home(a, 'course'); h.layout(); h.fingers.lit, h.fingers.heat = {}, {}; h.fingers.paint(h.pic, h.place.scale)
+    k = h.place.scale
+    top = sum(any(r) for r in h.pic.rows[:art.KEY_H * k])          # (the board's rows: ink on them)
+    dots = sum(any(r) for r in h.pic.rows[art.KEY_H * k:])         # (the finger line's)
+    print(board, h.fingers.board, top > 0, dots > 0)
+PY
+)
+eq "$out" "$(printf '%s\n' 'False False False True' 'True True True True')"
+has "$(sed -n '/^class Result/,/^def \|^class [A-Z]/p' "$KW/app.py")" "self.fingers.board = True" "the result: the board, what slipped on it"
 case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 4.5:1; the board off until asked, then kept"
 python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" "$TMP/fl" <<'PY2' >"$TMP/fl.out" 2>&1
 import sys

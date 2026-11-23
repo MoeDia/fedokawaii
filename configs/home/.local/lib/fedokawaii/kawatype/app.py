@@ -422,10 +422,12 @@ class Stage:
         self.key_rows = math.ceil(art.KEY_H * self.scale / self.ch)   # (the keyboard's alone: where the hands begin)
 
     def picture(self):
-        """the faint board and the finger line under it, painted, not yet sent → (Picture, Fingers); the line is
-        left off where the window has no room for it"""
+        """the finger line, and over it the faint board once Ctrl+B asked for it (S91.1a: no big drawn keyboard; S92.4:
+        off until asked, remembered; B4 G3-03), painted, not yet sent → (Picture, Fingers); the line is left off where the
+        window has no room for it, the board's room kept either way, so the dots never move"""
         k = self.scale
-        fingers = art.Fingers(self.app.dark, True)
+        fingers = art.Fingers(self.app.dark, self.app.store.progress['board'])
+        fingers.hold = True
         pic = canvas.Picture(art.KEY_W * k, (art.KEY_H + (art.LINE_H if self.with_line else 0)) * k, (self.cw, self.ch))
         fingers.line = self.with_line
         fingers.paint(pic, k)
@@ -1628,6 +1630,7 @@ class Result(Screen):
         self.pic = self.fingers = self.top_pic = self.bars = None
         if pl.scale:
             self.pic, self.fingers = pl.picture()
+            self.fingers.board = True             # (what slipped is shown on the board, asked for or not)
             for c in self.slow:
                 self.fingers.heat[keys.needs(c)[0][0]] = 'flame'
             # (what slipped: the worst three in vermilion, the others a step quieter)
