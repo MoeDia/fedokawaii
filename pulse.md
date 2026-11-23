@@ -4,6 +4,7 @@ O1 answered: r29-continue takes the model from the now row's model column (opus 
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
 O10: this file now exists.
 budget: Mon 23 Nov sonnet sitting 15:20-15:45: l00 done (plan rows for S203-S209 added, 2 malformed rows repaired), n01 skeleton docs/nitpicks.tsv 208 rows; O3 answered, O4 partly (skeleton, needs Opus pass). Not done: O5 O7 O8 t01 m05e.
+budget: S(15:55 sonnet) n01 partial — 115 owner quotes filled by script; 93 rows need an Opus pass; no O blocks answered this sitting.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -14,11 +15,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 15:30 Dubai
+# Round 29 pulse, Mon 23 Nov 15:35 Dubai
 
 Plan: 112 done, 1 now, 56 todo
 
-- **now** n01: docs/nitpicks.tsv from steer.md S1-S208, one row per owner request, columns of S207.1 (O4); Fable checks it against steer.md (S208.3) (S Mon 23 Nov (sonnet 15:4x): docs/nitpicks.tsv skeleton, 208 rows (one per steer block, auto-extracted words/surface/first bullet, all open). NOT yet a faithful list: words column often not the owner quote. Next: Opus pass per block (real owner words, done, proof), then Fable check vs steer.md (S208.3).)
+- **now** n01: docs/nitpicks.tsv from steer.md S1-S208, one row per owner request, columns of S207.1 (O4); Fable checks it against steer.md (S208.3) (S Mon 23 Nov (sonnet 15:4x): docs/nitpicks.tsv skeleton, 208 rows (one per steer block, auto-extracted words/surface/first bullet, all open). NOT yet a faithful list: words column often not the owner quote. Next: Opus pass per block (real owner words, done, proof), then Fable check vs steer.md (S208.3). S Mon 23 Nov 15:5x (sonnet): 115 of 208 rows now carry the owner's real quoted words (strict single-line quote extraction from steer.md); 93 rows without a quote in their first paragraph still hold the auto-extracted bullet. Next: Opus pass for those 93 + done/proof columns, then Fable check (S208.3).)
 
 ## Audit (r29-audit.tsv)
 
@@ -160,6 +161,7 @@ Plan: 112 done, 1 now, 56 todo
 ## Last commits
 
 ```
+067fbf08 Mon 15:33 r29: n01 nitpicks.tsv owner's words from steer.md quotes (115 of 208 rows)
 56bbc911 Mon 15:27 r29: l00 plan rows for S203-S209 (O3), n01 nitpicks.tsv skeleton and its test (O4)
 497289c5 Mon 15:12 r29: l00 lanes by plan model column, watch ends a finished sitting (O1 O13 O10)
 8e7ab125 Mon 14:22 r29: l00 tooling (O2 O10 O11 O12): watch by transcript, hourly overseer, trailer; handover header to S200-S209
@@ -174,7 +176,6 @@ d36c5957 Mon 11:41 r29: a03 audit rows s60e s60e4 s60f3 s59a judged (lessons 74/
 f7d0b5c0 Mon 11:24 r29: a03 audit row s90d pass (test_learn 265/0)
 eee6aff9 Mon 11:05 r29: a03 audit rows s61e4 s61b3 s53 pass (learn 265/0, lessons 74/0)
 66b95dd7 Mon 10:43 r29: a03 audit rows s61e3 s73k s90b pass (test_learn 265/0)
-9cc0d6ff Mon 10:23 r29: a03 audit rows 384 423 pass, 420 N/A (learning tests)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
