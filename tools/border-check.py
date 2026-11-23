@@ -3,7 +3,7 @@
 
     python3 -B tools/border-check.py PNG X Y W H     the frame's box (its hairline's outer edge)
     python3 -B tools/border-check.py PNG --find RRGGBB   the box found: the outermost lines of that ink
-    python3 -B tools/border-check.py PNG --rods RRGGBB   a scroll's frame (§11), found by its lacquer's ink
+    python3 -B tools/border-check.py PNG --rods RRGGBB [--moving]   a scroll's frame (§11), found by its lacquer's ink
 
 A frame passes when its four hairlines are one ink from end to end (the middle 60 % of each edge,
 13 px clear of a corner at least: the corners keep their fittings) — a see-through hairline over a window's border turns a run of it
@@ -22,7 +22,10 @@ ink), a knob at each end, the 2 rows of the frame's shadow on the paper's side o
 row and from knob to knob, each row one ink; the shade rows one ink each and the same at the same
 distance from either rod; each silk 2 px and one ink, the hairlines one ink and the same, the same
 silk on both sides; no second line in the 4 rows past the shade rows or the 4 columns inside a
-hairline; and no tick out of the knobs' box.
+hairline; and no tick out of the knobs' box. --moving: a frame of an unroll or a roll-up — the lower
+rod passes over what the paper shows (its shade over words, a rule of the picture beside it): the rods,
+the knobs, the silk, the hairlines and the ticks judged, not the shade or the lines by the lower rod;
+paper too short to judge (the rods closed or nearly) is no fault.
 """
 import sys
 
@@ -119,7 +122,7 @@ def hexof(c):
     return "#%02x%02x%02x" % c[:3]
 
 
-def rods(im, lacquer):
+def rods(im, lacquer, moving=False):
     """The scroll frame lacquer hangs: (bad, box), box the knobs' (x, y, w, h); None when no two rods."""
     W, H = im.size
     px = im.load()
@@ -170,8 +173,10 @@ def rods(im, lacquer):
                     bad.append(f"the rods are not alike: row {d} at {i} {hexof(px[i, t0 + d])} against {hexof(px[i, b0 + d])}")
                     break
     p0, p1 = t0 + ROD_T, b0 - 1       # the paper between the rods (with its shade rows)
-    if p1 - p0 < 12:
-        bad.append(f"the paper between the rods is {p1 - p0 + 1} rows: a scroll still moving")
+    cy = max((p1 - p0) // 5, KANAGU)
+    if p1 - p0 + 1 - 2 * cy < 4:      # (too little paper to judge its sides: the rods closed or nearly)
+        if not moving:
+            bad.append(f"the paper between the rods is {p1 - p0 + 1} rows: a scroll still moving")
         return bad, (tl, t0 - 1, tr - tl + 1, b0 + ROD_T + 2 - t0)
     # the sides, on the paper's middle row: ground, the silk, the hairline
     ym = (p0 + p1) // 2
@@ -187,7 +192,6 @@ def rods(im, lacquer):
         if n != 2:
             bad.append(f"{name}: the silk is {n} px, not 2")
         sides.append((name, i - step * n, i, step))     # its silk's first column, the hairline's
-    cy = max((p1 - p0) // 5, KANAGU)
     ys = range(p0 + cy, p1 - cy + 1)
     hairs = set()
     for name, s0, hx, step in sides:
@@ -202,25 +206,26 @@ def rods(im, lacquer):
     if len(hairs) > 1:
         bad.append(f"the two hairlines are {len(hairs)} inks, not one")
     hl, hr = sides[0][2], sides[1][2]
-    inner = [px[i, j] for i in range(hl + 1, hr) for j in ys]
-    ground = max(set(inner), key=inner.count)
     cx = max((hr - hl) // 5, KANAGU)
     xs = range(hl + 1 + cx, hr - cx)
+    rowstrips = [(where, d, [px[i, j] for i in xs]) for d in range(3, 7)
+                 for where, j in (("under the top rod", p0 + d - 1),) + (() if moving else (("over the bottom rod", p1 - d + 1),))]
+    colstrips = [(name, d, [px[hx + step * d, j] for j in ys]) for name, _, hx, step in sides for d in range(1, 5)]
+    # the paper's ink: the most of what the strips judged show (a line is one strip of four; a band of what the
+    # paper shows, a chosen row filling a short paper, is not the ground)
+    seen = [c for _, _, line in rowstrips + colstrips for c in line]
+    ground = max(set(seen), key=seen.count)
     # the shade rows: one ink each, alike at the same distance from either rod
-    for d in (1, 2):
+    for d in () if moving else (1, 2):
         top, foot = [px[i, p0 + d - 1] for i in xs], [px[i, p1 - d + 1] for i in xs]
         if not one(top) or not one(foot) or top[0] != foot[0]:
             bad.append(f"the shade row {d} from the rods: not one ink, or not the same under the top rod and over the bottom one")
-    for d in range(3, 7):
-        for where, j in (("under the top rod", p0 + d - 1), ("over the bottom rod", p1 - d + 1)):
-            line = [px[i, j] for i in xs]
-            if one(line) and line[0] != ground:
-                bad.append(f"a second line {where}, {d} rows from it ({hexof(line[0])})")
-    for name, _, hx, step in sides:
-        for d in range(1, 5):
-            col = [px[hx + step * d, j] for j in ys]
-            if one(col) and col[0] != ground:
-                bad.append(f"{name}: a second line {d} px inside the hairline ({hexof(col[0])})")
+    for where, d, line in rowstrips:
+        if one(line) and line[0] != ground:
+            bad.append(f"a second line {where}, {d} rows from it ({hexof(line[0])})")
+    for name, d, col in colstrips:
+        if one(col) and col[0] != ground:
+            bad.append(f"{name}: a second line {d} px inside the hairline ({hexof(col[0])})")
     box = (tl, t0 - 1, tr - tl + 1, b0 + ROD_T + 2 - t0)    # the knobs reach a row over and under each rod
     for corner, way, n in ticks(im, *box):
         bad.append(f"{corner}: a tick {n} px long runs {way} out of the knobs' corner")
@@ -228,9 +233,9 @@ def rods(im, lacquer):
 
 
 def main(argv):
-    if len(argv) == 3 and argv[1] == "--rods":
+    if len(argv) in (3, 4) and argv[1] == "--rods" and argv[3:] in ([], ["--moving"]):
         im = Image.open(argv[0]).convert("RGB")
-        got = rods(im, tuple(bytes.fromhex(argv[2])))
+        got = rods(im, tuple(bytes.fromhex(argv[2])), moving=argv[3:] == ["--moving"])
         if got is None:
             print(f"border-check: no two rods of #{argv[2]} lacquer", file=sys.stderr)
             return 2

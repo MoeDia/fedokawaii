@@ -170,7 +170,11 @@ built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, 
   doc=$(cat "$DOC"); cfg=$(cat "$REPO/configs/home/.config/mako/config")
   has "$doc" "a panel 47 cells wide (410 px)" "the doc's width"
   has "$cfg" $'\nwidth=410\n' "410 wide"; has "$cfg" $'\nborder-size=1\n' "a 1 px hairline"
-  has "$cfg" $'\npadding=16\n' "16 px of pad"; has "$cfg" $'\nmargin=8\n' "8 px to the next and the edges"
+  has "$cfg" $'\npadding=16\n' "16 px of pad"; has "$cfg" $'\nmargin=0,1,8,0\n' "8 px to the next, the shadow's column in the surface"
+  # (x02: the surface is the frame, its shadow's column and two rows — what dwl hangs a scroll's rods on (layerroll: W − 1,
+  # H − 2); the 8 px to the bar and the screen's edge outside it, a layer-shell margin: margin=8 inside it hung the rods
+  # 8 px out from the notice on each side, the right knob off the screen)
+  has "$cfg" $'\nouter-margin=8,7,0,0\n' "8 px to the bar and the edge (7 + the shadow's column)"
   has "$cfg" $'\nhanging-indent=21\n' "the body under the title's words (the icon's 14 px, 7 of air)"
   eq "$(( $(sed -n 's/^height=//p' <<<"$cfg") - 2 - 32 ))" 140 "whole rows: seven of 20"
   for t in dark light; do

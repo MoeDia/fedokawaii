@@ -45,7 +45,7 @@ grep -q '^+		showclient(c, 1);' "$P" && grep -q '^+	showclient(data, 0);' "$P" &
 s=$(added showclient)
 has "$s" 'animstart(c, AnimUnroll, 0);   /* (a warm window its key started, a popup: it unrolls) */'
 has "$s" 'animstart(c, AnimUnroll, 0);   /* (an app'"'"'s window: its frame the edge; its first step set'
-has "$(added rolledheight)" 'return popup ? 0 : MIN(h, 2 * KANAGU_N);'
+has "$(added rolledheight)" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * KANAGU_N);'
 has "$(added drawnheight)" 'return lo + (int)lround((h - lo) * unrollopen(c));'
 has "$(added unrollopen)" 'return c->rollfrom + (1.0 - c->rollfrom) * de(c->animp);'
 f=$(added applyframe)
@@ -141,14 +141,21 @@ has "$u" 'rodsend(&l->mount);               /* (the ghost rolling up draws its r
 grep -A4 '^@@ .* destroylayersurfacenotify(struct wl_list' "$P" | grep -q '^+	layerstop(l);' && _ok || _no "a layer surface destroyed mid-unroll leaves its foot and rods behind"
 case_ "a scroll's two rods and silk edges lead every unroll and roll-up at full strength from the first frame to the last (no fade, S162), gone with it"
 ! grep -q 'smooth(.*/ 0\.22)' "$P" && _ok || _no "a fade term (/ 0.22) is back"
-has "$(added scrollrods)" 'rodbar(d, parent, 11, 0, x, foot, w, -1, a);'
+has "$(added scrollrods)" 'rodbar(d, parent, 11, 0, x, foot, w, -1, room, a);'
 has "$(added rodsend)" 'wlr_scene_node_destroy(&d->rod[i]->node);'
 case_ "x02: the silk runs between the rods, never over the top rod's ends (border-check --rods: the top rod's lacquer 779..1140 against the bottom one's 777..1142, its knob 6 px against 4)"
 has "$(added scrollrods)" 'rodpart(d, parent, 22, 1, y + ROD_T, x - 2, foot - y - ROD_T, 2, silk, a);'
 has "$(added scrollrods)" 'rodpart(d, parent, 23, 1, y + ROD_T, x + w, foot - y - ROD_T, 2, silk, a);'
+case_ "x02: a scroll's open height runs from its rods closed (2 x ROD_T) to whole, the cut and the rods on one count — no stall at the end of a roll-up (a 268 px menu: the rods lay closed and still for its last 50 ms of 140, recorded 24 Nov), no shade row without paper under it (closed, the lower rod's shade lay on the upper rod)"
+has "$(added scrollrods)" 'int lo = MIN(h, 2 * ROD_T), hv = lo + (int)lround((h - lo) * f), foot = y + MAX(hv - ROD_T, ROD_T),'
+has "$(added scrollrods)" 'room = foot - y - ROD_T;'
+has "$(added layerroll)" 'hv = lo + (int)lround((H - lo) * de(p));'
+has "$(sed -n '/^+rolledheight(/,/^+}/p' "$P")" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * KANAGU_N);'
+grep -q '^+		int lo = MIN(g->box.height, 2 \* ROD_T), hv = lo + (int)lround((g->box.height - lo) \* open), top = MAX(hv - ROLL_FOOT, 0);$' "$P" \
+  && _ok || _no "a panel's roll-up (ghostapply) counts its open height from 0, not from its rods closed"
+has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, room > 1 ? len : 0, bordercolor[1], a);'
+has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, room > 3 ? len : 0, bordercolor[2], a);'
 case_ "the rod's shadow on the paper is every frame's (§4: dwl.colors' shadow1 then shadow2), never the ink thinned (B4 G2-01: a grey-green smudge on light paper)"
-has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, len, bordercolor[1], a);'
-has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, len, bordercolor[2], a);'
 ! sed -n '/^+rodbar(/,/^+}/p' "$P" | grep -q 'washink, a \*' && _ok || _no "a rod's shadow row is the ink thinned"
 case_ "a ghost never takes the pointer, is freed with its monitor and at exit, and stays above the window that takes the focus after it"
 grep -q '^+		if (g->mon == m)$' "$P" && grep -A1 '^+	wl_list_for_each_safe(g, gtmp, &ghosts, link)$' "$P" | grep -q 'ghostfree(g);' \

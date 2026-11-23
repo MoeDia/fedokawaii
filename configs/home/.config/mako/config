@@ -20,8 +20,13 @@ padding=16
 hanging-indent=21
 # 8 px from the screen's edge and below the bar: the windows' gap (dwl's gappx), so a notice
 # lines up with the windows and the dropdown menus to the pixel; as wide as quick settings'
-# panel (kawa-panel), so the two make one column under the bar's right end
-margin=8
+# panel (kawa-panel), so the two make one column under the bar's right end. Outside the
+# surface (outer-margin, a layer-shell margin: 7 + the shadow's column at the right), so the
+# surface is the frame, its shadow's column and its two rows, as a panel's: dwl hangs the
+# rods of its unroll on those (margin=8 inside it hung them 8 px out on each side, x02);
+# 8 px between two notices
+margin=0,1,8,0
+outer-margin=8,7,0,0
 width=410
 # seven lines at most (2 of hairline, 32 of pad, 7 × 20): a longer notice keeps whole lines
 height=174
