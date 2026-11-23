@@ -44,6 +44,7 @@ budget: lane C sitting end 18:1x: n01 done (1511 rows, checked), t08 done (4 red
 budget: lane A, Mon 23 Nov 18:17: 1 sitting x opus x ~35 min (A3 S206.1 solid ground, done and applied live); Fable: limit at 16:41 (O18); Opus: no limit notice in this sitting; O blocks: none open for lane A beyond O18/O20 (answered by this line).
 budget: lane B, 23 Nov 18:22: this sitting 1 x sonnet: O21 steps 1,3 and 4 done (sheets.sh flags nothing-drawn, timer-running row, ledger corrected), step 2 lock states shot via lock-tanuki-proof; B1 stays now, B3 next after the kit lock rows call the proof.
 budget: lane B, 23 Nov 18:27: 1 x sonnet, short: B1 closed (O21/O22), B3 set now for an opus sitting (start with m05e/O5 torrents, then F01-F12 on A3's ground); no limit notice seen.
+budget: lane C 18:32 sonnet sitting: O24 fixed (report's sed|cmp EPIPE, 8 of 8 parallel units green; installer area run as unit r29-c-inst, read its journal), O25 done (nitpicks wording + test); C1 not started, next sitting.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -54,7 +55,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 18:30 Dubai
+# Round 29 pulse, Mon 23 Nov 18:35 Dubai
 
 Plan: 119 done, 3 now, 1 running, 50 todo
 
@@ -210,6 +211,8 @@ Plan: 119 done, 3 now, 1 running, 50 todo
 ## Last commits
 
 ```
+dfa96d33 Mon 18:32 r29 C: O24 the report's sed|cmp Broken pipe (BAK-05, UPK-01); O25 nitpicks ellipsis wording + test
+5035ca04 Mon 18:30 r29 B: plan: B1 done, B3 now (O21, O22)
 304177f4 Mon 18:28 r29 A: A4 S206.4: the lock's wrong-password shake 6 -5 4 -3 2 -1 0 px, a step each 40 ms by GTK's frame clock, the flowers shaking with the box and gone with the last step (headless proof: box x 786 775 784 777 782 779 780, steps 36-43 ms apart); the saver's roll down nagare 720 (PLAIN_FALL_MS, dwl's anim_lock_ms), the spring and smoothstep curves out of the saver; test_saver checks each roll frame's rod against nagare (91/0), test_lock 195/0
 abe174cc Mon 18:24 r29 B: B1: sheets.sh flags shots that drew nothing (O21), timer-running row; lock states from lock-tanuki-proof; ledger correction
 570a9008 Mon 18:15 r29 C: plan n01 t08 done, k5 running (soak until 02:10), C1 now; ledger
@@ -223,8 +226,6 @@ abe174cc Mon 18:24 r29 B: B1: sheets.sh flags shots that drew nothing (O21), tim
 ab962840 Mon 17:47 r29 B: B1: sheets.sh +15 states (hover/selection/empty/error of menus, launcher, quick, apps, system); row note
 69e7944e Mon 17:42 r29 A: A2 dwl motion rebuilt to design-system §11 (S206.4): the dissolve, mosaic, springs, bounce, wave and cell grid gone; unroll/roll-up on de with the frame or rods as the edge, slides and the workspace strip on de, the lock roll and the circle on nagare, the frame clock; only scene nodes moved and cut. Headless proof: anim-check all held, lock 713/720 597/600 ms, test_dwl_anim 187/0
 83a92ef2 Mon 17:38 r29 B: B1: sheets.sh +3 states (downloads with files, Firefox on a page, lesson exercise); row note
-f3f941a3 Mon 17:27 r29 A: A1 design-system §11 motion rewritten for S206.4: one family, two curves, durations (Opus, Fable limit reached 16:41)
-8dbecd96 Mon 17:25 r29 C: B2: the B1 sheets judged (Opus): 29 findings, one line each with the shot, .claude/notes/r29-b2-findings.md; B1 reopened for O19
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
