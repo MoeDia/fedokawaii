@@ -230,7 +230,22 @@ def main():
         os.kill(pid, signal.SIGKILL)
         return 124
     print(f"--- sixels {scr.sixels} {' '.join(scr.inks)}")
+    print(f"--- bold {bold(joined)}")
     return os.waitstatus_to_exitcode(status)
+
+
+def bold(out):
+    """How many times SGR 1 (bold) was set: a colour's own numbers (38;5;N, 38;2;R;G;B, 48;…) passed over."""
+    n = 0
+    for m in re.finditer(r"\x1b\[([0-9;:]*)m", out):
+        p, i = m[1].split(";"), 0
+        while i < len(p):
+            if p[i] in ("38", "48", "58"):
+                i += 3 if p[i + 1:i + 2] == ["5"] else 5
+                continue
+            n += p[i] == "1"
+            i += 1
+    return n
 
 
 if __name__ == "__main__":

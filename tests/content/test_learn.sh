@@ -234,6 +234,8 @@ clean; rec 2026-01-01 the-panel
 s=$(pty 118x40 p '!dump' | screens); has "$s" "1 of 6 lessons"; has "$s" "1 of 3"; has "$s" "white belt"; has "$s" "to the yellow belt"
 s=$(pty 118x40 b '!dump' | screens); has "$s" "the first seal"; has "$s" "1 of 10"; lacks "$s" "Traceback"
 s=$(pty 118x40 '!dump' | screens); has "$s" "progress"; has "$s" "badges"; has "$s" "17 %"
+# (F16, v9 rule 1: never bold — the home with today's card, a lesson's page, progress, badges)
+for k in '!dump' "s" "p" "b"; do eq "$(pty 118x40 "$k" '!dump' | grep '^--- bold')" "--- bold 0" "bold after '$k'"; done
 s=$(pty 118x40 --arg --part --arg badges '!dump' | screens); has "$s" "the first seal"
 s=$(pty 60x10 G '!dump' | screens); has "$s" "concept map"; lacks "$s" "q  close"; lacks "$s" "start "
 rc 2 kawa-learn --part nonsense </dev/null

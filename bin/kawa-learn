@@ -1884,7 +1884,8 @@ class App:
                 runs = [(" ", s), (key, s), ("    ", s), (self.icon(icon), s), ("  ", s), (name, s), (pad, s), (value, s), (" ", s)]
                 put(r, x0 - 1, runs)
             else:
-                put(r, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, ""),
+                # (a row's sign muted at rest, as every menu's: design-system's app icon, S114.9, F11)
+                put(r, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
                                 (pad, ""), (value, MUTED)])
         foot = [("enter", ""), ("  ", ""), ("open", MUTED), ("    ", ""), ("q", ""), ("  ", ""), ("close", MUTED)]
         if rows - 5 >= len(rooms):
@@ -1894,7 +1895,7 @@ class App:
 
     def today_card(self, put, r, x0, w):
         """today's one step, big, in a frame (§7 Today): the day's pair as seals, one stamped for each
-        lesson done, and how long; the name strong and bold; its idea's first sentence when two lines
+        lesson done, and how long; the name strong (never bold: v9 rule 1, F16); its idea's first sentence when two lines
         hold it whole. The frame spans the cursor's row, x0 - 1 to x0 + w; its rows, returned"""
         c = self.course
         n = c.next_lesson()
@@ -1916,7 +1917,7 @@ class App:
         row(1, head + [(" " * max(1, inner - 4 - run_cols(head) - run_cols(tail)), "")] + tail)
         row(2, [])
         title = n["title"] if n else "today's pair is done"
-        row(3, [(plain(wrap([(title, "")], inner - 4)[0]), mix(STRONG, "1"))])
+        row(3, [(plain(wrap([(title, "")], inner - 4)[0]), STRONG)])
         idea = []
         if n:
             para = " ".join(n["idea"].split("\n\n")[0].split("\n"))
