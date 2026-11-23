@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 10:00 Dubai
+# Round 29 pulse, Mon 23 Nov 10:05 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -153,6 +153,8 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+f74aa9a2 Mon 10:01 r29: a03 restore the TSV quoting of the last commit (rows s48b s48f s45a3 stay pass)
+233a63ec Mon 09:59 r29: a03 rows s48b s48f s45a3 pass by repo
 c571e74d Mon 09:39 r29: a03 rows s47b4 s61b1 pass by repo
 ec0267ee Mon 09:19 r29: a03 audit row n01 N/A, Lua rows need lua on the PC
 aa193a08 Mon 08:59 r29: a03 five more audit rows (lf01 lf3 t03 N/A, dmon2a3 dmon2a7 pass)
@@ -166,8 +168,6 @@ aa193a08 Mon 08:59 r29: a03 five more audit rows (lf01 lf3 t03 N/A, dmon2a3 dmon
 71f0343c Mon 06:39 r29: S199 8 installer audit rows closed by repo checks
 b80247c3 Mon 06:19 r29: S199 8 boot and perf audit rows closed (repo checks, 3 never-run to ROUGH)
 6d2c9a05 Mon 05:57 r29: S199 4 docs audit rows pass by repo check
-d97ca12b Mon 05:37 r29: S199 5 merged learning audit rows closed pass
-c40b9d96 Mon 05:17 r29: S198 login items listed on the review page
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
