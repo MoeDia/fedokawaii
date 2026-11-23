@@ -2453,3 +2453,31 @@ This changes the end of the plan: after the ultrareview and the security check, 
    - The deploy key and the steering move with it only if he says so. Until then they stay on the old repository.
 5. **His PC** is updated from FK1.0's release, the Super+U way with the undo path. Then the old round's tooling is removed (r03).
 6. The feature list (S153) and p01's report are written for FK1.0.
+
+## S206
+Owner, Mon 23 Nov 13:50: "ditch the textured wallpaper, just a solid colour for both themes that matches our theme DNA; refine the design elements elsewhere where you see fit; in the torrents app add magnet links as easily as copying them; make sure text is clear and coherent everywhere (the bar and anything running) with excellent readability; and all animations fresh, brand new, nothing at all from the old ones, smooth, complementing each other; change them yourself if they don't."
+
+1. **Wallpaper and lock ground: one solid colour per theme** (replaces S188.1's weave):
+   - dark (16, 14, 13), the lock's warm black, a step under the windows' ground;
+   - light (241, 235, 215), the cream, a step lighter than the windows.
+   
+   Drawn from the palette (S181.2). The weave goes into the pack. The lock, screensaver and login use the same colour.
+2. **Magnets as easy as copying:**
+   - Firefox and the system open `magnet:` links in kawa-torrents (the x-scheme-handler, set by setup), so clicking one adds it, with one notification "added: <name>".
+   - In kawa-torrents, one key adds the magnet that is on the clipboard.
+   - When kawa-torrents opens with a magnet on the clipboard, it offers it on one line: Enter adds it, anything else ignores it.
+   - No clipboard watcher runs in the background (S198).
+   - Test it with a magnet of a legal test torrent.
+3. **Text and readability:**
+   - every word the system shows (bar, notifications, menus, terminal apps, errors, the help sheet) in the same voice: short, lower case in menus, no jargon, the same word for the same thing everywhere (one glossary in `docs/design-system.md`);
+   - contrast at least 7:1 for text, measured by script on the gallery;
+   - nothing truncated without an ellipsis, nothing overlapping, numbers in fixed slots.
+4. **Animations, all new** (the motion section of `docs/design-system.md` rewritten first, then built):
+   - remove every old animation path from dwl, the menus, notifications and the lock, so nothing from before is left;
+   - one family: the unroll for things that open, its reverse for things that close, a slide for workspaces, the roll for the lock, the circle for the theme switch;
+   - one or two curves, durations that fit together (opening a little slower than closing), each on the display's frame clock at whole pixels;
+   - nothing fades;
+   - change any that do not fit;
+   - recorded with framestat, with zero dropped frames.
+5. **Refine elsewhere** as the visual assessment (S203, S204) finds.
+6. Order: in the design lane, before the assessment's sheets are judged, so they judge the final look.
