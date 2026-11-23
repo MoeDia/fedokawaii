@@ -53,7 +53,8 @@ last clean state and goes on the list); the undo path; never a password, never h
 - **Commit:** `~/.local/share/r29/r29-commit "MESSAGE" PATH…` (runs `tests/run.sh static` first, commits as
   him, pushes `main`). A deleted file: name its folder. An untracked file nothing names fails
   `tests/static/test_unused.sh`. `python3 tools/regress/items.py check` must say "the list is whole" (a
-  reworded test case: fix its row in `tools/regress/README.md`).
+  reworded test case: fix its row in `tools/regress/README.md`). Before the commit, run the tests of the area you touched (O40.3:
+  r29-commit names every test that reads a committed file; a run still going is said so in the message, never "green").
 - **Times (O23):** every time written into the ledger, the plan, a commit or answers.md is `date +%H:%M` (or
   `date '+%a %d %b %H:%M'`) run in that sitting, never estimated or written ahead.
 - **Another lane's hunks in your file:** stage only yours (`git diff -U1 FILE`'s hunks → `git apply --cached`), take the
