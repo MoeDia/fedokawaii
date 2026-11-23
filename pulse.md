@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 13:20 Dubai
+# Round 29 pulse, Mon 23 Nov 13:25 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -27,14 +27,14 @@ Plan: 111 done, 1 now, 37 todo
 | learning | 112 | 109 | 87 | 1 | 18 | 0 |
 | chess | 4 | 3 | 3 | 0 | 0 | 0 |
 | typing | 3 | 3 | 3 | 0 | 0 | 0 |
-| Helium and apps | 22 | 11 | 0 | 0 | 11 | 0 |
+| Helium and apps | 22 | 14 | 3 | 0 | 11 | 0 |
 | installer and ISO | 43 | 17 | 16 | 1 | 0 | 0 |
 | boot and system | 26 | 11 | 7 | 2 | 2 | 0 |
 | performance | 8 | 2 | 1 | 1 | 0 | 0 |
 | hardening and tests | 29 | 16 | 15 | 0 | 1 | 0 |
 | docs and figures | 17 | 6 | 6 | 0 | 0 | 0 |
 | other | 89 | 61 | 27 | 0 | 34 | 0 |
-| **all** | 689 | 574 | 387 | 26 | 141 | 0 |
+| **all** | 689 | 577 | 390 | 26 | 141 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+27fe786a Mon 13:23 r29: a03 audit rows f06f sa23 sa24 pass (test_split 102/0, test_syncplay 147/0)
 8f6aa242 Mon 13:01 r29: a03 audit rows s99e s48g pass (test_chess 16/0, software-facts)
 0f1df30c Mon 12:41 r29: a03 note: chess test running as unit r29-chess-1123
 b6dcc7b0 Mon 12:29 r29: a03 note: chess test needs a unit (rules 7/0)
@@ -167,7 +168,6 @@ f74aa9a2 Mon 10:01 r29: a03 restore the TSV quoting of the last commit (rows s48
 c571e74d Mon 09:39 r29: a03 rows s47b4 s61b1 pass by repo
 ec0267ee Mon 09:19 r29: a03 audit row n01 N/A, Lua rows need lua on the PC
 aa193a08 Mon 08:59 r29: a03 five more audit rows (lf01 lf3 t03 N/A, dmon2a3 dmon2a7 pass)
-49ff84b5 Mon 08:39 r29: a03 4 more audit rows (3 pass, h02b fail to ROUGH)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
