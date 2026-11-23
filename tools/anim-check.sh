@@ -37,7 +37,11 @@ kill "$f1"; sleep 1.0                                          # the master clos
 key 1000 2; sleep 1.0                                          # workspace 2: the window leaves
 key 300 1; sleep 1.0                                           # back: it comes in
 mkfifo "$R/ans"; exec 3<>"$R/ans"
+# the wash as kawa-theme makes it: the cover, the switch under it (SIGUSR1: the borders' colours and
+# the pointer's theme read again), then the circle (O41: the pointer's theme was loaded in one of its steps)
+me=$(for p in $(pgrep -x dwl); do tr '\0' '\n' </proc/$p/environ 2>/dev/null | grep -qx "XDG_RUNTIME_DIR=$R" && echo $p; done | head -1)
 echo "wash cover $R/ans" 1<>"$R/dwl-warm"; read -r -t 2 _ <&3
+[[ -n $me ]] && kill -USR1 "$me"; sleep 0.3
 echo "wash go" 1<>"$R/dwl-warm"; sleep 1.8                    # the wash
 kill "$f2"; sleep 0.8
 INSIDEEND

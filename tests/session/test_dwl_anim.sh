@@ -252,6 +252,15 @@ case_ "the pointer takes a theme switch's new pointer the moment the circle reac
 has "$(sed -n '/^+reloadcursors(/,/^+}/p' "$P")" 'if (washing())' "under a cover: it waits"
 has "$(added washframe)" '&& hypot(floor(cursor->x - m->m.x) + 0.5 - cx, floor(cursor->y - m->m.y) + 0.5 - cy) < r) {' "the circle at the pointer"
 has "$(added washend)" 'if (washcursor && !washing()) {'
+case_ "O41: the circle never reads the pointer's theme from disk in a step — read as the signal comes, under the cover (cursorready), only put in when the ink reaches the pointer; the theme it replaced freed after the circle (anim-check.sh: the switch with its SIGUSR1, no step skipped)"
+has "$(added reloadcursors)" $'cursorready();\n+\t\twashcursor = 1;' "read under the cover"
+c=$(added cursorready)
+has "$c" 'washmgr = wlr_xcursor_manager_create(NULL, 24);'; has "$c" 'wlr_xcursor_manager_load(washmgr, m->wlr_output->scale);'
+c=$(added cursorload)
+has "$c" 'cursor_mgr = washmgr ? washmgr : wlr_xcursor_manager_create(NULL, 24);' "put in, not read"
+has "$c" $'if (washing()) {\n+\t\twlr_xcursor_manager_destroy(washold);\n+\t\twashold = old;' "the old one freed after the circle"
+has "$(added washend)" $'if (washold && !washing()) {\n+\t\twlr_xcursor_manager_destroy(washold);'
+grep -q 'kill -USR1 "$me"; sleep 0.3' "$REPO/tools/anim-check.sh" && _ok || _no "anim-check's circle without the switch's SIGUSR1"
 case_ "the fifo: \"wash cover PATH\", \"wash go\", \"wash drop\"; locking drops it; a GPU reset and a monitor going end it"
 has "$(sed -n '/^+warmcmd(/,/^+}/p' "$P")" 'washcmd(line + 5);'
 c=$(added washcmd)
