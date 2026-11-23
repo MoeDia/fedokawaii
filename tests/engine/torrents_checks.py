@@ -815,6 +815,14 @@ def every_size():
     eq(w.close(), 0, "ends clean")
 
 
+def one_accent(s, where):
+    """One accent, for one thing (v9 rule 3): the seal's red and its text ink (16, 20) only on the cursor's tint (24), the
+    gold of a meter (34, 35) nowhere: icons, headings, meters, the speed's trace and the pieces in the theme's inks."""
+    loud = sorted((y, x, s.cells[y][x][0]) for y in range(s.rows) for x in range(s.cols)
+                  if s.cells[y][x][1] in (16, 20, 34, 35) and s.cells[y][x][2] != 24 and (s.cells[y][x][0] or " ") != " ")
+    eq(loud, [], f"{where}: the accent only under the cursor, gold nowhere")
+
+
 def layout():
     """To the column: tabs, a heading, a row's icon at 2 and its name at 5, values ending at the last content column, the cursor's fill."""
     mock()
@@ -823,7 +831,8 @@ def layout():
     s = w.screen
     eq(s.line(0)[1], w_icon("DOWNLOAD"), "the tab's icon at the content's first column")
     eq(s.line(0)[4:13], "downloads", "its name three columns on")
-    eq(s.line(1)[4:13], "▔" * 9, "the line under it, flush")
+    eq(s.line(1).strip(), "", "no line under it: the name says which tab (S203.2, O5)")
+    one_accent(s, "the list")
     assert s.line(2).strip() == "", "a row of paper"
     y = row_of(w, "downloading")
     eq(s.line(y)[1], w_icon("DOWNLOAD"), "a heading at the content's first column")
@@ -1012,6 +1021,7 @@ def details():
     rail = s.line(1).find("│")
     assert rail > 150, s.line(1)
     assert s.line(0)[rail + 2] != " ", "its heading right after the free column"
+    one_accent(s, "the list and its details")
     w.keys("j", "j")
     assert s.find("Night of the Living Dead 1968"), s.dump()
     assert any(s.cells[y][rail + 1][2] != 24 for y in range(5)), "no fill in the pane yet"
@@ -1092,6 +1102,7 @@ def find():
     y1, y2 = row_of(w, "netinst.iso"), row_of(w, "DVD x86_64")
     assert y1 < y2, "the best seeded first"
     assert s.cells[y1][0][2] == 24, "the cursor on the first"
+    one_accent(s, "the results")
     dead = row_of(w, "woody")
     assert dead > y2 and s.cells[dead][5][1] == 22, "no seeds: last, faint"
     # s: another order

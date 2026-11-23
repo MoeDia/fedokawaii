@@ -163,13 +163,13 @@ answer 'oops' 22; kawa-weather >/dev/null; fetched; eq "$(tip "$(bar)")" "Sharja
 # kawa-menu's lines: TAB-separated parts, laid out by it — "part KANJI NAME", "info GLYPH NAME
 # DETAIL VALUE", "off GLYPH NAME" (faint, not a choice)
 T=$'\t'
-wd() { LC_ALL=C date -u -d "$TODAY +$1 day" '+%a %-d'; }
+wd() { LC_ALL=C date -u -d "$TODAY +$1 day" '+%a %-d' | tr '[:upper:]' '[:lower:]'; }   # (lower case in a menu: v9 rule 1)
 case_ "the menu: a dropdown under the bar — the heading (the cloud, the city), then today and the six days after it"
 cached; answers esc
 rc 0 kawa-weather --menu
 eq "$(opened)" 1
 eq "$(args)" "--drop --index --title  " "under the bar, no cursor (nothing to choose: every day only read), no title while fresh"
-eq "$(row 0)" "part${T}$ICON_CLOUD${T}Sharjah" "the heading: the weather's cloud, the city"
+eq "$(row 0)" "part${T}$ICON_CLOUD${T}sharjah" "the heading: the weather's cloud, the city, lower case as every menu's words (v9 rule 1, B3 F21)"
 eq "$(grep -c . <<<"$(rows)")" 8
 eq "$(row 1)" "info${T}$ICON_SUN${T}$(wd 0)${T}scorching${T}31°" "today: clear, feels 38.4 → scorching, a mean of 31.2"
 eq "$(row 2)" "info${T}$ICON_SUN${T}$(wd 1)${T}hot${T}31°" "mostly clear, 36.2 → hot, 30.8"
@@ -208,7 +208,7 @@ setup; forecast '.daily.time |= map(strptime("%Y-%m-%d") | mktime - 86400 | strf
 kawa-weather >/dev/null; fetched; touch -d '-26 hours' "$CACHE"; echo offline >"$HOME/.cache/kawa-weather.failed"
 answer '' 6; answers esc; kawa-weather --menu
 eq "$(args)" "--drop --index --title offline · 1 day old " "said plainly, in the quiet line above the heading"
-eq "$(row 0)" "part${T}$ICON_CLOUD${T}Sharjah"; eq "$(grep -c . <<<"$(rows)")" 7 "the heading and six days"
+eq "$(row 0)" "part${T}$ICON_CLOUD${T}sharjah"; eq "$(grep -c . <<<"$(rows)")" 7 "the heading and six days"
 eq "$(cut -f3-4 <<<"$(row 1)")" "$(wd 0)${T}hot" "today first: yesterday's second day"
 fetched
 case_ "over an hour old, the last fetch not failed (still on its way): only its age"
@@ -219,7 +219,7 @@ fetched
 case_ "nothing cached, offline: the heading and one faint row of why, nothing to choose, no days made up"
 setup; echo offline >"$HOME/.cache/kawa-weather.failed"; answer '' 6; answers esc
 kawa-weather --menu
-eq "$(rows)" "part${T}$ICON_CLOUD${T}Sharjah"$'\n'"off${T}$ICON_OFFLINE${T}offline"
+eq "$(rows)" "part${T}$ICON_CLOUD${T}sharjah"$'\n'"off${T}$ICON_OFFLINE${T}offline"
 eq "$(args)" "--drop --index --title  " "no cursor to place"
 fetched
 case_ "nothing cached, Open-Meteo down: that, said"
@@ -248,10 +248,10 @@ case_ "the city only names the place: a new name keeps the forecast (the place i
 cached; city "St. John's"; reset_calls
 eq "$(kawa-weather)" "$ICON_SUN  St. John's  33°  clear"; /bin/sleep 0.2; not_called curl
 eq "$(tip "$(bar)")" "St. John's · clear"
-case_ "a city with an accent, in Arabic: the heading as written (fedokawaii.conf's own spelling)"
-for c in "Saint-Étienne" "الشارقة" "St. John's"; do
-  cached; city "$c"; answers esc; kawa-weather --menu
-  eq "$(row 0)" "part${T}$ICON_CLOUD${T}$c" "$c"
+case_ "a city with an accent, in Arabic: the heading as written (fedokawaii.conf's own spelling), lower case as a menu's words"
+for c in "Saint-Étienne:saint-étienne" "الشارقة:الشارقة" "St. John's:st. john's"; do
+  cached; city "${c%%:*}"; answers esc; kawa-weather --menu
+  eq "$(row 0)" "part${T}$ICON_CLOUD${T}${c#*:}" "${c%%:*}"
 done
 
 # ── environment, misuse ──────────────────────────────────────────────────────

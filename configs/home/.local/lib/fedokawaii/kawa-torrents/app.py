@@ -17,7 +17,7 @@ import time
 
 import common
 from common import cells, cut, duration, eta, pad, reading, size, speed
-from term import ACCENT, ACCENT_TEXT, EDGE, EDGE2, FAINT, HP, HP_HI, MUTED, ON_SELECT, SELECT, STRONG, Term
+from term import ACCENT, EDGE, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG, Term
 
 ANIM = 0.125                                       # 8 a second: the moving icons (design-system §13)
 PANE_MIN = 132                                     # columns from which the details stand beside the list
@@ -646,7 +646,7 @@ class App:
         """Its icon at column 0, its name from column 3, a space, the rule to the last column."""
         name = cut(name, max(0, w - 5))
         used = 3 + cells(name)
-        spans = [(self.icon(icon), ACCENT_TEXT), "  ", (name, STRONG)]
+        spans = [(self.icon(icon), MUTED), "  ", (name, STRONG)]
         room = w - used
         if right and room >= cells(right) + 4:
             spans += [" ", ("─" * (room - cells(right) - 2), EDGE2), " ", (right, MUTED)]
@@ -673,24 +673,25 @@ class App:
         return spans
 
     def state_icon(self, r):
-        """A row's picture says its state; the ones that move while something happens (§5, §13)."""
+        """A row's picture says its state; the ones that move while something happens (§5, §13). The accent is the cursor's
+        alone (v9 rule 3): a sign in muted, in ink where it asks to be read (failed, just finished)."""
         w, f = r["word"], self.frame_n
         if "stream" in r:
-            return f"TV_{f // 2 % 4}", ACCENT_TEXT
+            return f"TV_{f // 2 % 4}", MUTED
         if w == "downloading":
             if r["down"] == 0:
                 return "DL_0", MUTED
-            return f"DL_{f % 6}", ACCENT_TEXT
+            return f"DL_{f % 6}", MUTED
         if w in ("finding", "asking", "checking", "moving"):
             return f"HG_{f // 2 % 5}", MUTED
         if w == "failed":
-            return "CROSS", ACCENT_TEXT
+            return "CROSS", STRONG
         if w == "paused":
             return "PAUSE", MUTED
         if w == "queued":
             return "HOURGLASS", FAINT
-        if time.time() - r["at"] < 60:             # (just finished: the check in the seal's ink a moment)
-            return "CHECK", ACCENT_TEXT
+        if time.time() - r["at"] < 60:             # (just finished: the check in ink a moment)
+            return "CHECK", STRONG
         return "CHECK", MUTED
 
     def row_words(self, r):
@@ -770,19 +771,19 @@ class App:
 
     def draw_row(self, item, w, selected):
         """A row: its icon at column 1, its name from column 4, the values right-aligned to the last. Under the cursor
-        its picture and name take the strongest ink (laid), but a state in red stays red."""
+        its picture and name take the strongest ink (laid); a meter keeps its own."""
         r = item["row"]
         icon, inkname = self.state_icon(r)
         vals = self.value_cols(r, w)
         vw = sum((10 if v[0] == "METER" else cells(v[0])) + 2 for v in vals)
         name = cut(reading(r["name"]), w - 4 - vw)
         filler = w - 4 - cells(name) - vw
-        spans = [" ", (self.icon(icon), None if selected and inkname != ACCENT_TEXT else inkname), "  ",
+        spans = [" ", (self.icon(icon), None if selected else inkname), "  ",
                  (name, FAINT if r["word"] == "queued" and not selected else None), " " * filler]
         for v in vals:
             spans.append("  ")
             if v[0] == "METER":
-                spans += self.meter(v[1], (MUTED, EDGE2) if r["word"] == "paused" else (HP, EDGE2, HP_HI))
+                spans += self.meter(v[1], (FAINT, EDGE2) if r["word"] == "paused" else (STRONG, EDGE2))
             else:
                 spans.append(v)
         return spans
@@ -821,27 +822,24 @@ class App:
         name_w = w - 4 - (cells(value) + 2 if value else 0) - cells(where) - 2
         name = cut(o["name"], name_w)
         filler = w - 4 - cells(where) - 2 - cells(name) - (cells(value) + 2 if value else 0)
-        return [" ", (self.icon("MAGNET"), ACCENT_TEXT), "  ", (where, MUTED), "  ", (name, None if selected else STRONG), " " * filler,
+        return [" ", (self.icon("MAGNET"), MUTED), "  ", (where, MUTED), "  ", (name, None if selected else STRONG), " " * filler,
                 *(["  ", (value, MUTED)] if value else [])]
 
     def tabs(self, w):
-        """Three lines over the list: the tab shown with its name, the other its icon alone."""
+        """The line over the list (paper under it): the tab shown with its name, the other its icon alone in faint."""
         names = (("downloads", "DOWNLOAD"), ("find", "SEARCH"))
-        top, under, x = [], [], 1
+        top, x = [], 1
         self.tab_hits = []
         for k, (name, icon) in enumerate(names):
             if k:
                 top.append("   ")
-                under.append("   ")
                 x += 3
             if name == self.tab:
-                top += [(self.icon(icon), ACCENT_TEXT), "  ", (name, STRONG)]
-                under += ["   ", ("▔" * len(name), ACCENT)]
+                top += [(self.icon(icon), MUTED), "  ", (name, STRONG)]
                 self.tab_hits.append((x, x + 3 + len(name), name))
                 x += 3 + len(name)
             else:
-                top += [(self.icon(icon), MUTED), " "]
-                under.append("  ")
+                top += [(self.icon(icon), FAINT), " "]
                 self.tab_hits.append((x, x + 2, name))
                 x += 2
         right = self.totals(w - (x - 1) - 3)
@@ -850,7 +848,7 @@ class App:
             rw = sum(cells(s if isinstance(s, str) else s[0]) for s in right)
             top.append(" " * max(1, w - used - rw))
             top += right
-        return top, under
+        return top
 
     def totals(self, room):
         """What comes and goes, at the tabs' right end: only while it does."""
@@ -885,7 +883,7 @@ class App:
         """The last seconds of what came in, the music's wings' columns (design-system §8): the newest at the right, the tallest the most seen."""
         top = max(self.speeds)
         cols = [self.icon(f"EQ_{int(9 * v / top)}") for v in self.speeds]
-        return ("".join([self.icon("EQ_0")] * (SPARK - len(cols)) + cols), ACCENT)
+        return ("".join([self.icon("EQ_0")] * (SPARK - len(cols)) + cols), MUTED)
 
     def draw(self):
         t = self.t
@@ -902,9 +900,7 @@ class App:
             self.draw_page(frame, cols, rows, w)
         else:
             list_w = w - PANE_W - 3 if pane else w
-            top, under = self.tabs(list_w)
-            frame[0] = [" "] + top
-            frame[1] = [" "] + under
+            frame[0] = [" "] + self.tabs(list_w)
             body_top = 3
             if self.tab == "find":
                 body_top = self.draw_find_line(frame, list_w)
@@ -975,7 +971,7 @@ class App:
             elif kind == "note":
                 frame[y] = ["     ", (it["word"], FAINT)]
             elif kind == "failure":
-                frame[y] = ["  ", (self.icon("CROSS"), ACCENT_TEXT), "  ", cut(it["word"], w - 4)]
+                frame[y] = ["  ", (self.icon("CROSS"), STRONG), "  ", cut(it["word"], w - 4)]
             elif kind == "row":
                 frame[y] = self.laid(self.draw_row(it, w, selected or here), selected)
                 if here and not selected:          # (the keyboard is in its files: its place kept in a band)
@@ -1006,7 +1002,7 @@ class App:
             count = f"{len(self.results)} found"
         room = w - 4 - (cells(count) + 2 if count else 0)
         mark = self.icon(f"HG_{self.frame_n // 2 % 5}") if self.pending_sites else self.icon("CHEVRON_RIGHT")
-        spans = [" ", " ", (mark, ACCENT_TEXT), "  "]
+        spans = [" ", " ", (mark, MUTED), "  "]
         if self.query.text or self.line_focus:
             text, at = self.query.view(room)
             if not self.query.text:
@@ -1031,7 +1027,7 @@ class App:
         room = w - 4
         text, at = self.adding.view(room)
         magnet = self.icon("MAGNET")
-        spans = ["  ", (magnet, ACCENT_TEXT), "  "]
+        spans = ["  ", (magnet, MUTED), "  "]
         if self.adding.text:
             spans.append(text)
         else:
@@ -1063,7 +1059,7 @@ class App:
         y = 3
         room = w - 4
         text, at = self.filter.view(room)
-        spans = ["  ", (self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  "]
+        spans = ["  ", (self.icon("CHEVRON_RIGHT"), MUTED), "  "]
         spans.append(text if self.filter.text else ("only those that contain", FAINT))
         frame[y] = spans
         self.t.cursor = (y, 1 + 4 + at)
@@ -1163,7 +1159,7 @@ class App:
         for at in range(0, len(levels), across):
             spans, run, now = [], [], None
             for level in levels[at:at + across]:
-                ink_ = EDGE2 if level == 0 else ACCENT_TEXT
+                ink_ = EDGE2 if level == 0 else MUTED
                 if ink_ != now and run:
                     spans.append(("".join(run), now))
                     run = []
@@ -1210,7 +1206,7 @@ class App:
             frame[y] = [" ", (cut(self.saying, w - 2), STRONG)]
             return
         if not self.connected:
-            frame[y] = [" ", (self.icon("CROSS"), ACCENT_TEXT), "  ", cut("the engine does not answer: trying again (systemctl --user status kawa-torrents)", w - 3)]
+            frame[y] = [" ", (self.icon("CROSS"), STRONG), "  ", cut("the engine does not answer: trying again (systemctl --user status kawa-torrents)", w - 3)]
             return
         if self.adding is not None:
             frame[y] = [" "] + keys_spans((("ctrl+o", "pick a file", ""),), w)

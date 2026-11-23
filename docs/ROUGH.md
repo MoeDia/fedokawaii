@@ -51,11 +51,10 @@ notes leave the tree).
 - d3 (audit r254): power-menu keycaps and the new-tab keycaps not shot live; Helium gone
 - docs/lessons: 53 mentions of Helium remain (browser is Firefox since s117); rewrite each from the installed Firefox (audit row sb04c).
 
-- audit rows su09 (GRUB scene never seen in a VM boot) and m05d (torrents kit shots gone, re-shoot): to be re-checked after the release.
+- audit row su09 (GRUB scene never seen in a VM boot): to be re-checked after the release.
 
 - r29 audit sa09 (row 352): deployment-basics and security-basics-1 lessons are still in docs/lessons/wip, not shipped.
 
 - r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): never run, cut; after the release.
 - rm03: docs/memtest86plus-boot.md absent from the tree (audit fail, S Mon 23 Nov)
 - h02b: strace and lua are not in lib/manifest.sh (the Harmony 2 lesson uses them); add with evidence, PACKAGES.md, programs.txt (audit row 399).
-- S201 (23 Nov): torrents window shot live-kit in both moods (r29/s201/torrents-*.png), follows design-system §4 (Torrents, Meter); the accent also colours state icons (downloading, failed, finished-now) and section icons, beyond rule 3's "one thing": his look to decide with shots, not changed. Still unshot against the six rules: yazi, notes, books, clipboard, calculator, help (m05, m05b, m07 stay empty).

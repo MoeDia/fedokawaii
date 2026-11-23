@@ -175,7 +175,7 @@ os.makedirs(os.path.dirname(CACHE), exist_ok=True)
 lock = open(CACHE + ".lock", "w")
 fcntl.flock(lock, fcntl.LOCK_EX)
 LINE = re.compile(r"\S+  %s  -?[0-9]{1,3}°  [a-z ,]+" % CITY)
-INFO = re.compile(r"info\t\S+\t[A-Z][a-z]{2} [0-9]{1,2}\t(%s)\t-?[0-9]{1,3}°" % FEEL)
+INFO = re.compile(r"info\t\S+\t[a-z]{3} [0-9]{1,2}\t(%s)\t-?[0-9]{1,3}°" % FEEL)
 bad = 0
 
 
@@ -217,7 +217,7 @@ for i in range(a.rounds):
             rows = open(os.path.join(MENU, "rows.1"), encoding="utf-8", errors="replace").read().split("\n")[:-1]
         except OSError:
             rows = []
-        if not rows or rows[0] != "part\t\t%s" % CITY and not re.fullmatch(r"part\t\S+\t%s" % CITY, rows[0]):
+        if not rows or rows[0] != "part\t\t%s" % CITY.lower() and not re.fullmatch(r"part\t\S+\t%s" % CITY.lower(), rows[0]):   # (a menu: lower case)
             errs.append("menu: heading %r" % rows[:1])
         elif not (len(rows) == 2 and rows[1].startswith("off\t") and len(rows[1]) < 100
                   or 2 <= len(rows) <= 8 and all(INFO.fullmatch(x) for x in rows[1:])):
