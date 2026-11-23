@@ -38,7 +38,7 @@ printf '<zone>\n  <service name="ssh"/>\n  <service name="cockpit"/>\n</zone>\n'
 has "$(zone public)" '<zone target="DROP">'
 for d in 'port="6881" protocol="tcp"' 'port="6881" protocol="udp"'; do lacks "$(zone public)" "$d"; has "$(zone kawa-lan)" "$d"; done
 lacks "$(zone public)" '<port'; lacks "$(zone public)" 53317; lacks "$(zone public)" 'service name'; lacks "$(zone public)" '<forward/>'
-for d in 'port="53317" protocol="tcp"' 'port="53317" protocol="udp"' 'port="546" protocol="udp"'; do has "$(zone kawa-lan)" "$d"; done
+for d in 'port="53317" protocol="tcp"' 'port="53317" protocol="udp"' 'port="546" protocol="udp"' 'port="7359" protocol="udp"'; do has "$(zone kawa-lan)" "$d"; done
 for s in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 fc00::/7 fe80::/10; do has "$(zone kawa-lan)" "<source address=\"$s\"/>"; done
 lacks "$(zone kawa-lan)" 'target='; lacks "$(zone kawa-lan)" '<forward/>'
 has "$(cat "$W/etc/firewalld/policies/kawa-no-upnp.xml")" 'port="1900"'; has "$(cat "$W/etc/firewalld/policies/kawa-no-upnp.xml")" 'port="5351"'

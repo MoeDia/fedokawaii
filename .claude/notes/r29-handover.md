@@ -14,6 +14,7 @@ Each lane: its own lock, session id (`lane-X.session`), stamp (`last-sitting-X`)
 commits (flock), commits only the named paths and prefixes `r29 X:`. Lanes touch different files; a lane edits only
 its own plan rows (a small python script, the file re-read just before writing). Budget lines start `budget: lane X`.
 Still to do: docs/nitpicks.tsv, the Opus pass (n01, O16), then the Fable check.
+**Lane D (O31, Mon 23 Nov 20:19):** r29-continue@D on opus, the audit rows a03–a16 (O27: every empty LIVE RESULT a verdict with evidence); the same lock, session, stamp and watch scheme as A and B.
 
 (History, the S174 round:)
 **The deadline (S174, his words of Tue 17 Nov 14:50): Wed 18 Nov 06:50 Dubai — the release tagged, the ISO

@@ -9,7 +9,7 @@ Proton Pass 1.43.1 (`78272b6fa58f4a1abaac99321d503a20@proton.me`), each pinned b
 |---|---|---|
 | DisableAppUpdate, ExtensionUpdate false | nothing updates by itself; Super+U updates the package | add-on fixes wait for Super+U |
 | DisableTelemetry, DisableFirefoxStudies, DisableFeedbackCommands | no phoning home, no experiments | nothing he uses |
-| DisablePocket, FirefoxHome all off, NewTabPage false, Homepage none | the empty start page, no feeds or sponsors | nothing |
+| FirefoxHome all off, NewTabPage false, Homepage none | the empty start page, no feeds or sponsors (no DisablePocket: Firefox 160 has no Pocket and no handler for it, its omni.ja's modules/policies/Policies.sys.mjs read 23 Nov 2026) | nothing |
 | FirefoxSuggest, SearchSuggestEnabled off | typed text is not sent while typing | no live suggestions |
 | UserMessaging off, OverrideFirstRunPage/PostUpdatePage "" | no nags, no welcome or what's-new tabs | nothing |
 | DisableFirefoxAccounts, DisableProfileImport | signed out, no import prompt | no Firefox Sync |

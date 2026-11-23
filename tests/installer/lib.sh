@@ -204,6 +204,7 @@ world() {   # world fresh|built [--themed]
   # (this machine's own setup files out of it: the fake one starts as Fedora left it — setup writes
   # them; a drivers line already there made repair skip the boot images it must make again)
   rm -f "$W/etc/dracut.conf.d/fedokawaii.conf" "$W/etc/systemd/system/fedokawaii-split.service" \
+        "$W/etc/systemd/system/jellyfin.service.d/60-fedokawaii.conf" \
         "$W/etc/systemd/system/system-update.target.wants/fedokawaii-split.service"
   # (and its file systems as Fedora Server's installer writes them on Btrfs — the PC's first
   # snapshot: no noatime yet, none of the split's subvolumes; setup and the split add those)
@@ -568,6 +569,10 @@ built() {
   : >"$W/usr/local/lib/systemd/user/xdg-desktop-portal-termfilechooser.service"
   : >"$W/usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.termfilechooser.service"
   : >"$W/usr/local/share/xdg-desktop-portal/portals/termfilechooser.portal"
+  # the media server's walls, as s_jellyfin leaves them (only the media folder of the home)
+  mkdir -p "$W/etc/systemd/system/jellyfin.service.d"
+  printf '%s\n' "# installed by setup.sh — Jellyfin sees only the media folder of the home" "[Service]" "ProtectHome=tmpfs" \
+    "BindReadOnlyPaths=-/home/fkuser/media" >"$W/etc/systemd/system/jellyfin.service.d/60-fedokawaii.conf"
   # the notices' mako, as build_mako leaves it: the binary (its options' names in it), the
   # unit's drop-in, the record of what it was built from (the pins and the patch)
   mkdir -p "$W/usr/local/bin" "$W/usr/local/lib/systemd/user/mako.service.d"

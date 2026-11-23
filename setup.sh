@@ -2357,6 +2357,15 @@ TXT
   setfacl -m u:jellyfin:x "$TARGET_HOME"
   setfacl -R -m u:jellyfin:rX "$TARGET_HOME/media"
   setfacl -R -d -m u:jellyfin:rX "$TARGET_HOME/media"
+  # the server sees nothing of the home but ~/media: the ACL above lets it through the home, and every folder there
+  # that others may enter (~/.config, ~/.local and the like) would be open to it (sec1); an empty /home, the media folder in it
+  # read-only (systemd.exec: ProtectHome=tmpfs is for this, with BindReadOnlyPaths=; its "-": a ~/media deleted never
+  # stops the server; man page of systemd 262, read 23 Nov 2026)
+  local unit=/etc/systemd/system/jellyfin.service.d/60-fedokawaii.conf want
+  want=$(printf '%s\n' "# installed by setup.sh — Jellyfin sees only the media folder of the home" "[Service]" "ProtectHome=tmpfs" "BindReadOnlyPaths=-$TARGET_HOME/media")
+  if [[ $(cat "$unit" 2>/dev/null) != "$want" ]]; then
+    write_file "$unit" <<<"$want"; systemctl daemon-reload; systemctl try-restart jellyfin.service || true
+  fi
   systemctl enable --now jellyfin.service
   # the wizard over the API: user dia, no password (LAN only), three libraries, VAAPI
   install -m 0755 "$REPO_DIR/configs/setup/kawa-jellyfin-wizard" /usr/local/sbin/kawa-jellyfin-wizard

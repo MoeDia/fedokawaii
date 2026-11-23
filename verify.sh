@@ -513,6 +513,8 @@ check "secrets.sh private (yours, chmod 600)"          bash -c '[[ ! -e $1 ]] ||
 # Jellyfin: the service runs, 8096 is open on the LAN zone only (setup.sh s_jellyfin, net-allow.list)
 check "Jellyfin runs (media server, LAN only)"         systemctl is-active --quiet jellyfin.service
 check "Jellyfin's port 8096 is not open on the public zone" bash -c '! firewall-cmd --zone=public --query-port=8096/tcp --quiet'
+# (its walls come with the login, s_finalize's s_jellyfin: none yet at the build's gate)
+((PRE)) || check "Jellyfin sees only ~/media of your home" bash -c '[[ $(systemctl show -P ProtectHome jellyfin.service) == tmpfs ]] && systemctl show -P BindReadOnlyPaths jellyfin.service | grep -qF -- "$1/media"' _ "$TARGET_HOME"
 # torrents: one key, in secrets.sh only; Prowlarr takes it, kawa-torrents reads it there
 # shellcheck disable=SC2016  # expanded by the user's bash, after sourcing the file
 pkey=$(U bash -c '. "$1" >/dev/null 2>&1; printf %s "${PROWLARR_API_KEY:-}"' _ "$TARGET_HOME/.config/fedokawaii/secrets.sh" 2>/dev/null) || pkey=""

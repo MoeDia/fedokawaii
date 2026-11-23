@@ -14,13 +14,14 @@
 53317/tcp   lan    always  LocalSend: files coming in
 53317/udp   lan    always  LocalSend: devices finding each other
 8096/tcp    lan    always  Jellyfin: the TV, phone and Mac on the home network
+7359/udp    lan    always  Jellyfin: the TV and phone apps find the server (its AutoDiscovery, on as it comes: /etc/jellyfin/network.xml)
 22/tcp      lan    ssh     SSH, keys only
 546/udp     lan    always  DHCPv6: the router's answers
 53/tcp      local  always  systemd-resolved: names, for this computer
 53/udp      local  always  systemd-resolved: names, for this computer
 323/udp     local  always  chrony's control port
 9696/tcp    local  always  Prowlarr
-11434/tcp   local  always  Ollama: the update's local fixer
+11434/tcp   local  always  Ollama, where one was installed by hand (the update's fixer is not it: its own model, over a socket)
 68/udp      shut   always  DHCP: the answers follow our own requests
 5353/udp    shut   always  mDNS: browsers and Steam listen; nothing here answers it
 27036/tcp   shut   always  Steam: Remote Play, never opened

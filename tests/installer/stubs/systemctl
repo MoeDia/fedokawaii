@@ -58,9 +58,14 @@ case $verb in
   # started again shows a new one), the last line for ever after; 4242 when there is no file
   # ($FKH/fail-show-silent = N: the next N `show` calls get no answer — PID 1 busy, a reload)
   show)       countdown show-silent && { echo "Failed to get properties: Connection timed out" >&2; exit 1; }
-              [[ $a == *" -P ProtectHome "* ]] && { echo no; exit 0; }   # (a manager's walls: none, on yours)
               prop="" u=""; set -- "${units[@]}"
-              while (($#)); do case $1 in -p) prop=$2; shift 2 ;; --value) shift ;; *) u=$1; shift ;; esac; done
+              while (($#)); do case $1 in -p|-P) prop=$2; shift 2 ;; --value) shift ;; *) u=$1; shift ;; esac; done
+              # (-P PROP U: what U's drop-ins in /etc set; ProtectHome none set: no — a manager's walls, none on yours)
+              if [[ $a == *" -P "* ]]; then
+                v=$(cat /etc/systemd/system/"$u".d/*.conf 2>/dev/null | sed -n "s/^$prop=//p" | tail -n1)
+                [[ -z $v && $prop == ProtectHome ]] && v=no
+                echo "$v"; exit 0
+              fi
               # (-p ActiveState -p SubState -p ExecMainCode -p ExecMainStatus of dnf's unit: its end)
               if [[ $prop == ExecMainStatus && $a == *" -p ActiveState "* ]]; then
                 r=$(awk -v u="$u" '$1 == "ended" && $2 == u { r = $3 } END { print r }' "$FKH/units")

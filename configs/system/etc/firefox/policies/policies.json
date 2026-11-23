@@ -4,7 +4,6 @@
     "ExtensionUpdate": false,
     "DisableTelemetry": true,
     "DisableFirefoxStudies": true,
-    "DisablePocket": true,
     "DisableFirefoxAccounts": true,
     "DisableFeedbackCommands": true,
     "DisableProfileImport": true,

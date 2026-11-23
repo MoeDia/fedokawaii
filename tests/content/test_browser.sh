@@ -55,4 +55,13 @@ B --is-open; r=$?; [[ $r == 0 || $r == 1 ]] && _ok || _no "status $r"
 case_ "a home with a space and an accent (links open from there)"
 setup; install_ff; HOME="$TMP/h é m" B https://x.y; eq "$?" 0; has "$(got)" "https://x.y"
 
+case_ "every policy of ours does something in the installed Firefox: a handler in its own Policies.sys.mjs (sec1: Firefox 160 still accepts DisablePocket in its schema, and does nothing with it)"
+oj=/usr/lib64/firefox/browser/omni.ja
+if [[ -r $oj ]] && command -v unzip >/dev/null; then
+  impl=$(unzip -p "$oj" modules/policies/Policies.sys.mjs 2>/dev/null)
+  for k in $(python3 -c 'import json, sys; print(" ".join(json.load(open(sys.argv[1]))["policies"]))' "$REPO/configs/system/etc/firefox/policies/policies.json"); do
+    grep -qE "^  $k: \{" <<<"$impl" && _ok || _no "$k: no handler in $(rpm -q firefox 2>/dev/null)"
+  done
+else _ok; fi
+
 done_

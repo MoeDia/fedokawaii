@@ -17,4 +17,11 @@ done
 grep -qi 'music' "$w" && _no "a music library" || _ok
 grep -q '"Password":"[^"]' "$w" && _no "a password in the wizard" || _ok
 
+case_ "the server sees nothing of the home but ~/media (S196.3 sec1: the home's ACL let it read every world-readable file there)"
+d=$(sed -n '/^s_jellyfin() {/,/^}/p' "$REPO/setup.sh")
+for k in 'jellyfin.service.d/60-fedokawaii.conf' 'ProtectHome=tmpfs' 'BindReadOnlyPaths=-$TARGET_HOME/media' 'systemctl daemon-reload' 'try-restart jellyfin.service'; do
+  grep -qF -- "$k" <<<"$d" && _ok || _no "s_jellyfin lacks: $k"
+done
+grep -qF 'ProtectHome' "$REPO/verify.sh" && _ok || _no "verify does not hold the server's view of the home"
+
 done_
