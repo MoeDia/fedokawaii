@@ -198,7 +198,7 @@ def first_boot(name, done):
     import first_boot as fb
     fb.phase_done, fb.clean_up, fb.restart = lambda: done, lambda: None, console.restart
     fb.stopped(Shown([("", name)]), ["12:04:31  ✔ fonts, icons, toolkit themes",
-                                     "12:09:02  ✘ niri: the build failed (exit 2)"])
+                                     "12:09:02  ✘ dwl: the build failed (exit 2)"])
 
 
 page(lambda: first_boot("msg-k-setup", False))

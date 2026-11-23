@@ -10,11 +10,11 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 W=/dev/shm/r28/greet/$mood
 rm -rf "$W"; mkdir -p "$W/run" "$W/home" "$W/share/$mood" "$W/frames"; chmod 700 "$W/run"
 cp "$repo/configs/setup/greeter/$mood/"greet-* "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$W/share/$mood/"
-echo "$mood" >"$W/theme"
-sed -e "s|^SHARE = .*|SHARE = \"$W/share\"|" -e "s|^THEME_FILE = .*|THEME_FILE = \"$W/theme\"|" \
+printf '#!/bin/sh\necho %s\n' "$mood" >"$W/sun"; chmod +x "$W/sun"   # (the mood by the clock since s73b: kawa-sun stood in)
+sed -e "s|^SHARE = .*|SHARE = \"$W/share\"|" -e "s|^SUN = .*|SUN = \"$W/sun\"|" \
     -e 's|^        # an Enter in an empty field: nothing to try$|        if ev.type == Gdk.EventType.KEY_PRESS and ev.keyval in ENTER and self.entry.get_text() and self.entry.is_sensitive():\n            self.login(self.entry); return True   # (proof only)\n&|' \
     "$repo/configs/setup/kawa-greet" >"$W/kawa-greet"
-grep -q '(proof only)' "$W/kawa-greet"
+grep -q '(proof only)' "$W/kawa-greet" && grep -q "^SUN = \"$W/sun\"" "$W/kawa-greet"
 cat >"$W/greetd.py" <<'PY_EOF'
 import json, os, socket, struct, sys
 s = socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]); s.listen(1)
