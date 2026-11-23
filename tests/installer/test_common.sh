@@ -181,6 +181,18 @@ printf 'x' >"$TMP/wl/lib/libwlroots-0.20.so"
 lib "wlr_home() { echo '$TMP/wl'; }; DWL_WLROOTS=0.20; wlr_kept; echo kept=\$?; DWL_MAKE=(A=1 'B=x y'); dwl_make_args"
 has "$OUT" "kept=0"; has "$OUT" "B=x y"; has "$OUT" "WLR_INCS=-I/x"; has "$OUT" "-Wl,--disable-new-dtags,-rpath,$TMP/wl/lib"
 
+case_ "session_fonts_reload: the session's bar ended (KILL), mako restarted; a bar of the same user in another runtime folder (a headless kit's) left running"
+# (in a process namespace of its own: no code under test, right or wrong, can reach a bar of this PC's session)
+mkdir -p "$TMP/run" "$TMP/kit" "$TMP/wb"; cp /usr/bin/sleep "$TMP/wb/waybar"; stub systemctl
+OUT=$(unshare --user --map-user="$(id -u)" --map-group="$(id -g)" -pf --mount-proc bash -c '
+  env XDG_RUNTIME_DIR="$2/run" "$2/wb/waybar" 300 & s=$!
+  env XDG_RUNTIME_DIR="$2/kit" "$2/wb/waybar" 300 & k=$!
+  sleep 0.2
+  LOG_FILE=$2/log STATE_DIR=$2/state TARGET_UID=$(id -u) TARGET_RUNTIME=$2/run bash -c ". \"\$1/lib/common.sh\"; session_fonts_reload" _ "$1"
+  echo "rc=$?"; wait "$s"; echo "session=$?"; kill -0 "$k" 2>/dev/null && { echo "kit=running"; kill "$k"; }' _ "$REPO" "$TMP" 2>&1)
+has "$OUT" "rc=0"; has "$OUT" "session=137" "the session's bar ended by KILL: $OUT"; has "$OUT" "kit=running" "the kit's bar left alone: $OUT"
+called '^systemctl --user --no-block restart mako.service'
+
 case_ "the harness's guard: this machine's accounts changed during a test file are caught, and fail it"
 # shellcheck disable=SC2034  # (read by host_sums and host_guard)
 ( HOST_FILES=("$TMP/acct"); echo a >"$TMP/acct"; HOST_SUMS=$(host_sums); echo b >>"$TMP/acct"; host_guard ) 2>"$TMP/guard"

@@ -334,12 +334,18 @@ step() {
 # drawn as 伜 on the bar, 27 Oct). The bar is ended with KILL (autostart.sh's keep starts it
 # again; a clean exit would end it for the session), mako restarted as its own unit. The
 # terminals keep their face until their server starts again at the next login (restarting it
-# would close every window). No session: nothing to do.
+# would close every window). No session: nothing to do. Only the session's bar (its XDG_RUNTIME_DIR,
+# /run/user/UID; TARGET_RUNTIME for the tests): one of the same user in a runtime folder of its own is a
+# headless kit's (tools/kit.sh), not his (23 Nov: an apply's kill by name ended the 8-hour soak's bar).
 session_fonts_reload() {
-  local uid=${TARGET_UID:-}
+  local uid=${TARGET_UID:-} rt p bars=()
   [[ -n $uid ]] || uid=$(id -u "${TARGET_USER:-}" 2>/dev/null) || return 0
-  pgrep -xu "$uid" waybar >/dev/null || return 0
-  pkill -KILL -xu "$uid" waybar
+  rt=${TARGET_RUNTIME:-/run/user/$uid}
+  for p in $(pgrep -xu "$uid" waybar); do
+    grep -qzx "XDG_RUNTIME_DIR=$rt" "/proc/$p/environ" 2>/dev/null && bars+=("$p")
+  done
+  ((${#bars[@]})) || return 0
+  kill -KILL "${bars[@]}" 2>/dev/null
   if [[ $EUID -eq 0 ]]; then as_user systemctl --user --no-block restart mako.service
   else systemctl --user --no-block restart mako.service; fi 2>/dev/null
   return 0
