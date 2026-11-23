@@ -61,7 +61,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 19:35 Dubai
+# Round 29 pulse, Mon 23 Nov 19:40 Dubai
 
 Plan: 125 done, 3 now, 1 running, 45 todo
 
@@ -223,6 +223,7 @@ Plan: 125 done, 3 now, 1 running, 45 todo
 ## Last commits
 
 ```
+dbff8107 Mon 19:35 r29 A: A5 done (plan, ledger r29-note-A5); A6 now
 1aeb8d87 Mon 19:34 r29 C: O28: no future times: the audit's 18:5x cells read the commit's 18:43; B1's S3/S4/S5 read their commits' times (17:38, 17:47, 17:55)
 27ef0af4 Mon 19:32 r29 A: A5 docs: guide ch. 20 (a link clicked: added, one notice, no window; the offer: Enter adds, any other key leaves it); design-system §7 torrents' offer line (S206.2). O29: §9 and the top table and §11's wrong-password row: the lock's marks are S188.2's squares (10 x 10, 16 px apart, ink, the newest accent; kawa-lockmod PITCH 16), not S185's flowers; no lock-sense 'flower' left in the guide or the lessons; test_design_doc 69/0
 2d7561b1 Mon 19:30 r29 B: B3: the row's time as measured (18:34-19:24)
@@ -237,7 +238,6 @@ df441fa6 Mon 18:59 r29 B: B3 m05e (O5, F07, F09/F11 torrents): the torrents wind
 3a71b190 Mon 18:43 r29 C: A? C1: O6 audit closure, 120 rows re-classified with evidence
 a9043160 Mon 18:36 r29 A: A4 S206.4: kawa-learn's lesson opening on §11's unroll: de 1-(1-p)^3 over 180 ms (was a spring over 300), whole rows behind the rod until the page is whole (the rod no longer gone for the last 30 %); pty proof: the rod's row 3+round(34*de) at each ~7 ms frame, page whole at 143 ms; test_learn 126/0 and 265/0
 dfa96d33 Mon 18:32 r29 C: O24 the report's sed|cmp Broken pipe (BAK-05, UPK-01); O25 nitpicks ellipsis wording + test
-5035ca04 Mon 18:30 r29 B: plan: B1 done, B3 now (O21, O22)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
