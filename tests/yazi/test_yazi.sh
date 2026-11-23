@@ -115,6 +115,22 @@ EOF
 )
 rm -rf "$W/.dotdir" "$W/.dotfile"
 eq "$(tr '\n' '|' <<<"$inks")" "sub dir 23|a.txt -|p.png -|.dotdir 21|.dotfile 21|" "the inks"
+case_ "B4 G3-07 (§7 Cursor: its name and picture text_on_select, every other ink its own): on the cursor's row the size and age keep muted (21), their units faint (22), as on every other row"
+setup
+inks=$(y <<'EOF'
+wait a.txt
+settle
+key jjj
+settle
+ink a.txt
+inkrow a.txt|6
+inkrow a.txt|B
+inkrow b.txt|6
+inkrow b.txt|B
+quit
+EOF
+)
+eq "$(tr '\n' '|' <<<"$inks")" "a.txt 25|6 21|B 22|6 21|B 22|"
 case_ "Enter on a folder goes into it (yazi's own Enter would open it in the editor)"
 y <<'EOF'
 wait a.txt

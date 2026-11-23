@@ -140,6 +140,7 @@ ROWS=(
   "menus:calendar-prev|setsid -f kawa-calendar; nap 1.5; key Left Left Up|key Escape|0.6"
   "desktop:workspace-2-fetch|chord logo 2; nap 1.2; chord logo Return; nap 1.5; text 'fetch'; key Return|chord logo q; nap 0.8; chord logo 1|3"
   "learning:typing-errors|setsid -f kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing; nap 3; key Return; nap 1; text 'xxxxxxxxxxxxxxxxxxxx'|chord logo q|1"
+  "learning:typing-board|setsid -f kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing; nap 3; key Return; nap 1; chord ctrl b|chord ctrl b; chord logo q|1"
   "lock:saver|saver|:|3"
   "lock:lock|proof|:|0"
   "lock:lock-typed|proof|:|0"

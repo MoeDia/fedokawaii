@@ -608,8 +608,9 @@ class Home(Screen):
         value, vw = r.value, width(r.value)
         name = at_word(r.name, max(w - 4 - (vw + 2 if vw else 0), 0))
         pad = ' ' * max(w - 4 - len(name) - vw, 0)
-        if i == self.cursor:
-            s = bg(SELECT) + fg(ON_SELECT) + '  ' + r.icon + '  ' + name + pad + plain(value) + ' ' + OFF
+        if i == self.cursor:        # (§7 Cursor: its name and picture text_on_select, every other ink its own, all on the tint: B4 G3-07)
+            on = OFF + bg(SELECT)
+            s = on + fg(ON_SELECT) + '  ' + r.icon + '  ' + name + on + pad + value.replace(OFF, on) + on + ' ' + OFF
         else:
             s = '  ' + fg(MUTED) + r.icon + OFF + '  ' + name + pad + value + OFF + ' '
         self.at(row, self.x0 - 1, s)

@@ -53,7 +53,8 @@ function Entity:padding()
 end
 
 -- The list's two columns (yazi.toml: linemode = "kawa"; §7 Files): how big, how old — numbers tabular and right-aligned
--- in muted, their units faint; on the cursor's row the row's own ink. A folder says how many it holds: what yazi has read
+-- in muted, their units faint, on the cursor's row too (§7 Cursor: its name and picture text_on_select, every other ink its
+-- own; B4 G3-07). A folder says how many it holds: what yazi has read
 -- when it has read it, else what plugins/kawa-count.yazi found, in the background, for every folder on the page.
 -- A window too narrow gives up the age, then the size: the names keep their room.
 local LIST_W = 200
@@ -84,10 +85,9 @@ function Entity:highlights()
 	local at = s:match("^.*()[ _%-]")
 	return at and at > #s // 2 and s:sub(1, at - 1) or s
 end
-local function amount(file, number, unit, nw, uw)
+local function amount(number, unit, nw, uw)
 	local n = string.format("%" .. nw .. "s", number)
 	local u = string.format("%-" .. uw .. "s", unit)
-	if file.is_hovered then return ui.Span(n .. " " .. u):bold(true) end
 	-- (bold(true) takes a folder row's bold away: the list draws the row's style first, under this)
 	return ui.Line { ui.Span(n .. " "):fg("21"):bold(true), ui.Span(u):fg("22"):bold(true) }
 end
@@ -118,10 +118,10 @@ end
 function Linemode:kawa()
 	local f = self._file
 	if LIST_W < 36 then return "" end
-	local big = amount(f, how_big(f), select(2, how_big(f)), 4, 2)
+	local big = amount(how_big(f), select(2, how_big(f)), 4, 2)
 	if LIST_W < 52 then return big end
 	local age, unit = how_old(f)
-	return ui.Line { big, "  ", amount(f, age, unit, 3, 3) }
+	return ui.Line { big, "  ", amount(age, unit, 3, 3) }
 end
 
 -- What is not there yet, said quietly where a row's name would stand (§1: faint; never centred, never

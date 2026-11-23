@@ -28,4 +28,9 @@ paper_mark f48067 f48067
 paper_folder fdbf68 fdbf68
 paper_git b5decc b5decc
 paper_time 78cdd0 78cdd0
+dash_mark f48067 cc604d
+dash_folder fdbf68 a57934
+dash_git b5decc 478e64
+dash_time 78cdd0 398aaa
+dash_thumb c5a56e 8c805a
 paper_ink 111314 121b1b

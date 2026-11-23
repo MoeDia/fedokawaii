@@ -223,6 +223,15 @@ class Screen:
                 return "-" if self.ink[y][x] is None else str(self.ink[y][x])
         return "absent"
 
+    def ink_in_row(self, name, text):
+        """the ink of TEXT on the row that holds NAME, after the name (the cursor row's columns: B4 G3-07)"""
+        for y in range(self.rows):
+            row = "".join(self.cells[y])
+            if name in row:
+                x = row.find(text, row.find(name) + len(name))
+                return "absent" if x < 0 else "-" if self.ink[y][x] is None else str(self.ink[y][x])
+        return "absent"
+
     def lit_text(self):
         out = []
         for y in range(self.rows):
@@ -360,6 +369,9 @@ def main(argv):
             print(scr.lit_text())
         elif cmd == "ink":
             print(f"{arg} {scr.ink_of(arg)}")
+        elif cmd == "inkrow":           # inkrow NAME|TEXT
+            name, text = arg.split("|", 1)
+            print(f"{text} {scr.ink_in_row(name, text)}")
         elif cmd == "quit":
             os.write(fd, keys(arg or "q").encode())
             if not until(ended, 3):

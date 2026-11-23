@@ -36,6 +36,7 @@ INK, PALETTE = load_inks()
 FINGER_TOKEN = ('paper_mark', 'paper_folder', 'paper_git', 'paper_time', 'gold',
                 'gold', 'paper_time', 'paper_git', 'paper_folder', 'paper_mark')
 FINGER_INK = tuple(INK[t] for t in FINGER_TOKEN)
+DASH_INK = tuple(INK['dash_' + ('thumb' if t == 'gold' else t[6:])] for t in FINGER_TOKEN)   # (the board's dashes: 3 : 1, G3-02)
 
 
 def load_glyphs():
@@ -288,7 +289,7 @@ class Fingers:
             for y in (15, 16):
                 rows[y][mid - 4:mid + 4] = bytes([INK[h]]) * 8        # (where it wants work: a thicker dash in the ink of how much)
         else:
-            rows[16][mid - 3:mid + 3] = bytes([FINGER_INK[f]]) * 6      # (its finger's zone: a short dash of its paper, under the legend)
+            rows[16][mid - 3:mid + 3] = bytes([DASH_INK[f]]) * 6        # (its finger's zone: a short dash of its paper, under the legend)
         word = keys.PLACE[name][4]
         if word:
             g, gw = word_rows(word)

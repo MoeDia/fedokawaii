@@ -17,7 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'configs/home/.local/lib/fedokawaii/kawatype')
 TOKENS = ('ground', 'surface', 'key', 'edge', 'edge2', 'hi', 'lo', 'faint', 'muted', 'text', 'strong', 'accent', 'accent_hi',
           'accent_lo', 'accent_text', 'text_on_accent', 'lacquer', 'text_on_lacquer', 'lit', 'lit_text', 'asagi', 'flame',
-          'gold', 'yellow', 'teal', 'paper_mark', 'paper_folder', 'paper_git', 'paper_time')
+          'gold', 'yellow', 'teal', 'paper_mark', 'paper_folder', 'paper_git', 'paper_time',
+          'dash_mark', 'dash_folder', 'dash_git', 'dash_time', 'dash_thumb')
+# the board's finger dashes (B4 G3-02): a mark, so 3 : 1 on the ground (design-system §1). Dark: the finger's paper
+# (6.9-12.2); light: the paper toward a deep Wada ink of its own hue, by the least step that reaches 3 : 1.
+DASH = {'dash_mark': ('paper_mark', 'Grenadine Pink', 'Vandyke Red'), 'dash_folder': ('paper_folder', 'Cream Yellow', 'Orange Citrine'),
+        'dash_git': ('paper_git', 'Turquoise Green', 'Diamine Green'), 'dash_time': ('paper_time', 'Calamine Blue', 'Helvetia Blue'),
+        'dash_thumb': ('gold', 'Isabella Color', 'Deep Slate Green')}
 
 
 def palette():
@@ -27,6 +33,9 @@ def palette():
     p = m.palette()[0]
     for mood in p:      # (the little finger's paper: Wada's combination #300 has four, the prompt now wears three)
         p[mood]['paper_mark'] = m.w('Grenadine Pink')
+    for t, (paper, a, b) in DASH.items():
+        p['dark'][t] = p['dark'][paper]
+        p['light'][t] = next(h for i in range(1, 101) if m.contrast(h := m.mix(a, b, i / 100), p['light']['ground']) >= 3)
     return p
 
 

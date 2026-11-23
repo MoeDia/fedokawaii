@@ -122,6 +122,12 @@ def ansi(runs):
     return "".join(out)
 
 
+def lit(runs, words):
+    """the cursor's row (§7 Cursor): every run on the select tint, its name and picture (the runs at WORDS)
+    text_on_select, every other ink its own (a key letter, a mark, a value: B4 G3-07)"""
+    return [(t, mix(SELECT, ON_SELECT if i in words else ink)) for i, (t, ink) in enumerate(runs)]
+
+
 def plain(runs):
     return "".join(t for t, _ in runs)
 
@@ -1260,8 +1266,8 @@ class App:
         title = plain(wrap([(le["title"], "")], max(1, room))[0]) if cols(le["title"]) > room else le["title"]
         pad = " " * max(2, lw - 9 - cols(title) - cols(value))
         if le is self.cursor:
-            s = mix(SELECT, ON_SELECT)
-            return [("  ", s), (mark, s), ("    ", s), (part, s), ("  ", s), (title, s), (pad, s), (value, s), (" ", s)]
+            return lit([("  ", ""), (mark, ink), ("    ", ""), (part, MUTED if done else ACCENT_TEXT), ("  ", ""), (title, ""),
+                        (pad, ""), (value, FAINT if done else MUTED), (" ", "")], {3, 5})
         if quiet:
             return [("      ", ""), (part, FAINT), ("  ", ""), (title, MUTED), (pad, ""), (value, FAINT)]
         return [(" ", ""), (mark, ink), ("    ", ""), (part, MUTED if done else ACCENT_TEXT), ("  ", ""), (title, MUTED if done else ""),
@@ -1880,9 +1886,8 @@ class App:
             value = plain(wrap([(value, "")], max(1, room))[0]) if cols(value) > room else value
             pad = " " * max(2, w - 8 - cols(name) - cols(value))   # (to the heading's last column)
             if i == self.at:
-                s = mix(SELECT, ON_SELECT)
-                runs = [(" ", s), (key, s), ("    ", s), (self.icon(icon), s), ("  ", s), (name, s), (pad, s), (value, s), (" ", s)]
-                put(r, x0 - 1, runs)
+                put(r, x0 - 1, lit([(" ", ""), (key, FAINT), ("    ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
+                                    (pad, ""), (value, MUTED), (" ", "")], {3, 5}))
             else:
                 # (a row's sign muted at rest, as every menu's: design-system's app icon, S114.9, F11)
                 put(r, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
@@ -2236,8 +2241,8 @@ class App:
             pad = " " * max(2, w - run_cols(lead_runs) - cols(name) - run_cols(mark))
             ink = STRONG if c["part"] else ""
             if i == self.hb_at:
-                sel = mix(SELECT, ON_SELECT)
-                put(r, x0 - 1, [(" ", sel)] + [(t, sel) for t, _ in lead_runs + [(name, ""), (pad, "")] + mark] + [(" ", sel)])
+                runs = [(" ", "")] + lead_runs + [(name, ""), (pad, "")] + mark + [(" ", "")]
+                put(r, x0 - 1, lit(runs, {len(lead_runs) + 1}))
             else:
                 put(r, x0, lead_runs + [(name, ink if c["text"] else MUTED), (pad, "")] + mark)
         if rows > 4:

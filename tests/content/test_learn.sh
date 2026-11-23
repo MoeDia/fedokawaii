@@ -239,6 +239,12 @@ for k in '!dump' "s" "p" "b"; do eq "$(pty 118x40 "$k" '!dump' | grep '^--- bold
 s=$(pty 118x40 --arg --part --arg badges '!dump' | screens); has "$s" "the first seal"
 s=$(pty 60x10 G '!dump' | screens); has "$s" "concept map"; lacks "$s" "q  close"; lacks "$s" "start "
 rc 2 kawa-learn --part nonsense </dev/null
+# (B4 G3-07, §7 Cursor: the name and picture text_on_select (25), every other ink its own: the key letter faint 22, a mark and a value as at rest)
+clean
+cur() { pty 118x40 "$@" '!wait' 0.3 '!dump' | sed -n '/^--- cursor/{n;p}'; }
+eq "$(cur)" "s:22 󾀻  start:25 the panel:21" "the room's cursor row"
+eq "$(cur l)" "󾃻:20 󾀯  the panel:25 10 min:21" "a lesson's cursor row (the next one: its seal in accent_text)"
+eq "$(cur h j j)" "1:22 What this is:25" "the handbook's cursor row (a chapter: its number faint)"
 # (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
 clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "enter  next"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the skull at the right end of the bar"; has "$s" "close it with"

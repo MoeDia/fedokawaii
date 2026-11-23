@@ -78,11 +78,44 @@ for line in open(repo + '/configs/home/.local/lib/fedokawaii/kawatype/inks.txt')
         assert (d, l) == (P['dark']['lo'], P['light']['strong']), t
     elif t == 'paper_mark':   # (the little finger's: Wada's, the fourth paper of the prompt's combination)
         assert d == l == m.w('Grenadine Pink'), t
+    elif t.startswith('dash_'):   # (the board's dashes: dark the paper, light toward 3 : 1; their own case, G3-02)
+        assert d == (m.w('Grenadine Pink') if t == 'dash_mark' else P['dark']['gold' if t == 'dash_thumb' else 'paper_' + t[5:]]), t
     else:
         assert (d, l) == (P['dark'][t], P['light'][t]), t
 print('fine')
 PY
 eq "$(cat "$TMP/inks.out")" "fine"
+
+case_ "B4 G3-02: the board's finger dashes are marks, 3:1 on the ground in both moods (dark its paper; light the paper toward a deep Wada ink of its own hue), the lit key's face the paper itself (art.Keyboard)"
+python3 -IB - "$REPO" <<'PY' >"$TMP/dash.out" 2>&1
+import importlib.util, sys
+repo = sys.argv[1]
+sys.path.insert(0, repo + '/configs/home/.local/lib/fedokawaii')
+from kawatype import art, canvas, keys
+spec = importlib.util.spec_from_file_location('w', repo + '/tools/wada-palette.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+hexes = {}
+for line in open(repo + '/configs/home/.local/lib/fedokawaii/kawatype/inks.txt'):
+    if not line.startswith('#'):
+        t, d, l = line.split(); hexes[art.INK[t]] = (t, d, l)
+bad = []
+for dark in (True, False):
+    ground = hexes[art.INK['ground']][1 if dark else 2]
+    fi = art.Fingers(dark, True)
+    fi.lit, fi.heat = {}, {}
+    pic = canvas.Picture(art.KEY_W, fi.h, (8, 18))
+    fi.paint(pic, 1)
+    for name in keys.PLACE:
+        left, r, w = keys.box(name)
+        face_w = w if left + w == art.KEY_W else w - 1
+        ink = pic.rows[r * 20 + 16][left + face_w // 2]
+        t, d, l = hexes[ink]
+        c = m.contrast(d if dark else l, ground)
+        if c < 3:
+            bad.append(f"{'dark' if dark else 'light'} {name} {t} {c:.2f}")
+print(bad or 'fine')
+PY
+eq "$(cat "$TMP/dash.out")" "fine"
 
 case_ "the art as its tool makes it: inks, Sumi UI's letters (tools/build-typing-inks.py)"
 mkdir -p "$TMP/art"
@@ -114,6 +147,37 @@ PY
 )
 eq "$out" "$(printf '%s\n' 'False False False True' 'True True True True')"
 has "$(sed -n '/^class Result/,/^def \|^class [A-Z]/p' "$KW/app.py")" "self.fingers.board = True" "the result: the board, what slipped on it"
+case_ "B4 G3-07 (§7 Cursor: the words text_on_select, every other ink its own): the cursor's row of a list: its name and picture 25, its value in its own inks (a meter, a count), all on the tint"
+out=$(XDG_STATE_HOME=$TMP/g7s XDG_CONFIG_HOME=$TMP/g7c python3 -I - "$KW/.." <<'PY'
+import re, sys; sys.path.insert(0, sys.argv[1])
+from kawatype import app as A
+class T:
+    def write(self, *a): pass
+a = A.App(T(), {}); a.size = (192, 53, 10, 20)
+h = A.Home(a, 'course'); h.layout()
+got = []
+h.at = lambda row, x, s: got.append(s)
+for i in range(len(h.rows)):
+    got.clear(); h.cursor = i; h.draw_row(i)
+    fg = bg = None; runs = []
+    for m in re.finditer(r'\x1b\[([0-9;]*)m|([^\x1b]+)', got[0]):
+        if m[1] is not None:
+            p = [int(v or 0) for v in m[1].split(';')]
+            if p == [0]: fg = bg = None
+            elif p[:2] == [38, 5]: fg = p[2]
+            elif p[:2] == [48, 5]: bg = p[2]
+        else:
+            runs += [(t, fg, bg) for t in re.split(r' {2,}', m[2].strip()) if t]
+    r = h.rows[i]
+    name = [f for t, f, b in runs if r.name.startswith(t)]
+    icon = [f for t, f, b in runs if t == r.icon.strip()]
+    other25 = [t for t, f, b in runs if f == 25 and not r.name.startswith(t) and t != r.icon.strip()]
+    nobg = [t for t, f, b in runs if b != 24]
+    print(i, name[:1] == [25], icon[:1] == [25], other25 or 'none', nobg or 'tinted')
+PY
+)
+lacks "$out" "False" "a name or its picture not 25"
+eq "$(grep -cv ' none tinted$' <<<"$out")" "0" "an ink other than the name's at 25, or a run off the tint: $out"
 case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 4.5:1; the board off until asked, then kept"
 python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" "$TMP/fl" <<'PY2' >"$TMP/fl.out" 2>&1
 import sys

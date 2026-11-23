@@ -2,7 +2,8 @@
 """learn_pty.py COLSxROWS [--arg A]… STEP… — kawa-learn in a terminal of its own, what it draws read back as a
 screen would (cursor moves, erases, text by width; colours, titles and sixels passed over, sixels counted).
 Each STEP: a key's text with backslash escapes (j, \\r, \\x1b[B …) · =COLSxROWS the window takes that size ·
-!dump the screen, between lines "--- screen" · !sixels where each sixel since the last began, "sixel ROW COL" ·
+!dump the screen, between lines "--- screen", then "--- cursor" and the runs on the cursor's tint (48;5;24) with
+their colours (TEXT:FG, FG foot's number or - for the default) · !sixels where each sixel since the last began, "sixel ROW COL" ·
 !wait S · !term a SIGTERM · !hup a SIGHUP · !walk KEY N the key N times, at once · !fuzz SECONDS SEED
 keys, mouse and sizes at random. LEARN_PTY_CELL=WxH: the window says its cells' pixels (else none). At the end it presses nothing: without !term it closes with q, q, and its
 exit status is the program's (124 still running after 5 s; 125 a Traceback in what it wrote)."""
@@ -34,14 +35,60 @@ class Screen:
         self.inks = []
         self.buf = ""
 
+    fg = bg = None
+
     def resize(self, cols, rows):
         self.cols, self.rows = cols, rows
         self.grid = [[" "] * cols for _ in range(rows)]
+        self.ink = [[(None, None)] * cols for _ in range(rows)]
+
+    def sgr(self, a):
+        """the colours SGR sets (38;5;N, 48;5;N, 39, 49, 0), the rest passed over"""
+        i = 0
+        while i < len(a):
+            if a[i] in (38, 48) and a[i + 1:i + 2] == [5]:
+                if a[i] == 38:
+                    self.fg = a[i + 2]
+                else:
+                    self.bg = a[i + 2]
+                i += 3
+                continue
+            if a[i] in (38, 48):
+                i += 5
+                continue
+            if a[i] == 0:
+                self.fg = self.bg = None
+            elif a[i] == 39:
+                self.fg = None
+            elif a[i] == 49:
+                self.bg = None
+            i += 1
+
+    def cursor_runs(self):
+        """the words and signs on the cursor's tint (bg 24), each run of one colour with its colour (spaces join a run)"""
+        out = []
+        for y in range(self.rows):
+            runs = []
+            for x in range(self.cols):
+                c, (fg, bg) = self.grid[y][x], self.ink[y][x]
+                if bg != 24 or c == "":
+                    continue
+                if c == " ":
+                    if runs:
+                        runs[-1][0] += c
+                elif runs and runs[-1][1] == fg:
+                    runs[-1][0] += c
+                else:
+                    runs.append([c, fg])
+            if runs:
+                out.append(" ".join(f"{t.strip()}:{'-' if f is None else f}" for t, f in runs))
+        return out
 
     def erase_line(self, y, x0=0):
         if 0 <= y < self.rows:
             for x in range(x0, self.cols):
                 self.grid[y][x] = " "
+                self.ink[y][x] = (None, None)
 
     def put(self, c):
         if unicodedata.category(c) in ("Mn", "Me", "Cf"):
@@ -53,6 +100,7 @@ class Screen:
                 self.over = True
             elif self.x < self.cols:
                 self.grid[self.y][self.x] = c
+                self.ink[self.y][self.x] = (self.fg, self.bg)
                 if w == 2:
                     self.grid[self.y][self.x + 1] = ""
         self.x += w
@@ -83,7 +131,9 @@ class Screen:
                     self.buf = s[i:]
                     return
                 a = [int(v) if v.isdigit() else 0 for v in m[1].split(";")]
-                if m[2] == "H":
+                if m[2] == "m":
+                    self.sgr(a)
+                elif m[2] == "H":
                     self.y, self.x = (a[0] or 1) - 1, ((a[1] if len(a) > 1 else 1) or 1) - 1
                 elif m[2] == "K":
                     self.erase_line(self.y, self.x)
@@ -155,6 +205,8 @@ def main():
         if st == "!dump":
             print("--- screen")
             print(scr.text())
+            print("--- cursor")
+            print("\n".join(scr.cursor_runs()))
         elif st == "!sixels":
             for y, x in scr.drawn:
                 print(f"sixel {y} {x}")
