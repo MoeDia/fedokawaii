@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 03:50): 38 plan rows open: lane A 12 (sh00 vi i04 i10 v01 x01 x03 A9 fk1 fk2 fk3 o42c); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 ws1 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 29 (4.8/h); at that pace the plan is finished Tue 24 Nov 11:00. Nitpicks (S207.1: nothing ships while one is open): 804 open, 25 settled in the last hour, 33.2/h over 6 h: finished Wed 25 Nov 04:00.
+ROWS LEFT (Tue 24 Nov 03:55): 38 plan rows open: lane A 12 (sh00 vi i04 i10 v01 x01 x03 A9 fk1 fk2 fk3 o42c); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 ws1 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 28 (4.7/h); at that pace the plan is finished Tue 24 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 804 open, 25 settled in the last hour, 33.2/h over 6 h: finished Wed 25 Nov 04:00.
 
 overseer: 03:10 Tue, 18 open findings (O6 O27 O32 O34 O47 O48 O50 O52 O53 O54 O55 O56 O57 O58 O59 O60-tooling O61 O62) + ruling O9. Checked fixed: O45 (test_upkeep 335/0 on ce5d80f1, rc=0 01:23), O49 (a8310891: B and D dead, A and C live, answers.md:81). Re-run by the overseer: test_lesson_wording 7/1 (red on main since 3c3bf4ad, 22:01 Mon: O54), test_bargaps 7/0. New: O54 (main red 5 h, lesson firefox-search-tabs, lane A). O55 (a18 and gd02 uncommitted since 01:18, so HEAD still has 116 code-judged and 27 days-88-90 cells; 7 file-judged cells left in the tree; lane C). O56 (x03 closed before his approval, and the mock is a 7-glyph font diagram, not the bar at 2x; lane A). O57 (nitpicks: 0 settled 01:00-03:00, 829 open; n15 had 5 sittings with nothing closed, 4a3ebce2 says it again; n02 and n03 never started; the helium/widevine reason is wrong, O35's lines are deliberate; lane C). O58 (fk1 suite3 ended 01:44 with 7 of 199 red, test_front 38/112, nobody named them; fk2 'running' with no unit; lane A). O59 (soak over: kawa-panel's own memory monotonic 44.5 to 47.5 MB, +0.67 MB/h; kit exit 2 from kit.sh edited under the run, while the verdict says pass; lane C). O60 (the shared index held staged deletions of r29-note-B5g and the handover's index rule; the overseer unstaged them under commit.lock, the working tree untouched; the tooling guard is lane C's). O61 (step-down fixed at 5 h ignores the 02:20 reset, so Opus rows run on Sonnet until about 06:36; every lane at the limit 01:36-02:25; 6-minute sittings; no meter line). O62 (his waybar and panel run in r29-* transient units). Pace 01:00-03:00: 15 commits (A 5, B 1, C 9, 5 of C's being 'none closable' or plan); about 50 minutes lost to the limit. Plan: 167 done / 2 now / 3 running / 33 todo. Audit at HEAD: 54 fail, 116 code-judged (7 in the tree). No tag since v2026.11.19. ws1's suite runs on bc1bf24a (started 02:16). Units: r29-continue (+@A), r29-pulse.timer and r29-watch.timer active; @B and @D off by lanes-off.
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
@@ -111,6 +111,7 @@ budget: lane C n02 03:43: O55/O52 landed (d38bc96f: audit verdicts, 0 N/A with n
 budget: lane A Tue 24 Nov 03:43 sonnet: x03 still waits for his yes (none in answers.md); no new O block for lane A; nothing built; no subagents
 budget: lane A Tue 24 Nov 03:47 sonnet: x03 still waits for his yes (none in answers.md); no new O block for lane A; nothing built; no subagents
 budget: lane C Tue 24 Nov 03:48 sitting: n02 read only; S1.1 S1.2 S1.4 not closable on r28's files (not on branch pulse, two PNGs over 3 MB, picker.json lacks d-i); nothing closed, no meter reading available; O57-O61 conductor items untouched this sitting
+budget: lane A Tue 24 Nov 03:51 sonnet: x03 still waits for his yes (none in answers.md); no new O block for lane A; nothing built; no subagents
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -119,7 +120,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 03:50 Dubai
+# Round 29 pulse, Tue 24 Nov 03:55 Dubai
 
 Plan: 167 done, 2 now, 3 running, 33 todo
 
@@ -325,6 +326,7 @@ Plan: 167 done, 2 now, 3 running, 33 todo
 ## Last commits
 
 ```
+9217ef0b Tue 03:50 r29 C: n02: S1.1 S1.2 S1.4 read against r28's files: not closable, reasons on the row (0 closed)
 2ebe4caa Tue 03:45 r29 C: n02: times in the notes are the sitting's own clock (03:43)
 93556570 Tue 03:43 r29 C: n02: S114.1 S114.4 closed on the pulse log and its first line; 16 S-CLOSE/teardown rows handed on to r03 with the state read (2 closed, 16 handed; the batch of 30 is short: the rest are round-28 pulse lines no state shows)
 d38bc96f Tue 03:40 r29 C: O55/O52: a18 and gd02 land: audit verdicts re-judged on today's evidence (27 stale texts out, 7 file-judged cells and s73c/s67d6a/s61d/m11b/s67e/s57a/s60 run on test_superseded 49/0, s61b2 in the dojo image, s109f4 and s111b 'not proven: needs the VM (r04)', sb08 split verdicts); the Guide's skull -> arrow, sumi.plymouth's description; test_learn arrow case. test_learn 'gd02' run at a18 (proof/a18/gd02)
@@ -339,7 +341,6 @@ de5c51a2 Tue 03:07 r29 A: x04 done, x03 back to now (O56)
 4a3ebce2 Tue 03:00 r29 C: n15: performance rows checked live, none closable; S198.1 still fails
 57717d96 Tue 02:56 r29 A: x04: memtest86+ boot doc (rm03, from the Fedora 45 package's own scripts); ROUGH line updated
 d0cd51df Tue 02:54 r29 C: n15: lock sheet judged, shows the kit boxes not the S185 lock; no row closable
-1566d5f1 Tue 02:50 r29 A: x04: h02b lua in the manifest (the Lua lessons run it), strace waits for its wip lesson; PACKAGES.md, programs.txt, not-launched
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
