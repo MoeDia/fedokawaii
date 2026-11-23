@@ -143,6 +143,10 @@ case_ "a scroll's two rods and silk edges lead every unroll and roll-up at full 
 ! grep -q 'smooth(.*/ 0\.22)' "$P" && _ok || _no "a fade term (/ 0.22) is back"
 has "$(added scrollrods)" 'rodbar(d, parent, 11, 0, x, foot, w, -1, a);'
 has "$(added rodsend)" 'wlr_scene_node_destroy(&d->rod[i]->node);'
+case_ "the rod's shadow on the paper is every frame's (§4: dwl.colors' shadow1 then shadow2), never the ink thinned (B4 G2-01: a grey-green smudge on light paper)"
+has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, len, bordercolor[1], a);'
+has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, len, bordercolor[2], a);'
+! sed -n '/^+rodbar(/,/^+}/p' "$P" | grep -q 'washink, a \*' && _ok || _no "a rod's shadow row is the ink thinned"
 case_ "a ghost never takes the pointer, is freed with its monitor and at exit, and stays above the window that takes the focus after it"
 grep -q '^+		if (g->mon == m)$' "$P" && grep -A1 '^+	wl_list_for_each_safe(g, gtmp, &ghosts, link)$' "$P" | grep -q 'ghostfree(g);' \
   && grep -q 'rodsend(&g->rods);' <(added ghostfree) && _ok || _no "ghost lifecycle"

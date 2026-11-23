@@ -3011,7 +3011,7 @@
  void
  startdrag(struct wl_listener *listener, void *data)
  {
-@@ -2879,38 +4624,1819 @@ tagmon(const Arg *arg)
+@@ -2879,38 +4624,1828 @@ tagmon(const Arg *arg)
  		setmon(sel, dirtomon(arg->i), 0);
  }
  
@@ -3972,9 +3972,19 @@
 +	wlr_scene_node_set_position(&d->rod[i]->node, vert ? at : from, vert ? from : at);
 +}
 +
++/* a row of a frame's shadow (§4: s premultiplied, as dwl.colors' shadow1 and shadow2 are kept) */
++static void
++rodshade(Rods *d, struct wlr_scene_tree *parent, int i, int vert, int from, int at, int len,
++		const float s[4], double a)
++{
++	const float c[3] = { s[3] ? s[0] / s[3] : 0, s[3] ? s[1] / s[3] : 0, s[3] ? s[2] / s[3] : 0 };
++	rodpart(d, parent, i, vert, from, at, len, 1, c, a * s[3]);
++}
++
 +/* one turned rod, ROD_T thick: its lit row, its lacquer, its dark row and ink under; a knob at each
 + * end (jiku-saki), dark lacquer with a lit row; and on the paper's side (side: 1 after it, −1 before)
-+ * three rows of the shadow where the paper goes round it. Eleven pieces from i */
++ * the two rows of every frame's shadow (§4, not the ink thinned: on light paper that was a
++ * grey-green smudge, B4 G2-01) where the paper goes round it. Ten pieces from i (eleven kept) */
 +#define ROD_T 6
 +static void
 +rodbar(Rods *d, struct wlr_scene_tree *parent, int i, int vert, int from, int at, int len, int side, double a)
@@ -3989,9 +3999,8 @@
 +	rodpart(d, parent, i + 5, vert, from + len + 2, at - 1, 4, ROD_T + 2, dark, a);
 +	rodpart(d, parent, i + 6, vert, from - 5, at, 2, 1, lit, a);
 +	rodpart(d, parent, i + 7, vert, from + len + 3, at, 2, 1, lit, a);
-+	rodpart(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, len, 1, washink, a * 0.42);
-+	rodpart(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, len, 1, washink, a * 0.24);
-+	rodpart(d, parent, i + 10, vert, from, side > 0 ? at + ROD_T + 2 : at - 3, len, 1, washink, a * 0.1);
++	rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, len, bordercolor[1], a);
++	rodshade(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, len, bordercolor[2], a);
 +}
 +
 +/* a real scroll, w × h at x, y, f of it open: the two rods, the top one still at the
@@ -4850,7 +4859,7 @@
  }
  
  void
-@@ -2961,6 +6487,9 @@ void
+@@ -2961,6 +6496,9 @@ void
  unlocksession(struct wl_listener *listener, void *data)
  {
  	SessionLock *lock = wl_container_of(listener, lock, unlock);
@@ -4860,7 +4869,7 @@
  	destroylock(lock, 1);
  }
  
-@@ -2968,7 +6497,25 @@ void
+@@ -2968,7 +6506,25 @@ void
  unmaplayersurfacenotify(struct wl_listener *listener, void *data)
  {
  	LayerSurface *l = wl_container_of(listener, l, unmap);
@@ -4886,7 +4895,7 @@
  	l->mapped = 0;
  	wlr_scene_node_set_enabled(&l->scene->node, 0);
  	if (l == exclusive_focus)
-@@ -2977,6 +6524,14 @@ unmaplayersurfacenotify(struct wl_listen
+@@ -2977,6 +6533,14 @@ unmaplayersurfacenotify(struct wl_listen
  		arrangelayers(l->mon);
  	if (l->layer_surface->surface == seat->keyboard_state.focused_surface)
  		focusclient(focustop(selmon), 1);
@@ -4901,7 +4910,7 @@
  	motionnotify(0, NULL, 0, 0, 0, 0);
  }
  
-@@ -2985,12 +6540,25 @@ unmapnotify(struct wl_listener *listener
+@@ -2985,12 +6549,25 @@ unmapnotify(struct wl_listener *listener
  {
  	/* Called when the surface is unmapped, and should no longer be shown. */
  	Client *c = wl_container_of(listener, c, unmap);
@@ -4927,7 +4936,7 @@
  
  	if (client_is_unmanaged(c)) {
  		if (c == exclusive_focus) {
-@@ -3082,6 +6650,7 @@ updatemons(struct wl_listener *listener,
+@@ -3082,6 +6659,7 @@ updatemons(struct wl_listener *listener,
  
  		wlr_scene_node_set_position(&m->fullscreen_bg->node, m->m.x, m->m.y);
  		wlr_scene_rect_set_size(m->fullscreen_bg, m->m.width, m->m.height);
@@ -4935,7 +4944,7 @@
  
  		if (m->lock_surface) {
  			struct wlr_scene_tree *scene_tree = m->lock_surface->surface->data;
-@@ -3110,10 +6679,12 @@ updatemons(struct wl_listener *listener,
+@@ -3110,10 +6688,12 @@ updatemons(struct wl_listener *listener,
  	}
  
  	if (selmon && selmon->wlr_output->enabled) {
@@ -4948,7 +4957,7 @@
  		focusclient(focustop(selmon), 1);
  		if (selmon->lock_surface) {
  			client_notify_enter(selmon->lock_surface->surface,
-@@ -3168,13 +6739,70 @@ urgent(struct wl_listener *listener, voi
+@@ -3168,13 +6748,70 @@ urgent(struct wl_listener *listener, voi
  void
  view(const Arg *arg)
  {
@@ -5024,7 +5033,7 @@
  	printstatus();
  }
  
-@@ -3231,8 +6859,12 @@ xytonode(double x, double y, struct wlr_
+@@ -3231,8 +6868,12 @@ xytonode(double x, double y, struct wlr_
  					wlr_scene_buffer_from_node(node))->surface;
  	}
  
@@ -5038,7 +5047,7 @@
  }
  
  void
-@@ -3279,6 +6911,23 @@ activatex11(struct wl_listener *listener
+@@ -3279,6 +6920,23 @@ activatex11(struct wl_listener *listener
  		wlr_xwayland_surface_activate(c->surface.xwayland, 1);
  }
  
@@ -5062,7 +5071,7 @@
  void
  associatex11(struct wl_listener *listener, void *data)
  {
-@@ -3293,8 +6942,9 @@ configurex11(struct wl_listener *listene
+@@ -3293,8 +6951,9 @@ configurex11(struct wl_listener *listene
  {
  	Client *c = wl_container_of(listener, c, configure);
  	struct wlr_xwayland_surface_configure_event *event = data;
@@ -5073,7 +5082,7 @@
  		wlr_xwayland_surface_configure(c->surface.xwayland,
  				event->x, event->y, event->width, event->height);
  		return;
-@@ -3325,6 +6975,7 @@ createnotifyx11(struct wl_listener *list
+@@ -3325,6 +6984,7 @@ createnotifyx11(struct wl_listener *list
  	LISTEN(&xsurface->events.destroy, &c->destroy, destroynotify);
  	LISTEN(&xsurface->events.dissociate, &c->dissociate, dissociatex11);
  	LISTEN(&xsurface->events.request_activate, &c->activate, activatex11);

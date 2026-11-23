@@ -767,7 +767,7 @@ again (it leaves at once and comes to rest in its top edge), never de reversed i
 
 | move | what | curve | ms (refreshes at 144 Hz) |
 |---|---|---|---|
-| a menu, panel, popup, notice or dialog shown | **unrolls** from its top edge: two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, 3 rows of shadow where the paper goes round, 2 px of the mount's silk along the paper's edges; closed, the rods lie one on the other; the top rod stays, the other travels down carrying the paper's edge; the picture never moves or scales, it is uncovered | de | 180 (26) |
+| a menu, panel, popup, notice or dialog shown | **unrolls** from its top edge: two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, the two rows of every frame's shadow (§4) where the paper goes round, 2 px of the mount's silk along the paper's edges; closed, the rods lie one on the other; the top rod stays, the other travels down carrying the paper's edge; the picture never moves or scales, it is uncovered | de | 180 (26) |
 | …put away | **rolls up**: the lower rod travels back up into the top one, then both are gone | de | 140 (21) |
 | a menu (kawa-panel) open | keeps its rods and silk, full, for as long as it is open (mounted); a dialog (kawa-dialog) and a notice show theirs only while they move | — | — |
 | the desktop's own floating windows (kawa-term --float: Super+R, W …; the warm windows Super+N, V) shown · put away | as a menu: they are scrolls, with rods | de | 180 · 140 |
