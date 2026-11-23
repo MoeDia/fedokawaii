@@ -59,7 +59,7 @@ PKG_MEDIA=(
 # Vulkan: Fedora's own driver (RADV on AMD, ANV on Intel), 64-bit (the play world's games bring their
 # own, 32-bit too, in their Flatpak runtime). RPM Fusion's
 # freeworld build of it adds only Vulkan's own H.264/HEVC video, which nothing here uses (mpv
-# and Helium decode through VA-API: mesa-va-drivers-freeworld), and its 64- and 32-bit packages
+# decodes through VA-API: mesa-va-drivers-freeworld), and its 64- and 32-bit packages
 # have clashed over a shared file (Mesa 26.1/26.2)
 PKG_GPU_COMMON=(mesa-dri-drivers mesa-vulkan-drivers vulkan-loader linux-firmware)
 PKG_GPU_amd=(amd-gpu-firmware mesa-va-drivers-freeworld lact
@@ -95,7 +95,7 @@ PKG_SESSION=(greetd greetd-selinux xorg-x11-server-Xwayland    # the login manag
   cage python3-gobject gtk3                                     # the login screen: kawa-greet (GTK) in cage, a kiosk compositor
   plymouth-plugin-script plymouth-plugin-label)                 # the boot splash (the "sumi" Plymouth theme is a script); the label: Plymouth 26's script plugin crashes without text rendering (4 Nov, F45: ply_console_viewer_hide on NULL)
 PKG_DESKTOP=(
-  pipewire wireplumber pipewire-pulseaudio pipewire-alsa  # audio (Pulse API for Helium; ALSA for programs
+  pipewire wireplumber pipewire-pulseaudio pipewire-alsa  # audio (Pulse API for Firefox; ALSA for programs
                                                           #   that open it directly)
   pipewire-utils                                          # pw-dump: the audio popup lists outputs/inputs from it
   wiremix playerctl cava                                  # per-app mixer (a terminal window), media keys, the bar's music meter
@@ -217,7 +217,7 @@ RETIRED_PKGS=(unzip mediainfo    # unzip: 7zip opens zips too · mediainfo: ffpr
               fuzzel                # the launcher and every menu are kawa-panel's (its sums worked out as you type)
               pipx python3.13       # (for torrra, gone: kawa-torrents runs on Fedora's python3 and libtorrent)
               nss                   # it came for FireAlpaca's web view (gone, r28 d2): Fedora's own deps keep it
-              lpf-spotify-client lpf spotify-client)   # Spotify is its web player in a Helium app window
+              lpf-spotify-client lpf spotify-client)   # Spotify is its web player in a Firefox window
                                                        #   now; lpf's account and folder: setup.sh, lpf_leftovers_out
 
 # ── never present after setup (removed, replaced, or out of scope) ─────────

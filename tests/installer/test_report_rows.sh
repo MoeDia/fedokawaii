@@ -62,12 +62,35 @@ run "RES-03 waybar's children"; eq "$RC" 0 "$OUT"
 stub ps "echo '   6000      60 S    sleep 1000'"
 run "RES-03 waybar's children"; eq "$RC" 1
 
-case_ "BRV-02: another Chromium program's GPU process (--disable-gpu) is not the browser's"
-stub ps "cat <<'EOF'
-/opt/discord/Discord --type=gpu-process --disable-gpu --use-gl=disabled
-/opt/helium/helium --type=gpu-process --ozone-platform=wayland --use-angle=vulkan
-EOF"
-run "BRV-02 the browser draws with the GPU"; eq "$RC" 0 "$OUT"
+case_ "BRV-01/02, SPOT-07, BRV-03: Firefox (S175, O35): its environment, its render node, its profile's Widevine and colours"
+stub pgrep 'exit 1'
+run "BRV-02 the browser draws with the GPU"; eq "$RC" 0 "$OUT"; has "$OUT" "not running"
+run "BRV-01 the browser through the wrapper"; eq "$RC" 0 "$OUT"
+sleep 30 & SP=$!
+stub pgrep "echo $SP"
+run "BRV-02 the browser draws with the GPU"; eq "$RC" 1 "$OUT"; has "$OUT" "holds 0 render node"
+run "BRV-01 the browser through the wrapper"; eq "$RC" 1 "$OUT"
+kill "$SP" 2>/dev/null
+RN=$(ls /dev/dri/renderD* 2>/dev/null | head -n 1)
+if [[ -n $RN && -r $RN ]]; then
+  MOZ_ENABLE_WAYLAND=1 bash -c "exec 9<$RN; exec sleep 30" & SP=$!; sleep 0.2
+  stub pgrep "echo $SP"
+  run "BRV-02 the browser draws with the GPU"; eq "$RC" 0 "$OUT"
+  run "BRV-01 the browser through the wrapper"; eq "$RC" 0 "$OUT"
+  kill "$SP" 2>/dev/null
+fi
+run "SPOT-07 Widevine is in place"; eq "$RC" 0 "$OUT"; has "$OUT" "has not made its profile"
+FXD=$HOME/.config/mozilla/firefox; mkdir -p "$FXD/ab.default-release/chrome" "$FXD/old"
+printf '[Profile0]\nPath=old\n\n[Install4F96D1932A9F858E]\nDefault=ab.default-release\nLocked=1\n\n' >"$FXD/profiles.ini"
+run "SPOT-07 Widevine is in place"; eq "$RC" 1 "$OUT"; has "$OUT" "ab.default-release"
+mkdir -p "$FXD/ab.default-release/gmp-widevinecdm/4.10.2934.0"; : >"$FXD/ab.default-release/gmp-widevinecdm/4.10.2934.0/libwidevinecdm.so"
+run "SPOT-07 Widevine is in place"; eq "$RC" 0 "$OUT"
+run "BRV-03 the browser in the desktop's colours"; eq "$RC" 1 "$OUT"
+echo 'body {}' >"$FXD/ab.default-release/chrome/userChrome.css"
+echo 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' >"$FXD/ab.default-release/user.js"
+run "BRV-03 the browser in the desktop's colours"; eq "$RC" 0 "$OUT"
+rm -rf "$HOME/.config/mozilla"
+rm -f "$STUBS/pgrep"
 
 case_ "NET-07: the firewall against the list, its difference named (lib/net.sh: test_net.sh has the rest)"
 stub firewall-cmd 'exit 252'
@@ -249,11 +272,11 @@ run "FONT-17 the terminal's face at its pin"; eq "$RC" 1 "the Nerd Font before i
 run "UPK-22 the timing harness is the toolkit's and runs"; eq "$RC" 0 "$OUT"
 
 case_ "every row the report adds this round parses as checks() splits it (mode, level, seven fields)"
-for n in $(grep -oE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|SPOT-08|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|FETCH-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT" | sort -u); do
+for n in $(grep -oE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|FETCH-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT" | sort -u); do
   l=$(grep -E "^$n " "$RPT"); f=${l#* | }; m=${f%% | *}; f=${f#* | }; v=${f%% | *}
   [[ $m =~ ^(user|ses|root)(\+full)?(\+solo)?(/[0-9]+)?$ && $v =~ ^(fail|warn|info)$ ]] && _ok || _no "$n: mode [$m] level [$v]"
 done
-eq "$(grep -cE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|SPOT-08|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|FETCH-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT")" 116 "116 rows added this round"
+eq "$(grep -cE '^(UPK-(09|1[0-9]|20)|BOOT-3[1-5]|LOGIN-1[678]|DWL-(18|19)|KEY-1[12]|THEME-(19|20|21)|GPU-(09|1[01])|RES-1[2368]|SYS-1[4-9]|PERF-0[1-9]|NET-2[0-5]|AUD-15|SLP-1[2-6]|UI-1[45]|BAR-2[2-7]|CLIP-12|FONT-15|MIME-0[89]|PKG-1[56]|UNIT-11|DISK-1[67]|SEC-1[012]|X11-04|NIGHT-0[123]|WALL-0[34]|BAK-06|LOGIN-19|SLP-2[01]|XDG-0[1-3]|UPK-2[12]|BOOT-46|AUD-21|FONT-1[67]|GIT-01|CALC-01|HUSH-0[1-3]|DL-03|STATE-05|REC-04|OCR-02|BAR-28|PANEL-01|FETCH-03|UI-16|THEME-22|UPK-20|APP-09|REC-01|DISK-18|DEV-01|NVIM-02|PKG-1[78]|MON-08) ' "$RPT")" 115 "115 rows added this round (SPOT-08 folded into SPOT-07, O35)"
 eq "$(grep -oE '^[A-Z0-9]+-[0-9]+[a-z]? ' "$RPT" | sort | uniq -d)" "" "no ID twice"
 
 case_ "BOOT-22: the start that made the disk's layout keeps no shutdown in its journal; any other start does"

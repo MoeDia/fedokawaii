@@ -11,7 +11,7 @@ hotkey toggles, the terminal, neovim, the fzf screens' lists, a notice, and what
 logs itself (theme switches, wallpaper changes). --full (fedokawaii report --perf) times every
 part it can reach: every bar module's click (its dropdown or panel up, its button lit, then
 dark), the three panels, the shell's first prompt and the prompt after a command, yazi, btop
-and lazygit's first frame, Helium from cold, a screenshot, OCR, a recording's start, a preview.
+and lazygit's first frame, Firefox from cold, a screenshot, OCR, a recording's start, a preview.
 What needs timing hooks the desktop does not export (dwl's frame callbacks: a new window's
 first frame, a retile, a workspace switch, hover and slider frames; the login → ready) and
 what would lock you out (the lock, the greeter, the screensaver) is listed as not measured.
@@ -42,6 +42,7 @@ HOME = os.path.expanduser("~")
 N = 5 if QUICK else 10
 results = []          # (what, limit, [ms…], note)
 notes = []
+missing = []        # what --full must time and cannot: each one a FAIL line, never a quiet note
 
 
 def ms_since(t0):
@@ -54,7 +55,7 @@ def have(cmd):
 
 def run(cmd, timeout=10, **kw):
     """CMD's exit status; one past TIMEOUT is ended with all it started (its own process
-    group: Helium's helpers too) and answers 124 — a sample that took the whole limit, never
+    group: Firefox's child processes too) and answers 124 — a sample that took the whole limit, never
     a traceback that ends the run."""
     p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True, **kw)
@@ -218,17 +219,23 @@ def apps():
             os.waitpid(pid, 0)
             os.close(fd)
         add("yazi draws its first screen", 300, s)
-    b = "/usr/bin/helium"
-    if os.access(b, os.X_OK) and FULL:
+
+
+
+def browser():
+    b = "/usr/bin/firefox"
+    if FULL and not os.access(b, os.X_OK):
+        missing.append("Firefox from cold: no browser at /usr/bin/firefox (the desktop's one browser: sudo dnf install firefox)")
+    elif FULL:
         s = []
-        for _ in range(3):
-            d = tempfile.mkdtemp()
-            ms, rc = timed([b, "--headless=new", f"--user-data-dir={d}", "--no-first-run",
-                            "--dump-dom", "about:blank"], 20)
+        for _ in range(5):
+            d = tempfile.mkdtemp()             # (a fresh profile each time: cold, as at the first start)
+            ms, rc = timed([b, "--headless", "--no-remote", "--profile", d, "--screenshot",
+                            os.path.join(d, "shot.png"), "about:blank"], 20)
             shutil.rmtree(d, ignore_errors=True)
             if rc in (0, 124):                   # (124: it hung — the whole 20 s counted, slow)
                 s.append(ms)
-        add("Helium from cold (a fresh profile, headless)", 3000, s)
+        add("Firefox from cold (a fresh profile, headless)", 1500, s)
 
 
 # ── what the desktop times itself: theme switches, wallpaper changes (their logs) ─────────
@@ -531,6 +538,7 @@ def main():
     notices()
     lists()
     apps()
+    browser()
     if FULL:
         bar_modules()
         panels()
@@ -558,9 +566,11 @@ def main():
     print("worst first (p95 against its limit; a spread over half the limit fails too):")
     for _, line in sorted(rows, reverse=True):
         print("  " + line)
+    for m in missing:
+        print("  FAIL  " + m)
     for n in notes:
         print("  ·  " + n)
-    return 1 if bad else 0
+    return 1 if bad or missing else 0
 
 
 if __name__ == "__main__":

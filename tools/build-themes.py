@@ -657,25 +657,6 @@ def gtk3_theme(m, p):
            f'@import url("file:///usr/share/themes/{p["base"]}/gtk-3.0/gtk.css");']
     out += [f"@define-color {k:<26}#{v};" for k, v in gtk_vars(m, p)]
     out += [f"@define-color {'kawa_' + k:<26}#{p[k]};" for k in KAWA]
-    out += ["",
-            "/* Helium (Chromium's GTK mode, theme.sh sets it) samples these same colours for its tab",
-            "   strip, toolbar and menus (its address bar keeps Helium's own). Chromium gives every",
-            "   style node it reads the class .chromium, so the rules below reach Helium only: its",
-            "   accent (checked boxes, the selected row) is the lacquer rather than a dull blend,",
-            "   its tooltips are the palette's, and its tab strip stays the same when the window is",
-            "   not focused. */",
-            f"@define-color {'placeholder_text_color':<26}#{p['muted']};",
-            "treeview.view.cell.chromium:selected:focus { background-color: @accent_bg_color; color: @accent_fg_color; }",
-            "tooltip.background.chromium { background-color: @popover_bg_color; border-color: @headerbar_border_color; }",
-            "tooltip.chromium * { color: @popover_fg_color; text-shadow: none; }",
-            "headerbar.chromium:backdrop { background-color: @headerbar_bg_color; }",
-            "window.background.chromium:not(#kawa-square):not(#kawa-sq) { background-color: @headerbar_bg_color; }",
-            "",
-            "/* Helium's chrome (tabs, address, menus) takes its font from a label it makes and never",
-            "   puts in a window (r28 sa20b): a label with no parent is in Sumi UI at 14 px, every",
-            "   label inside a window inherits as GTK's own default does, so GTK apps keep theirs. */",
-            'label { font-family: "Sumi UI"; font-size: 14px; }',
-            "* > label { font-family: inherit; font-size: inherit; }"]
     out += ["", *SQUARE_NOTE, *square_rules(3)]
     return "\n".join(out) + "\n"
 

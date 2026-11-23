@@ -1,9 +1,9 @@
-# ~/.config/mimeapps.list — what opens what (xdg-open, Helium's downloads, yazi, GTK apps).
+# ~/.config/mimeapps.list — what opens what (xdg-open, Firefox's downloads, yazi, GTK apps).
 # Folders and text open in a terminal window (Files, Editor in ~/.local/share/applications);
 # change one with: xdg-mime default APP.desktop TYPE  (it rewrites this file — theme.sh's
 # --check then lists it, and running Theme puts this version back)
 [Default Applications]
-# the web: Helium
+# the web: Firefox (its entry runs kawa-browser: theme.sh)
 x-scheme-handler/http=org.mozilla.firefox.desktop
 x-scheme-handler/https=org.mozilla.firefox.desktop
 x-scheme-handler/about=org.mozilla.firefox.desktop
@@ -132,7 +132,7 @@ application/vnd.ms-powerpoint=libreoffice-impress.desktop
 application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop
 # CSV and TSV: VisiData in a terminal window (Tables in ~/.local/share/applications). `file`
 # names a CSV text/csv but a TSV text/plain, so from xdg-open a .tsv goes to neovim; from
-# Helium and the GTK programs (GLib types by name) both come here
+# Firefox and the GTK programs (GLib types by name) both come here
 text/csv=kawa-tables.desktop
 text/tab-separated-values=kawa-tables.desktop
 # handwritten notes and PDF annotation: Xournal++

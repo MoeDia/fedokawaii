@@ -430,7 +430,7 @@ defaultyes=True
 # Nor PackageKit, the background updater of software centres (forbidden: dnf only), which
 # PackageKit-Qt6, a library some Qt programs link, recommends. Nor what LibreOffice recommends
 # beyond Writer, Calc and Impress: Java (for its database and old macros — some 200 MB) and
-# its offline help (F1 opens the same help online, in Helium). Nor p11-kit-server (flatpak
+# its offline help (F1 opens the same help online, in Firefox). Nor p11-kit-server (flatpak
 # recommends it; FORBIDDEN_PKGS: the fresh-install run c0e had verify red on it)
 exclude_from_weak=nodejs,nodejs22*,PackageKit,java-*-openjdk-headless,libreoffice-help-*,p11-kit-server
 EOF
@@ -1073,7 +1073,7 @@ s_repos() {
   local r repos c
   rpmfusion_release || die "RPM Fusion's release packages for Fedora $FEDORA_VER could not be fetched (the lines above say why) — run setup again once download1.rpmfusion.org answers (it carries on here)"
 
-  rm -f /etc/yum.repos.d/brave-browser.repo         # (the browser before Helium, an earlier setup's)
+  rm -f /etc/yum.repos.d/brave-browser.repo         # (an earlier setup's browser)
 
   # Claude Code: official signed repo. The key file must hold exactly one key, the one the
   # docs name (a second key appended to it would otherwise be trusted too); it is kept
@@ -1500,7 +1500,7 @@ s_blesh() {
 }
 
 # ── lpf's leftovers ──────────────────────────────────────────────────────────
-# Spotify is its web player now (the launcher's Spotify: open.spotify.com in a Helium app
+# Spotify is its web player now (the launcher's Spotify: open.spotify.com in a Firefox
 # window); its app was built here by lpf until then. lpf, lpf-spotify-client and the
 # spotify-client it built are RETIRED_PKGS: handed back to dnf, whose clean-up (r_hygiene)
 # takes them — /etc/sudoers.d/pkg-build goes with lpf's package. What a package's removal
