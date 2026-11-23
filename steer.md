@@ -2535,3 +2535,40 @@ This replaces S200's model rule until Tue 24 Nov 00:00 Dubai. From then the plan
    Fable never does mechanical work: shooting, re-running tests, moving files.
 4. **Quality over count.** A surface is finished when its sheet passes, not when a row is ticked. Use the extra budget for second looks, for reading neighbouring code before a fix, and for testing in both themes. Do not use it for more rows judged from code.
 5. Everything else stands: the order to the end, S197's three tries, no tag before the rows, and nothing touching his workloads.
+
+## S209
+Owner, Mon 23 Nov 13:57: "hire a super super smart intelligent agent to track this work and be like an OCD extremely technical c-suite executive that makes sure performance is always maximised and the work is on track and everything is moving well, and most importantly no lazy work to finish quickly and no missing any small part at all, and make sure he stays active until this project is done without dying or getting killed by mistake."
+
+Build this first, before the next row. It is round tooling and never ships.
+
+1. **The overseer:** its own Claude Code session on the PC, separate from the sittings, always on Opus.
+   - It runs headless from a systemd user timer every 60 minutes, with a deep pass every 6 hours.
+   - Its instructions live in `.claude/notes/r29-overseer-prompt.md`, written from this block.
+   - It reads the CLI flags in Claude Code's own docs the day it is built.
+2. **What it does each pass.** It reads steer.md (S1 to the latest), pulse.md, the plan, `docs/nitpicks.tsv`, the audit, docs/ROUGH.md, the git log since its last pass, and the newest shots and sheets. Then it checks:
+   - **Lazy work:**
+     - rows closed from code instead of the screen or a test;
+     - tests weakened, skipped or with their asserts removed;
+     - ROUGH.md used to dodge work that could be done;
+     - "N/A" without a reason;
+     - shots taken in one theme only;
+     - fixes with no failing test seen first;
+     - anything marked done that its own check finds is not.
+   - **Missed parts:** each nitpick row against the steer it came from; each surface in the gallery against `docs/design-system.md`. The deep pass looks at the shots itself, at full size.
+   - **Pace and performance:**
+     - commits per hour, a lane idle or looping, the same row on its third sitting;
+     - the S208 budget reading against the target;
+     - framestat and the measured numbers against the last round.
+   - **Order:** no tag before the rows, the ultrareview, the security check and the FK1.0 steps.
+3. **What it can do.**
+   - It writes findings as `## O<n>` blocks in the inbox the sittings read. They carry the force of a steer, below the owner's.
+   - It can reopen any row and say which lane takes it.
+   - It never edits product code, tests or design files. The work is not graded by the one who did it.
+   - A sitting reads the open O blocks before its next row and answers each one in pulse.md, as fixed (with the commit) or disputed (with the evidence). The overseer settles a dispute on its next pass.
+4. **It stays alive.**
+   - It writes a heartbeat line on each pass, in `~/.local/share/r29/overseer.beat` and in pulse.md as "overseer: HH:MM, N open findings".
+   - Its unit restarts on failure, and its timer is persistent, so it catches up after a reboot or sleep.
+   - Every sitting checks the heartbeat first. If it is older than 90 minutes, the sitting restarts the unit and says so in pulse.md.
+   - No clean-up, kill or reset of round processes may touch it. Its unit name is listed as protected in the round's tools.
+   - It is removed only by the last step of the end (round tooling removed), after it has itself confirmed "FK1.0 DONE" with nothing open.
+5. Its own spend counts in the S208 budget, and the gain from it is worth it.
