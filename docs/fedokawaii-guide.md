@@ -7862,8 +7862,8 @@ plays as soon as its files are known; *nothing in it to play* when it holds no f
 **Paste anything.** Anywhere in the window, a paste — or **Ctrl+V** — of a magnet link, a link
 to a `.torrent`, its path or a bare info-hash adds it at once; text with several links in it
 adds them all. A magnet link waiting in the clipboard, or a `.torrent` that came into
-`~/downloads` during the last day, is offered at the top of *downloads*: **Enter** adds it,
-**x** says not now.
+`~/downloads` during the last day, is offered on a line at the top of *downloads*: **Enter**
+adds it, any other key leaves it and does what it does.
 
 Downloads go to **`~/downloads`**, which is its own Btrfs subvolume, so a film you delete gives
 its space back at once rather than living on in snapshots. When one finishes, a notice says so,
@@ -7886,8 +7886,9 @@ watch torrents work.
 ### Magnet links and .torrent files from anywhere
 
 A magnet link clicked in Helium, a `.torrent` opened in yazi or from Helium's downloads, or
-`xdg-open` given either, comes to Torrents (`kawa-torrents --open`): a window opens for it, or,
-when one is already open, the torrent is added there and a notice says so. The first magnet
+`xdg-open` given either, comes to Torrents (`kawa-torrents --open`): it is added at once and one
+notice says so (*added: …*); no window is put in front of you, and the bar's download icon shows
+it coming. When the window is open on another workspace, that workspace lights up. The first magnet
 link you click makes Helium ask whether to open it with *xdg-open*; tick *Always allow* and say
 yes. In a terminal, `kawa-torrents add LINK…` adds without a window and says each on a line
 (*added: …* or *already here: …*); `kawa-torrents magnet FILE.torrent` prints a `.torrent`'s

@@ -22,7 +22,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
 | the desk (S206.1, his numbers, 23 Nov 2026: `DESK` in `tools/build-themes.py`, `C_DESK` in colors.sh) | one solid colour under everything — the wallpaper's default, the lock, the screensaver, the login: `100e0d` (16, 14, 13), the lock's warm black, a step under the windows' ground; nothing on it | `f1ebd7` (241, 235, 215), the cream, a step lighter than the windows |
-| the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | the desk's solid colour (the weave it had went into the wallpaper pack, S206.1); one box 360 × 40 built like a window, one accent flower per key, an accent caret | the same on the day's desk, and its window box |
+| the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | the desk's solid colour (the weave it had went into the wallpaper pack, S206.1); one box 360 × 40 built like a window, one 10 × 10 square per key (the bar's workspace boxes: ink, the newest in the accent; S188.2), an accent caret | the same on the day's desk, and its window box |
 | a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
 | asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
 | the login (LK-2 "dmg", `tools/build-lk2.py`: the lock before design v9, until the login takes the lock's scene) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling; round it the desk (`100e0d`, solid, S206.1), the device's shadow a step under it | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`); round it the day's desk (`f1ebd7`, solid) |
@@ -474,7 +474,9 @@ content, inside its margin of one cell:
   rail, a free column, 60 wide; the keyboard in them leaves a band of `edge` on the list's row, as
   Files does); narrower, they fill the window. Its pieces a cloth of meter segments, three lines on a
   tall window, one on a small. What could be added stands over the list in the
-  magnet's icon (the clipboard's link, a .torrent just downloaded). Find: the Search line, then a
+  magnet's icon (the clipboard's link, a .torrent just downloaded), each one line ending `enter adds it` (`muted`):
+  Enter adds it, any other key leaves it and does its own work; a link clicked anywhere is added with one notice,
+  no window put in front (S206.2, A5). Find: the Search line, then a
   row a result: its kind's icon, its name, then as they fit the site, its age and its size, last the
   seedling (`sprout`) and how many share it; none: `faint`, last. Opened again while its window stands
   elsewhere, the window asks for you (§5: a bell, its workspace `asagi` on the bar).
@@ -692,9 +694,11 @@ accented letter in a song's name) is drawn in Sumi UI.
 - **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
   The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is the desk's one solid colour (§1, S206.1); no
   clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
-  a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one flower in it
-  (5 × 5 drawn 2×, the accent, 20 px apart, the row centred; past 14 it stops growing); empty, a 2 × 14 accent bar
-  blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes with its flowers, which are gone with its last step (§11).
+  a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one square in it,
+  the bar's workspace boxes (S188.2, 19 Nov): 10 × 10, filled, 16 px apart, the row centred, in `ink`, the newest one
+  in the accent; past 14 it stops growing (kawa-lockmod's PITCH 16; measured on the proof's frame: six at x 915–1004,
+  rows 535–544, O29); empty, a 2 × 14 accent bar blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes
+  with its squares, which are gone with its last step (§11).
   The right one: the scene rolls up off the desktop (§11). Nothing fades. What PAM says is one line of words low on
   the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into
@@ -763,7 +767,7 @@ again (it leaves at once and comes to rest in its top edge), never de reversed i
 | a workspace move (Super+1 … 3) | **slides**: the next workspace lies a screen's width beyond the last one, to a higher one on the right; every window of both moves as one body, by the same pixels in each refresh, each with its frame; the ground and the bar stay; a window on both stays; the bar's seal on the new numeral at once | de | 260 (38) |
 | the lock comes | **rolls down** over the desktop: a lacquer rod 12 rows thick (`3f0b00`, `96493f` × 2, `7f2622` × 4, `742924` × 2, `4a1713` × 2, `200e0c`; a gold block 8 × 10, `e2b540`, at each end) travels from over the screen's top to under its foot, the lock unrolled above it, the desktop still there below; the lock's picture never moves or scales | nagare | 720 (104) |
 | the lock goes (the right password) | **rolls up**: the rod rises from under the foot to over the top, the desktop under it | nagare | 600 (87) |
-| a wrong password | the box and its flowers shake: 6, −5, 4, −3, 2, −1, 0 px right of its place, a step at the first refresh of each 40 ms; the flowers gone with the last step | steps | 280 |
+| a wrong password | the box and its squares shake: 6, −5, 4, −3, 2, −1, 0 px right of its place, a step at the first refresh of each 40 ms; the squares gone with the last step | steps | 280 |
 | the screensaver comes · leaves | as the lock: rolls down · rolls up (no lock under it); over the lock (the same ground, awake): at once | nagare | 720 · 600 |
 | login → desktop | the login's last picture **rolls up** off the desktop on the lock's rod; the bar is already there under it | nagare | 600 (87) |
 | a theme switch · a new ground | **the circle** (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): the new mood grows from the screen's centre (960, 540 at 1920 × 1080: the lock box's centre) until it covers the farthest corner; each pixel wholly old or new by its centre, its rim 2 px of the new mood's `accent`; the pointer's picture changes the moment the circle reaches it | nagare | 640 (93) |
