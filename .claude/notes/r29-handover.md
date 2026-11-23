@@ -60,6 +60,7 @@ last clean state and goes on the list); the undo path; never a password, never h
   `date '+%a %d %b %H:%M'`) run in that sitting, never estimated or written ahead.
 - **Another lane's hunks in your file:** stage only yours (`git diff -U1 FILE`'s hunks → `git apply --cached`), take the
   commit lock (`flock ~/.local/share/r29/commit.lock`), run the static area, commit the index; never commit theirs.
+  Build those blobs from the HEAD read *inside* the lock, in a separate index (`GIT_INDEX_FILE=… git read-tree HEAD`): a8310891 was built from a HEAD two seconds old and reverted lane B's 6dab8a39 hunks (173efac5 put them back); the shared index may hold another lane's staged hunks, never overwrite them.
 - **The plan:** `.claude/notes/r29-plan.tsv`, 8 tab columns (the 8th `lane`), exactly one `now` per lane
   (`awk -F'\t' '$3=="now"' …`); edit it with a small python script (never sed across tabs); a row's note says
   what is done, measured, and next. The ledger: a line at the end of `.claude/notes/02-LEDGER.md`
