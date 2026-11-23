@@ -16,3 +16,11 @@ You look before any release. Tags so far: v2026.11.18, v2026.11.19. Shots: `~/.l
 
 What I would do next, in order: close port 6881 and the security check (S196), asobi games, the ultrareview
 (your word), then r02 and r03.
+
+## Login items after S198 (nothing is started ahead of use; read from `configs/home/.config/dwl/autostart.sh`, 23 Nov 2026)
+Before: the same list plus `kawa-warm --start` (Super+N, Super+V and similar windows kept hidden). Removed in 7f61e520.
+- Desktop: waybar, kawa-panel (the menus), mako, foot server (Super+Return), lxqt-policykit-agent, swayidle (idle and lock), kawa-dwlstatus.
+- Watchers: udiskie, kawa-drives, kawa-downloads, kawa-clipkeep, wl-paste (clipboard history).
+- One-shot at login: kawa-display, kawa-theme, kawa-state, kawa-night, kawa-glass, kawa-rgb unlock.
+- Timers: remind, tidy, lessons-upkeep, wallpaper-next, grub-boot-success; kawa-torrents starts on its socket.
+Still open: cold-open timings per surface (launcher 221 ms headless included the panel's start, not a live cost; the rest needs his key presses on the live desktop).
