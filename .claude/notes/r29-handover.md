@@ -15,6 +15,7 @@ commits (flock), commits only the named paths and prefixes `r29 X:`. Lanes touch
 its own plan rows (a small python script, the file re-read just before writing). Budget lines start `budget: lane X`.
 Still to do: docs/nitpicks.tsv, the Opus pass (n01, O16), then the Fable check.
 **Lane D (O31, Mon 23 Nov 20:19):** r29-continue@D on opus, the audit rows a03–a16 (O27: every empty LIVE RESULT a verdict with evidence); the same lock, session, stamp and watch scheme as A and B.
+**Two lanes again (O49, S200, Tue 24 Nov 01:01):** lane A the design and FK rows (x01-x04, vi, i04, i10, v01, sh00, A9, o42c, fk1-fk3) on Sonnet; lane C (r29-continue.service, protected) the audit, nitpick and B5 fixes on Opus, its conductor and release rows on Sonnet. Lanes B and D are named in `~/.local/share/r29/lanes-off`: at the start of their next sitting (never mid-sitting) r29-continue hands their now row to lane C and stops their unit. The pulse's first line is computed (`~/.local/share/r29/r29-first`): rows left per lane, the 6 h pace, the finish hour, the nitpicks' settled-per-hour. A lane back: remove its letter from lanes-off, give it a now row, `systemctl --user start r29-continue@X`.
 
 (History, the S174 round:)
 **The deadline (S174, his words of Tue 17 Nov 14:50): Wed 18 Nov 06:50 Dubai — the release tagged, the ISO
