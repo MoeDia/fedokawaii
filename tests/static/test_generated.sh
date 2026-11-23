@@ -231,5 +231,14 @@ PY
 )
 while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
 eq "$out" ""
+case_ "Firefox's userChrome.css sets only variables the installed Firefox reads (its own omni.ja, var(--NAME…)): a renamed one leaves Firefox's grey (B4 G3-04: --toolbar-bgcolor and --tab-selected-bgcolor, read by Firefox 160 nowhere)"
+fxo=$(ls /usr/lib64/firefox/browser/omni.ja /usr/lib64/firefox/omni.ja 2>/dev/null)
+if [[ -z $fxo ]]; then _ok; else
+  # (Mozilla's omni.ja is a jar unzip reads and Python's zipfile does not)
+  out=$(comm -23 <(grep -oE '^\s*--[A-Za-z-]+:' "${UC:-$REPO/configs/home/.config/fedokawaii/firefox/userChrome.css}" | tr -d ' :' | sort -u) \
+    <(for j in $fxo; do unzip -p "$j" '*.css' 2>/dev/null; done | grep -oE 'var\(--[A-Za-z-]+' | cut -c5- | sort -u) | sed 's/$/ is read by no stylesheet of this Firefox/')
+  while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
+  eq "$out" ""
+fi
 
 done_
