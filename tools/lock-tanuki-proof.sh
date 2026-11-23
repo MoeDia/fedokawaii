@@ -21,7 +21,8 @@ mkdir -p "$W/run" "$W/home" "$W/art" "$W/bin" "$W/mod" "$W/frames"
 chmod 700 "$W/run"
 
 cp "$art"/lock-* "$W/art/"
-: >"$W/gtklock.css"
+# (the stylesheet kawa-lock gives it: the theme's, with the two pictures it names beside it)
+cp "$repo/configs/home/.config/fedokawaii/themes/$mood/"{gtklock.css,lock-scroll.png,lock-fibre.png} "$W/"
 
 make -s -C "$repo/src/kawa-lockmod" O="$W/mod" CFLAGS="-O2 -pipe"
 cat >"$W/mod/pam.c" <<'PAM_EOF'
@@ -111,7 +112,7 @@ b=$(ms "$g"); echo "typing_ms $((${b%.*} - ${a%.*}))" >>"$W/cpu"
 mark right
 wtype -k Return
 wait "$g"; echo "gtklock rc $?" >"$W/rc"
-sleep .5
+sleep 1   # (the unlock's roll-up, nagare 600 ms (§11), whole in the log and the recording)
 [[ -n $measure ]] || { kill -INT "$r"; wait "$r"; }
 PLAY_EOF
 

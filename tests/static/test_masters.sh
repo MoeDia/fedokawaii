@@ -31,7 +31,7 @@ for line in open(lst):
     if len(f) < 6 or f[0] not in ("dark", "light") or not f[5].startswith("toolkit:art/masters/out/"):
         continue
     im = Image.open(repo / f[5][len("toolkit:"):])
-    if f[1].startswith(("lantern-lake-", "kanji-")):   # the wallpapers of our own: 320 x 180 (the weave 640 x 360), their own palette (tools/lantern-lake.py, tools/kanji.py)
+    if f[1].startswith(("lantern-lake-", "still-water-", "kanji-")):   # the wallpapers of our own: 320 x 180 (the weave 640 x 360), their own palette (tools/lantern-lake.py, tools/still-water.py, tools/kanji.py)
         want = (640, 360) if f[1].startswith("kanji-") else (320, 180)
         if im.size != want:
             print(f"{f[1]}: {im.size}, not {want[0]} x {want[1]}")
@@ -48,6 +48,10 @@ PY
 case_ "the lantern-lake pair is what tools/lantern-lake.py draws, pixel for pixel (the shown wallpaper is these, 6 x at 1080p: test_wallpaper.sh)"
 tmpd=$(mktemp -d); python3 -I -B "$REPO/tools/lantern-lake.py" "$tmpd"
 cmp -s "$tmpd/lantern-lake-night.png" "$OUT/lantern-lake-night.png" && cmp -s "$tmpd/lantern-lake-day.png" "$OUT/lantern-lake-day.png" && _ok || _no "the committed masters differ from the tool's drawing"
+
+case_ "the still-water pair is what tools/still-water.py draws, pixel for pixel (S180.3: in the pack, never the default)"
+python3 -I -B "$REPO/tools/still-water.py" "$tmpd"
+cmp -s "$tmpd/still-water-night.png" "$OUT/still-water-night.png" && cmp -s "$tmpd/still-water-day.png" "$OUT/still-water-day.png" && _ok || _no "the committed masters differ from the tool's drawing"
 rm -rf "$tmpd"
 
 case_ "the kanji pair (the default wallpapers) is what tools/kanji.py draws, pixel for pixel"
@@ -56,7 +60,7 @@ cmp -s "$tmpd/kanji-night.png" "$OUT/kanji-night.png" && cmp -s "$tmpd/kanji-day
 rm -rf "$tmpd"
 
 case_ "no paper at any picture's edges: no print margin, frame line or mount left at a side (build-masters' edge check; the master's T18 review 1, must-fix 1)"
-out=$(cd "$REPO" && python3 -I -B tools/build-masters.py --check $(ls "$OUT"/*.png | grep -v -e lantern-lake- -e kanji-) 2>&1)
+out=$(cd "$REPO" && python3 -I -B tools/build-masters.py --check $(ls "$OUT"/*.png | grep -v -e lantern-lake- -e still-water- -e kanji-) 2>&1)
 [[ $? -eq 0 && -z $out ]] && _ok || _no "$out"
 
 case_ "the edge check tells a margin from a plain ground: paper over a darker picture is refused, bare paper with things lying on it is not"
