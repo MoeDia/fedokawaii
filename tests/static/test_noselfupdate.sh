@@ -16,7 +16,8 @@ grep -qF '"${NO_MDNS_UNITS[@]}"; do' "$REPO/setup.sh" && _ok || _no "setup.sh do
 grep -qF '"${NO_MDNS_UNITS[@]}"' "$REPO/verify.sh" && _ok || _no "verify.sh does not check NO_MDNS_UNITS"
 
 case_ "no tracked file enables an updater timer"
-hits=$(git -C "$REPO" ls-files -z -- configs setup.sh theme.sh lib bin | (cd "$REPO" && xargs -0 grep -nIE -- 'enable[^#]*(dnf-automatic|dnf5-automatic|fwupd-refresh|podman-auto-update|flatpak-update)' 2>/dev/null) || true)
+tree_files
+hits=$(grep -E '^(configs|lib|bin)/|^(setup|theme)\.sh$' <<<"$FILES" | tr '\n' '\0' | (cd "$REPO" && xargs -0 grep -nIE -- 'enable[^#]*(dnf-automatic|dnf5-automatic|fwupd-refresh|podman-auto-update|flatpak-update)' 2>/dev/null) || true)
 [[ -z $hits ]] && _ok || _no "$hits"
 
 case_ "programs with a version checker have it off"

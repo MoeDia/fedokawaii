@@ -15,6 +15,8 @@
 #   stub NAME [BODY]                 a stand-in: logs "NAME args" to $CALLS, then runs BODY (sh);
 #                                    $TMP, $STUBS and $CALLS are exported for it
 #   on_exit 'CMD'                    run CMD when the file ends (also on Ctrl+C)
+#   tree_files                       FILES: every file of the project as git keeps it (read from the tree, so
+#                                    tests/run.sh's copy without .git has them too), checked to be the whole tree
 #   Note: sandbox sets LC_ALL=C.UTF-8 — a locale bug only shows when a test sets another
 #   case_ "what it checks"           names the checks that follow in the report
 #   eq GOT WANT [MSG] · has TEXT PART [MSG] · lacks TEXT PART [MSG] · rc WANT CMD…
@@ -135,6 +137,21 @@ stub() {      # stub NAME [BODY] — BODY is sh, run with the stub's arguments (
   chmod 755 "$f"
 }
 
+# tree_files — FILES: the project's files as git keeps them, one path a line from the top, read from the tree:
+# tests/run.sh's copy has no .git, and a sweep over `git ls-files` there read nothing and passed (O39). Left out:
+# .claude's notes (history) and what the .gitignore files leave out. It checks it saw the whole tree (a case of
+# its own), so a list that comes back empty or cut fails.
+tree_files() {
+  FILES=$(cd "$REPO" && find . \( -path ./.git -o -path ./.claude -o -name __pycache__ -o -path './docs/projects/*/target' \
+    -o -path './docs/projects/*/build' -o -path './docs/projects/*/.venv' -o -path './docs/projects/*/*.egg-info' \) -prune \
+    -o -type f ! -path ./docs/projects/dupefind/Cargo.lock ! -path ./docs/projects/snake/snake ! -path ./docs/projects/snake/test-run \
+    -print | sed 's,^\./,,' | sort)
+  local was=$H_CASE n; n=$(wc -l <<<"$FILES")
+  case_ "the sweep's file list is the whole tree"
+  ((n > 1000)) && grep -qxF lib/common.sh <<<"$FILES" && grep -qxF setup.sh <<<"$FILES" && _ok \
+    || _no "only $n files under $REPO, or no lib/common.sh and setup.sh: not the whole tree"
+  H_CASE=$was
+}
 case_() { H_CASE=$1; }
 _ok()  { H_PASS=$((H_PASS + 1)); }
 _no()  { H_FAIL=$((H_FAIL + 1)); printf '  ✘ %s — %s\n' "${H_CASE:-?}" "$1"; }

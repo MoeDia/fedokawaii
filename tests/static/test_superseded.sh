@@ -19,7 +19,8 @@ for n in "${names[@]}"; do
   grep -qF -- "${n%.py}" "$REPO/docs/superseded.md" && _ok || _no "$n is not in docs/superseded.md"
 done
 
-files=$(git -C "$REPO" ls-files | grep -vE '^\.claude/|^docs/superseded\.md$|^tests/static/test_superseded\.sh$')
+tree_files
+files=$(grep -vE '^docs/superseded\.md$|^tests/static/test_superseded\.sh$' <<<"$FILES")
 for n in "${names[@]}"; do
   case_ "nothing tracked is named or refers to $n"
   hit=$(grep -F -- "$n" <<<"$files" | head -n 3 || true)
