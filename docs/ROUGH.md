@@ -1,19 +1,19 @@
-# After the release
+# Cut, and where it went
 
-What the deadline of Wed 18 Nov 2026 06:50 (S174) moved behind the release, so nothing is lost. One list;
-each line says what, and where its notes are (the plan's row in `.claude/notes/r29-plan.tsv` until the round's
-notes leave the tree).
+What the deadline of Wed 18 Nov 2026 06:50 (S174) cut, so nothing is lost. Since S207 (23 Nov) nothing waits for
+"after the release": each line names the row of `.claude/notes/r29-plan.tsv` that takes it before the release, or
+goes with the commit that settled it (O46). One list; a line without a row says why it stays (S197: three tries).
 
 | What | Why it moved | Notes |
 |---|---|---|
-| The row-by-row live audit of the 689-row checklist beyond what the scripts cover | S174.4: the scripts (the suite, the gallery, the measuring script, the function sweep) stand for it before the release; rows about a replaced design are closed as replaced, the rest are not rechecked | rows a01 to a17, v01, i04, i10 |
+| The row-by-row live audit of the 689-row checklist beyond what the scripts cover | S174.4 cut it; O27 put it back: every empty LIVE RESULT a verdict with evidence | rows a04 to a17 (lane D), v01, i04, i10 |
 | The boot and the login in the lock's scene | S174.4: they keep today's look with the new logo | row vi |
-| The guide's PDFs and figures | S174.4 | rows sh00 (figures), d1c |
+| The Guide's figures | S174.4 (its PDF is gone: S63.A5, test_nolearnbrowser) | rows fg1 (lane D), sh00 |
 | The keep, simplify, remove table of every feature | S174.4 | rows s128, d05 |
 | The Claude Code and herdr lesson | S174.4 | row s149 |
 | The research on other projects' failures | S174.4 | row s145 |
 - the iris centre from a wallpaper side file (another wallpaper set: the circle starts mid-screen, design w6); the iris on the live desktop after his next login: frame check
-- Lock segment of the design tour film (nested session/VM) — after release.
+- Lock segment of the design tour film (nested session/VM): the lock is a surface the film does not show, row vi.
 - yazi/test_syncplay save_spot: the solo mpv in the test home stalls at start (cause not found: no strace/gdb symbols; bisect kawa-ipc.lua/kawa-resume.lua/mpris in a copy of the test home) — row t03
 
 - test_status "one row running" (repair, after-dnf, after-upgrade): the count sees the live asobi row (kawa-asobi-root/-session run on this PC) as a second running row; make the test's fresh home isolate asobi's state (found k1, 18 Nov; the update/repair rows themselves are right).
@@ -31,13 +31,11 @@ notes leave the tree).
 - i04 (Thu 19 Nov): notes light air L26 R9 (ragged text, his window never opened); terminal pad FAILs read a stale foot --server: re-measure after his next login.
 - s186 left: kawatype keyboard-picture cut and chess 8 px padding need mocks and his approval (r29-note-s186, test_learn 265/0).
 - s193: games list screen unseen in a shot (no games existed); feature-list line (S153) goes in with the release notes.
-- r29 a01 (Sat 21 Nov 18:10): lessons days 89 js-fetch, 90 htmx-first example fail in test_lessons_course (day 88 flaky). Fix after release. (Its bar-geometry.sh part: fixed in x01.)
-- s86a, s94d: figure shots (img/hi/now-bar-*, jump-*-v2) are not in the tree; re-shoot after release
+- s86a, s94d: figure shots (img/hi/now-bar-*, jump-*-v2) are not in the tree; re-shot with the Guide's figures, row fg1.
 - s60d4 (break-it: wrong clock, corrupt configs and saves in the VM) was cut at 18:00 (S106.3) and never run; audit row says fail (Sat 21 Nov).
 - s68b, s97b (bar audit): evidence gone, not re-run
-- s100d, s107b, s109h, s111a (bar audit): shots, video and clips not in the tree; re-shoot after release
+- s100d, s107b, s109h, s111a (bar audit): shots, video and clips not in the tree; their audit rows get a verdict on today's shots (lane D's a-rows, O27).
 - a01 light bar shot: not taken on the live desktop; the k2 gallery holds both themes (Sat 21 Nov).
-- suite 22 Nov: test_greeter has 3 stale asserts (tanuki twin, markscale, words line) from before the lock became LOCK4 (s185, s188, no tanuki): the greeter twin of the new lock needs its asserts rewritten, after release.
 - suite 22 Nov (final): 11 of 194 files red. Known: lessons_course 88-90 (the browser stand-in, on Firefox since O14), greeter (LOCK4 asserts), report (fixed since). Fixed 22 Nov (stale asserts of the old browser): test_verify, test_autostart, test_keybinds_meaning, test_torture. The rest fixed 22-23 Nov (t08).
 - s79d (audit 174): greeter wallpaper CPU measure not run live
 
@@ -47,11 +45,11 @@ notes leave the tree).
 - s87b: round-28 shot folder gone; learn TUI shots both themes to redo live (r29 audit)
 - d3 (audit r254): power-menu keycaps not shot live; the new-tab keycaps went with the old browser
 
-- audit row su09 (GRUB scene never seen in a VM boot): to be re-checked after the release.
+- audit row su09 (GRUB scene never seen in a VM boot): S207.4's cold boot in the VM, rows k5 and x04 (O8).
 
 - r29 audit sa09 (row 352): deployment-basics and security-basics-1 lessons are still in docs/lessons/wip, not shipped.
 
-- r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): never run, cut; after the release.
+- r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): a ship condition since S207.4, row k5 (the soak running since 23 Nov 18:08), x04.
 - rm03: docs/memtest86plus-boot.md absent from the tree (audit fail, S Mon 23 Nov)
 - h02b: strace and lua are not in lib/manifest.sh (the Harmony 2 lesson uses them); add with evidence, PACKAGES.md, programs.txt (audit row 399).
 - r29 audit sb05 sb06 (a03): Part 2 days 59-129 (71 lessons: Neovim, tests, deployment, security, SQL 68-79, web 80-93, Textual, C, Rust, the six projects, harmony) are written in docs/lessons/wip and never promoted: docs/lessons/days.tsv ends at day 58, so the course stops there.

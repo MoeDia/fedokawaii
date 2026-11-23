@@ -8,7 +8,7 @@ before their own steps and pass after; every ask's proof passes from REPO's root
 accepted as itself; a standard-2 lesson's example (sb04) runs and prints its ```output exactly: its
 ```python fences joined run by python3 (in a fresh PostgreSQL in the dojo's image when they import psycopg), its
 ```bash fences by bash, its ```sql by psql in a fresh PostgreSQL (dojo-standin/sql), its ```html as w3m shows it
-(dojo-standin/page; with a script, once headless Helium has run it: dojo-standin/browse), its ```c built with
+(dojo-standin/page; with a script, once headless Firefox has run it: dojo-standin/browse), its ```c built with
 gcc -std=c23 -Wall -Wextra -Werror under AddressSanitizer and run (dojo-standin/c), in an empty folder
 holding the example's ```file NAME fences; a Part 1 example of
 ```keys (a key pressed, what appears) is held by the lesson's ask proof instead, a Part 2 one always runs.

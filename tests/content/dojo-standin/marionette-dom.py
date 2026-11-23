@@ -3,7 +3,9 @@
 
 Firefox has no --dump-dom; its own remote control (Marionette, the protocol geckodriver speaks:
 firefox-source-docs.mozilla.org/testing/marionette/Protocol.html, read 2026-11-23) is a length-prefixed JSON
-stream on a TCP port. Loads URL, then reads the DOM until it stops changing (5 s at most)."""
+stream on a TCP port. Loads URL, then reads the DOM once the page has loaded, no request it made is open (browse's
+first script counts them in window.__open) and the DOM has not changed for half a second (15 s at most). That
+script is not in the DOM it gives."""
 import json
 import os
 import socket
@@ -64,11 +66,12 @@ try:
     recv()  # the hello
     call("WebDriver:NewSession", {"capabilities": {}})
     call("WebDriver:Navigate", {"url": url})
+    read = ("const d = document.documentElement.cloneNode(true); d.querySelector('#dojo-wait')?.remove(); "
+            "return [document.readyState == 'complete' && !window.__open, '<!DOCTYPE html>' + d.outerHTML]")
     dom, same, t0 = None, 0, time.time()
-    while time.time() - t0 < 5 and same < 3:
-        cur = call("WebDriver:ExecuteScript",
-                   {"script": "return '<!DOCTYPE html>' + document.documentElement.outerHTML", "args": []})["value"]
-        same = same + 1 if cur == dom else 0
+    while time.time() - t0 < 15 and same < 2:
+        done, cur = call("WebDriver:ExecuteScript", {"script": read, "args": []})["value"]
+        same = same + 1 if done and cur == dom else 0
         dom = cur
         time.sleep(0.25)
     sys.stdout.write(dom)
