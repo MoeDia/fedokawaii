@@ -7,6 +7,7 @@ the dwl window manager, patched, with retro-Japanese pixel art drawn by hand, in
 light mood (**Super+Shift+W** switches). Fast, keyboard-first, one program for each job.
 
 ![the desktop in the dark mood](docs/figures/desktop-dark.png)
+![the desktop in the light mood](docs/figures/desktop-light.png)
 
 ## Install
 
@@ -29,6 +30,10 @@ Nothing updates by itself. **Super+U** shows when the last update was and when t
 **Super+U → snapshots**: pick the line from before the change, type `yes`, restart. If the
 desktop does not start, the same list is in the boot menu under **snapshots: the system as it
 was**. Your home is never touched by it.
+
+## Learn
+
+**Super+U → Learning** holds the daily lessons: chess, typing, the Learn book and coding.
 
 Everything else is in the handbook (`docs/fedokawaii-guide.md`) and, for the code,
 `tools/README-tools.md`.
