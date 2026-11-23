@@ -59,4 +59,13 @@ case_ "no code line names the demon or the angel, the boot splash is sumi (d04)"
 refs=$(cd "$REPO" && /usr/bin/grep -InE -- '^[^#]*\b(demon|angel|oni)\b' bin/* configs/setup/kawa-* lib/*.sh setup.sh theme.sh fedokawaii.sh 2>/dev/null | head -n 5 || true)
 [[ -z $refs && -d $REPO/configs/setup/plymouth/sumi && $(ls "$REPO/configs/setup/plymouth") == sumi ]] && _ok || _no "still there: ${refs//$'\n'/ }"
 
+# r29 O35 (S175: "Helium goes whatever"): Firefox is the one browser, so nothing the product ships, builds or teaches
+# names Helium: not the Guide, not a lesson, not a check or a comment. Allowed: theme.sh's retire line (it clears an
+# old install's launcher) and helium-bin in FORBIDDEN_PKGS and PACKAGES.md's never-present list (verify fails while it is installed); the tests, the round's
+# notes and history (superseded.md, nitpicks.tsv, the regress list) aside
+case_ "nothing shipped, built or taught names Helium (O35)"
+refs=$(cd "$REPO" && grep -vE '^(tests/|docs/superseded\.md$|docs/nitpicks\.tsv$|tools/regress/README\.md$)' <<<"$files" | tr '\n' '\0' \
+  | xargs -0 /usr/bin/grep -InIi -- 'helium' 2>/dev/null | grep -vE "^theme\.sh:[0-9]+:retire [^ ]*helium\.desktop 'Helium'$|^lib/manifest\.sh:[0-9]+:.*brave-keyring helium-bin |^PACKAGES\.md:[0-9]+:\(chromium, brave-browser, brave-origin, helium-bin\) " || true)
+[[ -z $refs ]] && _ok || _no "$(wc -l <<<"$refs") lines still name it, first: $(head -n 5 <<<"$refs" | cut -c1-120 | tr '\n' ' ')"
+
 done_

@@ -59,7 +59,7 @@ dark, idle, `tools/perf.sh` and `tools/perf-load.sh`). Each budget says why.
 ## 4. Intensity
 
 - **Under load:** every frame and latency metric is measured again with heavy load:
-  a big compile (`make -j$(nproc)` of the kernel tree or dwl in a loop), many Helium tabs
+  a big compile (`make -j$(nproc)` of the kernel tree or dwl in a loop), many Firefox tabs
   (`tools/perf-load.sh`'s scene), heavy disk I/O (`fio`, random 4 k read/write), CPU
   (`stress-ng --cpu 0`). Budgets under load: 0 dropped frames, input p95 ≤ 6 refreshes, the
   lock's animation unchanged.

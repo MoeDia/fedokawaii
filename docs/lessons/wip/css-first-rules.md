@@ -81,12 +81,12 @@ Your three colours go in one place. Change one line, and every page that links s
 ## exercise
 Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Write a :root rule naming three colours: --paper as #f2e8d5, --ink as #3b3228, and --seal as #a8322d, your seal's red. Save with :w.
 
-Real: Under :root, write a body rule: background from --paper, color from --ink, max-width 66ch, margin 0 auto, padding 1rem, line-height 1.6. Then an h1, h2 rule with color from --seal. Save with :wq. In index.html and in log.html, add `<link rel="stylesheet" href="style.css">` inside head, under the title. Predict: what changes in dojo run w3m -dump index.html? Run it, then look in helium index.html. Click to Log: the same looks, from the same file.
+Real: Under :root, write a body rule: background from --paper, color from --ink, max-width 66ch, margin 0 auto, padding 1rem, line-height 1.6. Then an h1, h2 rule with color from --seal. Save with :wq. In index.html and in log.html, add `<link rel="stylesheet" href="style.css">` inside head, under the title. Predict: what changes in dojo run w3m -dump index.html? Run it, then look in firefox index.html. Click to Log: the same looks, from the same file.
 
-Stretch: Give the site a dark mood. A media query is a rule that holds rules for one condition only. Under the body rule, add `@media (prefers-color-scheme: dark) { :root { --paper: #1f1a17; --ink: #e8dcc4; --seal: #e0645a; } }`. In Helium press [[Ctrl+Shift+I]], then [[Ctrl+Shift+P]], type rendering and pick Show Rendering. Under Emulate CSS media feature prefers-color-scheme, pick dark. Which rules did you have to touch, and why does the seal get a lighter red?
+Stretch: Give the site a dark mood. A media query is a rule that holds rules for one condition only. Under the body rule, add `@media (prefers-color-scheme: dark) { :root { --paper: #1f1a17; --ink: #e8dcc4; --seal: #e0645a; } }`. In Firefox press [[Ctrl+Shift+I]]: the Inspector. Above its rules, press the button Toggle dark color scheme emulation for the page. Which rules did you have to touch, and why does the seal get a lighter red?
 
 ```hint
-Nothing changes in w3m: it reads the words and leaves the looks. Helium reads both.
+Nothing changes in w3m: it reads the words and leaves the looks. Firefox reads both.
 ```
 ```hint
 Only the custom properties change. Every rule that reads them follows on its own. The dark red would be too dim to read on the dark paper.
@@ -238,5 +238,5 @@ Next: flexbox, and your nav laid out in a row.
 - MDN, CSS getting started, 2026-11: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started
 - MDN, Using CSS custom properties, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties
 - CSS Custom Properties for Cascading Variables Level 1 (W3C), 2026-11: https://www.w3.org/TR/css-variables-1/
-- Chrome DevTools, Emulate CSS media features, 2026-11: https://developer.chrome.com/docs/devtools/rendering/emulate-css
+- Firefox DevTools, the Inspector's color scheme emulation (inspector-color-scheme-emulation-dark; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/devtools/client/locales/en-US/inspector.ftl
 - MDN, prefers-color-scheme, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme

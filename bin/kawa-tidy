@@ -56,13 +56,15 @@ mapfile -t HOME_TABLE < <(home_moves)
 for e in "${HOME_TABLE[@]}"; do MOVES+=("${e%%|*}|$HOME/${e#*|}|into"); done
 NPM_OWN=(_cacache _npx _logs _update-notifier-last-checked _prebuilds)
 # what may stay at the top of your home, and why (anything else is named by --check dotfiles)
+# (Firefox: "If there is $HOME/.mozilla/firefox it will continue with legacy behavior", else the XDG
+# folders: bugzilla.mozilla.org/259356 comment 228, read 23 Nov 2026)
 ALLOWED=(
   ".bashrc|bash reads only this name (Fedora's)" ".bash_profile|bash's, at a login" ".bash_logout|bash's, at a logout"
   ".bashrc.d|the desktop's shell settings, beside Fedora's .bashrc"
   ".config|settings" ".local|data and state" ".cache|what can be made again"
   ".ssh|OpenSSH reads only ~/.ssh"
   ".gnupg|gpg's keys (elsewhere, its agent's sockets would no longer start by themselves)"
-  ".pki|the browser's certificate store (Chromium writes ~/.pki/nssdb: no setting moves it)"
+  ".mozilla|Firefox's profiles: a profile made before Firefox 147 stays in ~/.mozilla (a new one goes to ~/.config/mozilla)"
 )
 # an older version's files in your home: PATH|what it was (a * matches as the shell does).
 # Only these; ~/.config/scriptorium (settings you may have changed) is kept in

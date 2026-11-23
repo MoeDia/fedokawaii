@@ -148,7 +148,7 @@ PROGRAMS = {
 # (a failure no config edit can mend: told at once, the card left alone)
 NOT_CONFIG = re.compile(r"\bmisses\b|boot image|boot entry|no root=|does not go through|conflict|signature|not signed|initramfs", re.I)
 # files never read and never written, whatever a table or an answer says (CLAUDE.md: secrets)
-NEVER = re.compile(r"secrets|token|password|credential|\.ssh|\.gnupg|\.pki|keyring|/shadow|sudoers")
+NEVER = re.compile(r"secrets|token|password|credential|\.ssh|\.gnupg|\.pki|mozilla|keyring|/shadow|sudoers")
 COMMENT = {"ini": ("#", ";"), "toml": ("#",), "css": ("/*", "*"), "lua": ("--",)}
 # what no fix ever brings in by itself: only a line that already says it may carry it over
 SHELLY = re.compile(r"\$\(|`|/dev/tcp|https?://|authorized_keys|\b(?:curl|wget|nc|ncat|socat|scp|ssh|sudo|su|pkexec|doas|"

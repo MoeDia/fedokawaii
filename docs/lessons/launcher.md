@@ -38,7 +38,7 @@ Type part of a name. The list shrinks to what matches. [[Enter]] starts the firs
 an entry whose name, kind or keywords hold the letters you typed
 ```
 
-It looks at more than names. browser finds Helium, wifi finds Network, task manager finds System monitor. Best matches come first: a name that starts with your letters, then a word of the name that does. Among equals, the programs you start most often rise to the top. So three letters are usually enough.
+It looks at more than names. browser finds Firefox, wifi finds Network, task manager finds System monitor. Best matches come first: a name that starts with your letters, then a word of the name that does. Among equals, the programs you start most often rise to the top. So three letters are usually enough.
 
 It answers sums and conversions in its first row as you type: 15% of 2400, or 3 ft to cm. Text that finds nothing runs as a command, when its first word is a program.
 

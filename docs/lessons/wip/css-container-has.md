@@ -68,7 +68,7 @@ picks an element by what is inside it: article:has(img) is an article holding an
 ## exercise
 Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the main rule, add container-type inline-size. Save with :w. Nothing moves yet: main is a container, but no rule asks about it.
 
-Real: At the end, write `@container (width > 25rem)` with an article rule inside: display grid, grid-template-columns 6rem 1fr, gap 1rem, align-items baseline. Then, inside the header rule, after the nested nav, add two rules. img gets transition rotate 0.2s. `&:has(nav a:hover) img` gets rotate -12deg. Save with :wq. Open helium log.html. Predict: where does Day 81 sit, and what does the seal do when the pointer is on Log? Then press [[Ctrl+Shift+I]] and [[Ctrl+Shift+M]], and set the width to 400.
+Real: At the end, write `@container (width > 25rem)` with an article rule inside: display grid, grid-template-columns 6rem 1fr, gap 1rem, align-items baseline. Then, inside the header rule, after the nested nav, add two rules. img gets transition rotate 0.2s. `&:has(nav a:hover) img` gets rotate -12deg. Save with :wq. Open firefox log.html. Predict: where does Day 81 sit, and what does the seal do when the pointer is on Log? Then press [[Ctrl+Shift+I]] and [[Ctrl+Shift+M]], and set the width to 400.
 
 Stretch: Press [[Tab]] until Log is picked. The seal stays still: your rule only knows the pointer. Change `a:hover` to `a:is(:hover, :focus-visible)`, then reload and press [[Tab]] again.
 
@@ -177,7 +177,7 @@ grep -n -e container -e has style.css
 ```
 
 ## behind
-Why not a media query? Your main is never wider than 66ch, about 496px, however wide the window. A media query would ask the window and guess. Helium fills your screen, so the device toolbar shows the narrow case. The container query asks main itself, so the cards change exactly where they stop fitting.
+Why not a media query? Your main is never wider than 66ch, about 496px, however wide the window. A media query would ask the window and guess. Firefox fills your screen, so Responsive Design Mode shows the narrow case. The container query asks main itself, so the cards change exactly where they stop fitting.
 
 A container cannot take its width from its children: their rules read that width, which would go round in a circle. So inline-size makes main ignore what it holds; its width comes from the grid around it, and only then do the cards read it.
 

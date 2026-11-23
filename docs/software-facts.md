@@ -32,7 +32,7 @@ vendor's repository or project says today.
 | Item | Installed here | Newest stable | Source | Checked | Finding |
 |---|---|---|---|---|---|
 | Claude Code (V) | 2.1.309 | 2.1.311 | https://downloads.claude.ai/claude-code/rpm/stable/repodata/repomd.xml (primary.xml.gz, newest version) | 2026-11-10 | repo is current; the PC is two patch releases behind (a plain `dnf upgrade` brings it; system-level, not touched in round 28) |
-| Helium (C, imput/helium) | 0.20.3.1 (the PC's build) | 0.21.2.1, COPR build 11296377 with a fedora-45-x86_64 chroot; GitHub tag 0.21.2.1 (2026-11-10) | https://copr.fedorainfracloud.org/coprs/imput/helium/ and https://github.com/imputnet/helium-linux/releases | 2026-11-10 | COPR serves F45; the PC is one minor behind. `tools/packages.evidence` row says 0.20.3.1 (2026-11-04): newer exists, the manifest does not pin it |
+| Firefox (F, Fedora) | 160.0-1.fc45 (the PC's build) | Fedora 45: 160.0-1.fc45 (`dnf repoquery --latest-limit=1 firefox`); Mozilla: 160.0.1 (LATEST_FIREFOX_VERSION) | https://product-details.mozilla.org/1.0/firefox_versions.json and Fedora's repositories | 2026-11-23 | the PC has Fedora's newest; Mozilla's 160.0.1 is not in Fedora yet (Super+U brings it when it is) |
 | LACT (C, ilyaz/LACT) | n/a (not asked) | v0.10.1 upstream = COPR 0.10.1-1 on F45 | https://github.com/ilya-zlobintsev/LACT/releases | 2026-11-10 | current |
 | grub-btrfs (C, zzahkaboom24) | n/a | v4.14 upstream (2025-09-17) = COPR 4.14-1.fc45 | https://github.com/Antynea/grub-btrfs/releases | 2026-11-10 | current; `dnf repoquery --releasever=45` shows it only from the COPR, so "Fedora has no package" holds |
 

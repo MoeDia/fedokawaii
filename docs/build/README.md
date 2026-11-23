@@ -7,7 +7,7 @@ installs them and captured to the pixel — nothing is a mock-up.
 | File | What it does |
 |---|---|
 | `render/shoot.sh` | the desktop: bar, menus and quick settings, notices, level display, terminal, lock — both themes (`SHOOT_ONLY="menus …"` for some; `switch` times a theme switch) |
-| `render/apps.sh` | the applications and windows: yazi, neovim, lazygit, btop, mpv, zathura, the file dialog, books, notes, Super+U, torrra, Helium, the mixer (wiremix), pairing (bluetui), VisiData |
+| `render/apps.sh` | the applications and windows: yazi, neovim, lazygit, btop, mpv, zathura, the file dialog, books, notes, Super+U, torrra, the browser, the mixer (wiremix), pairing (bluetui), VisiData |
 | `render/grub.sh` | the boot menu, drawn by GRUB 2.12 itself: the installed theme on a rescue CD booted in QEMU with UEFI firmware, with Fedora's entries → `shots/grub.png` |
 | `render/grub-theme.sh` | the boot menu's theme as theme.sh makes it (its own lines, 1920x1080), into a directory without root, for `GRUB_THEME_DIR=DIR render/grub.sh` (on Fedora with `GRUB_MKRESCUE=grub2-mkrescue GRUB_MODULES=` the unpacked grub2-efi-x64-modules) |
 | `render/build.sh` | builds the drawing stack (Pango, fcft, foot, mako, gtklock, waybar …) at Fedora's versions into `/opt/fk-stack` |

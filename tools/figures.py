@@ -27,8 +27,8 @@ around it. app-share: kawa-share's menu (share.png, four portal lines, wlr-randr
 app-filechooser: kawa-pick's dialog, a PDF previewed (pick.png), each cut where it differs from base2.png.
 app-zathura: the guide's PDF at page 6 (zathura.png): its picture and caption at 1:1, the dark one
 (the page is drawn as it is in both); app-mpv: mpv paused on a video, its controller shown (mpv.png), the whole screen halved.
-app-brave: Helium's new tab (helium.png), its profile as theme.sh seeds it, GTK's theme and colour scheme set on
-the kit's own bus: the tab list, the toolbar and the desktop's new tab at 1:1, dark beside light.
+app-brave: Firefox's window (firefox.png, a kit play), dark beside light: its tab strip and toolbar in the
+palette at 1:1 (the crop measured again when the figure is drawn from Firefox: O36's figure row).
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui, app-torrents) is cut where it differs from the ground
 (app-torrents: kawa-torrents after a search, a stand-in Prowlarr answering twelve films; a column a theme).
 The art takes no kit (KITDIR -): pack, the two default pictures, and packsheet, every picture of the
@@ -224,7 +224,7 @@ for n in names:
     elif n == "app-mpv":    # the whole screen halved: the video's own colours, the bar and frame in the dark theme
         im = shot("dark", "mpv").resize((960, 540), Image.BOX)
     elif n == "app-brave":    # the tab list, the centred address and the new tab's block, at 1:1
-        im = pair(*(shot(t, "helium").crop((0, 46, 1336, 690)) for t in ("dark", "light")), shot("dark", "helium").getpixel((0, 1079)))
+        im = pair(*(shot(t, "firefox").crop((0, 46, 1336, 690)) for t in ("dark", "light")), shot("dark", "firefox").getpixel((0, 1079)))
     elif n == "lock":    # the whole screen, halved (a 2x2 box each pixel: the scene's pixels are 2 px)
         im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))
     elif n == "launcher":

@@ -416,7 +416,7 @@ shot_menus() {
   menu menu-file       k kawa-file "$SH/state/scan.pdf" "$SH/state/photos.zip"
   menu_keys menu-file-level "-k Down -k Return" k kawa-file "$SH/state/photos"
   # share (the screen-share portal's chooser): a screen, two windows
-  menu menu-share      k sh -c 'printf "%s\n" "Monitor: HEADLESS-1 Headless output" "Window: notes.md — nvim (a1b2c3d4)" "Window: Weekly sync — Helium (e5f6a7b8)" | kawa-share'
+  menu menu-share      k sh -c 'printf "%s\n" "Monitor: HEADLESS-1 Headless output" "Window: notes.md — nvim (a1b2c3d4)" "Window: Weekly sync — Mozilla Firefox (e5f6a7b8)" | kawa-share'
   menu menu-weather    k kawa-weather --menu   # the week (the bar's weather): stubs/curl's Open-Meteo forecast
   # … and as it is after three hours offline: the same days, their age said above them
   k sh -c 'touch -d "-3 hours" "$HOME/.cache/kawa-weather.json" && echo offline >"$HOME/.cache/kawa-weather.failed"'
@@ -457,7 +457,7 @@ shot_notify() {
   notice notify-normal k notify-send -a desktop -i "$thumb" "$icons  Screenshot copied" "${pic##*/}"
   rm -f "$pic" "$thumb"
   # an application's notice with a Papirus icon, title and a two-line body
-  notice notify-app k notify-send -a Helium -i helium "Download complete" \
+  notice notify-app k notify-send -a Firefox -i firefox "Download complete" \
     "fedora-45-x86_64-netinst.iso was saved to Downloads (1.1 GB)"
   # critical: what autostart's keep() sends when a helper keeps crashing
   notice notify-critical k notify-send -u critical "waybar keeps stopping" \

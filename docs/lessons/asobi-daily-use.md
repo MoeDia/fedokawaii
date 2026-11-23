@@ -102,7 +102,7 @@ a: frozen
 ```
 
 ## next
-Next: Helium without the mouse: the few keys that do most of a browser's work.
+Next: Firefox without the mouse: the few keys that do most of a browser's work.
 
 ## checked
 - The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

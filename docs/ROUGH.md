@@ -16,7 +16,6 @@ notes leave the tree).
 - Lock segment of the design tour film (nested session/VM) — after release.
 - yazi/test_syncplay save_spot: the solo mpv in the test home stalls at start (cause not found: no strace/gdb symbols; bisect kawa-ipc.lua/kawa-resume.lua/mpris in a copy of the test home) — row t03
 
-- test_lessons_course red on days 78-80/88: `tests/content/dojo-standin/browse` needs helium (not installed since Firefox-only); rewrite the stand-in on Firefox headless + marionette (found k1, 18 Nov).
 - test_status "one row running" (repair, after-dnf, after-upgrade): the count sees the live asobi row (kawa-asobi-root/-session run on this PC) as a second running row; make the test's fresh home isolate asobi's state (found k1, 18 Nov; the update/repair rows themselves are right).
 
 - k1 (Wed 18 Nov 06:46): test_report (3) and test_torture (3) red alone: the foot probe "installed but broken (exit 3)", SPOT-06 web-player entry (spotify.desktop is a plain Firefox tab now, the report's check still expects the old form), and a stopped bash left by the shell probe. test_report_rows is green alone (282/0). Cut at the deadline; fix after the release.
@@ -40,16 +39,15 @@ notes leave the tree).
 - s68b, s97b (bar audit): evidence gone, not re-run
 - s100d, s107b, s109h, s111a (bar audit): shots, video and clips not in the tree; re-shoot after release
 - a01 light bar shot: not taken on the live desktop; the k2 gallery holds both themes (Sat 21 Nov).
-- suite 22 Nov: test_lessons_course days 88-90 fail on this PC only (helium, the dojo-standin browser, is not installed here; the VM has it): run there. test_greeter has 3 stale asserts (tanuki twin, markscale, words line) from before the lock became LOCK4 (s185, s188, no tanuki): the greeter twin of the new lock needs its asserts rewritten, after release.
-- suite 22 Nov (final): 11 of 194 files red. Known: lessons_course 88-90 (no helium here), greeter (LOCK4 asserts), report (fixed since). Fixed 22 Nov (stale Helium asserts): test_verify, test_autostart, test_keybinds_meaning, test_torture. The rest fixed 22-23 Nov (t08).
+- suite 22 Nov: test_greeter has 3 stale asserts (tanuki twin, markscale, words line) from before the lock became LOCK4 (s185, s188, no tanuki): the greeter twin of the new lock needs its asserts rewritten, after release.
+- suite 22 Nov (final): 11 of 194 files red. Known: lessons_course 88-90 (the browser stand-in, on Firefox since O14), greeter (LOCK4 asserts), report (fixed since). Fixed 22 Nov (stale asserts of the old browser): test_verify, test_autostart, test_keybinds_meaning, test_torture. The rest fixed 22-23 Nov (t08).
 - s79d (audit 174): greeter wallpaper CPU measure not run live
 
 - s68d (glass runs, before/after table): never started, needs the PC idle; plan in .claude/notes/r28-later.md.
 - s59f (CSI 8 t sender at login): not found on the PC; needs `foot --server -d info` journal from a VM login.
 - s66c (VM install with GitHub blocked): not run; needs s66c1 (bundle the release-asset downloads) first.
 - s87b: round-28 shot folder gone; learn TUI shots both themes to redo live (r29 audit)
-- d3 (audit r254): power-menu keycaps and the new-tab keycaps not shot live; Helium gone
-- docs/lessons: 53 mentions of Helium remain (browser is Firefox since s117); rewrite each from the installed Firefox (audit row sb04c).
+- d3 (audit r254): power-menu keycaps not shot live; the new-tab keycaps went with the old browser
 
 - audit row su09 (GRUB scene never seen in a VM boot): to be re-checked after the release.
 

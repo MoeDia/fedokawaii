@@ -76,7 +76,7 @@ an element for a piece that would still make sense alone, copied to another site
 ## exercise
 Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim index.html and [[Enter]]. Put `<header>` on a line above the h1 and `</header>` below it. Predict first: will the text browser show anything new? Save with :wq, then type dojo run w3m -dump index.html and press [[Enter]].
 
-Real: Back in nvim index.html, under the h1, inside the header, add `<nav><a href="index.html">Home</a></nav>`. Copy the a as it stands: links are tomorrow's lesson. Wrap both paragraphs in `<main>` and `</main>`. Inside main, under them, add an article with `<h2>Day 81</h2>` and `<p>My page has its parts now: header, nav, main and footer.</p>`. After main, add a footer holding `<p>Made by hand in Neovim.</p>`. Save, then look with dojo run w3m -dump index.html and in helium index.html.
+Real: Back in nvim index.html, under the h1, inside the header, add `<nav><a href="index.html">Home</a></nav>`. Copy the a as it stands: links are tomorrow's lesson. Wrap both paragraphs in `<main>` and `</main>`. Inside main, under them, add an article with `<h2>Day 81</h2>` and `<p>My page has its parts now: header, nav, main and footer.</p>`. After main, add a footer holding `<p>Made by hand in Neovim.</p>`. Save, then look with dojo run w3m -dump index.html and in firefox index.html.
 
 Stretch: Find the bug. A friend's log has three articles, and each one sits inside its own `<main>`. How many mains does their page have, and how many may it have?
 

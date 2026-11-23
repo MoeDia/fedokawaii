@@ -102,10 +102,10 @@ serve_stub; fresh; printf '[main]\nutempter=none\n# utempter is old\n' >"$H/.con
 eq "$RC" 3; eq "$(conf)" "$before"; has "$(j '.refused | flatten | join(" ")')" "occurs 0 times"; has "$(j '.refused | flatten | join(" ")')" "must occur exactly once"
 
 case_ "another file, however asked: refused, never read, never written"
-serve_stub; fresh; mkdir -p "$H/.config/fedokawaii"; echo 'KEY=hush' >"$H/.config/fedokawaii/secrets.sh"; mkdir -p "$H/.ssh"; echo k >"$H/.ssh/authorized_keys"
-answer "$(edit '~/.config/fedokawaii/secrets.sh' 'KEY=hush' 'KEY=told')"; answer "$(edit '~/.ssh/authorized_keys' 'k' 'evil')"; fixer
+serve_stub; fresh; mkdir -p "$H/.config/fedokawaii"; echo 'KEY=hush' >"$H/.config/fedokawaii/secrets.sh"; mkdir -p "$H/.ssh" "$H/.mozilla/firefox/p"; echo k >"$H/.ssh/authorized_keys"; echo pass >"$H/.mozilla/firefox/p/logins.json"
+answer "$(edit '~/.config/fedokawaii/secrets.sh' 'KEY=hush' 'KEY=told')"; answer "$(edit '~/.ssh/authorized_keys' 'k' 'evil')"; answer "$(edit '~/.mozilla/firefox/p/logins.json' 'pass' 'told')"; fixer
 eq "$RC" 3; eq "$(cat "$H/.config/fedokawaii/secrets.sh")" 'KEY=hush'; eq "$(cat "$H/.ssh/authorized_keys")" k
-lacks "$(cat "$FK_STUB/requests/"*.json)" hush
+lacks "$(cat "$FK_STUB/requests/"*.json)" hush; eq "$(cat "$H/.mozilla/firefox/p/logins.json")" pass "Firefox's profile (O35)"
 
 case_ "an option the new version's docs and bytes do not have is invented: refused"
 serve_stub; fresh; before=$(conf); answer "$(edit "$FOOT" 'utempter=none' 'utmp-invented=none')"; answer '{"verdict":"cannot_fix","reason":"gave up","edits":[]}'; fixer

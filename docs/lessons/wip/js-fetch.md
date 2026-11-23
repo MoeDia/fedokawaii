@@ -88,7 +88,7 @@ for (const book of books) { lines } runs the lines once for each item of books
 `document.createElement("li")` makes a new element, not yet on the page. `append` puts it inside another, as its last child.
 
 ## exercise
-Warm-up: Start the server again: in a second terminal, cd ~/dojo/site and dojo run -t 0 python3 -m http.server 8000. In the first, cd ~/dojo/site, then nvim books.json. Write your three books from day 79 as an array of objects: title, author, pages, and read, the page you reached. Kokoro: read 124 of 248. Musashi: 97 of 970. Snow Country, by Yasunari Kawabata: 175 pages, read null. Save with :w. Type dojo open in a third terminal, add /books.json to the address, and press [[Enter]]: Helium shows your data.
+Warm-up: Start the server again: in a second terminal, cd ~/dojo/site and dojo run -t 0 python3 -m http.server 8000. In the first, cd ~/dojo/site, then nvim books.json. Write your three books from day 79 as an array of objects: title, author, pages, and read, the page you reached. Kokoro: read 124 of 248. Musashi: 97 of 970. Snow Country, by Yasunari Kawabata: 175 pages, read null. Save with :w. Type dojo open in a third terminal, add /books.json to the address, and press [[Enter]]: Firefox shows your data.
 
 Real: Open :e index.html. In main, after the stamp, add `<h2>Reading</h2>` and `<ul id="books"></ul>`. Open :e main.js. At its end, fetch books.json with await, then copy the idea's three if lines. Read the body with await response.json(). For each book, make an li and set its textContent to `${book.title}, ${book.author}: ${percent} %`, where percent is Math.floor(book.read * 100 / book.pages). Append it to the list. Save with :wa and reload. Predict: what does Snow Country say?
 

@@ -3,7 +3,7 @@ id: syncplay-and-mpv
 title: Watch a film at the same time as a friend
 part: 1
 minutes: 13
-needs: [helium-extensions-privacy]
+needs: [firefox-extensions-privacy]
 standard: 2
 software: fedokawaii r28
 ---

@@ -239,7 +239,7 @@ if ((LIVE)); then
   done
   if ((${#dup[@]})); then fail "one tool per job — the same command from two packages: ${dup[*]}"; else pass "no command comes from two manifest packages (${#BIN[@]} commands)"; fi
   # each repository setup adds: enabled, its packages signed
-  for r in rpmfusion-free rpmfusion-nonfree copr:copr.fedorainfracloud.org:imput:helium claude-code; do
+  for r in rpmfusion-free rpmfusion-nonfree claude-code; do
     grep -qx "$r" <<<"$REPOS" || { info "$r: not enabled here (setup's phase 2 adds it)"; continue; }
     g=$(dnf -q repo info "$r" 2>/dev/null | sed -n 's/^ *\(GPG check\|PGP check\|Gpgcheck\|Verify packages\) *: *//Ip' | sed -n 1p)
     if [[ ${g,,} == @(yes|1|true|*enabled*) ]]; then pass "$r: enabled, packages signature-checked"

@@ -69,9 +69,9 @@ in a nested rule, the outer rule's selector; &:hover inside a { } means a:hover
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the h1, h2 rule's place, write an h1 rule with font-size clamp(1.75rem, 1.25rem + 1.5vw, 2.25rem) and the seal colour. Add margin 0 and line-height 1.2: a title's lines sit closer than text's. Below it, keep an h2 rule with the seal colour. Save with :w, then open helium index.html and widen the window.
+Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the h1, h2 rule's place, write an h1 rule with font-size clamp(1.75rem, 1.25rem + 1.5vw, 2.25rem) and the seal colour. Add margin 0 and line-height 1.2: a title's lines sit closer than text's. Below it, keep an h2 rule with the seal colour. Save with :w, then open firefox index.html and widen the window.
 
-Real: Your file has two header rules and a nav rule. Make them one header rule: display flex, align-items center, gap 1rem and grid-area head, with the nav rule nested inside it. Give the nested rule its own lines, indented two spaces. Delete the old ones. Save with :wq. Predict: does anything on the page move? Reload Helium with [[Ctrl+R]] and compare.
+Real: Your file has two header rules and a nav rule. Make them one header rule: display flex, align-items center, gap 1rem and grid-area head, with the nav rule nested inside it. Give the nested rule its own lines, indented two spaces. Delete the old ones. Save with :wq. Predict: does anything on the page move? Reload Firefox with [[Ctrl+R]] and compare.
 
 Stretch: Inside the nested nav rule, nest an a rule: color from --seal, text-underline-offset 0.25em, and an &:hover rule inside it with text-decoration none. Move the pointer over Home. Why did the nav's links keep the browser's blue until now?
 

@@ -150,10 +150,10 @@ cat main.js
 ```
 
 ## behind
-Open the page with helium index.html instead, and the module never runs. The console says why: a file:// page has no real origin, the console calls it null, and the browser loads modules only from one. A server gives the page an address, http://localhost:8000, and the box's port reaches Helium.
+Open the page with firefox index.html instead, and here it runs too: Firefox lets a file:// page load a module from its own folder. Chromium's browsers refuse, and on the web every page comes from a server, so build it the way it will live. A server gives the page an address, http://localhost:8000, and the box's port reaches Firefox.
 
 ```term origin
-where a page comes from: scheme, host and port, like http://localhost:8000; file:// gives null
+where a page comes from: scheme, host and port, like http://localhost:8000; file:// has none
 ```
 
 Why Disable cache? The server says when each file last changed, and a browser may reuse its copy for a while without asking. With the box ticked, a reload asks every time.

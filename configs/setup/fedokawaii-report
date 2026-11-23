@@ -930,7 +930,7 @@ ROWS
 # every cache within its limit, nothing left from an older version, the journal and the
 # crash dumps within their caps (kawa-tidy --check: the same lists the weekly tidy works from)
 checks "30. a clean home and system" <<'ROWS'
-CLEAN-01 nothing loose at the top of your home | user | warn | kawa-tidy | kawa-tidy --check dotfiles | only what must be there (bash's files, .config, .local, .cache, .ssh, .gnupg, the browser's .pki): every program's files in the XDG folders | run: kawa-tidy (what it cannot move is a program's own: named)
+CLEAN-01 nothing loose at the top of your home | user | warn | kawa-tidy | kawa-tidy --check dotfiles | only what must be there (bash's files, .config, .local, .cache, .ssh, .gnupg, Firefox's .mozilla): every program's files in the XDG folders | run: kawa-tidy (what it cannot move is a program's own: named)
 CLEAN-02 no folder made for nothing | user | warn | kawa-tidy | kawa-tidy --check dirs | no empty Desktop, Public or Templates, and xdg-user-dirs told not to make them again | run: fedokawaii repair
 CLEAN-03 every cache within its limit | user/60 | warn | kawa-tidy | kawa-tidy --check caches | each cache under its limit (npm, pip 500 MB · uv 3 GB · thumbnails 500 MB · the browser and the drawn wallpapers 1.5 GB · Mesa's shaders 1.1 GB · cargo's crates 3 GB) | run: kawa-tidy (one the program keeps itself, over: send the report)
 CLEAN-04 nothing left from older versions | user | warn | kawa-tidy | kawa-tidy --check leftovers | none of the files an older version (or Scriptorium) left in your home | run: kawa-tidy

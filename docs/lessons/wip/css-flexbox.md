@@ -64,9 +64,9 @@ where items sit across the row: start, center, end, or stretched to the tallest
 A flex item can be a flex container too. The header is a row of seal, name and nav; the nav is a row of links inside it.
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Under the h1, h2 rule, write a nav rule: display flex, gap 1rem. Save with :w. Open helium index.html: Home and Log now stand apart.
+Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Under the h1, h2 rule, write a nav rule: display flex, gap 1rem. Save with :w. Open firefox index.html: Home and Log now stand apart.
 
-Real: Under nav, write a header rule: display flex, align-items center, gap 1rem. In the nav rule, add margin-left auto. Save with :wq. Predict: where do the seal, the name and the nav go? Reload Helium with [[Ctrl+R]], then click to Log: the same row, from the same file.
+Real: Under nav, write a header rule: display flex, align-items center, gap 1rem. In the nav rule, add margin-left auto. Save with :wq. Predict: where do the seal, the name and the nav go? Reload Firefox with [[Ctrl+R]], then click to Log: the same row, from the same file.
 
 Stretch: Narrow the window until the row no longer fits. What happens to the name? Add flex-wrap wrap to the header rule and narrow it again. Which part moves first, and why that one?
 

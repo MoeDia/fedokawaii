@@ -80,7 +80,7 @@ Grid places the boxes; the words keep their HTML order. The text browser and a s
 ## exercise
 Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the body rule, add display grid, and grid-template-areas with three rows: "head", "main" and "foot". Save with :w.
 
-Real: Still in body, add grid-template-rows auto 1fr auto, min-height 100dvh and box-sizing border-box. At the end of the file, write three rules: header with grid-area head, main with grid-area main, footer with grid-area foot. Save with :wq. Predict: where does the footer sit on index.html, which is short? Open helium index.html and look. Then shrink the window's height until the text no longer fits.
+Real: Still in body, add grid-template-rows auto 1fr auto, min-height 100dvh and box-sizing border-box. At the end of the file, write three rules: header with grid-area head, main with grid-area main, footer with grid-area foot. Save with :wq. Predict: where does the footer sit on index.html, which is short? Open firefox index.html and look. Then shrink the window's height until the text no longer fits.
 
 Stretch: A class names elements yourself, and a dot picks them: .log picks class="log". In log.html, change `<main>` to `<main class="log">`. In style.css, write a `.log` rule: display grid, gap 1rem, and grid-template-columns repeat(auto-fill, minmax(14rem, 1fr)). minmax(14rem, 1fr) is a column 14rem at least, growing to a share; repeat with auto-fill makes as many as fit. Widen the window, then narrow it. When do your two days sit side by side?
 

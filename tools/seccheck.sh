@@ -195,7 +195,7 @@ if [[ -e $sec ]]; then
   sed -n "s/^[[:space:]]*\(export[[:space:]]\+\)\{0,1\}[A-Za-z_][A-Za-z0-9_]*=[\"']\{0,1\}\([^\"' ]\{12,\}\)[\"']\{0,1\}[[:space:]]*$/\2/p" "$sec" >"$pat"
   k=$(wc -l <"$pat")
   # where a key may also live: the server that takes it (Prowlarr's own config, setup puts it there)
-  hits=$( { grep -rlsF -f "$pat" --exclude-dir=Steam --exclude-dir=.mozilla --exclude-dir=net.imput.helium --exclude-dir=.git \
+  hits=$( { grep -rlsF -f "$pat" --exclude-dir=Steam --exclude-dir=.mozilla --exclude-dir=.git \
               --exclude-dir=.cache --exclude-dir=.claude --exclude-dir=compatdata --exclude-dir=steamapps -- "$TARGET_HOME" /etc /root /usr/local /var/tmp /tmp /var/lib/fedokawaii
             [[ -d $REPO_DIR/.git ]] && while IFS= read -r v; do git -C "$REPO_DIR" -c safe.directory="$REPO_DIR" log --all -S"$v" --format='git history %h' 2>/dev/null | sed -n 1p; done <"$pat"
           } | grep -vxF -e "$sec" -e "$pat" | grep -vE '/prowlarr/config\.xml$' | sort -u)

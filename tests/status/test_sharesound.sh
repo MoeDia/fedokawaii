@@ -2,8 +2,8 @@
 # tests/status/test_sharesound.sh — kawa-sharesound: what one look at PipeWire does, on a made-up
 # graph (pw-dump a stand-in; pw-link, pw-metadata and pw-cli only recorded): the browser's recording
 # of a monitor moved to the mix, every stream linked to the mix but a browser's live ones and those
-# of who records it; the share microphone; nothing left when nothing is shared. The real thing,
-# real PipeWire and a real browser: tools/share-sound-proof.sh.
+# of who records it; the share microphone; nothing left when nothing is shared. (The proof on a real
+# PipeWire drove a Chromium browser and went with it, O35; the share microphone in Firefox: row s117.)
 . "$(dirname "$0")/lib.sh"
 
 setup() {

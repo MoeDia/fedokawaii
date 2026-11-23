@@ -60,9 +60,9 @@
 39	keeping-it-healthy	files-writing	keeping the system healthy over time; a file written to keep data over time
 40	asobi-first-look	json-and-csv	first look at asobi; JSON and CSV, data other programs can read
 41	asobi-daily-use	paths-in-code	asobi every day; paths in code, from anywhere
-42	helium-keys	cli-arguments	helium's keys; command-line arguments, a script's keys
-43	helium-search-tabs	regex-basics	helium's search finds a page; a pattern (regex) finds text
-44	helium-extensions-privacy	http-basics	helium's extensions and privacy; HTTP, how a browser and a server talk
+42	firefox-keys	cli-arguments	Firefox's keys; command-line arguments, a script's keys
+43	firefox-search-tabs	regex-basics	Firefox's search finds a page; a pattern (regex) finds text
+44	firefox-extensions-privacy	http-basics	Firefox's extensions and privacy; HTTP, how a browser and a server talk
 45	syncplay-and-mpv	errors-exceptions	syncplay and mpv, when a stream fails; errors in a program, by name
 46	books-and-notes	try-except	books and notes; try and except, catching what can fail
 47	repair-and-verify	small-project	repair and verify; a small project that keeps working
@@ -74,7 +74,7 @@
 53	local-model	git-why	the local model; git: why keep the history at all
 54	menus-all-together	git-commit	the menus together; a commit, one saved step
 55	snapshots-in-practice	git-log-diff	snapshots in practice, rolling back; git log and diff, looking back
-56	helium-reading-mode	git-branches	helium's reading mode; branches, trying without risk
+56	firefox-reading-mode	git-branches	Firefox's Reader View; branches, trying without risk
 57	asobi-review	git-remote	asobi again; a remote, the code kept somewhere else
 58	system-review	nvim-never-stuck	the whole system once more; Neovim, never stuck
 59	triad	nvim-his-config	triad, the last piece (needs it installed); Neovim as he set it up

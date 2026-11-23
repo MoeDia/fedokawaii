@@ -58,9 +58,9 @@ The frame is the same on every page. `<!doctype html>` says the file is modern H
 ## exercise
 Warm-up: Type mkdir -p ~/dojo/site and press [[Enter]], then cd ~/dojo/site and [[Enter]]. Type nvim index.html and press [[Enter]], then i. Type the example line by line, by hand, not pasted: your fingers learn the frame. Press [[Esc]], type :wq and press [[Enter]].
 
-Real: Type helium index.html and press [[Enter]]. Predict first: which words show on the page, and which show only on the tab? Look, then close the tab with [[Ctrl+W]]. Back in nvim index.html, add a second paragraph under the first: `<p>This site is my record: what I build, as I build it.</p>`. Save, then type dojo run w3m -dump index.html and press [[Enter]] to see the page as text.
+Real: Type firefox index.html and press [[Enter]]. Predict first: which words show on the page, and which show only on the tab? Look, then close the tab with [[Ctrl+W]]. Back in nvim index.html, add a second paragraph under the first: `<p>This site is my record: what I build, as I build it.</p>`. Save, then type dojo run w3m -dump index.html and press [[Enter]] to see the page as text.
 
-Stretch: Find the bug. A friend's page shows everything after one line in italics. Their line is `<p>One <em>small step a day.</p>`. What is missing? Fix it in your head, then try the broken line in your page, look in Helium, and put it right again.
+Stretch: Find the bug. A friend's page shows everything after one line in italics. Their line is `<p>One <em>small step a day.</p>`. What is missing? Fix it in your head, then try the broken line in your page, look in Firefox, and put it right again.
 
 ```hint
 The tab shows the title. The page shows only what is inside body.
@@ -118,7 +118,7 @@ the tree of elements a browser builds from the HTML, before it draws anything
 </svg>
 ```
 
-Peek at the tree yourself: in Helium press [[Ctrl+Shift+I]], and the Elements tab shows it. Its indents are its own, not yours: every element sits inside its parent. The peek below is the other side: your file as plain text, tags and all, before any browser reads it.
+Peek at the tree yourself: in Firefox press [[Ctrl+Shift+I]], and the Inspector shows it. Its indents are its own, not yours: every element sits inside its parent. The peek below is the other side: your file as plain text, tags and all, before any browser reads it.
 
 ```peek
 dojo run w3m -dump -T text/plain index.html

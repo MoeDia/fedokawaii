@@ -40,9 +40,9 @@
 39	keeping-it-healthy	files-writing
 40	asobi-first-look	json-and-csv
 41	asobi-daily-use	paths-in-code
-42	helium-keys	cli-arguments
-43	helium-search-tabs	regex-basics
-44	helium-extensions-privacy	http-basics
+42	firefox-keys	cli-arguments
+43	firefox-search-tabs	regex-basics
+44	firefox-extensions-privacy	http-basics
 45	syncplay-and-mpv	errors-exceptions
 46	books-and-notes	try-except
 47	repair-and-verify	small-project
@@ -54,6 +54,6 @@
 53	local-model	git-why
 54	menus-all-together	git-commit
 55	snapshots-in-practice	git-log-diff
-56	helium-reading-mode	git-branches
+56	firefox-reading-mode	git-branches
 57	asobi-review	git-remote
 58	system-review	nvim-never-stuck

@@ -40,8 +40,10 @@ tidy --check dotfiles; eq "$RC" 1; has "$OUT" "~/.cargo: belongs in"; has "$OUT"
 
 home
 case_ "dotfiles: Fedora's and the allowed ones pass; anything else named, a known one with what moves it"
-touch "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.bash_logout"; mkdir -p "$HOME/.config" "$HOME/.local" "$HOME/.cache" "$HOME/.ssh" "$HOME/.pki" "$HOME/.bashrc.d"
+touch "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.bash_logout"; mkdir -p "$HOME/.config" "$HOME/.local" "$HOME/.cache" "$HOME/.ssh" "$HOME/.mozilla" "$HOME/.bashrc.d"
 tidy --check dotfiles; eq "$RC" 0 "$OUT"; has "$OUT" "nothing loose"
+mkdir -p "$HOME/.pki"   # (Chromium's certificate store: the browser is Firefox since S175, O35)
+tidy --check dotfiles; eq "$RC" 1; has "$OUT" "~/.pki: not the desktop's"; rmdir "$HOME/.pki"
 touch "$HOME/.wget-hsts" "$HOME/.node_repl_history"
 tidy --check dotfiles; eq "$RC" 1
 has "$OUT" "~/.wget-hsts: not the desktop's"; has "$OUT" "~/.node_repl_history: belongs in ~/.local/state/node/repl_history"
