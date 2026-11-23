@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 07:40 Dubai
+# Round 29 pulse, Mon 23 Nov 07:45 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+00e019f3 Mon 07:40 r29: S199 plan row note, quoting restored
 0c93c156 Mon 07:38 r29: S199 7 more other audit rows pass by repo
 3654110f Mon 07:17 r29: S199 5 more audit rows closed (process, doc in tree)
 72297a92 Mon 06:57 r29: S199 34 process audit rows closed N/A
@@ -167,7 +168,6 @@ c40b9d96 Mon 05:17 r29: S198 login items listed on the review page
 11f768ba Mon 03:55 r29: S198 launcher cold-open: headless 221 ms was panel start, kawa-menu is one fifo write
 c715104a Mon 03:36 r29: S198 cold-open timing: launcher 221 ms measured headless, rest needs live
 7f63e726 Mon 03:15 r29: S199 19 Helium audit rows closed N/A by script (replaced by Firefox)
-584d7033 Mon 02:56 r29: S198 cold-open timing tried (no toplevel list in dwl), next via frame log
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
