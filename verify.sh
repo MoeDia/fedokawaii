@@ -653,8 +653,9 @@ check "JetBrains Mono Nerd Font v3.5.1, the terminal's face (its four files as p
 section "applications"
 # The browser, hidden (no screen needed), in a profile of its own: started is when it answers --version
 # and its policy file reads as JSON naming the two extensions
+# (timeout: a Firefox that hangs is a failure said at once, never a verify that waits forever: O7)
 check "Firefox runs (its version, its policy file)" \
-  bash -c 'firefox --version >/dev/null && jq -e ".policies.ExtensionSettings | has(\"uBlock0@raymondhill.net\")" /etc/firefox/policies/policies.json >/dev/null'
+  bash -c 'timeout 20 firefox --version >/dev/null && jq -e ".policies.ExtensionSettings | has(\"uBlock0@raymondhill.net\")" /etc/firefox/policies/policies.json >/dev/null'
 check "Claude Code runs"                               U timeout 20 claude --version
 # herdr (Agents), started as its launcher entry starts it — on a terminal of its own (a
 # pseudo-terminal, 120×36: herdr refuses one of no size), from ~/dojo, with your config —

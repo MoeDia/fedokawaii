@@ -427,7 +427,8 @@ releases() {
   name=$(. "$REPO/lib/upstream.sh"; echo "$STOAT_ASSET"); (cd "$r/st" && python3 -m zipfile -c "$FKH/dl/$name" Stoat-linux-x64)
   tar -czf "$FKH/dl/satty-x86_64-unknown-linux-gnu.tar.gz" -C "$r/satty" .
   # umu's zipapp tar (umu/umu-run) and the newest GE-Proton (a folder with `proton`, its .sha512sum beside)
-  mkdir -p "$r/umu/umu"; tool umu-run 1.4.4 "$r/umu/umu/umu-run"
+  # (umu-run, like the real one, puts its runtime beside it on its first launch: lib/upstream.sh install_umu_runtime)
+  mkdir -p "$r/umu/umu"; printf '#!/bin/sh\necho "umu-run 1.4.4"\nmkdir -p "${0%%/*}/steamrt4/steamrt4_platform_0"\n' >"$r/umu/umu/umu-run"; chmod 755 "$r/umu/umu/umu-run"
   name=$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET"); tar -cf "$FKH/dl/$name" -C "$r/umu" umu
   for old in GE-Proton10-99 GE-Proton11-1; do
     mkdir -p "$r/ge/$old"; tool proton "$old" "$r/ge/$old/proton"
@@ -600,6 +601,7 @@ built() {
   printf '%s\n' copr:copr.fedorainfracloud.org:ilyaz:LACT copr:copr.fedorainfracloud.org:zzahkaboom24:grub-btrfs copr:copr.fedorainfracloud.org:imput:helium >"$FKH/coprs"
   mkdir -p "$W/usrshare/vulkan/icd.d" "$W/usrshare/icons/Papirus" "$W/usrshare/icons/Papirus-Dark" "$W/usrshare/icons/Adwaita/cursors"
   : >"$W/usrshare/vulkan/icd.d/radeon_icd.x86_64.json"; fake_cmd "$W/usrbin/greetd"
+  ( . "$REPO/tests/installer/stubs/_lib.sh"; fake_firefox_entry "$W/usrshare/applications/org.mozilla.firefox.desktop" )   # (Firefox's package)
   printf '%s\n' root home >"$FKH/snapper-configs"; echo "1,fedokawaii baseline" >"$FKH/snaps"
   mkdir -p "$W/etc/snapper/configs"; for c in root home; do echo 'SUBVOLUME="/"' >"$W/etc/snapper/configs/$c"; done
   sed -i 's/^static dnf5-makecache.timer$/masked dnf5-makecache.timer/' "$FKH/units"; echo 'masked dnf-makecache.timer' >>"$FKH/units"   # (both masked, dnf4's ahead of any package)

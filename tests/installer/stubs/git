@@ -1,6 +1,6 @@
 #!/bin/bash
-# git of the fake Fedora: clone makes a source folder (Syncplay's: fake_syncplay_source); tags
-# resolve to the pinned commits
+# git of the fake Fedora: clone makes a source folder (Syncplay's: fake_syncplay_source); ls-files lists a
+# folder's files (copy_project); tags resolve to the pinned commits
 # ($FKH/tag-TAG overrides); $FKH/fail-git-fetch = N fails the fetch N times. A commit fetched
 # into a new repository whose origin is ble.sh's is checked out as fake_blesh_source;
 # $FKH/fail-git-submodule = N fails its submodule update N times. A bundle (the stick's: a path,
@@ -9,8 +9,7 @@
 shopt -s extglob
 fkh_log "$*"
 [[ -f $FKH/real-git ]] && exec /usr/bin/git "$@"
-dir=. ; [[ $1 == -C ]] && { dir=$2; shift 2; }
-while [[ $1 == -c ]]; do shift 2; done
+dir=. ; while [[ $1 == -[cC] ]]; do [[ $1 == -C ]] && dir=$2; shift 2; done   # (in either order: copy_project gives -c first)
 bundle() { [[ " $* " == *".bundle "* || $(cat "$dir/.git/fk-origin" 2>/dev/null) == *.bundle ]]; }
 case $1 in
   init)  d=${*: -1}; [[ $d == /* ]] && { mkdir -p "$d/.git"; echo "ref: refs/heads/main" >"$d/.git/HEAD"; }; exit 0 ;;
@@ -41,6 +40,8 @@ case $1 in
   fetch) bundle "$@" || net_on || { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/'" >&2; exit 128; }
          countdown git-fetch && { echo "fatal: unable to access 'https://codeberg.org/dwl/dwl.git/': Operation timed out" >&2; exit 128; }
          exit 0 ;;
+  ls-files)   # (the working copy's files, NUL-separated as -z gives them: every file of the folder but .git)
+         (cd "$dir" && find . -path ./.git -prune -o \( -type f -o -type l \) -printf '%P\0'); exit 0 ;;
   rev-parse)
          # (a .git with no HEAD in it is no repository: a clone cut off at its first moment)
          [[ -f $dir/.git/HEAD ]] || { echo "fatal: not a git repository: '$dir/.git'" >&2; exit 128; }

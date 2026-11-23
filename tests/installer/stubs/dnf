@@ -29,6 +29,8 @@ hook() {   # hook install|remove NAME
     adwaita-cursor-theme) f=/usr/share/icons/Adwaita/cursors/default ;;
     nano) f=/usr/bin/nano ;; vim-minimal) f=/usr/bin/vi ;; vim-enhanced) f=/usr/bin/vim ;; emacs) f=/usr/bin/emacs ;;
     flatpak) f=/usr/bin/flatpak ;;
+    firefox) d=/usr/share/applications/org.mozilla.firefox.desktop   # (its launcher entry)
+             if [[ $1 == install ]]; then fake_firefox_entry "$d"; else rm -f "$d"; fi ;;
     grub-btrfs) f=/etc/grub.d/41_snapshots-btrfs ;;   # (its script: grub2-mkconfig then adds the snapshots' submenu)
     lpf) [[ $1 == remove ]] && rm -rf /usr/share/lpf /etc/sudoers.d/pkg-build ;;   # (its files: the user and /var/lib/lpf stay)
   esac

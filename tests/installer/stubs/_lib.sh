@@ -72,6 +72,12 @@ fake_lpf_era() {
 }
 # fake_blesh_source DIR — what ble.sh's pinned commit holds, as far as the desktop looks: its
 # make file and main source (ble.pp), whose build the fake make knows
+# fake_firefox_entry FILE — Firefox's launcher entry as its package installs it (Exec lines as firefox-160's)
+fake_firefox_entry() {
+  mkdir -p "${1%/*}"
+  printf '%s\n' '[Desktop Entry]' 'Name=Firefox' 'Exec=firefox %u' '[Desktop Action new-window]' 'Exec=firefox --new-window %u' \
+    '[Desktop Action new-private-window]' 'Exec=firefox --private-window %u' >"$1"
+}
 fake_blesh_source() { mkdir -p "$1"; echo '# ble.sh (fake source)' >"$1/ble.pp"; echo 'install:' >"$1/GNUmakefile"; }
 # fake_blesh_install DIR — what ble.sh's build installs there: its ble.sh, which says its
 # version ($FKH/blesh-version, else the pinned commit's), and loaded unattached in an

@@ -50,7 +50,7 @@ case ${1:-} in
          . "$HOME/.config/fedokawaii/icons.sh" 2>/dev/null; enter; exit ;;
   close) systemctl stop --no-ask-password --quiet "$STEAM_UNIT"; exit ;;
   state) state; exit 0 ;;
-  --window) exec kawa-term --float --once asobi asobi 40x6 -- "$0" ;;
+  --window) exec kawa-term --float --once asobi asobi 40x7 -- "$0" ;;
 esac
 
 # shellcheck source=/dev/null

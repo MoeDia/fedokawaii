@@ -308,4 +308,24 @@ printf 'linux /vmlinuz rootflags=subvol="root/.snapshots/371/snapshot" quiet\n' 
 V; eq "$RC" 3; has "$OUT" "✘  the boot menu's snapshots — it names root/.snapshots/371/snapshot, no longer on the disk — fedokawaii repair lists them again"
 rm -f "$W/boot/grub2/grub-btrfs.cfg"; V; has "$OUT" "✔  $n"
 
+# ── the browser (Firefox since 474648d9; O7: the check proven both ways, and fast) ─────────────────
+case_ "Firefox: its version answers and its policy holds uBlock Origin — passes"
+back built; V
+has "$OUT" "✔  Firefox runs (its version, its policy file)"
+case_ "a Firefox that cannot start, or a policy without uBlock Origin: a failure, named"
+back built; printf '#!/bin/sh\nexit 1\n' >"$W/usr/local/bin/firefox"; chmod 755 "$W/usr/local/bin/firefox"
+V; eq "$RC" 3; has "$OUT" "✘  Firefox runs (its version, its policy file)"
+back built; fk_plain bash -c 'jq "del(.policies.ExtensionSettings[\"uBlock0@raymondhill.net\"])" "$1" >"$1.n" && mv -f "$1.n" "$1"' _ "$W/etc/firefox/policies/policies.json"
+V; eq "$RC" 3; has "$OUT" "✘  Firefox runs (its version, its policy file)"
+case_ "a Firefox that hangs: a failure said at once (not after a minute, not never)"
+back built; printf '#!/bin/sh\nexec /usr/bin/sleep 600\n' >"$W/usr/local/bin/firefox"; chmod 755 "$W/usr/local/bin/firefox"
+t0=$SECONDS; V; eq "$RC" 3; has "$OUT" "✘  Firefox runs (its version, its policy file)"
+((SECONDS - t0 < 50)) && _ok || _no "waited $((SECONDS - t0)) s for a Firefox that hangs"
+back built
+case_ "a themed home: links open in Firefox, and its launcher entry starts it through kawa-browser; an entry that runs firefox itself fails"
+world built --themed; V
+has "$OUT" "✔  links open in Firefox"; has "$OUT" "✔  Firefox starts through kawa-browser (launcher entry)"
+sed -i 's#^Exec=.*kawa-browser#Exec=firefox#' "$W/home/fkuser/.local/share/applications/org.mozilla.firefox.desktop"
+V; eq "$RC" 3; has "$OUT" "✘  Firefox starts through kawa-browser (launcher entry)"
+
 done_
