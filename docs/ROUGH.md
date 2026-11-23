@@ -57,3 +57,4 @@ notes leave the tree).
 - r29 audit sa09 (row 352): deployment-basics and security-basics-1 lessons are still in docs/lessons/wip, not shipped.
 
 - r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): never run, cut; after the release.
+- rm03: docs/memtest86plus-boot.md absent from the tree (audit fail, S Mon 23 Nov)
