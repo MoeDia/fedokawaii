@@ -1621,7 +1621,7 @@ name (**Super+Space**), move between windows with keys, and close one with **Sup
 | **Super+Space** | the launcher: type a few letters of a program's name, then **Enter** |
 | **Super+Return** | a terminal |
 | **Super+B** · **Super+E** | the browser (Firefox) · the files (yazi) |
-| **Super+X**, or the skull at the right end of the bar | quick settings — the theme is the first tile |
+| **Super+X**, or the arrow at the right end of the bar | quick settings — the theme is the first tile |
 | **Super+/** | every key, searchable |
 | **Super+V** | anything you copied, newest first |
 
@@ -1685,7 +1685,7 @@ walks along it from left to right.
 | 12 | **volume** | the speaker, its waves showing the level (none at 0, then one to four as it rises), and the number; *off* with the speaker crossed out (as the level display says) | the sound panel, right under it (§8.1): the volume, mute, the outputs and inputs · right: mute · scroll: ±2 % |
 | 13 | **brightness** | a sun from the desktop's Sumi Icons and the monitor's brightness in percent (`☼ 70%`). The sun grows with the level in five steps, as the speaker's waves do: a hollow disc when dim, then fuller, up to the whole sun with its rays when bright; there only while a monitor answers over DDC/CI (§8.1) | the brightness slider, right under it (§8.1) · scroll: ±10 %, as **Super+]** / **Super+[** |
 | 14 | **weather** | the sky's icon and the temperature now (`☼ 31°`) where you are (`NIGHT_LIGHT`'s place, from Open-Meteo); point at it for the city and the sky in words — and, once the reading is over an hour old, how old and why (`offline · 3 h old`) | the week, dropping down under it: 天 and your city, then today and the six days after it — the sky, the weekday, how the day feels and its mean temperature (below) |
-| 15 | **the skull** | quick settings' button: a small pixel skull; it turns vermilion while quick settings are open | quick settings |
+| 15 | **the arrow** | quick settings' button: a small vermilion arrow pointing down; it lights up while quick settings are open | quick settings |
 
 There is no tray: the few programs that would put an icon there either have a place of their
 own on the bar or a key. How busy the processor is shows in btop (a click on
@@ -1694,8 +1694,8 @@ the memory).
 **Try this.** Click the date (5): the calendar drops down; **Esc** closes it. Click the
 time and pick *5 min*: the hourglass counts down beside it (pick *cancel the timer* from the
 same menu to stop it; a restart of the bar keeps it, `kawa-timer --help` says more). Point at the
-volume (12) and turn the mouse wheel: the number moves 2 at a time. Click the skull (15): quick
-settings, and the skull turns vermilion; **Esc** again.
+volume (12) and turn the mouse wheel: the number moves 2 at a time. Click the arrow (15): quick
+settings, and the arrow lights up; **Esc** again.
 
 **The week.** Click the weather (14) and the week drops down under it, drawn as every
 dropdown is: the seal 天 (*ten*, the sky — 天気 is the weather) and your city, then a row a
@@ -2167,7 +2167,7 @@ or one click on the bar away. They all work the same way, so learning one teache
 
 <!-- fig:menus | Quick settings, the sound panel, the power menu and the calendar, on both themes. -->
 
-**Quick settings** (**Super+X**, or the bar's skull at its right end) is a panel of its own,
+**Quick settings** (**Super+X**, or the bar's arrow at its right end) is a panel of its own,
 dropping down from the bar's right end. It never repeats what the bar right above it says (the
 day, the time, the weather, the volume's and the brightness's numbers). From the top:
 
@@ -2235,7 +2235,7 @@ one menu is open at a time: another menu's key closes the one on screen and open
 
 | Menu | Open with | Inside |
 |---|---|---|
-| quick settings | the bar's skull, **Super+X** | the panel above: brightness and sound · theme, night light, network, Bluetooth and its devices, drives, backup, dnd · wallpaper, screenshot, power |
+| quick settings | the bar's arrow, **Super+X** | the panel above: brightness and sound · theme, night light, network, Bluetooth and its devices, drives, backup, dnd · wallpaper, screenshot, power |
 | power | **Super+Shift+E** | 電 power: lock · sleep · log out · restart · shut down — centred, with your uptime at the heading's end; when the system says no (another user logged in, something holding it off), a notice says why |
 | sound panel | the bar's volume, **Super+A** | a panel, as quick settings: 音 sound — the volume's slider, mute, the full mixer; 出 output and 入 input — every device (not *Share*, which is picked per program, §14.4), picking one moves playing sound to it, and microphone mute. No number of its own: the bar's, right above it |
 | brightness slider | the bar's brightness | the 明 meter alone |
@@ -10882,9 +10882,9 @@ apply the theme again (**Super+U** → *theme, applied again*) so it matches the
 
 After the menu comes the **boot splash**: Plymouth, the program that draws the screen while
 the system starts (the `rhgb` argument below asks for it), with this desktop's own theme,
-**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with the skull alone in the dark (the
-bar's, ×20), **fedokawaii** under it, and a slim line: red as far as the boot has come,
-a coal running on along the rest; past the half the skull turns red. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
+**sumi** (`configs/setup/plymouth/sumi`). It is the same ink, with the logo alone in the dark (the
+chick penguin, ×26), **fedokawaii** under it, and a slim line: red as far as the boot has come,
+a coal running on along the rest; past the half the penguin's beak and feet turn red. It starts as soon as the graphics card's own driver (amdgpu) loads — early: the
 driver is in the boot image — and stays on it, so the screen changes mode only once (starting
 it first on the firmware's screen and moving it to amdgpu after was one change more: a black
 flick before the login); `ShowDelay=0` in `/etc/plymouth/plymouthd.conf` shows it without a
