@@ -2386,3 +2386,24 @@ Seen from outside, Mon 23 Nov 13:34, reading the audit: almost none of its "fail
 1. **Now, in the design lane:** shoot every terminal app live in both themes (kawa-torrents with a search and a download running against the stand-in Prowlarr, yazi, notes, books, clipboard, calculator, help) and put each against the six rules of v9-spec 1 and the family (row pitch, padding, one pointer, faint and ink, the accent for one thing, no stray colours, the same keys).
 2. **Fix what is off,** the torrents window first. Its rows, columns, progress meters, status words and help line follow the menus' family and the theme's colours; no colour that is not in the palette.
 3. Before and after shots of each on the review page; then m05, m05b, m05d and m07 are closed for real.
+
+## S203
+Owner, Mon 23 Nov 13:39: "if I didn't mention something, does it mean you would not have actually taken screenshots, seen and fixed the visual inconsistencies, the orange highlighting underlines and all that?" The honest answer was: so far, mostly yes. The audit closed rows from code and tests; the rows that look at the screen (v01, i04, i10, vi) are still `todo`. This block makes them the main work of the design lane, before the ultrareview.
+
+1. **Every surface, seen, in both themes.**
+   - The gallery's list (k2) plus everything it lacks: every app window, menu, panel and dialog; every notification and its states; every terminal app (S201); Firefox; the lock and the screensaver; login and boot; fetch and the prompt; chess, typing, the lessons, Jellyfin's launcher entry, asobi.
+   - Real 1920 x 1080 shots, at rest and in use.
+2. **Judged by a model that looks at each shot**, Opus, against v9-spec's six rules and a list of things he has already rejected. Any of these anywhere is a fail:
+   - orange underlines or orange highlights beyond the one accent use of the surface;
+   - a colour outside the palette;
+   - a second font or size, or bold;
+   - uneven padding;
+   - misaligned columns;
+   - text touching a border;
+   - clutter or decorations nobody needs;
+   - fading;
+   - rounded corners where ours are square;
+   - icons blurred or a different style;
+   - leftovers of a retired design.
+3. **Every finding fixed**, with before and after shots, in the order: broken, ugly, inconsistent, polish. Three tries then the simplest working form (S197.2).
+4. **One contact sheet per area** on the review page and in p01's report, so he can see that everything was looked at. Only then the ultrareview.
