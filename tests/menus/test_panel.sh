@@ -477,7 +477,7 @@ eq "$(py 'fresh(); out = []
 for i in range(7): p.request("launcher", kp.Launcher([]), None); out.append(p.visible); u.t += 0.03
 print(out)')" "[True, False, True, False, True, False, True]"
 eq "$(py 'import os; print(os.path.basename(kp.MARKS["launcher"]), kp.POKE["launcher"])')" "kawa-launcher.open 20" "lit by its marker, the scroll's module poked with SIGRTMIN+20"
-eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 109) (257, 113) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 29 + the search inset (21) and its rule (1) + 8 + a row (21) + 29 = 109"
+eq "$(py 'fresh(); p.request("launcher", kp.Launcher([]), None); print(p.heads, p.size, p.win, p.rules)')" "[] (256, 109) (257, 111) []" "no heading; in the family (v9-spec 4): as tall as what it finds, one row at least: 29 + the search inset (21) and its rule (1) + 8 + a row (21) + 29 = 109"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); u.t += 0.01; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" False \
   "the scroll clicked while it is open: that click closed it — its own call does not reopen it"
 eq "$(py 'fresh(); u.cid = "c1"; p.request("launcher", kp.Launcher([]), None); u.cid = "c2"; p.close("lost"); p.request("launcher", kp.Launcher([]), None); u.t += 0.1; u.cid = "c3"; p.request("launcher", kp.Launcher([]), None); print(p.visible)')" True \
@@ -1181,7 +1181,7 @@ f=$(sed -n '/side, margin, out_x = panel.place/,/area.set_size_request/p' "$REPO
 has "$f" 'GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.LEFT, True)'
 has "$(sed -n '/        def redraw(self, \*items):/,/            a.queue_draw()/p' "$REPO/bin/kawa-panel")" 'hang_middle(view["win"])' "a resize (a timer started) keeps it centred"
 eq "$(py 'fresh(); p.request("menu kawa-drives", kp.Menu(["a", "b"], drop=True), lambda rc, t: 0); print(p.place, p.ox, p.win); p.request("menu kawa-power", kp.Menu(["a", "b"]), lambda rc, t: 0); print(p.place, p.ox, p.win)')" \
-  "$(printf '%s\n' "('right', 7, None) 0 (195, 84)" "('centre', 0, None) 0 (195, 86)")" "a dropdown from the right: the box and the shadow, no air before; a menu in the middle of the screen: two rows above it, as its shadow's under it — the frame centred to the pixel"
+  "$(printf '%s\n' "('right', 7, None) 0 (195, 84)" "('centre', 0, None) 0 (195, 84)")" "a dropdown from the right: the box and the shadow, no air before; a menu in the middle of the screen the same (B4 G2-04: two rows of air above it put dwl's top rod 2 px higher than the frame, 22 px of paper above the first row against 20 under the last; the scroll, rods and all, is what dwl centres)"
 eq "$(py 'fresh(); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); p.close("chosen"); p.request("sound"); print(p.ox, p.win == (p.size[0] + 1, p.size[1] + 2))')" "0 True" "the next panel opens without it"
 case_ "opened by a click on the bar: centred under the pointer, on that output, kept 8 px inside its edges"
 eq "$(py 'print(kp.hang(1563, 0, 1920, 410), kp.hang(1616, 0, 1920, 312), kp.hang(1900, 0, 1920, 256), kp.hang(30, 0, 1920, 256), kp.hang(960, 0, 1920, 256))')" "1358 1460 1656 8 832" \

@@ -1855,9 +1855,11 @@ class Panel:
 
     def at_place(self):
         """The frame's air in the window for where it hangs: so dwl, centring the window, centres the frame
-        to the pixel (in the middle of the screen: two rows above it; a middle one hangs by its left margin, middle_left)."""
+        to the pixel (a middle one hangs by its left margin, middle_left). No air above it in the middle of the screen either:
+        dwl hangs the rods on the window's edges and centres the window, rods and all — two rows of air there put the top rod
+        2 px higher than the frame's own, 22 px of paper above the first row against 20 under the last (B4 G2-04)."""
         self.ox = 0
-        self.oy = SHADOW_B if self.place[0] == "centre" else 0
+        self.oy = 0
         self.fit_win()
 
     def answer(self, rc, text=""):
@@ -2794,7 +2796,7 @@ def main(argv):
                 # is mode "menu": its what says it, B4 G1-01)
                 disp = Gdk.Display.get_default()
                 mon = disp.get_primary_monitor() or disp.get_monitor(0)
-                full = launch_h(LAUNCH_ROWS) + 2 * SHADOW_B   # (its window: the shadow's rows above the frame and under it)
+                full = launch_h(LAUNCH_ROWS) + SHADOW_B   # (its window: the frame and the shadow's rows under it)
                 GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
                 GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, max(0, (mon.get_geometry().height - full + 1) // 2))
         if side == "middle":                     # (its top and its left: the frame's middle on its output's, middle_left)
