@@ -53,7 +53,7 @@ what has a key of its own anywhere shows it, a keycap, so the menu teaches it.
 The sound panel, three parts under their headings: sound — the level, as quick settings has it (its
 meter hollow while muted), mute (m) and the mixer (x, wiremix) · output and input — every device (not
 "Share") under its own name and picture, the one in use with the hanko's dot: a click makes another
-the default, playing audio moves to it · the input's foot: mute microphone (n), test mic (t: 5 s recorded,
+the default, playing audio moves to it · the input's foot: mute microphone (n), test microphone (t: 5 s recorded,
 played back: kawa-quick --do mictest).
 The brightness slider: the brightness instrument alone.
 Everything on docs/design-system.md's grid (§3–§4): rows of 20 px, a heading's icon, name and
@@ -1359,7 +1359,7 @@ def layout_sound(s):
                           name="unmute microphone" if mic_muted else "mute microphone", accel="n", keys="n", on=mic_muted))
         y += ROW
         r += 1
-        items.append(Item("mictest", "row", x0, y, INNER, ROW, r, glyph="@mic-test", name="test mic", accel="t", keys="t"))
+        items.append(Item("mictest", "row", x0, y, INNER, ROW, r, glyph="@mic-test", name="test microphone", accel="t", keys="t"))
         y += ROW
     y += PAD + BORDER
     return Layout(items, (x0, x0), [], (INNER + 2 * (PAD + BORDER), y), heads, nones)

@@ -11,7 +11,8 @@ fill, in both themes: the WCAG 2.x contrast ratio, measured from the files the d
                                      read at length, 60 for a label, 45 for an icon, a mark or a
                                      large glyph, 30 for words only spotted (APCA's bronze levels)
 
-Thresholds (docs/design-system.md §1): the words on what is selected ≥ 7 : 1 (the owner,
+Thresholds (docs/design-system.md §1): every word ink (strong, text, muted) on every ground ≥ 7 : 1, faint ≥ 3 (S206.3b);
+the words on what is selected ≥ 7 : 1 (the owner,
 2026-10-27 19:19: a highlighted row's words did not stand out — the vermilion held black at
 5.1 only); an icon or a mark on it, the letters a search matched, a marked row ≥ 4.5; a large
 glyph on a seal ≥ 3 (WCAG's large-text and component rule). tests/static/test_contrast.sh runs it.
@@ -205,10 +206,20 @@ def app_pairs(m):
             ("the bar", "the workspace seal's numeral (Wada's Black, the owner's choice)", P["dark"]["lo"], p["accent"], LARGE)]
 
 
+def word_pairs(m):
+    """S206.3b: every word ink on every ground words stand on, by the WCAG 2 ratio — strong, text, muted 7 : 1 (SC
+    1.4.6, w3.org/TR/WCAG22, read 23 Nov 2026); faint, the inactive's and the absent's ink (1.4.6 leaves an inactive
+    component without a requirement), 3 : 1 (1.4.11). tools/text-contrast.py measures the same on the gallery's shots."""
+    p = P[m]
+    grounds = dict(ground=p["ground"], surface=p["surface"], view=p["view"], key=p["key"], tile=_wada.palette()[2][m])
+    return [(f"the words ({m})", f"{r} on {g}", p[r], bg, WORDS if r != "faint" else LARGE)
+            for g, bg in grounds.items() for r in ("strong", "text", "muted", "faint")]
+
+
 def rows():
     out = []
     for m in ("dark", "light"):
-        for surface, state, fg, bg, need in (term_pairs(m) + glass_pairs(m) + prompt_pairs(m) + yazi_pairs(m) + panel_pairs(m) + css_pairs(m) + qt_pairs(m) + app_pairs(m)):
+        for surface, state, fg, bg, need in (word_pairs(m) + term_pairs(m) + glass_pairs(m) + prompt_pairs(m) + yazi_pairs(m) + panel_pairs(m) + css_pairs(m) + qt_pairs(m) + app_pairs(m)):
             out.append((m, surface, state, fg, bg, contrast(fg, bg), need))
     return out
 

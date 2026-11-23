@@ -179,7 +179,7 @@ wiremix             manifest  wiremix           # f45: 0.11.0 (rust-wiremix)
 pw-dump             manifest  pipewire-utils    # f45
 pw-metadata         manifest  pipewire-utils    # f45: kawa-nowplaying follows the default output
 pw-play             manifest  pipewire-utils    # f45 (a link to pw-cat)
-pw-record           manifest  pipewire-utils    # f45 (a link to pw-cat): the sound panel's test mic
+pw-record           manifest  pipewire-utils    # f45 (a link to pw-cat): the sound panel's test microphone
 pw-mon              manifest  pipewire-utils    # f45 (the bar's volume follows PipeWire's events)
 pw-metadata         manifest  pipewire-utils    # f45 (now playing's meter follows the default output)
 wpctl               manifest  wireplumber

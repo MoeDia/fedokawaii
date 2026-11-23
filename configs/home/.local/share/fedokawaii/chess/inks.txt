@@ -23,8 +23,8 @@ asagi 82c1b4 00726a
 flame f68c50 a84222
 gold c5a56e e2b540
 strong f5ecc2 121b1b
-muted cab596 586459
-faint 907e5d 8b917f
+muted cab596 384741
+faint 907e5d 757e6f
 edge2 3c2f22 d7bc8c
 edge 2d251e dfcc9c
 hair 80735b 343b36

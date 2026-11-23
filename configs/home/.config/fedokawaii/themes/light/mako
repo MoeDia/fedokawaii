@@ -10,10 +10,10 @@
 # text: only its leading icon takes an ink of its own; the pixel fonts have no bold face, and a
 # synthesised one smears their pixels.
 background-color=#ecdfb3ff
-text-color=#586459
+text-color=#384741
 border-color=#343a33ff
 shadow-color=#3024176e #30241730
-summary-icon-color=#586459
+summary-icon-color=#384741
 # kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet)
 kanagu-color=#ebcb79 #e2b540 #957d38 #f8f3d8
 # an app's own progress (the hint "value"): mako fills the card from the left, under the
@@ -28,11 +28,11 @@ border-color=#a84222
 left-edge=3 #a84222
 summary-icon-seal=#a84222
 summary-icon-color=#f8f3d8
-format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span background="#dfcc9c" foreground="#121b1b"> ⛩ </span> <span background="#dfcc9c" foreground="#121b1b"> ⇧ </span> <span background="#dfcc9c" foreground="#121b1b"> n </span><span foreground="#586459"> dismiss</span></span>
+format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span background="#dfcc9c" foreground="#121b1b"> ⛩ </span> <span background="#dfcc9c" foreground="#121b1b"> ⇧ </span> <span background="#dfcc9c" foreground="#121b1b"> n </span><span foreground="#384741"> dismiss</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]
-format=<span foreground="#122625" line_height="20480">%s <span foreground="#586459">×%g</span></span>\n<span line_height="20480">%b</span>
+format=<span foreground="#122625" line_height="20480">%s <span foreground="#384741">×%g</span></span>\n<span line_height="20480">%b</span>
 
 # udiskie's notice of a drive that would not open ("Job failed" — failed to mount, or to
 # unlock: a wrong passphrase): titled like the drives' own notices (kawa-drives)

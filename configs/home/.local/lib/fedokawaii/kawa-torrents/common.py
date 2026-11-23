@@ -269,28 +269,26 @@ def speed(n):
 
 
 def duration(s):
-    """How long, in one or two words: 45 s · 12 min · 3 h 10 · 2 days."""
+    """How long, in words beside it: the SI's symbols, a space before each (bipm.org SI Brochure 9th ed., Table 8 and
+    5.4.3, read 23 Nov 2026), the same as the column's (design-system §16): 45 s · 12 min · 3 h 10 min · 2 d."""
+    s = int(s)
+    if s < 3600:
+        return eta(s)
+    if s < 86400:
+        return f"{s // 3600} h {s % 3600 // 60} min" if s % 3600 // 60 else f"{s // 3600} h"
+    return f"{s // 86400} d"
+
+
+def eta(s):
+    """How long, in a column: one number and its SI symbol, so the digits stack: 45 s · 12 min · 3.2 h · 2 d."""
     s = int(s)
     if s < 60:
         return f"{s} s"
     if s < 3600:
         return f"{s // 60} min"
-    if s < 86400:
-        return f"{s // 3600} h {s % 3600 // 60:02d}"
-    d = s // 86400
-    return "1 day" if d == 1 else f"{d} days"
-
-
-def eta(s):
-    """How long, in a column: its unit one letter, so the digits stack: 45 s · 12 m · 3.2 h · 2 d."""
-    s = int(s)
-    if s < 60:
-        return f"{s} s"
-    if s < 3600:
-        return f"{s // 60} m"
-    if s < 86400:
+    if round(s / 3600, 1) < 24:                     # (23 h 59 min is a day in this column, never '24.0 h')
         return f"{s / 3600:.1f} h"
-    return f"{s // 86400} d"
+    return f"{max(1, s // 86400)} d"
 
 
 def natural(s):

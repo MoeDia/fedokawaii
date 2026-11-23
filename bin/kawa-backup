@@ -159,7 +159,7 @@ ready() {   # ready [quiet] → REPO set, the password in the environment; else 
     . "$SECRETS"
   fi
   [[ -n ${RESTIC_PASSWORD:-} ]] \
-    || { WHY="no RESTIC_PASSWORD in $SECRETS — add a line RESTIC_PASSWORD=\"your passphrase\" (and keep a copy of it elsewhere)"; return 1; }
+    || { WHY="no RESTIC_PASSWORD in $SECRETS — add a line RESTIC_PASSWORD=\"your password\" (and keep a copy of it elsewhere)"; return 1; }
   export RESTIC_PASSWORD
   # (su, a cron job: no session of yours, so the lock goes in the cache instead)
   # (the holder writes what it is — a backup, or a backup open for a restore —, so a second run

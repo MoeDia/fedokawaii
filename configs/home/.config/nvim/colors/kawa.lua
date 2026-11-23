@@ -47,9 +47,9 @@ local inks = {
     edge2 = "#d7bc8c",
     text = "#122625",
     strong = "#121b1b",
-    muted = "#586459",
-    faint = "#8b917f",
-    comment = "#586459",
+    muted = "#384741",
+    faint = "#757e6f",
+    comment = "#384741",
     red = "#a84222",
     kw = "#a84222",
     orange = "#bb542d",
@@ -71,7 +71,7 @@ local inks = {
     delbg = "#dec9a8",
     chgbg = "#dbd0aa",
     textbg = "#b3c099",
-    ansi = { "#e2cfa0","#a84222","#437742","#986f2d","#006eb8","#66629c","#004f46","#122625","#586459","#82241f","#1a7444","#644b1e","#005b8d","#4f4086","#064f6e","#121b1b" },
+    ansi = { "#e2cfa0","#a84222","#437742","#986f2d","#006eb8","#66629c","#004f46","#122625","#384741","#82241f","#1a7444","#644b1e","#005b8d","#4f4086","#064f6e","#121b1b" },
   },
 }
 local c = inks[vim.o.background == "light" and "light" or "dark"]

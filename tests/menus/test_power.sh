@@ -33,7 +33,7 @@ act sleep; eq "$(grep -E '^(kawa-lock|wlopm|systemctl)' "$CALLS" | tr '\n' '|')"
 not_called '^sleep '; grep -q 'KAWA_SLEEP_BEAT' "$REPO/bin/kawa-power" && _no "a beat on the lock is back" || _ok
 case_ "… each step in the journal (the health report reads it): asked, then handed to the system"
 eq "$(grep -E '^(logger|kawa-lock|systemctl)' "$CALLS" | tr '\n' '|')" \
-  "logger -t kawa-power -- sleep requested|kawa-lock --now|systemctl suspend|logger -t kawa-power -- suspend asked of the system|"
+  "logger -t kawa-power -- sleep requested|kawa-lock --now|systemctl suspend|logger -t kawa-power -- sleep asked of the system|"
 case_ "sleep, but the lock screen did not come up: no suspend (never an unlocked sleep), the screens lit again, the journal says so"
 setup; stub kawa-lock '[ "$1" = --now ] && exit 1; exit 0'; answer "pick sleep"; power; not_called '^systemctl suspend'
 called '^kawa-lock --screens on$'

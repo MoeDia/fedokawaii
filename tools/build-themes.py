@@ -97,7 +97,7 @@ RULE = {"dark": "60281e", "light": "b07864"}
 def waybar_css(m, p):
     # what style.css takes: the bar's inks, the accent (lit: under the pointer, or open), a tooltip's
     rows = [("surface", p["surface"]), ("text", p["text"]),          # (a tooltip's solid ground and words)
-            ("ground", p["ground"]), ("faint", p["faint"]), ("rule", RULE[m]), ("gold", GOLD[m]),
+            ("ground", p["ground"]), ("faint", p["faint"]), ("muted", p["muted"]), ("rule", RULE[m]), ("gold", GOLD[m]),
             ("accent", p["accent"]), ("accent-text", p["accent_text"])]
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]
     out += [f"@define-color {k:<17}#{v};" for k, v in rows]
@@ -419,8 +419,8 @@ def sky(m, p, art):
                "B": p["yellow"], "G": p["muted"]}
     else:                                   # (on paper: the cloud white in a grey edge, rain and snow blue)
         ink = {"S": p["accent"], "h": p["accent_hi"], "R": p["yellow"], "M": p["yellow"], "T": p["yellow"],
-               "C": p["ground"], "O": p["muted"], "H": p["faint"], "D": p["blue"], "F": p["blue"],
-               "B": p["yellow"], "G": p["faint"]}
+               "C": p["ground"], "O": p["art_sage"], "H": p["art_mist"], "D": p["blue"], "F": p["blue"],
+               "B": p["yellow"], "G": p["art_mist"]}     # (art's sage and mist: the words' inks before S206.3b)
     rows = art.strip("\n").split("\n")
     return png(len(rows[0]), len(rows), [[_rgb(ink[c]) if c != "." else (0, 0, 0, 0) for c in r] for r in rows])
 

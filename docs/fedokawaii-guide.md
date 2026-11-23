@@ -1401,7 +1401,8 @@ series/Show Name (2015)/Season 01/Show Name S01E01.mkv      (specials: Season 00
 
 Open it from the launcher ("jellyfin"; "jellyfin: how to name files" opens the same rules as
 `~/media/README.txt`); on the TV, the phone and the Mac use the Jellyfin app
-and the PC's address on your network, port 8096. **To connect a device:** quick settings, more,
+and the PC's address on your network, port 8096 (or let the app find the server: it answers on the home
+network). The server sees nothing of your home but `~/media`, and that read-only. **To connect a device:** quick settings, more,
 "jellyfin" (or `kawa-jellyfin --connect` in a terminal) shows that address, its QR code for the
 phone's camera and the server's name; c copies the address. On a new TV or phone choose Quick
 Connect on its sign-in screen: it shows six characters; press q in the window, type them, Enter,
@@ -1800,7 +1801,7 @@ $ journalctl -b -t kawa-power -t kawa-lock
 Oct 19 23:10:02 fedokawaii kawa-power[4410]: sleep requested
 Oct 19 23:10:02 fedokawaii kawa-lock[4431]: screens off
 Oct 19 23:10:02 fedokawaii kawa-lock[4431]: lock up
-Oct 19 23:10:03 fedokawaii kawa-power[4410]: suspend asked of the system
+Oct 19 23:10:03 fedokawaii kawa-power[4410]: sleep asked of the system
 Oct 19 23:31:40 fedokawaii kawa-lock[5120]: resumed — locked
 Oct 19 23:31:41 fedokawaii kawa-lock[4430]: locker exited rc=139 — the desktop stays locked: started again
 Oct 19 23:31:41 fedokawaii kawa-lock[5134]: lock up
@@ -2049,7 +2050,7 @@ a two-page selection to keep beside the keyboard.
 | **Super+Shift+W** | **dark ⇄ light theme** |
 | Super+U | the system: update, a new Fedora, repair — and every key, and *change the desktop* (§35.1) |
 | Super+Shift+U | change the desktop, part by part (chapter 42) |
-| Super+Shift+N | dismiss notifications |
+| Super+Shift+N | clear the notices |
 | **Print** · Shift+Print · Super+Print | screenshot a region · the whole screen · a region, then annotate it (Enter copies) |
 | Super+Shift+Print | a region's text, copied (OCR) |
 | Super+Shift+S · F · A · X | the same without a Print key: a region · the whole screen · annotate · its text |
@@ -2211,7 +2212,7 @@ volume, drawn as quick settings is, in three parts under kanji seals:
 - 出 *output* and 入 *input*: every device, the one in use ticked; click another and it becomes
   the default at once, the panel staying open to show it, and what plays moves to it (*Share*
   is not listed: it is picked per program, §14.4). At the foot of 入, two keys side by side, as
-  *mute* and *mixer* are: *mute microphone* (*unmute microphone* while muted) and *test mic*
+  *mute* and *mixer* are: *mute microphone* (*unmute microphone* while muted) and *test microphone*
   (5 seconds recorded, played back). §15.6 says more.
 
 **The brightness slider** (a click on the bar's brightness) is the 明 meter alone, under the
@@ -2506,7 +2507,7 @@ Ch. 35 explains the control, and ch. 36 what an update does.
 >
 > **You need:** §8.1 (quick settings).
 
-The desktop has two themes, sumi ink by night and washi paper by day, and every program follows
+The desktop has two themes, sumi ink by night and washi paper by day, and every app follows
 the one you choose. This short chapter is the switch, and the pictures behind your windows.
 
 ## 9.1 Dark and light
@@ -5047,7 +5048,7 @@ HDMI — until you pick one in the sound panel; then that one, remembered. The v
 slider follows a cubic curve (as `wpctl` does): the steps sound even.
 
 In the sound panel (**Super+A**), at the foot of 入 *input*, two keys side by side: *mute
-microphone* (*unmute microphone* while muted) and *test mic*, which records 5 seconds from the
+microphone* (*unmute microphone* while muted) and *test microphone*, which records 5 seconds from the
 default input and plays them back: how the others hear you. A notice says when to speak. The
 ticked row under 入 is the default input: click another microphone's row and that one becomes
 the default, and what records moves to it at once — a call in progress keeps going; muted stays
@@ -5062,7 +5063,7 @@ microphone's level in the system (its `WebRtcAllowInputVolumeAdjustment` is off,
 
 **The microphone's level.** Set once, in the mixer: sound panel → *mixer* → *Input Devices*,
 the microphone near **100 %** — that is the card's 0 dB; above it the card adds its boost,
-and you get hiss and clipped loud words. Then *test mic*: too quiet, and the others turn you
+and you get hiss and clipped loud words. Then *test microphone*: too quiet, and the others turn you
 up (and your room with you) — raise it a little; distorted when you laugh, lower it. The
 health report checks the range (*AUD-19*).
 
@@ -8546,7 +8547,7 @@ $ stat -c '%i %h %F %N' a.txt b.txt c.txt
 | to a folder | no | yes |
 
 > **Word — symbolic link.** A tiny file that holds the path of another file or folder; opening
-> the link opens what it points at. Like a Windows shortcut, except that every program follows
+> the link opens what it points at. Like a Windows shortcut, except that every app follows
 > it, not only File Explorer.
 
 Symbolic links hold this desktop together in several places:
@@ -12137,7 +12138,7 @@ firewall from it (`lib/net.sh`), and verify and the report hold the machine agai
 | Zone | Who | What gets in |
 |---|---|---|
 | `public` | the network card: the whole internet (over IPv6 this machine has a public address, reachable from anywhere) | nothing: every port is silent, not even a ping is answered. Downloads work all the same, since they are connections this machine opens |
-| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | LocalSend (53317), Jellyfin (8096), the torrent engine's port (6881) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
+| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | LocalSend (53317), Jellyfin (8096, and 7359 where its apps look for a server), the torrent engine's port (6881) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
 
 ```text
 $ sudo firewall-cmd --get-active-zones
@@ -12163,6 +12164,11 @@ To see the machine as a stranger does, `sudo bash tools/portscan.sh` scans all 6
 ports from the far end of a cable, from a private and from a public address, over IPv4 and IPv6,
 and compares what the firewall lets through with the list; `sudo bash tools/net-proof.sh` proves
 what the doors are for still works (names, updates, Syncplay, a real torrent swarm).
+`sudo bash tools/seccheck.sh` is the short security check, one page with a line each, pass or fix:
+every listening socket, every enabled service and timer and where it comes from, files others may
+write in `/etc` and your home, the setuid files against the packages', SELinux and its denials, the
+sudo and polkit rules, `secrets.sh` (600, its values in no other file), Firefox's policy, and the
+tree itself (no key, no download piped to a shell); `--scan` adds the stranger's scan.
 
 *Read more:* [nmcli(1)](https://networkmanager.dev/docs/api/latest/nmcli.html) ·
 [systemd-resolved(8)](https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html) ·

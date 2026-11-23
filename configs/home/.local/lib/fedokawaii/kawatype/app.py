@@ -855,7 +855,7 @@ class Home(Screen):
         for m in reversed(MILESTONES):        # (a row of dots each; its figure at the left, where it has room)
             if m <= top:
                 if label_y is None or y(m) - label_y >= 15:
-                    art.paint_word(p, 0, y(m) - 7, str(m), ink['faint'], 1)
+                    art.paint_word(p, 0, y(m) - 7, str(m), ink['muted'], 1)
                     label_y = y(m)
                 for xx in range(24, p.w, 6):
                     p.fill(xx, y(m), 1, 1, ink['edge2'])
@@ -1882,7 +1882,7 @@ def main(argv):
         else:
             path = a
     if not sys.stdin.isatty() or not sys.stdout.isatty():
-        print('kawa-typing: a terminal program: run it in one', file=sys.stderr)
+        print('kawa-typing: a terminal app: run it in one', file=sys.stderr)
         return 1
     if not os.environ.get('TERM', '').startswith('foot'):
         print('kawa-typing: it draws in the desktop\'s terminal (foot): the keyboard and the words are pictures', file=sys.stderr)

@@ -14,7 +14,7 @@ Super+Z                 shrink or convert what you copied
 Super+D                 archives and PDFs: unpack, pack, merge, sign
 Super+R                 books: read, add, remove
 Super+N                 notes (again: put them away; tab: the next page; ctrl+n: a new one)
-Super+Shift+N           dismiss notifications
+Super+Shift+N           clear the notices
 Super+U                 the system: update, undo, learn, typing, chess, play (again: away)
 Super+Shift+U           change the desktop, part by part
 Super+Escape            lock screen (then sleep after 90 s)

@@ -39,7 +39,7 @@ ROWS = {
     "Super+D":                 ("archives and PDFs", ["spawn:kawa-file"]),
     "Super+R":                 ("books", ["spawn:kawa-books"]),
     "Super+N":                 ("notes", ['warm:"notes"']),
-    "Super+Shift+N":           ("dismiss notifications", ["spawn:makoctl dismiss -a"]),
+    "Super+Shift+N":           ("clear the notices", ["spawn:makoctl dismiss -a"]),
     "Super+U":                 ("the system: update, undo, learn, typing, chess, play", ["spawn:kawa-system"]),
     "Super+Shift+U":           ("change the desktop", ["spawn:kawa-config"]),
     "Super+G":                 ("the play world", ["spawn:kawa-asobi enter"]),

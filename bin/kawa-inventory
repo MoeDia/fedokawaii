@@ -81,9 +81,9 @@ modified() {
     case $n in
       dwl)  l="the compositor: gaps, frames, its moves (unroll, slide, roll, circle), lock and screen hooks, the desktop's keys" ;;
       mako) l="the notices: the shadow frame, pixel icons in the summary, hanging indent" ;;
-      foot) l="one private escape (OSC 7700) so a program can size the window's font" ;;
+      foot) l="one private escape (OSC 7700) so an app can size the window's font" ;;
       syncplay) l="mpv connection retried, a clean close, Syncplay and its mpv closing as one" ;;
-      yazi) l="every pop-up drawn as the design system's panel, in whole cells, keys as tiles" ;;
+      yazi) l="every one of its boxes drawn as the design system's panel, in whole cells, keys as tiles" ;;
       *)    l=$(sed -n '2,12{/^[A-Za-z]/{s/^[^—]*— *//;p;q}}' "$f") ;;
     esac
     printf '%s\t%s\t%s\n' "$n" "patched, $hunks hunks" "$l"

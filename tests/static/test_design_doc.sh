@@ -12,8 +12,8 @@ BUILT=(palette ui-face term-face menus bar windows notices lessons)
 case_ "whole: no open question left in it"
 grep -nE '\b(TBD|TODO|FIXME|XXX)\b|\?\?' "$DOC" >"$TMP/open" && _no "$(head -3 "$TMP/open")" || _ok
 
-case_ "the sections, numbered as the scripts cite them (§0–§15, in order)"
-eq "$(grep -oE '^## [0-9]+\.' "$DOC" | tr -dc '0-9\n' | paste -sd ' ')" "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"
+case_ "the sections, numbered as the scripts cite them (§0–§16, in order)"
+eq "$(grep -oE '^## [0-9]+\.' "$DOC" | tr -dc '0-9\n' | paste -sd ' ')" "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"
 
 case_ "every file it names is in the repository"
 grep -oE '`(bin|tools|configs|system|src|art|docs|lib|tests)/[^` ]+`' "$DOC" | tr -d '`' | sort -u >"$TMP/paths"

@@ -217,7 +217,7 @@ check() {
   case $1 in
     dotfiles)
       local -A ok=() hint=()
-      local OTHER="not the desktop's: a program you ran made it (moved by its own setting, or yours to delete)"
+      local OTHER="not the desktop's: an app you ran made it (moved by its own setting, or yours to delete)"
       for e in "${ALLOWED[@]}"; do ok[${e%%|*}]=${e#*|}; done
       for e in "${MOVES[@]}"; do IFS='|' read -r n p how <<<"$e"; hint[$n]="belongs in $(tilde "$p") — kawa-tidy moves it"; done
       for f in "$HOME"/.[!.]* "$HOME"/..?*; do

@@ -335,14 +335,14 @@ case_ "passphrase: hidden typing, the label in the prompt, Esc = status 1 and no
 setup
 stub kawa-menu 'echo "s3cret pass"'
 eq "$(kawa-drives passphrase /dev/sdc1 vault "")" "s3cret pass"
-called "^kawa-menu --title vault · passphrase --prompt $(. "$HOME/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_LOCK")"$'\t'" --password --width 40\$"
+called "^kawa-menu --title vault · password --prompt $(. "$HOME/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_LOCK")"$'\t'" --password --width 40\$"
 stub kawa-menu 'exit 1'
 out=$(kawa-drives passphrase /dev/sdc1 vault ""); r=$?
 eq "$r" 1 "Esc must fail so udiskie leaves it locked"; eq "$out" ""
 case_ "passphrase: a very long name is cut to fit"
 stub kawa-menu 'echo x'
 kawa-drives passphrase /dev/sdc1 "A really very extremely long volume name indeed" "" >/dev/null
-called 'A really very extremely · passphrase'
+called 'A really very extremely · password'
 
 # ── the menu ─────────────────────────────────────────────────────────────────
 case_ "menu: the rows, then each choice does what it says"

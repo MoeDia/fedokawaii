@@ -49,13 +49,14 @@ bar() {
     local icon cls="" tip line
     if [[ -n $pct ]]; then
       if ((muted)); then
-        # (ICON_BAR_*, no space: the sign, 6 px, the value)
-        line="${ICON_BAR_VOL_MUTE}off" cls='"muted"' tip="muted"
+        # (ICON_BAR_*, no space: the sign, 6 px, the value — in a slot of four letters, '100%' wide, the digits
+        # to its right end, so nothing on the bar moves as the level goes 5 → 10 → 100: a space is a digit's 7 px)
+        line="${ICON_BAR_VOL_MUTE} off" cls='"muted"' tip="muted"
       else
         if ((pct == 0)); then icon=$ICON_BAR_VOL_0; elif ((pct <= 25)); then icon=$ICON_BAR_VOL_1
         elif ((pct <= 50)); then icon=$ICON_BAR_VOL_2; elif ((pct <= 75)); then icon=$ICON_BAR_VOL_3
         else icon=$ICON_BAR_VOL_4; fi
-        line="$icon$pct%" tip="volume $pct%"
+        printf -v line '%s%3d%%' "$icon" "$pct"; tip="volume $pct%"
       fi
       # (lit: its panel open under it — no tooltip, which would show behind the panel)
       bar_lit volume && cls="[${cls:+$cls,}\"active\"]" tip=""

@@ -103,7 +103,7 @@ SYMMETRIC = {"text", "vertical-text", "crosshair", "cell", "move", "not-allowed"
 SEALS = {"not-allowed", "no-drop"}                           # vermilion: theirs alone
 seen = {}
 for v in ("dark", "light"):
-    palette = {0xFF000000 | int(c, 16) for c in (t.P[v][k] for k in ("strong", "muted"))}
+    palette = {0xFF000000 | int(c, 16) for c in (t.P[v][k] for k in ("strong", "art_sage"))}   # (the mid-tone: art's sage, S206.3b)
     palette.add(0xFF000000 | int(t.P[v]["ground" if v == "dark" else "hi"], 16))
     vermilion = 0xFF000000 | int(t.P[v]["accent"], 16)
     for f in sorted((icons / f"Sumi-{v}" / "cursors").iterdir()):

@@ -29,7 +29,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | its words | the tanuki's line in his box: "Ah, you are back!" | the same |
 | the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
-| the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
+| the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (7.5:1) |
 | the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI at its one size (1 ×) on the squares' bottom line, the rank bottom left, the file bottom right, in the four grid columns every man leaves free (no man touches them, F18), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
 | the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt, the penguin in its keyline: splash ×26 in tools/build-logo.py's dark inks, its beak and feet taking the accent past the half; crest ×28 in console tiles, two a cell: keyline, eyes and belly `strong`, beak and feet `accent`, the body the ground); `fetch NAME` keeps it as `skull`) | the skull (classic, filled, its sockets holes), `accent_text`; fetch's skull in vermilion `eb5324` | the same skull in the light's `accent_text` |
 | fetch's picture (no name: the logo; `fetch inventory` keeps S108's inventory) | the logo (art/logo.txt, the chick penguin) 16× with square pixels in foot, 144 × 160 px with its keyline: body `111314`, eye, belly and keyline `e7cfa1`, beak and feet `eb5324` (tools/build-logo.py's INK); the facts beside it in plain words: who@where in the accent, the system, the kernel, the uptime, the session, bash, six dots | body `122625`, eye and belly `fffbe8`, beak and feet `c8401c`, no keyline (by `~/.config/fedokawaii/current`) |
@@ -54,8 +54,8 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `edge2` | `3c2f22` Black → Pale Raw Umber 0.48 | `d7bc8c` Sulpher Yellow → Maple 0.62 | a heading's rule (§4, §7) |
 | `hi` | `4a3826` Black → Pale Raw Umber 0.62 | `ffffff` White | pixel art's light ink (stone, paper, the files' and drives' pictures) |
 | `lo` | `111314` Black | `96865e` Isabella Color → Deep Slate Green 0.25 | pixel art's shadow ink; the screensaver's dark (dark) |
-| `faint` | `907e5d` Light Brownish Olive → Ecru 0.25 | `8b917f` text → ground 0.6 | what is not there yet ("none"), an empty workspace's numeral |
-| `muted` | `cab596` Ecru → Ivory Buff 0.2 | `586459` text → ground 0.36 | secondary words: values, a key's action, the layout's mark |
+| `faint` | `907e5d` Light Brownish Olive → Ecru 0.25 | `757e6f` text → ground 0.5 | what is not there yet ("none"), not to be chosen now (an item off, the field's ghost), an empty workspace's numeral — never words to be read |
+| `muted` | `cab596` Ecru → Ivory Buff 0.2 | `384741` text → ground 0.2 | secondary words: values, a key's action, the layout's mark — 7 : 1 on every ground, as every word |
 | `text` | `e7cfa1` Ecru → Ivory Buff 0.9 | `122625` Deep Slate Green → Black 0.3 | names, rows, body |
 | `strong` | `f5ecc2` Sulpher Yellow | `121b1b` Deep Slate Green → Black 0.7 | a heading's name, a notice's title, the time, a state that is on |
 | `accent` | `eb5324` Jasper Red | `a84222` Brick Red | vermilion fill: the bar's end tiles, the workspace stamp, the focused window's hairline |
@@ -92,6 +92,15 @@ The 16 terminal colours (foot, the console, every TUI) come from the same famili
 | `purple` | `9a72aa` | `66629c` | `bpurple` | `b5b1d8` | `4f4086` |
 | `teal` | `00978d` | `004f46` | `bteal` | `62c6bf` | `064f6e` |
 
+**Every word 7 : 1** (S206.3b, the owner's "excellent readability"): `strong`, `text`, `muted` and the selected and
+inverted inks reach the WCAG 2 ratio 7 : 1 on every ground words stand on, in both moods — SC 1.4.6, Contrast
+(Enhanced), w3.org/TR/WCAG22 (read 23 Nov 2026); 14 px is not its "large-scale text" (18 pt, about 24 px). `faint` is
+not a reading ink: it is the ink of what is not there or not to be chosen now, which 1.4.6 leaves without a requirement
+("part of an inactive user interface component"); it keeps 3 : 1 (1.4.11's floor). The marks (`accent_text`, `asagi`,
+ink on the seal) keep 3 : 1 and carry no words to read. Measured twice: `tools/contrast.py` on the files (the table
+below, tests/static/test_contrast.sh), `tools/text-contrast.py` on the gallery's shots (`tools/sheets.sh`: every pixel
+of a word ink against the real ground beside it; 23 Nov: 258 shots, 37 pairs, none under its floor).
+
 Contrast — by APCA first (APCA-W3 0.0.98G, its Lc: light words on a dark ground read weaker than
 the WCAG 2 ratio says, so the dark mood is set by Lc), and the WCAG 2 ratio beside it. Each role
 has APCA's level for what it carries, on every ground words stand on (the panels', a solid
@@ -107,10 +116,11 @@ stem one whole pixel at full coverage, with no smoothing to thin it — it reads
 does.
 
 The steps, so the order reads at a glance: each word ink ≥ 15 Lc below the one above it on the
-ground — dark: strong 94 · text 78 · muted 63 · faint 34; light: text 86 · muted 64 · faint 43, with
+ground — dark: strong 94 · text 78 · muted 63 · faint 34; light: text 86 · muted 76 · faint 52, with
 `strong` (87) above `text` by its hue and its place (both are ink on paper, near black: no darker
-ink is left), never by lightness. The terminal's 7 and 8 (`text`, `muted`) keep the same step: 15
-(dark), 22 (light).
+ink is left), never by lightness; the light's `muted` sits 10 under `text`, not 15: 7 : 1 for every word
+leaves no more room under near-black ink on paper (S206.3b wins), and its green-grey hue keeps the
+two apart. The terminal's 7 and 8 (`text`, `muted`) keep the same step: 15 (dark), 10 (light).
 
 Vermilion is a mark's ink, never a reading one — no red on sumi reaches Lc 60: an icon, a mark, a
 seal, a short value that needs you (the bar's memory when high, a running timer's digits, "1 to
@@ -133,9 +143,9 @@ Lc · ratio:
 | dark `ground` | 34 · 4.5 | 63 · 9.0 | 78 · 11.8 | 94 · 15.1 | 49 · 6.7 | 61 · 8.7 |
 | dark `key` | 33 · 4.2 | 62 · 8.3 | 77 · 10.9 | 93 · 13.9 | 48 · 6.2 | 60 · 8.1 |
 | dark `tile` | 33 · 4.1 | 62 · 8.1 | 77 · 10.6 | 93 · 13.6 | 48 · 6.0 | 60 · 7.9 |
-| light `ground` | 43 · 2.5 | 64 · 4.8 | 86 · 12.2 | 87 · 13.5 | 62 · 4.7 | 61 · 4.5 |
-| light `key` | 52 · 2.9 | 73 · 5.6 | 95 · 14.1 | 97 · 15.7 | 72 · 5.4 | 71 · 5.2 |
-| light `tile` | 53 · 3.0 | 75 · 5.7 | 96 · 14.4 | 98 · 16.0 | 73 · 5.5 | 72 · 5.3 |
+| light `ground` | 52 · 3.3 | 76 · 7.5 | 86 · 12.2 | 87 · 13.5 | 62 · 4.7 | 61 · 4.5 |
+| light `key` | 62 · 3.8 | 85 · 8.8 | 95 · 14.1 | 97 · 15.7 | 72 · 5.4 | 71 · 5.2 |
+| light `tile` | 63 · 3.9 | 86 · 8.9 | 96 · 14.4 | 98 · 16.0 | 73 · 5.5 | 72 · 5.3 |
 
 Ink on vermilion (`text_on_accent` on `accent`): 5.1 dark, 5.4 light — a mark's (the bar's seal), never
 a row's. What is selected changes colour and has no band: its words and picture `text_on_select` on the ground, ≥ 7 : 1 (`select` is the ground; 8.7 dark,
@@ -343,7 +353,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   Progress never takes the fire: nearly done is no danger.
 - **The sound panel**: sound — the level as quick settings has it, mute and the mixer as rows with their keys (m, x) ·
   output and input — a row a device under its own short name and picture (a screen, a jack, headphones, a microphone),
-  the one in use with the hanko's dot · at the input's foot mute microphone and test mic (n, t).
+  the one in use with the hanko's dot · at the input's foot mute microphone and test microphone (n, t).
 - **Power** (Super+Shift+E) and **Super+U** are menus of the family (§3; `kawa-menu --family`), centred on the
   screen, nothing dimmed behind them. Power: lock, sleep / restart, shut down, each with its sign and its own
   letter (l s r d); what cannot be undone asks twice — the first press (Enter, a click or its letter, which
@@ -670,7 +680,7 @@ the same way, 10 × 10 (the arrow 10 × 6). The menus keep `art/face.txt`.
 | part | look |
 |---|---|
 | a workspace | a 10 × 10 box, the first on x 21 (where a terminal's text starts), 16 from box to box: the one you are on filled in `accent`, the others a 2 px outline in `text` — with a 2 × 2 dot inside while it holds windows; one asking for you an outline in `accent` |
-| the middle ("wings") | the clock to the second, two figures each (`07:23:05`), 6 px, AM/PM in `accent`: its ink on x 923 to 996, the screen's middle, and it never moves. The date (`MON 16 NOV`, ten characters always) ends 16 px before it, the sky's sign (`accent`) starts 16 px after it, 6 px, the degrees — the date and the degrees in `faint`. A click: the calendar, the timer's menu, the forecast |
+| the middle ("wings") | the clock to the second, two figures each (`07:23:05`), 6 px, AM/PM in `accent`: its ink on x 923 to 996, the screen's middle, and it never moves. The date (`MON 16 NOV`, ten characters always) ends 16 px before it, the sky's sign (`accent`) starts 16 px after it, 6 px, the degrees — the date and the degrees in `muted` (words: 7 : 1, S206.3b; `faint` was 4.5 and 3.3). A click: the calendar, the timer's menu, the forecast |
 | the right | only the arrow (10 × 6) in `accent`, its last column on x 1898, the first box's mirror: quick settings |
 | what runs | before the arrow, only while it runs, 16 px apart: what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `text`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads |
 | what changed | sound and the keyboard's layout show there for two seconds when they change (a volume key, a switch, Caps Lock), memory while it is above 85 %; the three live in quick settings |
@@ -904,3 +914,56 @@ What an exacting art director checks on every surface, in both moods, before it 
 11. Whose is it: hide the name and it is still this desktop; a part that could be anybody's
     default is not finished (§0).
 12. Take it away: remove each part in turn; if the surface still does its work, the part stays out.
+
+## 16. Words: the voice and the glossary (S206.3)
+
+The desktop speaks in one voice everywhere it shows words — the bar, notices, the panels and menus, the terminal
+apps, errors, the help sheet: short, lower case (§2; proper names and the keyboard's key names keep their capitals),
+plain words over jargon, a sentence only where a label will not do, and **one word for one thing**. The words of the
+lessons, the books and the chess course are reading material: sentences, their first word capitalised.
+
+- **Errors** say what did not happen and what to do, in that order: `could not lock the screen` · `wtype is missing, so
+  the bar cannot switch workspaces: fedokawaii repair puts it back`. No "error:", no code, no blame, no "!".
+- **Numbers** sit in fixed slots: tabular, right-aligned, the same width at every value (the clock's seconds, a
+  meter's percent, a speed, a time left), so nothing beside them moves between frames (§2, §8).
+- **Units** follow a number after a space, as the SI writes them (bipm.org, the SI Brochure, 9th edition, Table 8
+  and 5.4.3, read 23 Nov 2026): `45 s` · `12 min` · `3 h 10 min` · `2 d`; sizes `kB` `MB` `GB`; `%` after a space
+  in sentences, joined in a meter's slot (`70%`). A column and the words beside it use the same symbol: never `m`,
+  `mins`, `sec`, `secs`, `hrs` for time.
+- **Absence** is said with the words of `ABSENT` in bin/kawa-panel — `none`, `offline`, `not set up`, `never`,
+  `not offered` — in `faint` (§1, §5).
+- `tools/voice.py` reads every string the desktop shows (its programs' literals that read as words, the help sheet,
+  the bar's tooltips) and fails on a word the table says never to use, or a label that starts with a capital;
+  tests/static/test_voice.sh runs it.
+
+| word | what it is | never (shown) |
+|---|---|---|
+| `notice` | what mako shows for a moment (§9); Super+Shift+N clears the notices | `notification`, `notifications`, `toast`, `alert`, `popup` |
+| `the level display` | the volume or brightness shown as it changes (§9) | `OSD`, `overlay` |
+| `the bar` | the strip at the top (§8) | `taskbar`, `status bar`, `tray`, `dock` |
+| `panel` | what opens from the bar or a key: quick settings, sound, the calendar, the timer (§4) | `flyout`, `dropdown`, `pop-up` |
+| `quick settings` | the panel of the bar's right end, Super+X | `control center`, `control centre`, `action center` |
+| `launcher` | Super+Space: apps, files, sums | `start menu`, `app menu`, `run dialog` |
+| `app` | anything you run, a window or a terminal's | `application`, `program` |
+| `workspace` | one of the bar's numbered places for windows | `tag`, `virtual desktop` |
+| `theme` | dark or light (the design calls them moods; the desktop says theme) | `mood`, `colour scheme`, `color scheme` |
+| `wallpaper` | what is under the windows: the solid desk or a picture (S206.1) | `background`, `backdrop` |
+| `lock`, `lock screen` | locking the session; the screen that asks for the password | `screen lock` |
+| `password` | what unlocks the session, a drive, the backups | `passphrase`, `passcode`, `PIN` |
+| `login` | the screen you log in at; `log in`, `log out` the verbs | `greeter`, `sign in`, `sign out`, `logout`, `logon` |
+| `sleep` | the machine asleep, its state kept in memory | `suspend`, `standby`, `hibernate` |
+| `restart` | the machine started again | `reboot` |
+| `shut down` | the machine off (the verb two words) | `shutdown`, `power off`, `poweroff` |
+| `update`, `undo` | the system's new packages; going back to before them | `upgrade`, `revert`, `rollback`, `roll back` |
+| `folder` | a place for files | `directory` |
+| `files` | the file manager (yazi, Super+E) | `file manager`, `explorer`, `finder` |
+| `picture` | a still picture: a photo, a drawing, a screenshot's file (`image` is the coding box's container image alone) | `photo` |
+| `screenshot` | a picture of the screen (`~/captures`) | `screen shot`, `screengrab`, `screen grab` |
+| `clipboard` | what was copied, and its history (Super+V) | `pasteboard` |
+| `microphone` | the input you speak into | `mic` |
+| `sound` | what you hear; its `volume` the level | `audio`, `loudness` |
+| `brightness` | the monitor's light (DDC/CI) | `backlight` |
+| `do not disturb` | notices held back | `dnd`, `DND`, `silent mode`, `focus mode` |
+| `night light` | the warm screen at night | `night mode`, `blue light filter`, `redshift` |
+| `delete`, `remove`, `the trash` | gone for good; taken off a list (a book, a torrent); moved to the trash (gio) | `erase`, `recycle bin` |
+| `close`, `leave` | a window or a panel closed; a screen of a terminal app left (Esc) | `quit`, `dismiss` |

@@ -723,8 +723,9 @@ def words():
     eq(cm.speed(0), "", "no speed: nothing")
     eq(cm.speed(1_200_000), "1.2 MB/s", "a speed")
     eq(cm.duration(45), "45 s", "seconds")
-    eq(cm.duration(3 * 3600 + 600), "3 h 10", "hours")
-    eq(cm.duration(86400), "1 day", "a day")
+    eq(cm.duration(3 * 3600 + 600), "3 h 10 min", "hours (the SI's symbols, §16)")
+    eq(cm.duration(86400), "1 d", "a day, as the column writes it (O20)")
+    eq([cm.eta(v) for v in (750, 86399)], ["12 min", "1 d"], "the column: min, never m; 23 h 59 is a day, never 24.0 h")
     assert cm.natural("ep 2") < cm.natural("ep 10"), "episode 2 before 10"
     assert cm.playable("a/b.MKV") and not cm.playable("a/b.nfo"), "what can be played"
 
@@ -858,8 +859,8 @@ def layout():
         return "".join(c[0] or " " for c in s.cells[row_of(w, name)])
     motion = [text(n) for n in ("Night of the Living", "debian-13.1.0", "全十五編")]
     eq({t.index("/s") for t in motion} | {text("Big Buck Bunny").index("/s")}, {motion[0].index("/s")}, "the speeds' edge, a finished row's sending too")
-    edge = motion[0].rindex(" m") + 2
-    eq({t.rindex(" m") + 2 for t in motion}, {edge}, "the times' edge")
+    edge = motion[0].rindex(" min") + 4
+    eq({t.rindex(" min") + 4 for t in motion}, {edge}, "the times' edge (the SI's min, §16)")
     for name, word in (("Sintel", "looking for it"), ("Tears of Steel", "asking the site"), ("[SubsPlease]", "no one sending"), ("ubuntu-26.04", "checking"),
                        ("archlinux", "queued"), ("The General", "no space left on device"), ("Metropolis", "could not reach it")):
         eq(text(name).index(word) + len(word), edge, f"{word}: words in the times' place")

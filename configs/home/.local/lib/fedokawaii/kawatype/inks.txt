@@ -6,8 +6,8 @@ edge 2d251e dfcc9c
 edge2 3c2f22 d7bc8c
 hi 4a3826 ffffff
 lo 111314 96865e
-faint 907e5d 8b917f
-muted cab596 586459
+faint 907e5d 757e6f
+muted cab596 384741
 text e7cfa1 122625
 strong f5ecc2 121b1b
 accent eb5324 a84222

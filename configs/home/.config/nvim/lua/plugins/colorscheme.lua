@@ -34,7 +34,7 @@ return {
           -- name in the text's ink, the stitch in edge2; the rows' glyphs vermilion, their
           -- names the text, their keys and the start's time muted
           local t = vim.o.background == "light"
-            and { icon = "#a84222", text = "#122625", stitch = "#d7bc8c", muted = "#586459" }
+            and { icon = "#a84222", text = "#122625", stitch = "#d7bc8c", muted = "#384741" }
             or { icon = "#f47b58", text = "#e7cfa1", stitch = "#3c2f22", muted = "#cab596" }
           vim.api.nvim_set_hl(0, "KawaIcon", { fg = t.icon })
           vim.api.nvim_set_hl(0, "KawaName", { fg = t.text })
@@ -51,7 +51,7 @@ return {
           -- The base Diagnostic* groups keep the severity's ink on purpose: only what links to
           -- them (the status line's counts: short marks) draws with them
           local d = vim.o.background == "light"
-            and { Error = "#a84222", Warn = "#986f2d", Info = "#00726a", Hint = "#586459" }
+            and { Error = "#a84222", Warn = "#986f2d", Info = "#00726a", Hint = "#384741" }
             or { Error = "#f47b58", Warn = "#e2b540", Info = "#82c1b4", Hint = "#cab596" }
           for k, c in pairs(d) do
             vim.api.nvim_set_hl(0, "Diagnostic" .. k, { fg = c })
@@ -65,7 +65,7 @@ return {
           -- the place on the key's ground, the words between in the muted ink on the line's own
           local p = ({
             dark = { ground = "#181715", line = "#221e1a", key = "#221e1a", text = "#e7cfa1", muted = "#cab596", accent = "#eb5324", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
-            light = { ground = "#e8e3c2", line = "#dfcc9c", key = "#f8f3d8", text = "#122625", muted = "#586459", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
+            light = { ground = "#e8e3c2", line = "#dfcc9c", key = "#f8f3d8", text = "#122625", muted = "#384741", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
           })[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
           local function tile(name, ink)

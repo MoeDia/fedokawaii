@@ -1007,7 +1007,7 @@ eq "$(py 'print([kp.device_pic(*a) for a in (("out", "line out · analog"), ("ou
   "['@jack', '@monitor', '@headphones', '@jack', '@jack', '@input', '@jack']"
 eq "$(py 'opened("sound", SOUND); print([i.lit and not i.value for i in p.items if i.key[:3] in ("out", "in:")])')" "[True, False, True, False]" "the lit rows have no value: each draws the chosen dot"
 eq "$(py 'opened("sound", SOUND); print(*[f"{i.glyph} {i.name} {i.keys} {i.accel}" for i in (p.item(k) for k in ("mute", "mixer", "mic", "mictest"))], sep=" | ")')" \
-  "@speaker-mute mute m m | @sliders mixer x x | @mic-mute mute microphone n n | @mic-test test mic t t" "each what it will do, its key at the row's end"
+  "@speaker-mute mute m m | @sliders mixer x x | @mic-mute mute microphone n n | @mic-test test microphone t t" "each what it will do, its key at the row's end"
 eq "$(py 'opened("sound", SOUND.replace("muted\toff", "muted\ton").replace("mic\ton", "mic\tmuted")); print(p.item("mute").glyph, p.item("mute").name, p.item("sound").muted, p.item("sound").value, p.item("sound").icon, "|", p.item("mic").glyph, p.item("mic").name)')" \
   "@speaker-on unmute True 62% @furin | @mic unmute microphone" "muted: unmute (the level kept, its segments hollow), the microphone too"
 eq "$(py 'opened("sound", "sound\tno output\nmuted\toff\nmic\tnone\n"); print(" ".join(i.key for i in p.items), p.nones, p.size)')" \
@@ -1016,12 +1016,12 @@ case_ "the microphone's rows: the input's foot, the last of the panel; 16 px of 
 eq "$(py 'opened("sound", SOUND); print(p.items[-1].key, p.items[-2].key, p.size[1] - (p.items[-1].y + p.items[-1].h))')" "mictest mic 17"
 eq "$(py 'opened("sound", SOUND.replace("mic\ton\n", "mic\ton\ncleanmic\ton\nlevel\t50%\n")); print(" ".join(i.key for i in p.items[-3:]), p.size)')" \
   "in:90 mic mictest (410, 418)" "a stray cleanmic or level line draws nothing"
-case_ "mute microphone: a click switches it (kawa-quick --do micmute), the panel stays and reads back; test mic runs on its own, the panel stays"
+case_ "mute microphone: a click switches it (kawa-quick --do micmute), the panel stays and reads back; test microphone runs on its own, the panel stays"
 eq "$(py 'opened("sound", SOUND); m = p.item("mic"); p.press(m.x + 5, m.y + 5); print(u.calls[-1]); u.answer(); print(u.calls[-1], p.visible)')" \
   "$(printf '%s\n' 'run kawa-quick --do micmute' 'run kawa-quick --state sound True')"
 eq "$(py 'opened("sound", SOUND); t = p.item("mictest"); p.press(t.x + 5, t.y + 5); print(u.calls[-1], p.visible)')" "launch kawa-quick --do mictest True"
 eq "$(py 'opened("sound", SOUND); p.focus = "mictest"; p.key("Return"); print(u.calls[-1], p.visible)')" "launch kawa-quick --do mictest True"
-case_ "a row's own key does it, wherever the cursor is, or none: m mute, n the microphone's, t test mic, x the mixer — what the row shows"
+case_ "a row's own key does it, wherever the cursor is, or none: m mute, n the microphone's, t test microphone, x the mixer — what the row shows"
 eq "$(py 'opened("sound", SOUND); p.key("m"); print(u.calls[-1], p.focus, p.visible)')" "run kawa-quick --do mute None True"
 eq "$(py 'opened("sound", SOUND); p.key("n"); print(u.calls[-1], p.visible)')" "run kawa-quick --do micmute True"
 eq "$(py 'opened("sound", SOUND); p.key("t"); print(u.calls[-1], p.visible)')" "launch kawa-quick --do mictest True"
@@ -1062,7 +1062,7 @@ case_ "mute and mute microphone: switched over, the panel stays; mixer: the pane
 eq "$(py 'opened("sound", SOUND); it = p.item("mute"); p.press(it.x + 43, it.y + 10); print(u.calls[-1]); u.answer(); print(u.calls[-1], p.visible)')" \
   "$(printf '%s\n' 'run kawa-quick --do mute' 'run kawa-quick --state sound True')"
 eq "$(py 'opened("sound", SOUND); it = p.item("mic"); p.press(it.x + 83, it.y + 10); print(u.calls[-1], p.visible)')" "run kawa-quick --do micmute True"
-eq "$(py 'opened("sound", SOUND); it = p.item("mictest"); p.press(it.x + 283, it.y + 10); print(u.calls[-1], p.visible)')" "launch kawa-quick --do mictest True" "test mic: the right half"
+eq "$(py 'opened("sound", SOUND); it = p.item("mictest"); p.press(it.x + 283, it.y + 10); print(u.calls[-1], p.visible)')" "launch kawa-quick --do mictest True" "test microphone: the right half"
 eq "$(py 'opened("sound", SOUND); it = p.item("mixer"); p.press(it.x + 283, it.y + 10); print(", ".join(u.calls[-3:]), p.visible)')" "hide, light sound off, launch kawa-quick --do mixer False"
 case_ "the volume: dragged, clicked, the wheel, ← →, as quick settings' (kawa-quick --do volume N), one at a time"
 eq "$(py 'opened("sound", SOUND); p.press(67 + 156, 75); print(p.state["sound"], u.calls[-1])')" "50% run kawa-quick --do volume 50"

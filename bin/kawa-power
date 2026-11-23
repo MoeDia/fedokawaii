@@ -31,7 +31,7 @@ sleep_now() {
   say "sleep requested"
   kawa-lock --now || { kawa-lock --screens on; say "not locked — no sleep"; exit 1; }
   act sleep suspend || { kawa-lock --screens on; exit 1; }
-  say "suspend asked of the system"
+  say "sleep asked of the system"
 }
 case ${1:-} in
   "") ;;

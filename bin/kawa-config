@@ -186,7 +186,7 @@ row keys      "$ICON_KEYBOARD"  keys           "dwl's, and the help sheet"
 row terminal  "$ICON_TERMINAL"  terminal       "font, size, keys"
 row shell     "$ICON_PROMPT"    shell          "prompt, aliases"
 row files     "$ICON_FOLDER"    files          "yazi's panes, colours, keys"
-row drives    "$ICON_DRIVE"     drives         "notices, eject, passphrase"
+row drives    "$ICON_DRIVE"     drives         "notices, eject, password"
 row autostart "$ICON_HOURGLASS" autostart      "programs, idle and lock times"
 heading_row "$ICON_SEC_SYSTEM" system
 row settings  "$ICON_SLIDERS"   settings       "keyboard, city, refresh rate"
@@ -210,7 +210,7 @@ case ${acts[i]} in
   keys)      part keys "dwl is rebuilt: the keys work from your next login" - src/dwl/config.h $H/.config/fedokawaii/keybinds.txt ;;
   bar)       part bar "the bar reloads at once" - $H/.config/waybar/config.jsonc ;;
   barlook)   part "bar look" "the bar reloads at once" - $H/.config/waybar/style.css ;;
-  colours)   part colours "every program follows at once; the terminal at your next login" colours tools/build-themes.py ;;
+  colours)   part colours "every app follows at once; the terminal at your next login" colours tools/build-themes.py ;;
   terminal)  part terminal "the terminal server reads it at your next login" - $H/.config/foot/foot.ini ;;
   shell)     part shell "every new terminal reads it" - $H/.bashrc.d/fedokawaii.sh ;;
   launcher)  part "menus, launcher" "at your next login (the panel starts again)" - bin/kawa-panel ;;

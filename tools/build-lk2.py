@@ -34,9 +34,9 @@ _spec.loader.exec_module(themes)
 # the Game Boy's four shades (0 the lightest) and its bezel, as the theme's tokens; the case (the canvas round the
 # device) the desk's solid colour (S206.1: DESK in tools/build-themes.py, the lock's and the wallpaper's). OKLab L:
 # dark  text .86, art_olive .63, hi .36, lo .18 (lamp-lit sumi; lo a step under the case: the screen sits deeper)
-# light view .95, art_olive .72, muted .49, text .25 (paper, olive, sage, slate: the old green-grey, from the theme)
+# light view .95, art_olive .72, art_sage .49, text .25 (paper, olive, sage, slate: the old green-grey, from the theme)
 TOKENS = {"dark": dict(s=("text", "art_olive", "hi", "lo"), bezel="edge"),
-          "light": dict(s=("view", "art_olive", "muted", "text"), bezel="art_ink")}
+          "light": dict(s=("view", "art_olive", "art_sage", "text"), bezel="art_ink")}
 _P = wada.palette()[0]
 for _m, _t in TOKENS.items():
     lk.PAL2[_m] = dict(lk.PAL2[_m], s=tuple(_P[_m][k] for k in _t["s"]), case=themes.DESK[_m],
@@ -67,7 +67,7 @@ SWAY_MS = (190, 230)                   # the two out of step
 # dithered shadow on the ground below; and over the screen at the screen's own pixels (lock-glass.png,
 # 4 × the scene's): the dot-matrix's gaps, the recess's inner shadow, a faint dithered reflection band
 FRAME = {"dark": dict(sheen="edge2", lit="hi", shade="lo", label="faint"),
-         "light": dict(sheen="art_umber", lit="faint", shade="strong", label="faint")}   # (the drop: DROP_L)
+         "light": dict(sheen="art_umber", lit="art_mist", shade="strong", label="art_mist")}   # (the drop: DROP_L)
 BX, BY, BW, BH = GX - 20, GY - 16, 200, 176   # the bezel (lk2-parts Dmg: one round corner, bottom right)
 SHEEN = {"dark": (.5, .55), "light": (.28, .4)}   # its densest dither, at the top, and how far down it reaches
 DROP = 6                               # its shadow's depth on the ground, in scene pixels

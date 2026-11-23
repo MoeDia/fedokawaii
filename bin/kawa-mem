@@ -42,7 +42,8 @@ while :; do
     bar_lit memory && cls="[$cls,\"active\"]" tip=""
     # (the design of 17 Nov 2026, S172: memory is not on the bar all the time — only while it is high, above
     # 85 %, or while btop is open from it; it lives in quick settings. A tenth under 10 G, whole from there)
-    if ((t10 < 100)); then val="$((t10 / 10)).$((t10 % 10))G"; else val="$(((t10 + 5) / 10))G"; fi
+    # (in a slot of four letters, '9.9G' wide, the figure to its right end: a space is a digit's 7 px, S206.3e)
+    if ((t10 < 100)); then val="$((t10 / 10)).$((t10 % 10))G"; else printf -v val '%3dG' $(((t10 + 5) / 10)); fi
     if ((pct > 85)) || [[ $cls == *active* ]]; then
       printf -v out '{"text":"%s%s","class":%s,"tooltip":"%s"}' "$ICON_BAR_MEMORY" "$val" "$cls" "$tip"
     else out='{"text":""}'; fi

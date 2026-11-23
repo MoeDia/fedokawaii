@@ -198,8 +198,8 @@ LINE_H = STRIP_AIR + DOTS_H                      # (what the finger line takes u
 
 
 def quiet_ink(dark):
-    """the untyped text and the fingers at rest: the quietest ink still 4.5:1 on the ground (faint 4.55 dark, muted 4.79 light)"""
-    return INK['faint'] if dark else INK['muted']
+    """the untyped text and the fingers at rest: the quietest ink still 7:1 on the ground (S206.3: muted, 9.0 dark, 7.6 light)"""
+    return INK['muted']
 
 
 class Fingers:

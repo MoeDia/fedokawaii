@@ -143,6 +143,8 @@ def dark():
     p["art_umber"] = mix("Light Brownish Olive", "Black", 0.22, "dark.art_umber")
     p["art_olive"] = mix("Light Brownish Olive", "Ecru", 0.40, "dark.art_olive")
     p["art_kinari"] = mix("Ecru", "Ivory Buff", 0.45, "dark.art_kinari")
+    # the art's sage and mist (the cursors' mid-tone, the login's scene and plate): the word inks' own in this mood
+    p["art_sage"], p["art_mist"] = p["muted"], p["faint"]
     p["red"], p["green"], p["yellow"] = w("Jasper Red"), w("Rainette Green"), w("Yellow Ocher")
     p["blue"], p["purple"], p["teal"] = w("Salvia Blue"), w("Light Mauve"), w("Benzol Green")
     p["bred"], p["bgreen"], p["byellow"] = w("Coral Red"), w("Cobalt Green"), w("Naples Yellow")
@@ -165,8 +167,8 @@ def light():
     p["lo"] = mix("Isabella Color", "Deep Slate Green", 0.25, "light.lo")
     p["text"] = mix("Deep Slate Green", "Black", 0.30, "light.text")
     p["strong"] = mix("Deep Slate Green", "Black", 0.70, "light.strong")
-    p["faint"] = mix(p["text"], p["ground"], 0.60, "light.faint")
-    p["muted"] = mix(p["text"], p["ground"], 0.36, "light.muted")
+    p["faint"] = mix(p["text"], p["ground"], 0.50, "light.faint")
+    p["muted"] = mix(p["text"], p["ground"], 0.20, "light.muted")
     p["accent"] = w("Brick Red", "light.accent")
     p["accent_hi"] = mix("Brick Red", "Apricot Orange", 0.45, "light.accent_hi")
     p["accent_lo"] = mix("Brick Red", "Vandyke Red", 0.5, "light.accent_lo")
@@ -189,6 +191,10 @@ def light():
     p["art_ink"] = mix(p["strong"], p["lo"], 0.30, "light.art_ink")
     p["art_umber"] = mix(p["strong"], p["lo"], 0.65, "light.art_umber")
     p["art_olive"] = mix(p["lo"], p["edge2"], 0.50, "light.art_olive")
+    # the art's sage and mist: where muted and faint stood before every word went to 7 : 1 (S206.3b) — the cursors'
+    # mid-tone and the login's four-shade scene keep their steps; words never take them
+    p["art_sage"] = mix(p["text"], p["ground"], 0.36, "light.art_sage")
+    p["art_mist"] = mix(p["text"], p["ground"], 0.60, "light.art_mist")
     p["red"], p["green"], p["yellow"] = w("Brick Red"), w("Cossack Green"), w("Orange Citrine")
     p["blue"], p["purple"], p["teal"] = w("Blue"), w("Dark Soft Violet"), w("Dusky Green")
     p["bred"], p["bgreen"], p["byellow"] = w("Vandyke Red"), w("Diamine Green"), w("Sepia")

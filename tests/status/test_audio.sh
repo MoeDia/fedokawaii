@@ -166,7 +166,7 @@ setup; rc 0 kawa-quick --do input 67; eq "$(kawa-state list)" ""
 case_ "an input picked with nothing recording: the default, no move asked; a gone id: 1"
 setup; rc 0 kawa-quick --do input 67; grep -qs '^pw-metadata' "$FAKE_PW.log" && _no "moved" || _ok
 rc 1 kawa-quick --do input 73   # (an output's id is no input)
-case_ "test mic: 5 s from the default input (pw-record, stopped by SIGINT so the file is whole), played back, then gone; a notice each half"
+case_ "test microphone: 5 s from the default input (pw-record, stopped by SIGINT so the file is whole), played back, then gone; a notice each half"
 setup; notices
 stub pw-record 'eval "f=\${$#}"; printf RIFFdata >"$f"; echo "$*" >>"$TMP/rec.args"'
 stub pw-play 'cp "$1" "$TMP/played"'
@@ -175,7 +175,7 @@ eq "$(cat "$TMP/rec.args")" "--channels 1 ${XDG_RUNTIME_DIR:-/run/user/$UID}/kaw
 eq "$(cat "$TMP/played" 2>/dev/null)" RIFFdata "what was recorded is what plays"
 [[ ! -e ${XDG_RUNTIME_DIR:-/run/user/$UID}/kawa-mictest.wav ]] && _ok || _no "the recording left behind"
 has "$(cat "$NOTIFY_STATE/log")" "recording 5 seconds"
-case_ "test mic: nothing recorded (no microphone): said, 1, nothing played"
+case_ "test microphone: nothing recorded (no microphone): said, 1, nothing played"
 setup; notices; stub pw-record 'exit 1'; stub pw-play 'touch "$TMP/played"'
 rc 1 kawa-quick --do mictest; [[ ! -e $TMP/played ]] && _ok || _no "played nothing"
 has "$(cat "$NOTIFY_STATE/log")" "nothing recorded"
