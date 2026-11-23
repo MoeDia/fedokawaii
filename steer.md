@@ -2379,3 +2379,10 @@ For the next 23 hours (to Tue 24 Nov 00:00 Dubai) this overrides S174.1 and S182
 2. **Models:** Sonnet for the work as now; Opus for anything that failed once with Sonnet and for the fixes after the audit; Fable for the ultrareview's own run and for one read-only review of the whole design diff before the tag.
 3. **Still:** three tries then the simplest working form (S197.2); tests green before a commit; no fading; never a password or his lock. If the week's limit is reached, S170's way back applies.
 4. On the pulse's first line: rows left, the lane each is on, and the finish hour.
+
+## S201
+Seen from outside, Mon 23 Nov 13:34, reading the audit: almost none of its "fail" rows are about how things look; they are missing shots or long runs never made. And the TUI apps were never looked at in this round: m05, m05b, m07 are empty and m05d (the torrents window) is "not re-shot". He asked about the torrents app specifically.
+
+1. **Now, in the design lane:** shoot every terminal app live in both themes (kawa-torrents with a search and a download running against the stand-in Prowlarr, yazi, notes, books, clipboard, calculator, help) and put each against the six rules of v9-spec 1 and the family (row pitch, padding, one pointer, faint and ink, the accent for one thing, no stray colours, the same keys).
+2. **Fix what is off,** the torrents window first. Its rows, columns, progress meters, status words and help line follow the menus' family and the theme's colours; no colour that is not in the palette.
+3. Before and after shots of each on the review page; then m05, m05b, m05d and m07 are closed for real.
