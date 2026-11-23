@@ -1,4 +1,8 @@
 overseer: 15:10, 10 open findings (O1 O3–O8 O10 O13 O14) + ruling O9; O2 O11 O12 checked fixed; top: O13 sittings idle ~90 % (interactive claude never exits), O1 still sonnet one lane
+budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
+O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
+O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
+O10: this file now exists.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -9,11 +13,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 15:10 Dubai
+# Round 29 pulse, Mon 23 Nov 15:15 Dubai
 
 Plan: 111 done, 1 now, 38 todo
 
-- **now** l00: lanes and plan rows (O1 O3 O4 O7 O8): r29-continue starts lane A/B on opus (effort high) and C on sonnet via the model file; add plan rows for S203-S209 in the O1 order; build docs/nitpicks.tsv from steer.md (O4); reopen m05d (O5); fix test_term_float, setup_wait, toolkit_move and add Firefox cases to test_verify (O7) (sonnet)
+- **now** l00: lanes and plan rows (O1 O3 O4 O7 O8): r29-continue starts lane A/B on opus (effort high) and C on sonnet via the model file; add plan rows for S203-S209 in the O1 order; build docs/nitpicks.tsv from steer.md (O4); reopen m05d (O5); fix test_term_float, setup_wait, toolkit_move and add Firefox cases to test_verify (O7) (S Mon 23 Nov (sonnet 15:25): O1 lanes by model column, O13 end-of-sitting watch, O10 answers.md done. Next in this row: plan rows for S203-S209 (O3), docs/nitpicks.tsv (O4), reopen m05d (O5), the red tests (O7 O14: browse stand-in onto Firefox). Opus for the lane A/B rows once added.)
 
 ## Audit (r29-audit.tsv)
 
@@ -154,6 +158,7 @@ Plan: 111 done, 1 now, 38 todo
 ## Last commits
 
 ```
+497289c5 Mon 15:12 r29: l00 lanes by plan model column, watch ends a finished sitting (O1 O13 O10)
 8e7ab125 Mon 14:22 r29: l00 tooling (O2 O10 O11 O12): watch by transcript, hourly overseer, trailer; handover header to S200-S209
 11780e5b Mon 14:02 r29: S209 overseer prompt (unit and runner live outside the tree)
 c1ac91cd Mon 13:43 r29: S201 torrents window shot in both moods, m05d pass; other TUIs next
@@ -168,7 +173,6 @@ eee6aff9 Mon 11:05 r29: a03 audit rows s61e4 s61b3 s53 pass (learn 265/0, lesson
 66b95dd7 Mon 10:43 r29: a03 audit rows s61e3 s73k s90b pass (test_learn 265/0)
 9cc0d6ff Mon 10:23 r29: a03 audit rows 384 423 pass, 420 N/A (learning tests)
 f74aa9a2 Mon 10:01 r29: a03 restore the TSV quoting of the last commit (rows s48b s48f s45a3 stay pass)
-233a63ec Mon 09:59 r29: a03 rows s48b s48f s45a3 pass by repo
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
