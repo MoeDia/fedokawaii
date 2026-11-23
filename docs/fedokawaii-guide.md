@@ -2528,7 +2528,7 @@ crests rise; both windows are light now, and so is the bar. Press it again for t
 
 ## 9.2 Wallpapers
 
-<!-- fig:pack | The two default wallpapers, one place by night and by day: ink-ridges-night on the dark theme, ink-ridges on the light. -->
+<!-- fig:pack | One place by night and by day, the pack's own pair: lantern-lake-night on the dark theme, lantern-lake-day on the light. The desktop starts on the desk's one colour. -->
 
 **Super+W** (or *wallpaper* in quick settings) opens the picker: a small window, 80
 columns by 37 rows (the clipboard window's width), with the current theme's wallpapers listed
@@ -5272,7 +5272,7 @@ small thing to do, then lists the keys and the details.
 
 ## 16.1 PDFs, EPUBs and comics: zathura
 
-<!-- fig:app-zathura | A PDF in zathura, in the palette. -->
+<!-- fig:app-zathura | A PDF in zathura (its own manual) as it opens, and the same page after Ctrl+R, in the theme's colours. -->
 
 Open a document from yazi or Firefox's downloads (zathura is the default for PDF, EPUB and
 comic books), or type `zathura --fork file.pdf` — `--fork` gives the terminal back. zathura

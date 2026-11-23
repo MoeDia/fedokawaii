@@ -469,7 +469,7 @@ fkrun bash $H/fedokawaii/setup.sh --repair
 has "$OUT" "~/fedokawaii: git has commits or tags not on GitHub — the whole folder is kept, packed"
 lacks "$OUT" "it differs from the toolkit"
 a=$(ls "$W"/home/fkuser/.local/state/fedokawaii/started-from-*.tar.gz 2>/dev/null | tail -n1)
-tar -tzf "$a" | grep -q 'fedokawaii/.git/refs/heads/mine' && _ok || _no "the branch is not in the pack"
+l=$(tar -tzf "$a"); grep -q 'fedokawaii/.git/refs/heads/mine' <<<"$l" && _ok || _no "the branch is not in the pack"   # (the whole list first: grep -q leaving the pipe early made tar say 'stdout: write error')
 [[ ! -e $W$H/fedokawaii ]] && _ok || _no "the clone is still there"
 case_ "…a clone with a second git worktree: kept"
 back built; clone_at $H/fedokawaii; gitrepo $H/fedokawaii

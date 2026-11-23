@@ -606,6 +606,8 @@ built() {
   printf '%s\n' copr:copr.fedorainfracloud.org:ilyaz:LACT copr:copr.fedorainfracloud.org:zzahkaboom24:grub-btrfs copr:copr.fedorainfracloud.org:imput:helium >"$FKH/coprs"
   mkdir -p "$W/usrshare/vulkan/icd.d" "$W/usrshare/icons/Papirus" "$W/usrshare/icons/Papirus-Dark" "$W/usrshare/icons/Adwaita/cursors"
   : >"$W/usrshare/vulkan/icd.d/radeon_icd.x86_64.json"; fake_cmd "$W/usrbin/greetd"
+  # (and its user, as the package's sysusers.d/greetd.conf makes it: the login's picture folder is its)
+  echo 'greetd:x:968:968:greetd daemon:/var/lib/greetd:/usr/sbin/nologin' >>"$W/etc/passwd"; echo 'greetd:x:968:' >>"$W/etc/group"
   ( . "$REPO/tests/installer/stubs/_lib.sh"; fake_firefox_entry "$W/usrshare/applications/org.mozilla.firefox.desktop" )   # (Firefox's package)
   printf '%s\n' root home >"$FKH/snapper-configs"; echo "1,fedokawaii baseline" >"$FKH/snaps"
   mkdir -p "$W/etc/snapper/configs"; for c in root home; do echo 'SUBVOLUME="/"' >"$W/etc/snapper/configs/$c"; done
