@@ -66,8 +66,13 @@ last clean state and goes on the list); the undo path; never a password, never h
   `sudo -n FEDOKAWAII_COPY=$PWD /usr/local/bin/fedokawaii apply` (rc 0). It kills the running bar: start it
   again with the session's environment (`systemd-run --user --unit=r29-waybar-$(date +%s) --setenv=… waybar`,
   the variables from `/proc/$(pgrep -xu $UID dwl)/environ`: WAYLAND_DISPLAY, PATH, DBUS_SESSION_BUS_ADDRESS,
-  XDG_CURRENT_DESKTOP, LANG). A new dwl binary and `kawa-dwlstatus` take effect at his next login only —
+  XDG_CURRENT_DESKTOP, LANG; dwl's environ has no WAYLAND_DISPLAY: take it from his waybar's, wayland-0). A new dwl binary and `kawa-dwlstatus` take effect at his next login only —
   never restart his session, never lock it, never open `~/notes` or his notes window.
+- **Anything started for his session lives outside the sitting (O33b, 23 Nov 21:05):** a sitting's shell is in its
+  lane's unit (KillMode=control-group), so a swaybg, panel or bar started from it dies when the sitting ends (his desk
+  went bare at 21:03:47 that way). Start it in a scope of its own: `systemd-run --user --scope --unit=r29-X-$(date +%s)
+  env -i WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000 HOME=$HOME PATH=… DBUS_SESSION_BUS_ADDRESS=… CMD`
+  (desk: `kawa-wallpaper --restore`; panel: `setsid -f sh -c 'exec kawa-panel …'`), then check its cgroup.
 - **Live shots:** `XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 grim FILE` (1x for exact pixels,
   `-s 2` to look); the other theme: `kawa-theme light`, shoot, `kawa-theme dark` (with DBUS and PATH from dwl's
   environ). Measure with a python/PIL script that prints numbers, not by looking.
