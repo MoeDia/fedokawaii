@@ -75,7 +75,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 22:35 Dubai
+# Round 29 pulse, Mon 23 Nov 22:40 Dubai
 
 Plan: 136 done, 4 now, 1 running, 50 todo
 
@@ -89,7 +89,7 @@ Plan: 136 done, 4 now, 1 running, 50 todo
 
 | Area | Rows | Checked | Pass | Fail | Not applicable | Fixed |
 |---|---|---|---|---|---|---|
-| bar | 94 | 94 | 30 | 13 | 48 | 0 |
+| bar | 94 | 94 | 30 | 13 | 48 | 3 |
 | quick settings | 12 | 12 | 8 | 1 | 3 | 0 |
 | lock and login | 85 | 85 | 48 | 7 | 16 | 0 |
 | terminal and prompt | 50 | 50 | 40 | 4 | 3 | 0 |
@@ -105,7 +105,7 @@ Plan: 136 done, 4 now, 1 running, 50 todo
 | hardening and tests | 29 | 29 | 22 | 0 | 7 | 0 |
 | docs and figures | 17 | 17 | 12 | 0 | 5 | 0 |
 | other | 89 | 89 | 33 | 4 | 49 | 0 |
-| **all** | 689 | 689 | 419 | 46 | 197 | 1 |
+| **all** | 689 | 689 | 419 | 46 | 197 | 4 |
 
 ## Done rows
 
@@ -249,6 +249,7 @@ Plan: 136 done, 4 now, 1 running, 50 todo
 ## Last commits
 
 ```
+91c868ae Mon 22:36 r29 C: fk2 on branch fk1 (c01862e9): lib/update/oldname.py, the one-time move of his paths by the code's own rule, idempotent, with an exact undo; test_oldname 60/0; a copy of this PC moved twice and undone identically (~/.local/share/r29/fk/fk2-realcopy.txt); the installer area runs on the branch (r29-fk2-installer)
 26de14ae Mon 22:26 r29 B: B5 (B4 G1-01, G1-02/G3-01): the launcher hangs by its top as S141 meant — its anchor tested panel.mode == "launcher", but an open launcher is mode "menu" (what "launcher"), so it never held and the launcher re-centred on every key (rods y 400/472/484, up to 84 px a key); now panel.what, the margin from launch_h(LAUNCH_ROWS) and its shadow rows, rounded as dwl centres: y 400 in all 8 states, both themes. qalc's "1 / 0" for 1/0 (the sum said again, spaces and its italic marks aside) is no answer in kawa-panel and kawa-calc: the launcher offers nothing, the calculator says none in faint, Enter copies nothing. Tests first: test_calc 41/6, 48/2 red, now 53/0; test_launcher 285/0. Shots ~/.local/share/r29/b5/launcher/before-after.png, b5/calc/before-after.png; ledger r29-note-B5a
 65ddfd46 Mon 22:21 r29 A: x01 (O40): test_greeter green, 112/0 (was 109/1 since 47e89d8d): the env KAWA_LOGIN_PICTURE is the design (A4, §11); its first case read the host's /run/kawa-login (an installed PC has it, so the session was told), now a folder that is not there; new: the greeter's own path is setup's folder /run/kawa-login/last.raw, dwl reads the file the variable names. dwl.c's comment said /tmp/kawa-login: /run (comment only; test_dwl_anim 197/0)
 887b0ba8 Mon 22:19 r29 D: n10 done: nitpicks.tsv performance, motion, windows: 23 of 55 open rows settled (17 closed with a proof, 6 replaced by S206.4b/d/g), 32 handed on by owner (plan n10). Proofs ~/.local/share/r29/proof/n10: anim-check x20 held 20/20 but framestat found one dropped frame in a workspace slide (run 8), so zero dropped goes to A9 on HDMI-A-1; motion-exact slide 35 / roll 30 frames on the formula to the pixel; a window's unroll and roll-up filmed on the stepped clock, no blended frame; headless pointer hide, Super+4, focus repaint in the first frame, both tiled layouts 8 px. New tests/static/test_nofade.sh (splash, greeter, lock module, stylesheets): red on each fade put in a copy, 3/0 on the tree. n11 now. Ledger r29-note-n10
@@ -263,7 +264,6 @@ b870c0a3 Mon 21:51 r29 B: B3: F24 and F12 on the row, ledger r29-note-B3e
 ae528243 Mon 21:51 r29 D: n09 S204.2b: Jellyfin's second launcher line shows whole: "how to name files" (his words), found under "jellyfin" by its Keywords; it was "Jellyfin: how to name files", 27 letters in a row of 26, shown as "jellyfin: how to". Test first: tests/static/test_launcher_names.sh (every shipped launcher Name fits kawa-panel's LAUNCH_W letters; the Jellyfin line's words) 2/2 red, now 4/0; test_launcher 285/0. Guide line 1402 follows. Live: ~/.local/share/applications/jellyfin-names.desktop placed as theme.sh renders it; sheets launcher both themes before/after ~/.local/share/r29/proof/n09/launcher-jellyfin-before-after.png
 bca043bc Mon 21:49 r29 C: fk1 on branch fk1 (local worktree ~/dojo/fk-r29-fk1, 4 commits): the name by rule (fk-rename.py, re-runnable: its re-run on 3f5c8665 gives the same tree), FK 1.0 by hand (FK_VERSION=1.0, FK-1.0.iso, release v1.0, splash, installer entry, handbook title, fetch desk line), test_name; static 35/35, test_name 10/0, test_fetch 107/0, test_asobi 107/0; whole suite running (r29-fk1-suite2). It lands with fk2 (the move of his paths), now lane C's row; ledger r29-note-fk1
 1d64e1f5 Mon 21:49 r29 B: B3 F24: Firefox's colours reach the profile Firefox opens. theme.sh linked userChrome.css into profiles.ini's first profile (kawa, made by theme.sh), but Firefox opens its install's own ([Install…] Default=, made at its first start beside it): on this PC fy0228hw.default-release, never coloured, so its toolbar stayed Firefox's own in the light theme. Now: the install's profile, under ~/.mozilla/firefox while it exists, else ~/.config/mozilla/firefox (Firefox 147+: bugzilla.mozilla.org/259356 comment 228, read 23 Nov 2026; seen with firefox-160 in a scratch home), and with none Firefox makes it first (one start with no window); theme.sh no longer makes a profile of its own. The sed that read the install's profile quit at the section's first line (never reached Default=). The test machine: no real Firefox from the host (a stand-in, stubs/firefox, as Firefox 160 makes its profile). The kit: Firefox's profile as theme.sh links it and the kit's scheme and GTK theme in its dconf (GTK windows and Firefox followed the session's mode). Test first: test_theme_parts 8 failed on the old code, now 148/0; installer area green but lane A's greetd line (test_afterdnf 1, test_upkeep 4: install -o greetd, no greetd user in the test world, 449d2962). Shots: ~/.local/share/r29/b3/f24/before-after.png (left before, right after; dark, light)
-89919de8 Mon 21:42 r29 D: n09 fixes on the way: S192.3b Jellyfin's subtitles in English (the wizard sets his user's SubtitleLanguagePreference to eng, Jellyfin's own code from /Localization/Cultures; the anime choice written: TMDb and aired order, Jellyfin's docs recommend no anime provider, read 23 Nov); S119.2 Firefox's tracking protection is its own Strict (EnableTrackingProtection Category strict: the installed Firefox 160's policies-schema.json and Policies.sys.mjs; the hand-picked set was 'custom' and let social trackers through). Tests first: test_jellyfin 17/1 -> 18/0, test_browser 52/1 -> 53/0. Live: the wizard run on his server (user dia SubtitleLanguagePreference eng read back by API), /etc/firefox/policies/policies.json placed after snapper 505, a fresh profile reads category strict locked, social tracking on (proof ~/.local/share/r29/proof/n09)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
