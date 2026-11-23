@@ -137,6 +137,7 @@ loginctl            minimal   systemd
 systemd-run         minimal   systemd
 systemd-inhibit     minimal   systemd
 systemd-tmpfiles    minimal   systemd
+lua                 manifest  lua               # f45: /usr/bin/lua 5.5; the Lua lessons
 uv                  manifest  uv
 systemd-cat         minimal   systemd
 systemd-analyze     minimal   systemd           # @core (the report: the start-up)

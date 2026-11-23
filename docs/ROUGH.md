@@ -50,7 +50,6 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 
 - r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): a ship condition since S207.4, row k5 (the soak running since 23 Nov 18:08), x04.
 - rm03: docs/memtest86plus-boot.md absent from the tree (audit fail, S Mon 23 Nov)
-- h02b: strace and lua are not in lib/manifest.sh (the Harmony 2 lesson uses them); add with evidence, PACKAGES.md, programs.txt (audit row 399).
 - r29 audit sb05 sb06 (a03): Part 2 days 59-129 (71 lessons: Neovim, tests, deployment, security, SQL 68-79, web 80-93, Textual, C, Rust, the six projects, harmony) are written in docs/lessons/wip and never promoted: docs/lessons/days.tsv ends at day 58, so the course stops there.
 - r29 audit s60d3 (a03): break-it with a full disk and no network in the VM (apply, update, lesson save fail clearly, nothing corrupt): never run.
 - r29 audit (a03): VM proofs whose round-28 logs were in /dev/shm and are gone, to re-run once against the release ISO: su13 su13c su13e (Super+U inject rows), su14 (fixer-candidate), s60d1 (apply twice), m10n (portscan, net-proof), s57i (apply-removal list).

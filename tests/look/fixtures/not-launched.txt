@@ -175,6 +175,7 @@ zoxide                          the shell's z
 tldr                            a command: examples
 tree-sitter-cli                 neovim's parser builder
 ShellCheck                      a command: checks shell scripts
+lua                             a command: Lua, to learn with
 uv                              a command: Python, to learn with
 rustup                          a command: Rust, to learn with
 snapper                         snapshots: a timer, and the snapper command

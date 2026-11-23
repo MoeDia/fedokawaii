@@ -173,6 +173,7 @@ PKG_APPS=(
   grub-btrfs                                        # the snapshots in the boot menu (its COPR: no Fedora package)
   restic fuse3                                      # backups to another disk (kawa-backup); fuse3: a backup
                                                     #   opened read-only to pick files from (restic mount)
+  lua                                               # Lua to learn with: the lessons' `lua file.lua` (Fedora 45: lua 5.5.1)
   uv rustup                                         # Python and Rust to learn with: uv installs a current
                                                     #   CPython and its packages, rustup-init the stable Rust
                                                     #   (+ rust-analyzer, clippy, rustfmt) — both in your home (setup.sh: s_dev)
