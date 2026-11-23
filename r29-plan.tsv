@@ -161,7 +161,7 @@ C1	Mon 23 Nov	todo	audit closure: classify the O6 rows (grep-only passes, 37 N/A
 j01	Mon 23 Nov	todo	S204.2 Jellyfin naming guide: ~/media/README.txt, guide chapter, launcher second line how to name files			sonnet
 j02	Mon 23 Nov	todo	S204.3 kawa-jellyfin --connect window: LAN address, QR in pixels, server name, copy; Quick Connect on, tested via API in the VM			opus
 s140	Mon 23 Nov	todo	s140 ultrareview (waits for owner word) after the sheets are green			opus
-x01	Mon 23 Nov	todo	security check of the tree and the installer			opus
+sec1	Mon 23 Nov	todo	security check of the tree and the installer			opus
 fk1	Mon 23 Nov	todo	S205.1 the name: fedokawaii -> fk, FK1.0, FK-1.0.iso, user-facing strings			opus
 fk2	Mon 23 Nov	todo	S205.2 migration of his paths, idempotent, with undo			opus
 fk3	Mon 23 Nov	todo	S205.3-6 the fresh repo: each file and line justified, clean history, new ISO			opus
