@@ -2510,3 +2510,28 @@ This is the last steer from the owner. From here the run decides everything with
 5. **Fast.** framestat shows zero dropped frames in every animation. Also measure boot to login and login to desktop, and idle CPU and memory after 10 minutes. Write the numbers down and beat the last round's.
 6. **Then the end, in the written order:** ultrareview, security check, FK1.0 repo and ISO built twice byte-identical, VM install, release, feature list, his PC updated with undo, round tooling removed.
 7. **Show him once, at the end:** one final film of the whole system, every surface in both themes, and one page with the feature list, the measured numbers, and a link to the new repo. Put both on the pulse branch and write "FK1.0 DONE" in pulse.md.
+
+## S208
+Owner, Mon 23 Nov 13:55: "manage and control my weekly and 5-hour limits fully today; it will reset at midnight and you are being super super conservative. improve the quality of the work a little more, don't be afraid, take control, manage the tokens well, use high-end models when beneficial with real extra gains."
+
+This replaces S200's model rule until Tue 24 Nov 00:00 Dubai. From then the plan's limits reset; read the next steer, and until one comes, go back to S200's rule.
+
+1. **Spend the budget, don't save it.**
+   - Both limits reset at midnight, so anything left unused at 00:00 is wasted.
+   - Aim to use about 90 % of each 5-hour window, and of the weekly allowance, by 00:00.
+   - Keep about 10 % back in each window, so that no sitting is cut off in the middle of a commit or a build.
+   - Check the plan's usage meter at the start of every sitting and write the reading in pulse.md, one line: "budget: 5 h window N %, week N %, at HH:MM". The meter is Claude Code's usage view if this version has one; otherwise go by the rate-limit notices.
+   - Spending too little shows in the meter; when it does, add a lane.
+2. **Three lanes until midnight** (S200 had two):
+   - A. The S206 design work: the motion family, the solid ground, the magnets and the text voice. Opus builds it.
+   - B. The S203/S204/S207 visual assessment: shots on the PC and contact sheets. Opus judges and fixes; Sonnet does only the mechanical parts (shooting, sheet assembly, re-running the scripts).
+   - C. The S207 nitpick list (`docs/nitpicks.tsv`) and the remaining audit rows, closed with proof. Sonnet, with Opus for any row that needs judgment.
+3. **Fable where it gives a real gain, and only there:**
+   - writing the new motion section of `docs/design-system.md` (curves, durations, how the moves relate) before lane A builds it;
+   - one full judgment of all the contact sheets against `docs/design-system.md` and the rejected list, once lane B has the first full set. Its findings go to Opus to fix;
+   - checking `docs/nitpicks.tsv` against steer.md S1 to S208 for anything missed or misread;
+   - the keep-or-drop list for the FK1.0 repo (S205, S207.3), if lane C reaches it before midnight.
+   
+   Fable never does mechanical work: shooting, re-running tests, moving files.
+4. **Quality over count.** A surface is finished when its sheet passes, not when a row is ticked. Use the extra budget for second looks, for reading neighbouring code before a fix, and for testing in both themes. Do not use it for more rows judged from code.
+5. Everything else stands: the order to the end, S197's three tries, no tag before the rows, and nothing touching his workloads.
