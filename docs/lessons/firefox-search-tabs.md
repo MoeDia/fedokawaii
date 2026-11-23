@@ -39,6 +39,10 @@ the site that answers what you type in the address bar; set in Settings, Search
 a word with @ in front, such as @wikipedia, that sends a search straight to one site
 ```
 
+```term MDN
+Mozilla's free web docs site, the reference web developers read
+```
+
 Type @ alone in the address bar: Firefox lists its search shortcuts. @wikipedia goes to Wikipedia, @mdn to MDN's web docs, @ddg to DuckDuckGo. Type the shortcut, a space, then your words.
 
 Inside a page, [[Ctrl+F]] opens the find bar along the bottom of the window. It counts as you type: 3 of 14 matches means the third place of fourteen. [[Enter]] goes to the next, [[Shift+Enter]] back one. [[Esc]] closes it. Case does not count, and parts of words are found too, unless you tick Match Case or Whole Words in the bar.
