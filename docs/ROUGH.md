@@ -55,3 +55,5 @@ notes leave the tree).
 - audit rows su09 (GRUB scene never seen in a VM boot) and m05d (torrents kit shots gone, re-shoot): to be re-checked after the release.
 
 - r29 audit sa09 (row 352): deployment-basics and security-basics-1 lessons are still in docs/lessons/wip, not shipped.
+
+- r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): never run, cut; after the release.
