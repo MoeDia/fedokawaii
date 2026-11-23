@@ -227,9 +227,11 @@ show() {
       # (a dash, then the artist or the channel: the bar's one ink, the design of 16 Nov 2026)
       body+=" - $a"
     fi
-    # (the line held at the face's 14 px: a song's name in a script its face lacks would grow the bar)
+    # (the title's own line under Sumi Bar's: the sign before it holds the line and the baseline at the face's
+    # 12 px (the box's 26 rows, §8); a song's name in a script the face lacks, drawn in a taller face, would
+    # grow the bar a row or two (GTK 3 measured: 14 px 28-29 rows, 12 px 27-28, 9 px and under 26 always))
     # shellcheck disable=SC2089  # pango markup going into JSON: single quotes on purpose
-    body="<span line_height='14336'>$body</span>"
+    body="<span line_height='8192'>$body</span>"
     # (ICON_BAR_*: the icon's ink, then exactly 8 px to the words) — its frame while it
     # plays, the first one still while paused
     if [[ $kind == video ]]; then v=ICON_BAR_TV_$((pic % 4)); else v=ICON_BAR_CASSETTE_A; ((pic % 2)) && v=ICON_BAR_CASSETTE_B; fi

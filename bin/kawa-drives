@@ -335,7 +335,7 @@ bar() {   # the drive mark while one is plugged in: lit while one is open; a cou
     disks[$disk]=1; [[ -n $folder ]] && cls=open
   done < <(list)
   if ((${#disks[@]} == 0)); then printf '{"text":""}\n'; return; fi
-  text=$ICON_USB
+  text=$ICON_USB_BAR   # (the bar's own sign: Sumi Bar draws it 10 × 10)
   if ((${#disks[@]} > 1)); then
     printf '{"text":"%s%d","class":["%s","count"]}\n' "$ICON_BAR_USB" "${#disks[@]}" "$cls"
   else

@@ -14,13 +14,10 @@
                                (whole numbers: 1920 = 960)
   shots.py edges SHOT Y X0 X1  the first and the last pixel on row Y, between X0 and X1, that is
                                not the ground (a frame's two hairlines), and their centre ×2
-  shots.py bar SHOT FIBRE      the bar measured (docs/design-system.md §8): a line per tile — its
-                               box (hairline to shadow column), the paper, the ink's first and
-                               last column and row, the paper to the ink either side — then the
-                               rows of the first tile, the gaps between the tiles, and the
-                               clock's parts (the scroll's rods to the ink, the ink gaps, the
-                               kanji's centre); FIBRE: the theme's kami-fibre.png (its colours are
-                               paper, not ink)
+  shots.py bar SHOT CSS        the bar measured (docs/design-system.md §8, the bar a window): its
+                               box, its ground, the gold corners, the screen round it, the ink's
+                               rows, then each piece of ink with its columns, rows and inks named
+                               by CSS's tokens (the theme's waybar.css)
   shots.py frames SHOT ROW     two tiled windows' frames (design-system §4, §12) across ROW: each
                                hairline's x and colour, the shadow's column after the right one,
                                the gaps — then the right window's bottom-right corner, 7 × 4
@@ -33,6 +30,7 @@ Exit 0 · 1 a check's own "no" (differ, tv) · 2 misuse or an unreadable shot.
 """
 import glob
 import os
+import re
 import sys
 
 import numpy as np
@@ -105,70 +103,74 @@ def keys(f, region=None):
     return sorted(set(found), key=lambda k: (k[1], k[0]))
 
 
-def bar(f, fibre):
-    """The bar's tiles, rows, gaps and clock as numbers (see the module's doc)."""
-    im = load(f)
-    fib = {tuple(int(v) for v in c) for c in np.asarray(Image.open(fibre).convert("RGB")).reshape(-1, 3)}
-    # (a tile's columns: its top hairline (row 4) or its middle row (20), never the ground — art may
-    # hold the ground's colour on the middle row, the demon's mouth; the hairline leaves out its corners)
-    in_tile = (im[20] != GROUND).any(axis=1) | (im[4] != GROUND).any(axis=1)
-    out, tiles, x = [], [], 0
-    while x < im.shape[1]:
-        if in_tile[x]:
-            x0 = x
-            while x < im.shape[1] and in_tile[x]:
-                x += 1
-            tiles.append((x0, x - 1))
+def bar(f, css):
+    """The bar as numbers (docs/design-system.md §8, the bar a window): its box, the ink's rows, the
+    gold corners, the ink between, the screen round it. CSS: the theme's waybar.css (its @define-color
+    tokens name each ink). Lines:
+      box X0 X1 Y0 Y1          the border (`rule`) all round: columns X0, X1, rows Y0, Y1 (else "box none")
+      ground TOKEN             the box's inside, its most common colour, by token (else rrggbb)
+      corners held|BAD         the gold stair of 4, 3, 2, 1, a pixel inside the border, in each corner
+      outside N                pixels round the box that are not the screen's corner colour (0: no strip, no keyline)
+      rows R0 R1               the ink's first and last row inside the box (corners left out)
+      item X0 X1 R0 R1 TOKEN…  each piece of ink, left to right (a gap over 3 px apart), its inks by token"""
+    im = np.asarray(Image.open(f).convert("RGB")).astype(int)
+    tok = {}
+    for name, hx in re.findall(r"@define-color\s+([\w-]+)\s+#([0-9a-fA-F]{6})", open(css).read()):
+        tok.setdefault(tuple(int(hx[i:i + 2], 16) for i in (0, 2, 4)), name)
+    def name(c):
+        return tok.get(tuple(int(v) for v in c), "%02x%02x%02x" % tuple(int(v) for v in c))
+
+    def is_rule(a):
+        return (a == rule).all(axis=-1)
+
+    rule = next((c for c, n in tok.items() if n == "rule"), None)
+    rows = [y for y in range(im.shape[0]) if is_rule(im[y]).sum() > im.shape[1] // 2]
+    if rule is None or len(rows) < 2:
+        return ["box none"]
+    y0, y1 = rows[0], rows[-1]
+    cols = [x for x in range(im.shape[1]) if is_rule(im[y0:y1 + 1, x]).all()]
+    x0, x1 = cols[0], cols[-1]
+    out = [f"box {x0} {x1} {y0} {y1}"]
+    inside = im[y0 + 1:y1, x0 + 1:x1]
+    cs, n = np.unique(inside.reshape(-1, 3), axis=0, return_counts=True)
+    g = cs[n.argmax()]
+    out.append("ground " + name(g))
+    gold = next((c for c, n in tok.items() if n == "gold"), None)
+    stair = np.zeros((4, 4), bool)
+    for i, w in enumerate((4, 3, 2, 1)):
+        stair[i, :w] = True
+    ok = gold is not None
+    for flip_y, flip_x in ((0, 0), (0, 1), (1, 0), (1, 1)):
+        ys = slice(y1 - 5, y1 - 1) if flip_y else slice(y0 + 2, y0 + 6)
+        xs = slice(x1 - 5, x1 - 1) if flip_x else slice(x0 + 2, x0 + 6)
+        want = stair[::-1 if flip_y else 1, ::-1 if flip_x else 1]
+        got = (im[ys, xs] == gold).all(axis=-1) if ok else want
+        ring = np.ones((6, 6), bool)                               # (the pixel of air between it and the border)
+        ring[1:5, 1:5] = False
+        ry = slice(y1 - 6, y1) if flip_y else slice(y0 + 1, y0 + 7)
+        rx = slice(x1 - 6, x1) if flip_x else slice(x0 + 1, x0 + 7)
+        ok = ok and (got == want).all() and (im[ys, xs][~want] == g).all() and (im[ry, rx][ring] == g).all()
+    out.append("corners " + ("held" if ok else "BAD"))
+    corner = im[0, 0]
+    round_ = np.ones(im.shape[:2], bool)
+    round_[y0:y1 + 1, x0:x1 + 1] = False
+    out.append(f"outside {int((im[round_] != corner).any(axis=-1).sum())}")
+    ink = (inside != g).any(axis=-1)
+    ink[1:5, 1:5] = ink[1:5, -5:-1] = ink[-5:-1, 1:5] = ink[-5:-1, -5:-1] = False   # (the corners)
+    ys = np.nonzero(ink.any(axis=1))[0]
+    out.append(f"rows {ys[0] + y0 + 1} {ys[-1] + y0 + 1}" if len(ys) else "rows none")
+    xs = np.nonzero(ink.any(axis=0))[0]
+    runs = []
+    for x in xs:
+        if runs and x - runs[-1][1] <= 4:
+            runs[-1][1] = x
         else:
-            x += 1
-    # (the two pictures standing free, no tile: the launcher's scroll on x 10–37, S109.3a, and the
-    # lantern swaying in its box on x 1884–1911, S109.3b — bar-geometry.sh looks at them apart)
-    tiles = [t for t in tiles if not (t[1] <= 37 or t[0] >= 1884)]
-    rods = [t for t in tiles if t[1] - t[0] < 12]      # (the clock's two rods, standing apart: knob and finials)
-    def paper_of(a, b, ink_set, scroll):
-        return [(c, y) for c in range(a, b + 1) for y in range(5, 35)
-                if tuple(int(v) for v in im[y, c]) not in ink_set
-                and not (min(c - a + 1, b - c) <= 6 and min(y - 4, 35 - y) <= 5 and not scroll)]   # (the brass fittings, 6 px in each corner, are no ink)
-    for a, b in tiles:
-        if (a, b) in rods:
-            out.append(f"rod {a} {b}")
-            continue
-        scroll = any(0 < a - r[1] <= 3 for r in rods)   # (the scroll's paper: its silk bands, 10 px, are its edges)
-        L, R = (a + 9, b - 9) if scroll else (a, b - 1)
-        paper = fib | {tuple(int(v) for v in im[20, L + 1])}
-        ink = paper_of(L + 1, R - 1, paper, scroll)
-        if not ink:
-            out.append(f"tile {a} {b} paper {L + 1} {R - 1} ink none")
-            continue
-        xs = [p[0] for p in ink]
-        ys = [p[1] for p in ink]
-        out.append(f"tile {a} {b} paper {L + 1} {R - 1} ink {min(xs)} {max(xs)} rows {min(ys)} {max(ys)} "
-                   f"left {min(xs) - (L + 1)} right {(R - 1) - max(xs)}" + (" scroll" if scroll else ""))
-        if scroll:
-            cols = sorted({p[0] for p in ink})
-            parts = []
-            for c in cols:
-                if parts and c - parts[-1][1] <= 5:
-                    parts[-1][1] = c
-                else:
-                    parts.append([c, c])
-            out.append("clock " + " ".join(f"{p0}-{p1}" for p0, p1 in parts)
-                       + " gaps " + " ".join(str(q[0] - p[1] - 1) for p, q in zip(parts, parts[1:], strict=False)))
-        elif b - a == 38 and max(xs) - min(xs) == 25:  # (a stamp: the seal is its ink; its numeral, the darkest ink inside)
-            dark = min({tuple(int(v) for v in im[y, c]) for c, y in ink}, key=sum)
-            nx = [c for c, y in ink if tuple(int(v) for v in im[y, c]) == dark]
-            out.append(f"numeral {min(nx)} {max(nx)} left {min(nx) - (L + 1)} right {(R - 1) - max(nx)}")
-    t0 = tiles[-1][0]   # (the rows of the last tile, a plain one: the first holds the seal since S109.3a)
-    paper0 = tuple(int(v) for v in im[20, t0 + 1])
-    col = np.array([paper0 if tuple(int(v) for v in im[y, t0 + 7]) in fib else im[y, t0 + 7] for y in range(39)])   # (a column between the fittings; the fibres are paper)
-    runs, y = [], 0
-    while y < 39:
-        y0 = y
-        while y < 39 and (col[y] == col[y0]).all():
-            y += 1
-        runs.append(f"{y0}+{y - y0}")
-    out.append("rows " + " ".join(runs))
-    out.append("gaps " + " ".join(str(t2[0] - t1[1] - 1) for t1, t2 in zip(tiles, tiles[1:], strict=False)))
+            runs.append([x, x])
+    for a, b in runs:
+        piece = inside[:, a:b + 1][ink[:, a:b + 1]]
+        r = np.nonzero(ink[:, a:b + 1].any(axis=1))[0]
+        inks = sorted({name(c) for c in piece})
+        out.append(f"item {a + x0 + 1} {b + x0 + 1} {r[0] + y0 + 1} {r[-1] + y0 + 1} " + " ".join(inks))
     return out
 
 

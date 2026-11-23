@@ -80,9 +80,13 @@ label {
 #custom-time { padding-left: 14px; padding-right: 14px; }
 #custom-weather { min-width: 70px; color: @muted; }
 
-/* ── what runs, and what just changed: 16 px before the next, the last 16 px before the arrow ─────── */
-#custom-nowplaying, #custom-timer, #custom-record, #custom-mode, #custom-drives, #custom-downloads,
-#custom-kb, #custom-mem, #custom-volume { padding-right: 16px; }
+/* ── what runs, and what just changed: 16 px from its ink to the next's, the last 16 px before the arrow.
+   A letter or a figure ends in 2 px of air that are no ink (its advance 8, its ink 6), a sign in none:
+   14 after one ending in a letter, 16 after a sign alone (the quiet bell, one drive, a download of
+   unknown size) ──────────────────────────────────────────────────────────────────────────────────── */
+#custom-nowplaying, #custom-timer, #custom-record, #custom-drives.count, #custom-downloads,
+#custom-kb, #custom-mem, #custom-volume { padding-right: 14px; }
+#custom-mode, #custom-drives, #custom-downloads.bare { padding-right: 16px; }
 
 /* the keyboard layout: muted, small letters (Caps Lock off); ink, capitals (on) — words, so 7 : 1 (S206.3b) */
 #custom-kb { color: @muted; }

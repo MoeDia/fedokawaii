@@ -682,8 +682,9 @@ the same way, 10 × 10 (the arrow 10 × 6). The menus keep `art/face.txt`.
 | a workspace | a 10 × 10 box, the first on x 21 (where a terminal's text starts), 16 from box to box: the one you are on filled in `accent`, the others a 2 px outline in `text` — with a 2 × 2 dot inside while it holds windows; one asking for you an outline in `accent` |
 | the middle ("wings") | the clock to the second, two figures each (`07:23:05`), 6 px, AM/PM in `accent`: its ink on x 923 to 996, the screen's middle, and it never moves. The date (`MON 16 NOV`, ten characters always) ends 16 px before it, the sky's sign (`accent`) starts 16 px after it, 6 px, the degrees — the date and the degrees in `muted` (words: 7 : 1, S206.3b; `faint` was 4.5 and 3.3). A click: the calendar, the timer's menu, the forecast |
 | the right | only the arrow (10 × 6) in `accent`, its last column on x 1898, the first box's mirror: quick settings |
-| what runs | before the arrow, only while it runs, 16 px apart: what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `text`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads |
-| what changed | sound and the keyboard's layout show there for two seconds when they change (a volume key, a switch, Caps Lock), memory while it is above 85 %; the three live in quick settings |
+| what runs | before the arrow, only while it runs, 16 px from ink to ink (a letter ends in 2 px of air, a sign in none: the padding is 14 after a letter, 16 after a sign): what plays (its sign moving, the title, a dash, the artist), a timer (`accent`; a stopwatch `text`), recording (`accent`), the quiet bell or the sharing monitor, drives, downloads |
+| the layout | always, while there are two to switch between (S185.2a), its ink ending 16 px before the arrow's (x 1872): small letters in `muted` while Caps Lock is off (`us`), capitals in `text` while it is on (`US`); a click, the next |
+| what changed | sound shows there for two seconds when it changes (a volume key), memory while it is above 85 %; both live in quick settings |
 | lit | under the pointer, or while what it opened is on screen: `accent_text` |
 
 One accent, the mood's vermilion; gold only in the corners. The launcher has no button (Super+Space); the

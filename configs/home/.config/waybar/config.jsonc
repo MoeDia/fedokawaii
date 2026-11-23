@@ -5,9 +5,9 @@
 //   centre: the date (click: the calendar) | the time to the second, AM/PM in the accent (click: the
 //           timer's menu) | the sky's sign and the degrees (click: the forecast)
 //   right:  only the arrow: quick settings. Before it, what runs, only while it runs: now playing · a
-//           timer · recording · the quiet bell or the sharing monitor · drives · downloads; and for two
-//           seconds when they change: the keyboard layout (click: the next) · memory (also while it is
-//           high; click: btop) · sound (click: the sound panel)
+//           timer · recording · the quiet bell or the sharing monitor · drives · downloads; the keyboard
+//           layout always while there are two (S185.2a; click: the next); and for two seconds when they
+//           change: memory (also while it is high; click: btop) · sound (click: the sound panel)
 // Network, Bluetooth, night light, theme… live in the quick-settings dropdown, so the bar stays quiet.
 // The launcher has no button: Super+Space. No tray: the desktop's own modules stand for what apps
 // would put there. Its style reloads by itself when style.css or the theme's waybar.css changes

@@ -31,9 +31,7 @@ notes leave the tree).
 - i04 (Thu 19 Nov): notes light air L26 R9 (ragged text, his window never opened); terminal pad FAILs read a stale foot --server: re-measure after his next login.
 - s186 left: kawatype keyboard-picture cut and chess 8 px padding need mocks and his approval (r29-note-s186, test_learn 265/0).
 - s193: games list screen unseen in a shot (no games existed); feature-list line (S153) goes in with the release notes.
-- pm02: panel-review dark pass keeps the light ground in 14 shots (kit --theme dark); panel-measure quick() IndexError. After release.
-- r29 a01 (Sat 21 Nov 18:10): bar-geometry.sh harness stale (shots.py:111 wants themes/dark/kami-fibre.png, gone); lessons days 89 js-fetch, 90 htmx-first example fail in test_lessons_course (day 88 flaky). Fix after release.
-- s45c: bar geometry harness stale (kami-fibre.png gone from shots.py); bar not re-measured
+- r29 a01 (Sat 21 Nov 18:10): lessons days 89 js-fetch, 90 htmx-first example fail in test_lessons_course (day 88 flaky). Fix after release. (Its bar-geometry.sh part: fixed in x01.)
 - s86a, s94d: figure shots (img/hi/now-bar-*, jump-*-v2) are not in the tree; re-shoot after release
 - s60d4 (break-it: wrong clock, corrupt configs and saves in the VM) was cut at 18:00 (S106.3) and never run; audit row says fail (Sat 21 Nov).
 - s68b, s97b (bar audit): evidence gone, not re-run

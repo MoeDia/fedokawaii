@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # tools/regress/bar-titles.sh — never again a bar that grows with a title (r26-fu-4: 46 px with an
 # Arabic, an emoji or a Thai title, whose fallback faces are taller than ours): the real bar on the
-# real GPU, both themes, a real window under each title, then each as what plays (a stand-in player)
-# — its rows the same to the pixel as with nothing there, the title really drawn, and a title longer than
-# the bar pushing nothing off its place.
+# real GPU, both themes, a real window under each title (its name is not on the bar: §8), then each
+# as what plays (a stand-in player) — the box, the clock and the arrow the same to the pixel as with
+# nothing there, the title really drawn, and a title longer than the bar pushing nothing off its place.
 #   bash tools/regress/bar-titles.sh [KIT OPTION…]
 # Exit 0 held · 1 broken (each title said) · 2 the kit could not run
 set -u
@@ -41,22 +41,28 @@ for th in dark light; do
   bash "$here/../kit.sh" --theme "$th" "${kit[@]}" --bin "$b" --time 200 --out "$out/$th" --play "$out/play.sh" play >"$out/kit-$th.log" 2>&1 \
     || { echo "bar-titles: the kit failed: $(tail -n 2 "$out/kit-$th.log")" >&2; exit 2; }
   : >"$out/feed"
-  fibre=$HOME/.config/fedokawaii/themes/$th/kami-fibre.png
-  [[ " ${kit[*]} " == *" --repo-art "* ]] && fibre=$here/../../configs/home/.config/fedokawaii/themes/$th/kami-fibre.png
-  want=$(python3 -I "$here/shots.py" bar "$out/$th/empty.png" "$fibre" | grep '^rows ') || { echo "bar-titles: no bar measured" >&2; exit 2; }
-  [[ $want == "rows 0+4 4+1 5+30 35+1 36+1 37+1 38+1" ]] || { echo "bar-titles ($th): the empty bar's $want" >&2; fail=1; }
-  for n in w p; do for i in "${!titles[@]}"; do
-    w=window; [[ $n == p ]] && w="what plays"
-    got=$(python3 -I "$here/shots.py" bar "$out/$th/$n$i.png" "$fibre" | grep '^rows ')
-    [[ $got == "$want" ]] || { echo "bar-titles ($th): $w [${titles[i]:0:40}]: $got (want $want)" >&2; fail=1; }
-    # (however long: the clock in its place, the far tile on its hairline, nothing pushed off)
-    [[ $(python3 -I "$here/shots.py" bar "$out/$th/$n$i.png" "$fibre" | grep '^tile ' | tail -n 1 | cut -d' ' -f3) == 1912 ]] \
-      || { echo "bar-titles ($th): $w [${titles[i]:0:40}]: the far tile pushed off its place" >&2; fail=1; }
-    [[ $(python3 -I "$here/shots.py" middle "$out/$th/$n$i.png" 13) == "$(python3 -I "$here/shots.py" middle "$out/$th/empty.png" 13)" ]] \
-      || { echo "bar-titles ($th): $w [${titles[i]:0:40}]: the clock pushed off the middle" >&2; fail=1; }
-    python3 -I "$here/shots.py" differ "$out/$th/empty.png" "$out/$th/$n$i.png" 60,4,1800,20 >/dev/null \
-      || { echo "bar-titles ($th): $w [${titles[i]:0:40}] was not drawn" >&2; fail=1; }
-  done; done
+  css=$HOME/.config/fedokawaii/themes/$th/waybar.css
+  [[ " ${kit[*]} " == *" --repo-art "* ]] && css=$here/../../configs/home/.config/fedokawaii/themes/$th/waybar.css
+  bar() { python3 -I "$here/shots.py" bar "$out/$th/$1.png" "$css"; }
+  # (what stays: the box, the clock's figures and AM/PM, the arrow — the seconds tick between shots, so
+  # the clock is held by its place, not its pixels)
+  fixed() { grep -E '^box |^item (923 976|983 996|1889 1898) ' <<<"$1"; }
+  e=$(bar empty) || { echo "bar-titles: no bar measured" >&2; exit 2; }
+  [[ $(fixed "$e" | wc -l) == 4 && $e == *"box 8 1911 8 33"* ]] || { echo "bar-titles ($th): the empty bar is not §8's: $(fixed "$e" | tr '\n' ' ')" >&2; fail=1; }
+  for i in "${!titles[@]}"; do
+    # a window: its name is not on the bar (§8) — nothing right of the middle changes
+    m=$(bar "w$i")
+    [[ $(fixed "$m") == "$(fixed "$e")" ]] || { echo "bar-titles ($th): window [${titles[i]:0:40}]: the bar moved: $(fixed "$m" | tr '\n' ' ')" >&2; fail=1; }
+    python3 -I "$here/shots.py" differ "$out/$th/empty.png" "$out/$th/w$i.png" 1100,0,820,40 >/dev/null \
+      && { echo "bar-titles ($th): window [${titles[i]:0:40}]: its name drawn on the bar" >&2; fail=1; }
+    # what plays: drawn before the arrow, however long or whatever its script — the box, the clock and the arrow in place
+    m=$(bar "p$i")
+    [[ $(fixed "$m") == "$(fixed "$e")" ]] || { echo "bar-titles ($th): what plays [${titles[i]:0:40}]: the bar moved: $(fixed "$m" | tr '\n' ' ')" >&2; fail=1; }
+    python3 -I "$here/shots.py" differ "$out/$th/empty.png" "$out/$th/p$i.png" 1100,9,780,24 >/dev/null \
+      || { echo "bar-titles ($th): what plays [${titles[i]:0:40}] was not drawn" >&2; fail=1; }
+    # (a title in the bar's own face on the letters' rows, as the rest of the bar)
+    [[ ${titles[i]} == "A plain title" && $(awk '$1 == "item" && $2 > 1100 && $2 < 1889 { if (!n++ || $4 < a) a = $4; if ($5 > b) b = $5 } END { print a, b }' <<<"$m") != "16 25" ]] && { echo "bar-titles ($th): what plays [A plain title] is not on the letters' rows 16–25: $(grep '^item ' <<<"$m" | tr '\n' ' ')" >&2; fail=1; }
+  done
 done
 ((fail)) && exit 1
-echo "bar-titles: held — 39 rows, the clock and the far tile in their place, under Arabic, emoji, Thai, Japanese, plain and over-long titles, a window and what plays, both themes"
+echo "bar-titles: held — the box on 8–1911 × 8–33, the clock and the arrow in their place under Arabic, emoji, Thai, Japanese, plain and over-long titles; no window's name on the bar; what plays drawn; both themes"

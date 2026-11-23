@@ -67,7 +67,7 @@ import json, sys
 t = json.load(open(sys.argv[1])); t["blockdevices"] = [d for d in t["blockdevices"] if d["name"] in ("/dev/sdb", "/dev/nvme0n1", "/dev/zram0")]
 json.dump(t, open(sys.argv[1], "w"))
 PY
-eq "$(kawa-drives bar)" "{\"text\":\"$(. "$HOME/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_USB")\",\"class\":\"open\"}"
+eq "$(kawa-drives bar)" "{\"text\":\"$(. "$HOME/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_USB_BAR")\",\"class\":\"open\"}" "one drive: the bar's own sign (Sumi Bar has no ICON_USB: another face would draw it)"
 setup
 case_ "an image goes by its file's owner: yours listed, a service's (root's file) not"
 has "$(kawa-drives list)" $'/dev/loop0\t/dev/loop0\tholiday photos.img'
@@ -99,7 +99,7 @@ import json, sys
 t = json.load(open(sys.argv[1])); t["blockdevices"] = [d for d in t["blockdevices"] if d["name"] in ("/dev/sdb", "/dev/nvme0n1")]
 json.dump(t, open(sys.argv[1], "w"))
 EOF
-eq "$(kawa-drives bar)" "{\"text\":\"$(. "$HOME/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_USB")\",\"class\":\"closed\"}" "one drive: no count"
+eq "$(kawa-drives bar)" "{\"text\":\"$(. "$HOME/.config/fedokawaii/icons.sh"; printf '%s' "$ICON_USB_BAR")\",\"class\":\"closed\"}" "one drive: no count"
 
 case_ "a label with quotes, a dollar and a backslash reaches the bar as JSON-safe text and is never run"
 setup

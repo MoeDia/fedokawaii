@@ -116,7 +116,7 @@ eq "$(tail -n 1 <<<"$out" | python3 -c 'import json,sys; print(json.load(sys.std
 setup; step "$(P mpv Playing '' 'holiday.mkv')"; eq "$(bar | tail -n 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["class"])')" "['playing', 'r1']" "no artist: the title's last letter (v: its column of air, as every letter's)"
 setup; step "$(P spotify Paused 'Cool' 'Song')"; eq "$(bar | tail -n 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["class"])')" "['paused', 'r3']" "paused; l (of Cool), bold: 3 px of air"
 setup; step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"; out=$(bar)
-has "$(tail -n 1 <<<"$out")" "\"${ICON_BAR_CASSETTE_A}<span line_height='14336'>Plastic Love - Mariya Takeuchi</span>\"" "one ink: a dash, then the artist"
+has "$(tail -n 1 <<<"$out")" "\"${ICON_BAR_CASSETTE_A}<span line_height='8192'>Plastic Love - Mariya Takeuchi</span>\"" "one ink: a dash, then the artist; the title's line under the sign's 12 px (14 grew the bar 2 px while it played, 12 one under a taller face: bar-titles.sh)"
 
 case_ "… with sound: the meter in the wings either side of the clock (8 thin columns each, 0–9 — a pixel a level, 1 to 10 px —, lowest notes nearest the clock), each column in its height's ink — our red rising, dim at the floor to bright at the top; the label the cassette and the words alone"
 setup; printf '%s\n' "0;1;2;3;4;5;6;4;3;2;1;0;0;1;2;6;" "0;2;4;7;8;9;6;3;9;3;1;0;0;5;8;6;" >"$NP/frames"

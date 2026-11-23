@@ -149,7 +149,13 @@ want("the date: ten characters, its ink's end 16 px before the clock", (font.get
 want("the sky: its sign 16 px after the clock's ink", (left + clock + pr) - (left + clock - 2), 16)
 want("the date to the right, the sky to the left", (conf["custom/date"]["align"], conf["custom/weather"]["align"]), (1, 0))
 want("the date and the degrees muted (words: 7 : 1, S206.3b)", (rules["#custom-date"]["color"], rules["#custom-weather"]["color"]), ("@muted", "@muted"))
-want("what runs: 16 px before the next", {px(m, "padding-right") for m in ("#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-mode", "#custom-drives", "#custom-downloads", "#custom-kb", "#custom-mem", "#custom-volume")}, {16})
+# what runs: 16 px from its ink to the next's (S185.2a: the layout 16 px before the arrow) — a module
+# ending in a letter or a figure has the letter's 2 px of air after its ink (advance 8, ink 6), one
+# ending in a sign none (advance 10, ink 10): the padding is 14 after a letter, 16 after a sign
+air = font.getlength("M") - (ink("M")[2] - ink("M")[0])
+ends_letter = ("#custom-nowplaying", "#custom-timer", "#custom-record", "#custom-drives.count", "#custom-downloads", "#custom-kb", "#custom-mem", "#custom-volume")
+ends_sign = ("#custom-mode", "#custom-drives", "#custom-downloads.bare")
+want("what runs: 16 px from its ink to the next's", {air + px(m, "padding-right") for m in ends_letter} | {px(m, "padding-right") for m in ends_sign}, {16})
 want("no keyline, no tick in the style", ("text-shadow" in css.split("tooltip")[0], "bar-key" in css, "bar-hair" in css, "background-position: 10px" in css), (False, False, False, False))
 print("\n".join(bad))
 EOF
