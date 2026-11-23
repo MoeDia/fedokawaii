@@ -2481,3 +2481,32 @@ Owner, Mon 23 Nov 13:50: "ditch the textured wallpaper, just a solid colour for 
    - recorded with framestat, with zero dropped frames.
 5. **Refine elsewhere** as the visual assessment (S203, S204) finds.
 6. Order: in the design lane, before the assessment's sheets are judged, so they judge the final look.
+
+## S207
+Owner, Mon 23 Nov 13:52: "going forward take control of this project, do the best thing, make me proud, continue working until i see a fully coherent consistent system that takes into account all my nitpicks, fully stable, high performance, in the brand new fresh and clean code repo. i will not interfere anymore… but make sure not to miss even the smallest smallest pixel or thing or code."
+
+This is the last steer from the owner. From here the run decides everything within the rules already written. It does not wait for him, and it does not ask him design questions. S197 still applies: three tries, then the simplest working form, with a line in docs/ROUGH.md.
+
+1. **Every nitpick, one list.**
+   - Read steer.md S1 to S207 and every owner quote in it, and write each request as one row of `docs/nitpicks.tsv`: id, the owner's words, surface, what "done" looks like, proof (a shot path or a test name), status.
+   - A row is closed only by proof on the real screen or a passing test, never by reading code.
+   - When two steers disagree, the later one wins; mark the earlier row "replaced by S<n>".
+   - Nothing ships while a row is open.
+2. **Not one pixel missed.** Run on every surface's gallery shot, both themes, at 1:1:
+   - a palette check: count the pixels not in the palette (app icons and photos excepted); any count above zero is a finding;
+   - a grid check: text baselines, boxes and edges on the 8 px grid and the agreed columns, with equal padding on opposite sides to the pixel;
+   - a contrast check: at least 7:1 for text (S206);
+   - the rejected list from S203: orange underlines, stray colours, uneven padding, rounded corners, fading, truncation without an ellipsis, overlaps, blurry scaled glyphs, focus rings that are not the agreed 1 px accent.
+   
+   Opus judges the contact sheets, Sonnet fixes, and Opus judges again until a sheet comes back with no finding.
+3. **Not one line missed.** For the FK1.0 repo (S205), read every file before it is copied and keep it only if something uses it, it is tested or documented, and it follows the docs. That means no dead code, no stale comments, no round tooling, no secret and no old name. Then run shellcheck, the C compiler's warnings as errors, and the static and live tests, all clean.
+4. **Stable.** These run on the PC and pass, results in `docs/RELEASES.md`:
+   - the long tests, including the 8-hour soak;
+   - suspend and resume ×20;
+   - theme switch ×200;
+   - lock and unlock ×100;
+   - Super+U update and undo;
+   - a cold boot to desktop.
+5. **Fast.** framestat shows zero dropped frames in every animation. Also measure boot to login and login to desktop, and idle CPU and memory after 10 minutes. Write the numbers down and beat the last round's.
+6. **Then the end, in the written order:** ultrareview, security check, FK1.0 repo and ISO built twice byte-identical, VM install, release, feature list, his PC updated with undo, round tooling removed.
+7. **Show him once, at the end:** one final film of the whole system, every surface in both themes, and one page with the feature list, the measured numbers, and a link to the new repo. Put both on the pulse branch and write "FK1.0 DONE" in pulse.md.
