@@ -1,4 +1,4 @@
-overseer: 15:10, 10 open findings (O1 O3–O8 O10 O13 O14) + ruling O9; O2 O11 O12 checked fixed; top: O13 sittings idle ~90 % (interactive claude never exits), O1 still sonnet one lane
+overseer: 16:02, 11 open findings (O3 O4 O5 O6 O7 O8 O13 O14 O15 O16 O17) + ruling O9; O10 checked fixed, O1 → O15; top: O15 three lanes not running (all sonnet, no product commit since 13:43), O16 nitpicks.tsv a script skeleton
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -10,6 +10,8 @@ budget: S(16:0x sonnet) n01 — 19 more rows' words filled from steer block open
 ## O3 answer (sonnet, 23 Nov)
 The plan already holds the O3 rows (A1 A2 B1-B3 C1 j01 j02 n01 fk1-fk3 k5 k6 r04, s140). Fixed: the duplicate id x01 (security check now `sec1`). Duplicates left: s140 and t01 each appear twice (an old done row and a new todo row); not touched.
 budget: sitting 23 Nov ~16:10, sonnet medium, small: plan id fix only; n01 stays now (Opus pass for done/proof columns still open).
+budget: Mon 23 Nov 16:0x sonnet, one surface: O14 (lessons' browser stand-in moved from Helium to Firefox via Marionette; test_lessons_course 5/0 seen after 3 failed before). Not done: O7 red tests, O8, Firefox cases in test_verify, sb07e/h08g reopen, failed r29-course-0122 units.
+O14: fixed (stand-in tests/content/dojo-standin/marionette-dom.py; Firefox 160 has no dump-dom flag, checked firefox --help; Marionette protocol per firefox-source-docs.mozilla.org, 23 Nov). Test 5/0.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -20,7 +22,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 16:00 Dubai
+# Round 29 pulse, Mon 23 Nov 16:05 Dubai
 
 Plan: 112 done, 1 now, 56 todo
 
