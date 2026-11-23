@@ -24,17 +24,17 @@ where marked R, `gh api repos/<repo>/releases/latest` (the project's GitHub rele
 | dwl | v0.9 | v0.9 | https://codeberg.org/dwl/dwl/tags | 2026-11-10 | current (v0.9 is the newest tag) |
 | ble.sh | commit d81fd54 | v0.4.0-devel3 is the newest tag; the project's master is the maintained line | https://github.com/akinomyoga/ble.sh/tags | 2026-11-10 | by design a commit (guide §27.7) |
 
-## Vendor and COPR packages (PACKAGES.md "V" and "C" rows) — audited 2026-11-10
+## Vendor and COPR packages (PACKAGES.md "V" and "C" rows) — audited 2026-11-10, re-read 2026-11-23
 
 These float with their repository (no pin); "installed" is what `rpm -q` says on this PC, "newest" what the
 vendor's repository or project says today.
 
 | Item | Installed here | Newest stable | Source | Checked | Finding |
 |---|---|---|---|---|---|
-| Claude Code (V) | 2.1.309 | 2.1.311 | https://downloads.claude.ai/claude-code/rpm/stable/repodata/repomd.xml (primary.xml.gz, newest version) | 2026-11-10 | repo is current; the PC is two patch releases behind (a plain `dnf upgrade` brings it; system-level, not touched in round 28) |
+| Claude Code (V) | 2.1.311 | 2.1.323 | https://downloads.claude.ai/claude-code/rpm/stable/repodata/repomd.xml (`dnf repoquery --latest-limit=1 claude-code`: repo claude-code) | 2026-11-23 | repo is current; the PC is behind by patch releases (a plain `dnf upgrade` or Super+U brings it; system-level, not touched in round 29) |
 | Firefox (F, Fedora) | 160.0-1.fc45 (the PC's build) | Fedora 45: 160.0-1.fc45 (`dnf repoquery --latest-limit=1 firefox`); Mozilla: 160.0.1 (LATEST_FIREFOX_VERSION) | https://product-details.mozilla.org/1.0/firefox_versions.json and Fedora's repositories | 2026-11-23 | the PC has Fedora's newest; Mozilla's 160.0.1 is not in Fedora yet (Super+U brings it when it is) |
-| LACT (C, ilyaz/LACT) | n/a (not asked) | v0.10.1 upstream = COPR 0.10.1-1 on F45 | https://github.com/ilya-zlobintsev/LACT/releases | 2026-11-10 | current |
-| grub-btrfs (C, zzahkaboom24) | n/a | v4.14 upstream (2025-09-17) = COPR 4.14-1.fc45 | https://github.com/Antynea/grub-btrfs/releases | 2026-11-10 | current; `dnf repoquery --releasever=45` shows it only from the COPR, so "Fedora has no package" holds |
+| LACT (C, ilyaz/LACT) | 0.10.1-1 | v0.10.1 upstream (`gh api …/releases/latest`, 2026-08-29) = COPR 0.10.1-1 on F45 | https://github.com/ilya-zlobintsev/LACT/releases | 2026-11-23 | current |
+| grub-btrfs (C, zzahkaboom24) | 4.14-1.fc45 | v4.14 upstream (2025-09-17) = COPR 4.14-1.fc45 | https://github.com/Antynea/grub-btrfs/releases | 2026-11-23 | current; `dnf repoquery --releasever=45` shows it only from the COPR, so "Fedora has no package" holds |
 
 ## "Not packaged for Fedora" claims — re-checked 2026-11-10
 
