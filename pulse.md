@@ -58,7 +58,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 19:05 Dubai
+# Round 29 pulse, Mon 23 Nov 19:10 Dubai
 
 Plan: 123 done, 3 now, 1 running, 47 todo
 
@@ -218,6 +218,7 @@ Plan: 123 done, 3 now, 1 running, 47 todo
 ## Last commits
 
 ```
+6932dcf3 Mon 19:05 r29 A: A4 done (plan, ledger r29-note-A4); A5 now
 449d2962 Mon 19:00 r29 A: A4 S206.4: setup makes the login's picture folder: /run/kawa-login greetd:<your group> 2770 (tmpfiles.d at every boot, made now too); xdm_t may write there and the session read and delete (libselinux security_compute_av on the loaded policy: var_run_t dir, xdm_var_run_t file); test_setup 242/0
 df441fa6 Mon 18:59 r29 B: B3 m05e (O5, F07, F09/F11 torrents): the torrents window one accent, the cursor's row: no tab underline, signs muted, ✘ and just-finished strong, meters strong on edge2 (no gold), trace and pieces muted; books' meter no gold; test first (one_accent over list, results, details: failed on the old code), test_torrents 45/0, test_books 194/0; before/after both themes r29/b3/m05e; ROUGH lines dropped. B3 F21/F10: calendar and weather menus lower case, no Saturday indigo or Sunday red (test_calendar 98/0, test_weather 249/0)
 47e89d8d Mon 18:57 r29 A: A4 S206.4: login -> desktop (§11): kawa-greet keeps its last picture (the walk's end, the window drawn into an RGB24 picture) in /run/kawa-login and hands the session KAWA_LOGIN_PICTURE (greetd start_session env, man 7 greetd-ipc); dwl lays it over everything from its first frame and rolls it up off the desktop on the lock's rod (nagare, anim_unlock_ms 600) once the bar maps, 5 s guard, deletes the file once read (headless: the real picture, 99 steps 597.8 ms 0 skipped). The login's wrong password = the lock's shake 6 -5 4 -3 2 -1 0 every 40 ms, hearts gone with the last step (no scatter, no fade; measured +6 -5 +4 -3 +2 -1 then gone); found and fixed: the hearts were drawn blurred (cairo's default filter at 4x) and the shake's row was never redrawn; test_greeter's 3 stale LK-2 twin pins re-pinned to LOCK4 (110/0). tools/motion-exact.sh/.py rebuilt for §11: stepped clock headless, every frame's edge vs the formula (roll 30 frames, slide 35 frames: 0 px off). test_dwl_anim 197/0; inventory's dwl line without 'dissolve'
@@ -232,7 +233,6 @@ abe174cc Mon 18:24 r29 B: B1: sheets.sh flags shots that drew nothing (O21), tim
 275a73d4 Mon 18:12 r29 C: k5 tools/soak.sh, the 8-hour soak and monkey (S207.4, O8): the kit's desktop driven by a seeded monkey, each process's memory and open files a minute, a verdict (dwl alive, no core, no growth over 5 MB/h); tried 4 min (59 moves) and 1 min; the 8 h run started 18:08 as r29-soak
 88fd797d Mon 18:10 r29 A: A3 S206.1 solid ground: one colour per theme, DESK in build-themes (dark 100e0d, light f1ebd7, his numbers) -> C_DESK; the wallpaper's default is the desk (Super+W's first row 'solid colour'), the lock's and saver's ground solid (build-lock4), the login's canvas solid with the device's shadow a step under it (build-lk2: S85.3 vignette/grain/fibres gone); the weave stays in the pack (kanji-night/day); design-system §1 the desk, §8, lock, saver; test_wallpaper 353/0, saver 91/0, lock 194/0, theme 139/0
 842f54c2 Mon 18:03 r29 B: B1: sheets.sh follows the solid desk-colour wallpaper (S206.1); +3 states; row note
-696f6213 Mon 18:01 r29 C: n01 checked by an independent Opus reader (Fable limit reached 16:41, O18): 146 more rows replaced by a later steer (lock designs S154/S185, logo S157/S159, one-line prompt S155, bar S154), 3 reopened, 27 done checks corrected, S175.4b added; test_nitpicks covers S203-S209 (10/0). CLAUDE.md: the kept logo and prompt as the tree has them, S174's deadline marked expired
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
