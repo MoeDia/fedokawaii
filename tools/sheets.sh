@@ -127,6 +127,9 @@ ROWS=(
   "learning:chess-moves|setsid -f kawa-chess --window; nap 4; key Return; nap 1; key Right Return|chord logo q|1"
   "torrents:torrents-find-empty|torrents; nap 3; key Tab; nap 0.8; text 'zqxwv'; key Return|chord logo q|3"
   "torrents:torrents-down-up|torrents; nap 3; key j j k|chord logo q|0.6"
+  "desktop:terminal-notice|chord logo Return; nap 1.5; notify-send -a desktop -- 'a notice' 'over a terminal'|makoctl dismiss -a; chord logo q|1.5"
+  "desktop:launcher-over-terminal|chord logo Return; nap 1.5; chord logo space|key Escape; nap 0.5; chord logo q|1.2"
+  "notices:level-bright-low|kawa-osd \"\$ICON_SUN\" brightness 2|:|0.4"
   "lock:saver|saver|:|3"
   "lock:lock|key space|:|1.2"
   "lock:lock-typed|text 'ab'|:|0.4"
@@ -136,17 +139,17 @@ for r in "${ROWS[@]}"; do a=${r%%:*}; [[ " ${areas[*]} " == *" $a "* ]] || areas
 [[ $only == --list ]] && { printf '%s\n' "${areas[@]}"; exit 0; }
 mkdir -p "$out"
 rm -f "$out"/*.png "$out"/shots.tsv
-# the theme's own wallpaper (kawa-wallpaper's default), its pixels ×3 to the screen: what he sees under a surface
-python3 -I - "$out" "$HOME/.local/share/fedokawaii/wallpapers" <<'EOF' || exit 2
-import sys
+# the theme's own wallpaper (kawa-wallpaper's default since S206.1: the desk's one solid colour, C_DESK), full screen
+python3 -I - "$out" "$repo/configs/home/.config/fedokawaii/themes" <<'EOF' || exit 2
+import sys, re
 from PIL import Image
-out, walls = sys.argv[1], sys.argv[2]
-for th, name in (("dark", "kanji-night"), ("light", "kanji-day")):
-    im = Image.open(f"{walls}/{th}/{name}.src").convert("RGB")
-    im.resize((1920, 1080), Image.NEAREST).save(f"{out}/wall-{th}.png")
+out, themes = sys.argv[1], sys.argv[2]
+for th in ("dark", "light"):
+    c = re.search(r"^C_DESK=([0-9a-f]{6})", open(f"{themes}/{th}/colors.sh").read(), re.M).group(1)
+    Image.new("RGB", (1920, 1080), "#" + c).save(f"{out}/wall-{th}.png")
 EOF
-grep -q 'DEFAULT_dark=kanji-night DEFAULT_light=kanji-day' "$repo/bin/kawa-wallpaper" \
-  || { echo "sheets: kawa-wallpaper's defaults are not kanji-night and kanji-day any more: change them here" >&2; exit 2; }
+grep -q 'default   the desk' "$repo/bin/kawa-wallpaper" \
+  || { echo "sheets: kawa-wallpaper's default is not the desk's solid colour any more: change them here" >&2; exit 2; }
 play_of() {   # play_of AREA — the area's play: what every area needs, its empty desktop, then each state
   local a=$1 r name open close wait
   printf 'REPO=%q REAL=%q\n' "$repo" "$HOME"
