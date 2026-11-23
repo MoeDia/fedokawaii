@@ -22,7 +22,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 16:05 Dubai
+# Round 29 pulse, Mon 23 Nov 16:10 Dubai
 
 Plan: 112 done, 1 now, 56 todo
 
@@ -168,6 +168,7 @@ Plan: 112 done, 1 now, 56 todo
 ## Last commits
 
 ```
+51be93bf Mon 16:09 r29: O14 lessons' browse stand-in drives Firefox (Marionette), test_lessons_course 5/0
 a5dac673 Mon 15:53 r29: plan id sec1 (x01 was twice), O3 answered
 d8d8d03d Mon 15:43 r29: n01 nitpicks.tsv words for 19 more rows from steer block openings
 067fbf08 Mon 15:33 r29: n01 nitpicks.tsv owner's words from steer.md quotes (115 of 208 rows)
@@ -182,7 +183,6 @@ c1ac91cd Mon 13:43 r29: S201 torrents window shot in both moods, m05d pass; othe
 b6dcc7b0 Mon 12:29 r29: a03 note: chess test needs a unit (rules 7/0)
 cec0eaa9 Mon 12:01 r29: a03 audit row s59c pass (README: light shot, Learn line)
 d36c5957 Mon 11:41 r29: a03 audit rows s60e s60e4 s60f3 s59a judged (lessons 74/0, inventory 26/0)
-f7d0b5c0 Mon 11:24 r29: a03 audit row s90d pass (test_learn 265/0)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
