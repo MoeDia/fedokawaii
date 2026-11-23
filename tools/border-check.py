@@ -4,6 +4,7 @@
     python3 -B tools/border-check.py PNG X Y W H     the frame's box (its hairline's outer edge)
     python3 -B tools/border-check.py PNG --find RRGGBB   the box found: the outermost lines of that ink
     python3 -B tools/border-check.py PNG --rods RRGGBB [--moving]   a scroll's frame (§11), found by its lacquer's ink
+    python3 -B tools/border-check.py PNG --windows RRGGBB,… [--like STILL] [--moving]   every app window's frame (§12)
 
 A frame passes when its four hairlines are one ink from end to end (the middle 60 % of each edge,
 13 px clear of a corner at least: the corners keep their fittings) — a see-through hairline over a window's border turns a run of it
@@ -26,6 +27,14 @@ hairline; and no tick out of the knobs' box. --moving: a frame of an unroll or a
 rod passes over what the paper shows (its shade over words, a rule of the picture beside it): the rods,
 the knobs, the silk, the hairlines and the ticks judged, not the shade or the lines by the lower rod;
 paper too short to judge (the rods closed or nearly) is no fault.
+
+An app window's frame (--windows: its hairline in one of the inks given, the focused one's and the others',
+§12; at rest or in motion, §11) is found by its top and bottom hairline, one run of one ink between the
+kanagu; it passes when its sides are that ink, its four kanagu are the still's (--like: the brass of the first
+frame in a picture at rest), its shadow's two rows and column one ink each, no second line runs inside it, no
+tick leaves a corner, and it is 24 rows at least (closed: the kanagu one on the other). A frame cut by the
+screen's edge (a workspace sliding) or partly under another window (a closing one's last picture) is passed
+over and counted; a run of a frame's ink with no frame to it fails.
 """
 import sys
 
@@ -232,7 +241,189 @@ def rods(im, lacquer, moving=False):
     return bad, box
 
 
+CORNER = 12   # §4: a window's kanagu, 12 × 12 over its corner; its hairline shows from the 12th pixel
+
+
+def windows(im, inks, like=None):
+    """Every app window's frame (§12) in inks (the hairline's, the focused one's …): [(box, bad)], and how many
+    lay cut by the screen's edge (a workspace sliding). A frame: its top and bottom hairline the same run of one
+    ink between the kanagu, its sides that ink, its corners like (the brass of the reference's first frame), the
+    shadow's two rows and its column one ink each, no second line inside, no tick; closed, 24 rows (§11)."""
+    W, H = im.size
+    px = im.load()
+    spans = {}    # (ink, first, last) -> the rows of a run of that ink 40 px or more, under the bar
+    for j in range(36, H):
+        start = None
+        for i in range(W + 1):
+            c = px[i, j] if i < W else None
+            if start is not None and c != px[start, j]:
+                if i - start >= 40 and px[start, j] in inks:
+                    spans.setdefault((px[start, j], start, i - 1), []).append(j)
+                start = None
+            if start is None and c in inks:
+                start = i
+    found, cut, lone, pairs = [], 0, [], []
+    for (ink, a, b), rows in sorted(spans.items(), key=lambda s: (s[0][1], s[1][0])):
+        for top, foot in zip(rows[::2], rows[1::2], strict=False):
+            x0, x1 = a - CORNER + 1, b + CORNER - 1
+            if a == 0 or b == W - 1 or x0 < 0 or x1 + 5 >= W or foot + 6 >= H:
+                cut += 1
+                continue
+            pairs.append((ink, x0, top, x1, foot))
+        if len(rows) % 2:
+            lone.append((ink, a, b, rows[-1]))
+    boxes = [(a0, b0, a1 - a0 + 1, b1 - b0 + 1) for _, a0, b0, a1, b1 in pairs]
+    # a run with no partner: a frame partly under another window (a closing one's last picture over a neighbour
+    # already in its place, a new one unrolling over one still sliding out, two passing in a swap) — its top and
+    # its foot each cut on one side, or an end of it at another window's side, or its sides running into one; its
+    # box (as far as it shows) kept, so the others are judged beside it; anywhere else a line of the frame's ink
+    # with no frame
+    hidden, stray = [], []
+    for ink, a, b, j in lone:
+        if any(o != (ink, a, b, j) and o[0] == ink and (o[1] == a or o[2] == b) for o in lone):
+            hidden.append((a - CORNER + 1, j, b + CORNER - 1, j))
+        elif any(x - 2 <= b + 1 <= x + 1 or x + w - 2 <= a - 1 <= x + w + 1 for x, y, w, h in boxes if y <= j < y + h):
+            hidden.append((a - CORNER + 1, j, b + CORNER - 1, j))
+        elif (got := under(im, boxes, ink, a - CORNER + 1, b + CORNER - 1, j)) is not None:
+            hidden.append((a - CORNER + 1, min(j, got), b + CORNER - 1, max(j, got)))
+        else:
+            stray.append((ink, a, b, j))
+    # (each frame judged where no other lies — the frame and the shadow of each, 3 px round)
+    for k, (ink, x0, top, x1, foot) in enumerate(pairs):
+        others = [(a0 - 1, b0 - 1, a1 + 3, b1 + 3) for i, (_, a0, b0, a1, b1) in enumerate(pairs) if i != k]
+        others += [(a0 - 1, b0 - 1, a1 + 3, b1 + 3) for a0, b0, a1, b1 in hidden]
+        found.append(((x0, top, x1 - x0 + 1, foot - top + 1), framebad(im, ink, x0, top, x1, foot, like, others)))
+    cut += len(hidden)
+    for ink, a, b, j in stray:
+        found.append(((a, j, b - a + 1, 1), [f"a line of the frame's ink {hexof(ink)} on row {j} with no frame"]))
+    return found, cut
+
+
+def under(im, boxes, ink, x0, x1, j):
+    """A hairline's run at j whose frame's two sides run on, down or up, each into another window's frame:
+    the row where they go under it (None: not so)."""
+    px = im.load()
+    W, H = im.size
+    if x0 < 0 or x1 >= W:
+        return None
+    def inbox(i, y):
+        return any(x - 1 <= i <= x + w and fy - 1 <= y <= fy + h + 2 for x, fy, w, h in boxes)
+    for step in (1, -1):
+        ends = []
+        for x in (x0, x1):
+            y = j + step * (CORNER - 1)
+            while 0 <= y < H and px[x, y] == ink:
+                y += step
+            ends.append(y)
+        if all(abs(y - j) > CORNER and inbox(x, y) for x, y in zip((x0, x1), ends, strict=True)):
+            return max(ends) if step > 0 else min(ends)
+    return None
+
+
+def corners(im, x0, y0, x1, y1):
+    px = im.load()
+    return [[px[x0 + i if sx > 0 else x1 - i, y0 + j if sy > 0 else y1 - j] for j in range(CORNER) for i in range(CORNER)]
+            for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1))]
+
+
+def framebad(im, ink, x0, y0, x1, y1, like, others=()):
+    px0 = im.load()
+    def free(i, j):
+        return not any(a0 <= i <= a1 and b0 <= j <= b1 for a0, b0, a1, b1 in others)
+
+    class Px:      # (a pixel under or over another window: not this frame's to judge)
+        def __getitem__(self, ij):
+            return px0[ij] if free(*ij) else None
+    px = Px()
+    bad, h = [], y1 - y0 + 1
+    if h < 2 * CORNER:
+        return [f"{h} rows tall: under the closed frame's 24 (the kanagu one on the other)"]
+    ys = range(y0 + CORNER - 1, y1 - CORNER + 2)
+    for name, x in (("left", x0), ("right", x1)):
+        col = [c for c in (px[x, j] for j in ys) if c is not None]
+        if col and set(col) != {ink}:
+            bad.append(f"{name}: the hairline at {x} is not the top's ink all along ({len(set(col))} inks)")
+    if like is not None:
+        for name, got, want in zip(("top-left", "top-right", "bottom-left", "bottom-right"), corners(im, x0, y0, x1, y1), like, strict=True):
+            cx, cy = (x0 if "left" in name else x1 - CORNER + 1), (y0 if "top" in name else y1 - CORNER + 1)
+            if not all(free(i, j) for i in range(cx, cx + CORNER) for j in range(cy, cy + CORNER)):
+                continue
+            if any(w is not None and g != w for g, w in zip(got, want, strict=True)):
+                bad.append(f"{name}: the kanagu is not the reference's")
+    xs = range(x0 + CORNER, x1 - CORNER + 1)
+    inside = [c for c in (px[i, j] for i in range(x0 + 5, x1 - 4, 7) for j in range(y0 + 5, y1 - 4, 7)) if c is not None]
+    ground = max(set(inside), key=inside.count) if inside else None
+    # (a line: more than a unit or two off the ground — not a shadow under a window's 1 % glass, kawa-glass)
+    def far(c, g):
+        return g is None or sum(abs(a - b) for a, b in zip(c[:3], g[:3], strict=True)) > 6
+    for d in range(1, 5):
+        for where, line in (("under the top hairline", [c for c in (px[i, y0 + d] for i in xs) if c is not None]),
+                            ("over the bottom hairline", [c for c in (px[i, y1 - d] for i in xs) if c is not None])):
+            if len(line) >= 40 and one(line) and far(line[0], ground) and h > 2 * CORNER + 8:
+                bad.append(f"a second line {where}, {d} rows from it ({hexof(line[0])})")
+        for where, x in (("left", x0 + d), ("right", x1 - d)):
+            col = [c for c in (px[x, j] for j in ys) if c is not None]
+            if len(col) >= 40 and one(col) and far(col[0], ground) and h > 2 * CORNER + 8:
+                bad.append(f"{where}: a second line {d} px inside the hairline ({hexof(col[0])})")
+    # the shadow: darker than what lies 2 px further out at every pixel (on one ground, one ink; over another
+    # window's shadow, darker still) — never missing, never broken; unless what lies there is itself darker than
+    # what lies 2 px further again (a neighbour's own shadow, its foot just under this one's)
+    def dark(c):
+        return sum(c[:3])
+    for name, line, beyond, past in (
+            ("the shadow's first row", [px[i, y1 + 1] for i in xs], [px[i, y1 + 3] for i in xs], [px[i, y1 + 5] for i in xs]),
+            ("the shadow's second row", [px[i + 1, y1 + 2] for i in xs], [px[i + 1, y1 + 4] for i in xs], [px[i + 1, y1 + 6] for i in xs]),
+            ("the shadow's column", [px[x1 + 1, j + 1] for j in ys], [px[x1 + 3, j + 1] for j in ys], [px[x1 + 5, j + 1] for j in ys])):
+        kept = [(c, g, q) for c, g, q in zip(line, beyond, past, strict=True) if None not in (c, g, q)]
+        if len(kept) < 40:      # (what little shows of it beside another window: not judged)
+            continue
+        gone = sum(dark(c) >= dark(g) and dark(g) >= dark(q) for c, g, q in kept)
+        if one([g for _, g, _ in kept]) and not one([c for c, _, _ in kept]) and not all(dark(c) < dark(g) for c, g, _ in kept):
+            bad.append(f"{name} is not one ink ({len({c for c, _, _ in kept})})")
+        elif gone:
+            bad.append(f"{name} is missing over {gone} px")
+    for corner, way, n in ticks(im, x0, y0, x1 - x0 + 1, h):
+        cx, cy = (x0 if "left" in corner else x1), (y0 if "top" in corner else y1)
+        if all(free(cx + dx, cy + dy) for dx in range(-TICK, TICK + 1) for dy in (-3, 0, 3)) \
+                and all(free(cx + dx, cy + dy) for dy in range(-TICK, TICK + 1) for dx in (-3, 0, 3)):
+            bad.append(f"{corner}: a tick {n} px long runs {way} out of the corner")
+    return bad
+
+
+def reference(path, inks):
+    """The first frame's corners in a still at rest: the brass only (its hairline and what it frames left out)."""
+    im = Image.open(path).convert("RGB")
+    got, _ = windows(im, inks)
+    if not got:
+        return None
+    (x0, y0, w, h), _ = got[0]
+    x1, y1 = x0 + w - 1, y0 + h - 1
+    px = im.load()
+    def keep(k, c, g):
+        return None if k == 0 or c in inks or c == g else c     # (k 0: the corner pixel, left out)
+    return [[keep(k, c, px[x0 + w // 2, y0 + h // 2]) for k, c in enumerate(corner)] for corner in corners(im, x0, y0, x1, y1)]
+
+
 def main(argv):
+    if len(argv) >= 3 and argv[1] == "--windows":
+        rest = [a for a in argv[3:] if a != "--moving"]     # (--moving: the same judgement, said for the reader)
+        inks = {tuple(bytes.fromhex(h)) for h in argv[2].split(",")}
+        like = None
+        if rest[:1] == ["--like"] and len(rest) == 2:
+            like = reference(rest[1], inks)
+        elif rest:
+            print(__doc__.split("\n\n")[1], file=sys.stderr)
+            return 2
+        got, cut = windows(Image.open(argv[0]).convert("RGB"), inks, like)
+        if not got:
+            print(f"border-check: no window's frame in {argv[2]}" + (f" ({cut} cut by the screen's edge)" if cut else ""), file=sys.stderr)
+            return 2
+        for box, bad in got:
+            for b in bad:
+                print(f"border-check: {argv[0]} window {box}: {b}")
+            if not bad:
+                print(f"border-check: {argv[0]} window {box}: one frame")
+        return 1 if any(bad for _, bad in got) else 0
     if len(argv) in (3, 4) and argv[1] == "--rods" and argv[3:] in ([], ["--moving"]):
         im = Image.open(argv[0]).convert("RGB")
         got = rods(im, tuple(bytes.fromhex(argv[2])), moving=argv[3:] == ["--moving"])
