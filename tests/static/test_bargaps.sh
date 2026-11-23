@@ -162,4 +162,26 @@ EOF
 )
 [[ -z $out ]] && _ok || _no "$out"
 
+case_ "every bar sign but the volume's ends where its ink does (§8: 16 px from ink to ink; x03)"
+out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
+import sys
+from fontTools.ttLib import TTFont
+root = sys.argv[1]
+src = open(root + "/tools/build-icons.py").read().split("if __name__")[0]
+g = {"__name__": "bi", "__file__": root + "/tools/build-icons.py"}
+exec(compile(src, "build-icons.py", "exec"), g)
+f = TTFont(root + "/configs/home/.local/share/fonts/SumiFace.ttf")
+for ic in g["parse"](g["BAR_SRC"].read_text(), "icons-bar.txt", even=False):
+    if ic["name"].startswith("vol-"):
+        continue
+    cols = [c for c in range(ic["w"]) if any(r[c] == "#" for r in ic["rows"])]
+    want = (cols[-1] - cols[0] + 1) * 100
+    n = "i_" + ic["name"].replace("-", "_")
+    if n in f["hmtx"].metrics:
+        if f["hmtx"][n][0] != want:
+            print(f"{n}: advance {f['hmtx'][n][0]}, its ink {want}")
+EOF
+)
+[[ -z $out ]] && _ok || _no "$out"
+
 done_

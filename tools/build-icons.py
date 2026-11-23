@@ -425,13 +425,17 @@ def chunky_bar(icons):
 
 
 def bar_icons(icons, small=False):
-    """art/icons-bar.txt's drawings, each as wide as drawn (no air added, none taken): at the bar twin's place
+    """art/icons-bar.txt's drawings, each as wide as its ink (the empty side columns of a grid taken off; the volume's
+    kept, a fixed slot): at the bar twin's place
     of the icon it is named after, or, the bar's own (no icon of that name), at BAR_OWN + its place among those
     (appended: one more moves no other); then the bar's letters and the two gaps"""
     place = {ic["name"]: ic for ic in icons if not ic.get("twin")}
     out, own = [], 0
     for ic in parse(BAR_SRC.read_text(), "icons-bar.txt", even=False):
         ic = {**ic, "x": 0, "adv": ic["w"]}
+        if not ic["name"].startswith("vol-"):     # a sign ends where its ink does (§8: 16 px from ink to ink); the volume's are a fixed slot
+            cols = [c for c in range(ic["w"]) if any(r[c] == "#" for r in ic["rows"])]
+            ic = {**ic, "x": -cols[0], "adv": cols[-1] - cols[0] + 1}
         if ic["name"] in place:
             out.append({**ic, "code": TWIN + place[ic["name"]]["code"] - FIRST})
         else:
