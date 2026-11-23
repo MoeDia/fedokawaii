@@ -52,41 +52,31 @@ static float focuscolor[3][4]              = { PCOLOR(SHU), PCOLOR(SHADOW1), PCO
 static float urgentcolor[3][4]             = { PCOLOR(ASAGI), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
 static const float fullscreen_bg[]         = {0.059f, 0.055f, 0.047f, 1.0f};
 
-/* animations (dwl.patch; docs/design-system.md §11; the owner: "more movement, fluid like water, calm,
- * Japanese"): a new window and a closed one in a mosaic (mozaiku, a Super Famicom's), a workspace
- * switch a dungeon's next room (heya, one speed, wall to wall), a menu or warm window a hanging scroll
- * (omori, a weight falling and bouncing); tiled windows making room flow to their places. Every frame
- * the screen shows is drawn for the moment that frame reaches the screen; never a full-screen window;
- * the lock screen comes down over the desktop and rolls up off it, a scroll. 0: everything at once */
+/* animations (dwl.patch; docs/design-system.md §11, S206: one family, two curves — de 1 − (1 − p)³ for
+ * the desk, nagare (smootherstep) for the whole screen; whole pixels, nothing fades, nothing bounces):
+ * a window, a menu, a notice unrolls from its top edge and rolls up into it; tiled windows making room
+ * and a workspace move slide; the lock and the saver roll down over the desktop and up off it on the
+ * lacquer rod; a theme switch is the circle. Stepped by the screen's own refreshes; never a full-screen
+ * window. 0: everything at once */
 static const int animations                = 1;
-static const unsigned int anim_open_ms     = 200;  /* a window opening */
-static const unsigned int anim_close_ms    = 200;  /* …closing */
-static const unsigned int anim_tag_ms      = 360;  /* a workspace move, all of it */
-static const unsigned int anim_tag_wave    = 0;    /* …ms between the first window's start and the last's */
-static const unsigned int anim_unlock_ms   = 900;  /* the lock screen rolling up off the
-                                                    * desktop once the password is right */
-static const unsigned int anim_unroll_ms   = 200;  /* a warm window shown (Super+N, V; v9-spec 8):
-                                                    * it unrolls from its top edge, its rod
-                                                    * (the frame's foot) travelling down */
-static const unsigned int anim_rollup_ms   = 130;  /* …put away: rolls up into its top edge */
-static const unsigned int anim_slide_ms    = 300;  /* tiled windows making room: each slides
-                                                    * from where it was to its new place */
-static const unsigned int anim_wash_ms     = 700;  /* a theme switch, a new wallpaper: the
-                                                    * ink bleeding the old picture away */
+static const unsigned int anim_open_ms     = 180;  /* an unroll: a window, a warm window shown (de) */
+static const unsigned int anim_close_ms    = 140;  /* …its roll-up: closed, put away (de) */
+static const unsigned int anim_slide_ms    = 180;  /* tiled windows making room (de) */
+static const unsigned int anim_tag_ms      = 260;  /* a workspace move: the slide (de) */
+static const unsigned int anim_lock_ms     = 720;  /* the lock rolling down over the desktop (nagare) */
+static const unsigned int anim_unlock_ms   = 600;  /* …and up off it, the password right (nagare) */
+static const unsigned int anim_wash_ms     = 640;  /* a theme switch, a new ground: the circle (nagare) */
 static const unsigned int anim_wash_hold_ms = 3000; /* …a cover never told to go goes then */
-/* layer surfaces, by their namespace (§11): the panels' menus unroll and roll up, as a warm window,
- * and stay a scroll while shown (mounted: the two rods and the silk round the frame);
- * a dialog (its seals) unrolls the same, its own rods drawn in it (sa16);
- * a notice unrolls and rolls up the same (v9-spec 8: one motion, the scroll; nothing fades, S162); the
- * level display comes and goes at once (with its key);
- * the screensaver comes as a scroll of its own drawing and goes as the lock's (rolled up off the desktop;
- * over the lock, the same picture awake, at once). Any other (the bar, the wallpaper, the wash): at once */
+/* layer surfaces, by their namespace (§11): a menu, a dialog, a notice unrolls (de) and rolls up; a menu
+ * stays mounted while shown (its two rods and the silk round its frame); the saver rolls up off the
+ * desktop as the lock (nagare; over the lock, the same picture awake: at once). Any other (the bar, the
+ * level display, the ground, the cover): at once */
 static const LayerAnim layeranims[] = {
-	/* namespace        in ms  out ms  rolls  mounted */
-	{ "kawa-panel",     200,   130,    1,     1 },
-	{ "kawa-dialog",    200,   130,    1,     0 },
-	{ "notifications",  200,   130,    1,     0 },
-	{ "kawa-saver",     0,     900,    0,     0 },
+	/* namespace        in ms  out ms  mounted */
+	{ "kawa-panel",     180,   140,    1 },
+	{ "kawa-dialog",    180,   140,    0 },
+	{ "notifications",  180,   140,    0 },
+	{ "kawa-saver",     0,     600,    0 },
 };
 
 /* tagging - TAGCOUNT must be no greater than 31 */

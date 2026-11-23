@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # tools/anim-check.sh — every animation dwl draws on its own, run headless on the real GPU and
-# judged from dwl's own frame log (the A lines: a window's c<kind>, a ghost's g, the wash's w),
+# judged from dwl's own frame log (the A lines: a window's c<kind>, a ghost's g, the strip's s, the circle's w),
 # never from a recording: each one a step every refresh (none skipped), its progress rising to
 # 1, and as long as config.h says, ± 1 frame (its pace from the steps themselves, its last step
 # within a frame of its end):
-#   open anim_open_ms (c1) · close anim_close_ms (g) · tiled windows making room anim_slide_ms
-#   (c5) · a workspace move: the old leaving (c3) and the new coming (c2), both over anim_tag_ms
-#   · the wash anim_wash_ms (w)
+#   the unroll anim_open_ms (c1) · the roll-up anim_close_ms (g) · tiled windows making room
+#   anim_slide_ms (c3) · a workspace move: its strip (s) and every window on it (c2), over anim_tag_ms
+#   · the circle anim_wash_ms (w)
 # (warm windows, the panels' menus, notices, the level display, the lock: their own checks in
 # tools/regress/ — warm-exit, menu-first-click, level-display — they need the desktop's scripts)
 #   bash tools/anim-check.sh [--dwl BIN] [--keep DIR]
@@ -48,8 +48,8 @@ python3 -I - "$out/k/frames.log" "$cfg" <<'PYEND'
 import re, statistics, sys
 log, cfg = sys.argv[1], open(sys.argv[2]).read()
 ms = {k: int(v) for k, v in re.findall(r"anim_(\w+)_ms\s*=\s*(\d+)", cfg)}
-want = {"c1": ("open", ms["open"]), "g": ("close", ms["close"]), "c5": ("slide", ms["slide"]),
-        "c3": ("workspace out", ms["tag"]), "c2": ("workspace in", ms["tag"]), "w": ("wash", ms["wash"])}
+want = {"c1": ("unroll", ms["open"]), "g": ("roll-up", ms["close"]), "c3": ("slide", ms["slide"]),
+        "s": ("workspace strip", ms["tag"]), "c2": ("workspace window", ms["tag"]), "w": ("circle", ms["wash"])}
 steps = {}
 for line in open(log):
     w = line.split()

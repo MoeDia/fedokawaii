@@ -46,15 +46,17 @@
  #include <wlr/types/wlr_viewporter.h>
  #include <wlr/types/wlr_virtual_keyboard_v1.h>
  #include <wlr/types/wlr_virtual_pointer_v1.h>
-@@ -66,6 +76,7 @@
+@@ -66,7 +76,9 @@
  #include <wlr/types/wlr_xdg_decoration_v1.h>
  #include <wlr/types/wlr_xdg_output_v1.h>
  #include <wlr/types/wlr_xdg_shell.h>
 +#include <wlr/types/wlr_xdg_toplevel_icon_v1.h>
  #include <wlr/util/log.h>
++#include <wlr/util/transform.h>
  #include <wlr/util/region.h>
  #include <xkbcommon/xkbcommon.h>
-@@ -82,14 +93,17 @@
+ #ifdef XWAYLAND
+@@ -82,14 +94,17 @@
  #define CLEANMASK(mask)         (mask & ~WLR_MODIFIER_CAPS)
  #define VISIBLEON(C, M)         ((M) && (C)->mon == (M) && ((C)->tags & (M)->tagset[(M)->seltags]))
  #define TAGMASK                 ((1u << TAGCOUNT) - 1)
@@ -67,42 +69,35 @@
  enum { XDGShell, LayerShell, X11 }; /* client types */
 -enum { LyrBg, LyrBottom, LyrTile, LyrFloat, LyrTop, LyrFS, LyrUnmanaged, LyrOverlay,
 -	LyrIMPopup, LyrBlock, NUM_LAYERS }; /* scene layers */
-+enum { AnimNone, AnimOpen, AnimIn, AnimOut, AnimUnroll, AnimSlide }; /* Client.anim */
++enum { AnimNone, AnimUnroll, AnimTag, AnimSlide }; /* Client.anim */
 +enum { LyrBg, LyrBottom, LyrTile, LyrFloat, LyrTop, LyrFS, LyrPopup, LyrUnmanaged, LyrOverlay,
 +	LyrIMPopup, LyrWash, LyrWashOver, LyrBlock, LyrSaver, NUM_LAYERS }; /* scene layers (the
-+	wash: the screen as it was over the desktop; what goes on going over it — washcover) */
++	wash: the circle's cover, the screen as it was; what goes on going over it — washcover) */
  enum { AxisUp, AxisRight, AxisDown, AxisLeft };
  
  typedef union {
-@@ -114,13 +128,43 @@ typedef struct {
+@@ -114,13 +129,36 @@ typedef struct {
  } Button;
  
  typedef struct Monitor Monitor;
-+/* a dissolve under way (docs/design-system.md §11; dissolveshow()): the picture of what comes or
-+ * goes, composed afresh each frame into a buffer of its own and shown by the scene in its place */
++/* a scroll's rods while it moves or hangs (scrollrods, lockroll): their pieces, plain rects of
++ * the scene (docs/design-system.md §11) */
 +typedef struct {
-+	struct wlr_buffer *buf;
-+	struct wlr_buffer *mos;           /* (mozaiku's: the picture in its big pixels, half the size at most) */
-+	struct wlr_scene_buffer *node;
-+	struct wlr_scene_buffer *foot;   /* (a roll's: the frame's foot, under its cut: rollshow) */
-+	struct wlr_scene_rect *rod[24];  /* (a scroll's rods, while it moves: scrollrods) */
-+} Dissolve;
-+/* the wash on a screen (washcover): on 1 while it covers, 2 while it bleeds away (from t0;
-+ * last the frame last drawn for); snap the screen as it was (and its texture), noise each
-+ * cell's moment 0 … 1 (gw × gh cells of cell px; noisetex the same, 16 bits a cell, for the
-+ * GPU); dis the frame's picture, shown in LyrWash */
++	struct wlr_scene_rect *rod[24];
++} Rods;
++/* the circle on a screen (washcover): on 1 while it covers, 2 while it grows (its clock t0, last
++ * the frame last drawn for: animat); snap the screen as it was (and its texture), buf the frame's
++ * picture, shown by node in LyrWash */
 +typedef struct {
-+	int on, gw, gh, cell;
++	int on;
 +	double t0, last;
-+	struct wlr_buffer *snap;
-+	struct wlr_texture *snaptex, *noisetex;
-+	float *noise;
-+	Dissolve dis;
++	struct wlr_buffer *snap, *buf;
++	struct wlr_texture *snaptex;
++	struct wlr_scene_buffer *node;
 +} Wash;
 +typedef struct {               /* how a layer surface comes and goes (layeranims, config.h) */
 +	const char *namespace;
-+	unsigned int in_ms, out_ms; /* coming in, going out; 0: at once */
-+	int roll;                   /* it unrolls and rolls up, as a warm window; else it dissolves */
++	unsigned int in_ms, out_ms; /* unrolling, rolling up; 0: at once */
 +	int mount;                  /* …and keeps its scroll's rods and silk while shown (layermount) */
 +} LayerAnim;
  typedef struct {
@@ -119,7 +114,7 @@
  	struct wlr_scene_tree *scene_surface;
  	struct wl_list link;
  	struct wl_list flink;
-@@ -150,6 +194,7 @@ typedef struct {
+@@ -150,6 +188,7 @@ typedef struct {
  	struct wl_listener destroy_decoration;
  #ifdef XWAYLAND
  	struct wl_listener activate;
@@ -127,7 +122,7 @@
  	struct wl_listener associate;
  	struct wl_listener dissociate;
  	struct wl_listener configure;
-@@ -159,8 +204,61 @@ typedef struct {
+@@ -159,8 +198,63 @@ typedef struct {
  	unsigned int bw;
  	uint32_t tags;
  	int isfloating, isurgent, isfullscreen;
@@ -142,26 +137,26 @@
 +	uint32_t resizeserial;
 +	float (*bcolor)[4]; /* the frame's colours (client_set_border_color) */
 +	float (*bwas)[4];   /* (view: the colours it had before a switch moved the focus) */
-+	/* its animation (animframe()): AnimOpen — coming in a mosaic (mozaikushow); AnimIn,
-+	 * AnimOut — a workspace move: on its strip, from tagx0 to tagx1 px off its place (tagdx);
-+	 * AnimUnroll — a warm window shown, unrolling from its top edge down (drawnheight; put away,
-+	 * a ghost of it rolls up: rolling); AnimSlide — a tiled window the layout moved, sliding from
-+	 * where it was drawn (slidex, slidey px off its place at the start) to its place; animt0 when
-+	 * it began (ms, monotonic clock — moved on by the time its monitor was held, so no part of it
-+	 * is lost to a frame never shown), animlast the frame it was last drawn for, animp how far it
-+	 * is (0 … 1, before easing); dis: its picture meanwhile, while it hops */
-+	int anim, slidex, slidey, tagx0, tagx1;
-+	double animt0, animlast, animp, tagwave, tagv;
-+	Dissolve dis;
++	/* its move (animframe(), docs/design-system.md §11): AnimUnroll — shown, unrolling from its top
++	 * edge (drawnheight: from rollfrom open to whole; a popup between its rods); AnimTag — a
++	 * workspace move, on its monitor's strip, tagx0 px off its place at the start (tagdx); AnimSlide
++	 * — a tiled window the layout moved, sliding from where it was drawn (slidex, slidey px off its
++	 * place at the start) to its place. animt0 its clock (animat: 0 until its first frame), animlast
++	 * the frame it was last drawn for, animp how far it is (0 … 1, before the curve); rods a popup's
++	 * while it unrolls; rolling its ghost, rolling up (put away) */
++	int anim, slidex, slidey, tagx0;
++	double animt0, animlast, animp, rollfrom;
++	Rods rods;
 +	struct Ghost *rolling;
  } Client;
  
-+/* a closed window going (ghostapply): what it last showed — its buffers, kept by the
-+ * scene, and its frame — in a tree of its own where it stood, then gone. The window itself is
++/* a closed window, a menu, the lock going (ghostapply): what it last showed — its buffers, kept by
++ * the scene — in a tree of its own where it stood, cut each frame, then gone. The window itself is
 + * gone at once: its neighbours take its place */
 +typedef struct {
-+	struct wlr_scene_node *node;
-+	float color[4];          /* a frame's piece: its colour; a picture: its opacity in [0] */
++	struct wlr_scene_node *node;  /* its picture, a scene buffer of the ghost's */
++	struct wlr_box at;            /* where it lies whole, its size (partof) */
++	struct wlr_fbox src;          /* …the part of its buffer it shows then */
 +} GhostPart;
 +
 +typedef struct Ghost {
@@ -169,19 +164,21 @@
 +	Monitor *mon;
 +	int x, y;                 /* where it stood */
 +	double t0, last;          /* (as a window's animt0, animlast) */
-+	double ms;                /* how long it goes: anim_close_ms, anim_unlock_ms */
-+	int fall;                 /* a closed window's: its mosaic, else it dissolves where it is */
-+	int rollup;               /* a panel's: it rolls up into its top edge (ghostrollup); 2, its rods
-+	                           * full from the start (a mounted one's: layermount) */
-+	GhostPart *parts;         /* what it showed (kept, out of sight: the dissolve draws them) */
++	double ms;                /* how long it goes: anim_close_ms, a layer's out_ms, anim_unlock_ms … */
++	double from;              /* how far it was open as it began to go */
++	int rollup;               /* a layer's or the lock's (ghostrollup): 1 a panel, 2 a mounted one, 3 the
++	                           * lock or the saver going up, 4 the lock coming down */
++	GhostPart *parts;         /* what it showed */
++	GhostPart *feet;          /* (a panel's: each picture's twin, its last rows under the cut) */
 +	int nparts;
 +	struct wlr_box box;       /* …all of it, in the ghost's own coordinates */
-+	Dissolve dis;
-+	/* a scroll's (a warm window put away: ghostscroll): its picture inside the frame frozen
-+	 * in dis, its frame's pieces laid out each frame as tall as the scroll is still open —
-+	 * of the window w × h, frame o px; of: the window it is of, while there */
++	Rods rods;
++	/* a window's (ghostscroll): its pictures cut inside the frame, its frame's pieces and kanagu laid
++	 * out each frame as tall as it is still open — of the window w × h, frame o px; popup: between
++	 * rods; of: the window it is of, while there */
 +	struct wlr_scene_rect *frame[7];
-+	int scroll, w, h, o;
++	struct wlr_scene_buffer *kanagu[4];
++	int scroll, popup, w, h, o;
 +	Client *of;
 +	struct wl_list link;
 +} Ghost;
@@ -189,7 +186,7 @@
  typedef struct {
  	uint32_t mod;
  	xkb_keysym_t keysym;
-@@ -181,6 +279,12 @@ typedef struct {
+@@ -181,6 +275,12 @@ typedef struct {
  	struct wl_listener destroy;
  } KeyboardGroup;
  
@@ -202,22 +199,25 @@
  typedef struct {
  	/* Must keep this field first */
  	unsigned int type; /* LayerShell */
-@@ -196,6 +300,14 @@ typedef struct {
+@@ -196,6 +296,17 @@ typedef struct {
  	struct wl_listener destroy;
  	struct wl_listener unmap;
  	struct wl_listener surface_commit;
 +	int saver;      /* the screensaver (kawa-saver): over the lock as well (issaver) */
-+	/* how it comes and goes (its namespace's: layeranims), and its coming under way:
-+	 * animin set, animt0 its start, animlast the frame last drawn for, dis its dissolve */
++	/* how it comes and goes (its namespace's: layeranims), and its unrolling under way:
++	 * animin set, animt0 its clock (animat), animlast the frame last drawn for, rods and foot its
++	 * scroll's (layerroll; footpart: its picture's last rows, under the cut) */
 +	const LayerAnim *la;
 +	int animin;
 +	double animt0, animlast;
-+	Dissolve dis;
-+	Dissolve mount; /* (its rods, while it is shown: layermount — only their rects used) */
++	Rods rods;
++	Rods mount;     /* (its rods, while it is shown: layermount) */
++	struct wlr_scene_buffer *foot;
++	GhostPart footpart;
  } LayerSurface;
  
  typedef struct {
-@@ -225,6 +337,35 @@ struct Monitor {
+@@ -225,6 +336,36 @@ struct Monitor {
  	int nmaster;
  	char ltsymbol[16];
  	int asleep;
@@ -246,10 +246,11 @@
 +	struct wl_listener present;
 +	double shown_ms, refresh_ms;
 +	Wash wash;
-+	/* the strip under way (a workspace move): where the workspace in front starts, px off its place (it ends
-+	 * on it), the speed the strip has, when it set out, its wave's start; how far all of the strip moves */
-+	int stripx0, stripd;
-+	double stripv, stript0, stripwave;
++	/* the strip under way (a workspace move, stripon): where the workspace in front starts, px off its
++	 * place (it ends on it); how far all of the strip moves; its clock (animat), the frame last drawn
++	 * for, and how far it is this frame (0 … 1, before the curve) — one for every window on it */
++	int stripx0, stripd, stripon;
++	double stript0, striplast, stripp;
  };
  
  typedef struct {
@@ -289,7 +290,7 @@
  static void motionnotify(uint32_t time, struct wlr_input_device *device, double sx,
  		double sy, double sx_unaccel, double sy_unaccel);
  static void motionrelative(struct wl_listener *listener, void *data);
-@@ -332,9 +481,17 @@ static void outputmgrtest(struct wl_list
+@@ -332,9 +481,16 @@ static void outputmgrtest(struct wl_list
  static void pointerfocus(Client *c, LayerSurface* l, struct wlr_surface *surface,
  		double sx, double sy, uint32_t time);
  static void printstatus(void);
@@ -298,16 +299,15 @@
 +static int reloadcursors(int fd, uint32_t mask, void *data);
 +static void loadcolours(void);
 +static void kanagubuild(void);
-+static struct wlr_buffer *dissolvebuffer(int w, int h);
++static struct wlr_buffer *ownbuffer(int w, int h);
  static void powermgrsetmode(struct wl_listener *listener, void *data);
  static void quit(const Arg *arg);
  static void rendermon(struct wl_listener *listener, void *data);
 +static void presentmon(struct wl_listener *listener, void *data);
-+static double cellease(double p);
  static void requestdecorationmode(struct wl_listener *listener, void *data);
  static void requeststartdrag(struct wl_listener *listener, void *data);
  static void requestmonstate(struct wl_listener *listener, void *data);
-@@ -351,10 +508,99 @@ static void setpsel(struct wl_listener *
+@@ -351,10 +507,84 @@ static void setpsel(struct wl_listener *
  static void setsel(struct wl_listener *listener, void *data);
  static void setup(void);
  static void spawn(const Arg *arg);
@@ -329,8 +329,6 @@
 +static int dropmenu(void);
 +static void showclient(Client *c, int animate);
 +static void applyframe(Client *c);
-+static void clienthide(Client *c, int hide);
-+static float bufalpha(struct wlr_scene_buffer *b);
 +static void animdrop(Client *c);
 +static int drawnheight(Client *c);
 +static int clientlayer(Client *c);
@@ -340,28 +338,17 @@
 +static void framelayout(int w, int h, int o, struct wlr_box r[7]);
 +static void ghostscroll(Client *c, double f);
 +static double ghostopen(Ghost *g);
-+static int dissolveok(void);
-+static int dissolvebegin(Dissolve *d, struct wlr_scene_tree *parent, int w, int h);
-+static struct wlr_render_pass *dissolvepass(Dissolve *d);
-+static void dissolvepart(struct wlr_render_pass *pass, struct wlr_scene_node *node, int x, int y,
-+		const float color[4]);
-+static void dissolveshow(Dissolve *d, struct wlr_render_pass *pass, int sx, int sy, int cell,
-+		double shown);
-+static void dissolveend(Dissolve *d);
-+static int moncell(Monitor *m);
++static void rodsend(Rods *d);
++static double de(double p);
++static double unrollopen(Client *c);
 +static int animok(Client *c);
-+static void animstart(Client *c, int kind, int dir);
++static void animstart(Client *c, int kind, int x0);
 +static void animstop(Client *c);
-+static double spring(double p, double w, double z);
-+static double smooth(double q);
-+static void scrollrods(Dissolve *d, struct wlr_scene_tree *parent, int x, int y, int w, int h, double f, double a);
-+#define SLIDE_W 8.0
++static void scrollrods(Rods *d, struct wlr_scene_tree *parent, int x, int y, int w, int h, double f, double a);
 +static int tagdx(Client *c);
++static int tagleaving(Client *c);
 +static void animframe(Monitor *m, double now, int held);
-+static double scrollopen(double p);
-+static double scrollshut(double t);
 +static double nowms(void);
-+static void ghostclient(Client *c);
 +static void monkeep(Monitor *m);
 +static void monpower(Monitor *m, int on);
 +static int monwhole(Monitor *m);
@@ -372,13 +359,11 @@
 +static void framelogflip(void);
 +static long long nowus(void);
 +static void ghostapply(Ghost *g, double t);
-+static void ghosttree(Monitor *m, struct wlr_scene_tree *tree, struct wlr_scene_tree *parent,
-+		unsigned int ms, double from);
 +static void ghostrollup(Monitor *m, struct wlr_scene_tree *tree, struct wlr_scene_tree *parent,
-+		unsigned int ms, double f, int mounted);
++		unsigned int ms, double f, int kind);
 +static const LayerAnim *layeranim(const char *namespace);
 +static int layerok(LayerSurface *l);
-+static void layerdissolve(LayerSurface *l, double p);
++static void layerroll(LayerSurface *l, double p);
 +static void layerstop(LayerSurface *l);
 +static void layermount(LayerSurface *l);
 +static void ghostfree(Ghost *g);
@@ -407,7 +392,7 @@
  static void togglefloating(const Arg *arg);
  static void togglefullscreen(const Arg *arg);
  static void toggletag(const Arg *arg);
-@@ -368,6 +614,7 @@ static void urgent(struct wl_listener *l
+@@ -368,6 +598,7 @@ static void urgent(struct wl_listener *l
  static void view(const Arg *arg);
  static void virtualkeyboard(struct wl_listener *listener, void *data);
  static void virtualpointer(struct wl_listener *listener, void *data);
@@ -415,7 +400,7 @@
  static Monitor *xytomon(double x, double y);
  static void xytonode(double x, double y, struct wlr_surface **psurface,
  		Client **pc, LayerSurface **pl, double *nx, double *ny);
-@@ -375,11 +622,38 @@ static void zoom(const Arg *arg);
+@@ -375,11 +606,36 @@ static void zoom(const Arg *arg);
  
  /* variables */
  static pid_t child_pid = -1;
@@ -439,11 +424,9 @@
 +static const int tileminw = 600, tileminh = 336;
 +static struct wl_event_source *status_retry; /* printstatus again, when the bar's pipe was full */
 +static struct wl_list ghosts;              /* Ghost.link: closed windows dissolving away */
-+static GLuint punchprog;                   /* the dissolve's shader (punchinit) and its inputs */
-+static GLint punchpos, punchorigin, punchshown, punchcell;
-+static GLuint washprog;                    /* the wash's (washinit) and its inputs */
-+static GLint washpos, washnoiseu, washgridu, washcellu, washpu, washrimu, washinku;
-+static float washink[3] = { 0.067f, 0.075f, 0.078f };   /* its ink: dwl.colors' "ink" */
++static GLuint washprog;                    /* the circle's shader (washinit) and its inputs */
++static GLint washpos, washcentreu, washru, washrimu, washinku;
++static float washink[3] = { 0.067f, 0.075f, 0.078f };   /* the rods' ink row: dwl.colors' "ink" */
 +static float lacquer[4] = { 0.51f, 0.14f, 0.12f, 1.0f };  /* the rail's and the rod's: dwl.colors' "lacquer" */
 +static double refreshhold;        /* refresh(): until then a bar gone does not widen the windows' area */
 +static int cursorhidden;                   /* the pointer hidden while keys are typed (cursorhide) */
@@ -454,7 +437,7 @@
  static struct wlr_backend *backend;
  static struct wlr_scene *scene;
  static struct wlr_scene_tree *layers[NUM_LAYERS];
-@@ -388,6 +662,16 @@ static struct wlr_scene_tree *drag_icon;
+@@ -388,6 +644,16 @@ static struct wlr_scene_tree *drag_icon;
  static const int layermap[] = { LyrBg, LyrBottom, LyrTop, LyrOverlay };
  static struct wlr_renderer *drw;
  static struct wlr_allocator *alloc;
@@ -471,7 +454,7 @@
  static struct wlr_compositor *compositor;
  static struct wlr_session *session;
  
-@@ -416,11 +700,15 @@ static struct wlr_xcursor_manager *curso
+@@ -416,11 +682,15 @@ static struct wlr_xcursor_manager *curso
  
  static struct wlr_scene_rect *root_bg;
  static struct wlr_session_lock_manager_v1 *session_lock_mgr;
@@ -487,7 +470,7 @@
  static unsigned int cursor_mode;
  static Client *grabc;
  static int grabcx, grabcy; /* client-relative */
-@@ -431,6 +719,55 @@ static struct wl_list mons;
+@@ -431,6 +701,55 @@ static struct wl_list mons;
  static Monitor *selmon;
  static int consumed[KEY_MAX + 1];
  
@@ -543,7 +526,7 @@
  /* global event handlers */
  static struct wl_listener cursor_axis = {.notify = axisnotify};
  static struct wl_listener cursor_button = {.notify = buttonpress};
-@@ -453,6 +790,8 @@ static struct wl_listener output_mgr_app
+@@ -453,6 +772,8 @@ static struct wl_listener output_mgr_app
  static struct wl_listener output_mgr_test = {.notify = outputmgrtest};
  static struct wl_listener output_power_mgr_set_mode = {.notify = powermgrsetmode};
  static struct wl_listener request_activate = {.notify = urgent};
@@ -552,7 +535,7 @@
  static struct wl_listener request_cursor = {.notify = setcursor};
  static struct wl_listener request_set_psel = {.notify = setpsel};
  static struct wl_listener request_set_sel = {.notify = setsel};
-@@ -464,6 +803,7 @@ static struct wl_listener new_foreign_to
+@@ -464,6 +785,7 @@ static struct wl_listener new_foreign_to
  
  #ifdef XWAYLAND
  static void activatex11(struct wl_listener *listener, void *data);
@@ -560,7 +543,7 @@
  static void associatex11(struct wl_listener *listener, void *data);
  static void configurex11(struct wl_listener *listener, void *data);
  static void createnotifyx11(struct wl_listener *listener, void *data);
-@@ -492,7 +832,11 @@ applybounds(Client *c, struct wlr_box *b
+@@ -492,7 +814,11 @@ applybounds(Client *c, struct wlr_box *b
  	c->geom.width = MAX(1 + 2 * (int)c->bw, c->geom.width);
  	c->geom.height = MAX(1 + 2 * (int)c->bw, c->geom.height);
  
@@ -573,7 +556,7 @@
  		struct wlr_box min = {0}, max = {0};
  		client_get_size_hints(c, &max, &min);
  		c->geom.width = MAX(min.width + 2 * (int)c->bw, c->geom.width);
-@@ -529,8 +873,10 @@ applyrules(Client *c)
+@@ -529,8 +855,10 @@ applyrules(Client *c)
  	title = client_get_title(c);
  
  	for (r = rules; r < END(rules); r++) {
@@ -586,7 +569,7 @@
  			c->isfloating = r->isfloating;
  			newtags |= r->tags;
  			i = 0;
-@@ -542,6 +888,20 @@ applyrules(Client *c)
+@@ -542,6 +870,20 @@ applyrules(Client *c)
  	}
  
  	c->isfloating |= client_is_float_type(c);
@@ -607,13 +590,13 @@
  	setmon(c, mon, newtags);
  }
  
-@@ -555,10 +915,19 @@ arrange(Monitor *m)
+@@ -555,10 +897,19 @@ arrange(Monitor *m)
  
  	wl_list_for_each(c, &clients, link) {
  		if (c->mon == m) {
 -			wlr_scene_node_set_enabled(&c->scene->node, VISIBLEON(c, m));
 +			wlr_scene_node_set_enabled(&c->scene->node, (VISIBLEON(c, m) && !c->awaitmap)
-+					|| c->anim == AnimOut);
++					|| tagleaving(c));
  			client_set_suspended(c, !VISIBLEON(c, m)
  					&& (!c->image_capture_source
  					|| wl_list_empty(&c->image_capture_source->resources)));
@@ -628,7 +611,7 @@
  		}
  	}
  
-@@ -570,7 +939,8 @@ arrange(Monitor *m)
+@@ -570,7 +921,8 @@ arrange(Monitor *m)
  	/* We move all clients (except fullscreen and unmanaged) to LyrTile while
  	 * in floating layout to avoid "real" floating clients be always on top */
  	wl_list_for_each(c, &clients, link) {
@@ -638,7 +621,7 @@
  			continue;
  
  		wlr_scene_node_reparent(&c->scene->node,
-@@ -585,6 +955,7 @@ arrange(Monitor *m)
+@@ -585,6 +937,7 @@ arrange(Monitor *m)
  		m->lt[m->sellt]->arrange(m);
  	motionnotify(0, NULL, 0, 0, 0, 0);
  	checkidleinhibitor(NULL);
@@ -646,7 +629,7 @@
  }
  
  void
-@@ -624,7 +995,8 @@ arrangelayers(Monitor *m)
+@@ -624,7 +977,8 @@ arrangelayers(Monitor *m)
  	for (i = 3; i >= 0; i--)
  		arrangelayer(m, &m->layers[i], &usable_area, 1);
  
@@ -656,7 +639,7 @@
  		m->w = usable_area;
  		arrange(m);
  	}
-@@ -637,10 +1009,15 @@ arrangelayers(Monitor *m)
+@@ -637,10 +991,15 @@ arrangelayers(Monitor *m)
  	 * exclusive access to the keyboard, if such a layer exists */
  	for (i = 0; i < (int)LENGTH(layers_above_shell); i++) {
  		wl_list_for_each_reverse(l, &m->layers[layers_above_shell[i]], link) {
@@ -673,7 +656,7 @@
  			/* Deactivate the focused client. */
  			focusclient(NULL, 0);
  			exclusive_focus = l;
-@@ -662,6 +1039,8 @@ axisnotify(struct wl_listener *listener,
+@@ -662,6 +1021,8 @@ axisnotify(struct wl_listener *listener,
  	uint32_t mods;
  
  	wlr_idle_notifier_v1_notify_activity(idle_notifier, seat);
@@ -682,7 +665,7 @@
  
  	if (event->orientation == WL_POINTER_AXIS_VERTICAL_SCROLL)
  		adir = event->delta > 0 ? AxisDown : AxisUp;
-@@ -693,6 +1072,10 @@ buttonpress(struct wl_listener *listener
+@@ -693,6 +1054,10 @@ buttonpress(struct wl_listener *listener
  	const Button *b;
  
  	wlr_idle_notifier_v1_notify_activity(idle_notifier, seat);
@@ -693,7 +676,7 @@
  
  	switch (event->state) {
  	case WL_POINTER_BUTTON_STATE_PRESSED:
-@@ -704,6 +1087,20 @@ buttonpress(struct wl_listener *listener
+@@ -704,6 +1069,20 @@ buttonpress(struct wl_listener *listener
  		/* Change focus if the button was _pressed_ over a client
  		   or a layer surface with on-demand keyboard interactivity */
  		xytonode(cursor->x, cursor->y, NULL, &c, &l, NULL, NULL);
@@ -714,7 +697,7 @@
  		if (c && (!client_is_unmanaged(c) || client_wants_focus(c))) {
  			focusclient(c, 1);
  		} else if (l && l->layer_surface->current.keyboard_interactive) {
-@@ -741,6 +1138,10 @@ buttonpress(struct wl_listener *listener
+@@ -741,6 +1120,10 @@ buttonpress(struct wl_listener *listener
  	 * pointer focus that a button press has occurred */
  	wlr_seat_pointer_notify_button(seat,
  			event->time_msec, event->button, event->state);
@@ -725,7 +708,7 @@
  }
  
  void
-@@ -748,12 +1149,20 @@ capturerequest(struct wl_listener *liste
+@@ -748,12 +1131,20 @@ capturerequest(struct wl_listener *liste
  {
  	struct wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request *request = data;
  	Client *view = request->toplevel_handle->data;
@@ -746,7 +729,7 @@
  	}
  
  	wlr_ext_foreign_toplevel_image_capture_source_manager_v1_request_accept(
-@@ -789,7 +1198,22 @@ checkidleinhibitor(struct wlr_surface *e
+@@ -789,7 +1180,22 @@ checkidleinhibitor(struct wlr_surface *e
  void
  cleanup(void)
  {
@@ -769,7 +752,7 @@
  #ifdef XWAYLAND
  	wlr_xwayland_destroy(xwayland);
  	xwayland = NULL;
-@@ -821,8 +1245,11 @@ cleanupmon(struct wl_listener *listener,
+@@ -821,8 +1227,11 @@ cleanupmon(struct wl_listener *listener,
  {
  	Monitor *m = wl_container_of(listener, m, destroy);
  	LayerSurface *l, *tmp;
@@ -781,7 +764,7 @@
  	/* m->layers[i] are intentionally not unlinked */
  	for (i = 0; i < LENGTH(m->layers); i++) {
  		wl_list_for_each_safe(l, tmp, &m->layers[i], link)
-@@ -831,8 +1258,11 @@ cleanupmon(struct wl_listener *listener,
+@@ -831,8 +1240,11 @@ cleanupmon(struct wl_listener *listener,
  
  	wl_list_remove(&m->destroy.link);
  	wl_list_remove(&m->frame.link);
@@ -793,7 +776,7 @@
  	if (m->lock_surface)
  		destroylocksurface(&m->destroy_lock_surface, NULL);
  	m->wlr_output->data = NULL;
-@@ -840,6 +1270,12 @@ cleanupmon(struct wl_listener *listener,
+@@ -840,6 +1252,12 @@ cleanupmon(struct wl_listener *listener,
  	wlr_scene_output_destroy(m->scene_output);
  
  	closemon(m);
@@ -806,7 +789,7 @@
  	wlr_scene_node_destroy(&m->fullscreen_bg->node);
  	free(m);
  }
-@@ -877,8 +1313,12 @@ cleanuplisteners(void)
+@@ -877,8 +1295,12 @@ cleanuplisteners(void)
  	wl_list_remove(&new_session_lock.link);
  	wl_list_remove(&new_foreign_toplevel_capture_request.link);
  #ifdef XWAYLAND
@@ -821,7 +804,7 @@
  #endif
  }
  
-@@ -900,6 +1340,7 @@ closemon(Monitor *m)
+@@ -900,6 +1322,7 @@ closemon(Monitor *m)
  			selmon = NULL;
  	}
  
@@ -829,7 +812,7 @@
  	wl_list_for_each(c, &clients, link) {
  		if (c->isfloating && c->geom.x > m->m.width)
  			resize(c, (struct wlr_box){.x = c->geom.x - m->w.width, .y = c->geom.y,
-@@ -907,6 +1348,7 @@ closemon(Monitor *m)
+@@ -907,6 +1330,7 @@ closemon(Monitor *m)
  		if (c->mon == m)
  			setmon(c, selmon, c->tags);
  	}
@@ -837,7 +820,7 @@
  	focusclient(focustop(selmon), 1);
  	printstatus();
  }
-@@ -916,7 +1358,8 @@ commitlayersurfacenotify(struct wl_liste
+@@ -916,7 +1340,8 @@ commitlayersurfacenotify(struct wl_liste
  {
  	LayerSurface *l = wl_container_of(listener, l, surface_commit);
  	struct wlr_layer_surface_v1 *layer_surface = l->layer_surface;
@@ -847,7 +830,7 @@
  	struct wlr_layer_surface_v1_state old_state;
  
  	if (l->layer_surface->initial_commit) {
-@@ -935,9 +1378,28 @@ commitlayersurfacenotify(struct wl_liste
+@@ -935,9 +1360,28 @@ commitlayersurfacenotify(struct wl_liste
  			&& layer_surface->current.keyboard_interactive !=
  				ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE)
  		exclusive_focus = NULL;
@@ -866,7 +849,7 @@
  
  	if (layer_surface->current.committed == 0 && l->mapped == layer_surface->surface->mapped)
  		return;
-+	/* (shown: it dissolves in, from the next frame — its picture reaches the scene after this
++	/* (shown: it unrolls, from the next frame — its picture reaches the scene after this
 +	 * listener; hidden before that frame is drawn) */
 +	if (!l->mapped && layer_surface->surface->mapped && l->la && l->la->in_ms && layerok(l)) {
 +		l->animin = 1;
@@ -876,7 +859,7 @@
  	l->mapped = layer_surface->surface->mapped;
  
  	if (scene_layer != l->scene->node.parent) {
-@@ -949,6 +1411,13 @@ commitlayersurfacenotify(struct wl_liste
+@@ -949,6 +1393,13 @@ commitlayersurfacenotify(struct wl_liste
  	}
  
  	arrangelayers(l->mon);
@@ -890,7 +873,7 @@
  }
  
  void
-@@ -981,6 +1450,18 @@ commitnotify(struct wl_listener *listene
+@@ -981,6 +1432,18 @@ commitnotify(struct wl_listener *listene
  	}
  
  	resize(c, c->geom, (c->isfloating && !c->isfullscreen));
@@ -909,7 +892,7 @@
  }
  
  void
-@@ -1043,6 +1524,41 @@ createkeyboard(struct wlr_keyboard *keyb
+@@ -1043,6 +1506,41 @@ createkeyboard(struct wlr_keyboard *keyb
  
  	/* Add the new keyboard to the group */
  	wlr_keyboard_group_add_keyboard(kb_group->wlr_group, keyboard);
@@ -951,7 +934,7 @@
  }
  
  KeyboardGroup *
-@@ -1082,6 +1598,291 @@ createkeyboardgroup(void)
+@@ -1082,6 +1580,291 @@ createkeyboardgroup(void)
  	return group;
  }
  
@@ -1243,7 +1226,7 @@
  void
  createlayersurface(struct wl_listener *listener, void *data)
  {
-@@ -1098,6 +1899,9 @@ createlayersurface(struct wl_listener *l
+@@ -1098,6 +1881,9 @@ createlayersurface(struct wl_listener *l
  
  	l = layer_surface->data = ecalloc(1, sizeof(*l));
  	l->type = LayerShell;
@@ -1253,7 +1236,7 @@
  	LISTEN(&surface->events.commit, &l->surface_commit, commitlayersurfacenotify);
  	LISTEN(&surface->events.unmap, &l->unmap, unmaplayersurfacenotify);
  	LISTEN(&layer_surface->events.destroy, &l->destroy, destroylayersurfacenotify);
-@@ -1129,7 +1933,7 @@ createlocksurface(struct wl_listener *li
+@@ -1129,7 +1915,7 @@ createlocksurface(struct wl_listener *li
  
  	LISTEN(&lock_surface->events.destroy, &m->destroy_lock_surface, destroylocksurface);
  
@@ -1262,7 +1245,7 @@
  		client_notify_enter(lock_surface->surface, wlr_seat_get_keyboard(seat));
  }
  
-@@ -1142,6 +1946,8 @@ createmon(struct wl_listener *listener,
+@@ -1142,6 +1928,8 @@ createmon(struct wl_listener *listener,
  	const MonitorRule *r;
  	size_t i;
  	struct wlr_output_state state;
@@ -1271,7 +1254,7 @@
  	Monitor *m;
  
  	if (!wlr_output_init_render(wlr_output, alloc, drw))
-@@ -1149,6 +1955,8 @@ createmon(struct wl_listener *listener,
+@@ -1149,6 +1937,8 @@ createmon(struct wl_listener *listener,
  
  	m = wlr_output->data = ecalloc(1, sizeof(*m));
  	m->wlr_output = wlr_output;
@@ -1280,7 +1263,7 @@
  
  	for (i = 0; i < LENGTH(m->layers); i++)
  		wl_list_init(&m->layers[i]);
-@@ -1171,23 +1979,58 @@ createmon(struct wl_listener *listener,
+@@ -1171,23 +1961,58 @@ createmon(struct wl_listener *listener,
  		}
  	}
  
@@ -1345,7 +1328,7 @@
  
  	/* The xdg-protocol specifies:
  	 *
-@@ -1208,10 +2051,21 @@ createmon(struct wl_listener *listener,
+@@ -1208,10 +2033,21 @@ createmon(struct wl_listener *listener,
  	 * output (such as DPI, scale factor, manufacturer, etc).
  	 */
  	m->scene_output = wlr_scene_output_create(scene, wlr_output);
@@ -1368,26 +1351,26 @@
  }
  
  void
-@@ -1370,6 +2224,8 @@ destroylayersurfacenotify(struct wl_list
+@@ -1370,6 +2206,8 @@ destroylayersurfacenotify(struct wl_list
  {
  	LayerSurface *l = wl_container_of(listener, l, destroy);
  
-+	dissolveend(&l->dis);
-+	dissolveend(&l->mount);
++	layerstop(l);
++	rodsend(&l->mount);
  	wl_list_remove(&l->link);
  	wl_list_remove(&l->destroy.link);
  	wl_list_remove(&l->unmap.link);
-@@ -1386,10 +2242,17 @@ destroylock(SessionLock *lock, int unloc
+@@ -1386,10 +2224,17 @@ destroylock(SessionLock *lock, int unloc
  	if ((locked = !unlock))
  		goto destroy;
  
 +	/* the lock screen rolls up off the desktop, a hanging scroll (a ghost of its picture, over it all) */
-+	if (animations && dissolveok()) {
++	if (animations) {
 +		Monitor *m;
 +		wl_list_for_each(m, &mons, link)
 +			if (m->lock_surface && m->lock_surface->surface->data && m->wlr_output->enabled)
 +				ghostrollup(m, m->lock_surface->surface->data, layers[LyrBlock],
-+						anim_unlock_ms, 1.0, 2);
++						anim_unlock_ms, 1.0, 3);
 +	}
  	wlr_scene_node_set_enabled(&locked_bg->node, 0);
  
@@ -1396,7 +1379,7 @@
  
  destroy:
  	wl_list_remove(&lock->new_surface.link);
-@@ -1399,6 +2262,12 @@ destroy:
+@@ -1399,6 +2244,12 @@ destroy:
  	wlr_scene_node_destroy(&lock->scene->node);
  	cur_lock = NULL;
  	free(lock);
@@ -1409,7 +1392,7 @@
  }
  
  void
-@@ -1434,6 +2303,7 @@ destroynotify(struct wl_listener *listen
+@@ -1434,6 +2285,7 @@ destroynotify(struct wl_listener *listen
  #ifdef XWAYLAND
  	if (c->type != XDGShell) {
  		wl_list_remove(&c->activate.link);
@@ -1417,7 +1400,7 @@
  		wl_list_remove(&c->associate.link);
  		wl_list_remove(&c->configure.link);
  		wl_list_remove(&c->dissociate.link);
-@@ -1484,6 +2354,11 @@ destroykeyboardgroup(struct wl_listener
+@@ -1484,6 +2336,11 @@ destroykeyboardgroup(struct wl_listener
  	wl_list_remove(&group->modifiers.link);
  	wl_list_remove(&group->destroy.link);
  	wlr_keyboard_group_destroy(group->wlr_group);
@@ -1429,7 +1412,7 @@
  	free(group);
  }
  
-@@ -1491,6 +2366,8 @@ Monitor *
+@@ -1491,6 +2348,8 @@ Monitor *
  dirtomon(enum wlr_direction dir)
  {
  	struct wlr_output *next;
@@ -1438,7 +1421,7 @@
  	if (!wlr_output_layout_get(output_layout, selmon->wlr_output))
  		return selmon;
  	if ((next = wlr_output_layout_adjacent_output(output_layout,
-@@ -1507,17 +2384,42 @@ dirtomon(enum wlr_direction dir)
+@@ -1507,17 +2366,42 @@ dirtomon(enum wlr_direction dir)
  void
  focusclient(Client *c, int lift)
  {
@@ -1485,7 +1468,7 @@
  
  	if (c && client_surface(c) == old)
  		return;
-@@ -1540,8 +2442,15 @@ focusclient(Client *c, int lift)
+@@ -1540,8 +2424,15 @@ focusclient(Client *c, int lift)
  
  		/* Don't change border color if there is an exclusive focus or we are
  		 * handling a drag operation */
@@ -1502,7 +1485,7 @@
  	}
  
  	/* If an overlay is focused, don't focus or activate the client,
-@@ -1590,6 +2499,8 @@ void
+@@ -1590,6 +2481,8 @@ void
  focusmon(const Arg *arg)
  {
  	int i = 0, nmons = wl_list_length(&mons);
@@ -1511,7 +1494,7 @@
  	if (nmons) {
  		do /* don't switch to disabled mons */
  			selmon = dirtomon(arg->i);
-@@ -1630,12 +2541,19 @@ focusstack(const Arg *arg)
+@@ -1630,12 +2523,19 @@ focusstack(const Arg *arg)
  Client *
  focustop(Monitor *m)
  {
@@ -1534,14 +1517,14 @@
  }
  
  void
-@@ -1651,6 +2569,23 @@ gpureset(struct wl_listener *listener, v
+@@ -1651,6 +2551,23 @@ gpureset(struct wl_listener *listener, v
  	struct wlr_renderer *old_drw = drw;
  	struct wlr_allocator *old_alloc = alloc;
  	struct Monitor *m;
 +	Client *c;
 +	Ghost *g, *gtmp;
-+	/* (the dissolves under way end with the renderer and allocator they drew with; the
-+	 * punch's program went with its context) */
++	/* (the moves under way end with the renderer and allocator they drew with; the circle's
++	 * program went with its context) */
 +	LayerSurface *l;
 +	size_t i;
 +	wl_list_for_each(c, &clients, link)
@@ -1554,11 +1537,11 @@
 +	wl_list_for_each_safe(g, gtmp, &ghosts, link)
 +		ghostfree(g);
 +	washdrop();
-+	punchprog = washprog = 0;
++	washprog = 0;
  	if (!(drw = wlr_renderer_autocreate(backend)))
  		die("couldn't recreate renderer");
  
-@@ -1677,15 +2612,11 @@ handlesig(int signo)
+@@ -1677,15 +2594,11 @@ handlesig(int signo)
  		while (waitpid(-1, NULL, WNOHANG) > 0);
  	else if (signo == SIGINT || signo == SIGTERM)
  		quit(NULL);
@@ -1579,7 +1562,7 @@
  }
  
  void
-@@ -1729,7 +2660,10 @@ keybinding(uint32_t mods, xkb_keysym_t s
+@@ -1729,7 +2642,10 @@ keybinding(uint32_t mods, xkb_keysym_t s
  	const Key *k;
  	for (k = keys; k < END(keys); k++) {
  		if (CLEANMASK(mods) == CLEANMASK(k->mod) && sym == k->keysym && k->func)
@@ -1591,7 +1574,7 @@
  	}
  	return NULL;
  }
-@@ -1744,8 +2678,8 @@ keypress(struct wl_listener *listener, v
+@@ -1744,8 +2660,8 @@ keypress(struct wl_listener *listener, v
  	/* Translate libinput keycode -> xkbcommon */
  	uint32_t keycode = event->keycode + 8;
  	struct wlr_keyboard *kb = &group->wlr_group->keyboard;
@@ -1602,7 +1585,7 @@
  
  	// Get the keysyms for level 0 (normal) and level 1 (shifted)
  	// Only one keysym for each level:
-@@ -1755,22 +2689,33 @@ keypress(struct wl_listener *listener, v
+@@ -1755,22 +2671,33 @@ keypress(struct wl_listener *listener, v
  	group->mods = wlr_keyboard_get_modifiers(&group->wlr_group->keyboard);
  
  	wlr_idle_notifier_v1_notify_activity(idle_notifier, seat);
@@ -1641,7 +1624,7 @@
  		wl_event_source_timer_update(group->key_repeat_source,
  				group->wlr_group->keyboard.repeat_info.delay);
  	else
-@@ -1797,6 +2742,21 @@ keypressmod(struct wl_listener *listener
+@@ -1797,6 +2724,21 @@ keypressmod(struct wl_listener *listener
  	 * pressed. We simply communicate this to the client. */
  	KeyboardGroup *group = wl_container_of(listener, group, modifiers);
  
@@ -1663,7 +1646,7 @@
  	if (input_method_keyboard_grab_forward_modifiers(group))
  		return;
  
-@@ -1830,8 +2790,13 @@ keyrepeat(void *data)
+@@ -1830,8 +2772,13 @@ keyrepeat(void *data)
  void
  killclient(const Arg *arg)
  {
@@ -1678,7 +1661,7 @@
  		client_send_close(sel);
  }
  
-@@ -1840,6 +2805,7 @@ locksession(struct wl_listener *listener
+@@ -1840,6 +2787,7 @@ locksession(struct wl_listener *listener
  {
  	struct wlr_session_lock_v1 *session_lock = data;
  	SessionLock *lock;
@@ -1686,14 +1669,14 @@
  	wlr_scene_node_set_enabled(&locked_bg->node, 1);
  	if (cur_lock) {
  		wlr_session_lock_v1_destroy(session_lock);
-@@ -1847,16 +2813,29 @@ locksession(struct wl_listener *listener
+@@ -1847,16 +2795,29 @@ locksession(struct wl_listener *listener
  	}
  	lock = session_lock->data = ecalloc(1, sizeof(*lock));
  	focusclient(NULL, 0);
 +	/* (a desktop being locked: the scroll comes down over it; one locked already — its lock screen
 +	 * gone and started again — is never shown again) */
 +	wl_list_for_each(m, &mons, link)
-+		m->lockroll = !locked && animations && dissolveok() && !saverup(m);   /* (nor under the saver) */
++		m->lockroll = !locked && animations && !saverup(m);   /* (nor under the saver) */
  
  	lock->scene = wlr_scene_tree_create(layers[LyrBlock]);
  	cur_lock = lock->lock = session_lock;
@@ -1716,7 +1699,7 @@
  }
  
  void
-@@ -1889,26 +2868,46 @@ mapnotify(struct wl_listener *listener,
+@@ -1889,26 +2850,46 @@ mapnotify(struct wl_listener *listener,
  		/* Unmanaged clients always are floating */
  		wlr_scene_node_reparent(&c->scene->node, layers[LyrUnmanaged]);
  		wlr_scene_node_set_position(&c->scene->node, c->geom.x, c->geom.y);
@@ -1768,7 +1751,7 @@
  
  	c->foreign_toplevel_handle = wlr_ext_foreign_toplevel_handle_v1_create(
  			foreign_toplevel_list, &foreign_toplevel_state);
-@@ -1932,12 +2931,45 @@ mapnotify(struct wl_listener *listener,
+@@ -1932,12 +2913,45 @@ mapnotify(struct wl_listener *listener,
  	} else {
  		applyrules(c);
  	}
@@ -1815,7 +1798,7 @@
  			setfullscreen(w, 0);
  	}
  }
-@@ -1961,24 +2993,6 @@ maximizenotify(struct wl_listener *liste
+@@ -1961,24 +2975,6 @@ maximizenotify(struct wl_listener *liste
  }
  
  void
@@ -1840,7 +1823,7 @@
  motionabsolute(struct wl_listener *listener, void *data)
  {
  	/* This event is forwarded by the cursor when a pointer emits an _absolute_
-@@ -1998,28 +3012,39 @@ motionabsolute(struct wl_listener *liste
+@@ -1998,28 +2994,39 @@ motionabsolute(struct wl_listener *liste
  	motionnotify(event->time_msec, &event->pointer->base, dx, dy, dx, dy);
  }
  
@@ -1892,7 +1875,7 @@
  
  	/* time is 0 in internal calls meant to restore pointer focus. */
  	if (time) {
-@@ -2048,12 +3073,21 @@ motionnotify(uint32_t time, struct wlr_i
+@@ -2048,12 +3055,21 @@ motionnotify(uint32_t time, struct wlr_i
  
  		wlr_cursor_move(cursor, device, dx, dy);
  		wlr_idle_notifier_v1_notify_activity(idle_notifier, seat);
@@ -1914,7 +1897,7 @@
  	/* Update drag icon's position */
  	wlr_scene_node_set_position(&drag_icon->node, (int)round(cursor->x), (int)round(cursor->y));
  
-@@ -2062,14 +3096,16 @@ motionnotify(uint32_t time, struct wlr_i
+@@ -2062,14 +3078,16 @@ motionnotify(uint32_t time, struct wlr_i
  		/* Move the grabbed client to the new position. */
  		nx = (int)round(cursor->x) - grabcx;
  		ny = (int)round(cursor->y) - grabcy;
@@ -1939,7 +1922,7 @@
  		resize(grabc, (struct wlr_box){.x = nx, .y = ny,
  			.width = grabc->geom.width, .height = grabc->geom.height}, 1);
  		return;
-@@ -2082,7 +3118,7 @@ motionnotify(uint32_t time, struct wlr_i
+@@ -2082,7 +3100,7 @@ motionnotify(uint32_t time, struct wlr_i
  	/* If there's no client surface under the cursor, set the cursor image to a
  	 * default. This is what makes the cursor image appear when you move it
  	 * off of a client or over its border. */
@@ -1948,7 +1931,7 @@
  		wlr_cursor_set_xcursor(cursor, cursor_mgr, "default");
  
  	pointerfocus(c, l, surface, sx, sy, time);
-@@ -2165,6 +3201,17 @@ outputmgrapplyortest(struct wlr_output_c
+@@ -2165,6 +3183,17 @@ outputmgrapplyortest(struct wlr_output_c
  	if (!ok || test)
  		goto out;
  
@@ -1966,7 +1949,7 @@
  	for (i = 0; i < states_len; i++) {
  		struct wlr_swapchain *swapchain = wlr_output_swapchain_manager_get_swapchain(
  				&swapchain_manager, states[i].output);
-@@ -2184,13 +3231,18 @@ outputmgrapplyortest(struct wlr_output_c
+@@ -2184,13 +3213,18 @@ outputmgrapplyortest(struct wlr_output_c
  		/* Ensure displays previously disabled by wlr-output-power-management-v1
  		 * are properly handled*/
  		m->asleep = 0;
@@ -1988,7 +1971,7 @@
  			wlr_output_layout_add(output_layout, wlr_output,
  					config_head->state.x, config_head->state.y);
  		}
-@@ -2221,19 +3273,43 @@ outputmgrtest(struct wl_listener *listen
+@@ -2221,19 +3255,43 @@ outputmgrtest(struct wl_listener *listen
  }
  
  void
@@ -2040,7 +2023,7 @@
  
  	/* If surface is NULL, clear pointer focus */
  	if (!surface) {
-@@ -2253,6 +3329,34 @@ pointerfocus(Client *c, LayerSurface *l,
+@@ -2253,6 +3311,34 @@ pointerfocus(Client *c, LayerSurface *l,
  	wlr_seat_pointer_notify_motion(seat, time, sx, sy);
  }
  
@@ -2075,7 +2058,7 @@
  void
  printstatus(void)
  {
-@@ -2260,18 +3364,20 @@ printstatus(void)
+@@ -2260,18 +3346,20 @@ printstatus(void)
  	Client *c;
  	uint32_t occ, urg, sel;
  
@@ -2100,7 +2083,7 @@
  			printf("%s fullscreen %d\n", m->wlr_output->name, c->isfullscreen);
  			printf("%s floating %d\n", m->wlr_output->name, c->isfloating);
  			sel = c->tags;
-@@ -2287,25 +3393,329 @@ printstatus(void)
+@@ -2287,25 +3375,329 @@ printstatus(void)
  		printf("%s tags %"PRIu32" %"PRIu32" %"PRIu32" %"PRIu32"\n",
  			m->wlr_output->name, occ, m->tagset[m->seltags], sel, urg);
  		printf("%s layout %s\n", m->wlr_output->name, m->ltsymbol);
@@ -2381,7 +2364,7 @@
 +	for (k = 0; k < 4; k++)
 +		old[k] = kanagubuf[k], kanagubuf[k] = NULL;
 +	for (k = 0; alloc && drw && k < 4; k++) {
-+		struct wlr_buffer *buf = dissolvebuffer(KANAGU_N, KANAGU_N);
++		struct wlr_buffer *buf = ownbuffer(KANAGU_N, KANAGU_N);
 +		struct wlr_render_pass *pass;
 +		if (!buf)
 +			continue;
@@ -2437,7 +2420,7 @@
  	updatemons(NULL, NULL);
  }
  
-@@ -2315,6 +3725,33 @@ quit(const Arg *arg)
+@@ -2315,6 +3707,33 @@ quit(const Arg *arg)
  	wl_display_terminate(dpy);
  }
  
@@ -2471,7 +2454,7 @@
  void
  rendermon(struct wl_listener *listener, void *data)
  {
-@@ -2322,16 +3759,121 @@ rendermon(struct wl_listener *listener,
+@@ -2322,16 +3741,121 @@ rendermon(struct wl_listener *listener,
  	 * generally at the output's refresh rate (e.g. 60Hz). */
  	Monitor *m = wl_container_of(listener, m, frame);
  	struct timespec now;
@@ -2496,7 +2479,7 @@
 +			m->lockhold = 0;          /* the lock has drawn itself here */
 +			if (m->lockroll && m->lock_surface->surface->data)
 +				ghostrollup(m, m->lock_surface->surface->data, layers[LyrBlock],
-+						anim_unlock_ms, 1.0, 3);
++						anim_lock_ms, 1.0, 4);
 +			m->lockroll = 0;
 +			if (m->wholehold)
 +				FLOG("D %lld %s lock drawn\n", nowus(), m->wlr_output->name);
@@ -2594,7 +2577,7 @@
  void
  requestdecorationmode(struct wl_listener *listener, void *data)
  {
-@@ -2365,31 +3907,148 @@ void
+@@ -2365,31 +3889,124 @@ void
  resize(Client *c, struct wlr_box geo, int interact)
  {
  	struct wlr_box *bbox;
@@ -2618,7 +2601,7 @@
 +			&& (fromx != c->geom.x || fromy != c->geom.y)) {
 +		c->slidex = fromx - c->geom.x, c->slidey = fromy - c->geom.y;
 +		c->anim = AnimSlide;
-+		c->animt0 = c->animlast = nowms();
++		c->animt0 = c->animlast = 0;   /* (its clock from its first frame: animat) */
 +		c->animp = 0;
 +		wlr_output_schedule_frame(c->mon->wlr_output);
 +	}
@@ -2668,8 +2651,8 @@
 + * outside it in the gap: two rows under it (the first from a pixel in to under the right
 + * hairline, the second a pixel further right) and a column at its right from the hairline's
 + * second row down; the picture cut to the frame's inside. No frame at all for a window without
-+ * a border (fullscreen). Of both, only what the window's animation shows: the top rows of an
-+ * opening one, what is inside the window area of a sliding one */
++ * a border (fullscreen). Of both, only what the window's move shows: the top rows of an
++ * unrolling one (its foot the edge), what is inside the window area of a sliding one */
 +void
 +applyframe(Client *c)
 +{
@@ -2678,15 +2661,14 @@
 +	struct wlr_box r[7];
 +
 +	framelayout(w, h, o, r);
-+	if (c->anim == AnimUnroll)
-+		scrollrods(&c->dis, c->scene, 0, 0, w, c->geom.height, scrollopen(c->animp),
-+				1.0);
-+	/* (whole pixels: nothing is ever cut by a moving edge; the dissolve draws it meanwhile) */
-+	if ((c->anim == AnimIn || c->anim == AnimOut || c->anim == AnimOpen) && c->mon) {
++	if (c->anim == AnimUnroll && ispopup(c))   /* (a popup is a scroll: its rods) */
++		scrollrods(&c->rods, c->scene, 0, 0, w, c->geom.height, unrollopen(c), 1.0);
++	/* (whole pixels: the start plus the distance × the curve, rounded) */
++	if (c->anim == AnimTag && c->mon) {
 +		dx = tagdx(c);
 +	} else if (c->anim == AnimSlide) {
-+		dx = (int)lround(c->slidex * spring(c->animp, SLIDE_W, 1.0));
-+		dy = (int)lround(c->slidey * spring(c->animp, SLIDE_W, 1.0));
++		dx = (int)lround(c->slidex * (1.0 - de(c->animp)));
++		dy = (int)lround(c->slidey * (1.0 - de(c->animp)));
 +	}
 +	if (dx) {
 +		struct wlr_box a = { c->mon->w.x - c->geom.x - dx, c->mon->w.y - c->geom.y,
@@ -2704,8 +2686,8 @@
 +		wlr_scene_rect_set_size(c->border[j], part.width, part.height);
 +		wlr_scene_node_set_position(&c->border[j]->node, part.x, part.y);
 +	}
-+	/* (the fittings: each corner's 12 px, as much of it as the window's animation shows; none
-+	 * hidden by a dissolve (clienthide), none on a window too small for four, or without a frame) */
++	/* (the fittings: each corner's 12 px, as much of it as the window's move shows; none on a
++	 * window too small for four, or without a frame) */
 +	for (j = 0; j < 4 && c->kanagu[0]; j++) {
 +		struct wlr_box b = { j & 1 ? w - KANAGU_N : 0, j & 2 ? h - KANAGU_N : 0, KANAGU_N, KANAGU_N };
 +		int on = o && w >= 2 * KANAGU_N && h >= 2 * KANAGU_N && wlr_box_intersection(&part, &b, &vis);
@@ -2730,33 +2712,10 @@
 +	} else {
 +		wlr_scene_node_set_enabled(&c->scene_surface->node, 0);
 +	}
-+}
-+
-+/* (a window's picture at a of its own opacity: 0, or as the window has it — at what the
-+ * alpha-modifier protocol asked, if anything) */
-+static void
-+fadebuffer(struct wlr_scene_buffer *b, int sx, int sy, void *data)
-+{
-+	wlr_scene_buffer_set_opacity(b, *(float *)data * bufalpha(b));
-+}
-+
-+/* the window's own picture and frame out of sight while a dissolve shows it (clientdissolve):
-+ * its surfaces at opacity 0 — still under the pointer, still told when to draw — and its
-+ * frame's pieces off; or back as they were */
-+void
-+clienthide(Client *c, int hide)
-+{
-+	float a = hide ? 0.0f : 1.0f;
-+	int i;
-+	wlr_scene_node_for_each_buffer(&c->scene_surface->node, fadebuffer, &a);
-+	for (i = 0; i < (int)LENGTH(c->border); i++)
-+		wlr_scene_node_set_enabled(&c->border[i]->node, !hide);
-+	for (i = 0; i < 4 && c->kanagu[0]; i++)
-+		wlr_scene_node_set_enabled(&c->kanagu[i]->node, !hide && (c->kshow >> i & 1));
  }
  
  void
-@@ -2433,6 +4092,7 @@ run(char *startup_cmd)
+@@ -2433,6 +4050,7 @@ run(char *startup_cmd)
  	if (fd_set_nonblock(STDOUT_FILENO) < 0)
  		close(STDOUT_FILENO);
  
@@ -2764,7 +2723,7 @@
  	printstatus();
  
  	/* At this point the outputs are initialized, choose initial selmon based on
-@@ -2468,7 +4128,7 @@ setcursor(struct wl_listener *listener,
+@@ -2468,7 +4086,7 @@ setcursor(struct wl_listener *listener,
  	 * use the provided surface as the cursor image. It will set the
  	 * hardware cursor on the output that it's currently on and continue to
  	 * do so as the cursor moves between outputs. */
@@ -2773,7 +2732,7 @@
  		wlr_cursor_set_surface(cursor, event->surface,
  				event->hotspot_x, event->hotspot_y);
  }
-@@ -2482,7 +4142,7 @@ setcursorshape(struct wl_listener *liste
+@@ -2482,7 +4100,7 @@ setcursorshape(struct wl_listener *liste
  	/* This can be sent by any client, so we check to make sure this one
  	 * actually has pointer focus first. If so, we can tell the cursor to
  	 * use the provided cursor shape. */
@@ -2782,7 +2741,7 @@
  		wlr_cursor_set_xcursor(cursor, cursor_mgr,
  				wlr_cursor_shape_v1_name(event->shape));
  }
-@@ -2492,12 +4152,20 @@ setfloating(Client *c, int floating)
+@@ -2492,12 +4110,20 @@ setfloating(Client *c, int floating)
  {
  	Client *p = client_get_parent(c);
  	c->isfloating = floating;
@@ -2806,7 +2765,7 @@
  	arrange(c->mon);
  	printstatus();
  }
-@@ -2505,17 +4173,22 @@ setfloating(Client *c, int floating)
+@@ -2505,17 +4131,22 @@ setfloating(Client *c, int floating)
  void
  setfullscreen(Client *c, int fullscreen)
  {
@@ -2831,7 +2790,7 @@
  	} else {
  		/* restore previous size instead of arrange for floating windows since
  		 * client positions are set by the user and cannot be recalculated */
-@@ -2530,10 +4203,26 @@ setlayout(const Arg *arg)
+@@ -2530,10 +4161,26 @@ setlayout(const Arg *arg)
  {
  	if (!selmon)
  		return;
@@ -2860,7 +2819,7 @@
  	strncpy(selmon->ltsymbol, selmon->lt[selmon->sellt]->symbol, LENGTH(selmon->ltsymbol));
  	arrange(selmon);
  	printstatus();
-@@ -2550,6 +4239,16 @@ setmfact(const Arg *arg)
+@@ -2550,6 +4197,16 @@ setmfact(const Arg *arg)
  	f = arg->f < 1.0f ? arg->f + selmon->mfact : arg->f - 1.0f;
  	if (f < 0.1 || f > 0.9)
  		return;
@@ -2877,7 +2836,7 @@
  	selmon->mfact = f;
  	arrange(selmon);
  }
-@@ -2561,6 +4260,8 @@ setmon(Client *c, Monitor *m, uint32_t n
+@@ -2561,6 +4218,8 @@ setmon(Client *c, Monitor *m, uint32_t n
  
  	if (oldmon == m)
  		return;
@@ -2886,7 +2845,7 @@
  	c->mon = m;
  	c->prev = c->geom;
  
-@@ -2574,7 +4275,8 @@ setmon(Client *c, Monitor *m, uint32_t n
+@@ -2574,7 +4233,8 @@ setmon(Client *c, Monitor *m, uint32_t n
  		setfullscreen(c, c->isfullscreen); /* This will call arrange(c->mon) */
  		setfloating(c, c->isfloating);
  	}
@@ -2896,7 +2855,7 @@
  }
  
  void
-@@ -2602,9 +4304,25 @@ setsel(struct wl_listener *listener, voi
+@@ -2602,9 +4262,25 @@ setsel(struct wl_listener *listener, voi
  void
  setup(void)
  {
@@ -2923,7 +2882,7 @@
  
  	for (i = 0; i < (int)LENGTH(sig); i++)
  		sigaction(sig[i], &sa, NULL);
-@@ -2615,6 +4333,7 @@ setup(void)
+@@ -2615,6 +4291,7 @@ setup(void)
  	 * clients from the Unix socket, managing Wayland globals, and so on. */
  	dpy = wl_display_create();
  	event_loop = wl_display_get_event_loop(dpy);
@@ -2931,7 +2890,7 @@
  
  	/* The backend is a wlroots feature which abstracts the underlying input and
  	 * output hardware. The autocreate option will choose the most suitable
-@@ -2684,6 +4403,8 @@ setup(void)
+@@ -2684,6 +4361,8 @@ setup(void)
  	wlr_fractional_scale_manager_v1_create(dpy, 1);
  	wlr_presentation_create(dpy, backend, 2);
  	wlr_alpha_modifier_v1_create(dpy);
@@ -2940,7 +2899,7 @@
  
  	/* Initializes the interface used to implement urgency hints */
  	activation = wlr_xdg_activation_v1_create(dpy);
-@@ -2713,6 +4434,7 @@ setup(void)
+@@ -2713,6 +4392,7 @@ setup(void)
  	 * https://drewdevault.com/2018/07/29/Wayland-shells.html
  	 */
  	wl_list_init(&clients);
@@ -2948,7 +2907,7 @@
  	wl_list_init(&fstack);
  
  	xdg_shell = wlr_xdg_shell_create(dpy, 6);
-@@ -2728,6 +4450,9 @@ setup(void)
+@@ -2728,6 +4408,9 @@ setup(void)
  	wl_signal_add(&idle_inhibit_mgr->events.new_inhibitor, &new_idle_inhibitor);
  
  	session_lock_mgr = wlr_session_lock_manager_v1_create(dpy);
@@ -2958,7 +2917,7 @@
  	wl_signal_add(&session_lock_mgr->events.new_lock, &new_session_lock);
  	locked_bg = wlr_scene_rect_create(layers[LyrBlock], sgeom.width, sgeom.height,
  			(float [4]){0.1f, 0.1f, 0.1f, 1.0f});
-@@ -2764,6 +4489,21 @@ setup(void)
+@@ -2764,6 +4447,21 @@ setup(void)
  	 * HiDPI support). Scaled cursors will be loaded with each output. */
  	cursor_mgr = wlr_xcursor_manager_create(NULL, 24);
  	setenv("XCURSOR_SIZE", "24", 1);
@@ -2980,7 +2939,7 @@
  
  	/*
  	 * wlr_cursor *only* displays an image on screen. It does not move around
-@@ -2847,6 +4587,13 @@ spawn(const Arg *arg)
+@@ -2847,6 +4545,13 @@ spawn(const Arg *arg)
  	}
  }
  
@@ -2994,7 +2953,7 @@
  void
  startdrag(struct wl_listener *listener, void *data)
  {
-@@ -2879,38 +4626,2199 @@ tagmon(const Arg *arg)
+@@ -2879,38 +4584,1721 @@ tagmon(const Arg *arg)
  		setmon(sel, dirtomon(arg->i), 0);
  }
  
@@ -3262,7 +3221,7 @@
 +	 * its picture frozen as it was; the window itself, its keys and its pointer gone at once.
 +	 * Unlocked and on screen; else it goes at once */
 +	shown = c->scene->node.enabled && VISIBLEON(c, c->mon);
-+	f = c->anim == AnimUnroll ? scrollopen(c->animp) : 1.0;
++	f = c->anim == AnimUnroll ? unrollopen(c) : 1.0;
 +	if (shown && warmanimok(c) && !c->rolling)
 +		ghostscroll(c, f);      /* (its picture as it stands: whatever it draws once away) */
 +	animdrop(c);
@@ -3281,7 +3240,7 @@
 +	struct wlr_box g;
 +	double f;
 +	if (!m)
-+		return;
+ 		return;
 +	if (c->mon != m)
 +		setmon(c, m, m->tagset[m->seltags]);
 +	c->tags = m->tagset[m->seltags];
@@ -3304,7 +3263,12 @@
 +	focusclient(c, 1);
 +	warmhook(c, "--shown");
 +}
-+
+ 
+-	if (n > m->nmaster)
+-		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
+-	else
+-		mw = m->w.width;
+-	i = my = ty = 0;
 +static long
 +warmage(void)
 +{
@@ -3330,16 +3294,14 @@
 +	 * even number of presses leaves it away); started again if it never came (3 s) */
 +	if (!strcmp(warmpend.name, name) && warmage() < 3000) {
 +		warmpend.want = !warmpend.want;
- 		return;
++		return;
 +	}
 +	snprintf(warmpend.name, sizeof(warmpend.name), "%s", name);
 +	warmpend.want = 1;
 +	clock_gettime(CLOCK_MONOTONIC, &warmpend.at);
 +	spawn(&(Arg){.v = argv});
 +}
- 
--	if (n > m->nmaster)
--		mw = m->nmaster ? (int)roundf(m->w.width * m->mfact) : 0;
++
 +static int
 +warmname(const char *s)
 +{
@@ -3420,21 +3382,23 @@
 +	if (animate && VISIBLEON(c, c->mon) && ispopup(c) && warmanimok(c))
 +		animstart(c, AnimUnroll, 0);   /* (a warm window its key started, a popup: it unrolls) */
 +	else if (animate && VISIBLEON(c, c->mon) && animok(c))
-+		animstart(c, AnimOpen, 0);     /* (its first step set before it is shown) */
++		animstart(c, AnimUnroll, 0);   /* (an app's window: its frame the edge; its first step set
++		                                * before it is shown) */
 +	wlr_scene_node_set_enabled(&c->scene->node, VISIBLEON(c, c->mon));
 +	motionnotify(0, NULL, 0, 0, 0, 0);
 +}
 +
-+/* ── animations ──────────────────────────────────────────────────────────────────────
-+ * docs/design-system.md §11. A new window and a closed one come and go in a mosaic; a workspace switch moves both workspaces on one strip (the workspace move's). A
-+ * notice, the level display and the lock dissolve: a cell wholly or not at all (dissolveshow).
-+ * Drawn at the screen's own pace — a new step for every frame the screen shows (144 a second
-+ * here), for the moment that frame will be on the glass (presentmon, rendermon), over anim_open_ms,
-+ * anim_close_ms or anim_tag_ms (config.h; animations = 0: none). Only the picture moves — focus,
-+ * the keyboard and the layout are where they end at once, the pointer and the keys reach the
-+ * window under it from the first frame.
-+ * While its monitor is held (holdmon: a window there has yet to draw its new size) an
-+ * animation waits, its clock moved on, so no part of it is lost to a frame never shown.
++/* ── the motion ──────────────────────────────────────────────────────────────────────
++ * docs/design-system.md §11 (S206): one family of five moves — the unroll and its roll-up (a window,
++ * a menu, a notice shown, put away), the slide (a workspace, tiled windows making room), the roll
++ * (the lock, the saver), the circle (a theme switch) — on two curves, de and nagare. Stepped by the
++ * screen's own refreshes (rendermon, presentmon: the frame clock, animat), every edge on a whole
++ * pixel, every moving edge an object (a rod, a window's frame, a rim); only scene nodes moved and
++ * cut, nothing composed each frame but the circle's one quad. Only the picture moves — focus, the
++ * keyboard and the layout are where they end at once, the pointer and the keys reach the window
++ * under it from the first frame (config.h; animations = 0: none).
++ * While its monitor is held (holdmon: a window there has yet to draw its new size) a move
++ * waits, its clock moved on, so no part of it is lost to a frame never shown.
 + * Never animated: a full-screen window, or any while one is full screen; a warm window; an
 + * X11 window's opening (it never says when it has drawn: shown at once), an unmanaged one;
 + * the lock */
@@ -3442,7 +3406,7 @@
 +animok(Client *c)
 +{
 +	Client *top;
-+	return animations && dissolveok() && !locked && c && c->mon && !c->isfullscreen
++	return animations && !locked && c && c->mon && !c->isfullscreen
 +			&& !iswarm(c) && !client_is_unmanaged(c)
 +			&& !((top = focustop(c->mon)) && top->isfullscreen);
 +}
@@ -3508,206 +3472,124 @@
 +		fflush(framelog);
 +}
 +
-+/* how far a scroll is open p of the way through its unrolling, t through its rolling up (omori): a
-+ * weight, falling, then two bounces, and pulled up gathering speed */
-+double
-+scrollopen(double p)
++/* ── the two curves (docs/design-system.md §11), p the share of the duration gone, 0 … 1 ── */
++
++/* de (出, coming out): the desk's — the unroll, the roll-up, the slide. It answers in the first
++ * refresh and settles softly; nothing waits for its own start */
++static double
++de(double p)
 +{
 +	p = p < 0 ? 0 : p > 1 ? 1 : p;
-+	return p < 0.52 ? (p / 0.52) * (p / 0.52)
-+			: p < 0.82 ? 1.0 - 0.09 * sin(3.14159265358979 * (p - 0.52) / 0.30)
-+			: 1.0 - 0.018 * sin(3.14159265358979 * (p - 0.82) / 0.18);
++	return 1.0 - (1.0 - p) * (1.0 - p) * (1.0 - p);
 +}
 +
-+double
-+scrollshut(double t)
-+{
-+	t = t < 0 ? 0 : t > 1 ? 1 : t;
-+	return 1.0 - t * t * t;
-+}
-+
-+/* the cells: smoothstep — gentle at both ends, so a window neither pops in nor snaps out,
-+ * yet each of the sixteen steps stays on the screen long enough to be seen (smootherstep
-+ * lingered 86 ms on the first and the last, and ran through the middle ones in a frame) */
-+double
-+cellease(double p)
++/* nagare (流れ, the stream): the whole screen's — the roll, the circle. Gentle at both ends, so a
++ * whole screen never lurches into motion or stops with a jolt */
++static double
++nagare(double p)
 +{
 +	p = p < 0 ? 0 : p > 1 ? 1 : p;
-+	return p * p * (3 - 2 * p);
++	return p * p * p * (p * (p * 6 - 15) + 10);
 +}
 +
-+/* how long a window's animation of that kind lasts, from its start to its end (config.h) */
++/* m's refresh interval, ms: as its frames reach the glass (presentmon), else its mode's */
++static double
++monrefresh(Monitor *m)
++{
++	if (m->refresh_ms > 0)
++		return m->refresh_ms;
++	return m->wlr_output->refresh > 0 ? 1e6 / m->wlr_output->refresh : 1000.0 / 60;
++}
++
++/* the frame clock (§11): the share of a move of ms gone in the frame for the refresh `at` on m.
++ * Its start t0 is 0 until its first frame, k = 1, which sets it a refresh before that one: the
++ * k-th frame shows p = k · r / ms, a refresh missed is skipped (never waited for), and the last
++ * is exactly at rest */
++static double
++animat(Monitor *m, double *t0, double at, double ms)
++{
++	if (*t0 <= 0)
++		*t0 = at - monrefresh(m);
++	return ms > 0 ? MIN(1.0, MAX(0.0, (at - *t0) / ms)) : 1.0;
++}
++
++/* …and where a move stands now, between two frames (a move met by another): 0 before its first */
++static double
++animnow(double t0, double ms)
++{
++	return t0 <= 0 ? 0.0 : ms > 0 ? MIN(1.0, MAX(0.0, (nowms() - t0) / ms)) : 1.0;
++}
++
++/* a move's clock while its monitor is held (holdmon): moved on, so no part of it is lost to a
++ * frame never shown */
++static void
++animheld(double *t0, double *last, double now)
++{
++	if (*t0 > 0)
++		*t0 += now - *last;
++	*last = now;
++}
++
++/* how long a window's move lasts (config.h) */
 +static unsigned int
-+animlen(int kind)
++animlen(Client *c)
 +{
-+	return kind == AnimOpen ? anim_open_ms : kind == AnimUnroll ? anim_unroll_ms
-+			: kind == AnimSlide ? anim_slide_ms : anim_tag_ms;
++	return c->anim == AnimUnroll ? anim_open_ms : c->anim == AnimSlide ? anim_slide_ms : anim_tag_ms;
 +}
 +
-+/* how far a window's animation is, t ms after its start: 0 … 1 */
++/* how far an unrolling window is open, 0 … 1: from where it began (rollfrom: shown again while it
++ * rolled up) to whole */
 +static double
-+animprogress(int kind, double t)
++unrollopen(Client *c)
 +{
-+	double p = t / animlen(kind);
-+	return p < 0 ? 0 : p > 1 ? 1 : p;
++	return c->rollfrom + (1.0 - c->rollfrom) * de(c->animp);
 +}
 +
-+/* …a window on the strip, its wave's place in it */
-+static double
-+tagprogress(Client *c, double t)
-+{
-+	double p = (t - c->tagwave) / (anim_tag_ms - anim_tag_wave);
-+	return p < 0 ? 0 : p > 1 ? 1 : p;
-+}
++/* ── the workspace move (§11, the slide): the next workspace lies a screen's width beyond the one in
++ * front, a higher one on the right; every window of both moves as one body, by the same pixels in
++ * each refresh, on de over anim_tag_ms. The ground and the bar stay; a window on both stays; never
++ * with a full-screen window. A move met by another goes on from where it stands ── */
 +
-+/* ── the motion (docs/design-system.md §11; the owner, 4 Nov: "more movement, super fluid, like water,
-+ * calm, Japanese"): a spring let go — 1 at p = 0, at rest (0) by p = 1, starting at no speed, flowing,
-+ * past its rest a little if z < 1. w: how fast (radians for the whole of p); z: its damping (1: none past) */
-+static double
-+spring(double p, double w, double z)
-+{
-+	double d, k;
-+	if (p <= 0.0)
-+		return 1.0;
-+	if (p >= 1.0)
-+		return 0.0;
-+	/* (its last fraction of a pixel let go over the last tenth: no step at the end) */
-+	k = p > 0.9 ? 1.0 - (p - 0.9) * 10.0 : 1.0;
-+	if (z >= 1.0)
-+		return k * (1.0 + w * p) * exp(-w * p);
-+	d = w * sqrt(1.0 - z * z);
-+	return k * exp(-z * w * p) * (cos(d * p) + z * w / d * sin(d * p));
-+}
-+
-+/* (gentle at both ends) */
-+static double
-+smooth(double q)
-+{
-+	q = q < 0.0 ? 0.0 : q > 1.0 ? 1.0 : q;
-+	return q * q * (3.0 - 2.0 * q);
-+}
-+
-+/* ── the workspace move (heya, a dungeon's next room): both workspaces on one strip, wall to wall, at
-+ * one speed, stopping dead, in whole cells of the wallpapers, from the side the next one lies on (a
-+ * higher one from the right). The bar and the wallpaper stay; a window on both stays; never with a
-+ * full-screen window ── */
-+
-+/* the strip's length on m: the screen */
++/* the strip's move on m at p, px: one number for every window on it */
 +static int
-+stripw(Monitor *m)
++stripmove(Monitor *m, double p)
 +{
-+	return m->m.width;
++	return (int)lround(m->stripd * de(p));
 +}
 +
-+/* where a move stands at p, and its speed there (px for the whole of p) */
-+static double
-+tagat(int x0, int x1, double v, double p)
-+{
-+	return x1 + (x0 - x1) * (1.0 - p);
-+}
-+
-+static double
-+tagspeed(int x0, int x1, double v, double p)
-+{
-+	return (tagat(x0, x1, v, p + 0.005) - tagat(x0, x1, v, p - 0.005)) / 0.01;
-+}
-+
-+/* x in whole cells of the wallpapers */
-+static int
-+tagsnap(Monitor *m, double x)
-+{
-+	int cell = moncell(m);
-+	return (int)lround(x / cell) * cell;
-+}
-+
-+/* px off its place now */
++/* a window on the strip: px off its place now */
 +static int
 +tagdx(Client *c)
 +{
-+	return tagsnap(c->mon, tagat(c->tagx0, c->tagx1, c->tagv, c->animp));
++	return c->tagx0 + stripmove(c->mon, c->animp);
 +}
 +
-+/* a window's move begun from x0 to x1, at speed v, wave ms late */
-+static void
-+tagmove(Client *c, int kind, int x0, int x1, double v, double wave)
++/* a window sliding away (on the strip, not on the workspace shown) */
++static int
++tagleaving(Client *c)
 +{
-+	c->anim = kind;
-+	c->tagx0 = x0, c->tagx1 = x1;
-+	c->tagv = v;
-+	c->tagwave = wave;
-+	c->animt0 = c->animlast = nowms();
-+	c->animp = 0;
++	return c->anim == AnimTag && c->mon && !VISIBLEON(c, c->mon);
 +}
 +
-+/* its place in the wave of a move in direction dir: half the wave for the windows leaving, then the
-+ * other half for those coming, each half from the way out on */
-+static double
-+tagwave(Client *c, int dir, int in)
++/* a move in direction dir begins on m: the workspace in front stands where the strip has it now (0
++ * at rest), the next one a screen's width beyond, and all of it moves until that one is on its place.
++ * Returns the strip's move so far (each window on it goes on from there) */
++static int
++stripstart(Monitor *m, int dir)
 +{
-+	double n = (c->geom.x + c->geom.width / 2.0 - c->mon->m.x) / c->mon->m.width;
-+	n = n < 0 ? 0 : n > 1 ? 1 : n;
-+	return anim_tag_wave * 0.5 * (in + (dir > 0 ? n : 1.0 - n));
-+}
-+
-+/* a move in direction dir begins on m: all of the strip is one body. The workspace in front (was) stands at X,
-+ * moving at V (a switch during a move; at rest both 0), the farthest of its windows on the way the next one
-+ * lies (the wave leaves some behind the strip's clock); the next one lies a strip's length beyond it, and all
-+ * of it, whatever is on it, moves at the same speed until that one is on its place */
-+static void
-+stripstart(Monitor *m, int dir, uint32_t was)
-+{
-+	double t = nowms(), X = 0.0, V = 0.0;
-+	Client *c;
-+	int under = m->stript0 > 0.0 && t - m->stript0 < anim_tag_ms;
-+	if (under) {
-+		double p = (t - m->stript0 - m->stripwave) / (anim_tag_ms - anim_tag_wave);
-+		p = p < 0 ? 0 : p > 1 ? 1 : p;
-+		X = tagat(m->stripx0, 0, m->stripv, p);
-+		V = tagspeed(m->stripx0, 0, m->stripv, p);
-+		wl_list_for_each(c, &clients, link)
-+			if (c->mon == m && (c->tags & was) && (c->anim == AnimIn || c->anim == AnimOut)) {
-+				double x = tagat(c->tagx0, c->tagx1, c->tagv, tagprogress(c, t - c->animt0));
-+				X = dir > 0 ? MAX(X, x) : MIN(X, x);
-+			}
-+	}
-+	m->stripx0 = (int)lround(X) + dir * stripw(m);
++	int done = m->stripon ? stripmove(m, animnow(m->stript0, anim_tag_ms)) : 0;
++	int front = m->stripon ? m->stripx0 + done : 0;
++	m->stripx0 = front + dir * m->m.width;
 +	m->stripd = -m->stripx0;
-+	m->stripv = V;
-+	m->stript0 = t;
-+	m->stripwave = under ? 0.0 : anim_tag_wave * 0.5;   /* (the wave only from rest) */
++	m->stripon = 1;
++	m->stript0 = m->striplast = 0;
++	m->stripp = 0;
++	return done;
 +}
 +
-+/* ── the dissolve ─────────────────────────────────────────────────────────────────────
-+ * Whatever comes or goes — a window, a closed window's ghost, the lock — is drawn a cell at a
-+ * time: cells of the wallpapers' pixel (3 × 3 at 1920 × 1080: moncell) on the screen's own
-+ * grid, each wholly there or not, in the order of a 4 × 4 Bayer matrix (the wallpapers' own
-+ * dither, tools/build-masters.py): sixteen steps from nothing to whole. Each frame the picture
-+ * is composed into a buffer of its own by wlroots' render pass, as the scene would draw it
-+ * (dissolvepart), the cells not there yet cleared by one quad of a small shader inside the
-+ * same pass (dissolveshow), and the scene shows that buffer in the thing's place — the thing
-+ * itself kept where it is, out of sight (clienthide). One small pass and one quad a frame.
-+ * GLES 2 only (the renderer here): with another, nothing is animated */
-+int
-+dissolveok(void)
-+{
-+	return drw && wlr_renderer_is_gles2(drw);
-+}
-+
-+/* the cell on m: the wallpapers' pixel — the smallest whole number that makes their 640 × 360
-+ * cover the screen (kawa-wallpaper's cover()): 3 at 1920 × 1080, 2 at 1280 × 720, 4 at 2560
-+ * × 1440, 6 at 3840 × 2160 */
-+int
-+moncell(Monitor *m)
-+{
-+	int k = 1;
-+	while (m && (640 * k < m->m.width || 360 * k < m->m.height))
-+		k++;
-+	return k;
-+}
-+
-+/* a buffer to compose w × h into */
++/* a picture of the GPU's own, w × h, to compose into (the kanagu, the circle's cover) */
 +static struct wlr_buffer *
-+dissolvebuffer(int w, int h)
++ownbuffer(int w, int h)
 +{
 +	uint64_t linear = DRM_FORMAT_MOD_LINEAR;
 +	struct wlr_drm_format fmt = { .format = DRM_FORMAT_ARGB8888, .len = 1, .capacity = 1,
@@ -3715,55 +3597,11 @@
 +	return wlr_allocator_create_buffer(alloc, w, h, &fmt);
 +}
 +
-+/* a buffer for w × h of picture, and the scene node to show it, at the top of parent (the node
-+ * kept, the buffer made anew, when it is there already: the window changed its size) */
-+int
-+dissolvebegin(Dissolve *d, struct wlr_scene_tree *parent, int w, int h)
-+{
-+	struct wlr_buffer *buf;
-+	if (w <= 0 || h <= 0 || !(buf = dissolvebuffer(w, h)))
-+		return 0;
-+	if (d->buf)
-+		wlr_buffer_drop(d->buf);
-+	d->buf = buf;
-+	if (!d->node) {
-+		if (!(d->node = wlr_scene_buffer_create(parent, NULL))) {
-+			dissolveend(d);
-+			return 0;
-+		}
-+		d->node->point_accepts_input = ghostinput;
-+	}
-+	return 1;
-+}
-+
-+/* the frame's pass into the buffer, cleared to nothing (NULL: the GPU is gone) */
-+struct wlr_render_pass *
-+dissolvepass(Dissolve *d)
-+{
-+	struct wlr_render_pass *pass = wlr_renderer_begin_buffer_pass(drw, d->buf, NULL);
-+	if (pass)
-+		wlr_render_pass_add_rect(pass, &(struct wlr_render_rect_options){
-+			.box = { 0, 0, d->buf->width, d->buf->height },
-+			.color = { 0, 0, 0, 0 }, .blend_mode = WLR_RENDER_BLEND_MODE_NONE });
-+	return pass;
-+}
-+
-+/* a picture's own opacity: what the alpha-modifier protocol asked of its surface, else whole —
-+ * never the 0 a dissolve hid it at (clienthide) */
-+static float
-+bufalpha(struct wlr_scene_buffer *b)
-+{
-+	struct wlr_scene_surface *ss = wlr_scene_surface_try_from_buffer(b);
-+	const struct wlr_alpha_modifier_surface_v1_state *st =
-+			ss ? wlr_alpha_modifier_v1_get_surface_state(ss->surface) : NULL;
-+	return st ? (float)st->multiplier : 1.0f;
-+}
-+
-+/* one piece of the picture into the pass, at x, y: a frame's piece in color (premultiplied, as
-+ * the scene's), a picture as the scene draws it — its part of the buffer, its size, its turn —
-+ * at the opacity color[0] */
-+void
-+dissolvepart(struct wlr_render_pass *pass, struct wlr_scene_node *node, int x, int y,
++/* one piece of the scene into a pass, at x, y (the circle's cover, composed once: washwalk): a rect
++ * in color (premultiplied, as the scene's), a picture as the scene draws it — its part of the buffer,
++ * its size, its turn — at the opacity color[0] */
++static void
++composepart(struct wlr_render_pass *pass, struct wlr_scene_node *node, int x, int y,
 +		const float color[4])
 +{
 +	struct wlr_scene_rect *r;
@@ -3800,7 +3638,7 @@
 +}
 +
 +static GLuint
-+punchshader(GLenum type, const char *src)
++glshader(GLenum type, const char *src)
 +{
 +	GLuint sh = glCreateShader(type);
 +	GLint ok = 0;
@@ -3818,7 +3656,7 @@
 +static GLuint
 +glprogram(const char *vs, const char *fs)
 +{
-+	GLuint v = punchshader(GL_VERTEX_SHADER, vs), f = punchshader(GL_FRAGMENT_SHADER, fs), p = 0;
++	GLuint v = glshader(GL_VERTEX_SHADER, vs), f = glshader(GL_FRAGMENT_SHADER, fs), p = 0;
 +	GLint ok = 0;
 +	if (v && f && (p = glCreateProgram())) {
 +		glAttachShader(p, v);
@@ -3837,244 +3675,56 @@
 +	return p;
 +}
 +
-+/* the punch's program, made once, in the renderer's context (current inside a pass). A cell's
-+ * rank in the 4 × 4 Bayer matrix, from its two bits a and the two above them b: 4·m(a) + m(b),
-+ * m the 2 × 2 matrix [[0 2] [3 1]] — the matrix tools/build-masters.py dithers with. (Rows
-+ * count down from the buffer's top in gl_FragCoord: wlroots draws into buffers upside down) */
-+static int
-+punchinit(void)
-+{
-+	static const char *vs =
-+		"attribute vec2 pos;\n"
-+		"void main() { gl_Position = vec4(pos, 0.0, 1.0); }\n";
-+	static const char *fs =
-+		"#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
-+		"uniform vec2 origin;\nuniform float shown;\nuniform float cell;\n"
-+		"float m(vec2 a) { return mod(2.0 * a.x + 3.0 * a.y, 4.0); }\n"
-+		"void main() {\n"
-+		"  vec2 c = floor((gl_FragCoord.xy + origin) / cell);\n"
-+		"  float rank = 4.0 * m(mod(c, 2.0)) + m(mod(floor(c / 2.0), 2.0));\n"
-+		"  float there = clamp(shown - rank, 0.0, 1.0);\n"
-+		"  if (there >= 1.0) discard;\n"
-+		"  gl_FragColor = vec4(0.0, 0.0, 0.0, there);\n"
-+		"}\n";
-+	if (!(punchprog = glprogram(vs, fs))) {
-+		wlr_log(WLR_ERROR, "the dissolve's shader would not build: windows come and go whole");
-+		return 0;
-+	}
-+	punchpos = glGetAttribLocation(punchprog, "pos");
-+	punchorigin = glGetUniformLocation(punchprog, "origin");
-+	punchshown = glGetUniformLocation(punchprog, "shown");
-+	punchcell = glGetUniformLocation(punchprog, "cell");
-+	return 1;
-+}
-+
-+/* the frame's picture finished and shown: the cells not there yet cleared (the punch — one
-+ * quad, inside the pass, its FBO bound and viewport set by wlroots; the state it changes, as
-+ * every one of wlroots' own draws sets it again), the pass ended, the buffer given to the
-+ * scene. sx, sy: the buffer's corner on the screen (the cells lie on the screen's grid,
-+ * whatever moves under them); shown: the cells there, 0 (none) … 16 (all) — a cell is there
-+ * once shown passes its rank */
-+void
-+dissolveshow(Dissolve *d, struct wlr_render_pass *pass, int sx, int sy, int cell, double shown)
-+{
-+	static const GLfloat quad[] = { -1, -1, 1, -1, -1, 1, 1, 1 };
-+	if (shown < 16.0 && (punchprog || punchinit())) {
-+		/* (a cell comes over its own step, not at once: what is in the buffer is scaled by how far the
-+		 * cell is there — S114.6: sixteen jumps in 420 ms, one every 26 ms, read as a choppy unlock on a
-+		 * 144 Hz screen; now every frame differs from the last) */
-+		glEnable(GL_BLEND);
-+		glBlendFunc(GL_ZERO, GL_SRC_ALPHA);
-+		glUseProgram(punchprog);
-+		glUniform2f(punchorigin, (GLfloat)sx, (GLfloat)sy);
-+		glUniform1f(punchshown, (GLfloat)shown);
-+		glUniform1f(punchcell, (GLfloat)cell);
-+		glEnableVertexAttribArray(punchpos);
-+		glVertexAttribPointer(punchpos, 2, GL_FLOAT, GL_FALSE, 0, quad);
-+		glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-+		glDisableVertexAttribArray(punchpos);
-+		glUseProgram(0);
-+		glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);   /* (wlroots' own: premultiplied over) */
-+		glDisable(GL_BLEND);
-+	}
-+	wlr_render_pass_submit(pass);
-+	wlr_scene_buffer_set_buffer_with_damage(d->node, d->buf, NULL);
-+}
-+
-+void
-+dissolveend(Dissolve *d)
++/* a scroll's rods put away */
++static void
++rodsend(Rods *d)
 +{
 +	for (int i = 0; i < (int)LENGTH(d->rod); i++)
 +		if (d->rod[i])
 +			wlr_scene_node_destroy(&d->rod[i]->node);
 +	memset(d->rod, 0, sizeof(d->rod));
-+	if (d->foot)
-+		wlr_scene_node_destroy(&d->foot->node);
-+	if (d->node)
-+		wlr_scene_node_destroy(&d->node->node);
-+	if (d->buf)
-+		wlr_buffer_drop(d->buf);
-+	if (d->mos)
-+		wlr_buffer_drop(d->mos);
-+	d->node = NULL;
-+	d->foot = NULL;
-+	d->buf = NULL;
-+	d->mos = NULL;
 +}
 +
-+/* (a window's picture, iterated: each of its surfaces into the pass, where it lies in the
-+ * window) */
-+static void
-+dissolvesurface(struct wlr_scene_buffer *b, int sx, int sy, void *pass)
-+{
-+	const float a[4] = { bufalpha(b), 0, 0, 0 };
-+	dissolvepart(pass, &b->node, sx, sy, a);
-+}
-+
-+/* ── the game-like motions (the owner, 6 Nov: a Japanese retro game): a picture of w x h at f, 0 nothing
-+ * … 1 whole, in whole pixels, nothing scaled but by whole numbers; ox, oy where its corner lies in its
-+ * parent. All one pass, one quad of a shader at most, the same scene node ── */
-+
-+/* (the part of the picture at x, y shown where it lies, the frame's pass ended) */
-+static void
-+cropshow(Dissolve *d, struct wlr_render_pass *pass, int ox, int oy, int x, int y, int cw, int ch)
-+{
-+	dissolveshow(d, pass, 0, 0, 1, 16.0);
-+	wlr_scene_buffer_set_source_box(d->node, &(struct wlr_fbox){ x, y, cw, ch });
-+	wlr_scene_buffer_set_dest_size(d->node, cw, ch);
-+	wlr_scene_node_set_position(&d->node->node, ox + x, oy + y);
-+}
-+
-+/* mozaiku, a Super Famicom's mosaic: the picture in pixels of 32, 16, 8, 4, 2, each a fifth of the way,
-+ * the first ones coming cell by cell. Its big pixels are sampled, never averaged, into a buffer of
-+ * their own, which the scene shows at exactly k times */
-+static void
-+mozaikushow(Dissolve *d, struct wlr_render_pass *pass, int ox, int oy, int w, int h, double f)
-+{
-+	int k = f >= 1.0 ? 1 : 32 >> (int)(f * 5.0), mw = (w + 1) / 2, mh = (h + 1) / 2;
-+	struct wlr_box part[4];
-+	struct wlr_buffer *whole = d->buf;
-+	struct wlr_render_pass *small;
-+	struct wlr_texture *t;
-+
-+	if (d->mos && (d->mos->width != mw || d->mos->height != mh)) {
-+		wlr_buffer_drop(d->mos);
-+		d->mos = NULL;
-+	}
-+	if (k > 1 && !d->mos)
-+		d->mos = dissolvebuffer(mw, mh);
-+	if (k == 1 || !d->mos) {
-+		wlr_scene_buffer_set_filter_mode(d->node, WLR_SCALE_FILTER_BILINEAR);
-+		cropshow(d, pass, ox, oy, 0, 0, w, h);
-+		return;
-+	}
-+	wlr_render_pass_submit(pass);
-+	if (!(t = wlr_texture_from_buffer(drw, whole)))
-+		return;
-+	d->buf = d->mos;
-+	small = dissolvepass(d);
-+	d->buf = whole;
-+	if (small) {
-+		/* (the picture's last pixels, less than a big one, have a big one too) */
-+		part[0] = (struct wlr_box){ 0, 0, w / k * k, h / k * k };
-+		part[1] = (struct wlr_box){ w / k * k, 0, w % k, h / k * k };
-+		part[2] = (struct wlr_box){ 0, h / k * k, w / k * k, h % k };
-+		part[3] = (struct wlr_box){ w / k * k, h / k * k, w % k, h % k };
-+		for (int i = 0; i < 4; i++)
-+			if (part[i].width > 0 && part[i].height > 0)
-+				wlr_render_pass_add_texture(small, &(struct wlr_render_texture_options){ .texture = t,
-+					.src_box = { part[i].x, part[i].y, part[i].width, part[i].height },
-+					.dst_box = { part[i].x / k, part[i].y / k, (part[i].width + k - 1) / k, (part[i].height + k - 1) / k },
-+					.filter_mode = WLR_SCALE_FILTER_NEAREST, .blend_mode = WLR_RENDER_BLEND_MODE_NONE });
-+		d->buf = d->mos;
-+		dissolveshow(d, small, 0, 0, 1, f < 0.4 ? 40.0 * f : 16.0);
-+		d->buf = whole;
-+		wlr_scene_buffer_set_filter_mode(d->node, WLR_SCALE_FILTER_NEAREST);
-+		wlr_scene_buffer_set_source_box(d->node, &(struct wlr_fbox){ 0, 0, (double)w / k, (double)h / k });
-+		wlr_scene_buffer_set_dest_size(d->node, w, h);
-+		wlr_scene_node_set_position(&d->node->node, ox, oy);
-+	}
-+	wlr_texture_destroy(t);
-+}
-+
-+/* this frame of c's opening: its picture as it stands now (its surfaces, its frame), in the mosaic of the
-+ * moment (the window itself out of sight, its pointer and frames going on) */
-+static void
-+clientdissolve(Client *c)
-+{
-+	struct wlr_render_pass *pass;
-+	int o = c->bw ? 1 : 0, w = c->geom.width + o, h = c->geom.height + 2 * o, j;
-+
-+	if (!c->dis.node || ((c->dis.buf->width != w || c->dis.buf->height != h)
-+			&& !dissolvebegin(&c->dis, c->scene, w, h)))
-+		return;
-+	clienthide(c, 1);         /* (again: each commit of its own sets its surfaces' opacity) */
-+	if (!(pass = dissolvepass(&c->dis)))
-+		return;
-+	/* (its surfaces from where they lie in the window: the iteration's start, the surface
-+	 * tree, is at the frame's inside corner) */
-+	wlr_scene_node_for_each_buffer(&c->scene_surface->node, dissolvesurface, pass);
-+	for (j = 0; j < (int)LENGTH(c->border); j++)
-+		dissolvepart(pass, &c->border[j]->node, c->border[j]->node.x, c->border[j]->node.y,
-+				c->border[j]->color);
-+	for (j = 0; j < 4 && c->kanagu[0]; j++)
-+		if (c->kshow >> j & 1)
-+			dissolvesurface(c->kanagu[j], c->kanagu[j]->node.x, c->kanagu[j]->node.y, pass);
-+	mozaikushow(&c->dis, pass, 0, 0, w, h, c->animp);
-+}
-+
-+/* one animation per window: a new one replaces the one under way. Its first step is drawn
-+ * here, before the window is shown (no buffer for it: the window comes or goes whole) */
++/* one move per window: a new one replaces the one under way, from where the window is drawn. Its
++ * clock starts at its first frame (animat); its first step is set here, before it is shown. x0: a
++ * strip window's px off its place at the start */
 +void
-+animstart(Client *c, int kind, int dir)
++animstart(Client *c, int kind, int x0)
 +{
 +	if (!c->mon)
 +		return;
-+	/* (a scroll draws a picture of its own by its frame; a move is the window itself) */
-+	if (c->dis.node)
-+		animdrop(c);
-+	if (kind == AnimIn || kind == AnimOut)   /* (on the strip) */
-+		tagmove(c, kind, kind == AnimIn ? c->mon->stripx0 : 0, kind == AnimOut ? c->mon->stripd : 0, c->mon->stripv,
-+				c->mon->stripwave > 0.0 ? tagwave(c, dir, kind == AnimIn) : 0);
-+	else if (kind == AnimOpen)   /* (in from the right edge, one speed, dead stop: the workspace move's family) */
-+		tagmove(c, kind, tagsnap(c->mon, c->mon->m.x + c->mon->m.width - c->geom.x), 0, 0.0, 0);
- 	else
--		mw = m->w.width;
--	i = my = ty = 0;
-+		tagmove(c, kind, 0, 0, 0.0, 0);
++	rodsend(&c->rods);
++	c->anim = kind;
++	c->animt0 = c->animlast = 0;
++	c->animp = 0;
++	c->rollfrom = 0;
++	c->tagx0 = x0;
 +	applyframe(c);
-+	clientdissolve(c);
 +	wlr_output_schedule_frame(c->mon->wlr_output);
 +}
 +
-+/* an animation dropped where it stands (the window closing, put away): the window itself
-+ * shown again, nothing else drawn — whatever comes next draws it afresh */
++/* a move dropped where it stands (the window closing, put away): nothing more drawn for it */
 +void
 +animdrop(Client *c)
 +{
-+	if (c->dis.rod[0])
-+		dissolveend(&c->dis);
-+	if (c->dis.node || c->dis.buf) {
-+		dissolveend(&c->dis);
-+		if (c->scene_surface)
-+			clienthide(c, 0);
-+	}
++	rodsend(&c->rods);
 +	c->anim = AnimNone;
 +	c->animp = 1;
 +}
 +
-+/* ── the scroll: a warm window (Super+U, N, V) shown unrolls from its top edge down — the rod,
-+ * its frame's foot (the bottom hairline and the shadow under it), travelling down as the picture
-+ * opens above it — and put away rolls up into its top edge (§11). Its frame and a cut alone, no
-+ * dissolve: any renderer. Its keys and pointer are where they end at once ── */
++/* ── the unroll (§11): a window shown unrolls from its top edge — a warm or "float" one (a popup)
++ * between its two rods, an app's window its own frame the edge, its foot travelling down — the
++ * picture uncovered, never scaled; put away or closed, a ghost of it rolls up into its top edge
++ * (ghostscroll). Only scene nodes moved and cut: any renderer. Its keys and pointer are where they
++ * end at once ── */
 +int
 +warmanimok(Client *c)
 +{
 +	return animations && !locked && c && c->mon;
 +}
 +
-+/* (a slide: a tiled window on screen, drawn there already, with no other animation under way;
-+ * never while a full-screen window covers its screen) */
++/* (a slide: a tiled window on screen, drawn there already, with no other move under way; never
++ * while a full-screen window covers its screen) */
 +int
 +slideok(Client *c)
 +{
@@ -4085,26 +3735,30 @@
 +			&& !((top = focustop(c->mon)) && top->isfullscreen);
 +}
 +
-+/* how tall a window is drawn: all of it — or, a warm window unrolling, as far as its scroll is
-+ * open (applyframe draws the rod there, the picture cut above it) */
++/* a scroll's least height, closed: its rods one on the other (a popup's: 0, the rods drawn over
++ * it); a window's two edges one on the other, the kanagu's 24 px */
++static int
++rolledheight(int popup, int h)
++{
++	return popup ? 0 : MIN(h, 2 * KANAGU_N);
++}
++
++/* how tall a window is drawn: all of it — or, unrolling, as far as it is open (applyframe draws
++ * its foot there, the picture cut above it) */
 +int
 +drawnheight(Client *c)
 +{
-+	double e = scrollopen(c->animp);
++	int h = c->geom.height, lo = rolledheight(ispopup(c), h);
 +	if (c->anim == AnimUnroll)
-+		return (int)lround(c->geom.height * e);
-+	return c->geom.height;
++		return lo + (int)lround((h - lo) * unrollopen(c));
++	return h;
 +}
 +
-+/* (an unrolling begun where the scroll is: open a fraction f of its height — the ease's
-+ * inverse: omori's, on its fall) */
++/* (an unrolling begun where the scroll is: open a share f, on to whole over the full anim_open_ms) */
 +void
 +animrollfrom(Client *c, double f)
 +{
-+	double x = f < 0 ? 0 : f > 1 ? 1 : f, p;
-+	p = 0.52 * sqrt(x);
-+	c->animt0 = c->animlast = nowms() - p * animlen(c->anim);
-+	c->animp = p;
++	c->rollfrom = f < 0 ? 0 : f > 1 ? 1 : f;
 +	applyframe(c);
 +}
 +
@@ -4116,7 +3770,7 @@
 +	return c->isfullscreen ? LyrFS : ispopup(c) ? LyrPopup : c->isfloating ? LyrFloat : LyrTile;
 +}
 +
-+/* the window as it ends: whole, at its place; one that drifted out or rolled up, hidden */
++/* the window as it ends: whole, at its place; one that slid away, hidden */
 +void
 +animstop(Client *c)
 +{
@@ -4125,7 +3779,7 @@
 +	if (!c->scene || !c->mon)
 +		return;
 +	applyframe(c);
-+	if (was == AnimOut) {
++	if (was == AnimTag) {
 +		wlr_scene_node_set_enabled(&c->scene->node, VISIBLEON(c, c->mon) && !c->awaitmap);
 +		if (!VISIBLEON(c, c->mon))   /* (the frame it kept while it left: an unfocused one now) */
 +			client_set_border_color(c, c->isurgent ? urgentcolor : bordercolor);
@@ -4133,7 +3787,7 @@
 +	wlr_output_schedule_frame(c->mon->wlr_output);
 +}
 +
-+/* every frame of m: each animation there drawn as it stands at the time of this frame (or,
++/* every frame of m: each move there drawn as it stands in the frame for the refresh `now` (or,
 + * held, its clock moved on); while any is under way, the next frame asked for */
 +void
 +animframe(Monitor *m, double now, int held)
@@ -4143,73 +3797,80 @@
 +	LayerSurface *l;
 +	size_t i;
 +	int left = 0, slid = 0;
++	double p;
 +
 +	for (i = 0; i < LENGTH(m->layers); i++)
 +		wl_list_for_each(l, &m->layers[i], link) {
 +			if (!l->animin)
 +				continue;
 +			if (held) {
-+				l->animt0 += now - l->animlast;
-+				l->animlast = now;
++				animheld(&l->animt0, &l->animlast, now);
 +				continue;
 +			}
 +			l->animlast = now;
-+			FLOG("A %lld %s l %.4f %p\n", (long long)(now * 1000), m->wlr_output->name,
-+					(now - l->animt0) < l->la->in_ms ? (now - l->animt0) / l->la->in_ms : 1.0,
-+					(void *)l);
-+			if (now - l->animt0 >= l->la->in_ms) {
++			p = animat(m, &l->animt0, now, l->la->in_ms);
++			FLOG("A %lld %s l %.4f %p\n", (long long)(now * 1000), m->wlr_output->name, p, (void *)l);
++			if (p >= 1.0) {
 +				layerstop(l);
 +			} else {
-+				layerdissolve(l, (now - l->animt0) / l->la->in_ms);
++				layerroll(l, p);
 +				left = 1;
 +			}
 +		}
++	if (m->stripon) {                  /* (the strip's clock: one for all its windows) */
++		if (held) {
++			animheld(&m->stript0, &m->striplast, now);
++		} else {
++			m->striplast = now;
++			m->stripp = animat(m, &m->stript0, now, anim_tag_ms);
++			FLOG("A %lld %s s %.4f %p\n", (long long)(now * 1000), m->wlr_output->name, m->stripp,
++					(void *)m);
++			left |= m->stripp < 1.0;
++		}
++	}
  	wl_list_for_each(c, &clients, link) {
 -		if (!VISIBLEON(c, m) || c->isfloating || c->isfullscreen)
 +		if (!c->anim || c->mon != m)
++			continue;
++		if (held) {                /* (the hold's end asks for the next frame itself) */
++			animheld(&c->animt0, &c->animlast, now);
++			continue;
++		}
++		c->animlast = now;
++		c->animp = c->anim == AnimTag ? m->stripp : animat(m, &c->animt0, now, animlen(c));
++		FLOG("A %lld %s c%d %.4f %p\n", (long long)(now * 1000), m->wlr_output->name, c->anim,
++				c->animp, (void *)c);
++		if (c->animp >= 1.0) {
++			slid |= c->anim != AnimUnroll;
++			animstop(c);
++		} else {
++			applyframe(c);
++			left = 1;
++		}
++	}
++	if (m->stripon && !held && m->stripp >= 1.0)
++		m->stripon = 0;
++	wl_list_for_each_safe(g, tmp, &ghosts, link) {
++		if (g->mon != m)
++			continue;
++		if (held) {
++			animheld(&g->t0, &g->last, now);
  			continue;
 -		if (i < m->nmaster) {
 -			resize(c, (struct wlr_box){.x = m->w.x, .y = m->w.y + my, .width = mw,
 -				.height = (m->w.height - my) / (MIN(n, m->nmaster) - i)}, 0);
 -			my += c->geom.height;
-+		if (held) {                /* (the hold's end asks for the next frame itself) */
-+			c->animt0 += now - c->animlast;
-+			c->animlast = now;
-+			continue;
-+		}
-+		c->animlast = now;
-+		c->animp = animprogress(c->anim, now - c->animt0);
-+		FLOG("A %lld %s c%d %.4f %p\n", (long long)(now * 1000), m->wlr_output->name, c->anim,
-+				c->animp, (void *)c);
-+		if (c->anim == AnimIn || c->anim == AnimOut)
-+			c->animp = tagprogress(c, now - c->animt0);
-+		if (now - c->animt0 >= animlen(c->anim)) {
-+			slid |= c->anim != AnimUnroll;
-+			animstop(c);
-+		} else {
-+			applyframe(c);
-+			clientdissolve(c);
-+			left = 1;
-+		}
-+	}
-+	wl_list_for_each_safe(g, tmp, &ghosts, link) {
-+		if (g->mon != m)
-+			continue;
-+		if (held) {
-+			g->t0 += now - g->last;
-+			g->last = now;
-+			continue;
 +		}
 +		g->last = now;
-+		FLOG("A %lld %s g %.4f %p\n", (long long)(now * 1000), m->wlr_output->name,
-+				(now - g->t0) < g->ms ? (now - g->t0) / g->ms : 1.0, (void *)g);
-+		if ((now - g->t0) >= g->ms) {
++		p = animat(m, &g->t0, now, g->ms);
++		FLOG("A %lld %s g %.4f %p\n", (long long)(now * 1000), m->wlr_output->name, p, (void *)g);
++		if (p >= 1.0) {
 +			ghostfree(g);
  		} else {
 -			resize(c, (struct wlr_box){.x = m->w.x + mw, .y = m->w.y + ty,
 -				.width = m->w.width - mw, .height = (m->w.height - ty) / (n - i)}, 0);
 -			ty += c->geom.height;
-+			ghostapply(g, (now - g->t0) / g->ms);
++			ghostapply(g, p);
 +			left = 1;
 +		}
 +	}
@@ -4220,7 +3881,7 @@
 +		wlr_output_schedule_frame(m->wlr_output);
 +}
 +
-+/* ── layer surfaces: menus, notices, the level display, the saver ── */
++/* ── layer surfaces: menus, dialogs, notices, the saver ── */
 +const LayerAnim *
 +layeranim(const char *namespace)
 +{
@@ -4231,55 +3892,17 @@
 +	return NULL;
 +}
 +
-+/* (as a window's animok: animations on, GLES 2 — and nothing under the lock but the saver,
-+ * which dissolves into it) */
++/* (as a window's animok: animations on — and nothing under the lock but the saver) */
 +int
 +layerok(LayerSurface *l)
 +{
-+	return animations && dissolveok() && (l->saver || !locked) && l->mon;
++	return animations && (l->saver || !locked) && l->mon;
 +}
 +
-+typedef struct {
-+	struct wlr_render_pass *pass;
-+	int x, y;                  /* the buffer's corner, in the iteration's coordinates */
-+	struct wlr_box box;        /* (treebox: what the pictures cover) */
-+} Compose;
-+
-+/* (each picture into the pass, where it lies from the buffer's corner) */
-+static void
-+composebuffer(struct wlr_scene_buffer *b, int sx, int sy, void *data)
-+{
-+	Compose *k = data;
-+	const float a[4] = { bufalpha(b), 0, 0, 0 };
-+	dissolvepart(k->pass, &b->node, sx - k->x, sy - k->y, a);
-+}
-+
-+/* (what the pictures cover, in the iteration's coordinates) */
-+static void
-+boxbuffer(struct wlr_scene_buffer *b, int sx, int sy, void *data)
-+{
-+	Compose *k = data;
-+	int turned = b->transform & WL_OUTPUT_TRANSFORM_90, w, h;
-+	struct wlr_box part;
-+	if (!b->buffer)
-+		return;
-+	w = b->dst_width > 0 ? b->dst_width : turned ? b->buffer->height : b->buffer->width;
-+	h = b->dst_height > 0 ? b->dst_height : turned ? b->buffer->width : b->buffer->height;
-+	part = (struct wlr_box){ sx, sy, w, h };
-+	if (wlr_box_empty(&k->box)) {
-+		k->box = part;
-+	} else if (!wlr_box_empty(&part)) {
-+		int x1 = MIN(k->box.x, part.x), y1 = MIN(k->box.y, part.y);
-+		int x2 = MAX(k->box.x + k->box.width, part.x + part.width);
-+		int y2 = MAX(k->box.y + k->box.height, part.y + part.height);
-+		k->box = (struct wlr_box){ x1, y1, x2 - x1, y2 - y1 };
-+	}
-+}
-+
-+/* a rod's piece, i of the Dissolve's: along from … from + len, across at … at + thick, the rod lying
++/* a rod's piece, i of the Rods: along from … from + len, across at … at + thick, the rod lying
 + * flat, or standing (vert); c of a's opacity */
 +static void
-+rodpart(Dissolve *d, struct wlr_scene_tree *parent, int i, int vert, int from, int at, int len, int thick,
++rodpart(Rods *d, struct wlr_scene_tree *parent, int i, int vert, int from, int at, int len, int thick,
 +		const float c[3], double a)
 +{
 +	const float f = (float)a, col[4] = { c[0] * f, c[1] * f, c[2] * f, f };
@@ -4296,7 +3919,7 @@
 + * three rows of the shadow where the paper goes round it. Eleven pieces from i */
 +#define ROD_T 6
 +static void
-+rodbar(Dissolve *d, struct wlr_scene_tree *parent, int i, int vert, int from, int at, int len, int side, double a)
++rodbar(Rods *d, struct wlr_scene_tree *parent, int i, int vert, int from, int at, int len, int side, double a)
 +{
 +	const float lit[3] = { MIN(lacquer[0] * 1.5f, 1.0f), MIN(lacquer[1] * 1.5f, 1.0f), MIN(lacquer[2] * 1.5f, 1.0f) };
 +	const float dark[3] = { lacquer[0] * 0.6f, lacquer[1] * 0.6f, lacquer[2] * 0.6f };
@@ -4316,7 +3939,7 @@
 +/* a real scroll, w × h at x, y, f of it open: the two rods, the top one still at the
 + * top edge and the other travelling, closed lying one on the other; and between them the mount's silk along the paper's edges. a of their opacity */
 +void
-+scrollrods(Dissolve *d, struct wlr_scene_tree *parent, int x, int y, int w, int h, double f, double a)
++scrollrods(Rods *d, struct wlr_scene_tree *parent, int x, int y, int w, int h, double f, double a)
 +{
 +	const float silk[3] = { lacquer[0] * 0.6f, lacquer[1] * 0.6f, lacquer[2] * 0.6f };
 +	int hv = (int)lround(h * f), foot = y + MAX(hv - ROD_T, ROD_T);
@@ -4326,78 +3949,113 @@
 +	rodpart(d, parent, 23, 1, y, x + w, foot - y, 2, silk, a);
 +}
 +
-+/* a picture w × h (d's buffer, a panel's: its frame drawn in it) open hv px at x, y: its top where it
-+ * will stay, cut, and under the cut its foot, the rod (ROLL_FOOT rows: the frame's bottom hairline
-+ * and the shadow), travelling — a warm window's scroll, §11 */
++/* a kept picture (a ghost's part, a layer's foot) shown only where it meets cut, moved dy down:
++ * its own part of the buffer there, at its own size — the cut never scales it (the cut in the
++ * picture's share, 0 … 1, turned back into the buffer's way up and laid on its source box) */
 +#define ROLL_FOOT 3
 +static void
-+rollshow(Dissolve *d, int x, int y, int w, int h, int hv)
++partcut(GhostPart *p, const struct wlr_box *cut, int dy)
 +{
-+	int top = hv > ROLL_FOOT ? hv - ROLL_FOOT : 0;
-+	if (!d->foot) {
-+		if (!(d->foot = wlr_scene_buffer_create(d->node->node.parent, NULL)))
-+			return;
-+		d->foot->point_accepts_input = ghostinput;
-+		wlr_scene_node_place_above(&d->foot->node, &d->node->node);
++	struct wlr_scene_buffer *b;
++	struct wlr_box v;
++	struct wlr_fbox n, t;
++
++	if (p->node->type != WLR_SCENE_NODE_BUFFER)
++		return;
++	b = wlr_scene_buffer_from_node(p->node);
++	if (p->at.width <= 0 || p->at.height <= 0 || !wlr_box_intersection(&v, &p->at, cut)) {
++		wlr_scene_node_set_enabled(p->node, 0);
++		return;
 +	}
-+	wlr_scene_buffer_set_buffer_with_damage(d->foot, d->buf, NULL);
-+	wlr_scene_node_set_enabled(&d->node->node, top > 0);
-+	if (top > 0) {
-+		wlr_scene_buffer_set_source_box(d->node, &(struct wlr_fbox){ 0, 0, w, top });
-+		wlr_scene_buffer_set_dest_size(d->node, w, top);
-+	}
-+	wlr_scene_node_set_position(&d->node->node, x, y);
-+	wlr_scene_buffer_set_source_box(d->foot, &(struct wlr_fbox){ 0, h - ROLL_FOOT, w, ROLL_FOOT });
-+	wlr_scene_buffer_set_dest_size(d->foot, w, ROLL_FOOT);
-+	wlr_scene_node_set_position(&d->foot->node, x, y + top);
++	n = (struct wlr_fbox){ (double)(v.x - p->at.x) / p->at.width, (double)(v.y - p->at.y) / p->at.height,
++			(double)v.width / p->at.width, (double)v.height / p->at.height };
++	wlr_fbox_transform(&t, &n, wlr_output_transform_invert(b->transform), 1, 1);
++	wlr_scene_buffer_set_source_box(b, &(struct wlr_fbox){ p->src.x + t.x * p->src.width,
++			p->src.y + t.y * p->src.height, t.width * p->src.width, t.height * p->src.height });
++	wlr_scene_buffer_set_dest_size(b, v.width, v.height);
++	wlr_scene_node_set_position(p->node, v.x, v.y + dy);
++	wlr_scene_node_set_enabled(p->node, 1);
 +}
 +
-+/* this frame of a layer surface coming in, p of the way: its pictures as they are now, unrolling
-+ * or cell by cell where they will stay — the surface itself there out of sight (the pointer and
-+ * its frames go on) */
++/* (a picture as the scene shows it — where it lies, how big, its source box: the whole buffer when
++ * none is set) */
++static void
++partof(GhostPart *p, struct wlr_scene_buffer *b, int x, int y)
++{
++	int turned = b->transform & WL_OUTPUT_TRANSFORM_90;
++	p->at = (struct wlr_box){ x, y,
++			b->dst_width > 0 ? b->dst_width : turned ? b->buffer->height : b->buffer->width,
++			b->dst_height > 0 ? b->dst_height : turned ? b->buffer->width : b->buffer->height };
++	p->src = wlr_fbox_empty(&b->src_box)
++			? (struct wlr_fbox){ 0, 0, b->buffer->width, b->buffer->height } : b->src_box;
++}
++
++/* (a layer surface's own picture, its main surface's: the one its foot repeats) */
++static void
++layerpicture(struct wlr_scene_buffer *b, int sx, int sy, void *data)
++{
++	LayerSurface *l = data;
++	struct wlr_scene_surface *ss = wlr_scene_surface_try_from_buffer(b);
++	if (!b->buffer || !ss || ss->surface != l->layer_surface->surface || l->footpart.node)
++		return;
++	l->footpart.node = &b->node;  /* (found: partof below, and its node swapped for the foot) */
++	partof(&l->footpart, b, sx, sy);
++}
++
++/* this frame of a layer surface unrolling, p of the way (de): its picture cut where the scroll is
++ * open, the foot (its frame's last ROLL_FOOT rows: the bottom hairline and the shadow) under the cut,
++ * the two rods over it — all scene nodes of its own, nothing composed */
 +void
-+layerdissolve(LayerSurface *l, double p)
++layerroll(LayerSurface *l, double p)
 +{
-+	Compose k = { 0 };
-+	float zero = 0.0f;
++	struct wlr_scene_node *st = l->scene->children.next != &l->scene->children
++			? wl_container_of(l->scene->children.next, st, link) : NULL;
++	int W = l->layer_surface->surface->current.width, H = l->layer_surface->surface->current.height;
++	int x = l->scene->node.x, y = l->scene->node.y, hv = (int)lround(H * de(p));
++	int top = MAX(hv - ROLL_FOOT, 0);
 +
-+	wlr_scene_node_for_each_buffer(&l->scene->node, boxbuffer, &k);
-+	if (wlr_box_empty(&k.box))
++	if (!st || W <= 0 || H <= 0)
 +		return;                    /* (nothing drawn yet: the next frame) */
-+	if (!l->dis.node || l->dis.buf->width != k.box.width || l->dis.buf->height != k.box.height) {
-+		if (!dissolvebegin(&l->dis, l->scene->node.parent, k.box.width, k.box.height)) {
-+			layerstop(l);
-+			return;
++	wlr_scene_node_set_enabled(st, top > 0);
++	if (top > 0)
++		wlr_scene_subsurface_tree_set_clip(st, &(struct wlr_box){ 0, 0, W, top });
++	/* the foot: the same picture again, its last rows, under the cut */
++	l->footpart.node = NULL;
++	wlr_scene_node_for_each_buffer(st, layerpicture, l);
++	if (l->footpart.node) {
++		struct wlr_scene_buffer *b = wlr_scene_buffer_from_node(l->footpart.node);
++		if (!l->foot && (l->foot = wlr_scene_buffer_create(l->scene->node.parent, NULL)))
++			l->foot->point_accepts_input = ghostinput;
++		if (l->foot) {
++			wlr_scene_buffer_set_buffer(l->foot, b->buffer);
++			wlr_scene_buffer_set_transform(l->foot, b->transform);
++			wlr_scene_buffer_set_filter_mode(l->foot, b->filter_mode);
++			wlr_scene_node_place_above(&l->foot->node, &l->scene->node);
++			l->footpart.node = &l->foot->node;
++			l->footpart.at.x += x, l->footpart.at.y += y;
++			partcut(&l->footpart, &(struct wlr_box){ x, y + H - ROLL_FOOT, W, ROLL_FOOT }, hv - H);
 +		}
-+		wlr_scene_node_place_above(&l->dis.node->node, &l->scene->node);
 +	}
-+	wlr_scene_node_for_each_buffer(&l->scene->node, fadebuffer, &zero);
-+	if (!(k.pass = dissolvepass(&l->dis)))
-+		return;
-+	k.x = k.box.x, k.y = k.box.y;
-+	wlr_scene_node_for_each_buffer(&l->scene->node, composebuffer, &k);
-+	if (l->la->roll) {
-+		int hv = (int)lround(k.box.height * scrollopen(p));
-+		dissolveshow(&l->dis, k.pass, 0, 0, 1, 16.0);
-+		rollshow(&l->dis, k.box.x, k.box.y, k.box.width, k.box.height, hv);
-+		scrollrods(&l->dis, l->scene->node.parent, k.box.x, k.box.y, k.box.width - 1, k.box.height - 2,
-+				scrollopen(p), 1.0);
-+		return;
-+	}
-+	wlr_scene_node_set_position(&l->dis.node->node, k.box.x, k.box.y);
-+	dissolveshow(&l->dis, k.pass, k.box.x, k.box.y, moncell(l->mon), 16.0 * cellease(p));
++	scrollrods(&l->rods, l->scene->node.parent, x, y, W - 1, H - 2, de(p), 1.0);
 +}
 +
-+/* its coming ends (or is cut short): the surface itself shown, its dissolve gone */
++/* its coming ends (or is cut short): the surface itself shown whole, its foot and rods gone */
 +void
 +layerstop(LayerSurface *l)
 +{
-+	float one = 1.0f;
-+	if (!l->animin && !l->dis.node)
++	struct wlr_scene_node *st = l->scene->children.next != &l->scene->children
++			? wl_container_of(l->scene->children.next, st, link) : NULL;
++	if (!l->animin && !l->foot)
 +		return;
 +	l->animin = 0;
-+	dissolveend(&l->dis);
-+	wlr_scene_node_for_each_buffer(&l->scene->node, fadebuffer, &one);
++	rodsend(&l->rods);
++	if (l->foot)
++		wlr_scene_node_destroy(&l->foot->node);
++	l->foot = NULL;
++	if (st) {
++		wlr_scene_subsurface_tree_set_clip(st, NULL);
++		wlr_scene_node_set_enabled(st, 1);
++	}
 +	layermount(l);
 +	if (l->mon)
 +		wlr_output_schedule_frame(l->mon->wlr_output);
@@ -4408,148 +4066,64 @@
 +void
 +layermount(LayerSurface *l)
 +{
-+	Compose k = { 0 };
++	struct wlr_box box;
 +	if (!l->la || !l->la->mount || !l->mapped || l->animin
 +			|| !l->scene->node.enabled) {
-+		dissolveend(&l->mount);
++		rodsend(&l->mount);
 +		return;
 +	}
 +	/* (the surface's committed size, not its scene buffers': this runs from its commit before the
 +	 * scene's own listener has taken the new buffer — a panel grown by its first state read kept
 +	 * its rods round the size it had: S91.7) */
-+	k.box = (struct wlr_box){ l->scene->node.x, l->scene->node.y,
++	box = (struct wlr_box){ l->scene->node.x, l->scene->node.y,
 +			l->layer_surface->surface->current.width, l->layer_surface->surface->current.height };
-+	if (wlr_box_empty(&k.box))
++	if (wlr_box_empty(&box))
 +		return;
-+	scrollrods(&l->mount, l->scene->node.parent, k.box.x, k.box.y, k.box.width - 1, k.box.height - 2, 1.0, 1.0);
++	scrollrods(&l->mount, l->scene->node.parent, box.x, box.y, box.width - 1, box.height - 2, 1.0, 1.0);
 +}
 +
-+static void
-+ghostadd(Ghost *g, struct wlr_scene_node *node, const float color[4])
-+{
-+	GhostPart *p;
-+	int w = 0, h = 0;
-+	struct wlr_box part;
-+	g->parts = realloc(g->parts, (g->nparts + 1) * sizeof(*g->parts));
-+	if (!g->parts)
-+		die("realloc:");
-+	p = &g->parts[g->nparts++];
-+	p->node = node;
-+	memcpy(p->color, color, sizeof(p->color));
-+	/* kept out of sight (it holds the picture; the dissolve draws it), counted in the box */
-+	wlr_scene_node_set_enabled(node, 0);
-+	if (node->type == WLR_SCENE_NODE_RECT) {
-+		w = wlr_scene_rect_from_node(node)->width;
-+		h = wlr_scene_rect_from_node(node)->height;
-+	} else {
-+		struct wlr_scene_buffer *b = wlr_scene_buffer_from_node(node);
-+		int turned = b->transform & WL_OUTPUT_TRANSFORM_90;
-+		w = b->dst_width > 0 ? b->dst_width : turned ? b->buffer->height : b->buffer->width;
-+		h = b->dst_height > 0 ? b->dst_height : turned ? b->buffer->width : b->buffer->height;
-+	}
-+	part = (struct wlr_box){ node->x, node->y, w, h };
-+	if (wlr_box_empty(&g->box))
-+		g->box = part;
-+	else if (!wlr_box_empty(&part)) {
-+		int x1 = MIN(g->box.x, part.x), y1 = MIN(g->box.y, part.y);
-+		int x2 = MAX(g->box.x + g->box.width, part.x + part.width);
-+		int y2 = MAX(g->box.y + g->box.height, part.y + part.height);
-+		g->box = (struct wlr_box){ x1, y1, x2 - x1, y2 - y1 };
-+	}
-+}
-+
-+/* (a picture of what goes, kept: sx, sy where it lies in the ghost) */
++/* (a picture of what goes, kept: the same buffer — the scene holds it, locked, for as long as the
++ * ghost has it — drawn as the window drew it, its size, its part of the buffer, its turn; sx, sy
++ * where it lies in the ghost. Cut each frame: partcut) */
 +static void
 +ghostbuffer(struct wlr_scene_buffer *b, int sx, int sy, void *data)
 +{
 +	Ghost *g = data;
 +	struct wlr_scene_buffer *n;
-+	const float op[4] = { bufalpha(b), 0, 0, 0 };
++	GhostPart *p;
 +
-+	if (!b->buffer)
-+		return;
-+	/* (the same buffer: the scene keeps it, locked, for as long as the ghost holds it —
-+	 * drawn as the window drew it: its size, its part of the buffer, its turn) */
-+	if (!(n = wlr_scene_buffer_create(g->tree, b->buffer)))
++	if (!b->buffer || !(n = wlr_scene_buffer_create(g->tree, b->buffer)))
 +		return;
 +	wlr_scene_buffer_set_transform(n, b->transform);
 +	wlr_scene_buffer_set_filter_mode(n, b->filter_mode);
-+	if (!wlr_fbox_empty(&b->src_box))
-+		wlr_scene_buffer_set_source_box(n, &b->src_box);
-+	if (b->dst_width > 0 && b->dst_height > 0)
-+		wlr_scene_buffer_set_dest_size(n, b->dst_width, b->dst_height);
++	wlr_scene_buffer_set_opacity(n, b->opacity);
 +	n->point_accepts_input = ghostinput;
-+	wlr_scene_node_set_position(&n->node, sx, sy);
-+	ghostadd(g, &n->node, op);
-+}
-+
-+/* the ghost's dissolve buffer over all it holds; 0: none to be had (it goes at once) */
-+static int
-+ghostready(Ghost *g)
-+{
-+	if (!g->nparts || !dissolvebegin(&g->dis, g->tree, g->box.width, g->box.height)) {
-+		ghostfree(g);
-+		return 0;
++	if (!(g->parts = realloc(g->parts, (g->nparts + 1) * sizeof(*g->parts))))
++		die("realloc:");
++	p = &g->parts[g->nparts++];
++	p->node = &n->node;
++	partof(p, b, sx, sy);
++	if (wlr_box_empty(&g->box)) {
++		g->box = p->at;
++	} else if (!wlr_box_empty(&p->at)) {
++		int x1 = MIN(g->box.x, p->at.x), y1 = MIN(g->box.y, p->at.y);
++		int x2 = MAX(g->box.x + g->box.width, p->at.x + p->at.width);
++		int y2 = MAX(g->box.y + g->box.height, p->at.y + p->at.height);
++		g->box = (struct wlr_box){ x1, y1, x2 - x1, y2 - y1 };
 +	}
-+	wlr_scene_node_set_position(&g->dis.node->node, g->box.x, g->box.y);
-+	wl_list_insert(&ghosts, &g->link);
-+	ghostlift(g);
-+	return 1;
++	partcut(p, &p->at, 0);
 +}
 +
-+/* a closing window's picture and frame, where it stood, going in a mosaic */
-+void
-+ghostclient(Client *c)
-+{
-+	Ghost *g = ecalloc(1, sizeof(*g));
-+	int j;
-+
-+	wl_list_init(&g->link);
-+	g->tree = wlr_scene_tree_create(c->scene->node.parent);
-+	wlr_scene_node_place_above(&g->tree->node, &c->scene->node);
-+	wlr_scene_node_set_position(&g->tree->node, c->scene->node.x, c->scene->node.y);
-+	g->mon = c->mon;
-+	g->x = c->scene->node.x, g->y = c->scene->node.y;
-+	g->ms = anim_close_ms, g->fall = 1;
-+	/* (its surfaces, from where they lie in the window; its frame's pieces that have a size —
-+	 * hidden or not: a dissolve under way hides them) */
-+	wlr_scene_node_for_each_buffer(&c->scene_surface->node, ghostbuffer, g);
-+	for (j = 0; j < (int)LENGTH(c->border); j++) {
-+		struct wlr_scene_rect *r = c->border[j], *n;
-+		if (r->width <= 0 || r->height <= 0)
-+			continue;
-+		n = wlr_scene_rect_create(g->tree, r->width, r->height, r->color);
-+		wlr_scene_node_set_position(&n->node, r->node.x, r->node.y);
-+		ghostadd(g, &n->node, r->color);
-+	}
-+	for (j = 0; j < 4 && c->kanagu[0]; j++)
-+		if (c->kshow >> j & 1)
-+			ghostbuffer(c->kanagu[j], c->kanagu[j]->node.x, c->kanagu[j]->node.y, g);
-+	if (!ghostready(g))
-+		return;
-+	g->t0 = g->last = nowms();
-+	ghostapply(g, 0);
-+	wlr_output_schedule_frame(g->mon->wlr_output);
-+}
-+
-+/* (how far along its rolling up a scroll is f open: scrollshut's inverse) */
-+static double
-+scrollshutat(double f)
-+{
-+	f = f < 0 ? 0 : f > 1 ? 1 : f;
-+	return cbrt(1.0 - f);
-+}
-+
-+/* a warm window put away (warmhide), its scroll rolling up into its top edge over
-+ * anim_rollup_ms — from f of its height open (it was still unrolling): its picture inside the
-+ * frame composed once, as it stands, its frame laid out each frame where the scroll ends
-+ * (ghostapply). The window itself is hidden at once: what it draws once away is never seen */
++/* a window closed or put away (warmhide) rolls up into its top edge (de) where it stood — from f of
++ * its height open (it was still unrolling), in that share of anim_close_ms: a ghost of its last
++ * pictures, cut each frame above its foot, and its frame laid out where the scroll ends (a popup's:
++ * between its rods; an app window's: its own frame and kanagu the edge). The window itself is
++ * gone at once: its neighbours take its place, what it draws once away is never seen */
 +void
 +ghostscroll(Client *c, double f)
 +{
 +	Ghost *g = ecalloc(1, sizeof(*g));
-+	struct wlr_render_pass *pass;
-+	int o = c->bw ? 1 : 0, i;
++	int i;
 +
 +	wl_list_init(&g->link);
 +	g->tree = wlr_scene_tree_create(c->scene->node.parent);
@@ -4557,33 +4131,26 @@
 +	wlr_scene_node_set_position(&g->tree->node, c->scene->node.x, c->scene->node.y);
 +	g->mon = c->mon;
 +	g->x = c->scene->node.x, g->y = c->scene->node.y;
-+	g->ms = anim_rollup_ms;
-+	g->scroll = 1, g->w = c->geom.width, g->h = c->geom.height, g->o = o;
++	g->from = f < 0 ? 0 : f > 1 ? 1 : f;
++	g->ms = anim_close_ms * g->from;
++	g->scroll = 1, g->popup = ispopup(c), g->w = c->geom.width, g->h = c->geom.height, g->o = c->bw ? 1 : 0;
++	/* (its surfaces, from where they lie in the window: the iteration starts at the surface tree,
++	 * at the frame's inside corner) */
 +	wlr_scene_node_for_each_buffer(&c->scene_surface->node, ghostbuffer, g);
-+	if (g->w - 2 * o <= 0 || g->h - 2 * o <= 0
-+			|| !dissolvebegin(&g->dis, g->tree, g->w - 2 * o, g->h - 2 * o)
-+			|| !(pass = dissolvepass(&g->dis))) {
-+		ghostfree(g);
-+		return;
-+	}
-+	/* (its picture, from the frame's inside corner; the parts let go once drawn) */
-+	for (i = 0; i < g->nparts; i++)
-+		dissolvepart(pass, g->parts[i].node, g->parts[i].node->x - o, g->parts[i].node->y - o,
-+				g->parts[i].color);
-+	dissolveshow(&g->dis, pass, 0, 0, 1, 16.0);
-+	for (i = 0; i < g->nparts; i++)
-+		wlr_scene_node_destroy(g->parts[i].node);
-+	g->nparts = 0;
-+	wlr_scene_node_set_position(&g->dis.node->node, o, o);
 +	for (i = 0; i < 7; i++)
 +		g->frame[i] = wlr_scene_rect_create(g->tree, 0, 0, c->border[i]->color);
++	for (i = 0; i < 4 && c->kanagu[0]; i++)
++		if (c->kanagu[i]->buffer && (g->kanagu[i] = wlr_scene_buffer_create(g->tree, c->kanagu[i]->buffer)))
++			g->kanagu[i]->point_accepts_input = ghostinput;
 +	g->of = c;
 +	c->rolling = g;
 +	wl_list_insert(&ghosts, &g->link);
++	if (g->ms < 1) {              /* (nothing open: nothing to roll up) */
++		ghostfree(g);
++		return;
++	}
 +	ghostlift(g);
-+	/* (begun where the scroll is: scrollshut(t) = f) */
-+	g->t0 = g->last = nowms() - scrollshutat(f) * g->ms;
-+	ghostapply(g, (g->last - g->t0) / g->ms);
++	ghostapply(g, 0);
 +	wlr_output_schedule_frame(g->mon->wlr_output);
 +}
 +
@@ -4591,73 +4158,50 @@
 +double
 +ghostopen(Ghost *g)
 +{
-+	double t = (nowms() - g->t0) / g->ms;
-+	return scrollshut(t);
++	return g->from * (1.0 - de(animnow(g->t0, g->ms)));
 +}
 +
-+/* what a tree on m showed — the lock screen once the password is right, a menu, a notice, the
-+ * level display, the saver — dissolving away where it was, over what was under it, no sinking:
-+ * a ghost of its pictures in parent (above the tree, if it is there; the tree's coordinates
-+ * are the layout's: parent lies at the layout's corner, as every scene layer does), ms long,
-+ * begun from of the way (a thing going before it had all come in) */
-+static void
-+ghosttree(Monitor *m, struct wlr_scene_tree *tree, struct wlr_scene_tree *parent,
-+		unsigned int ms, double from)
-+{
-+	Ghost *g = ecalloc(1, sizeof(*g));
-+
-+	wl_list_init(&g->link);
-+	g->tree = wlr_scene_tree_create(parent);
-+	if (tree->node.parent == parent)
-+		wlr_scene_node_place_above(&g->tree->node, &tree->node);
-+	g->mon = m;
-+	g->ms = ms;
-+	wlr_scene_node_for_each_buffer(&tree->node, ghostbuffer, g);
-+	if (!ghostready(g))
-+		return;
-+	g->t0 = g->last = nowms() - from * g->ms;
-+	ghostapply(g, from);
-+	wlr_output_schedule_frame(m->wlr_output);
-+}
-+
-+/* what a panel showed, rolling up into its top edge where it was, from f of its height open: its
-+ * pictures composed once, as they stand */
++/* what a layer surface or the lock showed, going (or the lock coming) on m: a ghost of its pictures
++ * in parent (above the tree, if it is there; the tree's coordinates are the layout's: parent lies at
++ * the layout's corner, as every scene layer does), cut each frame. kind 1: a panel rolling up into
++ * its top edge from f open (de, that share of ms); 2: a mounted one, its rods full from the start;
++ * 3: the lock (or the saver) rolling up off the desktop on its rod, 4: the lock rolling down over it
++ * (nagare, ms) */
 +static void
 +ghostrollup(Monitor *m, struct wlr_scene_tree *tree, struct wlr_scene_tree *parent, unsigned int ms, double f,
-+		int mounted)
++		int kind)
 +{
 +	Ghost *g = ecalloc(1, sizeof(*g));
-+	struct wlr_render_pass *pass;
-+	int i;
 +
 +	wl_list_init(&g->link);
 +	g->tree = wlr_scene_tree_create(parent);
 +	if (tree->node.parent == parent)
 +		wlr_scene_node_place_above(&g->tree->node, &tree->node);
 +	g->mon = m;
-+	g->ms = ms, g->rollup = mounted >= 2 ? mounted + 1 : mounted ? 2 : 1;   /* (2, 3: the lock's going, coming — lockroll) */
++	g->rollup = kind;
++	g->from = kind >= 3 ? 1.0 : f < 0 ? 0 : f > 1 ? 1 : f;
++	g->ms = ms * g->from;
 +	wlr_scene_node_for_each_buffer(&tree->node, ghostbuffer, g);
-+	if (!g->nparts || !dissolvebegin(&g->dis, g->tree, g->box.width, g->box.height)
-+			|| !(pass = dissolvepass(&g->dis))) {
++	wl_list_insert(&ghosts, &g->link);
++	if (!g->nparts || g->ms < 1) {
 +		ghostfree(g);
 +		return;
 +	}
-+	for (i = 0; i < g->nparts; i++)
-+		dissolvepart(pass, g->parts[i].node, g->parts[i].node->x - g->box.x,
-+				g->parts[i].node->y - g->box.y, g->parts[i].color);
-+	dissolveshow(&g->dis, pass, 0, 0, 1, 16.0);
-+	for (i = 0; i < g->nparts; i++)
-+		wlr_scene_node_destroy(g->parts[i].node);
-+	g->nparts = 0;
-+	wl_list_insert(&ghosts, &g->link);
 +	ghostlift(g);
 +	if (g->rollup == 4 && cur_lock) {   /* (coming: the desktop seen under it until it is down — ghostfree) */
 +		wlr_scene_node_set_enabled(&locked_bg->node, 0);
 +		wlr_scene_node_set_enabled(&((SessionLock *)cur_lock->data)->scene->node, 0);
 +	}
-+	g->t0 = g->last = nowms() - scrollshutat(f) * g->ms;
-+	ghostapply(g, (g->last - g->t0) / g->ms);
++	ghostapply(g, 0);
 +	wlr_output_schedule_frame(m->wlr_output);
++}
++
++/* every part of a ghost shown only where it meets cut */
++static void
++ghostcut(Ghost *g, const struct wlr_box *cut)
++{
++	for (int i = 0; i < g->nparts; i++)
++		partcut(&g->parts[i], cut, 0);
 +}
 +
 +/* the lock's scroll, open of it unrolled (design v9, 17 Nov 2026): the picture where it is, never moved,
@@ -4677,76 +4221,73 @@
 +	int w = g->box.width, h = g->box.height, x = g->box.x;
 +	int foot = (int)lround((h + LOCK_ROD) * open) - LOCK_ROD, top = foot < 0 ? 0 : foot > h ? h : foot, i, y;
 +
-+	wlr_scene_node_set_enabled(&g->dis.node->node, top > 0);
-+	if (top > 0) {
-+		wlr_scene_buffer_set_source_box(g->dis.node, &(struct wlr_fbox){ 0, 0, w, top });
-+		wlr_scene_buffer_set_dest_size(g->dis.node, w, top);
-+	}
-+	wlr_scene_node_set_position(&g->dis.node->node, x, g->box.y);
++	ghostcut(g, &(struct wlr_box){ x, g->box.y, w, top });
 +	for (i = 0, y = g->box.y + foot; i < 6; y += rows[i++])
-+		rodpart(&g->dis, g->tree, i, 0, x, y, w, rows[i], band[i], 1.0);
-+	rodpart(&g->dis, g->tree, 6, 0, x, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);
-+	rodpart(&g->dis, g->tree, 7, 0, x + w - 8, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);
++		rodpart(&g->rods, g->tree, i, 0, x, y, w, rows[i], band[i], 1.0);
++	rodpart(&g->rods, g->tree, 6, 0, x, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);
++	rodpart(&g->rods, g->tree, 7, 0, x + w - 8, g->box.y + foot + 1, 8, LOCK_ROD - 2, gold, 1.0);
 +}
 +
-+/* t of the way: a closed window where its drop has it, at its size and opacity then; anything else
-+ * going cell by cell where it is */
++/* t of the way: a scroll rolling up as far as it is still open, the lock where its rod is */
 +void
 +ghostapply(Ghost *g, double t)
 +{
-+	struct wlr_render_pass *pass;
++	double open = g->from * (1.0 - de(t));
 +	struct wlr_box r[7];
 +	int i;
 +	if (g->scroll) {          /* (the frame where the scroll ends, the picture cut above it) */
-+		int hv = (int)lround(g->h * scrollshut(t)), ih = MAX(hv - 2 * g->o, 0);
-+		int ix = 0, iw = g->w - 2 * g->o;
++		int lo = rolledheight(g->popup, g->h), hv = lo + (int)lround((g->h - lo) * open);
 +		struct wlr_box cut = { 0, 0, g->w + g->o, hv + 2 * g->o }, part;
++		int on = g->o && g->w >= 2 * KANAGU_N && hv >= 2 * KANAGU_N;
 +		framelayout(g->w, hv, g->o, r);
-+		scrollrods(&g->dis, g->tree, 0, 0, g->w, g->h, scrollshut(t), 1.0);
++		if (g->popup)
++			scrollrods(&g->rods, g->tree, 0, 0, g->w, g->h, open, 1.0);
 +		for (i = 0; i < 7; i++) {
 +			if (!wlr_box_intersection(&part, &r[i], &cut))
 +				part = (struct wlr_box){ r[i].x, r[i].y, 0, 0 };
 +			wlr_scene_rect_set_size(g->frame[i], part.width, part.height);
 +			wlr_scene_node_set_position(&g->frame[i]->node, part.x, part.y);
 +		}
-+		wlr_scene_node_set_enabled(&g->dis.node->node, ih > 0 && iw > 0);
-+		if (ih > 0 && iw > 0) {
-+			wlr_scene_buffer_set_source_box(g->dis.node, &(struct wlr_fbox){ ix, 0, iw, ih });
-+			wlr_scene_buffer_set_dest_size(g->dis.node, iw, ih);
-+			wlr_scene_node_set_position(&g->dis.node->node, g->o + ix, g->o);
-+		}
++		for (i = 0; i < 4; i++)
++			if (g->kanagu[i]) {
++				wlr_scene_node_set_enabled(&g->kanagu[i]->node, on);
++				wlr_scene_node_set_position(&g->kanagu[i]->node, i & 1 ? g->w - KANAGU_N : 0,
++						i & 2 ? hv - KANAGU_N : 0);
++			}
++		ghostcut(g, &(struct wlr_box){ g->o, g->o, g->w - 2 * g->o, MAX(hv - 2 * g->o, 0) });
 +		return;
 +	}
 +	if (g->rollup >= 3) {
-+		lockroll(g, g->rollup == 4 ? smooth(t) : 1.0 - smooth(t));
++		lockroll(g, g->rollup == 4 ? nagare(t) : 1.0 - nagare(t));
 +		return;
 +	}
-+	if (g->rollup) {
-+		int hv = (int)lround(g->box.height * scrollshut(t));
-+		rollshow(&g->dis, g->box.x, g->box.y, g->box.width, g->box.height, hv);
-+		scrollrods(&g->dis, g->tree, g->box.x, g->box.y, g->box.width - 1, g->box.height - 2,
-+				scrollshut(t), 1.0);
-+		return;
-+	}
-+	if (!(pass = dissolvepass(&g->dis)))
-+		return;
-+	for (i = 0; i < g->nparts; i++)
-+		dissolvepart(pass, g->parts[i].node, g->parts[i].node->x - g->box.x,
-+				g->parts[i].node->y - g->box.y, g->parts[i].color);
-+	if (g->fall) {   /* (a window closing: out to the right edge, one speed, in whole cells — the open's way back) */
-+		int ax = g->tree->node.x + g->box.x, edge = g->mon->m.x + g->mon->m.width;
-+		int dx = tagsnap(g->mon, (edge - g->x) * t), vis = MIN(g->box.width, edge - (ax + dx));
-+		dissolveshow(&g->dis, pass, ax + dx, g->tree->node.y + g->box.y, moncell(g->mon), 16.0);
-+		wlr_scene_node_set_enabled(&g->dis.node->node, vis > 0);
-+		if (vis > 0) {
-+			wlr_scene_buffer_set_source_box(g->dis.node, &(struct wlr_fbox){ 0, 0, vis, g->box.height });
-+			wlr_scene_buffer_set_dest_size(g->dis.node, vis, g->box.height);
-+			wlr_scene_node_set_position(&g->dis.node->node, g->box.x + dx, g->box.y);
++	/* (a panel: its picture cut above its foot, the foot — its last rows — under the cut, the rods) */
++	{
++		int hv = (int)lround(g->box.height * open), top = MAX(hv - ROLL_FOOT, 0);
++		struct wlr_box main = { g->box.x, g->box.y, g->box.width, top };
++		struct wlr_box foot = { g->box.x, g->box.y + g->box.height - ROLL_FOOT, g->box.width, ROLL_FOOT };
++		if (!g->feet) {           /* (each picture's twin, once: the foot) */
++			g->feet = ecalloc(g->nparts, sizeof(*g->feet));
++			for (i = 0; i < g->nparts; i++) {
++				struct wlr_scene_buffer *b = wlr_scene_buffer_from_node(g->parts[i].node), *n;
++				g->feet[i] = g->parts[i];
++				g->feet[i].node = NULL;
++				if (!(n = wlr_scene_buffer_create(g->tree, b->buffer)))
++					continue;
++				wlr_scene_buffer_set_transform(n, b->transform);
++				wlr_scene_buffer_set_filter_mode(n, b->filter_mode);
++				wlr_scene_buffer_set_opacity(n, b->opacity);
++				n->point_accepts_input = ghostinput;
++				g->feet[i].node = &n->node;
++			}
 +		}
-+		return;
++		for (i = 0; i < g->nparts; i++) {
++			partcut(&g->parts[i], &main, 0);
++			if (g->feet[i].node)
++				partcut(&g->feet[i], &foot, hv - g->box.height);
++		}
++		scrollrods(&g->rods, g->tree, g->box.x, g->box.y, g->box.width - 1, g->box.height - 2, open, 1.0);
 +	}
-+	dissolveshow(&g->dis, pass, g->tree->node.x + g->box.x, g->tree->node.y + g->box.y,
-+			moncell(g->mon), 16.0 * (1.0 - cellease(t)));
 +}
 +
 +void
@@ -4760,9 +4301,10 @@
 +			wlr_scene_node_set_enabled(&((SessionLock *)cur_lock->data)->scene->node, 1);
 +	}
 +	wl_list_remove(&g->link);
-+	dissolveend(&g->dis);
++	rodsend(&g->rods);
 +	wlr_scene_node_destroy(&g->tree->node);
 +	free(g->parts);
++	free(g->feet);
 +	free(g);
 +}
 +
@@ -4773,8 +4315,8 @@
 +	return false;
 +}
 +
-+/* a ghost on a screen being washed goes on going over the wash, not under the old picture
-+ * (a window closed, a menu put away as the wash came: the wallpaper picker's Enter) */
++/* a ghost on a screen under the circle goes on going over it, not under the old picture
++ * (a window closed, a menu put away as the cover came: the wallpaper picker's Enter) */
 +void
 +ghostlift(Ghost *g)
 +{
@@ -4789,20 +4331,19 @@
 +		}
 +}
 +
-+/* ── the wash: a theme switch, a new wallpaper (docs/design-system.md §11) ──────────────
-+ * kawa-theme and kawa-wallpaper, through the fifo: "wash cover PATH" lays each screen as it
-+ * is over all of it (washcover: the scene composed once into a picture of its own, in
-+ * LyrWash), then answers "covered" into PATH, a fifo of the caller's; the change is made
-+ * under it; "wash go" washes it off (washframe): five drops of the new mood's darkest ink
-+ * (dwl.colors' "ink") land on the old picture and bleed out along a paper grain, in cells of
-+ * the wallpapers' pixel (moncell), a wet rim of ink at the front, over anim_wash_ms, eased —
-+ * and the pointer takes the new theme the moment the ink reaches it (washcursor). "wash
-+ * drop" ends it at once (the final state: another switch pressed meanwhile); a cover never
-+ * told to go goes by itself after anim_wash_hold_ms. What was dissolving away as it came
-+ * goes on over it (ghostlift); the drag icon, the lock and the saver lie above it. None at
-+ * all with animations off, without GLES 2, locked, on a screen that is off: "covered" at
-+ * once, the change seen as it is made */
-+#define WASH_RIM 0.0f   /* the wet rim: how far behind the front the ink still lies */
++/* ── the circle: a theme switch, a new ground (docs/design-system.md §11) ──────────────
++ * kawa-theme and kawa-wallpaper, through the fifo (kawa-wash): "wash cover PATH" lays each screen as
++ * it is over all of it (washcover: the scene composed once into a picture of its own, in LyrWash),
++ * then answers "covered" into PATH, a fifo of the caller's; the change is made under it; "wash go"
++ * takes it off (washframe): the new mood grows from the screen's centre in a circle until it covers
++ * the farthest corner, on nagare over anim_wash_ms — each pixel wholly old or new by its centre, the
++ * circle's rim 2 px of the new mood's accent (dwl.colors' "focus") — and the pointer takes the new
++ * theme the moment the circle reaches it (washcursor). "wash drop" ends it at once (the final state:
++ * another switch pressed meanwhile); a cover never told to go goes by itself after
++ * anim_wash_hold_ms. What was going away as it came goes on over it (ghostlift); the drag icon, the
++ * lock and the saver lie above it. None at all with animations off, without GLES 2, locked, on a
++ * screen that is off: "covered" at once, the change seen as it is made */
++#define WASH_RIM 2.0f   /* the rim: px of accent outside the new mood */
 +
 +/* the scene as it draws it, from node up, into pass: every node shown, bottom to top, at
 + * x, y in the picture (the screen's corner taken off) */
@@ -4817,41 +4358,17 @@
 +		wl_list_for_each(child, &wlr_scene_tree_from_node(node)->children, link)
 +			washwalk(pass, child, x, y);
 +	} else if (node->type == WLR_SCENE_NODE_RECT) {
-+		dissolvepart(pass, node, x, y, wlr_scene_rect_from_node(node)->color);
++		composepart(pass, node, x, y, wlr_scene_rect_from_node(node)->color);
 +	} else if (node->type == WLR_SCENE_NODE_BUFFER) {
 +		const float a[4] = { wlr_scene_buffer_from_node(node)->opacity, 0, 0, 0 };
-+		dissolvepart(pass, node, x, y, a);
++		composepart(pass, node, x, y, a);
 +	}
 +}
 +
-+/* each cell's moment: its distance from the middle of the screen (the default wallpapers' kanji,
-+ * design S180), over the distance to the farthest corner: the new theme
-+ * grows from there in a circle, stepped on the cell grid (the iris, design S173) */
-+static float *
-+washnoise(int gw, int gh, int cell)
-+{
-+	float *n = malloc((size_t)gw * (size_t)gh * sizeof(*n));
-+	float sx = 0.5f * gw * cell, sy = 0.5f * gh * cell, rmax = 0;
-+	int x, y, k;
-+	if (!n)
-+		return NULL;
-+	for (k = 0; k < 4; k++) {
-+		float ex = (k & 1 ? gw * cell : 0) - sx, ey = (k & 2 ? gh * cell : 0) - sy;
-+		rmax = MAX(rmax, sqrtf(ex * ex + ey * ey));
-+	}
-+	for (y = 0; y < gh; y++)
-+		for (x = 0; x < gw; x++) {
-+			float ex = (x + 0.5f) * cell - sx, ey = (y + 0.5f) * cell - sy;
-+			n[(size_t)y * gw + x] = MIN(sqrtf(ex * ex + ey * ey) / rmax, 0.9999f);
-+		}
-+	return n;
-+}
-+
-+/* the bleed's program, made once, in the renderer's context (inside a pass): a cell whose
-+ * moment has come is cleared (what is under the wash shows), one the front has just passed
-+ * is the wet rim (the ink, 55 %, over what is under it), the rest keep the old picture (the
-+ * fragment discarded). The moments come in two bytes a cell (red the high one, green the
-+ * low); rows count from the buffer's top, as the punch's */
++/* the circle's program, made once, in the renderer's context (inside a pass): one quad over the
++ * cover — a pixel the circle holds is cleared (what is under the cover shows), one on its rim is the
++ * accent, the rest keep the old picture (the fragment discarded). By each pixel's centre, from the
++ * screen's centre (symmetric: the buffer's rows may count either way) */
 +static int
 +washinit(void)
 +{
@@ -4860,66 +4377,44 @@
 +		"void main() { gl_Position = vec4(pos, 0.0, 1.0); }\n";
 +	static const char *fs =
 +		"#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
-+		"uniform sampler2D noise;\nuniform vec2 grid;\nuniform float cell;\n"
-+		"uniform float p;\nuniform float rim;\nuniform vec3 ink;\n"
++		"uniform vec2 centre;\nuniform float r;\nuniform float rim;\nuniform vec3 ink;\n"
 +		"void main() {\n"
-+		"  vec4 n = texture2D(noise, (floor(gl_FragCoord.xy / cell) + 0.5) / grid);\n"
-+		"  float v = (floor(n.r * 255.0 + 0.5) * 256.0 + floor(n.g * 255.0 + 0.5)) / 65535.0;\n"
-+		"  if (v >= p + rim) discard;\n"
-+		"  gl_FragColor = vec4(0.0);\n"
++		"  float d = distance(gl_FragCoord.xy, centre);\n"
++		"  if (d >= r + rim) discard;\n"
++		"  gl_FragColor = d < r ? vec4(0.0) : vec4(ink, 1.0);\n"
 +		"}\n";
 +	if (!(washprog = glprogram(vs, fs))) {
-+		wlr_log(WLR_ERROR, "the wash's shader would not build: a switch is seen as it is made");
++		wlr_log(WLR_ERROR, "the circle's shader would not build: a switch is seen as it is made");
 +		return 0;
 +	}
 +	washpos = glGetAttribLocation(washprog, "pos");
-+	washnoiseu = glGetUniformLocation(washprog, "noise");
-+	washgridu = glGetUniformLocation(washprog, "grid");
-+	washcellu = glGetUniformLocation(washprog, "cell");
-+	washpu = glGetUniformLocation(washprog, "p");
++	washcentreu = glGetUniformLocation(washprog, "centre");
++	washru = glGetUniformLocation(washprog, "r");
 +	washrimu = glGetUniformLocation(washprog, "rim");
 +	washinku = glGetUniformLocation(washprog, "ink");
 +	return 1;
 +}
 +
-+/* m as it is now, laid over all of it: 1, or 0 (no wash here) */
++/* m as it is now, laid over all of it: 1, or 0 (no circle here) */
 +int
 +washcover(Monitor *m)
 +{
-+	uint64_t linear = DRM_FORMAT_MOD_LINEAR;
-+	struct wlr_drm_format fmt = { .format = DRM_FORMAT_ARGB8888, .len = 1, .capacity = 1,
-+			.modifiers = &linear };
 +	Wash *w = &m->wash;
 +	struct wlr_render_pass *pass;
 +	struct wlr_scene_node *node;
 +	Ghost *g;
-+	uint32_t *px;
 +	int W = m->m.width, H = m->m.height;
-+	size_t i;
 +
 +	washend(m);                   /* (one at a time: the last at its end, this one over it) */
-+	if (!animations || !dissolveok() || locked || !m->wlr_output->enabled || m->asleep
-+			|| W <= 0 || H <= 0)
++	if (!animations || !drw || !wlr_renderer_is_gles2(drw) || locked || !m->wlr_output->enabled
++			|| m->asleep || W <= 0 || H <= 0)
 +		return 0;
-+	w->cell = moncell(m);
-+	w->gw = (W + w->cell - 1) / w->cell, w->gh = (H + w->cell - 1) / w->cell;
-+	if (!(w->noise = washnoise(w->gw, w->gh, w->cell))
-+			|| !(px = malloc((size_t)w->gw * (size_t)w->gh * 4)))
-+		goto fail;
-+	for (i = 0; i < (size_t)w->gw * (size_t)w->gh; i++) {
-+		unsigned v = (unsigned)lroundf(w->noise[i] * 65535.0f);
-+		px[i] = 0xff000000u | (v & 0xff) << 8 | v >> 8;   /* (ABGR8888: red the first byte) */
-+	}
-+	w->noisetex = wlr_texture_from_pixels(drw, DRM_FORMAT_ABGR8888, (uint32_t)w->gw * 4,
-+			(uint32_t)w->gw, (uint32_t)w->gh, px);
-+	free(px);
-+	/* (what is going away goes on above it; then the screen, up to the wash's own layer) */
++	/* (what is going away goes on above it; then the screen, up to the cover's own layer) */
 +	w->on = 1;
 +	wl_list_for_each(g, &ghosts, link)
 +		if (g->mon == m)
 +			ghostlift(g);
-+	if (!w->noisetex || !(w->snap = wlr_allocator_create_buffer(alloc, W, H, &fmt))
-+			|| !(pass = wlr_renderer_begin_buffer_pass(drw, w->snap, NULL)))
++	if (!(w->snap = ownbuffer(W, H)) || !(pass = wlr_renderer_begin_buffer_pass(drw, w->snap, NULL)))
 +		goto fail;
 +	wlr_render_pass_add_rect(pass, &(struct wlr_render_rect_options){
 +		.box = { 0, 0, W, H }, .color = { 0, 0, 0, 1 },
@@ -4930,10 +4425,11 @@
 +		washwalk(pass, node, -m->m.x, -m->m.y);
 +	}
 +	if (!wlr_render_pass_submit(pass) || !(w->snaptex = wlr_texture_from_buffer(drw, w->snap))
-+			|| !dissolvebegin(&w->dis, layers[LyrWash], W, H))
++			|| !(w->buf = ownbuffer(W, H)) || !(w->node = wlr_scene_buffer_create(layers[LyrWash], NULL)))
 +		goto fail;
-+	wlr_scene_node_set_position(&w->dis.node->node, m->m.x, m->m.y);
-+	wlr_scene_buffer_set_buffer(w->dis.node, w->snap);   /* (covering: the picture itself) */
++	w->node->point_accepts_input = ghostinput;
++	wlr_scene_node_set_position(&w->node->node, m->m.x, m->m.y);
++	wlr_scene_buffer_set_buffer(w->node, w->snap);   /* (covering: the picture itself) */
 +	wlr_output_schedule_frame(m->wlr_output);
 +	return 1;
 +fail:
@@ -4941,91 +4437,77 @@
 +	return 0;
 +}
 +
-+/* this frame of m's wash: 1 while it goes on */
++/* this frame of m's circle: 1 while it goes on */
 +int
 +washframe(Monitor *m, double now, int held)
 +{
 +	static const GLfloat quad[] = { -1, -1, 1, -1, -1, 1, 1, 1 };
-+	struct wlr_gles2_texture_attribs at;
 +	struct wlr_render_pass *pass;
 +	Wash *w = &m->wash;
-+	double t;
-+	float p;
++	double t, cx, cy, rmax, r;
 +	if (w->on != 2)
 +		return 0;
 +	if (held) {
-+		w->t0 += now - w->last;
-+		w->last = now;
++		animheld(&w->t0, &w->last, now);
 +		return 0;
 +	}
 +	w->last = now;
-+	t = (now - w->t0) / anim_wash_ms;
-+	FLOG("A %lld %s w %.4f %p\n", (long long)(now * 1000), m->wlr_output->name,
-+			t < 1.0 ? t : 1.0, (void *)w);
++	t = animat(m, &w->t0, now, anim_wash_ms);
++	FLOG("A %lld %s w %.4f %p\n", (long long)(now * 1000), m->wlr_output->name, t, (void *)w);
 +	if (t >= 1.0) {
 +		washend(m);
 +		return 0;
 +	}
-+	t = t * t * t * (t * (t * 6 - 15) + 10);   /* (smootherstep: no jolt as it starts or lands) */
-+	p = (float)(t * (1.0 + 2 * WASH_RIM) - WASH_RIM);
-+	/* the pointer's new theme, once the ink has reached it */
++	cx = m->m.width / 2.0, cy = m->m.height / 2.0;
++	rmax = sqrt(cx * cx + cy * cy);
++	r = nagare(t) * rmax;
++	/* the pointer's new theme, once the circle holds it */
 +	if (washcursor && cursor->x >= m->m.x && cursor->y >= m->m.y
-+			&& cursor->x < m->m.x + m->m.width && cursor->y < m->m.y + m->m.height) {
-+		int cx = MIN((int)(cursor->x - m->m.x) / w->cell, w->gw - 1);
-+		int cy = MIN((int)(cursor->y - m->m.y) / w->cell, w->gh - 1);
-+		if (w->noise[(size_t)cy * w->gw + cx] < p) {
-+			washcursor = 0;
-+			cursorload();
-+		}
++			&& cursor->x < m->m.x + m->m.width && cursor->y < m->m.y + m->m.height
++			&& hypot(floor(cursor->x - m->m.x) + 0.5 - cx, floor(cursor->y - m->m.y) + 0.5 - cy) < r) {
++		washcursor = 0;
++		cursorload();
 +	}
-+	if (!(pass = wlr_renderer_begin_buffer_pass(drw, w->dis.buf, NULL))) {
++	if (!(pass = wlr_renderer_begin_buffer_pass(drw, w->buf, NULL))) {
 +		washend(m);
 +		return 0;
 +	}
 +	wlr_render_pass_add_texture(pass, &(struct wlr_render_texture_options){
-+		.texture = w->snaptex, .dst_box = { 0, 0, w->dis.buf->width, w->dis.buf->height },
++		.texture = w->snaptex, .dst_box = { 0, 0, w->buf->width, w->buf->height },
 +		.filter_mode = WLR_SCALE_FILTER_NEAREST, .blend_mode = WLR_RENDER_BLEND_MODE_NONE });
 +	if (washprog || washinit()) {
-+		wlr_gles2_texture_get_attribs(w->noisetex, &at);
 +		glDisable(GL_BLEND);
 +		glUseProgram(washprog);
-+		glActiveTexture(GL_TEXTURE0);
-+		glBindTexture(at.target, at.tex);
-+		glTexParameteri(at.target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-+		glTexParameteri(at.target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-+		glUniform1i(washnoiseu, 0);
-+		glUniform2f(washgridu, (GLfloat)w->gw, (GLfloat)w->gh);
-+		glUniform1f(washcellu, (GLfloat)w->cell);
-+		glUniform1f(washpu, p);
++		glUniform2f(washcentreu, (GLfloat)cx, (GLfloat)cy);
++		glUniform1f(washru, (GLfloat)r);
 +		glUniform1f(washrimu, WASH_RIM);
-+		glUniform3f(washinku, washink[0], washink[1], washink[2]);
++		glUniform3f(washinku, focuscolor[0][0], focuscolor[0][1], focuscolor[0][2]);
 +		glEnableVertexAttribArray(washpos);
 +		glVertexAttribPointer(washpos, 2, GL_FLOAT, GL_FALSE, 0, quad);
 +		glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 +		glDisableVertexAttribArray(washpos);
-+		glBindTexture(at.target, 0);
 +		glUseProgram(0);
 +	}
 +	wlr_render_pass_submit(pass);
-+	wlr_scene_buffer_set_buffer_with_damage(w->dis.node, w->dis.buf, NULL);
++	wlr_scene_buffer_set_buffer_with_damage(w->node, w->buf, NULL);
 +	return 1;
 +}
 +
-+/* m's wash gone (its end, or dropped: what is under it shown); the pointer's new theme, if
-+ * it waited for an ink no longer coming */
++/* m's circle gone (its end, or dropped: what is under it shown); the pointer's new theme, if
++ * it waited for a circle no longer coming */
 +void
 +washend(Monitor *m)
 +{
 +	Wash *w = &m->wash;
-+	int was = w->on || w->dis.node;
-+	dissolveend(&w->dis);
++	int was = w->on || w->node;
++	if (w->node)
++		wlr_scene_node_destroy(&w->node->node);
 +	if (w->snaptex)
 +		wlr_texture_destroy(w->snaptex);
-+	if (w->noisetex)
-+		wlr_texture_destroy(w->noisetex);
 +	if (w->snap)
 +		wlr_buffer_drop(w->snap);
-+	free(w->noise);
++	if (w->buf)
++		wlr_buffer_drop(w->buf);
 +	memset(w, 0, sizeof(*w));
 +	if (was)
 +		wlr_output_schedule_frame(m->wlr_output);
@@ -5055,7 +4537,7 @@
 +	return 0;
 +}
 +
-+/* the covers bleed away (the change is made: "wash go", or the hold is over) */
++/* the covers give way to the circle (the change is made: "wash go", or the hold is over) */
 +int
 +washtimeout(void *data)
 +{
@@ -5212,7 +4694,7 @@
  }
  
  void
-@@ -2961,6 +6869,9 @@ void
+@@ -2961,6 +6349,9 @@ void
  unlocksession(struct wl_listener *listener, void *data)
  {
  	SessionLock *lock = wl_container_of(listener, lock, unlock);
@@ -5222,34 +4704,33 @@
  	destroylock(lock, 1);
  }
  
-@@ -2968,7 +6879,26 @@ void
+@@ -2968,7 +6359,25 @@ void
  unmaplayersurfacenotify(struct wl_listener *listener, void *data)
  {
  	LayerSurface *l = wl_container_of(listener, l, unmap);
-+	double from = 0;
++	double from = 1.0;
  
-+	/* (its last picture goes — from as far as it had come in, if it was coming) */
++	/* (its last picture rolls up — from as far as it had unrolled, if it was coming) */
 +	if (l->animin)
-+		from = 1.0 - (nowms() - l->animt0) / l->la->in_ms;
++		from = de(animnow(l->animt0, l->la->in_ms));
 +	layerstop(l);
-+	dissolveend(&l->mount);           /* (the ghost rolling up draws its rods from here) */
++	rodsend(&l->mount);               /* (the ghost rolling up draws its rods from here) */
 +	if (l->la && l->la->out_ms && layerok(l) && l->scene->node.enabled && l->mon
 +			&& l->mon->wlr_output->enabled) {
 +		if (l->saver) {
 +			/* (the saver: the lock's own scroll, rolling up off the desktop; over the lock — the same
 +			 * picture, awake — it is gone at once) */
 +			if (!locked)
-+				ghostrollup(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, 1.0, 2);
-+		} else if (l->la->roll)
-+			ghostrollup(l->mon, l->scene, l->scene->node.parent, l->la->out_ms,
-+					scrollopen(1.0 - (from < 0 ? 0 : from)), l->la->mount);
-+		else
-+			ghosttree(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, from < 0 ? 0 : from);
++				ghostrollup(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, 1.0, 3);
++		} else {
++			ghostrollup(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, from,
++					l->la->mount ? 2 : 1);
++		}
 +	}
  	l->mapped = 0;
  	wlr_scene_node_set_enabled(&l->scene->node, 0);
  	if (l == exclusive_focus)
-@@ -2977,6 +6907,14 @@ unmaplayersurfacenotify(struct wl_listen
+@@ -2977,6 +6386,14 @@ unmaplayersurfacenotify(struct wl_listen
  		arrangelayers(l->mon);
  	if (l->layer_surface->surface == seat->keyboard_state.focused_surface)
  		focusclient(focustop(selmon), 1);
@@ -5264,7 +4745,7 @@
  	motionnotify(0, NULL, 0, 0, 0, 0);
  }
  
-@@ -2985,12 +6923,27 @@ unmapnotify(struct wl_listener *listener
+@@ -2985,12 +6402,25 @@ unmapnotify(struct wl_listener *listener
  {
  	/* Called when the surface is unmapped, and should no longer be shown. */
  	Client *c = wl_container_of(listener, c, unmap);
@@ -5275,13 +4756,11 @@
  	}
  	if (c == focused_client)
  		focused_client = NULL;
-+	/* a window that was on screen drops away, a popup rolls up (one closed while it unrolled: from
-+	 * what it showed); one sliding away just goes */
-+	if (ispopup(c) && warmanimok(c) && c->scene->node.enabled && !c->awaitmap && VISIBLEON(c, c->mon))
-+		ghostscroll(c, c->anim == AnimUnroll ? scrollopen(c->animp) : 1.0);
-+	else if ((c->anim == AnimNone || c->anim == AnimOpen) && animok(c) && c->scene->node.enabled
-+			&& !c->awaitmap && VISIBLEON(c, c->mon))
-+		ghostclient(c);
++	/* a window that was on screen rolls up into its top edge, a popup between its rods (one closed
++	 * while it unrolled: from as far as it was open); one sliding away just goes */
++	if (c->scene->node.enabled && !c->awaitmap && VISIBLEON(c, c->mon) && c->anim != AnimTag
++			&& (ispopup(c) ? warmanimok(c) : animok(c)))
++		ghostscroll(c, c->anim == AnimUnroll ? unrollopen(c) : 1.0);
 +	animdrop(c);
 +	if (c->rolling)              /* (its scroll rolls up on its own) */
 +		c->rolling->of = NULL, c->rolling = NULL;
@@ -5292,7 +4771,7 @@
  
  	if (client_is_unmanaged(c)) {
  		if (c == exclusive_focus) {
-@@ -3110,10 +7063,12 @@ updatemons(struct wl_listener *listener,
+@@ -3110,10 +6540,12 @@ updatemons(struct wl_listener *listener,
  	}
  
  	if (selmon && selmon->wlr_output->enabled) {
@@ -5305,7 +4784,7 @@
  		focusclient(focustop(selmon), 1);
  		if (selmon->lock_surface) {
  			client_notify_enter(selmon->lock_surface->surface,
-@@ -3168,13 +7123,74 @@ urgent(struct wl_listener *listener, voi
+@@ -3168,13 +6600,70 @@ urgent(struct wl_listener *listener, voi
  void
  view(const Arg *arg)
  {
@@ -5322,9 +4801,9 @@
 +	dropmenu(); /* a menu open (the launcher, the quick settings) closes too */
 +	was = m->tagset[m->seltags];
 +	now = arg->ui & TAGMASK ? arg->ui & TAGMASK : m->tagset[m->seltags ^ 1];
-+	/* the windows of the workspace left go out on the strip, those of the one shown come in — from
-+	 * the right going to a higher one, from the left to a lower; one on both stays. Not
-+	 * while either holds a full-screen window */
++	/* the workspace left slides out, the one shown in (§11): the next one lies a screen's width
++	 * beyond, a higher one on the right; one on both stays. Not while either holds a full-screen
++	 * window */
 +	slide = animations && !locked && was && now;
 +	wl_list_for_each(c, &clients, link)
 +		if (c->mon == m && c->isfullscreen && (c->tags & (was | now)))
@@ -5332,11 +4811,11 @@
 +	dir = slide && __builtin_ctz(now) > __builtin_ctz(was) ? 1 : -1;
 +	wl_list_for_each(c, &clients, link) {
 +		c->bwas = c->bcolor;
-+		if (!slide && c->mon == m && (c->anim == AnimIn || c->anim == AnimOut))
++		if (!slide && c->mon == m && c->anim == AnimTag)
 +			animstop(c);
 +	}
 +	if (!slide)                          /* (no strip under way any more) */
-+		m->stript0 = 0.0;
++		m->stripon = 0;
 +	m->seltags ^= 1; /* toggle sel tagset */
  	if (arg->ui & TAGMASK)
 -		selmon->tagset[selmon->seltags] = arg->ui & TAGMASK;
@@ -5346,32 +4825,27 @@
 +	focusclient(focustop(m), 1);
 +	arrange(m);
 +	if (slide) {
-+		stripstart(m, dir, was);
++		int done = stripstart(m, dir);
 +		wl_list_for_each(c, &clients, link) {
 +			int before, after;
 +			if (c->mon != m || c->awaitmap || !animok(c))
 +				continue;
 +			before = (c->tags & was) != 0;
 +			after = (c->tags & now) != 0;
-+			if (c->anim == AnimIn || c->anim == AnimOut) {
++			if (c->anim == AnimTag) {
 +				/* (a switch during the last one's move: what is on its way goes on with the strip,
-+				 * from where it stands, at its speed; the workspace in front ends on its place) */
++				 * from where it stands; one on both stays) */
 +				if (before && after) {
 +					animstop(c);
 +				} else {
-+					int x, w = stripw(m);
-+					c->animp = tagprogress(c, nowms() - c->animt0);   /* (its place now, not at the last frame) */
-+					x = tagdx(c);
-+					/* (whole strips off its place, whatever the wave left it: off the screen at the end) */
-+					tagmove(c, after ? AnimIn : AnimOut, x, after ? 0 : (int)lround((double)(x + m->stripd) / w) * w,
-+							m->stripv, 0);
++					animstart(c, AnimTag, c->tagx0 + done);
++					wlr_scene_node_set_enabled(&c->scene->node, 1);
 +				}
-+				wlr_scene_node_set_enabled(&c->scene->node, 1);
 +			} else if (before && !after) {
-+				animstart(c, AnimOut, dir);
++				animstart(c, AnimTag, 0);
 +				wlr_scene_node_set_enabled(&c->scene->node, 1);
 +			} else if (!before && after) {
-+				animstart(c, AnimIn, dir);
++				animstart(c, AnimTag, m->stripx0);
 +			}
 +		}
 +		/* a window on its way out keeps the frame it had: the focus is on the next one
@@ -5379,19 +4853,20 @@
 +		 * flicker under the bar at every quick switch (its colours are set right when it
 +		 * is gone: animstop) */
 +		wl_list_for_each(c, &clients, link)
-+			if (c->mon == m && c->bwas && c->anim == AnimOut)
++			if (c->mon == m && c->bwas && tagleaving(c))
 +				client_set_border_color(c, c->bwas);
++		wlr_output_schedule_frame(m->wlr_output);
 +	}
  	printstatus();
  }
  
-@@ -3231,8 +7247,12 @@ xytonode(double x, double y, struct wlr_
+@@ -3231,8 +6720,12 @@ xytonode(double x, double y, struct wlr_
  					wlr_scene_buffer_from_node(node))->surface;
  	}
  
 -	if (psurface) *psurface = surface;
  	toplevel_from_wlr_surface(surface, pc, pl);
-+	if (pc && *pc && (*pc)->anim == AnimOut) {   /* sliding away: no longer there */
++	if (pc && *pc && tagleaving(*pc)) {   /* sliding away: no longer there */
 +		*pc = NULL;
 +		surface = NULL;
 +	}
@@ -5399,7 +4874,7 @@
  }
  
  void
-@@ -3279,6 +7299,23 @@ activatex11(struct wl_listener *listener
+@@ -3279,6 +6772,23 @@ activatex11(struct wl_listener *listener
  		wlr_xwayland_surface_activate(c->surface.xwayland, 1);
  }
  
@@ -5423,7 +4898,7 @@
  void
  associatex11(struct wl_listener *listener, void *data)
  {
-@@ -3293,8 +7330,9 @@ configurex11(struct wl_listener *listene
+@@ -3293,8 +6803,9 @@ configurex11(struct wl_listener *listene
  {
  	Client *c = wl_container_of(listener, c, configure);
  	struct wlr_xwayland_surface_configure_event *event = data;
@@ -5434,7 +4909,7 @@
  		wlr_xwayland_surface_configure(c->surface.xwayland,
  				event->x, event->y, event->width, event->height);
  		return;
-@@ -3325,6 +7363,7 @@ createnotifyx11(struct wl_listener *list
+@@ -3325,6 +6836,7 @@ createnotifyx11(struct wl_listener *list
  	LISTEN(&xsurface->events.destroy, &c->destroy, destroynotify);
  	LISTEN(&xsurface->events.dissociate, &c->dissociate, dissociatex11);
  	LISTEN(&xsurface->events.request_activate, &c->activate, activatex11);
@@ -5489,7 +4964,7 @@
  static inline void
 --- a/config.def.h
 +++ b/config.def.h
-@@ -6,14 +6,41 @@
+@@ -6,14 +6,43 @@
  /* appearance */
  static const int sloppyfocus               = 1;  /* focus follows mouse */
  static const int bypass_surface_visibility = 0;  /* 1 means idle inhibitors will disable idle tracking even if it's surface isn't visible  */
@@ -5508,34 +4983,36 @@
 +static float urgentcolor[3][4]             = { COLOR(0x222222ff), COLOR(0xff5555ff), COLOR(0xa00000ff) };
  /* This conforms to the xdg-protocol. Set the alpha to zero to restore the old behavior */
  static const float fullscreen_bg[]         = {0.0f, 0.0f, 0.0f, 1.0f}; /* You can also use glsl colors */
-+/* animations (dwl.patch): new windows come and go in a mosaic, workspaces move wall to wall, popups
-+ * unroll; every frame, timed to when it is shown. 0: none */
++/* animations (dwl.patch; docs/design-system.md §11, S206: one family, two curves — de 1 − (1 − p)³ for
++ * the desk, nagare (smootherstep) for the whole screen; whole pixels, nothing fades, nothing bounces):
++ * a window, a menu, a notice unrolls from its top edge and rolls up into it; tiled windows making room
++ * and a workspace move slide; the lock and the saver roll down over the desktop and up off it on the
++ * lacquer rod; a theme switch is the circle. Stepped by the screen's own refreshes; never a full-screen
++ * window. 0: everything at once */
 +static const int animations                = 1;
-+static const unsigned int anim_open_ms     = 200;  /* a window opening */
-+static const unsigned int anim_close_ms    = 200;  /* …closing */
-+static const unsigned int anim_tag_ms      = 360;  /* a workspace move, all of it */
-+static const unsigned int anim_tag_wave    = 0;    /* …ms between the first window's start and the last's */
-+static const unsigned int anim_unlock_ms   = 900;   /* the lock coming down over the desktop, rolling up off it */
-+static const unsigned int anim_unroll_ms   = 460;   /* a warm window shown: unrolls from its top edge */
-+static const unsigned int anim_rollup_ms   = 240;   /* …put away: rolls up into it */
-+static const unsigned int anim_slide_ms    = 300;   /* tiled windows sliding to their new places */
-+static const unsigned int anim_wash_ms     = 1200;  /* a theme switch, a new wallpaper: the ink wash */
++static const unsigned int anim_open_ms     = 180;  /* an unroll: a window, a warm window shown (de) */
++static const unsigned int anim_close_ms    = 140;  /* …its roll-up: closed, put away (de) */
++static const unsigned int anim_slide_ms    = 180;  /* tiled windows making room (de) */
++static const unsigned int anim_tag_ms      = 260;  /* a workspace move: the slide (de) */
++static const unsigned int anim_lock_ms     = 720;  /* the lock rolling down over the desktop (nagare) */
++static const unsigned int anim_unlock_ms   = 600;  /* …and up off it, the password right (nagare) */
++static const unsigned int anim_wash_ms     = 640;  /* a theme switch, a new ground: the circle (nagare) */
 +static const unsigned int anim_wash_hold_ms = 3000; /* …a cover never told to go goes then */
-+/* layer surfaces by namespace: in (ms), out (ms), whether it rolls (else it dissolves), whether it
-+ * stays a scroll while shown (its rods round it); others at once */
++/* layer surfaces, by their namespace (§11): a menu, a dialog, a notice unrolls (de) and rolls up; a menu
++ * stays mounted while shown (its two rods and the silk round its frame); the saver rolls up off the
++ * desktop as the lock (nagare; over the lock, the same picture awake: at once). Any other (the bar, the
++ * level display, the ground, the cover): at once */
 +static const LayerAnim layeranims[] = {
-+	/* namespace        in ms  out ms  rolls  mounted */
-+	{ "kawa-panel",     300,   240,    1,     1 },
-+	{ "kawa-dialog",    300,   240,    1,     0 },
-+	{ "kawa-dim",       180,   120,    0,     0 },
-+	{ "notifications",  240,   200,    0,     0 },
-+	{ "kawa-level",     0,     300,    0,     0 },
-+	{ "kawa-saver",     0,     900,    0,     0 },
++	/* namespace        in ms  out ms  mounted */
++	{ "kawa-panel",     180,   140,    1 },
++	{ "kawa-dialog",    180,   140,    0 },
++	{ "notifications",  180,   140,    0 },
++	{ "kawa-saver",     0,     600,    0 },
 +};
  
  /* tagging - TAGCOUNT must be no greater than 31 */
  #define TAGCOUNT (9)
-@@ -33,7 +60,7 @@ static const Layout layouts[] = {
+@@ -33,7 +62,7 @@ static const Layout layouts[] = {
  	/* symbol     arrange function */
  	{ "[]=",      tile },
  	{ "><>",      NULL },    /* no layout function means floating behavior */
@@ -5544,7 +5021,7 @@
  };
  
  /* monitors */
-@@ -125,8 +152,6 @@ static const Key keys[] = {
+@@ -125,8 +154,6 @@ static const Key keys[] = {
  	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_Return,      spawn,            {.v = termcmd} },
  	{ MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
  	{ MODKEY,                    XKB_KEY_k,           focusstack,       {.i = -1} },
@@ -5553,7 +5030,7 @@
  	{ MODKEY,                    XKB_KEY_h,           setmfact,         {.f = -0.05f} },
  	{ MODKEY,                    XKB_KEY_l,           setmfact,         {.f = +0.05f} },
  	{ MODKEY,                    XKB_KEY_Return,      zoom,             {0} },
-@@ -134,7 +159,6 @@ static const Key keys[] = {
+@@ -134,7 +161,6 @@ static const Key keys[] = {
  	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_c,           killclient,       {0} },
  	{ MODKEY,                    XKB_KEY_t,           setlayout,        {.v = &layouts[0]} },
  	{ MODKEY,                    XKB_KEY_f,           setlayout,        {.v = &layouts[1]} },

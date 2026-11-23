@@ -31,15 +31,15 @@ has "$(fn ispanel)" '!strcmp(l->layer_surface->namespace, "kawa-panel")' '!strcm
 has "$(cat "$REPO/bin/kawa-panel")" 'def build_window(name="kawa-panel"):' 'GtkLayerShell.set_namespace(win, name)' 'win, area = build_window("kawa-dialog")' "(the names dwl knows the panel by: a menu, a dialog)"
 
 case_ "s12d: a menu stays a scroll while open (its rods and silk round it, mounted), a dialog draws its own"
-has "$(cat "$REPO/src/dwl/config.h")" '{ "kawa-panel",     200,   130,    1,     1 },' '{ "kawa-dialog",    200,   130,    1,     0 },'
+has "$(cat "$REPO/src/dwl/config.h")" '{ "kawa-panel",     180,   140,    1 },' '{ "kawa-dialog",    180,   140,    0 },'
 f=$(fn layermount)
-has "$f" '!l->la->mount || !l->mapped' 'dissolveend(&l->mount);' 'k.box.width - 1, k.box.height - 2, 1.0, 1.0);'
+has "$f" '!l->la->mount || !l->mapped' 'rodsend(&l->mount);' 'box.width - 1, box.height - 2, 1.0, 1.0);'
 has "$(fn layerstop)" 'layermount(l);'
 has "$(hunks commitlayersurfacenotify)" "+	layermount(l);"
-has "$(cat "$P")" '+	dissolveend(&l->mount);           /* (the ghost rolling up draws its rods from here) */' '+					scrollopen(1.0 - (from < 0 ? 0 : from)), l->la->mount);'
-has "$(hunks destroylayersurfacenotify)" 'dissolveend(&l->mount);'
-has "$(fn layerdissolve)" 'scrollopen(p), 1.0);'
-has "$(fn ghostapply)" 'scrollshut(t), 1.0);'
+has "$(cat "$P")" '+	rodsend(&l->mount);               /* (the ghost rolling up draws its rods from here) */' '+			ghostrollup(l->mon, l->scene, l->scene->node.parent, l->la->out_ms, from,'
+has "$(hunks destroylayersurfacenotify)" 'rodsend(&l->mount);'
+has "$(fn layerroll)" 'scrollrods(&l->rods, l->scene->node.parent, x, y, W - 1, H - 2, de(p), 1.0);'
+has "$(fn ghostapply)" 'scrollrods(&g->rods, g->tree, g->box.x, g->box.y, g->box.width - 1, g->box.height - 2, open, 1.0);'
 
 case_ "a layer surface's commit (mapped, gone, moved): the pointer re-checked once the commit is done"
 f=$(hunks commitlayersurfacenotify)
