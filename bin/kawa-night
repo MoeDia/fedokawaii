@@ -19,7 +19,9 @@ case ${1:-} in
 esac
 STATE=${XDG_STATE_HOME:-$HOME/.local/state}/fedokawaii/night
 STEPS=(5500 5000 4500 4000 3500 3000 2500)
-running() { pgrep -xu "$UID" gammastep >/dev/null; }
+# this session's gammastep: its runtime folder (another session's — a kit's, a second login's — is never touched)
+MINE=(-xu "$UID" --env "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}")
+running() { pgrep "${MINE[@]}" gammastep >/dev/null; }
 # what is kept: on|off and the warmth (one of STEPS; anything else is read as the default)
 power=off warmth=4000
 read -r p w 2>/dev/null <"$STATE"
@@ -27,10 +29,10 @@ read -r p w 2>/dev/null <"$STATE"
 [[ " ${STEPS[*]} " == *" ${w:-} "* ]] && warmth=$w
 keep() { mkdir -p "${STATE%/*}" && printf '%s %s\n' "$power" "$warmth" >"$STATE.$$" && mv -f "$STATE.$$" "$STATE"; }
 
-stop() {   # every gammastep of yours ended, and gone before this returns (-r: no fade on the way out)
-  pkill -xu "$UID" gammastep || return 0
+stop() {   # this session's gammastep ended, and gone before this returns (-r: no fade on the way out)
+  pkill "${MINE[@]}" gammastep || return 0
   for _ in {1..40}; do running || return 0; sleep 0.05; done
-  pkill -KILL -xu "$UID" gammastep
+  pkill -KILL "${MINE[@]}" gammastep
 }
 start() {  # one gammastep at the warmth, day and night alike (-t W:W): the place does not
   # matter, so none is given (0:0); -r: it changes at once, no fade; -m wayland: dwl's gamma

@@ -129,6 +129,18 @@ rc 0 kawa-state restore; settle 1
 for _ in {1..300}; do grep -q '^cleanmic=' "$ST/settings" || break; /bin/sleep 0.02; done
 eq "$(kawa-state list)" "bluetooth=off"; eq "$(rec bluetooth)" $'ok\toff'; eq "$(rec cleanmic)" ""
 
+case_ "the night light of this session only: another session's gammastep (a kit's, a second login's: another runtime folder) is never ended"
+setup; rm -f "$STUBS/pgrep" "$STUBS/pkill" "$STUBS/gammastep"   # (the real pgrep and pkill, on sandbox processes only)
+mkdir -p "$TMP/fake" "$TMP/other-run"; cp /usr/bin/sleep "$TMP/fake/gammastep"
+"$TMP/fake/gammastep" 300 & here=$!
+XDG_RUNTIME_DIR=$TMP/other-run "$TMP/fake/gammastep" 300 & there=$!
+eq "$(kawa-night)" 4000K "this session's own: on, at the default warmth"
+rc 0 kawa-night off
+for _ in {1..100}; do kill -0 "$here" 2>/dev/null || break; /bin/sleep 0.02; done
+kill -0 "$here" 2>/dev/null && _no "this session's gammastep stayed" || _ok
+kill -0 "$there" 2>/dev/null && _ok || _no "another session's gammastep was ended"
+kill "$here" "$there" 2>/dev/null; wait "$here" "$there" 2>/dev/null
+
 case_ "restore with nothing set: the record says this boot, nothing else"
 setup; rc 0 kawa-state restore; eq "$(cat "$ST/restored")" "boot boot-1"
 

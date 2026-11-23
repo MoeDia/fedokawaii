@@ -49,7 +49,7 @@ wake() {   # every bar draws the change at once (each listens on a fifo of its o
   for w in "$RUN"/kawa-bar.wake.*; do [[ -p $w ]] && { printf '\n' 1<>"$w"; } 2>/dev/null; done
   return 0
 }
-stop_ring() { pkill -u "$UID" -f '(^|/)kawa-timer ring [0-9]+$' 2>/dev/null; return 0; }   # (the one before)
+stop_ring() { pkill -u "$UID" --env "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}" -f '(^|/)kawa-timer ring [0-9]+$' 2>/dev/null; return 0; }   # (the one before)
 nap() {   # nap SECONDS (a fraction too) — a read that times out on a fifo of its own: no process
   local w=$RUN/kawa-timer.nap.$BASHPID fd
   mkfifo -m 600 -- "$w" && exec {fd}<>"$w" && rm -f -- "$w" || return 1

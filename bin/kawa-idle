@@ -21,7 +21,7 @@ case ${1:-} in
 esac
 run=${XDG_RUNTIME_DIR:-/run/user/$UID}
 if [[ $1 == back ]]; then
-  pkill -u "$UID" -f "kawa-idle (away|dark)$" 2>/dev/null
+  pkill -u "$UID" --env "XDG_RUNTIME_DIR=$run" -f "kawa-idle (away|dark)$" 2>/dev/null   # (this session's)
   exit 0
 fi
 # one of each at a time (a second "away" while the first still waits: nothing more)
