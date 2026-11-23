@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 03:20): 38 plan rows open: lane A 12 (sh00 vi i04 i10 v01 x01 x03 A9 fk1 fk2 fk3 o42c); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 ws1 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 30 (5.0/h); at that pace the plan is finished Tue 24 Nov 10:00. Nitpicks (S207.1: nothing ships while one is open): 814 open, 15 settled in the last hour, 39.2/h over 6 h: finished Wed 25 Nov 00:00.
+ROWS LEFT (Tue 24 Nov 03:25): 38 plan rows open: lane A 12 (sh00 vi i04 i10 v01 x01 x03 A9 fk1 fk2 fk3 o42c); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 ws1 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 29 (4.8/h); at that pace the plan is finished Tue 24 Nov 11:00. Nitpicks (S207.1: nothing ships while one is open): 812 open, 17 settled in the last hour, 31.8/h over 6 h: finished Wed 25 Nov 04:00.
 
 overseer: 03:10 Tue, 18 open findings (O6 O27 O32 O34 O47 O48 O50 O52 O53 O54 O55 O56 O57 O58 O59 O60-tooling O61 O62) + ruling O9. Checked fixed: O45 (test_upkeep 335/0 on ce5d80f1, rc=0 01:23), O49 (a8310891: B and D dead, A and C live, answers.md:81). Re-run by the overseer: test_lesson_wording 7/1 (red on main since 3c3bf4ad, 22:01 Mon: O54), test_bargaps 7/0. New: O54 (main red 5 h, lesson firefox-search-tabs, lane A). O55 (a18 and gd02 uncommitted since 01:18, so HEAD still has 116 code-judged and 27 days-88-90 cells; 7 file-judged cells left in the tree; lane C). O56 (x03 closed before his approval, and the mock is a 7-glyph font diagram, not the bar at 2x; lane A). O57 (nitpicks: 0 settled 01:00-03:00, 829 open; n15 had 5 sittings with nothing closed, 4a3ebce2 says it again; n02 and n03 never started; the helium/widevine reason is wrong, O35's lines are deliberate; lane C). O58 (fk1 suite3 ended 01:44 with 7 of 199 red, test_front 38/112, nobody named them; fk2 'running' with no unit; lane A). O59 (soak over: kawa-panel's own memory monotonic 44.5 to 47.5 MB, +0.67 MB/h; kit exit 2 from kit.sh edited under the run, while the verdict says pass; lane C). O60 (the shared index held staged deletions of r29-note-B5g and the handover's index rule; the overseer unstaged them under commit.lock, the working tree untouched; the tooling guard is lane C's). O61 (step-down fixed at 5 h ignores the 02:20 reset, so Opus rows run on Sonnet until about 06:36; every lane at the limit 01:36-02:25; 6-minute sittings; no meter line). O62 (his waybar and panel run in r29-* transient units). Pace 01:00-03:00: 15 commits (A 5, B 1, C 9, 5 of C's being 'none closable' or plan); about 50 minutes lost to the limit. Plan: 167 done / 2 now / 3 running / 33 todo. Audit at HEAD: 54 fail, 116 code-judged (7 in the tree). No tag since v2026.11.19. ws1's suite runs on bc1bf24a (started 02:16). Units: r29-continue (+@A), r29-pulse.timer and r29-watch.timer active; @B and @D off by lanes-off.
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
@@ -101,6 +101,8 @@ budget: lane A 03:05 sitting: x04 closed (su09 to k5, sa09 on ROUGH), x03 back t
 budget: lane A 03:12 sitting: x03 still waiting; kit bar before/after is identical (day sign only), the changed signs need forced states, next sitting; no subagents
 budget: lane C, sitting 03:12: 7 rows closed (n15 2, n02 5), n15 handed to B's sheets, n02 now; O57 answered
 budget: lane C, Tue 24 Nov 03:18 sonnet: n02 8 closed (round-28 plan rows prove them); rest are r28 pack/sheet claims whose files are gone or need B's sheets; no O blocks answered
+budget: lane A Tue 24 Nov 03:21 sonnet: x03 real bug found (the bar's font is Sumi Bar, the earlier trim hit Sumi Face): moon trimmed, test first, before/after crops made; x03 waits for his yes; no subagents
+budget: lane C n02 03:24: closed 2 rows (S1.5, S36.1) with measured proof; the other ~534 n02 rows describe round-28 process/pulse behaviour that no sheet or test shows and need hand-off to a state (O34); no O block answered
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -109,7 +111,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 03:20 Dubai
+# Round 29 pulse, Tue 24 Nov 03:25 Dubai
 
 Plan: 167 done, 2 now, 3 running, 33 todo
 
@@ -315,6 +317,8 @@ Plan: 167 done, 2 now, 3 running, 33 todo
 ## Last commits
 
 ```
+6e6fb73a Tue 03:24 r29 C: n02: S1.5 and S36.1 closed on du (80M) and is-enabled (not-found); 2 of 536 open n02 rows, the rest need sheets or state hand-offs
+4fbef942 Tue 03:21 r29 A: x03: Sumi Bar's signs end at their ink (the moon began 2 px in; the earlier trim reached only Sumi Face); test_bargaps case
 cdde095d Tue 03:18 r29 C: n02: 8 round-28 process/tooling nitpicks closed on their done plan rows (S6.2 S6.4 S11.5 S32.2 S33.3 S34.2 S29.3 S32.3)
 c1878ce6 Tue 03:12 r29 C: n02: S73.22 S80.2 S64.3 S64.1 S60.2b closed on plan/tree state (5 rows)
 7f740b1c Tue 03:10 r29 C: n15: S117.3a and S175.2a closed on greps and test_superseded/test_release green (2 rows)
@@ -328,8 +332,6 @@ a0e2e989 Tue 02:48 r29 C: n15: S79.0 grep-checked (greeter still LK-2 dmg), lock
 e204ebc0 Tue 02:39 r29 A: x03: the bar's signs end where their ink does (17 glyphs of Sumi Face; the volume's slot kept); test_bargaps case red before, green now
 b6e1006b Tue 02:36 r29 C: n12 done as a pass (security rows each wait on a named later row), n15 now
 c7f6ce71 Tue 02:31 r29 A: x02: tiled windows making room slide each edge (place and size), no more size jump across neighbours: slidenow, slidew/slideh, the window asked for the larger size while sliding (sizeclient); border-check --windows: mfact/close/open held, residual overlaps are ghosts/swaps seen clean; test_dwl_anim 218/0, test_popups 23/0, test_single_border 25/0, anim-check all held
-2b2c16ac Tue 02:29 r29 C: nm1 done: 551 open nitpicks mapped to n-rows (n02 266, n03 106, n04 44, n05 66, n12 10), new row n15 for 59 left by n08-n11; n12 now
-bc1bf24a Tue 01:31 r29 A: r29 x02: border-check --windows: every app window's frame judged in a picture or a recording frame (§12: hairline runs, sides, kanagu against a still, shadow darker than the ground beyond, no second line, no tick, closed 24 rows; frames under another window masked); test_single_border 25/0 (the new case red on the old tool: no --windows). Found with it: tiled windows sliding at their new size over their neighbours; the dwl fix is in src/dwl/dwl.patch's working copy, not in this commit (plan row x02)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
