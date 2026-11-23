@@ -1,5 +1,15 @@
 # Round 29 — the handover for every sitting (read this, then the `now` row; nothing else of history)
 
+**Since S200-S209 (O1, 23 Nov): the S174 deadline (Wed 18 Nov 06:50) is expired and the S174 order below is history.**
+The order now: A the S206 design (motion section, motion build, solid ground, magnets, text voice) -> B the S203/S204/S207.2
+sheets (shoot all, judge, fix, re-judge, per area) -> C nitpicks.tsv, then the audit closure -> s140 -> the security check
+-> the S205 FK1.0 steps -> release -> r02 -> r03. Lanes: A and B want Opus (effort high), C Sonnet; the budget line goes in
+every sitting (answers.md, read by the pulse). PROTECTED units, never stopped: r29-overseer (timer and service), r29-continue.
+Tooling done (23 Nov): r29-watch waits 45 min and counts the transcript's growth; overseer timer OnCalendar hourly, the watch
+restarts it if overseer.beat is older than 90 min; r29-commit's trailer is CLAUDE.md's; the pulse prints overseer.md and answers.md.
+Still to do (row l00): r29-continue picking the model by lane; the plan rows of O3; docs/nitpicks.tsv (O4).
+
+(History, the S174 round:)
 **The deadline (S174, his words of Tue 17 Nov 14:50): Wed 18 Nov 06:50 Dubai — the release tagged, the ISO
 built, his PC on it.** Sonnet does the work; Haiku what a script or test checks afterwards; Opus only after
 Sonnet failed twice on the same thing; Fable twice more only (a read-only review of the design surfaces' diff
