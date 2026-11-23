@@ -433,7 +433,7 @@ io.stdout:write(a .. " " .. b .. " " .. c)' -c 'qa!' -- "$TMP/i.md" 2>/dev/null)
   case_ "notes.lua: the theme's inks — the heading accent_text on its accent rule, the date and 'saved' faint, a to-do's box accent_text, its footer muted, on the ground"
   ink() { sed -n "s/^C_$2=\([0-9a-f]*\).*/\1/p" "$HOME/.config/fedokawaii/themes/$1/colors.sh"; }   # ink THEME NAME
   eq "$(hl KawaIcon)" "$(ink dark ACCENT_TEXT) $(ink dark GROUND)"; eq "$(hl KawaHead)" "$(ink dark ACCENT_TEXT) $(ink dark GROUND)"
-  eq "$(hl KawaFaint)" "$(ink dark FAINT) $(ink dark GROUND)"; eq "$(hl KawaMuted)" "$(ink dark MUTED) $(ink dark GROUND)"
+  eq "$(hl KawaFaint)" "$(ink dark FAINT) $(ink dark GROUND)"; eq "$(hl KawaDay | cut -c1-6)" "$(ink dark FAINT)" "a day's line: a date, faint (F19: the accent is the heading's)"; eq "$(hl KawaMuted)" "$(ink dark MUTED) $(ink dark GROUND)"
   [[ $(ink dark EDGE2) =~ ^[0-9a-f]{6}$ && $(ink dark EDGE2) != "$(ink light EDGE2)" ]] && _ok || _no "the themes' C_EDGE2 (read: a name with a digit)"
   ln -sfn themes/light "$HOME/.config/fedokawaii/current"
   eq "$(hl KawaMuted)" "$(ink light MUTED) $(ink light GROUND)" "on paper"

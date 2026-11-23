@@ -176,6 +176,11 @@ built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, 
   for t in dark light; do
     has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "shadow-color=#" "$t: the frame's shadow"
     has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "summary-icon-color=#" "$t: the title's icon in its own ink"
+    # (v9 §7, F26/F11: the name in ink, its line and the sign muted — no accent at rest; the critical one's seal is its accent)
+    m=$(sed -n 's/^C_MUTED=\([0-9a-f]*\).*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/colors.sh")
+    x=$(sed -n 's/^C_TEXT=\([0-9a-f]*\).*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/colors.sh")
+    eq "$(sed -n 's/^\(text-color\|summary-icon-color\)=#//p' "$REPO/configs/home/.config/fedokawaii/themes/$t/mako" | head -2 | tr '\n' ' ')" "$m $m " "$t: the body and the sign muted"
+    eq "$(grep -c '^format=<span foreground="#'"$x"'"' "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" 4 "$t: every title in text"
   done
   for t in dark light; do has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/mako")" "kanagu-color=#" "$t: kanagu in the notice's corners"; done
   has "$(cat "$REPO/src/mako/mako.patch")" "shadow-color" "the desktop's mako draws them (src/mako/mako.patch)"

@@ -141,8 +141,10 @@ ROWS=(
   "desktop:workspace-2-fetch|chord logo 2; nap 1.2; chord logo Return; nap 1.5; text 'fetch'; key Return|chord logo q; nap 0.8; chord logo 1|3"
   "learning:typing-errors|setsid -f kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing; nap 3; key Return; nap 1; text 'xxxxxxxxxxxxxxxxxxxx'|chord logo q|1"
   "lock:saver|saver|:|3"
-  "lock:lock|key space|:|1.2"
-  "lock:lock-typed|text 'ab'|:|0.4"
+  "lock:lock|proof|:|0"
+  "lock:lock-typed|proof|:|0"
+  "lock:lock-wrong|proof|:|0"
+  "lock:lock-unroll|proof|:|0"
 )
 areas=()
 for r in "${ROWS[@]}"; do a=${r%%:*}; [[ " ${areas[*]} " == *" $a "* ]] || areas+=("$a"); done
@@ -202,6 +204,7 @@ PLAY
   for r in "${ROWS[@]}"; do
     [[ ${r%%:*} == "$a" ]] || continue
     IFS='|' read -r name open close wait <<<"${r#*:}"
+    [[ $open == proof ]] && continue   # (run_one takes these from the lock's own proof)
     printf '%s\nnap %s\nshot %s\n%s\nnap 0.8\n' "$open" "$wait" "$name" "$close"
   done
 }
@@ -211,6 +214,12 @@ run_one() {   # run_one AREA THEME
   play_of "$a" >"$out/play-$a.sh"
   bash "$here/kit.sh" --theme "$th" --time 900 --wall "$out/wall-$th.png" "${kit[@]}" --out "$d" --play "$out/play-$a.sh" play \
     >"$out/kit-$a-$th.log" 2>&1 || echo "kit failed" >>"$out/kit-$a-$th.log"
+  # (the lock's states, O30: the real gtklock and module in a dwl of their own, tools/lock-tanuki-proof.sh — a PAM
+  # stand-in, never a password —, its four frames at full size: rest, typed, the wrong try's shake, the unroll)
+  if [[ $a == lock ]]; then
+    bash "$here/lock-tanuki-proof.sh" "$th" >"$out/proof-$th.log" 2>&1 && cp /dev/shm/r28/l3/"$th"/states/*.png "$d/" \
+      || echo "kit failed: the lock's proof (proof-$th.log)" >>"$out/kit-$a-$th.log"
+  fi
 }
 n=0
 for a in "${areas[@]}"; do
@@ -244,9 +253,12 @@ def crop(a, th, s):
     im = Image.open(p).convert("RGB"); W, H = im.size
     bp = os.path.join(out, th, a, "_base.png")
     base = Image.open(bp).convert("RGB") if os.path.exists(bp) else Image.new("RGB", (W, H))
-    if s == "desktop" or a == "lock":   # (the whole screen is theirs; but a lock shot equal to the bare desktop drew nothing)
-        if a == "lock" and os.path.exists(bp) and not ImageChops.difference(im.crop((0, 40, W, H)), base.crop((0, 40, W, H))).convert("L").point(lambda v: 255 if v > 6 else 0).getbbox():
-            return im.resize((W // 2, H // 2), Image.NEAREST), "nothing drawn"
+    if a == "lock":   # (the whole screen at 1×, O30: a 10 px square judged at its size; drawn = differs from the
+        # empty desktop anywhere but the clock — the saver draws the plain desk and takes the bar away)
+        m = Image.new("L", (W, H), 255); m.paste(0, (800, 0, 1120, 40))
+        d = ImageChops.difference(im, base).convert("L").point(lambda v: 255 if v > 6 else 0)
+        return im, "nothing drawn" if not ImageChops.multiply(d, m).getbbox() else "whole"
+    if s == "desktop":   # (the whole screen is theirs)
         return im.resize((W // 2, H // 2), Image.NEAREST), "whole, halved"
     d = ImageChops.difference(im.crop((0, 40, W, H)), base.crop((0, 40, W, H))).convert("L").point(lambda v: 255 if v > 6 else 0).getbbox()
     if not d:

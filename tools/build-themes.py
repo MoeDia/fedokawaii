@@ -509,22 +509,22 @@ def mako(m, p):
 # A notice is a panel (docs/design-system.md §4, §9) on a solid ground, surface, in the frame of
 # everything that floats — the hairline in the bar's tiles' ink, its corners left out, and the
 # shadow under it (the desktop's mako: src/mako/mako.patch's shadow-color). Its first row the
-# title — the app's pixel icon in accent_text (summary-icon-color), its words 8 px on, strong —,
-# then the body in text, every line on a 20 px row (line_height in Pango units: px × 1024) and
+# title — the app's pixel icon muted (summary-icon-color: a sign at rest, v9 §2), its words 8 px on, in text —,
+# then the body muted (v9 §7: name in ink, its line in muted; F26, F11: no accent at rest), every line on a 20 px row (line_height in Pango units: px × 1024) and
 # under the title's words (the main config's hanging-indent). mako hands the title over as plain
 # text: only its leading icon takes an ink of its own; the pixel fonts have no bold face, and a
 # synthesised one smears their pixels.
 background-color=#{p['surface']}ff
-text-color=#{p['text']}
+text-color=#{p['muted']}
 border-color=#{hx(solid_hair(k, p['surface']))}
 shadow-color=#{hx(k['shadow'][0])} #{hx(k['shadow'][1])}
-summary-icon-color=#{p['accent_text']}
+summary-icon-color=#{p['muted']}
 # kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet)
 kanagu-color={' '.join('#' + c for c in BRASS[m])}
 # an app's own progress (the hint "value"): mako fills the card from the left, under the
 # words — asagi, the meters' colour, thinned so the words keep their contrast
 progress-color=over #{p['asagi']}40
-format=<span foreground="#{p['strong']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>
+format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>
 
 # critical: what needs you (the main config keeps these on screen until dismissed) — the hairline in vermilion, a
 # 3 px bar of it inside the left one, the title's icon in a filled seal, and the key that takes it away
@@ -533,16 +533,16 @@ border-color=#{p['accent']}
 left-edge=3 #{p['accent']}
 summary-icon-seal=#{p['accent']}
 summary-icon-color=#{p['text_on_accent']}
-format=<span foreground="#{p['strong']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480"><span background="#{p['edge']}" foreground="#{p['strong']}"> ⛩ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> ⇧ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> n </span><span foreground="#{p['muted']}"> dismiss</span></span>
+format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480"><span background="#{p['edge']}" foreground="#{p['strong']}"> ⛩ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> ⇧ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> n </span><span foreground="#{p['muted']}"> dismiss</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]
-format=<span foreground="#{p['strong']}" line_height="20480">%s <span foreground="#{p['muted']}">×%g</span></span>\\n<span line_height="20480">%b</span>
+format=<span foreground="#{p['text']}" line_height="20480">%s <span foreground="#{p['muted']}">×%g</span></span>\\n<span line_height="20480">%b</span>
 
 # udiskie's notice of a drive that would not open ("Job failed" — failed to mount, or to
 # unlock: a wrong passphrase): titled like the drives' own notices (kawa-drives)
 [app-name=udiskie]
-format=<span foreground="#{p['strong']}" line_height="20480">\U000FE044 not opened</span>\\n<span line_height="20480">%b</span>
+format=<span foreground="#{p['text']}" line_height="20480">\U000FE044 not opened</span>\\n<span line_height="20480">%b</span>
 """
 
 

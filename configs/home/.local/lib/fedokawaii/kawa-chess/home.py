@@ -14,7 +14,7 @@ from progress import Progress, today_ordinal
 from puzzles import SESSION, Bank, Session, Vision
 from review import Replay, Review, goal_met
 from syllabus import opponent
-from term import ACCENT_TEXT, FAINT, MUTED, STRONG, TEAL
+from term import FAINT, MUTED, STRONG
 from ui import Hits, Row, footed, heading, icon, keys_line, window, wrap
 
 TABS = (("today", "KNIGHT"), ("lessons", "BOOK"), ("puzzles", "STORM"), ("games", "SHEET"), ("progress", "USAGE"))
@@ -284,8 +284,9 @@ class Home(Screen):
         draws = sum(1 for r in pr.played.values() if r.get("score") == "draw")
         losses = sum(1 for r in pr.played.values() if r.get("score") == "loss")
         out = [heading("progress", w, right=f"day {pr.day}"), ""]
-        out += [Row("KNIGHT", "your level", f"{pr.game['r']:.0f}", value_ink=ACCENT_TEXT),
-                Row("STORM", "puzzle rating", f"{pr.puzzle['r']:.0f}", value_ink=TEAL),
+        # (the two ratings strong, the numbers that count; no colour of their own: v9 rule 3, F10)
+        out += [Row("KNIGHT", "your level", f"{pr.game['r']:.0f}", value_ink=STRONG),
+                Row("STORM", "puzzle rating", f"{pr.puzzle['r']:.0f}", value_ink=STRONG),
                 Row("CHECK", "days in a row", pr.streak),
                 Row("SHEET", "won, drawn, lost", f"{wins} {draws} {losses}"),
                 Row("BOOK", "lessons", sum(1 for v in pr.lessons.values() if v == "done")),

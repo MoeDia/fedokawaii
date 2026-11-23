@@ -17,7 +17,6 @@ import time
 # foot's colours past the sixteen (tools/build-themes.py): docs/design-system.md §1, screen.sh
 ACCENT, EDGE, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = 16, 18, 19, 20, 21, 22, 23, 24, 25
 TEXT = None                # (the terminal's own foreground)
-RED, GREEN, YELLOW, BLUE, TEAL = 1, 2, 3, 4, 14
 _CSI = re.compile(rb"\x1b\[([?<>=]?)([0-9;:]*)([ -/]*)([@-~])")
 _KEYS = {b"A": "up", b"B": "down", b"C": "right", b"D": "left", b"H": "home", b"F": "end", b"Z": "shift-tab"}
 _TILDE = {b"3": "delete", b"5": "pageup", b"6": "pagedown", b"1": "home", b"4": "end", b"7": "home", b"8": "end"}

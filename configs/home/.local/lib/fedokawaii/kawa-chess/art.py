@@ -386,17 +386,17 @@ class BoardView:
                     cv.fill(x + gx * s, y + gy * s, s, s, ink)
 
     def _coords(self, sq, x, y, light):
-        """The rank in the top left corner of the left file's squares, the file in the bottom right corner of the bottom
-        rank's, as they are seen: the system font at a whole multiple of its size, the other square's ink, an art pixel and a
-        font pixel's air from the edges (the file's letters on one baseline; g hangs below it)."""
+        """The rank in the bottom left corner of the left file's squares, the file in the bottom right corner of the
+        bottom rank's, as they are seen, on one baseline: the system font at its one size, the other square's ink, in
+        the four grid columns every man leaves free at either side (F18: no man touches them; g hangs below)."""
         f, r = sq % 8, sq // 8
         ink = self.art.index["co_l" if light else "co_d"]
-        k = max(1, self.s - 1)                     # (the font at 1 ×, 1 ×, 2 × on squares of 40, 80, 120)
-        pad = self.s + k
+        air = max(1, (4 * self.s - 6) // 2)        # (a 6 px glyph in the middle of the 4 free columns: 3 px on 120, 1 on 80)
+        top = y + self.S - air - 10
         if f == (7 if self.flipped else 0):
-            glyph(self.cv, str(r + 1), x + pad, y + pad, k, ink, _UI)
+            glyph(self.cv, str(r + 1), x + air, top, 1, ink, _UI)
         if r == (7 if self.flipped else 0):
-            glyph(self.cv, "abcdefgh"[f], x + self.S - pad - 6 * k, y + self.S - pad - 10 * k, k, ink, _UI)
+            glyph(self.cv, "abcdefgh"[f], x + self.S - air - 6, top, 1, ink, _UI)
 
     def _dot(self, x, y, ink, n):
         s, cv = self.s, self.cv

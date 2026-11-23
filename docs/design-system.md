@@ -30,7 +30,7 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `faint` (4.55:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key) | the same, untyped `muted` (4.79:1) |
-| the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI (1 × on squares of 40 and 80, 2 × on 120), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
+| the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI at its one size (1 ×) on the squares' bottom line, the rank bottom left, the file bottom right, in the four grid columns every man leaves free (no man touches them, F18), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
 | the head (the browser's new tab: the bar's skull, art/icons.txt `@skull`; the boot splash and the installer's crest draw the logo instead (art/logo.txt, the penguin in its keyline: splash ×26 in tools/build-logo.py's dark inks, its beak and feet taking the accent past the half; crest ×28 in console tiles, two a cell: keyline, eyes and belly `strong`, beak and feet `accent`, the body the ground); `fetch NAME` keeps it as `skull`) | the skull (classic, filled, its sockets holes), `accent_text`; fetch's skull in vermilion `eb5324` | the same skull in the light's `accent_text` |
 | fetch's picture (no name: the logo; `fetch inventory` keeps S108's inventory) | the logo (art/logo.txt, the chick penguin) 16× with square pixels in foot, 144 × 160 px with its keyline: body `111314`, eye, belly and keyline `e7cfa1`, beak and feet `eb5324` (tools/build-logo.py's INK); the facts beside it in plain words: who@where in the accent, the system, the kernel, the uptime, the session, bash, six dots | body `122625`, eye and belly `fffbe8`, beak and feet `c8401c`, no keyline (by `~/.config/fedokawaii/current`) |
 
@@ -362,7 +362,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   line that says what to type, then what went wrong ("no such code: try again") until a code signs in.
 - **The calendar**: the month's flower in the heading (the twelve of the hanafuda: pine, plum, cherry, wisteria, iris,
   peony, bush clover, pampas under the moon, chrysanthemum, maple, willow, paulownia), the week it is at the heading's
-  end. Sunday in `accent_text`, Saturday in `ai` (indigo), as a Japanese calendar has them; today a filled seal, the row's
+  end. Every day in `text`, no weekend in a colour of its own (v9 rule 3: one accent, today's); lower case; today a filled seal, the row's
   height square, its corners left out, its digit `text_on_accent`; the days of the months either side `faint`. Hints in
   its footer: ← previous, → next, t today.
 - **The timer**: the hourglass in the heading alone. While one runs, under it, alive, each second: a timer's sand bar (`sand`,
@@ -579,7 +579,7 @@ content, inside its margin of one cell:
   the notes is always a fresh page; before a written line's first row a small square in `accent`, in the
   margin. At the foot an unruled row of paper (the page's bottom margin, as the blank row under the
   heading is its top), then `saved`, `faint`, at the right (the to-do: its keys, `muted`). A day's line shows its
-  date alone, in `accent_text`; everything else exactly as typed (no markdown styling, nothing
+  date alone, `faint` (a date, as the heading's: the accent is the heading's rule and the marks, F19); everything else exactly as typed (no markdown styling, nothing
   hidden). The pen keeps three ruled rows of fresh paper ahead of it — typing, after a Return, an
   `o`, a `p`, a `:put`, a paste. The page scrolls by lines: a wrapped line leaves the top whole.
   A scroll he makes is his — Ctrl+Y, Ctrl+B, the wheel move the page and the pen yields into its
@@ -684,10 +684,10 @@ accented letter in a song's name) is drawn in Sumi UI.
 
 - **Notice** (mako): a panel 47 cells wide (410 px), at the top right — its right hairline on
   x 1911, its top on y 38 — the next one 8 below; solid `surface`; its first row the app's icon
-  (12 px, `accent_text`; the bell for an app that sends none of ours) and the title in `strong`, then the body in `text` on 20 px lines,
+  (12 px, `muted`, a sign at rest; the bell for an app that sends none of ours) and the title in `text`, then the body in `muted` on 20 px lines (v9 §7: name in ink, its line muted; F26),
   aligned with the title; progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
-  left out), the title `strong`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
+  left out), the title `text`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.

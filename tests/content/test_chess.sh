@@ -516,6 +516,61 @@ print(*(f"{m}-{c}" for (m, c), r in sorted(worst.items()) if r >= 3.0), *(f"{m}-
 PY
 )" "dark-b dark-w light-b light-w"
 
+case_ "the progress rows' values in the theme's inks: strong, no terminal colour by number, no accent at rest (F10, rule 3)"
+eq "$(py <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from chess_lib import LIB
+sys.path.insert(0, str(LIB))
+import term
+print(sorted(n for n in ("RED", "GREEN", "YELLOW", "BLUE", "TEAL") if hasattr(term, n)),
+      sorted(set(__import__("re").findall(r"value_ink=(\w+)", (LIB / "home.py").read_text()))))
+PY
+)" "[] ['STRONG']"
+
+case_ "the coordinates keep a pixel of air from every man (F18): boards of 80 and 120, both ways up, both moods"
+eq "$(py <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from chess_lib import LIB
+from art import Art, BoardView, GRID
+art = Art(LIB.parent.parent.parent / "share/fedokawaii/chess")
+bad = []
+for s in (2, 3):
+    for flipped in (False, True):
+        for mood in ("dark", "light"):
+            e = BoardView(art, s, mood, 10, 20, flipped)
+            e.set(board=[0] * 64, marks={})
+            e.repaint()
+            W, S = e.cv.w, e.S
+            coord = {}
+            for sq in range(64):
+                x0, y0 = e.origin(sq)
+                g = e.cv.px[y0 * W + x0]
+                pts = [(x, y) for y in range(y0, y0 + S) for x in range(x0, x0 + S) if e.cv.px[y * W + x] != g]
+                if pts:
+                    coord[sq] = pts
+            edge_f, edge_r = (7 if flipped else 0), (7 if flipped else 0)
+            want = {sq for sq in range(64) if sq % 8 == edge_f or sq // 8 == edge_r}
+            if set(coord) != want:
+                bad.append(f"s{s} {mood} flipped={flipped}: labels on {sorted(set(coord) ^ want)}")
+            for piece in [k | c for c in (0, 8) for k in range(1, 7)]:
+                v = BoardView(art, s, mood, 10, 20, flipped)
+                v.coords = False
+                v.set(board=[piece] * 64, marks={})
+                v.repaint()
+                for sq, pts in coord.items():
+                    x0, y0 = v.origin(sq)
+                    g = e.cv.px[y0 * W + x0]
+                    man = {(x, y) for y in range(y0, y0 + S) for x in range(x0, x0 + S) if v.cv.px[y * W + x] != g}
+                    near = [p for p in pts if any((p[0] + dx, p[1] + dy) in man for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
+                    if near:
+                        bad.append(f"s{s} {mood} flipped={flipped} piece {piece} sq {sq}: {len(near)} px touch")
+                        break
+print(len(bad), *bad[:4])
+PY
+)" "0"
+
 if [[ -n $REAL_SF ]]; then
   case_ "against the real Stockfish, levels from the first to the strong: legal games, PGNs Stockfish replays to the same position"
   eq "$(python3 -I -B "$C/chess_games.py" "$CHESS_TMP/k" "$REAL_SF" 5 2>&1 | tail -1)" "games 5 replayed 5 crash ''"

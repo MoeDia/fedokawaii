@@ -97,11 +97,11 @@ local function colours()
   end
   vim.api.nvim_set_hl(0, "KawaGround", { bg = g })
   -- the paper (the design he approved, S163.4, v9-spec 5): a dotted rule under every row in edge2, a small
-  -- mark in the accent before each written line, a day's line in accent_text on its rule; the heading: the
+  -- mark in the accent before each written line, a day's line faint on its rule (a date, F19); the heading: the
   -- page's name in accent_text and the date quiet at the right, an accent rule under the whole row
   vim.api.nvim_set_hl(0, "KawaRule", { underdotted = true, sp = "#" .. c.EDGE2 })
   vim.api.nvim_set_hl(0, "KawaMargin", { fg = "#" .. c.ACCENT, bg = g })
-  vim.api.nvim_set_hl(0, "KawaDay", { fg = "#" .. c.ACCENT_TEXT, underdotted = true, sp = "#" .. c.EDGE2 })
+  vim.api.nvim_set_hl(0, "KawaDay", { fg = "#" .. c.FAINT, underdotted = true, sp = "#" .. c.EDGE2 })
   vim.api.nvim_set_hl(0, "KawaHead", { fg = "#" .. c.ACCENT_TEXT, bg = g, underline = true, sp = "#" .. c.ACCENT })
   vim.api.nvim_set_hl(0, "KawaHeadFill", { bg = g, underline = true, sp = "#" .. c.ACCENT })
   vim.api.nvim_set_hl(0, "KawaHeadDate", { fg = "#" .. c.FAINT, bg = g, underline = true, sp = "#" .. c.ACCENT })
@@ -314,7 +314,7 @@ end
 -- the paper's rules (T21, .claude/notes/notes-notebook.md): every line ruled across the whole
 -- row (line_hl_group: wrapped rows too), the page below the last line ruled to its foot
 -- (virt_lines, as many as the screen has rows — the window's are fewer: never short of paper); a
--- day's line ("## 2026-11-01 · Sun", as the file keeps it) its date in accent_text, the "## "
+-- day's line ("## 2026-11-01 · Sun", as the file keeps it) its date faint, the "## "
 -- hidden. The whole page laid again when the count
 -- of lines changes (14 000 lines take 3.9 ms, measured), else the line typed on alone — a day's
 -- line edited in place keeps its look whole. Laid before the screen is drawn: on each change

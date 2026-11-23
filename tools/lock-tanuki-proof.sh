@@ -4,7 +4,9 @@
 # right one. Test-only and nowhere in the install: a PAM stand-in (fake words, no real password is ever near it) and
 # a second module for Enter and BackSpace (wtype's never reach GTK 3's key bindings). DIR: a whole art folder
 # (build-lk2.py's), the shipped configs/home/.local/share/fedokawaii/MOOD when left out. Its frames: sheet.png
-# (6 moments) to look at (LOCK4: ground, box, flowers, caret). (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
+# (6 moments) to look at (LOCK4: ground, box, squares, caret), and states/ (O30: the sheets' lock rows, full size):
+# lock.png at rest, lock-typed.png, lock-wrong.png (the shake's widest step), lock-unroll.png (the rod nearest the
+# screen's middle, the desk's solid colour under it: swaybg with the theme's C_DESK, as the session has it). (The old samurai's map mode and its frame matcher went with the old lock: r28 sa31b2c.)
 #   bash tools/lock-tanuki-proof.sh dark                 → /dev/shm/r28/l3/dark/: sheet.png, frames/
 #   bash tools/lock-tanuki-proof.sh light /dev/shm/lk2/light
 #   MEASURE=1 bash tools/lock-tanuki-proof.sh dark       → no recorder (it perturbs): frames.log (DWL_FRAMELOG,
@@ -76,9 +78,14 @@ chmod +x "$W/bin/kawa-lock"
 
 cat >"$W/play.sh" <<'PLAY_EOF'
 #!/bin/bash
-W=$1 repo=$2 measure=$3
+W=$1 repo=$2 measure=$3 mood=$4
 ms() { awk '{print ($14 + $15) * 1000 / '"$(getconf CLK_TCK)"'}' "/proc/$1/stat"; }
 wlr-randr --output HEADLESS-1 --custom-mode 1920x1080@144Hz
+mark() { echo "$1 $(date +%s.%N)" >>"$W/marks"; }
+# (the desk under the lock: what the unroll uncovers, as the session's — not the bare compositor's black)
+. "$repo/configs/home/.config/fedokawaii/themes/$mood/colors.sh"
+swaybg -c "#$C_DESK" >/dev/null 2>&1 &
+sleep 0.3
 LD_PRELOAD=$W/mod/pam.so LANGUAGE=fk KAWA_LOCK_ART=$W/art gtklock -s "$W/gtklock.css" -x "$repo/configs/home/.config/fedokawaii/lock.ui" \
   -m "$W/mod/kawa-lockmod" -m "$W/mod/enter.so" >"$W/gtklock.log" 2>&1 &
 g=$!
@@ -88,16 +95,20 @@ if [[ -n $measure ]]; then
 else
 wf-recorder -y -o HEADLESS-1 -c libx264rgb -p crf=0 -p preset=ultrafast -f "$W/rec.mkv" >"$W/rec.log" 2>&1 &
 r=$!
+mark rec
 fi
 sleep 3
 a=$(ms "$g")
 { sleep 1; echo "L 2"; sleep 1; echo "L 0"; sleep .3; } | vkbd; sleep .5
+mark type
 wtype -s 1000 -d 160 -- "abcdef"; sleep .6
 wtype -k BackSpace; sleep .3; wtype -k BackSpace; sleep .5
 wtype -d 110 -- "gh"; sleep .3
+mark wrong
 wtype -k Return; sleep 2
 wtype -d 160 -- "rightword"; sleep .4
 b=$(ms "$g"); echo "typing_ms $((${b%.*} - ${a%.*}))" >>"$W/cpu"
+mark right
 wtype -k Return
 wait "$g"; echo "gtklock rc $?" >"$W/rc"
 sleep .5
@@ -108,7 +119,7 @@ set +e
 env -i HOME="$W/home" USER="$USER" LOGNAME="$USER" PATH="$W/bin:/usr/local/bin:/usr/bin" XDG_RUNTIME_DIR="$W/run" \
   DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent WLR_BACKENDS=headless WLR_RENDERER=gles2 WLR_LIBINPUT_NO_DEVICES=1 \
   WLR_HEADLESS_OUTPUTS=1 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 XDG_CONFIG_HOME="$W/home/.config" \
-  ${MEASURE:+DWL_FRAMELOG=$W/frames.log} timeout -k 3 60 dwl -s "bash $W/play.sh $W $repo ${MEASURE:-''}; touch $W/done" >"$W/dwl.log" 2>&1 &
+  ${MEASURE:+DWL_FRAMELOG=$W/frames.log} timeout -k 3 60 dwl -s "bash $W/play.sh $W $repo '${MEASURE:-}' $mood; touch $W/done" >"$W/dwl.log" 2>&1 &
 d=$!
 until [[ -e $W/done ]] || ! kill -0 "$d" 2>/dev/null; do sleep .2; done
 kill "$d" 2>/dev/null
@@ -130,3 +141,41 @@ for i, f in enumerate(pick):
 sheet.save(f"{W}/sheet.png")
 print(len(fr), "frames, sheet", f"{W}/sheet.png")
 SHEET_EOF
+# the four states (O30), by the marks and by what the frames show: rest a little before the first key, typed just
+# before the wrong Return; the wrong try the frame after it whose middle band sits furthest from the typed one's
+# place (the shake: 6 px right first); the unroll the frame after the right Return whose rod (a full-width row of
+# one colour, neither the lock's ground nor the desk's) is nearest the middle
+python3 -B - "$W" <<'STATES_EOF'
+import sys, os
+from PIL import Image, ImageChops
+W = sys.argv[1]
+marks = dict((k, float(v)) for k, v in (l.split() for l in open(f"{W}/marks")))
+ts = [float(t) for t in open(f"{W}/times.txt").read().split()]
+fr = sorted(os.listdir(f"{W}/frames"))
+at = [marks["rec"] + t for t in ts[:len(fr)]]
+def img(i):
+    return Image.open(f"{W}/frames/{fr[i]}").convert("RGB")
+def last_before(t):
+    return max([i for i, a in enumerate(at) if a <= t] or [0])
+os.makedirs(f"{W}/states", exist_ok=True)
+rest, typed = last_before(marks["type"] - 0.3), last_before(marks["wrong"] - 0.05)
+img(rest).save(f"{W}/states/lock.png"); T = img(typed); T.save(f"{W}/states/lock-typed.png")
+band = (480, 380, 1440, 700)
+tb = T.crop(band).convert("L")
+def shift(im):
+    b = im.crop(band).convert("L")
+    return min(range(-8, 9), key=lambda dx: sum(ImageChops.difference(b.crop((8 + dx, 0, b.width - 8 + dx, b.height)), tb.crop((8, 0, tb.width - 8, tb.height))).getdata()))
+wrong = [i for i, a in enumerate(at) if marks["wrong"] < a < marks["wrong"] + 1.2]
+best = max(wrong, key=lambda i: abs(shift(img(i))))
+img(best).save(f"{W}/states/lock-wrong.png")
+g0, g1 = img(rest).getpixel((4, 1076)), img(len(fr) - 1).getpixel((4, 4))
+def rod(im):
+    ys = [y for y in range(im.height) if len({im.getpixel((x, y)) for x in (40, 500, 960, 1400, 1880)}) == 1 and im.getpixel((960, y)) not in (g0, g1)]
+    return sorted(ys)[len(ys) // 2] if ys else None
+after = [(i, rod(img(i))) for i, a in enumerate(at) if a > marks["right"]]
+after = [(i, y) for i, y in after if y is not None]
+u = min(after, key=lambda p: abs(p[1] - 540)) if after else None
+if u:
+    img(u[0]).save(f"{W}/states/lock-unroll.png")
+print("states: rest", rest, "typed", typed, "wrong", best, "dx", shift(img(best)), "unroll", u)
+STATES_EOF
