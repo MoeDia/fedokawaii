@@ -21,10 +21,11 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
 | art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
-| the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | a woven ground from the mood's ground, threads one to three steps off it; one box 360 × 40 built like a window, one accent flower per key, an accent caret | the same weave on the day's ground and its window box |
+| the desk (S206.1, his numbers, 23 Nov 2026: `DESK` in `tools/build-themes.py`, `C_DESK` in colors.sh) | one solid colour under everything — the wallpaper's default, the lock, the screensaver, the login: `100e0d` (16, 14, 13), the lock's warm black, a step under the windows' ground; nothing on it | `f1ebd7` (241, 235, 215), the cream, a step lighter than the windows |
+| the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | the desk's solid colour (the weave it had went into the wallpaper pack, S206.1); one box 360 × 40 built like a window, one accent flower per key, an accent caret | the same on the day's desk, and its window box |
 | a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
 | asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
-| the login (LK-2 "dmg", `tools/build-lk2.py`: the lock before design v9, until the login takes the lock's scene) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling; round it deep lacquer (`181715`, a soft vignette, a fine grain) | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`); round it warm washi (`e8e3c2`, a grain, faint fibres) |
+| the login (LK-2 "dmg", `tools/build-lk2.py`: the lock before design v9, until the login takes the lock's scene) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling; round it the desk (`100e0d`, solid, S206.1), the device's shadow a step under it | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`); round it the day's desk (`f1ebd7`, solid) |
 | its words | the tanuki's line in his box: "Ah, you are back!" | the same |
 | the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
@@ -631,7 +632,9 @@ design: `bar-and-fetch.md`). Its box stands 8 px from the screen's top and sides
 y 8 to 33 —, filled with the windows' own ground (`ground`), a 1 px border in the thin rules' ink (`rule`:
 `60281e` on the ink, `b07864` on the paper — an unfocused window's; it never takes the focus colour) and a small
 gold corner (`gold`) in each corner: a stair of 4, 3, 2 and 1 px, a pixel inside the border. Windows start at
-y 42. Wallpapers are shown untouched: no strip under the bar, no keyline round its letters.
+y 42. Wallpapers are shown untouched: no strip under the bar, no keyline round its letters. The default is no
+picture: the desk's one solid colour (§1 the desk, S206.1; Super+W's first row, "solid colour"); the woven ground
+that was the default (`kanji-night`, `kanji-day`) is one pair of the pack.
 
 Its face is its own, the one exception to the desktop's one face: `art/bar-face.txt`, a 3 × 5 grid drawn 2x
 ("Sumi Bar", written by `tools/build-icons.py`) — letters 6 px wide and 10 tall, strokes 2 px, 2 px between
@@ -673,8 +676,8 @@ accented letter in a song's name) is drawn in Sumi UI.
 - **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
 - **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
-  The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is one even woven texture (each thread 3 px, one to
-  three steps from the mood's ground); no clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
+  The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is the desk's one solid colour (§1, S206.1); no
+  clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
   a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one flower in it
   (5 × 5 drawn 2×, the accent, 20 px apart, the row centred; past 14 it stops growing); empty, a 2 × 14 accent bar
   blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes and the flowers clear (§11).
@@ -684,7 +687,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   `configs/setup/greeter/`; it takes the lock's scene in its own step): a Game Boy screen, a temple gate and its tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
   "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
   motion (§11).
-- **Screensaver** (kawa-saver): the lock's ground alone (`saver-wall.png`, `saver-scene.txt`: a `plain` scene,
+- **Screensaver** (kawa-saver): the lock's ground alone (the desk's solid colour) (`saver-wall.png`, `saver-scene.txt`: a `plain` scene,
   `tools/build-lock4.py`), the box hidden. Away (`--idle`) the lock comes up under it once it covers the screen; the
   first key or move ends it — that key reaches nothing — and the lock is there. The screens dark: no step, no frame, no CPU.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the

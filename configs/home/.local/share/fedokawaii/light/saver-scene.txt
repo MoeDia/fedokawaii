@@ -1,4 +1,4 @@
 # saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.
 size 1920 1080
-wall saver-wall.png   # the lock's ground
+wall saver-wall.png   # the lock's ground: the desk's solid colour (S206.1)
 plain   # nothing but it

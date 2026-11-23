@@ -1,8 +1,8 @@
-"""The default wallpapers (S188): the woven ground alone, nothing on it. 640 x 360 art pixels shown 3x (1920 x 1080).
+"""The woven ground (S188), a pair of the wallpaper pack: nothing on it. 640 x 360 art pixels shown 3x (1920 x 1080).
 
-One even weave: each thread one to three steps from the theme's ground, 3 px a thread, seed 2 - the same ground the lock
-and the screensaver use (tools/build-lock4.py, design/lock/weave.py). The names stay kanji-night / kanji-day (the key a
-saved choice is kept under).
+One even weave: each thread one to three steps from the theme's ground, 3 px a thread, seed 2 - the default wallpaper,
+the lock's and the screensaver's ground until S206.1 put the desk's solid colour there (DESK, tools/build-themes.py);
+the weave stays in the pack. The names stay kanji-night / kanji-day (the key a saved choice is kept under).
 Call: python3 tools/kanji.py OUTDIR  (writes kanji-night.png and kanji-day.png)"""
 import random
 import sys

@@ -1,6 +1,6 @@
 # greet-scene.txt: LK-2 dmg (tools/build-lk2.py), in the scene's pixels: 480 × 270, 4× on 1080p
 size 480 270
-ground 181715
+ground 100e0d
 plate 240 123 0   # (no gate strip: a plate of no size)
 marks 8 8 1   # greet-marks.png: a heart
 row 175 193 8 17

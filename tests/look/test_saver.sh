@@ -159,7 +159,7 @@ sys.exit(ImageChops.difference(Image.open(sys.argv[1]).convert("RGB"), Image.ope
     "$o/step-000012.ppm" "$REPO/configs/home/.local/share/fedokawaii/light/saver-wall.png" && _ok || _no "KAWA_SAVER_MOOD=light did not show the day's sleep"
   KAWA_SAVER_MOOD=bogus "$RENDER" "$o" --steps 12 --every 12 >/dev/null 2>&1
   python3 -I -c 'import sys; from PIL import Image
-sys.exit(Image.open(sys.argv[1]).convert("RGB").getpixel((0, 0)) != (18, 16, 15))' "$o/step-000012.ppm" && _ok || _no "a mood that is none: not the theme's"
+sys.exit(Image.open(sys.argv[1]).convert("RGB").getpixel((0, 0)) != (16, 14, 13))' "$o/step-000012.ppm" && _ok || _no "a mood that is none: not the theme's (its desk, S206.1)"
   grep -qF '  away) KAWA_SAVER_MOOD=$(kawa-sun 2>/dev/null) exec kawa-saver --idle ;;' "$REPO/bin/kawa-idle" && _ok || _no "kawa-idle does not hand the saver the lock's mood"
 fi
 grep -q 'if (art.plain)$' "$SRC/world.h" && grep -q '#define PLAIN_FALL_MS 900' "$SRC/world.h" && grep -q '#define PLAIN_ROD 12' "$SRC/world.h" && _ok || _no "world.h: no plain scene"

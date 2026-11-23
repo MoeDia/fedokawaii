@@ -11,6 +11,7 @@
 TH=$REPO/configs/home/.config/fedokawaii/themes
 GD=$(sed -n 's/^C_GROUND=//p' "$TH/dark/colors.sh") GL=$(sed -n 's/^C_GROUND=//p' "$TH/light/colors.sh")
 AD=$(sed -n 's/^C_ACCENT=//p' "$TH/dark/colors.sh") AL=$(sed -n 's/^C_ACCENT=//p' "$TH/light/colors.sh")
+DD=$(sed -n 's/^C_DESK=\([0-9a-f]*\).*/\1/p' "$TH/dark/colors.sh") DL=$(sed -n 's/^C_DESK=\([0-9a-f]*\).*/\1/p' "$TH/light/colors.sh")
 srgb() { printf 'srgb(%d,%d,%d)' "0x${1:0:2}" "0x${1:2:2}" "0x${1:4:2}"; }   # (as ImageMagick names a pixel)
 . "$(dirname "$0")/lib.sh"
 need magick python3 flock
@@ -82,6 +83,8 @@ key_of() {   # key_of NAME [THEME] — a pack picture's key: its name, its SHA-2
   printf '%s.%s.%s' "$1" "${s:0:16}" "$c"
 }
 cover_of() { printf '%s' "$SCREENS/${2:-1920x1080}/$(key_of "$1").png"; }   # cover_of NAME [WxH]
+choose() { mkdir -p "$HOME/.local/state/fedokawaii"; echo "pack:$1" >"$HOME/.local/state/fedokawaii/wallpaper-${2:-dark}"; }   # choose NAME [THEME]
+desk_of() { printf '%s' "$SCREENS/${2:-1920x1080}/desk-${1:-$DD}.png"; }       # desk_of [RRGGBB] [WxH]: the default's drawing
 list_add() { printf 'dark  %s  -  %s  %s  https://x/%s.jpg  Test\n' "$1" "${3:-center}" "${2:-0}" "$1" >>"$SHARE/wallpapers.list"; }
 
 # ── the desktop's own pictures (art/masters: the old masters as pixel art) ──────────────
@@ -112,11 +115,25 @@ for by in range(37, 1080, 37):   # (no strip under the bar now)
         bad += im.getpixel((bx, by)) != want
 print(bad)' "$(shown)")" 0 "every screen pixel the colour of its source pixel, 3 × 3 (no smoothing, no shift)"
 
-case_ "the default wallpapers (kanji, art/masters/out) at 1080p: every screen pixel the colour of its master pixel, 6 × 6, both themes (no smoothing, no shift, nothing laid over it)"
+case_ "the default (S206.1): the desk's one solid colour, every pixel, both themes, the pack there or not; dark 100e0d, light f1ebd7"
+eq "$DD $DL" "100e0d f1ebd7" "C_DESK in colors.sh: his numbers, (16, 14, 13) and (241, 235, 215)"
+for th in dark light; do
+  setup; ln -sfn "themes/$th" "$HOME/.config/fedokawaii/current"
+  d=$DD; [[ $th == light ]] && d=$DL
+  mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/kanji-night.png" "$PACK/$th/kanji-night.src"
+  rc 0 kawa-wallpaper --restore
+  eq "$(python3 -I -c 'import sys; from PIL import Image
+a = Image.open(sys.argv[1]).convert("RGB"); print(a.size, sorted(a.getcolors(1 << 22)))' "$(shown)")" \
+    "(1920, 1080) [(2073600, ($((16#${d:0:2})), $((16#${d:2:2})), $((16#${d:4:2}))))]" "$th: every pixel the desk's"
+  same "$(shown)" "$(desk_of "$d")" "$th: not its drawing in the cache"
+done
+
+case_ "the woven ground, a pair of the pack (kanji, art/masters/out) at 1080p: every screen pixel the colour of its master pixel, 6 × 6, both themes (no smoothing, no shift, nothing laid over it)"
 for th in dark light; do
   setup; ln -sfn "themes/$th" "$HOME/.config/fedokawaii/current"
   nm=kanji-night; [[ $th == light ]] && nm=kanji-day
   mkdir -p "$PACK/$th"; cp "$REPO/art/masters/out/$nm.png" "$PACK/$th/$nm.src"
+  choose "$nm" "$th"
   rc 0 kawa-wallpaper --restore
   eq "$(python3 -I -c 'import sys; from PIL import Image, ImageChops
 a = Image.open(sys.argv[1]).convert("RGB"); m = Image.open(sys.argv[2]).convert("RGB").resize((1920, 1080), Image.NEAREST)
@@ -145,15 +162,15 @@ out=$(kawa-wallpaper --pack 2>&1); rc=$?
 
 # ── --restore: the theme's choice, every monitor at its size ───────────────────
 setup
-case_ "before the pack is here: the theme's plain ground, nothing else"
+case_ "before the pack is here: the default all the same, the desk's colour, nothing else"
 rc 0 kawa-wallpaper --restore
 eq "$(args_of swaybg | head -n 2 | tr '\n' ' ')" "-c #$GD " "the ground's colour"
-eq "$(px "$(shown)" 0 0)" "$(srgb "$GD")" "a picture of the ground (shown as any other)"
+eq "$(px "$(shown)" 0 0)" "$(srgb "$DD")" "a picture of the desk (shown as any other)"
 eq "$(running)" 1 "one swaybg"
 
-case_ "with the pack: the theme's default, drawn at the monitor's exact size at full quality"
+case_ "a pack picture: drawn at the monitor's exact size at full quality"
 setup
-art "$PACK/dark/kanji-night.src"
+art "$PACK/dark/kanji-night.src"; choose kanji-night
 rc 0 kawa-wallpaper --restore
 args_eq swaybg 1 -c "#$GD" -o DP-1 -i "$(handed)" -m fill
 same "$(shown)" "$(cover_of kanji-night)" "not the cached 1080p drawing"
@@ -182,6 +199,7 @@ setup; mkdir -p "$PACK/dark" "$SCREENS/1920x1080"
 : >"$SCREENS/.bar-strip"; : >"$SCREENS/1920x1080/.bar-mask"; : >"$SCREENS/1920x1080/old.png"
 python3 -I -c 'import sys; from PIL import Image
 Image.new("RGB", (1920, 1080), (200, 100, 50)).save(sys.argv[1], "PNG")' "$PACK/dark/kanji-night.src"
+choose kanji-night
 kawa-wallpaper --restore
 eq "$(python3 -I -c 'import sys; from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB")
@@ -197,7 +215,7 @@ kawa-wallpaper --set pack:tall-one
 kawa-wallpaper --set pack:tall-two
 [[ $(px "$(shown)" 960 40) =~ ^srgb\([0-9],[0-9],2[0-9][0-9]\)$ ]] && _ok || _no "centre: not the middle (blue): $(px "$(shown)" 960 40)"
 
-case_ "a custom mode with no refresh rate; no wlr-randr at all: the plain ground"
+case_ "a custom mode with no refresh rate; no wlr-randr at all: the desk's plain colour"
 setup
 art "$PACK/dark/kanji-night.src"
 screens "DP-1 1920x1200@none"
@@ -205,11 +223,11 @@ kawa-wallpaper --restore
 eq "$(size_of "$(shown)")" 1920x1200 "16:10: covered and cut to size"
 setup; art "$PACK/dark/kanji-night.src"; hide wlr-randr
 kawa-wallpaper --restore
-eq "$(px "$(shown)" 0 0)" "$(srgb "$GD")" "the plain ground"
+eq "$(px "$(shown)" 0 0)" "$(srgb "$DD")" "the desk's colour"
 
 case_ "drawn once: a second restore uses the same drawing, nothing redrawn"
 setup
-art "$PACK/dark/kanji-night.src"
+art "$PACK/dark/kanji-night.src"; choose kanji-night
 kawa-wallpaper --restore; first=$(cover_of kanji-night); t=$(stat -c %Y "$first")
 /bin/sleep 1.1; kawa-wallpaper --restore
 same "$(shown 2)" "$first"; eq "$(stat -c %Y "$first")" "$t" "drawn again"
@@ -218,13 +236,14 @@ art "$PACK/dark/kanji-night.src" 3840x2160 split; touch -d '+5 seconds' "$PACK/d
 kawa-wallpaper --restore
 cmp -s "$(shown 3)" "$(shown 1)" && _no "the old drawing was shown" || _ok
 
-case_ "the light theme: its own default (kanji-day), ground and choice"
+case_ "the light theme: its own default (the day's desk), ground and choice"
 setup
 ln -sfn themes/light "$HOME/.config/fedokawaii/current"
 art "$PACK/light/kanji-day.src"
 kawa-wallpaper --restore
 eq "$(args_of swaybg | head -n2 | tail -n1)" "#$GL"
-eq "$(size_of "$(shown)")" 1920x1080 "kanji-day shown"
+eq "$(size_of "$(shown)")" 1920x1080
+eq "$(px "$(shown)" 0 0)" "$(srgb "$DL")" "the day's desk shown"
 [[ ! -e $STATE/wallpaper-dark ]] && _ok || _no "the dark theme's choice was written by a light restore"
 
 case_ "the old swaybg goes once the new one is up: one left after many changes, one copy"
@@ -333,14 +352,14 @@ eq "$(last)" 0 "nothing was drawn"
 photo "$WP/later.png"; kawa-wallpaper --set "$WP/later.png"
 mv "$WP/later.png" "$TMP/away.png"                 # (on a drive not there yet, or deleted)
 rc 0 kawa-wallpaper --restore
-same "$(shown 2)" "$(cover_of kanji-night)" "not the default (kanji-night) instead"
+same "$(shown 2)" "$(desk_of)" "not the default (the desk) instead"
 eq "$(cat "$STATE/wallpaper-dark")" "$WP/later.png" "the choice is still yours"
 mv "$TMP/away.png" "$WP/later.png"
 kawa-wallpaper --restore
 same "$(shown 3)" "$(shown 1)" "not back with its picture"
 echo "pack:retired-one" >"$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --restore
-same "$(shown 4)" "$(cover_of kanji-night)" "a pack picture no longer there: not the default"
+same "$(shown 4)" "$(desk_of)" "a pack picture no longer there: not the default"
 
 case_ "--set by hand with a name relative to the folder you are in: remembered in full"
 setup
@@ -357,20 +376,20 @@ setup
 art "$PACK/dark/kanji-night.src" 1920x1080
 mkdir -p "$STATE"; : >"$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --restore
-same "$(shown)" "$(cover_of kanji-night)"
+same "$(shown)" "$(desk_of)"
 printf '\x00\xff garbage' >"$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --restore
-same "$(shown 2)" "$(cover_of kanji-night)"
+same "$(shown 2)" "$(desk_of)"
 case_ "an old choice from before (the drawn Fuji, gone): the default"
 echo fuji >"$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --restore
-same "$(shown 3)" "$(cover_of kanji-night)"
+same "$(shown 3)" "$(desk_of)"
 
 case_ "HOME with a space: everything still lands where it should"
 setup
 mkdir -p "$TMP/my home"; cp -a "$HOME/." "$TMP/my home/"; export HOME="$TMP/my home"
 SHARE=$HOME/.local/share/fedokawaii CACHE=$HOME/.cache/fedokawaii PACK=$HOME/.local/share/fedokawaii/wallpapers SCREENS=$HOME/.cache/fedokawaii/wallpaper-screens
-art "$PACK/dark/kanji-night.src" 1920x1080
+art "$PACK/dark/kanji-night.src" 1920x1080; choose kanji-night
 rc 0 kawa-wallpaper --restore
 [[ -s $(cover_of kanji-night) ]] && _ok || _no "not drawn into the cache"
 same "$(shown)" "$(cover_of kanji-night)"
@@ -521,50 +540,54 @@ nrows() { wc -l <"$TMP/rows"; }
 pics() { grep -av '^§' "$TMP/rows"; }                               # the pictures, the sections' labels left out
 plain() { pics | cut -f3 | sed 's/\x1b\[[0-9;]*m//g'; }              # the rows as they read
 setup; picker
-case_ "before the pack, nothing of your own: no rows"
+case_ "before the pack, nothing of your own: the default alone (the desk's solid colour)"
 kawa-wallpaper --tui "$TMP/out"
-eq "$(nrows)" 0
+eq "$(nrows)" 1
+eq "$(cut -f1,2 "$TMP/rows")" "default	desk-$DD"
 case_ "one picture of your own: listed (its key not known until it is first read)"
 photo "$WP/only one.png"
 kawa-wallpaper --tui "$TMP/out"
-eq "$(cut -f1,2 "$TMP/rows")" "$WP/only one.png	"
-eq "$(plain)" " $ICON_FOLDER  only one.png"
+eq "$(cut -f1,2 "$TMP/rows" | tail -n1)" "$WP/only one.png	"
+eq "$(plain | tail -n1)" " $ICON_FOLDER  only one.png"
 rm "$WP/only one.png"
 
 case_ "the pack and your own: the default first, the pack in list order, then yours"
-# (the pack has one pair, the default's, listed apart: two more, of different lengths, for the ◐ column)
+# (the pack has one pair, the woven ground's: two more, of different lengths, for the ◐ column)
 list_add quay-night; list_add old-pier-at-night
 sed -i 's/^dark  quay-night  -/dark  quay-night  quay-day/; s/^dark  old-pier-at-night  -/dark  old-pier-at-night  old-pier/' "$SHARE/wallpapers.list"
 art "$PACK/dark/kanji-night.src" 64x40; art "$PACK/dark/moon-road-ink.src" 64x40; art "$PACK/dark/seaside-train.src" 64x40
 art "$PACK/dark/mishima-mist.src" 64x40; art "$PACK/dark/quay-night.src" 64x40; art "$PACK/dark/old-pier-at-night.src" 64x40; art "$PACK/light/red-fuji.src" 64x40
 photo "$WP/b.png"; photo "$WP/a.jpg"; photo "$WP/sub dir/c.webp"
 kawa-wallpaper --tui "$TMP/out"
-eq "$(pics | cut -f1,2 | head -n1)" "default	$(key_of kanji-night)" "the default, with its key"
-eq "$(pics | cut -f1 | tr '\n' ' ')" "default pack:moon-road-ink pack:mishima-mist pack:seaside-train pack:quay-night pack:old-pier-at-night $WP/a.jpg $WP/b.png $WP/sub dir/c.webp "
+eq "$(pics | cut -f1,2 | head -n1)" "default	desk-$DD" "the default, with its key"
+eq "$(pics | cut -f1 | tr '\n' ' ')" "default pack:moon-road-ink pack:kanji-night pack:mishima-mist pack:seaside-train pack:quay-night pack:old-pier-at-night $WP/a.jpg $WP/b.png $WP/sub dir/c.webp "
 has "$(plain)" " $ICON_FOLDER  sub dir/c.webp"
 lacks "$(rows)" red-fuji "the other theme's pictures are not offered"
 
 case_ "the rows (design system §7): a column in, the glyph, two columns, the name; the value right-aligned in muted"
 d=$(plain | head -n1)
-eq "$d" " $ICON_KAKEJIKU  kanji-night$(printf '%*s' $((84 - 5 - 11 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
+eq "$d" " $ICON_KAKEJIKU  solid colour$(printf '%*s' $((84 - 5 - 12 - 17)) '')current · default" "the default, shown now: 'current · default' a column in from the last"
 eq "$(plain | grep -F "$ICON_THEME" | while IFS= read -r l; do printf '%s\n' "$(LC_ALL=C.UTF-8 wc -L <<<"$l")"; done | sort -u)" 83 "the ◐ marks: a column in from the last"
-eq "$(grep -cF "$ICON_THEME" "$TMP/rows")" 2 "quay-night and old-pier-at-night have a pair"
+eq "$(grep -cF "$ICON_THEME" "$TMP/rows")" 3 "kanji-night, quay-night and old-pier-at-night have a pair"
 has "$(pics | sed -n 1p)" $'\e[38;5;21mcurrent · default' "the value in muted (palette 21)"
 has "$(pics | sed -n 1p)" $'\e[38;5;21m'"$ICON_KAKEJIKU" "the glyph in muted"
-case_ "the sections: each under a label of its own — its words muted at the icons' column, the rule, how many; the default's first, the old masters next; a label the cursor passes by, nothing picked from it"
+case_ "the sections: each under a label of its own — its words muted at the icons' column, the rule, how many; the default first on its own (no label), the old masters next, the rest in the list's order; a label the cursor passes by, nothing picked from it"
 lab=$(grep -a '^§' "$TMP/rows" | cut -f3 | sed 's/\x1b\[[0-9;]*m//g')
-eq "$(sed 's/ ─* / /' <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' woven ground 1' ' ink and brush 1')" "(the fetched ones' sections, counted)"
+eq "$(sed 's/ ─* / /' <<<"$lab" | sed 's/ *$//' | head -n 2)" "$(printf '%s\n' ' ink and brush 1' ' woven ground 1')" "(the fetched ones' sections, counted)"
+eq "$(sed -n 2p "$TMP/rows" | cut -f1)" "§" "the default's row stands over the first label"
 eq "$(grep -a '^§' "$TMP/rows" | cut -f3 | head -n1 | sed 's/\x1b\[[0-9;]*m//g' | LC_ALL=C.UTF-8 wc -L)" 83 "a label's count on the values' column"
-has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mwoven ground' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m──' "the rule's ink"
+has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;21mink and brush' "muted"; has "$(grep -a '^§' "$TMP/rows" | head -n1)" $'\e[38;5;19m──' "the rule's ink"
 a=$(args_of fzf "$(ncalls fzf)")
 has "$a" 'down:down+transform:[[ {1} == § ]] && echo down'; has "$a" 'up:up+transform:[[ {1} == § ]] && echo up'; has "$a" 'focus:transform:[[ {1} == § ]] && echo down' "whatever moved the cursor there"
 out_of_label=$(FZF_PICK=§ kawa-wallpaper --tui "$TMP/out2"; cat "$TMP/out2" 2>/dev/null)
 eq "$out_of_label" "" "a label is no choice"
-case_ "the one shown now says so: 'current' (a pair's ◐ after it); the default's own picture chosen by its name is the default, current"
+case_ "the one shown now says so: 'current' (a pair's ◐ after it); the woven ground chosen is a pack picture like any other, not the default"
 eq "$(plain | grep -c 'current')" 1 "nothing chosen yet: the default, current"
-echo pack:kanji-night >"$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
-eq "$(plain | grep -c 'current')" 1; has "$(plain | head -n1)" "kanji-night"; has "$(plain | head -n1)" "current · default"
-has "$(args_of fzf "$(ncalls fzf)")" "load:pos(2)+" "the cursor on it (under its section's label)"
+has "$(plain | head -n1)" "current · default"
+choose kanji-night; kawa-wallpaper --tui "$TMP/out"
+eq "$(plain | grep -c 'current')" 1; eq "$(plain | grep 'current' | sed 's/.*kanji-night *//')" "current  $ICON_THEME" "kanji-night: current, its ◐ after it"
+eq "$(plain | head -n1 | sed 's/.*solid colour *//')" "default" "the default, not current"
+has "$(args_of fzf "$(ncalls fzf)")" "load:pos(5)+" "the cursor on it (the default, a label, moon-road-ink, its section's label, it)"
 echo pack:quay-night >"$STATE/wallpaper-dark"; kawa-wallpaper --tui "$TMP/out"
 eq "$(plain | grep 'current' | sed 's/.*quay-night *//')" "current  $ICON_THEME" "a pack with a pair: current, its ◐ after it"
 lacks "$(plain | head -n1)" "current"
@@ -593,7 +616,7 @@ for n in "my photo.png" "ü日本 العربية.jpg" "it's \"quoted\".png" '$(t
   has "$(plain)" " $ICON_FOLDER  $n"
 done
 lacks "$(rows)" "tab"; lacks "$(rows)" "line.png"; lacks "$(rows)" "notes.txt"; lacks "$(rows)" "no-ext"
-eq "$(nrows)" 7
+eq "$(nrows)" 8 "the default and the seven"
 [[ ! -e $TMP/pwned && ! -e pwned && ! -e $TMP/pwned2 ]] && _ok || _no "a file name ran as a command"
 
 case_ "1000 pictures of your own: all listed, quickly"
@@ -603,15 +626,15 @@ for i in $(seq -w 1 1000); do ln "$TMP/one.png" "$WP/p$i.png"; done
 start=$(date +%s%N)
 kawa-wallpaper --tui "$TMP/out"
 ms=$(( ($(date +%s%N) - start) / 1000000 ))
-eq "$(nrows)" 1000
+eq "$(nrows)" 1001 "the default and the thousand"
 ((ms < 10000)) && _ok || _no "the list took $ms ms"
-eq "$(sed -n '1000p' "$TMP/rows" | cut -f1)" "$WP/p1000.png"
+eq "$(sed -n '1001p' "$TMP/rows" | cut -f1)" "$WP/p1000.png"
 
 case_ "the cursor starts on the current choice"
 FZF_PICK=esc kawa-wallpaper --tui "$TMP/out"
 echo "$WP/p0500.png" >"$STATE/wallpaper-dark"
 kawa-wallpaper --tui "$TMP/out"
-has "$(args_of fzf "$(ncalls fzf)")" "load:pos(500)+unbind(load)" "(once the list has arrived, once only)"
+has "$(args_of fzf "$(ncalls fzf)")" "load:pos(501)+unbind(load)" "(once the list has arrived, once only)"
 lacks "$(args_of fzf "$(ncalls fzf)")" "start:pos(" "(start comes before the list: the cursor would land short)"
 case_ "your own picture, shown now: 'current'"
 eq "$(plain | grep -c 'current')" 1 "one row: $(plain | grep 'current')"
@@ -649,13 +672,13 @@ art "$PACK/dark/kanji-night.src" 1920x1080; art "$PACK/dark/moon-road-ink.src" 1
 kawa-state set wallpaper-rotate off; rm -f "$STATE/wallpaper-dark"
 rc 0 kawa-wallpaper --next; [[ ! -e $STATE/wallpaper-dark ]] && _ok || _no "changed while off"
 kawa-state set wallpaper-rotate 4h
-rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "after the default: the next one fetched"
-rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "its time not passed: it stays"
-kawa-state set wallpaper-changed $((EPOCHSECONDS - 3 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "three hours of four"
-kawa-state set wallpaper-changed $((EPOCHSECONDS - 4 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "after the last: the first again"
-eq "$(cat "$STATE/wallpaper-light")" pack:kanji-day "the default has its pair: the light theme follows"
-kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "every hour"
-kawa-state set wallpaper-rotate daily; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "daily: not yet"
+rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "after the default (the desk, no picture of the pack): the first one fetched, in the list's order"
+eq "$(cat "$STATE/wallpaper-light")" pack:kanji-day "it has a pair: the light theme follows"
+rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "its time not passed: it stays"
+kawa-state set wallpaper-changed $((EPOCHSECONDS - 3 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "three hours of four"
+kawa-state set wallpaper-changed $((EPOCHSECONDS - 4 * 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:moon-road-ink "four: the next"
+kawa-state set wallpaper-rotate 1h; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "every hour; after the last: the first again"
+kawa-state set wallpaper-rotate daily; kawa-state set wallpaper-changed $((EPOCHSECONDS - 3600)); rc 0 kawa-wallpaper --next; eq "$(cat "$STATE/wallpaper-dark")" pack:kanji-night "daily: not yet"
 grep -q 'OnUnitActiveSec=1h' "$REPO/configs/home/.config/systemd/user/kawa-wallpaper-next.timer" && _ok || _no "the timer: not every hour"
 grep -q 'kawa-wallpaper-next.timer' "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "the timer is not started with the session"
 case_ "--next from a set: the old masters only, or all but them; shuffled: never the one shown"

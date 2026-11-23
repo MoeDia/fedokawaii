@@ -14,5 +14,6 @@ C_ACCENT_TEXT=f47b58
 C_HP=e2b540   # tairyoku, a meter's fill
 C_HP_HI=fbe6a0   # tairyoku, its front column
 C_GOLD=e2b540   # the lanterns' gold: the sun (S100)
+C_DESK=100e0d   # the desk's solid colour: the wallpaper's default, the lock, the saver, the login (S206.1)
 C_WING="82241f 8e2920 992e20 a53421 b13921 bc3e22 c84322 d44923 df4e23 eb5324"   # the music meter (the clock's wings): 1 … 10 px, accent_lo rising to accent
 C_ANSI="2d251e eb5324 8fa071 e2b540 97acc8 9a72aa 00978d e7cfa1 cab596 f58e84 96d1aa fbe6a0 a7d4e4 b5b1d8 62c6bf f5ecc2"   # the 16 terminal colours (theme.sh: console palette)

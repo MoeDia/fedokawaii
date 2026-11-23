@@ -18,9 +18,9 @@
 # (--tui, --keys, --preview C, --warm and --cache-one are the picker's and the cache's own parts)
 #
 # Each theme (dark, light) remembers its own wallpaper. The choices are:
-#   default   the theme's picture from the pack, S188: kanji-night (the woven ground alone)
-#             on the dark theme, kanji-day on the light (nothing on it, pixel art of our own). Before the pack is fetched: the
-#             theme's plain ground
+#   default   the desk's one solid colour (S206.1: C_DESK, the lock's, the screensaver's and the login's ground
+#             too), shown as a picture like any other; the woven ground it replaced is in the pack (kanji-night,
+#             kanji-day)
 #   the pack  pictures listed in ~/.local/share/fedokawaii/wallpapers.list, fetched from
 #             GitHub (checked by SHA-256) and kept as they came. Some come in pairs (the
 #             same place by day and by night): choosing one sets both themes.
@@ -167,17 +167,17 @@ own_key() {   # own_key FILE → KEY of a picture of your own (its SHA-256 read 
   printf '%s.%s.center-%s' "$(safe_name "$f")" "${sum:0:16}" "$THEME"
 }
 
-# shellcheck disable=SC2034  # read through ${!d} in resolve()
-DEFAULT_dark=kanji-night DEFAULT_light=kanji-day
-resolve() {   # resolve CHOICE → pack:NAME or a file ("default" is the theme's pack picture)
-  local d=DEFAULT_$THEME
-  if [[ $1 == default ]]; then printf 'pack:%s' "${!d}"; else printf '%s' "$1"; fi
+resolve() {   # resolve CHOICE → pack:NAME, a file, or "desk" (what "default" is: the desk's solid colour)
+  if [[ $1 == default ]]; then printf desk; else printf '%s' "$1"; fi
 }
 SRC="" GRAV="" KEY=""
 source_of() {   # source_of pack:NAME|FILE → SRC, the picture file, GRAV, its crop side, and KEY
   # (set, not printed: a name of yours may hold a tab or a line break)
   local n
   case $1 in
+    desk)   # (a picture of 16 × 9 pixels, each a ninth of the screen's height: cover enlarges it whole)
+            SRC=$SCREENS/desk-$C_DESK.png GRAV=center KEY=desk-$C_DESK
+            [[ -s $SRC ]] || { magick -size 16x9 "xc:#$C_DESK" "PNG24:$SRC.$$.tmp" && mv -f "$SRC.$$.tmp" "$SRC"; } ;;
     pack:*) n=${1#pack:}
             [[ -n ${L_SUM[$n]:-} ]] || return 1          # (no longer in the list: retired)
             SRC=$PACK/$THEME/$n.src GRAV=${L_CROP[$n]} KEY=$n.${L_SUM[$n]:0:16}.${L_CROP[$n]}
@@ -300,11 +300,9 @@ show() {   # show [-o NAME] -i PICTURE -m fill … — swaybg's arguments; the n
   done
   return 0
 }
-ground() {   # only the theme's plain ground (before the pack is here): a picture of it, so it
-  # is shown the same way
-  local g=$SCREENS/ground-$C_GROUND.png
-  [[ -s $g ]] || { magick -size 8x8 "xc:#$C_GROUND" "PNG24:$g.$$.tmp" && mv -f "$g.$$.tmp" "$g"; } || return 1
-  show -i "$g" -m fill
+ground() {   # only the desk's colour, with no monitor to ask about: its picture, stretched
+  source_of desk || return 1
+  show -i "$SRC" -m fill
 }
 apply() {   # apply CHOICE — default | pack:NAME | /path/to/file; 1: no such picture now
   local args=() name size img
@@ -314,7 +312,7 @@ apply() {   # apply CHOICE — default | pack:NAME | /path/to/file; 1: no such p
     img=$(cover "$size") || return 1
     args+=(-o "$name" -i "$img" -m fill)       # (already its exact size: shown 1:1)
   done < <(outputs)
-  ((${#args[@]})) || { ground; return; }      # (no monitor to ask about: the plain ground)
+  ((${#args[@]})) || { ground; return; }      # (no monitor to ask about: the desk's colour)
   show "${args[@]}" || return                 # (a picture not shown is not the choice saved)
 }
 took() {   # took WHAT — how long a change took, from the start, in ~/.cache/fedokawaii/wallpaper.log
@@ -474,6 +472,8 @@ tidy() {   # drawings of pictures no longer there (retired from the pack, your o
   for mode in dark light; do
     read_list "$mode"
     for name in "${L_NAMES[@]}"; do want[$name.${L_SUM[$name]:0:16}.${L_CROP[$name]}]=1; done
+    d=$(sed -n 's/^C_DESK=\([0-9a-f]\{6\}\).*/\1/p' "$HOME/.config/fedokawaii/themes/$mode/colors.sh" 2>/dev/null)
+    [[ -n $d ]] && want[desk-$d]=1                 # (the default: the desk's colour, each theme's)
   done
   if [[ -r $SUMS ]]; then      # your own: those still there, unchanged (the rest forgotten)
     while IFS= read -r line; do
@@ -569,7 +569,7 @@ cache_status() {   # the report's and verify's look: complete and current?
 # keys'). The window is fixed (kawa-term --float 88x37), so the rows' width is known: its columns
 # less two each side (fzf's margin and the cursor fill's: W, at the top)
 declare -A OWN_SUM=()
-current() {   # the choice shown now, as the list names it: the default's own picture is "default"
+current() {   # the choice shown now, as the list names it (nothing saved yet: "default")
   local c
   c=$(cat "$STATE_DIR/wallpaper-$THEME" 2>/dev/null)
   [[ -z $c || $c == "$(resolve default)" ]] && c=default
@@ -584,10 +584,9 @@ section() {   # section WORDS COUNT — a section's label, as its own row: the w
   printf -v s '%*s' "$n" ''
   printf '%s\t\t %s%s%s %s%s%s %s%s%s' "$LABEL" "$INK_MUTED" "$1" "$INK_OFF" "$INK_STITCH" "${s// /$STITCH}" "$INK_OFF" "$INK_MUTED" "$2" "$INK_OFF"
 }
-sections() {   # the sections' names in the picker's order, a line each: the theme's own picture's, the old masters, the rest
-  local name d=${DEFAULT_THEME_NAME:-} masters="old masters"; local -A seen=()
-  [[ -n ${L_SEC[$d]:-} ]] && { seen[${L_SEC[$d]}]=1; printf '%s\n' "${L_SEC[$d]}"; }
-  [[ -z ${seen[$masters]:-} ]] && for name in "${L_NAMES[@]}"; do
+sections() {   # the sections' names in the picker's order, a line each: the old masters, the rest
+  local name masters="old masters"; local -A seen=()
+  for name in "${L_NAMES[@]}"; do
     [[ ${L_SEC[$name]} == "$masters" ]] && { seen[$masters]=1; printf '%s\n' "$masters"; break; }
   done
   for name in "${L_NAMES[@]}"; do
@@ -596,10 +595,14 @@ sections() {   # the sections' names in the picker's order, a line each: the the
   done
 }
 rows() {   # every choice for this theme: "CHOICE<TAB>KEY<TAB>ROW" (KEY: the preview's cache
-  # name, or empty when not known yet); the one shown now says "current"; each section under its label
-  local name dflt p st sum t f cur sec n
-  dflt=$(resolve default) cur=$(current)
-  DEFAULT_THEME_NAME=${dflt#pack:}
+  # name, or empty when not known yet); the one shown now says "current"; the default first, on its own (the desk's
+  # solid colour), then each section under its label
+  local name p st sum t f cur sec n
+  cur=$(current)
+  if source_of desk; then
+    p=default; [[ $cur == default ]] && p="current · default"
+    printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_KAKEJIKU" "solid colour" "$p" "$W")"
+  fi
   # (a list of no sections, one fetched before they were written: one list, no label)
   while IFS= read -r sec; do
     [[ -n $sec ]] && {
@@ -609,11 +612,6 @@ rows() {   # every choice for this theme: "CHOICE<TAB>KEY<TAB>ROW" (KEY: the pre
     for name in "${L_NAMES[@]}"; do
       [[ ${L_SEC[$name]} == "$sec" ]] || continue
       source_of "pack:$name" || continue
-      if [[ pack:$name == "$dflt" ]]; then
-        p=default; [[ $cur == default ]] && p="current · default"
-        printf 'default\t%s\t%s\n' "$KEY" "$(screen_row "$ICON_KAKEJIKU" "$name" "$p" "$W")"
-        continue
-      fi
       p=""; [[ ${L_PAIR[$name]} != - ]] && p=$ICON_THEME
       [[ pack:$name == "$cur" ]] && p="current${p:+  $p}"
       printf 'pack:%s\t%s\t%s\n' "$name" "$KEY" "$(screen_row "$ICON_PICTURE" "$name" "$p" "$W")"

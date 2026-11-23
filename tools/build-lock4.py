@@ -1,35 +1,33 @@
 #!/usr/bin/env python3
-"""build-lock4.py — the lock's pictures, design LOCK4 (inbox S185, design/lock/weave.py and LOCK4-*.png).
+"""build-lock4.py — the lock's pictures, design LOCK4 (inbox S185, design/lock/LOCK4-*.png).
 
-The ground is one even weave (each thread one to three steps from the theme's ground, 3 px a thread, seed 2);
-the box 360 x 40 at y 520 is a window's: ground, the 1 px unfocused border, the 4 px gold corners; a typed key's
-mark is a 10 x 10 square in the ink, the newest in the accent (S188). Writes lock-ground.png (the weave alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
+The ground is the desk's one solid colour (S206.1: DESK in tools/build-themes.py, the wallpaper's default too;
+the weave it replaced went into the wallpaper pack, tools/kanji.py); the box 360 x 40 at y 520 is a window's: ground, the 1 px unfocused border, the 4 px gold corners; a typed key's
+mark is a 10 x 10 square in the ink, the newest in the accent (S188). Writes lock-ground.png (the ground alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
 (the box alone, 360 x 40), lock-flower.png (the ink square), lock-flower-new.png (the accent one), lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
 """
 import argparse
+import importlib.util
 import pathlib
-import random
+import sys
 from PIL import Image
+
+sys.dont_write_bytecode = True
+_spec = importlib.util.spec_from_file_location("themes", pathlib.Path(__file__).with_name("build-themes.py"))
+_themes = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_themes)
 
 W, H = 1920, 1080
 BOX = (780, 520, 360, 40)
 INK = {
-    "dark": {"base": (18, 16, 15), "k": 1, "fill": (28, 25, 22), "border": (96, 40, 30), "gold": (226, 181, 64), "accent": (235, 83, 36), "ink": (231, 207, 161)},
-    "light": {"base": (241, 235, 215), "k": -1, "fill": (238, 232, 210), "border": (176, 120, 100), "gold": (170, 120, 20), "accent": (200, 64, 28), "ink": (18, 38, 37)},
+    "dark": {"fill": (28, 25, 22), "border": (96, 40, 30), "gold": (226, 181, 64), "accent": (235, 83, 36), "ink": (231, 207, 161)},
+    "light": {"fill": (238, 232, 210), "border": (176, 120, 100), "gold": (170, 120, 20), "accent": (200, 64, 28), "ink": (18, 38, 37)},
 }
 
 
-def weave(ink, seed=2, w=640, h=360):
-    rs = random.Random(seed)
-    row = [rs.choice((0, 0, 1, 2, 3)) * ink["k"] for _ in range(h)]
-    col = [rs.choice((0, 0, 1, 2, 3)) * ink["k"] for _ in range(w)]
-    im = Image.new("RGB", (w, h))
-    px = im.load()
-    for y in range(h):
-        for x in range(w):
-            a = row[y] if (x + y) % 2 == 0 else col[x]
-            px[x, y] = tuple(max(0, min(255, v + a)) for v in ink["base"])
-    return im.resize((W, H), Image.NEAREST)
+def solid(mood):
+    """the desk's colour, every pixel (S206.1)"""
+    return Image.new("RGB", (W, H), tuple(bytes.fromhex(_themes.DESK[mood])))
 
 
 def box(im, ink):
@@ -48,7 +46,7 @@ def box(im, ink):
 
 def build(d, mood):
     ink = INK[mood]
-    ground = weave(ink)
+    ground = solid(mood)
     ground.save(d / "lock-ground.png", optimize=True)
     scene = ground.copy()
     box(scene, ink)
@@ -60,7 +58,7 @@ def build(d, mood):
     ground.save(d / "saver-wall.png", optimize=True)   # the screensaver: the ground alone, a key brings the box
     (d / "saver-scene.txt").write_text(
         "# saver-scene.txt — for kawa-saver: tools/build-lock4.py wrote it (LOCK4: the ground alone); in the screen's pixels.\n"
-        "size 1920 1080\nwall saver-wall.png   # the lock's ground\nplain   # nothing but it\n")
+        "size 1920 1080\nwall saver-wall.png   # the lock's ground: the desk's solid colour (S206.1)\nplain   # nothing but it\n")
 
 
 if __name__ == "__main__":

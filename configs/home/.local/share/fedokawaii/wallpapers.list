@@ -8,14 +8,15 @@
 # theme's light, and choosing one sets both.
 # Nothing here is stored in the repository: the files are downloaded for your own use.
 #
-# Grouped by kind; the picker lists them in this order, the theme's default first.
+# Grouped by kind; the picker lists them in this order, under the default (the desk's solid colour, S206.1:
+# not a picture of the pack) and the old masters.
 #
 # mode  name                 pair                 crop    sha256  url  credit (licence)
 
 # ── dark: 119 ────────────────────────────────────────────────────────────
 # ink and brush
 dark  ink-ridges-night     ink-ridges           center  f7ee97b726eb11da2e879e2fa131001abc8cec6aa927d87409c96a4f9a4f70ed  https://raw.githubusercontent.com/erikrjohansson/omarchy-sumi-night-theme/537b6122eb043795c169a3a5a4d626871ad3ec61/backgrounds/3-ridges.png  Sumi Night theme by Erik Johansson (MIT)
-# the woven ground — the desktop's own default, nothing on it, by night and by day (pixel art of this project)
+# the woven ground — the default until S206.1 (the default is now the desk's solid colour), by night and by day (pixel art of this project)
 dark  kanji-night        kanji-day            center  ceefaf199296883b89e21f7e93c89099fbf714740a6880e263943a19cea78224  toolkit:art/masters/out/kanji-night.png  Original pixel art for this project, 640 x 360 shown 3x (tools/kanji.py), no outside source
 # the lantern lake — one view by night and by day (pixel art of this project)
 dark  lantern-lake-night   lantern-lake-day     center  afdc520c670c527f49ab0e74c5b64b1786da93c836c786ab7a42bf613c71b2d8  toolkit:art/masters/out/lantern-lake-night.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source
@@ -144,7 +145,7 @@ dark  retro-market         -                    center  79546608135531dc2d383359
 dark  pond-shed            -                    center  84b24d2612e4c8b6908f26c75c0c0adc333d71e71052358a3cd1b23ecc03c87c  https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/e34f05935c5b768f4c016b0893924d18ec1dba61/images/pond_shed.png  A garden pavilion over a pond, photograph (artist not stated), via D3Ext/aesthetic-wallpapers (collected art, personal use)
 
 # ── light: 122 ───────────────────────────────────────────────────────────
-# the woven ground — the desktop's own default, nothing on it, by night and by day (pixel art of this project)
+# the woven ground — the default until S206.1 (the default is now the desk's solid colour), by night and by day (pixel art of this project)
 light kanji-day          kanji-night          center  52409c47569302160b8e745409772053584e2bc392e33a9a3b5664531356db40  toolkit:art/masters/out/kanji-day.png  Original pixel art for this project, 640 x 360 shown 3x (tools/kanji.py), no outside source
 # the lantern lake — one view by night and by day (pixel art of this project)
 light lantern-lake-day    lantern-lake-night   center  dad31028ddeea0d49e103b6b232a7ce5a86a024cb557343c35626026b58a78f1  toolkit:art/masters/out/lantern-lake-day.png  Original pixel art for this project, 320 x 180 shown 6x (tools/lantern-lake.py), no outside source

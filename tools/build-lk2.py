@@ -27,15 +27,19 @@ _spec.loader.exec_module(lk)
 _spec = importlib.util.spec_from_file_location("wada", pathlib.Path(__file__).with_name("wada-palette.py"))
 wada = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(wada)
+_spec = importlib.util.spec_from_file_location("themes", pathlib.Path(__file__).with_name("build-themes.py"))
+themes = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(themes)
 
-# the Game Boy's four shades (0 the lightest) and its case and bezel, as the theme's tokens. OKLab L:
+# the Game Boy's four shades (0 the lightest) and its bezel, as the theme's tokens; the case (the canvas round the
+# device) the desk's solid colour (S206.1: DESK in tools/build-themes.py, the lock's and the wallpaper's). OKLab L:
 # dark  text .86, art_olive .63, hi .36, lo .18 (lamp-lit sumi; lo a step under the case: the screen sits deeper)
 # light view .95, art_olive .72, muted .49, text .25 (paper, olive, sage, slate: the old green-grey, from the theme)
-TOKENS = {"dark": dict(s=("text", "art_olive", "hi", "lo"), case="ground", bezel="edge"),
-          "light": dict(s=("view", "art_olive", "muted", "text"), case="ground", bezel="art_ink")}
+TOKENS = {"dark": dict(s=("text", "art_olive", "hi", "lo"), bezel="edge"),
+          "light": dict(s=("view", "art_olive", "muted", "text"), bezel="art_ink")}
 _P = wada.palette()[0]
 for _m, _t in TOKENS.items():
-    lk.PAL2[_m] = dict(lk.PAL2[_m], s=tuple(_P[_m][k] for k in _t["s"]), case=_P[_m][_t["case"]],
+    lk.PAL2[_m] = dict(lk.PAL2[_m], s=tuple(_P[_m][k] for k in _t["s"]), case=themes.DESK[_m],
                        bezel=_P[_m][_t["bezel"]])
 
 SW, SH = 480, 270
@@ -62,20 +66,16 @@ SWAY_MS = (190, 230)                   # the two out of step
 # bottom and right), the screen in a recess (a shaded lip top-left, a lit one bottom-right), the device's
 # dithered shadow on the ground below; and over the screen at the screen's own pixels (lock-glass.png,
 # 4 × the scene's): the dot-matrix's gaps, the recess's inner shadow, a faint dithered reflection band
-FRAME = {"dark": dict(sheen="edge2", lit="hi", shade="lo", drop="lo", label="faint"),
-         "light": dict(sheen="art_umber", lit="faint", shade="strong", drop="edge", label="faint")}
+FRAME = {"dark": dict(sheen="edge2", lit="hi", shade="lo", label="faint"),
+         "light": dict(sheen="art_umber", lit="faint", shade="strong", label="faint")}   # (the drop: DROP_L)
 BX, BY, BW, BH = GX - 20, GY - 16, 200, 176   # the bezel (lk2-parts Dmg: one round corner, bottom right)
 SHEEN = {"dark": (.5, .55), "light": (.28, .4)}   # its densest dither, at the top, and how far down it reaches
 DROP = 6                               # its shadow's depth on the ground, in scene pixels
 GRID_A, INNER_A, BAND_A = .16, (.34, .16), .12   # the gaps' light, the inner shadow's two rows, the band's
 LAYX, LAYY = GX, GY + 144 + 5          # the layout's label (EN or ع, live): under the screen's left edge
-# r28 s85b (S85.3), the wallpaper: almost nothing. The ground token at the edges (where the lock's own fill
-# takes over on a screen of another size), lifted towards the middle by a very soft round vignette (VIG: the
-# middle's lift in OKLab L), under a static grain; in the dark a fine lacquer grain drawn along (brushed),
-# in the light faint washi fibres (FIBRES strokes, each FIBRE_L in L). No pattern, objects, text or motion.
-VIG = {"dark": .018, "light": .022}
-GRAIN = {"dark": .0024, "light": .0022}  # the grain's spread (sd) in OKLab L: peak to peak well under .02
-FIBRES, FIBRE_L = 260, .007
+# the ground round the device: the desk's solid colour and nothing on it (S206.1; S85.3's vignette, grain and
+# fibres gone). Its shadow keeps the step it had under the theme's ground (DROP_L, OKLab L), on the desk's hue
+DROP_L = {"dark": -.020, "light": -.062}
 LAYOUT = {"EN": ["333.3..3", "3...33.3", "33..3.33", "3...3..3", "333.3..3"],
           "ع": ["..33.", ".3...", "..33.", "3....", ".3333"]}   # (ʿayn, hand-drawn: the small head, the wider bowl)
 LAYW = 8
@@ -125,8 +125,10 @@ class Lock(lk.Dmg):
         super().__init__(mood)
         t = {k: np.array(lk.rgb(_P[mood][v])) for k, v in FRAME[mood].items()}
         self.ink = t
+        lab = oklab(np.array([self.p["case"]], float))   # the shadow: a step under the desk, its hue
+        lab[0, 0] += DROP_L[mood]
+        t["drop"] = np.clip(np.rint(unlab(lab)[0]), 0, 255).astype(np.uint8)
         fr = self.frame0
-        self.paper(fr)
         bez = lk.rrect(BW, BH, 3)
         bez[-14:, -14:] &= lk.ellipse(28, 28)[14:, 14:]
         yy, xx = np.mgrid[0:BH, 0:BW]
@@ -147,32 +149,6 @@ class Lock(lk.Dmg):
         fr[GY + 144, GX - 1:GX + 161] = t["lit"]             # lit bottom-right
         fr[GY - 1:GY + 145, GX + 160] = t["lit"]
         fr[GY - 1, GX + 160] = fr[GY + 144, GX - 1] = self.p["bezel"]   # (the two corners where they turn)
-
-    def paper(self, fr):
-        """the wallpaper (S85.3) wherever the canvas is the case: vignette, grain and (light) fibres"""
-        bg = np.all(fr == self.p["case"], -1)
-        lab = oklab(fr[bg].astype(float))
-        yy, xx = np.mgrid[0:SH, 0:SW]
-        r = np.hypot((xx + .5 - SW / 2) / (SW / 2), (yy + .5 - SH / 2) / (SH / 2)) / 2 ** .5
-        lift = VIG[self.mood] * (1 - np.clip(r / .92, 0, 1)) ** 2 * (3 - 2 * (1 - np.clip(r / .92, 0, 1)))
-        rng = np.random.default_rng(85)
-        g = rng.normal(0, 1, (SH, SW + 4))
-        if self.mood == "dark":                  # brushed: each grain drawn out along the row
-            g = (g[:, :-4] + g[:, 1:-3] + g[:, 2:-2] + g[:, 3:-1] + g[:, 4:]) / 5 ** .5
-        else:
-            g = g[:, 2:-2]
-        dl = lift + GRAIN[self.mood] * np.clip(g, -2.5, 2.5)
-        if self.mood == "light":                 # the fibres: short, mostly along the sheet, some lighter
-            for _ in range(FIBRES):
-                x, y = rng.uniform(0, SW), rng.uniform(0, SH)
-                a, n = rng.normal(0, .5), int(rng.integers(4, 14))
-                sgn = 1 if rng.random() < .6 else -1
-                for k in range(n):
-                    px, py = int(x + k * np.cos(a)), int(y + k * np.sin(a) + 1.5 * np.sin(k / n * np.pi * rng.uniform(-1, 1)))
-                    if 0 <= px < SW and 0 <= py < SH:
-                        dl[py, px] += sgn * FIBRE_L
-        lab[:, 0] += dl[bg]
-        fr[bg] = np.clip(np.rint(unlab(lab)), 0, 255).astype(np.uint8)
 
     def glass(self):
         """the glass over the screen at 4 × the scene: the dot matrix's gaps in the lightest shade, the recess's
