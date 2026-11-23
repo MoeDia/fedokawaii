@@ -35,7 +35,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 17:25 Dubai
+# Round 29 pulse, Mon 23 Nov 17:30 Dubai
 
 Plan: 114 done, 3 now, 51 todo
 
@@ -185,6 +185,8 @@ Plan: 114 done, 3 now, 51 todo
 ## Last commits
 
 ```
+f3f941a3 Mon 17:27 r29 A: A1 design-system §11 motion rewritten for S206.4: one family, two curves, durations (Opus, Fable limit reached 16:41)
+8dbecd96 Mon 17:25 r29 C: B2: the B1 sheets judged (Opus): 29 findings, one line each with the shot, .claude/notes/r29-b2-findings.md; B1 reopened for O19
 9e81e3cb Mon 17:23 r29 C: n01 docs/nitpicks.tsv one row per request (1510 rows from S1-S209, read block by block by six Opus readers; 313 replaced by a later steer; words verbatim), test_nitpicks 10 cases (O16)
 a64f1e36 Mon 17:21 r29 B: B1: tools/sheets.sh, every surface and state in both themes, one contact sheet per area (S203, S204)
 817662f6 Mon 16:41 r29 C: three lanes at once (O15): plan column 8 lane, A1 and B1 now; handover
@@ -198,8 +200,6 @@ d8d8d03d Mon 15:43 r29: n01 nitpicks.tsv words for 19 more rows from steer block
 497289c5 Mon 15:12 r29: l00 lanes by plan model column, watch ends a finished sitting (O1 O13 O10)
 8e7ab125 Mon 14:22 r29: l00 tooling (O2 O10 O11 O12): watch by transcript, hourly overseer, trailer; handover header to S200-S209
 11780e5b Mon 14:02 r29: S209 overseer prompt (unit and runner live outside the tree)
-c1ac91cd Mon 13:43 r29: S201 torrents window shot in both moods, m05d pass; other TUIs next
-27fe786a Mon 13:23 r29: a03 audit rows f06f sa23 sa24 pass (test_split 102/0, test_syncplay 147/0)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
