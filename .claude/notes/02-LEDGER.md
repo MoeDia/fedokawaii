@@ -5697,3 +5697,4 @@ r29-note-s193: 3g rerun 21 Nov: VM f45 apply rc=0, umu 1.4.4 + GE-Proton11-12 la
 - r29-note-a03: rows 300-302 judged by repo checks (sb07f pass, su09 fail, m05d re-shoot).
 - r29-note-a03 (22 Nov 22:3x): audit rows d1b f20b f23b pass by repo; test_release back to 5/0 (software-facts fc44 wording, update_flow comment).
 - r29-note-a03 (23 Nov 13:0x): s99e s48g pass; test_chess 16/0 unit r29-chess-1123, software-facts rows read.
+- r29-note-m05d: torrents window re-shot in kit, both moods, mock engine (s201 shots, palette count); other TUI apps still to shoot.

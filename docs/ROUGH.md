@@ -59,3 +59,4 @@ notes leave the tree).
 - r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): never run, cut; after the release.
 - rm03: docs/memtest86plus-boot.md absent from the tree (audit fail, S Mon 23 Nov)
 - h02b: strace and lua are not in lib/manifest.sh (the Harmony 2 lesson uses them); add with evidence, PACKAGES.md, programs.txt (audit row 399).
+- S201 (23 Nov): torrents window shot live-kit in both moods (r29/s201/torrents-*.png), follows design-system §4 (Torrents, Meter); the accent also colours state icons (downloading, failed, finished-now) and section icons, beyond rule 3's "one thing": his look to decide with shots, not changed. Still unshot against the six rules: yazi, notes, books, clipboard, calculator, help (m05, m05b, m07 stay empty).
