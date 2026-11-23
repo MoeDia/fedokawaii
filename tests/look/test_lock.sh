@@ -403,9 +403,9 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a square per key, 16 px apart, the newest in the accent, none past 14; a blinking caret; wrong: the box shakes three times 6 px in 240 ms; nothing of it fades"
+case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a square per key, 16 px apart, the newest in the accent, none past 14; a blinking caret; wrong: the box and its flowers shake 6 -5 4 -3 2 -1 0 px, a step each 40 ms by the frame clock (§11), the flowers gone with the last; nothing of it fades"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' '#define BLINK_MS 600' '#define SHAKE_US (240 * 1000)' '#define SHAKE_PX 6' \
+for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' '#define BLINK_MS 600' '#define SHAKE_STEP_US (40 * 1000)' 'shake_px[] = { 6, -5, 4, -3, 2, -1, 0 };' 'gdk_frame_clock_get_frame_time(clock)' \
     '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-flower-new.png"' '"lock-caret.png"'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done

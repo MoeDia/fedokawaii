@@ -6,8 +6,9 @@
  *  box, at 780,520 of it), lock-flower.png (10 x 10 ink square, one per key; lock-flower-new.png the newest, in the accent), lock-caret.png (2 x 14). The ground
  *  covers the screen (a whole number of times its size, centred), the box sits in the middle. Typing: a
  *  square per key, 16 px apart, the row centred in the box, never more than 14 shown. Empty: the caret
- *  blinks in the middle (0.6 s on, 0.6 s off). Wrong: the box and its flowers shake three times 6 px in
- *  240 ms and the flowers clear. Right: nothing here — gtklock ends and dwl rolls the lock up on its rod.
+ *  blinks in the middle (0.6 s on, 0.6 s off). Wrong: the box and its flowers shake, 6, -5, 4, -3, 2, -1, 0 px
+ *  right of its place, a step at the first refresh of each 40 ms (design-system §11), the flowers gone with the
+ *  last step. Right: nothing here — gtklock ends and dwl rolls the lock up on its rod.
  *  Nothing fades.
  *
  *  gtklock's own line stays for the keys, unseen (opacity 0). What PAM says on the way (an expiring
@@ -196,8 +197,9 @@ static void no_icon(GObject *o, GParamSpec *p, gpointer data)
 #define PITCH 16
 #define MAX_SHOWN 14
 #define BLINK_MS 600
-#define SHAKE_US (240 * 1000)
-#define SHAKE_PX 6
+#define SHAKE_STEP_US (40 * 1000)
+static const int shake_px[] = { 6, -5, 4, -3, 2, -1, 0 };   /* (§11: px right of its place, a step each 40 ms) */
+#define SHAKE_STEPS ((int)(sizeof shake_px / sizeof *shake_px))
 
 static cairo_surface_t *ground, *box, *flower, *flower_new, *caret;
 static int bw, bh, fw, fh, cw, ch;
@@ -209,6 +211,7 @@ struct look {
 	struct Window *win;
 	GtkWidget *area, *words;
 	int shown;                            /* the flowers on the box (the line, until a try is answered) */
+	int tried;                            /* …those of a wrong try, shaking with the box until its last step */
 	gboolean trying;                      /* Enter pressed, PAM answering: the line's clearing is no delete */
 	gint64 wrong;                         /* the shake's start (µs, monotonic), 0 none */
 	guint tick, words_src;
@@ -248,12 +251,14 @@ static int fit(GtkWidget *a, int *ox, int *oy)
 	*ox = (W - SCENE_W * n) / 2, *oy = (H - SCENE_H * n) / 2;
 	return n;
 }
-static int shake_dx(gint64 t0)            /* px, the scene's: right, left, three times, each 40 ms */
+/* the shake's step at this refresh (the frame clock's time, µs): 0 … SHAKE_STEPS - 1, or -1 none */
+static int shake_step(GtkWidget *a, gint64 t0)
 {
-	gint64 el = g_get_monotonic_time() - t0;
-	if (!t0 || el >= SHAKE_US)
-		return 0;
-	return (el / (SHAKE_US / 6)) % 2 ? -SHAKE_PX : SHAKE_PX;
+	GdkFrameClock *clock = gtk_widget_get_frame_clock(a);
+	gint64 el = (clock ? gdk_frame_clock_get_frame_time(clock) : g_get_monotonic_time()) - t0;
+	if (!t0 || el >= SHAKE_STEPS * SHAKE_STEP_US)
+		return -1;
+	return el < 0 ? 0 : (int)(el / SHAKE_STEP_US);
 }
 static void put(cairo_t *cr, cairo_surface_t *s, int x, int y, int n)
 {
@@ -269,11 +274,12 @@ static gboolean draw(GtkWidget *a, cairo_t *cr, gpointer data)
 {
 	struct look *l = data;
 	int ox, oy, n = fit(a, &ox, &oy);
-	int dx = shake_dx(l->wrong) * n;
+	int step = shake_step(a, l->wrong);
+	int dx = step < 0 ? 0 : shake_px[step] * n;
 	int bx = ox + BOX_X * n + dx, by = oy + BOX_Y * n;
 	put(cr, ground, ox, oy, n);
 	put(cr, box, bx, by, n);
-	int k = MIN(l->shown, MAX_SHOWN);
+	int k = MIN(l->shown || step < 0 || step == SHAKE_STEPS - 1 ? l->shown : l->tried, MAX_SHOWN);
 	int mx = bx + bw * n / 2, my = by + bh * n / 2;
 	for (int i = 0; i < k; i++)
 		put(cr, i == k - 1 ? flower_new : flower, mx + (-k * PITCH / 2 + i * PITCH + PITCH / 2 - fw / 2) * n, my - fh * n / 2, n);
@@ -320,11 +326,10 @@ static void scene_sleep(gboolean sleep)
 static gboolean shake_tick(GtkWidget *a, GdkFrameClock *clock, gpointer data)
 {
 	struct look *l = data;
-	(void)clock;
 	gtk_widget_queue_draw(a);
-	if (g_get_monotonic_time() - l->wrong < SHAKE_US)
+	if (gdk_frame_clock_get_frame_time(clock) - l->wrong < SHAKE_STEPS * SHAKE_STEP_US)
 		return G_SOURCE_CONTINUE;
-	l->wrong = 0, l->tick = 0;
+	l->wrong = 0, l->tick = 0, l->tried = 0;
 	return G_SOURCE_REMOVE;
 }
 static void on_changed(GtkEditable *e, gpointer data)
@@ -417,6 +422,7 @@ static void on_error(GObject *o, GParamSpec *p, gpointer data)   /* gtklock's er
 	if (!t || !*t)
 		return;
 	l->trying = FALSE;
+	l->tried = l->shown;
 	l->shown = 0;
 	l->wrong = g_get_monotonic_time();
 	if (!l->tick)

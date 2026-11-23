@@ -777,7 +777,7 @@ int main(int argc, char **argv)
 				opaque(true);
 				lock_due = t + 40;        /* (a frame or two shown first) */
 			} else {
-				front = (float)((1 - (art.plain ? smooth(f) : spring(f))) * front_max());
+				front = (float)((1 - nagare(f)) * front_max());
 				show_open();
 			}
 		}
@@ -789,7 +789,7 @@ int main(int argc, char **argv)
 		if (leaving) {
 			/* gone once the world has woken (the lock is up, it has the keyboard from then: with
 			 * it no key or button is waited for) or, without a lock, every key and button is up again
-			 * (none reaches a window) — then dwl dissolves what is left of it away */
+			 * (none reaches a window) — then dwl rolls it up off the desktop */
 			if (!idle_mode) {
 				if (held == 0)
 					break;
@@ -806,7 +806,7 @@ int main(int argc, char **argv)
 				}
 			} else {
 				double f = (t - wake_at) / WAKE_MS;
-				wake_p = f >= 1 ? 1.0f : (float)spring(f);
+				wake_p = f >= 1 ? 1.0f : (float)nagare(f);
 				front = wake_p * front_max();
 				show_open();
 				/* (the shade opens with it, every frame) */

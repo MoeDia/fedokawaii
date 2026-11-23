@@ -177,7 +177,7 @@ int main(int argc, char **argv)
 	if (fall) {
 		double fall_ms = art.plain ? PLAIN_FALL_MS : FALL_MS;
 		for (double t = 0; t < fall_ms; t += frame) {
-			front = (float)((1 - (art.plain ? smooth(t / fall_ms) : spring(t / fall_ms))) * front_max());
+			front = (float)((1 - nagare(t / fall_ms)) * front_max());
 			paint_open(paint, opened, tiles, front, was);
 			was = front;
 			clock_ms = t;
@@ -221,7 +221,7 @@ int main(int argc, char **argv)
 		frame_no = 0;
 		for (double t = 0; t <= WAKE_MS + frame; t += frame) {
 			double f = t / WAKE_MS;
-			wake_p = f >= 1 ? 1.0f : (float)spring(f);
+			wake_p = f >= 1 ? 1.0f : (float)nagare(f);
 			front = wake_p * front_max();
 			double t1 = wall_ms();
 			paint_open(paint, opened, tiles, front, was);

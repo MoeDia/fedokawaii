@@ -680,7 +680,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
   a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one flower in it
   (5 × 5 drawn 2×, the accent, 20 px apart, the row centred; past 14 it stops growing); empty, a 2 × 14 accent bar
-  blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes and the flowers clear (§11).
+  blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes with its flowers, which are gone with its last step (§11).
   The right one: the scene rolls up off the desktop (§11). Nothing fades. What PAM says is one line of words low on
   the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into

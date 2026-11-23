@@ -42,7 +42,7 @@
 #define BREATH_STEPS 86  /* the figure's breath: a little over 7 s, far slower than the fires' */
 #define SEAL_ASIDE 56    /* how far the seal lands from its spot, in pixels */
 #define SEAL_COOL 12     /* steps a seal takes to cool from the ink it is struck in */
-#define PLAIN_FALL_MS 900 /* a plain scene's coming: the lock's scroll (dwl: anim_unlock_ms) */
+#define PLAIN_FALL_MS 720 /* a plain scene's coming: the lock's roll down (dwl: anim_lock_ms, nagare; §11) */
 #define PLAIN_ROD 12     /* …its rod's rows (dwl: LOCK_ROD) */
 #define SEAL_THROUGH 190 /* the digits cut out: this much (of 256) their ink, the rest the painting showing through */
 
@@ -162,13 +162,11 @@ static inline uint32_t over_px(uint32_t s, uint32_t d)
 	return s + (ag | rb);
 }
 
-/* a spring, no bounce: starts at no speed, flows, settles — the whole way in t = 1 */
-static double spring(double t)
+/* nagare (the stream, design-system §11): gentle at both ends, p³(6p² − 15p + 10) — dwl's own, for the whole screen */
+static double nagare(double q)
 {
-	if (t >= 1)
-		return 1;
-	double a = 5.2 * t;
-	return (1 - exp(-a) * (1 + a)) / (1 - exp(-5.2) * (1 + 5.2));
+	q = q < 0 ? 0 : q > 1 ? 1 : q;
+	return q * q * q * (q * (6 * q - 15) + 10);
 }
 
 /* ── its files ──────────────────────────────────────────────────────────────────────── */
@@ -801,12 +799,6 @@ static void world_step(double now, float open_r)
  * changed, TILE × TILE pixels */
 #define TILE 64
 static long open_changed;
-/* (gentle at both ends: dwl's smooth) */
-static double smooth(double q)
-{
-	q = q < 0 ? 0 : q > 1 ? 1 : q;
-	return q * q * (3 - 2 * q);
-}
 /* a plain scene's, r of far still open: the painting from the top down to the rod — the lock's own, its six inks and
  * a gold block 8 × 10 at each end —, clear under it; the rows between where the rod was and where it is */
 static void plain_open(const uint32_t *paint, uint32_t *dst, uint8_t *tiles, float r, float was, float far)
