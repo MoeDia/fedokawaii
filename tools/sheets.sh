@@ -7,7 +7,7 @@
 #     (default KIT OPTION: --bin bin --repo-art, the tree as it stands; --areas: list them with --list)
 # Out (default /dev/shm/r29/sheets): THEME/AREA/STATE.png (whole screens), AREA.png (the sheet; AREA-2.png … when
 # long), index.png (every sheet halved), shots.tsv (area, state, theme, box: what is covered), kit-AREA-THEME.log.
-# Exit 0 · 1 a state left no shot (shots.tsv says "none") · 2 a kit could not run.
+# Exit 0 · 1 a state left no shot or drew nothing (shots.tsv says "none" or "nothing drawn") · 2 a kit could not run.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
@@ -105,7 +105,7 @@ ROWS=(
   "learning:lessons-exercise|kawa-term --app kawa-learn lessons kawa-learn >/dev/null 2>&1 & nap 3; key Return; nap 2; key Down Down Return|chord logo q|2"
   "learning:chess-move|setsid -f kawa-chess --window; nap 4; key Return|chord logo q|1"
   "menus:calendar-next|setsid -f kawa-calendar; nap 1.5; key Right Right Down|key Escape|0.6"
-  "menus:timer-typed|setsid -f kawa-timer; nap 1.5; text '25'|key Escape|0.8"
+  "menus:timer-running|setsid -f kawa-timer start 25; nap 1; setsid -f kawa-timer|key Escape; kawa-timer cancel|0.8"
   "menus:drives-down|setsid -f kawa-drives; nap 1.5; key Down|key Escape|0.6"
   "menus:record-down|setsid -f kawa-record; nap 1.5; key Down|key Escape|0.6"
   "menus:help-down|chord logo slash; nap 1.5; key Down Down Down|key Escape|0.6"
@@ -237,10 +237,12 @@ def crop(a, th, s):
     if not os.path.exists(p):
         return None, "none"
     im = Image.open(p).convert("RGB"); W, H = im.size
-    if s == "desktop" or a == "lock":   # (the whole screen is theirs)
-        return im.resize((W // 2, H // 2), Image.NEAREST), "whole, halved"
     bp = os.path.join(out, th, a, "_base.png")
     base = Image.open(bp).convert("RGB") if os.path.exists(bp) else Image.new("RGB", (W, H))
+    if s == "desktop" or a == "lock":   # (the whole screen is theirs; but a lock shot equal to the bare desktop drew nothing)
+        if a == "lock" and os.path.exists(bp) and not ImageChops.difference(im.crop((0, 40, W, H)), base.crop((0, 40, W, H))).convert("L").point(lambda v: 255 if v > 6 else 0).getbbox():
+            return im.resize((W // 2, H // 2), Image.NEAREST), "nothing drawn"
+        return im.resize((W // 2, H // 2), Image.NEAREST), "whole, halved"
     d = ImageChops.difference(im.crop((0, 40, W, H)), base.crop((0, 40, W, H))).convert("L").point(lambda v: 255 if v > 6 else 0).getbbox()
     if not d:
         return im.crop((0, 0, W, 40)), "nothing drawn"
@@ -253,7 +255,7 @@ for a, states in order.items():
         for th in ("dark", "light"):
             c, box = crop(a, th, s)
             tsv.write(f"{a}\t{s}\t{th}\t{box}\n")
-            missing += box == "none"
+            missing += box in ("none", "nothing drawn")
             if c is not None:
                 cs.append(c)
         if not cs:
@@ -285,7 +287,7 @@ if index:
     for s in index:
         t = s.resize((s.width // 3, s.height // 3)); idx.paste(t, (0, y)); y += t.height + 6
     idx.save(os.path.join(out, "index.png"))
-print(f"sheets: {len(order)} areas, {sum(map(len, order.values()))} states x 2 themes, {missing} without a shot → {out}")
+print(f"sheets: {len(order)} areas, {sum(map(len, order.values()))} states x 2 themes, {missing} without a shot or drawing nothing → {out}")
 sys.exit(1 if missing else 0)
 EOF
 rc=$?
