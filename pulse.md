@@ -63,7 +63,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 20:40 Dubai
+# Round 29 pulse, Mon 23 Nov 20:45 Dubai
 
 Plan: 126 done, 4 now, 1 running, 56 todo
 
@@ -227,6 +227,8 @@ Plan: 126 done, 4 now, 1 running, 56 todo
 ## Last commits
 
 ```
+8360f727 Mon 20:42 r29 D: a03: the audit's 112 empty LIVE RESULT each a verdict with evidence (0 left), 13 duplicate ids fixed, two rows' borrowed verdicts fixed, 8 'figure decodes' passes are fails (the Guide's figures show the retired desktop); bluetui pin 0.8.2 -> 0.8.3 (gh api releases/latest, 22 Nov; sha256 = asset digest; keys unchanged); ROUGH: Part 2 days 59-129 still in docs/lessons/wip. test_quick 370/0, test_upstream 254/0, test_rgb 193/0, static 34/34, items.py whole; ledger r29-note-a03
+7b3981f2 Mon 20:40 r29 A: O33: kawa-wallpaper takes down only this display's old swaybg (same runtime folder and WAYLAND_DISPLAY, from /proc/PID/environ), never another session's: a headless kit's kawa-wallpaper had killed the owner's live desk (bare root under the light bar since 18:14). Test first (2 failed on the old code: both foreign swaybg killed); test_wallpaper 358/0, static 34/34 on HEAD + these files (the tree's untracked tools/ffpolicies.py, another lane's, fails ruff). His desk restored 20:29 (kawa-wallpaper --restore in his env; grim f1ebd7 at four corners); the stale 'kawa-panel keeps stopping' notice dismissed
 3cdc7afb Mon 20:23 r29 A: A6 done (plan, ledger r29-note-A6); A7 now
 d74fe97d Mon 20:22 r29 A: A6 S206.3 text voice: design-system §16, one word for one thing (29 glossary words and what never to say); tools/voice.py over every shown string (2047: the programs' literals, the help sheet, the bar's tooltips; test_voice 13/0): test mic -> test microphone, dismiss notifications -> clear the notices, program -> app, passphrase -> password, suspend -> sleep
 c835cdbb Mon 20:10 r29 B: B3: F16 on the row, the learn state slip and its restore (ledger r29-note-B3d)
@@ -240,8 +242,6 @@ dbff8107 Mon 19:35 r29 A: A5 done (plan, ledger r29-note-A5); A6 now
 d169d933 Mon 19:28 r29 A: A5 S206.2 magnets: a magnet clicked (xdg-open, the browser, yazi's .torrent) is added where you are with one notice 'added: <name>', no window put in front (an open one asks for you; the launcher still opens it); the clipboard's magnet offered on one line as the window opens ('enter adds it'), Enter adds, any other key leaves it and goes on (j lands on the row under it); Ctrl+V the one key (as before); no watcher. x86_64 one word in names (Fedora's dn read 'x86 64'). Live on HDMI-A-1: Fedora-Server-dvd-x86_64-45's magnet (torrent.fedoraproject.org, 23 Nov) through the repo's --open on his engine: rc 0, one mako notice, then removed with its files. Headless sheets before/after both themes (tools/sheets.sh rows torrents-offer, -offer-left). test_torrents 45/0, test_help 150/0, test_file 297/0
 bbdcc65e Mon 19:26 r29 C: O23: the handover says times come from date run in the sitting; how to commit beside another lane's hunks
 6e10ef7c Mon 19:24 r29 B: B3 F09/F10/F17/F20: no line under the tab shown (chess, typing, yazi, the fzf menu's tab bar: name strong, icon muted, the others faint), design-system §Tabs; yazi names in the theme's inks (folders strong, no colour by kind, nothing bold, dotfiles muted: url globs match the whole path), drive.py reads a letter's ink; typing plan sentences fit the 2x keyboard; help names the arrow; the kit copies the tree's yazi config; tests first: test_chess 16/0, test_typing 126/0, test_menu 743/0, test_yazi 208/0; shots r29/b3/f-batch1
-8a00bceb Mon 19:22 r29 C: j02 S204.3 Jellyfin connect window: kawa-jellyfin --connect (quick settings more: jellyfin, m) in the family: the LAN address as a QR in our pixels (25x25, 6 px modules; dark on a lit paper plate so every camera reads it), the address, the server name, copy (c), Quick Connect (q: code typed, authorized through the API); the wizard turns Quick Connect on; family menus page rows in place (--stay), a field, centred lines; signs media, copy, connect; j01 naming guide (README subtitles, launcher line, guide). Proof: jellyfin-vm-proof 13/13 in fk-f45 (Jellyfin 12.4), test_connect 66/0, test_panel 843/0, test_quick 370/0, menus 13/13, static 33/33; shots decoded by zxing-cpp
-6932dcf3 Mon 19:05 r29 A: A4 done (plan, ledger r29-note-A4); A5 now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
