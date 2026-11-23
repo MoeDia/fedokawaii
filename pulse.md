@@ -83,7 +83,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 23:55 Dubai
+# Round 29 pulse, Tue 24 Nov 00:00 Dubai
 
 Plan: 154 done, 4 now, 1 running, 39 todo
 
@@ -275,6 +275,7 @@ Plan: 154 done, 4 now, 1 running, 39 todo
 ## Last commits
 
 ```
+7b13423d Mon 23:55 r29 D: a07-a16 audit closed: 22 rows re-judged with evidence (O36.2/O37): s48e pass (V and C rows re-read today: claude-code 2.1.311 here, 2.1.323 in its repo; LACT, grub-btrfs = upstream; docs/software-facts.md), s107a pass (origin tag v2026.11.11 tree = 47ec3dd's), VM 'repo fact' rows not proven (r04), s73h replaced by S122.6; FAIL s61e6d s61e6d2 s61e6d3 (the Guide's figures older than what they show: grub's torii, zathura's 'fedora 44' page, pack's default wallpaper, mpv's OSD font) -> new row fg1; m03 m04 fail on B4's measured lines
 6f856dfc Mon 23:53 r29 A: x02: the rod frame measured in both themes (rods 6 rows equal, 2 shade rows each, silk 2 px, hairline on the lacquer's ends); border-check --rods specified; x01 parked for B5 (one now in lane A)
 46966746 Mon 23:49 r29 B: B5: the row's next steps and what went to lane A
 b7facbf5 Mon 23:47 r29 C: O43: the "HH:Mx" times in the audit and the plan are the minute of the commit that first wrote each (git log of the file, the same row and 40 characters before; taken where that commit is 30 min before to 90 min after the decade written): audit 78 + 5 that name the 18:4x measurement (3a71b190, 18:43), plan 112. Left (no commit of their own, their row says when): audit 10 (Nov 9-13 notes the audit imported 13 Nov, s90a's Sat 21 23:3x first committed Sun 12:57), plan 2 (r01 Wed 11:2x, B1 18:1x committed 17:25). Only the time tokens changed (checked line by line); other lanes' unstaged edits left in the tree
@@ -289,7 +290,6 @@ eee369a7 Mon 23:26 r29 A: x02 (B4 G1-20/G2-01, B2 F04): a rod's shadow on the pa
 29ae0568 Mon 23:24 r29 D: a07 in part: audit learning, 14 rows judged on today's tests and lesson pages shot both themes (~/.local/share/r29/proof/a04/shots-a07): pass f25 sb13o lu02 lu03 lu04 (test_lua_lessons 2/0 in the dojo image, Lua 5.5.1: the PC has none) sb13n lv02 lv03 s47b1 (live timers, updaters masked); fail sb04b dmon2a6 (rows lp1 lp2) s61b (learning-sources.md 0 URLs); not proven t03 (r04's VM) sb06c (wip lessons not in days). O37's 'days 88-90 red' gone from these rows. Next m06 m06b m06c s48e.
 3266ff43 Mon 23:20 r29 B: B5 (B4 G2-14): torrents' find caret stands before the ghost, not on it — foot draws its bar at its cell's left edge, and the caret was in the ghost's own cell, touching the w (0 px); now in the cell before, the ghost still on the names' column: 8 px of air, both themes, measured. Test first: test_torrents 44/1 red, now 45/0. Zoom ~/.local/share/r29/b5/torrents/find-caret-x4.png
 816c3470 Mon 23:18 r29 D: a05 a06 done, n06 done: audit launcher and menus, windows: f14b pass — tools/regress/power-dialog.sh was red for a stale reason (its systemctl stand-in wrote down kawa-quick's is-active question; its play walked round 28's row of seals and locked the kit; it checked a 40 % dim the menu no longer has), now the menu of 17 Nov: held both themes (first press asks in its row, held Enter nothing, the second press poweroff once, d asks; centred to the pixel; ~/.local/share/r29/proof/a04/power); sa02 FAIL: menus.md and power-and-session.md teach the old power menu (row lp2, with design-system.md:406's cursor line); s68c not proven: needs the VM (k5); f09 N/A (§11); s92 pass (B4 typing-mid 1:1, test_typing 128/0). n06: tests nitpicks 102 checked by an Opus helper: 9 closed with proof, 2 replaced, 91 handed on with lane (~/.local/share/r29/proof/n06; defects to A in r29-note-a05). a07 now.
-8723a699 Mon 23:11 r29 A: x02 applied (769374db: snapper 508/509, clean worktree, rc 3 = verify 2/285 not this row's); his bar measured live: the layout 16 px before the arrow; x03 gets the bar signs' side air (the moon 2 px late); A9 to measure the switch live after his login
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
