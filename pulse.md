@@ -66,7 +66,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 21:00 Dubai
+# Round 29 pulse, Mon 23 Nov 21:05 Dubai
 
 Plan: 129 done, 4 now, 1 running, 55 todo
 
@@ -233,6 +233,7 @@ Plan: 129 done, 4 now, 1 running, 55 todo
 ## Last commits
 
 ```
+36489e65 Mon 21:00 r29 A: A8 done (plan, ledger r29-note-A8); A9 now (gated on his login)
 ba4a2a81 Mon 20:58 r29 A: A8 (O33.2): the rest of the cross-session kill class: kawa-night's gammastep, kawa-idle's away/dark, kawa-timer's ring select this session's processes only (pgrep/pkill --env XDG_RUNTIME_DIR=…, procps-ng 4.0.6: one variable, exact value; checked: two variables match either one). Test first: test_state's new case (a fake gammastep here and one of another runtime folder, real pgrep/pkill) failed on the old code (the other one ended); test_state 78/0, test_quick 370/0, test_autostart 88/0, test_timer 85/0, test_saver 91/0, test_bar 234/0
 6dc4ae04 Mon 20:54 r29 A: A7 done, O33 done (plan: A3's note, A7, A8 now, A9; ledger r29-note-O33, r29-note-A7)
 1d6323d3 Mon 20:52 r29 A: A7: the S206 motion installed (apply 20:43 of 7b3981f2 from a clean HEAD worktree: no other lane's unfinished edits shipped; snapshot 502): §11 says built and installed, on his screen from his first login after it; performance.md: 20 runs of anim-check on the installed dwl, headless gles2 on his GPU: 20 of 20 held, framestat --anim --strict exit 0 x20, build p99 377 µs (6 223 frames)
@@ -247,7 +248,6 @@ f13a445d Mon 19:56 r29 B: B3: the sitting's progress on the row (F18 F10 F19 F26
 45b325b9 Mon 19:55 r29 B: B3 F18 chess coordinates at the system's one size in the four grid columns every man leaves free (the rank bottom left, the file bottom right, one baseline): no man touches them, boards of 80 and 120, both ways up (test first: 48 touches on the old code); F10 the ratings strong, the terminal's colour names gone from term.py; F19 the notes' day line faint (a date), the title the page's accent; F26/F11 a notice: the name in text, its line and its sign muted (v9 §7), the critical one keeps its seal; design-system's calendar line says no weekend colours. O30: the lock's sheet rows from tools/lock-tanuki-proof.sh at full size (rest, typed, the wrong try's +6 px shake step, the unroll at the rod's middle), the desk's colour under the lock (swaybg C_DESK: light no longer black); the saver judged on the whole screen. Kit copies the tree's notes.lua. test_chess 18/0, test_notes 179/0, static 33/33 (HEAD + these hunks), regress list whole; shots r29/b3/f-batch2, r29/b3/f18
 dbff8107 Mon 19:35 r29 A: A5 done (plan, ledger r29-note-A5); A6 now
 1aeb8d87 Mon 19:34 r29 C: O28: no future times: the audit's 18:5x cells read the commit's 18:43; B1's S3/S4/S5 read their commits' times (17:38, 17:47, 17:55)
-27ef0af4 Mon 19:32 r29 A: A5 docs: guide ch. 20 (a link clicked: added, one notice, no window; the offer: Enter adds, any other key leaves it); design-system §7 torrents' offer line (S206.2). O29: §9 and the top table and §11's wrong-password row: the lock's marks are S188.2's squares (10 x 10, 16 px apart, ink, the newest accent; kawa-lockmod PITCH 16), not S185's flowers; no lock-sense 'flower' left in the guide or the lessons; test_design_doc 69/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
