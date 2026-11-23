@@ -2572,3 +2572,13 @@ Build this first, before the next row. It is round tooling and never ships.
    - No clean-up, kill or reset of round processes may touch it. Its unit name is listed as protected in the round's tools.
    - It is removed only by the last step of the end (round tooling removed), after it has itself confirmed "FK1.0 DONE" with nothing open.
 5. Its own spend counts in the S208 budget, and the gain from it is worth it.
+
+## S210
+Budget check, Mon 23 Nov 22:16, under S208. Four lanes have run on Opus since 19:00, and no limit notice has come for Opus or Sonnet, so today's allowance is not used up and it resets at 00:00.
+
+Until 00:00:
+1. Lane D runs its nitpick closing in parallel. It takes two more Opus subagents, each on its own area, so that areas are not split and the proofs land in separate folders. The open pile is the largest job left.
+2. Lane B judges its next sheets with an independent Opus subagent beside the fixer. The fixer does not judge its own fixes.
+3. Try Fable once for the S208.3 nitpick check. If the limit from 16:41 still holds, Opus does it, as ruled in O18.
+4. Keep S208's reserve: no new long build or ISO after 23:40. Every sitting commits and writes its row note before 23:55.
+5. After 00:00, the next steer sets the new week's pace. Until it comes, use S200's rule.
