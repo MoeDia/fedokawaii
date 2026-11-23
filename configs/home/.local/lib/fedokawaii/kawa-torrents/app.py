@@ -1007,8 +1007,9 @@ class App:
             else:
                 spans.append(text)
                 filler = room - cells(text)
-            if self.line_focus:
-                self.t.cursor = (y, 1 + 4 + at)
+            if self.line_focus:   # (foot's bar is drawn at its cell's left edge: with the ghost shown it stands in the cell
+                # before it, never in the ghost's own, where it touched the first letter, B4 G2-14)
+                self.t.cursor = (y, 1 + 4 + at - (not self.query.text))
         else:
             spans.append(("what to find", FAINT))
             filler = room - cells("what to find")

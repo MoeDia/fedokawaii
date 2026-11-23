@@ -1097,6 +1097,9 @@ def find():
     s = w.screen
     assert s.modes.intersection({25}), "a caret on the line"
     eq(s.shape, 6, "the caret a thin bar before the ghost's first letter, never foot's block over it (design-system)")
+    gy = next(y for y in range(s.rows) if "what to find" in "".join(c[0] for c in s.cells[y]))
+    gx = "".join(c[0] or "" for c in s.cells[gy]).index("what to find")
+    eq((s.y, s.x), (gy, gx - 1), "the bar in the cell before the ghost, the ghost on the names' column: foot draws a bar at its cell's left edge, so in the ghost's own cell it touched the w (B4 G2-14)")
     for c in "debian":
         w.keys(c)
     w.keys("\r")
