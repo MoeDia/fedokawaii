@@ -27,7 +27,6 @@ _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
 CATEGORY = ((2000, "TV_0"), (5000, "TV_0"), (3000, "MUSIC"), (7000, "BOOK"), (1000, "GAMEPAD"), (4000, "CODE"))
 SORTS = ("seeds", "size", "newest", "name")
 SPARK = 16                                         # columns of the speed's picture
-CURSOR_EDGE = "▎"                                  # foot's own block: 2 px of the cell's 8, the row's whole 20
 
 
 def load_icons():
@@ -984,7 +983,9 @@ class App:
         column holds its edge, every cell the tint, words with no ink of their own the strongest, a value `text` (muted
         is 4.1 : 1 on the light tint, words on what is selected ≥ 7), every other ink its own."""
         if selected:
-            return [(CURSOR_EDGE, ACCENT, SELECT), *map(on_tint, spans), (" ", ON_SELECT, SELECT)]
+            # (its edge: Sumi Icons Term's band-edge, 2 px and the line's 20 rows, as fzf's and yazi's — foot's own ▎ is a
+            # quarter of the cell, 3 px of today's 10: B4 G2-03)
+            return [(self.icon("BAND_EDGE"), ACCENT, SELECT), *map(on_tint, spans), (" ", ON_SELECT, SELECT)]
         return [" ", *spans]
 
     def draw_find_line(self, frame, w):

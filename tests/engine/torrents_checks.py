@@ -851,7 +851,7 @@ def layout():
     eq(s.cells[row_of(w, "paused")][0][2], None, "no fill on a heading")
     first = next(yy for yy in range(s.rows) if s.cells[yy][0][2] == 24)
     eq([s.cells[first][x][2] for x in (0, 57, 115)], [24, 24, 24], "the whole row, to the window's edge")
-    eq(s.cells[first][0][:2], ("▎", 16), "its edge: 2 px of the cell's 8, the seal's red")
+    eq(s.cells[first][0][:2], ("\U000fe0e4", 16), "its edge: Sumi Icons Term's band-edge, 2 px and the line's 20 rows, the seal's red (foot's ▎ is a quarter of the cell: 3 px of today's 10, B4 G2-03)")
     eq(s.cells[first][5][1], 25, "its words the strongest ink")
     eq({s.cells[first][x][1] for x in range(100, 115) if (s.cells[first][x][0] or " ") != " "}, {None}, "a value in the text's ink, not muted: words on what is selected are ≥ 7 : 1")
     # every number column to one edge, so the digits stack: a meter, a speed, a time, a size, words where numbers would be
