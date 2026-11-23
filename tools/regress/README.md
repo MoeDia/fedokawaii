@@ -147,7 +147,7 @@ they break.
 | r27-bug-10 r27-22-b10 r27-22-b10-built r27-22-b10-rec r27-22-failed r27-22-sf3 r27-22-sf2a | locked PDFs: a password asked; a wrong one says so in place | tests/menus/test_panel.sh "a password asked with --stay" · tests/content/test_file.sh "lock: AES-256" · tests/menus/test_config.sh "yazi: a PDF previewed through kawa-pdf" |
 | r27-22-b10-cheap | a locked archive's check is cheap | tests/content/test_file.sh "a locked zip: the menu says so" |
 | r27-bug-11 r27-22-sf2b | .rar opens: unrar | tests/yazi/test_yazi.sh "a .rar: its entries in the preview" · tests/content/test_file.sh "a RAR unpacked by the real unrar" |
-| r24-25 | Super+Z: PDF and picture shrink, never a stale image | tests/content/test_shrink.sh "Super+V open, the cursor on text: nothing to shrink" · tests/content/test_shrink.sh "a PDF full of pictures" · tests/content/test_shrink.sh "a size of your own: typed (150 KB)" |
+| r24-25 | Super+Z: PDF and picture shrink, never a stale image | tests/content/test_shrink.sh "Super+V open, the cursor on text: nothing to shrink" · tests/content/test_shrink.sh "a PDF full of pictures" · tests/content/test_shrink.sh "a size of your own: typed (150 kB)" |
 | r27-52-R5-sf2 | the picker's q with marks takes the marked | tests/menus/test_pick.sh "q with marks takes the marked" |
 | r24-8a r26-7a | many terminals fast: no duplicate heading, nothing mis-laid | tools/regress/prompt-burst.sh · tests/content/test_tiles.sh "a window nothing has run in yet" |
 | r24-8b r25-6a r26-7b r26-24 | the older prompts | gone T24: the pastel-powerline prompt replaced them |

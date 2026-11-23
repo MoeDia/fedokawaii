@@ -11,8 +11,8 @@
 #
 # A menu says the size it has and offers what fits it:
 #   pictures   email · under 1 MB         JPEG, at most 2560 px wide or tall
-#              chat · under 500 KB        JPEG, at most 1600 px
-#              a size of your own…        JPEG under it (300 KB, 2 MB, 1.5mb…)
+#              chat · under 500 kB        JPEG, at most 1600 px
+#              a size of your own…        JPEG under it (300 kB, 2 MB, 1.5mb…)
 #              JPEG · WebP · PNG          the same picture as that kind (JPEG and WebP at
 #                                         quality 85, PNG losslessly)
 #   PDFs       email (150 dpi pictures) · smallest (72 dpi) · print (300 dpi), through
@@ -21,7 +21,7 @@
 # into ~/captures), never over anything — a result shrunk again is a new file again — and onto
 # the clipboard (and so to the top of the history, under its cursor), ready for Ctrl+V: one
 # picture as the picture itself (a mail or a chat takes it so), anything else as files. A
-# notice says what came of it: "4.2 MB → 912 KB". Metadata (where a photo was taken) goes.
+# notice says what came of it: "4.2 MB → 912 kB". Metadata (where a photo was taken) goes.
 # Exit: 0 done · 1 nothing to work on, or it failed (a notice says why) · 2 wrong use.
 set -u
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; -*) echo "usage: kawa-shrink [FILE…] (kawa-shrink --help)" >&2; exit 2 ;; esac
@@ -33,11 +33,11 @@ say() { notify-send -a desktop -- "$ICON_PICTURE  $1" "${2:-}"; }
 work=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/kawa-shrink.XXXXXX") || exit 1
 trap 'rm -rf "$work"' EXIT
 
-human() {   # human BYTES → "912 KB", "4.2 MB"
-  awk -v b="$1" 'BEGIN { if (b < 1000) printf "%d B", b; else if (b < 1000000) printf "%d KB", b / 1000 + 0.5;
+human() {   # human BYTES → "912 kB", "4.2 MB"
+  awk -v b="$1" 'BEGIN { if (b < 1000) printf "%d B", b; else if (b < 1000000) printf "%d kB", b / 1000 + 0.5;
                          else printf "%.1f MB", b / 1000000 }'
 }
-bytes() {   # bytes "750 KB" | 1.5mb | 2m | 300 → bytes (a bare number is KB); 1 if unreadable
+bytes() {   # bytes "750 kB" | 1.5mb | 2m | 300 → bytes (a bare number is kB); 1 if unreadable
   local t=${1,,}; t=${t// /}
   [[ $t =~ ^([0-9]+([.,][0-9]+)?)(k|kb|m|mb)?$ ]] || return 1
   awk -v n="${BASH_REMATCH[1]/,/.}" -v u="${BASH_REMATCH[3]}" 'BEGIN { m = (u ~ /^m/) ? 1000000 : 1000; v = n * m; if (v < 10000) exit 1; printf "%d\n", v }'
@@ -115,7 +115,7 @@ part() { line part "$@"; acts+=(-); }
 part "$ICON_SHRINK" shrink "$what · $(human "$total")"
 if ((${#pics[@]})); then
   row email "$ICON_PICTURE" email "under 1 MB"
-  row chat  "$ICON_PICTURE" chat "under 500 KB"
+  row chat  "$ICON_PICTURE" chat "under 500 kB"
   row own   "$ICON_SLIDERS" "your own size" "type it"
   part "$ICON_CONVERT" "as another kind"
   row jpg   "$ICON_FILE" JPEG
@@ -136,9 +136,9 @@ case $act in
   chat)  target=500000 edge=1600 ;;
   own)   # the size typed on the filter line (Enter on what no row has gives what was typed), or one picked
          s=$({ printf 'part\t%s\tyour own size\n' "$ICON_SHRINK"
-               for z in "300 KB" "500 KB" "1 MB" "2 MB" "5 MB"; do printf 'row\t%s\t%s\n' "$ICON_SLIDERS" "$z"; done; } |
+               for z in "300 kB" "500 kB" "1 MB" "2 MB" "5 MB"; do printf 'row\t%s\t%s\n' "$ICON_SLIDERS" "$z"; done; } |
              kawa-menu --prompt "under " --title "type a size, or pick one") || exit 0
-         target=$(bytes "$s") || { say "not a size: $s" "say it as 300 KB, 2 MB or 1.5mb"; exit 1; }
+         target=$(bytes "$s") || { say "not a size: $s" "say it as 300 kB, 2 MB or 1.5mb"; exit 1; }
          act="under $(human "$target")" ;;
 esac
 

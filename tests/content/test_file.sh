@@ -123,7 +123,7 @@ eq "$(grep -c '^row' "$TMP/menu.2")" 4 "fast, balanced, smallest, a level of you
 has "$(menu 2)" "fast	quick · larger	mx1"; has "$(menu 2)" "smallest	slow · smallest	mx9"
 eq "$(sed -n 1p "$TMP/menu.2" | cut -f1-3)" "part	$ICON_ARCHIVE	compression" "the compression menu's heading: the archive icon"
 has "$(cat "$TMP/menu.2.args")" "--select 2" "(never chosen: balanced)"
-called '^notify-send -a desktop -A default=open -- .* (KB|MB) → .* % .*folder\.zip · its path copied'
+called '^notify-send -a desktop -A default=open -- .* (kB|MB) → .* % .*folder\.zip · its path copied'
 eq "$(cat "$CB.data")" "$z"
 case_ "… remembered: the next zip's level menu starts on fast; again: (1), nothing overwritten"
 eq "$(cat "$TMP/state")" "pack-zip=fast"
@@ -229,7 +229,7 @@ stub fzf 'cat >"$TMP/fzf.in"; printf "%s\n" "$@" >"$TMP/fzf.args"'
 stub stty 'echo "40 80"'
 python3 -I "$REPO/tests/lib/pty_run.py" --cols 80 --rows 40 --timeout 20 -- kawa-file --list "$A/old.tar.gz" >/dev/null 2>&1
 has "$(cat "$TMP/fzf.in")" "  folder/"; has "$(cat "$TMP/fzf.in")" "    two.txt"
-has "$(cat "$TMP/fzf.in")" "KB" "a file's size"
+has "$(cat "$TMP/fzf.in")" "kB" "a file's size (§16: kB)"
 . "$REPO/configs/home/.config/fedokawaii/icons.sh"
 has "$(cat "$TMP/fzf.args")" "$ICON_FILE"; lacks "$(cat "$TMP/fzf.args")" "目" "no kanji (§13)"
 lacks "$(cat "$TMP/fzf.args")" "esc close" "nothing obvious on its last line (§7)"

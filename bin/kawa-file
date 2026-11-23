@@ -83,8 +83,8 @@ say()  { notify-send -a desktop -- "$ICON_FILE  $1" "${2:-}"; }
 oops() { notify-send -a desktop -- "$ICON_CROSS  $1" "${2:-}"; exit 1; }
 missing() { notify-send -a desktop -u critical -- "$ICON_CROSS  $1 is missing" "fedokawaii repair puts it back"; exit 1; }
 why() { WHY=$(grep -v '^\s*$' "$LOG" 2>/dev/null | tail -n1); WHY=${WHY:-$1}; }
-human() {   # human BYTES → "912 KB", "4.2 MB"
-  awk -v b="$1" 'BEGIN { if (b < 1000) printf "%d B", b; else if (b < 1000000) printf "%d KB", b / 1000 + 0.5;
+human() {   # human BYTES → "912 kB", "4.2 MB"
+  awk -v b="$1" 'BEGIN { if (b < 1000) printf "%d B", b; else if (b < 1000000) printf "%d kB", b / 1000 + 0.5;
                          else printf "%.1f MB", b / 1000000 }'
 }
 bytes_of() { du -scb -- "$@" 2>/dev/null | tail -n1 | cut -f1; }

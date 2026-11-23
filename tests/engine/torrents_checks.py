@@ -717,7 +717,7 @@ def words():
     eq(cm.cut("onetwothree", 5), "onetw", "no word in reach: at the column")
     assert "…" not in cm.cut("a" * 100, 10), "never an ellipsis"
     eq(cm.size(0), "0 B", "bytes")
-    eq(cm.size(1500), "2 KB", "KB")
+    eq(cm.size(1500), "2 kB", "kB (§16: the SI's lower-case k)")
     eq(cm.size(23_600_000_000), "23.6 GB", "GB")
     eq(cm.size(4_400_000_000_000), "4.4 TB", "TB")
     eq(cm.speed(0), "", "no speed: nothing")

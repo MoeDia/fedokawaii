@@ -2233,7 +2233,7 @@ class Panel:
             self.close("chosen")
             return True
         elif char and char.isprintable() and name not in ("Return", "KP_Enter"):
-            m.query += char                           # (a space too: "750 KB" is typed so)
+            m.query += char                           # (a space too: "750 kB" is typed so)
         else:
             return False
         if isinstance(m, Launcher):

@@ -46,7 +46,7 @@ r="$A/beach (email).jpg"
 (($(size "$r") <= 1000000)) && _ok || _no "$(size "$r") bytes"
 read -r w h <<<"$(dims "$r")"; ((w <= 2560 && h <= 2560 && w > 2000)) && _ok || _no "${w}×$h"
 eq "$(cat "$CB.type")" image/jpeg; cmp -s "$CB.data" "$r" && _ok || _no "the clipboard holds something else"
-called '^notify-send -a desktop .* MB → [0-9]+ KB beach \(email\)\.jpg · on the clipboard \(Ctrl\+V\)'
+called '^notify-send -a desktop .* MB → [0-9]+ kB beach \(email\)\.jpg · on the clipboard \(Ctrl\+V\)'
 eq "$(magick "$r" -format '%c' info: 2>/dev/null)" "" "where it was taken went with the metadata"
 has "$(magick "$A/beach.jpg" -format '%c' info: 2>/dev/null)" "25.2N" "(the photo itself has it)"
 [[ -s $A/beach.jpg ]] && _ok || _no "the original is gone"
@@ -57,22 +57,22 @@ eq "$(grep -c '^row' "$TMP/menu.rows")" 6 "email, chat, your own size; JPEG, Web
 eq "$(grep '^part' "$TMP/menu.rows" | cut -f2 | tr -d '\n')" "$ICON_SHRINK$ICON_CONVERT" "the kinds under their own part: shrink, then another kind (the convert icon)"
 lacks "$(cat "$TMP/menu.rows")" "PDF"
 has "$(head -n1 "$TMP/menu.args")" "--index --select 1"
-case_ "chat: under 500 KB, no larger than 1600 px; again: (1), nothing overwritten"
-rc 0 shrink "chat	under 500 KB" "$A/beach.jpg"; rc 0 shrink "chat	under 500 KB" "$A/beach.jpg"
+case_ "chat: under 500 kB, no larger than 1600 px; again: (1), nothing overwritten"
+rc 0 shrink "chat	under 500 kB" "$A/beach.jpg"; rc 0 shrink "chat	under 500 kB" "$A/beach.jpg"
 (($(size "$A/beach (chat).jpg") <= 500000)) && _ok || _no "$(size "$A/beach (chat).jpg") bytes"
 read -r w h <<<"$(dims "$A/beach (chat).jpg")"; ((w <= 1600 && h <= 1600)) && _ok || _no "${w}×$h"
 [[ -s "$A/beach (chat) (1).jpg" ]] && _ok || _no "the second went over the first"
-case_ "a size of your own: typed (150 KB) — under it, even if the picture must get smaller"
+case_ "a size of your own: typed (150 kB) — under it, even if the picture must get smaller"
 SIZE="150 KB" rc 0 shrink "your own size" "$A/beach.jpg"
 has "$(tail -n1 "$TMP/menu.args")" '--prompt under  --title type a size, or pick one' "typed on the filter line"
-eq "$(grep -c "^row	.*	[0-9]* [KM]B$" "$TMP/menu.rows")" 5 "or one of five sizes picked"
+eq "$(grep -c "^row	.*	[0-9]* [kM]B$" "$TMP/menu.rows")" 5 "or one of five sizes picked"
 eq "$(head -n1 "$TMP/menu.rows")" "part	$ICON_SHRINK	your own size" "under its heading"
-r="$A/beach (under 150 KB).jpg"; (($(size "$r") <= 150000)) && _ok || _no "$(size "$r" 2>&1) bytes"
+r="$A/beach (under 150 kB).jpg"; (($(size "$r") <= 150000)) && _ok || _no "$(size "$r" 2>&1) bytes"
 for s in 1.5mb "2 MB" 300 "750 kb"; do
   SIZE=$s rc 0 shrink "your own size" "$A/screen.png"
 done
 [[ -e "$A/screen (under 1.5 MB).jpg" ]] && _ok || _no "1.5mb not read: $(ls "$A" | tr '\n' '|')"
-[[ -e "$A/screen (under 300 KB).jpg" ]] && _ok || _no "300 (KB) not read"
+[[ -e "$A/screen (under 300 kB).jpg" ]] && _ok || _no "300 (kB) not read"
 case_ "a size that is no size: said, nothing made"
 SIZE="small please" shrink "your own size" "$A/screen.png"; eq "$?" 1
 called 'notify-send .*not a size: small please'
@@ -86,7 +86,7 @@ rc 0 shrink "	PNG" "$A/beach.jpg"; eq "$(file -b --mime-type "$A/beach.png")" im
 rc 0 shrink "	JPEG" "$A/beach.jpg"; [[ -s "$A/beach (1).jpg" ]] && _ok || _no "a JPEG as JPEG: not beside it"
 case_ "two pictures: both done, the clipboard holds them as files (text/uri-list)"
 setup
-rc 0 shrink "chat	under 500 KB" "$A/beach.jpg" "$A/screen.png"
+rc 0 shrink "chat	under 500 kB" "$A/beach.jpg" "$A/screen.png"
 eq "$(cat "$CB.type")" text/uri-list
 has "$(cat "$CB.data")" "file://$A/beach%20%28chat%29.jpg"; has "$(cat "$CB.data")" "file://$A/screen%20%28chat%29.jpg"
 not_called 'notify-send .*files copied' "kawa-clipfiles said so too"
@@ -118,7 +118,7 @@ rc 0 shrink "	WebP"; [[ -s $A/screen.webp ]] && _ok || _no "not done"
 case_ "a picture copied (a screenshot, an image in Helium): the result kept in ~/captures"
 setup
 wl-copy --type image/png <"$A/screen.png"
-rc 0 shrink "chat	under 500 KB"
+rc 0 shrink "chat	under 500 kB"
 f=$(ls "$HOME/captures" 2>/dev/null)
 [[ $f =~ ^copied\ [0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9.]{8}\ \(chat\)\.jpg$ ]] && _ok || _no "in ~/captures: [$f]"
 eq "$(cat "$CB.type")" image/jpeg
@@ -169,8 +169,8 @@ hist_setup
 put <"$A/screen.png"; printf 'some words' | put          # 1: the picture, 2: text
 wl-copy --type image/jpeg <"$A/beach.jpg"                  # (the clipboard: another picture)
 open_window; cursor 1
-rc 0 shrink "chat	under 500 KB"
-has "$(head -n1 "$TMP/menu.rows")" "	1 picture · $(awk -v b="$(size "$A/screen.png")" 'BEGIN { if (b < 1000000) printf "%d KB", b / 1000 + 0.5; else printf "%.1f MB", b / 1000000 }')"
+rc 0 shrink "chat	under 500 kB"
+has "$(head -n1 "$TMP/menu.rows")" "	1 picture · $(awk -v b="$(size "$A/screen.png")" 'BEGIN { if (b < 1000000) printf "%d kB", b / 1000 + 0.5; else printf "%.1f MB", b / 1000000 }')"
 f=$(ls "$HOME/captures" 2>/dev/null)
 [[ $f =~ ^copied\ [0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9.]{8}\ \(chat\)\.jpg$ ]] && _ok || _no "in ~/captures: [$f]"
 eq "$(dims "$HOME/captures/$f")" "1200 900" "the screenshot's size (the beach photo is 3200×2400, and 1600 at most after)"
@@ -181,7 +181,7 @@ case_ "… converted again, and again (a result of Super+Z is a picture like any
 hist_setup; WATCH=1; export WATCH
 put <"$A/screen.png"
 open_window; cursor 1
-rc 0 shrink "chat	under 500 KB"; r1=$HOME/captures/$(ls "$HOME/captures" | head -n1)
+rc 0 shrink "chat	under 500 kB"; r1=$HOME/captures/$(ls "$HOME/captures" | head -n1)
 until_newest_is "$r1" && _ok || _no "the result is not in the history"
 for _ in {1..40}; do grep -q '^curl ' "$CALLS" && break; sleep 0.05; done   # (the watcher, then the window poked)
 called "^curl .*--unix-socket $XDG_RUNTIME_DIR/kawa-clip.sock .*reload\\(.*kawa-clip --list\\)\\+first"
@@ -191,7 +191,7 @@ r2=$(ls "$HOME/captures"/*.webp 2>/dev/null); [[ -s $r2 ]] && _ok || _no "no Web
 eq "$(file -b --mime-type "$r2")" image/webp; eq "$(cat "$CB.type")" image/webp
 until_newest_is "$r2" && _ok || _no "the WebP is not in the history"
 cursor "$(newest)"
-rc 0 shrink "chat	under 500 KB"
+rc 0 shrink "chat	under 500 kB"
 eq "$(ls "$HOME/captures" | wc -l)" 3 "three results, none over another: $(ls "$HOME/captures" | tr '\n' '|')"
 r3=$(ls -t "$HOME/captures" | head -n1); eq "$(file -b --mime-type "$HOME/captures/$r3")" image/jpeg
 cmp -s "$CB.data" "$HOME/captures/$r3" && _ok || _no "the third is not on the clipboard"

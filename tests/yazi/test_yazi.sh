@@ -865,6 +865,36 @@ EOF
 )
 case_ "what has no picture: a card of its facts — its name, what it is, its size, when it changed, its rights"
 has "$out" "rights" "the card's last fact"; has "$out" "what     data" "the card's first"; lacks "$out" "File Type Classification" "yazi's own words gone"
+case_ "B4 G3-13 (§16 Units, SI): sizes in thousands, kB lower case — 1 100 000 bytes are 1.1 MB (not 1.0 in 1024s), 1500 are 1.5 kB"
+truncate -s 1100000 "$W/zz-big.bin"; truncate -s 1500 "$W/zz-small.bin"
+out=$(y 160x30 <<'EOF'
+wait zz-small.bin
+settle
+screen
+quit
+EOF
+)
+rm -f "$W/zz-big.bin" "$W/zz-small.bin"
+has "$(grep -F zz-big.bin <<<"$out" | head -n1)" "1.1 MB" "the big one"
+has "$(grep -F zz-small.bin <<<"$out" | head -n1)" "1.5 kB" "the small one"
+case_ "B4 G3-13 (§2: words lower case): a date in the footer and on the card says its month in lower case — 5 mar 10:20, 5 mar <year> 10:20"
+touch -d "$(date +%Y)-03-05 10:20" "$W/zzz-dated.txt"
+out=$(y 120x30 <<'EOF'
+wait a.txt
+settle
+key G
+settle
+screen
+key <Tab>
+wait owner
+settle
+screen
+key <Esc>
+quit
+EOF
+)
+rm -f "$W/zzz-dated.txt"
+has "$out" "5 mar 10:20" "the footer's date"; has "$out" "5 mar $(date +%Y) 10:20" "the card's"; lacks "$out" "Mar" "a capital month"
 out=$(y 120x30 <<'EOF'
 wait a.txt
 settle
@@ -930,7 +960,7 @@ quit
 EOF
 )
 case_ "Tab on a file: its name in the heading, what file(1) says, its size in the list's words"
-has "$out" "zz.bin ─" "the heading: the name, the rule"; has "$out" "what     data" "what it is"; has "$out" "2.9 KB" "its size, with its unit apart"
+has "$out" "zz.bin ─" "the heading: the name, the rule"; has "$out" "what     data" "what it is"; has "$out" "3.0 kB" "its size, with its unit apart (thousands: §16)"
 printf '#!/bin/sh\ncat >"%s/copied"\n' "$TMP" >"$STUBS/wl-copy"; chmod +x "$STUBS/wl-copy"
 export COPIED=$TMP/copied
 out=$(y 120x30 <<'EOF'
@@ -952,7 +982,7 @@ EOF
 )
 rm -f "$STUBS/wl-copy"
 case_ "c c on the card: the value the band is on, on the clipboard"
-eq "$(cat "$TMP/copied" 2>/dev/null)" "2.9 KB" "the size's words"
+eq "$(cat "$TMP/copied" 2>/dev/null)" "3.0 kB" "the size's words"
 out=$(y 120x30 <<'EOF'
 wait a.txt
 settle

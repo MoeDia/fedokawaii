@@ -255,11 +255,11 @@ def pad(s, n):
 
 # ── a number ────────────────────────────────────────────────────────────────────────────────
 def size(n):
-    """Three figures at most, 7 cells at most: 800 B · 12 KB · 640 MB · 88.0 MB · 23.6 GB."""
+    """Three figures at most, 7 cells at most: 800 B · 12 kB · 640 MB · 88.0 MB · 23.6 GB."""
     n = float(n)
-    for unit in ("B", "KB", "MB", "GB"):
+    for unit in ("B", "kB", "MB", "GB"):
         if n < 1000:
-            return f"{n:.0f} {unit}" if unit in ("B", "KB") or n >= 100 else f"{n:.1f} {unit}"
+            return f"{n:.0f} {unit}" if unit in ("B", "kB") or n >= 100 else f"{n:.1f} {unit}"
         n /= 1000
     return f"{n:.0f} TB" if n >= 100 else f"{n:.1f} TB"
 

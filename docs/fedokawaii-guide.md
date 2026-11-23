@@ -2547,7 +2547,7 @@ same wash as a choice of yours; it stays as you left it across logins and restar
 (`kawa-state get wallpaper-rotate`), and the timer is `kawa-wallpaper-next.timer`.
 
 Holding ↓ runs through the pictures without a pause: each preview is drawn ahead, already the
-size of the pane, so showing one is only reading a small file (a few hundred KB, a few
+size of the pane, so showing one is only reading a small file (a few hundred kB, a few
 milliseconds) — and **Enter** shows the new wallpaper at once, from a copy already the size of
 your screen.
 
@@ -4101,13 +4101,13 @@ in yazi, a screenshot, or *Copy Image* in Firefox), press **Super+Z**, and choos
 | Row | Makes |
 |---|---|
 | email · under 1 MB | a JPEG under 1 MB, at most 2560 px wide or tall |
-| chat · under 500 KB | a JPEG under 500 KB, at most 1600 px |
-| your own size | a JPEG under the size you type on the menu's line (`300 KB`, `2 MB`, `1.5mb`), or pick one of five |
+| chat · under 500 kB | a JPEG under 500 kB, at most 1600 px |
+| your own size | a JPEG under the size you type on the menu's line (`300 kB`, `2 MB`, `1.5mb`), or pick one of five |
 | 形 as another kind: JPEG · WebP · PNG | the same picture as that kind (PNG without any loss) |
 | 紙 PDF · email / smallest / print | a PDF with its pictures at 150, 72 or 300 dpi |
 
 The result lands beside the original — `holiday (email).jpg` — and on the clipboard, so
-**Ctrl+V** in the mail puts it there. A notice says what came of it: `4.2 MB → 912 KB`. Where
+**Ctrl+V** in the mail puts it there. A notice says what came of it: `4.2 MB → 912 kB`. Where
 a photo was taken, and the like, is stripped from it. In yazi, **Alt+S** does the same with the
 files you selected, without copying first. Nothing is overwritten, and a PDF that would come
 out no smaller is left as it is. A copied picture that has no file of its own (a screenshot,
@@ -7107,7 +7107,7 @@ What is lost is detail in the pictures, and only there. A picture is scaled only
 more than 1.5 times the target: `/ebook` takes a 300 dpi scan down to 150, but leaves a 200 dpi
 one as it is. Pure black-and-white scans (1 bit per pixel) are never taken below 300 dpi by
 `/screen` or `/ebook`, so small print stays readable. In a test, two pages of 300 dpi
-photographs (7.8 MB) came out at 390 KB with `/ebook` and 115 KB with `/screen`; a PDF that is
+photographs (7.8 MB) came out at 390 kB with `/ebook` and 115 kB with `/screen`; a PDF that is
 mostly text hardly changes.
 
 For a middle way, give a target of 200 and lower that 1.5 to 1 — otherwise a 300 dpi scan stays
@@ -7874,7 +7874,7 @@ or other downloads are still coming. Its details show its ratio. To stop sharing
 pauses it, or **d** removes it and keeps its files.
 
 **Speed.** Unlimited by default. **t** turns *slow* on and off: downloads held to 1 MB/s and
-uploads to 200 KB/s, for when the line is needed for something else.
+uploads to 200 kB/s, for when the line is needed for something else.
 
 **Ports.** libtorrent listens on **6881** (TCP and UDP, opened by setup to the home network only:
 the internet reaches nothing, and downloads go out through connections this machine opens). It cannot ask your router to forward it: the firewall
@@ -10086,7 +10086,7 @@ version and its SHA-256 (measured from the release itself, and the project's own
 in place of the old — the old one stays until the new one is checked. A release a project takes
 down, or a file it renames, never touches what you have: the tool you have keeps working, and
 the toolkit that names the new file is what moves it on. Each download gives up on a stalled
-transfer (under 1 KB/s for a minute) and is tried three times, so an update never stands still
+transfer (under 1 kB/s for a minute) and is tried three times, so an update never stands still
 on a slow server.
 
 ## 27.8 A worked chain: a video, from mpv down to the GPU

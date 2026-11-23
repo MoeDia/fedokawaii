@@ -82,7 +82,7 @@ r=$(row "Reading Now.pdf")
 has "$(field 2 <<<"$r" | plain)" "$(times "$ICON_READ" 7)$(times "$ICON_READ_OFF" 3)     87/120"
 has "$(field 2 <<<"$r")" $'\e[38;5;23m'"$(times "$ICON_READ" 7)"$'\e[38;5;19m' "read: in strong (23), no gold: gold is only the frame's corners (v9 rule 3, F07)"; has "$(field 2 <<<"$r")" $'\e[38;5;19m'"$ICON_READ_OFF" "to read: edge2"
 eq "$(field 3 <<<"$r")" "read today" "when (the page is the list's)"
-eq "$(field 4 <<<"$r")" "pdf · 25.4 KB" "the caption: no page count, the list's 87/120 says it"
+eq "$(field 4 <<<"$r")" "pdf · $(stat -c %s "$B/Reading Now.pdf" | awk '{ printf "%.1f kB", $1 / 1000 }')" "the caption: no page count, the list's 87/120 says it; its size in thousands, kB (§16, B4 G3-13)"
 eq "$(field 5 <<<"$r")" "" "found by its own path: zathura opens it where it was"
 case_ "finished: 'done', a full meter in muted, when"
 r=$(row "Done Book.pdf")
@@ -409,5 +409,10 @@ rc 0 kawa-books --help; has "$(kawa-books --help)" "Super+R"
 
 case_ "S60.3: its kept memory of every size and shape (pages.json: missing, a folder, noise, another type, odd counts; bookmarks.sqlite: noise, another schema, text/NULL/huge pages, no time) — the list always comes, every row as wide as asked"
 out=$(python3 -B -I "$(dirname "$0")/books_state_fuzz.py" "$REPO/bin/kawa-books" "$TMP/bfuzz" --rounds 120 --seed "$RANDOM" 2>&1); r=$?; ((r == 0)) && _ok || _no "exit $r: ${out: -900}"
+
+case_ "B4 G3-13 (§2: words lower case): a book read long ago says its day as the calendar does — 16 aug 2026, never Aug or 06"
+setup; library
+mk sqlite "$DB" "$B/Done Book.pdf" 9 "$(ago_utc '-100 days')"
+eq "$(row "Done Book.pdf" | field 3)" "read $(date -d '-100 days' '+%-d %b %Y' | tr '[:upper:]' '[:lower:]')"
 
 done_

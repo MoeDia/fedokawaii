@@ -149,12 +149,12 @@ def ago(t):
     if d < 2 * 86400: return "yesterday"
     if d < 14 * 86400: return f"{int(d // 86400)} days ago"
     if d < 60 * 86400: return f"{int(d // (7 * 86400))} weeks ago"
-    return time.strftime("%d %b %Y", time.localtime(t))
+    return time.strftime("%d %b %Y", time.localtime(t)).lower().lstrip("0")   # (§2: lower case, as the calendar)
 
 def size(n):
-    for u in ("B", "KB", "MB", "GB"):
-        if n < 1024 or u == "GB": return f"{n:.0f} {u}" if u == "B" else f"{n:.1f} {u}"
-        n /= 1024
+    for u in ("B", "kB", "MB", "GB"):      # (§16: the SI's, a thousand each)
+        if n < 1000 or u == "GB": return f"{n:.0f} {u}" if u == "B" else f"{n:.1f} {u}"
+        n /= 1000
 
 # screen.sh's inks (foot's colours past the sixteen): muted, edge2, the words' own, strong
 G, E, O, S = "\033[38;5;21m", "\033[38;5;19m", "\033[0m", "\033[38;5;23m"

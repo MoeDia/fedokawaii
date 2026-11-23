@@ -101,9 +101,9 @@ local function how_big(file)
 		end
 		return Holds[tostring(file.url)] or "", ""
 	end
-	local n, units = file.cha.len or 0, { "B", "KB", "MB", "GB", "TB" }
+	local n, units = file.cha.len or 0, { "B", "kB", "MB", "GB", "TB" }   -- (§16: the SI's, a thousand each)
 	local i = 1
-	while n >= 1024 and i < #units do n, i = n / 1024, i + 1 end
+	while n >= 1000 and i < #units do n, i = n / 1000, i + 1 end
 	return (i == 1 or n >= 10) and string.format("%.0f", n) or string.format("%.1f", n), units[i]
 end
 local function how_old(file)
@@ -291,7 +291,7 @@ local SEP = "  ·  "
 local function changed(t)
 	if not t or t == 0 then return nil end
 	t = math.floor(t)
-	return (os.date(os.date("%Y", t) == os.date("%Y") and "%d %b %H:%M" or "%d %b %Y", t):gsub("^0", ""))
+	return (os.date(os.date("%Y", t) == os.date("%Y") and "%d %b %H:%M" or "%d %b %Y", t):gsub("^0", ""):lower())   -- (§2: lower case)
 end
 for id = 1, 6 do Status:children_remove(id, id <= 3 and Status.LEFT or Status.RIGHT) end
 local function place(self)

@@ -5,8 +5,8 @@
 local M = {}
 
 local function amount(n)
-	local u, i = { "B", "KB", "MB", "GB", "TB" }, 1
-	while n >= 1024 and i < #u do n, i = n / 1024, i + 1 end
+	local u, i = { "B", "kB", "MB", "GB", "TB" }, 1   -- (§16: the SI's, a thousand each)
+	while n >= 1000 and i < #u do n, i = n / 1000, i + 1 end
 	return string.format((i == 1 or n >= 10) and "%.0f %s" or "%.1f %s", n, u[i])
 end
 
@@ -18,7 +18,7 @@ local function facts(job)
 	local what = out and out.stdout:gsub("%s+$", ""):gsub(", version 1 %(SYSV%)", ""):gsub(", interpreter [^,]*", ""):gsub(", BuildID[^,]*", ""):gsub(", for GNU/Linux [^,]*", "") or ""
 	add("what", what)
 	add("size", amount(cha.len or 0))
-	if cha.mtime and cha.mtime > 0 then add("changed", (os.date("%d %b %Y %H:%M", math.floor(cha.mtime)):gsub("^0", ""))) end
+	if cha.mtime and cha.mtime > 0 then add("changed", (os.date("%d %b %Y %H:%M", math.floor(cha.mtime)):gsub("^0", ""):lower())) end
 	add("rights", cha.perm and cha:perm() or "")
 	return rows
 end
@@ -174,7 +174,7 @@ function M:spot(job)
 		end
 	end
 	if cha.btime and cha.btime > 0 then
-		after("changed", { "created", (os.date("%d %b %Y %H:%M", math.floor(cha.btime)):gsub("^0", "")) })
+		after("changed", { "created", (os.date("%d %b %Y %H:%M", math.floor(cha.btime)):gsub("^0", ""):lower()) })
 	end
 	if cha.uid and cha.gid then
 		local who, group = ya.user_name(cha.uid), ya.group_name(cha.gid)
