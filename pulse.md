@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 08:35 Dubai
+# Round 29 pulse, Mon 23 Nov 08:40 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -24,7 +24,7 @@ Plan: 111 done, 1 now, 37 todo
 | terminal and prompt | 50 | 50 | 43 | 2 | 2 | 0 |
 | launcher and menus | 46 | 46 | 38 | 3 | 5 | 0 |
 | windows and compositor | 49 | 48 | 40 | 1 | 7 | 0 |
-| learning | 112 | 78 | 63 | 0 | 14 | 0 |
+| learning | 112 | 82 | 66 | 1 | 14 | 0 |
 | chess | 4 | 3 | 3 | 0 | 0 | 0 |
 | typing | 3 | 3 | 3 | 0 | 0 | 0 |
 | Helium and apps | 22 | 11 | 0 | 0 | 11 | 0 |
@@ -34,7 +34,7 @@ Plan: 111 done, 1 now, 37 todo
 | hardening and tests | 29 | 16 | 15 | 0 | 1 | 0 |
 | docs and figures | 17 | 6 | 6 | 0 | 0 | 0 |
 | other | 89 | 61 | 27 | 0 | 34 | 0 |
-| **all** | 689 | 542 | 362 | 25 | 137 | 0 |
+| **all** | 689 | 546 | 365 | 26 | 137 | 0 |
 
 ## Done rows
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+49ff84b5 Mon 08:39 r29: a03 4 more audit rows (3 pass, h02b fail to ROUGH)
 0359cecd Mon 08:18 r29: a03 4 more audit rows pass by repo
 4e14d61b Mon 07:59 r29: S199 4 more audit rows pass by repo
 00e019f3 Mon 07:40 r29: S199 plan row note, quoting restored
@@ -167,7 +168,6 @@ c40b9d96 Mon 05:17 r29: S198 login items listed on the review page
 2549a52a Mon 04:56 r29: S199 chess s94a and typing s90e audit rows pass from suite-0122
 86da95cf Mon 04:36 r29: S199 67 audit rows closed pass by script from suite-0122 (228 empty left)
 35dce47f Mon 04:16 r29: S199 11 learning audit rows closed pass by script (lessons_course green)
-11f768ba Mon 03:55 r29: S198 launcher cold-open: headless 221 ms was panel start, kawa-menu is one fifo write
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
