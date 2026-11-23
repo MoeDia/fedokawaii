@@ -8,7 +8,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 04:15 Dubai
+# Round 29 pulse, Mon 23 Nov 04:20 Dubai
 
 Plan: 111 done, 1 now, 37 todo
 
@@ -153,6 +153,7 @@ Plan: 111 done, 1 now, 37 todo
 ## Last commits
 
 ```
+35dce47f Mon 04:16 r29: S199 11 learning audit rows closed pass by script (lessons_course green)
 11f768ba Mon 03:55 r29: S198 launcher cold-open: headless 221 ms was panel start, kawa-menu is one fifo write
 c715104a Mon 03:36 r29: S198 cold-open timing: launcher 221 ms measured headless, rest needs live
 7f63e726 Mon 03:15 r29: S199 19 Helium audit rows closed N/A by script (replaced by Firefox)
@@ -167,7 +168,6 @@ f7b53da9 Mon 00:56 r29: a03 audit rows sb02 sb02b sb03 judged
 2909ce39 Mon 00:54 r29: a03 audit rows sb02 sb02b sb03 judged
 725c7a8a Mon 00:39 r29: a03 audit row sa12 judged
 3e2cc44e Mon 00:15 r29: a03 audit rows sa10 sa10b sa11 judged
-f245307f Sun 23:53 r29: a03 audit rows sa07-sa09 judged
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
