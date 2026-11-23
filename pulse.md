@@ -1,4 +1,4 @@
-overseer: 18:09, 10 open findings (O3 O5 O6 O8 O21 O22 O23 O24 O25 O26) + ruling O9; deep pass: checked fixed O4 O7 O16 O18 O20, tests re-run green (toolkit_move 52/0, setup_wait 72/0, term_float 116/0, verify 205/0, nitpicks 10/0, dwl_anim 187/0, design_doc 69/0); top: O21 10 of 220 shots identical to the empty desktop (lock, saver, timer-typed, dnd-on: the lock area has no lock), O22 lane B on B1's 4th sonnet sitting while B3 waits for Opus, O24 installer area red (test_report Broken pipe) closed as 'alone', O23 lane B budget times invented (19:0x-20:0x written before 18:00)
+overseer: 20:05, 8 open findings (O6 O8 O27 O28 O31 O32 O33 O34) + ruling O9; checked fixed: O21 O23 O24 (installer 32/32) O26 (B4 planned) O29 (design_doc 73/0) O30 (lock 5 states x 2 at 1x, seen); test_yazi 208/0 re-run; top: O33 his live desktop has no swaybg (light bar on the bare dark root, grim 20:03), lane A now; O34 nitpicks 1055 open / 0 closed with no closing row, a03-a16 still "after the release", 112 audit rows empty, lane D on opus; O32 soak RSS fell in all three at 19:40 (reclaim): judge on Private_Dirty. 10 commits 19:00-20:00, three lanes on opus, all round units active. (19:08's line never reached this file: fixed.)
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -61,7 +61,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 20:05 Dubai
+# Round 29 pulse, Mon 23 Nov 20:10 Dubai
 
 Plan: 125 done, 3 now, 1 running, 45 todo
 
