@@ -274,6 +274,17 @@ while time.monotonic() < end:
 p.kill()
 sys.exit(1)
 '
+ours() {   # this display's swaybg: the same runtime folder and display (another session's — a
+  # nested or headless dwl, a second login — is never taken down)
+  local p e
+  for p in $(pgrep -x -u "$UID" swaybg); do
+    e=$'\n'$(tr '\0' '\n' <"/proc/$p/environ" 2>/dev/null)$'\n' || continue
+    [[ $e == *$'\nXDG_RUNTIME_DIR='"$XDG_RUNTIME_DIR"$'\n'* ]] || continue
+    if [[ -n ${WAYLAND_DISPLAY:-} ]]; then [[ $e == *$'\nWAYLAND_DISPLAY='"$WAYLAND_DISPLAY"$'\n'* ]] || continue
+    else [[ $e != *$'\nWAYLAND_DISPLAY='* ]] || continue; fi
+    echo "$p"
+  done
+}
 show() {   # show [-o NAME] -i PICTURE -m fill … — swaybg's arguments; the new one up, then the old one gone
   local run=$XDG_RUNTIME_DIR/kawa-wallpaper a=() pics=() old=() f n=0 k
   local -A copy=()
@@ -288,7 +299,7 @@ show() {   # show [-o NAME] -i PICTURE -m fill … — swaybg's arguments; the n
       a+=(-i "${copy[$2]}"); shift 2
     else a+=("$1"); shift; fi
   done
-  mapfile -t old < <(pgrep -x -u "$UID" swaybg)
+  mapfile -t old < <(ours)
   if ! python3 -I -S -c "$SWAP_PY" "${#pics[@]}" "${pics[@]}" "${#old[@]}" "${old[@]}" \
          swaybg -c "#$C_GROUND" "${a[@]}" >/dev/null 2>&1 7>&- 8>&- 9>&-; then
     rm -f "${pics[@]}"; return 1

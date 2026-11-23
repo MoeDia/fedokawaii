@@ -806,5 +806,20 @@ kawa-wallpaper --warm "$TMP/order"
 [[ ! -e $PREVIEWS/x/abc.six.4242.tmp ]] && _ok || _no "the half-made preview stayed"
 [[ -e $PREVIEWS/x/def.six.4343.tmp ]] && _ok || _no "a preview being drawn was removed"
 
+case_ "another session's wallpaper (another runtime folder or display: a nested or headless dwl, a second login) is never taken down; this display's old one is"
+setup
+art "$PACK/dark/moon-road-ink.src" 1920x1080
+kawa-wallpaper --restore; here=$(pgrep -x swaybg)
+mkdir -p "$TMP/other-run"
+XDG_RUNTIME_DIR=$TMP/other-run swaybg -c '#000000' >/dev/null 2>&1 &
+WAYLAND_DISPLAY=wayland-9 swaybg -c '#000000' >/dev/null 2>&1 &
+for i in {1..250}; do (($(grep -c '^up' "$TMP/swap.log") >= 3)) && break; /bin/sleep 0.02; done
+there=$(pgrep -x swaybg | grep -vxF "$here")
+eq "$(wc -w <<<"$there")" 2 "the two other sessions' swaybg are up"
+rc 0 kawa-wallpaper --set pack:moon-road-ink
+for i in {1..250}; do alive "$here" || break; /bin/sleep 0.02; done
+alive "$here" && _no "this display's old one stayed" || _ok
+for p in $there; do alive "$p" && _ok || _no "swaybg $p of another session was taken down"; done
+
 quiet
 done_
