@@ -1399,7 +1399,7 @@ films/Movie Name (2019)/Movie Name (2019).mkv
 series/Show Name (2015)/Season 01/Show Name S01E01.mkv      (specials: Season 00)
 ```
 
-Open it from the launcher ("jellyfin"; "jellyfin: how to name files" opens the same rules as
+Open it from the launcher ("jellyfin"; "how to name files", under it, opens the same rules as
 `~/media/README.txt`); on the TV, the phone and the Mac use the Jellyfin app
 and the PC's address on your network, port 8096 (or let the app find the server: it answers on the home
 network). The server sees nothing of your home but `~/media`, and that read-only. **To connect a device:** quick settings, more,

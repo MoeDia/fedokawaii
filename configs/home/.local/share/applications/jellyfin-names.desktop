@@ -1,8 +1,9 @@
 [Desktop Entry]
-# Jellyfin's second launcher line: how to name the files (~/media/README.txt, written by setup.sh s_jellyfin),
-# opened in neovim through kawa-term as "Editor" does. Its icon: the pages icon.
+# Jellyfin's second launcher line, "how to name files" (S204.2b; "jelly" finds it by its Keywords): the naming
+# guide in ~/media/README.txt (written by setup.sh s_jellyfin), opened in neovim through kawa-term as
+# "Editor" does. Its icon: the pages icon.
 Type=Application
-Name=Jellyfin: how to name files
+Name=how to name files
 GenericName=Naming films, series, anime and subtitles
 Comment=The naming guide in ~/media/README.txt
 X-Fedokawaii-Icon=pages
