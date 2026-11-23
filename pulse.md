@@ -14,7 +14,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 15:25 Dubai
+# Round 29 pulse, Mon 23 Nov 15:30 Dubai
 
 Plan: 112 done, 1 now, 56 todo
 
@@ -160,6 +160,7 @@ Plan: 112 done, 1 now, 56 todo
 ## Last commits
 
 ```
+56bbc911 Mon 15:27 r29: l00 plan rows for S203-S209 (O3), n01 nitpicks.tsv skeleton and its test (O4)
 497289c5 Mon 15:12 r29: l00 lanes by plan model column, watch ends a finished sitting (O1 O13 O10)
 8e7ab125 Mon 14:22 r29: l00 tooling (O2 O10 O11 O12): watch by transcript, hourly overseer, trailer; handover header to S200-S209
 11780e5b Mon 14:02 r29: S209 overseer prompt (unit and runner live outside the tree)
@@ -174,7 +175,6 @@ f7d0b5c0 Mon 11:24 r29: a03 audit row s90d pass (test_learn 265/0)
 eee6aff9 Mon 11:05 r29: a03 audit rows s61e4 s61b3 s53 pass (learn 265/0, lessons 74/0)
 66b95dd7 Mon 10:43 r29: a03 audit rows s61e3 s73k s90b pass (test_learn 265/0)
 9cc0d6ff Mon 10:23 r29: a03 audit rows 384 423 pass, 420 N/A (learning tests)
-f74aa9a2 Mon 10:01 r29: a03 restore the TSV quoting of the last commit (rows s48b s48f s45a3 stay pass)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
