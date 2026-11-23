@@ -401,7 +401,11 @@ def chunky():
             code = ord(b["name"]) + (0xE000 if b["name"].islower() else 0)
             letters.append({**ic, "name": f"u{code:04x}", "code": code, "top": ic["h"], "adv": ic["w"] + CHUNKY_K})
         else:
-            signs[CHUNKY_AS.get(b["name"], b["name"])] = {**ic, "top": 5 * CHUNKY_K - (5 * CHUNKY_K - ic["h"]) // 2, "adv": ic["w"]}
+            sign = {**ic, "top": 5 * CHUNKY_K - (5 * CHUNKY_K - ic["h"]) // 2, "adv": ic["w"]}
+            if not b["name"].startswith("vol-"):  # a sign ends where its ink does (§8: 16 px from ink to ink); the volume's are a fixed slot
+                cols = [c for c in range(ic["w"]) if any(r[c] == "#" for r in ic["rows"])]
+                sign.update(x=-cols[0], adv=cols[-1] - cols[0] + 1)
+            signs[CHUNKY_AS.get(b["name"], b["name"])] = sign
     letters += [{**ic, "name": ic["name"] + "s", "code": ord(chr(ic["code"]).lower())} for ic in letters if chr(ic["code"]).isupper()]
     return letters, signs
 

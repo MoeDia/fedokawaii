@@ -184,4 +184,22 @@ EOF
 )
 [[ -z $out ]] && _ok || _no "$out"
 
+case_ "every sign of Sumi Bar but the volume's ends where its ink does (the moon began 2 px in; x03)"
+out=$(python3 -I - "$REPO" 2>/dev/null <<'EOF'
+import sys
+from fontTools.ttLib import TTFont
+from fontTools.pens.boundsPen import BoundsPen
+f = TTFont(sys.argv[1] + "/configs/home/.local/share/fonts/SumiBar.ttf")
+gs = f.getGlyphSet()
+for cp, n in sorted(f.getBestCmap().items()):
+    if cp < 0xF0000 or n.startswith("i_vol_"):
+        continue
+    b = BoundsPen(gs)
+    gs[n].draw(b)
+    if b.bounds and (b.bounds[0] != 0 or f["hmtx"][n][0] != b.bounds[2]):
+        print(f"{n}: advance {f['hmtx'][n][0]}, its ink {b.bounds[0]}..{b.bounds[2]}")
+EOF
+)
+[[ -z $out ]] && _ok || _no "$out"
+
 done_
