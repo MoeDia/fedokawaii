@@ -14,7 +14,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=$(mktemp -d /dev/shm/regress-screens.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 src=${LOCK_HOME:-$HOME} art=${LOCK_HOME:-$HOME}/.local/share/fedokawaii/dark
-[[ -s $art/lock-scene.txt ]] || { echo "lock-screens: no scene in $art (fedokawaii apply)" >&2; exit 1; }
+[[ -s $art/lock-box.png ]] || { echo "lock-screens: no lock box in $art (fedokawaii apply)" >&2; exit 1; }
 cat >"$out/play.sh" <<'PLAY'
 mkdir -p "$HOME/.local/share/fedokawaii" "$HOME/.local/lib" "$KIT_OUT/stub"
 rm -rf "$HOME/.local/share/fedokawaii/dark" "$HOME/.local/share/fedokawaii/light" "$HOME/.local/lib/fedokawaii"   # (a --tree home has its own: the links replace them)
@@ -35,35 +35,31 @@ echo "$(date +%s.%N) locked" >>"$KIT_OUT/screens.log"
 for i in 1 2 3 4 5 6; do
   nap $((i % 2 ? 6 : 9))
   echo "$(date +%s.%N) key" >>"$KIT_OUT/screens.log"; key x      # (pressed ~0.3 s after the line)
-  nap 0.4; shot "k$i" 680,740 560x48   # (the row: 175..311 × 191 of the scene, ×4)
+  nap 0.4; shot "k$i" 780,520 360x40   # (the box, LOCK4: kawa-lockmod.c's BOX_X, BOX_Y, lock-box.png's size)
 done
 PLAY
 sed -i "1i REAL=$src CALLER=$HOME" "$out/play.sh"
 bash "$here/../kit.sh" --theme dark "$@" --out "$out" --play "$out/play.sh" --time 150 play >"$out/kit.log" 2>&1 || { echo "lock-screens: the kit failed: $(tail -n 2 "$out/kit.log")" >&2; exit 2; }
 [[ -s $out/screens.log && -s $out/k6.png ]] || { echo "lock-screens: the play left no log or shots" >&2; exit 2; }
 # (each key: the moment of the last input before it, the dark's start, the light's; typed or not by
-# the marks in the row — a quarter of a slot off the scene, counted at the row's places)
+# the squares in the box (LOCK4: 10 x 10, 16 apart, the row centred): runs of 8 or more columns off the empty
+# box in its middle rows, so the 2 px caret is none)
 python3 -I - "$out" "$art" <<'PY'
 import sys
 import numpy as np
 from PIL import Image
 out, art = sys.argv[1], sys.argv[2]
-img = Image.open(f"{art}/lock-scene.png").convert("RGB")
-k = 1920 // img.width                       # (the scene's pixel on the 1080p screen)
-scene = np.asarray(img.resize((img.width * k, img.height * k), Image.NEAREST))[740:788, 680:1240].astype(int)
-kv = {}
-for line in open(f"{art}/lock-scene.txt"):
-    w = line.split("#")[0].split()
-    if w:
-        kv.setdefault(w[0], []).append(w[1:])
-rx, ry, pitch, rn = map(int, kv["row"][0])
-mw, mh = (int(v) for v in kv["marks"][0][:2])
+empty = np.asarray(Image.open(f"{art}/lock-box.png").convert("RGB"), int)
 ev = [(float(t), w) for t, w in (line.split() for line in open(f"{out}/screens.log"))]
-def marks(i):     # (the shot is 680,740 560x48 of the 1080p screen)
-    d = np.abs(np.asarray(Image.open(f"{out}/k{i}.png").convert("RGB"), int) - scene).sum(-1) > 30
-    return sum(d[k * (ry - mh // 2) - 740:k * (ry + mh // 2) - 740,
-                 k * (rx + pitch * j - mw // 2) - 680:k * (rx + pitch * j + mw // 2) - 680].mean() > .25
-               for j in range(rn))
+def marks(i):     # (the shot is the box, 780,520 360x40 of the 1080p screen)
+    d = (np.abs(np.asarray(Image.open(f"{out}/k{i}.png").convert("RGB"), int) - empty).sum(-1) > 30)[16:24].mean(0) > .5
+    runs, n = 0, 0
+    for c in list(d) + [False]:
+        if c:
+            n += 1
+        else:
+            runs, n = runs + (n >= 8), 0
+    return runs
 bad, last, seen, typed_before = [], None, 0, 0
 for t, w in ev:
     if w in ("locked", "key"):
@@ -80,7 +76,7 @@ for t, w in ev:
             n = marks(seen)
             dark_for = t - darks[0] if darks else 0
             # (wtype presses ~0.3 s after the line: within 2 s it counts, beyond 2.5 s it only wakes)
-            if dark_for + 0.3 < 1.7 and n != min(typed_before + 1, rn):
+            if dark_for + 0.3 < 1.7 and n != min(typed_before + 1, 14):
                 bad.append(f"key {seen}: dark {dark_for:.2f} s — it should have been typed")
             if dark_for > 2.5 and n != typed_before:
                 bad.append(f"key {seen}: dark {dark_for:.2f} s — it should only have woken the screens")

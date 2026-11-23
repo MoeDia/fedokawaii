@@ -18,7 +18,6 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 
 - test_status "one row running" (repair, after-dnf, after-upgrade): the count sees the live asobi row (kawa-asobi-root/-session run on this PC) as a second running row; make the test's fresh home isolate asobi's state (found k1, 18 Nov; the update/repair rows themselves are right).
 
-- k1 (Wed 18 Nov 06:46): test_report (3) and test_torture (3) red alone: the foot probe "installed but broken (exit 3)", SPOT-06 web-player entry (spotify.desktop is a plain Firefox tab now, the report's check still expects the old form), and a stopped bash left by the shell probe. test_report_rows is green alone (282/0). Cut at the deadline; fix after the release.
 
 - The typed `fedokawaii` menu (menu_fzf, --popup, --tabs, --items, --tick) is the command-line menu, not Super+U; it stays until a row of its own retires it (tests/engine/test_menu.sh builds on it).
 - film: lock/saver/Super+U/bar-click parts not all in the film (lock in img/film-lock-*.mp4; saver, menu, bar clicks missing)
