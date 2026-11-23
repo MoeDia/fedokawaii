@@ -10086,7 +10086,7 @@ update never moves them, and a download that differs by one byte is refused.
 | yazi | 26.9.1 | its theme, and the file dialog's layout code, use its internals |
 | satty | 0.22.0 | its config is written for it |
 | lazygit | 0.66.3 | its colours file and ch. 41's keys are written for it |
-| bluetui | 0.8.2 | Bluetooth pairing in a terminal; its release file is the program itself |
+| bluetui | 0.8.3 | Bluetooth pairing in a terminal; its release file is the program itself |
 | herdr | 0.9.5 | the Agents window; its config is written for it |
 | UDEV Gothic NF | 2.2.0 | the terminal's face (Sumi Term) and every program's monospace, with the Nerd Font symbols |
 | Syncplay | 1.7.6 (its tag's commit) + two fixes of ours | run from its source on Fedora's Python libraries: Fedora's package would bring Qt for a window never used; the fixes (`src/syncplay/syncplay.patch`) are in the recorded pin, so a changed patch is put in by the next update |

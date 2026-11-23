@@ -13,7 +13,7 @@ where marked R, `gh api repos/<repo>/releases/latest` (the project's GitHub rele
 | lazygit | 0.66.3 | v0.66.3 (R, 2026-11-07) | https://github.com/jesseduffield/lazygit/releases | 2026-11-10 | was 0.66.2: pin, sha256, key file and guide moved to 0.66.3 (fixes only; keybinding docs unchanged per the compare view) |
 | xdg-desktop-portal-termfilechooser | v1.5.0 | v1.5.0 (R, 2026-10-24) | https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser/releases | 2026-11-10 | current: bumped from 1.4.3 (1.5.0 fixes a command injection, #78, and execs the wrapper without a shell). Tag peels to ed89c164c28f353d636a8ac68c7e35ce37f882bd (git ls-remote, 2026-11-10). Plan row s48d |
 | yazi | v26.9.1 | v26.9.1 (R, 2026-09-01) | https://github.com/sxyazi/yazi/releases | 2026-11-10 | current |
-| bluetui | v0.8.2 | v0.8.2 | https://github.com/pythops/bluetui/tags | 2026-11-10 | current |
+| bluetui | v0.8.3 | v0.8.3 (R, 2026-11-22) | https://github.com/pythops/bluetui/releases | 2026-11-23 | was 0.8.2: pin, sha256 (45df073c…, the asset digest), key file and guide moved to 0.8.3 (fixes and an ascii mode; keys unchanged per the compare view v0.8.2...v0.8.3). The other pins re-read the same day (R): satty, yazi, lazygit, herdr, Syncplay, LocalSend, Stoat, umu, Nerd Fonts all current (audit a03) |
 | herdr (TUI) | v0.9.5 | v0.9.5 | https://github.com/herdrdev/herdr/tags | 2026-11-10 | current |
 | herdr-app (native desktop app) | not installed | v0.1.14, tag only (no GitHub "latest" release: the API answers 404) | https://github.com/herdrdev/herdr-app/tags | 2026-11-10 | weighed in S47.C; its release file and checksum still to be read from herdr.dev |
 | LocalSend | v1.18.2 | v1.18.2 | https://github.com/localsend/localsend/tags | 2026-11-10 | current |

@@ -182,9 +182,9 @@ case_ "bluetui's config: TOML, Esc quits (its own key q does too); its colours a
 f=$REPO/configs/home/.config/bluetui/config.toml
 eq "$(python3 -I -c 'import sys, tomllib; c = tomllib.load(open(sys.argv[1], "rb")); print(c.get("esc_quit"), sorted(c))' "$f")" "True ['esc_quit']"
 lacks "$(cat "$f")" "#[0-9a-f]"
-case_ "bluetui comes from lib/upstream.sh, pinned (a static x86_64 binary, v0.8.2); blueman is forbidden and retired"
+case_ "bluetui comes from lib/upstream.sh, pinned (a static x86_64 binary, v0.8.3); blueman is forbidden and retired"
 e=$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}" | grep '^bluetui|')
-eq "$(cut -d'|' -f2-4,6 <<<"$e")" "pythops/bluetui|v0.8.2|bluetui-x86_64-linux-musl|bluetui"
+eq "$(cut -d'|' -f2-4,6 <<<"$e")" "pythops/bluetui|v0.8.3|bluetui-x86_64-linux-musl|bluetui"
 [[ $(cut -d'|' -f5 <<<"$e") =~ ^[0-9a-f]{64}$ ]] && _ok || _no "no SHA-256 pinned"
 m() { (. "$REPO/lib/manifest.sh"; eval "$1"); }
 lacks " $(m 'manifest_all amd' | tr '\n' ' ') " " blueman "; has " $(m 'manifest_all amd' | tr '\n' ' ') " " bluez "

@@ -878,7 +878,7 @@ shot_wiremix() {   # Super+A → mixer: wiremix (Fedora's 0.11.0) in its floatin
   kill "$pp" 2>/dev/null; wait "$pp" 2>/dev/null
 }
 
-shot_bluetui() {   # quick settings → pair a device: bluetui (v0.8.2) in its floating window, as
+shot_bluetui() {   # quick settings → pair a device: bluetui (v0.8.3) in its floating window, as
                    # kawa-quick opens it, against a stand-in BlueZ on a private bus (lib/fakebluez.py:
                    # a paired controller and headphones; s scans, and a phone nearby shows)
   local d=$W/bt bus db fb pid

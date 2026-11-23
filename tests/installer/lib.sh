@@ -408,7 +408,7 @@ releases() {
   tool() { printf '#!/bin/sh\necho "%s %s"\n' "$1" "$2" >"$3"; chmod 755 "$3"; }
   mkdir -p "$r/satty" "$r/yazi/yazi-x86_64-unknown-linux-musl" "$r/lg" "$r/jb"
   tool satty 0.22.0 "$r/satty/satty"; tool yazi 26.9.1 "$r/yazi/yazi-x86_64-unknown-linux-musl/yazi"; tool ya 26.9.1 "$r/yazi/yazi-x86_64-unknown-linux-musl/ya"
-  tool bluetui 0.8.2 "$FKH/dl/bluetui-x86_64-linux-musl"     # (no archive: the release file is the binary)
+  tool bluetui 0.8.3 "$FKH/dl/bluetui-x86_64-linux-musl"     # (no archive: the release file is the binary)
   fake_herdr "$FKH/dl/herdr-linux-x86_64"                    # (no archive either)
   # (lazygit's and LocalSend's versions and file names as lib/upstream.sh pins them)
   local lgfile lsv

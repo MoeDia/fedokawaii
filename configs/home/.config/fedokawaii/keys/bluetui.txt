@@ -1,7 +1,7 @@
-# bluetui 0.8.2 (pinned in lib/upstream.sh): Bluetooth pairing from quick settings
+# bluetui 0.8.3 (pinned in lib/upstream.sh): Bluetooth pairing from quick settings
 # command: bluetui --version
-# source: https://github.com/pythops/bluetui/blob/v0.8.2/Readme.md (the rebindable keys, with their defaults)
-# source: https://github.com/pythops/bluetui/blob/v0.8.2/src/handler.rs (the key handling) and src/help.rs (its help line)
+# source: https://github.com/pythops/bluetui/blob/v0.8.3/Readme.md (the rebindable keys, with their defaults)
+# source: https://github.com/pythops/bluetui/blob/v0.8.3/src/handler.rs (the key handling) and src/help.rs (its help line)
 # ours: configs/home/.config/bluetui/config.toml (esc_quit = true)
 ── bluetui: moving ────────────────────────────────────────────────
 Tab / Shift+Tab         next / previous list (l / h too)

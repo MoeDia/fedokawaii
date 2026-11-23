@@ -38,9 +38,9 @@ up 'install_upstream_bin "${UPSTREAM[1]}"'; eq "$RC" 0
 [[ ! -e $W$H/.local/bin/yazi && -x $W$H/.local/bin/ya ]] && _ok || _no "ya missing, or the release's yazi installed"
 case_ "bluetui (the release file is the binary itself, no archive): installed under the tool's name"
 up 'install_upstream_bin "${UPSTREAM[2]}"'; eq "$RC" 0
-has "$OUT" "verified: bluetui-x86_64-linux-musl"; has "$OUT" "✔ bluetui v0.8.2 → ~/.local/bin (bluetui)"
-eq "$(fk "$H/.local/bin/bluetui" 2>&1)" "bluetui 0.8.2" "runs as ~/.local/bin/bluetui"
-eq "$(cat "$W$H/.local/share/fedokawaii/upstream/bluetui")" v0.8.2
+has "$OUT" "verified: bluetui-x86_64-linux-musl"; has "$OUT" "✔ bluetui v0.8.3 → ~/.local/bin (bluetui)"
+eq "$(fk "$H/.local/bin/bluetui" 2>&1)" "bluetui 0.8.3" "runs as ~/.local/bin/bluetui"
+eq "$(cat "$W$H/.local/share/fedokawaii/upstream/bluetui")" v0.8.3
 
 case_ "lazygit (its binary at the archive's top, beside LICENSE and README): installed alone, its tag recorded"
 up 'install_upstream_bin "$(printf "%s\n" "${UPSTREAM[@]}" | grep "^lazygit|")"'; eq "$RC" 0

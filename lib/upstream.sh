@@ -15,8 +15,9 @@ UPSTREAM=(
   "satty|gabm/Satty|v0.22.0|satty-x86_64-unknown-linux-gnu.tar.gz|eb7a028c4a5ce331c2f355add8e2b807a7d697fe4495f7e1965786a4f6bcd5b8|satty"
   # (ya, yazi's helper, from its release; yazi itself is built here with the desktop's patch: setup.sh, build_yazi)
   "yazi|sxyazi/yazi|v26.9.1|yazi-x86_64-unknown-linux-musl.zip|9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d|ya"
-  # (Bluetooth pairing in a terminal; its release file is the binary itself, static — measured 2026-10-16)
-  "bluetui|pythops/bluetui|v0.8.2|bluetui-x86_64-linux-musl|b476ee473cb4f7a48cd75d440e991bedc835ff5ac704aac1f1992f8e826222fd|bluetui"
+  # (Bluetooth pairing in a terminal; its release file is the binary itself, static. v0.8.3, 2026-11-22: fixes and an
+  # ascii mode, the keys unchanged (compare v0.8.2...v0.8.3); sha256 measured 2026-11-23, the same as the asset digest)
+  "bluetui|pythops/bluetui|v0.8.3|bluetui-x86_64-linux-musl|45df073c86b6e09fe5cb605532aa05e05632ff820ab48489001c5e758ec021a4|bluetui"
   # (0.66.3, 2026-11-07: fixes only — sha256 measured 2026-11-10, the same as the release asset digest from the GitHub API)
   "lazygit|jesseduffield/lazygit|v0.66.3|lazygit_0.66.3_linux_x86_64.tar.gz|0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b|lazygit"
   # (Claude Code sessions side by side, each marked working, blocked or idle: "Agents" in the
