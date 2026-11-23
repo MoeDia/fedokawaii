@@ -53,6 +53,10 @@ last clean state and goes on the list); the undo path; never a password, never h
   him, pushes `main`). A deleted file: name its folder. An untracked file nothing names fails
   `tests/static/test_unused.sh`. `python3 tools/regress/items.py check` must say "the list is whole" (a
   reworded test case: fix its row in `tools/regress/README.md`).
+- **Times (O23):** every time written into the ledger, the plan, a commit or answers.md is `date +%H:%M` (or
+  `date '+%a %d %b %H:%M'`) run in that sitting, never estimated or written ahead.
+- **Another lane's hunks in your file:** stage only yours (`git diff -U1 FILE`'s hunks → `git apply --cached`), take the
+  commit lock (`flock ~/.local/share/r29/commit.lock`), run the static area, commit the index; never commit theirs.
 - **The plan:** `.claude/notes/r29-plan.tsv`, 8 tab columns (the 8th `lane`), exactly one `now` per lane
   (`awk -F'\t' '$3=="now"' …`); edit it with a small python script (never sed across tabs); a row's note says
   what is done, measured, and next. The ledger: a line at the end of `.claude/notes/02-LEDGER.md`
