@@ -79,7 +79,7 @@ modified() {
     d=${f%/*}; n=${d##*/}
     hunks=$(grep -c '^@@' "$f")
     case $n in
-      dwl)  l="the compositor: gaps, frames, dissolve, lock and screen hooks, the desktop's keys" ;;
+      dwl)  l="the compositor: gaps, frames, its moves (unroll, slide, roll, circle), lock and screen hooks, the desktop's keys" ;;
       mako) l="the notices: the shadow frame, pixel icons in the summary, hanging indent" ;;
       foot) l="one private escape (OSC 7700) so a program can size the window's font" ;;
       syncplay) l="mpv connection retried, a clean close, Syncplay and its mpv closing as one" ;;

@@ -14,3 +14,4 @@ configs/setup/kawa-fixer	CACHEDIR.TAG	a fixed tag file, made again whenever miss
 configs/setup/kawa-fixer	try-{report	a log of one try, read by eye only
 configs/setup/kawa-snap	>"$state")	state is /run/kawa-snap.pre: runtime, one dnf transaction
 setup.sh	>"$STATE_DIR/lock"	the flock file: the lock is the point, its text only says which mode holds it
+configs/setup/kawa-greet	with os.fdopen(fd, "wb") as f:	LAST + ".new", os.replace after (the atomic helper itself), in /run/kawa-login: RAM, read once and deleted by dwl

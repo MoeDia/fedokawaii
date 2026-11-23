@@ -1,110 +1,78 @@
 #!/usr/bin/env bash
-# tools/motion-exact.sh — one motion option rendered frame-exact (r28 m1), for the owner's picker page: a test build of dwl
-# (ANIM_STEPCLOCK, the repository's patch and config with the option switched on) in the kit (tools/kit.sh --tree), its animation
-# clock stepped 1/60 s a frame and each frame taken by screencopy (tools/motion-exact.py): nothing dropped, whatever the PC's load.
-# Open and close (a workspace: there and back), each twice, half a second's rest after each.
-#   bash tools/motion-exact.sh SET N MOOD [OUT]   (after tools/kit-tree.sh) → OUT/SET-N-MOOD.mp4 -slow.mp4 -strip.png .png; OUT default hi/
-#   python3 -B tools/motion-exact.py pairs ~/.cache/r28/motion [SET]   every pair of the options made so far compared
-# SET N come from the table below: the three picks (a 5 mozaiku, b 4 heya, c 2 omori; the other options went with s57f). Exit 0 · 1 a duration off the design by over a frame · 2 could not run
+# tools/motion-exact.sh — a move of design-system §11 frame-exact, no recording: a test build of dwl (ANIM_STEPCLOCK: the
+# repository's patch and config on the pinned commit, its animation clock read from a file) in a headless dwl of its own
+# (tools/hl-dwl.sh: nothing of the session touched), the clock stepped 1/60 s a frame and each frame taken by screencopy
+# (tools/motion-exact.py frames), then every frame's edge compared with §11's formula (tools/motion-exact.py edge).
+#   bash tools/motion-exact.sh SET [OUT]   → OUT (default /dev/shm/r29/motion-exact/SET): the frames, edge.txt
+# SET: roll   the login's last picture rolling up off the desktop on the lock's rod (nagare, 600: KAWA_LOGIN_PICTURE)
+#      slide  a workspace move, Super+2 and back (de, 260): a window's right edge carried a screen's width
+# Exit 0 · 1 a frame's edge over a pixel off the formula · 2 could not run
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 repo=${here%/*}
-export PATH=$HOME/.local/bin:$PATH
-st=${1:?set}; n=${2:?n}; mood=${3:?mood}; out=${4:-$HOME/.local/share/r28/img/hi}
-tree=$HOME/.cache/r28/kit-tree
-W=/dev/shm/r28/motion-exact; run=$W/$st-$n-$mood
-exact=$here/motion-exact.py
-REST=30
+st=${1:?set: roll or slide}; out=${2:-/dev/shm/r29/motion-exact/$st}
+W=/dev/shm/r29/motion-exact/build exact=$here/motion-exact.py
+case $st in
+  roll) kind=rod curve=nagare ms=$(sed -n 's/^static const unsigned int anim_unlock_ms *= *\([0-9]*\);.*/\1/p' "$repo/src/dwl/config.h") ;;
+  slide) kind=right curve=de ms=$(sed -n 's/^static const unsigned int anim_tag_ms *= *\([0-9]*\);.*/\1/p' "$repo/src/dwl/config.h") ;;
+  *) echo "motion-exact: no set $st (roll, slide)" >&2; exit 2 ;;
+esac
+[[ $ms ]] || { echo "motion-exact: no duration in config.h for $st" >&2; exit 2; }
 
-row=$(awk -v s="$st" -v n="$n" '$1 == s && $2 == n' <<'TABLE'
-a 5 MotionMozaiku 300 220
-b 4 TagHeya 360 360 0
-c 2 ScrollOmori 460 240
-TABLE
-)
-[[ $row ]] || { echo "motion-exact: no row for $st $n" >&2; exit 2; }
-read -r _ _ _ open close wave <<<"$row"
-
-# the dwl: the repository's patch on the pinned commit, never the kit tree's older build
+# the dwl: the repository's patch on the pinned commit, its clock stepped (never the shipped build: test_dwl_anim)
 build() {
-  local s=$W/dwl-src wlr pin
+  local s=$W/dwl-src v c wlr
   . "$repo/lib/manifest.sh"
-  wlr=$(sed -n 's/^DWL_WLROOTS="\([^"]*\)".*/\1/p' "$repo/fedokawaii.conf")
-  pin=$(sed -n 's/^DWL_COMMIT="\([^"]*\)".*/\1/p' "$repo/fedokawaii.conf")
-  rm -rf "$s"
-  git -c advice.detachedHead=false clone -q "$tree/src/dwl" "$s" && git -C "$s" -c advice.detachedHead=false checkout -q -f "$pin" && git -C "$s" apply "$repo/src/dwl/dwl.patch" || return 1
-  cp "$repo/src/dwl/config.h" "$s/config.h"
-  case $st in
-    a) sed -i "s/anim_open_ms  *= [0-9]*;/anim_open_ms = $open;/; s/anim_close_ms  *= [0-9]*;/anim_close_ms = $close;/" "$s/config.h" ;;
-    b) sed -i "s/anim_tag_ms  *= [0-9]*;/anim_tag_ms = $open;/; s/anim_tag_wave  *= [0-9]*;/anim_tag_wave = $wave;/" "$s/config.h" ;;
-    c) sed -i "s/anim_unroll_ms  *= [0-9]*;/anim_unroll_ms = $open;/; s/anim_rollup_ms  *= [0-9]*;/anim_rollup_ms = $close;/" "$s/config.h" ;;
-  esac
-  make -C "$s" -j"$(nproc)" "${DWL_MAKE[@]}" "XWAYLAND=-DXWAYLAND -DANIM_STEPCLOCK" "WLR_INCS=$(<"/usr/local/lib/fedokawaii-wlroots-$wlr/cflags")" \
-    "WLR_LIBS=-L/usr/local/lib/fedokawaii-wlroots-$wlr/lib -lwlroots-$wlr -Wl,--disable-new-dtags,-rpath,/usr/local/lib/fedokawaii-wlroots-$wlr/lib" >"$W/build.log" 2>&1 \
+  v=$(sed -n 's/^DWL_WLROOTS="\([^"]*\)".*/\1/p' "$repo/fedokawaii.conf")
+  c=$(sed -n 's/^DWL_COMMIT="\([^"]*\)".*/\1/p' "$repo/fedokawaii.conf")
+  wlr=/usr/local/lib/fedokawaii-wlroots-$v
+  rm -rf "$s"; mkdir -p "$s"
+  git -C "$HOME/.local/src/dwl" archive "$c" | tar -x -C "$s" && git -C "$s" init -q && git -C "$s" apply - <"$repo/src/dwl/dwl.patch" \
+    && cp "$repo/src/dwl/config.h" "$s/" \
+    && make -s -C "$s" -j"$(nproc)" "${DWL_MAKE[@]}" "XWAYLAND=-DXWAYLAND -DANIM_STEPCLOCK" "WLR_INCS=$(<"$wlr/cflags")" \
+      "WLR_LIBS=-L$wlr/lib -lwlroots-$v -Wl,--disable-new-dtags,-rpath,$wlr/lib" >"$W/build.log" 2>&1 \
     || { tail -n 5 "$W/build.log" >&2; return 1; }
-  cp "$s/dwl" "$run/dwl"
 }
 
-frames_of() { echo $(( ($1 * 60 + 999) / 1000 + REST )); }
-
-play() {
-  printf 'EX=%q\nRUN=%q\nOPENF=%q\nCLOSEF=%q\n' "$exact" "$run" "$(frames_of "$open")" "$(frames_of "$close")"
+frames=$(( (ms * 60 + 999) / 1000 + 6 ))
+rm -rf "$out" "$W"; mkdir -p "$out" "$W"
+build || exit 2
+{
+  printf 'EX=%q\nOUT=%q\nN=%q\n' "$exact" "$out" "$frames"
   cat <<'PLAY'
 ex() { python3 -B "$EX" "$@"; }
-# (the key, then a wait in stopped time: the client takes what real time it takes; its animation starts when the clock moves)
-ev() { "$@"; nap 1.2; }
 PLAY
   case $st in
-    a) cat <<'PLAY'
-chord logo Return; nap 1.5; text 'ls -a'; key Return; nap 0.8
-chord logo Return; nap 1.5; text 'cal'; key Return; nap 0.8
-ex freeze
-ex frames "$RUN/00-rest" 12
-ev chord logo Return; ex frames "$RUN/01-open" "$OPENF"
-ev chord logo q; ex frames "$RUN/02-close" "$CLOSEF"
-ev chord logo Return; ex frames "$RUN/03-open" "$OPENF"
-ev chord logo q; ex frames "$RUN/04-close" "$CLOSEF"
+    roll) cat <<'PLAY'
+sleep 1; ex freeze
+waybar -c "$OUT/bar.json" -s "$OUT/bar.css" >/dev/null 2>&1 &
+sleep 1.5; ex frames "$OUT/01-up" "$N"
+kill $!
 PLAY
       ;;
-    b) cat <<'PLAY'
-chord logo Return; nap 1.5; text 'ls -a'; key Return; nap 0.8
-chord logo Return; nap 1.5
-chord logo 2; nap 1
-chord logo Return; nap 1.2; text 'cal'; key Return; nap 0.6
-chord logo 1; nap 1.2
+    slide) cat <<'PLAY'
+foot -o colors.background=c33a2c sh -c 'sleep 30' & sleep 1.5
 ex freeze
-ex frames "$RUN/00-rest" 12
-ev chord logo 2; ex frames "$RUN/01-open" "$OPENF"
-ev chord logo 1; ex frames "$RUN/02-close" "$CLOSEF"
-ev chord logo 2; ex frames "$RUN/03-open" "$OPENF"
-ev chord logo 1; ex frames "$RUN/04-close" "$CLOSEF"
-PLAY
-      ;;
-    c) cat <<'PLAY'
-for t in "the first line of a poem about ink" "15% of 2400 = 360" "wlroots release notes" "kuniyoshi, the earth spider"; do printf '%s' "$t" | cliphist store; done
-panel; warm; nap 1.5
-chord logo v; nap 1.5; key Escape; nap 1
-ex freeze
-ex frames "$RUN/00-rest" 12
-ev chord logo v; ex frames "$RUN/01-open" "$OPENF"
-ev key Escape; ex frames "$RUN/02-close" "$CLOSEF"
-ev chord logo v; ex frames "$RUN/03-open" "$OPENF"
-ev key Escape; ex frames "$RUN/04-close" "$CLOSEF"
+wtype -s 300 -M logo -k 2 -m logo; sleep 1.2; ex frames "$OUT/01-there" "$N"
+wtype -M logo -k 1 -m logo; sleep 1.2; ex frames "$OUT/02-back" "$N"
 PLAY
       ;;
   esac
-}
-
-rm -rf "$run"; mkdir -p "$run" "$out"
-[[ ${KEEP:-} ]] || trap 'rm -rf "$run"' EXIT
-build || exit 2
-wall=$W/wall-$mood.png
-if [[ ! -f $wall ]]; then
-  case $mood in dark) src=dark/sakurada-rain.src ;; light) src=light/paper-plane.src ;; esac
-  python3 -B "$here/picker-pack.py" wall "$HOME/.local/share/fedokawaii/wallpapers/$src" "$wall" || exit 2
+} >"$W/play.sh"
+pre=()
+if [[ $st == roll ]]; then
+  # a picture of strong stripes, the bar a plain one: the rod's row is all that is measured
+  python3 -I - "$W/login.raw" <<'PY' || exit 2
+import sys
+w, h = 1920, 1080
+row = b"".join(bytes((200, 80, 40, 0)) if (x // 64) % 2 else bytes((40, 80, 200, 0)) for x in range(w))
+open(sys.argv[1], "wb").write(b"kawa-login %d %d\n" % (w, h) + row * h)
+PY
+  printf '{ "layer": "top", "position": "top", "height": 31, "modules-left": ["clock"] }\n' >"$out/bar.json"
+  printf 'window#waybar { background: #00ff00; }\n' >"$out/bar.css"
+  pre=(env KAWA_LOGIN_PICTURE="$W/login.raw")
 fi
-play >"$run/play.sh"
-bash "$here/kit.sh" --tree "$tree" --theme "$mood" --wall "$wall" --dwl "$run/dwl" --time 300 --out "$run/kit" --play "$run/play.sh" play >"$run/kit.log" 2>&1 </dev/null \
-  || { echo "motion-exact: the kit failed: $(tail -n 2 "$run/kit.log")" >&2; exit 2; }
-[[ -d $run/04-close ]] || { echo "motion-exact: no frames: $(tail -n 3 "$run/kit.log")" >&2; exit 2; }
-python3 -B "$exact" make "$run" "$out" "$st" "$n" "$mood" "$open" "$close" "$HOME/.cache/r28/motion"
+"${pre[@]}" bash "$here/hl-dwl.sh" "$W/play.sh" --dwl "$W/dwl-src/dwl" --time 90 >"$W/hl.log" 2>&1 \
+  || { echo "motion-exact: the headless run failed: $(tail -n 2 "$W/hl.log")" >&2; exit 2; }
+python3 -B "$exact" edge "$out" "$kind" "$curve" "$ms" | tee "$out/edge.txt"
+exit "${PIPESTATUS[0]}"

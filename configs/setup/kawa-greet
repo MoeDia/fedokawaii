@@ -10,10 +10,13 @@ the lanterns, the stars); the tanuki at the gate and his line in the box, his ow
 in, come in!"); he answers every key (never which: a start, five reactions, a delete), and his idle
 plays at rest. Your password as hearts in the box's row (greet-marks.png), the newest ones while more
 are typed than the row holds, in the Caps Lock ink while it is on; the caret a bar as tall as a mark,
-blinking once a second while the line has the keyboard. A wrong password: the hearts scatter and fade,
-he shakes his head, the line is empty again; the right one: he bows, the gate's doors slide open and
+blinking once a second while the line has the keyboard. A wrong password: the box and its hearts shake
+as the lock's do (6, -5, 4, -3, 2, -1, 0 px, a step each 40 ms: design-system §11), the hearts gone with
+the last step; he shakes his head, the line is empty again; the right one: he bows, the gate's doors slide open and
 the view walks through (greet-opens.png, greet-walk.png), then the desktop (/usr/local/bin/start-dwl,
-which greetd starts once this program is gone). No date, no time, no keys. Anything else the system
+which greetd starts once this program is gone): its last picture kept in /run/kawa-login (setup.sh's
+folder) for dwl, which lays it over the desktop from its first frame and rolls it up off it on the lock's
+rod once the bar is drawn (KAWA_LOGIN_PICTURE, handed to the session: design-system §11). No date, no time, no keys. Anything else the system
 says on the way (an expiring password, a session that will not start) is the line of words under the
 Game Boy, each its own line, in the rows greet-scene.txt names for it — as on the lock. The check runs
 beside the screen, so the scene never stops while greetd answers. (The gate strip and flames of the
@@ -53,6 +56,7 @@ gi.require_version("Pango", "1.0")
 from gi.repository import Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 SESSION = ["/usr/local/bin/start-dwl"]
+LAST = "/run/kawa-login/last.raw"         # its last picture, for dwl ("kawa-login W H\n", XRGB8888 rows)
 SHARE = "/usr/local/share/fedokawaii/greeter"
 SUN = "/usr/local/bin/kawa-sun"                # (the mood by the clock)
 GUARD = 2.0                                # seconds after a wake that keys and clicks only wake
@@ -60,9 +64,9 @@ ENTER = (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter)
 GATE_KEY = Gdk.KEY_Tab                     # the secret key: the gate opens
 GATE_S = 0.34                              # opening, shutting: all its frames
 GATE_SHUT, GATE_OPENING, GATE_OPEN, GATE_SHUTTING = range(4)
-WRONG = "wrong password"                    # (said by the scene: the marks scatter, the face shakes)
+WRONG = "wrong password"                    # (said by the scene: the box and its marks shake)
 LAMP_DIM = 0.45                             # the power lamp's single dim after a wrong try (s), as kawa-lockmod's
-STEP, STEPS = 0.048, 5                      # the wrong password's steps (s), as kawa-lockmod's
+SHAKE, SHAKE_STEP = (6, -5, 4, -3, 2, -1, 0), 0.040   # a wrong password: px on the screen right of its place, a step each (s), as kawa-lockmod's
 FLARE = 0.090                               # a key's answer: the newest mark flares (s), as kawa-lockmod's
 SAM_NAMES = ("idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong")
 SAYS_WRONG = 1.9                            # his "not you" line after a failure (s), or until the next key
@@ -278,9 +282,9 @@ class Greeter(Gtk.Window):
             cr.fill()
 
         picture(0)
-        step = int((time.monotonic() - self.wrong) / STEP) if self.wrong else -1
-        step = step if step < STEPS else -1
-        dx = s.ms * (1 if step in (0, 2) else -1 if step in (1, 3) else 0) if step >= 0 else 0
+        step = int((time.monotonic() - self.wrong) / SHAKE_STEP) if self.wrong else -1
+        step = step if step < len(SHAKE) else -1
+        dx = SHAKE[step] / n if step >= 0 else 0          # (screen px, in the scene's units: whole on the screen)
         if s.gate:
             cr.save()
             cr.rectangle(s.gx + dx, s.gy, s.gw, s.gh)
@@ -351,11 +355,15 @@ class Greeter(Gtk.Window):
             cr.scale(zoom, zoom)
             cr.rectangle(-s.mw // 2, -s.mh // 2, s.mw, s.mh)
             cr.clip()
+            # (the scene's filter: whole blocks wherever it stands — a shake's step lands on a screen pixel)
+            shape = cairo.SurfacePattern(s.marks)
+            shape.set_matrix(cairo.Matrix(x0=s.mw // 2 + f * s.mw, y0=s.mh // 2))
+            shape.set_filter(filt)
             if flat:                             # (Caps Lock: its shape in that ink)
                 cr.set_source_rgba(*flat, alpha)
-                cr.mask_surface(s.marks, -s.mw // 2 - f * s.mw, -s.mh // 2)
+                cr.mask(shape)
             else:
-                cr.set_source_surface(s.marks, -s.mw // 2 - f * s.mw, -s.mh // 2)
+                cr.set_source(shape)
                 cr.paint_with_alpha(alpha)
             cr.restore()
 
@@ -380,17 +388,13 @@ class Greeter(Gtk.Window):
             cr.save()
             cr.rectangle(s.gx, s.gy, s.gw, s.gh)
             cr.clip()
-        if step >= 0:                            # the tried ones scatter, dimming, then go
-            for i in range(min(self.tried, s.rn)):
-                vx, vy = (i * 7 + 3) % 5 - 2, (-1 - (i % 3 > 0)) if i % 2 else (1 + (i % 4 == 0))
-                x, y = s.rx + s.pitch * i + dx + s.ms * vx * step, s.ry + s.ms * vy * step
+        if step >= 0:                            # the tried ones shake with the box, gone with its last step
+            for i in range(min(self.tried, s.rn) if step < len(SHAKE) - 1 else 0):
+                x, y = s.rx + s.pitch * i + dx, s.ry
                 if s.marks:
-                    if step < 4:
-                        drawn(i % s.mn, x, y, 1, 1 if step < 2 else .5, flat)
-                elif step < 2:
+                    drawn(i % s.mn, x, y, 1, 1, flat)
+                else:
                     mark(x, y, arms, s.core, s.corner)
-                elif step < 4:
-                    mark(x, y, s.corner, arms, None)
         else:
             flaring = shown and time.monotonic() < self.flare    # (the newest: larger, or its corners in the arms' ink)
             for i in range(shown):
@@ -627,7 +631,7 @@ class Greeter(Gtk.Window):
         (greetd starts it once this program is gone). Its time and not a moment more."""
         s = self.scene
         if not (s and s.sam) or self.asleep:
-            Gtk.main_quit()
+            self.leave()
             return
         ms = sum(m for _, m in s.states["right"][1])
         if s.opens or s.walk:                  # (and the way in: as long as the longer of the two)
@@ -636,7 +640,25 @@ class Greeter(Gtk.Window):
             GLib.timeout_add(1000 // 60, self.way_tick)
         self.sam_go("right")
         self.lamp_redraw()
-        GLib.timeout_add(ms + 1, Gtk.main_quit)
+        GLib.timeout_add(ms + 1, self.leave)
+
+    def leave(self):
+        """Its last picture kept for the desktop (dwl rolls it up off it), then gone. Not kept: the
+        desktop comes as it is, and the journal says why."""
+        w, h = self.get_allocated_width(), self.get_allocated_height()
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
+        self.draw(cairo.Context(surf))
+        surf.flush()
+        try:
+            fd = os.open(LAST + ".new", os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o640)
+            with os.fdopen(fd, "wb") as f:
+                f.write(b"kawa-login %d %d\n" % (w, h))
+                f.write(surf.get_data())
+            os.replace(LAST + ".new", LAST)
+        except OSError as e:
+            print(f"kawa-greet: its last picture not kept for the desktop: {e}", file=sys.stderr)
+        Gtk.main_quit()
+        return False
 
     def caret_tick(self):
         self.caret_on = not self.caret_on
@@ -675,7 +697,8 @@ class Greeter(Gtk.Window):
             self.redraw(s.gx - 2 * s.ms, s.gy - 2 * s.ms, s.gw + 4 * s.ms, s.gh + 4 * s.ms)
         else:
             self.redraw(s.cx - s.cr - 4 * s.ms, s.cy - s.cr - 4 * s.ms, 2 * s.cr + 8 * s.ms, 2 * s.cr + 8 * s.ms)
-        if time.monotonic() - self.wrong < STEPS * STEP:
+        self.redraw_row()                      # (its hearts shake with it: a scene with no gate has only them)
+        if time.monotonic() - self.wrong < len(SHAKE) * SHAKE_STEP:
             return True
         self.wrong = 0.0
         return False
@@ -837,7 +860,8 @@ class Greeter(Gtk.Window):
                 say(r.get("auth_message", "").strip())
                 r = self.greetd.ask(type="post_auth_message_response")
         if r.get("type") == "success":
-            r = self.greetd.ask(type="start_session", cmd=SESSION, env=[])
+            keep = os.access(os.path.dirname(LAST), os.W_OK)   # (its last picture: setup.sh's folder)
+            r = self.greetd.ask(type="start_session", cmd=SESSION, env=[f"KAWA_LOGIN_PICTURE={LAST}"] if keep else [])
             if r.get("type") == "success":
                 return True
         self.greetd.ask(type="cancel_session")

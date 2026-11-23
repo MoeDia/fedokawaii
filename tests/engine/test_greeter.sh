@@ -36,7 +36,18 @@ loader = importlib.machinery.SourceFileLoader("kawa_greet", sys.argv[1])
 spec = importlib.util.spec_from_loader("kawa_greet", loader)
 kg = importlib.util.module_from_spec(spec); loader.exec_module(kg)
 kg.SUN = sys.argv[2]
+kg.LAST = os.environ.get("KG_LAST", kg.LAST)
 mode = sys.argv[3]
+if mode == "leave":                            # its last picture for dwl: the window drawn into it, then gone
+    import types
+    w = kg.Greeter.__new__(kg.Greeter)
+    w.get_allocated_width, w.get_allocated_height = (lambda: 6), (lambda: 4)
+    def draw(cr):
+        cr.set_source_rgb(1, 0, 0); cr.paint(); cr.set_source_rgb(0, 0, 1); cr.rectangle(0, 0, 3, 4); cr.fill()
+    w.draw = draw
+    quit_ = []
+    kg.Gtk = types.SimpleNamespace(main_quit=lambda: quit_.append(1))
+    print(w.leave(), quit_); sys.exit(0)
 if mode == "theme":
     print(kg.theme()); sys.exit(0)
 if mode == "guard":                            # the wake guard and the empty Enter, step by step
@@ -154,6 +165,29 @@ eq "$(field ok <<<"$out")" true
 eq "$(field asked <<<"$out")" '[{"type": "create_session", "username": "kawau"}, {"type": "post_auth_message_response", "response": "r1ght pass"}, {"type": "start_session", "cmd": ["/usr/local/bin/start-dwl"], "env": []}]'
 eq "$(field said <<<"$out")" '[]'
 
+case_ "§11 login → desktop: with setup's folder there, the session is told where the login's last picture lies (KAWA_LOGIN_PICTURE); it is the window as drawn, \"kawa-login W H\" then XRGB8888 rows, the greeter's own, the group's to read; without the folder, nothing told, the greeter still goes"
+mkdir -p "$TMP/klogin"; chmod 2770 "$TMP/klogin"
+out=$(KG_LAST=$TMP/klogin/last.raw drive "[$SECRET,$OK,$OK]" 'r1ght pass')
+has "$(field asked <<<"$out")" "{\"type\": \"start_session\", \"cmd\": [\"/usr/local/bin/start-dwl\"], \"env\": [\"KAWA_LOGIN_PICTURE=$TMP/klogin/last.raw\"]}"
+eq "$(KG_LAST=$TMP/klogin/last.raw python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" leave)" "False [1]"
+python3 -I - "$TMP/klogin/last.raw" <<'PY' && _ok || _no "the last picture is not the window as drawn"
+import sys
+d = open(sys.argv[1], "rb").read()
+head, px = d.split(b"\n", 1)
+assert head == b"kawa-login 6 4", head
+assert len(px) == 6 * 4 * 4
+rows = [px[y * 24:(y + 1) * 24] for y in range(4)]
+assert all(r[:12] == bytes((255, 0, 0, 0)) * 3 or r[:12] == bytes((255, 0, 0, 255)) * 3 for r in rows), rows[0][:12]   # (B G R X: blue)
+assert all(r[12:16] in (bytes((0, 0, 255, 0)), bytes((0, 0, 255, 255))) for r in rows)                                   # (red)
+PY
+eq "$(stat -c %a "$TMP/klogin/last.raw")" 640
+[[ ! -e $TMP/klogin/last.raw.new ]] && _ok || _no "its half-written twin left behind"
+out=$(KG_LAST=$TMP/none/last.raw drive "[$SECRET,$OK,$OK]" 'r1ght pass')
+has "$(field asked <<<"$out")" '"env": []}'
+eq "$(KG_LAST=$TMP/none/last.raw python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" leave 2>/dev/null)" "False [1]"
+has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'd /run/kawa-login 2770 greetd $(id -gn "$TARGET_USER") -' "setup's folder at every boot (tmpfiles.d)"
+has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'install -d -m 2770 -o greetd -g "$TARGET_GID" /run/kawa-login' "setup's folder now"
+
 case_ "a wrong password: the session cancelled (the next try starts afresh), said in the desktop's words"
 out=$(drive "[$SECRET,{\"type\":\"error\",\"error_type\":\"auth_error\",\"description\":\"pam_authenticate: AUTH_ERR\"},$OK]" wrong)
 eq "$(field ok <<<"$out")" false
@@ -206,11 +240,10 @@ for t in dark light; do
   done
 done
 grep -qF 'GREET_SAYS = ("Ah, you are back!", "Whoa, CAPS LOCK!", "Hmm... not you.", "Come in, come in!")' "$REPO/tools/build-lk2.py" && _ok || _no "the login's lines changed"
-case_ "the tanuki (kawa-lockmod's twin): the first key starts him, then five reactions in turn, a delete, never a delete while greetd has the password; his line: Caps, a wrong one until the next key, the right one; the way in ends with the doors open and the view walked"
+case_ "the tanuki (the login's own: the lock has none since LOCK4): the first key starts him, then five reactions in turn, a delete, never a delete while greetd has the password; his line: Caps, a wrong one until the next key, the right one; the way in ends with the doors open and the view walked"
 eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" tanuki "$REPO/configs/setup/greeter/dark")" \
   "(1, 'start') | (2, 'key0') | (3, 'key1') | (4, 'key2') | (5, 'key3') | (6, 'key4') | (7, 'key0') | (6, 'delete') | ('after', 'ready', 0, 1) | (0, 'ready') | ('cleared trying', 'ready') | ('wrong', 2) | (1, 'start') | ('a key after', 0) | ('right', 3) | ('way', 20, 130)"
 for v in 'SAM_NAMES = ("idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong")' 'SAYS_WRONG = 1.9'; do grep -qF "$v" "$REPO/configs/setup/kawa-greet" && _ok || _no "kawa-greet lacks $v"; done
-grep -qF '"idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong" };' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && grep -qF '#define SAYS_WRONG_US (1900 * 1000)' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the lock's states or its wrong line's time moved: the twins differ"
 case_ "…markscale read from the scene, as the lock reads it"
 mkdir -p "$TMP/ms"; cp -r "$REPO/configs/setup/greeter/dark" "$REPO/configs/setup/greeter/light" "$TMP/ms/"
 for t in dark light; do sed -i "/^markscale /d" "$TMP/ms/$t/greet-scene.txt"; echo "markscale 3" >>"$TMP/ms/$t/greet-scene.txt"; done
@@ -219,12 +252,14 @@ g=$REPO/configs/setup/kawa-greet
 lacks "$(cat "$g")" 'Gtk.Button(' "no keys"; lacks "$(cat "$g")" 'strftime' "no date or time"
 grep -q 'self.get_style_context().add_class("kawa")' "$g" && _ok || _no "its window not marked: gtklock.css would show the line"
 grep -q 'threading.Thread(target=self.check' "$g" && _ok || _no "the check on the screen's own thread: the flames would stop while greetd answers"
-for v in 'STEP, STEPS = 0.048, 5' '(i * 7 + 3) % 5 - 2'; do grep -qF "$v" "$g" && _ok || _no "the wrong password's motion differs from the lock's ($v)"; done
-grep -qF '#define STEP_US (48 * 1000)' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && grep -qF '#define STEPS 5' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the lock's steps moved: the twins differ"
-# the line of words: the lock's place (greet-scene.txt's rows, by the overlay), each its own line
+grep -qF 'SHAKE, SHAKE_STEP = (6, -5, 4, -3, 2, -1, 0), 0.040' "$g" && _ok || _no "the wrong password's shake is not §11's"
+grep -qF 'shake_px[] = { 6, -5, 4, -3, 2, -1, 0 };' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && grep -qF '#define SHAKE_STEP_US (40 * 1000)' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the lock's shake moved: the twins differ"
+lacks "$(cat "$g")" 'paint_with_alpha(1 if step' "the tried hearts dim (nothing fades)"
+# the line of words: its scene's rows (greet-scene.txt, by the overlay), each its own line; the lock's under its box
 grep -qF 'self.wy0, self.wy1 = map(int, kv["words"][0])' "$g" && grep -qF 'layers.connect("get-child-position", self.place_words)' "$g" \
   && grep -qF 'r.y = oy + int(n * self.scene.wy0) + (int(n * (self.scene.wy1 - self.scene.wy0 + 1)) - r.height) // 2' "$g" \
-  && grep -qF 'r->y = oy + (int)(n * S.wy0) + ((int)(n * (S.wy1 - S.wy0 + 1)) - h) / 2;' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the line of words not where the lock puts it"
+  && _ok || _no "the line of words not in its scene's rows"
+grep -qF 'r->y = oy + (BOX_Y + bh + 32) * n;' "$REPO/src/kawa-lockmod/kawa-lockmod.c" && _ok || _no "the lock's line of words not under its box (LOCK4)"
 grep -qF 'self.say("\n".join(notes))' "$g" && _ok || _no "the words not each on its own line (the lock's)"
 
 case_ "kawa-theme still notes the theme (the boot splash reads it); the login screen goes by the clock"

@@ -89,7 +89,7 @@ case_ "cheap (§11): an unroll, a roll-up, a slide and the roll only move and cu
 for fn in applyframe layerroll ghostapply lockroll ghostscroll ghostrollup; do
   lacks "$(added $fn)" 'wlr_renderer_begin_buffer_pass' "$fn composes a picture"
 done
-[[ $(grep -c '^+.*wlr_renderer_begin_buffer_pass' "$P") == 3 ]] && _ok || _no "a buffer pass other than the kanagu's, the cover's and the circle's frame"
+[[ $(grep -c '^+.*wlr_renderer_begin_buffer_pass' "$P") == 4 ]] && _ok || _no "a buffer pass other than the kanagu's, the cover's, the circle's frame and the login's picture (once, at setup)"
 grep -q '"XLIBS=xcb xcb-icccm pixman-1 glesv2"' "$REPO/lib/manifest.sh" && grep -q 'XLIBS="xcb xcb-icccm pixman-1 glesv2"' "$REPO/tools/hl-dwl.sh" && _ok || _no "glesv2"
 has "$(added animok)" 'return animations && !locked && c && c->mon && !c->isfullscreen'
 case_ "kanagu brass corners on every framed window: four scene buffers per window over its frame (never under the pointer), the art composed once per theme (kanagubuild), the brass from dwl.colors; they ride an unrolling window's foot"
@@ -262,6 +262,19 @@ grep -q '^+	washprog = 0;' "$P" && grep -q '^+	washend(m);' "$P" && _ok || _no "
 [[ $(grep -c '^+#ifdef ANIM_STEPCLOCK' "$P") == 2 ]] && _ok || _no "the stepped clock's two places, each behind ANIM_STEPCLOCK"
 grep -q 'ANIM_STEPCLOCK' "$REPO/lib/manifest.sh" "$REPO/setup.sh" "$REPO/theme.sh" && _no "the stepped clock in a real build" || _ok
 
+case_ "§11 login → desktop: the greeter's last picture (KAWA_LOGIN_PICTURE, read once and deleted, its variable not handed on) over it all from dwl's first frame, on each screen in its middle, never under the pointer; once the bar is drawn it rolls up on the lock's rod (nagare, anim_unlock_ms 600), 5 s without a bar all the same; animations off, locked or a GPU reset: gone at once"
+f=$(added loginload)
+has "$f" 'if (fscanf(f, "kawa-login %d %d", &w, &h) == 2 && fgetc(f) =='
+has "$f" 'tex = wlr_texture_from_pixels(drw, DRM_FORMAT_XRGB8888, w * 4, w, h, px);'
+has "$f" 'unlink(path);'
+has "$f" 'unsetenv("KAWA_LOGIN_PICTURE");'
+grep -q '^+#define LOGIN_HOLD_MS 5000$' "$P" && _ok || _no "no guard for a bar that never comes"
+has "$(added loginplace)" 'b->point_accepts_input = ghostinput;'
+f=$(added logingo)
+has "$f" 'if (roll && animations && !locked && m->wlr_output->enabled)'
+has "$f" 'ghostrollup(m, m->login, layers[LyrBlock], anim_unlock_ms, 1.0, 3);'
+grep -Pzq '\+	if \(!l->mapped && layer_surface->surface->mapped && !l->saver\n\+			&& layer_surface->current.exclusive_zone > 0\)\n\+		logingo\(1\);' "$P" && _ok || _no "the bar's mapping does not start it"
+grep -q '^+	loginload();' "$P" && grep -q '^+		loginplace(m);$' "$P" && grep -q '^+	logingo(0);' "$P" && _ok || _no "not loaded at setup, placed per screen, or dropped on a GPU reset"
 case_ "keypress hides the pointer, a move, press or scroll shows it; nothing draws it while hidden (S73)"
 grep -q '^+		cursorhide(group->keysyms\[0\]);' "$P" && _ok || _no "keypress hides the pointer"
 [[ $(grep -c '^+	cursorshow();\|^+		cursorshow();' "$P") == 3 ]] && _ok || _no "move, press and scroll show the pointer"
