@@ -3011,7 +3011,7 @@
  void
  startdrag(struct wl_listener *listener, void *data)
  {
-@@ -2879,38 +4624,1828 @@ tagmon(const Arg *arg)
+@@ -2879,38 +4624,1829 @@ tagmon(const Arg *arg)
  		setmon(sel, dirtomon(arg->i), 0);
  }
  
@@ -4004,7 +4004,8 @@
 +}
 +
 +/* a real scroll, w × h at x, y, f of it open: the two rods, the top one still at the
-+ * top edge and the other travelling, closed lying one on the other; and between them the mount's silk along the paper's edges. a of their opacity */
++ * top edge and the other travelling, closed lying one on the other; and between them the mount's silk along the paper's edges
++ * (from under the top rod: over it, it cut the rod's ends and the two rods were not alike, x02). a of their opacity */
 +void
 +scrollrods(Rods *d, struct wlr_scene_tree *parent, int x, int y, int w, int h, double f, double a)
 +{
@@ -4012,8 +4013,8 @@
 +	int hv = (int)lround(h * f), foot = y + MAX(hv - ROD_T, ROD_T);
 +	rodbar(d, parent, 0, 0, x, y, w, 1, a);
 +	rodbar(d, parent, 11, 0, x, foot, w, -1, a);
-+	rodpart(d, parent, 22, 1, y, x - 2, foot - y, 2, silk, a);
-+	rodpart(d, parent, 23, 1, y, x + w, foot - y, 2, silk, a);
++	rodpart(d, parent, 22, 1, y + ROD_T, x - 2, foot - y - ROD_T, 2, silk, a);
++	rodpart(d, parent, 23, 1, y + ROD_T, x + w, foot - y - ROD_T, 2, silk, a);
 +}
 +
 +/* a kept picture (a ghost's part, a layer's foot) shown only where it meets cut, moved dy down:
@@ -4859,7 +4860,7 @@
  }
  
  void
-@@ -2961,6 +6496,9 @@ void
+@@ -2961,6 +6497,9 @@ void
  unlocksession(struct wl_listener *listener, void *data)
  {
  	SessionLock *lock = wl_container_of(listener, lock, unlock);
@@ -4869,7 +4870,7 @@
  	destroylock(lock, 1);
  }
  
-@@ -2968,7 +6506,25 @@ void
+@@ -2968,7 +6507,25 @@ void
  unmaplayersurfacenotify(struct wl_listener *listener, void *data)
  {
  	LayerSurface *l = wl_container_of(listener, l, unmap);
@@ -4895,7 +4896,7 @@
  	l->mapped = 0;
  	wlr_scene_node_set_enabled(&l->scene->node, 0);
  	if (l == exclusive_focus)
-@@ -2977,6 +6533,14 @@ unmaplayersurfacenotify(struct wl_listen
+@@ -2977,6 +6534,14 @@ unmaplayersurfacenotify(struct wl_listen
  		arrangelayers(l->mon);
  	if (l->layer_surface->surface == seat->keyboard_state.focused_surface)
  		focusclient(focustop(selmon), 1);
@@ -4910,7 +4911,7 @@
  	motionnotify(0, NULL, 0, 0, 0, 0);
  }
  
-@@ -2985,12 +6549,25 @@ unmapnotify(struct wl_listener *listener
+@@ -2985,12 +6550,25 @@ unmapnotify(struct wl_listener *listener
  {
  	/* Called when the surface is unmapped, and should no longer be shown. */
  	Client *c = wl_container_of(listener, c, unmap);
@@ -4936,7 +4937,7 @@
  
  	if (client_is_unmanaged(c)) {
  		if (c == exclusive_focus) {
-@@ -3082,6 +6659,7 @@ updatemons(struct wl_listener *listener,
+@@ -3082,6 +6660,7 @@ updatemons(struct wl_listener *listener,
  
  		wlr_scene_node_set_position(&m->fullscreen_bg->node, m->m.x, m->m.y);
  		wlr_scene_rect_set_size(m->fullscreen_bg, m->m.width, m->m.height);
@@ -4944,7 +4945,7 @@
  
  		if (m->lock_surface) {
  			struct wlr_scene_tree *scene_tree = m->lock_surface->surface->data;
-@@ -3110,10 +6688,12 @@ updatemons(struct wl_listener *listener,
+@@ -3110,10 +6689,12 @@ updatemons(struct wl_listener *listener,
  	}
  
  	if (selmon && selmon->wlr_output->enabled) {
@@ -4957,7 +4958,7 @@
  		focusclient(focustop(selmon), 1);
  		if (selmon->lock_surface) {
  			client_notify_enter(selmon->lock_surface->surface,
-@@ -3168,13 +6748,70 @@ urgent(struct wl_listener *listener, voi
+@@ -3168,13 +6749,70 @@ urgent(struct wl_listener *listener, voi
  void
  view(const Arg *arg)
  {
@@ -5033,7 +5034,7 @@
  	printstatus();
  }
  
-@@ -3231,8 +6868,12 @@ xytonode(double x, double y, struct wlr_
+@@ -3231,8 +6869,12 @@ xytonode(double x, double y, struct wlr_
  					wlr_scene_buffer_from_node(node))->surface;
  	}
  
@@ -5047,7 +5048,7 @@
  }
  
  void
-@@ -3279,6 +6920,23 @@ activatex11(struct wl_listener *listener
+@@ -3279,6 +6921,23 @@ activatex11(struct wl_listener *listener
  		wlr_xwayland_surface_activate(c->surface.xwayland, 1);
  }
  
@@ -5071,7 +5072,7 @@
  void
  associatex11(struct wl_listener *listener, void *data)
  {
-@@ -3293,8 +6951,9 @@ configurex11(struct wl_listener *listene
+@@ -3293,8 +6952,9 @@ configurex11(struct wl_listener *listene
  {
  	Client *c = wl_container_of(listener, c, configure);
  	struct wlr_xwayland_surface_configure_event *event = data;
@@ -5082,7 +5083,7 @@
  		wlr_xwayland_surface_configure(c->surface.xwayland,
  				event->x, event->y, event->width, event->height);
  		return;
-@@ -3325,6 +6984,7 @@ createnotifyx11(struct wl_listener *list
+@@ -3325,6 +6985,7 @@ createnotifyx11(struct wl_listener *list
  	LISTEN(&xsurface->events.destroy, &c->destroy, destroynotify);
  	LISTEN(&xsurface->events.dissociate, &c->dissociate, dissociatex11);
  	LISTEN(&xsurface->events.request_activate, &c->activate, activatex11);

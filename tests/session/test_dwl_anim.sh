@@ -143,6 +143,9 @@ case_ "a scroll's two rods and silk edges lead every unroll and roll-up at full 
 ! grep -q 'smooth(.*/ 0\.22)' "$P" && _ok || _no "a fade term (/ 0.22) is back"
 has "$(added scrollrods)" 'rodbar(d, parent, 11, 0, x, foot, w, -1, a);'
 has "$(added rodsend)" 'wlr_scene_node_destroy(&d->rod[i]->node);'
+case_ "x02: the silk runs between the rods, never over the top rod's ends (border-check --rods: the top rod's lacquer 779..1140 against the bottom one's 777..1142, its knob 6 px against 4)"
+has "$(added scrollrods)" 'rodpart(d, parent, 22, 1, y + ROD_T, x - 2, foot - y - ROD_T, 2, silk, a);'
+has "$(added scrollrods)" 'rodpart(d, parent, 23, 1, y + ROD_T, x + w, foot - y - ROD_T, 2, silk, a);'
 case_ "the rod's shadow on the paper is every frame's (§4: dwl.colors' shadow1 then shadow2), never the ink thinned (B4 G2-01: a grey-green smudge on light paper)"
 has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, len, bordercolor[1], a);'
 has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 9, vert, from, side > 0 ? at + ROD_T + 1 : at - 2, len, bordercolor[2], a);'
