@@ -28,9 +28,10 @@ for n in "${names[@]}"; do
 done
 
 # S108.2 (the owner, 12 Nov: "we ditched that fully"): no surface draws or names Fedora's mark; the skull or nothing,
-# the OS name as text only (allowed besides the above: the regress list's history)
+# the OS name as text only (allowed besides the above: the regress list's history and the owner's own words in
+# docs/nitpicks.tsv, S207.1)
 case_ "no tracked file draws or describes the Fedora mark (S108.2)"
-refs=$(cd "$REPO" && grep -vxF tools/regress/README.md <<<"$files" | tr '\n' '\0' | xargs -0 /usr/bin/grep -lIiE -- 'fedora[ _-]?(head|logo|mark)' 2>/dev/null | head -n 5 || true)
+refs=$(cd "$REPO" && grep -vxE 'tools/regress/README\.md|docs/nitpicks\.tsv' <<<"$files" | tr '\n' '\0' | xargs -0 /usr/bin/grep -lIiE -- 'fedora[ _-]?(head|logo|mark)' 2>/dev/null | head -n 5 || true)
 [[ -z $refs ]] && _ok || _no "still there: ${refs//$'\n'/ }"
 
 # r29 d04: the torii of the old lock and boot art is gone: no file named for it, no code line (comments and the
