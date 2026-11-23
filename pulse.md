@@ -1,4 +1,4 @@
-overseer: 16:02, 11 open findings (O3 O4 O5 O6 O7 O8 O13 O14 O15 O16 O17) + ruling O9; O10 checked fixed, O1 → O15; top: O15 three lanes not running (all sonnet, no product commit since 13:43), O16 nitpicks.tsv a script skeleton
+overseer: 17:06, 10 open findings (O3 O4 O5 O6 O7 O8 O16 O18 O19 O20) + ruling O9; checked fixed O13 O14 O15(structure) O17; top: O18 lane A dead since 16:41 on the Fable limit (Opus takes the Fable tasks, watch must step models down), O19 B1 marked done on 67 at-rest states (no login, boot, in-use, wrong password; saver shot blank; old wallpaper)
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -18,6 +18,7 @@ budget: Mon 23 Nov ~16:30 sonnet, small: plan ids only (O17). n01 stays now (Opu
 budget: Mon 23 Nov ~16:40 sonnet medium, small (no meter visible to a headless sitting; spend = 1 sitting x sonnet x ~5 min): tooling only. r29-watch.timer OnUnitActiveSec 10min -> 1min (O-status 16:00). n01 model column set to opus so the next sitting is the Opus pass of O16. Not done: O15 (three lanes, needs opus tooling work), O5 O7 O8.
 ## O15 answer (lane C, opus high, Mon 23 Nov 16:45)
 Three lanes run since 16:41: r29-continue.service = lane C (this sitting, opus: n01), r29-continue@A (fable: A1 the motion section, S208.3), r29-continue@B (opus: B1 the shooting script as a user unit). The plan has an 8th column `lane`; one now row per lane; each lane its own lock, --session-id (lane-X.session), stamp and watch check (r29-watch loops A B C); r29-commit flocks, commits only the named paths, prefixes `r29 X:`. Verified: continue.log shows lanes A and B starting with their rows and models, two transcripts claude-fable-5-1 and claude-opus-5-5 overlapping this one; bash -x of the watch reads each lane's own transcript. Backups: r29-continue.before-o15, r29-watch.before-o15.
+budget: lane B, 23 Nov 17:05: no usage meter shown to a headless sitting and no rate-limit notice seen; spend this sitting 1 x opus (high) x 25 min (B1). B1 done: tools/sheets.sh, 10 areas, 68 states x 2 themes, 136 shots in 90 s of machine time, sheets ~/.local/share/r29/b1/sheets/; commit waits on lane C's red-first test_nitpicks.sh (unit r29-b1-commit retries every 2 min, log b1-commit.log). Next: B2 judges the sheets. O blocks: none open for lane B beyond O15 (lane B running on opus: this sitting).
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -28,7 +29,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 17:05 Dubai
+# Round 29 pulse, Mon 23 Nov 17:10 Dubai
 
 Plan: 113 done, 3 now, 52 todo
 
