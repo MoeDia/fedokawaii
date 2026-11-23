@@ -45,6 +45,7 @@ eq "$(kawa-git --list | sed "s|^$HOME|~|" | tr '\n' ' ')" "~/dojo/new ~/dojo/gro
 case_ "the picker: a §7 screen — the branch icon, repositories, a row each with its branch — Enter opens lazygit in the one chosen"
 echo "$HOME/dojo/new" >"$TMP/fzf.pick"
 out=$(run); eq "$(cat "$TMP/lazygit.pwd" 2>/dev/null)" "$HOME/dojo/new"
+[[ $out == *$'\e[6 q'* ]] && _ok || _no "the caret not a thin bar: foot's block stands on the ghost's first letter (design-system's search line)"
 args=$(cat "$TMP/fzf.args.1")
 heading_ok "$(hdr list)" 76
 lacks "$args" "enter open"; lacks "$args" "esc close"; lacks "$args" "--footer" "nothing obvious on its last line (§7)"

@@ -1096,6 +1096,7 @@ def find():
     assert any("--busy" in c for c in calls("kawa-prowlarr")), "Prowlarr woken at the tab"
     s = w.screen
     assert s.modes.intersection({25}), "a caret on the line"
+    eq(s.shape, 6, "the caret a thin bar before the ghost's first letter, never foot's block over it (design-system)")
     for c in "debian":
         w.keys(c)
     w.keys("\r")
@@ -1354,6 +1355,7 @@ def terminal_restored():
             w.pump(0.05)
         for mode in (1003, 1006, 1004, 2004, 1049):
             assert mode not in w.screen.modes, f"{how}: mode {mode} left on"
+        eq(w.screen.shape, 0, f"{how}: the terminal's own cursor back")
         _, status = os.waitpid(w.pid, 0)
         eq(status, 0, f"{how}: ends clean")
 

@@ -65,13 +65,15 @@ class Term:
         new[6][termios.VMIN], new[6][termios.VTIME] = 1, 0
         termios.tcsetattr(self.fd_in, termios.TCSANOW, new)
         os.set_blocking(self.fd_in, False)
-        self.raw(b"\x1b[?1049h\x1b[?25l\x1b[2J\x1b[?1003h\x1b[?1006h\x1b[?1004h\x1b[?2004h")
+        # (the caret a thin bar: on the search line it stands before the ghost's first letter, never as foot's
+        # block over it — design-system's search line)
+        self.raw(b"\x1b[?1049h\x1b[?25l\x1b[6 q\x1b[2J\x1b[?1003h\x1b[?1006h\x1b[?1004h\x1b[?2004h")
         self.measure()
         self.shown.clear()
 
     def leave(self):
         try:
-            self.raw(b"\x1b[?2004l\x1b[?1004l\x1b[?1006l\x1b[?1003l\x1b[0m\x1b[?25h\x1b[?1049l")
+            self.raw(b"\x1b[?2004l\x1b[?1004l\x1b[?1006l\x1b[?1003l\x1b[0m\x1b[0 q\x1b[?25h\x1b[?1049l")
         except OSError:
             pass                                   # (the window is gone: nothing to put back)
         if self.saved is not None:

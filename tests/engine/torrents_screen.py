@@ -28,6 +28,7 @@ class Screen:
         self.fg = self.bg = None
         self.y = self.x = 0
         self.modes = set()
+        self.shape = 0                             # the cursor's shape (CSI Ps SP q): 0 the terminal's own, 6 a bar
         self.buf = b""
         self.overflow = False
         self.resizing = False
@@ -97,6 +98,8 @@ class Screen:
             if 0 <= self.y < self.rows:
                 for x in range(self.x, self.cols):
                     self.cells[self.y][x] = (" ", None, None)
+        elif final == b"q" and m.group(3) == b" ":
+            self.shape = int(params or 0)
         elif final == b"J":
             self.cells = [[(" ", None, None) for _ in range(self.cols)] for _ in range(self.rows)]
         elif final in (b"h", b"l") and lead == b"?":
