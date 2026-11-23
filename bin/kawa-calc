@@ -56,7 +56,10 @@ answer() {
     [[ $l == "  $SENT" ]] && break
     [[ -z $out && $l == "  "?* ]] && out=${l#  }
   done
-  [[ $out == @(error|warning)* || $out == "$e" ]] && return 0
+  # (no answer: an error, a warning, or the sum said again — "1 / 0" for 1/0, "2x" in qalc's italic marks: the same
+  # letters once its spaces and marks are gone; B4 G1-02)
+  out=$(printf '%s' "$out" | sed 's/\x1b\[[0-9;]*m//g')
+  [[ $out == @(error|warning)* || ${out//[[:space:]]/} == "${e//[[:space:]]/}" ]] && return 0
   # (an amount of money: to the cent — "EUR 8.92", not "EUR 8.916629514"; under one, as qalc
   # has it: a fraction of a bitcoin)
   if [[ $out =~ ^([A-Z]{3}\ |[\$€£¥])(-?[0-9]+\.[0-9]+)$ ]] && [[ ${BASH_REMATCH[2]#-} != 0.* ]]; then

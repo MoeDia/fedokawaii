@@ -80,11 +80,19 @@ case_ "an answer's figures: all of them while the row holds them (2^64's twenty)
 eq "$(pc 'for a in ("18446744073709551616", "152.4 cm", "AED 440.70", "0xFF", "2/3", "1000000000000000000000000000000000 g", "-2037035976334486086268445688409378161051468393665936250636140449354381299763336706183397376", "0.00000000003333333333"): print(kp.figures(a))')" \
   "$(printf '%s\n' 18446744073709551616 '152.4 cm' 'AED 440.70' 0xFF 2/3 '1E33 g' -2.037035976E90 3.333333333E-11)"
 has "$(cat "$REPO/bin/kawa-panel")" '"-s", "exp off"]'
+case_ "B4 G1-02/G3-01: a sum qalc cannot work out is no answer — it says the sum again (\"1 / 0\" for 1/0, \"2x\" in its italic marks): the launcher shows no row, the calculator \"none\" in faint, Enter copies nothing; kawa-calc --answer exits 1"
+eq "$(pc 'for q, a in (("1/0", "1 / 0"), ("2x", "2\x1b[3mx\x1b[23m"), ("0/0", "0 / 0"), ("2+2", "4"), ("5 ft to cm", "152.4 cm"), ("log(0)", "-infinity")): print(kp.no_answer(q, a))')" \
+  "$(printf '%s\n' True True True False False False)"
+eq "$(pc 'typed("1/0"); m = p.state; m.none = "1/0"; m.pending = None; p.answered(m); print([m[5:] for m in p.marks if m[0] == "answer"]); p.key("Return"); print([c for c in u.calls if c.startswith("quiet")], kp.Calc.done[:1])')" \
+  "$(printf '%s\n' "[('', None, True)]" "[] []")"
+eq "$(pc 'typed("1/"); m = p.state; m.none = "1/0"; p.answered(m); print([m[7] for m in p.marks if m[0] == "answer"])')" "[False]" "none only for what is typed now"
+has "$(sed -n '/    def calc_line(stream, res):/,/    def calc_end/p' "$REPO/bin/kawa-panel")" 'not no_answer(e, a)' "the panel's qalc: the same test"
+rc 1 kawa-calc --answer 1/0; rc 1 kawa-calc --answer 2x; eq "$(kawa-calc --answer 6*7)" 42
 case_ "opens clean: no cursor on a row, what it can do in faint until there is a sum; the heading the calculator's icon (§13: no kanji)"
 eq "$(pc 'print(p.focus, [h[:2] for h in p.heads], [m[4] for m in p.marks if m[0] == "hint"][:2], [m[3] for m in p.marks if m[0] == "hint"][:2])')" "None [('calc', 'calculator')] ['15% of 2400', '120 usd to aed'] ['equals', 'convert']"
 case_ "Enter: the answer copied without a notice (the panel says it), kept below, the line clean, the panel still there"
 eq "$(pc 'typed("6*7"); ans("6*7", "42"); p.key("Return"); print(u.calls[-1], p.visible, repr(p.state.query), [(i.name, i.value) for i in p.items], [m[5:] for m in p.marks if m[0] == "answer"], p.focus)')" \
-  "quiet 42 True '' [('6*7', '42')] [('42', '42')] None"
+  "quiet 42 True '' [('6*7', '42')] [('42', '42', False)] None"
 case_ "Enter before its answer came: asked at once, done when it comes — never the earlier answer"
 eq "$(pc 'typed("5 ft"); ans("5 ft", "1.524 m"); u.calc = lambda m: setattr(m, "pending", m.query); typed(" to cm"); p.key("Return"); print(u.calls[-1]); ans("5 ft to cm", "152.4 cm"); print(u.calls[-1], [(i.name, i.value) for i in p.items][0])')" \
   "$(printf '%s\n' 'now 5 ft to cm' "quiet 152.4 cm ('5 ft to cm', '152.4 cm')")"
@@ -132,6 +140,12 @@ eq "$(lp 'typed("math"); print([i.name for i in p.items])')" "['calculator']" "f
 eq "$(lp 'typed("htop -d 5"); print([i.key for i in p.items]); p.key("Return"); print(u.calls[-1], p.visible)')" "$(printf '%s\n' '[]' 'command htop -d 5 False')"
 lacks "$(cat "$REPO/bin/kawa-menu")" "fuzzel" "kawa-menu --launcher asks the panel, nothing else"
 has "$(cat "$REPO/bin/kawa-menu")" "toggle launcher"
+case_ "B4 G1-01: the launcher hangs by its top, so the line you type on never moves as the list shrinks: its window anchored when what is open is the launcher (an open launcher is mode \"menu\", what \"launcher\": the anchor read the mode and never held)"
+eq "$(lp 'print(p.mode, p.what)')" "menu launcher"
+src=$(sed -n '/    def make_window():/,/        area.set_size_request/p' "$REPO/bin/kawa-panel")
+has "$src" 'if panel.what == "launcher":'; lacks "$src" 'panel.mode == "launcher"'
+eq "$(lp 'print(len(p.items), p.size[1] == kp.launch_h(len(p.items)), kp.launch_h(kp.LAUNCH_ROWS))')" "2 True 277" "hung where its eight rows are centred: the frame 277 tall, its window 281 (y 400 to 680 on 1080, as dwl centred it, the odd row under it)"
+has "$src" 'full = launch_h(LAUNCH_ROWS) + 2 * SHADOW_B'; has "$src" '(mon.get_geometry().height - full + 1) // 2'
 case_ "misuse is 2"
 rc 2 kawa-calc --frob
 case_ "without qalc: said, exit 1"

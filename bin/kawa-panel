@@ -1440,6 +1440,7 @@ class Launcher(Menu):
         Menu.__init__(self, [], prompt="")
         self.apps = apps
         self.calc = None                     # (the typed text, its answer)
+        self.none = None                     # (the typed text qalc has no answer to)
         self.pending = None                  # (the typed text asked as a sum, its answer not come yet)
         self.found = []
         self.refind()
@@ -1464,6 +1465,11 @@ class Launcher(Menu):
         if self.calc[0] == self.query or self.pending == self.query:
             return self.calc[1]
         return None
+
+
+def launch_h(rows):
+    """The launcher's frame showing ROWS entries, its height: the inset, its rule, a group's air, the rows, the foot."""
+    return FAM_TOP + FAM_H + 1 + FAM_GROUP + rows * ROW - (ROW - FAM_H) + FAM_FOOT
 
 
 def layout_launcher(m):
@@ -1512,7 +1518,7 @@ class Calc(Launcher):
     def __init__(self):
         Menu.__init__(self, [], prompt="")
         self.apps, self.found = [], []
-        self.calc = self.pending = None
+        self.calc = self.pending = self.none = None
         self.copied = None                   # (what Enter just copied, until the next key: said beside it)
         self.enter = None                    # (Enter pressed before its answer came: done when it comes)
 
@@ -1542,6 +1548,16 @@ def figures(a):
     return f"{m[1]}{head.rstrip('0').rstrip('.')}E{power.lstrip('+')}{m[3]}"
 
 
+QALC_MARKS = re.compile(r"\x1b\[[0-9;]*m")    # (qalc's italic for a variable, "color 0" or not)
+
+
+def no_answer(asked, said):
+    """Whether qalc's line is no answer: an error or a warning, or the sum said again — "1 / 0" for 1/0, "2x" in its italic
+    marks: the same letters and digits once its spaces and marks are gone (B4 G1-02: the launcher offered "1 / 0" to copy)."""
+    said = QALC_MARKS.sub("", said or "")
+    return not said or said.startswith(("error", "warning")) or re.sub(r"\s", "", said) == re.sub(r"\s", "", asked)
+
+
 def layout_calc(m):
     x0, w = BORDER + PAD, INNER
     y = x0
@@ -1549,7 +1565,8 @@ def layout_calc(m):
     y += HEAD_H
     marks = [("input", x0, y, w, KEY_H, "", m.query, "a sum, a percentage, a conversion")]
     y += KEY_H + GAP
-    marks.append(("answer", x0, y, w, CALC_ANSWER_H, m.answer_now() or (m.copied or ""), m.copied))
+    ans = m.answer_now() or (m.copied or "")
+    marks.append(("answer", x0, y, w, CALC_ANSWER_H, ans, m.copied, not ans and bool(m.query) and m.none == m.query))
     y += CALC_ANSWER_H + GAP
     items = []
     for k, (typed, answer) in enumerate(Calc.done):
@@ -2765,13 +2782,14 @@ def main(argv):
         side, margin, out_x = panel.place
         if side == "centre":                     # (the screen's own middle: not the area the bar leaves — 13 px lower)
             GtkLayerShell.set_exclusive_zone(win, -1)
-            if panel.mode == "launcher":         # (S141: as tall as what it finds — hung by its top where its eight
-                # rows would be centred, so the line you type on never moves as the list shrinks)
+            if panel.what == "launcher":         # (S141: as tall as what it finds — hung by its top where its eight
+                # rows would be centred, so the line you type on never moves as the list shrinks; an open launcher
+                # is mode "menu": its what says it, B4 G1-01)
                 disp = Gdk.Display.get_default()
                 mon = disp.get_primary_monitor() or disp.get_monitor(0)
-                full = 2 * (BORDER + PAD) + KEY_H + GAP + LAUNCH_ROWS * ROW + 4
+                full = launch_h(LAUNCH_ROWS) + 2 * SHADOW_B   # (its window: the shadow's rows above the frame and under it)
                 GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
-                GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, max(0, (mon.get_geometry().height - full) // 2))
+                GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, max(0, (mon.get_geometry().height - full + 1) // 2))
         if side == "middle":                     # (the top alone: centred on its output)
             GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
             GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 8)
@@ -3075,7 +3093,9 @@ def main(argv):
         (m, q), a = qc["busy"], qc["ans"]
         qc["busy"] = None
         e = sum_of(q)
-        good = a and not a.startswith(("error", "warning")) and a != e
+        a = QALC_MARKS.sub("", a or "")
+        good = not no_answer(e, a)
+        m.none = None if good else q
         if qc["copy"] == q:
             qc["copy"] = None
             if good:
@@ -3493,10 +3513,13 @@ def main(argv):
         lay.set_text(s, -1)
         return lay
 
-    def calc_answer(cr, x, y, w, h, ans, copied):
+    def calc_answer(cr, x, y, w, h, ans, copied, none=False):
         """The calculator's answer, at twice the size: its figures strong, what is not a figure (a unit, a currency) small and
-        muted on their baseline; nothing yet, a faint 0. At its right what Enter does, or that it was done. Too long for its room:
-        all of it small, then its end goes (never an "…")."""
+        muted on their baseline; nothing yet, a faint 0; a sum with no answer (1/0), "none" small in faint (§5 absent). At its
+        right what Enter does, or that it was done. Too long for its room: all of it small, then its end goes (never an "…")."""
+        if none:
+            text(cr, x, y + 30 - baseline(cr), ABSENT[0], "faint")
+            return
         room = w
         if ans:
             hint = "copied" if copied else "copy"
