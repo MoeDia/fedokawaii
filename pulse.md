@@ -72,7 +72,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 21:55 Dubai
+# Round 29 pulse, Mon 23 Nov 22:00 Dubai
 
 Plan: 133 done, 4 now, 1 running, 52 todo
 
@@ -243,6 +243,8 @@ Plan: 133 done, 4 now, 1 running, 52 todo
 ## Last commits
 
 ```
+712270b1 Mon 21:59 r29 C: O36 plan: x01-x04 to lane A after A10 (every audit fail routed, the bar's 13 first, then the Guide's 8 figures; O8's six in x04; 'after the release' gone); a04-a16 re-scoped to the rows still open (empty, not proven, O37's dodged passes, thin N/A: counts by that filter in each row); n04 n05 to lane B after B4
+426857c5 Mon 21:57 r29 D: n09 done: nitpicks.tsv browser, jellyfin, torrents, files, games: 50 of 84 open rows closed, each with its proof in the row (~/.local/share/r29/proof/n09: 26 test files green in a HEAD worktree; Firefox asked over Marionette on a fresh profile under the real policy; Jellyfin's API and its own transcode log, h264_vaapi on the RX 9060 XT; live firewall, xdg-mime, ps; B1 sheets at 1:1; the launcher sheet both themes). Fixes on the way: 89919de8, ae528243. 34 handed on by owner in plan n09's note (A: Proton Pass's onboarding tab on a fresh profile, Helium in the tree; B: Firefox in the light theme and the sheets; with him: DRM video, real calls, his TV; VM: reboot, a prefix's registry; release: the feature list). n10 now. Ledger r29-note-n09
 2efb50f9 Mon 21:52 r29 B: B3 done; B4 now (Fable judges every sheet)
 b870c0a3 Mon 21:51 r29 B: B3: F24 and F12 on the row, ledger r29-note-B3e
 ae528243 Mon 21:51 r29 D: n09 S204.2b: Jellyfin's second launcher line shows whole: "how to name files" (his words), found under "jellyfin" by its Keywords; it was "Jellyfin: how to name files", 27 letters in a row of 26, shown as "jellyfin: how to". Test first: tests/static/test_launcher_names.sh (every shipped launcher Name fits kawa-panel's LAUNCH_W letters; the Jellyfin line's words) 2/2 red, now 4/0; test_launcher 285/0. Guide line 1402 follows. Live: ~/.local/share/applications/jellyfin-names.desktop placed as theme.sh renders it; sheets launcher both themes before/after ~/.local/share/r29/proof/n09/launcher-jellyfin-before-after.png
@@ -256,8 +258,6 @@ d60d0d47 Mon 21:31 r29 A: A10 (O35) slice 1: Helium out of the checks, the theme
 289f90f9 Mon 21:10 r29 A: O33b: his desk and panel had ended with lane A's unit (KillMode=control-group) at 21:03:47; both back in scopes of their own (grim 1x: 2 024 096 px 241 235 215); handover rule: his session's processes never from a sitting's shell; A9 still gated on his login
 f3f73550 Mon 21:07 r29 C: sec1 S196.3 the short security check: tools/seccheck.sh (sudo; one page, a line each pass/fix/round/his: sockets against net-allow.list, the firewall, a stranger's scan with --scan, enabled units by origin, files others may write, setuid/setgid against the rpm database, SELinux and our denials, sudo/polkit rules, secrets.sh, Firefox's own word on its policy via tools/ffpolicies.py, the tree and ks.cfg). Fixed, tests first: Jellyfin sees nothing of the home but ~/media read-only (jellyfin.service.d ProtectHome=tmpfs + BindReadOnlyPaths=-~/media, systemd.exec of systemd 262; verify holds it after finalize); 7359/udp Jellyfin's discovery a LAN door; DisablePocket out (Firefox 160 has no handler: inert). Live: Jellyfin's namespace lists /home/dia -> media only, read-only, /health 200; page ~/.local/share/r29/sec1/page-4.txt. Clean worktree of HEAD + these: static 34/34, test_jellyfin 17/0 (was 12/5), test_browser 51/0 (was 51/1), test_net 223/0, test_verify 205/0, test_setup 242/0
 36489e65 Mon 21:00 r29 A: A8 done (plan, ledger r29-note-A8); A9 now (gated on his login)
-ba4a2a81 Mon 20:58 r29 A: A8 (O33.2): the rest of the cross-session kill class: kawa-night's gammastep, kawa-idle's away/dark, kawa-timer's ring select this session's processes only (pgrep/pkill --env XDG_RUNTIME_DIR=…, procps-ng 4.0.6: one variable, exact value; checked: two variables match either one). Test first: test_state's new case (a fake gammastep here and one of another runtime folder, real pgrep/pkill) failed on the old code (the other one ended); test_state 78/0, test_quick 370/0, test_autostart 88/0, test_timer 85/0, test_saver 91/0, test_bar 234/0
-6dc4ae04 Mon 20:54 r29 A: A7 done, O33 done (plan: A3's note, A7, A8 now, A9; ledger r29-note-O33, r29-note-A7)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
