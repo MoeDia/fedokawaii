@@ -2407,3 +2407,22 @@ Owner, Mon 23 Nov 13:39: "if I didn't mention something, does it mean you would 
    - leftovers of a retired design.
 3. **Every finding fixed**, with before and after shots, in the order: broken, ugly, inconsistent, polish. Three tries then the simplest working form (S197.2).
 4. **One contact sheet per area** on the review page and in p01's report, so he can see that everything was looked at. Only then the ultrareview.
+
+## S204
+Owner, Mon 23 Nov 13:43: "I want a fully coherent design system, fully consistent, minimal and super effective; don't miss a single thing… what happened regarding Jellyfin, how would showing me how to format file names work… and I want a super quick way to get the Jellyfin server's info, to enter it and connect other devices. Use more tokens for the design visual assessment only: work in parallel to get lots of screenshots quickly, but be smart with tokens."
+
+1. **S203 with parallel lanes and a budget split:**
+   - **Shooting is PC work:** scripts in several units at once take every surface and state in both themes (thousands of shots are fine), crop and tile them into contact sheets per area. No model reads single shots.
+   - **Judging:** Opus judges the contact sheets, two or three lanes at once on different areas, each from one sheet at a time with the rules and the rejected list of S203.2, writing findings as one line each with the shot's name. A finding it is unsure of gets a close crop, not a full shot.
+   - **Fixing:** Sonnet fixes, Opus re-judges the after-sheet.
+   - **The design system written down:** `docs/design-system.md` becomes the one page every surface follows: tokens (colours, the faces and their one size, the 8 px grid, the frame, the motion). Every finding is fixed by bringing the surface to that page, never by a local exception. Nothing is skipped: the sheets prove coverage.
+2. **The naming guide where he will look:**
+   - `~/media/README.txt` and the guide's chapter (as now), the subtitles included;
+   - in Jellyfin's launcher entry a second line, "how to name files", that opens the README;
+   - an empty `~/media/films/_example (2019)/` is not created (Jellyfin would list it).
+3. **Connecting a device, one key:** "jellyfin" in quick settings' "more" page (and `kawa-jellyfin --connect` in a terminal) shows a small window in the family with:
+   - this PC's LAN address and port (`http://192.168.x.y:8096`) and a copy action;
+   - a QR code of that address for the phone (drawn in our pixels, in ink on the ground);
+   - the server name.
+   
+   Also turn on Jellyfin's **Quick Connect** (read its docs page that day): a new TV or phone shows a six-character code, he types it in this window (or the web UI) and the device is signed in without a password. Test it with the API in the VM.
