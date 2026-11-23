@@ -48,7 +48,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 17:55 Dubai
+# Round 29 pulse, Mon 23 Nov 18:00 Dubai
 
 Plan: 115 done, 3 now, 55 todo
 
@@ -199,6 +199,8 @@ Plan: 115 done, 3 now, 55 todo
 ## Last commits
 
 ```
+3746d7f7 Mon 17:59 r29 C: t08 red tests green (O7): git stand-in reads -c/-C in either order and lists files (test_toolkit_move 52/0, was 36/16); umu stand-in makes its runtime (test_setup_wait 72/0, was 70/2); asobi popup 40x7, odd height, its third row was cut off at 40x6 (test_term_float 116/0; shots ~/.local/share/r29/t08-asobi, both themes); verify: timeout 20 on firefox --version, Firefox cases good/broken/no uBlock/hangs/themed launcher entry, xdg-mime and dnf stand-ins on Firefox (test_verify 205/0); installer area 31/32 + test_report 129/0 alone
+72295adb Mon 17:55 r29 B: B1: sheets.sh +8 states (config-down, power-up, files-choose-down, git-down, nvim-insert, chess-moves, torrents find-empty/down-up); row note
 ab962840 Mon 17:47 r29 B: B1: sheets.sh +15 states (hover/selection/empty/error of menus, launcher, quick, apps, system); row note
 69e7944e Mon 17:42 r29 A: A2 dwl motion rebuilt to design-system §11 (S206.4): the dissolve, mosaic, springs, bounce, wave and cell grid gone; unroll/roll-up on de with the frame or rods as the edge, slides and the workspace strip on de, the lock roll and the circle on nagare, the frame clock; only scene nodes moved and cut. Headless proof: anim-check all held, lock 713/720 597/600 ms, test_dwl_anim 187/0
 83a92ef2 Mon 17:38 r29 B: B1: sheets.sh +3 states (downloads with files, Firefox on a page, lesson exercise); row note
@@ -212,8 +214,6 @@ d15eae89 Mon 16:33 r29: n01 model opus (O16)
 51be93bf Mon 16:09 r29: O14 lessons' browse stand-in drives Firefox (Marionette), test_lessons_course 5/0
 a5dac673 Mon 15:53 r29: plan id sec1 (x01 was twice), O3 answered
 d8d8d03d Mon 15:43 r29: n01 nitpicks.tsv words for 19 more rows from steer block openings
-067fbf08 Mon 15:33 r29: n01 nitpicks.tsv owner's words from steer.md quotes (115 of 208 rows)
-56bbc911 Mon 15:27 r29: l00 plan rows for S203-S209 (O3), n01 nitpicks.tsv skeleton and its test (O4)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
