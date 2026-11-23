@@ -7,6 +7,7 @@ sheets (shoot all, judge, fix, re-judge, per area) -> C nitpicks.tsv, then the a
 every sitting (answers.md, read by the pulse). PROTECTED units, never stopped: r29-overseer (timer and service), r29-continue.
 Tooling done (23 Nov): r29-watch waits 45 min and counts the transcript's growth; overseer timer OnCalendar hourly, the watch
 restarts it if overseer.beat is older than 90 min; r29-commit's trailer is CLAUDE.md's; the pulse prints overseer.md and answers.md.
+The owner's nitpicks (S207.1): `docs/nitpicks.tsv`, one row per steer block, closed only by proof (row n01).
 Still to do (row l00): r29-continue picking the model by lane; the plan rows of O3; docs/nitpicks.tsv (O4).
 
 (History, the S174 round:)
