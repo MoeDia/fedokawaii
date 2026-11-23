@@ -18,7 +18,7 @@ trap 'rm -rf "$C"' EXIT
 tar -C "$T/.." --exclude=./.git -cf - . | tar -C "$C" -xf - || { echo "could not copy the project to $C" >&2; exit 1; }
 find "$C" -type f ! -perm -u+x -exec sh -c 'for f; do [ "$(head -c2 "$f")" = "#!" ] && chmod +x "$f"; done; true' _ {} +
 T=$C/tests
-files=() failed=() n=0 since=$(date +%s)
+files=() failed=() skipped=() n=0 since=$(date +%s)
 for f in "$T"/*/test_*.sh; do
   [[ -e $f ]] || continue
   [[ -n ${1:-} && $f != "$T/$1/"* ]] && continue
@@ -30,6 +30,12 @@ for f in "${files[@]}"; do
   out=$(cd "$T" && timeout 900 bash "$f" 2>&1 </dev/null); r=$?   # (a stub that reads stdin never waits on a terminal)
   printf '%s\n' "$out" | tail -n 40
   ((r == 0)) || failed+=("${f#"$T"/}")
+  # (a file that ran no case, 0 passed and 0 failed or only its "skipped" line, is said so with its
+  # reason, never counted among the passed: O48, a Lua test with no lua here read as green)
+  b=$(basename "$f" .sh); sum=$(grep -E "^$b: [0-9]+ passed, [0-9]+ failed" <<<"$out" | tail -n 1)
+  if ((r == 0)) && [[ $sum == "$b: 0 passed, 0 failed"* || ( -z $sum && $out == *"$b: skipped"* ) ]]; then
+    why=$(grep -o 'skipped.*' <<<"$out" | head -n 1); skipped+=("${f#"$T"/} (${why:-no reason given})")
+  fi
 done
 # (a program a test crashed — a real one run in a fake machine — leaves its core dump in this
 # machine's journal: the run fails, so none is ever left again)
@@ -39,8 +45,12 @@ if command -v coredumpctl >/dev/null; then
 fi
 echo
 [[ -z $cores ]] || printf '✘ programs crashed in the tests (their core dumps):\n%s\n' "$cores"
+((${#skipped[@]})) && printf '– %d of %d test files ran no case: %s\n' "${#skipped[@]}" "$n" "${skipped[*]}"
 if ((${#failed[@]})); then
   printf '✘ %d of %d test files failed: %s\n' "${#failed[@]}" "$n" "${failed[*]}"; exit 1
 fi
 [[ -z $cores ]] || exit 1
+if ((${#skipped[@]})); then
+  printf '✔ %d test files passed, %d skipped\n' "$((n - ${#skipped[@]}))" "${#skipped[@]}"; exit 0
+fi
 printf '✔ all %d test files passed\n' "$n"

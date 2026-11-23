@@ -21,6 +21,16 @@ printf '#!/bin/bash\necho "  ✘ a case — why"\nexit 1\n' >"$C/tests/b/test_ba
 out=$(bash "$C/tests/run.sh" 2>&1); eq "$?" 1; has "$out" "✘ 1 of 3 test files failed: b/test_bad.sh"; has "$out" "a case — why"
 rm "$C/tests/b/test_bad.sh"
 
+case_ "a file that ran no case is named skipped with its reason, never counted passed (O48: test_lua_lessons 0/0 read as green)"
+printf '#!/bin/bash\necho "test_none: 0 passed, 0 failed — skipped: no lua here"\n' >"$C/tests/a/test_none.sh"
+printf '#!/bin/bash\necho "test_gone: skipped (no podman)"\n' >"$C/tests/b/test_gone.sh"
+out=$(bash "$C/tests/run.sh" 2>&1); eq "$?" 0 "$out"
+has "$out" "– 2 of 4 test files ran no case: a/test_none.sh (skipped: no lua here) b/test_gone.sh (skipped (no podman))"
+has "$out" "✔ 2 test files passed, 2 skipped"; lacks "$out" "all 4 test files passed"
+printf '#!/bin/bash\necho "test_none: 3 passed, 0 failed"\n' >"$C/tests/a/test_none.sh"; rm "$C/tests/b/test_gone.sh"
+out=$(bash "$C/tests/run.sh" 2>&1); eq "$?" 0 "$out"; has "$out" "all 3 test files passed"; lacks "$out" "ran no case"
+rm "$C/tests/a/test_none.sh"
+
 case_ "an area with no test is no pass"
 out=$(bash "$C/tests/run.sh" nosuch 2>&1); eq "$?" 1; has "$out" "no tests found"
 
