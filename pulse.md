@@ -40,6 +40,8 @@ budget: lane B, 23 Nov 19:4x: no meter in a headless sitting; no Sonnet/Opus lim
 budget: lane B, 23 Nov 20:0x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 98->106 (all drew), B1 stays now.
 budget: lane B, 23 Nov 18:1x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: sheets.sh fixed for the solid-ground default, ROWS 106->109 (all drew), B1 stays now.
 budget: lane B, 23 Nov 18:3x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 109->117 (all drew), B1 stays now.
+budget: lane C sitting end 18:1x: n01 done (1511 rows, checked), t08 done (4 red files green), O15/O18 tooling, k5 soak running to 02:10; next lane C row C1 (sonnet).
+budget: lane A, Mon 23 Nov 18:17: 1 sitting x opus x ~35 min (A3 S206.1 solid ground, done and applied live); Fable: limit at 16:41 (O18); Opus: no limit notice in this sitting; O blocks: none open for lane A beyond O18/O20 (answered by this line).
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -50,7 +52,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 18:15 Dubai
+# Round 29 pulse, Mon 23 Nov 18:20 Dubai
 
 Plan: 118 done, 3 now, 1 running, 51 todo
 
@@ -205,6 +207,7 @@ Plan: 118 done, 3 now, 1 running, 51 todo
 ## Last commits
 
 ```
+570a9008 Mon 18:15 r29 C: plan n01 t08 done, k5 running (soak until 02:10), C1 now; ledger
 8901e782 Mon 18:13 r29 B: B1: sheets.sh +8 states (list selections up/bottom, calendar prev, workspace fetch, typing errors); row note
 275a73d4 Mon 18:12 r29 C: k5 tools/soak.sh, the 8-hour soak and monkey (S207.4, O8): the kit's desktop driven by a seeded monkey, each process's memory and open files a minute, a verdict (dwl alive, no core, no growth over 5 MB/h); tried 4 min (59 moves) and 1 min; the 8 h run started 18:08 as r29-soak
 88fd797d Mon 18:10 r29 A: A3 S206.1 solid ground: one colour per theme, DESK in build-themes (dark 100e0d, light f1ebd7, his numbers) -> C_DESK; the wallpaper's default is the desk (Super+W's first row 'solid colour'), the lock's and saver's ground solid (build-lock4), the login's canvas solid with the device's shadow a step under it (build-lk2: S85.3 vignette/grain/fibres gone); the weave stays in the pack (kanji-night/day); design-system §1 the desk, §8, lock, saver; test_wallpaper 353/0, saver 91/0, lock 194/0, theme 139/0
@@ -219,7 +222,6 @@ f3f941a3 Mon 17:27 r29 A: A1 design-system §11 motion rewritten for S206.4: one
 8dbecd96 Mon 17:25 r29 C: B2: the B1 sheets judged (Opus): 29 findings, one line each with the shot, .claude/notes/r29-b2-findings.md; B1 reopened for O19
 9e81e3cb Mon 17:23 r29 C: n01 docs/nitpicks.tsv one row per request (1510 rows from S1-S209, read block by block by six Opus readers; 313 replaced by a later steer; words verbatim), test_nitpicks 10 cases (O16)
 a64f1e36 Mon 17:21 r29 B: B1: tools/sheets.sh, every surface and state in both themes, one contact sheet per area (S203, S204)
-817662f6 Mon 16:41 r29 C: three lanes at once (O15): plan column 8 lane, A1 and B1 now; handover
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
