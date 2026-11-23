@@ -49,7 +49,7 @@ has "$(added rolledheight)" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * KANAG
 has "$(added drawnheight)" 'return lo + (int)lround((h - lo) * unrollopen(c));'
 has "$(added unrollopen)" 'return c->rollfrom + (1.0 - c->rollfrom) * de(c->animp);'
 f=$(added applyframe)
-has "$f" 'int w = c->geom.width, h = drawnheight(c), o = c->bw ? 1 : 0, j, dx = 0, dy = 0;'
+has "$f" 'int w = c->geom.width, h = drawnheight(c), o = c->bw ? 1 : 0, j, dx = 0, dy = 0, dw = 0, dh = 0;'
 has "$f" 'framelayout(w, h, o, r);'
 has "$f" 'if (c->anim == AnimUnroll && ispopup(c))   /* (a popup is a scroll: its rods) */'
 has "$f" 'scrollrods(&c->rods, c->scene, 0, 0, w, c->geom.height, unrollopen(c), 1.0);'
@@ -116,8 +116,12 @@ grep -q 'tagleaving(\*pc)' "$P" && _ok || _no "a window sliding away is not unde
 
 case_ "tiled windows making room slide (de, anim_slide_ms) from where they are drawn to their places, starting with the event (whole pixels)"
 f=$(added applyframe)
-has "$f" 'dx = (int)lround(c->slidex * (1.0 - de(c->animp)));'
-has "$f" 'dy = (int)lround(c->slidey * (1.0 - de(c->animp)));'
+has "$f" 'slidenow(c, &dx, &dy, &dw, &dh);'
+has "$(added slidenow)" 'double k = 1.0 - de(c->animp);'
+has "$(added slidenow)" '*dw = (int)lround((c->slidex + c->slidew) * k) - *dx;'
+has "$(added slidenow)" '*dh = (int)lround((c->slidey + c->slideh) * k) - *dy;'
+has "$(cat "$P")" 'c->anim == AnimSlide ? MAX(c->geom.width, c->geom.width + c->slidew) : c->geom.width,'
+has "$(cat "$P")" 'c->slidew = from.width - c->geom.width, c->slideh = from.height - c->geom.height;'
 has "$(added animlen)" 'return c->anim == AnimUnroll ? anim_open_ms : c->anim == AnimSlide ? anim_slide_ms : anim_tag_ms;'
 case_ "layer surfaces by namespace (config.h layeranims): menus, dialogs and notices unroll (de, 180) and roll up (140), a menu mounted; the saver out 600 (the lock's roll); the level display and anything else at once (config.def.h the same table)"
 for c in "$(cat "$CH")" "$(sed -n '/^+++ b\/config.def.h/,/^--- /p' "$P" | sed 's/^+//')"; do
