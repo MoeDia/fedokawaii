@@ -26,7 +26,6 @@ The source: docs/lessons, its format and the record's in lib/lessons.py, both in
 record), learn.at (where you stopped), learn.screen (the room's part you were in), learn.place (Super+U's row), reviews (every answer of the review).
 Exit 0 · 1 the lessons cannot be read (said) · 2 misuse."""
 import fcntl
-import math
 import os
 import re
 import select
@@ -67,7 +66,7 @@ TODAY_ROWS = 7      # the room's today at most: frame, head, gap, name, two line
 PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
          "progress": "p", "badges": "b", "map": "m", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
 ASIDES = ("review", "map", "about", "badges", "progress")   # the room's parts drawn as a page of rows
-UNROLL = 0.30       # a lesson opening, seconds (§11: a scroll, 300)
+UNROLL = 0.18       # a lesson opening, seconds (§11: the unroll, 180 on de)
 PRESS = 0.09        # a tour page's keys held down, seconds: 13 frames at 144 Hz, then up (§11: a press)
 
 # the inks: foot's palette past the sixteen (screen.sh), so a theme switch reaches every open page
@@ -1539,17 +1538,15 @@ class App:
             head += [(" ", ""), ("─" * red, ACCENT), ("─" * (room - red), EDGE2), (" ", ""), (place, MUTED)]
         if rows > 1:
             lines[1] = margin + ansi(head)
-        # opening (§11: a scroll unrolling, on a spring: from rest, flowing, settling): the rows come
-        # from the top, the rod going down before them, gone for the last 30 % as dwl's fades
+        # opening (§11: the unroll, on de, 1 - (1 - p)³: 11 % of the way at the first refresh, settling
+        # softly): whole rows come from the top, the rod going down before them until the page is whole
         shown = view
-        rod = False
         if self.unroll:
             t = (time.monotonic() - self.unroll) / UNROLL
             if t >= 1:
                 self.unroll = 0
             else:
-                shown = int(view * (1 - math.exp(-7 * t) * (1 + 7 * t)))
-                rod = t < 0.7
+                shown = round(view * (1 - (1 - t) ** 3))
         for k in range(shown):
             at = self.ptop + k
             r = 3 + k
@@ -1557,7 +1554,7 @@ class App:
                 lines[r] = margin + ansi(self.lines[at].runs)
         if shown < view:
             self.figs_drawn = []
-            if rod and 3 + shown < rows:
+            if 3 + shown < rows:
                 lines[3 + shown] = margin + ansi([("▂" * w, LACQUER)])
             self.show(lines, None, False, "\x1b[?25l")
             return
