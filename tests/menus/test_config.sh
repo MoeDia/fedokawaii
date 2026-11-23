@@ -63,7 +63,7 @@ title() { fz_arg title "${1:-}"; }
 # ── the menu, and the copy's state in its title ──────────────────────────────────────
 case_ "no working copy yet: every part in five, each under its icon, sized to its content, the title says it is made on first use"
 setup; answer esc; rc 0 config_
-eq "$(fz_rows | grep '^row' | cut -f3 | tr '\n' ',')" "colours,bar,bar look,icons,notifications,menus, launcher,transparency,keys,terminal,shell,files,drives,autostart,settings,packages,yours alone,what changed,history,apply,update fedokawaii,learn,"
+eq "$(fz_rows | grep '^row' | cut -f3 | tr '\n' ',')" "colours,bar,bar look,icons,notices,menus, launcher,transparency,keys,terminal,shell,files,drives,autostart,settings,packages,yours alone,what changed,history,apply,update fedokawaii,learn,"
 eq "$(fz_rows | grep '^part' | cut -f2,3 | tr '\t\n' ' ,')" "$ICON_THEME look,$ICON_KEYBOARD use,$ICON_SEC_SYSTEM system,$ICON_BRANCH history,$ICON_BOOK help," "the headings: an icon, the name"
 eq "$(fz_rows | grep -vc -e '^part	' -e '^row	')" 0 "nothing but parts and rows (the panel spaces its parts)"
 eq "$(fz_rows | grep '^row' | awk -F'\t' 'NF != 4' )" "" "every row: its icon, its name, its note"
@@ -122,7 +122,7 @@ setup; copy_made; answer "pick keys"; config_
 called '^footclient -T change · keys -D .* -- nvim -O -- src/dwl/config.h configs/home/.config/fedokawaii/keybinds.txt$'
 case_ "every part opens its own files in the copy"
 for p in "bar:waybar/config.jsonc" "bar look:waybar/style.css" "colours:tools/build-themes.py" "shell:fedokawaii.sh" \
-         "notifications:mako/config" "files:yazi-pick/keymap.toml" "drives:drives.yazi/main.lua" "autostart:dwl/autostart.sh" \
+         "notices:mako/config" "files:yazi-pick/keymap.toml" "drives:drives.yazi/main.lua" "autostart:dwl/autostart.sh" \
          "icons:art/icons.txt" "packages:PACKAGES.md" "settings:-- fedokawaii.conf"; do
   setup; copy_made; answer "pick ${p%%:*}"; config_; called "^footclient -T change · ${p%%:*} .*${p#*:}"
 done

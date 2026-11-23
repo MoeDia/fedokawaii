@@ -178,7 +178,7 @@ row colours   "$ICON_THEME"     colours        "the dark and light palettes"
 row bar       "$ICON_WINDOW"    bar            "what it shows"
 row barlook   "$ICON_CODE"      'bar look'     "sizes, spacing (CSS)"
 row icons     "$ICON_PICTURE"   icons          "the pixel icons (text grids)"
-row notify    "$ICON_BELL"      notifications  "look, how long they stay"
+row notify    "$ICON_BELL"      notices        "look, how long they stay"
 row launcher  "$ICON_CHEVRON_RIGHT" 'menus, launcher' "their grid and doing (kawa-panel)"
 row glass     "$ICON_TERMINAL"  transparency   "foot's see-through ground: $(kawa-glass)"
 heading_row "$ICON_KEYBOARD" use
@@ -187,7 +187,7 @@ row terminal  "$ICON_TERMINAL"  terminal       "font, size, keys"
 row shell     "$ICON_PROMPT"    shell          "prompt, aliases"
 row files     "$ICON_FOLDER"    files          "yazi's panes, colours, keys"
 row drives    "$ICON_DRIVE"     drives         "notices, eject, password"
-row autostart "$ICON_HOURGLASS" autostart      "programs, idle and lock times"
+row autostart "$ICON_HOURGLASS" autostart      "apps, idle and lock times"
 heading_row "$ICON_SEC_SYSTEM" system
 row settings  "$ICON_SLIDERS"   settings       "keyboard, city, refresh rate"
 row packages  "$ICON_ARCHIVE"   packages       "what is installed"
@@ -216,7 +216,7 @@ case ${acts[i]} in
   launcher)  part "menus, launcher" "at your next login (the panel starts again)" - bin/kawa-panel ;;
   glass)     kawa-glass toggle && notify-send -a desktop -- "$ICON_TERMINAL  transparency $(kawa-glass)" \
                "every terminal, at once" 2>/dev/null ;;
-  notify)    part notifications "at once" - $H/.config/mako/config ;;
+  notify)    part notices "at once" - $H/.config/mako/config ;;
   files)     part files "the next time yazi starts" - $H/.config/yazi/init.lua $H/.config/yazi/theme.toml \
                $H/.config/yazi/keymap.toml $H/.config/fedokawaii/yazi-pick/keymap.toml ;;
   drives)    part drives "kawa-drives at once; udiskie's file at your next login; M when yazi next starts" - \
