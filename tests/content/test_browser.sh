@@ -64,4 +64,12 @@ if [[ -r $oj ]] && command -v unzip >/dev/null; then
   done
 else _ok; fi
 
+case_ "tracking protection is Firefox's own Strict (S119.2): its category, not a hand-picked set it calls custom (n09: social trackers were let through)"
+p=$(python3 -c 'import json, sys; print(json.dumps(json.load(open(sys.argv[1]))["policies"]["EnableTrackingProtection"], sort_keys=True))' "$REPO/configs/system/etc/firefox/policies/policies.json")
+eq "$p" '{"Category": "strict", "Locked": false}'
+if [[ -r $oj ]] && command -v unzip >/dev/null; then
+  unzip -p "$oj" modules/policies/policies-schema.json 2>/dev/null | python3 -c 'import json, sys; sys.exit("Category" not in json.load(sys.stdin)["properties"]["EnableTrackingProtection"]["properties"])' \
+    && _ok || _no "the installed Firefox has no Category in EnableTrackingProtection"
+else _ok; fi
+
 done_

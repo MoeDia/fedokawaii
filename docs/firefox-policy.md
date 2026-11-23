@@ -16,7 +16,7 @@ Proton Pass 1.43.1 (`78272b6fa58f4a1abaac99321d503a20@proton.me`), each pinned b
 | DontCheckDefaultBrowser | the desktop sets it (mimeapps.list) | nothing |
 | GenerativeAI off | no AI panels | nothing |
 | OfferToSaveLogins, PasswordManagerEnabled off | Proton Pass is the one password tool | no built-in saved logins |
-| EnableTrackingProtection (strict set), HttpsOnlyMode | blocks trackers and fingerprinting; https only | a few http-only sites ask first |
+| EnableTrackingProtection Category strict, HttpsOnlyMode | Firefox's own Strict: social, cross-site and cryptomining trackers, fingerprinters, email trackers, third-party cookies kept per site; https only (the Category key: the installed Firefox 160's own policies-schema.json and Policies.sys.mjs in omni.ja, read 23 Nov 2026; the old hand-picked set was "custom" to Firefox and let social trackers through) | an embedded login or video now and then: the shield in the address bar turns it off for that site; a few http-only sites ask first |
 | EncryptedMediaExtensions on | Widevine (Firefox fetches it itself) for protected video | — |
 | NetworkPrediction, CaptivePortal off | no DNS prefetch of links you did not click, no connectivity pings to Mozilla | a captive-portal login page is not announced: open any http page |
 | DisableFormHistory, AutofillCreditCard/Address off, DisableMasterPasswordCreation | nothing typed into forms is kept by the browser; Proton Pass is the one store | no form autofill |

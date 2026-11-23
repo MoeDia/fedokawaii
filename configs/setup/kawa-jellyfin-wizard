@@ -45,5 +45,15 @@ j -H "$H" "$B/System/Configuration" | python3 -c '
 import sys,json
 c=json.load(sys.stdin);c["QuickConnectAvailable"]=True
 print(json.dumps(c))' | j -X POST -H "$H" "$B/System/Configuration" -d @- >/dev/null
+# subtitles in English when a film has them (S192.3b): his user's preference, in Jellyfin's own three-letter
+# code (GET /Localization/Cultures: English is "eng"; read on Jellyfin 12.4, 2026-11-23)
+j -H "$H" "$B/Users/$uid" | python3 -c '
+import sys,json
+c=json.load(sys.stdin)["Configuration"];c["SubtitleLanguagePreference"]="eng"
+print(json.dumps(c))' | j -X POST -H "$H" "$B/Users/Configuration?userId=$uid" -d @- >/dev/null
+# Anime (S191.1b): TMDb as Films and Series, aired order, Season folders as ~/media/README.txt names them.
+# Jellyfin's docs recommend no anime provider or order (jellyfin.org/docs/general/server/metadata/ names
+# AniDB as a catalogue plugin, /server/plugins/ lists Anilist, Anidb, Anisearch, Kitsu; /server/media/shows/
+# says nothing of anime; read 2026-11-23): a plugin would be one more download and one more updater
 # DLNA off (no plugin in 12.x by default; nothing to do), LAN-only stays in the firewall
 echo "jellyfin wizard: done"
