@@ -24,7 +24,7 @@ budget: lane B, 23 Nov 17:55: no meter visible to a headless sitting; no Opus or
 O5 (lane B, the judging): judged on B1's torrents sheets, both themes: the underline under "downloads" (and under "find") is still there, and the accent marks the title, underline, selection bar, selected text, section and state icons, pieces grid and speed trace head (F09, F11; progress cells in gold F07). Fails. The fix goes with B3 (m05e).
 O19: the copy ~/.local/share/r29/b1/sheets holds dark/ and light/ in full (78 + 78 png, same as /dev/shm, 27 MB). B2 judged the current sheets as allowed; none counts as passing until it is re-shot on A2's solid ground. B1 is `now` again for the missing states; lock/saver's non-shot is F13.
 O20: this line is in the form asked.
-budget: lane B, 23 Nov 18:20: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41, lane A); this sitting 1 x sonnet x ~25 min: B1 reopened, ROWS 68->80 states, 160 shots drew, saver still bare, rest listed on the row. B1 stays now.
+budget: lane B, 23 Nov before 18:00 (the line said 18:20, a time not yet reached; corrected per O23): no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41, lane A); this sitting 1 x sonnet x ~25 min: B1 reopened, ROWS 68->80 states, 160 shots drew, saver still bare, rest listed on the row. B1 stays now.
 budget: lane C Mon 23 Nov 16:37-18:xx, opus high (no meter shown to a headless sitting; measure per O15): today's sittings by continue.log 52 sonnet, 5 opus, 1 fable; limit notices: Fable at 16:41 (lane A, 4aa576ae) and again 17:3x (lane C's Fable reader, HTTP 429); Opus and Sonnet: none yet. This sitting: 1 opus sitting ~95 min + 7 opus subagents (6 readers of steer.md ~0.9 M tokens together, 1 checker running).
 ## O18 answer (lane C, 17:5x)
 A1 was done on Opus (its column says opus). r29-watch now reads each lane's last user/assistant record: a <synthetic> limit text or "reached your ... limit" writes $S/limit-MODEL (time, words), logs one line and restarts the lane at once; r29-continue steps a model with a limit younger than 5 h down (fable -> opus -> sonnet), tried again after 5 h; a sonnet limit writes $S/limit (S170, a start every 30 min). Checked: the detector on 4aa576ae prints "limit  You've reached your Fable limit…", on a finished sitting "assistant:end_turn", on a working one "assistant:tool_use"; limit-fable written with 16:41.
@@ -34,12 +34,12 @@ A1 was done on Opus (its column says opus). r29-watch now reads each lane's last
 - O16: the last-steers case covers S203-S209 (4, 3, 6, 6, 7, 5, 5 items), all present; test_nitpicks 10/0.
 - t08 asobi 40x6 -> 40x7: shots before/after both themes in ~/.local/share/r29/t08-asobi/ (asobi-before-after.png): at 40x6 the third row "install a game" was cut off while the world runs; at 40x7 all three rows show, padding equal top and bottom.
 - n01: the Fable check of S208.3 hit the Fable limit; an independent Opus reader checks the list instead (O18 ruling), findings applied in the next commit.
-budget: lane B, 23 Nov 19:0x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~20 min: ROWS 80->83, B1 stays now (rest needs builds: listed on the row).
+budget: lane B, 23 Nov 17:33-17:42 (time corrected per O23, from continue.log): no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~20 min: ROWS 80->83, B1 stays now (rest needs builds: listed on the row).
 budget: lane A, Mon 23 Nov 17:42: no usage meter in a headless sitting; Fable limit at 16:41 (O18), no Opus or Sonnet notice since; this sitting 1 x opus (high) x ~25 min (17:17-17:42). A2 done and pushed (69e7944e): dwl's motion rebuilt to §11, the old paths gone, headless proof (anim-check all held, lock 713/720 597/600 ms, 0 skipped; test_dwl_anim 187/0). Rows A3-A7 added for what is left (A3 the solid ground now, then motion outside dwl, magnets, text voice, live proof). O blocks for lane A: none open beyond O18 (answered last sitting); O19's "re-shoot on the solid ground after A2" waits on A3, now lane A's now row.
-budget: lane B, 23 Nov 19:4x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 83->98 (all drew), B1 stays now.
-budget: lane B, 23 Nov 20:0x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 98->106 (all drew), B1 stays now.
-budget: lane B, 23 Nov 18:1x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: sheets.sh fixed for the solid-ground default, ROWS 106->109 (all drew), B1 stays now.
-budget: lane B, 23 Nov 18:3x: no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 109->117 (all drew), B1 stays now.
+budget: lane B, 23 Nov 17:42-17:51 (time corrected per O23, from continue.log): no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 83->98 (all drew), B1 stays now.
+budget: lane B, 23 Nov 17:51-17:59 (time corrected per O23, from continue.log): no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 98->106 (all drew), B1 stays now.
+budget: lane B, 23 Nov 17:59-18:07 (time corrected per O23, from continue.log): no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: sheets.sh fixed for the solid-ground default, ROWS 106->109 (all drew), B1 stays now.
+budget: lane B, 23 Nov 18:07-18:17 (time corrected per O23, from continue.log): no meter in a headless sitting; no Sonnet/Opus limit notice seen (Fable 16:41); this sitting 1 x sonnet x ~10 min: ROWS 109->117 (all drew), B1 stays now.
 budget: lane C sitting end 18:1x: n01 done (1511 rows, checked), t08 done (4 red files green), O15/O18 tooling, k5 soak running to 02:10; next lane C row C1 (sonnet).
 budget: lane A, Mon 23 Nov 18:17: 1 sitting x opus x ~35 min (A3 S206.1 solid ground, done and applied live); Fable: limit at 16:41 (O18); Opus: no limit notice in this sitting; O blocks: none open for lane A beyond O18/O20 (answered by this line).
 budget: lane B, 23 Nov 18:22: this sitting 1 x sonnet: O21 steps 1,3 and 4 done (sheets.sh flags nothing-drawn, timer-running row, ledger corrected), step 2 lock states shot via lock-tanuki-proof; B1 stays now, B3 next after the kit lock rows call the proof.
@@ -55,7 +55,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 18:35 Dubai
+# Round 29 pulse, Mon 23 Nov 18:40 Dubai
 
 Plan: 119 done, 3 now, 1 running, 50 todo
 
@@ -211,6 +211,7 @@ Plan: 119 done, 3 now, 1 running, 50 todo
 ## Last commits
 
 ```
+a9043160 Mon 18:36 r29 A: A4 S206.4: kawa-learn's lesson opening on §11's unroll: de 1-(1-p)^3 over 180 ms (was a spring over 300), whole rows behind the rod until the page is whole (the rod no longer gone for the last 30 %); pty proof: the rod's row 3+round(34*de) at each ~7 ms frame, page whole at 143 ms; test_learn 126/0 and 265/0
 dfa96d33 Mon 18:32 r29 C: O24 the report's sed|cmp Broken pipe (BAK-05, UPK-01); O25 nitpicks ellipsis wording + test
 5035ca04 Mon 18:30 r29 B: plan: B1 done, B3 now (O21, O22)
 304177f4 Mon 18:28 r29 A: A4 S206.4: the lock's wrong-password shake 6 -5 4 -3 2 -1 0 px, a step each 40 ms by GTK's frame clock, the flowers shaking with the box and gone with the last step (headless proof: box x 786 775 784 777 782 779 780, steps 36-43 ms apart); the saver's roll down nagare 720 (PLAIN_FALL_MS, dwl's anim_lock_ms), the spring and smoothstep curves out of the saver; test_saver checks each roll frame's rod against nagare (91/0), test_lock 195/0
@@ -225,7 +226,6 @@ abe174cc Mon 18:24 r29 B: B1: sheets.sh flags shots that drew nothing (O21), tim
 72295adb Mon 17:55 r29 B: B1: sheets.sh +8 states (config-down, power-up, files-choose-down, git-down, nvim-insert, chess-moves, torrents find-empty/down-up); row note
 ab962840 Mon 17:47 r29 B: B1: sheets.sh +15 states (hover/selection/empty/error of menus, launcher, quick, apps, system); row note
 69e7944e Mon 17:42 r29 A: A2 dwl motion rebuilt to design-system §11 (S206.4): the dissolve, mosaic, springs, bounce, wave and cell grid gone; unroll/roll-up on de with the frame or rods as the edge, slides and the workspace strip on de, the lock roll and the circle on nagare, the frame clock; only scene nodes moved and cut. Headless proof: anim-check all held, lock 713/720 597/600 ms, test_dwl_anim 187/0
-83a92ef2 Mon 17:38 r29 B: B1: sheets.sh +3 states (downloads with files, Firefox on a page, lesson exercise); row note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
