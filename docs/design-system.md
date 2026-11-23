@@ -739,8 +739,8 @@ reference, stays in the repository and has no PDF.
 ## 11. Motion
 
 One family, new for S206 (the owner, 23 Nov 2026: "all animations fresh, brand new, nothing at all from the old ones,
-smooth, complementing each other"), written before it is built (plan row A2 rebuilds dwl, kawa-lockmod and the
-greeter to it; until A2 is verified the running desktop still shows the motions this section replaced). Calm, Japanese,
+smooth, complementing each other"), built to it in dwl, kawa-lockmod and the greeter (plan rows A2 and A4, proven
+headless on the real GPU; installed 23 Nov 20:43, on his screen from the first login after that, plan row A7). Calm, Japanese,
 whole pixels, nothing fades. Five moves, each meaning one thing:
 
 - **the unroll**: something opened (a menu, a panel, a notice, a dialog, a window); **its roll-up**, the same

@@ -48,7 +48,8 @@ dark, idle, `tools/perf.sh` and `tools/perf-load.sh`). Each budget says why.
 | Launcher, Super+U, quick settings, lock, greeter, learning TUI: press → glass (cold and warm) | PC idle (glass), VM (cold) | menus p50 8.4 · p95 25 ms | warm p95 ≤ 4 refreshes (28 ms); cold ≤ 300 ms | p95 over 4 refreshes is a visible hitch |
 | Helium first start / later start | VM, throw-away profile | not measured | cold ≤ 1.5 s, warm ≤ 0.6 s | a browser is the heaviest thing he opens |
 | Frames: bar, lock animations, learning TUI pixel art (S63) | PC idle, headless gles2 | 0 dropped (1 970 streak frames idle, 10 305 under load) | 0 dropped, interval p99 ≤ 1.01 refresh | one dropped frame at 144 Hz is visible to him |
-| Frame build in dwl | every frame run | p99 ≤ 422 µs | p99 ≤ 1 ms | leaves the GPU 6 of 6.94 ms |
+| Frame build in dwl | every frame run; S206 motion (23 Nov 2026): headless gles2 on the PC's GPU, 20 runs of `tools/anim-check.sh` on the installed dwl | p99 377 µs (p50 241, p95 324, max 788; 6 223 frames) | p99 ≤ 1 ms | leaves the GPU 6 of 6.94 ms |
+| Motion (design-system §11): unroll 180, roll-up 140, slide 180, workspace 260, circle 640 ms | headless gles2 on the PC's GPU (its frame 6.1–6.3 ms: no vblank), 20 runs of `tools/anim-check.sh` + `tools/framestat.py --anim --strict`, 23 Nov 2026 | 20 of 20 held: every move paced to config.h ± 0, no step skipped, strict exit 0 × 20; on HDMI-A-1: from his first login on the 23 Nov 20:43 build | a step every refresh, its length as config.h | one skipped step at 144 Hz is visible to him |
 | Typing: key → glass | PC idle | p50 18.6 · p95 24 ms | p95 ≤ 4 refreshes | typing must not lag the hand |
 | Super+U update time, its rollback time | VM | not measured | rollback ≤ the update's time | a rollback is the rescue |
 | Disk after install; growth after a week of logs | VM | not measured | journal ≤ 200 MiB a week (journald caps) | a full disk breaks everything quietly |
