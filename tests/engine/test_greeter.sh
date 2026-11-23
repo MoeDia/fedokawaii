@@ -48,6 +48,8 @@ if mode == "leave":                            # its last picture for dwl: the w
     quit_ = []
     kg.Gtk = types.SimpleNamespace(main_quit=lambda: quit_.append(1))
     print(w.leave(), quit_); sys.exit(0)
+if mode == "last":
+    print(kg.LAST); sys.exit(0)
 if mode == "theme":
     print(kg.theme()); sys.exit(0)
 if mode == "guard":                            # the wake guard and the empty Enter, step by step
@@ -160,7 +162,7 @@ SECRET='{"type":"auth_message","auth_message_type":"secret","auth_message":"Pass
 OK='{"type":"success"}'
 
 case_ "the right password: a session for you (no name to type), then the desktop starts"
-out=$(drive "[$SECRET,$OK,$OK]" 'r1ght pass')
+out=$(KG_LAST=$TMP/none/last.raw drive "[$SECRET,$OK,$OK]" 'r1ght pass')   # (not the host's /run/kawa-login: an installed PC has it)
 eq "$(field ok <<<"$out")" true
 eq "$(field asked <<<"$out")" '[{"type": "create_session", "username": "kawau"}, {"type": "post_auth_message_response", "response": "r1ght pass"}, {"type": "start_session", "cmd": ["/usr/local/bin/start-dwl"], "env": []}]'
 eq "$(field said <<<"$out")" '[]'
@@ -187,6 +189,8 @@ has "$(field asked <<<"$out")" '"env": []}'
 eq "$(KG_LAST=$TMP/none/last.raw python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" leave 2>/dev/null)" "False [1]"
 has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'd /run/kawa-login 2770 greetd $(id -gn "$TARGET_USER") -' "setup's folder at every boot (tmpfiles.d)"
 has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'install -d -m 2770 -o greetd -g "$TARGET_GID" /run/kawa-login' "setup's folder now"
+eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" last)" /run/kawa-login/last.raw   # the greeter's own path: setup's folder
+has "$(grep -F 'KAWA_LOGIN_PICTURE' "$REPO/src/dwl/dwl.patch")" 'getenv("KAWA_LOGIN_PICTURE")' "dwl reads the file the variable names"
 
 case_ "a wrong password: the session cancelled (the next try starts afresh), said in the desktop's words"
 out=$(drive "[$SECRET,{\"type\":\"error\",\"error_type\":\"auth_error\",\"description\":\"pam_authenticate: AUTH_ERR\"},$OK]" wrong)

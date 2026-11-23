@@ -4342,7 +4342,7 @@
 +
 +/* ── login → desktop (docs/design-system.md §11) ─────────────────────────────────────────────
 + * kawa-greet's last picture, the file KAWA_LOGIN_PICTURE names (greetd hands the session that variable;
-+ * /tmp/kawa-login/last.raw, setup.sh's folder, deleted once read: "kawa-login W H\n", then W × H pixels
++ * /run/kawa-login/last.raw, setup.sh's folder, deleted once read: "kawa-login W H\n", then W × H pixels
 + * XRGB8888, cairo's RGB24), lies over everything from dwl's first
 + * frame, so the desktop is never seen being built; once the bar is drawn (a layer keeping a zone of its
 + * own mapped) it rolls up off the desktop on the lock's rod (lockroll: nagare, anim_unlock_ms), the bar
