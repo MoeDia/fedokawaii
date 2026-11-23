@@ -2426,3 +2426,30 @@ Owner, Mon 23 Nov 13:43: "I want a fully coherent design system, fully consisten
    - the server name.
    
    Also turn on Jellyfin's **Quick Connect** (read its docs page that day): a new TV or phone shows a six-character code, he types it in this window (or the web UI) and the device is signed in without a password. Test it with the API in the VM.
+
+## S205
+Owner, Mon 23 Nov 13:48: "when we are done, as a final step, move the clean and fully polished repo and code to a brand new repo and rename this project from fedokawaii to FK1.0; think about each line of code and each file you decide to put into the new repo, and the new fresh ISO as well."
+
+This changes the end of the plan: after the ultrareview and the security check, and before the release (r01), add these steps. The release, the ISO and his PC's update are FK1.0's.
+
+1. **The name.**
+   - The product is **FK1.0** (shown as "FK 1.0" where a title reads better).
+   - Its short name in code, paths, units and commands is `fk`: `fedokawaii` becomes `fk`, `kawa-*` commands stay as they are (they are the desktop's own words, not the project's name) unless one only exists to say "fedokawaii".
+   - The version is `1.0`; the ISO is `FK-1.0.iso`.
+   - Every user-facing string, the boot menu, the splash, fetch and the guide's title follow.
+2. **Nothing of his breaks on the rename.** His paths move with a one-time migration in the update, and it is idempotent:
+   - `~/.config/fedokawaii/` becomes `~/.config/fk/`, `secrets.sh` included, kept at 600;
+   - `~/.local/share/fedokawaii/` and the other state and cache folders move the same way;
+   - the old paths are removed only after the new ones verify.
+   
+   Read every place that reads `secrets.sh` and change it in the same commit. His standing rule (keys only in that file) now names `~/.config/fk/secrets.sh`. A test runs the migration twice on a copy of a real home.
+3. **The new repository, curated file by file.**
+   - **The list:** build `docs/MANIFEST-FK1.0.md`, one line per file kept, saying why (what in the product, the build, the tests or the docs uses it). The manifest names no file that nothing uses.
+   - **Left out:** the round's tooling, `.claude/notes`, the plans, ledgers, inbox and steering, design mock-ups and films, research notes, the retired designs' art and code, compatibility shims for things he no longer runs, test fixtures nothing runs, and generated files that the build makes.
+   - **Each file read once more:** dead branches, stale comments and old names go.
+   - **Fresh history:** one first commit, "FK 1.0", with his own name as the author and the Co-Authored-By line. The tree is built in a new folder from the manifest, tests green from that folder alone, then the ISO built from it twice, byte-identical.
+4. **Creating it on GitHub is his account.** If `gh auth status` on his PC shows him signed in as MoeDia, create the private repository `MoeDia/FK1.0` and push. Otherwise put the one command for him on the pulse's first line and wait for that step only.
+   - The old repository is not deleted: it stays as the archive. Write its last commit in the new README's "History" line.
+   - The deploy key and the steering move with it only if he says so. Until then they stay on the old repository.
+5. **His PC** is updated from FK1.0's release, the Super+U way with the undo path. Then the old round's tooling is removed (r03).
+6. The feature list (S153) and p01's report are written for FK1.0.
