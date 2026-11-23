@@ -1172,10 +1172,14 @@ has "$f" 'if side == "middle":'; has "$f" 'GtkLayerShell.set_anchor(win, GtkLaye
 has "$f" 'if side in ("left", "middle") and out_x is not None:' "(the clicked output)"
 lacks "$(cat "$REPO/bin/kawa-panel")" "MARGIN" "no place of its own per panel"
 has "$(cat "$REPO/bin/kawa-panel")" 'GtkLayerShell.set_margin(win, edge, margin)'
-case_ "a menu from the bar's middle has a column of air before its frame, as wide as the shadow's: the window is (1 + box + 1, box + 2), so dwl, centring it, centres the frame to the pixel; any other place has none"
-eq "$(py 'fresh(); u.at = (880, 0, 1920); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); print(p.place, p.ox, p.size, p.win, p.win == (p.ox + p.size[0] + kp.SHADOW_R, p.size[1] + kp.SHADOW_B))')" \
-  "('middle', 0, 0) 1 (194, 82) (196, 84) True"
-eq "$(py 'fresh(); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); print(p.place, p.ox, p.win)')" "('middle', 0, None) 1 (196, 84)" "by a key: dwl's output"
+case_ "a menu from the bar's middle (B4 G2-05, B2 F29): no air before its frame — dwl hangs the rods on the window's edge, and a column of air there showed the desk between rod and hairline; the window is (box + 1, box + 2) as anywhere, and its frame centred to the pixel by its left margin, (the output's width − the box's + 1) // 2 (dwl's own rounding)"
+eq "$(py 'fresh(); u.at = (880, 0, 1920); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); print(p.place, p.ox, p.size, p.win, p.win == (p.size[0] + kp.SHADOW_R, p.size[1] + kp.SHADOW_B))')" \
+  "('middle', 0, 0) 0 (194, 82) (195, 84) True"
+eq "$(py 'fresh(); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); print(p.place, p.ox, p.win)')" "('middle', 0, None) 0 (195, 84)" "by a key: dwl's output"
+eq "$(py 'print(kp.middle_left(1920, 194), kp.middle_left(1920, 195), kp.middle_left(2560, 362))')" "863 863 1099" "the frame's middle on the output's: the clock's (923 to 996: 959.5)"
+f=$(sed -n '/side, margin, out_x = panel.place/,/area.set_size_request/p' "$REPO/bin/kawa-panel")
+has "$f" 'GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.LEFT, True)'
+has "$(sed -n '/        def redraw(self, \*items):/,/            a.queue_draw()/p' "$REPO/bin/kawa-panel")" 'hang_middle(view["win"])' "a resize (a timer started) keeps it centred"
 eq "$(py 'fresh(); p.request("menu kawa-drives", kp.Menu(["a", "b"], drop=True), lambda rc, t: 0); print(p.place, p.ox, p.win); p.request("menu kawa-power", kp.Menu(["a", "b"]), lambda rc, t: 0); print(p.place, p.ox, p.win)')" \
   "$(printf '%s\n' "('right', 7, None) 0 (195, 84)" "('centre', 0, None) 0 (195, 86)")" "a dropdown from the right: the box and the shadow, no air before; a menu in the middle of the screen: two rows above it, as its shadow's under it — the frame centred to the pixel"
 eq "$(py 'fresh(); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); p.close("chosen"); p.request("sound"); print(p.ox, p.win == (p.size[0] + 1, p.size[1] + 2))')" "0 True" "the next panel opens without it"

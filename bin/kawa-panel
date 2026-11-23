@@ -666,6 +666,13 @@ def where(click, w):
     return "right", EDGE - SHADOW_R, None      # (its right hairline EDGE px in; its shadow past it)
 
 
+def middle_left(out_w, w):
+    """A menu from the bar's middle: its left margin on its output, so its frame's middle is the output's (the clock's),
+    rounded as dwl centres a window (B4 G2-05: centring the window instead needed a column of air before the frame, and
+    dwl's rods, hung on the window's edge, left that column showing the desk)."""
+    return (out_w - w + 1) // 2
+
+
 def menu_place(drop, click, w, middle=False):
     """A menu's: dropped from the bar (--drop) as a panel is — under the click, or 8 px from
     the right edge —, from the bar's middle (--middle: the date's, whether a click or a key
@@ -1848,8 +1855,8 @@ class Panel:
 
     def at_place(self):
         """The frame's air in the window for where it hangs: so dwl, centring the window, centres the frame
-        to the pixel (a middle one: a column before it; in the middle of the screen: two rows above it too)."""
-        self.ox = SHADOW_R if self.place[0] == "middle" else 0
+        to the pixel (in the middle of the screen: two rows above it; a middle one hangs by its left margin, middle_left)."""
+        self.ox = 0
         self.oy = SHADOW_B if self.place[0] == "centre" else 0
         self.fit_win()
 
@@ -2790,8 +2797,9 @@ def main(argv):
                 full = launch_h(LAUNCH_ROWS) + 2 * SHADOW_B   # (its window: the shadow's rows above the frame and under it)
                 GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
                 GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, max(0, (mon.get_geometry().height - full + 1) // 2))
-        if side == "middle":                     # (the top alone: centred on its output)
+        if side == "middle":                     # (its top and its left: the frame's middle on its output's, middle_left)
             GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.TOP, True)
+            GtkLayerShell.set_anchor(win, GtkLayerShell.Edge.LEFT, True)
             GtkLayerShell.set_margin(win, GtkLayerShell.Edge.TOP, 8)
         elif side != "centre":
             edge = GtkLayerShell.Edge.LEFT if side == "left" else GtkLayerShell.Edge.RIGHT
@@ -2806,7 +2814,20 @@ def main(argv):
                     GtkLayerShell.set_monitor(win, disp.get_monitor(i))
         area.set_size_request(*panel.win)
         view["win"], view["area"], view["size"] = win, area, panel.win
+        hang_middle(win)
         return win
+
+    def hang_middle(win):
+        """A menu from the bar's middle: its left margin for the frame it has now (a timer started widens it)."""
+        if panel.place[0] != "middle":
+            return
+        disp = Gdk.Display.get_default()
+        out_x, mon = panel.place[2], None
+        for i in range(disp.get_n_monitors()):
+            if out_x is not None and disp.get_monitor(i).get_geometry().x == out_x:
+                mon = disp.get_monitor(i)
+        mon = mon or disp.get_primary_monitor() or disp.get_monitor(0)
+        GtkLayerShell.set_margin(win, GtkLayerShell.Edge.LEFT, middle_left(mon.get_geometry().width, panel.size[0]))
 
     drawing = []            # (the drawing ready: the pads can be measured)
 
@@ -2825,6 +2846,7 @@ def main(argv):
                 a.set_size_request(*panel.win)
                 if view["win"]:
                     view["win"].resize(*panel.win)    # (a page in place may be narrower: shrinks too)
+                    hang_middle(view["win"])
             a.queue_draw()
 
         def show(self):
