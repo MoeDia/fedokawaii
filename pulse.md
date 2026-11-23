@@ -46,6 +46,7 @@ budget: lane B, 23 Nov 18:22: this sitting 1 x sonnet: O21 steps 1,3 and 4 done 
 budget: lane B, 23 Nov 18:27: 1 x sonnet, short: B1 closed (O21/O22), B3 set now for an opus sitting (start with m05e/O5 torrents, then F01-F12 on A3's ground); no limit notice seen.
 budget: lane C 18:32 sonnet sitting: O24 fixed (report's sed|cmp EPIPE, 8 of 8 parallel units green; installer area run as unit r29-c-inst, read its journal), O25 done (nitpicks wording + test); C1 not started, next sitting.
 budget: lane C, 18:41 23 Nov, sonnet, C1 done (O6: 120 audit rows re-classified with re-run evidence, ledger r29-note-C1); next j01
+budget: lane C, j01 done in one sitting, small (README, one desktop entry, tests); j02 next
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -56,9 +57,9 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 18:50 Dubai
+# Round 29 pulse, Mon 23 Nov 18:55 Dubai
 
-Plan: 122 done, 3 now, 1 running, 47 todo
+Plan: 122 done, 3 now, 1 running, 48 todo
 
 - **now** lane A A4: S206.4 motion outside dwl: old animation paths out of the menus (kawa-panel), notifications and the lock; kawa-lockmod wrong-password shake 6 -5 4 -3 2 -1 0 a step per 40 ms; the saver rolling down (720, nagare); login roll-up 600 (greeter); tools/motion-exact.py to the new curves (design-system §11 is the spec; dwl side done in A2.)
 - **now** lane B B3: S203 fix findings (broken, ugly, inconsistent, polish), before/after shots, Opus re-judges the after-sheets
