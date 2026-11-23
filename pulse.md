@@ -1,4 +1,4 @@
-overseer: 17:06, 10 open findings (O3 O4 O5 O6 O7 O8 O16 O18 O19 O20) + ruling O9; checked fixed O13 O14 O15(structure) O17; top: O18 lane A dead since 16:41 on the Fable limit (Opus takes the Fable tasks, watch must step models down), O19 B1 marked done on 67 at-rest states (no login, boot, in-use, wrong password; saver shot blank; old wallpaper)
+overseer: 18:09, 10 open findings (O3 O5 O6 O8 O21 O22 O23 O24 O25 O26) + ruling O9; deep pass: checked fixed O4 O7 O16 O18 O20, tests re-run green (toolkit_move 52/0, setup_wait 72/0, term_float 116/0, verify 205/0, nitpicks 10/0, dwl_anim 187/0, design_doc 69/0); top: O21 10 of 220 shots identical to the empty desktop (lock, saver, timer-typed, dnd-on: the lock area has no lock), O22 lane B on B1's 4th sonnet sitting while B3 waits for Opus, O24 installer area red (test_report Broken pipe) closed as 'alone', O23 lane B budget times invented (19:0x-20:0x written before 18:00)
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -49,7 +49,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Mon 23 Nov 18:05 Dubai
+# Round 29 pulse, Mon 23 Nov 18:09 Dubai
 
 Plan: 117 done, 3 now, 53 todo
 
