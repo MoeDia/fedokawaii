@@ -17,7 +17,8 @@ a: two
 Five menus, five keys, one way to use them.
 
 ```keys
-Super+U          upkeep: update, snapshots, inventory
+Super+U          the system: update, undo, learn, play
+Super+X          quick settings
 Super+W          wallpapers
 Super+Shift+E    power
 Super+/          every key, searchable
@@ -27,7 +28,7 @@ type "lock" in the key list: only the lines about lock stay
 ```
 
 ## idea
-Every menu is a list. Move with the arrows, type to narrow, Enter does it, Esc leaves with nothing changed.
+Every menu is a list. Move with the arrows, [[Enter]] does it, [[Esc]] leaves with nothing changed. A long list narrows as you type. In a short menu, each row has a letter of its own instead: u is update, l is lock.
 
 ```term menu
 a panel of rows to choose from; arrows or the mouse pick, Enter does it
@@ -43,13 +44,13 @@ Warm-up: Predict first. You open a menu by mistake. Which key undoes it?
 
 Real: Press [[Super+/]]. Type lock and watch the list narrow. Press [[Esc]]. Press [[Super+U]], move with [[Down]], and press [[Esc]]. Press [[Super+Shift+E]] and press [[Esc]].
 
-Stretch: Name the key of the menu you would open to see your snapshots, and the key to leave any menu.
+Stretch: Name the two keys that undo the last update: the menu's, then the row's letter. And the key to leave any menu.
 
 ```hint
 One key leaves them all.
 ```
 ```hint
-Warm-up and Stretch: Esc leaves. Snapshots are in the upkeep menu, Super+U.
+Warm-up and Stretch: Esc leaves. The system menu is Super+U, and n is undo last update: it shows the snapshots first.
 ```
 
 ## check
@@ -60,7 +61,7 @@ proof: grep -q 'Super+/' docs/fedokawaii-guide.md
 ```
 
 ## behind
-The menus are small programs of the desktop that draw a list on a layer above your windows. They share one way to read the keyboard, which is why they feel alike. A program that fails to open one never leaves your windows stuck.
+One program, kawa-panel, draws most of these menus on a layer above your windows. A key asks it, and it answers with your choice. The keyboard is read in one place, which is why they feel alike.
 
 ```picture
 <svg viewBox="0 0 440 90" role="img" aria-label="five keys open five lists; one set of keys works in all">
@@ -79,6 +80,7 @@ wc -l ~/.config/fedokawaii/keybinds.txt
 ## mistakes
 - Pressing Enter to look: Enter does the choice.
 - Scrolling a long list: type to narrow it.
+- Typing a name in a short menu: there a letter is a row's own key, and does it.
 - Hunting for the right menu: [[Super+/]] finds the key.
 
 ## quiz
@@ -87,8 +89,8 @@ q: Which key leaves a menu with nothing changed?
 a: Esc
 q: How do you narrow a long list?
 a: type
-q: Which menu holds snapshots?
-a: upkeep
+q: Which letter is undo last update in the system menu?
+a: n
 ```
 
 ## next

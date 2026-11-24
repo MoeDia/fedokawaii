@@ -64,7 +64,7 @@ proof: grep -q 'kawa-theme get' bin/kawa-theme
 ```
 
 ## behind
-The theme is a folder of colours for dark and one for light. A single link in your settings points at the one in use. Foot, the bar, the lock and mpv read their colours through that link. Switching moves it, then asks each running program to read again. The wallpaper is washed away in ink and replaced.
+The theme is a folder of colours for dark and one for light. A single link in your settings points at the one in use. Foot, the bar, the lock and mpv read their colours through that link. Switching moves it, then asks each running program to read again. The new theme grows over the old picture in a circle.
 
 ```picture
 <svg viewBox="0 0 440 90" role="img" aria-label="one link points at dark or light; programs read through it">

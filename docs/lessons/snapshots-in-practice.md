@@ -9,7 +9,7 @@ software: snapper 0.13
 ---
 ## remember
 ```quiz
-q: Which key opens the upkeep menu?
+q: Which key opens the system menu?
 a: Super+U
 ```
 
@@ -41,7 +41,7 @@ Before a risky change, take your own snapshot and note its number. Later, compar
 ## exercise
 Warm-up: Predict first. Your disk is wiped. Do the snapshots on it save your files?
 
-Real: Press [[Super+U]], move with [[Down]] to snapshots and press [[Enter]]. Read the list. Press [[Enter]] on an empty line to only look. Nothing changes.
+Real: Press [[Super+U]], then n. A window opens: type your password and press [[Enter]]. Read the list. Press [[Enter]] on an empty line to only look. Nothing changes.
 
 Stretch: Write the three commands for a risky change: take a snapshot with a note, see what changed, undo it all.
 

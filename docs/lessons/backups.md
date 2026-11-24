@@ -16,12 +16,13 @@ a: the same disk
 ```
 
 ## example
-The backups tab of the upkeep menu, read and closed again, with nothing changed.
+The backups tab of the control, read and closed again, with nothing changed.
 
 ```keys
-Super+U          the upkeep menu opens on its system tab
+Super+Return     a terminal opens
+fedokawaii       the control opens on its system tab
 Tab  Tab  Tab    the backups tab: back up now, restore, the drive
-Esc              the menu closes
+Esc              the control closes
 ```
 ```output
 back up now       5 days ago
@@ -33,6 +34,10 @@ bring back
 ```
 
 ## idea
+```term control
+the system's own screen: fedokawaii typed in a terminal, five tabs of rows
+```
+
 A snapshot lives on the disk it protects. If that disk dies, the snapshots die with it.
 
 ```term backup
@@ -45,7 +50,7 @@ Here the other disk is a USB drive or an external disk. The program that writes 
 the backup program: it keeps every version, stores each piece once, and locks it all with a password
 ```
 
-The drive's name goes in one setting, BACKUP_TARGET, in [[Super+U]], settings. With none set, back up now lists the drives plugged in and saves the one you pick.
+The drive's name goes in one setting, BACKUP_TARGET, in the control, settings. With none set, back up now lists the drives plugged in and saves the one you pick.
 
 The password is a sentence of your own. It lives in ~/.config/fedokawaii/secrets.sh, and on paper somewhere away from this disk. Without it, nobody can read the backup, you included.
 
@@ -56,7 +61,7 @@ kawa-backup restore, then the file's path, brings a file back from the newest ba
 ## exercise
 Warm-up: Predict first. The disk inside the PC dies. Which survives: last night's snapshot, or Monday's backup on the USB drive? Write one, and why.
 
-Real: Press [[Super+U]]: the upkeep menu opens. Press [[Tab]] three times: the backups tab. Read the value at the right of back up now: today, yesterday, so many days ago, never, or none. Press [[Esc]]: the menu closes. Press [[Super+Return]]: a terminal opens. Type kawa-backup status and press [[Enter]]: it says the same age; none shows as not set up. Type kawa-backup where and press [[Enter]]. It prints the backup's folder on the drive, or why it cannot reach it. Read which one you got. Only if the drive is plugged in, make a real backup: press [[Super+X]] for quick settings, and click the backup tile. A small window shows restic at work, and a notice says what was done.
+Real: Press [[Super+Return]]: a terminal opens. Type fedokawaii and press [[Enter]]: the control opens on its system tab. Press [[Tab]] three times: the backups tab. Read the value at the right of back up now: today, yesterday, so many days ago, never, or none. Press [[Esc]]: the control closes. Type kawa-backup status and press [[Enter]]: it says the same age; none shows as not set up. Type kawa-backup where and press [[Enter]]. It prints the backup's folder on the drive, or why it cannot reach it. Read which one you got. Only if the drive is plugged in, make a real backup: press [[Super+X]] for quick settings, click more, then backup. A small window shows restic at work, and a notice says what was done.
 
 Stretch: Choose and say why. You emptied ~/notes/expenses.ods by mistake on Tuesday and saved it. The last backup was Monday. Which command brings it back, and where does it land? Will Tuesday's empty file be overwritten?
 

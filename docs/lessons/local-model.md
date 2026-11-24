@@ -39,7 +39,7 @@ It gets two tries. If neither passes the program's own check, the update waits a
 ## exercise
 Warm-up: Predict first. The model proposes a command to delete a folder. What happens?
 
-Real: Press [[Super+Return]]. Type fedokawaii inventory and press [[Enter]]. Look for the fixer in the table. Press q.
+Real: Press [[Super+Return]]. Type sed -n 2,5p /usr/local/lib/fedokawaii/configs/setup/kawa-fixer and press [[Enter]]: the fixer's own words. Find the two things it does without, and when it is loaded.
 
 Stretch: Say why it matters that the checks the fix must pass are out of the model's reach.
 
@@ -47,7 +47,7 @@ Stretch: Say why it matters that the checks the fix must pass are out of the mod
 The model can only propose exact edits to config files, never commands.
 ```
 ```hint
-Warm-up: refused by the guard rails. Stretch: otherwise it could pass its own test by changing the test.
+Warm-up: refused by the guard rails. Real: no cloud, no keys; loaded only during a run. Stretch: otherwise it could pass its own test by changing the test.
 ```
 
 ## check
@@ -69,10 +69,10 @@ The update copies the system, applies the edit there, and runs the program's own
 </svg>
 ```
 
-Peek: the fixer's own description.
+Peek: how many lines the fixer is.
 
 ```peek
-sed -n 2,5p configs/setup/kawa-fixer
+wc -l /usr/local/lib/fedokawaii/configs/setup/kawa-fixer
 ```
 
 ## mistakes

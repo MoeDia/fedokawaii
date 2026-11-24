@@ -14,12 +14,11 @@ a: gio trash
 ```
 
 ## example
-The system's list of saved moments, opened from the upkeep menu and closed again, with nothing changed.
+The system's list of saved moments, opened from the system menu and closed again, with nothing changed.
 
 ```keys
-Super+U          the upkeep menu opens on its system tab
-Tab  Tab         the snapshots tab: go back, and a file, back
-Enter            on go back: a window opens and asks your password
+Super+U          the system menu opens
+n                undo last update: a window opens and asks your password
 your password    the list: a number, why it was taken, when
 Enter            nothing typed: finished, and nothing changed
 any key          the window closes
@@ -41,35 +40,39 @@ a copy of a folder as it was at one moment, kept on the same disk
 runs one command as root, the system's own user, once you type your password
 ```
 
+```term control
+the system's own screen: fedokawaii typed in a terminal, five tabs of rows
+```
+
 A snapshot is made in an instant. At first it takes no room at all: it shares every byte with the live files. Only what changes after it costs space.
 
-So the desktop makes them freely. The system gets one before each update, and a pair around every package change: before and after dnf install htop. The list shows only the before one. Your files get one every hour; those are under a file, back. The first one, the fedokawaii baseline, stays until you delete it, or until the next Fedora's baseline replaces it.
+So the desktop makes them freely. The system gets one before each update, and a pair around every package change: before and after dnf install htop. The list shows only the before one. Your files get one every hour; those are in the control, on its snapshots tab: a file, back. The first one, the fedokawaii baseline, stays until you delete it, or until the next Fedora's baseline replaces it.
 
-If an update goes wrong, go back lets you pick the moment before it. The whole system becomes that moment at the next start. Your home stays as it is.
+If an update goes wrong, undo last update lets you pick the moment before it. The whole system becomes that moment at the next start. Your home stays as it is.
 
-Go back asks your password because only root may read the list or change the system.
+It asks your password because only root may read the list or change the system.
 
 Two limits. ~/downloads is in no snapshot. And all of them live on the same disk they protect: they undo mistakes, not a dead disk. That is the next lesson.
 
 ## exercise
 Warm-up: Predict first. You save a film in ~/downloads, then delete it with rm. Can a snapshot bring it back? Write yes or no, and why.
 
-Real: Press [[Super+U]]: the upkeep menu opens. Press [[Tab]] twice: the snapshots tab, with two rows, go back and a file, back. Press [[Enter]] on go back: a window opens. Type your password and press [[Enter]]; nothing shows as you type. The list appears. Find the line that says fedokawaii baseline, and note its number. Find the newest line, at the bottom. Find a line that names a dnf command, and read its date. At "its number, or enter for none", press [[Enter]] with nothing typed. It says finished, and nothing has changed. Press any key: the window closes.
+Real: Press [[Super+U]]: the system menu opens. Press n, the letter of undo last update: a window opens. Type your password and press [[Enter]]; nothing shows as you type. The list appears. Find the line that says fedokawaii baseline, and note its number. Find the newest line, at the bottom. Find a line that names a dnf command, and read its date. At "its number, or enter for none", press [[Enter]] with nothing typed. It says finished, and nothing has changed. Press any key: the window closes.
 
-Stretch: Choose and say why. An update at 10:00 broke the sound. At 10:30 you wrote a page in ~/notes. Which line do you pick in go back, and is the page safe?
+Stretch: Choose and say why. An update at 10:00 broke the sound. At 10:30 you wrote a page in ~/notes. Which line do you pick, and is the page safe?
 
 ```hint
-Look at the idea again: one place is in no snapshot, and one place a go back never touches.
+Look at the idea again: one place is in no snapshot, and one place undo never touches.
 ```
 ```hint
-The warm-up is no: ~/downloads is in no snapshot. In the stretch, pick before update with that day's date. The page is safe: go back leaves your home as it is.
+The warm-up is no: ~/downloads is in no snapshot. In the stretch, pick before update with that day's date. The page is safe: undo last update leaves your home as it is.
 ```
 
 ## check
 ```check
-ask: Which row on the snapshots tab of the upkeep menu lists the system's snapshots?
-answer: go back
-proof: grep -q 'e snapshots snapshots .*"go back"' configs/setup/fedokawaii
+ask: Which row of the system menu lists the system's snapshots?
+answer: undo last update
+proof: grep -q 'exec fedokawaii --job snapshots' bin/kawa-system
 ```
 
 ## behind
@@ -97,9 +100,9 @@ findmnt -no FSTYPE /home; ls /home/.snapshots | sort -n | tail -n 3
 ```quiz
 q: Which folder of your home is in no snapshot?
 a: ~/downloads
-q: When does the system go back to a snapshot you picked in go back: at once or at the next start?
+q: When does the system go back to a snapshot you picked: at once or at the next start?
 a: at the next start
-q: Which key opens the upkeep menu?
+q: Which key opens the system menu?
 a: Super+U
 ```
 

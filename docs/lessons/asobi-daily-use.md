@@ -14,21 +14,22 @@ a: frozen
 ```
 
 ## example
-The world's own window, opened from the upkeep menu while the world is closed. Your sizes differ.
+The world's own window, opened from the system menu while the world is closed. Games of your own show as rows too.
 
 ```keys
-Super+U          the upkeep menu opens on its system tab
-Down five times  the cursor on asobi
-Enter            the asobi window opens
+Super+U          the system menu opens
+p                play: the asobi window opens
+Esc              it closes
 ```
 ```output
 enter
+install a game
 ```
 
 ## idea
-Everything about the world but the games is in this one small window: two rows at most.
+Everything about the world is in this one small window.
 
-enter goes in, like [[Super+G]]. close ends Steam properly, so its saves reach its servers; it shows only while the world runs. While the world runs, enter says running; with a game frozen, asleep.
+enter goes in, like [[Super+G]]. close ends Steam properly, so its saves reach its servers; it shows only while the world runs. Below them stand games of your own, then install a game. While the world runs, enter says running; with a game frozen, asleep.
 
 The world keeps one thing in common with your desktop: the drop folder, ~/Drop for you. The world sees the same folder. Whatever either side puts there, the other can read. Nothing else of yours is reachable from in there.
 
@@ -39,7 +40,7 @@ the one folder your account and the play world both read and write
 ## exercise
 Warm-up: Predict first. You put a photo in ~/Drop, then close the world. Is the photo still there? Which side can read it?
 
-Real: In a terminal, kawa-asobi state says off (else type kawa-asobi close). Press [[Super+U]]: the upkeep menu opens on its system tab, the cursor on status. Press [[Down]] five times: the cursor is on asobi. Press [[Enter]]: the asobi window opens. Read its rows: enter alone. Press [[Esc]]: the window closes. Press [[Super+Return]]: a terminal opens. Type echo hello > ~/Drop/hello.txt and press [[Enter]]. Type ls ~/Drop and press [[Enter]]: hello.txt is there, for the world to read too.
+Real: In a terminal, kawa-asobi state says off (else type kawa-asobi close). Press [[Super+U]]: the system menu opens. Press p, the letter of play: the asobi window opens. Read its rows: enter, and install a game, but no close. Press [[Esc]]: the window closes. Press [[Super+Return]]: a terminal opens. Type echo hello > ~/Drop/hello.txt and press [[Enter]]. Type ls ~/Drop and press [[Enter]]: hello.txt is there, for the world to read too.
 
 Stretch: Choose and say why. A game is frozen behind the desktop and you will not play it today. Do you leave it or press close? Then find the gap: a friend says anything in ~/Drop is private to you. Who else can read it?
 

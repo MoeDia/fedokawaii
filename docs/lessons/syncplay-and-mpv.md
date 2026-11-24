@@ -23,8 +23,8 @@ Enter            join: mpv opens beside it, paused
 Space            you are ready; the film waits for your friend
 ```
 ```output
-join      you-3f9a on syncplay.pl:8999 as you
-room      you-3f9a
+join      films.club on syncplay.pl:8999 as you
+room      films.club
 Enter     Successfully connected to server
 Space     You are now set as ready
 ```
@@ -44,15 +44,15 @@ Only play, pause, the position and chat travel. Same server, same room, same fil
 ## exercise
 Warm-up: Predict first. You pause the film. Your friend's player is playing. What does the friend's player do?
 
-Real: Press [[Super+E]]: yazi opens. Move to a film in ~/downloads and press W. The form opens. Read the room row: it holds your name and four characters. Read the last line of the form: enter choose, esc cancel. Press [[Esc]]: the form closes and nothing starts, because no friend waits.
+Real: Press [[Super+E]]: yazi opens. Move to a film in ~/downloads and press W. The form opens. Read the join row: it says first choose a room, or the room you used last. Read the room row under it. Press [[Esc]]: the form closes and nothing starts, because no friend waits.
 
-Stretch: Your friend sends you a room name, films.club. Which row of the form do you change, and which key opens its list? When the terminal says Connection with server failed, what do you do first?
+Stretch: Your friend sends you a room name, sunday.film. Which row of the form do you change, and which key opens its list? When the terminal says Connection with server failed, what do you do first?
 
 ```hint
 The form has five rows. The room is the third. ↓ moves between them.
 ```
 ```hint
-Warm-up: it pauses too. Stretch: move to the room row with the down arrow, press Enter, type films.club and take the new row. For a failed connection check the network, then start again and choose another public server.
+Warm-up: it pauses too. Stretch: move to the room row with the down arrow, press Enter, type sunday.film and take the new row. For a failed connection check the network, then start again and choose another public server.
 ```
 
 ## check
@@ -81,7 +81,7 @@ sed -n 1,6p ~/.config/syncplay.ini
 
 ## mistakes
 - Two different releases of the film: size or length differ, and Syncplay says so.
-- A room name other people can guess: yours has four random characters.
+- A room name other people can guess: anyone who types it can join. Add a few odd characters.
 - Expecting the film to travel: only the control does.
 
 ## quiz

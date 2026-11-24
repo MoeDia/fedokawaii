@@ -16,6 +16,13 @@ out=$(python3 -B -I "$C/lessons_course.py" "$F" "$REPO/docs/lessons/syllabus.tsv
 eq "$(grep -c '^FAIL' <<<"$out")" 0 "$(grep '^FAIL' <<<"$out" | head -n 5)"
 [[ $(grep -c '^ok day [0-9]* [a-z0-9-]*: ' <<<"$out") -gt 40 ]] && _ok || _no "too few checks ran: $out"
 
+case_ "Super+U is taught as it is (bin/kawa-system: six rows, each its letter): no upkeep menu, no tab or arrow in it, no row it does not have"
+was() { grep -nHoE 'upkeep menu|\[\[Super\+U\]\][^.]{0,40}(tab|settings|repair|snapshots|inventory|verify|\[\[Down\]\] (to|until|twice|five)|\[\[Tab\]\])|^Super\+U +upkeep|^Super\+U .* tab$' "$@" | sed 's,.*/,,'; }
+eq "$(was "$F"/*.md)" "" "a lesson teaches the old menu"
+printf 'Press [[Super+U]], move with [[Down]] to snapshots.\nSuper+U          the upkeep menu opens on its system tab\nThe answer: [[Super+U]], repair.\n' >"$TMP/old.md"
+eq "$(was "$TMP/old.md" | wc -l)" 3 "the old words pass"
+for l in "undo last update:n" play:p update:u learn:l; do has "$(<"$REPO/bin/kawa-system")" "\"\" \"\" ${l#*:}" "the letter of ${l%:*} is not ${l#*:}"; done
+
 case_ "a broken lesson is caught: a check that already passes, a need not taught yet, a day too long, an example that prints otherwise"
 W=$TMP/course; mkdir -p "$W"; cp "$F"/*.md "$W/"
 sed -i 's/^needs: .*/needs: [triad]/' "$W/variables.md"

@@ -9,8 +9,8 @@ software: fedokawaii r28
 ---
 ## remember
 ```quiz
-q: An update ends with the word checks. What do you run next?
-a: repair
+q: In a health report, which of FAIL and WARN means something does not work?
+a: FAIL
 ```
 
 ## example
@@ -25,7 +25,7 @@ nothing due — the next update in 53 days (8 Dec 2026)
 ```
 
 ## idea
-Most notices tell you something and fade. A few ask for you to act. Two of them are reminders, once a day at most.
+Most notices tell you something and go. A few ask for you to act. Two of them are reminders, once a day at most.
 
 ```term reminder
 a notice the desktop sends when something is due; it only asks, and never acts by itself
@@ -33,18 +33,18 @@ a notice the desktop sends when something is due; it only asks, and never acts b
 
 Each names its answer in its text.
 
-The upkeep notice says the update season is here, with the days since the last update. The answer: [[Super+U]], the update tab, update.
+The upkeep notice says the update season is here, with the days since the last update. The answer: [[Super+U]], update.
 
-The backup notice says when the last backup was, and names your drive. The answer: plug the drive in, then [[Super+X]] for quick settings, and click backup.
+The backup notice says when the last backup was, and names your drive. The answer: plug the drive in, then [[Super+X]] for quick settings, more, and click backup.
 
-A third kind comes when a key needs a program that is not there. It says the program is missing, and that fedokawaii repair puts it back. The answer: [[Super+U]], repair.
+A third kind comes when a key needs a program that is not there. It says the program is missing, and that fedokawaii repair puts it back. The answer: type fedokawaii repair in a terminal.
 
 A click closes a notice without doing anything. So does [[Super+Shift+N]], for every notice at once. Closing a reminder is fine: it comes back the next day while the thing is still due. You pick the moment.
 
 ## exercise
 Warm-up: Predict first. The upkeep notice came this morning, and you clicked it away. Will it come again in an hour? Tomorrow? Write one, and why.
 
-Real: Press [[Super+Return]]: a terminal opens. Type notify-send upkeep "the update season is here" and press [[Enter]]. A notice of your own shows at the top right, like the real one. Click it within five seconds, before it fades: it closes, and nothing else happens. Now find each answer, without running it. Press [[Super+U]]: the upkeep menu opens on its system tab. Press [[Down]] twice: the cursor is on repair. Press [[Tab]] once: the update tab, and update is the row. Press [[Esc]]: the menu closes. Press [[Super+X]]: quick settings opens. Find the backup tile and read its value: the last backup's age, never, or not set up. Press [[Esc]]. In the terminal, type fedokawaii remind check and press [[Enter]]. Read whether anything is due today.
+Real: Press [[Super+Return]]: a terminal opens. Type notify-send upkeep "the update season is here" and press [[Enter]]. A notice of your own shows at the top right, like the real one. Click it within five seconds, before it goes by itself: it closes, and nothing else happens. Now find each answer, without running it. Press [[Super+U]]: the system menu opens, its cursor on update. Press [[Esc]]: the menu closes. Press [[Super+X]]: quick settings opens. Click more: its second page. Find backup and read its value: the last backup's age, never, or not set up. Press [[Esc]]. In the terminal, type fedokawaii remind check and press [[Enter]]. Read whether anything is due today.
 
 Stretch: Choose and say why. Two notices are on screen: the upkeep one, and one saying zathura is missing — fedokawaii repair puts it back. You have ten minutes before a call. Which do you answer now, and which can wait?
 

@@ -39,13 +39,13 @@ Keeping the desktop healthy is a short list, done once a season with the update.
 the short list done with each update: update, check, space, downloads, trash, snapshots, backup
 ```
 
-1. Update: [[Super+U]], the update tab, update.
-2. Check: the status row of the same menu. Every check passed?
+1. Update: [[Super+U]], update.
+2. Check: fedokawaii verify in a terminal. Every check passed?
 3. Space: the command above, then gdu ~ for what grew.
 4. Downloads: move the keepers out of ~/downloads and delete the rest. The same for ~/captures.
-5. Trash: in yazi press g, then t, and choose Empty trash bin.
+5. Trash: in yazi press g, t, then O on a file, and choose Empty trash bin.
 6. Snapshots you made yourself: delete the ones you no longer need.
-7. Backup: plug the drive in, then quick settings, backup.
+7. Backup: plug the drive in, then quick settings, more, backup.
 
 ```term gdu
 a program that walks a folder and lists what fills it, largest first, with a bar for each

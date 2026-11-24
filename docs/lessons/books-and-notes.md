@@ -23,13 +23,13 @@ Super+N          the notes, open at the end, ready to type
 Super+N          again: the notes are put away
 ```
 ```output
-library   deep-work.pdf     87/120
+books     deep-work         87/120
           chess-openings    done
-notes     ## 2026-11-09
+notes     2026-11-09 · Mon
 ```
 
 ## idea
-Your books live in one folder, ~/books, and your notes in one file, ~/notes/notes.md. Both are plain files, so any other tool can read them too.
+Your books live in one folder, ~/books. Your notes live in another, ~/notes, and the window opens on notes.md. Notes are plain text, so any other tool can read them too.
 
 ```term library
 the books window: every book in ~/books, with how far you are in each
@@ -38,7 +38,7 @@ the books window: every book in ~/books, with how far you are in each
 a file of letters only, with no hidden format: any program can open it
 ```
 
-Each book shows a mark: 87/120 is page 87 of 120, done is finished and new is unopened. Press Enter to read it where you stopped. In the notes, the first time you open them each day, the date becomes a heading. You can type at once.
+Each book shows a mark: 87/120 is page 87 of 120, done is finished, and new is unopened beside one you began. Press Enter to read it where you stopped. In the notes, the first time you open them each day, the date becomes a heading. You can type at once. [[Tab]] turns to your next note, and [[Ctrl+N]] starts a new one.
 
 ## exercise
 Warm-up: Predict first. You close the notes window with the mouse, without pressing [[Super+N]]. Is what you typed lost?

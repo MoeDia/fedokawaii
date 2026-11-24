@@ -14,17 +14,17 @@ a: !
 ```
 
 ## example
-The inventory opens from the upkeep menu. It lists every program with its version, where it comes from and what updates it.
+The inventory opens from a terminal. It lists every program with its version, where it comes from and what updates it.
 
 ```keys
-Super+U          the upkeep menu opens
-Enter            on inventory: the table opens
-q                it closes
+Super+Return           a terminal opens
+fedokawaii inventory   the table opens
+q                      it closes
 ```
 ```output
 NAME      VERSION  FROM    UPDATED BY
 mpv       0.41.0   Fedora  fedokawaii update (dnf)
-neovim    0.12     Fedora  fedokawaii update (dnf)
+neovim    0.12.6   Fedora  fedokawaii update (dnf)
 ```
 
 ## idea
@@ -42,7 +42,7 @@ Most programs come from Fedora and are updated by the update. A few come straigh
 ## exercise
 Warm-up: Predict first. A program comes from its maker and not from Fedora. Where in the table will you see that?
 
-Real: Press [[Super+U]]: the upkeep menu opens. Press [[Down]] until you stand on inventory and press [[Enter]]. Read the FROM column. Find mpv and its version. Press q. Press [[Super+Return]], type fedokawaii inventory modified and press [[Enter]]. Find dwl. Is it Fedora's own, or patched?
+Real: Press [[Super+Return]], type fedokawaii inventory and press [[Enter]]. Read the FROM column. Find mpv and its version. Press q. Type fedokawaii inventory modified and press [[Enter]]. Find dwl. Is it Fedora's own, or patched?
 
 Stretch: Find three programs whose FROM is not Fedora. Say why a desktop would take them straight from their makers.
 

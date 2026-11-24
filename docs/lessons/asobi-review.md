@@ -35,7 +35,7 @@ Last, the walls. The world's user has no password, no shell, no sudo, and sees o
 ## exercise
 Warm-up: Predict first. A game is frozen behind the desktop. What does kawa-asobi state say, and how much of the processor does the game use?
 
-Real: Press [[Super+Return]]: a terminal opens. Type kawa-asobi state and press [[Enter]]: read the word. Type df -h /home and press [[Enter]]: the disk the world and your files share. Type ls -ld ~/Drop and press [[Enter]]: the folder the world also reads. Press [[Super+U]], [[Down]] five times, and [[Enter]]: the asobi window, enter alone while the world is off. Press [[Esc]]: it closes.
+Real: Press [[Super+Return]]: a terminal opens. Type kawa-asobi state and press [[Enter]]: read the word. Type df -h /home and press [[Enter]]: the disk the world and your files share. Type ls -ld ~/Drop and press [[Enter]]: the folder the world also reads. Press [[Super+U]], then p: the asobi window, with no close while the world is off. Press [[Esc]]: it closes.
 
 Stretch: Choose and say why. Your disk is nearly full and a finished game takes 60 GB. Do you delete it in Steam, or by hand in the world's folder? Then find the gap: a friend says the world cannot see your files at all. What can it see?
 

@@ -37,7 +37,7 @@ a numbered door on one machine, from 1 to 65535; a program listens at it
 the rules that decide which connections from outside may reach a door
 ```
 
-Most doors here are shut. No door is open to the internet. Doors such as the torrent client's 6881 and LocalSend's 53317 are open only to the private network at home. A program such as Prowlarr listens only on 127.0.0.1, an address that means this machine alone, so nobody outside can reach it.
+Most doors here are shut. No door is open to the internet. Doors such as the torrent client's 6881 and LocalSend's 53317 are open only to the private network at home. A program such as Prowlarr, while it runs, listens only on 127.0.0.1, an address that means this machine alone, so nobody outside can reach it.
 
 ## exercise
 Warm-up: Predict first. A program listens on 127.0.0.1:9696. Can a phone on your home network reach it?
@@ -61,7 +61,7 @@ proof: grep -q 'Prowlarr, Ollama and the rest listen on this machine only' docs/
 ```
 
 ## behind
-A firewall is a list of rules in the kernel. A connection from outside is checked against it before any program sees it, and a door with no rule gets silence. This desktop has two lists, one for the whole internet and one for private addresses. The second is a little more open, because your own devices live there.
+A firewall is a list of rules in the kernel. A connection from outside is checked against it before any program sees it. From the internet, a door with no rule gets silence; at home, a refusal. This desktop has two lists, one for the whole internet and one for private addresses. The second is a little more open, because your own devices live there.
 
 ```picture
 <svg viewBox="0 0 456 100" role="img" aria-label="the internet reaches nothing; the home network reaches the torrent port and LocalSend; this machine reaches all">
@@ -71,10 +71,10 @@ A firewall is a list of rules in the kernel. A connection from outside is checke
 </svg>
 ```
 
-Peek: the firewall's own view of the open ports.
+Peek: the doors open to your home network, as the firewall has them.
 
 ```peek
-sudo firewall-cmd --zone=public --list-ports
+sudo firewall-cmd --zone=kawa-lan --list-ports
 ```
 
 ## mistakes

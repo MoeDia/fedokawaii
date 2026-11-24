@@ -17,7 +17,7 @@ a: Super+Shift+N
 A sum, worked out before you finish typing:
 
 ```keys
-Super+Space     the launcher: under its little scroll, a line to type on, programs below
+Super+Space     the launcher: a line to type on, programs below
 15% of 2400     the first row shows the answer, 360
 Enter           the answer is copied; a notice shows what was copied
 ```
@@ -26,7 +26,7 @@ Enter           the answer is copied; a notice shows what was copied
 ```
 
 ## idea
-The launcher is the quickest way to start anything. Press [[Super+Space]], or click the little scroll at the left end of the bar.
+The launcher is the quickest way to start anything. Press [[Super+Space]].
 
 ```term launcher
 a box where you type a few letters of a program's name to start it
@@ -38,14 +38,14 @@ Type part of a name. The list shrinks to what matches. [[Enter]] starts the firs
 an entry whose name, kind or keywords hold the letters you typed
 ```
 
-It looks at more than names. browser finds Firefox, wifi finds Network, task manager finds System monitor. Best matches come first: a name that starts with your letters, then a word of the name that does. Among equals, the programs you start most often rise to the top. So three letters are usually enough.
+It looks at more than names. browser finds firefox, wifi finds network, task manager finds system monitor. Best matches come first: a name that starts with your letters, then a word of the name that does. Among equals, the programs you start most often rise to the top. So three letters are usually enough.
 
 It answers sums and conversions in its first row as you type: 15% of 2400, or 3 ft to cm. Text that finds nothing runs as a command, when its first word is a program.
 
 ## exercise
 Warm-up: Press [[Super+Space]] and look at the list before typing. Press [[Esc]].
 
-Real: Press [[Super+Space]] and type fil. Move to Files with [[Down]] if it is not the first row, and press [[Enter]]. Files opens. Press [[Super+Q]] to close it. Press [[Super+Space]] again and look before you type: Files has moved up. Type 3 ft to cm and read the answer in the first row. Press [[Esc]] without copying.
+Real: Press [[Super+Space]] and type fil. Move to files with [[Down]] if it is not the first row, and press [[Enter]]. Your files open. Press [[Super+Q]] to close it. Press [[Super+Space]] again and look before you type: files has moved up. Type 3 ft to cm and read the answer in the first row. Press [[Esc]] without copying.
 
 Stretch: Predict first. Which entry does folder find? And calc? Try both, then press [[Esc]].
 
@@ -53,7 +53,7 @@ Stretch: Predict first. Which entry does folder find? And calc? Try both, then p
 The launcher reads each entry's keywords as well as its name.
 ```
 ```hint
-folder finds Files and Disk usage; Files is first because you started it. calc finds Calculator.
+folder finds files and disk usage; files is first because you started it. calc finds calculator.
 ```
 
 ## check
@@ -67,14 +67,14 @@ proof: grep -q 'type `15% of 2400`' docs/fedokawaii-guide.md
 Each entry is a small text file, one per program, in ~/.local/share/applications. Its lines give the name, the command, what the program is, and keywords to find it by. The launcher reads them all, scores each against what you typed, and adds how often you started it.
 
 ```picture
-<svg viewBox="0 0 400 120" role="img" aria-label="typing fil: the entries are scored, names that start with fil first; Files, started more often, rises to the first row">
+<svg viewBox="0 0 400 120" role="img" aria-label="typing fil: the entries are scored, names that start with fil first; files, started more often, rises to the first row">
 <g data-step="1"><rect class="line" x="8" y="8" width="120" height="30" rx="2"/><text class="ink" x="68" y="28" text-anchor="middle">fil</text></g>
-<g data-step="2"><text class="ink" x="150" y="28">Files · starts with</text><text class="ink" x="150" y="52">File tools · starts with</text><text class="soft" x="150" y="76">Disk usage · what it is</text></g>
-<g data-step="3"><rect class="mark" x="8" y="88" width="384" height="26" rx="2"/><text class="mark" x="20" y="106">Files</text><text class="mark" x="380" y="106" text-anchor="end">Enter</text></g>
+<g data-step="2"><text class="ink" x="150" y="28">files · starts with</text><text class="ink" x="150" y="52">file tools · starts with</text><text class="soft" x="150" y="76">disk usage · what it is</text></g>
+<g data-step="3"><rect class="mark" x="8" y="88" width="384" height="26" rx="2"/><text class="mark" x="20" y="106">files</text><text class="mark" x="380" y="106" text-anchor="end">Enter</text></g>
 </svg>
 ```
 
-Peek at the entry for Files:
+Peek at the entry for files:
 
 ```peek
 grep -E '^(Name|Keywords)=' ~/.local/share/applications/kawa-files.desktop

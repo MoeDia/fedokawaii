@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """kawa-learn — the daily lessons: one of Part 1 (the system) and one of Part 2 (programming) a day, about
-30 minutes together (Super+U → learning → lessons; the launcher's Lessons). A window of its own, tiled, so
+30 minutes together (Super+U → learn; the launcher's Lessons). A window of its own, tiled, so
 what a lesson asks you to type goes in the terminal next to it (Super+Enter). docs/design-system.md §7.
 
     kawa-learn            the learning room: where you were last, else its list (start, the lessons,
@@ -980,9 +980,8 @@ def exercise_text(le, layer):
 def page_text(le, layer=0, said=None):
     """a lesson as the page shows it (docs/lesson-standard.md, the page): standard 2 holds remember,
     example, idea, exercise, check, behind, mistakes, quiz and next in that order;
-    standard 1 the idea under the page's own heading, the exercise, the check; under them what the
-    last try said, and the layers of help asked for (layers): the hints, then the answer with the
-    quizzes' own"""
+    standard 1 the idea under the page's own heading, the exercise, the check; the layers of help asked
+    for (layers): the hints, then the answer with the quizzes' own; last what the last try said"""
     two, answer = le.get("standard") == 2, layer >= layers(le)
     if two:
         out = []
@@ -992,13 +991,13 @@ def page_text(le, layer=0, said=None):
     else:
         out = [le["idea"]]
     out += ["## exercise", exercise_text(le, layer), "## check", check_text(le)]
-    if said:
-        out += ["## not yet", said_text(said)]
     if answer:
         out += ["## answer", answer_text(le)]
     if two:
         out += ["## behind the scenes", behind_text(le), "## mistakes", "\n".join("- " + x for x in le["mistakes"]),
                 "## quiz", quiz_text(le["quiz"], answer), "## next", le["next"].removeprefix("Next: ")]
+    if said:                                 # (the page's end: judge() brings it into view)
+        out += ["## not yet", said_text(said)]
     return "\n\n".join(out) + "\n"
 
 

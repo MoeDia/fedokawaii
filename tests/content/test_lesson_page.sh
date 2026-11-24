@@ -139,4 +139,20 @@ for f in sorted(glob.glob(repo + "/docs/lessons/**/*.md", recursive=True)):
 P
 )
 eq "$out" "" "a word where it cannot be read"
+case_ "a failed check is said at the page's end, where the view goes (judge): the last section, whatever the standard"
+late=$(python3 -B -I - "$REPO" <<'P'
+import sys, importlib.machinery, importlib.util
+repo = sys.argv[1]
+sys.path.insert(0, repo + "/lib")
+ld = importlib.machinery.SourceFileLoader("kl", repo + "/bin/kawa-learn")
+spec = importlib.util.spec_from_loader("kl", ld); m = importlib.util.module_from_spec(spec); ld.exec_module(m)
+import lessons
+for lid, le in lessons.load(repo + "/docs/lessons")["lessons"].items():
+    for layer in (0, m.layers(le)):
+        heads = [x for x in m.page_text(le, layer, {"words": "360"}).split("\n") if x.startswith("## ")]
+        if heads.count("## not yet") != 1 or heads[-1] != "## not yet":
+            print(lid, layer, heads[-2:])
+P
+)
+eq "$late" "" "not yet is not the last section: $(head -2 <<<"$late")"
 done_

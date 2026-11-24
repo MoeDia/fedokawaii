@@ -20,7 +20,7 @@ A day at the desk touches every part you learnt. Here is one in keys.
 Super+Return     a terminal
 Super+Shift+W    the other theme
 Super+Escape     lock, then back
-Super+U          upkeep, then Esc
+Super+U          the system menu, then Esc
 ```
 ```output
 four keys, four parts of the desktop, nothing broken
@@ -38,7 +38,7 @@ Each earlier idea comes back as a question below. If one is slow, open its lesso
 ## exercise
 Warm-up: Predict first. Name the key for the power menu and its two rows that keep your windows.
 
-Real: Press [[Super+Return]], type kawa-theme get and press [[Enter]]. Press [[Super+Shift+W]]. Type pwd and press [[Enter]]. Press [[Super+U]], choose snapshots, press [[Enter]] to look, then [[Esc]].
+Real: Press [[Super+Return]], type kawa-theme get and press [[Enter]]. Press [[Super+Shift+W]]. Type pwd and press [[Enter]]. Press [[Super+U]], then n, and type your password to look at the snapshots. Press [[Enter]] with nothing typed.
 
 Stretch: Your update broke a config and you have no snapshot of your own. List two things the desktop already did that help you.
 

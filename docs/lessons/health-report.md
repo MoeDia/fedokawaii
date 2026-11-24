@@ -9,8 +9,8 @@ software: fedokawaii r28
 ---
 ## remember
 ```quiz
-q: An update ends with the word checks. What do you run next?
-a: repair
+q: Where does an update try the new packages first?
+a: in a copy of the system
 ```
 
 ## example
