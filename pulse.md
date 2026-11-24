@@ -1,6 +1,6 @@
-week 18 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 22:49, its last action: Tue 24 Nov 22:45 lane A sitting ended its turn, next one started
+week 18 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 22:54, its last action: Tue 24 Nov 22:51 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Tue 24 Nov 22:50): 29 plan rows open: lane A 4 (i10 v01 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp4 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 7 (1.2/h); at that pace the plan is finished Wed 25 Nov 23:00. Nitpicks (S207.1: nothing ships while one is open): 616 open, 55 settled in the last hour, 9.2/h over 6 h: finished Fri 27 Nov 18:00.
+ROWS LEFT (Tue 24 Nov 22:55): 29 plan rows open: lane A 4 (i10 v01 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp4 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 7 (1.2/h); at that pace the plan is finished Wed 25 Nov 23:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 59 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 13:00.
 
 # For you, first
 
@@ -234,6 +234,7 @@ budget: lane A, week ≈ 18 %, sonnet; O100: fg2 closed (7 figures judged, wirem
 budget: lane A, week ≈ 18 %, sonnet; short sitting: x01 set wait (rest needs his live session), i10 finding 1 judged not a flaw, v01 now. O100/O95: lane C holds bluetui contrast and sheets states; torrents lib path and per-lane strikes are lane C's.
 O100 (lane C, Tue 24 Nov 22:48): bluetui 0.8.3 has no colours to set (its Readme at v0.8.3: keys only; src/config.rs), so its window gets five of its own from the palette (kawa-term --inks, ~/.config/bluetui/inks by build-themes; contrast.py's four pairs, 132 pairs 0 under). For lane A: docs/figures/app-bluetui.png shows the old colours again: one re-make with '--inks' in tools/figplays/bt-play.sh (the repo's configs/home/.config/bluetui/inks until it is applied).
 O92 (lane C): lg1 done, a9432b49: vi keeps the dialogs and the boot shot. O102 done (d1f0fe1d, a9432b49).
+budget: lane A, Tue 24 Nov 22:51, week ≈ 18 %, sonnet; read handover and v01 only, no new slice done (remaining v01 parts — bar hover/urgent states, menus, dialogs, lock/suspend — need a headless bar kit; no O block answers)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -242,7 +243,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 22:50 Dubai
+# Round 29 pulse, Tue 24 Nov 22:55 Dubai
 
 Plan: 179 done, 2 now, 1 running, 26 todo, 12 wait
 
@@ -259,7 +260,7 @@ Plan: 179 done, 2 now, 1 running, 26 todo, 12 wait
 | lock and login | 85 | 85 | 43 | 3 | 26 | 5 |
 | terminal and prompt | 50 | 50 | 34 | 2 | 9 | 10 |
 | launcher and menus | 46 | 46 | 34 | 0 | 11 | 6 |
-| windows and compositor | 49 | 49 | 34 | 4 | 10 | 12 |
+| windows and compositor | 49 | 49 | 37 | 1 | 10 | 12 |
 | learning | 112 | 112 | 92 | 4 | 14 | 6 |
 | chess | 4 | 4 | 4 | 0 | 0 | 0 |
 | typing | 3 | 3 | 3 | 0 | 0 | 0 |
@@ -271,7 +272,7 @@ Plan: 179 done, 2 now, 1 running, 26 todo, 12 wait
 | docs and figures | 17 | 17 | 12 | 0 | 5 | 0 |
 | other | 89 | 89 | 33 | 3 | 50 | 1 |
 | the close (S112, S113) | 19 | 19 | 7 | 0 | 12 | 0 |
-| **all** | 708 | 708 | 403 | 40 | 236 | 52 |
+| **all** | 708 | 708 | 406 | 37 | 236 | 52 |
 
 ## Done rows
 
@@ -458,6 +459,7 @@ Plan: 179 done, 2 now, 1 running, 26 todo, 12 wait
 ## Last commits
 
 ```
+b7dc55f9 Tue 22:50 r29 C: O100: the pairing window reads: bluetui has no colours to set, so its window alone gets five of the palette's (kawa-term --inks, build-themes' bluetui/inks): chosen row 1.67 and 1.79 to 12.66 and 11.06 : 1, heads, frame and keys ≥ 7; kit shots both themes; contrast 132 pairs 0 under, test_term_float 120/0, test_quick 370/0, test_contrast 23/0
 14551a1b Tue 22:47 r29 A: plan: x01 wait (needs his live session), v01 now; i10 finding 1 judged
 a9432b49 Tue 22:43 r29 C: lg1 (O92): the login is the lock: kawa-greet draws LOCK4's own pictures (typed frames 0 px from the lock's, both moods; its last picture 0 px from the frame before), LK-2 gone (45 files; the ISO's guard lives in build-iso-art.py), six login states in the sheets (0 px outside the palette); test_greeter 91/0 (13 red before), test_lock 194/0, generated 280/0, design_doc 74/0, report_rows 293/0, report 129/0, iso_tools 84/0, setup 242/0, upkeep still running; S79.0 S185.1j S87.6 settled (nitpicks 11/0)
 dbec1077 Tue 22:41 r29 A: O100/fg2: seven figure audit rows judged at 1:1 both themes beside their captions (s61e6b5, s61e6c6 pass; the rest annotated), fg2 done
@@ -472,7 +474,6 @@ c144c0e4 Tue 13:17 r29 A: x01 O88: owner shot sets s86a s97b closed with today's
 b922a3c0 Tue 13:15 r29 C: lp4 O97 O98: no word to be read is faint on the learning pages, the words one row a term (25 a screen), three desks in the titles and a test that counts them; four closes open again with what is left; the day's rule in the standard; sheets.sh shoots the tree's lessons (learn 273/0, learn_review 73/0, wording 12/0, page 41/0); rows lp5 lw1 cm1
 e8c8b448 Tue 13:13 r29 A: x01 O96: books (real covers, pages, bars), clipboard (11 entries, the picture under the cursor) and app-share (two screens with sizes) re-made from today's desktop and looked at 1:1 beside their captions; yazi-drives paragraph and lazygit-stage caption say what is drawn (lazygit's selection stops at delta's colour resets: a finding in ROUGH.md); the plays kept in tools/figplays (test_learn 273/0)
 2162582f Tue 12:50 r29 A: x01 O88: audit rows s61e6c s61e6c2 s61e6b2 s61e6b6 s61e6b7 pass with their commits; plan note
-24689c4f Tue 12:47 r29 A: x01 O88: app-bluetui re-made from today's desktop (kit play on docs/build/render/lib/fakebluez.py, both themes looked at 1:1; caption true; light's selected row reads badly: a finding; test_learn 273/0)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
