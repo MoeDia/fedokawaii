@@ -100,6 +100,8 @@ def cut(theme, name, under, pad=12):
     rows = [y for y in range(h) if sum(1 for x in range(0, w, 2) if px[x, y]) > 40]
     cols = [x for x in range(w) if sum(1 for y in range(0, h, 2) if px[x, y]) > 40]
     x0, y0, x1, y1 = cols[0] + 12, rows[0] + 44, cols[-1] + 13, rows[-1] + 45
+    if px[w - 1, rows[0]]:    # (a panel against the screen's right edge: its own border lies in the 12 px the crop left out)
+        x1 = a.width
     return a.crop((max(0, x0 - pad), max(44, y0 - pad), min(a.width, x1 + pad), min(a.height, y1 + pad)))
 
 
