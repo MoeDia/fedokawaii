@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 11:35): 33 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 28 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Wed 25 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 689 open, 58 settled in the last hour, 18.7/h over 6 h: finished Thu 26 Nov 00:00.
+ROWS LEFT (Tue 24 Nov 11:40): 33 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 28 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 09:00. Nitpicks (S207.1: nothing ships while one is open): 689 open, 58 settled in the last hour, 18.7/h over 6 h: finished Thu 26 Nov 00:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -215,7 +215,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 11:35 Dubai
+# Round 29 pulse, Tue 24 Nov 11:40 Dubai
 
 Plan: 177 done, 2 now, 1 running, 30 todo, 6 wait
 
@@ -429,6 +429,7 @@ Plan: 177 done, 2 now, 1 running, 30 todo, 6 wait
 ## Last commits
 
 ```
+93eb81f2 Tue 11:35 r29 A: x01: plan note, five figures re-made
 95900f64 Tue 11:33 r29 A: O88 x01: Guide figures clipboard notes books (with files in both lists) menu-drives menu-change re-made from today's repo desktop (kit play, both themes, looked at 1:1); wallpaper-picker not (kit has no pictures: empty preview box)
 942ad28a Tue 11:20 r29 A: x01 O88: audit rows s61e6c3 s110b2 pass with their commits; seven figure rows carry the exact list of figures still of 10-11 Nov; A9 wait (his dwl not restarted), x01 now (notes only)
 c67ea6f5 Tue 11:19 r29 C: O94: the palette check takes the theme's own tokens only (test_palette_shots 16/0: the other theme's ground, LK-2's inks, the old gold, 808080 each named; all passed before); C4 C6 C7 0 px outside; O93: S79.0 open (the login's handheld, row vi)
@@ -443,7 +444,6 @@ a5f20dab Tue 10:53 r29 A: i10: slice 1, light surfaces looked at 3x, five findin
 270ea521 Tue 10:41 r29 C: n04: the family's rods cover 8 px of the box, not 9 (S186.2a, O87: 21 px of paper above and below the rows against 20 at the sides; now 20 on all four, both themes, pad.txt; test_panel 854/0, test_menu 84/0, test_power 52/0, test_system 37/0); the bar's small r as wide as its ink ('ar' ended 18 px before the arrow, 'us' 16: both 16; test_bargaps 9/0, red before on the old font)
 c34f62f2 Tue 10:40 r29 A: vi: closed (login and boot checked from art, no finding; i04 now)
 b1f6f976 Tue 10:34 r29 A: vi: third slice noted (chess dark decided, glyph gaps listed)
-5f3c07bd Tue 10:32 r29 C: conductor: O89 O69 r29-commit from a worktree of HEAD (rt/commit-test 11/0, 7/4 before), O70.2 O61.1 r29-row (rt/row-test 11/0), O61.2 the sitting prompt, O62 on r03, sh00 wait
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
