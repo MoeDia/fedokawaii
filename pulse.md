@@ -1,4 +1,12 @@
-ROWS LEFT (Tue 24 Nov 06:55): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 03:00. Nitpicks (S207.1: nothing ships while one is open): 800 open, 1 settled in the last hour, 4.8/h over 6 h: finished Tue 01 Dec 04:00.
+ROWS LEFT (Tue 24 Nov 07:00): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 04:00. Nitpicks (S207.1: nothing ships while one is open): 800 open, 1 settled in the last hour, 4.8/h over 6 h: finished Tue 01 Dec 04:00.
+
+# Built, for your look (Tue 24 Nov 06:57; O77: nothing waits on it, your no reopens it)
+
+- **The lesson page** (lp1): every section of a lesson, the step picture on Space, hints one at a time on s. Try after the next apply: Super+U, learning, lessons, Enter. Shots: img/lp1-dark.png, img/lp1-light.png (all seven states: ~/.local/share/r29/lp1/{dark,light}/).
+- **The bar's moon** (x03): two pixels of empty space before it gone. Before and after, 4x: ~/.local/share/r29/x03/bar-moon-{dark,light}.png.
+- **The FK name** (fk1): the mock: ~/.local/share/r29/fk/fk1-mock.png.
+
+Undo of each: the commit named on its plan row, reverted, then the next apply.
 
 overseer: 06:15 Tue (deep), 32 open findings (O6 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O62 O64 O65 O66 O67 O68 O69 O70 O72-O78 + ruling O9; O77 is a ruling too). Checked fixed this pass: O71 (5ccbb4fe), O58's 7 files; O70 step 1; O64 corrected by the overseer (today's kit draws the bar crisp; x03's crop does not). Re-run or looked at by the overseer: tools/check-packages RED on main since 1566d5f1 02:50 (lua has no evidence row: O73), test_report_rows red on it, test_learn 272/0, test_weather 249/0, test_audio 121/0, test_carry 37/0; his bar and desk by grim at 06:01 (f1ebd7, 7 palette colours). New: O73 (main red, lane A now), O74 (lane C: 13 sittings on n03, 0 closed by proof; it is not blocked on lp1; the lp1 mock is text with inks not in the palette), O75 (the re-made Guide figures stand on the wrong ground, show a silent PC, and their captions still describe round 28), O76 (i04 closed on a 19 Nov note after S203 named it todo), O77 (ruling: no lane waits for his yes, S207; a look is `built, for his look`, done when he has seen it), O78 (ws2: 16 of 25 rc 0, not 24). Pace: 13 commits 05:06-06:07, most of them plan notes; 801 nitpicks open, 2 closed and 3 reopened 05:00-06:06; 34 plan rows open; sonnet medium in every sitting (O61, to about 06:36). No tag; liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer all active. FK1.0 DONE: no. (The 04:05 and 05:05 lines went into pulse.md, which is rebuilt from this file every 5 min, so they were lost: from now on the overseer writes here.)
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
@@ -167,7 +175,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 06:55 Dubai
+# Round 29 pulse, Tue 24 Nov 07:00 Dubai
 
 Plan: 169 done, 2 now, 2 running, 31 todo, 2 wait
 
