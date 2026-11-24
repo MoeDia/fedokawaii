@@ -1668,7 +1668,7 @@ them; on a vermilion tile they turn the other ink instead. Whatever a click open
 button lit while it is on screen. Here it is at twice its size, in three pieces; the table below
 walks along it from left to right.
 
-<!-- fig:bar | The bar, dark and light, at twice its size: the left end, the middle, the right end — the tiles of washi, the workspace you are on under its vermilion seal, the clock's hanging scroll with the music's wings, the tiles on the right. -->
+<!-- fig:bar | The bar, dark and light, at twice its size: the left end, the middle, the right end — the workspaces as three boxes (the one you are on filled), the date and the clock with its seconds and the weather, and the arrow that opens quick settings. -->
 
 | # | Part | What it shows | Click |
 |---|---|---|---|
@@ -1731,21 +1731,17 @@ while it waits is in ch. 40.
 
 ## 6.6 Locking the screen
 
-<!-- fig:lock | The lock screen in both themes: the night with its stars and one stone lantern (dark); the day and one sun (light). A few typed keys: stars lit, birds hovering. -->
+<!-- fig:lock | The lock screen in both themes: the desk's one colour and, in the middle, a box with one square for each key you have typed, the newest in the accent. -->
 
-The **lock screen** (gtklock, started by `kawa-lock`) is a picture, not a form. On the dark
-theme it is a night sky: small stars, and one stone lantern alone in the middle, its flame
-alive, rising and falling slowly. On the light theme it is the day and one sun. No date, no
-time, no words, no keys. It comes down over the desktop like a hanging scroll, on a lacquer
-rod, in under a second.
+The **lock screen** (gtklock, started by `kawa-lock`) is the desk's own colour and nothing else: no
+date, no time, no art. In the middle is one box built like a window. It comes down over the desktop
+like a hanging scroll, on a lacquer rod, in under a second.
 
-Each character you type lights one new star somewhere in the sky — or, by day, adds one small
-bird that hovers there. Where it lands is chance; it never tells which key. A deleted
-character takes the last one away. A wrong password: the stars (the birds) drop away and the
-lantern (the sun) shakes once — type it once more. The right one: they travel into the
-lantern's flame (into the sun), the flame fills its box, and the scroll rolls up off the
-desktop, which was there all along. With Caps Lock on, the stars and birds you type are red:
-a password typed in capitals is wrong, so press Caps Lock first. The login screen (§6.1)
+Each character you type puts one small square in the box, the same squares as the bar's workspaces; the
+newest is in the accent. Which key it was is never shown. A deleted character takes the last one away; with
+nothing typed, a thin accent bar blinks. A wrong password: the box shakes and its squares are gone — type it
+once more. The right one: the scene rolls up off the desktop, which was there all along. What the password
+check says is one short line of words low on the screen. The login screen (§6.1)
 still shows the lock of before: a tanuki at a temple gate.
 
 A wrong password is answered at once — within half a second. Fedora's own setting waits two
@@ -1767,7 +1763,7 @@ or music plays:
 
 | What you do | What happens |
 |---|---|
-| nothing, for 15 minutes | the screensaver: the lock asleep — the same night with its stars still and the lantern's light out but for one ember that pulses slowly; by day the sun is a ring. It comes down as the lock does. The lock comes up under it, so the first key or move of the mouse only ends it: the lock is there, the lantern lit again, and the key itself goes nowhere |
+| nothing, for 15 minutes | the screensaver: the lock asleep — the desk's colour alone, the box hidden. It comes down as the lock does. The lock comes up under it, so the first key or move of the mouse only ends it: the lock is there, with its box, and the key itself goes nowhere |
 | nothing, for 30 minutes | the screens power off (windows stay where they were); the first key wakes them |
 | a video or music playing (the browser, mpv, any player), or a program holding off idleness | none of the two: they wait until it stops |
 | **Super+Escape** (or *lock* in the power menu) | the screen locks; still locked 90 seconds later, the computer sleeps. Unlock before then and it stays awake |
@@ -2165,7 +2161,7 @@ or one click on the bar away. They all work the same way, so learning one teache
 
 ## 8.1 Menus
 
-<!-- fig:menus | Quick settings, the sound panel, the power menu and the calendar, on both themes. -->
+<!-- fig:menus | Quick settings, the sound panel (volume, outputs and inputs), the power menu and the calendar, on both themes. -->
 
 **Quick settings** (**Super+X**, or the bar's arrow at its right end) is a panel of its own,
 dropping down from the bar's right end. It never repeats what the bar right above it says (the
@@ -12566,16 +12562,16 @@ These words come up throughout this Part. The ones Part IV taught are there for 
 
 ## 35.1 The menu, entry by entry
 
-<!-- fig:system | The system's control (Super+U): what is due at the right of each entry, how things stand in the pane — the status on the dark theme, the move to the next Fedora on the light. -->
+<!-- fig:system | Super+U, the short menu, on both themes: update, undo last update, then learn, typing, chess and play, each with its sign. -->
 
-**Super+U** opens it (or `fedokawaii` in a terminal): a small
-window with nothing to search, only fifteen entries in three parts (守 upkeep, 卓 desktop, 案 help) — **↑ ↓** (or **j k**) to choose, the mark
-at the right of each saying what is due, and beside them a pane with how things stand for the
-entry under the cursor. **Enter** runs it in the same window — what changes the system asks
-for your password — and a key afterwards brings the menu back with its marks brought up to
-date; **Esc** (or **q**) closes it. The long jobs — *update*, *upgrade*, *repair*, *theme*,
-*settings*, *backup* — run in a window that stays open when you click elsewhere or switch
-workspace (§8.1): leave it working, and come back to it.
+**Super+U** opens a short menu of six rows, each with its sign and its own letter: *update* (**u**),
+*undo last update* (**n**), then *learn* (**l**), *typing* (**t**), *chess* (**c**) and *play* (**p**).
+**↑ ↓** (or **j k**) choose, **Enter**, a click or the letter opens the row, **Esc** (or Super+U again)
+closes the menu. *Update* and *undo last update* each open a window of their own, that stays open when you
+click elsewhere or switch workspace (§8.1): leave it working, and come back to it. The rest of what looks
+after the system — status, verify, repair, drift, snapshots, backup, settings — is the full control, **`fedokawaii`**
+in a terminal: only fifteen entries in three parts (守 upkeep, 卓 desktop, 案 help), the mark at the right of
+each saying what is due, and beside them a pane with how things stand for the entry under the cursor. Its entries:
 
 | Entry | Does | Its mark |
 |---|---|---|
@@ -15391,7 +15387,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | drives | `configs/home/.config/udiskie/config.yml` (what opens by itself, the hook); `bin/kawa-drives` (the notices, the mark, the menu, eject); `configs/home/.config/yazi/plugins/drives.yazi/main.lua` (M in yazi) | YAML · bash · Lua | `kawa-drives` at once; udiskie's file at the next login; M the next time yazi starts | drives |
 | autostart, idle and lock times | `configs/home/.config/dwl/autostart.sh` (the `swayidle` line: seconds) | POSIX sh | next login | autostart |
 | the lock screen | `bin/kawa-lock`; its layout: `configs/home/.config/fedokawaii/lock.ui`; its colours: `configs/home/.config/fedokawaii/themes/{dark,light}/gtklock.css` | bash · GTK UI XML · CSS | the next lock | — |
-| the lock's and login's pictures, the boot splash | `tools/build-lock.py` draws the lock and its sleep from `art/lock.txt` (the night, the lantern, a key's star and bird, the sun; nothing fetched); `tools/build-lk2.py` the login's scene (`greet-*`, `configs/setup/greeter`: a Game Boy screen and its tanuki); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
+| the lock's and login's pictures, the boot splash | `tools/build-lock4.py` draws the lock and its sleep (the desk's colour, the box, a key's square; nothing fetched); `tools/build-lk2.py` the login's scene (`greet-*`, `configs/setup/greeter`: a Game Boy screen and its tanuki); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
 | icons | `art/icons.txt` — `#` is a pixel. The menu draws them into the font with `tools/build-icons.py`, fetching fontTools once | text grids | next login | icons |
 | pointers | `art/cursors.txt`, then `python3 tools/build-cursors.py` in the copy | text grids | at the next theme switch (dwl loads them again), else the next login | — |
 | packages | `lib/manifest.sh`, and a row in `PACKAGES.md` | bash lists | apply installs them (repair) | packages |
@@ -16408,7 +16404,7 @@ a package is §42.11.
 | launcher and every menu | `kawa-panel` (this repository, Python and GTK), through `kawa-menu` | one look for the launcher, every menu and quick settings, one process; its sums answered as you type |
 | terminal | foot | fast, live dark/light palettes, prompt integration, pictures (Sixel) |
 | login | greetd + `kawa-greet` (this repository, Python and GTK) in cage | the lock screen's twin: your password only, in the theme you last had; cage is the smallest compositor that shows one window |
-| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as a pixel-art scene — a night sky and one stone lantern, or the day and its sun; every typed key a star or a bird —; wlopm powers the screens off without moving windows |
+| lock / idle | gtklock (`kawa-lock`) · swayidle · wlopm | gtklock takes a module of ours (kawa-lockmod), which draws the lock as the desk's colour with one box, every typed key a square in it; wlopm powers the screens off without moving windows |
 | quick settings | `kawa-panel` (this repository, Python and GTK) · `kawa-quick` | a panel of tiles and meters, drawn on the pixel grid in the theme's colours; the launcher and the menus are the same panel's |
 | clipboard | wl-clipboard · cliphist · fzf · `kawa-clipkeep` (this repository, C) | history of text and pictures with a searchable window and picture previews (ImageMagick, as sixels); copies that outlive their program — the one clipboard keeper for wlroots is not packaged for Fedora, and a small one is quick to check |
 | notifications | mako | |
