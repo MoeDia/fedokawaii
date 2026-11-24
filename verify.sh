@@ -450,6 +450,13 @@ if [[ ! -x $yz ]]; then
 else
   check "files: the desktop's yazi ${YAZI_TAG:-?} (src/yazi/yazi.patch) runs" U bash -c '[[ $("$1" --version 2>/dev/null) == *"Patch  : fedokawaii"* ]]' _ "$yz"
 fi
+# pairing: the desktop's bluetui (setup.sh: build_bluetui — src/bluetui/bluetui.patch, the pinned tag)
+bt=$TARGET_HOME/.local/bin/bluetui
+if [[ ! -x $bt ]]; then
+  fail "the desktop's bluetui not built: no pairing window" "update or repair builds it"
+else
+  check "pairing: the desktop's bluetui ${BLUETUI_TAG:-?} (src/bluetui/bluetui.patch) runs" U bash -c '[[ $("$1" --version 2>/dev/null) == "bluetui ${2#v}" ]]' _ "$bt" "${BLUETUI_TAG:-}"
+fi
 # the file dialog: yazi through xdg-desktop-portal-termfilechooser, which setup.sh builds — the
 # only one (portals.conf names no other), so not built means apps have no file dialog at all
 tfc=/usr/local/libexec/xdg-desktop-portal-termfilechooser

@@ -87,5 +87,18 @@ if ! fresh yazi "$sum"; then
   stamp yazi "$sum"
 fi
 
+c=$(pin BLUETUI_COMMIT)
+sum=$({ cat "$repo/src/bluetui/bluetui.patch"; echo "$c"; } | sha256sum)
+if ! fresh bluetui "$sum"; then
+  {
+    checkout bluetui https://github.com/pythops/bluetui.git "$c" "$repo/src/bluetui/bluetui.patch" \
+      && CARGO_HOME=$prefix/cargo CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+        bash -c 'cd "$1" && cargo build --release --locked' _ "$prefix/src/bluetui" \
+      && cp "$prefix/src/bluetui/target/release/bluetui" "$prefix/bin/bluetui"
+  } >"$prefix/log/bluetui.log" 2>&1 || fail bluetui
+  rm -rf "$prefix/src/bluetui"
+  stamp bluetui "$sum"
+fi
+
 bash "$repo/tools/kit-tree-home.sh" "$prefix/home" >"$prefix/log/home.log" 2>&1 || fail home
 echo "kit-tree: $prefix: $(git -C "$repo" rev-parse --short HEAD)"

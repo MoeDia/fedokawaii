@@ -126,6 +126,22 @@ if [[ ! -s $c ]]; then
 fi
 [[ $(sha256sum "$c" | cut -d' ' -f1) == "$crates" ]] || { echo "build-iso: yazi's crates are not the pinned bytes (sha256)" >&2; rm -f "$c"; exit 1; }
 cp --reflink=auto "$c" "$work/pinned/$crates"
+# ── bluetui's crates (BLUETUI_CRATES_SHA256): the same, at BLUETUI_COMMIT
+say "bluetui's crates"
+crates=$(set +u; source "$work/src/lib/upstream.sh" && echo "$BLUETUI_CRATES_SHA256")
+c=$cache/crates/bluetui-$crates.tar.zst
+if [[ ! -s $c ]]; then
+  y=$work/bluetui-crates
+  git clone -q --branch "$(set +u; source "$work/fedokawaii.conf" && echo "$BLUETUI_TAG")" "$cache/git/bluetui.git" "$y"
+  mkdir -p "$y/.cargo" "$cache/crates"
+  (cd "$y" && CARGO_HOME=$work/cargo-home cargo vendor --locked --versioned-dirs vendor >.cargo/config.toml 2>"$work/vendor.log") \
+    || { tail -n5 "$work/vendor.log" >&2; exit 1; }
+  tar -C "$y" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --format=gnu \
+    -cf - .cargo/config.toml vendor | zstd -q -T1 -12 >"$c.part"
+  mv "$c.part" "$c"; rm -rf "$y" "$work/cargo-home"
+fi
+[[ $(sha256sum "$c" | cut -d' ' -f1) == "$crates" ]] || { echo "build-iso: bluetui's crates are not the pinned bytes (sha256)" >&2; rm -f "$c"; exit 1; }
+cp --reflink=auto "$c" "$work/pinned/$crates"
 # ── neovim's tools from GitHub (lib/upstream.sh NVIM_GH_TOOLS) and treesitter's parsers: the commit's
 # config in a scratch home, its plugins from the bundles above, Mason and prefetch.lua run there; then
 # mason/ and site/ as one sorted tar, the scratch home in their files written @HOME@ (setup makes it

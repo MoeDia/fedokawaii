@@ -52,7 +52,7 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Terminal for apps | xdg-terminal-exec | F | programs that ask for a terminal get foot |
 | Auth dialogs | lxqt-policykit | F | |
 | USB drives | udiskie + udisks2 + `kawa-drives` · exfatprogs · dosfstools · ntfs-3g | F | sticks, disks and SD cards open by themselves under `/run/media/$USER`; `kawa-drives` gives the notices, the bar's drive mark, yazi's **M** and the eject that says "safe to unplug"; exFAT and FAT tools check, repair and name the usual sticks; ntfs-3g opens NTFS whether or not the kernel has its own NTFS driver (Fedora's kernels have changed which one they build) |
-| Bluetooth | bluez + bluetui | F + GH (musl, SHA-256 pinned) | controller dongle; pairing in a floating terminal window (quick settings → *pair a device*) |
+| Bluetooth | bluez + bluetui (built with `src/bluetui/bluetui.patch`: a device's name whole) | F + git (GitHub, pinned commit) | controller dongle; Fedora's rust + cargo build bluetui (`build_bluetui`, its crates on the stick), the checkout gone after; pairing in a floating terminal window (quick settings → *pair a device*) |
 | Files | yazi (built with `src/yazi/yazi.patch`: its pop-ups the desktop's panels; `ya` from its release) + 7zip + file | git (GitHub, pinned commit) + GH + F | Fedora's rust + cargo build it (`build_yazi`), the checkout and its objects gone after. 7-Zip: archive previews and extraction; `file`: types |
 | Office | LibreOffice Writer · Calc · Impress + libreoffice-gtk3 · hunspell-en · hunspell-ar | F | open and edit Word, Excel and PowerPoint files (and OpenDocument), the defaults for them (a `.csv` stays VisiData's); drawn by GTK 3, so it follows the theme; English and Arabic spelling — Arabic is its right-to-left language here (`/etc/dconf`, Theme). Only these three: no Base, Draw or Math; Java and the offline help are never taken as weak dependencies |
 | Reading | zathura (+ mupdf, cb) | F | PDF, EPUB, CBZ; the books window's comic covers and page counts come from 7z (Files' 7zip; a RAR comic's from unrar) |
@@ -118,7 +118,7 @@ before setup started plus the manifest — anything else is reported by name.
 | a separate clock script | waybar's own clock module shows seconds and wakes on the second by itself |
 | tuigreet, wlogout, fastfetch | kawa-greet (the login screen), a power menu of its own (`kawa-power`), the own `fetch` |
 | npm for Claude Code | Claude Code now ships an official signed dnf repo (Node.js and npm are back, for yt-dlp and Mason — see below) |
-| openssl/alsa/dbus devel, cmake | bluetui comes as a release binary; yazi's build (Rust + cargo, kept: update rebuilds it) needs none of them |
+| openssl/alsa/dbus devel, cmake | bluetui's and yazi's builds (Rust + cargo, kept: update rebuilds them) need none of them (bluetui's dbus is vendored in its crates) |
 | GStreamer plugins + `@multimedia` group | nothing installed uses GStreamer (mpv = ffmpeg; Firefox decodes with its own FFmpeg libraries) |
 | x264, x265, svt-av1, libaom, dav1d, opus, lame, flac, … CLI/lib packages | pulled in by ffmpeg where needed; the CLI encoders duplicated ffmpeg |
 | google-noto-sans-arabic-fonts | fontconfig sends Arabic to Noto Naskh; Sans Arabic was never used |
@@ -128,7 +128,7 @@ before setup started plus the manifest — anything else is reported by name.
 | unzip | 7zip opens zip files too (`7z x`) |
 | bsdtar | 7z lists and opens the books window's comics: one archive tool |
 | mediainfo | ffprobe (part of ffmpeg) tells the same about a video or song |
-| pavucontrol, blueman | terminal programs first: wiremix (Fedora's package) is the mixer, bluetui (GitHub release, pinned) pairs devices — both open in a floating foot window and wear the theme; no GTK window, nothing to start at login |
+| pavucontrol, blueman | terminal programs first: wiremix (Fedora's package) is the mixer, bluetui (built, pinned commit) pairs devices — both open in a floating foot window and wear the theme; no GTK window, nothing to start at login |
 | EasyEffects, Calf | one sound-processing stack, PipeWire's own: an equaliser is its filter-chain's param_eq when wanted (handbook §15.6) — nothing running beside PipeWire, no Qt program kept for one job |
 | A browser flags file | Firefox's settings are its policy; what its start needs (`MOZ_ENABLE_WAYLAND=1`) is in `kawa-browser` |
 | `keepcache`, `skip_if_unavailable`, `clean_requirements_on_remove` in dnf config | already Fedora's defaults |

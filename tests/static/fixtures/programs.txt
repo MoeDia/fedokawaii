@@ -256,7 +256,6 @@ python3             dep       python3 tuned     # tuned is a python program (fir
 # ── yazi and the rest from their releases, and what setup builds ─────────────────────────
 satty               upstream  -
 ya                  upstream  -
-bluetui             upstream  -
 lazygit             upstream  -                 # (its release; the COPR dejan/lazygit is no longer kept)
 herdr               upstream  -                 # (its release: Claude Code sessions side by side)
 localsend           built     install_localsend # lib/upstream.sh: its release, a folder (~/.local/share/localsend), linked from ~/.local/bin
@@ -265,6 +264,7 @@ kawa-saver          built     kawa-saver        # theme.sh, from src/kawa-saver 
 kawa-rgb            built     kawa-rgb          # theme.sh, from src/kawa-rgb (a service of the system's)
 dwl                 built     DWL_TAG           # setup.sh, from codeberg + src/dwl
 yazi                built     YAZI_TAG          # setup.sh, from GitHub + src/yazi
+bluetui             built     BLUETUI_TAG       # setup.sh, from GitHub + src/bluetui
 vi                  built     /usr/local/bin/vi # setup.sh: a script that runs nvim (yazi's ${EDITOR:-vi})
 syncplay            built     install_syncplay  # setup.sh (lib/upstream.sh): its pinned source, a starter in ~/.local/bin
 ble-attach          built     install_blesh     # setup.sh (lib/upstream.sh): ble.sh's commands, built from its

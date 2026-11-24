@@ -143,7 +143,7 @@ ripgrep|fedora|https://packages.fedoraproject.org/pkgs/rust-ripgrep/ripgrep/|202
 rocm-smi|fedora|https://packages.fedoraproject.org/pkgs/rocm-smi/rocm-smi/|2026-11-04|rocm-smi-7.2.1-4.fc45 from fedora (dnf repoquery)
 rpmfusion-free-release|rpmfusion-free|https://rpmfusion.org/Configuration|2026-10-14|manifest 2026-10-14 — rpmfusion-free (https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-44.noarch.rpm)
 rpmfusion-nonfree-release|rpmfusion-nonfree|https://rpmfusion.org/Configuration|2026-10-14|manifest 2026-10-14 — rpmfusion-nonfree (https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-44.noarch.rpm)
-rust|fedora|https://packages.fedoraproject.org/pkgs/rust/rust/|2026-11-05|rust-1.99.1-2.fc45 from updates (dnf repoquery); yazi's build (rust-version 1.95 in its Cargo.toml)
+rust|fedora|https://packages.fedoraproject.org/pkgs/rust/rust/|2026-11-05|rust-1.99.1-2.fc45 from updates (dnf repoquery); yazi's build (rust-version 1.95 in its Cargo.toml) and bluetui's (edition 2024)
 cargo|fedora|https://packages.fedoraproject.org/pkgs/rust/cargo/|2026-11-05|cargo-1.99.1-2.fc45 from updates (dnf repoquery); yazi's build
 rustup|fedora|https://packages.fedoraproject.org/search?query=rustup|2026-10-14|manifest 2026-10-14
 ShellCheck|fedora|https://packages.fedoraproject.org/search?query=ShellCheck|2026-10-14|manifest 2026-10-14
@@ -166,8 +166,8 @@ udiskie|fedora|https://packages.fedoraproject.org/search?query=udiskie|2026-10-1
 udisks2|fedora|https://packages.fedoraproject.org/search?query=udisks2|2026-10-14|manifest 2026-10-14
 unrar|rpmfusion-nonfree|https://download1.rpmfusion.org/nonfree/fedora/releases/45/Everything/x86_64/os/repoview/unrar.html|2026-11-04|unrar-7.2.7-1.fc45 from rpmfusion-nonfree (dnf repoquery)
 upstream:ble.sh|github:akinomyoga/ble.sh|https://github.com/akinomyoga/ble.sh/commit/d81fd54feb0d996fdff20dca27eaf0201f7015cc|2026-10-14|a commit fetched by its hash is its own pin
-upstream:bluetui|github:pythops/bluetui|https://github.com/pythops/bluetui/releases/download/v0.8.2/bluetui-x86_64-linux-musl|2026-10-21|sha256 b476ee473cb4… matches the pin (downloaded and measured; the newest release)
 upstream:dwl|codeberg:dwl/dwl|https://codeberg.org/dwl/dwl/releases/tag/v0.9|2026-10-21|v0.9 (2026-09-20) is the newest release, for wlroots 0.20 — setup itself refuses a tag that does not resolve to DWL_COMMIT
+upstream:bluetui|github:pythops/bluetui|https://github.com/pythops/bluetui/releases/tag/v0.8.3|2026-11-25|v0.8.3 (2026-11-22) is the newest release; built here from its tag at 8a208b3aa7545b4f0a22664359038b851cf638b1 (git ls-remote), with src/bluetui/bluetui.patch — setup refuses a tag that does not resolve to BLUETUI_COMMIT
 upstream:herdr|github:herdrdev/herdr|https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64|2026-10-21|sha256 14d9e8bc8b4a… matches the pin (downloaded and measured; the newest release)
 upstream:lazygit|github:jesseduffield/lazygit|https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_linux_x86_64.tar.gz|2026-11-10|sha256 0a23f429a95f matches the pin (downloaded and measured; equals the release asset digest in the GitHub API); the newest release (v0.66.3, 2026-11-07)
 upstream:localsend|github:localsend/localsend|https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-x86-64.tar.gz|2026-10-21|sha256 287690a9a8eb… matches the pin (downloaded and measured; the newest release, its files as 1.18.0's)

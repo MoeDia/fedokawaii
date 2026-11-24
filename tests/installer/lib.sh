@@ -409,7 +409,6 @@ releases() {
   tool() { printf '#!/bin/sh\necho "%s %s"\n' "$1" "$2" >"$3"; chmod 755 "$3"; }
   mkdir -p "$r/satty" "$r/yazi/yazi-x86_64-unknown-linux-musl" "$r/lg" "$r/jb"
   tool satty 0.22.0 "$r/satty/satty"; tool yazi 26.9.1 "$r/yazi/yazi-x86_64-unknown-linux-musl/yazi"; tool ya 26.9.1 "$r/yazi/yazi-x86_64-unknown-linux-musl/ya"
-  tool bluetui 0.8.3 "$FKH/dl/bluetui-x86_64-linux-musl"     # (no archive: the release file is the binary)
   fake_herdr "$FKH/dl/herdr-linux-x86_64"                    # (no archive either)
   # (lazygit's and LocalSend's versions and file names as lib/upstream.sh pins them)
   local lgfile lsv
@@ -589,6 +588,9 @@ built() {
   printf '#!/bin/sh\necho "Yazi"; echo "    Version: 26.9.1"; echo "    Patch  : fedokawaii"\n' >"$W/home/fkuser/.local/bin/yazi"
   chmod 755 "$W/home/fkuser/.local/bin/yazi"
   { printf '%s\n' "$(conf_val YAZI_TAG)" "$(conf_val YAZI_COMMIT)"; cat "$REPO/src/yazi/yazi.patch"; } | sha256sum | cut -d' ' -f1 >"$W/home/fkuser/.local/share/fedokawaii/upstream/yazi.built"
+  # bluetui, as build_bluetui leaves it: the binary and the record of what it was built from
+  printf '#!/bin/sh\necho "bluetui 0.8.3"\n' >"$W/home/fkuser/.local/bin/bluetui"; chmod 755 "$W/home/fkuser/.local/bin/bluetui"
+  { printf '%s\n' "$(conf_val BLUETUI_TAG)" "$(conf_val BLUETUI_COMMIT)"; cat "$REPO/src/bluetui/bluetui.patch"; } | sha256sum | cut -d' ' -f1 >"$W/home/fkuser/.local/share/fedokawaii/upstream/bluetui.built"
   : >"$W/var/lib/systemd/linger/fkuser"; : >"$W/dev/ntsync"
   asobi_world
   # every manifest package installed and marked as yours; the services setup enabled

@@ -36,18 +36,12 @@ reset_calls; up "install_upstream_bin $satty"; eq "$RC" 0; has "$OUT" "satty v0.
 case_ "ya (a zip with two binaries in a folder): the one it asks for, yazi itself built here (build_yazi)"
 up 'install_upstream_bin "${UPSTREAM[1]}"'; eq "$RC" 0
 [[ ! -e $W$H/.local/bin/yazi && -x $W$H/.local/bin/ya ]] && _ok || _no "ya missing, or the release's yazi installed"
-case_ "bluetui (the release file is the binary itself, no archive): installed under the tool's name"
-up 'install_upstream_bin "${UPSTREAM[2]}"'; eq "$RC" 0
-has "$OUT" "verified: bluetui-x86_64-linux-musl"; has "$OUT" "✔ bluetui v0.8.3 → ~/.local/bin (bluetui)"
-eq "$(fk "$H/.local/bin/bluetui" 2>&1)" "bluetui 0.8.3" "runs as ~/.local/bin/bluetui"
-eq "$(cat "$W$H/.local/share/fedokawaii/upstream/bluetui")" v0.8.3
-
 case_ "lazygit (its binary at the archive's top, beside LICENSE and README): installed alone, its tag recorded"
 up 'install_upstream_bin "$(printf "%s\n" "${UPSTREAM[@]}" | grep "^lazygit|")"'; eq "$RC" 0
 has "$OUT" "✔ lazygit v0.66.3 → ~/.local/bin (lazygit)"
 [[ -x $W$H/.local/bin/lazygit && ! -e $W$H/.local/bin/LICENSE && ! -e $W$H/.local/bin/README.md ]] && _ok || _no "lazygit missing, or its LICENSE / README put in ~/.local/bin"
 eq "$(cat "$W$H/.local/share/fedokawaii/upstream/lazygit")" v0.66.3
-case_ "herdr (its release file is the binary itself, like bluetui's): installed under the tool's name"
+case_ "herdr (its release file is the binary itself, like the others'): installed under the tool's name"
 up 'install_upstream_bin "$(printf "%s\n" "${UPSTREAM[@]}" | grep "^herdr|")"'; eq "$RC" 0
 has "$OUT" "verified: herdr-linux-x86_64"; has "$OUT" "✔ herdr v0.9.5 → ~/.local/bin (herdr)"
 eq "$(fk "$H/.local/bin/herdr" --version 2>&1)" "herdr 0.9.5" "runs as ~/.local/bin/herdr"

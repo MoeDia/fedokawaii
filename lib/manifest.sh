@@ -84,7 +84,7 @@ PKG_BUILD=(             # kept installed: theme.sh rebuilds dwl (config.h, patch
                                               #   gdk-pixbuf; Wayland and sd-bus as above
   fcft-devel tllist-devel utf8proc-devel   # …and foot (the terminal, with src/foot/foot.patch): its font
                                            #   library, its list macros, grapheme clusters
-  rust cargo            # …and yazi (the files, with src/yazi/yazi.patch): setup.sh's build_yazi. Fedora's, updated with
+  rust cargo            # …and yazi (the files, with src/yazi/yazi.patch): setup.sh's build_yazi, and bluetui (build_bluetui). Fedora's, updated with
                         #   the system; your own Rust to learn with is rustup's, apart (below)
 )
 # dwl's config.mk ships XWayland commented out; X11 apps need it on

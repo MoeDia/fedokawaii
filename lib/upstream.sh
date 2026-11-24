@@ -15,9 +15,7 @@ UPSTREAM=(
   "satty|gabm/Satty|v0.22.0|satty-x86_64-unknown-linux-gnu.tar.gz|eb7a028c4a5ce331c2f355add8e2b807a7d697fe4495f7e1965786a4f6bcd5b8|satty"
   # (ya, yazi's helper, from its release; yazi itself is built here with the desktop's patch: setup.sh, build_yazi)
   "yazi|sxyazi/yazi|v26.9.1|yazi-x86_64-unknown-linux-musl.zip|9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d|ya"
-  # (Bluetooth pairing in a terminal; its release file is the binary itself, static. v0.8.3, 2026-11-22: fixes and an
-  # ascii mode, the keys unchanged (compare v0.8.2...v0.8.3); sha256 measured 2026-11-23, the same as the asset digest)
-  "bluetui|pythops/bluetui|v0.8.3|bluetui-x86_64-linux-musl|45df073c86b6e09fe5cb605532aa05e05632ff820ab48489001c5e758ec021a4|bluetui"
+  # (bluetui, Bluetooth pairing in a terminal, is built here with the desktop's patch: setup.sh, build_bluetui)
   # (0.66.3, 2026-11-07: fixes only — sha256 measured 2026-11-10, the same as the release asset digest from the GitHub API)
   "lazygit|jesseduffield/lazygit|v0.66.3|lazygit_0.66.3_linux_x86_64.tar.gz|0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b|lazygit"
   # (Claude Code sessions side by side, each marked working, blocked or idle: "Agents" in the
@@ -132,10 +130,13 @@ pinned_files() {
 TFC_REPO=https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser.git
 MAKO_REPO=https://github.com/emersion/mako.git
 YAZI_REPO=https://github.com/sxyazi/yazi.git
+BLUETUI_REPO=https://github.com/pythops/bluetui.git
 # yazi's crates, crates.io's and its ratatui fork's on GitHub: one tar.zst of `cargo vendor --locked
 # --versioned-dirs` at YAZI_COMMIT and its .cargo/config.toml (tools/build-iso.sh makes it, the same
 # bytes each time, and refuses any other sum), in pinned_dir by this sum; a new YAZI_COMMIT, a new sum
 YAZI_CRATES_SHA256=436f47e690c4c486dbbe673437023bceff7c690553fcd092d0e0d07000e7c904
+# bluetui's crates, the same way (its own: one tar.zst of `cargo vendor --locked --versioned-dirs` at BLUETUI_COMMIT)
+BLUETUI_CRATES_SHA256=7eb8a4290ca10e8baee9ebbb30905c11f2612d18c673cb6186a143cc181034d4
 BLESH_CONTRIB_REPO=https://github.com/akinomyoga/blesh-contrib.git
 # pinned_repos — "NAME URL REF", one a line: every bundle pinned_git reads (tools/build-iso.sh makes
 # each: a tag, or the commit for ble.sh, whose contrib/ submodule comes at the commit ble.sh names)
@@ -144,6 +145,7 @@ pinned_repos() {
   echo "termfilechooser $TFC_REPO refs/tags/$TFC_TAG"
   echo "mako $MAKO_REPO refs/tags/$MAKO_TAG"
   echo "yazi $YAZI_REPO refs/tags/$YAZI_TAG"
+  echo "bluetui $BLUETUI_REPO refs/tags/$BLUETUI_TAG"
   echo "blesh $BLESH_REPO $BLESH_COMMIT"
   echo "blesh-contrib $BLESH_CONTRIB_REPO $BLESH_COMMIT:contrib@blesh"
   nvim_pins | while IFS=" " read -r name url commit branch; do echo "nvim-$name $url $commit"; done
@@ -185,11 +187,12 @@ pinned_all_here() {
   while IFS=" " read -r url sum; do [[ -f $(pinned_dir)/$sum ]] || return 1; done < <(pinned_files)
   while IFS=" " read -r name rest; do [[ -f $(pinned_dir)-git/$name.bundle ]] || return 1; done < <(pinned_repos)
   [[ -f $(pinned_dir)/$YAZI_CRATES_SHA256 ]] || return 1   # (its ratatui comes from GitHub too)
+  [[ -f $(pinned_dir)/$BLUETUI_CRATES_SHA256 ]] || return 1
   [[ -f $(pinned_dir)/nvim-tools.tar.zst ]]   # (Mason's GitHub tools and treesitter's parsers)
 }
 
 # fetch_pinned URL SHA256 [NAME] → the stick's copy (pinned_dir) or else downloaded, checked,
-# unpacked into a fresh dir; sets REL_DIR. A release file that is no archive (bluetui's is the
+# unpacked into a fresh dir; sets REL_DIR. A release file that is no archive (herdr's is the
 # binary itself) is put there as NAME. Returns 1 (nothing installed) when the download fails or
 # its checksum is not the pinned one.
 fetch_pinned() {

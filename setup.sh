@@ -1781,6 +1781,63 @@ s_yazi() {
   ((CONTAINED_RC == 0)) || log "yazi did not build (why: above, or $LOG_FILE): no file manager until update or repair builds it"
 }
 
+# ── bluetui: Bluetooth pairing in a terminal, built with the desktop's patch (src/bluetui/bluetui.patch: a device's name whole) ──
+# As yazi: the pinned tag at the pinned commit, its crates from the stick (BLUETUI_CRATES_SHA256) or crates.io, thin LTO; then
+# ~/.local/bin/bluetui and the record of what it was built from; the checkout gone. If it fails nothing is installed, verify
+# says so, and update and repair build it again.
+bluetui_bin() { printf '%s' "$TARGET_HOME/.local/bin/bluetui"; }
+bluetui_record() { printf '%s' "$TARGET_HOME/.local/share/fedokawaii/upstream/bluetui.built"; }
+bluetui_sum() {   # what the build was made from: the pins and the patch
+  { printf '%s\n' "${BLUETUI_TAG:-}" "${BLUETUI_COMMIT:-}"; cat "$REPO_DIR/src/bluetui/bluetui.patch"; } | sha256sum | cut -d' ' -f1
+}
+bluetui_current() {   # built at BLUETUI_TAG with the patch, and runs
+  [[ -x $(bluetui_bin) && $(cat "$(bluetui_record)" 2>/dev/null) == "$(bluetui_sum)" ]] || return 1
+  [[ $(as_user "$(bluetui_bin)" --version 2>/dev/null) == "bluetui ${BLUETUI_TAG#v}" ]]
+}
+build_bluetui() {
+  local src=$TARGET_HOME/.local/src/bluetui built jobs mem from crates
+  [[ ${BLUETUI_TAG:-} =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ && ${BLUETUI_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] \
+    || die "fedokawaii.conf: BLUETUI_TAG must look like v0.8.3, BLUETUI_COMMIT be its 40-character commit"
+  command -v cargo >/dev/null || die "cargo is missing (lib/manifest.sh, PKG_BUILD) — update installs it"
+  as_user mkdir -p "$TARGET_HOME/.local/src"
+  as_user rm -rf -- "$src"
+  pinned_git bluetui "$BLUETUI_REPO"; from=$GIT_FROM
+  retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet "${GIT_DEPTH[@]}" --branch "$BLUETUI_TAG" "$from" "$src" || yazi_fail "$src" "could not clone $from"
+  [[ $(as_user git -C "$src" rev-parse "$BLUETUI_TAG^{commit}") == "$BLUETUI_COMMIT" ]] \
+    || yazi_fail "$src" "bluetui's tag $BLUETUI_TAG does not point at the pinned commit $BLUETUI_COMMIT — refusing to build"
+  as_user git -C "$src" apply - <"$REPO_DIR/src/bluetui/bluetui.patch" || yazi_fail "$src" "src/bluetui/bluetui.patch does not apply to bluetui $BLUETUI_TAG"
+  crates=$(pinned_dir)/$BLUETUI_CRATES_SHA256
+  if [[ -f $crates ]]; then   # (the stick's crates and cargo's source replacement: no crates.io)
+    [[ $(sha256sum "$crates" | cut -d' ' -f1) == "$BLUETUI_CRATES_SHA256" ]] || yazi_fail "$src" "$crates is not bluetui's pinned crates (sha256)"
+    as_user tar -C "$src" --zstd -xf "$crates" .cargo/config.toml vendor || yazi_fail "$src" "could not unpack bluetui's crates ($crates)"
+  else
+    # shellcheck disable=SC2016  # (the inner shell's words)
+    retry 3 10 as_user env CARGO_HOME="$src/.cargo" bash -c 'cd "$1" && cargo fetch --locked' _ "$src" >>"$LOG_FILE" 2>&1 \
+      || yazi_fail "$src" "could not fetch bluetui's crates (the last lines of $LOG_FILE say why)"
+  fi
+  jobs=$(nproc 2>/dev/null) || jobs=1
+  mem=$(awk '/^MemAvailable:/ { print int($2 / 1024 / 1536) }' /proc/meminfo 2>/dev/null)
+  [[ $mem =~ ^[0-9]+$ ]] && ((mem < jobs)) && jobs=$mem
+  ((jobs < 1)) && jobs=1
+  # shellcheck disable=SC2016  # (the inner shell's words)
+  as_user env CARGO_HOME="$src/.cargo" CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+    bash -c 'cd "$1" && cargo build --release --locked -j "$2"' _ "$src" "$jobs" >>"$LOG_FILE" 2>&1 \
+    || yazi_fail "$src" "the bluetui build failed (the last lines of $LOG_FILE say why)"
+  built=$src/target/release/bluetui
+  [[ -f $built && ! -L $built ]] || yazi_fail "$src" "the bluetui build did not make its binary"
+  [[ $(as_user "$built" --version 2>/dev/null) == "bluetui ${BLUETUI_TAG#v}" ]] || yazi_fail "$src" "the bluetui just built does not run"
+  as_user mkdir -p "$TARGET_HOME/.local/bin" "$(dirname "$(bluetui_record)")"
+  user_put 0755 "$(bluetui_bin)" <"$built" || yazi_fail "$src" "could not write ~/.local/bin/bluetui (is the disk full?)"
+  bluetui_sum | user_put 0644 "$(bluetui_record)" || die "could not record the bluetui build"
+  as_user rm -rf -- "$src"
+  bluetui_current || die "bluetui $BLUETUI_TAG is not in place after installing it"
+  ok "pairing: bluetui $BLUETUI_TAG with a device's name whole (src/bluetui/bluetui.patch)"
+}
+s_bluetui() {
+  contained build_bluetui
+  ((CONTAINED_RC == 0)) || log "bluetui did not build (why: above, or $LOG_FILE): no pairing window until update or repair builds it"
+}
+
 # ── torrents: Prowlarr (a rootless container) finds them, kawa-torrents downloads them ──
 # One API key between the two. Its master copy is ~/.config/fedokawaii/secrets.sh (yours,
 # 600): Prowlarr gets it as a podman secret (podman keeps that copy in its own store, yours
@@ -2713,6 +2770,7 @@ phase3() {
   step "3.07b2 notices: mako ${MAKO_TAG:-} (pinned, the desktop's frame)" s_mako
   step "3.07b2a terminal: foot ${FOOT_TAG:-} (pinned, its font escape)" s_foot
   step "3.07b3 files: yazi ${YAZI_TAG:-} (pinned, the desktop's pop-ups)" s_yazi
+  step "3.07b4 pairing: bluetui ${BLUETUI_TAG:-} (pinned, a name whole)" s_bluetui
   step "3.07c Syncplay $SYNCPLAY_TAG (pinned commit, no window)" s_syncplay
   step "3.07e ble.sh ${BLESH_COMMIT:0:7} (pinned commit: the shell's typing)" s_blesh
   step "3.08 Prowlarr + torrents (wired together)"     s_torrents
@@ -3105,6 +3163,7 @@ update_steps() {
   if ! mako_current; then step_on "the notices' mako (${MAKO_TAG:-}, the desktop's frame)" build_mako; fi
   if ! foot_current; then step_on "the terminal's foot (${FOOT_TAG:-}, its font escape)" build_foot; fi
   if ! yazi_current; then step_on "yazi (${YAZI_TAG:-}, the desktop's pop-ups)" build_yazi; fi
+  if ! bluetui_current; then step_on "bluetui (${BLUETUI_TAG:-}, a device's name whole)" build_bluetui; fi
   # (libtorrent comes with dnf, Fedora's own: only checked here)
   step_on "torrents" torrents_up
   # Prowlarr's newest image, fetched now (it runs on demand: its next start uses it); the
@@ -3526,6 +3585,7 @@ r_filechooser() { tfc_current || build_filechooser; }   # the yazi file dialog, 
 r_mako() { mako_current || build_mako; }                # the notices' mako, built if missing, not MAKO_TAG or its patch changed
 r_foot() { foot_current || build_foot; }                # the terminal's foot, the same
 r_yazi() { yazi_current || build_yazi; }                # yazi, built if missing, not YAZI_TAG or its patch changed
+r_bluetui() { bluetui_current || build_bluetui; }       # bluetui, the same
 r_theme() {      # every config back as the repo has it, dwl and the C helpers rebuilt if needed —
   # only where the theme was chosen: a "Setup only" machine keeps its own configs
   if [[ ! -f $TARGET_HOME/.local/state/fedokawaii/theme-applied ]]; then
@@ -3567,6 +3627,7 @@ heal_all() {
   ((net)) && heal "the notices' mako (${MAKO_TAG:-}, the desktop's frame)" r_mako
   ((net)) && heal "the terminal's foot (${FOOT_TAG:-}, its font escape)" r_foot
   ((net)) && heal "yazi (${YAZI_TAG:-}, the desktop's pop-ups)" r_yazi
+  ((net)) && heal "bluetui (${BLUETUI_TAG:-}, a device's name whole)" r_bluetui
   heal "torrents (its program, Fedora's libtorrent)" torrents_up
   ((net)) && heal "neovim's plugins (at their lock's commits)" r_nvim
   ((net)) && heal "Python and Rust (uv's CPython, rustup's stable, Mason's tools)" r_dev

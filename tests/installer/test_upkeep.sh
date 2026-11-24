@@ -116,6 +116,13 @@ tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '
 back built; echo stale >"$YREC"; fk_plain sed -i "s/^YAZI_CRATES_SHA256=.*/YAZI_CRATES_SHA256=$CS/" "$W$TK/lib/upstream.sh"
 echo other >"$TMP/cr.other"; fk_plain install -D -m 644 "$TMP/cr.other" "$W/var/lib/fedokawaii/pinned/$CS"; reset_calls
 tk --update; has "$OUT" "is not yazi's pinned crates (sha256)"; not_called 'cargo\] '; eq "$(cat "$YREC")" stale "not recorded as built"
+case_ "bluetui off its pin (a patch changed): the update builds it from its pinned tag, fetching its crates, and records it; in place: left alone"
+BREC=$W/home/fkuser/.local/share/fedokawaii/upstream/bluetui.built
+back built; reset_calls; tk --update; eq "$RC" 0; not_called 'git\] .*clone .*bluetui'
+back built; echo stale >"$BREC"; reset_calls
+tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '|')"; called 'git\] .*clone .*bluetui'; called 'cargo\] build --release --locked -j'
+eq "$(cat "$BREC")" "$( { printf '%s\n' "$(conf_val BLUETUI_TAG)" "$(conf_val BLUETUI_COMMIT)"; cat "$REPO/src/bluetui/bluetui.patch"; } | sha256sum | cut -d' ' -f1)"
+[[ ! -e $W/home/fkuser/.local/src/bluetui ]] && _ok || _no "the checkout left behind"
 case_ "a machine where lpf built Spotify's app: verify says so; the update hands lpf, the recipe and the app to dnf's clean-up, then takes lpf's account and folder"
 back built; fk bash -c '. /usr/local/bin/_lib.sh; fake_lpf_era'
 fkrun bash "$TK/verify.sh"; has "$OUT" "lpf and Spotify's old app are still installed"

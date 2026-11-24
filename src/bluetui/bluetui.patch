@@ -1,0 +1,27 @@
+src/bluetui/bluetui.patch — the desktop's bluetui (setup.sh: build_bluetui), against BLUETUI_TAG/BLUETUI_COMMIT (fedokawaii.conf).
+bluetui 0.8.3 gives the name column of its device tables a fixed width (Max(25), Length(20)) and cuts a longer name
+mid-word ("Xbox Wireless Controll"). Here the name's column takes what the values leave (Fill(1)): a name whole.
+The release binary (lib/upstream.sh) is no longer installed. The tree: tools/bluetui-patch.sh.
+
+diff --git a/src/app.rs b/src/app.rs
+index f30b20f..a88b863 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -408,7 +408,7 @@ impl App {
+ 
+         let mut widths = vec![
+             Constraint::Length(1),
+-            Constraint::Max(25),
++            Constraint::Fill(1), // fedokawaii: a name whole, never cut mid-word
+             Constraint::Length(7),
+             Constraint::Length(9),
+         ];
+@@ -511,7 +511,7 @@ impl App {
+             .collect();
+         let rows_len = rows.len();
+ 
+-        let widths = [Constraint::Length(20), Constraint::Length(20)];
++        let widths = [Constraint::Length(20), Constraint::Fill(1)]; // fedokawaii: a name whole
+ 
+         let new_devices_table = Table::new(rows, widths)
+             .header(
