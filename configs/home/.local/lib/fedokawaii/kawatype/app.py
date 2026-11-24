@@ -374,7 +374,7 @@ class Screen:
         the rule is burnt, 0–1 (a lesson's progress); tail: words at the rule's right end"""
         if len(name) > w - 4:        # (never an ellipsis: cut at a word, or the name's end goes)
             name = name[:max(w - 3, 0)].rsplit(' ', 1)[0][:max(w - 4, 0)]
-        s = fg(ACCENT_TEXT) + icon + OFF + '  ' + fg(STRONG) + name + OFF + ' '
+        s = fg(MUTED) + icon + OFF + '  ' + fg(STRONG) + name + OFF + ' '
         used = width(s)
         room = w - used
         tail_w = width(tail)

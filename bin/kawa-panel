@@ -3413,12 +3413,12 @@ def main(argv):
                 box(cr, cx + dx, y + dy, 1, 1, ink)
 
     def heading(cr, icon, name, x, y, value=""):
-        """A part of a panel or a menu (§4): its icon (12 px, accent_text) in the icon column at
+        """A part of a panel or a menu (§4): its icon (12 px, muted) in the icon column at
         the content's first cell, its name strong from cell 3, 8 px, then the rule — waku, on
         the row's row 10 — to the content's right edge (or 8 px before a value at its end, muted)."""
         right = panel.size[0] - PAD - BORDER
         ty = y + (ROW - LINE) // 2
-        row_icon(cr, x, y, ic.get(icon, icon), "accent_text")
+        row_icon(cr, x, y, ic.get(icon, icon), "muted")
         w = text(cr, x + HEAD_X, ty, name, "strong")
         if value:
             if "+" in value and chord_parts(value)[0][0] == "cap":   # (a chord that opens it: its keycaps, §4)

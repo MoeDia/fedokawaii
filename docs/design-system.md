@@ -59,7 +59,7 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `accent` | `eb5324` Jasper Red | `a84222` Brick Red | vermilion fill: the bar's end tiles, the workspace stamp, the focused window's hairline |
 | `accent_hi` | `f47b58` Jasper Red → White 0.2 | `cb6336` Brick Red → Apricot Orange 0.45 | vermilion lit: a vermilion tile under the pointer, a key held down, a stamp's thump (§11) |
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
-| `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: a heading's icon, US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
+| `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
 | `select` | `181715` ground (no band) | `e8e3c2` ground | what is selected where no band can be drawn (a terminal's list, a toolkit): the ground itself; the words change colour (`text_on_select`) |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
@@ -285,7 +285,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   lies under it — the wallpaper, a window and its words — shows faintly, at 4 %; everything the
   panel draws is opaque), the frame, 16 px of pad, content on the grid. Sized to its content in
   whole cells.
-- **Heading**: its icon (12 px) in `accent_text` in the icon column at the content's first cell,
+- **Heading**: its icon (12 px) in `muted` (one accent, the cursor's row alone: O5, 25 Nov 2026; every sign alike in the panels, Learn, typing and torrents) in the icon column at the content's first cell,
   its name in `strong` from cell 3 (x 24), 8 px, then the **rule** — **waku**: the
   1 px `edge2` rail on the row's row 10 (the minus's), a 1 × 3 brass stop at each end, a brass stud (a plus, 3 × 3)
   every 17 px, centred so the rule is its own mirror, in the corners' kanagu inks; never taller than 3 rows, no red —
@@ -438,7 +438,7 @@ Motion — how any of these changes over time — is §11.
 
 The same grammar in characters (Sumi Term, 10 × 20 cells); columns counted from the screen's
 content, inside its margin of one cell:
-- **Heading**: its icon (Sumi Icons Term, two cells) at column 0 in `accent_text`, its name from
+- **Heading**: its icon (Sumi Icons Term, two cells) at column 0 in `muted`, its name from
   column 3 in `strong`, a space, then `─` in `edge2` to the content's last column. A blank line
   under it; two blank lines above it (none at the top of a pane). No dashed rule anywhere.
 - **Row**: its icon at column 1, its name from column 4 in `text`; a value right-aligned a column in from the

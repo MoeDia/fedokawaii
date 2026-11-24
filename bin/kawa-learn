@@ -380,7 +380,7 @@ class Page:
         self.render(self.text.split("\n"), lines, width, 0)
         return lines
 
-    def ink_icon(self, name, ink=ACCENT_TEXT):
+    def ink_icon(self, name, ink=MUTED):
         return (self.icons.get(name, "·"), ink)
 
     # (adds a run of blank lines before what comes next, however many were asked: the most wins)
@@ -1460,7 +1460,7 @@ class App:
     def heading_row(self, put, r, x, w, icon, name, value):
         """a **Heading** (§3): the icon, the name, the rule as far as the value, the value muted"""
         rule = w - 3 - cols(name) - 1 - cols(value) - 1
-        runs = [(self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, STRONG)]
+        runs = [(self.icon(icon), MUTED), ("  ", ""), (name, STRONG)]
         if rule >= 1:
             runs += [(" ", ""), ("─" * rule, EDGE2), (" ", ""), (value, MUTED)]
         put(r, x, runs)
@@ -1494,7 +1494,7 @@ class App:
         le = self.cursor
         course = self.course
         rule = max(0, w - 3 - cols(le["title"]) - 1)
-        put(1, x, [(self.icon(PART_ICON[le["part"]]), ACCENT_TEXT), ("  ", ""), (le["title"], STRONG)]
+        put(1, x, [(self.icon(PART_ICON[le["part"]]), MUTED), ("  ", ""), (le["title"], STRONG)]
             + ([(" ", ""), ("─" * rule, EDGE2)] if rule else []))
         r = 3
         key = 8
@@ -1809,7 +1809,7 @@ class App:
         room = w - 3 - cols(name) - 1 - (cols(place) + 1)
         seen = min(1.0, (self.ptop + view) / total)
         red = room if self.at_end() else int(room * seen)
-        head = [(self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, STRONG)]
+        head = [(self.icon(icon), MUTED), ("  ", ""), (name, STRONG)]
         if room >= 1:      # (a tile too narrow for them: the name alone)
             head += [(" ", ""), ("─" * red, ACCENT), ("─" * (room - red), EDGE2), (" ", ""), (place, MUTED)]
         if rows > 1:
@@ -2201,7 +2201,7 @@ class App:
         marks = [(self.icon("SEAL") if lid in c.done else self.icon("BOX_OFF"), ACCENT_TEXT if lid in c.done else FAINT)
                  for lid in pair]
         marks = [m for mk in marks for m in (mk, (" ", ""))][:-1]
-        head = [(self.icon("SEAL"), ACCENT_TEXT), ("  ", ""), ("today", STRONG)]
+        head = [(self.icon("SEAL"), MUTED), ("  ", ""), ("today", STRONG)]
         tail = marks + ([("   ", ""), (how_long(n["minutes"]), MUTED)] if n else [])
         row(1, head + [(" " * max(1, inner - 4 - run_cols(head) - run_cols(tail)), "")] + tail)
         row(2, [])
@@ -2428,7 +2428,7 @@ class App:
         self.aside_top = max(0, min(self.aside_top, self.aside_most))
         self.aside_body = [plain(ln) for ln in body]
         rule = w - 3 - cols(name) - 1 - cols(value) - 1
-        head = [(self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, STRONG)]
+        head = [(self.icon(icon), MUTED), ("  ", ""), (name, STRONG)]
         if rule >= 1:
             red = int(rule * (self.aside_top + fit) / len(body)) if self.aside_most else 0      # (as far as he has seen: a lesson's)
             head += [(" ", ""), ("─" * red, ACCENT), ("─" * (rule - red), EDGE2), (" ", ""), (value, MUTED)]

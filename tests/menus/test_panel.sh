@@ -822,8 +822,8 @@ has "$d" 'cursor(cr, it.x - BAND_OUT, it.y, it.w + 2 * BAND_OUT, it.h - (ROW - F
 has "$d" 'cursor(cr, it.x, it.y, it.w, it.h, FAM_POINTER)' "…the family's rows the same cursor"
 has "$(cat "$REPO/bin/kawa-panel")" 'box(cr, at - 2, y + (h - 9) // 2 + j, min(j, 8 - j) + 1, 1, "select_edge")' "the pointer: 5 x 9, its tip right, on the band's middle"
 lacks "$(cat "$REPO/bin/kawa-panel")" 'YUBI' "one pointer, never bobbing (S163.5, v9-spec 4: selection without animation)"
-case_ "a heading's pixels: its icon (accent_text) in the icon column, its name (strong) from cell 3, the rule — waku (P1 4, S12): the 1 px edge2 rail on the row's row 10, a brass stop at each end, a stud every 17 px, centred — to the content's edge (8 px before a value, muted, at its end)"
-has "$d" 'row_icon(cr, x, y, ic.get(icon, icon), "accent_text")'
+case_ "a heading's pixels: its icon (muted) in the icon column, its name (strong) from cell 3, the rule — waku (P1 4, S12): the 1 px edge2 rail on the row's row 10, a brass stop at each end, a stud every 17 px, centred — to the content's edge (8 px before a value, muted, at its end)"
+has "$d" 'row_icon(cr, x, y, ic.get(icon, icon), "muted")'
 has "$d" 'w = text(cr, x + HEAD_X, ty, name, "strong")'
 has "$d" 'waku(cr, sx, y + 10, right - sx)'
 has "$d" 'box(cr, x, y, n, 1, "edge2")'
