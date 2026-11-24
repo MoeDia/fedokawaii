@@ -1,6 +1,6 @@
-week 19 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 23:54, its last action: Tue 24 Nov 23:54 lane A sitting ended its turn, next one started
+week 19 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 23:59, its last action: Tue 24 Nov 23:59 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Tue 24 Nov 23:55): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 17:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 4 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 14:00.
+ROWS LEFT (Wed 25 Nov 00:00): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 18:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 4 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 14:00.
 
 # For you, first
 
@@ -30,6 +30,11 @@ ROWS LEFT (Tue 24 Nov 23:55): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tu
 - **A lesson's column** (S21.1a, O97): 88 columns as built | 66 (you once said 60 to 70): img/lp4-page-88-66.png. Nothing waits: 88 stays unless you say 66.
 - **start opens the day on its review** (lw1) while cards are due, then the lesson; every fourth lesson asks you to explain it back at its end.
 - **The lights** (S186): the cooler goes dark with everything (off) and shows the temperature (on): yours to look at, quick settings, more, lights.
+- **The chess board in the middle of its window** (B5, 45526d46): 33 px over and under it (it was 19 and 47), and the course written in sentences. Before | after: img/b5-chess.png. Try: Super+U, chess.
+- **The recorder's four pictures** (B5): a screen, a screen with music, a region, a region with music (two rows shared a speaker). img/b5-record.png. Try: Super+Shift+R.
+- **Super+W's preview in a hairline**, centred (B5): img/b5-wallpaper.png. **Super+Shift+U: no icon twice**: img/b5-config.png. **The timer** keeps its width while it runs ("cancel").
+- **The cursor's red edge in the lessons and typing** (B5), as in every other terminal screen; the typing window centred: img/b5-cursor-edge.png.
+- **Neovim's status line quiet** (B5): the tile is vermilion where keys write (INSERT), pale for a selection, quiet in NORMAL; no teal, yellow or blue tiles; the same parts in both themes: img/b5-nvim.png.
 - **The FK name** (fk1): the mock: ~/.local/share/r29/fk/fk1-mock.png.
 
 Undo of each: the commit named here or on its plan row, reverted, then the next apply.
@@ -248,7 +253,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 23:55 Dubai
+# Round 29 pulse, Wed 25 Nov 00:00 Dubai
 
 Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 
