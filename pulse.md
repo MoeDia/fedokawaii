@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 09:45): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 su2 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Wed 25 Nov 20:00. Nitpicks (S207.1: nothing ships while one is open): 763 open, 0 settled in the last hour, 6.8/h over 6 h: finished Sun 29 Nov 01:00.
+ROWS LEFT (Tue 24 Nov 09:50): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 su2 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Wed 25 Nov 20:00. Nitpicks (S207.1: nothing ships while one is open): 763 open, 0 settled in the last hour, 6.8/h over 6 h: finished Sun 29 Nov 01:00.
 
 # Built, for your look (Tue 24 Nov 08:01; nothing waits on it, your no reopens it)
 
@@ -176,6 +176,7 @@ budget: lane A 08:51 sonnet: O83 done 8168793f (nvim-picker/grep, lazygit-log/co
 budget: lane A 09:06 x01: fetch/terminal/colors figures + Guide 11.3 true to the one-line prompt, test_learn 272/0; commit held by another lane's red static (contrast, design_doc); left pointers, nvim-lsp, app-brave, PDFs
 budget: lane A 09:30 sonnet: O85 done (snacks_input autocomplete off, test red before, keys sweep), O86 figures re-made; commit held by lane C's kawa-learn ruff B007; left nvim-lsp, o42d
 budget: lane A 09:39 sitting: x01 only the held commit left (static red on lane C's bin/kawa-learn B007); no new work, ended.
+budget: lane A 09:45 sitting x01: nothing new built; O85/O86 commit still held by static red on lane C's uncommitted bin/kawa-learn:2144 B007 (not my file); retry r29-commit with autocmds.lua test_nvim_picker.sh guide figures once C commits.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -184,7 +185,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 09:45 Dubai
+# Round 29 pulse, Tue 24 Nov 09:50 Dubai
 
 Plan: 173 done, 2 now, 1 running, 32 todo, 3 wait
 
