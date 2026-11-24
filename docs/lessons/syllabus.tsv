@@ -1,8 +1,8 @@
 # the syllabus (sa01, re-ordered in sa29): DAY<TAB>PART-1-ID<TAB>PART-2-ID<TAB>HOW THEY COMPLEMENT EACH OTHER
 # Not read by lib/lessons.py: sa02 to sa11 write each lesson, the last one of each day writes days.tsv from this.
-# Part 1 = the system (ends with triad, kept for the very end of the round); a day is 25 to 30 minutes together.
+# Part 1 = the system (48 days, then reviews; one-md, once called triad, comes with row s151); a day is 25 to 30 minutes together.
 # Rule of pairing: what Part 1 shows the hands doing, Part 2 shows the mind doing, the same day.
-# From day 49 Part 1 is done: "-" in its place, the day is Part 2 alone (sb04 writes those lessons to 25 to 30 minutes).
+# From day 59 Part 1 is done: "-" in its place, the day is Part 2 alone, 15 to 30 minutes (the cards come before it).
 # Part 2's tracks (programming, about 30 minutes a day, tiny steps), in order:
 #   Python, the basics ........ days 1 to 11   (first-print to dictionaries)
 #   Bash scripting ............ days 12 to 19  (beside Part 1's terminal days: the desktop is built of shell scripts)
@@ -19,6 +19,20 @@
 #   C, modern (C23) ........... days 96 to 109  (sb07: memory as the machine sees it; ends on a copy of his dwl, in the dojo)
 #   Rust, Rustlings-style ..... days 110 to 114, then ratatui (day 115)
 #   Projects .................. days 116 to 121 (sb08g: the six reference projects in docs/projects, one a day, git history + README + licence)
+# The curricula each track is aligned with (S20.9: structure and a check, our own words; each page opened Tue 24 Nov 2026):
+#   Python .................... the Python tutorial 3.15, chapters 3 to 5, 7, 8 (https://docs.python.org/3/tutorial/)
+#   Bash, the terminal ........ MIT's Missing Semester 2026, the shell and the command-line environment (https://missing.csail.mit.edu/);
+#                               the Bash manual 5.3 (https://www.gnu.org/software/bash/manual/)
+#   Lua ....................... the Lua 5.5 manual (https://www.lua.org/manual/5.5/), Programming in Lua (https://www.lua.org/pil/)
+#   Debugging, git ............ the Missing Semester 2026, debugging and profiling, version control; Pro Git (https://git-scm.com/book/en/v2)
+#   Neovim .................... Neovim's own user manual (https://neovim.io/doc/user/usr_toc/)
+#   Tests, shipping, security . the Missing Semester 2026, packaging and shipping code, code quality; 2020, security
+#   SQL ....................... the PostgreSQL 18 tutorial, chapters 1 to 3 (https://www.postgresql.org/docs/18/tutorial.html)
+#   Web ....................... MDN's Learn web development (https://developer.mozilla.org/en-US/docs/Learn_web_development)
+#   TUI ....................... Textual's and Ratatui's tutorials (https://textual.textualize.io/tutorial/ · https://ratatui.rs/tutorials/)
+#   C ......................... none of his list teaches it: the GCC, glibc, make and GDB manuals, the C23 draft
+#   Rust ...................... the Rust Book, chapters 1 to 9 (https://doc.rust-lang.org/book/), Rustlings (https://rustlings.rust-lang.org/)
+#   Pictures .................. Julia Evans' way of one idea a drawing, an inspiration only (https://jvns.ca/)
 1	login-and-screen	first-print	the screen you see; the first thing the machine says for you
 2	six-keys	variables	keys are names for actions; a variable is a name for a value
 3	tiling-windows	numbers	windows share the screen by a rule; numbers share work by a rule
@@ -77,7 +91,7 @@
 56	firefox-reading-mode	git-branches	Firefox's Reader View; branches, trying without risk
 57	asobi-review	git-remote	asobi again; a remote, the code kept somewhere else
 58	system-review	nvim-never-stuck	the whole system once more; Neovim, never stuck
-59	triad	nvim-his-config	triad, the last piece (needs it installed); Neovim as he set it up
+59	-	nvim-his-config	Part 2 alone: Neovim as he set it up
 60	-	nvim-moves	Part 2 alone: moving in Neovim
 61	-	nvim-use-cases	Part 2 alone: Neovim for the jobs of every day
 62	-	tests-first	Part 2 alone: a test written before the code

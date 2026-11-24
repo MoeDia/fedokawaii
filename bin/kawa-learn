@@ -7,12 +7,12 @@ what a lesson asks you to type goes in the terminal next to it (Super+Enter). do
                           the review, the week, the concept map)
     kawa-learn ID         that lesson
     kawa-learn --part P   that part of the room: start lessons review week progress
-                          badges map (Super+U's learning rows)
+                          badges map words (Super+U's learning rows)
     kawa-learn --text [ID] [--cols N]  a lesson as plain text: today's next, or that one (a text
                           console: fedokawaii learn); on a terminal, in less, then its check
     kawa-learn --place    how far you are, a line of words (and the file Super+U's row reads)
 
-The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r w p b m f h), q closes; Esc
+The room: ↑ ↓ the list, Enter opens, a letter goes straight there (s l r w p b m v f h), q closes; Esc
 from anything comes back to it. Super+Q at any point, and the next start is where you were (chess
 and typing, from Super+U, keep their own place). A window under 40 × 10 says so and waits for more room.
 The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next one waits for its date).
@@ -20,8 +20,9 @@ A lesson: ↑ ↓ the wheel, Space a page, Enter a page and at its end the check
 the lesson, Enter then goes on; ← → the other of the pair; s a hint, the next, the answer; Esc back. A picture
 in sight: Space its next step, Backspace a step back.
 The day, too: r the daily review (five cards, a question, you type it, Enter shows the answer, y right, n wrong),
-m the concept map, a the week and the rank, e the explain-it-back note of the lesson under the cursor
-(~/notes/explain-ID.md, a checklist, opened in $EDITOR). Spaced as docs/lesson-standard.md says.
+m the concept map, v the words (every term of the course, its meaning, its lesson; a letter jumps; from a lesson
+too), a the week and the rank, e the explain-it-back note of the lesson under the cursor
+(~/notes/explain-ID.md, a checklist, opened in $EDITOR; every fourth lesson asks for it at its end). Spaced as docs/lesson-standard.md says.
 The source: docs/lessons, its format and the record's in lib/lessons.py, both in the toolkit
 ($KAWA_TOOLKIT; $KAWA_LEARN another folder of lessons). Kept: ~/.local/state/fedokawaii/days (the
 record), learn.at (where you stopped), learn.screen (the room's part you were in), learn.place (Super+U's row), reviews (every answer of the review).
@@ -66,9 +67,9 @@ MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks 
 ROOM_W = 60         # the room's list at most
 TODAY_ROWS = 7      # the room's today at most: frame, head, gap, name, two lines of its idea, frame
 PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
-         "progress": "p", "badges": "b", "map": "m", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
-LETTERS = "wbmf"    # the parts with no row in the room: their letter opens them
-ASIDES = ("review", "map", "about", "badges", "progress")   # the room's parts drawn as a page of rows
+         "progress": "p", "badges": "b", "map": "m", "words": "v", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
+LETTERS = "wbmvf"   # the parts with no row in the room: their letter opens them
+ASIDES = ("review", "map", "words", "about", "badges", "progress")   # the room's parts drawn as a page of rows
 UNROLL = 0.18       # a lesson opening, seconds (§11: the unroll, 180 on de)
 PRESS = 0.09        # a tour page's keys held down, seconds: 13 frames at 144 Hz, then up (§11: a press)
 
@@ -813,6 +814,11 @@ class Course:
     def note_path(self, lid):
         return os.path.join(HOME, "notes", f"explain-{lid}.md")
 
+    def asks_back(self, lid):
+        """every fourth lesson asks at its end to be explained back (S20.5), until its note is there"""
+        order = [x for d in self.days for x in lessons.ids(d)]
+        return order.index(lid) % 4 == 3 and not os.path.exists(self.note_path(lid))
+
     def make_note(self, le):
         """the explain-it-back note: written once, never over your words"""
         path = self.note_path(le["id"])
@@ -1321,6 +1327,8 @@ class App:
         self.rv = None
         self.at = 0             # the room's row under the cursor
         self.back = "home"      # where Esc from an aside goes
+        self.aside_top = None   # an aside: its first line in sight, the most that can be, its lines as text
+        self.aside_most, self.aside_body = 0, []
         self.kept = None        # the part learn.screen says
         self.guide = None       # the handbook's chapters, read when first opened
         self.tour = None
@@ -1386,7 +1394,7 @@ class App:
         elif rows >= 16:
             self.meter(put, rows - 4, x0 - 3, "days", *self.days_done())
         pairs = [("< >", "another day")] if len(course.days) > 1 and self.last_day()[0] > 1 else []
-        for more in (("r", "review"), ("m", "map"), ("a", "week")):
+        for more in (("r", "review"), ("m", "map"), ("v", "words"), ("a", "week")):
             if x0 + run_cols(keys_runs(*pairs, more)) < self.term.cols:      # (what does not fit whole is left out)
                 pairs.append(more)
         foot = keys_runs(*pairs)
@@ -1554,6 +1562,8 @@ class App:
             self.go_aside("review", "day")
         elif k == "m":
             self.go_aside("map", "day")
+        elif k == "v":
+            self.go_aside("words", "day")
         elif k == "a":
             self.go_aside("about", "day")
         elif k == "e":
@@ -1892,6 +1902,8 @@ class App:
             else:
                 n = self.after(le)
                 pairs.append(("enter", "next: " + n["title"] if n else "the day"))
+                if self.course.asks_back(le["id"]):
+                    pairs.append(("e", "in your own words"))
         pairs.append(("s", *self.next_layer()))
         name = self.in_sight()
         if name:
@@ -1937,6 +1949,10 @@ class App:
                     self.leave_page()
         elif k in ("n", "right", "l", "p", "left", "h"):
             self.other()
+        elif k == "v":
+            self.go_aside("words", "page")
+        elif k == "e" and self.at_end():
+            self.explain(self.lesson)
         elif k == "s":
             self.layer = (self.layer + 1) % (layers(self.lesson) + 1)
             self.again(self.top_block())
@@ -2236,7 +2252,7 @@ class App:
         elif key == "h":
             self.go_handbook()
         else:
-            self.go_aside({"r": "review", "w": "about", "m": "map", "b": "badges", "p": "progress"}[key])
+            self.go_aside({"r": "review", "w": "about", "m": "map", "v": "words", "b": "badges", "p": "progress"}[key])
 
     def draw_small(self):
         """a window under the room's least: said, in the room's inks, centred, nothing else"""
@@ -2256,6 +2272,8 @@ class App:
     def go_aside(self, screen, back="home"):
         self.screen = screen
         self.back = back
+        self.aside_top = None   # (None: where the part opens — the map, today's pair in sight)
+        self.term.write("\x1b[?1000;1003;1006l")     # (the wheel is arrows again: a part scrolls)
         self.term.wiped = True
         self.seal_drawn = None
         if screen == "review":
@@ -2292,9 +2310,22 @@ class App:
             ink = {"new": FAINT, "practising": ACCENT_TEXT, "learned": MUTED, "done": MUTED}
             for d in c.days:
                 for lid in lessons.ids(d):
-                    body.append([(mark[st[lid]], ink[st[lid]]), ("  ", ""), (c.by_id[lid]["title"], "" if st[lid] != "new" else FAINT),
-                                 ("  " + st[lid], MUTED)])
+                    # (a row: its mark, its name, at the right its state, or the day it comes on)
+                    said, quiet = (st[lid], MUTED) if st[lid] != "new" else (f"day {d[0]}", FAINT)
+                    name = plain(wrap([(c.by_id[lid]["title"], "")], max(1, w - 3 - cols(said) - 2))[0])
+                    body.append([(mark[st[lid]], ink[st[lid]]), ("  ", ""), (name, "" if st[lid] != "new" else MUTED),
+                                 (" " * max(2, w - 3 - cols(name) - cols(said)), ""), (said, quiet)])
             return ("MORTARBOARD", "concept map", f"{sum(1 for v in st.values() if v == 'learned')} learned", body)
+        if self.screen == "words":
+            terms = c.whole["glossary"]
+            for term in sorted(terms, key=str.casefold):
+                meaning, lid = terms[term]
+                title = c.by_id[lid]["title"]
+                room = w - cols(term) - cols(title)
+                body += [[]] * bool(body)
+                body.append([(term, STRONG)] + ([(" " * room, ""), (title, FAINT)] if room >= 2 else []))
+                body += [[("\u00a0\u00a0", "")] + ln for ln in wrap(inline(meaning), w - 2)]
+            return ("PAGES", "words", f"{len(terms)}", body)
         if self.screen == "badges":
             got = 0
             for name, far, asks in self.badges():
@@ -2342,11 +2373,12 @@ class App:
         if ahead:
             body.append([("next\u00a0\u00a0", FAINT), (ahead[0], "")] + ([(f"\u00a0\u00a0{ahead[1]} of {ahead[2]}", MUTED)] if ahead[2] > 1 else []))
         body += [[], [("why it works", STRONG)]]
-        for t in ("Worked examples first (Sweller and Cooper, 1985).",
-                  "Asking yourself beats rereading (Roediger and Karpicke, 2006).",
-                  "Review after 1, 3, 7, 14 days (Cepeda and others, 2006).",
-                  "Words and pictures together (Mayer, Multimedia Learning)."):
-            body += wrap([("· " + t, MUTED)], w)
+        # (the studies, each with its link: the DOI registry's own record of it, read Tue 24 Nov 2026)
+        for t, study, doi in (("Worked examples first.", "Sweller and Cooper, 1985", "10.1207/s1532690xci0201_3"),
+                              ("Asking yourself beats rereading.", "Roediger and Karpicke, 2006", "10.1111/j.1467-9280.2006.01693.x"),
+                              ("Review after 1, 3, 7, 14 days.", "Cepeda and others, 2006", "10.1037/0033-2909.132.3.354"),
+                              ("Words and pictures together.", "Mayer, Multimedia Learning, 2020", "10.1017/9781316941355")):
+            body += wrap([("· " + t, MUTED)], w) + wrap([("\u00a0\u00a0" + study + ", doi.org/" + doi, FAINT)], w)
         return ("CALENDAR", "this week", f"{wk['days']} of 7 days", body)
 
     def week_cal(self, days, today):
@@ -2365,33 +2397,65 @@ class App:
         rows, w = self.term.rows, max(1, min(MEASURE, self.term.cols - 4))
         x0 = max(1, (self.term.cols - w) // 2)
         icon, name, value, body = self.aside_lines(w)
-        body = [ln for runs in body for ln in (wrap(runs, w) if runs else [[]])]
+        if self.screen not in ("words", "map"):     # (their lines are laid out whole)
+            body = [ln for runs in body for ln in (wrap(runs, w) if runs else [[]])]
         name = plain(wrap([(name, "")], max(1, w - 3))[0])
         lines = [""] * rows
         margin = " " * x0
+        fit = max(0, rows - 6)
+        if self.aside_top is None:
+            show = self.course.place()[0] if self.screen == "map" else None
+            first = plain([(self.course.pair(show)[0]["title"], "")]) if show else ""
+            at = next((i for i, ln in enumerate(body) if first and first in plain(ln)), 0)
+            self.aside_top = at - fit // 2 if at >= fit else 0
+        self.aside_most = max(0, len(body) - fit)
+        self.aside_top = max(0, min(self.aside_top, self.aside_most))
+        self.aside_body = [plain(ln) for ln in body]
         rule = w - 3 - cols(name) - 1 - cols(value) - 1
         head = [(self.icon(icon), ACCENT_TEXT), ("  ", ""), (name, STRONG)]
         if rule >= 1:
-            head += [(" ", ""), ("─" * rule, EDGE2), (" ", ""), (value, MUTED)]
+            red = int(rule * (self.aside_top + fit) / len(body)) if self.aside_most else 0      # (as far as he has seen: a lesson's)
+            head += [(" ", ""), ("─" * red, ACCENT), ("─" * (rule - red), EDGE2), (" ", ""), (value, MUTED)]
         if rows > 1:
             lines[1] = margin + ansi(head)
-        for k, runs in enumerate(body[:max(0, rows - 6)]):
+        for k, runs in enumerate(body[self.aside_top:self.aside_top + fit]):
             lines[3 + k] = margin + ansi(runs)
         if rows > 4:
-            lines[rows - 2] = margin + ansi(wrap([(self.aside_keys(), MUTED)], w)[0])
+            lines[rows - 2] = margin + ansi(self.aside_keys())
         self.term.draw(lines, "\x1b[?25l")
 
     def aside_keys(self):
         rv = self.rv
         if self.screen != "review" or not rv["cards"] or rv["i"] >= len(rv["cards"]):
-            return "Esc back"
-        return "y right  ·  n wrong  ·  Esc back" if rv["shown"] else "type your answer  ·  Enter shows it  ·  Esc back"
+            return keys_runs(*[("a-z", "its words")] * (self.screen == "words"), ("esc", "back"))
+        return keys_runs(("y", "right"), ("n", "wrong"), ("esc", "back")) if rv["shown"] else keys_runs(("enter", "show the answer"), ("esc", "back"))
+
+    def scroll_aside(self, k):
+        """an aside's moving keys; in the words a letter goes to its first term: True when k was one"""
+        fit = max(1, self.term.rows - 6)
+        step = {"down": 1, "up": -1, "pgdn": fit, " ": fit, "pgup": -fit}
+        if self.screen != "words":
+            step |= {"j": 1, "k": -1}
+        if k in step:
+            self.aside_top = max(0, min((self.aside_top or 0) + step[k], self.aside_most))
+        elif k == "home" or (k == "g" and self.screen != "words"):
+            self.aside_top = 0
+        elif k == "end" or (k == "G" and self.screen != "words"):
+            self.aside_top = self.aside_most
+        elif self.screen == "words" and len(k) == 1 and k.isalpha():
+            self.aside_top = min(next((i for i, ln in enumerate(self.aside_body) if ln[:1].casefold() >= k.casefold() and not ln.startswith("\u00a0")), self.aside_most),
+                                 self.aside_most)
+        else:
+            return False
+        return True
 
     def key_aside(self, k):
         if isinstance(k, tuple):
             return
         if k == "quit":
             self.running = False
+            return
+        if self.screen != "review" and self.scroll_aside(k):
             return
         typing = self.screen == "review" and self.rv and not self.rv["shown"] and self.rv["i"] < len(self.rv["cards"])
         if k == "esc" or (k == "q" and not typing) or (k == "enter" and self.screen != "review"):

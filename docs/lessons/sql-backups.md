@@ -44,17 +44,17 @@ pg_dump -t table -f file.sql: the table as SQL in a file
 psql -d database -f file.sql: run the dump to make it again
 ```
 
-The file holds the table as it was at the moment pg_dump began, even if rows change while it writes. Near the top come SET lines that make the restore act the same everywhere, between a \restrict and an \unrestrict line that guard it. The rows come as one COPY, much faster than an INSERT for each.
+The file holds the table as it was at the moment pg_dump began, even if rows change while it writes. Near the top come SET lines that make the restore act the same everywhere. A \restrict line opens the file and \unrestrict ends it: between them, psql obeys no other backslash command. The rows come as one COPY, much faster than an INSERT for each.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then cd ~/dojo/sql and [[Enter]]. Type dojo run psql -c "CREATE TABLE IF NOT EXISTS notes (t text)" and press [[Enter]], then dojo run pg_dump -t notes and [[Enter]]. Predict first: where in the output is the CREATE TABLE? Then dojo run psql -c "DROP TABLE notes" and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then cd ~/dojo/sql and [[Enter]]. Type dojo run psql -c "CREATE TABLE IF NOT EXISTS notes (t text)" and press [[Enter]], then dojo run pg_dump -t notes and [[Enter]]. Predict first: where in the output is the CREATE TABLE? Then dojo run psql -c "DROP TABLE notes" and [[Enter]].
 
-Real: Type nvim shelf.sql and press [[Enter]], then i. Write DROP TABLE IF EXISTS books; then a books table with an id PRIMARY KEY, a title and a year. Add an INSERT of five books. Press [[Esc]], type :wq and press [[Enter]]. Type nvim backup.sh and press [[Enter]], then i. On one line psql -X -q -f shelf.sql, on the next a pg_dump of books into books-backup.sql. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run bash backup.sh and press [[Enter]]. Then prove it, each line followed by [[Enter]]: dojo run dropdb --if-exists restored, dojo run createdb restored, then dojo run psql -d restored -f books-backup.sql. Last, dojo run psql -d restored -c "SELECT count(*) FROM books".
+Real: Type nvim five.sql and press [[Enter]], then i. Write DROP TABLE IF EXISTS books; then a books table with an id PRIMARY KEY, a title and a year. Add an INSERT of five books. Press [[Esc]], type :wq and press [[Enter]]. Type nvim backup.sh and press [[Enter]], then i. On one line psql -X -q -f five.sql, on the next a pg_dump of books into books-backup.sql. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run bash backup.sh and press [[Enter]]. Then prove it, each line followed by [[Enter]]: dojo run dropdb --if-exists restored, dojo run createdb restored, then dojo run psql -d restored -f books-backup.sql. Last, dojo run psql -d restored -c "SELECT count(*) FROM books".
 
 Stretch: Predict, then try. Run dojo run psql -f books-backup.sql into the dojo database, where books is still there. What does the restore say?
 
 ```hint
-backup.sh is two lines: psql -X -q -f shelf.sql makes the table, pg_dump -t books -f books-backup.sql writes it out.
+backup.sh is two lines: psql -X -q -f five.sql makes the table, pg_dump -t books -f books-backup.sql writes it out.
 ```
 ```hint
 The restore is psql reading the dump, in the new database: -d restored says which one. A count of 5 is the proof.
@@ -68,9 +68,9 @@ expect: 5
 ```
 
 ## answer
-shelf.sql makes the five books, backup.sh loads them and dumps the table; the check puts the dump into a new database and counts the books there.
+five.sql makes the five books, backup.sh loads them and dumps the table; the check puts the dump into a new database and counts the books there.
 
-```file shelf.sql
+```file five.sql
 DROP TABLE IF EXISTS books;
 CREATE TABLE books (id int PRIMARY KEY, title text NOT NULL, year int);
 INSERT INTO books VALUES
@@ -78,7 +78,7 @@ INSERT INTO books VALUES
   (4, 'I Am a Cat', 1905), (5, 'Rashomon', 1915);
 ```
 ```file backup.sh
-psql -X -q -f shelf.sql
+psql -X -q -f five.sql
 pg_dump -t books -f books-backup.sql
 ```
 ```do
@@ -86,7 +86,7 @@ dojo run bash backup.sh
 ```
 
 ## behind
-pg_dump reads inside one transaction that sees the database as it was when the dump began. So a backup is never half old and half new, and others can still write. The primary key is added after the rows are in: building it once is faster than checking every row as it comes. pg_dump -Fc writes a compressed file instead, read back by pg_restore; the plain SQL file is one you can read in nvim.
+pg_dump reads inside one transaction that sees the database as it was when the dump began. So a backup is never half old and half new, and others can still write. The primary key is added after the rows are in: building it once is faster than checking every row as it comes. pg_dump -Fc writes a compressed file instead, read back by pg_restore; the plain SQL file is one you can read in nvim. The database lives in the box, and dojo reset empties it. A dump in ~/dojo stays.
 
 ```picture
 <svg viewBox="0 0 440 80" role="img" aria-label="pg_dump writes the table to a file; psql reads it into a new database">

@@ -2,7 +2,7 @@
 id: textual-widgets
 title: Textual widgets in the desktop's colours
 part: 2
-minutes: 14
+minutes: 15
 needs: [textual-first-app]
 standard: 2
 software: textual 8.2

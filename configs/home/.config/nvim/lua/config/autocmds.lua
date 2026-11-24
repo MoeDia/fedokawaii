@@ -13,6 +13,10 @@ on({ "FocusGained", "TermClose", "TermLeave" }, { group = group, command = "chec
 -- typed letters (the first Enter only closes the menu), so the list never filters, the file is not made.
 on("FileType", { group = group, pattern = { "snacks_picker_input", "snacks_input" }, callback = function() vim.opt_local.autocomplete = false end })
 
+-- A .sql file: neovim's own SQL completion stops everything for 2 s a time to say a plugin is missing
+-- (autoload/sqlcomplete.vim), and completion as you type asks it at every word. The buffer's words do.
+on("FileType", { group = group, pattern = "sql", callback = function() vim.bo.omnifunc = "" end })
+
 -- A file opens with the cursor where you left it.
 on("BufReadPost", {
   group = group,

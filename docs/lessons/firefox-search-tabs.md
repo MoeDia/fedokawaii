@@ -109,4 +109,4 @@ Next: extensions, what each one may see, and the settings that keep your browsin
 - Firefox's own key table, as installed (browser/omni.ja; Ctrl+H the history sidebar, Ctrl+Shift+Y downloads on Linux; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/browser/locales/en-US/browser/browserSets.ftl
 - Firefox's find bar (its labels and the match count), 160.0: https://searchfox.org/firefox-release/source/toolkit/locales/en-US/toolkit/main-window/findbar.ftl
 - Firefox's search shortcuts (each engine's alias gets an @: ConfigSearchEngine; the engines and their addresses: search-config-v2.json in omni.ja), 160.0: https://searchfox.org/firefox-release/source/toolkit/components/search/ConfigSearchEngine.sys.mjs
-- The fedokawaii Guide §14.2, r29: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §14.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

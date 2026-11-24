@@ -5,7 +5,7 @@ part: 1
 minutes: 12
 needs: [health-report]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -103,5 +103,5 @@ a: once a day
 Next: doors and security, how the PC's doors open and close, and which ones stay shut.
 
 ## checked
-- The fedokawaii Guide §8.4, §8.5 and §36.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §8.4, §8.5 and §36.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - mako(5) and makoctl(1), 1.11: https://github.com/emersion/mako/blob/master/doc/mako.5.scd

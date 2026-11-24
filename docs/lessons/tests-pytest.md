@@ -68,15 +68,17 @@ runs a Python tool without installing it: the first run downloads it, later runs
 ## exercise
 Warm-up: Predict first. ~/dojo/test holds test.py from yesterday. Does pytest run it? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/test and press [[Enter]]. Type uvx pytest -q and press [[Enter]]. The first time, uvx downloads pytest and says Installed, then a count of packages. Then: no tests ran.
 
-Real: Type nvim test_total.py and press [[Enter]], then i. Type from total import total and press [[Enter]] three times. Type def test_adds(): and press [[Enter]]: nvim indents. Type assert total([1, 2, 3]) == 6 and press [[Enter]] three times, then [[Backspace]] until the cursor is at the start of the line. Type def test_empty(): and press [[Enter]]. Type assert total([]) == 0. Press [[Esc]], type :wq and press [[Enter]]. Type uvx pytest -q and press [[Enter]]: two dots, then 2 passed. Now break it on purpose. Type nvim test_total.py and press [[Enter]]. Type G, then $: the cursor is on the last 0. Type r1: it becomes 1. Type :wq and press [[Enter]]. Type uvx pytest -q and press [[Enter]]: .F, then assert 0 == 1, then 1 failed, 1 passed. Open the file once more the same way, type G, then $, then r0, then :wq and press [[Enter]]. Type uvx pytest -q and press [[Enter]]: 2 passed.
+Real: Type nvim test_total.py and press [[Enter]], then i. Type from total import total and press [[Enter]] three times. Type def test_adds(): and press [[Enter]]: nvim indents. Type assert total([1, 2, 3]) == 6 and press [[Enter]] three times, then [[Backspace]] until the cursor is at the start of the line. Type def test_empty(): and press [[Enter]]. Type assert total([]) == 0. Press [[Esc]], type :wq and press [[Enter]]. Type uvx pytest -q and press [[Enter]]: two dots, then 2 passed.
 
-Stretch: Find the gap. A friend adds to test_total.py def week_adds(): and then, indented, assert total([25, 40, 15]) == 81. pytest still says 2 passed, though 81 is wrong. Why? What one change makes pytest catch it?
+Now break it on purpose. Type nvim test_total.py and press [[Enter]]. Type G, then $: the cursor is on the last 0. Type r1: it becomes 1. Type :wq and press [[Enter]]. Type uvx pytest -q and press [[Enter]]: .F, then assert 0 == 1, then 1 failed, 1 passed. Open the file again the same way, type G, then $, then r0, then :wq and press [[Enter]]. Type uvx pytest -q and press [[Enter]]: 2 passed.
+
+Stretch: Find the gap. A friend adds to test_total.py def week_adds(): and then, indented, assert total([25, 40, 15]) == 81. pytest still says 2 passed, though 81 is wrong. Why? What one change makes pytest catch it? Only think: change no file.
 
 ```hint
 In the warm-up, read pytest's naming rule again, letter by letter. In the stretch, ask which functions pytest calls.
 ```
 ```hint
-The warm-up: no; test.py has no _ after test, so pytest skips it. The stretch: week_adds does not start with test, so pytest never calls it. Rename it test_week: pytest then says 1 failed, 2 passed.
+The warm-up: no; test.py has no _ after test, so pytest skips it. The stretch: week_adds does not start with test, so pytest never calls it. Named test_week, pytest calls it and says 1 failed, 2 passed.
 ```
 
 ## check
@@ -140,4 +142,4 @@ Next: a program that runs by its own name, from any folder.
 - pytest documentation (get started), 9.2.0: https://docs.pytest.org/en/stable/getting-started.html
 - pytest documentation (conventions for Python test discovery), 9.2.0: https://docs.pytest.org/en/stable/explanation/goodpractices.html#conventions-for-python-test-discovery
 - pytest documentation (how to write and report assertions), 9.2.0: https://docs.pytest.org/en/stable/how-to/assert.html
-- uv documentation (using tools, uvx), 0.12.24: https://docs.astral.sh/uv/guides/tools/
+- uv documentation (using tools, uvx), 0.13: https://docs.astral.sh/uv/guides/tools/

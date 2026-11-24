@@ -25,6 +25,13 @@ for name, c in (("the other theme's ground", other), ("the other theme's desk", 
         name, c = "the penguin's slate off the fetch", "485a58"
     q = im.copy(); q.paste(p.rgb(c), (200, 200, 220, 220))
     print("OFF", name, "OFF" if any(x == p.rgb(c) for _, x in p.outside(q, th, "menu", p.rgb(desk))) else "in", sep="\t")
+a, b = sorted(p.ramp(th))[0]
+edge = p.mix(p.rgb(paper), p.mix(a, b, 0.5), 0.6)        # (a letter's edge halfway up a graph of btop's)
+q = im.copy(); q.paste(edge, (200, 200, 220, 220))
+for state, want in (("btop", "in"), ("menu", "OFF")):
+    print(want, f"a graph's ramp in {state}", "OFF" if any(x == edge for _, x in p.outside(q, th, state, p.rgb(desk))) else "in", sep="\t")
+q = im.copy(); q.paste(p.rgb("464b8a"), (200, 200, 220, 220))
+print("OFF", "LK-2's indigo in btop", "OFF" if p.outside(q, th, "btop", p.rgb(desk)) else "in", sep="\t")
 P
 )
 done

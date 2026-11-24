@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [copy-move-remove]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -110,6 +110,6 @@ a: Super+U
 Next: backups, the copy on another disk that survives this one.
 
 ## checked
-- The fedokawaii Guide §37, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §37, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - snapper(8), 0.13: http://snapper.io/manpages/snapper.html
 - Btrfs documentation (Subvolumes), 7.1: https://btrfs.readthedocs.io/en/latest/Subvolumes.html

@@ -2,13 +2,14 @@
 """tools/lesson-versions.py — every lesson names the software it teaches and its version
 (front matter "software: NAME VERSION", table docs/lessons/software.tsv).
 
-  lesson-versions.py [DIR]            fails when a lesson has no version line, an unknown name, or a
+  lesson-versions.py [DIR ...]        fails when a lesson has no version line, an unknown name, or a
                                       version older than the one installed here (exit 1)
   lesson-versions.py --bump [DIR]     the update's step: a lesson whose version is older than the one
                                       installed gets that version in its line (printed, one per lesson)
   lesson-versions.py --upstream [DIR] also asks each upstream page (network) and writes the lessons
                                       behind it to ~/.local/state/fedokawaii/learn/behind.tsv
-                                      (the monthly timer runs this; kawa-learn marks them)"""
+                                      (the monthly timer runs this; kawa-learn marks them)
+No DIR: the shipped lessons (docs/lessons) and those not in days yet (its wip folder, when there is one)."""
 import os
 import re
 import subprocess
@@ -63,9 +64,10 @@ def latest(page, regex):
 def main(argv):
     upstream, bump = "--upstream" in argv, "--bump" in argv
     args = [a for a in argv if not a.startswith("--")]
-    folder = args[0] if args else os.path.join(ROOT, "docs/lessons/wip")
+    shipped = os.path.join(ROOT, "docs/lessons")
+    folders = args or [d for d in (shipped, os.path.join(shipped, "wip")) if os.path.isdir(d)]
     soft, bad, behind, seen, first = table(), [], [], {}, {}
-    for fn in sorted(os.listdir(folder)):
+    for folder, fn in [(d, f) for d in folders for f in sorted(os.listdir(d))]:
         if not fn.endswith(".md"):
             continue
         said = front(os.path.join(folder, fn)).get("software", "")

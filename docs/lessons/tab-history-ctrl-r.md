@@ -82,7 +82,7 @@ Peek at the names that start with packi.
 compgen -f packi
 ```
 
-The history is kept between sessions in the file ~/.bash_history: a command you run today can come back next week.
+The history is kept between sessions in the file ~/.local/state/bash/history: a command you run today can come back next week.
 
 ## mistakes
 - Typing a whole name when a Tab would finish it. A wrong name gives No such file or directory, and Tab would not make that mistake.
@@ -96,7 +96,7 @@ a: Tab
 q: Which key starts a search through your past commands?
 a: Ctrl+R
 q: Which file keeps the history between sessions?
-a: ~/.bash_history
+a: ~/.local/state/bash/history
 ```
 
 ## next
@@ -106,3 +106,4 @@ Next: bash pipes and redirects, which join commands and send their answers to fi
 - Bash Reference Manual, programmable completion and readline, 5.3: https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion.html
 - Bash Reference Manual, command history, 5.3: https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html
 - GNU Readline Library, searching and completion, 8.3: https://tiswww.cwru.edu/php/chet/readline/rluserman.html
+- Where this desktop keeps it (HISTFILE in fedokawaii-home.sh), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/fedokawaii-home.sh

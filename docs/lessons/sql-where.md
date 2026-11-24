@@ -49,17 +49,21 @@ AND: both conditions true; OR: at least one; NOT turns a condition around
 Comparisons are = for equal, <> for not equal (PostgreSQL also takes !=), and < > <= >=. One = sign, not two. Text is compared exactly, capitals too: 'Kokoro' and 'kokoro' are different. BETWEEN 1900 AND 1920 is a short way to write year >= 1900 AND year <= 1920; both ends count.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT 1914 < 1920; and press [[Enter]]. Predict first: what does the answer say? Then try SELECT 'Kokoro' = 'kokoro'; and [[Enter]]. Type \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT 1914 < 1920; and press [[Enter]]. Predict first: what does the answer say? Then try SELECT 'Kokoro' = 'kokoro'; and [[Enter]]. Type \q and [[Enter]], then exit and [[Enter]].
 
 Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim soseki.sql and press [[Enter]], then i. The first line is DROP TABLE IF EXISTS books; then copy the example's CREATE TABLE and INSERT lines. Last, write a SELECT for the titles by Natsume Soseki written after 1910. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f soseki.sql and press [[Enter]]. One row comes back.
 
-Stretch: Predict, then try. Change AND to OR and run the file again. Which books come back now, and why is Musashi one of them?
+Stretch: Predict, then try. Change AND to OR and run the file again. Which books come back now, and why is Musashi one of them? Put AND back. Then explain it back: type nvim ~/notes/explain-sql-where.md and press [[Enter]], then i. In three or four sentences of your own, say what WHERE does to a row, and how AND differs from OR. Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
 psql answers t for true and f for false.
 ```
 ```hint
 WHERE author = 'Natsume Soseki' AND year > 1910; one condition on each side of AND, the name in single quotes.
+
+OR brings four books: Musashi is from 1935, so its second condition is true, and one is enough.
+
+Your words, the checklist: (1) WHERE tests the condition on every row and keeps the true ones; (2) AND needs both conditions true; (3) OR needs at least one; (4) an example of your own, with one = sign and its text in single quotes.
 ```
 
 ## check
@@ -89,6 +93,10 @@ dojo run psql -X -q -f soseki.sql
 
 ## behind
 A missing value in SQL is NULL: not zero, not empty, but unknown. Any comparison with NULL is unknown too, so WHERE year = NULL keeps no row at all, not even the rows with no year. To find them, write WHERE year IS NULL; and IS NOT NULL for the rest.
+
+```term NULL
+SQL's mark for a missing value: unknown, not zero and not empty text
+```
 
 ```picture
 <svg viewBox="0 0 440 80" role="img" aria-label="each row is tested; true rows are kept, false and unknown rows are left out">

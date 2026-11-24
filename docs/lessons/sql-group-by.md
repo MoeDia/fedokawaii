@@ -51,17 +51,19 @@ HAVING condition: keeps whole groups, after they are counted
 Every column in the SELECT must be grouped or inside an aggregate: a group of three Soseki books has no single title. Grouping by a primary key is the one exception: each group is one row of that table. WHERE keeps rows before they are grouped; HAVING keeps groups after. count(year) counts only the rows where year is not NULL; count(*) counts every row.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT count(*), count(n), sum(n), avg(n) FROM (VALUES (2), (4), (NULL::int)) x(n); and press [[Enter]]. Predict first: is the avg 2 or 3? Type \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT count(*), count(n), sum(n), avg(n) FROM (VALUES (2), (4), (NULL::int)) x(n); and press [[Enter]]. Predict first: is the avg 2 or 3? Type \q and [[Enter]], then exit and [[Enter]].
 
 Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim prolific.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS books; and copy the example's CREATE TABLE and INSERT. Last, write a SELECT for each author with more than one book: the author and how many. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f prolific.sql and press [[Enter]].
 
-Stretch: Predict, then try. Add WHERE year > 1910 before the GROUP BY. Does Soseki still have more than one book?
+Stretch: Predict, then try. Add WHERE year > 1910 before the GROUP BY. Does Soseki still have more than one book? Then take the WHERE out again.
 
 ```hint
 count and avg skip NULL; count(*) does not. The mean is of the values that are there. avg of whole numbers is an exact decimal: 3 shows as 3.0000000000000000.
 ```
 ```hint
 SELECT author, count(*) FROM books GROUP BY author HAVING count(*) > 1; a condition on a count goes in HAVING, not WHERE.
+
+After 1910 Soseki has only Kokoro, so no group is left: 0 rows.
 ```
 
 ## check

@@ -66,13 +66,13 @@ Warm-up: Predict first. Which file starts when a shebang says /usr/bin/env pytho
 
 Real: Type mkdir -p ~/dojo/deploy and press [[Enter]], then cd ~/dojo/deploy and [[Enter]]. Type nvim hello.py and press [[Enter]], then i. Type #!/usr/bin/env python3 and press [[Enter]]. Type print("hello from anywhere"). Press [[Esc]], type :wq and press [[Enter]]. Type ./hello.py and press [[Enter]]: Permission denied. Type stat -c %A hello.py and press [[Enter]]: it prints -rw-r--r--, no x. Type chmod +x hello.py and press [[Enter]], then stat -c %A hello.py again: it prints -rwxr-xr-x. Type ./hello.py and press [[Enter]]: hello from anywhere. Type cd / and press [[Enter]], then ~/dojo/deploy/hello.py and [[Enter]]: the same line, from the top folder.
 
-Stretch: Find the gap. notes.py prints Path("notes.txt").read_text(), and notes.txt sits next to it in ~/dojo/deploy. There, ./notes.py works. A timer starts it at night in your home folder: FileNotFoundError. Why? Write the path that works from anywhere.
+Stretch: Find the gap. notes.py prints Path("notes.txt").read_text(), and notes.txt sits next to it in ~/dojo/deploy. There, ./notes.py works. A timer starts it at night in your home folder: FileNotFoundError. Why? Write the path that works from anywhere. Now explain it in your own words. Type nvim ~/notes/explain-deploy.md and press [[Enter]], then i. Write what a program needs to run from any folder, and what each part does. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In the warm-up, env does what the shell does when you type a name. In the stretch, ask in which folder a relative path starts.
 ```
 ```hint
-The warm-up: /usr/bin/python3. The stretch: notes.txt is looked for in the working folder, your home, where it is not. Path.home() / "dojo" / "deploy" / "notes.txt" names it from anywhere.
+The warm-up: /usr/bin/python3. The stretch: notes.txt is looked for in the working folder, your home, where it is not. Path.home() / "dojo" / "deploy" / "notes.txt" names it from anywhere. Your explanation says: the shebang names the program that runs the file; env looks it up in PATH; chmod +x lets the file run; paths start from Path.home(), not from the working folder.
 ```
 
 ## check
@@ -96,6 +96,10 @@ chmod +x hello.py
 
 ## behind
 When you run ./hello.py, the kernel reads the file's first two bytes. #! marks a script: the kernel runs the program named on that line instead, and hands it the file's path. So ./hello.py becomes /usr/bin/env python3 ./hello.py. env finds /usr/bin/python3 in PATH, and Python reads the file. To Python, the first line is only a comment.
+
+```term kernel
+the core of the system: it runs programs and keeps the files; programs ask it for things
+```
 
 ```picture
 <svg viewBox="0 0 400 104" role="img" aria-label="the kernel turns ./hello.py into /usr/bin/env python3 ./hello.py, and env into /usr/bin/python3 ./hello.py">
@@ -131,6 +135,6 @@ Next: security, the basics: where a secret belongs, and where it never goes.
 
 ## checked
 - Linux man-pages (execve(2), interpreter scripts), 6.19: https://man7.org/linux/man-pages/man2/execve.2.html
-- GNU coreutils manual (env invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/env-invocation.html
-- GNU coreutils manual (chmod invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html
+- GNU coreutils manual (env invocation), 9.12: https://www.gnu.org/software/coreutils/manual/html_node/env-invocation.html
+- GNU coreutils manual (chmod invocation), 9.12: https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html
 - The Python Standard Library (pathlib, Path.home), 3.15: https://docs.python.org/3.15/library/pathlib.html#pathlib.Path.home

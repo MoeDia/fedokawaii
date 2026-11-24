@@ -52,6 +52,15 @@ snd ':lua vim.ui.input({prompt="name"}, function(v) vim.g.got = v end)<CR>'; sle
 for c in k a w a; do snd "$c"; sleep 0.4; done
 snd '<CR>'; sleep 1
 eq "$(ex 'get(g:, "got", "none")')" kawa "vim.ui.input: one Enter returns the typed name"
+case_ "typing in a .sql file never waits: neovim's sqlcomplete sleeps 2 s a time (no dbext), as-you-type completion calls it"
+printf '' >"$W/proj/a.sql"; snd '<Esc><Esc>:e! a.sql<CR>i'; sleep 1
+a=$(date +%s%N)
+for c in S E L E C T ' ' t i t l e ' ' F R O M ' ' b '.'; do snd "$c"; done
+eq "$(ex 'getline(1)')" "SELECT title FROM b." "what is typed is not there"
+ms=$((($(date +%s%N) - a) / 1000000)); ((ms < 2000)) && _ok || _no "20 keys took $ms ms"
+eq "$(ex '&omnifunc')" "" "the sleeping completion is still the file's"
+snd '<Esc>:e! kawa-1.txt<CR>'; sleep 0.5
+
 # the Space sweep: every key that opens a picker opens a prompt whose completion is off
 snd '<Esc><Esc>:e kawa-1.txt<CR>ihello<Esc>:w<CR>'; sleep 1   # something to undo, a recent file
 # (Space f r reads the old-files list, empty in a fresh session; Space f d lists the language server's problems: nothing opens without one running here)

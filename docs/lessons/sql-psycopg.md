@@ -46,17 +46,19 @@ Values never go into the SQL string with an f-string. They go in a tuple after i
 The with block is one transaction. When it ends without an error, psycopg runs COMMIT; when an error leaves it, ROLLBACK. Then the connection is closed.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then python3 and [[Enter]]. Type import psycopg and press [[Enter]], then conn = psycopg.connect() and [[Enter]]. Type conn.execute("SELECT %s + %s", (6, 7)).fetchone() and press [[Enter]]. Predict first: what comes back, and is it a number or a tuple? Type conn.close() and [[Enter]], exit() and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then python3 and [[Enter]]. Type import psycopg and press [[Enter]], then conn = psycopg.connect() and [[Enter]]. Type conn.execute("SELECT %s + %s", (6, 7)).fetchone() and press [[Enter]]. Predict first: what comes back, and is it a number or a tuple? Type conn.close() and [[Enter]], exit() and [[Enter]], then exit and [[Enter]].
 
-Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim wishlist.py and press [[Enter]], then i. Import psycopg and open a with block like the example's. In it, start with DROP TABLE IF EXISTS wishlist so the file can run again, then the example's CREATE TABLE. Put three books in with %s: Kokoro, 248 pages; Musashi, 970 pages; Hokusai's Fuji, 102 pages. Print the number of books, then every book over 200 pages, longest first, each as title: pages. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run python3 wishlist.py and press [[Enter]].
+Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim wishlist.py and press [[Enter]], then i. Import psycopg and open a with block like the example's. Neovim says psycopg could not be resolved: it is in the box, not on the PC. In the block, start with DROP TABLE IF EXISTS wishlist so the file can run again, then the example's CREATE TABLE. Put three books in with %s: Kokoro, 248 pages; Musashi, 970 pages; Hokusai's Fuji, 102 pages. Print the number of books, then every book over 200 pages, longest first, each as title: pages. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run python3 wishlist.py and press [[Enter]].
 
-Stretch: Predict, then try. Put the INSERT's values into the SQL with an f-string instead of %s, and run it. What does PostgreSQL say? Then look: dojo run psql -c "SELECT * FROM wishlist". Which rows are there?
+Stretch: Attack your own table. In a new file, find.py: import psycopg, name = input("Title: "), a with block, and in it print(conn.execute(f"SELECT title FROM wishlist WHERE title = '{name}'").fetchall()). Type dojo run python3 find.py and [[Enter]], then Kokoro and [[Enter]]: one row. Predict first: how many rows does x' OR 'x' = 'x find? Run it again with that as the title. Now mend it with %s and (name,), and attack again.
 
 ```hint
 The count is one row with one value: conn.execute("SELECT count(*) FROM wishlist").fetchone()[0] is the number. print(n, "books") prints 3 books.
 ```
 ```hint
 SELECT title, pages FROM wishlist WHERE pages > %s ORDER BY pages DESC with (200,) after it, and print(f"{title}: {pages}") for each row: the f-string makes the line Python prints, not the SQL.
+
+The attack finds all three books: its quotes make WHERE title = 'x' OR 'x' = 'x', true for every row. Mended: conn.execute("SELECT title FROM wishlist WHERE title = %s", (name,)). The attack finds [], no book, for no title reads x' OR 'x' = 'x in full.
 ```
 
 ## check
@@ -91,7 +93,11 @@ dojo run python3 wishlist.py
 ```
 
 ## behind
-With an f-string, the quote in Hokusai's Fuji ends the SQL string early. PostgreSQL reads INSERT INTO wishlist VALUES ('Hokusai's Fuji', 102) and stops at the s. The error leaves the with block, so psycopg rolls back all of it, the DROP TABLE too. The table is the one the run before left. A name like x' OR 'x' = 'x is worse: it changes what the query means and finds every row. That trick is called SQL injection. A placeholder sends the value on its own, so it is only ever data.
+With an f-string, the quote in Hokusai's Fuji ends the SQL string early. PostgreSQL reads INSERT INTO wishlist VALUES ('Hokusai's Fuji', 102) and stops at the s. The error leaves the with block, so psycopg rolls back all of it, the DROP TABLE too. The table is the one the run before left. A name like x' OR 'x' = 'x is worse: it changes what the query means and finds every row. One like x'; DELETE FROM wishlist; -- empties the table. That trick is SQL injection. A placeholder sends the value on its own, so it is only ever data.
+
+```term SQL injection
+text someone types in that the database then runs as SQL
+```
 
 ```picture
 <svg viewBox="0 0 440 80" role="img" aria-label="The SQL with a placeholder and the values travel to PostgreSQL apart">
@@ -130,6 +136,7 @@ Next: the bookshelf, your own books in a schema of your own, the database a web 
 - psycopg 3 documentation, basic module usage, 3.3: https://www.psycopg.org/psycopg3/docs/basic/usage.html
 - psycopg 3 documentation, passing parameters to SQL queries, 3.3: https://www.psycopg.org/psycopg3/docs/basic/params.html
 - psycopg 3 documentation, transactions management, 3.3: https://www.psycopg.org/psycopg3/docs/basic/transactions.html
+- OWASP, SQL Injection Prevention Cheat Sheet (parameterized queries), 2026-11: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 - PostgreSQL documentation, libpq environment variables, 18: https://www.postgresql.org/docs/18/libpq-envars.html
 - PostgreSQL documentation, string constants, 18: https://www.postgresql.org/docs/18/sql-syntax-lexical.html
-- Fedora packages, python3-psycopg3 (3.3.6 in Fedora 45), 45: https://packages.fedoraproject.org/pkgs/python-psycopg3/python3-psycopg3/
+- Fedora packages, python3-psycopg3 (3.3.9 in Fedora 45), 45: https://packages.fedoraproject.org/pkgs/python-psycopg3/python3-psycopg3/

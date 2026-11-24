@@ -11,8 +11,22 @@ lesson() {   # lesson [SOFTWARE-LINE]
 }" >"$D/a.md"
 }
 
-case_ "every lesson in the tree has a version line"
+case_ "every lesson in the tree has a version line: the shipped ones, and those not in days yet (a folder of their own)"
 out=$(check) && eq "$out" "" || _no "the tree fails: $out"
+lesson; W=$TMP/w; mkdir -p "$W/wip"; cp "$D/a.md" "$W/wip/b.md"; out=$(check "$W" "$W/wip") && _no "passed: $out" || has "$out" "b.md: no version line"
+
+case_ "the update's step and the monthly look read the shipped lessons (docs/lessons), not the folder of those not in days"
+for f in setup.sh configs/home/.config/systemd/user/kawa-lessons-upkeep.service; do
+  eq "$(grep -oE 'lesson-versions\.py.*' "$REPO/$f" | grep -c 'docs/lessons"\{0,1\}$')" 1 "$f: $(grep 'lesson-versions.py' "$REPO/$f" | tail -1)"
+done
+
+case_ "a round, or \"current\", is no version: not in the software line, not in checked"
+lesson "software: fedokawaii r28"; out=$(python3 -B -I "$REPO/lib/lessons.py" "$D" 2>&1) && _no "parsed: $out" || has "$out" "a round is no version"
+for v in r28 current latest main; do
+  sed "s/^\(- .*\), [^ ]*: http/\1, $v: http/" "$REPO/docs/lessons/git-remote.md" >"$D/git-remote.md"
+  out=$(python3 -B -I -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import lessons; lessons.parse(open(sys.argv[2]).read(), "git-remote")' "$REPO" "$D/git-remote.md" 2>&1) && _no "$v passed" || has "$out" "no version: " "$v: $out"
+done
+rm -f "$D/git-remote.md"
 
 case_ "no version line fails, with the lesson's name"
 lesson; out=$(check "$D") && _no "passed: $out" || has "$out" "a.md: no version line"

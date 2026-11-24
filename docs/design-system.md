@@ -620,8 +620,12 @@ content, inside its margin of one cell:
   `today` `strong` beside the seal, the day's pair as seals (stamped `accent_text`, waiting `faint`) and the time on the right, the
   lesson's name `strong`, its idea's first sentence `muted` when two lines hold it whole; a window too short for it and the
   rows, no frame. Its rows are few (S154.5: nine until 24 Nov): start, lessons, review, progress, handbook, and the first
-  tour until it was seen — each its sign and its value, no bare key letter, no footer; the week, the badges and the concept
-  map are their letters' (w b m, f the tour again: Super+/ has them). **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
+  tour until it was seen — each its sign and its value, no bare key letter, no footer; the week, the badges, the concept
+  map and the words are their letters' (w b m v, f the tour again: Super+/ has them). A part of it longer than the window
+  scrolls, its **Heading**'s rule `accent` as far as you have seen; its keys are tiles on the last line. **The concept map**:
+  a lesson a row, its mark, its name (`muted` while new), at the right its state `muted`, or while new the day it comes on
+  `faint`; it opens with today's pair in sight. **The words**: every term of the course by its letter, `strong`, the lesson
+  that teaches it right-aligned `faint`, its meaning two columns in, a row of paper between two; a letter jumps. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
   `strong`), the counts `muted`; the belts as a ladder of segments lit to his, what the next asks; the badges as stars (won
   `accent_text`, to come `edge2`) and the next one to win.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as
@@ -629,7 +633,7 @@ content, inside its margin of one cell:
   their icons, in docs/lesson-standard.md's order — `remember` (hourglass), `example` (brush), `idea` (lantern), `exercise`
   (pen), `check`, `behind the scenes` (shoji), `mistakes` (cross), `quiz` (speech), `next` (chevron); a lesson of standard 1
   the idea bare, then `exercise` and `check` — a row of paper, the screen's own keys (`enter  answer it`, `enter  run it`,
-  each key a tile: `enter` next: NAME, `enter` the day, `s` hint, `s` answer, `space` `bksp` step 1 of 3) on the last
+  each key a tile: `enter` next: NAME, `enter` the day, every fourth lesson `e` in your own words until its note is there, `s` hint, `s` answer, `space` `bksp` step 1 of 3) on the last
   line. `s` gives help a layer at a time: the nudge, the bigger hint, the answer (the quizzes' own under their questions,
   `muted`), none again. A picture: drawn from the lesson's own words for it at the terminal's pitch (its unit an eighth of a
   cell), centred by its ink, to the pixel, over its rows, every edge on a whole pixel, strokes 2 px square-cornered, its words in Sumi Term

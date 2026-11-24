@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [local-model]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -97,4 +97,4 @@ a: n
 Next: git, a commit is one saved step.
 
 ## checked
-- The fedokawaii Guide §8.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §8.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

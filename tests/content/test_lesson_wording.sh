@@ -23,6 +23,10 @@ case_ "an undefined abbreviation fails, a known one passes"
 lesson "The tool speaks JSON to the API."; out=$(check "$D") && _no "passed: $out" || has "$out" "W1: ## idea: JSON is not defined"
 lesson "Plug the USB drive into the PC."; out=$(check "$D") && eq "$out" "" || _no "refused: $out"
 
+case_ "a language's own words pass in a lesson of that software, and nowhere else"
+lesson "Type DROP TABLE and press Enter."; out=$(check "$D") && _no "passed: $out" || has "$out" "DROP is not defined"
+sed -i 's/^minutes: 10$/minutes: 10\nsoftware: postgresql 18/' "$D/a.md"; out=$(check "$D") && eq "$out" "" || _no "refused: $out"
+
 case_ "e.g., in order to and a double negative fail"
 for bad in "Files, e.g. notes." "Type ls in order to see." "That is not unusual."; do
   lesson "$bad"; out=$(check "$D") && _no "passed: $bad" || has "$out" "## idea:"

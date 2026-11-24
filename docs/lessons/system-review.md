@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [snapshots-in-practice]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -92,4 +92,4 @@ a: your home folder
 Next: Neovim, never stuck.
 
 ## checked
-- The fedokawaii Guide §6.6, §9.1, §10.1, §37.2, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §6.6, §9.1, §10.1, §37.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

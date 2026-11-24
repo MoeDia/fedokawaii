@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [when-a-notice-asks]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz

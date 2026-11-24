@@ -2,7 +2,7 @@
 id: ratatui-first-app
 title: A first ratatui app
 part: 2
-minutes: 14
+minutes: 15
 needs: [rust-small-tool]
 standard: 2
 software: ratatui 0.30

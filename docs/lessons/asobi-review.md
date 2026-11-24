@@ -5,7 +5,7 @@ part: 1
 minutes: 11
 needs: [asobi-daily-use]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -93,5 +93,5 @@ a: Drop
 Next: the whole system once more, from the top.
 
 ## checked
-- kawa-asobi (state words, enter, close), r29: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi
-- The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- kawa-asobi (state words, enter, close), 1: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi
+- The fedokawaii Guide §21.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

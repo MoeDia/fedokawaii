@@ -114,6 +114,6 @@ a: Up
 Next: paths, the full names of places, such as /home/you/dojo/py.
 
 ## checked
-- The fedokawaii Guide §11.1 to §11.3, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl config (Super+Return, footclient), r28: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- The fedokawaii Guide §11.1 to §11.3, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl config (Super+Return, footclient), 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
 - Bash Reference Manual, Bourne shell builtins, 5.3: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html

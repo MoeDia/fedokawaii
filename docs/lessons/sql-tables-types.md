@@ -50,17 +50,19 @@ UPDATE table SET column = value WHERE condition · DELETE FROM table WHERE condi
 INSERT can name its columns. The values fill those columns in that order; the rest take their DEFAULT, or NULL when there is none. UPDATE and DELETE take a WHERE, the same one SELECT uses. Write the WHERE as a SELECT first and look at the rows it finds. Then use that same WHERE in your UPDATE or DELETE. '2026-11-01'::date turns the text into a date: :: names the type you want.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT '2026-11-01'::date + 30; and press [[Enter]]. Predict first: which day comes back? Then try SELECT 'yes'::boolean; and [[Enter]]. Type \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT '2026-11-01'::date + 30; and press [[Enter]]. Predict first: which day comes back? Then try SELECT 'yes'::boolean; and [[Enter]]. Type \q and [[Enter]], then exit and [[Enter]].
 
 Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim reading.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS reading; and copy the example's CREATE TABLE. Insert three books: Kokoro, 248 pages, started 2026-11-01; Botchan, 176 pages, started 2026-11-05; Rashomon, 32 pages, started 2026-11-07. Mark Rashomon finished with an UPDATE. Last, SELECT title, finished FROM reading ORDER BY title; Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f reading.sql and press [[Enter]].
 
-Stretch: Predict, then try. Add UPDATE reading SET pages = pages + 10; with no WHERE at all, and a SELECT after it. How many rows change?
+Stretch: Predict, then try. Add UPDATE reading SET pages = pages + 10; with no WHERE at all, and a SELECT after it. How many rows change? Then take both lines out again.
 
 ```hint
 '2026-11-01'::date turns the text into a date; adding a whole number adds days.
 ```
 ```hint
 INSERT INTO reading (title, pages, started) VALUES ('Kokoro', 248, '2026-11-01'), and the other two rows, each in brackets, a comma between them and a semicolon after the last.
+
+With no WHERE, psql answers UPDATE 3: every row changes.
 ```
 
 ## check
@@ -133,5 +135,6 @@ Next: keys, and the rules a table enforces: NOT NULL, UNIQUE and CHECK.
 ## checked
 - PostgreSQL documentation, creating a table, 18: https://www.postgresql.org/docs/18/ddl-basics.html
 - PostgreSQL documentation, data types, 18: https://www.postgresql.org/docs/18/datatype.html
+- PostgreSQL documentation, numeric types (real is inexact), 18: https://www.postgresql.org/docs/18/datatype-numeric.html
 - PostgreSQL documentation, modifying data, 18: https://www.postgresql.org/docs/18/dml.html
 - PostgreSQL documentation, date and time input, 18: https://www.postgresql.org/docs/18/datatype-datetime.html

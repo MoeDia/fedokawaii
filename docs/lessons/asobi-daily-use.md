@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [asobi-first-look]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -106,5 +106,5 @@ a: frozen
 Next: Firefox without the mouse: the few keys that do most of a browser's work.
 
 ## checked
-- The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- kawa-asobi --help, r28: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi
+- The fedokawaii Guide §21.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- kawa-asobi --help, 1: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi

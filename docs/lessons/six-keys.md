@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [login-and-screen]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -107,6 +107,6 @@ a: Super+/
 Next: what happens when several windows are open at once.
 
 ## checked
-- The fedokawaii Guide, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl config.h, r28: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl config.h, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
 - dwl config.def.h, v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/config.def.h

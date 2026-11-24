@@ -102,4 +102,4 @@ Next: help pages, and where the options of a command are written down.
 ## checked
 - Bash Reference Manual, redirections, 5.3: https://www.gnu.org/software/bash/manual/html_node/Redirections.html
 - Bash Reference Manual, exit status, 5.3: https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html
-- The fedokawaii Guide, Learn, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide, Learn, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

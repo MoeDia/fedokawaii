@@ -3067,7 +3067,7 @@ step_on() {   # step_on WHAT FN… — one contained step; a failure is remember
 # lessons_versions — each lesson names the program and version it teaches; one older than what
 # this update installed gets the installed version in its line (tools/lesson-versions.py --bump)
 lessons_versions() {
-  python3 -B -I "$TOOLKIT/tools/lesson-versions.py" --bump "$TOOLKIT/docs/lessons/wip"
+  python3 -B -I "$TOOLKIT/tools/lesson-versions.py" --bump "$TOOLKIT/docs/lessons"
 }
 update_steps() {
   # (fedokawaii.conf: edit it — fedokawaii settings — then update; keyboard layouts at the next login)

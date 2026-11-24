@@ -36,6 +36,12 @@ SELECT title, year FROM books;
 ## idea
 A database keeps data in tables. A table has named columns, and each row holds one thing: here, one book. SQL is the language you use to ask the database. Its answer is a table too.
 
+```term database
+a named set of tables that PostgreSQL keeps on disk
+```
+```term SQL
+the language you ask a database in: SELECT title FROM books;
+```
 ```term table
 rows and named columns; every row has the same columns
 ```
@@ -45,20 +51,26 @@ SELECT columns FROM table: read those columns of every row
 
 SELECT names the columns you want, FROM names the table. SELECT * means every column. A semicolon ends each statement. The words are not case-sensitive, but writing SQL's own words in capitals keeps them apart from your names. Your own names are folded to lowercase, unless you put them in double quotes. Text goes in single quotes: 'Kokoro'.
 
-The database here is PostgreSQL. It runs in the dojo, so nothing you do can touch the PC.
+The database here is PostgreSQL. It runs in the dojo box, so nothing you do there can touch your files outside ~/dojo.
+
+```term psql
+the terminal program that sends your SQL to PostgreSQL and shows the answer
+```
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]]. Then type dojo and press [[Enter]] to step into the box. Type psql and press [[Enter]]. The prompt becomes dojo=#. Type SELECT 6 * 7; and press [[Enter]]. Predict first: what is the column called? Type \q and press [[Enter]] to leave psql, then exit and [[Enter]] to leave the box.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type dojo db and press [[Enter]]: PostgreSQL starts in the box. The very first time, the box is built too: that takes minutes and the internet. Then type dojo and press [[Enter]] to step into the box. Type psql and press [[Enter]]. The prompt becomes dojo=#. Type SELECT 6 * 7; and press [[Enter]]. Predict first: what is the column called? Type \q and press [[Enter]] to leave psql, then exit and [[Enter]] to leave the box.
 
 Real: Type mkdir -p ~/dojo/sql and press [[Enter]], then cd ~/dojo/sql and [[Enter]]. Type nvim shelf.sql and press [[Enter]], then i. The first line is DROP TABLE IF EXISTS books; so the file can run again. Below it, copy the example's CREATE TABLE and INSERT lines. Last, write a SELECT for title and author. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f shelf.sql and press [[Enter]].
 
-Stretch: Predict, then try. Change your SELECT to SELECT * FROM books; and run the file again. How many columns come back, and in which order?
+Stretch: Predict, then try. Change your SELECT to SELECT * FROM books; and run the file again. How many columns come back, and in which order? Then change the line back.
 
 ```hint
 A column made by a calculation has no name of its own. PostgreSQL calls it ?column?.
 ```
 ```hint
 SELECT title, author FROM books; with the comma between the two names and the semicolon at the end.
+
+SELECT * gives three columns, title, author, year: the order CREATE TABLE names them in.
 ```
 
 ## check
@@ -87,7 +99,7 @@ dojo run psql -X -q -f shelf.sql
 ```
 
 ## behind
-psql is a client: it sends your text to the PostgreSQL server and draws the answer. The server checks each statement, plans how to read the table, then reads it. Every column has a type. text holds words and int holds whole numbers. So a year written as a word, 'nineteen', is refused.
+psql is a client: a program that asks a server. It sends your text to the PostgreSQL server and draws the answer. The server checks each statement, plans how to read the table, then reads it. Every column has a type. text holds words and int holds whole numbers. So a year written as a word, 'nineteen', is refused.
 
 ```picture
 <svg viewBox="0 0 440 80" role="img" aria-label="psql sends the statement to the server, the server reads the table and sends rows back">

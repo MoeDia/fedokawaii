@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [updates]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -108,5 +108,5 @@ a: BOOT
 Next: when a notice asks, how to answer the desktop when it needs you.
 
 ## checked
-- The fedokawaii Guide (the health report), r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii-report --help, r28: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/fedokawaii-report
+- The fedokawaii Guide (the health report), 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- fedokawaii-report --help, 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/fedokawaii-report

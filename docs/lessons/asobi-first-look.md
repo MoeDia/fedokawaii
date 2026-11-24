@@ -5,7 +5,7 @@ part: 1
 minutes: 12
 needs: [backups]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -108,5 +108,5 @@ a: none
 Next: playing and the shared folder: the world's own window and the one folder you share.
 
 ## checked
-- The fedokawaii Guide §21.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §21.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - Control Group v2 (cgroup.freeze) in the kernel docs, 7.3: https://docs.kernel.org/admin-guide/cgroup-v2.html

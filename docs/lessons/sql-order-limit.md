@@ -48,17 +48,19 @@ LIMIT n: keep only the first n rows of the answer
 The parts always come in this order: SELECT, FROM, WHERE, ORDER BY, LIMIT. ORDER BY author, year sorts by author, and by year among books by the same author. OFFSET 3 skips the first three rows: LIMIT 3 OFFSET 3 is the second page of three.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT 'Botchan' < 'Kokoro'; and press [[Enter]]. Predict first: does Botchan sort before Kokoro? Type \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT 'Botchan' < 'Kokoro'; and press [[Enter]]. Predict first: does Botchan sort before Kokoro? Type \q and [[Enter]], then exit and [[Enter]].
 
 Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim oldest.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS books; and copy the example's CREATE TABLE and INSERT lines. Last, write a SELECT for the titles of the two oldest books, the oldest first. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f oldest.sql and press [[Enter]].
 
-Stretch: Predict, then try. Sort by author, then by year. Where do Soseki's two books land, and which of them comes first?
+Stretch: Predict, then try. Take LIMIT 2 out, and sort by author, then by year. Where do Soseki's two books land, and which of them comes first? Then put the last line back as it was.
 
 ```hint
 Oldest first is the smallest year first: ASC, which ORDER BY does when you say nothing.
 ```
 ```hint
 SELECT title FROM books ORDER BY year LIMIT 2; ORDER BY before LIMIT.
+
+ORDER BY author, year gives Musashi, The Book of Five Rings, Botchan, Kokoro, Rashomon: Natsume comes third by letter, and 1906 is before 1914.
 ```
 
 ## check

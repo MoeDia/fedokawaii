@@ -56,7 +56,9 @@ in the page's look may distract:
 - the dojo rank and streak (sb03) on kawa-learn's own pages (a, r), never in the lesson's way.
 
 ## The learning science it follows
-- Worked examples first, then the help fades (Sweller & Cooper 1985; Renkl & Atkinson 2003).
-- Retrieval practice: the remember warm-up and the quiz (Roediger & Karpicke 2006).
-- Spaced review after 1, 3, 7 and 14 days (Cepeda et al. 2006): sb03's daily review.
-- Words and pictures together, one idea per picture (Mayer, *Multimedia Learning*).
+The links are DOIs; each resolves in the DOI registry to that title (read Tue 24 Nov 2026; kawa-learn's week page shows them).
+- Worked examples first, then the help fades (Sweller & Cooper 1985, https://doi.org/10.1207/s1532690xci0201_3;
+  Renkl & Atkinson 2003, https://doi.org/10.1207/S15326985EP3801_3).
+- Retrieval practice: the remember warm-up and the quiz (Roediger & Karpicke 2006, https://doi.org/10.1111/j.1467-9280.2006.01693.x).
+- Spaced review after 1, 3, 7 and 14 days (Cepeda et al. 2006, https://doi.org/10.1037/0033-2909.132.3.354): sb03's daily review.
+- Words and pictures together, one idea per picture (Mayer, *Multimedia Learning*, 3rd ed. 2020, https://doi.org/10.1017/9781316941355).

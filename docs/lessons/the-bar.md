@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [workspaces]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -93,5 +93,5 @@ a: waybar
 Next: the menus behind the bar: quick settings, power and help.
 
 ## checked
-- The fedokawaii Guide, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - Waybar wiki, 0.15: https://github.com/Alexays/Waybar/wiki

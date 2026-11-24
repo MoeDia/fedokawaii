@@ -169,12 +169,13 @@ fresh; swap "$L/first-print.md" "needs: [panel]" "needs: [later]"; one_ask later
 printf '1\tpanel\tfirst-print\n2\tlater\tfirst-print\n' >"$L/days.tsv"; refused "needs later"
 fresh; rm "$L/days.tsv"; refused "days.tsv"
 
-case_ "part 2 alone (syllabus day 49 on): \"-\" for part 1, the day its one lesson, 25 to 30 minutes"
+case_ "part 2 alone (syllabus day 59 on): \"-\" for part 1, the day its one lesson, 15 to 30 minutes (the cards come before it)"
 fresh; one_run solo 25; printf '2\t-\tsolo\n' >>"$L/days.tsv"; eq "$(lessons "$L")" "2 days, 3 lessons"
 out=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import lessons
 c = lessons.load(sys.argv[2]); print(c["days"][1], [lessons.ids(d) for d in c["days"]])' "$REPO" "$L")
 eq "$out" "(2, None, 'solo') [['panel', 'first-print'], ['solo']]"
-fresh; one_run solo 20; printf '2\t-\tsolo\n' >>"$L/days.tsv"; refused "day 2: 20 minutes"
+fresh; one_run solo 15; printf '2\t-\tsolo\n' >>"$L/days.tsv"; eq "$(lessons "$L")" "2 days, 3 lessons"
+fresh; one_run solo 14; printf '2\t-\tsolo\n' >>"$L/days.tsv"; refused "day 2: 14 minutes, a day of Part 2 alone is 15 to 30"
 fresh; one_run solo 25; printf '2\tsolo\t-\n' >>"$L/days.tsv"; refused "not DAY"
 fresh; one_run solo 25; printf '2\t-\t-\n' >>"$L/days.tsv"; refused "not DAY"
 fresh; printf '1\t-\tpanel\n' >"$L/days.tsv"; refused "in part 2's place"

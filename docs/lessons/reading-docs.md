@@ -74,7 +74,7 @@ printf '{"b": 1, "a": 2}\n' > a.json
 ```
 
 ## behind
-The help of json.tool is not written by hand. The tool lists its options in code with Python's argparse, and argparse prints the usage and option lines from that list. --compact and --indent are in one group of options that exclude each other, so argparse draws the bars and refuses the pair. pydoc works alike: it reads the function's signature and its docstring. A docstring is the text a function carries about itself; in Python code, the string right under def. The help cannot drift away from the program, because the program makes it.
+The usage line of json.tool is not written by hand. The tool lists its options in code with Python's argparse, and argparse prints the usage and option lines from that list. --compact and --indent are in one group of options that exclude each other, so argparse draws the bars and refuses the pair. pydoc works alike: it reads the function's signature and its docstring. A docstring is the text a function carries about itself; in Python code, the string right under def. The usage line cannot drift away from the program, because the program makes it.
 
 ```picture
 <svg viewBox="0 0 400 104" role="img" aria-label="json.tool's options, written in code, become the usage line; the group of options that exclude each other becomes the bars">
@@ -113,4 +113,4 @@ Next: SQL, a database and a first question to it.
 - The Python Standard Library (argparse, mutual exclusion), 3.15: https://docs.python.org/3.15/library/argparse.html#mutual-exclusion
 - The Python Standard Library (pydoc), 3.15: https://docs.python.org/3.15/library/pydoc.html
 - GNU grep manual (context line control), 3.12: https://www.gnu.org/software/grep/manual/grep.html#Context-Line-Control
-- GNU coreutils manual (sort invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html
+- GNU coreutils manual (sort invocation), 9.12: https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html

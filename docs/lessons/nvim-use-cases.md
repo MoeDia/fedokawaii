@@ -47,22 +47,26 @@ To change a word everywhere in a file, use a command.
 :%s/old/new/g, Neovim's find and replace: % every line, g every match on a line
 ```
 
-In a Python file, [[Space]] r f runs the file in a window below; q closes it.
+In a Python file, [[Space]] r f runs the file in a window below; q closes it. A file under ~/dojo runs inside the dojo box.
+
+```term dojo box
+a place of its own on your PC where programs run: of your files it sees only ~/dojo
+```
 
 Before a big change, let git hold your old version. That is what the git lessons were for.
 
 ## exercise
 Warm-up: Predict first. A line says print("la la"). What does :s/la/lo/ make of it, and what does :s/la/lo/g? Press [[Super+Return]]: a terminal opens. Type nvim ~/dojo/nv/la.txt and press [[Enter]]. Press i, type print("la la"), press [[Esc]]. Type :s/la/lo/ and press [[Enter]]. Press u, type :s/la/lo/g and press [[Enter]]. Type :q! and press [[Enter]].
 
-Real: Type cd ~/dojo/py and press [[Enter]]. Type cp hello.py hi.py and press [[Enter]]. Type nvim hi.py and press [[Enter]]. Type :%s/Konnichiwa/Hello/g and press [[Enter]]: the word changes, on its one line. Press [[Ctrl+S]]. Press [[Space]], r, f: a window below shows Hello. Press q to close it. Type :q and press [[Enter]].
+Real: Type cd ~/dojo/py and press [[Enter]]. Type cp hello.py hi.py and press [[Enter]]. Type nvim hi.py and press [[Enter]]. Type :%s/Konnichiwa/Hello/g and press [[Enter]]: the word changes, on its one line. Press [[Ctrl+S]]. Press [[Space]], r, f: a window below shows Hello. The first run prepares the dojo box and says so, with dojo: in front; that can take minutes. Press q to close the window. Type :q and press [[Enter]].
 
-Stretch: Find it. Still in ~/dojo/py, type nvim and press [[Enter]]. Press [[Space]] [[Space]], type hi and press [[Enter]]: hi.py opens. Now press [[Space]] /, type Konnichiwa. Which files still hold it, and why is hi.py not one of them? Press [[Esc]] twice: the list closes. Then type :q and press [[Enter]].
+Stretch: Find it. Still in ~/dojo/py, type nvim and press [[Enter]]. Press [[Space]] [[Space]], type hi and press [[Enter]]: hi.py opens. Now press [[Space]] /, type Konnichiwa. Which files still hold it, and why is hi.py not one of them? Press [[Esc]] twice: the list closes. Then type :q and press [[Enter]]. Now explain it in your own words. Type nvim ~/notes/explain-nvim.md and press [[Enter]], then i. For a friend who never saw Neovim, write what the modes are for and how to change a word everywhere. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 The warm-up: s works on the cursor's line; g decides how many matches on it. The stretch: the copy changed, the first file did not.
 ```
 ```hint
-The warm-up: print("lo la"), then print("lo lo"). The stretch: hello.py, and two.py if you made it on day 1. You replaced the word in the copy alone, so hi.py says Hello.
+The warm-up: print("lo la"), then print("lo lo"). The stretch: hello.py, and two.py if you made it on day 1. You replaced the word in the copy alone, so hi.py says Hello. Your explanation says: in normal mode keys are commands; i starts typing, Esc comes back; :%s/old/new/g, with what % and g do; u undoes.
 ```
 
 ## check
@@ -81,7 +85,7 @@ sed -i 's/Konnichiwa/Hello/g' hi.py
 ```
 
 ## behind
-The finder and the search run two tools of the desktop: fd lists the files, ripgrep reads their text. Both skip what .gitignore names, so a big folder of downloads stays out. Both read the folder fast, on every core.
+The finder and the search run two tools of the desktop: fd lists the files, ripgrep reads their text. In a git repository both skip what .gitignore names, so a big folder of downloads stays out. Both are fast: they work on several cores at once.
 
 ```picture
 <svg viewBox="0 0 400 88" role="img" aria-label="the substitute command: % every line, old, new, g every match on the line">
@@ -116,6 +120,7 @@ a: Space /
 Next: a test, written before the code it tests.
 
 ## checked
-- Neovim manual (:substitute), 0.12: https://neovim.io/doc/user/change.html#%3Asubstitute
-- snacks.nvim picker docs, main: https://github.com/folke/snacks.nvim/blob/main/docs/picker.md
-- ripgrep guide, 15: https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md
+- Neovim manual (:substitute), 0.12: https://neovim.io/doc/user/change/#%3Asubstitute
+- snacks.nvim picker docs, 882c996: https://github.com/folke/snacks.nvim/blob/882c996/docs/picker.md
+- ripgrep guide (automatic filtering), 15.2: https://github.com/BurntSushi/ripgrep/blob/15.2.0/GUIDE.md
+- fd README (gitignore, threads), 10.4: https://github.com/sharkdp/fd/blob/v10.4.2/README.md

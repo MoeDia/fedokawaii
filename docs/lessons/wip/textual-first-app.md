@@ -2,7 +2,7 @@
 id: textual-first-app
 title: A first Textual app
 part: 2
-minutes: 14
+minutes: 15
 needs: [web-publish]
 standard: 2
 software: textual 8.2

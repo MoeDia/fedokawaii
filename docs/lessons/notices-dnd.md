@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [menus]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -101,6 +101,6 @@ a: closes every notice
 Next: the launcher, one key to start anything by its name.
 
 ## checked
-- The fedokawaii Guide §8.4, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's mako config, r28: https://github.com/MoeDia/fedokawaii/blob/main/configs/home/.config/mako/config
+- The fedokawaii Guide §8.4, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's mako config, 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/home/.config/mako/config
 - mako and makoctl, v1.11: https://github.com/emersion/mako/tree/v1.11.0

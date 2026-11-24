@@ -13,6 +13,7 @@ postgresql	-	https://www.postgresql.org/docs/current/index.html	PostgreSQL: Docu
 pytest	-	https://github.com/pytest-dev/pytest/releases/latest	/tag/(\d+\.\d+)
 web	-	-	-
 fedokawaii	-	-	-
+snapper	snapper --version | sed -n 's/^snapper \([0-9]*\.[0-9]*\).*/\1/p'	https://github.com/openSUSE/snapper/tags	/tag/v(\d+\.\d+)
 strace	strace -V | sed -n 's/^strace -- version \([0-9]*\.[0-9]*\).*/\1/p'	https://github.com/strace/strace/releases/latest	/tag/v(\d+\.\d+)
 lua	-	https://www.lua.org/download.html	lua-(\d+\.\d+)\.\d+\.tar\.gz
 ratatui	-	https://github.com/ratatui/ratatui/releases/latest	/tag/ratatui-v(\d+\.\d+)

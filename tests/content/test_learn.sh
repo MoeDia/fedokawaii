@@ -89,7 +89,7 @@ case_ "every day done: nothing next, every key still works"
 clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done
 s=$(pty 118x40 l '!dump' j '\r' '\x1b' '!dump' | screens); has "$s" "3 of 3"; has "$s" "3 of 3"; lacks "$s" "next"
 eq "$(kawa-learn --place)" "day 3 of 3"
-case_ "part 2 alone (syllabus day 49 on): the day one lesson, every key on it and in it, --text and --place"
+case_ "part 2 alone (syllabus day 59 on): the day one lesson, every key on it and in it, --text and --place"
 cp -r "$FIX" "$TMP/l3"; sed 's/^id: names/id: solo/; s/^title: .*/title: a day of its own/; s/^minutes: .*/minutes: 25/' "$FIX/names.md" >"$TMP/l3/solo.md"
 printf '4\t-\tsolo\n' >>"$TMP/l3/days.tsv"
 clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done

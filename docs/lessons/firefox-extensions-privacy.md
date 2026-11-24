@@ -109,5 +109,5 @@ Next: syncplay and mpv, watching together, and what to do when a stream fails.
 ## checked
 - Firefox's permission wording (webext-perms-host-description-all-urls) and the privacy page's heading (pane-privacy-section), as installed; read 23 Nov 2026, 160.0: https://searchfox.org/firefox-release/source/toolkit/locales/en-US/toolkit/global/extensions.ftl
 - Mozilla's policy templates (ExtensionSettings, EnableTrackingProtection, PasswordManagerEnabled), 160: https://mozilla.github.io/policy-templates/
-- The desktop's policy and each setting's reason: docs/firefox-policy.md, r29: https://github.com/MoeDia/fedokawaii/blob/main/docs/firefox-policy.md
+- The desktop's policy and each setting's reason: docs/firefox-policy.md, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/firefox-policy.md
 - uBlock Origin wiki (Quick guide: popup user interface), 1.76.4: https://github.com/gorhill/uBlock/wiki/Quick-guide:-popup-user-interface

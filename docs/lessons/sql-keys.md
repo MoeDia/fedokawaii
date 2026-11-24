@@ -53,20 +53,30 @@ the column that names each row: never NULL, never twice
 a foreign key: the value must be a key in the other table
 ```
 
-NOT NULL refuses a missing value, NULL. UNIQUE refuses a value the column already has. CHECK (year > 0) refuses a row where the test is false. A NULL year is unknown, not false, so it passes. Soseki's name is written once, in authors; each book carries only his number, 1. A typo in his name can then appear in one place only, and one UPDATE corrects it for every book.
+NOT NULL refuses a missing value, NULL. UNIQUE refuses a value the column already has. CHECK (year > 0) refuses a row where the test is false. A NULL year is unknown, not false, so it passes.
+
+Why two tables? With his name in every book's row, one fact is kept many times. Misspell it once, and there are two Sosekis. Here his name is written once, in authors; each book carries only his number, 1. One UPDATE corrects it for every book. That is normalisation.
+
+```term normalisation
+designing tables so each fact is written once; other tables point to it by its key
+```
+
+Two questions find the repeats. Does a cell hold two values? Give each its own row. Does a column tell about something other than its row's key? A publisher's city is about the publisher, not the book: it goes in a table of publishers.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type CREATE TABLE t (id int PRIMARY KEY); and press [[Enter]]. Then INSERT INTO t VALUES (1); and [[Enter]], twice. Predict first: what does the second one say? Type DROP TABLE t; and [[Enter]], \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type CREATE TABLE t (id int PRIMARY KEY); and press [[Enter]]. Then INSERT INTO t VALUES (1); and [[Enter]], twice. Predict first: what does the second one say? Type DROP TABLE t; and [[Enter]], \q and [[Enter]], then exit and [[Enter]].
 
 Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim keys.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS books, authors; and copy the example's two CREATE TABLEs and both INSERTs. Then insert a fourth book whose author does not exist: (4, 'Ghost', 1950, 9). Last, SELECT count(*) FROM books; count(*) counts the rows. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f keys.sql and press [[Enter]]. Read the ERROR: which rule refused Ghost?
 
-Stretch: Predict, then try. Add DELETE FROM authors WHERE id = 1; before the count. Is Soseki gone?
+Stretch: Predict, then try. Add DELETE FROM authors WHERE id = 1; before the count. Is Soseki gone? Then explain it back: type nvim ~/notes/explain-sql-keys.md and press [[Enter]], then i. A friend keeps one table: title, author, the author's birth year. In your own words, a few sentences: what can go wrong, and which two tables would you make? Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
 The warm-up's second INSERT breaks the primary key: one value, twice.
 ```
 ```hint
-DROP books first: it points at authors, so authors cannot go while books is still there. The count is 3 when the foreign key refused Ghost.
+DROP books first: it points at authors, so authors cannot go while books is still there. The count is 3 when the foreign key refused Ghost. Soseki stays: two books point at him.
+
+Your words, the checklist: (1) an author's birth year is repeated in every one of his books; (2) change one row and forget another, and there are two truths; (3) delete his last book and his birth year is gone too; (4) authors (id, name, born) and books (id, title, author_id), with author_id REFERENCES authors (id); (5) the name for it: normalisation.
 ```
 
 ## check
@@ -125,6 +135,7 @@ dojo run psql -c "CREATE TABLE t (n int CHECK (n > 0)); INSERT INTO t VALUES (-5
 - DROP TABLE authors while books points at it: refused. Drop books first, or both in one DROP.
 - A foreign key to a column that is not a key: REFERENCES needs a PRIMARY KEY or UNIQUE column.
 - No NOT NULL on the foreign key: a book with no author is allowed, because NULL points nowhere and breaks no rule.
+- Two authors in one cell, 'Soseki, Yoshikawa': = finds neither. One value a cell.
 
 ## quiz
 ```quiz
@@ -142,4 +153,5 @@ Next: JOIN puts a book and its author side by side again.
 ## checked
 - PostgreSQL documentation, constraints, 18: https://www.postgresql.org/docs/18/ddl-constraints.html
 - PostgreSQL documentation, CREATE TABLE, 18: https://www.postgresql.org/docs/18/sql-createtable.html
+- Database normalization description (Microsoft Learn; not top tier: an archived support page, though its three rules are the standard ones; PostgreSQL's manual has no page on it), 2025-05: https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description
 - PostgreSQL documentation, psql exit status and ON_ERROR_STOP, 18: https://www.postgresql.org/docs/18/app-psql.html

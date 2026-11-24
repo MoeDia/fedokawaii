@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [clipboard]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -101,7 +101,7 @@ a: Esc
 Next: small tools of the desk, a calculator that knows units, and the folder where downloads arrive.
 
 ## checked
-- fedokawaii's dwl config, r28: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
-- fedokawaii's kawa-screenshot and kawa-record, r28: https://github.com/MoeDia/fedokawaii/tree/main/bin
+- fedokawaii's dwl config, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- fedokawaii's kawa-screenshot and kawa-record, 1: https://github.com/MoeDia/fedokawaii/tree/main/bin
 - Satty config, 0.22: https://github.com/gabm/Satty
 - grim, 1.5: https://gitlab.freedesktop.org/emersion/grim

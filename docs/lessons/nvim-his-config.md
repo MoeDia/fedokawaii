@@ -113,8 +113,8 @@ a: Space
 Next: moving and changing text with a few keys.
 
 ## checked
-- Neovim manual (Lua guide, modules), 0.12: https://neovim.io/doc/user/lua-guide.html#lua-guide-modules
-- Neovim manual (mapleader), 0.12: https://neovim.io/doc/user/map.html#mapleader
-- Neovim manual (options, :set), 0.12: https://neovim.io/doc/user/options.html#%3Aset
-- Neovim manual (maparg), 0.12: https://neovim.io/doc/user/builtin.html#maparg()
+- Neovim manual (Lua guide, modules), 0.12: https://neovim.io/doc/user/lua-guide/#lua-guide-modules
+- Neovim manual (mapleader), 0.12: https://neovim.io/doc/user/map/#mapleader
+- Neovim manual (options, :set), 0.12: https://neovim.io/doc/user/options/#%3Aset
+- Neovim manual (maparg), 0.12: https://neovim.io/doc/user/vimfn/#maparg()
 - lazy.nvim docs, 85c7ff3: https://lazy.folke.io/

@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [theme-and-wallpapers]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -97,4 +97,4 @@ a: no
 Next: the debugger, a tool that stops time.
 
 ## checked
-- The fedokawaii Guide §6.6, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §6.6, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

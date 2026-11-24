@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [lock-screen]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -100,4 +100,4 @@ a: a notice
 Next: how to run a program and see its output.
 
 ## checked
-- The fedokawaii Guide §6.7, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §6.7, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

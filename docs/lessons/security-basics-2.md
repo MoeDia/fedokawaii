@@ -36,7 +36,7 @@ Every file belongs to one user, its owner, and to one group.
 three digits for owner, group and everyone else; each digit adds read 4, write 2, execute 1
 ```
 
-So 6 is read and write, 4 is read only, 0 is nothing. 644 means: you read and write, the others read. A new file is 644 here: its bits let everyone read it. Only your home folder, 700, keeps the others out.
+So 6 is read and write, 4 is read only, 0 is nothing. 644 means: you read and write, the others read. A new file is 644 here: its bits let everyone read it. Only your home folder keeps the others out: its last digit is 0.
 
 stat -c %A FILE prints them as letters: -rw-r--r-- is 644. The first character is the kind: - a file, d a folder. Then three letters for each digit: r read, w write, x execute, a dash where a right is missing. stat -c %a FILE prints the digits.
 
@@ -51,13 +51,13 @@ Warm-up: Predict first. A folder you make now: which three digits does it get? P
 
 Real: Type nvim secrets.sh and press [[Enter]], then i. Type export DOJO_KEY=abc123. Press [[Esc]], type :wq and press [[Enter]]. Type stat -c %A secrets.sh and press [[Enter]]: -rw-r--r--. Type chmod 600 secrets.sh and press [[Enter]]. Type stat -c %A secrets.sh and press [[Enter]]: -rw-------. Type stat -c %a secrets.sh and press [[Enter]]: 600. Now use it. Type python3 key.py and press [[Enter]]: no key. Type . ./secrets.sh and press [[Enter]]: nothing shows. Type python3 key.py and press [[Enter]]: key of 6 characters. The key came from a file only you can read, and no command line held it.
 
-Stretch: Find the hole. Your secrets.sh is 600, but its folder is drwxrwxrwx: everyone may write in it. Can another user read the key? Can they make your next . ./secrets.sh run their commands? How?
+Stretch: Find the hole. Your secrets.sh is 600, but its folder is drwxrwxrwx: everyone may write in it. Can another user read the key? Can they make your next . ./secrets.sh run their commands? How? Now explain it in your own words. Type nvim ~/notes/explain-secrets.md and press [[Enter]], then i. Write where a key belongs, where it never goes, and what guards it. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In the warm-up, a folder needs x to be entered; the same rule as for files takes write away from the others. In the stretch, a file's bits guard what is in it; the folder's bits guard which names it holds.
 ```
 ```hint
-The warm-up: 755, rwx for you, r-x for group and others. The stretch: they cannot read it, the file says 600. But writing in the folder lets them delete secrets.sh and put their own file there under the same name; your next . ./secrets.sh runs whatever they wrote. chmod 700 on the folder closes it.
+The warm-up: 755, rwx for you, r-x for group and others. The stretch: they cannot read it, the file says 600. But writing in the folder lets them delete secrets.sh and put their own file there under the same name; your next . ./secrets.sh runs whatever they wrote. chmod 700 on the folder closes it. Your explanation says: never in the code, a commit, a print or a typed line; a file of its own, mode 600; . FILE loads it into bash, and programs get a copy; a pushed key is replaced; the folder's bits count too.
 ```
 
 ## check
@@ -76,6 +76,10 @@ chmod 600 secrets.sh
 ```
 
 ## behind
+```term umask
+the permission bits taken away from every new file and folder; each process has its own
+```
+
 A program asks for a new file with 666, read and write for all. The kernel first clears the bits named by your umask. Here it is 022: it clears write for group and others, so 644. A umask of 077 clears everything for them, so 600. A new folder starts from 777 and gets 755. chmod changes the bits later; only the owner, or root, may.
 
 ```picture
@@ -111,7 +115,9 @@ a: -rw-r--r--
 Next: reading the official documentation, and finding an answer in it fast.
 
 ## checked
-- GNU coreutils manual (file permissions; numeric modes), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/Numeric-Modes.html
-- GNU coreutils manual (chmod invocation; stat invocation), 9.10: https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html
-- Linux man-pages (umask(2); unlink(2), EACCES on a folder without write), 6.19: https://man7.org/linux/man-pages/man2/umask.2.html
+- GNU coreutils manual (file permissions; numeric modes), 9.12: https://www.gnu.org/software/coreutils/manual/html_node/Numeric-Modes.html
+- GNU coreutils manual (stat invocation), 9.12: https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html
+- GNU coreutils manual (chmod invocation), 9.12: https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html
+- Linux man-pages (umask(2)), 6.19: https://man7.org/linux/man-pages/man2/umask.2.html
+- Linux man-pages (unlink(2), EACCES: a folder without write), 6.19: https://man7.org/linux/man-pages/man2/unlink.2.html
 - GNU Bash manual (the . builtin), 5.3: https://www.gnu.org/software/bash/manual/bash.html#index-_002e

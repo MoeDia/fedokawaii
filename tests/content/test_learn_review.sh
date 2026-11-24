@@ -22,7 +22,7 @@ s=$(pty 118x40 '!dump' r '!dump' | screens); has "$s" "nothing due"; has "$s" "N
 
 case_ "a lesson done yesterday: its card is due; you type, Enter shows the answer; y writes right into the record"
 for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"
-s=$(pty 118x40 '!dump' r '!dump' x '\r' '!dump' y '!dump' | screens); has "$s" "due"; has "$s" "1 of 4"; has "$s" "Enter shows it"; has "$s" "y right"; has "$s" "2 of 4"
+s=$(pty 118x40 '!dump' r '!dump' x '\r' '!dump' y '!dump' | screens); has "$s" "due"; has "$s" "1 of 4"; has "$s" "show the answer"; has "$s" "right"; has "$s" "2 of 4"
 has "$(cat "$ST/reviews")" "std-two#1	right"
 case_ "a card answered today waits: three are left; a wrong one is written wrong"
 s=$(pty 118x40 r '!dump' | screens); has "$s" "1 of 3"
@@ -31,17 +31,40 @@ rm "$ST/reviews"; pty 118x40 r '\r' n >/dev/null; has "$(cat "$ST/reviews")" "st
 case_ "the map lists every lesson with its state; the week page names the rank and the science"
 s=$(pty 118x40 m '!dump' | screens); has "$s" "concept map"; has "$s" "practising"; has "$s" "done"
 s=$(pty 118x40 w '!dump' | screens); has "$s" "this week"; has "$s" "yellow belt"; has "$s" "Cepeda"
+case_ "why it works: each study it cites has its link, whole on its line (S20.8)"
+for d in 10.1207/s1532690xci0201_3 10.1111/j.1467-9280.2006.01693.x 10.1037/0033-2909.132.3.354 10.1017/9781316941355; do has "$s" "doi.org/$d" "no link: $d"; done
 case_ "S90.4: the week as seven framed days, today's stamped; the belts' ladder; the badges and the next; the room's today card"
 has "$s" " of 7 days"; has "$s" "┌───┬───┬───┬───┬───┬───┬───┐"; has "$s" "to the orange belt"; has "$s" "next"
 s=$(pty 118x40 '!dump' | screens); has "$s" "today"; has "$s" "┌──────"
+
+case_ "the map and the words scroll: the whole course, its last lesson on End; the map opens with today's pair in sight"
+all() { KAWA_LEARN=$REPO/docs/lessons pty 118x40 "$@" | screens; }
+last=$(tail -1 "$REPO/docs/lessons/days.tsv" | cut -f3); t=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$last.md")
+s=$(all m '!dump'); lacks "$s" "$t"; has "$s" "day 2"; lacks "$s" " new"; s=$(all m G '!dump'); has "$s" "$t"; s=$(all m G g '!dump'); has "$s" "Logging in, and what the screen shows"; lacks "$s" "$t"
+awk -F'\t' -v y="$yesterday" '!/^#/ && $1 <= 40 {if ($2 != "-") print y "\t" $2; print y "\t" $3}' "$REPO/docs/lessons/days.tsv" >"$ST/days"
+t41=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $3}' "$REPO/docs/lessons/days.tsv").md"); s=$(all m '!dump'); has "$s" "$t41" "the map opens away from today"
+
+case_ "the words (S18.4): v from the room, the day and a lesson; every term of the course with its meaning and its lesson; a letter jumps; Esc goes back"
+n=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import lessons; print(len(lessons.load(sys.argv[1] + "/docs/lessons")["glossary"]))' "$REPO")
+s=$(all v '!dump'); has "$s" "words"; has "$s" "$n"; has "$s" "absolute path"
+s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" "Never stuck in the editor"
+s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "day 41 of"
+s=$(all s v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
 
 case_ "the explain-it-back note: made for a lesson done, never over his words, none for one not done"
 rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 l e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"
 for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"; pty 118x40 l e >/dev/null; has "$(cat "$HOME/notes/explain-panel2.md")" "- [ ] I wrote it"
 echo mine >>"$HOME/notes/explain-panel2.md"; pty 118x40 l e >/dev/null; has "$(cat "$HOME/notes/explain-panel2.md")" "mine"
 
+case_ "every fourth lesson asks for it at its end once it is stamped (S20.5: e, its note), until the note is there"
+rm -f "$HOME/notes/"*; printf '%s\tlogin-and-screen\n%s\tfirst-print\n%s\tsix-keys\n%s\tvariables\n' "$yesterday" "$yesterday" "$yesterday" "$yesterday" >"$ST/days"
+s=$(all l h j '\r' G '!dump'); has "$s" "in your own words"
+KAWA_LEARN=$REPO/docs/lessons pty 118x40 l h j '\r' G e >/dev/null; has "$(cat "$HOME/notes/explain-variables.md")" "## Checklist"
+s=$(all l h j '\r' G '!dump'); lacks "$s" "in your own words"
+s=$(all l h '\r' G '!dump'); has "$s" "next"; lacks "$s" "in your own words"
+
 case_ "small windows: every screen resized to 9x5 and 40x12 puts nothing over the edge and falls over nowhere"
-for k in r m a; do
+for k in r m w v; do
   o=$(pty 118x40 $k =9x5 '!wait' '0.1' =40x12 '!wait' '0.1' '\r' y '\x1b' 2>&1 >/dev/null); eq "$?" 0 "$k"; eq "$o" "" "$k: $(head -c 200 <<<"$o")"
 done
 done_

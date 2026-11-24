@@ -81,7 +81,7 @@ c
 ```
 
 ## behind
-Why h j k l? Bill Joy wrote vi on a Lear Siegler ADM-3A terminal. Its arrows were printed on those four keys. They sit under your right hand, so you move without leaving the letters.
+Why h j k l? Bill Joy's own manual for vi says two things. On the ADM-3A, a terminal of that time, those four keys are labelled with arrows. And they are usually right underneath your fingers, so you move without leaving the letters.
 
 Every line you delete with dd also goes into register 1. The one before moves to 2, and so on up to 9.
 
@@ -118,8 +118,8 @@ a: u
 Next: finding files and changing a word everywhere at once.
 
 ## checked
-- Neovim manual (motions), 0.12: https://neovim.io/doc/user/motion.html
-- Neovim manual (deleting, putting), 0.12: https://neovim.io/doc/user/change.html
-- Neovim manual (numbered registers), 0.12: https://neovim.io/doc/user/change.html#quote_number
-- Neovim manual (undo), 0.12: https://neovim.io/doc/user/undo.html
-- ADM-3A (history of vi's h j k l), 1976: https://en.wikipedia.org/wiki/ADM-3A
+- Neovim manual (motions), 0.12: https://neovim.io/doc/user/motion/
+- Neovim manual (deleting, putting), 0.12: https://neovim.io/doc/user/change/
+- Neovim manual (numbered registers), 0.12: https://neovim.io/doc/user/change/#quote_number
+- Neovim manual (undo), 0.12: https://neovim.io/doc/user/undo/
+- William Joy and Mark Horton, An Introduction to Display Editing with Vi (1.5, 2.3), 4.4BSD: https://docs.freebsd.org/44doc/usd/12.vi/paper.pdf

@@ -6,6 +6,6 @@ Description=Fedokawaii — lessons checked against their software's newest relea
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 -B /usr/local/lib/fedokawaii/tools/lesson-versions.py --upstream /usr/local/lib/fedokawaii/docs/lessons/wip
+ExecStart=/usr/bin/python3 -B /usr/local/lib/fedokawaii/tools/lesson-versions.py --upstream /usr/local/lib/fedokawaii/docs/lessons
 Nice=19
 IOSchedulingClass=idle

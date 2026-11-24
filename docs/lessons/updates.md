@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [backups]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -124,5 +124,5 @@ a: in a copy of the system
 Next: the health report, one file that says how the whole machine is.
 
 ## checked
-- The fedokawaii Guide §36, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §36, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - DNF5 documentation (Upgrade Command), 5.4: https://dnf5.readthedocs.io/en/latest/commands/upgrade.8.html

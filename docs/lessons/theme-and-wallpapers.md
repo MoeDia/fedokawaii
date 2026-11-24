@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [inventory-menu]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -99,4 +99,4 @@ a: one link
 Next: halving the search to find a bug.
 
 ## checked
-- The fedokawaii Guide §9.1 and §9.2, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §9.1 and §9.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

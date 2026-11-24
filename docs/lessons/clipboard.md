@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [launcher]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -102,6 +102,6 @@ a: Esc
 Next: screenshots and recordings, which land on the clipboard too.
 
 ## checked
-- The fedokawaii Guide §12.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl config, r28: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- The fedokawaii Guide §12.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl config, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
 - cliphist README, 0.7.0: https://github.com/sentriz/cliphist

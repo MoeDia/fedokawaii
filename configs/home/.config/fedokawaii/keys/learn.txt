@@ -5,6 +5,7 @@ Enter                   open it
 w                       the week
 b                       the badges
 m                       the concept map
+v                       the words, each with its meaning
 f                       the first tour
 Esc / q                 close
 ── lessons: the day ───────────────────────────────────────────────

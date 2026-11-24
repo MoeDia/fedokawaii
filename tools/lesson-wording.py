@@ -27,8 +27,15 @@ KNOWN = {
     "PC", "USB", "GB", "MB", "KB", "OK", "ID",
     "INSERT", "NORMAL", "VISUAL", "WARN", "FAIL", "HEALTHY", "WORKS", "WITH", "WARNINGS", "BROKEN",
     "VERDICT", "BOOT", "AUD", "HELLO", "FROM", "CALL", "TEXT", "MOON", "ASOBI", "README", "HEAD", "GET",
-    "LS",
+    "LS", "FAILED", "NAME", "FILE", "INDENT", "DOJO", "HISTFILE", "ADM",   # (a man page's placeholders, variables, a terminal's name)
 }
+# … and, in a lesson of that software, its language's own words (PostgreSQL 18, appendix C: SQL Key Words,
+# https://www.postgresql.org/docs/18/sql-keywords-appendix.html, read 24 Nov 2026; the last line EXPLAIN's option and what psql answers)
+LANGUAGE = {"postgresql": set("""
+    ALWAYS ANALYZE AND AS ASC BETWEEN BY CASCADE CHECK COPY CREATE CROSS DEFAULT DELETE DESC DROP EXISTS FIRST
+    GENERATED GROUP IDENTITY IF INDEX INTO IS JOIN KEY LAST LEFT NOT NULLS OFF OFFSET ON OR ORDER PRIMARY RETURNING
+    SCHEMA SET TABLE UNIQUE UPDATE VALUES
+    COSTS DETAIL ERROR NOTICE""".split())}
 ABBR = re.compile(r"\b[A-Z][A-Z0-9]*[A-Z](?:-[0-9]+)?\b")
 RULES = [
     ("W2", re.compile(r"\b(?:e\.g\.|i\.e\.|etc\.)", re.I), 'write "for example" or "such as"'),
@@ -79,6 +86,7 @@ def check(folder):
         terms = course["lessons"][lid].get("terms", {})
         defined |= set(terms)
         name, said = names.get(lid, lid), set()
+        own = LANGUAGE.get(course["lessons"][lid].get("software", "").partition(" ")[0], set())
         for key, text in paragraphs(os.path.join(folder, name)):
             words = len(text.split())
             if words > PARAGRAPH:
@@ -91,7 +99,7 @@ def check(folder):
                     faults.append(f"{name}: {rule}: ## {key}: {m[0]}: {fix}")
             for m in ABBR.finditer(plain):
                 ab = m[0]
-                if ab in KNOWN or ab.split("-")[0] in KNOWN or ab in defined or ab in said:
+                if ab in KNOWN or ab.split("-")[0] in KNOWN or ab in defined or ab in said or ab in own:
                     continue
                 faults.append(f"{name}: W1: ## {key}: {ab} is not defined: a ```term {ab} box here")
                 said.add(ab)

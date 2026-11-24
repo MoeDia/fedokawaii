@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [home-folders]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -94,4 +94,4 @@ a: the package waits
 Next: the menus, all together.
 
 ## checked
-- The fedokawaii update design, §4.5 (kawa-fixer header), r28: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/kawa-fixer
+- The fedokawaii update design, §4.5 (kawa-fixer header), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/kawa-fixer

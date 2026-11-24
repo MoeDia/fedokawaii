@@ -48,20 +48,22 @@ CREATE INDEX name ON table (column): a sorted lookup for that column
 EXPLAIN query: the plan; EXPLAIN ANALYZE query: runs it and adds real rows and times
 ```
 
-ANALYZE counts what is in the table, so the planner guesses well how many rows a condition keeps. COSTS OFF hides the planner's cost guesses, so the plan is short. A PRIMARY KEY and a UNIQUE column get an index of their own: you only make the others.
+ANALYZE looks over the table's rows, a sample of them when there are many, so the planner guesses well how many rows a condition keeps. COSTS OFF hides the planner's cost guesses, so the plan is short. A PRIMARY KEY and a UNIQUE column get an index of their own: you only make the others.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Copy the example's first three lines. Type EXPLAIN ANALYZE SELECT temp FROM readings WHERE id = 500; and press [[Enter]], and read the Execution Time and the Rows Removed by Filter. Make the index, then run the same EXPLAIN ANALYZE again. Predict first: how many times faster? Type DROP TABLE readings; and [[Enter]], \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Copy the example's first three lines. Type EXPLAIN ANALYZE SELECT temp FROM readings WHERE id = 500; and press [[Enter]], and read the Execution Time and the Rows Removed by Filter. Copy the example's CREATE INDEX line, then run the same EXPLAIN ANALYZE again. Predict first: how many times faster? Type DROP TABLE readings; and [[Enter]], \q and [[Enter]], then exit and [[Enter]].
 
 Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim find.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS readings; and copy the example's CREATE TABLE, INSERT and ANALYZE. Make an index named readings_id on id, then write EXPLAIN (COSTS OFF) for the query that asks for the temp of id 500. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f find.sql and press [[Enter]].
 
-Stretch: Predict, then try. Ask EXPLAIN about WHERE id > 50 instead. Does the database still use the index, when nearly every row matches?
+Stretch: Predict, then try. Ask EXPLAIN about WHERE id > 50 instead. Does the database still use the index, when nearly every row matches? Then put id = 500 back.
 
 ```hint
 The index comes after the rows are in: CREATE INDEX readings_id ON readings (id); then the EXPLAIN.
 ```
 ```hint
 EXPLAIN (COSTS OFF) SELECT temp FROM readings WHERE id = 500; the plan's first line says Index Scan using readings_id.
+
+For id > 50 the plan is a Seq Scan again.
 ```
 
 ## check
@@ -73,7 +75,7 @@ expect:   Index Cond: (id = 500)
 ```
 
 ## answer
-The file makes the readings, counts them with ANALYZE, adds an index on id, and shows that the lookup uses it.
+The file makes the readings, lets ANALYZE look them over, adds an index on id, and shows that the lookup uses it.
 
 ```file find.sql
 DROP TABLE IF EXISTS readings;
@@ -88,7 +90,11 @@ dojo run psql -X -q -f find.sql
 ```
 
 ## behind
-Without the index, EXPLAIN ANALYZE says Rows Removed by Filter: 99999: all 443 pages of the table are read to keep one row. With it, about three pages are read, and the time drops from milliseconds to a few microseconds. An index is not free: every INSERT and UPDATE must change it too, and it takes room on disk. When most rows match, as in WHERE id > 50, the planner reads the whole table instead. One pass through it is cheaper than a lookup for each row.
+Without the index, EXPLAIN ANALYZE says Rows Removed by Filter: 99999: all 443 pages of the table are read to keep one row. With it, about three pages are read, and the Execution Time drops from a few milliseconds to a few hundredths of one, or less. An index is not free: every INSERT and UPDATE must change it too, and it takes room on disk. When most rows match, as in WHERE id > 50, the planner reads the whole table instead. One pass through it is cheaper than a lookup for each row.
+
+```term disk page
+8 kB: the piece of a table or an index PostgreSQL reads at once
+```
 
 ```picture
 <svg viewBox="0 0 440 96" role="img" aria-label="a seq scan reads every row; an index scan goes straight to one">
@@ -99,7 +105,7 @@ Without the index, EXPLAIN ANALYZE says Rows Removed by Filter: 99999: all 443 p
 </svg>
 ```
 
-Peek at the index a primary key makes by itself.
+Peek at the index a primary key makes by itself. Index Only Scan: the index alone has the answer.
 
 ```peek
 dojo run psql -c "CREATE TEMP TABLE t (id int PRIMARY KEY); EXPLAIN (COSTS OFF) SELECT * FROM t WHERE id = 1"
@@ -129,4 +135,5 @@ Next: BEGIN, COMMIT and ROLLBACK, so a change of several steps happens all at on
 - PostgreSQL documentation, EXPLAIN, 18: https://www.postgresql.org/docs/18/sql-explain.html
 - PostgreSQL documentation, CREATE INDEX, 18: https://www.postgresql.org/docs/18/sql-createindex.html
 - PostgreSQL documentation, ANALYZE, 18: https://www.postgresql.org/docs/18/sql-analyze.html
+- PostgreSQL documentation, database page layout, 18: https://www.postgresql.org/docs/18/storage-page-layout.html
 - PostgreSQL documentation, generate_series, 18: https://www.postgresql.org/docs/18/functions-srf.html

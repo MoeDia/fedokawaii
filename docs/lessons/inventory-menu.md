@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [repair-and-verify]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -96,4 +96,4 @@ a: one changed place in a file
 Next: a method for finding a bug, in Python.
 
 ## checked
-- The fedokawaii Guide §35.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §35.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

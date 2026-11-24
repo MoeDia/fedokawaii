@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [syncplay-and-mpv]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -96,5 +96,5 @@ a: finished
 Next: repair and verify, how the system checks itself and puts itself right.
 
 ## checked
-- The fedokawaii Guide §16.2 and §16.3, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §16.2 and §16.3, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - zathura, 2026.07: https://pwmt.org/projects/zathura/documentation/

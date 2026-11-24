@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [books-and-notes]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -101,4 +101,4 @@ a: /var/lib/fedokawaii/last-verify
 Next: the inventory, every program on the desktop in one table.
 
 ## checked
-- The fedokawaii Guide §35, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §35, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

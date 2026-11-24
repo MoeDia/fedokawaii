@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [power-and-session]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -95,4 +95,4 @@ a: as a folder in the tree
 Next: git, why keep the history at all.
 
 ## checked
-- The fedokawaii Guide §10.1, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §10.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

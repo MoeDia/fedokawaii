@@ -5,7 +5,7 @@ part: 1
 minutes: 13
 needs: [backups]
 standard: 2
-software: fedokawaii r28
+software: fedokawaii 1
 ---
 ## remember
 ```quiz
@@ -124,5 +124,5 @@ a: the backup
 Next: the play world, asobi, where Steam and its games run apart from the desktop.
 
 ## checked
-- The fedokawaii Guide §38.2 and §38.4, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §38.2 and §38.4, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - btrfs-scrub(8) and btrfs-filesystem(8), 7.1: https://btrfs.readthedocs.io/en/latest/btrfs-scrub.html

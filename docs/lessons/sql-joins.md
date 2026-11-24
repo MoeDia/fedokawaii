@@ -49,22 +49,24 @@ every row of the left table, with NULLs where the right has no match
 Mishima has no book here, so a plain JOIN leaves him out: it keeps only rows that found a partner. LEFT JOIN keeps every row of the table written first, and fills the other table's columns with NULL where nothing matched.
 
 ## exercise
-Warm-up: Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT * FROM (VALUES (1), (2)) x(n) JOIN (VALUES (2), (3)) y(m) ON x.n = y.m; and press [[Enter]]. Predict first: how many rows come back? Type \q and [[Enter]], then exit and [[Enter]].
+Warm-up: Press [[Super+Return]]. Type dojo db and press [[Enter]], then dojo and [[Enter]], then psql and [[Enter]]. Type SELECT * FROM (VALUES (1), (2)) x(n) JOIN (VALUES (2), (3)) y(m) ON x.n = y.m; and press [[Enter]]. Predict first: how many rows come back? Type \q and [[Enter]], then exit and [[Enter]].
 
-Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim shelf.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS books, authors; and copy the example's tables and INSERTs. Last, list every author's name with the titles of their books, the authors with no book too, sorted by name, then title. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f shelf.sql and press [[Enter]].
+Real: Type cd ~/dojo/sql and press [[Enter]]. Type nvim pairs.sql and press [[Enter]], then i. Start with DROP TABLE IF EXISTS books, authors; and copy the example's tables and INSERTs. Last, list every author's name with the titles of their books, the authors with no book too, sorted by name, then title. Press [[Esc]], type :wq and press [[Enter]]. Type dojo run psql -f pairs.sql and press [[Enter]].
 
-Stretch: Predict, then try. Swap the two tables: FROM books b LEFT JOIN authors a. Does Mishima still appear?
+Stretch: Predict, then try. Swap the two tables: FROM books b LEFT JOIN authors a. Does Mishima still appear? Then swap them back.
 
 ```hint
 VALUES makes a small table in place; x(n) names it x and its column n. Only 2 is on both sides.
 ```
 ```hint
 FROM authors a LEFT JOIN books b ON b.author_id = a.id ORDER BY a.name, b.title; authors first, because every author must stay.
+
+Swapped, Mishima is gone: books is now the left table, and no book has him.
 ```
 
 ## check
 ```check
-run: dojo db >/dev/null && dojo run psql -X -q -At -f shelf.sql
+run: dojo db >/dev/null && dojo run psql -X -q -At -f pairs.sql
 in: sql
 expect: Eiji Yoshikawa|Musashi
 expect: Natsume Soseki|Botchan
@@ -75,7 +77,7 @@ expect: Yukio Mishima|
 ## answer
 The file makes both tables, then keeps every author, with a title where one matches and an empty cell where none does.
 
-```file shelf.sql
+```file pairs.sql
 DROP TABLE IF EXISTS books, authors;
 CREATE TABLE authors (id int PRIMARY KEY, name text NOT NULL);
 CREATE TABLE books (
@@ -88,7 +90,7 @@ FROM authors a LEFT JOIN books b ON b.author_id = a.id
 ORDER BY a.name, b.title;
 ```
 ```do
-dojo run psql -X -q -f shelf.sql
+dojo run psql -X -q -f pairs.sql
 ```
 
 ## behind

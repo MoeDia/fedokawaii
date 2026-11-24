@@ -1,7 +1,7 @@
 """lib/lessons.py — the daily lessons: their format, its parser, and where a day stands.
 
 A day is one lesson of Part 1 (the system) and one of Part 2 (programming), 25 to 30 minutes
-together. A lesson is one idea, one exercise, one check. A record of dated lessons is all that is
+together; once Part 1 is done, one of Part 2 alone, 15 to 30. A lesson is one idea, one exercise, one check. A record of dated lessons is all that is
 kept: no score, no streak, a day missed costs nothing, today's pair simply waits.
 
 The folder (docs/lessons, flat):
@@ -74,11 +74,13 @@ TERM_FENCE = {"example", "idea", "exercise", "behind", "mistakes"}
 LEVELS = ("Warm-up:", "Real:", "Stretch:")
 KEYCAP = re.compile(r"\[\[([^\s\[\]+]+(?:\+[^\s\[\]+]+)*)\]\]")
 BARE_KEY = re.compile(r"\b(?:Super|Ctrl|Alt|Shift)\+\S")
-SOFTWARE = re.compile(r"[a-z][a-z0-9-]* [0-9rv][0-9A-Za-z.-]*")   # front matter: software: bash 5.3
+ROUND = re.compile(r"r\d+|current|latest|main|master|rolling")   # what a version line may not be
+SOFTWARE = re.compile(r"[a-z][a-z0-9-]* [0-9][0-9A-Za-z.-]*")   # front matter: software: bash 5.3
 CHECKED = re.compile(r"- (.+), (\S+): (https?://\S+)")
 TITLE = 46
 LESSON_MINUTES = (5, 25)
 DAY_MINUTES = (25, 30)
+ALONE_MINUTES = (15, 30)   # a day of Part 2 alone: its cards (10 minutes at most) come before it
 RUN_SECONDS = 10    # a run check at most: what never ends is stopped, and said
 RUN_BYTES = 65536   # what it prints, kept at most: past it, it is stopped
 
@@ -120,6 +122,8 @@ def parse_front(lines, name):
     if front.get("standard", "1") not in ("1", "2"):
         raise Fault(f"{name}: standard is 1 or 2: {front['standard']}")
     software = front.get("software", "")
+    if ROUND.fullmatch(software.partition(" ")[2]):
+        raise Fault(f"{name}: a round is no version: {software}")
     if software and not SOFTWARE.fullmatch(software):
         raise Fault(f"{name}: software is \"NAME VERSION\", like bash 5.3: {software}")
     return {"id": front["id"], "title": front["title"], "part": int(front["part"]),
@@ -327,6 +331,9 @@ def parse2(lesson, lines, first, name):
     bad = [row for row in checked if not CHECKED.fullmatch(row)]
     if not checked or bad:
         raise Fault(f"{name}: ## checked is lines of \"- DOC, VERSION: URL\": {bad[0] if bad else 'none'}")
+    bad = [row for row in checked if ROUND.fullmatch(CHECKED.fullmatch(row)[2])]
+    if bad:
+        raise Fault(f"{name}: ## checked: no version: {bad[0]} (a living page: the month it was read, 2026-11)")
     lesson.update({
         "remember": parse_quiz(sections["remember"], name, range(1, 3)) if "remember" in sections else [],
         "example": text_of(sections["example"]), "idea": text_of(sections["idea"]),
@@ -375,7 +382,7 @@ def finish(lesson, sections, name):
 
 
 def read_days(path):
-    """days.tsv as [(day, part 1 id, part 2 id)]; "-" for part 1 (from day 49): None, the day is part 2 alone"""
+    """days.tsv as [(day, part 1 id, part 2 id)]; "-" for part 1 (from day 59): None, the day is part 2 alone"""
     days = []
     with open(path, encoding="utf-8") as f:
         for i, row in enumerate(f.read().split("\n"), 1):
@@ -425,8 +432,9 @@ def load(folder):
                     raise Fault(f"day {day}: {lid} needs {need}, not taught before it")
             taught.add(lid)
         minutes = sum(lessons[lid]["minutes"] for lid in ids((day, one, two)))
-        if not DAY_MINUTES[0] <= minutes <= DAY_MINUTES[1]:
-            raise Fault(f"day {day}: {minutes} minutes, a day is {DAY_MINUTES[0]} to {DAY_MINUTES[1]}")
+        least, most = DAY_MINUTES if one else ALONE_MINUTES
+        if not least <= minutes <= most:
+            raise Fault(f"day {day}: {minutes} minutes, a day{'' if one else ' of Part 2 alone'} is {least} to {most}")
     lost = sorted(lessons.keys() - taught)
     if lost:
         raise Fault(f"{lost[0]} is in no day")

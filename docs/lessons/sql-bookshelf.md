@@ -62,13 +62,13 @@ GENERATED ALWAYS AS IDENTITY: PostgreSQL numbers the rows 1, 2, 3 by itself
 An identity column gives each new row the next number, so an INSERT leaves the id out. RETURNING id shows the numbers it gave. A row of reads is one book on one day: the page you reached. The key is the two columns together, so one book has one row a day. The book's progress is the highest page reached, as a share of its pages.
 
 ## exercise
-Warm-up: Type dojo db, dojo and psql, each with [[Enter]]. Type CREATE SCHEMA trial; and CREATE TABLE trial.t (id int GENERATED ALWAYS AS IDENTITY, n int); and [[Enter]]. Type INSERT INTO trial.t (n) VALUES (7), (8) RETURNING id; and [[Enter]]. Predict first: which ids come back? Then INSERT INTO trial.t VALUES (5, 9); and read the ERROR. Last, DROP SCHEMA trial CASCADE;, \q and exit.
+Warm-up: Press [[Super+Return]]. Type dojo db, dojo and psql, each with [[Enter]]. Type CREATE SCHEMA trial; and CREATE TABLE trial.t (id int GENERATED ALWAYS AS IDENTITY, n int); and [[Enter]]. Type INSERT INTO trial.t (n) VALUES (7), (8) RETURNING id; and [[Enter]]. Predict first: which ids come back? Then INSERT INTO trial.t VALUES (5, 9); and read the ERROR. Leave with DROP SCHEMA trial CASCADE; then \q and exit.
 
-Real: Type cd ~/dojo/sql, then open a new file: nvim bookshelf.sql. Start with DROP SCHEMA IF EXISTS shelf CASCADE; and CREATE SCHEMA shelf;. Make shelf.authors: an identity id, a name NOT NULL and UNIQUE. Make shelf.books: an identity id, a title, an author_id that REFERENCES shelf.authors, pages over 0. Add the example's shelf.reads. Authors, in this order: Natsume Soseki, Eiji Yoshikawa, Yasunari Kawabata. Their books: Kokoro, 248 pages; Musashi, 970; Snow Country, 175. Reads: Kokoro page 40 on 2026-11-01, 124 on 2026-11-02; Musashi 97 on 2026-11-02. Save, then run dojo run psql -f bookshelf.sql.
+Real: Type cd ~/dojo/sql, then nvim bookshelf.sql. Start with DROP SCHEMA IF EXISTS shelf CASCADE; and CREATE SCHEMA shelf; below it. Make shelf.authors: an identity id, a name NOT NULL and UNIQUE. Make shelf.books: an identity id, a title, an author_id that REFERENCES shelf.authors, pages over 0. Add the example's shelf.reads. Authors, in order: Natsume Soseki, Eiji Yoshikawa, Yasunari Kawabata. Their books: Kokoro, 248 pages; Musashi, 970; Snow Country, 175. Reads: Kokoro page 40 on 2026-11-01, 124 on 2026-11-02; Musashi 97 on 2026-11-02. Save, then run dojo run psql -f bookshelf.sql.
 
 Then open nvim progress.py. A string in three quotes, """ to """, may span lines: put the query in one. Ask for each book's title, author and percent, by title, with a LEFT JOIN to shelf.reads so Snow Country stays. Print lines like Kokoro, Natsume Soseki: 50 %, or not started when the percent is None. Save, then run dojo run python3 progress.py.
 
-Stretch: Predict, then try. Add your own book, its author and a read: each new id is 4. Run both files again. Where does your book come?
+Stretch: Predict first. Add your own book, its author and a read: each new id is 4. Run both files again. Where is your book? Keep it.
 
 ```hint
 CREATE TABLE shelf.authors (id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL UNIQUE); and in shelf.books: author_id int NOT NULL REFERENCES shelf.authors (id). The authors get the ids 1, 2 and 3 in the order they go in.
@@ -79,7 +79,7 @@ FROM shelf.books b JOIN shelf.authors a ON a.id = b.author_id LEFT JOIN shelf.re
 
 ## check
 ```check
-run: dojo db >/dev/null && dojo run bash -c "psql -X -q -v ON_ERROR_STOP=1 -f bookshelf.sql >/dev/null 2>&1 && python3 progress.py" 2>&1
+run: dojo db >/dev/null && dojo run bash -c "psql -X -q -c 'TABLE shelf.books' >/dev/null 2>&1 || psql -X -q -v ON_ERROR_STOP=1 -f bookshelf.sql >/dev/null 2>&1; python3 progress.py 2>&1 | grep -iE '^(Kokoro|Musashi|Snow Country),|error'"
 in: sql
 expect: Kokoro, Natsume Soseki: 50 %
 expect: Musashi, Eiji Yoshikawa: 10 %
@@ -179,4 +179,4 @@ Next: the web, starting with a page of plain HTML. Later lessons show this shelf
 - PostgreSQL documentation, mathematical operators (integer division), 18: https://www.postgresql.org/docs/18/functions-math.html
 - PostgreSQL documentation, pg_dump -n, 18: https://www.postgresql.org/docs/18/app-pgdump.html
 - psycopg 3 documentation, adapting basic Python types (NULL is None), 3.3: https://www.psycopg.org/psycopg3/docs/basic/adapt.html
-- Python tutorial, strings (triple quotes), 3.14: https://docs.python.org/3/tutorial/introduction.html#text
+- Python tutorial, strings (triple quotes), 3.15: https://docs.python.org/3.15/tutorial/introduction.html#text

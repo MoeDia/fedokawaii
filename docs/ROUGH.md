@@ -46,10 +46,10 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 
 - audit row su09 (GRUB scene never seen in a VM boot): S207.4's cold boot in the VM, rows k5 and x04 (O8).
 
-- r29 audit sa09 (row 352): deployment-basics and security-basics-1 lessons are still in docs/lessons/wip, not shipped. Row lp4.
+- r29 audit sa09 (row 352): deployment-basics and security-basics-1 ship since 24 Nov (row lp4).
 
 - r29 audit s60d5 s60d6 s69 (S60.3 break-it, 8 h soak, randomised monkey runs): a ship condition since S207.4, row k5 (the soak running since 23 Nov 18:08), x04.
 - rm03: docs/memtest86plus-boot.md written (x04, Tue 24 Nov 02:54); not run on the PC
-- r29 audit sb05 sb06 (a03): Part 2 days 59-129 (71 lessons: Neovim, tests, deployment, security, SQL 68-79, web 80-93, Textual, C, Rust, the six projects, harmony) are written in docs/lessons/wip and never promoted: docs/lessons/days.tsv ends at day 58, so the course stops there. Row lp4 promotes them.
+- r29 audit sb05 sb06 (a03): days 59-79 ship since 24 Nov; days 80-129 (50 lessons: web, Textual, C, Rust, the six projects, Neovim daily keys, harmony) are written in docs/lessons/wip; row lp4 promotes them a track at a time.
 - r29 audit s60d3 (a03): break-it with a full disk and no network in the VM (apply, update, lesson save fail clearly, nothing corrupt): never run.
 - r29 audit (a03): VM proofs whose round-28 logs were in /dev/shm and are gone, to re-run once against the release ISO: su13 su13c su13e (Super+U inject rows), su14 (fixer-candidate), s60d1 (apply twice), m10n (portscan, net-proof), s57i (apply-removal list).
