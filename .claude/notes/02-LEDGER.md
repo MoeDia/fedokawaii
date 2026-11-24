@@ -5805,3 +5805,4 @@ r29-note-bt1: bluetui built from its tag with src/bluetui/bluetui.patch (names w
 r29-note-bd1: S203.2d bold off: foot font-bold/-bold-italic regular, nvim highlights without bold; tests test_nobold 4/0 test_configs 385/0; no live shot (S214).
 r29-note-o42b: about:blank in the palette's ground (userContent.css, linked by theme.sh); headless Firefox 160 pixel = e8e3c2 (light); onboarding tab in dark still to check in a kit/VM.
 - r29-note-sw1 (Wed 25 Nov 03:14): Stoat Electron cut after tools/webrtc-proof.sh passed (Firefox 160.0 WebRTC, voice 440 Hz and tone 880 Hz heard on the far end, silent without); stoat.desktop -> https://stoat.chat/app (source: link on https://stoat.chat, read today). Verified by the kit run and test_upstream 243/0; not shot on the live desktop (owner away).
+r29-note-s134 (Wed 25 Nov 03:15): pulse tokens line, r29-first prints TOKENS per model, 6 h and since start; verified by running it (3 models listed).
