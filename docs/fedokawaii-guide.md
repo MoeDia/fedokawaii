@@ -7663,7 +7663,7 @@ Zone names come from `timedatectl list-timezones | rg -i york`.
 >
 > **You need:** ch. 14 (Firefox) and ch. 11 (the terminal).
 
-<!-- fig:app-torrents | Torrents after a search: twelve films found on three sites, each with its age, size and seeders. -->
+<!-- fig:app-torrents | Torrents after a search for debian 13: seven results, each with its age, size and seeders; the ones nobody seeds are dimmed. -->
 
 Two pieces work together. **Prowlarr** (a small service in a container that runs only while it
 is needed, §34.5) knows how to search hundreds of torrent sites — *indexers* — and answers one

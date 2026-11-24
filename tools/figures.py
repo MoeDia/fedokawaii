@@ -30,7 +30,7 @@ page after Ctrl+R (zathura-r.png), its top at 1:1, the dark theme; app-mpv: mpv 
 app-brave: Firefox's window (firefox.png, a kit play), dark beside light: its tab strip and toolbar in the
 palette at 1:1 (the crop measured again when the figure is drawn from Firefox: O36's figure row).
 A floating terminal (tools/kit.sh --tui: app-visidata, app-wiremix, app-bluetui, app-torrents) is cut where it differs from the ground
-(app-torrents: kawa-torrents after a search, a stand-in Prowlarr answering twelve films; a column a theme).
+(app-torrents: kawa-torrents after a search, the mock Prowlarr answering seven results; a column a theme).
 The art takes no kit (KITDIR -): pack, the pack's own pair (lantern-lake by night and by day), and packsheet, every picture of the
 list (configs/…/wallpapers.list, in its order, dark then light), each cropped to the screen as
 kawa-wallpaper crops it (its side) and reduced (Lanczos), from the fetched pack
