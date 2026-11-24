@@ -30,9 +30,9 @@ packing.txt
 ```
 
 ## idea
-Tab finishes a name as far as it can. One match: the whole name appears. Several matches: Tab fills in the part they share, and a second Tab lists them.
+Tab finishes a name as far as it can. One match: the whole name appears. Several matches: a menu lists them under the line at the first Tab, and a second Tab puts its first choice on the line.
 
-[[Up]] and [[Down]] walk through the commands you ran before. [[Ctrl]]+[[R]] searches them: type a few letters of the command, and the newest match shows on the line. Press [[Ctrl]]+[[R]] again to go to an older match.
+[[Up]] and [[Down]] walk through the commands you ran before. [[Ctrl+R]] searches them: a list of earlier commands opens under the line. Type a few letters, and the list narrows to the commands that match. [[Enter]] puts the marked one on the line, and Enter again runs it. [[Esc]] gives up.
 
 ```term tab
 Tab: finish the name, or list the choices when there are several
@@ -45,17 +45,17 @@ Ctrl+C: stop the line you are typing, without running it
 ```
 
 ## exercise
-Warm-up: Predict first. Type ls ~/dojo/ and press [[Tab]] twice. Which names show, and why is the list longer than one?
+Warm-up: Predict first. Type ls ~/dojo/ and press [[Tab]] once. Which names show, and why is the list longer than one?
 
-Real: Type cd ~/dojo/sh and press [[Enter]]. Type ls packi and press [[Tab]]: what does the prompt show? Press [[Enter]]. Press [[Up]] once: which command comes back? Press [[Ctrl]]+[[R]] and type grep: which earlier command appears?
+Real: Type cd ~/dojo/sh and press [[Enter]]. Type ls packi and press [[Tab]]: what does the prompt show? Press [[Enter]]. Press [[Up]] once: which command comes back? Press [[Ctrl+R]] and type grep: which earlier command is marked? Press [[Esc]].
 
-Stretch: Predict, then try. Press [[Ctrl]]+[[R]] and type wc. Press [[Ctrl]]+[[R]] again. Which command shows at each step? Then press [[Ctrl]]+[[G]]: what is left on the line?
+Stretch: Predict, then try. Press [[Ctrl+R]] and type wc. Which command is marked? Then press [[Esc]]: what is left on the line?
 
 ```hint
-Tab on the unique start packi finishes the name to packing.txt. In ~/dojo/ several names are listed, so Tab shows them on the second press.
+Tab on the unique start packi finishes the name to packing.txt. In ~/dojo/ several names are listed, so Tab lists them at the first press.
 ```
 ```hint
-The stretch needs an earlier wc command. If none shows, type wc -l packing.txt and press [[Enter]] first, then try again.
+The stretch needs an earlier wc command. If none shows, type wc -l packing.txt and press [[Enter]] first, then try again. Esc leaves the line empty.
 ```
 
 ## check
@@ -66,7 +66,7 @@ proof: t=$(mktemp -d) && cd "$t" && touch packing.txt && [[ $(compgen -f pack) =
 ```
 
 ## behind
-Bash keeps every command you run in the history, in order, and the keys walk through it. Tab asks bash for the names in the folder that start with what you typed: when only one matches, it fills it in. [[Ctrl]]+[[R]] is a search, so it finds a command by any part of it, not only by its start.
+Bash keeps every command you run in the history, in order, and the keys walk through it. Tab asks bash for the names in the folder that start with what you typed: when only one matches, it fills it in. [[Ctrl+R]] is a search, so it finds a command by any part of it, not only by its start.
 
 ```picture
 <svg viewBox="0 0 440 90" role="img" aria-label="pack, then Tab, becomes packing.txt when only one name starts with pack">
@@ -86,8 +86,8 @@ The history is kept between sessions in the file ~/.local/state/bash/history: a 
 
 ## mistakes
 - Typing a whole name when a Tab would finish it. A wrong name gives No such file or directory, and Tab would not make that mistake.
-- Pressing Enter on a [[Ctrl]]+[[R]] match you have not read: it runs at once.
-- Expecting Tab to list the names after one press: it lists them on the second press when there is more than one.
+- Pressing [[Enter]] twice on a [[Ctrl+R]] match you have not read: the second press runs it.
+- Pressing [[Tab]] again while the menu shows: that puts its first choice on the line, so read the list first.
 
 ## quiz
 ```quiz
@@ -106,4 +106,5 @@ Next: bash pipes and redirects, which join commands and send their answers to fi
 - Bash Reference Manual, programmable completion and readline, 5.3: https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion.html
 - Bash Reference Manual, command history, 5.3: https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html
 - GNU Readline Library, searching and completion, 8.3: https://tiswww.cwru.edu/php/chet/readline/rluserman.html
+- The fedokawaii Guide §11.8 (Ctrl+R is fzf's list, Tab is ble.sh's menu), 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - Where this desktop keeps it (HISTFILE in fedokawaii-home.sh), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/fedokawaii-home.sh

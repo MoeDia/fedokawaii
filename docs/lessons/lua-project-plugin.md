@@ -57,19 +57,19 @@ This split is the lesson. The pure function is easy to test. The editor part is 
 5.1 / 5.5: this runs the same in both. The file is loaded by Neovim's Lua 5.1 with nvim -l, which finds wordcount.lua in the folder you are in.
 
 ## exercise
-Warm-up: Predict first. count("a  b") is called. How many pieces does %S+ find, and why is it not 3? Press [[Super+Return]], type cd ~/dojo/lua, press [[Enter]]. Type nvim warm.lua, press [[Enter]], then ggdG and i. Type local n = 0 for _ in ("a  b"):gmatch("%S+") do n = n + 1 end print(n). Press [[Esc]], type :wq, press [[Enter]]. Type nvim --clean -l warm.lua 2>&1, press [[Enter]]. Compare with your prediction.
+Warm-up: Predict first. count("a  b") is called. How many pieces does %S+ find, and why is it not 3? Press [[Super+Return]], type cd ~/dojo/lua, press [[Enter]]. Type nvim warm.lua, press [[Enter]], ggdG, i. Type local n = 0 for _ in ("a  b"):gmatch("%S+") do n = n + 1 end print(n). Save with [[Esc]], :wq, [[Enter]]. Type nvim --clean -l warm.lua 2>&1, press [[Enter]]. Compare it with your guess.
 
-Real: Type nvim wordcount.lua, press [[Enter]], then i. Write local M = {}. Add M.count(text), which counts the pieces of text:gmatch("%S+") and returns the number. Add M.setup(), which makes the command WordCount with vim.api.nvim_create_user_command. Its function reads the buffer with vim.api.nvim_buf_get_lines(0, 0, -1, false), joins the lines with table.concat(lines, "\n") and prints M.count(...) .. " words". The last argument is {}. End with return M. Press [[Esc]], type :wq and press [[Enter]].
+Real: Type nvim wordcount.lua, press [[Enter]], i. Write local M = {}. Add M.count(text), which returns how many pieces text:gmatch("%S+") finds. Add M.setup(), which makes the command WordCount with nvim_create_user_command. Its function reads the buffer with vim.api.nvim_buf_get_lines(0, 0, -1, false), joins the lines with table.concat(lines, "\n") and prints M.count(...) .. " words". The last argument is {}. End with return M. Save with [[Esc]], :wq, [[Enter]].
 
-Type nvim test.lua, press [[Enter]], then i. Require wordcount. Write a check function that asserts and counts. Check that count("") is 0 and count("red  blue\nred") is 3. Call setup(). Put the lines "one two" and "three" in the buffer with vim.api.nvim_buf_set_lines(0, 0, -1, false, { "one two", "three" }). Run vim.cmd("WordCount"). Print the passed count and " passed". Save it. Then type nvim README.md, press [[Enter]], then i, and write one line on what it does. Save. Type nvim --clean -l test.lua 2>&1 and press [[Enter]].
+Type nvim test.lua, press [[Enter]], i. Require wordcount. Write check(got, want) that asserts and counts. Check count("") is 0 and count("red  blue\nred") is 3. Call setup(). Put two lines in the buffer with vim.api.nvim_buf_set_lines(0, 0, -1, false, { "one two", "three" }). Run vim.cmd("WordCount"). Print the passed count and " passed". Save it. Then type nvim README.md, press [[Enter]], i, write one line on what it does, and save. Type nvim --clean -l test.lua 2>&1 and press [[Enter]].
 
-Stretch: Make one expected number in test.lua wrong and run it. Which line does the message name? Put it back.
+Stretch: Make one expected number wrong and run it. Which line does it name? Put it back. Then explain it back in nvim ~/notes/explain-lua-plugin.md: why is count apart from the command? Save, then read the second hint.
 
 ```hint
 check(got, want) is assert(got == want, "wanted " .. want .. ", got " .. got) followed by passed = passed + 1; passed is a local above it.
 ```
 ```hint
-The warm-up prints 2. %S+ takes a whole run of characters that are not spaces, so the double space only ends the first run: pieces "a" and "b".
+The warm-up prints 2. %S+ takes a whole run of characters that are not spaces, so the double space only ends the first run: pieces "a" and "b". The Stretch names the line of the wrong check call in test.lua. Your note should say: count is pure, text in and number out; the test calls it without an editor; the command only calls count; setup is the only part that touches Neovim.
 ```
 
 ## check
@@ -163,6 +163,6 @@ a: nvim -l
 Next: Python's functions again, now with a second language behind you.
 
 ## checked
-- Lua 5.5 Reference Manual §6.4.1 Patterns and string.gmatch, 5.5.1: https://www.lua.org/manual/5.5/manual.html#6.4
-- Neovim API reference (nvim_create_user_command, nvim_buf_get_lines, nvim_buf_set_lines), 0.12.6: https://neovim.io/doc/user/api.html
-- Neovim starting.txt (the -l argument), 0.12.6: https://neovim.io/doc/user/starting.html
+- Lua 5.5 Reference Manual §6.5.1 Patterns and string.gmatch, 5.5.1: https://www.lua.org/manual/5.5/manual.html#6.5.1
+- Neovim API reference (nvim_create_user_command, nvim_buf_get_lines, nvim_buf_set_lines), 0.12.6: https://neovim.io/doc/user/api/
+- Neovim starting.txt (the -l argument), 0.12.6: https://neovim.io/doc/user/starting/

@@ -58,13 +58,13 @@ Warm-up: Press [[Super+Return]]. Type mkdir -p ~/dojo/trips and press [[Enter]],
 
 Real: Type mkdir -p japan and press [[Enter]]. Type mv plan.txt japan and press [[Enter]]: the file moves into the folder. Type cp japan/plan.txt japan/osaka.txt and press [[Enter]]. Type ls japan and press [[Enter]]: two files. Now type rm japan/osaka.txt and press [[Enter]]. Type ls japan and [[Enter]] once more: osaka.txt is gone, with no trash to bring it back.
 
-Stretch: Predict, then try. Type echo Nara > note.txt and press [[Enter]]. Then type cp -i note.txt japan/plan.txt and press [[Enter]]. What does cp ask? Type n and press [[Enter]]. Does japan/plan.txt still say Kyoto?
+Stretch: Predict, then try. Type echo Nara > note.txt and press [[Enter]]. Then type cp -i note.txt japan/plan.txt and press [[Enter]]. What does cp ask? Type n and press [[Enter]]. Does japan/plan.txt still say Kyoto? Now explain it in your own words: type nvim ~/notes/explain-files.md and press [[Enter]], then i. Write when you use cp, mv, rm and gio trash. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 mv with a folder as its last path puts the file inside that folder, under the same name.
 ```
 ```hint
-The warm-up prints Kyoto. In the stretch, cp asks overwrite 'japan/plan.txt'?, and n keeps Kyoto: cat japan/plan.txt shows it.
+The warm-up prints Kyoto. In the stretch, cp asks overwrite 'japan/plan.txt'?, and n keeps Kyoto: cat japan/plan.txt shows it. Your note says: cp copies and keeps the first; mv moves or renames; rm removes for good; gio trash can be undone; -i asks before replacing.
 ```
 
 ## check
@@ -111,4 +111,4 @@ Next: every command answers with an exit code, and the prompt shows it when one 
 ## checked
 - The fedokawaii Guide §11.5, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
 - GNU coreutils manual, cp, mv and rm invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/Basic-operations.html
-- GIO gio(1), 2.90: https://docs.gtk.org/gio/gio.html
+- GIO gio(1), 2.90: https://gitlab.gnome.org/GNOME/glib/-/blob/main/docs/reference/gio/gio.rst

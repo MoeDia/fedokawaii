@@ -16,7 +16,7 @@ a: It worked
 ```
 
 ## example
-Lua is the language Neovim is written in. A name, three values, and a name with nothing:
+Lua is the language Neovim runs for its settings and plugins. A name, three values, and a name with nothing:
 
 ```lua
 local name = "Dia"
@@ -69,7 +69,7 @@ Press [[Esc]], type :wq and press [[Enter]]. Type lua warm.lua and press [[Enter
 
 Real: Type nvim vals.lua and press [[Enter]], then i. Make local name = "Dia" and local lives = 3. Print name. Print type(lives). Make local boss with no value and print type(boss). Save: [[Esc]], :wq, [[Enter]]. Type lua vals.lua and press [[Enter]]. You see three lines.
 
-Stretch: Add if boss then print("a boss waits") else print("no boss") end. Predict, run, then change the first line of that to local boss = false. Does the output change? Explain why.
+Stretch: Add if boss then print("a boss waits") else print("no boss") end. Predict, run, then change the first line of that to local boss = false. Does the output change? Explain why. Then put vals.lua back as in the Real step.
 
 ```hint
 nil and false are the only two false values. A boss that was never made, and a boss made as false, both take the else branch.

@@ -46,13 +46,13 @@ Warm-up: Predict first. Type [ 2 -gt 5 ] and press [[Enter]], then echo $? and [
 
 Real: Type cd ~/dojo/sh and press [[Enter]]. Type nvim packing-check.sh and press [[Enter]], then i. Write six lines. The first is the shebang, #!/usr/bin/env bash. Then: if [ -f packing.txt ]; then, echo "packing list found", else, echo "no packing list", and fi. Press [[Esc]], type :wq and press [[Enter]]. Type chmod +x packing-check.sh and press [[Enter]], then ./packing-check.sh and [[Enter]].
 
-Stretch: Predict, then try. Change -f to -d in the script and run it again. What does it print now? Put -f back.
+Stretch: Predict, then try. Change -f to -d in the script and run it again. What does it print now? Put -f back. Now explain it in your own words: type nvim ~/notes/explain-if.md and press [[Enter]], then i. Write how an if decides which part runs. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 [ 2 -gt 5 ] asks whether 2 is bigger than 5. The answer is no, so the command gives 1. $? shows that 1.
 ```
 ```hint
-packing.txt is a file, so -f says yes and the first echo runs. With -d the test asks whether it is a folder: it is not, so the else runs.
+packing.txt is a file, so -f says yes and the first echo runs. With -d the test asks whether it is a folder: it is not, so the else runs. Your note says: the test is a command that gives 0 or 1; 0 runs the then part, else the else part; -f and -d ask about a file or folder; fi closes the if.
 ```
 
 ## check

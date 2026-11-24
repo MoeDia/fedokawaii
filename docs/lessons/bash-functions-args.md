@@ -108,7 +108,7 @@ a: no
 ```
 
 ## next
-Next: shell moves at the prompt, then a small script of your own that finds things.
+Next: finding tools, fd, ripgrep and fzf, then a small script of your own that uses them.
 
 ## checked
 - Bash Reference Manual, shell functions, 5.3: https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html

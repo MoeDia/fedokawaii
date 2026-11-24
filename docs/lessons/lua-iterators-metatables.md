@@ -63,13 +63,13 @@ Warm-up: Predict first. t = setmetatable({}, { __index = { a = 1 } }). What does
 
 Real: Type nvim iter.lua and press [[Enter]], then i. Write local function evens(n) that returns a closure giving 2, 4, 6 and so on up to n, then nil. Use for k in evens(6) do print(k) end. Then make local opts = setmetatable({}, { __index = { tabs = 4 } }) and print(opts.tabs). Save with [[Esc]], :wq, [[Enter]]. Type lua iter.lua and press [[Enter]].
 
-Stretch: After the print, set opts.tabs = 2 and print opts.tabs again. Is the default table changed?
+Stretch: After the print, set opts.tabs = 2 and print opts.tabs again. Is the default table changed? Then explain it back: type nvim ~/notes/explain-lua-iterators.md and press [[Enter]], then i. In your own words: how does a for loop know when to stop, and how does a missing key find its default? Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
 local function evens(n) local i = 0 return function() i = i + 2 if i <= n then return i end end end
 ```
 ```hint
-No. The assignment puts tabs = 2 into opts itself. The default table still says 4.
+No. The assignment puts tabs = 2 into opts itself. The default table still says 4. Your note should say: the loop calls the function each round and stops at nil; a closure remembers its place; a missing key is looked up in the metatable's __index; writing a key changes only the table itself.
 ```
 
 ## check
@@ -103,7 +103,7 @@ print(opts.tabs)
 ```
 
 ## behind
-The generic for is three values: a function, a state and a first control value. Each round it calls the function and stops when the first result is nil. A closure needs no state, so one function is enough. ipairs and pairs work the same way.
+The generic for starts from four values: a function, a state, a first control value and a closing value. Each round it calls the function and stops when the first result is nil. A closure needs no state, so one function is enough. ipairs and pairs work the same way.
 
 ```picture
 <svg viewBox="0 0 520 112" role="img" aria-label="a missing key is looked up in the metatable's __index">
@@ -119,7 +119,7 @@ lua -e 'local m = {} local t = setmetatable({}, m) print(getmetatable(t) == m)'
 ```
 
 ## mistakes
-- Returning the value after the last one, such as 0: the loop does not stop, only nil ends it.
+- Ending the loop with 0 or false instead of nil: the loop does not stop, only nil ends it.
 - Expecting # or pairs to see the defaults: they look at the table itself, not at its __index.
 - Writing __index on the table itself instead of in the metatable: the lookup never happens.
 

@@ -58,7 +58,7 @@ Stretch: Add vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>write<CR>", { desc = "s
 vim.keymap.set("n", "<leader>q", "<Cmd>quit<CR>", { desc = "quit" })
 ```
 ```hint
-print goes to the error stream in nvim -l, so add 2>&1 to see it in the terminal and in the check.
+print goes to the error stream in nvim -l, so add 2>&1 to see it in the terminal and in the check. The Stretch prints save.
 ```
 
 ## check
@@ -114,5 +114,5 @@ a: Keys that use <leader> read it when they are made
 Next: autocommands and your own commands.
 
 ## checked
-- Neovim Lua reference (:help lua-vim-options, vim.keymap.set(), lua-compat), 0.12.6: https://neovim.io/doc/user/lua.html
+- Neovim Lua reference (:help lua-vim-options, vim.keymap.set(), lua-compat), 0.12.6: https://neovim.io/doc/user/lua/
 - Lua 5.1 Reference Manual, 5.1: https://www.lua.org/manual/5.1/

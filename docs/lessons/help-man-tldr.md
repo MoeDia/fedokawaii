@@ -9,7 +9,7 @@ software: bash 5.3
 ---
 ## remember
 ```quiz
-q: Which line do error messages travel on?
+q: Which channel do error messages travel on?
 a: stderr
 ```
 
@@ -46,7 +46,7 @@ The option -l in wc -l means lines: the manual says it, and so does the --help l
 ## exercise
 Warm-up: Predict first. Type wc --help | head -n 1 and press [[Enter]]. Which word is the command, and which words show how to call it?
 
-Real: Type cd ~/dojo/sh and press [[Enter]]. Type tldr grep and press [[Enter]]. Find an example that counts matching lines. Then type grep -c Kyoto packing.txt and press [[Enter]]. The count is 0: why?
+Real: Type cd ~/dojo/sh and press [[Enter]]. Type tldr grep and press [[Enter]]. Read its examples: none of them counts lines. The option -c does, as man grep says. Type grep -c Kyoto packing.txt and press [[Enter]]. The count is 0: why?
 
 Stretch: Predict, then try. Type man wc and press [[Enter]], then /lines and [[Enter]]. Press n to see the next match, then q (it closes the manual). Which option of wc prints the number of lines, and which prints the number of words?
 
@@ -67,7 +67,7 @@ proof: grep -qw tldr lib/manifest.sh
 ## behind
 A help page is written by the program's author, and it always matches the version you have installed. The man page is the same author's full manual, kept in sections: 1 for commands, 5 for file formats, 8 for system admin. tldr is a community summary of the common uses. It is short, and it is the place to start when the manual is too long for one question.
 
-Most commands follow the same rules. -h or --help shows the options, and -v or --version the version.
+Most commands follow the same rules. --help shows the options, and --version the version.
 
 ```picture
 <svg viewBox="0 0 440 70" role="img" aria-label="three help pages from the shortest to the fullest: tldr, --help, man">
@@ -103,4 +103,5 @@ Next: bash loops, which repeat one command over a list of items.
 
 ## checked
 - man-db manual, man(1), 2.13: https://man7.org/linux/man-pages/man1/man.1.html
+- tldr pages client (not top tier, a community project with short pages; man holds the rest), 3.4.4: https://github.com/tldr-pages/tldr-python-client
 - GNU coreutils manual, wc invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html

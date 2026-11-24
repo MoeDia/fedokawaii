@@ -23,7 +23,7 @@ echo "$author wrote $book"
 echo 'Single quotes keep $book as it is'
 title="Norwegian Wood"
 touch $title
-ls
+ls -1
 ```
 ```output
 Natsume Soseki wrote Kokoro
@@ -54,13 +54,13 @@ Warm-up: Predict first. With city="Kyoto", what does echo 'I am in $city' print?
 
 Real: Type cd ~/dojo/sh and press [[Enter]]. Type nvim shelf.sh and press [[Enter]], then i. Write five lines: the shebang; title="Norwegian Wood"; author="Haruki Murakami"; touch "$title.txt"; and echo "$author wrote $title". Press [[Esc]], type :wq and press [[Enter]]. Type chmod +x shelf.sh and press [[Enter]], then run ./shelf.sh. Type ls and press [[Enter]]: beside hello.sh and shelf.sh, one new file, shown as 'Norwegian Wood.txt'. ls adds the quotes to show the space is part of one name.
 
-Stretch: Find the bug. A friend wrote title = "Kafka on the Shore" and bash said title: command not found. Why? Type the friend's line at the prompt and read the error, then type it fixed and run echo "$title".
+Stretch: Find the bug. A friend wrote title = "Kafka on the Shore" and bash said title: command not found. Why? Type the friend's line at the prompt and read the error, then type it fixed and run echo "$title". Now explain it in your own words: type nvim ~/notes/explain-quotes.md and press [[Enter]], then i. Write what no quotes, double quotes and single quotes each do to $title. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In single quotes the $ is only a character. Look at both sides of the friend's =.
 ```
 ```hint
-The warm-up prints I am in $city, then I am in Kyoto. With spaces around the =, bash reads title as a command and = as its first word: write title="Kafka on the Shore".
+The warm-up prints I am in $city, then I am in Kyoto. With spaces around the =, bash reads title as a command and = as its first word: write title="Kafka on the Shore". Your note says: no quotes, bash expands then splits at spaces; double quotes expand and keep one word; single quotes keep every character; so write "$name".
 ```
 
 ## check

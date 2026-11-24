@@ -22,7 +22,7 @@ printf 'buy rice\ncall mom\n' > notes/todo.txt
 printf 'read chapter 3\nbuy tea\n' > notes/study.txt
 printf 'chess book\n' > books/chess.txt
 fd txt | sort
-rg --sort path -n buy notes
+rg --no-heading --sort path -n buy notes
 printf 'notes/todo.txt\nnotes/study.txt\nbooks/chess.txt\n' | fzf -f stud
 ```
 ```output
@@ -52,7 +52,7 @@ fd takes a part of a name and looks in the folder you are in, and below. rg take
 ## exercise
 Warm-up: Predict first. In the example, rg looked for buy. Which file has it on its second line?
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo and press [[Enter]]. Type fd md and press [[Enter]]: the files with md in their name. Type rg -l def and press [[Enter]]: the files that hold def. Type bat and a space, then press [[Ctrl+T]]. A list opens. Type a few letters of one file and press [[Enter]], then [[Enter]] again: bat shows it.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo and press [[Enter]]. Type fd sh and press [[Enter]]: the files and folders with sh in their name. Type rg -l for and press [[Enter]]: the files that hold for. Type bat and a space, then press [[Ctrl+T]]. A list opens. Type a few letters of one file and press [[Enter]], then [[Enter]] again: bat shows it.
 
 Stretch: Find which of your files holds the word print on a line starting with a space. Use one rg command with the pattern '^ +print'. Which file names does it give? Run it twice, once with -l and once with -n, and compare.
 

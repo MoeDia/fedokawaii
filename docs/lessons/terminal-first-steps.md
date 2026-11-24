@@ -19,7 +19,7 @@ Three commands: where am I, what is here, go there.
 ```keys
 Super+Return      a terminal opens; the prompt says ~, your home
 pwd  Enter        /home/ and your name: the folder you are in
-ls  Enter         your folders: books, captures, dojo, downloads, notes
+ls  Enter         your folders, among them books, captures, dojo, downloads, notes
 cd dojo  Enter    the prompt now says dojo
 ls  Enter         py, your Python practice
 cd  Enter         the prompt says ~ again
@@ -47,7 +47,7 @@ one line for the shell: a program's name first, then the words it is given
 the text the shell prints when it is ready for the next command
 ```
 
-The prompt has two lines: the folder you are in, then the $ where you type. [[Enter]] sends the line. The program runs, prints its answer, and the prompt comes back.
+The prompt is one line: the folder you are in, then the $ where you type. [[Enter]] sends the line. The program runs, prints its answer, and the prompt comes back.
 
 ```term home
 your own folder, /home/ and your name, written ~ for short
@@ -62,13 +62,13 @@ Warm-up: Press [[Super+Return]]. Type pwd and press [[Enter]]. Type ls and press
 
 Real: Type cd dojo and press [[Enter]], then cd py and [[Enter]]. Type pwd and press [[Enter]]: your home, then /dojo/py. Press [[Up]]: cd py comes back, as the history here skips a bare pwd. Clear the line with [[Ctrl+U]]. Type cd and press [[Enter]]. Now type cd dow, press [[Tab]], and see the name finished. Press [[Enter]] and run ls.
 
-Stretch: Predict first. Type sleep 30 and press [[Enter]]. Will the prompt come back before 30 seconds? Wait five, then press [[Ctrl+C]]. Then type exit and press [[Enter]]: what happens to the window?
+Stretch: Predict first. Type sleep 30 and press [[Enter]]. Will the prompt come back before 30 seconds? Wait five, then press [[Ctrl+C]]. Then type exit and press [[Enter]]:  what happens to the window? Press [[Super+Return]] for a new one. Now explain it in your own words: type nvim ~/notes/explain-terminal.md and press [[Enter]], then i. Write what the terminal, the shell and the prompt each do. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 The prompt shows where you are before you type pwd: it names the folder too.
 ```
 ```hint
-sleep waits 30 s, so the prompt stays away; [[Ctrl+C]] stops it and the prompt is back. exit ends the shell, and the window closes with it.
+sleep waits 30 s, so the prompt stays away; [[Ctrl+C]] stops it and the prompt is back. exit ends the shell, and the window closes with it. Your note says: the terminal is the window; the shell, bash, reads each line and runs it; the prompt shows it is ready; a command is a program's name and its words.
 ```
 
 ## check

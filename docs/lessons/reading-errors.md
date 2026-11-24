@@ -38,7 +38,7 @@ bash: cd: japn: No such file or directory
 
 bash spoke. cd was the command. japn is the name it did not find, and No such file or directory is what went wrong. The name is the thing to fix.
 
-Errors travel on their own line called stderr, so they still show when a command's normal answer goes into a file or a pipe. 2>/dev/null throws them away: use it only when you already know the error and do not need it.
+Errors travel on their own channel, called stderr, so they still show when a command's normal answer goes into a file or a pipe. 2>/dev/null throws them away: use it only when you already know the error and do not need it.
 
 Read the first error, not the last. One mistake often causes three more lines below it.
 
@@ -90,7 +90,7 @@ cd japn; cat nothing.txt
 ```quiz
 q: In bash: cd: japn: No such file or directory, which word is the missing folder?
 a: japn
-q: Which line do error messages travel on?
+q: Which channel do error messages travel on?
 a: stderr
 q: What code does cat give when a file is missing?
 a: 1

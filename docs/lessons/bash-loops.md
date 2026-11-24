@@ -116,7 +116,7 @@ a: *
 ```
 
 ## next
-Next: history and [[Ctrl]]+[[R]], which bring back a command you already typed.
+Next: history and [[Ctrl+R]], which bring back a command you already typed.
 
 ## checked
 - Bash Reference Manual, looping constructs, 5.3: https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html

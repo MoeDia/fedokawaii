@@ -54,7 +54,7 @@ a function together with the outer local names it uses; they stay alive as long 
 
 Each call of counter() makes a new n. So two counters count apart.
 
-Write local function name, not a bare function name. A bare one is global, as lesson one warned.
+Write local function name, not a bare function name. A bare one is global, as the lesson on local and nil warned.
 
 ## exercise
 Warm-up: Predict first. Two counters are made from counter(). Does the second start at 1? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type the counter from the example, then these lines:

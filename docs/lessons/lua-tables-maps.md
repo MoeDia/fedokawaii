@@ -68,13 +68,13 @@ Press [[Esc]], type :wq and press [[Enter]]. Type lua warm.lua and press [[Enter
 
 Real: Type nvim stock.lua and press [[Enter]], then i. Make local stock = { apples = 3, pears = 5 }. Add plums = 2. Remove pears by setting it to nil. Print stock.apples and stock.plums on two lines, and print stock.pears too. Save with [[Esc]], :wq, [[Enter]]. Type lua stock.lua and press [[Enter]].
 
-Stretch: Count the keys left. The hash does not work for maps. Write a loop with pairs and a counter, then print it.
+Stretch: Count the keys left. The hash does not work for maps. Write a loop with pairs and a counter, then print it. Then explain it back: type nvim ~/notes/explain-lua-maps.md and press [[Enter]], then i. In your own words: how is a map different from a list? Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
 Removing a key is an assignment: stock.pears = nil. Reading it afterwards gives nil, and print shows nil.
 ```
 ```hint
-Make local n = 0 before the loop. Inside for key in pairs(stock) do, write n = n + 1. After the loop, print(n).
+Make local n = 0 before the loop. Inside for key in pairs(stock) do, write n = n + 1. After the loop, print(n); it shows 2. Your note should say: a key points to a value; player.name is player["name"]; assigning nil removes a key; a missing key gives nil; pairs has no promised order, and the hash counts only list slots.
 ```
 
 ## check
@@ -108,7 +108,7 @@ A map stores each key with its value in a hash: a number worked out from the key
 </svg>
 ```
 
-Print the keys of a small table, twice, in one run:
+Print the keys of a small table. Run it a few times: the order may change.
 
 ```peek
 lua -e 'for k in pairs({x=1,y=2,z=3}) do io.write(k, " ") end print()'

@@ -9,8 +9,8 @@ software: bash 5.3
 ---
 ## remember
 ```quiz
-q: Which key inserts the last word of the command before?
-a: Alt+.
+q: Which key starts a search through your past commands?
+a: Ctrl+R
 ```
 
 ## example
@@ -54,7 +54,7 @@ Stretch: Type echo hello world. Without the arrow keys, change it to echo world 
 Ctrl+W cuts the last word and keeps it. Where does Ctrl+Y paste it?
 ```
 ```hint
-Warm-up: cp a.txt. The real exercise prints one two four. Stretch: press Ctrl+W (cuts world), Ctrl+W again (cuts hello), type world, a space, then Ctrl+Y: the line is echo world hello.
+Warm-up: cp a.txt. The real exercise prints one two four. Stretch: press Ctrl+W (cuts world), Ctrl+Left (the cursor goes before hello), Ctrl+Y (world comes back there), then type a space: the line is echo world hello.
 ```
 
 ## check
@@ -78,12 +78,12 @@ When you press a key in a terminal, bash does not see a line. It sees one key at
 Peek: the keys readline knows by name. bind -P lists every one, and the grep keeps two.
 
 ```peek
-bind -P | grep -E 'kill-line|unix-word-rubout'
+bind -P | grep -E '^(kill-line|unix-word-rubout) '
 ```
 
 ## mistakes
 - Pressing [[Ctrl+U]] when you meant [[Ctrl+W]]: it cuts the whole line before the cursor, not a word. [[Ctrl+Y]] brings it back.
-- Typing something new before [[Ctrl+Y]]: the next kill replaces the last one. Paste first.
+- Cutting a second thing, with typing between, before [[Ctrl+Y]]: the new cut replaces the old. Paste first.
 - Expecting [[Ctrl+C]] to copy: in a terminal it stops the running program.
 
 ## quiz

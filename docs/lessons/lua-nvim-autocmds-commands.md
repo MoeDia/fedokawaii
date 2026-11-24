@@ -64,7 +64,7 @@ the functions a program offers for other code to call
 ```
 
 ## exercise
-Warm-up: Predict first. You make the same augroup twice, once with clear = true. How many times does a callback print when its event fires? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type three lines. First: local g = vim.api.nvim_create_augroup("w", { clear = true }). Second: vim.api.nvim_create_autocmd("User", { group = g, pattern = "X", callback = function() print("x") end }). Third: vim.api.nvim_exec_autocmds("User", { pattern = "X" }). Press [[Esc]], type :wq and press [[Enter]]. Type nvim --clean -l warm.lua 2>&1 and press [[Enter]]. Compare with your prediction.
+Warm-up: Predict first. The three lines below make a group, an autocommand in it, and fire the event once. How many times does x print? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type three lines. First: local g = vim.api.nvim_create_augroup("w", { clear = true }). Second: vim.api.nvim_create_autocmd("User", { group = g, pattern = "X", callback = function() print("x") end }). Third: vim.api.nvim_exec_autocmds("User", { pattern = "X" }). Press [[Esc]], type :wq and press [[Enter]]. Type nvim --clean -l warm.lua 2>&1 and press [[Enter]]. Compare with your prediction.
 
 Real: Type nvim cmds.lua and press [[Enter]], then i. Make an augroup "mine". In it, an autocommand on the User event with pattern "Saved" whose callback prints "saved". Make the user command Greet with nargs = 1 that prints "hi " .. o.args. Fire the event with vim.api.nvim_exec_autocmds and run vim.cmd("Greet dia"). Save with [[Esc]], :wq, [[Enter]]. Type nvim --clean -l cmds.lua 2>&1 and press [[Enter]].
 
@@ -121,7 +121,7 @@ nvim --clean --headless +'autocmd BufWritePre' +'qa' 2>&1
 ```
 
 ## mistakes
-- Leaving out clear = true: sourcing the file again runs every callback twice.
+- Leaving out the group, or making it with clear = false: sourcing the file again runs every callback twice.
 - Naming a user command in lower case: Neovim says it must start with an upper case letter.
 - Forgetting nargs: the command refuses an argument.
 
@@ -139,4 +139,4 @@ a: With a capital letter
 Next: your own small plugin, tested headless.
 
 ## checked
-- Neovim API reference (nvim_create_autocmd, nvim_create_augroup, nvim_create_user_command), 0.12.6: https://neovim.io/doc/user/api.html
+- Neovim API reference (nvim_create_autocmd, nvim_create_augroup, nvim_create_user_command), 0.12.6: https://neovim.io/doc/user/api/

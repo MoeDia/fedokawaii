@@ -40,13 +40,13 @@ Warm-up: Predict first. In the example, which word changes if you search for blu
 
 Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/sh and press [[Enter]]. Type nvim seek.sh and press [[Enter]], then i. Write four lines. The shebang, #!/usr/bin/env bash. Then word=$1. Then n=$(rg -c "$word" packing.txt). Then echo "$word: $n". Press [[Esc]], type :wq and press [[Enter]]. Type chmod +x seek.sh and press [[Enter]], then ./seek.sh passport and [[Enter]]. Which line prints?
 
-Stretch: Run ./seek.sh charger, then ./seek.sh umbrella. The second shows an empty count: rg prints nothing when a word is missing. Change the third line to n=$(rg -c "$word" packing.txt || echo 0) and run umbrella again. What does it print now, and why does the echo 0 only run when rg finds nothing?
+Stretch: Run ./seek.sh charger, then ./seek.sh umbrella. The second shows an empty count: rg prints nothing when a word is missing. Change the third line to n=$(rg -c "$word" packing.txt || echo 0) and run umbrella again. What does it print now, and why does the echo 0 only run when rg finds nothing? Now explain it in your own words: type nvim ~/notes/explain-seek.md and press [[Enter]], then i. Write how seek.sh works, line by line. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 $1 is the word you type after the script's name. rg -c counts the lines that hold it.
 ```
 ```hint
-Blue is in one file, so the count is 1. ./seek.sh passport prints "passport: 1". After the change umbrella prints "umbrella: 0": rg ends with exit code 1 when nothing matches, and || runs its right side only after a failure.
+Blue is in one file, so the count is 1. ./seek.sh passport prints "passport: 1". After the change umbrella prints "umbrella: 0": rg ends with exit code 1 when nothing matches, and || runs its right side only after a failure. Your note says: $1 is the word you type; $( ) keeps what rg -c prints in n; with no match rg prints nothing and gives 1, so || echo 0 fills in; echo shows both.
 ```
 
 ## check
@@ -70,7 +70,7 @@ chmod +x seek.sh
 ```
 
 ## behind
-bash starts rg, collects everything it prints into a name, and goes on. The exit code of the pipe is kept too: that is what || looks at. One script, three tools, no new language.
+bash starts rg, collects everything it prints into a name, and goes on. The exit code of the command is kept too: inside $( ), that is what || looks at. One script, three tools, no new language.
 
 ```picture
 <svg viewBox="0 0 456 80" role="img" aria-label="rg finds the word, the script keeps the answer in n, echo shows it">

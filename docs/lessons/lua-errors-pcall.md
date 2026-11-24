@@ -62,7 +62,7 @@ Warm-up: Predict first. print(pcall(error, "boom")): what are the two values? Pr
 
 Real: Type nvim safe.lua and press [[Enter]], then i. Write local function check(n) that raises error("too small", 0) when n is below 10 and otherwise returns n. Then print(pcall(check, 50)) and print(pcall(check, 3)). Save with [[Esc]], :wq, [[Enter]]. Type lua safe.lua and press [[Enter]].
 
-Stretch: Change the second call so check raises error({ code = 7 }) and print the code from the pcall result. What does the first value say?
+Stretch: Change the second call so check raises error({ code = 7 }) and print the code from the pcall result. What does the first value say? Then put check back to the string message.
 
 ```hint
 local function check(n) if n < 10 then error("too small", 0) end return n end. Then print(pcall(check, 50)) and print(pcall(check, 3)).

@@ -76,10 +76,10 @@ proof: grep -Eq 'MODKEY\|SHIFT, +XKB_KEY_r, +spawn, +SHCMD\("kawa-record"\)' src
 </svg>
 ```
 
-Peek at your captures, newest last:
+Peek at your captures. Each name is its moment, so the newest comes last:
 
 ```peek
-ls -tr ~/captures
+ls ~/captures
 ```
 
 ## mistakes

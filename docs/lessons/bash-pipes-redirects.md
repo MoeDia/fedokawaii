@@ -47,13 +47,13 @@ Warm-up: Predict first. Type echo "one" > dojo-test.txt, then echo "two" >> dojo
 
 Real: Type cd ~/dojo/sh and press [[Enter]]. Type nvim pipe-count.sh and press [[Enter]], then i. Write three lines: the shebang #!/usr/bin/env bash; sort packing.txt | head -n 1 > first.txt; cat first.txt. Add a fourth line: wc -l < packing.txt. Press [[Esc]], type :wq and press [[Enter]]. Type chmod +x pipe-count.sh and press [[Enter]], then ./pipe-count.sh and [[Enter]].
 
-Stretch: Predict, then try. Change head -n 1 to tail -n 1 in the script and run it again. Which name does the script print now, and is first.txt still the first line only?
+Stretch: Predict, then try. Change head -n 1 to tail -n 1 in the script and run it again. Which name does the script print now, and is first.txt still the first line only? Put head back. Now explain it in your own words: type nvim ~/notes/explain-pipes.md and press [[Enter]], then i. Write what |, > and >> each do. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 Each echo overwrites with > the first time, and adds with >> the second. The third echo with > throws away both lines, so only three remains.
 ```
 ```hint
-packing.txt holds passport and charger. Sorted, charger comes first. tail -n 1 keeps the last line instead, which is passport.
+packing.txt holds passport and charger. Sorted, charger comes first. tail -n 1 keeps the last line instead, which is passport, and first.txt now holds it, as > replaced the old line. Your note says: | gives one command's answer to the next; > replaces a file; >> adds to its end; < reads from a file; errors skip the pipe.
 ```
 
 ## check
@@ -114,7 +114,7 @@ a: stderr
 ```
 
 ## next
-Next: the last lessons on scripts.
+Next: functions and arguments, which make a script do one job with any input.
 
 ## checked
 - Bash Reference Manual, redirections, 5.3: https://www.gnu.org/software/bash/manual/html_node/Redirections.html

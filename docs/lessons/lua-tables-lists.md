@@ -67,7 +67,7 @@ Press [[Esc]], type :wq and press [[Enter]]. Type lua warm.lua and press [[Enter
 
 Real: Type nvim list.lua and press [[Enter]], then i. Make local shelf = { "Dune", "Emma" }. Add "Ulysses" with table.insert. Walk it with ipairs and print each position, a space and the title with string.format("%d %s", i, title). Save with [[Esc]], :wq, [[Enter]]. Type lua list.lua and press [[Enter]].
 
-Stretch: Remove the last item with table.remove(shelf) and print #shelf. Then call table.remove(shelf, 1). What is left, and what did it return?
+Stretch: Remove the last item with table.remove(shelf) and print #shelf. Then call table.remove(shelf, 1). What is left, and what did it return? Put these lines after the walk in list.lua, so the check still passes.
 
 ```hint
 ipairs gives two things each turn: the position and the item. Name both in the for line: for i, title in ipairs(shelf) do.
