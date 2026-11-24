@@ -775,7 +775,7 @@ eq "$(py 'fresh(); p.focus = "network"; u.drawn.clear(); p.key("Down"); print(u.
 case_ "the level display's icon is muted, as a notice's: a level is not the accent's one use (v9 rule 3, B4 G1-07)"
 has "$(sed -n '/    def level_draw/,/return True/p' "$REPO/bin/kawa-panel")" 'glyph(cr, x0, ty, lvl["icon"], "muted")'
 case_ "a family row's words are read: muted at rest, text on the band, faint only where nothing is there (S206.3b)"
-has "$(cat "$REPO/bin/kawa-panel")" '"faint" if it.absent or it.value in ABSENT else "text" if focused else "muted"'
+has "$(cat "$REPO/bin/kawa-panel")" 'quiet if it.absent or it.value in ABSENT else "text" if focused else "muted"'
 case_ "how each item is drawn (look): the cursor gives a row its edge (the band and the one pointer) and turns its name and icon vermilion, its state its own; at rest the place is bare — a thing that is on: its icon and its state strong, a value muted (faint when it says nothing is there), its name text"
 lk() { py "i = kp.Item('k', '${4:-row}', 0, 0, 10, 10, 0, name='x'${1:+, $1}); l = kp.look(i, $2, $3); print(l['fill'], l['edge'], l['frame'], l['glyph'], l['label'], l['value'])"; }
 eq "$(lk "on=True, value='3500K'" False False)" "None None None strong text strong" "a row that is on"
@@ -859,9 +859,10 @@ has "$d" 'glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted",
 has "$d" 'text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)' "its name from x 61 — at the first press of a row that asks, its question there"
 eq "$(py 'i = row("night"); a, b = kp.look(i, True, False), kp.look(i, True, False, True); print(a["label"], a["glyph"], b["label"], b["glyph"])')" "text_on_select text_on_select strong strong" "the selected ink (look's); held down by the pointer: strong"
 has "$d" 'box(cr, sx + i * PIP_PITCH, ty, PIP_W, PIP_H, "muted" if it.muted else "text")'
-has "$d" 'box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, "faint")' "an empty pip: one dot"
-has "$d" 'text(cr, right, ty, it.value, "faint", right=True)' "no level: its words, at the controls' end"
-has "$d" 'sx, col_ = right - SWITCH_W, "text" if it.seal else "faint"'; has "$d" 'frame(cr, sx, ty, SWITCH_W, SWITCH_H, col_)'
+has "$d" 'box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, quiet)' "an empty pip: one dot"
+has "$d" 'text(cr, right, ty, it.value, quiet, right=True)' "no level: its words, at the controls' end"
+has "$d" 'right, quiet = FAM_END, "muted" if focused else "faint"' "what is off or not there: faint, and muted on the band (faint there 2.8 : 1 in the light theme)"
+has "$d" 'sx, col_ = right - SWITCH_W, "text" if it.seal else quiet'; has "$d" 'frame(cr, sx, ty, SWITCH_W, SWITCH_H, col_)'
 has "$d" 'kx = sx + SWITCH_W - 2 - KNOB if it.seal else sx + 2'
 has "$d" 'box(cr, kx, ty + 2, KNOB, KNOB, col_)'; has "$d" 'frame(cr, kx, ty + 2, KNOB, KNOB, col_)'
 has "$d" 'right = sx - CELL' "its words end 8 px left of the switch"

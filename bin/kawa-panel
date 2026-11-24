@@ -3962,25 +3962,25 @@ def main(argv):
         text(cr, FAM_LABEL, ty, it.confirm if asking else it.name, ink, width=FAM_END - FAM_LABEL)
         if asking:
             return
-        right = FAM_END
+        right, quiet = FAM_END, "muted" if focused else "faint"   # (faint on the light band was 2.8 : 1: what is off reads muted there)
         if it.kind == "meter":
             pct = percent(it.value)
             if pct is None:                       # (no DDC/CI, no output: its words, quiet)
-                text(cr, right, ty, it.value, "faint", right=True)
+                text(cr, right, ty, it.value, quiet, right=True)
                 return
             sx, lit = Panel.slider_x(it), (PIPS * pct + 50) // 100 if pct else 0
             for i in range(PIPS):
                 if i < lit:
                     box(cr, sx + i * PIP_PITCH, ty, PIP_W, PIP_H, "muted" if it.muted else "text")
                 else:
-                    box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, "faint")
+                    box(cr, sx + i * PIP_PITCH + 1, ty + 4, 1, 1, quiet)
             return
         if it.more:                               # (the way on: a small arrow)
             for j in range(5):
                 box(cr, right - 3, ty + 2 + j, min(j, 4 - j) + 1, 1, "muted")
             return
-        if it.seal is not None:                   # (a switch: on, its knob filled at the right; off, hollow at the left, faint)
-            sx, col_ = right - SWITCH_W, "text" if it.seal else "faint"
+        if it.seal is not None:                   # (a switch: on, its knob filled at the right; off, hollow at the left, quiet)
+            sx, col_ = right - SWITCH_W, "text" if it.seal else quiet
             frame(cr, sx, ty, SWITCH_W, SWITCH_H, col_)
             kx = sx + SWITCH_W - 2 - KNOB if it.seal else sx + 2
             if it.seal:
@@ -3990,7 +3990,7 @@ def main(argv):
             right = sx - CELL
         if it.value:
             # (its words are read: muted, and text on the band — 7 : 1 both; nothing there, faint)
-            text(cr, right, ty, it.value, "faint" if it.absent or it.value in ABSENT else "text" if focused else "muted", right=True,
+            text(cr, right, ty, it.value, quiet if it.absent or it.value in ABSENT else "text" if focused else "muted", right=True,
                  width=right - FAM_LABEL - px_of(it.name) - CELL)
 
     def seal_tile(cr, it, focused):

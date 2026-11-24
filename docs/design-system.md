@@ -230,7 +230,7 @@ the hairline either side, and 20 px above the first row and under the last, from
 two rows of shade are 8 px of the box's top and of its foot (S186.2, measured to the pixel in both moods)), the one pointer (5 × 9) centred on x 29, a row's sign (9 × 9) from x 41, its label from x 61, its
 control ending on x 215 — 20 px before the band's right end, the mirror of the sign's 20 px after its left —,
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
-the right when on, hollow at the left and faint when off) with its words before it, the way on (a small
+the right when on, hollow at the left and faint when off; on the band what is off or absent is `muted`, `faint` there being 2.8 : 1 in the light theme) with its words before it, the way on (a small
 arrow); groups 8 px apart. Quick settings: brightness,
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
 page, in the same panel: back / theme, screensaver, wallpaper / share sound / devices, drives,

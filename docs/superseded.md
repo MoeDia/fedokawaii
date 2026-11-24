@@ -13,7 +13,7 @@ Status: **remove** (still in the tree), **removed** (gone, with the row that did
 | palette | Wada's colours, two moods (dark dungeon, light temple), roles in `lib/common.sh` and `themes/` | §1 |
 | type | Sumi Face 12 (menus, notices' rows), Sumi Bar (the bar alone), Sumi UI 14 (what the face lacks), Sumi Term (JetBrains Mono Nerd Font) 16, Sumi Icons / Icons Term | §2 |
 | frame | one 1 px border per surface, square corners, 99 % solid grounds | §3, §4, §12 |
-| bar | a window (x 8 to 1911, y 8 to 33) in Sumi Bar: workspace boxes, the clock to the second with AM/PM in the accent, the arrow; no mark, no weather | §8 |
+| bar | a window (x 8 to 1911, y 8 to 33) in Sumi Bar: workspace boxes, the date, the clock to the second with AM/PM in the accent, the sky and the degrees, the layout, the arrow; no launcher, no mark | §8 |
 | level bars | quick settings: twelve pips in `text`; the sound panel and the level display: tairyoku, gold and vermilion on lacquer, in light the gold deepened on washed paper (no blue: S115.7) | §3, §4 |
 | accents | one a surface, the vermilion; gold only in the corners and a level's fill; no bikkuri | §4 |
 | lock and greeter | the lock is LOCK4 (the desk's solid colour, a box with one square a key); the login is still LK-2 "dmg" until it takes the lock's scene | §9 |
