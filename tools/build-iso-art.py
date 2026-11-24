@@ -16,7 +16,6 @@ Writes (tools/build-iso.sh calls it, with SOURCE_DATE_EPOCH set; nothing here re
     OUTDIR/ground                     the ground's colour, for iso/grub.cfg
 Needs: Pillow. Colours from tools/build-themes.py's dark palette: the boot is always ink.
 """
-import ast
 import importlib.util
 import pathlib
 import struct
@@ -131,7 +130,37 @@ FIRES = (("..#..", "..#..", ".##..", ".###.", "####.", "##.##", "#..##", "#.#.#"
          (".#...", ".##..", ".##..", ".###.", "####.", "#.###", "#..##", "#.#.#", "#.#.#", ".###."),
          ("..#..", "..##.", ".###.", ".####", "##.##", "#..##", "#..#.", "#.#.#", "#.#.#", ".###."))
 TANUKI_COLS, TANUKI_ROWS = 3, 2
-LK2 = ROOT / "tools/lk2-parts.py"     # the lock's tanuki, read as text (that module needs numpy, the ISO's build only Pillow)
+# the guard (the lock's tanuki of round 28, kept as the boot's): a pixel a character, 3 the outline … 0 the light
+TANUKI = [
+    ".........33.........",
+    ".......331133.......",
+    ".....3311111133.....",
+    "...33111111111133...",
+    ".333333333333333333.",
+    "...32222222222223...",
+    "..3222222222222223..",
+    "..3233322222233323..",
+    "..3230322222230323..",
+    "..3223300330033223..",
+    "...32200000000223...",
+    "....332000000233....",
+    ".....3333333333.....",
+    "...31111111111113...",
+    "..3111110000111113..",
+    "..3111000000001113..",
+    ".311100000000001113.",
+    ".311000000000000113.",
+    ".311000000000000113.",
+    ".311000000000000113.",
+    "..3110000000000113..",
+    "..3111000000001113..",
+    "...31110000001113...",
+    "....331111111133....",
+    "....3223....3223....",
+    "....3333....3333....",
+]
+TTAIL = ["..33..", ".3223.", "322223", "333333", "322223", "333333", ".3223.", "..33.."]
+SHADES = ("cdd0ee", "8a8fc8", "464b8a", "14173a")   # light to dark
 
 
 def font_pixels(pic, x0, y0):
@@ -144,21 +173,10 @@ def font_pixels(pic, x0, y0):
     return double(im)
 
 
-def lk2(name):
-    """A drawing of the lock's (tools/lk2-parts.py): the rows of NAME = [...], or of each sprite([...]) in NAME = [...]."""
-    for node in ast.parse(LK2.read_text(encoding="utf-8")).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == name:
-            v = node.value
-            if all(isinstance(e, ast.Call) for e in v.elts):
-                return [ast.literal_eval(e.args[0]) for e in v.elts]
-            return ast.literal_eval(v)
-    sys.exit(f"build-iso-art: no {name} in tools/lk2-parts.py")
-
-
 def tanuki():
     """The lock's tanuki in one ink: all but his outline (3) lit, so the outline's gaps draw his hat's brim, eyes, nose
     and feet at a letter's scale; on the font's own pixel (×2), flush right, soles on the baseline."""
-    rows = lk2("TANUKI")
+    rows = TANUKI
     px = {(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c in "012"}
     x0, x1 = min(x for x, _ in px), max(x for x, _ in px)
     y1 = max(y for _, y in px)
@@ -252,7 +270,7 @@ def console(out):
     for i, pic in enumerate(FIRES):
         add(f"fire{i}", [font_pixels(pic, 1, 2)])
     add("caret", [font_pixels(("#",) * 10, 1, 2)])
-    # the lock's tanuki (tools/lk2-parts.py), one ink, on the font's own pixel (×2), his soles on the letters'
+    # the guard, one ink, on the font's own pixel (×2), his soles on the letters'
     # baseline: a tile once however often it comes, an empty one the space
     seen, line = {}, []
     for t in tiles(tanuki(), TANUKI_COLS, TANUKI_ROWS):
@@ -315,12 +333,8 @@ def backdrop(path):
 
 
 def shades():
-    """The lock's four Game Boy shades in the dark (PAL2["dark"]["s"] of tools/lk2-parts.py), light to dark."""
-    for node in ast.parse(LK2.read_text(encoding="utf-8")).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "PAL2":
-            dark = node.value.values[[k.value for k in node.value.keys].index("dark")]
-            return [rgb(h) for h in ast.literal_eval(next(k.value for k in dark.keywords if k.arg == "s"))]
-    sys.exit("build-iso-art: no PAL2 in tools/lk2-parts.py")
+    """The guard's four shades, light to dark."""
+    return [rgb(h) for h in SHADES]
 
 
 def guard(im):
@@ -334,11 +348,11 @@ def guard(im):
     def dot(x, y, c):
         d.rectangle([(ox + x) * s, (oy + y) * s, (ox + x) * s + s - 1, (oy + y) * s + s - 1], fill=ink[c])
 
-    for y, r in enumerate(lk2("TTAIL")[0]):
+    for y, r in enumerate(TTAIL):
         for x, c in enumerate(r):
             if c != ".":
                 dot(x - 5, y + 15, int(c))
-    for y, r in enumerate(lk2("TANUKI")):
+    for y, r in enumerate(TANUKI):
         for x, c in enumerate(r):
             if c != ".":
                 dot(x, y, int(c))

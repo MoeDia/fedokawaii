@@ -2,25 +2,17 @@
 """/usr/local/bin/kawa-greet USER — the login screen. greetd runs it in cage (a kiosk
 compositor: one full-screen window) on tty1, as its own user (greetd).
 
-It is the lock screen's twin — the first lock of the day: LK-2 (tools/build-lk2.py writes greet-* beside
-the lock's lock-*), the Game Boy in the night (dark) or on paper (light), all of it on the screen, pixel
-for pixel at its 4×, centred, its case's colour round it; its life, as the lock's (the moon, the pines,
-the lanterns, the stars); the tanuki at the gate and his line in the box, his own words for the login
-("Ah, you are back!", "Whoa, CAPS LOCK!" while it is on, "Hmm... not you." after a wrong one, "Come
-in, come in!"); he answers every key (never which: a start, five reactions, a delete), and his idle
-plays at rest. Your password as hearts in the box's row (greet-marks.png), the newest ones while more
-are typed than the row holds, in the Caps Lock ink while it is on; the caret a bar as tall as a mark,
-blinking once a second while the line has the keyboard. A wrong password: the box and its hearts shake
-as the lock's do (6, -5, 4, -3, 2, -1, 0 px, a step each 40 ms: design-system §11), the hearts gone with
-the last step; he shakes his head, the line is empty again; the right one: he bows, the gate's doors slide open and
-the view walks through (greet-opens.png, greet-walk.png), then the desktop (/usr/local/bin/start-dwl,
-which greetd starts once this program is gone): its last picture kept in /run/kawa-login (setup.sh's
-folder) for dwl, which lays it over the desktop from its first frame and rolls it up off it on the lock's
-rod once the bar is drawn (KAWA_LOGIN_PICTURE, handed to the session: design-system §11). No date, no time, no keys. Anything else the system
-says on the way (an expiring password, a session that will not start) is the line of words under the
-Game Boy, each its own line, in the rows greet-scene.txt names for it — as on the lock. The check runs
-beside the screen, so the scene never stops while greetd answers. (The gate strip and flames of the
-old painting still draw, should a scene name them: greet-gate.png, greet-flame.png.)
+It is the lock screen — the first lock of the day (design LOCK4, tools/build-lock4.py, the same pictures
+kawa-lockmod draws): the desk's one colour, the box in the middle, a square in it for every key typed, the
+newest in the accent, 16 px apart, the row centred, never more than 14 shown; empty, the caret blinks (0.6 s
+on, 0.6 s off). A wrong password: the box shakes with its squares (6, -5, 4, -3, 2, -1, 0 px, a step at the
+first refresh of each 40 ms: design-system §11), the squares gone with the last step. The right one: its last
+picture is kept in /run/kawa-login (setup.sh's folder) for dwl, which lays it over the desktop from its first
+frame and rolls it up off it on the lock's rod once the bar is drawn (KAWA_LOGIN_PICTURE, handed to the
+session); /usr/local/bin/start-dwl, the desktop, is started by greetd once this program is gone. No date, no
+time, no keys, no words but the system's own on the way (an expiring password, a session that will not start),
+each its own line under the box. The check runs beside the screen, so the caret and the shake never wait for
+greetd.
 
 The key that wakes the computer only wakes it: from logind's word that the machine is going to
 sleep (PrepareForSleep) until 2 s after it is awake again, every key and click is swallowed —
@@ -29,17 +21,17 @@ an Enter that woke it is never a wrong password. An Enter in an empty field is n
 There is one person on this computer, so there is no user name to type: setup writes yours
 into greetd's settings (/etc/greetd/fedokawaii.toml), which hand it to this program.
 
-Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, greet-scene.png,
-greet-scene.txt, greet-tanuki.png/.txt and its strips — setup installs both themes from configs/setup/greeter), dark or light as the
-the clock says (kawa-sun: light from sunrise to sunset in Sharjah, offline; /usr/local/bin/kawa-sun).
+Its look: /usr/local/share/fedokawaii/greeter/<theme>/ (gtklock.css, the lock's pictures and the words' face, both themes:
+setup copies the desktop's own), dark or light as the clock says (kawa-sun: light from sunrise to sunset in Sharjah,
+offline; /usr/local/bin/kawa-sun).
 
 greetd's protocol: JSON messages over the socket in $GREETD_SOCK, each after its length
 (4 bytes, the machine's byte order) — create_session, post_auth_message_response,
 start_session, cancel_session (man 7 greetd-ipc).
 """
+import ctypes
 import json
 import os
-import random
 import socket
 import struct
 import subprocess
@@ -52,8 +44,7 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-gi.require_version("Pango", "1.0")
-from gi.repository import Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
 SESSION = ["/usr/local/bin/start-dwl"]
 LAST = "/run/kawa-login/last.raw"         # its last picture, for dwl ("kawa-login W H\n", XRGB8888 rows)
@@ -61,97 +52,29 @@ SHARE = "/usr/local/share/fedokawaii/greeter"
 SUN = "/usr/local/bin/kawa-sun"                # (the mood by the clock)
 GUARD = 2.0                                # seconds after a wake that keys and clicks only wake
 ENTER = (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter)
-GATE_KEY = Gdk.KEY_Tab                     # the secret key: the gate opens
-GATE_S = 0.34                              # opening, shutting: all its frames
-GATE_SHUT, GATE_OPENING, GATE_OPEN, GATE_SHUTTING = range(4)
-WRONG = "wrong password"                    # (said by the scene: the box and its marks shake)
-LAMP_DIM = 0.45                             # the power lamp's single dim after a wrong try (s), as kawa-lockmod's
+WRONG = "wrong password"                    # (said by the scene: the box and its squares shake)
 SHAKE, SHAKE_STEP = (6, -5, 4, -3, 2, -1, 0), 0.040   # a wrong password: px on the screen right of its place, a step each (s), as kawa-lockmod's
-FLARE = 0.090                               # a key's answer: the newest mark flares (s), as kawa-lockmod's
-SAM_NAMES = ("idle", "start", "ready", "key0", "key1", "key2", "key3", "key4", "delete", "right", "wrong")
-SAYS_WRONG = 1.9                            # his "not you" line after a failure (s), or until the next key
+SCENE_W, SCENE_H = 1920, 1080              # (kawa-lockmod's numbers, from here on)
+BOX_X, BOX_Y = 780, 520
+PITCH, SHOWN = 16, 14                       # the squares' pitch, the most of them
+BLINK_MS = 600
+WORDS_Y = 32                                # the line of words, under the box
 
 
 class Scene:
-    """greet-scene.txt (the scene's words: where the marks and flames go, their inks) and its
-    pictures, from FOLDER."""
+    """The lock's pictures, from FOLDER."""
 
     def __init__(self, folder):
-        kv = {}
-        with open(f"{folder}/greet-scene.txt") as f:
-            for line in f:
-                w = line.split("#")[0].split()
-                if w:
-                    kv.setdefault(w[0], []).append(w[1:])
-        ink = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))   # noqa: E731
-        self.w, self.h = map(int, kv["size"][0])
-        self.ground = ink(kv["ground"][0][0])
-        self.rx, self.ry, self.pitch, self.rn = map(int, kv["row"][0])
-        self.ms = max(int(kv.get("markscale", [[1]])[0][0]), 1)   # (the marks' pixel, in the scene's)
-        self.mw, self.mh, self.mn = map(int, kv["marks"][0]) if "marks" in kv else (0, 0, 0)
-        self.marks = cairo.ImageSurface.create_from_png(f"{folder}/greet-marks.png") if self.mn else None
-        # (the cross's inks only without drawn marks, the plate only without a gate)
-        self.arms, self.core, self.corner = (ink(h) for h in kv["mark"][0]) if "mark" in kv else (None, None, None)
-        self.caps, self.caret = ink(kv["caps"][0][0]), ink(kv["caret"][0][0])
-        self.cx, self.cy, self.cr = map(int, kv["plate"][0]) if "plate" in kv else (0, 0, 0)
-        self.wy0, self.wy1 = map(int, kv["words"][0])
-        self.img = cairo.ImageSurface.create_from_png(f"{folder}/greet-scene.png")
-        self.flames = [tuple(map(int, f)) for f in kv.get("flame", [])]
-        self.fw, self.fh, self.frames = map(int, kv["frames"][0]) if self.flames else (0, 0, 1)
-        self.flame = cairo.ImageSurface.create_from_png(f"{folder}/greet-flame.png") if self.flames else None
-        self.gx, self.gy, self.gw, self.gh, self.gn = map(int, kv["gate"][0]) if "gate" in kv else (0, 0, 0, 0, 0)
-        self.gate = cairo.ImageSurface.create_from_png(f"{folder}/greet-gate.png") if self.gn else None
-        # its life, kawa-lockmod's twin: looped strips with alpha, and sparks
-        # (the strips read once the first picture is up: life_load)
-        self.folder = folder
-        self.anims = [dict(name=a[0], img=None, x=int(a[1]), y=int(a[2]),
-                           w=int(a[3]), h=int(a[4]), n=int(a[5]), ms=int(a[6]), frame=0) for a in kv.get("anim", [])]
-        # LK-2's (kawa-lockmod's twin): the tanuki, his line, the right one's doors and walk
-        self.sx, self.sy = map(int, kv["tanuki"][0]) if "tanuki" in kv else (0, 0)
-        self.sam, self.states = None, {}
-        if "tanuki" in kv:
-            self.sam = cairo.ImageSurface.create_from_png(f"{folder}/greet-tanuki.png")
-            with open(f"{folder}/greet-tanuki.txt") as f:
-                for line in f:
-                    w = line.split()
-                    if w[:1] == ["cell"]:
-                        self.scw, self.sch = int(w[1]), int(w[2])
-                    elif len(w) > 2 and w[0] in SAM_NAMES:
-                        self.states[w[0]] = (w[1] == "loop", [tuple(map(int, t.split(":"))) for t in w[2:]])
-            self.scols = max(self.sam.get_width() // self.scw, 1)
-            if set(self.states) != set(SAM_NAMES):
-                raise ValueError(f"greet-tanuki.txt lacks {' '.join(sorted(set(SAM_NAMES) - set(self.states)))}")
-        self.lx, self.ly, self.lw, self.lh, self.ln = map(int, kv["says"][0]) if "says" in kv else (0, 0, 0, 0, 0)
-        self.says = cairo.ImageSurface.create_from_png(f"{folder}/greet-says.png") if self.ln else None
-        self.ox, self.oy, self.ow, self.oh, self.on, self.oms, self.oat = map(int, kv["opens"][0]) if "opens" in kv else (0,) * 7
-        self.opens = cairo.ImageSurface.create_from_png(f"{folder}/greet-opens.png") if self.on else None
-        k = list(map(int, kv["walk"][0])) if "walk" in kv else [0] * 7
-        self.kx, self.ky, self.kw, self.kh, self.kd, self.kat, self.kms = k[:7]
-        self.kstep = k[7] if len(k) > 7 else 0
-        self.walk = cairo.ImageSurface.create_from_png(f"{folder}/greet-walk.png") if "walk" in kv else None
-        # (r28 s79a) the glass over the screen at its own pixels, the keyboard layout's label (EN | ع)
-        self.qx, self.qy, self.qw, self.qh = map(int, kv["glass"][0]) if "glass" in kv else (0,) * 4
-        self.glass = cairo.ImageSurface.create_from_png(f"{folder}/greet-glass.png") if self.qw else None
-        self.yx, self.yy, self.yw, self.yh = map(int, kv["layout"][0]) if "layout" in kv else (0,) * 4
-        self.layout = cairo.ImageSurface.create_from_png(f"{folder}/greet-layout.png") if self.yw else None
-        # (r28 s81) the power lamp: three cells, steady | dim (a wrong try) | bright (the right one)
-        self.ax, self.ay, self.aw, self.ah = map(int, kv["lamp"][0]) if "lamp" in kv else (0,) * 4
-        self.lamp = cairo.ImageSurface.create_from_png(f"{folder}/greet-lamp.png") if self.aw else None
-        self.spawn = [tuple(map(int, b)) for b in kv.get("spawn", [])[:4]]
-        sp = kv.get("sparks", [[]])[0]
-        self.petals, self.nsparks = sp[:1] == ["petals"], min(int(sp[1]), 64) if sp else 0
-        self.young, self.old = (ink(sp[2]), ink(sp[3])) if sp else (None, None)
+        png = lambda n: cairo.ImageSurface.create_from_png(f"{folder}/lock-{n}.png")   # noqa: E731
+        self.ground, self.box, self.mark, self.newest, self.caret = map(png, ("ground", "box", "flower", "flower-new", "caret"))
+        if (self.ground.get_width(), self.ground.get_height()) != (SCENE_W, SCENE_H):
+            raise ValueError("lock-ground.png is not 1920 x 1080")
+        self.bw, self.bh = self.box.get_width(), self.box.get_height()
 
     def fit(self, w, h):
-        """The scale and the corner of the scene on a W × H screen: all of it, the most the screen holds."""
-        n = min(w / self.w, h / self.h)
-        return n, int((w - n * self.w) / 2), int((h - n * self.h) / 2)
-
-    def mark_w(self):                        # a mark's size in the scene
-        return self.mw if self.marks else 3 * self.ms
-
-    def mark_h(self):
-        return self.mh if self.marks else 3 * self.ms
+        """The scale (whole: every pixel one block, the screen covered) and the corner of the scene on a W × H screen."""
+        n = max(1, -(-w // SCENE_W), -(-h // SCENE_H)) if w >= SCENE_W or h >= SCENE_H else 1
+        return n, (w - SCENE_W * n) // 2, (h - SCENE_H * n) // 2
 
 
 class Greetd:
@@ -191,23 +114,15 @@ class Greeter(Gtk.Window):
         art = f"{SHARE}/{theme()}"
         css = Gtk.CssProvider()
         css.load_from_path(f"{art}/gtklock.css")
+        # the desktop's face for the words: it lies in your home, not greetd's: this program's own copy
+        ctypes.CDLL("libfontconfig.so.1").FcConfigAppFontAddFile(None, f"{art}/SumiFace.ttf".encode())
         Gtk.StyleContext.add_provider_for_screen(self.get_screen(), css, Gtk.STYLE_PROVIDER_PRIORITY_USER)
         try:
             self.scene = Scene(art)
         except (OSError, KeyError, ValueError, cairo.Error) as e:   # (its plain line: the theme's ground)
             print(f"kawa-greet: no scene ({e})", file=sys.stderr)
             self.scene = None
-        self.frame, self.caret_on, self.wrong, self.tried = 0, True, 0.0, 0
-        self.length, self.flare, self.flare_src = 0, 0.0, 0
-        # the gate, kawa-lockmod's twin: shut at rest, Tab opens it, Enter shuts it on the marks and
-        # only then tries; no frames: always open
-        self.gate = GATE_SHUT if self.scene and self.scene.gn else GATE_OPEN
-        self.gate_frame, self.gate_from, self.gate_t0, self.gate_src, self.gate_try = 0, 0, 0.0, 0, False
-        # the tanuki (his state, its frame, its timer; the line's length, the cut the next key takes; a
-        # password with greetd: the line's clearing is no delete), his line after a failure, the way in
-        self.sam, self.sam_f, self.sam_src, self.sam_len, self.sam_cut, self.sam_trying = "idle", 0, 0, 0, 0, False
-        self.says_wrong, self.says_src = 0.0, 0
-        self.way_t0, self.way_door_was, self.way_k_was = 0.0, 0, -1
+        self.caret_on, self.blink, self.wrong, self.tried = True, 0, 0, 0   # (wrong: the shake's start, µs of the frame clock)
 
         # the password's line (gtklock.css hides it under .kawa: the scene draws what is typed)
         self.entry = Gtk.Entry(name="input-field", xalign=0.5, visibility=False,
@@ -225,16 +140,9 @@ class Greeter(Gtk.Window):
             self.area.connect("draw", self.draw_scene)
             layers.add(self.area)
             self.entry.connect("changed", self.typed)
-            self.entry.connect("notify::has-focus", lambda *_: self.redraw_row())
-            self.entry.connect("notify::sensitive", lambda *_: self.redraw_row())
-            Gdk.Keymap.get_for_display(Gdk.Display.get_default()).connect("state-changed", lambda *_: self.caps_changed())
-            Gdk.Keymap.get_for_display(Gdk.Display.get_default()).connect(   # (another layout: its label)
-                "direction-changed", lambda *_: self.scene.layout and self.redraw(*self.layout_box()))
-            if self.scene.flames:
-                GLib.timeout_add(1000 // 8, self.flames_tick)
-            self.sparks = [{"live": False} for _ in range(self.scene.nsparks)]
-            self.life_loaded = False
-            self.blink = GLib.timeout_add(500, self.caret_tick)
+            self.entry.connect("notify::has-focus", lambda *_: self.redraw())
+            self.entry.connect("notify::sensitive", lambda *_: self.redraw())
+            self.caret_restart()
         layers.add_overlay(self.entry)
         layers.add_overlay(self.error)
         layers.set_overlay_pass_through(self.error, True)
@@ -258,389 +166,76 @@ class Greeter(Gtk.Window):
         self.add(layers)
         self.fullscreen()
         self.show_all()
+        if self.scene:                     # (nothing here to point at: no pointer)
+            self.get_window().set_cursor(Gdk.Cursor.new_from_name(self.get_display(), "none"))
         self.entry.grab_focus()
-        if self.scene and self.scene.sam:    # (he stands at the gate from the first frame)
-            self.sam_show()
 
     # ── the scene: drawn as kawa-lockmod draws the lock ─────────────────────────────────
     def draw_scene(self, area, cr):
         s = self.scene
         n, ox, oy = s.fit(area.get_allocated_width(), area.get_allocated_height())
-        filt = cairo.FILTER_NEAREST if n == int(n) else cairo.FILTER_GOOD
-        if not self.life_loaded:               # (the first picture is up: now the strips)
-            self.life_loaded = True
-            GLib.timeout_add(30, self.life_load)
-        cr.set_source_rgb(*s.ground)
-        cr.paint()
-        cr.translate(ox, oy)
-        cr.scale(n, n)
 
-        def picture(dx):
-            cr.set_source_surface(s.img, dx, 0)
-            cr.get_source().set_filter(filt)
-            cr.rectangle(dx, 0, s.w, s.h)
-            cr.fill()
-
-        picture(0)
-        step = int((time.monotonic() - self.wrong) / SHAKE_STEP) if self.wrong else -1
-        step = step if step < len(SHAKE) else -1
-        dx = SHAKE[step] / n if step >= 0 else 0          # (screen px, in the scene's units: whole on the screen)
-        if s.gate:
-            cr.save()
-            cr.rectangle(s.gx + dx, s.gy, s.gw, s.gh)
-            cr.clip()
-            cr.set_source_surface(s.gate, s.gx + dx - self.gate_frame * s.gw, s.gy)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-        elif dx:
-            cr.save()
-            cr.arc(s.cx + dx, s.cy, s.cr, 0, 6.2832)
-            cr.clip()
-            picture(dx)
-            cr.restore()
-        if s.opens and self.way_t0:
-            cr.save()
-            cr.rectangle(s.ox, s.oy, s.ow, s.oh)
-            cr.clip()
-            cr.set_source_surface(s.opens, s.ox - self.way_door_was * s.ow, s.oy)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-        for i, (fx, fy) in enumerate(s.flames):
-            f = (self.frame + 3 * i) % s.frames      # (the two out of step)
-            cr.set_source_surface(s.flame, fx - f * s.fw, fy)
-            cr.get_source().set_filter(filt)
-            cr.rectangle(fx, fy, s.fw, s.fh)
-            cr.fill()
-
-        for a in s.anims:
-            if not a["img"]:
-                continue
-            cr.save()
-            cr.rectangle(a["x"], a["y"], a["w"], a["h"])
-            cr.clip()
-            cr.set_source_surface(a["img"], a["x"] - a["frame"] * a["w"], a["y"])
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-
-        caps = Gdk.Keymap.get_for_display(Gdk.Display.get_default()).get_caps_lock_state()
-        if s.says:                               # his line
-            cr.save()
-            cr.rectangle(s.lx, s.ly, s.lw, s.lh)
-            cr.clip()
-            cr.set_source_surface(s.says, s.lx - self.says_line(caps) * s.lw, s.ly)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-        if s.sam:                                # the tanuki's cell
-            f = s.states[self.sam][1][self.sam_f][0]
-            cr.save()
-            cr.rectangle(s.sx, s.sy, s.scw, s.sch)
-            cr.clip()
-            cr.set_source_surface(s.sam, s.sx - f % s.scols * s.scw, s.sy - f // s.scols * s.sch)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-
-        def dot(x, y, c):
-            cr.set_source_rgb(*c)
-            cr.rectangle(x - s.ms // 2, y - s.ms // 2, s.ms, s.ms)
-            cr.fill()
-
-        def drawn(f, x, y, zoom, alpha, flat):   # a drawn mark: its strip's frame f, its middle on (x, y)
+        def put(surface, x, y):
             cr.save()
             cr.translate(x, y)
-            cr.scale(zoom, zoom)
-            cr.rectangle(-s.mw // 2, -s.mh // 2, s.mw, s.mh)
-            cr.clip()
-            # (the scene's filter: whole blocks wherever it stands — a shake's step lands on a screen pixel)
-            shape = cairo.SurfacePattern(s.marks)
-            shape.set_matrix(cairo.Matrix(x0=s.mw // 2 + f * s.mw, y0=s.mh // 2))
-            shape.set_filter(filt)
-            if flat:                             # (Caps Lock: its shape in that ink)
-                cr.set_source_rgba(*flat, alpha)
-                cr.mask(shape)
-            else:
-                cr.set_source(shape)
-                cr.paint_with_alpha(alpha)
+            cr.scale(n, n)
+            cr.set_source_surface(surface, 0, 0)
+            cr.get_source().set_filter(cairo.FILTER_NEAREST)
+            cr.paint()
             cr.restore()
 
-        for p in self.sparks:
-            if p["live"]:
-                dot(p["px"], p["py"], s.young if p["age"] * 2 < p["life"] else s.old)
-
-        def mark(x, y, arms, core, corner):
-            for ax, ay in ((1, 1), (1, -1), (-1, 1), (-1, -1)) if corner else ():
-                dot(x + s.ms * ax, y + s.ms * ay, corner)
-            for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                dot(x + s.ms * ax, y + s.ms * ay, arms)
-            if core:
-                dot(x, y, core)
-
-        arms = s.caps if caps else s.arms
-        flat = s.caps if caps else None
-        opened = self.gate == GATE_OPEN           # the marks in the mouth while it is open…
-        eating = self.gate == GATE_SHUTTING and self.gate_try and self.gate_frame >= s.gn // 2   # …until the jaws meet
-        shown = min(len(self.entry.get_text()), s.rn) if opened or eating else 0
-        if eating:
-            cr.save()
-            cr.rectangle(s.gx, s.gy, s.gw, s.gh)
-            cr.clip()
-        if step >= 0:                            # the tried ones shake with the box, gone with its last step
-            for i in range(min(self.tried, s.rn) if step < len(SHAKE) - 1 else 0):
-                x, y = s.rx + s.pitch * i + dx, s.ry
-                if s.marks:
-                    drawn(i % s.mn, x, y, 1, 1, flat)
-                else:
-                    mark(x, y, arms, s.core, s.corner)
-        else:
-            flaring = shown and time.monotonic() < self.flare    # (the newest: larger, or its corners in the arms' ink)
-            for i in range(shown):
-                f = flaring and i == shown - 1
-                if s.marks:
-                    drawn(i % s.mn, s.rx + s.pitch * i, s.ry, 1.25 if f else 1, 1, flat)
-                else:
-                    mark(s.rx + s.pitch * i, s.ry, arms, s.core, arms if f else s.corner)
-        if eating:
-            cr.restore()
-        if self.caret_on and opened and step < 0 and self.entry.has_focus() and self.entry.is_sensitive():
-            cr.set_source_rgb(*s.caret)
-            cr.rectangle(s.rx + s.pitch * shown - s.ms // 2, s.ry - s.mark_h() // 2, s.ms, s.mark_h())   # (a mark's height)
-            cr.fill()
-        if self.way_k_was >= 0:                  # (over everything in it: the box, the hearts, the tanuki walk too)
-            cr.save()
-            cr.rectangle(s.kx, s.ky, s.kw, s.kh)
-            cr.clip()
-            cr.set_source_surface(s.walk, s.kx, s.ky - s.kd + self.way_k_was)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-        if s.layout:                             # the keyboard's layout: a right-to-left one (Arabic) the second cell
-            km = Gdk.Keymap.get_for_display(Gdk.Display.get_default())
-            i = int(km.get_direction() == Pango.Direction.RTL)
-            cr.save()
-            cr.rectangle(s.yx, s.yy, s.yw, s.yh)
-            cr.clip()
-            cr.set_source_surface(s.layout, s.yx - i * s.yw, s.yy)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-        if s.lamp:                               # the power lamp: its cell by the state
-            cr.save()
-            cr.rectangle(s.ax, s.ay, s.aw, s.ah)
-            cr.clip()
-            cr.set_source_surface(s.lamp, s.ax - self.lamp_cell() * s.aw, s.ay)
-            cr.get_source().set_filter(filt)
-            cr.paint()
-            cr.restore()
-        if s.glass:                              # the glass over it all, at its own pixels (4 × the scene's)
-            gw, gh = s.glass.get_width(), s.glass.get_height()
-            cr.save()
-            cr.rectangle(s.qx, s.qy, s.qw, s.qh)
-            cr.clip()
-            cr.translate(s.qx, s.qy)
-            cr.scale(s.qw / gw, s.qh / gh)
-            cr.set_source_surface(s.glass, 0, 0)
-            cr.get_source().set_filter(cairo.FILTER_NEAREST if n * s.qw == gw else cairo.FILTER_GOOD)
-            cr.paint()
-            cr.restore()
+        step = self.shake_step()
+        bx, by = ox + (BOX_X + (SHAKE[step] if step >= 0 else 0)) * n, oy + BOX_Y * n
+        put(s.ground, ox, oy)
+        put(s.box, bx, by)
+        k = min(len(self.entry.get_text()) or (self.tried if 0 <= step < len(SHAKE) - 1 else 0), SHOWN)
+        mx, my = bx + s.bw * n // 2, by + s.bh * n // 2
+        half = s.mark.get_width() // 2
+        for i in range(k):
+            put(s.newest if i == k - 1 else s.mark, mx + (PITCH * i - PITCH * k // 2 + PITCH // 2 - half) * n, my - half * n)
+        if not k and self.caret_on and not self.wrong and self.entry.has_focus():
+            put(s.caret, mx - s.caret.get_width() * n // 2, my - s.caret.get_height() * n // 2)
         return False
 
-    def redraw(self, x, y, w, h):               # a part, in the scene's pixels
-        a = self.area
-        n, ox, oy = self.scene.fit(a.get_allocated_width(), a.get_allocated_height())
-        if n == int(n):
-            n = int(n)
-            a.queue_draw_area(ox + n * x, oy + n * y, n * w, n * h)
-        else:                                  # (smooth: a pixel's edge reaches its neighbours)
-            a.queue_draw_area(ox + int(n * x) - 1, oy + int(n * y) - 1, int(n * w) + 3, int(n * h) + 3)
+    def redraw(self):                           # the box, as far as it shakes
+        a, s = self.area, self.scene
+        n, ox, oy = s.fit(a.get_allocated_width(), a.get_allocated_height())
+        a.queue_draw_area(ox + (BOX_X - 8) * n, oy + BOX_Y * n, (s.bw + 16) * n, s.bh * n)
 
-    def redraw_row(self):
-        s = self.scene                         # (a mark's flare fits in the margin)
-        self.redraw(s.rx - s.mark_w(), s.ry - s.mark_h(), s.pitch * s.rn + 2 * s.mark_w(), 2 * s.mark_h())
+    def clock(self):                            # (µs: the refresh being drawn)
+        c = self.area.get_frame_clock()
+        return c.get_frame_time() if c else GLib.get_monotonic_time()
 
-    def life_load(self):
-        """The strips, read once the first picture is up; then the scene's life starts."""
-        s = self.scene
-        for a in s.anims:
-            a["img"] = cairo.ImageSurface.create_from_png(f"{s.folder}/greet-{a['name']}.png")
-        if s.anims or self.sparks:
-            GLib.timeout_add(40, self.life_tick)
-        return False
+    def shake_step(self):
+        """The shake's step at this refresh, 0 …, or -1: none"""
+        step = int((self.clock() - self.wrong) // (SHAKE_STEP * 1e6)) if self.wrong else -1
+        return max(step, 0) if self.wrong and step < len(SHAKE) else -1
 
-    def flames_tick(self):
-        if self.asleep:                        # (no frames wanted: a whole new picture at the wake)
+    def shake_tick(self, _area, _clock):
+        self.redraw()
+        if self.clock() - self.wrong < len(SHAKE) * SHAKE_STEP * 1e6:
             return True
-        s = self.scene
-        self.frame = (self.frame + 1) % s.frames
-        for fx, fy in s.flames:
-            self.redraw(fx, fy, s.fw, s.fh)
+        self.wrong = self.tried = 0
+        return False
+
+    def caret_tick(self):
+        self.caret_on = not self.caret_on
+        self.redraw()
         return True
 
-    def life_tick(self):
-        """The scene's life, 25 times a second: an anim's new frame, the sparks' new places (kawa-lockmod's twin)."""
-        s, ms = self.scene, int(time.monotonic() * 1000)
-        if self.asleep:
-            return True
-        for a in s.anims:
-            f = ms // a["ms"] % a["n"]
-            if f != a["frame"]:
-                a["frame"] = f
-                self.redraw(a["x"], a["y"], a["w"], a["h"])
-        for p in self.sparks:
-            if not p["live"]:
-                if random.randrange(40):
-                    continue
-                if s.petals:
-                    p.update(live=True, age=0, x=random.randrange(s.w), y=random.randrange(s.h // 2), px=-1, py=-1,
-                             vx=(random.randrange(40) - 20) / 100, vy=.15 + random.randrange(30) / 100, life=120 + random.randrange(160))
-                else:
-                    fx, fy = random.choice(s.flames) if s.flames else (random.randrange(s.w), s.h - 1)
-                    p.update(live=True, age=0, x=fx + random.randrange(max(s.fw, 1)), y=fy + s.fh // 3, px=-1, py=-1,
-                             vx=(random.randrange(40) - 20) / 120, vy=-.3 - random.randrange(50) / 100, life=50 + random.randrange(90))
-                if s.spawn:
-                    bx, by, bw, bh = random.choice(s.spawn)
-                    p.update(x=bx + random.randrange(max(bw, 1)), y=by + random.randrange(max(bh, 1)))
-                continue
-            if p["px"] >= 0:
-                self.redraw(p["px"] - s.ms // 2, p["py"] - s.ms // 2, s.ms, s.ms)
-            p["age"] += 1
-            if p["age"] > p["life"]:
-                p["live"] = False
-                continue
-            p["vx"] += (random.randrange(21) - 10) / 500
-            p["x"] += s.ms * p["vx"]
-            p["y"] += s.ms * p["vy"]
-            p["px"], p["py"] = int(p["x"]), int(p["y"])
-            if not (0 <= p["px"] < s.w and 0 <= p["py"] < s.h):
-                p["live"] = False
-            else:
-                self.redraw(p["px"] - s.ms // 2, p["py"] - s.ms // 2, s.ms, s.ms)
-        return True
+    def caret_restart(self):                    # (solid while typing: the blink starts over)
+        self.caret_on = True
+        self.caret_stop()
+        self.blink = GLib.timeout_add(BLINK_MS, self.caret_tick)
 
-    # ── the tanuki and his line (kawa-lockmod's twin) ───────────────────────────────────
-    def says_line(self, caps):
-        """"Come in, come in!" while the right one plays, "Hmm... not you." for SAYS_WRONG s after a
-        failure (or until the next key), "Whoa, CAPS LOCK!" while it is on, else his greeting"""
-        s = self.scene
-        i = 3 if self.sam == "right" and s.sam else 2 if self.says_wrong else 1 if caps else 0
-        return min(i, s.ln - 1)
+    def caret_stop(self):
+        if self.blink:
+            GLib.source_remove(self.blink)
+        self.blink = 0
 
-    def says_redraw(self):
-        s = self.scene
-        if s.says:
-            self.redraw(s.lx, s.ly, s.lw, s.lh)
-
-    def lamp_cell(self):
-        """steady; dim for LAMP_DIM s after a wrong try; bright for the right one"""
-        if self.sam == "right" and self.scene.sam:
-            return 2
-        return int(bool(self.says_wrong) and time.monotonic() - self.says_wrong < LAMP_DIM)
-
-    def lamp_redraw(self):
-        s = self.scene
-        if s.lamp:
-            self.redraw(s.ax, s.ay, s.aw, s.ah)
-
-    def lamp_end(self):
-        self.lamp_redraw()
-        return False
-
-    def layout_box(self):
-        s = self.scene
-        return s.yx, s.yy, s.yw, s.yh
-
-    def caps_changed(self):
-        self.redraw_row()
-        self.says_redraw()
-
-    def says_end(self):
-        self.says_src, self.says_wrong = 0, 0.0
-        self.says_redraw()
-        return False
-
-    def says_back(self):                       # (a key after a failure: his greeting again)
-        if self.says_wrong:
-            if self.says_src:
-                GLib.source_remove(self.says_src)
-            self.says_end()
-
-    def sam_show(self):                        # a frame, then a timer for exactly its time
-        s = self.scene
-        self.redraw(s.sx, s.sy, s.scw, s.sch)
-        self.sam_src = 0 if self.asleep else GLib.timeout_add(s.states[self.sam][1][self.sam_f][1], self.sam_step)
-
-    def sam_go(self, state):
-        if not self.scene.sam:
-            return
-        if "right" in (state, self.sam):
-            self.says_redraw()
-        if self.sam_src:
-            GLib.source_remove(self.sam_src)
-        self.sam, self.sam_f = state, 0
-        self.sam_show()
-
-    def sam_step(self):                         # a state played once goes on to the next
-        self.sam_src = 0
-        loop, frames = self.scene.states[self.sam]
-        self.sam_f += 1
-        if self.sam_f < len(frames):
-            self.sam_show()
-        elif loop:
-            self.sam_f = 0
-            self.sam_show()
-        elif self.sam == "right":
-            self.sam_f -= 1                    # (the last pose, until the desktop comes)
-        else:
-            self.sam_go("ready" if self.sam_len else "idle")
-        return False
-
-    def way_door(self, now):
-        s = self.scene
-        ms = int((now - self.way_t0) * 1000) if self.way_t0 and s.opens else -1
-        return 0 if ms < s.oat else min((ms - s.oat) // s.oms, s.on - 1)
-
-    def way_walked(self, now):                 # -1: not walking yet
-        s = self.scene
-        ms = int((now - self.way_t0) * 1000) if self.way_t0 and s.walk else -1
-        if ms < s.kat:
-            return -1
-        t = ms - s.kat
-        u, f = min(t / s.kms, 1), 0
-        if s.kstep > 0 and t < s.kms:          # (his steps: a stride each STEP ms, eased, a breath at each footfall)
-            f = t % s.kstep / s.kstep
-            u = (t // s.kstep + f * f * (3 - 2 * f)) * s.kstep / s.kms
-        k = int(u * u * (3 - 2 * u) * s.kd)
-        # (and as a foot comes down the view sinks a pixel, for the stride's first 30 %: never at the start or end)
-        return min(k + 1, s.kd) if s.kstep > 0 and s.kstep <= t < s.kms and f < 0.3 else k
-
-    def way_tick(self):                        # the way in, at the Game Boy's 60 a second: only what changed
-        s, now = self.scene, time.monotonic()
-        d, k = self.way_door(now), self.way_walked(now)
-        if d != self.way_door_was:
-            self.redraw(s.ox, s.oy, s.ow, s.oh)
-        if k != self.way_k_was:
-            self.redraw(s.kx, s.ky, s.kw, s.kh)
-        self.way_door_was, self.way_k_was = d, k
-        return k < s.kd and (s.walk is not None or d < s.on - 1)
-
-    def right(self):
-        """The right one: he bows, the doors slide open and the view walks through; then the desktop
-        (greetd starts it once this program is gone). Its time and not a moment more."""
-        s = self.scene
-        if not (s and s.sam) or self.asleep:
-            self.leave()
-            return
-        ms = sum(m for _, m in s.states["right"][1])
-        if s.opens or s.walk:                  # (and the way in: as long as the longer of the two)
-            self.way_t0, self.way_door_was, self.way_k_was = time.monotonic(), 0, -1
-            ms = max(ms, s.oat + s.on * s.oms if s.opens else 0, s.kat + s.kms if s.walk else 0)
-            GLib.timeout_add(1000 // 60, self.way_tick)
-        self.sam_go("right")
-        self.lamp_redraw()
-        GLib.timeout_add(ms + 1, self.leave)
+    def typed(self, _entry):
+        self.caret_restart()
+        self.redraw()
 
     def leave(self):
         """Its last picture kept for the desktop (dwl rolls it up off it), then gone. Not kept: the
@@ -660,149 +255,38 @@ class Greeter(Gtk.Window):
         Gtk.main_quit()
         return False
 
-    def caret_tick(self):
-        self.caret_on = not self.caret_on
-        self.redraw_row()
-        return True
-
-    def typed(self, entry):                     # (solid while typing: the blink starts over)
-        n = len(entry.get_text())
-        if n > self.length:                    # (a key typed: its answer, also past the seventh)
-            self.says_back()
-            self.flare = time.monotonic() + FLARE
-            if self.flare_src:
-                GLib.source_remove(self.flare_src)
-            self.flare_src = GLib.timeout_add(int(FLARE * 1000) + 1, self.flare_end)
-        if not self.sam_trying and entry.has_focus():   # (only that a key came: never which)
-            if n > self.sam_len:
-                self.sam_go(f"key{self.sam_cut % 5}" if self.sam_len else "start")
-                self.sam_cut += bool(self.sam_len)
-            elif n < self.sam_len:
-                self.sam_go("delete")
-        self.sam_len = n
-        self.length = n
-        self.caret_on = True
-        GLib.source_remove(self.blink)
-        self.blink = GLib.timeout_add(500, self.caret_tick)
-        self.redraw_row()
-
-    def flare_end(self):
-        self.flare_src = 0
-        self.redraw_row()
-        return False
-
-    def wrong_tick(self, _area, _clock):
-        s = self.scene
-        if s.gn:
-            self.redraw(s.gx - 2 * s.ms, s.gy - 2 * s.ms, s.gw + 4 * s.ms, s.gh + 4 * s.ms)
-        else:
-            self.redraw(s.cx - s.cr - 4 * s.ms, s.cy - s.cr - 4 * s.ms, 2 * s.cr + 8 * s.ms, 2 * s.cr + 8 * s.ms)
-        self.redraw_row()                      # (its hearts shake with it: a scene with no gate has only them)
-        if time.monotonic() - self.wrong < len(SHAKE) * SHAKE_STEP:
-            return True
-        self.wrong = 0.0
-        return False
-
-    # ── the gate ──────────────────────────────────────────────────────────────────────
-    def gate_redraw(self):
-        s = self.scene
-        self.redraw(s.gx - 2 * s.ms, s.gy - 2 * s.ms, s.gw + 4 * s.ms, s.gh + 4 * s.ms)
-        self.redraw_row()
-
-    def gate_go(self, to):
-        self.gate, self.gate_from, self.gate_t0 = to, self.gate_frame, time.monotonic()   # (from wherever it was)
-        if not self.gate_src:
-            self.gate_src = GLib.timeout_add(7, self.gate_step)
-        self.gate_redraw()
-
-    def gate_step(self):
-        s = self.scene
-        q = min(1.0, (time.monotonic() - self.gate_t0) / GATE_S)
-        q = q * q * (3 - 2 * q)                # (gentle at both ends)
-        f = int(self.gate_from + ((s.gn - 1 if self.gate == GATE_OPENING else 0) - self.gate_from) * q + .5)
-        if f != self.gate_frame:
-            self.gate_frame = f
-            self.gate_redraw()
-        if q < 1:
-            return True
-        self.gate_src = 0
-        if self.gate == GATE_OPENING:
-            self.gate = GATE_OPEN
-            self.gate_redraw()
-        else:
-            self.gate = GATE_SHUT
-            if self.gate_try:                  # (eaten: now the password is tried)
-                self.gate_try = False
-                self.login(self.entry)
-        return False
-
-    def gate_wake_key(self, ev):
-        """The secret key, shut and no try waiting for its word."""
-        if self.scene and self.scene.gn and ev.keyval == GATE_KEY and self.gate == GATE_SHUT and self.entry.is_sensitive():
-            self.gate_go(GATE_OPENING)
-
-    def gate_keys(self, ev):
-        """A key: what the gate makes of it; True: it goes no further."""
-        if not self.scene or not self.scene.gn:
-            return False
-        press = ev.type == Gdk.EventType.KEY_PRESS
-        if ev.keyval == GATE_KEY or self.gate in (GATE_SHUT, GATE_SHUTTING):
-            if press:                          # (shut, every key is nothing but the secret one)
-                self.gate_wake_key(ev)
-            return True
-        if not press:
-            return False
-        if ev.keyval == Gdk.KEY_Escape:
-            self.entry.set_text("")
-            self.gate_go(GATE_SHUTTING)
-            return True
-        if ev.keyval in ENTER and self.entry.get_text():
-            self.gate_try = True
-            self.gate_go(GATE_SHUTTING)
-            return True
-        return False
-
     # ── input and the login ───────────────────────────────────────────────────────────
     def sleeping(self, _bus, _sender, _path, _iface, _signal, params):
         self.asleep = params.unpack()[0]
-        if self.asleep and self.scene:         # (no timer of his wakes it; back from dark: his greeting again)
-            for src in (self.sam_src, self.says_src):
-                if src:
-                    GLib.source_remove(src)
-            self.sam_src = self.says_src = 0
-            self.says_wrong = 0.0
         if not self.asleep:
             self.woke = time.monotonic()
-            if self.scene:                     # (a whole new picture)
-                self.redraw(0, 0, self.scene.w, self.scene.h)
-                if self.scene.sam and not self.sam_src:
-                    self.sam_show()
+        if self.scene:
+            if self.asleep:                    # (no timer of its own wakes it)
+                self.caret_stop()
+            else:                              # (a whole new picture)
+                self.caret_restart()
+                self.area.queue_draw()
 
     def guarded(self):
         return self.asleep or time.monotonic() - self.woke < GUARD
 
     def input(self, _win, ev):
         if self.guarded():
-            if ev.type == Gdk.EventType.KEY_PRESS:   # (the key that woke it: the secret one still opens)
-                self.gate_wake_key(ev)
-            return True
-        if ev.type in (Gdk.EventType.KEY_PRESS, Gdk.EventType.KEY_RELEASE) and self.gate_keys(ev):
             return True
         # an Enter in an empty field: nothing to try
         return (ev.type == Gdk.EventType.KEY_PRESS and ev.keyval in ENTER
                 and self.entry.has_focus() and not self.entry.get_text())
 
     def place_words(self, layers, child, r):
-        """The line of words across the screen's middle, in the middle of the scene's rows for it
-        (greet-scene.txt's words: a stone course of the wall, the gold under the last cloud)."""
+        """The lines of words across the screen's middle, under the box (the lock's place for them)."""
         if child is not self.error:
             return False
-        sw = layers.get_allocated_width()
-        n, _, oy = self.scene.fit(sw, layers.get_allocated_height())
+        s, sw = self.scene, layers.get_allocated_width()
+        n, _, oy = s.fit(sw, layers.get_allocated_height())
         r.width = min(child.get_preferred_width()[1], sw)
         r.height = child.get_preferred_height_for_width(r.width)[1]
         r.x = (sw - r.width) // 2
-        r.y = oy + int(n * self.scene.wy0) + (int(n * (self.scene.wy1 - self.scene.wy0 + 1)) - r.height) // 2
+        r.y = oy + (BOX_Y + s.bh + WORDS_Y) * n
         return True
 
     def say(self, text):
@@ -810,8 +294,6 @@ class Greeter(Gtk.Window):
 
     def login(self, _entry):
         password = self.entry.get_text()
-        self.tried = len(password)
-        self.sam_trying = True
         self.say("")
         self.entry.set_sensitive(False)
         threading.Thread(target=self.check, args=(password,), daemon=True).start()
@@ -826,27 +308,16 @@ class Greeter(Gtk.Window):
 
     def answered(self, ok, notes):
         if ok:
-            self.right()
+            self.leave()
             return False
-        self.entry.set_text("")                # (still trying: the clearing is no delete)
-        self.sam_trying, self.sam_len = False, 0
+        tried = len(self.entry.get_text())
+        self.entry.set_text("")
         self.entry.set_sensitive(True)
         self.entry.grab_focus()
         if WRONG in notes and self.scene:
             notes.remove(WRONG)
-            self.wrong = time.monotonic()
-            self.area.add_tick_callback(self.wrong_tick)
-            if self.scene.sam:                 # (he shakes his head; his line says so, a while)
-                if self.says_src:
-                    GLib.source_remove(self.says_src)
-                self.says_wrong = self.wrong
-                self.says_src = GLib.timeout_add(int(SAYS_WRONG * 1000), self.says_end)
-                self.sam_go("wrong")
-                self.says_redraw()
-                self.lamp_redraw()
-                GLib.timeout_add(int(LAMP_DIM * 1000) + 1, self.lamp_end)
-        if self.scene and self.scene.gn:       # (spat out: open again, the line empty)
-            self.gate_go(GATE_OPENING)
+            self.tried, self.wrong = tried, self.clock()
+            self.area.add_tick_callback(self.shake_tick)
         self.say("\n".join(notes))           # (each its own line: kawa-lockmod's twin)
         return False
 

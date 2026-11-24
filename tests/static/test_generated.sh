@@ -77,17 +77,6 @@ for t in build-ink; do
   (cd "$REPO" && python3 -B "tools/$t.py") >"$TMP/log" 2>&1 && _no "$t.py ran with no folder" || has "$(cat "$TMP/log")" "required"
 done
 
-case_ "build-lk2.py on a copy: the login's twin of the lock LK-2 (scene, tanuki, marks, strips), byte for byte; both have every reaction; it writes no lock any more"
-copy
-(cd "$G" && python3 -B tools/build-lk2.py) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"
-same
-for m in dark light; do
-  for s in idle start ready key0 key1 key2 key3 key4 delete right wrong; do
-    has "$(cat "$REPO/configs/setup/greeter/$m/greet-tanuki.txt")" "$s "
-  done
-  [[ ! -e $G/configs/home/.local/share/fedokawaii/$m/lock-tanuki.png ]] && _ok || _no "$m: it wrote the old lock"
-done
-
 case_ "build-lock4.py on a copy: the lock of design LOCK4 (ground, box, flower, caret, the saver's wall and scene), byte for byte; nothing of the v9 lock left"
 copy
 (cd "$G" && python3 -B tools/build-lock4.py --out configs/home/.local/share/fedokawaii) >"$TMP/log" 2>&1 && _ok || _no "it failed: $(tail -n 4 "$TMP/log" | tr '\n' ' ')"

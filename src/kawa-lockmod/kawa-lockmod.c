@@ -485,7 +485,6 @@ void on_window_create(struct GtkLock *gtklock, struct Window *win)
 		g_signal_connect(win->message_box, "remove", G_CALLBACK(on_bars), l);
 	}
 	gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "kawa");
-	gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "plain");
 	gtk_widget_set_opacity(win->window_box, 0);
 	g_signal_connect(win->input_field, "changed", G_CALLBACK(on_changed), l);
 	g_signal_connect(win->input_field, "notify::has-focus", G_CALLBACK(on_state), l);

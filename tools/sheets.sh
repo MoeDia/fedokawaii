@@ -150,6 +150,12 @@ ROWS=(
   "lock:lock-typed|proof|:|0"
   "lock:lock-wrong|proof|:|0"
   "lock:lock-unroll|proof|:|0"
+  "lock:login|proof|:|0"
+  "lock:login-typed|proof|:|0"
+  "lock:login-full|proof|:|0"
+  "lock:login-wrong|proof|:|0"
+  "lock:login-again|proof|:|0"
+  "lock:login-words|proof|:|0"
 )
 areas=()
 for r in "${ROWS[@]}"; do a=${r%%:*}; [[ " ${areas[*]} " == *" $a "* ]] || areas+=("$a"); done
@@ -224,6 +230,9 @@ run_one() {   # run_one AREA THEME
   if [[ $a == lock ]]; then
     bash "$here/lock-tanuki-proof.sh" "$th" >"$out/proof-$th.log" 2>&1 && cp /dev/shm/r28/l3/"$th"/states/*.png "$d/" \
       || echo "kit failed: the lock's proof (proof-$th.log)" >>"$out/kit-$a-$th.log"
+    # (and the login's: the real kawa-greet against a stand-in greetd, tools/greet-proof.sh)
+    bash "$here/greet-proof.sh" "$th" >"$out/greet-$th.log" 2>&1 && cp /dev/shm/r29/greet/"$th"/frames/login{,-typed,-full,-wrong,-again,-words}.png "$d/" \
+      || echo "kit failed: the login's proof (greet-$th.log)" >>"$out/kit-$a-$th.log"
   fi
 }
 n=0

@@ -83,7 +83,7 @@ GOLD = {"dark": "e2b540", "light": "986f2d"}
 # DESK: the desk's one solid colour, under everything (S206.1, his numbers, Mon 23 Nov 2026: "a solid colour for both
 # themes that matches our theme DNA"): the wallpaper's default, the lock's, the screensaver's and the login's ground —
 # dark (16, 14, 13), the lock's warm black, a step under the windows' ground; light (241, 235, 215), the cream, a step
-# lighter than the windows. tools/build-lock4.py and tools/build-lk2.py draw from it, kawa-wallpaper reads C_DESK
+# lighter than the windows. tools/build-lock4.py draws from it, kawa-wallpaper reads C_DESK
 DESK = {"dark": "100e0d", "light": "f1ebd7"}
 
 
@@ -817,10 +817,10 @@ overlay_background_alpha = e6
 
 def gtklock_css(m, p):
     """The lock screen (gtklock, kawa-lock) and the login screen (kawa-greet) share it. Both are a
-    scene (T20): kawa-lockmod and kawa-greet mark their windows .kawa and draw the mood's picture,
-    the flames and what is typed — the rules under window.kawa leave gtklock's line there to take
-    the keys, unseen, and put the login's one line of words (a note from the system on the way)
-    low on the screen. Without a scene (a lock whose module did not build, a login without its
+    scene (T20): kawa-lockmod and kawa-greet mark their windows .kawa and draw the mood's picture
+    and what is typed — the rules under window.kawa leave gtklock's line there to take
+    the keys, unseen, and set the line of words (a note from the system on the way) in the
+    desktop's face, under the box. Without a scene (a lock whose module did not build, a login without its
     pictures) the bar's clock grown into a hanging scroll (紙 kami, design-system §9) holds the
     password's line — the same washi, rule and lacquered, gold-capped rods, at twice the bar's
     pixels (lock-scroll.png, sliced 12 16 12 16; its fibres lock-fibre.png): each typed
@@ -866,10 +866,8 @@ window.kawa #messages {{ opacity: 0; }}
 window.kawa #input-field {{ min-width: 1px; min-height: 1px; font-size: 1px; letter-spacing: 0; padding: 0;
   color: transparent; caret-color: transparent; border: none; }}
 window.kawa #input-field selection {{ background: none; color: transparent; }}
-/* the login's one line of words (an expiring password, a session that will not start): over a painting, its own halo */
-window.kawa #error-label {{ color: {ink('strong')}; text-shadow: 0 0 3px {ink('ground')}, 0 0 3px {ink('ground')}, 0 0 2px {ink('ground')}, 1px 1px 1px {ink('ground')}, -1px -1px 1px {ink('ground')}; }}
-/* the lock's (kawa-lockmod marks its night and its day `plain`): on the flat ground, the ink alone — nothing soft —, in the desktop's one face */
-window.kawa.plain #error-label {{ text-shadow: none; font-family: "Sumi Face"; font-size: 12px; }}
+/* the line of words (an expiring password, a session that will not start): on the flat ground, the ink alone, in the desktop's one face */
+window.kawa #error-label {{ color: {ink('strong')}; font-family: "Sumi Face"; font-size: 12px; }}
 """
 
 

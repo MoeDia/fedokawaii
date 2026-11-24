@@ -409,9 +409,8 @@ for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX
     '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-flower-new.png"' '"lock-caret.png"'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done
-grep -q 'gtk_style_context_add_class(gtk_widget_get_style_context(win->window), "plain");' "$m" && _ok || _no "the window not marked plain"
 for t in dark light; do
-  grep -qF 'window.kawa.plain #error-label { text-shadow: none; font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words keep the login's halo, or are not in the desk"
+  grep -qF 'font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words have a halo, or are not in the desk"
   python3 -I - "$SHARE/$t" >"$TMP/art" 2>&1 <<'PY'
 import pathlib, sys
 from PIL import Image

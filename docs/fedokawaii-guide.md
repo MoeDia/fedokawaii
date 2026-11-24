@@ -1543,27 +1543,25 @@ that start things, and the right ways to leave.
 
 ## 6.1 Logging in
 
-After the restart the login screen fills the display: the lock screen's own scene (§6.6) — the
-Game Boy screen, the temple gate shut, the tanuki at the gate — and his box: "Ah, you are back!".
-There is one person on this computer, so there is no user name to type: just type your
-password.
+After the restart the login screen fills the display: the lock screen's own scene (§6.6), the desk's one
+colour and a box in its middle. There is one person on this computer, so there is no user name to type: just
+type your password.
 
 | You see | It means |
 |---|---|
-| a heart in his box for each character, a blinking bar after them | your password going in — the newest seventeen show; **Enter** when done |
-| he shakes his head, the hearts scatter, "Hmm... not you." | wrong password: the line is empty again — type it once more |
-| the hearts change shade, "Whoa, CAPS LOCK!" | Caps Lock is on: a password typed in capitals is wrong — press Caps Lock first |
-| "Come in, come in!", he bows, the doors open | the right one: the desktop is on its way |
-| a line of words low on the screen | the system says something on the way: a password about to expire, a desktop that would not start |
+| a small square in the box for each character, the newest in the accent | your password going in (fourteen at most show); **Enter** when done |
+| the box shakes and its squares are gone | wrong password: type it once more (Caps Lock on is the usual reason) |
+| the picture rolls up off the desktop | the right one |
+| a line of words under the box | the system says something on the way: a password about to expire, a desktop that would not start |
 
 A few seconds later the desktop appears. There are no keys on the screen: to switch off without
 logging in, press the computer's power button — it shuts down properly.
 
 The **login screen** is `kawa-greet`, a small program of this desktop's. greetd, the login
 manager, shows it inside **cage**, a *kiosk* compositor that shows one window full screen and
-nothing else. It wears the theme you last used, dark or light, with its pointer, and it is the
+nothing else. It is light from sunrise to sunset and dark after, as the lock, and it is the
 lock screen's twin (§6.6): the same pictures (`/usr/local/share/fedokawaii/greeter/`, setup puts
-them there), the same marks and motion. Should the desktop never appear — the login screen comes
+them there), the same squares and motion. Should the desktop never appear — the login screen comes
 straight back — press **Ctrl+Alt+F2**, log in on the text console there, and run
 `fedokawaii repair`.
 
@@ -1741,8 +1739,7 @@ Each character you type puts one small square in the box, the same squares as th
 newest is in the accent. Which key it was is never shown. A deleted character takes the last one away; with
 nothing typed, a thin accent bar blinks. A wrong password: the box shakes and its squares are gone — type it
 once more. The right one: the scene rolls up off the desktop, which was there all along. What the password
-check says is one short line of words low on the screen. The login screen (§6.1)
-still shows the lock of before: a tanuki at a temple gate.
+check says is one short line of words under the box. The login screen (§6.1) is the same scene.
 
 A wrong password is answered at once — within half a second. Fedora's own setting waits two
 seconds before saying so (to slow down guessing); the lock's own password check
@@ -15388,7 +15385,7 @@ For the desktop itself, look the part up here. Every path is inside your working
 | drives | `configs/home/.config/udiskie/config.yml` (what opens by itself, the hook); `bin/kawa-drives` (the notices, the mark, the menu, eject); `configs/home/.config/yazi/plugins/drives.yazi/main.lua` (M in yazi) | YAML · bash · Lua | `kawa-drives` at once; udiskie's file at the next login; M the next time yazi starts | drives |
 | autostart, idle and lock times | `configs/home/.config/dwl/autostart.sh` (the `swayidle` line: seconds) | POSIX sh | next login | autostart |
 | the lock screen | `bin/kawa-lock`; its layout: `configs/home/.config/fedokawaii/lock.ui`; its colours: `configs/home/.config/fedokawaii/themes/{dark,light}/gtklock.css` | bash · GTK UI XML · CSS | the next lock | — |
-| the lock's and login's pictures, the boot splash | `tools/build-lock4.py` draws the lock and its sleep (the desk's colour, the box, a key's square; nothing fetched); `tools/build-lk2.py` the login's scene (`greet-*`, `configs/setup/greeter`: a Game Boy screen and its tanuki); `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
+| the lock's and login's pictures, the boot splash | `tools/build-lock4.py` draws the lock and its sleep (the desk's colour, the box, a key's square; nothing fetched); the login draws the same pictures; `tools/build-art.py` the splash's pictures, the screensaver's letters and gtklock's two messages, from the palettes and Sumi UI (they need Pillow and `configs/setup/fonts/SumiUI.ttf`) | Python | the next lock; the login screen's after `fedokawaii repair`, the splash's after **Theme** | — |
 | icons | `art/icons.txt` — `#` is a pixel. The menu draws them into the font with `tools/build-icons.py`, fetching fontTools once | text grids | next login | icons |
 | pointers | `art/cursors.txt`, then `python3 tools/build-cursors.py` in the copy | text grids | at the next theme switch (dwl loads them again), else the next login | — |
 | packages | `lib/manifest.sh`, and a row in `PACKAGES.md` | bash lists | apply installs them (repair) | packages |

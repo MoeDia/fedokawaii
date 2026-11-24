@@ -5,8 +5,8 @@
     python3 tools/build-ink.py --out DIR [dark|light|lock|all]
 
 Made from art/ink/SOURCES.md's plates and sources, cut in tools/ink_engrave.py's one hand. Writes the old
-lock's painting and its layers into DIR/MOOD/lock-* (never configs/: the lock is LK-2's, tools/build-lk2.py;
-the painting lives on as the greeter's greet-* (the saver's until S114.11), r28 sa31b2a/c) and the heads for
+lock's painting and its layers into DIR/MOOD/lock-* (never configs/: the lock and the login are
+LOCK4's, tools/build-lock4.py) and the heads for
 menus and the bar (themes/MOOD/face*.png).
 Needs Pillow, numpy and scipy.
 """
@@ -1156,7 +1156,7 @@ LIGHT_WORDS = (1040, 1070)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True, help="write DIR/dark and DIR/light here (never configs/: LK-2 is the lock)")
+    ap.add_argument("--out", required=True, help="write DIR/dark and DIR/light here (never configs/: LOCK4 is the lock)")
     ap.add_argument("what", nargs="?", default="all")
     args = ap.parse_args()
     root = pathlib.Path(args.out)

@@ -8,7 +8,7 @@ stay on the wallpapers. Z is the tanuki's room, the same in every world: its flo
 
     python3 tools/build-lockmap.py [--preview DIR]
 
-The lock is LK-2's now (tools/build-lk2.py, r28 sa31); of the 8 worlds one is kept, shiro, the castle at
+The lock is LOCK4's (tools/build-lock4.py); of the old lock's 8 worlds one is kept, shiro, the castle at
 night: the ISO's boot art (tools/build-iso-art.py, tools/build-iso.sh) is cut from it (r28 sa31b2c).
 Writes configs/home/.local/share/fedokawaii/dark/lock-map-shiro.png.
 --preview DIR: and DIR/lockmap-shiro.png.

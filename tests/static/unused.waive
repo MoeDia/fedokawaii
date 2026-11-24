@@ -1,6 +1,5 @@
 # GLOB<TAB>READER<TAB>why nothing names these files one by one — tests/static/unused.py (r28-s59b, 11 Nov 2026): each read by hand
 art/grub/sumi-*.pf2	theme.sh	theme.sh copies art/grub/sumi-$FS.pf2, the size the screen asks for
-configs/setup/greeter/*/greet-*.png	configs/setup/kawa-greet	kawa-greet loads its mood's frames by the names greet-scene.txt gives (flame0, pine1 …)
 docs/figures/*.png	bin/kawa-learn	kawa-learn shows docs/figures/NAME.png for a NAME the guide's figure lines give
 docs/projects/*/tests/*	docs/projects/captures/README.md	the learning projects' own tests, found by pytest and cargo test
 docs/projects/captures/captures/*.py	docs/projects/captures/captures/cli.py	a package's modules, imported by name (from . import dupes)

@@ -7,7 +7,7 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 | What | Why it moved | Notes |
 |---|---|---|
 | The row-by-row live audit of the 689-row checklist beyond what the scripts cover | S174.4 cut it; O27 put it back: every empty LIVE RESULT a verdict with evidence | rows a04 to a17 (lane D), v01, i04, i10 |
-| The boot and the login in the lock's scene | S174.4: they keep today's look with the new logo | row vi |
+| The boot in the lock's scene (the login is, since lg1) | S174.4: it keeps today's look with the new logo | row vi |
 | The Guide's figures | S174.4 (its PDF is gone: S63.A5, test_nolearnbrowser) | rows fg1 (lane D), sh00 |
 | The keep, simplify, remove table of every feature | S174.4 | rows s128, d05 |
 | The Claude Code and herdr lesson | S174.4 | row s149 |

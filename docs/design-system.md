@@ -20,14 +20,12 @@ the grid and the motion are shared; the mood decides the inks, the art and the s
 | the seal (vermilion) | Jasper Red | Brick Red (a softer, older red) |
 | fire and metal | torchlight: Apricot Orange; old brass: Isabella | gold leaf: Yellow Ocher |
 | lit | a cold teal: Venice Green toward Ecru | a deep porcelain teal |
-| art (the heads and the saver are engraved paintings, everything else stays pixel art: the lock and the login too, LK-2) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
+| art (the heads and the saver are engraved paintings, everything else stays pixel art) | an engraved Hannya, carved war in a torch-lit hall | Schongauer's angel in an indigo wash over Hokusai's kind of sea |
 | the desk (S206.1, his numbers, 23 Nov 2026: `DESK` in `tools/build-themes.py`, `C_DESK` in colors.sh) | one solid colour under everything — the wallpaper's default, the lock, the screensaver, the login: `100e0d` (16, 14, 13), the lock's warm black, a step under the windows' ground; nothing on it | `f1ebd7` (241, 235, 215), the cream, a step lighter than the windows |
 | the lock (design LOCK4, he approved it 19 Nov 2026, S185; `tools/build-lock4.py`) | the desk's solid colour (the weave it had went into the wallpaper pack, S206.1); one box 360 × 40 built like a window, one 10 × 10 square per key (the bar's workspace boxes: ink, the newest in the accent; S188.2), an accent caret | the same on the day's desk, and its window box |
 | a key on it | a star lit somewhere (`fff4d6`, 4 × 4, a cross for 0.3 s) | a small bird that hovers there (`343e3c`) |
 | asleep (the screensaver) | the same night, its stars still, the lantern's stone dimmed (`564c3c` `40382c` `786a54`), its light out but for one ember | the sun a ring 12 px thick |
-| the login (LK-2 "dmg", `tools/build-lk2.py`: the lock before design v9, until the login takes the lock's scene) | a Game Boy screen at night, four indigo shades (`cdd0ee` `8a8fc8` `464b8a` `14173a`): a tanuki guarding a shut, roofed temple gate, pines, two stone lanterns, the stars twinkling; round it the desk (`100e0d`, solid, S206.1), the device's shadow a step under it | the same screen by day in the old green-grey shades (`d2d9b2` `98a47c` `57634a` `1e281e`); round it the day's desk (`f1ebd7`, solid) |
-| its words | the tanuki's line in his box: "Ah, you are back!" | the same |
-| the ISO's tanuki (the lock's world on the boot; `TANUKI`, `TTAIL`, `PAL2` of tools/lk2-parts.py, read as text by tools/build-iso-art.py) | the boot menu: the lock's guard with his tail and staff in the lock's four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
+| the ISO's tanuki (`TANUKI`, `TTAIL`, `SHADES` of tools/build-iso-art.py: the guard of round 28's lock, the boot's now) | the boot menu: the guard with his tail and staff in four shades, ×3 on the castle's pixel grid, his soles on the menu plate's top edge, centred; the disk page: his outline's gaps in one ink, 3 × 2 console tiles | — (the boot is always ink) |
 | the ISO's castle (tools/build-lockmap.py, props in art/lockmap.txt: 640 × 360, `dark/lock-map-shiro.png`; the boot menu's art, tools/build-iso-art.py) | shiro, the castle at night, its catacombs under the hill | — |
 | the typing lesson (no hands, no big keyboard) | one calm block: typed text in `text`, untyped `muted` (9.0:1), a mistake a thin `accent` line under it, a steady 1-pixel-of-the-grid caret; under it ten ring dots in an arc, the next key's finger filled `accent`, its key-cap over it after 0.9 s without a key; Ctrl+B a faint outline board (`edge2`, a finger-paper dash per key: the paper itself, 6.9–12.2 : 1) | the same, untyped `muted` (7.5:1); the board's dashes each paper toward a deep Wada ink of its own hue by the least step to 3 : 1 (a mark: `dash_*` in kawatype/inks.txt, tools/build-typing-inks.py; B4 G3-02, 24 Nov) |
 | the chess board and men (retro pixel men, the board in our colours, no wood; `art/chess-men.txt` → `tools/build-chess-men.py`, inks `tools/build-chess-inks.py`) | flat squares: black urushi and a muted stone; men drawn on a 20 × 20 grid, doubled to the board's 40: a 1 px outline, three tones lit from the top left (bone; iron with a grey edge); one hairline frame, no shadow; coordinates in Sumi UI at its one size (1 ×) on the squares' bottom line, the rank bottom left, the file bottom right, in the four grid columns every man leaves free (no man touches them, F18), the other square's ink at 3 : 1; the last move a 24 % accent wash, the picked-up man an art pixel's accent line, the keyboard's place its corners (deep lacquer on stone, where the accent is 1.1 : 1) | washi and a soft indigo-grey; porcelain and indigo-ink men; coordinates toward the text at 3 : 1 |
@@ -727,17 +725,18 @@ accented letter in a song's name) is drawn in Sumi UI.
   with its squares, which are gone with its last step (§11).
   The right one: the scene rolls up off the desktop (§11). Nothing fades. What PAM says is one line of words low on
   the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
-- **Login** (greetd + kawa-greet): still LK-2, the lock before design v9 (`tools/build-lk2.py` writes `greet-*` into
-  `configs/setup/greeter/`; it takes the lock's scene in its own step): a Game Boy screen, a temple gate and its tanuki, his own lines ("Ah, you are back!", "Hmm... not you.",
-  "Come in, come in!"), the doors and the walk on the right one, and into the desktop by the greeter → session
-  motion (§11).
+- **Login** (greetd + kawa-greet): the lock itself, its own pictures (`tools/build-lock4.py`'s, copied for the
+  greeter by setup) and its numbers: the desk's colour, the box, a square a key, the caret, the shake, the line of words
+  32 px under the box in Sumi Face 12; no pointer. Typed frames of the two are the same 1920 × 1080 pixels
+  (`tools/greet-proof.sh` against the lock's proof, both moods, 0 px, lg1). The right password: its last picture rolls
+  up off the desktop on the lock's rod (§11). Boot to login to desktop is one ground.
 - **Screensaver** (kawa-saver): the lock's ground alone (the desk's solid colour) (`saver-wall.png`, `saver-scene.txt`: a `plain` scene,
   `tools/build-lock4.py`), the box hidden. Away (`--idle`) the lock comes up under it once it covers the screen; the
   first key or move ends it — that key reaches nothing — and the lock is there. The screens dark: no step, no frame, no CPU.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the
   vermilion seal and the same frame; the installer's screens likewise.
 - **The installer** (`iso/`, always the dark mood: nobody has chosen one yet): the boot menu on shiro, the castle at
-  night (the lock's map, ×3, a quarter of its light), the lock's tanuki in his own light standing on the menu plate; the splash is the logo, the chick penguin (`art/logo.txt`, §1), at ×26 (its beak and feet take the accent past the half), the console's crest the same penguin at ×28 in console tiles; its words PNG (Secure Boot loads no font), three
+  night (×3, a quarter of its light), the guard (a tanuki) in his own light standing on the menu plate; the splash is the logo, the chick penguin (`art/logo.txt`, §1), at ×26 (its beak and feet take the accent past the half), the console's crest the same penguin at ×28 in console tiles; its words PNG (Secure Boot loads no font), three
   lines, a 2 px bar counting down under a panel of the same width. Then the Linux console on a VT of its
   own: Sumi UI ×2 as a font, a 14 × 28 cell, §7's grammar in those cells on a page 72 columns wide, centred:
   the hanging scroll (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
