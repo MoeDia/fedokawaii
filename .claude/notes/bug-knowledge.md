@@ -1,4 +1,4 @@
-# Bug knowledge for later passes (S60.2) — sources and checks: docs/research/ai-failure-modes.md
+# Bug knowledge for later passes (S60.2) — sources and checks: docs/research/ai-failure-modes.md · Omarchy half: docs/research/omarchy-lessons.md (S144.B, s145)
 
 Read this before writing or reviewing code here. Each line: the trap, then how to avoid it.
 - Invented names (packages, flags, APIs) are the commonest AI error (USENIX Sec 2025): look every flag up in the installed --help/man before using it.
