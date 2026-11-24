@@ -2602,3 +2602,32 @@ Tue 24 Nov 21:20 Dubai. This should have come at 00:20, but the steering link wa
    - the order to the end;
    - S197's three tries;
    - no tag before the rows.
+
+## S212
+Owner, Tue 24 Nov 21:21: "now there is available limit, why didn't it resume? … i'm leaving for the next 10 days, i won't be able to touch anything, i want to come and find everything fully done."
+
+The owner is away from Tue 24 Nov to about Fri 4 Dec. Nobody will be at the PC, so the run must keep itself alive.
+
+1. **First job: why nothing ran from 13:19 although the limit lifted.**
+   - Read the journal of r29-continue, r29-continue@A, r29-watch and the overseer's unit, and the sittings' transcripts after 13:00.
+   - Write the cause in docs/RUNBOOK-r29.md. It may be a sitting waiting at an interactive limit or menu prompt, a limit file never written, the watch backing off for good, a login that expired, or something else.
+   - Fix it with a test, so the same cause cannot stop the run again.
+2. **A watchdog that does not need Claude.** A plain systemd user timer (no model) runs every 10 minutes. When a lane's transcript or the git log has not moved for 30 minutes and no limit file stands, it stops that lane's sitting and starts it again. When the overseer's heartbeat is older than 90 minutes, it restarts that unit too.
+   - Every action goes in a log and in pulse.md's first line.
+   - It never touches r29-waybar-*, r29-panel-* (O62) or his own workloads.
+   - It survives a reboot: the units are enabled and the user has lingering.
+   - The round's tooling is removed only by r03, at the very end.
+3. **No prompt may block a sitting.**
+   - Sittings run headless, or else a sitting left waiting at any prompt counts as dead to the watchdog.
+   - A limit notice writes the limit file with its reset time, and the next start waits for that time and steps down a model (S211.2).
+4. **The pace for ten days:**
+   - S211's spend: Sonnet by default, Opus for judgment, Fable for the ultrareview and the final design review.
+   - Spread the weekly allowance over the days to its reset, and the new week's over the rest.
+   - The work comes before speed. There is time to do it properly.
+5. **Things that need him wait for his return, and they do not block anything else:**
+   - his next login, which brings the new dwl's live proof (A9) and the film of it;
+   - the lesson column, 88 or 66 (stays 88);
+   - anything on GitHub that the PC's key cannot do.
+   
+   If the PC's key cannot create or push MoeDia/FK1.0, finish FK1.0 as the branch fk1 here (or the new repo if it exists and accepts the push), with the ISO, the film and the feature page. The move to the new repo is then one documented step for him.
+6. **Done means S207.7:** "FK1.0 DONE" on pulse.md's first line, the final film, the feature page and the measured numbers, with every nitpick settled and the release order followed.
