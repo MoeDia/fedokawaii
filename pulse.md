@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 07:45): 34 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 s140 i05c lp3 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 04:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
+ROWS LEFT (Tue 24 Nov 07:50): 34 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 s140 i05c lp3 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 04:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
 
 # Built, for your look (Tue 24 Nov 06:57; O77: nothing waits on it, your no reopens it)
 
@@ -170,6 +170,7 @@ budget: lane A 06:49 O76 i04 reopened (todo); git margin measured in the kit, to
 budget: lane A Tue 24 Nov 07:19 sonnet: launcher.png/system.png re-made on the desk ground, §35.1 table to five tabs; NOT committed: r29-commit's static area red on lane C's uncommitted bin/kawa-learn:724 (B905 zip strict); files wait in the tree (docs/fedokawaii-guide.md, docs/figures/launcher.png, system.png). Left: TUI figures (nvim-*/lazygit-*/yazi-preview/colors/terminal/fetch), app-brave, PDFs.
 budget: lane C 07:32 opus, one sitting from 06:46: lp1 built, for his look (f7d60622; independent reader, 5 of 6 defects fixed; test_lesson_page 37/0, test_learn 272/0, test_menu 743/0), lp2 done (9 lessons), 5 audit rows + sa02 fixed, nitpicks S18.1 S25.1 closed; O73.3 done (r29-commit runs check-packages), O77: ready.md (vk) on the pulse's top, O78: test_carry's skip done, ws2's numbers not yet; meter not readable; next lp3
 budget: lane A 07:42 O81 closed (fd158910 + figures commit): lock figure real, Guide five tabs, desktop cursor/uptime; x01 stays now (figures nvim/lazygit/yazi/colors/app-brave, PDFs left)
+budget: lane A 07:46 — O79 (x03): live bar read (7 colours, crisp); installed SumiBar is the old font, so no true after-shot before the next apply; the kit crops are AA and not for his eyes (ready.md is lane C's: take x03 off). Nothing built; x01's rest (TUI figures, PDFs) next sitting.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -178,7 +179,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 07:45 Dubai
+# Round 29 pulse, Tue 24 Nov 07:50 Dubai
 
 Plan: 170 done, 2 now, 2 running, 30 todo, 3 wait
 
@@ -386,6 +387,7 @@ Plan: 170 done, 2 now, 2 running, 30 todo, 3 wait
 ## Last commits
 
 ```
+f1930417 Tue 07:48 r29 A: x03: plan note, live bar read before the font is live
 c8aeed9f Tue 07:42 r29 A: O81.3: desktop-dark/light, bar figures again with the cursor (foot's blink off in the play) and a plausible uptime (2d 3h 12m, the figure's fetch only); test_learn 272/0
 121d06ca Tue 07:35 r29 C: lp2: nine lessons true to today's desktop: the power menu's four rows and the log out chord, the bar as a window (boxes, arrow, what runs), the lock's box and squares, quiet, three desks; design-system's cursor line says which menu; test_lessons 74/0, course 5/0, wording 8/0, lesson_page 37/0, review 31/0; pages shot both themes; lp3 now
 fd158910 Tue 07:33 r29 A: O81.1-2: lock figure from the real lock at 1:1 halved with BOX (lock-tanuki-proof both moods; all four edges and corners); Guide §35 true to the five tabs (fifteen entries out); launcher/system figures; test_learn run
@@ -400,7 +402,6 @@ bcd460b8 Tue 06:45 r29 A: O75.2-3: desktop-dark/light, bar, menus, lock figures 
 9e96783b Tue 06:11 r29 A: figures: app-yazi, app-nvim, app-lazygit, app-btop re-made from today's desktop (demo repo for lazygit and yazi); test_learn not run
 2073b892 Tue 06:07 r29 C: plan: ws2 run 2 read, run 3 started
 f73c23f8 Tue 06:02 r29 A: plan: x01 note, desktop/bar/osd figures done
-6d0e73c8 Tue 06:00 r29 A: figures: desktop-dark/light, bar and osd re-made from today's desktop (kit plays: fetch and ls in a foot; a notice, a critical one and the volume level); test_learn not run
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
