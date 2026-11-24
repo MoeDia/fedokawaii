@@ -1,6 +1,6 @@
-week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 01:24, its last action: Wed 25 Nov 01:21 lane A sitting ended its turn, next one started
+week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 01:29, its last action: Wed 25 Nov 01:21 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 01:25): 28 plan rows open: lane A 3 (i04 i10 v01); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 k5 k6 o42b o42d bt1 bd1). Settled in the last 6 h: 11 (1.8/h); at that pace the plan is finished Wed 25 Nov 16:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 13 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 00:00.
+ROWS LEFT (Wed 25 Nov 01:30): 28 plan rows open: lane A 3 (i04 i10 v01); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 k5 k6 o42b o42d bt1 bd1). Settled in the last 6 h: 11 (1.8/h); at that pace the plan is finished Wed 25 Nov 16:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 13 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 00:00.
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -276,7 +276,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 01:25 Dubai
+# Round 29 pulse, Wed 25 Nov 01:30 Dubai
 
 Plan: 184 done, 2 now, 1 running, 25 todo, 14 wait
 
@@ -497,6 +497,7 @@ Plan: 184 done, 2 now, 1 running, 25 todo, 14 wait
 ## Last commits
 
 ```
+2605bcc6 Wed 01:28 r29 C: plan: bt1's cost, patch and recipe (sonnet)
 be424d05 Wed 01:23 r29 C: mk1 (O110): a notice's icon and words stand on a panel heading's columns, x 19 and 41 (mako.patch, padding, indent); kit shots both themes; design_doc 74/0, notices 14/0, generated 287/0
 93837059 Wed 01:21 r29 C: B5 done, the re-judge: an unfocused window's border is the bar's (v9, his FINAL picture), the review's line and sign, torrents' find bar on its column and the pane beside an offer, measure-shots --sheets over the gallery (244 shots), the menus' 8 px grid pinned; eight audit rows pass, 12 nitpicks closed; dwl_anim 221/0, panel 857/0, learn 126/0 273/0, learn_review 74/0, lesson_page 42/0, design_doc 74/0, generated 287/0, contrast 23/0, unused 13/0, torrents' find and offer cases alone green (its whole run going on)
 a099d3b7 Wed 01:17 r29 A: plan: x01 wait with its reason, i04 now; ROUGH: vi's boot shot goes to r04 (O111)
@@ -511,7 +512,6 @@ cca9496d Wed 00:55 r29 C: B5 (O106 O107 O108 O109): popups' width read from the 
 cda5e0fb Wed 00:20 r29 C: B5, the re-judge: a critical notice says close, an empty drives or downloads list says none with no second icon; drives 128/0, downloads 68/0, panel 855/0, voice 13/0, generated 287/0, yazi 214/0 on today's build; plan and ledger
 d3c72952 Wed 00:17 r29 C: B5: the cursor's edge in the lessons and typing, neovim's line one accent and 7.35 : 1, a full disk said plainly, torrents' list level with its pane, 8 px after a calculator's keycap; the gallery of today's tree: palette 240 shots 0 outside, text contrast 288 shots 0 under (S206.3b S207.2a S207.2c S203.2c closed); typing 131/0, learn 126/0 273/0, learn_review 73/0, lesson_page 42/0, torrents 45/0, panel 855/0, calc 53/0, configs 385/0, generated 287/0, term_float 120/0
 45526d46 Tue 23:43 r29 C: B5: chess board 33 px over and under, its course in sentences, timer as wide running as at rest, Super+W's preview centred in a hairline, four recorder pictures, no icon twice in Super+Shift+U, yazi's edge 2 px, typing centred; test_chess 18/0, term 39/0, timer 85/0, wallpaper 359/0, config 106/0, record 62/0, system 37/0, yazi 214/0 on today's build
-af6282aa Tue 23:20 r29 C: O103: the mixer and the pairing window are sheet states (palette 4 shots 0 outside, no blue), the kit makes theme.sh's links (wiremix was drawn in its stock colours, the figure too: re-made, caption teal), its pipewire has no sound card; test_unused 13/0, isolation 13/0, superseded 49/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
