@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 10:40): 33 plan rows open: lane A 6 (i04 i10 v01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 su2 bk1 kt1 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 747 open, 16 settled in the last hour, 9.2/h over 6 h: finished Fri 27 Nov 20:00.
+ROWS LEFT (Tue 24 Nov 10:45): 33 plan rows open: lane A 6 (i04 i10 v01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 su2 bk1 kt1 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Wed 25 Nov 11:00. Nitpicks (S207.1: nothing ships while one is open): 747 open, 16 settled in the last hour, 9.2/h over 6 h: finished Fri 27 Nov 20:00.
 
 # Built, for your look (Tue 24 Nov 10:11; nothing waits on it, your no reopens it)
 
@@ -195,7 +195,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 10:40 Dubai
+# Round 29 pulse, Tue 24 Nov 10:45 Dubai
 
 Plan: 176 done, 2 now, 1 running, 30 todo, 4 wait
 
@@ -408,6 +408,7 @@ Plan: 176 done, 2 now, 1 running, 30 todo, 4 wait
 ## Last commits
 
 ```
+270ea521 Tue 10:41 r29 C: n04: the family's rods cover 8 px of the box, not 9 (S186.2a, O87: 21 px of paper above and below the rows against 20 at the sides; now 20 on all four, both themes, pad.txt; test_panel 854/0, test_menu 84/0, test_power 52/0, test_system 37/0); the bar's small r as wide as its ink ('ar' ended 18 px before the arrow, 'us' 16: both 16; test_bargaps 9/0, red before on the old font)
 c34f62f2 Tue 10:40 r29 A: vi: closed (login and boot checked from art, no finding; i04 now)
 b1f6f976 Tue 10:34 r29 A: vi: third slice noted (chess dark decided, glyph gaps listed)
 5f3c07bd Tue 10:32 r29 C: conductor: O89 O69 r29-commit from a worktree of HEAD (rt/commit-test 11/0, 7/4 before), O70.2 O61.1 r29-row (rt/row-test 11/0), O61.2 the sitting prompt, O62 on r03, sh00 wait
@@ -422,7 +423,6 @@ d0f48d49 Tue 09:55 r29 C: n05: keys as tiles on the text screens too (S2.8, B4 G
 8168793f Tue 08:51 r29 A: O83: nvim, lazygit, yazi figures re-made (merged-branch demo repo, description, ~/ paths, weather); the grep figure found a product bug: the statusline's redraw inside ModeChanged put a picker prompt's cursor back at column 0 after the first letter (live grep searched 'allw' for 'wall', 0/0 by hand): scheduled, test_nvim_picker 6/0 (letter-by-letter case red before), test_learn 272/0, test_configs 383/0, test_notes 179/0
 c41e3c33 Tue 08:38 r29 C: plan: n05's next step and the suite unit; audit sa02 (lp2's verdict)
 b3042038 Tue 08:36 r29 C: su1: every word that sent you to a Super+U row that is gone says what is there now (34 files: notices of a failed update, errors, --help, README); the health report's KEY-11 (a FAIL on every report) and warm row true to config.h; n05: 38 nitpicks on 1:1 shots (21 closed, 14 replaced, 3 open), ws2 closed, row su2; test_system 37/0 (new case), update_flow 392/0, upgrade 156/0, guard 44/0, report_rows 293/0, menu 743/0, inventory 26/0, backup 224/0, carry 37/0, pick 106/0, glass 32/0, typing 131/0, chess 18/0, launcher 285/0, autostart 88/0, nitpicks 11/0
-e78ad69b Tue 08:16 r29 C: lp3: twenty lessons true to today's desktop: Super+U's six rows (the five tabs are fedokawaii in a terminal), the update that tries a copy first and ends updated / held / stopped, backup on quick settings' second page, launcher, asobi, notes, yazi, Syncplay, the firewall's zone; a wrong answer said at the page's end (lp1 hid it); O80: six proofs corrected, row lp4; test_lessons 74/0, course 11/0 (new case red before), wording 8/0, lesson_page 38/0 (red before), learn 272/0, learn_review 31/0, nitpicks 11/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
