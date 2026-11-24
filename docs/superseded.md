@@ -11,16 +11,16 @@ Status: **remove** (still in the tree), **removed** (gone, with the row that did
 | part | now | design-system.md |
 |---|---|---|
 | palette | Wada's colours, two moods (dark dungeon, light temple), roles in `lib/common.sh` and `themes/` | §1 |
-| type | Sumi UI (14/16, bold for the bar), Sumi Term (UDEV Gothic NF), Sumi Icons / Icons Bar / Icons Term | §2 |
+| type | Sumi UI (14/16, bold for the bar), Sumi Term (JetBrains Mono Nerd Font), Sumi Icons / Icons Bar / Icons Term | §2 |
 | frame | one 1 px border per surface, square corners, 99 % solid grounds | §3, §4, §12 |
-| bar | Sumi UI 16 on a 40 px bar, weather monoline glyphs, mauve AM/PM, the skull mark | §8 |
+| bar | a window (x 8 to 1911, y 8 to 33) in Sumi Bar: workspace boxes, the clock to the second with AM/PM in the accent, the arrow; no mark, no weather | §8 |
 | level bars | tairyoku: an HP bar, rim, brass ends, urushi colours (P4 1) | §3, §4 |
 | accents | bikkuri accents, the red seal | §4 |
-| lock and greeter | LK-2 "dmg": the Game Boy screen, a tanuki at a torii; the lacquer wallpaper; BW2 date and time | §0, §9 |
-| prompt | the skull, the folder, the branch; two colours | §7 |
-| motion | windows mozaiku (a-5), workspaces heya (b-4), menus omori (c-2) | §11 |
+| lock and greeter | the lock is LOCK4 (the desk's solid colour, a box with one square a key); the login is still LK-2 "dmg" until it takes the lock's scene | §9 |
+| prompt | one line: the folder, the branch, then the sign `$` or `#` in the accent | §7 |
+| motion | S206's family: the unroll and its roll-up, the slide, the roll, the circle; everything else at once | §11 |
 | learning | typing: calm block, finger dots; chess: pixel men on flat urushi squares | §0, §10 |
-| boot | the ISO menu: the castle (shiro) and the lock's tanuki on its plate; plymouth splash | §0, §9 |
+| boot | the ISO menu: the castle (shiro) and the lock's tanuki on its plate; plymouth splash (the chick penguin) | §0, §9 |
 
 ## 2. Replaced choices
 

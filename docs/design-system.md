@@ -722,7 +722,7 @@ accented letter in a song's name) is drawn in Sumi UI.
 - **Boot**: GRUB's menu and the boot splash (plymouth) in Sumi UI ×2 on the mood's ground, the
   vermilion seal and the same frame; the installer's screens likewise.
 - **The installer** (`iso/`, always the dark mood: nobody has chosen one yet): the boot menu on shiro, the castle at
-  night (the lock's map, ×3, a quarter of its light), the lock's tanuki in his own light standing on the menu plate; the splash is the bloody head at ×8 (`head.png`, past the half of the boot `head-open.png`: its blood runs), the console's crest the same head at ×5 in one ink; its words PNG (Secure Boot loads no font), three
+  night (the lock's map, ×3, a quarter of its light), the lock's tanuki in his own light standing on the menu plate; the splash is the logo, the chick penguin (`art/logo.txt`, §1), at ×26 (its beak and feet take the accent past the half), the console's crest the same penguin at ×28 in console tiles; its words PNG (Secure Boot loads no font), three
   lines, a 2 px bar counting down under a panel of the same width. Then the Linux console on a VT of its
   own: Sumi UI ×2 as a font, a 14 × 28 cell, §7's grammar in those cells on a page 72 columns wide, centred:
   the hanging scroll (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
