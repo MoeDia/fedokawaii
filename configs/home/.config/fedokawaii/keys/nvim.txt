@@ -48,5 +48,5 @@ Space r c               run the # %% cell (Python) · cargo check (Rust)
 Space r l               run the line (Python) · cargo clippy (Rust)
 Space r s               run the selection (Python, in visual mode)
 Space d b / d c         debugger: set a breakpoint / run or continue
-Space d n / d i / d o   debugger: next line / step in / step out
+Space d n / i / o       debugger: next line / step in / step out
 Space d u / d t         debugger: its panels / end it
