@@ -1,6 +1,6 @@
-week 17 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 22:19, its last action: none
+week 17 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 22:24, its last action: Tue 24 Nov 22:20 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Tue 24 Nov 22:20): 32 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 i05c gd1 lp4 lg1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 fg2 o42b o42d). Settled in the last 6 h: 5 (0.8/h); at that pace the plan is finished Thu 26 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
+ROWS LEFT (Tue 24 Nov 22:25): 32 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 i05c gd1 lp4 lg1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 fg2 o42b o42d). Settled in the last 6 h: 5 (0.8/h); at that pace the plan is finished Thu 26 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
 
 # For you, first
 
@@ -234,7 +234,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 22:20 Dubai
+# Round 29 pulse, Tue 24 Nov 22:25 Dubai
 
 Plan: 177 done, 2 now, 1 running, 29 todo, 11 wait
 
@@ -248,22 +248,22 @@ Plan: 177 done, 2 now, 1 running, 29 todo, 11 wait
 |---|---|---|---|---|---|---|
 | bar | 94 | 94 | 28 | 13 | 49 | 8 |
 | quick settings | 12 | 12 | 7 | 1 | 4 | 0 |
-| lock and login | 85 | 85 | 41 | 5 | 26 | 3 |
-| terminal and prompt | 50 | 50 | 31 | 5 | 9 | 8 |
+| lock and login | 85 | 85 | 43 | 3 | 26 | 5 |
+| terminal and prompt | 50 | 50 | 33 | 3 | 9 | 10 |
 | launcher and menus | 46 | 46 | 33 | 2 | 10 | 6 |
-| windows and compositor | 49 | 49 | 23 | 15 | 10 | 1 |
-| learning | 112 | 112 | 87 | 9 | 14 | 1 |
+| windows and compositor | 49 | 49 | 34 | 4 | 10 | 12 |
+| learning | 112 | 112 | 92 | 4 | 14 | 6 |
 | chess | 4 | 4 | 4 | 0 | 0 | 0 |
 | typing | 3 | 3 | 3 | 0 | 0 | 0 |
 | Helium and apps | 22 | 22 | 9 | 4 | 9 | 3 |
 | installer and ISO | 43 | 43 | 24 | 2 | 17 | 0 |
-| boot and system | 26 | 26 | 12 | 3 | 11 | 0 |
+| boot and system | 26 | 26 | 13 | 2 | 11 | 1 |
 | performance | 8 | 8 | 4 | 2 | 2 | 0 |
 | hardening and tests | 29 | 29 | 22 | 0 | 7 | 0 |
 | docs and figures | 17 | 17 | 12 | 0 | 5 | 0 |
-| other | 89 | 89 | 32 | 4 | 50 | 0 |
+| other | 89 | 89 | 33 | 3 | 50 | 1 |
 | the close (S112, S113) | 19 | 19 | 7 | 0 | 12 | 0 |
-| **all** | 708 | 708 | 379 | 65 | 235 | 30 |
+| **all** | 708 | 708 | 401 | 43 | 235 | 52 |
 
 ## Done rows
 
@@ -448,6 +448,7 @@ Plan: 177 done, 2 now, 1 running, 29 todo, 11 wait
 ## Last commits
 
 ```
+858fc364 Tue 22:21 r29 C: S212: why nothing ran from 13:19 (the Claude login on the PC had ended, not a limit) and how the run stays alive: docs/RUNBOOK-r29.md (the gate, the watch, the 85 % cap read from Claude Code itself, his screen and lights dark; dry tests 29, 26, 12, 10); the handover says it; lp4 now, the close's rows wait, Sonnet by default (S211), the login row lg1 (O92)
 1f918da5 Tue 22:16 r29 A: O100: fakebluez answers with the headphones connected and a neutral phone name; audit s61e6b6 back to fail
 ca0563b4 Tue 22:10 r29 A: v01: dark-theme 3-tile layout measured headless (margins and gaps 8); plan note
 5f72a4a8 Tue 13:19 r29 C: lp4: C, the six projects and harmony reviewed fresh in wip (27 lessons, 211 fixes; course 11/0); they ship with days 94-129
@@ -462,7 +463,6 @@ e8c8b448 Tue 13:13 r29 A: x01 O96: books (real covers, pages, bars), clipboard (
 6cbf4067 Tue 12:23 r29 A: x01 O88: app-torrents re-made from today's desktop (kit play on tests/engine/torrents_mock.py, search for debian 13, both themes looked at 1:1; caption true to it; test_learn 273/0)
 baa7617b Tue 12:17 r29 C: lp4/lw1: start opens the day on its review while cards are due, then the lesson (S19.0b; test_learn_review 68/0, test_learn 273/0); n02: 13 pick-page rows of round 28 judged from the pack itself; n03: S19.0b closed
 bd9324f5 Tue 12:15 r29 A: x01 O88: app-wiremix re-made from today's desktop (kit play with a PipeWire null sink and mpv, both themes, looked at 1:1; test_learn 273/0)
-f1bfce3c Tue 12:03 r29 A: x01 O88: plan note and audit rows for the wallpaper-picker figure
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
