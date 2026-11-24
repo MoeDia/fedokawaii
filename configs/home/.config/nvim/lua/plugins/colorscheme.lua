@@ -69,7 +69,7 @@ return {
           })[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
           local function tile(name, ink)
-            set(name, { bg = ink, fg = ink == p.accent and p.on_accent or ink == p.edge2 and p.strong or p.ground, bold = true })
+            set(name, { bg = ink, fg = ink == p.accent and p.on_accent or ink == p.edge2 and p.strong or p.ground })
           end
           -- (one accent a surface: the tile is lit where keys write; a selection is the muted ink's, the rest quiet)
           tile("Normal", p.edge2); tile("Insert", p.accent); tile("Visual", p.muted)
@@ -79,9 +79,9 @@ return {
           set("Key", { bg = p.key, fg = p.text })
           set("Quiet", { bg = p.line, fg = p.muted })
           set("File", { bg = p.line, fg = p.muted })
-          set("Changed", { bg = p.line, fg = p.text, bold = true })
+          set("Changed", { bg = p.line, fg = p.text })
           set("Root", { bg = p.line, fg = p.muted })
-          set("Recording", { bg = p.line, fg = p.accent, bold = true })
+          set("Recording", { bg = p.line, fg = p.accent })
           set("Debug", { bg = p.line, fg = p.yellow })
           set("Added", { bg = p.line, fg = p.muted })
           set("Modified", { bg = p.line, fg = p.muted })

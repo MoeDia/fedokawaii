@@ -53,8 +53,8 @@ return {
       lazygit = {
         config = { gui = { nerdFontsVersion = "" } },
         theme = {
-          activeBorderColor = { fg = "DiagnosticError", bold = true },
-          searchingActiveBorderColor = { fg = "DiagnosticWarn", bold = true },
+          activeBorderColor = { fg = "DiagnosticError" },
+          searchingActiveBorderColor = { fg = "DiagnosticWarn" },
           inactiveBorderColor = { fg = "Comment" },
           optionsTextColor = { fg = "DiagnosticInfo" },
           selectedLineBgColor = { bg = "CursorLine" },

@@ -12,4 +12,12 @@ case_ "the bar's stylesheet has no bold rule"
 hit=$(grep -nE 'font-weight: *(bold|[6-9]00)|<b>|\bbold\b' "$css" | grep -v '^\s*[0-9]*:\s*/\?\*' | head -n 3 || true)
 [[ -z $hit ]] && _ok || _no "bold in the bar: ${hit//$'\n'/ }"
 
+case_ "foot's bold and bold-italic are the regular face (S203.2d)"
+foot="$REPO/configs/home/.config/foot/foot.ini"
+grep -qE '^font-bold=Sumi Term:pixelsize=16,Sumi Icons Term:pixelsize=16$' "$foot" && grep -qE '^font-bold-italic=Sumi Term:pixelsize=16:slant=italic' "$foot" && _ok || _no "foot.ini's font-bold / font-bold-italic are not set to the regular face"
+
+case_ "neovim's colours set no bold"
+hit=$(grep -nE 'bold *= *true' "$REPO"/configs/home/.config/nvim/colors/kawa.lua "$REPO"/configs/home/.config/nvim/lua/plugins/*.lua | head -n 3 || true)
+[[ -z $hit ]] && _ok || _no "bold in neovim: ${hit//$'\n'/ }"
+
 done_
