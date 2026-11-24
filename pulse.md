@@ -1,7 +1,7 @@
-week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:44, its last action: Wed 25 Nov 03:21 lane A sitting ended its turn, next one started
+week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:49, its last action: Wed 25 Nov 03:21 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 03:45): 15 plan rows open: lane A 1 (s149); lane C 14 (s151 i05c lp5 lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 21 (3.5/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 1.5M / 132.8M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 198k / 1.7M / 39.8M, since the start 2.4M / 21.8M / 425.7M
+ROWS LEFT (Wed 25 Nov 03:50): 15 plan rows open: lane A 1 (s149); lane C 14 (s151 i05c lp5 lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 21 (3.5/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 1.5M / 132.8M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 207k / 1.7M / 41.2M, since the start 2.4M / 21.8M / 427.1M
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -296,7 +296,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 03:45 Dubai
+# Round 29 pulse, Wed 25 Nov 03:50 Dubai
 
 Plan: 190 done, 2 now, 1 running, 12 todo, 21 wait
 
@@ -523,6 +523,8 @@ Plan: 190 done, 2 now, 1 running, 12 todo, 21 wait
 ## Last commits
 
 ```
+c309217f Wed 03:50 r29 C: lp5 track 5: days 41-49 reviewed fresh (sonnet), 43 fixes: inventory-menu teaches kawa-inventory (the fedokawaii inventory words do not exist), @mdn is not in Firefox 160, typed text without stray stops, five explain-it-back lessons; log ~/.local/share/r29/lp5/review-t5.md
+b77b2cf0 Wed 03:45 r29 C: lp5 track 4: days 31-40 reviewed fresh (sonnet), 18 fixes: functions uses welcome.py (greet.py clash), health-report searches /^  WARN, json stretch in a copy, six explain-it-back lessons; log ~/.local/share/r29/lp5/review-t4.md
 12840a27 Wed 03:43 r29 C: lp5 track 6: days 50-58 reviewed fresh (sonnet), 29 fixes: fifteen next lines true, snapper needs sudo, local-model shows the real output shape, five explain-it-back lessons; log ~/.local/share/r29/lp5/review-t6.md
 c887adef Wed 03:35 r29 C: lp5 track 1: days 1-9 reviewed fresh (sonnet), 33 fixes: the launcher sorts by match then A to Z (never by use), five explain-it-back lessons, the bar is a strip; log ~/.local/share/r29/lp5/review-t1.md
 c6ece46d Wed 03:33 r29 C: lp5 tracks 2 and 3: days 10-30 reviewed fresh (sonnet), 61 fixes: ctrl-r and tab as his desktop does them, six and three explain-it-back lessons, moved links, Stretch put-backs; logs ~/.local/share/r29/lp5/review-t2.md t3.md
@@ -536,8 +538,6 @@ df7b7e44 Wed 03:00 r29 A: gd1: the Guide's Super+U → labels true to the menu (
 a2a9c8e0 Wed 02:47 r29 C: o42b: about:blank in the palette's ground (userContent.css made by build-themes, linked by theme.sh); headless Firefox 160 pixel e8e3c2; test_theme_parts 150/0 test_generated 287/0; n02 now
 a50bd6f5 Wed 02:42 r29 A: gd1: Guide §36.2 true to the update (15 GB, a copy first, held, outcomes) and §15.7 Syncplay's room typed by you; test_learn 273/0 test_syncplay 147/0 (test_update_flow still running)
 f2232488 Wed 02:33 r29 C: bd1: bold off the screens: foot's bold faces are the regular one, neovim's highlights carry no bold (made by tools/build-themes.py); test_nobold 4/0 test_generated 287/0 test_configs 385/0
-090fcdd4 Wed 02:25 r29 A: s145: Omarchy tracker and release notes read, 16 lessons with test and fix (docs/research/omarchy-lessons.md)
-c82b7009 Wed 02:15 r29 A: plan: wm1 scoped (kawa-warm removal is a dwl redesign for an opus sitting), wait
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
