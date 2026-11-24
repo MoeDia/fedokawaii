@@ -3,7 +3,7 @@
 (THEME/AREA/STATE.png and _base.png), every pixel of what a state drew, and its bar, at 1:1. A colour is in the palette when it is a
 token of that theme (its theme folder, the terminal's section of its mood, neovim's inks of its mood: `tokens`), one of
 the few drawn inks named in INKS with their reason, on the states that draw them, or a step between a ground of the shot
-(a token on 0.05 % of it or more, the desk) and a token the shot holds (a letter's edge as a terminal's font draws it), or
+(a token on 0.1 % of it or more, the desk, the small ones named in GROUNDS) and a token the shot holds (a letter's edge as a terminal's font draws it), or
 a shade over a ground or the metal (a shadow's ink, half at most). Anything else is named with its count: the other
 theme's ground, a retired design's ink, a plain grey (tests/content/test_palette_shots.sh plants all three). Excepted:
 the surfaces that show pictures (PICTURES) and the 22 px squares at the changed part's corners (drawn metal).
@@ -25,6 +25,9 @@ INKS = {
     "light": [(r"fetch", "fffbe8 c8401c", "the penguin's belly, its beak and feet (bin/fetch LOGO_LIGHT)")],
     "both": [(r"^lock-(roll|unroll)", "3f0b00 96493f 7f2622 742924 4a1713 200e0c e2b540", "the roll's rod (design-system, the lock comes)")],
 }
+
+# the grounds under 0.1 % of a shot that letters stand on: (the states, the token's name in panel.conf, why)
+GROUNDS = [(r"^nvim", "edge2", "the status line's mode tile at rest, four cells of 1920 x 1080 (nvim/lua/plugins/colorscheme.lua)")]
 
 
 APPS = {r"^chess": "share/fedokawaii/chess/inks.txt", r"^typing": "lib/fedokawaii/kawatype/inks.txt"}
@@ -74,6 +77,12 @@ def inks(theme, state):
             rows = [r.split() for r in (ROOT / "configs/home/.local" / path).read_text().split("\n") if r and r[0] != "#"]
             out |= {rgb(r[1 if theme == "dark" else 2]) for r in rows if len(r) >= 3}
     return out
+
+
+def small(theme, state):
+    """the small grounds a state names: GROUNDS"""
+    conf = (ROOT / f"configs/home/.config/fedokawaii/themes/{theme}/panel.conf").read_text()
+    return [rgb(re.search(rf"^{k}=([0-9a-f]{{6}})", conf, re.M)[1]) for where, k, _ in GROUNDS if re.search(where, state)]
 
 
 def sixel(c):
@@ -136,8 +145,8 @@ def outside(shot, theme, state, base):
     if re.search(r"^(chess|typing|lessons)", state):     # (drawn in sixels)
         toks |= {sixel(t) for t in toks}
     cols = sorted(shot.getcolors(1 << 24), reverse=True)
-    few = shot.width * shot.height / 2000
-    grounds = [c for k, c in cols if k >= few and near(c, toks)] + [base]
+    few = shot.width * shot.height / 1000
+    grounds = [c for k, c in cols if k >= few and near(c, toks)] + [base] + small(theme, state)
     held = [t for t in toks if any(near(c, [t]) for _, c in cols)]
     off = [(k, c) for k, c in cols
            if not near(c, toks | {(0, 0, 0)}) and not step(c, grounds, held) and not step(c, grounds + drawn(theme, "kanagu"), shadows(theme), 0.5)]

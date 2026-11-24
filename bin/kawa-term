@@ -40,8 +40,8 @@
 #   --inks FILE      this window's own colours: foot's "section.key=value" a line, both themes'
 #                    (a program that can set none of its own: bluetui's ~/.config/bluetui/inks)
 #
-# COLSxROWS: an even number of columns and an odd number of rows, and dwl centres the
-# window to the pixel. The terminal server's window (footclient: instant). Exit 0: it opened
+# COLSxROWS: an odd number of rows (any columns: the cell is 10 px, so the width is even), and dwl
+# centres the window to the pixel. The terminal server's window (footclient: instant). Exit 0: it opened
 # (and is closed now); 1: no terminal window could open; 2: wrong use; 3: toggled closed,
 # or just closed (--once).
 set -u

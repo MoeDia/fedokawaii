@@ -31,6 +31,13 @@ printf '#!/bin/bash\necho "test_none: 3 passed, 0 failed"\n' >"$C/tests/a/test_n
 out=$(bash "$C/tests/run.sh" 2>&1); eq "$?" 0 "$out"; has "$out" "all 3 test files passed"; lacks "$out" "ran no case"
 rm "$C/tests/a/test_none.sh"
 
+case_ "cases a file leaves out are named, and the last line says so (O107: 33 of test_yazi's were left out under a whole tick)"
+printf '#!/bin/bash\necho "  (the yazi here is older: its menus cases skipped)"\necho "test_part: 3 passed, 0 failed"\n' >"$C/tests/a/test_part.sh"
+out=$(bash "$C/tests/run.sh" 2>&1); eq "$?" 0 "$out"
+has "$out" "– cases left out in 1 places:"; has "$out" "a/test_part.sh (the yazi here is older: its menus cases skipped)"
+has "$out" "✔ 3 test files passed, 0 skipped, cases left out in 1 places (named above)"; lacks "$out" "all 3 test files passed"
+rm "$C/tests/a/test_part.sh"
+
 case_ "an area with no test is no pass"
 out=$(bash "$C/tests/run.sh" nosuch 2>&1); eq "$?" 1; has "$out" "no tests found"
 

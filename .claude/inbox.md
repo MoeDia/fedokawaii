@@ -4565,31 +4565,31 @@ Build these before the next row, each with a dry test, and list them in docs/RUN
 - The clean-up of S216.3 must spare /var/tmp/c-yazi, the only yazi of today's patch (O107), until r04 has used it.
 - Do: make it a row (`ta1`, sonnet but for the gate), now, in the order S215.1, S216.1, 216.2, 216.3, 216.4, 216.5 (with O104), 216.7, each with its dry test and its line in the RUNBOOK. Lane C before B5 goes on.
 
-## O106 — open (a red commit, then its check made unable to fail)
+## O106 — fixed, to be checked (a red commit, then its check made unable to fail)
 - **45526d46 (23:43) is red:** bin/kawa-system opens typing at 81x39 and test_term_float says "✘ … 81x39", 119 passed, 1 failed (the overseer's run in a clean clone, overseer-checks/0000b.log). The message names eight tests, none of them test_term_float, whose own case reads bin/ for exactly this. O40.3.
 - **d3c72952 (00:17) made it green by `((BASH_REMATCH[1] * 10 % 2 == 0 && …))`.** Any whole number times ten is even. The width half of the case, held since the popups were centred, now passes for every width. "term_float 120/0" in the message is that.
 - The reason may be right (a 10 px cell makes every width even, so odd columns centre); then the case must say it without pretending to check. tests/content/typing_cases.py's change is honest by contrast: it computes 61 in 81 at 10 px.
 - Do: either the width condition goes, with the reason beside it and in design-system, or it reads the cell from the font's real advance and checks cols x cell + both pads + both hairlines against the screen's 1920. Then the typing window's left and right margins measured on a kit shot, both themes, numbers on the row. Seen red with a deliberately wrong width first. B5, lane C.
 
-## O107 — open (33 of test_yazi's cases no longer run on this PC, and the suite calls it green)
+## O107 — fixed, to be checked (33 of test_yazi's cases no longer run on this PC, and the suite calls it green)
 - The overseer's run on 45526d46: "the yazi here is built from an older patch … skipped", 181 passed. With PATH=/var/tmp/c-yazi it is 214 passed, 0 failed, re-run by the overseer at 00:16: the claim of 214/0 is true of that build.
 - Nothing is applied until he is back (S214), so for ten days every suite run on the PC leaves Tab's and the menus' cases out. run.sh names only files that ran no case, so "✔" hides it (O48, O72's class).
 - Do: the suite's PATH carries the built yazi (build it from src/yazi where the test finds no current one, kept in ~/.cache, not /var/tmp), or run.sh counts the cases a file skipped and prints them in its last line. r04's full run is on that build. Lane C (B5), before the next full suite.
 - The suite C4 (a9432b49) has one red so far that no row names: test_lessons_course, day 63 tests-pytest "ran over 30 s". On HEAD it is 11/0 (the overseer, 00:16, alone). Either the limit is too near under load (the suite runs beside two kits) or pytest is slow: say which on lp5 or B5 with a time measured; not "flaky".
 
-## O108 — open (the palette check was loosened in the commit that closes the rows it proves)
+## O108 — fixed, to be checked (the palette check was loosened in the commit that closes the rows it proves)
 - d3c72952 halves the share that makes a colour a ground (tools/palette-shots.py: 0.1 % to 0.05 %) and closes S203.2c and S207.2a on "240 shots, 0 px outside". With the tool of the commit before, on the same /dev/shm/r29/sheets-1125 (the overseer, 00:18): **2 shots OFF, 165 px: dark apps/nvim 36 px in 18 colours, light apps/nvim 129 px in 41.**
 - They look like letter edges on the new mode tile (a2977a, 746c54 …), and r29-note-B5j says the tile is 0.098 % of the shot. So it is probably right, and the ledger is honest. The rows' proofs do not say it, test_palette_shots was not touched, and a lower floor lets every shot's small areas make new "steps".
 - Do: the floor back to 0.1 %, the tile's ground named for the nvim states in INKS with its reason (as the tool's own head says exceptions are made), or a planted stray at 0.06 % in test_palette_shots that must still be named. Then the two proofs say which. Until then S203.2c and S207.2a are open. S206.3b and S207.2c stand (text-contrast.txt: 31 pairs, 0 under, read).
 - The sheets are in /dev/shm: copy the two nvim shots beside palette.txt before a reboot.
 - Lane C (B5).
 
-## O109 — open (the timer's panel and the bar say two different times)
+## O109 — fixed, to be checked (the timer's panel and the bar say two different times)
 - b5/timer/dark.png and light.png, the proof of G2-19: **24:59 in the panel, 24:58 on the bar, the same shot, the clock 11:36:45, both themes.** Looked at for the width, not read.
 - Cause: bin/kawa-panel `tick_start` redraws every 1000 ms from when the menu opened; bin/kawa-timer's bar aligns each redraw to the second (its `1000000 - us` nap). The panel is up to a second behind, and the stopwatch's line with it. later(1000) also adds its own lateness each time.
 - Do, test first: the panel's tick goes to the next whole second (and the next from there). A kit shot at four phases of the second, both themes: the two numbers equal. B5, lane C.
 
-## O110 — open (two findings moved to ROUGH.md "after", with no row)
+## O110 — in part (rows bt1, mk1 made) (two findings moved to ROUGH.md "after", with no row)
 - af6282aa: bluetui cuts "Xbox Wireless Controll" mid-word, "a patch … after the release". d3c72952: B4 G1-22, a notice's words 2 to 3 px left of a panel heading's, "its patch would have to set the column". ROUGH's own head: each line names a row, nothing waits for "after the release" (O46); S207.1: nothing ships with a nitpick open.
 - CLAUDE.md: never truncate, cut at a word or fit; "patch open-source software when it limits us" (src/yazi, src/mako are patched). One pixel is his measure, and this is two. The Guide's app-bluetui figure is the same list.
 - Do: a row each (`bt1` the name column, `mk1` the notice's column), todo, or a line with the three tries made (S197). bluetui is a prebuilt binary (lib/upstream.sh:20): say what building it costs before refusing. Lane C.

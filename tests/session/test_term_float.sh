@@ -186,11 +186,18 @@ for name in clipboard diff books; do
   called "^inside $name$"
 done
 
-case_ "every popup in the desktop opens at an odd height, and at an even number of pixels wide whatever its columns (a 10 px cell): centred to the pixel"
+case_ "every popup in the desktop is centred to the pixel on 1920 x 1080: its width, its columns by the face's own advance, the pads and the two hairlines, even; its height in rows odd"
+face=$(fc-match -f '%{file}' "$(sed -n 's/^font=Sumi Term:.*/JetBrainsMono NF/p' "$REPO/configs/home/.config/foot/foot.ini")")
+cell=$(python3 -c 'import math, sys
+from fontTools.ttLib import TTFont
+f = TTFont(sys.argv[1]); print(math.ceil(f["hmtx"][f.getBestCmap()[ord("M")]][0] / f["head"].unitsPerEm * int(sys.argv[2])))' "$face" \
+  "$(sed -n 's/^font=Sumi Term:pixelsize=\([0-9]*\).*/\1/p' "$REPO/configs/home/.config/foot/foot.ini")")
+pad=$(sed -n 's/^pad=\([0-9]*\)x.*/\1/p' "$REPO/configs/home/.config/foot/foot.ini")
+eq "$cell $pad" "10 12" "the cell and the pad, read from the face and foot.ini"
 while IFS= read -r ln; do
   sz=$(grep -oE '\b[0-9]+x[0-9]+\b' <<<"$ln" | head -n1)
   [[ $sz =~ ^([0-9]+)x([0-9]+)$ ]] || continue
-  ((BASH_REMATCH[1] * 10 % 2 == 0 && BASH_REMATCH[2] % 2 == 1)) && _ok || _no "$sz: $ln"
+  ((w = BASH_REMATCH[1] * cell + 2 * pad + 2, w < 1920 && (1920 - w) % 2 == 0 && BASH_REMATCH[2] % 2 == 1)) && _ok || _no "$sz, $w px wide: $ln"
 done < <(grep -rhE '(kawa-term --float|\<hold [a-z]+ ")[^#]*\<[0-9]+x[0-9]+\>' "$REPO/bin" "$REPO/configs/setup")
 eq "$(grep -rhoE 'kawa-term --float (--locked-title )?--once [^ ]+' "$REPO/bin" "$REPO/configs/setup" | awk '{print $NF}' | grep -vE '^("\$name"|[a-z0-9-]+)$')" "" \
   "every --once name a plain word"

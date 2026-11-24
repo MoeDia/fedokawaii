@@ -1545,6 +1545,11 @@ has "$(cat "$REPO/bin/kawa-help")" '--caps'
 case_ "a running timer, alive: its sand bar and its time drawn again each second while this menu shows, one timer at a time; the next menu, or none: no more"
 eq "$(py 'fresh(); M = kp.Menu(["part\t@hourglass\ttimer", "sand\t1000\t300", "row\t\t 5\t\t\t1"], index=True); p.request("menu x", M, lambda rc, t: 0); n = len(u.timers); u.drawn.clear(); u.timers.pop(0)(); print(n, u.drawn, len(u.timers), [m[0] for m in p.marks], [m[4:] for m in p.marks]); p.close("chosen"); u.drawn.clear(); u.timers.pop(0)(); print(u.drawn, len(u.timers))')" \
   "$(printf '%s\n' "1 ['all'] 1 ['sand'] [('1000', '300')]" "[] 0")"
+eq "$(py 'fresh(); kp.time = type("T", (), {"time": staticmethod(lambda: 1000.0 + NOW[0])}); NOW = [0.0]; out = []
+for NOW[0] in (0.0, 0.25, 0.75, 0.9995):
+    fresh(); p.request("menu x", kp.Menu(["sand\t2000\t300"]), lambda rc, t: 0); u.timers.pop(0)(); out.append([c for c in u.calls if c.startswith("later")])
+print(out)')" "[['later 1001', 'later 1001'], ['later 751', 'later 751'], ['later 251', 'later 251'], ['later 2', 'later 2']]" \
+  "each draw at the next whole second, as the bar's own (1 ms past it): the two never say two times (O109)"
 eq "$(py 'fresh(); M = kp.Menu(["watch\t1000"]); p.request("menu x", M, lambda rc, t: 0); print(len(u.timers), [m[0] for m in p.marks])')" "1 ['watch']"
 eq "$(py 'fresh(); M = kp.Menu(["row\tI\ta"]); p.request("menu x", M, lambda rc, t: 0); print(len(u.timers))')" 0 "nothing runs: nothing ticks"
 eq "$(py 'lay = kp.layout_menu(kp.Menu(["part\tI\ttimer", "sand\t1000\t300", "row\t\ta"])); print(lay.marks[0][2], lay.items[0].y)')" "49 81" "8 px of air between what runs and the choices"

@@ -1631,6 +1631,11 @@ MOVES = ("Left", "h", "Right", "l", "Up", "k", "Down", "j", "Tab", "ISO_Left_Tab
 ENTER = ("Return", "KP_Enter", "space")
 
 
+def to_second():
+    """Milliseconds to the next whole second, and one past it."""
+    return 1001 - int(time.time() % 1 * 1000)
+
+
 class Panel:
     """Everything but the drawing: which panel is open, where the cursor is, what a key or a
     click does. The window, the processes and the clock are the ui's (GTK's in main())."""
@@ -1854,15 +1859,16 @@ class Panel:
         self.tick_start(menu)
 
     def tick_start(self, menu):
-        """A running timer or stopwatch on screen: drawn again each second while this menu shows."""
+        """A running timer or stopwatch on screen: drawn again each second while this menu shows, on the whole second as the
+        bar's own (kawa-timer --bar): the two never say two times."""
         if any(k in ("sand", "watch") for _, k, _ in menu.lines):
             self.ticks += 1
-            self.ui.later(1000, lambda n=self.ticks, m=menu: self.tick(n, m))
+            self.ui.later(to_second(), lambda n=self.ticks, m=menu: self.tick(n, m))
 
     def tick(self, n, menu):
         if n == self.ticks and self.visible and self.mode == "menu" and self.state is menu:
             self.ui.redraw()
-            self.ui.later(1000, lambda: self.tick(n, menu))
+            self.ui.later(to_second(), lambda: self.tick(n, menu))
 
     def at_place(self):
         """The frame's air in the window for where it hangs: so dwl, centring the window, centres the frame

@@ -93,11 +93,13 @@ def example(path, lid, part):
         for info, name, body in fences:
             if info == "file" and re.fullmatch(r"[\w-]+\.\w+", name):
                 open(os.path.join(where, name), "w", encoding="utf-8").write(body)
+        # (a guard against one that hangs; uvx fetches its tool into the throw-away home first: pytest 19.4 s on the PC alone)
+        most = 180 if re.search(r"\buvx?\b", source) else 30
         try:
             p = subprocess.run(run, input=source, cwd=where,
-                               capture_output=True, text=True, timeout=30)
+                               capture_output=True, text=True, timeout=most)
         except subprocess.TimeoutExpired:
-            return False, "ran over 30 s"
+            return False, f"ran over {most} s"
     if p.stdout != want or p.returncode:
         return False, f"printed {p.stdout[-120:]!r} (exit {p.returncode}), its output says {want[-120:]!r}"
     return True, ""

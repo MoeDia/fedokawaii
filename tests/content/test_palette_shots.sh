@@ -30,6 +30,11 @@ edge = p.mix(p.rgb(paper), p.mix(a, b, 0.5), 0.6)        # (a letter's edge half
 q = im.copy(); q.paste(edge, (200, 200, 220, 220))
 for state, want in (("btop", "in"), ("menu", "OFF")):
     print(want, f"a graph's ramp in {state}", "OFF" if any(x == edge for _, x in p.outside(q, th, state, p.rgb(desk))) else "in", sep="\t")
+tile, ink = (p.rgb(c) for c in {"dark": ("3c2f22", "f5ecc2"), "light": ("d7bc8c", "121b1b")}[th])    # (edge2 on 0.06 % of the frame, a word's edge on it: a ground only where GROUNDS names it, O108)
+edge = p.mix(tile, ink, 0.5)
+q = im.copy(); q.paste(tile, (200, 200, 212, 206)); q.paste(ink, (202, 202, 206, 204)); q.putpixel((208, 203), edge)
+for state, want in (("nvim", "in"), ("menu", "OFF")):
+    print(want, f"a letter's edge on a tile of 0.06 % in {state}", "OFF" if any(x == edge for _, x in p.outside(q, th, state, p.rgb(desk))) else "in", sep="\t")
 q = im.copy(); q.paste(p.rgb("464b8a"), (200, 200, 220, 220))
 print("OFF", "LK-2's indigo in btop", "OFF" if p.outside(q, th, "btop", p.rgb(desk)) else "in", sep="\t")
 P

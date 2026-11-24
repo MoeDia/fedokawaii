@@ -18,7 +18,7 @@ trap 'rm -rf "$C"' EXIT
 tar -C "$T/.." --exclude=./.git -cf - . | tar -C "$C" -xf - || { echo "could not copy the project to $C" >&2; exit 1; }
 find "$C" -type f ! -perm -u+x -exec sh -c 'for f; do [ "$(head -c2 "$f")" = "#!" ] && chmod +x "$f"; done; true' _ {} +
 T=$C/tests
-files=() failed=() skipped=() n=0 since=$(date +%s)
+files=() failed=() skipped=() part=() n=0 since=$(date +%s)
 for f in "$T"/*/test_*.sh; do
   [[ -e $f ]] || continue
   [[ -n ${1:-} && $f != "$T/$1/"* ]] && continue
@@ -36,6 +36,8 @@ for f in "${files[@]}"; do
   if ((r == 0)) && [[ $sum == "$b: 0 passed, 0 failed"* || ( -z $sum && $out == *"$b: skipped"* ) ]]; then
     why=$(grep -o 'skipped.*' <<<"$out" | head -n 1); skipped+=("${f#"$T"/} (${why:-no reason given})")
   fi
+  # (cases a file that ran left out, its own "(… skipped)" lines: counted in the last line, O107: 33 of test_yazi's read as green)
+  while IFS= read -r why; do part+=("${f#"$T"/} ($why)"); done < <(grep -aE '^ +\(.*skipped.*\)$' <<<"$out" | sed -E 's/^ +\(//; s/\)$//')
 done
 # (a program a test crashed — a real one run in a fake machine — leaves its core dump in this
 # machine's journal: the run fails, so none is ever left again)
@@ -46,11 +48,13 @@ fi
 echo
 [[ -z $cores ]] || printf '✘ programs crashed in the tests (their core dumps):\n%s\n' "$cores"
 ((${#skipped[@]})) && printf '– %d of %d test files ran no case: %s\n' "${#skipped[@]}" "$n" "${skipped[*]}"
+((${#part[@]})) && { printf '– cases left out in %d places:\n' "${#part[@]}"; printf '    %s\n' "${part[@]}"; }
 if ((${#failed[@]})); then
   printf '✘ %d of %d test files failed: %s\n' "${#failed[@]}" "$n" "${failed[*]}"; exit 1
 fi
 [[ -z $cores ]] || exit 1
-if ((${#skipped[@]})); then
-  printf '✔ %d test files passed, %d skipped\n' "$((n - ${#skipped[@]}))" "${#skipped[@]}"; exit 0
+if ((${#skipped[@]} + ${#part[@]})); then
+  ((${#part[@]})) && left=", cases left out in ${#part[@]} places (named above)" || left=""
+  printf '✔ %d test files passed, %d skipped%s\n' "$((n - ${#skipped[@]}))" "${#skipped[@]}" "$left"; exit 0
 fi
 printf '✔ all %d test files passed\n' "$n"
