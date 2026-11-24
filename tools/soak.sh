@@ -117,7 +117,12 @@ while (( \$(date +%s) < end )); do
 done
 sample; say "monkey ended at minute \$(( (\$(date +%s) - $since) / 60 ))"
 EOF
-bash "$here/kit.sh" "${kit[@]}" --out "$out" --time $((mins * 60 + 600)) --play "$play" play >"$out/kit.log" 2>&1
+# bash reads a script as it runs: an edit of tools/ during hours of soaking reached the running kit
+# (8 Nov soak: "kit.sh: line 262: syntax error"). So the kit runs from a frozen copy of tools/, the
+# rest of the tree linked beside it.
+frozen=$out/frozen; mkdir -p "$frozen" && cp -a "$here" "$frozen/tools" || exit 2
+for f in "$here"/../* "$here"/../.[!.]*; do [[ -e $f && ${f##*/} != tools ]] && ln -sfn "$(cd "$(dirname "$f")" && pwd)/${f##*/}" "$frozen/${f##*/}"; done
+bash "$frozen/tools/kit.sh" "${kit[@]}" --out "$out" --time $((mins * 60 + 600)) --play "$play" play >"$out/kit.log" 2>&1
 rc=$?
 cores=$(coredumpctl --no-pager --no-legend list --since="@$since" 2>/dev/null | grep -cE 'dwl|waybar|kawa|mako|foot')
 judge "$out" "$rc" "$cores" "$mins"
