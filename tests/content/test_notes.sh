@@ -190,14 +190,14 @@ else
      '{ false, false, "no", "0", true, true, false, false }'
   eq "$(ask vim.wo.statuscolumn)" '"%#KawaGround#                    %#KawaMargin#%{v:lua.kawa_notes_mark()}%#KawaGround# "'
   case_ "notes.lua: the heading in the tabline (never scrolled; the design he approved, S163.4: the page's name in the accent's words ink, today's date quiet at the right, an accent rule under the row) with a blank row under it; at the foot a blank row and 'saved', quiet, at the right — floats over the window's last two rows, the pen kept above them"
-  has "$(ask vim.o.tabline)" "%#KawaGround#  %#KawaColumnHead#notes         %#KawaGround#  %#KawaGround#  %#KawaHead#today%#KawaHeadFill#%=%#KawaHeadDate#" "(over the column the word notes, quiet, on its thin rule; the diary's page is today, as its slot)"
-  [[ $(ask vim.o.tabline) =~ %#KawaHeadDate#(SUN|MON|TUE|WED|THU|FRI|SAT)\ [0-3][0-9]\ (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)%#KawaGround#\ \ \"$ ]] && _ok || _no "the date, as the bar writes it: $(ask vim.o.tabline)"
-  eq "$(ask 'vim.api.nvim_strwidth(vim.api.nvim_eval_statusline(vim.o.tabline, {use_tabline = true}).str)')" 80 "(the row full: its rule to two columns short of the edge)"
+  has "$(ask vim.o.tabline)" "%#KawaGround#  %#KawaColumnHead#notes         %#KawaGround#  %#KawaGround#    %#KawaHead#today%#KawaHeadFill#%=%#KawaHeadDate#" "(over the column the word notes, quiet, on its thin rule; the diary's page is today, as its slot)"
+  [[ $(ask vim.o.tabline) =~ %#KawaHeadDate#(SUN|MON|TUE|WED|THU|FRI|SAT)\ [0-3][0-9]\ (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\"$ ]] && _ok || _no "the date, as the bar writes it: $(ask vim.o.tabline)"
+  eq "$(ask 'vim.api.nvim_strwidth(vim.api.nvim_eval_statusline(vim.o.tabline, {use_tabline = true}).str)')" 80 "(the row full: its rule from the words' column to the page's edge, as the paper's: B4 G3-19)"
   eq "$(ask '(function() local t = {} for _, n in ipairs({"KawaHead", "KawaHeadFill", "KawaHeadDate", "KawaRule"}) do local h = vim.api.nvim_get_hl(0, {name = n}) t[#t + 1] = (h.underline and "line" or h.underdotted and "dots" or "none") end return table.concat(t, " ") end)()')" '"line line line dots"' "the heading's rule a line, the paper's rules dotted"
   eq "$(ask '(function() vim.api.nvim_buf_set_lines(0, 0, -1, false, {"## 2026-10-16 · Fri", "words", "", "more"}) local t = {} for l = 1, 4 do t[#t + 1] = vim.api.nvim_eval_statusline("%{v:lua.kawa_notes_mark()}", {use_statuscol_lnum = l}).str end return table.concat(t, "|") end)()')" '" |▪| |▪"' "a mark before a written line: none on a day's line or a blank one"
   has "$(cat "$REPO/configs/home/.config/fedokawaii/notes.lua")" 'if vim.v.virtnum ~= 0 then return " " end' "…nor on a wrapped row or the ruled rows under the text"
   eq "$(ask '{vim.o.showtabline, vim.wo.winbar}')" '{ 2, "%#KawaGround# " }'
-  eq "$(ask '(function() local t = {} for _, w in ipairs(vim.api.nvim_list_wins()) do local c = vim.api.nvim_win_get_config(w) if c.relative ~= "" then t[#t + 1] = (vim.o.lines - c.row) .. ":" .. vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end end table.sort(t) return t end)()')" '{ "1:                                                       saved", "23:                 │", "2:" }' "(and the column: a float from the row under the heading to the window's foot)"
+  eq "$(ask '(function() local t = {} for _, w in ipairs(vim.api.nvim_list_wins()) do local c = vim.api.nvim_win_get_config(w) if c.relative ~= "" then t[#t + 1] = (vim.o.lines - c.row) .. ":" .. vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end end table.sort(t) return t end)()')" '{ "1:                                                         saved", "23:                 │", "2:" }' "(and the column: a float from the row under the heading to the window's foot)"
   eq "$(ask '{vim.o.laststatus, vim.o.cmdheight, vim.o.scrolloff}')" "{ 0, 0, 5 }"
   case_ "notes.lua: the page shows what was typed — a \"[ ]\", a link's address, \"**\" as written (markdown's own conceal off: the master, 2 Nov); a day's \"## \" alone hidden"
   printf '%s\n' '[ ] a task' '[a link](https://example.org/x)' '**bold** and `code`' '## 2026-11-01 · Sun' >"$TMP/c2.md"
@@ -500,7 +500,7 @@ io.stdout:write(a .. " " .. b .. " " .. c)' -c 'qa!' -- "$TMP/i.md" 2>/dev/null)
   out=$(nvim --headless -c 'luafile ~/.config/fedokawaii/notes.lua' -c 'e ~/notes/trip.md' \
     -c "lua io.stdout:write(vim.inspect({vim.api.nvim_eval_statusline(vim.o.tabline, {use_tabline = true}).str, (function() local t = {} for _, w in ipairs(vim.api.nvim_list_wins()) do local c = vim.api.nvim_win_get_config(w) if c.relative ~= \"\" then t[#t + 1] = (vim.o.lines - c.row) .. \":\" .. vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(w), 0, 1, false)[1] end end table.sort(t) return t end)(), vim.wo.number, vim.wo.foldcolumn, vim.wo.wrap}))" \
     -c 'qa!' -- "$N" 2>/dev/null)
-  has "$out" '"  notes             trip '; lacks "$out" 'today '; has "$out" 'saved", "23:                 │", "2:" }'; has "$out" 'false, "0", true }'
+  has "$out" '"  notes               trip '; lacks "$out" 'today '; has "$out" 'saved", "23:                 │", "2:" }'; has "$out" 'false, "0", true }'
   # the warm page: put away (kawa-warm --hidden) and shown again the next day (--shown),
   # through its socket as kawa-warm does — saved and tidied as it goes, today's note as it shows
   case_ "warm: put away — saved and tidied; shown the next day — its heading, the cursor under it, typing"

@@ -118,7 +118,7 @@ end
 
 -- the bottom line, as every text screen's footer: the file and the keys, muted, two columns in
 -- (the notes: "saved" alone, quiet, at the right — v9-spec 5; the file's own place is the page's name above)
-local function footer_of(_) return string.rep(" ", math.max(2, vim.o.columns - col_w() - 2 - #"saved")) .. "saved" end
+local function footer_of(_) return string.rep(" ", math.max(2, vim.o.columns - col_w() - #"saved")) .. "saved" end
 -- the page's foot (T21: margins that never move): no statusline — the window runs to the last
 -- row, and two floats lie over its last two: a row of paper, then the footer; scrolloff keeps the
 -- pen five rows from the edge — never under the floats, three ruled rows of fresh paper ahead of
@@ -298,14 +298,15 @@ local function page()
   -- the name to the page's right edge, where the paper's rules end too — a notebook's lines run to
   -- its edge — again at each resize)
   -- (the design he approved, S163.4: the page's name in the accent's words ink, today's date quiet at the
-  -- right, an accent rule under the whole row — the row's own underline, to its last column but the margins)
+  -- right, an accent rule under the whole row — the row's own underline, from the words' column to the page's
+  -- edge, where the paper's rules start and end: B4 G3-19, it stood two columns left of them)
   -- (another file opened in the window — :e ~/notes/trip.md —: its own name, without its ending)
   -- (with the column: the word "notes" quiet over it on its own thin rule, and the diary's page is "today", as its slot)
   local word = b == notes and (col_w() > 0 and "today" or "notes") or vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t:r")
   local over = col_w() > 0 and ("%#KawaGround#  %#KawaColumnHead#notes" .. string.rep(" ", COLUMN - 9) .. "%#KawaGround#  ") or ""
   vim.o.showtabline = 2
-  vim.o.tabline = over .. "%#KawaGround#  %#KawaHead#" .. word:gsub("%%", "%%%%") .. "%#KawaHeadFill#%=%#KawaHeadDate#"
-    .. today_words() .. "%#KawaGround#  "
+  vim.o.tabline = over .. "%#KawaGround#    %#KawaHead#" .. word:gsub("%%", "%%%%") .. "%#KawaHeadFill#%=%#KawaHeadDate#"
+    .. today_words()
   vim.opt_local.winbar = "%#KawaGround# "
   foot_text = footer_of(name)
   foot_rows(foot_text)

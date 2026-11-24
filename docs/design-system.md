@@ -582,7 +582,7 @@ content, inside its margin of one cell:
   sight. A window under 42 columns has the page alone. (The still's column is in the pixel face and 176 wide
   with rows 24 apart: a terminal has one face and its own cell, 10 × 20.) The heading on the editor's top row (the tabline): the page's
   name in `accent_text`, today's date `faint` at the right (as the bar writes it), an `accent` rule under
-  the whole row; under it a blank row that never scrolls. Every text row on a dotted rule in `edge2`, from
+  the row, from the words' column to the page's edge as the paper's rules; under it a blank row that never scrolls. Every text row on a dotted rule in `edge2`, from
   the words' column to the page's edge — the page below the last line ruled to its foot, so the end of
   the notes is always a fresh page; before a written line's first row a small square in `accent`, in the
   margin. At the foot an unruled row of paper (the page's bottom margin, as the blank row under the

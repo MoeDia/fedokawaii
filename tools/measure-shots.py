@@ -14,13 +14,35 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIMS = {"power"}     # (lays a shade over the whole screen: its box is not readable from a difference)
 ANCHORED = {"quick", "weather", "drives", "downloads", "record", "quick-sound", "calendar", "notice", "file", "shrink", "osd-volume", "osd-brightness"}   # (hung under the bar or at an edge: not centred)
 TERM_PAD = 12        # (foot.ini pad=12x12; the first glyph's ink may sit a pixel inside its cell, so air counts from the box edge)
-FRAME = 8            # the frame's own band inside the box (rods, hairline, fittings): not ink
+FRAME = 8            # the frame's own band inside the box (hairline, fittings): not ink
+RODS = {"launcher", "quick", "quick-sound", "calendar", "help", "system", "config", "power", "weather", "drives", "downloads", "record"}
+# a panel hangs between dwl's two rods: they stand 6 px past its hairline either side, and their silk and shadow end
+# 12 rows in at the top and at the foot; the brass in its corners 12 px square
+OVER, ROD, BRASS = 6, 12, 14
+# words set from the left, nothing that reaches the right edge: what is right of them is their length, not padding
+LEFT = {"notice", "books", "asobi", "system"}
+# (their commonest ink is a fill, a rule or the faint words of an empty state, not words to be read)
+FILLS = {"books", "notes", "osd-volume", "drives", "downloads", "quick-sound", "clip", "asobi"}
 
 
 def box_of(im, base):
     d = ImageChops.difference(im, base).crop((0, 34, im.width, im.height)).point(lambda v: 255 if v > 40 else 0)
     b = d.getbbox()
     return None if not b else (b[0], b[1] + 34, b[2], b[3] + 34)
+
+
+def rod_air(im, box):
+    """the paper inside a panel's hairlines and rods, its corners apart: (left and right from the hairline, top and
+    bottom from the rods) to the first ink — the cursor's band and a field's inset are paper"""
+    x0, y0, x1, y1 = box[0] + OVER + 2, box[1] + ROD, box[2] - OVER - 2, box[3] - ROD
+    inner = im.crop((x0, y0, x1, y1))
+    ground = max(inner.getcolors(inner.width * inner.height), key=lambda c: c[0])[1]
+    d = ImageChops.difference(inner, Image.new("RGB", inner.size, ground)).convert("L").point(lambda v: 255 if v > 24 else 0)
+    for cx in (0, inner.width - BRASS):
+        for cy in (0, inner.height - BRASS):
+            d.paste(0, (cx, cy, cx + BRASS, cy + BRASS))
+    ink = d.getbbox()
+    return None if not ink else (ink[0] + 1, inner.width - ink[2] + 1, ink[1], inner.height - ink[3])
 
 
 def air(im, box):
@@ -120,20 +142,20 @@ def main():
                         print(f"{sid} {th}: {w}x{h} at {b[0]},{b[1]} text {a[0]} px from the left edge (pad {TERM_PAD}), {a[2]} from the top")
                 continue                       # (a tiled window: only the terminal's padding)
             off = (b[0] + b[2]) / 2 - im.width / 2
-            a = air(im, b)
+            a = rod_air(im, b) if sid in RODS else air(im, b)
             notes = []
             if sid not in ANCHORED and abs(off) > 1:
                 notes.append(f"its middle {off:+.1f} px from the screen's")
-            if a and abs(a[0] - a[1]) > 16:     # (16: the cursor band reaches a column out on the left, screen_row's value sits a column in)
+            if a and sid not in LEFT and abs(a[0] - a[1]) > 16:     # (16: the cursor band reaches a column out on the left, screen_row's value sits a column in)
                 notes.append(f"air left {a[0]} against right {a[1]}")
             if a and abs(a[2] - a[3]) > 12 and sid != "clip":   # (clip's shot is the empty history: its bottom is no content)
                 notes.append(f"air top {a[2]} against bottom {a[3]}")
-            if sid not in ANCHORED and (w % 2 or h % 2):
+            if sid not in ANCHORED | RODS and (w % 2 or h % 2):   # (a panel's box has a rod's shadow row in it)
                 notes.append(f"size {w}x{h} is odd, its middle falls between pixels")
             g = row_gap(im, b)
             if g is not None and g < 3:
                 notes.append(f"two inked rows {g} px apart")
-            cr = None if sid in ("books", "notes", "osd-volume", "drives", "downloads") else contrast(im, b)   # (books: the white page of the preview; notes, osd, drives, downloads: the commonest ink is a fill or the faint empty-state words, faint by design)
+            cr = None if sid in FILLS else contrast(im, b)
             if cr is not None and cr < 3:
                 notes.append(f"contrast {cr:.1f}:1 under 3:1")
             tc = text_contrast(im, b)

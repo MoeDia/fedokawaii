@@ -66,3 +66,27 @@ Quick settings 25 actions (bin/kawa-quick), FreeSync already removed (S182): kee
 ## Super+U
 
 6 rows (bin/kawa-system): keep.
+
+## Counts, before (v2026.11.13) and after (S154.5)
+
+| screen | before | after |
+|---|---|---|
+| Super+U | 26 rows on five tabs: status, verify, repair, drift, change the desktop, asobi, the theme anew, settings, reminders, log, inventory · update, held back · go back, a file back · back up now, restore, the drive, before you wipe, the installer, bring back · lessons, chess, typing, keys | 6: update, undo last update / learn, typing, chess, play (the others: row su2 names each one's home) |
+| the lessons' room | 9: start, lessons, review, the week, progress, badges, concept map, first tour, handbook, each with its bare letter, a footer | 5: start, lessons, review, progress, handbook (the first tour a sixth until it was seen); the week w, the badges b, the map m, the tour f by their letters (Super+/); no footer |
+| ASOBI | 7: enter, bottles, close, snapshot now, reset to a snapshot, disk use, drop folder, and a page of snapshots | 2 and the games: enter, install a game (close while it runs) |
+| quick settings | 20 rows in five sections | 7, and more: its second page |
+| the launcher | 46 entries (row s141) | 27 (above) |
+
+## The launcher, pixel by pixel (S141.3)
+
+| element | asked | outcome |
+|---|---|---|
+| the frame (rods, hairline, brass corners) | every panel's one frame (v9-spec 1.4) | keep |
+| the inset and its 1 px rule | where what you type stands | keep |
+| the find sign | says the inset is a search, with no placeholder word | keep |
+| the block cursor | where the next letter goes | keep |
+| a row's icon | found by eye before its name is read | keep |
+| a row's name | what it is | keep |
+| the band and the pointer | what Enter starts (the one cursor) | keep |
+| a sum's "copy" | what Enter does there, not what it does elsewhere | keep |
+| the heading and its rule, the counts, the ten fixed rows | said nothing | removed (S141) |
