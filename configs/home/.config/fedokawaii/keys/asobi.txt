@@ -1,4 +1,4 @@
-# asobi (Super+U → system → asobi, the launcher's ASOBI): the play world, from the desktop
+# asobi (Super+U → play, the launcher's ASOBI): the play world, from the desktop
 # source: bin/kawa-asobi (its fzf keys: enter, esc), src/dwl/config.h, configs/setup/asobi/xkb-symbols
 ── asobi: Super+G ─────────────────────────────────────────────────
 Super+G                 into the play world; in there, back here

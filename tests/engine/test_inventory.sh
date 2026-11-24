@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/engine/test_inventory.sh — Super+U → system → inventory (kawa-inventory): the table of
+# tests/engine/test_inventory.sh — fedokawaii inventory (kawa-inventory): the table of
 # every app, read from the manifest and the pins — versions from dnf, never a list of its own.
 . "$(dirname "$0")/lib.sh"
 sandbox

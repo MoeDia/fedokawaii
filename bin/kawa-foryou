@@ -2,7 +2,7 @@
 # kawa-foryou — the few things only you can do (a cable to plug, a choice that is yours), kept
 # until done: each is a file in ~/.local/state/fedokawaii/for-you/ (its first line the title,
 # the rest the words), shown as a notice at every login that stays until clicked away, and as
-# the first rows of Super+U's status. Clicking the notice marks it done; closing it another way
+# the first rows of fedokawaii's status. Clicking the notice marks it done; closing it another way
 # (right click) only puts it away until the next login.
 #   kawa-foryou add NAME TITLE WORDS   kept (NAME: letters, digits, dashes); again: replaced
 #   kawa-foryou show                   the notices (autostart.sh, at login)

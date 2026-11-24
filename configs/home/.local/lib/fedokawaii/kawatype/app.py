@@ -1838,7 +1838,7 @@ def status_lines():
 
 
 HELP = """kawa-typing — touch typing, finger by finger, to 100 words a minute and past it: a terminal program, the next key's
-finger lit on a line of ten dots under the text (Super+U, learning → typing).
+finger lit on a line of ten dots under the text (Super+U → typing).
 
     kawa-typing            the course: it goes on where you stopped
     kawa-typing FILE       types a file of your own (code, notes, anything)

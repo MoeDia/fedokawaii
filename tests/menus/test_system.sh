@@ -44,4 +44,12 @@ case_ "--help: what it is, exit 0; anything else: exit 2, no menu"
 setup; has "$(kawa-system --help)" "update, undo last update / learn, typing, chess,"; rc 0 kawa-system --help
 rc 2 kawa-system now; eq "$(fz_n)" 0
 
+case_ "su1: nothing on screen, in a notice or in --help sends you to a row Super+U does not have (its rows: bin/kawa-system)"
+rows=$(sed -n 's/^line row "[^"]*" "\{0,1\}\([a-z ]*\)"\{0,1\} "" "" [a-z]$/\1/p' "$REPO/bin/kawa-system" | sed 's/ *$//' | paste -sd'|')
+eq "$rows" "update|undo last update|learn|typing|chess|play" "the rows read"
+astray() { grep -rnoE '(^|[^+])Super\+U\*{0,2} (→|->) ?[A-Za-z][A-Za-z ,]*' "$@" | grep -vE "Super\+U\*{0,2} (→|->) ?($rows)\b"; }
+got=$(cd "$REPO" && astray bin configs lib setup.sh theme.sh verify.sh fedokawaii.sh README.md docs/lessons)
+eq "$got" "" "a row that is not there: $(head -3 <<<"$got")"
+printf 'the system before it: Super+U → snapshots\n' >"$TMP/w"; [[ -n $(astray "$TMP/w") ]] && _ok || _no "the old words pass"
+
 done_

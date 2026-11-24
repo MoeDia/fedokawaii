@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# kawa-carry — your own things across a wipe of this computer (Super+U → backups): what is yours alone, and
+# kawa-carry — your own things across a wipe of this computer (fedokawaii → backups): what is yours alone, and
 # nothing the installer makes again. Separate from your backups: this is one trip, to a drive, and back.
 #
 #   kawa-carry pack [FOLDER]   before you wipe: what goes (~/.config/fedokawaii/carry.list), its size; to a drive
@@ -30,7 +30,7 @@ die() { printf '  %s\n' "$*" >&2; exit 1; }
 # the carry list's paths that are there (relative to your home; a # a comment)
 paths() {
   local l
-  [[ -s $LIST ]] || die "$LIST is missing — Super+U → theme, applied again"
+  [[ -s $LIST ]] || die "$LIST is missing — fedokawaii theme puts it back"
   while IFS= read -r l; do
     l=${l%%#*}; l=${l%"${l##*[![:space:]]}"}
     [[ -n $l && -e $HOME/$l ]] && printf '%s\n' "$l"
@@ -127,7 +127,7 @@ back() {
   [[ -e $root/$f ]] && install -m 600 -- "$root/$f" "$HOME/$f"
   mkdir -p "$STATE" && date +%F >"$DONE"
   say "$ICON_CHECK  all of it is back"
-  [[ -e $HOME/$TAKEN ]] && say "your old settings: ~/$TAKEN — set them in Super+U → settings"
+  [[ -e $HOME/$TAKEN ]] && say "your old settings: ~/$TAKEN — set them in fedokawaii settings"
   return 0
 }
 
@@ -139,7 +139,7 @@ hint() {
   while IFS=$'\t' read -r _ _ _ _ _ f; do
     [[ -n $f && -d $f/$FOLDER ]] || continue
     mkdir -p "$STATE" && date +%F >"$DONE.told"
-    [[ $(<"$DONE.told") ]] && notify-send -a backup -- "$ICON_UNPACK  your things" "on the drive just plugged in: Super+U → backups → bring back"
+    [[ $(<"$DONE.told") ]] && notify-send -a backup -- "$ICON_UNPACK  your things" "on the drive just plugged in: fedokawaii → backups → bring back"
     return 0
   done < <(kawa-drives list 2>/dev/null)
 }

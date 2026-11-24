@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kawa-backup — your files on another disk, with restic. Snapshots (snapper) undo mistakes on
 # the same disk; a backup is what is left when that disk is gone. Nothing runs by itself: you
-# back up when the drive is plugged in (quick settings → backup, Super+U → backup, the drive's
+# back up when the drive is plugged in (quick settings → more → backup, fedokawaii backup, the drive's
 # own notice), and a reminder comes when the last one is older than BACKUP_REMIND_DAYS.
 #
 #   kawa-backup                  back up now: your home, minus ~/downloads, caches and what can
@@ -20,7 +20,7 @@
 #                                list; latest if none), into ~/Restored/<date>/ — never over
 #                                the original
 #   kawa-backup mount DIR        the backups opened read-only at DIR (restic mount: DIR/ids/ID/…)
-#                                until DIR is unmounted (fusermount3 -u DIR) — Super+U → restore
+#                                until DIR is unmounted (fusermount3 -u DIR) — fedokawaii → backups → restore
 #                                picks files from one there
 #   kawa-backup drive            the chosen drive for the menu: NAME<TAB>STATE<TAB>FREE<TAB>SIZE —
 #                                STATE open (FREE and SIZE in bytes), plugged (not opened), out,
@@ -36,7 +36,7 @@
 #   kawa-backup --window         the backup in a small window of its own (quick settings),
 #                                open until it ends: a click elsewhere never stops it
 #
-# BACKUP_TARGET (fedokawaii.conf, Super+U → settings: it counts as soon as it is saved): a
+# BACKUP_TARGET (fedokawaii.conf, fedokawaii settings: it counts as soon as it is saved): a
 # drive's name — the label the drives menu shows; the backup lives in a folder
 # fedokawaii-backup on it, wherever udiskie opens it — or a folder's path, or a restic address
 # (sftp:…, rest:…, s3:…, b2:…, rclone:…). The password is RESTIC_PASSWORD in
@@ -54,7 +54,7 @@ case :$PATH: in *":$HOME/.local/bin:"*) ;; *) PATH=$HOME/.local/bin:$PATH ;; esa
 . "$HOME/.config/fedokawaii/screen.sh"
 # shellcheck source=/dev/null
 . "$HOME/.config/fedokawaii/files.sh"            # restored_dir: a folder of its own in ~/Restored
-# BACKUP_TARGET: from the toolkit's fedokawaii.conf, the file Super+U → settings saves — so a
+# BACKUP_TARGET: from the toolkit's fedokawaii.conf, the file fedokawaii settings saves — so a
 # change counts at once, with no theme run. Read by the toolkit's own parser (lib/common.sh's
 # read_conf: the file is data, never run; both are root's, readable by all) and held to its
 # rule (validate_conf): their one place.
@@ -126,8 +126,8 @@ status() {
 resolve() {   # → REPO, or WHY (status 1)
   local t=$BACKUP_TARGET dev label folder
   REPO="" WHY=""
-  [[ -n $t ]] || { WHY="no BACKUP_TARGET yet — name the drive in fedokawaii.conf (Super+U → settings)"; return 1; }
-  [[ -z $CONF_WHY ]] || { WHY="fedokawaii.conf: $CONF_WHY — Super+U → settings"; return 1; }
+  [[ -n $t ]] || { WHY="no BACKUP_TARGET yet — name the drive in fedokawaii.conf (fedokawaii settings)"; return 1; }
+  [[ -z $CONF_WHY ]] || { WHY="fedokawaii.conf: $CONF_WHY — fedokawaii settings"; return 1; }
   if [[ $t =~ ^(sftp|rest|s3|b2|azure|gs|rclone|swift|local):. ]]; then REPO=$t; return 0; fi
   if [[ $t == /* ]]; then
     [[ -d $t ]] || { WHY="$t is not there — is the drive plugged in?"; return 1; }
@@ -149,7 +149,7 @@ short() { local r=$REPO; [[ $r == */"$FOLDER" ]] && r=${r%/"$FOLDER"}; printf '%
 ready() {   # ready [quiet] → REPO set, the password in the environment; else WHY (status 1)
   WHY=""
   command -v restic >/dev/null || { WHY="restic is not installed — fedokawaii repair puts it back"; return 1; }
-  [[ -s $EXCLUDE ]] || { WHY="$EXCLUDE is missing — Super+U → theme, applied again"; return 1; }
+  [[ -s $EXCLUDE ]] || { WHY="$EXCLUDE is missing — fedokawaii theme puts it back"; return 1; }
   resolve || return 1
   if [[ -z ${RESTIC_PASSWORD:-} && -e $SECRETS ]]; then
     # the shell's rule: only a file that is yours alone
@@ -167,7 +167,7 @@ ready() {   # ready [quiet] → REPO set, the password in the environment; else 
   mkdir -p "${LOCK%/*}" 2>/dev/null
   exec 8>>"$LOCK"
   if ! flock -n 8; then
-    if [[ $(cat -- "$LOCK" 2>/dev/null) == restore ]]; then WHY="the backup is open for a restore (Super+U → restore) — close that window first"
+    if [[ $(cat -- "$LOCK" 2>/dev/null) == restore ]]; then WHY="the backup is open for a restore (fedokawaii → backups → restore) — close that window first"
     else WHY="a backup is running already — wait for its notice"; fi
     return 1
   fi
@@ -246,7 +246,7 @@ backup() {
 # The drives plugged in (kawa-drives list: one line per file system, by the name the drives
 # menu shows) in a small list; the one picked becomes BACKUP_TARGET in the toolkit's
 # fedokawaii.conf — a copy with that one line changed, checked and saved by the toolkit as
-# root (fedokawaii.sh conf, what Super+U → settings runs) — and counts at once.
+# root (fedokawaii.sh conf, what fedokawaii settings runs) — and counts at once.
 pick_target() {   # → 0 saved (and read again) · 4 nothing to pick, or none picked · 1 not saved
   local dev label size fs folder pick t l rest gap w rc
   local -a rows=()

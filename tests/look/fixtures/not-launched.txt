@@ -179,7 +179,7 @@ lua                             a command: Lua, to learn with
 uv                              a command: Python, to learn with
 rustup                          a command: Rust, to learn with
 snapper                         snapshots: a timer, and the snapper command
-fuse3                           restic mount's helper (fusermount3): Super+U → restore opens a backup with it
+fuse3                           restic mount's helper (fusermount3): fedokawaii → backups → restore opens a backup with it
 libdnf5-plugin-actions          dnf's snapshot hook
 grub-btrfs                      the snapshots in the boot menu
 podman                          Prowlarr's container
@@ -205,7 +205,7 @@ kawa-browser                    the browser's starter: Super+B, links, the web a
 kawa-calendar                   a menu: the bar's date (Super+C)
 kawa-cell                       a part of the windows' pictures
 kawa-clipfiles                  files on the clipboard: yazi's Ctrl+C / Ctrl+V
-kawa-config                     a menu: Super+Shift+U, "change the desktop" in Super+U
+kawa-config                     a menu: Super+Shift+U, "change the desktop" in fedokawaii
 kawa-cooler-test                a test run by hand in a terminal: which command darkens the cooler's display
 kawa-crashnote                  at login: says when the desktop crashed (autostart.sh)
 kawa-display                    the outputs' modes, at login
@@ -213,10 +213,10 @@ kawa-downloads                  a menu: the bar's download mark
 kawa-drives                     a menu: the bar's drives, the drive's notice
 kawa-dwlstatus                  the bar's status
 kawa-foryou                     what only you can do: a notice at login and Super+U's first row
-kawa-glass                      a switch: Super+U → transparency
+kawa-glass                      a switch: Super+Shift+U → transparency
 kawa-help                       a menu: Super+/
 kawa-hush                       notices held back while sharing or while the play world is in front
-kawa-inventory                  a table in a terminal: every app, its version, where it came from (Super+U)
+kawa-inventory                  a table in a terminal: every app, its version, where it came from (fedokawaii inventory)
 kawa-idle                       what happens while you are away
 kawa-lock                       the lock: Super+Escape
 kawa-mem                        the bar's memory
@@ -243,8 +243,8 @@ kawa-tag                        the bar's workspaces
 kawa-term                       the terminal windows' opener
 kawa-theme                      dark ⇄ light: quick settings' theme
 kawa-timer                      a menu: the bar's time
-kawa-carry                      your own things across a wipe: Super+U → backups
-kawa-stick                      the installer on a USB stick: Super+U → backups
+kawa-carry                      your own things across a wipe: fedokawaii → backups
+kawa-stick                      the installer on a USB stick: fedokawaii → backups
 kawa-tidy                       the home kept clean: its timer runs it
 kawa-warm                       the warm windows (notes, clipboard, system): their keys, in dwl
 kawa-wash                       the theme switch's and a new wallpaper's transition: dwl draws it

@@ -357,7 +357,7 @@ def icons(path=ICONS_SH):
 
 
 def glass():
-    """The terminal's ground's alpha (kawa-glass: Super+U → transparency), which the panels
+    """The terminal's ground's alpha (kawa-glass: Super+Shift+U → transparency), which the panels
     take too — on as it is made (0.99), a file without an alpha line: opaque."""
     try:
         with open(GLASS, encoding="utf-8") as f:

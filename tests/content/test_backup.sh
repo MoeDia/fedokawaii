@@ -70,7 +70,7 @@ case_ "a toolkit fedokawaii.conf from before the backup settings: none yet, no e
 setup; sed -i '/^BACKUP_/d' "$KAWA_TOOLKIT/fedokawaii.conf"; eq "$(kawa-backup status 2>&1)" "not set up"
 case_ "a value against its rule (the file edited by hand, as root): said with its rule and where to put it right — never run"
 setup; toolkit 'BACKUP_TARGET=$(touch '"$TMP"'/ran)'
-out=$(kawa-backup where 2>&1); eq "$?" 1; has "$out" "fedokawaii.conf: BACKUP_TARGET must be a drive's name"; has "$out" "Super+U → settings"
+out=$(kawa-backup where 2>&1); eq "$?" 1; has "$out" "fedokawaii.conf: BACKUP_TARGET must be a drive's name"; has "$out" "fedokawaii settings"
 eq "$(kawa-backup target)" "" "no drive is taken for the backup drive"
 rc 1 kawa-backup; has "$(notice)" "fedokawaii.conf: BACKUP_TARGET must be"
 [[ ! -e $TMP/ran ]] && _ok || _no "a value in fedokawaii.conf was run"
@@ -145,7 +145,7 @@ case_ "root's password refused: not saved, said, no backup"
 setup; toolkit BACKUP_TARGET=""; stub fzf 'head -n1'; stub sudo 'exit 1'
 out=$(tty_run 100 kawa-backup 2>&1); eq "$?" 1; has "$out" "sudo refused"; has "$out" "not saved"
 eq "$(kawa-backup target)" ""
-case_ "Super+U's job window: exit 4 reads as nothing done, not as an error"
+case_ "the control's job window: exit 4 reads as nothing done, not as an error"
 setup unplugged; toolkit BACKUP_TARGET=""
 out=$(tty_run 100 bash "$REPO/configs/setup/fedokawaii" --job-run backup 2>&1 </dev/null)
 has "$out" "nothing done"; lacks "$out" "ended with an error"
@@ -238,7 +238,7 @@ has "$(kawa-backup list)" "2 snapshots"
 case_ "downloads wanted as well: its line deleted from the exclude list, and the next backup has it"
 sed -i '\|/downloads$|d' "$HOME/.config/fedokawaii/backup-exclude"
 rc 0 kawa-backup; has "$("${R[@]}" ls latest 2>/dev/null)" "$HOME/downloads/keep me.pdf"
-case_ "times (Super+U → restore's list): every backup, newest first — its id, its time as restic has it, the home it holds"
+case_ "times (restore's list): every backup, newest first — its id, its time as restic has it, the home it holds"
 out=$(kawa-backup times 2>&1); eq "$?" 0 "$out"; eq "$(grep -c . <<<"$out")" 3 "three backups: $out"
 IFS=$'\t' read -r tid ttime tpath <<<"$(sed -n 1p <<<"$out")"
 [[ $tid =~ ^[0-9a-f]{8}$ && $ttime =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T ]] && _ok || _no "the first line: $out"; eq "$tpath" "$HOME"
@@ -249,7 +249,7 @@ if [[ -c /dev/fuse ]] && command -v fusermount3 >/dev/null; then
   m=$W/mnt; mkdir -p "$m"; kawa-backup mount "$m" 2>"$W/mount.err" & mp=$!
   for _ in $(seq 1 300); do [[ -d $m/ids/$id ]] && break; sleep 0.1; done
   eq "$(cat "$m/ids/$id$HOME/notes/report.ods" 2>/dev/null)" three "a file of the first backup, read inside it"
-  out=$(kawa-backup 2>&1); eq "$?" 1 "a backup while one is open for a restore"; has "$out" "the backup is open for a restore (Super+U → restore) — close that window first"
+  out=$(kawa-backup 2>&1); eq "$?" 1 "a backup while one is open for a restore"; has "$out" "the backup is open for a restore (fedokawaii → backups → restore) — close that window first"
   { echo x >"$m/ids/$id$HOME/notes/new.txt"; } 2>/dev/null && _no "written into a backup" || _ok
   fusermount3 -u "$m"; wait "$mp"; eq "$?" 0 "restic ends with the unmount: $(cat "$W/mount.err")"
   mountpoint -q "$m" && _no "still mounted" || _ok

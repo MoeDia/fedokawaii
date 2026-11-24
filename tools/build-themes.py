@@ -1276,7 +1276,7 @@ return {{
         group = solid,
         callback = function() ground(100) end,
       }})
-      -- Leaving or suspended: the see-through you chose (Super+U → transparency, kawa-glass's file;
+      -- Leaving or suspended: the see-through you chose (Super+Shift+U → transparency, kawa-glass's file;
       -- foot's own reset would bring the one it started with)
       vim.api.nvim_create_autocmd({{ "VimLeavePre", "VimSuspend" }}, {{
         group = solid,

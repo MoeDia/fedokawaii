@@ -9,7 +9,7 @@
 #                                    KAWA_TOOLKIT (the toolkit the helpers read settings from) is
 #                                    $TMP/toolkit — absent until a test makes it (toolkit, below)
 #   toolkit [KEY=VALUE…]             $TMP/toolkit: fedokawaii.conf (those settings changed, as
-#                                    Super+U → settings saves them) and lib/common.sh
+#                                    fedokawaii settings saves them) and lib/common.sh
 #   config REL…                      configs/home/REL (a file or a folder) into the home, rendered
 #                                    as theme.sh does (@HOME@, @UID@, fedokawaii.conf's values)
 #   stub NAME [BODY]                 a stand-in: logs "NAME args" to $CALLS, then runs BODY (sh);

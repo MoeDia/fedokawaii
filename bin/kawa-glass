@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kawa-glass — the terminal's see-through ground: the wallpaper shows a little through every
 # foot window (alpha 0.99: the text stays as it is, only the ground lets light through; no
-# blur — dwl has none, and none is drawn). Super+U → transparency turns it on or off.
+# blur — dwl has none, and none is drawn). Super+Shift+U → transparency turns it on or off.
 #
 #   kawa-glass            on or off, as it is now
 #   kawa-glass on|off     set it: saved, and every open terminal follows at once
@@ -30,7 +30,7 @@ alpha() {   # → the saved alpha (none saved: on, as ensure makes it; a file wi
 save() {    # save ALPHA — written whole, then moved into place (foot never reads half a file)
   mkdir -p "${F%/*}" || return 1
   printf '%s\n' "# ~/.local/state/fedokawaii/foot-glass.ini — the terminal's see-through ground (kawa-glass;" \
-    "# Super+U → transparency). 1 is opaque. Read by foot.ini's last include." \
+    "# Super+Shift+U → transparency). 1 is opaque. Read by foot.ini's last include." \
     "[colors-dark]" "alpha=$1" "[colors-light]" "alpha=$1" >"$F.$$" && mv -f "$F.$$" "$F"
 }
 # solid PID — neovim, the editor, is on this program's terminal now: its ground stays solid, and it

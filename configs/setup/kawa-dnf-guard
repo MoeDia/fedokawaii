@@ -138,6 +138,6 @@ fi
 ((${#problems[@]})) || exit 0
 msg="fedokawaii stopped this transaction — nothing was changed:"
 for l in "${problems[@]}"; do msg+=$'\n'"  · $l"; done
-msg+=$'\n'"Update fedokawaii first (Super+U → update fedokawaii), or leave those packages out for now"
+msg+=$'\n'"Update fedokawaii first (Super+Shift+U → update fedokawaii), or leave those packages out for now"
 msg+=$'\n'"(dnf upgrade --exclude=NAME). Why: handbook, \"Updates that cannot break the desktop\"."
 stop "$msg"

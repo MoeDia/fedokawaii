@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # /usr/local/bin/fedokawaii — the system's own control: how it stands, and all its upkeep.
 #
-#   fedokawaii             the menu (Super+U opens it in a window of its own, and a job
-#                          started there — an update, a backup — in a window that stays open
-#                          until it ends; on a text console, or with no working fzf, a plain
-#                          numbered menu)
+#   fedokawaii             the control, in this terminal: five tabs of entries (on a text
+#                          console, or with no working fzf, a plain numbered menu). Super+U's
+#                          short menu (kawa-system) opens two of its jobs, update and the
+#                          snapshots, each in a window that stays open until it ends
 #   fedokawaii status      how it stands, as text — instant, from what is known
 #   fedokawaii update      the season's update: packages, the desktop's own tools, checks
 #   fedokawaii pull        fedokawaii itself from GitHub: your clone (~/dojo/fedokawaii)
@@ -98,7 +98,7 @@ load_conf() {
 }
 save_conf() {
   mkdir -p "${CONF%/*}" && printf '%s\n' \
-    "# ~/.config/fedokawaii/upkeep.conf — the update season (fedokawaii remind; Super+U → reminders)" \
+    "# ~/.config/fedokawaii/upkeep.conf — the update season (fedokawaii remind)" \
     "EVERY=$EVERY     # days between updates: a reminder once they have passed (7–365)" \
     "WAIT=$WAIT       # days a new Fedora release settles before the move to it is offered (0–180)" \
     "REMIND=$REMIND   # yes | no" >"$CONF.$$" && mv -f "$CONF.$$" "$CONF"
@@ -579,7 +579,7 @@ adopt() {
     rm -rf --one-file-system -- "$COPY" || return 1
   fi
   mkdir -p -- "${COPY%/*}" && mv -T -- "$d" "$COPY" || return 1
-  echo "  ${d/#$HOME/\~} moved to ${COPY/#$HOME/\~}: the one clone — fedokawaii pull (Super+U → update fedokawaii) updates it from GitHub"
+  echo "  ${d/#$HOME/\~} moved to ${COPY/#$HOME/\~}: the one clone — fedokawaii pull (Super+Shift+U → update fedokawaii) updates it from GitHub"
   origin_public "$COPY"
   return 0
 }
@@ -624,9 +624,9 @@ told_move() {   # the outcome of a move to a new Fedora, told once (at the first
   told=$(cat "$CACHE/move-told" 2>/dev/null)
   [[ $told == "$t" ]] && return 0
   case $res in
-    failed) notify-send -a desktop -u critical -- "${ICON_RESTART:-·}  upkeep" "the move to Fedora $to did not complete — Fedora $from is as it was (Super+U → update tells why)" ;;
+    failed) notify-send -a desktop -u critical -- "${ICON_RESTART:-·}  upkeep" "the move to Fedora $to did not complete — Fedora $from is as it was (fedokawaii log tells why)" ;;
     ok)     notify-send -a desktop -- "${ICON_RESTART:-·}  upkeep" "Fedora $to is in place — the move finished" ;;
-    *)      notify-send -a desktop -- "${ICON_RESTART:-·}  upkeep" "Fedora $to is in place — some parts need a look: Super+U → status" ;;
+    *)      notify-send -a desktop -- "${ICON_RESTART:-·}  upkeep" "Fedora $to is in place — some parts need a look: fedokawaii status" ;;
   esac 2>/dev/null && { mkdir -p "$CACHE"; printf '%s\n' "$t" >"$CACHE/move-told"; }
   return 0
 }
@@ -1297,7 +1297,7 @@ as_it_was() {   # as_it_was "HH:MM DAY" → the dialog's heading: "as it was at 
 }
 need_files() {   # files.sh (restored_dir, restore_into): the theme's — said when it is missing
   declare -F restore_into >/dev/null && return 0
-  echo "  ~/.config/fedokawaii/files.sh is missing — Super+U → the theme, anew puts it back" >&2; return 1
+  echo "  ~/.config/fedokawaii/files.sh is missing — fedokawaii theme puts it back" >&2; return 1
 }
 file_back() {   # a file or a folder of yours as it was in one of /home's snapshots (snapper's
   # hourly and daily ones), copied into ~/Restored/ — never over what is there now. As you, no

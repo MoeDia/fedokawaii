@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# kawa-config — Super+Shift+U (or "change the desktop" in the Super+U menu): change the desktop itself,
+# kawa-config — Super+Shift+U (or "change the desktop" in fedokawaii): change the desktop itself,
 # part by part. Each part opens the file behind it in neovim — in your working copy
 # (~/dojo/fedokawaii, made from the toolkit on first use), never in the toolkit — and when
 # the editor closes, applies it if you say so. Also: the files that are yours alone (the

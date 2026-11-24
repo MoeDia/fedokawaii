@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""kawa-typing — touch typing in the terminal (Super+U, learning → typing). kawa-typing --help says how; the program is
+"""kawa-typing — touch typing in the terminal (Super+U → typing). kawa-typing --help says how; the program is
 ~/.local/lib/fedokawaii/kawatype."""
 import os
 import sys

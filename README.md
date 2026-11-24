@@ -22,18 +22,18 @@ Intel graphics. If one is missing, one screen says so.
 
 ## Update
 
-Nothing updates by itself. **Super+U** shows when the last update was and when the next is due
-(every 90 days); **Update** there does everything in one go, after taking a snapshot.
+Nothing updates by itself: a notice says when the next update is due (every 90 days). **Super+U → update**
+does everything in one go, tried in a copy of the system first, after taking a snapshot.
 
 ## Undo
 
-**Super+U → snapshots**: pick the line from before the change, type `yes`, restart. If the
+**Super+U → undo last update**: pick the line from before the change, type `yes`, restart. If the
 desktop does not start, the same list is in the boot menu under **snapshots: the system as it
 was**. Your home is never touched by it.
 
 ## Learn
 
-**Super+U → Learning** holds the daily lessons: chess, typing, the Learn book and coding.
+**Super+U → learn** holds the daily lessons, the system's and coding's; chess and typing are rows beside it.
 
 Everything else is in the handbook (`docs/fedokawaii-guide.md`) and, for the code,
 `tools/README-tools.md`.

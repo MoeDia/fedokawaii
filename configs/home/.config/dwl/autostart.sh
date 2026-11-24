@@ -127,7 +127,7 @@ if grep -qw 'systemd.volatile=overlay' /proc/cmdline; then
   # (/home its own mount: a snapshot made after the disk's new layout — his files are today's)
   if mountpoint -q /home; then t="the system as it was, your files as they are — nothing done to the system is kept"
   else t="the system and your files as they were — nothing done here is kept"; fi
-  notify-send -a desktop -u critical -- "$ICON_CAMERA  a snapshot" "$t. Super+U → snapshots to restore it" 2>/dev/null &
+  notify-send -a desktop -u critical -- "$ICON_CAMERA  a snapshot" "$t. Super+U → undo last update to restore it" 2>/dev/null &
 fi
 # nmtui (quick settings → network) and other newt dialogs in the terminal's own 16 colours,
 # so they follow the theme like everything in foot; every terminal inherits it from here

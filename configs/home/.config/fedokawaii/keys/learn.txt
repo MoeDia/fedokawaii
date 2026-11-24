@@ -1,4 +1,4 @@
-# the lessons (Super+U → learning → lessons): one of the system and one of programming a day
+# the lessons (Super+U → learn): one of the system and one of programming a day
 # source: bin/kawa-learn (key_day, key_page)
 ── lessons: the day ───────────────────────────────────────────────
 ↑ / ↓ / Tab             the other of the pair

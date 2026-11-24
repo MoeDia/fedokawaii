@@ -12,7 +12,7 @@
 #            folder takes it into that folder · Enter on another file replaces that one,
 #            after a question; cancelling removes the file made for saving again. Where a
 #            file of that name is there already, it is "name (1).ext" (as in Firefox)
-#   back     (Super+U → a file, back: inside only) your files as a snapshot holds them —
+#   back     (fedokawaii → snapshots → a file, back: inside only) your files as a snapshot holds them —
 #            Enter takes the file under the cursor (or every one Space marked, files and
 #            folders) · Enter on a folder goes into it · q takes the folder you are in
 #   Esc      first undoes what yazi's Esc undoes (marks, a filter, a search), then cancels —

@@ -161,7 +161,7 @@ back armed; mkdir -p "$U/move-red-46" "$U/last-upgrade" "$U/probation"; rm -f "$
 called "kawa-snap\] restore $n"; called 'systemctl\] reboot'; has "$(foryou)" "the move to Fedora 46 was undone"; [[ ! -e $U/move ]] && _ok || _no "the record stays: every start would run it again"
 case_ "the snapshot cannot be put back: never a loop — the record gone, the way back said, no restart; no trial left on what stays: no watchdog, no trial arguments"
 back armed; printf '#!/bin/sh\nexit 1\n' >"$W/usr/local/sbin/kawa-snap"; rm -f "$W/home/fkuser/.foryou"; reset_calls; tk --after-upgrade
-not_called 'systemctl\] reboot'; [[ ! -e $U/move && ! -e $unit ]] && _ok || _no "it would run again"; has "$(foryou)" "could not be put back by itself: Super+U → snapshots"
+not_called 'systemctl\] reboot'; [[ ! -e $U/move && ! -e $unit ]] && _ok || _no "it would run again"; has "$(foryou)" "could not be put back by itself: Super+U → undo last update"
 lacks "$(cat "$W/etc/kernel/cmdline")" "rd.shell=0"; [[ ! -e $W/etc/systemd/system.conf.d/90-fedokawaii-probation.conf ]] && _ok || _no "the watchdog stays armed"
 called 'grubby\] --update-kernel=ALL --remove-args=rd.shell=0'
 case_ "a restart cut between the restore and its record: back on 45, no unit: the next start says so, once"

@@ -280,9 +280,9 @@ do_after_dnf() {
   record last-after-dnf "$(date +%s) $result"
   case $result in
     ok)      s="dnf changed $n package(s) — the desktop checked: it starts, everything in place" ;;
-    checks)  s="dnf changed $n package(s) — verify finds something: Super+U → repair" ;;
+    checks)  s="dnf changed $n package(s) — verify finds something: fedokawaii repair" ;;
     *)       printf -v s '%s · ' "${UPDATE_STEPS_FAILED[@]}"
-             s="dnf changed $n package(s) — not right yet: ${s% · }. Super+U → repair (or the snapshot before it: fedokawaii snapshots)" ;;
+             s="dnf changed $n package(s) — not right yet: ${s% · }. fedokawaii repair (or the snapshot before it: Super+U → undo last update)" ;;
   esac
   log "$s"
   if [[ -S /run/user/$TARGET_UID/bus ]]; then

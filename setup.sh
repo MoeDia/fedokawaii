@@ -2258,7 +2258,7 @@ snapper_limits() {
   done
   # a snapperd already up keeps the configs it read at its start: "Unknown config" for a new one
   run systemctl try-restart snapperd.service || log "snapperd could not be restarted — sudo systemctl status snapperd says why; repair tries again"
-  # your files' snapshots readable by you (Super+U → a file, back browses them as you, no
+  # your files' snapshots readable by you (fedokawaii → snapshots → a file, back browses them as you, no
   # password): /home/.snapshots, 0750 root's as snapper makes it, given your group — read and
   # gone through, never written (the snapshots are read-only); never snapper's ALLOW_USERS,
   # which would let anything running as you delete them too
@@ -2266,7 +2266,7 @@ snapper_limits() {
   # still run: snap_hooks, the layout, the guard)
   if snapper_has home && [[ -d /home/.snapshots ]]; then
     run chgrp "$(id -gn "$TARGET_USER")" /home/.snapshots && run chmod 0750 /home/.snapshots \
-      || log "your files' snapshots could not be given your group (/home/.snapshots) — Super+U → a file, back cannot read them; verify names it, repair tries again"
+      || log "your files' snapshots could not be given your group (/home/.snapshots) — fedokawaii → snapshots → a file, back cannot read them; verify names it, repair tries again"
   fi
   return 0
 }

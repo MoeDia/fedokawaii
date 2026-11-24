@@ -351,8 +351,9 @@ run "SEC-04 world-writable files in your home"; eq "$RC" 0 "$OUT"
 touch "$HOME/open"; chmod 666 "$HOME/open"
 run "SEC-04 world-writable files in your home"; eq "$RC" 1; rm -f "$HOME/open"
 
-case_ "KEY-11 and FONT-02: the rows follow the desktop (the warm system window; Sumi Term the alias of JetBrainsMono Nerd Font)"
-has "$(row "KEY-11 Super+U is the system menu")" 'warm'
+case_ "KEY-11 and FONT-02: the rows follow the desktop (Super+U spawns kawa-system, as src/dwl/config.h; Sumi Term the alias of JetBrainsMono Nerd Font)"
+r=$(row "KEY-11 Super+U is the system menu"); r=${r#*grep -q \'}; r=${r%%\'*}
+grep -q "$r" "$REPO/src/dwl/config.h" && _ok || _no "KEY-11's pattern is not in src/dwl/config.h: $r"
 has "$(row "FONT-02 the dot faces are crisp")" 'JetBrainsMono Nerd Font'
 
 case_ "FETCH-01: the shell asked on a terminal of its own (python's pty: no util-linux-script on a Server install) — never stopped, never without a terminal"

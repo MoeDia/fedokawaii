@@ -9,7 +9,7 @@
 #   front_world         $R/toolkit/fedokawaii.sh is the real front (fedokawaii.sh), with
 #                       stand-ins for setup.sh, theme.sh, check.sh and verify.sh
 #   rec NAME LINE       one of root's records
-#   setting KEY VALUE   one setting of the toolkit's fedokawaii.conf, as Super+U → settings saves it
+#   setting KEY VALUE   one setting of the toolkit's fedokawaii.conf, as fedokawaii settings saves it
 #   ago_s DAYS          the epoch DAYS days ago
 #   tty_free CMD…       CMD with no terminal of its own (pause reads /dev/tty: never waits)
 #   on_tty KEYS CMD…    CMD on a terminal of its own (script), KEYS typed into it

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/session/test_glass.sh — kawa-glass, the terminal's see-through ground (Super+U →
+# tests/session/test_glass.sh — kawa-glass, the terminal's see-through ground (Super+Shift+U →
 # transparency): the setting saved where foot.ini's last include reads it, every open
 # terminal told at once (OSC 11 with an alpha on each pseudo-terminal foot has a program on),
 # a new shell told as it starts, and the parts that carry it (foot.ini, theme.sh, kawa-theme,
@@ -73,7 +73,7 @@ case_ "foot.ini's last include is the saved file (after both palettes: its alpha
 f=$REPO/configs/home/.config/foot/foot.ini
 eq "$(tail -n 1 "$f")" "include=~/$G"
 (( $(grep -n '^include=~/\.local/state' "$f" | cut -d: -f1) > $(grep -n '^\[colors-light\]' "$f" | cut -d: -f1) )) && _ok || _no "the include comes before a palette"
-case_ "theme.sh makes the file once (on, 0.99) and never writes it again; kawa-theme tells the windows after a switch; Super+U has the switch"
+case_ "theme.sh makes the file once (on, 0.99) and never writes it again; kawa-theme tells the windows after a switch; Super+Shift+U has the switch"
 grep -q '\[\[ -f \$GLASS \]\] || uinstall 0644' "$REPO/theme.sh" && _ok || _no "theme.sh"
 grep -q 'kawa-glass apply' "$REPO/bin/kawa-theme" && _ok || _no "kawa-theme"
 grep -q 'glass)     kawa-glass toggle' "$REPO/bin/kawa-config" && _ok || _no "kawa-config"

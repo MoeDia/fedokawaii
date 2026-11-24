@@ -3,7 +3,7 @@
 #  fedokawaii.sh — the one entry point.
 #
 #    sudo bash fedokawaii.sh             menu (for the install; once it is done, the system's
-#                                        own control is `fedokawaii` — Super+U)
+#                                        own control is `fedokawaii`; Super+U its short menu)
 #    sudo bash fedokawaii.sh ACTION      run one action directly:
 #
 #      check    is this machine ready? (read-only)

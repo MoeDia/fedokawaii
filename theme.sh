@@ -1025,10 +1025,10 @@ elif [[ $(stat -c %a "$SECRETS") != 600 ]]; then
   U chmod 600 "$SECRETS"; CHANGED+=("$SECRETS (made private again: chmod 600)")
 fi
 # the terminal's see-through ground (foot.ini's last include): made once, on — then the
-# setting is yours (Super+U → transparency, kawa-glass), never written here again
+# setting is yours (Super+Shift+U → transparency, kawa-glass), never written here again
 GLASS=$STATE/foot-glass.ini
 [[ -f $GLASS ]] || uinstall 0644 <(printf '%s\n' "# ~/.local/state/fedokawaii/foot-glass.ini — the terminal's see-through ground (kawa-glass;" \
-  "# Super+U → transparency). 1 is opaque. Read by foot.ini's last include." \
+  "# Super+Shift+U → transparency). 1 is opaque. Read by foot.ini's last include." \
   "[colors-dark]" "alpha=0.99" "[colors-light]" "alpha=0.99") "$GLASS"
 # (~/dojo: where your projects go — and where Agents, herdr, opens: its launcher entry
 # starts there, and a window cannot start in a folder that is not)

@@ -147,7 +147,7 @@ up_rpmdb() {
     if ((now > 0 && now * 10 >= was * 9)); then rm -rf -- "$b"; ok "rpm's database rebuilt: $now packages"; return 0; fi
   fi
   rm -rf -- "$d"; mv -T -- "$b" "$d"
-  die "rpm's database is damaged and could not be rebuilt — nothing changed: Super+U → snapshots → the last one (your files stay)"
+  die "rpm's database is damaged and could not be rebuilt — nothing changed: Super+U → undo last update → the last one (your files stay)"
 }
 up_leftovers() {   # what a run cut before its end left (a power cut: no exit trap ran) — its copy
                    # of the system, dropped; its pinned snapshot, if no probation took it over
@@ -525,7 +525,7 @@ u_report() {   # u_report — the outcome: UPD/report (the pane), the log beside
     current)  line="up to date${held:+ · held: $held}" ;;
     held)     line="held: $held — the rest was up to date" ;;
     restored) line="the update broke something: the system before it comes back at the next start${held:+ — held: $held}" ;;
-    offered)  line="the update broke something: snapshot $(cat "$UPD/snap") is the system before it (Super+U → snapshots)${held:+ — held: $held}" ;;
+    offered)  line="the update broke something: snapshot $(cat "$UPD/snap") is the system before it (Super+U → undo last update)${held:+ — held: $held}" ;;
     *)        why=$(tail -c +"$((RUN_LOG_FROM + 1))" "$LOG_FILE" 2>/dev/null | grep '✘' | tail -n1 | sed 's/\x1b\[[0-9;]*m//g; s/^.*✘ *//') || why=""   # (this run's own)
               line="stopped ($(up_was | sed 's/^end$/start/')): ${why:-no reason could be written (a full disk?)}" ;;
   esac
@@ -581,7 +581,7 @@ up_boot() {
     up_phase steps
     up_tell "the last update was cut off after its packages went in" "press update (Super+U) to finish it"
   elif [[ -e $UPD/restored-once || -z $n ]] || ! mountpoint -q /home; then
-    up_tell "the last update was cut off half-way" "snapshot ${n:-?} is the system before it: Super+U → snapshots → ${n:-?}$(mountpoint -q /home || echo ' (your home goes back too, until /home is split)')"
+    up_tell "the last update was cut off half-way" "snapshot ${n:-?} is the system before it: Super+U → undo last update → ${n:-?}$(mountpoint -q /home || echo ' (your home goes back too, until /home is split)')"
   else
     date +%s | write_file "$UPD/restored-once" 0644
     echo "the last update was cut off half-way" >"$UPD/why"
@@ -590,7 +590,7 @@ up_boot() {
       UP_END=restored; u_report
       up_tell "the last update was cut off half-way" "the system before it (snapshot $n) was put back — press update again when you like"
       up_restart
-    else up_tell "the last update was cut off half-way" "snapshot $n is the system before it, and could not be put back by itself: Super+U → snapshots → $n"; fi
+    else up_tell "the last update was cut off half-way" "snapshot $n is the system before it, and could not be put back by itself: Super+U → undo last update → $n"; fi
   fi
 }
 up_tell() { as_user kawa-foryou add update-cut "$1" "$2" 2>/dev/null || log "$1 — $2"; }   # (a notice at login, kept until clicked)

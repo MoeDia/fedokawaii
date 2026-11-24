@@ -34,7 +34,7 @@ def main(argv):
         print(__doc__.strip())
         return 0
     if not os.path.isfile(os.path.join(LIB, "common.py")):
-        print(f"kawa-torrents: nothing at {LIB}: run the theme step (Super+U → the theme, anew)", file=sys.stderr)
+        print(f"kawa-torrents: nothing at {LIB}: run the theme step (fedokawaii theme)", file=sys.stderr)
         return 1
     if cmd == "engine" and len(argv) == 2:
         import engine

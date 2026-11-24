@@ -134,7 +134,7 @@ case_ "save: never answers a folder or a missing file (the portal would hang the
 setup; does "choose gamma dir" "choose gamma dir" "choose report.pdf"; out=$(portal save "$P" report.pdf)
 lacks "$out" error; lacks "$out" "directory"
 
-# ── back: Super+U → a file, back (inside its window: kawa-pick --inside back DIR WORK) ──
+# ── back: fedokawaii → snapshots → a file, back (inside its window: kawa-pick --inside back DIR WORK) ──
 back() { mkdir -p "$TMP/work"; rm -f "$TMP/work/answer"; kawa-pick --inside back "$P" "$TMP/work"; cat "$TMP/work/answer" 2>/dev/null; }
 case_ "back: Enter on a file takes it; marked ones — files and folders — all, in order"
 setup; does "choose alpha.txt"; eq "$(back)" "$P/alpha.txt"; called "^yazi back $P$"

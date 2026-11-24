@@ -58,7 +58,7 @@ __kawa_osc7() {                      # a URI escapes bytes: walk the path byte b
   printf '\e]7;file://%s%s\e\\' "$HOSTNAME" "$out"
 }
 
-# the see-through ground as saved now (kawa-glass, Super+U → transparency): the terminal
+# the see-through ground as saved now (kawa-glass, Super+Shift+U → transparency): the terminal
 # server read it as it started, so a window opened after a change shows it too — told once,
 # as the shell starts (two small files read, no process)
 __kawa_glass() {

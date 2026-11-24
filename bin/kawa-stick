@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# kawa-stick — the installer on a USB stick, for the day this PC is installed fresh (Super+U → backups).
+# kawa-stick — the installer on a USB stick, for the day this PC is installed fresh (fedokawaii → backups).
 #
 #   kawa-stick [ISO]   the ISO given, or the newest fedokawaii-*.iso in ~/downloads, or the newest
 #                      release's from GitHub (fetched there); its sum checked; the USB drives big enough

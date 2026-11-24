@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # kawa-inventory — every app the manifest installs, its version, where it comes from and what
-# updates it: one table, read live (Super+U → system → inventory). Generated from lib/manifest.sh,
+# updates it: one table, read live (fedokawaii inventory). Generated from lib/manifest.sh,
 # lib/upstream.sh and lib/asobi.sh, never a list of its own; versions from rpm and the pins.
 #   kawa-inventory         the table, aligned
 #   kawa-inventory --tsv   NAME<TAB>VERSION<TAB>FROM<TAB>UPDATED BY
 #   kawa-inventory modified   every program we changed or wrote: its patch or source, what it does
-#   kawa-inventory menus      every menu of our own: its script, what it opens (Super+U → system)
+#   kawa-inventory menus      every menu of our own: its script, what it opens
 set -u
 TK=${KAWA_TOOLKIT:-/usr/local/lib/fedokawaii}
 STATE_DIR=${STATE_DIR:-/var/lib/fedokawaii}

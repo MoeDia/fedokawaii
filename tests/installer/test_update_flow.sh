@@ -122,7 +122,7 @@ case_ "red on the running system (the desktop does not start): the set held, the
 back built; reset_calls; pending "mesa 26.0-1.fc46 26.1-1.fc46"
 fkh replay-breaks-dwl      # (dwl starts in the copy — the stand-in's checks — but not on the system after the replay)
 up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
-eq "$(report)" offered; has "$(sed -n 2p "$U/report")" "Super+U → snapshots"
+eq "$(report)" offered; has "$(sed -n 2p "$U/report")" "Super+U → undo last update"
 has "$(cat "$U/report")" "the desktop does not start"
 grep -q '^mesa 26.1-1.fc46 ' "$U/holds" && _ok || _no "the set not held"
 not_called 'kawa-snap\] restore'
@@ -277,7 +277,7 @@ resume; eq "$RC" 0 "$OUT"; called 'kawa-snap\] restore 7$'; called 'systemctl\] 
 has "$(foryou)" "the system before it (snapshot 7) was put back"
 case_ "…a start after that, still not whole: never again by itself — said, with the way back"
 reset_calls; printf 'replay 1\n' >"$U/phase"; resume; eq "$RC" 0; not_called 'kawa-snap\] restore'; not_called 'systemctl\] reboot'
-has "$(foryou)" "snapshot 7 is the system before it: Super+U → snapshots → 7"
+has "$(foryou)" "snapshot 7 is the system before it: Super+U → undo last update → 7"
 case_ "a start after a run cut before its transaction began (no replay row in dnf's history newer than its mark — another transaction between counts for nothing): nothing to undo — the phase ended, said at login; no restore, no restart"
 back built; reset_calls; cut_run; fkh mounts /run/fedokawaii/top /home; fkh history $'5\t/usr/bin/dnf -y -C replay /var/lib/fedokawaii/update/tx' $'6\t/usr/bin/dnf -y remove kernel-core-7.2.10'; echo 5 >"$U/hist"
 resume; eq "$RC" 0 "$OUT"; eq "$(cut -d' ' -f1 "$U/phase")" end; not_called 'kawa-snap\] restore'; not_called 'systemctl\] reboot'
