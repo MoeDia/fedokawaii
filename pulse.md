@@ -1,6 +1,6 @@
-week 20 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 00:39, its last action: Wed 25 Nov 00:38 sleep held (r29-nosleep started)
+week 20 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 00:44, its last action: Wed 25 Nov 00:43 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 00:40): 31 plan rows open: lane A 5 (i04 i10 v01 x01 lsw); lane C 26 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d bt1 mk1). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 21:00. Nitpicks (S207.1: nothing ships while one is open): 608 open, 4 settled in the last hour, 10.5/h over 6 h: finished Fri 27 Nov 10:00.
+ROWS LEFT (Wed 25 Nov 00:45): 31 plan rows open: lane A 5 (i04 i10 v01 x01 lsw); lane C 26 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d bt1 mk1). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 21:00. Nitpicks (S207.1: nothing ships while one is open): 608 open, 4 settled in the last hour, 10.5/h over 6 h: finished Fri 27 Nov 10:00.
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -266,7 +266,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 00:40 Dubai
+# Round 29 pulse, Wed 25 Nov 00:45 Dubai
 
 Plan: 181 done, 2 now, 1 running, 28 todo, 12 wait
 
@@ -484,6 +484,7 @@ Plan: 181 done, 2 now, 1 running, 28 todo, 12 wait
 ## Last commits
 
 ```
+4a9604c5 Wed 00:41 r29 C: ta1 (O104 O105 O111): ten days alone: lane A's plan cells healed, r29-row and r29-commit hold them, disk, heat, sleep, pushes, the token, the daily line, his list; audit s59c s61e6d pass, seven routed to open rows; dry tests 141/0
 5b937107 Wed 00:39 r29 A: plan: fk3 waits for the final step (fresh repo after audit, B5, release); i10 now
 47c09f2b Wed 00:31 r29 C: B5, the re-judge: Super+R's count whole and on its heading's end (test_books 196/0); the pages looked at on the row
 cda5e0fb Wed 00:20 r29 C: B5, the re-judge: a critical notice says close, an empty drives or downloads list says none with no second icon; drives 128/0, downloads 68/0, panel 855/0, voice 13/0, generated 287/0, yazi 214/0 on today's build; plan and ledger
@@ -498,7 +499,6 @@ b7dc55f9 Tue 22:50 r29 C: O100: the pairing window reads: bluetui has no colours
 14551a1b Tue 22:47 r29 A: plan: x01 wait (needs his live session), v01 now; i10 finding 1 judged
 a9432b49 Tue 22:43 r29 C: lg1 (O92): the login is the lock: kawa-greet draws LOCK4's own pictures (typed frames 0 px from the lock's, both moods; its last picture 0 px from the frame before), LK-2 gone (45 files; the ISO's guard lives in build-iso-art.py), six login states in the sheets (0 px outside the palette); test_greeter 91/0 (13 red before), test_lock 194/0, generated 280/0, design_doc 74/0, report_rows 293/0, report 129/0, iso_tools 84/0, setup 242/0, upkeep still running; S79.0 S185.1j S87.6 settled (nitpicks 11/0)
 dbec1077 Tue 22:41 r29 A: O100/fg2: seven figure audit rows judged at 1:1 both themes beside their captions (s61e6b5, s61e6c6 pass; the rest annotated), fg2 done
-27499081 Tue 22:35 r29 A: O100: app-bluetui re-made on the fake BlueZ (headphones connected, neutral phone name, controller and headphones with batteries; the bus address passed to bluetui itself, footclient ignores the play's env: tools/figplays/bt-play.sh); looked at 1:1 both themes; selected row contrast stays lane C's (B5), s61e6b6 stays fail
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
