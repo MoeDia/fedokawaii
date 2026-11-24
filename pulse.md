@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 13:50): 36 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 31 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 cm1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 13:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, -4 settled in the last hour, 23.5/h over 6 h: finished Wed 25 Nov 17:00.
+ROWS LEFT (Tue 24 Nov 13:55): 36 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 31 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 cm1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 13:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, -4 settled in the last hour, 23.5/h over 6 h: finished Wed 25 Nov 17:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -222,7 +222,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 13:50 Dubai
+# Round 29 pulse, Tue 24 Nov 13:55 Dubai
 
 Plan: 177 done, 2 now, 1 running, 33 todo, 6 wait
 
