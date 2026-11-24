@@ -1,6 +1,6 @@
-week 19 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 23:39, its last action: Tue 24 Nov 23:39 lane A sitting ended its turn, next one started
+week 19 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 23:44, its last action: Tue 24 Nov 23:44 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Tue 24 Nov 23:40): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 17:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 6 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 13:00.
+ROWS LEFT (Tue 24 Nov 23:45): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 17:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 4 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 13:00.
 
 # For you, first
 
@@ -248,7 +248,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 23:40 Dubai
+# Round 29 pulse, Tue 24 Nov 23:45 Dubai
 
 Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 
@@ -465,6 +465,7 @@ Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 ## Last commits
 
 ```
+45526d46 Tue 23:43 r29 C: B5: chess board 33 px over and under, its course in sentences, timer as wide running as at rest, Super+W's preview centred in a hairline, four recorder pictures, no icon twice in Super+Shift+U, yazi's edge 2 px, typing centred; test_chess 18/0, term 39/0, timer 85/0, wallpaper 359/0, config 106/0, record 62/0, system 37/0, yazi 214/0 on today's build
 af6282aa Tue 23:20 r29 C: O103: the mixer and the pairing window are sheet states (palette 4 shots 0 outside, no blue), the kit makes theme.sh's links (wiremix was drawn in its stock colours, the figure too: re-made, caption teal), its pipewire has no sound card; test_unused 13/0, isolation 13/0, superseded 49/0
 af0ed813 Tue 23:14 r29 A: plan: v01 bar hover looked at headless, dark, clean
 45772144 Tue 23:04 r29 A: plan: fk2 wait (done on fk1m, suite counts at r04), v01 now
@@ -479,7 +480,6 @@ d1f0fe1d Tue 22:29 r29 C: O102: the lesson page's 22 audit fails pass (test_less
 4b004cad Tue 22:25 r29 A: O100: app-wiremix re-made with two streams at 80 % and 55 % (kit pipewire of its own, tools/figplays/wm-play.sh); caption says blue level bars, green peaks as drawn; looked at 1:1 both themes (stream order differs between the themes: the mixer's own)
 858fc364 Tue 22:21 r29 C: S212: why nothing ran from 13:19 (the Claude login on the PC had ended, not a limit) and how the run stays alive: docs/RUNBOOK-r29.md (the gate, the watch, the 85 % cap read from Claude Code itself, his screen and lights dark; dry tests 29, 26, 12, 10); the handover says it; lp4 now, the close's rows wait, Sonnet by default (S211), the login row lg1 (O92)
 1f918da5 Tue 22:16 r29 A: O100: fakebluez answers with the headphones connected and a neutral phone name; audit s61e6b6 back to fail
-ca0563b4 Tue 22:10 r29 A: v01: dark-theme 3-tile layout measured headless (margins and gaps 8); plan note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
