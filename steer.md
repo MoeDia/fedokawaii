@@ -2668,3 +2668,28 @@ Tue 24 Nov 22:30. Good work on S211 to S214: the cause found, the gate, the watc
    - r29-gate then treats an expired browser login as no stop while the token works.
    - If the line is not there, everything stays as built: one try every 30 minutes, and pulse.md's first line says so.
 2. **The overseer.** Its heartbeat in pulse.md still says 13:10. Make sure its next pass runs and writes the beat, and that the watch restarts it when the beat is over 90 minutes old (S209.4).
+
+## S216
+Owner, Tue 24 Nov 22:28: "make sure it never stops working the next 10 days, i am not here, this project should be finished, take all your precautions."
+
+Build these before the next row, each with a dry test, and list them in docs/RUNBOOK-r29.md, "Ten days alone":
+
+1. **No sleep, no reboot.**
+   - While he is away, nothing suspends the PC: logind's idle action, swayidle and the power key's sleep are held by an inhibitor for the round. His screen still goes dark by power only (S214).
+   - The run never reboots, powers off or logs out his session. Cold boots, the GRUB scene and suspend ×20 are done in the VM; on the PC they wait for his return.
+2. **Nothing gives up.** Every round unit has `StartLimitIntervalSec=0` and `Restart=always` (or a timer), so systemd never stops retrying. Lingering is on, so the units outlive his session. After any unexpected reboot, everything comes back by itself and pulse.md's first line says so.
+3. **The machine is kept safe while unattended.**
+   - Disk: the watchdog keeps at least 20 GB free by removing the round's own caches, old kits, ~/.local/share/r28 and proofs already committed, oldest first. It never touches his files, ~/media, his saves or snapshots he made.
+   - Memory: each heavy round job gets MemoryMax, and nothing runs that could OOM his session.
+   - Heat: heavy jobs (builds, ISO, soak, kits) are niced. They pause when the CPU passes 85 °C, or when the 5-minute load is above the core count, and resume below.
+   - Network: if a push fails, the commit stays local and the push is retried every 10 minutes; work goes on. If GitHub is unreachable for a day, pulse.md's first line says so.
+4. **Rows that need him never stop the rest.**
+   - A nitpick that can only be proven on his own screen or login is proven the nearest way (the headless kit at 1:1, the VM's login), marked "his look on return", and does not block the release.
+   - Every other gate stands.
+   - Everything that needs him goes on one list in pulse.md, "When you are back", each with the one action and how long it takes.
+5. **No loops, no idling.**
+   - The overseer and r29-row stay on.
+   - A row on its third sitting without a commit goes to S197's simplest working form.
+   - A lane with nothing it can do takes the other lane's next row. It never sits on a wait.
+6. **Finished early.** When everything is done (S207.7, "FK1.0 DONE"), stop spending. Keep only the watchdog and the dark screen, and do not invent work.
+7. **A daily line.** Each day at 09:00 Dubai, pulse.md gains one line: rows and nitpicks closed that day, open counts, the week's %, the login state, disk, and the highest temperature.
