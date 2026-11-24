@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 07:25): 34 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 s140 i05c lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 03:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 17:00.
+ROWS LEFT (Tue 24 Nov 07:30): 34 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 s140 i05c lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 03:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 17:00.
 
 # Built, for your look (Tue 24 Nov 06:57; O77: nothing waits on it, your no reopens it)
 
@@ -176,7 +176,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 07:25 Dubai
+# Round 29 pulse, Tue 24 Nov 07:30 Dubai
 
 Plan: 169 done, 2 now, 2 running, 30 todo, 3 wait
 
@@ -383,6 +383,7 @@ Plan: 169 done, 2 now, 2 running, 30 todo, 3 wait
 ## Last commits
 
 ```
+7220f378 Tue 07:25 r29 C: lp1: plan (built, for his look; lp2 now), audit sb04b sb04d sb04e sb04f dmon2a4 fixed, nitpicks S18.1 S25.1 closed, S20.1 S21.1b S21.1c open with the fail named; known-messages: the NGUID line's source line read in v7.3.3; test_menu 743/0
 f7d60622 Tue 07:23 r29 C: lp1: the lesson page draws standard 2 whole: the step picture a sixel (Picture: whole-pixel edges, 2 px strokes, words at the cells' pitch, centred to the pixel, inks text/muted/faint/accent_text, marked words text_on_select ≥ 7:1), Space a step on, Backspace back, never by itself; s gives hint, hint, answer (and the quizzes' answers); next, section icons, bash/lua/c/html/css/js/sql in bat's colours, output muted; 19 lesson pictures' words off box edges and lines (176 checked); O78 test_carry skip; test_lesson_page 37/0, test_learn 272/0, lessons 74/0, course 5/0, wording 8/0, review 31/0, launcher 285/0, system 34/0; built, for his look
 cb455293 Tue 06:47 r29 C: static red since f023a1f7 retired build-lock.py: art/lock.txt (its only reader) goes; lp1: kawa-learn page of a standard-2 lesson shows remember, example, idea, exercise, check, behind, mistakes, quiz (test_lesson_page 10/0, red 2/8 before; test_learn 272/0, test_lessons 74/0, wording 8/0); picture sixel and shots still open
 bcd460b8 Tue 06:45 r29 A: O75.2-3: desktop-dark/light, bar, menus, lock figures re-made on the desk's ground (stand-ins: sound 62% with two outputs, brightness, weather, a home with names; lock from b1's real lock frames); captions, §6.6, the screensaver and lock rows true to them; art/lock.txt out (old night and lantern, nothing reads it since S185); test_learn 272/0
@@ -397,7 +398,6 @@ f73c23f8 Tue 06:02 r29 A: plan: x01 note, desktop/bar/osd figures done
 e24f3c71 Tue 05:53 r29 A: figures: menus re-made from today's desktop (cut() keeps a panel's right border at the screen edge)
 4e6bff43 Tue 05:43 r29 A: plan: x01 note, launcher and system figures done
 25942ba8 Tue 05:41 r29 A: figures: launcher and system re-made from today's desktop (cut() ignores the panels' one-level ground; kit's system scene is kawa-menu, not a foot window; kit shots full-first)
-56141a29 Tue 05:35 r29 C: plan: ws2 row (O72.2), unit started
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
