@@ -5119,8 +5119,8 @@ Syncplay server keeps the two players in step. Only play, pause, the position an
 
 **Try this.** Watch a film with a friend.
 
-**1.** Send your friend the name of a room. Theme made one for you, your name and four
-characters (for example `you-3f9a`); any name you both agree on works as well.
+**1.** Agree with your friend on the name of a room (for example `film-night`). Nothing makes
+one for you: the first time, the room row is empty and you type the name.
 
 **2.** In yazi, stand on the film and press **W** (or open *Syncplay* from the launcher). A
 terminal window opens with a small form, the cursor on its first row:
@@ -5128,24 +5128,26 @@ terminal window opens with a small form, the cursor on its first row:
 ```text
 共  watch together ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
 
-  ⛩  join            you-3f9a on syncplay.pl:8999 as you
+  ⛩  join                     first choose a room
   ⛓  server               syncplay.pl:8999 · public
-  ⌂  room                                  you-3f9a
+  ⌂  room                                        —
   ☺  name                                       you
   ▤  film                     ~/downloads/the film.mkv
 
 enter choose  ·  esc cancel
 ```
 
-*(a pixel icon stands in front of each row)* The first time it shows what Theme set up; after
-that, what you chose last time. It is right, so press **Enter** on *join*:
+*(a pixel icon stands in front of each row)* The first time it shows the public server and
+your login name Theme set up, and an empty room; after that, what you chose last time. Press
+**↓** to *room*, **Enter**, type `film-night` and take the `+ … · new` row. *join* now reads
+`film-night on syncplay.pl:8999 as you`; move back up to it and press **Enter**:
 
 ```text
 [21:04:10] Attempting to connect to syncplay.pl:8999
 [21:04:10] Attempting secure connection
 [21:04:11] Secure connection established (TLSv1.3)
 [21:04:11] Successfully connected to server
-[21:05:02] friend has joined the room: 'you-3f9a'
+[21:05:02] friend has joined the room: 'film-night'
 ```
 
 *(for example; shortened)* mpv opens beside the window, paused.
@@ -5188,7 +5190,7 @@ remembered for that server alone: choose it again next week and it is not asked.
 **Where it is kept.** The form starts from `~/.config/syncplay.ini`, Syncplay's own settings:
 `host` and `port` (the server), `password`, `name`, `room` and `playerpath`. Your choice is
 written there before Syncplay starts, so Syncplay and the form always agree; Theme fills in only
-a value that is empty. The lists live in `~/.local/state/fedokawaii/together/`: `servers`,
+a value that is empty (never the room: you type it). The lists live in `~/.local/state/fedokawaii/together/`: `servers`,
 `rooms` and `names`, the last ten of each, and `passwords`, one per server you used. That folder
 and both files with a password in them are yours alone (`chmod 700` and `600`: no other user
 can read them), and a password is never on a command line, where any user's `ps` would see it.
@@ -12802,9 +12804,11 @@ every 60, 90 or 120 days, then off.
 | Step | What happens | If it fails |
 |---|---|---|
 | your working copy | only when the update is run from it (chapter 42): the copy becomes the toolkit, your saved settings merged in | a copy with a link in it is refused: it stops before anything has changed |
-| checks | 10 GB free on `/` and 300 MB on `/boot`, no earlier update waiting for a restart, dnf's own state (packages left twice by an interrupted run are tidied); a clock that is not synchronised is only reported | it stops before anything has changed, and says what to do |
-| snapshot | a numbered snapshot of `/`, *before update DATE*, checked to exist | it stops: nothing is updated without one |
-| packages | one `dnf upgrade --refresh` — Fedora, RPM Fusion, Claude Code, the COPRs — run as a system service of its own, its output followed in the window and kept in the log: closing the window, or the session ending, cannot cut it off halfway | tried again; if a third-party repository is what fails, Fedora's own updates go ahead without it and the report says so; otherwise it stops with nothing changed |
+| checks | no other package manager at work, 15 GB free on `/` (old snapshots go first, by their own rules, before it is refused), 5 GB of the disk unallocated, 50 MB on the EFI partition, the games VM off; what is red already is the baseline, only new reds count | it stops before anything has changed, and says what to do |
+| fetch | the repositories refreshed, the transaction resolved once and stored, not run | tried again; nothing has changed |
+| a copy first | a copy of this system receives the stored transaction in a container of its own, and the desktop's checks run in it. Red: the packages that cause it are found in fresh copies (halves of the set), **held**, and the rest is stored again | nothing changed on the running system; a part that could not be tried says so and nothing is held |
+| snapshot | every stored package's signature checked, then a numbered snapshot of `/`, pinned | it stops: nothing is updated without one |
+| packages | that same transaction on the running system (Fedora, RPM Fusion, Claude Code, the COPRs), run as a system service of its own, its output followed in the window and kept in the log: closing the window, or the session ending, cannot cut it off halfway | red afterwards: the system before it comes back at the next start and the set is held, so the next press does not repeat it |
 | `fedokawaii.conf` | its system values applied again: keyboard, time zone, DNF, SSH, the performance profile | |
 | the manifest | anything missing installed; a package a newer Fedora no longer has is listed, never fatal | |
 | this machine's drivers | the firmware the kernel asked for and did not find, the CPU's microcode, Wi-Fi's and the sound card's parts — whatever this hardware needs (§30.1); device firmware updates are listed, never applied by themselves | each on its own |
@@ -12818,12 +12822,13 @@ Every later package change of the update — the manifest's installs, a swap, a 
 `autoremove` — runs as a service of its own the same way, and so does each of repair's: closing
 the window never cuts one in half. (Only what reads, such as `dnf repoquery`, runs in the window.)
 
-The dnf transaction itself also gets its pre/post pair of snapshots. At the end the update
-says whether a new kernel waits for a restart, and notes whether the next Fedora is out. The
-outcome — complete, *partial* (a part to retry next time), *checks* (verify found something:
-run *repair*) or *stopped* — shows in the menu, and the run's last line says it too
-(`── update done (ok) — the next one in 90 days`);
-the log keeps every line (`fedokawaii log`). Not included: language servers you installed
+At the end the update says whether a new kernel waits for a restart, and notes whether the
+next Fedora is out. The outcome — *updated* (with the number of packages), *up to date*,
+*held* (what was held, the rest already current), *undone* (the update broke something: the
+system before it comes back at the next start, or *undo last update* in the menu offers
+that snapshot) or *stopped* (a check refused it, nothing changed) — shows in the menu, and the
+run's last line says it too; the log keeps every line (`fedokawaii log`). A held package with a
+security advisory is counted in the line. Not included: language servers you installed
 through Mason in neovim (`:Mason`, then `U`).
 
 ## 36.3 Recipe: update everything
