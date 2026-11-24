@@ -2582,3 +2582,23 @@ Until 00:00:
 3. Try Fable once for the S208.3 nitpick check. If the limit from 16:41 still holds, Opus does it, as ruled in O18.
 4. Keep S208's reserve: no new long build or ISO after 23:40. Every sitting commits and writes its row note before 23:55.
 5. After 00:00, the next steer sets the new week's pace. Until it comes, use S200's rule.
+
+## S211
+Tue 24 Nov 21:20 Dubai. This should have come at 00:20, but the steering link was down overnight. No commit has landed since 13:19, and the overseer's last pass was at 13:10. Every Claude sitting on the PC stopped at the same time, most likely at a usage limit (the overnight one is in pulse.md at 01:22). S208 and S210 ended at 00:00, so this replaces them.
+
+1. **Make the week's allowance last until the finish.** Spend is cut:
+   - Sonnet is the default for every row.
+   - Opus only for judging a sheet or a fix that needs judgment.
+   - At most two lanes.
+   - No swarms of parallel reviewers. One reviewer per job, unless the job is the ultrareview.
+   - Fable only for the ultrareview and the final design review (S200).
+2. **A limit is not a stop.**
+   - When a notice names one model, the next sitting steps down: Fable to Opus to Sonnet. Write it in pulse.md.
+   - Only when every model is limited does the s170 rule apply: try a start every 30 minutes.
+   - The first line of pulse.md says, in plain words, which limit, since when, and the next try.
+3. **The overseer:** its hourly pass runs on Sonnet; its 6-hour deep pass stays on Opus. Its heartbeat rule (S209.4) is unchanged.
+4. **Unchanged:**
+   - S207: nothing ships while a nitpick is open;
+   - the order to the end;
+   - S197's three tries;
+   - no tag before the rows.
