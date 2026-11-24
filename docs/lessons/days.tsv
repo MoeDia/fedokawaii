@@ -128,3 +128,7 @@
 127	-	harmony-memory
 128	-	harmony-services
 129	-	harmony-which-language
+130	-	agents-session
+131	-	agents-claude-md
+132	-	agents-modes
+133	-	agents-herdr

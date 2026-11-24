@@ -164,3 +164,7 @@
 127	-	harmony-memory	Part 3 alone: Harmony, memory side by side
 128	-	harmony-services	Part 3 alone: Harmony, programs as services
 129	-	harmony-which-language	Part 3 alone: Harmony, which language for which job
+130	-	agents-session	Part 3 alone: Claude Code, one session from start to finish
+131	-	agents-claude-md	Part 3 alone: CLAUDE.md, the page Claude reads first
+132	-	agents-modes	Part 3 alone: Permission modes and plan mode
+133	-	agents-herdr	Part 3 alone: herdr, a room for several agents

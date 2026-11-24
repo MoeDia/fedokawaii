@@ -91,3 +91,5 @@ as not top tier, with this critique).
 - **s61b3**: small ones: readline 8.2 to 8.3, coreutils 9.11, *Pro Git* replaced by git's own pages, RFC 9110 added to http-basics.
 - The "best available" rows (L16, C6b, T4 to T6) get their mark in the lesson or course page: s73k.
 - No topic was left without any usable source, so there is no question for the owner (and S73 forbids asking).
+
+- Agents lessons (days 130 on, row s149): the facts and their pages are in docs/research/agents-facts.md, read 25 Nov 2026.

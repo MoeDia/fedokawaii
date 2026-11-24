@@ -18,3 +18,5 @@ strace	strace -V | sed -n 's/^strace -- version \([0-9]*\.[0-9]*\).*/\1/p'	https
 lua	-	https://www.lua.org/download.html	lua-(\d+\.\d+)\.\d+\.tar\.gz
 ratatui	-	https://github.com/ratatui/ratatui/releases/latest	/tag/ratatui-v(\d+\.\d+)
 textual	-	https://github.com/Textualize/textual/releases/latest	/tag/v(\d+\.\d+)
+claude	claude --version | sed -n "s/^\([0-9]*\.[0-9]*\).*/\1/p"	https://code.claude.com/docs/en/overview	-
+herdr	herdr --version | sed -n "s/^herdr \([0-9]*\.[0-9]*\).*/\1/p"	https://github.com/herdrdev/herdr/tags	-
