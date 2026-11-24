@@ -1,6 +1,6 @@
-week 20 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 00:29, its last action: Wed 25 Nov 00:29 lane A sitting ended its turn, next one started
+week 20 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 00:34, its last action: Wed 25 Nov 00:34 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 00:30): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 18:00. Nitpicks (S207.1: nothing ships while one is open): 608 open, 4 settled in the last hour, 10.5/h over 6 h: finished Fri 27 Nov 10:00.
+ROWS LEFT (Wed 25 Nov 00:35): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 18:00. Nitpicks (S207.1: nothing ships while one is open): 608 open, 4 settled in the last hour, 10.5/h over 6 h: finished Fri 27 Nov 10:00.
 
 # For you, first
 
@@ -254,7 +254,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 00:30 Dubai
+# Round 29 pulse, Wed 25 Nov 00:35 Dubai
 
 Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 
@@ -471,6 +471,7 @@ Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 ## Last commits
 
 ```
+47c09f2b Wed 00:31 r29 C: B5, the re-judge: Super+R's count whole and on its heading's end (test_books 196/0); the pages looked at on the row
 cda5e0fb Wed 00:20 r29 C: B5, the re-judge: a critical notice says close, an empty drives or downloads list says none with no second icon; drives 128/0, downloads 68/0, panel 855/0, voice 13/0, generated 287/0, yazi 214/0 on today's build; plan and ledger
 d3c72952 Wed 00:17 r29 C: B5: the cursor's edge in the lessons and typing, neovim's line one accent and 7.35 : 1, a full disk said plainly, torrents' list level with its pane, 8 px after a calculator's keycap; the gallery of today's tree: palette 240 shots 0 outside, text contrast 288 shots 0 under (S206.3b S207.2a S207.2c S203.2c closed); typing 131/0, learn 126/0 273/0, learn_review 73/0, lesson_page 42/0, torrents 45/0, panel 855/0, calc 53/0, configs 385/0, generated 287/0, term_float 120/0
 45526d46 Tue 23:43 r29 C: B5: chess board 33 px over and under, its course in sentences, timer as wide running as at rest, Super+W's preview centred in a hairline, four recorder pictures, no icon twice in Super+Shift+U, yazi's edge 2 px, typing centred; test_chess 18/0, term 39/0, timer 85/0, wallpaper 359/0, config 106/0, record 62/0, system 37/0, yazi 214/0 on today's build
@@ -485,7 +486,6 @@ a9432b49 Tue 22:43 r29 C: lg1 (O92): the login is the lock: kawa-greet draws LOC
 dbec1077 Tue 22:41 r29 A: O100/fg2: seven figure audit rows judged at 1:1 both themes beside their captions (s61e6b5, s61e6c6 pass; the rest annotated), fg2 done
 27499081 Tue 22:35 r29 A: O100: app-bluetui re-made on the fake BlueZ (headphones connected, neutral phone name, controller and headphones with batteries; the bus address passed to bluetui itself, footclient ignores the play's env: tools/figplays/bt-play.sh); looked at 1:1 both themes; selected row contrast stays lane C's (B5), s61e6b6 stays fail
 d1f0fe1d Tue 22:29 r29 C: O102: the lesson page's 22 audit fails pass (test_lesson_page 42/0: every section of all 176 lessons; red on the old page), d3b looked at, 16 rows routed to open ones; n02: 35 process nitpicks replaced, 10 closed, each with its command; S211-S214 in the list (test_nitpicks 11/0)
-4b004cad Tue 22:25 r29 A: O100: app-wiremix re-made with two streams at 80 % and 55 % (kit pipewire of its own, tools/figplays/wm-play.sh); caption says blue level bars, green peaks as drawn; looked at 1:1 both themes (stream order differs between the themes: the mixer's own)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
