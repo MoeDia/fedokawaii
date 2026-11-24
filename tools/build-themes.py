@@ -509,7 +509,7 @@ def mako(m, p):
 # A notice is a panel (docs/design-system.md §4, §9) on a solid ground, surface, in the frame of
 # everything that floats — the hairline in the bar's tiles' ink, its corners left out, and the
 # shadow under it (the desktop's mako: src/mako/mako.patch's shadow-color). Its first row the
-# title — the app's pixel icon muted (summary-icon-color: a sign at rest, v9 §2), its words 8 px on, in text —,
+# title — the app's pixel icon muted (summary-icon-color: a sign at rest, v9 §2), its words on a panel heading's column, in text —,
 # then the body muted (v9 §7: name in ink, its line in muted; F26, F11: no accent at rest), every line on a 20 px row (line_height in Pango units: px × 1024) and
 # under the title's words (the main config's hanging-indent). mako hands the title over as plain
 # text: only its leading icon takes an ink of its own; the pixel fonts have no bold face, and a

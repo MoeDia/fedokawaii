@@ -7,8 +7,8 @@ src/mako/mako.patch — the desktop's mako (setup.sh: build_mako), against MAKO_
                                      column at its right from its second row down, in the margin
                                      (the surface keeps two rows under the last notice for it)
   summary-icon-color=#RRGGBB[AA]     a summary that opens with one of the desktop's pixel icons
-                                     (U+FE000–U+FEFFF): the icon in that ink, its words 8 px on (of
-                                     the two spaces after it, one); any other summary (another
+                                     (U+FE000–U+FEFFF): the icon in that ink, its words 10 px on (the
+                                     spaces after it one: a panel heading's column); any other summary (another
                                      app's) gets the bell, ICON_BELL, in the same place
   hanging-indent=PX                  the lines after the first under its words (the summary and the
                                      body one paragraph: their line breaks become U+2028), and no
@@ -176,16 +176,16 @@ index 4876989..8bae202 100644
  
  	struct mako_criteria_spec group_criteria_spec;
 diff --git a/notification.c b/notification.c
-index b556c1d..9012caf 100644
+index b556c1d..1332892 100644
 --- a/notification.c
 +++ b/notification.c
-@@ -278,6 +278,34 @@ char *format_notif_text(char variable, bool *markup, void *data) {
+@@ -278,6 +278,33 @@ char *format_notif_text(char variable, bool *markup, void *data) {
  	case 'i':
  		return mako_asprintf("%d", notif->id);
  	case 's':
 +		// fedokawaii: a summary that opens with one of the desktop's pixel icons (Sumi Icons,
-+		// U+FE000–U+FEFFF: F3 BE xx xx in UTF-8) — the icon in its own ink, its words 8 px on
-+		// (the grid's gap: of the two spaces the desktop's notices put after it, one), the
++		// U+FE000–U+FEFFF: F3 BE xx xx in UTF-8) — the icon in its own ink, its words on a panel
++		// heading's column, cell 3 (the spaces the desktop's notices put after it are one, 10 px), the
 +		// rest as ever; another app's summary (no icon of ours) gets the bell (icons.sh
 +		// ICON_BELL), so its title still stands after an icon, its words under the title's
 +		// (hanging-indent), and a seal never covers its first letter
@@ -194,16 +194,15 @@ index b556c1d..9012caf 100644
 +			const unsigned char *u = (const unsigned char *)notif->summary;
 +			bool own = u[0] == 0xf3 && u[1] == 0xbe && (u[2] & 0xc0) == 0x80 && (u[3] & 0xc0) == 0x80;
 +			const char *after = own ? notif->summary + 4 : notif->summary;
-+			if (own && after[0] == ' ' && after[1] == ' ') {
++			while (own && *after == ' ') {
 +				after++;
 +			}
 +			char *rest = malloc(escape_markup(after, NULL) + 1);
 +			char *out = NULL;
 +			if (rest != NULL) {
 +				escape_markup(after, rest);
-+				out = mako_asprintf("<span foreground=\"#%06x\">%.4s</span>%s%s",
-+					(unsigned)(notif->style.colors.summary_icon >> 8), own ? notif->summary : bell,
-+					own ? "" : " ", rest);
++				out = mako_asprintf("<span foreground=\"#%06x\">%.4s</span><span letter_spacing=\"2048\"> </span>%s",
++					(unsigned)(notif->style.colors.summary_icon >> 8), own ? notif->summary : bell, rest);
 +				free(rest);
 +			}
 +			if (out != NULL) {

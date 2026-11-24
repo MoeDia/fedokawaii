@@ -14,10 +14,11 @@ border-size=1
 border-radius=0
 # the panel's 16 px of pad all round: the words start 16 px inside the frame — an app's
 # picture stands there instead (two of the card's 20 px rows high: max-icon-size), and the
-# words 16 px after it, its top on the title's row and its foot on the first line's
-padding=16
-# the body under the title's words, not under its icon (the icon's 14 px and 7 of air: 21)
-hanging-indent=21
+# words 16 px after it, its top on the title's row and its foot on the first line's. A 17th on
+# the left: the title's icon in the middle of a panel heading's icon column, its words on that name's (x 41)
+padding=16,16,16,17
+# the body under the title's words, not under its icon (the icon's 13 px and 10 of air: 23)
+hanging-indent=23
 # 8 px from the screen's edge and below the bar: the windows' gap (dwl's gappx), so a notice
 # lines up with the windows and the dropdown menus to the pixel; as wide as quick settings'
 # panel (kawa-panel), so the two make one column under the bar's right end. Outside the
