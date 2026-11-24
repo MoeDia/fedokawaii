@@ -48,15 +48,17 @@ Never type a whole program, then run it. Plan it in pieces, each small enough to
 Run after every piece. When a run goes wrong, the bug is in the few lines you just typed.
 
 ## exercise
-Warm-up: Predict first. What does "a  b\nc".split() give? Check: python3 -c 'print("a  b\nc".split())' and [[Enter]].
+Warm-up: Predict first. What does "a  b\nc".split() give? Check with python3 -c 'print("a  b\nc".split())'.
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type printf 'red blue red green blue red\n' > words.txt and press [[Enter]]. Piece 1: type nvim count.py and press [[Enter]], then i. Type the answer's first six lines; nvim indents after a colon. Before except, press [[Backspace]] until the cursor is under the t of try. After return {}, nvim steps back by itself: type return words, then [[Enter]] twice. At the left edge, type print(count_words("words.txt")), [[Enter]], print(count_words("none.txt")). [[Esc]], :wq, [[Enter]], python3 count.py, [[Enter]]: six words in a list, then {}.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type printf 'red blue red green blue red\n' > words.txt and press [[Enter]].
 
-Piece 2: type nvim count.py and press [[Enter]]. Type gg, then j five times: the cursor is on return {}. Type A and press [[Enter]]: nvim steps back by itself, under the e of except. Type counts = {}, [[Enter]], for word in words:, [[Enter]], counts[word] = counts.get(word, 0) + 1, then [[Esc]]. Type j, $, b, then cw, counts and [[Esc]]. Type :wq, [[Enter]], python3 count.py, [[Enter]]: three counts in a dictionary.
+Piece 1: Type nvim count.py and press [[Enter]], then i. Type the answer's first six lines, each with [[Enter]]. Before except, press [[Backspace]] until the cursor is under the t of try. After return {}, nvim steps back by itself. Type return words and press [[Enter]] twice. Type print(count_words("words.txt")) and press [[Enter]]. Type print(count_words("none.txt")). Press [[Esc]], type :wq and press [[Enter]]. Type python3 count.py and press [[Enter]]: six words, then {}.
 
-Piece 3: open count.py again. G, k, dd: the words.txt print is gone. Type k, A, [[Enter]], then the answer's loop, two lines. [[Esc]], :wq, [[Enter]], run it.
+Piece 2: Type nvim count.py and press [[Enter]]. Type gg5j: the cursor is on return {}. Type A and press [[Enter]]: nvim steps back. Type counts = {} and press [[Enter]]. Type for word in words: and press [[Enter]]. Type counts[word] = counts.get(word, 0) + 1 and press [[Esc]]. Type j$bcw: words is cut. Type counts and press [[Esc]]. Type :wq and press [[Enter]], then run python3 count.py.
 
-Stretch: Predict first. Type printf 'Red blue\n' >> words.txt and press [[Enter]]: a second line. What does the tool print now? Why is Red not counted with red? Which line do you change? Then put words.txt back: the first printf.
+Piece 3: Type nvim count.py and press [[Enter]]. Type Gkdd: the words.txt print is gone. Type kA and press [[Enter]]. Type the answer's two loop lines. Press [[Esc]], type :wq and press [[Enter]], then run it.
+
+Stretch: Predict first. Type printf 'Red blue\n' >> words.txt and press [[Enter]]. What does the tool print now? Why is Red not counted with red? Which line changes? Then put words.txt back: the first printf.
 
 ```hint
 In piece 1 the function still returns words, the list; a missing file already gives {}. In the stretch, are "Red" and "red" the same key?

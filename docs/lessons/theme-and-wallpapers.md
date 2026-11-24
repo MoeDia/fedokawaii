@@ -10,7 +10,7 @@ software: fedokawaii 1
 ## remember
 ```quiz
 q: Which command prints the programs this desktop changed?
-a: fedokawaii inventory modified
+a: kawa-inventory modified
 ```
 
 ## example

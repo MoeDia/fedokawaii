@@ -38,7 +38,7 @@ Commands like mkdir trips or rg -c word take words after their name. Your script
 a word typed after the program's name when you run it
 ```
 ```term flag
-a command-line argument that starts with --, such as --times 2; it is optional and has a default
+a command-line argument that starts with - or --, such as --times 2 or -h; it is optional
 ```
 
 add_argument("name") makes a required word. add_argument("--times", ...) makes a flag. parse_args() reads the real words typed. Give it nothing, and it reads what you typed. It also writes the --help page for free.
@@ -46,15 +46,15 @@ add_argument("name") makes a required word. add_argument("--times", ...) makes a
 ## exercise
 Warm-up: Predict first. In the example, what does args.times hold if the words were just ["Aiko"]? The second hint tells.
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim greet.py and press [[Enter]], then i. Write import argparse. Then p = argparse.ArgumentParser(). Then p.add_argument("name"). Then p.add_argument("--times", type=int, default=1). Then args = p.parse_args(). Then for i in range(args.times): and, indented, print("hello", args.name). Press [[Esc]], type :wq and press [[Enter]]. Type python3 greet.py Ren --times 2 and press [[Enter]]. Two lines?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim greet.py and press [[Enter]], then i. Type import argparse and press [[Enter]]. Type p = argparse.ArgumentParser() and press [[Enter]]. Type p.add_argument("name") and press [[Enter]]. Type p.add_argument("--times", type=int, default=1) and press [[Enter]]. Type args = p.parse_args() and press [[Enter]]. Type for i in range(args.times): and press [[Enter]]: nvim indents the next line itself. Type print("hello", args.name). Press [[Esc]], type :wq and press [[Enter]]. Type python3 greet.py Ren --times 2 and press [[Enter]]: two lines, hello Ren.
 
-Stretch: Type python3 greet.py and press [[Enter]]. Python stops and shows a usage line. Then type python3 greet.py -h and press [[Enter]]. Which two things did you not write yourself?
+Stretch: Type python3 greet.py and press [[Enter]]. Python stops and shows a usage line. Then type python3 greet.py -h and press [[Enter]]. Which two things did you not write yourself? Now explain it in your own words: type nvim ~/notes/explain-args.md and press [[Enter]], then i. Write what a command-line argument is, and how a flag differs from the name. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 A flag left out takes its default. The default here is the number 1.
 ```
 ```hint
-args.times is 1: the default. Without a name, greet.py ends with "error: the following arguments are required: name". -h prints a usage line and a list of arguments, both written by argparse.
+args.times is 1: the default. Without a name, greet.py ends with "error: the following arguments are required: name". -h prints a usage line and a list of arguments, both written by argparse. Your note says: an argument is a word typed after the program's name; add_argument("name") makes a required one; a flag starts with - or -- and is optional; parse_args() reads them all.
 ```
 
 ## check
@@ -103,7 +103,7 @@ python3 -c 'import sys; print(sys.argv)' Ren --times 2
 
 ## quiz
 ```quiz
-q: What does a flag start with?
+q: What does the flag --times start with?
 a: --
 q: Which call reads the words typed after the script?
 a: parse_args

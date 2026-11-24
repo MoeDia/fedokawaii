@@ -46,17 +46,17 @@ The first book is missing, so look at where the loop starts. range(1, 3) gives 1
 If a change does not help, put it back before you try the next. Two guesses stacked on each other hide the cause.
 
 ## exercise
-Warm-up: Predict first. Which numbers does range(1, 4) give? Check: python3 -c 'print(list(range(1, 4)))' and [[Enter]].
+Warm-up: Predict first. Which numbers does range(1, 4) give? Check with python3 -c 'print(list(range(1, 4)))'.
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim log.py and press [[Enter]], then i. Type the example line by line. After the for line, nvim indents; after total = total + pages[i], press [[Backspace]] until the cursor is at the left edge. Press [[Esc]], type :wq and press [[Enter]]. Type python3 log.py and press [[Enter]]: 406. Say aloud what you expected. Measure the gap: python3 -c 'print(626 - 406)' and [[Enter]]. Which book has that many pages? Now open log.py again. Type gg, j, j, then f1: f jumps to the next 1 on the line, so the cursor is on the 1 of range(1. Type x twice: the 1 and its comma go. Type x once more: the space goes. Type :wq, [[Enter]], then python3 log.py, [[Enter]]: 626.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim log.py and press [[Enter]], then i. Type the example line by line. After the for line, nvim indents; after total = total + pages[i], press [[Backspace]] until the cursor is at the left edge. Press [[Esc]], type :wq and press [[Enter]]. Type python3 log.py and press [[Enter]]: 406. Say aloud what you expected. Measure the gap: type python3 -c 'print(626 - 406)' and press [[Enter]]. Which book has that many pages? Now type nvim log.py and press [[Enter]]. Type ggjj: the cursor is on the for line. Type f1: f jumps to the next 1 on the line, so the cursor is on the 1 of range(1. Type xxx: the 1, its comma and the space go. Type :wq and press [[Enter]]. Type python3 log.py and press [[Enter]]: 626.
 
-Stretch: Choose and say why. A friend fixed the same bug two ways at once. They changed range(1 to range(0, and also total = 0 to total = 1. Their program prints 627. Which change was the fix? Which one is a new bug?
+Stretch: Choose and say why. A friend fixed the same bug two ways at once. They changed range(1 to range(0, and also total = 0 to total = 1. Their program prints 627. Which change was the fix? Which one is a new bug? Now explain it in your own words: type nvim ~/notes/explain-bug.md and press [[Enter]], then i. Write the four steps of the method, and why you change one thing at a time. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In the warm-up, range stops before its second number. In the real one, the gap is the size of one book: which one?
 ```
 ```hint
-The warm-up gives [1, 2, 3]. The real gap is 220, pages[0]. The stretch: range(0 is the fix; total = 1 adds a new 1. Change one thing, run, then the next.
+The warm-up gives [1, 2, 3]. The real gap is 220, pages[0]. The stretch: range(0 is the fix; total = 1 adds a new 1. Your note says: say what you expected; see what happened; find where the two differ, by the gap; change one thing and run again; one change at a time, so you know which one fixed it.
 ```
 
 ## check
@@ -116,4 +116,4 @@ Next: prints that show what a program sees, step by step.
 ## checked
 - The Python Tutorial (The range() Function), 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#the-range-function
 - The Python Tutorial (Lists), 3.15: https://docs.python.org/3.15/tutorial/introduction.html#lists
-- Neovim reference manual (f, x), 0.12: https://neovim.io/doc/user/motion.html#f
+- Neovim reference manual (f), 0.12.6: https://neovim.io/doc/user/motion/#f

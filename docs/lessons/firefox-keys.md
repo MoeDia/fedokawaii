@@ -68,7 +68,7 @@ proof: grep -q 'Ctrl+T · Ctrl+W · Ctrl+Shift+T' docs/fedokawaii-guide.md
 ## behind
 Firefox keeps a list of what you closed, newest on top: the last 25 tabs. [[Ctrl+Shift+T]] takes the top one off and opens it again, with its page and its history.
 
-The list lives in your profile, Firefox's own folder.
+A copy of the list is kept in your profile, Firefox's own folder.
 
 ```term profile
 a browser's own folder of your settings, history, logins and open tabs

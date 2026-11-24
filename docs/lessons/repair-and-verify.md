@@ -22,10 +22,10 @@ fedokawaii verify   every check, then a verdict
 ```
 ```output
 system
+  ✔ fedokawaii.conf: every value valid
+  ! this Fedora is older: fedokawaii is made for Fedora 45 — the update button moves it up
   ✔ SELinux enforcing
-  ✔ / is Btrfs
-  ! Prowlarr has no indexers yet
-✔ verified — 179 checks passed, 1 warning(s)
+✔ verified — 283 checks passed, 1 warning(s)
 ```
 
 ## idea
@@ -49,7 +49,7 @@ Warm-up: Predict first. verify ends with 2 failed. Which command do you run next
 
 Real: Press [[Super+Return]]: a terminal opens. Type fedokawaii and press [[Enter]]: the control opens. Press [[Down]] once, to verify, and read the mark at the right: passed, or how many to fix. Press [[Enter]] and type your password: it runs in the same window. Read the last line. Press any key to come back, then [[Esc]]. Type cat /var/lib/fedokawaii/last-verify and press [[Enter]]. Four numbers: when, passed, failed, warnings.
 
-Stretch: The last number is 1. Is that a problem? Find the line that starts with an exclamation mark, and decide whether to act. Do not run repair unless a cross is there.
+Stretch: Say the last number is 1. Is that a problem? Find the line that starts with an exclamation mark, and decide whether to act. Do not run repair unless a cross is there.
 
 ```hint
 Read the three marks again: which one is never a failure?

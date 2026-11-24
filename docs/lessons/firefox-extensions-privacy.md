@@ -53,15 +53,15 @@ When a site breaks, uBlock Origin is the first suspect. The extensions button, r
 ## exercise
 Warm-up: Predict first. An extension paints every site in your colours. Which permission must it ask for? What else could it then read?
 
-Real: Press [[Super+B]]: a Firefox window opens. Press [[Ctrl+L]], type about:preferences#privacy and press [[Enter]]: Privacy and security. Read the lines under Enhanced Tracking Protection; change nothing. Press [[Ctrl+L]], type about:addons and press [[Enter]], then choose Extensions at the left: uBlock Origin and Proton Pass, each with its switch. Press [[Ctrl+L]], type about:policies and press [[Enter]]: the desktop's rules, ExtensionSettings among them. Press [[Ctrl+W]]: the tab closes, and with it the window.
+Real: Press [[Super+B]]: a Firefox window opens. Press [[Ctrl+L]], type about:preferences#privacy and press [[Enter]]: Privacy and security. Read the lines under Enhanced Tracking Protection; change nothing. Press [[Ctrl+L]], type about:addons and press [[Enter]], then choose Extensions at the left: uBlock Origin and Proton Pass, each with its switch. Press [[Ctrl+L]], type about:policies and press [[Enter]]: the desktop's rules, ExtensionSettings among them. Press [[Ctrl+W]]: the tab closes.
 
-Stretch: Choose and say why. Two extensions both save pages to read later. One asks to access your data for all websites. The other asks only for the page in front, when you click it. Then find the bug: a shop's checkout button does nothing. What do you try first, and what do you do after?
+Stretch: Choose and say why. Two extensions both save pages to read later. One asks to access your data for all websites. The other asks only for the page in front, when you click it. Which do you keep? Now explain it in your own words: type nvim ~/notes/explain-extensions.md and press [[Enter]], then i. Write why the desktop keeps only two extensions, what a permission is, and what you do when a site breaks. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In the warm-up, think about which pages it must change. In the stretch, ask which one sees your bank when you never asked it to.
 ```
 ```hint
-The warm-up: access to your data for all websites, so it could read every page, mail too. The stretch: the second, it sees one page and only when asked. Turn uBlock Origin off for that one site and press [[F5]]; done, turn it back on.
+The warm-up: access to your data for all websites, so it could read every page, mail too. The stretch: the second, it sees one page and only when asked. Your note says: only two get in, because a wide permission sees every page; a permission is what an extension may see or do; for a broken site, turn uBlock Origin off for it, press [[F5]], then turn it back on.
 ```
 
 ## check

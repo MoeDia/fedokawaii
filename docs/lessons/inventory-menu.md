@@ -14,7 +14,7 @@ a: !
 ```
 
 ## example
-The inventory opens from a terminal. It lists every program with its version, where it comes from and what updates it.
+The inventory opens from a terminal. It lists every program with its version, where it comes from and what updates it. The table is long: here are its heading and two rows.
 
 ```keys
 Super+Return           a terminal opens
@@ -22,7 +22,7 @@ fedokawaii inventory   the table opens
 q                      it closes
 ```
 ```output
-NAME      VERSION  FROM    UPDATED BY
+APP       VERSION  FROM    UPDATED BY
 mpv       0.41.0   Fedora  fedokawaii update (dnf)
 neovim    0.12.6   Fedora  fedokawaii update (dnf)
 ```
@@ -37,17 +37,17 @@ a table of every program the desktop installs, its version and who updates it
 a program's own maker, such as its project page, where a newer version may come first
 ```
 
-Most programs come from Fedora and are updated by the update. A few come straight from their makers, and their column says so. Two more views: inventory modified lists the programs this desktop changed, and inventory menus lists the desktop's own menus.
+Most programs come from Fedora and are updated by the update. A few come straight from their makers, and their column says so. Under the table, the same window shows what this desktop changed or wrote, and its own menus. kawa-inventory modified prints just the changed programs.
 
 ## exercise
 Warm-up: Predict first. A program comes from its maker and not from Fedora. Where in the table will you see that?
 
-Real: Press [[Super+Return]], type fedokawaii inventory and press [[Enter]]. Read the FROM column. Find mpv and its version. Press q. Type fedokawaii inventory modified and press [[Enter]]. Find dwl. Is it Fedora's own, or patched?
+Real: Press [[Super+Return]], type fedokawaii inventory and press [[Enter]]. Read the FROM column. Type /mpv and press [[Enter]]: the table jumps to mpv and its version. Press q. Type kawa-inventory modified and press [[Enter]]. Find dwl. Is it Fedora's own, or patched?
 
 Stretch: Find three programs whose FROM is not Fedora. Say why a desktop would take them straight from their makers.
 
 ```hint
-The columns are NAME, VERSION, FROM and UPDATED BY. FROM names the place.
+The columns are APP, VERSION, FROM and UPDATED BY. FROM names the place.
 ```
 ```hint
 Warm-up: in FROM. Real: dwl is patched, and the table says how many hunks. Stretch: a maker may ship a fix or a feature before Fedora packages it, so the column tells you who to trust for updates.
@@ -56,7 +56,7 @@ Warm-up: in FROM. Real: dwl is patched, and the table says how many hunks. Stret
 ## check
 ```check
 ask: Which command prints the programs this desktop changed?
-answer: fedokawaii inventory modified
+answer: kawa-inventory modified
 proof: grep -q 'kawa-inventory modified' bin/kawa-inventory
 ```
 
@@ -74,7 +74,7 @@ The table is made when you ask for it. It reads Fedora's package database for ve
 Peek: how many programs the table holds.
 
 ```peek
-fedokawaii inventory --tsv | wc -l
+kawa-inventory --tsv | wc -l
 ```
 
 ## mistakes
@@ -87,7 +87,7 @@ fedokawaii inventory --tsv | wc -l
 q: Which column says where a program comes from?
 a: FROM
 q: Which command lists the programs this desktop patched?
-a: fedokawaii inventory modified
+a: kawa-inventory modified
 q: What is a hunk?
 a: one changed place in a file
 ```

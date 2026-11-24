@@ -14,7 +14,7 @@ a: json.loads
 ```
 
 ## example
-A tiny server in your program, and a client asking it for a file:
+A tiny server in your program, and a client asking it for a file. The thread line lets the server run beside the rest of the program:
 
 ```file hello.txt
 hello from the server
@@ -53,15 +53,15 @@ The answer has three parts: the status code, a few header lines such as Content-
 ## exercise
 Warm-up: Predict first. If you ask the example's server for /nothing.txt, which status code comes back? The second hint tells.
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim hello.txt and press [[Enter]], then i. Write hello from the server, press [[Esc]], type :wq and press [[Enter]]. Type nvim http1.py and press [[Enter]], then i. Write the example's six code lines: the three imports, then server =, then the threading line, then reply =. Add the two prints. Press [[Esc]], type :wq and press [[Enter]]. Type python3 http1.py and press [[Enter]]. Two lines?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim hello.txt and press [[Enter]], then i. Type hello from the server and press [[Esc]], then type :wq and press [[Enter]]. Type nvim http1.py and press [[Enter]], then i. Type the example's eight code lines. Press [[Esc]], type :wq and press [[Enter]]. Type python3 http1.py and press [[Enter]]. The server logs a line of its own, GET /hello.txt, and then your two lines come.
 
-Stretch: Change hello.txt in the reply line to nothing.txt and run again. Python stops with an error. Read its last line. Which number is the status code, and what does the rest say? Put hello.txt back.
+Stretch: Change hello.txt in the reply line to nothing.txt and run again. Python stops with an error. Which number in its last line is the status code? Put hello.txt back. Now explain it in your own words: type nvim ~/notes/explain-http.md and press [[Enter]], then i. Write what the browser sends, what the answer holds, and what 404 means. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 The server looks for the file in the folder you started it in. A file that is not there is the classic 404.
 ```
 ```hint
-The warm-up answer is 404. The last line reads urllib.error.HTTPError: HTTP Error 404: File not found. The 404 is the status code, and the rest is its short name.
+The warm-up answer is 404. The last line reads urllib.error.HTTPError: HTTP Error 404: File not found. The 404 is the status code, and the rest is its short name. Your note says: the browser asks for a path, GET /hello.txt; the answer holds a status code, headers and the body; 404 means that path is not there.
 ```
 
 ## check

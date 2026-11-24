@@ -38,7 +38,7 @@ the books window: every book in ~/books, with how far you are in each
 a file of letters only, with no hidden format: any program can open it
 ```
 
-Each book shows a mark: 87/120 is page 87 of 120, done is finished, and new is unopened beside one you began. Press Enter to read it where you stopped. In the notes, the first time you open them each day, the date becomes a heading. You can type at once. [[Tab]] turns to your next note, and [[Ctrl+N]] starts a new one.
+Each book shows a mark: 87/120 is page 87 of 120, done is finished, and new is unopened beside one you began. Press Enter to read it where you stopped. In the notes, the first time you write each day, the date becomes a heading. You can type at once. [[Tab]] turns to your next note, and [[Ctrl+N]] starts a new one.
 
 ## exercise
 Warm-up: Predict first. You close the notes window with the mouse, without pressing [[Super+N]]. Is what you typed lost?
@@ -97,4 +97,4 @@ Next: repair and verify, how the system checks itself and puts itself right.
 
 ## checked
 - The fedokawaii Guide §16.2 and §16.3, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- zathura, 2026.07: https://pwmt.org/projects/zathura/documentation/
+- zathura, 2026.07.18: https://pwmt.org/projects/zathura/documentation/

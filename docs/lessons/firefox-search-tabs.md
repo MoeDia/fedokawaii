@@ -39,11 +39,7 @@ the site that answers what you type in the address bar; set in Settings, Search
 a word with @ in front, such as @wikipedia, that sends a search straight to one site
 ```
 
-```term MDN
-Mozilla's free web docs site, the reference web developers read
-```
-
-Type @ alone in the address bar: Firefox lists its search shortcuts. @wikipedia goes to Wikipedia, @mdn to MDN's web docs, @ddg to DuckDuckGo. Type the shortcut, a space, then your words.
+Type @ alone in the address bar: Firefox lists its search shortcuts. @wikipedia goes to Wikipedia, @ddg to DuckDuckGo, @google to Google. Type the shortcut, a space, then your words.
 
 Inside a page, [[Ctrl+F]] opens the find bar along the bottom of the window. It counts as you type: 3 of 14 matches means the third place of fourteen. [[Enter]] goes to the next, [[Shift+Enter]] back one. [[Esc]] closes it. Case does not count, and parts of words are found too, unless you tick Match Case or Whole Words in the bar.
 
@@ -108,5 +104,5 @@ Next: extensions, what each one may see, and the settings that keep your browsin
 ## checked
 - Firefox's own key table, as installed (browser/omni.ja; Ctrl+H the history sidebar, Ctrl+Shift+Y downloads on Linux; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/browser/locales/en-US/browser/browserSets.ftl
 - Firefox's find bar (its labels and the match count), 160.0: https://searchfox.org/firefox-release/source/toolkit/locales/en-US/toolkit/main-window/findbar.ftl
-- Firefox's search shortcuts (each engine's alias gets an @: ConfigSearchEngine; the engines and their addresses: search-config-v2.json in omni.ja), 160.0: https://searchfox.org/firefox-release/source/toolkit/components/search/ConfigSearchEngine.sys.mjs
+- Firefox's search shortcuts (each engine's alias gets an @: ConfigSearchEngine; the engines and their addresses: search-config-v2.json in omni.ja, where @mdn is for the aurora and nightly channels only, so not in 160.0), 160.0: https://searchfox.org/firefox-release/source/toolkit/components/search/ConfigSearchEngine.sys.mjs
 - The fedokawaii Guide §14.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

@@ -32,7 +32,7 @@ backup on ####-##-##
 Find a word with a search box. Find a shape, like any date, with a pattern.
 
 ```term regex
-a pattern that describes a shape of text; \d is any one digit, \w any letter or digit
+a pattern that describes a shape of text; \d is one digit, \w one letter, digit or _
 ```
 ```term raw string
 a string with an r before the quote, r"\d": Python leaves each backslash alone
@@ -43,7 +43,7 @@ Letters in a pattern match themselves. \d matches one digit. A count after a pie
 ## exercise
 Warm-up: Predict first. What does re.findall(r"\d+", "room 12 floor 3") give: how many items, and which? The second hint tells.
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim dates.py and press [[Enter]], then i. Write import re. Then line = "backup ran on 2026-11-09 and again on 2026-11-10". Then print(re.findall(r"\d{4}-\d{2}-\d{2}", line)). Press [[Esc]], type :wq and press [[Enter]]. Type python3 dates.py and press [[Enter]]. Two dates?
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim dates.py and press [[Enter]], then i. Type import re and press [[Enter]]. Type line = "backup ran on 2026-11-09 and again on 2026-11-10" and press [[Enter]]. Type print(re.findall(r"\d{4}-\d{2}-\d{2}", line)) and press [[Enter]]. Press [[Esc]], type :wq and press [[Enter]]. Type python3 dates.py and press [[Enter]]: a list of two dates.
 
 Stretch: Change the pattern to r"\d{4}-\d{2}" and run again. What do you get, and why does a shorter pattern still match? Then try r"\d{4}-\d{2}-\d{2}$". Which matches survive, and what does the $ mean?
 

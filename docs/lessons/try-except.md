@@ -60,15 +60,15 @@ except ValueError:
 print("d")
 ```
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]], then cat notes.txt and [[Enter]]: one, two, three. If it says No such file, see the answer. Type nvim safe.py and press [[Enter]], then i. Type def load(path): and press [[Enter]]. Type try: and [[Enter]]. Type with open(path) as f: and [[Enter]]. Type return f.readline().strip() and [[Enter]]. Press [[Backspace]] until the cursor is under the t of try. Type except FileNotFoundError: and [[Enter]], then return "missing" and [[Enter]] twice. Press [[Backspace]] until the cursor is at the left edge. Type print(load("notes.txt")), [[Enter]], then print(load("nothing.txt")). Press [[Esc]], type :wq and press [[Enter]]. Type python3 safe.py and press [[Enter]]: one, then missing.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type cat notes.txt and press [[Enter]]: one, two, three (else see the answer). Type nvim safe.py and press [[Enter]], then i. Type def load(path): and press [[Enter]]. Type try: and press [[Enter]]. Type with open(path) as f: and press [[Enter]]. Type return f.readline().strip() and press [[Enter]]. Press [[Backspace]] until the cursor is under the t of try. Type except FileNotFoundError: and press [[Enter]]. Type return "missing" and press [[Enter]] twice. Press [[Backspace]] until the cursor is at the left edge. Type print(load("notes.txt")) and press [[Enter]]. Type print(load("nothing.txt")). Press [[Esc]], type :wq and press [[Enter]]. Type python3 safe.py and press [[Enter]]: one, then missing.
 
-Stretch: Find the bug. In safe.py, open(path) becomes open(pth), and except FileNotFoundError: becomes a bare except:. Both lines now print missing. Why? Then choose and say why: which except shows the typo at once?
+Stretch: Find the bug. In safe.py, open(path) becomes open(pth), and except FileNotFoundError: a bare except:. Both lines print missing. Why? Put safe.py back. Then explain it in your own words: type nvim ~/notes/explain-try.md and press [[Enter]], then i. Write what try and except do, and why you name the exception. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In the warm-up, follow the run line by line and stop where int fails. In the stretch, ask which exception open(pth) raises first.
 ```
 ```hint
-The warm-up: a, c, d; b is skipped. The stretch: pth is unknown, so NameError rises, and the bare except catches it as if the file were missing. except FileNotFoundError lets the NameError through, with its traceback.
+The warm-up: a, c, d; b is skipped. The stretch: pth is unknown, so NameError rises, and the bare except catches it as if the file were missing. except FileNotFoundError lets the NameError through, with its traceback. Your note says: try runs a step; except catches the named exception and the run goes on; a bare except hides typos, so name it.
 ```
 
 ## check
