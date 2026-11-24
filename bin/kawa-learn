@@ -806,14 +806,38 @@ def behind():
     return out
 
 
+def behind_text(le):
+    """the Behind-the-scenes words for the page: its peek a block of text; the picture is drawn by the
+    page's own picture step, not as a fence here"""
+    text = re.sub(r"^```picture\n.*?\n```\n?", "", le["behind"], flags=re.M | re.S)
+    return re.sub(r"^```peek\n", "```text\n", text, flags=re.M).strip("\n")
+
+
+def quiz_text(pairs):
+    """a quiz's questions on the page, numbered; the answers stay with the quiz"""
+    return "\n\n".join(f"{n}. {q}" for n, (q, _) in enumerate(pairs, 1))
+
+
 def page_text(le, answer=False, said=None):
-    """a lesson as the page shows it: the idea under the page's own heading, the exercise, the
-    check; under them what the last try said, and the answer when asked for"""
-    out = [le["idea"], "## exercise", le["exercise"], "## check", check_text(le)]
+    """a lesson as the page shows it (docs/lesson-standard.md, the page): standard 2 holds remember,
+    example, idea, exercise, check, behind, mistakes and quiz in that order; standard 1 the idea under
+    the page's own heading, the exercise, the check; under them what the last try said, and the
+    answer when asked for"""
+    if le.get("standard") == 2:
+        out = []
+        if le["remember"]:
+            out += ["## remember", quiz_text(le["remember"])]
+        out += ["## example", le["example"], "## idea", le["idea"]]
+    else:
+        out = [le["idea"]]
+    out += ["## exercise", le["exercise"], "## check", check_text(le)]
     if said:
         out += ["## not yet", said_text(said)]
     if answer:
         out += ["## answer", answer_text(le)]
+    if le.get("standard") == 2:
+        out += ["## behind", behind_text(le), "## mistakes", "\n".join("- " + x for x in le["mistakes"]),
+                "## quiz", quiz_text(le["quiz"])]
     return "\n\n".join(out) + "\n"
 
 
