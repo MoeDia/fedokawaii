@@ -52,7 +52,7 @@ Stretch: Predict first. You are on desk 2 with two windows. You press [[Super+Sh
 Sending moves a window, not you. Super+Tab remembers the desk you came from.
 ```
 ```hint
-After Super+Shift+1 you are still on 2, with one window. You had come to 2 from 3, so Super+Tab takes you to 3, which is empty now. The sent window waits on 1, beside the browser.
+After Super+Shift+1 you are still on 2, with one window. You had come to 2 from 3, so Super+Tab takes you to 3, which is empty now. The sent window waits on desk 1.
 ```
 
 ## check

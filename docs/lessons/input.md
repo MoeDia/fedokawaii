@@ -52,7 +52,7 @@ a | b: what a prints becomes what b reads
 ## exercise
 Warm-up: Predict first. In a terminal, type python3 -c 'print(input("? ") * 2)' and press [[Enter]]. Type 4 and press [[Enter]]. Will you see 8 or 44? Then try it with int around the input.
 
-Real: Type cd ~/dojo/py and press [[Enter]], then nvim tea.py and [[Enter]], then i. Ask "cups? ", turn the answer into a number with int, and keep it in cups. Print cups times 2, then the word spoons, a space between. Press [[Esc]], type :wq and press [[Enter]]. Run python3 tea.py, type 3 and press [[Enter]]: cups? 6 spoons.
+Real: Type cd ~/dojo/py and press [[Enter]], then nvim tea.py and [[Enter]], then i. Ask "cups? ", turn the answer into a number with int, and keep it in cups. Print cups times 2, then the word spoons, a space between. Press [[Esc]], type :wq and press [[Enter]]. Run python3 tea.py, type 3 and press [[Enter]]: the next line says 6 spoons.
 
 Stretch: Run it again and answer cups? with three, in letters. Read the last line of the error. Which order failed, and why?
 

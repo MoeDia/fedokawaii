@@ -27,7 +27,7 @@ each part answers a click with a panel right under it
 ```
 
 ## idea
-The bar is a window like any other, across the top. Read it from left to right.
+The bar is a strip across the top, not a window. Read it from left to right.
 
 On the left stand three boxes, one for each desk. In the middle are the date, the clock to the second, and the weather. At the right end is an arrow: a click on it opens quick settings.
 
@@ -40,7 +40,7 @@ Before the arrow, a tile shows only while it has something to say: music, a time
 ## exercise
 Warm-up: Name the parts aloud, left to right, without clicking. Then point at the date, the time and the weather, and watch each turn vermilion.
 
-Real: Click the time and pick 5 min. A timer counts down near the arrow. Click the time again and cancel it. Then press the volume up key once: the speaker and its number show on the bar, then go.
+Real: Click the time and pick 5 min. A timer counts down near the arrow. Click the time again and cancel it. Then press the volume up key once: the speaker and its number show on the bar, then go. No such key? Hold [[Super]] and turn the mouse wheel: it moves 2 at a time.
 
 Stretch: Predict first. How much does one press of the volume key change the volume? Press it twice, read both numbers, and compare. Press volume down twice. Then click the arrow and close quick settings with a click outside it.
 

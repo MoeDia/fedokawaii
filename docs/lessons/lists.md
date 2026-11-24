@@ -47,7 +47,7 @@ len gives how many values a list holds, as it gave the length of a string. .appe
 ## exercise
 Warm-up: Predict first. For desks = ["code", "web", "games"], what are desks[1] and desks[-1]? Check in a terminal: python3 -c 'desks = ["code", "web", "games"]; print(desks[1], desks[-1])' and [[Enter]].
 
-Real: In ~/dojo/py, type nvim shelf.py and press [[Enter]], then i. Make a list called books with three titles of your choice. Add a fourth, "Emma", with append. Print the last one using [-1]. Print how many there are. Print whether "Dune" is in the list. Press [[Esc]], type :wq and press [[Enter]]. Run python3 shelf.py. Then change one title to Dune and run it again: the last line turns True. Change it back.
+Real: In ~/dojo/py, type nvim shelf.py and press [[Enter]], then i. Make a list called books with three titles of your choice, but not Dune. Add a fourth, "Emma", with append. Print the last one using [-1]. Print how many there are. Print whether "Dune" is in the list. Press [[Esc]], type :wq and press [[Enter]]. Run python3 shelf.py. Then change one title to Dune and run it again: the last line turns True. Change it back.
 
 Stretch: Find the bug. A list of three books, and print(books[3]) stops with IndexError. Why? Fix it two ways: with a number, and with -1.
 

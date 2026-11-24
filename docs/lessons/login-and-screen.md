@@ -28,7 +28,7 @@ the screen that hides your desktop until your password is typed
 After a login, the desktop appears a few seconds later. It holds the bar, the wallpaper and your windows. There is no taskbar, no tray, and no title bar on a window. Everything is reached by a key or from the bar.
 
 ```term bar
-the window across the top: the desks on the left, the clock in the middle, an arrow on the right
+the strip across the top: the desks on the left, the clock in the middle, an arrow on the right
 ```
 ```term desk
 a screen of its own for one task; the bar shows each as a small box
@@ -45,7 +45,7 @@ Stretch: Back on the desktop, touch nothing yet. Find three things on the bar wi
 The key that finishes a line is the same everywhere: in a form, in a chat, here.
 ```
 ```hint
-It is the big key on the right of the letters, the one that starts a new line.
+It is the big key on the right of the letters, the one that starts a new line. For the Stretch: the filled box is the desk you are on.
 ```
 
 ## check
@@ -84,6 +84,7 @@ ls -l /etc/shadow
 
 ## mistakes
 - Caps Lock on: the password goes in as capitals and is refused. Press Caps Lock, then type again.
+- A first key on a dark lock screen only wakes it: if the password fails, press a key, then type it all again.
 - Waiting on the lock screen: after a minute and a half the computer sleeps. Unlock right away.
 
 ## quiz

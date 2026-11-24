@@ -58,7 +58,7 @@ Stretch: Predict, then try. What does print("moon" + 3) do? Run it with python3 
 A method goes after the value and a dot. An f-string needs both the f and the curly braces.
 ```
 ```hint
-word.upper() for the first line. f"{count} {word}" for the second: a space between the two braces. len(word) for the third.
+Stretch: "moon" + str(3), and f"moon{3}". Real: word.upper() for the first line. f"{count} {word}" for the second: a space between the two braces. len(word) for the third.
 ```
 
 ## check

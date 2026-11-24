@@ -58,7 +58,7 @@ Stretch: Predict first. On paper, make two columns: window and panel. Put each o
 A window stays when you look elsewhere. A panel waits for you, then goes.
 ```
 ```hint
-Watch what Esc does: a panel goes, a window stays.
+Watch what Esc does: a panel goes, a window stays. Windows: [[Super+Return]], [[Super+B]], [[Super+E]]. Panels: [[Super+Space]], [[Super+X]], [[Super+/]].
 ```
 
 ## check

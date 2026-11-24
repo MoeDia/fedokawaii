@@ -76,7 +76,7 @@ grep -nE 'kawa-(quick|power|help)"' ~/.local/src/dwl/config.h
 
 ## mistakes
 - Pressing [[Enter]] in the power menu just to look: it opens on lock, so the screen locks.
-- Choosing restart with work open: every program ends at once, without asking to save.
+- Pressing restart twice with work open: the second press does it, and every program ends without asking to save.
 
 ## quiz
 ```quiz

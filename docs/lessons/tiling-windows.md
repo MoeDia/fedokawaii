@@ -45,13 +45,13 @@ Warm-up: Press [[Super+Return]] three times. Watch each new terminal find its pl
 
 Real: Press [[Super+J]] slowly, and follow the vermilion frame from window to window. Stop on the bottom-right window. Press [[Super+Shift+Return]]. It moves into the largest place, and the old first window moves to the top right. Type ls (it lists the files in a folder) and press [[Enter]], to be sure where your typing goes.
 
-Stretch: Predict first. You have three windows. You open a fourth. Sketch on paper where you think it will go. Then press [[Super+Return]] and compare. Close all but one with [[Super+Q]].
+Stretch: Predict first. You have three windows. You open a fourth. Sketch on paper where you think it will go. Then press [[Super+Return]] and compare. Close all but one with [[Super+Q]]. Now explain the spiral in your own words: type nvim ~/notes/explain-spiral.md and press [[Enter]], then i. Write it, press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 Follow the frame: the vermilion one is the window your keys go to.
 ```
 ```hint
-Move the frame to the window you want with Super and J, then give it the big seat with Super, Shift and Return.
+Move the frame with [[Super+J]], then give the big seat with [[Super+Shift+Return]]. Stretch: the fourth window joins the right side, in three equal rows. Your note: the first window is the largest, on the left; each later one splits what is left; the focus is the vermilion frame; the big place can be given away.
 ```
 
 ## check

@@ -54,13 +54,13 @@ Warm-up: Predict first. How many lines does for i in range(4): print(i) write, a
 
 Real: In ~/dojo/py, type nvim each.py and press [[Enter]], then i. Make a list books with two titles: "Kokoro" and "Emma". Write a for loop that prints each title with its length, as Kokoro 6. After the loop, not indented, print done. Press [[Esc]], type :wq and press [[Enter]]. Run python3 each.py.
 
-Stretch: Predict, then try. Indent the print("done") line by four spaces, so it sits inside the loop. How many times does done print now? Put it back.
+Stretch: Predict, then try. Indent the print("done") line by four spaces, so it sits inside the loop. How many times does done print now? Put it back. Last, explain for in your own words: type nvim ~/notes/explain-for.md and press [[Enter]], then i. Write it, press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 for title in books: then, indented, an f-string with {title} and {len(title)}.
 ```
 ```hint
-print(f"{title} {len(title)}") inside; print("done") at the left edge. Indented, done prints once a turn: twice.
+print(f"{title} {len(title)}") inside; print("done") at the left edge. Indented, done prints once a turn: twice. Your note: for takes each value in turn; the name holds it; the indented lines repeat; the line after, not indented, runs once; range(n) counts from 0 to n - 1.
 ```
 
 ## check

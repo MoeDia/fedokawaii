@@ -51,13 +51,13 @@ Warm-up: Predict first: True or False? 3 > 3, 3 >= 3, "a" == "a". Check each in 
 
 Real: In ~/dojo/py, type nvim door.py and press [[Enter]], then i. Read a number with input and int, as tea.py did, and keep it in age. If it is 18 or more, print open. Otherwise print closed. Press [[Esc]], type :wq and press [[Enter]]. Run python3 door.py three times. It waits without a question: type 5 and press [[Enter]], then 18, then 40. Say aloud what you expect before each.
 
-Stretch: Add a third choice. Between if and else, an elif line asks another condition, and is checked only if the first was false. Print soon for 16 and 17.
+Stretch: Add a third choice. Between if and else, an elif line asks another condition, and is checked only if the first was false. Print soon for 16 and 17. Last, explain if and else in your own words: type nvim ~/notes/explain-if.md and press [[Enter]], then i. Write it, press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 The condition for open is age >= 18. Four spaces before each print.
 ```
 ```hint
-elif age >= 16: goes between the if block and else, with its own indented print("soon").
+elif age >= 16: goes between the if block and else, with its own indented print("soon"). Your note: if runs its block only when the condition is True; else runs when it is not; the indent shows what belongs to each; == asks, = stores.
 ```
 
 ## check

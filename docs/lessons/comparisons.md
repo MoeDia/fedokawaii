@@ -50,7 +50,7 @@ Warm-up: Predict first: True or False? 4 != 4, not 4 == 4, "b" > "a". Check each
 
 Real: In ~/dojo/py, type nvim truth.py and press [[Enter]], then i. Put 7 in a variable n. Print four comparisons, one a line. First: n equal to 7. Second: n not equal to 7. Third: n more than 5 and less than 10. Fourth: n less than 5 or more than 10. Write down your four guesses. Press [[Esc]], type :wq and press [[Enter]]. Run python3 truth.py and compare.
 
-Stretch: Find the bug. This line should print True for 7, but prints False: print(n > 5 and < 10). It is not even run: Python stops with a SyntaxError. Fix it. Then predict what print(5 < n < 10) writes, and try it.
+Stretch: Find the bug. This line should print True for 7: print(n > 5 and < 10). It is not even run: Python stops with a SyntaxError. Fix it. Then predict what print(5 < n < 10) writes, and try it.
 
 ```hint
 Each side of and is a whole question: n > 5 is one, n < 10 is the other.

@@ -56,13 +56,13 @@ Warm-up: Predict first. Write down what 10 // 3 and 10 % 3 give. Then open a ter
 
 Real: In ~/dojo/py, type nvim sharing.py and press [[Enter]]. Press i to type. Put 17 in a variable called sweets, and 5 in a variable called friends. Print how many sweets each friend gets. On the next line, print how many are left over. Press [[Esc]], type :wq and press [[Enter]]. Run python3 sharing.py: you see 3, then 2.
 
-Stretch: Predict first, again. If sweets were 20, what would the two lines be? Type nvim sharing.py and press [[Enter]]. Move to 17 with the arrow keys, press i, delete 17 and type 20. Press [[Esc]], type :wq and press [[Enter]]. Run it and compare. Then put 17 back the same way.
+Stretch: Predict first, again. If sweets were 20, what would the two lines be? Type nvim sharing.py and press [[Enter]]. Press [[End]], then a, then [[Backspace]] twice, and type 20. Press [[Esc]], type :wq and press [[Enter]]. Run it and compare. Then put 17 back the same way. Last, explain // and % in your own words: type nvim ~/notes/explain-share.md and press [[Enter]], then i. Write it, press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 Each friend's share is the whole part. The leftover is the remainder.
 ```
 ```hint
-Use the variables, not the numbers: sweets // friends, then sweets % friends.
+Use the variables, not the numbers: sweets // friends, then sweets % friends. Stretch: 20 shared among 5 is 4, with 0 left over. Your note: // gives the whole part of a share, % gives what is left, and each is a sign between two numbers.
 ```
 
 ## check

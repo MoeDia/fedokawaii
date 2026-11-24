@@ -72,7 +72,7 @@ print(City)
 Four lines: give a value, print, give a new value, print.
 ```
 ```hint
-The first two lines are name = "Dia" and print(name).
+The first two lines are name = "Dia" and print(name). The Stretch bug: City with a capital C is a name never given a value, so line 2 fails.
 ```
 
 ## check

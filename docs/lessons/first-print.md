@@ -43,13 +43,13 @@ the program that reads a .py file and does its orders
 ```
 
 ## exercise
-Warm-up: Open a terminal with [[Super+Return]]. Type mkdir -p ~/dojo/py and press [[Enter]]. Then type cd ~/dojo/py and press [[Enter]]. This folder is where your Python practice lives.
+Warm-up: Open a terminal with [[Super+Return]]. Type mkdir -p ~/dojo/py and press [[Enter]]: it makes a folder. Then type cd ~/dojo/py and press [[Enter]]: you step into it. The ~ is your home folder. This folder is where your Python practice lives.
 
 ```term terminal
 a window where you type orders for the computer, one line at a time
 ```
 
-Real: Type nvim hello.py and press [[Enter]]. Press i, so your keys type text. Write one print line that says Konnichiwa. Press [[Esc]], type :wq and press [[Enter]]: the file is saved and nvim closes. Now type python3 hello.py and press [[Enter]]. You see Konnichiwa.
+Real: Type nvim hello.py and press [[Enter]]: nvim is a text editor. Press i, so your keys type text. Write one print line that says Konnichiwa. Press [[Esc]], type :wq and press [[Enter]]: the file is saved and nvim closes. Now type python3 hello.py and press [[Enter]]. You see Konnichiwa.
 
 Stretch: Predict first, then run. Make a second file, two.py, the same way. Give it two print lines: Ohayou on the first, Konnichiwa on the second. Before you run it, write down which word you expect on top. Then run python3 two.py and compare.
 
