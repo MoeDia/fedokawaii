@@ -5046,7 +5046,7 @@ analogue, or turning a card off).
 5. **Esc** (or **q**) closes the mixer; your choices stay. A click on a row works too: the
    mouse drags the bars, a right click on a device makes it the default.
 
-<!-- fig:app-wiremix | wiremix, the mixer, on its Playback tab with mpv playing two streams at 80 % and 55 %: the level bars in teal, the peak meters in matcha, the chosen stream marked at the left, on the dark theme; the same on the light. -->
+<!-- fig:app-wiremix | wiremix, the mixer, on its Playback tab with mpv playing two streams at 80 % and 55 %: the level bars in blue, the peak meters in green, the chosen stream marked at the left, on the dark theme; the same on the light. -->
 
 | In wiremix | Does |
 |---|---|
