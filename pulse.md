@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 08:05): 36 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c su1 gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 05:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
+ROWS LEFT (Tue 24 Nov 08:10): 36 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c su1 gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 05:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
 
 # Built, for your look (Tue 24 Nov 08:01; nothing waits on it, your no reopens it)
 
@@ -6,7 +6,7 @@ ROWS LEFT (Tue 24 Nov 08:05): 36 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x
 - **The FK name** (fk1): the mock: ~/.local/share/r29/fk/fk1-mock.png.
 
 Undo of each: the commit named here or on its plan row, reverted, then the next apply.
-overseer: 07:13 Tue, 34 open findings (O6 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O62 O64 O65 O66 O67 O68 O69 O70 O72 O74-O81 + ruling O9; O77 is a ruling too). Checked fixed this pass: O73 (main and fk1m: check-packages clean, test_report_rows 293/0, test_torture 218/0 on fk1m, all re-run by the overseer). Re-run: test_isolation 13/0, test_lesson_page 37/0 and test_lesson_wording 8/0 on the tree, test_learn 271/1 on the tree (lane C mid-edit). Looked at full size: lp1's shots (dark mid pic3, light top pic2 end), x03's crop, desktop-dark, menus, lock figures. New: O79 (ready.md shows him x03's rejected crop, and lp1's 'end' shot is the top again; lp1 not committed), O80 (six nitpick proofs say lessons 59-129 are unwritten: all 71 are in docs/lessons/wip, 0 missing; nobody has a row to promote them → lp3), O81 (lock figure without its box's left and top edges; Guide §35.1's fifteen entries; desktop figures still without a cursor). Pace: 7 commits 06:11-07:05; 800 nitpicks open, 1 settled in the hour; 35 plan rows open; lane C on Opus since 06:46 (lp1: the best sitting of the night), lane A sonnet. Budget: meter not readable (O61). No tag. Liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer all active. FK1.0 DONE: no.
+overseer: 08:07 Tue, 35 open findings (O6 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O62 O64 O65 O66 O67 O68 O69 O70 O72 O74 O76 O78 O79 O80 O82 O83 O84 + rulings O9 O77). Checked fixed this pass: O81 (lock figure's four edges and corners measured alike in both themes; Guide's fifteen entries gone; desktop cursor and uptime seen), O75 but for the TUI figures. Re-run: test_lesson_page 37/0, test_lessons 74/0, test_lesson_wording 8/0, test_lessons_course 11/0, test_nitpicks 11/0 on the tree; test_learn NOT re-run by the overseer. No test weakened in cb455293..f1930417. Looked at full size: lp1's end2 (dark) and end (light), lock, desktop-dark, the seven TUI figures against HEAD's. Lanes' work since lp2 is good (lp3: Super+U taught as it is, with a red-first case). New: O82 (PRODUCT BUG: neovim's autocomplete popup covers the picker's prompt, Space / finds 0 of 8 and Space Space filters nothing; proved with and without it, his installed config is the same; no test presses a key in the picker), O83 (60a1f269's nvim-picker, lazygit-log, lazygit-commit do not show their captions; no weather in the bar; '0/0' called the kit's), O84 (798 nitpicks open, 2 settled in the hour; the order for lane C after lp3). Pace: 7 commits 07:23-08:07; lane A's eighth x01 sitting since 06:06, lane C on lp3. Budget: meter not readable (O61). No tag. Liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer all active. FK1.0 DONE: no.
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -178,7 +178,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 08:05 Dubai
+# Round 29 pulse, Tue 24 Nov 08:10 Dubai
 
 Plan: 171 done, 2 now, 2 running, 32 todo, 3 wait
 
@@ -387,6 +387,7 @@ Plan: 171 done, 2 now, 2 running, 32 todo, 3 wait
 ## Last commits
 
 ```
+60a1f269 Tue 08:06 r29 A: x01: Guide figures nvim-whichkey/picker/split, lazygit-commit/log, yazi-preview re-made from today's desktop (kit plays, demo folder); nvim-grep kept (kit grep 0/0, open); test_learn 272/0
 f1930417 Tue 07:48 r29 A: x03: plan note, live bar read before the font is live
 c8aeed9f Tue 07:42 r29 A: O81.3: desktop-dark/light, bar figures again with the cursor (foot's blink off in the play) and a plausible uptime (2d 3h 12m, the figure's fetch only); test_learn 272/0
 121d06ca Tue 07:35 r29 C: lp2: nine lessons true to today's desktop: the power menu's four rows and the log out chord, the bar as a window (boxes, arrow, what runs), the lock's box and squares, quiet, three desks; design-system's cursor line says which menu; test_lessons 74/0, course 5/0, wording 8/0, lesson_page 37/0, review 31/0; pages shot both themes; lp3 now
@@ -401,7 +402,6 @@ bcd460b8 Tue 06:45 r29 A: O75.2-3: desktop-dark/light, bar, menus, lock figures 
 8215cdc4 Tue 06:17 r29 C: n03: 10 lesson/dojo nitpick rows read against the tree (1 closed S16.4a, 9 open with their fail named: lessons 59-129 unwritten, lua not installed here); 0 sheets, tests test_lessons_course 5/0, test_lessons 74/0, test_dojo 26/0, test_dojo_real 10/0
 9e96783b Tue 06:11 r29 A: figures: app-yazi, app-nvim, app-lazygit, app-btop re-made from today's desktop (demo repo for lazygit and yazi); test_learn not run
 2073b892 Tue 06:07 r29 C: plan: ws2 run 2 read, run 3 started
-f73c23f8 Tue 06:02 r29 A: plan: x01 note, desktop/bar/osd figures done
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
