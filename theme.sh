@@ -814,7 +814,7 @@ fi
 # the profile Firefox opens: its install's own (profiles.ini's [Install…] Default=, which Firefox makes
 # and keeps for itself; a profile beside it is never opened), under ~/.mozilla/firefox while that folder
 # exists, else ~/.config/mozilla/firefox (Firefox 147+, bugzilla.mozilla.org/259356 comment 228, read
-# 23 Nov 2026). With no profile yet Firefox makes it: one start with no window, then the link.
+# 23 Nov 2026). With no profile yet Firefox makes it: one start with no window, its add-ons in with it, then the link.
 FX_SRC=$TARGET_HOME/.config/fedokawaii/firefox/userChrome.css
 FX_DIR=$TARGET_HOME/.mozilla/firefox
 [[ -d $FX_DIR ]] || FX_DIR=$TARGET_HOME/.config/mozilla/firefox
@@ -826,9 +826,18 @@ fx_profile() {   # the folder of the profile Firefox opens, or nothing
 TOTAL=$((TOTAL + 1))
 FX_PROFILE=$(fx_profile)
 if [[ -z $FX_PROFILE ]] && command -v firefox >/dev/null && ! ((CHECK)); then
-  FX_SHOT=$(mktemp -u /tmp/fedokawaii-fx.XXXXXX.png)
-  U timeout 60 firefox --headless --no-remote --screenshot "$FX_SHOT" about:blank >>"$LOG_FILE" 2>&1 || true
-  rm -f "$FX_SHOT"
+  # (it runs until the policy's add-ons are in, a minute at most: an add-on opens its welcome page once, the moment
+  # it is installed — here, where nobody sees it, so that his first window is one blank tab: S119.4)
+  # shellcheck disable=SC2016   # (the user's shell expands it)
+  U timeout 90 bash -c 'firefox --headless --no-remote about:blank & p=$!
+    for ((i = 0; i < 120; i++)); do
+      kill -0 $p 2>/dev/null || break
+      x=("$HOME"/.mozilla/firefox/*/extensions/*.xpi "$HOME"/.config/mozilla/firefox/*/extensions/*.xpi)
+      n=0; for f in "${x[@]}"; do [[ -e $f ]] && ((++n)); done
+      ((n >= $1)) && { sleep "${FK_FX_WAIT:-5}"; break; }
+      sleep 0.5
+    done
+    kill -TERM $p 2>/dev/null; wait $p' fx "$(grep -c '"force_installed"' /etc/firefox/policies/policies.json 2>/dev/null || true)" >>"$LOG_FILE" 2>&1 || true
   FX_DIR=$TARGET_HOME/.mozilla/firefox; [[ -d $FX_DIR ]] || FX_DIR=$TARGET_HOME/.config/mozilla/firefox
   FX_PROFILE=$(fx_profile)
   [[ -n $FX_PROFILE ]] && CHANGED+=("$FX_DIR/$FX_PROFILE (Firefox's profile, made by Firefox)")

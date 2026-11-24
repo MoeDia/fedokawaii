@@ -2,13 +2,14 @@
 """build-lock4.py — the lock's pictures, design LOCK4 (inbox S185, design/lock/LOCK4-*.png).
 
 The ground is the desk's one solid colour (S206.1: DESK in tools/build-themes.py, the wallpaper's default too;
-the weave it replaced went into the wallpaper pack, tools/kanji.py); the box 360 x 40 at y 520 is a window's: ground, the 1 px unfocused border, the 4 px gold corners; a typed key's
+the weave it replaced went into the wallpaper pack, tools/kanji.py); the box 360 x 40 at y 520 is a window's, as the bar's: the theme's ground, rule and gold; a typed key's
 mark is a 10 x 10 square in the ink, the newest in the accent (S188). Writes lock-ground.png (the ground alone), saver-wall.png + saver-scene.txt (the screensaver: the same), lock-box.png
 (the box alone, 360 x 40), lock-flower.png (the ink square), lock-flower-new.png (the accent one), lock-caret.png (2 x 14 accent bar) into --out/<mood>/.
 """
 import argparse
 import importlib.util
 import pathlib
+import re
 import sys
 from PIL import Image
 
@@ -19,10 +20,14 @@ _spec.loader.exec_module(_themes)
 
 W, H = 1920, 1080
 BOX = (780, 520, 360, 40)
-INK = {
-    "dark": {"fill": (28, 25, 22), "border": (96, 40, 30), "gold": (226, 181, 64), "accent": (235, 83, 36), "ink": (231, 207, 161)},
-    "light": {"fill": (238, 232, 210), "border": (176, 120, 100), "gold": (170, 120, 20), "accent": (200, 64, 28), "ink": (18, 38, 37)},
-}
+THEMES = pathlib.Path(__file__).resolve().parent.parent / "configs/home/.config/fedokawaii/themes"
+
+
+def inks(mood):
+    """the theme's own tokens (waybar.css, what the bar's box is drawn with), never a number of its own"""
+    css = (THEMES / mood / "waybar.css").read_text()
+    tok = {k: tuple(bytes.fromhex(v)) for k, v in re.findall(r"@define-color (\w+) +#([0-9a-f]{6});", css)}
+    return {"fill": tok["ground"], "border": tok["rule"], "gold": tok["gold"], "accent": tok["accent"], "ink": tok["text"]}
 
 
 def solid(mood):
@@ -45,7 +50,7 @@ def box(im, ink):
 
 
 def build(d, mood):
-    ink = INK[mood]
+    ink = inks(mood)
     ground = solid(mood)
     ground.save(d / "lock-ground.png", optimize=True)
     scene = ground.copy()
@@ -65,6 +70,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="the lock's pictures, LOCK4")
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args()
-    for m in INK:
+    for m in _themes.DESK:
         (a.out / m).mkdir(parents=True, exist_ok=True)
         build(a.out / m, m)

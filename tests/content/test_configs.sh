@@ -43,6 +43,11 @@ zcheck() {   # zcheck FILE — every line a comment, a known set, a known map or
     esac
   done <"$f"
 }
+case_ "letters in greys of their one ink, no LCD fringe anywhere: fontconfig's rule for every font, GTK's setting (a kana in nvim, Firefox's words had blue and orange edges)"
+xmllint --noout "$REPO/configs/home/.config/fontconfig/fonts.conf" 2>/dev/null && _ok || _no "fonts.conf is no XML"
+bad=$(grep -rnE '<const>(rgb|bgr|vrgb|vbgr)</const>|lcdfilter|font-antialiasing=.rgba' "$REPO/configs")
+[[ -z $bad ]] && _ok || _no "$bad"
+
 case_ "zathurarc: every setting known to zathura, its include found (dark and light)"
 mkdir -p "$HOME/.config/fedokawaii"
 zcheck "$Z"

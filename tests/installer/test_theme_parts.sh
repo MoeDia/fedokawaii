@@ -194,7 +194,7 @@ theme --check; lacks "$OUT" "org.mozilla.firefox.desktop" "in sync once made"
 rm -f "$u/org.mozilla.firefox.desktop"
 theme --check; has "$OUT" "org.mozilla.firefox.desktop" "a missing copy is drift"
 
-case_ "Firefox's colours go into the profile Firefox opens (its install's Default=), never a profile beside it; with none, Firefox makes it first (~/.config/mozilla while ~/.mozilla is absent)"
+case_ "Firefox's colours go into the profile Firefox opens (its install's Default=), never a profile beside it; with none, Firefox makes it first (~/.config/mozilla while ~/.mozilla is absent), its add-ons in with it"
 back plain
 fx=$W$H/.mozilla/firefox; fxc=/home/fkuser/.config/fedokawaii/firefox/userChrome.css
 mkdir -p "$fx/kawa/chrome" "$fx/ab12.default-release"
@@ -211,7 +211,8 @@ back plain
 rm -rf "$fx" "$W$H/.config/mozilla"; : >"$FKH/calls.log"   # (stubs/firefox: Firefox 160's first start)
 theme --check; has "$OUT" "Firefox's profile (not made: its colours wait for it)"
 theme; eq "$RC" 0
-has "$(cat "$FKH/calls.log")" "fkuser[firefox] --headless --no-remote --screenshot"
+has "$(cat "$FKH/calls.log")" "fkuser[firefox] --headless --no-remote about:blank"
+has "$(cat "$FKH/calls.log")" "fkuser[firefox] ended 2 add-ons in" "the hidden start ends once both add-ons are in: their welcome pages opened there, his first window is one blank tab (S119.4)"
 eq "$(readlink "$W$H/.config/mozilla/firefox/zz9.default-release/chrome/userChrome.css")" "$fxc" "Firefox's own first profile, in ~/.config/mozilla, links the colours"
 [[ ! -e $fx ]] && _ok || _no "the theme made ~/.mozilla/firefox (Firefox would keep its old layout)"
 eq "$(fk stat -c %U /home/fkuser/.config/mozilla/firefox/zz9.default-release/chrome)" fkuser "the profile's chrome folder is yours"
