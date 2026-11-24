@@ -133,8 +133,8 @@ bytes AddressSanitizer marks around each array; touching one stops the program
 
 ```picture
 <svg viewBox="0 0 440 72" role="img" aria-label="scores 0 to 4 are five 4-byte boxes side by side; scores 5 falls in a red zone past the end">
-<g data-step="1"><rect class="line" x="4" y="32" width="64" height="28" rx="2"/><text class="ink" x="36" y="51" text-anchor="middle">3</text><rect class="line" x="72" y="32" width="64" height="28" rx="2"/><text class="ink" x="104" y="51" text-anchor="middle">1</text><rect class="line" x="140" y="32" width="64" height="28" rx="2"/><text class="ink" x="172" y="51" text-anchor="middle">4</text><rect class="line" x="208" y="32" width="64" height="28" rx="2"/><text class="ink" x="240" y="51" text-anchor="middle">1</text><rect class="line" x="276" y="32" width="64" height="28" rx="2"/><text class="ink" x="308" y="51" text-anchor="middle">5</text><text class="ink" x="4" y="22">[0] at +0</text><text class="ink" x="276" y="22">[4] at +16</text></g>
-<g data-step="2"><rect class="mark" x="344" y="32" width="92" height="28" rx="2"/><text class="mark" x="390" y="51" text-anchor="middle">red zone</text><text class="mark" x="344" y="22">[5] at +20</text></g>
+<g data-step="1"><rect class="line" x="4" y="32" width="64" height="28" rx="2"/><text class="ink" x="36" y="51" text-anchor="middle">3</text><rect class="line" x="72" y="32" width="64" height="28" rx="2"/><text class="ink" x="104" y="51" text-anchor="middle">1</text><rect class="line" x="140" y="32" width="64" height="28" rx="2"/><text class="ink" x="172" y="51" text-anchor="middle">4</text><rect class="line" x="208" y="32" width="64" height="28" rx="2"/><text class="ink" x="240" y="51" text-anchor="middle">1</text><rect class="line" x="276" y="32" width="64" height="28" rx="2"/><text class="ink" x="308" y="51" text-anchor="middle">5</text><text class="ink" x="4" y="22">[0] +0</text><text class="ink" x="276" y="22">[4] +16</text></g>
+<g data-step="2"><rect class="mark" x="344" y="32" width="92" height="28" rx="2"/><text class="mark" x="390" y="51" text-anchor="middle">red zone</text><text class="mark" x="344" y="22">[5] +20</text></g>
 </svg>
 ```
 

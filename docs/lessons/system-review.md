@@ -62,8 +62,8 @@ Nothing here is separate. The theme link, the menus, the lock and the snapshots 
 ```picture
 <svg viewBox="0 0 440 90" role="img" aria-label="keys, menus, theme, lock, home, snapshots form one system">
 <g data-step="1"><rect class="line" x="8" y="14" width="100" height="30" rx="2"/><text class="ink" x="58" y="34" text-anchor="middle">keys, menus</text></g>
-<g data-step="2"><rect class="line" x="150" y="14" width="130" height="30" rx="2"/><text class="ink" x="215" y="34" text-anchor="middle">theme, lock, home</text></g>
-<g data-step="3"><rect class="mark" x="322" y="14" width="110" height="30" rx="2"/><text class="mark" x="377" y="34" text-anchor="middle">snapshots</text></g>
+<g data-step="2"><path class="line" d="M108 29 H140"/><rect class="line" x="140" y="14" width="152" height="30" rx="2"/><text class="ink" x="216" y="34" text-anchor="middle">theme, lock, home</text></g>
+<g data-step="3"><path class="line" d="M292 29 H324"/><rect class="mark" x="324" y="14" width="110" height="30" rx="2"/><text class="mark" x="379" y="34" text-anchor="middle">snapshots</text></g>
 </svg>
 ```
 

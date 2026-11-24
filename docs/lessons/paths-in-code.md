@@ -104,8 +104,8 @@ exists() is where the disk comes in. Python makes a stat system call: it asks th
 ```picture
 <svg viewBox="0 0 400 120" role="img" aria-label="data and list.txt join into data/list.txt in memory; only exists() asks the kernel, which answers True">
 <g data-step="1"><text class="ink" x="8" y="40">"data" / "list.txt"</text><path class="mark" d="M8 52 H136"/><text class="ink" x="8" y="76">data/list.txt</text><text class="soft" x="8" y="104">in memory only</text></g>
-<g data-step="2"><path class="mark" d="M156 68 H220"/><text class="soft" x="160" y="56">exists()</text><rect class="line" x="220" y="44" width="88" height="40" rx="2"/><text class="ink" x="264" y="69" text-anchor="middle">kernel</text></g>
-<g data-step="3"><path class="mark" d="M308 64 H340"/><text class="mark" x="348" y="69">True</text></g>
+<g data-step="2"><path class="mark" d="M156 64 H232"/><text class="soft" x="162" y="56">exists()</text><rect class="line" x="232" y="44" width="88" height="40" rx="2"/><text class="ink" x="276" y="69" text-anchor="middle">kernel</text></g>
+<g data-step="3"><path class="mark" d="M320 64 H352"/><text class="mark" x="360" y="69">True</text></g>
 </svg>
 ```
 

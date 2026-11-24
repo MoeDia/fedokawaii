@@ -156,7 +156,7 @@ for id in $(grep -v '^#' "$REPO/docs/lessons/days.tsv" | cut -f2,3 | tr '\t' '\n
   [[ $(awk 'length > 60' <<<"$out") == "" ]] || _no "$id: a line over 60 columns"
 done
 out=$(KAWA_LEARN=$REPO/docs/lessons kawa-learn --text bash-first-script --cols 60 </dev/null 2>&1)
-has "$out" "shebang the first line"; has "$out" "hello.sh"
+has "$out" "shebang: the first line"; has "$out" "hello.sh"
 [[ $out != *"↳"* ]] && _ok || _no "a hint cut inside a word: $(grep -m1 -B1 '↳' <<<"$out")"
 case_ "the checks' own rules: an answer whatever its case, spaces, quotes; a run stopped at its limit, its group gone, what it printed kept"
 python3 -B -c '

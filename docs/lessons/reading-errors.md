@@ -67,11 +67,11 @@ proof: t=$(mktemp -d) && cd "$t" && cd japn 2>&1 | grep -q "cd: japn: No such fi
 Every error line has the same shape: the program's name, the command, the name it could not use, and then the reason. The reason is the part a search engine can help with, and the name is the part you can usually fix in a second.
 
 ```picture
-<svg viewBox="0 0 440 100" role="img" aria-label="the error line split into who spoke, the command, the name, and what went wrong">
+<svg viewBox="0 0 464 100" role="img" aria-label="the error line split into who spoke, the command, the name, and what went wrong">
 <g data-step="1"><rect class="line" x="8" y="20" width="72" height="30" rx="2"/><text class="ink" x="44" y="40" text-anchor="middle">bash:</text><text class="ink" x="44" y="72" text-anchor="middle">who</text></g>
 <g data-step="2"><rect class="line" x="88" y="20" width="56" height="30" rx="2"/><text class="ink" x="116" y="40" text-anchor="middle">cd:</text><text class="ink" x="116" y="72" text-anchor="middle">command</text></g>
 <g data-step="3"><rect class="mark" x="152" y="20" width="80" height="30" rx="2"/><text class="mark" x="192" y="40" text-anchor="middle">japn</text><text class="ink" x="192" y="72" text-anchor="middle">the name</text></g>
-<g data-step="4"><rect class="line" x="240" y="20" width="192" height="30" rx="2"/><text class="ink" x="336" y="40" text-anchor="middle">No such file or directory</text><text class="ink" x="336" y="72" text-anchor="middle">what went wrong</text></g>
+<g data-step="4"><rect class="line" x="240" y="20" width="216" height="30" rx="2"/><text class="ink" x="348" y="40" text-anchor="middle">No such file or directory</text><text class="ink" x="348" y="72" text-anchor="middle">what went wrong</text></g>
 </svg>
 ```
 

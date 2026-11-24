@@ -625,13 +625,22 @@ content, inside its margin of one cell:
   `strong`), the counts `muted`; the belts as a ladder of segments lit to his, what the next asks; the badges as stars (won
   `accent_text`, to come `edge2`) and the next one to win.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as
-  you have read, `edge2` the rest, `day 4` `muted`), a row of paper that never scrolls, the idea, then `exercise` and
-  `check` as **Headings** with their icons, a row of paper, the screen's own keys (`enter  answer it`, `enter  run it`,
-  `enter  next: NAME`, `enter  the day`, `s  answer`) on the last line. Paragraphs at column 0, `**strong**` in `strong`, an
+  you have read, `edge2` the rest, `day 4` `muted`), a row of paper that never scrolls, its sections as **Headings** with
+  their icons, in docs/lesson-standard.md's order — `remember` (hourglass), `example` (brush), `idea` (lantern), `exercise`
+  (pen), `check`, `behind the scenes` (shoji), `mistakes` (cross), `quiz` (speech), `next` (chevron); a lesson of standard 1
+  the idea bare, then `exercise` and `check` — a row of paper, the screen's own keys (`enter  answer it`, `enter  run it`,
+  `enter  next: NAME`, `enter  the day`, `s  hint`, `s  answer`, `space  bksp  step  1 of 3`) on the last
+  line. `s` gives help a layer at a time: the nudge, the bigger hint, the answer (the quizzes' own under their questions,
+  `muted`), none again. A picture: drawn from the lesson's own words for it at the terminal's pitch (its unit an eighth of a
+  cell), centred by its ink, to the pixel, over its rows, every edge on a whole pixel, strokes 2 px square-cornered, its words in Sumi Term
+  at the page's size a character a cell; its inks `text`, `muted`, `faint` (boxes and lines), `accent_text` (the mark; its words `text_on_select`, ≥ 7 : 1), lines under boxes under words, what
+  none covers the ground. Its steps come on `space` while it is wholly in sight, `bksp` a step back, never by themselves,
+  one frame and nothing moves; under it a piece of rule a step, 4 columns and 2 between, `accent` as far as it has come, `edge2` the rest.
+  A window too narrow for its words at 8 px a column, or a console: its description behind the picture icon, `muted`. Paragraphs at column 0, `**strong**` in `strong`, an
   aside (`*…*`) `muted` italic, a word of code on the band (`ansi0`, §1). A box (a new word, careful): its icon
   `accent_text` at column 0, its words from 3. A list at column 1, its words from 3. Code: a rail `│` `edge2` at column 0,
   the code from 2 in bat's colours (its theme "ansi": the palette), what you type `strong` and what the computer answers
-  `muted`, a line too long going on under `↳` `faint`, nothing cut. A table: the head `muted`, the solid rule, columns two
+  (an example's output too) `muted`, a line too long going on under `↳` `faint`, nothing cut. A table: the head `muted`, the solid rule, columns two
   apart; too narrow for columns, each row a small block.
   The check: Enter at the page's end. A question: the keys' line becomes the answer's (`›` `accent_text`, the cursor),
   any case or spacing accepted. A run: in `~/dojo/FOLDER`, ten seconds at most. Wrong: a **Heading** `not yet`

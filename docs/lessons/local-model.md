@@ -61,11 +61,11 @@ proof: grep -q 'Two tries' configs/setup/kawa-fixer
 The update copies the system, applies the edit there, and runs the program's own check on the copy. Only an edit that passes is kept, and it is recorded so a later run can put it back. The model is loaded only during a run, so it takes no memory the rest of the time.
 
 ```picture
-<svg viewBox="0 0 440 90" role="img" aria-label="failure goes to model, edit goes to guard rails, copy, program check">
+<svg viewBox="0 0 456 90" role="img" aria-label="failure goes to model, edit goes to guard rails, copy, program check">
 <g data-step="1"><rect class="line" x="8" y="14" width="90" height="30" rx="2"/><text class="ink" x="53" y="34" text-anchor="middle">refusal</text></g>
-<g data-step="2"><rect class="line" x="130" y="14" width="90" height="30" rx="2"/><text class="ink" x="175" y="34" text-anchor="middle">model</text></g>
-<g data-step="3"><rect class="line" x="252" y="14" width="90" height="30" rx="2"/><text class="ink" x="297" y="34" text-anchor="middle">guard rails</text></g>
-<g data-step="4"><rect class="mark" x="372" y="14" width="60" height="30" rx="2"/><text class="mark" x="402" y="34" text-anchor="middle">check</text></g>
+<g data-step="2"><path class="line" d="M98 29 H130"/><rect class="line" x="130" y="14" width="90" height="30" rx="2"/><text class="ink" x="175" y="34" text-anchor="middle">model</text></g>
+<g data-step="3"><path class="line" d="M220 29 H252"/><rect class="line" x="252" y="14" width="104" height="30" rx="2"/><text class="ink" x="304" y="34" text-anchor="middle">guard rails</text></g>
+<g data-step="4"><path class="line" d="M356 29 H388"/><rect class="mark" x="388" y="14" width="60" height="30" rx="2"/><text class="mark" x="418" y="34" text-anchor="middle">check</text></g>
 </svg>
 ```
 

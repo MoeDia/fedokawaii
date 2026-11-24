@@ -17,7 +17,8 @@ from anything comes back to it. Super+Q at any point, and the next start is wher
 and typing, from Super+U, keep their own place). A window under 40 × 10 says so and waits for more room.
 The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next one waits for its date).
 A lesson: ↑ ↓ the wheel, Space a page, Enter a page and at its end the check; a check passed stamps
-the lesson, Enter then goes on; ← → the other of the pair; s its answer; Esc back.
+the lesson, Enter then goes on; ← → the other of the pair; s a hint, the next, the answer; Esc back. A picture
+in sight: Space its next step, Backspace a step back.
 The day, too: r the daily review (five cards, a question, you type it, Enter shows the answer, y right, n wrong),
 m the concept map, a the week and the rank, e the explain-it-back note of the lesson under the cursor
 (~/notes/explain-ID.md, a checklist, opened in $EDITOR). Spaced as docs/lesson-standard.md says.
@@ -26,6 +27,7 @@ The source: docs/lessons, its format and the record's in lib/lessons.py, both in
 record), learn.at (where you stopped), learn.screen (the room's part you were in), learn.place (Super+U's row), reviews (every answer of the review).
 Exit 0 · 1 the lessons cannot be read (said) · 2 misuse."""
 import fcntl
+import itertools
 import os
 import re
 import select
@@ -251,15 +253,23 @@ class Line:
 
 FENCE = re.compile(r"^```(\S*) ?(.*)$")
 # (```file NAME: the code of a file, in the language its name says)
-FILE_LANG = {".py": "python", ".rs": "rust", ".sh": "sh", ".json": "json", ".toml": "toml", ".md": "markdown"}
+FILE_LANG = {".py": "python", ".rs": "rust", ".sh": "sh", ".lua": "lua", ".c": "c", ".html": "html", ".css": "css",
+             ".js": "js", ".sql": "sql", ".json": "json", ".toml": "toml", ".md": "markdown"}
 
 
 def fence_lang(word, arg):
     """a fence's language: its word (```python), or a file's by its name (```file hello.sh)"""
     return FILE_LANG.get(os.path.splitext(arg)[1], "") if word == "file" else word
 BOXES = (("Word — ", "BOOK"), ("Careful", "CAREFUL"))
-HEADING_ICON = {"exercise": "PEN", "check": "CHECK", "not yet": "CAREFUL", "answer": "NOTE"}
-BAT_LANG = {"python": "python", "rust": "rust", "sh": "bash", "json": "json", "toml": "toml", "markdown": "markdown"}
+HEADING_ICON = {"remember": "HOURGLASS", "example": "BRUSH", "idea": "LANTERN", "exercise": "PEN", "check": "CHECK",
+                "not yet": "CAREFUL", "answer": "NOTE", "behind the scenes": "SHOJI", "mistakes": "CROSS",
+                "quiz": "SPEECH", "next": "CHEVRON_RIGHT"}
+PICTURE_UNIT = 8    # a lesson picture's own column: its words stand 8 units apart, the terminal's a cell
+PICTURE_INK = {"ink": "text", "soft": "muted", "line": "faint", "mark": "accent_text"}   # its classes' inks (§1)
+PICTURE_MARK = "text_on_select"     # a marked word's: accent_text is for pictures, a word wants 7 : 1
+SEGMENT = 4         # a picture's step in the line under it, columns (as the heading's rule: seen accent)
+BAT_LANG = {"python": "python", "rust": "rust", "sh": "bash", "bash": "bash", "lua": "lua", "c": "c", "html": "html",
+            "css": "css", "js": "js", "sql": "sql", "json": "json", "toml": "toml", "markdown": "markdown"}
 
 
 def highlight(blocks):
@@ -328,6 +338,9 @@ class Page:
         self.text, self.icons, self.title = text, icons, title
         self.hl = None
         self.figure = None      # (name, columns) → (rows, columns in) of its picture, or None: its caption only
+        self.drawing = None     # (name, Picture, columns) → the same of a lesson's drawing
+        self.pictures = {}      # a lesson's drawings: name → Picture
+        self.step_lines = {}    # the line of steps under each: name → its Line
 
     def blocks(self):
         return [m for m in re.finditer(r"^```(\S*) ?([^\n]*)\n(.*?)\n```$", self.text, re.M | re.S)]
@@ -365,7 +378,7 @@ class Page:
     def code(self, lines, lang, text, indent, width):
         rows = self.hl.get((lang, text)) if BAT_LANG.get(lang) else None
         if rows is None:
-            rows = console_runs(text)
+            rows = [[(x, MUTED)] if x else [] for x in text.split("\n")] if lang == "output" else console_runs(text)
         rail, room = ("│", EDGE2), max(1, width - indent - 2)
         for runs in rows:
             first = True
@@ -464,7 +477,13 @@ class Page:
                     j += 1
                 body = "\n".join(src[i + 1:j])
                 if m[1] == "term":          # (a new word: the book's box, its name and its one line)
-                    self.box(lines, [f"**Word — {m[2].strip()}** {body.strip()}"], indent, width)
+                    self.box(lines, [f"**Word — {m[2].strip()}:** {body.strip()}"], indent, width)
+                elif m[1] == "picture":
+                    self.picture(lines, body, indent, width)
+                elif m[1] == "said":        # (a quiz's answer, under its question)
+                    self.pending_blank = 0
+                    self.para(lines, inline(body, MUTED), indent + 4, width)
+                    self.gap(1)
                 elif m[1] == "hint":        # (words, not code: behind the code's rail, cut at a space)
                     self.gap(1)
                     for k, words in enumerate(re.split(r"\n\s*\n", body.strip())):
@@ -559,6 +578,31 @@ class Page:
             self.para(lines, inline(caption, MUTED), indent, width, first=[icon, ("  ", "")], hang=cols(icon[0]) + 2)
         self.gap(1)
 
+    def picture(self, lines, body, indent, width):
+        """a lesson's drawing as a handbook's picture, the line of its steps under it; none drawn: its own words"""
+        p = Picture(body)
+        name = f"picture-{len(self.pictures) + 1}"
+        self.pictures[name] = p
+        shape = self.drawing(name, p, width - indent) if self.drawing else None
+        if not shape:
+            self.fig(lines, name, p.words, indent, width)
+            return
+        self.gap(1)
+        self.put(lines, [], indent)
+        rows, off = shape
+        lines[-1].fig = (name, 0, indent + off)
+        lines.extend(Line([], self.block, fig=(name, k, indent + off)) for k in range(1, rows))
+        self.put(lines, [], indent)
+        self.step_lines[name] = (lines[-1], indent + max(0, (width - indent - (p.steps * (SEGMENT + 2) - 2)) // 2))
+        self.gap(1)
+
+    def stepped(self, name, step):
+        """the line under a picture: a piece of rule a step, the steps seen accent"""
+        line, left = self.step_lines[name]
+        line.runs = [(" " * left, "")]
+        for n in range(1, self.pictures[name].steps + 1):
+            line.runs += [("  ", "")] * (n > 1) + [("─" * SEGMENT, ACCENT if n <= step else EDGE2)]
+
     def item(self, lines, text, indent, width):
         m = re.match(r"^([-*]|\d+\.) (.*)$", text)
         mark = "•" if m[1] in "-*" else m[1]
@@ -608,6 +652,111 @@ class Page:
                 self.para(lines, inline(text), indent, width, first=start, hang=3)
             first = False
         self.gap(1)
+
+
+class Picture:
+    """a lesson's drawing (a ```picture fence: an <svg> of rect, line, path, circle and text; what has
+    data-step N is shown from step N on), drawn again for the terminal: every edge on a whole pixel, 2 px
+    strokes, its words at the cells' own pitch in the terminal's face"""
+
+    def __init__(self, body):
+        from xml.etree import ElementTree       # (here: 5 ms, and only a drawing wants it)
+        root = ElementTree.fromstring(body)
+        self.words = root.get("aria-label", "")
+        self.parts = [(int(g.get("data-step", 0)), e) for g in root for e in (g if g.tag == "g" else [g])]
+        self.numbers = {n for n, _ in self.parts if n}
+        self.steps = max(self.numbers, default=0)
+        # (lines under boxes under words: a line ends at a box's stroke, never cuts it)
+        self.parts.sort(key=lambda part: {"rect": 1, "text": 2}.get(part[1].tag, 0))
+        # (its ink's own box over all its steps, so it stands centred whatever its canvas leaves empty)
+        at = [p for _, e in self.parts for p in self.reach(e)]
+        self.x, self.y = min(x for x, _ in at), min(y for _, y in at)
+        self.w, self.h = max(x for x, _ in at) - self.x, max(y for _, y in at) - self.y
+
+    @classmethod
+    def reach(cls, e):
+        """two corners or more around what E draws, in the drawing's own units"""
+        at = {k: float(e.get(k)) for k in ("x", "y", "width", "height", "x1", "y1", "x2", "y2", "cx", "cy", "r") if e.get(k)}
+        if e.tag == "text":
+            wide = cols("".join(e.itertext())) * PICTURE_UNIT
+            x = at["x"] - {"middle": wide / 2, "end": wide}.get(e.get("text-anchor"), 0)
+            return [(x, at["y"] - 12), (x + wide, at["y"] + 4)]
+        if e.tag == "rect":
+            return [(at["x"], at["y"]), (at["x"] + at["width"], at["y"] + at["height"])]
+        if e.tag == "line":
+            return [(at["x1"], at["y1"]), (at["x2"], at["y2"])]
+        if e.tag == "circle":
+            return [(at["cx"] - at["r"], at["cy"] - at["r"]), (at["cx"] + at["r"], at["cy"] + at["r"])]
+        if e.tag == "path":
+            return [(x, y) for op, x, y in cls.corners(e.get("d")) if op != "Z"]
+        raise ValueError(f"a picture has no {e.tag}")
+
+    def size(self, room, cw):
+        """(pixels wide, high) in ROOM pixels, cells CW wide: the terminal's own pitch, or less where it does not fit"""
+        k = self.scale(room, cw)
+        return round(self.w * k) + 2, round(self.h * k) + 2     # (a stroke is a pixel wider each way)
+
+    def scale(self, room, cw):
+        return min(cw / PICTURE_UNIT, (room - 2) / self.w)
+
+    def svg(self, step, room, cw, inks, pad=0):
+        """the drawing's steps up to STEP, as an <svg> of whole pixels, PAD empty ones on its left"""
+        k = self.scale(room, cw)
+        w, h = self.size(room, cw)
+        w += pad
+        pitch = PICTURE_UNIT * k
+        out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" shape-rendering="crispEdges" '
+               f'fill="none" stroke-width="2" font-family="Sumi Term" font-size="{pitch * 1.6:g}px">']
+
+        def at(x, y):
+            return f"{round((float(x) - self.x) * k) + 1 + pad} {round((float(y) - self.y) * k) + 1}"
+
+        for n, e in self.parts:
+            if n > step:
+                continue
+            ink = "#" + inks[PICTURE_INK[e.get("class")]]
+            if e.tag == "text":
+                if e.get("class") == "mark":
+                    ink = "#" + inks[PICTURE_MARK]
+                s = "".join(e.itertext())
+                left, y = at(self.reach(e)[0][0], e.get("y")).split()
+                # (a character an element: the cells' pitch, no ligature)
+                for c, col in zip(s, itertools.accumulate([char_cols(c) for c in s], initial=0), strict=False):
+                    if c != " ":
+                        c = {"&": "&amp;", "<": "&lt;", ">": "&gt;"}.get(c, c)
+                        out.append(f'<text x="{int(left) + round(col * pitch)}" y="{y}" fill="{ink}">{c}</text>')
+                continue
+            if e.tag == "circle":
+                cx, cy = at(e.get("cx"), e.get("cy")).split()
+                out.append(f'<circle cx="{cx}" cy="{cy}" r="{round(float(e.get("r")) * k)}" stroke="{ink}"/>')
+                continue
+            if e.tag == "path":
+                d = "".join(op if op == "Z" else op + at(x, y) for op, x, y in self.corners(e.get("d")))
+            else:
+                (x, y), (x1, y1) = self.reach(e)
+                d = f"M{at(x, y)}L{at(x1, y1)}" if e.tag == "line" else f"M{at(x, y)}L{at(x1, y)}L{at(x1, y1)}L{at(x, y1)}Z"
+            out.append(f'<path d="{d}" stroke="{ink}"/>')
+        return "".join(out) + "</svg>"
+
+    @staticmethod
+    def corners(d):
+        """a path of M, L, H, V, Z (and m l h v) as its corners: (M, L or Z, x, y)"""
+        out, x, y = [], 0.0, 0.0
+        for op, args in re.findall(r"([A-Za-z])([^A-Za-z]*)", d):
+            v = [float(a) for a in re.findall(r"-?[\d.]+", args)]
+            if op in "zZ":
+                out.append(("Z", x, y))
+                continue
+            rel = op.islower()
+            pairs = list(zip(v[::2], v[1::2], strict=True)) if op in "mMlL" else [(a, None) if op in "hH" else (None, a) for a in v]
+            if op not in "mMlLhHvV" or not pairs:
+                raise ValueError(f"a picture's path has {op}")
+            for i, (a, b) in enumerate(pairs):
+                x = x if a is None else x * rel + a
+                y = y if b is None else y * rel + b
+                out.append(("M" if op in "mM" and i == 0 else "L", x, y))
+        return out
+
 
 # ── the course: lib/lessons.py's, and what was done ────────────────────────────────────────
 class Course:
@@ -740,9 +889,6 @@ def write_file(path, text):
             pass
 
 
-FILE_LANG = {".py": "python", ".rs": "rust", ".sh": "sh", ".json": "json", ".toml": "toml", ".md": "markdown"}
-
-
 def answer_text(le):
     """a lesson's answer for the page: an ask's the words, a run's its prose with each step a block
     (a `file NAME` fence: its name, the file in its language's colours; a `do`: commands typed)"""
@@ -807,37 +953,52 @@ def behind():
 
 
 def behind_text(le):
-    """the Behind-the-scenes words for the page: its peek a block of text; the picture is drawn by the
-    page's own picture step, not as a fence here"""
-    text = re.sub(r"^```picture\n.*?\n```\n?", "", le["behind"], flags=re.M | re.S)
-    return re.sub(r"^```peek\n", "```text\n", text, flags=re.M).strip("\n")
+    """the Behind-the-scenes words for the page: its picture, and its peek the commands as typed (§7)"""
+    return re.sub(r"^```peek\n(.*?)\n```$", lambda b: "```text\n$ " + b[1].replace("\n", "\n> ") + "\n```",
+                  le["behind"], flags=re.M | re.S)
 
 
-def quiz_text(pairs):
-    """a quiz's questions on the page, numbered; the answers stay with the quiz"""
-    return "\n\n".join(f"{n}. {q}" for n, (q, _) in enumerate(pairs, 1))
+def quiz_text(pairs, answers):
+    """a quiz's questions on the page, numbered, each with its answer under it when ANSWERS"""
+    return "\n".join(f"{n}. {q}" + (f"\n```said\n{a}\n```" if answers else "") for n, (q, a) in enumerate(pairs, 1))
 
 
-def page_text(le, answer=False, said=None):
+def layers(le):
+    """how often s gives more: an answer at once, or (standard 2) its hints first, a nudge, a bigger one"""
+    return len(le["hints"]) + 1 if le.get("standard") == 2 else 1
+
+
+def exercise_text(le, layer):
+    """the exercise with its first LAYER hints, the answer's layer with all of them"""
+    if le.get("standard") != 2:
+        return le["exercise"]
+    seen = iter(range(len(le["hints"])))
+    return re.sub(r"\n*^```hint\n.*?\n```$", lambda m: m[0] if next(seen) < layer else "", le["exercise"],
+                  flags=re.M | re.S)
+
+
+def page_text(le, layer=0, said=None):
     """a lesson as the page shows it (docs/lesson-standard.md, the page): standard 2 holds remember,
-    example, idea, exercise, check, behind, mistakes and quiz in that order; standard 1 the idea under
-    the page's own heading, the exercise, the check; under them what the last try said, and the
-    answer when asked for"""
-    if le.get("standard") == 2:
+    example, idea, exercise, check, behind, mistakes, quiz and next in that order;
+    standard 1 the idea under the page's own heading, the exercise, the check; under them what the
+    last try said, and the layers of help asked for (layers): the hints, then the answer with the
+    quizzes' own"""
+    two, answer = le.get("standard") == 2, layer >= layers(le)
+    if two:
         out = []
         if le["remember"]:
-            out += ["## remember", quiz_text(le["remember"])]
+            out += ["## remember", quiz_text(le["remember"], answer)]
         out += ["## example", le["example"], "## idea", le["idea"]]
     else:
         out = [le["idea"]]
-    out += ["## exercise", le["exercise"], "## check", check_text(le)]
+    out += ["## exercise", exercise_text(le, layer), "## check", check_text(le)]
     if said:
         out += ["## not yet", said_text(said)]
     if answer:
         out += ["## answer", answer_text(le)]
-    if le.get("standard") == 2:
-        out += ["## behind", behind_text(le), "## mistakes", "\n".join("- " + x for x in le["mistakes"]),
-                "## quiz", quiz_text(le["quiz"])]
+    if two:
+        out += ["## behind the scenes", behind_text(le), "## mistakes", "\n".join("- " + x for x in le["mistakes"]),
+                "## quiz", quiz_text(le["quiz"], answer), "## next", le["next"].removeprefix("Next: ")]
     return "\n\n".join(out) + "\n"
 
 
@@ -1127,7 +1288,8 @@ class App:
         self.page = None
         self.lines = []
         self.ptop = 0
-        self.answer = False
+        self.layer = 0          # how much help s has given: hints, then the answer (layers)
+        self.steps = {}         # how far each picture of the lesson has come: name → step
         self.said = None
         self.asking = None
         self.seal_at = None
@@ -1149,6 +1311,7 @@ class App:
         self.hb_at = None       # the handbook's row under the cursor, and its list's first row in sight
         self.hb_top = 0
         self.figs = {}          # a picture's shape at this page's width: name → (rows, columns in, its sixel)
+        self.made = {}          # a lesson's drawings at this width: name → each step's sixel, or what makes it
         self.figs_drawn = []    # the pictures on the screen: (row, column, name, rows)
         self.gs = self.guide_state()
         self.go_day(self.last_day())
@@ -1420,7 +1583,8 @@ class App:
         self.lesson = le
         self.cursor = le
         self.screen = "page"
-        self.answer = False
+        self.layer = 0          # how much help s has given: hints, then the answer (layers)
+        self.steps = {}         # how far each picture of the lesson has come: name → step
         self.said = None
         self.asking = None
         self.relayout()
@@ -1441,12 +1605,16 @@ class App:
             c = self.handbook()[self.ch]
             self.page = Page(c["text"], self.icons, c["name"])
             self.page.figure = self.figure
-            self.figs, self.figs_drawn = {}, []
+            self.figs, self.made, self.figs_drawn = {}, {}, []
             self.lines = self.page.layout(w)
             self.lines.append(Line([], self.page.block))
             return
-        self.page = Page(page_text(self.lesson, self.answer, self.said), self.icons, self.lesson["title"])
+        self.page = Page(page_text(self.lesson, self.layer, self.said), self.icons, self.lesson["title"])
+        self.page.drawing = self.drawing
+        self.figs, self.made, self.figs_drawn = {}, {}, []
         self.lines = self.page.layout(w)
+        for name in self.page.step_lines:
+            self.page.stepped(name, self.step(name))
         # the place for the stamp, its rows blank: the seal is drawn over them while they are all in sight
         self.lines.extend(Line([], self.page.block) for _ in range(2))
         self.seal_at = len(self.lines)
@@ -1483,8 +1651,42 @@ class App:
         self.figs[name] = (rows, off, [path] + scale)
         return rows, off
 
+    def drawing(self, name, p, width):
+        """a lesson's drawing at this width; its steps are made together, all started here, so a step is
+        there when its key comes; None where its words would be too small, or it does not fit the view"""
+        cw, ch = self.term.cell
+        if not cw or not ch or PICTURE_UNIT * p.scale(width * cw, cw) < PICTURE_UNIT:
+            return None
+        pw, ph = p.size(width * cw, cw)
+        off, pad = divmod((width * cw - pw) // 2, cw)     # (centred to the pixel: what a cell cannot say, inside it)
+        rows = -(-(-(-ph // 6) * 6) // ch)
+        inks = self.colours
+        if rows > self.body_height() - 2 or not all(inks.get(i) for i in [*PICTURE_INK.values(), PICTURE_MARK, "ground"]):
+            return None
+        made = []
+        for n in range(1, p.steps + 1):
+            # (over the ground, so the words' edges are the terminal's; what no mark covers is left unset)
+            try:
+                c = subprocess.Popen(["magick", "-background", "none", "svg:-", "(", "+clone", "-background", "#" + inks["ground"],
+                                      "-flatten", ")", "(", "-clone", "0", "-alpha", "extract", "-threshold", "0", ")",
+                                      "-delete", "0", "-compose", "copy_opacity", "-composite", "sixel:-"],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                c.stdin.write(p.svg(n, width * cw, cw, inks, pad).encode())
+                c.stdin.close()
+            except OSError:
+                return None
+            made.append(c)
+        self.figs[name], self.made[name] = (rows, off, None), made
+        return self.figs[name][:2]
+
     def figure_sixel(self, name):
         rows, off, args = self.figs[name]
+        if args is None:
+            made, n = self.made[name], self.step(name) - 1
+            if not isinstance(made[n], str):
+                out = made[n].stdout.read()
+                made[n] = out.decode("latin-1") if made[n].wait() == 0 else ""
+            return made[n]
         if isinstance(args, list):
             try:
                 args = subprocess.run(["magick", *args, "sixel:-"], capture_output=True, timeout=10,
@@ -1507,7 +1709,7 @@ class App:
                 break
             f = self.lines[at].fig
             if f and f[1] == 0 and f[0] in self.figs and k + self.figs[f[0]][0] <= view:
-                want.append((4 + k, x0 + f[2] + 1, f[0], self.figs[f[0]][0]))
+                want.append((4 + k, x0 + f[2] + 1, f[0], self.figs[f[0]][0], self.step(f[0])))
         if len(t.frame) != len(lines):
             t.frame = [None] * len(lines)
         for item in self.figs_drawn:
@@ -1516,13 +1718,25 @@ class App:
                     t.frame[r] = None
         paint = ""
         for item in want:
-            r, c, name, n = item
+            r, c, name, n, _ = item
             if item not in self.figs_drawn or any(t.frame[i] != lines[i] for i in range(r - 1, r - 1 + n)):
                 six = self.figure_sixel(name)
                 if six:
                     paint += f"\x1b[{r};{c}H" + six
         self.figs_drawn = want
         return paint
+
+    def step(self, name):
+        """how far a picture has come: its first step till a key asks for more"""
+        return self.steps.get(name, 1)
+
+    def in_sight(self):
+        """the first picture wholly in sight, or none"""
+        view = self.body_height()
+        for k, ln in enumerate(self.lines[self.ptop:self.ptop + view]):
+            if ln.fig and ln.fig[1] == 0 and ln.fig[0] in self.figs and k + self.figs[ln.fig[0]][0] <= view:
+                return ln.fig[0]
+        return None
 
     def body_height(self):
         return max(1, self.term.rows - 6)
@@ -1598,7 +1812,7 @@ class App:
             lines[rows - 2] = margin + ansi(self.footer(w))
             if self.asking is not None:
                 tail = f"\x1b[{rows - 1};{x0 + 4 + cols(self.typed(w))}H\x1b[?25h"
-        self.show(lines, self.seal_at_page(x0, view), le["id"] in self.course.done, tail)
+        self.show(lines, self.seal_at_page(x0, view), le["id"] in self.course.done, self.figures_paint(lines, x0, view) + tail)
 
     def show(self, lines, pos, done, tail=""):
         """the frame, and the stamp at (row, column), 1-based, or none: the empty ring, or the seal in
@@ -1669,8 +1883,18 @@ class App:
             else:
                 n = self.after(le)
                 key("enter", "next: " + n["title"] if n else "the day")
-        key("s", "answer", "on" if self.answer else "")
+        key("s", *self.next_layer())
+        name = self.in_sight()
+        if name:
+            key("space  bksp", "step", f"{self.step(name)} of {self.page.pictures[name].steps}")
         return out
+
+    def next_layer(self):
+        """what s does next, and where help stands: (the key's words, its state)"""
+        most = layers(self.lesson)
+        words = ["hint"] * (most - 1) + ["answer"]
+        at = self.layer
+        return words[min(at, most - 1)], "" if not at else "on" if at == most else f"{at} of {most - 1}"
 
     def after(self, le):
         """the other of its pair, while that one waits"""
@@ -1686,6 +1910,8 @@ class App:
             if k == "quit":
                 self.running = False
             self.leave_page()
+        elif k in (" ", "backspace") and self.step_picture(1 if k == " " else -1):
+            pass
         elif self.scroll(k):
             pass
         elif k == "enter":
@@ -1703,10 +1929,20 @@ class App:
         elif k in ("n", "right", "l", "p", "left", "h"):
             self.other()
         elif k == "s":
-            self.answer = not self.answer
+            self.layer = (self.layer + 1) % (layers(self.lesson) + 1)
             self.again(self.top_block())
         self.clamp()
         return None
+
+    def step_picture(self, by):
+        """the picture in sight a step on or back: False when there is none, or no step that way"""
+        name = self.in_sight()
+        n = self.step(name) + by if name else 0
+        if not name or not 1 <= n <= self.page.pictures[name].steps:
+            return False
+        self.steps[name] = n
+        self.page.stepped(name, n)
+        return True
 
     def scroll(self, k):
         """a page's moving keys (a lesson's, a chapter's): True when k was one"""
@@ -2540,6 +2776,10 @@ class App:
                         if isinstance(k, tuple) and k[0] == "theme":
                             self.colours = theme_colours()
                             self.seal_drawn = None
+                            if self.screen == "page":   # (a drawing's inks are its own: drawn again)
+                                block = self.top_block()
+                                self.relayout()
+                                self.to_block(block)
                         elif self.term.cols < MIN_COLS or self.term.rows < MIN_ROWS:
                             if k == "quit" or k == "q":
                                 self.running = False
@@ -2571,7 +2811,8 @@ CONSOLE = str.maketrans({"—": "-", "–": "-", "·": "-", "•": "*", "→": "
 
 
 def text_lesson(course, le, width, answer=False):
-    page = Page(page_text(le, answer), {}, le["title"])
+    # (a console has no key for a hint: they are there)
+    page = Page(page_text(le, layers(le) if answer else layers(le) - 1), {}, le["title"])
     page.hl = {}
     place = f"day {course.day_of(le)[0]} of {len(course.days)}"
     # (the heading, too narrow a console: wrapped at a word, never past the page's columns; its

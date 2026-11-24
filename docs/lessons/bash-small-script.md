@@ -73,10 +73,10 @@ chmod +x seek.sh
 bash starts rg, collects everything it prints into a name, and goes on. The exit code of the pipe is kept too: that is what || looks at. One script, three tools, no new language.
 
 ```picture
-<svg viewBox="0 0 440 80" role="img" aria-label="rg finds the word, the script keeps the answer in n, echo shows it">
-<g data-step="1"><rect class="line" x="8" y="24" width="120" height="32" rx="2"/><text class="ink" x="68" y="45" text-anchor="middle">rg -c word file</text></g>
-<g data-step="2"><path class="line" d="M128 40 H160" fill="none"/><rect class="mark" x="160" y="24" width="96" height="32" rx="2"/><text class="mark" x="208" y="45" text-anchor="middle">n = 1</text></g>
-<g data-step="3"><path class="line" d="M256 40 H288" fill="none"/><rect class="line" x="288" y="24" width="144" height="32" rx="2"/><text class="ink" x="360" y="45" text-anchor="middle">echo "word: 1"</text></g>
+<svg viewBox="0 0 456 80" role="img" aria-label="rg finds the word, the script keeps the answer in n, echo shows it">
+<g data-step="1"><rect class="line" x="8" y="24" width="136" height="32" rx="2"/><text class="ink" x="76" y="45" text-anchor="middle">rg -c word file</text></g>
+<g data-step="2"><path class="line" d="M144 40 H176" fill="none"/><rect class="mark" x="176" y="24" width="96" height="32" rx="2"/><text class="mark" x="224" y="45" text-anchor="middle">n = 1</text></g>
+<g data-step="3"><path class="line" d="M272 40 H304" fill="none"/><rect class="line" x="304" y="24" width="144" height="32" rx="2"/><text class="ink" x="376" y="45" text-anchor="middle">echo "word: 1"</text></g>
 </svg>
 ```
 

@@ -145,7 +145,7 @@ empty bytes the compiler puts between fields so each starts where its type needs
 
 ```picture
 <svg viewBox="0 0 440 72" role="img" aria-label="struct pad: char c is one byte, three padding bytes follow, then int n fills four bytes; 8 bytes in all">
-<g data-step="1"><text class="ink" x="4" y="22">c</text><rect class="line" x="4" y="32" width="48" height="28" rx="2"/><text class="ink" x="28" y="51" text-anchor="middle">1 byte</text></g>
+<g data-step="1"><text class="ink" x="4" y="22">c</text><rect class="line" x="4" y="32" width="48" height="28" rx="2"/><text class="ink" x="28" y="51" text-anchor="middle">byte</text></g>
 <g data-step="2"><text class="mark" x="56" y="22">padding</text><rect class="mark" x="56" y="32" width="48" height="28" rx="2"/><rect class="mark" x="108" y="32" width="48" height="28" rx="2"/><rect class="mark" x="160" y="32" width="48" height="28" rx="2"/></g>
 <g data-step="3"><text class="ink" x="212" y="22">n at +4</text><rect class="line" x="212" y="32" width="204" height="28" rx="2"/><text class="ink" x="314" y="51" text-anchor="middle">4 bytes</text></g>
 </svg>

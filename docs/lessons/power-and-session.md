@@ -64,10 +64,10 @@ proof: grep -q 'Super+Shift+E' bin/kawa-power
 The menu asks the system's login manager to do the work. If something forbids it, such as another user logged in, the answer comes back as a notice that says why. A long press of the power button is different: it cuts the power at once, like pulling the plug.
 
 ```picture
-<svg viewBox="0 0 440 90" role="img" aria-label="menu asks the login manager, which answers or refuses with a notice">
+<svg viewBox="0 0 448 90" role="img" aria-label="menu asks the login manager, which answers or refuses with a notice">
 <g data-step="1"><rect class="line" x="8" y="14" width="110" height="30" rx="2"/><text class="ink" x="63" y="34" text-anchor="middle">power menu</text></g>
-<g data-step="2"><rect class="line" x="170" y="14" width="110" height="30" rx="2"/><text class="ink" x="225" y="34" text-anchor="middle">login manager</text></g>
-<g data-step="3"><rect class="mark" x="330" y="14" width="102" height="30" rx="2"/><text class="mark" x="381" y="34" text-anchor="middle">done or notice</text></g>
+<g data-step="2"><path class="line" d="M118 29 H151"/><rect class="line" x="151" y="14" width="128" height="30" rx="2"/><text class="ink" x="215" y="34" text-anchor="middle">login manager</text></g>
+<g data-step="3"><path class="line" d="M279 29 H312"/><rect class="mark" x="312" y="14" width="128" height="30" rx="2"/><text class="mark" x="376" y="34" text-anchor="middle">done or notice</text></g>
 </svg>
 ```
 

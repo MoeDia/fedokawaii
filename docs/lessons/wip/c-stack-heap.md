@@ -160,8 +160,8 @@ The kernel gives every program its own map of memory. The stack sits near the to
 
 ```picture
 <svg viewBox="0 0 440 72" role="img" aria-label="a memory strip: program code and statics at the low end, the heap growing up from it, free space, and the stack growing down from the high end">
-<g data-step="1"><rect class="line" x="4" y="32" width="92" height="28" rx="2"/><text class="ink" x="50" y="51" text-anchor="middle">code, static</text><text class="ink" x="4" y="22">low addresses</text></g>
-<g data-step="2"><rect class="mark" x="100" y="32" width="92" height="28" rx="2"/><text class="mark" x="146" y="51" text-anchor="middle">heap</text><path class="line" d="M196 46 H228 M220 40 L228 46 L220 52"/></g>
+<g data-step="1"><rect class="line" x="4" y="32" width="112" height="28" rx="2"/><text class="ink" x="60" y="51" text-anchor="middle">code, static</text><text class="ink" x="4" y="22">low addresses</text></g>
+<g data-step="2"><rect class="mark" x="120" y="32" width="72" height="28" rx="2"/><text class="mark" x="156" y="51" text-anchor="middle">heap</text><path class="line" d="M196 46 H228 M220 40 L228 46 L220 52"/></g>
 <g data-step="3"><text class="ink" x="268" y="51" text-anchor="middle">free</text><path class="line" d="M308 46 H340 M316 40 L308 46 L316 52"/><rect class="mark" x="344" y="32" width="92" height="28" rx="2"/><text class="mark" x="390" y="51" text-anchor="middle">stack</text><text class="ink" x="436" y="22" text-anchor="end">high addresses</text></g>
 </svg>
 ```

@@ -19,9 +19,12 @@ course = k.Course()
 bad = 0
 lines = 0
 for le in course.by_id.values():
-    text = k.page_text(le, answer=True)
-    src = re.sub(r"^```(?:\S*$|term |file )", " ", text, flags=re.M)
+    text = k.page_text(le, k.layers(le))
+    # (a picture with no cell size: its words)
+    src = re.sub(r"^```picture\n(.*?)\n```$", lambda m: k.Picture(m[1]).words, text, flags=re.M | re.S)
+    src = re.sub(r"^```(?:\S*$|term |file )", " ", src, flags=re.M)
     src = re.sub(r"\[\[([^\]\s]+)\]\]", lambda m: " ".join(k.CAP_NAME.get(x.lower(), x) for x in m[1].split("+")), src)
+    src = k.CHORD.sub(lambda m: " ".join(k.CAP_NAME.get(x.lower(), x) for x in m[1].split("+")), src)
     want = set(re.findall(r"[^\W_]+", src.lower()))
     for width in map(int, sys.argv[3:]):
         page = k.Page(text, {}, le["title"])

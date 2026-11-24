@@ -182,10 +182,10 @@ Why not a media query? Your main is never wider than 66ch, about 496px, however 
 A container cannot take its width from its children: their rules read that width, which would go round in a circle. So inline-size makes main ignore what it holds; its width comes from the grid around it, and only then do the cards read it.
 
 ```picture
-<svg viewBox="0 0 440 104" role="img" aria-label="the same card in a wide box, day beside its words, and in a narrow box, day on top">
-<g data-step="1"><path class="line" d="M20 14H250V90H20Z"/><path class="line" d="M300 14H420V90H300Z"/></g>
+<svg viewBox="0 0 480 104" role="img" aria-label="the same card in a wide box, day beside its words, and in a narrow box, day on top">
+<g data-step="1"><path class="line" d="M20 14H300V90H20Z"/><path class="line" d="M340 14H460V90H340Z"/></g>
 <g data-step="2"><text class="ink" x="32" y="40">Day 81</text><text class="ink" x="120" y="40">My page has its parts</text></g>
-<g data-step="3"><text class="ink" x="312" y="40">Day 81</text><text class="ink" x="312" y="64">My page has</text></g>
+<g data-step="3"><text class="ink" x="352" y="40">Day 81</text><text class="ink" x="352" y="64">My page has</text></g>
 </svg>
 ```
 

@@ -3,7 +3,7 @@
 # with the real restic (skipped where it is not installed): what goes, the trip to the drive, a wiped home of another
 # name, all of it back: nothing of the new system replaced but secrets.sh; a wrong password changes nothing.
 . "$(dirname "$0")/lib.sh"
-command -v restic >/dev/null || { skipped "no restic here"; done_; exit 0; }
+command -v restic >/dev/null || { skip "no restic here"; done_; exit 0; }
 sandbox; config .config/fedokawaii/carry.list
 export RESTIC_PASSWORD=trip-pass
 H1=$HOME D=$TMP/drive; mkdir -p "$D"

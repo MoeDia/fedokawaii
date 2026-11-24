@@ -70,8 +70,8 @@ When you press a key in a terminal, bash does not see a line. It sees one key at
 ```picture
 <svg viewBox="0 0 440 90" role="img" aria-label="the line with its cursor: Ctrl+A goes to the start, Ctrl+E to the end, Ctrl+K cuts to the end">
 <g data-step="1"><rect class="line" x="8" y="20" width="424" height="28" rx="2"/><text class="ink" x="20" y="39">echo one two three</text></g>
-<g data-step="2"><text class="mark" x="8" y="72">Ctrl+A</text><text class="soft" x="360" y="72">Ctrl+E</text></g>
-<g data-step="3"><rect class="mark" x="150" y="20" width="130" height="28" rx="2"/><text class="mark" x="215" y="66" text-anchor="middle">Ctrl+K</text></g>
+<g data-step="2"><text class="mark" x="8" y="72">Ctrl+A</text><text class="soft" x="172" y="72">Ctrl+E</text></g>
+<g data-step="3"><rect class="mark" x="88" y="24" width="80" height="20" rx="2"/><text class="mark" x="128" y="72" text-anchor="middle">Ctrl+K</text></g>
 </svg>
 ```
 

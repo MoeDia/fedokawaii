@@ -83,12 +83,12 @@ The shell sets up the places before a program starts. It opens the file for > or
 The rule that trips people up: > is done before the program starts, so sort packing.txt > packing.txt empties the file before sort reads it.
 
 ```picture
-<svg viewBox="0 0 440 100" role="img" aria-label="sort feeds head through a pipe; head writes its line into the file first.txt">
-<g data-step="1"><rect class="line" x="8" y="30" width="112" height="40" rx="2"/><text class="ink" x="64" y="55" text-anchor="middle">sort packing.txt</text></g>
-<g data-step="2"><path class="line" d="M120 50 H152" fill="none"/><text class="mark" x="136" y="44" text-anchor="middle">|</text></g>
-<g data-step="3"><rect class="line" x="152" y="30" width="112" height="40" rx="2"/><text class="ink" x="208" y="55" text-anchor="middle">head -n 1</text></g>
-<g data-step="4"><path class="line" d="M264 50 H296" fill="none"/><text class="mark" x="280" y="44" text-anchor="middle">&gt;</text></g>
-<g data-step="5"><rect class="mark" x="296" y="30" width="136" height="40" rx="2"/><text class="mark" x="364" y="55" text-anchor="middle">first.txt</text></g>
+<svg viewBox="0 0 472 100" role="img" aria-label="sort feeds head through a pipe; head writes its line into the file first.txt">
+<g data-step="1"><rect class="line" x="8" y="30" width="144" height="40" rx="2"/><text class="ink" x="80" y="55" text-anchor="middle">sort packing.txt</text></g>
+<g data-step="2"><path class="line" d="M152 50 H184" fill="none"/><text class="mark" x="168" y="44" text-anchor="middle">|</text></g>
+<g data-step="3"><rect class="line" x="184" y="30" width="112" height="40" rx="2"/><text class="ink" x="240" y="55" text-anchor="middle">head -n 1</text></g>
+<g data-step="4"><path class="line" d="M296 50 H328" fill="none"/><text class="mark" x="312" y="44" text-anchor="middle">&gt;</text></g>
+<g data-step="5"><rect class="mark" x="328" y="30" width="136" height="40" rx="2"/><text class="mark" x="396" y="55" text-anchor="middle">first.txt</text></g>
 </svg>
 ```
 

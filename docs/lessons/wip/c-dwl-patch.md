@@ -197,7 +197,7 @@ the part of the screen that changed and must be drawn again
 <svg viewBox="0 0 440 132" role="img" aria-label="The scene tree: root_bg at the bottom, horizon above it, then the layer trees for windows and bars; the screen shows ink above and the vermilion band below">
 <g data-step="1"><text class="soft" x="4" y="16">scene</text><rect class="line" x="4" y="100" width="168" height="28" rx="2"/><text class="ink" x="88" y="119" text-anchor="middle">root_bg #181715</text></g>
 <g data-step="2"><rect class="mark" x="4" y="64" width="168" height="28" rx="2"/><text class="mark" x="88" y="83" text-anchor="middle">horizon #eb5324</text></g>
-<g data-step="3"><rect class="line" x="4" y="28" width="168" height="28" rx="2"/><text class="ink" x="88" y="47" text-anchor="middle">layers: windows, bars</text><path class="line" d="M184 114 H220 M184 78 H220 M212 72 L220 78 L212 84 M212 108 L220 114 L212 120"/><rect class="line" x="224" y="28" width="212" height="100" rx="2"/><rect class="mark" x="224" y="95" width="212" height="33" rx="2"/><text class="soft" x="330" y="64" text-anchor="middle">1280x720</text><text class="mark" x="330" y="116" text-anchor="middle">y 480 to 719</text></g>
+<g data-step="3"><rect class="line" x="4" y="28" width="168" height="28" rx="2"/><text class="ink" x="88" y="47" text-anchor="middle">windows, bars</text><path class="line" d="M184 114 H220 M184 78 H220 M212 72 L220 78 L212 84 M212 108 L220 114 L212 120"/><rect class="line" x="224" y="28" width="212" height="100" rx="2"/><rect class="mark" x="224" y="95" width="212" height="33" rx="2"/><text class="soft" x="330" y="64" text-anchor="middle">1280x720</text><text class="mark" x="330" y="116" text-anchor="middle">y 480 to 719</text></g>
 </svg>
 ```
 

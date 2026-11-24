@@ -79,7 +79,7 @@ The help of json.tool is not written by hand. The tool lists its options in code
 ```picture
 <svg viewBox="0 0 400 104" role="img" aria-label="json.tool's options, written in code, become the usage line; the group of options that exclude each other becomes the bars">
 <g data-step="1"><text class="soft" x="8" y="20">options in code</text><text class="ink" x="160" y="20">--indent, --compact</text></g>
-<g data-step="2"><text class="soft" x="8" y="48">one group, one choice</text><path class="mark" d="M160 43 H200"/></g>
+<g data-step="2"><text class="soft" x="8" y="48">one group, one choice</text><path class="mark" d="M184 43 H200"/></g>
 <g data-step="3"><text class="mark" x="208" y="48">[--indent INDENT | --compact]</text><text class="soft" x="8" y="76">argparse writes the usage line</text><text class="soft" x="8" y="100">the help comes from the program itself</text></g>
 </svg>
 ```

@@ -88,10 +88,10 @@ print(json.dumps(books))
 DictReader uses the first row as the keys, so each later row becomes a dictionary. json.dumps then writes that list of dictionaries as one line of text any language can read.
 
 ```picture
-<svg viewBox="0 0 440 100" role="img" aria-label="a CSV row becomes a dictionary and then a JSON object">
+<svg viewBox="0 0 496 100" role="img" aria-label="a CSV row becomes a dictionary and then a JSON object">
 <g data-step="1"><rect class="line" x="8" y="30" width="136" height="40" rx="2"/><text class="ink" x="76" y="55" text-anchor="middle">Kokoro,1914</text></g>
 <g data-step="2"><path class="line" d="M144 50 H176" fill="none"/><rect class="line" x="176" y="30" width="112" height="40" rx="2"/><text class="ink" x="232" y="55" text-anchor="middle">a dictionary</text></g>
-<g data-step="3"><path class="line" d="M288 50 H320" fill="none"/><rect class="mark" x="320" y="30" width="112" height="40" rx="2"/><text class="mark" x="376" y="55" text-anchor="middle">{"title": ...}</text></g>
+<g data-step="3"><path class="line" d="M288 50 H320" fill="none"/><rect class="mark" x="320" y="30" width="168" height="40" rx="2"/><text class="mark" x="404" y="55" text-anchor="middle">{"title": "Kokoro"}</text></g>
 </svg>
 ```
 

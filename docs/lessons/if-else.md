@@ -84,7 +84,7 @@ A condition is worked out to a value, True or False, like 2 + 3 is worked out to
 ```picture
 <svg viewBox="0 0 400 130" role="img" aria-label="the condition age >= 18 splits the way: True runs open, False runs closed, and both ways meet again at bye">
 <g data-step="1"><rect class="line" x="140" y="6" width="120" height="30" rx="2"/><text class="ink" x="200" y="26" text-anchor="middle">age &gt;= 18 ?</text></g>
-<g data-step="2"><line class="line" x1="170" y1="36" x2="90" y2="62"/><line class="line" x1="230" y1="36" x2="310" y2="62"/><text class="soft" x="96" y="48">True</text><text class="soft" x="268" y="48">False</text><rect class="line" x="40" y="62" width="100" height="28" rx="2"/><text class="ink" x="90" y="81" text-anchor="middle">open</text><rect class="mark" x="260" y="62" width="100" height="28" rx="2"/><text class="mark" x="310" y="81" text-anchor="middle">closed</text></g>
+<g data-step="2"><line class="line" x1="170" y1="36" x2="90" y2="62"/><line class="line" x1="230" y1="36" x2="310" y2="62"/><text class="soft" x="116" y="46" text-anchor="end">True</text><text class="soft" x="284" y="46">False</text><rect class="line" x="40" y="62" width="100" height="28" rx="2"/><text class="ink" x="90" y="81" text-anchor="middle">open</text><rect class="mark" x="260" y="62" width="100" height="28" rx="2"/><text class="mark" x="310" y="81" text-anchor="middle">closed</text></g>
 <g data-step="3"><line class="line" x1="90" y1="90" x2="190" y2="106"/><line class="line" x1="310" y1="90" x2="210" y2="106"/><rect class="line" x="160" y="106" width="80" height="20" rx="2"/><text class="ink" x="200" y="121" text-anchor="middle">bye</text></g>
 </svg>
 ```

@@ -172,7 +172,7 @@ whether width and height count the padding and border (border-box) or the conten
 
 ```picture
 <svg viewBox="0 0 440 104" role="img" aria-label="body as a grid of three rows: head auto, main 1fr taking the free space, foot auto at the bottom">
-<g data-step="1"><rect class="line" x="20" y="6" width="300" height="92" rx="2"/><text class="mark" x="330" y="20">body</text></g>
+<g data-step="1"><rect class="line" x="20" y="6" width="300" height="92" rx="2"/><text class="mark" x="376" y="58">body</text></g>
 <g data-step="2"><rect class="mark" x="30" y="14" width="280" height="18" rx="2"/><text class="ink" x="40" y="28">head</text><text class="ink" x="330" y="28">auto</text></g>
 <g data-step="3"><rect class="line" x="30" y="38" width="280" height="30" rx="2"/><text class="ink" x="40" y="58">main</text><text class="ink" x="330" y="58">1fr</text></g>
 <g data-step="4"><rect class="mark" x="30" y="74" width="280" height="18" rx="2"/><text class="ink" x="40" y="88">foot</text><text class="ink" x="330" y="88">auto</text></g>
