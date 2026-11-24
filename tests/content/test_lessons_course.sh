@@ -10,7 +10,7 @@ LESSONS_TEXTUAL_PATH=$(python3 -c 'import os, textual; print(os.path.dirname(os.
 export LESSONS_TEXTUAL_PATH   # (the same: python3 -I in the course run would not find it)
 sandbox
 # the course so far (docs/lessons) and the lessons still waiting (wip/), checked together
-F=$TMP/all; mkdir -p "$F"; cp "$REPO"/docs/lessons/*.md "$REPO"/docs/lessons/wip/*.md "$F/"
+F=$TMP/all; mkdir -p "$F"; cp "$REPO"/docs/lessons/*.md "$F/"; [[ ! -d $REPO/docs/lessons/wip ]] || cp "$REPO"/docs/lessons/wip/*.md "$F/"
 case_ "every lesson's check, in the syllabus order"
 out=$(python3 -B -I "$C/lessons_course.py" "$F" "$REPO/docs/lessons/syllabus.tsv" "$REPO" 2>&1)
 eq "$(grep -c '^FAIL' <<<"$out")" 0 "$(grep '^FAIL' <<<"$out" | head -n 5)"

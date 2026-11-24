@@ -78,3 +78,17 @@
 77	-	sql-backups
 78	-	sql-psycopg
 79	-	sql-bookshelf
+80	-	html-first-page
+81	-	html-structure
+82	-	html-links-images
+83	-	css-first-rules
+84	-	css-flexbox
+85	-	css-grid
+86	-	css-fluid-type
+87	-	css-container-has
+88	-	js-first-module
+89	-	js-fetch
+90	-	htmx-first
+91	-	htmx-fastapi
+92	-	web-speed-a11y
+93	-	web-publish

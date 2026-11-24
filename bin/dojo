@@ -39,7 +39,7 @@ BASE=${DOJO_BASE:-registry.fedoraproject.org/fedora:$RELEASE}
 PIN=${DOJO_PIN:-${XDG_STATE_HOME:-$HOME/.local/state}/dojo/base-f$RELEASE.digest}
 FSIZE_MB=${DOJO_FILE_MB:-4096}  # no single file the box writes may pass this (a runaway loop cannot fill the disk in one file)
 IMAGE=${DOJO_IMAGE:-localhost/dojo:f$RELEASE}
-PORTS=${DOJO_PORTS:-8000-8099}
+PORTS=${DOJO_PORTS:-8000-8019}   # (not 8000-8099: Jellyfin has 8096 here, and podman starts no box with a taken port)
 KIT=4  # the image's contents: one more each time the Containerfile gains a package (2: psycopg 3; 3: w3m, FastAPI, uvicorn;
        # 4: dwl's build deps and grim, for the C track's nested dwl)
 

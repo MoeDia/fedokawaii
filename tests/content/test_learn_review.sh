@@ -54,10 +54,10 @@ t41=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $
 
 case_ "the words (S18.4): v from the room, the day and a lesson; every term of the course with its meaning and its lesson; a letter jumps; Esc goes back"
 n=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import lessons; print(len(lessons.load(sys.argv[1] + "/docs/lessons")["glossary"]))' "$REPO")
-s=$(all v '!dump'); has "$s" "words"; has "$s" "$n"; has "$s" "absolute path"
+s=$(all v '!dump'); has "$s" "words"; has "$s" "$n"; has "$s" "inside a shell function, the first"
 s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" "Never stuck in the editor"
-s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "day 41 of"
-s=$(all l '\r' v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
+s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "day 41 of"
+s=$(all l '\r' v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
 
 case_ "the explain-it-back note: made for a lesson done, never over his words, none for one not done"
 rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 l e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"

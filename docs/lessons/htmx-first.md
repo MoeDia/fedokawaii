@@ -77,7 +77,7 @@ how the answer goes in: innerHTML fills the target, outerHTML replaces the targe
 
 The href stays. Without htmx the link still opens log.html, as w3m and every reader without JavaScript do.
 
-Today htmx comes into your site as a copy, not from a CDN, a site that serves other people's files. A copy works offline and changes only when you change it. You check its bytes against the hash htmx.org publishes. cksum prints that hash:
+Today htmx comes into your site as a copy, not from another company's server. A copy works offline and changes only when you change it. You check its bytes against the hash htmx.org publishes. cksum prints that hash:
 
 ```term hash
 a short fingerprint of a file's bytes; one changed byte gives a different one
@@ -88,17 +88,19 @@ integrity="sha384-HASH" on a script: the browser runs it only if its bytes have 
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and [[Enter]]. Fetch htmx 2.0.11 from its release: curl -fsSLO https://github.com/bigskysoftware/htmx/releases/download/v2.0.11/htmx.min.js and [[Enter]]. Then cksum -a sha384 --base64 --untagged htmx.min.js. htmx.org's docs give this hash for 2.0.11: 2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg. Compare it with yours: the check compares every character.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and [[Enter]]. Fetch htmx 2.0.11 from its release: curl -fsSLO https://github.com/bigskysoftware/htmx/releases/download/v2.0.11/htmx.min.js and [[Enter]]. Then cksum -a sha384 --base64 --untagged htmx.min.js. htmx.org's docs give this hash for 2.0.11: 2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg. Compare it with yours: the check compares every character.
 
-Real: Type nvim index.html. In head, above main.js, add `<script src="htmx.min.js" integrity="sha384-HASH"></script>`: in place of HASH, the hash from the warm-up, with no space. Give the Log link in nav the four attributes from the idea: hx-get, hx-select, hx-target and hx-swap. Save with :w. Start the server from day 88 if it stopped, then dojo open. Click Log. Predict: does the address change?
+Real: Type nvim index.html. In head, above main.js, add `<script src="htmx.min.js" integrity="sha384-HASH"></script>`: in place of `HASH`, the hash from the warm-up, with no space. Give the Log link in nav the four attributes from the idea: hx-get, hx-select, hx-target and hx-swap. Save with :wq. In a second terminal, cd ~/dojo/site and dojo run -t 0 python3 -m http.server 8000. In the first, dojo open, then [[Ctrl+R]] in Firefox. Predict: does the address change? Click Log.
 
-Stretch: Add `hx-push-url="true"` to the link. Save, reload, click Log, then press [[Alt+Left]], Back. Then change one character of the hash, save and reload. Click Log: what happens now? Then put the hash back, save and reload: Log swaps again.
+Stretch: Add `hx-push-url="true"` to the link. Save, reload, click Log, then press [[Alt+Left]], Back. Then change one character of the hash, save and reload. Click Log: what happens now? Put the hash back. In the console ([[Ctrl+Shift+K]]) type document.cookie = "reader=me" and [[Enter]]. Press [[Ctrl+Shift+E]], reload, and click Log. In the list click log.html: what do Cookie and `HX-Request` say under Request Headers? Then explain it back: type nvim ~/notes/explain-htmx-first.md and press [[Enter]], then i. In your own words: what does the browser do with Log, with htmx and without? Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
-It still says index.html: htmx swapped one part and never left the page. The tab says Log, though: htmx takes the title from the answer.
+It still says localhost:8000: htmx swapped one part and never left the page. The tab says Log, though: htmx takes the title from the answer.
 ```
 ```hint
-With hx-push-url the address says log.html, and Back brings Home back: htmx kept a copy of the page. With a wrong hash the browser runs no htmx, and the console says integrity. The click opens log.html as a plain link does.
+With hx-push-url the address says log.html, and Back brings Home back: htmx kept a copy of the page. The copy's stamp no longer counts: main.js listens on the old button. With a wrong hash the browser runs no htmx, and the console says integrity. The click opens log.html as a plain link does. The headers say reader=me and true.
+
+Your note says: without htmx the browser loads the whole new page, from its address. With htmx the script asks for log.html and keeps only its main. It puts that in place, and the page stays.
 ```
 
 ## check
@@ -124,6 +126,7 @@ cksum -a sha384 --base64 --untagged htmx.min.js
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
   <title>Mohamed Eldoush</title>
   <link rel="stylesheet" href="style.css">
   <script src="htmx.min.js" integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"></script>
@@ -150,12 +153,21 @@ cksum -a sha384 --base64 --untagged htmx.min.js
 ```
 
 ## behind
-Day 89 needed a dozen lines of JavaScript to put data into the page. Here the server's answer is HTML already, and htmx only puts it in place. This is hypermedia: the server sends what to show. The browser shows it.
+Day 89 needed a dozen lines of JavaScript to put data into the page. Here the server's answer is HTML already, and htmx only puts it in place. The server sends what to show. The browser shows it. (htmx 4 came out in August 2026; htmx.org still teaches 2, and so do we.)
 
 Each htmx request carries a header, `HX-Request: true`. A server can read it and send only a part. Tomorrow's server does exactly that.
 
 ```term HX-Request
 the header htmx adds to its requests, so the server knows a part of a page is asked for
+```
+
+HTTP forgets: each request stands alone. A server that must know you again answers with a Set-Cookie header. The browser keeps that cookie and sends it with every later request to that site. What the server remembers under it is your web session.
+
+```term cookie
+a small name=value a site puts in your browser, which sends it back with each request to that site
+```
+```term web session
+what a server remembers about one browser, found by the number in its cookie
 ```
 
 ```picture
@@ -174,8 +186,9 @@ grep -o 'hx-[a-z-]*="[^"]*"' index.html
 
 ## mistakes
 - hx-target="main" without hx-select: the whole log.html goes inside main, a second header and footer with it.
-- Opening index.html as a file, without the server: htmx cannot ask for log.html, and nothing swaps.
-- A space or a line break inside the integrity value: the hash never matches, and htmx never runs.
+- Opening index.html as a file, without the server: Firefox does not run htmx there, and nothing swaps.
+- A space or a line break inside the hash: it never matches, and htmx never runs.
+- A session cookie without HttpOnly, the mark that hides it from scripts: day 89's attack could read it.
 
 ## quiz
 ```quiz
@@ -191,7 +204,7 @@ a: integrity
 Next: your own server answers htmx, from the bookshelf database.
 
 ## checked
-- htmx 2.x docs, Installing and AJAX, 2026-11: https://htmx.org/docs/
+- htmx docs, Installing and AJAX, 2.0.11: https://htmx.org/docs/
 - htmx, hx-get, 2026-11: https://htmx.org/attributes/hx-get/
 - htmx, hx-trigger, 2026-11: https://htmx.org/attributes/hx-trigger/
 - htmx, hx-target, 2026-11: https://htmx.org/attributes/hx-target/
@@ -199,7 +212,9 @@ Next: your own server answers htmx, from the bookshelf database.
 - htmx, hx-swap, 2026-11: https://htmx.org/attributes/hx-swap/
 - htmx, hx-push-url, 2026-11: https://htmx.org/attributes/hx-push-url/
 - htmx, request headers (HX-Request), 2026-11: https://htmx.org/reference/#request_headers
-- htmx v2.0.11 release, 2026-11: https://github.com/bigskysoftware/htmx/releases/tag/v2.0.11
-- MDN, Subresource Integrity, 2026-11: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
-- Subresource Integrity (W3C), 2026-11: https://www.w3.org/TR/SRI/
-- GNU coreutils, cksum invocation, 2026-11: https://www.gnu.org/software/coreutils/manual/html_node/cksum-invocation.html
+- htmx release v2.0.11, 2.0.11: https://github.com/bigskysoftware/htmx/releases/tag/v2.0.11
+- htmx releases (4.0.0 on 28 Aug 2026), 4.0.2: https://github.com/bigskysoftware/htmx/releases
+- MDN, Using HTTP cookies (sessions, HttpOnly), 2026-11: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+- MDN, Subresource Integrity, 2026-11: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
+- Subresource Integrity (W3C), 2026-11: https://www.w3.org/TR/sri/
+- GNU coreutils, cksum invocation, 9.12: https://www.gnu.org/software/coreutils/manual/html_node/cksum-invocation.html

@@ -29,6 +29,8 @@
 #   Tests, shipping, security . the Missing Semester 2026, packaging and shipping code, code quality; 2020, security
 #   SQL ....................... the PostgreSQL 18 tutorial, chapters 1 to 3 (https://www.postgresql.org/docs/18/tutorial.html)
 #   Web ....................... MDN's Learn web development (https://developer.mozilla.org/en-US/docs/Learn_web_development)
+#                               its model (S17.4): Hayyoth (https://hayyoth.org, opened 24 Nov: 4.6 KB, no script): a page by hand from zero,
+#                               extremely simple, one step then look, a dated record of days (the site he builds is one)
 #   TUI ....................... Textual's and Ratatui's tutorials (https://textual.textualize.io/tutorial/ · https://ratatui.rs/tutorials/)
 #   C ......................... none of his list teaches it: the GCC, glibc, make and GDB manuals, the C23 draft
 #   Rust ...................... the Rust Book, chapters 1 to 9 (https://doc.rust-lang.org/book/), Rustlings (https://rustlings.rust-lang.org/)

@@ -39,13 +39,21 @@ print(f"{contrast('777777', 'ffffff'):.2f}:1")
 ## idea
 A page is good when it comes fast and everyone can read and use it. Both can be measured, so measure them; never guess.
 
-Speed is bytes and requests. Every file the page names is one more request, and every byte has to travel. A web font is both: a file of 20 to 100 KB, and text may wait for it. Your site has none: it uses the font the reader already has. One font at most, if ever.
+Speed is bytes and requests. Every file the page names is one more request, and every byte has to travel. A web font is both: one more file to fetch, and text may wait for it. Your site has none: it uses the font the reader already has. One font at most, if ever.
 
 ```term request
 the browser asking the server for one file; a page plus each file it names
 ```
 
-Contrast is how far text stands from its background, from 1:1, the same colour, to 21:1, black on white. WCAG asks 4.5:1 for text (AA), 7:1 for the best (AAA), and 3:1 for large text and for the lines of a control. The ratio is never rounded: 4.48 fails 4.5.
+Contrast is how far text stands from its background, from 1:1, the same colour, to 21:1, black on white.
+
+```term AA
+WCAG's middle level of three; for text it asks a contrast of 4.5:1
+```
+```term AAA
+WCAG's highest level; for text it asks a contrast of 7:1
+```
+ WCAG asks 4.5:1 for text (AA), 7:1 for the best (AAA), and 3:1 for large text and for the lines of a control. The ratio is never rounded: 4.48 fails 4.5.
 
 ```term WCAG
 the Web Content Accessibility Guidelines, W3C's rules for pages everyone can use; 2.2 is current
@@ -75,11 +83,11 @@ a line drawn around an element, outside its box; it takes no room, so nothing mo
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and [[Enter]]. Type wc -c *.html *.css *.js *.svg: the bytes of each file. Which one is most of the total? Then gzip -c htmx.min.js | wc -c: what a server that compresses sends. Yours does not compress: Network will show all 52 kB. In the second terminal: dojo db, cd ~/dojo/sql, then dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. Then dojo open. Open DevTools, then Network, tick Disable cache and reload. Predict first: how many requests?
+Warm-up: Press [[Super+Return]] twice. In one terminal: dojo db, cd ~/dojo/sql, then dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In the other: cd ~/dojo/site, then wc -c *.html *.css *.js *.svg: the bytes of each file. Which one is most of the total? Then gzip -c htmx.min.js | wc -c: what a server that compresses sends. Yours does not. Type dojo open and press [[Ctrl+Shift+E]]. Tick Disable Cache. Predict first: how many requests? Then reload.
 
 Real: Type cd ~/dojo/py, then nvim contrast.py. Write the example's two functions. Below them, read two colours from sys.argv and print the ratio with two decimals, then AAA, AA, AA large or fails: test from the highest. Save and quit with :wq. Your colours are at the top of ../site/style.css; type them without the #, as # starts a comment in bash. Ink on paper: python3 contrast.py 3b3228 f2e8d5. Seal on paper: python3 contrast.py a8322d f2e8d5. Then open ../site/style.css and add the idea's :focus-visible rule at the end. Save, reload the page, click the page beside the text and press [[Tab]] until the red ring shows on Home.
 
-Stretch: The seal turns when a nav link is under the pointer. To some readers, motion makes them ill. At the end of ../site/style.css, add `@media (prefers-reduced-motion: reduce) { header img { transition: none; } }`. In DevTools, Rendering, emulate prefers-reduced-motion: reduce. Is the turn gone, or does it only stop moving?
+Stretch: The seal turns when a nav link is under the pointer. To some readers, motion makes them ill. At the end of ../site/style.css, add `@media (prefers-reduced-motion: reduce) { header img { transition: none; } }`. Save, reload and press [[Ctrl+Shift+C]]. Press the @ button above the rules: under prefers-reduced-motion choose Reduce. Is the turn gone, or does it only stop moving?
 
 ```term :.2f
 f"{ratio:.2f}" writes ratio with two decimals: 4.4789 as 4.48
@@ -90,7 +98,7 @@ a media feature: reduce when the reader asked the system for less motion
 ```
 
 ```hint
-Six: the page, style.css, htmx.min.js, main.js, seal.svg and /books. htmx.min.js is 52 182 of about 55 000 bytes; gzip makes it 16 861. A favicon.ico line, if your browser asks, is a 404: you have no icon.
+Seven: the page, style.css, htmx.min.js, main.js, seal.svg, /books and favicon.ico, the tab's icon: a 404, you have none. htmx.min.js is 52 182 of about 55 500 bytes; gzip makes it 16 861. Network shows all 52 kB.
 ```
 ```hint
 In contrast.py: import sys at the top, ratio = contrast(sys.argv[1], sys.argv[2]), then if ratio >= 7, elif >= 4.5, elif >= 3, else. Seal on paper is 5.47:1, AA for text, and more than 3:1 for the ring. With reduced motion the seal still tilts, at once: the sign stays, the motion goes.
@@ -163,7 +171,7 @@ grep -o -e '--[a-z]*: #[0-9a-f]*' ../site/style.css
 ## mistakes
 - Rounding before you compare: 4.48 shown as 4.5 still fails AA.
 - `outline: none` on links to look clean: the keys lose their place.
-- A web font for the title alone: one more request and tens of KB before it shows.
+- A web font for the title alone: one more request, and the title may wait for it.
 
 ## quiz
 ```quiz
@@ -189,4 +197,5 @@ Next: your site as a folder of plain files, checked, ready to go online.
 - MDN, outline, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline
 - MDN, prefers-reduced-motion, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
 - MDN, Compression in HTTP, 2026-11: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression
-- Chrome DevTools, Network panel, 2026-11: https://developer.chrome.com/docs/devtools/network
+- Firefox DevTools, Network Monitor, 2026-11: https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/index.html
+- Firefox DevTools, the Inspector's CSS emulation (inspector-emulation-panel), 160.0: https://searchfox.org/firefox-release/source/devtools/client/locales/en-US/inspector.ftl

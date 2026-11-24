@@ -17,6 +17,9 @@ on("FileType", { group = group, pattern = { "snacks_picker_input", "snacks_input
 -- (autoload/sqlcomplete.vim), and completion as you type asks it at every word. The buffer's words do.
 on("FileType", { group = group, pattern = "sql", callback = function() vim.bo.omnifunc = "" end })
 
+-- A JSON file shows its quotes: hiding marks (conceallevel, options.lua) is for Markdown.
+on("FileType", { group = group, pattern = { "json", "jsonc" }, callback = function() vim.opt_local.conceallevel = 0 end })
+
 -- A file opens with the cursor where you left it.
 on("BufReadPost", {
   group = group,

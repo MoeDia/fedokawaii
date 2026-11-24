@@ -79,11 +79,11 @@ a file of CSS rules, like style.css, that many pages share
 Your three colours go in one place. Change one line, and every page that links style.css follows.
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Write a :root rule naming three colours: --paper as #f2e8d5, --ink as #3b3228, and --seal as #a8322d, your seal's red. Save with :w.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Write a :root rule naming three colours: --paper as #f2e8d5, --ink as #3b3228, and --seal as #a8322d, your seal's red. Save with :w.
 
-Real: Under :root, write a body rule: background from --paper, color from --ink, max-width 66ch, margin 0 auto, padding 1rem, line-height 1.6. Then an h1, h2 rule with color from --seal. Save with :wq. In index.html and in log.html, add `<link rel="stylesheet" href="style.css">` inside head, under the title. Predict: what changes in dojo run w3m -dump index.html? Run it, then look in firefox index.html. Click to Log: the same looks, from the same file.
+Real: Under :root, write a body rule: background from --paper, color from --ink, max-width 66ch, margin 0 auto, padding 1rem, line-height 1.6. Then an h1, h2 rule with color from --seal. Save with :wq. In index.html and in log.html, add `<link rel="stylesheet" href="style.css">` inside head, under the title. Predict: what changes in dojo run w3m -dump index.html? Run it, then press [[Super+B]] and type firefox index.html in the terminal. Click to Log: the same looks, from the same file.
 
-Stretch: Give the site a dark mood. A media query is a rule that holds rules for one condition only. Under the body rule, add `@media (prefers-color-scheme: dark) { :root { --paper: #1f1a17; --ink: #e8dcc4; --seal: #e0645a; } }`. In Firefox press [[Ctrl+Shift+I]]: the Inspector. Above its rules, press the button Toggle dark color scheme emulation for the page. Which rules did you have to touch, and why does the seal get a lighter red?
+Stretch: Give the site a dark mood. A media query is a rule that holds rules for one condition only. Under the body rule, add `@media (prefers-color-scheme: dark) { :root { --paper: #1f1a17; --ink: #e8dcc4; --seal: #e0645a; } }`. Save with :w. In Firefox press [[Ctrl+R]], then [[Ctrl+Shift+C]]: the Inspector. Above its rules sit a sun and a half-dark circle: Toggle light and Toggle dark color scheme emulation for the page. Press each: your site changes its mood. Which rules did you have to touch, and why does the seal get a lighter red? Keep the dark mood.
 
 ```hint
 Nothing changes in w3m: it reads the words and leaves the looks. Firefox reads both.
@@ -196,7 +196,9 @@ dojo run w3m -dump index.html
 ## behind
 Some properties pass down. color set on body reaches every p and em inside it, unless a closer rule says else. Links keep the browser's own blue until a rule names a. That is why one body rule colours the whole page, and h1 still gets its own red.
 
-`max-width: 66ch` keeps a line near 66 letters wide, the measure of these lessons. `margin: 0 auto` puts that column in the middle. `1rem` is the root's font size, so the padding grows with the text.
+From file to screen: the HTML becomes the DOM. The rules give each element its style. Layout works out each element's place and size. Paint fills in the pixels.
+
+`66ch` is as wide as 66 zeros, about 80 letters here: letters are narrower than a zero. `margin: 0 auto` puts that column in the middle. `1rem` is the root's font size, so the padding grows with the text.
 
 ```term inherit
 to take a property's value from the parent element, the way p takes body's color
@@ -219,7 +221,7 @@ grep -n 'var(' style.css
 ## mistakes
 - A missing semicolon between two declarations: the first swallows the second, and both are dropped.
 - `var(seal)` without the two dashes: the name must match, --seal, dashes and all.
-- `href="Style.css"` when the file is style.css: the page comes out plain, and nothing says why.
+- `href="Style.css"` when the file is style.css: the page comes out plain, and nothing on it says why.
 
 ## quiz
 ```quiz
@@ -238,5 +240,6 @@ Next: flexbox, and your nav laid out in a row.
 - MDN, CSS getting started, 2026-11: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started
 - MDN, Using CSS custom properties, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties
 - CSS Custom Properties for Cascading Variables Level 1 (W3C), 2026-11: https://www.w3.org/TR/css-variables-1/
-- Firefox DevTools, the Inspector's color scheme emulation (inspector-color-scheme-emulation-dark; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/devtools/client/locales/en-US/inspector.ftl
+- MDN, Critical rendering path (DOM, style, layout, paint), 2026-11: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+- Firefox DevTools, the Inspector's color scheme emulation (inspector-color-scheme-emulation-dark), 160.0: https://searchfox.org/firefox-release/source/devtools/client/locales/en-US/inspector.ftl
 - MDN, prefers-color-scheme, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme

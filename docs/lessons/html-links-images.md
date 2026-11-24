@@ -45,6 +45,9 @@ Hokusai's Great Wave, in blue
 ## idea
 `<a>` makes a link. Its words are what you click; its `href` says where it goes. `href="index.html"` is a file beside this page. `href="https://html.spec.whatwg.org/"` is a page out on the web.
 
+```term URL
+a page's address, whole like https://html.spec.whatwg.org/ or short like log.html
+```
 ```term attribute
 a name and a value inside an opening tag, like href="index.html": a fact about that element
 ```
@@ -70,9 +73,9 @@ Your seal is one. An 8 by 8 square in red, a thin pale square inside it, shown 6
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim seal.svg and [[Enter]]. Type the seal from above, line by line, by hand. Save with :wq. Type firefox seal.svg and press [[Enter]]: a red seal. Close the tab with [[Ctrl+W]].
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim seal.svg and [[Enter]]. Type the seal from above, line by line, by hand. Save with :wq. Press [[Super+B]], then type firefox seal.svg in the terminal and press [[Enter]]: a red seal. Close the tab with [[Ctrl+W]].
 
-Real: In nvim index.html, put `<img src="seal.svg" alt="My red seal" width="64" height="64">` in the header, above the h1. In the nav, after Home's `</a>`, type one space and `<a href="log.html">Log</a>`. Save with :wq. Type cp index.html log.html and press [[Enter]]. In log.html, change the title to Log and delete the two paragraphs, keeping the article. In index.html, delete the article. Under Day 81 add a Day 82 article: `<p>Two pages now, linked both ways, and a seal in SVG.</p>`. Predict: what does the text browser show where the seal is? Look with dojo run w3m -dump index.html, then click both ways in firefox index.html.
+Real: In nvim index.html, put `<img src="seal.svg" alt="My red seal" width="64" height="64">` in the header, above the h1. In the nav, after Home's `</a>`, type one space and `<a href="log.html">Log</a>`. Save with :wq. Type cp index.html log.html and press [[Enter]]. In nvim log.html, change the title to Log and delete the two paragraphs, keeping the article. Under it, still inside main, add a second article: `<h2>Day 82</h2>` and `<p>Two pages now, linked both ways, and a seal in SVG.</p>`. Save with :wq. In nvim index.html, delete the article, and save. Predict: what does the text browser show where the seal is? Look with dojo run w3m -dump index.html, then type firefox index.html and click both ways.
 
 Stretch: Find the bug. A friend's link says `href="Log.html"` and their file is log.html. It works on their old laptop, and here it shows "not found". Why?
 
@@ -80,7 +83,7 @@ Stretch: Find the bug. A friend's link says `href="Log.html"` and their file is 
 The text browser shows the alt words where the seal is: My red seal.
 ```
 ```hint
-Linux tells capitals apart: Log.html and log.html are two different names. Write links in the same case as the files.
+Linux tells capitals apart: Log.html and log.html are two different names. Some systems do not, so the link worked there. Write links in the same case as the files.
 ```
 
 ## check

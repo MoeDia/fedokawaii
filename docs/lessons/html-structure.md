@@ -74,17 +74,19 @@ an element for a piece that would still make sense alone, copied to another site
 `<h2>` is the heading one step under h1: the title of a part. A page has one h1 and as many h2 as it has parts.
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim index.html and [[Enter]]. Put `<header>` on a line above the h1 and `</header>` below it. Predict first: will the text browser show anything new? Save with :wq, then type dojo run w3m -dump index.html and press [[Enter]].
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim index.html and [[Enter]]. Put `<header>` on a line above the h1 and `</header>` below it. Predict first: will the text browser show anything new? Save with :wq, then type dojo run w3m -dump index.html and press [[Enter]].
 
-Real: Back in nvim index.html, under the h1, inside the header, add `<nav><a href="index.html">Home</a></nav>`. Copy the a as it stands: links are tomorrow's lesson. Wrap both paragraphs in `<main>` and `</main>`. Inside main, under them, add an article with `<h2>Day 81</h2>` and `<p>My page has its parts now: header, nav, main and footer.</p>`. After main, add a footer holding `<p>Made by hand in Neovim.</p>`. Save, then look with dojo run w3m -dump index.html and in firefox index.html.
+Real: Type nvim index.html again. Under the h1, inside the header, add `<nav><a href="index.html">Home</a></nav>`. Copy the a as it stands: links are tomorrow's lesson. Wrap both paragraphs in `<main>` and `</main>`. Inside main, under them, add an article with `<h2>Day 81</h2>` and `<p>My page has its parts now: header, nav, main and footer.</p>`. After main, add a footer holding `<p>Made by hand in Neovim.</p>`. Save with :wq, then look with dojo run w3m -dump index.html. For the browser, press [[Super+B]] and type firefox index.html in the terminal.
 
-Stretch: Find the bug. A friend's log has three articles, and each one sits inside its own `<main>`. How many mains does their page have, and how many may it have?
+Stretch: Find the bug. A friend's log has three articles, and each one sits inside its own `<main>`. How many mains does their page have, and how many may it have? Then explain it back: type nvim ~/notes/explain-html-structure.md and press [[Enter]], then i. In a few sentences of your own: what do header, nav, main and footer tell a browser that four plain boxes cannot? Who uses it? Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
 Nothing new shows: the five parts are names, not looks.
 ```
 ```hint
 Three, and one is allowed. One main should hold all three articles, since together they are what the page is about.
+
+Your note says: they name what each part is for, not how it looks. The browser gives each a role. A screen reader lists the roles and jumps straight to one. Four plain boxes have no role, so nobody can jump to them.
 ```
 
 ## check

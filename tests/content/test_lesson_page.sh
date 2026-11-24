@@ -139,6 +139,22 @@ for f in sorted(glob.glob(repo + "/docs/lessons/**/*.md", recursive=True)):
 P
 )
 eq "$out" "" "a word where it cannot be read"
+case_ "a Tab in a lesson's code is drawn to its stop, its columns counted (a long tabbed line folds whole), and none reaches the terminal"
+tabs=$(python3 -B -I - "$REPO" <<'P'
+import sys, importlib.machinery, importlib.util
+repo = sys.argv[1]
+sys.path.insert(0, repo + "/lib")
+ld = importlib.machinery.SourceFileLoader("kl", repo + "/bin/kawa-learn")
+spec = importlib.util.spec_from_loader("kl", ld); m = importlib.util.module_from_spec(spec); ld.exec_module(m)
+pg = m.Page("```text\na\tb\n\t\t\t" + "x" * 30 + "\n```", {}, "t")
+pg.layout(40)
+for ln in pg.lines if hasattr(pg, "lines") else pg.layout(40):
+    print(repr(m.plain(getattr(ln, "runs", ln))))
+P
+)
+has "$tabs" "a       b" "a Tab is not at its stop: $tabs"; lacks "$tabs" '\t' "a Tab is drawn: $tabs"
+eq "$(awk 'length($0) > 42' <<<"$tabs")" "" "a line over the page's 40 columns: $tabs"
+
 case_ "a failed check is said at the page's end, where the view goes (judge): the last section, whatever the standard"
 late=$(python3 -B -I - "$REPO" <<'P'
 import sys, importlib.machinery, importlib.util

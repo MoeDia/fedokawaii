@@ -63,31 +63,45 @@ where items sit across the row: start, center, end, or stretched to the tallest
 
 A flex item can be a flex container too. The header is a row of seal, name and nav; the nav is a row of links inside it.
 
+One line in head makes narrow screens real. Without it a phone lays the page out about 980 pixels wide, then shrinks it all.
+
+```html
+<meta name="viewport" content="width=device-width">
+```
+
+```term viewport
+the part of the page the window shows; on a phone without the viewport line, a made-up wide one
+```
+
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Under the h1, h2 rule, write a nav rule: display flex, gap 1rem. Save with :w. Open firefox index.html: Home and Log now stand apart.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. Under the h1, h2 rule, write a nav rule: display flex, gap 1rem. Save with :wq. Press [[Super+B]] and type firefox index.html in the terminal: Home and Log now stand apart.
 
-Real: Under nav, write a header rule: display flex, align-items center, gap 1rem. In the nav rule, add margin-left auto. Save with :wq. Predict: where do the seal, the name and the nav go? Reload Firefox with [[Ctrl+R]], then click to Log: the same row, from the same file.
+Real: In index.html and in log.html, add the idea's viewport line under the charset line. In nvim style.css, under nav, write a header rule: display flex, align-items center, gap 1rem. In the nav rule, add margin-left auto. Save with :wq. Predict: where do the seal, the name and the nav go? Reload Firefox with [[Ctrl+R]], then click to Log: the same row, from the same file.
 
-Stretch: Narrow the window until the row no longer fits. What happens to the name? Add flex-wrap wrap to the header rule and narrow it again. Which part moves first, and why that one?
+Stretch: Press [[Ctrl+Shift+M]]: Responsive Design Mode, the page as a small screen shows it. Its width stands at the top: type 400 there and press [[Enter]]. What happens to the name? Add flex-wrap wrap to the header rule, save, and reload. Which part moves, and why that one? Keep it, and leave with [[Ctrl+Shift+M]]. Then explain it back: type nvim ~/notes/explain-css-flexbox.md and press [[Enter]], then i. In your own words: what do gap, align-items and an auto margin each do? Save with [[Esc]] and :wq, then read the second hint.
 
 ```hint
 Seal, name and nav become one row. The seal and the name sit left, the nav goes to the right edge, all on one centre line.
 ```
 ```hint
-Without wrap, the row squeezes and the name breaks over lines. With wrap, the last item, the nav, drops to its own line first.
+Without wrap, the row squeezes and the name breaks over two lines. With wrap, the last item, the nav, drops to its own line first.
+
+Your note says: gap puts the same space between every two items, none at the ends. align-items places them across the row: center lines up their middles. An auto margin takes all the free space, so its item goes to the far end.
 ```
 
 ## check
 ```check
-run: grep -c 'display: flex' style.css; grep -c 'margin-left: auto' style.css; dojo run w3m -dump -cols 66 index.html | sed -n 5p
+run: grep -c 'name="viewport"' index.html log.html; grep -c 'display: flex' style.css; grep -c 'margin-left: auto' style.css; dojo run w3m -dump -cols 66 index.html | sed -n 5p
 in: site
+expect: index.html:1
+expect: log.html:1
 expect: 2
 expect: 1
 expect: Home Log
 ```
 
 ## answer
-Two new rules under h1, h2; the HTML stays as it is.
+Two new rules under h1, h2; one new line in both pages' head.
 
 ```file style.css
 :root {
@@ -122,6 +136,7 @@ header {
 }
 ```
 ```do
+sed -i '/<meta charset/a \  <meta name="viewport" content="width=device-width">' index.html log.html
 grep -n flex style.css
 ```
 
@@ -168,5 +183,7 @@ Next: grid, and the whole page laid out in rows.
 
 ## checked
 - MDN, Flexbox, 2026-11: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox
+- MDN, meta name=viewport, 2026-11: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
+- Firefox DevTools, Responsive Design Mode, 2026-11: https://firefox-source-docs.mozilla.org/devtools-user/responsive_design_mode/index.html
 - MDN, gap, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap
 - CSS Flexible Box Layout Module Level 1 (W3C), 2026-11: https://www.w3.org/TR/css-flexbox-1/

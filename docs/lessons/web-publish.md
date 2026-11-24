@@ -65,11 +65,11 @@ asking for every file a page names; a missing one is a broken link
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and [[Enter]]. Type the example's loop, three lines, and [[Enter]] after each. Predict: which line does it print for your site?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and [[Enter]]. Type the example's loop, three lines, and [[Enter]] after each. Predict: which line does it print for your site?
 
-Real: Type cd ~/dojo/sql, then nvim publish.py. Import shutil, Path from pathlib, and books from app. Make ../public fresh: shutil.rmtree it with ignore_errors=True, then mkdir it. Copy the six files the site needs: index.html, log.html, style.css, main.js, seal.svg and htmx.min.js. Read the copied index.html, replace the empty ul that asks /books with one that holds books(), and write it back. Save and quit with :wq. Type dojo db, then dojo run python3 publish.py. Run the loop in ../public: it prints nothing now.
+Real: Type cd ~/dojo/sql, then nvim publish.py. Import shutil, Path from pathlib, and books from app. Make ../public fresh: shutil.rmtree it with ignore_errors=True, then mkdir it. Copy the six files the site needs: index.html, log.html, style.css, main.js, seal.svg and htmx.min.js. Read the copied index.html, replace the empty ul that asks /books with one that holds books(), and write it back. Save and quit with :wq. Type dojo db, then dojo run python3 publish.py. Type cd ../public and run the loop there: it prints nothing now.
 
-Stretch: Prove it as a static host would serve it. Stop uvicorn, then type dojo run -t 0 python3 -m http.server 8000 -d ../public. Then dojo open: is the list there? Then date the copy: with `from datetime import date`, one more replace puts `<p>Published {date.today()}.</p>` after `<footer>`, in an f-string.
+Stretch: Prove it as a static host would serve it. Stop uvicorn if it runs. Type cd ~/dojo/sql, then dojo run -t 0 python3 -m http.server 8000 -d ../public. In a second terminal, dojo open, then [[Ctrl+R]]: is the list there? Then date the copy, in publish.py: with `from datetime import date`, one more replace puts `<p>Published {date.today()}.</p>` after `<footer>`, in an f-string.
 
 ```term replace
 s.replace(old, new) gives a copy of s with each old changed to new
@@ -84,6 +84,8 @@ Only one line: missing: /books. Everything else the pages name is in the folder.
 ```
 ```hint
 public = Path("../public"); for name in [...]: shutil.copy(Path("../site") / name, public / name). The empty ul is exactly as on day 91: '<ul id="books" hx-get="/books" hx-trigger="load"></ul>'. read_text and write_text read and write a whole file.
+
+The list is there, as plain lines: no request for /books. The date: page = page.replace('<footer>', f'<footer>\n    <p>Published {date.today()}.</p>') before write_text; then run publish.py again.
 ```
 
 ## check
@@ -159,9 +161,9 @@ Next: a terminal app of your own, drawn with Textual.
 ## checked
 - GitHub Pages, What is GitHub Pages, 2026-11: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
 - Codeberg Pages, 2026-11: https://docs.codeberg.org/codeberg-pages/
-- Python, shutil (copy, rmtree), 2026-11: https://docs.python.org/3/library/shutil.html
-- Python, pathlib (read_text, write_text), 2026-11: https://docs.python.org/3/library/pathlib.html
-- Python, http.server (--directory), 2026-11: https://docs.python.org/3/library/http.server.html
-- Bash manual, Bash Conditional Expressions (-e), 2026-11: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html
-- GNU grep manual (-o, -h, -E), 2026-11: https://www.gnu.org/software/grep/manual/grep.html
+- Python, shutil (copy, rmtree), 3.15: https://docs.python.org/3.15/library/shutil.html
+- Python, pathlib (read_text, write_text), 3.15: https://docs.python.org/3.15/library/pathlib.html
+- Python, http.server (--directory), 3.15: https://docs.python.org/3.15/library/http.server.html
+- Bash manual, Bash Conditional Expressions (-e), 5.3: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html
+- GNU grep manual (-o, -h, -E), 3.12: https://www.gnu.org/software/grep/manual/grep.html
 - htmx, hx-get, 2026-11: https://htmx.org/attributes/hx-get/

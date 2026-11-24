@@ -78,7 +78,7 @@ button.addEventListener("click", () => {
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim index.html and [[Enter]]. In head, below the stylesheet link, add `<script type="module" src="main.js"></script>`. Open a new file with :e main.js and write `console.log("main.js ran");`. Save both and quit with :wqa. In a second terminal, cd ~/dojo/site and run dojo run -t 0 python3 -m http.server 8000: it serves the folder until [[Ctrl+C]]. Back in the first, type dojo open, then press [[Ctrl+Shift+J]]. The console, a panel only you see, says main.js ran. In its Network tab, tick Disable cache: while DevTools is open, each reload reads your newest files.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim index.html and [[Enter]]. In head, below the stylesheet link, add `<script type="module" src="main.js"></script>`. Open a new file with :e main.js and write `console.log("main.js ran");`. Save both and quit with :wqa. In a second terminal, cd ~/dojo/site and type dojo run -t 0 python3 -m http.server 8000. It serves the folder until [[Ctrl+C]], even with its terminal closed. Back in the first, type dojo open, then press [[Ctrl+Shift+K]]. The console, a panel only you see, says main.js ran. Press [[Ctrl+Shift+E]], the Network tab, and tick Disable Cache: while this panel is open, each reload reads your newest files.
 
 Real: Type nvim index.html. In main, add a paragraph: `<button type="button" id="stamp">Stamp the day</button>`, a space, then `<output id="count">Not stamped yet.</output>`. Open :e main.js and delete its line. Find both elements with const and querySelector; name them button and note. Add `let stamps = 0;`. Then a click listener on button, as in the idea: add 1 to stamps, and set note's textContent to `Stamps: ${stamps}`. Save with :wa. Reload with [[Ctrl+R]] and click three times. Predict: what does it say after one more reload?
 
@@ -86,13 +86,15 @@ Real: Type nvim index.html. In main, add a paragraph: `<button type="button" id=
 an element for a result; most browsers announce its new text to screen readers
 ```
 
-Stretch: Press [[Tab]] until the button is picked, then [[Space]], then [[Enter]]. Does it count? Would a span with the same click listener?
+Stretch: Press [[Tab]] until the button is picked, then [[Space]], then [[Enter]]. Does it count? Would a span with the same click listener? Then, in the console, type setTimeout(() => console.log("later"), 0); console.log("now") and press [[Enter]]. Predict: which word comes first?
 
 ```hint
 Not stamped yet. A reload starts the page fresh: stamps is 0 until you click. A variable lives as long as the page.
 ```
 ```hint
 A button takes keys by itself: Tab stops on it, Space and Enter click it. A span is only text: no Tab stop, no keys, and a screen reader never calls it a button.
+
+now comes first. setTimeout puts its line in the queue, even for 0 milliseconds; the event loop takes it when the running lines are done.
 ```
 
 ## check
@@ -114,6 +116,7 @@ The page loads main.js; a click counts.
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
   <title>Mohamed Eldoush</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="main.js"></script>
@@ -150,13 +153,23 @@ cat main.js
 ```
 
 ## behind
-Open the page with firefox index.html instead, and here it runs too: Firefox lets a file:// page load a module from its own folder. Chromium's browsers refuse, and on the web every page comes from a server, so build it the way it will live. A server gives the page an address, http://localhost:8000, and the box's port reaches Firefox.
+Open the page with firefox index.html instead, and no module runs: a page from a file has no origin, so the browser refuses its modules. A server gives the page one, http://localhost:8000, and the box's port reaches Firefox.
 
 ```term origin
 where a page comes from: scheme, host and port, like http://localhost:8000; file:// has none
 ```
 
-Why Disable cache? The server says when each file last changed, and a browser may reuse its copy for a while without asking. With the box ticked, a reload asks every time.
+Why Disable Cache? The server says when each file last changed, and a browser may reuse its copy for a while without asking. With the box ticked, a reload asks every time.
+
+```term cache
+the copies of files a browser keeps, to use again without asking the server
+```
+
+JavaScript does one thing at a time. A click waits in a queue until the lines now running are done; then the event loop takes the next thing.
+
+```term event loop
+the browser's round: take one thing from the queue (a click, an answer), run it whole, take the next
+```
 
 ```picture
 <svg viewBox="0 0 440 104" role="img" aria-label="a click reaches the button, the function adds one to stamps, the text changes">
@@ -176,6 +189,7 @@ grep -n -e const -e let -e addEventListener main.js
 - No type="module": the script runs before the body is read, finds nothing, and querySelector gives null.
 - `const stamps = 0;` then `stamps = stamps + 1`: a TypeError, you cannot assign to a const.
 - querySelector("stamp") without the #: that looks for a stamp element, finds none, and gives null.
+- A loop that runs for seconds: the page freezes, as no click is taken from the queue until it ends.
 
 ## quiz
 ```quiz
@@ -199,5 +213,9 @@ Next: fetch reads a JSON file, and the page shows your books.
 - HTML Standard, scripting (WHATWG), 2026-11: https://html.spec.whatwg.org/multipage/scripting.html
 - MDN, Template literals, 2026-11: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals
 - MDN, <output>, 2026-11: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output
-- Chrome DevTools, Network features reference (Disable cache), 2026-11: https://developer.chrome.com/docs/devtools/network/reference
-- Python docs, http.server, 2026-11: https://docs.python.org/3/library/http.server.html
+- MDN, CORS request not HTTP (modules from file://), 2026-11: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSRequestNotHttp
+- MDN, JavaScript execution model (the event loop), 2026-11: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model
+- MDN, HTTP caching, 2026-11: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+- Firefox DevTools, All keyboard shortcuts, 2026-11: https://firefox-source-docs.mozilla.org/devtools-user/keyboard_shortcuts/index.html
+- Firefox DevTools, Network Monitor toolbar (Disable Cache), 2026-11: https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/toolbar/index.html
+- Python docs, http.server, 3.15: https://docs.python.org/3.15/library/http.server.html

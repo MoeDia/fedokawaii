@@ -61,7 +61,7 @@ a Python library: each function marked with @app.get or @app.post answers one pa
 a line starting with @ above a def; it hands the function to something, here to the app
 ```
 
-uvicorn is the server that runs the app: `uvicorn app:app` means the file app.py, the name app in it. It listens on port 8000 until [[Ctrl+C]].
+uvicorn is the server that runs the app: `uvicorn app:app` means the file app.py, the name app in it. It listens on port 8000 until [[Ctrl+C]]; the traceback it then prints is only the stop.
 
 ```term uvicorn
 the server that runs a FastAPI app: uvicorn FILE:NAME, port 8000 unless --port says other
@@ -69,10 +69,10 @@ the server that runs a FastAPI app: uvicorn FILE:NAME, port 8000 unless --port s
 
 In the example, curl asks as a browser would. Its `-w '\n'` adds a line break: the answer ends without one.
 
-`response_class=HTMLResponse` sends the string as HTML, not as JSON. The answer is a part of a page, made for htmx to swap in. `escape` turns `<`, `>`, `&` and quotes into text, as textContent did on day 89: a title can never become an element.
+`response_class=HTMLResponse` sends the string as HTML, not as JSON. The answer is a part of a page, made for htmx to swap in. `escape` turns `<`, `>`, `&` and quotes into text, as textContent did on day 89: no title can become an element, so no XSS.
 
-```term GET, POST
-the two kinds of request you use: GET reads and changes nothing, POST sends a change
+```term POST
+a request that sends a change to the server; a GET, the kind you know, only reads
 ```
 
 `StaticFiles` makes the app serve a folder's files too: your pages, style.css, htmx.min.js. Mounted at /, it answers whatever no function does, so put it last.
@@ -86,11 +86,11 @@ serves a folder's files as they are; html=True answers / with index.html
 ```
 
 ## exercise
-Warm-up: In the second terminal, stop day 88's server with [[Ctrl+C]], then type dojo db and [[Enter]]. Type cd ~/dojo/sql, then nvim app.py. Import escape, psycopg, FastAPI and HTMLResponse as the example does, and make the app. Copy the query from progress.py and put b.id first, in the SELECT and in the GROUP BY. Write books(): for each row, an li like `<li>Kokoro, Natsume Soseki: 50 %</li>`, or not started. Join them with "\n". Save and quit with :wq, then type dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In the first terminal: curl -s localhost:8000/books.
+Warm-up: If day 90's server still runs, stop it with [[Ctrl+C]]. Press [[Super+Return]], then type dojo db and [[Enter]]. Type cd ~/dojo/sql, then nvim app.py. Import escape, psycopg, FastAPI and HTMLResponse as the example does, and make the app. Neovim says psycopg and fastapi could not be resolved: they are in the box, not on the PC. Copy the query from progress.py and put b.id first, after `SELECT` and after `GROUP BY`. Write books(): for each row, an li like `<li>Kokoro, Natsume Soseki: 50 %</li>`, or not started. Join them with "\n". Save and quit with :wq, then type dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In a second terminal: curl -s localhost:8000/books.
 
-Real: Stop uvicorn. In app.py, import StaticFiles and add the idea's mount line at the end. Open ../site/index.html and give the list `hx-get="/books" hx-trigger="load"`. Open ../site/main.js: delete from the line `const response = await fetch` to the end. The database is the truth now: remove books.json. Start uvicorn again, then dojo open. Predict: what does Snow Country say?
+Real: Stop uvicorn. In app.py, import StaticFiles and add the idea's mount line at the end. Open ../site/index.html and give the list `hx-get="/books" hx-trigger="load"`. Open ../site/main.js: delete from the line `const response = await fetch` to the end. The database is the truth now: remove books.json. Predict: what does Snow Country say? Start uvicorn again, then dojo open and [[Ctrl+R]].
 
-Stretch: A button on each li: `<button hx-post="/books/{book_id}/read" hx-target="#books">+10 pages</button>`. Add a function under `@app.post("/books/{book_id}/read")`, `def read(book_id: int):`. It saves a read for today, 10 pages past the last one, and returns books(). Restart, then click Snow Country's button twice. What does it say now? And dojo run python3 progress.py?
+Stretch: A button on each li: `<button hx-post="/books/{book_id}/read" hx-target="#books">+10 pages</button>`. Add `def read(book_id: int):` under `@app.post("/books/{book_id}/read", response_class=HTMLResponse)`. It saves a read for today, 10 pages past the last one, and returns books(). Restart, reload, and click Snow Country's button twice. What does it say now? And dojo run python3 progress.py? Then take the button out: day 93's copy has no server to ask.
 
 ```term hx-post
 like hx-get, but sends a POST: the server changes something, then answers
@@ -109,10 +109,10 @@ an INSERT ending ON CONFLICT (key) DO UPDATE SET: a row with that key is there? 
 ```
 
 ```hint
-Not started: Snow Country has no reads, so the percent is NULL, None in Python. The page came from FastAPI, the list from your database.
+It says not started: Snow Country has no reads, so the percent is NULL, None in Python. The page came from FastAPI, the list from your database.
 ```
 ```hint
-INSERT INTO shelf.reads (book_id, page) SELECT %s, coalesce(max(page), 0) + 10 FROM shelf.reads WHERE book_id = %s ON CONFLICT (book_id, day) DO UPDATE SET page = excluded.page; excluded is the row that did not go in. Pass (book_id, book_id). The second click changes today's row: 20 * 100 / 175 is 11, so both say 11 %.
+INSERT INTO shelf.reads (book_id, page) SELECT %s, coalesce(max(page), 0) + 10 FROM shelf.reads WHERE book_id = %s ON CONFLICT (book_id, day) DO UPDATE SET page = excluded.page; excluded is the row that did not go in. Pass (book_id, book_id). The li's f-string then needs single quotes outside. The second click changes today's row: 20 * 100 / 175 is 11, so both say 11 %.
 ```
 
 ## check
@@ -176,7 +176,9 @@ Why --host 0.0.0.0? Inside the box, uvicorn listens only to the box itself by de
 listen on every address the machine has; inside the box, the way in from your PC
 ```
 
-GET only reads; POST changes. A browser may fetch a GET again by itself, ahead of time or from a cache. That is why the button posts.
+Your browser is the client, the side that asks; app.py is the server. Whoever sits at a client can change its page and ask anything. So the server checks: book_id: int refuses /books/x/read.
+
+A browser may fetch a GET again by itself, or ahead of time. That is why the button posts.
 
 ```picture
 <svg viewBox="0 0 440 104" role="img" aria-label="the page loads, htmx asks FastAPI for /books, FastAPI asks PostgreSQL, and list items come back into the page">
@@ -195,8 +197,9 @@ grep -n -e '@app' -e 'app.mount' app.py
 
 ## mistakes
 - The mount line above @app.get: StaticFiles answers /books first, with a 404.
+- address already in use: a server from before runs on in the box. Stop it: dojo run pkill uvicorn, or dojo run pkill python3.
 - uvicorn without --host 0.0.0.0 in the box: dojo open finds nothing on the port.
-- A title put into the li without escape: a book named `<b>` turns the rest of the list bold.
+- A title put into the li without escape: a book named `<b>` turns the rest of the list bold, and day 89's attack runs.
 
 ## quiz
 ```quiz
@@ -213,13 +216,14 @@ Next: speed and access, measured: bytes, requests, contrast and keys.
 
 ## checked
 - FastAPI, First Steps, 2026-11: https://fastapi.tiangolo.com/tutorial/first-steps/
+- MDN, Client-server overview, 2026-11: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
 - FastAPI, Path Parameters, 2026-11: https://fastapi.tiangolo.com/tutorial/path-params/
 - FastAPI, Custom Response, HTMLResponse, 2026-11: https://fastapi.tiangolo.com/advanced/custom-response/
 - FastAPI, Static Files, 2026-11: https://fastapi.tiangolo.com/tutorial/static-files/
-- Starlette, Static Files (html=True), 2026-11: https://www.starlette.io/staticfiles/
-- Uvicorn, Settings (--host, --port, --log-level), 2026-11: https://www.uvicorn.org/settings/
+- Starlette, Static Files (html=True), 2026-11: https://starlette.dev/staticfiles/
+- Uvicorn, Settings (--host, --port, --log-level), 2026-11: https://uvicorn.dev/settings/
 - htmx, hx-post, 2026-11: https://htmx.org/attributes/hx-post/
-- htmx, hx-target (closest), 2026-11: https://htmx.org/attributes/hx-target/
-- Python, html.escape, 2026-11: https://docs.python.org/3/library/html.html
-- PostgreSQL, INSERT (ON CONFLICT), 2026-11: https://www.postgresql.org/docs/current/sql-insert.html
-- RFC 9110, HTTP Semantics, safe methods, 2026-11: https://www.rfc-editor.org/rfc/rfc9110#name-safe-methods
+- htmx, hx-target, 2026-11: https://htmx.org/attributes/hx-target/
+- Python, html.escape, 3.15: https://docs.python.org/3.15/library/html.html
+- PostgreSQL, INSERT (ON CONFLICT), 18: https://www.postgresql.org/docs/18/sql-insert.html
+- RFC 9110, HTTP Semantics, safe methods (IETF, 2022): https://www.rfc-editor.org/rfc/rfc9110.html#name-safe-methods

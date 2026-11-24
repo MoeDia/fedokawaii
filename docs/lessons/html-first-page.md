@@ -41,6 +41,9 @@ I learn to code here, one small step a day.
 ## idea
 HTML is plain text with tags. A tag is a word in angle brackets. Most come in pairs: `<p>` opens a paragraph and `</p>` closes it. Whatever is between them is the paragraph.
 
+```term HTML
+the language web pages are written in: plain text, with tags that say what each part is
+```
 ```term tag
 a word in angle brackets, like <p>; most come in pairs, like <p> and </p>
 ```
@@ -51,14 +54,14 @@ a tag pair and what is inside it: one part of the page
 picking each element for what the part is (a heading, a paragraph), not for how it looks
 ```
 
-Each tag says what a part is, not how it looks. `<h1>` is the page's main heading, `<p>` a paragraph, and `<em>` is a stress in your voice. The browser picks the looks, and later you will choose them yourself with CSS. Screen readers and search engines read the same tags, so the right element helps them too.
+Each tag says what a part is, not how it looks. `<h1>` is the page's main heading, `<p>` a paragraph, and `<em>` is a stress in your voice. The browser picks the looks, and in a few days you choose them yourself. Screen readers and search engines read the same tags, so the right element helps them too.
 
 The frame is the same on every page. `<!doctype html>` says the file is modern HTML. `<html lang="en">` wraps everything and names the language. `<head>` holds facts about the page: `<meta charset="utf-8">` lets any letter show right, and `<title>` names the tab. `<body>` holds what you see.
 
 ## exercise
-Warm-up: Type mkdir -p ~/dojo/site and press [[Enter]], then cd ~/dojo/site and [[Enter]]. Type nvim index.html and press [[Enter]], then i. Type the example line by line, by hand, not pasted: your fingers learn the frame. Press [[Esc]], type :wq and press [[Enter]].
+Warm-up: Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/site and press [[Enter]], then cd ~/dojo/site and [[Enter]]. Type nvim index.html and press [[Enter]], then i. Type the example line by line, by hand, not pasted: your fingers learn the frame. Neovim indents the lines itself. Press [[Esc]], type :wq and press [[Enter]].
 
-Real: Type firefox index.html and press [[Enter]]. Predict first: which words show on the page, and which show only on the tab? Look, then close the tab with [[Ctrl+W]]. Back in nvim index.html, add a second paragraph under the first: `<p>This site is my record: what I build, as I build it.</p>`. Save, then type dojo run w3m -dump index.html and press [[Enter]] to see the page as text.
+Real: Predict first: which words show on the page, and which show only on the tab? Press [[Super+B]]: Firefox opens. Back in the terminal, type firefox index.html and press [[Enter]]: your page, in a new tab. Look, then close the tab with [[Ctrl+W]]. In the terminal, type nvim index.html again. Add a second paragraph under the first: `<p>This site is my record: what I build, as I build it.</p>`. Save with :wq, then type dojo run w3m -dump index.html and press [[Enter]] to see the page as text.
 
 Stretch: Find the bug. A friend's page shows everything after one line in italics. Their line is `<p>One <em>small step a day.</p>`. What is missing? Fix it in your head, then try the broken line in your page, look in Firefox, and put it right again.
 
@@ -104,7 +107,7 @@ dojo run w3m -dump index.html
 ```
 
 ## behind
-The browser does not show your text as it stands. It reads the tags first and builds a tree of elements, the DOM. Then it draws that tree. html holds head and body, body holds h1 and two p. Spaces and new lines between tags count as one space, so the indents are only for you.
+The browser does not show your text as it stands. It reads the tags first and builds a tree of elements, the DOM. Then it draws that tree. html holds head and body, body holds h1 and two p. On the page, a run of spaces and new lines counts as one space, so the indents are only for you.
 
 ```term DOM
 the tree of elements a browser builds from the HTML, before it draws anything
@@ -118,7 +121,7 @@ the tree of elements a browser builds from the HTML, before it draws anything
 </svg>
 ```
 
-Peek at the tree yourself: in Firefox press [[Ctrl+Shift+I]], and the Inspector shows it. Its indents are its own, not yours: every element sits inside its parent. The peek below is the other side: your file as plain text, tags and all, before any browser reads it.
+Peek at the tree yourself: in Firefox press [[Ctrl+Shift+C]], and the Inspector shows it. Click a word on the page: its element lights up in the tree. The indents are the tree's, not yours: every element sits inside its parent. The peek below is the other side: your file as plain text, tags and all, before any browser reads it.
 
 ```peek
 dojo run w3m -dump -T text/plain index.html
@@ -144,5 +147,7 @@ Next: header, nav, main, article and footer, the parts every page of your site s
 
 ## checked
 - HTML Living Standard (WHATWG), 2026-11: https://html.spec.whatwg.org/multipage/semantics.html
+- HTML Living Standard (WHATWG), parsing, 2026-11: https://html.spec.whatwg.org/multipage/parsing.html
 - MDN, Creating the content, 2026-11: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content
+- Firefox DevTools, All keyboard shortcuts, 2026-11: https://firefox-source-docs.mozilla.org/devtools-user/keyboard_shortcuts/index.html
 - w3m, 0.5.3: https://w3m.sourceforge.net/MANUAL.html

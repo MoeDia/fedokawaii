@@ -66,11 +66,11 @@ picks an element by what is inside it: article:has(img) is an article holding an
 ```
 
 ## exercise
-Warm-up: Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the main rule, add container-type inline-size. Save with :w. Nothing moves yet: main is a container, but no rule asks about it.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the main rule, add container-type inline-size. Save with :w. Nothing would move yet: main is a container, but no rule asks about it.
 
-Real: At the end, write `@container (width > 25rem)` with an article rule inside: display grid, grid-template-columns 6rem 1fr, gap 1rem, align-items baseline. Then, inside the header rule, after the nested nav, add two rules. img gets transition rotate 0.2s. `&:has(nav a:hover) img` gets rotate -12deg. Save with :wq. Open firefox log.html. Predict: where does Day 81 sit, and what does the seal do when the pointer is on Log? Then press [[Ctrl+Shift+I]] and [[Ctrl+Shift+M]], and set the width to 400.
+Real: At the end, write `@container (width > 25rem)` with an article rule inside: display grid, grid-template-columns 6rem 1fr, gap 1rem, align-items baseline. Then, inside the header rule, after the nested nav, add two rules. img gets transition rotate 0.2s. `&:has(nav a:hover) img` gets rotate -12deg. Save with :wq. Predict: where does Day 81 sit, and what does the seal do when the pointer is on Log? Press [[Super+B]] and type firefox log.html in the terminal. Then press [[Ctrl+Shift+M]] and set the width to 400. Leave with [[Ctrl+Shift+M]].
 
-Stretch: Press [[Tab]] until Log is picked. The seal stays still: your rule only knows the pointer. Change `a:hover` to `a:is(:hover, :focus-visible)`, then reload and press [[Tab]] again.
+Stretch: Click the page beside the text, then press [[Tab]] until Log is picked. The seal stays still: your rule only knows the pointer. Change `a:hover` to `a:is(:hover, :focus-visible)`, save, reload and press [[Tab]] again. Then explain it back: type nvim ~/notes/explain-css-container-has.md and press [[Enter]], then i. In your own words: which lines make your page fit a phone, and what does each ask about? Save with [[Esc]] and :wq, then read the second hint.
 
 ```term transition
 how a property moves to its new value: transition: rotate 0.2s turns over a fifth of a second
@@ -86,6 +86,8 @@ Wide: Day 81 on the left, its words to the right. The seal turns back 12 degrees
 ```
 ```hint
 :focus-visible picks a link when the browser shows the keys are on it, as after [[Tab]]. With :is(), a link under the pointer or under the keys turns the seal.
+
+Your note says: the viewport line gives the phone's own width. max-width stops the column growing. clamp() asks about the window, and sizes the title. flex-wrap lets the header's row break. A container query asks about main, and places the day.
 ```
 
 ## check
@@ -177,7 +179,7 @@ grep -n -e container -e has style.css
 ```
 
 ## behind
-Why not a media query? Your main is never wider than 66ch, about 496px, however wide the window. A media query would ask the window and guess. Firefox fills your screen, so Responsive Design Mode shows the narrow case. The container query asks main itself, so the cards change exactly where they stop fitting.
+Why not a media query? Your main is never wider than 66ch, about 496px, however wide the window. A media query would ask the window and guess. Responsive Design Mode shows the narrow case. The container query asks main itself, so the cards change exactly where they stop fitting.
 
 A container cannot take its width from its children: their rules read that width, which would go round in a circle. So inline-size makes main ignore what it holds; its width comes from the grid around it, and only then do the cards read it.
 
@@ -216,6 +218,7 @@ Next: JavaScript, your first module and one click.
 
 ## checked
 - MDN, CSS container queries, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries
+- Firefox DevTools, Responsive Design Mode, 2026-11: https://firefox-source-docs.mozilla.org/devtools-user/responsive_design_mode/index.html
 - MDN, container-type, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-type
 - MDN, :has(), 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has
 - MDN, :focus-visible, 2026-11: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible

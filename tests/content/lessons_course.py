@@ -67,7 +67,8 @@ os.environ["PATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__)), "d
 def example(path, lid, part):
     """runs a standard-2 lesson's example: (ok, why)"""
     text = open(path, encoding="utf-8").read()
-    section = re.search(r"^## example\n(.*?)(?=^## )", text, re.M | re.S)
+    # (whole fences first: a "## " inside one is its text, a README's heading, never the next section)
+    section = re.search(r"^## example\n((?:^```.*?^```\n|(?!^## )[^\n]*\n)*)", text, re.M | re.S)
     fences = re.findall(r"^```(\S*) ?([^\n]*)\n(.*?)^```$", section[1], re.M | re.S) if section else []
     found = [(info, body) for info, _, body in fences]
     code = [(info, body) for info, body in found if info in RUNS]

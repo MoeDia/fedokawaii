@@ -61,6 +61,12 @@ ms=$((($(date +%s%N) - a) / 1000000)); ((ms < 2000)) && _ok || _no "20 keys took
 eq "$(ex '&omnifunc')" "" "the sleeping completion is still the file's"
 snd '<Esc>:e! kawa-1.txt<CR>'; sleep 0.5
 
+case_ "a JSON file shows its quotes (conceal is Markdown's), and the Markdown opened after it still hides its marks"
+printf '{\n "title": "Kokoro"\n}\n' >"$W/proj/b.json"; printf '# a\n' >"$W/proj/c.md"
+snd '<Esc><Esc>:e! b.json<CR>'; sleep 1; eq "$(ex '&conceallevel')" 0 "the quotes are hidden"
+snd ':e! c.md<CR>'; sleep 1.5; eq "$(ex '&conceallevel > 0')" 1 "Markdown's marks show"
+snd ':e! kawa-1.txt<CR>'; sleep 0.5
+
 # the Space sweep: every key that opens a picker opens a prompt whose completion is off
 snd '<Esc><Esc>:e kawa-1.txt<CR>ihello<Esc>:w<CR>'; sleep 1   # something to undo, a recent file
 # (Space f r reads the old-files list, empty in a fresh session; Space f d lists the language server's problems: nothing opens without one running here)
