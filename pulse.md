@@ -1,6 +1,6 @@
-week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 01:39, its last action: Wed 25 Nov 01:31 lane C sitting ended its turn, next one started
+week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 01:44, its last action: Wed 25 Nov 01:43 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 01:40): 27 plan rows open: lane A 2 (i10 v01); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 k5 k6 o42b o42d bt1 bd1). Settled in the last 6 h: 11 (1.8/h); at that pace the plan is finished Wed 25 Nov 16:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 13 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 00:00.
+ROWS LEFT (Wed 25 Nov 01:45): 27 plan rows open: lane A 2 (i10 v01); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 k5 k6 o42b o42d bt1 bd1). Settled in the last 6 h: 11 (1.8/h); at that pace the plan is finished Wed 25 Nov 16:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 13 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 00:00.
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -269,6 +269,7 @@ budget: lane A, week ≈ 20 %, sonnet; nothing doable: v01's rest (urgent, dialo
 budget: lane A, week ≈ 21 %, sonnet: short sitting, O111 vi boot shot written to ROUGH (r04), x01 set wait (rest needs his profile/screen), i04 now. Answers to O: O111 part (vi, x01) done.
 budget: lane C Wed 25 Nov 01:24 opus, sitting from 00:34, week ≈ 21 % until Tue 01 Dec 00:00 (first-party), no reviewer: O104 O105 O111 done (ta1, 4a9604c5: lane A's cells healed and held by r29-row and r29-commit; S215 and S216 built, dry tests 141/0, docs/RUNBOOK-r29.md "Ten days alone"; the two tones are on ready.md; W was lane A's lsw, done). O106 to O109 done (cca9496d). O110: mk1 done (be424d05), bt1's patch made and seen, its build into setup is the row, sonnet. B5 done (93837059): every page of the gallery looked at; m03 m04 s94b m05 sa15d s12b sa15b m07 pass; 12 nitpicks closed; bd1 (bold) and B6 (the last sheet) new rows. For lane A (i04): the search lines' chevron goes with the heading signs. test_torrents' whole run 46/0 at 01:22 on 93837059's files. Not run: the whole suite since C4 (a9432b49: two reds, both answered on B5); next: r29-suite with today's yazi after bt1.
 budget: lane A, week ≈ 21 %, sonnet; i04 heading signs muted (203de739), i04 wait, i10 now; no O block answered
+budget: lane A, week ≈ 21 %, sonnet; i10 slice 6 (Wed 25 Nov 01:44): clip shot in the dark kit, config/help scenes drew nothing (to re-run by play); notes only, no commit.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -277,7 +278,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 01:40 Dubai
+# Round 29 pulse, Wed 25 Nov 01:45 Dubai
 
 Plan: 184 done, 2 now, 1 running, 24 todo, 15 wait
 
