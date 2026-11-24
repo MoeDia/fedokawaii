@@ -21,7 +21,7 @@ the lesson, Enter then goes on; ← → the other of the pair; s a hint, the nex
 in sight: Space its next step, Backspace a step back.
 A day opens on its review while cards are due (start). The day, too: r the review (five cards, a question, you type it,
 Enter shows the answer, y right, n wrong), m the concept map, v the words (every term of the course, its meaning, its
-lesson; a letter jumps; from a lesson too), a the week and the rank, e the explain-it-back note of the lesson under the
+day; a letter jumps; from a lesson too), a the week and the rank, e the explain-it-back note of the lesson under the
 cursor (~/notes/explain-ID.md, a checklist, opened in $EDITOR; every fourth lesson asks for it at its end). Spaced as
 docs/lesson-standard.md says.
 The source: docs/lessons, its format and the record's in lib/lessons.py, both in the toolkit
@@ -65,6 +65,7 @@ BLOCK = LIST_MIN + 3 + PANE + 14   # list and pane together at most: wider, they
 SEAL_ROWS = 3       # the stamp at a lesson's end: its terminal rows (a 56 px seal, 60 px with its thump)
 SEAL_COLS = 8
 MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks for more
+TERM_W = 20         # the words: a term's column, its meaning after it
 ROOM_W = 60         # the room's list at most
 TODAY_ROWS = 7      # the room's today at most: frame, head, gap, name, two lines of its idea, frame
 PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
@@ -2316,28 +2317,34 @@ class App:
             for d in c.days:
                 for lid in lessons.ids(d):
                     # (a row: its mark, its name, at the right its state, or the day it comes on)
-                    said, quiet = (st[lid], MUTED) if st[lid] != "new" else (f"day {d[0]}", FAINT)
+                    said, quiet = (st[lid], MUTED) if st[lid] != "new" else (f"day {d[0]}", MUTED)
                     name = plain(wrap([(c.by_id[lid]["title"], "")], max(1, w - 3 - cols(said) - 2))[0])
                     body.append([(mark[st[lid]], ink[st[lid]]), ("  ", ""), (name, "" if st[lid] != "new" else MUTED),
                                  (" " * max(2, w - 3 - cols(name) - cols(said)), ""), (said, quiet)])
             return ("MORTARBOARD", "concept map", f"{sum(1 for v in st.values() if v == 'learned')} learned", body)
         if self.screen == "words":
             terms = c.whole["glossary"]
+            last = ""
             for term in sorted(terms, key=str.casefold):
                 meaning, lid = terms[term]
-                title = c.by_id[lid]["title"]
-                room = w - cols(term) - cols(title)
-                body += [[]] * bool(body)
-                body.append([(term, STRONG)] + ([(" " * room, ""), (title, FAINT)] if room >= 2 else []))
-                body += [[("\u00a0\u00a0", "")] + ln for ln in wrap(inline(meaning), w - 2)]
-            return ("PAGES", "words", f"{len(terms)}", body)
+                day = str(c.day_of(c.by_id[lid])[0])
+                first = term[0].casefold() if term[0].isalpha() else "$"      # (the signs are one group)
+                body += [[]] * bool(last and last != first)
+                last = first
+                wide = cols(term) > TERM_W - 2
+                if wide:
+                    body.append([(term, STRONG)])
+                for k, ln in enumerate(wrap(inline(meaning), max(8, w - TERM_W - 5))):
+                    lead = [(" " * TERM_W, "")] if k or wide else [(term, STRONG), (" " * (TERM_W - cols(term)), "")]
+                    body.append(lead + ln + ([(" " * max(2, w - TERM_W - run_cols(ln) - cols(day)), ""), (day, MUTED)] if not k else []))
+            return ("PAGES", "words", f"{len(terms)}   day", body)
         if self.screen == "badges":
             got = 0
             for name, far, asks in self.badges():
                 won = far >= asks
                 got += won
                 body.append([(self.icon("STAR") if won else self.icon("BOX_OFF"), ACCENT_TEXT if won else FAINT), ("\u00a0\u00a0", ""),
-                             (name, "" if won else MUTED)] + ([] if won or asks == 1 else [(f"\u00a0\u00a0{far} of {asks}", FAINT)]))
+                             (name, "" if won else MUTED)] + ([] if won or asks == 1 else [(f"\u00a0\u00a0{far} of {asks}", MUTED)]))
             return ("STAR", "badges", f"{got} of {len(body)}", body)
         if self.screen == "progress":
             for part in (1, 2, 3):
@@ -2367,7 +2374,7 @@ class App:
         body.append([(self.icon("READ") * (at + 1), ACCENT_TEXT), (self.icon("READ_OFF") * (len(review.RANKS) - at - 1), EDGE2),
                      ("\u00a0\u00a0", ""), (belt, ""),
                      (f"\u00a0\u00a0{pts} points" + (f", {nxt[0] - pts} to the {nxt[1]}" if nxt else ""), MUTED)])
-        body += [[("a lesson five points, a right answer one. It only grows.", FAINT)], [], [("badges", STRONG)]]
+        body += [[("a lesson five points, a right answer one. It only grows.", MUTED)], [], [("badges", STRONG)]]
         bs = self.badges()
         got = sum(1 for _, far, asks in bs if far >= asks)
         stars = []
@@ -2376,14 +2383,14 @@ class App:
         body.append(stars + [("\u00a0", ""), (f"{got} of {len(bs)}", MUTED)])
         ahead = next(((name, far, asks) for name, far, asks in bs if far < asks), None)
         if ahead:
-            body.append([("next\u00a0\u00a0", FAINT), (ahead[0], "")] + ([(f"\u00a0\u00a0{ahead[1]} of {ahead[2]}", MUTED)] if ahead[2] > 1 else []))
+            body.append([("next\u00a0\u00a0", MUTED), (ahead[0], "")] + ([(f"\u00a0\u00a0{ahead[1]} of {ahead[2]}", MUTED)] if ahead[2] > 1 else []))
         body += [[], [("why it works", STRONG)]]
         # (the studies, each with its link: the DOI registry's own record of it, read Tue 24 Nov 2026)
         for t, study, doi in (("Worked examples first.", "Sweller and Cooper, 1985", "10.1207/s1532690xci0201_3"),
                               ("Asking yourself beats rereading.", "Roediger and Karpicke, 2006", "10.1111/j.1467-9280.2006.01693.x"),
                               ("Review after 1, 3, 7, 14 days.", "Cepeda and others, 2006", "10.1037/0033-2909.132.3.354"),
                               ("Words and pictures together.", "Mayer, Multimedia Learning, 2020", "10.1017/9781316941355")):
-            body += wrap([("· " + t, MUTED)], w) + wrap([("\u00a0\u00a0" + study + ", doi.org/" + doi, FAINT)], w)
+            body += wrap([("· " + t, "")], w) + wrap([("\u00a0\u00a0" + study + ", doi.org/" + doi, MUTED)], w)
         return ("CALENDAR", "this week", f"{wk['days']} of 7 days", body)
 
     def week_cal(self, days, today):
@@ -2395,7 +2402,7 @@ class App:
         for d, lit in days:
             mid += [("\u00a0", ""), (self.icon("SEAL") if lit else "\u00a0", ACCENT_TEXT), ("\u00a0", ""), ("\u2502", EDGE2)]
             wd = time.strftime("%a", time.strptime(d, "%Y-%m-%d")).lower()[0]
-            names += [("\u00a0", ""), (wd, STRONG if d == today else FAINT), ("\u00a0\u00a0", "")]
+            names += [("\u00a0", ""), (wd, STRONG if d == today else MUTED), ("\u00a0\u00a0", "")]
         return [[(top, EDGE2)], mid, [(bot, EDGE2)], names]
 
     def draw_aside(self):

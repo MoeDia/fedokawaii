@@ -25,6 +25,9 @@ So: easy to follow, hard to answer. Every step is spelled out; the thinking is t
 
 ## Rules of the words
 - **One idea per lesson.** Tiny steps. Earlier ideas come back in `remember` and in the exercises (interleaving).
+- **A day is about 30 minutes** (his S16.4a, S50.A2: a review of 10 minutes at most, a bite, a small practice): a day of two
+  lessons is 25 to 30 minutes; a day of Part 2 alone is one lesson of 15 to 30, because its review (five cards, S19.0b)
+  opens it: `start` is the review first while cards are due (lib/lessons.py DAY_MINUTES, ALONE_MINUTES).
 - **2 parts doing, 1 part reading.** The prose of example, idea, behind and mistakes is read at
   150 words a minute and may take a third of the lesson's minutes at most (13 minutes: 650 words).
 - **Short sentences:** 25 words at most each. No jargon chains.

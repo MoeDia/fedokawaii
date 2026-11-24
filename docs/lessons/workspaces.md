@@ -1,6 +1,6 @@
 ---
 id: workspaces
-title: Nine desks, each one thing
+title: Three desks, each one thing
 part: 1
 minutes: 13
 needs: [tiling-windows]

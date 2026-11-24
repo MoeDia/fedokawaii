@@ -625,8 +625,9 @@ content, inside its margin of one cell:
   review first while cards are due (S19.0b; at its end `enter` next: NAME). A part of it longer than the window
   scrolls, its **Heading**'s rule `accent` as far as you have seen; its keys are tiles on the last line. **The concept map**:
   a lesson a row, its mark, its name (`muted` while new), at the right its state `muted`, or while new the day it comes on
-  `faint`; it opens with today's pair in sight. **The words**: every term of the course by its letter, `strong`, the lesson
-  that teaches it right-aligned `faint`, its meaning two columns in, a row of paper between two; a letter jumps. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
+  `muted`; it opens with today's pair in sight. **The words**: every term of the course, `strong` in a column
+  of 20, its meaning beside it, the day that teaches it right-aligned `muted` (a term too long for its column above its
+  meaning), a row of paper between two letters; a letter jumps. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
   `strong`), the counts `muted`; the belts as a ladder of segments lit to his, what the next asks; the badges as stars (won
   `accent_text`, to come `edge2`) and the next one to win.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as

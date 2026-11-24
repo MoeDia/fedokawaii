@@ -16,6 +16,11 @@ lesson() {   # lesson IDEA-PARAGRAPH: a day of two lessons; the first one's idea
 case_ "every lesson in the tree keeps the rules"
 out=$(check) && eq "$out" "" || _no "the tree fails: $out"
 
+case_ "a title or a next line never counts the desks but as they are (TAGCOUNT, src/dwl/config.h)"
+n=$(sed -n 's/^#define TAGCOUNT (\([0-9]*\)).*/\1/p' "$REPO/src/dwl/config.h"); eq "$n" 3 "the desks of config.h"
+bad=$(grep -nHiE '^(title: |Next: ).*\b(one|two|four|five|six|seven|eight|nine|ten|[0-9]+) (desks|workspaces)' "$REPO"/docs/lessons/*.md "$REPO"/docs/lessons/wip/*.md 2>/dev/null | sed "s|$REPO/||")
+eq "$bad" "" "a wrong count of the desks"
+
 case_ "plain words pass"
 lesson "A file holds text. Open it with nvim."; out=$(check "$D") && eq "$out" "" || _no "refused: $out"
 

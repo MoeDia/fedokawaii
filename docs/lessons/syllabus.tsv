@@ -38,7 +38,7 @@
 1	login-and-screen	first-print	the screen you see; the first thing the machine says for you
 2	six-keys	variables	keys are names for actions; a variable is a name for a value
 3	tiling-windows	numbers	windows share the screen by a rule; numbers share work by a rule
-4	workspaces	text	nine desks, each one thing; strings, each one thing
+4	workspaces	text	three desks, each one thing; strings, each one thing
 5	the-bar	input	read the bar's answers; read the user's answer
 6	menus	if-else	menus offer choices; if chooses
 7	notices-dnd	comparisons	the notice's urgency; true and false

@@ -52,12 +52,34 @@ s=$(all m '!dump'); lacks "$s" "$t"; has "$s" "day 2"; lacks "$s" " new"; s=$(al
 awk -F'\t' -v y="$yesterday" '!/^#/ && $1 <= 40 {if ($2 != "-") print y "\t" $2; print y "\t" $3}' "$REPO/docs/lessons/days.tsv" >"$ST/days"
 t41=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $3}' "$REPO/docs/lessons/days.tsv").md"); s=$(all m '!dump'); has "$s" "$t41" "the map opens away from today"
 
-case_ "the words (S18.4): v from the room, the day and a lesson; every term of the course with its meaning and its lesson; a letter jumps; Esc goes back"
+case_ "the words (S18.4): v from the room, the day and a lesson; every term of the course with its meaning and the day it is taught; a letter jumps; Esc goes back"
 n=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import lessons; print(len(lessons.load(sys.argv[1] + "/docs/lessons")["glossary"]))' "$REPO")
 s=$(all v '!dump'); has "$s" "words"; has "$s" "$n"; has "$s" "inside a shell function, the first"
-s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" "Never stuck in the editor"
+s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" " 58"
 s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "day 41 of"
 s=$(all l '\r' v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
+
+case_ "no word to be read is faint (design-system §1) on the room's pages: the words, the map, the week, the badges, the progress"
+faint=$(KAWA_LEARN=$REPO/docs/lessons python3 -B -I - "$REPO" <<'P'
+import sys, importlib.machinery, importlib.util
+repo = sys.argv[1]
+sys.path.insert(0, repo + "/lib")
+ld = importlib.machinery.SourceFileLoader("kl", repo + "/bin/kawa-learn")
+spec = importlib.util.spec_from_loader("kl", ld); m = importlib.util.module_from_spec(spec); ld.exec_module(m)
+app = m.App(m.Course())
+for screen in m.ASIDES:
+    app.screen, app.rv = screen, {"cards": [], "i": 0, "shown": False, "typed": "", "right": 0, "wrong": 0}
+    for runs in app.aside_lines(88)[3]:
+        for t, ink in runs:
+            if ink == m.FAINT and any(x.isalnum() for x in t):
+                print(screen, repr(t))
+P
+)
+eq "$faint" "" "faint words: $(head -3 <<<"$faint")"
+
+case_ "the words: a term and its meaning on one row, 20 columns and the rest; a row of paper between two letters; a long term above its meaning"
+s=$(all v a '!dump'); has "$s" "absolute path       a path that starts with /"; has "$s" "argument "
+s=$(all v e '!dump'); has "$s" "   day"; n=$(grep -cE '^ {15}[a-zA-Z$]' <<<"$s"); ((n >= 18)) && _ok || _no "fewer than 18 terms on 34 rows: $n"
 
 case_ "the explain-it-back note: made for a lesson done, never over his words, none for one not done"
 rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 l e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"

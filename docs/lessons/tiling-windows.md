@@ -93,7 +93,7 @@ a: Super+Shift+Return
 ```
 
 ## next
-Next: nine desks, so each task gets a screen of its own.
+Next: three desks, so each task gets a screen of its own.
 
 ## checked
 - The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
