@@ -7,13 +7,13 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 | What | Why it moved | Notes |
 |---|---|---|
 | The row-by-row live audit of the 689-row checklist beyond what the scripts cover | S174.4 cut it; O27 put it back: every empty LIVE RESULT a verdict with evidence | rows a04 to a17 (lane D), v01, i04, i10 |
-| The boot in the lock's scene (the login is, since lg1) | S174.4: it keeps today's look with the new logo | row vi |
+| The boot in the lock's scene (the login is, since lg1) | S174.4: it keeps today's look with the new logo; its shot in the VM | row r04 |
 | The Guide's figures | S174.4 (its PDF is gone: S63.A5, test_nolearnbrowser) | rows fg1 (lane D), sh00 |
 | The keep, simplify, remove table of every feature | S174.4 | rows s128, d05 |
 | The Claude Code and herdr lesson | S174.4 | row s149 |
 | The research on other projects' failures | S174.4 | row s145 |
 - the iris centre from a wallpaper side file (another wallpaper set: the circle starts mid-screen, design w6); the iris on the live desktop after his next login: frame check
-- Lock segment of the design tour film (nested session/VM): the lock is a surface the film does not show, row vi.
+- Lock segment of the design tour film (nested session/VM): the lock is a surface the film does not show, row r04.
 - yazi/test_syncplay save_spot: the solo mpv in the test home stalls at start (cause not found: no strace/gdb symbols; bisect kawa-ipc.lua/kawa-resume.lua/mpris in a copy of the test home) — row t03
 
 - test_status "one row running" (repair, after-dnf, after-upgrade): the count sees the live asobi row (kawa-asobi-root/-session run on this PC) as a second running row; make the test's fresh home isolate asobi's state (found k1, 18 Nov; the update/repair rows themselves are right).
@@ -54,5 +54,5 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 - r29 audit (a03): VM proofs whose round-28 logs were in /dev/shm and are gone, to re-run once against the release ISO: su13 su13c su13e (Super+U inject rows), su14 (fixer-candidate), s60d1 (apply twice), m10n (portscan, net-proof), s57i (apply-removal list).
 - lazygit 0.66.3 (staging view): with delta as the renderer the selected line is marked only on the cells delta leaves unstyled (a block at each edge): the selection bg stops at the first colour reset of the pager text (red selectedLineBgColor tried in the kit, 24 Nov 13:10: same two blocks). Raw git colour shows the same. A product fault upstream; to patch or work round (a renderer without colour for staging); the Guide figure lazygit-stage and its caption say what is drawn (O96, x01).
 - r03 (Tue 24 Nov): docs/RUNBOOK-r29.md (how the run stays alive, S212) goes with the round's tooling, r29-presence.service and r29-inhibit.service too.
-- bluetui 0.8.3 (the pairing window): a device's name past 22 cells is cut mid-word ("Xbox Wireless Controll", quick/pairing in tools/sheets.sh, Tue 24 Nov 23:12): its own column width, no setting; a patch (a build from source) after the release.
-- B4 G1-22: a notice's words stand 2-3 px left of a panel heading's (1540 against 1543): mako's title is one line of icon and words; its patch (src/mako) would have to set the column (Wed 25 Nov 00:02).
+- bluetui 0.8.3 (the pairing window): a device's name past 22 cells is cut mid-word ("Xbox Wireless Controll", quick/pairing in tools/sheets.sh, Tue 24 Nov 23:12): its own column width, no setting: row bt1.
+- B4 G1-22: a notice's words stand 2-3 px left of a panel heading's (1540 against 1543): mako's title is one line of icon and words; its patch (src/mako) would have to set the column: row mk1.

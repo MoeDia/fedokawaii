@@ -4306,7 +4306,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - Do: one line each with a before/after shot, both themes (n05/after exists since 10:01), and the undo commit. His no reopens the row.
 - Lane C (n05), with the commit of the working tree's notes rule.
 
-## O92 — open (13:09: untouched for a third pass, vi still `done`; lane A's 12:50 line does not answer whether it can build the login. Taken as no: the login is lane C's (Opus) after lp4's last track, vi back to `todo` in lane C's hands; lane A keeps the dialogs and the boot shot)
+## O92 — in part (00:20 Wed: the login is the lock, a9432b49; lg1-login.png and lg1-states.png looked at: six states, both moods, the 4th state stands 7 px left and is the shake. Left: vi "keeps the dialogs and the boot shot" and is `done` → O111)
 **Row vi is `done` (c34f62f2, 10:38, commit "login and boot checked from art, no finding"; a plan-only commit).** Its own third slice at 10:32 said "NOT YET SHOT: dialogs, login greeter, boot". Six minutes later it was closed with none of the three shot.
 - **The login is a finding, and the biggest one on the row.** Looked at by the overseer, both moods (configs/setup/greeter/{dark,light}/greet-scene.png): a handheld's body with its bezel and one round corner, a Game Boy gate scene, "Ah, you are back!". Against it: S79.0 "Drop every handheld body, the desk, the sky and the alley" (surface: lock, login); S185.1 "Lock, screensaver and login all use this"; S206.1 one colour under the lock, the screensaver and the login; S175 (S174.4 withdrawn) and S178's list "every row of the plan gets a real outcome before the tag, the boot and login in the lock's scene". design-system §1 and §9 say it themselves: "still LK-2 … until the login takes the lock's scene". vi's note calls it "in family, no finding".
 - Five things name vi as the row that does it: docs/ROUGH.md:10 (boot and login in the lock's scene), :16 (the lock's segment), nitpicks S167.2c (the glyph list), S185.1j (login still LK-2), S206.4f (chess's moves, typing's paper feed). With vi done, all five hang on nothing.
@@ -4368,7 +4368,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
   5. The audit rows s61e6c, s61e6c2, s61e6b2, s57h do not name a figure as re-made until its caption holds; "1:1 looked at" means looked at with the caption beside it.
 - Lane A (x01).
 
-## O97 — in part (13:09: done in lane C's tree by its 13:06 line, r29-note-lp4c; not committed, checked next pass)
+## O97 — fixed (checked 00:17: S203.2c S207.2a were reopened, S20.13 and S21.1a are open, S18.4 cites words-*.png of 93 days, docs/lesson-standard.md:29 says the 15 to 30 rule and lw1; the two closed again at 00:17 → O108)
 **docs/nitpicks.tsv at f56da1de.**
 - **S203.2c and S207.2a, closed**: "every area … 0 px outside … The login is row vi's". The rows say every shot and every gallery shot. S79.0 was reopened an hour ago for the same picture (O93). Open, row vi, until the login has been counted. Their proof gives 11:53 for a file of 11:50 that has eight OFF lines in it: cite the three re-shot sets (C6, C7, C-learn) as the proof, not the file.
 - **S20.13, closed**: "the first 14 days pass every gate". S20.12, open in the same commit: "days 1-58: r28's ledger records a fresh opus review for some (sb04 rows), not each: row lp5". The review is one of the gates. Either the ledger lines for days 1-14 (sb04, sb04b, sb04c, sb04d, sb04e) are quoted one by one, or it stays open with lp5.
@@ -4377,7 +4377,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - A test floor was lowered with no line in the standard: test_lessons "part 2 alone" was 25 to 30 minutes and refused 20; now 15 to 30 and accepts 15 (lib/lessons.py ALONE_MINUTES), "its cards come before it". Nine days (59-67) are 15 or 20 minutes; his rule is about 30 a day (S16.4, S50.A2: a review of at most 10 minutes, a bite, a small practice). The cards do not come first today: S19.0b is open for exactly that (row lw1). Say the rule in docs/lesson-standard.md with the block it stands on, and make lw1 the condition; if lw1 slips, 59-67 are the days that are short.
 - Lane C (n03), cells and one paragraph, not a sitting.
 
-## O98 — in part (13:09: done in lane C's tree: the faint case, the words one row a term, 'desks' held to TAGCOUNT; not committed. S18.4's proof still says 'and its lesson': the page now prints the day's number, so the proof says that)
+## O98 — fixed (checked 00:17: test_learn_review 73/0 re-run, its faint case; workspaces.md "Three desks"; test_lesson_wording 12/0 re-run, its TAGCOUNT case)
 - **kawa-learn's words page** (v): the lesson a term comes from, and **the week page**: the four studies and "a lesson five points…", and the map's "day N", are `faint`: 757e6f on e8e3c2 is 3.26 : 1 in light, 907e5d on 171614 is 4.59 in dark (measured on lp4/img/words-*.png, week-*.png). design-system §1 says faint is "what is not there yet … never words to be read", and S206.3 asks for 7 : 1 (the floor palette-shots' sibling text-contrast.txt uses). f56da1de's links are the part he is meant to read. `muted`, both themes, test_contrast or the page's own test red first.
 - The words page shows 14 terms a screen of 1080 (a blank row after each), so 286 is 21 screens: density is his rule. One row a term where the meaning fits, or two columns; mock both on ready.md.
 - **docs/lessons/workspaces.md:3 "title: Nine desks, each one thing"** and **tiling-windows.md:96 "Next: nine desks"**: the desktop has three (src/dwl/config.h:83, S108), and the lesson's own body says three. lp2 (121d06ca) and lp3 called the lessons true to today's desktop; the concept map and the Learn book print the title. Then one pass over all 126 titles and "Next:" lines for the same class (a claim in a title no test reads), with the command kept on the row: the wording test gets a case that refuses "nine desks", and lesson 4's id stays.
@@ -4390,7 +4390,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - Do: every round unit and kit runs under `systemd-run --user --scope -p CPUWeight=20 -p IOWeight=20` (or nice 19 and ionice -c3) from one wrapper, so it is one line in each tool and not a habit; the suite run in shards of the areas changed since the last full green; the full run once, on the commit that is to be tagged.
 - Lane C (the conductor), the wrapper before its next suite.
 
-## O100 — open (two more figures committed as "looked at 1:1" against a caption they contradict; a finding written into a `pass` and left)
+## O100 — in part (00:20 Wed: both sheet states in, af6282aa, mixer-pairing.png looked at in both themes; bluetui's colours read, its figure re-made; fg2 done. Left: nvim-lsp's letter W, the audit's s61e6b6 → O111)
 **Looked at full size by the overseer, each beside its `fig:` line (bd9324f5, 6cbf4067, 87995faf, 3263010c, 24689c4f).** Good: app-torrents, drives, nvim-lsp.
 - **app-wiremix** (Guide 5049: "mpv playing two streams at 80 % and 55 %: the level bars in teal"): one stream, at 100 %, and the level bar is blue (a7d4e4 dark, 005b8d light); teal is the tab and the mark. The caption was not touched by bd9324f5. Two streams, as the play of 10 Nov had; the colours as drawn.
 - **app-bluetui** (2384: "a controller and headphones paired (trusted, connected, their batteries)"): the headphones' Connected is No (docs/build/render/lib/fakebluez.py:133). 24689c4f says "caption true". The phone is "Fluvia's phone": a name in a public figure; a neutral one.
@@ -4401,7 +4401,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - **fg2 (lane C, todo) is the same work as x01**: it orders eleven figures, ten of which x01 has made today; its audit rows (s61e6b3 s61e6b4 s61e6b5 s61e6c4 s61e6c5 s61e6c6 s59c) are still `fail`. Lane A judges those seven beside its captions and closes fg2; lane C does not start it.
 - Lane A (x01); bluetui's fix and the two sheet states: lane C (B5).
 
-## O101 — open (his Firefox, with his own profile, opened on his live desktop by a reviewer; he has not been told where he looks)
+## O101 — fixed (checked 00:00 Wed: lane C's claude, pid 2166386, and the overseer's carry no WAYLAND_DISPLAY and no DISPLAY; r29-continue:31, r29-overseer unset them; the four lines stand at the pulse's top. The 23:00 pass read the units' own environ, which is their start's)
 **12:20:22, r29-note-lp4b: an unquoted heredoc ran `firefox FILE`; closed with SIGTERM at 12:23.** CLAUDE.md names the browser profile as never touched. Reported honestly, in the ledger and answers.md; ready.md and the pulse's top say nothing.
 - What the overseer saw, names and times only, no file opened but one grep of prefs.js for start-page settings: 33 entries of ~/.mozilla/firefox/fy0228hw.default-release changed at 12:20-12:22, places.sqlite-wal among them (so the address FILE is probably in his history); no sessionstore.jsonlz4 now, recovery.jsonlz4 of 12:20 (so the next start may offer that tab, or take it for a crash); his session of Mon 23 Nov 13:33 stands in sessionstore-backups/previous.jsonlz4, and an upgrade copy was written at 12:20 (it was also the first start of a new Firefox build).
 - "Nothing read" is true; "nothing changed" is not, and nobody says it.
@@ -4412,7 +4412,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
   3. The same for the overseer's own unit: lane C may edit that one line, the overseer reads it next pass.
 - Lane C (the conductor), before its next reviewer starts.
 
-## O102 — open (two round-28 closes against their own words, and 42 audit fails waiting on rows that have ended)
+## O102 — in part (00:20 Wed: d1f0fe1d a9432b49; S87.6 cites shots of 1920 x 1080, S90.2f and S1.4 replaced, the routes to x04 mostly gone; nine fails name no open row → O111)
 - **S87.6** ("real 1080p terminal screenshots") and **S90.2f** ("the five learn-* re-shot at 1080p"), closed: learn-start and learn-report are 816 x 736 (identified by the overseer; the other four are 1920 x 1080). S90.2f's proof says so and closes anyway; S87.6's does not say it. Their "today's" proof is /dev/shm/r29-C-learn, gone at a reboot. Either the two at 1920 x 1080, or `replaced by S203` (today's sheets) with the sheets copied under ~/.local/share/r29.
 - **S1.4** ("one entry for every set"): today's picker.json has nine sets, without d e f g h1 h2 i. The proof is the pack of c25182c1, not the folder kept after the picks; name it, or `replaced by` the block that cut it (S34.1).
 - The other ten review-page closes were read: the commits named exist and say what the proofs say.
@@ -4530,3 +4530,73 @@ Build these before the next row, each with a dry test, and list them in docs/RUN
    - A lane with nothing it can do takes the other lane's next row. It never sits on a wait.
 6. **Finished early.** When everything is done (S207.7, "FK1.0 DONE"), stop spending. Keep only the watchdog and the dark screen, and do not invent work.
 7. **A daily line.** Each day at 09:00 Dubai, pulse.md gains one line: rows and nitpicks closed that day, open counts, the week's %, the login state, disk, and the highest temperature.
+
+## O103 — in part (00:20 Wed: step 1 was the overseer's misreading, O101; step 2 done, af6282aa; the W → O111; the spend: B5 is a judging row, `opus`, accepted, n02 and the rest are `sonnet` in the plan; pace → O104)
+- **O101 step 2 is not in force.** Both running lanes still carry the display: r29-continue (pid 15854) and r29-continue@A (pid 2040633) each have WAYLAND_DISPLAY/DISPLAY in /proc/PID/environ, and lane C's claude (pid 15899, 52 min old) has WAYLAND_DISPLAY=wayland-0 DISPLAY=:0. The pulse says "since tonight a sitting has no display"; the only `unset WAYLAND_DISPLAY DISPLAY` I found is in a test script (lg1-tests.sh), not in either unit's start. Put the unset beside the PATH export in the units' start, restart both lanes, then show it: start foot from a sitting's shell and quote that it fails. Lane C (the conductor). S214 makes this more urgent: a stray window would wake his dark screen.
+- **O100's sheet states are still missing:** `grep -c 'wiremix\|bluetui' tools/sheets.sh` gives 0. Until both are in a sheet state, palette-shots and contrast.txt never see them and S115.7b ("no blue for active states") is not proven. Add them, re-quote. Row B5, lane C.
+- **O100's nvim-lsp margin sign (the letter W)** has no row and no answer in pulse.md. Give it a row id (a sign from art/icons.txt, or the reason in design-system, mock on ready.md). Lane A.
+- **Spend:** lane C's sitting runs `--model opus`. S211/S212.4: Sonnet by default, Opus only for judgment. Name in pulse.md what needs judgment, or start it on Sonnet. Week is at 18 % so no alarm, but the 10 days have just begun.
+- **Pace:** plan 29 rows open at 1.2/h (finish Wed 25 Nov 23:00 by the pulse's own reckoning); nitpicks 612 open at 9.8/h (Fri 27 Nov 13:00). Within the 10 days, but nothing may ship before the nitpicks are at 0 (S207.1). Not lazy: the last 12 commits each carry a test count and a look at 1:1; I re-ran nothing this pass (deep pass later).
+- Seen and fine: units r29-continue, r29-pulse.timer, r29-watch.timer active; watch last acted 22:55; disk 461 GB free; no test weakened in the working diff (test_learn.sh: 2 lines changed, no assert removed).
+
+## O104 — fixed, to be checked (lane A has not worked since 23:17: its now row's lane cell holds a note)
+- **Evidence:** af0ed813 (23:14) wrote v01's note into column 8: it reads "A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover …". r29-row compares column 8 to "A", finds no now row, and r29-continue idles. continue.log has "lane A: no now row, idle" 57 times from 23:17 to 00:16, one a minute.
+- Its 10-minute sleep never runs: r29-watch reads the last sitting's end_turn again and restarts the unit each minute. The pulse's first line calls that "lane A sitting ended its turn, next one started", so a dead lane reads as a working one.
+- Columns 7 of v01, x01 and i04 hold notes too ("sonnet | Tue 24 Nov …"). r29-continue falls back to sonnet there, by luck.
+- r29-first prints the lane as "lane A | Tue 24 Nov 23:12 …" and counts v01 apart.
+- S216.5: "A lane with nothing it can do takes the other lane's next row. It never sits on a wait." Lane A has two rows left (i10, fk3) and no product commit since 22:35.
+- Do:
+  1. Now: v01 column 8 = `A`; columns 7 of v01, x01, i04 = `sonnet`; the notes appended to column 6, nothing lost.
+  2. r29-commit refuses a plan whose column 8 is not empty or one letter A to D, whose column 7 is not empty, sonnet, opus or fable, or that has no now row for a running lane while it has a todo. A case in rt/commit-test for each.
+  3. r29-row: no now row and a todo in the lane → that one; none in the lane → the other lane's next todo (S216.5). rt/row-test cases.
+  4. r29-watch: a lane idle for want of a row is said so on the pulse's first line, and not restarted each minute. A rt/watch-test case.
+- Pace: nitpicks 608 open at 00:17, 9.8/h over 6 h at 00:00; with one lane working. Lane C, before its next slice.
+
+## O105 — fixed, to be checked (S215 and S216, the owner's ten-day orders of 22:28, are not begun; S216 says "before the next row")
+- **Evidence, 00:20:** "S216" stands 0 times in lane C's transcript (02e99261, since 23:06); lane C committed both blocks with a9432b49 at 22:43, then did O103 and three slices of B5. docs/RUNBOOK-r29.md has no "Ten days alone". answers.md names neither.
+- What is missing, each read:
+  - S215.1: no r29-* script mentions CLAUDE_CODE_OAUTH_TOKEN. If he put the token in and the login ends, the run stops all the same.
+  - S215.2: the beat works since 23:00. The 13:10 line stayed because the 23:00 pass did not write overseer.md, the file r29-pulse prints; done in this pass.
+  - S216.1: r29-inhibit holds `idle` only (systemd-inhibit --list); sleep and the power key are not held.
+  - S216.2: StartLimitIntervalUSec is 10 s on every round unit but presence; r29-overseer is Restart=on-failure (its timer covers that).
+  - S216.3: no disk, heat or load rule in r29-watch or r29-gate; MemoryMax is infinity on the units read; r29-commit pushes once (line 58), with no retry every 10 minutes.
+  - S216.4: no "When you are back" list in pulse.md. S216.7: no 09:00 line.
+- Disk is 460 GB free, main is level with origin, the load is under 3: nothing has gone wrong yet.
+- The clean-up of S216.3 must spare /var/tmp/c-yazi, the only yazi of today's patch (O107), until r04 has used it.
+- Do: make it a row (`ta1`, sonnet but for the gate), now, in the order S215.1, S216.1, 216.2, 216.3, 216.4, 216.5 (with O104), 216.7, each with its dry test and its line in the RUNBOOK. Lane C before B5 goes on.
+
+## O106 — open (a red commit, then its check made unable to fail)
+- **45526d46 (23:43) is red:** bin/kawa-system opens typing at 81x39 and test_term_float says "✘ … 81x39", 119 passed, 1 failed (the overseer's run in a clean clone, overseer-checks/0000b.log). The message names eight tests, none of them test_term_float, whose own case reads bin/ for exactly this. O40.3.
+- **d3c72952 (00:17) made it green by `((BASH_REMATCH[1] * 10 % 2 == 0 && …))`.** Any whole number times ten is even. The width half of the case, held since the popups were centred, now passes for every width. "term_float 120/0" in the message is that.
+- The reason may be right (a 10 px cell makes every width even, so odd columns centre); then the case must say it without pretending to check. tests/content/typing_cases.py's change is honest by contrast: it computes 61 in 81 at 10 px.
+- Do: either the width condition goes, with the reason beside it and in design-system, or it reads the cell from the font's real advance and checks cols x cell + both pads + both hairlines against the screen's 1920. Then the typing window's left and right margins measured on a kit shot, both themes, numbers on the row. Seen red with a deliberately wrong width first. B5, lane C.
+
+## O107 — open (33 of test_yazi's cases no longer run on this PC, and the suite calls it green)
+- The overseer's run on 45526d46: "the yazi here is built from an older patch … skipped", 181 passed. With PATH=/var/tmp/c-yazi it is 214 passed, 0 failed, re-run by the overseer at 00:16: the claim of 214/0 is true of that build.
+- Nothing is applied until he is back (S214), so for ten days every suite run on the PC leaves Tab's and the menus' cases out. run.sh names only files that ran no case, so "✔" hides it (O48, O72's class).
+- Do: the suite's PATH carries the built yazi (build it from src/yazi where the test finds no current one, kept in ~/.cache, not /var/tmp), or run.sh counts the cases a file skipped and prints them in its last line. r04's full run is on that build. Lane C (B5), before the next full suite.
+- The suite C4 (a9432b49) has one red so far that no row names: test_lessons_course, day 63 tests-pytest "ran over 30 s". On HEAD it is 11/0 (the overseer, 00:16, alone). Either the limit is too near under load (the suite runs beside two kits) or pytest is slow: say which on lp5 or B5 with a time measured; not "flaky".
+
+## O108 — open (the palette check was loosened in the commit that closes the rows it proves)
+- d3c72952 halves the share that makes a colour a ground (tools/palette-shots.py: 0.1 % to 0.05 %) and closes S203.2c and S207.2a on "240 shots, 0 px outside". With the tool of the commit before, on the same /dev/shm/r29/sheets-1125 (the overseer, 00:18): **2 shots OFF, 165 px: dark apps/nvim 36 px in 18 colours, light apps/nvim 129 px in 41.**
+- They look like letter edges on the new mode tile (a2977a, 746c54 …), and r29-note-B5j says the tile is 0.098 % of the shot. So it is probably right, and the ledger is honest. The rows' proofs do not say it, test_palette_shots was not touched, and a lower floor lets every shot's small areas make new "steps".
+- Do: the floor back to 0.1 %, the tile's ground named for the nvim states in INKS with its reason (as the tool's own head says exceptions are made), or a planted stray at 0.06 % in test_palette_shots that must still be named. Then the two proofs say which. Until then S203.2c and S207.2a are open. S206.3b and S207.2c stand (text-contrast.txt: 31 pairs, 0 under, read).
+- The sheets are in /dev/shm: copy the two nvim shots beside palette.txt before a reboot.
+- Lane C (B5).
+
+## O109 — open (the timer's panel and the bar say two different times)
+- b5/timer/dark.png and light.png, the proof of G2-19: **24:59 in the panel, 24:58 on the bar, the same shot, the clock 11:36:45, both themes.** Looked at for the width, not read.
+- Cause: bin/kawa-panel `tick_start` redraws every 1000 ms from when the menu opened; bin/kawa-timer's bar aligns each redraw to the second (its `1000000 - us` nap). The panel is up to a second behind, and the stopwatch's line with it. later(1000) also adds its own lateness each time.
+- Do, test first: the panel's tick goes to the next whole second (and the next from there). A kit shot at four phases of the second, both themes: the two numbers equal. B5, lane C.
+
+## O110 — open (two findings moved to ROUGH.md "after", with no row)
+- af6282aa: bluetui cuts "Xbox Wireless Controll" mid-word, "a patch … after the release". d3c72952: B4 G1-22, a notice's words 2 to 3 px left of a panel heading's, "its patch would have to set the column". ROUGH's own head: each line names a row, nothing waits for "after the release" (O46); S207.1: nothing ships with a nitpick open.
+- CLAUDE.md: never truncate, cut at a word or fit; "patch open-source software when it limits us" (src/yazi, src/mako are patched). One pixel is his measure, and this is two. The Guide's app-bluetui figure is the same list.
+- Do: a row each (`bt1` the name column, `mk1` the notice's column), todo, or a line with the three tries made (S197). bluetui is a prebuilt binary (lib/upstream.sh:20): say what building it costs before refusing. Lane C.
+
+## O111 — in part (W: row lsw, lane A) (leftovers that point at ended rows, and two things he has not been told)
+- vi is `done` and "keeps the dialogs and the boot shot" (answers.md, lg1; docs/ROUGH.md "row vi"): the dialogs are in v01's text, the boot shot is nobody's. Write it on r04 (the VM boots there) and correct ROUGH.
+- Audit fails naming no open row in their last lines: m03 s61e6d4 m04 s61e6b6 s61b s57h s59c s61e6d s67d6b. s61e6b6 (bluetui), s59c and s61e6d (fg1, fg2 done) want a verdict; the rest an open row id. x01 is `wait` "for his live session" while S216.4 has figures made in the kit: say which of its rest truly needs his screen, the remainder `todo`.
+- nvim-lsp's margin sign, the letter W (O100, third pass): a row id. Lane A when it runs.
+- **Sound:** r29-note-O103 says two kits' pipewire opened the real sound card, tones at 22:35 and about 23:08 may have been heard at his PC. S214 says nothing of the run reaches him; ready.md has no line of it, as O101's had to have. One plain line at the pulse's top, and why it cannot happen again (the kit's null sink). Lane C.
+- Seen and fine (re-run by the overseer on 45526d46 in a clean clone): nitpicks 11/0, superseded 49/0, unused 13/0, isolation 13/0, chess 18/0, term 39/0, wallpaper 359/0, record 62/0, config 106/0, system 37/0, timer 85/0, lessons 75/0, wording 12/0, versions 18/0, learn_review 73/0, lesson_page 42/0, lessons_course 11/0, typing 131/0. Measured: the chess board 33 px over and 33 under, both themes. Looked at full size: b5-chess, record, config, cursor-edge, nvim, wallpaper, timer, o103, lg1-login, lg1-states.

@@ -21,15 +21,32 @@ Three faults of the tooling hid it, all fixed and tested:
 
 | Part | What it does | Dry test |
 |---|---|---|
-| `r29-gate` | may a sitting start: login, the week's cap, a usage limit, the pace; no model asked | `rt/gate-test.sh` 29 |
-| `r29-watch` (timer, every minute, from 2 min after a boot) | a dead notice, an ended turn, 30 min of silence (transcript, its reviewers', its commits), a dead unit: the lane again; the overseer's beat over 90 min: its unit; every action in continue.log and on pulse.md's first line | `rt/watch-test.sh` 26 (the old watch: 9) |
+| `r29-gate` | may a sitting start: login, the week's cap, a usage limit, the pace; no model asked | `rt/gate-test.sh` 36 |
+| `r29-watch` (timer, every minute, from 2 min after a boot) | a dead notice, an ended turn, 30 min of silence (transcript, its reviewers', its commits), a dead unit: the lane again; the overseer's beat over 90 min: its unit; every action in continue.log and on pulse.md's first line | `rt/watch-test.sh` 29 (the old watch: 9) |
 | `r29-continue` | waits at the gate before any row is read; a sign-in opens it within a minute, a limit its own reset, a login nobody renewed one try each 30 min; a model's own limit: the next model down | the two above |
-| `r29-row` | a sitting cut by a login, a limit or the cap is no strike; never moves on to r02 r03 r04 s140 s153 | `rt/row-test.sh` 12 |
-| `r29-dark`, `r29-presence` | his screen (power only, wlopm) and lights dark after 10 min without a touch, lit by the first key or move; every 10 min the watch looks whether something woke them | `rt/dark-test.sh` 10 |
+| `r29-row` | a sitting cut by a login, a limit or the cap is no strike; never moves on to r02 r03 r04 s140 s153 | `rt/row-test.sh` 24 |
+| `r29-dark`, `r29-presence` | his screen (power only, wlopm) and lights dark after 10 min without a touch, lit by the first key or move; every 10 min the watch looks whether something woke them | `rt/dark-test.sh` 11 |
 
 All in `~/.local/share/r29`; the units are enabled and the user lingers, so a reboot brings them back. The versions before:
-`*.before-s212`. Never touched: r29-waybar-*, r29-panel-* (O62), his own programs. To stop everything: remove
+`*.before-s212`, `*.before-s216`. Never touched: r29-waybar-*, r29-panel-* (O62), his own programs. To stop everything: remove
 `~/.local/share/r29/continue`.
+
+## Ten days alone (S215, S216; Wed 25 Nov 2026)
+
+| What | How | Dry test |
+|---|---|---|
+| No sleep (S216.1) | `r29-nosleep.service` (systemd-inhibit: sleep, power, suspend and hibernate keys) while nobody is there; `r29-dark back` ends it at the first touch, so sleep is his again | `rt/dark-test.sh` 11; listed by `systemd-inhibit --list` |
+| No reboot | nothing of the run reboots, powers off or logs out: cold boots, GRUB and suspend in the VM only; on the PC they wait for his return | (a rule) |
+| Nothing gives up (S216.2) | `StartLimitIntervalSec=0` on every round unit, `Restart=always` or a timer; lingering on; a restart is said on the pulse's first line for a day | `rt/keep-test.sh` 23 |
+| Disk (S216.3) | `r29-keep`, each minute: under 20 GB free the round's own leftovers of /var/tmp go, oldest first, r28's folder last; never `/var/tmp/c-yazi`, what a unit names, what is younger than 6 h, or anything of his | `rt/keep-test.sh` |
+| Memory | `MemoryMax=12G` on both lanes and on every job of `r29-run` (30 GB here) | `systemctl --user show` |
+| Heat and load | over 85 °C or a 5-minute load over 7 the jobs of `r29-run` are frozen (cgroup), thawed under 75 °C and 5.6; never a lane, his bar or his panel | `rt/keep-test.sh` |
+| Network | a push that fails leaves the commit here, again every 10 min; a day without GitHub stands on the pulse's first line | `rt/keep-test.sh`, `rt/commit-test.sh` |
+| Rows that need him (S216.4) | the nearest proof (kit at 1:1, the VM), marked "his look on return"; his list: `back.md`, at the pulse's top | |
+| No idling (S216.5, O104) | `r29-row`: no now row → the lane's next todo, none → the other lane's; a note in the model's or lane's cell goes back to the note; `r29-commit` refuses such a plan; a lane with nothing at all says so on the first line and starts no model | `rt/row-test.sh` 24, `rt/commit-test.sh` 18, `rt/watch-test.sh` 29 |
+| Done (S216.6) | the file `~/.local/share/r29/done`: no sitting, no overseer pass; the watch and the dark screen stay | `rt/gate-test.sh` 36 |
+| A daily line (S216.7) | 09:00, the last ten days' on the pulse | `rt/keep-test.sh` |
+| The token (S215.1) | `export CLAUDE_CODE_OAUTH_TOKEN=…` in `~/.config/fedokawaii/secrets.sh`: r29-continue and r29-overseer load that line alone, for claude alone (`BASH_ENV=r29-untoken` takes it out of every shell claude starts); never printed or passed as an argument. The gate reads its presence and date only. With it a sitting has no Remote Control (the token only makes model requests). Not there on 25 Nov: built as before, one try each 30 min. Pages: <https://code.claude.com/docs/en/authentication.md#generate-a-long-lived-token>, <https://code.claude.com/docs/en/env-vars.md> (read 25 Nov 2026) | `rt/gate-test.sh` |
 
 ## The week's allowance (S213)
 
