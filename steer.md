@@ -2631,3 +2631,18 @@ The owner is away from Tue 24 Nov to about Fri 4 Dec. Nobody will be at the PC, 
    
    If the PC's key cannot create or push MoeDia/FK1.0, finish FK1.0 as the branch fk1 here (or the new repo if it exists and accepts the push), with the ISO, the film and the feature page. The move to the new repo is then one documented step for him.
 6. **Done means S207.7:** "FK1.0 DONE" on pulse.md's first line, the final film, the feature page and the measured numbers, with every nitpick settled and the release order followed.
+
+## S213
+Owner, Tue 24 Nov 21:32: "make sure that the weekly limit stops at around 85% maximum, keep 15% margin for other stuff, who knows."
+
+1. **The run never takes the weekly allowance above 85 %.** The other 15 % is the owner's, and it also covers my steering sessions.
+2. **How it knows, in this order:**
+   - (a) If Claude Code has a first-party way to read the plan's usage from a script, use it: check Claude Code's own docs the day this is built and name the page.
+   - (b) Otherwise, estimate from the sittings' own transcripts (every message records its usage). Calibrate 100 % as the spend from a weekly reset to a weekly-limit notice. Until such a notice has been seen, use the spend from 23 Nov 00:00 to the 24 Nov limit notice as the first estimate. Keep both numbers in docs/RUNBOOK-r29.md.
+   - (c) Weight each model by what the plan charges for it, if the docs say. If they don't, by the API prices.
+   - When the estimate is unsure, err low: stop at 80 % of the estimate.
+3. **At the cap:**
+   - The watchdog (S212.2) starts no sitting, and the overseer passes stop too, until the weekly reset.
+   - pulse.md's first line says "weekly cap 85 % reached at <time>, resumes <reset time>".
+   - Nothing half done is left uncommitted. The last sitting before the cap commits its work and writes its row note.
+4. Each sitting's budget line (S208.1) gains "week ≈ N % (estimate)".
