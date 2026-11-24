@@ -219,9 +219,9 @@ cd "\$HOME"
 gsettings set org.gnome.desktop.interface color-scheme prefer-$theme
 gsettings set org.gnome.desktop.interface gtk-theme Fedokawaii$([[ $theme == dark ]] && echo -dark)
 kawa-dwlstatus <&0 >/dev/null 2>&1 &
-# (the theme's own ground under everything, as its plain wallpaper is before the pack: a light
-# surface's dark hairline shows against paper, not lost in the sumi of dwl's root)
-. "\$HOME/.config/fedokawaii/current/colors.sh" && swaybg ${wall:+-i "$wall" -m fill} -c "#\$C_GROUND" >/dev/null 2>&1 &
+# (the desk's own solid colour under everything, as kawa-wallpaper's default paints it (S206.1, O75.1): a panel's
+# frame stands off it as on his screen, not off the windows' ground)
+. "\$HOME/.config/fedokawaii/current/colors.sh" && swaybg ${wall:+-i "$wall" -m fill} -c "#\$C_DESK" >/dev/null 2>&1 &
 mako >/dev/null 2>&1 &
 foot --server --log-no-syslog >/dev/null 2>&1 &   # (never in his journal: dwl going first leaves foot "Broken pipe")
 waybar >"$K/waybar.log" 2>&1 &

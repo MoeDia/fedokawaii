@@ -92,7 +92,7 @@ def shot(theme, name):
 def cut(theme, name, under, pad=12):
     """the part of NAME that differs from UNDER (the window that opened), PAD pixels around it"""
     a, b = shot(theme, name), shot(theme, under)
-    d = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 8 else 0)    # (the panels' ground is one level off the plain screen's)
+    d = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 0 else 0)
     d = d.crop((12, 44, d.width - 12, d.height - 12))    # (the bar's clock ticks; the frame under it greys)
     # the window: the rows and columns with a long run of change (a cursor's blink is a few pixels)
     w, h = d.size
