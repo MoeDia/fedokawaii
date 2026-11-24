@@ -329,7 +329,7 @@ def menu():
         rows.append("\t".join(("row", GLYPH.get(src, "@arrow-down"), short(name, src == "torrent"), detail, value)))
         acts.append(("open", src, where))
     if not items:
-        rows.append("off\t@arrow-down\tnothing downloading")
+        rows.append("off\t\tnone")
         acts.append(None)
     if not torrents_open():
         rows.append("row\t@magnet\ttorrents\t\t\tt")

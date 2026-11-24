@@ -399,7 +399,7 @@ menu() {   # the drives' dropdown; the cursor's first key on the first drive
     line part "$ICON_EJECT" eject; acts+=(-)
     for disk in "${order[@]}"; do line row "$ICON_EJECT" "${named[$disk]}"; acts+=("eject $disk"); done
   else
-    line off "$ICON_DRIVE" "nothing plugged in"; acts+=(-)
+    line off "" none; acts+=(-)
   fi
   local -a sel=()                               # (nothing plugged in: nothing to put the cursor on)
   ((${#order[@]})) && sel=(--select 1)

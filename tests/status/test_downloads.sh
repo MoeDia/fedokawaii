@@ -135,7 +135,7 @@ exec 8>"$XDG_RUNTIME_DIR/kawa-torrents.window"; flock -n 8
 stub kawa-menu 'cat >"$TMP/menu.in"'; kawa-downloads; lacks "$(cat "$TMP/menu.in")" "torrents"; exec 8>&-
 case_ "…nothing downloading: said, and nothing to put the cursor on"
 world; stub kawa-menu 'cat >"$TMP/menu.in"'; kawa-downloads
-eq "$(sed -n 2p "$TMP/menu.in")" "off	@arrow-down	nothing downloading"; called '^kawa-menu --drop --index$'
+eq "$(sed -n 2p "$TMP/menu.in")" "off		none"; called '^kawa-menu --drop --index$'
 case_ "…dismissed: nothing opens"
 not_called '^kawa-term'; not_called '^xdg-open'
 

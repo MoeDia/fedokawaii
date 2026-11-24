@@ -533,7 +533,7 @@ border-color=#{p['accent']}
 left-edge=3 #{p['accent']}
 summary-icon-seal=#{p['accent']}
 summary-icon-color=#{p['text_on_accent']}
-format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480"><span background="#{p['edge']}" foreground="#{p['strong']}"> ⛩ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> ⇧ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> n </span><span foreground="#{p['muted']}"> dismiss</span></span>
+format=<span foreground="#{p['text']}" line_height="20480">%s</span>\\n<span line_height="20480">%b</span>\\n<span line_height="20480"><span background="#{p['edge']}" foreground="#{p['strong']}"> ⛩ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> ⇧ </span> <span background="#{p['edge']}" foreground="#{p['strong']}"> n </span><span foreground="#{p['muted']}"> close</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]

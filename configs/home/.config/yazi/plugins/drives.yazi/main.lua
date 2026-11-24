@@ -165,7 +165,7 @@ function M:redraw()
 	row(0, ui.Line { ui.Span(ICON_DRIVE):fg("20"), ui.Span("  "), ui.Span("drives"):fg("23"), ui.Span(" "), ui.Span(rule):fg("19") })
 	local rows = self.rows or {}
 	if #rows == 0 then
-		row(2, ui.Line(ui.Span("    " .. (self.busy or "nothing plugged in")):fg("22")))
+		row(2, ui.Line(ui.Span("    " .. (self.busy or "none")):fg("22")))
 	end
 	for i, r in ipairs(rows) do
 		if i - 1 == self.cursor then

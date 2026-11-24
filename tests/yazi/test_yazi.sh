@@ -551,10 +551,10 @@ drives_screen() {   # drives_screen [SIZE] [KEYS…] — the screen with M open 
 case_ "nothing plugged in: the list says so (and Enter, e do nothing)"
 setup; : >"$KD/list"; reset_calls
 out=$(drives_screen 100x30 '<Enter>' e)
-has "$out" "nothing plugged in"; not_called 'kawa-drives open'; not_called '^setsid'
+has "$out" "    none"; not_called 'kawa-drives open'; not_called '^setsid'
 case_ "kawa-drives failing or saying nonsense: an empty list, yazi carries on"
 stub kawa-drives 'echo "garbage without tabs"; echo "a	b"; exit 1'
-out=$(drives_screen); has "$out" "nothing plugged in"; lacks "$out" "garbage"
+out=$(drives_screen); has "$out" "    none"; lacks "$out" "garbage"
 
 case_ "odd labels: shown as they are, never run; a long one is cut to fit the frame"
 setup

@@ -4213,7 +4213,7 @@ The **drives menu** drops from the bar's drive mark in two headed parts: 盤 *dr
 each file system — its name, its size, *open* or *closed* — and 出 *eject*, a line for each
 drive, by its name. Choose a file system and it opens, with yazi on it; choose a drive under
 *eject* and it is ejected (next section). With nothing plugged
-in, it says *nothing plugged in*.
+in, it says *none*.
 
 > **On Windows.** Windows gives a stick a letter — `E:` — and an AutoPlay box. Here it becomes a
 > folder, `/run/media/you/KINGSTON`, and the notice offers its files. *Safely Remove Hardware*
@@ -4273,8 +4273,8 @@ In yazi and in every file dialog (uploads in Firefox included), **M** shows the 
 <!-- fig:yazi-drives | M in yazi: the drives, the open one lit; Enter goes there, e ejects it. -->
 
 The list is a small box titled *drives*: each drive with its size, its file system and *open* or
-*closed* (the open one lit), and along the bottom the keycap *e eject*. With nothing plugged in it says *nothing
-plugged in*. `~/Drives` keeps itself up to date as drives open and close; a file or folder of
+*closed* (the open one lit), and along the bottom the keycap *e eject*. With nothing plugged in it says
+*none*. `~/Drives` keeps itself up to date as drives open and close; a file or folder of
 yours put there is left alone.
 
 So to attach a photo from an SD card in Firefox: **Upload** → the dialog opens → **M** →

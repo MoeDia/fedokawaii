@@ -716,7 +716,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   (12 px, `muted`, a sign at rest; the bell for an app that sends none of ours) and the title in `text`, then the body in `muted` on 20 px lines (v9 §7: name in ink, its line muted; F26),
   aligned with the title; progress: the meter (§4). Critical — it stays until dismissed: the hairline `accent`, a 3 px bar
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
-  left out), the title `text`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
+  left out), the title `text`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` close` `muted`
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
 - **Level display** (kawa-osd): a panel of one row — the icon (`muted`, as a notice's), the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
@@ -983,7 +983,7 @@ lessons, the books and the chess course are reading material: sentences, their f
 | `microphone` | the input you speak into | `mic` |
 | `sound` | what you hear; its `volume` the level | `audio`, `loudness` |
 | `brightness` | the monitor's light (DDC/CI) | `backlight` |
-| `do not disturb` | notices held back | `dnd`, `DND`, `silent mode`, `focus mode` |
+| `do not disturb` (quick settings' row: `quiet`, v9-spec 4) | notices held back | `dnd`, `DND`, `silent mode`, `focus mode` |
 | `night light` | the warm screen at night | `night mode`, `blue light filter`, `redshift` |
 | `delete`, `remove`, `the trash` | gone for good; taken off a list (a book, a torrent); moved to the trash (gio) | `erase`, `recycle bin` |
 | `close`, `leave` | a window or a panel closed; a screen of a terminal app left (Esc) | `quit`, `dismiss` |

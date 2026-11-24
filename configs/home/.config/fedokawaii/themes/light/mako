@@ -28,7 +28,7 @@ border-color=#a84222
 left-edge=3 #a84222
 summary-icon-seal=#a84222
 summary-icon-color=#f8f3d8
-format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span background="#dfcc9c" foreground="#121b1b"> ⛩ </span> <span background="#dfcc9c" foreground="#121b1b"> ⇧ </span> <span background="#dfcc9c" foreground="#121b1b"> n </span><span foreground="#384741"> dismiss</span></span>
+format=<span foreground="#122625" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span background="#dfcc9c" foreground="#121b1b"> ⛩ </span> <span background="#dfcc9c" foreground="#121b1b"> ⇧ </span> <span background="#dfcc9c" foreground="#121b1b"> n </span><span foreground="#384741"> close</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]
