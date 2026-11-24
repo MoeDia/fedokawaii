@@ -8,6 +8,10 @@ on("TextYankPost", { group = group, callback = function() vim.hl.on_yank() end }
 -- A file changed outside neovim (git, a formatter) is read again when you come back to the window.
 on({ "FocusGained", "TermClose", "TermLeave" }, { group = group, command = "checktime" })
 
+-- The pickers' prompt (Space Space, Space /, Space ,) is a buffer too: with completion as you type
+-- (options.lua) neovim's menu opens over it and takes the typed letters, so the list never filters.
+on("FileType", { group = group, pattern = "snacks_picker_input", callback = function() vim.opt_local.autocomplete = false end })
+
 -- A file opens with the cursor where you left it.
 on("BufReadPost", {
   group = group,
