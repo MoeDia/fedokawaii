@@ -4489,8 +4489,8 @@ remember it.
   | Backup | restic onto the backup drive (kawa-backup) | `backup` |
   | Agents · Torrents · Syncplay | herdr · Torrents · Syncplay (ch. 20, §15.7) | `claude` · `torrent` · `together` |
 
-  The rest — Firefox, LibreOffice, Xournal++, Easy Effects, LocalSend,
-  LACT, Stoat and Spotify — are windows of their own. What has no entry is a
+  The rest — Firefox, LibreOffice, Xournal++, Easy Effects, LocalSend
+  and LACT — are windows of their own; Stoat and Spotify are web apps in a Firefox window. What has no entry is a
   command you type (`gh`, `rg`, `magick`…), a part of the desktop reached from the bar or a
   key (the calendar, the timer, the weather, the power menu), or a library;
   `tests/look/fixtures/not-launched.txt` in the toolkit says why for each.
@@ -4518,9 +4518,9 @@ remember it.
   by entries of the same name in `~/.local/share/applications` (`NoDisplay=true`); the
   programs still work, and films and documents still open in them. **Spotify** is its web
   player in a Firefox window (§15.4).
-* **Stoat** is the chat that replaces Discord (stoat.chat): its own desktop program, installed by
-  the toolkit into `~/.local/share/stoat`; type `stoat` in the launcher. There are no chat web
-  apps any more (WhatsApp's was removed).
+* **Stoat** is the chat that replaces Discord (stoat.chat): its web app (stoat.chat/app) in a
+  Firefox window; type `stoat` in the launcher. Voice and shared sound go through Firefox's own
+  WebRTC (proved on this desktop with `tools/webrtc-proof.sh`, 25 Nov 2026). WhatsApp's web app was removed.
 * **Git** lists your repositories — every folder with a `.git` in `~/dojo` or your home,
   the one you worked in last at the top, each with its branch — and **Enter** opens lazygit
   in the one you pick (ch. 41). With none yet, it says so and offers two keys: **c** clones

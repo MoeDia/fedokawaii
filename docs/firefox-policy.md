@@ -27,7 +27,7 @@ Proton Pass 1.43.1 (`78272b6fa58f4a1abaac99321d503a20@proton.me`), each pinned b
 | ExtensionSettings: block all, force two | exactly uBlock Origin and Proton Pass, kept in the extensions button (default_area menupanel, S184) | other add-ons cannot be installed |
 | DisplayBookmarksToolbar never, ShowHomeButton off | fewest toolbar icons (S183); names read at https://mozilla.github.io/policy-templates/ on 19 Nov 2026 | no bookmarks bar, no home button |
 
-Not yet proven (row s117): Widevine video, Meet and Stoat share sound, Arabic text, signed-out Proton Pass.
+Not yet proven (row s117): Widevine video, Meet share sound (Stoat's voice and a shared tone: proved 25 Nov 2026 by tools/webrtc-proof.sh, Firefox 160.0, a private pipewire), Arabic text, signed-out Proton Pass.
 
 | Preferences browser.uiCustomization.state (status default), browser.toolbarbuttons.introduced.sidebar-button | the default toolbar: back, forward, reload, address bar, extensions button (uBlock Origin and Proton Pass inside it), menu; no Firefox View, account, downloads, sidebar or tab-list button | a profile that already has its own layout keeps it |
 

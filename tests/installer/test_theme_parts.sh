@@ -170,7 +170,7 @@ eq "$(sed -n 's/^Exec=//p' "$a/spotify.desktop")" "$H/.local/bin/kawa-browser ht
 eq "$(sed -n 's/^X-Fedokawaii-Icon=//p' "$a/spotify.desktop")" "music" "our icon (music), the launcher draws it"
 eq "$(grep -c '^Icon=' "$a/spotify.desktop")" 0 "no picture of its own"
 lacks "$(cat "$a/spotify.desktop")" "MimeType" "no spotify: links (nothing here opens them)"
-eq "$(sed -n 's/^Exec=//p' "$a/stoat.desktop")" "$H/.local/bin/stoat" "Stoat: its own program"
+eq "$(sed -n 's/^Exec=//p' "$a/stoat.desktop")" "$H/.local/bin/kawa-browser https://stoat.chat/app" "Stoat: its web app in Firefox"
 eq "$(sed -n 's/^X-Fedokawaii-Icon=//p' "$a/stoat.desktop")" "speech" "Stoat: our icon (speech), the launcher draws it"
 eq "$(grep -c '^Icon=' "$a/stoat.desktop")" 0 "Stoat: no picture of its own"
 [[ ! -e $a/whatsapp.desktop ]] && _ok || _no "whatsapp.desktop still there (a retired web app)"

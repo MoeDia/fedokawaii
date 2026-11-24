@@ -421,10 +421,6 @@ releases() {
   mkdir -p "$r/ls/lib" "$r/ls/data/flutter_assets/assets/img"; tool localsend_app "$lsv" "$r/ls/localsend_app"
   echo lib >"$r/ls/lib/libapp.so"; echo png >"$r/ls/data/flutter_assets/assets/img/logo-512.png"
   name=$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_ASSET"); tar -czf "$FKH/dl/$name" -C "$r/ls" .
-  # Stoat: its release zip, an Electron folder (the app, a pak, a library)
-  mkdir -p "$r/st/Stoat-linux-x64/resources"; tool stoat-desktop "${STOAT_V:-$(. "$REPO/lib/upstream.sh"; echo "${STOAT_TAG#v}")}" "$r/st/Stoat-linux-x64/stoat-desktop"
-  echo pak >"$r/st/Stoat-linux-x64/resources.pak"; echo asar >"$r/st/Stoat-linux-x64/resources/app.asar"
-  name=$(. "$REPO/lib/upstream.sh"; echo "$STOAT_ASSET"); (cd "$r/st" && python3 -m zipfile -c "$FKH/dl/$name" Stoat-linux-x64)
   tar -czf "$FKH/dl/satty-x86_64-unknown-linux-gnu.tar.gz" -C "$r/satty" .
   # umu's zipapp tar (umu/umu-run) and the newest GE-Proton (a folder with `proton`, its .sha512sum beside)
   # (umu-run, like the real one, puts its runtime beside it on its first launch: lib/upstream.sh install_umu_runtime)
@@ -450,8 +446,6 @@ releases() {
     old=$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_ASSET")" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
     old=$(. "$REPO/lib/upstream.sh"; echo "$UMU_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET")" | cut -d' ' -f1)
-    sed -i "s/$old/$sum/" "$f"
-    old=$(. "$REPO/lib/upstream.sh"; echo "$STOAT_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$STOAT_ASSET")" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
   done
   pin_faces
@@ -660,9 +654,6 @@ built() {
   mkdir -p "$U/.local/share/localsend/lib"; printf '#!/bin/sh\necho localsend\n' >"$U/.local/share/localsend/localsend_app"
   chmod 755 "$U/.local/share/localsend/localsend_app"; ln -sfn ../share/localsend/localsend_app "$U/.local/bin/localsend"
   ( . "$REPO/lib/upstream.sh"; echo "$LOCALSEND_TAG" ) >"$U/.local/share/fedokawaii/upstream/localsend"
-  mkdir -p "$U/.local/share/stoat"; printf '#!/bin/sh\necho stoat\n' >"$U/.local/share/stoat/stoat-desktop"
-  chmod 755 "$U/.local/share/stoat/stoat-desktop"; ln -sfn ../share/stoat/stoat-desktop "$U/.local/bin/stoat"
-  ( . "$REPO/lib/upstream.sh"; echo "$STOAT_TAG" ) >"$U/.local/share/fedokawaii/upstream/stoat"
   # ble.sh built from its pinned commit, the commit recorded
   ( . "$TI/stubs/_lib.sh"; fake_blesh_install "$U/.local/share/blesh" )
   ( . "$REPO/lib/upstream.sh"; echo "$BLESH_COMMIT" ) >"$U/.local/share/fedokawaii/upstream/blesh"

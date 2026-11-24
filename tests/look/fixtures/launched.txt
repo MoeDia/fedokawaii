@@ -40,7 +40,6 @@ lazygit                kawa-git                                lazygit
 herdr                  kawa-agents                             herdr
 localsend              localsend                               localsend
 syncplay               syncplay                                kawa-together
-stoat                  stoat                                   stoat
 jellyfin               jellyfin                                localhost:8096
 # installed by setup.sh another way
 prowlarr               kawa-prowlarr                           prowlarr

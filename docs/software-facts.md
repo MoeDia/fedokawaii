@@ -20,7 +20,6 @@ where marked R, `gh api repos/<repo>/releases/latest` (the project's GitHub rele
 | UDEV Gothic | v2.2.0 | v2.2.0 | https://github.com/yuru7/udev-gothic/tags | 2026-11-10 | current |
 | Satty | v0.22.0 | v0.22.0 | https://github.com/gabm/Satty/tags | 2026-11-10 | current |
 | Syncplay | v1.7.6 | v1.7.6 | https://github.com/Syncplay/syncplay/tags | 2026-11-10 | current |
-| Stoat (for-desktop) | v1.5.4 | v1.5.4 | https://github.com/stoatchat/for-desktop/tags | 2026-11-10 | current |
 | dwl | v0.9 | v0.9 | https://codeberg.org/dwl/dwl/tags | 2026-11-10 | current (v0.9 is the newest tag) |
 | ble.sh | commit d81fd54 | v0.4.0-devel3 is the newest tag; the project's master is the maintained line | https://github.com/akinomyoga/ble.sh/tags | 2026-11-10 | by design a commit (guide §27.7) |
 

@@ -84,8 +84,8 @@ reset_calls; up "install_upstream_bin $satty"; eq "$RC" 1; not_called curl
 has "$OUT" "its SHA-256 is not the pinned one — refused"; [[ ! -e $W$H/.local/bin/satty ]] && _ok || _no "an altered copy installed"
 case_ "pinned_files: every release file fetch_pinned takes (tools/build-iso.sh puts each on the stick), a URL and a SHA-256 each"
 up 'pinned_files; echo "${#UPSTREAM[@]}"'; eq "$RC" 0
-n=$(tail -n1 <<<"$OUT"); eq "$(sed '$d' <<<"$OUT" | grep -cE '^https://github\.com/[^ ]+ [0-9a-f]{64}$')" "$((n + 4))" "$OUT"
-eq "$(grep -c 'fetch_pinned "' "$REPO/lib/upstream.sh")" 5 "a new fetch_pinned call needs its line in pinned_files"
+n=$(tail -n1 <<<"$OUT"); eq "$(sed '$d' <<<"$OUT" | grep -cE '^https://github\.com/[^ ]+ [0-9a-f]{64}$')" "$((n + 3))" "$OUT"
+eq "$(grep -c 'fetch_pinned "' "$REPO/lib/upstream.sh")" 4 "a new fetch_pinned call needs its line in pinned_files"
 case_ "the release renamed its binary: said, nothing installed (exit 1)"
 back start; up 'e=${UPSTREAM[0]%|*}; install_upstream_bin "$e|satty-gtk"'; eq "$RC" 1
 has "$OUT" "satty-gtk not found inside the satty v0.22.0 archive"
@@ -125,6 +125,12 @@ case_ "…a presenterm of your own (no record of ours): left alone; a second run
 printf '#!/bin/sh\n' >"$W$H/.local/bin/presenterm"; fk chown fkuser:fkuser "$H/.local/bin/presenterm"
 up retire_upstream; eq "$RC" 0; lacks "$OUT" "no longer part"
 [[ -e $W$H/.local/bin/presenterm ]] && _ok || _no "yours was taken"
+case_ "retire_upstream: Stoat's Electron app (its folder, link and record) out; the chat is a Firefox tab now"
+fk mkdir -p "$H/.local/share/stoat"; printf '#!/bin/sh\n' >"$W$H/.local/share/stoat/stoat-desktop"
+ln -sfn ../share/stoat/stoat-desktop "$W$H/.local/bin/stoat"; echo v1.5.4 >"$W$H/.local/share/fedokawaii/upstream/stoat"
+fk chown -hR fkuser:fkuser "$H/.local"
+up retire_upstream; eq "$RC" 0; has "$OUT" "Stoat — its desktop app is out"
+[[ ! -e $W$H/.local/share/stoat && ! -e $W$H/.local/bin/stoat && ! -e $W$H/.local/share/fedokawaii/upstream/stoat ]] && _ok || _no "Stoat stayed"
 case_ "retire_upstream: FireAlpaca's folder, its skin and its record out; its own files (your drawings' backups) stay"
 fa=$H/.local/share/fedokawaii/firealpaca
 fk mkdir -p "$fa/app/usr/bin" "$H/.local/lib/fedokawaii" "$H/.local/share/FireAlpaca/FireAlpaca"
@@ -332,17 +338,6 @@ called "^fkuser\[git\] -C /tmp/[^ ]*/s -c http.lowSpeedLimit=1000 -c http.lowSpe
 called "^fkuser\[git\] -C /tmp/[^ ]*/s config submodule.contrib.url /var/lib/fedokawaii/pinned-git/blesh-contrib.bundle$"
 not_called 'github\.com'
 rm -rf "$pg"; rm -f "$FKH/net"
-
-# ── Stoat: an Electron folder, kept whole ──────────────────────────────────────────────
-case_ "install_stoat: the folder whole in ~/.local/share/stoat, yours; stoat points into it; its tag recorded"
-back start; up "install_stoat"; eq "$RC" 0 "$OUT"
-has "$OUT" "✔ Stoat v1.5.4 → ~/.local/share/stoat (stoat)"
-[[ -x $W$H/.local/share/stoat/stoat-desktop && -f $W$H/.local/share/stoat/resources.pak && -f $W$H/.local/share/stoat/resources/app.asar ]] \
-  && _ok || _no "the folder is not whole: $(cd "$W$H/.local/share/stoat" 2>/dev/null && find . | tr '\n' ' ')"
-eq "$(readlink "$W$H/.local/bin/stoat")" ../share/stoat/stoat-desktop
-eq "$(fk stat -c %U "$H/.local/share/stoat/stoat-desktop")" fkuser
-eq "$(cat "$W$H/.local/share/fedokawaii/upstream/stoat")" v1.5.4
-reset_calls; up "install_stoat"; eq "$RC" 0; has "$OUT" "Stoat v1.5.4 — in place"; not_called 'curl'
 
 # ── LocalSend: a release that is a whole folder ─────────────────────────────────────────
 case_ "install_localsend: the folder whole in ~/.local/share/localsend, yours; localsend points into it; its tag recorded"

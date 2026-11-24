@@ -7,17 +7,17 @@
 #   guarded: every step that matters ends in `|| return`, die or halt; what is left unchecked is
 #            a clean-up, a log line or a cache warm-up that may fail without harm
 # A new name is read first: a step whose failure would be lost gets its own `|| return 1`
-# (s_layout, wlr_keep, prowlarr_key, install_stoat, act conf and u_fetch got theirs that day).
+# (s_layout, wlr_keep, prowlarr_key,, act conf and u_fetch got theirs that day).
 one: amd_arg_everywhere as_desk blesh_current boot_sum changed conf_problems dnf_q dwl_current
 one: foot_current foot_sum from_copy fwupdmgr grubby home_folder hostnamectl hw_discrete_amd
 one: hy_dnf_problems install_fixer is_rpm localsend_current mako_sum nvim_at_lock nvim_restore
 one: online on_the_system phase phase_rec pkg_installed pkg_provided R record repos_enabled set_aside
-one: smart_said snapper_has ssh_wanted stoat_current syncplay_current systemctl tfc_current
+one: smart_said snapper_has ssh_wanted syncplay_current systemctl tfc_current
 one: third_party tidy_duplicates timedatectl tool_current tool_dest torrents_cmd U user_put waiting
 one: wlr_home wlr_kept bluetui_bin bluetui_current bluetui_record bluetui_sum yazi_bin yazi_current yazi_record yazi_sum
 guarded: act ask as_user clean_caches clone_done conf_base copr_all copr_on dev_mason dnf dnf_detached
 guarded: dnf_do dnf_install dnf_unneeded_out do_after_dnf dry_run dwl_starts install_blesh install_faces
-guarded: install_ge_proton install_localsend install_stoat install_syncplay install_term_face install_umu install_umu_runtime install_upstream_bin
+guarded: install_ge_proton install_localsend install_syncplay install_term_face install_umu install_umu_runtime install_upstream_bin
 guarded: libs_for lpf_leftovers_out mako_current node pace_fstab prowlarr_key pw_steady
 guarded: retire_upstream retry rf_behind rf_get rf_pair rpmfusion_release rpmfusion_signed run same
 guarded: scrub_said s_dev s_hardware s_layout snapper_configs snapper_limits snapshot_before take_built

@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><title>webrtc-proof</title><script>
+const mode = new URLSearchParams(location.search).get('mode');
+const post = (p, b) => fetch(p + '?mode=' + mode, {method: 'POST', body: b});
+(async () => {
+  const log = [];
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+    log.push('mic: ' + s.getAudioTracks()[0].label);
+    const a = new RTCPeerConnection(), b = new RTCPeerConnection();
+    a.onicecandidate = e => e.candidate && b.addIceCandidate(e.candidate);
+    b.onicecandidate = e => e.candidate && a.addIceCandidate(e.candidate);
+    s.getTracks().forEach(t => a.addTrack(t, s));
+    const far = new Promise(r => b.ontrack = e => r(e.streams[0]));
+    await a.setLocalDescription(await a.createOffer());
+    await b.setRemoteDescription(a.localDescription);
+    await b.setLocalDescription(await b.createAnswer());
+    await a.setRemoteDescription(b.localDescription);
+    const fs = await far; log.push('far end track');
+    const au = new Audio(); au.srcObject = fs; au.play().catch(() => {});
+    const chunks = [], rec = new MediaRecorder(fs);
+    rec.ondataavailable = e => chunks.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    rec.start(); await new Promise(r => setTimeout(r, 4000)); rec.stop(); await done;
+    log.push('ice: ' + a.iceConnectionState + '/' + b.iceConnectionState);
+    await post('/rec', new Blob(chunks));
+  } catch (e) { log.push('error: ' + e); }
+  await post('/log', log.join('\n'));
+})();
+</script>

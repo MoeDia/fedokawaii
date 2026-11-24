@@ -26,7 +26,7 @@ UPSTREAM=(
 # the release binaries an earlier version installed and this one no longer has: presenterm
 # (slides are LibreOffice Impress's now) and spotify_player (Spotify's own app, built by lpf:
 # setup.sh) — taken out of ~/.local/bin, with their records, by update and repair
-UPSTREAM_RETIRED=(presenterm spotify_player)
+UPSTREAM_RETIRED=(presenterm spotify_player stoat)
 # the terminal's face and every program's monospace — "Sumi Term" (docs/design-system.md §2):
 # JetBrains Mono Nerd Font (his pick, S157.2, 16 Nov 2026): JetBrains Mono with the Nerd Font symbols, from the
 # Nerd Fonts project's own release (github.com/ryanoasis/nerd-fonts v3.5.1, published 2026-08-21, read
@@ -79,13 +79,6 @@ SYNCPLAY_PATCH=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/src/syncplay/syn
 LOCALSEND_TAG=v1.18.2
 LOCALSEND_ASSET=LocalSend-1.18.2-linux-x86-64.tar.gz
 LOCALSEND_SHA256=287690a9a8eb6da9c83cc97b3e3030ac67daf32a7331fcf307d0939300658d16
-# Stoat — the chat that replaces Discord (stoat.chat; its desktop app: github.com/stoatchat/for-desktop).
-# No Fedora package, and Flatpak is Asobi's alone: its Linux release is an Electron folder,
-# kept whole in ~/.local/share/stoat; ~/.local/bin/stoat points into it.
-# 1.5.4 — file and SHA-256 measured 2026-11-07 (downloaded; the release's own digest agrees)
-STOAT_TAG=v1.5.4
-STOAT_ASSET=Stoat-linux-x64-1.5.4.zip
-STOAT_SHA256=28a08289fd396568f69af47d77c26a538419258baa80fc037756694659b2f71a
 # umu-launcher (S193): runs a Windows game from a prefix with a Proton of its own. Fedora 45 has no package;
 # upstream's zipapp, 1.4.4 (tag of 25 Jul 2026), SHA-256 measured 21 Nov 2026 from the release file
 # https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.4.4
@@ -119,7 +112,6 @@ pinned_files() {
   done
   echo "$TERM_FACE_URL $TERM_FACE_SUM"
   echo "$(up_url localsend/localsend "$LOCALSEND_TAG" "$LOCALSEND_ASSET") $LOCALSEND_SHA256"
-  echo "$(up_url stoatchat/for-desktop "$STOAT_TAG" "$STOAT_ASSET") $STOAT_SHA256"
   echo "$(up_url Open-Wine-Components/umu-launcher "$UMU_TAG" "$UMU_ASSET") $UMU_SHA256"
 }
 
@@ -304,27 +296,6 @@ install_localsend() {   # the pinned release, whole, into ~/.local/share/localse
 }
 localsend_current() { [[ $(up_tag localsend) == "$LOCALSEND_TAG" && -x $(localsend_dir)/localsend_app ]]; }
 
-stoat_dir() { echo "$TARGET_HOME/.local/share/stoat"; }
-install_stoat() {   # the pinned release, whole, into ~/.local/share/stoat (yours)
-  local dir bin=stoat-desktop src; dir=$(stoat_dir)
-  if [[ $(up_tag stoat) == "$STOAT_TAG" && -x $dir/$bin && -L $TARGET_HOME/.local/bin/stoat ]] \
-     && [[ -z $(missing_libs "$dir/$bin") ]]; then
-    log "Stoat $STOAT_TAG — in place"; return 0
-  fi
-  fetch_pinned "$(up_url stoatchat/for-desktop "$STOAT_TAG" "$STOAT_ASSET")" "$STOAT_SHA256" || return 1
-  src=$(find "$REL_DIR/x" -type f -name "$bin" -print -quit)
-  [[ -n $src ]] || { log "$bin not found inside the Stoat $STOAT_TAG archive"; return 1; }
-  libs_for "$src" || return 1
-  as_user rm -rf -- "$dir.new" && as_user mkdir -p -- "$dir.new" || return 1
-  (cd "${src%/*}" && tar -cf - .) | as_user tar -xf - -C "$dir.new" --no-same-owner \
-    || { as_user rm -rf -- "$dir.new"; log "could not write ${dir/#$TARGET_HOME/\~} (is the disk full?)"; return 1; }
-  as_user chmod 0755 "$dir.new/$bin" || { as_user rm -rf -- "$dir.new"; return 1; }
-  as_user rm -rf -- "$dir" && as_user mv -T -- "$dir.new" "$dir" || return 1
-  as_user mkdir -p "$TARGET_HOME/.local/bin"
-  as_user ln -sfn "../share/stoat/$bin" "$TARGET_HOME/.local/bin/stoat" || return 1
-  record_tag stoat "$STOAT_TAG"; rm -rf "$REL_DIR"
-  ok "Stoat $STOAT_TAG → ~/.local/share/stoat (stoat)"
-}
 umu_dir() { echo "$TARGET_HOME/.local/share/umu"; }
 install_umu() {   # the pinned zipapp → ~/.local/share/umu/umu-run (yours; the runtime umu itself keeps there stays)
   local dir; dir=$(umu_dir)
@@ -369,7 +340,6 @@ install_umu_runtime() {
   compgen -G "$dir/steamrt4/steamrt4_platform_*" >/dev/null || { log "umu runtime could not be fetched"; return 1; }
   ok "umu runtime (steamrt4) → ~/.local/share/umu"
 }
-stoat_current() { [[ $(up_tag stoat) == "$STOAT_TAG" && -x $(stoat_dir)/stoat-desktop ]]; }
 
 retire_upstream() {   # UPSTREAM_RETIRED out: each binary (only one its record says we put there) and its record
   local n
@@ -378,6 +348,11 @@ retire_upstream() {   # UPSTREAM_RETIRED out: each binary (only one its record s
     as_user rm -f -- "$TARGET_HOME/.local/bin/$n" "$(up_state_dir)/$n" || return 1
     log "$n — no longer part of the desktop: taken out of ~/.local/bin"
   done
+  # Stoat (its Electron app out, 2026-11-25: the chat is stoat.chat/app in Firefox, whose WebRTC carries voice and shared sound)
+  if [[ -e $TARGET_HOME/.local/share/stoat ]]; then
+    as_user rm -rf -- "$TARGET_HOME/.local/share/stoat" || return 1
+    log "Stoat — its desktop app is out: the folder taken out (the chat is a Firefox tab now)"
+  fi
   # FireAlpaca (Sketch, out at the owner's word, 2026-11-06): the program's whole folder and its skin
   [[ -n $(up_tag firealpaca) ]] || return 0
   as_user rm -rf -- "$TARGET_HOME/.local/share/fedokawaii/firealpaca" || return 1
