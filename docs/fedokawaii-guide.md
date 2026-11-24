@@ -3692,7 +3692,7 @@ in two cells. Ctrl++ and Ctrl+- change the size 2 px at a time (16, 18, 20 px: a
 
 **See-through.** The terminal's ground lets a little of the wallpaper through (alpha 0.92: the
 letters stay as they are; no blur — dwl draws none, and it would cost the graphics card for
-nothing). **Super+U → transparency** turns it off or on again: every open terminal follows at
+nothing). **Super+Shift+U → transparency** turns it off or on again: every open terminal follows at
 once, and so does every one opened after (`kawa-glass on`, `off` or `toggle` does the same from
 a terminal). Neovim is the exception: its ground is solid while it runs and its font 2 pixels
 bigger (that window's alone: Ctrl+0 brings it back should neovim ever be killed), and what you
@@ -8027,7 +8027,7 @@ programs, one layer at a time, from the files on the disk to the network.
 
 **Check yourself**
 
-1. A game is frozen behind the desktop and you want Steam to save to its cloud and end. What do you do? → *Super+U → system → asobi → close*
+1. A game is frozen behind the desktop and you want Steam to save to its cloud and end. What do you do? → *Super+U → play → close*
 2. What can the world reach of yours? → *the drop folder, and nothing else*
 3. Your lights go out when the screens do. Is something wrong? → *no: `kawa-rgb` puts them out with the screens and brings them back with them*
 
@@ -12774,7 +12774,7 @@ The season is in `~/.config/fedokawaii/upkeep.conf`: `EVERY` (days between updat
 The file is written the first time you change the season; until then the defaults hold:
 
 ```ini
-# ~/.config/fedokawaii/upkeep.conf — the update season (fedokawaii remind; Super+U → reminders)
+# ~/.config/fedokawaii/upkeep.conf — the update season (fedokawaii remind)
 EVERY=90     # days between updates: a reminder once they have passed (7–365)
 WAIT=60       # days a new Fedora release settles before the move to it is offered (0–180)
 REMIND=yes   # yes | no
@@ -12851,7 +12851,7 @@ There is one clone of it on the machine, `~/dojo/fedokawaii` — the same folder
 calls the working copy — and you never delete it or clone again:
 
 ```text
-Super+U → update fedokawaii        (or: fedokawaii pull)
+Super+Shift+U → update fedokawaii      (or: fedokawaii pull)
 ```
 
 | Step | What happens |
@@ -12870,7 +12870,7 @@ one, and an old `FEDOKAWAII_GITHUB_TOKEN` line in `secrets.sh` is dropped.
 clone (`sudo bash fedokawaii.sh update`). At its end, instead of being deleted, the clone is
 **moved** to `~/dojo/fedokawaii` (its address set to the public one; an older
 working copy there is packed into `~/.local/state/fedokawaii/` first if it held anything of
-yours). From then on: **Super+U → update fedokawaii**. A working copy made by `fedokawaii copy`
+yours). From then on: **Super+Shift+U → update fedokawaii**. A working copy made by `fedokawaii copy`
 is turned into the clone by the first pull the same way.
 
 | Problem | What to do |
@@ -12930,7 +12930,7 @@ copy of wlroots 0.20 (§36.2), and that copy needs `libinput.so.10`:
 | a library only dwl or the helpers load | lets it through; they are rebuilt from source right after |
 | the removal of a package the desktop is built from (greetd, foot…) | stops it; one a new package *replaces* is no removal |
 
-Stopped, update fedokawaii first (Super+U → update fedokawaii: a toolkit that moves dwl to a
+Stopped, update fedokawaii first (Super+Shift+U → update fedokawaii: a toolkit that moves dwl to a
 newer wlroots), or leave the package out for now: `sudo dnf upgrade --exclude=libinput`.
 No package is held back for good (no `dnf versionlock`): holding one back would hold back
 everything that needs its new version, security fixes too.
@@ -12948,7 +12948,7 @@ everything that needs its new version, security fixes too.
 5. a new foot: its own config check;
 6. verify; the outcome in `fedokawaii status` and the health report (PKG-21, DWL-20).
 
-Anything it could not put right is named in the notice: Super+U → repair runs the same fixes,
+Anything it could not put right is named in the notice: `fedokawaii repair` runs the same fixes,
 and the snapshot taken before the transaction is the way back (§37.5). And if the desktop still
 cannot start, the login never shows a black screen: the rescue screen says so and what to type.
 
@@ -13105,7 +13105,7 @@ snapshots:
 | `root` | `/` — the system, `/etc`, `/usr`, `/var` | `/.snapshots/` |
 | `home` | `/home` (only when it is its own Btrfs subvolume, as the installer makes it) — **except** `~/downloads` | `/home/.snapshots/` |
 
-**Try this.** List the snapshots of `/`: **Super+U → snapshots**, or in a terminal
+**Try this.** List the snapshots of `/`: **Super+U → undo last update**, or in a terminal
 `fedokawaii snapshots` (it asks for your password, since it reads the snapshots as root, so
 the list is there from the boot menu's snapshots too):
 
@@ -13200,7 +13200,7 @@ c..... /usr/lib/sysimage/rpm/rpmdb.sqlite
 | one system file as it was | `sudo snapper -c root undochange 41..42 /etc/some.conf` |
 | one of your files as it was | copy it out of the snapshot: `sudo ls /home/.snapshots/57/snapshot/$USER/` to find it, then `sudo cp -a /home/.snapshots/57/snapshot/$USER/notes/letter.odt ~/notes/` (`-a` keeps you as its owner) |
 | a file deleted by mistake | the same, from the newest hourly snapshot that still has it |
-| the whole system back to an earlier state | **Super+U → snapshots**, its number, `yes`, restart — or `sudo kawa-snap restore 41`. The snapshot itself becomes the system (§37.5); the one it replaces is kept, and `restore old` brings it back |
+| the whole system back to an earlier state | **Super+U → undo last update**, its number, `yes`, restart — or `sudo kawa-snap restore 41`. The snapshot itself becomes the system (§37.5); the one it replaces is kept, and `restore old` brings it back |
 | only the files changed since then | `sudo snapper -c root undochange 41..0` — every file changed since 41 goes back, in the running system |
 
 A whole-system restore swaps the snapshot in whole, so nothing of the bad state is left, and
@@ -13359,7 +13359,7 @@ was taken — *before update 2026-10-15*, *dnf install htop*.
 |---|---|---|
 | 1 | restart; hold **Shift** (or press **Esc**) as the machine starts, if the menu is hidden | the boot menu |
 | 2 | **snapshots: the system as it was** → the line from before the change → a kernel line | the system starts as it was then, on a writable layer in memory over the snapshot: the login, the desktop and every program work as they did, and nothing done there is kept — a notice says so (*史 a snapshot*). Pick the kernel the snapshot had; a newer one may lack its drivers there |
-| 3 | log in; **Super+U → snapshots** (or on a text console, **Ctrl+Alt+F3**: `sudo kawa-snap list`) | the list; the one you started says *running now* |
+| 3 | log in; **Super+U → undo last update** (or on a text console, **Ctrl+Alt+F3**: `sudo kawa-snap list`) | the list; the one you started says *running now* |
 | 4 | its number, then `yes` (or `sudo kawa-snap restore 41`) | a writable copy of it takes the system's place from the next start; the kernels in `/boot` are made to match |
 | 5 | restart (`y`), then `fedokawaii verify` | the system as it was before the change, writable again |
 
@@ -13787,7 +13787,7 @@ Once a season, with the update (§36.2):
 |---|---|
 | update everything | **Super+U** → update (or `update` in a terminal) — it ends with `verify` (§36.2) |
 | check the result | the status in the same menu: every check passed, nothing listed to look at |
-| once a year | **Super+U** → upgrade, once the menu offers the next Fedora (§36.5) |
+| once a year | `fedokawaii upgrade`, once it offers the next Fedora (§36.5) |
 | drop unneeded dependencies | nothing to do: the update does it (`dnf repoquery --unneeded` shows what is left) |
 | look at the space | `sudo btrfs filesystem usage /`, then `gdu ~` for what grew |
 | sort the downloads | move keepers out of `~/downloads`, delete the rest; same for `~/captures` |
@@ -15479,7 +15479,7 @@ A whole change, start to finish — a wider gap between windows:
    commit (`dwl: gaps 12 px, wider for the 1440p screen`), **P** to push.
 
 **The copy and GitHub.** The project lives on GitHub as the public repository
-`MoeDia/fedokawaii`, and the working copy is a clone of it: `fedokawaii pull` (Super+U →
+`MoeDia/fedokawaii`, and the working copy is a clone of it: `fedokawaii pull` (Super+Shift+U →
 *update fedokawaii*, §36.3) makes it the first time and keeps it current, with no sign-in and
 no token. The clone's `fedokawaii.conf` is GitHub's version. Apply merges your saved settings
 into it (§35.1): a setting you changed through *settings* stays, unless GitHub's file changes
