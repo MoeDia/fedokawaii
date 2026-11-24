@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 12:50): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 30 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 32 settled in the last hour, 23.8/h over 6 h: finished Wed 25 Nov 16:00.
+ROWS LEFT (Tue 24 Nov 12:55): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 30 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 32 settled in the last hour, 23.8/h over 6 h: finished Wed 25 Nov 16:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -210,6 +210,7 @@ budget: lane A 11:21 meter not readable; O88 step 1: two audit rows closed with 
 budget: lane A, meter not readable; 11:33 sitting: O88 five more figures (95900f64); O95 order noted, no O block closed yet (x01 audit rows still open)
 budget: lane A 11:39 meter not readable; O88: ten more figures re-made (df5c3dda visidata lazygit-stage yazi-drives share filechooser; 4f455ea2 wallpaper-picker), audit rows carry the commits; left app-brave app-bluetui app-torrents app-wiremix nvim-lsp drives; O95: plays are in /dev/shm only, to be put in tools/ next
 budget: lane C 12:05 opus, sitting from 11:11, meter not readable, six fresh opus reviewers for lp4 (S20.12; about 0.27M tokens each, two done): O94 done (c67ea6f5, f56da1de: palette-shots on the theme's own tokens, its test plants seven strays, 22/0; every area, the bar and btop's ramp 0 px outside; S115.7b S201.2 S203.2c S207.2a re-quoted), O93 done (S79.0 open on vi), O91 done (img/n04-off-switch.png shot again from 270ea521 and 5989e96d, the cursor on night light in all four: 2.80 to 6.48 light, 3.98 to 7.90 dark, measured on the pair; n15's fringes line is in ready.md), O80.3/O84: lp4's first two tracks ship (days 59-79, f56da1de), 24 of n03's rows judged with them; O92: lane A's (vi), lane C takes the login after lp4 if A says so; O90.2 not touched this sitting
+budget: lane A, meter not readable; O88: figures wiremix torrents nvim-lsp drives bluetui re-made and committed, 5 audit rows closed; left app-brave, s57h, the seven shot-set rows. O85 answered earlier (cf09afb1).
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -218,7 +219,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 12:50 Dubai
+# Round 29 pulse, Tue 24 Nov 12:55 Dubai
 
 Plan: 177 done, 2 now, 1 running, 32 todo, 6 wait
 
