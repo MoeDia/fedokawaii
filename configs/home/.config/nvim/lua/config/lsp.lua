@@ -60,6 +60,11 @@ vim.lsp.config("taplo", {
 vim.diagnostic.config({
   virtual_text = { prefix = "■", spacing = 2, source = "if_many" },
   float = { border = "single", source = "if_many" },
+  -- the margin carries the same square, in the severity's colour, not nvim's letters E W I H
+  signs = { text = {
+    [vim.diagnostic.severity.ERROR] = "■", [vim.diagnostic.severity.WARN] = "■",
+    [vim.diagnostic.severity.INFO] = "■", [vim.diagnostic.severity.HINT] = "■",
+  } },
   severity_sort = true,
 })
 
