@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 07:35): 34 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 s140 i05c lp3 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 03:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
+ROWS LEFT (Tue 24 Nov 07:40): 34 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 25 (s145 vk s134 s149 s151 s140 i05c lp3 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 04:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
 
 # Built, for your look (Tue 24 Nov 06:57; O77: nothing waits on it, your no reopens it)
 
@@ -177,7 +177,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 07:35 Dubai
+# Round 29 pulse, Tue 24 Nov 07:40 Dubai
 
 Plan: 170 done, 2 now, 2 running, 30 todo, 3 wait
 
@@ -385,6 +385,7 @@ Plan: 170 done, 2 now, 2 running, 30 todo, 3 wait
 ## Last commits
 
 ```
+121d06ca Tue 07:35 r29 C: lp2: nine lessons true to today's desktop: the power menu's four rows and the log out chord, the bar as a window (boxes, arrow, what runs), the lock's box and squares, quiet, three desks; design-system's cursor line says which menu; test_lessons 74/0, course 5/0, wording 8/0, lesson_page 37/0, review 31/0; pages shot both themes; lp3 now
 fd158910 Tue 07:33 r29 A: O81.1-2: lock figure from the real lock at 1:1 halved with BOX (lock-tanuki-proof both moods; all four edges and corners); Guide §35 true to the five tabs (fifteen entries out); launcher/system figures; test_learn run
 7220f378 Tue 07:25 r29 C: lp1: plan (built, for his look; lp2 now), audit sb04b sb04d sb04e sb04f dmon2a4 fixed, nitpicks S18.1 S25.1 closed, S20.1 S21.1b S21.1c open with the fail named; known-messages: the NGUID line's source line read in v7.3.3; test_menu 743/0
 f7d60622 Tue 07:23 r29 C: lp1: the lesson page draws standard 2 whole: the step picture a sixel (Picture: whole-pixel edges, 2 px strokes, words at the cells' pitch, centred to the pixel, inks text/muted/faint/accent_text, marked words text_on_select ≥ 7:1), Space a step on, Backspace back, never by itself; s gives hint, hint, answer (and the quizzes' answers); next, section icons, bash/lua/c/html/css/js/sql in bat's colours, output muted; 19 lesson pictures' words off box edges and lines (176 checked); O78 test_carry skip; test_lesson_page 37/0, test_learn 272/0, lessons 74/0, course 5/0, wording 8/0, review 31/0, launcher 285/0, system 34/0; built, for his look
@@ -399,7 +400,6 @@ bcd460b8 Tue 06:45 r29 A: O75.2-3: desktop-dark/light, bar, menus, lock figures 
 f73c23f8 Tue 06:02 r29 A: plan: x01 note, desktop/bar/osd figures done
 6d0e73c8 Tue 06:00 r29 A: figures: desktop-dark/light, bar and osd re-made from today's desktop (kit plays: fetch and ls in a foot; a notice, a critical one and the volume level); test_learn not run
 e24f3c71 Tue 05:53 r29 A: figures: menus re-made from today's desktop (cut() keeps a panel's right border at the screen edge)
-4e6bff43 Tue 05:43 r29 A: plan: x01 note, launcher and system figures done
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
