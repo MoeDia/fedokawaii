@@ -152,7 +152,8 @@ case_ "the course as it ships: every day's lessons as text in time; a term fence
 out=$(KAWA_LEARN=$REPO/docs/lessons kawa-learn --place 2>&1); eq "$?" 0 "$out"
 for id in $(grep -v '^#' "$REPO/docs/lessons/days.tsv" | cut -f2,3 | tr '\t' '\n' | grep -vx -- -); do
   out=$(KAWA_LEARN=$REPO/docs/lessons timeout 10 kawa-learn --text "$id" --cols 60 </dev/null 2>&1); rc=$?
-  [[ $rc == 0 && $out != *'```'* ]] || { _no "$id: exit $rc: ${out:0:200}"; continue; }
+  # (a fence raw is a line that starts with one; a command may hold the three backticks: day 117's sed)
+  { [[ $rc == 0 ]] && ! grep -qE '^[[:space:]│·]*```' <<<"$out"; } || { _no "$id: exit $rc: ${out:0:200}"; continue; }
   [[ $(awk 'length > 60' <<<"$out") == "" ]] || _no "$id: a line over 60 columns"
 done
 out=$(KAWA_LEARN=$REPO/docs/lessons kawa-learn --text bash-first-script --cols 60 </dev/null 2>&1)

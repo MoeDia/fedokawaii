@@ -56,7 +56,14 @@ You write the type yourself when you want another one, after a colon: let level:
 a whole number in one byte: 0 to 255, never negative
 ```
 
-Python let a name hold anything, and found mixed-up types while running. rustc refuses 2 + 1.5 before the program exists: an i32 and an f64 do not add. Write 2.0 + 1.5.
+In Python one name can hold 3, then "three". A mix-up such as "three" + 1 shows only when that line runs. rustc checks the types of every line first, as gcc does, and a mix-up builds no program. It even refuses 2 + 1.5: an i32 and an f64 do not add. Write 2.0 + 1.5.
+
+```term dynamic typing
+types are looked at as each line runs, as in Python: a name may hold a number, then text
+```
+```term static typing
+every name's type is settled before the program runs, as in C and Rust: the compiler checks each use
+```
 
 ## exercise
 Warm-up: Predict first. Can you change a name made with plain let? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/rs and press [[Enter]]. Type nvim warm.rs and press [[Enter]]. Type ggdG to empty the file, then press i. Type these lines:
@@ -73,13 +80,15 @@ Press [[Esc]], type :wq and press [[Enter]]. Type rustc warm.rs and press [[Ente
 
 Real: Type nvim vars.rs and press [[Enter]], then i. In main make a mutable lives at 3 and a name "Dia". Subtract 1 from lives. Print Dia has 2 lives with two holes. Then make level a u8 of 7 and print level 7. Save: [[Esc]], :wq, [[Enter]]. Type rustc vars.rs && ./vars and press [[Enter]]. You see both lines.
 
-Stretch: Lives never go below zero, so lives: u8 seems right. In warm.rs, make it let mut lives: u8 = 0; and keep lives = lives - 1. Predict: does rustc build it? If so, what does ./warm print? Try it. Then explain the message.
+Stretch: Lives never go below zero, so lives: u8 seems right. In warm.rs, make it let mut lives: u8 = 0; and keep lives = lives - 1. Predict: does rustc build it, and what does ./warm print? Try it. Then explain it back: type nvim ~/notes/explain-rust-variables.md and press [[Enter]], then i. In your own words: what differs between Python's types and Rust's? Save, then read the second hint.
 
 ```hint
 rustc did build it: 0 and 1 are both fine u8 values. The trouble only exists once the program runs.
 ```
 ```hint
 0 - 1 has no u8 answer. The program stops: attempt to subtract with overflow, exit code 101. rustc without -O builds in this check: loud, not a quiet 255.
+
+Your words should say: Python is dynamic, Rust static; a Python name may change its type, a Rust name never; a mix-up shows as Python runs the line, in Rust before there is a program; rustc still works most types out by itself.
 ```
 
 ## check
@@ -105,7 +114,7 @@ fn main() {
 ```
 
 ## behind
-A type tells rustc how many bytes a value takes, and what each byte means. So every type has its width, decided before the program runs.
+A type tells rustc how many bytes a value takes, and what each byte means. So every type here has its width, settled before the program runs. Python keeps the type beside each value in RAM instead, and looks at it on every +.
 
 ```picture
 <svg viewBox="0 0 520 152" role="img" aria-label="memory as byte cells: a u8 takes one cell, an i32 four, an f64 eight">
@@ -115,7 +124,7 @@ A type tells rustc how many bytes a value takes, and what each byte means. So ev
 </svg>
 ```
 
-Every error rustc gives has a code, such as E0384. Ask rustc to explain one, with an example and the fix:
+Most errors rustc gives have a code, such as E0384. Ask rustc to explain one, with an example and the fix:
 
 ```peek
 rustc --explain E0384 | head -n 20
@@ -140,6 +149,8 @@ a: No: a u8 holds 0 to 255
 Next: ownership, the one idea Rust adds to all you know.
 
 ## checked
-- The Rust Book ch. 3.1 Variables and Mutability, 1.99: https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html
-- The Rust Book ch. 3.2 Data Types, 1.99: https://doc.rust-lang.org/book/ch03-02-data-types.html
-- rustc --explain E0384, 1.99.1: https://doc.rust-lang.org/error_codes/E0384.html
+- The Rust Book ch. 3.1 Variables and Mutability, 1.99: https://doc.rust-lang.org/1.99.1/book/ch03-01-variables-and-mutability.html
+- Python docs, The Python Tutorial (dynamic typing), 3.15: https://docs.python.org/3.15/tutorial/index.html
+- Python docs, Data model (objects and their types), 3.15: https://docs.python.org/3.15/reference/datamodel.html
+- The Rust Book ch. 3.2 Data Types, 1.99: https://doc.rust-lang.org/1.99.1/book/ch03-02-data-types.html
+- rustc --explain E0384, 1.99.1: https://doc.rust-lang.org/1.99.1/error_codes/E0384.html

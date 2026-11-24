@@ -67,6 +67,12 @@ lending a value with &: the borrower may look at it, the owner keeps it
 
 When the owner's scope ends, at its closing }, Rust frees the value. Nobody runs behind you to clean up. The compiler checks every move before the program ever runs.
 
+It checks every borrow too. A borrow has a lifetime, and may not outlive its owner.
+
+```term lifetime
+the part of a program where a borrow is used; its owner must still be there for all of it
+```
+
 Small numbers such as i32 are copied, not moved. Copying four bytes costs almost nothing.
 
 ```term clone
@@ -84,11 +90,11 @@ fn main() {
 }
 ```
 
-Then check. Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/rs and press [[Enter]]. Type nvim warm.rs and press [[Enter]]. Press i, type the lines, press [[Esc]], type :wq and press [[Enter]]. Type rustc warm.rs and press [[Enter]]. You see error[E0382]: borrow of moved value: `a`. Under it, three marked lines. Line 2: a is a String, which cannot be copied. Line 3: value moved here. Line 4: value borrowed here after move. A warning about b follows; ignore it.
+Then check. Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/rs and press [[Enter]]. Type nvim warm.rs and press [[Enter]]. Type ggdG to empty the file, then press i. Type the lines, press [[Esc]], type :wq and press [[Enter]]. Type rustc warm.rs and press [[Enter]]. You see error[E0382]: borrow of moved value: `a`. Under it, three marked lines. Line 2: a is a String, which cannot be copied. Line 3: value moved here. Line 4: value borrowed here after move. A warning about b follows; ignore it.
 
-Real: In ~/dojo/rs, type nvim own.rs and press [[Enter]], then press i. Write a function shout(s: &String) that prints s.to_uppercase(). In main, let word be String::from("ember"). Call shout(&word). Then let other be word.clone(). Print other and word on one line, a space between. Save: press [[Esc]], type :wq and press [[Enter]]. Type rustc own.rs && ./own and press [[Enter]]. You see EMBER, then ember ember.
+Real: In ~/dojo/rs, type nvim own.rs and press [[Enter]], then press i. Write a function shout(s: &String) that prints s.to_uppercase(). In main, let word be String::from("ember"). Call shout(&word). Then let other be word.clone(). Print other and word on one line, a space between. Save: press [[Esc]], type :wq and press [[Enter]]. Type rustc own.rs && ./own and press [[Enter]]. You see `EMBER`, then ember ember.
 
-Stretch: Find the bug. This program will not compile. Add two & signs, and nothing else, so it prints 5, then ember. Here -> usize means letters gives back a count, and s.len() counts the bytes in s.
+Stretch: Find the bug. Add two & signs, and nothing else, so it prints 5, then ember. -> usize means letters gives back a count; s.len() counts the bytes in s.
 
 ```rust
 fn letters(s: String) -> usize {
@@ -106,13 +112,24 @@ fn main() {
 Rust's type for counts and sizes: a whole number, never negative
 ```
 
-Then choose: letters(word.clone()) also compiles. Which fix is better here, and why?
+Then choose: letters(word.clone()) also compiles. Which fix is better here, and why? Last, predict: does this build? let r; makes a name that gets its value later.
+
+```rust
+fn main() {
+    let r;
+    {
+        let s = String::from("ember");
+        r = &s;
+    }
+    println!("{r}");
+}
+```
 
 ```hint
-letters only needs to look at word. How did show look at book in the example?
+letters only needs to look at word. How did show look at book in the example? And who owns the ember that r borrows, until where?
 ```
 ```hint
-In the example, & appears twice: in show's fn line and in the call show(&book). letters needs the same two places.
+In the example, & appears twice: in show's fn line and in the call show(&book). letters needs the same two places. & is better: clone copies all the letters, only to count them. The last one does not build: s does not live long enough. Its scope ends at the inner }, and r would look at freed memory.
 ```
 
 ## check
@@ -170,7 +187,7 @@ A move copies only the three numbers. The letters stay where they are. Rust then
 Ask rustc how big those three numbers are, in bytes:
 
 ```peek
-echo 'fn main() { println!("{}", std::mem::size_of::<String>()); }' > size.rs && rustc size.rs && ./size
+cd ~/dojo/rs && echo 'fn main() { println!("{}", std::mem::size_of::<String>()); }' > size.rs && rustc size.rs && ./size
 ```
 
 It prints 24: three numbers of 8 bytes each.
@@ -178,6 +195,7 @@ It prints 24: three numbers of 8 bytes each.
 ## mistakes
 - Using a name after it moved: give a borrow, &word, instead, or clone on purpose.
 - Writing & in the call but not in the function's line, or the other way round: both need it.
+- Keeping a borrow after its owner's closing }: rustc says the owner does not live long enough.
 - Cloning everything to quiet the compiler: each clone copies all the letters.
 
 ## quiz
@@ -194,6 +212,7 @@ a: Yes: an i32 is copied, not moved
 Next: errors in Rust, and how Result makes you handle a missing file.
 
 ## checked
-- The Rust Book ch. 4.1 What Is Ownership, 1.99: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
-- The Rust Book ch. 4.2 References and Borrowing, 1.99: https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html
-- rustc --explain E0382, 1.99.1: https://doc.rust-lang.org/error_codes/E0382.html
+- The Rust Book ch. 4.1 What Is Ownership, 1.99: https://doc.rust-lang.org/1.99.1/book/ch04-01-what-is-ownership.html
+- The Rust Book ch. 4.2 References and Borrowing, 1.99: https://doc.rust-lang.org/1.99.1/book/ch04-02-references-and-borrowing.html
+- The Rust Book ch. 10.3 Validating References with Lifetimes, 1.99: https://doc.rust-lang.org/1.99.1/book/ch10-03-lifetime-syntax.html
+- rustc --explain E0382, 1.99.1: https://doc.rust-lang.org/1.99.1/error_codes/E0382.html

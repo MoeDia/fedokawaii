@@ -83,13 +83,13 @@ Warm-up: Predict first. There is no words.txt in ~/dojo/rs yet. What will both l
 
 Real: Type printf 'red blue red green blue red\n' > words.txt and press [[Enter]]. Type ./total and press [[Enter]]: now the first line says words.txt: 6 words. Type nvim count.rs and press [[Enter]], then i. Write fn count(path: &str) -> Vec<(String, usize)>. First the let text = match from the idea. Then a mut counts, empty. For each word, the find and its match from the idea. Last line: counts, without ;. In main, for p in count("words.txt"), print p.0 and p.1 as red 3. Then print count("none.txt").len(). Save, then type rustc count.rs && ./count and press [[Enter]]. You see red 3, blue 2, green 1, then 0.
 
-Stretch: Predict first. Type nvim words.txt and press [[Enter]]. Type ggdG, press i, type Red red, press [[Esc]], type :wq and press [[Enter]]. How many pairs does ./count print now? Type ./count and press [[Enter]]. Then make count treat Red and red as one word.
+Stretch: Predict first. Type nvim words.txt and press [[Enter]]. Type ggdG, press i, type Red red, press [[Esc]], type :wq and press [[Enter]]. How many pairs does ./count print now? Type ./count and press [[Enter]]. Then make count treat Red and red as one word, and run it: red 2. At the end, make words.txt again: type the printf line of the Real and press [[Enter]].
 
 ```hint
 To a computer, R and r are different letters. Make every word small before you compare it.
 ```
 ```hint
-word.to_lowercase() gives a new String. Make a new word from it with let, before the find. That word already owns its letters.
+word.to_lowercase() gives a new String. The line before the find: let word = word.to_lowercase(); The new word hides the old one.
 ```
 
 ## check
@@ -148,7 +148,7 @@ Each word is one walk along the Vec: found, it adds 1; not found, it adds a pair
 Rust's HashMap finds a word without the walk. But it does not keep the order, and the order may change from run to run. The peek runs it three times:
 
 ```peek
-echo 'fn main() { let mut m = std::collections::HashMap::new(); for w in ["red", "blue", "green"] { m.insert(w, 1); } println!("{:?}", m.keys()); }' > order.rs && rustc order.rs && ./order && ./order && ./order
+cd ~/dojo/rs && echo 'fn main() { let mut m = std::collections::HashMap::new(); for w in ["red", "blue", "green"] { m.insert(w, 1); } println!("{:?}", m.keys()); }' > order.rs && rustc order.rs && ./order && ./order && ./order
 ```
 
 ## mistakes
@@ -170,7 +170,7 @@ a: The first value of the pair: its word
 Next: a first terminal app in Rust, with ratatui.
 
 ## checked
-- std::fs::read_to_string, 1.99.1: https://doc.rust-lang.org/std/fs/fn.read_to_string.html
-- The Rust Book ch. 8.1 Storing Lists of Values with Vectors, 1.99: https://doc.rust-lang.org/book/ch08-01-vectors.html
-- The Rust Book ch. 13.1 Closures, 1.99: https://doc.rust-lang.org/book/ch13-01-closures.html
-- std::collections::HashMap, 1.99.1: https://doc.rust-lang.org/std/collections/struct.HashMap.html
+- std::fs::read_to_string, 1.99.1: https://doc.rust-lang.org/1.99.1/std/fs/fn.read_to_string.html
+- The Rust Book ch. 8.1 Storing Lists of Values with Vectors, 1.99: https://doc.rust-lang.org/1.99.1/book/ch08-01-vectors.html
+- The Rust Book ch. 13.1 Closures, 1.99: https://doc.rust-lang.org/1.99.1/book/ch13-01-closures.html
+- std::collections::HashMap, 1.99.1: https://doc.rust-lang.org/1.99.1/std/collections/struct.HashMap.html

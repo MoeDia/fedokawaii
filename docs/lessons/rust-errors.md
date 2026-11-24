@@ -53,22 +53,22 @@ rustc checks that the arms cover every case. Python let you forget the except. H
 
 ["42", "ten"] is a fixed list of two texts. The for line runs once for each, as in Python.
 
-A function names what it gives back after ->. Its last line, without a ;, is the value it gives: the one place day 110's ; is left out. fn half(text: &str) -> Option<i32> gives back Some number or None.
+A function names what it gives back after ->. Its last line, without a ;, is the value it gives: day 110's ; is left out there. fn half(text: &str) -> Option<i32> gives back Some number or None.
 
-if gives a value as well: if n > 0 { 1 } else { 2 } is 1 or 2. And % is what is left over, as in C: 7 % 2 is 1.
+if gives a value as well: if n > 0 { 1 } else { 2 } is 1 or 2. And % is what is left over, as in Python: 7 % 2 is 1.
 
 ## exercise
-Warm-up: Predict first. What does rustc do with a match that has no Err arm? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/rs and press [[Enter]]. Type nvim try.rs and press [[Enter]], then i. Type the example, but leave out the Err line. Press [[Esc]], type :wq and press [[Enter]]. Type rustc try.rs and press [[Enter]]. You see error[E0004]: non-exhaustive patterns: `Err(_)` not covered. Further down, help: suggests Err(_) => todo!(), a stand-in that panics. Write the real Err line instead, then type rustc try.rs && ./try and press [[Enter]]: the two lines of the example.
+Warm-up: Predict first. What does rustc do with a match that has no Err arm? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/rs and press [[Enter]]. Type nvim try.rs and press [[Enter]], then i. Type the example, but leave out the Err line. Press [[Esc]], type :wq and press [[Enter]]. Type rustc try.rs and press [[Enter]]. You see error[E0004]: non-exhaustive patterns: `Err(_)` not covered. Further down, help: suggests Err(_) => todo!(), a stand-in that stops the program. Open try.rs again and write the real Err line. Save. Type rustc try.rs && ./try and press [[Enter]]: the two lines of the example.
 
 Real: Type nvim err.rs and press [[Enter]], then i. Write fn half(text: &str) -> Option<i32>. Inside, match text.parse::<i32>(). The Ok(n) arm gives Some(n / 2), the Err(_) arm gives None. In main, for each of "10" and "ten", match half(t). Print half is 5 for Some(h), using h, and none for None. Save: [[Esc]], :wq, [[Enter]]. Type rustc err.rs && ./err and press [[Enter]]. You see half is 5, then none.
 
-Stretch: Predict first: what does half("7") give? Add "7" to main's list, build and run. Then change half so an odd number gives None too. Type nvim err.rs and press [[Enter]] to edit it.
+Stretch: Predict first: what does half("7") give? Type nvim err.rs and press [[Enter]], and add "7" to main's list. Build and run. Then change half so an odd number gives None too. Build and run. At the end take "7" out of the list again.
 
 ```hint
 What did C give for 7 / 2 between two ints? And how can the Ok arm tell an odd n from an even one?
 ```
 ```hint
-Some(3): / between whole numbers drops the rest. An even n leaves n % 2 == 0. Let the Ok arm choose between Some and None with an if.
+Some(3): / between whole numbers drops the rest. An even n leaves n % 2 == 0. Let the Ok arm choose: Ok(n) => if n % 2 == 0 { Some(n / 2) } else { None },
 ```
 
 ## check
@@ -122,7 +122,7 @@ Rust stopping the program on purpose, with a message and exit code 101
 ```
 
 ```peek
-echo 'fn main() { let n: i32 = "ten".parse().unwrap(); println!("{n}"); }' > boom.rs && rustc boom.rs && ./boom; echo "exit $?"
+cd ~/dojo/rs && echo 'fn main() { let n: i32 = "ten".parse().unwrap(); println!("{n}"); }' > boom.rs && rustc boom.rs && ./boom; echo "exit $?"
 ```
 
 It names the line, and why: InvalidDigit.
@@ -146,6 +146,6 @@ a: It panics: the program stops with exit code 101
 Next: day 47's word counter, rebuilt in Rust.
 
 ## checked
-- The Rust Book ch. 6.1 Defining an Enum, 1.99: https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html
-- The Rust Book ch. 9.2 Recoverable Errors with Result, 1.99: https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html
-- rustc --explain E0004, 1.99.1: https://doc.rust-lang.org/error_codes/E0004.html
+- The Rust Book ch. 6.1 Defining an Enum, 1.99: https://doc.rust-lang.org/1.99.1/book/ch06-01-defining-an-enum.html
+- The Rust Book ch. 9.2 Recoverable Errors with Result, 1.99: https://doc.rust-lang.org/1.99.1/book/ch09-02-recoverable-errors-with-result.html
+- rustc --explain E0004, 1.99.1: https://doc.rust-lang.org/1.99.1/error_codes/E0004.html

@@ -12,7 +12,7 @@ software: rust 1.99
 q: In C, which function does every program start in?
 a: main
 q: What does gcc turn hello.c into?
-a: An executable of machine code, run as ./hello
+a: A program of machine code
 ```
 
 ## example
@@ -20,7 +20,7 @@ Day 96's first C program, now in Rust:
 
 ```rust
 fn main() {
-    let day = 99;
+    let day = 110;
     println!("Day {day}: hello from Rust");
     println!("2 plus 3 is {}", 2 + 3);
 }
@@ -29,7 +29,7 @@ fn main() {
 Built with rustc and run, it prints:
 
 ```output
-Day 99: hello from Rust
+Day 110: hello from Rust
 2 plus 3 is 5
 ```
 
@@ -109,15 +109,15 @@ rustc reads your text once and writes machine code. Then it is out of the way: .
 Your program holds far more than your few lines. Rust's standard library brings println!, and it arrives with debug notes: which byte came from which line. Compare the sizes, then build once without the notes:
 
 ```peek
-wc -c hello.rs hello && rustc -C strip=debuginfo -o small hello.rs && wc -c small
+cd ~/dojo/rs && wc -c hello.rs hello && rustc -C strip=debuginfo -o small hello.rs && wc -c small
 ```
 
 Tens of bytes of text, millions of bytes of program. Without the notes, a few hundred thousand stay.
 
 ## mistakes
-- println("hi") without the !: rustc says it found no function println, and shows where the ! goes.
+- println("hi") without the !: rustc cannot find function println, and shows where the ! goes.
 - Running ./hello after an edit without rustc: the old program runs, as in C.
-- A line in main without its ; at the end: rustc points at the gap.
+- A line without its ; while another follows: rustc points at the gap.
 
 ## quiz
 ```quiz
@@ -133,6 +133,6 @@ a: rustc hello.rs again
 Next: variables in Rust, and why a value cannot change unless you say so.
 
 ## checked
-- The Rust Book ch. 1.2 Hello, World!, 1.99: https://doc.rust-lang.org/book/ch01-02-hello-world.html
-- std::fmt, 1.99.1: https://doc.rust-lang.org/std/fmt/index.html
-- rustc -C strip, 1.99.1: https://doc.rust-lang.org/rustc/codegen-options/index.html#strip
+- The Rust Book ch. 1.2 Hello, World!, 1.99: https://doc.rust-lang.org/1.99.1/book/ch01-02-hello-world.html
+- std::fmt, 1.99.1: https://doc.rust-lang.org/1.99.1/std/fmt/index.html
+- rustc -C strip, 1.99.1: https://doc.rust-lang.org/1.99.1/rustc/codegen-options/index.html#strip
