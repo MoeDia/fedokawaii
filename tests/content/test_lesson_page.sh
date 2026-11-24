@@ -22,6 +22,35 @@ prev=0; for h in remember example idea exercise check 'behind the scenes' mistak
   n=$(grep -n "^## $h\$" <<<"$s" | head -1 | cut -d: -f1)
   [[ $n && $n -gt $prev ]] && { _ok; prev=$n; } || _no "## $h missing or out of order (line '${n:-none}')"
 done
+case_ "every lesson of the course and of wip: its page has each section in the order, none empty; the last layer its hints and answer"
+out=$(python3 -B -I - "$REPO" <<'P'
+import sys, os, re, importlib.machinery, importlib.util
+repo = sys.argv[1]
+sys.path.insert(0, repo + "/lib")
+ld = importlib.machinery.SourceFileLoader("kl", repo + "/bin/kawa-learn")
+spec = importlib.util.spec_from_loader("kl", ld); m = importlib.util.module_from_spec(spec); ld.exec_module(m)
+import lessons
+order = ["remember", "example", "idea", "exercise", "check", "behind the scenes", "mistakes", "quiz", "next"]
+n = bad = 0
+for d in ("docs/lessons", "docs/lessons/wip"):
+    for f in sorted(os.listdir(f"{repo}/{d}") if os.path.isdir(f"{repo}/{d}") else []):
+        if not f.endswith(".md"): continue
+        p = f"{repo}/{d}/{f}"; text = open(p, encoding="utf-8").read()
+        if "\nstandard: 2" not in text: continue
+        le = lessons.parse(text, p); n += 1
+        want = [h for h in order if h != "remember" or le["remember"]]
+        parts = re.split(r"(?m)^## (%s)$" % "|".join(order), m.page_text(le)); got = [h for h in parts[1::2] if h in order]
+        if got != want: bad += 1; print(f, got)
+        for h, b in zip(parts[1::2], parts[2::2]):
+            if not b.strip(): bad += 1; print(f, h, "empty")
+        full = m.page_text(le, m.layers(le))
+        if "## answer" not in full: bad += 1; print(f, "no answer in the last layer")
+        hints = [m.page_text(le, k) for k in range(m.layers(le) + 1)]
+        if m.layers(le) < 3 or len(set(hints)) != len(hints): bad += 1; print(f, "its layers are not two hints and the answer, each its own")
+print(n, "lessons", bad, "bad")
+P
+)
+[[ ${out##*$'\n'} =~ ^1[2-9][0-9]\ lessons\ 0\ bad$ ]] && _ok || _no "$out"
 case_ "the quiz questions are on the page, their answers are not"
 q=$(awk '/^## quiz/{p=1;next} /^## /{p=0} p' "$REPO/docs/lessons/bash-exit-codes.md" | grep '^q: ' | head -1)
 tail=$(awk '/^## quiz/{p=1;next} /^## /{p=0} p' <<<"$s" | grep -v '^$')
