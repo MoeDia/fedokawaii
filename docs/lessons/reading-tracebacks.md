@@ -104,7 +104,7 @@ python3 -c 'print(totl)' 2>&1 | tail -n 1
 
 ## mistakes
 - Reading from the top: the first line only says a traceback follows.
-- Fixing the line above the File line's number, not that line itself.
+- Looking at the wrong line: the File line gives the number, and the bug is on that line.
 - Running with a pipe and no 2>&1: the error skips the pipe and tail sees nothing.
 
 ## quiz
@@ -123,4 +123,4 @@ Next: return, so a function can answer with a value instead of printing it.
 ## checked
 - The Python Tutorial (Errors and Exceptions), 3.15: https://docs.python.org/3.15/tutorial/errors.html
 - The Python Standard Library (Built-in Exceptions), 3.15: https://docs.python.org/3.15/library/exceptions.html
-- Bash Reference Manual (Redirections), 5.3: https://www.gnu.org/software/bash/manual/html_node/Redirections.html
+- Bash Reference Manual (Redirections), 5.3: https://tiswww.case.edu/php/chet/bash/bashref.html#Redirections

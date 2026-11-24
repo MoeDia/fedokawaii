@@ -59,13 +59,13 @@ Warm-up: Predict first. You save a film in ~/downloads, then delete it with rm. 
 
 Real: Press [[Super+U]]: the system menu opens. Press n, the letter of undo last update: a window opens. Type your password and press [[Enter]]; nothing shows as you type. The list appears. Find the line that says fedokawaii baseline, and note its number. Find the newest line, at the bottom. Find a line that names a dnf command, and read its date. At "its number, or enter for none", press [[Enter]] with nothing typed. It says finished, and nothing has changed. Press any key: the window closes.
 
-Stretch: Choose and say why. An update at 10:00 broke the sound. At 10:30 you wrote a page in ~/notes. Which line do you pick, and is the page safe?
+Stretch: Choose and say why. An update at 10:00 broke the sound. At 10:30 you wrote a page in ~/notes. Which line do you pick, and is the page safe? Last, in your own words: what is a snapshot, and why is it not a backup? Write three sentences in the file ~/notes/snapshot.txt: use nvim as before.
 
 ```hint
 Look at the idea again: one place is in no snapshot, and one place undo never touches.
 ```
 ```hint
-The warm-up is no: ~/downloads is in no snapshot. In the stretch, pick before update with that day's date. The page is safe: undo last update leaves your home as it is.
+The warm-up is no: ~/downloads is in no snapshot. In the stretch, pick before update with that day's date. The page is safe: undo last update leaves your home as it is. Your own words should say: a snapshot is a copy at one moment; it shares the bytes, so it costs no room at first; it lives on the same disk; a dead disk takes it along.
 ```
 
 ## check

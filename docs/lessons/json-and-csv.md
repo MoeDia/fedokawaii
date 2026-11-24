@@ -51,13 +51,13 @@ Warm-up: Predict first. In the example, what type is the year after json.loads, 
 
 Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim books.csv and press [[Enter]], then i. Write three lines: title,year then Kokoro,1914 then Snow Country,1948. Press [[Esc]], type :wq and press [[Enter]]. Type nvim tojson.py and press [[Enter]], then i. Write import csv and import json. Then with open("books.csv", newline="") as f: and, indented, books = list(csv.DictReader(f)). Then, at the left edge, print(json.dumps(books)). Press [[Esc]], type :wq and press [[Enter]]. Type python3 tojson.py and press [[Enter]]. One line of JSON?
 
-Stretch: The years print in quotes: they are text. Change the DictReader line to list the books, then add a loop that sets book["year"] = int(book["year"]) for each book. Run again: do the quotes go?
+Stretch: The years print in quotes: they are text. Type cp tojson.py ints.py and press [[Enter]], then open ints.py in nvim. Under the books line, add a loop that sets book["year"] = int(book["year"]) for each book. Run python3 ints.py: do the quotes go? Last, in your own words: why is every csv cell text? Write three sentences in the file ~/notes/json-csv.txt: use nvim as before.
 
 ```hint
 json.loads gives back what dumps took: the number stays a number. csv has no types: all text.
 ```
 ```hint
-After json.loads the year is an int, 1914. After csv it is a str, '1914'. tojson.py prints [{"title": "Kokoro", "year": "1914"}, {"title": "Snow Country", "year": "1948"}]. The loop: for book in books: book["year"] = int(book["year"]), at one indent.
+After json.loads the year is an int, 1914. After csv it is a str, '1914'. tojson.py prints [{"title": "Kokoro", "year": "1914"}, {"title": "Snow Country", "year": "1948"}]. The loop, in ints.py: for book in books: book["year"] = int(book["year"]), at one indent. Your own words should say: other programs read text, not variables; a csv is a table, one row a line; it has no types, so every cell is text; int() makes a number.
 ```
 
 ## check

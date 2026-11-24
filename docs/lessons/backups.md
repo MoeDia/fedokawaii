@@ -100,7 +100,7 @@ a lock for data: without the key, the locked bytes read as noise
 Peek: two files with the same bytes get the same fingerprint.
 
 ```peek
-cd /tmp; echo Kokoro > a; cp a b; sha256sum a b; rm a b
+cd $(mktemp -d); echo Kokoro > a; cp a b; sha256sum a b
 ```
 
 ## mistakes

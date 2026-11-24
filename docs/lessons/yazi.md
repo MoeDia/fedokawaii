@@ -46,7 +46,7 @@ Move with j and k, go in with l, go out with h. Press a to make a file, or a fol
 ## exercise
 Warm-up: Predict first. You press y on a file, go into another folder and press p. Is the first file still in its place?
 
-Real: Press [[Super+E]]: yazi opens. Press j until you stand on dojo, then l to go in. Press a, type practice/ and press [[Enter]]. Press j to stand on it, then l. Press h, then h again to go home. Press . to put the hidden files away, and . again to bring them back. Stand on .bashrc and press y. Go back into dojo, then practice, and press p. Press r, type bashrc.txt and press [[Enter]]. Press d, then y to send it to the trash.
+Real: Press [[Super+E]]: yazi opens. Press j until you stand on dojo, then l to go in. Press a, type practice/ and press [[Enter]]. If the cursor is not on practice, press j or k until it is, then press l. Press h, then h again to go home. Press . to put the hidden files away, and . again to bring them back. Stand on .bashrc and press y. Go back into dojo, then practice, and press p. Press r, type bashrc.txt and press [[Enter]]. Press d, then y to send it to the trash.
 
 Stretch: Bring bashrc.txt back from the trash. Which keys do you press? Then press q.
 
@@ -97,7 +97,7 @@ a: g t
 ```
 
 ## next
-Next: snapshots, the system's way back, and the functions that move a job into one name.
+Next: snapshots, the system's way back.
 
 ## checked
 - yazi, 26.9: https://yazi-rs.github.io/docs/quick-start

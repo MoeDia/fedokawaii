@@ -50,13 +50,13 @@ Warm-up: Predict first. With the example's hello, what does hello("Aiko Ren") pr
 
 Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim repeat.py and press [[Enter]], then i. Define a function shout that takes two parameters, text and times. Its block is a for loop over range(times) that prints text. Press [[Enter]] twice, then [[Backspace]] until the cursor is at the left edge. Call shout("go", 3) and on the next line shout("stop", 1). Press [[Esc]], type :wq and press [[Enter]]. Type python3 repeat.py and press [[Enter]]. Four lines?
 
-Stretch: Two bugs, one at a time. Change the last call to shout("stop") and run it: go prints three times, then an error. Read its last line. Then make it shout(1, "stop"): the same kind of error, another message. Which one tells you the name of what is missing? Put the call back to shout("stop", 1).
+Stretch: Two bugs, one at a time. Change the last call to shout("stop") and run it: go prints three times, then an error. Read its last line. Then make it shout(1, "stop"): the same kind of error, another message. Which one tells you the name of what is missing? Put the call back to shout("stop", 1). Last, in your own words: parameter or argument, which is which? Write two sentences in the file ~/notes/arguments.txt: use nvim as before.
 
 ```hint
 Two parameters, two levels of indent: the loop inside the def, the print inside the loop.
 ```
 ```hint
-The warm-up is one line, hello Aiko Ren: one string, one argument. shout("stop") ends in TypeError: shout() missing 1 required positional argument: 'times'. shout(1, "stop") ends in TypeError: 'str' object cannot be interpreted as an integer. Only the first names what is missing: times.
+The warm-up is one line, hello Aiko Ren: one string, one argument. shout("stop") ends in TypeError: shout() missing 1 required positional argument: 'times'. shout(1, "stop") ends in TypeError: 'str' object cannot be interpreted as an integer. Only the first names what is missing: times. Your own words should say: a parameter is the name in def's brackets; an argument is the value in the call; they match by place; inside the block the parameter holds the argument.
 ```
 
 ## check

@@ -47,13 +47,13 @@ Warm-up: Predict first. What does len({"a", "b", "a"}) give? The second hint tel
 
 Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim unique.py and press [[Enter]], then i. Write the list: names = ["Kokoro", "Snow Country", "Kokoro"], [[Enter]]. Then unique = set(names), [[Enter]]. Then print(len(unique)), [[Enter]]. A set has no order, so sorted puts the names in order. Type for n in sorted(unique):, [[Enter]], and on the next line, indented, print(n). Press [[Esc]], type :wq and press [[Enter]]. Type python3 unique.py and press [[Enter]]. Three lines?
 
-Stretch: In the terminal, type python3 -c "p = (3, 4); p[0] = 9" and press [[Enter]]. Read the last line. Which word says why it failed?
+Stretch: In the terminal, type python3 -c "p = (3, 4); p[0] = 9" and press [[Enter]]. Read the last line. Which word says why it failed? Last, in your own words: when do you pick a list, a set or a tuple? Write three sentences in the file ~/notes/sets.txt: use nvim as before.
 
 ```hint
 Count each different value once: a and b, so two.
 ```
 ```hint
-len({"a", "b", "a"}) is 2. unique.py prints 2, then Kokoro, then Snow Country. The tuple line ends in TypeError: 'tuple' object does not support item assignment. Its word: tuple, it cannot be changed.
+len({"a", "b", "a"}) is 2. unique.py prints 2, then Kokoro, then Snow Country. The tuple line ends in TypeError: 'tuple' object does not support item assignment. Its word: tuple, it cannot be changed. Your own words should say: ask three questions, repeat, order, change; a set drops repeats and has no order; a tuple cannot change; a list does all three.
 ```
 
 ## check

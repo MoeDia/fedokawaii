@@ -51,15 +51,15 @@ Here cd is zoxide: cd notes jumps to the notes folder you use most, from anywher
 ## exercise
 Warm-up: Predict first. You visited ~/notes often and ~/dojo/notes once. You type cd notes from /tmp. Which folder do you land in?
 
-Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo and press [[Enter]]. Type cd /tmp and press [[Enter]]. Type cd dojo and press [[Enter]]: you are back. Type pwd and press [[Enter]] to see where. Type lt and press [[Enter]]: a tree of the folder. Type bat ~/.bashrc and press [[Enter]]: the file, with numbers.
+Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo and press [[Enter]]. Type cd /tmp and press [[Enter]]. Type cd dojo and press [[Enter]]: you are back. Type pwd and press [[Enter]] to see where. Type lt and press [[Enter]]: a tree of the folder. Type bat ~/.bashrc and press [[Enter]]: the file, with numbers. Press q to leave it.
 
-Stretch: Type cdi and press [[Enter]]. A list of every folder zoxide knows opens. Type two letters of one folder, press [[Enter]], and say where you landed. How is this different from [[Alt+C]]?
+Stretch: Type cdi and press [[Enter]]. A list of every folder zoxide knows opens. Type two letters of one folder, press [[Enter]], and say where you landed. How is this different from [[Alt+C]]? Last, in your own words: how does cd notes choose a folder? Write two or three sentences in the file ~/notes/zoxide.txt: use nvim as before.
 
 ```hint
 zoxide uses a score: the folder you visit most often and most recently wins.
 ```
 ```hint
-Warm-up: ~/notes, because its score is higher. In the stretch, cdi lists folders you have used before, anywhere. Alt+C lists only folders below the one you are in.
+Warm-up: ~/notes, because its score is higher. In the stretch, cdi lists folders you have used before, anywhere. Alt+C lists only folders below the one you are in. Your own words should say: zoxide counts your visits; the score falls with time; the word must be in the folder's name; the best score wins; a folder never visited is unknown.
 ```
 
 ## check

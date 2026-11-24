@@ -21,10 +21,10 @@ Super+Return     a terminal opens
 ss -tuln         the programs that listen, each with its address and port
 ```
 ```output
-Netid  State   Local Address:Port
-udp    UNCONN  0.0.0.0:6881
-tcp    LISTEN  127.0.0.1:9696
-tcp    LISTEN  0.0.0.0:6881
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+udp   UNCONN 0      0      0.0.0.0:7359       0.0.0.0:*
+tcp   LISTEN 0      4096   127.0.0.1:11434    0.0.0.0:*
+tcp   LISTEN 0      512    0.0.0.0:8096       0.0.0.0:*
 ```
 
 ## idea
@@ -42,15 +42,15 @@ Most doors here are shut. No door is open to the internet. Doors such as the tor
 ## exercise
 Warm-up: Predict first. A program listens on 127.0.0.1:9696. Can a phone on your home network reach it?
 
-Real: Press [[Super+Return]]: a terminal opens. Type ss -tuln and press [[Enter]]. Read the Local Address column. Find a line that starts with 127.0.0.1. Find a line that starts with 0.0.0.0. Which of the two can another machine reach, if the firewall lets it through?
+Real: Press [[Super+Return]]: a terminal opens. Type ss -tuln and press [[Enter]]. Read the Local Address column. Find a line whose address starts with 127.0.0.1. Find a line whose address starts with 0.0.0.0. Which of the two can another machine reach, if the firewall lets it through?
 
-Stretch: Pick one listening port from the list. Find out which program owns it with ss -tulnp. Say whether you expected it, and what you would do if you did not.
+Stretch: Pick one listening port from the list. Find out which program owns it with ss -tulnp; put sudo and a space in front to see every user's programs. Say whether you expected it, and what you would do if you did not. Last, in your own words: why can a phone not reach 127.0.0.1:9696, yet reach 0.0.0.0:6881? Write three sentences in the file ~/notes/doors.txt: use nvim as before.
 
 ```hint
 127.0.0.1 is this machine talking to itself. 0.0.0.0 means every address, so the network too.
 ```
 ```hint
-Warm-up: no. Real: only 0.0.0.0, and the firewall must also allow its port. For the stretch, the p option adds the program name. An unknown program on an open door is a reason to look at once.
+Warm-up: no. Real: only 0.0.0.0, and the firewall must also allow its port. For the stretch, the p option adds the program name. An unknown program on an open door is a reason to look at once. Your own words should say: a port is a numbered door; 127.0.0.1 is this machine alone; 0.0.0.0 is every address; the firewall also decides; the internet reaches none.
 ```
 
 ## check
@@ -93,7 +93,7 @@ a: ss -tuln
 ```
 
 ## next
-Next: keeping a system healthy over time, and the notices that ask for you.
+Next: keeping the system healthy over time, a season's routine.
 
 ## checked
 - firewalld, 2.5: https://firewalld.org/documentation/
