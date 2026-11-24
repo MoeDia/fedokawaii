@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 10:25): 35 plan rows open: lane A 8 (sh00 vi i04 i10 v01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 su2 bk1 kt1 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 7 (1.2/h); at that pace the plan is finished Wed 25 Nov 16:00. Nitpicks (S207.1: nothing ships while one is open): 747 open, 16 settled in the last hour, 9.2/h over 6 h: finished Fri 27 Nov 19:00.
+ROWS LEFT (Tue 24 Nov 10:30): 35 plan rows open: lane A 8 (sh00 vi i04 i10 v01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 su2 bk1 kt1 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 7 (1.2/h); at that pace the plan is finished Wed 25 Nov 16:00. Nitpicks (S207.1: nothing ships while one is open): 747 open, 16 settled in the last hour, 9.2/h over 6 h: finished Fri 27 Nov 19:00.
 
 # Built, for your look (Tue 24 Nov 10:11; nothing waits on it, your no reopens it)
 
@@ -184,6 +184,7 @@ budget: lane A 10:01 sitting: sh00 cannot run (no final ISO, waits r04): set tod
 budget: lane A 10:11 sitting vi: shot power/notices/lessons/chess/typing both themes; cursor check held; findings (lessons+typing lists lack the band/pointer; typing box 858x838 dark vs 859x840 light) on the vi row; fixes next sitting; no code changed
 budget: lane A 10:16: vi sitting: first slice re-judged on shots, both earlier findings withdrawn (design-system's terminal-list grammar; light shadow is not geometry), real finding: chess dark black-on-dark squares; no code change, nothing committed. Next: play, dialogs, login, boot, glyph list.
 budget: lane C 10:20 opus, one sitting from 08:42: n05 DONE (6ee181e5 d0f48d49 7fdb8382 e865a0ef): the last 29 ids verdicted (10 closed, 6 replaced, 13 open each with its row: bk1 kt1 su2 st01 r02 B5). Built: one cursor and one field in every menu (yubi gone), every key a keycap on the sheets and the text screens, 7:1 on the light band, 7 launcher entries hidden by a rule, the lessons' room 9 rows to 5, the notes' heading on its page's columns, the kit shoots the tree's key sheets, measure-shots.py knows the rods. Share sound proved on a private PipeWire. O84: n05 done, n04 now. O82 not mine (lane A). Own slips: e865a0ef's message says panel 855/0, it is 854/0; the first help and lessons proofs were shot before the kit had the tree's sheets and before the five rows: re-shot, named in e865a0ef. ready.md has the look (img/n05-dark.png, n05-light.png). Nothing applied to his PC. Suite of 7fdb8382 or later queued (r29-suite-C2, after r29-suite-C ends). Meter not readable.
+budget: lane A 10:25 sonnet: vi second slice: apps+lock shot both themes, apps in family, lock kit shows bare field (open); play/dialogs/login/boot/glyphs/chess-contrast remain
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -192,7 +193,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 10:25 Dubai
+# Round 29 pulse, Tue 24 Nov 10:30 Dubai
 
 Plan: 175 done, 2 now, 1 running, 32 todo, 3 wait
 
@@ -404,6 +405,7 @@ Plan: 175 done, 2 now, 1 running, 32 todo, 3 wait
 ## Last commits
 
 ```
+117f452b Tue 10:27 r29 A: vi: second slice noted (apps in the family; lock kit shot bare, to check)
 b8c6c85b Tue 10:22 r29 C: n05: a count put right in S2.8's proof (test_panel 854/0)
 e865a0ef Tue 10:20 r29 C: n05: the kit shoots the tree's own key sheets (with --repo-art: before, the installed ones, so a help sheet's shot showed yesterday's words); the help and the lessons' room re-shot; nvim's debugger keys shorter (the help's words start 20 px nearer); popups 23/0, isolation 13/0, help 150/0, panel 855/0
 560f62d9 Tue 10:18 r29 A: vi: first slice re-judged on shots (lessons/typing lists follow the terminal-list grammar; typing box equal in both themes, the light's 1 px is its shadow); chess dark black-on-dark noted; next play, dialogs, login, boot
@@ -418,7 +420,6 @@ e78ad69b Tue 08:16 r29 C: lp3: twenty lessons true to today's desktop: Super+U's
 301b72d6 Tue 08:13 r29 A: O82: the pickers' prompt buffer has no completion-as-you-type (autocomplete over snacks_picker_input took the letters: 0/0, unfiltered); test_nvim_picker drives Space Space and Space / over a socket, red before (2 of 4), green after
 60a1f269 Tue 08:06 r29 A: x01: Guide figures nvim-whichkey/picker/split, lazygit-commit/log, yazi-preview re-made from today's desktop (kit plays, demo folder); nvim-grep kept (kit grep 0/0, open); test_learn 272/0
 f1930417 Tue 07:48 r29 A: x03: plan note, live bar read before the font is live
-c8aeed9f Tue 07:42 r29 A: O81.3: desktop-dark/light, bar figures again with the cursor (foot's blink off in the play) and a plausible uptime (2d 3h 12m, the figure's fetch only); test_learn 272/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
