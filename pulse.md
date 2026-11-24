@@ -1,7 +1,7 @@
-week 22 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:30, its last action: Wed 25 Nov 03:21 lane A sitting ended its turn, next one started
+week 22 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:35, its last action: Wed 25 Nov 03:21 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 03:30): 15 plan rows open: lane A 1 (s149); lane C 14 (s151 i05c lp5 lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 21 (3.5/h); at that pace the plan is finished Wed 25 Nov 07:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 1.5M / 132.8M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 193k / 1.7M / 38.9M, since the start 2.4M / 21.8M / 424.7M
+ROWS LEFT (Wed 25 Nov 03:35): 15 plan rows open: lane A 1 (s149); lane C 14 (s151 i05c lp5 lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 21 (3.5/h); at that pace the plan is finished Wed 25 Nov 07:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 1.5M / 132.8M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 195k / 1.7M / 39.2M, since the start 2.4M / 21.8M / 425.0M
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -296,7 +296,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 03:30 Dubai
+# Round 29 pulse, Wed 25 Nov 03:35 Dubai
 
 Plan: 190 done, 2 now, 1 running, 12 todo, 21 wait
 
@@ -523,6 +523,7 @@ Plan: 190 done, 2 now, 1 running, 12 todo, 21 wait
 ## Last commits
 
 ```
+c6ece46d Wed 03:33 r29 C: lp5 tracks 2 and 3: days 10-30 reviewed fresh (sonnet), 61 fixes: ctrl-r and tab as his desktop does them, six and three explain-it-back lessons, moved links, Stretch put-backs; logs ~/.local/share/r29/lp5/review-t2.md t3.md
 a9b7643f Wed 03:18 r29 A: s134: the pulse's first line carries a tokens line (per model, last 6 h and since the start); row done
 8b441582 Wed 03:16 r29 C: sw1 done, lp5 now; ledger line
 3351ca4d Wed 03:09 r29 C: sw1: Stoat's Electron app out (retired from existing installs; stoat.desktop opens stoat.chat/app in Firefox); proof kit tools/webrtc-proof.sh: Firefox 160 WebRTC both ends on a private pipewire, voice 440 Hz and tone 880 Hz heard, silent without (run 03:06); test_upstream 243/0 test_theme_parts 150/0 test_launcher 249/1 (bluetui, another lane's)
@@ -537,7 +538,6 @@ f2232488 Wed 02:33 r29 C: bd1: bold off the screens: foot's bold faces are the r
 c82b7009 Wed 02:15 r29 A: plan: wm1 scoped (kawa-warm removal is a dwl redesign for an opus sitting), wait
 6126b35c Wed 02:13 r29 C: bt1: iso_tools counts bluetui's pinned_git, check's stick has its crates; iso_tools 84/0, check 87/0
 983392bf Wed 02:08 r29 A: plan: i10 wait (live-only leftovers), wm1 now for lane A (O112)
-f6d99a82 Wed 02:03 r29 C: bt1: bluetui is built from its tag with the desktop's patch (a device's name whole, never cut mid-word): pins, crates, build_bluetui, verify, kit tree, ISO crates; installer upstream 249/0 upkeep 342/0 verify 205/0 setup 242/0 torture 218/0, static deps/sete green
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
