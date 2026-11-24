@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 11:20): 33 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 28 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 09:00. Nitpicks (S207.1: nothing ships while one is open): 689 open, 58 settled in the last hour, 18.7/h over 6 h: finished Thu 26 Nov 00:00.
+ROWS LEFT (Tue 24 Nov 11:25): 33 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 28 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 09:00. Nitpicks (S207.1: nothing ships while one is open): 689 open, 58 settled in the last hour, 18.7/h over 6 h: finished Thu 26 Nov 00:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -205,6 +205,7 @@ budget: lane A, meter not readable (Tue 24 Nov 10:57): i10 slice 2, finding 3 se
 budget: lane A, meter not readable; v01 sitting short: bar at rest both themes looked at, clean; the rest of v01 (states, menus, tiling) not begun
 budget: lane C 11:05 opus, one sitting from 10:26, meter not readable: conductor first (O89 r29-commit checks a worktree of HEAD with only the named paths, rt/commit-test 11/0, the old one 7/4; O69 anything staged before is refused; O70.2 r29-row moves a row on after two sittings without a commit, O61.1 limits lift at their named reset, rt/row-test 11/0; O61.2 the prompt; O62 on r03; sh00 wait): 5f3c07bd. n04 DONE (270ea521 5989e96d): 44 verdicted (26 closed, 13 replaced, 5 open with rows); built: the menus' rods 20 px on all four sides (O87 S186.2a, lit pips S186.2d), 'ar' 16 px from the arrow, off switches on the light band 6.48 : 1. n15 DONE: 57 verdicted (16 closed, 4 replaced, 37 open each with its row); built: Firefox's first window one blank tab, no LCD fringes, the lock's box from the tokens, tools/palette-shots.py (0 px outside on 166 menu, panel, notice, desktop and torrents shots), motion frame by frame on a stepped dwl. O91 done (ready.md one line a change, before | after, undo). O90: the eight rows stay open; S203.2c S207.2a now have their own check, S206.3b text-contrast (one pair under: nvim light, muted on edge 6.18), padding to the pixel only for the family (pad.txt); measure-shots' exemptions not yet beside a shot: B5. O67 not mine (lane A). Found, not built: his approved picture has no blank line above the prompt (row pg1), Stoat still in the tree (sw1), kawa-warm still in the tree (wm1), nitpicks settled this sitting 59. Own slips: test_panel's first run was red on my own change (25 cases pinned the old 29 px), fixed before the commit; one pkill -f in a scratch trial against CLAUDE.md's rule (it matched nothing of mine or his). The suite of b3042038 green (201 files); C2 and C3 running. Nothing applied to his PC.
 budget: lane A 11:11 meter not readable; v01 tiled 1-3 windows measured clean (O95 noted; no product defect found this sitting)
+budget: lane A 11:21 meter not readable; O88 step 1: two audit rows closed with commits, seven carry the stale-figure list (31 of 51 figures re-made); no plays written yet (drives, share, pick, bluetui, torrents, brave: next sitting); O95/O88 answered here
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -213,7 +214,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 11:20 Dubai
+# Round 29 pulse, Tue 24 Nov 11:25 Dubai
 
 Plan: 177 done, 2 now, 1 running, 30 todo, 6 wait
 
@@ -427,6 +428,7 @@ Plan: 177 done, 2 now, 1 running, 30 todo, 6 wait
 ## Last commits
 
 ```
+942ad28a Tue 11:20 r29 A: x01 O88: audit rows s61e6c3 s110b2 pass with their commits; seven figure rows carry the exact list of figures still of 10-11 Nov; A9 wait (his dwl not restarted), x01 now (notes only)
 c67ea6f5 Tue 11:19 r29 C: O94: the palette check takes the theme's own tokens only (test_palette_shots 16/0: the other theme's ground, LK-2's inks, the old gold, 808080 each named; all passed before); C4 C6 C7 0 px outside; O93: S79.0 open (the login's handheld, row vi)
 e311dd17 Tue 11:12 r29 A: v01: 1 to 3 tiled windows measured in a headless dwl, margins and gaps all 8 px (note only)
 65a73725 Tue 11:09 r29 C: lp4 now: the suites to read first
@@ -441,7 +443,6 @@ c34f62f2 Tue 10:40 r29 A: vi: closed (login and boot checked from art, no findin
 b1f6f976 Tue 10:34 r29 A: vi: third slice noted (chess dark decided, glyph gaps listed)
 5f3c07bd Tue 10:32 r29 C: conductor: O89 O69 r29-commit from a worktree of HEAD (rt/commit-test 11/0, 7/4 before), O70.2 O61.1 r29-row (rt/row-test 11/0), O61.2 the sitting prompt, O62 on r03, sh00 wait
 117f452b Tue 10:27 r29 A: vi: second slice noted (apps in the family; lock kit shot bare, to check)
-b8c6c85b Tue 10:22 r29 C: n05: a count put right in S2.8's proof (test_panel 854/0)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
