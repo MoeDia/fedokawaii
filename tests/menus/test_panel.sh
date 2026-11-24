@@ -1542,6 +1542,15 @@ for m in dark light; do eq "$(sed -n 's/^dim=//p' "$REPO/configs/home/.config/fe
 case_ "a key sheet's rows: --caps draws its names as keys, the keys' column as wide as the longest chord, from the heading's words; the field's ghost until a key"
 eq "$(py 'm = kp.Menu(["part\tI\tlaunch", "info\t\tSuper+Shift+E\tpower", "info\t\tq\tquit"], prompt="", ghost="a word", caps=True); print(m.inner() % 8, kp.columns([("", "Super+Shift+E", "power", "")], kp.px_of, kp.HEAD_X, kp.chord_w)[0], kp.layout_menu(m).marks[0][-1])')" "0 86 a word" "the details 16 px after the keys: 24 + 46 + 16"
 has "$(cat "$REPO/bin/kawa-help")" '--caps'
+case_ "the grid (S207.2b): every row of every menu a whole number of 8 px steps from the one before, its left edge on the columns of 8 from the hairline (the family's on 20 + 1); each kind of line a menu can hold"
+eq "$(py 'out = []
+for st in (STATE, NO_BT):
+    fresh(st); out.append({(i.y - p.items[0].y) % 8 for i in p.items} | {i.x - 21 for i in p.items})
+    paged(st); out.append({(i.y - p.items[0].y) % 8 for i in p.items} | {i.x - 21 for i in p.items})
+M = kp.Menu(["part\tI\tlaunch", "info\t\tSuper+Shift+E\tpower", "key\tx\tprevious", "key\tx\tnext", "cell\t1", "cell\t2", "part\tI\tb", "row\tI\ta", "note\tn", "hint\th", "sand\t1000\t300", "row\t\tz", "foot\tf"])
+lay = kp.layout_menu(M); at = [(i.x, i.y) for i in lay.items] + [m[1:3] for m in lay.marks if m[0] != "sand"]
+out.append({v for x, y in at for v in ((x - 1) % 8, (y - 1) % 8)})
+print(out)')" "[{0}, {0}, {0}, {0}, {0}]"
 case_ "a running timer, alive: its sand bar and its time drawn again each second while this menu shows, one timer at a time; the next menu, or none: no more"
 eq "$(py 'fresh(); M = kp.Menu(["part\t@hourglass\ttimer", "sand\t1000\t300", "row\t\t 5\t\t\t1"], index=True); p.request("menu x", M, lambda rc, t: 0); n = len(u.timers); u.drawn.clear(); u.timers.pop(0)(); print(n, u.drawn, len(u.timers), [m[0] for m in p.marks], [m[4:] for m in p.marks]); p.close("chosen"); u.drawn.clear(); u.timers.pop(0)(); print(u.drawn, len(u.timers))')" \
   "$(printf '%s\n' "1 ['all'] 1 ['sand'] [('1000', '300')]" "[] 0")"

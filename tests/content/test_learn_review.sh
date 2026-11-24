@@ -77,6 +77,22 @@ P
 )
 eq "$faint" "" "faint words: $(head -3 <<<"$faint")"
 
+case_ "the review's line you type on is every field's (the chevron in the words' vermilion, the caret 2 px in the accent, two columns from it whatever the wrap does: §7), its picture its own (the quiz's speech, not the seal of a day done)"
+got=$(KAWA_LEARN=$REPO/docs/lessons python3 -B -I - "$REPO" <<'P'
+import sys, importlib.machinery, importlib.util
+repo = sys.argv[1]
+sys.path.insert(0, repo + "/lib")
+ld = importlib.machinery.SourceFileLoader("kl", repo + "/bin/kawa-learn")
+spec = importlib.util.spec_from_loader("kl", ld); m = importlib.util.module_from_spec(spec); ld.exec_module(m)
+app = m.App(m.Course()); app.screen = "review"
+for shown in (False, True):
+    app.rv = {"cards": [next(iter(app.course.deck))], "i": 0, "shown": shown, "typed": "logo", "right": 0, "wrong": 0}
+    icon, _, _, body = app.aside_lines(88)
+    line = next(r for r in body if any(t == "logo" for t, _ in r))
+    print(icon, line == [(app.icon("CHEVRON_RIGHT"), m.ACCENT_TEXT), ("\u00a0\u00a0", ""), ("logo", "")] + ([] if shown else [(app.icon("BAND_EDGE"), m.ACCENT)]))
+P
+)
+eq "$got" $'SPEECH True\nSPEECH True'
 case_ "the words: a term and its meaning on one row, 20 columns and the rest; a row of paper between two letters; a long term above its meaning"
 s=$(all v a '!dump'); has "$s" "absolute path       a path that starts with /"; has "$s" "argument "
 s=$(all v e '!dump'); has "$s" "   day"; n=$(grep -cE '^ {15}[a-zA-Z$]' <<<"$s"); ((n >= 18)) && _ok || _no "fewer than 18 terms on 34 rows: $n"

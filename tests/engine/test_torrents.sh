@@ -58,6 +58,7 @@ scenario no_key_no_prowlarr "what stops a search is said where its results would
 scenario prowlarr_down    "Prowlarr that will not start: said at once"
 scenario first_view       "nothing downloaded yet: it opens on the search"
 scenario offers           "the clipboard's magnet and a fresh .torrent offered, each on a line; Enter adds, any other key leaves it, none offered twice"
+scenario offer_pane       "the pane beside an offer: what it is, where it was found, where it will go (B4 G2-20: it was empty)"
 scenario hand_over        "a link clicked: added with one notice, no window (S206.2); the launcher: a window; never two windows"
 scenario engine_lost      "the engine gone: said, its place kept, back the moment the engine is"
 scenario hostile_names    "a name's escapes and overrides never reach the terminal"

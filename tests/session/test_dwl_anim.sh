@@ -261,6 +261,11 @@ for t in dark light; do grep -q '^kanagu_rivet [0-9a-f]\{6\}$' "$REPO/configs/ho
 for t in dark light; do grep -q '^ink [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: no ink in dwl.colors"; done
 case_ "a window's hairline is opaque in both themes: seen through, it took the wallpaper's tone under it and no two windows' borders were alike (S114.7, measured: 128 117 95 over one part of the wallpaper, 153 141 120 over another)"
 for t in dark light; do grep -q '^border [0-9a-f]\{6\}ff$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors" && _ok || _no "$t: the border is seen through: $(grep '^border' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")"; done
+case_ "an unfocused window's border is the bar's: the thin rules' ink (v9-spec 2, FINAL-dark-desktop.png: 60281e, b07864; B4 G1-03: the windows' was the panels' hairline, 80735b and 343a35)"
+for t in dark light; do
+  eq "$(sed -n 's/^border //p' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" "$(sed -n 's/^@define-color rule *#\([0-9a-f]*\);/\1ff/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/waybar.css")" "$t"
+done
+has "$(cat "$REPO/src/dwl/config.h")" "#define HAIR      0x60281eff"
 grep -q '^#define HAIR  *0x[0-9a-f]\{6\}ff ' "$REPO/src/dwl/config.h" && _ok || _no "config.h: HAIR is seen through"
 case_ "dwl.colors: a value of hex digits only — %x alone took \"0x12ab\", \"-12345\", \"12zz56\" as some other colour (s60f7)"
 has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" '|| val[strspn(val, "0123456789abcdefABCDEF")] || sscanf(val, "%x", &hex) != 1)' "the digits checked before %x"

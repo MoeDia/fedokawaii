@@ -4,6 +4,7 @@ throw-away home the harness made. Exit 0: it held. Anything else: the assertion 
 import atexit
 import json
 import os
+import re
 import shutil
 import signal
 import socket
@@ -1099,7 +1100,7 @@ def find():
     eq(s.shape, 6, "the caret a thin bar before the ghost's first letter, never foot's block over it (design-system)")
     gy = next(y for y in range(s.rows) if "what to find" in "".join(c[0] for c in s.cells[y]))
     gx = "".join(c[0] or "" for c in s.cells[gy]).index("what to find")
-    eq((s.y, s.x), (gy, gx - 1), "the bar in the cell before the ghost, the ghost on the names' column: foot draws a bar at its cell's left edge, so in the ghost's own cell it touched the w (B4 G2-14)")
+    eq((s.y, s.x, gx), (gy, gx - 1, 6), "the bar on the names' column, where what you type begins, the ghost a column in (design-system's search line, as every list's): foot draws a bar at its cell's left edge, so in the ghost's own cell it touched the w (B4 G2-14), and a column before the names' it stood 6 px from the chevron")
     for c in "debian":
         w.keys(c)
     w.keys("\r")
@@ -1192,6 +1193,22 @@ def first_view():
     w.keys("\t")
     w.has("nothing yet", 3)
     eq(w.close(), 0, "ends clean")
+
+
+def offer_pane():
+    """The pane beside what could be added says what it is, where it was found and where it will go: never empty (B4 G2-20)."""
+    mock()
+    with open(os.path.join(TMP, "clip"), "w") as f:
+        f.write(f"magnet:?xt=urn:btih:{'34' * 20}&dn=From.The.Clipboard")
+    w = window(30, 190)
+    w.has("in the clipboard", 5)
+    s = w.screen
+    w.settle(0.3)
+    rows = ["".join(c[0] or "" for c in r).split("│")[-1] for r in s.cells]
+    assert "From The Clipboard" in rows[0], s.dump()
+    text = "\n".join(rows)
+    for k, v in (("kind", "a magnet link"), ("from", "the clipboard"), ("folder", "~/downloads")):
+        assert re.search(rf"{k} +{re.escape(v)}", text), f"{k}: {text}"
 
 
 def offers():

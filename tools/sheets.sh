@@ -33,7 +33,7 @@ ROWS=(
   "desktop:workspace-2|chord logo 2; nap 1.2; chord logo Return|chord logo q; nap 0.8; chord logo 1|1.5"
   "desktop:workspace-3|chord logo 3; nap 1.2; chord logo Return|chord logo q; nap 0.8; chord logo 1|1.5"
   "desktop:terminal-output|chord logo Return; nap 1.5; text 'seq 1 40'; key Return|chord logo q|1.5"
-  "desktop:terminal-selection|chord logo Return; nap 1.5; text 'echo select this line'; key Return|chord logo q|1.5"
+  "desktop:terminal-selection|chord logo Return; nap 1.5; text 'echo select this line'; key Return; nap 1; at 100 85; click; click; click|chord logo q|1.5"
   "launcher:launcher|chord logo space|key Escape|1.2"
   "launcher:launcher-down|chord logo space; nap 1; key Down Down|key Escape|0.6"
   "launcher:launcher-query|chord logo space; nap 1; text 'jelly'|key Escape|0.8"

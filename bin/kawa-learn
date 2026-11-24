@@ -2084,7 +2084,7 @@ class App:
         c_done, c_all = self.lessons_done()
         return [("s", "BOOK", "start", n["title"] if n else "today's pair is done"),
                 ("l", "MORTARBOARD", "lessons", f"{done} of {total} days"),
-                ("r", "SEAL", "review", f"{due} due" if due else "nothing due"),
+                ("r", "SPEECH", "review", f"{due} due" if due else "nothing due"),
                 ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
                 ("h", "PAGES", "handbook", self.gs["chapter"])] + ([] if self.gs["toured"] else [("f", "KAKEJIKU_SMALL", "first tour", "")])
 
@@ -2301,17 +2301,18 @@ class App:
         if self.screen == "review":
             rv = self.rv
             if not rv["cards"]:
-                return ("SEAL", "review", "", wrap([("Nothing is due. Come back tomorrow: a day missed costs nothing.", MUTED)], w))
+                return ("SPEECH", "review", "", wrap([("Nothing is due. Come back tomorrow: a day missed costs nothing.", MUTED)], w))
             if rv["i"] >= len(rv["cards"]):
                 body = [[(f"{rv['right']} right, {rv['wrong']} to see again soon.", "")], [],
                         [("A wrong one comes back tomorrow; a right one waits longer each time.", MUTED)]]
-                return ("SEAL", "review", "done", body)
+                return ("SPEECH", "review", "done", body)
             q, a, lid = c.deck[rv["cards"][rv["i"]]]
             body = [[(c.by_id[lid]["title"], MUTED)], []] + wrap(inline(q), w)
-            body += [[], [("› ", FAINT), (rv["typed"] + ("" if rv["shown"] else "▏"), "")]]
+            body += [[], [(self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), ("\u00a0\u00a0", ""), (rv["typed"], "")]
+                         + ([] if rv["shown"] else [(self.icon("BAND_EDGE"), ACCENT)])]    # (the bar of every field: 2 px)
             if rv["shown"]:
                 body += [[], [("─" * min(w, 24), EDGE2)], []] + wrap(inline(a), w)
-            return ("SEAL", "review", f"{rv['i'] + 1} of {len(rv['cards'])}", body)
+            return ("SPEECH", "review", f"{rv['i'] + 1} of {len(rv['cards'])}", body)
         if self.screen == "map":
             st = review.concepts(c.deck, c.done, rows)
             st = {lid: st.get(lid, "done" if lid in c.done else "new") for d in c.days for lid in lessons.ids(d)}   # (no cards: done or not)

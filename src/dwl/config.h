@@ -23,12 +23,12 @@
 /* ── colours ─────────────────────────────────────────────────────────────────
  * The desktop's own (tools/build-themes.py). Every window wears the frame everything that
  * floats wears (docs/design-system.md §4, §12): a 1 px hairline, its corners left out —
- * vermilion round the focused one, the hairline's ink round the others, asagi round one that
+ * vermilion round the focused one, the thin rules' ink (the bar's border) round the others, asagi round one that
  * asks for attention — and the shadow under it and at its right. These are the dark theme's;
  * the theme in use replaces them from its dwl.colors, at dwl's start and at every switch
  * (dwl.patch: loadcolours). */
 #define SUMI      0x181715ff   /* ink: behind the wallpaper, seen only before it loads */
-#define HAIR      0x80735bff   /* the other windows: the hairline's ink (text at 50 % on the ground, opaque) */
+#define HAIR      0x60281eff   /* the other windows: the thin rules' ink, the bar's border (v9-spec 2)  */
 #define SHU       0xeb5324ff   /* the focused window: vermilion                        */
 #define ASAGI     0x82c1b4ff   /* a window asking for attention: asagi                 */
 #define SHADOW1   0x111314aa   /* the shadow's first row: Black at 67 %                */

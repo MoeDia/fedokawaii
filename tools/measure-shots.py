@@ -3,9 +3,14 @@
 DIR: ID-dark.png, ID-light.png, with desktop-THEME.png the empty desktop, the bar at rest): for each thing that floats over the desktop, its box, how far its
 middle is from the screen's (a centred one: 0), and the air between its frame and its ink on the four sides (S131:
 equal on opposite sides, on the scale of 4). One line a surface and theme; a line starting FAIL names what is off.
-Exit 1 with any FAIL."""
+Exit 1 with any FAIL.
+  tools/measure-shots.py --sheets DIR   every shot of tools/sheets.sh's DIR (THEME/AREA/STATE.png on its area's _base.png),
+S174.3k, S207.2b: one line a state. FAIL: its box or its air is not the same in both themes (to a pixel; a state whose words
+differ from run to run, VARIES, its box alone), ink nearer than NEAREST px to its frame, a centred window off the middle, two inked
+rows under 3 px apart, a tiled window's text under TERM_PAD from its edge."""
 import csv
 import pathlib
+import re
 import sys
 
 from PIL import Image, ImageChops
@@ -109,7 +114,65 @@ def text_contrast(im, box):
     return worst
 
 
+# the states of the sheets by the surface that draws them, where its name is another
+ALIAS = {"sound": "quick-sound", "brightness": "quick-sound", "clipboard": "clip", "level": "osd-volume", "osd": "osd-volume", "timer": "record",
+         "calculator": "record", "dnd": "record", "mixer": "", "pairing": "", "files": "", "typing": "", "file": "file", "shrink": "shrink"}
+# (words that differ from run to run, or rules so quiet in the dark that the ink threshold passes them by)
+VARIES = re.compile(r"^(asobi|btop|typing|browser|torrents|lessons|chess|git|yazi|nvim|wallpaper|clipboard|notes|books|terminal|workspace|tiles|desktop|weather|drives|mixer|pairing)")
+NEAREST = 6
+
+
+def sheets(d):
+    """every shot of a gallery: the lines and how many of them fail"""
+    bad = n = 0
+    for area in sorted(p.name for p in (d / "dark").iterdir() if p.is_dir()):
+        base = {th: Image.open(d / th / area / "_base.png").convert("RGB") for th in ("dark", "light")}
+        for f in sorted((d / "dark" / area).glob("*.png")):
+            state = f.stem
+            if state.startswith("_") or area == "lock" or state == "desktop":   # (the lock's pictures are measured by their own: test_lock)
+                continue
+            notes, seen = [], {}
+            for th in ("dark", "light"):
+                im = Image.open(d / th / area / f"{state}.png").convert("RGB")
+                b = box_of(im, base[th])
+                if not b:
+                    notes.append(f"{th}: nothing on the shot")
+                    continue
+                n += 1
+                sid = ALIAS.get(state.split("-")[0], state.split("-")[0])
+                tiled = b[2] - b[0] > im.width * 0.9
+                a = air(im, b) if tiled or sid not in RODS else rod_air(im, b)
+                seen[th] = (b, a)
+                if tiled:
+                    if a and a[0] < TERM_PAD - 2:
+                        notes.append(f"{th}: text {a[0]} px from the window's edge")
+                    continue
+                if a and min(a) < NEAREST:
+                    notes.append(f"{th}: ink {min(a)} px from the frame")
+                if sid not in ANCHORED | {"notice"} and abs((b[0] + b[2]) / 2 - im.width / 2) > 1:
+                    notes.append(f"{th}: its middle {(b[0] + b[2]) / 2 - im.width / 2:+.1f} px from the screen's")
+                g = row_gap(im, b)
+                if g is not None and g < 3:
+                    notes.append(f"{th}: two inked rows {g} px apart")
+            if len(seen) == 2:
+                (b1, a1), (b2, a2) = seen["dark"], seen["light"]
+                if max(abs(x - y) for x, y in zip(b1, b2, strict=True)) > 3:          # (a shadow's last row is under the threshold in one theme)
+                    notes.append(f"dark's box {b1} is not light's {b2}")
+                elif a1 and a2 and not VARIES.match(state) and max(abs(x - y) for x, y in zip(a1, a2, strict=True)) > 3:
+                    notes.append(f"dark's air {a1} is not light's {a2}")
+                b, a = seen["dark"]
+                line = f"{area}/{state}: {b[2] - b[0]}x{b[3] - b[1]} at {b[0]},{b[1]}" + (f" air L{a[0]} R{a[1]} T{a[2]} B{a[3]}" if a else "")
+            else:
+                line = f"{area}/{state}"
+            bad += bool(notes)
+            print("FAIL " * bool(notes) + line + (" — " + "; ".join(notes) if notes else ""))
+    print(f"{n} shots, {bad} states with a finding")
+    sys.exit(1 if bad else 0)
+
+
 def main():
+    if sys.argv[1] == "--sheets":
+        sheets(pathlib.Path(sys.argv[2]))
     d = pathlib.Path(sys.argv[1])
     only = set(sys.argv[2:])
     bad = 0

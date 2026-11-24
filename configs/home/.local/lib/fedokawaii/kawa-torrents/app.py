@@ -1004,17 +1004,17 @@ class App:
         if self.query.text or self.line_focus:
             text, at = self.query.view(room)
             if not self.query.text:
-                spans.append(("what to find", FAINT))
-                filler = room - cells("what to find")
+                spans.append((" what to find", FAINT))
+                filler = room - cells(" what to find")
             else:
                 spans.append(text)
                 filler = room - cells(text)
-            if self.line_focus:   # (foot's bar is drawn at its cell's left edge: with the ghost shown it stands in the cell
-                # before it, never in the ghost's own, where it touched the first letter, B4 G2-14)
-                self.t.cursor = (y, 1 + 4 + at - (not self.query.text))
+            if self.line_focus:   # (foot's bar is drawn at its cell's left edge: the ghost stands a column in, as in every
+                # list, never in the bar's own cell, where it touched the first letter, B4 G2-14)
+                self.t.cursor = (y, 1 + 4 + at)
         else:
-            spans.append(("what to find", FAINT))
-            filler = room - cells("what to find")
+            spans.append((" what to find", FAINT))
+            filler = room - cells(" what to find")
         spans.append(" " * filler)
         if count:
             spans += ["  ", (count, MUTED)]
@@ -1071,11 +1071,21 @@ class App:
         x = rail + 2
         for y in range(rows - 1):
             frame[y] = pad_to(frame[y], rail) + [("│", EDGE2)]
+        o = self.selected_offer()
         r = self.rows.get(self.cursor_id)
-        lines = self.detail_lines(r, cols - x - 1, rows - 1)
+        lines = self.offer_lines(o, cols - x - 1) if o else self.detail_lines(r, cols - x - 1, rows - 1)
         for y, spans in enumerate(lines[:rows - 1]):
             frame[y] = frame[y] + self.laid(spans, isinstance(spans, Chosen))
         self.pane_x = x
+
+    def offer_lines(self, o, w):
+        """What could be added, looked at before it is: what it is, where it was found, where it will go (B4 G2-20)."""
+        kind = {"magnet": "a magnet link", "file": "a .torrent file", "many": "links, one a torrent"}.get(o["kind"], "a link to a .torrent")
+        facts = [("kind", kind), ("from", "the clipboard" if o["from"] == "clipboard" else home_short(o["value"])),
+                 ("folder", home_short(common.DOWNLOADS))]
+        kw = max(cells(k) for k, _ in facts)
+        return [self.heading("MAGNET", cut(o["name"], max(0, w - 8)), w), [],
+                *(["   ", (pad(k, kw), MUTED), "  ", cut(v, w - 3 - kw - 2)] for k, v in facts)]
 
     def draw_page(self, frame, cols, rows, w):
         """A narrow window: the details fill it; Esc goes back to the list."""

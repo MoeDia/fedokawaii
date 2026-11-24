@@ -1334,7 +1334,7 @@ def check_copies():
     # the owner's own colours (S109): the logo's (tools/build-logo.py INK, copied into bin/fetch); the bar's border
     known |= {"e7cfa1", "2c2a26", "eb5324", "122625", "fffbe8", "c8401c", "485a58"} | set(RULE.values()) \
         | {v for d in FAMILY.values() for v in d.values()}
-    known |= {"".join(f"{c:02x}" for c in solid_hair(KAMI[m], P[m]["ground"])[:3]) for m in P}   # (a window's hairline, opaque: dwl's default in config.h)
+    known |= set(RULE.values())   # (an unfocused window's border: dwl's default in config.h)
     bad = []
     for rel in COPIES:
         text = (ROOT / rel).read_text()
@@ -1421,7 +1421,7 @@ def saver_conf(m, p):
 
 def dwl_colors(m, p):
     """dwl's window frames (design-system §4, §12) — the hairline of the focused window, of the
-    others (the bar's tiles' own ink), of one asking for attention — and the shadow's two inks,
+    others (the thin rules' ink, the bar's border), of one asking for attention — and the shadow's two inks,
     KAMI's, as the tiles and panels have them, and the wash's ink (§11): RRGGBBAA. dwl reads the file at its start and
     again at every switch (kawa-theme sends it SIGUSR1)."""
     k = KAMI[m]
@@ -1434,7 +1434,7 @@ def dwl_colors(m, p):
             p["lo"] if dark else p["edge"], p["text"], p["accent"], p["accent_text"]]
     ink = min(inks, key=lambda c: sum(int(c[i:i + 2], 16) for i in (0, 2, 4)))
     return (f"# {header('~/.config/fedokawaii/current/dwl.colors', 'the window frames in ' + NAMES[m])}\n"
-            f"focus {p['accent']}ff\nborder {hx(solid_hair(k, p['ground']))}\nurgent {p['asagi']}ff\n"
+            f"focus {p['accent']}ff\nborder {RULE[m]}ff\nurgent {p['asagi']}ff\n"
             f"shadow1 {hx(k['shadow'][0])}\nshadow2 {hx(k['shadow'][1])}\nink {ink}ff\nlacquer {p['lacquer']}ff\n"
             + "".join(f"{n} {v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), BRASS[m], strict=True)))
 
