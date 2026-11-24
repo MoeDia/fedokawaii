@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 12:15): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 30 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 11:00. Nitpicks (S207.1: nothing ships while one is open): 655 open, 33 settled in the last hour, 24.3/h over 6 h: finished Wed 25 Nov 15:00.
+ROWS LEFT (Tue 24 Nov 12:20): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 30 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 11:00. Nitpicks (S207.1: nothing ships while one is open): 655 open, 34 settled in the last hour, 24.2/h over 6 h: finished Wed 25 Nov 15:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -218,7 +218,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 12:15 Dubai
+# Round 29 pulse, Tue 24 Nov 12:20 Dubai
 
 Plan: 177 done, 2 now, 1 running, 32 todo, 6 wait
 
@@ -432,6 +432,8 @@ Plan: 177 done, 2 now, 1 running, 32 todo, 6 wait
 ## Last commits
 
 ```
+baa7617b Tue 12:17 r29 C: lp4/lw1: start opens the day on its review while cards are due, then the lesson (S19.0b; test_learn_review 68/0, test_learn 273/0); n02: 13 pick-page rows of round 28 judged from the pack itself; n03: S19.0b closed
+bd9324f5 Tue 12:15 r29 A: x01 O88: app-wiremix re-made from today's desktop (kit play with a PipeWire null sink and mpv, both themes, looked at 1:1; test_learn 273/0)
 f1bfce3c Tue 12:03 r29 A: x01 O88: plan note and audit rows for the wallpaper-picker figure
 f56da1de Tue 12:01 r29 C: lp4: days 59-79 ship (21 lessons, a fresh opus review each, 81 fixes; course 11/0, lessons 75/0, page 38/0, wording 10/0, versions 18/0); neovim no longer stops 2 s a word in a .sql file (test_nvim_picker 31/0); the version tools read the shipped lessons (18/0, 8 red before); kawa-learn: the words (v), the map scrolls, keys as tiles, every fourth lesson asked back, the studies' links (test_learn 273/0, test_learn_review 59/0); O94: every sheet area and the bar on the theme's own tokens (22/0); n03: 24 rows judged; rows lp5 lw1
 4f455ea2 Tue 11:59 r29 A: x01 O88: wallpaper-picker figure re-made from the repo's own pictures (kanji, lantern lake, still water; names and previews, both themes, looked at 1:1; kit play /dev/shm/a-fig/wp-play.sh with a three-picture pack copied from the live one)
@@ -445,8 +447,6 @@ e311dd17 Tue 11:12 r29 A: v01: 1 to 3 tiled windows measured in a headless dwl, 
 65a73725 Tue 11:09 r29 C: lp4 now: the suites to read first
 0f7177bc Tue 11:06 r29 A: v01: bar at rest looked at in both themes, clean (note only)
 de99bab1 Tue 11:05 r29 C: n15 done: 57 rows verdicted (16 closed, 4 replaced, 37 open with their rows); Firefox's first window one blank tab (theme.sh waits for the add-ons; test_theme_parts 149/0, red before), letters in greys of one ink (no LCD fringes; test_configs 385/0), the lock's box from the theme's tokens (test_lock 195/0, test_generated 306/0), tools/palette-shots.py; rows sw1 wm1; lp4 now
-6ebebde7 Tue 10:59 r29 A: i10: slice 2, notice frame finding settled by design-system, dark sheet d1 looked at (notes only)
-a5f20dab Tue 10:53 r29 A: i10: slice 1, light surfaces looked at 3x, five findings listed (nothing fixed)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
