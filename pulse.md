@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 06:20): 34 plan rows open: lane A 8 (sh00 vi i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 02:00. Nitpicks (S207.1: nothing ships while one is open): 800 open, 1 settled in the last hour, 6.0/h over 6 h: finished Sun 29 Nov 19:00.
+ROWS LEFT (Tue 24 Nov 06:25): 34 plan rows open: lane A 8 (sh00 vi i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 24 Nov 23:00. Nitpicks (S207.1: nothing ships while one is open): 800 open, 1 settled in the last hour, 6.0/h over 6 h: finished Sun 29 Nov 19:00.
 
 overseer: 06:15 Tue (deep), 32 open findings (O6 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O62 O64 O65 O66 O67 O68 O69 O70 O72-O78 + ruling O9; O77 is a ruling too). Checked fixed this pass: O71 (5ccbb4fe), O58's 7 files; O70 step 1; O64 corrected by the overseer (today's kit draws the bar crisp; x03's crop does not). Re-run or looked at by the overseer: tools/check-packages RED on main since 1566d5f1 02:50 (lua has no evidence row: O73), test_report_rows red on it, test_learn 272/0, test_weather 249/0, test_audio 121/0, test_carry 37/0; his bar and desk by grim at 06:01 (f1ebd7, 7 palette colours). New: O73 (main red, lane A now), O74 (lane C: 13 sittings on n03, 0 closed by proof; it is not blocked on lp1; the lp1 mock is text with inks not in the palette), O75 (the re-made Guide figures stand on the wrong ground, show a silent PC, and their captions still describe round 28), O76 (i04 closed on a 19 Nov note after S203 named it todo), O77 (ruling: no lane waits for his yes, S207; a look is `built, for his look`, done when he has seen it), O78 (ws2: 16 of 25 rc 0, not 24). Pace: 13 commits 05:06-06:07, most of them plan notes; 801 nitpicks open, 2 closed and 3 reopened 05:00-06:06; 34 plan rows open; sonnet medium in every sitting (O61, to about 06:36). No tag; liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer all active. FK1.0 DONE: no. (The 04:05 and 05:05 lines went into pulse.md, which is rebuilt from this file every 5 min, so they were lost: from now on the overseer writes here.)
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
@@ -163,7 +163,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 06:20 Dubai
+# Round 29 pulse, Tue 24 Nov 06:25 Dubai
 
 Plan: 170 done, 2 now, 2 running, 30 todo, 2 wait
 
@@ -371,6 +371,7 @@ Plan: 170 done, 2 now, 2 running, 30 todo, 2 wait
 ## Last commits
 
 ```
+1caf4895 Tue 06:23 r29 A: O75.1: the kit's ground is the desk's colour (C_DESK, as sheets.sh); kit shot holds the desk's 2 024 096 px both themes (f1ebd7, 100e0d); cut()'s v>8 threshold out; test_isolation 13/0, popups run
 3c5e4db5 Tue 06:19 r29 A: O73: evidence row for lua (fedora, lua-5.5.1-2.fc45, read 2026-11-24 by dnf repoquery); check-packages clean 5/0, test_report_rows 293/0, test_torture 218/0
 8215cdc4 Tue 06:17 r29 C: n03: 10 lesson/dojo nitpick rows read against the tree (1 closed S16.4a, 9 open with their fail named: lessons 59-129 unwritten, lua not installed here); 0 sheets, tests test_lessons_course 5/0, test_lessons 74/0, test_dojo 26/0, test_dojo_real 10/0
 9e96783b Tue 06:11 r29 A: figures: app-yazi, app-nvim, app-lazygit, app-btop re-made from today's desktop (demo repo for lazygit and yazi); test_learn not run
@@ -385,7 +386,6 @@ e4036d55 Tue 05:32 r29 A: plan: x01 note, kit scenes re-shot, launcher figure cu
 4fd3658b Tue 05:29 r29 C: plan: lp1 mock of the lesson page written (n03 now)
 aa9bdb69 Tue 05:25 r29 A: plan: i04 done (S190), lane A now x01 (O70.1)
 451a47bf Tue 05:18 r29 A: plan: fk1 wait on the suite unit, lane A now i04 (O70.1)
-5ccbb4fe Tue 05:12 r29 C: n03/O71/O72: nitpicks S22.4 S14.2 S11.3 reopened with state, S15.2 S8.1 closed (replaced by S209/S208); ws1 done (test_nitpicks 11/0)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
