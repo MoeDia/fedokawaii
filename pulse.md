@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 08:50): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 su2 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Wed 25 Nov 19:00. Nitpicks (S207.1: nothing ships while one is open): 763 open, 35 settled in the last hour, 11.0/h over 6 h: finished Fri 27 Nov 06:00.
+ROWS LEFT (Tue 24 Nov 08:55): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 su2 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Wed 25 Nov 19:00. Nitpicks (S207.1: nothing ships while one is open): 763 open, 35 settled in the last hour, 11.0/h over 6 h: finished Fri 27 Nov 06:00.
 
 # Built, for your look (Tue 24 Nov 08:01; nothing waits on it, your no reopens it)
 
@@ -172,6 +172,7 @@ budget: lane A 07:46 — O79 (x03): live bar read (7 colours, crisp); installed 
 budget: lane A 08:02 sonnet: six Guide figures re-made (nvim whichkey/picker/split, lazygit commit/log, yazi-preview on a demo folder); nvim-grep kit shows 0/0 (headless works), old figure kept; test_learn running
 budget: lane A, 08:13: O82 fixed and committed (301b72d6) with a test red then green; O83's figures next sitting (plays in /dev/shm/a-fig), not yet re-made
 budget: lane C 08:36 opus, one sitting from 07:39: lp3 done (e78ad69b: 20 lessons; lp1's hidden "not yet" fixed), su1 done (b3042038: ~40 words naming dead Super+U rows, report KEY-11), ws2 closed, n05 38 of 66 ids verdicted (21 closed, 14 replaced, 3 open); now n05. O78 done (ws2's locale lines and PC counts on its row), O79 done (ready.md without x03, hint 2 / wrong answer / stamp shot both themes), O80.1 done, O80.2 row lp4; O84 taken (order n05 n04 n15, lp4, n02). Own slip: a git checkout of docs/lessons threw my uncommitted edits away once; re-applied from the script, same 134/115 lines, tests re-run before the commit. New rows gd1 (Guide §36.2, §17: lane A's file), su2 (S179.4: the five-tab screen is still `fedokawaii` in a terminal). Suite on b3042038 running (r29-suite-C). Meter not readable.
+budget: lane A 08:51 sonnet: O83 done 8168793f (nvim-picker/grep, lazygit-log/commit, yazi-preview, app-yazi/nvim/lazygit/btop re-made with weather and ~ paths, one line per figure in x01); the grep figure found a real bug (statusline redraw in ModeChanged moved a picker prompt's cursor to col 0 after the first letter: grep 0/0 by hand) fixed + test red before; test_learn 272/0; left: o42d lock arrow, PDFs, nvim-lsp
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -180,7 +181,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 08:50 Dubai
+# Round 29 pulse, Tue 24 Nov 08:55 Dubai
 
 Plan: 173 done, 2 now, 1 running, 32 todo, 3 wait
 
@@ -390,6 +391,7 @@ Plan: 173 done, 2 now, 1 running, 32 todo, 3 wait
 ## Last commits
 
 ```
+8168793f Tue 08:51 r29 A: O83: nvim, lazygit, yazi figures re-made (merged-branch demo repo, description, ~/ paths, weather); the grep figure found a product bug: the statusline's redraw inside ModeChanged put a picker prompt's cursor back at column 0 after the first letter (live grep searched 'allw' for 'wall', 0/0 by hand): scheduled, test_nvim_picker 6/0 (letter-by-letter case red before), test_learn 272/0, test_configs 383/0, test_notes 179/0
 c41e3c33 Tue 08:38 r29 C: plan: n05's next step and the suite unit; audit sa02 (lp2's verdict)
 b3042038 Tue 08:36 r29 C: su1: every word that sent you to a Super+U row that is gone says what is there now (34 files: notices of a failed update, errors, --help, README); the health report's KEY-11 (a FAIL on every report) and warm row true to config.h; n05: 38 nitpicks on 1:1 shots (21 closed, 14 replaced, 3 open), ws2 closed, row su2; test_system 37/0 (new case), update_flow 392/0, upgrade 156/0, guard 44/0, report_rows 293/0, menu 743/0, inventory 26/0, backup 224/0, carry 37/0, pick 106/0, glass 32/0, typing 131/0, chess 18/0, launcher 285/0, autostart 88/0, nitpicks 11/0
 e78ad69b Tue 08:16 r29 C: lp3: twenty lessons true to today's desktop: Super+U's six rows (the five tabs are fedokawaii in a terminal), the update that tries a copy first and ends updated / held / stopped, backup on quick settings' second page, launcher, asobi, notes, yazi, Syncplay, the firewall's zone; a wrong answer said at the page's end (lp1 hid it); O80: six proofs corrected, row lp4; test_lessons 74/0, course 11/0 (new case red before), wording 8/0, lesson_page 38/0 (red before), learn 272/0, learn_review 31/0, nitpicks 11/0
@@ -404,7 +406,6 @@ f7d60622 Tue 07:23 r29 C: lp1: the lesson page draws standard 2 whole: the step 
 cb455293 Tue 06:47 r29 C: static red since f023a1f7 retired build-lock.py: art/lock.txt (its only reader) goes; lp1: kawa-learn page of a standard-2 lesson shows remember, example, idea, exercise, check, behind, mistakes, quiz (test_lesson_page 10/0, red 2/8 before; test_learn 272/0, test_lessons 74/0, wording 8/0); picture sixel and shots still open
 bcd460b8 Tue 06:45 r29 A: O75.2-3: desktop-dark/light, bar, menus, lock figures re-made on the desk's ground (stand-ins: sound 62% with two outputs, brightness, weather, a home with names; lock from b1's real lock frames); captions, §6.6, the screensaver and lock rows true to them; art/lock.txt out (old night and lantern, nothing reads it since S185); test_learn 272/0
 95e481e8 Tue 06:25 r29 C: n03: S19.1-S19.11 (the concept rows) each read against the 58 shipped days: what has a lesson, what has none; all stay open with the fail named in proof (concept map lists lessons, not concepts); static green, items whole
-1caf4895 Tue 06:23 r29 A: O75.1: the kit's ground is the desk's colour (C_DESK, as sheets.sh); kit shot holds the desk's 2 024 096 px both themes (f1ebd7, 100e0d); cut()'s v>8 threshold out; test_isolation 13/0, popups run
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
