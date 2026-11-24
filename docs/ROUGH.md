@@ -56,3 +56,4 @@ goes with the commit that settled it (O46). One list; a line without a row says 
 - r03 (Tue 24 Nov): docs/RUNBOOK-r29.md (how the run stays alive, S212) goes with the round's tooling, r29-presence.service and r29-inhibit.service too.
 - bluetui 0.8.3 (the pairing window): a device's name past 22 cells is cut mid-word ("Xbox Wireless Controll", quick/pairing in tools/sheets.sh, Tue 24 Nov 23:12): its own column width, no setting: row bt1.
 - B4 G1-22: a notice's words stand 2-3 px left of a panel heading's (1540 against 1543): mako's title is one line of icon and words; its patch (src/mako) would have to set the column: row mk1.
+- row vi (O111, Wed 25 Nov): vi's dialogs are in v01's text; the boot shot is nobody's until r04, where the VM boots: shoot grub, plymouth and the greeter there.
