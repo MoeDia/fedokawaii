@@ -1,5 +1,12 @@
 # the lessons (Super+U → learn): one of the system and one of programming a day
 # source: bin/kawa-learn (key_day, key_page)
+── lessons: the room ──────────────────────────────────────────────
+Enter                   open it
+w                       the week
+b                       the badges
+m                       the concept map
+f                       the first tour
+Esc / q                 close
 ── lessons: the day ───────────────────────────────────────────────
 ↑ / ↓ / Tab             the other of the pair
 Enter                   open it

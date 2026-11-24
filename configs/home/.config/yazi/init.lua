@@ -370,8 +370,8 @@ end
 -- Dressed like the other text screens (docs/design-system.md §7): along the top a heading —
 -- the folder icon in vermilion, two columns, the dialog's name, then the folder it is in,
 -- muted, and the rule (─) to the edge; on the last line its own keys (never the obvious:
--- Enter, Esc — Super+/ has those), each key in the words' ink and what it does muted, four
--- columns apart; the count at the right.
+-- Enter, Esc — Super+/ has those), each key a tile and what it does muted, three columns
+-- apart; the count at the right.
 local PICK = {
 	open1   = { "open file",    { "/", "find", ".", "hidden" } },
 	openN   = { "open files",   { "space", "mark" } },
@@ -381,6 +381,12 @@ local PICK = {
 	back    = { "as it was",    { "space", "mark", "q", "this folder" } },
 }
 local pick = PICK[os.getenv("KAWA_PICK") or ""]
+-- (a key on a text screen, §7 Keys: whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's code, then U+FF002)
+local function tile(key)
+	local t = utf8.char(0xff001)
+	for c in key:gmatch(".") do t = t .. utf8.char(0xff000 + c:byte()) end
+	return t .. utf8.char(0xff002)
+end
 -- (taking back: the heading says when — KAWA_PICK_TITLE, "as it was at 16:00" — and the snapshot's
 -- copy of your home, KAWA_PICK_ROOT, is named as home is: ~)
 local pick_title, pick_root = os.getenv("KAWA_PICK_TITLE"), os.getenv("KAWA_PICK_ROOT")
@@ -403,9 +409,9 @@ if pick then
 			k = { k[1], k[2], k[3], "the marked" }
 		end
 		for i = 1, #k, 2 do
-			if i > 1 then spans[#spans + 1] = ui.Span("    ") end
-			spans[#spans + 1] = ui.Span(k[i])
-			spans[#spans + 1] = ui.Span("  " .. k[i + 1]):fg("21")
+			if i > 1 then spans[#spans + 1] = ui.Span("   ") end
+			spans[#spans + 1] = ui.Span(tile(k[i])):fg("21")
+			spans[#spans + 1] = ui.Span(" " .. k[i + 1]):fg("21")
 		end
 		return ui.Line(spans)
 	end, 1000, Status.LEFT)

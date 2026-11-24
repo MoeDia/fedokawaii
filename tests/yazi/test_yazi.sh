@@ -710,7 +710,7 @@ key <Esc>
 sleep 1
 EOF
 )
-has "$out" "space  mark" "(open after the first Esc)"; lacks "$out" "esc cancel" "its own keys alone (§7)"; eq "$(answer)" "" "cancelled: no answer"
+has "$out" $'\U000ff001\U000ff073\U000ff070\U000ff061\U000ff063\U000ff065\U000ff002 mark' "(open after the first Esc; its key a tile, §7 Keys)"; lacks "$out" "esc cancel" "its own keys alone (§7)"; eq "$(answer)" "" "cancelled: no answer"
 case_ "a long folder in the dialog's title (§7's heading: icon, name, the folder muted, the stitch): its start cut, no ellipsis, the stitch to the edge"
 L="$W/とても長い日本語のフォルダの名前がここにありますとても長い日本語のフォルダの名前/مجلد"
 mkdir -p "$L"; echo x >"$L/x.txt"

@@ -35,7 +35,7 @@ state() { rm -rf "$XDG_STATE_HOME"; }
 # (the page is put where the picture is wholly in sight: from the top, j until a sixel comes)
 seen=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!dump')
 case_ "the picture is drawn as a sixel, its first step alone; the footer says the key and how far"
-has "$seen" "sixel "; has "$seen" "space  bksp  step  1 of 3"; lacks "$seen" "<svg"; lacks "$seen" "data-step"
+has "$seen" "sixel "; has "$seen" $'\U000ff001\U000ff073\U000ff070\U000ff061\U000ff063\U000ff065\U000ff002\U000ff001\U000ff062\U000ff06b\U000ff073\U000ff070\U000ff002 step  1 of 3'; lacks "$seen" "<svg"; lacks "$seen" "data-step"
 case_ "nothing moves by itself: a second later no new sixel"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!wait' 1 '!dump' '!sixels')
 eq "$(grep -c '^sixel' <<<"${s##*--- cursor}")" 0 "a sixel by itself"

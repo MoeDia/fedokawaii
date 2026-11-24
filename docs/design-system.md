@@ -549,7 +549,7 @@ content, inside its margin of one cell:
   between any two tabs. Tab / Shift+Tab, ← / → and a click change it. A pane beside the list
   starts its heading level with the tabs and its first line level with the list's first row.
 - **Footer**: any screen with a key of its own shows that one on its last line — the key a tile (**Keys**), what it does
-  in `muted`, its state in `strong`. Keys every list has (enter, tab, esc) are not one: a menu shut tight (Super+U,
+  in `muted`, its state in `strong`, three columns between two. Keys every list has (enter, tab, esc) are not one: the room of the lessons and a menu shut tight (Super+U,
   ichimai) has no footer. The rest of the app's keys are in Super+/ (it knows the app).
 - **The menus' grid** (ichimai, one sheet; the other menus follow it): the window is its content and
   nothing more, measured in cells (8 × 20 px) from the inside out. Super+U: **88 × 15** cells, **723 × 320 px** —
@@ -618,8 +618,10 @@ content, inside its margin of one cell:
   coding, days) and what is left; narrower, the days' Meter alone. No streak, no score: a day missed costs nothing.
   **The room** (`kawa-learn`'s first screen): under its **Heading**, **Today** — a frame `edge2` spanning the cursor's row,
   `today` `strong` beside the seal, the day's pair as seals (stamped `accent_text`, waiting `faint`) and the time on the right, the
-  lesson's name `strong` bold, its idea's first sentence `muted` when two lines hold it whole; a window too short for it and the
-  rows, no frame. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
+  lesson's name `strong`, its idea's first sentence `muted` when two lines hold it whole; a window too short for it and the
+  rows, no frame. Its rows are few (S154.5: nine until 24 Nov): start, lessons, review, progress, handbook, and the first
+  tour until it was seen — each its sign and its value, no bare key letter, no footer; the week, the badges and the concept
+  map are their letters' (w b m, f the tour again: Super+/ has them). **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
   `strong`), the counts `muted`; the belts as a ladder of segments lit to his, what the next asks; the badges as stars (won
   `accent_text`, to come `edge2`) and the next one to win.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as
@@ -627,7 +629,7 @@ content, inside its margin of one cell:
   their icons, in docs/lesson-standard.md's order — `remember` (hourglass), `example` (brush), `idea` (lantern), `exercise`
   (pen), `check`, `behind the scenes` (shoji), `mistakes` (cross), `quiz` (speech), `next` (chevron); a lesson of standard 1
   the idea bare, then `exercise` and `check` — a row of paper, the screen's own keys (`enter  answer it`, `enter  run it`,
-  `enter  next: NAME`, `enter  the day`, `s  hint`, `s  answer`, `space  bksp  step  1 of 3`) on the last
+  each key a tile: `enter` next: NAME, `enter` the day, `s` hint, `s` answer, `space` `bksp` step 1 of 3) on the last
   line. `s` gives help a layer at a time: the nudge, the bigger hint, the answer (the quizzes' own under their questions,
   `muted`), none again. A picture: drawn from the lesson's own words for it at the terminal's pitch (its unit an eighth of a
   cell), centred by its ink, to the pixel, over its rows, every edge on a whole pixel, strokes 2 px square-cornered, its words in Sumi Term

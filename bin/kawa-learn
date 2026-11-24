@@ -67,6 +67,7 @@ ROOM_W = 60         # the room's list at most
 TODAY_ROWS = 7      # the room's today at most: frame, head, gap, name, two lines of its idea, frame
 PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
          "progress": "p", "badges": "b", "map": "m", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
+LETTERS = "wbmf"    # the parts with no row in the room: their letter opens them
 ASIDES = ("review", "map", "about", "badges", "progress")   # the room's parts drawn as a page of rows
 UNROLL = 0.18       # a lesson opening, seconds (§11: the unroll, 180 on de)
 PRESS = 0.09        # a tour page's keys held down, seconds: 13 frames at 144 Hz, then up (§11: a press)
@@ -128,6 +129,25 @@ def lit(runs, words):
     """the cursor's row (§7 Cursor): every run on the select tint, its name and picture (the runs at WORDS)
     text_on_select, every other ink its own (a key letter, a mark, a value: B4 G3-07)"""
     return [(t, mix(SELECT, ON_SELECT if i in words else ink)) for i, (t, ink) in enumerate(runs)]
+
+
+def tile(key):
+    """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's ASCII
+    code, then U+FF002."""
+    return ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in key) + "\U000ff002", MUTED)
+
+
+def keys_runs(*pairs):
+    """A screen's own keys (§7 Footer): each its tiles (two keys side by side: "space bksp"), what it does muted, its
+    state strong; three columns between two."""
+    out = []
+    for key, what, *state in pairs:
+        if out:
+            out.append(("   ", ""))
+        out += [tile(k) for k in key.split()] + [(" ", ""), (what, MUTED)]
+        if state and state[0]:
+            out += [("  ", ""), (state[0], STRONG)]
+    return out
 
 
 def plain(runs):
@@ -1365,13 +1385,11 @@ class App:
             self.draw_pane(put, x0 + lw + 3, pw, rows)
         elif rows >= 16:
             self.meter(put, rows - 4, x0 - 3, "days", *self.days_done())
-        foot = [("enter", ""), ("  ", ""), ("open", MUTED)]
-        if len(course.days) > 1 and self.last_day()[0] > 1:
-            foot += [("    ", ""), ("← →", ""), ("  ", ""), ("another day", MUTED)]
-        for k, what in (("r", "review"), ("m", "map"), ("a", "week")):
-            more = [("    ", ""), (k, ""), ("  ", ""), (what, MUTED)]
-            if x0 + run_cols(foot + more) < self.term.cols:      # (what does not fit whole is left out)
-                foot += more
+        pairs = [("< >", "another day")] if len(course.days) > 1 and self.last_day()[0] > 1 else []
+        for more in (("r", "review"), ("m", "map"), ("a", "week")):
+            if x0 + run_cols(keys_runs(*pairs, more)) < self.term.cols:      # (what does not fit whole is left out)
+                pairs.append(more)
+        foot = keys_runs(*pairs)
         if rows > 6:
             put(rows - 2, x0, foot)
         if rows > 8:
@@ -1867,26 +1885,18 @@ class App:
             return [(self.icon("CHEVRON_RIGHT"), ACCENT_TEXT), ("  ", ""), (self.typed(w), "")]
         le = self.lesson
         done = le["id"] in self.course.done
-        out = []
-
-        def key(k, what, state=""):
-            if out:
-                out.append(("    ", ""))
-            out.extend([(k, ""), ("  ", ""), (what, MUTED)])
-            if state:
-                out.extend([("  ", ""), (state, STRONG)])
-
+        pairs = []
         if self.at_end():
             if not done:
-                key("enter", "answer it" if le["check"]["kind"] == "ask" else "run it")
+                pairs.append(("enter", "answer it" if le["check"]["kind"] == "ask" else "run it"))
             else:
                 n = self.after(le)
-                key("enter", "next: " + n["title"] if n else "the day")
-        key("s", *self.next_layer())
+                pairs.append(("enter", "next: " + n["title"] if n else "the day"))
+        pairs.append(("s", *self.next_layer()))
         name = self.in_sight()
         if name:
-            key("space  bksp", "step", f"{self.step(name)} of {self.page.pictures[name].steps}")
-        return out
+            pairs.append(("space bksp", "step", f"{self.step(name)} of {self.page.pictures[name].steps}"))
+        return keys_runs(*pairs)
 
     def next_layer(self):
         """what s does next, and where help stands: (the key's words, its state)"""
@@ -2044,22 +2054,18 @@ class App:
 
     # ── the room: everything of learning, one list (S63.A.1) ─────────────────────────────
     def rooms(self):
-        """(key, icon, name, value) of the room's rows, in their order"""
+        """(key, icon, name, value) of the room's rows, in their order: few (S154.5) — the week, the badges and the
+        map are their letters' (Super+/ has them, LETTERS), the tour a row until it was seen"""
         c = self.course
         n = c.next_lesson()
         done, total = self.days_done()
         due = len(c.due())
-        belt, _ = review.rank(c.done, c.reviews())
         c_done, c_all = self.lessons_done()
         return [("s", "BOOK", "start", n["title"] if n else "today's pair is done"),
                 ("l", "MORTARBOARD", "lessons", f"{done} of {total} days"),
                 ("r", "SEAL", "review", f"{due} due" if due else "nothing due"),
-                ("w", "CALENDAR", "the week", belt),
                 ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
-                ("b", "STAR", "badges", f"{sum(1 for b in self.badges() if b[1] >= b[2])} of {len(self.badges())}"),
-                ("m", "SPROUT", "concept map", ""),
-                ("f", "KAKEJIKU", "first tour", "seen" if self.gs["toured"] else ""),
-                ("h", "PAGES", "handbook", self.gs["chapter"])]
+                ("h", "PAGES", "handbook", self.gs["chapter"])] + ([] if self.gs["toured"] else [("f", "KAKEJIKU", "first tour", "")])
 
     def go_home(self):
         self.screen = "home"
@@ -2127,33 +2133,30 @@ class App:
         self.heading_row(put, 1, x0, w, "MORTARBOARD", "learning", f"day {min(done + 1, total)} of {total}")
         self.hits = {}
         rooms = self.rooms()
-        # (today's step in its frame above the rows when the window holds both whole; then rows 3
-        # to the foot's row less one; short of them, the foot goes, then the list scrolls to keep
-        # the cursor's row: never a row over another)
+        self.at = min(self.at, len(rooms) - 1)        # (the tour's row gone)
+        # (today's step in its frame above the rows when the window holds both whole; then the rows, to the
+        # last but two; short of them, the list scrolls to keep the cursor's row: never a row over another)
         top = 3
         if rows - 5 - TODAY_ROWS - 1 >= len(rooms) and w >= 30:
             top += self.today_card(put, top, x0, w) + 1
         fit = rows - top - (2 if rows - top - 2 >= len(rooms) else 0)
         first = min(max(0, self.at - fit + 1), max(0, len(rooms) - fit))
-        for i, (key, icon, name, value) in enumerate(rooms):
+        for i, (_, icon, name, value) in enumerate(rooms):
             if not first <= i < first + fit:
                 continue
             r = top + i - first
             self.hits[r] = i
-            room = w - 9 - cols(name) - 3
+            room = w - 5 - cols(name) - 3
             # (the value, cut at a word to what is left; nothing in its place)
             value = plain(wrap([(value, "")], max(1, room))[0]) if cols(value) > room else value
-            pad = " " * max(2, w - 8 - cols(name) - cols(value))   # (to the heading's last column)
+            pad = " " * max(2, w - 4 - cols(name) - cols(value))   # (to the heading's last column)
             if i == self.at:
-                put(r, x0 - 1, lit([(" ", ""), (key, FAINT), ("    ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
-                                    (pad, ""), (value, MUTED), (" ", "")], {3, 5}))
+                put(r, x0 - 1, lit([("  ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
+                                    (pad, ""), (value, MUTED), (" ", "")], {1, 3}))
             else:
-                # (a row's sign muted at rest, as every menu's: design-system's app icon, S114.9, F11)
-                put(r, x0, [(key, FAINT), ("    ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
-                                (pad, ""), (value, MUTED)])
-        foot = [("enter", ""), ("  ", ""), ("open", MUTED), ("    ", ""), ("q", ""), ("  ", ""), ("close", MUTED)]
-        if rows - 5 >= len(rooms):
-            put(rows - 2, x0, foot)
+                # (a row's sign muted at rest, as every menu's: design-system's app icon, S114.9, F11; its letter
+                # still opens it: Super+/ has the letters)
+                put(r, x0, [(" ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""), (pad, ""), (value, MUTED)])
         self.term.write("\x1b[?1000;1003;1006l")
         self.show([ansi(x) for x in lines], None, False, "\x1b[?25l")
 
@@ -2209,10 +2212,11 @@ class App:
             self.at = 0
         elif k in ("G", "end"):
             self.at = len(rooms) - 1
-        elif k == "enter" or k in keys:
-            if k in keys:
-                self.at = keys.index(k)
+        elif k == "enter":
             self.enter_room(rooms[self.at][0])
+        elif k in keys or k in LETTERS:
+            self.at = keys.index(k) if k in keys else self.at
+            self.enter_room(k)
 
     def enter_room(self, key):
         if key == "s":
@@ -2504,8 +2508,6 @@ class App:
                 put(r, x0 - 1, lit(runs, {len(lead_runs) + 1}))
             else:
                 put(r, x0, lead_runs + [(name, ink if c["text"] else MUTED), (pad, "")] + mark)
-        if rows > 4:
-            put(rows - 2, x0, [("enter", ""), ("  ", ""), ("read", MUTED), ("    ", ""), ("esc", ""), ("  ", ""), ("back", MUTED)])
         self.term.write("\x1b[?1000;1003;1006l")
         self.show([ansi(x) for x in lines], None, False, "\x1b[?25l")
 
@@ -2560,14 +2562,13 @@ class App:
         return i if 0 <= i < len(g) else None
 
     def reader_footer(self, w):
-        out = []
+        back, on = ("esc", "chapters"), []
         if self.at_end():
             n = self.next_chapter(1)
-            out = [("enter", ""), ("  ", ""), ("next: " + self.guide[n]["name"] if n is not None else "the chapters", MUTED), ("    ", "")]
-        out += [("esc", ""), ("  ", ""), ("chapters", MUTED)]
-        if run_cols(out) > w:           # (the chapter's name goes before the words fold: "next" alone)
-            out = ([("enter", ""), ("  ", ""), ("next", MUTED), ("    ", "")] if self.at_end() else []) + out[-3:]
-        return out
+            on = [("enter", "next: " + self.guide[n]["name"] if n is not None else "the chapters")]
+        if run_cols(keys_runs(*on, back)) > w:      # (the chapter's name goes before the words fold: "next" alone)
+            on = [("enter", "next")] if on else []
+        return keys_runs(*on, back)
 
     def key_reader(self, k):
         if isinstance(k, tuple):
@@ -2686,14 +2687,14 @@ class App:
             for k in range(n):
                 pips += [(self.icon("SEG") if k <= i else self.icon("SEG_HOLLOW"), ACCENT if k == i else (MUTED if k < i else FAINT)), (" ", "")]
             lines[rows - 4] = margin + ansi(pips[:-1])
-        foot = []
+        on = []
         if i < n - 1:
-            foot = [("enter", ""), ("  ", ""), ("next", MUTED), ("    ", "")]
+            on = [("enter", "next")]
         elif t and t["next"] is not None:
-            foot = [("enter", ""), ("  ", ""), ("next: " + self.guide[t["next"]]["name"], MUTED), ("    ", "")]
-        foot += [("esc", ""), ("  ", ""), ("back", MUTED)]
+            on = [("enter", "next: " + self.guide[t["next"]]["name"])]
+        foot = keys_runs(*on, ("esc", "back"))
         if run_cols(foot) > w:          # (the chapter's name goes before the words fold: "next" alone)
-            foot = [("enter", ""), ("  ", ""), ("next", MUTED), ("    ", ""), ("esc", ""), ("  ", ""), ("back", MUTED)]
+            foot = keys_runs(("enter", "next"), ("esc", "back"))
         if rows > 4:
             lines[rows - 2] = margin + ansi(foot)
         self.term.draw(lines, "\x1b[?25l")
@@ -2725,7 +2726,7 @@ class App:
         """--part NAME: straight into that part of the room (Super+U's learning rows)"""
         keys = [r[0] for r in self.rooms()]
         self.go_home()
-        self.at = keys.index(PARTS[part])
+        self.at = keys.index(PARTS[part]) if PARTS[part] in keys else 0
         self.enter_room(PARTS[part])
 
     def run(self, start=None, part=None):

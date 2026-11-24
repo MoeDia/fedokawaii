@@ -216,15 +216,16 @@ assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in
 
 case_ "the room (S63.A.1): every part in one list, a letter goes there, Esc comes back, Super+Q resumes, too small says so"
 clean; s=$(pty 118x40 '!dump' | screens)
-for w in learning start lessons review "the week" "concept map" "0 of 3 days" "q  close" "the panel"; do has "$s" "$w"; done
+for w in learning start lessons review progress handbook "first tour" "0 of 3 days" "the panel"; do has "$s" "$w"; done
+for w in "the week" badges "concept map"; do lacks "$s" "$w" "S154.5: few choices on the screen: $w is its letter's (Super+/), no row"; done; lacks "$s" "close" "no footer of the keys every list has (§7 Footer)"
 s=$(pty 118x40 m '!dump' '\x1b' '!dump' | screens); has "$s" "concept map"
 s=$(pty 118x40 w '!dump' | screens); has "$s" "Cepeda"
 s=$(pty 118x40 l '\x1b' '!dump' | screens); has "$s" "start"
 # (Super+Q is a hang-up: the next start is the part he was in, a lesson at its place)
 clean; python3 -B -I "$C/learn_pty.py" 118x40 '\r' '!wait' 0.5 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" page
-s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' '!hup' | screens); has "$s" "the panel"; has "$s" "Super+U"; lacks "$s" "concept map"
+s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' '!hup' | screens); has "$s" "the panel"; has "$s" "Super+U"; lacks "$s" "handbook"
 python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" day
-s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "concept map"
+s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "handbook"
 python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" home
 s=$(pty 39x10 '!dump' | screens); has "$s" "make the window bigger"; has "$s" "39 × 10 now, 40 × 10 at least"; lacks "$s" "lessons"
 s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"
@@ -233,24 +234,25 @@ s=$(pty 20x10 '!dump' | screens); has "$s" "make the window"; lacks "$s" "…"
 clean; rec 2026-01-01 the-panel
 s=$(pty 118x40 p '!dump' | screens); has "$s" "1 of 6 lessons"; has "$s" "1 of 3"; has "$s" "white belt"; has "$s" "to the yellow belt"
 s=$(pty 118x40 b '!dump' | screens); has "$s" "the first seal"; has "$s" "1 of 10"; lacks "$s" "Traceback"
-s=$(pty 118x40 '!dump' | screens); has "$s" "progress"; has "$s" "badges"; has "$s" "17 %"
+s=$(pty 118x40 '!dump' | screens); has "$s" "progress"; has "$s" "17 %"
 # (F16, v9 rule 1: never bold — the home with today's card, a lesson's page, progress, badges)
 for k in '!dump' "s" "p" "b"; do eq "$(pty 118x40 "$k" '!dump' | grep '^--- bold')" "--- bold 0" "bold after '$k'"; done
 s=$(pty 118x40 --arg --part --arg badges '!dump' | screens); has "$s" "the first seal"
-s=$(pty 60x10 G '!dump' | screens); has "$s" "concept map"; lacks "$s" "q  close"; lacks "$s" "start "
+s=$(pty 40x10 G '!dump' | screens); has "$s" "first tour"
 rc 2 kawa-learn --part nonsense </dev/null
-# (B4 G3-07, §7 Cursor: the name and picture text_on_select (25), every other ink its own: the key letter faint 22, a mark and a value as at rest)
+# (B4 G3-07, §7 Cursor: the name and picture text_on_select (25), every other ink its own: a mark and a value as at rest; no bare key letter before it, S2.8)
 clean
+tile() { python3 -I -c 'import sys; print("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in sys.argv[1]) + "\U000ff002", end="")' "$1"; }   # (a key as §7 draws it)
 cur() { pty 118x40 "$@" '!wait' 0.3 '!dump' | sed -n '/^--- cursor/{n;p}'; }
-eq "$(cur)" "s:22 󾀻  start:25 the panel:21" "the room's cursor row"
+eq "$(cur)" "󾀻  start:25 the panel:21" "the room's cursor row"
 eq "$(cur l)" "󾃻:20 󾀯  the panel:25 10 min:21" "a lesson's cursor row (the next one: its seal in accent_text)"
 eq "$(cur h j j)" "1:22 What this is:25" "the handbook's cursor row (a chapter: its number faint)"
 # (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
-clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "enter  next"
+clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "$(tile enter) next"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the arrow at the right end of the bar"; has "$s" "close it with"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "7 of 7"; has "$s" "next: Windows, workspaces and keys"; has "$s" "ch. 7"; has "$s" "Tiling, in pictures"
 grep -qx toured "$ST/learn.guide" && _ok || _no "the tour's end not kept"
-s=$(pty 118x40 '!dump' | screens); has "$s" "Windows, workspaces and keys"; has "$s" "seen"
+s=$(pty 118x40 '!dump' | screens); has "$s" "Windows, workspaces and keys"; lacks "$s" "first tour" "its row goes once it was seen"
 s=$(pty 118x40 h '!dump' | screens); has "$s" "handbook"; has "$s" "Part I — Before you start"; has "$s" "What this is"
 s=$(pty 118x40 h g '\r' '!wait' 0.5 G '!dump' '\x1b' '!dump' | screens); has "$s" "How to read this book"; has "$s" "next: Part I — Before you start"; has "$s" "1 of 58 read"
 clean; python3 -B -I "$C/learn_pty.py" 118x40 h g j j '\r' '!wait' 0.5 ' ' ' ' '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" reader

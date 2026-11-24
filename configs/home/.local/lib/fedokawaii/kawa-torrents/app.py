@@ -1737,17 +1737,23 @@ def cut_file(name, n):
     return cut(stem, n - len(end) - 1) + "." + end
 
 
+def tile(key):
+    """A key on a text screen (§7 Keys): whole cells of Sumi Icons Term, U+FF001, then U+FF000 + each letter's ASCII
+    code, then U+FF002."""
+    return ("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in key) + "\U000ff002", MUTED)
+
+
 def keys_spans(keys, w):
-    """As many of KEYS as fit in W, whole; four columns between two."""
+    """As many of KEYS as fit in W, whole (§7 Footer): the key a tile, what it does muted; three columns between two."""
     out, used = [], 0
     for key, what, state in keys:
-        n = cells(key) + 2 + cells(what) + (2 + cells(state) if state else 0)
-        if used + (4 if used else 0) + n > w:
+        n = cells(key) + 2 + 1 + cells(what) + (2 + cells(state) if state else 0)
+        if used + (3 if used else 0) + n > w:
             break
         if used:
-            out.append("    ")
-            used += 4
-        out += [key, "  ", (what, MUTED)]
+            out.append("   ")
+            used += 3
+        out += [tile(key), " ", (what, MUTED)]
         if state:
             out += ["  ", (state, STRONG)]
         used += n
