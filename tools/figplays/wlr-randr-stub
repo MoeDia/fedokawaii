@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+printf '%s\n' 'HDMI-A-1 "Gigabyte Technology Co., Ltd. M27Q 24013"' '  Enabled: yes' '  Modes:' '    2560x1440 px, 143.912003 Hz (preferred, current)' \
+ 'DP-1 "Dell Inc. DELL U2720Q 1234"' '  Enabled: yes' '  Modes:' '    1920x1080 px, 60.000000 Hz (preferred, current)'

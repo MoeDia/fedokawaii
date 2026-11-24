@@ -3881,7 +3881,7 @@ Three keys cover it:
 
 The terminal needs Shift because **Ctrl+C** there stops the running program (§11.10).
 
-<!-- fig:clipboard | The clipboard history (Super+V) on both themes: newest first, the full text or the picture itself underneath. -->
+<!-- fig:clipboard | The clipboard history (Super+V) on both themes: newest first, the entry under the cursor shown whole underneath (a picture here, a long text the same way). -->
 
 > **On Windows.** **Win+V** is **Super+V** here: the clipboard history, pictures included. In
 > Windows Terminal, too, Ctrl+C stops a program and copying needs Ctrl+Shift+C.
@@ -4275,8 +4275,8 @@ In yazi and in every file dialog (uploads in Firefox included), **M** shows the 
 
 <!-- fig:yazi-drives | M in yazi: the drives, the open one lit; Enter goes there, e ejects it. -->
 
-The list is a small box titled *drives*: the open drives' icons lit, the closed ones grey, and
-along the bottom *enter open · e eject · esc close*. With nothing plugged in it says *nothing
+The list is a small box titled *drives*: each drive with its size, its file system and *open* or
+*closed* (the open one lit), and along the bottom the keycap *e eject*. With nothing plugged in it says *nothing
 plugged in*. `~/Drives` keeps itself up to date as drives open and close; a file or folder of
 yours put there is left alone.
 
@@ -14911,7 +14911,7 @@ that says where it sits (`-3 +3`: line 3, before and after); `-` lines go, `+` l
 
 Stage the first hunk only, and *Files* shows `MM local.sh`: one change staged, one not.
 
-<!-- fig:lazygit-stage | Staging by hunk: the unstaged changes on one side, the staged ones on the other, the selected hunk highlighted. -->
+<!-- fig:lazygit-stage | Staging by hunk: the unstaged changes above, the staged ones below, the line under the cursor marked by a block at each edge. -->
 
 In this view **d** removes the selected change **from the file** (in the staged pane, it
 unstages it); **E** opens the hunk in neovim to edit it before staging. Neovim shows the same
