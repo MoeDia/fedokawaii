@@ -149,7 +149,9 @@ function M.setup()
   local group = vim.api.nvim_create_augroup("kawa_statusline", { clear = true })
   -- what the line says and neovim does not know it says: drawn again when that changes
   vim.api.nvim_create_autocmd({ "ModeChanged", "DiagnosticChanged", "RecordingEnter", "RecordingLeave" }, {
-    group = group, callback = function() vim.cmd.redrawstatus() end,
+    -- (a tick later: redrawn inside the mode change, a picker's prompt lost its cursor to column 0
+    -- after the first letter, and a live grep searched "allw" for "wall")
+    group = group, callback = function() vim.schedule(function() vim.cmd.redrawstatus() end) end,
   })
   vim.api.nvim_create_autocmd("User", {
     group = group, pattern = { "GitSignsUpdate", "DapProgressUpdate" }, callback = function() vim.cmd.redrawstatus() end,

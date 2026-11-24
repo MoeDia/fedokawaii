@@ -27,5 +27,12 @@ snd '<Esc><Esc>'; sleep 0.5
 snd ':lua Snacks.picker.grep()<CR>'; sleep 1.5; snd 'gsettings'; sleep 3
 eq "$(ex 'pumvisible()')" 0 "grep: a menu is open over the prompt"
 eq "$(ex "$shown")" 30 "grep: gsettings is on 30 lines"
+snd '<Esc><Esc>'; sleep 0.5
+# letters one by one, as typed by hand: the cursor stays after what is typed (the statusline's redraw
+# on the mode change once put it back at column 0 after the first letter)
+snd ':lua Snacks.picker.grep()<CR>'; sleep 1.5
+for c in g s e t t; do snd "$c"; sleep 0.5; done; sleep 3
+eq "$(ex 'luaeval("(function() local p=Snacks.picker.get()[1] return p.input.filter.search end)()")')" gsett "grep: the letters typed one by one keep their order"
+eq "$(ex "$shown")" 30 "grep: gsett typed by hand is on 30 lines"
 kill "$(cat "$W/pid")" 2>/dev/null
 done_
