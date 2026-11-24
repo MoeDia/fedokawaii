@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 13:10): 36 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 31 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 cm1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 13:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 12 settled in the last hour, 23.8/h over 6 h: finished Wed 25 Nov 16:00.
+ROWS LEFT (Tue 24 Nov 13:15): 36 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 31 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 cm1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 13:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 12 settled in the last hour, 23.8/h over 6 h: finished Wed 25 Nov 16:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -22,7 +22,7 @@ ROWS LEFT (Tue 24 Nov 13:10): 36 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3);
 - **The FK name** (fk1): the mock: ~/.local/share/r29/fk/fk1-mock.png.
 
 Undo of each: the commit named here or on its plan row, reverted, then the next apply.
-overseer: 12:10 Tue (deep pass), 37 open findings (O6 O9 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O64 O65 O66 O67 O68 O74 O76 O77 O78 O80 O84 O85 O88 O90 O92 O95 O96 O97 O98 O99). Checked fixed this pass: O91 O93 O94. Re-run by the overseer in a clean clone of f56da1de: test_lessons 75/0, test_lesson_wording 10/0, test_lesson_versions 18/0, test_learn_review 59/0, test_palette_shots 22/0, test_lesson_page 38/0, test_nitpicks 11/0, test_design_doc 74/0, test_nvim_picker 31/0, test_learn 273/0; palette-shots on C4 C6 C7 C-learn: 0 outside. Not re-run: test_lessons_course, test_torture, the suite (C2 on b8c6c85b, running since 09:15, not finished). Looked at full size: the eleven Guide figures since 11:05, the words, map, week and page shots, the off-switch pair; not looked at: the login and boot (O92), the live screen. New: O96 (five of the eleven figures contradict their captions), O97 (S203.2c, S207.2a, S20.13 closed over a remainder, S21.1a replaced by a block that does not say it, a day's floor lowered to 15 minutes), O98 (words to read in faint: 3.26 : 1 light, 4.59 dark; the lesson still titled Nine desks, the desktop has three), O99 (load 120 at 12:01 with his gamescope running; the suite units at Nice 0). Test lines changed and read: Part 2 alone 25-30 to 15-30 minutes (O97); the rest of f56da1de's tests add cases. Pace since 11:05: 13 commits; lane C one feature commit (f56da1de) and O94; lane A eleven figures and notes; nitpicks 688 to 669. Order: no tag. Budget: meter not readable (O61); no limit notice read this pass. Performance: no new framestat reading, A9 waits for his dwl. Liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer active; B and D off by O49. FK1.0 DONE: no.
+overseer: 13:10 Tue (regular pass), 39 open findings (O6 O9 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O64 O65 O66 O67 O68 O74 O76 O77 O78 O80 O84 O88 O90 O92 O95 O96 O97 O98 O99 O100 O101 O102). Closed this pass: O85 (the overseer's 11:04 reading was wrong). Re-run by the overseer in a clean clone of 2162582f: test_lessons_course 11/0, test_lessons 75/0, test_lesson_wording 10/0, test_lesson_versions 18/0, test_learn_review 68/0, test_lesson_page 41/0, test_nvim_picker 33/0, test_dojo 28/0, test_learn 126/0 and 273/0, test_nitpicks 11/0. Not re-run: the rest of the suite (C2 on b8c6c85b rc 0 at 12:21, read in its log; C3 on baa7617b running). Looked at full size: the five figures of 12:15-12:47. Not looked at: the live screen, the login and boot (O92), lane C's two mocks (lp4-words-a-b, lp4-page-88-66: not committed work yet). New: O100 (app-wiremix and app-bluetui contradict their captions; bluetui's selected row 1.67 : 1 dark, 1.79 light; fg2 is x01's work again), O101 (his Firefox opened with his own profile at 12:20; he is not told on ready.md, and the lanes still carry his display), O102 (S87.6 S90.2f S1.4 closed against their words; 42 audit fails on rows that ended). Uncommitted answers to O96 O97 O98 are checked next pass. Tests changed since 12:08 and read: no assertion weakened. Pace since 12:08: 8 commits; nitpicks 669 to 657; lane A five figures (app-brave left); lane C 14 lessons. Order: no tag. Budget: meter not readable (O61); no limit notice read this pass. Performance: no new framestat reading, A9 waits for his dwl; load 2.6 at 13:02. Liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer active; B and D off by O49. FK1.0 DONE: no.
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -222,7 +222,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 13:10 Dubai
+# Round 29 pulse, Tue 24 Nov 13:15 Dubai
 
 Plan: 177 done, 2 now, 1 running, 33 todo, 6 wait
 
@@ -237,8 +237,8 @@ Plan: 177 done, 2 now, 1 running, 33 todo, 6 wait
 | bar | 94 | 94 | 26 | 15 | 49 | 6 |
 | quick settings | 12 | 12 | 7 | 1 | 4 | 0 |
 | lock and login | 85 | 85 | 41 | 5 | 26 | 3 |
-| terminal and prompt | 50 | 50 | 31 | 5 | 9 | 7 |
-| launcher and menus | 46 | 46 | 30 | 5 | 10 | 3 |
+| terminal and prompt | 50 | 50 | 32 | 4 | 9 | 8 |
+| launcher and menus | 46 | 46 | 33 | 2 | 10 | 6 |
 | windows and compositor | 49 | 49 | 23 | 15 | 10 | 1 |
 | learning | 112 | 112 | 87 | 9 | 14 | 1 |
 | chess | 4 | 4 | 4 | 0 | 0 | 0 |
@@ -251,7 +251,7 @@ Plan: 177 done, 2 now, 1 running, 33 todo, 6 wait
 | docs and figures | 17 | 17 | 12 | 0 | 5 | 0 |
 | other | 89 | 89 | 32 | 4 | 50 | 0 |
 | the close (S112, S113) | 19 | 19 | 7 | 0 | 12 | 0 |
-| **all** | 708 | 708 | 374 | 70 | 235 | 24 |
+| **all** | 708 | 708 | 378 | 66 | 235 | 28 |
 
 ## Done rows
 
@@ -436,6 +436,7 @@ Plan: 177 done, 2 now, 1 running, 33 todo, 6 wait
 ## Last commits
 
 ```
+e8c8b448 Tue 13:13 r29 A: x01 O96: books (real covers, pages, bars), clipboard (11 entries, the picture under the cursor) and app-share (two screens with sizes) re-made from today's desktop and looked at 1:1 beside their captions; yazi-drives paragraph and lazygit-stage caption say what is drawn (lazygit's selection stops at delta's colour resets: a finding in ROUGH.md); the plays kept in tools/figplays (test_learn 273/0)
 2162582f Tue 12:50 r29 A: x01 O88: audit rows s61e6c s61e6c2 s61e6b2 s61e6b6 s61e6b7 pass with their commits; plan note
 24689c4f Tue 12:47 r29 A: x01 O88: app-bluetui re-made from today's desktop (kit play on docs/build/render/lib/fakebluez.py, both themes looked at 1:1; caption true; light's selected row reads badly: a finding; test_learn 273/0)
 34af374e Tue 12:45 r29 C: lp4: days 80-93 ship, the web (14 lessons, a fresh opus review, 78 fixes; course 11/0, learn 273/0); dojo starts beside Jellyfin (ports 8000-8019: 8096 was in them; test_dojo 28/0); neovim shows JSON's quotes (test_nvim_picker 33/0); a Tab in a lesson's code drawn to its stop (page 41/0); S17.3 S17.4 closed
@@ -450,7 +451,6 @@ f56da1de Tue 12:01 r29 C: lp4: days 59-79 ship (21 lessons, a fresh opus review 
 59b26966 Tue 11:53 r29 A: x01 O88: audit rows and plan note for the figures of df5c3dda (visidata, lazygit-stage, yazi-drives, share, filechooser)
 df5c3dda Tue 11:51 r29 A: -m
 93eb81f2 Tue 11:35 r29 A: x01: plan note, five figures re-made
-95900f64 Tue 11:33 r29 A: O88 x01: Guide figures clipboard notes books (with files in both lists) menu-drives menu-change re-made from today's repo desktop (kit play, both themes, looked at 1:1); wallpaper-picker not (kit has no pictures: empty preview box)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
