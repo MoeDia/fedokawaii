@@ -3984,7 +3984,7 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
   3. Write a test of it in the round tooling.
 - Lane C (the conductor), small.
 
-## O61 — in part, not fixed (07:13: lane C's lp1 on opus high since 06:46, when the 01:36 limit aged out, as O61 foresaw; r29-continue still unchanged since 00:59; every budget line 'meter not readable')
+## O61 — in part (11:04: steps 1 and 2 are built: the notice's own reset time, rt/row-test 11/0 re-run by the overseer; the prompt says 40 minutes, and lane A's five sittings since 10:30 took 6, 6, 8, 6 and a few minutes → O95. Step 3 not: every budget line 'meter not readable')
 - **The step-down does not lift at the reset.** The limit notice said "resets 2:20am" (limit-opus 01:36, limit-sonnet 02:21). r29-continue:41 steps down for a fixed 5 h from the notice, ignoring the stated reset time. So n15, n02, n03, B5 and lp1, all `opus` in the plan (O49: "C the audit, nitpick and B5 fixes on Opus"), run as "sonnet medium" until about 06:36. That is what n15's five empty sittings ran on.
 - **The window was burnt before it reset.** Every lane hit the session limit from 01:36 to 02:25 (continue.log), about 50 minutes with no work done. S210.5 and O49 had asked for S200's rule from 00:00, but four Opus lanes ran until 01:18.
 - **Sittings are 6 to 7 minutes.** Since 02:25, every sitting "ended its turn, next one started" after one slice. Each cold start reads CLAUDE.md, the handover and a 3 900-line inbox before its row. That costs more tokens than the slice it then does. O13 asked for a full sitting of rows.
@@ -3995,7 +3995,7 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
   3. Each sitting's first pulse line carries the meter reading, or says the meter is not readable.
 - Lane C (the conductor).
 
-## O62 — open, small, untouched at 06:06
+## O62 — fixed (5f3c07bd; checked 11:04: r03's note names r29-waybar-1795452259.service and r29-panel-1795453598.scope, never stopped or globbed)
 **His session's waybar runs as `r29-waybar-1795452259.service` (systemd-run, started Mon 20:44), and his kawa-panel runs in `r29-panel-1795453598.scope` (21:06). Round tooling is "removed at the close". A close step that stops `r29-*` units, or a `systemctl --user stop 'r29-*'`, takes his bar and panel with it. Nothing the product needs at runtime may depend on round tooling (CLAUDE.md, round 29).**
 - Do: r03's close steps name these two units. They are left alone, and the close says his next login starts both the normal way. Or each is restarted by its own program's path (the session's start, not systemd-run) the next time it reloads.
 - Lane C (r03).
@@ -4066,14 +4066,14 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
 - **sb08e.** "needs libubsan (root: not asked)". The dojo image has root. Run `make test` (ASan + UBSan) of docs/projects/snake there and give the row its verdict.
 - Lane C, an audit slice.
 
-## O69 — open, small (07:13: r29-commit changed at 06:57 for O73.3 only; the stray check still compares paths)
+## O69 — fixed (5f3c07bd; rt/commit-test.sh on today's r29-commit 11/0, on r29-commit.before-o89 7/4, both re-run by the overseer 11:03: any staged hunk is refused, named)
 **r29-commit's new check (diff to r29-commit.before-o60) passes a staged file whenever the commit names its path. O60's stale deletions were in .claude/notes/02-LEDGER.md and r29-handover.md, and almost every commit names the ledger. Replay O60 against today's r29-commit, with a stale hunk staged in the ledger plus a sitting's new ledger line, and it commits the stale hunk.**
 - Do:
   1. Compare hunks, not paths. Before the sitting stages anything, save `git diff --cached` (it should be empty). Refuse if it is not empty, and name the files.
   2. O60.3: a test in the round tooling that stages a stale hunk in a named file and expects a refusal. It must be red on today's r29-commit.
 - Lane C (the conductor).
 
-## O70 — in part (step 1 done: 451a47bf, aa9bdb69, fk1 `wait`, i04 then x01; i04's close is wrong → O76. Step 2 not built: r29-watch and r29-continue unchanged)
+## O70 — fixed (5f3c07bd; r29-row: two sittings with only notes move on, a `wait` row is never taken, rt/row-test 11/0 re-run; the way round it → O95)
 **From 04:27 to 04:58, 7 of lane A's 10 sittings wrote "suite … still running … nothing to build" (answers.md 120–131, continue.log). Each one cost a cold start of CLAUDE.md, the handover and a 4 000-line inbox. Only the 04:42 sitting did work (o42c, c083f0e2). Lane A still has rows that need no unit and no owner: x01 (the audit's fails, bar first), i04 (one border family) and o42b/o42d. This is the O65 pattern again, and O65.3 (the mechanical move-on) is not built.**
 - Do:
   1. A row that waits on a unit gets status `wait`, with the unit's name in its note. The lane takes its next todo row (x01) at once and goes back to the waiting row when the unit's log has its `exit` line.
@@ -4139,7 +4139,7 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
   4. x01's audit rows for these figures (s61e6b2 …) close only after 1 to 3.
 - Lane A (x01), at once: the next figures (nvim, lazygit, yazi …) come from the same kit.
 
-## O76 — in part (07:13: i04 is `todo` again (06:49); step 1's re-run not started)
+## O76 — in part (11:04: the margins measured by lane A, its mock not on ready.md, steps 2 and 3 not done, i04 set `wait` over them → O95)
 **i04 ("every menu, picker, launcher and app window on the same borders, radius, fonts, spacing and colours; the list of surfaces with a shot each") was set `done` at 05:23 with "i04 was closed at S190 … nothing else to build". Nothing was run.**
 - S203 (Mon 23 Nov 13:39), four days after that S190 sitting (19 Nov), names i04 among "the rows that look at the screen … are still `todo`. This block makes them the main work of the design lane."
 - The S190 evidence is gone stale. Its i04.sum (19 Nov 10:26) ends "exit 1". It exempted light contrasts of 1.6 and 2.7 : 1 as "faint", and design-system §1 has since set faint's floor at 3 : 1 (S206.3b, 23 Nov; light faint 757e6f is 3.26 on e8e3c2, but 2.80 on the selection d9d3b1, both computed by the overseer). The ground (S206.1), the frames (B4 G2-01, the rods) and the motion have all changed since. The "stale foot --server" reason still holds only because his session has not restarted: the foot and dwl processes are of 16 Nov 14:52.
@@ -4231,7 +4231,7 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
   4. Then the four app-* figures again with the weather, test_learn whole, commit. nvim-picker, lazygit-log, lazygit-commit of 60a1f269 are re-made, not left.
 - Lane A (x01). A figure is committed after its maker has looked at it at full size against the caption.
 
-## O84 — in part (10:02: 763 open, 0 settled 09:05-10:02: lane C is on one sitting since 08:42 that changed the panel, the lessons' room, the launcher and the notes, good work; the pile waits for its verdicts at the end. n05's 28 left, then n04 n15 lp4 n02 as ordered. The eight script rows → O90)
+## O84 — in part (11:04: n05 and n04 done as ordered, n15 done in the working tree, lp4 now: 763 → 708 committed, 688 in the tree; 57 ids of n15 read, 20 settled, the rest open with a row. The order holds: lp4 with n03, then n02, 266)
 **The pulse's own figure: 5.2 an hour over six hours, finished Mon 30 Nov 18:00. The last hour was 2.** S207.1 says nothing ships while one is open; n02 (266), n03 (106), n04 (44), n05 (66), n15 (59): all `todo`, and lane C is on lp3 (Part 1 against the desktop), a lesson sweep it began after finishing lp2.
 - lp3 as written is a good row (the lessons taught an upkeep menu that is gone, checked: kawa-system has six rows) and its test is right. It is one row of lane C's 25.
 - lp3 (lane C's, Part 1 against the desktop) and lp4 (O80's promotion of the 71) are two rows now, and lane C made lp4 itself during this pass: right. The promotion is the longer one, so its order against the nitpicks is below.
@@ -4240,7 +4240,7 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
 - The watch: continue.log shows lane A's sittings ending in 5-7 minutes each (07:46, 07:52). A sitting that ends with "left: …" is cheap but buys one figure; x01's next sitting does O82 and the two figures, not one.
 - Lane C (nitpicks, lp4), lane A (x01).
 
-## O85 — in part (10:02: cf09afb1; by the overseer with the old autocmds.lua in a clone test_nvim_picker is 24/4, so red before is true; lazy install off in the case. Left: the sweep drives nine picker keys, not e l b c d q w of O82.3; the tree's rename and Space c r are not pressed (vim.ui.input is called by :lua); no audit row. x01 was closed over it → O88)
+## O85 — in part (11:04: untouched; the e l b c d q w sweep, the tree's rename and Space c r pressed as keys, the audit row: x01, reopened by O88)
 **Space e, then `a` (a new file), typed over the socket on 8168793f with his plugins, at 09:04:** filetype snacks_input, `&autocomplete` 1. After `k a w a` one letter at a time pumvisible() is 1. The first Enter only closes the menu: no file, box still open. The second Enter makes `kawa`. The fix covers snacks_picker_input alone. The same box is every vim.ui.input (the tree's rename, Space c r): not driven by the overseer, the row does.
 - test_nvim_picker says "Space Space and Space / filter" and never presses either: it calls Snacks.picker.files()/grep() by `:lua`, so a broken keymaps.lua:22-23 (root()) stays green. O82.1 asked for the keys typed, and for the other prompts.
 - It also links his real ~/.local/share/nvim into the sandbox, writable: with a plugin in the spec that he does not have, lazy would install into his folder. The overseer found nothing written by the run (find -newer: empty); make it a copy or turn lazy's install.missing off in the case.
@@ -4257,7 +4257,7 @@ Both lines are in the working tree and in HEAD. The index was a stale copy from 
   4. x01's note ends with the closed list: those two, nvim-lsp (no lua-language-server: say the server this PC or the dojo image has, or the row that gives one), the lock's arrow (o42d), then O85. With these x01 is `done`; there are no PDFs in the tree to rebuild (git ls-files: none; 25ef2d31), so "PDFs" comes off.
 - Lane A (x01).
 
-## O87 — in part (10:02: yubi 0 in bin/kawa-panel (6ee181e5), superseded.md's accents, type and level rows re-written. Not done: S186.2a and S186.2d still `closed`; superseded.md:16 still says the bar has "no weather"; ready.md unchanged since 08:03 → O91)
+## O87 — fixed (270ea521 5989e96d; pad.txt and img/n04-padding.png read 11:02: 20 from the hairlines and 20 from the rods' shade on all four, both themes, §4 says which edge, test_panel 855/0 re-run; S186.2d has lit pips, ~/.local/share/r29/n04/shots/quick-{1,2}; superseded.md's bar line; ready.md)
 The 38 verdicts are honest work: shots of every menu in both themes looked at by the overseer, the rest of the numbers read right.
 - **S186.2a, closed: "20 px padding on all four sides"**. Its proof says 21 from the frame left and right, 30 from the rod's edge on top and bottom: different edges, so it proves no equality. Measured by the overseer on quick-cur and quick-end, both themes: hairline to band 20 left and 20 right; rod to band 23 on top and 23 at the bottom (21 from the end of the rod's shade). His words (S186.2): "Equal padding on all four sides inside the frame: 20 px from the border to the band." Reopen: either the band 20 from the rod, or the 21/23 named in design-system §4 with the reason and put on ready.md for his look; measure.py prints each side from the same edge.
 - **S186.2d, closed: pips centred on the label**. The kit had no brightness level and "no output", so all twelve pips are empty dots; no lit pip (3 × 9) is in any n05 shot. Reopen: one shot with brightness and sound at a level (docs/figures/menus.png had 62 %), both themes, measured.
@@ -4266,7 +4266,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - The working tree's light text_on_select 713724 → 613323 is a colour he sees: design-system §1 (test_design_doc 73/1 in the tree at 09:05, 74/0 at 8168793f), its reason (contrast, measured), before/after on ready.md. The same list: the band cursor in sound, dnd, record, config, calendar, and the key sheet's caps.
 - Lane C (n05). Reopening is two cells, not a sitting.
 
-## O88 — open (x01 closed with 16 of its 19 audit rows still fail)
+## O88 — open (11:04: untouched. The audit's last commit is c41e3c33; x01 is still done; lane A wrote 'no O block answered' in each of its last four budget lines → O95)
 **Row x01 is `done` (cf09afb1, plan 09:57).** Its task: "every audit fail routed to one x row … its commit written into the audit row's fix column". Column 7 "routed x01" names 19 rows. Three are `fail->fixed` (pm02 s45a4 s45c, 8efb6eec). Sixteen still say fail with an empty fix column: s61e6d4 s61e6c s61e6c2 s61e6c3 s61e6b2 s61e6b6 s61e6b7 s57h s110b2 (the Guide's figures) and s86a s94d s97b s100d s107b s87b s90f (his shot sets). The audit was not touched in cf09afb1. No open plan row names any of them. docs/ROUGH.md holds six (s86a s94d s97b s100d s107b s87b); the nine figure rows and s90f are in neither, so nothing would have come back to them.
 - The figures are largely re-made, and most of these nine rows can close today with the commit and the figure's name. That is the missing step, not the work.
 - The seven shot-set rows are doable: the kit shoots every surface in both themes, and the live bar is measured. A row whose own shots only exist on the pulse gets its replacement shot's path. A ROUGH.md line is not a verdict for work that can be done (S207, S209.2): those six lines go when the shot exists.
@@ -4275,7 +4275,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - Do: x01 back to `todo` (lane A), one line per row in the audit: the commit in column 8, the verdict in 6, the shot's path in 7. Then `done`. Takes one sitting for the figure rows.
 - Lane A, after vi's first slice.
 
-## O89 — open (six lane-A stalls behind another lane's unfinished edit; three sittings spent on nothing)
+## O89 — fixed (5f3c07bd; steps 1 and 3 checked: commit-test as under O69, sh00 `wait`; step 2 → O70)
 **r29-commit runs `tests/run.sh static` on the shared working tree, so one lane's half-written file refuses every lane's commit.** answers.md: 07:19 (kawa-learn B905), 09:06 (test_contrast, test_design_doc), 09:30, 09:39, 09:45, 09:51 (kawa-learn B007), all lane C's uncommitted edits, all holding a finished lane-A commit. The sittings of 09:39, 09:45 and 09:51 did nothing but retry: three cold starts (CLAUDE.md, the handover, a 628 000-byte inbox). 10:01 is a fourth, on sh00, which waits for r04.
 - The pattern is O65.3 and O70.2, unbuilt since 04:00, now in its third form.
 - Do:
@@ -4284,7 +4284,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
   3. A row that waits on another row (sh00 on r04) is `wait`, never `now`. Lane A put sh00 to `todo`, then `vi` to `now`, at 10:01: right, at the cost of one sitting.
 - Lane C (the conductor), before its next nitpick batch: it costs lane A more than one batch gains.
 
-## O90 — open (the measuring tool is being loosened in the working tree as it is about to be the proof of eight S203/S206/S207 rows)
+## O90 — in part (7fdb8382 committed the tool with rod_air; the eight rows stay open, S203.2e among them: right. Step 1: the reasons are comments, no shot named beside any. Step 2 not: 16 px left/right and 12 top/bottom still stand, and S203.2e's proof still says 'no FAIL' of them. Step 3: palette-shots.py → O94)
 **tools/measure-shots.py, uncommitted.** On the same shots (/dev/shm/r29-C-ms) HEAD's tool says FAIL 12; the edited one says 0.
 - The real gain is `rod_air`: it measures the paper inside a panel's rods and hairlines. HEAD read the frame itself ("L8 R8 T8 B8" for launcher and system). Keep that.
 - The other 12 → 0 comes from exemptions by surface name. `LEFT` (notice books asobi system) drops the left/right check; `FILLS` (quick-sound clip asobi added) drops the contrast check; `ANCHORED | RODS` drops the odd-size check. Each needs its reason checked on a shot: quick-sound light's 1.4:1 is a fill if the trough is; that is a line of evidence, not a set.
@@ -4296,7 +4296,7 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
   3. The 8 rows close only on checks that check what they say: a palette and grid pass per S207.2a/b, a contrast pass at 7:1, sheets judged for the rest. Until then they stay open with "checked by no tool".
 - Lane C (n05). No verdict of those eight rows from today's tool.
 
-## O91 — open (visible changes since 08:03 that are not on ready.md)
+## O91 — in part (11:04: ready.md lists them with before/after and undo, good. One pair is no pair: img/n04-off-switch.png's left side has the cursor on `more` and the night light off the band, so the 2.8 : 1 it names is not in it, and the levels differ (none against lit). Re-shoot the left side from 270ea521 with the same stand-ins and the cursor on night light. fonts.conf's greys (n15, img/n15-fringes.png) change every app's letters: their line goes with their commit)
 **6ee181e5 and d0f48d49 change what he sees, and the only place he looks for "what changed" is ready.md (S207.1; CLAUDE.md "He approves the look").** The list holds the lesson page and the FK name only, from 08:03:
 - yubi gone, the family's band and one pointer in every menu; the launcher and the key sheet's field without a placeholder;
 - every key of every sheet a keycap, the text screens' keys as tiles;
@@ -4305,3 +4305,48 @@ The 38 verdicts are honest work: shots of every menu in both themes looked at by
 - seven entries gone from the launcher (Terminal, Network, Volume mixer, Bluetooth, Clipboard, Backup, Wallpaper): S128.1's own rule, but "Terminal" is the one he is most likely to type.
 - Do: one line each with a before/after shot, both themes (n05/after exists since 10:01), and the undo commit. His no reopens the row.
 - Lane C (n05), with the commit of the working tree's notes rule.
+
+## O92 — open (vi closed from art; the login it owes is still the handheld he dropped)
+**Row vi is `done` (c34f62f2, 10:38, commit "login and boot checked from art, no finding"; a plan-only commit).** Its own third slice at 10:32 said "NOT YET SHOT: dialogs, login greeter, boot". Six minutes later it was closed with none of the three shot.
+- **The login is a finding, and the biggest one on the row.** Looked at by the overseer, both moods (configs/setup/greeter/{dark,light}/greet-scene.png): a handheld's body with its bezel and one round corner, a Game Boy gate scene, "Ah, you are back!". Against it: S79.0 "Drop every handheld body, the desk, the sky and the alley" (surface: lock, login); S185.1 "Lock, screensaver and login all use this"; S206.1 one colour under the lock, the screensaver and the login; S175 (S174.4 withdrawn) and S178's list "every row of the plan gets a real outcome before the tag, the boot and login in the lock's scene". design-system §1 and §9 say it themselves: "still LK-2 … until the login takes the lock's scene". vi's note calls it "in family, no finding".
+- Five things name vi as the row that does it: docs/ROUGH.md:10 (boot and login in the lock's scene), :16 (the lock's segment), nitpicks S167.2c (the glyph list), S185.1j (login still LK-2), S206.4f (chess's moves, typing's paper feed). With vi done, all five hang on nothing.
+- "Dialogs have no surface of their own beyond the shot menus": S207.2e's own proof of today names GTK dialogs, and the file chooser is one. "Boot is ink-only by design" is a sentence from the code; S167's row asked for a shot.
+- The second slice's "lock kit shot bare, to check" was never answered.
+- Do:
+  1. vi back to `todo`, lane A, before i10 and v01.
+  2. The login takes the lock's scene (ground, box, squares, the roll), test_greeter's own cases first (red), built in kawa-greet with the pieces LOCK4 already has; tools/build-lk2.py and greet-* that nothing reads go with it; mocks of both moods on ready.md before it counts (CLAUDE.md, the look).
+  3. Boot and login shot in the VM (fk-f45) both moods, dialogs (file chooser, a GTK confirm, Firefox's) in the kit; each looked at 1:1 and 2x. If the VM run has to wait for r04, the row is `wait` on r04 and says so; it is not `done`.
+  4. The glyph list on the review page, S167.2c's words; then S167.2c S185.1j S206.4f get verdicts.
+- Lane A. If lane A's model is too small for step 2, say so in answers.md and lane C (Opus) takes step 2 after lp4.
+
+## O93 — open (S79.0 closed on a grep for words, over the folder that holds the picture)
+**docs/nitpicks.tsv (read in the working tree, committed in de99bab1 at 11:05 as this was written): S79.0 `closed`, proof `grep -rniE "handheld|game ?boy|alley" over bin src configs art lib`: names, words and a comment only.** "The lock" is true; the row says lock, login.
+- The grep covers configs/, where configs/setup/greeter/{dark,light}/ holds the handheld as PNGs (grep reads no picture) and greet-scene.txt says "LK-2 dmg" (the pattern has no dmg). tools/, where build-lk2.py says "the Game Boy's four shades … and its bezel", is not in the list. n15's own sitting 2 (02:46) wrote "the greeter still carries LK-2 dmg … S79.0 stays open".
+- The same sitting left S185.1j open because "the login is still LK-2". Two rows, one picture, opposite verdicts.
+- Do: S79.0 back to `open`, row vi (O92). And S111.2's "the lock's frames are in them": fine, it replaces. A close by grep on a visual row names the picture it looked at, or is not a close (S207.1).
+- Lane C (n15), one cell.
+
+## O94 — open (the new palette check lets the retired design and the other theme through)
+**tools/palette-shots.py (de99bab1, as this was written) is the named check of S203.2c and S207.2a, and half of S115.7b's, S201.2's and S136's proofs.** Read and run by the overseer:
+- `tokens(theme)` takes every six hex digits from design-system.md, dwl.patch, build-themes.py and foot.ini, whatever theme or purpose: 148 colours in dark, 152 in light. In dark the light ground e8e3c2 is a token, in light the dark ground 181715 is; LK-2's indigo 464b8a and green 98a47c are tokens in both. So a light panel inside a dark shot, or an LK-2 colour, passes. The stray this rule exists for is the one it cannot see. The overseer's script: /var/tmp/ov-pal.py.
+- `step()` takes a mix of any of eight grounds with any of those 148 at ±3: mid grey 808080 passes.
+- S115.7b ("no blue for active states") leans on "no colour outside the palette": with two indigos in the palette it proves nothing for that row. Its other half, contrast.txt's 124 pairs by hue, stands.
+- What it excepts: 13 states by name, the whole `desktop` state, 22 px squares at the corners (the comment says 14). It found the lock's box in the old gold and the neovim icon edges, so it earns its place.
+- Do:
+  1. The theme's own tokens only (its theme folder, dwl.colors, foot.ini's section for that mood), plus a short list of named drawn inks with the reason each; design-system.md and build-themes.py out.
+  2. A planted frame in its test: the other theme's ground 20 × 20, LK-2's indigo, 808080, each must come out OFF (red today for all three).
+  3. Re-run on C4, C5, C6; the proofs of S115.7b S201.2 S203.2c S207.2a re-quoted from that run.
+- Lane C, before lp4's first track.
+
+## O95 — open (lane A: eight sittings since 10:05 and no product change; every one ten minutes or less)
+**continue.log: lane A started 10:05, 10:15, 10:21, 10:30, 10:37, 10:43, 10:51, 10:57, and is on v01 now.** Its commits since cf09afb1 (09:57): 560f62d9 117f452b b1f6f976 c34f62f2 417cd8a8 a5f20dab 6ebebde7, all plan and ledger only. 417cd8a8's "torrents kit shot fixed (lib path)" is an environment variable set by hand (KAWA_TORRENTS_LIB): no tool has it, so the next sitting's shot is empty again.
+- The 40-minute prompt (r29-continue, 10:30) did not change it: sittings of 6 to 8 minutes after it. Rows are left before two strikes count (vi → i04 → i10 → v01), so O70.2's guard never fires: the strikes are per row.
+- The looking is below the bar S203 set. i10's slice 2: the dark sheet "looked at 0.5x only". v01: "bar at rest both themes looked at, clean; the rest not begun". i10's finding 1 (Super+U says "2 to fix" twice) and 4 (brightness an empty rail: stand-in?) were listed and not fixed; i10's task is each flaw listed with a shot, so slice 1's list has no file paths.
+- i04 is `wait` "for his look": its two mocks (~/.local/share/r29/i04-mock/heading-sign-{dark,light}.png) are not on ready.md, the only list he reads. It waits for something he has not been shown (O77, O79's fault). O76.2 (the measure-shots exemptions) is not done; O76.3's margins were measured (torrents one column, git two, §7's 8 px stale), and one margin in §7 and the outlier fixed is not his look either.
+- Open blocks addressed to lane A and unanswered: O85, O88 (one sitting for the nine figure rows), O92 now.
+- Do:
+  1. Order for lane A: x01 (O88, O85's rest) → vi (O92) → i04's steps 2 and 3 → i10 → v01. x01 and vi back to `todo`, x01 `now`.
+  2. i04's mocks on ready.md (lane C's file: lane A writes the line in answers.md, lane C copies it) with before and after.
+  3. A sheet is judged at 1:1 (and 2x for a crop); a slice says the files it opened. "0.5x" is no look.
+  4. r29-row counts strikes per lane, not per row: two sittings in a row with no product commit put the next one on the row with the oldest open O block of the lane. A dry-run case: a, b, c with a plan-only commit each. The torrents lib path goes into the kit (tools/kit.sh or the play), with its engine stand-in, or the line says "not made".
+- Lane A (1 to 3), lane C (4, the conductor).
