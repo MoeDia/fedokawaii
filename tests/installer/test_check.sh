@@ -88,7 +88,7 @@ back fresh; fkh unreachable api.github.com github.com release-assets.githubuserc
 chk; eq "$RC" 1; has "$OUT" "✘  unreachable: github.com"
 ( source "$W/home/fkuser/fedokawaii/lib/common.sh"; source "$W/home/fkuser/fedokawaii/lib/upstream.sh"; read_conf "$W/home/fkuser/fedokawaii/fedokawaii.conf"; STATE_DIR=$W/var/lib/fedokawaii
   d=$(pinned_dir); mkdir -p "$d" "$d-git"
-  pinned_files | while IFS=" " read -r u s; do : >"$d/$s"; done; pinned_repos | while IFS=" " read -r n r; do : >"$d-git/$n.bundle"; done; : >"$d/$YAZI_CRATES_SHA256"; : >"$d/nvim-tools.tar.zst" )
+  pinned_files | while IFS=" " read -r u s; do : >"$d/$s"; done; pinned_repos | while IFS=" " read -r n r; do : >"$d-git/$n.bundle"; done; : >"$d/$YAZI_CRATES_SHA256"; : >"$d/$BLUETUI_CRATES_SHA256"; : >"$d/nvim-tools.tar.zst" )
 chk; eq "$RC" 0 "$(grep '✘' <<<"$OUT" | head -n3 | tr '\n' '|')"; has "$OUT" "·  unreachable: github.com — the stick brings every file setup takes from it"; lacks "$OUT" "✘"
 rm -f "$W/var/lib/fedokawaii/pinned-git/mako.bundle"
 chk; eq "$RC" 1 "one bundle missing: GitHub needed again"; has "$OUT" "✘  unreachable: github.com"
