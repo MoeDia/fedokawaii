@@ -51,11 +51,15 @@ last clean state and goes on the list); the undo path; never a password, never h
   --unit=NAME …` when it takes over a minute, its summary read (failures, a count, one contact sheet). Never
   page logs, shots or diffs through the model. Touch `~/.local/share/r29/last-sitting` in long commands (the
   watch restarts a sitting silent for 10 minutes).
-- **Commit:** `~/.local/share/r29/r29-commit "MESSAGE" PATH…` (runs `tests/run.sh static` first, commits as
-  him, pushes `main`). A deleted file: name its folder. An untracked file nothing names fails
+- **Commit:** `R29_URL=<your Claude-Session link> ~/.local/share/r29/r29-commit "MESSAGE" PATH…` (since O89, 24 Nov 10:38: it
+  builds a worktree of HEAD with only the named paths, runs `tests/run.sh static` there, commits it as him, moves
+  `main` on and pushes; another lane's half-written file no longer refuses it; anything staged beforehand does (O69), so
+  never `git add` first. Dry run: `rt/commit-test.sh`). An untracked file nothing names fails
   `tests/static/test_unused.sh`. `python3 tools/regress/items.py check` must say "the list is whole" (a
   reworded test case: fix its row in `tools/regress/README.md`). Before the commit, run the tests of the area you touched (O40.3:
   r29-commit names every test that reads a committed file; a run still going is said so in the message, never "green").
+- **The conductor (24 Nov 10:40):** `r29-row` (dry run `rt/row-test.sh`): a row whose last two sittings committed nothing but notes moves
+  on to the lane's next `todo` (O70.2); a usage limit lifts at its own named reset (O61.1). A row that waits is `wait`.
 - **Times (O23):** every time written into the ledger, the plan, a commit or answers.md is `date +%H:%M` (or
   `date '+%a %d %b %H:%M'`) run in that sitting, never estimated or written ahead.
 - **Another lane's hunks in your file:** stage only yours (`git diff -U1 FILE`'s hunks → `git apply --cached`), take the
