@@ -1,6 +1,6 @@
-week 18 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 23:04, its last action: Tue 24 Nov 23:01 lane A sitting ended its turn, next one started
+week 18 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 24 Nov 23:09, its last action: Tue 24 Nov 23:07 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Tue 24 Nov 23:05): 27 plan rows open: lane A 3 (i10 v01 fk3); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 17:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 59 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 13:00.
+ROWS LEFT (Tue 24 Nov 23:10): 27 plan rows open: lane A 3 (i10 v01 fk3); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 17:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 59 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 13:00.
 
 # For you, first
 
@@ -238,6 +238,7 @@ budget: lane A, Tue 24 Nov 22:51, week ≈ 18 %, sonnet; read handover and v01 o
 budget: lane A, 22:58, week ≈ 18 %, sonnet, one headless menu shot on v01, no O blocks answered
 budget: lane A, week ≈ 18 %, sonnet; fk2 set wait (code done on fk1m, merge+suite only count at r04), v01 now; no O block answered
 budget: lane C Tue 24 Nov 23:02 opus, sitting from 22:08, week ≈ 18 % until Tue 01 Dec 00:00 (first-party), one reviewer (lp4 t5, 0.23 M tokens): S211 to S214 built (docs/RUNBOOK-r29.md), O101 O102 O92 (lg1) O100's bluetui done, lp4 done (the course whole), n02 a batch of 58; running: r29-suite-C4 (a9432b49, suite-1124-C4.log), r29-soak2 (k5, read about 06:50). Next: B5 (opus), then n02 n03 gd1 (sonnet). For the overseer: S214 means no live check by anyone until he is back; HDMI-A-1 is off while nobody touches the PC.
+budget: lane A, Tue 24 Nov 23:08, week ≈ 18 %, sonnet; O96 tool item (commit refusal of '-' messages) done in ~/.local/share/r29, rt/commit-test.sh 12/0; v01 stays now (bar states, dialogs, lock need kits); O96/O100 figure work is x01 (wait on his session)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -246,7 +247,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 23:05 Dubai
+# Round 29 pulse, Tue 24 Nov 23:10 Dubai
 
 Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 
