@@ -5,9 +5,12 @@ no adapters (bluetui's "no adapters" screen); with it, one powered adapter hci0 
 paired game controller and a paired headset, and one unpaired phone found nearby."""
 import asyncio
 import sys
-from dbus_next.aio import MessageBus
-from dbus_next.service import ServiceInterface, method, dbus_property
-from dbus_next import BusType, Variant, PropertyAccess
+import typing
+# (dbus-next 0.2.3 imports a decorator Python 3.15 took out: it only marks, so one that hands back what it got)
+typing.no_type_check_decorator = getattr(typing, "no_type_check_decorator", lambda f: f)
+from dbus_next.aio import MessageBus  # noqa: E402
+from dbus_next.service import ServiceInterface, method, dbus_property  # noqa: E402
+from dbus_next import BusType, Variant, PropertyAccess  # noqa: E402
 
 WITH_ADAPTER = len(sys.argv) > 2
 

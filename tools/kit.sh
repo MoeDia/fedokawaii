@@ -167,6 +167,9 @@ open(sys.argv[2], "w").write(re.sub(r"# >>> colours.*?# <<< colours", lambda _: 
     "$themes/.config/foot/foot.ini" "$h/.config/foot/foot.ini" || exit 2
 fi
 ln -sfn "themes/$theme" "$h/.config/fedokawaii/current"
+# (the links theme.sh makes into it, its LINKS: without them wiremix, imv and btop drew their own colours)
+while IFS=: read -r l f; do mkdir -p "$(dirname "$h/$f")" && ln -sfn "$l" "$h/$f"; done < <(
+  sed -n '/^LINKS=(/,/)$/s/^[^"]*"\([^"]*\)".*/\1/p' "$repo/theme.sh")
 # (the browser's profile as theme.sh links it: Firefox's own install profile under ~/.config/mozilla (no
 # ~/.mozilla in the kit), the palette's userChrome.css — the repository's with --repo-art — and the switch
 # that lets Firefox read it; the install's id from the session's profiles.ini, read, never written)

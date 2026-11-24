@@ -44,6 +44,8 @@ ROWS=(
   "quick:sound|setsid -f kawa-quick sound|key Escape|2"
   "quick:brightness|setsid -f kawa-quick brightness|key Escape|2"
   "quick:dnd|setsid -f kawa-quick dnd|key Escape|1.2"
+  "quick:mixer|streams; setsid -f kawa-term --float --once mixer mixer 96x29 -- wiremix|key q; streams_off|3"
+  "quick:pairing|bluez; nap 2; pairing|key q; bluez_off|3"
   "quick:quick-up|setsid -f kawa-quick; nap 4; key Down Down Up|key Escape|0.6"
   "menus:calendar|setsid -f kawa-calendar|key Escape|1.5"
   "menus:timer|setsid -f kawa-timer|key Escape|1.5"
@@ -206,6 +208,7 @@ torrents() {
 # a magnet on the clipboard as the window opens (S206.2, A5): Fedora's own, legal (torrent.fedoraproject.org, 23 Nov);
 # no .torrent new in ~/downloads, so one offer stands
 clip_magnet() { wl-copy -- 'magnet:?xt=urn:btih:e2cf0c4090c782df4edba38c22ef966fc82ac5df&dn=Fedora-Server-dvd-x86_64-45&tr=http%3a%2f%2ftorrent.fedoraproject.org%3a6969%2fannounce'; sleep 0.2; }
+. "$REPO/tools/figplays/streams.sh"; . "$REPO/tools/figplays/bluez.sh"
 # the screensaver as a look at it (kawa-saver with no --idle: it draws at once, nothing locks; --idle needs the lock's
 # PAM and the saver switch): keys only, never Return
 chord2() { wtype -s 300 -M logo -M "$1" -k "$2" -m "$1" -m logo; sleep 0.05; }   # (Super with a second key held)
