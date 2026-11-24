@@ -1,6 +1,6 @@
-week 19 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 00:04, its last action: Wed 25 Nov 00:04 lane A sitting ended its turn, next one started
+week 19 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 00:09, its last action: Wed 25 Nov 00:09 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 00:05): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 18:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 0 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 14:00.
+ROWS LEFT (Wed 25 Nov 00:10): 27 plan rows open: lane A 2 (i10 fk3); lane A | Tue 24 Nov 23:12 (lane A, sonnet): bar hover headless (kit --play hover-play.sh dark, hover-diff, /dev/shm/r29-A-v01/hv/): the pointer over the logo mark and the arrow lightens their accent (same on both ends, crop cmp.png), elsewhere only the clock's seconds differ; quick settings rows each show a hover row of their own (7 of 7 differ from rest). Light theme, urgent, dialogs, lock/suspend still NOT done; row stays now 1 (v01); lane C 24 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 18:00. Nitpicks (S207.1: nothing ships while one is open): 612 open, 0 settled in the last hour, 9.8/h over 6 h: finished Fri 27 Nov 14:00.
 
 # For you, first
 
@@ -253,7 +253,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 00:05 Dubai
+# Round 29 pulse, Wed 25 Nov 00:10 Dubai
 
 Plan: 180 done, 2 now, 1 running, 24 todo, 13 wait
 
