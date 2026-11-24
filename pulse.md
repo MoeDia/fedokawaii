@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 13:00): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 30 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 32 settled in the last hour, 23.8/h over 6 h: finished Wed 25 Nov 16:00.
+ROWS LEFT (Tue 24 Nov 13:05): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3); lane C 30 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 lp5 lw1 st01 s153 r02 r03 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 B5 k5 k6 r04 fg2 o42b o42d). Settled in the last 6 h: 9 (1.5/h); at that pace the plan is finished Wed 25 Nov 12:00. Nitpicks (S207.1: nothing ships while one is open): 657 open, 12 settled in the last hour, 23.8/h over 6 h: finished Wed 25 Nov 16:00.
 
 # Built, for your look (Tue 24 Nov 11:03; nothing waits on it, your no reopens it)
 
@@ -15,7 +15,9 @@ ROWS LEFT (Tue 24 Nov 13:00): 35 plan rows open: lane A 5 (i10 v01 x01 fk2 fk3);
 - **Letters without coloured edges** (n15): Firefox's words and a kana in the terminal had blue and orange fringes; now greys of one ink. Before | after: img/n15-fringes.png. Firefox keeps its font. Undo: the n15 commit on fonts.conf and 00-fedokawaii.
 - **The lock's box in the theme's own ground, gold and accent** (n15): the light one was a paler paper with another gold than the bar's. Before | after, dark left, light right: img/n15-lock.png. Undo: the n15 commit on tools/build-lock4.py.
 - **Firefox's first window** (n15): one blank tab, no Proton Pass page (on a fresh install).
-- **The concept map, the week, and the words** (lp4, the commit "lp4: days 59-79 ship"): the map scrolls (it cut at 34 of 105 lessons), its states stand in a column; the week's studies have their links; Esc is a key tile. New: v, every term of the course with its meaning and its lesson. Before | after, dark then light: img/lp4-asides.png; the words: img/lp4-words.png. Try after the next apply: Super+U, learn, then m, w, v. Undo: git revert that commit (the lessons of days 59-79 go with it: say "the map" and only bin/kawa-learn is put back).
+- **The concept map, the week, and the words** (lp4, f56da1de and the commit after the web track's): the map scrolls (it cut at 34 of 105 lessons), its states stand in a column; the week's studies have their links; Esc is a key tile; no word to be read is faint any more (they were 3.3 : 1 in light: muted, 7.5). New: v, every term of the course with its meaning and its day, one row a term (25 a screen; two columns, beside it, shows 14). Before | after of the map and the week: img/lp4-asides.png (before the faint change); the words, built | two columns, dark then light: img/lp4-words-a-b.png. Try after the next apply: Super+U, learn, then m, w, v.
+- **A lesson's column** (S21.1a, O97): 88 columns as built | 66 (you once said 60 to 70): img/lp4-page-88-66.png. Nothing waits: 88 stays unless you say 66.
+- **start opens the day on its review** (lw1) while cards are due, then the lesson; every fourth lesson asks you to explain it back at its end.
 - **The lights** (S186): the cooler goes dark with everything (off) and shows the temperature (on): yours to look at, quick settings, more, lights.
 - **The FK name** (fk1): the mock: ~/.local/share/r29/fk/fk1-mock.png.
 
@@ -219,7 +221,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 13:00 Dubai
+# Round 29 pulse, Tue 24 Nov 13:05 Dubai
 
 Plan: 177 done, 2 now, 1 running, 32 todo, 6 wait
 
