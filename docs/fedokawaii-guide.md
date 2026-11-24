@@ -5781,16 +5781,16 @@ here to look back at.
 ## 17.1 Modes
 
 Neovim is always in one *mode*. Its name stands in the box at the left end of the
-status line, each in a colour of its own. Esc leaves every other mode for Normal.
+status line: lit in vermilion where what you press is written, quiet where it commands. Esc leaves every other mode for Normal.
 
 | Mode | The box | You are | Get there with |
 |---|---|---|---|
-| Normal | NORMAL, vermilion | giving commands: moving, deleting, copying. Neovim starts here | Esc |
-| Insert | INSERT, teal | typing text, as in any editor | `i`, `a`, `o` and a few others (below) |
-| Visual | VISUAL, yellow | selecting text, to act on it | `v`, `V`, Ctrl+V |
-| Command-line | COMMAND, blue | typing a command after `:`, or a search after `/`; Enter runs it, Esc drops it | `:` or `/` |
-| Replace | REPLACE, red | typing over the existing text | `R` |
-| Terminal | TERMINAL, teal | in a shell inside neovim; Esc Esc, quickly, stops typing into it; then `q` hides it | Space f t |
+| Normal | NORMAL, quiet | giving commands: moving, deleting, copying. Neovim starts here | Esc |
+| Insert | INSERT, vermilion | typing text, as in any editor | `i`, `a`, `o` and a few others (below) |
+| Visual | VISUAL, the selection's pale ink | selecting text, to act on it | `v`, `V`, Ctrl+V |
+| Command-line | COMMAND, quiet | typing a command after `:`, or a search after `/`; Enter runs it, Esc drops it | `:` or `/` |
+| Replace | REPLACE, vermilion | typing over the existing text | `R` |
+| Terminal | TERMINAL, vermilion | in a shell inside neovim; Esc Esc, quickly, stops typing into it; then `q` hides it | Space f t |
 
 `:` opens the command line on the last row, in the status line's place (Tab lists what could
 come next, and completes); a search with `/` does the same.

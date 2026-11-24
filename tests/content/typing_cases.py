@@ -1162,16 +1162,16 @@ def case_geometry():
                 a.screen.draw()
                 look('result', cols, rows, cw, ch)
     canvas.Picture.send = real_send
-    # its own window: an even width and an odd height (every popup's, centred to the pixel: test_term_float), the keyboard in it
-    # at ×2 with equal margins, and whole cells at every multiple
+    # its own window: an odd height (every popup's, centred to the pixel: test_term_float) and, at the terminal's 10 px cell,
+    # the keyboard in it at ×2 with equal margins (its 61 columns in 81: 10 and 10, B4 G3-30); whole cells of 8 at every multiple
     with open(os.path.join(HERE, '..', '..', 'configs/home/.local/share/applications/kawa-typing.desktop')) as f:
         m = re.search(r'--dialog typing (\d+)x(\d+)', f.read())
     cols, rows = int(m[1]), int(m[2])
-    a.size = (cols, rows, 8, 20)
+    a.size = (cols, rows, 10, 20)
     pl = A.Stage(a)
-    if cols % 2 or not rows % 2:
-        bad.add(f'the window {cols}x{rows}: not even by odd')
-    if (pl.scale, pl.with_line) != (2, True) or pl.pic_x * 2 + pl.pic_w != cols or pl.pic_w * 8 != art.KEY_W * 2:
+    if not rows % 2:
+        bad.add(f'the window {cols}x{rows}: not of an odd height')
+    if (pl.scale, pl.with_line) != (2, True) or pl.pic_x * 2 + pl.pic_w != cols or pl.pic_w != -(-art.KEY_W * 2 // 10):
         bad.add(f'the window {cols}x{rows}: the keyboard at ×{pl.scale}, from column {pl.pic_x}, {pl.pic_w} wide')
     if any(art.KEY_W * k % 8 for k in (1, 2, 3)):
         bad.add('the keyboard not whole cells at every multiple')

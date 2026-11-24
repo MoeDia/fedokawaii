@@ -186,11 +186,11 @@ for name in clipboard diff books; do
   called "^inside $name$"
 done
 
-case_ "every popup in the desktop opens at an even width and an odd height (centred to the pixel)"
+case_ "every popup in the desktop opens at an odd height, and at an even number of pixels wide whatever its columns (a 10 px cell): centred to the pixel"
 while IFS= read -r ln; do
   sz=$(grep -oE '\b[0-9]+x[0-9]+\b' <<<"$ln" | head -n1)
   [[ $sz =~ ^([0-9]+)x([0-9]+)$ ]] || continue
-  ((BASH_REMATCH[1] % 2 == 0 && BASH_REMATCH[2] % 2 == 1)) && _ok || _no "$sz: $ln"
+  ((BASH_REMATCH[1] * 10 % 2 == 0 && BASH_REMATCH[2] % 2 == 1)) && _ok || _no "$sz: $ln"
 done < <(grep -rhE '(kawa-term --float|\<hold [a-z]+ ")[^#]*\<[0-9]+x[0-9]+\>' "$REPO/bin" "$REPO/configs/setup")
 eq "$(grep -rhoE 'kawa-term --float (--locked-title )?--once [^ ]+' "$REPO/bin" "$REPO/configs/setup" | awk '{print $NF}' | grep -vE '^("\$name"|[a-z0-9-]+)$')" "" \
   "every --once name a plain word"

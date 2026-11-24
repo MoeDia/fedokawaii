@@ -204,6 +204,24 @@ def _gap(m):
     return " "
 
 
+# what the system says when a file cannot be written, as the desktop says it (design-system §16: what is wrong, what to do;
+# the first clause alone stands on a row)
+PLAIN = {
+    "no space left on device": "the disk is full: free some room, then try again",
+    "disk quota exceeded": "the disk is full: free some room, then try again",
+    "permission denied": "may not write there: look at the folder's owner",
+    "read-only file system": "the disk is read-only: it may be failing",
+    "input/output error": "the disk does not answer: it may be failing",
+    "file name too long": "its name is too long for this disk",
+}
+
+
+def plain(what):
+    """A libtorrent or system error in the desktop's words; one it does not know, in its own, lower case."""
+    what = what.lower()
+    return PLAIN.get(what, what)
+
+
 @functools.lru_cache(maxsize=4096)                 # (asked for at every frame, for every row in sight)
 def reading(name):
     """A torrent's name as words: its dots and underscores read as spaces — a version's dots

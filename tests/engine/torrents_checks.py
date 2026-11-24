@@ -571,7 +571,7 @@ def disk_full():
     c = e.client()
     c.ask({"op": "add", "kind": "magnet", "value": t.magnet})
     err = c.wait(lambda: c.rows.get(t.hash, {}).get("word") == "failed" and c.rows[t.hash]["err"], 60, "the disk's full said")
-    assert "space" in err.lower(), err
+    eq(err, "the disk is full: free some room, then try again", "in the desktop's words (B4 G2-21)")
     time.sleep(1.5)
     eq(len(said("failed")), 1, "one critical notice")
     assert e.proc.poll() is None, "the engine goes on"
@@ -793,7 +793,7 @@ def state_words():
     mock()
     w = window(30, 44)
     w.has("finished")
-    for word in ("asking the site", "looking for it", "no one sending", "no space left on device"):
+    for word in ("asking the site", "looking for it", "no one sending", "the disk is full"):
         assert w.screen.find(word), f"{word!r} not whole at 44 columns:\n{w.screen.dump()}"
     check_screen(w.screen, 44)
 
@@ -834,10 +834,10 @@ def layout():
     s = w.screen
     eq(s.line(0)[1], w_icon("DOWNLOAD"), "the tab's icon at the content's first column")
     eq(s.line(0)[4:13], "downloads", "its name three columns on")
-    eq(s.line(1).strip(), "", "no line under it: the name says which tab (S203.2, O5)")
+    eq(s.line(1).strip(), "", "no line under it: the name says which tab (S203.2, O5), a row of paper")
     one_accent(s, "the list")
-    assert s.line(2).strip() == "", "a row of paper"
     y = row_of(w, "downloading")
+    eq(y, 2, "the list's first line under that row, level with the pane's first (§7 Tabs, B4 G2-11)")
     eq(s.line(y)[1], w_icon("DOWNLOAD"), "a heading at the content's first column")
     assert s.line(y)[4:15] == "downloading" and s.line(y)[16] == "─", s.line(y)
     assert s.line(y).rstrip().endswith("to come") and len(s.line(y).rstrip()) == 115, f"its rule, then how much, to the last column: {s.line(y)!r}"
@@ -862,7 +862,7 @@ def layout():
     edge = motion[0].rindex(" min") + 4
     eq({t.rindex(" min") + 4 for t in motion}, {edge}, "the times' edge (the SI's min, §16)")
     for name, word in (("Sintel", "looking for it"), ("Tears of Steel", "asking the site"), ("[SubsPlease]", "no one sending"), ("ubuntu-26.04", "checking"),
-                       ("archlinux", "queued"), ("The General", "no space left on device"), ("Metropolis", "could not reach it")):
+                       ("archlinux", "queued"), ("The General", "the disk is full"), ("Metropolis", "could not reach it")):
         eq(text(name).index(word) + len(word), edge, f"{word}: words in the times' place")
     def first_segment(t):
         return min(t.index(c) for c in meter_letters() if c in t)

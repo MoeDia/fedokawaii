@@ -683,7 +683,7 @@ class Engine:
         self.save_resume(h)
 
     def on_file_error(self, a):
-        i, what = tid(a.handle), a.error.message().lower()
+        i, what = tid(a.handle), common.plain(a.error.message())
         told = self.meta.setdefault("errors", {})
         if told.get(i) != what:                    # (once for each thing that went wrong)
             say(f"{i}: {what}")
@@ -725,9 +725,9 @@ class Engine:
     def trouble(self, s, i):
         """What stopped it, in words: libtorrent's own error; a full disk (it only stops writing); its files gone."""
         if s.errc.value():
-            return s.errc.message().lower()
+            return common.plain(s.errc.message())
         if s.flags & UPLOAD_ONLY and i in self.meta.get("errors", ()):
-            return self.meta["errors"][i]
+            return common.plain(self.meta["errors"][i])
         if i in self.meta.get("gone", ()):
             return "its files are gone"
         return ""

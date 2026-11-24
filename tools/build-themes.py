@@ -988,7 +988,7 @@ def kawa_inks(m):
     d = m == "dark"
     ad, de, ch = (p["bgreen"], p["bred"], p["yellow"]) if d else (p["green"], p["red"], p["yellow"])
     return [
-        ("bg", p["ground"]), ("float", p["surface"]), ("key", p["key"]), ("line", p["key"] if d else p["edge"]),
+        ("bg", p["ground"]), ("float", p["surface"]), ("key", p["key"]), ("line", p["surface"]),
         ("edge", p["edge"]), ("edge2", p["edge2"]), ("text", p["text"]), ("strong", p["strong"]),
         ("muted", p["muted"]), ("faint", p["faint"]), ("comment", EDITOR["comment"] if d else p["muted"]),
         ("red", p["red"]), ("kw", p["accent_hi"] if d else p["red"]),
@@ -1042,7 +1042,7 @@ link("lCursor", "Cursor"); link("CursorIM", "Cursor"); link("TermCursor", "Curso
 hl("CursorLine", { bg = c.cursorline })
 hl("ColorColumn", { bg = c.cursorline })
 hl("CursorColumn", { bg = c.cursorline })
-fg("CursorLineNr", c.accent, { bold = true })
+fg("CursorLineNr", c.strong, { bold = true })
 fg("LineNr", c.faint)
 fg("LineNrAbove", c.faint); fg("LineNrBelow", c.faint)
 hl("SignColumn", {})
@@ -1235,29 +1235,30 @@ return {{
             vim.api.nvim_set_hl(0, "DiagnosticFloating" .. k, {{ fg = t.text }})
             vim.api.nvim_set_hl(0, "DiagnosticUnderline" .. k, {{ sp = c, underline = true }})
           end
-          -- the status line (lua/config/statusline.lua): a tile in the mode's ink, the branch and
+          -- the status line (lua/config/statusline.lua): a tile that says the mode, the branch and
           -- the place on the key's ground, the words between in the muted ink on the line's own
           local p = ({{
 {statusline_palettes()}
           }})[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
           local function tile(name, ink)
-            set(name, {{ bg = ink, fg = ink == p.accent and p.on_accent or p.ground, bold = true }})
+            set(name, {{ bg = ink, fg = ink == p.accent and p.on_accent or ink == p.edge2 and p.strong or p.ground, bold = true }})
           end
-          tile("Normal", p.accent); tile("Insert", p.teal); tile("Visual", p.yellow)
-          tile("Replace", p.red); tile("Command", p.blue); tile("Terminal", p.teal)
+          -- (one accent a surface: the tile is lit where keys write; a selection is the muted ink's, the rest quiet)
+          tile("Normal", p.edge2); tile("Insert", p.accent); tile("Visual", p.muted)
+          tile("Replace", p.accent); tile("Command", p.edge2); tile("Terminal", p.accent)
           vim.api.nvim_set_hl(0, "StatusLine", {{ bg = p.line, fg = p.muted }})
           vim.api.nvim_set_hl(0, "StatusLineNC", {{ bg = p.line, fg = p.muted }})
           set("Key", {{ bg = p.key, fg = p.text }})
           set("Quiet", {{ bg = p.line, fg = p.muted }})
           set("File", {{ bg = p.line, fg = p.muted }})
           set("Changed", {{ bg = p.line, fg = p.text, bold = true }})
-          set("Root", {{ bg = p.line, fg = p.teal }})
+          set("Root", {{ bg = p.line, fg = p.muted }})
           set("Recording", {{ bg = p.line, fg = p.accent, bold = true }})
           set("Debug", {{ bg = p.line, fg = p.yellow }})
-          set("Added", {{ bg = p.line, fg = p.teal }})
-          set("Modified", {{ bg = p.line, fg = p.yellow }})
-          set("Removed", {{ bg = p.line, fg = p.accent }})
+          set("Added", {{ bg = p.line, fg = p.muted }})
+          set("Modified", {{ bg = p.line, fg = p.muted }})
+          set("Removed", {{ bg = p.line, fg = p.muted }})
           for k, c in pairs(d) do set(k, {{ bg = p.line, fg = c }}) end
         end,
       }})
@@ -1313,9 +1314,7 @@ def statusline_palettes():
     out = []
     for m, p in P.items():
         blue = p["bblue"] if m == "dark" else p["blue"]
-        # (the line's ground: gruvbox's bg2 slot of each mood, what its StatusLine always showed)
-        line = p["key"] if m == "dark" else p["edge"]
-        vals = [("ground", p["ground"]), ("line", line), ("key", p["key"]), ("text", p["text"]),
+        vals = [("ground", p["ground"]), ("line", p["surface"]), ("edge2", p["edge2"]), ("strong", p["strong"]), ("key", p["key"]), ("text", p["text"]),
                 ("muted", p["muted"]), ("accent", p["accent"]), ("teal", p["asagi"]), ("yellow", p["yellow"]),
                 ("blue", blue), ("red", p["red"]), ("on_accent", p["text_on_accent"])]
         out.append(f"            {m} = {{ " + ", ".join(f'{k} = "#{v}"' for k, v in vals) + " },")

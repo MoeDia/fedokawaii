@@ -128,10 +128,12 @@ def ansi(runs):
     return "".join(out)
 
 
-def lit(runs, words):
-    """the cursor's row (§7 Cursor): every run on the select tint, its name and picture (the runs at WORDS)
-    text_on_select, every other ink its own (a key letter, a mark, a value: B4 G3-07)"""
-    return [(t, mix(SELECT, ON_SELECT if i in words else ink)) for i, (t, ink) in enumerate(runs)]
+def lit(edge, runs, words):
+    """the cursor's row (§7 Cursor): its edge (EDGE, the 2 px glyph in the accent) in the cursor's column, every run on the
+    select tint, its name and picture (the runs at WORDS) text_on_select, every other ink its own (a key letter, a mark,
+    a value: B4 G3-07)"""
+    runs = [(runs[0][0][1:], runs[0][1]), *runs[1:]]
+    return [(edge, mix(SELECT, ACCENT))] + [(t, mix(SELECT, ON_SELECT if i in words else ink)) for i, (t, ink) in enumerate(runs)]
 
 
 def tile(key):
@@ -1481,7 +1483,7 @@ class App:
         title = plain(wrap([(le["title"], "")], max(1, room))[0]) if cols(le["title"]) > room else le["title"]
         pad = " " * max(2, lw - 9 - cols(title) - cols(value))
         if le is self.cursor:
-            return lit([("  ", ""), (mark, ink), ("    ", ""), (part, MUTED if done else ACCENT_TEXT), ("  ", ""), (title, ""),
+            return lit(self.icon("BAND_EDGE"), [("  ", ""), (mark, ink), ("    ", ""), (part, MUTED if done else ACCENT_TEXT), ("  ", ""), (title, ""),
                         (pad, ""), (value, FAINT if done else MUTED), (" ", "")], {3, 5})
         if quiet:
             return [("      ", ""), (part, FAINT), ("  ", ""), (title, MUTED), (pad, ""), (value, FAINT)]
@@ -2084,7 +2086,7 @@ class App:
                 ("l", "MORTARBOARD", "lessons", f"{done} of {total} days"),
                 ("r", "SEAL", "review", f"{due} due" if due else "nothing due"),
                 ("p", "USAGE", "progress", f"{round(100 * c_done / c_all) if c_all else 0} %"),
-                ("h", "PAGES", "handbook", self.gs["chapter"])] + ([] if self.gs["toured"] else [("f", "KAKEJIKU", "first tour", "")])
+                ("h", "PAGES", "handbook", self.gs["chapter"])] + ([] if self.gs["toured"] else [("f", "KAKEJIKU_SMALL", "first tour", "")])
 
     def go_home(self):
         self.screen = "home"
@@ -2158,6 +2160,7 @@ class App:
         top = 3
         if rows - 5 - TODAY_ROWS - 1 >= len(rooms) and w >= 30:
             top += self.today_card(put, top, x0, w) + 1
+            rooms = [(k, i, n, "" if k == "s" else v) for k, i, n, v in rooms]   # (its name is the card's, said once)
         fit = rows - top - (2 if rows - top - 2 >= len(rooms) else 0)
         first = min(max(0, self.at - fit + 1), max(0, len(rooms) - fit))
         for i, (_, icon, name, value) in enumerate(rooms):
@@ -2170,7 +2173,7 @@ class App:
             value = plain(wrap([(value, "")], max(1, room))[0]) if cols(value) > room else value
             pad = " " * max(2, w - 4 - cols(name) - cols(value))   # (to the heading's last column)
             if i == self.at:
-                put(r, x0 - 1, lit([("  ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
+                put(r, x0 - 1, lit(self.icon("BAND_EDGE"), [("  ", ""), (self.icon(icon), MUTED), ("  ", ""), (name, ""),
                                     (pad, ""), (value, MUTED), (" ", "")], {1, 3}))
             else:
                 # (a row's sign muted at rest, as every menu's: design-system's app icon, S114.9, F11; its letter
@@ -2589,7 +2592,7 @@ class App:
             ink = STRONG if c["part"] else ""
             if i == self.hb_at:
                 runs = [(" ", "")] + lead_runs + [(name, ""), (pad, "")] + mark + [(" ", "")]
-                put(r, x0 - 1, lit(runs, {len(lead_runs) + 1}))
+                put(r, x0 - 1, lit(self.icon("BAND_EDGE"), runs, {len(lead_runs) + 1}))
             else:
                 put(r, x0, lead_runs + [(name, ink if c["text"] else MUTED), (pad, "")] + mark)
         self.term.write("\x1b[?1000;1003;1006l")

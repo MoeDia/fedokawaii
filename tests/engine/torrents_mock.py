@@ -39,7 +39,7 @@ ROWS = [
     row("url-ff0011", "Tears of Steel 2012 2160p open movie, Blender Foundation", "asking", meta=False, added=10, source="limetorrents"),
     row("f" * 40, "ubuntu-26.04-desktop-amd64.iso", "checking", int(4.2 * GB), int(6.1 * GB), added=800),
     row("0" * 40, "archlinux-2026.11.01-x86_64.iso", "queued", 0, int(1.4 * GB), added=900),
-    row("1" * 40, "The.General.1926.Buster.Keaton.720p.WEBRip", "failed", 300 * MB, int(2.2 * GB), added=1000, err="no space left on device"),
+    row("1" * 40, "The.General.1926.Buster.Keaton.720p.WEBRip", "failed", 300 * MB, int(2.2 * GB), added=1000, err="the disk is full: free some room, then try again"),
     row("url-ff0022", "Metropolis 1927 restored", "failed", meta=False, added=1100, err="could not reach it: Name or service not known", source="limetorrents"),
     row("2" * 40, "Nosferatu.1922.1080p.Restored", "paused", int(1.4 * GB), int(4.4 * GB), added=2000),
     row("3" * 40, "Big Buck Bunny 2008 1080p open movie", "done", int(1.1 * GB), int(1.1 * GB), 0, 420000, 2, 0, 12, 3000, 20),

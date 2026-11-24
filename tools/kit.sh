@@ -26,7 +26,7 @@
 #     --repo-art the repository's drawn files in place of the installed ones: icons.sh, the icon
 #                fonts, the theme folders (what build-icons.py and build-themes.py just wrote),
 #                Sumi UI (build-fonts.py's) and its air (width.sh), the pixel faces' fontconfig
-#                rules, waybar's, mako's and yazi's configs, notes.lua, the key sheets, the text screens' grammar (screen.sh,
+#                rules, every program's own settings (waybar's, mako's, yazi's, neovim's …), notes.lua, the key sheets, the text screens' grammar (screen.sh,
 #                fzf.opts), the shell's prompt
 #     --wall     FILE, a picture of the screen's size, in place of the flat ground
 #     --tree     DIR (tools/kit-tree.sh makes it) the tree with nothing applied: DIR/home in place
@@ -138,6 +138,11 @@ if ((repo_art)); then
   cp -a "$repo/configs/home/.config/fedokawaii/themes/." "$h/.config/fedokawaii/themes/"
   rm -rf "$h/.config/waybar" "$h/.config/mako" "$h/.config/yazi"
   cp -a "$repo/configs/home/.config/waybar" "$repo/configs/home/.config/mako" "$repo/configs/home/.config/yazi" "$h/.config/"
+  # (every program's own settings that theme.sh copies as they are: the editor's scheme, fontconfig's rules, GTK's
+  # colours …; btop's and mpv's hold @…@ words theme.sh fills in: the installed ones)
+  for f in bat blesh bluetui fontconfig gdu gtk-4.0 herdr lazygit nvim readline satty visidata yt-dlp zathura; do
+    mkdir -p "$h/.config/$f" && cp -a "$repo/configs/home/.config/$f/." "$h/.config/$f/"
+  done
   cp "$repo/configs/home/.config/fedokawaii/notes.lua" "$h/.config/fedokawaii/"   # (the notes page's inks and rules)
   cp "$repo/configs/home/.config/fedokawaii/keybinds.txt" "$h/.config/fedokawaii/"   # (the key sheets: Super+/ is theirs)
   rm -rf "$h/.config/fedokawaii/keys"; cp -r "$repo/configs/home/.config/fedokawaii/keys" "$h/.config/fedokawaii/"

@@ -245,9 +245,10 @@ rc 2 kawa-learn --part nonsense </dev/null
 clean
 tile() { python3 -I -c 'import sys; print("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in sys.argv[1]) + "\U000ff002", end="")' "$1"; }   # (a key as §7 draws it)
 cur() { pty 118x40 "$@" '!wait' 0.3 '!dump' | sed -n '/^--- cursor/{n;p}'; }
-eq "$(cur)" "󾀻  start:25 the panel:21" "the room's cursor row"
-eq "$(cur l)" "󾃻:20 󾀯  the panel:25 10 min:21" "a lesson's cursor row (the next one: its seal in accent_text)"
-eq "$(cur h j j)" "1:22 What this is:25" "the handbook's cursor row (a chapter: its number faint)"
+e=$'\U000fe0e4':16                           # (the edge, §7: 2 px of the accent in the cursor's column)
+eq "$(cur)" "$e 󾀻  start:25" "the room's cursor row (its value is the card's title, said once: B4 G3-28)"
+eq "$(cur l)" "$e 󾃻:20 󾀯  the panel:25 10 min:21" "a lesson's cursor row (the next one: its seal in accent_text)"
+eq "$(cur h j j)" "$e 1:22 What this is:25" "the handbook's cursor row (a chapter: its number faint)"
 # (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
 clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "Super is the Windows key"; has "$s" "$(tile enter) next"
 s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the arrow at the right end of the bar"; has "$s" "close it with"

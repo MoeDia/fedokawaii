@@ -3514,7 +3514,7 @@ def main(argv):
         elif k == "keys":
             _, x, y, w, keys = m
             for key, words in keys:
-                x += caps(cr, x, y, key) + 4
+                x += caps(cr, x, y, key) + GAP
                 x += text(cr, x, y + (ROW - LINE) // 2, words, "muted") + 2 * CELL
 
         elif k == "label":                        # (a section's label, the rule after it)
@@ -3569,8 +3569,8 @@ def main(argv):
             else:
                 tw = chord_w("enter")
                 text(cr, x + w, ty + (ROW - LINE) // 2, hint, "muted", right=True)
-                caps(cr, x + w - hw - 4 - tw, ty, "enter")
-                room -= hw + 4 + tw + 2 * CELL
+                caps(cr, x + w - hw - GAP - tw, ty, "enter")
+                room -= hw + GAP + tw + 2 * CELL
         parts = re.findall(r"[-+]?[0-9][0-9.,]*(?:[eE][-+]?[0-9]+)?|0x[0-9A-Fa-f]+|[^0-9]+", ans) if ans else ["0"]
         figure = [bool(re.match(r"[-+]?[0-9]", p)) for p in parts]
         wide = sum(2 * px_of(p) if f else px_of(p) for p, f in zip(parts, figure, strict=True))

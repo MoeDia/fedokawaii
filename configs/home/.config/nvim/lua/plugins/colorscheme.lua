@@ -61,30 +61,31 @@ return {
             vim.api.nvim_set_hl(0, "DiagnosticFloating" .. k, { fg = t.text })
             vim.api.nvim_set_hl(0, "DiagnosticUnderline" .. k, { sp = c, underline = true })
           end
-          -- the status line (lua/config/statusline.lua): a tile in the mode's ink, the branch and
+          -- the status line (lua/config/statusline.lua): a tile that says the mode, the branch and
           -- the place on the key's ground, the words between in the muted ink on the line's own
           local p = ({
-            dark = { ground = "#181715", line = "#221e1a", key = "#221e1a", text = "#e7cfa1", muted = "#cab596", accent = "#eb5324", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
-            light = { ground = "#e8e3c2", line = "#dfcc9c", key = "#f8f3d8", text = "#122625", muted = "#384741", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
+            dark = { ground = "#181715", line = "#1c1916", edge2 = "#3c2f22", strong = "#f5ecc2", key = "#221e1a", text = "#e7cfa1", muted = "#cab596", accent = "#eb5324", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
+            light = { ground = "#e8e3c2", line = "#ecdfb3", edge2 = "#d7bc8c", strong = "#121b1b", key = "#f8f3d8", text = "#122625", muted = "#384741", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
           })[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
           local function tile(name, ink)
-            set(name, { bg = ink, fg = ink == p.accent and p.on_accent or p.ground, bold = true })
+            set(name, { bg = ink, fg = ink == p.accent and p.on_accent or ink == p.edge2 and p.strong or p.ground, bold = true })
           end
-          tile("Normal", p.accent); tile("Insert", p.teal); tile("Visual", p.yellow)
-          tile("Replace", p.red); tile("Command", p.blue); tile("Terminal", p.teal)
+          -- (one accent a surface: the tile is lit where keys write; a selection is the muted ink's, the rest quiet)
+          tile("Normal", p.edge2); tile("Insert", p.accent); tile("Visual", p.muted)
+          tile("Replace", p.accent); tile("Command", p.edge2); tile("Terminal", p.accent)
           vim.api.nvim_set_hl(0, "StatusLine", { bg = p.line, fg = p.muted })
           vim.api.nvim_set_hl(0, "StatusLineNC", { bg = p.line, fg = p.muted })
           set("Key", { bg = p.key, fg = p.text })
           set("Quiet", { bg = p.line, fg = p.muted })
           set("File", { bg = p.line, fg = p.muted })
           set("Changed", { bg = p.line, fg = p.text, bold = true })
-          set("Root", { bg = p.line, fg = p.teal })
+          set("Root", { bg = p.line, fg = p.muted })
           set("Recording", { bg = p.line, fg = p.accent, bold = true })
           set("Debug", { bg = p.line, fg = p.yellow })
-          set("Added", { bg = p.line, fg = p.teal })
-          set("Modified", { bg = p.line, fg = p.yellow })
-          set("Removed", { bg = p.line, fg = p.accent })
+          set("Added", { bg = p.line, fg = p.muted })
+          set("Modified", { bg = p.line, fg = p.muted })
+          set("Removed", { bg = p.line, fg = p.muted })
           for k, c in pairs(d) do set(k, { bg = p.line, fg = c }) end
         end,
       })

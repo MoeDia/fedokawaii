@@ -184,6 +184,7 @@ play_of() {   # play_of AREA — the area's play: what every area needs, its emp
 mkdir -p "$HOME/.local/lib/fedokawaii" "$HOME/.local/share/fedokawaii" "$HOME/stub" "$HOME/downloads"
 for f in "$REAL"/.local/lib/fedokawaii/*; do ln -sfn "$f" "$HOME/.local/lib/fedokawaii/"; done
 for f in "$REPO"/configs/home/.local/lib/fedokawaii/*; do ln -sfn "$f" "$HOME/.local/lib/fedokawaii/"; done
+for f in "$REPO"/configs/home/.local/share/fedokawaii/*; do ln -sfn "$f" "$HOME/.local/share/fedokawaii/"; done
 for f in "$REAL"/.local/share/fedokawaii/*; do [[ -e $HOME/.local/share/fedokawaii/${f##*/} ]] || ln -s "$f" "$HOME/.local/share/fedokawaii/"; done
 printf '#!/bin/sh\nexit 0\n' >"$HOME/stub/kawa-prowlarr"; printf '#!/bin/sh\nexit 0\n' >"$HOME/stub/logger"
 # (the lock and the saver take their mood from the clock, kawa-sun: here the kit's theme, so each theme's sheet has its own)

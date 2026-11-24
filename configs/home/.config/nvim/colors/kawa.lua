@@ -7,7 +7,7 @@ local inks = {
     bg = "#181715",
     float = "#1c1916",
     key = "#221e1a",
-    line = "#221e1a",
+    line = "#1c1916",
     edge = "#2d251e",
     edge2 = "#3c2f22",
     text = "#e7cfa1",
@@ -42,7 +42,7 @@ local inks = {
     bg = "#e8e3c2",
     float = "#ecdfb3",
     key = "#f8f3d8",
-    line = "#dfcc9c",
+    line = "#ecdfb3",
     edge = "#dfcc9c",
     edge2 = "#d7bc8c",
     text = "#122625",
@@ -99,7 +99,7 @@ link("lCursor", "Cursor"); link("CursorIM", "Cursor"); link("TermCursor", "Curso
 hl("CursorLine", { bg = c.cursorline })
 hl("ColorColumn", { bg = c.cursorline })
 hl("CursorColumn", { bg = c.cursorline })
-fg("CursorLineNr", c.accent, { bold = true })
+fg("CursorLineNr", c.strong, { bold = true })
 fg("LineNr", c.faint)
 fg("LineNrAbove", c.faint); fg("LineNrBelow", c.faint)
 hl("SignColumn", {})

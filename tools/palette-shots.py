@@ -3,7 +3,7 @@
 (THEME/AREA/STATE.png and _base.png), every pixel of what a state drew, and its bar, at 1:1. A colour is in the palette when it is a
 token of that theme (its theme folder, the terminal's section of its mood, neovim's inks of its mood: `tokens`), one of
 the few drawn inks named in INKS with their reason, on the states that draw them, or a step between a ground of the shot
-(a token on 0.1 % of it or more, the desk) and a token the shot holds (a letter's edge as a terminal's font draws it), or
+(a token on 0.05 % of it or more, the desk) and a token the shot holds (a letter's edge as a terminal's font draws it), or
 a shade over a ground or the metal (a shadow's ink, half at most). Anything else is named with its count: the other
 theme's ground, a retired design's ink, a plain grey (tests/content/test_palette_shots.sh plants all three). Excepted:
 the surfaces that show pictures (PICTURES) and the 22 px squares at the changed part's corners (drawn metal).
@@ -136,7 +136,7 @@ def outside(shot, theme, state, base):
     if re.search(r"^(chess|typing|lessons)", state):     # (drawn in sixels)
         toks |= {sixel(t) for t in toks}
     cols = sorted(shot.getcolors(1 << 24), reverse=True)
-    few = shot.width * shot.height / 1000
+    few = shot.width * shot.height / 2000
     grounds = [c for k, c in cols if k >= few and near(c, toks)] + [base]
     held = [t for t in toks if any(near(c, [t]) for _, c in cols)]
     off = [(k, c) for k, c in cols

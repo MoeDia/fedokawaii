@@ -493,7 +493,10 @@ content, inside its margin of one cell:
   ✘ and the check of a torrent just finished in `strong`; the speed's columns `muted`; the pieces `muted` on `edge2`.
 - **Cursor**: the row's cells tinted `select` (§4) from the cursor's column to the one beyond the content; that column
   holds its edge, a glyph of Sumi Icons Term (`band-edge`: 2 px of the cell's 8, the line's 20 rows, in `accent`: fzf's
-  pointer); its name and picture `text_on_select`, every other ink its own — a key letter, a mark, a value as at rest (fzf's `bg+ 24`, `fg+ 25`, `pointer 16`, no `:strip`; B4 G3-07: yazi, the lessons, typing).
+  pointer); its name and picture `text_on_select`, every other ink its own — a key letter, a mark, a value as at rest (fzf's `bg+ 24`, `fg+ 25`, `pointer 16`, no `:strip`; B4 G3-07: yazi, the lessons, typing, each with the edge).
+- **The editor's line** (neovim): its ground `surface`, its words `muted`, the branch and the place on `key`; the mode's tile lit
+  (`accent`) where what is pressed is written (INSERT, REPLACE, TERMINAL), `muted` for a selection, `edge2` with `strong` words else:
+  one accent; the changes' counts `muted`; only a diagnostic keeps its severity's ink. The cursor's line number `strong`.
 - **Files** (yazi, Super+E, and the file dialog): the heading — the folder icon, the path as a
   breadcrumb, the folders above `muted`, the one you are in `strong` (the dialog: its name in `strong`,
   then the folder `muted`), the rule to its end, where what is marked or waiting to be pasted stands

@@ -168,15 +168,17 @@ for i in range(len(h.rows)):
             elif p[:2] == [48, 5]: bg = p[2]
         else:
             runs += [(t, fg, bg) for t in re.split(r' {2,}', m[2].strip()) if t]
+    edge = runs[0] == (a.icon('BAND_EDGE'), 16, 24)
+    runs = runs[1:]
     r = h.rows[i]
     name = [f for t, f, b in runs if r.name.startswith(t)]
     icon = [f for t, f, b in runs if t == r.icon.strip()]
     other25 = [t for t, f, b in runs if f == 25 and not r.name.startswith(t) and t != r.icon.strip()]
     nobg = [t for t, f, b in runs if b != 24]
-    print(i, name[:1] == [25], icon[:1] == [25], other25 or 'none', nobg or 'tinted')
+    print(i, edge, name[:1] == [25], icon[:1] == [25], other25 or 'none', nobg or 'tinted')
 PY
 )
-lacks "$out" "False" "a name or its picture not 25"
+lacks "$out" "False" "no 2 px edge in the accent first, or a name or its picture not 25"
 eq "$(grep -cv ' none tinted$' <<<"$out")" "0" "an ink other than the name's at 25, or a run off the tint: $out"
 case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 4.5:1; the board off until asked, then kept"
 python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" "$TMP/fl" <<'PY2' >"$TMP/fl.out" 2>&1

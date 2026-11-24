@@ -21,6 +21,7 @@ from term import ACCENT, EDGE, EDGE2, FAINT, MUTED, ON_SELECT, SELECT, STRONG, T
 
 ANIM = 0.125                                       # 8 a second: the moving icons (design-system §13)
 PANE_MIN = 132                                     # columns from which the details stand beside the list
+BODY = 2                 # the list's first line: the tabs, a row of paper (§7 Tabs), level with the pane's first
 PANE_W = 60
 OFFER_FILE_AGE = 86400                             # a .torrent that came in the last day is offered
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
@@ -896,7 +897,7 @@ class App:
         else:
             list_w = w - PANE_W - 3 if pane else w
             frame[0] = [" "] + self.tabs(list_w)
-            body_top = 3
+            body_top = BODY
             if self.tab == "find":
                 body_top = self.draw_find_line(frame, list_w)
             elif self.adding is not None:
@@ -990,7 +991,7 @@ class App:
 
     def draw_find_line(self, frame, w):
         """The search line: the chevron at the rows' icon column, the words at their names', the count at the end."""
-        y = 3
+        y = BODY
         count = ""
         if self.pending_sites:
             done = self.total_sites - self.pending_sites
@@ -1021,7 +1022,7 @@ class App:
         return y + 2
 
     def draw_add_line(self, frame, w):
-        y = 3
+        y = BODY
         room = w - 4
         text, at = self.adding.view(room)
         magnet = self.icon("MAGNET")
@@ -1054,7 +1055,7 @@ class App:
         return "a link: asked when added", MUTED
 
     def draw_filter_line(self, frame, w):
-        y = 3
+        y = BODY
         room = w - 4
         text, at = self.filter.view(room)
         spans = ["  ", (self.icon("CHEVRON_RIGHT"), MUTED), "  "]
