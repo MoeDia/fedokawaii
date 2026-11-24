@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# tests/content/test_palette_shots.sh — tools/palette-shots.py (S203.2c, S207.2a, O94): a frame of the theme's own inks is
+# in the palette; the other theme's ground, its desk, a retired design's ink (LK-2's indigo and green, the old gold) and a
+# plain grey planted on it are each named.
+. "$(dirname "$0")/lib.sh"
+sandbox
+for th in dark light; do
+  while IFS=$'\t' read -r want name got; do
+    case_ "$th: $name"
+    eq "$got" "$want" "$name in $th"
+  done < <(python3 -B - "$REPO" "$th" <<'P'
+import importlib.util, sys
+repo, th = sys.argv[1:3]
+spec = importlib.util.spec_from_file_location("p", repo + "/tools/palette-shots.py"); p = importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
+from PIL import Image
+paper, text, accent, desk = {"dark": ("181715", "e7cfa1", "eb5324", "100e0d"), "light": ("e8e3c2", "122625", "a84222", "f1ebd7")}[th]
+other, odesk = {"dark": ("e8e3c2", "f1ebd7"), "light": ("181715", "100e0d")}[th]
+half = p.mix(p.rgb(paper), p.rgb(text), 0.5)
+im = Image.new("RGB", (400, 300), p.rgb(paper))
+im.paste(p.rgb(text), (20, 20, 120, 40)); im.paste(p.rgb(accent), (20, 60, 120, 80)); im.paste(half, (20, 100, 22, 110)); im.paste(p.mix(p.rgb(paper), (0, 0, 0), 0.3), (20, 120, 220, 121))
+print("in", "the paper, words, an accent, a letter's edge and a shade", "OFF" if p.outside(im, th, "menu", p.rgb(desk)) else "in", sep="\t")
+for name, c in (("the other theme's ground", other), ("the other theme's desk", odesk), ("LK-2's indigo", "464b8a"), ("LK-2's green", "98a47c"),
+                ("the old gold", "aa7814"), ("a plain grey", "808080"), ("the penguin's orange off the fetch", "c8401c")):
+    if th == "dark" and name.startswith("the penguin"):
+        name, c = "the penguin's slate off the fetch", "485a58"
+    q = im.copy(); q.paste(p.rgb(c), (200, 200, 220, 220))
+    print("OFF", name, "OFF" if any(x == p.rgb(c) for _, x in p.outside(q, th, "menu", p.rgb(desk))) else "in", sep="\t")
+P
+)
+done
+done_
