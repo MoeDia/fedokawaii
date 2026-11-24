@@ -816,6 +816,7 @@ fi
 # exists, else ~/.config/mozilla/firefox (Firefox 147+, bugzilla.mozilla.org/259356 comment 228, read
 # 23 Nov 2026). With no profile yet Firefox makes it: one start with no window, its add-ons in with it, then the link.
 FX_SRC=$TARGET_HOME/.config/fedokawaii/firefox/userChrome.css
+FX_CONTENT=$TARGET_HOME/.config/fedokawaii/firefox/userContent.css
 FX_DIR=$TARGET_HOME/.mozilla/firefox
 [[ -d $FX_DIR ]] || FX_DIR=$TARGET_HOME/.config/mozilla/firefox
 fx_profile() {   # the folder of the profile Firefox opens, or nothing
@@ -847,6 +848,12 @@ if [[ -n $FX_PROFILE ]]; then
     if ((CHECK)); then DRIFT+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css (Firefox's colours)")
     else U mkdir -p "$FX_DIR/$FX_PROFILE/chrome"; U ln -sfn "$FX_SRC" "$FX_DIR/$FX_PROFILE/chrome/userChrome.css"
       CHANGED+=("$FX_DIR/$FX_PROFILE/chrome/userChrome.css → the palette")
+    fi
+  fi
+  if [[ $(readlink "$FX_DIR/$FX_PROFILE/chrome/userContent.css" 2>/dev/null) != "$FX_CONTENT" ]]; then
+    if ((CHECK)); then DRIFT+=("$FX_DIR/$FX_PROFILE/chrome/userContent.css (about:blank's paper)")
+    else U mkdir -p "$FX_DIR/$FX_PROFILE/chrome"; U ln -sfn "$FX_CONTENT" "$FX_DIR/$FX_PROFILE/chrome/userContent.css"
+      CHANGED+=("$FX_DIR/$FX_PROFILE/chrome/userContent.css → the palette")
     fi
   fi
   FX_USER='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'

@@ -104,6 +104,14 @@ def waybar_css(m, p):
     return "\n".join(out) + "\n"
 
 
+def firefox_content():
+    """The one page Firefox draws in its own white: about:blank (a fresh profile's one tab), in the paper."""
+    out = [f"/* ~/.mozilla/firefox/kawa/chrome/userContent.css — about:blank in the palette's ground. {header('x', 'x').split('. ', 1)[1]} */"]
+    for m in ("light", "dark"):
+        out.append(f"@media (prefers-color-scheme: {m}) {{\n  @-moz-document url(\"about:blank\") {{ :root, body {{ background-color: #{P[m]['ground']} !important; }} }}\n}}")
+    return "\n".join(out) + "\n"
+
+
 def png(w, h, rows):
     """A PNG of rows of pixels: (r, g, b) — or (r, g, b, a), and the file has an alpha channel."""
     import struct
@@ -1521,6 +1529,7 @@ def main():
     fx = HOME / ".config/fedokawaii/firefox"
     fx.mkdir(parents=True, exist_ok=True)
     (fx / "userChrome.css").write_text(firefox_chrome())
+    (fx / "userContent.css").write_text(firefox_content())
     check_copies()
     print(f"{written} theme files + foot.ini + gtk-4.0/gtk.css + 2 GTK 3 themes + bluetui + nvim written;"
           f" the colours in {len(COPIES)} other files are all the palettes'")

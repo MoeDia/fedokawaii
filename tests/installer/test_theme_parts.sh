@@ -202,6 +202,7 @@ printf '[Profile0]\nName=kawa\nIsRelative=1\nPath=kawa\nDefault=1\n\n[Install114
 fk_perms
 theme; eq "$RC" 0
 eq "$(readlink "$fx/ab12.default-release/chrome/userChrome.css")" "$fxc" "the opened profile links the palette's colours"
+eq "$(readlink "$fx/ab12.default-release/chrome/userContent.css")" "${fxc%userChrome.css}userContent.css" "the opened profile links about:blank's paper (o42b)"
 grep -qxF 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' "$fx/ab12.default-release/user.js" && _ok || _no "the stylesheet switch is not in the opened profile's user.js"
 [[ ! -e $fx/kawa/chrome/userChrome.css ]] && _ok || _no "a profile Firefox never opens got the colours"
 theme --check; lacks "$OUT" "userChrome.css" "in sync once linked"
