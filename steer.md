@@ -2657,3 +2657,14 @@ Owner, Tue 24 Nov 21:33: "and keep my monitor turned off for the love of god."
    - Anything that needs his real screen waits for his return (S212.5).
 2. **The lights go off the same way while he is away** (the keyboard RGB, the case and the cooler display, S186's off), so the PC sits dark.
 3. Check it: on every pass, the watchdog (S212.2) checks the output's power state and turns it off again if anything woke it, then writes that in its log.
+
+## S215
+Tue 24 Nov 22:30. Good work on S211 to S214: the cause found, the gate, the watch and the dark screen.
+
+1. **The login must outlast ten days.** The owner may run `claude setup-token` himself before he leaves, and put the token in `~/.config/fedokawaii/secrets.sh` as `export CLAUDE_CODE_OAUTH_TOKEN=…` (the only place for keys).
+   - If that line is there, r29-continue, the lanes, r29-overseer and r29-gate load it from that file in their environment.
+   - Never print it, log it, copy it, commit it, or pass it on a command line.
+   - Check how Claude Code takes such a token in its own docs (authentication), and write which page in docs/RUNBOOK-r29.md.
+   - r29-gate then treats an expired browser login as no stop while the token works.
+   - If the line is not there, everything stays as built: one try every 30 minutes, and pulse.md's first line says so.
+2. **The overseer.** Its heartbeat in pulse.md still says 13:10. Make sure its next pass runs and writes the beat, and that the watch restarts it when the beat is over 90 minutes old (S209.4).
