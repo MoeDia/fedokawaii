@@ -1,6 +1,6 @@
-week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:04, its last action: Wed 25 Nov 02:57 lane C sitting ended its turn, next one started
+week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:09, its last action: Wed 25 Nov 03:06 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 03:05): 17 plan rows open: lane A 1 (s134); lane C 16 (s149 s151 i05c lp5 lw1 cm1 st01 n03 su2 bk1 kt1 pg1 sw1 k5 k6 o42d). Settled in the last 6 h: 19 (3.2/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
+ROWS LEFT (Wed 25 Nov 03:10): 17 plan rows open: lane A 1 (s134); lane C 16 (s149 s151 i05c lp5 lw1 cm1 st01 n03 su2 bk1 kt1 pg1 sw1 k5 k6 o42d). Settled in the last 6 h: 19 (3.2/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -282,6 +282,7 @@ budget: lane C, week ≈ 21 % until Tue 01 Dec 00:00, sonnet: bd1 done (f2232488
 budget: lane A, week ≈ 21 %, sonnet; no row left (vk wait: ready.md current, others wait on live/release); O blocks: none for lane A
 budget: lane C, Wed 25 Nov 02:51, week ≈ 21 %, sonnet; n02 to wait (needs r03), n03 has nothing a sitting can prove, sw1 now with its first step written; no commit, no O block answered
 budget: lane A, Wed 25 Nov 03:00, week ≈ 21 %, sonnet; gd1 done (Guide's Super+U labels true to the menu); no lane-A row left; O blocks: none
+budget: lane A, Wed 25 Nov 03:10, week ≈ 21 %, sonnet; no lane-A row left (s134 is a placeholder, others wait on live/VM/release); no commit; O blocks: none
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -290,7 +291,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 03:05 Dubai
+# Round 29 pulse, Wed 25 Nov 03:10 Dubai
 
 Plan: 188 done, 2 now, 1 running, 14 todo, 21 wait
 
@@ -515,6 +516,7 @@ Plan: 188 done, 2 now, 1 running, 14 todo, 21 wait
 ## Last commits
 
 ```
+3351ca4d Wed 03:09 r29 C: sw1: Stoat's Electron app out (retired from existing installs; stoat.desktop opens stoat.chat/app in Firefox); proof kit tools/webrtc-proof.sh: Firefox 160 WebRTC both ends on a private pipewire, voice 440 Hz and tone 880 Hz heard, silent without (run 03:06); test_upstream 243/0 test_theme_parts 150/0 test_launcher 249/1 (bluetui, another lane's)
 e0d258a2 Wed 03:02 r29 A: plan: gd1 is done, the Guide's menu labels are true
 df7b7e44 Wed 03:00 r29 A: gd1: the Guide's Super+U → labels true to the menu (Super+U has update, undo last update, learn, typing, chess, play; transparency and update fedokawaii are Super+Shift+U; repair, remind, upgrade as commands); test_system now scans the Guide; test_learn 273/0 test_system 37/0
 3fea75a3 Wed 02:53 r29 C: plan: n02 wait (r03), sw1 now with its first step
@@ -529,7 +531,6 @@ c82b7009 Wed 02:15 r29 A: plan: wm1 scoped (kawa-warm removal is a dwl redesign 
 f6d99a82 Wed 02:03 r29 C: bt1: bluetui is built from its tag with the desktop's patch (a device's name whole, never cut mid-word): pins, crates, build_bluetui, verify, kit tree, ISO crates; installer upstream 249/0 upkeep 342/0 verify 205/0 setup 242/0 torture 218/0, static deps/sete green
 13446ea4 Wed 02:01 r29 A: plan: v01 wait for live or VM, i10 now
 cb60e67f Wed 01:55 r29 A: v01 note: bar urgent state read from source
-db71589e Wed 01:49 r29 A: i10: slice 7 note: clip footer is fzf's layout, not a flaw
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
