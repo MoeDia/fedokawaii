@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 08:15): 36 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c su1 gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 05:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
+ROWS LEFT (Tue 24 Nov 08:20): 36 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 27 (s145 vk s134 s149 s151 s140 i05c su1 gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 10 (1.7/h); at that pace the plan is finished Wed 25 Nov 05:00. Nitpicks (S207.1: nothing ships while one is open): 798 open, 2 settled in the last hour, 5.2/h over 6 h: finished Mon 30 Nov 18:00.
 
 # Built, for your look (Tue 24 Nov 08:01; nothing waits on it, your no reopens it)
 
@@ -179,7 +179,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 08:15 Dubai
+# Round 29 pulse, Tue 24 Nov 08:20 Dubai
 
 Plan: 171 done, 2 now, 2 running, 32 todo, 3 wait
 
@@ -388,6 +388,7 @@ Plan: 171 done, 2 now, 2 running, 32 todo, 3 wait
 ## Last commits
 
 ```
+e78ad69b Tue 08:16 r29 C: lp3: twenty lessons true to today's desktop: Super+U's six rows (the five tabs are fedokawaii in a terminal), the update that tries a copy first and ends updated / held / stopped, backup on quick settings' second page, launcher, asobi, notes, yazi, Syncplay, the firewall's zone; a wrong answer said at the page's end (lp1 hid it); O80: six proofs corrected, row lp4; test_lessons 74/0, course 11/0 (new case red before), wording 8/0, lesson_page 38/0 (red before), learn 272/0, learn_review 31/0, nitpicks 11/0
 301b72d6 Tue 08:13 r29 A: O82: the pickers' prompt buffer has no completion-as-you-type (autocomplete over snacks_picker_input took the letters: 0/0, unfiltered); test_nvim_picker drives Space Space and Space / over a socket, red before (2 of 4), green after
 60a1f269 Tue 08:06 r29 A: x01: Guide figures nvim-whichkey/picker/split, lazygit-commit/log, yazi-preview re-made from today's desktop (kit plays, demo folder); nvim-grep kept (kit grep 0/0, open); test_learn 272/0
 f1930417 Tue 07:48 r29 A: x03: plan note, live bar read before the font is live
@@ -402,7 +403,6 @@ bcd460b8 Tue 06:45 r29 A: O75.2-3: desktop-dark/light, bar, menus, lock figures 
 1caf4895 Tue 06:23 r29 A: O75.1: the kit's ground is the desk's colour (C_DESK, as sheets.sh); kit shot holds the desk's 2 024 096 px both themes (f1ebd7, 100e0d); cut()'s v>8 threshold out; test_isolation 13/0, popups run
 3c5e4db5 Tue 06:19 r29 A: O73: evidence row for lua (fedora, lua-5.5.1-2.fc45, read 2026-11-24 by dnf repoquery); check-packages clean 5/0, test_report_rows 293/0, test_torture 218/0
 8215cdc4 Tue 06:17 r29 C: n03: 10 lesson/dojo nitpick rows read against the tree (1 closed S16.4a, 9 open with their fail named: lessons 59-129 unwritten, lua not installed here); 0 sheets, tests test_lessons_course 5/0, test_lessons 74/0, test_dojo 26/0, test_dojo_real 10/0
-9e96783b Tue 06:11 r29 A: figures: app-yazi, app-nvim, app-lazygit, app-btop re-made from today's desktop (demo repo for lazygit and yazi); test_learn not run
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
