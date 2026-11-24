@@ -371,7 +371,7 @@ act() {   # act ACTION [N] — the panel's choices
     sound)      toggle sound ;;                                 # (its own panel: outputs, inputs)
     mixer)      exec kawa-term --float --once mixer mixer 96x29 -- wiremix ;;   # (7 rows of 4 lines, the tabs)
     network)    exec kawa-term --float --once network network 80x25 -- nmtui ;;
-    devices)    exec kawa-term --float --once pair 'pair a device' 96x29 -- bluetui ;;   # (the paired, the found, the adapter)
+    devices)    exec kawa-term --float --once pair --inks ~/.config/bluetui/inks 'pair a device' 96x29 -- bluetui ;;   # (the paired, the found, the adapter)
     drives)     exec kawa-drives ;;
     backup)     exec kawa-backup --window ;;
     wallpaper)  exec kawa-wallpaper ;;

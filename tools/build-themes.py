@@ -911,6 +911,17 @@ def qt6ct_conf(m, p):
             'general="Noto Sans,10.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"\n')
 
 
+def bluetui_inks():
+    """bluetui has no colours to set (v0.8.3: its README's Config is the keys): it writes with the terminal's own.
+    These five, told to its window alone (kawa-term --inks, foot's -o), are what it means by them: the chosen
+    row's fill (its dark grey) and words (white), a list's heads in the focused pane (yellow), that pane's frame
+    and name (green), the line of keys (blue)."""
+    rows = [f"colors-{m}.{k}={p[v]}" for m, p in P.items()
+            for k, v in (("bright0", "edge"), ("bright7", "strong"), ("regular3", "text_on_select"),
+                         ("regular2", "text_on_select"), ("regular4", "muted"))]
+    return f"# {header('~/.config/bluetui/inks', 'the pairing window in both themes')}\n" + "\n".join(rows) + "\n"
+
+
 def wiremix(m, p):
     # the mixer (audio menu → mixer…): the level bars in the level display's teal, the peak
     # meters matcha, red past 0 dB; the default device's name strong (a state that is on), the tab's
@@ -1499,18 +1510,20 @@ def main():
         (t / "gtk-3.0").mkdir(parents=True, exist_ok=True)
         (t / "gtk-3.0/gtk.css").write_text(gtk3_theme(m, p))
         (t / "index.theme").write_text(gtk3_index(m, p))
+    (HOME / ".config/bluetui").mkdir(parents=True, exist_ok=True)
+    (HOME / ".config/bluetui/inks").write_text(bluetui_inks())
     (HOME / ".config/nvim/lua/plugins").mkdir(parents=True, exist_ok=True)
     (HOME / ".config/nvim/lua/plugins/colorscheme.lua").write_text(nvim_colorscheme())
     (HOME / ".config/nvim/colors").mkdir(parents=True, exist_ok=True)
     (HOME / ".config/nvim/colors/kawa.lua").write_text(kawa_scheme())
     if trial:
-        print(f"trial: {written} theme files + foot.ini + gtk + nvim under {HOME}")
+        print(f"trial: {written} theme files + foot.ini + gtk + bluetui + nvim under {HOME}")
         return
     fx = HOME / ".config/fedokawaii/firefox"
     fx.mkdir(parents=True, exist_ok=True)
     (fx / "userChrome.css").write_text(firefox_chrome())
     check_copies()
-    print(f"{written} theme files + foot.ini + gtk-4.0/gtk.css + 2 GTK 3 themes + nvim written;"
+    print(f"{written} theme files + foot.ini + gtk-4.0/gtk.css + 2 GTK 3 themes + bluetui + nvim written;"
           f" the colours in {len(COPIES)} other files are all the palettes'")
 
 

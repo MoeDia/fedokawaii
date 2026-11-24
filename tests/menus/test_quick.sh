@@ -175,7 +175,7 @@ if ((NS)); then
   echo 'b false' >"$W/bt"; eq "$(st devices)" off
   case_ "devices: bluetui in a floating terminal of its own (once)"
   setup; rc 0 quick --do devices
-  called "^kawa-term --float --once pair pair a device 96x29 -- bluetui\$"
+  called "^kawa-term --float --once pair --inks $HOME/.config/bluetui/inks pair a device 96x29 -- bluetui\$"
   not_called 'setsid|blueman'
 fi
 case_ "bluetui's config: TOML, Esc quits (its own key q does too); its colours are the terminal's"

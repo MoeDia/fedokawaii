@@ -1,5 +1,6 @@
 # ~/.config/bluetui/config.toml — Bluetooth pairing (quick settings → pair a device), in a
-# floating terminal window. Its colours are foot's own 16, so it follows the theme as the
+# floating terminal window. Its colours are foot's own 16, five of them told to its window alone
+# (inks, beside this file: the chosen row, the heads, the frame, the keys), so it follows the theme as the
 # terminal does. Everything else is bluetui's default: s scans, Enter pairs a found device
 # or connects a paired one, u unpairs, t trusts (connects by itself next time), Tab moves
 # between the adapter, the paired and the found devices, q quits.

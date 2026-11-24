@@ -197,7 +197,12 @@ def app_pairs(m):
     wm = re.search(r'dropdown_selected = \{ fg = "#([0-9a-f]{6})", bg = "#([0-9a-f]{6})" \}',
                    (THEMES / m / "wiremix.toml").read_text())
     p = P[m]
-    return [("mpv", "the console's chosen line", mpv["console-focused_color"], mpv["console-focused_back_color"], WORDS),
+    bt = dict(re.findall(rf"^colors-{m}\.(\w+)=([0-9a-f]{{6}})$", (HOME / ".config/bluetui/inks").read_text(), re.M))
+    return [("the pairing window (bluetui)", "the chosen row", bt["bright7"], bt["bright0"], WORDS),
+            ("the pairing window (bluetui)", "its heads", bt["regular3"], p["ground"], WORDS),
+            ("the pairing window (bluetui)", "its focused pane's name", bt["regular2"], p["ground"], WORDS),
+            ("the pairing window (bluetui)", "its line of keys", bt["regular4"], p["ground"], WORDS),
+            ("mpv", "the console's chosen line", mpv["console-focused_color"], mpv["console-focused_back_color"], WORDS),
             ("mpv", "the context menu's chosen row", mpv["context_menu-focused_color"], mpv["context_menu-focused_back_color"], WORDS),
             ("Neovim", "the completion menu's chosen row", nvm[1], nvm[0], WORDS),
             ("btop", "the chosen process", btop["selected_fg"], btop["selected_bg"], WORDS),

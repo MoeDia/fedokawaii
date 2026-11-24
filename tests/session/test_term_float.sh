@@ -43,6 +43,11 @@ setup; mkinside; KF_RC=5 rc 0 kawa-term --float t 80x25 -- inside; not_called '^
 case_ "--locked-title: the title stays what it was given"
 setup; mkinside; rc 0 kawa-term --float --locked-title "pick a file" 100x31 -- inside
 called '^footclient -a float -T pick a file -W 100x31 -o locked-title=yes -- '
+case_ "--inks: the window's own colours, foot's overrides, each line of the file; no file: exit 2, no window"
+setup; mkinside; printf '# a comment\n\ncolors-dark.bright0=2d251e\ncolors-light.bright0=e8e3c2\n' >"$TMP/inks"
+rc 0 kawa-term --float --locked-title --inks "$TMP/inks" "pair" 96x29 -- inside
+called '^footclient -a float -T pair -W 96x29 -o locked-title=yes -o colors-dark.bright0=2d251e -o colors-light.bright0=e8e3c2 -- '
+setup; mkinside; rc 2 kawa-term --float --inks "$TMP/none" "pair" 96x29 -- inside; not_called '^footclient'
 case_ "no terminal server (footclient opens nothing): no window, exit 1 — never a second terminal (the session keeps the server; repair restarts it)"
 setup; mkinside; term footclient fail; rc 1 kawa-term --float --locked-title notes 80x25 -- inside x
 not_called '^foot '; not_called '^inside'

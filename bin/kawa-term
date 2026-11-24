@@ -12,7 +12,7 @@
 # Exit: 0 the window opened · 2 wrong use · otherwise footclient's own status (the server
 # down: autostart keeps it running; it says so when it cannot).
 #
-# kawa-term --float [--once NAME] [--dialog] [--locked-title] TITLE COLSxROWS -- CMD [ARG…] —
+# kawa-term --float [--once NAME] [--dialog] [--locked-title] [--inks FILE] TITLE COLSxROWS -- CMD [ARG…] —
 # CMD in a small floating terminal window, titled TITLE (the bar shows it), and wait until it
 # closes. The desktop's popups open this way: the system menu, notes, the clipboard, books,
 # the wallpaper, network, Bluetooth, btop, the mixer, the backup, and the change
@@ -36,6 +36,8 @@
 #                    but stays open while you answer it, wherever you click. With --once, a
 #                    call while it is open leaves it open (exit 3): never a job cut short
 #   --locked-title   the title stays TITLE whatever CMD writes there
+#   --inks FILE      this window's own colours: foot's "section.key=value" a line, both themes'
+#                    (a program that can set none of its own: bluetui's ~/.config/bluetui/inks)
 #
 # COLSxROWS: an even number of columns and an odd number of rows, and dwl centres the
 # window to the pixel. The terminal server's window (footclient: instant). Exit 0: it opened
@@ -54,7 +56,7 @@ case ${1:-} in
       (($#)) || set -- "${SHELL:-bash}"
       exec footclient -N "${win[@]}" -- "$@" ;;
 esac
-once="" extra=() app=float
+once="" extra=() app=float ink=""
 while [[ ${1:-} == --* ]]; do
   case $1 in
     --once)         # (checked here: a missing NAME would leave --once in place, and loop for ever;
@@ -62,14 +64,17 @@ while [[ ${1:-} == --* ]]; do
                     [[ ${2:-} =~ ^[[:lower:][:digit:]-]+$ ]] || { echo "kawa-term: --once takes a plain name" >&2; exit 2; }
                     once=$2; shift 2 ;;
     --dialog)       app=kawa-dialog; shift ;;
-    --locked-title) extra=(-o locked-title=yes); shift ;;
+    --locked-title) extra+=(-o locked-title=yes); shift ;;
+    --inks)         [[ -r ${2:-} ]] || { echo "kawa-term: --inks takes a file" >&2; exit 2; }
+                    while IFS= read -r ink; do [[ $ink == \#* || -z $ink ]] || extra+=(-o "$ink"); done <"$2"
+                    shift 2 ;;
     --)             break ;;
     *)              echo "kawa-term: unknown option $1" >&2; exit 2 ;;
   esac
 done
 title=${1:-} size=${2:-}
 [[ -n $title && $size =~ ^[0-9]+x[0-9]+$ && ${3:-} == -- && -n ${4:-} ]] \
-  || { echo "usage: kawa-term --float [--once NAME] [--dialog] [--locked-title] TITLE COLSxROWS -- CMD [ARG…]" >&2; exit 2; }
+  || { echo "usage: kawa-term --float [--once NAME] [--dialog] [--locked-title] [--inks FILE] TITLE COLSxROWS -- CMD [ARG…]" >&2; exit 2; }
 shift 3
 run=${XDG_RUNTIME_DIR:?}
 lit="" closed="" stop=0 fc=""
