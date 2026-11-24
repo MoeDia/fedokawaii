@@ -40,7 +40,7 @@ a = t.find("1 of 6")
 t.send("\r"); t.pump(0.2)
 b = t.find("e4")
 t.send("a1"); t.pump(0.1)
-wrong = t.find("that is a1")
+wrong = t.find("That is a1")
 for s in ("e4", "a1", "h8", "d5", "g2", "b7"):
     t.send(s); t.pump(0.04)
 c = not t.find("that is")

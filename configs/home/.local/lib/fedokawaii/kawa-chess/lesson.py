@@ -270,7 +270,7 @@ class Lesson(Screen):
         if self.hand.pos is not None:
             body.append(hand_line(self.hand, w))
         if self.find:
-            body += [[" ", (icon("SEARCH"), ACCENT_TEXT), "  ", (self.find[0], STRONG), "  ", (self.typed, None)], ""]
+            body += [[" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  ", (self.find[0], STRONG), "  ", (self.typed, None)], ""]
         if self.note:
             body.append("")
             body += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]
@@ -353,7 +353,7 @@ class Lesson(Screen):
             if not self.find:
                 self.find = None
         else:
-            self.note = f"that is {name}."
+            self.note = f"That is {name}."
         self.typed = ""
 
     def text(self, chars):
@@ -406,9 +406,9 @@ class Lesson(Screen):
         self.tried += 1
         self.hand.clear()
         if self.tried >= 3 and good and good[0] is not None:
-            self.note = f"it is {pos.san(good[0])}."
+            self.note = f"It is {pos.san(good[0])}."
         else:
-            self.note = pg.fail or "not that one."
+            self.note = pg.fail or "Not that one."
 
     def leave(self):
         pass

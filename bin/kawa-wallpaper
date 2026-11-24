@@ -38,7 +38,7 @@
 #                                   parallel; a new screen size has them drawn once, in the
 #                                   background, after the wallpaper is up. The originals stay
 #                                   as they came: these are made again from them at any time
-#   wallpaper-previews/SCREEN-CELL-GROUND/KEY.COLSxROWS.six
+#   wallpaper-previews/SCREEN-CELL-GROUND-framed/KEY.COLSxROWS.six
 #                                   the picker's preview of each, already a sixel at the
 #                                   window's exact size: showing one is a cat
 # Pictures are drawn as they are: nothing is laid over them for the bar (the bar is a window with its own ground).
@@ -405,25 +405,26 @@ pack() {   # download and check every pack picture not here as listed; it is kep
 }
 
 # ── the cache, drawn ahead ───────────────────────────────────────────────────────────
-ground_of() {   # ground_of THEME → its ground colour (RRGGBB)
-  local g; g=$(sed -n 's/^C_GROUND=\([0-9a-fA-F]\{6\}\).*/\1/p' "$HOME/.config/fedokawaii/themes/$1/colors.sh" 2>/dev/null)
+ground_of() {   # ground_of THEME [NAME] → its ground colour, or NAME's (RRGGBB)
+  local g; g=$(sed -n "s/^C_${2:-GROUND}=\\([0-9a-fA-F]\\{6\\}\\).*/\\1/p" "$HOME/.config/fedokawaii/themes/$1/colors.sh" 2>/dev/null)
   [[ -n $g ]] && printf '%s' "$g"
 }
 geometry() {   # geometry → "CELL COLSxROWS" of the picker's preview area, as last measured
   local g; { read -r g <"$GEOMETRY"; } 2>/dev/null && [[ $g =~ ^[0-9]+x[0-9]+\ [0-9]+x[0-9]+$ ]] && printf '%s' "$g"
 }
 preview_path() {   # preview_path SCREEN CELL COLSxROWS GROUND → the sixel's file for KEY
-  printf '%s/%s-%s-%s/%s.%s.six' "$PREVIEWS" "$1" "$2" "$4" "$KEY" "$3"
+  printf '%s/%s-%s-%s-framed/%s.%s.six' "$PREVIEWS" "$1" "$2" "$4" "$KEY" "$3"
 }
 make_preview() {   # make_preview SCREEN CELL COLSxROWS → KEY's sixel there (from its drawing)
   # The picture as the screen shows it (its drawing for the first screen), reduced by a
   # whole factor to fit the window's preview area, centred in it (a sixel picture starts at
   # the area's top-left corner: the margin is drawn as nothing, so the terminal's own
   # background shows — kawa-sixel), and clear of its last line (a picture touching it would
-  # scroll the window: fzf #2544)
+  # scroll the window: fzf #2544); its outermost pixels a hairline in the faint ink: a screen, even where it
+  # shows one colour only, close to the window's own
   local s=$1 cell=$2 area=$3 w h aw ah bw bh n m pw ph lp tp screen out
   # (centred between what is above the pane and the window's hairline: the pane's own height, fzf's margin
-  # of a row and foot's 8 px under it. The pane's first line is an empty one, written at once — over a pane that has
+  # of a row and foot's 12 px under it. The pane's first line is an empty one, written at once — over a pane that has
   # said nothing for half a second fzf writes "Loading .." in a block of its own —, the picture starts under it)
   w=${s%x*} h=${s#*x}
   aw=$(( ${area%x*} * ${cell%x*} )) ah=$(( ${area#*x} * ${cell#*x} ))   # the area
@@ -432,12 +433,13 @@ make_preview() {   # make_preview SCREEN CELL COLSxROWS → KEY's sixel there (f
   n=$(( (w + bw - 1) / bw )) m=$(( (h + bh - 1) / bh )); ((m > n)) && n=$m; ((n < 1)) && n=1
   pw=$((w / n)) ph=$((h / n))
   ((pw > 0 && ph > 0)) || return 1
-  lp=$(( (aw - pw) / 2 )) tp=$(( (ah + ${cell#*x} + 8 - ph) / 2 )); ((tp > bh - ph)) && tp=$((bh - ph)); ((tp < ${cell#*x})) && tp=${cell#*x}
+  lp=$(( (aw - pw) / 2 )) tp=$(( (ah + ${cell#*x} + 12 - ph) / 2 )); ((tp > bh - ph)) && tp=$((bh - ph)); ((tp < ${cell#*x})) && tp=${cell#*x}
   out=$(preview_path "$s" "$cell" "$area" "$C_GROUND")
   [[ -s $out && ! $SRC -nt $out ]] && { printf '%s' "$out"; return 0; }
   screen=$(cover "$s") || return 1
   mkdir -p "${out%/*}"
   { magick "$screen" -filter Lanczos -resize "${pw}x${ph}!" \
+      -fill none -stroke "#$C_FAINT" -strokewidth 1 +antialias -draw "rectangle 0,0 $((pw - 1)),$((ph - 1))" -stroke none \
       -background "#$C_GROUND" -gravity southeast -extent "$((lp + pw))x$((tp - ${cell#*x} + ph))" ppm:- 2>/dev/null \
       | kawa-sixel "$C_GROUND" && printf '\n'; } >"$out.$BASHPID.tmp" && mv -f "$out.$BASHPID.tmp" "$out" \
     || { rm -f "$out.$BASHPID.tmp"; return 1; }
@@ -446,6 +448,7 @@ make_preview() {   # make_preview SCREEN CELL COLSxROWS → KEY's sixel there (f
 cache_one() {   # cache_one "SIZE…" "GEOMETRY" "THEME NAME" — one pack picture: every screen, its preview
   local sizes=$1 geo=$2 mode=${3%% *} name=${3#* } s
   THEME=$mode C_GROUND=$(ground_of "$mode") || return 1
+  C_FAINT=$(ground_of "$mode" FAINT) || return 1
   read_list "$mode"
   source_of "pack:$name" || return 1
   for s in $sizes; do cover "$s" >/dev/null || return 1; done
@@ -505,7 +508,7 @@ tidy() {   # drawings of pictures no longer there (retired from the pack, your o
       [[ -n ${want[$k]:-} ]] || rm -f "$f"
     done
   done
-  for d in "$PREVIEWS"/*/; do      # (SCREEN-CELL-GROUND: the one the picker uses now stays)
+  for d in "$PREVIEWS"/*/; do      # (SCREEN-CELL-GROUND-framed: the one the picker uses now stays)
     d=${d%/}; [[ -d $d ]] || continue
     if [[ ${d##*/} != "${CS_SIZES[0]:-}-${CS_GEO%% *}-"* ]] && [[ -n $(find "$d" -maxdepth 0 -mtime +30 2>/dev/null) ]]; then
       rm -rf "$d"; continue
@@ -777,7 +780,7 @@ case ${1:-menu} in
     # a preview is a cat of its sixel, drawn ahead (the folder: this screen, this cell, this
     # ground; the file: the picture's key and the pane's size, as fzf gives it); one not drawn
     # yet is drawn by --preview, and the rest of them meanwhile, nearest the cursor first
-    dir=$PREVIEWS/$screen-$KAWA_CELL-$C_GROUND
+    dir=$PREVIEWS/$screen-$KAWA_CELL-$C_GROUND-framed
     order=$(mktemp "$XDG_RUNTIME_DIR/kawa-wallpaper-warm.XXXXXX") || exit 1
     for ((d = 0; d < ${#list[@]}; d++)); do
       i=$((pos - 1 + d)); ((i < ${#list[@]})) && [[ ${list[i]%%$'\t'*} != "$LABEL" ]] && printf '%s\0' "${list[i]%%$'\t'*}"

@@ -21,11 +21,11 @@ export XDG_STATE_HOME=\$HOME/.local/state
 mkdir -p "\$XDG_STATE_HOME/fedokawaii/typing"
 echo '{"baseline":40}' >"\$XDG_STATE_HOME/fedokawaii/typing/progress.json"
 up() { local _; for _ in \$(seq 150); do [[ -s "$out/up" ]] && break; nap 0.1; done; nap 0.5; }   # (its first frame, however loaded the PC)
-for size in 80x39 60x21 130x49; do
+for size in 81x39 60x21 130x49; do
   rm -f "$out/up"
   footclient -a float -T typing -W \$size -- kawa-typing --trace "$out/up" "$out/text" >/dev/null 2>"\$KIT_OUT/err.log" &
   up; shot rest-\$size
-  if [[ \$size == 80x39 ]]; then
+  if [[ \$size == 81x39 ]]; then
     wf-recorder -y -c ffv1 -f "$out/rec-\$(basename "\$KIT_OUT").mkv" >/dev/null 2>&1 & rec=\$!
     nap 0.6
     wtype -s 300 -d 100 -- "Tea began as a medicine and grew into a"
@@ -37,21 +37,21 @@ for size in 80x39 60x21 130x49; do
 done
 printf '%s' 'tea began as a medicine and grew' >"$out/short"
 rm -f "$out/up"
-footclient -a float -T typing -W 80x39 -- kawa-typing --trace "$out/up" "$out/short" >/dev/null 2>>"\$KIT_OUT/err.log" &
+footclient -a float -T typing -W 81x39 -- kawa-typing --trace "$out/up" "$out/short" >/dev/null 2>>"\$KIT_OUT/err.log" &
 up
 wtype -s 300 -d 40 -- 'tea began as a medicine and grew'
 nap 1.0
 shot practice-result
 key Escape; nap 0.3; key Escape; nap 0.4
 # home, a lesson, its result: the same place
-footclient -a float -T typing -W 80x39 -- kawa-typing >/dev/null 2>>"\$KIT_OUT/err.log" &
+footclient -a float -T typing -W 81x39 -- kawa-typing >/dev/null 2>>"\$KIT_OUT/err.log" &
 nap 3
 shot stage-home
 key Return; nap 2.5
 shot stage-lesson
 key Escape; nap 0.5; key Escape; nap 0.3; key Escape; nap 0.4
 rm -f "$out/up"
-footclient -a float -T typing -W 80x39 -- kawa-typing --trace "$out/up" "$out/text" >/dev/null 2>>"\$KIT_OUT/err.log" &
+footclient -a float -T typing -W 81x39 -- kawa-typing --trace "$out/up" "$out/text" >/dev/null 2>>"\$KIT_OUT/err.log" &
 up
 kawa-theme \$( [[ "\$KIT_OUT" == */dark ]] && echo light || echo dark ) >/dev/null 2>&1
 nap 1.6
@@ -98,7 +98,7 @@ def keyboard_at(name, k=2):
                 return x, y
     return None
 
-for size, k in (('80x39', 2), ('60x21', 1), ('130x49', 3)):
+for size, k in (('81x39', 2), ('60x21', 1), ('130x49', 3)):
     im = Image.open(f'{d}/rest-{size}.png').convert('RGB')
     W, H = im.size
     px = im.load()
@@ -170,13 +170,13 @@ if any(near(v, inks['key'], 0) for v in have) and not near(inks['key'], other['k
     pass
 
 # one stage: the keyboard's box on home, in a lesson, on the rest shots of the same size
-places = {n: keyboard_at(n) for n in ('stage-home', 'stage-lesson', 'practice-result', 'rest-80x39')}
+places = {n: keyboard_at(n) for n in ('stage-home', 'stage-lesson', 'practice-result', 'rest-81x39')}
 if None in places.values() or len(set(places.values())) != 1:
     no('the keyboard moves between the screens:', places)
 
 # every recorded frame: a tile blank for a frame is a square all ground, between two frames that have it inked
 # (the box: what the rest shot has over the keyboard, measured there, so a change of size cannot move it off the text)
-im = Image.open(f'{d}/rest-80x39.png').convert('RGB')
+im = Image.open(f'{d}/rest-81x39.png').convert('RGB')
 pts = [(a, b) for b in range(40, im.size[1]) for a in range(im.size[0]) if near(im.getpixel((a, b)), inks['key'], 1)]
 x, y1 = min(q[0] for q in pts) - 2, min(q[1] for q in pts) - 4
 W, H = 600, 192

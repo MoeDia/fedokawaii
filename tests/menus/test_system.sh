@@ -30,10 +30,10 @@ case_ "undo last update: the snapshots in a window of its own"
 act "undo last update"; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --job snapshots|"
 case_ "learn, typing, chess, play: each as its launcher entry starts it"
 act learn; called '^kawa-term --app kawa-learn lessons kawa-learn$'
-act typing; called '^kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing$'
+act typing; called '^kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing$'
 act chess; called '^kawa-chess --window$'
 act play; called '^kawa-asobi --window$'
-for e in learn:'--app kawa-learn lessons' typing:'--float --once typing --dialog typing 80x39 --' chess:'kawa-chess --window' asobi:'kawa-asobi --window'; do
+for e in learn:'--app kawa-learn lessons' typing:'--float --once typing --dialog typing 81x39 --' chess:'kawa-chess --window' asobi:'kawa-asobi --window'; do
   has "$(grep '^Exec=' "$REPO/configs/home/.local/share/applications/kawa-${e%%:*}.desktop")" "${e#*:}" "${e%%:*}: the entry's own command"
 done
 case_ "…and none of the four is in the launcher any more (S154.8: they are here): its entry kept, not listed"

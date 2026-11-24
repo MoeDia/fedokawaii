@@ -174,7 +174,7 @@ menu() {
     line row "" "$v"$'\x1f'" min" "" "" "$n"; acts+=("start $m")
   done
   line row @stopwatch stopwatch "" "" s; acts+=(stopwatch)
-  [[ -n $on ]] && { line row @cross "cancel the $on" "" "" c; acts+=(cancel); }
+  [[ -n $on ]] && { line row @cross cancel "" "" c; acts+=(cancel); }
   i=$(printf '%s\n' "${rows[@]}" | kawa-menu --drop --middle --index) || return 0
   case ${acts[i]:--} in
     "start "*) start "${acts[i]#start }" ;;

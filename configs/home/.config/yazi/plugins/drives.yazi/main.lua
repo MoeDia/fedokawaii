@@ -171,7 +171,7 @@ function M:redraw()
 		if i - 1 == self.cursor then
 			-- (the cursor's fill a cell past the content each side, its edge in the seal's red, every ink its own)
 			local spans = row_line(r, inner.w)
-			table.insert(spans, 1, ui.Span("▎"):fg("16"))
+			table.insert(spans, 1, ui.Span("\u{FE0E4}"):fg("16"))
 			spans[#spans + 1] = ui.Span(" ")
 			out[#out + 1] = ui.Line(spans):style(th.cmp.active):area(inner { x = inner.x - 1, w = inner.w + 2, y = inner.y + 1 + i, h = 1 })
 		else

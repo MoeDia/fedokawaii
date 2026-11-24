@@ -57,7 +57,7 @@ eq "$k" timer; eq "$m" 25
 (( end - t0 >= 1500 && end - t0 <= 1501 )) && _ok || _no "ends $((end - t0)) s from now, not 1500"
 [[ $set =~ ^[01][0-9]:[0-5][0-9]\ [AP]M$ ]] && _ok || _no "set at [$set], not as the bar's clock writes it"
 eq "$(rings)" 1 "one waiter"
-answer esc; kawa-timer; has "$(fz_rows)" "row	@cross	cancel the timer			c"
+answer esc; kawa-timer; has "$(fz_rows)" "row	@cross	cancel			c"
 T=$'\t'; [[ $(fz_rows | sed -n 2p) =~ ^sand${T}${end}${T}1500$ ]] && _ok || _no "the running timer, its sand bar under the heading: $(fz_rows | sed -n 2p)"
 case_ "another timer takes the first one's place (one waiter, the new end)"
 answer "pick  5$U"; kawa-timer
@@ -107,7 +107,7 @@ for w in "$XDG_RUNTIME_DIR"/kawa-bar.wake.*; do printf '\n' 1<>"$w"; done   # (a
 within 1500 "$TMP/bar.3" "${ICON_BAR_HOURGLASS}1:02:0" && _ok || _no "$(last 3)"
 answer esc; kawa-timer
 T=$'\t'; [[ $(fz_rows | sed -n 2p) =~ ^watch${T}[0-9]+$ ]] && _ok || _no "the stopwatch, ticking under the heading: $(fz_rows | sed -n 2p)"
-has "$(fz_rows)" "row	@cross	cancel the stopwatch			c"
+has "$(fz_rows)" "row	@cross	cancel			c"
 case_ "a state with a leading zero (\"stopwatch 0089\", a timer of \"08\" min): none runs, the bar and the menu live on (\$(( )) read it as octal)"
 printf 'stopwatch 0089\n' >"$XDG_RUNTIME_DIR/kawa-timer"
 for w in "$XDG_RUNTIME_DIR"/kawa-bar.wake.*; do printf '\n' 1<>"$w"; done

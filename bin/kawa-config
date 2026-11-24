@@ -146,16 +146,16 @@ learn_menu() {
   rows+=("$(line part "$ICON_MORTARBOARD" learn)"); urls+=(-)
   l "$ICON_BOOK"     lessons         'programs, Python, Rust'   lessons
   l "$ICON_KEYBOARD" keys            "this desktop's: Super+/"  keys
-  l "$ICON_TERMINAL" bash            'The Linux Command Line'   https://linuxcommand.org/tlcl.php
-  l "$ICON_TERMINAL" ShellCheck      'what each finding means'  https://www.shellcheck.net/wiki/
+  l "$ICON_PROMPT"   bash            'The Linux Command Line'   https://linuxcommand.org/tlcl.php
+  l "$ICON_CHECK"    ShellCheck      'what each finding means'  https://www.shellcheck.net/wiki/
   l "$ICON_BRANCH"   git             'the Pro Git book'         https://git-scm.com/book/en/v2
-  l "$ICON_WINDOW"   dwl             'its wiki: config.h'       https://codeberg.org/dwl/dwl/wiki
+  l "$ICON_TILE"     dwl             'its wiki: config.h'       https://codeberg.org/dwl/dwl/wiki
   l "$ICON_WINDOW"   waybar          'its wiki: modules, CSS'   https://github.com/Alexays/Waybar/wiki
-  l "$ICON_FILE"     foot            'man foot.ini'             'man:5 foot.ini'
-  l "$ICON_FILE"     mako            'man mako'                 'man:5 mako'
+  l "$ICON_TERMINAL" foot            'man foot.ini'             'man:5 foot.ini'
+  l "$ICON_BELL"     mako            'man mako'                 'man:5 mako'
   l "$ICON_FOLDER"   yazi            'its documentation'        https://yazi-rs.github.io/docs/
   l "$ICON_CODE"     lazy.nvim       "neovim's plugins"         https://lazy.folke.io
-  l "$ICON_CODE"     Lua             'Programming in Lua'       https://www.lua.org/pil/contents.html
+  l "$ICON_MOON"     Lua             'Programming in Lua'       https://www.lua.org/pil/contents.html
   l "$ICON_THEME"    "GTK's CSS"     'what GTK 3 understands'   https://docs.gtk.org/gtk3/css-overview.html
   i=$(printf '%s\n' "${rows[@]}" | kawa-menu --index --select 1 \
         --title "what each part is written in") || return 0
@@ -173,15 +173,15 @@ learn_menu() {
 rows=() acts=()
 row() { rows+=("$(line row "$2" "$3" "$4")"); acts+=("$1"); }
 heading_row() { rows+=("$(line part "$1" "$2")"); acts+=(-); }   # heading_row ICON NAME
-heading_row "$ICON_THEME" look
+heading_row "$ICON_BRUSH" look
 row colours   "$ICON_THEME"     colours        "the dark and light palettes"
 row bar       "$ICON_WINDOW"    bar            "what it shows"
 row barlook   "$ICON_CODE"      'bar look'     "sizes, spacing (CSS)"
 row icons     "$ICON_PICTURE"   icons          "the pixel icons (text grids)"
 row notify    "$ICON_BELL"      notices        "look, how long they stay"
 row launcher  "$ICON_CHEVRON_RIGHT" 'menus, launcher' "their grid and doing (kawa-panel)"
-row glass     "$ICON_TERMINAL"  transparency   "foot's see-through ground: $(kawa-glass)"
-heading_row "$ICON_KEYBOARD" use
+row glass     "$ICON_SHOJI"     transparency   "foot's see-through ground: $(kawa-glass)"
+heading_row "$ICON_TOOLS" use
 row keys      "$ICON_KEYBOARD"  keys           "dwl's, and the help sheet"
 row terminal  "$ICON_TERMINAL"  terminal       "font, size, keys"
 row shell     "$ICON_PROMPT"    shell          "prompt, aliases"
@@ -192,12 +192,12 @@ heading_row "$ICON_SEC_SYSTEM" system
 row settings  "$ICON_SLIDERS"   settings       "keyboard, city, refresh rate"
 row packages  "$ICON_ARCHIVE"   packages       "what is installed"
 row yours     "$ICON_USER"      'yours alone'  "what the theme never touches"
-heading_row "$ICON_BRANCH" history
+heading_row "$ICON_UNDO" history
 row changed   "$ICON_DIFF"      'what changed' "the copy against the toolkit"
 row history   "$ICON_BRANCH"    history        "commit, undo, push (lazygit)"
 row apply     "$ICON_DOWNLOAD"  apply          "the copy becomes the desktop"
 row pull      "$ICON_CLOUD"     'update fedokawaii' "GitHub's newest, then applied"
-heading_row "$ICON_BOOK" help
+heading_row "$ICON_SPEECH" help
 row learn     "$ICON_BOOK"      learn          "the lessons, manuals, wikis"
 n=$(pending)
 title="change · ${COPY/#$HOME/\~}"

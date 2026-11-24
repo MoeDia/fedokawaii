@@ -100,10 +100,10 @@ if [[ -z ${1:-} ]]; then
   if running >/dev/null; then exec "$0" stop; fi
   exec 9>"$RUN/kawa-record.lock"; flock -n 9 || exit 0   # (a held key: one menu)
   i=$(printf '%s\n' "part	$ICON_RECORD	record" \
-        "row	$ICON_PICTURE	whole screen		no sound" \
-        "row	$ICON_SPEAKER	whole screen		with sound" \
-        "row	$ICON_TILE	a region		no sound" \
-        "row	$ICON_SPEAKER	a region		with sound" | kawa-menu --drop --index) || exit 0
+        "row	$ICON_MONITOR	whole screen		no sound" \
+        "row	$ICON_SCREEN_SOUND	whole screen		with sound" \
+        "row	$ICON_REGION	a region		no sound" \
+        "row	$ICON_REGION_SOUND	a region		with sound" | kawa-menu --drop --index) || exit 0
   case $i in
     1) a=(whole silent) ;; 2) a=(whole sound) ;; 3) a=(region silent) ;; 4) a=(region sound) ;; *) exit 0 ;;
   esac

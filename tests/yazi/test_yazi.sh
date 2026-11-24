@@ -908,7 +908,7 @@ case_ "a folder's preview: its rows (the override of yazi's folder recursed and 
 has "$out" "inner.txt" "sub dir's file in the preview"
 
 # Tab's pop-up: the card's facts in the pop-ups' frame (kawa-card's spot), never yazi's table of its own plugins
-if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii'; then   # (the ring's cells, the band's edge: the patched build's)
+if "$YAZI" --version 2>/dev/null | grep -q 'Patch  : fedokawaii' && grep -aq $'\U000fe0e4' "$YAZI"; then   # (the ring's cells, the band's 2 px edge: the build of today's patch)
 out=$(y 120x30 <<'EOF'
 wait a.txt
 settle
@@ -917,7 +917,7 @@ wait owner
 settle
 screen
 key j
-wait ▎ size
+wait 󾃤 size
 screen
 key <Tab>
 settle
@@ -930,8 +930,8 @@ for w in size changed created rights owner; do has "$out" "$w" "the fact: $w"; d
 for w in Plugins Previewer Spotter Mimetype Base; do lacks "$out" "$w" "yazi's own rows gone: $w"; done
 lacks "$out" "…" "nothing cut with an ellipsis"
 case_ "the band starts on the first fact, j moves it down (the row's 2 px edge, §1)"
-has "$(grep -F 'what     folder' <<<"$out" | head -n1)" "▎" "the first drawing: on what"
-has "$(grep -E ' size  ' <<<"$out" | tail -n1)" "▎" "after j: on size"
+has "$(grep -F 'what     folder' <<<"$out" | head -n1)" $'\U000fe0e4' "the first drawing: on what"
+has "$(grep -E ' size  ' <<<"$out" | tail -n1)" $'\U000fe0e4' "after j: on size"
 case_ "the frame's two sides stand in one column on every row of the card"
 python3 - "$out" <<'PY' && _ok || _no "a row of the card is wider than its ring"
 import sys, unicodedata
@@ -972,7 +972,7 @@ key <Tab>
 wait owner
 settle
 key j
-wait ▎ size
+wait 󾃤 size
 key cc
 waitfile $COPIED
 key <Tab>
@@ -1054,7 +1054,7 @@ EOF
 rm -f "$W/$long"
 case_ "Tab on a very long Japanese name: cut by whole characters to its column, the rule's end still there, never a broken byte"
 has "$out" "zzzz日本語" "the name's start"; lacks "$out" "�" "no broken character"; has "$out" "owner" "the card whole"
-fi
+else echo "  (the yazi here is built from an older patch, its edge 3 px: Tab's and the menus' cases skipped)"; fi
 out=$(y 120x30 <<'EOF'
 wait a.txt
 settle

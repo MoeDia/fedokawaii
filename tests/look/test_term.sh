@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/look/test_term.sh — kawa-term [--app ID TITLE] CMD [ARG…]: CMD in a new terminal window, through the
+# tests/look/test_term.sh — kawa-term [--app ID TITLE [--pad PAD]] CMD [ARG…]: CMD in a new terminal window, through the
 # foot server (footclient) — the one way. footclient and foot are stand-ins that keep their
 # arguments exactly and the folder they were started in.
 . "$(dirname "$0")/../lib/harness.sh"
@@ -59,10 +59,19 @@ for bad in "" "a b" '$(x)'; do
 done
 setup; err=$(kawa-term --app kawa-git "" yazi 2>&1); eq "$?" 2 "an empty title refused"
 
+case_ "--app … --pad: the paper round that window's text (the chess board stands in the middle of its height)"
+setup
+rc 0 kawa-term --app kawa-chess chess --pad 12x26x12x22 kawa-chess
+args_eq footclient 1 -N -a kawa-chess -T chess -o pad=12x26x12x22 -- kawa-chess
+setup; err=$(kawa-term --app kawa-chess chess --pad 12 kawa-chess 2>&1); eq "$?" 2 "a pad of one number refused"; has "$err" "--pad takes"
+# (the numbers: a window of the whole screen is 1028 px inside its hairlines, the board and its frame 962, their
+# air 33 above and below; the picture's own margin above the frame is 7, its rows are 49 of 20)
+has "$(grep '"--pad"' "$REPO/configs/home/.local/lib/fedokawaii/kawa-chess/app.py")" '"--pad", "12x26x12x22"'
+
 case_ "--help shows how it is used, and opens nothing"
 setup
 out=$(kawa-term --help 2>&1); r=$?
-eq "$r" 0; has "$out" "kawa-term [--app ID TITLE] CMD [ARG…]"
+eq "$r" 0; has "$out" "kawa-term [--app ID TITLE [--pad PAD]] CMD [ARG…]"
 eq "$(ncalls footclient)$(ncalls foot)" 00
 
 done_

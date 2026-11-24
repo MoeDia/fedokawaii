@@ -132,7 +132,7 @@ index a1e1524..418fe8d 100644
 +			let above: u16 = self.rows[state.offset().min(i)..i].iter().map(|r| r.height_with_margin()).sum();
 +			let y = rect.y.saturating_add(above);
 +			if y < rect.bottom() && let Some(cell) = buf.cell_mut((rect.x, y)) {
-+				cell.set_symbol("▎").set_fg(ratatui_core::style::Color::Indexed(16));
++				cell.set_symbol("\u{fe0e4}").set_fg(ratatui_core::style::Color::Indexed(16));
 +			}
 +		}
  	}
@@ -1114,7 +1114,7 @@ index a234040..95871fe 100644
  		List::new(col2).render(chunks[1], buf);
 +		buf.set_style(band, THEME.help.hovered.get());
 +		if let Some(cell) = buf.cell_mut((band.x, band.y)) {
-+			cell.set_symbol("▎").set_fg(frame::EDGE.fg.unwrap_or_default());
++			cell.set_symbol("\u{fe0e4}").set_fg(frame::EDGE.fg.unwrap_or_default());
 +		}
  	}
  }
@@ -1388,7 +1388,7 @@ index 6704d2a..836aaa8 100644
 +		if let Some(band) = band {
 +			buf.set_style(band, THEME.pick.active.get());
 +			if let Some(cell) = buf.cell_mut((band.x, band.y)) {
-+				cell.set_symbol("▎").set_fg(frame::EDGE.fg.unwrap_or_default());
++				cell.set_symbol("\u{fe0e4}").set_fg(frame::EDGE.fg.unwrap_or_default());
  			}
 -		});
 -		Widget::render(ratatui_widgets::list::List::new(items), inner, buf);

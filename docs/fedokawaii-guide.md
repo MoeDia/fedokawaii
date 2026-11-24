@@ -1690,7 +1690,7 @@ own on the bar or a key. How busy the processor is shows in btop (a click on
 the memory).
 
 **Try this.** Click the date (5): the calendar drops down; **Esc** closes it. Click the
-time and pick *5 min*: the hourglass counts down beside it (pick *cancel the timer* from the
+time and pick *5 min*: the hourglass counts down beside it (pick *cancel* from the
 same menu to stop it; a restart of the bar keeps it, `kawa-timer --help` says more). Point at the
 volume (12) and turn the mouse wheel: the number moves 2 at a time. Click the arrow (15): quick
 settings, and the arrow lights up; **Esc** again.

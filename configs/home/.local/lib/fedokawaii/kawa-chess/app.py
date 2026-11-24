@@ -727,8 +727,9 @@ def main(argv):
 
 
 def in_window(_argv):
-    """A foot window sized to the board at its middle size and the panel beside it."""
-    os.execvp("kawa-term", ["kawa-term", "--app", "kawa-chess", "chess", os.path.abspath(sys.argv[0])])
+    """A foot window of its own: on the whole screen its paper (1028 px high) leaves the board and its frame (962) 33
+    above and below: 26 and the picture's own 7 over the frame, 49 rows of 20, 22 under them."""
+    os.execvp("kawa-term", ["kawa-term", "--app", "kawa-chess", "chess", "--pad", "12x26x12x22", os.path.abspath(sys.argv[0])])
 
 
 __all__ = ["App", "Screen", "MARGIN", "DATA"]

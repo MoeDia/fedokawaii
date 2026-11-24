@@ -112,6 +112,10 @@ def main(argv):
                 s = line.strip()
                 if not s:
                     continue
+                said = s.partition("|")[2] if s.startswith("@try") else "" if s.startswith("@") else s
+                small = [w for w in re.findall(r"(?:^|[.?!] +)([a-z][\w'-]*)", said.strip()) if not re.match(r"[a-h][1-8x]", w)]
+                if small:   # (reading material, design-system §16: sentences; a square's name keeps its own letter)
+                    bad.append(f"{where}: a sentence begins in lower case: {small[0]}")
                 if not s.startswith("@"):
                     words += len(s.split())
                     if re.search(r"\.\.\.|…", s) and not re.search(r"\.\.\.[A-Za-z]", s):

@@ -432,8 +432,8 @@ eq "$r" 0
 eq "$(pngs)" 5 "five drawings at 1920x1080"
 eq "$(sixes)" 5 "five previews"
 [[ -s $SCREENS/1920x1080/$(key_of d2).png ]] && _ok || _no "d2: no $(key_of d2).png"
-[[ -s $PREVIEWS/1920x1080-12x26-$GD/$(key_of d1).86x17.six ]] && _ok || _no "d1's preview: not where the picker looks (screen-cell-ground/KEY.COLSxROWS.six)"
-[[ -s $PREVIEWS/1920x1080-12x26-$GL/$(key_of l1 light).86x17.six ]] && _ok || _no "l1's preview: on its own theme's ground"
+[[ -s $PREVIEWS/1920x1080-12x26-$GD-framed/$(key_of d1).86x17.six ]] && _ok || _no "d1's preview: not where the picker looks (screen-cell-ground-framed/KEY.COLSxROWS.six)"
+[[ -s $PREVIEWS/1920x1080-12x26-$GL-framed/$(key_of l1 light).86x17.six ]] && _ok || _no "l1's preview: on its own theme's ground"
 has "$out" "wallpaper cache: drawing 5 pictures for 1920x1080"
 has "$out" "wallpaper cache: 5 pictures drawn for 1920x1080 in"
 eq "$(size_of "$SCREENS/1920x1080/$(key_of d3).png")" 1920x1080
@@ -745,9 +745,12 @@ eq "$(cat "$TMP/err")" "" "a tiny pane: no error"
 case_ "--preview notes the pane's size (the cache draws ahead for it)"
 eq "$(cat "$PREVIEWS/geometry")" "12x26 86x17"
 case_ "the preview's own size: a whole fraction of the screen, centred across the pane and down to the window's hairline (as far as it lets: clear of its last line)"
-f=$PREVIEWS/1920x1080-12x26-$GD/$(key_of moon-road-ink).86x17.six
+f=$PREVIEWS/1920x1080-12x26-$GD-framed/$(key_of moon-road-ink).86x17.six
 [[ -s $f ]] && _ok || _no "not kept where the picker's command looks"
 eq "$(head -c 40 "$f" | grep -ao '"1;1;[0-9]*;[0-9]*')" '"1;1;836;390' "640×360 (a third of 1080p) at 196,56 in a 1032×442 pane, the row of the pane's first line above the sixel"
+
+read -r r g b < <(sed -n 's/^C_FAINT=\(..\)\(..\)\(..\).*/0x\1 0x\2 0x\3/p' "$TH/dark/colors.sh")
+has "$(grep -ao '#[0-9]*;2;[0-9;]*' "$f" | sed 's/^#[0-9]*;2;//')" "$(((r * 100 + 127) / 255));$(((g * 100 + 127) / 255));$(((b * 100 + 127) / 255))" "a hairline in the theme's faint ink round it"
 
 case_ "in the picker (a cache hit): the preview is a cat of its sixel — no kawa-wallpaper run, under 100 ms"
 setup; picker
@@ -779,7 +782,7 @@ KAWA_CELL=12x24 pane "$WP/mine.png" >/dev/null
 "$TMP/kbin/kawa-wallpaper" --tui "$TMP/out"
 k=$(awk -F'\t' -v c="$WP/mine.png" '$1 == c { print $2 }' "$TMP/rows")
 [[ $k =~ ^mine\.[0-9a-f]{16}\.center-(dark|light)$ ]] && _ok || _no "no key after it was read: [$k]"
-[[ -s $PREVIEWS/1920x1080-12x24-$GD/$k.86x17.six ]] && _ok || _no "its preview not kept"
+[[ -s $PREVIEWS/1920x1080-12x24-$GD-framed/$k.86x17.six ]] && _ok || _no "its preview not kept"
 
 case_ "--warm (while the picker is open): every preview drawn ahead, nearest the cursor first"
 setup

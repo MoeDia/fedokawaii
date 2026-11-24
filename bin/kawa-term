@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# kawa-term [--app ID TITLE] CMD [ARG…] — CMD in a new terminal window: footclient, through
+# kawa-term [--app ID TITLE [--pad PAD]] CMD [ARG…] — CMD in a new terminal window: footclient, through
 # the foot server the session keeps running (instant). footclient -N hands the window over
 # and returns at once, so its status says only whether the server took it — never how CMD ended.
 # The "open with" entries for yazi and neovim use it (Files, Editor), so anything that
@@ -8,6 +8,7 @@
 #
 #   --app ID TITLE   the window's app-id and its first title (the bar shows it until CMD
 #                    sets its own): a launcher entry's program, told apart from a plain terminal
+#   --pad PAD        the paper round that window's text, foot's LEFTxTOPxRIGHTxBOTTOM (the chess board's)
 #
 # Exit: 0 the window opened · 2 wrong use · otherwise footclient's own status (the server
 # down: autostart keeps it running; it says so when it cannot).
@@ -52,6 +53,10 @@ case ${1:-} in
       if [[ ${1:-} == --app ]]; then
         [[ ${2:-} =~ ^[[:alnum:]._-]+$ && -n ${3:-} ]] || { echo "kawa-term: --app takes an app-id (letters, digits, . _ -) and a title" >&2; exit 2; }
         win=(-a "$2" -T "$3"); shift 3
+        if [[ ${1:-} == --pad ]]; then
+          [[ ${2:-} =~ ^([0-9]+x){3}[0-9]+$ ]] || { echo "kawa-term: --pad takes LEFTxTOPxRIGHTxBOTTOM" >&2; exit 2; }
+          win+=(-o "pad=$2"); shift 2
+        fi
       fi
       (($#)) || set -- "${SHELL:-bash}"
       exec footclient -N "${win[@]}" -- "$@" ;;

@@ -374,7 +374,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   its footer: ← previous, → next, t today.
 - **The timer**: the hourglass in the heading alone. While one runs, under it, alive, each second: a timer's sand bar (`sand`,
   running out) and its time, a stopwatch's picture and its time. Then the lengths, aligned, no icons, the unit `muted`, each
-  with its key (1–5); the stopwatch with its own picture (s); cancel while one runs (c).
+  with its key (1–5); the stopwatch with its own picture (s); `cancel` while one runs (c), the panel as wide as at rest.
 - **Chosen** (one of several: an output, a mode): a vermilion dot, 6 px round, in the row's
   value column — the hanko's mark.
 - **Tooltip**: a panel one row high on the solid `surface`, pad 8, words only (the bar's: GTK's
@@ -451,6 +451,8 @@ content, inside its margin of one cell:
   only, the name from column 1 in `strong` and the rule; no opponent's face, no "you" icon. The game's panel keeps one
   edge, column 1: the heading, the goal, the players (name and clock on a line, the level `muted` under the opponent's,
   the hourglass at the value's end while they think), the moves, the input's chevron and the keys.
+  Its window's paper is 12 at the sides, 26 above and 22 below (`kawa-term --pad`): on the whole screen the board's
+  frame has 33 px of air over and under it.
 - **Facts** (a key and its value: status, the backup's and the drive's panes): the key from the
   heading's name (column 3) in `muted`, padded to the longest, two columns, the value in `text`.
   A value in parts ("1 Nov 2026 · 6 days ago"): what it is in `text`, what follows — when, how long, where to
@@ -499,9 +501,9 @@ content, inside its margin of one cell:
   of rows on this grid, one free column after each rail (`edge2`). In the list two columns at the
   row's end: how big, how old (min, h, d, w, mo, y), numbers tabular and right-aligned in `muted`, their units `faint`
   (a folder: how many it holds, at once, the cursor never been over it: `plugins/kawa-count.yazi`, more than ten thousand `10k+`; a list under 52 columns gives up the age, under 36 the
-  size); a name too long for its room is cut at a word's end. The cursor's row as above, with a 2 px edge in `accent` at its first column; a place in
+  size); a name too long for its room is cut at a word's end. The cursor's row as above, with the 2 px edge (`band-edge`) in `accent` at its first column; a place in
   another folder — the one you are in, in the parent column, and where you would land, in the
-  preview's — a band of `edge`, its words `strong`. At rest a row's name is in the theme's inks alone (B3 F10:
+  preview's — no band, its words `strong` (sa15b). At rest a row's name is in the theme's inks alone (B3 F10:
   folders `strong`, files the words' ink, what starts with a dot `muted`, a broken link `faint` struck; never bold,
   no colour by kind: the icon says the kind). A mark is half a cell of its ink on the rail's
   column. The preview is never empty: a folder's rows, a text, a picture; what has no picture — a
@@ -559,7 +561,7 @@ content, inside its margin of one cell:
   paper, 11 lines; the status in three groups — the release and its updates, the machine's health, your files —
   a row of paper between them where all fit, else none (the routine lines make way first: kernel, disk, release,
   support, the count under updated; never one asking for you). A pane of several items shows two and "and N more".
-- **A picture in a screen** (Super+R's cover, Super+W's preview): centred to the pixel, both ways, between what is above and
+- **A picture in a screen** (Super+R's cover, Super+W's preview, its outermost pixel a `faint` hairline): centred to the pixel, both ways, between what is above and
   beside it and the window's own hairline (the pane's end, fzf's margin, foot's padding counted). Super+R: as far from the pane's
   rule as from the hairline, as far under the pane's top as the last line of words over its foot; the words under it each centred
   on it, within half a cell. The terminal's cursor a thin bar where a list has a search line: it stands before a ghost's first

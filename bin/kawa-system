@@ -33,7 +33,7 @@ case $i in
   0) exec fedokawaii --job update ;;
   1) exec fedokawaii --job snapshots ;;
   3) exec kawa-term --app kawa-learn lessons kawa-learn ;;
-  4) exec kawa-term --float --once typing --dialog typing 80x39 -- kawa-typing ;;
+  4) exec kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing ;;
   5) exec kawa-chess --window ;;
   6) exec kawa-asobi --window ;;
 esac

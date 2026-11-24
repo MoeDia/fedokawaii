@@ -48,7 +48,7 @@ Entity:children_add(function() return " " end, 1500)
 -- The cursor's row (§5): a 2 px edge in the seal's red, the fill and its ink yazi's own (theme.toml's [indicator])
 local entity_padding = Entity.padding
 function Entity:padding()
-	if self._file.is_hovered and self._file.in_current then return ui.Span("▎"):fg("16") end
+	if self._file.is_hovered and self._file.in_current then return ui.Span("\u{FE0E4}"):fg("16") end
 	return entity_padding(self)
 end
 
@@ -353,7 +353,7 @@ function Tasks:redraw()
 		local row = ui.Line { " ", ui.Span(TASK[snap.prog.kind] or "\u{FE030}"):fg("21"), "  ", title }
 		local here = i == cx.tasks.cursor + 1
 		if here then
-			out[#out + 1] = ui.Bar(ui.Edge.LEFT):area(a { x = a.x - 1, y = y, w = 1, h = 1 }):symbol("▎"):style(ui.Style():fg("16"):bg("24"))
+			out[#out + 1] = ui.Bar(ui.Edge.LEFT):area(a { x = a.x - 1, y = y, w = 1, h = 1 }):symbol("\u{FE0E4}"):style(ui.Style():fg("16"):bg("24"))
 			row = row:style(th.tasks.hovered)
 		end
 		out[#out + 1] = row:area(a { y = y, h = 1 })
