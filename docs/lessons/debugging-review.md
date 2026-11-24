@@ -60,7 +60,7 @@ Stretch: Find the bug in your head. Someone starts with total = "" instead of to
 In the real one, the error is a TypeError. It names two kinds, int and str: total is a number, m is text. Day 5 taught the function that turns text into a number.
 ```
 ```hint
-The warm-up gives 8 3. The real one: line 4 becomes total = total + int(m). The stretch: no error, since text plus text is allowed. It glues the pieces: 304520 minutes.
+The warm-up gives 8 3. The real one: line 4 becomes total = total + int(m). Type 4G, $, s, then int(m) and [[Esc]]. The stretch: no error, since text plus text is allowed. It glues the pieces: 304520 minutes.
 ```
 
 ## check
@@ -115,7 +115,7 @@ a: TypeError
 ```
 
 ## next
-Next: git, and why a project keeps its history.
+Next: the local model, the AI that runs on this PC.
 
 ## checked
 - The Python Standard Library (len, int, str), 3.15: https://docs.python.org/3.15/library/functions.html

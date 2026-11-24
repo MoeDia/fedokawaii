@@ -47,13 +47,13 @@ Warm-up: Predict first. Which of the five ways keep your open windows?
 
 Real: Press [[Super+Shift+E]]. The cursor is on lock. Press [[Down]] to move it to sleep, then press [[Esc]]. Nothing was done.
 
-Stretch: Your editor has unsaved work. Name the two ways that are safe and the three that lose it.
+Stretch: Your editor has unsaved work. Name the two ways that are safe and the three that lose it. Now explain it in your own words: type nvim ~/notes/explain-leave.md and press [[Enter]], then i. Write the five ways to leave the desktop and which keep your programs. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 Count the ways that do not end the session.
 ```
 ```hint
-Warm-up and Stretch: lock and sleep keep everything. Log out, restart and shut down close it.
+Warm-up and Stretch: lock and sleep keep everything. Log out, restart and shut down close it. Your note holds: lock and sleep keep programs; restart and shut down close them and ask twice; log out closes them and never asks; the power menu is Super+Shift+E, log out Super+Ctrl+Shift+Q.
 ```
 
 ## check
@@ -64,7 +64,13 @@ proof: grep -q 'Super+Shift+E' bin/kawa-power
 ```
 
 ## behind
-The menu asks the system's login manager to do the work. If something forbids it, such as another user logged in, the answer comes back as a notice that says why. A long press of the power button is different: it cuts the power at once, like pulling the plug.
+The menu asks the system's login manager to do the work.
+
+```term login manager
+the system's own program that starts and ends sessions and powers the machine down
+```
+
+If something forbids it, such as another user logged in, the answer comes back as a notice that says why. A long press of the power button is different: it cuts the power at once, like pulling the plug.
 
 ```picture
 <svg viewBox="0 0 448 90" role="img" aria-label="menu asks the login manager, which answers or refuses with a notice">
@@ -97,7 +103,7 @@ a: a notice
 ```
 
 ## next
-Next: how to run a program and see its output.
+Next: the debugger, a tool that stops a program at a line.
 
 ## checked
 - The fedokawaii Guide §6.7, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

@@ -83,7 +83,7 @@ three
 ```
 
 ## behind
-Why modes? Vi was written in 1976 for terminals with no arrow keys you could count on. Every letter had to move and change text too. Neovim keeps that idea: most of your time in an editor is moving and changing, not typing. So the plain letters do that work, with no [[Ctrl]] to hold.
+Why modes? Neovim comes from Vi, an older editor, and keeps its idea: most of your time in an editor is moving and changing, not typing. So the plain letters do that work, with no [[Ctrl]] to hold.
 
 ```picture
 <svg viewBox="0 0 400 88" role="img" aria-label="i goes from normal mode to insert mode, Esc comes back, the colon opens the command line">

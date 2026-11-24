@@ -35,15 +35,15 @@ Last, the walls. The world's user has no password, no shell, no sudo, and sees o
 ## exercise
 Warm-up: Predict first. A game is frozen behind the desktop. What does kawa-asobi state say, and how much of the processor does the game use?
 
-Real: Press [[Super+Return]]: a terminal opens. Type kawa-asobi state and press [[Enter]]: read the word. Type df -h /home and press [[Enter]]: the disk the world and your files share. Type ls -ld ~/Drop and press [[Enter]]: the folder the world also reads. Press [[Super+U]], then p: the asobi window, with no close while the world is off. Press [[Esc]]: it closes.
+Real: Press [[Super+Return]]: a terminal opens. Type kawa-asobi state and press [[Enter]]: read the word. Type df -h /home and press [[Enter]]: the disk the world and your files share. Type ls -ld ~/Drop and press [[Enter]]: a link to the folder the world also reads. Press [[Super+U]], then p: the asobi window, with no close while the world is off. Press [[Esc]]: it closes.
 
-Stretch: Choose and say why. Your disk is nearly full and a finished game takes 60 GB. Do you delete it in Steam, or by hand in the world's folder? Then find the gap: a friend says the world cannot see your files at all. What can it see?
+Stretch: Choose and say why. Your disk is nearly full and a finished game takes 60 GB. Do you delete it in Steam, or by hand in the world's folder? Then find the gap: a friend says the world cannot see your files at all. What can it see? Now explain it in your own words: type nvim ~/notes/explain-asobi.md and press [[Enter]], then i. Write what the play world is, and what it can and cannot reach. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 In the warm-up, read what the idea says about a frozen game. In the stretch, read the last paragraph of the idea.
 ```
 ```hint
-The warm-up: frozen, and none. The stretch: in Steam itself, which knows its own files and can fetch the game again. The world sees the drop folder, ~/Drop.
+The warm-up: frozen, and none. The stretch: in Steam itself, which knows its own files and can fetch the game again. The world sees the drop folder, ~/Drop. Your note holds: its own user on its own screen, not a virtual machine; a frozen game uses no processor; no password, no shell, no sudo; only ~/Drop is shared.
 ```
 
 ## check
@@ -55,10 +55,6 @@ proof: grep -qF '`~/Drop` for you' docs/fedokawaii-guide.md
 
 ## behind
 The world is a user on a screen of its own, not a virtual machine. A game gets the card natively, at no cost in frames.
-
-```term disk block
-a small fixed piece of the disk, a few kilobytes; every file is stored as a row of them
-```
 
 ```picture
 <svg viewBox="0 0 400 112" role="img" aria-label="your home and the world's home share one disk; only the drop folder is reachable from both">
@@ -90,7 +86,7 @@ a: Drop
 ```
 
 ## next
-Next: the whole system once more, from the top.
+Next: git, a remote, a copy of the repository kept somewhere else.
 
 ## checked
 - kawa-asobi (state words, enter, close), 1: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-asobi

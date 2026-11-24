@@ -20,8 +20,8 @@ An update can make a program refuse one of your config files. Then a small model
 fedokawaii update       the update runs; a refusal is sent to the fixer
 ```
 ```output
-nginx refused ~/.config/app.conf
-fixer: one edit proposed, the program's check passes
+foot refused its foot.ini
+fixed foot.ini in 1 try, 6 s: the old key renamed
 ```
 
 ## idea
@@ -41,13 +41,13 @@ Warm-up: Predict first. The model proposes a command to delete a folder. What ha
 
 Real: Press [[Super+Return]]. Type sed -n 2,5p /usr/local/lib/fedokawaii/configs/setup/kawa-fixer and press [[Enter]]: the fixer's own words. Find the two things it does without, and when it is loaded.
 
-Stretch: Say why it matters that the checks the fix must pass are out of the model's reach.
+Stretch: Say why it matters that the checks the fix must pass are out of the model's reach. Now explain it in your own words: type nvim ~/notes/explain-fixer.md and press [[Enter]], then i. Write how the fixer works, from a refusal to a kept fix. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 The model can only propose exact edits to config files, never commands.
 ```
 ```hint
-Warm-up: refused by the guard rails. Real: no cloud, no keys; loaded only during a run. Stretch: otherwise it could pass its own test by changing the test.
+Warm-up: refused by the guard rails. Real: no cloud, no keys; loaded only during a run. Stretch: otherwise it could pass its own test by changing the test. Your note holds: it runs on this PC, with no cloud and no keys; it has no tools, only exact edits to config files; the guard rails check each edit; two tries, then the package waits.
 ```
 
 ## check
@@ -91,7 +91,7 @@ a: the package waits
 ```
 
 ## next
-Next: the menus, all together.
+Next: git, why keep the history at all.
 
 ## checked
 - The fedokawaii update design, §4.5 (kawa-fixer header), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/kawa-fixer

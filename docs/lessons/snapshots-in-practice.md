@@ -43,13 +43,13 @@ Warm-up: Predict first. Your disk is wiped. Do the snapshots on it save your fil
 
 Real: Press [[Super+U]], then n. A window opens: type your password and press [[Enter]]. Read the list. Press [[Enter]] on an empty line to only look. Nothing changes.
 
-Stretch: Write the three commands for a risky change: take a snapshot with a note, see what changed, undo it all.
+Stretch: Write the three commands for a risky change: take a snapshot with a note, see what changed, undo it all. Now explain it in your own words: type nvim ~/notes/explain-snapshots.md and press [[Enter]], then i. Write what a snapshot is, why it is not a backup, and how you take one and undo it. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 The snapshot is on the same disk as the files.
 ```
 ```hint
-Warm-up: no, they go with the disk. Stretch: snapper -c root create -p -d "note", then status N..0, then undochange N..0.
+Warm-up: no, they go with the disk. Stretch: sudo snapper -c root create -p -d "note", then sudo snapper -c root status N..0, then sudo snapper -c root undochange N..0. Your note holds: a snapshot is a copy of the files as they were, kept on the same disk; it costs space only for changes; it dies with the disk; create, status, undochange.
 ```
 
 ## check
@@ -60,7 +60,7 @@ proof: grep -q 'fedokawaii snapshots' docs/fedokawaii-guide.md
 ```
 
 ## behind
-Btrfs never writes over old blocks. A snapshot is a second set of pointers to the same blocks, so it is instant and free until something changes. Every dnf run gets a before and an after pair, and one snapshot is taken every hour.
+Btrfs never writes over old blocks. A snapshot is a second set of pointers to the same blocks, so it is instant and free until something changes. Every dnf run gets a before and an after pair, and your files get one snapshot every hour.
 
 ```picture
 <svg viewBox="0 0 440 90" role="img" aria-label="two pointer sets share old blocks; a change gets a new block">
@@ -92,7 +92,7 @@ a: fedokawaii snapshots
 ```
 
 ## next
-Next: looking back through a commit history.
+Next: git log and diff, looking back through a commit history.
 
 ## checked
 - The fedokawaii Guide §37.1 to §37.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

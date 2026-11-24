@@ -40,13 +40,13 @@ Warm-up: Predict first. Name the key for the power menu and its two rows that ke
 
 Real: Press [[Super+Return]], type kawa-theme get and press [[Enter]]. Press [[Super+Shift+W]]. Type pwd and press [[Enter]]. Press [[Super+U]], then n, and type your password to look at the snapshots. Press [[Enter]] with nothing typed.
 
-Stretch: Your update broke a config and you have no snapshot of your own. List two things the desktop already did that help you.
+Stretch: Your update broke a config and you have no snapshot of your own. List two things the desktop already did that help you. Now explain it in your own words: type nvim ~/notes/explain-system.md and press [[Enter]], then i. Write in one short paragraph how the keys, menus, lock, power menu and snapshots fit together. Press [[Ctrl+S]], type :q and press [[Enter]].
 
 ```hint
 Think of what runs before an update and around dnf.
 ```
 ```hint
-Warm-up: Super+Shift+E, lock and sleep. Stretch: a snapshot before the update, and the fixer's two tries.
+Warm-up: Super+Shift+E, lock and sleep. Stretch: a snapshot before the update, and the fixer's two tries. Your note holds: keys open menus, and Esc leaves any menu; the lock hides the desktop; the power menu keeps or closes programs; snapshots undo mistakes but are not a backup.
 ```
 
 ## check

@@ -129,7 +129,7 @@ a: git remote -v
 ```
 
 ## next
-Next: Neovim, and how never to be stuck in it.
+Next: the whole system once more, from the top.
 
 ## checked
 - Git manual (git remote), 2.56: https://git-scm.com/docs/git-remote

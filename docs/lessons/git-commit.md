@@ -112,7 +112,7 @@ a: git log --oneline
 ```
 
 ## next
-Next: reading the history, and the change each commit made.
+Next: snapshots in practice, rolling back.
 
 ## checked
 - Git manual (git add), 2.56: https://git-scm.com/docs/git-add

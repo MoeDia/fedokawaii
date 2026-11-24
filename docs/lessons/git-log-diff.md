@@ -127,7 +127,7 @@ a: q
 ```
 
 ## next
-Next: a branch, a safe place to try an idea.
+Next: Firefox's Reader View, a page without the clutter.
 
 ## checked
 - Git manual (git diff), 2.56: https://git-scm.com/docs/git-diff

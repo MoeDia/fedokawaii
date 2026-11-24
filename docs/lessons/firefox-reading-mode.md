@@ -99,7 +99,7 @@ a: Ctrl+F
 ```
 
 ## next
-Next: the play world a month on: its disk, its snapshots, its walls.
+Next: branches, trying an idea without risk.
 
 ## checked
 - Firefox's own key table, as installed (Ctrl+Alt+R: reader-mode-toggle-shortcut-other, Linux; F11; Ctrl+Plus, Ctrl+Minus, Ctrl+0; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/browser/locales/en-US/browser/browserSets.ftl

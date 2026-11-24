@@ -92,7 +92,7 @@ a: as a folder in the tree
 ```
 
 ## next
-Next: git, why keep the history at all.
+Next: debugging, everything so far, on one program.
 
 ## checked
 - The fedokawaii Guide §10.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

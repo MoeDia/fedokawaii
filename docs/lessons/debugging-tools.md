@@ -109,7 +109,7 @@ a: p total
 ```
 
 ## next
-Next: all the habits of debugging on one program.
+Next: home folders, kept in order.
 
 ## checked
 - The Python Standard Library (pdb, breakpoint), 3.15: https://docs.python.org/3.15/library/pdb.html

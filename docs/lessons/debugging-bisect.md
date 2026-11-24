@@ -109,7 +109,7 @@ a: :!python3 %
 ```
 
 ## next
-Next: the debugger, a tool that stops a program at a line.
+Next: power and session, the five ways to leave the desktop.
 
 ## checked
 - The Python Standard Library (str.strip, str.replace, str.title), 3.15: https://docs.python.org/3.15/library/stdtypes.html#string-methods

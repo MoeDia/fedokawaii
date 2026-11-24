@@ -115,7 +115,7 @@ a: ls -a
 ```
 
 ## next
-Next: your first commit, one saved step.
+Next: the menus, all together.
 
 ## checked
 - Git manual (git init), 2.56: https://git-scm.com/docs/git-init

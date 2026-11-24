@@ -94,7 +94,7 @@ a: no
 ```
 
 ## next
-Next: the debugger, a tool that stops time.
+Next: halving the search, to find a bug in few steps.
 
 ## checked
 - The fedokawaii Guide §6.6, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
