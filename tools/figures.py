@@ -216,8 +216,8 @@ for n in names:
         im = pair(*(part(t, "drives", "base", (1400, 44, 1920, 500), pad=7) for t in ("dark", "light")), ground_of("dark"))
     elif n == "menu-change":    # the change menu (Super+Shift+U) in the middle of the screen, dark beside light
         im = pair(*(part(t, "change", "base", (0, 60, 1920, 1080), pad=7) for t in ("dark", "light")), ground_of("dark"))
-    elif n == "yazi-drives":    # the drives' box (its frame 692,482 to 1212,622 on the screen) and yazi around it
-        im = pair(*(shot(t, "ydrives").crop((668, 458, 1237, 647)) for t in ("dark", "light")), ground_of("dark"))
+    elif n == "yazi-drives":    # the drives' box (its frame 630,478 to 1273,632 on the screen) and yazi around it
+        im = pair(*(shot(t, "ydrives").crop((606, 454, 1297, 656)) for t in ("dark", "light")), ground_of("dark"))
     elif n in ("app-share", "app-filechooser"):    # the share menu, the file dialog, in the middle of the screen
         im = pair(*(part(t, {"app-share": "share", "app-filechooser": "pick"}[n], "base2", (0, 60, 1920, 1080), pad=7)
                     for t in ("dark", "light")), ground_of("dark"))
