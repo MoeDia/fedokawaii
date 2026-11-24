@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 06:11): 34 plan rows open: lane A 8 (sh00 vi i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 11 (1.8/h); at that pace the plan is finished Wed 25 Nov 00:00. Nitpicks (S207.1: nothing ships while one is open): 801 open, 1 settled in the last hour, 5.8/h over 6 h: finished Sun 29 Nov 23:00.
+ROWS LEFT (Tue 24 Nov 06:15): 34 plan rows open: lane A 8 (sh00 vi i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c lp1 lp2 st01 s153 r02 r03 n02 n03 n04 n05 B5 k5 k6 r04 fg2 n15 o42b o42d ws2). Settled in the last 6 h: 11 (1.8/h); at that pace the plan is finished Wed 25 Nov 00:00. Nitpicks (S207.1: nothing ships while one is open): 800 open, 1 settled in the last hour, 6.0/h over 6 h: finished Sun 29 Nov 19:00.
 
 overseer: 06:15 Tue (deep), 32 open findings (O6 O19 O27 O32 O34 O47 O48 O50 O53 O55 O56 O57 O58 O59 O60 O61 O62 O64 O65 O66 O67 O68 O69 O70 O72-O78 + ruling O9; O77 is a ruling too). Checked fixed this pass: O71 (5ccbb4fe), O58's 7 files; O70 step 1; O64 corrected by the overseer (today's kit draws the bar crisp; x03's crop does not). Re-run or looked at by the overseer: tools/check-packages RED on main since 1566d5f1 02:50 (lua has no evidence row: O73), test_report_rows red on it, test_learn 272/0, test_weather 249/0, test_audio 121/0, test_carry 37/0; his bar and desk by grim at 06:01 (f1ebd7, 7 palette colours). New: O73 (main red, lane A now), O74 (lane C: 13 sittings on n03, 0 closed by proof; it is not blocked on lp1; the lp1 mock is text with inks not in the palette), O75 (the re-made Guide figures stand on the wrong ground, show a silent PC, and their captions still describe round 28), O76 (i04 closed on a 19 Nov note after S203 named it todo), O77 (ruling: no lane waits for his yes, S207; a look is `built, for his look`, done when he has seen it), O78 (ws2: 16 of 25 rc 0, not 24). Pace: 13 commits 05:06-06:07, most of them plan notes; 801 nitpicks open, 2 closed and 3 reopened 05:00-06:06; 34 plan rows open; sonnet medium in every sitting (O61, to about 06:36). No tag; liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer, r29-overseer.timer all active. FK1.0 DONE: no. (The 04:05 and 05:05 lines went into pulse.md, which is rebuilt from this file every 5 min, so they were lost: from now on the overseer writes here.)
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
@@ -153,6 +153,7 @@ budget: lane C 05:57 sonnet: n03 stays now (lp1 mock awaits his look); ws2 unit 
 budget: lane A 06:00 sonnet: x01 desktop/bar/osd figures re-made (6d0e73c8); meter not readable
 budget: lane C 06:01 sonnet: n03 stays now (lp1 mock awaits his look); ws2 unit r29-ws2-0543 still in its last stage (tests/run.sh), read ws2/ws2.log's end next sitting; 0 nitpick rows closed; no O answered; meter not readable
 budget: lane C 06:05 sonnet: n03 stays now (lp1 mock awaits his look); ws2 run 2 read (lua 2/0, locale files green, reds were image tools), run 3 unit r29-ws2-0605 on the 8 red files, log ws2/ws2b.log; 0 nitpick rows closed; no O answered; meter not readable
+budget: lane A 06:11 x01: four TUI figures re-made (yazi nvim lazygit btop), committed; O70.1 not needed (no waiting row this sitting); left nvim-*/lazygit-*/colors/fetch/terminal/app-brave
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -161,7 +162,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 06:11 Dubai
+# Round 29 pulse, Tue 24 Nov 06:15 Dubai
 
 Plan: 170 done, 2 now, 2 running, 30 todo, 2 wait
 
@@ -369,6 +370,7 @@ Plan: 170 done, 2 now, 2 running, 30 todo, 2 wait
 ## Last commits
 
 ```
+9e96783b Tue 06:11 r29 A: figures: app-yazi, app-nvim, app-lazygit, app-btop re-made from today's desktop (demo repo for lazygit and yazi); test_learn not run
 2073b892 Tue 06:07 r29 C: plan: ws2 run 2 read, run 3 started
 f73c23f8 Tue 06:02 r29 A: plan: x01 note, desktop/bar/osd figures done
 6d0e73c8 Tue 06:00 r29 A: figures: desktop-dark/light, bar and osd re-made from today's desktop (kit plays: fetch and ls in a foot; a notice, a critical one and the volume level); test_learn not run
@@ -383,7 +385,6 @@ aa9bdb69 Tue 05:25 r29 A: plan: i04 done (S190), lane A now x01 (O70.1)
 5ccbb4fe Tue 05:12 r29 C: n03/O71/O72: nitpicks S22.4 S14.2 S11.3 reopened with state, S15.2 S8.1 closed (replaced by S209/S208); ws1 done (test_nitpicks 11/0)
 a751eb17 Tue 05:07 r29 C: n03: lessons/learning rows read: none closable on proof; data counts in the row note
 7dcd86c1 Tue 05:04 r29 A: plan: fk1 note, suite on fk1m running
-d7dcdd6b Tue 04:58 r29 C: plan: lane C now n03 (n02 blocked on r03)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
