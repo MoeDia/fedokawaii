@@ -2646,3 +2646,14 @@ Owner, Tue 24 Nov 21:32: "make sure that the weekly limit stops at around 85% ma
    - pulse.md's first line says "weekly cap 85 % reached at <time>, resumes <reset time>".
    - Nothing half done is left uncommitted. The last sitting before the cap commits its work and writes its row note.
 4. Each sitting's budget line (S208.1) gains "week ≈ N % (estimate)".
+
+## S214
+Owner, Tue 24 Nov 21:33: "and keep my monitor turned off for the love of god."
+
+1. **His monitor stays off** until he is back and touches the keyboard or mouse.
+   - Use output power (wlopm, or dwl's wlr-output-power-management), not disabling the output, so his windows and layout stay as they are.
+   - Nothing the run does may wake it: no shots, films, applies, notices, lock tests or theme switches on his live session. All of that goes to the headless kits and the VM.
+   - The idle timers must not turn it back on.
+   - Anything that needs his real screen waits for his return (S212.5).
+2. **The lights go off the same way while he is away** (the keyboard RGB, the case and the cooler display, S186's off), so the PC sits dark.
+3. Check it: on every pass, the watchdog (S212.2) checks the output's power state and turns it off again if anything woke it, then writes that in its log.
