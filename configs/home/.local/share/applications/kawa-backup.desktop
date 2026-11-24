@@ -8,6 +8,7 @@ GenericName=Back up your files
 Comment=restic: your home folder onto the backup drive
 X-Fedokawaii-Icon=archive
 Exec=@HOME@/.local/bin/kawa-backup --window
+NoDisplay=true
 Terminal=false
 Categories=Utility;Archiving;
 Keywords=restic;backup;restore;drive;copy;safe;

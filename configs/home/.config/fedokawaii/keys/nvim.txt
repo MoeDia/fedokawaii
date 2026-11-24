@@ -13,7 +13,7 @@ d d / y y               cut / copy a line (a copy also goes to the desktop)
 p                       paste the newest copy, from here or the desktop
 Ctrl+S                  save
 ── nvim: find ─────────────────────────────────────────────────────
-Space, then wait        every Space key, as a menu (which-key)
+Space                   then wait: every Space key, as a menu (which-key)
 Space Space             find a file in the project
 Space /                 search the project's text (grep)
 Space ,                 switch between open buffers

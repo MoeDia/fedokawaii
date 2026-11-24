@@ -1372,11 +1372,10 @@ def panel_conf(m, p):
     k = KAMI[m]   # (accent_hi: a tile's seal the moment it is stamped — design-system §11)
     brass = BRASS[m]
     frame = {"hair": solid_hair(k, p["ground"]), "shadow1": k["shadow"][0], "shadow2": k["shadow"][1], "dim": (0x11, 0x13, 0x14, 0x66)}
-    # (sand: a running timer's bar; ai: a Saturday's indigo; yubi_rim: the pointer's rim, the darkest ink on ink, the brightest paper on paper; the dim: Wada's Black at 40 %, a dialog's, in either mood)
+    # (sand: a running timer's bar; ai: a Saturday's indigo; the dim: Wada's Black at 40 %, a dialog's, in either mood)
     return (f"# {header('~/.config/fedokawaii/current/panel.conf', 'quick settings in ' + NAMES[m])}\n"
             + "".join(f"{k}={p[k]}\n" for k in keys)
             + f"sand={p['gold'] if m == 'dark' else p['yellow']}\nai={p['blue'] if m == 'dark' else p['bblue']}\n"
-            + f"yubi_rim={p['lo'] if m == 'dark' else p['key']}\n"
             + f"band={FAMILY[m]['band']}\ninset={FAMILY[m]['inset']}\n"
             + "".join(f"{n}={v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), brass, strict=True))
             + "".join(f"{n}={v}\n" for n, v in zip(("hp", "hp_hi", "hp_lo", "hp_fire", "hp_fire_hi", "hp_fire_lo", "hp_trough", "hp_rim"), hp_inks(m, p), strict=True))

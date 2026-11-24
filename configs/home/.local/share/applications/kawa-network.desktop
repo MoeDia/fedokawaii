@@ -7,6 +7,7 @@ GenericName=Wi-Fi and network connections
 Comment=nmtui: join a Wi-Fi network, set up a wired connection or a VPN
 X-Fedokawaii-Icon=globe
 Exec=@HOME@/.local/bin/kawa-quick --do network
+NoDisplay=true
 Terminal=false
 Categories=Settings;HardwareSettings;
 Keywords=nmtui;wifi;wi-fi;wireless;ethernet;internet;vpn;hotspot;

@@ -396,6 +396,11 @@ has "$(cat "$FZF_ENV")" "KAWA_CELL=18x42"
 has "$(cat "$FZF_ARGS")" "newest first"
 case_ "inside: the terminal does not say its cell size → the window ends (no guessed size)"
 stub kawa-cell 'exit 1'; rm -f "$FZF_ENV"; rc 1 kawa-clip --tui; [[ ! -e $FZF_ENV ]] && _ok || _no "fzf ran with a guessed cell"
+case_ "a search line's ghost: every screen with one calls screen_caret (a thin bar) before it, and its words start a column in: the caret stands before the first letter, never on it"
+for f in kawa-clip kawa-books kawa-git kawa-file kawa-together; do
+  grep -q '^ *screen_caret$' "$REPO/bin/$f" && _ok || _no "$f: no screen_caret"
+done
+x=$(grep -nE -- "--ghost=[\"'][^ \"'$]|ghost=['\"][^ '\"$]" "$REPO"/bin/kawa-{clip,books,git,file,together}); [[ -z $x ]] && _ok || _no "a ghost that starts under the caret: $x"
 case_ "inside, nothing copied yet: the title says so"
 setup; kawa-clip --tui
 has "$(cat "$FZF_ARGS")" "nothing copied yet"

@@ -439,8 +439,7 @@ head="$(screen_heading "$ICON_BOOK" books "$KAWA_BOOKS_W")"$'\n '
 # (a column in: the cursor's bar stands before the first letter — a tilde has no air of its own to its left)
 if ((${#list[@]})); then ghost=' ~/books'; else ghost=' none in ~/books yet — ctrl+a adds some'; fi
 self=$(printf '%q' "$0")
-# (the terminal's cursor a thin bar, not foot's block: it stands before the ghost's first letter, never over it)
-{ printf '\e[6 q' >/dev/tty; } 2>/dev/null
+screen_caret
 # (--no-clear: fzf leaves its page up as it goes — the window ends now, or the next list draws over it —, so the
 # window rolls up with its words, never as a blank page: tools/regress/float-exit.sh)
 printf '%s\n' "${list[@]}" | fzf --ansi --no-sort --height=100% --no-clear \

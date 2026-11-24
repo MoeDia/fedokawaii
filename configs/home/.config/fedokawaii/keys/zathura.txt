@@ -14,7 +14,7 @@ Tab                     the contents of the document (Tab or Esc: close)
 / or ?                  search forward / backward (n / N: next / previous)
 f                       number the links, then type one to follow it
 Ctrl+O / Ctrl+I         back / forward along the places you jumped to
-m, then a letter        set a mark (', then the letter: back to it)
+m                       then a letter: set a mark (', then the letter: back to it)
 ── zathura: the view ──────────────────────────────────────────────
 + / - / =               zoom in / out / back to the original size
 a / s                   fit the whole page / fit the width

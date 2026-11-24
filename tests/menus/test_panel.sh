@@ -257,7 +257,7 @@ eq "$(py 'print(ascii(kp.face_runs("dwl · foot")), "|", kp.face_runs("a<b & c")
 has "$(cat "$REPO/bin/kawa-panel")" 'font = Pango.FontDescription.from_string("Sumi Face")'; has "$(cat "$REPO/bin/kawa-panel")" 'font.set_absolute_size(LINE * Pango.SCALE)'
 has "$(cat "$REPO/bin/kawa-panel")" 'if all(c in FACE or ord(c) in SIGNS for c in s):'; has "$(cat "$REPO/bin/kawa-panel")" 'lay.set_markup(face_runs(s), -1)'
 case_ "the grid's own constants (the sound panel's, the slider's and the menus'; the family's are above)"
-eq "$(py 'print(kp.CELL, kp.ROW, kp.COL, kp.LINE, kp.UI_COL, kp.UI_LINE, kp.HEAD_H, kp.SECTION, kp.KEY_H, kp.METER_GAP, kp.GAP, kp.BIG_H, kp.BIG_SEGS, kp.PIC_W, kp.WORD_X, kp.YUBI_X, kp.YUBI_BOB, kp.YUBI_MS, kp.RIGHT_IN, kp.SEAL_W, hasattr(kp, "GROUP"))')" "8 24 8 12 7 14 32 24 24 0 8 48 40 32 50 11 (0, 1, 2, 1) 150 8 16 False" "a cell 8, a row 24; the face's column 8 and its em 12, Sumi UI's 7 and 14 (what the face lacks); a heading 32, 24 of air above one that is not first, keys 24, rows touching; an instrument two rows, forty segments; yubi 11 px left of the row, bobbing 0 1 2 1 px, 150 ms a pose, a row's right inset a cell"
+eq "$(py 'print(kp.CELL, kp.ROW, kp.COL, kp.LINE, kp.UI_COL, kp.UI_LINE, kp.HEAD_H, kp.SECTION, kp.KEY_H, kp.METER_GAP, kp.GAP, kp.BIG_H, kp.BIG_SEGS, kp.PIC_W, kp.WORD_X, kp.BAND_OUT, kp.PIC_MS, kp.RIGHT_IN, kp.SEAL_W, hasattr(kp, "GROUP"))')" "8 24 8 12 7 14 32 24 24 0 8 48 40 32 50 8 150 8 16 False" "a cell 8, a row 24; the face's column 8 and its em 12, Sumi UI's 7 and 14 (what the face lacks); a heading 32, 24 of air above one that is not first, keys 24, rows touching; an instrument two rows, forty segments; the cursor's band 8 px past the row either side, a level's picture 150 ms a pose, a row's right inset a cell"
 eq "$(py 'print(kp.SWITCH_W, kp.SWITCH_H, kp.KNOB, kp.FAM_END - kp.SWITCH_W)')" "18 9 5 197" "a switch: 18 × 9 from x 197, its knob 5 × 5"
 
 # ── the rows' signs and words ───────────────────────────────────────────────────────────
@@ -396,7 +396,7 @@ print(out)')" "[('devices', True, False, True), ('drives', True, False, True), (
   "every state with a name in it: one word too long loses its last letters"
 eq "$(py 'v = row("drives", STATE.replace("KINGSTON 58G", "写真" * 10)).value; print(kp.px_of(v) <= 12 * kp.COL, kp.px_of(v), len(v), "…" in v)')" "True 84 6 False" "wide letters (Sumi UI's) count two of its columns: 14 px each"
 eq "$(py 'long = "a network with a name much too long for its row"; print(row("network", STATE.replace("Home Net 5G", long)).value == long)')" True "the network's name: whole in the row"
-has "$(cat "$REPO/bin/kawa-panel")" 'text(cr, right, ty, it.value, "faint", right=True, width=right - FAM_LABEL - px_of(it.name) - CELL)' "… drawn in what the row leaves: from a cell after its label to its control (a switch: 8 px left of it), cut at a word"
+has "$(cat "$REPO/bin/kawa-panel")" 'width=right - FAM_LABEL - px_of(it.name) - CELL)' "… drawn in what the row leaves: from a cell after its label to its control (a switch: 8 px left of it), cut at a word"
 eq "$(py 'out = []
 for st in (STATE, STATE + "rgb\ton\nsharesound\toff\n"):
     for page in (fresh, paged):
@@ -772,7 +772,11 @@ eq "$(py 'opened("quick", STATE); p.hover(*pip("sound", 3)); u.drawn.clear(); p.
 eq "$(py 'opened("quick", STATE); p.hover(*mid("night")); u.drawn.clear(); p.hover(5, 5); print(u.drawn, p.focus)')" "[['night']] night" "onto the frame: the one left, the cursor stays"
 eq "$(py 'fresh(); p.focus = "network"; u.drawn.clear(); p.key("Down"); print(u.drawn)')" "[['network', 'bluetooth']]" "the keys: the cursor's two"
 
-case_ "how each item is drawn (look): the cursor gives a row its edge (yubi in the gutter at its left; no band) and turns its name and icon vermilion, its state its own; at rest the place is bare — a thing that is on: its icon and its state strong, a value muted (faint when it says nothing is there), its name text"
+case_ "the level display's icon is muted, as a notice's: a level is not the accent's one use (v9 rule 3, B4 G1-07)"
+has "$(sed -n '/    def level_draw/,/return True/p' "$REPO/bin/kawa-panel")" 'glyph(cr, x0, ty, lvl["icon"], "muted")'
+case_ "a family row's words are read: muted at rest, text on the band, faint only where nothing is there (S206.3b)"
+has "$(cat "$REPO/bin/kawa-panel")" '"faint" if it.absent or it.value in ABSENT else "text" if focused else "muted"'
+case_ "how each item is drawn (look): the cursor gives a row its edge (the band and the one pointer) and turns its name and icon vermilion, its state its own; at rest the place is bare — a thing that is on: its icon and its state strong, a value muted (faint when it says nothing is there), its name text"
 lk() { py "i = kp.Item('k', '${4:-row}', 0, 0, 10, 10, 0, name='x'${1:+, $1}); l = kp.look(i, $2, $3); print(l['fill'], l['edge'], l['frame'], l['glyph'], l['label'], l['value'])"; }
 eq "$(lk "on=True, value='3500K'" False False)" "None None None strong text strong" "a row that is on"
 eq "$(lk "value='none', absent=True" False False)" "None None None muted text faint" "a row with nothing there"
@@ -784,7 +788,7 @@ for a in "on=True, value='x'" "value='none', absent=True" "value='x'" "lit=True"
   eq "$(lk "$a" False True)" "$(lk "$a" False False)" "($a) under the pointer: drawn as at rest (it has the cursor then)"
 done
 for k in row meter app; do
-  eq "$(lk "value='x'" True False $k)" "None select_edge None text_on_select text_on_select text" "a $k, the cursor: the edge, the ink vermilion, no band"
+  eq "$(lk "value='x'" True False $k)" "None select_edge None text_on_select text_on_select text" "a $k, the cursor: the edge (its band and pointer), the ink vermilion"
   eq "$(lk "value='x'" True True $k)" "None select_edge None text_on_select text_on_select text" "a $k, the cursor and under the pointer: the same"
 done
 eq "$(lk "on=True, value='x'" True False)" "None select_edge None text_on_select text_on_select strong" "an item that is on, under the cursor: its state stays strong"
@@ -814,7 +818,10 @@ has "$d" 'frame(cr, 0, 0, W, H, "hair", cut=True)'
 has "$d" 'box(cr, HAIR, H, W - HAIR, 1, "shadow1")'; has "$d" 'box(cr, 2 * HAIR, H + 1, W - HAIR, 1, "shadow2")'; has "$d" 'box(cr, W, 2 * HAIR, 1, H - 2 * HAIR, "shadow2")'
 has "$d" 'cr.translate(panel.ox, panel.oy)' "the frame's own place in the window"
 has "$d" 'box(cr, it.x, it.y, it.w, it.h, lk["fill"])' "the cursor: the row's place, the heading's own width"
-has "$d" 'yubi(cr, it.x - YUBI_X + YUBI_BOB[' "…yubi, the pointer, in the gutter at its left (P2 1)"
+has "$d" 'cursor(cr, it.x - BAND_OUT, it.y, it.w + 2 * BAND_OUT, it.h - (ROW - FAM_H), it.x)' "the cursor: the family's band a cell past the row either side, the pointer 8 px in it (v9-spec 4)"
+has "$d" 'cursor(cr, it.x, it.y, it.w, it.h, FAM_POINTER)' "…the family's rows the same cursor"
+has "$(cat "$REPO/bin/kawa-panel")" 'box(cr, at - 2, y + (h - 9) // 2 + j, min(j, 8 - j) + 1, 1, "select_edge")' "the pointer: 5 x 9, its tip right, on the band's middle"
+lacks "$(cat "$REPO/bin/kawa-panel")" 'YUBI' "one pointer, never bobbing (S163.5, v9-spec 4: selection without animation)"
 case_ "a heading's pixels: its icon (accent_text) in the icon column, its name (strong) from cell 3, the rule — waku (P1 4, S12): the 1 px edge2 rail on the row's row 10, a brass stop at each end, a stud every 17 px, centred — to the content's edge (8 px before a value, muted, at its end)"
 has "$d" 'row_icon(cr, x, y, ic.get(icon, icon), "accent_text")'
 has "$d" 'w = text(cr, x + HEAD_X, ty, name, "strong")'
@@ -846,8 +853,6 @@ has "$d" 'sx = x + (w - h) // 2'
 has "$d" '"today": "text_on_accent"'
 case_ "a row of the family, in pixels (v9-spec 4), read from its code: under the cursor its band (the key's paper, the row's place), the one pointer 5 × 9 on x 27–31 (its tip right), its sign and label in the selected ink; else the sign muted, the label text (faint: nothing there); the sign centred on x 45 in 9 px, the label from x 61; a level's pips 3 × 9 lit (muted while muted), an empty one a dot on its middle; a switch 18 × 9 ending on x 215 — on: its 5 × 5 knob filled at the right; off: hollow at the left, faint —, the row's words ending 8 px left of it, faint; more: a small arrow"
 has "$d" 'if it.fam:'; has "$d" 'return fam_row(cr, it, focused, lk)'
-has "$d" 'box(cr, it.x, it.y, it.w, it.h, "band")' "the band (the family's own ground: design v9)"
-has "$d" 'box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")' "the pointer: rows 1 2 3 4 5 4 3 2 1 wide from x 22"
 eq "$(py 'print([min(j, 8 - j) + 1 for j in range(9)], kp.FAM_POINTER - 2, kp.FAM_POINTER - 2 + 5 - 1)')" "[1, 2, 3, 4, 5, 4, 3, 2, 1] 27 31" "… 5 × 9, centred on x 29"
 has "$d" 'ty = it.y + 6'
 has "$d" 'glyph(cr, FAM_SIGN - 4, ty, sign, lk["glyph"] if focused else "muted", 9)' "the sign: its ink centred in the 9 px from x 36"
@@ -898,9 +903,9 @@ case_ "one reading at a time: asked again meanwhile, read once more after"
 eq "$(py 'fresh(); p.refresh(); p.refresh(); p.refresh(); print(sum(c == "run kawa-quick --state" for c in u.calls)); u.answer(STATE); print(sum(c == "run kawa-quick --state" for c in u.calls))')" "$(printf '1\n2')"
 case_ "kawa-quick failing: the last state stays"
 eq "$(py 'fresh(); p.refresh(); u.answer("", 1); print(p.state["night"])')" on
-case_ "the colours: the theme's panel.conf, every name the drawing uses (surface: the level display's solid ground; accent_hi: the lit vermilion; yubi_rim: the pointer's rim; kanagu*: P3's brass corner fittings; hp*: P4's meter; rod*, cap*: the power dialog's scroll rods, sa16)"
+case_ "the colours: the theme's panel.conf, every name the drawing uses (surface: the level display's solid ground; accent_hi: the lit vermilion; kanagu*: P3's brass corner fittings; hp*: P4's meter; rod*, cap*: the power dialog's scroll rods, sa16)"
 for m in dark light; do
-  eq "$(py "c = kp.colours('$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf'); print(sorted(c) == sorted(['ground','surface','key','edge','edge2','lo','faint','muted','text','strong','accent','accent_text','accent_hi','accent_lo','text_on_accent','select','select_hi','select_edge','text_on_select','asagi','flame','gold','sand','ai','yubi_rim','kanagu_hi','kanagu','kanagu_lo','kanagu_rivet','hp','hp_hi','hp_lo','hp_fire','hp_fire_hi','hp_fire_lo','hp_trough','hp_rim','band','inset','rod_end','rod_lo','rod','rod_hi','cap','cap_lo','cap_hi','hair','shadow1','shadow2','dim']), all(0 <= v <= 1 for t in c.values() for v in t), sorted(k for k, t in c.items() if len(t) == 4), sorted({len(t) for t in c.values()}))")" "True True ['dim', 'hair', 'shadow1', 'shadow2'] [3, 4]" "$m: the frame's hairline, its two shadows and a dialog's dim carry an alpha, the rest are plain"
+  eq "$(py "c = kp.colours('$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf'); print(sorted(c) == sorted(['ground','surface','key','edge','edge2','lo','faint','muted','text','strong','accent','accent_text','accent_hi','accent_lo','text_on_accent','select','select_hi','select_edge','text_on_select','asagi','flame','gold','sand','ai','kanagu_hi','kanagu','kanagu_lo','kanagu_rivet','hp','hp_hi','hp_lo','hp_fire','hp_fire_hi','hp_fire_lo','hp_trough','hp_rim','band','inset','rod_end','rod_lo','rod','rod_hi','cap','cap_lo','cap_hi','hair','shadow1','shadow2','dim']), all(0 <= v <= 1 for t in c.values() for v in t), sorted(k for k, t in c.items() if len(t) == 4), sorted({len(t) for t in c.values()}))")" "True True ['dim', 'hair', 'shadow1', 'shadow2'] [3, 4]" "$m: the frame's hairline, its two shadows and a dialog's dim carry an alpha, the rest are plain"
 done
 case_ "a theme switch while it runs: kawa-theme's rename of the link over current is seen, and the new link's colours read (light after dark)"
 # (watch_theme with a stand-in Gio: the folder's events as GIO gives them for a rename —
@@ -1415,9 +1420,39 @@ eq "$(cp '"Up / Down"')" "[('cap', '↑'), ('word', '/'), ('cap', '↓')]"
 eq "$(cp '"Return"')" "[('cap', 'enter')]"
 eq "$(cp '"Left"')" "[('cap', '←')]"
 eq "$(cp '"Esc / q / Super+U"')" "[('cap', 'esc'), ('word', '/'), ('cap', 'q'), ('word', '/'), ('cap', '@key-super'), ('cap', 'U')]"
-for l in "the wheel" "a click on a tab" "Brightness keys" "Volume · Mute · Mic" "Super+drag / right-drag" "Space, then wait" "fetch" "pen tip" "plug one in"; do
-  eq "$(py "print(kp.chord_parts(\"$l\"))")" "[('word', '$l')]" "more than keys: its words alone"
+eq "$(cp '"Volume · Mute · Mic"')" "[('cap', 'volume'), ('word', '·'), ('cap', 'mute'), ('word', '·'), ('cap', 'mic')]" "a keyboard's media keys are keys (S2.8)"
+eq "$(cp '"Sleep"')" "[('cap', 'sleep')]"
+eq "$(cp '"Space / PgUp / PgDn"')" "[('cap', 'space'), ('word', '/'), ('cap', 'pgup'), ('word', '/'), ('cap', 'pgdn')]"
+eq "$(cp '"Super+drag / right-drag"')" "[('cap', '@key-super'), ('word', 'drag'), ('word', '/'), ('word', 'right-drag')]" "the pointer held with a key: its word after the cap"
+eq "$(cp '"↑ / ↓ / the wheel"')" "[('cap', '↑'), ('word', '/'), ('cap', '↓'), ('word', '/'), ('word', 'the wheel')]" "keys beside what is none: caps, then its words"
+for l in "the wheel" "a click on a tab" "next" "Space, then wait" "fetch" "pen tip" "plug one in" "cd NAME" "Nf3 exd5 O-O"; do
+  eq "$(py "print(kp.chord_parts(\"$l\"))")" "[('word', '$l')]" "no key: its words alone"
 done
+case_ "every key a sheet names is drawn as a keycap (S2.8): what stays words is no key"
+eq "$(python3 -I -B - "$REPO/configs/home/.config/fedokawaii" "$REPO/bin/kawa-panel" <<'PY'
+import glob, importlib.machinery, importlib.util, os, sys
+loader = importlib.machinery.SourceFileLoader("kawa_panel", sys.argv[2])
+spec = importlib.util.spec_from_loader("kawa_panel", loader); kp = importlib.util.module_from_spec(spec); loader.exec_module(kp)
+for f in sorted(glob.glob(sys.argv[1] + "/keys/*.txt")) + [sys.argv[1] + "/keybinds.txt"]:
+    for line in open(f, encoding="utf-8"):
+        if not line.strip() or line.startswith(("#", "──")):
+            continue
+        k = line[:24].strip() if line[23:24] == " " else line.split("  ")[0].strip()
+        if kp.chord_parts(k) == [("word", k)]:
+            print(os.path.basename(f)[:-4] + ":", k)
+PY
+)" "books: type
+chess: Nf3 exd5 O-O
+chess: a click, or a drag
+clip: type
+notes: the wheel
+system: a click on a tab
+torrents: any other key
+keybinds: cd NAME
+keybinds: fetch
+keybinds: plug one in
+keybinds: the bar's drive mark
+keybinds: eject first" "typing, the pointer, a command: nothing else"
 case_ "every left column of every key sheet: caps or words, and the width drawn is the width measured"
 eq "$(python3 -I -B - "$REPO/configs/home/.config/fedokawaii" "$REPO/bin/kawa-panel" "$P" <<'PY'
 import glob, importlib.machinery, importlib.util, os, sys
@@ -1505,7 +1540,7 @@ has "$(cat "$REPO/bin/kawa-panel")" 'cr.set_source_rgba(*pal["dim"])'
 for m in dark light; do eq "$(sed -n 's/^dim=//p' "$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf")" 11131466 "Wada's Black at 40 % ($m)"; done
 case_ "a key sheet's rows: --caps draws its names as keys, the keys' column as wide as the longest chord, from the heading's words; the field's ghost until a key"
 eq "$(py 'm = kp.Menu(["part\tI\tlaunch", "info\t\tSuper+Shift+E\tpower", "info\t\tq\tquit"], prompt="", ghost="a word", caps=True); print(m.inner() % 8, kp.columns([("", "Super+Shift+E", "power", "")], kp.px_of, kp.HEAD_X, kp.chord_w)[0], kp.layout_menu(m).marks[0][-1])')" "0 86 a word" "the details 16 px after the keys: 24 + 46 + 16"
-has "$(cat "$REPO/bin/kawa-help")" '--ghost "a key or a word"'; has "$(cat "$REPO/bin/kawa-help")" '--caps'
+has "$(cat "$REPO/bin/kawa-help")" '--caps'
 case_ "a running timer, alive: its sand bar and its time drawn again each second while this menu shows, one timer at a time; the next menu, or none: no more"
 eq "$(py 'fresh(); M = kp.Menu(["part\t@hourglass\ttimer", "sand\t1000\t300", "row\t\t 5\t\t\t1"], index=True); p.request("menu x", M, lambda rc, t: 0); n = len(u.timers); u.drawn.clear(); u.timers.pop(0)(); print(n, u.drawn, len(u.timers), [m[0] for m in p.marks], [m[4:] for m in p.marks]); p.close("chosen"); u.drawn.clear(); u.timers.pop(0)(); print(u.drawn, len(u.timers))')" \
   "$(printf '%s\n' "1 ['all'] 1 ['sand'] [('1000', '300')]" "[] 0")"

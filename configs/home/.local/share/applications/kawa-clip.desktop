@@ -7,6 +7,7 @@ GenericName=Clipboard history
 Comment=What you copied before, text and pictures: Enter puts it back
 X-Fedokawaii-Icon=clipboard
 Exec=@HOME@/.local/bin/kawa-clip
+NoDisplay=true
 Terminal=false
 Categories=Utility;
 Keywords=clipboard;history;copy;paste;cliphist;

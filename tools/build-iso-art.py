@@ -238,7 +238,7 @@ def console(out):
     # the meter (design system §7): segments, a cell each — solid, and hollow for what is to come
     add("seg_on", [icon("read", 1)])
     add("seg_off", [icon("read-off", 1)])
-    # yubi, the cursor's pointer (§2, kawa-panel's YUBI): one ink a cell, so its whole silhouette in the
+    # yubi, the installer's cursor (the pointer of the menus, in the console's cells): one ink a cell, so its whole silhouette in the
     # seal's red, doubled, flush with the cell's right edge, its middle on the icons' (row 13.5)
     yubi = Image.new("1", (CELL_W, CELL_H), 0)
     pic = ("##....", "###...", "####..", "#####.", "######", "#####.", "####..", "###...", "##....")

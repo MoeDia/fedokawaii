@@ -63,7 +63,7 @@ as it clicks), kept 8 px inside its output; opened by its key, under its own mod
 settings at the right end, the others under the volume and the brightness (fixed margins,
 measured on a 1920 px bar).
 
-One light (§5): the cursor — yubi, a bobbing pixel pointer in the gutter, the row's words in vermilion — is the keyboard's place and the pointer's:
+One light (§5): the cursor — its band, the one pointer in it, the row's words in vermilion — is the keyboard's place and the pointer's:
 the item under the pointer takes it at once (no easing, also right after it opens), a key
 moves it from there. It is not there until a key or the pointer asks for it: the first arrow,
 Tab or Enter puts it on the first item, every open starts without it (nothing remembered from
@@ -179,8 +179,6 @@ PIC_W = 32                           # an instrument's picture: 32 wide (x0 + 8 
 WORD_X = 6 * CELL + 2                # … its words, on its meter's first segment (the meter's run ends on the right inset)
 QUICK_ROW = ROW + 4                  # quick settings (S87: more air): a row 24 high, its contents on its middle
 QUICK_AIR, QUICK_UNDER = 2 * CELL, 4  # … 16 px of air above a section's label, 4 under it
-# yubi (his pick P2 1, S4): the cursor's marker, a JRPG pointer in the gutter left of the row, its tip 6 px
-# from the band; it bobs right in whole pixels, a pose every YUBI_MS: only its own 8 x 9 px drawn again
 KANAGU = (".hhhhhhhhhh.",       # a chest's fitting, one arm along each edge, a rivet in the crook (h lit, o brass, s shade, # rivet)
           "hoooooooooos",
           "hoooooooos..",
@@ -193,16 +191,9 @@ KANAGU = (".hhhhhhhhhh.",       # a chest's fitting, one arm along each edge, a 
           "hos.........",
           "ho..........",
           ".s..........")
-YUBI = ("##......",                  # "#" the rim (yubi_rim), "o" the seal's red, "h" its lit edge
-        "#o#.....",
-        "#oh#....",
-        "#ooh#...",
-        "#oooo#..",
-        "#ooo#...",
-        "#oo#....",
-        "#o#.....",
-        "##......")
-YUBI_X, YUBI_BOB, YUBI_MS = 11, (0, 1, 2, 1), 150   # its left from the band's left · the poses, out and back
+BAND_OUT = CELL                      # the cursor's band (v9-spec 4: the family's, everywhere): a cell past the row either
+                                     # side, so its pointer, sign and label stand 8, 24 and 40 px in it, as the family's
+PIC_MS = 150                         # the levels' living pictures: a pose every 150 ms, while a panel shows one
 RIGHT_IN = CELL                      # a row's right inset: its value's ink ends this far inside the band —
                                      # the same as its icon's left inset (§4: the row is symmetric in its band)
 SEAL_W = 16                          # a switch's seal: 16 × 16, on the row's rows 2–17
@@ -258,7 +249,7 @@ def read_pics(path=PICS):
 
 
 # the levels' pictures (S87): drawn pixel by pixel from the level and the clock, 24 × 24 both, so
-# they live while a panel is open (a pose every YUBI_MS, only their own box drawn again). Each pixel:
+# they live while a panel is open (a pose every PIC_MS, only their own box drawn again). Each pixel:
 # (x, y, ink, alpha) — ink a role, '#' the row's ink, or ("glow", g): the lantern's paper lit g (0…1)
 LEVEL_PIC = 24
 LANTERN_HW = (4, 6, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 6, 4)   # its paper's half widths, rows 3–19
@@ -573,11 +564,15 @@ def snap(now, d):
 
 # ── keys drawn as keycaps (§4): a chord's caps side by side, 2 px apart ────────────────────
 # A sheet writes its keys as words ("Super+Shift+E", "Ctrl+C / X / V", "g g / G", "1 to 9"): each
-# chord becomes caps, the words between ("/", "or", "to", "then", "·") stay words; a line with
-# any other word ("the wheel", "a click on a tab") is words alone. Super is the hanging scroll, Shift its arrow.
+# chord becomes caps, the words between ("/", "or", "to", "then", "·") stay words; what is no key
+# beside one — the wheel, a drag — keeps its words ("↑ / ↓ / the wheel", "Super+drag"), and so does a
+# whole line of them ("a click on a tab"). Super is the hanging scroll, Shift its arrow.
 CAP_WORDS = {"super": "@key-super", "shift": "@key-shift", "ctrl": "ctrl", "alt": "alt", "tab": "tab", "esc": "esc",
              "escape": "esc", "enter": "enter", "return": "enter", "space": "space", "print": "print",
-             "backspace": "bksp", "delete": "del", "left": "←", "right": "→", "up": "↑", "down": "↓", "end": "end", "home": "home"}
+             "backspace": "bksp", "delete": "del", "left": "←", "right": "→", "up": "↑", "down": "↓", "end": "end", "home": "home", "pgup": "pgup", "pgdn": "pgdn",
+             "paste": "paste", "sleep": "sleep", "brightness": "brightness"}
+MEDIA_CAPS = {"volume", "mute", "mic", "play", "next", "prev"}    # (a keyboard's media keys: caps among themselves — "Volume · Mute")
+HELD = {"drag", "right-drag", "scroll", "click"}               # (… held with a key: "Super+drag", its word after the cap)
 CAP_JOIN = ("/", "or", "to", "then", "·")
 CAP_ONE = re.compile(r"(?:\S|[A-Za-z]?\d+\u2026[A-Za-z]?\d+|F\d+)$")
 
@@ -596,19 +591,35 @@ def chord_caps(word):
 
 def chord_parts(label):
     """A key sheet's left column → [("cap", WHAT) | ("gap",) | ("word", TEXT)], or [("word", label)] alone
-    when it is more than keys (above)."""
-    words, out = label.split(), []
+    when no part of it is a key (above)."""
+    groups = re.split(r" (/|·) (?=.)", label)          # (a part, its sign, a part, …)
+    media = len(groups) > 1 and all(g.lower() in MEDIA_CAPS for g in groups[::2])
+    out = []
+    for i, g in enumerate(groups):
+        if i % 2:
+            out.append(("word", g))
+        elif media:
+            out.append(("cap", g.lower()))
+        else:
+            out += group_parts(g)
+    return out if any(p[0] == "cap" for p in out) else [("word", label)]
+
+
+def group_parts(group):
+    """A part of a key sheet's left column between its signs: its chords' caps, or its words when it has one no key."""
+    words, out = group.split(), []
     for i, w in enumerate(words):
         if w in CAP_JOIN and 0 < i < len(words) - 1:
             out.append(("word", w))
             continue
-        caps = chord_caps(w)
+        keys, _, last = w.rpartition("+")
+        caps = chord_caps(keys) if keys and last in HELD else chord_caps(w)
         if caps is None:
-            return [("word", label)]
+            return [("word", group)]
         if out and out[-1][0] == "cap":
             out.append(("gap",))
-        out += [("cap", c) for c in caps]
-    return out or [("word", label)]
+        out += [("cap", c) for c in caps] + ([("word", last)] if keys and last in HELD else [])
+    return out
 
 
 def cap_w(what):
@@ -1390,19 +1401,19 @@ def layout(s, mode="quick"):
             "menu": layout_menu}[mode](s)
 
 
-# ── the launcher (the hanging scroll, Super+Space) ─────────────────────────────────────────────────
-# A menu of its own kind: under its heading (the small scroll, launcher) the line you type on, then — while what
+# ── the launcher (Super+Space) ─────────────────────────────────────────────────
+# A menu of its own kind: the line you type on, then — while what
 # you typed is a sum, a percentage or a conversion — its answer, worked out as you type (qalc,
 # one for the session's panel: the calculator's own), then the programs it finds, best first:
 # a name that starts with it, a word of the name that does, a name that holds it, what the
 # program is or its keywords (GenericName, Keywords: "browser" finds Firefox), the letters in
-# order; equals, the one started more often first, then by name. Ten rows show; more scroll.
+# order; equals, the one started more often first, then by name. Eight rows show at most; more scroll.
 # Each its icon (16 px, shown 1:1): a window program's own (the icon theme's, hicolor), or one
 # of the desktop's pixel icons (X-Fedokawaii-Icon: its name in art/icons.txt) for a program in a
 # terminal — a game with none at 16 px: the gamepad; a window's for any other; the answer's row, the calculator's. Enter (or a click) starts it — the answer's
 # row copies the answer (a notice says so, with it) — and text that finds nothing runs as a
-# command when its first word is one. The same key or the scroll again closes it, as every
-# panel; it opens in the middle of the screen, its size fixed while you type.
+# command when its first word is one. The same key again closes it, as every panel; it hangs
+# in the middle of the screen, its top where it opened while what it finds shrinks.
 APP_ICON = 16                        # an entry's icon: an app's own, at its native 16 px, centred in the row
 LAUNCH_ROWS = 8                      # the most it shows at once (S141: ten rows always, under a heading, was "too big")
 LAUNCH_W = 32 * CELL                 # 256: its content, a name of 26 letters after the icon
@@ -1570,7 +1581,7 @@ def layout_calc(m):
     y = x0
     heads = [("calc", "calculator", x0, y)]
     y += HEAD_H
-    marks = [("input", x0, y, w, KEY_H, "", m.query, "a sum, a percentage, a conversion")]
+    marks = [("input", x0, y, w, KEY_H, "equals\t", m.query, "")]
     y += KEY_H + GAP
     ans = m.answer_now() or (m.copied or "")
     marks.append(("answer", x0, y, w, CALC_ANSWER_H, ans, m.copied, not ans and bool(m.query) and m.none == m.query))
@@ -1591,12 +1602,12 @@ def layout_calc(m):
 
 def look(it, focused, hot, pressed=False):
     """How an item is drawn (docs/design-system.md §4–§5) — the colours' names: fill (None:
-    none of its own), edge (the cursor's: yubi in the gutter at its left), frame (None: none), glyph (its
+    none of its own), edge (the cursor's: the band and the one pointer), frame (None: none), glyph (its
     icon or picture), label (its name), value (its words; a meter's words when it has no level),
     detail (a menu row's second column).
-    The cursor — the keyboard's place, and the pointer's: one light, never two — gives a row yubi,
-    the bobbing pointer, at its left and turns its name and icon vermilion (no band behind them); a thing that
-    is on keeps its state, every other ink its own; held down by the pointer, the tint twice as deep. At rest: a row's icon muted, its name text (the one
+    The cursor — the keyboard's place, and the pointer's: one light, never two — gives a row its band with the
+    one pointer in it and turns its name and icon vermilion (v9-spec 4: one cursor, every menu's); a thing that
+    is on keeps its state, every other ink its own; held down by the pointer, the ink goes strong. At rest: a row's icon muted, its name text (the one
     in use, a thing that is on: strong, its state strong); a key on its own fill in a 1 px frame; a
     footer's hint in muted."""
     bare = it.kind in ("meter", "row", "app")
@@ -2840,8 +2851,8 @@ def main(argv):
             if not a:
                 return
             if items and view.get("size") == panel.win and not panel.view:
-                for it in items:                  # (a row's gutter too: yubi comes and goes there)
-                    a.queue_draw_area(it.x + panel.ox - YUBI_X, it.y + panel.oy - panel.dy, it.w + YUBI_X, it.h)
+                for it in items:                  # (the cursor's band, a cell past the row either side)
+                    a.queue_draw_area(it.x + panel.ox - BAND_OUT, it.y + panel.oy - panel.dy, it.w + 2 * BAND_OUT, it.h)
                 return
             if view.get("size") != panel.win:
                 view["size"] = panel.win
@@ -2854,8 +2865,8 @@ def main(argv):
         def show(self):
             self.hide()
             make_window().show_all()
-            bob[0] += 1
-            GLib.timeout_add(YUBI_MS, bobbed, bob[0])
+            live[0] += 1
+            GLib.timeout_add(PIC_MS, posed, live[0])
 
         def later(self, ms, fn):
             GLib.timeout_add(ms, lambda: fn() and False)
@@ -3165,27 +3176,24 @@ def main(argv):
         cr.rectangle(x, y, w, h)
         cr.fill()
 
-    bob = [0]                         # (the open window's: yubi's clock, one at a time)
+    live = [0]                        # (the open window's: its pictures' clock, one at a time)
 
-    def bobbed(n):
-        """yubi's next pose: its gutter drawn again while the window shows and the cursor is on a row."""
-        if n != bob[0] or not panel.visible:
+    def posed(n):
+        """The levels' pictures' next pose, their 24 × 24 alone drawn again (S87): while the window shows and holds one."""
+        if n != live[0] or not panel.visible:
             return False
-        it = next((i for i in panel.items if i.key == panel.focus), None) if panel.focus is not None else None
         a = view["area"]
-        if a and it and it.kind in ("row", "app", "meter"):
-            a.queue_draw_area(it.x - YUBI_X + panel.ox, it.y + panel.oy - panel.dy, YUBI_X, it.h)
-        for lv in (i for i in panel.items if i.kind == "meter" and i.big) if a else ():
-            px, py = pic_box(lv)                  # (the levels' pictures live: their 24 × 24 alone, S87)
+        levels = [i for i in panel.items if i.kind == "meter" and i.big]
+        for lv in levels if a else ():
+            px, py = pic_box(lv)
             a.queue_draw_area(px + panel.ox, py + panel.oy - panel.dy, LEVEL_PIC, LEVEL_PIC)
-        return True
+        return bool(levels)                       # (a menu with none wakes nothing)
 
-    def yubi(cr, x, y):
-        """The pointer, pixel by pixel: its rim, the seal's red, its lit edge."""
-        for j, line in enumerate(YUBI):
-            for i, c in enumerate(line):
-                if c != ".":
-                    box(cr, x + i, y + j, 1, 1, {"#": "yubi_rim", "o": "select_edge", "h": "accent_hi"}[c])
+    def cursor(cr, x, y, w, h, at):
+        """The cursor (v9-spec 4): its band, and in it the one pointer (5 × 9, its tip right) centred on x `at`."""
+        box(cr, x, y, w, h, "band")
+        for j in range(9):
+            box(cr, at - 2, y + (h - 9) // 2 + j, min(j, 8 - j) + 1, 1, "select_edge")
 
     def frame(cr, x, y, w, h, name, t=1, cut=False):
         """A t px frame round x, y, w × h; cut: its four corner pixels left out (§4: the corner
@@ -3309,9 +3317,9 @@ def main(argv):
 
     def level_pic(cr, it, ink):
         """A level's picture (S87), 24 × 24 centred in its column and on its two rows: the lantern or the
-        fūrin, posed by the clock (yubi's: a pose every YUBI_MS) — lantern_px(), furin_px()."""
+        fūrin, posed by the clock (a pose every PIC_MS) — lantern_px(), furin_px()."""
         x, y = pic_box(it)
-        tick = int(panel.ui.now() * 1000 / YUBI_MS)
+        tick = int(panel.ui.now() * 1000 / PIC_MS)
         lv = percent(it.value) or 0
         px = lantern_px(lv, tick) if it.icon == "@lantern" else furin_px(lv, it.muted, tick)
         y += it.icon != "@lantern"                # (the fūrin's ink is 22 rows: centred by its ink, 1 px down)
@@ -3407,7 +3415,11 @@ def main(argv):
         row_icon(cr, x, y, ic.get(icon, icon), "accent_text")
         w = text(cr, x + HEAD_X, ty, name, "strong")
         if value:
-            right -= text(cr, right, ty, value, "muted", right=True) + GAP
+            if "+" in value and chord_parts(value)[0][0] == "cap":   # (a chord that opens it: its keycaps, §4)
+                caps(cr, right - chord_w(value), y, value)
+                right -= chord_w(value) + GAP
+            else:
+                right -= text(cr, right, ty, value, "muted", right=True) + GAP
         sx = x + HEAD_X + w + GAP
         if right > sx:
             waku(cr, sx, y + 10, right - sx)
@@ -3475,19 +3487,21 @@ def main(argv):
                     if c == "1":
                         box(cr, x + at + i * QR_MOD, y + at + j * QR_MOD, QR_MOD, QR_MOD, "ground" if dark else "text")
         elif k == "input":
-            _, x, y, w, h, prompt, query, ghost = m
-            box(cr, x, y, w, h, "key")
-            frame(cr, x, y, w, h, "edge")
-            ty = y + (h - LINE) // 2
-            mark, words = title_parts(prompt or "")   # ("MARK\twords": the mark in the icon column, as a
-            if mark:                                 #  title's; what is typed on the names' column)
-                glyph(cr, x + GLYPH_X, ty, mark, "muted")
-            tx = x + (NAME_X if mark else CELL)
+            _, x, y, w, h, prompt, query, ghost = m   # (the launcher's inset, a band's place: the find sign — a
+            box(cr, x - BAND_OUT, y, w + 2 * BAND_OUT, FAM_H, "inset")   # prompt's mark, "MARK\twords", or none —
+            box(cr, x - BAND_OUT, y + FAM_H, w + 2 * BAND_OUT, 1, "accent_lo")   # in the icon column, what is typed
+            ty = y + (h - LINE) // 2              # from the names', a block cursor after it, still)
+            mark, words = title_parts(prompt or "")
+            if mark:
+                glyph(cr, x + GLYPH_X, ty, ic.get(mark, mark), "faint")
+            elif not words:
+                glyph(cr, x + GLYPH_X + 4, ty, ic.get("sign_find_bar", ""), "faint", 9)
+            tx = x + NAME_X
             pw = text(cr, tx, ty, words, "muted") if words else 0
-            qw = text(cr, tx + pw, ty, query, "text", width=w - (tx - x) - CELL - pw - 2, tail=True)
-            box(cr, tx + pw + qw + 1, ty, 2, LINE, "accent_text")   # (the caret: still, no blink)
-            if ghost and not query:               # (what the field finds, until a key: after the caret)
-                text(cr, tx + pw + 5, ty, ghost, "faint")
+            qw = text(cr, tx + pw, ty, query, "text", width=w - NAME_X - 2 * CELL - pw, tail=True) if query else 0
+            box(cr, tx + pw + qw, y + 5, 7, 11, "accent")
+            if ghost and not query:               # (what the field finds, until a key: after the cursor)
+                text(cr, tx + pw + 7 + CELL, ty, ghost, "faint")
         elif k == "none":
             _, x, y = m
             text(cr, x + NAME_X, y + (ROW - LINE) // 2, "none", "faint")
@@ -3716,7 +3730,7 @@ def main(argv):
 
     def level_draw(widget, cr):
         """§9: the solid surface in the frame (§4), its one row: the icon in its column
-        (accent_text), the twenty segments (§4 Meter: hollow while off), the value right-aligned
+        (muted, as a notice's), the twenty segments (§4 Meter: hollow while off), the value right-aligned
         (muted; "off" faint)."""
         W, H = LEVEL_W, LEVEL_H
         cr.set_operator(cairo.OPERATOR_SOURCE)
@@ -3726,7 +3740,7 @@ def main(argv):
         cr.set_operator(cairo.OPERATOR_OVER)
         x0, y0 = HAIR + PAD, HAIR + PAD
         ty = y0 + (ROW - LINE) // 2
-        glyph(cr, x0, ty, lvl["icon"], "accent_text")
+        glyph(cr, x0, ty, lvl["icon"], "muted")
         segments(cr, lvl["off"], x0 + LEVEL_SEG_X, y0 + (ROW - SEG_H) // 2, lvl["pct"])
         text(cr, x0 + LEVEL_CONTENT, ty, "off" if lvl["off"] else f"{lvl['pct']}%",
              "faint" if lvl["off"] else "muted", right=True)
@@ -3825,9 +3839,8 @@ def main(argv):
         if it.kind in ("row", "app", "meter"):
             if lk["fill"]:                        # (held down by the pointer: the ink goes to the strongest cream)
                 box(cr, it.x, it.y, it.w, it.h, lk["fill"])
-            if lk["edge"]:                        # (the cursor: yubi in the gutter; the words and picture change colour)
-                yubi(cr, it.x - YUBI_X + YUBI_BOB[int(panel.ui.now() * 1000 / YUBI_MS) % len(YUBI_BOB)],
-                     it.y + it.h // 2 - len(YUBI) // 2)
+            if lk["edge"]:                        # (the cursor: the family's band and pointer; the words and picture change colour)
+                cursor(cr, it.x - BAND_OUT, it.y, it.w + 2 * BAND_OUT, it.h - (ROW - FAM_H), it.x)
         elif it.kind in ("key",):
             if lk["fill"]:
                 box(cr, it.x, it.y, it.w, it.h, lk["fill"])
@@ -3927,9 +3940,7 @@ def main(argv):
         selected ink; its sign centred on x 40, its label from x 56; at its right end its control — a level's
         twelve pips, a switch, the way on (a small arrow) — and before a switch its words, quiet."""
         if focused:
-            box(cr, it.x, it.y, it.w, it.h, "band")
-            for j in range(9):                    # (the pointer: 5 × 9, its tip right)
-                box(cr, FAM_POINTER - 2, it.y + 6 + j, min(j, 8 - j) + 1, 1, "select_edge")
+            cursor(cr, it.x, it.y, it.w, it.h, FAM_POINTER)
         ty = it.y + 6
         ink = lk["label"] if focused else "faint" if it.absent and it.kind != "meter" else "text"
         # (its sign: icons.sh's by name — quick settings' — or the character itself, a menu's)
@@ -3941,7 +3952,7 @@ def main(argv):
             else:
                 Gdk.cairo_set_source_pixbuf(cr, pic_, FAM_SIGN - APP_ICON // 2, it.y + (it.h - APP_ICON) // 2)
                 cr.paint()
-            vw = text(cr, FAM_END, ty, it.value, "faint", right=True) + CELL if it.value else 0
+            vw = text(cr, FAM_END, ty, it.value, "text" if focused else "muted", right=True) + CELL if it.value else 0
             text(cr, FAM_LABEL, ty, it.name, ink, width=FAM_END - FAM_LABEL - vw)
             return
         if sign:
@@ -3978,7 +3989,9 @@ def main(argv):
                 frame(cr, kx, ty + 2, KNOB, KNOB, col_)
             right = sx - CELL
         if it.value:
-            text(cr, right, ty, it.value, "faint", right=True, width=right - FAM_LABEL - px_of(it.name) - CELL)
+            # (its words are read: muted, and text on the band — 7 : 1 both; nothing there, faint)
+            text(cr, right, ty, it.value, "faint" if it.absent or it.value in ABSENT else "text" if focused else "muted", right=True,
+                 width=right - FAM_LABEL - px_of(it.name) - CELL)
 
     def seal_tile(cr, it, focused):
         """A dialog's tile (§4): a square seal 64 px, its corners stepped. Inked under the cursor — the seal's

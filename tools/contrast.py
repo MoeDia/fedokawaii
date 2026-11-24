@@ -150,15 +150,15 @@ def panel_pairs(m):
     """quick settings: kawa-panel draws with panel.conf's colours by name — the names its look()
     gives the item under the cursor (tests/static/test_contrast.sh holds kawa-panel to them)."""
     c = dict(re.findall(r"^([a-z_]+)=([0-9a-f]{6})$", (THEMES / m / "panel.conf").read_text(), re.M))
-    # (the cursor: a 12 % tint and a 2 px edge of the seal's red; every ink keeps its own on it, so each is measured)
-    return [("the panels", "the item under the cursor: its words", c["text_on_select"], c["select"], WORDS),
-            ("the panels", "the item under the cursor: its picture", c["text_on_select"], c["select"], ICON),
-            ("the panels", "an item held down by the pointer: its words", c["strong"], c["select"], WORDS),
-            ("the panels", "the item under the cursor: its value", c["text"], c["select"], WORDS),
+    # (the cursor: the family's band and its pointer; every ink keeps its own on it, so each is measured)
+    return [("the panels", "the item under the cursor: its words", c["text_on_select"], c["band"], WORDS),
+            ("the panels", "the item under the cursor: its picture", c["text_on_select"], c["band"], ICON),
+            ("the panels", "an item held down by the pointer: its words", c["strong"], c["band"], WORDS),
+            ("the panels", "the item under the cursor: its value", c["text"], c["band"], WORDS),
             ("the panels", "the item under the cursor: its key's label on its cap", c["muted"], c["key"], ICON),
-            ("the panels", "the item under the cursor: the cursor's edge", c["select_edge"], c["select"], SHAPE),
-            ("the panels", "the item under the cursor: a seal inked, a chosen dot", c["accent"], c["select"], SHAPE),
-            ("the panels", "a meter under the cursor: a lit segment on the tint", c["asagi"], c["select"], LARGE),
+            ("the panels", "the item under the cursor: the pointer", c["select_edge"], c["band"], SHAPE),
+            ("the panels", "the item under the cursor: a seal inked, a chosen dot", c["accent"], c["band"], SHAPE),
+            ("the panels", "a meter under the cursor: a lit segment on the band", c["asagi"], c["band"], LARGE),
             ("the panels", "a meter: lit against unlit (the level)", c["asagi"], c["edge"], LARGE),
             ("the panels", "a seal inked: its paper's ring", c["ground"], c["accent"], SHAPE),
             ("the panels", "a seal tile inked: its carved picture", c["text_on_accent"], c["accent"], SHAPE),

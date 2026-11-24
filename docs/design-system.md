@@ -63,10 +63,10 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
 | `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: a heading's icon, US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
-| `select` | `181715` ground (no band) | `e8e3c2` ground (no band) | what is selected (§4): NO band — it is the ground itself; the cursor changes colour (`text_on_select`), it does not fill |
+| `select` | `181715` ground (no band) | `e8e3c2` ground | what is selected where no band can be drawn (a terminal's list, a toolkit): the ground itself; the words change colour (`text_on_select`) |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
-| `select_edge` | `eb5324` | `a84222` | … yubi, the cursor's pointer in the gutter left of the row (the panels; a terminal list: its 2 px edge): the seal's red |
-| `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `713724` a84222 → 121b1b 0.35 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground (APCA Lc 60) |
+| `select_edge` | `eb5324` | `a84222` | … the one pointer in the cursor's band (the panels; a terminal list: its 2 px edge): the seal's red |
+| `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `5f3223` a84222 → 121b1b 0.47 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground and on the band (APCA Lc 60) |
 | `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the toolkits' own selection and default button (GTK, Qt: no edge can be drawn there): the lacquer (漆), one in both moods |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you (a meter's gold and indigo: `hp*`, §4 Meter) |
@@ -239,7 +239,8 @@ function lost). The launcher: on top its search inset, a row's band 21 tall in `
 `faint` in the signs' column, what is typed from the labels', a 7 × 11 block cursor in `accent` after it, no
 placeholder word, a 1 px rule (`accent_lo`) under it —, 8 px, then what it finds: a program's own icon (16 px
 as it comes, never scaled) centred on the signs' column, its name in small letters; eight rows at most. The
-selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b` / `f7f1cf` (design v9's).
+selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b` / `f7f1cf` (design v9's). A row's words at its right end are read: `muted`,
+`text` on the band, `faint` only where nothing is there ("none", "no output": §5 absent).
 
 | name | px | cells | use |
 |---|---|---|---|
@@ -255,7 +256,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | emblem | 16 × 16 | — | the bar's workspace stamp (glyphs) |
 | icon column | 16 | 2 | a row's picture (16 × 16 at most), centred in it by its ink |
 | right inset | 8 | 1 | a row's value, keycap, seal or dot ends this far inside the cursor's band: as its icon starts (§4) |
-| edge | 2 | — | the cursor's: the seal's red at the band's left |
+| band | 21 | — | the cursor's: from a cell left of the row to a cell right of it (8 px of paper to the hairline), the one pointer (5 × 9) centred 8 px in it, so the row's picture stands 24 px in and its name 40, as the family's |
 | indent | 8 | 1 | a heading's rows start one cell further in than the heading |
 | heading, GUI | 20 + 8 | — | its row, then 8 px of air; 20 px above it (none at the top of a panel) |
 | heading, TUI | 1 + 1 lines | — | its line, then a blank line; two blank lines above it (none at the top) |
@@ -299,14 +300,19 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   more after the widest name; nothing there (§5) `faint`. A row that only shows (a week of weather, a help line) is
   never a choice: the cursor and the pointer pass it by. Pictures only where they differ: an icon repeated on every
   row is noise (the timer's lengths have none).
-- **Cursor** (the keyboard's place): the row's place — the content's width, the heading's
-  own, so band and rule end on one line — tinted `select`, its first 2 px `select_edge`; the name and the picture
-  `text_on_select`; everything else keeps its own ink, so a thing that is on stays so and red never fights a band. Held
-  down by the pointer the ink goes strong (no band).
+- **Cursor** (the keyboard's place, and the pointer's: one light, never two) — one in every menu and panel (v9-spec 4): its
+  band (`band`, 21 rows of the row's 24, §3), in it the one pointer (`select_edge`, 5 × 9, its tip right), the name and the
+  picture `text_on_select`; everything else keeps its own ink, so a thing that is on stays so and red never fights a band.
+  It jumps, never moves by itself (no bob, S163.5). Held down by the pointer the ink goes strong.
+- **Field** (a line typed on: the launcher, Super+/, the calculator, a size, a password): the launcher's inset everywhere — a
+  band's place filled with `inset`, a 1 px `accent_lo` rule under it, the find sign `faint` in the icon column (the
+  calculator's equals, a password's lock; none where words of its own lead: "under "), what is typed from the names' column,
+  a 7 × 11 block cursor in `accent` after it, still. No placeholder word (v9-spec 4).
 - **Keycap** (wherever a key is named): a small tile, `key` paper in a 1 px `edge2` frame with its corners left out, a
   lip of `edge2` under it, its label in `muted` centred by its ink. Super is the hanging scroll, Shift its arrow, 10 × 8 and 8 × 8,
   pictures of `panel-art.txt`; a letter as the sheet writes it (case is meaning); the other keys a short word (enter, tab,
-  print). A row's own key stands at its right end and does the row; a menu with the sheet's words as names draws them so
+  print, a keyboard's media keys among themselves: volume, mute). A key beside what is none keeps the words
+  ("↑ / ↓ / the wheel", Super and "drag"); a heading's chord at its rule's end is caps too. A row's own key stands at its right end and does the row; a menu with the sheet's words as names draws them so
   (`kawa-menu --caps`). In a text screen a key is a cell-high tile: ` key ` in `strong` on `edge`, foot's slots (§7).
 - **Hints** (a panel's footer, the keys of a fixed panel): a row of keycaps and what each does in `muted`, from the rows'
   inset, two cells apart, 8 px under the content. Each is its key or a click; the cursor never lands there; the
@@ -319,17 +325,10 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 - **Key**: one row high, `key` fill, 1 px `edge` frame inside the row; its icon and name centred
   by their ink. Two or three share a row, 8 apart, the row the content's width; an icon-only key
   is 20 × 20.
-- **Quick settings** (Super+X, the lantern on the bar): a list with presence. No masthead (the panel starts with
-  the brightness): the two levels as instruments first, 8 px apart. Then the rows (24 px, §3) under their labels: screen (theme, night light, do not disturb,
-  screensaver, wallpaper), sound (share sound, while kawa-quick reports it), connect (network, Bluetooth, devices
-  while it is on, drives, backup), capture (screenshot, record, read text), power (the lights while kawa-quick reports them,
-  screen off, power). Each row its own
-  picture, hand-drawn on the 16 px grid; its value in one column (x 331, right-aligned), its marks in another: every row its key at the
-  right inset, the chord that does it anywhere, else a letter of its own here (never h j k l, the cursor's), its last cap in one
-  column; a switch's seal against it, 2 px apart, every seal in one column. The menu teaches them. Red only for on: a seal inked, a recording's dot. Enter, its
-  key or a click switches it in place or opens its own menu.
+- **Quick settings** (Super+X, the arrow on the bar): a menu of the family (§3): brightness and sound as pips, the network,
+  bluetooth, night light, quiet, then more — its second page. Enter, a row's letter or a click switches it in place or opens its own menu.
 - **Instrument** (a level, where it is the point: quick settings, the sound panel, the brightness): two rows, one choice. Its
-  picture alive in the first columns, 24 × 24, drawn by code from the level and yubi's clock (a pose every 150 ms, only
+  picture alive in the first columns, 24 × 24, drawn by code from the level and a clock (a pose every 150 ms, only
   while a panel shows it; kawa-panel `lantern_px`, `furin_px`) — a paper lantern (chōchin), unlit and dark at 0, its paper
   glowing warmer from the flame out as the level rises (dark: `edge` → `flame` → `strong`; light: `lo` → `gold` →
   `accent_hi`), a halo of `flame` past 70 %, its flame flickering; a fūrin, glass (`asagi`) with a painted fish (`accent`),
@@ -343,7 +342,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   right-aligned before the value. Trough `hp_trough` in a 1 px `hp_rim`, 3 px of brass (`kanagu_hi`, `kanagu`, `kanagu_lo`) at each end,
   the fill 152 px between them: top row `hp_hi`, middle `hp`, two foot rows `hp_lo`, its front column `hp_hi`; past 80 % of the run
   `hp_fire`, `hp_fire_hi`, `hp_fire_lo` (it reddens as it rises). Dark: maki-e, gold (`yellow`, `byellow`, the light mood's yellow) and vermilion on
-  black lacquer; light: a print, Hokusai's indigo (`bblue`, `blue`, `bteal`) and the seal's red on washed paper. A notch each quarter,
+  black lacquer; light: the same gold, deepened, and the seal's red on washed paper (no blue for what is filled: S115.7). A notch each quarter,
   2 px at the top and the foot of the trough: `hp_rim` where unlit, `hp_trough` where the fill passes. Muted: the fill hollow (its top and
   foot rows only). The cursor's tint changes no ink of it. A click or a drag anywhere on it sets the smallest level that lights the pixel under the
   pointer (the brass: 0 or 100). The level display (kawa-osd) draws the same bar to the pixel.
@@ -382,10 +381,9 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   value column — the hanko's mark.
 - **Tooltip**: a panel one row high on the solid `surface`, pad 8, words only (the bar's: GTK's
   tooltip window keeps a border of its own, so `style.css` pads the label by what is left).
-- **The launcher** (Super+Space or the scroll): a panel 47 cells wide and always ten rows tall (it
-  never jumps while you type): the line you type on, then the entries — each an app's own 16 px
-  icon, or ours for what has none (a terminal program, a page, a helper); a sum or a conversion
-  is answered live in the first row and copied by Enter.
+- **The launcher** (Super+Space): a menu of the family (§3), eight rows at most, its top where it opened while what it
+  finds shrinks: the line you type on, then the entries — each an app's own 16 px icon, or ours for what has none (a
+  terminal program, a page, a helper); a sum or a conversion is answered live in the first row and copied by Enter.
 - **The calculator** ("Calculator" in the launcher: `kawa-calc`, the panel's `Calc`): hung as the launcher, 47 cells wide, its
   size fixed: a heading, 8 px, the line you type on, 8 px, the answer's row (40 px, the display size: its figures 28 px in
   `strong`, its capitals on the row's rows 10–29, what is not a figure — a unit, a currency — 14 px in `muted` on their baseline;
@@ -403,7 +401,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 |---|---|---|---|
 | rest | §4 | §7 | §8 |
 | hover (the pointer) | the cursor goes to the row under it — one light, never two | the same (a mouse click acts as Enter) | the tile lit: icon and words `accent_text`, the vermilion made for words (S115.7: no teal for an active state); a vermilion tile's fill `accent_hi` |
-| cursor (the keyboard) | the row bare (no band); yubi, a 6 × 9 px pointer (rim `yubi_rim`, body `select_edge`, lit edge `accent_hi`) 11 px left of the row, bobbing 0 1 2 1 px right, 150 ms a pose (only its 11 px of gutter drawn again); its name and picture `text_on_select`, every other ink its own; the power menu opens with it on its first choice, where Enter acts at once; quick settings and the panels open without it: the first arrow, Tab or Enter puts it on the first item | the same (fzf: bg+ 24, fg+ 25, the pointer a 2 px glyph in 16) | — |
+| cursor (the keyboard) | §4's cursor: the band, the one pointer, the name and picture `text_on_select`, every other ink its own; the power menu opens with it on its first choice, where Enter acts at once; quick settings and the panels open without it: the first arrow, Tab or Enter puts it on the first item | the same inks, no band: the 2 px edge (fzf: bg+ 24, fg+ 25, the pointer a 2 px glyph in 16) | — |
 | chosen | the vermilion dot (§4) | `●` in `accent_text`, in the value column | — |
 | on · off | §4's seal, inked or blank; a row's icon `strong` on, `muted` off | the words `strong` "on" · `faint` "off" | — |
 | absent | `faint`, and the word says why ("none", "no DDC/CI") | the same | the tile is not there |
@@ -423,7 +421,7 @@ Motion — how any of these changes over time — is §11.
   bar's middle, a click or a key alike (`kawa-menu --drop --middle`); from a key — at its own
   place: quick settings and the bar's right-hand dropdowns under the right end (their right
   hairline on x 1911); the launcher, Super+U, N, V, W, R and / centred on the screen (the
-  launcher 410 × 302 with its hairlines: left hairline on x 755, top on y 389).
+  launcher 256 wide, hung by its top: §3).
 - **Over everything**: a popup shows over a fullscreen window too.
 - The same click or key again closes it; Esc and a click outside close it.
 - **Opens clean**: no remembered cursor, no remembered highlight; the pointer works the moment it
@@ -462,7 +460,7 @@ content, inside its margin of one cell:
   each side where the line fits, else one.
 - **Search line** (a list long enough to filter): the chevron in `accent_text` at the rows' icon
   column (1), what is typed — or the ghost words saying what the list holds, `faint` — at their
-  names' (4); the count right-aligned to the last column, `muted`. A short list has none (Super+U,
+  names' (4), a column in, the terminal's cursor a thin bar before them (`screen_caret`); the count right-aligned to the last column, `muted`. A short list has none (Super+U,
   Super+W): its letters are free for its own keys.
 - **Meter** (a quantity in a row: Super+R's reading, a torrent's progress): ten segments, a cell each
   (Sumi Icons' `read` and `read-off`, 6 × 10 on the cell's 8 px pitch — the panel's meter in
@@ -709,7 +707,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   of it inside the left one, the title's icon `text_on_accent` in a filled seal (18 px square on the title's row, its corners
   left out), the title `text`, and a last line with the key that takes it away: its keys as every keycap shows them, Super the scroll and Shift its arrow (Sumi UI draws both: ⛩ ⇧, art/signs.txt; ` ⛩ ` ` ⇧ ` ` n `, `strong` on `edge`), ` dismiss` `muted`
   (`src/mako/mako.patch`: left-edge, summary-icon-seal).
-- **Level display** (kawa-osd): a panel of one row — the icon, the meter, the value — centred low
+- **Level display** (kawa-osd): a panel of one row — the icon (`muted`, as a notice's), the meter, the value — centred low
   on the screen; it comes with the key at once and leaves 1.2 s after the last one.
 - **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
   The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is the desk's one solid colour (§1, S206.1); no

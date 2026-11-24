@@ -7,7 +7,7 @@
 p / Shift+P             next / previous layout (all boxes, then smaller ones)
 1 to 5                  show or hide a box: cpu, mem, net, proc, gpu
 m or Esc                the menu (o or F2: options)
-F1, ? or h              btop's own help
+F1 / ? / h              btop's own help
 + / -                   slower / faster refresh (100 ms a step)
 q                       quit
 ── btop: processes ────────────────────────────────────────────────

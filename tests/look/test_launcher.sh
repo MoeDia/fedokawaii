@@ -19,7 +19,7 @@ A=$REPO/configs/home/.local/share/applications
 key() { awk -F= -v k="$2" '/^\[/ { s = ($0 == "[Desktop Entry]") } s && $1 == k { sub(/^[^=]*=/, ""); print; exit }' "$1"; }
 
 case_ "the package entries hidden from the launcher: exactly these, each a whole entry"
-HIDDEN="foot foot-server mpv nvim org.pwmt.zathura qt6ct visidata"
+HIDDEN="foot foot-server footclient mpv nvim org.pwmt.zathura qt6ct visidata"
 got=$(for f in "$A"/*.desktop; do n=${f##*/}; n=${n%.desktop}
         [[ $n == kawa-* ]] && continue; [[ $(key "$f" NoDisplay) == true ]] && printf '%s ' "$n"; done)
 eq "$(tr ' ' '\n' <<<"${got% }" | LC_ALL=C sort | tr '\n' ' ')" "$(tr ' ' '\n' <<<"$HIDDEN" | LC_ALL=C sort | tr '\n' ' ')"
@@ -64,8 +64,13 @@ runs() {
   done
   return 1
 }
-while read -r n e p; do
+while read -r n e p home; do
   case $e in
+    \~*)   f=$A/${e#\~}.desktop
+           if [[ $(key "$f" NoDisplay) != true ]]; then _no "$n: ${e#\~}.desktop is listed, and it has a home of its own ($home)"
+           elif ! runs "$f" "$p"; then _no "$n: ${e#\~}.desktop does not run $p"
+           elif [[ $home == quick:* ]]; then grep -q "\"${home#quick:}\", \"@\|(\"${home#quick:}\", {" "$REPO/bin/kawa-panel" && _ok || _no "$n: no row ${home#quick:} in quick settings"
+           else grep -qF "$home " "$REPO/configs/home/.config/fedokawaii/keybinds.txt" && _ok || _no "$n: no key $home on the sheet"; fi ;;
     pkg:*) [[ $(key "$A/${e#pkg:}" NoDisplay 2>/dev/null) == true ]] && _no "$n: its package's entry ${e#pkg:} is hidden here" || _ok ;;
     \*)    hit=""
            for f in "$A"/*.desktop; do [[ $(key "$f" NoDisplay) == true ]] && continue; runs "$f" "$p" && hit=${f##*/}; done

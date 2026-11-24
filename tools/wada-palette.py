@@ -178,7 +178,7 @@ def light():
     RECIPE["light.select"] = "ground (no band)"
     p["select_hi"] = mix(p["ground"], "Brick Red", 0.24, "light.select_hi")
     p["select_edge"] = p["accent"]
-    p["text_on_select"] = mix(p["accent_text"], p["strong"], 0.35, "light.text_on_select")   # (7 : 1 on the ground)
+    p["text_on_select"] = mix(p["accent_text"], p["strong"], 0.47, "light.text_on_select")   # (7 : 1 on every ground, the band too)
     p["lacquer"] = w("Vandyke Red", "light.lacquer")   # (the dark theme's lacquer: 8.5 : 1 under the key's cream)
     p["text_on_lacquer"] = p["key"]
     p["lit"], p["lit_text"], p["lit_hi"], p["lit_lo"] = p["text"], p["key"], p["muted"], p["strong"]

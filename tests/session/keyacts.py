@@ -79,12 +79,12 @@ ROWS = {
     "Super+Shift+, / .":       ("send window to monitor", ["tagmon:WLR_DIRECTION_LEFT", "tagmon:WLR_DIRECTION_RIGHT"]),
     "Volume · Mute · Mic":     ("media keys, with a level display",
                                 ["spawnheld:kawa-volume up", "spawnheld:kawa-volume down", "spawn:kawa-volume mute", "spawn:kawa-volume mic"]),
-    "Play · Next · Previous":  ("media keys",
+    "Play · Next · Prev":      ("media keys",
                                 ["spawn:kawa-nowplaying play-pause", "spawn:kawa-nowplaying next", "spawn:kawa-nowplaying previous"]),
     "Super+scroll":            ("volume ±2 %", ["spawn:kawa-volume up 2", "spawn:kawa-volume down 2"]),
     "Super+] / Super+[":       ("monitor brightness up / down", ["spawnheld:kawa-brightness +10", "spawnheld:kawa-brightness -10"]),
-    "Brightness keys":         ("the same", ["spawnheld:kawa-brightness +10", "spawnheld:kawa-brightness -10"]),
-    "Sleep key":               ("locked first, then asleep", ["spawn:kawa-power sleep", "spawn:kawa-power sleep"]),
+    "Brightness":              ("the same", ["spawnheld:kawa-brightness +10", "spawnheld:kawa-brightness -10"]),
+    "Sleep":                   ("locked first, then asleep", ["spawn:kawa-power sleep", "spawn:kawa-power sleep"]),
     "Super+Ctrl+Shift+Q":      ("log out, no menu", [r'spawn:exec pkill -xu \"$(id -u)\" dwl']),
     "Ctrl+Alt+F2…F6":          ("text consoles", [f"chvt:({n})" for n in range(2, 7)]),
     "Ctrl+Alt+F1":             ("back here", ["chvt:(1)"]),
@@ -94,8 +94,8 @@ KEYS = {"Return": "Return", "Space": "space", "/": "slash", "Escape": "Escape", 
         "Tab": "Tab", ",": "comma", ".": "period", "]": "bracketright", "[": "bracketleft"}
 MEDIA = {"Volume": ["XF86AudioRaiseVolume", "XF86AudioLowerVolume"], "Mute": ["XF86AudioMute"],
          "Mic": ["XF86AudioMicMute"], "Play": ["XF86AudioPlay"], "Next": ["XF86AudioNext"],
-         "Previous": ["XF86AudioPrev"], "Brightness keys": ["XF86MonBrightnessUp", "XF86MonBrightnessDown"],
-         "Sleep key": ["XF86Sleep", "XF86Suspend"]}
+         "Prev": ["XF86AudioPrev"], "Brightness": ["XF86MonBrightnessUp", "XF86MonBrightnessDown"],
+         "Sleep": ["XF86Sleep", "XF86Suspend"]}
 POINTER = {"drag": "BTN_LEFT", "right-drag": "BTN_RIGHT", "middle-click": "BTN_MIDDLE", "scroll": None}
 
 

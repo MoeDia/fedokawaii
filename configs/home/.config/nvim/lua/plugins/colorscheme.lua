@@ -26,7 +26,7 @@ return {
           -- what is selected (the completion menu's row, the wild menu's): the seal's tint with the
           -- strongest ink on it, as every menu has it
           local sel = vim.o.background == "light"
-            and { bg = "#e8e3c2", fg = "#713724" }
+            and { bg = "#e8e3c2", fg = "#5f3223" }
             or { bg = "#181715", fg = "#f8a17a" }
           vim.api.nvim_set_hl(0, "PmenuSel", sel)
           vim.api.nvim_set_hl(0, "WildMenu", sel)

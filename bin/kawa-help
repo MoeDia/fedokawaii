@@ -115,4 +115,4 @@ here
   for k in "$keys"/*.txt; do
     [[ -r $k && $k != "$keys/$HERE.txt" ]] && sheet "$k"
   done
-} | kawa-menu --prompt "" --ghost "a key or a word" --fuzzy --caps --lines 24 >/dev/null || true
+} | kawa-menu --prompt "" --fuzzy --caps --lines 24 >/dev/null || true

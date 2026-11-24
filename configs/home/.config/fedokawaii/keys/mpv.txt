@@ -18,7 +18,7 @@ j / J                   next / previous subtitle track
 v                       show or hide the subtitles
 z / Z                   subtitles 0.1 s earlier / later
 Ctrl+Left / Right       jump to the previous / next subtitle line
-the # key               next audio track
+Shift+#                 next audio track
 Ctrl+- / Ctrl++         sound 0.1 s earlier / later (to match the picture)
 g s / g a               pick a subtitle / audio track from a list
 ── mpv: more ──────────────────────────────────────────────────────

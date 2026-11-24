@@ -39,6 +39,9 @@ screen_heading() {
   printf -v s '%*s' "$n" ''
   printf '%s%s%s  %s%s%s %s%s%s' "$INK_ACCENT_TEXT" "$1" "$INK_OFF" "$INK_STRONG" "$2" "$INK_OFF" "$INK_STITCH" "${s// /$STITCH}" "$INK_OFF"
 }
+# screen_caret — before a search line: the terminal's cursor a thin bar, not foot's block, so it stands before the ghost's
+# first letter and never over it (the ghost starts a column in: its first letter has no air of its own to its left)
+screen_caret() { { printf '\e[6 q' >/dev/tty; } 2>/dev/null; return 0; }
 # screen_row GLYPH NAME VALUE W — a row, W columns wide: VALUE right-aligned a column in from the
 # last (the cursor's band reaches a column past W: the value as far from its end as the icon from
 # its start), in muted unless it carries an ink of its own (a value that needs you: INK_ACCENT_TEXT)

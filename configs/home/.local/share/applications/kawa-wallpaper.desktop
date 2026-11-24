@@ -8,6 +8,7 @@ GenericName=Desktop background
 Comment=Choose the picture behind the windows
 X-Fedokawaii-Icon=picture
 Exec=@HOME@/.local/bin/kawa-wallpaper
+NoDisplay=true
 Terminal=false
 Categories=Settings;DesktopSettings;
 Keywords=background;wallpaper;picture;desktop;

@@ -37,7 +37,7 @@
   --kawa-muted: #384741;
   --kawa-strong: #121b1b;
   --kawa-accent-text: #a84222;
-  --kawa-text-on-select: #713724;
+  --kawa-text-on-select: #5f3223;
 }
 @media (prefers-color-scheme: dark) {
   :root {

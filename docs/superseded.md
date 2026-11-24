@@ -11,11 +11,11 @@ Status: **remove** (still in the tree), **removed** (gone, with the row that did
 | part | now | design-system.md |
 |---|---|---|
 | palette | Wada's colours, two moods (dark dungeon, light temple), roles in `lib/common.sh` and `themes/` | §1 |
-| type | Sumi UI (14/16, bold for the bar), Sumi Term (JetBrains Mono Nerd Font), Sumi Icons / Icons Bar / Icons Term | §2 |
+| type | Sumi Face 12 (menus, notices' rows), Sumi Bar (the bar alone), Sumi UI 14 (what the face lacks), Sumi Term (JetBrains Mono Nerd Font) 16, Sumi Icons / Icons Term | §2 |
 | frame | one 1 px border per surface, square corners, 99 % solid grounds | §3, §4, §12 |
 | bar | a window (x 8 to 1911, y 8 to 33) in Sumi Bar: workspace boxes, the clock to the second with AM/PM in the accent, the arrow; no mark, no weather | §8 |
-| level bars | tairyoku: an HP bar, rim, brass ends, urushi colours (P4 1) | §3, §4 |
-| accents | bikkuri accents, the red seal | §4 |
+| level bars | quick settings: twelve pips in `text`; the sound panel and the level display: tairyoku, gold and vermilion on lacquer, in light the gold deepened on washed paper (no blue: S115.7) | §3, §4 |
+| accents | one a surface, the vermilion; gold only in the corners and a level's fill; no bikkuri | §4 |
 | lock and greeter | the lock is LOCK4 (the desk's solid colour, a box with one square a key); the login is still LK-2 "dmg" until it takes the lock's scene | §9 |
 | prompt | one line: the folder, the branch, then the sign `$` or `#` in the accent | §7 |
 | motion | S206's family: the unroll and its roll-up, the slide, the roll, the circle; everything else at once | §11 |
@@ -36,6 +36,9 @@ Status: **remove** (still in the tree), **removed** (gone, with the row that did
 | the motions not picked (a-1..4, a-6.., b-1..3, b-5.., c-1, c-3..) | mozaiku, heya, omori | `src/dwl/config.h` and `dwl.patch` enums and their code, design-system §11 "the others one switch away" | removed |
 | the option sheets | the chosen designs | gone: `tools/{bar,lock,menu,pixel,helium}-options.py`, `menu-options.mock`, `helium-options.sh`, `picker-pack.sh`; `lk-options.py` became `tools/lk2-parts.py` (the lock builder's sprites, the concepts cut), `picker-pack.py` keeps `wall` and `motion` | removed |
 | the old bar sizes and font | Sumi UI 16 bold, the old bar | gone with `bar-options.py` | removed |
+| yubi, the menus' bobbing pointer (P2 1, 6 × 9, in a gutter of its own) | the one pointer in the cursor's band (S163.5, v9-spec 4) | gone: kawa-panel's `YUBI`, the token `yubi_rim`; the installer's console keeps a still pointer of cells | removed |
+| the bikkuri "!" accent (P5 5) | one accent, nothing that pops (v9-spec 1.3, S206.4) | gone | removed |
+| the key-tile field with ghost words (Super+/, the calculator) | the launcher's inset, no placeholder word (v9-spec 4) | gone | removed |
 | the console font | — | Terminus (`terminus-fonts-console`) on the text console; GRUB's own Unifont on the ISO | kept: no design choice replaced them; the console before dwl is not a drawn surface |
 
 ## 3. The installed system and the ISO

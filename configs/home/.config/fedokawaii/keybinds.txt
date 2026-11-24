@@ -4,7 +4,7 @@ Super+Space             launcher
 Super+B                 browser (Firefox)
 Super+E                 files (yazi)
 Super+X                 quick settings (also the arrow at the bar's right end)
-Super+A                 sound panel (also click the volume)
+Super+A                 sound panel
 Super+C                 calendar (also click the date)
 Super+/                 this help
 Super+W                 wallpaper picker (in it, r, o, s: its settings)
@@ -19,7 +19,7 @@ Super+U                 the system: update, undo, learn, typing, chess, play (ag
 Super+Shift+U           change the desktop, part by part
 Super+Escape            lock screen (then sleep after 90 s)
 Super+Shift+E           power: lock, sleep, restart, shut down
-Sleep key               locked first, then asleep
+Sleep                   locked first, then asleep
 ── screenshots (clipboard + ~/captures) ───────────────────────────
 Print                   region
 Shift+Print             full screen
@@ -55,10 +55,10 @@ Super+, / .             focus monitor left / right
 Super+Shift+, / .       send window to monitor
 ── sound, music, monitor ──────────────────────────────────────────
 Volume · Mute · Mic     media keys, with a level display
-Play · Next · Previous  media keys (or click the song in the bar)
-Super+scroll            volume ±2 % (or scroll over it in the bar)
+Play · Next · Prev      media keys (or click the song in the bar)
+Super+scroll            volume ±2 %
 Super+] / Super+[       monitor brightness up / down (DDC/CI)
-Brightness keys         the same, on keyboards that have them
+Brightness              the same, on a keyboard that has the keys
 Alt+Shift               keyboard layout: us / ar (shown in the bar)
 Super+G                 the play world (ASOBI), and back
 ── terminal (foot + bash) ─────────────────────────────────────────

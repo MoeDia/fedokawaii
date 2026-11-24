@@ -7,6 +7,7 @@ GenericName=Pair a device
 Comment=bluetui: pair and connect headphones, speakers, controllers and keyboards
 X-Fedokawaii-Icon=bluetooth
 Exec=@HOME@/.local/bin/kawa-quick --do devices
+NoDisplay=true
 Terminal=false
 Categories=Settings;HardwareSettings;
 Keywords=bluetui;pair;headphones;earbuds;speaker;controller;gamepad;

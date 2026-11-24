@@ -18,7 +18,7 @@ co_d 71645a 4d5f64
 accent eb5324 a84222
 accent_hi f47b58 cb6336
 select 181715 e8e3c2
-on_select f8a17a 713724
+on_select f8a17a 5f3223
 asagi 82c1b4 00726a
 flame f68c50 a84222
 gold c5a56e e2b540

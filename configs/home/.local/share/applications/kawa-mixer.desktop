@@ -7,6 +7,7 @@ GenericName=Sound mixer
 Comment=wiremix: the volume of each program, output and microphone
 X-Fedokawaii-Icon=sliders
 Exec=@HOME@/.local/bin/kawa-quick --do mixer
+NoDisplay=true
 Terminal=false
 Categories=AudioVideo;Audio;Mixer;
 Keywords=wiremix;sound;audio;volume;speakers;headphones;microphone;output;

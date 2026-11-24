@@ -133,7 +133,6 @@ none() {
 
 KAWA_GIT_REPOS=$(dojo); export KAWA_GIT_REPOS        # (found once: each resize lays them out again)
 [[ -n $KAWA_GIT_REPOS ]] || none
-# (the terminal's cursor a thin bar, not foot's block: it stands before the ghost's first letter, never over it)
-{ printf '\e[6 q' >/dev/tty; } 2>/dev/null
-got=$(pick list --ghost="type to filter") || exit 0
+screen_caret
+got=$(pick list --ghost=" type to filter") || exit 0
 open "${got%%$'\t'*}"

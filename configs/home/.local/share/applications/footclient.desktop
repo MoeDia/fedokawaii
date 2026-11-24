@@ -9,6 +9,7 @@ GenericName=Terminal
 Comment=foot, a window of the session's terminal server (as Super+Enter)
 X-Fedokawaii-Icon=terminal
 Exec=footclient
+NoDisplay=true
 Terminal=false
 Categories=System;TerminalEmulator;
 Keywords=foot;shell;prompt;command;commandline;

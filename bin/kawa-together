@@ -241,9 +241,10 @@ rows() {
 choose() {
   local got
   width
+  screen_caret
   got=$(TOGETHER_NOW=$2 TOGETHER_PUBLIC=$PUBLIC TOGETHER_PORT=$TOGETHER_PORT \
         fzf --ansi --no-sort --no-extended --height=100% --delimiter=$'\t' --with-nth=3 \
-          --header="$(heading "$3")" --ghost="${4:-pick one, or type a new one}" \
+          --header="$(heading "$3")" --ghost=" ${4:-pick one, or type a new one}" \
           --bind="start:reload-sync($self --list $1 '')" --bind="change:reload-sync($self --list $1 {q})" \
           --bind='enter:transform:[ {1} = bad ] || echo accept' </dev/null) || return 1
   got=${got#*$'\t'}; printf '%s' "${got%%$'\t'*}"
