@@ -1,4 +1,4 @@
-ROWS LEFT (Tue 24 Nov 08:40): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 su2 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Wed 25 Nov 19:00. Nitpicks (S207.1: nothing ships while one is open): 763 open, 35 settled in the last hour, 11.0/h over 6 h: finished Fri 27 Nov 06:00.
+ROWS LEFT (Tue 24 Nov 08:45): 35 plan rows open: lane A 9 (sh00 vi i04 i10 v01 x01 A9 fk2 fk3); lane C 26 (s145 vk s134 s149 s151 s140 i05c gd1 lp4 st01 s153 r02 r03 n02 n03 n04 n05 su2 B5 k5 k6 r04 fg2 n15 o42b o42d). Settled in the last 6 h: 6 (1.0/h); at that pace the plan is finished Wed 25 Nov 19:00. Nitpicks (S207.1: nothing ships while one is open): 763 open, 35 settled in the last hour, 11.0/h over 6 h: finished Fri 27 Nov 06:00.
 
 # Built, for your look (Tue 24 Nov 08:01; nothing waits on it, your no reopens it)
 
@@ -180,7 +180,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 24 Nov 08:40 Dubai
+# Round 29 pulse, Tue 24 Nov 08:45 Dubai
 
 Plan: 173 done, 2 now, 1 running, 32 todo, 3 wait
 
