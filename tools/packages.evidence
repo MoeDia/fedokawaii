@@ -88,6 +88,7 @@ libva-utils|fedora|https://packages.fedoraproject.org/search?query=libva-utils|2
 libxcb-devel|fedora|https://packages.fedoraproject.org/search?query=libxcb-devel|2026-10-14|manifest 2026-10-14
 libxkbcommon-devel|fedora|https://packages.fedoraproject.org/search?query=libxkbcommon-devel|2026-10-14|manifest 2026-10-14
 linux-firmware|fedora|https://packages.fedoraproject.org/search?query=linux-firmware|2026-10-14|manifest 2026-10-14
+lua|fedora|https://packages.fedoraproject.org/pkgs/lua/lua/|2026-11-24|lua-5.5.1-2.fc45 from fedora (dnf repoquery lua, 06:15)
 lxqt-policykit|fedora|https://packages.fedoraproject.org/search?query=lxqt-policykit|2026-10-14|manifest 2026-10-14
 make|fedora|https://packages.fedoraproject.org/search?query=make|2026-10-14|manifest 2026-10-14
 mako|fedora|https://packages.fedoraproject.org/search?query=mako|2026-10-14|manifest 2026-10-14
