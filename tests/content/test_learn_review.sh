@@ -28,6 +28,14 @@ case_ "a card answered today waits: three are left; a wrong one is written wrong
 s=$(pty 118x40 r '!dump' | screens); has "$s" "1 of 3"
 rm "$ST/reviews"; pty 118x40 r '\r' n >/dev/null; has "$(cat "$ST/reviews")" "std-two#1	wrong"
 
+case_ "a day opens on its review (S19.0b): start, with cards due and none answered today, is the review; at its end Enter is the lesson, Esc the room; then start is the lesson"
+rm -f "$ST/reviews"; printf '%s\tpanel\n%s\tfirst-print\n%s\tstd-two\n' "$yesterday" "$yesterday" "$yesterday" >"$ST/days"
+s=$(pty 118x40 s '!dump' | screens); has "$s" "1 of 4"
+s=$(pty 118x40 s '\r' y '\r' y '\r' y '\r' y '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "4 right, 0 to see"; has "$s" "next: "; has "$s" "day 2"; lacks "$(tail -38 <<<"$s")" "4 right"
+s=$(pty 118x40 s '!wait' 0.5 '!dump' | screens); has "$s" "day 2"; lacks "$s" "review ─"
+rm -f "$ST/reviews"; s=$(pty 118x40 s '\x1b' '!dump' | screens); has "$s" "start"; has "$s" "lessons"
+rm -f "$ST/reviews"; for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"
+
 case_ "the map lists every lesson with its state; the week page names the rank and the science"
 s=$(pty 118x40 m '!dump' | screens); has "$s" "concept map"; has "$s" "practising"; has "$s" "done"
 s=$(pty 118x40 w '!dump' | screens); has "$s" "this week"; has "$s" "yellow belt"; has "$s" "Cepeda"
@@ -49,7 +57,7 @@ n=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import 
 s=$(all v '!dump'); has "$s" "words"; has "$s" "$n"; has "$s" "absolute path"
 s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" "Never stuck in the editor"
 s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "day 41 of"
-s=$(all s v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
+s=$(all l '\r' v '!dump' '\x1b' '!dump'); has "$s" "absolute path"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
 
 case_ "the explain-it-back note: made for a lesson done, never over his words, none for one not done"
 rm -f "$HOME/notes/"* "$ST/days"; pty 118x40 l e >/dev/null; [[ ! -e $HOME/notes/explain-panel2.md ]] && _ok || _no "a note for a lesson not done"

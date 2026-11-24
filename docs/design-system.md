@@ -621,7 +621,8 @@ content, inside its margin of one cell:
   lesson's name `strong`, its idea's first sentence `muted` when two lines hold it whole; a window too short for it and the
   rows, no frame. Its rows are few (S154.5: nine until 24 Nov): start, lessons, review, progress, handbook, and the first
   tour until it was seen — each its sign and its value, no bare key letter, no footer; the week, the badges, the concept
-  map and the words are their letters' (w b m v, f the tour again: Super+/ has them). A part of it longer than the window
+  map and the words are their letters' (w b m v, f the tour again: Super+/ has them). Start opens the day's
+  review first while cards are due (S19.0b; at its end `enter` next: NAME). A part of it longer than the window
   scrolls, its **Heading**'s rule `accent` as far as you have seen; its keys are tiles on the last line. **The concept map**:
   a lesson a row, its mark, its name (`muted` while new), at the right its state `muted`, or while new the day it comes on
   `faint`; it opens with today's pair in sight. **The words**: every term of the course by its letter, `strong`, the lesson

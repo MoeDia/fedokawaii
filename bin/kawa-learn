@@ -19,10 +19,11 @@ The day: ↑ ↓ Tab the pair, Enter opens, ← → the days before (the next on
 A lesson: ↑ ↓ the wheel, Space a page, Enter a page and at its end the check; a check passed stamps
 the lesson, Enter then goes on; ← → the other of the pair; s a hint, the next, the answer; Esc back. A picture
 in sight: Space its next step, Backspace a step back.
-The day, too: r the daily review (five cards, a question, you type it, Enter shows the answer, y right, n wrong),
-m the concept map, v the words (every term of the course, its meaning, its lesson; a letter jumps; from a lesson
-too), a the week and the rank, e the explain-it-back note of the lesson under the cursor
-(~/notes/explain-ID.md, a checklist, opened in $EDITOR; every fourth lesson asks for it at its end). Spaced as docs/lesson-standard.md says.
+A day opens on its review while cards are due (start). The day, too: r the review (five cards, a question, you type it,
+Enter shows the answer, y right, n wrong), m the concept map, v the words (every term of the course, its meaning, its
+lesson; a letter jumps; from a lesson too), a the week and the rank, e the explain-it-back note of the lesson under the
+cursor (~/notes/explain-ID.md, a checklist, opened in $EDITOR; every fourth lesson asks for it at its end). Spaced as
+docs/lesson-standard.md says.
 The source: docs/lessons, its format and the record's in lib/lessons.py, both in the toolkit
 ($KAWA_TOOLKIT; $KAWA_LEARN another folder of lessons). Kept: ~/.local/state/fedokawaii/days (the
 record), learn.at (where you stopped), learn.screen (the room's part you were in), learn.place (Super+U's row), reviews (every answer of the review).
@@ -356,7 +357,8 @@ class Page:
     block, so a new width keeps what was at the top of the page"""
 
     def __init__(self, text, icons, title):
-        self.text, self.icons, self.title = text, icons, title
+        # (a Tab to its stop, as a terminal has it, so its columns are counted: a Makefile's, a patch's)
+        self.text, self.icons, self.title = text.expandtabs(8), icons, title
         self.hl = None
         self.figure = None      # (name, columns) → (rows, columns in) of its picture, or None: its caption only
         self.drawing = None     # (name, Picture, columns) → the same of a lesson's drawing
@@ -2237,7 +2239,10 @@ class App:
     def enter_room(self, key):
         if key == "s":
             n = self.course.next_lesson()
-            if n:
+            today = time.strftime("%Y-%m-%d")
+            if n and self.course.due() and not any(d == today for d, _, _ in self.course.reviews()):
+                self.go_aside("review", "start")      # (a day opens on its review, S19.0b; at its end Enter is the lesson)
+            elif n:
                 self.open_lesson(n)
             else:
                 self.screen = "day"
@@ -2280,7 +2285,7 @@ class App:
             self.rv = {"cards": self.course.due(), "i": 0, "shown": False, "typed": "", "right": 0, "wrong": 0}
 
     def leave_aside(self):
-        self.screen = self.back
+        self.screen = "home" if self.back == "start" else self.back
         self.term.wiped = True
         self.rv = None
 
@@ -2421,13 +2426,18 @@ class App:
         for k, runs in enumerate(body[self.aside_top:self.aside_top + fit]):
             lines[3 + k] = margin + ansi(runs)
         if rows > 4:
-            lines[rows - 2] = margin + ansi(self.aside_keys())
+            lines[rows - 2] = margin + ansi(self.aside_keys(w))
         self.term.draw(lines, "\x1b[?25l")
 
-    def aside_keys(self):
+    def aside_keys(self, w):
         rv = self.rv
         if self.screen != "review" or not rv["cards"] or rv["i"] >= len(rv["cards"]):
-            return keys_runs(*[("a-z", "its words")] * (self.screen == "words"), ("esc", "back"))
+            on = [("a-z", "its words")] if self.screen == "words" else []
+            if self.back == "start" and self.screen == "review":
+                on = [("enter", "next: " + self.course.next_lesson()["title"])]
+                if run_cols(keys_runs(*on, ("esc", "back"))) > w:      # (the lesson's name goes before the words fold)
+                    on = [("enter", "next")]
+            return keys_runs(*on, ("esc", "back"))
         return keys_runs(("y", "right"), ("n", "wrong"), ("esc", "back")) if rv["shown"] else keys_runs(("enter", "show the answer"), ("esc", "back"))
 
     def scroll_aside(self, k):
@@ -2463,6 +2473,9 @@ class App:
             return
         rv = self.rv
         if self.screen != "review" or not rv["cards"] or rv["i"] >= len(rv["cards"]):
+            if self.back == "start" and k == "enter":
+                self.leave_aside()
+                self.open_lesson(self.course.next_lesson())
             return
         if not rv["shown"]:
             if k == "enter":
