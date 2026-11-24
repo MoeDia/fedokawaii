@@ -3199,15 +3199,13 @@ The rest of the shell's words you will meet bit by bit; each is explained in ch.
 ## 11.3 The prompt
 
 You met the **prompt** at the console (§4.3): the text the shell prints when it is
-ready for your next command. In a terminal on the desktop it is two lines joined by a small
-bevelled gold corner: where you are on the first, the `$` and what you type on the second.
+ready for your next command. In a terminal on the desktop it is one line, on the terminal's
+own ground and nothing above it: where you are, then the `$` and what you type.
 
-Three prompts, and what each says (the corner, drawn in gold on screen, is `┏ ┗` here). **In
-your home**, in a new terminal:
+Three prompts, and what each says. **In your home**, in a new terminal:
 
 ```text
-┏ ~
-┗ $ 
+~ $ 
 ```
 
 `~` is the folder you are in; `$` is where you type. As root (after `sudo -i`) the `$`
@@ -3218,53 +3216,45 @@ spiral's smallest tiles), where every row is needed for what you type.
 **After a command that failed**, in `~/dojo/practice`:
 
 ```text
-┏ dojo/practice  1
-┗ $ 
+practice 1 $ 
 ```
 
-The exit status, `1`, stands in the accent beside the folder: the last command failed. After
-one that succeeded the number is gone. Pressing Enter on an empty line runs nothing, so it
-changes nothing.
+The exit status, `1`, stands in the accent's words ink beside the folder: the last command
+failed. After one that succeeded the number is gone. Pressing Enter on an empty line runs
+nothing, so it changes nothing.
 
-**In a git repository with changes**, after a command that took 4.2 seconds and succeeded:
+**In a git repository with changes**:
 
 ```text
-┏ dojo/site  on main +2 ~1  4.2s
-┗ $ 
+site main* $ 
 ```
 
-You are in `site`, inside `dojo`; on the branch `main`, with two changes staged (`+2`) and
-one changed but not staged (`~1`; `?1` would be a new file git does not track yet — git is
-ch. 41); the command took 4.2 s.
+You are in `site`, on the branch `main`; the `*` says something is changed, staged or not
+yet tracked (git is ch. 41; `git status` says which).
 
 <!-- fig:terminal | A real terminal: the prompt per command — an ordinary command, one that failed with its code, and one in a git repository with changes — fetch, and ls. -->
 
 | Part | Shows |
 |---|---|
-| the corner | joins the two lines of one prompt: gold, lit on its outer edge, shaded on its inner one |
-| folder | the one you are in, after the one above it (`dojo/site`; at home `~`, at the root `/`) — the whole path is the window's title, on the bar |
-| git | `on` and the branch, then the counts: `+` staged, `~` changed, `?` untracked — one `git status` call, parsed in bash |
-| the outcome | the exit code in the accent when it failed; the time it took when that was 3 s or more (`4.2s`, `1m05s`) |
-| jobs | `jobs 1` while a program waits in the background (§26.3) |
-| `$` / `#` | where you type: `$` for you, `#` for root, a pixel sign drawn twice its size in the accent |
+| folder | the one you are in, by its own name (`~` at home, `/` at the root) — the whole path is the window's title, on the bar |
+| branch | in a repository, after the folder in a fainter ink, with `*` while anything is changed, staged or untracked — one `git status` call, parsed in bash |
+| the outcome | the exit code in the vermilion's words ink when the command failed, nothing when it succeeded |
+| `$` / `#` | where you type: `$` for you, `#` for root, the desktop's own pixel sign, one cell tall as a capital, in the accent |
 
-The folder is in the terminal's own ink; `on`, the counts and the time in a muted one; the
-branch and a failure's code in a soft vermilion (a deep lacquer brown in the light theme); all
-follow the theme. The corner is a small picture the terminal draws (a sixel image), the `$` the
-desktop's own pixel sign, two cells wide, so it carries a space of its own after it and
-nothing touches it. Outside a git repository the prompt runs entirely inside bash — it starts
+The folder is in the muted ink, the branch in a fainter one, the `$` in the accent; all
+follow the theme. Outside a git repository the prompt runs entirely inside bash — it starts
 no process to draw itself.
 
 ### At every width
 
 A terminal is as wide as the place the tiling gives it, and that changes whenever a window
-opens or closes beside it (§7.1). The first line stays one line and ends a column short of the
-edge; when it would not, it gives up, in this order and only as far as it must: the time the
-command took, the jobs, the counts, the branch, the folder above, and at last the folder's own
-end. The `$` and the code — how the last command went — are never given up. Once its command
-runs, an entry keeps its two lines as they were, so the history above reads as a column of them. Lines already
-printed are the terminal's: when a window narrows, foot re-wraps what is above the prompt to
-the new width, and joins it again when the window widens.
+opens or closes beside it (§7.1). The prompt takes a third of the width at most; when it
+would take more, it gives up, in this order and only as far as it must: the branch, and then
+the end of the folder's name. The `$` and the code — how the last
+command went — are never given up. Once its command runs, an entry keeps its line as it was,
+so the history above reads as a column of them. Lines already printed are the terminal's:
+when a window narrows, foot re-wraps what is above the prompt to the new width, and joins it
+again when the window widens.
 
 A command that ran **10 seconds or more** also sends a notice — *done in 1m05s* or *failed (1)
 after 12.0s*, with the folder — which foot shows only while you are in another window: start a

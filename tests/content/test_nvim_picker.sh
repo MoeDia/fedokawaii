@@ -12,7 +12,10 @@ fi
 case_ "Space Space and Space / filter what is typed: no completion menu over the prompt, fewer items than files"
 W=$TMP/nvh; mkdir -p "$W/.config" "$W/.local/state" "$W/.cache" "$W/.local/share" "$W/proj"
 cp -r "$NV" "$W/.config/nvim"; ln -s "$PL" "$W/.local/share/nvim"
+# his plugin folder is linked in: the copy of the config must never install into it
+sed -i "s/install = { colorscheme/install = { missing = false, colorscheme/" "$W/.config/nvim/lua/config/lazy.lua"
 for i in $(seq 1 30); do echo "gsettings $i" >"$W/proj/kawa-$i.txt"; echo "other $i" >"$W/proj/zz-$i.txt"; done
+( cd "$W/proj" && git init -q && git add . && git -c user.name=t -c user.email=t@t commit -qm t ) >/dev/null 2>&1
 sock=$W/nv.sock
 ( cd "$W/proj" && HOME=$W XDG_CONFIG_HOME=$W/.config XDG_DATA_HOME=$W/.local/share XDG_STATE_HOME=$W/.local/state \
   XDG_CACHE_HOME=$W/.cache "$REAL_NVIM" --headless --listen "$sock" >/dev/null 2>&1 & echo $! >"$W/pid" )
@@ -34,5 +37,29 @@ snd ':lua Snacks.picker.grep()<CR>'; sleep 1.5
 for c in g s e t t; do snd "$c"; sleep 0.5; done; sleep 3
 eq "$(ex 'luaeval("(function() local p=Snacks.picker.get()[1] return p.input.filter.search end)()")')" gsett "grep: the letters typed one by one keep their order"
 eq "$(ex "$shown")" 30 "grep: gsett typed by hand is on 30 lines"
+# the small input box (Space e then a: a new file; r: rename), keys typed one by one, ONE Enter
+snd '<Esc><Esc>:cd '"$W/proj"'<CR>'; sleep 0.5
+snd ' e'; sleep 2.5
+snd 'a'; sleep 1.5
+eq "$(ex 'luaeval("vim.bo.filetype")')" snacks_input "new file: the input box opened"
+for c in k a w a; do snd "$c"; sleep 0.4; done
+eq "$(ex 'pumvisible()')" 0 "new file: a menu is open over the box"
+snd '<CR>'; sleep 1.5
+eq "$([[ -e $W/proj/kawa ]] && echo yes || echo no)" yes "new file: one Enter made the file"
+snd '<Esc><Esc>'; sleep 0.5
+# every vim.ui.input (the tree's rename, Space c r): one Enter returns what was typed
+snd ':lua vim.ui.input({prompt="name"}, function(v) vim.g.got = v end)<CR>'; sleep 1.5
+for c in k a w a; do snd "$c"; sleep 0.4; done
+snd '<CR>'; sleep 1
+eq "$(ex 'get(g:, "got", "none")')" kawa "vim.ui.input: one Enter returns the typed name"
+# the Space sweep: every key that opens a picker opens a prompt whose completion is off
+snd '<Esc><Esc>:e kawa-1.txt<CR>ihello<Esc>:w<CR>'; sleep 1   # something to undo, a recent file
+# (Space f r reads the old-files list, empty in a fresh session; Space f d lists the language server's problems: nothing opens without one running here)
+for k in ' ,' ' fh' ' fk' ' gs' ' gl' ' gb' ' fu' ' /' '  '; do
+  snd '<Esc><Esc>'; sleep 0.4; snd "$k"; sleep 1.8
+  eq "$(ex 'luaeval("vim.bo.filetype")')" snacks_picker_input
+  eq "$(ex 'luaeval("vim.o.autocomplete and 1 or 0")')" 0 "Space${k}: its prompt has no completion"
+done
+snd '<Esc><Esc>'; sleep 0.4
 kill "$(cat "$W/pid")" 2>/dev/null
 done_
