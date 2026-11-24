@@ -92,7 +92,7 @@ def shot(theme, name):
 def cut(theme, name, under, pad=12):
     """the part of NAME that differs from UNDER (the window that opened), PAD pixels around it"""
     a, b = shot(theme, name), shot(theme, under)
-    d = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v else 0)
+    d = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 8 else 0)    # (the panels' ground is one level off the plain screen's)
     d = d.crop((12, 44, d.width - 12, d.height - 12))    # (the bar's clock ticks; the frame under it greys)
     # the window: the rows and columns with a long run of change (a cursor's blink is a few pixels)
     w, h = d.size
@@ -229,8 +229,8 @@ for n in names:
         im = pair(*(shot(t, "lock2").resize((960, 540), Image.BOX) for t in ("dark", "light")), shot("dark", "lock2").getpixel((0, 1079)))
     elif n == "launcher":
         im = pair(cut("dark", n, "full"), cut("light", n, "full"), ground("dark"))
-    elif n == "system":    # the status on the dark, the update tab (the next Fedora) on the light
-        im = pair(cut("dark", n, "full"), cut("light", "system-1", "full"), ground("dark"))
+    elif n == "system":    # Super+U's short menu, dark beside light
+        im = pair(cut("dark", n, "full"), cut("light", n, "full"), ground("dark"))
     elif n in ("clipboard", "notes"):
         im = pair(cut("dark", n, "base"), cut("light", n, "base"), shot("dark", "base").getpixel((960, 1000)))
     elif n == "books":

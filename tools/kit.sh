@@ -31,8 +31,7 @@
 #     --wall     FILE, a picture of the screen's size, in place of the flat ground
 #     --tree     DIR (tools/kit-tree.sh makes it) the tree with nothing applied: DIR/home in place
 #                of the installed home, DIR/bin's dwl, mako, foot and yazi, the repository's fonts
-#     SCENE      bar · notice · launcher · term · quick (Super+X) · system (Super+U; system:N its
-#                tab N after the first, shot as system-N.png) · tui (--tui) · play (--play) · full (default: bar notice term full)
+#     SCENE      bar · notice · launcher · term · quick (Super+X) · system (Super+U, the short menu) · tui (--tui) · play (--play) · full (default: bar notice term full)
 # Shots → OUT (default /dev/shm/r27/kit/THEME)/SCENE.png. Exit 0 · 1 a scene failed · 2 misuse.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
@@ -209,9 +208,6 @@ for f in "${fonts[@]}"; do
     || { echo "kit: --font $f: ${f%%=*} is still drawn with $(kit_fc fc-match -f '%{family}' "${f%%=*}")" >&2; exit 2; }
 done
 
-# Super+U's window: kawa-system in a floating foot window (kawa-warm no longer holds it: S191)
-sys_size=88x15
-
 # inside the headless dwl: the kit's environment, then each scene and its shot
 cat >"$K/inside.sh" <<EOF
 export HOME=$h XDG_CONFIG_HOME=$h/.config XDG_CACHE_HOME=$h/.cache XDG_STATE_HOME=$h/.local/state
@@ -256,12 +252,8 @@ for s in ${scenes[*]}; do
     play)     # --play's FILE, in kit-play.sh's words
       export KIT_OUT="$out"; : >"$out/play.log"
       ( . "$here/kit-play.sh"; . "$play" ) || fail=1 ;;
-    system|system:[0-9])   # Super+U: its foot window as kawa-warm sizes it (app-id float: dwl puts
-      # no warm window away); system:N — Tab pressed N times first (the Nth tab after the first)
-      footclient -a float -T system -W $sys_size -- kawa-system >/dev/null 2>&1 &
-      sleep 3; n=\${s#system}; n=\${n#:}
-      for ((i = 0; i < \${n:-0}; i++)); do wtype -k Tab; sleep 0.4; done
-      grim "$out/\${s/:/-}.png"; wtype -k Escape; sleep 0.5 ;;
+    system)   # Super+U: kawa-system, the short menu (a kawa-menu of its own, like the launcher)
+      kawa-system >/dev/null 2>&1 & sleep 1.5; grim "$out/system.png"; wtype -k Escape; sleep 0.5 ;;
     full) grim "$out/full.png" ;;
     *) echo "kit: no scene \$s" >&2; fail=1 ;;
   esac || fail=1
