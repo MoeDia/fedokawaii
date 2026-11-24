@@ -403,7 +403,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 |---|---|---|---|
 | rest | §4 | §7 | §8 |
 | hover (the pointer) | the cursor goes to the row under it — one light, never two | the same (a mouse click acts as Enter) | the tile lit: icon and words `accent_text`, the vermilion made for words (S115.7: no teal for an active state); a vermilion tile's fill `accent_hi` |
-| cursor (the keyboard) | the row bare (no band); yubi, a 6 × 9 px pointer (rim `yubi_rim`, body `select_edge`, lit edge `accent_hi`) 11 px left of the row, bobbing 0 1 2 1 px right, 150 ms a pose (only its 11 px of gutter drawn again); its name and picture `text_on_select`, every other ink its own; a menu opens with it on its first choice, Enter acts at once | the same (fzf: bg+ 24, fg+ 25, the pointer a 2 px glyph in 16) | — |
+| cursor (the keyboard) | the row bare (no band); yubi, a 6 × 9 px pointer (rim `yubi_rim`, body `select_edge`, lit edge `accent_hi`) 11 px left of the row, bobbing 0 1 2 1 px right, 150 ms a pose (only its 11 px of gutter drawn again); its name and picture `text_on_select`, every other ink its own; the power menu opens with it on its first choice, where Enter acts at once; quick settings and the panels open without it: the first arrow, Tab or Enter puts it on the first item | the same (fzf: bg+ 24, fg+ 25, the pointer a 2 px glyph in 16) | — |
 | chosen | the vermilion dot (§4) | `●` in `accent_text`, in the value column | — |
 | on · off | §4's seal, inked or blank; a row's icon `strong` on, `muted` off | the words `strong` "on" · `faint` "off" | — |
 | absent | `faint`, and the word says why ("none", "no DDC/CI") | the same | the tile is not there |

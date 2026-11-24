@@ -11,7 +11,7 @@ You lock the screen, then come back in:
 
 ```keys
 Super+Escape     the lock screen covers the desktop
-your password    one mark appears for each character
+your password    one square appears for each character
 Enter            the lock lets go
 ```
 ```output
@@ -28,18 +28,18 @@ the screen that hides your desktop until your password is typed
 After a login, the desktop appears a few seconds later. It holds the bar, the wallpaper and your windows. There is no taskbar, no tray, and no title bar on a window. Everything is reached by a key or from the bar.
 
 ```term bar
-the strip across the top: the desks on the left, the clock in the middle, the state on the right
+the window across the top: the desks on the left, the clock in the middle, an arrow on the right
 ```
 ```term desk
-a screen of its own for one task; the bar shows each as a numeral: 一, 二, 三 and on
+a screen of its own for one task; the bar shows each as a small box
 ```
 
 ## exercise
 Warm-up: Press [[Super+Escape]]. The lock screen covers everything. Look at it, but not for long. A lock you asked for puts the computer to sleep after a minute and a half.
 
-Real: Type your password slowly. Watch a mark appear for each character. Only the newest seven show. When the last character is in, press the key that finishes it. If the password was wrong, the marks scatter and the line empties. Then you simply type it again.
+Real: Type your password slowly. Watch a square appear for each character, the newest in vermilion. Past fourteen, the row stops growing. When the last character is in, press the key that finishes it. If the password was wrong, the box shakes and the squares are gone. Then you simply type it again.
 
-Stretch: Back on the desktop, touch nothing yet. Find three things on the bar with your eyes only. The desk numbers are at the left, the clock in the middle, small icons at the right. One desk number looks different from the others. Guess why, and say your guess aloud.
+Stretch: Back on the desktop, touch nothing yet. Find three things on the bar with your eyes only. The desks' boxes are at the left, the clock in the middle, an arrow at the right. One box looks different from the others. Guess why, and say your guess aloud.
 
 ```hint
 The key that finishes a line is the same everywhere: in a form, in a chat, here.
@@ -76,7 +76,7 @@ the administrator account, allowed to do anything on the system
 
 Peek at the file. Its first ten marks are its permissions. All dashes: no ordinary account may open it, only root.
 
-And the desk number that looked different? It is the desk you are on: it wears a vermilion seal.
+And the box that looked different? It is the desk you are on: it is filled with vermilion.
 
 ```peek
 ls -l /etc/shadow

@@ -10,25 +10,28 @@ software: fedokawaii r28
 ## remember
 ```quiz
 q: What appears for each character you type on the lock?
-a: a heart
+a: a square
 ```
 
 ## example
-One menu holds every way to leave the desktop.
+One menu holds four ways to leave the desktop, and a chord the fifth.
 
 ```keys
 Super+Shift+E    the power menu opens
-Up, Down         move between the five choices
-Enter            do the choice under the cursor
+Up, Down         move between the four choices
+Enter            do the choice under the cursor: lock, to begin with
 Esc              close the menu, nothing happens
 ```
 ```output
-power                    up 03h 07m
-lock  sleep  log out  restart  shut down
+lock
+sleep
+
+restart
+shut down
 ```
 
 ## idea
-Lock and sleep keep your programs. The other three close every program at once, without asking to save.
+Lock and sleep keep your programs. Restart and shut down close every program at once, without asking to save. So does log out, which has no row: [[Super+Ctrl+Shift+Q]], and you are at the login screen.
 
 ```term session
 everything running since you logged in, the desktop and your programs
@@ -37,17 +40,17 @@ everything running since you logged in, the desktop and your programs
 end the session and return to the login screen
 ```
 
-Restart and shut down ask for a second press, so one slip never turns the machine off.
+Restart and shut down ask for a second press, in their own row (again to restart), so one slip never turns the machine off. Log out does not ask.
 
 ## exercise
-Warm-up: Predict first. Which of the five choices keep your open windows?
+Warm-up: Predict first. Which of the five ways keep your open windows?
 
-Real: Press [[Super+Shift+E]]. Read the time after the word power. Press [[Down]] to move the cursor, then press [[Esc]]. Nothing was done.
+Real: Press [[Super+Shift+E]]. The cursor is on lock. Press [[Down]] to move it to sleep, then press [[Esc]]. Nothing was done.
 
-Stretch: Your editor has unsaved work. Name the two choices that are safe and the three that lose it.
+Stretch: Your editor has unsaved work. Name the two ways that are safe and the three that lose it.
 
 ```hint
-Count the choices that do not end the session.
+Count the ways that do not end the session.
 ```
 ```hint
 Warm-up and Stretch: lock and sleep keep everything. Log out, restart and shut down close it.
@@ -80,11 +83,12 @@ uptime -p
 ## mistakes
 - Choosing restart with unsaved work: it closes everything.
 - Holding the power button to shut down: it cuts power like a plug.
+- Pressing the log out chord with work open: nothing asks first.
 - Pressing Enter once on restart and expecting it to happen: it asks twice.
 
 ## quiz
 ```quiz
-q: Which choices keep your windows?
+q: Which rows keep your windows?
 a: lock and sleep
 q: How many presses does shut down need?
 a: two

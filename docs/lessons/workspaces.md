@@ -17,7 +17,7 @@ a: Super+Shift+Return
 A terminal on desk 2, your files on desk 3, then back and forth:
 
 ```keys
-Super+2        desk 2: empty; in the bar, 二 is stamped with the vermilion seal
+Super+2        desk 2: empty; in the bar, the second box fills with vermilion
 Super+Return   a terminal fills desk 2
 Super+3        desk 3: empty again; the terminal waits on 2, untouched
 Super+E        your files fill desk 3
@@ -25,7 +25,7 @@ Super+Tab      back to desk 2
 Super+Tab      and to desk 3 again
 ```
 ```output
-two desks, one window each; in the bar 二 is in ink, and 三 is under the seal
+two desks, one window each; in the bar the second box holds a dot, the third is filled
 ```
 
 ## idea
@@ -33,7 +33,7 @@ One screen fills up fast. So you have three desks, and the screen shows one at a
 
 [[Super+1]] to [[Super+3]] go to a desk. [[Super+Shift+1]] to [[Super+Shift+3]] send the focused window to a desk, and you stay where you are. [[Super+Tab]] goes back to the desk you were on before. Press it again to return.
 
-The bar keeps count: 一, 二 and 三, always there. A faint numeral is an empty desk. A numeral in ink holds windows. The vermilion seal marks the desk you are on.
+The bar keeps count: three boxes, always there. A box with nothing in it is an empty desk. A box with a dot holds windows. The box filled with vermilion is the desk you are on.
 
 ```term send
 move the focused window to another desk without going there yourself
@@ -42,9 +42,9 @@ move the focused window to another desk without going there yourself
 Give each kind of work the same desk every day: 1 the browser, 2 terminals, 3 files. Your hands soon know the way.
 
 ## exercise
-Warm-up: Press [[Super+2]], then [[Super+Return]]. Press [[Super+3]], then [[Super+E]]. Look at the bar after each press: which numeral has the seal now?
+Warm-up: Press [[Super+2]], then [[Super+Return]]. Press [[Super+3]], then [[Super+E]]. Look at the bar after each press: which box is filled now?
 
-Real: Press [[Super+Tab]] twice, slowly, and watch the seal hop between 二 and 三. Stay on desk 3. Press [[Super+Shift+2]]: the files window leaves, and desk 3 is empty. Press [[Super+2]] to find it beside the terminal, in the spiral.
+Real: Press [[Super+Tab]] twice, slowly, and watch the filled box hop between the second and the third. Stay on desk 3. Press [[Super+Shift+2]]: the files window leaves, and desk 3 is empty. Press [[Super+2]] to find it beside the terminal, in the spiral.
 
 Stretch: Predict first. You are on desk 2 with two windows. You press [[Super+Shift+1]], then [[Super+Tab]]. Write down where you are and what you see. Then try it. Close the windows with [[Super+Q]] when you are done.
 
@@ -81,20 +81,20 @@ grep -n 'TAGCOUNT (' ~/.local/src/dwl/config.h
 
 ## mistakes
 - Pressing [[Super+Shift+2]] and expecting to follow the window: you stay; press [[Super+2]] to go after it.
-- A window seems gone: look at the bar for a numeral in ink, and visit that desk.
+- A window seems gone: look at the bar for a box with a dot, and visit that desk.
 
 ## quiz
 ```quiz
 q: Which chord goes to desk 1?
 a: Super+1
-q: What does a faint numeral in the bar mean?
+q: What does a box with nothing in it mean?
 a: the desk is empty
 q: Which chord returns to the desk you were on before?
 a: Super+Tab
 ```
 
 ## next
-Next: the bar itself, tile by tile, and what each one tells you.
+Next: the bar itself, part by part, and what each one tells you.
 
 ## checked
 - The fedokawaii Guide, r28: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

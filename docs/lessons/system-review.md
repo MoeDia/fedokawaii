@@ -36,7 +36,7 @@ using old ideas again so they stay, instead of learning a new one
 Each earlier idea comes back as a question below. If one is slow, open its lesson again.
 
 ## exercise
-Warm-up: Predict first. Name the key for the power menu and the two choices that keep your windows.
+Warm-up: Predict first. Name the key for the power menu and its two rows that keep your windows.
 
 Real: Press [[Super+Return]], type kawa-theme get and press [[Enter]]. Press [[Super+Shift+W]]. Type pwd and press [[Enter]]. Press [[Super+U]], choose snapshots, press [[Enter]] to look, then [[Esc]].
 

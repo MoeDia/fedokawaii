@@ -9,7 +9,7 @@ software: fedokawaii r28
 ---
 ## remember
 ```quiz
-q: Which two choices of the power menu keep your windows?
+q: Which two rows of the power menu keep your windows?
 a: lock and sleep
 ```
 

@@ -9,8 +9,8 @@ software: fedokawaii r28
 ---
 ## remember
 ```quiz
-q: Which tile near the right end of the bar opens quick settings?
-a: the skull
+q: Which part at the right end of the bar opens quick settings?
+a: the arrow
 ```
 
 ## example
@@ -26,20 +26,20 @@ Super+Escape            lock screen (then sleep after 90 s)
 ```
 
 ## idea
-Every menu here is drawn by the same program. Learn one and you know them all. Most are a panel of rows, each part under a kanji seal and a name.
+Every menu here is drawn by the same program. Learn one and you know them all. Each is a short column of rows, with a little space between its groups.
 
 ```term menu
 a panel of rows to choose from; arrows or the mouse pick, Enter does it
 ```
 
-No cursor shows at first. The first arrow, [[Tab]] or [[Enter]] puts it on the first row. After that, [[Enter]] does the row the cursor is on. [[Esc]] closes the menu, as does a click outside it, or its own key again.
+In most, no cursor shows at first. The first arrow, [[Tab]] or [[Enter]] puts it on the first row. After that, [[Enter]] does the row the cursor is on. The power menu opens with its cursor on lock, so there [[Enter]] acts at once. [[Esc]] closes any menu, as does a click outside it, or its own key again.
 
-Three menus are worth knowing by heart. [[Super+X]] is quick settings: sliders and switches. A click on a switch flips it, and the panel stays open. [[Super+Shift+E]] is the power menu, five seals in a row: lock, sleep, log out, restart, shut down. [[Super+/]] is help: every key, and what you type narrows the list.
+Three menus are worth knowing by heart. [[Super+X]] is quick settings: sliders and switches. A click on a switch flips it, and the panel stays open. [[Super+Shift+E]] is the power menu, four rows in two groups: lock and sleep, then restart and shut down. [[Super+/]] is help: every key, and what you type narrows the list.
 
 ## exercise
 Warm-up: Press [[Super+X]]. Press [[Esc]]. Press [[Super+X]] again, then [[Super+X]] once more. Both ways close it.
 
-Real: Press [[Super+Shift+E]]. Read its bottom line: how long the computer has been up, such as up 03h 07m. Press [[Right]] once: the cursor lands on lock. Do not press [[Enter]]. Press [[Esc]].
+Real: Press [[Super+Shift+E]]. The cursor is on lock already. Press [[Down]] three times and watch it stop on shut down. Do not press [[Enter]]. Press [[Esc]].
 
 Stretch: Predict first. Open your files with [[Super+E]], then press [[Super+/]]. Which part of the list comes first? Try it, then type scr and read what is left. Press [[Esc]].
 
@@ -75,8 +75,8 @@ grep -nE 'kawa-(quick|power|help)"' ~/.local/src/dwl/config.h
 ```
 
 ## mistakes
-- Pressing [[Enter]] twice in the power menu: the first puts the cursor on lock, the second locks.
-- Choosing log out with work open: every program ends at once, without asking to save.
+- Pressing [[Enter]] in the power menu just to look: it opens on lock, so the screen locks.
+- Choosing restart with work open: every program ends at once, without asking to save.
 
 ## quiz
 ```quiz
@@ -85,7 +85,7 @@ a: Super+Shift+E
 q: Which key closes any menu?
 a: Esc
 q: How many choices does the power menu offer?
-a: five
+a: four
 ```
 
 ## next

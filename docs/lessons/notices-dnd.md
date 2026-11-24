@@ -37,7 +37,7 @@ Each notice carries an urgency. An ordinary one stays 5 seconds, a low one 3. A 
 
 A left click closes one notice. A right click closes every notice on screen, and so does [[Super+Shift+N]].
 
-Do not disturb holds notices back. Turn it on in quick settings: [[Super+X]], then click do not disturb, or press d. Its bell gets a stroke through it, and so does a small bell in the bar while it is on. Two kinds still show, because you would want them: critical notices, and the level display of the volume and brightness keys.
+Do not disturb holds notices back. Turn it on in quick settings: [[Super+X]], then click quiet, or press d. Its switch is on, and a bell stands in the bar until you turn it off. Two kinds still show, because you would want them: critical notices, and the level display of the volume and brightness keys.
 
 ```term do not disturb
 a mode that keeps notices off the screen; only critical ones get through
@@ -48,7 +48,7 @@ While a screen is shared in a call, the same rule holds by itself, and a small s
 ## exercise
 Warm-up: Press [[Super+Return]]. Type notify-send Hello one and press [[Enter]]. Count the seconds until the card fades.
 
-Real: Type notify-send -u critical Hello two and press [[Enter]]. Wait ten seconds: it stays. Left-click it to close it. Press [[Super+X]] and click do not disturb: look for the struck-out bell in the bar. Press [[Esc]]. Send the first notice again: nothing shows. Send the critical one again: it shows. Close it, then turn do not disturb off the same way.
+Real: Type notify-send -u critical Hello two and press [[Enter]]. Wait ten seconds: it stays. Left-click it to close it. Press [[Super+X]] and click quiet: look for the bell in the bar. Press [[Esc]]. Send the first notice again: nothing shows. Send the critical one again: it shows. Close it, then turn do not disturb off the same way.
 
 Stretch: Predict first. Do not disturb is on, and you press a volume key. Does the level display show? Try it, then turn do not disturb off.
 
@@ -85,7 +85,7 @@ makoctl mode
 
 ## mistakes
 - Waiting for a critical notice to fade: it never does; click it.
-- Missing a notice while do not disturb is on: look for the struck-out bell in the bar.
+- Missing a notice while do not disturb is on: look for the bell in the bar.
 
 ## quiz
 ```quiz
