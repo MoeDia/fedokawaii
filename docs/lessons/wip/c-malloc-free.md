@@ -75,22 +75,22 @@ resizes a heap block, moving and copying it when it must; on failure the old blo
 Every block gets exactly one `free`, after its last use. `free(nullptr)` does nothing, so a pointer set to `nullptr` and never filled is safe to free. Doubling the room, not adding one, keeps the copies rare: five scores cost two reallocs, a thousand cost nine.
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim grow.c and press [[Enter]]. Type the example by hand, build it with -o grow, and run it with dojo run ./grow. Then start room at 1: predict the lines before you run it.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim grow.c and [[Enter]]. Type the example by hand. Build it: your gcc line, with -o grow grow.c at its end. Type dojo run ./grow and press [[Enter]]. Then start room at 1: predict the lines before you run it.
 
-Real: Write join.c with `char *join(const char *first, const char *last)` that gives a new string on the heap: first, a space, last. `const` says join only reads through those pointers. Measure both with strlen, malloc exactly what is needed (do not forget the byte for '\0'), and copy with memcpy, all from `<string.h>`. In main, join "Mohamed" and "Eldoush", print it and its length, then free it. Print exactly:
+Real: Write a new file, join.c, with `char *join(const char *first, const char *last)`. It gives a new string on the heap: first, a space, last. `const` says join only reads through those pointers. Measure both with strlen, malloc exactly what is needed (do not forget the byte for '\0'), and copy with memcpy, all from `<string.h>`. In main, join "Mohamed" and "Eldoush", print it and its length, then free it. Build it as join. Print exactly:
 
 ```text
 Mohamed Eldoush
 length 15
 ```
 
-Stretch: C23 added `strdup` to `<string.h>`: it mallocs a copy of a string. Use it to copy the joined name, change the copy's first letter to 'm', and print both. Count the frees your program now needs.
+Stretch: C23 added `strdup` to `<string.h>`: it mallocs a copy of a string. Type cp join.c twin.c and press [[Enter]]. In twin.c, use strdup to copy the joined name, change the copy's first letter to 'm', and print both. How many frees does it need? Build it with -o twin twin.c and run it.
 
 ```hint
 Two lengths a and b: the new string needs a + 1 + b + 1 bytes. memcpy(name, first, a); then name[a] = ' '; then memcpy(name + a + 1, last, b); then name[a + 1 + b] = '\0';
 ```
 ```hint
-The warm-up from 1: room for 2, room for 4, room for 8, then 5 scores, last 1230. In the stretch, strdup's copy is its own block: two mallocs, two frees.
+The warm-up from 1: room for 2, room for 4, room for 8, then 5 scores, last 1230. In the stretch: char *copy = strdup(name); its nullptr check, then copy[0] = 'm'; The copy is its own block: two mallocs, two frees.
 ```
 
 ## check
@@ -140,7 +140,11 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-malloc is a function in the C library, glibc, not the kernel. It asks the kernel for memory in big pieces and cuts them into your blocks. Small blocks come from the heap you saw on day 102. A big block, 128 KiB or more at first, gets its own pages straight from the kernel with mmap, and free gives them straight back.
+malloc is a function in the C library, glibc, not the kernel. It asks the kernel for memory in big pieces and cuts them into your blocks. Small blocks come from the heap you saw on day 102. A big block, about 128 KB or more at first, gets its own memory pages straight from the kernel, and free gives them straight back.
+
+```term memory page
+the piece the kernel hands RAM out in: 4096 bytes on x86-64
+```
 
 Next to each block malloc keeps a few bytes of its own: how big the block is, for free. malloc also rounds up: ask for 20 and you get 24. Writing a few bytes past that lands on the next block's record, and the program breaks later, somewhere else. Day 104 catches that.
 
@@ -177,10 +181,8 @@ a: nothing
 Next: memory bugs. Writing past the end, using freed memory, freeing twice, forgetting to free, and the tools that catch each one.
 
 ## checked
-- cppreference, malloc, 2026-11: https://en.cppreference.com/w/c/memory/malloc
-- cppreference, calloc, 2026-11: https://en.cppreference.com/w/c/memory/calloc
-- cppreference, realloc, 2026-11: https://en.cppreference.com/w/c/memory/realloc
-- cppreference, strdup (C23), 2026-11: https://en.cppreference.com/w/c/string/byte/strdup
-- Linux man-pages, mallopt(3), M_MMAP_THRESHOLD 128*1024, 2026-11: https://man7.org/linux/man-pages/man3/mallopt.3.html
-- Jens Gustedt, Modern C (C23 edition), 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, manual memory allocation, 2025: https://beej.us/guide/bgc/html/split/manual-memory-allocation.html
+- C23 working draft N3220 (7.24.3 malloc, calloc, realloc, free; 7.26.2.1 memcpy, 7.26.2.6 strdup), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GNU C Library manual, the GNU allocator (blocks, mmap for big ones), 2.44: https://sourceware.org/glibc/manual/latest/html_node/The-GNU-Allocator.html
+- Linux man-pages, mallopt(3), M_MMAP_THRESHOLD 128*1024, 6.19: https://man7.org/linux/man-pages/man3/mallopt.3.html
+- Linux man-pages, malloc_usable_size(3), rounding up, 6.19: https://man7.org/linux/man-pages/man3/malloc_usable_size.3.html
+- GCC manual, instrumentation options (-fsanitize=address), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html

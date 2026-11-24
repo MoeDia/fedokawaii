@@ -79,7 +79,7 @@ r: spawn footclient
 ```
 
 ## idea
-COLOR takes one number, 0x181715ff, and cuts it into four bytes: red, green, blue, alpha. `>> 16` moves green's byte to the bottom; `& 0xFF` keeps only that byte. Each byte divided by 255.0f is a float from 0 to 1, as wlroots wants: 0x18 is 24, and 24 / 255 is 0.094.
+`COLOR` takes one number, 0x181715ff, and cuts it into four bytes: red, green, blue and alpha, how solid it is. `>> 16` moves green's byte to the bottom; `& 0xFF` keeps only that byte. Each byte divided by 255.0f is a float from 0 to 1, as wlroots wants: 0x18 is 24, and 24 / 255 is 0.094.
 
 ```term macro
 a name #define gives to a piece of code; the preprocessor pastes the code wherever the name is used
@@ -97,25 +97,32 @@ a type whose members share one place in memory; it holds one of them at a time
 a value given by its member's name, as {.ui = 2}, in any order; the rest start at zero
 ```
 
-`void (*func)(const Arg *arg)` is a function pointer: an address of code to call. The keys table maps a key to a function and its argument, so dwl needs no switch over every key. dwl.c's keypress loop is the example's for loop.
+`void (*func)(const Arg *arg)` is a function pointer: an address of code to call. The keys table maps a key to a function and its argument, so dwl needs no switch over every key. dwl.c's keybinding() walks that table with a for loop.
 
 ```term function pointer
 a variable that holds the address of a function; calling it runs that function
 ```
 
-dwl writes NULL where the example writes nullptr, C23's own null pointer. Day 106's make rule holds here too: dwl's Makefile lists config.h as a prerequisite, so changing a colour builds dwl again.
+dwl writes `NULL` where the example writes nullptr, C23's own null pointer. Day 106's make rule holds here too: dwl's Makefile lists config.h as a prerequisite, so changing a colour builds dwl again.
 
 ## exercise
-Warm-up: In ~/dojo, run dojo run git clone --depth 1 --branch v0.9 https://codeberg.org/dwl/dwl.git. That is dwl 0.9, the release your desktop's dwl is built from. cd dwl. config.mk is dwl's place for build settings. nvim config.mk and add the track's flags at its end.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo and press [[Enter]]. Type dojo run git clone --depth 1 --branch v0.9 https://codeberg.org/dwl/dwl.git and press [[Enter]]. Its long note about a detached HEAD is harmless. That is dwl 0.9, as your desktop's. Type cd dwl and press [[Enter]]. Open nvim config.mk, dwl's build settings, and add the track's flags at its end.
 
 ```text
 CFLAGS = -std=c23 -Werror -fsanitize=address,undefined -fno-sanitize-recover=all
 LDFLAGS = -fsanitize=address,undefined
 ```
 
-dwl's Makefile already adds -g -Wall -Wextra and a few of its own, like -Wdeclaration-after-statement. dwl declares variables at the top of a block; with -Werror, one declared later stops the build. Run dojo run make: it copies config.def.h to config.h, makes the protocol headers, and builds dwl, with no warning. dojo run ./dwl -v prints dwl v0.9-dirty: git describe sees the edit to config.mk.
+dwl's Makefile already adds -g, -Wall, -Wextra and a few more. Type dojo run make and press [[Enter]]. It copies config.def.h to config.h, makes the protocol headers and builds dwl. dojo run ./dwl -v prints dwl v0.9-dirty: git describe sees the edit to config.mk.
 
-Then nvim nest.sh and type it. It runs dwl inside the box on wlroots' headless backend: a 1280x720 screen in memory, no GPU, nothing on your own screen. grim saves the screen as shot.png and reads two pixels; then the script ends dwl.
+Then open nvim nest.sh and type it. It runs dwl inside the box on wlroots' headless backend: a 1280x720 screen in memory, nothing on your own screen. grim saves the screen as shot.png and reads two pixels.
+
+```term headless
+running with no real screen: the picture is drawn into memory alone
+```
+```term Wayland
+the language a program and dwl speak: windows, keys and the screen's pictures go through it
+```
 
 ```text
 #!/bin/sh
@@ -130,22 +137,23 @@ if [ "${1:-}" = inside ]; then
     kill "$PPID"
     exit
 fi
-export XDG_RUNTIME_DIR="$(mktemp -d)" WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1
+export XDG_RUNTIME_DIR="$(mktemp -d)"
+export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1
 unset WAYLAND_DISPLAY DISPLAY
 ./dwl -s 'exec sh nest.sh inside' > /dev/null
 cat corners.txt
 ```
 
-Run dojo run sh nest.sh. It prints y=0 #222222 and y=719 #222222: dwl's stock grey. Open shot.png in yazi.
+Type dojo run sh nest.sh and press [[Enter]]. It prints y=0 #222222 and y=719 #222222: dwl's stock grey. Open shot.png in yazi.
 
-Real: Make the copy wear your desktop's colours, from ~/repos/fedokawaii/src/dwl/config.h. In config.h, set rootcolor to 0x181715ff, your ink, and focuscolor to 0xeb5324ff, your vermilion. Set repeat_rate to 35 and repeat_delay to 300, as yours. Predict how many cc lines dojo run make prints. Then dojo run sh nest.sh prints exactly:
+Real: Make the copy wear your desktop's colours, `SUMI` and `SHU` in ~/.local/src/dwl/config.h. In the copy's config.h, set rootcolor to 0x181715ff, your ink, and focuscolor to 0xeb5324ff, your vermilion. Set repeat_rate to 35 and repeat_delay to 300, as yours. Predict how many cc lines dojo run make prints. Then dojo run sh nest.sh prints exactly:
 
 ```text
 y=0 #181715
 y=719 #181715
 ```
 
-Stretch: Where does dwl use rootcolor? Run dojo run grep -n rootcolor dwl.c. Which function makes the background, and what kind of thing is it?
+Stretch: Where does dwl use rootcolor? Type dojo run grep -n rootcolor dwl.c and press [[Enter]]. Which function makes the background, and what kind of thing is it?
 
 ```hint
 In config.h the line reads static const float rootcolor[] = COLOR(0x222222ff); change only the number. focuscolor is two lines below it; repeat_rate and repeat_delay are near the keyboard settings.
@@ -182,7 +190,8 @@ if [ "${1:-}" = inside ]; then
     kill "$PPID"
     exit
 fi
-export XDG_RUNTIME_DIR="$(mktemp -d)" WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1
+export XDG_RUNTIME_DIR="$(mktemp -d)"
+export WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1
 unset WAYLAND_DISPLAY DISPLAY
 ./dwl -s 'exec sh nest.sh inside' > /dev/null
 cat corners.txt
@@ -220,9 +229,9 @@ dojo run sh -c 'nm dwl | grep -w -e rootcolor -e keys -e termcmd'
 
 ## mistakes
 - Editing config.def.h and expecting a change: make copied it once; config.h is the one built.
-- A colour written with six digits, 0x181715: red becomes 0 and alpha 0x15, nearly see-through; COLOR wants all eight.
+- A colour written with six digits, 0x181715: red becomes 0 and alpha 0x15, nearly see-through; `COLOR` wants all eight.
 - A key line without its comma: the compiler points at the line after it.
-- Running dwl in the box without the headless backend: it cannot start a session for a real screen and stops: couldn't create backend.
+- Running ./dwl in the box without nest.sh: it stops with XDG_RUNTIME_DIR must be set, and the box has no real screen for it.
 
 ## quiz
 ```quiz
@@ -239,10 +248,10 @@ Next: a patch. Change dwl.c itself, save the change as a file, and see it on the
 
 ## checked
 - dwl 0.9 (98bea2c), README, config.def.h, config.mk, Makefile and dwl.c, v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9
-- wlroots environment variables (WLR_BACKENDS WLR_RENDERER WLR_HEADLESS_OUTPUTS), 0.20.0: https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/0.20.0/docs/env_vars.md
-- grim man page (-g, -t ppm), 1.5: https://gitlab.freedesktop.org/emersion/grim
-- cppreference, union, struct and union initialization, nullptr, function pointers, 2026-11: https://en.cppreference.com/w/c/language/union
-- GCC manual, C dialect options (-std=c23), instrumentation options (-fsanitize), 16.2: https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
-- GNU Binutils, nm symbol types, 2.46: https://sourceware.org/binutils/docs/binutils/nm.html
-- Jens Gustedt, Modern C, C23 edition, 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, 2025: https://beej.us/guide/bgc/
+- wlroots environment variables (WLR_BACKENDS WLR_RENDERER WLR_HEADLESS_OUTPUTS), 0.20.2: https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/0.20.2/docs/env_vars.md
+- grim man page (-g, -t ppm), 1.5: https://gitlab.freedesktop.org/emersion/grim/-/blob/v1.5.0/doc/grim.1.scd
+- C23 working draft N3220 (6.2.5 unions and function pointers, 6.10.5 macros, 6.5.8 shift, 6.5.11 bitwise AND), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GCC manual, C dialect options (-std=c23), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/C-Dialect-Options.html
+- GCC manual, instrumentation options (-fsanitize), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
+- GNU Binutils, nm symbol types, 2.47: https://sourceware.org/binutils/docs/binutils/nm.html
+- Our src/dwl/config.h (SUMI, SHU, repeat_rate, repeat_delay), 2026-11: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h

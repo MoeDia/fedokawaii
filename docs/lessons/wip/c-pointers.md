@@ -11,7 +11,7 @@ software: gcc 16.2
 ```quiz
 q: How many bytes does "dwl" take, the zero included?
 a: 4
-q: Which byte ends every C string?
+q: Which byte ends every C string, as C writes it?
 a: '\0'
 ```
 
@@ -65,7 +65,7 @@ Two signs do all the work. `&total` gives total's address. `*p` goes to the addr
 
 `add` is your own function, above main so main knows it; `void` means it returns nothing. C hands a function copies of its arguments. Given a plain int, `add` would change its own copy. Given `&total`, it changes yours. So a C function can hand back many results.
 
-An array handed to a function arrives as a pointer to its first value, so there `sizeof` measures the pointer, 8 bytes: day 98's warning. GCC warns about it, `-Wsizeof-array-argument`, on by default, and your -Werror stops the build. So a function that takes an array also takes its count.
+An array handed to a function arrives as a pointer to its first value, so there `sizeof` measures the pointer, 8 bytes: day 98's warning. gcc warns about it, `-Wsizeof-array-argument`, on by default, and your -Werror stops the build. So a function that takes an array also takes its count.
 
 A pointer set to `nullptr`, new in C23, points nowhere. Older code, dwl too, writes `NULL`. Going there is undefined behaviour; UBSan stops the program.
 
@@ -74,7 +74,7 @@ C23's pointer to nothing; never use *p on it
 ```
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim pointers.c and press [[Enter]]. Type the example by hand, build it with -o pointers, and run it with dojo run ./pointers. Then change `*p = 25;` to `*p = *p + 10;`: predict all three lines first.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim pointers.c and [[Enter]]. Type the example by hand. Build it: your gcc line, with -o pointers pointers.c at its end. Type dojo run ./pointers and press [[Enter]]. Then change `*p = 25;` to `*p = *p + 10;`: predict all three lines first.
 
 Real: Make pointers.c swap two ratings. Write `void swap(int *a, int *b)` that trades the two values, then call it from main on `int white = 1200, black = 1350;`. Print exactly:
 
@@ -83,13 +83,13 @@ before: white 1200, black 1350
 after: white 1350, black 1200
 ```
 
-Stretch: Add `int *lost = nullptr;` to main, then `printf("%d\n", *lost);`. Predict: does it build? What happens when it runs? Build with your gcc line and run. Take the two lines out again.
+Stretch: Add `int *lost = nullptr;` to main, then `printf("%d\n", *lost);`. Predict: does it build? What happens when it runs? Build with your gcc line and run. Take the two lines out again and build once more.
 
 ```hint
 Keep one value aside first: int kept = *a; *a = *b; *b = kept; Call it with the addresses: swap(&white, &black);
 ```
 ```hint
-It builds. UBSan stops the run: "runtime error: load of null pointer of type 'int'", with the line. Without sanitizers the kernel kills it: Segmentation fault.
+It builds. UBSan stops the run: "runtime error: load of null pointer of type 'int'", with the line. Without the sanitizers the kernel kills it, and dojo run says the monitored command dumped core. Build again without the two lines: the check runs ./pointers.
 ```
 
 ## check
@@ -127,7 +127,7 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-To the processor, a pointer is a plain number: 8 bytes, because addresses on x86-64 are 64 bits. Its type is a promise about what lives at that number, so `*p` knows to read 4 bytes as an int.
+To the CPU, a pointer is a plain number: 8 bytes, because addresses on x86-64 are 64 bits. Its type is a promise about what lives at that number, so `*p` knows to read 4 bytes as an int.
 
 ```picture
 <svg viewBox="0 0 440 72" role="img" aria-label="p is an 8-byte box holding total's address; an arrow leads from it to total, a 4-byte box holding 25">
@@ -136,8 +136,11 @@ To the processor, a pointer is a plain number: 8 bytes, because addresses on x86
 </svg>
 ```
 
-The peek shows gcc's own translation of pointers.c into instructions, before they become machine code. Find two `leaq` lines, `leaq -4(%rbp)` and `leaq -8(%rbp)`: that is main's `swap(&white, &black)`. The instruction loads an address: white and black live 4 and 8 bytes below the frame's base, `%rbp`.
+The peek shows gcc's own translation of pointers.c into instructions, before they become machine code. Find two `leaq` lines, `leaq -4(%rbp)` and `leaq -8(%rbp)`: that is main's `swap(&white, &black)`. The instruction loads an address: white and black live 4 and 8 bytes below the address kept in `%rbp`, a CPU register.
 
+```term CPU register
+a slot inside the CPU that holds one value; x86-64 has 16 for everyday use
+```
 ```term leaq
 "load effective address": works out an address, the instruction behind &
 ```
@@ -165,9 +168,8 @@ a: nullptr
 Next: structs. Your own types, a few fields side by side under one name.
 
 ## checked
-- cppreference, pointer declaration, 2026-11: https://en.cppreference.com/w/c/language/pointer
-- cppreference, member access and indirection operators, 2026-11: https://en.cppreference.com/w/c/language/operator_member_access
-- cppreference, nullptr (C23), 2026-11: https://en.cppreference.com/w/c/language/nullptr
-- GCC manual, warning options (-Wsizeof-array-argument), 16.2: https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
-- Jens Gustedt, Modern C (C23 edition), 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, pointers, 2025: https://beej.us/guide/bgc/html/split/pointers.html
+- C23 working draft N3220 (6.5.4.2 address and indirection, 6.7.7.2 pointer declarators, 6.5.3.3 arguments are copied), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- C23 working draft N3220 (6.3.2.1 an array becomes a pointer, 6.4.4.6 nullptr), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GCC manual, warning options (-Wsizeof-array-argument, -Wuninitialized), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html
+- GCC manual, instrumentation options (-fsanitize=null), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
+- x86-64 psABI, pointers and the frame's base, 2026-11: https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex

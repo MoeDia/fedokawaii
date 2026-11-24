@@ -25,7 +25,7 @@ Four types, each asked its size with sizeof:
 int main(void)
 {
     char letter = 'A';
-    int day = 86;
+    int day = 97;
     bool done = false;
     uint8_t level = 255;
     printf("char: %zu byte, 'A' is %d\n", sizeof letter, letter);
@@ -41,7 +41,7 @@ It prints:
 
 ```output
 char: 1 byte, 'A' is 65
-int: 4 bytes, day 86
+int: 4 bytes, day 97
 bool: 1 byte, done is 0
 uint8_t: 1 byte, 255 + 1 is 0
 ```
@@ -49,6 +49,9 @@ uint8_t: 1 byte, 255 + 1 is 0
 ## idea
 Memory is a long row of bytes, each a number from 0 to 255. A type tells C two things: how many bytes a value takes, and what those bytes mean.
 
+```term bit
+one 0 or 1, the smallest piece of memory
+```
 ```term byte
 8 bits, one small number from 0 to 255; memory is a row of them
 ```
@@ -74,7 +77,7 @@ code C gives no meaning to: the program may do anything, so it must never happen
 ```
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim types.c and press [[Enter]]. Type the example by hand, build it with your gcc line, but -o types, then dojo run ./types. Change `'A'` to `'B'`: predict the number first, then build and run.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim types.c and [[Enter]]. Type the example by hand. Press [[Ctrl+R]] and type gcc: your gcc line comes back. Build with -o types types.c at its end, in place of hello's. Type dojo run ./types and press [[Enter]]. In `char letter = 'A';`, change A to B: predict the number first, then build and run.
 
 Real: Make types.c print the fixed widths, one line each, in this order, and nothing else:
 
@@ -87,13 +90,13 @@ int64_t: 64 bits
 
 Use sizeof times 8 for the bits. `<stdint.h>` names each limit: `INT8_MIN`, `INT8_MAX`, and so on up to 32. Each fits `%d`.
 
-Stretch: In a new file, put `#include <limits.h>` at the top. Set `int big = INT_MAX;`, then `big = big + 1;`, and print big. Predict: does it build? Does it run to the end? Build with your gcc line and run.
+Stretch: In a new file, big.c, put `#include <limits.h>` above `#include <stdio.h>`. In main, set `int big = INT_MAX;`, then `big = big + 1;`, and print big. Predict: does it build? Does it run to the end? Build it with -o big big.c at the end, and run ./big the same way.
 
 ```hint
 One line is printf("int8_t: %zu bits, %d to %d\n", sizeof(int8_t) * 8, INT8_MIN, INT8_MAX); the int64_t line has no limits.
 ```
 ```hint
-The stretch builds: gcc does not check numbers that are only known while running. UBSan does: it stops at "signed integer overflow" and names the line.
+The stretch builds: gcc does not work out what big holds at each line. UBSan does: it stops at "signed integer overflow" and names the line.
 ```
 
 ## check
@@ -127,16 +130,16 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-Your `int day = 86;` takes 4 bytes in a row. Your processor, an x86-64, stores the smallest byte first: 86, then 0, 0, 0. Read in the wrong order, the same bytes would mean a far bigger number. That is why the type matters: the bytes alone say nothing.
+Your `int day = 97;` takes 4 bytes in a row. Your processor, an x86-64, stores the smallest byte first: 97, then 0, 0, 0. Read in the wrong order, the same bytes would mean a far bigger number. That is why the type matters: the bytes alone say nothing.
 
 ```term little-endian
 storing a number's smallest byte first, as x86-64 processors do
 ```
 
 ```picture
-<svg viewBox="0 0 440 72" role="img" aria-label="char letter is one byte holding 65; int day is four bytes holding 86, 0, 0, 0">
+<svg viewBox="0 0 440 72" role="img" aria-label="char letter is one byte holding 65; int day is four bytes holding 97, 0, 0, 0">
 <g data-step="1"><text class="ink" x="4" y="22">char letter</text><rect class="line" x="4" y="32" width="48" height="28" rx="2"/><text class="ink" x="28" y="51" text-anchor="middle">65</text></g>
-<g data-step="2"><text class="ink" x="120" y="22">int day: 4 bytes</text><rect class="mark" x="120" y="32" width="48" height="28" rx="2"/><text class="mark" x="144" y="51" text-anchor="middle">86</text><rect class="line" x="172" y="32" width="48" height="28" rx="2"/><text class="ink" x="196" y="51" text-anchor="middle">0</text><rect class="line" x="224" y="32" width="48" height="28" rx="2"/><text class="ink" x="248" y="51" text-anchor="middle">0</text><rect class="line" x="276" y="32" width="48" height="28" rx="2"/><text class="ink" x="300" y="51" text-anchor="middle">0</text></g>
+<g data-step="2"><text class="ink" x="120" y="22">int day: 4 bytes</text><rect class="mark" x="120" y="32" width="48" height="28" rx="2"/><text class="mark" x="144" y="51" text-anchor="middle">97</text><rect class="line" x="172" y="32" width="48" height="28" rx="2"/><text class="ink" x="196" y="51" text-anchor="middle">0</text><rect class="line" x="224" y="32" width="48" height="28" rx="2"/><text class="ink" x="248" y="51" text-anchor="middle">0</text><rect class="line" x="276" y="32" width="48" height="28" rx="2"/><text class="ink" x="300" y="51" text-anchor="middle">0</text></g>
 <g data-step="3"><path class="line" d="M330 46 H346"/><text class="ink" x="352" y="51">smallest first</text></g>
 </svg>
 ```
@@ -167,9 +170,9 @@ a: %zu
 Next: arrays. Many values of one type, side by side in memory, and what lies one past the end.
 
 ## checked
-- GCC manual, C dialect options, 16.2: https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
-- cppreference, arithmetic types, 2026-11: https://en.cppreference.com/w/c/language/arithmetic_types
-- cppreference, fixed width integer types, 2026-11: https://en.cppreference.com/w/c/types/integer
-- cppreference, sizeof operator, 2026-11: https://en.cppreference.com/w/c/language/sizeof
-- Jens Gustedt, Modern C (C23 edition), chapter 5, 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, types, 2025: https://beej.us/guide/bgc/html/split/types-ii-way-more-types.html
+- C23 working draft N3220 (6.2.5 and 6.3.1.3 types and unsigned wrap, 6.5.1 overflow, 6.5.4.4 sizeof, 7.22.1.1 exact widths), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- C23 working draft N3220 (5.2.5.3.2 limits.h: an int has 16 bits at least, 6.4.1 bool a keyword), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GCC manual, C dialect options, 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/C-Dialect-Options.html
+- GCC manual, instrumentation options (-fsanitize=undefined, signed overflow), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
+- GCC manual, preprocessor options (-dM), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Preprocessor-Options.html
+- x86-64 psABI, sizes of the basic types, 2026-11: https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex

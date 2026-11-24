@@ -10,82 +10,90 @@ software: postgresql 18
 ## remember
 ```quiz
 q: Who frees memory in Rust?
-a: The owner, when it leaves scope
-q: How does Python know an object can go?
-a: Its count reaches zero
+a: the owner, when it goes away
+q: What turns a site's name into an IP address?
+a: DNS
 ```
 
 ## example
-Run a tiny web server as a service, ask it from another program, then stop it.
+A unit file says what a service runs. systemd reads this one and finds no fault in it:
 
 ```file hi.service
 [Unit]
-Description=Say hi on port 8099
+Description=Say hi on port 8765
 
 [Service]
-ExecStart=/usr/bin/python3 -m http.server 8099 --bind 127.0.0.1
+ExecStart=/usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory %h/dojo/harmony
+
+[Install]
+WantedBy=default.target
 ```
-
-The unit file tells systemd what to run. Before starting anything, ask systemd to read it:
-
 ```bash
 systemd-analyze verify ./hi.service && echo valid
 ```
-
-No complaint, so the file is a unit systemd can start:
-
 ```output
 valid
 ```
 
 ## idea
-So far programs ran, printed and ended. A service is a program that stays up and answers others.
+So far your programs ran, printed and ended. A service stays up and answers others.
 
 ```term service
 a program that keeps running in the background and waits for requests
 ```
 
-```term unit
+```term systemd unit
 a small text file that tells systemd what to run, when, and what to do if it dies
 ```
 
 ```term socket
-an address (here 127.0.0.1 and a port) where a program listens and others connect
+an address, or a file, where a program listens and others connect
 ```
 
 ```term client
 a program that connects to a service and asks it something
 ```
 
-Three layers, each a program from the last lessons:
+systemd starts a service and keeps what it prints in the journal. With Restart=on-failure in its unit, systemd starts it again when it dies. %h stands for your home.
 
-systemd starts the service, restarts it if it dies, and keeps its output in the journal. You tell it with a unit file, a few lines: what to run (ExecStart) and under what name.
+The service listens on a socket. Here that is 127.0.0.1 and port 8765. HTTP is only text over it. curl, Firefox and a Python script are all clients. An HTMX button is one more: its hx-get is a request like any other.
 
-The service listens on a socket. HTTP is only text over that socket: a request line, a few headers, a body, and the answer in the same shape. curl, a browser, and a Python script are all clients of it, and the service cannot tell which.
+PostgreSQL is a service too. Memory belongs to one program; a table belongs to the database, and each client borrows rows by asking.
 
-PostgreSQL is a service whose job is shared memory. Many programs write and read the same tables at once, and it keeps them from stepping on each other. Memory from last lesson belonged to one program; here it belongs to the database, and each client borrows it by asking.
+Many clients come at once. http.server starts a thread for each. Other services, dwl among them, have one thread and one loop: take what happens next, deal with it quickly, wait again. Async code works that way, and so does a page's JavaScript since day 88.
 
-An HTMX page is one more client. A button with hx-get asks the service for a piece of HTML and the browser puts it in place. No new idea: a request, an answer, text.
+```term thread
+one line of work inside a process; threads of one process run side by side and share its memory
+```
 
 ## exercise
-Warm-up: Run the example. Why does curl print 200 and not the page?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/harmony and press [[Enter]]. Type curl -s -o /dev/null -w "%{http_code}\n" https://www.kernel.org/ and press [[Enter]]. curl is the client here: -o throws the page away, -w prints one fact about the answer. Which fact is 200?
 
-Real: Write a unit file. Type cat > hi.service, paste the lines below, press [[Ctrl+D]], then systemd-analyze verify ./hi.service. Nothing printed means the file is valid.
+Real: Write the unit. Type nvim hi.service and press [[Enter]]. Type the example's file, save and quit. Type systemd-analyze verify ./hi.service and press [[Enter]]: no words, so no fault. Now run the same server as a service for a moment. systemd-run makes a unit from one command:
 
-Stretch: Start the same server with systemd-run, then curl -sI http://127.0.0.1:8099/ and read the first line of the answer. Stop the unit when you are done.
+```bash
+systemd-run --user --unit=hi python3 -m http.server 8765 --bind 127.0.0.1 --directory ~/dojo/harmony
+```
+
+Type curl -sI http://127.0.0.1:8765/ and press [[Enter]]: the answer's headers. Its first line is the status. Type systemctl --user status hi and press [[Enter]]: active (running), its process, and what it printed. Press q if a pager holds it.
+
+Type systemctl --user stop hi and press [[Enter]]. Then the curl line again, and echo $? and [[Enter]]. Predict what is left.
+
+Stretch: Think it through. An editor takes one key, waits for a slow disk, and meanwhile answers nothing. With one thread and one loop, what must it never do? What would a second thread change, and what new trouble does it bring?
 
 ```hint
-curl -w "%{http_code}" prints the status; -o /dev/null throws the body away.
+The status code is the number that starts an answer. After stop, nobody listens at the port.
 ```
 ```hint
-The first line of an HTTP answer is the version, the status number and its name.
+The warm-up: 200 is the status code. Real: HTTP/1.0 200 OK; after stop curl prints nothing and leaves 7, could not connect. The stretch: one loop must never wait for one thing alone. A second thread can wait for the disk while the first takes keys; but both share memory, and two that change one value at once can break it.
 ```
 
 ## check
 ```check
-run: systemd-analyze verify ./hi.service && echo valid
+run: systemd-analyze verify ./hi.service && grep -c '^ExecStart=.*--bind 127.0.0.1' hi.service && grep -c '^WantedBy=default.target' hi.service
 in: harmony
-expect: valid
+expect: 1
+expect: 1
 ```
 
 ## answer
@@ -93,61 +101,66 @@ A unit file is a few lines of text.
 
 ```file hi.service
 [Unit]
-Description=Say hi on port 8099
+Description=Say hi on port 8765
 
 [Service]
-ExecStart=/usr/bin/python3 -m http.server 8099 --bind 127.0.0.1
+ExecStart=/usr/bin/python3 -m http.server 8765 --bind 127.0.0.1 --directory %h/dojo/harmony
+
+[Install]
+WantedBy=default.target
 ```
 
 ## behind
-The same unit placed in ~/.config/systemd/user/ runs at login with systemctl --user enable --now hi.service. The journal keeps what it printed: journalctl --user -u hi.
+Your desktop is such a service. dwl is the compositor: each window is a client of dwl, over a socket of its own, a file in a private folder.
 
-PostgreSQL 18 is in Fedora (dnf info postgresql-server shows 18.6). It was not installed here, so the commands of the SQL lessons are the place to see it work. What matters for this lesson: psql, a Python script and a web page are all clients of one server and see the same rows.
-
-The HTMX line, as it would sit in a page:
-
-```html
-<button hx-get="/count" hx-target="#n">refresh</button>
-<span id="n"></span>
+```term compositor
+the program that takes every window's picture and puts them together into the one you see
 ```
 
-/count answers with plain text such as 3; HTMX puts it in #n. The service decides what the page shows; the page only asks.
+foot draws its window into memory that dwl can read too. Over the socket it says: a new frame is ready, and this part changed. dwl puts every window's picture into one, at its place and in order, with the graphics card's help. The screen shows it at its next turn. Nothing new, nothing drawn.
+
+The unit you wrote would run at each login from ~/.config/systemd/user, after systemctl --user enable hi. journalctl --user -u hi shows its journal.
 
 ```picture
-<svg viewBox="0 0 520 150" role="img" aria-label="systemd starts a service; curl, a script and an HTMX page are clients; the service uses PostgreSQL">
-<g data-step="1"><rect class="line" x="190" y="10" width="140" height="34" rx="4"/><text class="ink" x="260" y="32" text-anchor="middle">systemd</text><path class="line" d="M260 44 V62"/></g>
-<g data-step="2"><rect class="mark" x="190" y="62" width="140" height="34" rx="4"/><text class="mark" x="260" y="84" text-anchor="middle">service</text></g>
-<g data-step="3"><rect class="line" x="20" y="110" width="110" height="32" rx="4"/><text class="ink" x="75" y="130" text-anchor="middle">curl</text><rect class="line" x="150" y="110" width="110" height="32" rx="4"/><text class="ink" x="205" y="130" text-anchor="middle">script</text><rect class="line" x="280" y="110" width="110" height="32" rx="4"/><text class="ink" x="335" y="130" text-anchor="middle">HTMX page</text><path class="line" d="M75 110 L220 96 M205 110 L245 96 M335 110 L290 96"/></g>
+<svg viewBox="0 0 440 128" role="img" aria-label="two windows, foot and Firefox, each draw a picture in memory and tell dwl over a socket; dwl puts the pictures together; the screen shows the result">
+<g data-step="1"><rect class="line" x="8" y="10" width="100" height="36" rx="4"/><text class="ink" x="58" y="33" text-anchor="middle">foot</text><rect class="line" x="8" y="82" width="100" height="36" rx="4"/><text class="ink" x="58" y="105" text-anchor="middle">Firefox</text></g>
+<g data-step="2"><path class="line" d="M108 28H196M190 23L196 28L190 33M108 100H196M190 95L196 100L190 105"/><text class="ink" x="152" y="20" text-anchor="middle">picture</text><text class="ink" x="152" y="92" text-anchor="middle">picture</text><rect class="mark" x="196" y="10" width="90" height="108" rx="4"/><text class="mark" x="241" y="69" text-anchor="middle">dwl</text></g>
+<g data-step="3"><path class="line" d="M286 64H344M338 59L344 64L338 69"/><rect class="line" x="344" y="46" width="88" height="36" rx="4"/><text class="ink" x="388" y="69" text-anchor="middle">screen</text></g>
 </svg>
 ```
 
-Peek at who is listening:
+Peek at dwl's socket: the s at the start of the line says socket.
 
 ```peek
-ss -ltn | sed -n 1p
+\ls -l "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
 ```
 
-The header row of the listening sockets table: State, Recv-Q, Send-Q, Local Address:Port, Peer Address:Port.
-
 ## mistakes
-- Binding to 0.0.0.0 when 127.0.0.1 is enough: the service is then open to the whole network.
-- Writing a relative path in ExecStart: systemd needs the full path.
-- Forgetting to stop a test service, then the port is taken next time.
+- Binding to 0.0.0.0 when 127.0.0.1 is enough: the service then listens to the whole network.
+- A server without --directory: it hands out the folder it started in, here your whole home.
+- Forgetting to stop a test service: the port is taken next time, Address already in use.
 
 ## quiz
 ```quiz
 q: What tells systemd what to run?
-a: A unit file
-q: What is a client?
-a: A program that asks a service
-q: What does an HTMX button fetch?
-a: A piece of HTML from the service
+a: a unit file
+q: What do you call a program that asks a service something?
+a: a client
+q: Which program puts all the windows' pictures together on your desktop?
+a: dwl
 ```
 
 ## next
 Next: which language for which job, from your own PC.
 
 ## checked
-- systemd.service(5) (systemd-run --user and curl reproduced on this PC), 259: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
-- PostgreSQL docs (dnf info postgresql-server says 18.6, not installed), 18: https://www.postgresql.org/docs/18/index.html
-- HTMX hx-get, 2: https://htmx.org/attributes/hx-get/
+- systemd, systemd.service(5) (ExecStart, Restart), 262: https://www.freedesktop.org/software/systemd/man/262/systemd.service.html
+- systemd, systemd.unit(5) (specifiers, user units), 262: https://www.freedesktop.org/software/systemd/man/262/systemd.unit.html
+- systemd, systemd-run(1), 262: https://www.freedesktop.org/software/systemd/man/262/systemd-run.html
+- The Python Standard Library (http.server, ThreadingHTTPServer), 3.15: https://docs.python.org/3.15/library/http.server.html
+- curl man page (-I, -w, exit code 7), 8.21: https://curl.se/docs/manpage.html
+- PostgreSQL 18, architectural fundamentals, 18: https://www.postgresql.org/docs/18/tutorial-arch.html
+- Linux man-pages, pthreads(7), 6.19: https://man7.org/linux/man-pages/man7/pthreads.7.html
+- The Wayland protocol (wl_shm, wl_surface attach, damage, commit), 1.26: https://gitlab.freedesktop.org/wayland/wayland/-/blob/1.26.0/protocol/wayland.xml
+- wayland.freedesktop.org, the architecture of Wayland, 2026-11: https://wayland.freedesktop.org/architecture.html
+- dwl 0.9, dwl.c (wl_display_run, the event loop), v0.9: https://codeberg.org/dwl/dwl/raw/tag/v0.9/dwl.c

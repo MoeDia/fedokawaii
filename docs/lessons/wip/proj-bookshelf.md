@@ -9,110 +9,192 @@ software: python 3.15
 ---
 ## remember
 ```quiz
-q: Which command shows the newest commits, one line each?
-a: git log --oneline
+q: Which comes first in a project others can trust: the code, the tests or the README?
+a: the tests
 ```
 
 ## example
-A new project folder, and the story its commits tell:
+A README for a tiny project, and two ways to read it: its headings, then its commands.
 
+```file README.md
+# bookshelf
+
+Counts the books on your shelf.
+
+## Run
+
+    python3 app.py
+
+## Tests
+
+    python3 test_shelf.py
+```
 ```bash
-cd "$(mktemp -d)" && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo "# bookshelf" > README.md && git add README.md && git commit -q -m "add README"
-git log --format=%s
+grep '^#' README.md
+grep '^    ' README.md
 ```
 ```output
-add README
+# bookshelf
+## Run
+## Tests
+    python3 app.py
+    python3 test_shelf.py
 ```
 
 ## idea
 A README answers three questions in order: what is this, how do I run it, how do I know it works.
 
-```term commit message
-one short sentence that says what a commit does, as an order: add tests
+It is often the first file a visitor opens, and GitHub shows it on the project's own page. It is written in Markdown.
+
+```term Markdown
+plain text with light marks: # starts a heading, four spaces in front make a line code
 ```
 
-A project that others can trust shows three things. Its tests came first, so you can see what it promises. Its code came second. Its README came last, and says what the code really does.
+The first line is the project's name, and one sentence under it says what the project does. Run holds the command that starts it. Tests holds the command that proves it.
 
-```term reference project
-a small finished project to read and copy from, kept in docs/projects of the fedokawaii repository
-```
+Each command stands on a line of its own, with four spaces in front. So a visitor can copy it, and a program can find it.
+
+Those commands must be true. A visitor types them as they stand. If the first one fails, nothing else in the project is believed. So a README is tested like code: take its commands out and run them.
 
 ## exercise
-Warm-up: Type mkdir -p ~/dojo/projects/bookshelf and [[Enter]], then cd ~/dojo/projects/bookshelf and [[Enter]]. Type git init and [[Enter]]. Predict: what does git log say before any commit?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd /usr/local/lib/fedokawaii/docs/projects/bookshelf and press [[Enter]]. Type grep '^#' README.md and press [[Enter]]: the finished bookshelf's headings. Which two answer how do I run it and how do I know it works?
 
-Real: Make three commits, one idea each. First write test_shelf.py with nvim, save with :wq, then git add it and commit it with the message add tests. Do the same for app.py with the message add code. Last write README.md whose first line is "# bookshelf" and whose second paragraph says what the project does; commit it as add README. Set git config user.name and user.email first.
+Real: Type mkdir -p ~/dojo/projects/bookshelf and press [[Enter]], then cd ~/dojo/projects/bookshelf and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 116. The test first: write test_shelf.py with nvim.
 
-Stretch: Write LICENSE. Its first line is MIT License and its next lines hold the copyright line, Copyright (c) 2026 and your name. Read the full text at opensource.org/license/mit and type it in. Commit it as add licence. The dojo never holds a password or a key: your history must not either.
+```python
+from shelf import pages
+
+assert pages([310, 96]) == 406
+print("ok")
+```
+
+Add it and commit it as "add tests". Then write shelf.py:
+
+```python
+def pages(books):
+    return sum(books)
+```
+
+And app.py:
+
+```python
+from shelf import pages
+
+print(pages([310, 96, 224]), "pages")
+```
+
+Add both and commit them as "add code". Last, write README.md, shaped like the example's: the same three headings and two commands, the sentence in your own words. Add it and commit it as "add README". Type grep '^    ' README.md | bash and press [[Enter]]: the pipe hands the README's commands to bash. You see 630 pages, then ok.
+
+Stretch: Think it through, change nothing. A friend renames app.py to main.py and commits it, with no word in the README. Who finds out, and when? Which line you typed today would have told the friend first?
 
 ```hint
-git log prints an error before the first commit: your current branch does not have any commits yet.
+Four spaces stand between the two marks of grep '^    '. In the stretch, what does the README still tell a visitor to type?
 ```
 ```hint
-git add test_shelf.py then git commit -m "add tests"; the same for app.py and README.md. Check with git log --format=%s: the newest is on top; q leaves its pager.
+The warm-up: Run, and Tests. For Real, python3 test_shelf.py must print ok before you commit the code. The stretch: the next visitor, on the first command they type. grep '^    ' README.md | bash would have said it: No such file or directory.
 ```
 
 ## check
 ```check
-run: cd bookshelf && git log --format=%s && head -n 1 README.md | cut -c3- && head -n 1 LICENSE
+run: cd bookshelf && git log --reverse --format=%s | grep -x -e 'add tests' -e 'add code' -e 'add README' && grep '^#' README.md && grep '^    ' README.md | bash
 in: projects
-expect: add licence
-expect: add README
-expect: add code
 expect: add tests
-expect: bookshelf
-expect: MIT License
+expect: add code
+expect: add README
+expect: # bookshelf
+expect: ## Run
+expect: ## Tests
+expect: 630 pages
+expect: ok
 ```
 
 ## answer
-Four commits, in the order of the story, with the licence last.
+The README's own commands run, and the second one proves the code.
 
 ```do
-mkdir -p bookshelf && cd bookshelf && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo 'x' > test_shelf.py && git add test_shelf.py && git commit -q -m "add tests"
-echo 'x' > app.py && git add app.py && git commit -q -m "add code"
-printf '# bookshelf\n\nYour books, in PostgreSQL.\n' > README.md && git add README.md && git commit -q -m "add README"
-printf 'MIT License\n\nCopyright (c) 2026 Dia\n' > LICENSE && git add LICENSE && git commit -q -m "add licence"
+mkdir -p bookshelf
+git -C bookshelf init -q -b main
+git -C bookshelf config user.name "Dia"
+git -C bookshelf config user.email "dia@example.org"
+```
+```file bookshelf/test_shelf.py
+from shelf import pages
+
+assert pages([310, 96]) == 406
+print("ok")
+```
+```do
+git -C bookshelf add test_shelf.py
+git -C bookshelf commit -q -m "add tests"
+```
+```file bookshelf/shelf.py
+def pages(books):
+    return sum(books)
+```
+```file bookshelf/app.py
+from shelf import pages
+
+print(pages([310, 96, 224]), "pages")
+```
+```do
+git -C bookshelf add shelf.py app.py
+git -C bookshelf commit -q -m "add code"
+```
+```file bookshelf/README.md
+# bookshelf
+
+Adds up the pages of your books.
+
+## Run
+
+    python3 app.py
+
+## Tests
+
+    python3 test_shelf.py
+```
+```do
+git -C bookshelf add README.md
+git -C bookshelf commit -q -m "add README"
 ```
 
 ## behind
-Git stores each commit as a snapshot and a pointer to its parent. The log you read is that chain, followed from the newest back to the first. A message is the only label a snapshot has, which is why it is worth a sentence.
+Markdown was made to be read as it is: a README needs no program to make sense. GitHub turns its headings and code lines into a page. Your check does less: it only looks at how each line begins.
 
 ```picture
-<svg viewBox="0 0 440 80" role="img" aria-label="four commits in a chain: add tests, add code, add README, add licence, each pointing back to the one before">
-<g data-step="1"><path class="line" d="M10 20H90V50H10Z"/><text class="ink" x="20" y="40">tests</text></g>
-<g data-step="2"><path class="line" d="M120 20H200V50H120Z"/><text class="ink" x="134" y="40">code</text><path class="mark" d="M120 35H90"/></g>
-<g data-step="3"><path class="line" d="M230 20H310V50H230Z"/><text class="ink" x="238" y="40">README</text><path class="mark" d="M230 35H200"/></g>
-<g data-step="4"><path class="line" d="M340 20H430V50H340Z"/><text class="ink" x="352" y="40">licence</text><path class="mark" d="M340 35H310"/></g>
+<svg viewBox="0 0 440 116" role="img" aria-label="a README in three parts: the name says what it is, Run says how to run it, Tests says how you know it works">
+<g data-step="1"><rect class="line" x="8" y="8" width="150" height="28" rx="2"/><text class="ink" x="83" y="27" text-anchor="middle"># bookshelf</text><path class="mark" d="M158 22H226M220 17L226 22L220 27"/><text class="ink" x="236" y="27">what is this</text></g>
+<g data-step="2"><rect class="line" x="8" y="44" width="150" height="28" rx="2"/><text class="ink" x="83" y="63" text-anchor="middle">## Run</text><path class="mark" d="M158 58H226M220 53L226 58L220 63"/><text class="ink" x="236" y="63">how do I run it</text></g>
+<g data-step="3"><rect class="line" x="8" y="80" width="150" height="28" rx="2"/><text class="ink" x="83" y="99" text-anchor="middle">## Tests</text><path class="mark" d="M158 94H226M220 89L226 94L220 99"/><text class="ink" x="236" y="99">how do I know</text></g>
 </svg>
 ```
 
-The chain, as git prints it:
+The peek reads the finished bookshelf's commands. They stand between lines of three backticks, Markdown's other way to mark code.
 
 ```peek
-git log --format=%h' '%s
+sed -n '/^```sh/,/^```$/p' /usr/local/lib/fedokawaii/docs/projects/bookshelf/README.md
 ```
 
 ## mistakes
-- One huge commit named final: no one can tell what it changed.
-- A commit that holds a password or a key: it stays in the history even after you delete the file.
-- A README written first and never changed: it describes code that no longer exists.
+- A README that starts with how it was built: a visitor wants to know what it is.
+- A command that only works on your PC, such as a path in your own home folder.
+- A file renamed in the code and not in the README: the first command a visitor types fails.
 
 ## quiz
 ```quiz
-q: How many ideas does one commit hold?
-a: one
-q: Fill the gap: git ___ -m "add tests" saves what was added.
-a: commit
-q: What does the law allow others to do with work that has no licence?
-a: nothing
+q: Which question does a README answer first?
+a: what is this
+q: In Markdown, which sign starts a heading?
+a: #
+q: How many spaces in front of a line make it code in Markdown?
+a: four
 ```
 
 ## next
-Next: The site project and its licence.
+Next: the site project and its licence.
 
 ## checked
-- Git, git-commit, 2.56: https://git-scm.com/docs/git-commit
-- Git, git-log (--format), 2.56: https://git-scm.com/docs/git-log
-- Open Source Initiative, The MIT License, 2026-11: https://opensource.org/license/mit
-- GitHub Docs, Licensing a repository, 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- GitHub Docs (about READMEs), 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+- CommonMark (headings, indented and fenced code blocks), 0.31.2: https://spec.commonmark.org/0.31.2/
+- The Python Standard Library (sum), 3.15: https://docs.python.org/3.15/library/functions.html#sum
+- Git manual (git log), 2.56: https://git-scm.com/docs/git-log

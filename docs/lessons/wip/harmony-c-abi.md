@@ -10,9 +10,9 @@ software: gcc 16.2
 ## remember
 ```quiz
 q: What carries data between echo and jq?
-a: A pipe
+a: a pipe
 q: How many bytes is é in UTF-8?
-a: Two
+a: two
 ```
 
 ## example
@@ -31,7 +31,7 @@ add
 ```
 
 ## idea
-Pipes pass bytes. A call passes more: a number goes in a register, the callee runs, a number comes back. For two pieces of machine code to call each other they must agree on where the numbers go. That agreement is the ABI, and the one every language speaks is the C one.
+A pipe joins two programs. A call joins two pieces of one program: numbers go into CPU registers, the function runs, a number comes back. For two pieces of machine code to call each other they must agree on where the numbers go. That agreement is the ABI, and the one nearly every language speaks is the C one.
 
 ```term ABI
 the deal between compiled pieces: where arguments go, where the answer comes back, what a name is
@@ -49,30 +49,50 @@ foreign function interface: the way a language calls a function written in anoth
 to put a language's engine inside your program, so your program can run its scripts
 ```
 
-So C is the common tongue. Rust declares a function as extern "C" and calls add. Python's ctypes opens the .so and calls add. Lua lives inside a C program through the Lua C API: C starts the engine, hands it text, takes a number back.
+A library is such a piece, kept in a file of its own. C is the common tongue. Rust declares a function as extern "C" and calls add. Python's ctypes opens the .so and calls add. Lua goes the other way. It is a C library made to be embedded: a C program starts the engine, hands it text and takes a value back.
 
-Neovim is that last case, a C program with LuaJIT inside. Your init.lua is a script it runs through that very API.
+Neovim is that last case, a C program with LuaJIT inside. It runs your init.lua through that very API.
 
-The price: C ABI carries only numbers and pointers. A string is a pointer to bytes ending in 0. Who made it, and who frees it, the call does not say. That is the next lesson.
+The price: the C ABI carries only what C has, numbers, pointers and structs of them. A string is a pointer to bytes ending in 0. Who made it, and who frees it, the call does not say. That is the next lesson.
 
 ## exercise
-Warm-up: Press [[Super+Return]], then type mkdir -p ~/dojo/harmony and press [[Enter]], and cd ~/dojo/harmony. Type the three example lines above, one by one, until nm prints add.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/harmony and press [[Enter]]. Type the example's three lines, with [[Enter]] after each, until nm prints add. Predict: which name would nm print if add.c held a function called twice?
 
-Real: Call it from Python. Type python3 -c 'import ctypes; print(ctypes.CDLL("./libadd.so").add(2, 3))' and press [[Enter]]: 5. Python never saw C source: it opened a file and called a name.
+Real: Call it from Python. Type nvim abi.py and press [[Enter]], then write:
 
-Stretch: Call it from Rust. Type printf 'unsafe extern "C" { fn add(a: i32, b: i32) -> i32; }\nfn main() { println!("{}", unsafe { add(2, 3) }); }\n' > m.rs. Then rustc -L . -l add m.rs, then LD_LIBRARY_PATH=. ./m. It prints 5. Then ask the real question: why does the program stop with an error if you leave out LD_LIBRARY_PATH=.?
+```python
+import ctypes
+
+lib = ctypes.CDLL("./libadd.so")
+print(lib.add(2, 3))
+```
+
+Save and quit. Type python3 abi.py and press [[Enter]]: 5. Python never saw the C text: it opened a file of machine code and called a name in it.
+
+Stretch: Call it from Rust. Type nvim m.rs and press [[Enter]], then write:
+
+```rust
+unsafe extern "C" { fn add(a: i32, b: i32) -> i32; }
+
+fn main() {
+    println!("{}", unsafe { add(2, 3) });
+}
+```
+
+Save and quit. Type rustc -L . -l add m.rs and press [[Enter]]; -L . looks in this folder, -l add takes libadd.so. Type LD_LIBRARY_PATH=. ./m and press [[Enter]]: 5. Now type ./m alone and press [[Enter]]. Read the error: why does it need LD_LIBRARY_PATH? And why does Rust make you write unsafe?
 
 ```hint
-The linker found libadd.so while building, but at run time the loader looks only in its standard folders. LD_LIBRARY_PATH adds one.
+Building and running are two moments. Which program looks for libadd.so at each, and where?
 ```
 ```hint
-Run ldd m and read the line for libadd.so.
+The warm-up: twice. The stretch: rustc found libadd.so while building. When m starts, the loader looks for it again, and only in its own folders; LD_LIBRARY_PATH adds one. ldd m says libadd.so => not found. unsafe is there because rustc cannot check code it never saw: you vouch for the types.
 ```
 
 ## check
 ```check
-run: python3 -c 'import ctypes; print(ctypes.CDLL("./libadd.so").add(2, 3))'
+run: nm -D --defined-only --just-symbols libadd.so && python3 abi.py
 in: harmony
+expect: add
 expect: 5
 ```
 
@@ -82,13 +102,21 @@ One C library, three callers: they agree on the C ABI, not on a language.
 ```file add.c
 int add(int a, int b) { return a + b; }
 ```
+```file abi.py
+import ctypes
+
+lib = ctypes.CDLL("./libadd.so")
+print(lib.add(2, 3))
+```
 
 ```do
 gcc -shared -fPIC -o libadd.so add.c
 ```
 
 ## behind
-Rust can export too: a function marked extern "C" and #[no_mangle] becomes a name Python or C can call. PyO3 is a Rust library that builds Python modules this way, so Rust can be a Python module. Lua goes the other way: in LuaJIT the same ctypes-like door is called ffi. Neovim exposes its own C functions to Lua and you reach them as vim.api.
+Rust can give as well as take. A function marked extern "C" and #[unsafe(no_mangle)] keeps its plain name, and Python or C can call it. PyO3, a Rust library, builds Python modules this way. LuaJIT has its own ctypes, called ffi. And Neovim offers its C functions to Lua: you reach them as vim.api.
+
+On this PC the deal is written in the x86-64 ABI. The first six whole numbers of a call go in six named CPU registers, and the answer comes back in one called rax.
 
 ```picture
 <svg viewBox="0 0 520 170" role="img" aria-label="Python, Rust and Lua all reach a C library through the C ABI">
@@ -101,31 +129,39 @@ Rust can export too: a function marked extern "C" and #[no_mangle] becomes a nam
 Peek at who is inside Neovim:
 
 ```peek
-nvim --headless -c 'lua print(jit.version, 6 * 7)' -c q
+nvim --clean --headless -c 'lua print(jit.version, 6 * 7)' -c q
 ```
 
-LuaJIT and 42 print: Neovim ran your Lua through its embedded engine.
+LuaJIT's version and 42: Neovim ran your Lua through its embedded engine.
 
 ## mistakes
-- Forgetting -fPIC or -shared, then the library will not load.
-- Calling with the wrong types: the ABI checks nothing, a wrong guess gives garbage or a crash.
+- Forgetting -shared: gcc builds a program instead, and stops because there is no main.
+- Forgetting -fPIC: a library with a variable of its own stops with recompile with -fPIC.
+- Calling with the wrong types: the ABI checks nothing, so a wrong guess gives garbage or a crash.
 - Expecting a string to cross by itself: only a pointer crosses.
 
 ## quiz
 ```quiz
 q: What do Rust, Python and Lua agree on when they call a C library?
-a: The C ABI
+a: the C ABI
 q: What is Neovim, seen from the Lua inside it?
-a: A C program that embeds LuaJIT
+a: a C program that embeds LuaJIT
 q: What does ctypes.CDLL open?
-a: A shared library
+a: a shared library
 ```
 
 ## next
 Next: memory side by side, who owns a thing and who frees it.
 
 ## checked
-- nm, GNU Binutils, 2.47: https://sourceware.org/binutils/docs/binutils/nm.html
-- Python ctypes, 3: https://docs.python.org/3/library/ctypes.html
-- Rust FFI, nomicon: https://doc.rust-lang.org/nomicon/ffi.html
-- LuaJIT FFI, 2.1: https://luajit.org/ext_ffi.html
+- GNU Binutils, nm, 2.47: https://sourceware.org/binutils/docs/binutils/nm.html
+- GCC manual, code generation options (-fPIC), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Code-Gen-Options.html
+- x86-64 psABI, parameter passing, 2026-11: https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex
+- The Python Standard Library (ctypes), 3.15: https://docs.python.org/3.15/library/ctypes.html
+- The Rustonomicon, FFI, 2026-11: https://doc.rust-lang.org/nomicon/ffi.html
+- The Rust Reference, external blocks, no_mangle, 1.99: https://doc.rust-lang.org/reference/items/external-blocks.html
+- PyO3 user guide, 2026-11: https://pyo3.rs/
+- Lua 5.5 manual, the application program interface, 5.5: https://www.lua.org/manual/5.5/manual.html#4
+- LuaJIT, the FFI library, 2.1: https://luajit.org/ext_ffi.html
+- Neovim, Lua and the API, 0.12: https://neovim.io/doc/user/api/
+- Linux man-pages, ld.so(8), LD_LIBRARY_PATH, 6.19: https://man7.org/linux/man-pages/man8/ld.so.8.html

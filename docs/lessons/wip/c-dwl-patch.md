@@ -11,7 +11,7 @@ software: gcc 16.2
 ```quiz
 q: Which kind of type lets its members share one place in memory?
 a: union
-q: Which file does dwl's make copy once, from config.def.h?
+q: make copies config.def.h once. What is the copy called?
 a: config.h
 ```
 
@@ -82,35 +82,35 @@ the unchanged lines a patch shows around a change, so the place can be found
 ```
 
 ## exercise
-Warm-up: In ~/dojo/dwl, make the change. updatemons() runs whenever the screens change; sgeom is the box around all of them, so the band is sized there, not in setup(). nvim dwl.c. Below `static struct wlr_scene_rect *root_bg;`, add this line.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/dwl and press [[Enter]]. updatemons() runs whenever the screens change; sgeom is the box around all of them, so the band is sized there, not in setup(). Type nvim dwl.c and press [[Enter]]. dwl indents with tabs: type :set noexpandtab and press [[Enter]], so Neovim does too. Below `static struct wlr_scene_rect *root_bg;`, add this line.
 
 ```text
 static struct wlr_scene_rect *horizon;
 ```
 
-In setup(), below the line that makes root_bg, add this one.
+In setup(), below the line that makes root_bg, add this one; Neovim indents it.
 
 ```text
-	horizon = wlr_scene_rect_create(&scene->tree, 0, 0, horizoncolor);
+horizon = wlr_scene_rect_create(&scene->tree, 0, 0, horizoncolor);
 ```
 
 In updatemons(), below `wlr_scene_rect_set_size(root_bg, sgeom.width, sgeom.height);`, add these two.
 
 ```text
-	wlr_scene_node_set_position(&horizon->node, sgeom.x, sgeom.y + sgeom.height - sgeom.height / 3);
-	wlr_scene_rect_set_size(horizon, sgeom.width, sgeom.height / 3);
+wlr_scene_node_set_position(&horizon->node, sgeom.x, sgeom.y + sgeom.height - sgeom.height / 3);
+wlr_scene_rect_set_size(horizon, sgeom.width, sgeom.height / 3);
 ```
 
-dwl indents with tabs. In config.def.h, below rootcolor, add `static const float horizoncolor[] = COLOR(0xeb5324ff);`. Run dojo run make. Read the error, then add the same line to config.h. Build again, run dojo run sh nest.sh, and open shot.png in yazi.
+In config.def.h, below rootcolor, add `static const float horizoncolor[] = COLOR(0xeb5324ff);`. Type dojo run make and press [[Enter]]. Read the error, then add the same line to config.h. Build again, run nest.sh as on day 108, and open shot.png in yazi.
 
-Real: Keep the change as a file. Run dojo run sh -c 'git diff dwl.c config.def.h > horizon.patch'. Then put both files back as they came: dojo run git checkout dwl.c config.def.h. Apply your patch with dojo run git apply horizon.patch, as your desktop's setup applies src/dwl/dwl.patch. Build and run nest.sh. The check asks git whether the patch is in, then reads the pixels. It must print exactly:
+Real: Keep the change as a file: `dojo run sh -c 'git diff dwl.c config.def.h > horizon.patch'`. Put both files back as they came: `dojo run git checkout dwl.c config.def.h`. Apply your patch: `dojo run git apply horizon.patch`. Your desktop's setup applies its dwl.patch the same way. Build and run nest.sh. The check asks git whether the patch is in, too. Print exactly:
 
 ```text
 y=0 #181715
 y=719 #eb5324
 ```
 
-Stretch: Make the band a quarter of the screen: change both 3s in updatemons to 4. In nest.sh's loop, read rows 539 and 540 as well. Predict both colours, then run it. Then put the day's state back, so the check finds your patch. Run dojo run git checkout dwl.c config.def.h and dojo run git apply horizon.patch. Take rows 539 and 540 out of nest.sh, and run dojo run make.
+Stretch: Make the band a quarter of the screen: change both 3s in updatemons to 4. In nest.sh's loop, read rows 539 and 540 as well. Predict both colours, then build and run it. Then put the day's state back for the check: check out and apply as in Real. Take rows 539 and 540 out of nest.sh, and build.
 
 ```hint
 The error is horizoncolor undeclared: config.h was copied from config.def.h on day 108, before the new line existed. Every new setting goes into both files.
@@ -201,7 +201,7 @@ the part of the screen that changed and must be drawn again
 </svg>
 ```
 
-Your desktop's dwl is this, at scale: ~/repos/fedokawaii/src/dwl/dwl.patch holds over a hundred hunks, applied over dwl 0.9 when the desktop is themed. Before applying, theme.sh asks git apply --reverse --check, as today's check does, to see whether it is in already.
+Your desktop's dwl is this, at scale: /usr/local/lib/fedokawaii/src/dwl/dwl.patch holds over a hundred hunks, applied over dwl 0.9 when the desktop is themed. Before applying, theme.sh asks git apply --reverse --check, as today's check does, to see whether it is in already.
 
 The peek asks git to sum up your patch without applying it.
 
@@ -232,9 +232,7 @@ Next: Rust. A second language that compiles to machine code, whose compiler chec
 - git apply, --check, --reverse, --stat, 2.56: https://git-scm.com/docs/git-apply
 - git diff, the unified diff format, 2.56: https://git-scm.com/docs/git-diff
 - GNU diffutils manual, unified format and hunks, 3.12: https://www.gnu.org/software/diffutils/manual/html_node/Detailed-Unified.html
-- wlroots wlr_scene.h (scene graph, rects, damage), 0.20.0: https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/0.20.0/include/wlr/types/wlr_scene.h
+- wlroots wlr_scene.h (scene graph, rects, damage), 0.20.2: https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/0.20.2/include/wlr/types/wlr_scene.h
 - dwl 0.9 (98bea2c), dwl.c setup() and updatemons(), v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/dwl.c
-- cppreference, compound literals, arithmetic operators (integer division), 2026-11: https://en.cppreference.com/w/c/language/compound_literal
-- GCC manual, C dialect options (-std=c23), 16.2: https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html
-- Jens Gustedt, Modern C, C23 edition, 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, 2025: https://beej.us/guide/bgc/
+- C23 working draft N3220 (6.5.3.6 compound literals, 6.5.6 integer division), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- Our theme.sh (git apply --reverse --check) and src/dwl/dwl.patch, 2026-11: https://github.com/MoeDia/fedokawaii/blob/main/theme.sh

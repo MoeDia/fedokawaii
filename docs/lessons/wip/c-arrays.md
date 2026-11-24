@@ -58,14 +58,14 @@ The index counts from the start, so the first is `scores[0]` and the last is `sc
 for (start; test; step): runs its block while the test holds, doing the step after each turn
 ```
 
-The loop starts `i` at 0, runs while `i < 5`, and `i++` adds 1 to `i` after each turn. Python's list knows its length and stops you at the end. A C array does not: `scores[5]` reads whatever lies in the next 4 bytes. That is undefined behaviour, the source of many famous security holes. Your sanitizers catch it while you learn.
+The loop starts `i` at 0, runs while `i < 5`, and `i++` adds 1 to `i` after each turn. Python's list knows its length and stops you at the end. A C array does not: `scores[5]` reads whatever lies in the next 4 bytes. That is undefined behaviour, and one of the commonest security holes. AddressSanitizer and UBSan catch it while you learn.
 
 ```term out of bounds
 an index before the start or past the end: undefined in C
 ```
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim arrays.c and press [[Enter]]. Type the example by hand, build it with -o arrays, and run it with dojo run ./arrays. Then change the 4 in `scores[4]` to 2: predict what prints.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim arrays.c and [[Enter]]. Type the example by hand. Build it: your gcc line, with -o arrays arrays.c at its end. Type dojo run ./arrays and press [[Enter]]. Then change the 4 in `scores[4]` to 2: predict what prints.
 
 Real: Make arrays.c hold your practice week, `int minutes[7] = {25, 30, 0, 25, 28, 30, 25};`. Print the total, then the best day, numbered from 1, and only those two lines:
 
@@ -76,7 +76,7 @@ best day 2: 30 minutes
 
 Two days have 30; keep the first.
 
-Stretch: Type the example again in a new file, past.c, but with `i <= 5` in the loop. Predict: does it build? What happens when it runs? Build it with your gcc line, -o past, and run.
+Stretch: Type the example again in a new file, past.c, but with `i <= 5` in the loop. Predict: does it build? What happens when it runs? Build it with -o past past.c at the end and run it.
 
 ```hint
 Keep the best index in int best = 0;. In the loop: if (minutes[i] > minutes[best]) { best = i; }. Print best + 1.
@@ -120,7 +120,7 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-`scores[i]` is simple arithmetic. The machine takes the address of `scores[0]` and adds `i` times 4. Nothing checks `i`: the processor reads whatever bytes it lands on.
+`scores[i]` is simple arithmetic. The CPU takes the address of `scores[0]` and adds `i` times 4. Nothing checks `i`: the CPU reads whatever bytes it lands on.
 
 AddressSanitizer guards each array with poisoned bytes around it, called a red zone. Touch one and it stops the program.
 
@@ -163,9 +163,7 @@ a: red zone
 Next: strings. Text in C is an array of bytes, ending in a zero byte.
 
 ## checked
-- cppreference, array declaration, 2026-11: https://en.cppreference.com/w/c/language/array
-- cppreference, for loop, 2026-11: https://en.cppreference.com/w/c/language/for
-- cppreference, undefined behavior, 2026-11: https://en.cppreference.com/w/c/language/behavior
-- GCC manual, instrumentation options, 16.2: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
-- AddressSanitizer, its algorithm, 2026-11: https://github.com/google/sanitizers/wiki/AddressSanitizerAlgorithm
-- Beej's Guide to C Programming, arrays, 2025: https://beej.us/guide/bgc/html/split/arrays.html
+- C23 working draft N3220 (6.5.3.2 array subscripting, 6.5.7 one past the end, 6.7.7.3 array declarators, 6.8.6.4 for), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GCC manual, instrumentation options (-fsanitize=address, undefined), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
+- AddressSanitizer, its algorithm (red zones, poisoned bytes), 2026-11: https://github.com/google/sanitizers/wiki/AddressSanitizerAlgorithm
+- MITRE, CWE Top 25 software weaknesses (out-of-bounds write 5th, read 8th), 2025: https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html

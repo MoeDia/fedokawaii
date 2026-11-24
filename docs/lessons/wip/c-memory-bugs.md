@@ -53,7 +53,7 @@ best is gone
 The second drop frees `nullptr`, which does nothing. `int **p` is the address of a pointer, so drop can change the caller's own pointer. `c ? a : b` is Python's `a if c else b`.
 
 ## idea
-Four memory bugs make most of C's crashes, and most security holes.
+Four memory bugs. Bugs like these are around 70% of the Chromium browser's serious security holes.
 
 - Overflow: reading or writing past the end of a block.
 - Use after free: touching a block after its free.
@@ -62,7 +62,7 @@ Four memory bugs make most of C's crashes, and most security holes.
 
 The first three may do nothing visible for weeks, then break something far away. So you build with a checker that stops at the first wrong byte.
 
-Your gcc line has one. `-fsanitize=address` builds AddressSanitizer, ASan, into the program: every load and store is checked. Its report's first line names the bug, `heap-buffer-overflow`, `heap-use-after-free` or `attempting double-free`, and the first `#` line naming your file gives the function and line. At exit it lists blocks never freed: `Direct leak of 4 byte(s)`.
+Your gcc line has one. `-fsanitize=address` builds AddressSanitizer, ASan, into the program: every load and store is checked. The `ERROR` line of its report names the bug: `heap-buffer-overflow`, `heap-use-after-free` or `attempting double-free`. The first `#` line naming your file gives the function and line. At exit it lists blocks never freed: `Direct leak of 4 byte(s)`.
 
 ```term AddressSanitizer
 a checker gcc builds in with -fsanitize=address; it stops at the first bad memory access
@@ -77,9 +77,9 @@ runs an unchanged program on a simulated CPU and reports every bad access and le
 ```
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim drop.c and press [[Enter]]. Type the example by hand, build it with -o drop, and run it with dojo run ./drop. Then delete the line `*p = nullptr;`, build and run again: predict ASan's first line.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim drop.c and [[Enter]]. Type the example by hand. Build it: your gcc line, with -o drop drop.c at its end. Type dojo run ./drop and press [[Enter]]. Then delete the line `*p = nullptr;`, build and run again: predict ASan's `ERROR` line.
 
-Real: This program has three memory bugs. Type it into scores.c, then copy it with cp scores.c broken.c for the stretch. Build and run scores.c. Fix the bug ASan reports, build, run, and repeat until ASan says nothing.
+Real: This program has three memory bugs. Type it into a new file, scores.c, then type cp scores.c broken.c and press [[Enter]]: the copy is for the stretch. Build and run scores.c as scores. Fix the bug ASan reports, build, run, and repeat until ASan says nothing.
 
 The program.
 
@@ -135,7 +135,7 @@ goal 150 met
 Stretch: Build broken.c without the sanitizer: `dojo run gcc -std=c23 -Wall -Wextra -g -o broken broken.c`. Then run `dojo run valgrind --leak-check=full ./broken`. Find all three bugs in one report, and see that the three lines print anyway.
 
 ```hint
-ASan's reports come one at a time: heap-buffer-overflow in week at line 11 (the loop's <= 5), then heap-use-after-free in main at line 35 (total freed days), then a leak of 4 bytes from line 29 (goal). Let total only add; free days in main after its last use, and free goal.
+ASan's reports come one at a time: heap-buffer-overflow in week at line 11 (the loop's <= 5), then heap-use-after-free in main at line 35 (total freed days), then a leak of 4 bytes, goal's line. Let total only add; free days in main after its last use, and free goal.
 ```
 ```hint
 The warm-up: the second drop frees the same block again, and ASan stops with "attempting double-free". In the stretch, valgrind says Invalid write of size 4, Invalid read of size 4, and definitely lost: 4 bytes in 1 blocks.
@@ -201,25 +201,25 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-ASan keeps a second, smaller copy of memory: the shadow. One shadow byte tells about 8 bytes of yours. `00` means all 8 are yours; `01` to `07`, only that many at the start. Other values mean none: `fa` is a redzone around a heap block, `fd` is freed memory. Before each load and store, gcc's added code reads the shadow byte first.
+ASan keeps a second, smaller copy of memory: the shadow. One shadow byte tells about 8 bytes of yours. `00` means all 8 are yours; `01` to `07`, only that many at the start. Other values mean none: `fa` is a red zone around a heap block, `fd` is freed memory. Before each load and store, gcc's added code reads the shadow byte first.
 
-A malloc of 20 bytes, the five days, looks like this in the shadow. Day 6's write lands in the byte marked 04 past its 4 good bytes, so the report points there: `[04]`.
+A malloc of 20 bytes, the five days, looks like this in the shadow. The sixth day's write lands in the byte marked 04 past its 4 good bytes, so the report points there: `[04]`.
 
 ```picture
-<svg viewBox="0 0 440 120" role="img" aria-label="memory in boxes of 8 bytes: a redzone, 8, 8 and 4 of 8 bytes yours, 20 in all, then redzones; under each box its one shadow byte: fa, 00, 00, 04, fa, fa">
+<svg viewBox="0 0 440 120" role="img" aria-label="memory in boxes of 8 bytes: a red zone, 8, 8 and 4 of 8 bytes yours, 20 in all, then red zones; under each box its one shadow byte: fa, 00, 00, 04, fa, fa">
 <g data-step="1"><text class="ink" x="8" y="22">memory, 8 bytes a box</text><rect class="line" x="8" y="30" width="64" height="24" rx="2"/><rect class="mark" x="80" y="30" width="64" height="24" rx="2"/><text class="mark" x="112" y="47" text-anchor="middle">8</text><rect class="mark" x="152" y="30" width="64" height="24" rx="2"/><text class="mark" x="184" y="47" text-anchor="middle">8</text><rect class="mark" x="224" y="30" width="64" height="24" rx="2"/><text class="mark" x="256" y="47" text-anchor="middle">4 of 8</text><rect class="line" x="296" y="30" width="64" height="24" rx="2"/><rect class="line" x="368" y="30" width="64" height="24" rx="2"/></g>
 <g data-step="2"><rect class="line" x="8" y="66" width="64" height="24" rx="2"/><text class="ink" x="40" y="83" text-anchor="middle">fa</text><rect class="line" x="80" y="66" width="64" height="24" rx="2"/><text class="ink" x="112" y="83" text-anchor="middle">00</text><rect class="line" x="152" y="66" width="64" height="24" rx="2"/><text class="ink" x="184" y="83" text-anchor="middle">00</text><rect class="line" x="224" y="66" width="64" height="24" rx="2"/><text class="mark" x="256" y="83" text-anchor="middle">04</text><rect class="line" x="296" y="66" width="64" height="24" rx="2"/><text class="ink" x="328" y="83" text-anchor="middle">fa</text><rect class="line" x="368" y="66" width="64" height="24" rx="2"/><text class="ink" x="400" y="83" text-anchor="middle">fa</text><text class="ink" x="8" y="114">shadow, 1 byte a box</text></g>
 </svg>
 ```
 
-A freed block stays marked `fd` for a while, in a quarantine, before malloc hands it out again. A use after free in that time is caught. The redzone's size is one of ASan's options; the peek asks a program for its own setting.
+A freed block stays marked `fd` for a while, in a quarantine, before malloc hands it out again. A use after free in that time is caught. The red zone's size is one of ASan's options; the peek asks a program for its own setting.
 
 ```peek
 dojo run sh -c 'ASAN_OPTIONS=help=1 ./scores 2>&1 | grep -A1 -E "^\s+redzone$"'
 ```
 
 ## mistakes
-- Reading only the last lines of an ASan report: the first line says what, the first `#` line with your file says where.
+- Reading only the last lines of an ASan report: the `ERROR` line says what, the first `#` line with your file says where.
 - Freeing inside a helper that only should read: the caller still uses the block.
 - Running valgrind on an ASan build: ASan quits and valgrind sees nothing. Build without -fsanitize first.
 
@@ -237,11 +237,10 @@ a: -fsanitize=address
 Next: preprocess, compile, link. Headers and two files make one program.
 
 ## checked
-- GCC manual, instrumentation options (-fsanitize=address), 16.2: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
-- GCC manual, warning options (-Wuse-after-free), 16.2: https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
-- google/sanitizers, AddressSanitizerAlgorithm (shadow memory), 2026-11: https://github.com/google/sanitizers/wiki/AddressSanitizerAlgorithm
-- Valgrind quick start (20 to 30 times slower), 3.27: https://valgrind.org/docs/manual/quick-start.html
-- Valgrind Memcheck manual (definitely lost), 3.27: https://valgrind.org/docs/manual/mc-manual.html
-- cppreference, free, 2026-11: https://en.cppreference.com/w/c/memory/free
-- Jens Gustedt, Modern C (C23 edition), 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, manual memory allocation, 2025: https://beej.us/guide/bgc/html/split/manual-memory-allocation.html
+- GCC manual, instrumentation options (-fsanitize=address, ASAN_OPTIONS), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
+- GCC manual, warning options (-Wuse-after-free), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html
+- AddressSanitizer, its algorithm (shadow memory, red zones, quarantine), 2026-11: https://github.com/google/sanitizers/wiki/AddressSanitizerAlgorithm
+- Valgrind quick start (20 to 30 times slower, 3.28 here), 2026-11: https://valgrind.org/docs/manual/quick-start.html
+- Valgrind Memcheck manual (definitely lost), 2026-11: https://valgrind.org/docs/manual/mc-manual.html
+- Chromium project, memory safety (around 70%), 2026-11: https://www.chromium.org/Home/chromium-security/memory-safety/
+- C23 working draft N3220 (7.24.3.3 free, 6.5.16 the conditional operator), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf

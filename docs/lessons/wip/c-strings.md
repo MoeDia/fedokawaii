@@ -61,7 +61,7 @@ the zero byte: the number 0, written as a char; it marks where a string ends
 counts the bytes before the zero byte; the zero itself is not counted
 ```
 
-So the zero is the only end a string has. Put `'\0'` at `name[3]` and every tool sees "Moh", though all 8 bytes are still there. Forget the zero, and printf and strlen keep reading past the array. That is the out of bounds read from day 98. Many old security holes began here.
+So the zero is the only end a string has. Put `'\0'` at `name[3]` and every tool sees "Moh", though all 8 bytes are still there. Forget the zero, and printf and strlen keep reading past the array. That is the out of bounds read from day 98.
 
 `size_t` is the type sizeof and strlen give back: a count of bytes, never below zero. A loop over bytes uses it for `i`.
 
@@ -70,7 +70,7 @@ an unsigned whole number type for sizes and counts; printf shows it with %zu
 ```
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim strings.c and press [[Enter]]. Type the example by hand, build it with -o strings, and run it with dojo run ./strings. Put your family name in, "Eldoush": predict the bytes line first.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim strings.c and [[Enter]]. Type the example by hand. Build it: your gcc line, with -o strings strings.c at its end. Type dojo run ./strings and press [[Enter]]. Put your family name in, "Eldoush": predict the bytes line first.
 
 Real: Make strings.c count a word's letters with no strlen. Start with `char word[] = "Fedora";` and `size_t n = 0;`, then a `while` loop that adds 1 to n until `word[n]` is `'\0'`. Then turn each small letter into a capital: a capital is 32 less. Print exactly these two lines:
 
@@ -79,13 +79,15 @@ Fedora: 6 letters, 7 bytes
 FEDORA
 ```
 
-Stretch: Change the start to `char word[6] = "Fedora";`. Predict: is there room for the zero? Build with your gcc line and read what gcc says. Put the old line back.
+Stretch: Change the start to `char word[6] = "Fedora";`. Predict: is there room for the zero? Build with your gcc line and read what gcc says. Put the old line back. Then explain it back: type nvim ~/notes/explain-c-strings.md and press [[Enter]], then i. In a few sentences of your own: what is a string in C, and how does printf know where it ends? Press [[Esc]], type :wq and press [[Enter]], then read the second hint.
 
 ```hint
 while (word[n] != '\0') { n++; } counts. A small letter is between 'a' and 'z': if (word[i] >= 'a' && word[i] <= 'z') { word[i] = word[i] - 32; } In C, `&&` means and.
 ```
 ```hint
 Six letters fill all six bytes, so the zero has no room. GCC 16's -Wextra says "initializer-string for array of 'char' truncates NUL terminator", and -Werror stops it. Without the flags, printf would read on past the end.
+
+Your words should say: an array of char, one byte a letter; a zero byte ends it; so it needs one byte more than its letters; printf and strlen read until the zero; with no zero they read past the array.
 ```
 
 ## check
@@ -124,8 +126,11 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-printf's format text never changes, so gcc keeps it as bytes in the program file's read-only part, zero and all. Its last bytes are `0a 00`: the newline, then the zero. Letters are numbers by an old agreement, ASCII: 'M' is 77, 'a' is 97. UTF-8, the way your files store text, keeps those same numbers, and gives other scripts more bytes a letter.
+printf's format text never changes, so gcc keeps it as bytes in the program file's read-only part, zero and all. Its last bytes are `0a 00` in hexadecimal: the newline, 10, then the zero. Letters are numbers by an old agreement, ASCII: 'M' is 77, 'a' is 97. UTF-8, the way your files store text, keeps those same numbers, and gives other scripts more bytes a letter.
 
+```term hexadecimal
+numbers in 16 digits, 0 to 9 and a to f: 0a is 10, ff is 255; two of them make one byte
+```
 ```term ASCII
 numbers 0 to 127 for English letters, digits, signs and controls like the newline
 ```
@@ -140,7 +145,7 @@ the usual way to store text as bytes on Linux: ASCII's numbers kept, one to four
 </svg>
 ```
 
-The peek builds strings.c into an object file and shows its read-only bytes with objdump. Find your first printf's text; it ends in `0a 00`, shown as two dots on the right.
+The peek builds strings.c into machine code, not yet a program, and shows its read-only bytes with objdump. Find your first printf's text; it ends in `0a 00`, shown as two dots on the right.
 
 ```peek
 dojo run sh -c 'gcc -std=c23 -c -o strings.o strings.c && objdump -s -j .rodata strings.o'
@@ -149,13 +154,13 @@ dojo run sh -c 'gcc -std=c23 -c -o strings.o strings.c && objdump -s -j .rodata 
 ## mistakes
 - `char word[6] = "Fedora";`: no room for the zero.
 - Taking `sizeof` for the letters: it counts the zero too; `strlen` does not.
-- Comparing strings with `==`: it compares where they are, not their letters; `strcmp` comes later.
+- Comparing strings with `==`: it compares where they are, not their letters; `strcmp` compares the letters.
 
 ## quiz
 ```quiz
 q: How many bytes does "dwl" take, the zero included?
 a: 4
-q: Which byte ends every C string?
+q: Which byte ends every C string, as C writes it?
 a: '\0'
 q: Which printf gap prints a string?
 a: %s
@@ -165,9 +170,9 @@ a: %s
 Next: pointers. The address of a value, kept in a variable of its own.
 
 ## checked
-- cppreference, string literals, 2026-11: https://en.cppreference.com/w/c/language/string_literal
-- cppreference, null-terminated byte strings, 2026-11: https://en.cppreference.com/w/c/string/byte
-- cppreference, strlen, 2026-11: https://en.cppreference.com/w/c/string/byte/strlen
-- GCC manual, warning options, 16.2: https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
-- Jens Gustedt, Modern C (C23 edition), chapter 6, 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, strings, 2025: https://beej.us/guide/bgc/html/split/strings.html
+- C23 working draft N3220 (6.4.5 string literals end in a zero, 6.7.11 an array's size from its string), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- C23 working draft N3220 (7.1.1 a string, 7.21 size_t, 7.23.6.1 printf's %s, 7.26.6.4 strlen), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GCC manual, warning options (-Wunterminated-string-initialization, in -Wextra), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html
+- RFC 20, ASCII, 1969: https://www.rfc-editor.org/rfc/rfc20.txt
+- RFC 3629, UTF-8: ASCII's numbers kept, one to four bytes, 2003: https://www.rfc-editor.org/rfc/rfc3629.txt
+- GNU Binutils, objdump (-s, -j), 2.47: https://sourceware.org/binutils/docs/binutils/objdump.html

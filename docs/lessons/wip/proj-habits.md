@@ -9,110 +9,189 @@ software: python 3.15
 ---
 ## remember
 ```quiz
-q: Which command shows the newest commits, one line each?
-a: git log --oneline
+q: Which two marks does git status --short put before a file it does not track?
+a: ??
 ```
 
 ## example
-A new project folder, and the story its commits tell:
+A folder with three things git does not track, before and after a .gitignore:
 
 ```bash
-cd "$(mktemp -d)" && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo "# habits" > README.md && git add README.md && git commit -q -m "add README"
-git log --format=%s
+git init -q -b main habits
+cd habits
+mkdir __pycache__
+touch __pycache__/habits.pyc habits.py habits.json
+git status --short
+printf '__pycache__/\nhabits.json\n' > .gitignore
+echo "with a .gitignore"
+git status --short
 ```
 ```output
-add README
+?? __pycache__/
+?? habits.json
+?? habits.py
+with a .gitignore
+?? .gitignore
+?? habits.py
 ```
 
 ## idea
-A .gitignore lists what git must never record: private folders, caches, secrets. Nothing in it ever ships.
+A .gitignore lists what git must not record: private files, caches, secrets. Each line is a pattern for names.
 
-```term commit message
-one short sentence that says what a commit does, as an order: add tests
+```term .gitignore
+a file of patterns, one a line; git leaves out the untracked files whose names match
 ```
 
-A project that others can trust shows three things. Its tests came first, so you can see what it promises. Its code came second. Its README came last, and says what the code really does.
+A name alone, like habits.json, matches that name anywhere below. A slash at the end, like __pycache__/, matches folders only. A star stands for any letters: *.log is every name that ends in .log. A line that starts with # is a note for people.
 
-```term reference project
-a small finished project to read and copy from, kept in docs/projects of the fedokawaii repository
-```
+What goes in? Three kinds of files.
+
+Files a program makes again by itself. Python keeps bytecode in __pycache__; a compiler makes a program.
+
+Files that are yours alone, such as the habits you ticked.
+
+Files that hold a secret, such as a key. Those belong outside the project too.
+
+The .gitignore itself is committed, so the next person has it. Make it the first commit: it only speaks for files git does not track yet. A file already committed stays tracked, whatever the list says.
 
 ## exercise
-Warm-up: Type mkdir -p ~/dojo/projects/habits and [[Enter]], then cd ~/dojo/projects/habits and [[Enter]]. Type git init and [[Enter]]. Predict: what does git log say before any commit?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/habits and press [[Enter]], then cd ~/dojo/projects/habits and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 116. Type touch habits.json and press [[Enter]]: it stands for the days you ticked. Predict, then type git status --short and press [[Enter]].
 
-Real: Make three commits, one idea each. First write test_habits.py with nvim, save with :wq, then git add it and commit it with the message add tests. Do the same for habits.py with the message add code. Last write README.md whose first line is "# habits" and whose second paragraph says what the project does; commit it as add README. Set git config user.name and user.email first.
+Real: Write .gitignore with nvim: two lines, __pycache__/ and habits.json. Type git status --short and press [[Enter]]: habits.json is gone from the list. Add .gitignore and commit it as "add .gitignore". Then write test_habits.py; x is a day done, a dot a day missed:
 
-Stretch: Write LICENSE. Its first line is MIT License and its next lines hold the copyright line, Copyright (c) 2026 and your name. Read the full text at opensource.org/license/mit and type it in. Commit it as add licence. The dojo never holds a password or a key: your history must not either.
+```python
+from habits import streak
+
+assert streak("xx.xxx") == 3
+assert streak("xx.") == 0
+print("ok")
+```
+
+Add it and commit it as "add tests". Then write habits.py:
+
+```python
+def streak(days):
+    return len(days.split(".")[-1])
+```
+
+Type python3 test_habits.py and press [[Enter]]: ok. Python made __pycache__ as it loaded habits.py; ls shows it. Add habits.py and commit it as "add code". Write a README.md as on day 117, with python3 test_habits.py under Tests; Run may say the same. Commit it as "add README". Type git status --short and press [[Enter]]: nothing.
+
+Stretch: Find the bug, change nothing. A friend commits key.txt, then writes key.txt into .gitignore and commits again. Does git still track key.txt? Can a stranger with a copy of the project read the key?
 
 ```hint
-git log prints an error before the first commit: your current branch does not have any commits yet.
+days.split(".") cuts the text at each dot; [-1] is the last piece. In the stretch: which files does .gitignore speak for?
 ```
 ```hint
-git add test_habits.py then git commit -m "add tests"; the same for habits.py and README.md. Check with git log --format=%s: the newest is on top; q leaves its pager.
+The warm-up: ?? habits.json. In the stretch, git still tracks key.txt: it was committed first. git rm --cached key.txt stops that and keeps the file. But the first commit still holds the key, so any copy can read it. The key itself must be changed.
 ```
 
 ## check
 ```check
-run: cd habits && git log --format=%s && head -n 1 README.md | cut -c3- && head -n 1 LICENSE
+run: cd habits && git check-ignore habits.json __pycache__/habits.pyc && git ls-files && git log --reverse --format=%s | grep -x -e 'add .gitignore' -e 'add tests' -e 'add code' -e 'add README' && python3 test_habits.py
 in: projects
-expect: add licence
-expect: add README
-expect: add code
+expect: habits.json
+expect: __pycache__/habits.pyc
+expect: .gitignore
+expect: README.md
+expect: habits.py
+expect: test_habits.py
+expect: add .gitignore
 expect: add tests
-expect: habits
-expect: MIT License
+expect: add code
+expect: add README
+expect: ok
 ```
 
 ## answer
-Four commits, in the order of the story, with the licence last.
+git ls-files lists what git tracks: the private file and the cache are not in it.
 
 ```do
-mkdir -p habits && cd habits && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo 'x' > test_habits.py && git add test_habits.py && git commit -q -m "add tests"
-echo 'x' > habits.py && git add habits.py && git commit -q -m "add code"
-printf '# habits\n\nA habit tracker for the terminal.\n' > README.md && git add README.md && git commit -q -m "add README"
-printf 'MIT License\n\nCopyright (c) 2026 Dia\n' > LICENSE && git add LICENSE && git commit -q -m "add licence"
+mkdir -p habits
+git -C habits init -q -b main
+git -C habits config user.name "Dia"
+git -C habits config user.email "dia@example.org"
+touch habits/habits.json
+printf '__pycache__/\nhabits.json\n' > habits/.gitignore
+git -C habits add .gitignore
+git -C habits commit -q -m "add .gitignore"
+```
+```file habits/test_habits.py
+from habits import streak
+
+assert streak("xx.xxx") == 3
+assert streak("xx.") == 0
+print("ok")
+```
+```do
+git -C habits add test_habits.py
+git -C habits commit -q -m "add tests"
+```
+```file habits/habits.py
+def streak(days):
+    return len(days.split(".")[-1])
+```
+```do
+git -C habits add habits.py
+git -C habits commit -q -m "add code"
+```
+```file habits/README.md
+# habits
+
+Counts how many days in a row you kept a habit.
+
+## Run
+
+    python3 test_habits.py
+
+## Tests
+
+    python3 test_habits.py
+```
+```do
+git -C habits add README.md
+git -C habits commit -q -m "add README"
 ```
 
 ## behind
-Git stores each commit as a snapshot and a pointer to its parent. The log you read is that chain, followed from the newest back to the first. A message is the only label a snapshot has, which is why it is worth a sentence.
+git status walks the folder and asks three questions of each file. Is it tracked? Then it is compared with the last commit. If not: does a pattern match it? Then it is left out. The rest get the two question marks.
+
+git add asks the same: it refuses an ignored file, unless you add -f, for force.
 
 ```picture
-<svg viewBox="0 0 440 80" role="img" aria-label="four commits in a chain: add tests, add code, add README, add licence, each pointing back to the one before">
-<g data-step="1"><path class="line" d="M10 20H90V50H10Z"/><text class="ink" x="20" y="40">tests</text></g>
-<g data-step="2"><path class="line" d="M120 20H200V50H120Z"/><text class="ink" x="134" y="40">code</text><path class="mark" d="M120 35H90"/></g>
-<g data-step="3"><path class="line" d="M230 20H310V50H230Z"/><text class="ink" x="238" y="40">README</text><path class="mark" d="M230 35H200"/></g>
-<g data-step="4"><path class="line" d="M340 20H430V50H340Z"/><text class="ink" x="352" y="40">licence</text><path class="mark" d="M340 35H310"/></g>
+<svg viewBox="0 0 440 150" role="img" aria-label="git asks of each file: tracked? then compare it; else does a pattern match? then leave it out; else show question marks">
+<g data-step="1"><rect class="line" x="8" y="8" width="150" height="32" rx="2"/><text class="ink" x="83" y="29" text-anchor="middle">tracked?</text><path class="line" d="M158 24H246M240 19L246 24L240 29"/><text class="soft" x="190" y="18">yes</text><text class="ink" x="256" y="29">compare it</text></g>
+<g data-step="2"><path class="line" d="M83 40V58M78 52L83 58L88 52"/><rect class="line" x="8" y="60" width="150" height="32" rx="2"/><text class="ink" x="83" y="81" text-anchor="middle">a pattern?</text><path class="line" d="M158 76H246M240 71L246 76L240 81"/><text class="soft" x="190" y="70">yes</text><text class="ink" x="256" y="81">leave it out</text></g>
+<g data-step="3"><path class="line" d="M83 92V110M78 104L83 110L88 104"/><rect class="mark" x="8" y="112" width="150" height="32" rx="2"/><text class="mark" x="83" y="133" text-anchor="middle">?? shown</text></g>
 </svg>
 ```
 
-The chain, as git prints it:
+The peek says which line of which file leaves a name out.
 
 ```peek
-git log --format=%h' '%s
+git -C ~/dojo/projects/habits check-ignore -v habits.json
 ```
 
 ## mistakes
-- One huge commit named final: no one can tell what it changed.
-- A commit that holds a password or a key: it stays in the history even after you delete the file.
-- A README written first and never changed: it describes code that no longer exists.
+- Writing .gitignore after the first commit: what is tracked stays tracked.
+- A secret kept in the project and hidden by .gitignore: one git add -f, and it is out.
+- Leaving .gitignore itself untracked: the next person has no list.
 
 ## quiz
 ```quiz
-q: How many ideas does one commit hold?
-a: one
-q: Fill the gap: git ___ -m "add tests" saves what was added.
-a: commit
-q: What does the law allow others to do with work that has no licence?
-a: nothing
+q: What do you call a file of name patterns that git leaves out?
+a: .gitignore
+q: Does .gitignore hide a file that is already committed?
+a: no
+q: What does a slash at the end of a pattern match?
+a: folders only
 ```
 
 ## next
-Next: The snake game and make test.
+Next: the snake game and make test.
 
 ## checked
-- Git, git-commit, 2.56: https://git-scm.com/docs/git-commit
-- Git, git-log (--format), 2.56: https://git-scm.com/docs/git-log
-- Open Source Initiative, The MIT License, 2026-11: https://opensource.org/license/mit
-- GitHub Docs, Licensing a repository, 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- Git manual (gitignore), 2.56: https://git-scm.com/docs/gitignore
+- Git manual (git check-ignore), 2.56: https://git-scm.com/docs/git-check-ignore
+- Git manual (git add, -f), 2.56: https://git-scm.com/docs/git-add
+- Git manual (git rm, --cached), 2.56: https://git-scm.com/docs/git-rm
+- The Python Language Reference (cached bytecode, __pycache__), 3.15: https://docs.python.org/3.15/reference/import.html#cached-bytecode-invalidation

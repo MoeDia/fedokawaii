@@ -9,110 +9,194 @@ software: python 3.15
 ---
 ## remember
 ```quiz
-q: Which command shows the newest commits, one line each?
-a: git log --oneline
+q: Which three questions does a README answer, in order?
+a: what is this, how do I run it, how do I know it works
 ```
 
 ## example
-A new project folder, and the story its commits tell:
+The start of a licence file, and its three first lines read back:
 
 ```bash
-cd "$(mktemp -d)" && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo "# site" > README.md && git add README.md && git commit -q -m "add README"
-git log --format=%s
+printf 'MIT License\n\nCopyright (c) 2026 Dia\n\nPermission is hereby granted, free of charge\n' > LICENSE
+head -n 3 LICENSE
+grep -c 'free of charge' LICENSE
 ```
 ```output
-add README
+MIT License
+
+Copyright (c) 2026 Dia
+1
 ```
 
 ## idea
 A licence is a file that says what others may do with your work. Without one, the law says: nothing.
 
-```term commit message
-one short sentence that says what a commit does, as an order: add tests
+```term copyright
+the law that gives a work to its maker; nobody else may copy or change it without leave
 ```
 
-A project that others can trust shows three things. Its tests came first, so you can see what it promises. Its code came second. Its README came last, and says what the code really does.
+You have copyright the moment you write a thing. You ask nobody and pay nothing.
 
-```term reference project
-a small finished project to read and copy from, kept in docs/projects of the fedokawaii repository
+```term licence
+a file that says what others may do with a work, and on what terms
 ```
+
+The file is named `LICENSE`, spelled the American way, so people and programs find it. Which text goes in? Never write your own: use a known one, whole.
+
+```term MIT
+the MIT License: anyone may use, change, share and sell the work, if its notice stays in each copy
+```
+
+The MIT text has three parts. The first gives leave. The second sets one condition: the copyright line and the leave stay in every copy. The third promises nothing: if the work breaks, the maker is not to blame.
+
+The year and the name on the copyright line are yours to fill in. Every other word stays as it is.
 
 ## exercise
-Warm-up: Type mkdir -p ~/dojo/projects/site and [[Enter]], then cd ~/dojo/projects/site and [[Enter]]. Type git init and [[Enter]]. Predict: what does git log say before any commit?
+Warm-up: Predict first. A stranger finds a page of yours with no licence. May they put it on their own site? Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/site and press [[Enter]], then cd ~/dojo/projects/site and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 116.
 
-Real: Make three commits, one idea each. First write test_site.py with nvim, save with :wq, then git add it and commit it with the message add tests. Do the same for index.html with the message add code. Last write README.md whose first line is "# site" and whose second paragraph says what the project does; commit it as add README. Set git config user.name and user.email first.
+Real: The test first. Write test_site.py with nvim:
 
-Stretch: Write LICENSE. Its first line is MIT License and its next lines hold the copyright line, Copyright (c) 2026 and your name. Read the full text at opensource.org/license/mit and type it in. Commit it as add licence. The dojo never holds a password or a key: your history must not either.
+```python
+page = open("index.html").read()
+
+assert "<title>" in page
+print("ok")
+```
+
+Add it and commit it as "add tests". Type `cp ~/dojo/site/index.html .` and press [[Enter]]: the page you made on day 80. Type python3 test_site.py and press [[Enter]]: ok. Add index.html and commit it as "add code". Write a README.md as on day 117. Run is python3 -m http.server 8000, Tests is python3 test_site.py. Commit it as "add README".
+
+Now the licence. Type `cp /usr/local/lib/fedokawaii/docs/projects/site/LICENSE .` and press [[Enter]]. Type `nvim LICENSE` and press [[Enter]]. Read all of it. Find the three parts. Make the copyright line say Copyright (c) 2026 and your own name, save and quit. Add it and commit it as "add licence".
+
+Stretch: Explain it back. Type nvim ~/notes/explain-proj-site.md and press [[Enter]], then i. In your own words: what may a stranger do with your site now, what must they keep, and what did you not promise? Save, then read the second hint.
 
 ```hint
-git log prints an error before the first commit: your current branch does not have any commits yet.
+Look for the sentences that start with Permission, The above copyright notice, and THE SOFTWARE IS PROVIDED.
 ```
 ```hint
-git add test_site.py then git commit -m "add tests"; the same for index.html and README.md. Check with git log --format=%s: the newest is on top; q leaves its pager.
+The warm-up: no; with no licence the law says nothing is allowed. If the test says No such file, you are not in ~/dojo/projects/site.
+
+Your words should say: copyright is yours from the start; with no licence nobody may copy or change the work; MIT lets anyone use, change, share and sell it; the copyright line and the leave stay in every copy; you promise nothing about how it works.
 ```
 
 ## check
 ```check
-run: cd site && git log --format=%s && head -n 1 README.md | cut -c3- && head -n 1 LICENSE
+run: cd site && git log --reverse --format=%s | grep -x -e 'add tests' -e 'add code' -e 'add README' -e 'add licence' && python3 test_site.py && head -n 1 LICENSE && grep -c '^Copyright (c) 2026 .' LICENSE && grep -c 'WITHOUT WARRANTY OF ANY KIND' LICENSE
 in: projects
-expect: add licence
-expect: add README
-expect: add code
 expect: add tests
-expect: site
+expect: add code
+expect: add README
+expect: add licence
+expect: ok
 expect: MIT License
+expect: 1
+expect: 1
 ```
 
 ## answer
-Four commits, in the order of the story, with the licence last.
+Four commits; the licence is the MIT text, whole, with one line filled in.
 
 ```do
-mkdir -p site && cd site && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo 'x' > test_site.py && git add test_site.py && git commit -q -m "add tests"
-echo 'x' > index.html && git add index.html && git commit -q -m "add code"
-printf '# site\n\nMy own page.\n' > README.md && git add README.md && git commit -q -m "add README"
-printf 'MIT License\n\nCopyright (c) 2026 Dia\n' > LICENSE && git add LICENSE && git commit -q -m "add licence"
+mkdir -p site
+git -C site init -q -b main
+git -C site config user.name "Dia"
+git -C site config user.email "dia@example.org"
+```
+```file site/test_site.py
+page = open("index.html").read()
+
+assert "<title>" in page
+print("ok")
+```
+```do
+git -C site add test_site.py
+git -C site commit -q -m "add tests"
+cp ../site/index.html site/
+git -C site add index.html
+git -C site commit -q -m "add code"
+```
+```file site/README.md
+# site
+
+My own page: what I read and what I make.
+
+## Run
+
+    python3 -m http.server 8000
+
+## Tests
+
+    python3 test_site.py
+```
+```do
+git -C site add README.md
+git -C site commit -q -m "add README"
+```
+```file site/LICENSE
+MIT License
+
+Copyright (c) 2026 Mohamed Eldoush
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+```do
+git -C site add LICENSE
+git -C site commit -q -m "add licence"
 ```
 
 ## behind
-Git stores each commit as a snapshot and a pointer to its parent. The log you read is that chain, followed from the newest back to the first. A message is the only label a snapshot has, which is why it is worth a sentence.
+Nothing runs a licence: it is read by people, and by programs that look for a file of that name. GitHub names the licence beside the project. Fedora does the same for every program on your PC: each package says its licence, and its text lies under /usr/share/licenses.
 
 ```picture
-<svg viewBox="0 0 440 80" role="img" aria-label="four commits in a chain: add tests, add code, add README, add licence, each pointing back to the one before">
-<g data-step="1"><path class="line" d="M10 20H90V50H10Z"/><text class="ink" x="20" y="40">tests</text></g>
-<g data-step="2"><path class="line" d="M120 20H200V50H120Z"/><text class="ink" x="134" y="40">code</text><path class="mark" d="M120 35H90"/></g>
-<g data-step="3"><path class="line" d="M230 20H310V50H230Z"/><text class="ink" x="238" y="40">README</text><path class="mark" d="M230 35H200"/></g>
-<g data-step="4"><path class="line" d="M340 20H430V50H340Z"/><text class="ink" x="352" y="40">licence</text><path class="mark" d="M340 35H310"/></g>
+<svg viewBox="0 0 440 116" role="img" aria-label="the MIT License in three parts: the leave to use, change and share; the notice that stays; no promise">
+<g data-step="1"><rect class="line" x="8" y="8" width="130" height="28" rx="2"/><text class="ink" x="73" y="27" text-anchor="middle">1 the leave</text><text class="ink" x="154" y="27">use, change, share and sell</text></g>
+<g data-step="2"><rect class="line" x="8" y="44" width="130" height="28" rx="2"/><text class="ink" x="73" y="63" text-anchor="middle">2 the terms</text><text class="ink" x="154" y="63">the notice stays in each copy</text></g>
+<g data-step="3"><rect class="line" x="8" y="80" width="130" height="28" rx="2"/><text class="ink" x="73" y="99" text-anchor="middle">3 the end</text><text class="ink" x="154" y="99">no promise that it works</text></g>
 </svg>
 ```
 
-The chain, as git prints it:
+Peek at the licences of four programs you use every day. Two of them name MIT, beside others.
 
 ```peek
-git log --format=%h' '%s
+rpm -q --qf '%{NAME}: %{LICENSE}\n' bash jq neovim python3
 ```
 
 ## mistakes
-- One huge commit named final: no one can tell what it changed.
-- A commit that holds a password or a key: it stays in the history even after you delete the file.
-- A README written first and never changed: it describes code that no longer exists.
+- No licence, because the project is small: then nobody may copy even one line of it.
+- A licence of your own words: no one knows what it allows, so no one dares to use the work.
+- Somebody else's picture or font in your project: your licence covers your own work only.
 
 ## quiz
 ```quiz
-q: How many ideas does one commit hold?
-a: one
-q: Fill the gap: git ___ -m "add tests" saves what was added.
-a: commit
 q: What does the law allow others to do with work that has no licence?
 a: nothing
+q: What is the licence file called?
+a: LICENSE
+q: Which licence lets anyone use, change, share and sell the work if its notice stays?
+a: MIT
 ```
 
 ## next
-Next: The habit tracker and its .gitignore.
+Next: the habit tracker and its .gitignore.
 
 ## checked
-- Git, git-commit, 2.56: https://git-scm.com/docs/git-commit
-- Git, git-log (--format), 2.56: https://git-scm.com/docs/git-log
 - Open Source Initiative, The MIT License, 2026-11: https://opensource.org/license/mit
-- GitHub Docs, Licensing a repository, 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- GitHub Docs (licensing a repository), 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- The Python Standard Library (http.server), 3.15: https://docs.python.org/3.15/library/http.server.html
+- Fedora Packaging Guidelines (license text, /usr/share/licenses), 2026-11: https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/
+- Git manual (git commit), 2.56: https://git-scm.com/docs/git-commit

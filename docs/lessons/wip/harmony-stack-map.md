@@ -29,55 +29,61 @@ It prints:
 ```
 
 ## idea
-Five letters and a newline: 6 bytes. But who did what? Your shell started two programs, echo and wc. Neither talks to the other. A pipe between them carries the bytes, and the pipe belongs to the kernel.
+Five letters and a newline: 6 bytes. But who did what? Bash ran echo, which is built into it, and started one more program, wc. A pipe carries the bytes from one to the other, and the pipe belongs to the kernel.
 
-Every program you wrote this year sits in a stack. Read it from the bottom.
+Every program you wrote sits on a stack of layers. Read it from the bottom.
 
 ```term hardware
 the machine itself: the processor, the memory, the disk, the screen
 ```
 
 ```term kernel
-Linux, the one program that owns the hardware and lends it to the others
+the core of the system: it runs programs and keeps the files; programs ask it for things
 ```
 
 ```term libc
-the C library every program calls to ask the kernel for something; glibc on Fedora
+the C library nearly every program calls to ask the kernel for something; glibc on Fedora
 ```
 
-```term stack
+```term software stack
 the layers on top of each other: hardware, kernel, libc, programs, languages, data
 ```
 
-Above libc come the programs: dwl, nvim, bash, wc. Above them come the languages. C, Rust, Python, Lua and Bash are all ways to write a program. Data sits across the whole stack: files, pipes and tables that programs hand to one another.
+Above libc come the programs: dwl, nvim, bash, wc. Then the languages, ways to write one more program. C and Rust become programs of their own; Python, Lua and Bash text is run by one. Data sits on top: files and tables that programs hand to one another.
 
-Parts 1 and 2 taught you the top. Part 3 follows one thing down and up through every layer.
+Each layer has its folder. /dev shows the hardware, /boot holds the kernel, /usr/lib64 libc, /usr/bin the programs. /etc holds their settings, /var what they keep, /home your data.
+
+Parts 1 and 2 taught you the top. Part 3 goes down and up through every layer.
 
 ## exercise
-Warm-up: Name the layers. Press [[Super+Return]]: a terminal opens. Type echo hello | wc -c and press [[Enter]]. You see 6. Now say out loud which layer made each part: who ran echo, who carried the bytes, who counted them.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type echo hello | wc -c and press [[Enter]]. You see 6. Say out loud who ran echo, who carried the bytes, who counted them.
 
-Real: Find the layers on this very PC. Type uname -sr and press [[Enter]]: the kernel's name and version. Type ldd /usr/bin/wc and press [[Enter]]: the list holds libc.so.6, the libc. Type file /usr/bin/wc and press [[Enter]]: a program in machine code.
+Real: Find the layers on this PC. Type uname -sr and press [[Enter]]: the kernel's name and version. Type ls /boot and press [[Enter]]: vmlinuz and that version, the kernel's file. Type ldd /usr/bin/wc and press [[Enter]]: libc.so.6, the libc. Type file /usr/bin/wc and press [[Enter]]: `ELF`, the mark of a program in machine code. Type rpm -qf /usr/bin/wc and press [[Enter]]: the package it came in, coreutils. Type rpm -q --requires coreutils | grep libc and press [[Enter]]: that package depends on libc.
 
-Stretch: Place five programs of yours. For dwl, nvim, bash, your Rust tool and a Python script, write down the language each is written in and the library it calls. Type ldd /usr/bin/nvim and press [[Enter]] to check your guess for nvim. Which of the five has no libc under it?
+```term dependency
+a package that another package needs to work; dnf installs it along with the other
+```
 
-Then keep the map: in ~/dojo/harmony write the six layers into stack.txt, bottom first, one to a line (hardware, kernel, libc, programs, languages, data). Type wc -l < stack.txt and press [[Enter]]: 6.
+Then keep the map. Type mkdir -p ~/dojo/harmony and press [[Enter]], then cd ~/dojo/harmony and [[Enter]]. Type nvim stack.txt and press [[Enter]]. Write the six layers of the box, bottom first, one to a line. Save and quit. Type paste -sd ' ' stack.txt and press [[Enter]]: one line, hardware first.
+
+Stretch: Predict which of these four names libc: /usr/local/bin/dwl, /usr/bin/nvim, your ~/dojo/rs/count, your ~/dojo/py/hello.py. Then type ldd and each path. One has no libc of its own. How does it reach the kernel all the same?
 
 ```hint
-A Python script is not a program of its own: python3 runs it. Ask what runs first.
+ldd says not a dynamic executable for a text file. Ask which program reads that text.
 ```
 ```hint
-Run ldd on /usr/bin/python3, then on the script's first line: the #! line names the program.
+The six lines: hardware, kernel, libc, programs, languages, data. The stretch: the first three name libc.so.6. hello.py is text: python3 runs it, and ldd /usr/bin/python3 names libc.so.6.
 ```
 
 ## check
 ```check
-run: wc -l < stack.txt
+run: paste -sd ' ' stack.txt
 in: harmony
-expect: 6
+expect: hardware kernel libc programs languages data
 ```
 
 ## answer
-The pipe is the kernel's. echo and wc are programs. Both call libc, and libc calls the kernel.
+The pipe is the kernel's. bash and wc are programs. Both call libc, and libc asks the kernel.
 
 ```file stack.txt
 hardware
@@ -89,45 +95,56 @@ data
 ```
 
 ## behind
-Whenever a program wants something it does not own, it asks the kernel. Printing, reading a file, opening a pipe: all the same kind of ask.
+When the PC starts, it climbs this stack from the bottom. Firmware, a small program on the main board, wakes the hardware and starts the boot loader. The boot loader loads the kernel and a small set of first files, the initrd. The kernel uses them to find your disk, then starts the first program, systemd. systemd starts all the others, up to the login screen, and dwl after you log in.
+
+```term boot loader
+the small program that shows the boot menu and loads the kernel into memory
+```
+
+```term systemd
+the first program of the running system; it starts the others and keeps their log
+```
 
 ```picture
-<svg viewBox="0 0 520 176" role="img" aria-label="six layers from hardware at the bottom to data at the top: hardware, kernel, libc, programs, languages, data">
-<g data-step="1"><rect class="line" x="120" y="132" width="280" height="30" rx="4"/><text class="ink" x="260" y="152" text-anchor="middle">hardware</text></g>
-<g data-step="2"><rect class="line" x="120" y="100" width="280" height="30" rx="4"/><text class="ink" x="260" y="120" text-anchor="middle">kernel</text></g>
-<g data-step="3"><rect class="line" x="120" y="68" width="280" height="30" rx="4"/><text class="ink" x="260" y="88" text-anchor="middle">libc</text></g>
-<g data-step="4"><rect class="line" x="120" y="36" width="280" height="30" rx="4"/><text class="ink" x="260" y="56" text-anchor="middle">programs</text></g>
-<g data-step="5"><rect class="mark" x="120" y="4" width="280" height="30" rx="4"/><text class="mark" x="260" y="24" text-anchor="middle">languages, data</text></g>
+<svg viewBox="0 0 440 208" role="img" aria-label="six layers, hardware at the bottom, then kernel, libc, programs, languages, and data on top">
+<g data-step="1"><rect class="line" x="80" y="172" width="280" height="28" rx="4"/><text class="ink" x="220" y="191" text-anchor="middle">hardware</text></g>
+<g data-step="2"><rect class="line" x="80" y="139" width="280" height="28" rx="4"/><text class="ink" x="220" y="158" text-anchor="middle">kernel</text></g>
+<g data-step="3"><rect class="line" x="80" y="106" width="280" height="28" rx="4"/><text class="ink" x="220" y="125" text-anchor="middle">libc</text></g>
+<g data-step="4"><rect class="line" x="80" y="73" width="280" height="28" rx="4"/><text class="ink" x="220" y="92" text-anchor="middle">programs</text></g>
+<g data-step="5"><rect class="line" x="80" y="40" width="280" height="28" rx="4"/><text class="ink" x="220" y="59" text-anchor="middle">languages</text></g>
+<g data-step="6"><rect class="mark" x="80" y="7" width="280" height="28" rx="4"/><text class="mark" x="220" y="26" text-anchor="middle">data</text></g>
 </svg>
 ```
 
-Peek at the kernel's line of the stack: the pipe is a file the kernel keeps.
+Peek at your last start: the seconds each step took, and their sum.
 
 ```peek
-ls -l /proc/self/fd
+systemd-analyze
 ```
 
-Numbers 0, 1 and 2 are the standard streams. Each is a link the kernel made for this very command.
-
 ## mistakes
-- Thinking a language is a layer of its own below the programs: it is a way to write one.
 - Thinking a pipe is something bash does: the kernel keeps it, bash only asks.
-- Counting libc as part of your program: it is shared, and ldd shows where it lives.
+- Counting libc as part of your program: it is shared, and ldd shows where it lies.
+- Thinking hello.py is a program of its own: python3 is the program, hello.py is its text.
 
 ## quiz
 ```quiz
 q: Which layer owns the pipe between echo and wc?
-a: The kernel
+a: the kernel
 q: Which layer do C, Rust and Python programs all call to reach the kernel?
 a: libc
-q: Is Python a program or a language?
-a: Both: a language, and python3 is the program that runs it
+q: Which program does the kernel start first?
+a: systemd
 ```
 
 ## next
-Next: the same tiny program in five languages, and the system calls they all end in.
+Next: one small program in five languages, and the system call they all end in.
 
 ## checked
-- Linux man-pages, pipe(7), 6.16: https://man7.org/linux/man-pages/man7/pipe.7.html
-- Linux man-pages, syscalls(2), 6.16: https://man7.org/linux/man-pages/man2/syscalls.2.html
-- ldd(1), glibc: https://man7.org/linux/man-pages/man1/ldd.1.html
+- Linux man-pages, pipe(7), 6.19: https://man7.org/linux/man-pages/man7/pipe.7.html
+- Linux man-pages, libc(7), 6.19: https://man7.org/linux/man-pages/man7/libc.7.html
+- Linux man-pages, ldd(1), 6.19: https://man7.org/linux/man-pages/man1/ldd.1.html
+- Linux man-pages, hier(7), 6.19: https://man7.org/linux/man-pages/man7/hier.7.html
+- systemd, bootup(7), 262: https://www.freedesktop.org/software/systemd/man/262/bootup.html
+- systemd, systemd-analyze(1), 262: https://www.freedesktop.org/software/systemd/man/262/systemd-analyze.html
+- rpm(8), -qf and --requires, 6.1: https://rpm.org/docs/6.1.x/man/rpm.8

@@ -119,25 +119,27 @@ the time a file's contents last changed; make compares these
 
 So change score.c, and make runs two lines: score.o, then main. main.o stays. Change score.h, and both objects are made again: both files include it. Change nothing, and make says `make: 'main' is up to date.`
 
-`CC = gcc` sets a make variable; `$(CC)` puts its value in. CFLAGS holds the track's flags once, for every line.
+`CC = gcc` sets a make variable; `$(CC)` puts its value in. `CFLAGS` holds the track's flags once, for every line.
 
 ## exercise
-Warm-up: In ~/dojo/c, start clean: dojo run rm -f main *.o. Day 105's objects were built without the track's flags, and make trusts times, not flags. Then nvim Makefile and type the example's. Each recipe line starts with a press of [[Tab]], not spaces. Save and quit with :wq. Run dojo run make: three gcc lines. Predict, then run it again. Then type dojo run touch score.c: it sets score.c's mtime to now, as a save does. Which lines does dojo run make print now?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]]. Start clean: type dojo run rm -f main *.o and press [[Enter]]. Day 105's objects were built without the track's flags, and make trusts times, not flags. Then open nvim Makefile and type the example's. Each recipe line starts with a press of [[Tab]], not spaces. Save and quit. Type dojo run make and press [[Enter]]: three gcc lines. Predict, then run it again. Then type dojo run touch score.c and press [[Enter]]: it sets score.c's mtime to now, as a save does. Which lines does dojo run make print now?
 
-Real: Below the three rules, add two targets that name no file; main stays first, as make starts there. `clean` removes main and every .o. `run` needs main and runs it. List both after `.PHONY:` on a line of its own, so a file called clean can never stop them. Then run dojo run make clean, and dojo run make -s run: -s stops make printing each command. Print exactly:
+Real: Below the three rules, add two targets that name no file; main stays first, as make starts there. `clean` removes main and every .o. `run` needs main and runs it. List both after `.PHONY:` on a line of its own, so a file called clean can never stop them. Then type dojo run make clean and press [[Enter]], then dojo run make -s run and [[Enter]]; -s stops make printing each command. Print exactly:
 
 ```text
 average 1210
 best 1230
 ```
 
-Stretch: make knows how to turn a .c into a .o by itself, using your CC and CFLAGS. Delete the recipe under main.o and under score.o; keep both rule lines, for score.h. Predict the lines make prints after dojo run make clean and dojo run make.
+Stretch: make knows how to turn a .c into a .o by itself, with your `CC` and `CFLAGS`. Delete the recipe under main.o and under score.o; keep both rule lines, for score.h. Predict the lines dojo run make clean and dojo run make print. Then explain it back in nvim ~/notes/explain-c-make.md and press i. In your own words: how does make know what to build again? Save, then read the second hint.
 
 ```hint
 clean's recipe is rm -f main *.o. run's prerequisite is main, its recipe ./main. The last line: .PHONY: clean run
 ```
 ```hint
 In the warm-up, the second make says make: 'main' is up to date. After touch score.c, two lines: gcc ... -c score.c, then the link. In the stretch, make's own rule prints gcc, your flags, then -c -o main.o main.c.
+
+Your words should say: a rule names a target and its prerequisites; make compares their mtimes; a target that is missing or older is made again; so is all that is made from it; the rest is left alone.
 ```
 
 ## check
@@ -206,7 +208,7 @@ dojo run sh -c 'make -s && touch score.c && make --debug=basic | grep -E "newer|
 ```
 
 ## mistakes
-- Spaces where the Tab goes: make stops with `missing separator`, and may ask "did you mean TAB".
+- Spaces where the Tab goes: make stops with `missing separator`, and may add `did you mean TAB`.
 - A prerequisite left out, like score.h: change it, and make calls a stale program up to date.
 - No `.PHONY`: a file named clean, and make clean says `'clean' is up to date`.
 - Old objects built with other flags: make compares times, not flags; make clean first.
@@ -226,8 +228,7 @@ Next: gdb. Stop a running program at a line and look at its variables.
 
 ## checked
 - GNU make manual, rules, recipes, phony targets, implicit rules, variables, 4.4.1: https://www.gnu.org/software/make/manual/make.html
-- GNU make manual, catalogue of built-in rules, 4.4.1: https://www.gnu.org/software/make/manual/html_node/Catalogue-of-Rules.html
-- GNU make manual, options summary (-s, --debug), 4.4.1: https://www.gnu.org/software/make/manual/html_node/Options-Summary.html
-- GCC manual, overall options (-c, -o), 16.2: https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html
-- stat(2), Linux man-pages, 2026-11: https://man7.org/linux/man-pages/man2/stat.2.html
+- GCC manual, overall options (-c, -o), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Overall-Options.html
+- Linux man-pages, stat(2), 6.19: https://man7.org/linux/man-pages/man2/stat.2.html
+- Linux man-pages, inode(7), mtime, 6.19: https://man7.org/linux/man-pages/man7/inode.7.html
 - dwl Makefile, v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/Makefile

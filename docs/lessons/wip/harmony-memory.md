@@ -10,9 +10,9 @@ software: gcc 16.2
 ## remember
 ```quiz
 q: What does a string look like when it crosses the C ABI?
-a: A pointer to bytes
+a: a pointer to bytes
 q: What does ctypes.CDLL open?
-a: A shared library
+a: a shared library
 ```
 
 ## example
@@ -30,18 +30,18 @@ Three, then two. The count includes the call's own argument:
 ```
 
 ## idea
-Every program asks the system for memory. The question in every language is the same: who owns it, and who gives it back?
-
-```term owner
-the one name or scope that is responsible for giving a piece of memory back
-```
+Every program asks the system for memory. The question in every language is the same: who gives it back, and when?
 
 ```term free
-to hand memory back so it can be used again; a second free of the same pointer is a crash
+to hand memory back so it can be used again; a second free of the same pointer is a bug
 ```
 
 ```term leak
 memory nobody can reach and nobody freed: it stays taken until the program ends
+```
+
+```term owner
+the one name that holds a value in Rust; when it goes away, the value is freed
 ```
 
 ```term garbage collector
@@ -50,33 +50,49 @@ a part of the language runtime that finds memory nobody can reach and frees it f
 
 Four answers:
 
-C: you. malloc takes, free gives back. The compiler does not check. Forget free and you leak; free twice and you crash; use after free and you read garbage.
+C: you. malloc takes, free gives back. The compiler does not keep count. Forget free, and you leak. Free twice, or use it after, and anything may happen.
 
-Rust: the compiler. Each value has one owner. When the owner goes out of scope, Rust frees it, at a spot decided while compiling. Hand it on and the first name is dead (a move). No collector, no runtime cost.
+Rust: the compiler. Each value has one owner. When the owner goes away, the value is freed, at a place decided while compiling. Hand it on, and the old name is dead: a move.
 
-Python: the runtime, by counting. Every object counts how many names hold it. At zero it is freed at once. A separate collector catches circles that count each other.
+Python: the runtime, by counting. Every object knows how many hold it. At zero it is freed at once. A garbage collector also runs now and then, for circles of objects that hold each other.
 
-Lua: the runtime, by tracing. A collector now and then walks from the live names and frees what it did not reach. You never free it.
+Lua: the runtime, by walking. Its garbage collector starts from the names still in use and frees what it cannot reach.
 
-The price: C is fastest and most dangerous. Rust is as fast, but the compiler argues with you. Python and Lua are safe, but spend time and memory on bookkeeping. This is why dwl is C, and why the scripts around it are not.
+The price: C is fast and trusts you. Rust is as fast, and its compiler argues with you first. Python and Lua never argue, but spend time and memory on the bookkeeping.
 
 ## exercise
-Warm-up: In ~/dojo/harmony type the Python example and read both numbers. Why is the first one not 2?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/harmony and press [[Enter]]. Predict, then type the example's line and press [[Enter]]. Two names hold the list: why does it print 3 first?
 
-Real: Write C that owns a string. Type cat > own.c, paste the lines below, press [[Ctrl+D]], then gcc -g -o own own.c and ./own: it prints hi.
+Real: Write C that gives back what it took. Type nvim own.c and press [[Enter]], then write:
 
-Stretch: Remove the free(s); line, build with gcc -fsanitize=address -g -o leak own.c and run ./leak. Read what the report names: the function that took the memory and the line.
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void)
+{
+    char *s = strdup("hi");
+    puts(s);
+    free(s);
+    return 0;
+}
+```
+
+strdup mallocs a copy of a string, as on day 103. Save and quit. Type dojo run gcc -std=c23 -g -fsanitize=address -o own own.c and press [[Enter]], then dojo run ./own and [[Enter]]: hi.
+
+Stretch: Type cp own.c leak.c and press [[Enter]]. In leak.c, take the free line out. Build it as leak, with leak.c, and run it. Which function took the bytes nobody freed, and on which line was it called? Then think: the same slip in Rust or Python. Who would have caught it, and when?
 
 ```hint
-The count includes the argument that getrefcount itself was given: a hidden third holder.
+getrefcount is a function: its own argument holds the list too. In the report, read the lines under Direct leak.
 ```
 ```hint
-The report starts with "Direct leak" and the line below it names strdup and the line of main.
+The warm-up: a, b and the call's own argument: three. The stretch: Direct leak of 3 byte(s), in strdup, called from main at leak.c:7. Rust has no free to forget: the compiler puts it in when the owner goes away. Python frees the string when its count reaches zero, while the program runs.
 ```
 
 ## check
 ```check
-run: ./own
+run: dojo run ./own
 in: harmony
 expect: hi
 ```
@@ -88,28 +104,44 @@ In C, you own it and you free it.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-int main(void) { char *s = strdup("hi"); puts(s); free(s); return 0; }
+
+int main(void)
+{
+    char *s = strdup("hi");
+    puts(s);
+    free(s);
+    return 0;
+}
 ```
 
 ```do
-gcc -g -o own own.c
+dojo run gcc -std=c23 -g -fsanitize=address -o own own.c
 ```
 
 ## behind
-Rust shows its rule when it runs:
+Rust lets you watch it. Drop holds what to do when a value goes away:
 
-```bash
-cat > o.rs <<'EOF'
-struct Pet(&'static str);
-impl Drop for Pet { fn drop(&mut self) { println!("drop {}", self.0); } }
-fn main() { let a = Pet("hi"); let b = a; println!("moved"); drop(b); println!("end"); }
-EOF
-rustc o.rs && ./o
+```rust
+struct Pet(String);
+
+impl Drop for Pet {
+    fn drop(&mut self) {
+        println!("drop {}", self.0);
+    }
+}
+
+fn main() {
+    let a = Pet(String::from("hi"));
+    let b = a;
+    println!("moved");
+    drop(b);
+    println!("end");
+}
 ```
 
-moved, then drop hi, then end. After let b = a the name a is empty: the compiler refuses any use of it. Lua's collector can be seen too. In luajit, collectgarbage("count") gives the kilobytes in use. Fill a table, set it to nil and call collectgarbage(): the number falls.
+It prints moved, drop hi, end. After let b = a, the compiler refuses any use of a.
 
-When memory crosses the C ABI (last lesson), the rule must be said out loud: whoever allocated frees, with the same library's free. A Python string given to C is Python's to free; a malloc from C given to Python is C's.
+When memory crosses the C ABI, the rule must be said out loud: whoever took it frees it, with the same library's free. A Python string lent to C stays Python's to free.
 
 ```picture
 <svg viewBox="0 0 520 150" role="img" aria-label="Who frees: C you, Rust the compiler, Python the count, Lua the collector">
@@ -125,28 +157,31 @@ Peek at the count of a thing nobody else holds:
 python3 -c 'import sys; print(sys.getrefcount([]))'
 ```
 
-One: the temporary list is held only by the call.
+It prints 1: only the call itself holds the list.
 
 ## mistakes
-- Forgetting free in C, then the program grows until it dies.
+- Forgetting free in C: the program grows as long as it runs.
 - Freeing twice, or using the pointer after free.
-- Freeing in C a thing that another allocator made.
+- Giving C's free a thing that another library made: use that library's own free.
 
 ## quiz
 ```quiz
 q: Who frees memory in Rust?
-a: The owner, when it leaves scope
+a: the owner, when it goes away
 q: How does Python know an object can go?
-a: Its count reaches zero
+a: its count reaches zero
 q: What finds unreachable memory in Lua?
-a: The garbage collector
+a: the garbage collector
 ```
 
 ## next
 Next: programs as services, systemd units, sockets and a database.
 
 ## checked
-- AddressSanitizer, gcc: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
-- Python getrefcount, 3: https://docs.python.org/3/library/sys.html#sys.getrefcount
-- Rust ownership, book: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
-- Lua GC, 5.5: https://www.lua.org/manual/5.5/manual.html#2.5
+- GCC manual, instrumentation options (-fsanitize=address, LeakSanitizer), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
+- Linux man-pages, malloc(3), 6.19: https://man7.org/linux/man-pages/man3/malloc.3.html
+- The Python Standard Library (sys.getrefcount), 3.15: https://docs.python.org/3.15/library/sys.html#sys.getrefcount
+- The Python Standard Library (gc), 3.15: https://docs.python.org/3.15/library/gc.html
+- The Rust Book ch. 4.1 What Is Ownership, 1.99: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
+- The Rust Book ch. 15.3 the Drop trait, 1.99: https://doc.rust-lang.org/book/ch15-03-drop.html
+- Lua 5.5 manual, garbage collection, 5.5: https://www.lua.org/manual/5.5/manual.html#2.5

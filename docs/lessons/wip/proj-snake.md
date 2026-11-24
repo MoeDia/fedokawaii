@@ -9,110 +9,265 @@ software: python 3.15
 ---
 ## remember
 ```quiz
-q: Which command shows the newest commits, one line each?
-a: git log --oneline
+q: In a Makefile, which line says that test is not the name of a file?
+a: .PHONY: test
+q: Does .gitignore hide a file that is already committed?
+a: no
 ```
 
 ## example
-A new project folder, and the story its commits tell:
+One rule of the snake game, a test for it, and a Makefile that builds and runs the test at one command:
 
+```file game.c
+bool hits_wall(int x, int y)
+{
+    return x < 0 || x >= 40 || y < 0 || y >= 20;
+}
+```
+```file test.c
+#include <assert.h>
+#include <stdio.h>
+
+bool hits_wall(int x, int y);
+
+int main(void)
+{
+    assert(hits_wall(-1, 5));
+    assert(!hits_wall(39, 19));
+    puts("ok");
+    return 0;
+}
+```
 ```bash
-cd "$(mktemp -d)" && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo "# snake" > README.md && git add README.md && git commit -q -m "add README"
-git log --format=%s
+printf 'test: test.c game.c\n\tgcc -std=c23 -o test-run test.c game.c\n\t./test-run\n' > Makefile
+make test
 ```
 ```output
-add README
+gcc -std=c23 -o test-run test.c game.c
+./test-run
+ok
 ```
 
 ## idea
-A project has one command that proves it works. In C that is often make test, which builds and runs the tests.
+A project has one command that proves it works. In C that is often make test, which builds and runs the tests. Nobody has to remember the steps, so everybody runs them.
 
-```term commit message
-one short sentence that says what a commit does, as an order: add tests
+C's assert is the twin of Python's, from day 62. True: nothing happens. False: the program stops and says which line.
+
+A test can be small or big.
+
+```term unit test
+a test of one small piece alone, such as one function
 ```
 
-A project that others can trust shows three things. Its tests came first, so you can see what it promises. Its code came second. Its README came last, and says what the code really does.
+assert(hits_wall(-1, 5)) belongs to a unit test. When it fails, you know which function is wrong. But every piece can be right, and the pieces still not fit.
 
-```term reference project
-a small finished project to read and copy from, kept in docs/projects of the fedokawaii repository
+```term integration test
+a test of the pieces together, such as the whole program run the way a user runs it
 ```
+
+Running ./snake and looking at what it prints is an integration test. It says less about where a fault is, and more about whether the game works. So a project has many unit tests, which are quick, and a few integration tests.
+
+make stops at the first command whose exit code is not 0. A failed assert ends that way, and so does a grep that finds nothing.
 
 ## exercise
-Warm-up: Type mkdir -p ~/dojo/projects/snake and [[Enter]], then cd ~/dojo/projects/snake and [[Enter]]. Type git init and [[Enter]]. Predict: what does git log say before any commit?
+Warm-up: Press [[Super+Return]]: a terminal opens. Make ~/dojo/projects/snake a repository as on day 119: mkdir, cd, git init, the two git config lines. Write .gitignore with two lines, snake and test-run. Commit it as "add .gitignore". Predict: is x 40, y 19 in the wall? And x 39?
 
-Real: Make three commits, one idea each. First write test_snake.c with nvim, save with :wq, then git add it and commit it with the message add tests. Do the same for snake.c with the message add code. Last write README.md whose first line is "# snake" and whose second paragraph says what the project does; commit it as add README. Set git config user.name and user.email first.
+Real: The tests first. Write game.h and test.c:
 
-Stretch: Write LICENSE. Its first line is MIT License and its next lines hold the copyright line, Copyright (c) 2026 and your name. Read the full text at opensource.org/license/mit and type it in. Commit it as add licence. The dojo never holds a password or a key: your history must not either.
+```c
+#ifndef GAME_H
+#define GAME_H
+
+bool hits_wall(int x, int y);
+
+#endif
+```
+
+```c
+#include <assert.h>
+#include <stdio.h>
+#include "game.h"
+
+int main(void)
+{
+    assert(hits_wall(-1, 5));
+    assert(hits_wall(40, 19));
+    assert(!hits_wall(39, 19));
+    puts("ok");
+    return 0;
+}
+```
+
+Write the Makefile. Each recipe line starts with [[Tab]]:
+
+```make
+CFLAGS = -std=c23 -Wall -Wextra -Werror
+
+snake: main.c game.c game.h
+	gcc $(CFLAGS) -o snake main.c game.c
+
+test: test.c game.c game.h snake
+	gcc $(CFLAGS) -o test-run test.c game.c
+	./test-run
+	./snake | grep -x "board 40 by 20"
+
+.PHONY: test
+```
+
+Commit the three as "add tests". Type dojo run make test and press [[Enter]]: No rule to make target, as game.c is missing. Write game.c: the example's lines, with #include "game.h" above them. Write main.c, a program that prints board 40 by 20 and a newline. Type dojo run make test and press [[Enter]]: the last lines are ok and board 40 by 20, each below its command. Commit both as "add code". Write a README.md as on day 117: make && ./snake under Run, make test under Tests. Commit it as "add README".
+
+Stretch: Predict first. In game.c, change >= 40 to > 40. Which test fails: the unit test, the integration test, or both? Type dojo run make test and press [[Enter]]. Then change it back and run the tests once more.
 
 ```hint
-git log prints an error before the first commit: your current branch does not have any commits yet.
+grep -x wants the whole line to match, letter for letter. Compare main.c's text with the Makefile's.
 ```
 ```hint
-git add test_snake.c then git commit -m "add tests"; the same for snake.c and README.md. Check with git log --format=%s: the newest is on top; q leaves its pager.
+The warm-up: x 40 is in the wall, x 39 is the last free column. main.c is hello.c from day 96 with another text: printf("board 40 by 20\n");
+
+The stretch: the unit test fails, Assertion `hits_wall(40, 19)' failed, and make stops there. The integration test never runs. It would pass: the board is still 40 by 20.
 ```
 
 ## check
 ```check
-run: cd snake && git log --format=%s && head -n 1 README.md | cut -c3- && head -n 1 LICENSE
+run: cd snake && git log --reverse --format=%s | grep -x -e 'add .gitignore' -e 'add tests' -e 'add code' -e 'add README' && dojo run make -s test
 in: projects
-expect: add licence
-expect: add README
-expect: add code
+expect: add .gitignore
 expect: add tests
-expect: snake
-expect: MIT License
+expect: add code
+expect: add README
+expect: ok
+expect: board 40 by 20
 ```
 
 ## answer
-Four commits, in the order of the story, with the licence last.
+One command, a unit test and an integration test.
 
 ```do
-mkdir -p snake && cd snake && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo 'x' > test_snake.c && git add test_snake.c && git commit -q -m "add tests"
-echo 'x' > snake.c && git add snake.c && git commit -q -m "add code"
-printf '# snake\n\nSnake in the terminal.\n' > README.md && git add README.md && git commit -q -m "add README"
-printf 'MIT License\n\nCopyright (c) 2026 Dia\n' > LICENSE && git add LICENSE && git commit -q -m "add licence"
+mkdir -p snake
+git -C snake init -q -b main
+git -C snake config user.name "Dia"
+git -C snake config user.email "dia@example.org"
+printf 'snake\ntest-run\n' > snake/.gitignore
+git -C snake add .gitignore
+git -C snake commit -q -m "add .gitignore"
+```
+```file snake/game.h
+#ifndef GAME_H
+#define GAME_H
+
+bool hits_wall(int x, int y);
+
+#endif
+```
+```file snake/test.c
+#include <assert.h>
+#include <stdio.h>
+#include "game.h"
+
+int main(void)
+{
+    assert(hits_wall(-1, 5));
+    assert(hits_wall(40, 19));
+    assert(!hits_wall(39, 19));
+    puts("ok");
+    return 0;
+}
+```
+```file snake/Makefile
+CFLAGS = -std=c23 -Wall -Wextra -Werror
+
+snake: main.c game.c game.h
+	gcc $(CFLAGS) -o snake main.c game.c
+
+test: test.c game.c game.h snake
+	gcc $(CFLAGS) -o test-run test.c game.c
+	./test-run
+	./snake | grep -x "board 40 by 20"
+
+.PHONY: test
+```
+```do
+git -C snake add game.h test.c Makefile
+git -C snake commit -q -m "add tests"
+```
+```file snake/game.c
+#include "game.h"
+
+bool hits_wall(int x, int y)
+{
+    return x < 0 || x >= 40 || y < 0 || y >= 20;
+}
+```
+```file snake/main.c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("board 40 by 20\n");
+    return 0;
+}
+```
+```do
+git -C snake add game.c main.c
+git -C snake commit -q -m "add code"
+```
+```file snake/README.md
+# snake
+
+Snake in the terminal, its first step: the board.
+
+## Run
+
+    make && ./snake
+
+## Tests
+
+    make test
+```
+```do
+git -C snake add README.md
+git -C snake commit -q -m "add README"
 ```
 
 ## behind
-Git stores each commit as a snapshot and a pointer to its parent. The log you read is that chain, followed from the newest back to the first. A message is the only label a snapshot has, which is why it is worth a sentence.
+assert is a macro. The preprocessor pastes code in its place. When the claim is false, that code prints the file, the line and the words, then calls abort, which ends the program. Built with `-DNDEBUG`, every assert is left out, as python -O does.
+
+`.PHONY` matters here. Without it, a file named test could stop make test: make would say it is up to date, and test nothing.
 
 ```picture
-<svg viewBox="0 0 440 80" role="img" aria-label="four commits in a chain: add tests, add code, add README, add licence, each pointing back to the one before">
-<g data-step="1"><path class="line" d="M10 20H90V50H10Z"/><text class="ink" x="20" y="40">tests</text></g>
-<g data-step="2"><path class="line" d="M120 20H200V50H120Z"/><text class="ink" x="134" y="40">code</text><path class="mark" d="M120 35H90"/></g>
-<g data-step="3"><path class="line" d="M230 20H310V50H230Z"/><text class="ink" x="238" y="40">README</text><path class="mark" d="M230 35H200"/></g>
-<g data-step="4"><path class="line" d="M340 20H430V50H340Z"/><text class="ink" x="352" y="40">licence</text><path class="mark" d="M340 35H310"/></g>
+<svg viewBox="0 0 440 136" role="img" aria-label="make test: build, then the unit test of hits_wall, then the integration test of the whole game; each must end with 0 for the next to run">
+<g data-step="1"><rect class="line" x="8" y="8" width="130" height="28" rx="2"/><text class="ink" x="73" y="27" text-anchor="middle">build</text><text class="ink" x="154" y="27">gcc makes test-run</text></g>
+<g data-step="2"><path class="line" d="M73 36V52M68 47L73 52L78 47"/><rect class="line" x="8" y="54" width="130" height="28" rx="2"/><text class="ink" x="73" y="73" text-anchor="middle">unit</text><text class="ink" x="154" y="73">one function: hits_wall</text></g>
+<g data-step="3"><path class="line" d="M73 82V98M68 93L73 98L78 93"/><rect class="mark" x="8" y="100" width="130" height="28" rx="2"/><text class="mark" x="73" y="119" text-anchor="middle">integration</text><text class="ink" x="154" y="119">the whole program: ./snake</text></g>
 </svg>
 ```
 
-The chain, as git prints it:
+The finished snake has eight unit tests behind the same command. The peek lists their names.
 
 ```peek
-git log --format=%h' '%s
+grep '^static void test_' /usr/local/lib/fedokawaii/docs/projects/snake/test.c
 ```
 
 ## mistakes
-- One huge commit named final: no one can tell what it changed.
-- A commit that holds a password or a key: it stays in the history even after you delete the file.
-- A README written first and never changed: it describes code that no longer exists.
+- Spaces in front of a recipe line: make says missing separator. It wants a Tab.
+- Only integration tests: one fails, and you search the whole program for the fault.
+- A test that prints FAIL and ends with exit code 0: make goes on as if all were well.
 
 ## quiz
 ```quiz
-q: How many ideas does one commit hold?
-a: one
-q: Fill the gap: git ___ -m "add tests" saves what was added.
-a: commit
-q: What does the law allow others to do with work that has no licence?
-a: nothing
+q: Which command builds and runs a C project's tests?
+a: make test
+q: What do you call a test of one function alone?
+a: a unit test
+q: What do you call a test of the whole program, run as a user runs it?
+a: an integration test
 ```
 
 ## next
-Next: The duplicate finder and its benchmark.
+Next: the duplicate finder and its benchmark.
 
 ## checked
-- Git, git-commit, 2.56: https://git-scm.com/docs/git-commit
-- Git, git-log (--format), 2.56: https://git-scm.com/docs/git-log
-- Open Source Initiative, The MIT License, 2026-11: https://opensource.org/license/mit
-- GitHub Docs, Licensing a repository, 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- GNU make manual, phony targets, errors in recipes, 4.4.1: https://www.gnu.org/software/make/manual/make.html
+- Linux man-pages, assert(3), 6.19: https://man7.org/linux/man-pages/man3/assert.3.html
+- The Rust Book ch. 11.3 Test Organization (unit and integration tests), 1.99: https://doc.rust-lang.org/book/ch11-03-test-organization.html
+- GNU grep manual, -x and the exit status, 3.12: https://www.gnu.org/software/grep/manual/grep.html

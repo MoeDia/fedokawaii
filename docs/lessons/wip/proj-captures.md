@@ -14,15 +14,28 @@ a: git log --oneline
 ```
 
 ## example
-A new project folder, and the story its commits tell:
+A tiny project, saved in three commits. Its log tells how it was made:
 
 ```bash
-cd "$(mktemp -d)" && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo "# captures" > README.md && git add README.md && git commit -q -m "add README"
+git init -q -b main captures
+cd captures
+git config user.name "Dia"
+git config user.email "dia@example.org"
+echo 'from captures import month' > test_names.py
+git add test_names.py
+git commit -q -m "add tests"
+echo 'month = "2026-11"' > captures.py
+git add captures.py
+git commit -q -m "add code"
+echo "# captures" > README.md
+git add README.md
+git commit -q -m "add README"
 git log --format=%s
 ```
 ```output
 add README
+add code
+add tests
 ```
 
 ## idea
@@ -34,63 +47,111 @@ one short sentence that says what a commit does, as an order: add tests
 
 A project that others can trust shows three things. Its tests came first, so you can see what it promises. Its code came second. Its README came last, and says what the code really does.
 
+The log puts the newest commit on top, so read the story from the bottom up. git log --reverse turns the list around: the oldest on top.
+
+Over the next six days you make six small projects, one idea each. Each has a bigger, finished twin.
+
 ```term reference project
 a small finished project to read and copy from, kept in docs/projects of the fedokawaii repository
 ```
 
+On this PC that folder is /usr/local/lib/fedokawaii/docs/projects. The finished captures names your screenshots by the month they were taken. Yours finds the month in a name.
+
 ## exercise
-Warm-up: Type mkdir -p ~/dojo/projects/captures and [[Enter]], then cd ~/dojo/projects/captures and [[Enter]]. Type git init and [[Enter]]. Predict: what does git log say before any commit?
+Warm-up: Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/captures and press [[Enter]], then cd ~/dojo/projects/captures and [[Enter]]. Type git init -b main and press [[Enter]]. Predict: what does git log say before any commit? Type git log and press [[Enter]].
 
-Real: Make three commits, one idea each. First write test_names.py with nvim, save with :wq, then git add it and commit it with the message add tests. Do the same for captures.py with the message add code. Last write README.md whose first line is "# captures" and whose second paragraph says what the project does; commit it as add README. Set git config user.name and user.email first.
+Real: Type git config user.name "Dia" and press [[Enter]], then git config user.email "dia@example.org" and [[Enter]]. The test comes first. Type nvim test_names.py and press [[Enter]], then i. Type:
 
-Stretch: Write LICENSE. Its first line is MIT License and its next lines hold the copyright line, Copyright (c) 2026 and your name. Read the full text at opensource.org/license/mit and type it in. Commit it as add licence. The dojo never holds a password or a key: your history must not either.
+```python
+from captures import month
+
+assert month("2026-11-24_0915.png") == "2026-11"
+print("ok")
+```
+
+Press [[Esc]], type :wq and press [[Enter]]. Type python3 test_names.py and press [[Enter]]: No module named 'captures'. The test fails first, as on day 62. Type git add test_names.py and press [[Enter]], then git commit -m "add tests" and [[Enter]].
+
+Now captures.py, written and saved the same way:
+
+```python
+def month(name):
+    return name[:7]
+```
+
+name[:7] is the first seven characters of name. Run the test again: ok. Add captures.py and commit it as "add code". Last, README.md: its first line is # captures, then an empty line, then one line that says what the project does. Add it and commit it as "add README". Type git log --format=%s and press [[Enter]]: three messages, the newest on top. Press q if a pager holds them.
+
+Stretch: Type git log --reverse --format=%s and press [[Enter]]. Is it the story in order? Then think: a friend's project has one commit, named final. Name two things its history cannot tell you.
 
 ```hint
-git log prints an error before the first commit: your current branch does not have any commits yet.
+In the warm-up there is nothing to list yet, so git says so and stops: fatal.
 ```
 ```hint
-git add test_names.py then git commit -m "add tests"; the same for captures.py and README.md. Check with git log --format=%s: the newest is on top; q leaves its pager.
+The warm-up: your current branch 'main' does not have any commits yet. After each nvim: git add FILE, then git commit -m "MESSAGE". The stretch: yes, add tests is on top. One commit hides whether the test came before the code, and it leaves no earlier step to go back to.
 ```
 
 ## check
 ```check
-run: cd captures && git log --format=%s && head -n 1 README.md | cut -c3- && head -n 1 LICENSE
+run: cd captures && git log --reverse --format=%s | grep -x -e 'add tests' -e 'add code' -e 'add README' && python3 -B test_names.py && head -n 1 README.md
 in: projects
-expect: add licence
-expect: add README
-expect: add code
 expect: add tests
-expect: captures
-expect: MIT License
+expect: add code
+expect: add README
+expect: ok
+expect: # captures
 ```
 
 ## answer
-Four commits, in the order of the story, with the licence last.
+Three commits, in the order of the story.
 
 ```do
-mkdir -p captures && cd captures && git init -q . && git config user.name Dia && git config user.email d@example.org
-echo 'x' > test_names.py && git add test_names.py && git commit -q -m "add tests"
-echo 'x' > captures.py && git add captures.py && git commit -q -m "add code"
-printf '# captures\n\nTidy a folder of screenshots.\n' > README.md && git add README.md && git commit -q -m "add README"
-printf 'MIT License\n\nCopyright (c) 2026 Dia\n' > LICENSE && git add LICENSE && git commit -q -m "add licence"
+mkdir -p captures
+git -C captures init -q -b main
+git -C captures config user.name "Dia"
+git -C captures config user.email "dia@example.org"
+```
+```file captures/test_names.py
+from captures import month
+
+assert month("2026-11-24_0915.png") == "2026-11"
+print("ok")
+```
+```do
+git -C captures add test_names.py
+git -C captures commit -q -m "add tests"
+```
+```file captures/captures.py
+def month(name):
+    return name[:7]
+```
+```do
+git -C captures add captures.py
+git -C captures commit -q -m "add code"
+```
+```file captures/README.md
+# captures
+
+Finds the month a screenshot was taken, from its name.
+```
+```do
+git -C captures add README.md
+git -C captures commit -q -m "add README"
 ```
 
 ## behind
-Git stores each commit as a snapshot and a pointer to its parent. The log you read is that chain, followed from the newest back to the first. A message is the only label a snapshot has, which is why it is worth a sentence.
+Git stores each commit as a snapshot of the files and the name of the commit before it, its parent. The log you read is that chain, followed from the newest back to the first. Of all a commit holds, only the message says why, which is why it is worth a sentence.
 
 ```picture
-<svg viewBox="0 0 440 80" role="img" aria-label="four commits in a chain: add tests, add code, add README, add licence, each pointing back to the one before">
-<g data-step="1"><path class="line" d="M10 20H90V50H10Z"/><text class="ink" x="20" y="40">tests</text></g>
-<g data-step="2"><path class="line" d="M120 20H200V50H120Z"/><text class="ink" x="134" y="40">code</text><path class="mark" d="M120 35H90"/></g>
-<g data-step="3"><path class="line" d="M230 20H310V50H230Z"/><text class="ink" x="238" y="40">README</text><path class="mark" d="M230 35H200"/></g>
-<g data-step="4"><path class="line" d="M340 20H430V50H340Z"/><text class="ink" x="352" y="40">licence</text><path class="mark" d="M340 35H310"/></g>
+<svg viewBox="0 0 320 64" role="img" aria-label="three commits in a chain: tests, then code, then README, each pointing back to the one before">
+<g data-step="1"><path class="line" d="M10 16H90V48H10Z"/><text class="ink" x="50" y="37" text-anchor="middle">tests</text></g>
+<g data-step="2"><path class="line" d="M120 16H200V48H120Z"/><text class="ink" x="160" y="37" text-anchor="middle">code</text><path class="mark" d="M120 32H92M98 27L92 32L98 37"/></g>
+<g data-step="3"><path class="line" d="M230 16H310V48H230Z"/><text class="ink" x="270" y="37" text-anchor="middle">README</text><path class="mark" d="M230 32H202M208 27L202 32L208 37"/></g>
 </svg>
 ```
 
-The chain, as git prints it:
+The peek prints the chain: each commit's short code, its parent's, and its message. The first commit has no parent.
 
 ```peek
-git log --format=%h' '%s
+git -C ~/dojo/projects/captures log --format='%h %p %s'
 ```
 
 ## mistakes
@@ -104,15 +165,15 @@ q: How many ideas does one commit hold?
 a: one
 q: Fill the gap: git ___ -m "add tests" saves what was added.
 a: commit
-q: What does the law allow others to do with work that has no licence?
-a: nothing
+q: Which comes first in a project others can trust: the code, the tests or the README?
+a: the tests
 ```
 
 ## next
-Next: The bookshelf project and its README.
+Next: the bookshelf project and its README.
 
 ## checked
-- Git, git-commit, 2.56: https://git-scm.com/docs/git-commit
-- Git, git-log (--format), 2.56: https://git-scm.com/docs/git-log
-- Open Source Initiative, The MIT License, 2026-11: https://opensource.org/license/mit
-- GitHub Docs, Licensing a repository, 2026-11: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- Git manual (git commit), 2.56: https://git-scm.com/docs/git-commit
+- Git manual (git log, --reverse), 2.56: https://git-scm.com/docs/git-log
+- Git manual (git log, pretty formats: %s %h %p), 2.56: https://git-scm.com/docs/pretty-formats
+- The Python Tutorial (text, slices), 3.15: https://docs.python.org/3.15/tutorial/introduction.html#text

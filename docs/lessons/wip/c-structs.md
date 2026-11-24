@@ -76,10 +76,10 @@ Hand a function a struct and it gets a copy, as with an int. So `add` takes a po
 a field through a pointer: s->minutes is (*s).minutes
 ```
 
-Python's classes bundle fields with methods. A C struct is only the bytes; functions that take it live beside it. dwl is built this way: its `Client` struct holds a window's place and state, and dwl's functions take a `Client *`. dwl names it with `typedef`, so it writes `Client *` where you write `struct session *`. You meet it again on day 109.
+Python's classes bundle fields with methods. A C struct is only the bytes; functions that take it live beside it. dwl is built this way: its `Client` struct holds a window's place and state, and dwl's functions take a `Client *`. dwl names it with `typedef`, so it writes `Client *` where you write `struct session *`. You read dwl's own code on days 108 and 109.
 
 ## exercise
-Warm-up: In ~/dojo/c, type nvim structs.c and press [[Enter]]. Type the example by hand, build it with -o structs, and run it with dojo run ./structs. Add a third session, `{.app = "learn"}`, with no minutes: predict its line first.
+Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/c and press [[Enter]], then nvim structs.c and [[Enter]]. Type the example by hand. Build it: your gcc line, with -o structs structs.c at its end. Type dojo run ./structs and press [[Enter]]. Add a third session, `{.app = "learn"}`, with no minutes: predict its line first.
 
 Real: Make structs.c score a game. Make `struct player` with `char name[16]` and `int rating`. Write `void play(struct player *winner, struct player *loser)` that moves 8 points from loser to winner. Start Mohamed at 1200 and bot at 1100. Let Mohamed win, and print exactly:
 
@@ -88,7 +88,7 @@ Mohamed 1208
 bot 1092
 ```
 
-Stretch: In a new file, pad.c, make `struct pad { char c; int n; };` and print its sizeof. Predict: 1 byte plus 4 is 5. What does it print?
+Stretch: In a new file, pad.c, make `struct pad { char c; int n; };` and print its sizeof. Predict: 1 byte plus 4 is 5. What does it print? Build it with -o pad pad.c at the end and run it.
 
 ```hint
 Make them in main: struct player me = {.name = "Mohamed", .rating = 1200}; then a second one for bot. In play: winner->rating += 8; and loser->rating -= 8; Call it with play(&me, &bot);
@@ -151,7 +151,7 @@ empty bytes the compiler puts between fields so each starts where its type needs
 </svg>
 ```
 
-Your session struct needs none: 8 bytes of name end where an int may start. Put the fields of a big struct largest first and padding mostly goes away. In an array of a million, those bytes add up.
+Your session struct needs none: 8 bytes of name end where an int may start. Put the fields of a big struct largest first and padding mostly goes away. In an array of a million, 3 padding bytes each are 3 MB of RAM.
 
 The peek asks gcc to name every padding it adds to the stretch's pad.c. Find "padding struct to align 'n'".
 
@@ -178,9 +178,7 @@ a: 8
 Next: the stack and the heap. Where your variables live, and for how long.
 
 ## checked
-- cppreference, struct declaration, 2026-11: https://en.cppreference.com/w/c/language/struct
-- cppreference, struct and union initialization, 2026-11: https://en.cppreference.com/w/c/language/struct_initialization
-- cppreference, member access operators, 2026-11: https://en.cppreference.com/w/c/language/operator_member_access
-- GCC manual, warning options (-Wpadded), 16.2: https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html
-- Jens Gustedt, Modern C (C23 edition), 2025: https://gustedt.gitlabpages.inria.fr/modern-c/
-- Beej's Guide to C Programming, structs, 2025: https://beej.us/guide/bgc/html/split/structs.html
+- C23 working draft N3220 (6.7.3.2 structs and padding, 6.5.3.4 the dot and the arrow, 6.7.11 designated initializers), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
+- GCC manual, warning options (-Wpadded), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Warning-Options.html
+- x86-64 psABI, alignment and padding, 2026-11: https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex
+- dwl 0.9, dwl.c (typedef struct Client), v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/dwl.c
