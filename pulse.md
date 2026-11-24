@@ -1,6 +1,6 @@
-week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 01:59, its last action: Wed 25 Nov 01:59 lane A sitting ended its turn, next one started
+week 21 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 02:04, its last action: Wed 25 Nov 01:59 lane A sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 02:00): 26 plan rows open: lane A 1 (i10); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 k5 k6 o42b o42d bt1 bd1). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Wed 25 Nov 15:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 13 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 00:00.
+ROWS LEFT (Wed 25 Nov 02:05): 26 plan rows open: lane A 1 (i10); lane C 25 (s145 vk s134 s149 s151 i05c gd1 lp5 lw1 cm1 st01 n02 n03 su2 bk1 kt1 pg1 sw1 wm1 k5 k6 o42b o42d bt1 bd1). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Wed 25 Nov 15:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 13 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 01:00.
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -281,7 +281,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 02:00 Dubai
+# Round 29 pulse, Wed 25 Nov 02:05 Dubai
 
 Plan: 184 done, 2 now, 1 running, 23 todo, 16 wait
 
@@ -502,6 +502,8 @@ Plan: 184 done, 2 now, 1 running, 23 todo, 16 wait
 ## Last commits
 
 ```
+f6d99a82 Wed 02:03 r29 C: bt1: bluetui is built from its tag with the desktop's patch (a device's name whole, never cut mid-word): pins, crates, build_bluetui, verify, kit tree, ISO crates; installer upstream 249/0 upkeep 342/0 verify 205/0 setup 242/0 torture 218/0, static deps/sete green
+13446ea4 Wed 02:01 r29 A: plan: v01 wait for live or VM, i10 now
 cb60e67f Wed 01:55 r29 A: v01 note: bar urgent state read from source
 db71589e Wed 01:49 r29 A: i10: slice 7 note: clip footer is fzf's layout, not a flaw
 e1694ab8 Wed 01:39 r29 A: plan: i04 wait, i10 now
@@ -515,8 +517,6 @@ c141534c Wed 01:07 r29 A: v01: bar hover in light measured, the logo and arrow h
 cca9496d Wed 00:55 r29 C: B5 (O106 O107 O108 O109): popups' width read from the face and the pads, cases left out are counted, the palette floor 0.1 % with the nvim tile named, the timer's panel on the bar's second; uvx lessons get 180 s; term_float 121/0, suite 27/0, palette_shots 26/0, panel 856/0
 228966fa Wed 00:50 r29 A: plan: lsw done
 1ee477cb Wed 00:48 r29 A: lsw: neovim's margin signs are the square of the line-end message in the severity's colour, not the letters E W I H
-4a9604c5 Wed 00:41 r29 C: ta1 (O104 O105 O111): ten days alone: lane A's plan cells healed, r29-row and r29-commit hold them, disk, heat, sleep, pushes, the token, the daily line, his list; audit s59c s61e6d pass, seven routed to open rows; dry tests 141/0
-5b937107 Wed 00:39 r29 A: plan: fk3 waits for the final step (fresh repo after audit, B5, release); i10 now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
