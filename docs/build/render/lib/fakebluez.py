@@ -130,8 +130,8 @@ class Battery(ServiceInterface):
 
 
 DEVICES = [("/org/bluez/hci0/dev_E4_17_D8_11_22_33", "E4:17:D8:11:22:33", "Xbox Wireless Controller", "input-gaming", True, True, True),
-           ("/org/bluez/hci0/dev_AC_80_0A_12_34_56", "AC:80:0A:12:34:56", "WH-1000XM4", "audio-headset", True, True, False),
-           ("/org/bluez/hci0/dev_00_11_22_33_44_55", "00:11:22:33:44:55", "Fluvia's phone", "phone", False, False, False)]
+           ("/org/bluez/hci0/dev_AC_80_0A_12_34_56", "AC:80:0A:12:34:56", "WH-1000XM4", "audio-headset", True, True, True),
+           ("/org/bluez/hci0/dev_00_11_22_33_44_55", "00:11:22:33:44:55", "Pixel phone", "phone", False, False, False)]
 
 
 async def main():
