@@ -148,12 +148,12 @@ NARROW = {"!": 2, '"': 4, "'": 2, "(": 4, ")": 4, ",": 3, ".": 2, ":": 2, "°": 
 UI_COL, UI_LINE = 7, 14              # Sumi UI's column and em (the fallback's)
 SIGNS = range(0xFEF00, 0xFF000)      # the face's own signs (art/icons-bar.txt's own names: icons.sh's ICON_SIGN_*)
 # ── the family (v9-spec 4, S171, S186.2: quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no
-# rule, in the scroll's mount (dwl's rods: 9 px of the box's top and of its foot are rod and shadow; the hairline
+# rule, in the scroll's mount (dwl's rods: 8 px of the box's top and of its foot are rod and shadow; the hairline
 # 1 px either side); the rows' band 20 px from the mount's edge on all four sides (x 21 to 235, 214 wide); rows 24
 # apart, the selected one a band 21 tall; the one pointer centred 8 px in the band, a row's sign 20 px in (its
 # 9 px ink), its label 40 in, its control ending 20 px before the band's right end — the sign's mirror; groups 8 apart
 FAM_W, FAM_X, FAM_PAD, FAM_H, FAM_GROUP = 256, 21, 20, 21, 8
-MOUNT_T, MOUNT_B = 9, 9              # the rods' cover of the box's top and foot (measured from a live shot, S186)
+MOUNT_T, MOUNT_B = 8, 8              # the rods and their two rows of shade over the top and the foot (measured: paper from row 8, to 8 from the end)
 FAM_TOP, FAM_FOOT = MOUNT_T + FAM_PAD, FAM_PAD + MOUNT_B   # the first band's y; the foot below the last band
 FAM_BAND_W = FAM_W - 2 * FAM_X       # 214: from x 21 to 235, the same air (20 beyond the hairline) either side
 FAM_POINTER, FAM_SIGN, FAM_LABEL, FAM_END = FAM_X + 8, FAM_X + 24, FAM_X + 40, FAM_X + FAM_BAND_W - 20

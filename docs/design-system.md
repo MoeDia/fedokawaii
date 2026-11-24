@@ -226,8 +226,8 @@ on the one face's grid (v9-spec 1.2, S171): 8 px a column — a letter's advance
 Sumi UI at its own 14 px, an old icon in Sumi Icons at its 14 px: each run in its own face at its own size.
 **The family** (quick settings, Super+U, power, the launcher): a box 256 wide, no heading, no rule;
 rows 24 apart, the selected one a band 21 tall from x 21 to the box's width less 21 (214 wide: 20 px of paper from
-the hairline either side, and 20 px above the first row and under the last, below and above the scroll's rods, 9 px
-of the box each), the one pointer (5 × 9) centred on x 29, a row's sign (9 × 9) from x 41, its label from x 61, its
+the hairline either side, and 20 px above the first row and under the last, from the rods' shade: the rods and their
+two rows of shade are 8 px of the box's top and of its foot (S186.2, measured to the pixel in both moods)), the one pointer (5 × 9) centred on x 29, a row's sign (9 × 9) from x 41, its label from x 61, its
 control ending on x 215 — 20 px before the band's right end, the mirror of the sign's 20 px after its left —,
 a level's 12 pips (3 × 9, 5 apart; an empty one a dot), a switch (an 18 × 9 outline, its 5 × 5 knob filled at
 the right when on, hollow at the left and faint when off) with its words before it, the way on (a small

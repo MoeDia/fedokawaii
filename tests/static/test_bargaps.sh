@@ -5,11 +5,9 @@
 #   · a sign before a value (icons.sh's ICON_BAR_*): exactly 7 px from it to the value (16 from its left edge)
 #   · every module with a sign and a value draws it with ICON_BAR_*, never "icon value"
 #   · no module holds a fixed width but the two beside the clock
-#   · the rows: 23 — 7 of air, 9 of content, 7 of air; the windows' tops on y 23
-#   · across: the first box on x 8, the boxes 16 px apart, the arrow's end on x 1912; 24 px from ink
-#     to ink between groups, a tick their middle; the keyline the 8 places a pixel round; the date's
-#     part and the sky's as wide (the clock on the screen's middle)
-#   · the face: a capital and a sign on the line's rows 0–8, every letter and digit 8 px on
+#   · the bar is a window (S172): 26 rows, the letters on 16–25, the windows' tops on y 42; the first box on x 21,
+#     the arrow's last column its mirror; the clock on the screen's middle, 16 px to the date and to the sky
+#   · the face: a letter 6 px, 8 px on; every letter's ink from the pen to 2 px before the next, every sign's to its end
 . "$(dirname "$0")/../lib/harness.sh"
 
 case_ "ICON_BAR_*: each icon's ink from the pen, 6 px from it to the value's (S172)"
@@ -180,6 +178,25 @@ for ic in g["parse"](g["BAR_SRC"].read_text(), "icons-bar.txt", even=False):
     if n in f["hmtx"].metrics:
         if f["hmtx"][n][0] != want:
             print(f"{n}: advance {f['hmtx'][n][0]}, its ink {want}")
+EOF
+)
+[[ -z $out ]] && _ok || _no "$out"
+
+case_ "every letter and figure of Sumi Bar begins at the pen and ends 2 px before the next: the layout's last letter too (\"ar\" stood 2 px short of the arrow's 16)"
+out=$(python3 -I - "$REPO" 2>/dev/null <<'EOF'
+import sys
+from fontTools.ttLib import TTFont
+from fontTools.pens.boundsPen import BoundsPen
+f = TTFont(sys.argv[1] + "/configs/home/.local/share/fonts/SumiBar.ttf")
+gs, cm, n = f.getGlyphSet(), f.getBestCmap(), 0
+for cp in [*range(0x30, 0x3A), *range(0x41, 0x5B), *(c for c in cm if 0xE000 <= c < 0xE080)]:
+    b = BoundsPen(gs)
+    gs[cm[cp]].draw(b)
+    n += 1
+    if b.bounds[0] != 0 or f["hmtx"][cm[cp]][0] != b.bounds[2] + 200:
+        print(f"{cp:x}: advance {f['hmtx'][cm[cp]][0]}, its ink {b.bounds[0]}..{b.bounds[2]}")
+if n < 40:
+    print(f"only {n}")
 EOF
 )
 [[ -z $out ]] && _ok || _no "$out"
