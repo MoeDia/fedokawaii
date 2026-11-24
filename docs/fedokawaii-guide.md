@@ -2381,7 +2381,7 @@ Headphones pair the same way: hold their power button until the light flashes, *
 chosen, so **Enter** (**Tab** moves to *No*). Then **Super+A**: the headphones are a new line under *output*. Click it.
 The tick moves to them, and whatever is playing moves to them too.
 
-<!-- fig:app-bluetui | bluetui, the pairing window: a controller and headphones paired (trusted, connected, their batteries), a scan running with three devices found, the adapter at the foot; dark beside light. -->
+<!-- fig:app-bluetui | bluetui, the pairing window: a controller and headphones paired (trusted, connected, their batteries), a scan running with a phone found, the adapter at the foot; dark beside light. -->
 
 Next time, switch the device on: trusted, it connects by itself. If not, *devices*,
 **j**/**k** to its line under *Paired Devices*, **Enter** connects (and disconnects).
