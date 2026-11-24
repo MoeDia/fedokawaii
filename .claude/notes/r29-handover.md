@@ -1,5 +1,10 @@
 # Round 29 — the handover for every sitting (read this, then the `now` row; nothing else of history)
 
+**Since S211-S214 (Tue 24 Nov, the owner away until about Fri 4 Dec): `docs/RUNBOOK-r29.md` is how the run stays alive** (the gate,
+the watch, the 85 % cap, his dark screen; dry tests in `~/.local/share/r29/rt/`). Sonnet by default, Opus where a row needs judgment,
+one reviewer a job, lanes A and C. **Nothing on his live session** (no shot, apply, notice, lock, theme switch; the "Live shots" and
+"Apply" lines below wait for his return): headless kits and the VM. What needs him is `wait` and blocks nothing.
+
 **Since S200-S209 (O1, 23 Nov): the S174 deadline (Wed 18 Nov 06:50) is expired and the S174 order below is history.**
 The order now: A the S206 design (motion section, motion build, solid ground, magnets, text voice) -> B the S203/S204/S207.2
 sheets (shoot all, judge, fix, re-judge, per area) -> C nitpicks.tsv, then the audit closure -> s140 -> the security check
