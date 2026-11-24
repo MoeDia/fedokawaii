@@ -687,7 +687,7 @@ if [[ -r $HOME/.config/fedokawaii/files.sh ]]; then
   # shellcheck source=/dev/null
   . "$HOME/.config/fedokawaii/files.sh"
 fi
-# Super+U (docs/design-system.md §7): five sections as tabs across the top — system, update,
+# The control, `fedokawaii` in a terminal (docs/design-system.md §7): five sections as tabs across the top — system, update,
 # snapshots, backups, learning — the section's entries as rows, the entry under the cursor told
 # in the pane beside them. Tab / Shift+Tab, → / ←, or a click on a tab change the section.
 SECTIONS=(system update snapshots backups learning)

@@ -12536,7 +12536,7 @@ of it.
 
 > **In this chapter**
 >
-> - open the system's control and run any of its fifteen entries
+> - open the system's control and run any entry of its five sections
 > - read the status page and the marks beside each entry
 > - read verify's report: passed, failed, worth knowing
 >
@@ -12569,31 +12569,42 @@ These words come up throughout this Part. The ones Part IV taught are there for 
 **↑ ↓** (or **j k**) choose, **Enter**, a click or the letter opens the row, **Esc** (or Super+U again)
 closes the menu. *Update* and *undo last update* each open a window of their own, that stays open when you
 click elsewhere or switch workspace (§8.1): leave it working, and come back to it. The rest of what looks
-after the system — status, verify, repair, drift, snapshots, backup, settings — is the full control, **`fedokawaii`**
-in a terminal: only fifteen entries in three parts (守 upkeep, 卓 desktop, 案 help), the mark at the right of
-each saying what is due, and beside them a pane with how things stand for the entry under the cursor. Its entries:
+after the system is the full control, **`fedokawaii`** in a terminal: a list in five tabs (system, update,
+snapshots, backups, learning), the mark at the right of each entry saying what is due, and beside it a pane
+with how things stand for the entry under the cursor. Its entries:
 
-| Entry | Does | Its mark |
+| Tab · entry | Does | Its mark |
 |---|---|---|
-| **守 upkeep** | | |
+| **system** | | |
 | status | how things stand, on one page | |
-| update | the season's update (§36.2) | when the next is due; **due** in red once it is |
-| update fedokawaii | fedokawaii itself from GitHub: the clone pulled, then the update from it, repair if anything is left (§36.3) | when it last ran; in red when that run did not end well |
-| upgrade to Fedora N | the move to the next release (§36.5) | when it is expected or offered; **ready** in red once it has settled |
 | verify | every check (§35.2); changes nothing | **passed**, or how many to fix |
 | repair | verify, put right what it found — packages, this machine's drivers and firmware (§30.1), anything doubled or fighting (a package twice, a second login manager, an unneeded dependency…), services, the login, dwl (rebuilt if it will not start; work of yours in its folder is set aside as a branch or a stash, never lost), the session, the tools, neovim's plugins, the configs where the theme was chosen — and verify again; offline too, as far as it can | |
 | drift | the configs that differ from the toolkit's; changes nothing | |
-| snapshots | the snapshots of `/` (§37.2) | how many |
-| backup | your home to the backup drive, with restic (§37.6); runs as you, not as root | the last one's age; **never**, or an age past `BACKUP_REMIND_DAYS`, in red; **none** while no drive is named |
-| **卓 desktop** | | |
 | change the desktop | the menu of the desktop's parts, to change in your working copy (chapter 42; also **Super+Shift+U**); this window closes for it | |
-| theme, applied again | every config back as the toolkit has it (yours kept in the backup) | |
+| asobi | the play world's window: Steam and Bottles, in a user of their own | **running** or **asleep** while it is up |
+| the theme, anew | every config back as the toolkit has it (yours kept in the backup) | |
 | settings | a copy of `fedokawaii.conf` in your editor (neovim, unless `$VISUAL` or `$EDITOR` names another); when you close it every value is checked, and only a valid file replaces the toolkit's (a wrong one is shown, and **y** opens your edit again to put it right; **n** leaves everything as it was); the next update applies it — the backup's `BACKUP_TARGET` and `BACKUP_REMIND_DAYS` count at once (§37.6) | |
 | reminders | Enter changes the season: every 60 · 90 · 120 days · off | the season |
-| **案 help** | | |
-| keybindings | every key, to read or search (also **Super+/**); this window closes for it | |
-| handbook | this book (on a text console: its text, in less) | |
 | log | the last run's log, at its end, in less (as `fedokawaii log`) | |
+| inventory | every app: version, where it comes from, what updates it | |
+| **update** | | |
+| update | the season's update (§36.2) | when the next is due; **due** in red once it is |
+| held back | what the update leaves where it is, each with its reason | how many, or **none** |
+| **snapshots** | | |
+| go back | the snapshots of `/` (§37.2) | how many |
+| a file, back | one file from a snapshot | |
+| **backups** | | |
+| backup | your home to the backup drive, with restic (§37.6); runs as you, not as root | the last one's age; **never**, or an age past `BACKUP_REMIND_DAYS`, in red; **none** while no drive is named |
+| restore | your files back from the backup drive | |
+| the drive | which drive holds the backups | its name, or **none** |
+| before you wipe | your files and keys packed to carry (chapter 37) | |
+| the installer | a stick that installs the desktop | |
+| bring back | what "before you wipe" packed, unpacked on the new system | |
+| **learning** | | |
+| lessons | the lessons' window (Super+U → learn) | where you are |
+| chess | the chess window | |
+| typing | the typing trainer | |
+| keys | every key, to read or search (also **Super+/**) | |
 
 Every entry is a command too — `fedokawaii status`, `update`, `upgrade` (`--now`: without
 waiting), `verify`, `repair`, `theme`, `drift`, `snapshots`, `backup`, `log`, `settings`, `guide`,
@@ -12721,7 +12732,7 @@ with nobody logged in, verify checks everything else.
 
 **What you learnt**
 
-- **Super+U** (or `fedokawaii`) opens the control: fifteen entries in three parts, each with what is due at
+- **`fedokawaii`** in a terminal opens the control: five sections as tabs (system, update, snapshots, backups, learning), each entry with what is due at
   its right.
 - Every entry is also a command: `fedokawaii status`, `update`, `verify`, `repair`…
 - On a text console the same menu appears as a numbered list.
@@ -14176,7 +14187,7 @@ read it with `status`, put it back with `undochange`, reboot, and run `fedokawai
 
 | Chapter | You can now |
 |---|---|
-| 35 | run the control's fifteen entries, and read verify's report |
+| 35 | run the control's entries in its five sections, and read verify's report |
 | 36 | update once a season, and move to a new Fedora once a year |
 | 37 | find, compare and undo changes with snapshots |
 | 38 | keep packages lean, free disk space, and follow the seasonal routine |
