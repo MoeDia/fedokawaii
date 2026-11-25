@@ -50,14 +50,14 @@ all() { KAWA_LEARN=$REPO/docs/lessons pty 118x40 "$@" | screens; }
 last=$(tail -1 "$REPO/docs/lessons/days.tsv" | cut -f3); t=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$last.md")
 s=$(all m '!dump'); lacks "$s" "$t"; has "$s" "day 2"; lacks "$s" " new"; s=$(all m G '!dump'); has "$s" "$t"; s=$(all m G g '!dump'); has "$s" "Logging in, and what the screen shows"; lacks "$s" "$t"
 awk -F'\t' -v y="$yesterday" '!/^#/ && $1 <= 40 {if ($2 != "-") print y "\t" $2; print y "\t" $3}' "$REPO/docs/lessons/days.tsv" >"$ST/days"
-t41=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $3}' "$REPO/docs/lessons/days.tsv").md"); s=$(all m '!dump'); has "$s" "$t41" "the map opens away from today"
+t41=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 42 {print $3}' "$REPO/docs/lessons/days.tsv").md"); s=$(all m '!dump'); has "$s" "$t41" "the map opens away from today"
 
 case_ "the words (S18.4): v from the room, the day and a lesson; every term of the course with its meaning and the day it is taught; a letter jumps; Esc goes back"
 n=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1] + "/lib"); import lessons; print(len(lessons.load(sys.argv[1] + "/docs/lessons")["glossary"]))' "$REPO")
 s=$(all v '!dump'); has "$s" "words"; has "$s" "$n"; has "$s" "inside a shell function, the first"
-s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" " 58"
-s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "day 41 of"
-s=$(all l '\r' v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 41 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
+s=$(all v n '!dump'); has "$s" "normal mode"; has "$s" "Neovim's resting mode: each key is a command"; has "$s" " 59"
+s=$(all l v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "day 42 of"
+s=$(all l '\r' v '!dump' '\x1b' '!dump'); has "$s" "inside a shell function, the first"; has "$s" "$(sed -n 's/^title: //p' "$REPO/docs/lessons/$(awk -F'\t' '$1 == 42 {print $2}' "$REPO/docs/lessons/days.tsv").md")"
 
 case_ "no word to be read is faint (design-system §1) on the room's pages: the words, the map, the week, the badges, the progress"
 faint=$(KAWA_LEARN=$REPO/docs/lessons python3 -B -I - "$REPO" <<'P'

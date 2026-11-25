@@ -77,7 +77,7 @@ print(total)
 ```
 
 ## behind
-pdb can also run a whole program from its first line: python3 -m pdb week.py. Then l lists the lines around you, and b 4 sets a breakpoint at line 4 without changing the file. C programs are debugged with gdb, on day 107.
+pdb can also run a whole program from its first line: python3 -m pdb week.py. Then l lists the lines around you, and b 4 sets a breakpoint at line 4 without changing the file. C programs are debugged with gdb, on day 108.
 
 ```picture
 <svg viewBox="0 0 400 108" role="img" aria-label="the loop runs three rounds; at each stop total equals m, so total is set back to 0 every round">

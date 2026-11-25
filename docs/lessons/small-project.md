@@ -37,7 +37,7 @@ Today you build a tool from what you know: a function, a file, a dictionary, a l
 text.split() cuts the text at spaces and line breaks, and gives a list of the words
 ```
 
-The counting line reads: the word's count so far, or 0 when it is new, plus 1. That is .get from day 11, at work.
+The counting line reads: the word's count so far, or 0 when it is new, plus 1. That is .get from day 12, at work.
 
 Never type a whole program, then run it. Plan it in pieces, each small enough to check:
 
