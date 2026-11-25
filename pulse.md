@@ -1,7 +1,7 @@
-week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:54, its last action: Wed 25 Nov 03:21 lane A sitting ended its turn, next one started
+week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 03:59, its last action: Wed 25 Nov 03:59 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 03:55): 14 plan rows open: lane A 1 (s149); lane C 13 (s151 i05c lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 22 (3.7/h); at that pace the plan is finished Wed 25 Nov 07:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 1.5M / 132.8M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 216k / 1.8M / 43.1M, since the start 2.4M / 21.8M / 429.0M
+ROWS LEFT (Wed 25 Nov 04:00): 14 plan rows open: lane A 1 (s149); lane C 13 (s151 i05c lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 22 (3.7/h); at that pace the plan is finished Wed 25 Nov 07:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 02:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 1.5M / 132.8M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 222k / 1.8M / 44.1M, since the start 2.4M / 21.9M / 430.0M
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -290,6 +290,7 @@ budget: lane A, Wed 25 Nov 03:15, week ≈ 21 %, sonnet. s134 done (tokens line 
 budget: lane C (Wed 25 Nov 03:2x), week ≈ 21 %, sonnet; lp5 started: tracks 1-3 (days 1-30) as three sonnet reviewers, logs ~/.local/share/r29/lp5/review-t*.md; tracks 4-6 (days 31-58) next. O113 (bd1 headless shot, nitpick rows) not yet answered.
 budget: lane C (Wed 25 Nov 03:52), week ≈ 23 %, sonnet; lp5 done (six sonnet reviewers, 184 fixes, 5 commits); lw1 now; O113: not answered this sitting (bd1 shot and nitpick rows go next); whole course running as lp5-course.
 budget: lane A, week ≈ 23 %, sonnet, Wed 25 Nov 03:54: s149 first slice (4 lessons); no O block answered
+O113 (lane C, 04:05): bd1 shot made headless, ledger r29-note-bd1b; nitpick rows next sitting with lw1.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -298,7 +299,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 03:55 Dubai
+# Round 29 pulse, Wed 25 Nov 04:00 Dubai
 
 Plan: 191 done, 2 now, 1 running, 11 todo, 21 wait
 
@@ -526,6 +527,8 @@ Plan: 191 done, 2 now, 1 running, 11 todo, 21 wait
 ## Last commits
 
 ```
+eac3b8b6 Wed 03:59 r29 A: s149: Claude Code and herdr lessons 130-133 from first-party pages (session, CLAUDE.md, modes, herdr); facts file
+f457e694 Wed 03:55 r29 C: O113: bd1 seen in a headless dwl at 1:1, both themes (bold off in foot and neovim); ledger line
 2fc4c37d Wed 03:52 r29 C: lp5 done: days 1-58 reviewed, lw1 now
 c309217f Wed 03:50 r29 C: lp5 track 5: days 41-49 reviewed fresh (sonnet), 43 fixes: inventory-menu teaches kawa-inventory (the fedokawaii inventory words do not exist), @mdn is not in Firefox 160, typed text without stray stops, five explain-it-back lessons; log ~/.local/share/r29/lp5/review-t5.md
 b77b2cf0 Wed 03:45 r29 C: lp5 track 4: days 31-40 reviewed fresh (sonnet), 18 fixes: functions uses welcome.py (greet.py clash), health-report searches /^  WARN, json stretch in a copy, six explain-it-back lessons; log ~/.local/share/r29/lp5/review-t4.md
@@ -539,8 +542,6 @@ e0d258a2 Wed 03:02 r29 A: plan: gd1 is done, the Guide's menu labels are true
 df7b7e44 Wed 03:00 r29 A: gd1: the Guide's Super+U → labels true to the menu (Super+U has update, undo last update, learn, typing, chess, play; transparency and update fedokawaii are Super+Shift+U; repair, remind, upgrade as commands); test_system now scans the Guide; test_learn 273/0 test_system 37/0
 3fea75a3 Wed 02:53 r29 C: plan: n02 wait (r03), sw1 now with its first step
 3f8dd52a Wed 02:49 r29 A: plan: vk wait (ready.md current, nothing landed since)
-a2a9c8e0 Wed 02:47 r29 C: o42b: about:blank in the palette's ground (userContent.css made by build-themes, linked by theme.sh); headless Firefox 160 pixel e8e3c2; test_theme_parts 150/0 test_generated 287/0; n02 now
-a50bd6f5 Wed 02:42 r29 A: gd1: Guide §36.2 true to the update (15 GB, a copy first, held, outcomes) and §15.7 Syncplay's room typed by you; test_learn 273/0 test_syncplay 147/0 (test_update_flow still running)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
