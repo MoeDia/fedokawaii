@@ -1,7 +1,7 @@
-week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 04:19, its last action: Wed 25 Nov 04:19 lane C sitting ended its turn, next one started
+week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 04:24, its last action: Wed 25 Nov 04:19 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 04:20): 14 plan rows open: lane A 1 (s149); lane C 13 (s151 i05c lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 22 (3.7/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 03:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 344k / 1.3M / 129.3M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 246k / 1.9M / 47.1M, since the start 2.4M / 22.0M / 434.2M
+ROWS LEFT (Wed 25 Nov 04:25): 14 plan rows open: lane A 1 (s149); lane C 13 (s151 i05c lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 18 (3.0/h); at that pace the plan is finished Wed 25 Nov 09:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 03:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 334k / 1.3M / 126.4M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 246k / 1.8M / 46.7M, since the start 2.4M / 22.0M / 434.9M
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -300,7 +300,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 04:20 Dubai
+# Round 29 pulse, Wed 25 Nov 04:25 Dubai
 
 Plan: 191 done, 2 now, 1 running, 11 todo, 21 wait
 
