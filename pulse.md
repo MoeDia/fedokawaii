@@ -1,7 +1,7 @@
-week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 04:14, its last action: Wed 25 Nov 04:09 lane A sitting ended its turn, next one started
+week 23 % until Tue 01 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Wed 25 Nov 04:19, its last action: Wed 25 Nov 04:19 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Wed 25 Nov 04:15): 14 plan rows open: lane A 1 (s149); lane C 13 (s151 i05c lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 22 (3.7/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 03:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 360k / 1.4M / 130.9M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 243k / 1.8M / 46.6M, since the start 2.4M / 22.0M / 433.6M
+ROWS LEFT (Wed 25 Nov 04:20): 14 plan rows open: lane A 1 (s149); lane C 13 (s151 i05c lw1 cm1 st01 n03 su2 bk1 kt1 pg1 k5 k6 o42d). Settled in the last 6 h: 22 (3.7/h); at that pace the plan is finished Wed 25 Nov 08:00. Nitpicks (S207.1: nothing ships while one is open): 595 open, 0 settled in the last hour, 12.7/h over 6 h: finished Fri 27 Nov 03:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 344k / 1.3M / 129.3M, since the start 3.8M / 11.5M / 1144.3M; sonnet-5-5: 6 h 246k / 1.9M / 47.1M, since the start 2.4M / 22.0M / 434.2M
 
 # When you are back (each one action; nothing of the run waits on these)
 
@@ -300,7 +300,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 25 Nov 04:15 Dubai
+# Round 29 pulse, Wed 25 Nov 04:20 Dubai
 
 Plan: 191 done, 2 now, 1 running, 11 todo, 21 wait
 
@@ -528,6 +528,7 @@ Plan: 191 done, 2 now, 1 running, 11 todo, 21 wait
 ## Last commits
 
 ```
+30c98801 Wed 04:16 r29 C: lw1: plan note
 6117b2df Wed 04:14 r29 C: lw1: week 1 ends in a project (proj-share, day 7: the bill shared with input, int, //, %, f-string, if); tools/lessons-insert-day.py puts a project day in and moves every later day (days.tsv, syllabus, 'day N' in the lessons, test_learn_review's day 42); lessons 75/0, page 42/0, learn 273/0, wording 12/0; learn_review blocked by lane A's unfinished agents-subagents term box; a fresh review of proj-share still to do
 eac3b8b6 Wed 03:59 r29 A: s149: Claude Code and herdr lessons 130-133 from first-party pages (session, CLAUDE.md, modes, herdr); facts file
 f457e694 Wed 03:55 r29 C: O113: bd1 seen in a headless dwl at 1:1, both themes (bold off in foot and neovim); ledger line
@@ -542,7 +543,6 @@ a9b7643f Wed 03:18 r29 A: s134: the pulse's first line carries a tokens line (pe
 3351ca4d Wed 03:09 r29 C: sw1: Stoat's Electron app out (retired from existing installs; stoat.desktop opens stoat.chat/app in Firefox); proof kit tools/webrtc-proof.sh: Firefox 160 WebRTC both ends on a private pipewire, voice 440 Hz and tone 880 Hz heard, silent without (run 03:06); test_upstream 243/0 test_theme_parts 150/0 test_launcher 249/1 (bluetui, another lane's)
 e0d258a2 Wed 03:02 r29 A: plan: gd1 is done, the Guide's menu labels are true
 df7b7e44 Wed 03:00 r29 A: gd1: the Guide's Super+U → labels true to the menu (Super+U has update, undo last update, learn, typing, chess, play; transparency and update fedokawaii are Super+Shift+U; repair, remind, upgrade as commands); test_system now scans the Guide; test_learn 273/0 test_system 37/0
-3fea75a3 Wed 02:53 r29 C: plan: n02 wait (r03), sw1 now with its first step
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
