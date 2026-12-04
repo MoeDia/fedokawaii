@@ -77,7 +77,7 @@ print(name)
 ```
 
 ## behind
-Halving works on anything you can cut in two: lines of a program, the commands of a shell pipe, the days in a project's history. A pipe is halved by running only its first commands and reading what comes out. Git, which you meet on day 56, halves its history with git bisect.
+Halving works on anything you can cut in two: lines of a program, the commands of a shell pipe, the days in a project's history. A pipe is halved by running only its first commands and reading what comes out. Git, which you meet on day 57, halves its history with git bisect.
 
 ```picture
 <svg viewBox="0 0 400 128" role="img" aria-label="six lines: the first cut after line 3 finds the value already wrong, the second cut after line 2 finds the bad line">

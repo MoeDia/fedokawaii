@@ -55,7 +55,7 @@ Reading
 ```
 
 ## idea
-JSON, from day 43, is data written as JavaScript writes it. `[ ]` holds an array, Python's list. `{ }` holds an object, Python's dictionary, its names in double quotes. The browser reads it as Python does.
+JSON, from day 44, is data written as JavaScript writes it. `[ ]` holds an array, Python's list. `{ }` holds an object, Python's dictionary, its names in double quotes. The browser reads it as Python does.
 
 `fetch("books.json")` asks the server for a file. The answer takes time, so fetch gives a promise. `await` waits for it. In a module, await works at the top level.
 
@@ -84,7 +84,7 @@ for (const book of books) { lines } runs the lines once for each item of books
 `document.createElement("li")` makes a new element, not yet on the page. `append` puts it inside another, as its last child.
 
 ## exercise
-Warm-up: Press [[Super+Return]] twice. In one terminal, start the server: cd ~/dojo/site and dojo run -t 0 python3 -m http.server 8000. In the other, cd ~/dojo/site, then nvim books.json. Write your three books from day 82 as an array of objects: title, author, pages, and read, the page you reached. Kokoro: read 124 of 248. Musashi: 97 of 970. Snow Country, by Yasunari Kawabata: 175 pages, read null. Save with :wq, type dojo open, add /books.json to the address, and press [[Enter]]: your data.
+Warm-up: Press [[Super+Return]] twice. In one terminal, start the server: cd ~/dojo/site and dojo run -t 0 python3 -m http.server 8000. In the other, cd ~/dojo/site, then nvim books.json. Write your three books from day 83 as an array of objects: title, author, pages, and read, the page you reached. Kokoro: read 124 of 248. Musashi: 97 of 970. Snow Country, by Yasunari Kawabata: 175 pages, read null. Save with :wq, type dojo open, add /books.json to the address, and press [[Enter]]: your data.
 
 Real: Type nvim index.html. In main, after the stamp, add `<h2>Reading</h2>` and `<ul id="books"></ul>`. Open :e main.js. At its end, fetch books.json with await, then copy the idea's three if lines. Read the body with await response.json(). For each book, make an li and set its textContent to `${book.title}, ${book.author}: ${percent} %`, where percent is Math.floor(book.read * 100 / book.pages). Append it to the list. Save with :wqa. Predict: what does Snow Country say? Type dojo open, then press [[Ctrl+R]].
 
@@ -175,7 +175,7 @@ cat main.js
 ```
 
 ## behind
-Why textContent, and never innerHTML with data? innerHTML reads its text as HTML. The attack's title became an element, its picture x failed to load, and its onerror ran. That is XSS: day 81's SQL injection again, in the browser. textContent keeps every character as text.
+Why textContent, and never innerHTML with data? innerHTML reads its text as HTML. The attack's title became an element, its picture x failed to load, and its onerror ran. That is XSS: day 82's SQL injection again, in the browser. textContent keeps every character as text.
 
 ```term XSS
 cross-site scripting: text from someone else that your page runs as code
