@@ -17,7 +17,7 @@ a: textContent
 A page asks for a second file and puts it inside its section, with no script of its own.
 
 ```file today.html
-<p>Day 94: one part of the page, swapped.</p>
+<p>Day 95: one part of the page, swapped.</p>
 ```
 ```html
 <!doctype html>
@@ -39,7 +39,7 @@ Once htmx has run, the section holds today.html:
 ```output
 My log
 
-Day 94: one part of the page, swapped.
+Day 95: one part of the page, swapped.
 ```
 
 ## idea
@@ -153,7 +153,7 @@ cksum -a sha384 --base64 --untagged htmx.min.js
 ```
 
 ## behind
-Day 93 needed a dozen lines of JavaScript to put data into the page. Here the server's answer is HTML already, and htmx only puts it in place. The server sends what to show. The browser shows it. (htmx 4 came out in August 2026; htmx.org still teaches 2, and so do we.)
+Day 94 needed a dozen lines of JavaScript to put data into the page. Here the server's answer is HTML already, and htmx only puts it in place. The server sends what to show. The browser shows it. (htmx 4 came out in August 2026; htmx.org still teaches 2, and so do we.)
 
 Each htmx request carries a header, `HX-Request: true`. A server can read it and send only a part. Tomorrow's server does exactly that.
 
@@ -188,7 +188,7 @@ grep -o 'hx-[a-z-]*="[^"]*"' index.html
 - hx-target="main" without hx-select: the whole log.html goes inside main, a second header and footer with it.
 - Opening index.html as a file, without the server: Firefox does not run htmx there, and nothing swaps.
 - A space or a line break inside the hash: it never matches, and htmx never runs.
-- A session cookie without HttpOnly, the mark that hides it from scripts: day 93's attack could read it.
+- A session cookie without HttpOnly, the mark that hides it from scripts: day 94's attack could read it.
 
 ## quiz
 ```quiz

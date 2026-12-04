@@ -48,7 +48,7 @@ Warm-up: Predict first. What does python3 -c 'pages = 96; print(f"{pages=}")' pr
 
 Real: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/py and press [[Enter]]. Type nvim sumup.py and press [[Enter]], then i. Type the example line by line. After the print inside the loop, press [[Backspace]] until the cursor is at the left edge. Press [[Esc]], type :wq and press [[Enter]]. Type python3 sumup.py and press [[Enter]]: four lines. On which line does total first come out wrong? Type nvim sumup.py and press [[Enter]]. Type ggjj: the cursor is on the line total = n. Type $: the cursor is on its n. Type i, then total + and a space, and press [[Esc]]. Type j and then dd: the print inside the loop is gone. Type :wq and press [[Enter]]. Type python3 sumup.py and press [[Enter]]: 626.
 
-Stretch: Find the bug. In count.py from day 51, the 0 in counts.get(word, 0) becomes 1. Save with :wq and run python3 count.py: red 4, blue 3, green 2. Below the counting line, add print(f"{word=} {counts=}") at the same indent. Save, run it, then open it again. At which word does the first count go wrong? Press u until both changes are gone, then type :wq.
+Stretch: Find the bug. In count.py from day 52, the 0 in counts.get(word, 0) becomes 1. Save with :wq and run python3 count.py: red 4, blue 3, green 2. Below the counting line, add print(f"{word=} {counts=}") at the same indent. Save, run it, then open it again. At which word does the first count go wrong? Press u until both changes are gone, then type :wq.
 
 ```hint
 In the real one, read the total= on each line: does it ever hold two books at once? In the stretch, read the very first line the print writes.

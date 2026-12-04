@@ -51,7 +51,7 @@ a line of history in a repository; main is the first
 
 -q keeps git quiet. git -C notes runs git as if you were inside notes.
 
-The status says No commits yet. A new repository is an empty notebook: git records nothing until you ask, on day 58.
+The status says No commits yet. A new repository is an empty notebook: git records nothing until you ask, on day 59.
 
 ## exercise
 Warm-up: Predict first. A name that starts with a dot is hidden. ls -a lists all names, hidden ones too. In a new repository, what does ls show, and what does ls -a show? Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/git and press [[Enter]], then cd ~/dojo/git and [[Enter]]. Type git init -q -b main try, [[Enter]], then ls try, [[Enter]], and ls -a try, [[Enter]].

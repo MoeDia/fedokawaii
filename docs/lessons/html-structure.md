@@ -76,7 +76,7 @@ an element for a piece that would still make sense alone, copied to another site
 ## exercise
 Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim index.html and [[Enter]]. Put `<header>` on a line above the h1 and `</header>` below it. Predict first: will the text browser show anything new? Save with :wq, then type dojo run w3m -dump index.html and press [[Enter]].
 
-Real: Type nvim index.html again. Under the h1, inside the header, add `<nav><a href="index.html">Home</a></nav>`. Copy the a as it stands: links are tomorrow's lesson. Wrap both paragraphs in `<main>` and `</main>`. Inside main, under them, add an article with `<h2>Day 85</h2>` and `<p>My page has its parts now: header, nav, main and footer.</p>`. After main, add a footer holding `<p>Made by hand in Neovim.</p>`. Save with :wq, then look with dojo run w3m -dump index.html. For the browser, press [[Super+B]] and type firefox index.html in the terminal.
+Real: Type nvim index.html again. Under the h1, inside the header, add `<nav><a href="index.html">Home</a></nav>`. Copy the a as it stands: links are tomorrow's lesson. Wrap both paragraphs in `<main>` and `</main>`. Inside main, under them, add an article with `<h2>Day 86</h2>` and `<p>My page has its parts now: header, nav, main and footer.</p>`. After main, add a footer holding `<p>Made by hand in Neovim.</p>`. Save with :wq, then look with dojo run w3m -dump index.html. For the browser, press [[Super+B]] and type firefox index.html in the terminal.
 
 Stretch: Find the bug. A friend's log has three articles, and each one sits inside its own `<main>`. How many mains does their page have, and how many may it have? Then explain it back: type nvim ~/notes/explain-html-structure.md and press [[Enter]], then i. In a few sentences of your own: what do header, nav, main and footer tell a browser that four plain boxes cannot? Who uses it? Save with [[Esc]] and :wq, then read the second hint.
 
@@ -102,7 +102,7 @@ expect: I learn to code here, one small step a day.
 expect:
 expect: This site is my record: what I build, as I build it.
 expect:
-expect: Day 85
+expect: Day 86
 expect:
 expect: My page has its parts now: header, nav, main and footer.
 expect:
@@ -128,7 +128,7 @@ Header with the nav, main with both paragraphs and the day's article, then the f
     <p>I learn to code here, <em>one small step</em> a day.</p>
     <p>This site is my record: what I build, as I build it.</p>
     <article>
-      <h2>Day 85</h2>
+      <h2>Day 86</h2>
       <p>My page has its parts now: header, nav, main and footer.</p>
     </article>
   </main>
