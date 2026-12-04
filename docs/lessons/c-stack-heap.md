@@ -74,7 +74,7 @@ A `static` variable lives in static memory: it is made once, before main, and la
 a variable made once that lasts the whole run, even inside a function
 ```
 
-The heap is memory you ask for while the program runs. `malloc` gives you bytes there and their address; they stay until you hand them back with `free`. Both come from `<stdlib.h>`. Here the int outlives the call that made its value. `sizeof *kept` asks for exactly what kept points to. malloc can fail and give `nullptr`, so check it. Day 115 is all malloc and free.
+The heap is memory you ask for while the program runs. `malloc` gives you bytes there and their address; they stay until you hand them back with `free`. Both come from `<stdlib.h>`. Here the int outlives the call that made its value. `sizeof *kept` asks for exactly what kept points to. malloc can fail and give `nullptr`, so check it. Day 116 is all malloc and free.
 
 ```term heap
 memory asked for while the program runs; it stays until it is freed

@@ -10,15 +10,15 @@
 #   Python, functions, files .. days 35 to 55  (review-1 to small-project; short units: data structures, JSON and CSV, CLI, regex, HTTP)
 #   Debugging ................. days 56 to 61
 #   git ....................... days 62 to 67
-#   Neovim .................... days 68 to 72
-#   Testing, deployment ....... days 73 to 75
-#   Security, reading docs .... days 76 to 79
-#   SQL with PostgreSQL ....... days 80 to 91  (sb05: in the dojo; ends in the bookshelf database)
-#   Web: HTML, CSS, JS, HTMX .. days 92 to 105  (sb06: his personal site, step by step; Hayyoth's way: small, by hand)
-#   TUI with Textual .......... days 106 to 107
-#   C, modern (C23) ........... days 108 to 121  (sb07: memory as the machine sees it; ends on a copy of his dwl, in the dojo)
-#   Rust, Rustlings-style ..... days 122 to 126, then ratatui (day 127)
-#   Projects .................. days 128 to 133 (sb08g: the six reference projects in docs/projects, one a day, git history + README + licence)
+#   Neovim .................... days 68 to 73
+#   Testing, deployment ....... days 74 to 76
+#   Security, reading docs .... days 77 to 80
+#   SQL with PostgreSQL ....... days 81 to 92  (sb05: in the dojo; ends in the bookshelf database)
+#   Web: HTML, CSS, JS, HTMX .. days 93 to 106  (sb06: his personal site, step by step; Hayyoth's way: small, by hand)
+#   TUI with Textual .......... days 107 to 108
+#   C, modern (C23) ........... days 109 to 122  (sb07: memory as the machine sees it; ends on a copy of his dwl, in the dojo)
+#   Rust, Rustlings-style ..... days 123 to 127, then ratatui (day 128)
+#   Projects .................. days 129 to 134 (sb08g: the six reference projects in docs/projects, one a day, git history + README + licence)
 # The curricula each track is aligned with (S20.9: structure and a check, our own words; each page opened Tue 24 Nov 2026):
 #   Python .................... the Python tutorial 3.15, chapters 3 to 5, 7, 8 (https://docs.python.org/3/tutorial/)
 #   Bash, the terminal ........ MIT's Missing Semester 2026, the shell and the command-line environment (https://missing.csail.mit.edu/);
@@ -106,85 +106,86 @@
 69	-	nvim-his-config	Part 2 alone: Neovim as he set it up
 70	-	nvim-moves	Part 2 alone: moving in Neovim
 71	-	proj-diary	the week's ideas in one small thing
-72	-	nvim-use-cases	Part 2 alone: Neovim for the jobs of every day
-73	-	tests-first	Part 2 alone: a test written before the code
-74	-	tests-pytest	Part 2 alone: pytest runs every test
-75	-	deployment-basics	Part 2 alone: a program put where it runs
-76	-	security-basics-1	Part 2 alone: security, the basics
-77	-	security-basics-2	Part 2 alone: security, keys and permissions
-78	-	proj-dues	the week's ideas in one small thing
-79	-	reading-docs	Part 2 alone: reading official docs
-80	-	sql-first-select	Part 2 alone: SQL track, a database, a table, and SELECT reading it
-81	-	sql-where	Part 2 alone: SQL track, WHERE keeps the rows that match
-82	-	sql-order-limit	Part 2 alone: SQL track, ORDER BY sorts, LIMIT keeps the first few
-83	-	sql-tables-types	Part 2 alone: SQL track, CREATE TABLE with types; INSERT, UPDATE, DELETE
-84	-	sql-keys	Part 2 alone: SQL track, primary and foreign keys, NOT NULL, UNIQUE, CHECK
-85	-	sql-joins	Part 2 alone: SQL track, JOIN puts two tables side by side
-86	-	sql-group-by	Part 2 alone: SQL track, count, sum and avg; GROUP BY and HAVING
-87	-	sql-indexes-explain	Part 2 alone: SQL track, an index, and EXPLAIN showing the plan
-88	-	sql-transactions	Part 2 alone: SQL track, BEGIN, COMMIT, ROLLBACK: all or nothing
-89	-	sql-backups	Part 2 alone: SQL track, pg_dump keeps a copy, psql puts it back
-90	-	sql-psycopg	Part 2 alone: SQL track, psycopg 3: PostgreSQL from Python, safe parameters
-91	-	sql-bookshelf	Part 2 alone: SQL track, the bookshelf database, his books in his own schema
-92	-	html-first-page	Part 2 alone: web track, a first page of semantic HTML: the start of his own site
-93	-	html-structure	Part 2 alone: web track, header, nav, main, article, footer: the page's parts by name
-94	-	html-links-images	Part 2 alone: web track, links between his pages, images with alt text and a size
-95	-	css-first-rules	Part 2 alone: web track, a stylesheet, selectors, and custom properties for his colours
-96	-	css-flexbox	Part 2 alone: web track, flexbox lays out the nav in a row
-97	-	css-grid	Part 2 alone: web track, grid lays out the whole page
-98	-	css-fluid-type	Part 2 alone: web track, clamp() type that grows with the window; nesting keeps rules together
-99	-	css-container-has	Part 2 alone: web track, container queries and :has(): parts that fit where they are
-100	-	js-first-module	Part 2 alone: web track, a JavaScript module: const, let, querySelector, one click
-101	-	js-fetch	Part 2 alone: web track, fetch reads JSON; the page shows his books
-102	-	htmx-first	Part 2 alone: web track, HTMX 2: a link that swaps part of the page
-103	-	htmx-fastapi	Part 2 alone: web track, HTMX with a small FastAPI backend on the bookshelf database
-104	-	web-speed-a11y	Part 2 alone: web track, speed and accessibility, measured: bytes, requests, contrast, keys
-105	-	web-publish	Part 2 alone: web track, publishing the site: a static folder, checked, ready to put online
-106	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
-107	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
-108	-	c-first-program	Part 2 alone: C track, a first C program: gcc turns the text into a program the machine runs
-109	-	c-types	Part 2 alone: C track, int, char, bool and their sizes: a type is how many bytes and what they mean
-110	-	c-arrays	Part 2 alone: C track, arrays: values side by side in memory, and what happens one past the end
-111	-	c-strings	Part 2 alone: C track, strings are bytes ending in a zero byte
-112	-	c-pointers	Part 2 alone: C track, pointers: a value that is an address, & and *
-113	-	c-structs	Part 2 alone: C track, structs: his own types, fields side by side
-114	-	c-stack-heap	Part 2 alone: C track, the stack and the heap: where values live and for how long
-115	-	c-malloc-free	Part 2 alone: C track, malloc and free: memory he asks for and gives back
-116	-	c-memory-bugs	Part 2 alone: C track, memory bugs caught: AddressSanitizer and valgrind
-117	-	c-compile-link	Part 2 alone: C track, preprocess, compile, link: headers and two files make one program
-118	-	c-make	Part 2 alone: C track, make builds only what changed
-119	-	c-gdb	Part 2 alone: C track, gdb: stop a program, look inside, step
-120	-	c-dwl-config	Part 2 alone: C track, reading dwl's config.h: a copy of his own desktop's settings, changed and built in the dojo
-121	-	c-dwl-patch	Part 2 alone: C track, a small patch to the copy of dwl, built and run nested in the dojo
-122	-	rust-first-steps	Part 2 alone: Rust, first steps
-123	-	rust-variables	Part 2 alone: Rust, variables
-124	-	rust-ownership	Part 2 alone: Rust, ownership
-125	-	rust-errors	Part 2 alone: Rust, errors
-126	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
-127	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
-128	-	proj-captures	Part 2 alone: projects, captures: tests, code, README, each its own commit
-129	-	proj-bookshelf	Part 2 alone: projects, bookshelf: a README that says what, how to run, how to know
-130	-	proj-site	Part 2 alone: projects, the site: a licence file
-131	-	proj-habits	Part 2 alone: projects, the habit tracker: .gitignore
-132	-	proj-snake	Part 2 alone: projects, the snake game: make test
-133	-	proj-dupefind	Part 2 alone: projects, the duplicate finder: a benchmark with its date
-134	-	nvim-daily-keys	Part 2 alone: the twenty daily jobs, one Space key each
-135	-	harmony-stack-map	Part 3 alone: Harmony, the stack map
-136	-	harmony-same-program	Part 3 alone: Harmony, one program in five languages
-137	-	harmony-data-between	Part 3 alone: Harmony, data between programs
-138	-	harmony-c-abi	Part 3 alone: Harmony, the C ABI
-139	-	harmony-memory	Part 3 alone: Harmony, memory side by side
-140	-	harmony-services	Part 3 alone: Harmony, programs as services
-141	-	harmony-which-language	Part 3 alone: Harmony, which language for which job
-142	-	agents-session	Part 3 alone: Claude Code, one session from start to finish
-143	-	agents-claude-md	Part 3 alone: CLAUDE.md, the page Claude reads first
-144	-	agents-modes	Part 3 alone: Permission modes and plan mode
-145	-	agents-herdr	Part 3 alone: herdr, a room for several agents
-146	-	agents-subagents	Part 3 alone: Subagents, a helper with its own room
-147	-	agents-extend	Part 3 alone: Skills, hooks and MCP
-148	-	agents-headless	Part 3 alone: Headless, Claude as a command
-149	-	agents-worktrees	Part 3 alone: Worktrees, a second copy for a second job
-150	-	agents-rewind	Part 3 alone: Undo, and what it cannot take back
-151	-	agents-models	Part 3 alone: Model, effort and the usage limit
-152	-	agents-parallel	Part 3 alone: Several agents, no collisions
-153	-	agents-task	Part 3 alone: One real task, done well and done badly
+72	-	git-rebase	a branch replayed on newer work; never rewrite what others hold
+73	-	nvim-use-cases	Part 2 alone: Neovim for the jobs of every day
+74	-	tests-first	Part 2 alone: a test written before the code
+75	-	tests-pytest	Part 2 alone: pytest runs every test
+76	-	deployment-basics	Part 2 alone: a program put where it runs
+77	-	security-basics-1	Part 2 alone: security, the basics
+78	-	security-basics-2	Part 2 alone: security, keys and permissions
+79	-	proj-dues	the week's ideas in one small thing
+80	-	reading-docs	Part 2 alone: reading official docs
+81	-	sql-first-select	Part 2 alone: SQL track, a database, a table, and SELECT reading it
+82	-	sql-where	Part 2 alone: SQL track, WHERE keeps the rows that match
+83	-	sql-order-limit	Part 2 alone: SQL track, ORDER BY sorts, LIMIT keeps the first few
+84	-	sql-tables-types	Part 2 alone: SQL track, CREATE TABLE with types; INSERT, UPDATE, DELETE
+85	-	sql-keys	Part 2 alone: SQL track, primary and foreign keys, NOT NULL, UNIQUE, CHECK
+86	-	sql-joins	Part 2 alone: SQL track, JOIN puts two tables side by side
+87	-	sql-group-by	Part 2 alone: SQL track, count, sum and avg; GROUP BY and HAVING
+88	-	sql-indexes-explain	Part 2 alone: SQL track, an index, and EXPLAIN showing the plan
+89	-	sql-transactions	Part 2 alone: SQL track, BEGIN, COMMIT, ROLLBACK: all or nothing
+90	-	sql-backups	Part 2 alone: SQL track, pg_dump keeps a copy, psql puts it back
+91	-	sql-psycopg	Part 2 alone: SQL track, psycopg 3: PostgreSQL from Python, safe parameters
+92	-	sql-bookshelf	Part 2 alone: SQL track, the bookshelf database, his books in his own schema
+93	-	html-first-page	Part 2 alone: web track, a first page of semantic HTML: the start of his own site
+94	-	html-structure	Part 2 alone: web track, header, nav, main, article, footer: the page's parts by name
+95	-	html-links-images	Part 2 alone: web track, links between his pages, images with alt text and a size
+96	-	css-first-rules	Part 2 alone: web track, a stylesheet, selectors, and custom properties for his colours
+97	-	css-flexbox	Part 2 alone: web track, flexbox lays out the nav in a row
+98	-	css-grid	Part 2 alone: web track, grid lays out the whole page
+99	-	css-fluid-type	Part 2 alone: web track, clamp() type that grows with the window; nesting keeps rules together
+100	-	css-container-has	Part 2 alone: web track, container queries and :has(): parts that fit where they are
+101	-	js-first-module	Part 2 alone: web track, a JavaScript module: const, let, querySelector, one click
+102	-	js-fetch	Part 2 alone: web track, fetch reads JSON; the page shows his books
+103	-	htmx-first	Part 2 alone: web track, HTMX 2: a link that swaps part of the page
+104	-	htmx-fastapi	Part 2 alone: web track, HTMX with a small FastAPI backend on the bookshelf database
+105	-	web-speed-a11y	Part 2 alone: web track, speed and accessibility, measured: bytes, requests, contrast, keys
+106	-	web-publish	Part 2 alone: web track, publishing the site: a static folder, checked, ready to put online
+107	-	textual-first-app	Part 2 alone: terminal UIs, a first Textual app
+108	-	textual-widgets	Part 2 alone: terminal UIs, Textual widgets in his desktop's look
+109	-	c-first-program	Part 2 alone: C track, a first C program: gcc turns the text into a program the machine runs
+110	-	c-types	Part 2 alone: C track, int, char, bool and their sizes: a type is how many bytes and what they mean
+111	-	c-arrays	Part 2 alone: C track, arrays: values side by side in memory, and what happens one past the end
+112	-	c-strings	Part 2 alone: C track, strings are bytes ending in a zero byte
+113	-	c-pointers	Part 2 alone: C track, pointers: a value that is an address, & and *
+114	-	c-structs	Part 2 alone: C track, structs: his own types, fields side by side
+115	-	c-stack-heap	Part 2 alone: C track, the stack and the heap: where values live and for how long
+116	-	c-malloc-free	Part 2 alone: C track, malloc and free: memory he asks for and gives back
+117	-	c-memory-bugs	Part 2 alone: C track, memory bugs caught: AddressSanitizer and valgrind
+118	-	c-compile-link	Part 2 alone: C track, preprocess, compile, link: headers and two files make one program
+119	-	c-make	Part 2 alone: C track, make builds only what changed
+120	-	c-gdb	Part 2 alone: C track, gdb: stop a program, look inside, step
+121	-	c-dwl-config	Part 2 alone: C track, reading dwl's config.h: a copy of his own desktop's settings, changed and built in the dojo
+122	-	c-dwl-patch	Part 2 alone: C track, a small patch to the copy of dwl, built and run nested in the dojo
+123	-	rust-first-steps	Part 2 alone: Rust, first steps
+124	-	rust-variables	Part 2 alone: Rust, variables
+125	-	rust-ownership	Part 2 alone: Rust, ownership
+126	-	rust-errors	Part 2 alone: Rust, errors
+127	-	rust-small-tool	Part 2 alone: Rust, a small tool, as Python's small project
+128	-	ratatui-first-app	Part 2 alone: terminal UIs again, a first ratatui app in Rust
+129	-	proj-captures	Part 2 alone: projects, captures: tests, code, README, each its own commit
+130	-	proj-bookshelf	Part 2 alone: projects, bookshelf: a README that says what, how to run, how to know
+131	-	proj-site	Part 2 alone: projects, the site: a licence file
+132	-	proj-habits	Part 2 alone: projects, the habit tracker: .gitignore
+133	-	proj-snake	Part 2 alone: projects, the snake game: make test
+134	-	proj-dupefind	Part 2 alone: projects, the duplicate finder: a benchmark with its date
+135	-	nvim-daily-keys	Part 2 alone: the twenty daily jobs, one Space key each
+136	-	harmony-stack-map	Part 3 alone: Harmony, the stack map
+137	-	harmony-same-program	Part 3 alone: Harmony, one program in five languages
+138	-	harmony-data-between	Part 3 alone: Harmony, data between programs
+139	-	harmony-c-abi	Part 3 alone: Harmony, the C ABI
+140	-	harmony-memory	Part 3 alone: Harmony, memory side by side
+141	-	harmony-services	Part 3 alone: Harmony, programs as services
+142	-	harmony-which-language	Part 3 alone: Harmony, which language for which job
+143	-	agents-session	Part 3 alone: Claude Code, one session from start to finish
+144	-	agents-claude-md	Part 3 alone: CLAUDE.md, the page Claude reads first
+145	-	agents-modes	Part 3 alone: Permission modes and plan mode
+146	-	agents-herdr	Part 3 alone: herdr, a room for several agents
+147	-	agents-subagents	Part 3 alone: Subagents, a helper with its own room
+148	-	agents-extend	Part 3 alone: Skills, hooks and MCP
+149	-	agents-headless	Part 3 alone: Headless, Claude as a command
+150	-	agents-worktrees	Part 3 alone: Worktrees, a second copy for a second job
+151	-	agents-rewind	Part 3 alone: Undo, and what it cannot take back
+152	-	agents-models	Part 3 alone: Model, effort and the usage limit
+153	-	agents-parallel	Part 3 alone: Several agents, no collisions
+154	-	agents-task	Part 3 alone: One real task, done well and done badly
