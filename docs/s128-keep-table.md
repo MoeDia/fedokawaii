@@ -63,6 +63,46 @@ Wallpaper, Xournal++. After: 27 — the same less Backup, Bluetooth, Clipboard, 
 
 Quick settings 25 actions (bin/kawa-quick), FreeSync already removed (S182): keep.
 
+## Settings keys (fedokawaii.conf, read Sat 5 Dec from the file itself)
+
+| key | decision |
+|---|---|
+| USERNAME, GPU, SSH_SERVER | keep: install-time facts nothing else knows |
+| MONITOR_HZ, KB_LAYOUTS, KB_TOGGLE, TIMEZONE | keep: his machine's values, one place (the config's "settings" row) |
+| WEATHER_CITY, NIGHT_LIGHT | keep: two keys, two jobs (a name shown, a latitude:longitude used); kawa-weather says so when unset |
+| THEME | keep: only what a new install starts in |
+| WALLPAPER_PACK | keep: the one 590 MB choice |
+| BOOT_MENU_SECONDS | keep |
+| DNF_PARALLEL | keep: one number, a real limit on slow lines |
+| BACKUP_TARGET, BACKUP_REMIND_DAYS | keep: the backup's two knobs (0 = off) |
+| DWL_*, TFC_*, MAKO_*, FOOT_*, YAZI_*, BLUETUI_* (tag and commit) | keep: pins, the tag must resolve to the commit; not settings to touch, no menu shows them |
+
+No key is merged or removed: none repeats another, and each has a reader (grep of bin, lib, setup.sh, theme.sh).
+
+## The config's rows (bin/kawa-config, 21 rows under 5 headings)
+
+| row | decision |
+|---|---|
+| look: colours, bar, bar look, icons, notices, menus-launcher, transparency | keep; bar and bar look are two files (config.jsonc, style.css), one job each: left apart, a merged row would open two files |
+| use: keys, terminal, shell, files, drives, autostart | keep: each opens one file that is the setting |
+| system: settings, packages, yours alone | keep |
+| history: what changed, history, apply, update fedokawaii | keep: the copy's whole loop (see, commit, apply, pull) |
+| help: learn | keep |
+
+## Menus, one line each (bin/kawa-calendar, -timer, -drives, -downloads, -record, -sharesound)
+
+| menu | decision |
+|---|---|
+| calendar (Super+C, the date) | keep: month grid, no extra rows |
+| timer (the time) | keep: 5 10 25 45 60 min, stopwatch, cancel only while one runs |
+| drives (the bar's mark, yazi M) | keep: appears only while a drive is plugged in; eject the one action |
+| downloads (the bar's mark) | keep: hidden while nothing comes in; one row a download, torrents last |
+| record (Super+Shift+R) | keep: screen or region, sound or none; stop is the same key |
+| sound sharing (quick settings row) | keep: its one row, no menu of its own |
+| quick settings, second page | keep (25 actions above) |
+
+Verdict: keep all; nothing to remove from code, config, docs, tests or keys. Sources: the files named, read Sat 5 Dec 2026.
+
 ## Super+U
 
 6 rows (bin/kawa-system): keep.
