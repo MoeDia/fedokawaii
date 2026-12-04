@@ -368,7 +368,7 @@ fi
 # ── the window ───────────────────────────────────────────────────────────────
 case_ "Super+R: the floating window, once"
 setup; reset_calls; kawa-books
-called "^kawa-term --float --once books books 88x29 -- $REPO/bin/kawa-books --tui\$"
+called "^kawa-term --float --once books books 88x21 -- $REPO/bin/kawa-books --tui\$"
 case_ "inside: the list, its count in the title, the keys"
 library; kawa-books --tui
 eq "$(cat "$FZF_IN")" "$(kawa-books --rows)"

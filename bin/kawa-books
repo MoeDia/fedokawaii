@@ -416,7 +416,7 @@ case ${1:-} in
   --tui) ;;
   -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
   "")           # Super+R: the window, once (a second press while it is open does nothing)
-    exec kawa-term --float --once books books 88x29 -- "$0" --tui ;;
+    exec kawa-term --float --once books books 88x21 -- "$0" --tui ;;
   *) echo "usage: kawa-books   (Super+R: your books)" >&2; exit 2 ;;
 esac
 
