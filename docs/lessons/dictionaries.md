@@ -119,7 +119,7 @@ a: 0
 ```
 
 ## next
-Next: the terminal, and the first script of the shell, bash.
+Next: a small project, counting votes.
 
 ## checked
 - The Python Tutorial, dictionaries, 3.15: https://docs.python.org/3.15/tutorial/datastructures.html#dictionaries

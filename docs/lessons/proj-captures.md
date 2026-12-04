@@ -69,7 +69,7 @@ assert month("2026-11-24_0915.png") == "2026-11"
 print("ok")
 ```
 
-Press [[Esc]], type :wq and press [[Enter]]. Type python3 test_names.py and press [[Enter]]: No module named 'captures'. The test fails first, as on day 63. Type git add test_names.py and press [[Enter]], then git commit -m "add tests" and [[Enter]].
+Press [[Esc]], type :wq and press [[Enter]]. Type python3 test_names.py and press [[Enter]]: No module named 'captures'. The test fails first, as on day 64. Type git add test_names.py and press [[Enter]], then git commit -m "add tests" and [[Enter]].
 
 Now captures.py, written and saved the same way:
 

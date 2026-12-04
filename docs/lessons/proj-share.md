@@ -62,8 +62,8 @@ Add print(f"the first one pays {each + left}") as the last line, not indented. W
 ```check
 run: printf '10\n3\n' | python3 share.py
 in: py
-expect: each pays 3
-expect: 1 left over
+expect: bill? people? each pays 3
+expect: 1 left over: the first one adds it
 ```
 
 ## answer

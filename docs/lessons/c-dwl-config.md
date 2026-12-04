@@ -103,7 +103,7 @@ a value given by its member's name, as {.ui = 2}, in any order; the rest start a
 a variable that holds the address of a function; calling it runs that function
 ```
 
-dwl writes `NULL` where the example writes nullptr, C23's own null pointer. Day 107's make rule holds here too: dwl's Makefile lists config.h as a prerequisite, so changing a colour builds dwl again.
+dwl writes `NULL` where the example writes nullptr, C23's own null pointer. Day 108's make rule holds here too: dwl's Makefile lists config.h as a prerequisite, so changing a colour builds dwl again.
 
 ## exercise
 Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo and press [[Enter]]. Type dojo run git clone --depth 1 --branch v0.9 https://codeberg.org/dwl/dwl.git and press [[Enter]]. Its long note about a detached HEAD is harmless. That is dwl 0.9, as your desktop's. Type cd dwl and press [[Enter]]. Open nvim config.mk, dwl's build settings, and add the track's flags at its end.

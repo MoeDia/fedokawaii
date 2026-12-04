@@ -175,11 +175,11 @@ h1, h2 {
   </header>
   <main>
     <article>
-      <h2>Day 82</h2>
+      <h2>Day 83</h2>
       <p>My page has its parts now: header, nav, main and footer.</p>
     </article>
     <article>
-      <h2>Day 83</h2>
+      <h2>Day 84</h2>
       <p>Two pages now, linked both ways, and a seal in SVG.</p>
     </article>
   </main>

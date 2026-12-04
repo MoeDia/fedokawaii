@@ -42,7 +42,7 @@ A good line says four things: the date, the number, the command, and on what it 
 Only compare what is alike: the same PC, the same files, the same build. rustc alone makes a build for trying; rustc -O works longer, and often makes a faster program. Measure the second: it is the one people run.
 
 ## exercise
-Warm-up: Press [[Super+Return]]: a terminal opens. Type time sleep 0.3 and press [[Enter]]. real is the time that passed: a little over 0.3 seconds. Make ~/dojo/projects/dupefind a repository as on day 120. Write .gitignore with two lines, dupefind and *.bin. Commit it as "add .gitignore".
+Warm-up: Press [[Super+Return]]: a terminal opens. Type time sleep 0.3 and press [[Enter]]. real is the time that passed: a little over 0.3 seconds. Make ~/dojo/projects/dupefind a repository as on day 121. Write .gitignore with two lines, dupefind and *.bin. Commit it as "add .gitignore".
 
 Real: The test first, test.sh:
 

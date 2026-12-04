@@ -53,7 +53,7 @@ rustc checks that the arms cover every case. Python let you forget the except. H
 
 ["42", "ten"] is a fixed list of two texts. The for line runs once for each, as in Python.
 
-A function names what it gives back after ->. Its last line, without a ;, is the value it gives: day 111's ; is left out there. fn half(text: &str) -> Option<i32> gives back Some number or None.
+A function names what it gives back after ->. Its last line, without a ;, is the value it gives: day 112's ; is left out there. fn half(text: &str) -> Option<i32> gives back Some number or None.
 
 if gives a value as well: if n > 0 { 1 } else { 2 } is 1 or 2. And % is what is left over, as in Python: 7 % 2 is 1.
 
@@ -143,7 +143,7 @@ a: It panics: the program stops with exit code 101
 ```
 
 ## next
-Next: day 48's word counter, rebuilt in Rust.
+Next: day 49's word counter, rebuilt in Rust.
 
 ## checked
 - The Rust Book ch. 6.1 Defining an Enum, 1.99: https://doc.rust-lang.org/1.99.1/book/ch06-01-defining-an-enum.html
