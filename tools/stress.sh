@@ -30,14 +30,15 @@ alive() { pgrep -x dwl >/dev/null; }
 panel; ready
 case $case in
 themes)
-  t=dark; pids=()
+  t=dark; pids=(); : >$out/theme.err; t0=\$SECONDS
   for ((i = 0; i < N; i++)); do
     [[ \$t == dark ]] && t=light || t=dark
-    kawa-theme \$t >/dev/null 2>&1 &
+    { kawa-theme \$t >>$out/theme.err 2>&1; r=\$?; echo "\$t rc \$r" >>$out/theme.err; exit \$r; } &
     pids+=(\$!)
     (( i < N / 2 )) && wait \$! || sleep 0.05
     alive || { say "dwl gone at switch \$i"; break; }
-  done; wait "\${pids[@]}"; nap 3 ;;
+  done; wait "\${pids[@]}"; bad=\$(grep -c "rc [1-9]" $out/theme.err); nap 3
+  say "themes: \$N switches in \$((SECONDS - t0)) s, \$bad exited not 0 (a switch that finds one running exits 0: it is folded into it), the theme link says \$(readlink \$HOME/.config/fedokawaii/current)" ;;
 windows)
   for ((i = 0; i < N; i++)); do chord logo Return; done; nap 6
   say "windows: \$(pgrep -xc footclient) footclients"
