@@ -65,7 +65,7 @@ Two signs do all the work. `&total` gives total's address. `*p` goes to the addr
 
 `add` is your own function, above main so main knows it; `void` means it returns nothing. C hands a function copies of its arguments. Given a plain int, `add` would change its own copy. Given `&total`, it changes yours. So a C function can hand back many results.
 
-An array handed to a function arrives as a pointer to its first value, so there `sizeof` measures the pointer, 8 bytes: day 108's warning. gcc warns about it, `-Wsizeof-array-argument`, on by default, and your -Werror stops the build. So a function that takes an array also takes its count.
+An array handed to a function arrives as a pointer to its first value, so there `sizeof` measures the pointer, 8 bytes: day 109's warning. gcc warns about it, `-Wsizeof-array-argument`, on by default, and your -Werror stops the build. So a function that takes an array also takes its count.
 
 A pointer set to `nullptr`, new in C23, points nowhere. Older code, dwl too, writes `NULL`. Going there is undefined behaviour; UBSan stops the program.
 

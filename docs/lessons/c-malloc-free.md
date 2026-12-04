@@ -140,13 +140,13 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-malloc is a function in the C library, glibc, not the kernel. It asks the kernel for memory in big pieces and cuts them into your blocks. Small blocks come from the heap you saw on day 112. A big block, about 128 KB or more at first, gets its own memory pages straight from the kernel, and free gives them straight back.
+malloc is a function in the C library, glibc, not the kernel. It asks the kernel for memory in big pieces and cuts them into your blocks. Small blocks come from the heap you saw on day 113. A big block, about 128 KB or more at first, gets its own memory pages straight from the kernel, and free gives them straight back.
 
 ```term memory page
 the piece the kernel hands RAM out in: 4096 bytes on x86-64
 ```
 
-Next to each block malloc keeps a few bytes of its own: how big the block is, for free. malloc also rounds up: ask for 20 and you get 24. Writing a few bytes past that lands on the next block's record, and the program breaks later, somewhere else. Day 114 catches that.
+Next to each block malloc keeps a few bytes of its own: how big the block is, for free. malloc also rounds up: ask for 20 and you get 24. Writing a few bytes past that lands on the next block's record, and the program breaks later, somewhere else. Day 115 catches that.
 
 ```picture
 <svg viewBox="0 0 440 72" role="img" aria-label="a heap block: malloc's size record, your 20 bytes where p points, 4 spare bytes from rounding up to 24, then the next block's size record, which a write past the end hits">

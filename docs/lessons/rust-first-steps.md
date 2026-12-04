@@ -16,7 +16,7 @@ a: A program of machine code
 ```
 
 ## example
-Day 106's first C program, now in Rust:
+Day 107's first C program, now in Rust:
 
 ```rust
 fn main() {
@@ -29,7 +29,7 @@ fn main() {
 Built with rustc and run, it prints:
 
 ```output
-Day 120: hello from Rust
+Day 121: hello from Rust
 2 plus 3 is 5
 ```
 

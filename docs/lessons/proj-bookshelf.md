@@ -59,7 +59,7 @@ Those commands must be true. A visitor types them as they stand. If the first on
 ## exercise
 Warm-up: Press [[Super+Return]]: a terminal opens. Type cd /usr/local/lib/fedokawaii/docs/projects/bookshelf and press [[Enter]]. Type grep '^#' README.md and press [[Enter]]: the finished bookshelf's headings. Which two answer how do I run it and how do I know it works?
 
-Real: Type mkdir -p ~/dojo/projects/bookshelf and press [[Enter]], then cd ~/dojo/projects/bookshelf and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 126. The test first: write test_shelf.py with nvim.
+Real: Type mkdir -p ~/dojo/projects/bookshelf and press [[Enter]], then cd ~/dojo/projects/bookshelf and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 127. The test first: write test_shelf.py with nvim.
 
 ```python
 from shelf import pages
