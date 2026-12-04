@@ -145,6 +145,9 @@ rc 0 fedokawaii carry; called '^kawa-carry pack$'
 rc 0 fedokawaii bring; called '^kawa-carry back$'
 rc 0 fedokawaii stick; called '^kawa-stick $'
 echo 3 >"$R/rc-carry"; echo 5 >"$R/rc-stick"; rc 3 fedokawaii carry; rc 3 fedokawaii bring; rc 5 fedokawaii stick; not_called '^sudo'
+case_ "restore: kawa-backup's times, as you (never through sudo); no backup on the drive said plainly, status 0"
+fresh; stub kawa-backup 'case $1 in times) ;; esac'
+out=$(fedokawaii restore 2>&1); eq "$?" 0; has "$out" "no backup on the drive yet"; called '^kawa-backup times$'; not_called '^sudo'
 case_ "restore, drive, carry, stick, bring take no argument: exit 2, nothing run"
 fresh; reset_calls
 for c in restore drive carry stick bring; do rc 2 fedokawaii "$c" extra; done
