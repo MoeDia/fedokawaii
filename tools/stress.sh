@@ -28,13 +28,14 @@ alive() { pgrep -x dwl >/dev/null; }
 panel; ready
 case $case in
 themes)
-  t=dark
+  t=dark; pids=()
   for ((i = 0; i < N; i++)); do
     [[ \$t == dark ]] && t=light || t=dark
     kawa-theme \$t >/dev/null 2>&1 &
-    (( i < N / 2 )) && wait || sleep 0.05
+    pids+=(\$!)
+    (( i < N / 2 )) && wait \$! || sleep 0.05
     alive || { say "dwl gone at switch \$i"; break; }
-  done; wait; nap 3 ;;
+  done; wait "\${pids[@]}"; nap 3 ;;
 windows)
   for ((i = 0; i < N; i++)); do chord logo Return; done; nap 6
   say "windows: \$(pgrep -xc footclient) footclients"
