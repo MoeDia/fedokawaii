@@ -22,16 +22,16 @@ s=$(pty 118x40 '!dump' r '!dump' | screens); has "$s" "nothing due"; has "$s" "N
 
 case_ "a lesson done yesterday: its card is due; you type, Enter shows the answer; y writes right into the record"
 for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"
-s=$(pty 118x40 '!dump' r '!dump' x '\r' '!dump' y '!dump' | screens); has "$s" "due"; has "$s" "1 of 4"; has "$s" "show the answer"; has "$s" "right"; has "$s" "2 of 4"
+s=$(pty 118x40 '!dump' r '!dump' x '\r' '!dump' y '!dump' | screens); has "$s" "due"; has "$s" "1 of 5"; has "$s" "show the answer"; has "$s" "right"; has "$s" "2 of 5"
 has "$(cat "$ST/reviews")" "std-two#1	right"
 case_ "a card answered today waits: three are left; a wrong one is written wrong"
-s=$(pty 118x40 r '!dump' | screens); has "$s" "1 of 3"
+s=$(pty 118x40 r '!dump' | screens); has "$s" "1 of 4"
 rm "$ST/reviews"; pty 118x40 r '\r' n >/dev/null; has "$(cat "$ST/reviews")" "std-two#1	wrong"
 
 case_ "a day opens on its review (S19.0b): start, with cards due and none answered today, is the review; at its end Enter is the lesson, Esc the room; then start is the lesson"
 rm -f "$ST/reviews"; printf '%s\tpanel\n%s\tfirst-print\n%s\tstd-two\n' "$yesterday" "$yesterday" "$yesterday" >"$ST/days"
-s=$(pty 118x40 s '!dump' | screens); has "$s" "1 of 4"
-s=$(pty 118x40 s '\r' y '\r' y '\r' y '\r' y '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "4 right, 0 to see"; has "$s" "next: "; has "$s" "day 2"; lacks "$(tail -38 <<<"$s")" "4 right"
+s=$(pty 118x40 s '!dump' | screens); has "$s" "1 of 5"
+s=$(pty 118x40 s '\r' y '\r' y '\r' y '\r' y '\r' y '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "5 right, 0 to see"; has "$s" "next: "; has "$s" "day 2"; lacks "$(tail -38 <<<"$s")" "5 right"
 s=$(pty 118x40 s '!wait' 0.5 '!dump' | screens); has "$s" "day 2"; lacks "$s" "review ─"
 rm -f "$ST/reviews"; s=$(pty 118x40 s '\x1b' '!dump' | screens); has "$s" "start"; has "$s" "lessons"
 rm -f "$ST/reviews"; for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"
@@ -45,6 +45,11 @@ case_ "S90.4: the week as seven framed days, today's stamped; the belts' ladder;
 has "$s" " of 7 days"; has "$s" "┌───┬───┬───┬───┬───┬───┬───┐"; has "$s" "to the orange belt"; has "$s" "next"
 s=$(pty 118x40 '!dump' | screens); has "$s" "today"; has "$s" "┌──────"
 
+case_ "cm1: the map lists a lesson's boxed terms under it, each with its own mark and state"
+for i in panel first-print panel2 std-two; do printf '%s\t%s\n' "$yesterday" $i; done >"$ST/days"; rm -f "$ST/reviews"
+s=$(pty 118x40 m '!dump' | screens); has "$s" "a list keeps its order"; has "$s" "  list"
+for d in 9 5 2; do printf '%s\tstd-two#t1\tright\n' "$(date -d "-$d days" +%F)"; done >"$ST/reviews"
+s=$(pty 118x40 m '!dump' | screens); has "$s" "learned"
 case_ "the map and the words scroll: the whole course, its last lesson on End; the map opens with today's pair in sight"
 all() { KAWA_LEARN=$REPO/docs/lessons pty 118x40 "$@" | screens; }
 last=$(tail -1 "$REPO/docs/lessons/days.tsv" | cut -f3); t=$(sed -n 's/^title: //p' "$REPO/docs/lessons/$last.md")

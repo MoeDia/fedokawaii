@@ -50,6 +50,18 @@ rows += [('2026-01-12', 'aa#2', True)]
 print(r.concepts(deck, done, rows)['aa'])")
 eq "$out" $'[(\'aa\', \'practising\'), (\'bb\', \'practising\'), (\'cc\', \'new\')]\nlearned' "learned"
 
+case_ "cm1: a boxed term is a card of its own (name asked, meaning shown), two a session at most, its own state"
+out=$(rv "course = {'lessons': {'aa': {'quiz': [('q1', 'a1')], 'terms': {'alpha': 'the first', 'beta': 'the second', 'gamma': 'the third'}}}}
+deck = r.cards(course)
+print(sorted(deck)); print(deck['aa#t2'])
+done = {'aa': '2026-01-01'}
+p = r.due(deck, done, [], '2026-01-02', 9)
+print(len(p), sum(r.is_term(c) for c in p))
+rows = [('2026-01-02', 'aa#t1', True), ('2026-01-05', 'aa#t1', True), ('2026-01-12', 'aa#t1', True)]
+print(sorted(r.term_concepts(deck, done, rows).items()))
+print(r.concepts(deck, done, rows)['aa'], sorted(r.term_concepts(deck, {}, []).values()))")
+eq "$out" $'[\'aa#1\', \'aa#t1\', \'aa#t2\', \'aa#t3\']\n(\'What is beta?\', \'the second\', \'aa\')\n3 2\n[(\'aa#t1\', \'learned\'), (\'aa#t2\', \'practising\'), (\'aa#t3\', \'practising\')]\npractising [\'new\', \'new\', \'new\']' "term cards"
+
 case_ "streak, rank and the week look back; the record keeps good lines and passes over bad ones"
 printf '2026-01-02\taa#1\tright\njunk\n2026-01-03\taa#1\twrong\n2026-01-03\taa#9x\tright\n' >"$R"
 out=$(rv "rows = r.read_reviews('$R'); print(len(rows))

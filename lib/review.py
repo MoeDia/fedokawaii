@@ -22,9 +22,10 @@ import lessons  # noqa: E402
 STEPS = (1, 3, 7, 14)   # days after the last right answer; the last repeats
 LEARNED = 3             # right answers on different days
 SESSION = 5             # cards in a review: five minutes
+TERMS = 2               # of them, a boxed term's card at most (a lesson brings its words back, spaced)
 RANKS = ((0, "white belt"), (10, "yellow belt"), (40, "orange belt"), (100, "green belt"),
          (200, "blue belt"), (400, "brown belt"), (800, "black belt"))
-CARD = re.compile(lessons.ID.pattern + r"#[1-9][0-9]*")
+CARD = re.compile(lessons.ID.pattern + r"#t?[1-9][0-9]*")
 
 
 def day(iso):
@@ -32,12 +33,19 @@ def day(iso):
 
 
 def cards(course):
-    """{card id: (question, answer, lesson id)} for every lesson of the course"""
+    """{card id: (question, answer, lesson id)} for every lesson of the course: its quiz and warm-up
+    ("LESSON#N") and one card for each boxed term it defines ("LESSON#tN": the name asked, the meaning shown)"""
     out = {}
     for lid, le in course["lessons"].items():
         for n, (q, a) in enumerate(le.get("remember", []) + le.get("quiz", []), 1):
             out[f"{lid}#{n}"] = (q, a, lid)
+        for n, (term, meaning) in enumerate(le.get("terms", {}).items(), 1):
+            out[f"{lid}#t{n}"] = (f"What is {term}?", meaning, lid)
     return out
+
+
+def is_term(card):
+    return "#t" in card
 
 
 def read_reviews(path):
@@ -91,19 +99,33 @@ def due(deck, done, reviews, today, limit=SESSION):
     by_lesson = {}
     for _, card in late:
         by_lesson.setdefault(deck[card][2], []).append(card)
-    pick = []
+    pick, words = [], 0
     while len(pick) < limit and any(by_lesson.values()):
         for lid in list(by_lesson):
+            while by_lesson[lid] and is_term(by_lesson[lid][0]) and words >= TERMS:
+                by_lesson[lid].pop(0)
             if by_lesson[lid] and len(pick) < limit:
                 pick.append(by_lesson[lid].pop(0))
+                words += is_term(pick[-1])
     return pick
+
+
+def term_concepts(deck, done, reviews):
+    """{term card: "new" | "practising" | "learned"}: a term is a concept of its own, learned after LEARNED
+    right answers on different days; new before its lesson is done"""
+    days = {}
+    for date, card, right in reviews:
+        if right and card in deck:
+            days.setdefault(card, set()).add(date)
+    return {card: "new" if v[2] not in done else "learned" if len(days.get(card, ())) >= LEARNED else "practising"
+            for card, v in deck.items() if is_term(card)}
 
 
 def concepts(deck, done, reviews):
     """{lesson id: "new" | "practising" | "learned"}: learned after LEARNED right answers on different days"""
     days = {}
     for date, card, right in reviews:
-        if right and card in deck:
+        if right and card in deck and not is_term(card):
             days.setdefault(deck[card][2], set()).add(date)
     out = {}
     for lid in {v[2] for v in deck.values()}:

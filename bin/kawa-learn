@@ -2316,6 +2316,7 @@ class App:
         if self.screen == "map":
             st = review.concepts(c.deck, c.done, rows)
             st = {lid: st.get(lid, "done" if lid in c.done else "new") for d in c.days for lid in lessons.ids(d)}   # (no cards: done or not)
+            tst = review.term_concepts(c.deck, c.done, rows)
             mark = {"new": self.icon("BOX_OFF"), "practising": self.icon("READ"), "learned": self.icon("CHECK"), "done": self.icon("CHECK")}
             ink = {"new": FAINT, "practising": ACCENT_TEXT, "learned": MUTED, "done": MUTED}
             for d in c.days:
@@ -2325,6 +2326,13 @@ class App:
                     name = plain(wrap([(c.by_id[lid]["title"], "")], max(1, w - 3 - cols(said) - 2))[0])
                     body.append([(mark[st[lid]], ink[st[lid]]), ("  ", ""), (name, "" if st[lid] != "new" else MUTED),
                                  (" " * max(2, w - 3 - cols(name) - cols(said)), ""), (said, quiet)])
+                    # (under it, its concepts: each boxed term of the lesson, its own mark and state)
+                    for n, term in enumerate(c.by_id[lid].get("terms", {}), 1):
+                        ts = tst[f"{lid}#t{n}"]
+                        tsaid = "" if ts == "new" else ts       # (as the lesson's own row: no "new", its day is said there)
+                        tname = plain(wrap([(term, "")], max(1, w - 8 - cols(tsaid)))[0])
+                        body.append([("   ", ""), (mark[ts], ink[ts]), ("  ", ""), (tname, "" if ts != "new" else MUTED),
+                                     (" " * max(2, w - 8 - cols(tname) - cols(tsaid)), ""), (tsaid, quiet)])
             return ("MORTARBOARD", "concept map", f"{sum(1 for v in st.values() if v == 'learned')} learned", body)
         if self.screen == "words":
             terms = c.whole["glossary"]
