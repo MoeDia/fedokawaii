@@ -83,7 +83,7 @@ Python's file tools: copy copies a file, rmtree removes a folder and all inside 
 Only one line: missing: /books. Everything else the pages name is in the folder.
 ```
 ```hint
-public = Path("../public"); for name in [...]: shutil.copy(Path("../site") / name, public / name). The empty ul is exactly as on day 96: '<ul id="books" hx-get="/books" hx-trigger="load"></ul>'. read_text and write_text read and write a whole file.
+public = Path("../public"); for name in [...]: shutil.copy(Path("../site") / name, public / name). The empty ul is exactly as on day 97: '<ul id="books" hx-get="/books" hx-trigger="load"></ul>'. read_text and write_text read and write a whole file.
 
 The list is there, as plain lines: no request for /books. The date: page = page.replace('<footer>', f'<footer>\n    <p>Published {date.today()}.</p>') before write_text; then run publish.py again.
 ```

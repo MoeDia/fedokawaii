@@ -9,7 +9,7 @@ software: ratatui 0.30
 ---
 ## remember
 ```quiz
-q: Which Python library drew a terminal app on day 99?
+q: Which Python library drew a terminal app on day 100?
 a: Textual
 ```
 

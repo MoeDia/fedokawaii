@@ -55,7 +55,7 @@ Files that hold a secret, such as a key. Those belong outside the project too.
 The .gitignore itself is committed, so the next person has it. Make it the first commit: it only speaks for files git does not track yet. A file already committed stays tracked, whatever the list says.
 
 ## exercise
-Warm-up: Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/habits and press [[Enter]], then cd ~/dojo/projects/habits and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 121. Type touch habits.json and press [[Enter]]: it stands for the days you ticked. Predict, then type git status --short and press [[Enter]].
+Warm-up: Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/habits and press [[Enter]], then cd ~/dojo/projects/habits and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 122. Type touch habits.json and press [[Enter]]: it stands for the days you ticked. Predict, then type git status --short and press [[Enter]].
 
 Real: Write .gitignore with nvim: two lines, __pycache__/ and habits.json. Type git status --short and press [[Enter]]: habits.json is gone from the list. Add .gitignore and commit it as "add .gitignore". Then write test_habits.py; x is a day done, a dot a day missed:
 
@@ -74,7 +74,7 @@ def streak(days):
     return len(days.split(".")[-1])
 ```
 
-Type python3 test_habits.py and press [[Enter]]: ok. Python made __pycache__ as it loaded habits.py; ls shows it. Add habits.py and commit it as "add code". Write a README.md as on day 122, with python3 test_habits.py under Tests; Run may say the same. Commit it as "add README". Type git status --short and press [[Enter]]: nothing.
+Type python3 test_habits.py and press [[Enter]]: ok. Python made __pycache__ as it loaded habits.py; ls shows it. Add habits.py and commit it as "add code". Write a README.md as on day 123, with python3 test_habits.py under Tests; Run may say the same. Commit it as "add README". Type git status --short and press [[Enter]]: nothing.
 
 Stretch: Find the bug, change nothing. A friend commits key.txt, then writes key.txt into .gitignore and commits again. Does git still track key.txt? Can a stranger with a copy of the project read the key?
 
