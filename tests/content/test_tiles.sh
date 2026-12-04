@@ -153,8 +153,8 @@ out=$(TERM=foot bash -ic "COLUMNS=50 _ble_app_winsize=(95 30) _ble_canvas_y=3 _b
   __kawa_reflow && printf ' %s %s' \"\$_ble_canvas_y\" \"\$_ble_canvas_x\"" 2>/dev/null)
 eq "$out" "\$'CLEAR\\E[3J' 0 0" "the screen cleared, then its scrollback (3J after the clear: foot brings no row of the old heading back down)"; rm -f "$HOME/sleeps"
 case_ "an entry once its command runs (ble.sh's final prompt): the same line, colours and all — the history a column of them"
-got=$(fn 'cd ~/dojo/fedokawaii; COLUMNS=120; __kawa_prompt >/dev/null; __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 10 )); (exit 3); __kawa_prompt >/dev/null; [[ $__kawa_final == $'"'"'\n'"'"'"$__kawa_line" ]] && echo same')
-eq "$got" same "the blank line, then the line itself"
+got=$(fn 'cd ~/dojo/fedokawaii; COLUMNS=120; __kawa_prompt >/dev/null; __kawa_t0=$(( ${EPOCHREALTIME/[.,]/} - 10 )); (exit 3); __kawa_prompt >/dev/null; [[ $__kawa_final == "$__kawa_line" ]] && echo same')
+eq "$got" same "the line itself, nothing above it"
 got=$(fn 'cd ~/dojo/fedokawaii; COLUMNS=188; __kawa_prompt >/dev/null; a=$__kawa_final; _ble_edit_lineno=1 __kawa_lineno=1 COLUMNS=20 __kawa_prompt; [[ $a != "$__kawa_final" ]] && echo relaid')
 eq "$got" relaid "a change of width lays the final form out again too"
 lacks "$(fn 'COLUMNS=80; __kawa_prompt >/dev/null; printf %s "$__kawa_final"')" $'\e]133;A' "no second prompt mark (foot's prompt jumps, and a typed session, count them)"
@@ -189,14 +189,13 @@ else
   case_ "ble.sh resize"; skip "no ble.sh ${BLESH_PIN:0:7} at $BLESH_DIR (FEDOKAWAII_BLESH names one)"
 fi
 
-# ── the blank line before each entry: none in a short tile ───────────────────
+# ── nothing above the line: no blank line before an entry (S155) ─────────────
 home
-case_ "the blank line before each prompt: kept from 10 rows, dropped under (a 20×4 tile would show ble.sh's \"(line 3) …\"), and after clear"
-for rows in 40 14 10 9 8 4; do
-  got=$(fn "LINES=$rows __kawa_fresh=0; __kawa_prompt >/dev/null; [[ \$PS1 == '\\n'* ]] && echo gap || echo none")
-  if ((rows >= 10)); then eq "$got" gap "$rows rows"; else eq "$got" none "$rows rows"; fi
+case_ "no blank line before a prompt, in any height of tile, and after clear"
+for rows in 40 14 10 9 4; do
+  got=$(fn "LINES=$rows; __kawa_prompt >/dev/null; [[ \$PS1 == '\\n'* ]] && echo gap || echo none")
+  eq "$got" none "$rows rows"
 done
-eq "$(fn 'LINES=40; __kawa_fresh=1; __kawa_prompt >/dev/null; [[ $PS1 == "\\n"* ]] && echo gap || echo none')" none "after clear"
 
 # ── btop: the richest preset the window holds ─────────────────────────────────
 home

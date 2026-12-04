@@ -315,7 +315,7 @@ eq "$(grep -c '^# >>> fedokawaii prompt' "$rh2/.bashrc" 2>/dev/null)" 1
 case_ 'the prompt file still decides the sign by EUID (root gets the #)'
 grep -q 'EUID' "$HOME/.bashrc.d/fedokawaii.sh" && _ok || _no "the prompt file no longer looks at EUID"
 
-case_ "foot, as root's readline (no ble.sh): a command with no output is followed by one blank line, not two (q02)"
+case_ "foot, as root's readline (no ble.sh): a command with no output is followed by no blank line (S155)"
 home; session foot true true
 n=$(python3 -I - "$TMP/out" <<'PY'
 import re, sys
@@ -324,6 +324,6 @@ gaps = re.findall(r"\x1b\]133;D;0\x1b\\(.*?)\x1b\]133;A", raw, re.S)
 print(max(g.count("\n") for g in gaps) if gaps else -1)
 PY
 )
-eq "$n" 1 "rows between the finished command and the next prompt: $n"
+eq "$n" 0 "rows between the finished command and the next prompt: $n"
 
 done_

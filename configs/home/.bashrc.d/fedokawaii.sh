@@ -131,7 +131,7 @@ else
   __c_a=$'\001\e[31m\002' __c_m=$'\001\e[37m\002' __c_f=$__c_m __c_s=$__c_a
 fi
 __c_off=$'\001\e[0m\002'
-__kawa_one=x __kawa_fresh=1 __kawa_line='' __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
+__kawa_one=x __kawa_line='' __kawa_pwd=$PWD __kawa_z=0 __kawa_lineno=''
 __kawa_ok=1 __kawa_rc=0 __kawa_place='' __g_branch='' __g_dirty=''
 # __kawa_t0: when the command being run started (PS0 stamps it; 0: no command since the
 # last prompt — a new window, or Enter on an empty line)
@@ -211,9 +211,8 @@ __kawa_prompt() {
   fi
 
   __kawa_layout
-  # a blank line before each entry — not after clear, and not in a tile of under 10 rows
-  local gap='\n'; ((__kawa_fresh || ${LINES:-24} < 10)) && gap='' __kawa_fresh=0
-  __kawa_gap=${gap:+1}
+  # nothing above the line (S155: the design's picture): no blank line before an entry
+  __kawa_gap=''
   __kawa_finalize; __kawa_ps1
 }
 # __kawa_ps1: the prompt — the blank line, foot's mark, the line (only *referred* to)
@@ -221,7 +220,7 @@ __kawa_ps1() {
   local gap=''; [[ -n $__kawa_gap ]] && gap='\n'
   PS1="$gap"'\[\e]133;A\e\\\]${__kawa_line}'
 }
-clear() { command clear "$@"; __kawa_fresh=1 __kawa_ran=0; }    # no blank line at the top after clear
+clear() { command clear "$@"; __kawa_ran=0; }
 # The prompt is this function alone: Fedora's systemd hook (OSC 3008, marks no program
 # here reads) would start two processes for every command
 PROMPT_COMMAND=(__kawa_prompt)
