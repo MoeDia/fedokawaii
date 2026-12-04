@@ -37,7 +37,7 @@ none.txt: No such file or directory (os error 2)
 ```
 
 ## idea
-Day 53's word counter again, in Rust. std::fs::read_to_string(path) reads a whole file. It gives a Result: a missing file is an Err you handle, not a crash. A match gives a value too, here kept in text:
+Day 54's word counter again, in Rust. std::fs::read_to_string(path) reads a whole file. It gives a Result: a missing file is an Err you handle, not a crash. A match gives a value too, here kept in text:
 
 ```rust
 let text = match std::fs::read_to_string(path) {

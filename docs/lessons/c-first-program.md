@@ -30,7 +30,7 @@ int main(void)
 Built with gcc and run, it prints:
 
 ```output
-Day 104: hello from C
+Day 106: hello from C
 ```
 
 ## idea
@@ -89,7 +89,7 @@ gcc warns that %d has no value to fill it, and that day is now unused; -Werror t
 ```check
 run: dojo run ./hello
 in: c
-expect: Day 104: hello from C
+expect: Day 106: hello from C
 expect: Mohamed is learning C
 ```
 
@@ -112,7 +112,7 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-gcc works in steps. It turns your C into assembly: the CPU's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 113 opens each step.
+gcc works in steps. It turns your C into assembly: the CPU's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 115 opens each step.
 
 ```term assembly
 the processor's instructions written as short words, one per line, like mov and call
@@ -140,7 +140,7 @@ a program while it runs; one program started twice is two processes
 <svg viewBox="0 0 440 64" role="img" aria-label="hello.c goes into gcc, which makes hello; the processor runs hello, which prints a line">
 <g data-step="1"><rect class="line" x="4" y="18" width="76" height="28" rx="2"/><text class="ink" x="42" y="37" text-anchor="middle">hello.c</text></g>
 <g data-step="2"><path class="line" d="M84 32 H100"/><rect class="mark" x="104" y="18" width="48" height="28" rx="2"/><text class="mark" x="128" y="37" text-anchor="middle">gcc</text><path class="line" d="M156 32 H172"/><rect class="line" x="176" y="18" width="60" height="28" rx="2"/><text class="ink" x="206" y="37" text-anchor="middle">hello</text></g>
-<g data-step="3"><path class="line" d="M240 32 H256"/><rect class="line" x="260" y="18" width="176" height="28" rx="2"/><text class="ink" x="348" y="37" text-anchor="middle">Day 104: hello from C</text></g>
+<g data-step="3"><path class="line" d="M240 32 H256"/><rect class="line" x="260" y="18" width="176" height="28" rx="2"/><text class="ink" x="348" y="37" text-anchor="middle">Day 106: hello from C</text></g>
 </svg>
 ```
 

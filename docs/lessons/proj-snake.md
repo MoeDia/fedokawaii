@@ -51,7 +51,7 @@ ok
 ## idea
 A project has one command that proves it works. In C that is often make test, which builds and runs the tests. Nobody has to remember the steps, so everybody runs them.
 
-C's assert is the twin of Python's, from day 70. True: nothing happens. False: the program stops and says which line.
+C's assert is the twin of Python's, from day 72. True: nothing happens. False: the program stops and says which line.
 
 A test can be small or big.
 
@@ -70,7 +70,7 @@ Running ./snake and looking at what it prints is an integration test. It says le
 make stops at the first command whose exit code is not 0. A failed assert ends that way, and so does a grep that finds nothing.
 
 ## exercise
-Warm-up: Press [[Super+Return]]: a terminal opens. Make ~/dojo/projects/snake a repository as on day 127: mkdir, cd, git init, the two git config lines. Write .gitignore with two lines, snake and test-run. Commit it as "add .gitignore". Predict: is x 40, y 19 in the wall? And x 39?
+Warm-up: Press [[Super+Return]]: a terminal opens. Make ~/dojo/projects/snake a repository as on day 129: mkdir, cd, git init, the two git config lines. Write .gitignore with two lines, snake and test-run. Commit it as "add .gitignore". Predict: is x 40, y 19 in the wall? And x 39?
 
 Real: The tests first. Write game.h and test.c:
 
@@ -114,7 +114,7 @@ test: test.c game.c game.h snake
 .PHONY: test
 ```
 
-Commit the three as "add tests". Type dojo run make test and press [[Enter]]: No rule to make target, as game.c is missing. Write game.c: the example's lines, with #include "game.h" above them. Write main.c, a program that prints board 40 by 20 and a newline. Type dojo run make test and press [[Enter]]: the last lines are ok and board 40 by 20, each below its command. Commit both as "add code". Write a README.md as on day 125: make && ./snake under Run, make test under Tests. Commit it as "add README".
+Commit the three as "add tests". Type dojo run make test and press [[Enter]]: No rule to make target, as game.c is missing. Write game.c: the example's lines, with #include "game.h" above them. Write main.c, a program that prints board 40 by 20 and a newline. Type dojo run make test and press [[Enter]]: the last lines are ok and board 40 by 20, each below its command. Commit both as "add code". Write a README.md as on day 127: make && ./snake under Run, make test under Tests. Commit it as "add README".
 
 Stretch: Predict first. In game.c, change >= 40 to > 40. Which test fails: the unit test, the integration test, or both? Type dojo run make test and press [[Enter]]. Then change it back and run the tests once more.
 
@@ -122,7 +122,7 @@ Stretch: Predict first. In game.c, change >= 40 to > 40. Which test fails: the u
 grep -x wants the whole line to match, letter for letter. Compare main.c's text with the Makefile's.
 ```
 ```hint
-The warm-up: x 40 is in the wall, x 39 is the last free column. main.c is hello.c from day 104 with another text: printf("board 40 by 20\n");
+The warm-up: x 40 is in the wall, x 39 is the last free column. main.c is hello.c from day 106 with another text: printf("board 40 by 20\n");
 
 The stretch: the unit test fails, Assertion `hits_wall(40, 19)' failed, and make stops there. The integration test never runs. It would pass: the board is still 40 by 20.
 ```

@@ -80,7 +80,7 @@ expect: missing
 ```
 
 ## answer
-notes.txt comes from day 43. If it is not there, make it again with printf.
+notes.txt comes from day 44. If it is not there, make it again with printf.
 
 ```do
 printf 'one\ntwo\nthree\n' > notes.txt

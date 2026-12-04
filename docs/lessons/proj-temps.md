@@ -121,7 +121,7 @@ a: mild
 ```
 
 ## next
-Next: data structures, a list of lists and a dictionary of lists.
+Next: recursion, a function that calls itself.
 
 ## checked
 - The Python Tutorial, 4.8 Defining Functions, 3.15: https://docs.python.org/3.15/tutorial/controlflow.html#defining-functions

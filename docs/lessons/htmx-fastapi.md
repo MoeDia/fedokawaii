@@ -69,7 +69,7 @@ the server that runs a FastAPI app: uvicorn FILE:NAME, port 8000 unless --port s
 
 In the example, curl asks as a browser would. Its `-w '\n'` adds a line break: the answer ends without one.
 
-`response_class=HTMLResponse` sends the string as HTML, not as JSON. The answer is a part of a page, made for htmx to swap in. `escape` turns `<`, `>`, `&` and quotes into text, as textContent did on day 97: no title can become an element, so no XSS.
+`response_class=HTMLResponse` sends the string as HTML, not as JSON. The answer is a part of a page, made for htmx to swap in. `escape` turns `<`, `>`, `&` and quotes into text, as textContent did on day 99: no title can become an element, so no XSS.
 
 ```term POST
 a request that sends a change to the server; a GET, the kind you know, only reads
@@ -86,11 +86,11 @@ serves a folder's files as they are; html=True answers / with index.html
 ```
 
 ## exercise
-Warm-up: If day 98's server still runs, stop it with [[Ctrl+C]]. Press [[Super+Return]], then type dojo db and [[Enter]]. Type cd ~/dojo/sql, then nvim app.py. Import escape, psycopg, FastAPI and HTMLResponse as the example does, and make the app. Neovim says psycopg and fastapi could not be resolved: they are in the box, not on the PC. Copy the query from progress.py and put b.id first, after `SELECT` and after `GROUP BY`. Write books(): for each row, an li like `<li>Kokoro, Natsume Soseki: 50 %</li>`, or not started. Join them with "\n". Save and quit with :wq, then type dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In a second terminal: curl -s localhost:8000/books.
+Warm-up: If day 100's server still runs, stop it with [[Ctrl+C]]. Press [[Super+Return]], then type dojo db and [[Enter]]. Type cd ~/dojo/sql, then nvim app.py. Import escape, psycopg, FastAPI and HTMLResponse as the example does, and make the app. Neovim says psycopg and fastapi could not be resolved: they are in the box, not on the PC. Copy the query from progress.py and put b.id first, after `SELECT` and after `GROUP BY`. Write books(): for each row, an li like `<li>Kokoro, Natsume Soseki: 50 %</li>`, or not started. Join them with "\n". Save and quit with :wq, then type dojo run -t 0 uvicorn app:app --host 0.0.0.0 --port 8000. In a second terminal: curl -s localhost:8000/books.
 
 Real: Stop uvicorn. In app.py, import StaticFiles and add the idea's mount line at the end. Open ../site/index.html and give the list `hx-get="/books" hx-trigger="load"`. Open ../site/main.js: delete from the line `const response = await fetch` to the end. The database is the truth now: remove books.json. Predict: what does Snow Country say? Start uvicorn again, then dojo open and [[Ctrl+R]].
 
-Stretch: A button on each li: `<button hx-post="/books/{book_id}/read" hx-target="#books">+10 pages</button>`. Add `def read(book_id: int):` under `@app.post("/books/{book_id}/read", response_class=HTMLResponse)`. It saves a read for today, 10 pages past the last one, and returns books(). Restart, reload, and click Snow Country's button twice. What does it say now? And dojo run python3 progress.py? Then take the button out: day 101's copy has no server to ask.
+Stretch: A button on each li: `<button hx-post="/books/{book_id}/read" hx-target="#books">+10 pages</button>`. Add `def read(book_id: int):` under `@app.post("/books/{book_id}/read", response_class=HTMLResponse)`. It saves a read for today, 10 pages past the last one, and returns books(). Restart, reload, and click Snow Country's button twice. What does it say now? And dojo run python3 progress.py? Then take the button out: day 103's copy has no server to ask.
 
 ```term hx-post
 like hx-get, but sends a POST: the server changes something, then answers
@@ -199,7 +199,7 @@ grep -n -e '@app' -e 'app.mount' app.py
 - The mount line above @app.get: StaticFiles answers /books first, with a 404.
 - address already in use: a server from before runs on in the box. Stop it: dojo run pkill uvicorn, or dojo run pkill python3.
 - uvicorn without --host 0.0.0.0 in the box: dojo open finds nothing on the port.
-- A title put into the li without escape: a book named `<b>` turns the rest of the list bold, and day 97's attack runs.
+- A title put into the li without escape: a book named `<b>` turns the rest of the list bold, and day 99's attack runs.
 
 ## quiz
 ```quiz
