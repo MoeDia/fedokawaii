@@ -93,7 +93,7 @@ note() {   # note [-u URGENCY] [-t MS] SUMMARY BODY — the notice, in the backu
 say() {   # say [-u URGENCY] SUMMARY BODY — the notice, and the same line on stderr
   note "$@"
   while [[ ${1:-} == -u ]]; do shift 2; done
-  printf 'kawa-backup: %s — %s\n' "$1" "$2" >&2
+  err "$1 — $2"
 }
 err() {   # on a terminal (its window, a shell): indented two columns, wrapped at words to fit
   if [[ -t 2 ]]; then
