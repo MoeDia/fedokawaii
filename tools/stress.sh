@@ -21,6 +21,7 @@ declare -A dflt=([themes]=500 [windows]=60 [keys]=300 [kill]=50 [text]=20 [confi
 out=${out:-/var/tmp/kawa-stress/$case}
 rm -rf "$out"; mkdir -p "$out"
 since=$(date +%s)
+per=3; [[ $case == text ]] && per=20   # 4000 typed characters a round
 cat >"$out/play.sh" <<PLAY
 N=$n
 alive() { pgrep -x dwl >/dev/null; }
@@ -85,7 +86,7 @@ pgrep -x mako >/dev/null && say "mako up" || say "mako DOWN"
 chord logo Return; nap 2; pgrep -x foot >/dev/null && say "terminal opens" || say "terminal DID NOT OPEN"
 chord logo q; nap 1
 PLAY
-bash "$here/kit.sh" --bin "$here/../bin" --repo-art --out "$out" --time $((n * 3 + 300)) --play "$out/play.sh" play >"$out/kit.log" 2>&1
+bash "$here/kit.sh" --bin "$here/../bin" --repo-art --out "$out" --time $((n * per + 300)) --play "$out/play.sh" play >"$out/kit.log" 2>&1
 rc=$?
 cores=$(coredumpctl --no-pager --no-legend list --since="@$since" 2>/dev/null | grep -cE 'dwl|waybar|kawa|mako|foot')
 bad=()
