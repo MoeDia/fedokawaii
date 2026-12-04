@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# tools/stress.sh — S115.6's stress list, one case a run, in the headless kit (tools/kit.sh: a dwl of its own,
+# a throw-away home; nothing of the session). Each run must end usable: dwl alive, no core dump, the bar and
+# the notices still up, and a terminal still opens and closes.
+#   bash tools/stress.sh CASE [N] [--out DIR]
+#     themes N    N theme switches (default 500), the second half with no wait: switched mid-animation
+#     windows N   N terminals opened at once (default 60), then all closed at once
+#     keys N      N rapid focus changes (Super+j/k) across 6 windows (default 300)
+#     kill N      the bar and the notifier killed N times (default 50), each time started again by the kit's supervision or by hand
+# Exit 0 usable at the end, 1 not, 2 misuse. Summary: DIR/summary.txt (default /var/tmp/kawa-stress/CASE).
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+case=${1:-}; n=${2:-}; out=
+[[ $n == --out ]] && n=
+for ((i = 1; i <= $#; i++)); do [[ ${!i} == --out ]] && { j=$((i + 1)); out=${!j}; }; done
+declare -A dflt=([themes]=500 [windows]=60 [keys]=300 [kill]=50)
+[[ -n ${dflt[$case]:-} ]] || { sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 2; }
+[[ $n =~ ^[0-9]+$ ]] || n=${dflt[$case]}
+out=${out:-/var/tmp/kawa-stress/$case}
+rm -rf "$out"; mkdir -p "$out"
+since=$(date +%s)
+cat >"$out/play.sh" <<PLAY
+N=$n
+alive() { pgrep -x dwl >/dev/null; }
+panel; ready
+case $case in
+themes)
+  t=dark
+  for ((i = 0; i < N; i++)); do
+    [[ \$t == dark ]] && t=light || t=dark
+    kawa-theme \$t >/dev/null 2>&1 &
+    (( i < N / 2 )) && wait || sleep 0.05
+    alive || { say "dwl gone at switch \$i"; break; }
+  done; wait; nap 3 ;;
+windows)
+  for ((i = 0; i < N; i++)); do chord logo Return; done; nap 6
+  say "windows: \$(pgrep -xc footclient) footclients"
+  for ((i = 0; i < N + 5; i++)); do chord logo q; done; nap 4 ;;
+keys)
+  for ((i = 0; i < 6; i++)); do chord logo Return; nap 0.8; done
+  for ((i = 0; i < N; i++)); do chord logo j; (( i % 3 == 0 )) && chord logo k; done; nap 2
+  for ((i = 0; i < 8; i++)); do chord logo q; nap 0.3; done ;;
+kill)
+  for ((i = 0; i < N; i++)); do
+    pkill -x waybar; pkill -x mako; nap 0.4
+    setsid -f waybar >/dev/null 2>&1; setsid -f mako >/dev/null 2>&1; nap 0.8
+    alive || { say "dwl gone at kill \$i"; break; }
+  done; nap 2 ;;
+esac
+alive && say "dwl alive"
+pgrep -x waybar >/dev/null && say "bar up" || say "bar DOWN"
+pgrep -x mako >/dev/null && say "mako up" || say "mako DOWN"
+chord logo Return; nap 2; pgrep -x foot >/dev/null && say "terminal opens" || say "terminal DID NOT OPEN"
+chord logo q; nap 1
+PLAY
+bash "$here/kit.sh" --bin "$here/../bin" --repo-art --out "$out" --time $((n * 3 + 300)) --play "$out/play.sh" play >"$out/kit.log" 2>&1
+rc=$?
+cores=$(coredumpctl --no-pager --no-legend list --since="@$since" 2>/dev/null | grep -cE 'dwl|waybar|kawa|mako|foot')
+bad=()
+((rc == 0)) || bad+=("kit exit $rc")
+((cores == 0)) || bad+=("$cores core dump(s)")
+grep -q 'dwl alive' "$out/play.log" || bad+=("dwl not alive at the end")
+grep -qE "DOWN|DID NOT|gone" "$out/play.log" && bad+=("$(grep -hE "DOWN|DID NOT|gone" "$out/play.log" | tr '\n' ';')")
+{ echo "stress $case $n: ${#bad[@]} problem(s)"; printf '  %s\n' "${bad[@]}"; } | tee "$out/summary.txt"
+((${#bad[@]} == 0))
