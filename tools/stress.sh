@@ -6,6 +6,8 @@
 #     themes N    N theme switches (default 500), the second half with no wait: switched mid-animation
 #     windows N   N terminals opened at once (default 60), then all closed at once
 #     keys N      N rapid focus changes (Super+j/k) across 6 windows (default 300)
+#     text N      N lines of Arabic, emoji and a 4000-column line typed into a terminal, then the launcher opened on the same
+#     config N    N rounds of the bar's and the notifier's config empty, garbage, missing, read-only, each started on it, then restored
 #     kill N      the bar and the notifier killed N times (default 50), each time started again by the kit's supervision or by hand
 # Exit 0 usable at the end, 1 not, 2 misuse. Summary: DIR/summary.txt (default /var/tmp/kawa-stress/CASE).
 set -u
@@ -13,7 +15,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 case=${1:-}; n=${2:-}; out=
 [[ $n == --out ]] && n=
 for ((i = 1; i <= $#; i++)); do [[ ${!i} == --out ]] && { j=$((i + 1)); out=${!j}; }; done
-declare -A dflt=([themes]=500 [windows]=60 [keys]=300 [kill]=50)
+declare -A dflt=([themes]=500 [windows]=60 [keys]=300 [kill]=50 [text]=20 [config]=5)
 [[ -n ${dflt[$case]:-} ]] || { sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 2; }
 [[ $n =~ ^[0-9]+$ ]] || n=${dflt[$case]}
 out=${out:-/var/tmp/kawa-stress/$case}
@@ -40,6 +42,36 @@ keys)
   for ((i = 0; i < 6; i++)); do chord logo Return; nap 0.8; done
   for ((i = 0; i < N; i++)); do chord logo j; (( i % 3 == 0 )) && chord logo k; done; nap 2
   for ((i = 0; i < 8; i++)); do chord logo q; nap 0.3; done ;;
+text)
+  chord logo Return; nap 1.5
+  long=\$(printf 'x%.0s' \$(seq 1 4000))
+  for ((i = 0; i < N; i++)); do
+    text "مرحبا بالعالم \$i"; key Return; text "😀🎌🐧👨‍👩‍👧 日本語 \$i"; key Return; text "\$long"; key Return
+  done; nap 2
+  chord logo space; nap 1; text "مرحبا😀"; nap 1; key Escape; nap 1 ;;
+config)
+  c=\$HOME/.config
+  for ((i = 0; i < N; i++)); do
+    for f in waybar/config.jsonc waybar/style.css mako/config; do
+      [[ -e \$c/\$f ]] || continue
+      cp \$c/\$f /tmp/stress-keep.\$\$
+      for mode in empty garbage missing readonly; do
+        case \$mode in
+          empty) : >\$c/\$f ;;
+          garbage) head -c 2000 /dev/urandom >\$c/\$f ;;
+          missing) rm -f \$c/\$f ;;
+          readonly) cp /tmp/stress-keep.\$\$ \$c/\$f; chmod 444 \$c/\$f ;;
+        esac
+        pkill -x waybar; pkill -x mako; nap 0.3
+        setsid -f waybar >/dev/null 2>&1; setsid -f mako >/dev/null 2>&1; nap 1
+        alive || { say "dwl gone: \$f \$mode"; break 3; }
+        chmod 644 \$c/\$f 2>/dev/null; rm -f \$c/\$f
+      done
+      cp /tmp/stress-keep.\$\$ \$c/\$f; rm -f /tmp/stress-keep.\$\$
+    done
+  done
+  pkill -x waybar; pkill -x mako; nap 0.3
+  setsid -f waybar >/dev/null 2>&1; setsid -f mako >/dev/null 2>&1; nap 2 ;;
 kill)
   for ((i = 0; i < N; i++)); do
     pkill -x waybar; pkill -x mako; nap 0.4
