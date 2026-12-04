@@ -60,7 +60,7 @@ The service listens on a socket. Here that is 127.0.0.1 and port 8765. HTTP is o
 
 PostgreSQL is a service too. Memory belongs to one program; a table belongs to the database, and each client borrows rows by asking.
 
-Many clients come at once. http.server starts a thread for each. Other services, dwl among them, have one thread and one loop: take what happens next, deal with it quickly, wait again. Async code works that way, and so does a page's JavaScript since day 90.
+Many clients come at once. http.server starts a thread for each. Other services, dwl among them, have one thread and one loop: take what happens next, deal with it quickly, wait again. Async code works that way, and so does a page's JavaScript since day 91.
 
 ```term thread
 one line of work inside a process; threads of one process run side by side and share its memory

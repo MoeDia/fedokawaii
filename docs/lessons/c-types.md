@@ -25,7 +25,7 @@ Four types, each asked its size with sizeof:
 int main(void)
 {
     char letter = 'A';
-    int day = 99;
+    int day = 100;
     bool done = false;
     uint8_t level = 255;
     printf("char: %zu byte, 'A' is %d\n", sizeof letter, letter);
@@ -41,7 +41,7 @@ It prints:
 
 ```output
 char: 1 byte, 'A' is 65
-int: 4 bytes, day 99
+int: 4 bytes, day 100
 bool: 1 byte, done is 0
 uint8_t: 1 byte, 255 + 1 is 0
 ```
@@ -130,16 +130,16 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-Your `int day = 99;` takes 4 bytes in a row. Your processor, an x86-64, stores the smallest byte first: 99, then 0, 0, 0. Read in the wrong order, the same bytes would mean a far bigger number. That is why the type matters: the bytes alone say nothing.
+Your `int day = 100;` takes 4 bytes in a row. Your processor, an x86-64, stores the smallest byte first: 100, then 0, 0, 0. Read in the wrong order, the same bytes would mean a far bigger number. That is why the type matters: the bytes alone say nothing.
 
 ```term little-endian
 storing a number's smallest byte first, as x86-64 processors do
 ```
 
 ```picture
-<svg viewBox="0 0 440 72" role="img" aria-label="char letter is one byte holding 65; int day is four bytes holding 99, 0, 0, 0">
+<svg viewBox="0 0 440 72" role="img" aria-label="char letter is one byte holding 65; int day is four bytes holding 100, 0, 0, 0">
 <g data-step="1"><text class="ink" x="4" y="22">char letter</text><rect class="line" x="4" y="32" width="48" height="28" rx="2"/><text class="ink" x="28" y="51" text-anchor="middle">65</text></g>
-<g data-step="2"><text class="ink" x="120" y="22">int day: 4 bytes</text><rect class="mark" x="120" y="32" width="48" height="28" rx="2"/><text class="mark" x="144" y="51" text-anchor="middle">99</text><rect class="line" x="172" y="32" width="48" height="28" rx="2"/><text class="ink" x="196" y="51" text-anchor="middle">0</text><rect class="line" x="224" y="32" width="48" height="28" rx="2"/><text class="ink" x="248" y="51" text-anchor="middle">0</text><rect class="line" x="276" y="32" width="48" height="28" rx="2"/><text class="ink" x="300" y="51" text-anchor="middle">0</text></g>
+<g data-step="2"><text class="ink" x="120" y="22">int day: 4 bytes</text><rect class="mark" x="120" y="32" width="48" height="28" rx="2"/><text class="mark" x="144" y="51" text-anchor="middle">100</text><rect class="line" x="172" y="32" width="48" height="28" rx="2"/><text class="ink" x="196" y="51" text-anchor="middle">0</text><rect class="line" x="224" y="32" width="48" height="28" rx="2"/><text class="ink" x="248" y="51" text-anchor="middle">0</text><rect class="line" x="276" y="32" width="48" height="28" rx="2"/><text class="ink" x="300" y="51" text-anchor="middle">0</text></g>
 <g data-step="3"><path class="line" d="M330 46 H346"/><text class="ink" x="352" y="51">smallest first</text></g>
 </svg>
 ```
