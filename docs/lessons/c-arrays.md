@@ -147,7 +147,7 @@ dojo run sh -c 'gcc -std=c23 -g -fsanitize=address -o past past.c && ./past'
 ## mistakes
 - `scores[5]` in a 5-long array: the last is `scores[4]`.
 - `i <= 5` in the loop: one turn too many.
-- `sizeof` on an array handed to a function: there it gives an address's size, 8, not the array's; day 113.
+- `sizeof` on an array handed to a function: there it gives an address's size, 8, not the array's; day 114.
 
 ## quiz
 ```quiz
