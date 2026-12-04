@@ -41,7 +41,7 @@ It prints:
 
 ```output
 char: 1 byte, 'A' is 65
-int: 4 bytes, day 111
+int: 4 bytes, day 112
 bool: 1 byte, done is 0
 uint8_t: 1 byte, 255 + 1 is 0
 ```

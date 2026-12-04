@@ -61,7 +61,7 @@ the zero byte: the number 0, written as a char; it marks where a string ends
 counts the bytes before the zero byte; the zero itself is not counted
 ```
 
-So the zero is the only end a string has. Put `'\0'` at `name[3]` and every tool sees "Moh", though all 8 bytes are still there. Forget the zero, and printf and strlen keep reading past the array. That is the out of bounds read from day 112.
+So the zero is the only end a string has. Put `'\0'` at `name[3]` and every tool sees "Moh", though all 8 bytes are still there. Forget the zero, and printf and strlen keep reading past the array. That is the out of bounds read from day 113.
 
 `size_t` is the type sizeof and strlen give back: a count of bytes, never below zero. A loop over bytes uses it for `i`.
 
