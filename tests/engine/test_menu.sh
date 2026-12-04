@@ -133,6 +133,22 @@ echo 1 >"$R/rc-backup"; has "$(outcome backup)" "it ended with an error (1)"
 reset_calls; rc 1 fedokawaii backup; called '^kawa-backup $'; not_called '^sudo'
 case_ "backup without kawa-backup installed: said plainly"
 out=$(without kawa-backup -- fedokawaii backup 2>&1); eq "$?" 1; has "$out" "kawa-backup is missing"
+case_ "drive: kawa-backup's picker, as you; none plugged in or none picked (4) is not an error; its other status comes back"
+fresh; stub kawa-backup 'exit "$(cat "$FK_R/rc-backup" 2>/dev/null || echo 0)"'
+rc 0 fedokawaii drive; called '^kawa-backup pick$'; not_called '^sudo'
+echo 4 >"$R/rc-backup"; rc 0 fedokawaii drive
+echo 1 >"$R/rc-backup"; rc 1 fedokawaii drive
+out=$(without kawa-backup -- fedokawaii drive 2>&1); eq "$?" 1; has "$out" "kawa-backup is missing"
+case_ "carry, stick, bring: each runs its own tool, as you, never through sudo; the tool's status comes back"
+fresh; stub kawa-carry 'exit "$(cat "$FK_R/rc-carry" 2>/dev/null || echo 0)"'; stub kawa-stick 'exit "$(cat "$FK_R/rc-stick" 2>/dev/null || echo 0)"'
+rc 0 fedokawaii carry; called '^kawa-carry pack$'
+rc 0 fedokawaii bring; called '^kawa-carry back$'
+rc 0 fedokawaii stick; called '^kawa-stick $'
+echo 3 >"$R/rc-carry"; echo 5 >"$R/rc-stick"; rc 3 fedokawaii carry; rc 3 fedokawaii bring; rc 5 fedokawaii stick; not_called '^sudo'
+case_ "restore, drive, carry, stick, bring take no argument: exit 2, nothing run"
+fresh; reset_calls
+for c in restore drive carry stick bring; do rc 2 fedokawaii "$c" extra; done
+not_called '^kawa-'; not_called '^sudo'
 snaplist() { stub kawa-snap 'case $1 in list) printf "1\tsingle\t2026-10-01 10:00:00\tfedokawaii baseline\t-\n41\tpre\t2026-10-15 09:00:00\tdnf install htop\t-\n42\tpost\t2026-10-15 09:01:00\tdnf install htop\t-\nold\tsingle\t2026-10-16 08:00:00\tthe system before the last restore\t-\n" ;; esac'; stub systemctl; }
 case_ "snapshots: kawa-snap's list from the disk, as root (a dnf pair shown once, by its pre); enter restores none"
 fresh; snaplist; out=$(outcome snapshots); has "$out" "finished"; called '^sudo kawa-snap list$'; not_called 'kawa-snap restore'

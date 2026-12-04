@@ -38,8 +38,8 @@ compares the machine with the list of what it should be; it only looks
 runs verify, puts right what it found, then runs verify again
 ```
 
-```term control
-the system's own screen: fedokawaii typed in a terminal, five tabs of rows
+```term status
+the system's summary: fedokawaii in a terminal prints how things stand, a line each
 ```
 
 A tick means the check passed. A cross means it failed, and repair fixes most of them. An exclamation mark is worth knowing but never a failure. Repair changes the system, so it asks for your password. Your own work in dwl's folder is set aside, never lost.
@@ -47,7 +47,7 @@ A tick means the check passed. A cross means it failed, and repair fixes most of
 ## exercise
 Warm-up: Predict first. verify ends with 2 failed. Which command do you run next, and does verify itself change anything?
 
-Real: Press [[Super+Return]]: a terminal opens. Type fedokawaii and press [[Enter]]: the control opens. Press [[Down]] once, to verify, and read the mark at the right: passed, or how many to fix. Press [[Enter]] and type your password: it runs in the same window. Read the last line. Press any key to come back, then [[Esc]]. Type cat /var/lib/fedokawaii/last-verify and press [[Enter]]. Four numbers: when, passed, failed, warnings.
+Real: Press [[Super+Return]]: a terminal opens. Type fedokawaii and press [[Enter]]: the status prints. Read the verified line: passed, or how many to fix. Type fedokawaii verify and press [[Enter]], and type your password: it runs in the same window. Read the last line. Type cat /var/lib/fedokawaii/last-verify and press [[Enter]]. Four numbers: when, passed, failed, warnings.
 
 Stretch: Say the last number is 1. Is that a problem? Find the line that starts with an exclamation mark, and decide whether to act. Do not run repair unless a cross is there.
 
@@ -66,7 +66,7 @@ proof: grep -q '`fedokawaii repair` fixes most' docs/fedokawaii-guide.md
 ```
 
 ## behind
-Every check is a small command called a probe, and a check fails if its probe fails. So a broken tool can never give a false pass. The result is kept in one line, last-verify, which the control reads to show passed or how many to fix. Repair knows which fix belongs to which failed check, and it runs verify again to prove it worked.
+Every check is a small command called a probe, and a check fails if its probe fails. So a broken tool can never give a false pass. The result is kept in one line, last-verify, which the status reads to show passed or how many to fix. Repair knows which fix belongs to which failed check, and it runs verify again to prove it worked.
 
 ```picture
 <svg viewBox="0 0 440 80" role="img" aria-label="verify looks; repair mends then looks again">
@@ -76,7 +76,7 @@ Every check is a small command called a probe, and a check fails if its probe fa
 </svg>
 ```
 
-Peek: the last verify, as the control reads it.
+Peek: the last verify, as the status reads it.
 
 ```peek
 cat /var/lib/fedokawaii/last-verify

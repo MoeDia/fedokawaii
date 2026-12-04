@@ -14,17 +14,15 @@ a: restic
 ```
 
 ## example
-The update tab of the control, read and closed again, with nothing run.
+The update lines of the status, read and closed again, with nothing run.
 
 ```keys
 Super+Return     a terminal opens
-fedokawaii       the control opens on its system tab
-Tab              the update tab: update, and held back
-Esc              the control closes
+fedokawaii       the status prints: one line for each thing
 ```
 ```output
-update            in 53 days
-held back         none
+updated   none since setup
+due       11 Feb 2027 · in 69 days
 ```
 
 ## idea
@@ -39,11 +37,11 @@ the core of the system: it runs programs and keeps the files; programs ask it fo
 ```
 
 ```term update season
-the days between two updates, 90 unless you change them; then update in the control says due, in red
+the days between two updates, 90 unless you change them; the status shows its end
 ```
 
-```term control
-the system's own screen: fedokawaii typed in a terminal, five tabs of rows
+```term status
+the system's summary: fedokawaii in a terminal prints how things stand, a line each
 ```
 
 You start it from [[Super+U]], update. Too early, it asks update now anyway, y or n. No, and nothing runs.
@@ -70,7 +68,7 @@ the list shown for 5 seconds at every start: the kernels, and the snapshots one 
 ## exercise
 Warm-up: Predict first. You start an update and close its window halfway through dnf. Is the system left half updated? Write yes or no, and why.
 
-Real: Press [[Super+Return]]: a terminal opens. Type fedokawaii and press [[Enter]]: the control opens on its system tab. Press [[Tab]] once: the update tab. Read the value at the right of update: in so many days, or due in red. Read the pane beside it: when the last update ran, and its outcome if one needs you. Press [[Esc]]: the control closes. Type fedokawaii remind check and press [[Enter]]. It says nothing due, with the date of the next update, or that the season is here. Is it the same day the control showed? Do not run update now, unless the notice has come.
+Real: Press [[Super+Return]]: a terminal opens. Type fedokawaii and press [[Enter]]: the status prints. Read the due line: the date of the next update and the days to it. Read the updated line: when the last update ran. Type fedokawaii remind check and press [[Enter]]. It says nothing due, with the date of the next update, or that the season is here. Is it the same day the status showed? Do not run update now, unless the notice has come.
 
 Stretch: Choose and say why. An update ends with updated, and says a new kernel waits. Then the sound is gone. What do you try first? And if the new kernel will not start, how do you get back?
 

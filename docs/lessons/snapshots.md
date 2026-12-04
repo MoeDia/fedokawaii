@@ -40,13 +40,13 @@ a copy of a folder as it was at one moment, kept on the same disk
 runs one command as root, the system's own user, once you type your password
 ```
 
-```term control
-the system's own screen: fedokawaii typed in a terminal, five tabs of rows
+```term status
+the system's summary: fedokawaii in a terminal prints how things stand, a line each
 ```
 
 A snapshot is made in an instant. At first it takes no room at all: it shares every byte with the live files. Only what changes after it costs space.
 
-So the desktop makes them freely. The system gets one before each update, and a pair around every package change: before and after dnf install htop. The list shows only the before one. Your files get one every hour; those are in the control, on its snapshots tab: a file, back. The first one, the fedokawaii baseline, stays until you delete it, or until the next Fedora's baseline replaces it.
+So the desktop makes them freely. The system gets one before each update, and a pair around every package change: before and after dnf install htop. The list shows only the before one. Your files get one every hour; those come back with fedokawaii file: a file, back. The first one, the fedokawaii baseline, stays until you delete it, or until the next Fedora's baseline replaces it.
 
 If an update goes wrong, undo last update lets you pick the moment before it. The whole system becomes that moment at the next start. Your home stays as it is.
 

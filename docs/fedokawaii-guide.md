@@ -2455,8 +2455,8 @@ A terminal can also tell you when a long command has finished: §11.9.
 
 ## 8.5 The system's own control, in one minute
 
-**Super+U** opens the system's control: a window listing *status*, *update*, the move to the
-next Fedora, *verify*, *repair*, *snapshots* and a few more, with how each stands beside it.
+**Super+U** opens the system's short menu: *update*, *undo last update*, *learn*, *typing*, *chess* and
+*play*; `fedokawaii` in a terminal prints how the system stands.
 You need one line of it for now.
 
 Every few months — the **update season**, 90 days unless you change it — a notice titled
@@ -12558,11 +12558,10 @@ These words come up throughout this Part. The ones Part IV taught are there for 
 **↑ ↓** (or **j k**) choose, **Enter**, a click or the letter opens the row, **Esc** (or Super+U again)
 closes the menu. *Update* and *undo last update* each open a window of their own, that stays open when you
 click elsewhere or switch workspace (§8.1): leave it working, and come back to it. The rest of what looks
-after the system is the full control, **`fedokawaii`** in a terminal: a list in five tabs (system, update,
-snapshots, backups, learning), the mark at the right of each entry saying what is due, and beside it a pane
-with how things stand for the entry under the cursor. Its entries:
+after the system is **`fedokawaii`** in a terminal: alone it prints the status, one line for each thing
+(release, last update, next one due, last check, backup, disk); each command below does one job. Its commands:
 
-| Tab · entry | Does | Its mark |
+| Group · command | Does | What the status shows of it |
 |---|---|---|
 | **system** | | |
 | status | how things stand, on one page | |
@@ -12721,8 +12720,7 @@ with nobody logged in, verify checks everything else.
 
 **What you learnt**
 
-- **`fedokawaii`** in a terminal opens the control: five sections as tabs (system, update, snapshots, backups, learning), each entry with what is due at
-  its right.
+- **`fedokawaii`** in a terminal prints the status: one line each for the release, the last update, the next one due, the last check, the backup and the disk.
 - Every entry is also a command: `fedokawaii status`, `update`, `verify`, `repair`…
 - On a text console the same menu appears as a numbered list.
 - verify changes nothing: ✔ passed, ✘ failed (repair fixes most), ! worth knowing.
@@ -12732,7 +12730,7 @@ with nobody logged in, verify checks everything else.
 
 1. Which entry puts right what verify found? → *repair*
 2. Is a `!` line in verify's report a failure? → *no: worth knowing, never a failure*
-3. How do you reach the control on a text console? → *log in and type fedokawaii: a numbered menu*
+3. How do you see how the system stands on a text console? → *log in and type fedokawaii: the status*
 
 # 36. Updates and new Fedora releases
 
@@ -14117,7 +14115,7 @@ finish. Then **Ctrl+D** logs out, and the login comes back: log in again.
 
 **From any text console.** When there is no rescue screen — the login loops back, or the
 screen stays black — switch to a console of your own: **Ctrl+Alt+F3**, then log in as
-yourself. `fedokawaii` there shows the control as a numbered list:
+yourself. `fedokawaii` there prints the status; every job is a command after it:
 
 ```text
 $ fedokawaii
@@ -14128,25 +14126,12 @@ $ fedokawaii
   support  until 2 Jun 2027 - in 230 days
   …
 
-   1  status
-   2  update
-   3  upgrade to Fedora 46
-   4  verify
-   5  repair
-   6  snapshots
-   7  theme, applied again
-   8  drift
-   9  settings
-  10  reminders
-  11  log
-  12  handbook
-
-  number (q quits):
+$ fedokawaii repair
 ```
 
 *(for example; shortened)*
 
-Type **5** and **Enter** for *repair*. Afterwards a key brings the list back; **q** leaves it.
+Type **fedokawaii repair** and **Enter** for *repair*; it ends with its own last line.
 **Ctrl+Alt+F1** returns to the first console, where the login is.
 
 > **Ctrl+Alt+F3** shows a console drawn by kmscon (§11.1), a program rather
@@ -14158,9 +14143,9 @@ Type **5** and **Enter** for *repair*. Afterwards a key brings the list back; **
 | You do | You see | It means |
 |---|---|---|
 | **Ctrl+Alt+F3** | a black screen and a `login:` line | a console of its own, beside the desktop |
-| log in, type `fedokawaii`, **Enter** | the status and thirteen numbered entries | the same control as **Super+U** |
-| **1**, **Enter**, then a key | the status page, then the list again | an entry runs and comes back |
-| **q**, then `exit` | the login line again | you are logged out of that console |
+| log in, type `fedokawaii`, **Enter** | the status page | the same lines the desktop's commands read |
+| **fedokawaii verify**, **Enter** | the checks, then the prompt | a command runs and ends |
+| `exit` | the login line again | you are logged out of that console |
 | **Ctrl+Alt+F1** | your desktop, as you left it | the desktop runs on the first console |
 
 **The older kernel.** If the trouble began with a new kernel — after an update that said a
