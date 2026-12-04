@@ -52,7 +52,7 @@ The MIT text has three parts. The first gives leave. The second sets one conditi
 The year and the name on the copyright line are yours to fill in. Every other word stays as it is.
 
 ## exercise
-Warm-up: Predict first. A stranger finds a page of yours with no licence. May they put it on their own site? Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/site and press [[Enter]], then cd ~/dojo/projects/site and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 123.
+Warm-up: Predict first. A stranger finds a page of yours with no licence. May they put it on their own site? Press [[Super+Return]]: a terminal opens. Type mkdir -p ~/dojo/projects/site and press [[Enter]], then cd ~/dojo/projects/site and [[Enter]]. Type git init -b main and press [[Enter]], then the two git config lines of day 124.
 
 Real: The test first. Write test_site.py with nvim:
 
@@ -63,7 +63,7 @@ assert "<title>" in page
 print("ok")
 ```
 
-Add it and commit it as "add tests". Type `cp ~/dojo/site/index.html .` and press [[Enter]]: the page you made on day 87. Type python3 test_site.py and press [[Enter]]: ok. Add index.html and commit it as "add code". Write a README.md as on day 124. Run is python3 -m http.server 8000, Tests is python3 test_site.py. Commit it as "add README".
+Add it and commit it as "add tests". Type `cp ~/dojo/site/index.html .` and press [[Enter]]: the page you made on day 88. Type python3 test_site.py and press [[Enter]]: ok. Add index.html and commit it as "add code". Write a README.md as on day 125. Run is python3 -m http.server 8000, Tests is python3 test_site.py. Commit it as "add README".
 
 Now the licence. Type `cp /usr/local/lib/fedokawaii/docs/projects/site/LICENSE .` and press [[Enter]]. Type `nvim LICENSE` and press [[Enter]]. Read all of it. Find the three parts. Make the copyright line say Copyright (c) 2026 and your own name, save and quit. Add it and commit it as "add licence".
 
