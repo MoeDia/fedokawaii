@@ -53,10 +53,6 @@ lacks "$(line updated "$out")" "today" "a run that stopped is not an update"
 has "$out" "stopped" "the try that stopped is still mentioned"
 has "$(line due "$out")" "now" "still due: the stopped run did not count"
 (( $(widest "$out") <= 44 )) && _ok || _no "too wide: $out"
-case_ "the menu agrees: update is due, the title names the last finished update"
-rows=$(plain "$(fedokawaii --rows update)")   # (the update tab)
-has "$(grep -m1 '^update' <<<"$rows")" "due"
-
 case_ "an update cut off with none before it: none since setup, and the try mentioned"
 fresh; rec last-update "$(ago_s 2) stopped"
 out=$(fedokawaii status)
@@ -85,7 +81,6 @@ printf '%s ok\nupdated · 96 packages · held: mesa 26.1-1.fc45 · desktop red b
 printf '%s 26.1-1.fc45 26.0-1.fc45 2026-11-01 mesa the desktop does not start\n' mesa-dri-drivers >"$R/state/update/holds"
 out=$(fedokawaii status); has "$out" "96 packages · 1 held"; has "$out" "desktop red before: not judged"
 (( $(widest "$out") <= 44 )) && _ok || _no "too wide: $out"
-out=$(plain "$(fedokawaii --explain status)"); has "$out" "desktop red before: not judged"; (( $(widest "$out") <= 50 )) && _ok || _no "the pane too wide: $out"
 rm -f "$R/state/update/holds"
 case_ "an update undone: said as undone (the snapshot, or the restart), never as a stop"
 fresh; rec last-update-done "$(ago_s 30)"; rec last-update "$(ago_s 0) stopped"; mkdir -p "$R/state/update"; echo 41 >"$R/state/update/snap"
@@ -195,7 +190,6 @@ fresh; : >"$R/state/lock"
 for _ in 1 2 3 4 5 6 7 8 9 10; do flock -n "$R/state/lock" true || break; sleep 0.1; done
 out=$(fedokawaii status)
 eq "$(head -n1 <<<"$out")" "running   an update or a repair, now" "(the keys' column two clear of the longest, verified)"
-has "$(grep -m1 '^update' <<<"$(plain "$(fedokawaii --rows update)")")" "running"
 kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
 case_ "a run that names itself in the lock (setup.sh's mode): the words say which, its own row shows it"
 for m in repair:repair:'a repair' after-dnf:update:'an update' after-upgrade:update:'an update'; do
@@ -204,9 +198,6 @@ for m in repair:repair:'a repair' after-dnf:update:'an update' after-upgrade:upd
   ( exec 9<"$R/state/lock"; flock 9; exec sleep 30 ) >/dev/null 2>&1 & holder=$!
   for _ in 1 2 3 4 5 6 7 8 9 10; do flock -n "$R/state/lock" true || break; sleep 0.1; done
   eq "$(head -n1 <<<"$(fedokawaii status)")" "running   $words, now" "$mode"
-  all=$(for t in system update; do plain "$(fedokawaii --rows "$t")"; done)
-  eq "$(grep -c 'running' <<<"$all")" 1 "$mode: one row running"
-  has "$(grep -m1 "^$row"$'\t' <<<"$all")" "running" "$mode: the row of $row"
   out=$(fedokawaii update 2>&1); has "$out" "$words is running now" "$mode: a second run told"
   kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
 done
@@ -305,7 +296,7 @@ case_ "…the toolkit's fedokawaii.conf unreadable: none — no other copy is re
 fresh; backed_up 3; rm -f "$R/toolkit/fedokawaii.conf"
 has "$(line backup "$(fedokawaii status)")" "no drive"; lacks "$(fedokawaii remind check)" "plug in"
 case_ "a value in fedokawaii.conf holding a command: read as text, never run"
-fresh; setting BACKUP_TARGET "\$(touch $TMP/ran)"; fedokawaii status >/dev/null; fedokawaii remind check >/dev/null; fedokawaii --rows >/dev/null
+fresh; setting BACKUP_TARGET "\$(touch $TMP/ran)"; fedokawaii status >/dev/null; fedokawaii remind check >/dev/null
 [[ ! -e $TMP/ran ]] && _ok || _no "a setting was run"
 
 case_ "a move's outcome: told once at the next login, critical when it failed"

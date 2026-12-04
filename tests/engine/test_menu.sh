@@ -8,8 +8,6 @@
 fresh() { sandbox; engine_world; }
 console() { fresh; unset WAYLAND_DISPLAY; }   # (a text console: no desktop — the plain menu's place)
 SECS="system update snapshots backups learning"
-allrows() { local s; for s in $SECS; do fedokawaii --rows "$s"; done; }   # (every section's rows, in order)
-row() { grep -m1 "^$1"$'\t' <<<"$(plain "$(allrows)")"; }
 entries() { cut -f2 <<<"$1"; }   # entries ROWS — the entries' text
 
 # ── help and misuse ──────────────────────────────────────────────────────────
@@ -77,253 +75,13 @@ kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
 case_ "the lock let go (its run crashed, the file left behind): runs again"
 reset_calls; rc 0 fedokawaii update; called '^sudo bash .*fedokawaii.sh update'
 
-case_ "held: what the updates hold back — its count on the row, each with why in the pane (a kernel's packages as one); enter does nothing"
-fresh; mkdir -p "$R/state/update"
-printf '%s\n' 'mesa 26.1-1.fc45 26.0-1.fc45 2026-11-01 mesa the desktop does not start' \
-  'kernel-core 7.2.13-200.fc45 7.2.11-200.fc45 2026-11-01 kernel did not reach the desktop in three starts' \
-  'kernel-modules 7.2.13-200.fc45 7.2.11-200.fc45 2026-11-01 kernel did not reach the desktop in three starts' >"$R/state/update/holds"
-[[ $(plain "$(fedokawaii --rows update | grep -m1 held)") == *" 2" ]] && _ok || _no "the count: $(plain "$(fedokawaii --rows update | grep -m1 held)")"
-out=$(plain "$(fedokawaii --explain held)")
-has "$out" "mesa 26.1-1.fc45"; has "$out" "the desktop does not start"; has "$out" "kernel 7.2.13-200.fc45"; lacks "$out" "kernel-modules"
-has "$out" "did not reach the desktop in three"; lacks "$out" "…"; lacks "$out" "not yet"
-(( $(widest "$(sed 1d <<<"$out")") <= 45 )) && _ok || _no "too wide: $out"   # (under its heading: the pane's own rule)
-rm -f "$R/state/update/holds"; [[ $(plain "$(fedokawaii --rows update | grep -m1 held)") == *"held back"*" none" ]] && _ok || _no "none held: the row says so: $(plain "$(fedokawaii --rows update | grep -m1 held)")"
-has "$(plain "$(fedokawaii --explain held)")" "nothing held back."
-case_ "…sixty held at once (a whole set): the row counts sixty, the pane names two (ichimai's 13 rows), then how many more"
-fresh; mkdir -p "$R/state/update"
-for i in $(seq -w 1 60); do echo "p$i 1.1-1.fc45 1.0-1.fc45 2026-11-01 p$i the desktop does not start"; done >"$R/state/update/holds"
-[[ $(plain "$(fedokawaii --rows update | grep -m1 held)") == *" 60" ]] && _ok || _no "the count: $(plain "$(fedokawaii --rows update | grep -m1 held)")"
-out=$(plain "$(fedokawaii --explain held)")
-has "$out" "p02 1.1-1.fc45"; lacks "$out" "p03"; has "$out" "and 58 more."; lacks "$out" "…"
-(( $(widest "$(sed 1d <<<"$out")") <= 45 )) && _ok || _no "too wide: $out"
-rm -f "$R/state/update/holds"
 case_ "an update running as a unit of its own: a press follows it — its output so far, its status; no password"
 fresh; mkdir -p "$R/state/update"; echo "▸ the update on the running system" >"$R/state/update/run.log"
 stub systemctl 'case "$*" in "is-active"*) exit 0 ;; *MainPID*) echo 0 ;; *ExecMainStatus*) echo 0 ;; esac'
 out=$(fedokawaii update 2>&1); eq "$?" 0; has "$out" "the update on the running system"; not_called '^sudo'
 
 # ── the menu's rows ──────────────────────────────────────────────────────────
-case_ "rows: five sections, each its entries in order, each fitting the 38-column list"
-fresh; rec last-update-done "$(ago_s 10)"; rec snapshots 14; rec last-verify "$(ago_s 1) 180 2 0"
-for s in $SECS; do printf '%s: %s\n' "$s" "$(WAYLAND_DISPLAY=wayland-1 fedokawaii --rows "$s" | cut -f1 | tr '\n' ' ')"; done >"$TMP/secs"
-eq "$(cat "$TMP/secs")" "system: status verify repair drift change asobi theme settings remind log inventory 
-update: update held 
-snapshots: snapshots file 
-backups: backup restore drive carry stick bring 
-learning: learn chess typing keys "
-out=$(WAYLAND_DISPLAY=wayland-1 allrows)
-(( $(widest "$(entries "$out")") <= 33 )) && _ok || _no "a row wider than 33: $(plain "$out")"
-lacks "$(plain "$out")" "╌" "no dashed line anywhere"
-case_ "never again: no to-do in Super+U — it lives in Super+N alone (owner 1 Nov 22:27: \"to-do should NOT be in learning\")"
-lacks "$(plain "$out")" "to-do"; [[ -z $(grep "^todo"$'\t' <<<"$out") ]] && _ok || _no "a todo row: $(grep "^todo" <<<"$out")"
-case_ "rows: each entry a column in, its icon, two columns, its name; the value right-aligned a column in from the row's end (as far in as the icon, the band's symmetry), muted"
-for a in update snapshots remind; do
-  l=$(cut -f2 <<<"$(grep "^$a"$'\t' <<<"$out")")
-  [[ $l =~ ^" "$'\e[38;5;21m'.$'\e[0m'"  "[a-z] ]] && _ok || _no "$a: $l"
-  [[ $l == *$'\e[38;5;21m'*[!\ ]$'\e[0m' ]] && _ok || _no "$a: the value muted, at the end: $l"
-  eq "$(widest "$l")" 32 "$a: the value's last letter a column in from the row's 33"
-done
-has "$(row update)" "in 80 days"; has "$(row snapshots)" "14"; has "$(row verify)" "2 to fix"; has "$(row remind)" "every 90 days"
-lacks "$(row status)" "Fedora" "status: no value (the pane beside it is the status: the release is its first line)"; eq "$(row upgrade)" "" "the move is the update's: no row of its own"
-case_ "rows: away from the desktop (a text console, ssh) — change, keys and the to-do are screens of the desktop"
-eq "$(env -u WAYLAND_DISPLAY fedokawaii --rows system | cut -f1 | tr '\n' ' ')" "status verify repair drift theme settings remind log inventory "
-eq "$(env -u WAYLAND_DISPLAY fedokawaii --rows learning | cut -f1 | tr '\n' ' ')" "learn " "(the to-do is the notes' window: the desktop's, as change and keys)"
-case_ "fzf's items: NUL-ended, one a row, no headings in the list (the tab bar heads it)"
-eq "$(fedokawaii --items update | tr '\0' '\n' | cut -f1 | tr '\n' ' ')" "update held "
-eq "$(fedokawaii --items system | tr -cd '\0' | wc -c)" "$(fedokawaii --rows system | wc -l)" "one item a row"
-case_ "the tab bar, a heading over the list (a cell further out): the section shown — its icon muted, its name strong, no line under it (S203.2); the others their icon alone, faint; every icon two columns, every gap three; two lines, the second the air over the list"
-. "$REPO/configs/home/.config/fedokawaii/icons.sh"   # (the icons the menu draws, by name)
-t=$(fedokawaii --tabs update)
-eq "$(wc -l <<<"$t")" 2 "two lines"
-l1=$(sed -n 1p <<<"$t"); l2=$(sed -n 2p <<<"$t")
-[[ $l1 == $'\e[38;5;22m'"$ICON_TAB_SYSTEM"* ]] && _ok || _no "the first tab not at the bar's first column (a heading's): $(plain "$l1")"
-has "$l1" $'\e[38;5;21m'"$ICON_TAB_UPDATE"$'\e[0m  \e[38;5;23mupdate\e[0m' "update shown: icon muted, name strong"
-has "$l1" $'\e[38;5;22m'"$ICON_TAB_SYSTEM"$'\e[0m    \e[38;5;21m' "system: its icon alone, faint, two columns, then three of paper"
-has "$l1" $'\e[0m   \e[38;5;22m'"$ICON_TAB_SNAPSHOTS" "three columns after the name shown"
-lacks "$t" $'\e[38;5;16m' "no accent in the tab bar: it is the cursor's (v9 rule 3)"
-lacks "$t" $'\e[38;5;20m' "nor its text ink"
-lacks "$(plain "$l1")" "system" "no name for a tab not shown"
-eq "$l2" " " "the second line paper: no line under the tab shown"
-eq "$(plain "$(fedokawaii --tabs learning | head -n1)")" "$ICON_TAB_SYSTEM    $ICON_TAB_UPDATE    $ICON_TAB_SNAPSHOTS    $ICON_TAB_BACKUPS    $ICON_TAB_LEARNING  learning" "the last shown: no paper after it"
-case_ "a job running: its row again in each frame of the hourglass turning (fields 4–9 after the name: 0 1 2 3 3 4), only its icon changed; every other row the same picture in each; none running: all alike"
-printf 'repair\n' >"$R/state/lock"
-( exec 9<"$R/state/lock"; flock 9; exec sleep 30 ) >/dev/null 2>&1 & holder=$!
-for _ in 1 2 3 4 5 6 7 8 9 10; do flock -n "$R/state/lock" true || break; sleep 0.1; done
-rows=$(fedokawaii --rows system)
-eq "$(awk -F'\t' '{print NF}' <<<"$rows" | sort -u)" 9 "nine fields a row"
-IFS=$'\t' read -r -a f < <(grep -m1 $'^repair\t' <<<"$rows")
-has "${f[1]}" "$ICON_HOURGLASS" "at rest: the hourglass"
-k=3; for g in "$ICON_HG_0" "$ICON_HG_1" "$ICON_HG_2" "$ICON_HG_3" "$ICON_HG_3" "$ICON_HG_4"; do
-  has "${f[k]}" "$g" "frame $((k - 3))"; eq "${f[k]/"$g"/$ICON_HOURGLASS}" "${f[1]}" "frame $((k - 3)): only its icon differs"; k=$((k + 1))
-done
-IFS=$'\t' read -r -a f < <(grep -m1 $'^verify\t' <<<"$rows")
-eq "$(printf '%s\n' "${f[@]:3}" | sort -u | wc -l)" 1 "another row: one picture"; eq "${f[3]}" "${f[1]}" "another row: as it is"
-eq "$(fedokawaii --items system | tr '\0' '\n' | awk -F'\t' '{print NF}' | sort -u)" 9 "fzf's items carry the frames"
-kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
-eq "$(fedokawaii --rows system | awk -F'\t' '{ for (i = 4; i <= 9; i++) if ($i != $2) n++ } END { print n + 0 }')" 0 "none running: every frame its row"
-case_ "the ticker (--tick, kawa-warm starts it as the popup shows): the list turned through the frames 6 a second while the popup shows and a job runs; the job ended: the list read again, the row at rest; one ticker at a time; not shown or nothing running: nothing"
-export XDG_RUNTIME_DIR=$TMP/run; mkdir -p "$XDG_RUNTIME_DIR"
-python3 -c 'import socket, sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1])' "$XDG_RUNTIME_DIR/fedokawaii-menu.sock"
-stub curl 'p=; for a; do [ "$p" = --data-binary ] && echo "$a" >>"$FK_R/curl.log"; p=$a; done'
-: >"$R/curl.log"; fedokawaii --tick; eq "$(cat "$R/curl.log")" "" "not shown: nothing said"
-: >"$XDG_RUNTIME_DIR/kawa-warm-system.shown"
-fedokawaii --tick; eq "$(cat "$R/curl.log")" "" "shown, nothing running: nothing said"
-( exec 9<"$R/state/lock"; flock 9; exec sleep 1.2 ) >/dev/null 2>&1 & holder=$!
-for _ in 1 2 3 4 5 6 7 8 9 10; do flock -n "$R/state/lock" true || break; sleep 0.1; done
-fedokawaii --tick & ticker=$!; sleep 0.3
-t0=$(date +%s%N); fedokawaii --tick; t1=$(date +%s%N)
-(( (t1 - t0) / 1000000 < 300 )) && _ok || _no "a second ticker waited instead of leaving"
-[[ -e $XDG_RUNTIME_DIR/fedokawaii-pane/on ]] && _ok || _no "turning: the panes not kept"
-FZF_PREVIEW_COLUMNS=50 fedokawaii --explain update update >"$TMP/pane1"
-eq "$(cat "$XDG_RUNTIME_DIR/fedokawaii-pane/update.50")" "$(cat "$TMP/pane1")" "turning: a pane made is kept, as it was shown"
-wait "$ticker"; wait "$holder" 2>/dev/null
-[[ ! -e $XDG_RUNTIME_DIR/fedokawaii-pane ]] && _ok || _no "the turning stopped: the kept panes still there"
-n=$(grep -c '^change-with-nth([4-9])$' "$R/curl.log")
-((n >= 4 && n <= 9)) && _ok || _no "turned $n times in ~1.1 s (6 a second: 5–7)"
-eq "$(grep -m6 '^change-with-nth' "$R/curl.log" | tr -dc '0-9')" "456789" "each frame named, in turn (a rotation through the socket starts again at its first)"
-eq "$(tail -n1 "$R/curl.log")" 'reload-sync(fedokawaii --items)+change-with-nth(2)' "the job ended: the list read again, at rest"
-: >"$R/curl.log"; ( exec 9<"$R/state/lock"; flock 9; exec sleep 1 ) >/dev/null 2>&1 & holder=$!
-for _ in 1 2 3 4 5 6 7 8 9 10; do flock -n "$R/state/lock" true || break; sleep 0.1; done
-fedokawaii --tick & ticker=$!; sleep 0.4; rm -f "$XDG_RUNTIME_DIR/kawa-warm-system.shown"
-wait "$ticker"; kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
-n=$(grep -c 'change-with-nth(4' "$R/curl.log"); ((n >= 1 && n <= 4)) && _ok || _no "put away: still turning ($n)"
-lacks "$(cat "$R/curl.log")" "reload-sync" "put away: nothing read again"
-stub curl 'exit 6'; unset XDG_RUNTIME_DIR
-case_ "a tab: Tab / → the next, Shift+Tab / ← the one before, round the ends; a click on its icon (two columns) or its name shows it — between them, after them, or on the line under, nothing"
-export FK_TAB=$TMP/tab; echo system >"$FK_TAB"
-fedokawaii --tab +1; eq "$(cat "$FK_TAB")" update; fedokawaii --tab -1; fedokawaii --tab -1; eq "$(cat "$FK_TAB")" learning "round the start"
-fedokawaii --tab +1; eq "$(cat "$FK_TAB")" system "round the end"
-for c in 1:system 9:system 10:system 12:system 13:update 14:update 15:system 18:snapshots 19:snapshots 23:backups 24:backups 25:system 28:learning 29:learning 30:system; do
-  echo system >"$FK_TAB"; fedokawaii --tab click "${c%%:*}" 1; eq "$(cat "$FK_TAB")" "${c#*:}" "a click at column ${c%%:*}"
-done
-echo system >"$FK_TAB"; fedokawaii --tab click 13 2; eq "$(cat "$FK_TAB")" system "a click on the line under the bar (under update's icon)"
-echo bogus >"$FK_TAB"; eq "$(fedokawaii --rows | head -n1 | cut -f1)" status "a record that names no section: the first"
-unset FK_TAB
-case_ "change the desktop, keybindings: opened on their own, and the menu closes for them (fzf becomes the run)"
-fresh; stub kawa-config; stub kawa-help
-WAYLAND_DISPLAY=wayland-1 fedokawaii --run change </dev/null; WAYLAND_DISPLAY=wayland-1 fedokawaii --run keys </dev/null
-for _ in 1 2 3 4 5 6 7 8 9 10; do grep -q kawa-help "$CALLS" && grep -q kawa-config "$CALLS" && break; sleep 0.1; done
-called '^setsid -f kawa-config$'; called '^setsid -f kawa-help$'
-case_ "…nor a way in by name: --run todo runs nothing, --explain todo is empty"
-fresh; stub kawa-notes
-WAYLAND_DISPLAY=wayland-1 fedokawaii --run todo </dev/null; not_called 'kawa-notes'
-eq "$(fedokawaii --explain todo 2>&1)" ""
-has "$(cat "$(command -v fedokawaii)")" "enter:transform:case {1} in \$PANE_ONLY) ;; \${launch}remind) echo 'execute-silent(\$self --run {1})+reload-sync(\$self --items)' ;; change|keys|chess\${pop}) echo '\${away}become("
-case_ "Super+U's popup (--popup): the menu closes for a job too (fzf becomes the run, which hands it on); the lessons, the key sheet and the settings start without fzf giving up the screen, then the popup is put away (dwl fades it off: never a blank terminal); a plain menu, neither"
-fresh; stub fzf 'cat >/dev/null; exit 130'
-on_tty "" fedokawaii --popup >/dev/null
-called "enter:transform:case \\{1\\} in held\\) ;; learn\\|keys\\|change\\|asobi\\|chess\\|typing\\) echo 'execute-silent\\([^)]* --run \\{1\\}\\)\\+execute-silent\\(kawa-warm system\\)' ;; remind\\) "
-called 'remind\) echo .execute-silent\([^)]* --run \{1\}\)\+reload-sync\([^)]* --items\). ;; change\|keys\|chess\|update\|verify\|repair\|theme\|drift\|snapshots\|file\|backup\|restore\|drive\|carry\|stick\|bring\|settings\|log\|inventory\) echo .become\('
-reset_calls; on_tty "" fedokawaii >/dev/null; called 'enter:transform:case \{1\} in held\) ;; remind\) echo .execute-silent\([^)]*\)\+reload-sync\([^)]*\). ;; change\|keys\|chess\) echo .become\('
-called 'esc,ctrl-c,ctrl-g,ctrl-q:abort' "(outside the warm window: Esc only ends it)"
-case_ "…in the warm window (KAWA_WARM=system): Esc, q and a job's become put it away first — while the menu is still drawn (dwl's ghost of it fades, never a page fzf wiped)"
-reset_calls; KAWA_WARM=system on_tty "" fedokawaii --popup >/dev/null
-called 'esc,ctrl-c,ctrl-g,ctrl-q:execute-silent\(kawa-warm --away system\)\+abort'
-called ',q:execute-silent\(kawa-warm --away system\)\+abort'
-called "echo .execute-silent\\(kawa-warm --away system\\)\\+become\\("
-case_ "rows: the mark at the right edge, wider with a wider window (FZF_COLUMNS)"
-w=$(widest "$(entries "$(FZF_COLUMNS=120 fedokawaii --rows)")"); eq "$w" 66
-w=$(widest "$(entries "$(FZF_COLUMNS=98 fedokawaii --rows)")"); eq "$w" 44 "a 100-column window (98 inside fzf's margins): 44"
-w=$(widest "$(entries "$(FZF_COLUMNS=86 fedokawaii --rows)")"); eq "$w" 32 "ichimai's 88 columns (86 inside fzf's margins): 32, the list's 36 less the band's ends"
-w=$(widest "$(entries "$(FZF_COLUMNS=40 fedokawaii --rows)")"); eq "$w" 32 "a narrow window keeps the 33: the value's end a column in"
-w=$(widest "$(entries "$(FZF_COLUMNS=garbage fedokawaii --rows </dev/null)")"); eq "$w" 32
-case_ "rows at their widest: a release that settles in 180 days, an update in a year"
-fedokawaii remind wait 180 >/dev/null; fedokawaii remind every 365 >/dev/null
-rec release-46 "$(ago_s 0)"; rec last-update-done "$(ago_s 0)"
-out=$(allrows)
-has "$(row update)" "in 365 days"
-(( $(widest "$(entries "$out")") <= 33 )) && _ok || _no "too wide: $(plain "$out")"
-case_ "rows: due, ready (the kanji's vermilion: they need you), reminders off"
-fresh; rec last-update-done "$(ago_s 200)"; rec release-46 "$(ago_s 100)"
-out=$(allrows)
-has "$(grep '^update' <<<"$out")" $'\e[38;5;20mdue'
-fedokawaii remind off >/dev/null; has "$(row remind)" "off"
-case_ "rows: a garbage snapshot count is not shown (nor makes the row too wide)"
-fresh; rec snapshots "$(printf 'x%.0s' {1..80})"
-lacks "$(row snapshots)" "xxx"
-(( $(widest "$(entries "$(allrows)")") <= 33 )) && _ok || _no "too wide"
-case_ "rows: os-release unreadable: no made-up Fedora 1"
-rm -f "$R/os-release"; lacks "$(allrows)" "Fedora 1"; lacks "$(allrows)" "Fedora 0"
-# the backup's mark reads kawa-backup's record (~/.local/state/fedokawaii/last-backup) and the
-# toolkit's fedokawaii.conf as settings saved it (BACKUP_TARGET, BACKUP_REMIND_DAYS)
-backed_up() { mkdir -p "$HOME/.local/state/fedokawaii"; printf '%s\t43.763 KiB\tKINGSTON\n' "$(ago_s "$1")" >"$HOME/.local/state/fedokawaii/last-backup"; }
-case_ "rows: no backup set up (BACKUP_TARGET empty): none, in red"
-fresh; has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;20mnone'
-case_ "rows: a drive named, no backup yet: never, in red; one 3 days ago: its age, grey; past the reminder's days: red"
-fresh; setting BACKUP_TARGET KINGSTON
-has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;20mnever'
-backed_up 3; has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;21m3 days ago'
-backed_up 7; has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;20m7 days ago'
-backed_up 0; has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;21mtoday'
-case_ "rows: BACKUP_REMIND_DAYS=0 — never red, however old"
-fresh; setting BACKUP_TARGET KINGSTON; setting BACKUP_REMIND_DAYS 0; backed_up 400
-has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;21m400 days ago'
-(( $(widest "$(entries "$(fedokawaii --rows backups)")") <= 33 )) && _ok || _no "too wide"
-case_ "rows: a garbage record, or one holding a command: never, nothing run"
-printf 'rm -rf %s\tx\n' "$TMP/pwned" >"$HOME/.local/state/fedokawaii/last-backup"; mkdir -p "$TMP/pwned"
-has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" never; [[ -d $TMP/pwned ]] && _ok || _no "the record ran"
-case_ "rows: a setting counts as soon as settings saves it"
-fresh; setting BACKUP_TARGET KINGSTON; backed_up 3
-has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;21m3 days ago'
-setting BACKUP_REMIND_DAYS 2; has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;20m3 days ago' "2 days: late at once"
-setting BACKUP_TARGET ""; has "$(grep '^backup' <<<"$(fedokawaii --rows backups)")" $'\e[38;5;20mnone' "none named: none"
-case_ "rows: the toolkit's settings unreadable: none, no error"
-rm -f "$R/toolkit/fedokawaii.conf"; out=$(fedokawaii --rows backups 2>&1); has "$(grep '^backup' <<<"$out")" none; lacks "$out" "No such file"
-
 # ── the right pane ───────────────────────────────────────────────────────────
-case_ "the pane, for every entry, with every record at its longest: its heading level with the tab bar, a row of paper, then its lines level with the list's (three columns in), within the 13 rows fzf gives it (kawa-warm's 15 less fzf's margins) and ≤ 49 columns (the pane's last column paper)"
-fresh
-( exec 9>"$R/state/lock"; flock 9; exec sleep 30 ) >/dev/null 2>&1 & holder=$!
-for _ in 1 2 3 4 5 6 7 8 9 10; do flock -n "$R/state/lock" true || break; sleep 0.1; done
-mkdir -p "$R/state/update"; rec update/last-upgrade "$(ago_s 3) 43 44 partial"; rec last-update "$(ago_s 0) stopped"; rec last-update-done "$(ago_s 100)"
-rec last-verify "$(ago_s 365) 1800 0 12"; echo 6.17.10-1300.fc45.x86_64 >"$R/newest-kernel"
-echo "2000000000000 12000000000" >"$R/df"; printf '%s\n' a-very-long-package-name another-long-one >"$R/state/unavailable"
-printf '/etc/x.rpmnew\n' >"$R/state/rpmnew"
-setting BACKUP_TARGET "a drive with a long name"; backed_up 1000
-for a in status update verify repair snapshots backup theme drift change settings remind log inventory keys learn; do
-  out=$(FZF_PREVIEW_LINES=13 WAYLAND_DISPLAY=wayland-1 fedokawaii --explain "$a")
-  (( $(wc -l <<<"$out") <= 13 )) && _ok || _no "$a: $(wc -l <<<"$out") lines"
-  heading_ok "$(sed -n 1p <<<"$out")" 49 "$a: the pane's heading (level with the tab bar)"
-  eq "$(sed -n 2p <<<"$out")" "" "$a: a row of paper under it"
-  [[ $(plain "$(sed -n 3p <<<"$out")") == "   "[!\ ]* ]] && _ok || _no "$a: its first line level with the list's first row, three columns in: $(sed -n 3p <<<"$out")"
-  (( $(widest "$out") <= 49 )) && _ok || _no "$a: a line of $(widest "$out")"
-  has "$(plain "$out")" "running " "$a: the run going on is shown"
-done
-case_ "status at its fullest: the routine lines make way (kernel, disk, release, support — in that order), never one asking for you"
-rec last-after-dnf "$(ago_s 1) failed"   # (more lines than the 11 under the heading)
-out=$(plain "$(FZF_PREVIEW_LINES=13 WAYLAND_DISPLAY=wayland-1 fedokawaii --explain status)")
-(( $(wc -l <<<"$out") <= 13 )) && _ok || _no "status: $(wc -l <<<"$out") lines"
-for k in running moved updated due verified dnf backup kernel disk retired compare; do has "$out" "   $k " "status: $k kept"; done
-lacks "$out" "   support " "its support made way too"
-eq "$(sed -n '3,$p' <<<"$out" | grep -c '^$')" 0 "no room for the groups' paper: none"
-has "$(grep '^ *kernel ' <<<"$out")" "restart for it" "the kernel kept: a restart waits for it"
-has "$(grep '^ *disk ' <<<"$out")" "·  low" "the disk kept: it runs low (its parts two columns apart, S2)"
-has "$(grep '^ *updated ' <<<"$out")" "  ·  " "a dense line in parts: two columns of air each side of its dot (S2, d5)"
-lacks "$out" "   release " "the release made way (the kernel and the disk asking for you)"
-out=$(plain "$(FZF_PREVIEW_LINES=40 WAYLAND_DISPLAY=wayland-1 fedokawaii --explain status)")
-has "$out" "   release "; has "$out" "   support " "room enough (a taller pane): every line"
-out=$(plain "$(WAYLAND_DISPLAY=wayland-1 fedokawaii --explain status)"); has "$out" "   release " "no fzf (no room said): every line"
-kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
-case_ "status, routine: its room fits every line, nothing made way; a row of paper between the release and its updates, the machine's health, your files (h1: easier to absorb)"
-fresh; rec last-update-done "$(ago_s 10)"; rec last-verify "$(ago_s 1) 257 0 0"
-out=$(plain "$(FZF_PREVIEW_LINES=13 fedokawaii --explain status)")
-for k in release support updated due verified backup kernel disk; do has "$out" "   $k " "status: $k"; done
-(( $(wc -l <<<"$out") <= 13 )) && _ok || _no "status: $(wc -l <<<"$out") lines"
-eq "$(sed -n '3,$p' <<<"$out" | grep -c '^$')" 2 "two rows of paper between three groups"
-eq "$(grep -B1 '^   verified ' <<<"$out" | head -n1)" "" "a row of paper over the health"
-eq "$(grep -B1 '^   backup ' <<<"$out" | head -n1)" "" "a row of paper over your files"
-case_ "the pane never repeats the list beside it: the due day without its 'in N days' (update's row); the next Fedora in update's pane alone"
-fresh; rec last-update-done "$(ago_s 10)"
-for a in status update; do
-  out=$(plain "$(WAYLAND_DISPLAY=wayland-1 fedokawaii --explain "$a")")
-  lacks "$(grep '^ *due ' <<<"$out")" " · in " "$a: the due day without 'in N days'"
-done
-lacks "$(plain "$(fedokawaii --explain status)")" "next "
-has "$(plain "$(fedokawaii --explain update)")" "due " "update: its due day all the same"
-has "$(plain "$(fedokawaii --explain update)")" "next " "update: the next Fedora, what the press will do with it"
-case_ "the pane for nothing, or for something unknown: empty, no error"
-eq "$(fedokawaii --explain 2>&1)" ""; eq "$(fedokawaii --explain bogus 2>&1)" ""; eq "$(fedokawaii --explain - 2>&1)" "" "a heading"
-
 # ── run: an entry chosen, its outcome, a key back ─────────────────────────────
 outcome() { tty_free fedokawaii --run "$1" </dev/null 2>&1 | tail -n3; }   # (the outcome's row, a blank line, the footer)
 case_ "status: shown, then finished"
@@ -469,10 +227,6 @@ fresh; homesnaps; chmod 000 "${HOME%/*}/.snapshots"; out=$(tty_free fedokawaii -
 has "$out" "cannot be read here — fedokawaii repair lets you read them"; not_called '^kawa-pick'
 fresh; rm -rf -- "${HOME%/*}/.snapshots"; mkdir -p "${HOME%/*}/.snapshots"; out=$(tty_free fedokawaii --run file </dev/null 2>&1); has "$out" "no snapshots of your files yet"
 fresh; rm -rf -- "${HOME%/*}/.snapshots"; out=$(tty_free fedokawaii --run file </dev/null 2>&1); has "$out" "no snapshots of your files yet"; lacks "$out" "repair" "no folder at all (before the split, the first hour): none yet, not repair"
-case_ "…its pane says what it does (in Super+U's popup it is a job: a window of its own, below)"
-out=$(plain "$(fedokawaii --explain file)"); has "$out" "copied into"; lacks "$out" "not yet"
-# shellcheck disable=SC2088  # (~ is the words on the screen)
-has "$out" "~/Restored, never over what is there."
 # ── restore: a backup on the drive, as you ─────────────────────────────────────
 # backups — kawa-backup a stand-in: times lists three backups of your home, newest first (a1 today
 # 09:00 UTC, b2 yesterday 21:00, c3 five days ago 08:15); mount DIR fills DIR/ids/ID/<home>/ with
@@ -535,28 +289,6 @@ case_ "…no backup there yet, or kawa-backup cannot reach it (not plugged in): 
 fresh; backups; : >"$TMP/times"; out=$(tty_free fedokawaii --run restore </dev/null 2>&1); has "$out" "no backup on the drive yet — back up now makes the first"
 fresh; backups; stub kawa-backup 'echo "  KINGSTON is not plugged in" >&2; exit 1'; out=$(tty_free fedokawaii --run restore </dev/null 2>&1)
 has "$out" "KINGSTON is not plugged in"; not_called '^kawa-pick'
-case_ "the drive: its pane names it, where it is (free space while it is open) and the last backup; not plugged in, or none chosen, in vermilion"
-fresh; backups; out=$(fedokawaii --explain drive); has "$(plain "$out")" "drive     KINGSTON"; has "$(plain "$out")" "plugged in · 123 GB free of 500 GB"
-has "$(plain "$out")" "backup    none yet"; lacks "$(plain "$out")" "not yet"; has "$(plain "$out")" "enter: another"
-mkdir -p "$HOME/.local/state/fedokawaii"; printf '%s\t1 MiB\tKINGSTON\n' "$(date +%s)" >"$HOME/.local/state/fedokawaii/last-backup"
-has "$(plain "$(fedokawaii --explain drive)")" "backup    $(date '+%-d %b %Y') · today"
-printf 'KINGSTON\tout\t\t\n' >"$TMP/drive"; out=$(fedokawaii --explain drive); has "$out" $'\e[38;5;20mnot plugged in'
-printf '\tnone\t\t\n' >"$TMP/drive"; out=$(fedokawaii --explain drive); has "$out" $'\e[38;5;20mnone chosen yet'; lacks "$(plain "$out")" "backup    "
-case_ "…a name or a path longer than the pane: in pieces at its spaces, / and : — never cut, never wider than the pane"
-printf 'SanDisk Extreme Portable SSD V2 Backups\tplugged\t\t\n' >"$TMP/drive"; out=$(plain "$(fedokawaii --explain drive)")
-has "$out" "drive     SanDisk Extreme Portable SSD V2"$'\n'"             Backups"$'\n'"             plugged in"; (( $(widest "$out") <= 50 )) && _ok || _no "wider than the pane: $out"
-printf 'sftp:backup-user@nas.home.arpa:/srv/restic/fedokawaii\taddress\t\t\n' >"$TMP/drive"; out=$(plain "$(fedokawaii --explain drive)")
-has "$out" "drive     sftp:backup-user@nas.home.arpa:/"$'\n'"             srv/restic/fedokawaii"$'\n'"             a restic address"; (( $(widest "$out") <= 50 )) && _ok || _no "wider than the pane: $out"
-case_ "the drive: its row's value the drive's name — a path or an address by its last part, only where it fits (none chosen: none, in vermilion); enter: kawa-backup's picker"
-fresh; backups; setting BACKUP_TARGET KINGSTON; has "$(plain "$(row drive)")" "KINGSTON"
-setting BACKUP_TARGET /run/media/me/KINGSTON/fedokawaii-backup; has "$(plain "$(row drive)")" "the drive" ; [[ $(plain "$(row drive)") == *" KINGSTON" ]] && _ok || _no "$(plain "$(row drive)")"
-setting BACKUP_TARGET "sftp:you@nas:/backups"; [[ $(plain "$(row drive)") == *" backups" ]] && _ok || _no "$(plain "$(row drive)")"
-setting BACKUP_TARGET "/run/media/me/a drive label far too long to fit"; l=$(plain "$(row drive)"); lacks "$l" "fit" "no value cut short"; (( $(widest "$(cut -f2 <<<"$l")") <= 33 )) && _ok || _no "too wide: $l"
-setting BACKUP_TARGET ""; has "$(grep -m1 "^drive"$'\t' <<<"$(allrows)")" $'\e[38;5;20mnone'
-reset_calls; out=$(tty_free fedokawaii --run drive </dev/null 2>&1); called '^kawa-backup pick$'
-case_ "restore: its pane says what it does — its own icon (not go back's)"
-out=$(plain "$(fedokawaii --explain restore)"); has "$out" "a folder or several, copied into ~/Restored"; has "$out" "never over what is there."; lacks "$out" "in place"; lacks "$out" "not yet"
-(. "$REPO/configs/home/.config/fedokawaii/icons.sh"; l=$(row restore); [[ $l == *"$ICON_UNPACK"* && $l != *"$ICON_UNDO"* ]]) && _ok || _no "restore's icon: $(row restore)"
 case_ "snapshots without snapper, or on a root that is not Btrfs: said plainly"
 reset_calls
 out=$(without snapper -- "$SETSID" -w fedokawaii --run snapshots </dev/null 2>&1); has "$out" "snapper is not installed"; not_called '^sudo'
@@ -583,8 +315,6 @@ case_ "the lessons: a window of their own, tiled (the menu never waits for it)"
 fresh; export WAYLAND_DISPLAY=wayland-1; stub kawa-learn; stub kawa-term
 tty_free fedokawaii --run learn </dev/null >/dev/null 2>&1; called "^setsid -f kawa-term --app kawa-learn lessons kawa-learn$"
 reset_calls; fedokawaii learn; called "^setsid -f kawa-term --app kawa-learn lessons kawa-learn$"
-case_ "the lessons' pane: the words alone, no picture"
-fresh; out=$(KAWA_CELL=8x20 FZF_PREVIEW_LINES=20 fedokawaii --explain learn); lacks "$out" $'\eP' "no cover: the book is retired"
 case_ "the lessons missing, or kawa-learn: said, not a silent nothing"
 rm -f "$R/toolkit/docs/lessons/days.tsv"
 out=$(fedokawaii learn 2>&1); eq "$?" 1; has "$out" "the lessons are missing"
@@ -596,14 +326,6 @@ fedokawaii learn; called "^kawa-learn --text$"; not_called kawa-term
 case_ "the old Guide is gone: no such command, no PDF named"
 out=$(fedokawaii guide 2>&1); eq "$?" 2; has "$out" 'unknown command "guide"'
 lacks "$(cat "$(command -v fedokawaii)")" "Fedokawaii-Guide"".pdf"
-case_ "the row and the pane say how far: from the file kawa-learn keeps, no program started for the row"
-fresh; export WAYLAND_DISPLAY=wayland-1; mkdir -p "$XDG_STATE_HOME/fedokawaii"
-printf '12\t259\tthe ten keys, and how windows arrange\t14\t2200\n' >"$XDG_STATE_HOME/fedokawaii/learn.place"
-stub kawa-learn
-has "$(fedokawaii --rows learning | sed -n 1p)" "day 12 of 259"; not_called kawa-learn
-out=$(plain "$(fedokawaii --explain learn)"); has "$out" "12 of 259"; has "$out" "the ten keys, and how windows"; has "$out" "arrange"; has "$out" "14 min"; has "$out" "36 h"
-unset WAYLAND_DISPLAY
-
 # ── settings: a copy edited, checked by root, only then saved ─────────────────
 editor() { printf '#!/bin/sh\n%s\n' "$1" >"$TMP/ed"; chmod +x "$TMP/ed"; export VISUAL=$TMP/ed; }
 case_ "settings unchanged: nothing asked of root"
@@ -640,40 +362,10 @@ tty_free fedokawaii --run settings </dev/null >/dev/null 2>&1; has "$(cat "$R/to
 unset VISUAL
 
 # ── the plain menu (no fzf, a text console) ──────────────────────────────────
-case_ "plain menu: the status, nineteen numbered entries; q, Q, Enter and end of input all leave"
-console
-for k in q Q "" ; do out=$(printf '%s\n' "$k" | tty_free fedokawaii 2>&1); eq "$?" 0 "[$k]"; done
-out=$(tty_free fedokawaii </dev/null 2>&1); eq "$?" 0 "end of input"
-has "$out" "FEDOKAWAII"; has "$out" "release   Fedora 45"; has "$out" " 1  status"; has "$out" " 8  log"; has "$out" " 9  inventory"; has "$out" "10  update"; has "$out" "11  go back"
-has "$out" "12  a file, back"; has "$out" "13  back up now"; has "$out" "14  restore"; has "$out" "15  the drive"; has "$out" "16  before you wipe"; has "$out" "17  the installer"; has "$out" "18  bring back"; has "$out" "19  lessons"; lacks "$out" "soon" "nothing that is not built yet"; has "$out" "backup    no drive"
-case_ "plain menu: a number runs its entry, then the menu again"
-rec last-update-done "$(ago_s 100)"; out=$(printf '10\nq\n' | tty_free fedokawaii 2>&1)
-eq "$(front_calls)" "front update"; eq "$(grep -c FEDOKAWAII <<<"$out")" 2
-case_ "plain menu: a wrong answer says what is wanted, and runs nothing"
-console; out=$(printf '0\n20\nx\n1x\n-1\n\n' | tty_free fedokawaii 2>&1)
-eq "$(grep -c '1–19, or q' <<<"$out")" 5 "each of the five wrong answers"; eq "$(front_calls)" ""
-case_ "plain menu on the text console: no characters the console font may lack"
-console; out=$(printf 'q\n' | TERM=linux tty_free fedokawaii 2>&1)
-lacks "$out" "·"; lacks "$out" "—"; lacks "$out" "…"; lacks "$out" "→"; has "$out" "status"
+case_ "bare fedokawaii on the text console: the status, no characters the console font may lack"
+console; out=$(TERM=linux tty_free fedokawaii 2>&1 </dev/null)
+lacks "$out" "·"; lacks "$out" "—"; lacks "$out" "…"; lacks "$out" "→"; has "$out" "release"
 out=$(TERM=linux fedokawaii status); lacks "$out" "·"
-case_ "Fedora 45's text consoles are kmscon's (TERM=kmscon, TERM_SESSION_TYPE=kms or fb): the plain menu, plain characters — not fzf"
-out=$(TERM=kmscon fedokawaii status); lacks "$out" "·"
-out=$(TERM=xterm-256color TERM_SESSION_TYPE=fb fedokawaii status); lacks "$out" "·" "kmscon under another TERM"
-console; stub fzf 'cat >/dev/null; exit 130'
-out=$(TERM=kmscon TERM_SESSION_TYPE=kms on_tty "q"$'\n' fedokawaii); has "$out" "19  lessons"; lacks "$out" "·"; not_called '^fzf'
-case_ "plain menu when fzf cannot run (old fzf: exit 2) on a terminal"
-console; stub fzf 'exit 2'
-out=$(on_tty "q"$'\n' fedokawaii); has "$out" "FEDOKAWAII"; has "$out" "19  lessons"
-case_ "fzf menu: Esc closes it (exit 0)"
-stub fzf 'cat >/dev/null; exit 130'; on_tty "" fedokawaii >/dev/null; eq "$?" 0; called '^fzf --read0 --ansi'
-case_ "Super+U's popup: a job is handed to a window of its own (a click outside, or Super+U again, never kills it) and the menu ends"
-for a in update verify repair theme drift snapshots file backup settings log; do
-  reset_calls; FEDOKAWAII_POPUP=yes tty_free fedokawaii --run "$a" </dev/null >/dev/null 2>&1; eq "$?" 0 "$a"
-  called "^setsid -f .*fedokawaii --job $a$"; eq "$(front_calls)" "" "$a: not run in the popup"; not_called '^sudo'
-done
-case_ "Super+U's popup: a quick entry still runs in place, and comes back to the menu"
-reset_calls; out=$(FEDOKAWAII_POPUP=yes tty_free fedokawaii --run status </dev/null 2>&1)
-has "$out" "finished"; has "$out" "any key goes back to the menu"; not_called 'fedokawaii --job'
 case_ "the job's window: a dialog, one at a time; inside, the job, then a key that closes it"
 fresh; rec last-update-done "$(ago_s 100)"; rc 0 fedokawaii --job update
 called "^kawa-term --float --once system-job --dialog system · update 100x27 -- .*fedokawaii --job-run update$"; not_called '^notify-send'
@@ -687,10 +379,4 @@ called '^notify-send -a desktop -- .*  upkeep a job of the system menu is runnin
 case_ "change: the part-by-part menu"
 fedokawaii change; called '^kawa-config'
 
-case_ "the tab's record: one per menu, gone when it ends; a start removes the ones whose menu was killed (13 had piled up in a day)"
-fresh; stub fzf 'cat >/dev/null; exit 130'; stub curl 'exit 7'   # (the menu's release check: no network)
-R=$TMP/run; mkdir -p "$R"; sleep 0 & dead=$!; wait "$dead"
-: >"$R/fedokawaii-tab.2c9cwL"; : >"$R/fedokawaii-tab.$dead"; : >"$R/fedokawaii-tab.$$"
-XDG_RUNTIME_DIR=$R on_tty "" fedokawaii >/dev/null
-eq "$(cd "$R" && ls fedokawaii-tab.* 2>/dev/null | paste -sd ' ')" "fedokawaii-tab.$$" "a live menu's record kept, the dead ones and its own gone"
 done_

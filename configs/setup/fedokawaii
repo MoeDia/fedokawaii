@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # /usr/local/bin/fedokawaii — the system's own control: how it stands, and all its upkeep.
 #
-#   fedokawaii             the control, in this terminal: five tabs of entries (on a text
-#                          console, or with no working fzf, a plain numbered menu). Super+U's
-#                          short menu (kawa-system) opens two of its jobs, update and the
-#                          snapshots, each in a window that stays open until it ends
+#   fedokawaii             the same as status. Super+U's short menu (kawa-system) opens two
+#                          of its jobs, update and the snapshots, each in a window that
+#                          stays open until it ends
 #   fedokawaii status      how it stands, as text — instant, from what is known
 #   fedokawaii update      the season's update: packages, the desktop's own tools, checks
 #   fedokawaii pull        fedokawaii itself from GitHub: your clone (~/dojo/fedokawaii)
@@ -17,6 +16,12 @@
 #   fedokawaii theme       every config back as the toolkit has it (dwl rebuilt if needed)
 #   fedokawaii drift       the configs that differ from the toolkit's (changes nothing)
 #   fedokawaii snapshots   the system's snapshots, newest last
+#   fedokawaii file        a file back from a snapshot
+#   fedokawaii restore     your files back from the backup drive
+#   fedokawaii drive       the backup drive: which, and its space
+#   fedokawaii carry       everything to take along before a wipe (kawa-carry pack)
+#   fedokawaii stick       this desktop's installer on a USB stick
+#   fedokawaii bring       what carry packed, back on the new system
 #   fedokawaii backup      your files to the backup drive, now (kawa-backup; chapter 37)
 #   fedokawaii log         the last run's log
 #   fedokawaii inventory   every app: version, where it comes from, what updates it (kawa-inventory)
@@ -52,7 +57,7 @@
 # What changes the system runs as root, through sudo (it asks for your password, here):
 # the toolkit root runs is the copy setup installed in /usr/local/lib/fedokawaii — root's,
 # so nothing running as you can change what root runs. This file is installed from it.
-# Only bash, coreutils, util-linux and sudo are needed; fzf and foot make the menu.
+# Only bash, coreutils, util-linux and sudo are needed; foot shows its windows.
 # Nothing here goes on the network by itself: the reminders read only what is known. The
 # one look outside — whether the next Fedora is out, one request to Fedora's own servers,
 # at most once a day — happens when you open the menu, and an update makes it too.
@@ -687,75 +692,18 @@ if [[ -r $HOME/.config/fedokawaii/files.sh ]]; then
   # shellcheck source=/dev/null
   . "$HOME/.config/fedokawaii/files.sh"
 fi
-# The control, `fedokawaii` in a terminal (docs/design-system.md §7): five sections as tabs across the top — system, update,
-# snapshots, backups, learning — the section's entries as rows, the entry under the cursor told
-# in the pane beside them. Tab / Shift+Tab, → / ←, or a click on a tab change the section.
-SECTIONS=(system update snapshots backups learning)
-tab_icon() {   # tab_icon SECTION → its pixel icon
+icon_of() {   # icon_of ACTION → its icon (a job window's heading)
   case $1 in
-    system) printf '%s' "${ICON_TAB_SYSTEM:-·}" ;; update) printf '%s' "${ICON_TAB_UPDATE:-·}" ;;
-    snapshots) printf '%s' "${ICON_TAB_SNAPSHOTS:-·}" ;; backups) printf '%s' "${ICON_TAB_BACKUPS:-·}" ;;
-    learning) printf '%s' "${ICON_TAB_LEARNING:-·}" ;;
+    status) printf '%s' "${ICON_CPU:-·}" ;; verify) printf '%s' "${ICON_CHECK:-·}" ;; repair) printf '%s' "${ICON_KIT:-·}" ;;
+    drift) printf '%s' "${ICON_BRANCH:-·}" ;; change) printf '%s' "${ICON_CODE:-·}" ;; asobi) printf '%s' "${ICON_KOMA:-·}" ;;
+    theme) printf '%s' "${ICON_THEME:-·}" ;; settings) printf '%s' "${ICON_SLIDERS:-·}" ;; remind) printf '%s' "${ICON_BELL:-·}" ;;
+    log) printf '%s' "${ICON_NOTE:-·}" ;; inventory) printf '%s' "${ICON_PAGES:-·}" ;; update) printf '%s' "${ICON_DOWNLOAD:-·}" ;;
+    held) printf '%s' "${ICON_LOCK:-·}" ;; snapshots) printf '%s' "${ICON_UNDO:-·}" ;; file) printf '%s' "${ICON_FILE:-·}" ;;
+    backup) printf '%s' "${ICON_ARCHIVE:-·}" ;; restore) printf '%s' "${ICON_UNPACK:-·}" ;; drive|stick) printf '%s' "${ICON_USB:-·}" ;;
+    carry) printf '%s' "${ICON_TAKE_OUT:-·}" ;; bring) printf '%s' "${ICON_UNDO:-·}" ;; learn) printf '%s' "${ICON_BOOK:-·}" ;;
+    chess) printf '%s' "${ICON_KNIGHT:-·}" ;; typing) printf '%s' "${ICON_KEYBOARD:-·}" ;; keys) printf '%s' "${ICON_KEYCAP:-·}" ;;
+    *) printf '%s' "${ICON_KAKEJIKU:-·}" ;;
   esac
-}
-PANE_ONLY='held'   # (an entry that is its pane alone: enter does nothing)
-# every entry: SECTION<TAB>ACTION<TAB>ICON<TAB>NAME<TAB>VALUE (the value at the right, muted — or
-# in the vermilion when it needs you: due, ready, to fix, no backup); rows SECTION: that
-# section's, rows: all of them
-rows() {
-  local only=${1:-} d l t p f w R=${INK_ACCENT_TEXT:-} O=${INK_OFF:-} upd ver_ snap bk
-  d=$(due_at)
-  if ((d <= now)); then upd="${R}due$O"; else upd=$(inn "$d"); fi
-  ver_=""
-  if l=$(read_rec last-verify); then
-    read -r t p f w <<<"$l"
-    if num "$f" && ((f == 0)); then ver_=passed; elif num "$f"; then ver_="$R$f to fix$O"; fi
-  fi
-  snap=$(read_rec snapshots) && num "$snap" || snap=""
-  # the backup: its age, in vermilion once the reminder's days have passed (none set up too)
-  if [[ -z $BACKUP_TARGET ]]; then bk="${R}none$O"
-  elif t=$(last_backup); then bk=$(ago "$t"); backup_late && bk="$R$(ago "$t")$O"
-  else bk="${R}never$O"; fi
-  # (the backups' drive by its name — a path or an address by its last part — shown only where it
-  # fits beside "the drive": 17 columns, ichimai's list; the pane has the whole of it)
-  local dv=${BACKUP_TARGET%/fedokawaii-backup}; dv=${dv%/}; dv=${dv##*[/:]}
-  if [[ -z $BACKUP_TARGET ]]; then dv="${R}none$O"; elif ((${#dv} > 17)); then dv=""; fi
-  local run; run=$(running_job) && run=${run:-update}
-  # (change and keys open screens of their own: only on the desktop, not on a text console)
-  local desk=""; [[ -n ${WAYLAND_DISPLAY:-} ]] && desk=1
-  # (the row of the run going on: the hourglass in place of its icon, "running" in vermilion)
-  e() { [[ -z $only || $only == "$1" ]] || return 0
-    if [[ $2 == "${run:-}" ]]; then printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "${ICON_HOURGLASS:-·}" "$4" "${R}running$O"
-    else printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$5"; fi; }
-  e system    status    "${ICON_CPU:-·}"        status                 ""
-  e system    verify    "${ICON_CHECK:-·}"      verify                 "$ver_"
-  e system    repair    "${ICON_KIT:-·}"        repair                 ""
-  e system    drift     "${ICON_BRANCH:-·}"     drift                  ""
-  [[ -n $desk ]] && e system change "${ICON_CODE:-·}" "change the desktop" ""
-  if [[ -n $desk ]]; then
-    local w=""; IFS= read -r w 2>/dev/null <"${KAWA_ASOBI_RUN:-/run/kawa-asobi}/state"; case $w in front|away) w=running ;; frozen) w=asleep ;; *) w="" ;; esac
-    e system  asobi     "${ICON_KOMA:-·}"       asobi                  "$w"
-  fi
-  e system    theme     "${ICON_THEME:-·}"      "the theme, anew"      ""
-  e system    settings  "${ICON_SLIDERS:-·}"    settings               ""
-  e system    remind    "${ICON_BELL:-·}"       reminders              "$([[ $REMIND == yes ]] && echo "every $EVERY days" || echo off)"
-  e system    log       "${ICON_NOTE:-·}"       log                    ""
-  e system    inventory "${ICON_PAGES:-·}" inventory              ""
-  e update    update    "${ICON_DOWNLOAD:-·}"   update                 "$upd"
-  e update    held      "${ICON_LOCK:-·}"       "held back"            "$(n=$(held_count); printf '%s' "${n:-none}")"
-  e snapshots snapshots "${ICON_UNDO:-·}"       "go back"              "$snap"
-  e snapshots file      "${ICON_FILE:-·}"       "a file, back"         ""
-  e backups   backup    "${ICON_ARCHIVE:-·}"    "back up now"          "$bk"
-  e backups   restore   "${ICON_UNPACK:-·}"     restore                ""
-  e backups   drive     "${ICON_USB:-·}"        "the drive"            "$dv"
-  e backups   carry     "${ICON_TAKE_OUT:-·}"   "before you wipe"      ""
-  e backups   stick     "${ICON_USB:-·}"        "the installer"        ""
-  e backups   bring     "${ICON_UNDO:-·}"       "bring back"           ""
-  e learning  learn     "${ICON_BOOK:-·}"       lessons                "$(learn_place)"
-  [[ -n $desk ]] && e learning chess "${ICON_KNIGHT:-·}" chess ""
-  [[ -n $desk ]] && e learning typing "${ICON_KEYBOARD:-·}" typing ""   # (it draws in foot: not on a text console)
-  [[ -n $desk ]] && e learning keys "${ICON_KEYCAP:-·}" keys ""
-  return 0
 }
 # how far the lessons are: the file kawa-learn keeps — DAY<TAB>DAYS<TAB>NEXT<TAB>ITS MINUTES<TAB>MINUTES LEFT;
 # read, never a program started (the row is drawn at every look at the menu)
@@ -772,302 +720,6 @@ holds() {
   (LOG_FILE=/dev/null; . "$TK/lib/common.sh" >/dev/null && hold_families "$STATE/update/holds")
 }
 held_count() { local n; n=$(holds | grep -c .) && ((n)) && echo "$n"; return 0; }
-icon_of() {   # icon_of ACTION → its row's icon (a job window's heading)
-  local s a g l m
-  while IFS=$'\t' read -r s a g l m; do [[ $a == "$1" ]] && { printf '%s' "$g"; return 0; }; done < <(rows)
-  printf '%s' "${ICON_KAKEJIKU:-·}"
-}
-# the tab the menu shows (a file of its own: fzf's bindings and its reloads read it); a menu
-# starts on the first
-tab_now() { local t; t=$(cat -- "${FK_TAB:-/nonexistent}" 2>/dev/null); [[ " ${SECTIONS[*]} " == *" $t "* ]] && printf '%s' "$t" || printf system; }
-tab_set() { [[ -n ${FK_TAB:-} ]] && printf '%s\n' "$1" >"$FK_TAB"; return 0; }
-# tabs [SECTION] — the tab bar over the list, two lines: the section shown its icon muted and its
-# name strong; the others their icon alone, faint, three columns apart; the second line paper over
-# the list (no line under the tab shown: S203.2, the accent is the cursor's alone). (The pane beside the list starts at the window's top: fzf gives
-# it the whole height, so the bar is as wide as the list — and the entry's heading in the pane
-# stands level with it.)
-TAB_GAP=3
-# The tab bar heads the list as a heading does its rows: one cell further out than they are
-# (docs/design-system.md §3, indent). The tab shown: its icon muted, two columns, its name
-# strong; the others their icon alone, faint. Every icon is two columns, every gap three: the
-# same air between any two tabs
-tab_w() { if [[ $1 == "$2" ]]; then echo $((3 + ${#1})); else echo 2; fi; }   # tab_w TAB SHOWN → its columns
-tabs() {
-  local act=${1:-$(tab_now)} t top="" g
-  printf -v g '%*s' "$TAB_GAP" ''
-  for t in "${SECTIONS[@]}"; do
-    if [[ $t == "$act" ]]; then
-      top+="${INK_MUTED:-}$(tab_icon "$t")${INK_OFF:-}  ${INK_STRONG:-}$t${INK_OFF:-}$g"
-    else
-      top+="${INK_FAINT:-}$(tab_icon "$t")${INK_OFF:-} $g"
-    fi
-  done
-  top=${top%"$g"}                                    # (no paper after the last tab)
-  printf '%s\n \n' "${top% }"                       # (ichimai: the second line is the air over the list)
-}
-tab_at() {   # tab_at COLUMN → the tab drawn there (a click on the bar: fzf counts from 1, the
-  # header's first column), nothing between them
-  local col=$1 t w act start=1; act=$(tab_now)
-  for t in "${SECTIONS[@]}"; do
-    w=$(tab_w "$t" "$act")
-    ((col >= start && col < start + w)) && { printf '%s' "$t"; return 0; }
-    start=$((start + w + TAB_GAP))
-  done
-  return 1
-}
-tab_next() {   # tab_next +1|-1 → the section beside the one shown
-  local i n=${#SECTIONS[@]} cur; cur=$(tab_now)
-  for i in "${!SECTIONS[@]}"; do [[ ${SECTIONS[i]} == "$cur" ]] && break; done
-  printf '%s' "${SECTIONS[(i + $1 + n) % n]}"
-}
-# The list and the pane, in a window W columns wide inside fzf's margins (FZF_COLUMNS, which
-# fzf tells every command it runs): the pane takes PANE columns at the right, the list the
-# rest. Each row screen.sh's: its icon, two columns, its name, the value right-aligned two columns
-# short of the list's edge. The menu asks for its rows
-# again once fzf is up and whenever the window changes size, so the column is right however
-# late the window gets its final size.
-PANE=50
-# A job running: its row (the hourglass in place of its icon) again in each frame of the hourglass
-# turning — fields 4–9 after the name, the third frame twice (the sand lying a beat); every other
-# row the same in each. fzf shows field 2; in Super+U's popup --tick turns the list through 4–9
-# (change-with-nth: the list redrawn, nothing read again, the pane left as it is)
-HG_FRAMES="${ICON_HG_0:-·} ${ICON_HG_1:-·} ${ICON_HG_2:-·} ${ICON_HG_3:-·} ${ICON_HG_3:-·} ${ICON_HG_4:-·}"
-fit_rows() {
-  local W=33 s a g l m c=${FZF_COLUMNS:-} sec=${1:-$(tab_now)} run row f fr
-  # (W: the list's columns but one — its band ends a column past a row's, the value as far in as the icon, §4)
-  # (fzf's width; before fzf has drawn it says 0, so then the terminal's, less the margins)
-  num "$c" && ((c > 0)) || { c=$(stty size </dev/tty 2>/dev/null) && c=$((${c#* } - 2)); } 2>/dev/null
-  num "$c" && ((c > PANE + 30)) && W=$((c - PANE - 3))
-  run=$(running_job) && run=${run:-update}
-  while IFS=$'\t' read -r s a g l m; do
-    row=$(screen_row "$g" "$l" "$m" "$W")
-    fr=""
-    for f in $HG_FRAMES; do
-      if [[ $a == "${run:-}" ]]; then fr+=$'\t'$(screen_row "$f" "$l" "$m" "$W"); else fr+=$'\t'$row; fi
-    done
-    printf '%s\t%s\t%s%s\n' "$a" "$row" "$l" "$fr"
-  done < <(rows "$sec")
-}
-# fzf's items: ACTION<TAB>ROW<TAB>NAME, each ended by a NUL
-fit_items() { local r; while IFS= read -r r; do printf '%s\0' "$r"; done < <(fit_rows "$@"); }
-
-# the hourglass turning in Super+U's popup: 6 frames a second while the popup shows (kawa-warm's
-# mark) and a job runs — one ticker at a time; the job ended as it shows: its row at rest. Each
-# frame named (a rotation sent through the socket starts again at its first). fzf runs the pane
-# again at every frame: meanwhile each entry's pane is made once and kept (PANE_KEPT, 42 ms a
-# pane → a cat), dropped as the turning stops
-PANE_KEPT=${XDG_RUNTIME_DIR:-/tmp}/fedokawaii-pane
-tick() {
-  local r=${XDG_RUNTIME_DIR:-/tmp} sock turned=0 i=0
-  sock=$r/fedokawaii-menu.sock
-  exec 7>"$r/fedokawaii-tick.lock"; flock -n 7 || return 0
-  say() { curl -s --max-time 1 --unix-socket "$sock" --data-binary "$1" http://localhost/ >/dev/null 2>&1; }
-  trap 'rm -rf -- "$PANE_KEPT"' EXIT
-  while [[ -e $r/kawa-warm-system.shown && -S $sock ]] && busy; do
-    ((turned)) || { mkdir -p -- "$PANE_KEPT" && : >"$PANE_KEPT/on"; }
-    say "change-with-nth($((4 + i)))" || break
-    i=$(((i + 1) % 6)) turned=1; sleep 0.166
-  done
-  rm -rf -- "$PANE_KEPT"
-  ((turned)) && [[ -e $r/kawa-warm-system.shown && -S $sock ]] && ! busy \
-    && say 'reload-sync(fedokawaii --items)+change-with-nth(2)'
-  return 0
-}
-
-# the pane, a part of its own: the entry's heading (its icon, its name, the rule — level with
-# the list's first row), how things stand for it (its lines of the status: the key muted, a
-# column clear of the longest) and, for what is not plain from its name, what it does — at most
-# 45 characters a line, two columns in from the heading (as rows are), and 13 lines: nothing ever
-# wraps or scrolls away
-explain() {
-  local a=$1 O=${INK_OFF:-} G=${INK_MUTED:-} R=${INK_ACCENT_TEXT:-} kv pw=${FZF_PREVIEW_COLUMNS:-$PANE}
-  # (nothing, or something unknown: nothing to explain)
-  [[ $a == @(status|update|held|verify|repair|snapshots|file|backup|restore|drive|carry|stick|bring|theme|drift|change|settings|remind|log|inventory|keys|learn|asobi|chess|typing) ]] || return 0
-  printf '%s\n\n' "$(screen_heading "$(icon_of "$a")" "${2:-$a}" $((pw - 1)))"   # (level with the tab bar; its words with the list's first row)
-  # (the whole status only for the entries that show more than whether a run is going on:
-  # the pane follows the cursor, so the others stay instant)
-  case $a in
-    status|update|verify|repair|remind) kv=$(status_kv) ;;
-    *) kv=$(j=$(running_job) && printf 'running\037%s, now\n' "$(running_words "$j")") ;;
-  esac
-  parts() {   # parts LINE → a status line's value read in parts (S2, d5): what it is in `text`, what
-    # follows (when, how long, where to go) `muted`, unless it asks something of you; the dots
-    # `faint`, two columns of air each side (the Files footer's) where the line fits the pane, else one
-    local l=$1 n=$((3 + ${#G} + 9 + ${#O} + 1)) head v t p sep=' · ' F=${INK_FAINT:-} out
-    [[ $l == *" · "* ]] || { printf '%s' "$l"; return 0; }
-    head=${l:0:n} v=${l:n} t=${v//' · '/·}   # (the key's part, padded, then the value)
-    ((2 * ${#v} - ${#t} <= pw - 14)) && sep='  ·  '   # (each dot two columns more)
-    out=${v%% · *} v=${v#* · }
-    while :; do
-      p=${v%% · *}
-      if [[ $p == @(low|restart for it|repair|waits*|*failed*) ]]; then out+="$F$sep$O$p"; else out+="$F$sep$G$p$O"; fi
-      [[ $v == *" · "* ]] || break; v=${v#* · }
-    done
-    printf '%s%s' "$head" "$out"
-  }
-  pick() {   # pick 'KEY|KEY…' [ROOM [grouped]] → those lines of the status (with their continuations), less
-    # what the list beside it says already (due's "in N days": update's).
-    # More than ROOM lines (the rare ones all at once): the routine ones make way — the kernel
-    # unless a restart waits for it, the disk unless it runs low, the release, its support —
-    # never one that asks something of you, then the count under updated: the pane never scrolls. grouped (the status): a row
-    # of paper between the release and its updates, the machine's health, your files — where
-    # the room holds them all, else none
-    local k v on=0 i d last="" room=${2:-0} ks=() ls=() out=() gp="" g
-    grp() { case ${1%+} in running) echo 0 ;; release|support|next|moved|updated|due) echo 1 ;;
-                       verified|dnf|kernel) echo 2 ;; backup|disk) echo 3 ;; *) echo 4 ;; esac; }
-    while IFS=$'\037' read -r k v; do
-      if [[ -n $k ]]; then if [[ "|$1|" == *"|$k|"* ]]; then on=1; else on=0; fi; last=$k; fi
-      [[ $k == due ]] && v=${v% · in *}
-      ((on)) && { ks+=("${k:-$last+}"); ls+=("$(printf '   %s%-9s%s %s' "$G" "$k" "$O" "$v")"); }
-    done <<<"$kv"
-    for d in kernel disk release support updated+; do   # (KEY+: a line carrying KEY's on)
-      ((room > 0 && ${#ls[@]} > room)) || break
-      for i in "${!ks[@]}"; do
-        [[ ${ks[i]} == "$d" && ${ls[i]} != *"restart for it"* && ${ls[i]} != *" · low" ]] && unset 'ks[i]' 'ls[i]'
-      done
-      ks=("${ks[@]}"); ls=("${ls[@]}")
-    done
-    for i in "${!ls[@]}"; do ls[i]=$(parts "${ls[i]}"); done
-    out=("${ls[@]}")
-    if [[ ${3:-} == grouped ]]; then
-      out=()
-      for i in "${!ls[@]}"; do g=$(grp "${ks[i]}"); [[ -n $gp && $g != "$gp" ]] && out+=(''); gp=$g; out+=("${ls[i]}"); done
-      ((room > 0 && ${#out[@]} > room)) && out=("${ls[@]}")
-    fi
-    ((${#out[@]})) && printf '%s\n' "${out[@]}" ''
-    return 0
-  }
-  say() { local l; for l; do printf '   %s%s%s\n' "$G" "$l" "$O"; done; }   # (muted, three columns in)
-  learn_rows() {   # the lessons: the day, today's next (its name in pieces at its words, never cut), how long is left
-    local d="" t="" nx="" m="" lf="" h l
-    IFS=$'\t' read -r d t nx m lf 2>/dev/null <"$LEARN_PLACE"
-    num "$d" && num "$t" || { kawa-learn --place >/dev/null 2>&1; IFS=$'\t' read -r d t nx m lf 2>/dev/null <"$LEARN_PLACE"; }
-    num "$d" && num "$t" || return 0
-    printf '   %s%-9s%s %s of %s\n' "$G" day "$O" "$d" "$t"
-    if [[ -n $nx ]]; then
-      h=next; while IFS= read -r l; do printf '   %s%-9s%s %s\n' "$G" "$h" "$O" "$l"; h=""; done < <(fold -sw 34 <<<"$nx" | sed 's/ *$//')
-      printf '   %s%-9s%s %s min\n' "$G" takes "$O" "$m"
-      if num "$lf" && ((lf >= 60)); then printf '   %s%-9s%s %s h\n' "$G" left "$O" "$((lf / 60))"; fi
-    fi
-    echo
-  }
-  drive_rows() {   # the backups' drive (kawa-backup drive: never opens one) as the status's rows: its
-    # name — a path or an address in pieces at its / and : (or spaces), never cut — where it is,
-    # and the last backup
-    local n st fr sz v t i w=$((PANE - 17)) pieces=()
-    if ! command -v kawa-backup >/dev/null; then printf '   %s%-9s%s %s\n\n' "$G" drive "$O" "${R}kawa-backup is missing — repair$O"; return 0; fi
-    IFS=$'\t' read -r n st fr sz < <(kawa-backup drive 2>/dev/null) || st=none
-    case $st in
-      open)    v="plugged in · $(gb "$fr") free of $(gb "$sz")" ;;
-      plugged) v="plugged in" ;;
-      out)     v="${R}not plugged in$O" ;;
-      address) v="a restic address" ;;
-      *)       printf '   %s%-9s%s %s\n\n' "$G" drive "$O" "${R}none chosen yet$O"; return 0 ;;
-    esac
-    while ((${#n} > w)); do
-      for ((i = w - 1; i > 0; i--)); do [[ ${n:i:1} == [/:\ ] ]] && break; done
-      ((i > 0)) || break                            # (one piece longer than the room: as it is)
-      if [[ ${n:i:1} == " " ]]; then pieces+=("${n:0:i}"); else pieces+=("${n:0:i+1}"); fi
-      n=${n:i+1}
-    done
-    pieces+=("$n")
-    printf '   %s%-9s%s %s\n' "$G" drive "$O" "${pieces[0]}"
-    for n in "${pieces[@]:1}" "$v"; do printf '   %-9s %s\n' "" "$n"; done
-    if t=$(last_backup); then v="$(day "$t") · $(ago "$t")"; else v="none yet"; fi
-    printf '   %s%-9s%s %s\n\n' "$G" backup "$O" "$v"
-  }
-  case $a in
-    status)    pick 'running|release|support|moved|updated|due|verified|dnf|backup|kernel|disk|retired|compare' \
-                    $(( ${FZF_PREVIEW_LINES:-0} - 2 )) grouped ;;   # (the room under the heading)
-    update)    pick 'running|next|moved|updated|due'
-               say "everything, proven in a copy first: fedokawaii" \
-                   "itself, Fedora's packages, the desktop's own" \
-                   "tools — and a new Fedora, once a test VM has" \
-                   "shown it works. nothing updates by itself." ;;
-    verify)    pick 'running|verified'
-               say "everything checked against the toolkit." \
-                   "changes nothing." ;;
-    repair)    pick 'running|verified'
-               say "verify, then what it found put right —" \
-                   "your own files never touched." ;;
-    snapshots) pick 'running'
-               say "the system as it was before each change." \
-                   "enter: the list, and one brought back if you" \
-                   "say so. the newest are in the boot menu too." ;;
-    backup)    pick 'running|backup'
-               say "your home, to the drive you chose." \
-                   "plug it in first." ;;
-    carry)     pick 'running'
-               say "what is yours alone, to a drive, under a" \
-                   "password you choose, read back after: then" \
-                   "you can wipe this computer." ;;
-    stick)     pick 'running'
-               say "this desktop's installer, on a USB stick:" \
-                   "written, read back, ready for a fresh install." ;;
-    bring)     pick 'running'
-               say "after a fresh install: all of it back from" \
-                   "that drive. nothing new is replaced." ;;
-    theme)     pick 'running'
-               say "every config as the toolkit has it; yours" \
-                   "kept first." ;;
-    drift)     pick 'running'
-               say "the configs that differ from the toolkit's." ;;
-    settings)  pick 'running'
-               say "fedokawaii.conf in neovim, checked as you" \
-                   "close it; only a valid file is saved." ;;
-    change)    pick 'running'
-               say "keys, the bar, the colours, the terminal:" \
-                   "changed in your copy, then applied." ;;
-    keys)      pick 'running'
-               say "every key: the app in front's first, then" \
-                   "the desktop's. Super+/ anywhere." ;;
-    remind)    pick 'running|due'
-               say "enter: every 60 · 90 · 120 days · off." ;;
-    log)       pick 'running'
-               say "what every update, repair and verify did," \
-                   "the newest last. your password first." ;;
-    inventory) pick 'running'
-               say "every app: its version, where it comes" \
-                   "from and what updates it. q closes." ;;
-    held)      # (each: its name and version, why under it — cut at a word, never an ellipsis)
-               local h w
-               while IFS=$'\t' read -r h w; do
-                 printf '   %s\n' "$h"
-                 ((${#w} <= 41)) || { w=${w:0:42}; w=${w% *}; }
-                 say "$w"; echo
-               done < <(holds | head -n 2)
-               h=$(held_count)
-               if [[ -z $h ]]; then say "nothing held back."; echo
-               elif ((h > 2)); then say "and $((h - 2)) more."; echo; fi
-               say "held at its version — let go by itself" \
-                   "once a newer one passes." ;;
-    file)      pick 'running'
-               # shellcheck disable=SC2088  # (~ is the words, not a path)
-               say "a file or a folder of yours as it was an" \
-                   "hour, a day or a week ago — copied into" \
-                   "~/Restored, never over what is there." ;;
-    restore)   pick 'running'
-               # shellcheck disable=SC2088  # (~ is the words, not a path)
-               say "your files as a backup holds them: a file," \
-                   "a folder or several, copied into ~/Restored," \
-                   "never over what is there." ;;
-    drive)     pick 'running'; drive_rows
-               say "the drive your backups go to. enter: another," \
-                   "from the drives plugged in." ;;
-    asobi)     say "the play world: Steam and Bottles in a user of" \
-                   "their own, on a screen of their own, your" \
-                   "desktop safe behind it. Super+G goes in, and" \
-                   "back; only the drop folder is shared." ;;
-    learn)     pick 'running'; learn_rows ;;
-    chess)     pick 'running'
-               say "chess from the first move to 1800: a lesson," \
-                   "two games with their reviews, ten minutes of" \
-                   "puzzles, day after day. enter: today's." ;;
-    typing)    say "touch typing, finger by finger, to 100 words" \
-                   "a minute." ""
-               while IFS= read -r l; do say "$l"; done < <(kawa-typing --status 2>/dev/null) ;;
-  esac
-}
 
 edit_settings() {   # a copy edited, checked by the toolkit, and only then made the settings
   local t rc ed=() a
@@ -1413,104 +1065,18 @@ learn() {   # [PART] the learning room: a window of its own on the desktop, tile
   KAWA_TOOLKIT=$TK setsid -f kawa-term --app kawa-learn lessons kawa-learn ${1:+--part "$1"} >/dev/null 2>&1 </dev/null
 }
 
-menu_fzf() {   # → fzf's exit status (2: it could not run — the plain menu takes over)
-  local self pop="" listen=() launch=""
-  # (the cell's size in pixels, for the lessons' cover: fzf tells a preview its columns, never its pixels)
-  [[ -n ${KAWA_CELL:-} || -z ${WAYLAND_DISPLAY:-} ]] || { KAWA_CELL=$(kawa-cell 2>/dev/null) && export KAWA_CELL; }
-  self=$(printf '%q' "$0")
-  # (in Super+U's popup a job, too, ends the menu: it is handed to a window of its own; the
-  # popup is warm — kawa-warm reads its list again through fzf's socket as it shows)
-  if [[ ${FEDOKAWAII_POPUP:-} == yes ]]; then
-    pop="|$JOBS" listen=(--listen="${XDG_RUNTIME_DIR:-/tmp}/fedokawaii-menu.sock")
-    # (what opens a window of its own — the lessons, the key sheet, the settings — starts it
-    # without fzf giving up the screen, then puts the popup away: dwl fades it off as it is,
-    # never a blank terminal first; the list starts afresh behind the scenes)
-    launch="learn|keys|change|asobi|chess|typing) echo 'execute-silent($self --run {1})+execute-silent(kawa-warm system)' ;; "
-    rm -f -- "${listen[0]#--listen=}"              # (one killed outright left it: fzf would not start)
-  fi
-  export FZF_DEFAULT_OPTS_FILE=$HOME/.config/fedokawaii/fzf.opts; unset FZF_DEFAULT_OPTS
-  [[ -r $FZF_DEFAULT_OPTS_FILE ]] || unset FZF_DEFAULT_OPTS_FILE
-  ( release_check >/dev/null 2>&1 & )               # (for the next look: the menu never waits on it)
-  # The tab bar as fzf's header (three lines: the tabs, the line under the one shown, a row of
-  # paper), the section's entries as the list, the pane beside them: the entry under the
-  # cursor. No input line (twenty-odd entries need no search). Every start shows the first
-  # tab; a tab changes on Tab / Shift+Tab, → / ←, or a click on it — the list and the bar
-  # read again, the cursor on the section's first entry. Enter runs the entry; what is not
-  # built yet only says so in the pane. (change and keys open screens of their own: this
-  # one closes for them)
-  # the tab shown, a record per menu (its pid): one put away by a kill cannot remove its own, so
-  # each start removes the records whose menu has gone (a theme switch or an apply restarts the
-  # warm one — 13 were left in a day)
-  local rec
-  for rec in "${XDG_RUNTIME_DIR:-/tmp}"/fedokawaii-tab.*; do
-    [[ -e $rec ]] && ! kill -0 "${rec##*.}" 2>/dev/null && rm -f -- "$rec"
-  done
-  export FK_TAB=${XDG_RUNTIME_DIR:-/tmp}/fedokawaii-tab.$$
-  tab_set system
-  local go="reload-sync($self --items)+transform-header($self --tabs)+first" away=""
-  # ended by a key (Esc, q, a screen of its own): in the warm window, put away first — while
-  # the menu is still drawn (dwl's ghost of it fades, never a page fzf wiped: kawa-warm --away)
-  [[ ${KAWA_WARM:-} == system ]] && away="execute-silent(kawa-warm --away system)+"
-  fit_items | fzf --read0 --ansi --no-sort --no-input --gutter-raw=' ' \
-    --height=100% --delimiter=$'\t' --with-nth=2 --tiebreak=index "${listen[@]}" \
-    --header="$(tabs system)" --header-first \
-    --preview="k=$(printf '%q' "$PANE_KEPT")/{1}.\$FZF_PREVIEW_COLUMNS; [ -e $(printf '%q' "$PANE_KEPT")/on ] && [ -s \"\$k\" ] && exec cat \"\$k\"; exec $self --explain {1} {3}" --preview-window="right,$PANE,border-none,noinfo,nowrap" \
-    --bind="start:reload-sync($self --items)" --bind="resize:reload-sync($self --items)" \
-    --bind="tab:execute-silent($self --tab +1)+$go,btab:execute-silent($self --tab -1)+$go" \
-    --bind="right:execute-silent($self --tab +1)+$go,left:execute-silent($self --tab -1)+$go" \
-    --bind="click-header:execute-silent($self --tab click \$FZF_CLICK_HEADER_COLUMN \$FZF_CLICK_HEADER_LINE)+$go" \
-    --bind="j:down,k:up,l:execute-silent($self --tab +1)+$go,h:execute-silent($self --tab -1)+$go,q:${away}abort" \
-    --bind="esc,ctrl-c,ctrl-g,ctrl-q:${away}abort" \
-    --bind="enter:transform:case {1} in $PANE_ONLY) ;; ${launch}remind) echo 'execute-silent($self --run {1})+reload-sync($self --items)' ;; change|keys|chess${pop}) echo '${away}become($self --run {1})' ;; *) echo 'execute($self --run {1})+reload-sync($self --items)' ;; esac" >/dev/null
-  local rc=$?; rm -f -- "$FK_TAB"; return "$rc"
-}
-
 ascii() {   # for a text console whose font may lack them: plain stand-ins
   if on_console; then sed 's/·/-/g; s/—/-/g; s/…/.../g; s/→/->/g; s/§/s./g'; else cat; fi
 }
-menu_plain() {   # no fzf, or a text console: numbered, nothing but bash
-  local acts=() names=() s a g l m i c
-  while IFS=$'\t' read -r s a g l m; do
-    [[ $a == @($PANE_ONLY) ]] && continue   # (only a pane: not offered)
-    acts+=("$a"); names+=("$l")
-  done < <(rows | sed 's/\x1b\[[0-9;]*m//g')
-  while :; do
-    { printf '\n  FEDOKAWAII\n\n'; status | sed 's/^/  /'; echo
-      for i in "${!acts[@]}"; do printf '  %2d  %s\n' "$((i + 1))" "${names[i]}"; done; } | ascii
-    printf '\n  number (q quits): '; read -r c || exit 0
-    [[ $c == [qQ] || -z $c ]] && exit 0
-    if num "$c" && ((10#$c >= 1 && 10#$c <= ${#acts[@]})); then run "${acts[10#$c - 1]}"; now=$(date +%s)
-    else printf '  1–%d, or q\n' "${#acts[@]}" | ascii; fi
-  done
-}
 
 # ── commands ────────────────────────────────────────────────────────────────────────────
+(($#)) || set -- status   # (alone, it says how things stand: the list of commands is `fedokawaii help`)
 case ${1:-} in
-  ""|--popup) [[ ${1:-} == --popup ]] && export FEDOKAWAII_POPUP=yes   # (Super+U's: jobs handed on)
-              # (ended from outside — put away, kawa-warm --hidden: an exit of its own, so the warm
-              # loop's job control writes no "Terminated" on the page)
-              [[ ${KAWA_WARM:-} == system ]] && trap 'rm -f -- "${FK_TAB:-}"; exit 143' TERM
-              if [[ -t 0 && -t 1 ]] && ! on_console && command -v fzf >/dev/null; then
-                menu_fzf; (($? == 2)) && menu_plain
-              else menu_plain; fi
-              exit 0 ;;
-  --rows)     fit_rows "${2:-}" ;;
-  --items)    fit_items "${2:-}" ;;
-  --tick)     tick ;;
-  --tabs)     tabs "${2:-}" ;;
-  --tab)      case ${2:-} in                         # (fzf's bindings: the section shown changes)
-                +1|-1) tab_set "$(tab_next "$2")" ;;
-                click) [[ ${4:-} == 1 ]] && t=$(tab_at "${3:-0}") && tab_set "$t" ;;
-                *) [[ " ${SECTIONS[*]} " == *" ${2:-} "* ]] && tab_set "$2" ;;
-              esac; exit 0 ;;
-  --explain)  if [[ -e $PANE_KEPT/on && ${2:-} =~ ^[a-z]+$ ]]; then   # (the hourglass turning: kept)
-                explain "$2" "${3:-}" | tee -- "$PANE_KEPT/$2.${FZF_PREVIEW_COLUMNS:-0}"
-              else explain "${2:-}" "${3:-}"; fi ;;
-  --run)      run "${2:-}" ;;
+  --run)      run "${2:-}" ;;                                         # (a job's window, and the tests')
   --job)      job_window "${2:-}" ;;                                # (hand's: the job's window)
   --job-run)  BACK="closes this window"; unset FEDOKAWAII_POPUP; run "${2:-}" ;;            # (inside it)
   # (a word more than a command takes is a slip, never ignored: `upgrade now` is no --now)
-  status|update|pull|verify|repair|theme|drift|snapshots|backup|log|inventory|settings|learn|copy|diff|apply)
+  status|update|pull|verify|repair|theme|drift|snapshots|file|restore|drive|carry|stick|bring|backup|log|inventory|settings|learn|copy|diff|apply)
               (($# == 1)) || { echo "fedokawaii $1 takes nothing more (\"$2\") — fedokawaii help" >&2; exit 2; } ;;&
   upgrade)    [[ $# == 1 || ( $# == 2 && $2 == --now ) ]] || { echo "usage: fedokawaii upgrade [--now]" >&2; exit 2; }
               as_root upgrade ${2:+"$2"} ;;
@@ -1519,6 +1085,12 @@ case ${1:-} in
               if [[ -t 1 ]] && ! on_console; then job_head status; status_rows; else status | ascii; fi ;;
   update|verify|repair|theme|drift) as_root "$1" ;;
   snapshots)  snapshots ;;
+  file)       file_back ;;
+  restore)    backup_back ;;
+  drive)      backup_drive ;;
+  carry)      kawa-carry pack ;;
+  stick)      kawa-stick ;;
+  bring)      kawa-carry back ;;
   backup)     backup_now ;;
   log)        log_view ;;
   inventory)  inventory_view ;;
