@@ -101,7 +101,7 @@ wlr_scene_node_set_position(&horizon->node, sgeom.x, sgeom.y + sgeom.height - sg
 wlr_scene_rect_set_size(horizon, sgeom.width, sgeom.height / 3);
 ```
 
-In config.def.h, below rootcolor, add `static const float horizoncolor[] = COLOR(0xeb5324ff);`. Type dojo run make and press [[Enter]]. Read the error, then add the same line to config.h. Build again, run nest.sh as on day 119, and open shot.png in yazi.
+In config.def.h, below rootcolor, add `static const float horizoncolor[] = COLOR(0xeb5324ff);`. Type dojo run make and press [[Enter]]. Read the error, then add the same line to config.h. Build again, run nest.sh as on day 120, and open shot.png in yazi.
 
 Real: Keep the change as a file: `dojo run sh -c 'git diff dwl.c config.def.h > horizon.patch'`. Put both files back as they came: `dojo run git checkout dwl.c config.def.h`. Apply your patch: `dojo run git apply horizon.patch`. Your desktop's setup applies its dwl.patch the same way. Build and run nest.sh. The check asks git whether the patch is in, too. Print exactly:
 
@@ -113,7 +113,7 @@ y=719 #eb5324
 Stretch: Make the band a quarter of the screen: change both 3s in updatemons to 4. In nest.sh's loop, read rows 539 and 540 as well. Predict both colours, then build and run it. Then put the day's state back for the check: check out and apply as in Real. Take rows 539 and 540 out of nest.sh, and build.
 
 ```hint
-The error is horizoncolor undeclared: config.h was copied from config.def.h on day 119, before the new line existed. Every new setting goes into both files.
+The error is horizoncolor undeclared: config.h was copied from config.def.h on day 120, before the new line existed. Every new setting goes into both files.
 ```
 ```hint
 git checkout FILE puts back the version of the last commit. After git apply, git diff dwl.c config.def.h shows the same five lines again. In the stretch, the band starts at 720 - 180 = 540: row 539 is #181715, row 540 #eb5324.
@@ -128,7 +128,7 @@ expect: y=719 #eb5324
 ```
 
 ## answer
-From day 119's end, before the warm-up: the patch, applied to the clean files, and the one line config.h needs by hand.
+From day 120's end, before the warm-up: the patch, applied to the clean files, and the one line config.h needs by hand.
 
 ```file horizon.patch
 diff --git a/config.def.h b/config.def.h

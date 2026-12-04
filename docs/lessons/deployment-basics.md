@@ -59,7 +59,7 @@ the mark that lets a file run as a program; chmod +x sets it
 
 Without it, ./hello.py stops with Permission denied, as in the example.
 
-Third, nothing may depend on the folder you stand in. A relative path starts in the working folder, and a timer or a server starts your program in another one. Build paths from Path.home() instead, as on day 47.
+Third, nothing may depend on the folder you stand in. A relative path starts in the working folder, and a timer or a server starts your program in another one. Build paths from Path.home() instead, as on day 48.
 
 ## exercise
 Warm-up: Predict first. Which file starts when a shebang says /usr/bin/env python3? Press [[Super+Return]]: a terminal opens. Type command -v python3 and press [[Enter]]: the first python3 in PATH. Type echo $PATH and press [[Enter]]: the folders, split by colons.

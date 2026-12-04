@@ -50,7 +50,7 @@ for d in ("docs/lessons", "docs/lessons/wip"):
 print(n, "lessons", bad, "bad")
 P
 )
-[[ ${out##*$'\n'} =~ ^1[2-9][0-9]\ lessons\ 0\ bad$ ]] && _ok || _no "$out"
+[[ ${out##*$'\n'} =~ ^(1[2-9]|2[0-9])[0-9]\ lessons\ 0\ bad$ ]] && _ok || _no "$out"
 case_ "the quiz questions are on the page, their answers are not"
 q=$(awk '/^## quiz/{p=1;next} /^## /{p=0} p' "$REPO/docs/lessons/bash-exit-codes.md" | grep '^q: ' | head -1)
 tail=$(awk '/^## quiz/{p=1;next} /^## /{p=0} p' <<<"$s" | grep -v '^$')
