@@ -10,4 +10,7 @@ bare=$(grep -nE '(^|[;&|(]|do|then)[[:space:]]*wait[[:space:]]*($|[;&|)])' "$REP
 case_ "stress.sh: usage on a wrong case"
 bash "$REPO/tools/stress.sh" nosuch >/dev/null 2>&1; [[ $? == 2 ]] && _ok || _no "exit not 2"
 
+case_ "stress.sh: the fonts case is listed and heavy runs say how to be niced"
+grep -q '^#     fonts N' "$REPO/tools/stress.sh" && grep -q 'r29-run' "$REPO/tools/stress.sh" && _ok || _no "missing"
+
 done_

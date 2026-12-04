@@ -8,14 +8,16 @@
 #     keys N      N rapid focus changes (Super+j/k) across 6 windows (default 300)
 #     text N      N lines of Arabic, emoji and a 4000-column line typed into a terminal, then the launcher opened on the same
 #     config N    N rounds of the bar's and the notifier's config empty, garbage, missing, read-only, each started on it, then restored
+#     fonts N     N rounds of the bar's and the notifier's pixel families named as one that is not installed, each started on it, then restored
 #     kill N      the bar and the notifier killed N times (default 50), each time started again by the kit's supervision or by hand
+# Heavy runs (themes 500): start them through ~/.local/share/r29/r29-run or systemd-run --user -p Nice=10 -p MemoryMax=4G -p CPUWeight=20 (S216.3).
 # Exit 0 usable at the end, 1 not, 2 misuse. Summary: DIR/summary.txt (default /var/tmp/kawa-stress/CASE).
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 case=${1:-}; n=${2:-}; out=
 [[ $n == --out ]] && n=
 for ((i = 1; i <= $#; i++)); do [[ ${!i} == --out ]] && { j=$((i + 1)); out=${!j}; }; done
-declare -A dflt=([themes]=500 [windows]=60 [keys]=300 [kill]=50 [text]=20 [config]=5)
+declare -A dflt=([themes]=500 [windows]=60 [keys]=300 [kill]=50 [text]=20 [config]=5 [fonts]=5)
 [[ -n ${dflt[$case]:-} ]] || { sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 2; }
 [[ $n =~ ^[0-9]+$ ]] || n=${dflt[$case]}
 out=${out:-/var/tmp/kawa-stress/$case}
@@ -71,6 +73,18 @@ config)
       done
       cp /tmp/stress-keep.\$\$ \$c/\$f; rm -f /tmp/stress-keep.\$\$
     done
+  done
+  pkill -x waybar; pkill -x mako; nap 0.3
+  setsid -f waybar >/dev/null 2>&1; setsid -f mako >/dev/null 2>&1; nap 2 ;;
+fonts)
+  c=\$HOME/.config
+  for ((i = 0; i < N; i++)); do
+    cp \$c/waybar/style.css /tmp/stress-css.\$\$; cp \$c/mako/config /tmp/stress-mako.\$\$
+    sed -i 's/Sumi [A-Za-z0-9]*/NoSuchFace/g' \$c/waybar/style.css \$c/mako/config
+    pkill -x waybar; pkill -x mako; nap 0.3
+    setsid -f waybar >/dev/null 2>&1; setsid -f mako >/dev/null 2>&1; nap 1.5
+    alive || { say "dwl gone on missing fonts, round \$i"; break; }
+    cp /tmp/stress-css.\$\$ \$c/waybar/style.css; cp /tmp/stress-mako.\$\$ \$c/mako/config; rm -f /tmp/stress-css.\$\$ /tmp/stress-mako.\$\$
   done
   pkill -x waybar; pkill -x mako; nap 0.3
   setsid -f waybar >/dev/null 2>&1; setsid -f mako >/dev/null 2>&1; nap 2 ;;
