@@ -1,0 +1,4 @@
+# one-md, vendored (S151): never fetched by setup; a newer one arrives with a new commit of this folder, through Super+U.
+source   https://github.com/MoeDia/one-md  (MIT, LICENSE beside it)
+commit   03045a041249eed8e0116076284c7ebe3b23d007  (main, read 4 Dec 2026 with git ls-remote and a clone)
+sha256   ebddea89fb9777aee637d27658dc7340d0e7a642ca4775026a3d64a5eba338cf  CLAUDE.md

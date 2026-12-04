@@ -62,6 +62,7 @@ source "$REPO_DIR/lib/common.sh"
 source "$REPO_DIR/lib/manifest.sh"
 source "$REPO_DIR/lib/upstream.sh"
 source "$REPO_DIR/lib/hygiene.sh"
+source "$REPO_DIR/lib/claude.sh"
 source "$REPO_DIR/lib/hardware.sh"
 source "$REPO_DIR/lib/net.sh"
 source "$REPO_DIR/lib/guard.sh"
@@ -2145,6 +2146,7 @@ s_nvim_plugins() {   # (the config comes first, as the theme will install it: it
 # codelldb — rust-analyzer is rustup's). Update moves each of them on; repair adds what is missing.
 # (each download bounded: a quarter of an hour for uv's Python, half an hour for Rust's
 # toolchain — a server that stalls never holds the run for ever)
+s_claude() { AS=as_user claude_user; }   # (lib/claude.sh; vendor/one-md pinned in its PIN)
 s_dev() {
   local rc=0
   run as_user timeout 900 uv python install --quiet || rc=1
@@ -2769,6 +2771,7 @@ phase3() {
   step "3.08 Prowlarr + torrents (wired together)"     s_torrents
   step "3.09 neovim's plugins (at the lock's commits)" s_nvim_plugins
   step "3.09b Python (uv) and Rust (rustup) to learn with" s_dev
+  step "3.09c Claude Code: one-md, the addendum, his permission default" s_claude
   step "3.10 the play world: asobi (Steam, Bottles)"   s_asobi
   step "3.11 groups"                                   s_groups
   step "3.12 theme (only if chosen)"                   s_theme

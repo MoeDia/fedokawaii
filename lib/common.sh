@@ -470,7 +470,7 @@ write_file() {                      # write_file PATH [MODE] < content — never
 # against the repository), so that setup's end can tell the project's files from yours
 # shellcheck disable=SC2034  # (setup.sh reads it)
 PROJECT_TOP=(PACKAGES.md README.md art bin check.sh configs docs fedokawaii.conf fedokawaii.sh iso
-             lib setup.sh src system tests theme.sh tools verify.sh .git .gitignore .gitattributes
+             lib setup.sh src system tests theme.sh tools vendor verify.sh .git .gitignore .gitattributes
              .claude CLAUDE.md .shellcheckrc ruff.toml)   # (the agents' brief and notes, the linters' rules: the project's own too)
 # what only the round that built fedokawaii needs, the temporary sudo rule's tool among it: never in a toolkit, neither
 # the ISO's nor one a clone of a release makes (the owner, 4 Nov 17:46, 21:34; tools/build-iso.sh, setup.sh install_toolkit)
