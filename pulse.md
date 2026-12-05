@@ -1,7 +1,7 @@
-lane A is idle: no row of the plan is left for it | lane C is idle: no row of the plan is left for it | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | GitHub not reached since Wed 25 Nov 04:25 (the commits are here) | week 62 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 11:09, its last action: Sat 05 Dec 11:01 lane C sitting ended its turn, next one started
+lane A is idle: no row of the plan is left for it | lane C is idle: no row of the plan is left for it | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | GitHub not reached since Wed 25 Nov 04:25 (the commits are here) | week 62 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 11:10, its last action: Sat 05 Dec 11:01 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Sat 05 Dec 11:10): 1 plan rows open: lane C 1 (k5). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 8k / 54k / 1.2M, since the start 3.8M / 11.5M / 1145.5M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 2.8M / 24.5M / 508.5M
+ROWS LEFT (Sat 05 Dec 11:11): 1 plan rows open: lane C 1 (k5). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 12k / 70k / 2.3M, since the start 3.8M / 11.6M / 1146.6M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 2.8M / 24.5M / 508.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -347,7 +347,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 05 Dec 11:10 Dubai
+# Round 29 pulse, Sat 05 Dec 11:11 Dubai
 
 Plan: 197 done, 1 running, 28 wait
 
@@ -579,21 +579,21 @@ Plan: 197 done, 1 running, 28 wait
 ## Last commits
 
 ```
-ec234d25 Sat 03:22 r29 C: k6: headless RAM and frame times measured; boot time waits for him
-e80897ce Sat 03:16 r29 C: n02 wait, o42d read (kit pointer), k6 now
-e71ec70e Sat 03:10 r29 A: pg1: no blank line before a prompt (S155 design): __kawa_gap always empty, fresh flag out, tests (tiles, shell) re-pointed; kit shots not yet
-630865fd Sat 03:09 r29 C: bk1: Super+R as hon: window 88x21 (was 88x29); test_books 196/0 (88x21 case), kit shots both themes with five books ~/.local/share/r29/bk1/{dark,light}.png; BUILT, FOR HIS LOOK
-8d6822c1 Sat 03:05 r29 C: O126: five regress rows re-pointed at the cases that guard them now (or said why the surface left with the five-tab control); items.py check whole, tests regress 13/13
-857edaa3 Sat 03:03 r29 A: kt1: keep table: settings keys, config rows, six menus (all keep)
-271b587b Sat 02:57 r29 A: st01: stress runs read (themes4, lock 200, fonts), Super+U undo left as wait
-0c421c3f Sat 02:51 r29 A: st01: row note (O123 answered, themes5 running)
-679b001e Sat 02:49 r29 C: r29 n02: S22.1a, S22.1b closed on test_dojo_real 10/0 (own unit, own container); S22.1c, S23.2c, S24.1a, S24.1b open with what is shown and what is not
-b48d0c1b Sat 02:47 r29 A: st01: themes case reports what its switches did (count of rc!=0, the link, time); the earlier 500 run (unit r29-st01-themes4, 43 s: switches that find one running exit 0 and fold in) was too fast to trust as it stood; rerun as unit r29-st01-themes5, summary in /var/tmp/kawa-stress/themes/ (O123)
-d4f5d7f1 Sat 02:42 r29 C: n02: S11.1a and S11.1b proofs (the plan's model column; r29-continue's --model)
-a707746b Sat 02:40 r29 A: st01: 200 lock cycles 0 problems read, row note
-f0ca6177 Sat 02:38 r29 C: O124/O117.1: the three round-28 notes out of the tree (git history keeps them; copies in ~/.local/share/r28/notes)
-7408ee3c Sat 02:36 r29 C: su2/O125: fedokawaii restore case (runs kawa-backup times as you, never sudo; none on the drive said); seen red with the call changed (368/30), green 398/0. Held count and PANE=50: no successor, the status screen no longer has a pane (su2 row)
-8c9289b3 Sat 02:32 r29 A: st01: note, clock jump read (no faketime), lock 200 still running
+ec234d250 Sat 03:22 r29 C: k6: headless RAM and frame times measured; boot time waits for him
+e80897ce7 Sat 03:16 r29 C: n02 wait, o42d read (kit pointer), k6 now
+e71ec70ee Sat 03:10 r29 A: pg1: no blank line before a prompt (S155 design): __kawa_gap always empty, fresh flag out, tests (tiles, shell) re-pointed; kit shots not yet
+630865fd5 Sat 03:09 r29 C: bk1: Super+R as hon: window 88x21 (was 88x29); test_books 196/0 (88x21 case), kit shots both themes with five books ~/.local/share/r29/bk1/{dark,light}.png; BUILT, FOR HIS LOOK
+8d6822c12 Sat 03:05 r29 C: O126: five regress rows re-pointed at the cases that guard them now (or said why the surface left with the five-tab control); items.py check whole, tests regress 13/13
+857edaa3d Sat 03:03 r29 A: kt1: keep table: settings keys, config rows, six menus (all keep)
+271b587bf Sat 02:57 r29 A: st01: stress runs read (themes4, lock 200, fonts), Super+U undo left as wait
+0c421c3f3 Sat 02:51 r29 A: st01: row note (O123 answered, themes5 running)
+679b001e5 Sat 02:49 r29 C: r29 n02: S22.1a, S22.1b closed on test_dojo_real 10/0 (own unit, own container); S22.1c, S23.2c, S24.1a, S24.1b open with what is shown and what is not
+b48d0c1be Sat 02:47 r29 A: st01: themes case reports what its switches did (count of rc!=0, the link, time); the earlier 500 run (unit r29-st01-themes4, 43 s: switches that find one running exit 0 and fold in) was too fast to trust as it stood; rerun as unit r29-st01-themes5, summary in /var/tmp/kawa-stress/themes/ (O123)
+d4f5d7f18 Sat 02:42 r29 C: n02: S11.1a and S11.1b proofs (the plan's model column; r29-continue's --model)
+a707746bf Sat 02:40 r29 A: st01: 200 lock cycles 0 problems read, row note
+f0ca6177b Sat 02:38 r29 C: O124/O117.1: the three round-28 notes out of the tree (git history keeps them; copies in ~/.local/share/r28/notes)
+7408ee3c4 Sat 02:36 r29 C: su2/O125: fedokawaii restore case (runs kawa-backup times as you, never sudo; none on the drive said); seen red with the call changed (368/30), green 398/0. Held count and PANE=50: no successor, the status screen no longer has a pane (su2 row)
+8c9289b3d Sat 02:32 r29 A: st01: note, clock jump read (no faketime), lock 200 still running
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
