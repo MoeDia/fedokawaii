@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-the week's pace (S212.4): 77.0 % used, 64.0 % is today's line; the next start Sun 06 Dec 17:02 | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | week 77 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 17:44, its last action: Sat 05 Dec 17:38 lane C sitting ended its turn, next one started
+the week's pace (S212.4): 77.0 % used, 64.0 % is today's line; the next start Sun 06 Dec 17:02 | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | week 77 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 17:49, its last action: Sat 05 Dec 17:38 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Sat 05 Dec 17:45): 30 plan rows open: lane A 15 (cp1 cp2 cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp7); lane C 15 (k5 fk4 li1 n02 n03 np1 np2 np3 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 89k / 320k / 17.0M, since the start 3.9M / 11.9M / 1164.6M; sonnet-5-5: 6 h 5k / 50k / 988k, since the start 2.8M / 24.5M / 509.5M
+ROWS LEFT (Sat 05 Dec 17:50): 30 plan rows open: lane A 15 (cp1 cp2 cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp7); lane C 15 (k5 fk4 li1 n02 n03 np1 np2 np3 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 103k / 343k / 22.6M, since the start 3.9M / 11.9M / 1170.2M; sonnet-5-5: 6 h 5k / 50k / 988k, since the start 2.8M / 24.5M / 509.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -350,7 +350,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 05 Dec 17:45 Dubai
+# Round 29 pulse, Sat 05 Dec 17:50 Dubai
 
 Plan: 198 done, 2 now, 28 todo, 17 wait
 
@@ -584,6 +584,7 @@ Plan: 198 done, 2 now, 28 todo, 17 wait
 ## Last commits
 
 ```
+13730dbee Sat 17:45 r29 A: cp1: docs/components.md begun (S220.1): frames, gold corners, separators, keycaps, cursor, field measured by tools/components.py off a fresh gallery in both themes and a live shot, crops at 1:1 and 4x in docs/components/; findings F1-F9 (F1 the bar's frame and a window's differ three ways, O139); the kit's ddcutil is a stand-in now (it reached his monitor's bus); test_components 21/0, test_isolation 18/0, test_design_doc 73/0
 a56472321 Sat 17:37 r29 C: S217-S220 read and planned (cp1-cp7 the components, np1-np3 fy1 the nitpicks, the end in S218/S219's order); every sitting reads the inbox first, a lane with no row takes the open nitpicks (O137)
 86e8a2d59 Sat 17:35 r29 C: aw1: the away rules end (S217.2, O138): ledger, plan; k5 now
 22b0dd950 Sat 11:13 r29: why nothing reached GitHub from 25 Nov 04:25: power cut (empty pulse objects) and a refused gh login; both fixed, pulse merges instead of forcing
@@ -598,7 +599,6 @@ e71ec70ee Sat 03:10 r29 A: pg1: no blank line before a prompt (S155 design): __k
 679b001e5 Sat 02:49 r29 C: r29 n02: S22.1a, S22.1b closed on test_dojo_real 10/0 (own unit, own container); S22.1c, S23.2c, S24.1a, S24.1b open with what is shown and what is not
 b48d0c1be Sat 02:47 r29 A: st01: themes case reports what its switches did (count of rc!=0, the link, time); the earlier 500 run (unit r29-st01-themes4, 43 s: switches that find one running exit 0 and fold in) was too fast to trust as it stood; rerun as unit r29-st01-themes5, summary in /var/tmp/kawa-stress/themes/ (O123)
 d4f5d7f18 Sat 02:42 r29 C: n02: S11.1a and S11.1b proofs (the plan's model column; r29-continue's --model)
-a707746bf Sat 02:40 r29 A: st01: 200 lock cycles 0 problems read, row note
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
