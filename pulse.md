@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-the week's pace (S212.4): 79.0 % used, 64.2 % is today's line; the next start Sun 06 Dec 22:12 | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | week 79 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 18:20, its last action: Sat 05 Dec 17:38 lane C sitting ended its turn, next one started
+the week's pace (S212.4): 79.0 % used, 64.2 % is today's line; the next start Sun 06 Dec 22:12 | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | week 79 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 18:24, its last action: Sat 05 Dec 17:38 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Sat 05 Dec 18:20): 28 plan rows open: lane A 13 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp7); lane C 15 (k5 fk4 li1 n02 n03 np1 np2 np3 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 180k / 470k / 55.1M, since the start 4.0M / 12.0M / 1202.7M; sonnet-5-5: 6 h 5k / 50k / 988k, since the start 2.8M / 24.5M / 509.5M
+ROWS LEFT (Sat 05 Dec 18:25): 28 plan rows open: lane A 13 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp7); lane C 15 (k5 fk4 li1 n02 n03 np1 np2 np3 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 181k / 471k / 55.8M, since the start 4.0M / 12.0M / 1203.4M; sonnet-5-5: 6 h 5k / 50k / 988k, since the start 2.8M / 24.5M / 509.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -353,7 +353,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Sat 05 Dec 18:20 Dubai
+# Round 29 pulse, Sat 05 Dec 18:25 Dubai
 
 Plan: 199 done, 2 now, 26 todo, 18 wait
 
@@ -588,6 +588,7 @@ Plan: 199 done, 2 now, 26 todo, 18 wait
 ## Last commits
 
 ```
+b695d7d55 Sat 18:21 r29 A: cp1: test_upkeep with the foot fix 342/0 in a clean worktree (the main tree's 12 red were another lane's uncommitted inbox, read as a changed toolkit)
 ed28e7a4e Sat 18:16 r29 A: cp1 done: the reviewer's last two findings taken (the bar's bottom-right crop from the screen, not padded black; the calculator apart under F14), re-check 2 PASS (~/.local/share/r29/cp1/review.md); cp2 waits for his pick of A or B, cp3 now; test_components 28/0
 654386e75 Sat 18:11 r29 A: cp1: the reviewer's findings taken (~/.local/share/r29/cp1/review.md): crops whole (a frame's two corners with its shadow), the caret's air 17 px, Super+R's 'cursor row' is its search line (F15 restated: the two search chevrons differ), F11 restated (a heading's icon a cell left of the rows'), F8 the dark theme too, F14 every flyout under the bar; new F19-F23 (calendar arrow labels, name-to-rule 9 px, the shadow's column and corner, dwl's and mako's shadow inks, pips 1 px short); test_components 28/0
 220b2bb3c Sat 18:07 r29 A: cp3 begun: tools/instances.py keycap finds every key on the gallery (630 on 88 shots, both themes), crops each at 4x on one sheet and judges it: F6 systemic (all 184 text-screen keys broken where their glyphs meet), F17 (a letter's tail through 40 panel keys' bottom line), F18 (a chord one tile on text screens); test_instances 11/0
@@ -602,7 +603,6 @@ e80897ce7 Sat 03:16 r29 C: n02 wait, o42d read (kit pointer), k6 now
 e71ec70ee Sat 03:10 r29 A: pg1: no blank line before a prompt (S155 design): __kawa_gap always empty, fresh flag out, tests (tiles, shell) re-pointed; kit shots not yet
 630865fd5 Sat 03:09 r29 C: bk1: Super+R as hon: window 88x21 (was 88x29); test_books 196/0 (88x21 case), kit shots both themes with five books ~/.local/share/r29/bk1/{dark,light}.png; BUILT, FOR HIS LOOK
 8d6822c12 Sat 03:05 r29 C: O126: five regress rows re-pointed at the cases that guard them now (or said why the surface left with the five-tab control); items.py check whole, tests regress 13/13
-857edaa3d Sat 03:03 r29 A: kt1: keep table: settings keys, config rows, six menus (all keep)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
