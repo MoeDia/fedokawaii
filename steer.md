@@ -2722,3 +2722,15 @@ Owner, Sat 5 Dec 11:20: "i created the new fk1.0 repo and made it public; push t
    Put the scan's result in docs/RELEASES.md.
 3. **The credential:** before the end, check once with a dry run (`git push --dry-run` to an empty branch name, deleted after) that the PC's login can push to MoeDia/FK1.0. If it cannot, put one line on the "For your look" list naming the exact action he must take, and keep working.
 4. The ultrareview is still his call. I have asked him again.
+
+## S219
+Owner, Sat 5 Dec 11:22, on the ultrareview: "run it after you're fully done with everything FULLY." On the licence: "it's ok, I want anyone to be able to download and use this, it's fine."
+
+1. **Ultrareview: approved, including its separate billing.** Run it once, as the last check, after everything else is done:
+   - every nitpick settled;
+   - the security check;
+   - the fresh FK1.0 tree (S205.3);
+   - the ISO built twice byte-identical and installed in the VM.
+   
+   Fix what it finds, with the usual tests; re-run the security scan of S218.2 on the result. Then the push to MoeDia/FK1.0 and the release.
+2. **Licence: MIT**, his name as the copyright holder, in LICENSE and named in the README.
