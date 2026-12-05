@@ -2693,3 +2693,18 @@ Build these before the next row, each with a dry test, and list them in docs/RUN
    - A lane with nothing it can do takes the other lane's next row. It never sits on a wait.
 6. **Finished early.** When everything is done (S207.7, "FK1.0 DONE"), stop spending. Keep only the watchdog and the dark screen, and do not invent work.
 7. **A daily line.** Each day at 09:00 Dubai, pulse.md gains one line: rows and nitpicks closed that day, open counts, the week's %, the login state, disk, and the highest temperature.
+
+## S217
+Sat 5 Dec 11:20. The owner is back. GitHub is reached again: 69 commits landed at 11:13, and the cause was a power cut and a refused gh login.
+
+1. **No lane idles while a nitpick is open.** 590 are open and both lanes said "no row left".
+   - Move n02, n03 and every row that waited only for "his return" back to todo, now.
+   - Close each nitpick with proof, or put it on one list, "For your look", with the one picture or one action that settles it. That list is only for those that truly need his eyes or hands.
+   - Re-plan the rest as rows, so the lanes work them.
+2. **The away rules end now** (S214, S216.1, S216.4):
+   - His monitor and lights go back to his own settings; r29-dark stops forcing them off.
+   - Sleep is allowed again as he configured it.
+   - The run still never logs him out or reboots without his word.
+   - The rows that waited for his screen (A9, the live film) run after his next login.
+3. **Keep the S211 and S213 pace and the 85 % cap.** The week reads 62 % until Tue 8 Dec.
+4. **The order to the end is unchanged.** I am asking him about the ultrareview and the FK1.0 repo, and will steer when he answers. Until then, build everything up to them.
