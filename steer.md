@@ -2708,3 +2708,17 @@ Sat 5 Dec 11:20. The owner is back. GitHub is reached again: 69 commits landed a
    - The rows that waited for his screen (A9, the live film) run after his next login.
 3. **Keep the S211 and S213 pace and the 85 % cap.** The week reads 62 % until Tue 8 Dec.
 4. **The order to the end is unchanged.** I am asking him about the ultrareview and the FK1.0 repo, and will steer when he answers. Until then, build everything up to them.
+
+## S218
+Owner, Sat 5 Dec 11:20: "i created the new fk1.0 repo and made it public; push to it when everything is fully done and ready."
+
+1. **github.com/MoeDia/FK1.0 exists, empty and public.** Push to it only once, at the end: after every nitpick is settled, the ultrareview (or his skip) and the security check are done, and the ISO has been built twice byte-identical and installed in the VM (S205, S207.6). Not before. Nothing goes there as a work in progress.
+2. **It is public, so check everything before the push:**
+   - No secret anywhere in the tree or its history. Scan the whole fresh repo for keys, tokens and passwords with a scanner and a grep for every value in secrets.sh, without printing any of them.
+   - Nothing of his own life: no ~/notes, no names of his media, saves or Wi-Fi, no LAN addresses (10.62.x), no hostnames, no email except the one he commits under, no /home/dia paths in docs or tests, no screenshots that show his files, tabs or notices.
+   - A LICENSE (ask him which; MIT if he does not say) and a README written for a stranger.
+   - A fresh history: S205.3, every file justified.
+   
+   Put the scan's result in docs/RELEASES.md.
+3. **The credential:** before the end, check once with a dry run (`git push --dry-run` to an empty branch name, deleted after) that the PC's login can push to MoeDia/FK1.0. If it cannot, put one line on the "For your look" list naming the exact action he must take, and keep working.
+4. The ultrareview is still his call. I have asked him again.
