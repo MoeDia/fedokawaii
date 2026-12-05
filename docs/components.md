@@ -187,7 +187,7 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F3 | design-system §3 ("window gap") and §12 put the windows' tops on y 38; §8 and the build on y 42 | cp2 (the text) |
 | F4 | §4 and §9 against §7 on a text screen's key | cp5 |
 | F5 | two keycap designs | cp5 |
-| F6 | the text screen's key broken a pixel at its glyphs' joins | cp5 |
+| F6 | the text screen's key broken a pixel at its glyphs' joins: all 184 text keys of the gallery (`tools/instances.py keycap`) | cp5 |
 | F7 | four hairline inks on what floats | cp2 |
 | F8 | his desktop's dwl.colors is of 13 Nov | cp2 (apply after his pick) |
 | F10 | a switch's state has two specs, the 18 x 9 switch (built) and the 16 x 16 seal | cp6 |
@@ -197,4 +197,6 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F14 | frame-to-content air: the calendar's 10/11 above and below; eight states failing the measurer | cp6 |
 | F15 | a text screen's search chevron `muted`, §7 `accent_text` | cp6 |
 | F16 | Super+R's heading icon `accent_text`, §7 and O5 `muted` | cp6 |
+| F17 | a letter's tail (q, p, g, y) runs through a panel key's bottom line: 40 keys, the calculator's and Super+/'s (calculator `q`: x 943, y 668) | cp5 |
+| F18 | a chord on a text screen is one tile with its `+` and Super spelled ("ctrl+a", "super+z"); in a panel it is a tile a key, 2 px apart, Super the scroll | cp5 |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |
