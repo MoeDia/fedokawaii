@@ -73,6 +73,34 @@ case_ "the crops: each theme at 1:1 and both at 4x"
 python3 -B "$tool" "$d" --only bar-frame --crops "$d/crops" >/dev/null
 [[ -s $d/crops/bar-frame-dark.png && -s $d/crops/bar-frame-light.png && -s $d/crops/bar-frame-4x.png ]] && _ok || _no "crops: $(ls "$d/crops")"
 
+case_ "--same: the bar's frame against a window's, pixel by pixel: today's three differences said, exit 1"
+out=$(python3 -B "$tool" "$d" --same bar-frame,window-frame); r=$?
+eq "$r" 1
+has "$out" "dark: corner tl: bar-frame ≠ window-frame"
+has "$out" "light: row 1 under: bar-frame none | window-frame"
+has "$out" "column right: bar-frame none"
+
+case_ "--same: windows drawn as the bar (square corners, the stair, no shadow) are the same frame, focused or not"
+python3 -B - "$d" <<'TC_PY'
+import sys, pathlib
+from PIL import Image, ImageDraw
+d = pathlib.Path(sys.argv[1])
+for t in ("dark", "light"):
+    bar = Image.open(d / t / "desktop/desktop.png")
+    im = Image.open(d / t / "desktop/tiles-2.png").convert("RGB"); g = ImageDraw.Draw(im)
+    desk = bar.getpixel((2, 1078)); ground = bar.getpixel((400, 20))
+    for x0, x1 in ((8, 954), (962, 1911)):
+        hair = im.getpixel((x0, 500))
+        g.rectangle((x0, 42, x1 + 1, 1073), fill=desk); g.rectangle((x0, 42, x1, 1071), fill=ground, outline=hair)
+        for k, n in enumerate((4, 3, 2, 1)):
+            g.line((x0 + 2, 44 + k, x0 + 2 + n - 1, 44 + k), fill=bar.getpixel((10, 10)))   # (as the drawn bar: its top left)
+    im.save(d / t / "desktop/tiles-2.png")
+TC_PY
+out=$(python3 -B "$tool" "$d" --same bar-frame,window-frame); r=$?
+eq "$r" 0 "$out"
+has "$out" "light: bar-frame and window-frame: the same corners, rows under and column right"
+rc 0 python3 -B "$tool" "$d" --same bar-frame,window-frame-focus
+
 case_ "a shot missing: said, exit 2"
 rm "$d/light/menus/help.png"
 out=$(python3 -B "$tool" "$d" --only keycap); r=$?

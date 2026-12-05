@@ -3,6 +3,9 @@
 gallery's shots (tools/sheets.sh's DIR: THEME/AREA/STATE.png at 1920 x 1080), both themes, by script.
 
     python3 -B tools/components.py SHEETS [--out DIR] [--only NAME,…]   the numbers, one block a component
+    python3 -B tools/components.py SHEETS --same A,B                   two frames' corners, rows under and column
+                                                                       right compared pixel by pixel (S220.2: exit 1
+                                                                       with each difference)
     python3 -B tools/components.py SHEETS --crops DIR                  and each reference crop at 1:1
                                                                        (DIR/NAME-THEME.png) and at 4x, the two
                                                                        themes side by side (DIR/NAME-4x.png)
@@ -114,6 +117,57 @@ def frame(im, box, tok):
     return lines
 
 
+def signature(im, box):
+    """a frame's pixels that must agree between two frames made one (S220.2): each corner's 12 x 12 from the corner
+    (the hairline 'h', its ground outside 'g', its inside 'i', any other ink by its hex: the fitting), mirrored to the
+    top left so the four read alike; the two rows under the frame and the column right of it, each as its ink and its
+    distance from either end"""
+    x, y, w, h = box
+    x1, y1 = x + w - 1, y + h - 1
+    ground = hexof(im.getpixel((x - 2, y - 2)))
+    hair = hexof(im.getpixel((x + w // 2, y)))
+    inside = Counter(hexof(im.getpixel((i, j))) for j in (y + 1, y1 - 1) for i in range(x + 16, x1 - 15)).most_common(1)[0][0]
+
+    def cls(i, j):
+        c = hexof(im.getpixel((i, j)))
+        return {hair: "h", ground: "g", inside: "i"}.get(c, c)
+    sig = {}
+    for k, (cx, cy, dx, dy) in {"tl": (x, y, 1, 1), "tr": (x1, y, -1, 1), "bl": (x, y1, 1, -1), "br": (x1, y1, -1, -1)}.items():
+        sig[f"corner {k}"] = tuple(tuple(cls(cx + dx * i, cy + dy * j) for i in range(12)) for j in range(12))
+    for n in (1, 2):
+        r = [(c, a - x, x1 - b) for c, a, b in run(im, y1 + n, x - 2, x1 + 3) if c != ground and b - a > 20]
+        sig[f"row {n} under"] = tuple(r)
+    col = [j for j in range(y, y1 + 4) if hexof(im.getpixel((x1 + 1, j))) != ground]
+    sig["column right"] = (hexof(im.getpixel((x1 + 1, y + h // 2))), col[0] - y, y1 - col[-1]) if col else ()
+    return sig
+
+
+def same(sheets, a, b):
+    """--same A,B: two frames' signatures compared, theme by theme; each difference said"""
+    refs = {r[0]: r for r in REFS}
+    bad = 0
+    for theme in ("dark", "light"):
+        tok = tokens(theme)
+        sigs = []
+        for name in (a, b):
+            _, state, box, _, _ = refs[name]
+            im = Image.open(sheets / theme / f"{state}.png").convert("RGB")
+            box = box or find_windows(im, tok).get(name)
+            sigs.append(signature(im, box))
+        diff = [k for k in sigs[0] if sigs[0][k] != sigs[1][k]]
+        for k in diff:
+            bad = 1
+            if k.startswith("corner"):
+                rows = [j for j in range(12) if sigs[0][k][j] != sigs[1][k][j]]
+                j = rows[0]
+                print(f"{theme}: {k}: {a} ≠ {b} on {len(rows)} of 12 rows; row {j}: {' '.join(sigs[0][k][j])} | {' '.join(sigs[1][k][j])}")
+            else:
+                print(f"{theme}: {k}: {a} {sigs[0][k] or 'none'} | {b} {sigs[1][k] or 'none'}")
+        if not diff:
+            print(f"{theme}: {a} and {b}: the same corners, rows under and column right")
+    return bad
+
+
 def rule(im, box, tok):
     """a separator: the inked rows in the box, each as its runs"""
     x, y, w, h = box
@@ -186,8 +240,8 @@ def find_windows(im, tok):
         x0, x1 = min(xs) - 1, max(xs) + 1          # (the corner pixel left out, the fitting over the ends)
         while x0 > 0 and hexof(im.getpixel((x0 - 1, y + 20))) in ink:
             x0 -= 1
-        x0 = min(x for x in range(x0 - 14, x0 + 1) if hexof(im.getpixel((x, y + 20))) in ink)
-        x1 = max(x for x in range(x1, min(x1 + 14, im.width)) if hexof(im.getpixel((x, y + 20))) in ink)
+        x0 = min(x for x in range(x0 - 14, x0 + 2) if hexof(im.getpixel((x, y + 20))) in ink)
+        x1 = max(x for x in range(x1 - 1, min(x1 + 14, im.width)) if hexof(im.getpixel((x, y + 20))) in ink)
         ys = [j for j in range(y, im.height) if hexof(im.getpixel((x0 + 20, j))) in ink]
         out[name] = (x0, y, x1 - x0 + 1, max(ys) + 1 - y)
     return out
@@ -204,6 +258,9 @@ def main(argv):
     while a:
         if a[0] == "--crops":
             crops, a = pathlib.Path(a[1]), a[2:]
+        elif a[0] == "--same":
+            x, y = a[1].split(",")
+            return same(sheets, x, y)
         elif a[0] == "--only":
             only, a = set(a[1].split(",")), a[2:]
         else:
