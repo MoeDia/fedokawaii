@@ -303,7 +303,8 @@ def sheet(name, pics, out, is_frame):
     for theme, (im, (x, y, w, h)) in pics.items():
         if is_frame:
             a = im.crop((x - 4, y - 4, x + 36, y + 36))
-            b = im.crop((x + w - 36, y + h - 36, x + w + 4, y + h + 4))
+            by = max(y + h - 36, y - 4)            # (a frame under 40 px tall, the bar: both halves from the same row)
+            b = im.crop((x + w - 36, by, x + w + 4, by + 40))
             c = Image.new("RGB", (a.width + b.width + 4, a.height), (128, 128, 128))
             c.paste(a, (0, 0))
             c.paste(b, (a.width + 4, 0))

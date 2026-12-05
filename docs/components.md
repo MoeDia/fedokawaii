@@ -180,8 +180,8 @@ on/off row today. cp6 settles whether §3/§4 keep it.
 
 §3 says pad 16 inside a panel and 20 from the rods' shade in the family: the launcher, quick settings (its icons sit
 20 into the band), the power menu and Super+U keep the family's 20-23; **every flyout hung under the bar has 10 to
-12 px above its ink** (the calendar, the timer, the calculator, record, quiet, downloads, the weather, sound,
-brightness, config), several 14 px at the left against 16 at the right (**finding F14**). Eight states fail the measurer outright: the browser's words 8 px from the
+12 px above its ink** (the calendar, the timer, record, quiet, downloads, the weather, sound, brightness, config;
+the calculator, a centred window, has 10 and 11 too), several 14 px at the left against 16 at the right (**finding F14**). Eight states fail the measurer outright: the browser's words 8 px from the
 window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 px apart (`learning/typing-board`,
 `typing-errors`, `typing-mid`, `menus/files-choose-down`, `menus/wallpaper`, `menus/wallpaper-down`): cp6, one by one.
 
