@@ -215,7 +215,7 @@ REFS = [
     ("rule-text", "apps/books", (620, 370, 380, 12), rule, "a heading's rule on a text screen (§7 Heading)"),
     ("field", "menus/help", (580, 141, 400, 26), parts, "the field: inset, find sign, cursor, rule (§4 Field)"),
     ("band", "launcher/launcher-down", (850, 505, 240, 26), parts, "the cursor's band and its pointer (§3, §4 Cursor)"),
-    ("focus-line", "apps/books", (552, 403, 40, 22), parts, "the cursor's row on a text screen: pointer and 2 px edge (§5, §7)"),
+    ("search-books", "apps/books", (552, 404, 40, 24), parts, "Super+R's search line: its chevron and caret (§7 Search line)"),
     ("pips", "quick/quick", (1810, 72, 64, 16), parts, "a level's 12 pips, 5 lit (§3 the family)"),
     ("switch-on", "quick/quick", (1850, 153, 24, 14), parts, "a switch, on: bluetooth (§3 the family)"),
     ("switch-off", "quick/quick", (1850, 178, 24, 14), parts, "a switch, off: night light (§3 the family)"),
@@ -292,15 +292,23 @@ def main(argv):
                 print(f"    {line}")
             pics[theme] = (im, b)
         if crops and len(pics) == 2:
-            sheet(name, pics, crops)
+            sheet(name, pics, crops, measure is frame)
     return 2 if bad else 0
 
 
-def sheet(name, pics, out):
-    """the reference crops: a corner's 40 x 40 (a frame) or the whole box at 1:1, and both themes at 4x"""
+def sheet(name, pics, out, is_frame):
+    """the reference crops at 1:1 and both themes at 4x: a frame's top-left corner and its bottom-right with the shadow
+    (40 x 40 each, side by side), any other part its whole box; 4 px of what is round it"""
     tiles = []
     for theme, (im, (x, y, w, h)) in pics.items():
-        c = im.crop((x - 4, y - 4, x + min(w, 36) + 4, y + min(h, 36) + 4))
+        if is_frame:
+            a = im.crop((x - 4, y - 4, x + 36, y + 36))
+            b = im.crop((x + w - 36, y + h - 36, x + w + 4, y + h + 4))
+            c = Image.new("RGB", (a.width + b.width + 4, a.height), (128, 128, 128))
+            c.paste(a, (0, 0))
+            c.paste(b, (a.width + 4, 0))
+        else:
+            c = im.crop((x - 4, y - 4, x + w + 4, y + h + 4))
         c.save(out / f"{name}-{theme}.png")
         tiles.append(c.resize((c.width * 4, c.height * 4), Image.NEAREST))
     s = Image.new("RGB", (sum(t.width for t in tiles) + 16 * (len(tiles) + 1), max(t.height for t in tiles) + 32), (128, 128, 128))

@@ -7,8 +7,8 @@ this file is its parts list, read off the build by script, and says where the tw
 **How the numbers are made.** `bash tools/sheets.sh --out DIR` shoots every surface and state in both themes with
 today's tree (a headless dwl on the GPU, nothing of his session); `python3 -B tools/components.py DIR --crops
 docs/components` reads each part below off its reference shot and writes its crops: `NAME-dark.png` and
-`NAME-light.png` at 1:1 (a frame: its top-left corner, 4 px of ground round it), `NAME-4x.png` both side by side at
-4x. Inks are named from the theme files (`panel.conf`, `dwl.colors`, `waybar.css`, `colors.sh`; "no name" = an ink
+`NAME-light.png` at 1:1 (a frame: its top-left corner and its bottom-right with the shadow, 40 x 40 each; any other part
+its whole box; 4 px of what is round it), `NAME-4x.png` both side by side at 4x. Inks are named from the theme files (`panel.conf`, `dwl.colors`, `waybar.css`, `colors.sh`; "no name" = an ink
 in no file: a blend, a shadow, a terminal's see-through ground). Tested: `tests/static/test_components.sh`.
 Measured on Sat 05 Dec 2026 17:33-17:41 from the tree at 22b0dd95 (the gallery: 134 states x 2 themes, none
 missing; two states added at 17:48, `terminal-cursor` and `terminal-scrolled`, shot with today's patched foot), and on
@@ -24,7 +24,7 @@ The instance finder that checks every other instance against these crops is row 
 | hairline | 1 px, `rule`: dark `60281e`, light `b07864` | 1 px; unfocused `border` = `rule` (`60281e` / `b07864`); focused `focus` (`eb5324` / `a84222`) | 1 px, mako's own: dark `82745c`, light `343a33` | 1 px, `hair`: dark `80735b`, light `343a35`, 2 px of silk (`4e1613`) outside it |
 | corner pixels | **drawn**: a square corner | left out | left out | — |
 | corner fitting | **a stair** of 4, 3, 2, 1 px from 2,2 (a pixel inside the border), in the bar's `gold`: dark `e2b540`, light `986f2d` | the **kanagu**, 12 x 12 over the hairline from 0,0: pixels a row 10 12 10 9 7 7 6 4 4 3 2 1; `kanagu_hi` `kanagu` `kanagu_lo`, a 2 x 2 rivet `kanagu_rivet` (dark `d6c09a c5a56e 746346 111314`, light `ebcb79 e2b540 957d38 f8f3d8`) | the kanagu, the same art and inks | the kanagu at the rods' ends (brass 14 px, `measure-shots.py` BRASS) |
-| shadow | **none** | two rows under (the first from x 1 to under the right hairline, the second from x 2 a pixel further), one column right: dark `111112`, `10100f`; light `9e9584`, `cdc6b3` | the same: dark `101111`, `100f0f`; light `9d9583`, `cdc5b3` | the rods' own two shade rows (§11) |
+| shadow | **none** | two rows under (the first from x 1 to under the right hairline, the second from x 2 a pixel further), one column right from the frame's third row (y 44); the shadow's own corner (1182,1072) empty: dark `111112`, `10100f`; light `9e9584`, `cdc6b3` | the same shape (its corner (1912,116) empty): dark `101111`, `100f0f`; light `9d9583`, `cdc5b3` | the rods' own two shade rows (§11) |
 | inside | `ground` (`181715` / `e8e3c2`) | the app's own (a terminal: `171614` / `e8e3c2`) | `surface` (`1c1916` / `ecdfb3`) | `ground` at kawa-glass |
 | crops | `bar-frame-{dark,light,4x}.png`, live: `live-bar-light.png` | `window-frame-*.png`, `window-frame-focus-*.png`, live: `live-window-light.png` | `notice-frame-*.png` | — (cp2) |
 
@@ -38,10 +38,13 @@ lanterns' gold in `waybar.css` and `colors.sh` (dark `e2b540`, light `986f2d`): 
 light mood's brass. One of the two gets another name in cp2.
 
 **Finding F7: four hairline inks on what floats** (`rule`, mako's, `hair`, `focus`): §4 designs them (each opaque on its
-own ground), but the one border spec of cp2 says which stay.
+own ground), but the one border spec of cp2 says which stay. **Finding F21:** §4 starts the shadow's column at the
+frame's second row; dwl and mako start it at the third, and leave the shadow's own corner pixel out (in the light
+mood a bright pixel inside the shadow). **Finding F22:** the shadow's inks are a step apart between dwl and mako
+(`111112`/`10100f` against `101111`/`100f0f`; light `9e9584`/`cdc6b3` against `9d9583`/`cdc5b3`).
 
-**Finding F8: his desktop is behind the tree.** The live `dwl.colors` is of 13 Nov (light `border 343a35`); the tree's is
-`b07864` (25 Nov, B4 G1-03). `live-window-light.png` shows a window's hairline the tree no longer draws. An apply
+**Finding F8: his desktop is behind the tree.** The live `dwl.colors` are of 13 Nov (light `border 343a35`, dark
+`80735b`); the tree's are `b07864` and `60281e` (25 Nov, B4 G1-03). `live-window-light.png` shows a window's hairline the tree no longer draws. An apply
 (with a snapshot first) after cp2's pick.
 
 ## Gold corners
@@ -71,8 +74,8 @@ Crops: `heading-rule-*.png`, `heading-rule-end-*.png`, `rule-text-*.png`, `field
 | frame | 1 px `edge2` (`3c2f22` / `d7bc8c`), corners left out | 1 px in the label's ink, `muted` (`cab596` / `384741`), corners left out |
 | lip | one row of `edge2` under the frame | one row more of the frame's ink (the foot two rows) |
 | height | 16 + 1 = 17 (rows 2-18 of its row) | 18 |
-| label | `muted`, centred by its ink | `muted` (Sumi UI) |
-| chord | 2 px apart | 2 px apart |
+| label | `muted`, centred by its ink — not the calendar's ← and →: 6 px of air above, 3 below (**finding F19**) | `muted` (Sumi UI) |
+| chord | a tile a key, 2 px apart | one tile, `+` between the keys (F18) |
 | crops | `keycap-*.png` | `keycap-text-*.png` |
 
 **Finding F4: the spec contradicts itself.** §4 (Keycap, last sentence) and §9 (the notices' keys) say a key on a text
@@ -90,9 +93,9 @@ test first.
 | band | `launcher/launcher-down` 850,505 240 x 26 | `band` (dark `242321`, light `d9d3b1`), 21 rows, 214 wide: x 853-1066, 20 px of paper from either hairline (832, 1087), the family's (§3) | §3: as built |
 | pointer | the same | 5 x 9, `select_edge` (`eb5324` / `a84222`), centred 8 px into the band | §4 Cursor: as built |
 | name on the band | the same | `text_on_select` (`f8a17a` / `5f3223`) | as built |
-| a text screen's cursor row | `apps/books` 552,403 40 x 22 | the 2 px edge, 18 rows, `accent` (`eb5324` / `a84222`); the chevron 5 x 10, `accent_text` (`f47b58`; light `a84222`, the same ink as the edge) | §5: as built |
+| a text screen's cursor row | — | not measured: no reference yet (cp6: a list with its cursor, `apps/clipboard-down`) | §5 |
 
-Crops: `band-*.png`, `focus-line-*.png`.
+Crop: `band-*.png`.
 
 ## The field
 
@@ -111,6 +114,7 @@ Crops: `band-*.png`, `focus-line-*.png`.
 | switch, on | an 18 x 9 outline, its 5 x 5 knob filled at the right, `text` | §3: as built |
 | switch, off | the outline and a hollow 5 x 5 knob at the left, `faint` | §3: as built |
 | rows | the two switches 24 px apart (y 156, 180) | §3: as built |
+| the marks' right end | every mark in the column ends on x 1870, the brightness pips on x 1869 | **finding F23** |
 
 Crops: `pips-*.png`, `switch-on-*.png`, `switch-off-*.png`. **Finding F10: two parts for one state.** §3's table and
 §4 Seal give a switch's state a 16 x 16 hanko; the family's menus draw the switch above (kawa-panel: `SWITCH_W`), other
@@ -119,11 +123,11 @@ shot for one, and §3/§4 keep one of the two.
 
 ## Headings
 
-| part | measured (`menus/help` 584,190 100 x 22: x from the band's left edge, 8 px in from the hairline) | spec |
+| part | measured (`menus/help` 584,190 100 x 22: x from the band's left edge, 8 px in from the hairline; a row starts 8 px into the band, §3) | spec |
 |---|---|---|
-| icon | 10 x 10 of ink, `muted`, x 11-20: centred on the icon column (x 8-23) | §4 Heading: as built |
-| name | `strong` (dark `f5ecc2`, light `121b1b`), its ink from x 33 | §4 Heading says cell 3, x 24; §4 Row puts a row's name at x 32: **finding F11**, the build has the heading's name in the rows' column |
-| rule | its stop 9 px after the name's ink, on the row's row 10 (y 201) | §4: 8 px, then the rule |
+| icon | 10 x 10 of ink, `muted`, x 11-20 of the band: centred on x 16, a cell left of the rows' icon column (their pictures centred on x 24 of the band, from x 16) | §4 Heading: "in the icon column": **finding F11** |
+| name | `strong` (dark `f5ecc2`, light `121b1b`), its ink from x 33 of the band: x 25 of the row, cell 3 (a row's name stands at x 40 of the band, cell 4 of the row) | §4: as built, counted from the row's start; §3 and §4 name no common origin |
+| rule | its stop 9 px after the name's ink (on both of the help's headings), on the row's row 10 (y 201); its end stop 8 px before a value at the rule's end | §4: 8 px, then the rule: **finding F20** |
 
 Crop: `heading-*.png`. A heading on a text screen: `rule-text` above (its icon and name: cp6).
 
@@ -145,16 +149,18 @@ patched foot (light `122625`, dark unchanged). It reaches his PC with the next a
 
 | part | measured | spec |
 |---|---|---|
-| heading (`apps/books` 540,364 100 x 24) | its icon 11 x 12 in `accent_text` (dark `f47b58`, light `a84222`); its name `strong` from x 37; the `─` rule `edge2` on the row's row 12 | §7: the icon `muted` (O5: one accent, the cursor's row alone) — **finding F16** |
-| search line (`torrents/torrents-find` 40,92 50 x 24) | the chevron 5 x 10 in `muted`; `screen_caret` 2 x 20 in `accent`, 11 px after it; the ghost words `faint` | §7: the chevron in `accent_text` — **finding F15**; the caret as built |
+| heading (`apps/books` 540,364 100 x 24) | its icon 11 x 12 in `accent_text` (dark `f47b58`, light `a84222`); its name `strong`, its ink from x 571 (the antialiased "b"); the `─` rule `edge2` on the row's row 12 | §7: the icon `muted` (O5: one accent, the cursor's row alone) — **finding F16** |
+| search line, torrents (`torrents/torrents-find` 40,92 50 x 24) | the chevron 5 x 10 in `muted` (ink x 49-53); `screen_caret` 2 x 20 in `accent` (x 71-72): 17 px of air after the chevron; the ghost words `faint` | §7: the chevron in `accent_text` |
+| search line, Super+R (`apps/books` 552,404 40 x 24) | the chevron 5 x 10 in `accent_text` (`f47b58`; light `a84222`); the caret 2 x 20 (y 407-426), `accent`; the ghost words "none yet: ctrl+a adds some" | §7: as built — **finding F15**: the two search lines' chevrons differ (`accent_text` here, `muted` in torrents) |
 
-Crops: `heading-text-*.png`, `caret-*.png`.
+Crops: `heading-text-*.png`, `caret-*.png`, `search-books-*.png`. A text key's chord (two tiles) has no reference: the
+gallery's text screens write a chord as one tile (F18).
 
 ## The seal (F10)
 
-No seal is drawn on any of the gallery's 268 shots: a search for a 16 x 16 square of `accent` ink found only the
-terminal's cursor, the calendar's today (a seal of its own, §4 calendar), the critical notice's bar and neovim's
-cursor. kawa-panel draws a row's seal (`seal_mark`) only on panels outside the family, and none of those has an
+No seal is drawn on any of the gallery's 268 shots: a search for 16 x 16 squares holding 120 to 230 px of `accent`
+ink found only the terminal's cursor, the calendar's today (a seal of its own, §4 calendar), the critical notice's bar,
+fetch's colour squares and neovim's cursor. kawa-panel draws a row's seal (`seal_mark`) only on panels outside the family, and none of those has an
 on/off row today. cp6 settles whether §3/§4 keep it.
 
 ## Frame to content (F14)
@@ -173,8 +179,9 @@ on/off row today. cp6 settles whether §3/§4 keep it.
 | Super+R (books) | 38 | (empty) | 37 | 34 |
 
 §3 says pad 16 inside a panel and 20 from the rods' shade in the family: the launcher, quick settings (its icons sit
-20 into the band), the power menu and Super+U keep the family's 20-23; **the calendar's 10 and 11 above and below
-are under any of them (finding F14)**. Eight states fail the measurer outright: the browser's words 8 px from the
+20 into the band), the power menu and Super+U keep the family's 20-23; **every flyout hung under the bar has 10 to
+12 px above its ink** (the calendar, the timer, the calculator, record, quiet, downloads, the weather, sound,
+brightness, config), several 14 px at the left against 16 at the right (**finding F14**). Eight states fail the measurer outright: the browser's words 8 px from the
 window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 px apart (`learning/typing-board`,
 `typing-errors`, `typing-mid`, `menus/files-choose-down`, `menus/wallpaper`, `menus/wallpaper-down`): cp6, one by one.
 
@@ -187,16 +194,21 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F3 | design-system §3 ("window gap") and §12 put the windows' tops on y 38; §8 and the build on y 42 | cp2 (the text) |
 | F4 | §4 and §9 against §7 on a text screen's key | cp5 |
 | F5 | two keycap designs | cp5 |
-| F6 | the text screen's key broken a pixel at its glyphs' joins: all 184 text keys of the gallery (`tools/instances.py keycap`) | cp5 |
+| F6 | the text screen's key broken a pixel at its glyphs' joins: all 184 text keys of the gallery (`tools/instances.py keycap`). The cause: its ends `key-left`/`key-right` (art/icons.txt, U+FF001/2) are still 8 px wide (`adv=8`, the 8 x 20 cell before 17 Nov); the middles are 10 (`key_cells`, TERM_CELL) | cp5 |
 | F7 | four hairline inks on what floats | cp2 |
 | F8 | his desktop's dwl.colors is of 13 Nov | cp2 (apply after his pick) |
 | F10 | a switch's state has two specs, the 18 x 9 switch (built) and the 16 x 16 seal | cp6 |
-| F11 | §4 Heading's name at x 24 against the build's x 32 (the rows' column) | cp6 |
+| F11 | a heading's icon a cell left of the rows' icon column (§4: in it); §3 and §4 name no common x origin | cp6 |
 | F12 | §3's seal tile, 64 x 64 and 12 apart, against kawa-panel's `TILE, TILE_GAP = 72, 8` | cp6 |
 | F13 | foot drew the light mood's scroll indicator, search box and URL marks in the dark mood's inks | fixed, cp1 (src/foot/foot.patch) |
-| F14 | frame-to-content air: the calendar's 10/11 above and below; eight states failing the measurer | cp6 |
-| F15 | a text screen's search chevron `muted`, §7 `accent_text` | cp6 |
+| F14 | frame-to-content air: every flyout under the bar 10-12 px above, some 14 left / 16 right; eight states failing the measurer | cp6 |
+| F15 | the two search lines' chevrons: torrents `muted`, Super+R `accent_text` (§7) | cp6 |
 | F16 | Super+R's heading icon `accent_text`, §7 and O5 `muted` | cp6 |
 | F17 | a letter's tail (q, p, g, y) runs through a panel key's bottom line: 40 keys, the calculator's and Super+/'s (calculator `q`: x 943, y 668) | cp5 |
 | F18 | a chord on a text screen is one tile with its `+` and Super spelled ("ctrl+a", "super+z"); in a panel it is a tile a key, 2 px apart, Super the scroll | cp5 |
+| F19 | the calendar's ← and → keycaps: their labels 6 px from the top, 3 from the foot | cp5 |
+| F20 | a heading's name to its rule: 9 px, §4 says 8 | cp6 |
+| F21 | the shadow's column from the frame's third row, its corner pixel empty (§4: the second row) | cp2 |
+| F22 | the shadow's inks a step apart between dwl and mako | cp2 |
+| F23 | quick settings' pips end on x 1869, every other mark on x 1870 | cp6 |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |
