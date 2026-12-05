@@ -5,3 +5,4 @@ docs/projects/*/tests/*	docs/projects/captures/README.md	the learning projects' 
 docs/projects/captures/captures/*.py	docs/projects/captures/captures/cli.py	a package's modules, imported by name (from . import dupes)
 tests/content/fixtures/lessons/*.md	tests/content/test_learn.sh	the lessons test_learn.sh records by slug (loops …)
 tests/status/fixtures/randr/*.json	tests/status/test_display.sh	world NAME copies fixtures/randr/NAME.json
+docs/components/*.png	docs/components.md	the reference crops tools/components.py writes, named by their component (NAME-dark, NAME-light, NAME-4x)

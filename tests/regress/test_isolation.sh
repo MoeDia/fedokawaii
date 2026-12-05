@@ -27,6 +27,17 @@ sw=$(grep -E 'swaybg' "$REPO/tools/kit.sh")
 has "$sw" 'C_DESK' "tools/kit.sh paints swaybg with C_DESK"
 [[ $sw != *'$C_GROUND'* && $sw != *'C_GROUND'* ]] && _ok || _no "tools/kit.sh still paints C_GROUND under its scenes"
 
+case_ "his monitor is never the kit's: a ddcutil stand-in in the kit's ~/.local/bin, before /usr/bin, keeps its level in the kit (cp1, 5 Dec)"
+d=$(mktemp -d "$TMP/ddc.XXXXXX")
+K=$d h=$d/home
+eval "$(sed -n '/^mkdir -p "\$h\/.local\/bin"$/,/^chmod +x "\$h\/.local\/bin\/ddcutil"$/p' "$REPO/tools/kit.sh")"
+[[ -x $h/.local/bin/ddcutil ]] && _ok || _no "tools/kit.sh writes no ddcutil stand-in"
+has "$("$h/.local/bin/ddcutil" detect --terse)" "I2C bus:  /dev/i2c-90"
+"$h/.local/bin/ddcutil" --bus 90 --skip-ddc-checks setvcp 10 35 --noverify
+eq "$("$h/.local/bin/ddcutil" --bus 90 --skip-ddc-checks getvcp 10 --terse)" "VCP 10 C 35 100"
+rc 1 "$h/.local/bin/ddcutil" --bus 90 getvcp 60 --terse
+has "$(grep -E '^export XDG_DATA_HOME=.*PATH=' "$REPO/tools/kit.sh")" '$h/.local/bin:/usr/local/bin:/usr/bin' "the kit's ~/.local/bin is not before /usr/bin"
+
 case_ "a test leaves nothing behind: a whole test's folder gone at its end, its processes with it"
 d=$(mktemp -d "$TMP/left.XXXXXX")
 out=$(TMPDIR=$d bash -c '. "$1/tests/lib/harness.sh"; sandbox; (TMP=$TMP exec -a kawa-leftover sleep 60) & disown; case_ x; _ok; done_' _ "$REPO" 2>&1)

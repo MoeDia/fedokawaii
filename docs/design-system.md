@@ -7,6 +7,8 @@ built from the parts below and nothing else, every number it uses is written her
 of design is made here first, then in the code (`tests/static/test_design_doc.sh` reads the
 numbers back against the configs of every surface already rebuilt to it, §14).
 The sections keep their numbers (scripts cite them: §7 is "text screens" wherever it is named).
+Its parts list, measured off the build in both themes with a reference crop each, is `docs/components.md`
+(S220.1: `tools/components.py`); where the two disagree, that file names the finding and the row that settles it.
 
 ## 0. The world: two moods
 

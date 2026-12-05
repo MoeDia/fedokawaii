@@ -218,6 +218,21 @@ for f in "${fonts[@]}"; do
     || { echo "kit: --font $f: ${f%%=*} is still drawn with $(kit_fc fc-match -f '%{family}' "${f%%=*}")" >&2; exit 2; }
 done
 
+# (his monitor is never the kit's: a scene that moves the brightness ran the real ddcutil on its I2C bus, cp1,
+# 5 Dec. A stand-in answers as one monitor, its level kept in the kit; any other control is "not supported")
+mkdir -p "$h/.local/bin"
+cat >"$h/.local/bin/ddcutil" <<EOF
+#!/bin/bash
+v=$K/ddc.level
+case " \$* " in
+  *" detect "*) printf 'Display 1\n   I2C bus:  /dev/i2c-90\n' ;;
+  *" getvcp 10 "*) read -r l 2>/dev/null <"\$v"; echo "VCP 10 C \${l:-70} 100" ;;
+  *" setvcp 10 "*) a=(\$*); for i in "\${!a[@]}"; do [[ \${a[i]} == setvcp ]] && echo "\${a[i+2]}" >"\$v"; done ;;
+  *) exit 1 ;;
+esac
+EOF
+chmod +x "$h/.local/bin/ddcutil"
+
 # inside the headless dwl: the kit's environment, then each scene and its shot
 cat >"$K/inside.sh" <<EOF
 export HOME=$h XDG_CONFIG_HOME=$h/.config XDG_CACHE_HOME=$h/.cache XDG_STATE_HOME=$h/.local/state

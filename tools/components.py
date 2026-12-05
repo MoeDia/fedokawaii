@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""tools/components.py — the component inventory measured (S220.1, row cp1): every part that repeats, read off the
+gallery's shots (tools/sheets.sh's DIR: THEME/AREA/STATE.png at 1920 x 1080), both themes, by script.
+
+    python3 -B tools/components.py SHEETS [--out DIR] [--only NAME,…]   the numbers, one block a component
+    python3 -B tools/components.py SHEETS --crops DIR                  and each reference crop at 1:1
+                                                                       (DIR/NAME-THEME.png) and at 4x, the two
+                                                                       themes side by side (DIR/NAME-4x.png)
+
+Each component of REFS has one reference: an area/state shot and a box on it (the same box in both themes: the
+sheets lay every state where it lies in the other theme). What is measured there:
+  every ink in the box, with its count and the palette names it has in that theme (TOKENS: panel.conf,
+  dwl.colors, waybar.css, colors.sh of configs/…/themes/THEME; one value under two names is said so);
+  a frame's hairline (the ink of each side's middle), its corner pixels (drawn or left out), the fitting in its
+  corner (its size and inks: the 12 x 12 kanagu, the bar's stair) and its shadow (the rows under it, the column
+  right of it: their inks and extent);
+  a rule's run (row, x from and to, ink), a band's rows and ends, a keycap's tile (face, frame, lip, label).
+Exit 0 · 2 a shot or a component missing. It judges nothing: docs/components.md writes the spec, cp3 the
+instance finder that diffs every other instance against these."""
+import pathlib
+import re
+import sys
+from collections import Counter
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+THEMES = ROOT / "configs/home/.config/fedokawaii/themes"
+
+
+def tokens(theme):
+    """hex → the names it has in that theme's files (a name per file it comes from: 'gold' in panel.conf and
+    waybar.css may differ, and that is a finding)."""
+    d = THEMES / theme
+    names = {}
+
+    def add(h, n):
+        names.setdefault(h.lower()[:6], []).append(n)
+    for line in (d / "panel.conf").read_text().splitlines():
+        if m := re.fullmatch(r"(\w+)=([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?", line):
+            add(m[2], f"panel:{m[1]}")
+    for line in (d / "dwl.colors").read_text().splitlines():
+        if m := re.fullmatch(r"(\w+) ([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?", line):
+            add(m[2], f"dwl:{m[1]}")
+    for m in re.finditer(r"@define-color\s+([\w-]+)\s+#([0-9a-fA-F]{6})", (d / "waybar.css").read_text()):
+        add(m[2], f"bar:{m[1]}")
+    for m in re.finditer(r"^C_(\w+)=([0-9a-fA-F]{6})\b", (d / "colors.sh").read_text(), re.M):
+        add(m[2], f"sh:{m[1].lower()}")
+    return names
+
+
+def hexof(px):
+    return "%02x%02x%02x" % px[:3]
+
+
+def inks(im, box):
+    x, y, w, h = box
+    return Counter(hexof(im.getpixel((i, j))) for j in range(y, y + h) for i in range(x, x + w))
+
+
+def named(h, tok):
+    """the ink and its names, each once (panel:gold and bar:gold are one name here: tokens() keeps them apart)"""
+    n = list(dict.fromkeys(x.split(":", 1)[1] for x in tok.get(h, ())))
+    return f"{h} ({', '.join(n[:4])}{', …' if len(n) > 4 else ''})" if n else f"{h} (no name)"
+
+
+def run(im, y, x0, x1):
+    """the inks along a row from x0 to x1, as runs: [(ink, from, to)]"""
+    out = []
+    for x in range(x0, x1 + 1):
+        c = hexof(im.getpixel((x, y)))
+        if out and out[-1][0] == c:
+            out[-1][2] = x
+        else:
+            out.append([c, x, x])
+    return out
+
+
+def frame(im, box, tok):
+    """a frame whose hairline's outer edge is the box: hairline, corners, fittings, shadow"""
+    x, y, w, h = box
+    x1, y1 = x + w - 1, y + h - 1
+    ground = hexof(im.getpixel((x - 2, y - 2)))
+    hair = {s: hexof(im.getpixel(p)) for s, p in
+            (("top", (x + w // 2, y)), ("bottom", (x + w // 2, y1)), ("left", (x, y + h // 2)), ("right", (x1, y + h // 2)))}
+    lines = [f"ground outside: {named(ground, tok)}"]
+    lines += [f"hairline {s}: {named(c, tok)}" for s, c in hair.items()]
+    corners = {"tl": (x, y), "tr": (x1, y), "bl": (x, y1), "br": (x1, y1)}
+    lines.append("corner pixels: " + ", ".join(
+        f"{k} {'the hairline' if hexof(im.getpixel(p)) == hair['top'] else 'left out (' + hexof(im.getpixel(p)) + ')'}"
+        for k, p in corners.items()))
+    # the fitting in the top-left corner: what is neither the hairline, the ground nor the frame's inside,
+    # in the 12 x 12 from the corner (the kanagu's size; past it a bar's workspace box)
+    inside = Counter(hexof(im.getpixel((i, j))) for j in (y + 1, y1 - 1) for i in range(x + 16, x1 - 15)).most_common(1)[0][0]
+    fit = [(i, j) for j in range(y, y + 12) for i in range(x, x + 12)
+           if hexof(im.getpixel((i, j))) not in (hair["top"], ground, inside)]
+    if fit:
+        fx0, fy0 = min(i for i, _ in fit), min(j for _, j in fit)
+        fx1, fy1 = max(i for i, _ in fit), max(j for _, j in fit)
+        rows = [sum(1 for i, j in fit if j == r) for r in range(fy0, fy1 + 1)]
+        lines.append(f"fitting (top left): {fx1 - fx0 + 1} x {fy1 - fy0 + 1} from {fx0 - x},{fy0 - y} of the corner; "
+                     f"pixels a row {rows}; inks " + ", ".join(named(c, tok) for c, _ in
+                                                              Counter(hexof(im.getpixel(p)) for p in fit).most_common()))
+    else:
+        lines.append("fitting (top left): none")
+    lines.append(f"inside: {named(inside, tok)}")
+    # the shadow: the 3 rows under the bottom hairline, the 2 columns right of the right one
+    for k in (1, 2, 3):
+        r = [s for s in run(im, y1 + k, x - 2, x1 + 3) if s[0] != ground]
+        lines.append(f"row {k} under: " + ("; ".join(f"{named(c, tok)} x {a - x}..{b - x}" for c, a, b in r) or "the ground"))
+    for k in (1, 2):
+        col = Counter(hexof(im.getpixel((x1 + k, j))) for j in range(y + 2, y1)).most_common(2)
+        lines.append(f"column {k} right: " + ", ".join(f"{named(c, tok)} ×{n}" for c, n in col))
+    return lines
+
+
+def rule(im, box, tok):
+    """a separator: the inked rows in the box, each as its runs"""
+    x, y, w, h = box
+    ground = Counter(hexof(im.getpixel((i, y))) for i in range(x, x + w)).most_common(1)[0][0]
+    lines = [f"paper: {named(ground, tok)}"]
+    for j in range(y, y + h):
+        r = [s for s in run(im, j, x, x + w - 1) if s[0] != ground]
+        if r:
+            lines.append(f"row {j - y}: " + "; ".join(f"{named(c, tok)} x {a - x}..{b - x}" for c, a, b in r[:12])
+                         + (f"; … {len(r) - 12} runs more" if len(r) > 12 else ""))
+    return lines
+
+
+def parts(im, box, tok):
+    """a small part (a keycap, a band and its pointer, a field, a focus line): its paper, then every other ink with its
+    box inside the crop (x, y from the box's corner, w x h) and its count"""
+    x, y, w, h = box
+    c = inks(im, box)
+    paper = c.most_common(1)[0][0]
+    lines = [f"paper: {named(paper, tok)} ×{c[paper]}"]
+    # (the words' own edges, blended by the font's antialiasing: counted, not listed)
+    soft = [k for k in c if k != paper and k not in tok and c[k] < 20]
+    for ink, n in c.most_common():
+        if ink == paper or ink in soft:
+            continue
+        pts = [(i - x, j - y) for j in range(y, y + h) for i in range(x, x + w) if hexof(im.getpixel((i, j))) == ink]
+        ax, ay = min(i for i, _ in pts), min(j for _, j in pts)
+        bx, by = max(i for i, _ in pts), max(j for _, j in pts)
+        lines.append(f"{named(ink, tok)} ×{n}: {ax},{ay} {bx - ax + 1} x {by - ay + 1}")
+    if soft:
+        lines.append(f"and {len(soft)} blended inks of the words' edges ({sum(c[k] for k in soft)} px)")
+    return lines
+
+
+# NAME, AREA/STATE, BOX (x, y, w, h), MEASURE, what it is (design-system.md §)
+REFS = [
+    ("bar-frame", "desktop/desktop", (8, 8, 1904, 26), frame, "the bar's box: border, gold corner (§8)"),
+    ("window-frame-focus", "desktop/tiles-2", None, frame, "the focused window's frame (§4, §12)"),
+    ("window-frame", "desktop/tiles-2", None, frame, "an unfocused window's frame (§4, §12)"),
+    ("notice-frame", "notices/notice", (1502, 42, 410, 74), frame, "a notice's frame (mako, §4, §9)"),
+    ("keycap", "menus/help", (614, 223, 70, 21), parts, "the keycap, a chord (Super, enter) in a panel (§3, §4)"),
+    ("keycap-text", "apps/books", (543, 726, 76, 22), parts, "a key on a text screen (`screen_tile`, §7 Keys)"),
+    ("heading-rule", "menus/help", (670, 197, 120, 8), rule, "a panel heading's rule, the waku (§4 Heading)"),
+    ("heading-rule-end", "menus/help", (1290, 197, 40, 8), rule, "the waku's end at the content's edge (§4 Heading)"),
+    ("rule-text", "apps/books", (620, 370, 380, 12), rule, "a heading's rule on a text screen (§7 Heading)"),
+    ("field", "menus/help", (580, 141, 400, 26), parts, "the field: inset, find sign, cursor, rule (§4 Field)"),
+    ("band", "launcher/launcher-down", (850, 505, 240, 26), parts, "the cursor's band and its pointer (§3, §4 Cursor)"),
+    ("focus-line", "apps/books", (552, 403, 40, 22), parts, "the cursor's row on a text screen: pointer and 2 px edge (§5, §7)"),
+]
+
+
+def find_windows(im, tok):
+    """the tiled windows on a desktop shot: the boxes whose top hairline is on y 42, by the dwl inks"""
+    focus = [h for h, n in tok.items() if "dwl:focus" in n]
+    border = [h for h, n in tok.items() if "dwl:border" in n]
+    out = {}
+    y = 42
+    for name, ink in (("window-frame-focus", focus), ("window-frame", border)):
+        xs = [x for x in range(im.width) if hexof(im.getpixel((x, y))) in ink]
+        if not xs:
+            continue
+        x0, x1 = min(xs) - 1, max(xs) + 1          # (the corner pixel left out, the fitting over the ends)
+        while x0 > 0 and hexof(im.getpixel((x0 - 1, y + 20))) in ink:
+            x0 -= 1
+        x0 = min(x for x in range(x0 - 14, x0 + 1) if hexof(im.getpixel((x, y + 20))) in ink)
+        x1 = max(x for x in range(x1, min(x1 + 14, im.width)) if hexof(im.getpixel((x, y + 20))) in ink)
+        ys = [j for j in range(y, im.height) if hexof(im.getpixel((x0 + 20, j))) in ink]
+        out[name] = (x0, y, x1 - x0 + 1, max(ys) + 1 - y)
+    return out
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0 if argv else 2
+    sheets = pathlib.Path(argv[0])
+    crops = None
+    only = None
+    a = argv[1:]
+    while a:
+        if a[0] == "--crops":
+            crops, a = pathlib.Path(a[1]), a[2:]
+        elif a[0] == "--only":
+            only, a = set(a[1].split(",")), a[2:]
+        else:
+            print(f"components: what is {a[0]}?", file=sys.stderr)
+            return 2
+    if crops:
+        crops.mkdir(parents=True, exist_ok=True)
+    bad = 0
+    for name, state, box, measure, what in REFS:
+        if only and name not in only:
+            continue
+        print(f"## {name} — {what}; {state}")
+        pics = {}
+        for theme in ("dark", "light"):
+            p = sheets / theme / f"{state}.png"
+            if not p.exists():
+                print(f"  {theme}: no shot {p}")
+                bad = 1
+                continue
+            im = Image.open(p).convert("RGB")
+            tok = tokens(theme)
+            b = box or find_windows(im, tok).get(name)
+            if not b:
+                print(f"  {theme}: not found")
+                bad = 1
+                continue
+            print(f"  {theme}: box {b[0]},{b[1]} {b[2]} x {b[3]}")
+            for line in measure(im, b, tok):
+                print(f"    {line}")
+            pics[theme] = (im, b)
+        if crops and len(pics) == 2:
+            sheet(name, pics, crops)
+    return 2 if bad else 0
+
+
+def sheet(name, pics, out):
+    """the reference crops: a corner's 40 x 40 (a frame) or the whole box at 1:1, and both themes at 4x"""
+    tiles = []
+    for theme, (im, (x, y, w, h)) in pics.items():
+        c = im.crop((x - 4, y - 4, x + min(w, 36) + 4, y + min(h, 36) + 4))
+        c.save(out / f"{name}-{theme}.png")
+        tiles.append(c.resize((c.width * 4, c.height * 4), Image.NEAREST))
+    s = Image.new("RGB", (sum(t.width for t in tiles) + 16 * (len(tiles) + 1), max(t.height for t in tiles) + 32), (128, 128, 128))
+    x = 16
+    for t in tiles:
+        s.paste(t, (x, 16))
+        x += t.width + 16
+    s.save(out / f"{name}-4x.png")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
