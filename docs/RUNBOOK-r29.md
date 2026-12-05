@@ -69,3 +69,14 @@ Only the owner can renew it: `claude`, then `/login`, on the PC. pulse.md's firs
 within a minute of it. A login that lasts a year for unattended runs is `claude setup-token`
 (<https://code.claude.com/docs/en/authentication.md#generate-a-long-lived-token>): it asks for his browser, so it was not
 done for him.
+
+## Why nothing reached GitHub from Wed 25 Nov 04:25 to Sat 05 Dec 11:13
+- 25 Nov 04:25:12 the PC lost power: `journalctl -b -1` ends mid-build with no shutdown; the next boot is Fri 04 Dec 21:11.
+  The cut came 7 s after a pulse push and left three empty loose objects in `~/.local/share/r29/pulse/.git` (the branch
+  pointed at one), so every pulse commit after the boot failed ("loose object … is corrupt").
+- After the boot GitHub refused the gh token in `~/.config/gh/hosts.yml` (`gh auth status`: "The token … is invalid";
+  `git ls-remote origin`: "Invalid username or token"), so `main` could not push either and no steer could be fetched.
+- Fixed 05 Dec: the empty objects removed, the pulse branch set back to its last whole commit (04:20) and merged with
+  GitHub's pulse (04:25) after a fetch, nothing lost; r29-pulse no longer falls back to a force push, it fetches and
+  merges GitHub's pulse first; the owner signed gh in again (device code, `gh auth login -h github.com -p https -w`);
+  `main` went out as a fast-forward, 30c98801..ec234d25 (68 commits). Checked: `gh auth status` ✓, `git fsck` clean.
