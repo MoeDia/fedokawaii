@@ -2734,3 +2734,29 @@ Owner, Sat 5 Dec 11:22, on the ultrareview: "run it after you're fully done with
    
    Fix what it finds, with the usual tests; re-run the security scan of S218.2 on the result. Then the push to MoeDia/FK1.0 and the release.
 2. **Licence: MIT**, his name as the copyright holder, in LICENSE and named in the README.
+
+## S220
+Owner, Sat 5 Dec 11:26: "put extra more work and emphasis on fully proving and fixing any design inconsistency, fully and properly. Nothing passes without a thorough look and a solid screenshot. Everything needs to be fully coherent. I noticed the window borders and the top bar borders look different from each other. Don't miss even the smallest things, like line separators everywhere in all menus and windows, and the game-like design that highlights which keyboard button to press. Be super precise, take your time, never pass anything without solid proof."
+
+Design proof now comes before every other row except the stability run already going.
+
+1. **One component inventory**, `docs/components.md`. Every element that repeats gets one spec: size, colour token, line width, padding and corners, with one reference crop. At least:
+   - the window border and the bar's border, which he saw differ;
+   - the gold corners;
+   - every line separator: in menus, windows, panels, notes, lessons and dialogs;
+   - the keycap, his "game-like key": size, padding, face, fill, edge, and its states at rest and pressed;
+   - the selected band and its pointer;
+   - switches, pips, the search field and its cursor;
+   - headings, the notice box, scroll indicators, the focus line, the text cursor;
+   - the spacing from frame to content.
+2. **The window border and the bar's border become one thing.** Same width, colours per state, gold corner size and position, measured in pixels on the live desktop and in the kit, in both themes. Fix whichever differs from design-system, with a test that compares the two, so they cannot drift again.
+3. **Every instance is checked against its spec, by script and by eye.**
+   - A tool finds each instance on the gallery shots (every surface and state, both themes, 1:1). It crops each one, puts all crops of one component side by side at 4x on one sheet, and diffs each against the reference.
+   - Any difference of a single pixel, colour value or spacing step is a finding.
+   - Every separator in every menu and window is on that sheet. Every keycap on every screen (help sheet, lessons, typing, chess, menus, notices) is on that sheet.
+4. **The judge is not the fixer.** An Opus reviewer that did not make the fix looks at each sheet and each full surface at 1:1, and writes pass with the sheet's path, or each finding.
+   - A row closes only with its after-shot in both themes and the reviewer's pass.
+   - No pass from code, from a test alone, or from one theme.
+   - Fable takes the final whole-system design review (S200), with every sheet.
+5. **Showing the owner's eyes.** Put each component sheet on the pulse branch (img/components/*.png) when it passes, and write "COMPONENTS: <name> passed" in pulse.md. Claude in his chat will look at them too and steer any miss.
+6. Take the time this needs. The week cap (S213) still holds. Quality before the date.
