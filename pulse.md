@@ -1,7 +1,9 @@
+**GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
+
 lane A is idle: no row of the plan is left for it | lane C is idle: no row of the plan is left for it | the PC started anew at Fri 04 Dec 21:13, the round came back by itself | GitHub not reached since Wed 25 Nov 04:25 (the commits are here) | week 62 % until Tue 08 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Sat 05 Dec 11:12, its last action: Sat 05 Dec 11:01 lane C sitting ended its turn, next one started
 
 ROWS LEFT (Sat 05 Dec 11:13): 1 plan rows open: lane C 1 (k5). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 590 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 15k / 73k / 2.9M, since the start 3.8M / 11.6M / 1147.2M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 2.8M / 24.5M / 508.5M
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 17k / 74k / 3.1M, since the start 3.8M / 11.6M / 1147.4M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 2.8M / 24.5M / 508.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -579,6 +581,7 @@ Plan: 197 done, 1 running, 28 wait
 ## Last commits
 
 ```
+22b0dd950 Sat 11:13 r29: why nothing reached GitHub from 25 Nov 04:25: power cut (empty pulse objects) and a refused gh login; both fixed, pulse merges instead of forcing
 ec234d250 Sat 03:22 r29 C: k6: headless RAM and frame times measured; boot time waits for him
 e80897ce7 Sat 03:16 r29 C: n02 wait, o42d read (kit pointer), k6 now
 e71ec70ee Sat 03:10 r29 A: pg1: no blank line before a prompt (S155 design): __kawa_gap always empty, fresh flag out, tests (tiles, shell) re-pointed; kit shots not yet
@@ -593,7 +596,6 @@ d4f5d7f18 Sat 02:42 r29 C: n02: S11.1a and S11.1b proofs (the plan's model colum
 a707746bf Sat 02:40 r29 A: st01: 200 lock cycles 0 problems read, row note
 f0ca6177b Sat 02:38 r29 C: O124/O117.1: the three round-28 notes out of the tree (git history keeps them; copies in ~/.local/share/r28/notes)
 7408ee3c4 Sat 02:36 r29 C: su2/O125: fedokawaii restore case (runs kawa-backup times as you, never sudo; none on the drive said); seen red with the call changed (368/30), green 398/0. Held count and PANE=50: no successor, the status screen no longer has a pane (su2 row)
-8c9289b3d Sat 02:32 r29 A: st01: note, clock jump read (no faketime), lock 200 still running
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
