@@ -162,6 +162,14 @@ REFS = [
     ("field", "menus/help", (580, 141, 400, 26), parts, "the field: inset, find sign, cursor, rule (§4 Field)"),
     ("band", "launcher/launcher-down", (850, 505, 240, 26), parts, "the cursor's band and its pointer (§3, §4 Cursor)"),
     ("focus-line", "apps/books", (552, 403, 40, 22), parts, "the cursor's row on a text screen: pointer and 2 px edge (§5, §7)"),
+    ("pips", "quick/quick", (1810, 72, 64, 16), parts, "a level's 12 pips, 5 lit (§3 the family)"),
+    ("switch-on", "quick/quick", (1850, 153, 24, 14), parts, "a switch, on: bluetooth (§3 the family)"),
+    ("switch-off", "quick/quick", (1850, 178, 24, 14), parts, "a switch, off: night light (§3 the family)"),
+    ("heading", "menus/help", (584, 190, 100, 22), parts, "a panel's heading: its icon, its name, the rule's start (§4 Heading)"),
+    ("text-cursor", "desktop/terminal-cursor", (221, 50, 30, 30), parts, "the terminal's cursor, lit (foot.ini [cursor])"),
+    ("caret", "torrents/torrents-find", (40, 92, 50, 24), parts, "a text screen's search line: its chevron and `screen_caret` (§7)"),
+    ("heading-text", "apps/books", (540, 364, 100, 24), parts, "a heading on a text screen: its icon and name (§7 Heading)"),
+    ("scroll-indicator", "desktop/terminal-scrolled", (1890, 690, 24, 50), parts, "foot's scrollback indicator by a window's right hairline"),
 ]
 
 

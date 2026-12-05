@@ -6,6 +6,12 @@ src/foot/foot.patch — the desktop's foot (setup.sh: build_foot), against FOOT_
                           anything else is ignored, as any terminal ignores an escape it lacks.
 Neovim sends it (configs/home/.config/nvim/lua/plugins/colorscheme.lua).
 
+And one fix (cp1, 5 Dec 2026): the light theme's own colours for what foot draws over the text — the
+scrollback indicator, the search box, the URL marks and their jump labels, the alpha mode. Foot 1.28.0's
+render.c read them from [colors-dark] whichever theme was active (upstream master 9666f1ae, 4 Dec 2026,
+codeberg.org/dnkl/foot, still does), so the light mood drew them in the dark mood's inks; now from the
+active theme (term_theme_get, as terminal.c does).
+
 diff --git a/osc.c b/osc.c
 index 05281d0e..e92f6041 100644
 --- a/osc.c
@@ -29,6 +35,93 @@ index 05281d0e..e92f6041 100644
      case 777: {
          /*
           * OSC 777 is an URxvt generic escape used to send commands to
+diff --git a/render.c b/render.c
+index 2bc44146..a9069281 100644
+--- a/render.c
++++ b/render.c
+@@ -784,7 +784,7 @@ render_cell(struct terminal *term, pixman_image_t *pix,
+         }
+ 
+         else if (!term->window->is_fullscreen && term->colors.alpha != 0xffff) {
+-            switch (term->conf->colors_dark.alpha_mode) {
++            switch (term_theme_get(term)->alpha_mode) {
+             case ALPHA_MODE_DEFAULT: {
+                 if (cell->attrs.bg_src == COLOR_DEFAULT) {
+                     alpha = term->colors.alpha;
+@@ -1183,8 +1183,8 @@ render_cell(struct terminal *term, pixman_image_t *pix,
+ 
+     if (unlikely(cell->attrs.url && term->conf->url.style != UNDERLINE_NONE)) {
+         pixman_color_t url_color = color_hex_to_pixman(
+-            term->conf->colors_dark.use_custom.url
+-            ? term->conf->colors_dark.url
++            term_theme_get(term)->use_custom.url
++            ? term_theme_get(term)->url
+             : term->colors.table[3],
+             gamma_correct);
+ 
+@@ -3128,9 +3128,9 @@ render_scrollback_position(struct terminal *term)
+ 
+     uint32_t fg = term->colors.table[0];
+     uint32_t bg = term->colors.table[8 + 4];
+-    if (term->conf->colors_dark.use_custom.scrollback_indicator) {
+-        fg = term->conf->colors_dark.scrollback_indicator.fg;
+-        bg = term->conf->colors_dark.scrollback_indicator.bg;
++    if (term_theme_get(term)->use_custom.scrollback_indicator) {
++        fg = term_theme_get(term)->scrollback_indicator.fg;
++        bg = term_theme_get(term)->scrollback_indicator.bg;
+     }
+ 
+     render_osd(
+@@ -3807,18 +3807,18 @@ render_search_box(struct terminal *term)
+ 
+     const bool is_match = term->search.match_len == text_len;
+     const bool custom_colors = is_match
+-        ? term->conf->colors_dark.use_custom.search_box_match
+-        : term->conf->colors_dark.use_custom.search_box_no_match;
++        ? term_theme_get(term)->use_custom.search_box_match
++        : term_theme_get(term)->use_custom.search_box_no_match;
+ 
+     /* Background - yellow on empty/match, red on mismatch (default) */
+     const bool gamma_correct = wayl_do_linear_blending(term->wl, term->conf);
+     const pixman_color_t color = color_hex_to_pixman(
+         is_match
+         ? (custom_colors
+-           ? term->conf->colors_dark.search_box.match.bg
++           ? term_theme_get(term)->search_box.match.bg
+            : term->colors.table[3])
+         : (custom_colors
+-           ? term->conf->colors_dark.search_box.no_match.bg
++           ? term_theme_get(term)->search_box.no_match.bg
+            : term->colors.table[1]),
+         gamma_correct);
+ 
+@@ -3840,8 +3840,8 @@ render_search_box(struct terminal *term)
+     pixman_color_t fg = color_hex_to_pixman(
+         custom_colors
+         ? (is_match
+-           ? term->conf->colors_dark.search_box.match.fg
+-           : term->conf->colors_dark.search_box.no_match.fg)
++           ? term_theme_get(term)->search_box.match.fg
++           : term_theme_get(term)->search_box.no_match.fg)
+         : term->colors.table[0],
+         gamma_correct);
+ 
+@@ -4262,11 +4262,11 @@ render_urls(struct terminal *term)
+     struct buffer *bufs[render_count];
+     shm_get_many(chain, render_count, widths, heights, bufs);
+ 
+-    uint32_t fg = term->conf->colors_dark.use_custom.jump_label
+-        ? term->conf->colors_dark.jump_label.fg
++    uint32_t fg = term_theme_get(term)->use_custom.jump_label
++        ? term_theme_get(term)->jump_label.fg
+         : term->colors.table[0];
+-    uint32_t bg = term->conf->colors_dark.use_custom.jump_label
+-        ? term->conf->colors_dark.jump_label.bg
++    uint32_t bg = term_theme_get(term)->use_custom.jump_label
++        ? term_theme_get(term)->jump_label.bg
+         : term->colors.table[3];
+ 
+     for (size_t i = 0; i < render_count; i++) {
 diff --git a/terminal.c b/terminal.c
 index beee1f9f..19db86a5 100644
 --- a/terminal.c

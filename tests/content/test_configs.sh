@@ -404,4 +404,12 @@ if command -v nvim >/dev/null; then
   has "$out" "switch: E]11;[100]#e8e3c2EB"
   has "$out" "leave: E]11;[96]#e8e3c2EB E]7700;0EB"
 fi
+
+case_ "foot's overlays in the active theme's inks (cp1, F13): the patch reads the scroll indicator, search box, URL marks and jump labels from term_theme_get, as foot 1.28.0 read [colors-dark] whichever theme was on"
+fp=$REPO/src/foot/foot.patch
+for k in scrollback_indicator search_box url jump_label; do
+  grep -qE "^\+.*term_theme_get\(term\)->(use_custom\.)?$k" "$fp" && _ok || _no "foot.patch: $k still read from colors_dark"
+done
+lacks "$(grep -E '^\+' "$fp" | grep -v '^+++')" "colors_dark" "foot.patch adds a read of colors_dark"
+has "$(sed -n '/^\[colors-light\]/,/^\[/p' "$REPO/configs/home/.config/foot/foot.ini")" "scrollback-indicator=e8e3c2 122625"
 done_

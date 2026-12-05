@@ -145,6 +145,9 @@ ROWS=(
   "system:system-up|chord logo u; nap 2.5; key Down Down Up|key Escape|0.6"
   "menus:calendar-prev|setsid -f kawa-calendar; nap 1.5; key Left Left Up|key Escape|0.6"
   "desktop:workspace-2-fetch|chord logo 2; nap 1.2; chord logo Return; nap 1.5; text 'fetch'; key Return|chord logo q; nap 0.8; chord logo 1|3"
+  # (cp1: the terminal's cursor blinks, so its shot follows a key at once, lit; foot's scroll indicator shows scrolled back)
+  "desktop:terminal-cursor|chord logo Return; nap 1.5; text 'ls'|chord logo q|0.15"
+  "desktop:terminal-scrolled|chord logo Return; nap 1.5; text 'seq 1 200'; key Return; nap 1; chord shift Prior|chord logo q|0.6"
   "learning:typing-errors|setsid -f kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing; nap 3; key Return; nap 1; text 'xxxxxxxxxxxxxxxxxxxx'|chord logo q|1"
   "learning:typing-board|setsid -f kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing; nap 3; key Return; nap 1; chord ctrl b|chord ctrl b; chord logo q|1"
   "lock:saver|saver|:|3"

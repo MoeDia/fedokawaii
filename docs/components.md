@@ -11,7 +11,8 @@ docs/components` reads each part below off its reference shot and writes its cro
 4x. Inks are named from the theme files (`panel.conf`, `dwl.colors`, `waybar.css`, `colors.sh`; "no name" = an ink
 in no file: a blend, a shadow, a terminal's see-through ground). Tested: `tests/static/test_components.sh`.
 Measured on Sat 05 Dec 2026 17:33-17:41 from the tree at 22b0dd95 (the gallery: 134 states x 2 themes, none
-missing), and on his live desktop (light, 17:33, `grim`; corners only).
+missing; two states added at 17:48, `terminal-cursor` and `terminal-scrolled`, shot with today's patched foot), and on
+his live desktop (light, 17:33, `grim`; corners only).
 
 The instance finder that checks every other instance against these crops is row cp3; the border made one thing, cp2.
 
@@ -102,13 +103,80 @@ Crops: `band-*.png`, `focus-line-*.png`.
 | cursor | 7 x 11 block, `accent` (`eb5324` / `a84222`), still, from x 40 of the inset | as built |
 | rule | 1 px `accent_lo` under it | as built |
 
-## Not measured yet (the rest of S220.1; row cp6 has a sheet for each)
+## Levels and switches (quick settings, `quick/quick`)
 
-Switches (an 18 x 9 outline, its 5 x 5 knob: §3), pips (3 x 9, 5 apart), the seal (16 x 16), headings in panels (icon
-12 px `muted`, name `strong` from x 24, §4) and on text screens, the notice box's words and air, scroll indicators
-(no spec in design-system.md: cp6 finds what draws them and writes one), the terminal's text cursor (foot) and
-`screen_caret`, and the spacing from frame to content (`tools/measure-shots.py --sheets` gives every surface's air;
-§3 says pad 16).
+| part | measured | spec |
+|---|---|---|
+| pips | 12: 3 x 9 each, 5 apart (2 px of air); lit `text` (dark `e7cfa1`, light `122625`); an empty one a dot on the pips' middle row, `faint` (`907e5d` / `757e6f`) | §3: as built |
+| switch, on | an 18 x 9 outline, its 5 x 5 knob filled at the right, `text` | §3: as built |
+| switch, off | the outline and a hollow 5 x 5 knob at the left, `faint` | §3: as built |
+| rows | the two switches 24 px apart (y 156, 180) | §3: as built |
+
+Crops: `pips-*.png`, `switch-on-*.png`, `switch-off-*.png`. **Finding F10: two parts for one state.** §3's table and
+§4 Seal give a switch's state a 16 x 16 hanko; the family's menus draw the switch above (kawa-panel: `SWITCH_W`), other
+panels the seal (`SEAL_W`, `seal_mark`); none of the gallery's shots looked at so far shows a seal. cp6 sweeps every
+shot for one, and §3/§4 keep one of the two.
+
+## Headings
+
+| part | measured (`menus/help` 584,190 100 x 22: x from the band's left edge, 8 px in from the hairline) | spec |
+|---|---|---|
+| icon | 10 x 10 of ink, `muted`, x 11-20: centred on the icon column (x 8-23) | §4 Heading: as built |
+| name | `strong` (dark `f5ecc2`, light `121b1b`), its ink from x 33 | §4 Heading says cell 3, x 24; §4 Row puts a row's name at x 32: **finding F11**, the build has the heading's name in the rows' column |
+| rule | its stop 9 px after the name's ink, on the row's row 10 (y 201) | §4: 8 px, then the rule |
+
+Crop: `heading-*.png`. A heading on a text screen: `rule-text` above (its icon and name: cp6).
+
+## The terminal: its cursor and its scroll indicator
+
+| part | measured | spec |
+|---|---|---|
+| text cursor | foot's block, one cell: 10 x 20, `accent` (dark `eb5324`, light `a84222`), the letter under it in `ground`; blinking (`blink=yes`), so its reference (`desktop/terminal-cursor`, 221,50 30 x 30) is shot 0.15 s after a key, lit | foot.ini `[cursor]`; design-system.md names it nowhere: cp6 writes it into §7 |
+| scroll indicator | foot's scrollback indicator (`indicator-position=relative`, no text; checked in `man 5 foot.ini`, foot 1.28.0): a 6 x 26 bar in `text` (dark `e7cfa1`, light `122625`), 3 px of paper from the window's right hairline, at the scroll's place (`desktop/terminal-scrolled`: 200 lines, Shift+PageUp) | foot.ini `scrollback-indicator`; design-system.md has no word: cp6 writes it into §7 |
+
+Crops: `text-cursor-*.png`, `scroll-indicator-*.png` (the light one from the foot of `src/foot/foot.patch`'s fix, F13).
+**Finding F13, fixed here: foot drew the light mood's overlays in the dark mood's inks.** Foot 1.28.0's render.c reads
+the scrollback indicator, the search box, the URL marks, their jump labels and the alpha mode from `[colors-dark]`
+whichever theme is active (upstream master 9666f1ae, 4 Dec 2026, still does): the light indicator was `e7cfa1` on
+`e8e3c2`, all but invisible. `src/foot/foot.patch` now reads them from the active theme; verified in the kit with the
+patched foot (light `122625`, dark unchanged). It reaches his PC with the next apply (setup builds foot).
+
+## Text screens: the heading and the search line
+
+| part | measured | spec |
+|---|---|---|
+| heading (`apps/books` 540,364 100 x 24) | its icon 11 x 12 in `accent_text` (dark `f47b58`, light `a84222`); its name `strong` from x 37; the `─` rule `edge2` on the row's row 12 | §7: the icon `muted` (O5: one accent, the cursor's row alone) — **finding F16** |
+| search line (`torrents/torrents-find` 40,92 50 x 24) | the chevron 5 x 10 in `muted`; `screen_caret` 2 x 20 in `accent`, 11 px after it; the ghost words `faint` | §7: the chevron in `accent_text` — **finding F15**; the caret as built |
+
+Crops: `heading-text-*.png`, `caret-*.png`.
+
+## The seal (F10)
+
+No seal is drawn on any of the gallery's 268 shots: a search for a 16 x 16 square of `accent` ink found only the
+terminal's cursor, the calendar's today (a seal of its own, §4 calendar), the critical notice's bar and neovim's
+cursor. kawa-panel draws a row's seal (`seal_mark`) only on panels outside the family, and none of those has an
+on/off row today. cp6 settles whether §3/§4 keep it.
+
+## Frame to content (F14)
+
+`tools/measure-shots.py --sheets` on the same gallery: the air between a surface's frame and its ink, px.
+
+| surface | left | right | top | bottom |
+|---|---|---|---|---|
+| the launcher | 20 | 20 | 22 | 20 |
+| quick settings | 40 | 40 | 23 | 23 |
+| the power menu | 26 | (words) | 23 | 23 |
+| Super+U | 26 | (words) | 23 | 20 |
+| the calendar | 16 | 16 | 10 | 11 |
+| Super+/ | 8 (the field) | 8 | 11 | 19 |
+| a notice | 19 | (words) | 21 | 20 |
+| Super+R (books) | 38 | (empty) | 37 | 34 |
+
+§3 says pad 16 inside a panel and 20 from the rods' shade in the family: the launcher, quick settings (its icons sit
+20 into the band), the power menu and Super+U keep the family's 20-23; **the calendar's 10 and 11 above and below
+are under any of them (finding F14)**. Eight states fail the measurer outright: the browser's words 8 px from the
+window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 px apart (`learning/typing-board`,
+`typing-errors`, `typing-mid`, `menus/files-choose-down`, `menus/wallpaper`, `menus/wallpaper-down`): cp6, one by one.
 
 ## Findings, by row
 
@@ -122,4 +190,11 @@ Switches (an 18 x 9 outline, its 5 x 5 knob: §3), pips (3 x 9, 5 apart), the se
 | F6 | the text screen's key broken a pixel at its glyphs' joins | cp5 |
 | F7 | four hairline inks on what floats | cp2 |
 | F8 | his desktop's dwl.colors is of 13 Nov | cp2 (apply after his pick) |
+| F10 | a switch's state has two specs, the 18 x 9 switch (built) and the 16 x 16 seal | cp6 |
+| F11 | §4 Heading's name at x 24 against the build's x 32 (the rows' column) | cp6 |
+| F12 | §3's seal tile, 64 x 64 and 12 apart, against kawa-panel's `TILE, TILE_GAP = 72, 8` | cp6 |
+| F13 | foot drew the light mood's scroll indicator, search box and URL marks in the dark mood's inks | fixed, cp1 (src/foot/foot.patch) |
+| F14 | frame-to-content air: the calendar's 10/11 above and below; eight states failing the measurer | cp6 |
+| F15 | a text screen's search chevron `muted`, §7 `accent_text` | cp6 |
+| F16 | Super+R's heading icon `accent_text`, §7 and O5 `muted` | cp6 |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |
