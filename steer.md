@@ -2760,3 +2760,11 @@ Design proof now comes before every other row except the stability run already g
    - Fable takes the final whole-system design review (S200), with every sheet.
 5. **Showing the owner's eyes.** Put each component sheet on the pulse branch (img/components/*.png) when it passes, and write "COMPONENTS: <name> passed" in pulse.md. Claude in his chat will look at them too and steer any miss.
 6. Take the time this needs. The week cap (S213) still holds. Quality before the date.
+
+## S221
+Owner, Sun 6 Dec 11:14, on the bar and window borders (cp2, img/components/border-sheet.png): "go with A".
+
+1. **A everywhere a frame is fixed:** the bar and every window get the stair corners of his approved picture. Square corners, no shadow, the same line width and the same colours for each state.
+2. **The brass kanagu and the shadow stay only on what floats over them:** notices and menus, as drawn in A.
+3. Build it to the pixel in both themes, with a test that compares the bar's frame with a window's, so they cannot drift (S220.2). Update docs/components.md and design-system with the decision and its date. Then re-shoot the border sheet and every surface that shows a frame, and have them judged by a reviewer who did not do the build.
+4. The pace gate and the 85 % cap stand. This is the first job when the next sitting starts.
