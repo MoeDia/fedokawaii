@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 2 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 00:55, its last action: Tue 08 Dec 00:40 lane C sitting ended its turn, next one started
+week 2 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 00:59, its last action: Tue 08 Dec 00:40 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Tue 08 Dec 00:55): 27 plan rows open: lane A 15 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp1p av1 cp7); lane C 12 (A9 fk4 n02 n03 rp1 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 5 (0.8/h); at that pace the plan is finished Wed 09 Dec 09:00. Nitpicks (S207.1: nothing ships while one is open): 606 open, 14 settled in the last hour, 2.3/h over 6 h: finished Fri 18 Dec 20:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 111k / 306k / 36.4M, since the start 4.1M / 12.4M / 1240.1M; sonnet-5-5: 6 h 48k / 310k / 8.4M, since the start 2.9M / 24.8M / 518.0M
+ROWS LEFT (Tue 08 Dec 01:00): 27 plan rows open: lane A 15 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp1p av1 cp7); lane C 12 (A9 fk4 n02 n03 rp1 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 5 (0.8/h); at that pace the plan is finished Wed 09 Dec 09:00. Nitpicks (S207.1: nothing ships while one is open): 606 open, 14 settled in the last hour, 2.3/h over 6 h: finished Fri 18 Dec 20:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 121k / 325k / 38.4M, since the start 4.1M / 12.4M / 1242.1M; sonnet-5-5: 6 h 48k / 310k / 8.5M, since the start 2.9M / 24.8M / 518.0M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -361,7 +361,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 00:55 Dubai
+# Round 29 pulse, Tue 08 Dec 01:00 Dubai
 
 Plan: 204 done, 2 now, 25 todo, 19 wait
 
@@ -601,6 +601,7 @@ Plan: 204 done, 2 now, 25 todo, 19 wait
 ## Last commits
 
 ```
+166d16c6c Tue 00:57 r29 C: li1: LICENSE (MIT, Mohamed Eldoush), README names it, PROJECT_TOP has LICENSE, test_licence 11/0; np3 triaged (update, iso, performance, tests, docs: none closes from code); fk4 probe passed
 acd33de7d Tue 00:54 r29 A: cp1p (O151.2): S220.1's 'at rest and pressed' in components.md: tools/vpointer.c hold X Y S (a button held), shot in the kit both themes: a panel key held turns its label and words strong (face, frame unchanged, no travel); a row held gets the band and pointer, icon and name strong, its action at the press; every other component: pressed none, with where it was looked for; the seal's armed state (accent_hi) from code only (no systemctl stand-in in a kit); F24 the typing key-cap never goes down (art.Keyboard.down never filled) to cp5; F21 F22 to cp6; crops pressed-key-*, pressed-row-*; test_components 28/0, test_design_doc 73/0
 47409d342 Tue 00:48 r29 A: tk1 (O151.1): the typing lesson's key-cap, the third design: learning:typing-hint in the gallery (2 s after the last key, both themes), components.md's keycap table gets its column (2 px edge frame, key paper, edge2 lip of 2 rows, label text, 38 high, drawn 2x2) and F5 becomes three designs, crops keycap-typing-*; tools/instances.py keycap finds it (inks within 2: the glass; a drawn corner stays one key): test_instances 13/0, on the gallery 6 typing caps to spec; test_tools 29/0, test_isolation 18/0, test_components 28/0; cp2 wait (live shots after r02), cp1p now
 ceac9b210 Tue 00:39 r29 A: cp2: design-system §4 'Where it opens': the upper rod on y 42, its end caps from y 41 (the reviewer's measurement, re-check 2); the reviewer's PASS (re-check 3): ~/.local/share/r29/cp2/review.md; test_design_doc 73/0
@@ -615,7 +616,6 @@ ac1b03946 Tue 00:11 r29 C: np1: the register gets S210 to S221 (30 rows): S215.1
 9c02e7d24 Tue 00:06 r29 C: plan: A9 to todo (lane C, O159.6); k5 waits on the third soak (r29-soak4, out /var/tmp/kawa-soak-1208), np1 now
 48defdc0d Tue 00:04 r29 A: cp2 now (S221: he picked A, Sun 6 Dec 11:14; O165.1), cp3 back to todo; new rows tk1 (O151.1), cp1p (O151.2), av1 (O157.3)
 714165d44 Tue 00:02 r29 C: overseer prompt writes overseer.md, never pulse.md, with the grep count (O157.1, O165.4); rt case overseer-prompt-test.sh
-b695d7d55 Sat 18:21 r29 A: cp1: test_upkeep with the foot fix 342/0 in a clean worktree (the main tree's 12 red were another lane's uncommitted inbox, read as a changed toolkit)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
