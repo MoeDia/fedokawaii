@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 4 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 02:09, its last action: Tue 08 Dec 02:02 lane C sitting ended its turn, next one started
+week 4 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 02:14, its last action: Tue 08 Dec 02:11 1 commits GitHub had not: pushed
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 02:10): 18 plan rows open: lane A 13 (cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 11:00. Nitpicks (S207.1: nothing ships while one is open): 603 open, 3 settled in the last hour, 2.8/h over 6 h: finished Wed 16 Dec 22:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 327k / 730k / 104.1M, since the start 4.3M / 12.8M / 1307.7M; sonnet-5-5: 6 h 108k / 646k / 20.7M, since the start 2.9M / 25.2M / 530.2M
+ROWS LEFT (Tue 08 Dec 02:15): 18 plan rows open: lane A 13 (cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 11:00. Nitpicks (S207.1: nothing ships while one is open): 603 open, 3 settled in the last hour, 2.8/h over 6 h: finished Wed 16 Dec 23:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 343k / 758k / 113.0M, since the start 4.3M / 12.8M / 1316.6M; sonnet-5-5: 6 h 112k / 657k / 22.2M, since the start 2.9M / 25.2M / 531.7M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -335,6 +335,7 @@ budget: lane C, week ≈ 3 %, sonnet, 01:32: fy1, rp1, st01 done (O129/O171.3 an
 budget: lane C, Tue 08 Dec 01:42, week ≈ 3 %, sonnet; n02: S23.1b and S24.1b closed with live proof (f76775c4); O171.3: st01 was already done (bcf580c3b); np closes name a live or test proof, not a code read
 budget: lane C, week ≈ 3 %, sonnet, Tue 08 Dec 01:47: inbox read (O171 item 3: st01 done, item 4: n02 closes on proof only, none this sitting), n02 wait, o42d now
 budget: lane C, Tue 08 Dec 01:58, week ≈ 3 %, sonnet: o42d done (the arrow was the kit, fixed in lock-tanuki-proof, shot both themes, fed4d6fde); o42b now; O171.3 (st01 failed themes units) not yet read
+budget: lane A, week ≈ 4 %, opus, Tue 08 Dec 02:12: cp3 done (bc3213d3: instances.py corner, frame, band, level, heading, field, caret; F22's cause, F26, F27 new); cp4 now: F28 fixed (18b75473e, btop's dividers one ink), after-sheet 0 off, its reviewer reading; cp5 read ahead: F29 (every Term whole-cell glyph 8 px in a 10 px cell: keys and yazi's ring broken) fixed test first. O171.2: cp1p closed on its reviewer's PASS (4ec3a1dc7), the dark live border is ready.md's action 2; O171.5: instances.py committed with its test since cd4668b3
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -343,7 +344,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 02:10 Dubai
+# Round 29 pulse, Tue 08 Dec 02:15 Dubai
 
 Plan: 211 done, 2 now, 16 todo, 21 wait
 
@@ -590,6 +591,8 @@ Plan: 211 done, 2 now, 16 todo, 21 wait
 ## Last commits
 
 ```
+993ce03d6 Tue 02:13 r29 A: cp5 (read ahead): F29, Sumi Icons Term's whole-cell glyphs drawn for the old 8 px cell and centred in the 10: every text screen's key broke at both joins (F6) and yazi's pop-up ring was a dashed box with open corners; test first (test_generated: the ring closed, the key whole, laid cell by cell from the built font), then the key's ends and the ring's 8 pieces 10 wide, each side where it rendered; build-icons.py; test_generated 278/0; docs/components.md F29
+354b74771 Tue 02:11 r29 C: o42b wait (S117.3c needs a login), n03 now; ledger r29-note-o42b
 6c9029665 Tue 02:08 r29 C: o42b: a fresh profile's blank tab is chrome://browser/content/blanktab.html (Firefox 160), not about:blank: userContent.css names both; fresh HOME, hidden first start then the window, headless dwl: one New Tab, no onboarding, page 181715 dark / e8e3c2 light measured (white before); test_theme_parts 152/0
 18b75473e Tue 02:06 r29 A: cp4: btop's dividers in their boxes' ink (F28: in the dark div_line was edge, the boxes edge2, and btop draws a divider's junction cells in the box's ink: every dark divider two-tone, 6 px of edge2 at each end); test first (test_configs 393/0); the separator finder now says a line in two inks and leaves a picture's row out; after-shots of apps both themes, the finder 1 off before, 0 after; test_instances 88/0, test_components 28/0, test_design_doc 73/0
 bc3213d30 Tue 02:00 r29 A: cp3 done: tools/instances.py caret (the text screens' search lines and foot's block); on sheets-1208 16 search lines, 4 off: F15 and F27 new (the lessons' review: 18 px from chevron to caret, the others 17); F10 read in the code (the seal is drawn nowhere and cannot be), into docs/components.md; test_instances 86/0, test_components 28/0, test_design_doc 73/0; ledger r29-note-cp3; cp4 now
@@ -603,8 +606,6 @@ f76775c4a Tue 01:42 r29 C: n02: S23.1b and S24.1b closed with live proof in the 
 ec07e7183 Tue 01:37 r29 A: cp3: tools/instances.py corner: every gold corner on the gallery against cp1's art: the kanagu (12 x 12, read in each corner's mirror, every pixel against KANAGU) and the stair (4 3 2 1 at 2,2 of its frame's corner, S221); on sheets-1208 304 kanagu and 1434 stairs, 0 off spec; test_instances 34/0
 bcf580c3b Tue 01:35 r29 C: st01 done: the stress list's summaries read, zombies explained; n02 now
 dd479620b Tue 01:26 r29 C: rp1 done: the live page's review part (round tooling in ~/.local/share/r29), plan, ledger
-4ec3a1dc7 Tue 01:22 r29 A: ledger: cp1p (reviewer PASS, the kit's stand-ins), cp3 (the separator finder)
-d0fc52ff8 Tue 01:20 r29 C: fy1 done: the one For-your-look list (ready.md), plan, ledger
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
