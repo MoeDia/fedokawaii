@@ -4,6 +4,7 @@ laid side by side at 4x on one sheet, and checked against docs/components.md's s
 colour value or one spacing step is a finding, with its surface, state, theme and place.
 
     python3 -B tools/instances.py SHEETS keycap [--out DIR]     the keys: SHEETS/THEME/AREA/STATE.png (tools/sheets.sh)
+    python3 -B tools/instances.py SHEETS separator [--out DIR]  the lines between things (S220: "line separators everywhere")
 
 keycap — a tile framed in one ink with its corner pixels left out: a panel's (`key` paper, an `edge2` frame and an
 `edge2` lip under it, 17 rows: §3, §4), a text screen's (no paper, the frame and a second foot row in the label's ink,
@@ -12,7 +13,18 @@ wide, an `edge2` lip, its label `text`: 19 rows of 2, 38 px; seen through the te
 a value or two off). Found by its two sides (outlines()), so a frame broken where its glyphs meet is one key.
 Per key: its kind, box, height, its top corner pixels, a break in its top line or foot (a letter's tail through it
 too), its paper. Out: DIR/keycap.png (every key at 4x, both themes, a row a state), DIR/keycap.tsv
-(one line a key: theme, area/state, x, y, w, h, kind, finding or "ok"). Exit 0 none off spec · 1 a finding · 2 misuse."""
+(one line a key: theme, area/state, x, y, w, h, kind, finding or "ok").
+
+separator — a line one row high and 40 px or more in a separator's ink (design-system §4, §7, the page: `edge2` the
+rails and rules, `edge`, `accent` the notes' tabline, `accent_lo` the field's), gaps of up to 4 px in it bridged (a stud,
+a broken join); not a box's edge (a side of its ink going down or up from either end, or a fitting at its end: a frame
+with its kanagu), not a key's (inside a keycap's box), not a web page's own drawing (apps/browser-page).
+Kinds: `waku`, a heading's rail with brass studs in its gaps (§4 Heading: a 1 x 3 stop of kanagu_hi, kanagu, kanagu_lo
+a pixel before the rail and after it, a 3 x 3 stud every 17 px, centred so the rail is its own mirror); `dashed`, three
+gaps or more of one width at one pitch (a meter's track: the mixer's), listed, never a finding; `rule`, any other (its ink
+named: edge2, accent_lo …; seen through a terminal's glass a value or two off). A rule with a gap is broken.
+Out: DIR/separator.png (each line's two ends at 4x, a row a state), DIR/separator.tsv (theme, area/state, x, y, w,
+ink, kind, finding or "ok"). Exit 0 none off spec · 1 a finding · 2 misuse."""
 import pathlib
 import re
 import sys
@@ -165,13 +177,174 @@ def kind_of(a, box, k):
     return "panel" if mask(inside, k["key"]).mean() > 0.4 else "text"
 
 
+def palette(theme):
+    """every ink panel.conf names, hex → its names"""
+    conf = re.findall(r"^(\w+)=([0-9a-f]{6})", (THEMES / theme / "panel.conf").read_text(), re.M)
+    out = {}
+    for name, h in conf:
+        out.setdefault(tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)), []).append(name)
+    return out
+
+
+_SEEN = {}   # (palette, pixel) → its token: a shot asks for the same few inks thousands of times
+
+
+def ink_name(rgb, pal):
+    """a pixel's token: exact, or within GLASS (a terminal's see-through ground); '' none"""
+    key = (id(pal), tuple(int(v) for v in rgb))
+    if key not in _SEEN:
+        _SEEN[key] = pal[key[1]][0] if key[1] in pal else next(
+            (n[0] for p, n in pal.items() if max(abs(a - b) for a, b in zip(key[1], p, strict=True)) <= GLASS), "")
+    return _SEEN[key]
+
+
+def near_row(px, rgb):
+    """which of the pixels px (n x 3) are rgb within GLASS"""
+    return (np.abs(px.astype(np.int16) - np.array(rgb, np.int16)) <= GLASS).all(axis=-1)
+
+
+def segments(a, ground):
+    """every run of one colour 4 px or longer, a row at a time, not the shot's ground: (y, x0, x1, rgb)"""
+    h, w, _ = a.shape
+    out = []
+    for y in range(1, h - 1):
+        row = a[y]
+        ch = np.any(row[1:] != row[:-1], axis=1)
+        starts = np.concatenate(([0], np.where(ch)[0] + 1))
+        ends = np.concatenate((starts[1:] - 1, [w - 1]))
+        for x0, x1 in zip(starts, ends, strict=True):
+            if x1 - x0 >= 3 and tuple(row[x0]) != ground:
+                out.append((y, int(x0), int(x1), tuple(int(v) for v in row[x0])))
+    return out
+
+
+SEP_INKS = ("edge2", "edge", "accent", "accent_lo")
+BRASS = ("kanagu_hi", "kanagu", "kanagu_lo", "gold")
+NOT_OURS = ("apps/browser-page",)     # (a web page draws its own lines)
+
+
+def separators(a, pal, keys=()):
+    """the lines of a shot: (y, x0, x1, ink, gaps) — runs on one row of one ink (within GLASS), gaps up to 4 bridged;
+    40 px or more, one row high, no side of its ink at either end"""
+    packed = (a[:, :, 0].astype(np.int32) << 16 | a[:, :, 1].astype(np.int32) << 8 | a[:, :, 2]).ravel()
+    g = int(np.bincount(packed).argmax())
+    ground = (g >> 16, g >> 8 & 255, g & 255)
+    def near(p, q):
+        return max(abs(u - v) for u, v in zip(p, q, strict=True)) <= GLASS
+    rows = {}
+    for y, x0, x1, rgb in segments(a, ground):
+        rows.setdefault(y, []).append((x0, x1, rgb))
+    out = []
+    h, w, _ = a.shape
+    for y, segs in rows.items():
+        segs.sort()
+        lines = []
+        for x0, x1, rgb in segs:
+            if lines and near(lines[-1][3], rgb) and 0 < x0 - lines[-1][1] - 1 <= 4:
+                lines[-1][4].append((lines[-1][1] + 1, x0 - 1))
+                lines[-1][1] = x1
+            elif lines and near(lines[-1][3], rgb) and x0 == lines[-1][1] + 1:
+                lines[-1][1] = x1
+            else:
+                lines.append([x0, x1, y, rgb, []])
+        for x0, x1, _, rgb, gaps in lines:
+            if x1 - x0 + 1 < 40 or ink_name(rgb, pal) not in SEP_INKS:
+                continue
+            if any(kx0 - 1 <= x0 and x1 <= kx1 + 1 and ky0 - 1 <= y <= ky1 + 1 for kx0, ky0, kx1, ky1 in keys):
+                continue                     # (a key's top line or foot)
+            if near_row(a[y - 1, x0:x1 + 1], rgb).mean() > 0.5 or near_row(a[y + 1, x0:x1 + 1], rgb).mean() > 0.5:
+                continue                     # (two rows or more: a filled shape, not a line)
+            box = False
+            for x in (x0 - 1, x0, x1, x1 + 1):
+                if 0 <= x < w:
+                    if (y >= 4 and near_row(a[y - 4:y, x], rgb).all()) or (y + 5 <= h and near_row(a[y + 1:y + 5, x], rgb).all()):
+                        box = True
+            for x in (x0 - 1, x1 + 1):       # (a fitting at its end: a frame's edge, unless it is a waku's stop)
+                if 0 <= x < w:
+                    stop = [ink_name(a[yy, x], pal) for yy in (y - 1, y + 1)] == ["kanagu_hi", "kanagu_lo"]
+                    if not stop and any(ink_name(a[yy, xx], pal) in BRASS
+                                        for yy in range(max(y - 1, 0), min(y + 2, h)) for xx in range(max(x - 1, 0), min(x + 2, w))):
+                        box = True
+            if not box:
+                out.append((y, x0, x1, ink_name(rgb, pal), gaps))
+    return out
+
+
+def judge_separator(a, line, pal):
+    """(kind, findings) of one line"""
+    y, x0, x1, ink, gaps = line
+
+    def name(x, yy):
+        return ink_name(a[yy, x], pal)
+    studs = [g for g in gaps if any(name(x, y) in ("kanagu", "gold", "kanagu_hi", "kanagu_lo") for x in range(g[0], g[1] + 1))]
+    if not studs and len(gaps) >= 3 and len({g1 - g0 for g0, g1 in gaps}) == 1 \
+            and len({b[0] - a[0] for a, b in zip(gaps, gaps[1:], strict=False)}) == 1:
+        return "dashed", []
+    if not studs:
+        return "rule", ([f"broken at x {gaps[0][0]}" + (f" and {len(gaps) - 1} more" if len(gaps) > 1 else "")] if gaps else [])
+    f = []
+    def stop(x):
+        return (name(x, y - 1), name(x, y + 1)) == ("kanagu_hi", "kanagu_lo")
+    if not stop(x0 - 1):
+        f.append("no stop at its start")
+    if not stop(x1 + 1):
+        f.append("no stop at its end")
+    centres = [(g0 + g1) // 2 for g0, g1 in studs]
+    if centres and centres[0] - (x0 - 1) != (x1 + 1) - centres[-1]:
+        f.append(f"not its own mirror: the first stud {centres[0] - (x0 - 1)} px after its stop, the last {(x1 + 1) - centres[-1]} before its end")
+    pitch = sorted({b - c for c, b in zip(centres, centres[1:], strict=False)})
+    if pitch and pitch != [17]:
+        f.append(f"studs {', '.join(map(str, pitch))} px apart (spec 17)")
+    if len(studs) != len(gaps):
+        f.append(f"broken at x {[g for g in gaps if g not in studs][0][0]}")
+    return "waku", f
+
+
+def run_separators(sheets, out):
+    rows, lines, bad = [], [], 0
+    for theme in ("dark", "light"):
+        pal = palette(theme)
+        for p in sorted((sheets / theme).glob("*/*.png")):
+            if p.name == "_base.png" or f"{p.parent.name}/{p.stem}" in NOT_OURS:
+                continue
+            a = np.asarray(Image.open(p).convert("RGB"))
+            k = inks(theme)
+            keys = typing_caps(a, k) + outlines(mask(a, k["edge2"])) + outlines(mask(a, k["muted"]))
+            found = separators(a, pal, keys)
+            if not found:
+                continue
+            state = f"{p.parent.name}/{p.stem}"
+            tiles = []
+            for ln in sorted(found, key=lambda t: (t[0], t[1])):
+                y, x0, x1, ink, _ = ln
+                kind, f = judge_separator(a, ln, pal)
+                lines.append(f"{theme}\t{state}\t{x0}\t{y}\t{x1 - x0 + 1}\t{ink}\t{kind}\t{'; '.join(f) or 'ok'}")
+                bad |= bool(f)
+                ends = [a[max(y - 4, 0):y + 5, max(x0 - 4, 0):x0 + 20], a[max(y - 4, 0):y + 5, max(x1 - 19, 0):x1 + 5]]
+                c = Image.new("RGB", (sum(e.shape[1] for e in ends) + 4, ends[0].shape[0]), (128, 128, 128))
+                c.paste(Image.fromarray(ends[0]), (0, 0))
+                c.paste(Image.fromarray(ends[1]), (ends[0].shape[1] + 4, 0))
+                c = c.resize((c.width * 4, c.height * 4), Image.NEAREST)
+                if f:
+                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+                tiles.append(c)
+            rows.append((f"{theme} {state}", tiles))
+    (out / "separator.tsv").write_text("theme\tstate\tx\ty\tw\tink\tkind\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(rows, out / "separator.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    print(f"separator: {len(lines)} lines on {len(rows)} shots, {off} off spec → {out}/separator.tsv, separator.png")
+    return 1 if bad else 0
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] != "keycap":
+    if len(argv) < 2 or argv[1] not in ("keycap", "separator"):
         print(__doc__, file=sys.stderr)
         return 2
     sheets = pathlib.Path(argv[0])
     out = pathlib.Path(argv[argv.index("--out") + 1]) if "--out" in argv else pathlib.Path("/dev/shm/r29/instances")
     out.mkdir(parents=True, exist_ok=True)
+    if argv[1] == "separator":
+        return run_separators(sheets, out)
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
         k = inks(theme)

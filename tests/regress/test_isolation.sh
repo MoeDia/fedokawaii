@@ -38,27 +38,27 @@ eq "$("$h/.local/bin/ddcutil" --bus 90 --skip-ddc-checks getvcp 10 --terse)" "VC
 rc 1 "$h/.local/bin/ddcutil" --bus 90 getvcp 60 --terse
 has "$(grep -E '^export XDG_DATA_HOME=.*PATH=' "$REPO/tools/kit.sh")" '$h/.local/bin:/usr/local/bin:/usr/bin' "the kit's ~/.local/bin is not before /usr/bin"
 
-case_ "nothing of his machine is the kit's (cp1p, 8 Dec: a play's press on quick settings' bluetooth switched his real adapter off): bluetoothctl, nmcli, rfkill, systemctl, loginctl, udisksctl, kawa-rgb, poweroff, reboot, shutdown and pkexec are stand-ins; a change is logged and answered as done, never run; only a read reaches the real one"
+case_ "nothing of his machine is the kit's (cp1p, 8 Dec: a play's press on quick settings' bluetooth switched his real adapter off): bluetoothctl, busctl, nmcli, rfkill, systemctl, loginctl, udisksctl, kawa-rgb, poweroff, reboot, shutdown and pkexec are stand-ins; a change is logged and answered as done, never run; only a read reaches the real one"
 d=$(mktemp -d "$TMP/sys.XXXXXX")
 K=$d h=$d/home
 mkdir -p "$h/.local/bin"
 eval "$(sed -n '/^standin() {/,/^for n in poweroff reboot shutdown pkexec; do standin/p' "$REPO/tools/kit.sh")"
-for n in bluetoothctl nmcli rfkill systemctl loginctl udisksctl kawa-rgb poweroff reboot shutdown pkexec; do
+for n in bluetoothctl busctl nmcli rfkill systemctl loginctl udisksctl kawa-rgb poweroff reboot shutdown pkexec; do
   [[ -x $h/.local/bin/$n ]] && _ok || _no "tools/kit.sh writes no $n stand-in"
 done
 for c in "bluetoothctl power off" "bluetoothctl connect AA:BB" "nmcli radio wifi off" "nmcli connection down home" "nmcli device disconnect eth0" \
          "rfkill block bluetooth" "systemctl --user stop kawa-dnd-end.timer" "systemctl suspend" "systemctl --user restart waybar" \
-         "loginctl lock-session" "udisksctl mount -b /dev/sdz1" "kawa-rgb toggle" "poweroff" "reboot" "pkexec true"; do
+         "loginctl lock-session" "busctl --system set-property org.bluez /org/bluez/hci0 org.bluez.Adapter1 Powered b false" "udisksctl mount -b /dev/sdz1" "kawa-rgb toggle" "poweroff" "reboot" "pkexec true"; do
   read -ra w <<<"$c"
   PATH=/nowhere "$h/.local/bin/${w[0]}" "${w[@]:1}" && _ok || _no "$c: not answered as done"
 done
-eq "$(wc -l <"$d/system.log")" 15 "every change logged: $(cat "$d/system.log")"
+eq "$(wc -l <"$d/system.log")" 16 "every change logged: $(cat "$d/system.log")"
 has "$(cat "$d/system.log")" "bluetoothctl power off"
-for c in "bluetoothctl show" "nmcli -t -f TYPE,STATE,CONNECTION device" "rfkill list" "systemctl --user is-active x" "kawa-rgb state"; do
+for c in "bluetoothctl show" "busctl --system get-property org.bluez /org/bluez/hci0 org.bluez.Adapter1 Powered" "nmcli -t -f TYPE,STATE,CONNECTION device" "rfkill list" "systemctl --user is-active x" "kawa-rgb state"; do
   read -ra w <<<"$c"
   grep -q "exec " "$h/.local/bin/${w[0]}" && _ok || _no "${w[0]}: a read never reaches the real one"
 done
-"$h/.local/bin/systemctl" --user is-active kawa-no-such-unit.service >/dev/null; eq "$(wc -l <"$d/system.log")" 15 "a read was logged as a change"
+"$h/.local/bin/systemctl" --user is-active kawa-no-such-unit.service >/dev/null; eq "$(wc -l <"$d/system.log")" 16 "a read was logged as a change"
 
 case_ "a test leaves nothing behind: a whole test's folder gone at its end, its processes with it"
 d=$(mktemp -d "$TMP/left.XXXXXX")

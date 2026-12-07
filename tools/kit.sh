@@ -255,6 +255,7 @@ standin systemctl '*" is-active "*|*" is-enabled "*|*" is-failed "*|*" show "*|*
 standin loginctl '*" show-session "*|*" list-sessions "*|*" show-user "*'
 standin udisksctl '*" status "*|*" info "*|*" dump "*'
 standin kawa-rgb '*" state "*'
+standin busctl '*" get-property "*|*" introspect "*|*" list "*|*" status "*|*" tree "*'
 for n in poweroff reboot shutdown pkexec; do standin "$n" '"(never)"'; done
 
 # inside the headless dwl: the kit's environment, then each scene and its shot

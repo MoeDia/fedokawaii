@@ -75,4 +75,48 @@ case_ "the typing lesson's cap (O151): found through the glass, 2 x 2, 36 x 38 t
 has "$t" $'dark\tapps/keys\t20\t100\t36\t38\ttyping\tok'
 has "$t" $'dark\tapps/keys\t80\t100\t36\t38\ttyping\tcorner tl drawn'
 
+case_ "separators (S220: every line between things): a heading's waku (stops, studs every 17, its own mirror), a plain edge2 rule, one broken a pixel, a dashed track; a frame's edge running into its kanagu and a key's top line are not separators"
+python3 -B - "$d" "$REPO" <<'TS_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (repo / "configs/home/.config/fedokawaii/themes/dark/panel.conf").read_text(), re.M))
+rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+im = Image.new("RGB", (600, 300), rgb("ground")); g = ImageDraw.Draw(im)
+def waku(s0, n, y):             # stops at s0 and s0 + 26 + 17 (n - 1), the rail between, n studs 17 apart, 13 from each stop
+    s1 = s0 + 26 + 17 * (n - 1)
+    g.line((s0 + 1, y, s1 - 1, y), fill=rgb("edge2"))
+    for x in (s0, s1):
+        im.putpixel((x, y - 1), rgb("kanagu_hi")); im.putpixel((x, y), rgb("kanagu")); im.putpixel((x, y + 1), rgb("kanagu_lo"))
+    for k in range(n):
+        cx = s0 + 13 + 17 * k
+        im.putpixel((cx, y - 1), rgb("kanagu_hi")); im.putpixel((cx - 1, y), rgb("kanagu_hi")); im.putpixel((cx, y), rgb("kanagu"))
+        im.putpixel((cx + 1, y), rgb("kanagu_lo")); im.putpixel((cx, y + 1), rgb("kanagu_lo"))
+waku(20, 7, 30)                                               # (stops on x 20 and 148, studs on 33 … 135)
+waku(20, 7, 60); im.putpixel((95, 60), rgb("ground"))         # (the same, a pixel of its rail missing)
+g.line((20, 100, 300, 100), fill=rgb("edge2"))                # a plain rule
+g.line((20, 130, 300, 130), fill=rgb("edge2")); im.putpixel((150, 130), rgb("ground"))   # broken at x 150
+for x in range(20, 300, 10):                                  # a dashed track: 8 on, 2 off
+    g.line((x, 160, x + 7, 160), fill=rgb("edge"))
+# a frame's top edge running into its kanagu: no separator
+g.line((340, 200, 560, 200), fill=rgb("edge2")); g.rectangle((328, 199, 339, 201), fill=rgb("kanagu"))
+# a key's top line (the keycap finder's box)
+g.rectangle((350, 240, 420, 255), fill=rgb("key"), outline=rgb("edge2")); g.line((351, 256, 419, 256), fill=rgb("edge2"))
+for p in ((350, 240), (420, 240), (350, 255), (420, 255)):
+    im.putpixel(p, rgb("ground"))
+(d / "sep/dark/menus").mkdir(parents=True); (d / "sep/light/menus").mkdir(parents=True)
+im.save(d / "sep/dark/menus/lines.png")
+TS_PY
+out=$(python3 -B "$tool" "$d/sep" separator --out "$d/sepout"); r=$?
+eq "$r" 1
+has "$out" "separator: 5 lines on 1 shots, 2 off spec"
+t=$(cat "$d/sepout/separator.tsv")
+has "$t" $'dark\tmenus/lines\t21\t30\t127\tedge2\twaku\tok'
+has "$t" $'dark\tmenus/lines\t20\t100\t281\tedge2\trule\tok'
+has "$t" $'dark\tmenus/lines\t20\t130\t281\tedge2\trule\tbroken at x 150'
+has "$t" $'\tedge\tdashed\tok'
+has "$(grep $'\t60\t' <<<"$t")" "broken at x 95"
+lacks "$t" $'\t200\t' "a frame's edge running into its kanagu taken for a separator"
+lacks "$t" $'\t240\t' "a key's top line taken for a separator"
+
 done_
