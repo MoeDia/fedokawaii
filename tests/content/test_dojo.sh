@@ -66,6 +66,14 @@ mkdir -p "$HOME/.local/state/dojo"; echo sha256:0123456789abcdef0123456789abcdef
 has "$(cat "$CALLS")" "podman build"
 out=$(cd "$HOME/dojo/p" && DOJO_DISK_GB=0 dojo run -- true 2>&1); has "$out" "reached its 0 GB cap"
 
+case_ "dojo open: Firefox (kawa-browser) gets http://localhost:PORT, 8000 by default; a bad port is refused (S23.2c)"
+setup; stub firefox 'exit 0'; stub kawa-browser 'echo "kawa-browser $*" >>"'"$TMP"'/opened"'
+rm -f "$TMP/opened"; dojo open 8123 >/dev/null 2>&1; dojo open >/dev/null 2>&1
+for _ in 1 2 3 4 5 6 7 8 9 10; do [[ $(wc -l <"$TMP/opened" 2>/dev/null) -ge 2 ]] && break; sleep 0.2; done
+has "$(cat "$TMP/opened" 2>/dev/null)" "kawa-browser http://localhost:8123"
+has "$(cat "$TMP/opened" 2>/dev/null)" "kawa-browser http://localhost:8000"
+rc 2 dojo open x
+
 case_ "misuse: 2; help: 0"
 setup; rc 2 dojo frob; rc 2 dojo run -t x ls
 rc 0 dojo --help
