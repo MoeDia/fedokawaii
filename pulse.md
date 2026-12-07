@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 6 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 03:10, its last action: Tue 08 Dec 02:53 lane C sitting ended its turn, next one started
+week 6 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 03:14, its last action: Tue 08 Dec 02:53 lane C sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 03:10): 19 plan rows open: lane A 14 (cp4 bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 12:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 4 settled in the last hour, 3.5/h over 6 h: finished Tue 15 Dec 06:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 452k / 1.1M / 152.9M, since the start 4.4M / 13.1M / 1356.6M; sonnet-5-5: 6 h 172k / 974k / 39.7M, since the start 3.0M / 25.5M / 549.2M
+ROWS LEFT (Tue 08 Dec 03:15): 19 plan rows open: lane A 14 (cp4 bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 12:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 4 settled in the last hour, 3.5/h over 6 h: finished Tue 15 Dec 06:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 452k / 1.1M / 152.9M, since the start 4.4M / 13.1M / 1356.6M; sonnet-5-5: 6 h 173k / 978k / 41.3M, since the start 3.0M / 25.5M / 550.8M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -355,7 +355,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 03:10 Dubai
+# Round 29 pulse, Tue 08 Dec 03:15 Dubai
 
 Plan: 212 done, 2 now, 17 todo, 21 wait
 
@@ -603,6 +603,7 @@ Plan: 212 done, 2 now, 17 todo, 21 wait
 ## Last commits
 
 ```
+8e8e428ee Tue 03:10 r29 A: cp4: the re-review FAIL taken onto the row (~/.local/share/r29/cp4/review2.md): components.md's separators row measured from the whole new gallery's sheet (236 lines a mood by kind and ink, one value a run, one role in both moods) and F31 (btop's divider through a value's space), F32 (the pairing window's loud panes, his look first), F33 (fetch's rule in the hairline ink) written; F30 stays cp4's to close; the finder's remaining blind spots, the missing dialogs on the row in order; bt1b: the kit's bluetui still cuts a name mid-word; test_design_doc 74/0
 b1f74db26 Tue 03:08 r29 C: n03: S61.4a progress: test_lessons case, no lesson's checked line rests on a source the audit rejected (the matcher seen to catch a planted Wikipedia line); test_lessons 78/0, nitpicks 11/0; the row stays open: no audit entry for the 97 lessons after 10 Nov
 3d2502cfc Tue 03:03 r29 C: n03: S39.Ac progress: lua-nvim-options-keymaps lists what Neovim 0.12.6's LuaJIT lacks of Lua 5.5 (each tried with nvim -l) and cites luajit.org/extensions.html; lessons 76/0 wording 12/0 course 11/0 page 42/0 versions 18/0 learn_review 77/0; row stays open (other Neovim lessons)
 71f754979 Tue 02:58 r29 C: n03: S24.3b closed: test_lessons case reads all 207 lessons (Warm-up, Real, Stretch in order, two hints, a Stretch that asks him to think), red on 6; 5 lessons' stretches given a question (agents-task, home-folders, lua-nvim-options-keymaps, menus-all-together, proj-dues); test_lessons 76/0, wording 12/0, course 11/0, page 42/0, versions 18/0
@@ -617,7 +618,6 @@ a0fbeb35e Tue 02:36 r29 C: r29 n03: S23.2d closed: test_dojo_real 17/0, new case
 434029db6 Tue 02:23 r29 C: n03: S20.10 closed: test_lessons_course 11/0 five runs in a row on HEAD (the days 88-90 flake did not recur); test_nitpicks 11/0
 eca0aa371 Tue 02:19 r29 A: cp4: the reviewer's FAIL taken: btop's boxes and lines edge2 in both moods (light btop alone drew its rules in edge, 1.22:1 beside every other light rule's 1.41:1); test first (test_configs 395/0); F30 (the notes' caret through its rule) to cp6; the finder's blind spots and the reshoot left on the row; ledger: a kit's yazi opened in the repository and asked to trash .git (kept; checked), the state not committed
 2dae0e2ef Tue 02:17 r29 C: n03 S22.3: the guide's GPU paragraph no longer sends to the old learning book's chapter 28 (the last live reference; README gone already); test_system 37/0, test_learn 126/0 and 273/0; row stays open (harvest: no ROCm lesson; CLAUDE.md:39 is his file)
-993ce03d6 Tue 02:13 r29 A: cp5 (read ahead): F29, Sumi Icons Term's whole-cell glyphs drawn for the old 8 px cell and centred in the 10: every text screen's key broke at both joins (F6) and yazi's pop-up ring was a dashed box with open corners; test first (test_generated: the ring closed, the key whole, laid cell by cell from the built font), then the key's ends and the ring's 8 pieces 10 wide, each side where it rendered; build-icons.py; test_generated 278/0; docs/components.md F29
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
