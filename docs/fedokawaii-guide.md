@@ -16139,7 +16139,7 @@ plain commit. Diffs are drawn by delta, side by side when the window is wide.
 
 **The graphics card for machine learning.** PyTorch's own ROCm wheels carry their ROCm and
 know the RX 9060 XT (RDNA 4, `gfx1200`): add them to a project with uv, nothing to install
-system-wide — the learning book's chapter 28 does it step by step. Nothing of it is
+system-wide. Nothing of it is
 preinstalled: the wheel alone is several gigabytes.
 
 # 44. Learning with an AI assistant
