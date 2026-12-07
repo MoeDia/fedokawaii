@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 5 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 02:44, its last action: Tue 08 Dec 02:32 lane C sitting ended its turn, next one started
+week 5 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 02:49, its last action: Tue 08 Dec 02:45 lane C sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 02:45): 19 plan rows open: lane A 14 (cp2f cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 12:00. Nitpicks (S207.1: nothing ships while one is open): 601 open, 2 settled in the last hour, 3.2/h over 6 h: finished Wed 16 Dec 00:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 430k / 1.0M / 140.2M, since the start 4.4M / 13.1M / 1343.9M; sonnet-5-5: 6 h 131k / 814k / 26.1M, since the start 2.9M / 25.3M / 535.6M
+ROWS LEFT (Tue 08 Dec 02:50): 19 plan rows open: lane A 14 (cp2f cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 12:00. Nitpicks (S207.1: nothing ships while one is open): 600 open, 3 settled in the last hour, 3.3/h over 6 h: finished Tue 15 Dec 14:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 435k / 1.0M / 142.3M, since the start 4.4M / 13.1M / 1346.0M; sonnet-5-5: 6 h 134k / 853k / 26.7M, since the start 2.9M / 25.4M / 536.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -351,7 +351,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 02:45 Dubai
+# Round 29 pulse, Tue 08 Dec 02:50 Dubai
 
 Plan: 211 done, 2 now, 17 todo, 21 wait
 
@@ -598,6 +598,7 @@ Plan: 211 done, 2 now, 17 todo, 21 wait
 ## Last commits
 
 ```
+fc4ce1b36 Tue 02:48 r29 A: cp2f: the reviewer's FAIL taken (~/.local/share/r29/cp2f/review.md: the frames pass on every window, 37 states a mood; the tools did not): border-check --windows judges the fixed frame (the stair 6 x 6 against the still's, the corner's hairline square and whole, no shadow under or right, closed 12 rows), test first (test_single_border red 5, then 26/0: a shadow, the brass over a corner, a misshapen stair, under 12 rows fail); on cp2f's after gallery every window frame passes in both moods (the exits left are content in a frame ink: the notes' tabline, nvim's status line, fetch's rules, the browser's chrome); term-grid.py's corner block the stair's 6; framestair's name out of components.md and waybar's style.css; design-system's checklist line 5; dwl's unread kshow out
 cb5ad7415 Tue 02:42 r29 C: r29 n03: S38.Aa, S39.Ab progress: test_lua_lessons 2/0 on the image's Lua 5.5.1; rows stay open with what is left
 a0fbeb35e Tue 02:36 r29 C: r29 n03: S23.2d closed: test_dojo_real 17/0, new case proves dojo reset rebuilds (home file, tool file and table gone; gcc, cargo, psql, python3 back); st01: the two failed units read (themes3 ran from the wrong directory, themes2 exited 1 after 30 min with no output kept)
 019edf7b4 Tue 02:34 r29 A: cp2f: S222 / O172.1: a floating app window wears the bar's frame (the stair, square, no shadow) like a tiled one; the brass and its shadow only on notices and panels (mako, kawa-panel), none left in dwl (kanagu art, inks, buffers, framestair, the frame's shadow pieces out; dwl.colors without kanagu_*); tests first: test_dwl_anim red 15 then 231/0, components.py window-frame-float (test_components 37/0) red on cp2's gallery, green on a fresh kit gallery with the new dwl, both moods; design-system §4 §11 §12 and components.md made true; reviewer pending
@@ -612,7 +613,6 @@ eca0aa371 Tue 02:19 r29 A: cp4: the reviewer's FAIL taken: btop's boxes and line
 bc3213d30 Tue 02:00 r29 A: cp3 done: tools/instances.py caret (the text screens' search lines and foot's block); on sheets-1208 16 search lines, 4 off: F15 and F27 new (the lessons' review: 18 px from chevron to caret, the others 17); F10 read in the code (the seal is drawn nowhere and cannot be), into docs/components.md; test_instances 86/0, test_components 28/0, test_design_doc 73/0; ledger r29-note-cp3; cp4 now
 fed4d6fde Tue 01:58 r29 C: o42d: the lock's arrow pointer was the kit: lock-tanuki-proof gives its dwl the product's pointer (XCURSOR_THEME=default, icons/default -> Sumi-MOOD); lock rest frame shot in both themes shows the Sumi pointer
 cb979e309 Tue 01:56 r29 A: cp3: tools/instances.py field: every panel's field against §4 Field (inset 21 rows, its paper, its accent_lo rule, its sign's middle on the icon column's, the find sign's art, the 7 x 11 cursor); on sheets-1208 30 fields, one finding F26: the calculator's equals a pixel left of the icon column, every state both themes (docs/components.md, for cp6); test_instances 78/0, test_components 28/0, test_design_doc 73/0
-f48a1478a Tue 01:54 r29 A: cp3: tools/instances.py level and heading: every level's pips and every switch against §3 (12 levels, 24 switches on the gallery, 0 off), every panel heading by its waku (74: the icon and the name in one place from the hairline on all; F20 on every one, name to rule 9 or 10 px against §4's 8, now in docs/components.md); test_instances 70/0, test_components 28/0, test_design_doc 73/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
