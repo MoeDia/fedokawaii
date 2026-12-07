@@ -427,8 +427,8 @@ Motion — how any of these changes over time — is §11.
 
 - **One at a time**: opening any menu, panel or popup (the bar's dropdowns, quick settings, the
   launcher, Super+U/V/W/N/C/R//) closes whichever is open.
-- **Where it opens**: from a bar tile — centred under it, its top hairline on y 38 (the windows'
-  tops), kept 8 px inside the screen; the date's own (the calendar, the timer) centred under the
+- **Where it opens**: from a bar tile — centred under it, the upper rod on y 42 (the windows'
+  tops), its end caps from y 41 (measured Tue 8 Dec; whether the caps' 7 px under the bar stay: cp4/cp6), kept 8 px inside the screen; the date's own (the calendar, the timer) centred under the
   bar's middle, a click or a key alike (`kawa-menu --drop --middle`); from a key — at its own
   place: quick settings and the bar's right-hand dropdowns under the right end (their right
   hairline on x 1911); the launcher, Super+U, N, V, W, R and / centred on the screen (the
