@@ -45,7 +45,7 @@ The mode is a letter: "n" normal, "i" insert, "x" selection; a table of letters 
 
 His own config does exactly this. init.lua sets the leader to Space. Then it loads config/options.lua and config/keymaps.lua with require.
 
-5.1 / 5.5: Neovim's Lua is 5.1 (LuaJIT). print(_VERSION) shows Lua 5.1 there and Lua 5.5 in the dojo's lua. Nothing here depends on it, but 3 // 2 and math.type fail in Neovim.
+5.1 / 5.5: Neovim's Lua is LuaJIT, which speaks Lua 5.1 plus a few extras. In Neovim 0.12.6 these 5.5 things are missing: //, & and |, <const>, <close>, global, utf8, string.pack, math.tointeger, math.type. LuaJIT's page of extras is below.
 
 ## exercise
 Warm-up: Predict first. vim.o.number = true is the Lua form of which :set command? Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/lua and press [[Enter]]. Type nvim warm.lua and press [[Enter]]. Type ggdG to empty the file, then press i. Type vim.o.tabstop = 3 and then print(vim.o.tabstop) on the next line. Press [[Esc]], type :wq and press [[Enter]]. Type nvim --clean -l warm.lua and press [[Enter]]. Compare with your prediction.
@@ -116,3 +116,4 @@ Next: autocommands and your own commands.
 ## checked
 - Neovim Lua reference (:help lua-vim-options, vim.keymap.set(), lua-compat), 0.12.6: https://neovim.io/doc/user/lua/
 - Lua 5.1 Reference Manual, 5.1: https://www.lua.org/manual/5.1/
+- LuaJIT extensions beyond Lua 5.1, 2.1: https://luajit.org/extensions.html
