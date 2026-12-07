@@ -389,4 +389,33 @@ has "$t" $'dark\tapps/fields\t500\t80\t300\t21\tits cursor 7 x 10 (spec a 7 x 11
 lacks "$t" $'\t160\t' "an inset with no hairline taken for a panel's field"
 [[ -s $d/fdout/field.png ]] && _ok || _no "no sheet"
 
+case_ "carets (§7 Search line): a chevron 5 x 10 and the caret 2 x 20 accent 17 px after it, as most; one 18 px after (F27) and one with a muted chevron (F15) said; a 2 x 20 accent with no chevron is a list's row edge, not counted; foot's 10 x 20 block with its letter in it found"
+python3 -B - "$d" "$REPO" <<'TC2_PY'
+import pathlib, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+k = I.theme_inks("dark")
+im = Image.new("RGB", (500, 300), k["ground"]); g = ImageDraw.Draw(im)
+def line(x, y, air=17, ink="accent_text"):
+    for j in range(10):                          # a chevron 5 x 10: > drawn a pixel a row
+        im.putpixel((x + min(j, 9 - j), y + 5 + j), k[ink])
+    g.rectangle((x + 5 + air, y, x + 5 + air + 1, y + 19), fill=k["accent"])
+line(40, 20); line(40, 60); line(40, 100, air=18); line(40, 140, ink="muted")
+g.rectangle((300, 20, 301, 39), fill=k["accent"]); g.rectangle((302, 20, 420, 39), fill=k["edge"])   # a list's row edge
+g.rectangle((300, 100, 309, 119), fill=k["accent"]); g.rectangle((303, 105, 306, 114), fill=k["ground"])   # foot's block
+(d / "ct/dark/apps").mkdir(parents=True); (d / "ct/light/apps").mkdir(parents=True)
+im.save(d / "ct/dark/apps/carets.png")
+TC2_PY
+out=$(python3 -B "$tool" "$d/ct" caret --out "$d/ctout"); r=$?
+eq "$r" 1
+has "$out" "caret: 4 carets, 1 blocks on 1 shots, 2 off spec"
+t=$(cat "$d/ctout/caret.tsv")
+has "$t" $'dark\tapps/carets\t62\t20\tcaret\t5 x 10 `accent_text f47b58`, 17 px\tok'
+has "$(grep $'\t100\tcaret' <<<"$t")" "18 px to the caret (the usual 5 x 10 \`accent_text f47b58\`, 17 px"
+has "$(grep $'\t140\tcaret' <<<"$t")" "its chevron 5 x 10 \`muted"
+has "$t" $'dark\tapps/carets\t300\t100\tblock\t-\tok'
+lacks "$t" $'\t300\t20\t' "a list's row edge taken for a caret"
+[[ -s $d/ctout/caret.png ]] && _ok || _no "no sheet"
+
 done_

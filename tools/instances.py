@@ -11,6 +11,7 @@ colour value or one spacing step is a finding, with its surface, state, theme an
     python3 -B tools/instances.py SHEETS level [--out DIR]      the levels' pips and the switches (cp1 Levels and switches)
     python3 -B tools/instances.py SHEETS heading [--out DIR]    a panel's headings, by their waku (cp1 Headings)
     python3 -B tools/instances.py SHEETS field [--out DIR]      a panel's field: inset, sign, cursor, rule (cp1 The field)
+    python3 -B tools/instances.py SHEETS caret [--out DIR]      the typing places: carets and foot's block (cp1 Text screens)
 
 keycap — a tile framed in one ink with its corner pixels left out: a panel's (`key` paper, an `edge2` frame and an
 `edge2` lip under it, 17 rows: §3, §4), a text screen's (no paper, the frame and a second foot row in the label's ink,
@@ -69,6 +70,11 @@ field — every panel's field (an `inset` band with a hairline within 40 px) aga
 its paper as a band's, its `accent_lo` rule, its `faint` sign's middle on the icon column's, the find sign as FIND, the
 cursor a 7 x 11 `accent` block. Out: DIR/field.png (its first 64 columns at 4x), DIR/field.tsv (theme, area/state, x,
 y, w, h, finding or "ok").
+
+caret — every text screen's search line (a 2 x 20 `accent` caret after §7's 5 x 10 chevron; one with none is a list's
+row edge) and foot's 10 x 20 block (run_carets): the chevron's ink and its air to the caret against the theme's usual
+(F15, F27). Out: DIR/caret.png (the chevron and the caret at 4x), DIR/caret.tsv (theme, area/state, x, y, caret or
+block, its chevron, finding or "ok").
 Exit 0 none off spec · 1 a finding · 2 misuse."""
 import pathlib
 import re
@@ -1047,8 +1053,90 @@ def run_fields(sheets, out):
     return 1 if bad else 0
 
 
+def solid(m, w, h):
+    """the top-left pixels of every w x h block of m with none of m on any side of it"""
+    ok = np.ones_like(m)
+    for j in range(h):
+        for i in range(w):
+            ok &= shift(m, i, j)
+    for j in range(h):
+        ok &= ~shift(m, -1, j) & ~shift(m, w, j)
+    for i in range(w):
+        ok &= ~shift(m, i, -1) & ~shift(m, i, h)
+    return [(int(x), int(y)) for y, x in np.argwhere(ok)]
+
+
+def run_carets(sheets, out):
+    """the typing places: foot's block cursor (10 x 20 of `accent`, its outline whole: the letter in it is the ground's
+    ink) and a text screen's caret (`screen_caret`, 2 x 20 of `accent`) with §7's chevron before it (the nearest ink left
+    of it within 40 px on its rows, 5 x 10; a 2 x 20 block with none is a list's row edge): the chevron's ink (name and
+    hex: light `accent` and `accent_text` are one value) and its air to the caret, against the theme's search line most
+    often met (§7 names one chevron: F15)"""
+    found = []
+    for theme in ("dark", "light"):
+        k, pal = theme_inks(theme), palette(theme)
+        for state, a in shots(sheets, theme):
+            m = mask(a, k["accent"])
+            for x, y in solid(m, 2, 20):
+                ground = a[y + 10, x + 3]
+                left = a[y:y + 20, max(x - 40, 0):x]
+                ink = (np.abs(left.astype(np.int16) - ground.astype(np.int16)).max(axis=2) > 24)
+                if not ink.any():
+                    continue                 # (no chevron: a list's 2 px row edge, fzf's, not a caret)
+                jj, ii = np.where(ink)
+                cx1 = int(ii.max()) + max(x - 40, 0)
+                cols = ink[:, :ii.max() + 1]
+                cx0 = cx1
+                while cx0 - 1 - max(x - 40, 0) >= 0 and cols[:, cx0 - 1 - max(x - 40, 0)].any():
+                    cx0 -= 1
+                part = ink[:, cx0 - max(x - 40, 0):cx1 - max(x - 40, 0) + 1]
+                pj = np.where(part.any(axis=1))[0]
+                px = left[pj[0]:pj[-1] + 1, cx0 - max(x - 40, 0):cx1 - max(x - 40, 0) + 1]
+                inks = [ink_name(v, pal) for v in px.reshape(-1, 3)
+                        if np.abs(v.astype(np.int16) - ground.astype(np.int16)).max() > 24]
+                name = max(set(inks), key=inks.count) or "no name"
+                hexes = {hx(v) for v in px.reshape(-1, 3) if np.abs(v.astype(np.int16) - ground.astype(np.int16)).max() > 24}
+                if (cx1 - cx0 + 1, int(pj[-1] - pj[0] + 1)) == (5, 10):     # (§7's chevron: else no search line's)
+                    found.append((theme, state, a, "caret", x, y, (5, 10, f"{name} {'/'.join(sorted(hexes))}", x - cx1 - 1)))
+            # (foot's block: 10 x 20 of accent but for its letter: its outline whole)
+            ring = np.ones_like(m)
+            for i in range(10):
+                ring &= shift(m, i, 0) & shift(m, i, 19)
+            for j in range(20):
+                ring &= shift(m, 0, j) & shift(m, 9, j)
+            ring &= ~shift(m, -1, 10) & ~shift(m, 10, 10) & ~shift(m, 5, -1) & ~shift(m, 5, 20)
+            for y, x in np.argwhere(ring):
+                found.append((theme, state, a, "block", int(x), int(y), None))
+    usuals = {}
+    for th in ("dark", "light"):
+        chevs = [c[6] for c in found if c[0] == th and c[3] == "caret"]
+        usuals[th] = max(set(chevs), key=chevs.count) if chevs else None
+    rows, lines, bad = {}, [], 0
+    for theme, state, a, kind, x, y, chev in found:
+        f = []
+        usual = usuals[theme]
+        if kind == "caret":
+            if chev != usual:
+                w, h, ink, air = chev
+                f.append(f"its chevron {w} x {h} `{ink}`, {air} px to the caret (the usual {usual[0]} x {usual[1]} `{usual[2]}`, {usual[3]} px; F15)")
+        what = "-" if chev is None else f"{chev[0]} x {chev[1]} `{chev[2]}`, {chev[3]} px"
+        lines.append(f"{theme}\t{state}\t{x}\t{y}\t{kind}\t{what}\t{'; '.join(f) or 'ok'}")
+        bad |= bool(f)
+        crop = a[max(y - 3, 0):y + 23, max(x - 44, 0):x + 14]
+        c = Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST)
+        if f:
+            ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+        rows.setdefault(f"{theme} {state}", []).append(c)
+    (out / "caret.tsv").write_text("theme\tstate\tx\ty\tkind\tits chevron\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(list(rows.items()), out / "caret.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    kinds = {kd: sum(1 for ln in lines if ln.split("\t")[4] == kd) for kd in ("caret", "block")}
+    print(f"caret: {kinds['caret']} carets, {kinds['block']} blocks on {len(rows)} shots, {off} off spec → {out}/caret.tsv, caret.png")
+    return 1 if bad else 0
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band", "level", "heading", "field"):
+    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band", "level", "heading", "field", "caret"):
         print(__doc__, file=sys.stderr)
         return 2
     sheets = pathlib.Path(argv[0])
@@ -1068,6 +1156,8 @@ def main(argv):
         return run_headings(sheets, out)
     if argv[1] == "field":
         return run_fields(sheets, out)
+    if argv[1] == "caret":
+        return run_carets(sheets, out)
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
         k = inks(theme)
