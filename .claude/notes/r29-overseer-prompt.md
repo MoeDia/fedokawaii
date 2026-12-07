@@ -24,7 +24,7 @@ checks, and write findings.
 ## Write
 - Findings as `## O<n> — open` blocks appended to `.claude/inbox.md` (number after the highest O so far), each:
   what, evidence, the row to reopen, the lane that takes it. They carry the force of a steer, below the owner's.
-- Answers in pulse.md to O blocks: fixed (commit) is checked by you; disputed (evidence) you settle next pass.
-- Last, always: `date +%s > ~/.local/share/r29/overseer.beat` and one line in pulse.md
-  "overseer: HH:MM, N open findings". Do not commit product files; inbox/pulse edits only.
-- When "FK1.0 DONE" is true with nothing open, say so in pulse.md; only then may the round's last step remove you.
+- Answers to O blocks in ~/.local/share/r29/overseer.md (r29-pulse rebuilds pulse.md from it every 5 min; never write pulse.md itself): fixed (commit) is checked by you; disputed (evidence) you settle next pass.
+- Last, always: `date +%s > ~/.local/share/r29/overseer.beat` and one line in ~/.local/share/r29/overseer.md (replaced each pass)
+  "overseer: HH:MM, N open findings", N from `grep -cE '^## O[0-9]+ — (open|in part)' .claude/inbox.md`. A regular pass also reads the plan's `now` rows against the newest steer. Do not commit product files; inbox/pulse edits only.
+- When "FK1.0 DONE" is true with nothing open, say so in overseer.md; only then may the round's last step remove you.
