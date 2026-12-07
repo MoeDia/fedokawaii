@@ -128,6 +128,47 @@ lacks "$t" $'\t240\t' "a key's top line taken for a separator"
 lacks "$t" $'\t280\t' "a picture's row taken for a separator"
 has "$t" $'dark\tmenus/lines\t347\t120\t214\tedge\trule\tone line in two inks: `edge2` at its start'
 
+case_ "separators, the blind spots cp4's reviewer named: a divider joined to its box's sides (├ ┤) is judged, not dropped (a box's own edges are); a 16 px stub off a junction is seen, and one in two inks said; a dotted rule (1 px every 2) is one, a dot missing said; the same line in another ink role in the other mood said"
+python3 -B - "$d" "$REPO" <<'TS_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+for t in ("dark", "light"):
+    c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (repo / f"configs/home/.config/fedokawaii/themes/{t}/panel.conf").read_text(), re.M))
+    rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+    im = Image.new("RGB", (600, 400), rgb("ground")); g = ImageDraw.Draw(im)
+    g.rectangle((20, 20, 300, 120), outline=rgb("edge2"))         # a box (its own edges: no separator)
+    g.line((21, 70, 299, 70), fill=rgb("edge2"))                  # its divider, ├ to ┤
+    g.line((340, 20, 340, 120), fill=rgb("edge2"))                # another box's side; stubs off it: ├ 16 px, then a label
+    g.line((341, 50, 356, 50), fill=rgb("edge2"))
+    g.line((341, 90, 346, 90), fill=rgb("edge2")); g.line((347, 90, 356, 90), fill=rgb("edge"))   # (two inks)
+    for x in range(20, 301, 2):                                   # a dotted rule, 1 px every 2
+        im.putpixel((x, 160), rgb("edge2"))
+    for x in range(20, 301, 2):                                   # one with a dot missing (a caret through it)
+        if x != 150:
+            im.putpixel((x, 200), rgb("edge2"))
+    for y in range(240, 260):                                     # a dither: no dotted rule
+        for x in range(20 + y % 2, 300, 2):
+            im.putpixel((x, y), rgb("edge2"))
+    g.line((20, 300, 300, 300), fill=rgb("edge2" if t == "dark" else "edge"))   # the same rule, edge in the light
+    (d / f"sep2/{t}/apps").mkdir(parents=True)
+    im.save(d / f"sep2/{t}/apps/boxes.png")
+TS_PY
+out=$(python3 -B "$tool" "$d/sep2" separator --out "$d/sep2out"); r=$?
+eq "$r" 1
+t=$(cat "$d/sep2out/separator.tsv")
+has "$t" $'dark\tapps/boxes\t20\t70\t281\tedge2\trule\tok' "a divider ├ to ┤ (its junction pixels its own)"
+lacks "$t" $'\t20\t20\t' "a box's top edge taken for a separator"
+lacks "$t" $'\t20\t120\t' "a box's bottom edge taken for a separator"
+has "$t" $'dark\tapps/boxes\t340\t50\t17\tedge2\trule\tok' "a 16 px stub off a junction"
+has "$t" $'dark\tapps/boxes\t347\t90\t10\tedge\trule\tone line in two inks: `edge2` at its start'
+has "$t" $'dark\tapps/boxes\t20\t160\t281\tedge2\tdotted\tok'
+has "$t" $'dark\tapps/boxes\t20\t200\t281\tedge2\tdotted\tbroken at x 150'
+lacks "$(grep -E $'\t(24[0-9]|25[0-9])\t' <<<"$t")" "dotted" "a dither taken for a dotted rule"
+has "$t" $'dark\tapps/boxes\t20\t300\t281\tedge2\trule\tthe light mood draws it `edge`'
+has "$t" $'light\tapps/boxes\t20\t300\t281\tedge\trule\tthe dark mood draws it `edge2`'
+has "$t" $'light\tapps/boxes\t20\t70\t281\tedge2\trule\tok' "the same ink in both moods: no finding"
+
 case_ "gold corners (cp1): a floating frame's four kanagu, each read in its own mirror, one a pixel off its art; a frame's four stairs at 2,2 (S221), one misshapen, one a pixel too far in; a yellow fill is no stair"
 python3 -B - "$d" "$REPO" <<'TC_PY'
 import pathlib, re, sys

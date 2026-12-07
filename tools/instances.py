@@ -279,7 +279,9 @@ NOT_OURS = ("apps/browser-page",)     # (a web page draws its own lines)
 
 def separators(a, pal, keys=()):
     """the lines of a shot: (y, x0, x1, ink, gaps) — runs on one row of one ink (within GLASS), gaps up to 4 bridged;
-    40 px or more, one row high, no side of its ink at either end"""
+    40 px or more (8 or more off a junction, or where the row goes on in another separator ink: btop's ├─ stubs),
+    one row high, no box's corner at either end (a side of its ink going only up or only down; a side going both ways
+    is a junction, ├ ┤: a divider, judged)"""
     packed = (a[:, :, 0].astype(np.int32) << 16 | a[:, :, 1].astype(np.int32) << 8 | a[:, :, 2]).ravel()
     g = int(np.bincount(packed).argmax())
     ground = (g >> 16, g >> 8 & 255, g & 255)
@@ -302,19 +304,27 @@ def separators(a, pal, keys=()):
             else:
                 lines.append([x0, x1, y, rgb, []])
         for x0, x1, _, rgb, gaps in lines:
-            if x1 - x0 + 1 < 40 or ink_name(rgb, pal) not in SEP_INKS:
+            if x1 - x0 + 1 < 8 or ink_name(rgb, pal) not in SEP_INKS:
                 continue
+            def side(x, up, y=y, rgb=rgb):
+                return 0 <= x < w and (near_row(a[y - 4:y, x], rgb).all() if up else near_row(a[y + 1:y + 5, x], rgb).all()) \
+                    if (y >= 4 if up else y + 5 <= h) else False
+            ends = [(x0 - 1, x0), (x1, x1 + 1)]
+            junction = any(side(x, 1) and side(x, 0) for e in ends for x in e)
+            onward = any(0 <= x < w and ink_name(a[y, x], pal) in SEP_INKS and not near(tuple(int(v) for v in a[y, x]), rgb)
+                         for x in (x0 - 1, x1 + 1))
+            if x1 - x0 + 1 < 40 and not ((junction or onward) and 0 < y < h - 1 and all(
+                    (np.abs(a[yy, x0 + 1:x1].astype(np.int16) - a[yy, x0 + 1].astype(np.int16)) <= GLASS).all() for yy in (y - 1, y + 1))):
+                continue                     # (a short one: off a junction or going on in another ink, paper over and under it
+                                             # inside its ends: a junction's side passes its end)
             if any(kx0 - 1 <= x0 and x1 <= kx1 + 1 and ky0 - 1 <= y <= ky1 + 1 for kx0, ky0, kx1, ky1 in keys):
                 continue                     # (a key's top line or foot)
             if near_row(a[y - 1, x0:x1 + 1], rgb).mean() > 0.5 or near_row(a[y + 1, x0:x1 + 1], rgb).mean() > 0.5:
                 continue                     # (two rows or more: a filled shape, not a line)
             if 2 <= y < h - 2 and len({tuple(np.median(a[yy, x0:x1 + 1], axis=0).astype(int)) for yy in (y - 2, y - 1, y + 1, y + 2)}) == 4:
                 continue                     # (in a picture: a wallpaper thumbnail's sky, a colour a row, one a value from the ink)
-            box = False
-            for x in (x0 - 1, x0, x1, x1 + 1):
-                if 0 <= x < w:
-                    if (y >= 4 and near_row(a[y - 4:y, x], rgb).all()) or (y + 5 <= h and near_row(a[y + 1:y + 5, x], rgb).all()):
-                        box = True
+            box = any(not any(side(x, 1) and side(x, 0) for x in e) and any(side(x, 1) or side(x, 0) for x in e)
+                      for e in ends)      # (an end on a corner: a side one way only)
             for x in (x0 - 1, x1 + 1):       # (a fitting at its end: a frame's edge, unless it is a waku's stop)
                 if 0 <= x < w:
                     stop = [ink_name(a[yy, x], pal) for yy in (y - 1, y + 1)] == ["kanagu_hi", "kanagu_lo"]
@@ -323,6 +333,33 @@ def separators(a, pal, keys=()):
                         box = True
             if not box:
                 out.append((y, x0, x1, ink_name(rgb, pal), gaps))
+    return out
+
+
+def dotted(a, pal):
+    """the dotted rules of a shot (the notes' page: 1 px every 2): (y, x0, x1, ink, gaps) — 20 dots or more of one
+    separator ink at a pitch of 2 on one row, each alone (no ink beside it on its row, nor on the rows over and under it
+    a pixel either side: a dither is no rule); one dot missing bridged and kept as a gap"""
+    h, w, _ = a.shape
+    out = []
+    for rgb, names in pal.items():
+        if names[0] not in SEP_INKS:
+            continue
+        m = mask(a, rgb, GLASS)
+        pad = np.zeros((h + 2, w + 2), bool)
+        pad[1:-1, 1:-1] = m
+        alone = m & ~pad[1:-1, :-2] & ~pad[1:-1, 2:] & ~pad[:-2, :-2] & ~pad[:-2, 2:] & ~pad[2:, :-2] & ~pad[2:, 2:]
+        for y in np.where(alone.sum(axis=1) >= 20)[0]:
+            xs = np.where(alone[y])[0].tolist()
+            run = [xs[0]]
+            for x in xs[1:] + [None]:
+                if x is not None and x - run[-1] in (2, 4):
+                    run.append(x)
+                    continue
+                if len(run) >= 20:
+                    gaps = [(p + 2, p + 2) for p, q in zip(run, run[1:], strict=False) if q - p == 4]
+                    out.append((int(y), run[0], run[-1], names[0], gaps))
+                run = [x]
     return out
 
 
@@ -364,6 +401,7 @@ def judge_separator(a, line, pal):
 
 def run_separators(sheets, out):
     rows, lines, bad = [], [], 0
+    found = {}      # (theme, state) → [(line, kind, findings)], the shot's array
     for theme in ("dark", "light"):
         pal = palette(theme)
         for p in sorted((sheets / theme).glob("*/*.png")):
@@ -372,25 +410,35 @@ def run_separators(sheets, out):
             a = np.asarray(Image.open(p).convert("RGB"))
             k = inks(theme)
             keys = typing_caps(a, k) + outlines(mask(a, k["edge2"])) + outlines(mask(a, k["muted"]))
-            found = separators(a, pal, keys)
-            if not found:
-                continue
-            state = f"{p.parent.name}/{p.stem}"
-            tiles = []
-            for ln in sorted(found, key=lambda t: (t[0], t[1])):
-                y, x0, x1, ink, _ = ln
-                kind, f = judge_separator(a, ln, pal)
-                lines.append(f"{theme}\t{state}\t{x0}\t{y}\t{x1 - x0 + 1}\t{ink}\t{kind}\t{'; '.join(f) or 'ok'}")
-                bad |= bool(f)
-                ends = [a[max(y - 4, 0):y + 5, max(x0 - 4, 0):x0 + 20], a[max(y - 4, 0):y + 5, max(x1 - 19, 0):x1 + 5]]
-                c = Image.new("RGB", (sum(e.shape[1] for e in ends) + 4, ends[0].shape[0]), (128, 128, 128))
-                c.paste(Image.fromarray(ends[0]), (0, 0))
-                c.paste(Image.fromarray(ends[1]), (ends[0].shape[1] + 4, 0))
-                c = c.resize((c.width * 4, c.height * 4), Image.NEAREST)
-                if f:
-                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
-                tiles.append(c)
-            rows.append((f"{theme} {state}", tiles))
+            judged = [(ln, *judge_separator(a, ln, pal)) for ln in separators(a, pal, keys)]
+            judged += [(ln, "dotted", [f"broken at x {ln[4][0][0]}" + (f" and {len(ln[4]) - 1} more" if len(ln[4]) > 1 else "")]
+                        if ln[4] else []) for ln in dotted(a, pal)]
+            if judged:
+                found[(theme, f"{p.parent.name}/{p.stem}")] = (sorted(judged, key=lambda t: (t[0][0], t[0][1])), a)
+    # (the same line, the same place, in another ink role in the other mood: light btop's `edge` beside every other
+    # light rule's `edge2`, cp4. A dashed track's quiet ink is the mood's own, build-themes)
+    where = {(th, st, ln[0], ln[1], ln[2]): (ln[3], kind) for (th, st), (js, _) in found.items() for ln, kind, _ in js}
+    for (th, st), (js, _) in found.items():
+        other = "light" if th == "dark" else "dark"
+        for ln, kind, f in js:
+            o = where.get((other, st, ln[0], ln[1], ln[2]))
+            if o and kind != "dashed" and o[1] != "dashed" and o[0] != ln[3]:
+                f.append(f"the {other} mood draws it `{o[0]}`")
+    for (theme, state), (js, a) in found.items():
+        tiles = []
+        for ln, kind, f in js:
+            y, x0, x1, ink, _ = ln
+            lines.append(f"{theme}\t{state}\t{x0}\t{y}\t{x1 - x0 + 1}\t{ink}\t{kind}\t{'; '.join(f) or 'ok'}")
+            bad |= bool(f)
+            ends = [a[max(y - 4, 0):y + 5, max(x0 - 4, 0):x0 + 20], a[max(y - 4, 0):y + 5, max(x1 - 19, 0):x1 + 5]]
+            c = Image.new("RGB", (sum(e.shape[1] for e in ends) + 4, ends[0].shape[0]), (128, 128, 128))
+            c.paste(Image.fromarray(ends[0]), (0, 0))
+            c.paste(Image.fromarray(ends[1]), (ends[0].shape[1] + 4, 0))
+            c = c.resize((c.width * 4, c.height * 4), Image.NEAREST)
+            if f:
+                ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+            tiles.append(c)
+        rows.append((f"{theme} {state}", tiles))
     (out / "separator.tsv").write_text("theme\tstate\tx\ty\tw\tink\tkind\tfinding\n" + "\n".join(lines) + "\n")
     sheet(rows, out / "separator.png")
     off = sum(1 for ln in lines if not ln.endswith("\tok"))
