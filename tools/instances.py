@@ -5,6 +5,7 @@ colour value or one spacing step is a finding, with its surface, state, theme an
 
     python3 -B tools/instances.py SHEETS keycap [--out DIR]     the keys: SHEETS/THEME/AREA/STATE.png (tools/sheets.sh)
     python3 -B tools/instances.py SHEETS separator [--out DIR]  the lines between things (S220: "line separators everywhere")
+    python3 -B tools/instances.py SHEETS corner [--out DIR]     the gold corners: the kanagu and the stair (cp1 Gold corners)
 
 keycap — a tile framed in one ink with its corner pixels left out: a panel's (`key` paper, an `edge2` frame and an
 `edge2` lip under it, 17 rows: §3, §4), a text screen's (no paper, the frame and a second foot row in the label's ink,
@@ -24,7 +25,18 @@ a pixel before the rail and after it, a 3 x 3 stud every 17 px, centred so the r
 gaps or more of one width at one pitch (a meter's track: the mixer's), listed, never a finding; `rule`, any other (its ink
 named: edge2, accent_lo …; seen through a terminal's glass a value or two off). A rule with a gap is broken.
 Out: DIR/separator.png (each line's two ends at 4x, a row a state), DIR/separator.tsv (theme, area/state, x, y, w,
-ink, kind, finding or "ok"). Exit 0 none off spec · 1 a finding · 2 misuse."""
+ink, kind, finding or "ok").
+
+corner — the frames' gold corners, each read in its own mirror so all four corners compare with one art. `kanagu`: the
+12 x 12 fitting of floating windows, notices and panels (KANAGU below, from the reference `notices/notice` 1502,42:
+pixels a row 10 12 10 9 7 7 6 4 4 3 2 1, the corner pixel clear, the 2 x 2 rivet at 3,3), found where two arms of
+`kanagu_hi` 6 px or longer meet a pixel off the corner; every one of its pixels against the art (a brass ink where the
+art has none is one too). `stair`: the bar's and a tiled window's (S221), rows of 4 3 2 1 in dwl.colors' `stair` from
+2,2 of its frame's corner (the hairline 8 px along both sides of it, the corner pixel drawn), found where two runs of 4
+meet with no stair ink before them nor 3,3 from where they meet (a fill is no stair) and a frame within 4 px; its
+shape and its place. Out: DIR/corner.png (each at
+4x with 3 px round it, a row a state), DIR/corner.tsv (theme, area/state, x, y, kind, which corner, finding or "ok").
+Exit 0 none off spec · 1 a finding · 2 misuse."""
 import pathlib
 import re
 import sys
@@ -336,8 +348,151 @@ def run_separators(sheets, out):
     return 1 if bad else 0
 
 
+KANAGU = ("·hhhhhhhhhh·",   # (h kanagu_hi, k kanagu, l kanagu_lo, r kanagu_rivet, · none of them: the corner pixel
+          "hkkkkkkkkkkl",   # and the hairline from 0,11 and 11,0 on)
+          "hkkkkkkkkl··",
+          "hkkrrklll···",
+          "hkkrrkl·····",
+          "hkkkkkl·····",
+          "hkklll······",
+          "hkkl········",
+          "hkkl········",
+          "hkl·········",
+          "hk··········",
+          "·l··········")
+KANAGU_INK = {"h": "kanagu_hi", "k": "kanagu", "l": "kanagu_lo", "r": "kanagu_rivet"}
+MIRRORS = {"tl": (1, 1), "tr": (-1, 1), "bl": (1, -1), "br": (-1, -1)}
+
+
+def stair_ink(theme):
+    t = re.search(r"^stair ([0-9a-f]{6})", (THEMES / theme / "dwl.colors").read_text(), re.M).group(1)
+    return tuple(int(t[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def read(a, x, y, dx, dy, n):
+    """the n x n pixels from x,y going dx, dy (the corner's mirror read as the top left); out of the shot: -1"""
+    h, w, _ = a.shape
+    out = np.full((n, n, 3), -1, np.int16)
+    for j in range(n):
+        for i in range(n):
+            xx, yy = x + dx * i, y + dy * j
+            if 0 <= xx < w and 0 <= yy < h:
+                out[j, i] = a[yy, xx]
+    return out
+
+
+def shift(m, dx, dy):
+    """m moved so that each pixel holds what is dx, dy from it (off the shot: False)"""
+    h, w = m.shape
+    p = np.pad(m, max(abs(dx), abs(dy)))
+    q = max(abs(dx), abs(dy))
+    return p[q + dy:q + dy + h, q + dx:q + dx + w]
+
+
+def meets(m, dx, dy, arm):
+    """the pixels off m from which an arm of m `arm` long goes dx along the row and dy down the column"""
+    ok = ~m
+    for i in range(1, arm + 1):
+        ok = ok & shift(m, dx * i, 0) & shift(m, 0, dy * i)
+    return ok
+
+
+def apexes(m, dx, dy, arm):
+    """the pixels of m from which it runs `arm` more along the row (dx) and down the column (dy), with none of m
+    before it either way"""
+    ok = m & ~shift(m, -dx, 0) & ~shift(m, 0, -dy)
+    for i in range(1, arm + 1):
+        ok = ok & shift(m, dx * i, 0) & shift(m, 0, dy * i)
+    return ok
+
+
+def judge_kanagu(cell, k):
+    """the pixels of one kanagu (its mirror read as the top left) off the art"""
+    brass = [np.array(k[n], np.int16) for n in ("kanagu_hi", "kanagu", "kanagu_lo")]
+    off = []
+    for j, row in enumerate(KANAGU):
+        for i, c in enumerate(row):
+            px = cell[j, i]
+            if c == "·":
+                bad = any(np.abs(px - b).max() <= GLASS for b in brass)
+            else:
+                bad = np.abs(px - np.array(k[KANAGU_INK[c]], np.int16)).max() > GLASS
+            if bad:
+                off.append((i, j))
+    return [f"{len(off)} px off the art, the first at {off[0][0]},{off[0][1]}"] if off else []
+
+
+def judge_stair(cell, ink):
+    """one stair (its mirror read as the top left, from its frame's corner pixel: the stair at 2,2) against S221: its
+    shape, and its frame's corner pixel drawn"""
+    f = []
+    st = (np.abs(cell - np.array(ink, np.int16)) <= GLASS).all(axis=2)
+    want = np.zeros(st.shape, bool)
+    for j, n in enumerate((4, 3, 2, 1)):
+        want[2 + j, 2:2 + n] = True
+    if (st != want).any():
+        j, i = np.argwhere(st != want)[0]
+        f.append(f"{int((st != want).sum())} px off the 4 3 2 1, the first at {i - 2},{j - 2}")
+    if (cell[0, 0] != cell[0, 4]).any():
+        f.append("its frame's corner pixel left out")
+    return f
+
+
+def run_corners(sheets, out):
+    rows, lines, bad = [], [], 0
+    for theme in ("dark", "light"):
+        k = {n: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+             for n, h in re.findall(r"^(\w+)=([0-9a-f]{6})", (THEMES / theme / "panel.conf").read_text(), re.M)}
+        st = stair_ink(theme)
+        for p in sorted((sheets / theme).glob("*/*.png")):
+            if p.name == "_base.png" or f"{p.parent.name}/{p.stem}" in NOT_OURS:
+                continue
+            a = np.asarray(Image.open(p).convert("RGB"))
+            found = []
+            hi, sm = mask(a, k["kanagu_hi"], GLASS), mask(a, st, GLASS)
+            for nm, (dx, dy) in MIRRORS.items():
+                for y, x in np.argwhere(meets(hi, dx, dy, 6)):
+                    found.append(("kanagu", nm, int(x), int(y), judge_kanagu(read(a, x, y, dx, dy, 12), k)))
+                for y, x in np.argwhere(apexes(sm, dx, dy, 3) & ~shift(sm, 3 * dx, 3 * dy)):   # (a triangle, not a fill)
+                    x, y = int(x), int(y)
+                    if not (0 <= x + 8 * dx < a.shape[1] and 0 <= y + 8 * dy < a.shape[0]):
+                        continue
+                    inside = tuple(a[y + 5 * dy, x + 5 * dx])
+                    for kk in range(1, 5):           # (its frame: the nearest row and column of one ink, not the inside's)
+                        if not (0 <= y - kk * dy < a.shape[0] and 0 <= x - kk * dx < a.shape[1]):
+                            break
+                        ink = {tuple(a[y - kk * dy, x + dx * i]) for i in range(-1, 8)} | {tuple(a[y + dy * j, x - kk * dx]) for j in range(-1, 8)}
+                        if len(ink) == 1 and ink != {inside}:
+                            fx, fy = x - kk * dx, y - kk * dy
+                            f = judge_stair(read(a, fx, fy, dx, dy, 10), st)
+                            found.append(("stair", nm, fx, fy, ([f"{kk},{kk} from its frame's corner (spec 2,2)"] if kk != 2 else []) + f))
+                            break
+            if not found:
+                continue
+            state = f"{p.parent.name}/{p.stem}"
+            tiles = []
+            for kind, nm, x, y, f in sorted(found, key=lambda t: (t[3], t[2])):
+                lines.append(f"{theme}\t{state}\t{x}\t{y}\t{kind}\t{nm}\t{'; '.join(f) or 'ok'}")
+                bad |= bool(f)
+                dx, dy = MIRRORS[nm]
+                n = 12 if kind == "kanagu" else 10
+                xs, ys = sorted((x - 3 * dx, x + dx * (n + 2))), sorted((y - 3 * dy, y + dy * (n + 2)))
+                crop = a[max(ys[0], 0):ys[1] + 1, max(xs[0], 0):xs[1] + 1]
+                c = Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST)
+                if f:
+                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+                tiles.append(c)
+            rows.append((f"{theme} {state}", tiles))
+    (out / "corner.tsv").write_text("theme\tstate\tx\ty\tkind\tcorner\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(rows, out / "corner.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    kinds = {kd: sum(1 for ln in lines if ln.split("\t")[4] == kd) for kd in ("kanagu", "stair")}
+    print(f"corner: {kinds['kanagu']} kanagu, {kinds['stair']} stairs on {len(rows)} shots, {off} off spec → {out}/corner.tsv, corner.png")
+    return 1 if bad else 0
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("keycap", "separator"):
+    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner"):
         print(__doc__, file=sys.stderr)
         return 2
     sheets = pathlib.Path(argv[0])
@@ -345,6 +500,8 @@ def main(argv):
     out.mkdir(parents=True, exist_ok=True)
     if argv[1] == "separator":
         return run_separators(sheets, out)
+    if argv[1] == "corner":
+        return run_corners(sheets, out)
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
         k = inks(theme)

@@ -119,4 +119,52 @@ has "$(grep $'\t60\t' <<<"$t")" "broken at x 95"
 lacks "$t" $'\t200\t' "a frame's edge running into its kanagu taken for a separator"
 lacks "$t" $'\t240\t' "a key's top line taken for a separator"
 
+case_ "gold corners (cp1): a floating frame's four kanagu, each read in its own mirror, one a pixel off its art; a frame's four stairs at 2,2 (S221), one misshapen, one a pixel too far in; a yellow fill is no stair"
+python3 -B - "$d" "$REPO" <<'TC_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+th = repo / "configs/home/.config/fedokawaii/themes/dark"
+c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (th / "panel.conf").read_text(), re.M))
+rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+st = I.stair_ink("dark")
+im = Image.new("RGB", (600, 300), rgb("ground")); g = ImageDraw.Draw(im)
+# a floating frame: the hairline 40,40 - 239,139, its four kanagu from the art (KANAGU), the top right's rivet a pixel short
+g.rectangle((40, 40, 239, 139), fill=rgb("surface"), outline=rgb("hair"))
+for nm, (cx, cy) in {"tl": (40, 40), "tr": (239, 40), "bl": (40, 139), "br": (239, 139)}.items():
+    dx, dy = I.MIRRORS[nm]
+    for j, row in enumerate(I.KANAGU):
+        for i, ch in enumerate(row):
+            if ch != "·" and not (nm == "tr" and (i, j) == (4, 4)):
+                im.putpixel((cx + dx * i, cy + dy * j), rgb(I.KANAGU_INK[ch]))
+    im.putpixel((cx, cy), rgb("ground"))
+# a tiled frame: the hairline 300,40 - 559,239, corners drawn, its four stairs at 2,2; the bottom left's misshapen
+# (its row of 3 made 4), the bottom right's a pixel further in (3,3)
+g.rectangle((300, 40, 559, 239), fill=rgb("ground"), outline=rgb("edge2"))
+for nm, (cx, cy) in {"tl": (300, 40), "tr": (559, 40), "bl": (300, 239), "br": (559, 239)}.items():
+    dx, dy = I.MIRRORS[nm]
+    o = 3 if nm == "br" else 2
+    for j, n in enumerate((4, 4 if nm == "bl" else 3, 2, 1)):
+        for i in range(n):
+            im.putpixel((cx + dx * (o + i), cy + dy * (o + j)), st)
+g.rectangle((400, 100, 430, 130), fill=st)                    # a yellow fill: no stair
+(d / "cor/dark/menus").mkdir(parents=True); (d / "cor/light/menus").mkdir(parents=True)
+im.save(d / "cor/dark/menus/corners.png")
+TC_PY
+out=$(python3 -B "$tool" "$d/cor" corner --out "$d/corout"); r=$?
+eq "$r" 1
+has "$out" "corner: 4 kanagu, 4 stairs on 1 shots, 3 off spec"
+t=$(cat "$d/corout/corner.tsv")
+has "$t" $'dark\tmenus/corners\t40\t40\tkanagu\ttl\tok'
+has "$t" $'dark\tmenus/corners\t239\t139\tkanagu\tbr\tok'
+has "$t" $'dark\tmenus/corners\t239\t40\tkanagu\ttr\t1 px off the art, the first at 4,4'
+has "$t" $'dark\tmenus/corners\t300\t40\tstair\ttl\tok'
+has "$t" $'dark\tmenus/corners\t559\t40\tstair\ttr\tok'
+has "$t" $'dark\tmenus/corners\t300\t239\tstair\tbl\t1 px off the 4 3 2 1, the first at 3,1'
+has "$t" $'dark\tmenus/corners\t559\t239\tstair\tbr\t3,3 from its frame\'s corner (spec 2,2); '
+has "$(grep $'\t559\t239\t' <<<"$t")" "px off the 4 3 2 1, the first at 0,0"
+lacks "$t" $'\t400\t100\t' "a yellow fill taken for a stair"
+[[ -s $d/corout/corner.png ]] && _ok || _no "no sheet"
+
 done_
