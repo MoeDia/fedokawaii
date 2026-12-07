@@ -4,11 +4,13 @@
 //                        axis_discrete(15 px, 1 step), frame — what libinput + wlroots send for a mouse
 //   vpointer finger DY   a touchpad's part: axis_source(finger), axis(DY), frame, then a stop frame
 //   vpointer move X Y    the pointer to X Y (absolute, on a 1920x1080 extent)
+//   vpointer hold X Y S  the pointer to X Y, its left button pressed, held S seconds, let go: a held item's look (cp1p)
 // wlrctl's scroll is a touchpad's smooth parts only: this is how a test sends a real wheel notch
 // (the master's T23 review 4 wrote it). Only for a headless dwl (tools/hl-dwl.sh, tools/kit.sh).
 // Build: wayland-scanner client-header tools/protocols/wlr-virtual-pointer-unstable-v1.xml vp-protocol.h
 //        wayland-scanner private-code  tools/protocols/wlr-virtual-pointer-unstable-v1.xml vp-protocol.c
 //        cc -O2 -o vpointer tools/vpointer.c vp-protocol.c -I. $(pkg-config --cflags --libs wayland-client)
+#include <linux/input-event-codes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,7 +37,7 @@ static void global_rm(void *d, struct wl_registry *r, uint32_t id) { (void)d; (v
 static const struct wl_registry_listener reg = { global_add, global_rm };
 
 int main(int argc, char **argv) {
-    if (argc < 3) { fprintf(stderr, "vp wheel N | finger DY | move X Y\n"); return 2; }
+    if (argc < 3) { fprintf(stderr, "vp wheel N | finger DY | move X Y | hold X Y S\n"); return 2; }
     struct wl_display *dpy = wl_display_connect(NULL);
     if (!dpy) { fprintf(stderr, "vp: no display\n"); return 1; }
     struct wl_registry *r = wl_display_get_registry(dpy);
@@ -66,6 +68,16 @@ int main(int argc, char **argv) {
         zwlr_virtual_pointer_v1_frame(p);
     } else if (!strcmp(argv[1], "move") && argc >= 4) {
         zwlr_virtual_pointer_v1_motion_absolute(p, now_ms(), atoi(argv[2]), atoi(argv[3]), 1920, 1080);
+        zwlr_virtual_pointer_v1_frame(p);
+    } else if (!strcmp(argv[1], "hold") && argc >= 5) {
+        zwlr_virtual_pointer_v1_motion_absolute(p, now_ms(), atoi(argv[2]), atoi(argv[3]), 1920, 1080);
+        zwlr_virtual_pointer_v1_frame(p);
+        wl_display_roundtrip(dpy);
+        zwlr_virtual_pointer_v1_button(p, now_ms(), BTN_LEFT, WL_POINTER_BUTTON_STATE_PRESSED);
+        zwlr_virtual_pointer_v1_frame(p);
+        wl_display_roundtrip(dpy);
+        usleep((useconds_t)(atof(argv[4]) * 1e6));
+        zwlr_virtual_pointer_v1_button(p, now_ms(), BTN_LEFT, WL_POINTER_BUTTON_STATE_RELEASED);
         zwlr_virtual_pointer_v1_frame(p);
     } else { fprintf(stderr, "vp: bad use\n"); return 2; }
     wl_display_roundtrip(dpy);

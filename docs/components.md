@@ -99,6 +99,25 @@ lip and its label in `text`. He asked for one game-like key: cp5 puts all three 
 for one pixel where the frame's glyph meets the letters' (books: x 549 and 610 on y 728, 744, 745) — fixed in cp5,
 test first.
 
+## At rest and pressed (S220.1; row cp1p, O151.2)
+
+Shot on Tue 08 Dec in the kit with the pointer's button held (`tools/vpointer.c hold X Y S`: the press, S seconds,
+the release), both themes, at rest beside held; the inks measured by script. Where nothing is drawn for a press, where
+that was looked for.
+
+| part | pressed | crop / where looked |
+|---|---|---|
+| a panel key (a hint: the calendar's ←, `menus/calendar` 805,270) | its label and its words go `strong` (dark `cab596` → `f5ecc2`, light `384741` → `121b1b`) while held; face `key` and frame `edge2` unchanged; it does not travel (no lip lost) | `pressed-key-{dark,light,4x}.png` (rest left, held right) |
+| a row (band and pointer: quick settings' bluetooth, 1660,146) | the cursor comes to it (the band `band`, the pointer) and its icon and name go `strong` instead of `text_on_select` until let go (kawa-panel `look(…, pressed)`); its action is done at the press — a switch flips then | `pressed-row-{dark,light,4x}.png` |
+| a switch, the pips | no look of their own: their row's (above); a press on the pips sets the level and starts a drag (kawa-panel `press`, `meter_at`) | the row's crop |
+| a seal tile (dialogs, the power menu) | a seal that asks a second press is **armed** by the first: its fill `accent_hi` instead of `accent`, the foot asks (kawa-panel `seal_tile`, :4008) | **not shot**: arming a power seal in a kit reaches the real `systemctl` (the kit has no stand-in for it); its look read from the code only — cp5 shoots it with a stand-in |
+| the keycap on a text screen (books' ctrl+a …) | none: a picture of a key in a TUI's hint line (letters of Sumi Icons Term), not a button | configs/home/.config/fedokawaii/screen.sh `screen_tile`: one ink, no state; no mouse reporting in it |
+| the typing lesson's key-cap | **none drawn** (finding **F24**): `Fingers._cap` has no down look; `art.Keyboard` has one — `down`: the key a row lower, its lip gone (kawatype/art.py:150-164) — but nothing fills `Keyboard.down` (only its `set()` at art.py:122), so his "game-like key" never goes down under the finger | cp5: the key pressed as the game's own (a row lower, no lip) when its key is typed |
+| the bar's tiles | none: `button:active` is reset (waybar/style.css:62); a press opens the tile's menu, whose look is the lit one (`.active`, `:hover`: `accent-text`, style.css:102-103) | style.css |
+| window frames | none: a press focuses (the focused hairline, `focus`) | dwl.patch `applyframe` |
+| a notice | none: a click puts it away (mako) | configs mako, src/mako/mako.patch: no pressed ink |
+| separators, headings, the field, the cursor, the text cursor, the scroll indicator, the stair and the kanagu | not pressable | — |
+
 ## The cursor
 
 | part | reference | measured | spec |
@@ -221,7 +240,8 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F18 | a chord on a text screen is one tile with its `+` and Super spelled ("ctrl+a", "super+z"); in a panel it is a tile a key, 2 px apart, Super the scroll | cp5 |
 | F19 | the calendar's ← and → keycaps: their labels 6 px from the top, 3 from the foot | cp5 |
 | F20 | a heading's name to its rule: 9 px, §4 says 8 | cp6 |
-| F21 | the shadow's column from the frame's third row, its corner pixel empty (§4: the second row) | cp2 |
-| F22 | the shadow's inks a step apart between dwl and mako | cp2 |
+| F21 | the shadow's column from the frame's third row, its corner pixel empty (§4: the second row) | cp6 (a floating frame's: S221 kept it as it was) |
+| F22 | the shadow's inks a step apart between dwl and mako | cp6 (floating frames, as F21) |
 | F23 | quick settings' pips end on x 1869, every other mark on x 1870 | cp6 |
+| F24 | the typing key-cap never goes down: `art.Keyboard.down` is never filled, `Fingers._cap` has no down look | cp5 |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |
