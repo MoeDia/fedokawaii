@@ -8,6 +8,8 @@ colour value or one spacing step is a finding, with its surface, state, theme an
     python3 -B tools/instances.py SHEETS corner [--out DIR]     the gold corners: the kanagu and the stair (cp1 Gold corners)
     python3 -B tools/instances.py SHEETS frame [--out DIR]      the frames those corners make: hairline and shadow (cp1 Frames)
     python3 -B tools/instances.py SHEETS band [--out DIR]       the cursor's band and its pointer (cp1 The cursor, §3)
+    python3 -B tools/instances.py SHEETS level [--out DIR]      the levels' pips and the switches (cp1 Levels and switches)
+    python3 -B tools/instances.py SHEETS heading [--out DIR]    a panel's headings, by their waku (cp1 Headings)
 
 keycap — a tile framed in one ink with its corner pixels left out: a panel's (`key` paper, an `edge2` frame and an
 `edge2` lip under it, 17 rows: §3, §4), a text screen's (no paper, the frame and a second foot row in the label's ink,
@@ -49,6 +51,18 @@ band — every cursor band (`band` ink, bands()): a panel's against §3 (21 rows
 the hairlines in the family, 8 in any other panel; the one pointer 5 x 9 from 6 px in, centred; its name
 `text_on_select`), a text screen's (no hairline near) listed for cp6. Out: DIR/band.png (both ends at 4x), DIR/band.tsv
 (theme, area/state, x, y, w, h, panel or text, finding or "ok").
+
+level — every level (pips(): 3 x 9 blocks of one ink at a pitch of 5, two or more, then its cells to 12) and every
+switch (switches(): an 18 x 9 outline of one ink) against §3: an empty pip one dot in its cell's middle on the middle
+row, `faint` (`muted` on the band); a switch on its knob filled 1 px in from the right in `text`, off hollow 1 px in from
+the left in `faint` (`muted` on the band). Out: DIR/level.png (each at 4x), DIR/level.tsv (theme, area/state, x, y,
+pips or switch, what it shows, finding or "ok").
+
+heading — every panel heading, found by its waku (separator kind `waku`): the name's `strong` ink to the rule's start
+stop against §4's 8 px (F20); from the panel's hairline the icon's middle and the name's cell on the face's 8 px grid,
+each against the heading most often met (§4 names no common origin: F11). Out: DIR/heading.png (icon to rule at 4x),
+DIR/heading.tsv (theme, area/state, x, y, the icon's size, its middle from the hairline, the name's cell, name to rule,
+finding or "ok").
 Exit 0 none off spec · 1 a finding · 2 misuse."""
 import pathlib
 import re
@@ -746,8 +760,203 @@ def run_bands(sheets, out):
     return 1 if bad else 0
 
 
+def pips(a, k, pal):
+    """the levels: 3 x 9 blocks of one ink (lit pips, nothing of it round them) in a row at a pitch of 5, then the
+    cells after them to 12; (x of the first, y, ink name, how many lit, the dots: (x, its ink name) of each empty cell)"""
+    out = []
+    for nm in ("text", "text_on_select", "muted"):
+        m = mask(a, k[nm])
+        blk = np.ones_like(m)
+        for j in range(9):
+            for i in range(3):
+                blk &= shift(m, i, j)
+        blk &= ~shift(m, -1, 4) & ~shift(m, 3, 4) & ~shift(m, 1, -1) & ~shift(m, 1, 9)
+        at = {(int(x), int(y)) for y, x in np.argwhere(blk)}
+        for x, y in sorted(at):
+            if (x - 5, y) in at:
+                continue                     # (not the first of its row)
+            n = 1
+            while (x + 5 * n, y) in at:
+                n += 1
+            if n < 2 and (x - 5, y) not in at:
+                continue                     # (a lone block: a letter's stroke, an I)
+            dots = []
+            for c in range(n, 12):
+                cell = a[y:y + 9, x + 5 * c - 1:x + 5 * c + 4]
+                inked = [(int(i) - 1, int(j), ink_name(cell[j, i], pal)) for j, i in np.argwhere(
+                    (cell != cell[0, 0]).any(axis=2))]
+                dots.append(inked)
+            out.append((x, y, nm, n, dots))
+    return out
+
+
+def judge_pips(level, on_band):
+    """a level against §3: 12 cells; every empty one a single dot on the pips' middle row (row 4), in its cell's middle
+    column (1), `faint` (`muted` on the band)"""
+    x, y, nm, n, dots = level
+    f = []
+    want = "muted" if on_band else "faint"
+    for c, inked in enumerate(dots, n):
+        if not inked:
+            f.append(f"cell {c + 1} empty with no dot")
+            break
+        if len(inked) != 1:
+            f.append(f"cell {c + 1}: {len(inked)} px, not a dot")
+            break
+        i, j, ink = inked[0]
+        if (i, j) != (1, 4):
+            f.append(f"the empty cells' dot on column {i} row {j} of the cell (spec its middle, 1,4)")
+            break
+        if ink != want:
+            f.append(f"the empty cells' dot `{ink}` (spec `{want}`)")
+            break
+    return f
+
+
+SWITCH = ("x" * 18, "x" + "." * 16 + "x") + tuple("x" + "." * 16 + "x" for _ in range(5)) + ("x" + "." * 16 + "x", "x" * 18)
+
+
+def switches(a, k):
+    """18 x 9 outlines of one ink, corners drawn, nothing of it round them: (x, y, ink name, state, findings) — on: the
+    5 x 5 knob filled 1 px in from the right; off: hollow 1 px in from the left"""
+    out = []
+    for nm in ("text", "faint", "muted", "text_on_select"):
+        m = mask(a, k[nm])
+        ok = np.ones_like(m)
+        for i in range(18):
+            ok &= shift(m, i, 0) & shift(m, i, 8)
+        for j in range(9):
+            ok &= shift(m, 0, j) & shift(m, 17, j)
+        ok &= ~shift(m, -1, 4) & ~shift(m, 18, 4)
+        for y, x in np.argwhere(ok):
+            x, y = int(x), int(y)
+            inner = m[y + 1:y + 8, x + 1:x + 17]
+            knob_on, knob_off = np.zeros((7, 16), bool), np.zeros((7, 16), bool)
+            knob_on[1:6, 10:15] = True
+            knob_off[1:6, 1:6] = True
+            knob_off[2:5, 2:5] = False
+            state = "on" if (inner == knob_on).all() else "off" if (inner == knob_off).all() else "?"
+            f = [] if state != "?" else ["its knob neither filled at the right (on) nor hollow at the left (off)"]
+            out.append((x, y, nm, state, f))
+    return out
+
+
+def run_levels(sheets, out):
+    rows, lines, bad = [], [], 0
+    for theme in ("dark", "light"):
+        k = theme_inks(theme)
+        pal = palette(theme)
+        for state, a in shots(sheets, theme):
+            bm = mask(a, k["band"])
+            found = []
+            for lv in pips(a, k, pal):
+                x, y = lv[0], lv[1]
+                on_band = bool(bm[y + 4, x - 2])
+                found.append(("pips", x, y, 59, f"{lv[3]} lit, `{lv[2]}`", judge_pips(lv, on_band)))
+            for x, y, nm, st, f in switches(a, k):
+                on_band = bool(bm[y + 4, x - 2])
+                want = ("muted" if on_band else "faint") if st == "off" else "text"
+                if st != "?" and nm != want:
+                    f = f + [f"`{nm}` (spec `{want}` {'on the band' if on_band else 'off it'})"]
+                found.append(("switch", x, y, 18, f"{st}, `{nm}`", f))
+            if not found:
+                continue
+            tiles = []
+            for kind, x, y, w, what, f in sorted(found, key=lambda t: (t[2], t[1])):
+                lines.append(f"{theme}\t{state}\t{x}\t{y}\t{kind}\t{what}\t{'; '.join(f) or 'ok'}")
+                bad |= bool(f)
+                crop = a[y - 3:y + 12, x - 3:x + w + 3]
+                c = Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST)
+                if f:
+                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+                tiles.append(c)
+            rows.append((f"{theme} {state}", tiles))
+    (out / "level.tsv").write_text("theme\tstate\tx\ty\tkind\twhat\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(rows, out / "level.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    kinds = {kd: sum(1 for ln in lines if ln.split("\t")[4] == kd) for kd in ("pips", "switch")}
+    print(f"level: {kinds['pips']} levels, {kinds['switch']} switches on {len(rows)} shots, {off} off spec → {out}/level.tsv, level.png")
+    return 1 if bad else 0
+
+
+def heading(a, line, k):
+    """a panel heading by its waku (line, from separators()): the name's `strong` ink on the rows round the rail
+    (row 10 of its 24) left of the start stop, words up to 12 px apart; the icon's `muted` within 24 px left of the
+    name; the panel's left hairline within 60 px of it. (stop x, rail y, the name's first and last x, the icon's box or
+    None, the hairline's x or None)"""
+    y, x0 = line[0], line[1]
+    stop = x0 - 1
+    rows = slice(max(y - 11, 0), y + 4)
+    st = mask(a[rows, max(stop - 400, 0):stop], k["strong"]).any(axis=0)
+    xs = np.where(st)[0] + max(stop - 400, 0)
+    if not len(xs):
+        return None
+    last = first = int(xs[-1])
+    for x in xs[::-1][1:]:
+        if first - x > 12:
+            break
+        first = int(x)
+    mu = mask(a[rows, max(first - 24, 0):first], k["muted"])
+    icon = None
+    if mu.any():
+        jj, ii = np.where(mu)
+        icon = (int(ii.min()) + max(first - 24, 0), int(jj.min()) + rows.start, int(ii.max()) + max(first - 24, 0), int(jj.max()) + rows.start)
+    left = (icon[0] if icon else first) - 1
+    hair = [x for x in range(left, max(left - 60, -1), -1) if mask(a[y:y + 1, x:x + 1], k["hair"])[0, 0]]
+    return stop, y, first, last, icon, (hair[0] if hair else None)
+
+
+def run_headings(sheets, out):
+    found = []
+    for theme in ("dark", "light"):
+        k, pal = theme_inks(theme), palette(theme)
+        for state, a in shots(sheets, theme):
+            keys = typing_caps(a, k) + outlines(mask(a, k["edge2"])) + outlines(mask(a, k["muted"]))
+            for ln in separators(a, pal, keys):
+                if judge_separator(a, ln, pal)[0] == "waku":
+                    h = heading(a, ln, k)
+                    if h:
+                        found.append((theme, state, a, h))
+    # (§4 names no common origin for the icon and the name: the heading most often met is the measure, F11)
+    # (§4 names no common origin for the icon and the name, F11: the heading most often met is the measure, from the
+    # panel's hairline: the icon's middle, in half pixels (centred by its ink: an odd width is a half off), and the
+    # cell of the face's 8 px grid the name's ink starts in (a letter's ink may start a pixel or two into its cell))
+    def usual(v):
+        v = [x for x in v if x is not None]
+        return max(set(v), key=v.count) if v else None
+    mids = [h[4][0] + h[4][2] - 2 * h[5] if h[4] and h[5] is not None else None for *_, h in found]
+    cells = [(h[2] - h[5] - 1) // 8 if h[5] is not None else None for *_, h in found]
+    um, uc = usual(mids), usual(cells)
+    rows, lines, bad = {}, [], 0
+    for (theme, state, a, (stop, y, first, last, icon, _)), mid, cell in zip(found, mids, cells, strict=True):
+        f = []
+        if stop - last - 1 != 8:
+            f.append(f"name to rule {stop - last - 1} px (§4: 8; F20)")
+        if icon is None:
+            f.append("no icon")
+        elif mid is not None and abs(mid - um) > 1:
+            f.append(f"the icon's middle {mid / 2:g} px from the hairline (the usual {um / 2:g})")
+        if cell is not None and cell != uc:
+            f.append(f"the name in cell {cell} from the hairline (the usual {uc})")
+        iw = f"{icon[2] - icon[0] + 1} x {icon[3] - icon[1] + 1}" if icon else "-"
+        lines.append(f"{theme}\t{state}\t{first}\t{y}\t{iw}\t{'-' if mid is None else f'{mid / 2:g}'}\t"
+                     f"{'-' if cell is None else cell}\t{stop - last - 1}\t{'; '.join(f) or 'ok'}")
+        bad |= bool(f)
+        x0 = (icon[0] if icon else first) - 6
+        crop = a[y - 14:y + 7, x0:stop + 8]
+        c = Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST)
+        if f:
+            ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+        rows.setdefault(f"{theme} {state}", []).append(c)
+    (out / "heading.tsv").write_text("theme\tstate\tx\ty\ticon\ticon's middle from the hairline\tname's cell\tname to rule\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(list(rows.items()), out / "heading.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    print(f"heading: {len(lines)} headings on {len(rows)} shots, {off} off spec → {out}/heading.tsv, heading.png")
+    return 1 if bad else 0
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band"):
+    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band", "level", "heading"):
         print(__doc__, file=sys.stderr)
         return 2
     sheets = pathlib.Path(argv[0])
@@ -761,6 +970,10 @@ def main(argv):
         return run_frames(sheets, out)
     if argv[1] == "band":
         return run_bands(sheets, out)
+    if argv[1] == "level":
+        return run_levels(sheets, out)
+    if argv[1] == "heading":
+        return run_headings(sheets, out)
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
         k = inks(theme)

@@ -177,6 +177,10 @@ shot for one, and §3/§4 keep one of the two.
 | rule | its stop 9 px after the name's ink (on both of the help's headings), on the row's row 10 (y 201); its end stop 8 px before a value at the rule's end | §4: 8 px, then the rule: **finding F20** |
 
 Crop: `heading-*.png`. A heading on a text screen: `rule-text` above (its icon and name: cp6).
+Every instance (row cp3, `tools/instances.py SHEETS heading`, Tue 08 Dec, 37 headings a theme on the gallery): the
+name in cell 5 from the panel's hairline and the icon's middle 24-25 px from it (the half pixel an odd width's) on all;
+name to rule 9 px on 35, 10 on 2 (`system/config`'s: its last letter's ink ends a pixel earlier in its cell) — the rule
+is placed from the name's advance, not its ink: F20 on every heading.
 
 ## The terminal: its cursor and its scroll indicator
 

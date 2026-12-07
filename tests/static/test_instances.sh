@@ -265,4 +265,87 @@ has "$t" $'dark\tmenus/bands\t700\t120\t300\t21\tpanel\tpaper to the hairlines 1
 has "$t" $'dark\tmenus/bands\t40\t220\t160\t20\ttext\tok'
 [[ -s $d/bdout/band.png ]] && _ok || _no "no sheet"
 
+case_ "levels and switches (§3): 12 pips, the lit ones 3 x 9 at a pitch of 5, an empty one a faint dot in its middle (muted on the band); a dot a pixel off its middle said; a switch on (knob filled at the right) and off (hollow at the left, faint), one off drawn in text said"
+python3 -B - "$d" "$REPO" <<'TL_PY'
+import pathlib, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+k = I.theme_inks("dark")
+im = Image.new("RGB", (400, 200), k["ground"]); g = ImageDraw.Draw(im)
+def level(x, y, lit, dot=1, band=False):
+    if band:
+        g.rectangle((x - 30, y - 6, x + 80, y + 14), fill=k["band"])
+    for c in range(12):
+        if c < lit:
+            g.rectangle((x + 5 * c, y, x + 5 * c + 2, y + 8), fill=k["text"])
+        else:
+            im.putpixel((x + 5 * c + dot, y + 4), k["muted" if band else "faint"])
+def switch(x, y, on, ink):
+    g.rectangle((x, y, x + 17, y + 8), outline=k[ink])
+    if on:
+        g.rectangle((x + 11, y + 2, x + 15, y + 6), fill=k[ink])
+    else:
+        g.rectangle((x + 2, y + 2, x + 6, y + 6), outline=k[ink])
+level(40, 20, 8)
+level(40, 50, 5, band=True)
+level(40, 80, 3, dot=2)                     # the dots a pixel right of the middle
+switch(200, 20, True, "text")
+switch(200, 50, False, "faint")
+switch(200, 80, False, "text")              # off in the lit ink
+(d / "lv/dark/quick").mkdir(parents=True); (d / "lv/light/quick").mkdir(parents=True)
+im.save(d / "lv/dark/quick/levels.png")
+TL_PY
+out=$(python3 -B "$tool" "$d/lv" level --out "$d/lvout"); r=$?
+eq "$r" 1
+has "$out" "level: 3 levels, 3 switches on 1 shots, 2 off spec"
+t=$(cat "$d/lvout/level.tsv")
+has "$t" $'dark\tquick/levels\t40\t20\tpips\t8 lit, `text`\tok'
+has "$t" $'dark\tquick/levels\t40\t50\tpips\t5 lit, `text`\tok'
+has "$t" $'dark\tquick/levels\t40\t80\tpips\t3 lit, `text`\tthe empty cells\' dot on column 2 row 4 of the cell (spec its middle, 1,4)'
+has "$t" $'dark\tquick/levels\t200\t20\tswitch\ton, `text`\tok'
+has "$t" $'dark\tquick/levels\t200\t50\tswitch\toff, `faint`\tok'
+has "$t" $'dark\tquick/levels\t200\t80\tswitch\toff, `text`\t`text` (spec `faint` off it)'
+[[ -s $d/lvout/level.png ]] && _ok || _no "no sheet"
+
+case_ "headings (§4): found by their waku; the name 8 px from the rule's stop, the icon's middle and the name's cell counted from the panel's hairline; a name 9 px from it (F20) and an icon 2 px off the others' said"
+python3 -B - "$d" "$REPO" <<'TH_PY'
+import pathlib, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+k = I.theme_inks("dark")
+im = Image.new("RGB", (700, 300), k["ground"]); g = ImageDraw.Draw(im)
+g.line((20, 10, 20, 290), fill=k["hair"])                    # the panel's left hairline
+def heading(y, name_w, gap=8, icon_dx=0):
+    # the icon 10 x 9 from x 40 (its middle 24.5 from the hairline), the name from x 61 (cell 5), the rail on y
+    g.rectangle((40 + icon_dx, y - 8, 49 + icon_dx, y), fill=k["muted"])
+    for c in range(name_w):
+        g.rectangle((61 + 8 * c, y - 8, 66 + 8 * c, y), fill=k["strong"])
+    s0 = 58 + 8 * name_w + gap + 1                           # (the name's last ink, 66 + 8 (n - 1), + gap: the start stop)
+    s1 = s0 + 26 + 17 * 5
+    g.line((s0 + 1, y, s1 - 1, y), fill=k["edge2"])
+    for x in (s0, s1):
+        im.putpixel((x, y - 1), k["kanagu_hi"]); im.putpixel((x, y), k["kanagu"]); im.putpixel((x, y + 1), k["kanagu_lo"])
+    for n in range(6):
+        cx = s0 + 13 + 17 * n
+        im.putpixel((cx, y - 1), k["kanagu_hi"]); im.putpixel((cx - 1, y), k["kanagu_hi"]); im.putpixel((cx, y), k["kanagu"])
+        im.putpixel((cx + 1, y), k["kanagu_lo"]); im.putpixel((cx, y + 1), k["kanagu_lo"])
+heading(40, 6)
+heading(90, 4)
+heading(140, 5, gap=9)
+heading(190, 5, icon_dx=2)
+(d / "hd/dark/menus").mkdir(parents=True); (d / "hd/light/menus").mkdir(parents=True)
+im.save(d / "hd/dark/menus/headings.png")
+TH_PY
+out=$(python3 -B "$tool" "$d/hd" heading --out "$d/hdout"); r=$?
+eq "$r" 1
+has "$out" "heading: 4 headings on 1 shots, 2 off spec"
+t=$(cat "$d/hdout/heading.tsv")
+has "$t" $'dark\tmenus/headings\t61\t40\t10 x 9\t24.5\t5\t8\tok'
+has "$t" $'dark\tmenus/headings\t61\t90\t10 x 9\t24.5\t5\t8\tok'
+has "$t" $'dark\tmenus/headings\t61\t140\t10 x 9\t24.5\t5\t9\tname to rule 9 px (§4: 8; F20)'
+has "$t" $'dark\tmenus/headings\t61\t190\t10 x 9\t26.5\t5\t8\tthe icon\'s middle 26.5 px from the hairline (the usual 24.5)'
+[[ -s $d/hdout/heading.png ]] && _ok || _no "no sheet"
+
 done_
