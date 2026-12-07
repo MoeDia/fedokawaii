@@ -939,7 +939,7 @@ What an exacting art director checks on every surface, in both moods, before it 
 3. Icons: 12 px beside words on one axis down a list, 14 alone, 16 the emblems; no kanji outside §13's three
    places; no two icons alike.
 4. Inks: tokens only (§1); vermilion only where §1 gives it a role; contrast as measured.
-5. Frame: one hairline and its shadow; no double frame, no inner rule, no rounded corner.
+5. Frame: one hairline (a window's square with its stair, no shadow; what floats of ours its shadow and kanagu, §4); no double frame, no inner rule, no rounded corner.
 6. States: hover, cursor, chosen, absent, busy drawn; one light at a time; opens clean.
 7. Motion, frame by frame at 144 Hz: the timing of §11 within a frame, eased, whole pixels, no
    stray pixel, no hard edge sweeping, input never held.

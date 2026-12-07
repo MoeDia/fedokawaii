@@ -42,8 +42,8 @@ same 4, 2 and the column).
 
 **Finding F1 (S220.2, O139): the bar's frame and a window's are three things apart**: its corner pixels are drawn, its
 corner is the stair, not the kanagu, and it casts no shadow. The hairline (ink and width) is already one. **Closed by
-S221** (above): a tiled window wears the bar's frame (dwl.patch `framestair`, `fittingpicture`; design-system §4
-"Frame, fixed").
+S221** (above): a tiled window wears the bar's frame, and by S222 a floating one too (dwl.patch `framelayout`,
+`stairpicture`; design-system §4 "Frame, fixed").
 
 **Finding F2: one name, two inks.** `gold` is the kanagu's body in `panel.conf` (dark `c5a56e`, light `e2b540`) and the
 lanterns' gold in `waybar.css` and `colors.sh` (dark `e2b540`, light `986f2d`): the bar's stair in the dark is the

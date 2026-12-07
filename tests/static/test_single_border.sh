@@ -98,47 +98,51 @@ python3 -B "$REPO/tools/border-check.py" "$d/under.png" --rods 82241f >"$d/out";
 python3 -B "$REPO/tools/border-check.py" "$d/gap.png" --rods 82241f >"$d/out"; [[ $? == 1 ]] && grep -q "silk's column" "$d/out" \
   && _ok || _no "a broken silk passed: $(cat "$d/out")"
 
-case_ "border-check --windows: app windows' frames (§12) pass, closed too; a second line, a broken shadow, a wrong kanagu, a stray line of the frame's ink, a frame under the closed 24 rows fail"
+case_ "border-check --windows: app windows' frames (§12; S221, S222: the bar's frame, tiled or floating) pass, closed too (12 rows, the two stairs one on the other); a second line, a shadow under a window, the brass in a corner (the frame before S222), a misshapen stair, a stray line of the frame's ink, a frame under the closed 12 rows fail"
 python3 -B - "$d" <<'TSB_PY'
 import sys
 from PIL import Image, ImageDraw
 d = sys.argv[1]
-desk, paper, hair, focus, s1, s2 = (0x18, 0x17, 0x15), (0x17, 0x16, 0x14), (0x80, 0x73, 0x5b), (0xeb, 0x53, 0x24), (0x13, 0x14, 0x14), (0x16, 0x16, 0x15)
-brass = ((0xd6, 0xc0, 0x9a), (0xc5, 0xa5, 0x6e), (0x74, 0x63, 0x46))
-def frame(g, x0, y0, x1, y1, ink, k=brass):
-    g.rectangle((x0, y0, x1, y1), fill=paper)
-    g.rectangle((x0, y0, x1, y1), outline=ink)
-    g.line((x0 + 1, y1 + 1, x1, y1 + 1), fill=s1); g.line((x0 + 2, y1 + 2, x1 + 1, y1 + 2), fill=s2)
-    g.line((x1 + 1, y0 + 2, x1 + 1, y1), fill=s2)
+desk, paper, rule, focus, s1, s2 = (0x10, 0x0e, 0x0d), (0x17, 0x16, 0x14), (0x60, 0x28, 0x1e), (0xeb, 0x53, 0x24), (0x01, 0x01, 0x01), (0x08, 0x07, 0x06)
+yellow, brass = (0xe2, 0xb5, 0x40), (0xc5, 0xa5, 0x6e)
+STAIR = ("......", "......", "..yyyy", "..yyy.", "..yy..", "..y...")
+def frame(g, x0, y0, x1, y1, ink, art=STAIR, shadow=False, kanagu=False):
+    g.rectangle((x0, y0, x1, y1), fill=paper, outline=ink)        # (the corner pixels drawn: square)
     for cx, cy, sx, sy in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
-        g.point((cx, cy), fill=desk)                       # (the corner pixel left out)
-        for i in range(1, 11):                              # (an arm along each edge, a rivet in the crook)
-            g.point((cx + sx * i, cy), fill=k[0]); g.point((cx, cy + sy * i), fill=k[0])
-            g.point((cx + sx * i, cy + sy), fill=k[1]); g.point((cx + sx, cy + sy * i), fill=k[1])
-        g.point((cx + 3 * sx, cy + 3 * sy), fill=k[2])
-def desk_(name, second=False, shadow=False, wrong=False, stray=False, short=False, closed=False):
+        for j, row in enumerate(art):
+            for i, ch in enumerate(row):
+                if ch == "y":
+                    g.point((cx + sx * i, cy + sy * j), fill=yellow)
+        if kanagu:      # (over the corner and its hairline, as dwl drew it until S222; the corner pixel left out)
+            g.point((cx, cy), fill=desk)
+            for i in range(1, 11):
+                for k in (0, 1):
+                    g.point((cx + sx * i, cy + sy * k), fill=brass); g.point((cx + sx * k, cy + sy * i), fill=brass)
+    if shadow:
+        g.line((x0 + 1, y1 + 1, x1, y1 + 1), fill=s1); g.line((x0 + 2, y1 + 2, x1 + 1, y1 + 2), fill=s2)
+        g.line((x1 + 1, y0 + 2, x1 + 1, y1), fill=s2)
+def desk_(name, second=False, shadow=False, kanagu=False, wrong=False, stray=False, short=False, closed=False):
     im = Image.new("RGB", (400, 300), desk)
     g = ImageDraw.Draw(im)
-    foot = 65 if closed else 50 if short else 250
-    frame(g, 20, 42, 199, foot, hair, k=brass[::-1] if wrong else brass)
-    frame(g, 208, 42, 379, 250, focus)
+    foot = 53 if closed else 50 if short else 250
+    art = ("......", "......", "..yyy.", "..yyy.", "..yy..", "..y...") if wrong else STAIR
+    frame(g, 20, 42, 199, foot, rule, art=art, kanagu=kanagu)
+    frame(g, 208, 42, 379, 250, focus, shadow=shadow)
     if second:      # (an old border left drawn under the new one)
         g.line((209, 44, 378, 44), fill=(0x2d, 0x25, 0x1e))
-    if shadow:      # (the shadow's first row left behind where the foot was)
-        g.line((100, 251, 150, 251), fill=desk)
     if stray:       # (a frame's hairline left on the desk)
-        g.line((30, 280, 180, 280), fill=hair)
+        g.line((30, 280, 180, 280), fill=rule)
     im.save(f"{d}/{name}.png")
 desk_("win"); desk_("closed", closed=True); desk_("second", second=True); desk_("shadow", shadow=True)
-desk_("wrong", wrong=True); desk_("stray", stray=True); desk_("short", short=True)
+desk_("kanagu", kanagu=True); desk_("wrong", wrong=True); desk_("stray", stray=True); desk_("short", short=True)
 TSB_PY
-w() { python3 -B "$REPO/tools/border-check.py" "$d/$1.png" --windows 80735b,eb5324 --like "$d/win.png" --moving >"$d/out"; }
+w() { python3 -B "$REPO/tools/border-check.py" "$d/$1.png" --windows 60281e,eb5324 --like "$d/win.png" --moving >"$d/out"; }
 w win && [[ $(grep -c 'one frame$' "$d/out") == 2 ]] && _ok || _no "two windows' frames failed: $(cat "$d/out")"
-w closed && _ok || _no "a window closed (24 rows, its kanagu one on the other) failed: $(cat "$d/out")"
+w closed && _ok || _no "a window closed (12 rows, its stairs one on the other) failed: $(cat "$d/out")"
 w second; [[ $? == 1 ]] && grep -q 'second line under the top hairline' "$d/out" && _ok || _no "a second line inside a window's frame passed: $(cat "$d/out")"
-w shadow; [[ $? == 1 ]] && grep -q "shadow's first row" "$d/out" && _ok || _no "a broken shadow passed: $(cat "$d/out")"
-w wrong; [[ $? == 1 ]] && grep -q 'kanagu is not' "$d/out" && _ok || _no "a kanagu unlike the reference passed: $(cat "$d/out")"
+w shadow; [[ $? == 1 ]] && grep -q "a shadow under it" "$d/out" && _ok || _no "a shadow under a window passed: $(cat "$d/out")"
+w kanagu; [[ $? == 1 ]] && grep -q 'stair is not' "$d/out" && _ok || _no "the brass in a window's corner passed: $(cat "$d/out")"
+w wrong; [[ $? == 1 ]] && grep -q 'stair is not' "$d/out" && _ok || _no "a stair unlike the reference passed: $(cat "$d/out")"
 w stray; [[ $? == 1 ]] && grep -q 'with no frame' "$d/out" && _ok || _no "a stray line of the frame's ink passed: $(cat "$d/out")"
-w short; [[ $? == 1 ]] && grep -q 'under the closed frame' "$d/out" && _ok || _no "a frame under 24 rows passed: $(cat "$d/out")"
-
+w short; [[ $? == 1 ]] && grep -q 'under the closed frame' "$d/out" && _ok || _no "a frame under 12 rows passed: $(cat "$d/out")"
 done_

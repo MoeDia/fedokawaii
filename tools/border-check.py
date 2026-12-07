@@ -29,10 +29,11 @@ the knobs, the silk, the hairlines and the ticks judged, not the shade or the li
 paper too short to judge (the rods closed or nearly) is no fault.
 
 An app window's frame (--windows: its hairline in one of the inks given, the focused one's and the others',
-§12; at rest or in motion, §11) is found by its top and bottom hairline, one run of one ink between the
-kanagu; it passes when its sides are that ink, its four kanagu are the still's (--like: the brass of the first
-frame in a picture at rest), its shadow's two rows and column one ink each, no second line runs inside it, no
-tick leaves a corner, and it is 24 rows at least (closed: the kanagu one on the other). A frame cut by the
+§12; at rest or in motion, §11) is the bar's, tiled or floating (S221, S222): found by its top and bottom hairline,
+one run of one ink corner to corner (the corner pixels drawn); it passes when its sides are that ink, its four
+stairs are the still's (--like: the first frame's in a picture at rest, 6 x 6 in each corner), no shadow lies under
+it or at its right, no second line runs inside it, no tick leaves a corner, and it is 12 rows at least (closed: the
+two stairs one on the other). A frame cut by the
 screen's edge (a workspace sliding) or partly under another window (a closing one's last picture) is passed
 over and counted; a run of a frame's ink with no frame to it fails.
 """
@@ -241,14 +242,14 @@ def rods(im, lacquer, moving=False):
     return bad, box
 
 
-CORNER = 12   # §4: a window's kanagu, 12 × 12 over its corner; its hairline shows from the 12th pixel
+CORNER = 6    # §4: a window's stair, 6 × 6 in its corner (STAIR_N in dwl.patch); the hairline whole past it
 
 
 def windows(im, inks, like=None):
     """Every app window's frame (§12) in inks (the hairline's, the focused one's …): [(box, bad)], and how many
     lay cut by the screen's edge (a workspace sliding). A frame: its top and bottom hairline the same run of one
-    ink between the kanagu, its sides that ink, its corners like (the brass of the reference's first frame), the
-    shadow's two rows and its column one ink each, no second line inside, no tick; closed, 24 rows (§11)."""
+    ink corner to corner, its sides that ink, its corners like (the stairs of the reference's first frame), no shadow,
+    no second line inside, no tick; closed, 12 rows (§11)."""
     W, H = im.size
     px = im.load()
     spans = {}    # (ink, first, last) -> the rows of a run of that ink 40 px or more, under the bar
@@ -265,7 +266,7 @@ def windows(im, inks, like=None):
     found, cut, lone, pairs = [], 0, [], []
     for (ink, a, b), rows in sorted(spans.items(), key=lambda s: (s[0][1], s[1][0])):
         for top, foot in zip(rows[::2], rows[1::2], strict=False):
-            x0, x1 = a - CORNER + 1, b + CORNER - 1
+            x0, x1 = a, b
             if a == 0 or b == W - 1 or x0 < 0 or x1 + 5 >= W or foot + 6 >= H:
                 cut += 1
                 continue
@@ -281,11 +282,11 @@ def windows(im, inks, like=None):
     hidden, stray = [], []
     for ink, a, b, j in lone:
         if any(o != (ink, a, b, j) and o[0] == ink and (o[1] == a or o[2] == b) for o in lone):
-            hidden.append((a - CORNER + 1, j, b + CORNER - 1, j))
+            hidden.append((a, j, b, j))
         elif any(x - 2 <= b + 1 <= x + 1 or x + w - 2 <= a - 1 <= x + w + 1 for x, y, w, h in boxes if y <= j < y + h):
-            hidden.append((a - CORNER + 1, j, b + CORNER - 1, j))
-        elif (got := under(im, boxes, ink, a - CORNER + 1, b + CORNER - 1, j)) is not None:
-            hidden.append((a - CORNER + 1, min(j, got), b + CORNER - 1, max(j, got)))
+            hidden.append((a, j, b, j))
+        elif (got := under(im, boxes, ink, a, b, j)) is not None:
+            hidden.append((a, min(j, got), b, max(j, got)))
         else:
             stray.append((ink, a, b, j))
     # (each frame judged where no other lies — the frame and the shadow of each, 3 px round)
@@ -337,7 +338,7 @@ def framebad(im, ink, x0, y0, x1, y1, like, others=()):
     px = Px()
     bad, h = [], y1 - y0 + 1
     if h < 2 * CORNER:
-        return [f"{h} rows tall: under the closed frame's 24 (the kanagu one on the other)"]
+        return [f"{h} rows tall: under the closed frame's {2 * CORNER} (the two stairs one on the other)"]
     ys = range(y0 + CORNER - 1, y1 - CORNER + 2)
     for name, x in (("left", x0), ("right", x1)):
         col = [c for c in (px[x, j] for j in ys) if c is not None]
@@ -348,8 +349,9 @@ def framebad(im, ink, x0, y0, x1, y1, like, others=()):
             cx, cy = (x0 if "left" in name else x1 - CORNER + 1), (y0 if "top" in name else y1 - CORNER + 1)
             if not all(free(i, j) for i in range(cx, cx + CORNER) for j in range(cy, cy + CORNER)):
                 continue
-            if any(w is not None and g != w for g, w in zip(got, want, strict=True)):
-                bad.append(f"{name}: the kanagu is not the reference's")
+            hair = [g for k, g in enumerate(got) if k < CORNER or k % CORNER == 0]   # (its hairline: square, whole)
+            if any(w is not None and g != w for g, w in zip(got, want, strict=True)) or set(hair) != {ink}:
+                bad.append(f"{name}: the stair is not the reference's")
     xs = range(x0 + CORNER, x1 - CORNER + 1)
     inside = [c for c in (px[i, j] for i in range(x0 + 5, x1 - 4, 7) for j in range(y0 + 5, y1 - 4, 7)) if c is not None]
     ground = max(set(inside), key=inside.count) if inside else None
@@ -365,23 +367,17 @@ def framebad(im, ink, x0, y0, x1, y1, like, others=()):
             col = [c for c in (px[x, j] for j in ys) if c is not None]
             if len(col) >= 40 and one(col) and far(col[0], ground) and h > 2 * CORNER + 8:
                 bad.append(f"{where}: a second line {d} px inside the hairline ({hexof(col[0])})")
-    # the shadow: darker than what lies 2 px further out at every pixel (on one ground, one ink; over another
-    # window's shadow, darker still) — never missing, never broken; unless what lies there is itself darker than
-    # what lies 2 px further again (a neighbour's own shadow, its foot just under this one's)
-    def dark(c):
-        return sum(c[:3])
-    for name, line, beyond, past in (
-            ("the shadow's first row", [px[i, y1 + 1] for i in xs], [px[i, y1 + 3] for i in xs], [px[i, y1 + 5] for i in xs]),
-            ("the shadow's second row", [px[i + 1, y1 + 2] for i in xs], [px[i + 1, y1 + 4] for i in xs], [px[i + 1, y1 + 6] for i in xs]),
-            ("the shadow's column", [px[x1 + 1, j + 1] for j in ys], [px[x1 + 3, j + 1] for j in ys], [px[x1 + 5, j + 1] for j in ys])):
-        kept = [(c, g, q) for c, g, q in zip(line, beyond, past, strict=True) if None not in (c, g, q)]
-        if len(kept) < 40:      # (what little shows of it beside another window: not judged)
+    # no shadow (S221, S222): the row under the bottom hairline and the column right of the right one are what
+    # lies 2 px further out, wherever both are free and that is one ground (a neighbour's own frame there: not judged)
+    for name, line, beyond in (
+            ("under it", [px[i, y1 + 1] for i in xs], [px[i, y1 + 3] for i in xs]),
+            ("at its right", [px[x1 + 1, j] for j in ys], [px[x1 + 3, j] for j in ys])):
+        kept = [(c, g) for c, g in zip(line, beyond, strict=True) if None not in (c, g)]
+        if len(kept) < 40 or not one([g for _, g in kept]):
             continue
-        gone = sum(dark(c) >= dark(g) and dark(g) >= dark(q) for c, g, q in kept)
-        if one([g for _, g, _ in kept]) and not one([c for c, _, _ in kept]) and not all(dark(c) < dark(g) for c, g, _ in kept):
-            bad.append(f"{name} is not one ink ({len({c for c, _, _ in kept})})")
-        elif gone:
-            bad.append(f"{name} is missing over {gone} px")
+        off = sum(c != g for c, g in kept)
+        if off > len(kept) // 2:
+            bad.append(f"a shadow {name} over {off} px ({hexof(kept[0][0])}): the fixed frame casts none")
     for corner, way, n in ticks(im, x0, y0, x1 - x0 + 1, h):
         cx, cy = (x0 if "left" in corner else x1), (y0 if "top" in corner else y1)
         if all(free(cx + dx, cy + dy) for dx in range(-TICK, TICK + 1) for dy in (-3, 0, 3)) \

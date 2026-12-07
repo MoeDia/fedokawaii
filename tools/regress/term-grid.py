@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 CELL_W, CELL_H, PAD = 8, 20, 8
-KANAGU = 12      # (dwl's brass in each window corner, from the hairline in: design-system's kanagu, on purpose)
+STAIR = 6        # (dwl's stair in each window corner, from the hairline in: design-system §4's fixed frame, on purpose)
 # screens of ours: the rule "never truncate with …" is theirs to keep; others draw their own
 OURS = {"prompt", "git", "clip", "books", "wallpaper", "system", "yazi", "wide"}
 # each screen's heading, whole wherever it has the room (cut at a word or fit: never "bo" for "books")
@@ -101,7 +101,7 @@ def judge(name, a, text):
         pad = np.zeros(a.shape[:2], bool)
         for s in strips:
             pad[s] = True
-        k = KANAGU - 1      # (the corners' brass begins on the hairline: KANAGU px with it, KANAGU - 1 inside)
+        k = STAIR - 1       # (the corner's stair block begins on the hairline: STAIR px with it, STAIR - 1 inside)
         for ys_, xs_ in ((slice(iy0, iy0 + k), slice(ix0, ix0 + k)), (slice(iy0, iy0 + k), slice(ix1 - k + 1, ix1 + 1)),
                          (slice(iy1 - k + 1, iy1 + 1), slice(ix0, ix0 + k)), (slice(iy1 - k + 1, iy1 + 1), slice(ix1 - k + 1, ix1 + 1))):
             pad[ys_, xs_] = False
