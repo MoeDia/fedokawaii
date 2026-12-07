@@ -48,4 +48,13 @@ echo keep >"$D/p/keep.txt"
 dojo reset >/dev/null 2>&1; [[ -f $D/p/keep.txt ]] && _ok || _no "reset deleted"
 has "$(box python3 -c 'print(1)')" "1"
 
+case_ "reset rebuilds the box: a package, a home file and a table made before it are gone, the tools are back"
+dojo db >/dev/null 2>&1; box psql -qc 'create table marker(x int)' >/dev/null
+box bash -c 'echo m >"$HOME/marker"; mkdir -p "$HOME/.local/bin"; echo "#!/bin/sh" >"$HOME/.local/bin/mytool"' >/dev/null
+has "$(box psql -tAc "select to_regclass('marker')")" "marker"
+dojo reset >/dev/null 2>&1; dojo db >/dev/null 2>&1
+[[ -z $(box bash -c 'ls "$HOME/marker" "$HOME/.local/bin/mytool" 2>/dev/null') ]] && _ok || _no "home file survived the reset"
+[[ -z $(box psql -tAc "select to_regclass('marker')") ]] && _ok || _no "the table survived the reset"
+for t in gcc cargo psql python3; do box bash -c "command -v $t" | grep -q "$t" && _ok || _no "$t missing after reset"; done
+
 done_
