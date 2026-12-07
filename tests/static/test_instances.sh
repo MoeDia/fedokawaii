@@ -167,4 +167,102 @@ has "$(grep $'\t559\t239\t' <<<"$t")" "px off the 4 3 2 1, the first at 0,0"
 lacks "$t" $'\t400\t100\t' "a yellow fill taken for a stair"
 [[ -s $d/corout/corner.png ]] && _ok || _no "no sheet"
 
+case_ "frames (cp1): four corners of a kind make a frame; a floating frame's shadow is dwl.colors' shadow1/shadow2 laid over what is under it (a value off, as mako's F22, said; its column left out, said); a tiled frame casts none"
+python3 -B - "$d" "$REPO" <<'TF_PY'
+import pathlib, re, sys
+import numpy as np
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+k, st, (sh1, sh2) = I.theme_inks("dark"), I.stair_ink("dark"), I.shadow_inks("dark")
+im = Image.new("RGB", (900, 400), k["ground"]); g = ImageDraw.Draw(im)
+blend = lambda s, u, floor=False: tuple(int(v) for v in (np.floor if floor else np.rint)(s[0] * s[1] + np.array(u, float) * (1 - s[1])))
+def floating(x0, y0, x1, y1, floor=False, column=True):
+    g.rectangle((x0, y0, x1, y1), fill=k["surface"], outline=k["hair"])
+    for x in range(x0 + 1, x1 + 1):
+        im.putpixel((x, y1 + 1), blend(sh1, k["ground"], floor))
+    for x in range(x0 + 2, x1 + 2):
+        im.putpixel((x, y1 + 2), blend(sh2, k["ground"], floor))
+    for y in range(y0 + 2, y1 + 1):
+        if column:
+            im.putpixel((x1 + 1, y), blend(sh2, k["ground"], floor))
+    for nm, (cx, cy) in {"tl": (x0, y0), "tr": (x1, y0), "bl": (x0, y1), "br": (x1, y1)}.items():
+        dx, dy = I.MIRRORS[nm]
+        for j, row in enumerate(I.KANAGU):
+            for i, ch in enumerate(row):
+                if ch != "·":
+                    im.putpixel((cx + dx * i, cy + dy * j), k[I.KANAGU_INK[ch]])
+        im.putpixel((cx, cy), k["ground"])
+def tiled(x0, y0, x1, y1, shadow=False):
+    g.rectangle((x0, y0, x1, y1), fill=k["ground"], outline=k["edge2"])
+    if shadow:
+        g.line((x0 + 1, y1 + 1, x1, y1 + 1), fill=k["inset"])
+    for nm, (cx, cy) in {"tl": (x0, y0), "tr": (x1, y0), "bl": (x0, y1), "br": (x1, y1)}.items():
+        dx, dy = I.MIRRORS[nm]
+        for j, n in enumerate((4, 3, 2, 1)):
+            for i in range(n):
+                im.putpixel((cx + dx * (2 + i), cy + dy * (2 + j)), st)
+floating(20, 20, 219, 119)                       # to spec
+floating(260, 20, 459, 119, floor=True)          # its shadow a value off (rounded down, mako's F22)
+floating(500, 20, 699, 119, column=False)        # no column right
+tiled(20, 200, 299, 359)
+tiled(340, 200, 619, 359, shadow=True)
+(d / "fr/dark/menus").mkdir(parents=True); (d / "fr/light/menus").mkdir(parents=True)
+im.save(d / "fr/dark/menus/frames.png")
+TF_PY
+out=$(python3 -B "$tool" "$d/fr" frame --out "$d/frout"); r=$?
+eq "$r" 1
+has "$out" "frame: 5 frames on 1 shots (0 corners in none: covered or cut), 3 off spec"
+t=$(cat "$d/frout/frame.tsv")
+has "$t" $'dark\tmenus/frames\t20\t20\t200\t100\tfloating\thair\t'
+has "$(grep $'\t20\t20\t' <<<"$t")" $'\tok'
+has "$(grep $'\t260\t20\t' <<<"$t")" "shadow px a value off the blend of dwl.colors' shadow1/shadow2"
+has "$(grep $'\t500\t20\t' <<<"$t")" "its column right: 98 px not the shadow's blend"
+has "$t" $'dark\tmenus/frames\t20\t200\t280\t160\ttiled\t'
+has "$(grep $'\t20\t200\t' <<<"$t")" $'\t-\tok'
+has "$(grep $'\t340\t200\t' <<<"$t")" "a shadow under it"
+[[ -s $d/frout/frame.png ]] && _ok || _no "no sheet"
+
+case_ "bands (§3): the family's band 214 wide with 20 px of paper, another panel's with 8, an instrument's of two rows (45) whose meter's red does not count as its pointer; a band a row short, one whose pointer stands a pixel off, one with 12 px of paper: each said; a band with no hairline is a text screen's, listed"
+python3 -B - "$d" "$REPO" <<'TB_PY'
+import pathlib, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+k = I.theme_inks("dark")
+im = Image.new("RGB", (1400, 400), k["ground"]); g = ImageDraw.Draw(im)
+def band(x0, y0, w, h, air, px=6, meter=False, hair=True):
+    if hair:
+        g.line((x0 - air - 1, y0 - 4, x0 - air - 1, y0 + h + 4), fill=k["hair"]); g.line((x0 + w + air, y0 - 4, x0 + w + air, y0 + h + 4), fill=k["hair"])
+    g.rectangle((x0, y0, x0 + w - 1, y0 + h - 1), fill=k["band"])
+    top = y0 + (h - 9) // 2
+    for j, n in enumerate(I.POINTER):
+        g.line((x0 + px, top + j, x0 + px + n - 1, top + j), fill=k["select_edge"])
+    g.rectangle((x0 + 40, top + 1, x0 + 60, top + 7), fill=k["text_on_select"])
+    if meter:   # (a meter across the band's middle rows, its fill the accent: select_edge's ink)
+        g.rectangle((x0 + 30, y0 + 28, x0 + w - 10, y0 + 37), fill=k["accent"])
+        g.rectangle((x0 + 2, y0 + 28, x0 + 29, y0 + 37), fill=k["ground"])
+band(40, 20, 214, 21, 20)                   # the family's
+band(340, 20, 300, 21, 8)                   # another panel's
+band(700, 20, 392, 45, 8, meter=True)       # an instrument
+band(40, 120, 214, 20, 20)                  # a row short
+band(340, 120, 300, 21, 8, px=7)            # its pointer a pixel off
+band(700, 120, 300, 21, 12)                 # 12 px of paper
+band(40, 220, 160, 20, 0, hair=False)       # a text screen's
+(d / "bd/dark/menus").mkdir(parents=True); (d / "bd/light/menus").mkdir(parents=True)
+im.save(d / "bd/dark/menus/bands.png")
+TB_PY
+out=$(python3 -B "$tool" "$d/bd" band --out "$d/bdout"); r=$?
+eq "$r" 1
+has "$out" "band: 7 bands on 1 shots, 3 off spec"
+t=$(cat "$d/bdout/band.tsv")
+has "$t" $'dark\tmenus/bands\t40\t20\t214\t21\tpanel\tok'
+has "$t" $'dark\tmenus/bands\t340\t20\t300\t21\tpanel\tok'
+has "$t" $'dark\tmenus/bands\t700\t20\t392\t45\tpanel\tok'
+has "$t" $'dark\tmenus/bands\t40\t120\t214\t20\tpanel\t20 rows (spec 21, an instrument\'s two rows 45)'
+has "$t" $'dark\tmenus/bands\t340\t120\t300\t21\tpanel\tits pointer from 7,6 of the band (spec 6,6)'
+has "$t" $'dark\tmenus/bands\t700\t120\t300\t21\tpanel\tpaper to the hairlines 12 px and 12 px (spec 8)'
+has "$t" $'dark\tmenus/bands\t40\t220\t160\t20\ttext\tok'
+[[ -s $d/bdout/band.png ]] && _ok || _no "no sheet"
+
 done_

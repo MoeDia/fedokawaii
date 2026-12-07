@@ -6,6 +6,8 @@ colour value or one spacing step is a finding, with its surface, state, theme an
     python3 -B tools/instances.py SHEETS keycap [--out DIR]     the keys: SHEETS/THEME/AREA/STATE.png (tools/sheets.sh)
     python3 -B tools/instances.py SHEETS separator [--out DIR]  the lines between things (S220: "line separators everywhere")
     python3 -B tools/instances.py SHEETS corner [--out DIR]     the gold corners: the kanagu and the stair (cp1 Gold corners)
+    python3 -B tools/instances.py SHEETS frame [--out DIR]      the frames those corners make: hairline and shadow (cp1 Frames)
+    python3 -B tools/instances.py SHEETS band [--out DIR]       the cursor's band and its pointer (cp1 The cursor, §3)
 
 keycap — a tile framed in one ink with its corner pixels left out: a panel's (`key` paper, an `edge2` frame and an
 `edge2` lip under it, 17 rows: §3, §4), a text screen's (no paper, the frame and a second foot row in the label's ink,
@@ -36,6 +38,17 @@ art has none is one too). `stair`: the bar's and a tiled window's (S221), rows o
 meet with no stair ink before them nor 3,3 from where they meet (a fill is no stair) and a frame within 4 px; its
 shape and its place. Out: DIR/corner.png (each at
 4x with 3 px round it, a row a state), DIR/corner.tsv (theme, area/state, x, y, kind, which corner, finding or "ok").
+
+frame — every frame four corners of one kind make (a covered or cut corner makes none, counted): its four hairlines
+past the fittings one ink; a floating frame's (kanagu) shadow, every pixel against dwl.colors' shadow1/shadow2 laid
+over what is under it (judge_frame); a tiled frame's (stair) none. Out: DIR/frame.png (its top-left corner and its
+bottom-right with the shadow at 4x), DIR/frame.tsv (theme, area/state, x, y, w, h, floating or tiled, the hairline's
+ink by name, the shadow's two inks, finding or "ok").
+
+band — every cursor band (`band` ink, bands()): a panel's against §3 (21 rows, an instrument's 45; 20 px of paper to
+the hairlines in the family, 8 in any other panel; the one pointer 5 x 9 from 6 px in, centred; its name
+`text_on_select`), a text screen's (no hairline near) listed for cp6. Out: DIR/band.png (both ends at 4x), DIR/band.tsv
+(theme, area/state, x, y, w, h, panel or text, finding or "ok").
 Exit 0 none off spec · 1 a finding · 2 misuse."""
 import pathlib
 import re
@@ -438,38 +451,50 @@ def judge_stair(cell, ink):
     return f
 
 
+def theme_inks(theme):
+    """every ink of panel.conf by name"""
+    return {n: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+            for n, h in re.findall(r"^(\w+)=([0-9a-f]{6})", (THEMES / theme / "panel.conf").read_text(), re.M)}
+
+
+def corners(a, k, st):
+    """every gold corner of a shot: (kind, which corner, x, y of its frame's corner pixel, findings)"""
+    found = []
+    hi, sm = mask(a, k["kanagu_hi"], GLASS), mask(a, st, GLASS)
+    for nm, (dx, dy) in MIRRORS.items():
+        for y, x in np.argwhere(meets(hi, dx, dy, 6)):
+            found.append(("kanagu", nm, int(x), int(y), judge_kanagu(read(a, x, y, dx, dy, 12), k)))
+        for y, x in np.argwhere(apexes(sm, dx, dy, 3) & ~shift(sm, 3 * dx, 3 * dy)):   # (a triangle, not a fill)
+            x, y = int(x), int(y)
+            if not (0 <= x + 8 * dx < a.shape[1] and 0 <= y + 8 * dy < a.shape[0]):
+                continue
+            inside = tuple(a[y + 5 * dy, x + 5 * dx])
+            for kk in range(1, 5):           # (its frame: the nearest row and column of one ink, not the inside's)
+                if not (0 <= y - kk * dy < a.shape[0] and 0 <= x - kk * dx < a.shape[1]):
+                    break
+                ink = {tuple(a[y - kk * dy, x + dx * i]) for i in range(-1, 8)} | {tuple(a[y + dy * j, x - kk * dx]) for j in range(-1, 8)}
+                if len(ink) == 1 and ink != {inside}:
+                    fx, fy = x - kk * dx, y - kk * dy
+                    f = judge_stair(read(a, fx, fy, dx, dy, 10), st)
+                    found.append(("stair", nm, fx, fy, ([f"{kk},{kk} from its frame's corner (spec 2,2)"] if kk != 2 else []) + f))
+                    break
+    return found
+
+
+def shots(sheets, theme):
+    for p in sorted((sheets / theme).glob("*/*.png")):
+        if p.name != "_base.png" and f"{p.parent.name}/{p.stem}" not in NOT_OURS:
+            yield f"{p.parent.name}/{p.stem}", np.asarray(Image.open(p).convert("RGB"))
+
+
 def run_corners(sheets, out):
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
-        k = {n: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-             for n, h in re.findall(r"^(\w+)=([0-9a-f]{6})", (THEMES / theme / "panel.conf").read_text(), re.M)}
-        st = stair_ink(theme)
-        for p in sorted((sheets / theme).glob("*/*.png")):
-            if p.name == "_base.png" or f"{p.parent.name}/{p.stem}" in NOT_OURS:
-                continue
-            a = np.asarray(Image.open(p).convert("RGB"))
-            found = []
-            hi, sm = mask(a, k["kanagu_hi"], GLASS), mask(a, st, GLASS)
-            for nm, (dx, dy) in MIRRORS.items():
-                for y, x in np.argwhere(meets(hi, dx, dy, 6)):
-                    found.append(("kanagu", nm, int(x), int(y), judge_kanagu(read(a, x, y, dx, dy, 12), k)))
-                for y, x in np.argwhere(apexes(sm, dx, dy, 3) & ~shift(sm, 3 * dx, 3 * dy)):   # (a triangle, not a fill)
-                    x, y = int(x), int(y)
-                    if not (0 <= x + 8 * dx < a.shape[1] and 0 <= y + 8 * dy < a.shape[0]):
-                        continue
-                    inside = tuple(a[y + 5 * dy, x + 5 * dx])
-                    for kk in range(1, 5):           # (its frame: the nearest row and column of one ink, not the inside's)
-                        if not (0 <= y - kk * dy < a.shape[0] and 0 <= x - kk * dx < a.shape[1]):
-                            break
-                        ink = {tuple(a[y - kk * dy, x + dx * i]) for i in range(-1, 8)} | {tuple(a[y + dy * j, x - kk * dx]) for j in range(-1, 8)}
-                        if len(ink) == 1 and ink != {inside}:
-                            fx, fy = x - kk * dx, y - kk * dy
-                            f = judge_stair(read(a, fx, fy, dx, dy, 10), st)
-                            found.append(("stair", nm, fx, fy, ([f"{kk},{kk} from its frame's corner (spec 2,2)"] if kk != 2 else []) + f))
-                            break
+        k, st = theme_inks(theme), stair_ink(theme)
+        for state, a in shots(sheets, theme):
+            found = corners(a, k, st)
             if not found:
                 continue
-            state = f"{p.parent.name}/{p.stem}"
             tiles = []
             for kind, nm, x, y, f in sorted(found, key=lambda t: (t[3], t[2])):
                 lines.append(f"{theme}\t{state}\t{x}\t{y}\t{kind}\t{nm}\t{'; '.join(f) or 'ok'}")
@@ -491,8 +516,238 @@ def run_corners(sheets, out):
     return 1 if bad else 0
 
 
+def shadow_inks(theme):
+    """dwl.colors' shadow1 and shadow2 (mako's shadow-color the same two): rgb and their alpha 0-1"""
+    t = dict(re.findall(r"^(shadow[12]) ([0-9a-f]{8})", (THEMES / theme / "dwl.colors").read_text(), re.M))
+    return [(np.array([int(t[n][i:i + 2], 16) for i in (0, 2, 4)], float), int(t[n][6:], 16) / 255) for n in ("shadow1", "shadow2")]
+
+
+def frames(found):
+    """the frames four corners of one kind make: (kind, x0, y0, x1, y1), each top left with the nearest top right on
+    its row and bottom left on its column whose bottom right is there too; and how many corners made none"""
+    out, used = [], set()
+    for kind in ("kanagu", "stair"):
+        at = {(nm, x, y) for kd, nm, x, y, _ in found if kd == kind}
+        for _, x0, y0 in sorted(c for c in at if c[0] == "tl"):
+            for x1 in sorted(x for nm, x, y in at if nm == "tr" and y == y0 and x > x0 + 16):
+                y1 = next((y for y in sorted(y for nm, x, y in at if nm == "bl" and x == x0 and y > y0 + 16)
+                           if ("br", x1, y) in at), None)
+                if y1 is not None:
+                    out.append((kind, x0, y0, x1, y1))
+                    used |= {("tl", x0, y0), ("tr", x1, y0), ("bl", x0, y1), ("br", x1, y1)}
+                    break
+    return out, sum(1 for kd, nm, x, y, _ in found if (nm, x, y) not in used)
+
+
+def hx(px):
+    return "%02x%02x%02x" % tuple(int(v) for v in px)
+
+
+def judge_frame(a, box, shades, names):
+    """(hairline ink, shadow inks, findings) of one frame: its four hairlines past the fittings one ink; a floating
+    frame's shadow (kanagu) two rows under, the first from x 1 to under the right hairline, the second from x 2 a pixel
+    further, the column right from the third row in the second's ink, its own corner left out — each pixel dwl.colors'
+    shadow1 or shadow2 laid over what is under it (read two rows further down, or two columns further right, where that
+    is flat), rounded: more than 2 off, or nearer what is under it than the blend, is its shape; 1 or 2 its ink; a
+    tiled one (stair) none"""
+    kind, x0, y0, x1, y1 = box
+    h, w, _ = a.shape
+    f = []
+    sides = {"top": a[y0, x0 + 12:x1 - 11], "bottom": a[y1, x0 + 12:x1 - 11],
+             "left": a[y0 + 12:y1 - 11, x0], "right": a[y0 + 12:y1 - 11, x1]}
+    inks = {}
+    for nm, px in sides.items():
+        if len(px) == 0:
+            continue
+        cs = {hx(v) for v in px}
+        main = max(cs, key=lambda c: sum(1 for v in px if hx(v) == c))
+        inks[nm] = main
+        if len(cs) > 1:
+            i = next(i for i, v in enumerate(px) if hx(v) != main)
+            f.append(f"{nm} hairline broken at {'x' if nm in ('top', 'bottom') else 'y'} "
+                     f"{(x0 + 12 if nm in ('top', 'bottom') else y0 + 12) + i} ({hx(px[i])})")
+    if len(set(inks.values())) > 1:
+        f.append("hairlines in " + ", ".join(f"{n} {c}" for n, c in inks.items()))
+    hair = names.get(inks.get("top", ""), inks.get("top", ""))
+    if y1 + 3 >= h or x1 + 3 >= w:
+        return hair, "", f + ["its shadow off the shot"] if kind == "kanagu" else f
+    r1 = a[y1 + 1, x0 + 1:x1 + 1]
+    if kind == "stair":
+        if len({hx(v) for v in r1}) == 1 and hx(r1[0]) != hx(a[y1 + 3, x0 + 1]):
+            f.append(f"a shadow under it ({hx(r1[0])})")
+        return hair, "", f
+    (s1, al1), (s2, al2) = shades
+    parts = {   # (each shadow pixel, the pixel under it: the same column two rows further, or the same row two further)
+        "its first row under": ([(x, y1 + 1) for x in range(x0 + 1, x1 + 1)], s1, al1),
+        "its second row under": ([(x, y1 + 2) for x in range(x0 + 2, x1 + 2)], s2, al2),
+        "its column right": ([(x1 + 1, y) for y in range(y0 + 2, y1 + 1)], s2, al2),
+        "its ends (the shadow's own corner, a pixel before each row and the column)":
+            ([(x0, y1 + 1), (x1 + 1, y1 + 1), (x0 + 1, y1 + 2), (x1 + 1, y0 + 1)], None, 0),
+        "a third row or a second column": ([(x, y1 + 3) for x in range(x0 + 2, x1 + 2)] + [(x1 + 2, y) for y in range(y0 + 2, y1 + 3)], None, 0)}
+    off, shape = [], []
+    for nm, (px, ink, al) in parts.items():
+        bad = 0
+        for x, y in px:
+            ux, uy = (x, y1 + 4) if y > y1 else (x1 + 3, y)
+            if ux + 1 >= w or uy + 1 >= h or (a[uy, ux] != (a[uy + 1, ux] if y > y1 else a[uy, ux + 1])).any():
+                continue                     # (what is under it not flat here: no telling)
+            under = a[uy, ux].astype(float)
+            want = np.rint(ink * al + under * (1 - al)) if ink is not None else under
+            d = int(np.abs(a[y, x] - want).max())
+            none = int(np.abs(a[y, x] - under).max())     # (a dark shadow2 over a dark ground: 2 values from it)
+            if d > 2 or (d and ink is None) or (ink is not None and d > none):
+                bad += 1
+            elif d:
+                off.append((x, y, hx(a[y, x]), hx(want)))
+        if bad:
+            shape.append(f"{nm}: {bad} px not the shadow's blend")
+    if off and not shape:
+        x, y, got, want = off[0]
+        f.append(f"{len(off)} shadow px a value off the blend of dwl.colors' shadow1/shadow2, the first {got} for {want} at {x},{y}")
+    return hair, f"{hx(a[y1 + 1, x0 + 1])} {hx(a[y1 + 2, x0 + 2])}", f + shape
+
+
+def run_frames(sheets, out):
+    rows, lines, bad, loose = [], [], 0, 0
+    for theme in ("dark", "light"):
+        k, st, shades = theme_inks(theme), stair_ink(theme), shadow_inks(theme)
+        names = {}
+        for src in ("dwl.colors", "panel.conf"):     # (the hairline's ink by its name: dwl's first, a window's)
+            for n, c in re.findall(r"^(\w+)[ =]([0-9a-f]{6})", (THEMES / theme / src).read_text(), re.M):
+                names.setdefault(c, n)
+        for state, a in shots(sheets, theme):
+            boxes, n = frames(corners(a, k, st))
+            loose += n
+            if not boxes:
+                continue
+            tiles = []
+            for box in sorted(boxes, key=lambda b: (b[2], b[1])):
+                kind, x0, y0, x1, y1 = box
+                hair, shade, f = judge_frame(a, box, shades, names)
+                lines.append(f"{theme}\t{state}\t{x0}\t{y0}\t{x1 - x0 + 1}\t{y1 - y0 + 1}\t"
+                             f"{'floating' if kind == 'kanagu' else 'tiled'}\t{hair}\t{shade or '-'}\t{'; '.join(f) or 'ok'}")
+                bad |= bool(f)
+                ends = [a[max(y0 - 3, 0):y0 + 17, max(x0 - 3, 0):x0 + 17], a[y1 - 16:y1 + 5, x1 - 16:x1 + 5]]
+                c = Image.new("RGB", (sum(e.shape[1] for e in ends) + 4, max(e.shape[0] for e in ends)), (128, 128, 128))
+                c.paste(Image.fromarray(ends[0]), (0, 0))
+                c.paste(Image.fromarray(ends[1]), (ends[0].shape[1] + 4, 0))
+                c = c.resize((c.width * 4, c.height * 4), Image.NEAREST)
+                if f:
+                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+                tiles.append(c)
+            rows.append((f"{theme} {state}", tiles))
+    (out / "frame.tsv").write_text("theme\tstate\tx\ty\tw\th\tkind\thairline\tshadow\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(rows, out / "frame.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    print(f"frame: {len(lines)} frames on {len(rows)} shots ({loose} corners in none: covered or cut), {off} off spec"
+          f" → {out}/frame.tsv, frame.png")
+    return 1 if bad else 0
+
+
+POINTER = (1, 2, 3, 4, 5, 4, 3, 2, 1)   # (the band's pointer, a row at a time: §4 Cursor)
+
+
+def bands(a, ink):
+    """the bands of ink in a shot: on each row, its pixels split where none come for more than 24 px (a picture on a
+    band is 16 wide at most); a part 60 px or more and half of it the ink, 4 rows or more on end with the same first and
+    last x, two such joined where the columns at both ends go on between them: (x0, y0, x1, y1)"""
+    m = mask(a, ink)
+    spans = {}
+    for y in np.where(m.sum(axis=1) >= 60)[0]:
+        xs = np.where(m[y])[0]
+        cuts = np.where(np.diff(xs) > 25)[0]
+        for part in np.split(xs, cuts + 1):
+            if len(part) >= 60 and len(part) * 2 >= part[-1] - part[0] + 1:
+                spans.setdefault((int(part[0]), int(part[-1])), []).append(int(y))
+    out = []
+    for (x0, x1), ys in spans.items():
+        run = [ys[0]]
+        for y in ys[1:] + [None]:
+            if y is not None and y == run[-1] + 1:
+                run.append(y)
+                continue
+            if len(run) >= 4:
+                out.append((x0, run[0], x1, run[-1]))
+            run = [y]
+    out.sort(key=lambda b: (b[0], b[2], b[1]))
+    merged = []     # (one band whose middle is mostly something else, an instrument's meter: its two ends' columns go on)
+    for b in out:
+        p = merged[-1] if merged else None
+        if p and (b[0], b[2]) == (p[0], p[2]) and all(m[y, b[0]] and m[y, b[2]] for y in range(p[3] + 1, b[1])):
+            merged[-1] = (p[0], p[1], p[2], b[3])
+        else:
+            merged.append(b)
+    return sorted(merged, key=lambda b: (b[1], b[0]))
+
+
+def judge_band(a, box, k):
+    """(kind, findings) of a cursor band: a panel's (a `hair` column within 40 px either side of its middle row) against
+    design-system §3: 21 rows (21 of a row's 24; an instrument's two rows 45, §3 instrument); the family's (214 wide) 20 px of paper from either hairline, any other panel's 8; its
+    pointer 5 x 9 of `select_edge` (1 2 3 4 5 4 3 2 1) in its first 16 columns, from 6 px in (its middle on 8), centred
+    on its rows; the name on it `text_on_select`. With no hairline it is a text screen's row (cp6): listed, not judged"""
+    x0, y0, x1, y1 = box
+    f = []
+    mid = (y0 + y1) // 2
+    hair = mask(a[mid:mid + 1], k["hair"])[0]
+    left = [x for x in range(x0 - 1, max(x0 - 40, -1), -1) if hair[x]]
+    right = [x for x in range(x1 + 1, min(x1 + 40, a.shape[1])) if hair[x]]
+    if not left and not right:
+        return "text", []
+    if (y1 - y0 + 1 - 21) % 24 or y1 - y0 + 1 < 21:
+        f.append(f"{y1 - y0 + 1} rows (spec 21, an instrument's two rows 45)")
+    air = (x0 - left[0] - 1 if left else None, right[0] - x1 - 1 if right else None)
+    want = 20 if x1 - x0 + 1 == 214 else 8
+    if air != (want, want):
+        f.append("paper to the hairlines " + " and ".join("none in 40 px" if v is None else f"{v} px" for v in air) + f" (spec {want})")
+    pm = mask(a[y0:y1 + 1, x0:x0 + 16], k["select_edge"])
+    if not pm.any():
+        f.append("no pointer")
+    else:
+        ys, xs = np.where(pm)
+        widths = tuple(int(pm[y].sum()) for y in range(ys.min(), ys.max() + 1))
+        if widths != POINTER:
+            f.append(f"its pointer's rows {' '.join(map(str, widths))} (spec 1 2 3 4 5 4 3 2 1)")
+        elif xs.min() != 6 or ys.min() - 0 != (y1 - y0 + 1 - 9) // 2:
+            f.append(f"its pointer from {xs.min()},{ys.min()} of the band (spec 6,{(y1 - y0 + 1 - 9) // 2})")
+    words = a[y0:y1 + 1, x0 + 16:x1 - 15].reshape(-1, 3)
+    inks = {tuple(int(v) for v in px) for px in words} - {k["band"], k["select_edge"]}
+    if inks and k["text_on_select"] not in inks:
+        f.append("its name not `text_on_select`")
+    return "panel", f
+
+
+def run_bands(sheets, out):
+    rows, lines, bad = [], [], 0
+    for theme in ("dark", "light"):
+        k = theme_inks(theme)
+        for state, a in shots(sheets, theme):
+            found = bands(a, k["band"])
+            if not found:
+                continue
+            tiles = []
+            for box in found:
+                x0, y0, x1, y1 = box
+                kind, f = judge_band(a, box, k)
+                lines.append(f"{theme}\t{state}\t{x0}\t{y0}\t{x1 - x0 + 1}\t{y1 - y0 + 1}\t{kind}\t{'; '.join(f) or 'ok'}")
+                bad |= bool(f)
+                ends = [a[y0 - 3:y1 + 4, max(x0 - 24, 0):x0 + 40], a[y0 - 3:y1 + 4, x1 - 20:x1 + 25]]
+                c = Image.new("RGB", (sum(e.shape[1] for e in ends) + 4, ends[0].shape[0]), (128, 128, 128))
+                c.paste(Image.fromarray(ends[0]), (0, 0))
+                c.paste(Image.fromarray(ends[1]), (ends[0].shape[1] + 4, 0))
+                c = c.resize((c.width * 4, c.height * 4), Image.NEAREST)
+                if f:
+                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+                tiles.append(c)
+            rows.append((f"{theme} {state}", tiles))
+    (out / "band.tsv").write_text("theme\tstate\tx\ty\tw\th\tkind\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(rows, out / "band.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    print(f"band: {len(lines)} bands on {len(rows)} shots, {off} off spec → {out}/band.tsv, band.png")
+    return 1 if bad else 0
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner"):
+    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band"):
         print(__doc__, file=sys.stderr)
         return 2
     sheets = pathlib.Path(argv[0])
@@ -502,6 +757,10 @@ def main(argv):
         return run_separators(sheets, out)
     if argv[1] == "corner":
         return run_corners(sheets, out)
+    if argv[1] == "frame":
+        return run_frames(sheets, out)
+    if argv[1] == "band":
+        return run_bands(sheets, out)
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
         k = inks(theme)

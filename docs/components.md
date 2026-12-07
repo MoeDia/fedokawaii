@@ -52,7 +52,11 @@ the bar's weather sign, `e2b540` / `986f2d`) keeps its name: it is no frame.
 own ground), but the one border spec of cp2 says which stay. **Finding F21:** §4 starts the shadow's column at the
 frame's second row; dwl and mako start it at the third, and leave the shadow's own corner pixel out (in the light
 mood a bright pixel inside the shadow). **Finding F22:** the shadow's inks are a step apart between dwl and mako
-(`111112`/`10100f` against `101111`/`100f0f`; light `9e9584`/`cdc6b3` against `9d9583`/`cdc5b3`).
+(`111112`/`10100f` against `101111`/`100f0f`; light `9e9584`/`cdc6b3` against `9d9583`/`cdc5b3`). The cause (row cp3, Tue 08 Dec): both lay the
+same `shadow1`/`shadow2` (dwl.colors, mako's `shadow-color`) over what is under them; dwl's pixels are the blend rounded
+(over the desk's `100e0d`: 16.7 17.3 17.7 → `111112`), mako's a value under it on every pixel (rounded down): `python3 -B
+tools/instances.py SHEETS frame` says so on all 15 of mako's frames a theme on the gallery, on none of dwl's 201 (23
+floating, 178 tiled).
 
 **Finding F8: his desktop is behind the tree.** The live `dwl.colors` are of 13 Nov (light `border 343a35`, dark
 `80735b`); the tree's are `b07864` and `60281e` (25 Nov, B4 G1-03). `live-window-light.png` shows a window's hairline the tree no longer draws. The installed `panel.conf` too (cp1p's reviewer, Tue 08 Dec): light `text_on_select` `713724` live, `5f3223` in the tree — a kit without `--repo-art` draws the old ink. An apply
