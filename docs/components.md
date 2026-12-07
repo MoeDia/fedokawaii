@@ -264,4 +264,5 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F23 | quick settings' pips end on x 1869, every other mark on x 1870 | cp6 |
 | F24 | the typing lesson's key-cap never goes down under the finger (`Fingers._cap` has no pressed look) | cp5 |
 | F25 | a held row leaves the accent (`strong` under the press, `text_on_select` under the cursor) | cp6 |
+| F26 | the calculator's field: its equals' middle on x 23 of the inset, every other field's sign on 24, the icon column's (`art/icons.txt` `@equals` is drawn in the search line's chevron box; cp3's `instances.py field`, all 3 states both themes) | cp6 |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |

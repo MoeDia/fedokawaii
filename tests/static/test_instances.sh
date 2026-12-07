@@ -348,4 +348,45 @@ has "$t" $'dark\tmenus/headings\t61\t140\t10 x 9\t24.5\t5\t9\tname to rule 9 px 
 has "$t" $'dark\tmenus/headings\t61\t190\t10 x 9\t26.5\t5\t8\tthe icon\'s middle 26.5 px from the hairline (the usual 24.5)'
 [[ -s $d/hdout/heading.png ]] && _ok || _no "no sheet"
 
+case_ "fields (§4 Field): an inset 21 rows, 8 px of paper (20 in the family), its accent_lo rule, its sign faint with its middle on the icon column's (24,10), the find sign drawn as FIND, the cursor a 7 x 11 accent block from 40,5; a sign a pixel left (F26) and a cursor a row short said; an inset with no hairline near is no panel's"
+python3 -B - "$d" "$REPO" <<'TD_PY'
+import pathlib, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+sys.path.insert(0, str(repo / "tools")); import instances as I
+k = I.theme_inks("dark")
+im = Image.new("RGB", (900, 300), k["ground"]); g = ImageDraw.Draw(im)
+def field(x0, y0, w, air, sign="find", cur_h=11, hair=True):
+    if hair:
+        g.line((x0 - air - 1, y0 - 4, x0 - air - 1, y0 + 26), fill=k["hair"]); g.line((x0 + w + air, y0 - 4, x0 + w + air, y0 + 26), fill=k["hair"])
+    g.rectangle((x0, y0, x0 + w - 1, y0 + 20), fill=k["inset"])
+    g.line((x0, y0 + 21, x0 + w - 1, y0 + 21), fill=k["accent_lo"])
+    if sign == "find":
+        for j, row in enumerate(I.FIND):
+            for i, c in enumerate(row):
+                if c == "x":
+                    im.putpixel((x0 + 20 + i, y0 + 6 + j), k["faint"])
+    else:       # an equals 5 wide, its middle on x0 + 24 (or a pixel left)
+        dx = 22 if sign == "equals" else 21
+        g.line((x0 + dx, y0 + 8, x0 + dx + 4, y0 + 8), fill=k["faint"]); g.line((x0 + dx, y0 + 11, x0 + dx + 4, y0 + 11), fill=k["faint"])
+    g.rectangle((x0 + 40, y0 + 5, x0 + 46, y0 + 4 + cur_h), fill=k["accent"])
+field(40, 20, 214, 20)
+field(340, 20, 400, 8, sign="equals")
+field(40, 80, 400, 8, sign="equals-left")
+field(500, 80, 300, 8, cur_h=10)
+field(40, 160, 300, 0, hair=False)
+(d / "fd/dark/apps").mkdir(parents=True); (d / "fd/light/apps").mkdir(parents=True)
+im.save(d / "fd/dark/apps/fields.png")
+TD_PY
+out=$(python3 -B "$tool" "$d/fd" field --out "$d/fdout"); r=$?
+eq "$r" 1
+has "$out" "field: 4 fields on 1 shots, 2 off spec"
+t=$(cat "$d/fdout/field.tsv")
+has "$t" $'dark\tapps/fields\t40\t20\t214\t21\tok'
+has "$t" $'dark\tapps/fields\t340\t20\t400\t21\tok'
+has "$t" $'dark\tapps/fields\t40\t80\t400\t21\tits sign\'s middle 23,9.5 (spec the icon column\'s, 24,10)'
+has "$t" $'dark\tapps/fields\t500\t80\t300\t21\tits cursor 7 x 10 (spec a 7 x 11 block)'
+lacks "$t" $'\t160\t' "an inset with no hairline taken for a panel's field"
+[[ -s $d/fdout/field.png ]] && _ok || _no "no sheet"
+
 done_

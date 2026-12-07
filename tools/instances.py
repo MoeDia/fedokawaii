@@ -10,6 +10,7 @@ colour value or one spacing step is a finding, with its surface, state, theme an
     python3 -B tools/instances.py SHEETS band [--out DIR]       the cursor's band and its pointer (cp1 The cursor, §3)
     python3 -B tools/instances.py SHEETS level [--out DIR]      the levels' pips and the switches (cp1 Levels and switches)
     python3 -B tools/instances.py SHEETS heading [--out DIR]    a panel's headings, by their waku (cp1 Headings)
+    python3 -B tools/instances.py SHEETS field [--out DIR]      a panel's field: inset, sign, cursor, rule (cp1 The field)
 
 keycap — a tile framed in one ink with its corner pixels left out: a panel's (`key` paper, an `edge2` frame and an
 `edge2` lip under it, 17 rows: §3, §4), a text screen's (no paper, the frame and a second foot row in the label's ink,
@@ -63,6 +64,11 @@ stop against §4's 8 px (F20); from the panel's hairline the icon's middle and t
 each against the heading most often met (§4 names no common origin: F11). Out: DIR/heading.png (icon to rule at 4x),
 DIR/heading.tsv (theme, area/state, x, y, the icon's size, its middle from the hairline, the name's cell, name to rule,
 finding or "ok").
+
+field — every panel's field (an `inset` band with a hairline within 40 px) against §4 Field (judge_field): 21 rows,
+its paper as a band's, its `accent_lo` rule, its `faint` sign's middle on the icon column's, the find sign as FIND, the
+cursor a 7 x 11 `accent` block. Out: DIR/field.png (its first 64 columns at 4x), DIR/field.tsv (theme, area/state, x,
+y, w, h, finding or "ok").
 Exit 0 none off spec · 1 a finding · 2 misuse."""
 import pathlib
 import re
@@ -955,8 +961,94 @@ def run_headings(sheets, out):
     return 1 if bad else 0
 
 
+FIND = ("·xxxx····",   # (the find sign, 9 x 9 from 20,6 of the inset: cp1 The field, `menus/help` 584,143)
+        "x····x···",
+        "x····x···",
+        "x····x···",
+        "x····x···",
+        "·xxxx····",
+        "·····xx··",
+        "······xx·",
+        "·······xx")
+
+
+def judge_field(a, box, k):
+    """a panel's field (an `inset` band) against cp1: 21 rows; the paper to the hairlines as a band's (20 in the family,
+    8 in any other panel); the `accent_lo` rule under it, its width; its sign `faint`, its middle on the icon column's
+    (24,10 of the inset; an even size a half off), the find sign drawn as FIND (§4 Field: the calculator's an equals, a
+    password's a lock); the cursor a 7 x 11 `accent` block from row 5, from x 40 when nothing is typed"""
+    x0, y0, x1, y1 = box
+    f = []
+    if y1 - y0 + 1 != 21:
+        f.append(f"{y1 - y0 + 1} rows (spec 21)")
+    mid = (y0 + y1) // 2
+    hair = mask(a[mid:mid + 1], k["hair"])[0]
+    left = [x for x in range(x0 - 1, max(x0 - 40, -1), -1) if hair[x]]
+    right = [x for x in range(x1 + 1, min(x1 + 40, a.shape[1])) if hair[x]]
+    air = (x0 - left[0] - 1 if left else None, right[0] - x1 - 1 if right else None)
+    want = 20 if x1 - x0 + 1 == 214 else 8
+    if air != (want, want):
+        f.append("paper to the hairlines " + " and ".join("none in 40 px" if v is None else f"{v} px" for v in air) + f" (spec {want})")
+    rule = mask(a[y1 + 1:y1 + 2, x0 - 1:x1 + 2], k["accent_lo"])[0]
+    if not rule[1:-1].all() or rule[0] or rule[-1]:
+        f.append("its rule not `accent_lo` under its width")
+    sign = mask(a[y0:y1 + 1, x0 + 8:x0 + 41], k["faint"])
+    if not sign.any():
+        f.append("no sign")
+    else:
+        jj, ii = np.where(sign)
+        sx0, sx1, sy0, sy1 = int(ii.min()) + 8, int(ii.max()) + 8, int(jj.min()), int(jj.max())
+        if abs(sx0 + sx1 - 48) > 1 or abs(sy0 + sy1 - 20) > 1:
+            f.append(f"its sign's middle {(sx0 + sx1) / 2:g},{(sy0 + sy1) / 2:g} (spec the icon column's, 24,10)")
+        if (sx1 - sx0 + 1, sy1 - sy0 + 1) == (9, 9):
+            want_sign = np.array([[c == "x" for c in row] for row in FIND])
+            if (sign[sy0:sy1 + 1, sx0 - 8:sx1 - 7] != want_sign).any():
+                f.append("its find sign not FIND")
+    cur = mask(a[y0:y1 + 1, x0:x1 + 1], k["accent"])
+    if not cur.any():
+        f.append("no cursor")
+    else:
+        jj, ii = np.where(cur)
+        if (ii.max() - ii.min() + 1, jj.max() - jj.min() + 1, int(cur.sum())) != (7, 11, 77):
+            f.append(f"its cursor {ii.max() - ii.min() + 1} x {jj.max() - jj.min() + 1} (spec a 7 x 11 block)")
+        elif jj.min() != 5:
+            f.append(f"its cursor from row {jj.min()} (spec 5)")
+        typed = mask(a[y0:y1 + 1, x0 + 30:x1 + 1], k["text"]).any()
+        if not typed and ii.min() != 40:
+            f.append(f"its cursor from x {ii.min()} with nothing typed (spec 40)")
+    return f
+
+
+def run_fields(sheets, out):
+    rows, lines, bad = [], [], 0
+    for theme in ("dark", "light"):
+        k = theme_inks(theme)
+        for state, a in shots(sheets, theme):
+            tiles = []
+            for box in bands(a, k["inset"]):
+                x0, y0, x1, y1 = box
+                mid = (y0 + y1) // 2
+                if not mask(a[mid:mid + 1, max(x0 - 40, 0):x1 + 40], k["hair"]).any():
+                    continue                 # (an inset not in a panel: a text screen's, cp6)
+                f = judge_field(a, box, k)
+                lines.append(f"{theme}\t{state}\t{x0}\t{y0}\t{x1 - x0 + 1}\t{y1 - y0 + 1}\t{'; '.join(f) or 'ok'}")
+                bad |= bool(f)
+                crop = a[y0 - 3:y1 + 4, max(x0 - 24, 0):x0 + 64]
+                c = Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST)
+                if f:
+                    ImageDraw.Draw(c).rectangle((0, 0, c.width - 1, c.height - 1), outline=(255, 0, 255), width=2)
+                tiles.append(c)
+            if tiles:
+                rows.append((f"{theme} {state}", tiles))
+    (out / "field.tsv").write_text("theme\tstate\tx\ty\tw\th\tfinding\n" + "\n".join(lines) + "\n")
+    sheet(rows, out / "field.png")
+    off = sum(1 for ln in lines if not ln.endswith("\tok"))
+    print(f"field: {len(lines)} fields on {len(rows)} shots, {off} off spec → {out}/field.tsv, field.png")
+    return 1 if bad else 0
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band", "level", "heading"):
+    if len(argv) < 2 or argv[1] not in ("keycap", "separator", "corner", "frame", "band", "level", "heading", "field"):
         print(__doc__, file=sys.stderr)
         return 2
     sheets = pathlib.Path(argv[0])
@@ -974,6 +1066,8 @@ def main(argv):
         return run_levels(sheets, out)
     if argv[1] == "heading":
         return run_headings(sheets, out)
+    if argv[1] == "field":
+        return run_fields(sheets, out)
     rows, lines, bad = [], [], 0
     for theme in ("dark", "light"):
         k = inks(theme)
