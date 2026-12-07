@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 4 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 02:24, its last action: Tue 08 Dec 02:23 lane A sitting ended its turn, next one started
+week 5 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 02:29, its last action: Tue 08 Dec 02:26 lane C sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 02:25): 19 plan rows open: lane A 14 (cp2f cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 11:00. Nitpicks (S207.1: nothing ships while one is open): 602 open, 4 settled in the last hour, 3.0/h over 6 h: finished Wed 16 Dec 11:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 359k / 848k / 122.2M, since the start 4.3M / 12.9M / 1325.9M; sonnet-5-5: 6 h 117k / 706k / 23.4M, since the start 2.9M / 25.2M / 532.9M
+ROWS LEFT (Tue 08 Dec 02:30): 19 plan rows open: lane A 14 (cp2f cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 12:00. Nitpicks (S207.1: nothing ships while one is open): 602 open, 4 settled in the last hour, 3.0/h over 6 h: finished Wed 16 Dec 11:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 391k / 926k / 128.9M, since the start 4.4M / 13.0M / 1332.6M; sonnet-5-5: 6 h 122k / 759k / 24.3M, since the start 2.9M / 25.3M / 533.8M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -339,6 +339,7 @@ budget: lane A, week ≈ 4 %, opus, Tue 08 Dec 02:12: cp3 done (bc3213d3: instan
 budget: lane C, Tue 08 Dec 02:17, week ≈ 4 %, sonnet: o42b done but S117.3c (wait: a DRM film needs a login): blank tab was blanktab.html, white in light, fixed 6c9029665, kit shots both themes; n03 now: S22.3 last book reference removed (row stays open: harvest, CLAUDE.md:39); O172.2 read; no O block for lane C unanswered
 budget: lane A, week ≈ 4 %, opus, Tue 08 Dec 02:19: cp4's reviewer FAIL taken (eca0aa37: btop edge2 both moods, reshot, one ink end to end); cp4 stays now for the finder's blind spots and the re-review; a near miss told in the ledger (r29-note-cp4-kit: the kit's yazi opened in the repository and asked to trash .git, Escape kept it, checked clean)
 budget: lane C, Tue 08 Dec 02:21, week ≈ 4 %, sonnet: inbox read (no O block for lane C open); n03 now: S20.10 closed on five green course runs; the other open lessons rows are lesson-content gaps (lane A) or need lp5-style review; n02 wait unchanged
+budget: lane C, Tue 08 Dec 02:29, week ≈ 4 %, sonnet; n03: S21.1b re-measured and left open (palette, lane A / his look); no O block of lane C unplanned (cp2f is lane A's)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -347,7 +348,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 02:25 Dubai
+# Round 29 pulse, Tue 08 Dec 02:30 Dubai
 
 Plan: 211 done, 2 now, 17 todo, 21 wait
 
@@ -594,6 +595,7 @@ Plan: 211 done, 2 now, 17 todo, 21 wait
 ## Last commits
 
 ```
+324c86274 Tue 02:29 r29 C: r29 n03: S21.1b re-measured (light code colours 3.49-4.27 from foot's palette; the cure is the palette or a remap that needs his look); row stays open
 434029db6 Tue 02:23 r29 C: n03: S20.10 closed: test_lessons_course 11/0 five runs in a row on HEAD (the days 88-90 flake did not recur); test_nitpicks 11/0
 eca0aa371 Tue 02:19 r29 A: cp4: the reviewer's FAIL taken: btop's boxes and lines edge2 in both moods (light btop alone drew its rules in edge, 1.22:1 beside every other light rule's 1.41:1); test first (test_configs 395/0); F30 (the notes' caret through its rule) to cp6; the finder's blind spots and the reshoot left on the row; ledger: a kit's yazi opened in the repository and asked to trash .git (kept; checked), the state not committed
 2dae0e2ef Tue 02:17 r29 C: n03 S22.3: the guide's GPU paragraph no longer sends to the old learning book's chapter 28 (the last live reference; README gone already); test_system 37/0, test_learn 126/0 and 273/0; row stays open (harvest: no ROCm lesson; CLAUDE.md:39 is his file)
@@ -608,7 +610,6 @@ f48a1478a Tue 01:54 r29 A: cp3: tools/instances.py level and heading: every leve
 071970a05 Tue 01:50 r29 C: plan: n02 wait with the reason (security rows read: S122.7, S61.5 not provable by a sitting), o42d now
 b41cbbee2 Tue 01:48 r29 A: cp3: tools/instances.py frame and band: every frame four gold corners make (hairlines one ink, a floating frame's shadow per pixel against dwl.colors' shadow1/shadow2 blended over what is under it, a tiled one none) and every cursor band (§3: 21 rows, an instrument's 45; 20 px of paper in the family, 8 in other panels; the pointer from 6 px in, centred). On sheets-1208: 432 frames, 30 off, all F22, whose cause is now in docs/components.md (mako's shadow a value under the exact blend on every pixel, dwl's exact); 66 bands, 0 off; test_instances 54/0, test_components 28/0, test_design_doc 73/0
 f76775c4a Tue 01:42 r29 C: n02: S23.1b and S24.1b closed with live proof in the dojo box (no credentials, no route out; caps hit)
-7a2302294 Tue 01:39 r29 C: n02: S134.4 closed with the live tokens line
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
