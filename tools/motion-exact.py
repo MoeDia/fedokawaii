@@ -9,6 +9,9 @@ is measured and compared with the formula.
                                             at (H + 12) · (1 − curve) − 12
                                  KIND right a window's right edge on row 540 (the last pixel of the colour it has at rest), carried
                                             a screen's width to the left and back: from where it rests, to W to the left, and back
+                                 KIND foot  a tiled window's foot (its bottom hairline, column W/2) unrolling from closed — its two
+                                            stairs one on the other, 12 px (S221) — to its rest (event 1, MS) and rolling up (event 2,
+                                            MS2 of MS given as MS/MS2): top + 12 + (h − 12) · curve − 1, the roll-up 1 − curve
                                  A line per frame: ms, p, measured, the formula's; exit 1: a frame over a pixel off.
 Under the stepped clock a move's first frame was drawn while the clock stood (its clock starts a refresh before it: dwl's
 animat), so frame k shows p = (k · 1000/60 + 1000/144) / MS.
@@ -58,7 +61,8 @@ def nagare(p):
 
 def edge(run, kind, curve, ms):
     from PIL import Image
-    curve, ms = {"de": de, "nagare": nagare}[curve], float(ms)
+    ms, ms2 = (ms.split("/") + [ms])[:2]
+    curve, ms, ms2 = {"de": de, "nagare": nagare}[curve], float(ms), float(ms2)
     events = [sorted(d.glob("*.ppm")) for d in sorted(p for p in pathlib.Path(run).iterdir() if p.is_dir() and p.name[:2].isdigit())]
     if not events:
         sys.exit("motion-exact: no frames")
@@ -68,10 +72,17 @@ def edge(run, kind, curve, ms):
         rest = ims[-1][-1]
         ink = rest.getpixel((W // 2, 540))
         x0 = max(x for x in range(W) if rest.getpixel((x, 540)) == ink)
+    if kind == "foot":
+        rest = ims[0][-1]
+        desk = rest.getpixel((W // 2, H - 1))
+        col = [y for y in range(H) if rest.getpixel((W // 2, y)) != desk]
+        top, bottom = col[0], col[-1]
+        ink, h, lo = rest.getpixel((W // 2, bottom)), bottom - top + 1, 12
+        print(f"at rest: top {top}, foot {bottom} ({h} px), the hairline {'%02x%02x%02x' % ink}")
     off = shown = 0
     for e, ev in enumerate(ims):
         for k, im in enumerate(ev):
-            p = min(1.0, (k * FRAME + REFRESH) / ms)
+            p = min(1.0, (k * FRAME + REFRESH) / (ms2 if kind == "foot" and e else ms))
             c = curve(p)
             if kind == "rod":
                 want = round((H + 12) * (1 - c)) - 12
@@ -79,6 +90,12 @@ def edge(run, kind, curve, ms):
                 got = next((y for y in range(H - 1) if px[W // 2, y] == ROD[0] and px[W // 2, y + 1] == ROD[1]), None)
                 if not 0 <= want < H - 1:
                     continue
+            elif kind == "foot":
+                if e and p >= 1:          # (rolled up: gone)
+                    continue
+                want = top + lo + round((h - lo) * (1 - c if e else c)) - 1
+                ys = [y for y in range(H) if im.getpixel((W // 2, y)) == ink]
+                got = max(ys) if ys else None
             else:
                 a, b = (x0, x0 - W) if e % 2 == 0 else (x0 - W, x0)
                 want = a + round((b - a) * c)

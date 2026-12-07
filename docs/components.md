@@ -18,24 +18,35 @@ The instance finder that checks every other instance against these crops is row 
 
 ## Frames
 
+**S221 (his pick A, Sun 6 Dec 2026 11:14; built Tue 8 Dec, row cp2):** the bar and every **tiled** window wear one
+frame, the bar's (the first column below): the corner pixels drawn, the stair 4 3 2 1 from 2,2 in `yellow`, no shadow,
+the hairline per state. A **floating** window (a rule, Super+Shift+Space, the floating layout) keeps the second
+column's: corners left out, the kanagu, the shadow — as notices and panels do. The table below was measured before the
+build (Sat 05 Dec); the window column now holds for floating windows only. After the build, from a fresh gallery
+(`~/.local/share/r29/cp2/after/sheets`, Tue 08 Dec): `components.py --same bar-frame,window-frame` and
+`…,window-frame-focus` say "the same corners, rows under and column right" in both moods (on Saturday's gallery: 4
+corners, 2 rows and the column apart).
+
 | | the bar | a window | a notice | a panel (menus, quick settings) |
 |---|---|---|---|---|
 | reference | `desktop/desktop`, box 8,8 1904 x 26 | `desktop/tiles-2`, 8,42 1174 x 1030 (unfocused), 1190,42 722 x 1030 (focused) | `notices/notice`, 1502,42 410 x 74 | two rods above and under, hairlines at the sides: `tools/border-check.py --rods` (§11) |
 | hairline | 1 px, `rule`: dark `60281e`, light `b07864` | 1 px; unfocused `border` = `rule` (`60281e` / `b07864`); focused `focus` (`eb5324` / `a84222`) | 1 px, mako's own: dark `82745c`, light `343a33` | 1 px, `hair`: dark `80735b`, light `343a35`, 2 px of silk (`4e1613`) outside it |
-| corner pixels | **drawn**: a square corner | left out | left out | — |
-| corner fitting | **a stair** of 4, 3, 2, 1 px from 2,2 (a pixel inside the border), in the bar's `gold`: dark `e2b540`, light `986f2d` | the **kanagu**, 12 x 12 over the hairline from 0,0: pixels a row 10 12 10 9 7 7 6 4 4 3 2 1; `kanagu_hi` `kanagu` `kanagu_lo`, a 2 x 2 rivet `kanagu_rivet` (dark `d6c09a c5a56e 746346 111314`, light `ebcb79 e2b540 957d38 f8f3d8`) | the kanagu, the same art and inks | the kanagu at the rods' ends (brass 14 px, `measure-shots.py` BRASS) |
+| corner pixels | **drawn**: a square corner (a tiled window too since S221) | left out (floating only since S221) | left out | — |
+| corner fitting | **a stair** of 4, 3, 2, 1 px from 2,2 (a pixel inside the border), in `yellow` (waybar.css `@yellow`, dwl.colors `stair`; was waybar.css's `gold` until S221): dark `e2b540`, light `986f2d` | the **kanagu**, 12 x 12 over the hairline from 0,0: pixels a row 10 12 10 9 7 7 6 4 4 3 2 1; `kanagu_hi` `kanagu` `kanagu_lo`, a 2 x 2 rivet `kanagu_rivet` (dark `d6c09a c5a56e 746346 111314`, light `ebcb79 e2b540 957d38 f8f3d8`) | the kanagu, the same art and inks | the kanagu at the rods' ends (brass 14 px, `measure-shots.py` BRASS) |
 | shadow | **none** | two rows under (the first from x 1 to under the right hairline, the second from x 2 a pixel further), one column right from the frame's third row (y 44); the shadow's own corner (1182,1072) empty: dark `111112`, `10100f`; light `9e9584`, `cdc6b3` | the same shape (its corner (1912,116) empty): dark `101111`, `100f0f`; light `9d9583`, `cdc5b3` | the rods' own two shade rows (§11) |
 | inside | `ground` (`181715` / `e8e3c2`) | the app's own (a terminal: `171614` / `e8e3c2`) | `surface` (`1c1916` / `ecdfb3`) | `ground` at kawa-glass |
 | crops | `bar-frame-{dark,light,4x}.png`, live: `live-bar-light.png` | `window-frame-*.png`, `window-frame-focus-*.png`, live: `live-window-light.png` | `notice-frame-*.png` | — (cp2) |
 
 **Finding F1 (S220.2, O139): the bar's frame and a window's are three things apart**: its corner pixels are drawn, its
-corner is the stair, not the kanagu, and it casts no shadow. The hairline (ink and width) is already one. design-system
-§8 asks for the stair, §4 for the kanagu on everything that floats: the spec itself differs, so this waits on his pick
-between the mocks (row cp2) before any code.
+corner is the stair, not the kanagu, and it casts no shadow. The hairline (ink and width) is already one. **Closed by
+S221** (above): a tiled window wears the bar's frame (dwl.patch `framestair`, `fittingpicture`; design-system §4
+"Frame, fixed").
 
 **Finding F2: one name, two inks.** `gold` is the kanagu's body in `panel.conf` (dark `c5a56e`, light `e2b540`) and the
 lanterns' gold in `waybar.css` and `colors.sh` (dark `e2b540`, light `986f2d`): the bar's stair in the dark is the
-light mood's brass. One of the two gets another name in cp2.
+light mood's brass. **Closed for the frames by S221:** the stair's ink is `yellow` by name (the palette's own,
+design-system §2) in waybar.css and dwl.colors; `gold` stays the brass of art. `colors.sh`'s `C_GOLD` (the sun's ink on
+the bar's weather sign, `e2b540` / `986f2d`) keeps its name: it is no frame.
 
 **Finding F7: four hairline inks on what floats** (`rule`, mako's, `hair`, `focus`): §4 designs them (each opaque on its
 own ground), but the one border spec of cp2 says which stay. **Finding F21:** §4 starts the shadow's column at the
@@ -51,8 +62,8 @@ mood a bright pixel inside the shadow). **Finding F22:** the shadow's inks are a
 
 | part | size | where | inks |
 |---|---|---|---|
-| kanagu | 12 x 12, arms along each edge over the hairline, a 2 x 2 rivet in the crook (3,3 from the corner), the corner pixel clear | windows (dwl), notices (mako.patch), panels (kawa-panel) | `kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` (above) |
-| the bar's stair | 4, 3, 2, 1 px rows, from 2,2 of each corner, mirrored | the bar (waybar.css) | `gold` of waybar.css |
+| kanagu | 12 x 12, arms along each edge over the hairline, a 2 x 2 rivet in the crook (3,3 from the corner), the corner pixel clear | floating windows (dwl), notices (mako.patch), panels (kawa-panel) | `kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` (above) |
+| the stair | 4, 3, 2, 1 px rows, from 2,2 of each corner, mirrored | the bar (waybar.css), every tiled window (dwl: 6 x 6 scene buffers, S221) | `yellow` (`@yellow`, dwl.colors `stair`) |
 | the tile's 6 px kanagu (`KANAGU_T`, §4) | 6 x 6 | the bar's tiles, which left with the bar as a window (S172): not drawn anywhere in the gallery — cp6 confirms and §4 loses it | — |
 
 ## Separators (lines)

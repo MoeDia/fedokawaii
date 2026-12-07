@@ -274,14 +274,25 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 
 ## 4. Parts
 
-- **Frame** — one for everything that floats on the screen: the bar's tiles, windows, panels,
+- **Frame, fixed** (S221, his pick A, Sun 6 Dec 2026 11:14; the border sheet `img/components/border-sheet.png`):
+  the bar and every **tiled** window wear one frame — a 1 px hairline round it, its corner pixels **drawn** (a square
+  corner), a **stair** in each corner a pixel inside the hairline (rows of 4, 3, 2 and 1 px from 2,2 of the corner,
+  mirrored), **no shadow**. The stair's ink is `yellow` (dark `e2b540`, light `986f2d`) by name everywhere it is drawn
+  (waybar.css `@yellow`, dwl.colors `stair`) — never `gold`, which is the brass of art; the same on a focused window
+  and an unfocused one: only the hairline changes per state (below, §12). It replaces the approved picture's 7-step
+  window stair (`final-bar-desktop-dark.png`, O139): his pick draws 4 … 1 on windows too. Floating or tiled is dwl's
+  own word: a window floats by a rule (config.h's float rules: the system menu, notes, the clipboard, books, btop,
+  kawa-dialog, polkit, imv), by Super+Shift+Space or in the floating layout (Super+Y); one that changes changes its
+  corners in the same frame (dwl.patch `framestair`). `tools/components.py --same bar-frame,window-frame` compares the
+  two pixel by pixel on the gallery (corners, two rows under, the column right).
+- **Frame, floating** — for everything that floats over the desk: floating windows, panels,
   menus, notices, tooltips, the level display. A 1 px hairline round it, its four corner
-  pixels left out (the corner is not a sharp square), and the shadow the bar's tiles have always
-  had (light from the top left): under the bottom hairline two rows — the first, deeper, from a
+  pixels left out (the corner is not a sharp square), and a shadow
+  (light from the top left): under the bottom hairline two rows — the first, deeper, from a
   pixel in to under the right hairline, the second, lighter, a pixel further right — and one
   column, lighter, right of the right hairline from its second row down. The hairline's ink: dark — `text` at 50 %; light — `strong` at 84 %; the shadow's: dark —
   Black at 67 % then 31 %; light — umber at 43 % then 19 % (`KAMI` in `tools/wada-palette.py`).
-  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). Windows carry them too (dwl: four 12 px scene buffers over the hairline, the brass read from dwl.colors, composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11). Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them). Bar tiles carry a 6 px variant (`KANAGU_T` in tools/build-themes.py: arms of 5 on the hairline, a rivet pixel in the crook, the corner pixel clear), drawn into `kami-tile/red/red-lit.png` (16 wide; the picture sliced 9 7 8 6, laid 1 : 1 by `border-image-width`, the paper only in its first column, the background paints the rest).
+  Panels and the level display carry **kanagu**: a 12 × 12 brass chest fitting in each corner on the hairline, one arm along each edge, a 2 px rivet in the crook (`kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` in panel.conf; `KANAGU` in kawa-panel). Floating windows carry them too (dwl: four 12 px scene buffers over the hairline, the brass read from dwl.colors, composed once per theme; the pointer goes through them; a window unrolling or rolling up carries them on its frame, §11); a tiled window's four buffers hold the stair instead (6 × 6, `stair` from dwl.colors). Notices carry them too (mako: `kanagu-color` in the theme's mako file, four colours; src/mako/mako.patch draws the same art over the corner pixels it leaves out, notices at least 24 px tall; the critical bar passes under them). (The bar's tiles and their 6 px variant, `KANAGU_T`, left with the bar as a window, S172: the bar wears the fixed frame above.)
   Never rounded, never a second frame inside (no inner rule, no bevel). On panels and notices the hairline is laid opaque on the ground it frames (`solid_hair` in tools/build-themes.py: a notice's ground is the warm `surface`, so its ink is a step or two from a panel's, dark `82745c`, light `343a33`); a window's is opaque too, the thin rules' ink, the bar's own (v9-spec 2, B4 G1-03, 25 Nov 2026: dark `60281e`, light `b07864`): they hang with their right hairline on a window's, and a see-through one let the window's border draw a second line. One border per surface: `tools/border-check.py` fails a picture with a double, or with a tick: a line leaving a corner along a hairline and stopping within 40 px (a window's border cut off just past the corner) — the window's border running on past it is the window, not a tick (tests/static/test_single_border.sh); a scroll's frame (`--rods`, §11): both rods alike row by row from knob to knob, the shade rows the same beside either rod, each silk 2 px of one ink between the rods (never over a rod's ends: x02, 24 Nov), no second line past the shade rows or inside a hairline. Designed inner lines are not doubles: the power dialog's 2 px silk (the scroll's mount), the critical notice's 3 px bar.
 - **Panel**: `ground` at the terminals' see-through (kawa-glass, the owner's transparency: what
   lies under it — the wallpaper, a window and its words — shows faintly, at 4 %; everything the
@@ -677,7 +688,8 @@ The bar is a window (he chose it step by step on 17 Nov 2026, S172, S173: "amazi
 design: `bar-and-fetch.md`). Its box stands 8 px from the screen's top and sides like any window — x 8 to 1911,
 y 8 to 33 —, filled with the windows' own ground (`ground`), a 1 px border in the thin rules' ink (`rule`:
 `60281e` on the ink, `b07864` on the paper — an unfocused window's; it never takes the focus colour) and a small
-gold corner (`gold`) in each corner: a stair of 4, 3, 2 and 1 px, a pixel inside the border. Windows start at
+corner (`yellow`) in each corner: a stair of 4, 3, 2 and 1 px, a pixel inside the border, its corner pixels drawn,
+no shadow — the fixed frame every tiled window wears too (§4, S221). Windows start at
 y 42. Wallpapers are shown untouched: no strip under the bar, no keyline round its letters. The default is no
 picture: the desk's one solid colour (§1 the desk, S206.1; Super+W's first row, "solid colour"); the woven ground
 that was the default (`kanji-night`, `kanji-day`) is one pair of the pack.
@@ -792,7 +804,7 @@ again (it leaves at once and comes to rest in its top edge), never de reversed i
 | …put away | **rolls up**: the lower rod travels back up into the top one, then both are gone | de | 140 (21) |
 | a menu (kawa-panel) open | keeps its rods and silk, full, for as long as it is open (mounted); a dialog (kawa-dialog) and a notice show theirs only while they move | — | — |
 | the desktop's own floating windows (kawa-term --float: Super+R, W …; the warm windows Super+N, V) shown · put away | as a menu: they are scrolls, with rods | de | 180 · 140 |
-| an app's window opens | **unrolls** in its place from its top edge: its own frame (§12: hairline, kanagu, shadow) is the edge, its foot travelling down; closed, the frame is its two edges one on the other (the kanagu's 24 px); the picture uncovered, never scaled | de | 180 (26) |
+| an app's window opens | **unrolls** in its place from its top edge: its own frame (§12; tiled: hairline and stair; floating: hairline, kanagu, shadow) is the edge, its foot travelling down; closed, the frame is its two edges one on the other (a tiled window's two stairs, 12 px; a floating one's kanagu, 24 px); the picture uncovered, never scaled | de | 180 (26) |
 | an app's window closes | **rolls up** into its top edge the same way, its last picture kept until it is gone | de | 140 (21) |
 | tiled windows making room (a window opening or closing beside them, a layout change) | **slide** to their new places and sizes, starting with the event that caused it, so they land with the new window | de | 180 (26) |
 | notices making room (one put away above them) | slide up to their new place | de | 180 (26) |
@@ -844,11 +856,12 @@ coming quicker than going away.
 
 ## 12. Windows
 
-- The frame (§4): the hairline round the window, corners left out, the shadow under and right.
+- The frame (§4): tiled, the fixed frame (the bar's: square corners, the `yellow` stair, no shadow); floating, the
+  hairline round the window, corners left out, the kanagu, the shadow under and right.
   The focused window's hairline `accent`; the others' `rule`, the bar's border; one asking for you
   `asagi`; a fullscreen window none.
 - Gaps: 8 px between hairlines — window and window, window and the screen's edge, the bar's
-  hairline and a window's (the shadows fall inside them): the windows' tops on y 38, their outer
+  hairline and a window's (a floating window's shadow falls inside them): the windows' tops on y 38, their outer
   hairlines on x 8 and x 1911 — exactly the bar's tiles' outer edges: the windows are as wide as
   the bar.
 - No title bars, no client-side decorations, no rounded corners.

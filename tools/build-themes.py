@@ -95,9 +95,10 @@ RULE = {"dark": "60281e", "light": "b07864"}
 
 
 def waybar_css(m, p):
-    # what style.css takes: the bar's inks, the accent (lit: under the pointer, or open), a tooltip's
+    # what style.css takes: the bar's inks, the accent (lit: under the pointer, or open), a tooltip's; the stair in
+    # its corners `yellow`, a tiled window's too (S221: never `gold`, the brass of art, design-system §2)
     rows = [("surface", p["surface"]), ("text", p["text"]),          # (a tooltip's solid ground and words)
-            ("ground", p["ground"]), ("faint", p["faint"]), ("muted", p["muted"]), ("rule", RULE[m]), ("gold", GOLD[m]),
+            ("ground", p["ground"]), ("faint", p["faint"]), ("muted", p["muted"]), ("rule", RULE[m]), ("yellow", p["yellow"]),
             ("accent", p["accent"]), ("accent-text", p["accent_text"])]
     out = [f"/* {header('~/.config/fedokawaii/current/waybar.css', NAMES[m] + ' colours for the bar')} */"]
     out += [f"@define-color {k:<17}#{v};" for k, v in rows]
@@ -1429,7 +1430,8 @@ def saver_conf(m, p):
 
 def dwl_colors(m, p):
     """dwl's window frames (design-system §4, §12) — the hairline of the focused window, of the
-    others (the thin rules' ink, the bar's border), of one asking for attention — and the shadow's two inks,
+    others (the thin rules' ink, the bar's border), of one asking for attention, a tiled window's stair (the bar's
+    `yellow`, S221) — and a floating one's shadow's two inks,
     KAMI's, as the tiles and panels have them, and the wash's ink (§11): RRGGBBAA. dwl reads the file at its start and
     again at every switch (kawa-theme sends it SIGUSR1)."""
     k = KAMI[m]
@@ -1444,6 +1446,7 @@ def dwl_colors(m, p):
     return (f"# {header('~/.config/fedokawaii/current/dwl.colors', 'the window frames in ' + NAMES[m])}\n"
             f"focus {p['accent']}ff\nborder {RULE[m]}ff\nurgent {p['asagi']}ff\n"
             f"shadow1 {hx(k['shadow'][0])}\nshadow2 {hx(k['shadow'][1])}\nink {ink}ff\nlacquer {p['lacquer']}ff\n"
+            f"stair {p['yellow']}\n"
             + "".join(f"{n} {v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), BRASS[m], strict=True)))
 
 

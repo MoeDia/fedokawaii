@@ -204,7 +204,7 @@ def parts(im, box, tok):
 
 # NAME, AREA/STATE, BOX (x, y, w, h), MEASURE, what it is (design-system.md §)
 REFS = [
-    ("bar-frame", "desktop/desktop", (8, 8, 1904, 26), frame, "the bar's box: border, gold corner (§8)"),
+    ("bar-frame", "desktop/desktop", (8, 8, 1904, 26), frame, "the bar's box: border, the stair in yellow (§8)"),
     ("window-frame-focus", "desktop/tiles-2", None, frame, "the focused window's frame (§4, §12)"),
     ("window-frame", "desktop/tiles-2", None, frame, "an unfocused window's frame (§4, §12)"),
     ("notice-frame", "notices/notice", (1502, 42, 410, 74), frame, "a notice's frame (mako, §4, §9)"),

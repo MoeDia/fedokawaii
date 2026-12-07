@@ -40,17 +40,18 @@ grep -q '^+			animframe(m, at, held);' "$P" && grep -q 'm->shown_ms + m->refresh
   && grep -q '^+	if (left)$' <(added animframe) && ! grep -q 'animtick\|animtimer' "$P" \
   && _ok || _no "animations not frame-driven"
 for t0 in 'c->animt0 = c->animlast = 0;' 'm->stript0 = m->striplast = 0;'; do grep -qF "$t0" "$P" && _ok || _no "$t0"; done
-case_ "a new window unrolls only once it has drawn itself at its size (showclient from the commit that acks it): an app's window its own frame the edge (hairline, kanagu, shadow), its foot travelling down from closed (its two edges one on the other, the kanagu's 24 px); a popup (a warm or float window) between its two rods; the picture uncovered, never scaled"
+case_ "a new window unrolls only once it has drawn itself at its size (showclient from the commit that acks it): an app's window its own frame the edge (tiled: hairline and stair; floating: hairline, kanagu, shadow), its foot travelling down from closed (its two edges one on the other: the stairs' 12 px, the kanagu's 24); a popup (a warm or float window) between its two rods; the picture uncovered, never scaled"
 grep -q '^+		showclient(c, 1);' "$P" && grep -q '^+	showclient(data, 0);' "$P" && _ok || _no "the unroll not tied to the acked first frame"
 s=$(added showclient)
 has "$s" 'animstart(c, AnimUnroll, 0);   /* (a warm window its key started, a popup: it unrolls) */'
 has "$s" 'animstart(c, AnimUnroll, 0);   /* (an app'"'"'s window: its frame the edge; its first step set'
-has "$(added rolledheight)" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * KANAGU_N);'
+has "$(added rolledheight)" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * n);'
+has "$(added drawnheight)" 'lo = rolledheight(ispopup(c), framestair(c) ? STAIR_N : KANAGU_N, h);' "closed: a tiled window's two stairs (12), a floating one's kanagu (24)"
 has "$(added drawnheight)" 'return lo + (int)lround((h - lo) * unrollopen(c));'
 has "$(added unrollopen)" 'return c->rollfrom + (1.0 - c->rollfrom) * de(c->animp);'
 f=$(added applyframe)
 has "$f" 'int w = c->geom.width, h = drawnheight(c), o = c->bw ? 1 : 0, j, dx = 0, dy = 0, dw = 0, dh = 0;'
-has "$f" 'framelayout(w, h, o, r);'
+has "$f" 'framelayout(w, h, o, st, r);'
 has "$f" 'if (c->anim == AnimUnroll && ispopup(c))   /* (a popup is a scroll: its rods) */'
 has "$f" 'scrollrods(&c->rods, c->scene, 0, 0, w, c->geom.height, unrollopen(c), 1.0);'
 has "$f" 'wlr_scene_node_set_enabled(&c->scene_surface->node, 0);' "an empty cut: the picture off"
@@ -67,7 +68,9 @@ has "$g" 'wlr_scene_node_for_each_buffer(&c->scene_surface->node, ghostbuffer, g
 has "$g" 'g->kanagu[i] = wlr_scene_buffer_create(g->tree, c->kanagu[i]->buffer)'
 a=$(added ghostapply)
 has "$a" 'double open = g->from * (1.0 - de(t));'
-has "$a" 'int lo = rolledheight(g->popup, g->h), hv = lo + (int)lround((g->h - lo) * open);'
+has "$a" 'int n = g->stair ? STAIR_N : KANAGU_N, lo = rolledheight(g->popup, n, g->h);'
+has "$a" 'framelayout(g->w, hv, g->o, g->stair, r);' "a closing window's frame the one it wore"
+has "$g" 'g->stair = c->stair;'
 has "$a" 'ghostcut(g, &(struct wlr_box){ g->o, g->o, g->w - 2 * g->o, MAX(hv - 2 * g->o, 0) });'
 has "$a" 'scrollrods(&g->rods, g->tree, 0, 0, g->w, g->h, open, 1.0);'
 has "$(added ghostopen)" 'return g->from * (1.0 - de(animnow(g->t0, g->ms)));'
@@ -92,11 +95,29 @@ done
 [[ $(grep -c '^+.*wlr_renderer_begin_buffer_pass' "$P") == 4 ]] && _ok || _no "a buffer pass other than the kanagu's, the cover's, the circle's frame and the login's picture (once, at setup)"
 grep -q '"XLIBS=xcb xcb-icccm pixman-1 glesv2"' "$REPO/lib/manifest.sh" && grep -q 'XLIBS="xcb xcb-icccm pixman-1 glesv2"' "$REPO/tools/hl-dwl.sh" && _ok || _no "glesv2"
 has "$(added animok)" 'return animations && !locked && c && c->mon && !c->isfullscreen'
-case_ "kanagu brass corners on every framed window: four scene buffers per window over its frame (never under the pointer), the art composed once per theme (kanagubuild), the brass from dwl.colors; they ride an unrolling window's foot"
-has "$(added kanagubuild)" 'struct wlr_buffer *buf = ownbuffer(KANAGU_N, KANAGU_N);'
-has "$(added applyframe)" 'struct wlr_box b = { j & 1 ? w - KANAGU_N : 0, j & 2 ? h - KANAGU_N : 0, KANAGU_N, KANAGU_N };'
+case_ "fittings on every framed window: four scene buffers per window over its frame (never under the pointer), the art composed once per theme (kanagubuild), the inks from dwl.colors; they ride an unrolling window's foot"
+has "$(added kanagubuild)" 'kanagubuf[k] = fittingpicture(k, KANAGU_N, kanagu_art);'
+has "$(added kanagubuild)" 'stairbuf[k] = fittingpicture(k, STAIR_N, stair_art);'
+has "$(added fittingpicture)" 'struct wlr_buffer *buf = ownbuffer(n, n);'
+has "$(added applyframe)" 'struct wlr_box b = { j & 1 ? w - n : 0, j & 2 ? h - n : 0, n, n };'
 grep -q 'c->kanagu\[i\]->point_accepts_input = ghostinput;' "$P" && _ok || _no "a fitting takes the pointer"
-has "$(added ghostapply)" 'i & 2 ? hv - KANAGU_N : 0);' "a closing window's fittings ride its foot"
+has "$(added ghostapply)" 'i & 2 ? hv - n : 0);' "a closing window's fittings ride its foot"
+case_ "S221 (his pick A, 6 Dec 2026): a tiled window wears the bar's frame — the corner pixels drawn, the stair 4 3 2 1 a pixel inside in yellow, no shadow; a floating one (a rule, Super+Shift+Space, the floating layout) keeps the kanagu and the shadow, changed in the same frame"
+has "$(added framestair)" 'return !c->isfloating && c->mon && c->mon->lt[c->mon->sellt]->arrange;'
+f=$(added applyframe)
+has "$f" 'int st = framestair(c), n = st ? STAIR_N : KANAGU_N;'
+has "$f" 'wlr_scene_buffer_set_buffer(c->kanagu[j], st ? stairbuf[j] : kanagubuf[j]);'
+l=$(added framelayout)
+has "$l" 'const int e = sq ? 0 : o, s = sq ? 0 : o;' "square: the top and bottom lines whole, no shadow"
+has "$l" '{ e, 0, w - 2 * e, o }, { e, h - o, w - 2 * e, o },'
+has "$l" '{ o, h, (w - 1) * s, s }, { 2 * o, h + 1, (w - 1) * s, s }, { w, 2 * o, s, (h - 2) * s },'
+has "$(grep -A1 '^+static const char \*const stair_art' "$P")" '"......", "......", "..yyyy", "..yyy.", "..yy..", "..y..."' "the stair: 4 3 2 1 from 2,2"
+has "$(sed -n '/^+loadcolours(/,/^+}/p' "$P")" 'if (!strcmp(key, "stair")) {' "the stair's ink from dwl.colors"
+for t in dark light; do
+  y=$(sed -n 's/^@define-color yellow *#\([0-9a-f]*\);/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/$t/waybar.css")
+  eq "$(sed -n 's/^stair //p' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" "${y:-none}" "$t: the windows' stair the bar's yellow"
+done
+eq "$(sed -n 's/^stair //p' "$REPO/configs/home/.config/fedokawaii/themes/dark/dwl.colors") $(sed -n 's/^stair //p' "$REPO/configs/home/.config/fedokawaii/themes/light/dwl.colors")" "e2b540 986f2d" "the inks he said yes to (mock A)"
 
 case_ "a workspace move slides (de, anim_tag_ms): the next lies a screen's width beyond the one in front, a higher one on the right; every window of both one body, moved by the same pixels each refresh (one number for the strip: stripmove), each with its frame; a switch during a move goes on from where the strip stands, at the full duration; a window on both stays"
 has "$(added stripmove)" 'return (int)lround(m->stripd * de(p));'
@@ -154,7 +175,7 @@ case_ "x02: a scroll's open height runs from its rods closed (2 x ROD_T) to whol
 has "$(added scrollrods)" 'int lo = MIN(h, 2 * ROD_T), hv = lo + (int)lround((h - lo) * f), foot = y + MAX(hv - ROD_T, ROD_T),'
 has "$(added scrollrods)" 'room = foot - y - ROD_T;'
 has "$(added layerroll)" 'hv = lo + (int)lround((H - lo) * de(p));'
-has "$(sed -n '/^+rolledheight(/,/^+}/p' "$P")" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * KANAGU_N);'
+has "$(sed -n '/^+rolledheight(/,/^+}/p' "$P")" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * n);'
 grep -q '^+		int lo = MIN(g->box.height, 2 \* ROD_T), hv = lo + (int)lround((g->box.height - lo) \* open), top = MAX(hv - ROLL_FOOT, 0);$' "$P" \
   && _ok || _no "a panel's roll-up (ghostapply) counts its open height from 0, not from its rods closed"
 has "$(sed -n '/^+rodbar(/,/^+}/p' "$P")" 'rodshade(d, parent, i + 8, vert, from, side > 0 ? at + ROD_T : at - 1, room > 1 ? len : 0, bordercolor[1], a);'

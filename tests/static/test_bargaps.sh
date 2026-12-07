@@ -125,7 +125,7 @@ sizes = [t.strip() for t in box["background-size"].split(",")]
 places = [t.strip() for t in box["background-position"].split(",")]
 want("the corners: four stairs of 4, 3, 2, 1", sizes, ["4px 1px", "3px 2px", "2px 3px", "1px 4px"] * 4)
 want("each in its corner", places, ["0% 0%"] * 4 + ["100% 0%"] * 4 + ["0% 100%"] * 4 + ["100% 100%"] * 4)
-want("all gold", box["background-image"].count("linear-gradient(@gold, @gold)"), 16)
+want("all yellow", box["background-image"].count("linear-gradient(@yellow, @yellow)"), 16)
 top, bottom = px("label", "padding-top"), px("label", "padding-bottom")
 want("the rows: 8 to the letters (the border, 7 of air), their 10, 2 under the baseline and 6", (top, line, bottom, top + line + bottom), (8, 12, 6, 26))
 want("the letters' rows on the screen", (conf["margin-top"] + top, conf["margin-top"] + top + 9), (16, 25))

@@ -27,7 +27,7 @@ def inks(mood):
     """the theme's own tokens (waybar.css, what the bar's box is drawn with), never a number of its own"""
     css = (THEMES / mood / "waybar.css").read_text()
     tok = {k: tuple(bytes.fromhex(v)) for k, v in re.findall(r"@define-color (\w+) +#([0-9a-f]{6});", css)}
-    return {"fill": tok["ground"], "border": tok["rule"], "gold": tok["gold"], "accent": tok["accent"], "ink": tok["text"]}
+    return {"fill": tok["ground"], "border": tok["rule"], "stair": tok["yellow"], "accent": tok["accent"], "ink": tok["text"]}
 
 
 def solid(mood):
@@ -42,11 +42,11 @@ def box(im, ink):
         for x in range(x0, x0 + bw):
             edge = x in (x0, x0 + bw - 1) or y in (y0, y0 + bh - 1)
             px[x, y] = ink["border"] if edge else ink["fill"]
-    for n in range(4):                       # the corners: 4, 3, 2, 1 gold pixels, one in from the border
+    for n in range(4):                       # the corners: the stair, 4, 3, 2, 1 pixels in `yellow`, one in from the border (S221)
         for i in range(4 - n):
             for cx, sx in ((x0 + 2, 1), (x0 + bw - 3, -1)):
                 for cy, sy in ((y0 + 2, 1), (y0 + bh - 3, -1)):
-                    px[cx + sx * i, cy + sy * n] = ink["gold"]
+                    px[cx + sx * i, cy + sy * n] = ink["stair"]
 
 
 def build(d, mood):

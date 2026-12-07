@@ -349,12 +349,12 @@ for k, v in c.items():
 sys.exit(bad)
 EOF
 lacks "$(grep -h -- '"tooltip":false\|tooltip: false\|"tooltip": false' "$REPO"/bin/kawa-* 2>/dev/null)" tooltip "a script's JSON with a tooltip of false"
-case_ "the style (the bar is a window, S172): its ground the windows', its border the thin rule's, gold only in its corners; no picture but a tooltip's frame; every colour one of waybar.css's tokens; one accent, no blue, no teal; every lit item recoloured, nothing else; nothing animated"
+case_ "the style (the bar is a window, S172): its ground the windows', its border the thin rule's, yellow only in its corners (the stair, S221: never gold, the brass); no picture but a tooltip's frame; every colour one of waybar.css's tokens; one accent, no blue, no teal; every lit item recoloured, nothing else; nothing animated"
 S_=$REPO/configs/home/.config/waybar/style.css
 grep -q '^  background-color: @ground;$' "$S_" && grep -q '^  border: 1px solid @rule;$' "$S_" && _ok || _no "the bar's box: not the windows' ground and the thin rule's border"
-eq "$(grep -o '@gold' "$S_" | wc -l)" 32 "gold: the sixteen blocks of the four corners, nothing else"
+eq "$(grep -o '@yellow' "$S_" | wc -l)" 32 "yellow: the sixteen blocks of the four corners, nothing else"
 toks=" $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/dark/waybar.css" | tr '\n' ' ')"
-eq "$toks" " surface text ground faint muted rule gold accent accent-text " "waybar.css: these and no more"
+eq "$toks" " surface text ground faint muted rule yellow accent accent-text " "waybar.css: these and no more"
 eq " $(sed -n 's/^@define-color \([a-z-]*\) .*/\1/p' "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" | tr '\n' ' ')" "$toks" "light: the same names"
 bad=""; for u in $(sed 's#/\*.*\*/##' "$S_" | grep -o '@[a-z-]*' | grep -v '^@import$' | sort -u); do [[ $toks == *" ${u#@} "* ]] || bad+=" $u"; done
 eq "${bad:-none}" none "style.css names a colour waybar.css does not define"

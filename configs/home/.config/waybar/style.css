@@ -1,8 +1,9 @@
 /* ~/.config/waybar/style.css — the bar he chose on 17 Nov 2026 (S172, S173: "amazing lovely super clean";
    docs/design-system.md §8): the bar is a window. Its box stands 8 px from the screen's top and sides
    (config.jsonc's margins), x 8 to 1911, y 8 to 33: the windows' own ground, a 1 px border in the thin rules'
-   ink (an unfocused window's, never the focus colour), a small gold corner in each corner — a stair of
-   4, 3, 2, 1 px a pixel inside the border. Windows start at y 42.
+   ink (an unfocused window's, never the focus colour), a small corner in each corner in `yellow` — a stair of
+   4, 3, 2, 1 px a pixel inside the border, its corner pixels drawn, no shadow: every tiled window's frame too
+   (S221, his pick A of 6 Dec 2026; dwl.patch framestair). Windows start at y 42.
      left     the three workspaces, 10 × 10 boxes on x 21, 37 and 53 (where a terminal's text starts): the one
               you are on filled in the accent, the others a 2 px outline (one that holds windows: a 2 × 2 dot)
      middle   the clock to the second, 6 px, AM/PM in the accent: its ink centred on the screen's middle
@@ -42,10 +43,10 @@ window#waybar {
   background-origin: content-box;
   background-repeat: no-repeat;
   background-image:
-    linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold),
-    linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold),
-    linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold),
-    linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold), linear-gradient(@gold, @gold);
+    linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow),
+    linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow),
+    linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow),
+    linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow), linear-gradient(@yellow, @yellow);
   background-size:
     4px 1px, 3px 2px, 2px 3px, 1px 4px,
     4px 1px, 3px 2px, 2px 3px, 1px 4px,

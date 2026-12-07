@@ -22,7 +22,7 @@ for t in ("dark", "light"):
     im = Image.new("RGB", (1920, 1080), desk); g = ImageDraw.Draw(im)
     g.rectangle((8, 8, 1911, 33), fill=rgb(bar["ground"]), outline=rgb(bar["rule"]))
     for k, n in enumerate((4, 3, 2, 1)):
-        g.line((10, 10 + k, 10 + n - 1, 10 + k), fill=rgb(bar["gold"]))
+        g.line((10, 10 + k, 10 + n - 1, 10 + k), fill=rgb(bar["yellow"]))
     (d / t / "desktop").mkdir(parents=True)
     im.save(d / t / "desktop/desktop.png")
     # two windows: the focused one right, the corners left out, a 12 x 12 fitting, the shadow
