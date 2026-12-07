@@ -35,7 +35,9 @@ stairs are the still's (--like: the first frame's in a picture at rest, 6 x 6 in
 it or at its right, no second line runs inside it, no tick leaves a corner, and it is 12 rows at least (closed: the
 two stairs one on the other). A frame cut by the
 screen's edge (a workspace sliding) or partly under another window (a closing one's last picture) is passed
-over and counted; a run of a frame's ink with no frame to it fails.
+over and counted; a run of a frame's ink with no frame to it fails — so does an app's own line drawn in a frame ink (the
+notes' accent tabline, nvim's status line, fetch's rules, the browser's top rows): judge a terminal's frames, read the
+rest. The corners are judged only with --like; the no-shadow check only where what lies 2 px further out is one ground.
 """
 import sys
 
@@ -387,7 +389,7 @@ def framebad(im, ink, x0, y0, x1, y1, like, others=()):
 
 
 def reference(path, inks):
-    """The first frame's corners in a still at rest: the brass only (its hairline and what it frames left out)."""
+    """The first frame's corners in a still at rest: the stair only (its hairline and what it frames left out)."""
     im = Image.open(path).convert("RGB")
     got, _ = windows(im, inks)
     if not got:
