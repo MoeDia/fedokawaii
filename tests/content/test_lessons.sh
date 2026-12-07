@@ -347,4 +347,10 @@ PY_END
 )
 eq "$out" "" "lessons off the exercise standard"
 
+case_ "S61.4a: no shipped lesson's checked line rests on a source the audit rejected (docs/research/learning-sources.md: PiL, Pro Git, Wikipedia, chess.com, forums and tutorial farms)"
+out=$(cat "$REPO"/docs/lessons/*.md | awk '/^## checked/{p=1;next} /^## /{p=0} p' | grep -iE 'lua\.org/pil|git-scm\.com/book|wikipedia\.org|chess\.com|stackoverflow|medium\.com|w3schools|geeksforgeeks|reddit\.com')
+eq "$out" "" "a rejected source behind a lesson"
+out=$(cat "$REPO"/docs/lessons/*.md | awk '/^## checked/{p=1;next} /^## /{p=0} p' | grep -c 'https://')
+(( out > 500 )) && _ok || _no "only $out checked lines read: the awk saw too little"
+
 done_
