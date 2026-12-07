@@ -19,6 +19,10 @@ W=/dev/shm/r28/l3/$mood
 rm -rf "$W"
 mkdir -p "$W/run" "$W/home" "$W/art" "$W/bin" "$W/mod" "$W/frames"
 chmod 700 "$W/run"
+# (the pointer as start-dwl gives it: XCURSOR_THEME=default, the default theme a link to Sumi-MOOD; without it the
+# kit's dwl draws wlroots' plain arrow, which is not the product — o42d)
+mkdir -p "$W/home/.local/share/icons"
+ln -s "/usr/share/icons/Sumi-$mood" "$W/home/.local/share/icons/default"
 
 cp "$art"/lock-* "$W/art/"
 # (the stylesheet kawa-lock gives it: the theme's, with the two pictures it names beside it)
@@ -117,7 +121,7 @@ sleep 1   # (the unlock's roll-up, nagare 600 ms (§11), whole in the log and th
 PLAY_EOF
 
 set +e
-env -i HOME="$W/home" USER="$USER" LOGNAME="$USER" PATH="$W/bin:/usr/local/bin:/usr/bin" XDG_RUNTIME_DIR="$W/run" \
+env -i HOME="$W/home" USER="$USER" LOGNAME="$USER" PATH="$W/bin:/usr/local/bin:/usr/bin" XDG_RUNTIME_DIR="$W/run" XCURSOR_THEME=default XCURSOR_SIZE=24 \
   DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent WLR_BACKENDS=headless WLR_RENDERER=gles2 WLR_LIBINPUT_NO_DEVICES=1 \
   WLR_HEADLESS_OUTPUTS=1 WLR_RENDER_DRM_DEVICE=/dev/dri/renderD128 XDG_CONFIG_HOME="$W/home/.config" \
   ${MEASURE:+DWL_FRAMELOG=$W/frames.log} timeout -k 3 60 dwl -s "bash $W/play.sh $W $repo '${MEASURE:-}' $mood; touch $W/done" >"$W/dwl.log" 2>&1 &
