@@ -230,4 +230,40 @@ if [[ -z $fxo ]]; then _ok; else
   eq "$out" ""
 fi
 
+case_ "Sumi Icons Term's whole-cell glyphs fill the 10 px cell (F6, F29, row cp5): laid cell by cell as a terminal does, a text screen's pop-up ring is closed (its four lines unbroken, corners left out) and a key whole (its top line and foot from end to end)"
+out=$(python3 -I - "$REPO/configs/home/.local/share/fonts/SumiIconsTerm.ttf" <<'PY'
+import sys
+from PIL import Image, ImageDraw, ImageFont
+f = ImageFont.truetype(sys.argv[1], 16)
+def lay(lines):
+    im = Image.new("L", (10 * len(lines[0]), 20 * len(lines)), 0)
+    g = ImageDraw.Draw(im)
+    for j, cps in enumerate(lines):
+        for i, c in enumerate(cps):
+            g.text((10 * i, 20 * j), chr(c), font=f, fill=255)
+    return im
+def runs(px):        # (the runs of ink along a line of pixels: their count)
+    return sum(1 for a, b in zip([0] + px, px) if b and not a)
+ring = lay([[0xFF003] + [0xFF004] * 3 + [0xFF005], [0xFF006] + [0x20] * 3 + [0xFF007], [0xFF008] + [0xFF009] * 3 + [0xFF00A]])
+W, H = ring.size
+rows = [y for y in range(H) if sum(ring.getpixel((x, y)) > 127 for x in range(W)) > W // 2]
+cols = [x for x in range(W) if sum(ring.getpixel((x, y)) > 127 for y in range(H)) > H // 2]
+bad = []
+for y in rows:
+    if runs([ring.getpixel((x, y)) > 127 for x in range(W)]) != 1:
+        bad.append(f"ring row {y} broken")
+for x in cols:
+    if runs([ring.getpixel((x, y)) > 127 for y in range(H)]) != 1:
+        bad.append(f"ring column {x} broken")
+if len(rows) != 2 or len(cols) != 2:
+    bad.append(f"ring: {len(rows)} lines across, {len(cols)} down (spec 2 and 2)")
+key = lay([[0xFF001, 0xFF000 + ord("k"), 0xFF000 + ord("e"), 0xFF000 + ord("y"), 0xFF002]])
+for y in (1, 17, 18):
+    if runs([key.getpixel((x, y)) > 127 for x in range(key.width)]) != 1:
+        bad.append(f"key row {y} broken")
+print("; ".join(bad) or "whole")
+PY
+)
+eq "$out" whole
+
 done_
