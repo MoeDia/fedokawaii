@@ -53,7 +53,7 @@ Piece 3: Type nvim dues.py and press [[Enter]], then i. Type the file from the a
 
 Piece 4: Type DUES_KEY=abc ./dues.py 25 40 15 and press [[Enter]]: paid 80. Type ./dues.py 25 and press [[Enter]]: no key.
 
-Stretch: A friend writes the key into dues.py and pushes it. Write the two steps she must take, in order.
+Stretch: A friend writes the key into dues.py and pushes it. Write the two steps she must take, in order. Which step comes first, and why must it?
 
 ```hint
 The shebang is the first line and nothing comes before it. The key is read with os.environ.get, never typed into the file.

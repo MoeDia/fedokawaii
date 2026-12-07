@@ -42,7 +42,7 @@ Warm-up: Predict first. You type pwd right after opening a terminal. What do you
 
 Real: Press [[Super+Return]]. Type pwd and press [[Enter]]. Type ls and press [[Enter]]. Type cd notes and press [[Enter]], then pwd again. Type cd ~ and press [[Enter]] to come back.
 
-Stretch: Write the path of a file called tenancy.pdf inside notes, once with the full address and once starting with ~.
+Stretch: Write the path of a file called tenancy.pdf inside notes, once with the full address and once starting with ~. Which of the two still works after you move to another folder, and why?
 
 ```hint
 A new terminal opens in your home.

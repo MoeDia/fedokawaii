@@ -52,7 +52,7 @@ Warm-up: Predict first. vim.o.number = true is the Lua form of which :set comman
 
 Real: Type nvim keys.lua and press [[Enter]], then i. Write vim.g.mapleader = " ", then vim.o.shiftwidth = 4, then a keymap in mode "n" for <leader>q that runs "<Cmd>quit<CR>" with desc = "quit". Then write local k = vim.fn.maparg(" q", "n", false, true) and print(vim.o.shiftwidth .. " " .. k.desc). Save with [[Esc]], :wq, [[Enter]]. Type nvim --clean -l keys.lua 2>&1 and press [[Enter]].
 
-Stretch: Add vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>write<CR>", { desc = "save" }) and print vim.fn.maparg("<C-s>", "i", false, true).desc.
+Stretch: Add vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>write<CR>", { desc = "save" }) and print vim.fn.maparg("<C-s>", "i", false, true).desc. Predict what it prints before you run it.
 
 ```hint
 vim.keymap.set("n", "<leader>q", "<Cmd>quit<CR>", { desc = "quit" })

@@ -49,7 +49,7 @@ Warm-up: Predict first. Which of the six steps would have caught "the agent edit
 
 Real: Press [[Super+Return]]: a terminal opens. Type cd /tmp/agents-demo and press [[Enter]]. Type git status and press [[Enter]]: it must be clean; if not, commit. Type claude and press [[Enter]]. Press [[Shift+Tab]] until the plan mode shows. Type: in hello.txt add a line three; do not touch other files; done is git diff shows only that line. Press [[Enter]]. Read the plan. Approve it. Type /exit and press [[Enter]]. Type git diff and press [[Enter]]: one line added, nothing else. Type git commit -am three and press [[Enter]].
 
-Stretch: Write your own brief for a job you have: four lines, goal, files, done, not to touch.
+Stretch: Write your own brief for a job you have: four lines, goal, files, done, not to touch. Which of the four would the agent get wrong first if you left it out, and why?
 
 ```hint
 The warm-up turns on reading what changed, not what the agent says changed. In the stretch, the hardest line is the last: what it must not touch.

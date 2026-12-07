@@ -325,4 +325,26 @@ for done in ({"a": Y, "b": Y}, {"a": Y, "b": Y, "c": T}, {"a": Y, "b": Y, "c": Y
     s = lessons.place(c, done, T); print(n(s[0]), n(s[1]), s[2], end="; ")' "$REPO")
 eq "$out" "2 3 1; 2 3 2; 3 None 2; 3 None 3; 1 2 1; " "a day of part 2 alone is finished by its one lesson"
 
+case_ "S24.3b: every shipped lesson's exercise runs Warm-up, Real, Stretch, holds exactly two hints and asks him to think (a question, or predict, find, choose, explain, guess, think)"
+out=$(python3 -B -I - "$REPO/docs/lessons" <<'PY_END'
+import glob, re, sys
+bad = []
+for f in sorted(glob.glob(sys.argv[1] + "/*.md")):
+    t = open(f).read()
+    m = re.search(r"^## exercise\n(.*?)(?=^## )", t, re.M | re.S)
+    if not m:
+        bad.append(f.rsplit("/", 1)[1] + ": no exercise"); continue
+    e = m.group(1)
+    at = [e.find(k + ":") for k in ("Warm-up", "Real", "Stretch")]
+    if min(at) < 0 or at != sorted(at):
+        bad.append(f.rsplit("/", 1)[1] + ": the three parts out of order"); continue
+    if e.count("```hint") != 2:
+        bad.append(f.rsplit("/", 1)[1] + ": %d hints" % e.count("```hint"))
+    if not re.search(r"\?|\b(predict|find|fill in|choose|spot|guess|explain|think|why|break it)\b", e[at[2]:], re.I):
+        bad.append(f.rsplit("/", 1)[1] + ": the Stretch asks nothing to think")
+print("\n".join(bad))
+PY_END
+)
+eq "$out" "" "lessons off the exercise standard"
+
 done_

@@ -44,7 +44,7 @@ Warm-up: Predict first. You open a menu by mistake. Which key undoes it?
 
 Real: Press [[Super+/]]. Type lock and watch the list narrow. Press [[Esc]]. Press [[Super+U]], move with [[Down]], and press [[Esc]]. Press [[Super+Shift+E]] and press [[Esc]].
 
-Stretch: Name the two keys that undo the last update: the menu's, then the row's letter. And the key to leave any menu.
+Stretch: Name the two keys that undo the last update: the menu's, then the row's letter. And the key to leave any menu. Which of the three do you press first, and why?
 
 ```hint
 One key leaves them all.
