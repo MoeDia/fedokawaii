@@ -35,5 +35,9 @@ was**. Your home is never touched by it.
 
 **Super+U → learn** holds the daily lessons, the system's and coding's; chess and typing are rows beside it.
 
+## Licence
+
+MIT, © 2026 Mohamed Eldoush (`LICENSE`). The programs it installs and the upstream patches keep their own licences.
+
 Everything else is in the handbook (`docs/fedokawaii-guide.md`) and, for the code,
 `tools/README-tools.md`.
