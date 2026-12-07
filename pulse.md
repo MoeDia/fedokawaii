@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 0 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 00:09, its last action: Mon 07 Dec 09:00 the day's line written
+week 0 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 00:14, its last action: Tue 08 Dec 00:11 1 commits GitHub had not: pushed
 
-ROWS LEFT (Tue 08 Dec 00:10): 32 plan rows open: lane A 17 (cp2 cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 tk1 cp1p av1 cp7); lane C 15 (A9 fk4 li1 n02 n03 np1 np2 np3 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 1 (0.2/h); at that pace the plan is finished Wed 16 Dec 00:00. Nitpicks (S207.1: nothing ships while one is open): 608 open, 12 settled in the last hour, 2.0/h over 6 h: finished Sun 20 Dec 16:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 27k / 136k / 5.0M, since the start 4.0M / 12.2M / 1208.6M; sonnet-5-5: 6 h 14k / 100k / 2.3M, since the start 2.8M / 24.6M / 511.8M
+ROWS LEFT (Tue 08 Dec 00:15): 32 plan rows open: lane A 17 (cp2 cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 tk1 cp1p av1 cp7); lane C 15 (A9 fk4 li1 n02 n03 np1 np2 np3 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 1 (0.2/h); at that pace the plan is finished Wed 16 Dec 00:00. Nitpicks (S207.1: nothing ships while one is open): 608 open, 12 settled in the last hour, 2.0/h over 6 h: finished Sun 20 Dec 16:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 42k / 173k / 8.8M, since the start 4.0M / 12.2M / 1212.4M; sonnet-5-5: 6 h 19k / 111k / 4.0M, since the start 2.8M / 24.6M / 513.5M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -348,6 +348,7 @@ budget: lane C, week ≈ 77 %, sonnet, Sat 05 Dec 17:35: aw1 done (away units st
 budget: lane A, week ≈ 78 % (cap 85 %, resets Tue 08 Dec 00:00), opus, Sat 05 Dec 18:00: cp1 measured whole (docs/components.md, tools/components.py, crops both themes, F1-F16; F13 foot's light overlays fixed in foot.patch, F9 the kit's ddcutil stand-in), one Opus reviewer running on it; cp2 begun: mocks A (stair on both) and B (kanagu on both) on the pulse img/components/border-*.png and ready.md for his pick, components.py --same red on today's build, green on both mocks. Answers: O139 steps 1-2 done (mocks, both themes 1:1 and 4x; the shadow measured: windows 2 rows + 1 column, the bar none), step 3 built (--same, test_components 28/0), step 4 done (components.md opens with the numbers); O144: cp1 ends in docs/components.md with a reference crop per part, both themes (13730dbe, 18d1c89a), the reviewer's verdict pending. The week has 7 points left for 54 h: lane A spends one reviewer a row and no other agents.
 COMPONENTS: inventory (cp1) passed, Sat 05 Dec 18:14: docs/components.md, its sheets img/components/cp1/*-4x.png; the reviewer's verdict ~/.local/share/r29/cp1/review.md. Next for his eyes: img/components/border-sheet.png (pick A or B).
 budget: lane A, week ≈ 86 % (cap 85 %, S213; resets Tue 08 Dec 00:00), opus, Sun 06 Dec 22:13: stopped at the gate before any work; cp3 stays now (tools/instances.py, 220b2bb3c; F6 F17 F18 found), nothing uncommitted of lane A; the open O blocks (O151 O157 O159 O165, S221 'he picked A') are unanswered this sitting and wait for the reset (not read: the gate stopped the sitting first).
+budget: lane C, Tue 08 Dec 00:11, week ≈ 0 % until Tue 15 Dec 00:00, sonnet: O157.1 prompt fix (714165d44), ready/back stale lines, A9 to todo (O159.6), third soak started (r29-soak4), np1 register S210-S221 (ac1b03946), ROUGH.md rows (O157.4); answers: O165.4 done, O159.5/6 done, O157.2 done for the register, O157.4 done; open: O159.7/O165.5 zombies (st01), np1's bulk closing
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -356,7 +357,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 00:10 Dubai
+# Round 29 pulse, Tue 08 Dec 00:15 Dubai
 
 Plan: 199 done, 2 now, 30 todo, 17 wait
 
@@ -591,6 +592,8 @@ Plan: 199 done, 2 now, 30 todo, 17 wait
 ## Last commits
 
 ```
+fb8b217c9 Tue 00:13 r29 C: ROUGH.md: 18 lines get their row or their reason (O157.4): the four S220 ones to cp5/cp6, VM break-its to k5, s68d's pointer off r28-later.md
+ac1b03946 Tue 00:11 r29 C: np1: the register gets S210 to S221 (30 rows): S215.1, S216.5, S216.6, S217.2 closed on their rt runs, S216.1/.4 and S210 replaced, S220 and S221 open on their plan rows (O157.2)
 9c02e7d24 Tue 00:06 r29 C: plan: A9 to todo (lane C, O159.6); k5 waits on the third soak (r29-soak4, out /var/tmp/kawa-soak-1208), np1 now
 48defdc0d Tue 00:04 r29 A: cp2 now (S221: he picked A, Sun 6 Dec 11:14; O165.1), cp3 back to todo; new rows tk1 (O151.1), cp1p (O151.2), av1 (O157.3)
 714165d44 Tue 00:02 r29 C: overseer prompt writes overseer.md, never pulse.md, with the grep count (O157.1, O165.4); rt case overseer-prompt-test.sh
@@ -604,8 +607,6 @@ b990f6d09 Sat 18:02 r29 A: cp2 begun: tools/components.py --same compares two fr
 a56472321 Sat 17:37 r29 C: S217-S220 read and planned (cp1-cp7 the components, np1-np3 fy1 the nitpicks, the end in S218/S219's order); every sitting reads the inbox first, a lane with no row takes the open nitpicks (O137)
 86e8a2d59 Sat 17:35 r29 C: aw1: the away rules end (S217.2, O138): ledger, plan; k5 now
 22b0dd950 Sat 11:13 r29: why nothing reached GitHub from 25 Nov 04:25: power cut (empty pulse objects) and a refused gh login; both fixed, pulse merges instead of forcing
-ec234d250 Sat 03:22 r29 C: k6: headless RAM and frame times measured; boot time waits for him
-e80897ce7 Sat 03:16 r29 C: n02 wait, o42d read (kit pointer), k6 now
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
