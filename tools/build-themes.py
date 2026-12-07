@@ -106,10 +106,10 @@ def waybar_css(m, p):
 
 
 def firefox_content():
-    """The one page Firefox draws in its own white: about:blank (a fresh profile's one tab), in the paper."""
+    """The pages Firefox draws in its own white: about:blank and the blank tab a fresh profile opens (chrome://browser/content/blanktab.html, Firefox 160), in the paper."""
     out = [f"/* ~/.mozilla/firefox/kawa/chrome/userContent.css — about:blank in the palette's ground. {header('x', 'x').split('. ', 1)[1]} */"]
     for m in ("light", "dark"):
-        out.append(f"@media (prefers-color-scheme: {m}) {{\n  @-moz-document url(\"about:blank\") {{ :root, body {{ background-color: #{P[m]['ground']} !important; }} }}\n}}")
+        out.append(f"@media (prefers-color-scheme: {m}) {{\n  @-moz-document url(\"about:blank\"), url(\"chrome://browser/content/blanktab.html\") {{ :root, body {{ background-color: #{P[m]['ground']} !important; }} }}\n}}")
     return "\n".join(out) + "\n"
 
 

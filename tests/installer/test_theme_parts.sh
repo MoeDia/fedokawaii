@@ -203,6 +203,9 @@ fk_perms
 theme; eq "$RC" 0
 eq "$(readlink "$fx/ab12.default-release/chrome/userChrome.css")" "$fxc" "the opened profile links the palette's colours"
 eq "$(readlink "$fx/ab12.default-release/chrome/userContent.css")" "${fxc%userChrome.css}userContent.css" "the opened profile links about:blank's paper (o42b)"
+for m in light dark; do
+  grep -q "prefers-color-scheme: $m" configs/home/.config/fedokawaii/firefox/userContent.css && grep -A1 "prefers-color-scheme: $m" configs/home/.config/fedokawaii/firefox/userContent.css | grep -qF 'url("chrome://browser/content/blanktab.html")' && _ok || _no "$m: the fresh profile's blank tab (blanktab.html, not about:blank) is not in the paper's rule (o42b)"
+done
 grep -qxF 'user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);' "$fx/ab12.default-release/user.js" && _ok || _no "the stylesheet switch is not in the opened profile's user.js"
 [[ ! -e $fx/kawa/chrome/userChrome.css ]] && _ok || _no "a profile Firefox never opens got the colours"
 theme --check; lacks "$OUT" "userChrome.css" "in sync once linked"
