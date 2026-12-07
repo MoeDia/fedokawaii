@@ -232,6 +232,30 @@ case " \$* " in
 esac
 EOF
 chmod +x "$h/.local/bin/ddcutil"
+# (nor is anything else of his machine: a play that pressed quick settings' bluetooth row switched his real adapter
+# off and on, cp1p, 8 Dec 00:50. Every tool a row or a menu changes the machine with is a stand-in here: what only
+# reads goes to the real one, anything else is written to $K/system.log and answered as done)
+standin() {   # standin NAME 'CASE PATTERNS THAT ONLY READ' — the real NAME from /usr/bin or /usr/local/bin
+  local real
+  real=$(PATH=/usr/local/bin:/usr/bin command -v "$1") || real=/bin/false
+  cat >"$h/.local/bin/$1" <<EOS
+#!/bin/bash
+case " \$* " in
+  $2) exec $real "\$@" ;;
+esac
+echo "\${0##*/} \$*" >>$K/system.log
+exit 0
+EOS
+  chmod +x "$h/.local/bin/$1"
+}
+standin bluetoothctl '*" show "*|*" devices "*|*" info "*|*" list "*'
+standin nmcli '*" radio "*|*" up "*|*" down "*|*" connect "*|*" disconnect "*|*" delete "*|*" modify "*|*" add "*|*" networking "*) ;; *'
+standin rfkill '"  "|*" list "*'
+standin systemctl '*" is-active "*|*" is-enabled "*|*" is-failed "*|*" show "*|*" status "*|*" list-units "*|*" list-timers "*|*" cat "*'
+standin loginctl '*" show-session "*|*" list-sessions "*|*" show-user "*'
+standin udisksctl '*" status "*|*" info "*|*" dump "*'
+standin kawa-rgb '*" state "*'
+for n in poweroff reboot shutdown pkexec; do standin "$n" '"(never)"'; done
 
 # inside the headless dwl: the kit's environment, then each scene and its shot
 cat >"$K/inside.sh" <<EOF
