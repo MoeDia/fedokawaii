@@ -132,6 +132,11 @@ for t in dark light; do
       && _ok || _no "$t: $line"
   done <"$TH/$t/btop.theme"
 done
+case_ "btop's dividers in their boxes' ink, both themes (row cp4: btop draws a divider's junction cells, ├ and ┤, in the box's ink; a div_line of another ink drew every dark divider two-tone, 6 px of edge2 at each end of a line of edge)"
+for t in dark light; do
+  box=$(sed -n 's/^theme\[cpu_box\]="\(.*\)"/\1/p' "$TH/$t/btop.theme"); div=$(sed -n 's/^theme\[div_line\]="\(.*\)"/\1/p' "$TH/$t/btop.theme")
+  [[ -n $box && $div == "$box" ]] && _ok || _no "$t: div_line $div, the boxes $box"
+done
 
 # ── visidata ─────────────────────────────────────────────────────────────────
 # (vd on this machine: the one on PATH — Fedora's visidata, or a venv's — else the live checks

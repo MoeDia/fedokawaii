@@ -75,7 +75,7 @@ case_ "the typing lesson's cap (O151): found through the glass, 2 x 2, 36 x 38 t
 has "$t" $'dark\tapps/keys\t20\t100\t36\t38\ttyping\tok'
 has "$t" $'dark\tapps/keys\t80\t100\t36\t38\ttyping\tcorner tl drawn'
 
-case_ "separators (S220: every line between things): a heading's waku (stops, studs every 17, its own mirror), a plain edge2 rule, one broken a pixel, a dashed track; a frame's edge running into its kanagu and a key's top line are not separators"
+case_ "separators (S220: every line between things): a heading's waku (stops, studs every 17, its own mirror), a plain edge2 rule, one broken a pixel, a dashed track; a line in two inks (btop's divider before cp4); a frame's edge running into its kanagu, a key's top line and a row of a picture are not separators"
 python3 -B - "$d" "$REPO" <<'TS_PY'
 import pathlib, re, sys
 from PIL import Image, ImageDraw
@@ -104,12 +104,19 @@ g.line((340, 200, 560, 200), fill=rgb("edge2")); g.rectangle((328, 199, 339, 201
 g.rectangle((350, 240, 420, 255), fill=rgb("key"), outline=rgb("edge2")); g.line((351, 256, 419, 256), fill=rgb("edge2"))
 for p in ((350, 240), (420, 240), (350, 255), (420, 255)):
     im.putpixel(p, rgb("ground"))
+# btop's divider before row cp4: a box's side in edge2, the divider's junction cell 6 px of edge2, then edge
+g.line((340, 100, 340, 140), fill=rgb("edge2")); g.line((341, 120, 346, 120), fill=rgb("edge2")); g.line((347, 120, 560, 120), fill=rgb("edge"))
+# a picture (a wallpaper's thumbnail): a row of it in edge2 by chance, its neighbours many colours: no separator
+for y in range(270, 290):
+    for x in range(400, 480):
+        im.putpixel((x, y), (40 + (x * 7 + y * 13) % 120, 30 + (x * 3 + y * 5) % 100, 20 + (x + y * 11) % 90))
+g.line((400, 280, 479, 280), fill=rgb("edge2"))
 (d / "sep/dark/menus").mkdir(parents=True); (d / "sep/light/menus").mkdir(parents=True)
 im.save(d / "sep/dark/menus/lines.png")
 TS_PY
 out=$(python3 -B "$tool" "$d/sep" separator --out "$d/sepout"); r=$?
 eq "$r" 1
-has "$out" "separator: 5 lines on 1 shots, 2 off spec"
+has "$out" "separator: 6 lines on 1 shots, 3 off spec"
 t=$(cat "$d/sepout/separator.tsv")
 has "$t" $'dark\tmenus/lines\t21\t30\t127\tedge2\twaku\tok'
 has "$t" $'dark\tmenus/lines\t20\t100\t281\tedge2\trule\tok'
@@ -118,6 +125,8 @@ has "$t" $'\tedge\tdashed\tok'
 has "$(grep $'\t60\t' <<<"$t")" "broken at x 95"
 lacks "$t" $'\t200\t' "a frame's edge running into its kanagu taken for a separator"
 lacks "$t" $'\t240\t' "a key's top line taken for a separator"
+lacks "$t" $'\t280\t' "a picture's row taken for a separator"
+has "$t" $'dark\tmenus/lines\t347\t120\t214\tedge\trule\tone line in two inks: `edge2` at its start'
 
 case_ "gold corners (cp1): a floating frame's four kanagu, each read in its own mirror, one a pixel off its art; a frame's four stairs at 2,2 (S221), one misshapen, one a pixel too far in; a yellow fill is no stair"
 python3 -B - "$d" "$REPO" <<'TC_PY'

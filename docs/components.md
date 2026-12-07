@@ -269,4 +269,5 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F25 | a held row leaves the accent (`strong` under the press, `text_on_select` under the cursor) | cp6 |
 | F26 | the calculator's field: its equals' middle on x 23 of the inset, every other field's sign on 24, the icon column's (`art/icons.txt` `@equals` is drawn in the search line's chevron box; cp3's `instances.py field`, all 3 states both themes) | cp6 |
 | F27 | the lessons' review search line (`learning/lessons-review`): 18 px from its chevron to the caret, every other text screen's 17 (books, clipboard, git, torrents; cp3's `instances.py caret`, both themes) | cp6 |
+| F28 | btop's dividers two-tone in the dark mood: `div_line` `edge`, its boxes `edge2`, and btop draws a divider's junction cells (├ ┤) in the box's ink: 6 px of `edge2` at each end of every divider | fixed, cp4 (`div_line` the box's ink, both moods) |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |

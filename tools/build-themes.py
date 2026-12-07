@@ -762,7 +762,9 @@ def btop_theme(m, p):
         "selected_bg": p["select"], "selected_fg": p["text_on_select"],
         "inactive_fg": p["faint"], "graph_text": p["muted"], "meter_bg": p["edge"] if m == "dark" else p["ansi0"],
         "proc_misc": p["asagi"],
-        "cpu_box": box, "mem_box": box, "net_box": box, "proc_box": box, "div_line": p["edge"],
+        # (a divider in its box's ink: btop draws its junction cells, ├ and ┤, in the box's, so any other ink makes
+        # every divider two-tone, 6 px of the box's at each end: row cp4)
+        "cpu_box": box, "mem_box": box, "net_box": box, "proc_box": box, "div_line": box,
         # what rises toward alarm, one ramp: asagi, the seal's gold, the seal's red (every meter of the desktop, §4)
         "temp_start": p["asagi"], "temp_mid": p["yellow"], "temp_end": p["accent"],
         "cpu_start": p["asagi"], "cpu_mid": p["yellow"], "cpu_end": p["accent"],

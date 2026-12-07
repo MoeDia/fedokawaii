@@ -25,11 +25,14 @@ too), its paper. Out: DIR/keycap.png (every key at 4x, both themes, a row a stat
 separator — a line one row high and 40 px or more in a separator's ink (design-system §4, §7, the page: `edge2` the
 rails and rules, `edge`, `accent` the notes' tabline, `accent_lo` the field's), gaps of up to 4 px in it bridged (a stud,
 a broken join); not a box's edge (a side of its ink going down or up from either end, or a fitting at its end: a frame
-with its kanagu), not a key's (inside a keycap's box), not a web page's own drawing (apps/browser-page).
+with its kanagu), not a key's (inside a keycap's box), not in a picture (the two rows above it and the two under it
+four colours: a wallpaper thumbnail's graded sky; paper on either side of a line repeats), not a web page's own drawing (apps/browser-page).
 Kinds: `waku`, a heading's rail with brass studs in its gaps (§4 Heading: a 1 x 3 stop of kanagu_hi, kanagu, kanagu_lo
 a pixel before the rail and after it, a 3 x 3 stud every 17 px, centred so the rail is its own mirror); `dashed`, three
 gaps or more of one width at one pitch (a meter's track: the mixer's), listed, never a finding; `rule`, any other (its ink
-named: edge2, accent_lo …; seen through a terminal's glass a value or two off). A rule with a gap is broken.
+named: edge2, accent_lo …; seen through a terminal's glass a value or two off). A rule with a gap is broken; one whose
+row goes on past its end in another separator ink (not a frame's side it ends on, not §7's rule `accent` as far as
+read and `edge2` the rest) is one line in two inks.
 Out: DIR/separator.png (each line's two ends at 4x, a row a state), DIR/separator.tsv (theme, area/state, x, y, w,
 ink, kind, finding or "ok").
 
@@ -305,6 +308,8 @@ def separators(a, pal, keys=()):
                 continue                     # (a key's top line or foot)
             if near_row(a[y - 1, x0:x1 + 1], rgb).mean() > 0.5 or near_row(a[y + 1, x0:x1 + 1], rgb).mean() > 0.5:
                 continue                     # (two rows or more: a filled shape, not a line)
+            if 2 <= y < h - 2 and len({tuple(np.median(a[yy, x0:x1 + 1], axis=0).astype(int)) for yy in (y - 2, y - 1, y + 1, y + 2)}) == 4:
+                continue                     # (in a picture: a wallpaper thumbnail's sky, a colour a row, one a value from the ink)
             box = False
             for x in (x0 - 1, x0, x1, x1 + 1):
                 if 0 <= x < w:
@@ -332,7 +337,13 @@ def judge_separator(a, line, pal):
             and len({b[0] - a[0] for a, b in zip(gaps, gaps[1:], strict=False)}) == 1:
         return "dashed", []
     if not studs:
-        return "rule", ([f"broken at x {gaps[0][0]}" + (f" and {len(gaps) - 1} more" if len(gaps) > 1 else "")] if gaps else [])
+        f = [f"broken at x {gaps[0][0]}" + (f" and {len(gaps) - 1} more" if len(gaps) > 1 else "")] if gaps else []
+        for where, x in (("start", x0 - 1), ("end", x1 + 1)):     # (its row going on in another line's ink: btop's
+            other = name(x, y) if 0 <= x < a.shape[1] else ""      # junction cells in its box's, row cp4)
+            side = 0 < y < a.shape[0] - 1 and other in (name(x, y - 1), name(x, y + 1))   # (a frame's side it ends on)
+            if other in SEP_INKS and other != ink and not side and {ink, other} != {"accent", "edge2"}:
+                f.append(f"one line in two inks: `{other}` at its {where}")   # (accent then edge2: a rule read so far, §7)
+        return "rule", f
     f = []
     def stop(x):
         return (name(x, y - 1), name(x, y + 1)) == ("kanagu_hi", "kanagu_lo")
