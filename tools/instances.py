@@ -37,10 +37,10 @@ Out: DIR/separator.png (each line's two ends at 4x, a row a state), DIR/separato
 ink, kind, finding or "ok").
 
 corner — the frames' gold corners, each read in its own mirror so all four corners compare with one art. `kanagu`: the
-12 x 12 fitting of floating windows, notices and panels (KANAGU below, from the reference `notices/notice` 1502,42:
+12 x 12 fitting of notices and panels, no window since S222 (KANAGU below, from the reference `notices/notice` 1502,42:
 pixels a row 10 12 10 9 7 7 6 4 4 3 2 1, the corner pixel clear, the 2 x 2 rivet at 3,3), found where two arms of
 `kanagu_hi` 6 px or longer meet a pixel off the corner; every one of its pixels against the art (a brass ink where the
-art has none is one too). `stair`: the bar's and a tiled window's (S221), rows of 4 3 2 1 in dwl.colors' `stair` from
+art has none is one too). `stair`: the bar's and every window's (S221, S222), rows of 4 3 2 1 in dwl.colors' `stair` from
 2,2 of its frame's corner (the hairline 8 px along both sides of it, the corner pixel drawn), found where two runs of 4
 meet with no stair ink before them nor 3,3 from where they meet (a fill is no stair) and a frame within 4 px; its
 shape and its place. Out: DIR/corner.png (each at

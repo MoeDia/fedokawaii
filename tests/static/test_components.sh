@@ -2,7 +2,8 @@
 # tests/static/test_components.sh — S220.1 (row cp1): tools/components.py reads the parts that repeat off the gallery's
 # shots by script. Here on pictures drawn to known numbers, in both themes' inks: the bar's frame (its corner pixels
 # drawn, the 4-3-2-1 stair a pixel inside, no shadow), a window's (corners left out, the 12 x 12 fitting, two shadow
-# rows and a column), a keycap's parts; a shot missing is exit 2.
+# rows and a column: the frame before S221/S222, which the --same cases must tell apart), a floating one's (S222), a
+# keycap's parts; a shot missing is exit 2.
 . "$(dirname "$0")/../lib/harness.sh"
 d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
 tool="$REPO/tools/components.py"
@@ -100,6 +101,46 @@ out=$(python3 -B "$tool" "$d" --same bar-frame,window-frame); r=$?
 eq "$r" 0 "$out"
 has "$out" "light: bar-frame and window-frame: the same corners, rows under and column right"
 rc 0 python3 -B "$tool" "$d" --same bar-frame,window-frame-focus
+
+case_ "S222: a floating app window (btop over the desk, focused, anywhere): found by its focus ink; with the kanagu and the shadow it is not the bar's frame (exit 1), drawn as the bar it is (exit 0)"
+python3 -B - "$d" <<'TC_PY'
+import sys, pathlib
+from PIL import Image, ImageDraw
+d = pathlib.Path(sys.argv[1])
+for t in ("dark", "light"):
+    bar = Image.open(d / t / "desktop/desktop.png").convert("RGB")
+    tiles = Image.open(d / t / "desktop/tiles-2.png").convert("RGB")
+    desk, ground, yellow = bar.getpixel((2, 1078)), bar.getpixel((400, 20)), bar.getpixel((10, 10))
+    focus, brass = tiles.getpixel((962, 500)), (0xc5, 0xa5, 0x6e)   # (the brass body, as a kanagu)
+    (d / t / "apps").mkdir(parents=True, exist_ok=True)
+    for name, stair in (("btop", 0), ("btop-a", 1)):
+        im = Image.new("RGB", (1920, 1080), desk); g = ImageDraw.Draw(im)
+        x0, y0, x1, y1 = 247, 134, 1672, 979
+        g.rectangle((x0, y0, x1, y1), fill=ground, outline=focus)
+        if stair:
+            for k, n in enumerate((4, 3, 2, 1)):
+                g.line((x0 + 2, y0 + 2 + k, x0 + 2 + n - 1, y0 + 2 + k), fill=yellow)
+        else:
+            g.line((x0 + 1, y1 + 1, x1, y1 + 1), fill=(0, 0, 0)); g.line((x0 + 2, y1 + 2, x1 + 1, y1 + 2), fill=(1, 1, 1))
+            g.line((x1 + 1, y0 + 2, x1 + 1, y1 + 2), fill=(1, 1, 1))
+            for cx, cy in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+                im.putpixel((cx, cy), desk)
+            g.rectangle((x0 + 1, y0 + 1, x0 + 11, y0 + 11), fill=brass)
+        im.save(d / t / f"apps/{name}.png")
+TC_PY
+out=$(python3 -B "$tool" "$d" --only window-frame-float); r=$?
+eq "$r" 0 "$out"
+has "$out" "dark: box 247,134 1426 x 846"
+has "$out" "corner pixels: tl left out"
+out=$(python3 -B "$tool" "$d" --same bar-frame,window-frame-float); r=$?
+eq "$r" 1
+has "$out" "dark: corner tl: bar-frame ≠ window-frame-float"
+has "$out" "light: column right: bar-frame none | window-frame-float"
+for t in dark light; do mv "$d/$t/apps/btop-a.png" "$d/$t/apps/btop.png"; done
+out=$(python3 -B "$tool" "$d" --same bar-frame,window-frame-float); r=$?
+eq "$r" 0 "$out"
+has "$out" "dark: bar-frame and window-frame-float: the same corners, rows under and column right"
+has "$out" "light: bar-frame and window-frame-float: the same corners, rows under and column right"
 
 case_ "a shot missing: said, exit 2"
 rm "$d/light/menus/help.png"

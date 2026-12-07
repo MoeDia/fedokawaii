@@ -207,6 +207,7 @@ REFS = [
     ("bar-frame", "desktop/desktop", (8, 8, 1904, 26), frame, "the bar's box: border, the stair in yellow (§8)"),
     ("window-frame-focus", "desktop/tiles-2", None, frame, "the focused window's frame (§4, §12)"),
     ("window-frame", "desktop/tiles-2", None, frame, "an unfocused window's frame (§4, §12)"),
+    ("window-frame-float", "apps/btop", None, frame, "a floating app window's frame, focused (§4, §12; S222)"),
     ("notice-frame", "notices/notice", (1502, 42, 410, 74), frame, "a notice's frame (mako, §4, §9)"),
     ("keycap", "menus/help", (614, 223, 70, 21), parts, "the keycap, a chord (Super, enter) in a panel (§3, §4)"),
     ("keycap-text", "apps/books", (543, 726, 76, 22), parts, "a key on a text screen (`screen_tile`, §7 Keys)"),
@@ -228,12 +229,17 @@ REFS = [
 
 
 def find_windows(im, tok):
-    """the tiled windows on a desktop shot: the boxes whose top hairline is on y 42, by the dwl inks"""
+    """the windows on a shot: the tiled ones' boxes, whose top hairline is on y 42, by the dwl inks; a floating one's
+    (focused, anywhere): the first row below the bar with a run of the focus ink over 300 px"""
     focus = [h for h, n in tok.items() if "dwl:focus" in n]
     border = [h for h, n in tok.items() if "dwl:border" in n]
     out = {}
-    y = 42
-    for name, ink in (("window-frame-focus", focus), ("window-frame", border)):
+    for name, ink in (("window-frame-focus", focus), ("window-frame", border), ("window-frame-float", focus)):
+        y = 42
+        if name == "window-frame-float":
+            y = next((j for j in range(43, im.height - 40) if longest(im, j, ink) > 300), None)
+            if y is None:
+                continue
         xs = [x for x in range(im.width) if hexof(im.getpixel((x, y))) in ink]
         if not xs:
             continue
@@ -245,6 +251,15 @@ def find_windows(im, tok):
         ys = [j for j in range(y, im.height) if hexof(im.getpixel((x0 + 20, j))) in ink]
         out[name] = (x0, y, x1 - x0 + 1, max(ys) + 1 - y)
     return out
+
+
+def longest(im, y, ink):
+    """the longest run of one of the inks on row y"""
+    best = n = 0
+    for x in range(im.width):
+        n = n + 1 if hexof(im.getpixel((x, y))) in ink else 0
+        best = max(best, n)
+    return best
 
 
 def main(argv):

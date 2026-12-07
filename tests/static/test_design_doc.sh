@@ -161,9 +161,10 @@ built_windows() {   # §4, §12: the windows' frame — the doc's numbers in dwl
   has "$ch" "gappx            = 8;" "8 px between windows"
   has "$ch" "outergappx       = 8;" "8 px to the screen's edges and the bar's hairline"
   for t in dark light; do
-    eq "$(grep -cE '^(focus|border|urgent|shadow1|shadow2) [0-9a-f]{8}$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" 5 "$t: the three hairlines and the shadow's two inks, RRGGBBAA"
+    eq "$(grep -cE '^(focus|border|urgent|shadow1|shadow2) [0-9a-f]{8}$' "$REPO/configs/home/.config/fedokawaii/themes/$t/dwl.colors")" 5 "$t: the three hairlines and the rods' two shade inks, RRGGBBAA"
   done
-  has "$(cat "$REPO/src/dwl/dwl.patch")" "the shadow's parts, 4–6, lie outside the window" "the shadow outside the window, in the gap"
+  has "$doc" "the fixed frame (the bar's: square corners, the \`yellow\` stair, no shadow), tiled or floating" "§12: one frame, tiled or floating (S222)"
+  has "$(cat "$REPO/src/dwl/dwl.patch")" "+framelayout(int w, int h, int o, struct wlr_box r[4])" "four hairlines, no shadow piece (S222)"
 }
 built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, the frame in the desktop's mako
   local doc cfg

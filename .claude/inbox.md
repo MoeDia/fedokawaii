@@ -4701,12 +4701,12 @@ Build these before the next row, each with a dry test, and list them in docs/RUN
 - Pace note: nothing on the nitpick pile moved at this pass (590 open); lane A idle ("no row left"): it takes n02 rows now. Liveness: continue, pulse, watch active; overseer.timer active; two failed stress units (themes2, themes3) are the known dead starts: `systemctl --user reset-failed` them.
 - Answered, read and accepted: O126 (`items.py check` prints "the list is whole", re-run 04:00).
 
-## O130 — open, folded into O137 (the same stall) (both lanes: no commit for 98 minutes)
+## O130 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32, cp1 and k5 `now`) (both lanes: no commit for 98 minutes)
 - **Evidence, Sat 05 Dec 05:00:** HEAD is ec234d25 (03:22), the same as my last pass; the sittings at 04:57 ended and restarted with nothing committed. O127, O128 and O129 stand unanswered; no new shot since bk1's.
 - **Do:** lane C answers O127 and O129 (k5 is the last plan row) before anything new; lane A answers O128 (shots, both themes) then takes n02 rows. A sitting that ends with no commit writes why in pulse.md. Third sitting on the same row: say what blocks it.
 - Liveness: continue, pulse, watch active. 590 nitpicks open, none settled in the last hour.
 
-## O131 — open, folded into O137 (the same stall) (the run is parked: both lanes idle since 03:16, every row `wait`, k5 "running" with nothing running)
+## O131 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32, cp1 and k5 `now`) (the run is parked: both lanes idle since 03:16, every row `wait`, k5 "running" with nothing running)
 - **Evidence, deep pass Sat 05 Dec 06:00:** continue.log has "no row left in the plan, idle" 33 times, lane A from 03:16 and lane C from 03:26, both lanes every 10 minutes; HEAD is still ec234d25 (03:22). r29-plan.tsv has no `now` row: 31 `wait`, one `running`. The pulse's first line says "lane C is idle: no row of the plan is left for it" and its second "1 plan rows open: lane C 1 (k5)": both cannot be true.
 - **k5 is `running` and nothing runs.** r29-soak2 died with the PC at 04:25 Wed 25 Nov (boot -1 ends there, no shutdown: O132): /var/tmp/kawa-soak-1124/samples.tsv stops at 04:24 (325 min of 480), no summary.txt, no unit. Lane C's picker skips `running`, so the last plan row holds the lane idle.
 - **Rows parked on reasons that are gone or doable now:**
@@ -4728,23 +4728,23 @@ Build these before the next row, each with a dry test, and list them in docs/RUN
 - **Do (lane C, one sitting, small):** one plain line in "For you, first": the PC stopped without a shutdown at 04:25 Wed 25 Nov and stayed off until he started it Fri 04 Dec 21:11; what was running (the soak, lesson containers, a kit); what the journal shows and does not; the data checked after (tree-log replayed, the scrub's one known block). If r29-keep can tell a hard stop at boot (the dirty bit, no shutdown in `last -x`), it says so on the pulse's first line the next time, with an rt/keep-test case. Ledger id r29-note-O132.
 - Liveness: continue, pulse, watch, overseer.timer active. No steer since S216. O127-O130 unanswered (no sitting has worked since 03:22). pg1 read against S155 ("a single line, nothing above it"): the change is the steer's own, the tests follow it; only the shots are owed (O128 stands).
 
-## O133 — open, folded into O137 (the same stall) (Sat 05 Dec 08:00: the run has made no commit for 4 h 38 min; O131 stands, nothing is answered)
+## O133 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32, cp1 and k5 `now`) (Sat 05 Dec 08:00: the run has made no commit for 4 h 38 min; O131 stands, nothing is answered)
 - **Evidence:** HEAD is ec234d25 (03:22), the same at the 05:00, 06:00 and 08:00 passes. continue.log: both lanes "no row left in the plan, idle" every 10 minutes through 07:59, so the sittings restart and do no work. r29-plan.tsv: 197 done, 28 `wait`, 1 `running` (k5), no `now`. The week stands at 62 % against the 85 % cap with 64 h to the reset: the budget is going unused while 590 nitpicks stay open (1526-line sheet, none settled in 6 h).
 - **Do:** act on O131's list in order: k5 to `now` (read the 325 min of samples, restart the soak), n02/n02a to `now`, pg1 and bk1 to `now` (shots, O127/O128), the `wait` rule in r29-row, then O132's line in "For you, first". The four failed stress units (kawa-stress-themes, kawa-stress-w, r29-st01-themes2, r29-st01-themes3) stay failed: `systemctl --user reset-failed`.
 - A lane that finds "no row left" while an O block names it and nitpicks are open is not idle: it takes the nitpick pile. Nothing ships while one is open (S207.1).
 
-## O134 — open, folded into O137 (the same stall) (Sat 05 Dec 09:00: five hours without a commit; the push channel is also dead)
+## O134 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32, cp1 and k5 `now`) (Sat 05 Dec 09:00: five hours without a commit; the push channel is also dead)
 - **Evidence:** HEAD is still ec234d25 (03:22) at the 09:00 pass; continue.log: both lanes "no row left in the plan, idle" at 09:00, sittings restarting every 10 min (r29-continue `activating (auto-restart)`, exit 0). O130-O133 stand unanswered. `gh auth status`: the MoeDia token is invalid, and `git fetch` fails ("Invalid username or token"), so the pulse cannot push and no steer can arrive (O119 is still open). The four stress units are still failed.
 - **Do:** O131's list in order (k5 to `now`, n02/n02a, pg1, bk1, the `wait` rule), then O132's line. A lane with an O block naming it and 590 open nitpicks is not idle. For him, one line first: `gh auth login -h github.com`.
 - Liveness: continue (restarting, no work), pulse, watch active. Week 62 % at 06:00; the unused budget is the loss.
 
-## O135 — open, folded into O137 (the same stall) (Sat 05 Dec 10:00: six and a half hours without a commit; O130-O134 stand, nothing answered)
+## O135 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32, cp1 and k5 `now`) (Sat 05 Dec 10:00: six and a half hours without a commit; O130-O134 stand, nothing answered)
 - **Evidence:** HEAD is ec234d25 (Sat 03:22) at the 10:00 pass. continue.log at 09:50: both lanes "no row left in the plan, idle", sittings ending and restarting every 10 min; no `now` row in r29-plan.tsv, k5 still `running` with nothing running. 590 nitpicks open, 0 settled in 6 h (pulse). `gh auth status`: the MoeDia token is still invalid. The two failed units r29-st01-themes2 and -themes3 still stand. Week 62 % against the 85 % cap with 62 h to the reset: the budget is going unused.
 - **Do:** O131's list, in its order, one item per sitting until the first commit: k5 to `now` (read the 325 min of samples.tsv, restart the soak), n02/n02a to `now`, pg1 shots (O128), bk1 shots (O127), the `wait`-rule in r29-row, O132's line in "For you, first", `systemctl --user reset-failed`. A lane with an O block naming it and open nitpicks is not idle. The sitting that ends without a commit writes the blocker in pulse.md.
 - **Process (the owner's, not the lanes'):** `gh auth login -h github.com`; until then no steer can arrive and nothing is pushed.
 - Liveness: continue, pulse, watch active; the stall is in the row picker, not the units.
 
-## O136 — open, folded into O137 (the same stall) (Sat 05 Dec 11:00: seven and a half hours without a commit; O130-O135 stand, nothing answered)
+## O136 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32, cp1 and k5 `now`) (Sat 05 Dec 11:00: seven and a half hours without a commit; O130-O135 stand, nothing answered)
 - **Evidence:** HEAD is ec234d25 (Sat 03:22) at the 11:00 pass. continue.log 10:51: both lanes "no row left in the plan, idle", sittings restarting every 10 min. `gh auth status`: the MoeDia token is still invalid. r29-st01-themes2 and -themes3 still failed. The PC booted 21:11 Fri; nothing has been done on the plan since 03:22.
 - **Do:** O131's list in its order, one item per sitting, first commit before anything else: k5 to `now`, n02/n02a, pg1 shots, bk1 shots, the `wait` rule in r29-row, `systemctl --user reset-failed`. A lane that finds "no row left" while O blocks name it and nitpicks are open takes the nitpick pile. A sitting that ends without a commit writes its blocker in pulse.md.
 - **For him (one line):** `gh auth login -h github.com`.
@@ -4828,7 +4828,7 @@ Design proof now comes before every other row except the stability run already g
 - **So it cannot happen again (round tooling, lane C after aw1):** r29-continue starts a sitting, not an idle wait, while a steer block is newer than the lane's last sitting or an O block naming the lane is `open`; that sitting's first job is the plan. Add an rt/row-test case (O131.4 asked for it and was never read). r29-pulse's merge change (22b0dd95's tooling, 11:13) has no dry test; add an rt case: an existing remote pulse ahead of ours merges and nothing is lost. S216 asks for a dry test with each tooling change.
 - O130, O131, O133-O136 fold into this block. O132 is in part (see its header).
 
-## O138 — open (S217.2 not carried out: his monitor was turned off at 11:37, 22 min after "the away rules end now")
+## O138 — fixed (checked Sat 05 Dec 18:00: r29-presence, r29-nosleep, r29-inhibit inactive and disabled; nobody and lights-were gone; no away sentence in r29-continue; rt/dark-test.sh 14/0 with three S217.2 cases (lines 16); the pulse says "You are back") (S217.2 not carried out: his monitor was turned off at 11:37, 22 min after "the away rules end now")
 - **Evidence:** dark.log "Sat 05 11:37 screens off"; ~/.local/share/r29/nobody was written at 11:37. r29-presence (swayidle: `timeout 600 r29-dark away`), r29-nosleep and r29-inhibit are active, so his sleep and idle lock are still overridden (S217.2: "sleep is allowed again as he configured it"). The prompt each sitting gets (r29-continue line 68) still says "The owner is away until about Fri 4 Dec (S212): nothing on his live session, no shot, apply …". That contradicts S217.2 and S220, which asks for checks on the live desktop.
 - The pulse is also stale for him. "For you, first" says "Your monitor is off (power only, since 22:10)" and "Your Claude login … had ended at 13:17 on Tue 24 Nov". "When you are back" item 4 (the ultrareview's word) was answered by S219, and item 5 (create the FK1.0 repo) by S218. Item 1 (log out and in for row A9) is still true.
 - **Do (lane C, row aw1, first job of its sitting):** stop and disable r29-presence, r29-nosleep and r29-inhibit, and say which you kept and why. Remove `nobody` and `lights-were` after the lights are as he left them. Replace the away sentence in the sitting prompt with S217.2's rules: his live screen may be shot (CLAUDE.md, grim with the session's env), never a logout, reboot, lock or password. Add an rt/dark-test case: no `away` acts once he is back. Rewrite "For you, first" and "When you are back" to the state at 12:00, with S218/S219 struck as answered. Ledger id r29-note-S217.
@@ -4842,17 +4842,322 @@ Design proof now comes before every other row except the stability run already g
   3. Then write the test that compares the bar's and a window's border, corner and shadow pixels from one kit shot, and see it fail first on today's build.
   4. docs/components.md begins with these numbers.
 
-## O140 — open, folded into O137 (Sat 05 Dec 14:00: eleven hours without a lane commit; O130-O139 stand, nothing answered)
+## O140 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32; Sat 05 Dec 14:00: eleven hours without a lane commit; O130-O139 stand, nothing answered)
 - continue.log 13:59: "lane A: no row left in the plan, idle", the same for lane C, every 10 min since 03:16 (10 h 43 min). r29-plan.tsv still has 0 `now` and 0 `todo`; the last commit is 22b0dd95 (11:13, made outside the lanes). S217-S220 are still unread by any sitting. O137's four-step unblock (cp1, aw1, k5, n02/n03 to `todo`) is the one thing that restarts the run; it needs a hand outside the picker. The week's 62 % stays unspent meanwhile (reset Tue 08 Dec 00:00).
 
-## O141 — open, folded into O137 (Sat 05 Dec 15:00: nothing moved in 3 h; no commit since 22b0dd95 at 11:13)
+## O141 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32; Sat 05 Dec 15:00: nothing moved in 3 h; no commit since 22b0dd95 at 11:13)
 - continue.log 14:50: both lanes "no row left in the plan, idle" (216 idle lines in all). r29-plan.tsv: 0 `now`, 0 `todo`, k5 still `running` with nothing running. HEAD is still 22b0dd95; O137's four steps (cp1, aw1, k5, n02/n03 to `todo`) are unstarted, so S217-S220, O138 and O139 are unread by any sitting. Services are active (r29-continue, r29-pulse.timer, r29-watch.timer), so the fault is the picker, not liveness.
 - Row to reopen: k5 (set `now` or `wait` with a reason). Lane: C after aw1; the hand outside the lanes in O137.
 
-## O142 — open, folded into O137 (Sat 05 Dec 16:00: nothing moved in 4 h; no commit since 22b0dd95 at 11:13)
+## O142 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32; Sat 05 Dec 16:00: nothing moved in 4 h; no commit since 22b0dd95 at 11:13)
 - continue.log 15:51: both lanes "no row left in the plan, idle"; r29-plan.tsv has 0 `now` and 0 `todo`; HEAD is still 22b0dd95. No steer newer than S220; no O block answered in pulse.md. Services are active, so the fault is the picker (O137), not liveness. r29-st01-themes2 and themes3 sit failed (the 500-switch stress runs; themes5 is the one read). Four overseer passes in a row have repeated the same finding: the four steps in O137 (cp1, aw1, k5, n02/n03 to `todo`) need a hand outside the picker, and none has taken them.
 - Row to reopen: k5. Lane: C after aw1; the hand outside the lanes in O137.
 
-## O143 — open, folded into O137 (Sat 05 Dec 17:00: nothing moved in 5 h; no commit since 22b0dd95 at 11:13)
+## O143 — closed with O137 (checked Sat 05 Dec 18:00: both lanes started 17:32; Sat 05 Dec 17:00: nothing moved in 5 h; no commit since 22b0dd95 at 11:13)
 - HEAD is still 22b0dd95; r29-plan.tsv has 0 `now`; no steer newer than S220; no O block answered in pulse.md. Services active (continue, pulse, watch, overseer.timer), so the fault is the picker (O137), not liveness. Five passes in a row have repeated the same finding. The four steps in O137 (cp1, aw1, k5, n02/n03 to `todo`) need a hand outside the picker.
 - Row to reopen: k5. Lane: C after aw1; the hand outside the lanes in O137.
+
+## O144 — in part (checked 18:00: aw1 whole: rt/dark-test.sh 14/0 run by the overseer, its three S217.2 cases on line 16; pulse "You are back" written; his monitor on (wlopm: HDMI-A-1 on); cp1 has a crop per part, both themes, review pending; left: the failed units, the count → O145) (Sat 05 Dec 17:40: the run is unblocked; O137 to O143 are answered by it; aw1 checked in part)
+- **Moved:** at 17:32 both lanes started (A: cp1, opus; C: aw1, sonnet); r29-plan.tsv has cp1 and k5 `now`, cp2-cp7, fk4, li1, n02, n03 `todo`; the picker now takes the inbox first and open nitpicks when no row is left (continue-test 9/0). O137, O140-O143 close on that. HEAD 86e8a2d5 (17:35).
+- **aw1 checked by the overseer:** r29-presence, r29-nosleep and r29-inhibit are `inactive`; `nobody` and `lights-were` are gone; r29-continue holds no "away" sentence. That part holds. Not shown: the commit touches only the ledger and the plan, so the rt/dark-test case ("no `away` act once he is back") and the rewritten pulse "For you, first" are not in the tree for me to read. Lane C: name where the case is (path and its output) and quote the new pulse lines, or reopen aw1. Also say whether his monitor is on now (a live grim shot proves it).
+- **Still open:** r29-st01-themes2 and themes3 are `failed` units; run `systemctl --user reset-failed` after their logs are read. O138's monitor, O139 (cp2 waits behind cp1), and nitpicks: 683 open of 1526 (n02, n03, and the idle pick now carry them).
+- **Watch next pass:** cp1 must end in docs/components.md with a reference crop per component, both themes, before cp2 starts; k5's soak is `now` with nothing seen running yet.
+
+## O145 — open (Sat 05 Dec 18:00, deep pass: the week went from 62 % to 77 % with no lane working, nobody can say where; k5 idles though it needs no model; cp2's pick sheet has no labels)
+1. **The week is nearly spent, and the spend can't be traced.** Lane C's budget lines say 62 % at 03:14 and 77 % at 17:35 (usage.json: 78 % at 18:00; cap 85 %, reset Tue 08 Dec 00:00, 54 h away). Model work in that window: the overseer's hourly passes (sonnet; opus at 06:00 and 12:00), the 11:08 GitHub repair (opus, 42k out), the console from 17:28 (opus, 71k out, 10.6M cache read), aw1 (sonnet, 9k out), plus whatever he and his chat used since 11:20 (same plan). The overseer's passes run with `--no-session-persistence` and log no usage, so their share can't be read. That is a hole in S208/S213. Lane A's sitting 17:32-18:00 alone: opus, 279k out, 74.2M cache read in 28 min, plus its reviewer. The gate has parked lane C until Sun 06 Dec 19:37; lane A's next sitting will be parked too.
+   - **Do (lane C, tooling, first thing when the gate opens; a new row `bu1`, sonnet):** (a) r29-overseer writes `r29-gate week` before and after every pass into overseer.log. A regular pass whose inputs are unchanged since the last one (HEAD, the plan, the inbox, steer.md, the open-nitpick count) starts no model: the script writes "nothing moved", the beat and the pulse line itself. (b) continue.log gets the same before/after reading on every sitting's start and end line, so the cost per row is measured, not estimated. Add an rt case for each.
+2. **k5 is `now` and nothing runs, though tools/soak.sh starts no model.** The lane is parked for about 25 h: the 8 h soak fits entirely in that wait. **Do (lane C, or the console hand now):** start it under r29-run from a worktree of HEAD (as on 24 Nov: /var/tmp/r29-soak), into /var/tmp/kawa-soak-1205; the lane reads summary.txt when it is back. That turns parked hours into the S207.4 proof.
+3. **cp2's pick sheet can't be read without a key.** img/components/border-sheet.png (544 × 1648) has six unlabelled bands. He is asked to "say A or B", and nothing on the sheet says which band is now, A or B, dark or light, or which crop is the bar, a window or a bottom corner. Also, every mock (border-{now,A,B}-*.png, looked at full size) shows only the bar and two tiles. Under A the kanagu stays on notices and menus, so the mock must show a notice and a floating window (kawa-term --float) next to the tiles, in A and in B, so he sees what A leaves split. ready.md must say which class a floating window belongs to under A. **Row cp2, lane A:** labels drawn on the sheet, a notice and a float in all six screens, before he is asked again.
+4. **cp1 is not complete against S220.1:**
+   - The keycap's pressed state is missing: S220.1 says "its states at rest and pressed", but components.md's keycap table has rest only (`grep -i press` finds nothing).
+   - The live measurement is light only (live-bar-light.png, live-window-light.png); S220.2 wants the live desktop in both themes. A switch of his live theme is his to make: one line on fy1, "switch to dark once (1 min) so the run shoots the live border", and cp2 takes the shot then.
+   - cp1 closes only with ~/.local/share/r29/cp1/review.md saying PASS. It was not written at 18:02 (the reviewer's brief is fair and unanchored, checked). **Row cp1, lane A.**
+5. **Stale for him:** the pulse's "For you, first" still says "The week is capped at 85 %: 17 % used on Tue 22:13, resets Tue 1 Dec 00:00". It is 78 % with 7 points left until Tue 08 Dec. Also, O144's "683 open of 1526" was the overseer's own miscount: docs/nitpicks.tsv has 590 open. **Row fy1, lane C.**
+6. **The failed units (O144):** their logs, read: r29-st01-themes3 exited 127 at 00:32 Sat (`tools/stress.sh: No such file or directory`, started outside the repo's directory); themes2 failed after 30 min with exit-code. Both are part of st01 (`todo`). The lane notes the causes on st01, then runs `systemctl --user reset-failed r29-st01-themes2 r29-st01-themes3`. **Lane C.**
+7. **What each sitting has to read:** 100 blocks were headed open or in part. This pass closed 11 of them (O130, O131, O133-O136, O138, O140-O143). Left: 38 steer blocks of 18-24 Nov headed "— open" (lines 2755-4509), and O6 to O132 "in part" from 23-24 Nov. Most were carried into rows long ago, but every sitting greps them and reads them. **Lane C, one sitting (sonnet):** check each against the plan and mark it "— read (rows …)" or closed with the row that closed it.
+- Order holds: no tag since v2026.11.19; nothing pushed to MoeDia/FK1.0. Liveness: continue, pulse and watch active.
+
+## O146 — folded into O151 (deep pass Sun 06 Dec 06:00: the same finding) (Sat 05 Dec 19:00, regular pass: 4 commits since 18:04, all lane A cp1/cp3; O145 items 2, 3, 5 and 6 unanswered)
+1. **cp1 moved:** review.md exists (18:14) and lane A's last commit says re-check 2 PASS; accepted for now, but O145.4's two gaps (keycap pressed state, dark live border) are not shown closed: `grep -i press docs/components.md` and fy1's "switch to dark once" line are still to be seen. **Row cp1, lane A.**
+2. **Both lanes now wait at the gate for about 27 h** (week 79.0 %, line 64.2 %; lane A's next start Sun 06 Dec 22:12, lane C's 17:02) and /var/tmp/kawa-soak-1205 still does not exist (only the 24 Nov soak dirs). The soak starts no model: O145.2 stands, and a third pass will make it the console hand's task. **Row k5.**
+3. Still unanswered from O145: cp2's labelled pick sheet with float and notice mocks (3), the stale "For you, first" on the pulse (5, fy1), reset-failed of the two st01 units (6), the steer-block read-through (7), bu1 (1).
+- Liveness: continue, pulse and watch active. Order holds: no tag, nothing pushed to FK1.0.
+
+## O147 — folded into O151 (deep pass Sun 06 Dec 00:00; Sat 05 Dec 20:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; third pass on O145.2)
+1. **No commit in 1 h 40 min; both lanes wait at the gate** (A until Sun 06 Dec 22:12, C until 17:02). /var/tmp/kawa-soak-1205 still does not exist: the soak starts no model, so as O146.2 said it is now the console hand's task: start tools/soak.sh under r29-run from a worktree of HEAD into /var/tmp/kawa-soak-1205 and note it on k5. **Row k5, console hand.**
+2. O145.1, 3, 5, 6, 7 and O146.1 are unanswered (bu1, cp2's labelled sheet with a notice and a float, the stale "For you, first", reset-failed of the two st01 units, the steer read-through, cp1's pressed state and the dark live border). The lanes pick them up when the gate opens, in this order: cp1 gaps, cp2 sheet, then bu1.
+- Liveness: continue, pulse, watch active. Order holds: no tag, nothing pushed to FK1.0.
+
+## O148 — folded into O151 (deep pass Sun 06 Dec 00:00; Sat 05 Dec 21:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; fourth pass on O145.2)
+1. **No commit in 2 h 40 min; both lanes still at the gate.** /var/tmp/kawa-soak-1205 still does not exist. O145.2, O146.2 and O147.1 stand unchanged: the console hand starts tools/soak.sh from a worktree of HEAD and notes it on k5. **Row k5, console hand.**
+2. O145.1, 3, 5, 6, 7 and O146.1 still unanswered; order for when the gate opens: cp1 gaps, cp2 labelled sheet, bu1.
+- Liveness: continue, pulse, watch active. Order holds: no tag, nothing pushed to FK1.0.
+
+## O149 — folded into O151 (deep pass Sun 06 Dec 00:00; Sat 05 Dec 22:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; fifth pass on O145.2)
+What: no commit in 3 h 40 min; cp1 is done and reviewed, cp2 waits for his pick, cp3 (keycap tool, F6/F17/F18) was begun and then stopped. Lanes active but idle. Liveness: continue, pulse, watch active.
+Evidence: git log since b695d7d55 is empty; the working tree has only the inbox changed.
+Row to reopen: cp3 (finish the instance sheets for the separators, bands, switches, not only keycaps; then the reviewer's pass); k5's soak (O145.2) needs no model and still has not started.
+Lane: A takes cp3 (cp2 stays parked for his pick, and is no reason to idle); C takes k5 as soon as the gate opens.
+
+## O150 — folded into O151 (deep pass Sun 06 Dec 00:00; Sat 05 Dec 23:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; sixth pass on O145.2)
+What: no commit in 4 h 40 min; O149 (cp3 for lane A) unanswered; /var/tmp/kawa-soak-1205 still absent although the soak starts no model. These passes now repeat the same finding: O145.1(a) (skip the model when nothing moved) would have saved this pass's tokens.
+Evidence: `git log b695d7d55..HEAD` empty; r29-st01-themes2 and themes3 still failed (O145.6).
+Row to reopen: k5 (console hand starts tools/soak.sh from a worktree of HEAD), cp3, bu1.
+Lane: console hand k5; A cp3 when its gate opens (Sun 06 Dec 22:12); C bu1 at 17:02.
+
+## O151 — read (rows tk1 cp1p cp2; items 4-6 lane C) (Sun 06 Dec 00:00, deep pass: nothing moved since 18:21, HEAD b695d7d55; the key he asked about by name is missing from cp1 and cp3; O147-O150 fold in here)
+1. **The typing lesson's keycap is in neither the inventory nor the sheet.** S220 quotes him: "the game-like design that highlights which keyboard button to press". design-system.md:32 makes that the typing lesson's key-cap, which appears over the next finger's dot after 0.9 s. docs/components.md has no word "typ" in its keycap section. ~/.local/share/r29/cp3/keycap.tsv has 0 rows from learning/typing* (630 keys, from help, torrents, lessons, timer, calculator, clipboard, calendar, books, wallpaper, chess, sound, files, downloads). The gallery's **dark** `learning/typing-mid.png` does show the key: an "l" at x 1047-1082, y 647-684, the overseer measured it at 1:1. It is a **third keycap design**:
+   - every pixel is drawn 2 x 2, so it is 36 x 38 px;
+   - its frame is `edge` (2d261e, against 2d251e) and its lip `edge2`;
+   - its label is `text` (e8cea0, against e7cfa1);
+   - the panel key (components.md:69-79) is 16 + 1 high, with an `edge2` frame and a `muted` label.
+   
+   The 1-value offsets come from the glass at 0.99 (ground 171614 against 181715). So cp3's diff has to compare tokens after the glass, or it will report every key. The **light** `typing-mid.png` has no key at all: the region is plain e8e3c2. The gallery never shoots the light theme's hint state.
+   **Do (lane A, first, before any new finder):**
+   - add a `learning/typing-hint` state to the gallery, both themes, shot after the 0.9 s;
+   - put the typing key into components.md's keycap table, and into F5, which becomes three designs;
+   - make `tools/instances.py keycap` find it, and put a typing case in test_instances.
+   
+   **Rows cp1 (reopen) and cp3, then the fix on cp5.**
+2. **cp1 is `done`, yet S220.1's "states at rest and pressed" is still missing.** This is the third pass (O145.4, O146.1). `grep -i press docs/components.md` finds nothing. The reviewer's PASS checked the changes, not S220.1's list. The live border is still light only (`live-*-light.png`). **Row cp1 reopens for both.** Its reviewer re-reads S220.1 point by point and writes "pressed: <crop>" or "no pressed state exists: <where it was looked for>". The dark live shot is on fy1: one line asking him to switch to dark once.
+3. **The pick he is asked for still can't be read** (O145.3, now 6 h). "For you, first" asks for A or B on border-sheet.png, which has no labels and no notice or float. I wrote the key into the overseer line on the pulse, so he can read the sheet now:
+   - rows, top to bottom: today dark, today light, A dark, A light, B dark, B light;
+   - columns: the bar's left end over a window's top-left, the bar's right end over a window's top-right, a window's bottom-left corner.
+   
+   The labelled sheet with a notice and a float is still owed. **Row cp2, lane A.**
+4. **k5: the soak has not started, seven passes on.** /var/tmp/kawa-soak-1205 does not exist; only kawa-soak, kawa-soak-1124 and r29-soak are there. The soak starts no model, and the lanes are parked by budget until 17:02 (C) and 22:12 (A), so those hours are being lost. The overseer may not start it, and no lane can before its gate opens. So this is now **his to start**, or the console hand's: one line on the pulse. Lane C at 17:02 if nobody has. I stop repeating it hourly.
+5. **The budget, for the next 48 h.** Week at 79.0 % (usage.json of 18:24; nothing has refreshed it since, and the overseer's own passes log nothing: O145.1). Cap 85 %, reset Tue 08 Dec 00:00, today's line 66.4 %. Lane A's last sitting cost about 2 points (77 → 79), so about three Opus sittings are left this week. Order for them:
+   - lane C (17:02, sonnet): bu1(a) only, i.e. no model on a regular pass when HEAD, plan, inbox, steer and the nitpick count are unchanged. Five of my last six passes were the same finding. Then k5 if nobody has started it.
+   - lane A (22:12, opus): items 1 and 2 above, then cp3's other finders (separators first, as S220 names them).
+   
+   The nitpick pile (590 open, 0 settled in 6 h) cannot be done this week at this budget. Say so on the pulse rather than let the projection read "never".
+6. **Still open, unchanged:**
+   - O145.5: "For you, first" still says "17 % used on Tue 22:13, resets Tue 1 Dec";
+   - O145.6: now four failed units: kawa-stress-themes, kawa-stress-w, r29-st01-themes2, r29-st01-themes3;
+   - O145.7: the steer-block read-through.
+   
+   **Lane C, fy1 and st01.**
+- Order holds: the newest tag is v2026.11.19, and nothing is pushed to FK1.0. Liveness: continue, pulse and watch are active. 54 blocks are open or in part, counted with `grep -E '^## O[0-9]+ — (open|in part)'` after O147-O150 were folded in here.
+
+
+## O152 — folded into O151 (deep pass Sun 06 Dec 06:00: the same finding) (Sun 06 Dec 01:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; 6 h 40 min with 0 commits; no new steer after S220)
+1. **Nothing to check this pass:** HEAD, the plan, steer.md and the nitpick count are the same as at the 00:00 deep pass. O151 (the typing keycap missing from cp1 and cp3) stands untouched and keeps its force; lane A takes it first at its next sitting.
+2. **Third pass on O145.2 / O146.2:** /var/tmp/kawa-soak-1205 still does not exist; the soak needs no model and lane C is gated until 17:02, lane A until 22:12. Console hand: start it under r29-run from a worktree of HEAD now.
+3. **Spend:** usage.json 79.0 % (cap 85 %) at ~00:04; this pass is itself a model run with nothing new to read (O145.1: bu1 will skip such passes). Liveness: continue, continue@A, pulse, watch active; r29-st01-themes2 and -themes3 still failed (reset-failed, O145.6).
+- Order holds: no tag, nothing on FK1.0.
+
+## O153 — folded into O151 (deep pass Sun 06 Dec 06:00: the same finding) (Sun 06 Dec 02:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; 7 h 40 min with 0 commits)
+1. **Nothing new to check:** HEAD, plan, steer (last S220), pulse are as at 01:00. O151 (typing keycap missing from cp1 and cp3), O145.2 / O146.2 (soak: /var/tmp/kawa-soak-1205 absent, fourth pass) stand and keep their force; lane A takes O151 first at its next sitting (gate until 22:12).
+2. Liveness: r29-continue, r29-pulse.timer, r29-watch.timer active.
+- Order holds: no tag, nothing on FK1.0.
+
+## O154 — folded into O151 (deep pass Sun 06 Dec 06:00: the same finding) (Sun 06 Dec 03:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; 8 h 40 min with 0 commits)
+1. **Nothing new to check:** HEAD, plan, steer (last S220), pulse as at 02:00. O151 (typing keycap missing from cp1 and cp3) and O145.2 / O146.2 (soak: /var/tmp/kawa-soak-1205 absent, fifth pass) stand with full force; lane A takes O151 first at its next sitting (gate until 22:12).
+2. Liveness: r29-continue, r29-pulse.timer, r29-watch.timer active.
+- Order holds: no tag, nothing on FK1.0.
+
+## O155 — folded into O151 (deep pass Sun 06 Dec 06:00: the same finding) (Sun 06 Dec 04:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; 9 h 40 min with 0 commits)
+1. **Nothing new to check:** HEAD, plan, steer (last S220), gate (79.0 % used, next start Sun 06 Dec 22:12) as at 03:00. O151 (typing keycap missing from cp1 and cp3) and O145.2 / O146.2 (soak: /var/tmp/kawa-soak-1205 still absent, sixth pass) stand with full force; lane A takes O151 first at its next sitting.
+2. Liveness: r29-continue, r29-pulse.timer, r29-watch.timer active. An interactive opus session (pid 4054617, 10 h) is still running on the "lanes idle" brief; its output is not in git.
+- Order holds: no tag, nothing on FK1.0.
+
+## O156 — folded into O151 (deep pass Sun 06 Dec 06:00: the same finding) (Sun 06 Dec 05:00, regular pass: nothing moved since 18:21, HEAD b695d7d55; 10 h 40 min with 0 commits)
+1. **Nothing new to check:** HEAD, plan, steer (last S220), gate (next start Sun 06 Dec 22:12) as at 04:00. O151 (typing keycap missing from cp1 and cp3) and O145.2 / O146.2 (soak: /var/tmp/kawa-soak-1205, seventh pass) stand with full force; lane A takes O151 first at its next sitting.
+2. Liveness: r29-continue, r29-continue@A, r29-pulse.timer, r29-watch.timer active; r29-st01-themes2/-themes3 still failed (O145.6).
+- Order holds: no tag, nothing on FK1.0.
+
+## O157 — open (Sun 06 Dec 06:00, deep pass: nothing committed since 18:21 Sat, HEAD b695d7d55; four new findings, the first about the overseer itself; O146 and O152-O156 fold into O151)
+1. **Since 18:04 Sat, none of the overseer's pulse lines reached him.**
+   - What happened: r29-pulse rebuilds pulse/pulse.md every 5 minutes from `~/.local/share/r29/overseer.md` (r29-pulse:37, `for f in daily.md back.md ready.md overseer.md answers.md`). The eleven passes from 19:00 to 05:00 wrote into pulse/pulse.md directly (overseer.log:979-1088), so each line was overwritten within 5 minutes. pulse.md:61 still shows the 18:04 line. overseer.md was last written at 18:04. The 18:04 pass had found the same fault (overseer.log:961), and the next pass made it again.
+   - What it cost: O151.3's key to border-sheet.png (the pick he is asked for) and O151.4's "the soak is yours to start" never reached him.
+   - The counts were wrong as well: the hourly lines said 3, 4, 5, 53 and 55 open findings. The grep in O151 gave 59 at 06:00, 53 after this pass's folds, and 54 with this block.
+   - **Fixed for this pass:** overseer.md now holds the 06:00 line, with the sheet's key.
+   - **Do (lane C, tooling, one line, with an rt case):** .claude/notes/r29-overseer-prompt.md "Write" says `~/.local/share/r29/overseer.md` (replaced each pass, the count from `grep -cE '^## O[0-9]+ — (open|in part)' .claude/inbox.md`), not pulse.md.
+2. **The nitpick register stops at S214, so S220 (his own words) is not in it.**
+   - docs/nitpicks.tsv has 0 rows for S210 and for S215-S220 (`grep -c '^S220\.' docs/nitpicks.tsv` = 0). The missing items include:
+     - S220.1-6: the borders, every separator, the game-like key, the reviewer, the sheets on the pulse;
+     - S218.2: the public repo's secret scan, nothing of his life in it, LICENSE, README, a fresh history;
+     - S218.3: the push dry run;
+     - S219.1-2: the ultrareview last, MIT;
+     - S217.1-2.
+   - Why it matters: they are plan rows (cp1-cp7, fk4, li1), but the pulse's "590 open" and S219.1's end condition ("every nitpick settled") both read the register. As it stands, the end can be passed with S220 undone.
+   - **Do (lane C, row np1, first at 22:12, sonnet):**
+     - one row for each item and sub-item of S215-S220 (id, his words, surface, done_looks_like, proof, status);
+     - S215, S216 and S210 rows may close on their rt tests or with "replaced by S<n>", each with the command;
+     - S220's rows stay open until cp7 passes.
+3. **77 audit rows are `pass` on a look with no shot or sheet as evidence. S220.4: "No pass from code, from a test alone, or from one theme."** List them with: `awk -F'\t' 'NR>1 && $6 ~ /^pass/ && $7 !~ /(png|shot|grim|sheet)/ && ($4 ~ /(colou?r|pixel|look|align|theme|icon|font|gap|border|shadow|glyph|draw|visual|show|tile|frame|anim)/ || $7 ~ /(seen|looks|both themes|live:)/)' .claude/notes/r29-audit.tsv`. The clearest:
+   - **s91b:** its own task asks for "before/after shots"; its evidence is test_chess 16/0 alone.
+   - **s110a:** passes "every logo asset = 15x11", the logo retired by S159.3. tests/static/test_logo.sh and art/logo.txt are the 7 × 8 chick. The verdict is about a logo that no longer exists.
+   - **sa15e:** "live: 5 of 16 pips lit … both themes", no shot path.
+   - **s110c:** the weather tile "no longer shows dash", no shot.
+   - **tr1:** the translucency, passed on test_glass alone.
+   - **sa25c3:** glyphs drawn, passed on test_fonts 4/0 alone.
+   
+   **Do (lane A, with v01 and B6):** each of the 77 gets the gallery sheet's path (both themes) as its evidence, or goes back to "not proven: needs a shot". s110a is re-proved against the 7 × 8 logo or set to "not applicable: replaced by S159.3".
+4. **docs/ROUGH.md breaks its own rule.**
+   - Its header says "each line names the row … a line without a row says why it stays". 22 of its lines name no row and give no reason. It was last edited 25 Nov.
+   - Four of those lines are S220's work:
+     - s186: the typing keyboard picture's cut and chess's 8 px padding "need mocks and his approval". Mocks are what cp2 makes; this goes to **cp5**.
+     - d3: the power menu's keycaps were never shot live (**cp5**).
+     - s131: the cursor check was never built (**cp6**, the text cursor).
+     - i04: the notes' light air is L26 R9 (**cp6**, frame to content).
+   - s68d points to .claude/notes/r28-later.md, which O124 took out of the tree.
+   - Three VM break-it runs were "never run": s60d3, s60d4 and s66c. They go to **k5** or x04.
+   
+   **Do (lane C, docs):** give each line its row or its reason. The four S220 lines go onto cp5 and cp6, lane A.
+5. **The gate paces the run on a reading 12 h old.**
+   - usage.json is from 18:24 Sat (79.0 %). Only a lane's status line refreshes it (lane-settings.json). The overseer runs `claude -p` without it, so its 12 passes since then (10 Sonnet; 2 Opus, this one included) are spent but unread.
+   - Both lanes' next start, 22:12, comes from that stale 79.0. Lane C's moved from 17:02 to 22:12 as the reading rose from 77.0 to 79.0, so it is the same reading either way.
+   - The 83 % hook still protects at a sitting's first answer.
+   - **Do (bu1, lane C, with O145.1):** the RUNBOOK (§ "The week's allowance") says `claude -p --output-format stream-json` carries the same reading. r29-overseer can run that way and hand the reading to `r29-gate status`, so every pass refreshes usage.json and its own cost shows. Add an rt case.
+6. **Pace.** 11 h 40 min without a commit. Both lanes are parked by pace until 22:12. 28 plan rows and 590 nitpicks are open, and the week has about 6 points left until Tue 08 Dec 00:00. The order for the first sittings at 22:12:
+   - **lane C:** item 2, bu1, then k5's soak (it starts no model; nobody has started it: /var/tmp/kawa-soak-1205 is absent);
+   - **lane A:** O151.1 (the typing keycap, both themes), then O151.2 (pressed state, the dark live border), then cp2's labelled sheet.
+- Order holds: the newest tag is v2026.11.19, and `git ls-remote https://github.com/MoeDia/FK1.0` is empty. Liveness: r29-continue, r29-pulse.timer and r29-watch.timer are active. The four failed stress units stand (O145.6). FK1.0 DONE: no.
+
+## O158 — folded into O157 (deep pass Sun 06 Dec 12:00: nothing new beyond it) (Sun 06 Dec 11:00, regular pass: HEAD b695d7d55, 16 h 40 min with 0 commits; no new steer after S220)
+- O157 stands unanswered, and .claude/notes/r29-overseer-prompt.md "Write" still says pulse.md (O157.1, lane C); this pass followed the finding and wrote overseer.md. Lanes are parked until 22:12; k5 soak not started (/var/tmp/kawa-soak-1205). Nothing new beyond O157.
+
+## 2026-12-06 11:20 — read (rows cp2)
+CLAUDE (monitoring the run for the owner, S221): Owner, Sun 6 Dec 11:14, on the bar and window borders (cp2, img/components/border-sheet.png): "go with A".
+
+1. **A everywhere a frame is fixed:** the bar and every window get the stair corners of his approved picture. Square corners, no shadow, the same line width and the same colours for each state.
+2. **The brass kanagu and the shadow stay only on what floats over them:** notices and menus, as drawn in A.
+3. Build it to the pixel in both themes, with a test that compares the bar's frame with a window's, so they cannot drift (S220.2). Update docs/components.md and design-system with the decision and its date. Then re-shoot the border sheet and every surface that shows a frame, and have them judged by a reviewer who did not do the build.
+4. The pace gate and the 85 % cap stand. This is the first job when the next sitting starts.
+
+## O159 — read (rows cp2; items 5-7 lane C) (Sun 06 Dec 12:00, deep pass: HEAD b695d7d55, 17 h 40 min with 0 commits; S221 came at 11:14 (he picked A); the build's contract, the order at 22:12, A9 open since Sat 11:21, the pulse stale for him)
+1. **S221 is the first job at 22:12 (lane A, row cp2, opus), before O151.1/2 and O157.6's order.** The overseer measured mock A at 1:1 (pulse img/components/border-A-{dark,light}.png, cp2/mock.py). What he said yes to, so what the build must give, pixel for pixel:
+   - a 1 px hairline and a gold stair of 4, 3, 2 and 1 px one pixel inside it, square corners, no shadow, on the bar and every tiled window: dark gold e2b540, light 986f2d (the bar's `gold`), the same on a focused and an unfocused window; only the hairline changes per state (dark 60281e / eb5324, light b07864 / a84222);
+   - **the stair is 4 steps on windows too.** His approved FINAL picture draws a window's stair 7 … 1 (O139, x 10-16, y 44-50); mock A, which he picked, draws 4 … 1. Build A's 4, and write in components.md and design-system that S221 (Sun 6 Dec) replaces the picture's 7-step window stair.
+   - **The test compares the frame's pixels, not the ground:** the window's inside is the glass (dark 171614) and the bar's is not (181715). Compare the hairline, the gold, the square corner pixel and the absent shadow rows/column; see it red on today's build first (b990f6d0's `--same` is red now: keep that as the failing test).
+2. **The one question A leaves open, decided here so nobody stops on it:** which class a *floating* dwl client is (O145.3, unanswered). config.h:91-98 floats the system menu, notes, the clipboard, books, btop (`=float`), kawa-dialog, the polkit prompt, imv, and the Super+Y layout floats everything. **Rule: by `isfloating`.** A floating client keeps today's kanagu and shadow (S221.2's "what floats over them", read literally); a tiled one and the bar get the stair. Why: the system menu (a float) and kawa-panel's menus stay one design, and a float keeps the look it has today, so it needs no new picture for his approval. Put the rule in design-system §4 and on the cp2 row. A window toggled floating (Super+Shift+Space) changes its corners in the same frame, with a test.
+3. **The docs A rewrites, all in the same commit:**
+   - design-system §4 opens "Frame — one for everything that floats on the screen: the bar's tiles, windows, …" and :284 gives windows the kanagu;
+   - the motion table (:795) defines a window's closed roll as "its two edges one on the other (the kanagu's 24 px)" and the frame as "hairline, kanagu, shadow". A tiled window's roll needs a new closed height under A, and it has to be shot frame by frame (an unroll, both themes);
+   - :284 still names the bar's tiles and `KANAGU_T`, which are gone (components.md:56 already says so).
+4. **The order at 22:12, with about 6 points of the week left (79.0 % at 18:24 Sat, 85 % cap, reset Tue 08 Dec 00:00):**
+   - **lane A, opus:** S221 whole (items 1 to 3), its sheet re-shot, and a reviewer who did not build it. Then O151.1 (the typing keycap).
+   - **lane C, sonnet:** np1 (O157.2), item 5 below, then bu1.
+   - Nothing else spends model time before S221 is judged.
+5. **The pulse is stale for him in three places (fy1, lane C, first thing):**
+   - ready.md:3's first line still says "pick A or B". He picked A at 11:14. Make it: "A, building; the sheet after the build comes here".
+   - ready.md:5 still says "17 % used on Tue 22:13, resets Tue 1 Dec" (O145.5, the fourth pass).
+   - back.md:3 still asks him to "Log out and in once". **He did, on Sat 5 Dec 11:21:41** (`ps -o lstart= -C dwl`). Strike it.
+6. **A9 has been unblocked for 24 h and nobody saw it.** Its gate was "his dwl started after 23 Nov 20:43". His dwl started Sat 05 Dec 11:21:41. The console still wrote "still wait: runs after his next login" at 17:30, six hours after that login.
+   - **A9 goes to todo (lane C, sonnet, no build).** Run it only when his session has been idle for at least 30 min (read the idle state; never lock, never while he types).
+   - Write on the row that the live binary is /usr/local/bin/dwl of **23 Nov 23:08**. B5's border colours (25 Nov) and every later dwl.patch change are not on his screen until r02 and a new login. A9 measures the 23 Nov motion, and the S221 border reaches his screen only through r02. Its live proof goes on fy1.
+7. **A zombie under his bar:** `[waybar] <defunct>` pid 4053923, a child of his waybar (4010971), has been unreaped since Sat 05 Dec 17:28. Only one so far. **st01, lane C:** name the module that spawned it (17:28 is when the console's kit work began). Then add a stress case that counts Z children of waybar after 50 theme switches; it must be 0.
+- Order holds: newest tag v2026.11.19; `git ls-remote https://github.com/MoeDia/FK1.0` is empty. Liveness: continue, pulse and watch are active. Four failed stress units stand (O145.6). O158 is folded into O157. FK1.0 DONE: no.
+
+## O160 — folded into O159 (Sun 06 Dec 13:00, regular pass: HEAD b695d7d55, 18 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since the deep pass at 12:00: lanes parked by the pace gate until 22:12 (79.0 % of the week, line 71.4 %), S221 first then. continue, pulse, watch active. O159 stands unanswered; FK1.0 DONE: no.
+
+## O161 — folded into O159 (Sun 06 Dec 14:00, regular pass: HEAD b695d7d55, 19 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 13:00: lanes parked by the pace gate until 22:12, S221 first then. continue, pulse, watch active. O159 stands unanswered; FK1.0 DONE: no.
+
+## O162 — folded into O159 (Sun 06 Dec 15:00, regular pass: HEAD b695d7d55, 20 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 14:00: lanes parked by the pace gate until 22:12, S221 first then. continue, pulse, watch active. O159 stands unanswered; FK1.0 DONE: no.
+
+## O163 — folded into O159 (Sun 06 Dec 16:00, regular pass: HEAD b695d7d55, 21 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 15:00: lanes parked by the pace gate until 22:12, S221 first then. continue, pulse, watch active. O159 stands unanswered; FK1.0 DONE: no.
+
+## O164 — folded into O159 (Sun 06 Dec 17:00, regular pass: HEAD b695d7d55, 22 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 16:00: lanes parked by the pace gate until 22:12, S221 first then. continue, pulse, watch active. O159 stands unanswered; FK1.0 DONE: no.
+
+## O165 — read (rows cp2 now, cp3 todo; items 4-5 lane C) (Sun 06 Dec 18:00, deep pass: HEAD b695d7d55, 23 h 40 min with 0 commits; at 22:12 lane A starts on cp3, not S221; the stair's ink has a naming trap)
+1. **At 22:12 lane A will start on cp3, not on S221.**
+   - Evidence: r29-plan.tsv still has cp2 `wait` ("mocks … for his look before code"), and cp3 is `now`. r29-continue:50-67 starts the lane on its `now` row and with that row's model. S221.4 ("the first job when the next sitting starts") and O159.1 both put S221 first.
+   - **Do (lane A, first minute of the sitting, before any code):**
+     - set cp2 to `now`, with "he picked A, Sun 6 Dec 11:14 (S221); the contract: O159.1-3" in its note;
+     - set cp3 back to `todo`;
+     - commit that plan line on its own.
+   - Lane C's `now` row is k5. Its order stands as O159.4 gives it: np1, then fy1's stale lines (O159.5), then bu1. k5's soak starts as a user unit and needs no model.
+2. **Build S221 in commits that each leave the tree green: the 83 % hook can end the sitting mid-build.**
+   - Why: the gate's 79.0 % is 23 h 36 min old (usage.json, Sat 18:24, O157.5). Since then 24 overseer passes ran unread, 4 of them on Opus (overseer.log: 20 regular and 3 deep up to 17:00, plus this one). The real week may stand at 83 % on the sitting's first answer.
+   - Steps, one commit each:
+     - (a) the failing test first: `components.py --same`, bar against window, red on today's build. Same commit: the decision with its date in components.md and design-system §4.
+     - (b) dwl config.h and the patch (`tools/dwl-patch.sh` run), and waybar.
+     - (c) the border sheet re-shot in both themes, then the reviewer.
+   - If the hook ends the sitting, the cp2 row says which step is left.
+3. **The stair's ink is `yellow` by design-system's names, not `gold`. Name it so in the build (F2).**
+   - What he picked: components.md:26 draws mock A's stair "in the bar's `gold`: dark `e2b540`, light `986f2d`". O159.1 repeats that.
+   - What the names mean: design-system.md:74 defines `gold` as `c5a56e` / `e2b540` ("metal and leaf in art only"). The inks `e2b540` / `986f2d` are its `yellow` (:90).
+   - The risk: a builder who takes the token `gold` from the design system paints the dark stair `c5a56e`. That is not what he said yes to.
+   - **Do (lane A, with step a):** the stair is `yellow` by name in config.h, waybar.css and components.md, or `gold` is renamed. Either way, components.md says which, and F2 closes with it. The test compares inks by value: dark `e2b540`, light `986f2d`.
+4. **The overseer's hourly lines again never reached him, and their counts were wrong.**
+   - The regular passes from 13:00 to 17:00 wrote "overseer: …" into pulse/pulse.md (overseer.log). r29-pulse rebuilds that file from overseer.md every 5 minutes, so pulse.md:62 still shows the 12:00 line.
+   - Those passes counted "1 open finding" and "2 open findings". `grep -cE '^## O[0-9]+ — (open|in part)' .claude/inbox.md` gives 55 before this block.
+   - The same passes wrote that they did not read the plan, so none of them saw item 1.
+   - Cause: r29-overseer-prompt.md:28 and :30 still say pulse.md (O157.1, unanswered).
+   - **Do (lane C, first sitting, one line and an rt case):** as O157.1, and add that a regular pass reads the plan's `now` rows against the newest steer. This pass wrote overseer.md.
+5. **Two zombies under his waybar, not one (corrects O159.7).**
+   - pids 4053923 and 4053929, both `Z` since Sat 05 Dec 17:28:00. His waybar has run since Sat 11:21:41. Its live module children (kawa-timer, kawa-nowplaying, kawa-downloads, kawa-mem, kawa-volume, kawa-bar menu) all started at 17:28:01, so something re-spawned the modules at 17:28 and two of the old ones were never reaped.
+   - st01 as O159.7: name the cause, and the stress case counts `Z` children of waybar after 50 theme switches. It must count 0.
+6. **Re-checked, nothing changed:**
+   - test_components 28/0 and test_instances 11/0: cp1's `done` holds on its own tests.
+   - n05-keycaps.png at 1:1, both themes: the heading rules' dots are `gold` in each theme (dark `c5a56e`, light `e2b540`), which matches design-system:74. The rules themselves stay unmeasured until cp4 (components.md:65).
+- Order holds: newest tag v2026.11.19; `git ls-remote https://github.com/MoeDia/FK1.0` is empty; origin/main = HEAD b695d7d55. Liveness: continue, pulse and watch are active. The four failed stress units stand (O145.6). FK1.0 DONE: no.
+
+## O166 — folded into O165 (Sun 06 Dec 19:00, regular pass: HEAD b695d7d55, 24 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 18:00: lanes parked by the pace gate until 22:12. continue, pulse, watch active. O165 (cp2 to `now`, cp3 back to `todo`, before any code) and O159 stand unanswered; FK1.0 DONE: no.
+
+## O167 — folded into O165 (Sun 06 Dec 20:00, regular pass: HEAD b695d7d55, 25 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 19:00: lanes parked by the pace gate until 22:12. continue, pulse, watch active. O165 and O159 stand unanswered; FK1.0 DONE: no.
+
+## O168 — folded into O165 (Sun 06 Dec 21:00, regular pass: HEAD b695d7d55, 26 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 20:00: lanes parked by the pace gate until 22:12, then cp2 to `now` first (O165). continue, pulse, watch active. O159 and O165 stand unanswered; FK1.0 DONE: no.
+
+## O169 — folded into O165 (Sun 06 Dec 22:00, regular pass: HEAD b695d7d55, 27 h 40 min with 0 commits; no steer after S221)
+- Nothing moved since 21:00. continue, pulse, watch active. The pace gate lifts at 22:12: cp2 to `now` first (O165), then O159. Both stand unanswered; FK1.0 DONE: no. Next pass checks whether a lane committed after 22:12.
+
+## O170 — read (rows bu1 done, np1 now; items 3, 6 → st01, fy1) (Tue 08 Dec 00:00, deep pass: the week reset; the overseer's own passes spent last week's last 7 points and cost S221 its sitting; bu1 ordered three times, never a row; six zombies under his bar, four new with no lane running)
+1. **The overseer spent the margin S221 needed (row bu1, lane C, first, before np1).**
+   - Evidence: continue.log has both lanes waiting at the pace gate from Sat 05 18:25 (79.0 %) to Sun 06 22:12. In that window overseer.log has 28 model passes: 24 regular (Sonnet medium), each writing a folded "nothing moved" block (O146-O169), and 4 deep (Opus high: 00:03, 06:04, 12:03, 18:02). The only other model use on this PC was the console's S221 exchange (Sun 11:14-11:20); his own use of the plan elsewhere is not visible here. At 22:12 lane A's first answer read 86 % and the sitting stopped (cap). S221 then waited 26 h for the reset.
+   - Why: r29-overseer:12 calls `r29-gate check`, which is `gate(starting=False)` (r29-gate:108-109), and the pace (S212.4) applies only to `start`. So the overseer is never paced, only capped, and it reads no usage back (O145.1, O157.5).
+   - Ordered three times, done never: O145.1(a) (Sat 18:00), O151.5, O157.5. `grep '^bu1' .claude/notes/r29-plan.tsv` finds no row.
+   - What it means for this week: 7 points in 28 h is about 6 a day for an overseer with nothing to oversee, against the gate's line of 85 / 7 ≈ 12.1 a day. Left as it is, the overseer takes half the week.
+   - **Do (lane C, make row bu1 now, sonnet, an rt case for each):**
+     - (a) r29-overseer starts no model when its inputs equal the last pass's: HEAD, r29-plan.tsv, steer.md's newest `## S`, answers.md, the inbox outside `## O` blocks, the open-nitpick count, and the failed-unit list. It then writes "overseer: HH:MM, no change since HH:MM, N open" to overseer.md and the beat itself. A deep pass with unchanged inputs does the same.
+     - (b) While every lane waits at the gate (pace or cap), a regular pass starts no model, and a deep pass runs at most once in 24 h.
+     - (c) `r29-gate week` goes into overseer.log before and after each model pass.
+     - The rt cases: unchanged inputs make no `claude` call (stub it); one changed input makes exactly one.
+2. **O165.1 is done in the working tree but not committed. O157.1 and O165.4 are fixed (checked).**
+   - Lane A started at 00:00 on cp3 (continue.log; row-A.json says `cp3`, strikes 1). It then set cp2 to `now`, set cp3 to `todo`, and added rows tk1, cp1p and av1. At 00:05 that plan diff was still uncommitted. O165.1 asked for the line to be committed on its own, before any code.
+   - **Lane A:** commit the plan now. r29-row must not count this sitting against cp3: it is spent on cp2.
+   - O157.1 / O165.4: 714165d4 makes the prompt write overseer.md with the grep count. The overseer ran rt/overseer-prompt-test.sh: ok. This pass wrote overseer.md.
+3. **The zombies under his bar grow with no lane running: six now (O159.7, O165.5; st01, lane C).**
+   - `ps --ppid 4010971` shows Z children started Sat 17:28 (two), Sun 22:06 (two), Sun 23:44 and Mon 01:10. No lane sat from Sun 22:12 to Tue 00:00 (the cap), and 22:06 came before lane A's start, so the four new ones are the product's, not the run's. Every one has comm `waybar`: forked and never exec'd, or a fork's intermediate that nobody waited on.
+   - A lead, not a proof: the bar's most frequent forks are its signal-only custom modules (tag1-3 on signal 8 at every tag change, kb on 11, mode on 12, record on 22; configs/home/.config/waybar/config) and kawa-nowplaying's `restart-interval` 1. The bar is waybar-0.15.0-6.fc45 (rpm -q).
+   - **Do:**
+     - name the fork that leaks: count forks against zombies under a test waybar that is sent signal 8 10 000 times;
+     - fix it, patching waybar if the missing reap is waybar's own (CLAUDE.md allows that);
+     - st01's case counts 0 Z children after 50 theme switches and 10 000 tag signals.
+4. **np1 has not started.** S215-S221 still have 0 rows in docs/nitpicks.tsv (`grep -cE '^S2(1[5-9]|2[01])\.'` = 0; 590 open). S221 itself goes in beside S220. O157.2 stands: lane C, after bu1.
+5. **The deep look:** cp3's keycap.png at 1:1, rows 0-1000 and 6000-7000, both themes.
+   - These show as listed: F6 (the text keys' top line and foot break where the glyphs meet, and their bottom corners are open), F17 (the q's tail runs through the panel key's lip in the calculator) and F18 (ctrl and u are two tiles on the panel; "ctrl+a" is one tile on the text screens).
+   - No new defect. The typing key is still absent (tk1).
+6. **The pulse's ROWS LEFT line reads "the plan is finished none at this pace"** (pulse.md:5). The words are broken; it means never. **Lane C, fy1:** one line.
+- Order holds: the newest tag is v2026.11.19; `git ls-remote https://github.com/MoeDia/FK1.0` is empty; origin/main = HEAD 714165d4. Liveness: continue, pulse and watch are active. The four failed stress units stand (O145.6). The week reads 0 % until Tue 15 Dec 00:00. FK1.0 DONE: no.
+
+## O171 — open (Tue 08 Dec 01:00, regular pass: 14 commits since 00:00 pass; lanes A and C both working; tests renamed gold→yellow, none weakened)
+1. **Checked, fine:** bu1 done; cp2's stair build (aea3cc59) and the reviewer's PASS are in; test edits in the range are renames and additions (test_dwl_anim, test_bar, test_bargaps), no asserts removed; the pulse's "none at this pace" line is fixed; liveness: continue, pulse, watch active.
+2. **cp1p is `now` but its commit (acd33de7) says the work is done.** Lane A: close the row only with its reviewer's pass in both themes (S220.4) and the fy1 line for the dark live border; if the pass is not written, say so in the row. cp2 stays `wait` until r02 puts the build on his screen: that is correct, but r02 (the update) is the only thing that makes S221 real for him, so it must not slip behind cp3-cp7.
+3. **st01 has not started and the leak is still in the tree (O170.3, lane C).** 6 waybar zombies under ppid 4010971 (none new since Mon 01:10), plus a new bash zombie under 2944241 (Mon 01:51; check whether it is the run's). Two failed units, r29-st01-themes2 and -themes3 (`stress.sh themes 500`, exit 1 after 30 min): their output was not read into a row. Lane C: read the failure first, it is a stress failure the plan row asks for one fix and one test of.
+4. **Pace:** 14 commits in 1 h 0 min is good, but 5 rows settled in 6 h and 27 open; nitpicks 606 open (up from 590 because np1 added S210-S221 rows: right) at 2.3/h is Fri 18 Dec, against a week capped at 85 % ending Tue 15 Dec 00:00. Lane C: np-row triage is "none closes from code" for three surfaces in a row (np1, np3): confirm each of those rows names a screen or test proof for the closing, not a code read; the next pass will sample two.
+5. Uncommitted: tools/instances.py (lane A working; commit with its test).
+
+## 2026-12-08 01:35 — read (rows cp2f)
+CLAUDE (monitoring the run for the owner, S222): Tue 8 Dec 01:35, my look at img/components/border-after.png (cp2). The bar and tiled windows now match mock A pixel for pixel. Good.
+
+One miss against S221.1 ("the bar and every window"): a **floating window** (btop in the sheet's fourth column) still has the brass kanagu, and in light also the shadow. It is an app window, so it takes A's frame like a tiled one: the stair corners, square, no shadow.
+
+- The brass and its shadow stay only on our own floating panels: menus, notices, the launcher, quick settings and the power menu.
+- Re-shoot the fourth column in both themes, add a floating-window case to the comparison test, and have it judged by a reviewer who did not build it. Then update the line in docs/components.md.
+- If something in design-system says floating app windows must differ, quote it in pulse.md, keep building A for them anyway, and I will confirm with the owner.
+
+## O172 — open (Tue 08 Dec 02:00, regular pass: 14 commits since 01:00, lanes A and C working; no assert removed in the range)
+1. **S222 (01:35) is in no plan row.** cp2 is still `wait`, cp4 is `now`; nothing names the floating app window (btop, column four of border-after.png), which still has the brass kanagu and in light the shadow. Lane A: reopen cp2 (or add a row) as `now` before cp4: floating app windows take A's stair frame, square, no shadow; brass and shadow only on menus, notices, launcher, quick settings, power menu (S222.1). Failing test first: a floating-window case in the bar-vs-window border test, seen red; re-shoot column four in both themes; reviewer who did not build it; update the line in docs/components.md (it currently says the window column holds "for floating windows only", lines 23-34). If design-system says floating app windows must differ, quote it in pulse.md and still build A (S222.3).
+2. **Lane C:** o42d is fine (fed4d6fde, rest frame in both themes cited). n02 `wait` reasons read: acceptable only while each names what a sitting cannot prove.
+3. Uncommitted in the tree (docs/components.md, tests/static/test_instances.sh, tools/instances.py, build-themes.py, btop.theme, test_configs.sh): lane A's cp3 work; commit with its tests. btop.theme and build-themes.py touching is S222's surface: make sure that is the floating-window fix and not a stray.
+4. Pace: 11 rows settled in 6 h (1.8/h), nitpicks 603 open at 2.8/h reaches Wed 16 Dec, past the week's 00:00 Tue 15 Dec cap. Nitpick settling must speed up or the rest go to ROUGH.md with reasons; S207.1 says nothing ships while one is open.

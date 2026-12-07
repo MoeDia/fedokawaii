@@ -21,23 +21,23 @@
                         (hex & 0xFF) / 255.0f }
 
 /* ── colours ─────────────────────────────────────────────────────────────────
- * The desktop's own (tools/build-themes.py). Every window wears the frame everything that
- * floats wears (docs/design-system.md §4, §12): a 1 px hairline, its corners left out —
+ * The desktop's own (tools/build-themes.py). Every window, tiled or floating, wears the bar's frame
+ * (docs/design-system.md §4, §12; S221, S222): a 1 px hairline with square corners —
  * vermilion round the focused one, the thin rules' ink (the bar's border) round the others, asagi round one that
- * asks for attention — and the shadow under it and at its right. These are the dark theme's;
+ * asks for attention — the stair in its corners, no shadow. These are the dark theme's;
  * the theme in use replaces them from its dwl.colors, at dwl's start and at every switch
  * (dwl.patch: loadcolours). */
 #define SUMI      0x181715ff   /* ink: behind the wallpaper, seen only before it loads */
 #define HAIR      0x60281eff   /* the other windows: the thin rules' ink, the bar's border (v9-spec 2)  */
 #define SHU       0xeb5324ff   /* the focused window: vermilion                        */
 #define ASAGI     0x82c1b4ff   /* a window asking for attention: asagi                 */
-#define SHADOW1   0x111314aa   /* the shadow's first row: Black at 67 %                */
-#define SHADOW2   0x11131450   /* its second row and its column: at 31 %               */
+#define SHADOW1   0x111314aa   /* a rod's first shade row: Black at 67 %              */
+#define SHADOW2   0x11131450   /* its second: at 31 %                                  */
 
 /* appearance */
 static const int sloppyfocus               = 1;  /* focus follows mouse */
 static const int bypass_surface_visibility = 0;
-static const unsigned int borderpx         = 1;  /* the hairline (dwl.patch: applyframe draws it and its shadow) */
+static const unsigned int borderpx         = 1;  /* the hairline (dwl.patch: applyframe draws it and the stair) */
 static const unsigned int gappx            = 8;  /* gap between windows (dwl.patch) */
 static const unsigned int outergappx       = 8;  /* …and from the screen's edges and the bar's hairline
                                                     (its exclusive zone ends there: waybar's margin-bottom
@@ -46,7 +46,7 @@ static const unsigned int outergappx       = 8;  /* …and from the screen's edg
                                                     their tops on y 38 (dwl.patch) */
 static const unsigned int snap             = 16; /* snap pixel */
 static const float rootcolor[]             = COLOR(SUMI);
-/* { the hairline, the shadow's first row, its second row and column } */
+/* { the hairline, a scroll rod's two shade rows (dwl.patch rodshade) } */
 static float bordercolor[3][4]             = { PCOLOR(HAIR), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
 static float focuscolor[3][4]              = { PCOLOR(SHU), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
 static float urgentcolor[3][4]             = { PCOLOR(ASAGI), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };

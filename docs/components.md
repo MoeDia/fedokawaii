@@ -18,20 +18,23 @@ The instance finder that checks every other instance against these crops is row 
 
 ## Frames
 
-**S221 (his pick A, Sun 6 Dec 2026 11:14; built Tue 8 Dec, row cp2):** the bar and every **tiled** window wear one
-frame, the bar's (the first column below): the corner pixels drawn, the stair 4 3 2 1 from 2,2 in `yellow`, no shadow,
-the hairline per state. A **floating** window (a rule, Super+Shift+Space, the floating layout) keeps the second
-column's: corners left out, the kanagu, the shadow — as notices and panels do. The table below was measured before the
-build (Sat 05 Dec); the window column now holds for floating windows only. After the build, from a fresh gallery
-(`~/.local/share/r29/cp2/after/sheets`, Tue 08 Dec): `components.py --same bar-frame,window-frame` and
-`…,window-frame-focus` say "the same corners, rows under and column right" in both moods (on Saturday's gallery: 4
-corners, 2 rows and the column apart).
+**S221 (his pick A, Sun 6 Dec 2026 11:14; built Tue 8 Dec, row cp2) and S222 (Tue 8 Dec, row cp2f):** the bar and
+every window, **tiled or floating**, wear one frame, the bar's (the first column below): the corner pixels drawn, the
+stair 4 3 2 1 from 2,2 in `yellow`, no shadow, the hairline per state. A floating app window (btop, the mixer, books, a
+rule's, Super+Shift+Space, the floating layout) is an app window: it takes the same frame (S222); the kanagu and the
+shadow are the desktop's own floating things' only — notices and panels (menus, the launcher, quick settings, the
+power menu), drawn by mako and kawa-panel; dwl draws no brass. The table below was measured before the builds (Sat 05
+Dec): the window column holds for no window now. After the builds, from fresh galleries: `components.py --same
+bar-frame,window-frame` and `…,window-frame-focus` (`~/.local/share/r29/cp2/after/sheets`, Tue 08 Dec 00:20), and
+`…,window-frame-float` (btop over the desk, `~/.local/share/r29/cp2f/after`) say "the same corners, rows under and
+column right" in both moods (on Saturday's gallery: 4 corners, 2 rows and the column apart; on cp2's, btop still the
+same 4, 2 and the column).
 
 | | the bar | a window | a notice | a panel (menus, quick settings) |
 |---|---|---|---|---|
 | reference | `desktop/desktop`, box 8,8 1904 x 26 | `desktop/tiles-2`, 8,42 1174 x 1030 (unfocused), 1190,42 722 x 1030 (focused) | `notices/notice`, 1502,42 410 x 74 | two rods above and under, hairlines at the sides: `tools/border-check.py --rods` (§11) |
 | hairline | 1 px, `rule`: dark `60281e`, light `b07864` | 1 px; unfocused `border` = `rule` (`60281e` / `b07864`); focused `focus` (`eb5324` / `a84222`) | 1 px, mako's own: dark `82745c`, light `343a33` | 1 px, `hair`: dark `80735b`, light `343a35`, 2 px of silk (`4e1613`) outside it |
-| corner pixels | **drawn**: a square corner (a tiled window too since S221) | left out (floating only since S221) | left out | — |
+| corner pixels | **drawn**: a square corner (every window too: tiled S221, floating S222) | left out (no window since S222) | left out | — |
 | corner fitting | **a stair** of 4, 3, 2, 1 px from 2,2 (a pixel inside the border), in `yellow` (waybar.css `@yellow`, dwl.colors `stair`; was waybar.css's `gold` until S221): dark `e2b540`, light `986f2d` | the **kanagu**, 12 x 12 over the hairline from 0,0: pixels a row 10 12 10 9 7 7 6 4 4 3 2 1; `kanagu_hi` `kanagu` `kanagu_lo`, a 2 x 2 rivet `kanagu_rivet` (dark `d6c09a c5a56e 746346 111314`, light `ebcb79 e2b540 957d38 f8f3d8`) | the kanagu, the same art and inks | the kanagu at the rods' ends (brass 14 px, `measure-shots.py` BRASS) |
 | shadow | **none** | two rows under (the first from x 1 to under the right hairline, the second from x 2 a pixel further), one column right from the frame's third row (y 44); the shadow's own corner (1182,1072) empty: dark `111112`, `10100f`; light `9e9584`, `cdc6b3` | the same shape (its corner (1912,116) empty): dark `101111`, `100f0f`; light `9d9583`, `cdc5b3` | the rods' own two shade rows (§11) |
 | inside | `ground` (`181715` / `e8e3c2`) | the app's own (a terminal: `171614` / `e8e3c2`) | `surface` (`1c1916` / `ecdfb3`) | `ground` at kawa-glass |
@@ -56,7 +59,8 @@ mood a bright pixel inside the shadow). **Finding F22:** the shadow's inks are a
 same `shadow1`/`shadow2` (dwl.colors, mako's `shadow-color`) over what is under them; dwl's pixels are the blend rounded
 (over the desk's `100e0d`: 16.7 17.3 17.7 → `111112`), mako's a value under it on every pixel (rounded down): `python3 -B
 tools/instances.py SHEETS frame` says so on all 15 of mako's frames a theme on the gallery, on none of dwl's 201 (23
-floating, 178 tiled).
+floating, 178 tiled). **S222 ends both for dwl:** no window casts a shadow now, so F21 and F22 are mako's frames' (and
+kawa-panel's) alone.
 
 **Finding F8: his desktop is behind the tree.** The live `dwl.colors` are of 13 Nov (light `border 343a35`, dark
 `80735b`); the tree's are `b07864` and `60281e` (25 Nov, B4 G1-03). `live-window-light.png` shows a window's hairline the tree no longer draws. The installed `panel.conf` too (cp1p's reviewer, Tue 08 Dec): light `text_on_select` `713724` live, `5f3223` in the tree — a kit without `--repo-art` draws the old ink. An apply
@@ -66,7 +70,7 @@ floating, 178 tiled).
 
 | part | size | where | inks |
 |---|---|---|---|
-| kanagu | 12 x 12, arms along each edge over the hairline, a 2 x 2 rivet in the crook (3,3 from the corner), the corner pixel clear | floating windows (dwl), notices (mako.patch), panels (kawa-panel) | `kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` (above) |
+| kanagu | 12 x 12, arms along each edge over the hairline, a 2 x 2 rivet in the crook (3,3 from the corner), the corner pixel clear | notices (mako.patch), panels (kawa-panel); no window since S222 (dwl draws none) | `kanagu_hi`, `kanagu`, `kanagu_lo`, `kanagu_rivet` (above) |
 | the stair | 4, 3, 2, 1 px rows, from 2,2 of each corner, mirrored | the bar (waybar.css), every tiled window (dwl: 6 x 6 scene buffers, S221) | `yellow` (`@yellow`, dwl.colors `stair`) |
 | the tile's 6 px kanagu (`KANAGU_T`, §4) | 6 x 6 | the bar's tiles, which left with the bar as a window (S172): not drawn anywhere in the gallery — cp6 confirms and §4 loses it | — |
 
@@ -262,8 +266,8 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F18 | a chord on a text screen is one tile with its `+` and Super spelled ("ctrl+a", "super+z"); in a panel it is a tile a key, 2 px apart, Super the scroll | cp5 |
 | F19 | the calendar's ← and → keycaps: their labels 6 px from the top, 3 from the foot | cp5 |
 | F20 | a heading's name to its rule: 9 px, §4 says 8 | cp6 |
-| F21 | the shadow's column from the frame's third row, its corner pixel empty (§4: the second row) | cp6 (a floating frame's: S221 kept it as it was) |
-| F22 | the shadow's inks a step apart between dwl and mako | cp6 (floating frames, as F21) |
+| F21 | the shadow's column from the frame's third row, its corner pixel empty (§4: the second row) | cp6 (mako's and the panels' only since S222) |
+| F22 | the shadow's inks a step apart between dwl and mako | gone with S222 (cp2f): dwl casts no shadow |
 | F23 | quick settings' pips end on x 1869, every other mark on x 1870 | cp6 |
 | F24 | the typing lesson's key-cap never goes down under the finger (`Fingers._cap` has no pressed look) | cp5 |
 | F25 | a held row leaves the accent (`strong` under the press, `text_on_select` under the cursor) | cp6 |

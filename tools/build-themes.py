@@ -1432,8 +1432,8 @@ def saver_conf(m, p):
 
 def dwl_colors(m, p):
     """dwl's window frames (design-system §4, §12) — the hairline of the focused window, of the
-    others (the thin rules' ink, the bar's border), of one asking for attention, a tiled window's stair (the bar's
-    `yellow`, S221) — and a floating one's shadow's two inks,
+    others (the thin rules' ink, the bar's border), of one asking for attention, every window's stair (the bar's
+    `yellow`, S221; floating ones too, S222) — and the two shade rows where a scroll's paper goes round its rod,
     KAMI's, as the tiles and panels have them, and the wash's ink (§11): RRGGBBAA. dwl reads the file at its start and
     again at every switch (kawa-theme sends it SIGUSR1)."""
     k = KAMI[m]
@@ -1448,8 +1448,7 @@ def dwl_colors(m, p):
     return (f"# {header('~/.config/fedokawaii/current/dwl.colors', 'the window frames in ' + NAMES[m])}\n"
             f"focus {p['accent']}ff\nborder {RULE[m]}ff\nurgent {p['asagi']}ff\n"
             f"shadow1 {hx(k['shadow'][0])}\nshadow2 {hx(k['shadow'][1])}\nink {ink}ff\nlacquer {p['lacquer']}ff\n"
-            f"stair {p['yellow']}\n"
-            + "".join(f"{n} {v}\n" for n, v in zip(("kanagu_hi", "kanagu", "kanagu_lo", "kanagu_rivet"), BRASS[m], strict=True)))
+            f"stair {p['yellow']}\n")
 
 
 FILES = {
