@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 3 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 01:34, its last action: Tue 08 Dec 01:26 lane A sitting ended its turn, next one started
+week 3 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 01:35, its last action: Tue 08 Dec 01:26 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 01:35): 22 plan rows open: lane A 14 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 8 (A9 n02 n03 lp1 bk1 k6 o42b o42d). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Tue 08 Dec 18:00. Nitpicks (S207.1: nothing ships while one is open): 606 open, 0 settled in the last hour, 2.3/h over 6 h: finished Fri 18 Dec 21:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 191k / 494k / 61.6M, since the start 4.2M / 12.6M / 1265.2M; sonnet-5-5: 6 h 75k / 425k / 14.0M, since the start 2.9M / 24.9M / 523.5M
+ROWS LEFT (Tue 08 Dec 01:36): 22 plan rows open: lane A 14 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 8 (A9 n02 n03 lp1 bk1 k6 o42b o42d). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Tue 08 Dec 18:00. Nitpicks (S207.1: nothing ships while one is open): 606 open, 0 settled in the last hour, 2.3/h over 6 h: finished Fri 18 Dec 21:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 193k / 495k / 61.7M, since the start 4.2M / 12.6M / 1265.3M; sonnet-5-5: 6 h 77k / 428k / 14.5M, since the start 2.9M / 24.9M / 524.0M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -341,7 +341,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 01:35 Dubai
+# Round 29 pulse, Tue 08 Dec 01:36 Dubai
 
 Plan: 209 done, 2 now, 20 todo, 19 wait
 
@@ -586,6 +586,7 @@ Plan: 209 done, 2 now, 20 todo, 19 wait
 ## Last commits
 
 ```
+bcf580c3b Tue 01:35 r29 C: st01 done: the stress list's summaries read, zombies explained; n02 now
 dd479620b Tue 01:26 r29 C: rp1 done: the live page's review part (round tooling in ~/.local/share/r29), plan, ledger
 4ec3a1dc7 Tue 01:22 r29 A: ledger: cp1p (reviewer PASS, the kit's stand-ins), cp3 (the separator finder)
 d0fc52ff8 Tue 01:20 r29 C: fy1 done: the one For-your-look list (ready.md), plan, ledger
@@ -600,7 +601,6 @@ ceac9b210 Tue 00:39 r29 A: cp2: design-system §4 'Where it opens': the upper ro
 253dee921 Tue 00:37 r29 C: np3: browser surface (14 open rows) triaged, none closes from code; note on the row
 5c8665294 Tue 00:34 r29 A: cp2: the reviewer's doc findings taken (~/.local/share/r29/cp2/review.md): no 'gold' left for the stair (design-system's lock box, build-lock4's docstring), the windows' tops on y 42 in §3 and §12 and 'the bar's box's outer edges' (components.md F3 closed); the after-sheet remade with a before row and the same corners (img/components/border-after.png). The 23 other tests that read aea3cc59's files ran green (~/.local/share/r29/cp2/after/tests.log); test_design_doc 73/0, test_generated 276/1 (the untracked .ruff_cache of 25 Nov, main tree only)
 d9d01853d Tue 00:31 r29 C: np1: S121.2a/.2b closed on a live read of r29-track (no form, port only in the private zone); S121.3/.4 to fy1, review part -> row rp1; np2 waits on cp3, np3 now
-c15411aad Tue 00:24 r29 C: np1: triage note of the 49 open rows (lock, login, wallpaper, review-page)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
