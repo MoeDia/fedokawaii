@@ -5831,3 +5831,4 @@ r29-note-cp1p (Tue 08 Dec 00:54, lane A): S220.1 pressed states (acd33de7): vpoi
 r29-note-fy1 (Tue 08 Dec 01:17, lane C): the For-your-look list written in ~/.local/share/r29/ready.md (old in proof/fy1/); verified by reading the file and the paths it names (all exist but pg1/x03, said so on the list).
 r29-note-cp3 (Tue 08 Dec 01:18, lane A): tools/instances.py separator (cd4668b3): 300 separators on the gallery shot again after S221, 1 flagged for cp4; test_instances 22/0. Left: the other finders.
 r29-note-rp1 (Tue 08 Dec 01:22, lane C): review part of the live page built; rt/track-test.sh 12/0 on the running service; first line LIVE PAGE written by r29-first (checked by running it); not shown on a second device.
+r29-note-st01 (Tue 08 Dec 01:32, lane C): stress list read from the summaries and test_update_flow 392/0; zombies explained, none ours to fix.
