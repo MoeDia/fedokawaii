@@ -2768,3 +2768,12 @@ Owner, Sun 6 Dec 11:14, on the bar and window borders (cp2, img/components/borde
 2. **The brass kanagu and the shadow stay only on what floats over them:** notices and menus, as drawn in A.
 3. Build it to the pixel in both themes, with a test that compares the bar's frame with a window's, so they cannot drift (S220.2). Update docs/components.md and design-system with the decision and its date. Then re-shoot the border sheet and every surface that shows a frame, and have them judged by a reviewer who did not do the build.
 4. The pace gate and the 85 % cap stand. This is the first job when the next sitting starts.
+
+## S222
+Tue 8 Dec 01:35, my look at img/components/border-after.png (cp2). The bar and tiled windows now match mock A pixel for pixel. Good.
+
+One miss against S221.1 ("the bar and every window"): a **floating window** (btop in the sheet's fourth column) still has the brass kanagu, and in light also the shadow. It is an app window, so it takes A's frame like a tiled one: the stair corners, square, no shadow.
+
+- The brass and its shadow stay only on our own floating panels: menus, notices, the launcher, quick settings and the power menu.
+- Re-shoot the fourth column in both themes, add a floating-window case to the comparison test, and have it judged by a reviewer who did not build it. Then update the line in docs/components.md.
+- If something in design-system says floating app windows must differ, quote it in pulse.md, keep building A for them anyway, and I will confirm with the owner.
