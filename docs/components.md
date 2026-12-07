@@ -202,7 +202,7 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 |---|---|---|
 | F1 | the bar's frame and a window's differ: corner pixels, stair against kanagu, no shadow | cp2 |
 | F2 | `gold` names two inks (panel.conf against waybar.css and colors.sh) | cp2 |
-| F3 | design-system §3 ("window gap") and §12 put the windows' tops on y 38; §8 and the build on y 42 | cp2 (the text) |
+| F3 | design-system §3 ("window gap") and §12 put the windows' tops on y 38; §8 and the build on y 42 | closed in cp2 (Tue 08 Dec): §3 and §12 say 42 |
 | F4 | §4 and §9 against §7 on a text screen's key | cp5 |
 | F5 | two keycap designs | cp5 |
 | F6 | the text screen's key broken a pixel at its glyphs' joins: all 184 text keys of the gallery (`tools/instances.py keycap`). The cause: its ends `key-left`/`key-right` (art/icons.txt, U+FF001/2) are still 8 px wide (`adv=8`, the 8 x 20 cell before 17 Nov); the middles are 10 (`key_cells`, TERM_CELL) | cp5 |

@@ -270,7 +270,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | seal tile | 64 × 64 | 8 | a dialog's choice (§4): 12 apart, its picture 40 × 40, the word's row 8 under it |
 | app icon | 16 × 16 | — | the launcher's: an app's own icon at its native 16 px, centred in the row; one of ours (a character of the icon font) in the row's own ink — `muted` at rest, the select ink under the cursor, as quick settings' rows (S114.9: until 13 Nov 2026 every one was vermilion, the one loud column among the menus) |
 | bar | 26 | — | the border, 7 air, the letters' 10, 7 air, the border; its box on y 8 to 33, the windows' tops on y 42 (§8) |
-| window gap | 8 | 1 | 8 px between hairlines: window and window, window and the screen's edge, the bar and a window (the windows' tops on y 38) |
+| window gap | 8 | 1 | 8 px between hairlines: window and window, window and the screen's edge, the bar and a window (the windows' tops on y 42) |
 
 ## 4. Parts
 
@@ -737,7 +737,7 @@ accented letter in a song's name) is drawn in Sumi UI.
 - **Lock** (gtklock + kawa-lockmod; design LOCK4, he approved it 19 Nov 2026, S185: `tools/build-lock4.py`).
   The screen's own pixels, 1920 × 1080, drawn 1 : 1. The ground is the desk's one solid colour (§1, S206.1); no
   clock, no date, no art. In the middle, at y 520, a box 360 × 40 built like
-  a window: the windows' ground, the 1 px unfocused border, the 4 px gold corners. Every key puts one square in it,
+  a window: the windows' ground, the 1 px unfocused border, the 4 px stair in `yellow` in its corners (§4 Frame, fixed). Every key puts one square in it,
   the bar's workspace boxes (S188.2, 19 Nov): 10 × 10, filled, 16 px apart, the row centred, in `ink`, the newest one
   in the accent; past 14 it stops growing (kawa-lockmod's PITCH 16; measured on the proof's frame: six at x 915–1004,
   rows 535–544, O29); empty, a 2 × 14 accent bar blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes
@@ -861,8 +861,8 @@ coming quicker than going away.
   The focused window's hairline `accent`; the others' `rule`, the bar's border; one asking for you
   `asagi`; a fullscreen window none.
 - Gaps: 8 px between hairlines — window and window, window and the screen's edge, the bar's
-  hairline and a window's (a floating window's shadow falls inside them): the windows' tops on y 38, their outer
-  hairlines on x 8 and x 1911 — exactly the bar's tiles' outer edges: the windows are as wide as
+  hairline and a window's (a floating window's shadow falls inside them): the windows' tops on y 42, their outer
+  hairlines on x 8 and x 1911 — exactly the bar's box's outer edges: the windows are as wide as
   the bar.
 - No title bars, no client-side decorations, no rounded corners.
 
