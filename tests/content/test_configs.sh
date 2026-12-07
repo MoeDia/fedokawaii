@@ -137,6 +137,11 @@ for t in dark light; do
   box=$(sed -n 's/^theme\[cpu_box\]="\(.*\)"/\1/p' "$TH/$t/btop.theme"); div=$(sed -n 's/^theme\[div_line\]="\(.*\)"/\1/p' "$TH/$t/btop.theme")
   [[ -n $box && $div == "$box" ]] && _ok || _no "$t: div_line $div, the boxes $box"
 done
+case_ "btop's boxes and dividers are a text screen's rule, edge2, in both moods (§7; cp4's reviewer: light btop alone drew its lines in edge, 1.22:1 beside every other light rule's 1.41:1)"
+for t in dark light; do
+  e2=$(sed -n 's/^edge2=\([0-9a-f]\{6\}\).*/\1/p' "$TH/$t/panel.conf"); box=$(sed -n 's/^theme\[cpu_box\]="#\(.*\)"/\1/p' "$TH/$t/btop.theme")
+  [[ -n $e2 && $box == "$e2" ]] && _ok || _no "$t: btop's boxes $box, edge2 $e2"
+done
 
 # ── visidata ─────────────────────────────────────────────────────────────────
 # (vd on this machine: the one on PATH — Fedora's visidata, or a venv's — else the live checks

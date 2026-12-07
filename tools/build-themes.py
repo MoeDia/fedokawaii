@@ -754,7 +754,7 @@ def qt_colors(m, p):
 
 
 def btop_theme(m, p):
-    box = p["edge2"] if m == "dark" else p["edge"]
+    box = p["edge2"]                       # (a text screen's rule, §7, in both moods: cp4's reviewer found light btop alone in edge)
     t = {
         # (title: btop's rules are full of its keys' words, "menu", "filter", "pause", each with a key letter in hi_fg: all
         # of them stepping back, the numbers and the graphs in front; red only where it means something: the ramp's top)
