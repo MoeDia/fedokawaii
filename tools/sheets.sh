@@ -105,6 +105,7 @@ ROWS=(
   "learning:lessons-down|kawa-term --app kawa-learn lessons env KAWA_TOOLKIT=\$REPO kawa-learn >/dev/null 2>&1 & nap 3; key Down Down|chord logo q|0.6"
   "learning:chess|setsid -f kawa-chess --window|chord logo q|4"
   "learning:typing-mid|setsid -f kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing; nap 3; key Return; nap 1; text 'teh quick brwn fox'|chord logo q|1"
+  "learning:typing-hint|setsid -f kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing; nap 3; key Return; nap 1; text 'teh quick brwn fox'; nap 2|chord logo q|1"
   "learning:lessons-page|kawa-term --app kawa-learn lessons env KAWA_TOOLKIT=\$REPO kawa-learn first-print >/dev/null 2>&1 &|chord logo q|3"
   "learning:lessons-review|kawa-term --app kawa-learn lessons env KAWA_TOOLKIT=\$REPO kawa-learn --part review >/dev/null 2>&1 &|chord logo q|3"
   "learning:lessons-map|kawa-term --app kawa-learn lessons env KAWA_TOOLKIT=\$REPO kawa-learn --part map >/dev/null 2>&1 &|chord logo q|3"

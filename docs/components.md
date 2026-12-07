@@ -79,21 +79,23 @@ Crops: `heading-rule-*.png`, `heading-rule-end-*.png`, `rule-text-*.png`, `field
 
 ## The keycap (his "game-like key")
 
-| | in a panel (`menus/help`, Super + enter) | on a text screen (`apps/books`, ctrl+a; `screen_tile`) |
-|---|---|---|
-| face | `key` (dark `221e1a`, light `f8f3d8`) | none: the ground shows |
-| frame | 1 px `edge2` (`3c2f22` / `d7bc8c`), corners left out | 1 px in the label's ink, `muted` (`cab596` / `384741`), corners left out |
-| lip | one row of `edge2` under the frame | one row more of the frame's ink (the foot two rows) |
-| height | 16 + 1 = 17 (rows 2-18 of its row) | 18 |
-| label | `muted`, centred by its ink — not the calendar's ← and →: 6 px of air above, 3 below (**finding F19**) | `muted` (Sumi UI) |
-| chord | a tile a key, 2 px apart | one tile, `+` between the keys (F18) |
-| crops | `keycap-*.png` | `keycap-text-*.png` |
+| | in a panel (`menus/help`, Super + enter) | on a text screen (`apps/books`, ctrl+a; `screen_tile`) | the typing lesson's (`learning/typing-hint`: the next key after 0.9 s without one, design-system §1; kawatype/art.py `Fingers._cap`) |
+|---|---|---|---|
+| face | `key` (dark `221e1a`, light `f8f3d8`) | none: the ground shows | `key`, seen through the terminal's glass a value off (dark `211e19`, light `f7f2d8`) |
+| frame | 1 px `edge2` (`3c2f22` / `d7bc8c`), corners left out | 1 px in the label's ink, `muted` (`cab596` / `384741`), corners left out | **2 px** `edge` (`2d251e` / `dfcc9c`; seen `2d261e` / `ddcc9b`), its 2 x 2 corner cells left out |
+| lip | one row of `edge2` under the frame | one row more of the frame's ink (the foot two rows) | two rows of `edge2` (seen `3d2d21` / `d6bc8c`), inset 2 px each end |
+| height | 16 + 1 = 17 (rows 2-18 of its row) | 18 | **38**: 18 + 1 rows, every pixel drawn 2 x 2; 36 wide for a letter (18 x 2), 84 for `space` |
+| label | `muted`, centred by its ink — not the calendar's ← and →: 6 px of air above, 3 below (**finding F19**) | `muted` (Sumi UI) | **`text`** (dark `e7cfa1`, seen `e8cea0`; light `122625`, seen `112626`), the typing game's own glyphs at 2x |
+| chord | a tile a key, 2 px apart | one tile, `+` between the keys (F18) | a shifted key: two caps, one over each lit finger |
+| crops | `keycap-*.png` | `keycap-text-*.png` | `keycap-typing-*.png` (dark `space`, light `d`: the lesson picks the next key) |
 
 **Finding F4: the spec contradicts itself.** §4 (Keycap, last sentence) and §9 (the notices' keys) say a key on a text
 screen is "` key ` in `strong` on `edge`"; §7 Keys says an outline in `muted`, no fill, 18 px — the build follows §7.
-**Finding F5: two keycaps.** The panel's key is a filled tile with an `edge2` lip; the text screen's an outline in the
-label's ink. He asked for one game-like key: cp5 puts both on one sheet with every instance, and the mock of one key
-for both goes to his look. **Finding F6: the text screen's key is broken**: its top line and its two foot rows stop
+**Finding F5: three keycaps** (the third found by O151, Tue 08 Dec). The panel's key is a filled tile with an `edge2`
+lip; the text screen's an outline in the label's ink; the typing lesson's — the one he named, "the game-like design
+that highlights which keyboard button to press" (S220) — a filled tile drawn 2 x 2 with an `edge` frame, an `edge2`
+lip and its label in `text`. He asked for one game-like key: cp5 puts all three on one sheet with every instance
+(`tools/instances.py keycap` finds the typing one too), and the mock of one key for all goes to his look. **Finding F6: the text screen's key is broken**: its top line and its two foot rows stop
 for one pixel where the frame's glyph meets the letters' (books: x 549 and 610 on y 728, 744, 745) — fixed in cp5,
 test first.
 
@@ -204,7 +206,7 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F2 | `gold` names two inks (panel.conf against waybar.css and colors.sh) | cp2 |
 | F3 | design-system §3 ("window gap") and §12 put the windows' tops on y 38; §8 and the build on y 42 | closed in cp2 (Tue 08 Dec): §3 and §12 say 42 |
 | F4 | §4 and §9 against §7 on a text screen's key | cp5 |
-| F5 | two keycap designs | cp5 |
+| F5 | three keycap designs (the typing lesson's the third, O151) | cp5 |
 | F6 | the text screen's key broken a pixel at its glyphs' joins: all 184 text keys of the gallery (`tools/instances.py keycap`). The cause: its ends `key-left`/`key-right` (art/icons.txt, U+FF001/2) are still 8 px wide (`adv=8`, the 8 x 20 cell before 17 Nov); the middles are 10 (`key_cells`, TERM_CELL) | cp5 |
 | F7 | four hairline inks on what floats | cp2 |
 | F8 | his desktop's dwl.colors is of 13 Nov | cp2 (apply after his pick) |
