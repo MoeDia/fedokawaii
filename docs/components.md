@@ -55,7 +55,7 @@ mood a bright pixel inside the shadow). **Finding F22:** the shadow's inks are a
 (`111112`/`10100f` against `101111`/`100f0f`; light `9e9584`/`cdc6b3` against `9d9583`/`cdc5b3`).
 
 **Finding F8: his desktop is behind the tree.** The live `dwl.colors` are of 13 Nov (light `border 343a35`, dark
-`80735b`); the tree's are `b07864` and `60281e` (25 Nov, B4 G1-03). `live-window-light.png` shows a window's hairline the tree no longer draws. An apply
+`80735b`); the tree's are `b07864` and `60281e` (25 Nov, B4 G1-03). `live-window-light.png` shows a window's hairline the tree no longer draws. The installed `panel.conf` too (cp1p's reviewer, Tue 08 Dec): light `text_on_select` `713724` live, `5f3223` in the tree — a kit without `--repo-art` draws the old ink. An apply
 (with a snapshot first) after cp2's pick.
 
 ## Gold corners
@@ -91,32 +91,43 @@ Crops: `heading-rule-*.png`, `heading-rule-end-*.png`, `rule-text-*.png`, `field
 
 **Finding F4: the spec contradicts itself.** §4 (Keycap, last sentence) and §9 (the notices' keys) say a key on a text
 screen is "` key ` in `strong` on `edge`"; §7 Keys says an outline in `muted`, no fill, 18 px — the build follows §7.
-**Finding F5: three keycaps** (the third found by O151, Tue 08 Dec). The panel's key is a filled tile with an `edge2`
-lip; the text screen's an outline in the label's ink; the typing lesson's — the one he named, "the game-like design
-that highlights which keyboard button to press" (S220) — a filled tile drawn 2 x 2 with an `edge` frame, an `edge2`
-lip and its label in `text`. He asked for one game-like key: cp5 puts all three on one sheet with every instance
-(`tools/instances.py keycap` finds the typing one too), and the mock of one key for all goes to his look. **Finding F6: the text screen's key is broken**: its top line and its two foot rows stop
+**Finding F5: five keycaps** (the third found by O151, the fourth and fifth by cp1p's reviewer, Tue 08 Dec). The
+panel's key is a filled tile with an `edge2` lip; the text screen's an outline in the label's ink; the typing lesson's
+hint — the one he named, "the game-like design that highlights which keyboard button to press" (S220) — a filled tile
+drawn 2 x 2 with an `edge` frame, an `edge2` lip and its label in `text`; the typing board's (Ctrl+B,
+`learning/typing-board`, kawatype/art.py `Fingers._outline_key`): an outline key 18 rows, its frame `edge2` and the
+next key's (and a slipped one's) **`accent`**, no paper, a short dash of its finger's paper under the legend (a thicker
+one in `accent` or `flame` where it wants work); the progress tab's heat board (`art.Keyboard`: face, `edge` frame,
+`edge2` lip, filled by how sure each key is) — not in the gallery yet. He asked for one game-like key: cp5 puts all five
+on one sheet with every instance (`tools/instances.py keycap` finds the first three; the board's and the progress
+tab's keys are cp5's to find), and the mock of one key for all goes to his look. **Finding F6: the text screen's key is broken**: its top line and its two foot rows stop
 for one pixel where the frame's glyph meets the letters' (books: x 549 and 610 on y 728, 744, 745) — fixed in cp5,
 test first.
 
 ## At rest and pressed (S220.1; row cp1p, O151.2)
 
-Shot on Tue 08 Dec in the kit with the pointer's button held (`tools/vpointer.c hold X Y S`: the press, S seconds,
-the release), both themes, at rest beside held; the inks measured by script. Where nothing is drawn for a press, where
-that was looked for.
+Shot on Tue 08 Dec in the kit (with stand-ins for every tool that changes the machine: tools/kit.sh `standin`) with
+the pointer resting away, then on the part, then its button held (`tools/vpointer.c hold X Y S`), both themes; the
+inks measured by script (`~/.local/share/r29/cp1p2/`). Where nothing is drawn for a press, where that was looked for.
+"The cursor" is the pointer's place as much as the keyboard's (kawa-panel `rehot`): hovering moves it.
 
-| part | pressed | crop / where looked |
+| part | held down | crop / where looked |
 |---|---|---|
-| a panel key (a hint: the calendar's ←, `menus/calendar` 805,270) | its label and its words go `strong` (dark `cab596` → `f5ecc2`, light `384741` → `121b1b`) while held; face `key` and frame `edge2` unchanged; it does not travel (no lip lost) | `pressed-key-{dark,light,4x}.png` (rest left, held right) |
-| a row (band and pointer: quick settings' bluetooth, 1660,146) | the cursor comes to it (the band `band`, the pointer) and its icon and name go `strong` instead of `text_on_select` until let go (kawa-panel `look(…, pressed)`); its action is done at the press — a switch flips then | `pressed-row-{dark,light,4x}.png` |
-| a switch, the pips | no look of their own: their row's (above); a press on the pips sets the level and starts a drag (kawa-panel `press`, `meter_at`) | the row's crop |
-| a seal tile (dialogs, the power menu) | a seal that asks a second press is **armed** by the first: its fill `accent_hi` instead of `accent`, the foot asks (kawa-panel `seal_tile`, :4008) | **not shot**: arming a power seal in a kit reaches the real `systemctl` (the kit has no stand-in for it); its look read from the code only — cp5 shoots it with a stand-in |
+| a panel key (a hint: the calendar's ← and its word, `menus/calendar` 805,270) | **no pressed state**: the cursor (hover) lights its label and its word `strong` (dark `cab596` → `f5ecc2`, light `384741` → `121b1b`); held, the same — `look()` gives a hint no pressed ink; face `key`, frame `edge2`, no travel | `pressed-key-{dark,light,4x}.png`: rest, hover, held |
+| a row (band and pointer: quick settings' bluetooth, 1660,146) | hover: the band (`band`), the pointer, icon and name `text_on_select`; **held: icon and name `strong`** until let go (`look(…, pressed)`); its action is done at the press — a switch flips then (here the stand-in refused it, so it stays) | `pressed-row-{dark,light,4x}.png`: rest, hover, held |
+| a switch, the pips | no look of their own when held: their row's. Under the cursor an off switch and the empty pips go from `faint` to `muted` (kawa-panel `fam_row`'s `quiet`); a press on the pips sets the level and starts a drag (`press`, `meter_at`) | the row's crop |
+| a row that asks a second press (the power menu's restart and shut down, `kawa-power`) | **armed** by the first press: the cursor comes to it and its name is replaced by "again to restart" / "again to shut down" until the second press or a move away | `armed-row-{dark,light,4x}.png`: rest, after `r` |
+| a seal tile (`seal_tile`, §4 Seal) | none in the build: nothing draws `seal_tile` (F10: no seal anywhere in the gallery) | bin/kawa-panel `seal_tile`; the gallery |
 | the keycap on a text screen (books' ctrl+a …) | none: a picture of a key in a TUI's hint line (letters of Sumi Icons Term), not a button | configs/home/.config/fedokawaii/screen.sh `screen_tile`: one ink, no state; no mouse reporting in it |
-| the typing lesson's key-cap | **none drawn** (finding **F24**): `Fingers._cap` has no down look; `art.Keyboard` has one — `down`: the key a row lower, its lip gone (kawatype/art.py:150-164) — but nothing fills `Keyboard.down` (only its `set()` at art.py:122), so his "game-like key" never goes down under the finger | cp5: the key pressed as the game's own (a row lower, no lip) when its key is typed |
-| the bar's tiles | none: `button:active` is reset (waybar/style.css:62); a press opens the tile's menu, whose look is the lit one (`.active`, `:hover`: `accent-text`, style.css:102-103) | style.css |
-| window frames | none: a press focuses (the focused hairline, `focus`) | dwl.patch `applyframe` |
-| a notice | none: a click puts it away (mako) | configs mako, src/mako/mako.patch: no pressed ink |
-| separators, headings, the field, the cursor, the text cursor, the scroll indicator, the stair and the kanagu | not pressable | — |
+| the typing lesson's key-cap (the hint after 0.9 s) | **none** (finding **F24**): `Fingers._cap` draws no pressed look — the key never goes down under the finger | kawatype/art.py `Fingers._cap`; (`art.Keyboard`'s `down`, a row lower and no lip, belongs to the progress tab's heat board and is never filled: left over from the retired big keyboard) |
+| the bar's tiles | none: `button:active` is reset (waybar/style.css:62); a press on a tile opens its menu, whose look is the lit one (`.active`, `:hover`: `accent-text`, style.css:102-103); a press on a workspace box switches to that workspace | style.css; config.jsonc |
+| the focus line (read here as the focused window's hairline, `focus`) and window frames | none: a press focuses a window (its hairline `focus`) | dwl.patch `applyframe` |
+| a notice | none: a click puts it away, or runs its action where mako's config gives one (configs/home/.config/mako/config) | src/mako/mako.patch: no pressed ink |
+| separators, headings, the field, the cursor band at rest, the text cursor, the scroll indicator, the stair and the kanagu | not pressable | — |
+
+**Finding F25: a held row leaves the accent.** Under the cursor a row's icon and name are `text_on_select` (the
+vermilion family); held, they turn `strong` (dark `f5ecc2`, light `121b1b`) — the press reads as the cursor going
+away, not as a press. A pressed look that deepens the hover (§4 Cursor) is a design choice for his look: cp6.
 
 ## The cursor
 
@@ -225,7 +236,7 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F2 | `gold` names two inks (panel.conf against waybar.css and colors.sh) | cp2 |
 | F3 | design-system §3 ("window gap") and §12 put the windows' tops on y 38; §8 and the build on y 42 | closed in cp2 (Tue 08 Dec): §3 and §12 say 42 |
 | F4 | §4 and §9 against §7 on a text screen's key | cp5 |
-| F5 | three keycap designs (the typing lesson's the third, O151) | cp5 |
+| F5 | five keycap designs (the typing hint, the Ctrl+B board, the progress board added Tue 08 Dec) | cp5 |
 | F6 | the text screen's key broken a pixel at its glyphs' joins: all 184 text keys of the gallery (`tools/instances.py keycap`). The cause: its ends `key-left`/`key-right` (art/icons.txt, U+FF001/2) are still 8 px wide (`adv=8`, the 8 x 20 cell before 17 Nov); the middles are 10 (`key_cells`, TERM_CELL) | cp5 |
 | F7 | four hairline inks on what floats | cp2 |
 | F8 | his desktop's dwl.colors is of 13 Nov | cp2 (apply after his pick) |
@@ -243,5 +254,6 @@ window's edge in light (`apps/browser`, `apps/browser-page`), two inked rows 2 p
 | F21 | the shadow's column from the frame's third row, its corner pixel empty (§4: the second row) | cp6 (a floating frame's: S221 kept it as it was) |
 | F22 | the shadow's inks a step apart between dwl and mako | cp6 (floating frames, as F21) |
 | F23 | quick settings' pips end on x 1869, every other mark on x 1870 | cp6 |
-| F24 | the typing key-cap never goes down: `art.Keyboard.down` is never filled, `Fingers._cap` has no down look | cp5 |
+| F24 | the typing lesson's key-cap never goes down under the finger (`Fingers._cap` has no pressed look) | cp5 |
+| F25 | a held row leaves the accent (`strong` under the press, `text_on_select` under the cursor) | cp6 |
 | F9 | the gallery's kit ran the real ddcutil: a brightness state could set his monitor (17:33 run: his level read 41 before and after); `tools/kit.sh` now gives the kit a stand-in | fixed, cp1 |
