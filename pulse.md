@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 1 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 00:45, its last action: Tue 08 Dec 00:40 lane C sitting ended its turn, next one started
+week 1 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 00:50, its last action: Tue 08 Dec 00:40 lane C sitting ended its turn, next one started
 
-ROWS LEFT (Tue 08 Dec 00:45): 27 plan rows open: lane A 15 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp1p av1 cp7); lane C 12 (A9 fk4 n02 n03 rp1 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 5 (0.8/h); at that pace the plan is finished Wed 09 Dec 09:00. Nitpicks (S207.1: nothing ships while one is open): 606 open, 14 settled in the last hour, 2.3/h over 6 h: finished Fri 18 Dec 20:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 90k / 266k / 25.5M, since the start 4.1M / 12.3M / 1229.1M; sonnet-5-5: 6 h 47k / 307k / 8.1M, since the start 2.9M / 24.8M / 517.6M
+ROWS LEFT (Tue 08 Dec 00:50): 27 plan rows open: lane A 15 (cp3 cp4 cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 cp1p av1 cp7); lane C 12 (A9 fk4 n02 n03 rp1 fy1 lp1 bk1 k6 o42b o42d st01). Settled in the last 6 h: 5 (0.8/h); at that pace the plan is finished Wed 09 Dec 09:00. Nitpicks (S207.1: nothing ships while one is open): 606 open, 14 settled in the last hour, 2.3/h over 6 h: finished Fri 18 Dec 20:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 98k / 286k / 30.3M, since the start 4.1M / 12.3M / 1233.9M; sonnet-5-5: 6 h 47k / 307k / 8.1M, since the start 2.9M / 24.8M / 517.6M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -361,7 +361,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 00:45 Dubai
+# Round 29 pulse, Tue 08 Dec 00:50 Dubai
 
 Plan: 204 done, 2 now, 25 todo, 19 wait
 
@@ -601,6 +601,7 @@ Plan: 204 done, 2 now, 25 todo, 19 wait
 ## Last commits
 
 ```
+47409d342 Tue 00:48 r29 A: tk1 (O151.1): the typing lesson's key-cap, the third design: learning:typing-hint in the gallery (2 s after the last key, both themes), components.md's keycap table gets its column (2 px edge frame, key paper, edge2 lip of 2 rows, label text, 38 high, drawn 2x2) and F5 becomes three designs, crops keycap-typing-*; tools/instances.py keycap finds it (inks within 2: the glass; a drawn corner stays one key): test_instances 13/0, on the gallery 6 typing caps to spec; test_tools 29/0, test_isolation 18/0, test_components 28/0; cp2 wait (live shots after r02), cp1p now
 ceac9b210 Tue 00:39 r29 A: cp2: design-system §4 'Where it opens': the upper rod on y 42, its end caps from y 41 (the reviewer's measurement, re-check 2); the reviewer's PASS (re-check 3): ~/.local/share/r29/cp2/review.md; test_design_doc 73/0
 253dee921 Tue 00:37 r29 C: np3: browser surface (14 open rows) triaged, none closes from code; note on the row
 5c8665294 Tue 00:34 r29 A: cp2: the reviewer's doc findings taken (~/.local/share/r29/cp2/review.md): no 'gold' left for the stair (design-system's lock box, build-lock4's docstring), the windows' tops on y 42 in §3 and §12 and 'the bar's box's outer edges' (components.md F3 closed); the after-sheet remade with a before row and the same corners (img/components/border-after.png). The 23 other tests that read aea3cc59's files ran green (~/.local/share/r29/cp2/after/tests.log); test_design_doc 73/0, test_generated 276/1 (the untracked .ruff_cache of 25 Nov, main tree only)
@@ -615,7 +616,6 @@ ac1b03946 Tue 00:11 r29 C: np1: the register gets S210 to S221 (30 rows): S215.1
 714165d44 Tue 00:02 r29 C: overseer prompt writes overseer.md, never pulse.md, with the grep count (O157.1, O165.4); rt case overseer-prompt-test.sh
 b695d7d55 Sat 18:21 r29 A: cp1: test_upkeep with the foot fix 342/0 in a clean worktree (the main tree's 12 red were another lane's uncommitted inbox, read as a changed toolkit)
 ed28e7a4e Sat 18:16 r29 A: cp1 done: the reviewer's last two findings taken (the bar's bottom-right crop from the screen, not padded black; the calculator apart under F14), re-check 2 PASS (~/.local/share/r29/cp1/review.md); cp2 waits for his pick of A or B, cp3 now; test_components 28/0
-654386e75 Sat 18:11 r29 A: cp1: the reviewer's findings taken (~/.local/share/r29/cp1/review.md): crops whole (a frame's two corners with its shadow), the caret's air 17 px, Super+R's 'cursor row' is its search line (F15 restated: the two search chevrons differ), F11 restated (a heading's icon a cell left of the rows'), F8 the dark theme too, F14 every flyout under the bar; new F19-F23 (calendar arrow labels, name-to-rule 9 px, the shadow's column and corner, dwl's and mako's shadow inks, pips 1 px short); test_components 28/0
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
