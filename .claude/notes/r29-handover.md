@@ -1,5 +1,13 @@
 # Round 29 — the handover for every sitting (read this, then the `now` row; nothing else of history)
 
+> **S225-S227 (owner, Tue 8 Dec 23:27-23:49) replace everything below that contradicts them.** The final push: one Opus lane (A),
+> the rows fk-a to fk-g of r29-plan.tsv in that order (cut · rebuild design from one token source + motion + torrents + notes +
+> lessons by parallel subagents + update system on Fedora 45 · final visual pass judged by the lane · code pass, security scan,
+> tests green · fresh FK1.0 tree, ISO twice, VM proof, 46 failure tests · push to MoeDia/FK1.0 and the release · FK1.0 DONE).
+> Weekly cap 90 %, no daily pace line; the overseer is removed; no nitpick proof, no ultrareview, no reviewer rounds, no
+> checkpoint with him. Subagents: Opus or Sonnet for the lessons, Sonnet for mechanical work. Never touch a secret.
+
+
 **Since S211-S214 (Tue 24 Nov, the owner away until about Fri 4 Dec): `docs/RUNBOOK-r29.md` is how the run stays alive** (the gate,
 the watch, the 85 % cap, his dark screen; dry tests in `~/.local/share/r29/rt/`). Sonnet by default, Opus where a row needs judgment,
 one reviewer a job, lanes A and C. **Nothing on his live session** (no shot, apply, notice, lock, theme switch; the "Live shots" and
