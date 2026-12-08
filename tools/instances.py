@@ -25,13 +25,16 @@ too), its paper. Out: DIR/keycap.png (every key at 4x, both themes, a row a stat
 separator — a line, 1 to 3 rows (the top row stands for it; 2 or 3 said: §7 draws 1), 40 px or more, in any ink but
 the shot's ground and the brass (gaps of up to 4 px bridged: a stud, a broken join), on paper (two rows deep on one
 side: not a rod's or a bevel's stack of inks; in an ink no separator has — `edge2`, `edge`, `accent`, `accent_lo` —
-that paper one colour and going on past both its ends: not a graph's column, a glyph's stroke); the same down a
+that paper one colour, the shot's ground or a paper of the theme, and going on past both its ends or meeting a
+frame there: not a graph's column, a glyph's stroke, a rod's band); the same down a
 column (a rail, found on the shot turned). Not a separator: a panel's frame (a fitting at its end, or its `hair`) or a window's
-(dwl's `border`, `focus`: the frame finder's), a frame 62 px tall or less (a key's or a word's: cp5, cp6), a key's line
+(dwl's `border`, `focus`: the frame finder's), a frame 62 px tall or less (a key's, a word's or a field's, its corners
+square or rounded: cp5, cp6), a key's line
 (inside a keycap's box), a floating panel's shadow row (dwl.colors' shadow over what is under it), an underline (glyphs
 over it end to end: the typing lesson's typed words, a link), a meter's lit part (its track going on past its end in a
 separator ink), a line in a picture (the two rows above it and the two under it four colours: a wallpaper thumbnail's
-graded sky), a web page's own drawing (apps/browser-page).
+graded sky), a picture's frame (a box in `faint`, §7 A picture in a screen; or one whose inside is not the paper round
+it), a web page's own drawing (apps/browser-page). Fetch's rule in `rule` is its approved look (THIN: bar-and-fetch.md).
 Kinds: `waku`, a heading's rail with brass studs in its gaps (§4 Heading: a 1 x 3 stop of kanagu_hi, kanagu, kanagu_lo
 a pixel before the rail and after it, a 3 x 3 stud every 17 px, centred so the rail is its own mirror); `dashed`, three
 gaps or more of one width at one pitch (a meter's track: the mixer's), listed, never a finding; `box`, a TUI pane's
@@ -293,6 +296,8 @@ ROLE = {"rule": ("edge2", "accent", "accent_lo"), "box": ("edge2",), "rail": ("e
                                 # `edge2` (btop's, cp4), its heading's rule `accent` as far as read; the field's
                                 # `accent_lo` (§4 Field); a dashed track is listed, never judged)
 BRASS = ("kanagu_hi", "kanagu", "kanagu_lo", "gold")
+PAPER = ("ground", "surface", "key", "inset", "band", "select")   # (what a line in an ink no separator has is drawn on:
+                                                                  # not a rod's lacquer, not another line's ink)
 FRAME = ("border", "focus", "urgent", "hair")   # (a window's frame in dwl's inks, a panel's or the chess board's in
                                                 # its hairline: the frame finder's)
 NOT_OURS = ("apps/browser-page",)     # (a web page draws its own lines)
@@ -301,6 +306,12 @@ NOT_OURS = ("apps/browser-page",)     # (a web page draws its own lines)
 def hexname(rgb, pal):
     """a pixel's token, or its hex where the theme names none"""
     return ink_name(rgb, pal) or "#%02x%02x%02x" % tuple(int(v) for v in rgb)
+
+
+def on_paper(px, ground, pal):
+    """whether a row of pixels px is the shot's ground or a paper of the theme (PAPER)"""
+    m = tuple(int(v) for v in np.median(px, axis=0))
+    return max(abs(u - v) for u, v in zip(m, ground, strict=True)) <= GLASS or ink_name(m, pal) in PAPER
 
 
 def paper(px, rgb):
@@ -312,13 +323,18 @@ def paper(px, rgb):
 
 def deep(a, yy, y, x0, x1, step, past):
     """whether the paper on row yy beside a line on row y (x0..x1) is two rows deep (yy + step the same) and, if past,
-    lies 4 px past both its ends on row y"""
+    lies 4 px past each of its ends on row y — or a frame's edge stands there (a column of one ink 7 rows high across
+    its row, a pixel past it: Firefox's tab strip line, its window's side to side)"""
     h, w, _ = a.shape
     if not 0 <= yy + step < h:
         return False
     m = np.median(a[yy, x0:x1 + 1], axis=0)
-    return near_row(a[yy + step, x0:x1 + 1], m).mean() >= 0.9 and (
-        not past or x0 >= 4 and x1 + 4 < w and near_row(a[[y, y], [x0 - 4, x1 + 4]], m).all())
+    def end(x, dx):
+        if 0 <= x + 4 * dx < w and near_row(a[[y], [x + 4 * dx]], m).all():
+            return True
+        e = x + dx
+        return 0 <= e < w and 3 <= y < h - 3 and near_row(a[y - 3:y + 4, e], a[y - 3, e]).all() and not near_row(a[[y - 3], [e]], m).all()
+    return near_row(a[yy + step, x0:x1 + 1], m).mean() >= 0.9 and (not past or end(x0, -1) and end(x1, 1))
 
 
 def span(a, x, y, yb, rgb):
@@ -334,6 +350,17 @@ def span(a, x, y, yb, rgb):
     while down + 1 < h and col[down + 1]:
         down += 1
     return max(y - up, down - yb)
+
+
+def opposite(a, y, yb, x0, x1, rgb):
+    """how far the nearest row of rgb as long as a line (x0..x1, nine in ten of it) lies over or under it, within 62
+    px: a box's other edge; 63 none"""
+    h = a.shape[0]
+    for d in range(2, 63):
+        for yy in (y - d, yb + d):
+            if 0 <= yy < h and near_row(a[yy, x0:x1 + 1], rgb).mean() >= 0.9:
+                return d
+    return 63
 
 
 def underline(a, y, x0, x1):
@@ -379,8 +406,8 @@ def separators(a, pal, keys=(), shadows=(), rail=False):
                 lines.append([x0, x1, y, rgb, []])
         for x0, x1, _, rgb, gaps in lines:
             name = ink_name(rgb, pal)
-            if x1 - x0 + 1 < 8 or name in BRASS or near(rgb, ground):
-                continue
+            if x1 - x0 + 1 < 8 or name in BRASS or near(rgb, ground) or (gaps and name not in SEP_INKS):
+                continue                     # (broken in an ink no separator has: a pattern, a graph's grid, glyphs)
             def side(x, up, y=y, rgb=rgb):
                 return 0 <= x < w and (near_row(a[y - 4:y, x], rgb).all() if up else near_row(a[y + 1:y + 5, x], rgb).all()) \
                     if (y >= 4 if up else y + 5 <= h) else False
@@ -408,15 +435,15 @@ def separators(a, pal, keys=(), shadows=(), rail=False):
                 continue                     # (in a picture: a wallpaper thumbnail's sky, a colour a row, one a value from the ink)
             sides = [0 <= yy < h and (name in SEP_INKS or paper(a[yy, x0:x1 + 1], rgb)) for yy in (y - 1, yb + 1)]
             if not any(ok and deep(a, yy, y, x0, x1, yy - (y if yy < y else yb), name not in SEP_INKS)
+                       and (name in SEP_INKS or on_paper(a[yy, x0:x1 + 1], ground, pal))
                        for ok, yy in zip(sides, (y - 1, yb + 1), strict=True)):
                 continue                     # (a line is drawn on paper, on one side two rows deep — not a rod's or a
                                              # bevel's stack of inks; in another ink than a separator's, that paper one
                                              # colour and going on past both its ends on its row too — not a graph's
-                                             # column, a glyph's stroke; paper on its other side too unless it is a box's
-                                             # edge, whose inside may be a picture: a thumbnail's frame)
+                                             # column, a glyph's stroke)
             if yb + 1 < h and any(np.abs(srgb * al + a[yb + 1, x0] * (1 - al) - np.array(rgb)).max() <= 3 for srgb, al in shadows):
                 continue                     # (a floating panel's shadow row: dwl.colors' shadow over what is under it)
-            if underline(a, y, x0, x1):
+            if not rail and underline(a, y, x0, x1):
                 continue                     # (an underline: the typing lesson's typed words, a link's: the words' own)
             if thick > 1 and x1 + 3 < w and ink_name(a[y + thick // 2, x1 + 2], pal) in SEP_INKS \
                     and ink_name(a[y + thick // 2, x1 + 2], pal) != name:
@@ -430,12 +457,30 @@ def separators(a, pal, keys=(), shadows=(), rail=False):
                     if not stop and any(ink_name(a[yy, xx], pal) in BRASS
                                         for yy in range(max(y - 1, 0), min(y + 2, h)) for xx in range(max(x - 1, 0), min(x + 2, w))):
                         fitted = True
-            if not box and name not in SEP_INKS and not all(sides):
-                continue
+            if name not in SEP_INKS and not all(s_ and on_paper(a[yy, x0:x1 + 1], ground, pal)
+                                                for s_, yy in zip(sides, (y - 1, yb + 1), strict=True)):
+                continue                     # (in an ink no separator has: paper of the theme on both sides — not a rod's
+                                             # last band on the desk, a picture's edge)
             if fitted or (box and ({name} | set(pal.get(tuple(int(v) for v in rgb), ()))) & set(FRAME)):
                 continue
-            if box and (x1 - x0 + 1 if rail else max(span(a, x, y, yb, rgb) for x in (x0 - 1, x0, x1, x1 + 1))) <= 62:
-                continue                     # (a frame 62 px tall or less: a key's or a word's, cp5 and cp6)
+            rounded = not gaps and name in SEP_INKS and all(any(0 <= y + dy < h and 0 <= x + dx * k < w and near(tuple(int(v) for v in a[y + dy, x + dx * k]), rgb)
+                              for dy in (-1, 1) for k in range(2, 7)) for x, dx in ((x0, -1), (x1, 1)))
+            box = box or rounded             # (a rounded box's edge, unbroken: its ink steps off the row at both ends, a field's frame)
+            tall = max(span(a, x, y, yb, rgb) for x in (x0 - 1, x0, x1, x1 + 1))
+            if box and name == "faint":
+                continue                     # (a picture's frame: §7 A picture in a screen, its outermost pixel a `faint`
+                                             # hairline — Super+W's preview, Super+R's cover)
+            if box and not rounded and x1 - x0 > 8:
+                down = any(side_b(x, 0) for e in ends for x in e)
+                inner, outer = (yb + 2, y - 1) if down else (y - 2, yb + 1)
+                if 0 <= inner < h and 0 <= outer < h and np.abs(np.median(a[inner, x0 + 3:x1 - 2], axis=0)
+                                                                - np.median(a[outer, x0 + 3:x1 - 2], axis=0)).max() > 2 * GLASS:
+                    continue                 # (a picture's frame: what it holds is not the paper round it — the
+                                             # wallpaper preview's screen in `faint`, bin/kawa-wallpaper make_preview)
+            if box and (x1 - x0 + 1 <= 62 if rail else tall <= 62 and opposite(a, y, yb, x0, x1, rgb) <= 62) \
+                    or rounded and opposite(a, y, yb, x0, x1, rgb) <= 62:
+                continue                     # (a closed frame 62 px tall or less, its other edge there: a key's, a word's or a
+                                             # field's, cp5 and cp6 — not a box's top cut short by a title's ┐ ┌)
             out.append((y, x0, x1, hexname(rgb, pal), gaps, thick, box))
     return out
 
@@ -467,7 +512,7 @@ def dotted(a, pal):
     return out
 
 
-def judge_separator(a, line, pal, rail=False):
+def judge_separator(a, line, pal, rail=False, state=""):
     """(kind, findings) of one line (a rail's on the shot turned: a.transpose(1, 0, 2))"""
     y, x0, x1, ink, gaps, thick, box = line
 
@@ -485,7 +530,7 @@ def judge_separator(a, line, pal, rail=False):
             side = 0 < y < a.shape[0] - 1 and other in (name(x, y - 1), name(x, y + 1))   # (a frame's side it ends on)
             if other in SEP_INKS and other != ink and not side and {ink, other} != {"accent", "edge2"}:
                 f.append(f"one line in two inks: `{other}` at its {where}")   # (accent then edge2: a rule read so far, §7)
-        f += role(kind, ink, thick)
+        f += role(kind, ink, thick, state)
         if kind == "rule" and not rail:
             f += through(a, line, pal)
         return kind, f
@@ -507,9 +552,15 @@ def judge_separator(a, line, pal, rail=False):
     return "waku", f + role("waku", ink, thick)
 
 
-def role(kind, ink, thick):
-    """a line's ink and weight against its kind's (ROLE; §7: 1 px)"""
-    f = [] if ink in ROLE[kind] else [f"in `{ink}`: a {kind} is `{ROLE[kind][0]}`"]
+THIN = ("-fetch", "rule", "rule")   # (fetch's rule: "a thin rule 14 cells wide in the thin-rule colour", his approved
+                                   # bar-and-fetch.md item 2, S172 — v9-spec's thin rules (96, 40, 30) / (176, 120, 100),
+                                   # the windows' `rule`; §7 and components.md say so)
+
+
+def role(kind, ink, thick, state=""):
+    """a line's ink and weight against its kind's (ROLE, THIN; §7: 1 px)"""
+    ok = ink in ROLE[kind] or (state.endswith(THIN[0]) and (kind, ink) == THIN[1:])
+    f = [] if ok else [f"in `{ink}`: a {kind} is `{ROLE[kind][0]}`"]
     return f + ([f"{thick} px thick (spec 1)"] if thick > 1 else [])
 
 
@@ -554,8 +605,9 @@ def run_separators(sheets, out):
             sh = shadow_inks(theme)
             flat = separators(a, pal, keys, sh)
             rails = separators(t, pal, [(y0, x0, y1, x1) for x0, y0, x1, y1 in keys], sh, rail=True)
-            judged = [(ln, *judge_separator(a, ln, pal), False) for ln in flat]
-            judged += [(ln, *judge_separator(t, ln, pal, rail=True), True) for ln in rails]
+            st = f"{p.parent.name}/{p.stem}"
+            judged = [(ln, *judge_separator(a, ln, pal, state=st), False) for ln in flat]
+            judged += [(ln, *judge_separator(t, ln, pal, rail=True, state=st), True) for ln in rails]
             judged += [(ln, "dotted", [f"broken at x {ln[4][0][0]}" + (f" and {len(ln[4]) - 1} more" if len(ln[4]) > 1 else "")]
                         if ln[4] else [], False) for ln in dotted(a, pal)]
             if judged:

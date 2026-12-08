@@ -213,7 +213,7 @@ lacks "$t" $'\t300\t281\t' "a window's frame (dwl's border) taken for a box"
 lacks "$t" $'\t340\t300\t' "a window's frame side taken for a rail"
 lacks "$(grep -E $'\t1(4[1-9]|5[0-9])\t' <<<"$t")" $'text_on_select' "a 3 px frame's inner rows listed again"
 
-case_ "separators, what is not one when every ink is looked at: a rod's stack of inks, a floating panel's shadow row, the typing lesson's underline under its words, a key's frame drawn 2 px (62 px tall or less), the chess board's frame in hair, a meter's lit part going on in its dashed track, a graph's columns; a picture's frame keeps its edges though its inside is no paper"
+case_ "separators, what is not one when every ink is looked at: a rod's stack of inks, a floating panel's shadow row, the typing lesson's underline under its words, a key's frame drawn 2 px (62 px tall or less), the chess board's frame in hair, a meter's lit part going on in its dashed track, a graph's columns, a picture's frame (design-system §7: a picture in a screen, its outermost pixel a faint hairline), a rounded field's frame 31 px tall (Firefox's url field)"
 python3 -B - "$d" "$REPO" <<'TS_PY'
 import pathlib, re, sys
 from PIL import Image, ImageDraw
@@ -243,10 +243,19 @@ for x in range(20, 300, 6):                                    # a graph: its da
     g.line((x, 300, x + 3, 300), fill=rgb("key"))
 for x in range(20, 300, 10):
     g.line((x, 300, x, 308), fill=rgb("key"))
-g.rectangle((20, 400, 300, 560), outline=rgb("faint"))         # a picture's frame (fzf's preview), the picture in it
+g.rectangle((20, 400, 300, 560), outline=rgb("faint"))         # a picture's frame (Super+W's preview), the picture in it
 for y in range(401, 560):
     for x in range(21, 300):
         im.putpixel((x, y), (40 + (x * 7 + y * 13) % 120, 30 + (x * 3 + y * 5) % 100, 20 + (x + y * 11) % 90))
+for y0, n, col in ((570, 4, (0x7f, 0x26, 0x22)), (574, 2, (0x74, 0x29, 0x24)), (576, 2, (0x4a, 0x17, 0x13))):
+    g.rectangle((20, y0, 600, y0 + n - 1), fill=col)            # the lock's rod unrolling: bands of 2 and 4 rows
+g.rectangle((420, 440, 800, 470), fill=rgb("surface"))         # a rounded field (Firefox's url field): edge, its corners
+g.line((426, 440, 794, 440), fill=rgb("edge")); g.line((426, 471, 794, 471), fill=rgb("edge"))   # stepping in 9 px, as
+for x, dx in ((426, -1), (794, 1)):                                                                 # Firefox 160 draws it
+    for k, yy in ((5, 1), (7, 2), (8, 3), (9, 4)):
+        for y0, sy in ((440, 1), (471, -1)):
+            im.putpixel((x + dx * k, y0 + sy * yy), rgb("edge"))
+g.line((417, 445, 417, 466), fill=rgb("edge")); g.line((803, 445, 803, 466), fill=rgb("edge"))
 (d / "sep4/dark/menus").mkdir(parents=True)
 im.save(d / "sep4/dark/menus/things.png")
 TS_PY
@@ -254,14 +263,53 @@ out=$(python3 -B "$tool" "$d/sep4" separator --out "$d/sep4out"); r=$?
 t=$(cat "$d/sep4out/separator.tsv")
 for y in 20 21 22 23 24; do lacks "$t" $'\t20\t'"$y"$'\t' "a rod's row $y taken for a separator"; done
 lacks "$t" $'\t344\t' "a panel's shadow row taken for a separator"
+lacks "$(grep -E $'\t57[0-9]\t' <<<"$t")" $'\trule\t' "a band of the lock's rod taken for a rule"
 lacks "$t" $'\t118\t' "the typing lesson's underline taken for a separator"
 lacks "$t" $'\t20\t160\t' "a key's frame taken for a box"
 lacks "$t" $'\t80\t160\t' "a key's frame taken for a box"
 lacks "$t" $'\thair\t' "the chess board's frame taken for a box"
 lacks "$t" $'\tasagi\t' "a meter's lit part taken for a rule"
 lacks "$t" $'\tkey\trail\t' "a graph's column taken for a rail"
-has "$t" $'dark\tmenus/things\t20\t400\t281\tfaint\tbox\tin `faint`: a box is `edge2`' "a picture's frame"
-has "$t" $'dark\tmenus/things\t20\t400\t161\tfaint\trail\tin `faint`: a rail is `edge2`' "a picture's frame's side"
+lacks "$t" $'\tfaint\t' "a picture's frame taken for a box"
+lacks "$t" $'\t426\t440\t' "a rounded field's top taken for a rule"
+lacks "$t" $'\t426\t471\t' "a rounded field's foot taken for a rule"
+
+case_ "separators, cp4's third review: btop's vertical divider beside its words (not an underline turned), a box's top edge that holds a title between its brackets (no closed frame of 62 px), Firefox's tab strip line from frame to frame in an ink of its own (judged), a line 4 rows thick (a fill), a 30 px line off nothing (too short), a 50 px line in text ink with words over and under it (no paper: a glyph's stroke)"
+python3 -B - "$d" "$REPO" <<'TS_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+th = repo / "configs/home/.config/fedokawaii/themes/dark"
+c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (th / "panel.conf").read_text(), re.M))
+rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+im = Image.new("RGB", (900, 600), rgb("ground")); g = ImageDraw.Draw(im)
+g.rectangle((20, 20, 400, 300), outline=rgb("edge2"))          # a btop box, a divider down it with words to its left
+g.line((200, 21, 200, 299), fill=rgb("edge2"))
+for y0 in range(30, 290, 20):
+    for x0 in range(150, 196, 8):
+        g.line((x0, y0, x0 + 5, y0 + 12), fill=rgb("text")); g.line((x0, y0, x0, y0 + 12), fill=rgb("text"))
+g.line((440, 40, 480, 40), fill=rgb("edge2")); g.line((480, 40, 480, 50), fill=rgb("edge2"))   # ─┐ title ┌─: a titled top
+g.line((560, 40, 560, 50), fill=rgb("edge2")); g.line((560, 40, 860, 40), fill=rgb("edge2"))
+g.line((860, 40, 860, 200), fill=rgb("edge2")); g.line((440, 40, 440, 200), fill=rgb("edge2")); g.line((440, 200, 860, 200), fill=rgb("edge2"))
+g.rectangle((0, 330, 899, 400), fill=rgb("surface"))           # Firefox: its frame's sides, the tab strip line between
+g.line((0, 330, 0, 400), fill=(0x60, 0x28, 0x1e)); g.line((899, 330, 899, 400), fill=(0x60, 0x28, 0x1e))
+g.line((1, 360, 898, 360), fill=(0x37, 0x32, 0x2a))
+g.rectangle((20, 440, 300, 443), fill=rgb("edge2"))            # 4 rows: a fill
+g.line((340, 440, 369, 440), fill=rgb("edge2"))                # 30 px, off nothing
+for x0 in range(400, 470, 8):                                  # a glyph's stroke in text ink, words over and under it
+    g.line((x0, 470, x0 + 5, 482), fill=rgb("text")); g.line((x0, 500, x0 + 5, 512), fill=rgb("text"))
+g.line((400, 490, 449, 490), fill=rgb("text"))
+(d / "sep5/dark/apps").mkdir(parents=True)
+im.save(d / "sep5/dark/apps/btop.png")
+TS_PY
+out=$(python3 -B "$tool" "$d/sep5" separator --out "$d/sep5out"); r=$?
+t=$(cat "$d/sep5out/separator.tsv")
+has "$t" $'dark\tapps/btop\t200\t20\t281\tedge2\trail\tok' "btop's divider beside its words"
+has "$t" $'dark\tapps/btop\t560\t40\t301\tedge2\t' "a titled box's top edge"
+has "$t" $'dark\tapps/btop\t1\t360\t898\t#37322a\trule\tin `#37322a`: a rule is `edge2`' "Firefox's tab strip line, frame to frame"
+lacks "$t" $'\t20\t440\t' "4 rows taken for a line"
+lacks "$t" $'\t340\t440\t' "a 30 px line off nothing taken for one"
+lacks "$t" $'\t400\t490\t' "a glyph's stroke among words taken for a rule"
 
 case_ "gold corners (cp1): a floating frame's four kanagu, each read in its own mirror, one a pixel off its art; a frame's four stairs at 2,2 (S221), one misshapen, one a pixel too far in; a yellow fill is no stair"
 python3 -B - "$d" "$REPO" <<'TC_PY'

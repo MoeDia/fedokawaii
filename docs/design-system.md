@@ -454,7 +454,9 @@ The same grammar in characters (Sumi Term, 10 × 20 cells); columns counted from
 content, inside its margin of one cell:
 - **Heading**: its icon (Sumi Icons Term, two cells) at column 0 in `muted`, its name from
   column 3 in `strong`, a space, then `─` in `edge2` to the content's last column. A blank line
-  under it; two blank lines above it (none at the top of a pane). No dashed rule anywhere.
+  under it; two blank lines above it (none at the top of a pane). No dashed rule anywhere. A TUI's boxes and
+  dividers are `edge2` too, 1 px (btop's, cp4). The one text-screen rule in another ink: fetch's, 14 cells in the
+  thin rules' `rule` as his approved picture draws it (bar-and-fetch.md item 2, S172; F33).
 - **Row**: its icon at column 1, its name from column 4 in `text`; a value right-aligned a column in from the
   content's last (the cursor's band reaches a column past it: two columns from the band's end, as the icon from its
   start), `muted`.
