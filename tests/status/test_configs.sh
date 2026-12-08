@@ -1,36 +1,16 @@
 #!/usr/bin/env bash
-# tests/status/test_configs.sh — the two configs behind the bar's sound: cava.conf must give
-# kawa-nowplaying exactly the frames it parses (16 bands of 0–6, ';' apart, one frame a line),
-# the old "Share" output gone (kawa-sharesound's nodes only while a share runs), its file retired;
+# tests/status/test_configs.sh — the configs behind the bar's sound: the music meter gone (S225.18:
+# no cava, its cava.conf not shipped, theme.sh retiring the one an earlier install left), the old
+# "Share" output gone (kawa-sharesound's nodes only while a share runs), its file retired;
 # then PipeWire's 50-quality.conf (rates, period, resampler) and WirePlumber's
 # 50-bluetooth-quality.conf (the headphones' codecs); and the clean mic, gone: its file not
 # shipped, theme.sh retiring the one an earlier install left.
 . "$(dirname "$0")/lib.sh"
 box
-CAVA=$REPO/configs/home/.config/fedokawaii/cava.conf
-ini() {   # ini SECTION KEY — a value of cava.conf (';' comments, as cava's iniparser reads it)
-  python3 -I - "$CAVA" "$1" "$2" <<'EOF'
-import configparser, sys
-c = configparser.ConfigParser(comment_prefixes=(";", "#"), inline_comment_prefixes=(";",), strict=True)
-c.read(sys.argv[1])
-print(c.get(sys.argv[2], sys.argv[3], fallback="(none)"))
-EOF
-}
 
-case_ "cava.conf parses, every section once"
-python3 -I -c 'import configparser,sys; c=configparser.ConfigParser(comment_prefixes=(";","#"),strict=True); c.read(sys.argv[1]); print(" ".join(c.sections()))' "$CAVA" >"$TMP/sections" 2>&1
-eq "$(cat "$TMP/sections")" "general input output smoothing"
-case_ "cava.conf: the frames kawa-nowplaying reads — 16 bands, 0–9 each, ';' apart, a newline after each"
-eq "$(ini general bars)" 16
-eq "$(ini output method)" raw; eq "$(ini output raw_target)" /dev/stdout; eq "$(ini output data_format)" ascii
-eq "$(ini output ascii_max_range)" 9 "ten heights, a pixel each, the capitals' 10 at most: eq-0 … eq-9"
-eq "$(ini general sleep_timer)" 0 "never asleep: its sleep looks for sound once a second (kawa-nowplaying ends it instead)"
-eq "$(ini output bar_delimiter)" 59 "';' is 59"; eq "$(ini output frame_delimiter)" 10 "a newline"
-eq "$(ini output channels)" stereo "8 bands a side, mirrored"
-has "$(grep -nF '${#bands[@]} == 16' "$REPO/bin/kawa-nowplaying")" "16" "kawa-nowplaying still expects 16 bands"
-case_ "cava.conf: PulseAudio input (PipeWire answers it); kawa-nowplaying, not cava, quiets it when nothing plays (its GRACE)"
-has "$(cat "$REPO/bin/kawa-nowplaying")" "GRACE=" "kawa-nowplaying ends cava after a while with nothing playing"
-eq "$(ini input method)" pulse
+case_ "the music meter is gone: cava.conf not shipped, theme.sh retiring the one an earlier install left"
+[[ ! -e $REPO/configs/home/.config/fedokawaii/cava.conf ]] && _ok || _no "cava.conf still shipped"
+has "$(cat "$REPO/theme.sh")" "retire .config/fedokawaii/cava.conf"
 
 case_ "no loopback running all the time for a share: 60-share.conf not shipped, theme.sh retiring the one an earlier install left; the portal starts kawa-sharesound"
 [[ ! -e $REPO/configs/home/.config/pipewire/pipewire.conf.d/60-share.conf ]] && _ok || _no "60-share.conf still shipped"

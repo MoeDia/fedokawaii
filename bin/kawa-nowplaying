@@ -1,45 +1,23 @@
 #!/usr/bin/env bash
-# kawa-nowplaying — what is playing (Spotify's web player, mpv, a video in Firefox…), on the bar:
+# kawa-nowplaying — what is playing (Spotify's web player, mpv, a video in Firefox), on the bar:
 #
-#   ▁▃▅▇▅▃▂▁  27∕10∕2026  水  09:14:08 PM  ▁▂▃▅▇▅▃▁      ┆ ▣ title │ artist ┆ …
+#   ┆ ▣ title - artist ┆
 #
-#   the wings   the sound's spectrum either side of the clock in the middle — the left
-#               channel on the left, the right on the right, 8 bands each, the lowest notes
-#               nearest the clock: columns 2 px wide, 4 apart, rising a pixel at a time on
-#               the capitals' rows (10 heights), inked by height from accent_lo to accent —
-#               our red, rising (colors.sh: C_WING). Drawn with the eq-* pixel icons, in two
-#               modules of their own (kawa-nowplaying --wing left|right)
-#   the label   the first tile on the right: what plays — a television with its antenna for
-#               a video (its picture moving, 4 frames, 6 a second while it sounds), the
-#               cassette for sound (its reels turning, 5 a second) —, the title, a red rule,
-#               the artist or the channel, quieter (design-system §8, §13)
-#   paused      the same picture, still; the title muted; no wings. No player → hidden
+#   the label   the first tile on the right: what plays — a television with its antenna for a
+#               video, the cassette for sound —, the title, a dash, the artist or the channel,
+#               quieter (design-system §8, §13). The picture is one drawing, still: it never
+#               steps, and there is no meter (the bar has no wings, no cava runs)
+#   paused      the same picture; the title muted. No player → hidden
 # A video or sound: mpv says by its file's name; a browser (Firefox: Chromium's MPRIS gives no
 # address, its picture a PNG of its own) by the picture's shape — a video's frame is wide, a
 # record's sleeve square; no picture at all: sound.
 #
-# The wings are written by this one script (one cava for both): each wing module reads a
-# fifo of its own ($XDG_RUNTIME_DIR/kawa-nowplaying/wing-left|right, made by the wing), and
-# this script writes a frame into each while its wing is running (its pid file says so —
-# asked once a second, no process started), never into one nobody reads.
+# One event stream, nothing polled: playerctl --follow (track and play state). A line goes to
+# the bar only when the label changes, so a song playing costs the bar nothing at all.
 #
 # Several players at once (music in Spotify, a paused video in a Firefox tab): the one
 # playing is shown — the last to start, if more than one is — else the last one paused.
 #
-# Two event streams merged into one pipe, nothing polled: playerctl --follow (track and
-# play state) and cava (60 meter frames a second, about 2–3 % of a core for waybar to draw
-# them while music plays). cava is ready before you press play: started as soon as a player
-# shows (cava needs half a second to start — its FFT plans are measured), kept through a
-# pause, ended once nothing has played for GRACE seconds (no audio capture, no wake-ups after
-# that). So the meter rises with the music's first frame: measured on the desktop, a click
-# to a lit wing in the time the music takes to sound. An unchanged frame is never drawn
-# again (a pause sends zeros at 60 a second: nothing reaches waybar). cava runs in a loop of
-# its own: should it end (PipeWire restarted), it is back half a second later. cava listens to the default output — what you hear,
-# whatever plays it — and is started again on the output that becomes the default (headphones
-# plugged in, a Bluetooth headset), as PipeWire's own default (pw-metadata) says. Without cava
-# the cassette and title still show, with no meter. Pure bash per frame: no forks.
-#
-# kawa-nowplaying --wing left|right — a wing's module: its fifo's frames, as they come.
 # kawa-nowplaying play-pause|next|previous — the media keys and the bar's clicks: they go to
 # the player the bar shows. (playerctl on its own picks the player that started first: with
 # music playing, Play/Pause would start the paused video on top of it.)
@@ -47,7 +25,6 @@
 # not (no player, playerctl missing) · 2 misuse.
 set -u
 US=$'\x1f'                                       # between the fields of a player's line
-WDIR=${XDG_RUNTIME_DIR:-/run/user/$UID}/kawa-nowplaying   # the wings' fifos, the last click
 SHOWN="${XDG_RUNTIME_DIR:-/run/user/$UID}/kawa-nowplaying.player"   # the player shown, for the keys
 case ${1:-} in
   play-pause|next|previous)
@@ -61,26 +38,8 @@ case ${1:-} in
       [[ -n $play ]] || play=$i
     done < <(timeout 2 playerctl --all-players metadata --format "{{playerInstance}}$US{{status}}" 2>/dev/null)
     p=${play:-$p}
-    # (play-pause on a paused player — a press meant to play: the bar told, so its meter can
-    # rise with the music's first sound instead of waiting for the player to say it plays,
-    # tens of milliseconds later. A press that pauses is not told: the fading sound after it
-    # must not read as playing)
-    [[ $1 == play-pause && -z $play ]] && { mkdir -p -- "$WDIR" && printf '%s\n' "${EPOCHREALTIME/./}" >"$WDIR/click"; } 2>/dev/null
     [[ -n $p ]] && timeout 2 playerctl --player="$p" "$1" 2>/dev/null && exit 0
     exec playerctl "$1" ;;                       # (the bar not running, or its player gone)
-  --wing)
-    [[ ${2:-} == @(left|right) ]] || { echo "usage: kawa-nowplaying --wing left|right" >&2; exit 2; }
-    dir=$WDIR
-    mkdir -p -- "$dir" && chmod 700 -- "$dir" || exit 1
-    fifo=$dir/wing-$2
-    [[ -p $fifo ]] || { rm -f -- "$fifo"; mkfifo -m 600 -- "$fifo" || exit 1; }
-    exec {fd}<>"$fifo"                           # (read and write: never an end of file)
-    printf '%s\n' "$$" >"$fifo.pid"
-    trap 'rm -f -- "$fifo.pid"' EXIT
-    trap 'exit 0' TERM HUP INT
-    printf '{"text":""}\n'
-    while IFS= read -r -u "$fd" l; do printf '%s\n' "$l" 2>/dev/null || exit 0; done
-    exit 0 ;;
   "") ;;
   -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
   *) echo "usage: kawa-nowplaying [play-pause|next|previous] (kawa-nowplaying --help)" >&2; exit 2 ;;
@@ -90,22 +49,6 @@ LC_ALL=C.UTF-8                                   # count characters, not bytes
 . "$HOME/.config/fedokawaii/icons.sh"
 . "$HOME/.config/fedokawaii/width.sh"   # air: the last letter's own air, for the tile's pad
 __air=''                                  # (air's answer)
-THEME=""
-colours() {   # the C_* colours of the theme in use, read again after a switch (bash alone: is
-  # current the light theme's folder?) — the meter keeps its colours inside its own text
-  local t=dark
-  [[ $HOME/.config/fedokawaii/current -ef $HOME/.config/fedokawaii/themes/light ]] && t=light
-  [[ $t == "$THEME" ]] && return 0
-  # shellcheck source=/dev/null
-  . "$HOME/.config/fedokawaii/current/colors.sh"
-  THEME=$t
-  # the meter's inks by height: our red rising — accent_lo at the floor (1 px) to accent at the
-  # capitals' height (10 px), one ink a height (colors.sh's C_WING)
-  read -r -a TIER <<<"$C_WING"
-  EQ=("$ICON_EQ_0" "$ICON_EQ_1" "$ICON_EQ_2" "$ICON_EQ_3" "$ICON_EQ_4" "$ICON_EQ_5" "$ICON_EQ_6"
-      "$ICON_EQ_7" "$ICON_EQ_8" "$ICON_EQ_9")
-}
-colours
 MAX=40                                           # longest "title  artist" (each cut at a word)
 MAXA=16                                          # longest artist: a long one (several names
                                                  # in a row) would leave no room for the title
@@ -116,15 +59,6 @@ esc() {   # esc VAR TEXT — JSON + pango escaping into VAR
   s=${s//\\/\\\\}; s=${s//\"/\\\"}
   s=${s//&/"&amp;"}; s=${s//</"&lt;"}; s=${s//>/"&gt;"}
   printf -v "$1" '%s' "$s"
-}
-
-meter() {   # meter VAR LEVEL… — one eq glyph per band's level (0–9), each in its height's ink
-  local v=$1 o="" d; shift
-  for d; do
-    # shellcheck disable=SC2089  # pango markup going into JSON: single quotes on purpose
-    o+="<span color='#${TIER[d]}'>${EQ[d]}</span>"
-  done
-  printf -v "$v" '%s' "$o"
 }
 
 # Where a line may be cut: at a space; on either side of a letter of a script written without
@@ -169,15 +103,15 @@ words() {   # words TEXT N — TEXT in at most N letters, cut where a line may b
   a=${a%"${a##*[! —-]}"}
   printf '%s' "$a"
 }
-status="" artist="" title="" last="" bands=() pic=0 frames=0 lastframe="" kind=sound step=12
+status="" artist="" title="" last="" kind=sound
 # kind PLAYER URL ART — what plays is a video, or sound (see the header): sets kind; the
 # picture's size read from its PNG header (once a track: a change of track, not a frame)
 kind_of() {
   local u=${2,,} f w h
-  kind=sound step=12                             # (step: cava frames a picture lasts — 60 a second)
+  kind=sound
   case $1 in
     mpv*) [[ -n $u ]] || return 0
-          case $u in *.mp3|*.flac|*.ogg|*.oga|*.opus|*.m4a|*.wav|*.aac|*.wma|*.ape|*.alac|*.aiff|*.mka) ;; *) kind=video step=10 ;; esac
+          case $u in *.mp3|*.flac|*.ogg|*.oga|*.opus|*.m4a|*.wav|*.aac|*.wma|*.ape|*.alac|*.aiff|*.mka) ;; *) kind=video ;; esac
           return 0 ;;
   esac
   f=${3#file://}
@@ -185,34 +119,11 @@ kind_of() {
   # (a PNG only — its signature and its IHDR chunk first, then the size: another picture's
   # bytes there mean nothing; Chromium writes PNG)
   read -r w h < <(od -An -tu1 -N24 -- "$f" 2>/dev/null | tr '\n' ' ' | awk '$1 == 137 && $2 == 80 && $3 == 78 && $4 == 71 && $13 == 73 && $14 == 72 && $15 == 68 && $16 == 82 { print $17*16777216+$18*65536+$19*256+$20, $21*16777216+$22*65536+$23*256+$24 }')
-  [[ $w =~ ^[0-9]+$ && $h =~ ^[0-9]+$ ]] && ((h > 0 && w * 4 > h * 5)) && kind=video step=10
+  [[ $w =~ ^[0-9]+$ && $h =~ ^[0-9]+$ ]] && ((h > 0 && w * 4 > h * 5)) && kind=video
   return 0
 }
-GRACE=${KAWA_NOWPLAYING_GRACE:-300}             # seconds cava is kept with nothing playing
-# the wings: their fifos, open while their module runs (WFD: side → fd; WPID: side → its pid)
-declare -A WFD=() WPID=() WLAST=()
-wsec=0
-wings_check() {   # wings_check — each wing: open its fifo if its module runs, close it if not
-  local side p fd
-  for side in left right; do
-    p=""; { read -r p <"$WDIR/wing-$side.pid"; } 2>/dev/null
-    if [[ $p =~ ^[0-9]+$ ]] && kill -0 "$p" 2>/dev/null && [[ -p $WDIR/wing-$side ]]; then
-      [[ -n ${WFD[$side]:-} && ${WPID[$side]:-} == "$p" ]] && continue
-      [[ -n ${WFD[$side]:-} ]] && { fd=${WFD[$side]}; exec {fd}>&-; }
-      exec {fd}<>"$WDIR/wing-$side" && WFD[$side]=$fd WPID[$side]=$p WLAST[$side]=""
-    elif [[ -n ${WFD[$side]:-} ]]; then
-      fd=${WFD[$side]}; exec {fd}>&-; unset "WFD[$side]" "WPID[$side]" "WLAST[$side]"
-    fi
-  done
-}
-wing() {   # wing SIDE JSON — a frame to a wing, if it runs and it is new
-  [[ -n ${WFD[$1]:-} && $2 != "${WLAST[$1]:-}" ]] || return 0
-  { printf '%s\n' "$2" >&"${WFD[$1]}"; } 2>/dev/null && WLAST[$1]=$2
-}
 show() {
-  local out t n body ml mr tape a=$artist wl='{"text":""}' wr='{"text":""}'
-
-  colours
+  local out t n body tape a=$artist
   if [[ -z $title || ( $status != Playing && $status != Paused ) ]]; then
     out='{"text":""}'
   else
@@ -232,160 +143,63 @@ show() {
     # grow the bar a row or two (GTK 3 measured: 14 px 28-29 rows, 12 px 27-28, 9 px and under 26 always))
     # shellcheck disable=SC2089  # pango markup going into JSON: single quotes on purpose
     body="<span line_height='8192'>$body</span>"
-    # (ICON_BAR_*: the icon's ink, then exactly 8 px to the words) — its frame while it
-    # plays, the first one still while paused
-    if [[ $kind == video ]]; then v=ICON_BAR_TV_$((pic % 4)); else v=ICON_BAR_CASSETTE_A; ((pic % 2)) && v=ICON_BAR_CASSETTE_B; fi
-    [[ $status == Paused ]] && { [[ $kind == video ]] && v=ICON_BAR_TV_0 || v=ICON_BAR_CASSETTE_A; }
-    tape=${!v}
+    # (ICON_BAR_*: the icon's ink, then exactly 8 px to the words) — one picture, still, whether
+    # it plays or is paused
+    if [[ $kind == video ]]; then tape=$ICON_BAR_TV_0; else tape=$ICON_BAR_CASSETTE_A; fi
     if [[ $status == Paused ]]; then
       out="{\"text\":\"$tape$body\",\"class\":[\"paused\",\"$__air\"]}"
     else
       out="{\"text\":\"$tape$body\",\"class\":[\"playing\",\"$__air\"]}"
-      if ((${#bands[@]} == 16)); then
-        meter ml "${bands[@]:0:8}"; meter mr "${bands[@]:8:8}"
-        wl="{\"text\":\"$ml\",\"class\":\"playing\"}" wr="{\"text\":\"$mr\",\"class\":\"playing\"}"
-      fi
     fi
   fi
-  wing left "$wl"; wing right "$wr"
   [[ $out == "$last" ]] && return
   # the bar is gone (waybar ignores SIGPIPE, and so does its child: a write just fails) —
-  # end here, cava and playerctl with it, rather than meter music for nobody
+  # end here, playerctl with it, rather than follow music for nobody
   printf '%s\n' "$out" 2>/dev/null || exit 0
   last=$out
 }
 
-last='{"text":""}'; printf '%s\n' "$last"         # at once: hidden until a player shows
-# One pipe for both streams, told apart by shape: a player line holds \x1f separators (not
-# tabs: read would collapse repeats and lose an empty artist), an empty line means no
-# player, a cava frame is 16 bands of 0–12 ("0;3;12;…;"). When the player watcher stops,
-# END makes this script exit, and waybar starts it again.
-# cava runs while a player is there and has played (or shown) within GRACE seconds: no audio
-# capture stream (and no wake-ups) otherwise, so the sound card can rest.
+# pick LINE — what to show after LINE, one player's change: itself if it plays; else a player
+# still playing (a video paused in a tab must not hide the music); else itself if paused, or
+# else another paused one. (One playerctl per change of a player.)
 FMT="{{playerInstance}}$US{{status}}$US{{artist}}$US{{title}}$US{{xesam:url}}$US{{mpris:artUrl}}"
-exec {in}< <(
-  exec 2>/dev/null
-  cv=""
-  # (the meter held still while its cava and watch go, then itself: never one left behind)
-  stop() { [[ -n $cv ]] && { kill -STOP "$cv"; pkill -P "$cv"; kill "$cv"; kill -CONT "$cv"; } 2>/dev/null; cv=""; }
-  # meter — cava on the default output, started again whenever another output becomes the
-  # default (cava finds the default once, as it starts). PipeWire's "default" metadata says
-  # which: its first line for default.audio.sink is the one cava found, a different one later
-  # is a change. Should that watch end (PipeWire restarted), cava runs on and it begins again.
-  meter() {
-    local c="" w="" l now="" fd
-    trap '[[ -n $c ]] && { pkill -P "$c"; kill "$c"; }; [[ -n $w ]] && kill "$w"; exit 0' TERM
-    # (cava in a loop: one that ends — PipeWire restarted, an output gone — starts again)
-    ( trap 'pkill -P $BASHPID; exit 0' TERM
-      while :; do cava -p "$HOME/.config/fedokawaii/cava.conf" & wait "$!"; sleep 0.5; done ) & c=$!
-    while :; do
-      exec {fd}< <(exec pw-metadata -n default -m 2>/dev/null); w=$!
-      while IFS= read -r -u "$fd" l; do
-        [[ $l == *"key:'default.audio.sink'"* ]] || continue
-        if [[ -z $now ]]; then now=$l
-        elif [[ $l != "$now" ]]; then
-          now=$l; pkill -P "$c"                      # (cava: its loop starts it on the new output)
-        fi
-      done
-      exec {fd}<&-; w=""
-      sleep 1 & wait "$!"                        # (the watch ended: again in a second)
-    done
-  }
-  # pick LINE — what to show after LINE, one player's change: itself if it plays; else a
-  # player still playing (a video paused in a tab must not hide the music); else itself if
-  # paused, or else another paused one. (One playerctl per change of a player, not per frame.)
-  pick() {
-    local l s paused=""
-    IFS=$US read -r _ s _ <<<"$1"
-    [[ $s == Playing ]] && { printf '%s\n' "$1"; return; }
-    [[ $s == Paused ]] && paused=$1
-    while IFS= read -r l; do
-      IFS=$US read -r _ s _ <<<"$l"
-      [[ $s == Playing ]] && { printf '%s\n' "$l"; return; }
-      [[ -z $paused && $s == Paused ]] && paused=$l
-    done < <(timeout 2 playerctl --all-players metadata --format "$FMT")
-    printf '%s\n' "${paused:-$1}"
-  }
-  # (kept after the last play or pause until this time: GRACE seconds; none while playing)
-  keep=0 s=""
-  while :; do
-    if [[ -n $cv && $s != Playing ]]; then
-      t=$((keep - SECONDS)); ((t > 0)) || { stop; continue; }
-      IFS= read -r -t "$t" m; r=$?
-      ((r > 128)) && continue                    # (the time ran out: stopped above)
-      ((r)) && break
-    else IFS= read -r m || break; fi
-    [[ -z $m || $m == *"$US"*"$US"*"$US"* ]] || continue   # (the rest of a title holding a line break)
-    m=$(pick "$m")
-    printf '%s\n' "$m"
-    IFS=$US read -r _ s _ <<<"$m"
-    if [[ $s == Playing || $s == Paused ]]; then
-      # ready before play is pressed, and kept through a pause; started again should it have
-      # ended by itself
-      { [[ -z $cv ]] || ! kill -0 "$cv" 2>/dev/null; } && command -v cava >/dev/null \
-        && { meter & cv=$!; }
-      keep=$((SECONDS + GRACE))
-    else stop; fi
-  done < <(playerctl --follow metadata --format "$FMT")
-  stop                                           # (cava would never notice on its own
-  echo END                                       #  that nobody reads it)
-)
-feeder=$!
-# and if this script goes first, take every reader along — the feeder and its meter held still
-# meanwhile: one that started cava for a song (or for a new output) just then would leave it
-# metering for nobody, for good
-# shellcheck disable=SC2090  # (follows from the SC2089 note above: a false alarm)
-trap 'kill -STOP "$feeder" 2>/dev/null
-      for c in $(pgrep -P "$feeder" 2>/dev/null); do kill -STOP "$c"; pkill -P "$c"; done 2>/dev/null
-      pkill -P "$feeder" 2>/dev/null; pkill -CONT -P "$feeder" 2>/dev/null
-      kill -TERM "$feeder" 2>/dev/null; kill -CONT "$feeder" 2>/dev/null' EXIT
+pick() {
+  local l s paused=""
+  IFS=$US read -r _ s _ <<<"$1"
+  [[ $s == Playing ]] && { printf '%s\n' "$1"; return; }
+  [[ $s == Paused ]] && paused=$1
+  while IFS= read -r l; do
+    IFS=$US read -r _ s _ <<<"$l"
+    [[ $s == Playing ]] && { printf '%s\n' "$l"; return; }
+    [[ -z $paused && $s == Paused ]] && paused=$l
+  done < <(timeout 2 playerctl --all-players metadata --format "$FMT")
+  printf '%s\n' "${paused:-$1}"
+}
+
+last='{"text":""}'; printf '%s\n' "$last"         # at once: hidden until a player shows
+# A player line holds \x1f separators (not tabs: read would collapse repeats and lose an empty
+# artist), an empty line means no player. When the player watcher stops, the loop ends and so
+# does this script: waybar starts it again.
+exec {in}< <(exec playerctl --follow metadata --format "$FMT" 2>/dev/null)
+follower=$!
+# and if this script goes first, take the watcher along
+# shellcheck disable=SC2090  # (follows from the SC2089 note in show: a false alarm)
+trap 'kill "$follower" 2>/dev/null' EXIT
 trap 'exit 0' TERM HUP INT                     # (bash skips the EXIT trap on a bare signal)
 
-player="" ahead=0                                # ahead: playing on a click's word, not yet the player's
-CLICK_US=1500000                                 # (a click that long ago no longer counts)
-paused_at=0                                      # when the player last said it paused (µs)
-clicked() {   # clicked — the bar's play pressed within CLICK_US, and since the player paused
-  local t=""; { read -r t <"$WDIR/click"; } 2>/dev/null
-  [[ $t =~ ^[0-9]+$ ]] && (( t > paused_at && ${EPOCHREALTIME/./} - t < CLICK_US ))
-}
-while :; do
-  if ((ahead)); then                             # (looked at again a few times a second, sound or not)
-    IFS= read -r -t 0.25 -u "$in" line; r=$?
-    ((r > 128)) && line=$'\x1e'                  # (no line: nothing to read, only the look below)
-    ((r && r <= 128)) && break
-  else IFS= read -r -u "$in" line || break; fi
-  # (a click's play the player never confirmed: back to what it said)
-  if ((ahead)) && ! clicked; then ahead=0 status=Paused bands=() lastframe=""; line=$'\x1e'; fi
-  case $line in
-    $'\x1e')    ;;
-    END)        exit 0 ;;
-    '')         status="" artist="" title="" bands=() lastframe="" ;;
-    *"$US"*)    IFS=$US read -r p status artist title url art <<<"$line"; ahead=0
-                # (a new track — its address or picture counts: an mpv song, then a video of the
-                # same name — is weighed again, its picture from its first frame)
-                [[ "$p$US$title$US$url$US$art" == "${track:-}" ]] || { track="$p$US$title$US$url$US$art"; kind_of "$p" "$url" "$art"; pic=0 frames=0; }
-                [[ $status == Playing ]] || paused_at=${EPOCHREALTIME/./}
-                [[ $p == "$player" ]] || { player=$p; printf '%s\n' "$p" >"$SHOWN"; }
-                [[ $status == Playing ]] || { bands=(); lastframe=""; } ;;
-    *)          if [[ $line == "$lastframe" ]]; then
-                  # the meter unchanged: nothing to draw — but for the picture, while it sounds
-                  [[ $status == Playing && $line == *[1-9]* ]] || continue
-                  ((++frames % step)) && continue
-                  pic=$((pic + 1))
-                else
-                  # sound right after a click on play, the player paused still: playing — the
-                  # player says so a moment later (or, within CLICK_US, it goes back)
-                  [[ $status == Paused && $line == *[1-9]* ]] && clicked && { status=Playing ahead=1; }
-                  [[ $status == Playing ]] || continue
-                  [[ $line =~ ^[0-9](\;[0-9]){15}\;?$ ]] || continue
-                  lastframe=$line
-                  IFS=';' read -r -a bands <<<"$line"
-                  # sound: the picture moves — the reels 5 a second, the television's 6 (cava: 60 frames)
-                  [[ $line == *[1-9]* ]] && { ((++frames % step)) || pic=$((pic + 1)); }
-                fi
-                ((EPOCHSECONDS == wsec)) || { wsec=$EPOCHSECONDS; wings_check; }   # (the wings: once a second)
-                ;;
-  esac
-  [[ $line == *"$US"* || -z $line ]] && wings_check
+player=""
+while IFS= read -r -u "$in" line; do
+  [[ -z $line || $line == *"$US"*"$US"*"$US"* ]] || continue   # (the rest of a title holding a line break)
+  line=$(pick "$line")
+  if [[ -z $line ]]; then
+    status="" artist="" title=""
+  else
+    IFS=$US read -r p status artist title url art <<<"$line"
+    # (a new track — its address or picture counts: an mpv song, then a video of the same name —
+    # is weighed again)
+    [[ "$p$US$title$US$url$US$art" == "${track:-}" ]] || { track="$p$US$title$US$url$US$art"; kind_of "$p" "$url" "$art"; }
+    [[ $p == "$player" ]] || { player=$p; printf '%s\n' "$p" >"$SHOWN"; }
+  fi
   show
 done
+exit 0

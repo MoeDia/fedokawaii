@@ -2,7 +2,7 @@
 # Spotify: its web player (open.spotify.com) in Firefox, the one browser, through
 # ~/.local/bin/kawa-browser (Firefox has no app window: it opens as a tab). Free or Premium,
 # signed in once. It plays through Firefox, so the bar's now-playing and its meter show it
-# (Firefox's media session over MPRIS, cava on the output) and the media keys work it.
+# (Firefox's media session over MPRIS) and the media keys work it.
 # Its icon: our pixel music (the launcher draws it: X-Fedokawaii-Icon).
 Type=Application
 Name=Spotify

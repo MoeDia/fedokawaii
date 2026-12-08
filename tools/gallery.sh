@@ -59,7 +59,7 @@ cat >"$out/play.sh" <<'PLAY'
 . "$HOME/.config/fedokawaii/icons.sh"
 for t in "the first line of a poem about ink" "rm -rf ~/tmp/old" "15% of 2400 = 360"; do printf '%s' "$t" | cliphist store; done
 mkdir -p "$HOME/repos/demo" && git -C "$HOME/repos/demo" init -q 2>/dev/null
-panel; warm; nap 1.5
+panel; nap 1.5
 PLAY
 for s in "${SURFACES[@]}"; do
   IFS='|' read -r name open close wait <<<"$s"

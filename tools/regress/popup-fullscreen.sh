@@ -11,7 +11,7 @@ out=$(mktemp -d /dev/shm/regress-popf.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 keys=(v u n x slash c w a r space)
 {
-  echo 'panel; warm; nap 1'
+  echo 'panel; nap 1'
   echo 'foot sh -c "echo a fullscreen window; exec sleep 300" & nap 1.2'
   echo 'chord logo f; nap 1; at 300 700; nap 0.3; shot base'
   # (the notes' Esc only leaves typing: their own key puts the page away)

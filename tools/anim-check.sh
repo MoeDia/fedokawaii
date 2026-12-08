@@ -37,9 +37,9 @@ mkfifo "$R/ans"; exec 3<>"$R/ans"
 # the wash as kawa-theme makes it: the cover, the switch under it (SIGUSR1: the borders' colours and
 # the pointer's theme read again), then the circle (O41: the pointer's theme was loaded in one of its steps)
 me=$(for p in $(pgrep -x dwl); do tr '\0' '\n' </proc/$p/environ 2>/dev/null | grep -qx "XDG_RUNTIME_DIR=$R" && echo $p; done | head -1)
-echo "wash cover $R/ans" 1<>"$R/dwl-warm"; read -r -t 2 _ <&3
+echo "wash cover $R/ans" 1<>"$R/dwl-cmd"; read -r -t 2 _ <&3
 [[ -n $me ]] && kill -USR1 "$me"; sleep 0.3
-echo "wash go" 1<>"$R/dwl-warm"; sleep 1.8                    # the cover off at once
+echo "wash go" 1<>"$R/dwl-cmd"; sleep 1.8                    # the cover off at once
 kill "$f2"; sleep 0.8
 INSIDEEND
 bash "$here/hl-dwl.sh" "$out/inside.sh" --dwl "$dwl" --keep "$out/k" --time 40 >/dev/null 2>&1 \

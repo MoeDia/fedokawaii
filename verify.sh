@@ -882,7 +882,6 @@ else
     if wc=$(U kawa-wallpaper --cache-status 2>&1); then pass "wallpaper cache: every pack picture drawn for the screen and current"
     else warn "wallpaper cache: $(grep -m1 -E 'not drawn yet|no monitor' <<<"$wc" | sed 's/^wallpaper cache: //')" "it is drawn in the background at the next login (or now: kawa-wallpaper --cache)"; fi
   fi
-  check "music meter (cava) runs"                      U timeout 5 cava -v
   ((BOOT_SKIPPED)) || check "boot menu theme installed" bash -c 'test -s /boot/grub2/themes/sumi/theme.txt && grep -q grub2/themes/sumi/theme.txt /boot/grub2/grub.cfg'
   ((BOOT_SKIPPED)) || check "boot splash: the sumi theme (the head)" bash -c '[[ $(plymouth-set-default-theme) == sumi ]] && test -s /usr/share/plymouth/themes/sumi/sumi.script'
   # (in every kernel's boot image, where Plymouth reads it — whatever the boot menu's part

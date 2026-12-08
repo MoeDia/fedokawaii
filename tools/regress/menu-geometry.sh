@@ -7,7 +7,7 @@
 #   · the ink inside: the tab icons from y 31, the last row to y 287; the cursor's fill from
 #     x 17, the pane's rule to x 696
 #   bash tools/regress/menu-geometry.sh [KIT OPTION…]   (--bin bin --repo-art: the repository's
-#   popup in kawa-warm's size; without it the installed one: older on this PC in round 28, 100 × 18)
+#   popup in the menus' size; without it the installed one: older on this PC in round 28, 100 × 18)
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
 set -u
 here=$(cd "$(dirname "$0")" && pwd)

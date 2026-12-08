@@ -17,7 +17,7 @@ case ${1:-} in
 esac
 key=""
 if [[ $# == 2 && $1 == kb && $2 == next ]]; then
-  f=${XDG_RUNTIME_DIR:-/run/user/$UID}/dwl-warm
+  f=${XDG_RUNTIME_DIR:-/run/user/$UID}/dwl-cmd
   [[ -p $f ]] || exit 1
   { printf 'kb next\n' 1<>"$f"; } 2>/dev/null || exit 1     # (opened read-write: never waits)
   exit 0

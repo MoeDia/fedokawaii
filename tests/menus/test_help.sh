@@ -104,20 +104,20 @@ done
 for t in "~/dojo/fedokawaii" "btop2" "Yazi"; do
   keys_setup; focus footclient "$t"; answer esc; kawa-help; eq "$(parts | cut -d' ' -f1)" launch "titled $t"
 done
-case_ "one of ours by its app id: the notes, the clipboard, Super+U, Git lazygit, Disk usage gdu, Tables visidata, Torrents its own, zathura, mpv; Helium: the desktop's first"
-for t in warm-notes:notes warm-clip:clipboard warm-system:system kawa-git:lazygit kawa-disk:gdu kawa-tables:visidata kawa-torrents:torrents org.pwmt.zathura:zathura mpv:mpv helium:launch; do
+case_ "one of ours by its app id: Git lazygit, Disk usage gdu, Tables visidata, Torrents its own, zathura, mpv; Helium: the desktop's first"
+for t in kawa-git:lazygit kawa-disk:gdu kawa-tables:visidata kawa-torrents:torrents org.pwmt.zathura:zathura mpv:mpv helium:launch; do
   keys_setup; focus "${t%%:*}" "a title"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "${t#*:}" "app id ${t%%:*}"
 done
-case_ "a popup of ours by its title (the wallpaper picker), the file dialog by its locked titles (open file, save file …: yazi's), a job window (backup) the desktop's: their keys first"
-for t in "float|wallpaper|wallpaper" "kawa-dialog|open file|yazi" "kawa-dialog|save file|yazi" "kawa-dialog|open folders|yazi" "kawa-dialog|backup|launch" "float|tui|launch"; do
+case_ "a popup of ours by its title (the wallpaper picker, the notes, the clipboard), the file dialog by its locked titles (open file, save file …: yazi's), a job window (backup) the desktop's: their keys first"
+for t in "float|wallpaper|wallpaper" "float|notes|notes" "float|clipboard|clipboard" "kawa-dialog|open file|yazi" "kawa-dialog|save file|yazi" "kawa-dialog|open folders|yazi" "kawa-dialog|backup|launch" "float|tui|launch"; do
   IFS='|' read -r a ti want <<<"$t"
   keys_setup; focus "$a" "$ti"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "$want" "$a titled $ti"
 done
-eq "$(keys_setup; focus warm-notes notes; answer esc; kawa-help; parts | cut -d' ' -f1-2)" "notes launch" "the notes, then the desktop's"
+eq "$(keys_setup; focus float notes; answer esc; kawa-help; parts | cut -d' ' -f1-2)" "notes launch" "the notes, then the desktop's"
 case_ "a program another one started titles itself (nvim from yazi or lazygit, lazygit in nvim's terminal): its keys first — in one of ours too, whose own name is back when it ends; quick settings' mixer and pairing windows by what they do"
-for t in "footclient|nvim|nvim" "kawa-git|nvim|nvim" "kawa-git|Git|lazygit" "kawa-disk|nvim|nvim" "foot|lazygit|lazygit" "float|mixer|wiremix" "float|pair a device|bluetui" "warm-notes|nvim|notes"; do
+for t in "footclient|nvim|nvim" "kawa-git|nvim|nvim" "kawa-git|Git|lazygit" "kawa-disk|nvim|nvim" "foot|lazygit|lazygit" "float|mixer|wiremix" "float|pair a device|bluetui"; do
   IFS='|' read -r a ti want <<<"$t"
   keys_setup; focus "$a" "$ti"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "$want" "$a titled $ti"

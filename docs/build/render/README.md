@@ -77,7 +77,7 @@ Stand-ins (`stubs/`, first in PATH; `xdg/`; `lib/`):
 | what | why / how |
 |---|---|
 | dwl | sway 1.9 (Ubuntu) is the compositor; dwl's status stream is written to `kawa-dwlstatus` by hand: tags 1 2 4 5 occupied, 1 selected, 5 urgent, layout `[]=`, layout US, title `~/repos/fedokawaii` |
-| `playerctl`, `cava` | one player, Playing "Mariya Takeuchi — Plastic Love"; one fixed meter frame (so the cassette's reels are always in the same position) |
+| `playerctl` | one player, Playing "Mariya Takeuchi — Plastic Love" (the cassette is one still picture) |
 | `/proc/stat` (first line) | `lib/fakestat.py`, bind-mounted inside the namespace: a steady synthetic load, so the CPU history does not depend on what else this shared VM is doing |
 | `nmcli`, `bluetoothctl` | wired network up; one powered controller. `/sys/class/bluetooth/hci0` exists only for the `menu-quick` process (a private mount) |
 | `ddcutil` | one DDC/CI monitor, brightness kept in a state file |

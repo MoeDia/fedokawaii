@@ -165,11 +165,11 @@ static const Key keys[] = {
 	{ MODKEY,          XKB_KEY_slash,             spawn,            SHCMD("kawa-help") },
 	{ MODKEY,          XKB_KEY_w,                 spawn,            SHCMD("kawa-wallpaper") },
 	{ MODKEY|SHIFT,    XKB_KEY_w,                 spawn,            SHCMD("kawa-theme") },
-	/* warm (dwl.patch): kept running, put away — a press shows or hides it in the frame */
-	{ MODKEY,          XKB_KEY_v,                 warm,             {.v = "clip"} },
+	/* the clipboard and the notes: small floating windows, a press opens, the next closes (kawa-term --once) */
+	{ MODKEY,          XKB_KEY_v,                 spawn,            SHCMD("kawa-clip") },
 	{ MODKEY,          XKB_KEY_z,                 spawn,            SHCMD("kawa-shrink") },
 	{ MODKEY,          XKB_KEY_d,                 spawn,            SHCMD("kawa-file") },
-	{ MODKEY,          XKB_KEY_n,                 warm,             {.v = "notes"} },
+	{ MODKEY,          XKB_KEY_n,                 spawn,            SHCMD("kawa-notes") },
 	{ MODKEY,          XKB_KEY_u,                 spawn,            SHCMD("kawa-system") },
 	{ MODKEY|SHIFT,    XKB_KEY_u,                 spawn,            SHCMD("kawa-config") },
 	{ MODKEY|SHIFT,    XKB_KEY_n,                 spawn,            SHCMD("makoctl dismiss -a") },

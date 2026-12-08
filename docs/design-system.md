@@ -579,40 +579,20 @@ content, inside its margin of one cell:
   (fzf's pointer; two spaces where no fzf draws): the cursor's fill starts 16 px inside the
   window's hairline (x 17), column 0 one cell further (x 25), rows' icons at x 33 — a panel's pad,
   cursor and indent (§3, §4), measured in Super+U, Super+W and the job windows.
-- **The page** (Super+N's notes and to-do — a notebook; the design he approved, S163.4, v9-spec 5, as a
-  terminal holds it): portrait, 64 × 40. Down its left, 18 columns wide, the notes numbered (a float over the
-  one window: the page's margin begins after it): the word `notes` in `faint` on a thin rule in `edge2` over
-  it, then a slot a row — the number `faint`, the name in `text`; today's notes, the to-do, then the folder's
-  other notes by name; a name too long is cut at a word —, the open one on the family's band (§3) with the
-  pointer in `accent`, its name in `accent_text`; `+ new` in `faint` on the last row; a line in `edge2`
-  between the column and the page, 174 px in. Tab turns to the next page, Shift+Tab to the one before, a click
-  on a slot opens it; Ctrl+N, or a click on `+ new`, asks a name. More notes than rows: the open one stays in
-  sight. A window under 42 columns has the page alone. (The still's column is in the pixel face and 176 wide
-  with rows 24 apart: a terminal has one face and its own cell, 10 × 20.) The heading on the editor's top row (the tabline): the page's
-  name in `accent_text`, today's date `faint` at the right (as the bar writes it), an `accent` rule under
-  the row, from the words' column to the page's edge as the paper's rules; under it a blank row that never scrolls. Every text row on a dotted rule in `edge2`, from
-  the words' column to the page's edge — the page below the last line ruled to its foot, so the end of
-  the notes is always a fresh page; before a written line's first row a small square in `accent`, in the
-  margin. At the foot an unruled row of paper (the page's bottom margin, as the blank row under the
-  heading is its top), then `saved`, `faint`, at the right (the to-do: its keys, `muted`). A day's line shows its
-  date alone, `faint` (a date, as the heading's: the accent is the heading's rule and the marks, F19); everything else exactly as typed (no markdown styling, nothing
-  hidden). The pen keeps three ruled rows of fresh paper ahead of it — typing, after a Return, an
-  `o`, a `p`, a `:put`, a paste. The page scrolls by lines: a wrapped line leaves the top whole.
-  A scroll he makes is his — Ctrl+Y, Ctrl+B, the wheel move the page and the pen yields into its
-  room; a wheel while typing is a look: the page moves, the pen stays where he typed, and the
-  next key — any: a letter, Return, Backspace, an arrow, a paste, a middle-button paste — acts
-  from the pen, the page back to it; a click on the heading's rows puts it back at once, a click on
-  a line ends the look where it points, Esc where the page is, Super+N and the page turned where
-  they put the pen; a click on the foot — one or several — is swallowed whole, the look stays — and
-  head, foot and margin never move, whatever the scroll
-  (`tools/regress/notes-page.sh` checks every frame of 40 typed lines with an `o` and a `yy p`,
-  a cold start and a to-do longer than the page). It opens on a day's line, never mid-day: the
-  latest day whose line leaves the pen its rows above it too (the same five as below) on the
-  page's first row — today's own when today fills them, else the day before — and a today
-  longer than the page opens as the pen needs. The to-do opens typing, on a fresh item at its
-  end (the first key is a word, never a command), the pen's room kept as the notes' however
-  long the list; esc gives the list, where space ticks, and an item left with no words goes;
-  its footer names the keys of the moment.
+- **The page** (Super+N's notes — one window, write and save: the owner, S225.13, 8 Dec 2026, "a list of notes and the page,
+  nothing else"; a `kawa-term --float --once` window, so the same key closes it): portrait, 64 × 40. Down its left, 18 columns
+  wide, the notes numbered (a float over the one window: the page's margin begins after it): the word `notes` in `faint` on
+  a thin rule in `edge2` over it, then a slot a row — the number `faint`, the name in `text`; `notes.md` first, then the
+  folder's other `.md` files by name; a name too long is cut at a word, never an ellipsis —, the open one on the family's
+  band (§3) with the pointer in `accent`, its name in `accent_text`; `+ new` in `faint` on the last row; a line in `edge2`
+  between the column and the page. Tab turns to the next note, Shift+Tab to the one before, a click on a slot opens it;
+  Ctrl+N, or a click on `+ new`, asks a name. More notes than rows: the open one stays in sight. A window under 42
+  columns has the page alone. The page is plain text, wrapped at words, four columns in past the column, exactly as typed
+  (no numbers, signs, folds, spell marks or markdown styling; the editor's colours). Its name on the editor's top row
+  (the tabline) in `accent_text` with an `accent` rule under the row, running to the page's edge. At the foot, on the
+  window's last row, `saved`, `faint`, at the right. It opens on `notes.md` at its end, typing (the first key is a word,
+  never a command). Nothing is saved by a key: every change is written at once (text changed, leaving insert, focus
+  lost, the buffer left, the editor ended), and a change on disk meanwhile is read in. No swap file, no registers kept.
 - **The lessons** (Super+U → learning → lessons, the launcher's Lessons: `bin/kawa-learn`, on `lib/lessons.py`'s days; a
   window tiled beside a terminal, because a lesson is done by typing, from a narrow tile to the whole screen). A day is
   one lesson of Part 1 and one of Part 2; it opens on today's pair, the one thing to do. The day: a **Heading**
@@ -844,9 +824,11 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
 - **Kanji appear in three places only**: the workspace stamps (一–三), the bar's day kanji, and
   the lock's quote. Everywhere else — headings, menus, TUIs, the launcher — a pixel icon.
 - Each thing its own picture: no two icons alike (the weather's sun is not brightness's).
-- Icons that move (frames `name-0` … in icons.txt, at the rate given): the television with its
-  antenna while a video plays (4 frames, 6 a second), the cassette's reels while sound plays,
-  the downloads arrow dropping into its tray (6 frames, 8 a second), recording's red dot (once a
+- The now-playing tile does not move (S225.18): the television with its antenna (a video) and the
+  cassette (sound) are one still drawing each, whether it plays or is paused, and no meter is
+  drawn for the sound (the clock has no wings beside it, no cava runs).
+- Icons that move (frames `name-0` … in icons.txt, at the rate given): the downloads arrow
+  dropping into its tray (6 frames, 8 a second), recording's red dot (once a
   second), the hourglass on Super+U's row of the job that runs (`hg-0` … `hg-4`: the sand
   falls, lies a beat, the glass turns; 6 a second while the menu shows — fzf told each frame,
   the pane kept meanwhile, never made again at every frame); at rest, their first frame (the
@@ -870,7 +852,7 @@ numbers here against its files.
 | the palette, every theme file | `kawa-theme` | `tools/wada-palette.py`, `tools/build-themes.py` |
 | Sumi UI, Sumi Icons, the signs, the width tables | — | `tools/build-fonts.py`, `tools/build-icons.py` |
 | Sumi Term, foot, the TUIs' columns | Super+Enter | `configs/home/.config/foot/foot.ini`, `bin/kawa-term` |
-| the system menu | Super+U | `configs/setup/fedokawaii` in `bin/kawa-warm` |
+| the system menu | Super+U | `configs/setup/fedokawaii` (`bin/kawa-system`) |
 | quick settings, sound, the bar's dropdowns, the power dialog | the right end, Super+X, Super+A, Super+Shift+E | `bin/kawa-panel` + `panel-art.txt` (state: `bin/kawa-quick`) |
 | the bar | — | `configs/home/.config/waybar/`, `bin/kawa-bar` |
 | windows' frames; notices; the level display; tooltips | — | `src/dwl/`; `src/mako/mako.patch` (the desktop's mako: the frame, the title's icon ink, the hanging indent, no "…") + mako's `config`; `bin/kawa-osd` |
@@ -879,7 +861,7 @@ numbers here against its files.
 | art: wallpapers (the old masters as pixel art), the lock's scenes, quick settings' face | — | `tools/build-masters.py` (art/masters), `tools/build-art.py` |
 | motion | — | `src/dwl/`, the private wlroots, `src/kawa-saver` |
 | lock, login, screensaver | idle, Super+Escape, boot | `bin/kawa-lock`, `src/kawa-lockmod`, `configs/setup/kawa-greet`, `src/kawa-saver` |
-| notes and the to-do list | Super+N | `bin/kawa-notes` |
+| notes | Super+N | `bin/kawa-notes` (`kawa-term --float --once`), `configs/home/.config/fedokawaii/notes.lua` |
 | files | Super+E | yazi, built with `src/yazi/yazi.patch` (`configs/home/.config/yazi/`) |
 | the calculator | the launcher's Calculator | `bin/kawa-panel` (`Calc`), `bin/kawa-calc` |
 | the system monitor | the bar's memory, the launcher | btop (`configs/home/.config/btop/btop.conf`, its theme from `tools/build-themes.py`) |

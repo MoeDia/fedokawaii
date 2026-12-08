@@ -72,8 +72,6 @@ def colors_sh(m, p):
     lines.append(f"C_HP_HI={hp[1]}   # tairyoku, its front column")
     lines.append(f"C_GOLD={GOLD[m]}   # the lanterns' gold: the sun (S100)")
     lines.append(f"C_DESK={DESK[m]}   # the desk's solid colour: the wallpaper's default, the lock, the saver, the login (S206.1)")
-    wing = " ".join(_mixc(p["accent_lo"], p["accent"], i / 9) for i in range(10))
-    lines.append(f'C_WING="{wing}"   # the music meter (the clock\'s wings): 1 … 10 px, accent_lo rising to accent')
     lines.append(f'C_ANSI="{" ".join(ansi(p))}"   # the 16 terminal colours (theme.sh: console palette)')
     return "\n".join(lines) + "\n"
 

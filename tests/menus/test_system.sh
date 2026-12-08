@@ -7,7 +7,7 @@
 
 setup() {
   menus_sandbox
-  stub fedokawaii; stub kawa-warm; stub kawa-term; stub kawa-chess
+  stub fedokawaii; stub kawa-term; stub kawa-chess
 }
 . "$REPO/configs/home/.config/fedokawaii/icons.sh"
 T=$'\t'
@@ -17,7 +17,7 @@ setup; answer esc; rc 0 kawa-system
 eq "$(fz_rows | tr '\n' '|')" "row$T$ICON_SIGN_UPDATE_BAR${T}update$T$T${T}u|row$T$ICON_SIGN_UNDO_BAR${T}undo last update$T$T${T}n||row$T$ICON_SIGN_LEARN_BAR${T}learn$T$T${T}l|row$T$ICON_SIGN_TYPING_BAR${T}typing$T$T${T}t|row$T$ICON_SIGN_CHESS_BAR${T}chess$T$T${T}c|"
 eq "$(fz_arg family)" set "in the family"; eq "$(fz_arg index)" set; eq "$(fz_arg drop)" "" "centred"; eq "$(fz_arg dim)" ""
 lacks "$(fz_rows)" "power"; lacks "$(fz_rows)" "shut"
-not_called '^(fedokawaii|kawa-warm|kawa-term|kawa-chess)' "(Esc: nothing started)"
+not_called '^(fedokawaii|kawa-term|kawa-chess)' "(Esc: nothing started)"
 case_ "no two rows share a letter, none is the cursor's (h j k l … but learn's own l: a menu's letters choose)"
 eq "$(fz_rows | cut -f6 | grep . | sort | uniq -d)" ""
 case_ "a name fits its row (22 letters of the face from the label's column to the controls' edge)"
@@ -25,9 +25,9 @@ while IFS=$T read -r _ _ name _; do ((${#name} <= 22)) && _ok || _no "$name"; do
 
 act() { setup; answer "pick $1"; kawa-system; }
 case_ "update: the update in a window of its own (S179.4: no five-tab screen)"
-act update; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --job update|"
+act update; eq "$(grep -E '^(fedokawaii)' "$CALLS" | tr '\n' '|')" "fedokawaii --job update|"
 case_ "undo last update: the snapshots in a window of its own"
-act "undo last update"; eq "$(grep -E '^(fedokawaii|kawa-warm)' "$CALLS" | tr '\n' '|')" "fedokawaii --job snapshots|"
+act "undo last update"; eq "$(grep -E '^(fedokawaii)' "$CALLS" | tr '\n' '|')" "fedokawaii --job snapshots|"
 case_ "learn, typing, chess: each as its launcher entry starts it"
 act learn; called '^kawa-term --app kawa-learn lessons kawa-learn$'
 act typing; called '^kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing$'

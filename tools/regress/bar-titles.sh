@@ -22,9 +22,7 @@ case "\$*" in
   *metadata*) tail -n 1 "$out/feed" ;;
 esac
 STUB_END
-printf '#!/bin/sh\nexec sleep 300\n' >"$b/pw-metadata"
-printf '#!/bin/sh\nexec sleep 300\n' >"$b/cava"
-chmod +x "$b"/playerctl "$b"/pw-metadata "$b"/cava
+chmod +x "$b"/playerctl
 long="$(printf 'a very long title of many words that goes on %.0s' {1..12})"
 titles=('مرحبا بالعالم — نافذة' '🎉 party 👍🏽 🇯🇵' 'สวัสดีชาวโลก ทดสอบ' '日本語のタイトル・テスト' 'A plain title' "$long")
 {

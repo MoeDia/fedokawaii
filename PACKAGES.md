@@ -44,7 +44,6 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Screenshots | grim + slurp + satty | F + GH | satty needs gtk4 + libadwaita (listed) |
 | Night light | gammastep | F | `kawa-night`: the warmth you set, day and night alike (it never follows the sun), kept across logins; quick settings turns it on and off, its wheel warmer or cooler |
 | Audio | PipeWire + WirePlumber (+ pulse/alsa shims) + pipewire-utils | F | wiremix (the mixer: a terminal program, in a floating window, in the theme's colours), playerctl; all sound processing is PipeWire's own: an equaliser, when wanted, its filter-chain's param_eq (EasyEffects and Calf retired); `pw-dump` feeds the audio menu, `pw-play` sounds the timer's chime |
-| Music meter | cava | F | the bar's spectrum meter, only while sound plays (sleeps through silence) |
 | Monitor brightness | ddcutil | F | DDC/CI, like Twinkle Tray on Windows |
 | Bar clicks | wtype | F | clicking a workspace presses its key (Super+1…9) |
 | Portals | xdg-desktop-portal-wlr + -gtk | F | screen share (with the `kawa-share` picker; one question per share: transient restore tokens for screens, `XDPW_PERSIST_MODE`, 0.7+; a window's choice remembered 10 s by `kawa-share`) / file dialogs / dark mode |
@@ -148,7 +147,6 @@ before setup started plus the manifest — anything else is reported by name.
 
 | Added | Why |
 |---|---|
-| cava | the bar's music meter (one small process, asleep whenever nothing plays) |
 | libreoffice-writer, -calc, -impress, -gtk3 | open and edit Word, Excel and PowerPoint files; the GTK 3 part draws it in the desktop's theme |
 | hunspell-en, hunspell-ar | spelling in English and Arabic, as you type in LibreOffice |
 | terminus-fonts-console | a crisp, larger font on the text console (login, Ctrl+Alt+F2…) |

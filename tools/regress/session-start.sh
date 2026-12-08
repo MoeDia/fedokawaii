@@ -2,8 +2,8 @@
 # tools/regress/session-start.sh — never again "the desktop does not come up" (and the update's
 # smoke test, .claude/notes/update-design.md §4.2): the kit's headless dwl on the real GPU with
 # the installed configs, the session's pieces started as autostart starts them — the bar, the
-# notices and the terminal server (the kit's own start), quick settings' panel, the three warm
-# windows — and after their time: each one still running in this session, and the bar drawn.
+# notices and the terminal server (the kit's own start), quick settings' panel — and after their
+# time: each one still running in this session, and the bar drawn.
 # In the theme the desktop has now; the bar itself is measured by bar-geometry.sh.
 #   bash tools/regress/session-start.sh [KIT OPTION…]   (the update: --dwl /usr/local/bin/dwl)
 # Exit 0 held · 1 broken (its verdict line: "session-start (THEME): …") · 2 the check could not run
@@ -15,7 +15,6 @@ th=$(readlink "$HOME/.config/fedokawaii/current"); th=${th##*/}
 [[ $th == @(dark|light) ]] || { echo "session-start: no theme in ~/.config/fedokawaii/current" >&2; exit 2; }
 cat >"$out/play.sh" <<'PLAY'
 panel
-warm
 nap 4
 # (this session's own: a process whose environment names this run's runtime folder)
 mine() {
@@ -24,7 +23,6 @@ mine() {
   return 1
 }
 for n in waybar mako foot kawa-panel; do mine -x "$n" || say "not running: $n"; done
-for n in notes clip system; do mine -f "kawa-warm --inside $n\$" || say "not running: the warm window $n"; done
 shot screen
 PLAY
 # (exit 1 only with a verdict of its own; whatever keeps the check itself from running is 2)
@@ -42,4 +40,4 @@ im = Image.open(sys.argv[1]).convert("RGB").crop((0, 0, 1920, 27)); print(len(im
 if [[ -s $out/kit/play.log ]]; then
   echo "session-start ($th): $(paste -sd ';' "$out/kit/play.log" | sed 's/;/ · /g')" >&2; exit 1
 fi
-echo "session-start ($th): the bar, the notices, the terminals, quick settings and the warm windows up; dwl drawing"
+echo "session-start ($th): the bar, the notices, the terminals, quick settings and dwl drawing"

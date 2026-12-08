@@ -251,7 +251,7 @@ def kind_of(rel):
     if name in ("foot.ini", "fuzzel.ini"):
         return "ini-top"
     if name.endswith((".ini", ".theme")) and name != "btop.theme" or name in (
-            "cava.conf", "qt6ct.conf", "qt6ct-colors.conf", "tuned.conf", "wlroots-portals.conf", "imv") \
+            "qt6ct.conf", "qt6ct-colors.conf", "tuned.conf", "wlroots-portals.conf", "imv") \
             or "/dconf/" in rel or "xdg-desktop-portal" in rel:
         return "ini"
     if name == "mpv.conf":

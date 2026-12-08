@@ -91,7 +91,6 @@ pipewire-pulseaudio             the sound server's Pulse API
 pipewire-alsa                   the sound server's ALSA API
 pipewire-utils                  pw-dump: the sound panel reads it
 playerctl                       the media keys
-cava                            the bar's music meter: it draws inside the bar
 waybar                          the bar
 mako                            the notices
 gtk-layer-shell                 a library (the panels)
@@ -245,7 +244,6 @@ kawa-timer                      a menu: the bar's time
 kawa-carry                      your own things across a wipe: fedokawaii → backups
 kawa-stick                      the installer on a USB stick: fedokawaii → backups
 kawa-tidy                       the home kept clean: its timer runs it
-kawa-warm                       the warm windows (notes, clipboard, system): their keys, in dwl
 kawa-wash                       the theme switch's and a new wallpaper's transition: dwl draws it
 kawa-typing                     Super+U's menu: typing (its entry kept, not listed: S154.8)
 kawa-learn                      Super+U's menu: learn (its entry kept, not listed: S154.8)

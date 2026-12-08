@@ -1645,7 +1645,7 @@ walks along it from left to right.
 | 3 | **layout icon** | spiral (the default), columns or floating — §7.1 | spiral ⇄ columns (from floating: spiral · right: columns) |
 | 4 | **title** | the focused window | |
 | 5 | **date and time** | `Thu 12 Nov  12:35:48 PM` in the middle, on the hanging scroll: the date in a quieter ink, the time to the second, AM or PM in mauve (asagi while you point at it or the calendar is open). While a timer runs, a tile of its own on the right: the hourglass and what is left (`24:59`, vermilion) — a stopwatch's time gone by in asagi | date: the calendar · time: the timer — 5, 10, 25, 45 or 60 minutes, or a stopwatch; when a timer ends, a notice with the bell that stays, and a short chime |
-| 6 | **now playing** | the first tile on the right: a cassette whose reels turn while sound plays, then the title and, quieter, the artist; and the music's *wings*: its spectrum inside the scroll either side of the clock, eight thin columns a side rising and falling in one warm grey — the taller, the brighter — the left channel on the left, the right on the right, the lowest notes nearest the clock | play/pause (the wings too) · right: next · middle: previous |
+| 6 | **now playing** | the first tile on the right: a still picture, the cassette for sound or a television for a video (it never moves, playing or paused), then the title and, quieter, the artist; there is no meter | play/pause · right: next · middle: previous |
 | 7 | **mode** | a bell with a line through it while do-not-disturb holds notices back, and a monitor while the screen is being shared; nothing otherwise | quick settings |
 | 8 | **drive mark** | the drive icon while a USB stick, disk or SD card is plugged in: quiet, then lit once one of them is open; a number beside it for two or more | the drives menu: open or eject (ch. 13) |
 | 10 | **US / AR** | the keyboard layout, only when you have more than one (vermilion while it is not the first) | |
@@ -1975,7 +1975,7 @@ a two-page selection to keep beside the keyboard.
 | **Super+Return · Space · B · E** | terminal · launcher · Firefox · files (yazi) |
 | **Super+X · V · /** | quick settings · clipboard history · help |
 | Super+A · C · W | sound · calendar · wallpaper |
-| Super+N | notes, and again to put them away (§16.2) |
+| Super+N | notes, and again to close them (§16.2) |
 | Super+Z | shrink or convert what you copied: a picture or a PDF small enough to send (§12.6) |
 | Super+D | archives and PDFs: unpack, pack, merge, split, lock, sign what you copied (§12.8) |
 | **Super+Q** | close the window |
@@ -4824,7 +4824,7 @@ Naskh. If `i` shows dropped frames on a weak GPU, try `mpv --interpolation=no fi
    current folder.
 3. Keep the quotes: links often contain `&`, which the shell would otherwise act on.
 
-## 15.4 Music: Spotify and cava
+## 15.4 Music: Spotify
 
 **Spotify** is Spotify's web player, `open.spotify.com`, in a window of its own: type
 `spotify` in the launcher (**Super+Space**), or click it there. It opens in Firefox — a
@@ -4834,8 +4834,8 @@ them — and Firefox keeps you signed in. Its colours are Spotify's own dark one
 whatever the theme.
 
 It plays through Firefox, so everything Firefox's sound does, it does: it appears in the bar's
-*now playing* with the meter moving (Firefox tells the desktop what plays over MPRIS, and the
-meter listens to the speakers), and the media keys play, pause and skip it (§15.5).
+*now playing* (Firefox tells the desktop what plays over MPRIS), and the media keys play,
+pause and skip it (§15.5).
 
 > **Widevine.** Spotify's player plays only in a browser that has *Widevine*, the module
 > for protected media. Firefox's policy turns it on (`EncryptedMediaExtensions`), and Firefox
@@ -4857,35 +4857,22 @@ meter listens to the speakers), and the media keys play, pause and skip it (§15
 | the media keys, or a click on the bar's title | play / pause, next, previous (§15.5) |
 | the speaker icon at its foot, right | Spotify Connect: play on a phone or speaker signed in to the same account — or play here, chosen from the phone |
 
-**cava** draws the bar's music meter (§6.5) with its own config in `~/.config/fedokawaii`:
-60 frames a second and 13 heights a pixel apart, so the columns rise and fall smoothly and
-follow the music closely — about 2–3 % of one core for the bar to draw them. It is ready
-before you press play: started as soon as a player shows (cava needs half a second to start)
-and kept through a pause, so the wings rise with the music's first sound — measured here, a
-click on play to a lit wing in about 70 ms (it was 0.7 s); after five minutes with nothing
-playing it is ended, and nothing listens. It listens to the default output, whatever plays there (Spotify, a video, a
-game); plug in headphones or switch to a Bluetooth headset and the meter moves to it within
-a moment (`kawa-nowplaying` starts cava again on the new default, as PipeWire announces it).
-Sound you send to *Share* (§14.4) still plays on your speakers, so the meter shows it too.
-Type `cava` in a terminal for the classic full-window bars: Up / Down sensitivity, Left / Right bar
-width, `f` / `b` colours, `r` reloads the config after an edit, `q` quits. That copy reads
-`~/.config/cava/config`, which it creates on first run and which is yours to change.
+There is no music meter: the bar's *now playing* tile is a still cassette (or television) with
+the title, and nothing listens to the sound to draw it — no program runs for it, so the bar costs
+nothing while a song plays. (`cava`, which drew the meter, is no longer installed.)
 
 **Try this.** Play a song, and watch it.
 
 1. **Super+Space**, type `spotify`, **Enter**. The first time, sign in in its tab.
 2. In Spotify's search box, type a song's name, then double-click a track. It plays, and the bar's
-   *now playing* shows it with the meter moving.
-3. Open a terminal (**Super+Return**) and type `cava`: the same music, as bars across the
-   window. **q** closes cava.
-4. Press the **Play/Pause** key: Spotify pauses. **Ctrl+W** closes its tab.
+   *now playing* shows it: the cassette, then the title and the artist.
+3. Press the **Play/Pause** key: Spotify pauses, and the title turns quieter. **Ctrl+W** closes its tab.
 
 **Pitfalls.** Spotify says protected content cannot play: Widevine is off or not fetched yet —
 `about:preferences`, search *DRM*, tick *Play DRM-controlled content*, and give Firefox a minute
 online to fetch the module (the health report's SPOT-07 says when it is there).
 
-**Read more:** [Spotify's keyboard shortcuts](https://support.spotify.com/article/keyboard-shortcuts/)
-and [cava's README](https://github.com/karlstav/cava#readme).
+**Read more:** [Spotify's keyboard shortcuts](https://support.spotify.com/article/keyboard-shortcuts/).
 
 ## 15.5 Now playing, and the media keys
 
@@ -5213,7 +5200,7 @@ light switch like every mpv.
 > **In this chapter**
 >
 > - read and search PDFs and e-books
-> - keep a diary of notes that saves itself as you type
+> - keep notes that save themselves as you type
 > - write on a PDF and sign it
 > - open and edit Word, Excel and PowerPoint files, convert them, and present slides
 > - calculate with units and money; sort, sum and filter a CSV in the terminal
@@ -5281,50 +5268,41 @@ the manifest, so the print dialog can save to a file but may list no printers.
 
 ## 16.2 Notes (Super+N)
 
-<!-- fig:notes | The notes window (Super+N): the notes numbered down the left, today's open — a heading per day, at the end and ready to type. -->
+<!-- fig:notes | The notes window (Super+N): a list of your notes down the left, the open one marked, and the page — nothing else. -->
 
-**Super+N** opens your notes in a small floating window; **Super+N again** puts them away.
-It is one plain file, **`~/notes/notes.md`**, that reads top to bottom like a diary: the
-first time you open it on a day, that day's date becomes a heading, and the window opens at
-the end of the file. **You can type at once** — there is no key to press first. Write
-anything — a phone number, a command, a thought — and press Super+N; it is saved as you type,
-so closing the window any other way (Super+Q included) loses nothing. A day you opened but
-wrote nothing under leaves no empty heading behind.
+**Super+N** opens your notes in a small floating window; **Super+N again** closes it. The
+window is one list of your notes and the page beside it, nothing else. It opens on
+**`~/notes/notes.md`**, at the end of the file, and **you can type at once** — there is no key
+to press first. Write anything — a phone number, a command, a thought. There is **no save
+key**: every change is written to the file the moment you make it, and the word *saved* stands
+quietly at the foot. So closing the window any way at all (Super+N, Super+Q, a crash) loses
+nothing. The notes are plain text with no dates or headings added by the window: what you
+type is what is in the file.
 
-The window is *warm*: it is started once, at login, and Super+N only shows it and puts it
-away again — so it is there the instant you press the key, with nothing to load. The same
-goes for the clipboard history (Super+V) and the system menu (Super+U). Each costs a little
-memory while put away (the notes about 30 MB, the two lists about 15 MB each); Super+Q closes
-one for good, and its key starts it again.
-
-Down the left of the window your notes are listed and numbered: **today** (the diary,
-`notes.md`), **to-do** (`todo.md`), then every other note in `~/notes`, by name. The open
-one is marked. **Tab** turns to the next, **Shift+Tab** to the one before, and a click on a
-name opens it. **Ctrl+N** — or a click on **+ new** at the foot of the list — asks for a
-name and starts a new note, `~/notes/NAME.md`. Each saves itself as you type.
+Down the left your notes are listed and numbered: `notes.md` first, then every other `.md`
+file in `~/notes`, by name (a long name is cut at a word). The open one is marked with ▸.
+**Tab** turns to the next note, **Shift+Tab** to the one before, and a click on a name opens
+it. **Ctrl+N** — or a click on **+ new** at the foot of the list — asks for a name and starts
+a new note, `~/notes/NAME.md`.
 
 **Try this.** Write a first note, then read it from a terminal.
 
-1. **Super+N**. The window opens with today's date as a heading and the cursor under it; the
-   word *saved* stands quietly at the foot.
+1. **Super+N**. The window opens on `notes.md` with the cursor at its end; the word *saved*
+   stands quietly at the foot.
 2. Type `buy a SIM card for Japan`.
-3. **Super+N** puts the window away. There is nothing to save: it was saved as you typed.
+3. **Super+N** closes the window. There is nothing to save: it was saved as you typed.
 
 ```text
-$ tail -3 ~/notes/notes.md
-## 2026-10-16 · Fri
-
+$ tail -1 ~/notes/notes.md
 buy a SIM card for Japan
 ```
 
-*(for example: the heading is today's date and day)*
-
-`tail -3` prints the last three lines of a file: the heading, an empty line, your note.
+`tail -1` prints the last line of a file: your note.
 
 | What | Where |
 |---|---|
-| your notes | **`~/notes/notes.md`** — plain Markdown, one file |
-| the window | `~/.local/bin/kawa-notes` (Super+N): neovim, the desktop's editor, dressed as a page — the heading 記 *notes* and its stitch across the top, and a quiet line along the bottom with the file and the keys, like every text screen; no line numbers, the text four columns in (`~/.config/fedokawaii/notes.lua`) |
+| your notes | **`~/notes/`** — plain Markdown files, `notes.md` the first |
+| the window | `~/.local/bin/kawa-notes` (Super+N): one floating window running neovim, the desktop's editor, dressed as a page — the note's name over an accent rule, the list of notes on its left (`~/.config/fedokawaii/notes.lua`) |
 
 Underneath, the window is neovim, the desktop's editor. You need none of its keys to write
 notes; once ch. 17 has taught them, they work here too: **Esc** then `/word` finds
@@ -5345,7 +5323,7 @@ Markdown is optional in your notes, but it makes them quicker to scan later:
 **Tips.** To find something from any terminal: `rg -i rice ~/notes`. Notes are plain text in
 your home, so the snapshots of `/home` keep their history too (§37.2). Want a separate file
 for a project? **Ctrl+N** in the notes window, type `japan-trip`, Enter: it is in the list
-from then on, and saves itself as you type; Super+N always opens today's notes. Add a line from a terminal while the window is open —
+from then on, and saves itself as you type; Super+N always opens `notes.md`. Add a line from a terminal while the window is open —
 `echo '- call the bank' >> ~/notes/notes.md` — and it appears in the window at once: changes
 made elsewhere (another editor, a sync tool) are taken in, and typing carries on.
 
@@ -5605,7 +5583,7 @@ reference* lists every key) and `man vd`.
 
 - **Enter** on a PDF or e-book opens zathura: `/` searches, **Ctrl+R** recolours, **q** closes
   and the page is remembered.
-- **Super+N** is one diary file, `~/notes/notes.md`: type at once, and it saves itself; **Super+N** again puts it away.
+- **Super+N** opens your notes, `~/notes/notes.md` first: type at once, and it saves itself; **Tab** turns to the next note, **Ctrl+N** starts one; **Super+N** again closes the window.
 - LibreOffice opens and edits Word, Excel and PowerPoint files; `libreoffice --headless
   --convert-to pdf` converts them; `qpdf` picks, joins and counts pages.
 - Impress shows slides with **F5**; `qalc` calculates with units and money.
@@ -12564,7 +12542,7 @@ cat /var/lib/fedokawaii/last-verify    # → 1792039927 179 0 1
 | upstream binaries (lib/upstream.sh) | present, every library resolves, `--version` runs · the desktop's face, Sumi UI, and the terminal's, UDEV Gothic NF · LocalSend · Syncplay · ble.sh |
 | applications | Firefox runs, with its policy · Claude Code · neovim · Torrents whole, on Fedora's python3 and libtorrent, its key only in `secrets.sh` · mpv in the bar · yt-dlp's JavaScript runtime · lazygit · qalc · restic |
 | snapshots | a snapper config for `/` · the baseline snapshot (a warning when it is gone) · a snapshot pair around every DNF run · the snapshots' bounds · the monthly Btrfs scrub, and what the last one found |
-| theme | every file in sync · dwl built from `config.h` · foot accepts its config · waybar config parses · GTK and the portal follow the current theme · no window buttons · default programs · Firefox through kawa-browser · Qt palette · fonts resolve (Arabic, Japanese, Chinese, Korean) · the desktop's face Sumi UI, sharp at 14 px, and the terminal's Sumi Term, UDEV Gothic NF at 16 px, smoothed · mpv's colours · the lock screen's pictures for both themes · the two C helpers built · the clipboard window · the wallpaper pack · the Sumi pointers · the yazi file dialog · cava · the boot menu theme · the boot splash (*starting Fedora*), and in every kernel's boot image (`lsinitrd`) |
+| theme | every file in sync · dwl built from `config.h` · foot accepts its config · waybar config parses · GTK and the portal follow the current theme · no window buttons · default programs · Firefox through kawa-browser · Qt palette · fonts resolve (Arabic, Japanese, Chinese, Korean) · the desktop's face Sumi UI, sharp at 14 px, and the terminal's Sumi Term, UDEV Gothic NF at 16 px, smoothed · mpv's colours · the lock screen's pictures for both themes · the two C helpers built · the clipboard window · the wallpaper pack · the Sumi pointers · the yazi file dialog · the boot menu theme · the boot splash (*starting Fedora*), and in every kernel's boot image (`lsinitrd`) |
 | live session | bar, notifications, terminal server, wallpaper, idle, automount, status readers, polkit agent, clipboard history and keeper, the update reminder · the graphical session known to systemd · the file-dialog and screen-sharing portals · the "Share" sound devices (PipeWire's node `share_sink`) · the refresh rate is the best available · a monitor answers DDC/CI · night light (shown, never a fault: it is yours to switch off) |
 
 The *live session* area appears only while your desktop session runs (verify looks for dwl):
@@ -13848,7 +13826,7 @@ fedokawaii-report: /home/you/fedokawaii-report.txt (4120 lines) — works, 3 war
 | an upload button does nothing | `verify` (the portal checks); then restart Firefox |
 | a USB drive does not open | `lsblk -f` (is a file system there?); `pgrep -a udiskie`; open it by hand: `udisksctl mount -b /dev/sdb1` says why not; an NTFS disk from Windows: §13.7 |
 | "is in use" when ejecting | the notice names the program: close it (a terminal standing in the drive: `cd` out), then eject again |
-| no music meter | `cava -v`; the meter appears only while an MPRIS player plays (`playerctl -l` lists them); should cava end, it is back half a second later |
+| *now playing* shows nothing | it shows only an MPRIS player that plays or is paused (`playerctl -l` lists them); there is no music meter |
 | brightness does nothing | switch **DDC/CI on** in the monitor's own menu, then try Super+]; on a laptop, `ls /sys/class/backlight` should list its screen |
 | Firefox not in the desktop's colours | its profile had no stylesheet yet: **Super+U** → *theme, applied again*, then restart Firefox (it reads `userChrome.css` when it starts) |
 | Torrents says Prowlarr has no indexers switched on | `fedokawaii repair` adds the usual eight (online); or *Prowlarr* in the launcher → Indexers (§20.1) |
@@ -14296,8 +14274,8 @@ apply.
 
 The meters are made of icons too: `eq-0` to `eq-5` are 4-pixel columns with up to five lit
 segments of 2 pixels and a 6-pixel advance, and `eq-cap` has no width at all — printed after a full column
-in vermilion, it repaints that column's top segment. The music meter is built from them, and
-so is the level display's wedge (at twice the size).
+in vermilion, it repaints that column's top segment. The level display's wedge is built from
+them (at twice the size); the bar's music meter that used them is gone.
 
 ## 40.5 Pointers
 
@@ -14405,7 +14383,7 @@ The bar costs almost nothing at rest, because nothing in it polls:
 | timer | once a second, in bash alone (a read that times out: no program started), only drawing when the time shown changes — at once when one is set |
 | CPU | every two seconds, in pure bash reading `/proc/stat` — no program is started |
 | drive mark | only when a drive comes, opens, closes or goes: `kawa-drives` pokes it (`SIGRTMIN+13`) |
-| music meter | its analyser (cava) runs only while a player is playing: paused, it is not running at all; silent, it sleeps |
+| now playing | once for each change of a player (`playerctl --follow`), drawing only when the label changes; nothing moves on it and no analyser runs |
 
 **What you learnt**
 
@@ -15157,7 +15135,7 @@ will undo it.
 | `~/.config/dwl/autostart.local.sh` | programs to start at every login. End each one that keeps running with `&` | at the next login (its output goes to `~/.cache/dwl.log`) |
 | `~/.config/nvim/lua/plugins/local.lua` | your own neovim plugins and settings (§17.22) | at neovim's next start |
 | `~/.local/bin/` — names the desktop does not use there (`kawa-…`, `fetch`, `kawa-browser`, the release tools such as `yazi`) | your own scripts, on your `PATH` | at once |
-| the right-hand column of the table in §42.2 | each program's own settings: `mpv/input.conf`, `cava/config`… | by that program |
+| the right-hand column of the table in §42.2 | each program's own settings: `mpv/input.conf`, `foot/foot.ini`… | by that program |
 
 **Super+Shift+U → yours alone** opens the first three in neovim — the first time, it starts
 each file with a few lines saying what it is for — and `~/.local/bin` in yazi. Two small
@@ -15197,7 +15175,7 @@ fedokawaii drift      # the managed configs that differ from the toolkit (change
 
 | Managed by Theme (edit in the working copy) | Yours (edit in place) |
 |---|---|
-| `foot/foot.ini`, `mako/config`, `waybar/`, `btop/btop.conf`, `bat/config`, `mpv/mpv.conf` and `mpv/scripts/kawa-*.lua`, `yt-dlp/config`, `zathura/zathurarc`, `satty/config.toml`, `yazi/yazi.toml`, `yazi/theme.toml`, `yazi/init.lua`, `yazi/keymap.toml` and `yazi/plugins/` (drives, smart-enter, kawa-pdf), `udiskie/config.yml`, `nvim/` (`init.lua`, `lazy-lock.json`, `lua/config/`, `lua/plugins/` but for `local.lua`, `after/ftplugin/`: §17.19), `visidata/config.py`, `readline/inputrc`, `gdu/gdu.yaml`, `mimeapps.list`, `xdg-terminals.list`, the portal files (`xdg-desktop-portal/`, `xdg-desktop-portal-wlr/`, `xdg-desktop-portal-termfilechooser/`), the pointers in `~/.local/share/icons/`, `pipewire/pipewire.conf.d/60-share.conf`, `~/.bashrc.d/fedokawaii.sh`, `blesh/init.sh`, `dwl/autostart.sh`, the launcher entries in `~/.local/share/applications` | every other file in `~/.config/nvim`, `mpv/input.conf`, `cava/config`, `~/.config/fedokawaii/secrets.sh`, `~/.config/syncplay.ini`, the browser and Steam profiles (except the two Firefox settings Theme makes — its colours and its launcher entry, §5.3) |
+| `foot/foot.ini`, `mako/config`, `waybar/`, `btop/btop.conf`, `bat/config`, `mpv/mpv.conf` and `mpv/scripts/kawa-*.lua`, `yt-dlp/config`, `zathura/zathurarc`, `satty/config.toml`, `yazi/yazi.toml`, `yazi/theme.toml`, `yazi/init.lua`, `yazi/keymap.toml` and `yazi/plugins/` (drives, smart-enter, kawa-pdf), `udiskie/config.yml`, `nvim/` (`init.lua`, `lazy-lock.json`, `lua/config/`, `lua/plugins/` but for `local.lua`, `after/ftplugin/`: §17.19), `visidata/config.py`, `readline/inputrc`, `gdu/gdu.yaml`, `mimeapps.list`, `xdg-terminals.list`, the portal files (`xdg-desktop-portal/`, `xdg-desktop-portal-wlr/`, `xdg-desktop-portal-termfilechooser/`), the pointers in `~/.local/share/icons/`, `pipewire/pipewire.conf.d/60-share.conf`, `~/.bashrc.d/fedokawaii.sh`, `blesh/init.sh`, `dwl/autostart.sh`, the launcher entries in `~/.local/share/applications` | every other file in `~/.config/nvim`, `mpv/input.conf`, `~/.config/fedokawaii/secrets.sh`, `~/.config/syncplay.ini`, the browser and Steam profiles (except the two Firefox settings Theme makes — its colours and its launcher entry, §5.3) |
 
 ## 42.3 Where each thing lives
 
@@ -16248,7 +16226,6 @@ a package is §42.11.
 | clipboard | wl-clipboard · cliphist · fzf · `kawa-clipkeep` (this repository, C) | history of text and pictures with a searchable window and picture previews (ImageMagick, as sixels); copies that outlive their program — the one clipboard keeper for wlroots is not packaged for Fedora, and a small one is quick to check |
 | notifications | mako | |
 | drives | udiskie (udisks) · `kawa-drives` (this repository) | udiskie only mounts; the notices, the bar's mark, the menu, yazi's **M** and an eject that says *safe to unplug* are one small script, so a GUI file manager and its daemons are not needed |
-| music meter | cava | the only extra process for the bar, asleep in silence |
 | brightness | ddcutil · logind (a laptop's own screen) | the monitor's real backlight |
 | fetch | `fetch` (this repository) | replaces fastfetch: a few milliseconds, pictures drawn here |
 | torrents | `kawa-torrents` + Prowlarr | the desktop's own window, on libtorrent; it searches through Prowlarr's hundreds of indexers |
@@ -16331,7 +16308,7 @@ $ xdg-user-dir DOWNLOAD
 
 | Program | Settings | Data | Cache, state, logs |
 |---|---|---|---|
-| the desktop (dwl, bar, menus) | `~/.config/fedokawaii/` (`env`, `themes/`, `current`, `icons.sh`, `width.sh` (the menus' columns), `files.sh` (never a file over another), `keybinds.txt`, `cava.conf`, `backup-exclude`, `fzf.opts` — the look of every list) · `~/.config/{waybar,mako,dwl}/` · dwl's `~/.local/src/dwl/config.h` | `~/.local/share/fedokawaii/` (the lock screen's pictures, `wallpapers.list`, the pack in `wallpapers/`, `upstream/`) | `~/.cache/dwl.log`, `waybar.log`, `fedokawaii-theme.log`, `fedokawaii/` (the drawn wallpapers and previews) · `~/.local/state/fedokawaii/` (each theme's wallpaper, stamps, `backup/`, `lazy-lock/`) |
+| the desktop (dwl, bar, menus) | `~/.config/fedokawaii/` (`env`, `themes/`, `current`, `icons.sh`, `width.sh` (the menus' columns), `files.sh` (never a file over another), `keybinds.txt`, `backup-exclude`, `fzf.opts` — the look of every list) · `~/.config/{waybar,mako,dwl}/` · dwl's `~/.local/src/dwl/config.h` | `~/.local/share/fedokawaii/` (the lock screen's pictures, `wallpapers.list`, the pack in `wallpapers/`, `upstream/`) | `~/.cache/dwl.log`, `waybar.log`, `fedokawaii-theme.log`, `fedokawaii/` (the drawn wallpapers and previews) · `~/.local/state/fedokawaii/` (each theme's wallpaper, stamps, `backup/`, `lazy-lock/`) |
 | upkeep (Super+U) | `~/.config/fedokawaii/upkeep.conf` (the season) · `~/.config/systemd/user/fedokawaii-remind.{timer,service}` (the reminder) | — | `~/.cache/fedokawaii/` (when the next Fedora came out, the day of the last reminder) |
 | foot and bash | `~/.config/foot/foot.ini` · `~/.bashrc.d/fedokawaii.sh` · `~/.config/readline/inputrc` | `~/.local/state/bash/history` · zoxide's folders: `~/.local/share/zoxide/` | `~/.cache/fedokawaii/` (fzf's and zoxide's shell code) |
 | the clipboard | — | `~/.cache/cliphist/db` (the history) | |
@@ -16396,7 +16373,7 @@ the full lists are in §7.2 (and on screen with **Super+/**) for the desktop, §
 | **Super+Return · Space · B · E** | terminal · launcher · Firefox · files (yazi) |
 | **Super+X · V · /** | quick settings · clipboard history · every key, searchable |
 | Super+A · C · W | sound · calendar · wallpaper |
-| Super+N · Z | notes (again to put them away) · shrink what you copied |
+| Super+N · Z | notes (again to close them) · shrink what you copied |
 | **Super+Q** | close the window |
 | **Super+J / K** | focus the next · previous window |
 | Super+H / L | the spiral's first window narrower · wider |

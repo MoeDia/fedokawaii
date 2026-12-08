@@ -99,7 +99,7 @@ PKG_DESKTOP=(
   pipewire wireplumber pipewire-pulseaudio pipewire-alsa  # audio (Pulse API for Firefox; ALSA for programs
                                                           #   that open it directly)
   pipewire-utils                                          # pw-dump: the audio popup lists outputs/inputs from it
-  wiremix playerctl cava                                  # per-app mixer (a terminal window), media keys, the bar's music meter
+  wiremix playerctl                                       # per-app mixer (a terminal window), media keys
                                                           #   (sound processing, an equaliser: PipeWire's own modules — no package)
   waybar mako foot                                        # bar, notifications, terminal (the launcher and menus: kawa-panel)
   gtk-layer-shell                                         # quick settings: kawa-panel (GTK 3 and Python's

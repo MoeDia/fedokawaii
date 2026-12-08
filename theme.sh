@@ -279,6 +279,9 @@ retire .config/pipewire/pipewire.conf.d/60-clean-mic.conf 'libpipewire-module-ec
 #   all the time: kawa-sharesound links what a share needs for just as long (a PipeWire that read it
 #   keeps the node until its next start, which the desktop's lists never show)
 retire .config/pipewire/pipewire.conf.d/60-share.conf 'share_sink'
+#   ~/.config/fedokawaii/cava.conf — the bar's music meter went (S225.18: the now-playing tile is
+#   still, nothing animates); cava is no longer installed or run
+retire .config/fedokawaii/cava.conf 'the bar.s music meter'
 #   ~/.bashrc.d/scriptorium.sh — this project's old name: a second prompt and its aliases
 retire .bashrc.d/scriptorium.sh 'scriptorium'
 #   ~/.local/bin/kawa-audio — the old fuzzel sound menu: the sound panel (kawa-panel --sound)
@@ -1110,7 +1113,6 @@ if pgrep -u "$TARGET_UID" -x dwl >/dev/null; then
   live() { U env WAYLAND_DISPLAY="$WD" systemd-run --user --scope --quiet --collect -- "$@" >/dev/null 2>&1 || true; }
   live kawa-display
   live kawa-theme apply                    # terminals, bar, notifications, GTK, Qt, wallpaper
-  live kawa-warm --renew clip              # (its window as now drawn; the notes hold your page)
   log "reloaded the theme in the running session (new fonts, foot settings and dwl apply at next login)"
 fi
 # ── 6b. the clean mic, out of a sound server that started with it ────────────

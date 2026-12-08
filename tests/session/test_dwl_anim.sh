@@ -36,7 +36,7 @@ grep -qF 'c->animt0 = c->animlast = 0;' "$P" && _ok || _no "a move's clock set a
 case_ "a new window unrolls only once it has drawn itself at its size (showclient from the commit that acks it): an app's window its own frame the edge (hairline and stair, tiled or floating: S222), its foot travelling down from closed (its two edges one on the other: the stairs' 12 px); a popup (a warm or float window) between its two rods; the picture uncovered, never scaled"
 grep -q '^+		showclient(c, 1);' "$P" && grep -q '^+	showclient(data, 0);' "$P" && _ok || _no "the unroll not tied to the acked first frame"
 s=$(added showclient)
-has "$s" 'animstart(c, AnimUnroll);   /* (a warm window its key started, a popup: it unrolls) */'
+has "$s" 'animstart(c, AnimUnroll);   /* (a popup: it unrolls between its rods) */'
 has "$s" 'animstart(c, AnimUnroll);   /* (an app'"'"'s window: its frame the edge; its first step set'
 has "$(added rolledheight)" 'return popup ? MIN(h, 2 * ROD_T) : MIN(h, 2 * STAIR_N);' "closed: a window's two stairs (12), floating too (S222)"
 has "$(added drawnheight)" 'lo = rolledheight(ispopup(c), h);'
@@ -49,9 +49,7 @@ has "$f" 'if (c->anim == AnimUnroll && ispopup(c))   /* (a popup is a scroll: it
 has "$f" 'scrollrods(&c->rods, c->scene, 0, 0, w, c->geom.height, unrollopen(c), 1.0);'
 has "$f" 'wlr_scene_node_set_enabled(&c->scene_surface->node, 0);' "an empty cut: the picture off"
 grep -q '^+	applyframe(c);$' <(sed -n '/^ resize(Client \*c/,/^ }/p;/^+resize(/,/^+}/p' "$P"; grep -A2 'the scene: the window at its place' "$P") && _ok || _no "a relayout mid-move is followed"
-has "$(added warmanimok)" 'return animations && !locked && c && c->mon;'
-has "$(sed -n '/^+warmshow(Client \*c)$/,/^+}/p;/^ warmshow(Client \*c)$/,/^ }/p' "$P")" 'animstart(c, AnimUnroll);'
-has "$(sed -n '/^+warmshow(Client \*c)$/,/^+}/p;/^ warmshow(Client \*c)$/,/^ }/p' "$P")" 'f = c->rolling ? ghostopen(c->rolling) : 0;' "shown again while it rolled up: it unrolls from there"
+has "$(added popupanimok)" 'return animations && !locked && c && c->mon;'
 
 case_ "closed or put away: a ghost of its last pictures rolls up into its top edge (de), from as far as it was open, in that share of anim_close_ms — the same buffers kept by the scene, cut each frame (partcut: their own part of the buffer, never scaled), its frame and stair laid out where it ends (a popup between its rods); the window itself gone at once"
 g=$(added ghostscroll)
@@ -65,7 +63,6 @@ has "$a" 'int n = STAIR_N, lo = rolledheight(g->popup, g->h);'
 has "$a" 'framelayout(g->w, hv, g->o, r);' "a closing window's frame the one it wore"
 has "$a" 'ghostcut(g, &(struct wlr_box){ g->o, g->o, g->w - 2 * g->o, MAX(hv - 2 * g->o, 0) });'
 has "$a" 'scrollrods(&g->rods, g->tree, 0, 0, g->w, g->h, open, 1.0);'
-has "$(added ghostopen)" 'return g->from * (1.0 - de(animnow(g->t0, g->ms)));'
 p=$(added partcut)
 has "$p" 'wlr_fbox_transform(&t, &n, wlr_output_transform_invert(b->transform), 1, 1);'
 has "$p" 'wlr_scene_buffer_set_dest_size(b, v.width, v.height);'
@@ -74,12 +71,10 @@ has "$(added ghostbuffer)" 'n->point_accepts_input = ghostinput;'
 u=$(cat "$P")   # (upstream functions: their lines in the hunks)
 has "$u" 'if (c->scene->node.enabled && !c->awaitmap && VISIBLEON(c, c->mon)'
 has "$u" 'ghostscroll(c, c->anim == AnimUnroll ? unrollopen(c) : 1.0);'
-w=$(added warmhide)
-has "$w" 'f = c->anim == AnimUnroll ? unrollopen(c) : 1.0;'
-has "$w" 'ghostscroll(c, f);'
-has "$w" 'wlr_scene_node_set_enabled(&c->scene->node, 0);'
 has "$(added ghostfree)" 'g->of->rolling = NULL;'
-lacks "$(sed -n '/^+warmshow(Client \*c)$/,/^+}/p;/^ warmshow(Client \*c)$/,/^ }/p' "$P")" "ghostscroll" "shown: never a ghost"
+for gone in warm warmshow warmhide warmclient warmhook warmage warmcmd warmfifo iswarm warmanimok animrollfrom ghostopen animnow; do
+  [[ -z $(added "$gone") ]] && _ok || _no "$gone() is still in the patch (S225.13: no warm windows)"
+done
 case_ "cheap (§11): the unroll and the roll-up only move and cut scene nodes and size the rods' rects — no buffer of their own, no shader; dwl linked without GLES (the circle and its shader gone)"
 for fn in applyframe ghostapply ghostscroll; do
   lacks "$(added $fn)" 'wlr_renderer_begin_buffer_pass' "$fn composes a picture"
@@ -141,8 +136,8 @@ grep -q '^+		if (g->mon == m)$' "$P" && grep -A1 '^+	wl_list_for_each_safe(g, gt
 grep -q '^+		wl_list_for_each_reverse(g, &ghosts, link)' "$P" && _ok || _no "a focused neighbour is raised over the ghost"
 case_ "tearing (async) flips only while FreeSync is on for the screen (vrr 1)"
 grep -q '^+	if (m->vrr == 1 && (c = focustop(m)) && c->isfullscreen && client_surface(c)$' "$P" && _ok || _no "async flips without FreeSync"
-case_ "never a full-screen window, a warm one, an unmanaged one, or under the lock"
-grep -q '!locked && c && c->mon && !c->isfullscreen' <(added animok) && grep -q '!iswarm(c) && !client_is_unmanaged(c)' <(added animok) \
+case_ "never a full-screen window, an unmanaged one, or under the lock"
+grep -q '!locked && c && c->mon && !c->isfullscreen' <(added animok) && grep -q '&& !client_is_unmanaged(c)' <(added animok) \
   && _ok || _no "an exclusion is missing"
 case_ "a move waits while its monitor is held for a window to draw its new size (its clock moved on: nothing lost to an unshown frame)"
 grep -q '^+		held = pending && m->holding && !m->holdover;' "$P" && [[ $(grep -c 'animheld(' <(added animframe)) == 2 ]] \
@@ -164,9 +159,9 @@ case_ "arrange: an X11 window shown again is told it is not minimised (a Wine ga
 grep -q '^+			if (VISIBLEON(c, m) && client_is_x11(c) && !client_is_unmanaged(c)$' "$P" \
   && grep -q '^+				wlr_xwayland_surface_set_minimized(c->surface.xwayland, 0);$' "$P" && _ok || _no "arrange leaves it minimised"
 
-case_ "Super+Q on a warm window (notes, the clipboard, the system menu) puts it away, its page saved — never ends it mid-line"
+case_ "Super+Q asks the focused window to close, whatever it is (no warm windows since S225.13: the notes save as they are typed)"
 k=$(sed -n '/^[ +]killclient(const Arg \*arg)$/,/^[ +]}$/p' "$P")
-grep -q 'if (sel && iswarm(sel))' <<<"$k" && grep -q 'warmhide(sel, 1);' <<<"$k" && _ok || _no "killclient closes a warm window"
+! grep -q 'warm' <<<"$k" && ! grep -q '^-' <<<"$k" && _ok || _no "killclient is no longer upstream's"
 case_ "windows 8 px from the screen's edges and from the bar's lower hairline (outergappx: their edges on the bar's outer tiles' hairlines, x 8 and 1911; their tops on y 44), 8 apart (gappx)"
 grep -q '^static const unsigned int outergappx *= 8;' "$CH" && grep -q '^static const unsigned int gappx *= 8;' "$CH" \
   && grep -q 'int n = 0, gap = (int)outergappx;' "$P" && _ok || _no "the edge gap"
@@ -224,7 +219,8 @@ has "$c" 'cursor_mgr = washmgr ? washmgr : wlr_xcursor_manager_create(NULL, 24);
 has "$(added washend)" 'if (washcursor && !washing()) {'
 has "$(added washend)" $'if (washold && !washing()) {\n+\t\twlr_xcursor_manager_destroy(washold);'
 case_ "the fifo: \"wash cover PATH\", \"wash go\", \"wash drop\"; locking drops it; a GPU reset and a monitor going end it"
-has "$(sed -n '/^+warmcmd(/,/^+}/p' "$P")" 'washcmd(line + 5);'
+has "$(sed -n '/^+fifocmd(/,/^+}/p' "$P")" 'washcmd(line + 5);'
+has "$(cat "$P")" '"%s/dwl-cmd", dir)' "the fifo's name: dwl-cmd"
 c=$(added washcmd)
 has "$c" 'wl_event_source_timer_update(washtimer, any ? anim_wash_hold_ms : 0);'; has "$c" 'washtimeout(NULL);'; has "$c" 'washdrop();'
 grep -q '^+	washdrop();                       /\* (under the lock: nothing to wash) \*/' "$P" && _ok || _no "locking drops it"

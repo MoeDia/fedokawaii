@@ -154,7 +154,7 @@ put() {
 }
 newest() { ls "$CLIP_DB" | sort -n | tail -n1; }
 open_window() {
-  rm -f "$TMP/close"; : >"$XDG_RUNTIME_DIR/kawa-warm-clip.shown"; kawa-clip --tui & WIN=$!
+  rm -f "$TMP/close"; kawa-clip --tui & WIN=$!
   on_exit "touch '$TMP/close' 2>/dev/null; kill $WIN 2>/dev/null"
   for _ in {1..100}; do [[ -s $XDG_RUNTIME_DIR/kawa-clip.current ]] && break; sleep 0.05; done
 }

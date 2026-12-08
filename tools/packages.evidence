@@ -14,7 +14,6 @@ bash-completion|fedora|https://packages.fedoraproject.org/search?query=bash-comp
 bat|fedora|https://packages.fedoraproject.org/search?query=bat|2026-10-14|manifest 2026-10-14
 bluez|fedora|https://packages.fedoraproject.org/search?query=bluez|2026-10-14|manifest 2026-10-14
 cage|fedora|https://packages.fedoraproject.org/search?query=cage|2026-10-14|manifest 2026-10-14
-cava|fedora|https://packages.fedoraproject.org/search?query=cava|2026-10-14|manifest 2026-10-14
 claude-code|claude-code|https://code.claude.com/docs/en/setup|2026-10-20|baseurl downloads.claude.ai/claude-code/rpm/stable; key fingerprint 31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
 cliphist|fedora|https://packages.fedoraproject.org/search?query=cliphist|2026-10-14|manifest 2026-10-14
 dconf|fedora|https://packages.fedoraproject.org/search?query=dconf|2026-10-14|manifest 2026-10-14

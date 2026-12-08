@@ -14,7 +14,6 @@
 #                 settings answer through it); waits until its fifo is there (3 s at most)
 #   ready         waits until the panel's main loop answers (its fifo is there long before GTK has loaded: under
 #                 load a first menu can wait seconds): a menu asked for, seen taken, put away
-#   warm          the warm windows started put away, as autostart starts them (Super+U, N, V)
 #   say WORDS     a line in OUT/play.log (what the play saw: a file's state, a count …)
 # shellcheck shell=bash
 at()    { wlrctl pointer move -8000 -8000 && wlrctl pointer move "$1" "$2"; sleep 0.05; }
@@ -23,7 +22,6 @@ click() { wlrctl pointer click "${1:-left}"; sleep 0.05; }
 key()   { local k; for k; do wtype -s 300 -k "$k"; sleep 0.05; done; }   # (-s: the virtual keyboard there before its key)
 text()  { wtype -s 300 -- "$1"; }
 chord() { wtype -s 300 -M "$1" -k "$2" -m "$1"; sleep 0.05; }
-warm()  { kawa-warm --start >/dev/null 2>&1 & sleep 1.5; }
 shot()  { if (($# > 1)); then grim -g "${*:2}" "$KIT_OUT/$1.png"; else grim "$KIT_OUT/$1.png"; fi; }
 nap()   { sleep "$1"; }
 say()   { printf '%s\n' "$*" >>"$KIT_OUT/play.log"; }

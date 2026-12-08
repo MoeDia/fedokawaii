@@ -13,7 +13,7 @@
 set -u
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
 run=${XDG_RUNTIME_DIR:-/run/user/$UID}
-fifo=$run/dwl-warm                      # dwl reads its commands here (dwl.patch: warmfifo)
+fifo=$run/dwl-cmd                      # dwl reads its commands here (dwl.patch: cmdfifo)
 case ${1:-} in
   cover)
     [[ -p $fifo ]] || exit 0

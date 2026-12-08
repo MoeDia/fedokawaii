@@ -12,7 +12,7 @@ out=$(mktemp -d /dev/shm/regress-popup.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 keys=(c u n v x a w r slash space)
 {
-  echo "panel; warm; nap 1"; echo "at 300 700"
+  echo "panel; nap 1"; echo "at 300 700"
   for a in "${keys[@]}"; do for b in "${keys[@]}"; do
     [[ $a == "$b" ]] && continue
     echo "chord logo $a; nap 1.2"; echo "chord logo $b; nap 1.8"; echo "shot $a-then-$b"

@@ -37,7 +37,7 @@ if cols.size:
     print(cols[0], end + 1, ys[0], ys[-1] + 1)
 PY_END
 read -r x0 x1 y0 y1 <"$KIT_OUT/box" || exit 0
-f=$XDG_RUNTIME_DIR/dwl-warm
+f=$XDG_RUNTIME_DIR/dwl-cmd
 mv "$f" "$f.dwl" && mkfifo "$f"
 timeout 6 head -n 1 "$f" >"$KIT_OUT/clicked" & reader=$!
 nap 0.3

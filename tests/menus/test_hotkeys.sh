@@ -6,9 +6,9 @@
 # real scripts: the popups' terminal windows (kawa-term --float; footclient a stand-in whose
 # window is a process), quick settings, the sound panel and every panel menu (the real
 # kawa-panel's decisions, headless_panel.py, behind its real fifo), the launcher (the panel's
-# too: kawa-menu --launcher, "toggle launcher") and the region picker (slurp a stand-in). The warm windows' keys (notes, the
-# clipboard, the system menu) are dwl's own toggle, no command run: each names a window
-# kawa-warm knows (their parity: tests/session/test_warm.sh). And every key config.h binds is
+# too: kawa-menu --launcher, "toggle launcher") and the region picker (slurp a stand-in). Notes (Super+N) and the
+# clipboard (Super+V) are spawn keys like the others: their command is one kawa-term --float --once window,
+# so the same key closes it (S225.13: no warm windows). And every key config.h binds is
 # one of these, or named here as not opening anything to toggle (a new key must say which).
 . "$(dirname "$0")/../lib/harness.sh"
 command -v python3 >/dev/null || { echo "test_hotkeys: skipped — needs python3"; exit 0; }
@@ -17,11 +17,11 @@ nap() { sleep "$1"; }
 CH=$REPO/src/dwl/config.h
 
 # KEY → what it opens: float (a popup terminal window), panel (quick settings, the sound panel,
-# a panel menu), launcher, picker, warm (a warm window: dwl's warm toggle)
+# a panel menu), launcher, picker
 declare -A TOGGLE=(
   [Super+x]=panel [Super+a]=panel [Super+c]=panel [Super+slash]=panel [Super+Shift+e]=panel
   [Super+Shift+u]=panel [Super+d]=panel [Super+space]=launcher [Super+u]=panel
-  [Super+w]=float [Super+v]=warm [Super+n]=warm
+  [Super+w]=float [Super+v]=float [Super+n]=float
   [Print]=picker [Super+Print]=picker [Super+Shift+Print]=picker
   [Super+Shift+s]=picker [Super+Shift+a]=picker [Super+Shift+x]=picker
 )
@@ -37,8 +37,7 @@ HELD=" XF86AudioRaiseVolume XF86AudioLowerVolume XF86MonBrightnessUp XF86MonBrig
 
 HELD=" ${HELD//$'\n'/ } " NOT_TOGGLES=" ${NOT_TOGGLES//$'\n'/ } "   # (one line each: a key between spaces)
 
-# every spawn binding of config.h: "FUNC<TAB>KEY<TAB>COMMAND" (KEY as Super+Shift+x); a warm
-# one: "warm<TAB>KEY<TAB>NAME"
+# every spawn binding of config.h: "FUNC<TAB>KEY<TAB>COMMAND" (KEY as Super+Shift+x)
 bindings() {
   python3 -I - "$CH" <<'EOF'
 import re, sys
@@ -47,7 +46,7 @@ cmds = {m.group(1): " ".join(re.findall(r'"([^"]*)"', m.group(2)))
         for m in re.finditer(r"static const char \*(\w+)\[\]\s*=\s*\{(.*?)\};", t)}
 keys = t[t.index("static const Key keys[]"):]
 keys = keys[:keys.index("};")]
-for m in re.finditer(r'\{\s*([\w|]+),\s*XKB_KEY_(\w+),\s*(spawn\w*|warm),\s*(SHCMD\("(.*)"\)|\{\s*\.v\s*=\s*(\w+)\s*\}|\{\s*\.v\s*=\s*"([\w-]+)"\s*\})\s*\}', keys):
+for m in re.finditer(r'\{\s*([\w|]+),\s*XKB_KEY_(\w+),\s*(spawn\w*),\s*(SHCMD\("(.*)"\)|\{\s*\.v\s*=\s*(\w+)\s*\}|\{\s*\.v\s*=\s*"([\w-]+)"\s*\})\s*\}', keys):
     mods = [] if m.group(1) == "0" else m.group(1).split("|")
     name = "+".join({"MODKEY": "Super", "SHIFT": "Shift", "CTRL": "Ctrl"}[x] for x in mods)
     cmd = (m.group(5).replace('\\"', '"') if m.group(5) is not None
@@ -65,15 +64,16 @@ while IFS=$'\t' read -r f k c; do
   [[ $HELD == *" $k "* ]] && _no "$k should repeat while held, but is $f"
 done < <(bindings)
 ((n > 30)) && _ok || _no "only $n bindings read from config.h"
-case_ "the warm keys (Super+N, Super+V): dwl's warm toggle, each on a window kawa-warm knows (Super+U: a menu of the panel's, kawa-system)"
-sandbox; w=""
+case_ "Super+N and Super+V are spawn keys (no warm toggle left in config.h) whose command opens one kawa-term --float --once window"
+sandbox
+eq "$(grep -c 'warm' "$CH")" 0 "(config.h names no warm window)"
 while IFS=$'\t' read -r f k c; do
-  [[ $f == warm ]] || { [[ ${TOGGLE[$k]:-} == warm ]] && _no "$k is $f ($c), not warm"; continue; }
+  case $k in Super+n|Super+v) ;; *) continue ;; esac
+  eq "$f" spawn "$k is a plain spawn"
   w+="$k:$c "
-  [[ ${TOGGLE[$k]:-} == warm ]] || _no "$k is warm here but not in TOGGLE"
-  XDG_RUNTIME_DIR=$TMP kawa-warm "$c" 2>/dev/null; [[ $? == 1 ]] && _ok || _no "kawa-warm does not know \"$c\" ($k)"
+  [[ $(grep -cE '^\s*exec kawa-term --float --once ' "$REPO/bin/$c") -ge 1 ]] && _ok || _no "bin/$c does not exec kawa-term --float --once"
 done < <(bindings)
-eq "$w" "Super+v:clip Super+n:notes "
+eq "$w" "Super+v:kawa-clip Super+n:kawa-notes "
 
 # ── the stand-ins ─────────────────────────────────────────────────────────────────────────
 setup() {
@@ -126,7 +126,7 @@ settle() {   # settle KIND WANT — the state once it stops changing (WANT reach
 declare -A CMD=()
 while IFS=$'\t' read -r _ k c; do CMD[$k]=$c; done < <(bindings)
 for k in ${HOTKEYS:-Super+x Super+a Super+c Super+slash Super+Shift+e Super+Shift+u Super+d Super+space \
-         Super+w Print Super+Print Super+Shift+Print Super+Shift+s Super+Shift+a Super+Shift+x}; do
+         Super+w Super+n Super+v Print Super+Print Super+Shift+Print Super+Shift+s Super+Shift+a Super+Shift+x}; do
   kind=${TOGGLE[$k]} cmd=${CMD[$k]:-}
   case_ "$k ($cmd, $kind): pressed fast, every press counts — open after an odd number of presses, closed after an even one"
   [[ -n $cmd ]] || { _no "not in config.h"; continue; }

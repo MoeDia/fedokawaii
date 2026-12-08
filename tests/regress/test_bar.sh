@@ -2,7 +2,7 @@
 # tests/regress/test_bar.sh — never again the bar growing with a title (r26-fu-4: 46 px with Arabic,
 # emoji, Thai), a stray pixel in the television (r27-bar-10, the master's trace), the weather's sun
 # taken for the brightness icon (r27-bar-13), or Steam on the bar (the owner, 27 Oct). The pixels of
-# the running bar: tools/regress/bar-titles.sh and tv-frames.sh; here what makes them.
+# the running bar: tools/regress/bar-titles.sh; here what makes them.
 . "$(dirname "$0")/lib.sh"
 . "$REPO/tests/session/lib.sh"
 session_sandbox

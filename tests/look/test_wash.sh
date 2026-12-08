@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # tests/look/test_wash.sh — kawa-wash, a theme switch's three words to dwl (its fifo,
-# $XDG_RUNTIME_DIR/dwl-warm): "cover" waits for dwl's "covered" (a fifo of its own in the runtime
+# $XDG_RUNTIME_DIR/dwl-cmd): "cover" waits for dwl's "covered" (a fifo of its own in the runtime
 # folder, gone afterwards) and never holds a change up for more than a second; "go" and "drop" are
 # one line each; outside the desktop, nothing at once. dwl's side (the snapshot, the cover gone at once, the
 # pointer) is tools/regress/wash.sh: headless, on the GPU.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
-F=$XDG_RUNTIME_DIR/dwl-warm
+F=$XDG_RUNTIME_DIR/dwl-cmd
 
 case_ "--help, and wrong use: exit 2"
 rc 0 kawa-wash --help; has "$(kawa-wash --help)" "kawa-wash cover"

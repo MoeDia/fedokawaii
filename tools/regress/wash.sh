@@ -28,7 +28,7 @@ magick -size 1920x1080 xc:'#c03020' "$out/old.png" && magick -size 1920x1080 xc:
 cat >"$out/inside.sh" <<EOF
 O=$out R=\$XDG_RUNTIME_DIR
 ask() { mkfifo "\$R/a\$1"; exec 3<>"\$R/a\$1"; t0=\$(date +%s%N)
-  echo "wash cover \$R/a\$1" 1<>\$R/dwl-warm; read -r -t 2 ans <&3; t1=\$(date +%s%N)
+  echo "wash cover \$R/a\$1" 1<>\$R/dwl-cmd; read -r -t 2 ans <&3; t1=\$(date +%s%N)
   echo "\$1 \$ans \$(( (t1 - t0) / 1000000 ))" >>\$O/answers; exec 3<&-; }
 swaybg -i \$O/old.png -m fill >/dev/null 2>&1 & sb=\$!
 sleep 0.6; wlrctl pointer move 960 540; sleep 0.2
@@ -39,7 +39,7 @@ for p in \$(pgrep -x dwl); do tr '\\0' '\\n' </proc/\$p/environ 2>/dev/null | gr
 sleep 0.2
 grim \$O/covered.png
 echo "go \$(cat /proc/uptime)" >>\$O/marks
-echo "wash go" 1<>\$R/dwl-warm
+echo "wash go" 1<>\$R/dwl-cmd
 sleep 0.55; grim \$O/mid.png
 sleep 1.0; grim \$O/after.png
 ask 2
@@ -47,7 +47,7 @@ sleep 4.6; grim \$O/self.png
 ask 3
 kill \$sb; swaybg -i \$O/old.png -m fill >/dev/null 2>&1 & sb=\$!
 sleep 0.5
-echo "wash drop" 1<>\$R/dwl-warm
+echo "wash drop" 1<>\$R/dwl-cmd
 sleep 0.2; grim \$O/dropped.png
 EOF
 bash "$here/../hl-dwl.sh" "$out/inside.sh" --dwl "$dwl" --keep "$out/k" --time 40 >/dev/null 2>&1 \

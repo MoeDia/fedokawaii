@@ -1,21 +1,19 @@
 #!/usr/bin/env bash
 # tests/status/test_nowplaying.sh — kawa-nowplaying: its label on the right of the bar (one
 # long-running script feeding waybar JSON: the picture — the cassette for sound, the television
-# for a video, standing still while paused —, then the title, a red rule and the artist), the
-# sound's wings either side of the clock (kawa-nowplaying --wing left|right, fed through their
-# fifos by that same script) and the media keys (kawa-nowplaying play-pause|next|previous).
+# for a video, one drawing that never steps —, then the title, a dash and the artist) and the
+# media keys (kawa-nowplaying play-pause|next|previous). S225.18: nothing on the tile moves and
+# there is no meter, so no cava, no wings, no counter of frames: a line goes to the bar only when
+# the label changes, and a stand-in cava and pw-metadata record that they are never run.
 # playerctl is fake_playerctl: the players and what `--follow` reports come from a script of
-# steps; cava is fake_cava (the meter frames in $NP/frames, however many, then quiet). Every
-# line the bar gets must parse as JSON, and its text as Pango markup.
+# steps. Every line the bar gets must parse as JSON, and its text as Pango markup.
 . "$(dirname "$0")/lib.sh"
 setup() {
   box; . "$HOME/.config/fedokawaii/icons.sh"
   export NP=$TMP/np; mkdir -p "$NP/steps"; : >"$NP/players"
   stub playerctl 'exec bash '"$SD"'/fake_playerctl "$@"'
-  stub cava 'exec bash '"$SD"'/fake_cava "$@"'
-  stub pw-metadata 'exec bash '"$SD"'/fake_pwmeta "$@"'
+  stub cava; stub pw-metadata
 }
-# P INSTANCE STATUS ARTIST TITLE [URL [ART]] — a player as playerctl's format prints it: six
 # fields, its address (xesam:url) and its picture's address (mpris:artUrl) empty unless given
 P() { printf '%s\x1f%s\x1f%s\x1f%s\x1f%s\x1f%s' "$1" "$2" "$3" "$4" "${5:-}" "${6:-}"; }
 FILM=file:///home/dia/downloads/film.mkv                 # a video's address, as mpv gives it
@@ -40,32 +38,29 @@ for l in sys.argv[1].splitlines():
 markup_ok() { [[ $(shown "$1") != *"BAD MARKUP"* ]] && _ok || _no "not Pango markup: $(shown "$1" | grep 'BAD MARKUP' | head -n 2)"; }
 last() { shown "$1" | tail -n 1; }
 # minipath TOOL… — a PATH of the stubs, the repository's helpers and just these tools (so a
-# real playerctl or cava installed on this machine is never reached)
+# real playerctl installed on this machine is never reached)
 minipath() {
   mkdir -p "$TMP/bin"; local c; for c; do ln -sf "$(command -v "$c")" "$TMP/bin/$c"; done
   printf '%s' "$STUBS:$REPO/bin:$TMP/bin"
 }
 alive() { local p; for p in $(cat "$@" 2>/dev/null); do kill -0 "$p" 2>/dev/null && return 0; done; return 1; }
-clean() { local p; for p in $(cat "$NP/pids" "$NP/cava.pids" "$NP/pwmeta.pids" 2>/dev/null); do kill "$p" 2>/dev/null; done; }
+clean() { local p; for p in $(cat "$NP/pids" 2>/dev/null); do kill "$p" 2>/dev/null; done; }
 # strip LINE — a shown label's words: its class and its ICON_BAR_* picture taken off
 strip() {
   local t=${1#*|} v
-  for v in ICON_BAR_CASSETTE_A ICON_BAR_CASSETTE_B ICON_BAR_TV_{0..3}; do [[ $t == "${!v}"* ]] && { t=${t#"${!v}"}; break; }; done
+  for v in ICON_BAR_CASSETTE_A ICON_BAR_TV_0; do [[ $t == "${!v}"* ]] && { t=${t#"${!v}"}; break; }; done
   printf '%s' "$t"
 }
-# pic LINE — the picture a shown label (class|text) starts with: 0–3 the television's four
-# frames, a b the cassette's two, - none of them
+# pic LINE — the picture a shown label (class|text) starts with: 0 the television, a the
+# cassette, - neither (the tile has just these two, each one drawing)
 pic() {
-  local t=${1#*|} v n k=-
-  for n in 0 1 2 3; do v=ICON_BAR_TV_$n; [[ $t == "${!v}"* ]] && k=$n; done
+  local t=${1#*|} k=-
+  [[ $t == "$ICON_BAR_TV_0"* ]] && k=0
   [[ $t == "$ICON_BAR_CASSETTE_A"* ]] && k=a
-  [[ $t == "$ICON_BAR_CASSETTE_B"* ]] && k=b
   printf '%s' "$k"
 }
 # pics OUT — the picture of every label the bar sent, in order (the hidden lines left out)
 pics() { local l s=""; while IFS= read -r l; do [[ -n ${l#*|} ]] && s+=$(pic "$l"); done < <(shown "$1"); printf '%s' "$s"; }
-# cava_frames N [LEVEL] — what the fake cava gives: N meter frames, every band at LEVEL (1)
-cava_frames() { local f="" i; for i in {1..16}; do f+="${2:-1};"; done; for ((i = 0; i < ${1:?}; i++)); do printf '%s\n' "$f"; done >"$NP/frames"; }
 # png W H FILE — a real PNG, W by H pixels (one bit deep, all white: a few hundred bytes);
 # art W H — a player's picture: the file:// address of a PNG that size, made in the sandbox
 png() {
@@ -77,28 +72,6 @@ raw = (b"\0" + b"\xff" * ((w + 7) // 8)) * h
 open(f, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 1, 0, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))' "$1" "$2" "$3"
 }
 art() { local f=$TMP/art-$1x$2.png; [[ -e $f ]] || png "$1" "$2" "$f"; printf 'file://%s' "$f"; }
-# colour NAME [THEME] — that colour (C_FAINT …) in the theme in use, or in THEME (dark, light);
-# columns HEIGHT… — the wings' markup for those column heights, in the theme in use: each one's
-# eq icon in its height's ink (colors.sh: C_WING, one ink a height, 1 to 10 px)
-colour() (
-  local d=current; [[ -n ${2:-} ]] && d=themes/$2
-  # shellcheck source=/dev/null
-  . "$HOME/.config/fedokawaii/$d/colors.sh"; printf '%s' "${!1}"
-)
-columns() {
-  local ink s="" d v; read -r -a ink <<<"$(colour C_WING)"
-  for d; do v=ICON_EQ_$d; s+="<span color='#${ink[d]}'>${!v}</span>"; done
-  printf '%s' "$s"
-}
-# wings_up — both wings' modules running, as waybar runs them (their lines in $TMP/wing-left,
-# $TMP/wing-right); wings_down — ended, as waybar ends them
-wings_up() {
-  local s; for s in left right; do kawa-nowplaying --wing "$s" >"$TMP/wing-$s" 2>&1 & WINGS+=($!); done
-  for _ in {1..100}; do [[ -s $XDG_RUNTIME_DIR/kawa-nowplaying/wing-left.pid && -s $XDG_RUNTIME_DIR/kawa-nowplaying/wing-right.pid ]] && break; sleep 0.02; done
-}
-wings_down() { local p; sleep 0.3; for p in "${WINGS[@]}"; do kill "$p" 2>/dev/null; wait "$p" 2>/dev/null; done; WINGS=(); }
-WINGS=()
-EQ() { local s="" c; for c; do s+=$(eval "printf %s \"\$ICON_EQ_$c\""); done; printf '%s' "$s"; }
 
 # ── no player, one player ────────────────────────────────────────────────────
 case_ "no player: one empty line (the module hidden), then nothing more"
@@ -106,7 +79,7 @@ setup; step ""
 out=$(bar); r=$?
 eq "$out" '{"text":""}'; eq "$r" 0 "ends when the player watcher ends (waybar starts it again)"
 
-case_ "a song plays: the cassette, the title, a red rule, then the artist in the quiet ink (faint); class playing"
+case_ "a song plays: the cassette, the title, a dash, then the artist; class playing"
 setup; step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"
 out=$(bar)
 json_lines "$out"; markup_ok "$out"
@@ -118,95 +91,57 @@ setup; step "$(P spotify Paused 'Cool' 'Song')"; eq "$(bar | tail -n 1 | python3
 setup; step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"; out=$(bar)
 has "$(tail -n 1 <<<"$out")" "\"${ICON_BAR_CASSETTE_A}<span line_height='8192'>Plastic Love - Mariya Takeuchi</span>\"" "one ink: a dash, then the artist; the title's line under the sign's 12 px (14 grew the bar 2 px while it played, 12 one under a taller face: bar-titles.sh)"
 
-case_ "… with sound: the meter in the wings either side of the clock (8 thin columns each, 0–9 — a pixel a level, 1 to 10 px —, lowest notes nearest the clock), each column in its height's ink — our red rising, dim at the floor to bright at the top; the label the cassette and the words alone"
-setup; printf '%s\n' "0;1;2;3;4;5;6;4;3;2;1;0;0;1;2;6;" "0;2;4;7;8;9;6;3;9;3;1;0;0;5;8;6;" >"$NP/frames"
-step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"
-wings_up; out=$(bar); wings_down
-json_lines "$out"; eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Plastic Love - Mariya Takeuchi"
-L=$(cat "$TMP/wing-left") Rw=$(cat "$TMP/wing-right")
-json_lines "$L"; json_lines "$Rw"; markup_ok "$L"; markup_ok "$Rw"
-eq "$(head -n 1 <<<"$L")" '{"text":""}' "a wing starts empty"
-eq "$(last "$L")" "playing|$(EQ 0 2 4 7 8 9 6 3)" "the left wing: the left channel"
-eq "$(last "$Rw")" "playing|$(EQ 9 3 1 0 0 5 8 6)" "the right wing: the right"
-read -r -a ladder <<<"$(colour C_WING)"
-eq "${#ladder[@]}" 10 "the theme gives ten inks: one a height, 1 to 10 px"
-eq "${ladder[9]}" "$(colour C_ACCENT)" "the highest column in the accent itself"
-eq "$(tail -n 1 <<<"$L")" "{\"text\":\"$(columns 0 2 4 7 8 9 6 3)\",\"class\":\"playing\"}" "every column its own span: its height's ink"
-eq "$(tail -n 1 <<<"$Rw")" "{\"text\":\"$(columns 9 3 1 0 0 5 8 6)\",\"class\":\"playing\"}" "… in the right wing too"
-eq "$(grep -o "color='#[0-9a-f]*'" <<<"$L$Rw" | sed "s/color='#//;s/'//" | sort -u)" "$(tr ' ' '\n' <<<"${ladder[*]}" | sort -u)" "heights 0 to 9 all drawn, in the ladder's ten inks and no other (no extra peak lamp, no asagi)"
-case_ "… in the light theme: the wings in its own ten reds, the rule and the artist in its inks, nothing of the dark theme's"
+case_ "… in the light theme: the same label, no colour of its own in it (the bar's style gives the inks)"
 setup; ln -sfn themes/light "$HOME/.config/fedokawaii/current"
-printf '%s\n' "0;2;4;7;8;9;6;3;9;3;1;0;0;5;8;6;" >"$NP/frames"
 step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"
-wings_up; out=$(bar); wings_down
-L=$(cat "$TMP/wing-left") Rw=$(cat "$TMP/wing-right")
-dark=$(. "$HOME/.config/fedokawaii/themes/dark/colors.sh"; printf '%s %s %s' "$C_WING" "$C_FAINT" "$C_ACCENT_TEXT")
-eq "$(tail -n 1 <<<"$L")" "{\"text\":\"$(columns 0 2 4 7 8 9 6 3)\",\"class\":\"playing\"}" "the left wing: the light ladder"
-eq "$(tail -n 1 <<<"$Rw")" "{\"text\":\"$(columns 9 3 1 0 0 5 8 6)\",\"class\":\"playing\"}" "the right wing: the light ladder"
-has "$(tail -n 1 <<<"$out")" "Plastic Love - Mariya Takeuchi</span>" "the label: no colour of its own"
-for c in $dark; do lacks "$out$L$Rw" "$c" "the dark theme's $c"; done
-case_ "… a switch from the dark theme to the light while it runs: the next label and the wings are in the new theme's inks (read again)"
-setup; : >"$NP/hold"; printf '%s\n' "0;2;4;7;8;9;6;3;9;3;1;0;0;5;8;6;" >"$NP/frames"
-step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')" "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love')"
-step "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love II')" "$(P spotify Playing 'Mariya Takeuchi' 'Plastic Love II')"
-read -r -a dk <<<"$(colour C_WING dark)"; read -r -a lt <<<"$(colour C_WING light)"
-wings_up; ( export NP_GAP=2; exec kawa-nowplaying ) >"$TMP/out" 2>/dev/null & np=$!
-waitfor 3 eval 'grep -q "\"playing\"" "$TMP/wing-right"' && _ok || _no "no meter frame in the first 3 s"
-ln -sfn themes/light "$HOME/.config/fedokawaii/current"
-waitfor 5 eval 'grep -q "Love II" "$TMP/out" && [[ $(tail -n 1 "$TMP/wing-right") == *"${lt[9]}"* ]]' && _ok || _no "the label or the wing never followed the switch"
-kill -TERM "$np"; wait "$np" 2>/dev/null; wings_down; clean
-first=$(grep -m 1 '"playing"' "$TMP/wing-right"); later=$(tail -n 1 "$TMP/wing-right")
-has "$first" "<span color='#${dk[9]}'>$ICON_EQ_9</span>" "the wing's first frame: the dark ladder"
-has "$later" "<span color='#${lt[9]}'>$ICON_EQ_9</span>" "the wing after the switch: the light ladder"
-lacks "$later" "${dk[9]}" "nothing of the dark ladder left"
-case_ "the wings: a module of their own each (--wing left|right), reading a fifo of its own; another side: misuse"
-for w in left right; do
-  [[ -p $XDG_RUNTIME_DIR/kawa-nowplaying/wing-$w && ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/wing-$w.pid ]] && _ok || _no "$w: its fifo, or a pid file left behind"
-done
-eq "$(stat -c %a "$XDG_RUNTIME_DIR/kawa-nowplaying")" 700
-rc 2 kawa-nowplaying --wing middle; rc 2 kawa-nowplaying --wing
-case_ "no wing running (the bar of a monitor without the clock): the label all the same, nothing written to a fifo nobody reads"
-setup; printf '%s\n' "5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;" >"$NP/frames"
-step "$(P spotify Playing A Song)"
-out=$(bar); eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song - A"; [[ ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/wing-left ]] && _ok || _no "a fifo made for a wing that never ran"
-case_ "… the reels turn while there is sound (every 12th frame: 5 a second at 60), not in silence"
-setup; cava_frames 24
-step "$(P spotify Playing A Song)"
-out=$(bar)
-has "$out" "$ICON_BAR_CASSETTE_B"; has "$out" "$ICON_BAR_CASSETTE_A"
-eq "$(pics "$out")" aba "the first reel, the second at the 12th frame, the first again at the 24th"
-setup; cava_frames 11; step "$(P spotify Playing A Song)"
-eq "$(pics "$(bar)")" a "11 frames: the reels wait"
-setup; cava_frames 12; step "$(P spotify Playing A Song)"
-eq "$(pics "$(bar)")" ab "the 12th frame turns them"
-setup; cava_frames 24 0
-step "$(P spotify Playing A Song)"
-out=$(bar); lacks "$out" "$ICON_BAR_CASSETTE_B" "silence: the reels stand still"
-case_ "a video: the television's picture moves while there is sound (every 10th frame: 6 a second at 60) — its frames 0, 1, 2, 3, then round again —, not in silence"
-setup; cava_frames 41; step "$(P mpv Playing '' film.mkv "$FILM")"
-eq "$(pics "$(bar)")" 01230 "a new frame at the 10th, 20th, 30th and 40th cava frame"
-setup; cava_frames 9; step "$(P mpv Playing '' film.mkv "$FILM")"
-eq "$(pics "$(bar)")" 0 "9 frames: it waits"
-setup; cava_frames 10; step "$(P mpv Playing '' film.mkv "$FILM")"
-eq "$(pics "$(bar)")" 01 "the 10th frame moves it"
-setup; cava_frames 41 0; step "$(P mpv Playing '' film.mkv "$FILM")"
-eq "$(pics "$(bar)")" 0 "silence: the picture stands still"
-setup; cava_frames 9; step "$(P chromium.instance1234 Playing Channel 'A video' '' "$(art 1280 720)")"
-eq "$(pics "$(bar)")" 0 "a video in a browser (a wide picture): 9 frames, it waits"
-setup; cava_frames 10; step "$(P chromium.instance1234 Playing Channel 'A video' '' "$(art 1280 720)")"
-eq "$(pics "$(bar)")" 01 "… and the 10th frame moves it, as mpv's"
-case_ "a frame that is not 16 bands of 0–9 (a band of 10, 11 or 12 too): ignored — a frame of nines, the top, is drawn"
-setup; printf '%s\n' "1;2;3;" "10;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" "1;1;1;1;1;1;1;1;1;1;1;11;1;1;1;1;" "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;12;" "13;13;13;13;13;13;13;13;13;13;13;13;13;13;13;13;" "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" "a;b;c;d;e;f;g;h;i;j;k;l;m;n;o;p;" "-1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" "9;9;9;9;9;9;9;9;9;9;9;9;9;9;9;9;" >"$NP/frames"
-step "$(P spotify Playing Artist Song)"
-wings_up; out=$(bar); wings_down; json_lines "$out"
-eq "$(cat "$TMP/wing-left" "$TMP/wing-right" | grep -c "$ICON_EQ_1")" 0 "no meter in the wings"
-eq "$(shown "$out" | grep -c "$ICON_EQ_1")" 0 "no meter drawn"
-eq "$(grep -c '"playing"' "$TMP/wing-left")" 1 "one frame drawn in the left wing: the last"
-eq "$(last "$(cat "$TMP/wing-left")") $(last "$(cat "$TMP/wing-right")")" "playing|$(EQ 9 9 9 9 9 9 9 9) playing|$(EQ 9 9 9 9 9 9 9 9)" "the frame of nines: the top of the range"
+out=$(bar); json_lines "$out"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Plastic Love - Mariya Takeuchi"
+lacks "$out" "color=" "no ink in the label's own markup"
 
-case_ "no artist (a video): the television and just the title — no rule"
+case_ "no artist (a video): the television and just the title — no dash"
 setup; step "$(P mpv Playing '' 'holiday.mkv' file:///home/dia/downloads/holiday.mkv)"
 out=$(bar); eq "$(last "$out")" "playing|${ICON_BAR_TV_0}holiday.mkv"; lacks "$out" " - " "no artist, no dash"
+
+# ── the tile is still, there is no meter (S225.18) ───────────────────────────
+case_ "a song playing for 2 s, the player saying so again and again: one hidden line, one label, nothing else — the picture never steps"
+setup; : >"$NP/hold"
+for _ in 1 2 3 4 5 6; do step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"; done
+out=$( export NP_GAP=0.4; timeout 2.6 kawa-nowplaying 2>"$TMP/err" ); json_lines "$out"
+eq "$(wc -l <<<"$out")" 2 "the hidden line at the start, then the label once"
+eq "$(pics "$out")" a "the cassette's one picture"
+eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song - A"
+setup; : >"$NP/hold"
+for _ in 1 2 3 4 5 6; do step "$(P mpv Playing '' film.mkv "$FILM")" "$(P mpv Playing '' film.mkv "$FILM")"; done
+out=$( export NP_GAP=0.4; timeout 2.6 kawa-nowplaying 2>"$TMP/err" ); json_lines "$out"
+eq "$(wc -l <<<"$out")" 2 "a video: the hidden line, then the label once"
+eq "$(pics "$out")" 0 "the television's one picture (never its other three)"
+case_ "a line only for a change of state: playing, paused, playing again, another title — the picture the same each time"
+setup
+step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
+step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
+step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
+step "$(P spotify Playing A Other)" "$(P spotify Playing A Other)"
+out=$(bar); json_lines "$out"
+eq "$(shown "$out" | cut -d'|' -f1 | tr '\n' ,)" ",playing,paused,playing,playing," "hidden, then one line a change"
+eq "$(pics "$out")" aaaa "the cassette, never another picture"
+setup
+step "$(P mpv Playing '' film.mkv "$FILM")" "$(P mpv Playing '' film.mkv "$FILM")"
+step "$(P mpv Paused '' film.mkv "$FILM")" "$(P mpv Paused '' film.mkv "$FILM")"
+eq "$(pics "$(bar)")" 00 "the television, playing and paused, the same drawing"
+case_ "no cava, no meter: the stand-in cava and pw-metadata never run, whatever the player does"
+setup; : >"$NP/hold"
+step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
+step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
+( export NP_GAP=0.5; timeout 2 kawa-nowplaying >"$TMP/out" 2>/dev/null )
+not_called '^cava'; not_called '^pw-metadata'
+eq "$(find "$XDG_RUNTIME_DIR/kawa-nowplaying" 2>/dev/null | wc -l)" 0 "no wing fifo, no pid file, nothing in its folder"
+eq "$(grep -v "^#" "$REPO/bin/kawa-nowplaying" | grep -ciE "cava|wing|GRACE|pw-metadata|EPOCHREALTIME")" 0 "the script knows no cava, wing, grace, default-output watcher or click clock"
+rc 2 kawa-nowplaying --wing left
+case_ "the bar's config: the one tile's module, no wing modules, its clicks the subcommands"
+has "$(cat "$REPO/configs/home/.config/waybar/config.jsonc")" '"on-click": "kawa-nowplaying play-pause"'
+lacks "$(cat "$REPO/configs/home/.config/waybar/config.jsonc")" "--wing"
+lacks "$(cat "$REPO/lib/manifest.sh")" " cava" "no cava package"
+[[ ! -e $REPO/configs/home/.config/fedokawaii/cava.conf ]] && _ok || _no "cava.conf still shipped"
 
 # ── a video or sound ─────────────────────────────────────────────────────────
 # One run of the bar over many players, each playing a title of its own (k1, k2 …: no two labels
@@ -264,79 +199,16 @@ step "$(P mpv Playing '' film file:///home/dia/downloads/film.flac)"
 step "$(P mpv Playing '' film file:///home/dia/downloads/film.mkv)"
 eq "$(pics "$(bar)")" a0 "the cassette, then the television"
 
-case_ "paused: the same picture as playing, standing still at its first frame (no pause sign) — the cassette for sound —, the title, the rule and the artist, class paused, the wings empty, cava stopped"
-setup; printf '%s\n' "5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;" >"$NP/frames"
+
+case_ "paused: the same picture as playing, still (no pause sign) — the cassette for sound —, the title, the dash and the artist, class paused"
+setup
 step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
 step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
-wings_up; out=$(bar); wings_down
-eq "$(tail -n 1 "$TMP/wing-left") $(tail -n 1 "$TMP/wing-right")" '{"text":""} {"text":""}' 
-json_lines "$out"
+out=$(bar); json_lines "$out"
 eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song - A"
-waitfor 2 eval '! alive "$NP/cava.pids"' && _ok || _no "cava still runs while paused (2 s on)"
-case_ "paused after the picture had moved: back to its first frame and still — the reels (sound), the television (video)"
-setup; cava_frames 12
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
-out=$( export NP_GAP=0.8; bar ); json_lines "$out"
-eq "$(pics "$out")" aba "playing: the second reel at the 12th frame; paused: the first again"
-eq "$(last "$out")" "paused|${ICON_BAR_CASSETTE_A}Song - A"
-setup; cava_frames 20
-step "$(P mpv Playing '' film.mkv "$FILM")" "$(P mpv Playing '' film.mkv "$FILM")"
-step "$(P mpv Paused '' film.mkv "$FILM")" "$(P mpv Paused '' film.mkv "$FILM")"
-out=$( export NP_GAP=0.8; bar ); json_lines "$out"
-eq "$(pics "$out")" 0120 "playing: frame 1 at the 10th cava frame, 2 at the 20th; paused: frame 0 again"
-eq "$(last "$out")" "paused|${ICON_BAR_TV_0}film.mkv" "a paused video: the television, still, at its first frame"
-case_ "cava ready before play is pressed: started for a paused player, kept through a pause, ended once nothing has played for GRACE seconds"
-setup; : >"$NP/hold"
-step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
-KAWA_NOWPLAYING_GRACE=2 kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-waitfor 3 test -s "$NP/cava.pids" && _ok || _no "no cava for a paused player"
-sleep 1; alive "$NP/cava.pids" && _ok || _no "cava gone before its grace"
-waitfor 4 eval '! alive "$NP/cava.pids"' && _ok || _no "cava still runs after 2 s of nothing playing"
-kill -TERM "$np"; wait "$np" 2>/dev/null; clean
-setup; : >"$NP/hold"; printf '%s\n' "4;4;4;4;4;4;4;4;4;4;4;4;4;4;4;4;" >"$NP/frames"
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-sleep 1.5; eq "$(wc -l <"$NP/cava.pids")" 1 "playing, paused, playing again: one cava all along (no half-second start)"
-kill -TERM "$np"; wait "$np" 2>/dev/null
-waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids"' && _ok || { _no "cava outlived the script"; clean; }
-case_ "cava ending by itself (PipeWire restarted): back on its own, the meter goes on"
-setup; : >"$NP/hold"; printf '%s\n' "2;2;2;2;2;2;2;2;2;2;2;2;2;2;2;2;" >"$NP/frames"
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-waitfor 3 test -s "$NP/cava.pids"; kill "$(head -n 1 "$NP/cava.pids")"
-waitfor 3 eval '(($(wc -l <"$NP/cava.pids") == 2))' && _ok || _no "cava not back"
-kill -TERM "$np"; wait "$np" 2>/dev/null
-waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids"' && _ok || { _no "cava outlived the script"; clean; }
-case_ "a click on play: the wings rise with the first sound, before the player says it plays; never confirmed, back to paused"
-setup; : >"$NP/hold"; printf '%s\n' "0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;" "6;6;6;6;6;6;6;6;6;6;6;6;6;6;6;6;" >"$NP/frames"
-printf '%s\n' "$(P spotify Paused A Song)" >"$NP/players"
-step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
-mkdir -p "$XDG_RUNTIME_DIR/kawa-nowplaying"; printf '%s\n' "${EPOCHREALTIME/./}" >"$XDG_RUNTIME_DIR/kawa-nowplaying/click"
-wings_up; kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-waitfor 3 test -s "$NP/cava.pids"; sleep 0.5
-eq "$(last "$(cat "$TMP/out")")" "paused|${ICON_BAR_CASSETTE_A}Song - A" "a click from before the player paused: not a play (its sound is the fading song)"
-printf '%s\n' "${EPOCHREALTIME/./}" >"$XDG_RUNTIME_DIR/kawa-nowplaying/click"
-kill "$(head -n 1 "$NP/cava.pids")"                 # (cava again: its frames, the sound, come after the click)
-waitfor 3 eval 'grep -q "\"playing\"" "$TMP/out"' && _ok || _no "the label did not follow the click's sound"
-has "$(cat "$TMP/wing-left")" "$ICON_EQ_6" "the wing lit at once"
-waitfor 4 eval '[[ $(last "$(cat "$TMP/out")") == paused* ]]' && _ok || _no "still playing, the player never said so: $(last "$(cat "$TMP/out")")"
-kill -TERM "$np"; wait "$np" 2>/dev/null; wings_down; clean
-case_ "… the click itself: noted for the bar only when it plays (the player shown paused), then sent to the player shown"
-setup; printf '%s\n' "$(P spotify Paused A Song)" >"$NP/players"; echo spotify >"$XDG_RUNTIME_DIR/kawa-nowplaying.player"
-rm -f "$XDG_RUNTIME_DIR/kawa-nowplaying/click"; kawa-nowplaying next
-[[ ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/click ]] && _ok || _no "next noted as a click on play"
-kawa-nowplaying play-pause; [[ $(cat "$XDG_RUNTIME_DIR/kawa-nowplaying/click") =~ ^[0-9]{16}$ ]] && _ok || _no "no click noted"
-eq "$(tail -n 1 "$NP/acted")" "play-pause spotify"
-rm -f "$XDG_RUNTIME_DIR/kawa-nowplaying/click"; printf '%s\n' "$(P spotify Playing A Song)" >"$NP/players"
-kawa-nowplaying play-pause; [[ ! -e $XDG_RUNTIME_DIR/kawa-nowplaying/click ]] && _ok || _no "a press that pauses noted as a play"
-case_ "a meter frame repeated (a pause sends zeros at 60 a second): drawn once"
-setup; for i in {1..30}; do echo "0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;"; done >"$NP/frames"
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-wings_up; out=$(bar); wings_down
-eq "$(grep -c "\"playing\"" "$TMP/wing-left")" 1 "thirty frames alike: one drawn"
+eq "$(pics "$out")" aa "playing and paused: the one drawing"
+setup; step "$(P mpv Paused '' film.mkv "$FILM")"
+eq "$(last "$(bar)")" "paused|${ICON_BAR_TV_0}film.mkv" "a paused video: the television"
 
 case_ "stopped, or no title yet: hidden"
 setup; step "$(P spotify Stopped A Song)" "$(P spotify Stopped A Song)"
@@ -392,11 +264,10 @@ setup; step "$(P spotify Playing $'Art\tist' $'Ti\x1btle\rhere')"
 out=$(bar); json_lines "$out"
 eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Ti tle here - Art ist"
 case_ "a title with a line break: the first line shown, the rest skipped, nothing stops"
-setup; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"
+setup
 step "$(P mpv Playing '' $'Part one\nPart two')" "$(P mpv Playing '' 'Part one')"
-wings_up; out=$(bar); wings_down; json_lines "$out"
+out=$(bar); json_lines "$out"
 eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Part one"
-eq "$(last "$(cat "$TMP/wing-left")") $(last "$(cat "$TMP/wing-right")")" "playing|$(EQ 1 1 1 1 1 1 1 1) playing|$(EQ 1 1 1 1 1 1 1 1)"
 case_ "a very long title: the artist cut at a word's end to 16 letters or fewer, the title to what is left of 40 (the dash between them counts for two) — never an ellipsis"
 setup; step "$(P spotify Playing 'Some Extremely Long Artist Name That Goes On' 'An Even Longer Title Of A Song That Never Ends At All')"
 t=$(last "$(bar)"); t=$(strip "$t")
@@ -428,57 +299,34 @@ eq "${#t}" 41 "Thai has no spaces either: a character's edge (31 of the title, t
 # ── the program around it ────────────────────────────────────────────────────
 case_ "playerctl missing: the module hidden, and the script ends (waybar starts it again a second later)"
 setup; rm "$STUBS/playerctl"
-out=$(PATH=$(minipath bash cat timeout pkill pgrep) timeout 10 kawa-nowplaying 2>/dev/null); r=$?
+out=$(PATH=$(minipath bash cat timeout) timeout 10 kawa-nowplaying 2>/dev/null); r=$?
 eq "$out" '{"text":""}'; eq "$r" 0
-case_ "cava missing: the cassette and the title, no meter"
-setup; rm "$STUBS/cava"; printf '%s\n' "5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;5;" >"$NP/frames"
-step "$(P spotify Playing A Song)"
-out=$(PATH=$(minipath bash cat timeout pkill pgrep cp cut grep head) bar)
-eq "$(last "$out")" "playing|${ICON_BAR_CASSETTE_A}Song - A"
-case_ "the bar goes away (waybar killed: SIGPIPE ignored, the next write fails): the script ends, playerctl and cava with it"
-setup; : >"$NP/hold"; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"
+case_ "the bar goes away (waybar killed: SIGPIPE ignored, the next write fails): the script ends, playerctl with it"
+setup; : >"$NP/hold"
 step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
 step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
 step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
 ( trap '' PIPE; exec timeout 20 kawa-nowplaying ) | head -n 1 >/dev/null
-waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids"' && _ok || { _no "playerctl or cava outlived the bar"; clean; }
-case_ "… also when it happens just as cava starts for a song (12 tries at random moments)"
+waitfor 3 eval '! alive "$NP/pids"' && _ok || { _no "playerctl outlived the bar"; clean; }
+case_ "… also when it happens at any moment of the first lines (12 tries)"
 left=0
 for i in {1..12}; do
-  setup; : >"$NP/hold"; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"
+  setup; : >"$NP/hold"
   step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
   step "$(P spotify Paused A Song)" "$(P spotify Paused A Song)"
   step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
   ( trap '' PIPE; export NP_GAP=0.02; exec timeout 20 kawa-nowplaying ) 2>/dev/null | head -n $((i % 3 + 1)) >/dev/null
-  waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids"' || { left=$((left + 1)); clean; }
+  waitfor 3 eval '! alive "$NP/pids"' || { left=$((left + 1)); clean; }
 done
-eq "$left" 0 "runs that left cava or playerctl behind"
-case_ "killed by waybar (SIGTERM): playerctl and cava go too"
-setup; : >"$NP/hold"; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"
+eq "$left" 0 "runs that left playerctl behind"
+case_ "killed by waybar (SIGTERM): playerctl goes too"
+setup; : >"$NP/hold"
 step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
 kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-waitfor 3 test -s "$NP/cava.pids"
+waitfor 3 test -s "$NP/pids"
 kill -TERM "$np"; wait "$np" 2>/dev/null
-waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids"' && _ok || { _no "playerctl or cava outlived the script"; clean; }
+waitfor 3 eval '! alive "$NP/pids"' && _ok || { _no "playerctl outlived the script"; clean; }
 json_lines "$(cat "$TMP/out")"
-
-case_ "the default output changes while a song plays (headphones, a headset): cava starts again on it, the one before gone"
-setup; : >"$NP/hold"; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"; echo headset >"$NP/sink-later"
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-waitfor 5 eval '(($(cat "$NP/cava.pids" 2>/dev/null | wc -l) == 2))' && _ok || _no "cava not started again ($(wc -l <"$NP/cava.pids" 2>/dev/null) start(s))"
-eq "$(cat "$NP/pwmeta.args")" "-n default -m" "PipeWire's default output, watched"
-waitfor 3 eval '! kill -0 "$(head -n 1 "$NP/cava.pids")" 2>/dev/null' && _ok || _no "the first cava still runs"
-kill -TERM "$np"; wait "$np" 2>/dev/null
-waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids" "$NP/pwmeta.pids"' && _ok || { _no "playerctl, cava or pw-metadata outlived the script"; clean; }
-case_ "… the same output said again (another key changed): cava left running"
-setup; : >"$NP/hold"; printf '%s\n' "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;" >"$NP/frames"; echo speakers >"$NP/sink-later"
-step "$(P spotify Playing A Song)" "$(P spotify Playing A Song)"
-kawa-nowplaying >"$TMP/out" 2>/dev/null & np=$!
-waitfor 3 test -s "$NP/cava.pids"; sleep 1.5
-eq "$(wc -l <"$NP/cava.pids")" 1 "one cava"
-kill -TERM "$np"; wait "$np" 2>/dev/null
-waitfor 3 eval '! alive "$NP/pids" "$NP/cava.pids" "$NP/pwmeta.pids"' && _ok || { _no "something outlived the script"; clean; }
 
 # ── the media keys ───────────────────────────────────────────────────────────
 keys() { printf '%s\n' "$@" >"$NP/players"; }
@@ -518,5 +366,10 @@ rc 2 kawa-nowplaying stop
 rc 2 kawa-nowplaying --frobnicate
 out=$(kawa-nowplaying --help); r=$?
 eq "$r" 0; has "$out" "kawa-nowplaying play-pause|next|previous"
+
+case_ "play-pause leaves nothing for the bar to read but the player shown: no click noted, no folder made (the label has no meter to light early)"
+setup; printf '%s\n' "$(P spotify Paused A Song)" >"$NP/players"; echo spotify >"$XDG_RUNTIME_DIR/kawa-nowplaying.player"
+kawa-nowplaying play-pause; eq "$(tail -n 1 "$NP/acted")" "play-pause spotify"
+[[ ! -e $XDG_RUNTIME_DIR/kawa-nowplaying ]] && _ok || _no "a folder or a click file made: $(ls "$XDG_RUNTIME_DIR/kawa-nowplaying")"
 
 done_

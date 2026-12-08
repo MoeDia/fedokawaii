@@ -10,7 +10,7 @@
 #   Esc       close, the clipboard exactly as it was
 #
 # The other forms are its own parts: --tui (inside the window), --list, --preview ID,
-# --copy ID, --decode ID, --delete ID, --wipe, --focus PID [ID], --held, --poke, and --store,
+# --copy ID, --decode ID, --delete ID, --wipe, --focus PID [ID], --held, and --store,
 # which keeps each new copy: the session's wl-paste --watch runs it (autostart.sh). Text and
 # pictures are kept — the last 100 copies, none bigger than 20 MiB. Copies outlive the app
 # they came from (kawa-clipkeep).
@@ -240,8 +240,7 @@ case ${1:-} in
     printf '%s %s\n' "$2" "${3:-}" >"$CUR.$2" && mv -f -- "$CUR.$2" "$CUR"
     exit 0 ;;
   --held)       # the entry under the open window's cursor (an empty line: none); exit 1: no window
-    # shown — a warm window put away is open still, but not for Super+Z (kawa-warm's mark)
-    [[ -e $RUN/kawa-warm-clip.shown ]] && window || exit 1
+    window || exit 1
     printf '%s\n' "$held"
     exit 0 ;;
   --wipe)       # asks in the window itself
@@ -252,12 +251,10 @@ case ${1:-} in
     # (the clipboard emptied too: what was copied last is gone for every app, and for Super+Z)
     [[ $a == [yY] ]] && { cliphist wipe; prune; wl-copy --clear; }
     exit 0 ;;
-  --poke)       # the open window's list read again (kawa-warm, as it shows)
-    poke; exit 0 ;;
   --tui) ;;
   -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
-  "")           # Super+V: the window — warm (kawa-warm): shown, or put away
-    exec kawa-warm clip ;;
+  "")           # Super+V: the window, a small floating one; Super+V again closes it (kawa-term --once)
+    exec kawa-term --float --once clipboard clipboard 88x27 -- "$0" --tui ;;
   *) echo "usage: kawa-clip   (Super+V: the clipboard history)" >&2; exit 2 ;;
 esac
 
@@ -290,9 +287,6 @@ trap gone EXIT; trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
 rm -f -- "$SOCK"                                     # (a window killed outright left it)
 "$0" --focus "$pid"                                  # open, nothing under the cursor yet
 screen_caret
-# Ended by a key (a copy, Esc): in the warm window, put away first — while the list is still
-# drawn (dwl's ghost of it fades, never a page fzf wiped on its way out: kawa-warm --away)
-away=""; [[ ${KAWA_WARM:-} == clip ]] && away="execute-silent(kawa-warm --away clip)+"
 fzf --ansi --no-sort --height=100% \
   --delimiter=$'\t' --with-nth=2.. --scheme=history --header="$head" --ghost="$ghost" \
   --preview="$self --preview {1}" --preview-window='down,10,wrap-word,border-none,noinfo,~1' --preview-wrap-sign='     ' \
@@ -300,8 +294,8 @@ fzf --ansi --no-sort --height=100% \
   --listen="$SOCK" \
   --bind="focus:execute-silent($self --focus $pid {1})" \
   --bind="result:execute-silent($self --focus $pid {1})+execute-silent([ \"\$FZF_MATCH_COUNT\" != 0 ] || $self --focus $pid)" \
-  --bind="enter:${away}become($self --copy {1})" \
-  --bind="esc,ctrl-c,ctrl-g,ctrl-q:${away}abort" \
+  --bind="enter:become($self --copy {1})" \
+  --bind="esc,ctrl-c,ctrl-g,ctrl-q:abort" \
   --bind="ctrl-d:execute-silent($self --delete {1})+reload($self --list)" \
   --bind="ctrl-x:execute($self --wipe)+reload($self --list)" \
   < <("$0" --list)

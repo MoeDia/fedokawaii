@@ -379,11 +379,10 @@ put 'one'
 eq "$(kawa-clip --list | wc -l)" 1
 
 # ── the window ───────────────────────────────────────────────────────────────
-case_ "Super+V's own command (kawa-clip): the warm window shown or put away — kawa-warm's toggle (the window itself: kawa-warm runs --tui in it)"
-setup; reset_calls; stub kawa-warm
+case_ "Super+V's own command (kawa-clip): one floating kawa-term window, once (the same key closes it), 88x27, running --tui — fzf not started here"
+setup; reset_calls; stub kawa-term
 kawa-clip
-called "^kawa-warm clip\$"; not_called '^fzf'
-grep -q 'clip) *title=clipboard size=88x27 *cmd=(kawa-clip --tui)' "$REPO/bin/kawa-warm" && _ok || _no "kawa-warm's clipboard window is not 88×27 on --tui"
+called "^kawa-term --float --once clipboard clipboard 88x27 -- .*/kawa-clip --tui\$"; not_called '^fzf'; not_called 'kawa-warm'
 
 case_ "inside: fzf with the desktop's options file, the list, the cell size for the previews"
 setup; put 'one'; put 'two'
@@ -422,15 +421,8 @@ eq "$(sh -c "${pcmd//\{1\}/1}" 2>&1 | sed 1d)" "     hello there" "the preview, 
 eq "$(bash -c "${pcmd//\{1\}/1}" 2>&1 | sed 1d)" "     hello there" "and with bash as \$SHELL"
 ccmd=$(grep -F -- "--bind=enter:become(" "$FZF_ARGS"); ccmd=${ccmd#--bind=enter:become(}; ccmd=${ccmd%)}
 sh -c "${ccmd//\{1\}/1}"; eq "$(cat "$COPIED")" "hello there" "enter, run as fzf runs it"
-eq "$(grep -cF -- "--bind=esc,ctrl-c,ctrl-g,ctrl-q:abort" "$FZF_ARGS")" 1 "outside the warm window: Esc only ends it"
-
-case_ "in the warm window (KAWA_WARM=clip): Esc and Enter put it away first — while the list is still drawn (dwl's ghost of it fades, never a page fzf wiped on its way out) — then end it"
-setup; put 'hello there'
-KAWA_WARM=clip kawa-clip --tui
-has "$(cat "$FZF_ARGS")" "--bind=esc,ctrl-c,ctrl-g,ctrl-q:execute-silent(kawa-warm --away clip)+abort"
-has "$(cat "$FZF_ARGS")" "--bind=enter:execute-silent(kawa-warm --away clip)+become("
-KAWA_WARM=system kawa-clip --tui
-lacks "$(cat "$FZF_ARGS")" "--away" "(another warm window's run: not this one's to put away)"
+eq "$(grep -cF -- "--bind=esc,ctrl-c,ctrl-g,ctrl-q:abort" "$FZF_ARGS")" 1 "Esc only ends it (the window closes with it)"
+lacks "$(cat "$FZF_ARGS")" "kawa-warm" "(no window to put away first: the window is just kawa-term's)"
 
 # ── Super+Z on an entry: the cursor's entry kept while the window is open ────
 # (the window's fzf a stand-in that waits for $TMP/close; the bindings run as fzf runs them)
@@ -438,7 +430,6 @@ cur() { cat "$XDG_RUNTIME_DIR/kawa-clip.current" 2>/dev/null; }
 open_window() {   # open_window [setsid] — kawa-clip --tui in the background, WIN its pid
   rm -f "$TMP/close" "$FZF_ARGS"
   stub fzf 'for a; do printf "%s\n" "$a"; done >"$FZF_ARGS"; cat >/dev/null; while [ ! -e "$TMP/close" ]; do [ -d "$TMP" ] || exit 1; sleep 0.05; done'
-  : >"$XDG_RUNTIME_DIR/kawa-warm-clip.shown"    # (shown: kawa-warm --shown's mark)
   "$@" kawa-clip --tui 2>/dev/null & WIN=$!     # (bash says "Hangup" of a hung-up fzf)
   on_exit "touch '$TMP/close' 2>/dev/null; kill $WIN 2>/dev/null"
   for _ in {1..100}; do [[ -s $FZF_ARGS && -n $(cur) ]] && break; sleep 0.05; done
@@ -453,8 +444,8 @@ setup; put 'one'; put 'two'; put 'three'
 open_window
 eq "$(cur)" "$WIN "
 rc 0 kawa-clip --held; eq "$(kawa-clip --held)" ""
-case_ "… the warm window put away (kawa-warm --hidden took its mark): no window for Super+Z"
-rm "$XDG_RUNTIME_DIR/kawa-warm-clip.shown"; rc 1 kawa-clip --held; : >"$XDG_RUNTIME_DIR/kawa-warm-clip.shown"
+case_ "… the window closed (its process gone): no window for Super+Z, --held fails"
+touch "$TMP/close"; wait "$WIN" 2>/dev/null; rc 1 kawa-clip --held; open_window
 case_ "… the cursor moved (fzf's focus event): that entry, for Super+Z (kawa-clip --held)"
 bind focus 2 >/dev/null 2>&1
 eq "$(cur)" "$WIN 2"; eq "$(kawa-clip --held)" 2
@@ -503,7 +494,7 @@ if [[ -z $REAL_FZF ]] || ! command -v curl >/dev/null; then
 else
   case_ "for real (fzf $("$REAL_FZF" --version | cut -d' ' -f1)): the cursor followed, a new copy shown on top and under it, the file gone when it closes"
   setup; put 'one'; put 'two'; put 'three'
-  config .config/fedokawaii/fzf.opts; stub fzf "exec '$REAL_FZF' \"\$@\""; : >"$XDG_RUNTIME_DIR/kawa-warm-clip.shown"
+  config .config/fedokawaii/fzf.opts; stub fzf "exec '$REAL_FZF' \"\$@\""
   # ↓ twice (the list is newest first): entry 1; then a copy comes; the window is hung up at 6 s
   python3 -I "$REPO/tests/lib/pty_run.py" --cols 80 --rows 27 --send 1.5 '\x1b[B' --send 2 '\x1b[B' --hangup 6 -- kawa-clip --tui >/dev/null 2>&1 &
   pty=$!; on_exit "kill $pty 2>/dev/null"

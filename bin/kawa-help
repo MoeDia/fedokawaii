@@ -9,8 +9,8 @@
 # after its gap of two spaces); a line starting with # is the sheet's own note (its sources).
 # What is typed finds by its letters in order too ("lck": the lock screen), the best first.
 # The program you are in: the focused window as the bar knows it (kawa-dwlstatus: its app id
-# and title) — one of ours by its app id (warm-notes …, kawa-git …, zathura, mpv), a popup of ours
-# by its title (wallpaper, quick settings' mixer and pairing windows, the file dialog's
+# and title) — one of ours by its app id (kawa-git …, zathura, mpv), a popup of ours
+# by its title (wallpaper, notes, clipboard, quick settings' mixer and pairing windows, the file dialog's
 # "open file" …: yazi), a terminal by its title: yazi titles itself "Yazi: …", nvim "nvim" (or the
 # program in its terminal buffer: lazygit), the shell names any other program with a sheet while
 # it runs (fedokawaii.sh, __kawa_preexec).
@@ -88,7 +88,6 @@ here() {
     title=${title//&lt;/<}; title=${title//&gt;/>}; title=${title//&amp;/&}
   fi
   case $app in
-    warm-notes) s=notes ;; warm-clip) s=clip ;; warm-system) s=system ;;
     kawa-git) s=lazygit ;; kawa-disk) s=gdu ;; kawa-tables) s=vd ;; kawa-torrents) s=torrents ;; kawa-learn) s=learn ;;
     org.pwmt.zathura) s=zathura ;; mpv) s=mpv ;;
   esac
@@ -99,7 +98,7 @@ here() {
     foot|footclient|float|kawa-dialog|kawa-git|kawa-disk|kawa-tables)
       case $title in
         "Yazi: "*|"open file"|"open files"|"open folder"|"open folders"|"save file") s=yazi ;;   # (the file dialog: kawa-pick's locked titles)
-        mixer) s=wiremix ;; "pair a device") s=bluetui ;;
+        mixer) s=wiremix ;; "pair a device") s=bluetui ;; clipboard) s=clip ;;   # (Super+V's window: kawa-term --once clipboard)
         *) [[ $title =~ ^[a-z0-9-]+$ && -r $keys/$title.txt ]] && s=$title ;;
       esac ;;
   esac

@@ -19,7 +19,7 @@
 #                pointer, the keys, shots by name): a menu opened by a click, hovered, used
 #     --time     the longest the whole run may take, seconds (default 120: a long play needs more)
 #     --bin      DIR first on the kit's PATH (the repository's bin/: its scripts tried before
-#                they are applied, and configs/setup/fedokawaii as fedokawaii: Super+U in kawa-warm's
+#                they are applied, and configs/setup/fedokawaii as fedokawaii: Super+U in the menus'
 #                size; everything else stays the installed state)
 #     --dwl      the dwl binary (default tools/dwl-today.sh's: the repository's patch; the session's
 #                own: /usr/local/bin/dwl)

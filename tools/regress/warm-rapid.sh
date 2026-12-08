@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/regress/warm-rapid.sh — never again a press lost on Super+N (r24-9: "Super+N rapid toggle"; 3 presses in
-# 163 ms must toggle three times): the warm windows of a real dwl, their key pressed in bursts in one
+# 163 ms must toggle three times): the windows of a real dwl (Super+N and V: kawa-term --once windows since S225.13), their key pressed in bursts in one
 # process, 20 ms apart: shown after an odd number of presses, put away after an even one. Super+N, V, U.
 #   bash tools/regress/warm-rapid.sh [KIT OPTION…]
 # Exit 0 held · 1 broken (said) · 2 the kit could not run
@@ -9,7 +9,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=$(mktemp -d /dev/shm/regress-warmr.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 {
-  echo 'panel; warm; nap 2; at 300 700; shot base'
+  echo 'panel; nap 2; at 300 700; shot base'
   echo 'burst() { local a=(-s 300) i; for ((i = 0; i < $2; i++)); do a+=(-M logo -k "$1" -m logo -s 20); done; wtype "${a[@]}"; nap 1.2; }'
   for k in n v u; do
     for n in 1 2 3 4 5; do
