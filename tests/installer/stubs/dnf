@@ -117,6 +117,7 @@ case "$a" in
   *" versionlock delete "*) n=${*: -1}; [[ -f $FKH/versionlock ]] && sed -i "/^${n}-[0-9]/d" "$FKH/versionlock"; exit 0;;
   *" versionlock list "*) cat "$FKH/versionlock" 2>/dev/null; exit 0;;
   *" history list "*"--json"*) cat "$FKH/history" 2>/dev/null | jq -cRn '[inputs | select(length > 0) | split("\t") | { id: (.[0] | tonumber), command_line: (.[1] // "") }]'; exit 0;;
+  *" needs-restarting"*) [[ -e $FKH/needs-restart ]] && exit 1; exit 0;;   # (dnf5-needs-restarting(8): 1 = a restart recommended)
   *" check "*) [[ -s $FKH/dnfcheck ]] || exit 0; cat "$FKH/dnfcheck"; exit 1;;
   *" distro-sync "*) net_on || exit 1; [[ -f $FKH/distro-sync-fixes ]] && : >"$FKH/dnfcheck"; exit 0;;
   # (and $FKH/orphans: packages nothing needs — unneeded once they are no longer yours)

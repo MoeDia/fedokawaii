@@ -44,7 +44,7 @@ an untried transaction:
    `dnf5 -C upgrade --store=$fk/tx` (dnf5-upgrade(8): "store … instead of running it"; packages and
    transaction.json in the folder). A writable snapshot of the running root (`root.cand`, top
    level) then receives it **inside a container**: `systemd-nspawn -D cand --private-network
-   --bind-ro=$fk/tx --bind=<scratch>:/boot --bind=<dGPU render node> … dnf5 --disable-plugin=actions
+   --bind-ro=$fk/tx --bind=<scratch>:/boot … dnf5 --disable-plugin=actions
    -C replay /tx` — the container gives the scriptlets their own /proc, /sys, /dev and /run (kernel
    %posttrans → kernel-install → dracut builds the host-only image it will boot with; nothing
    reaches the host's udev or systemd), and the actions plugin is off: inside the container its
@@ -53,8 +53,8 @@ an untried transaction:
    (`--installroot`) dnf5 would load the host's plugins (installroot(7)). Preconditions, checked in
    phase 0: the candidate's /etc/kernel/cmdline holds root= and rootflags=subvol=root (kernel-install
    ignores /proc/cmdline in a container, so without it every kernel update is a false red on the
-   BLS check — this PC has it, B5 #8); the render node granted to the container
-   (`--property=DeviceAllow=/dev/dri/by-path/pci-0000:03:00.0-render rw`). The candidate's SELinux
+   BLS check — this PC has it, B5 #8). (No render node in the container: the design said one, the code
+   never bound it — S227 check, 9 Dec 2026; a Mesa break is caught by verify after the replay.) The candidate's SELinux
    labels are the container's, not the live ones: nothing is ever copied out of it — only its
    verdict is used. `replay` performs "the exact same operations … an error in case
    of any differences in installed packages or their versions" (dnf5-replay(8)): the same
@@ -252,8 +252,9 @@ B4 #16) are held before the candidate is built.
 
 Phase 4 — **snapshot**: "before update DATE", important, pinned in `fk` (not cleaned up until the
 next update has passed its probation, §4.3), checked to exist (B3 #12: never trust a hook's
-silence; the dnf hook gets `raise_error=1` so a stray dnf run without a snapshot stops too — B5
-#14); (no rpm checkpoint: §3.1) the in-flight marker written to `fk`: the snapshot's
+silence; the dnf hook is not made to stop dnf: kawa-snap never stops a transaction (a broken snapper
+must not block package management, which a repair needs), so libdnf5-actions' raise_error stays 0 —
+libdnf5-actions(8), dnf5 5.4.7.0, read 9 Dec 2026: "If the option is not present, raise_error=0"); (no rpm checkpoint: §3.1) the in-flight marker written to `fk`: the snapshot's
 number, the package set. Every stored package verified (`rpmkeys --checksig` against the system's
 keys) before any replay: `dnf5 replay` skips OpenPGP checks for stored packages (seen in the VM,
 ledger r27-49-exp1).
@@ -277,7 +278,9 @@ pieces (the new kernel's vmlinuz and initramfs present and sane, its BLS entry w
 rootflags, grub.cfg's snapshot submenu present — B3 #5–7, B4 #13).
 
 Phase 7 — **keep or undo**: green → kept; a restart recommended only when the kernel, systemd,
-glibc, Mesa or the session's libraries changed (dnf5 needs-restarting — B1), then the next start
+glibc or another core package changed — `dnf needs-restarting` (dnf5-needs-restarting(8), 5.4.7.0, read 9 Dec
+2026: exit 1 when a reboot is recommended; setup.sh update_run, since 9 Dec in place of comparing the newest
+kernel with the running one), then the next start
 is on probation (§4.3). A pin is released only by a closed probation (a good start after it),
 never by a later green run — several may be open at once. The pin itself is snapper's: `snapper
 modify -c '' N` (no cleanup algorithm: snapper never removes it), released with `-c number`;
@@ -362,7 +365,8 @@ facts after it (`dnf5 offline status` and `log`, os-release, rpm's set, verify, 
 #3, B5 #16: on failure dnf5's cleanup unit reboots into a half-updated normal system, so the first
 start after an offline run restores the pinned snapshot by itself unless all is complete); red →
 the pinned snapshot restored, "Fedora N waits" with the failing checks. Fedora 45 (3 Nov 2026,
-B1 #13: systemd 262, dracut 111, grub2 81, rpm 6.1 with signatures enforced) is the first.
+B1 #13: systemd 262, dracut 111, grub2 2.12-83, rpm 6.1 — its signatures enforced, but not for packages
+dnf5 replays from a store, hence the rpmkeys check, phase 4) is the first.
 *As built (4 Nov, lib/move.sh, tools/vm-preflight.sh):* the move has no row of its own; a press that
 ends with this Fedora current looks at the next one. Gates in order: released (Fedora's own server,
 never a mirror), settled (WAIT, 7 days; sooner within 60 days of this release's end; `fedokawaii upgrade
@@ -551,3 +555,28 @@ replayed in parts); the previous EFI files kept (`EFI/fedora/*.prev`); /boot and
 
 No case is left open on paper: B5 is folded in (§3, §3.1, phase 4–5, §4.3, §4.4, rows 18, 41–44).
 What remains is proof: each row's test in the VM (T49), the candidate container first (T45 c).
+
+
+## Fedora 45, checked (S227, 9 Dec 2026)
+
+Every assumption of this file checked against Fedora 45's own man pages, installed units and scripts, Fedora's
+grub2 source package (2.12-83.fc45), dnf5 5.4.7.0's source and llama.cpp's releases: the table, with each page and
+version, is .claude/notes/f45-facts.md. What changed in the code, with its test:
+
+- **The release move's start counting** (lib/move.sh): `boot_counter=3` alone. It set `boot_success=0
+  boot_indeterminate=1` and 4 tries, but Fedora's own grub-boot-indeterminate.service (in
+  system-update.target.wants) counts the offline start: the boot menu came up on the new release's first start,
+  and the offline start, which runs the old kernel, spent a try. One state less (test_upgrade).
+- **The restart hint** (setup.sh): `dnf needs-restarting` (documented, covers the kernel, systemd and libdnf5's
+  core list plus suggest-reboot.d) in place of a hand-made comparison of the newest kernel with the running one;
+  one moving part less (test_update_flow).
+
+Kept, and why: the rpmkeys check before a replay (dnf5 treats stored packages as local files: with
+localpkg_gpgcheck=0 it checks no signature, and tells rpm to check only the digest; `--setopt=localpkg_gpgcheck=1`
+would cover it, but its behaviour with a missing key under -y is not documented — not changed without a VM run);
+the hand-made candidate snapshot (`systemd-nspawn -x` takes a new snapshot per call, the candidate spans
+several); the extra power hold (libdnf5-plugin-systemd-inhibit covers the transaction only); the snapshot's pin
+(snapper's NUMBER_LIMIT_IMPORTANT may clean it when space is short); the halt on PID 1's crash (systemd 262 still
+crashes on a second concurrent reload). systemd's own boot counting needs systemd-boot (kernel-install(8)), not
+GRUB: not used. The fixer's runtime: llama.cpp b12110, its sha256 the pin's, its Vulkan build loads every library
+here and lists the RX 9060 XT: no re-pin needed (the newest that day, b13081, changes nothing we use).

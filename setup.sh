@@ -3213,7 +3213,7 @@ do_update() {   # the button's run (lib/update/update.sh: the phases, their stat
   install -d -m 0755 "$UPD"; rm -f -- "$UPD/why"
   trap up_exit EXIT
   wait_for_network
-  local newest running result=ok e every was
+  local result=ok e every was
   hdr "Fedokawaii update · Fedora $FEDORA_VER"
   toolkit_first
   up_toolkit
@@ -3262,9 +3262,9 @@ do_update() {   # the button's run (lib/update/update.sh: the phases, their stat
     printf -v e '%s · ' "${UPDATE_STEPS_FAILED[@]}"
     log "not updated this time (the lines above say why; the next update tries again): ${e% · }"
   fi
-  newest=$(rpm -q --last kernel-core); newest=${newest%%$'\n'*}; newest=${newest%% *}; newest=${newest#kernel-core-}
-  running=$(uname -r)
-  [[ $newest == "$running" ]] || hdr "kernel $newest installed — restart to use it (the one before stays, to fall back to)"
+  # dnf5-needs-restarting(8) (dnf5 5.4.7.0, read 9 Dec 2026): exit 1 when the kernel, systemd or another
+  # core package (libdnf5's list, plus suggest-reboot.d) changed since this start
+  dnf needs-restarting >/dev/null 2>&1 || hdr "restart to use what changed (the kernel or a core part of the system; the one before stays, to fall back to)"
   every=$(upkeep EVERY 90)
   clone_done || true                                # (the very last: the folder this update was run from)
   u_report

@@ -68,7 +68,9 @@ has "$(cat "$unit" 2>/dev/null)" "SELinuxContext=system_u:system_r:unconfined_se
 called 'systemctl\] enable fedokawaii-after-upgrade.service'
 read -r f t n _ <"$U/move"; eq "$f $t" "45 46"; eq "$n" "$(cat "$U/snap")" "the pinned snapshot named"
 eq "$(awk '{ print $1 }' "$U/move-set" | tr '\n' ' ')" "bash fedora-release-common "
-grep -qx 'boot_counter=4' "$FKH/grubenv" && _ok || _no "GRUB's counting not armed: $(cat "$FKH/grubenv")"
+grep -qx 'boot_counter=3' "$FKH/grubenv" && _ok || _no "GRUB's counting not armed: $(cat "$FKH/grubenv")"
+! grep -qx 'boot_success=0' "$FKH/grubenv" && ! grep -qx 'boot_indeterminate=1' "$FKH/grubenv" && _ok \
+  || _no "the move set boot_success or boot_indeterminate (Fedora's own unit counts the offline start: f45-facts row 33)"
 has "$(cat "$W/etc/kernel/cmdline")" "rd.shell=0 rd.emergency=reboot rd.retry=30 panic=10"
 [[ -e $W/etc/systemd/system.conf.d/90-fedokawaii-probation.conf ]] && _ok || _no "the watchdog not armed"
 keep armed

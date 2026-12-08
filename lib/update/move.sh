@@ -208,10 +208,14 @@ WantedBy=multi-user.target
 EOF
   systemctl daemon-reload; systemctl enable fedokawaii-after-upgrade.service >/dev/null 2>&1
   printf '%s %s %s %s\n' "$1" "$2" "${SNAP_N:-}" "$(date +%s)" | write_file "$MOVE" 0644
-  # the new kernel on trial, as after any update (up_probation; design §4.3) — four: the offline
-  # start counts too. A start that fails is made a restart: its arguments through the file its
-  # boot entry is written from (kernel-install, in the transaction)
-  grub2-editenv - set boot_counter=4 boot_success=0 boot_indeterminate=1 || log "GRUB's start counting could not be armed (grub2-editenv)"
+  # the new kernel on trial, as after any update (up_probation; design §4.3): three tries. Only
+  # the counter is armed — boot_success stays the 1 this good start set, and boot_indeterminate is
+  # Fedora's: its grub-boot-indeterminate.service (system-update.target.wants, grub2-tools
+  # 2.12-83.fc45, read 9 Dec 2026) counts the offline start itself, so that start (the OLD kernel)
+  # spends no try and the boot menu stays hidden on the new release's first start (arming
+  # boot_success=0 and indeterminate=1 here made it 3 there: the menu shown). A start that fails is
+  # made a restart: its arguments through the file its boot entry is written from (kernel-install)
+  grub2-editenv - set boot_counter=3 || log "GRUB's start counting could not be armed (grub2-editenv)"
   if [[ -s $kc ]] && ! grep -qF "$UP_TRIAL" "$kc"; then
     printf '%s %s\n' "$(tr -d '\n' <"$kc")" "$UP_TRIAL" | write_file "$kc" 0644
   fi

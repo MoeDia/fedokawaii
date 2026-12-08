@@ -23,6 +23,11 @@ case_ "nothing to update: up to date, no copy made, nothing replayed — the sna
 back built; reset_calls; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 eq "$(report)" current; has "$OUT" "update done"
 not_called 'systemd-nspawn'; not_called 'dnf\] .*replay'
+lacks "$OUT" "restart to use what changed" "nothing needs a restart (dnf needs-restarting: 0)"
+called 'dnf\] .*needs-restarting'
+case_ "…a core part changed since this start (dnf needs-restarting: 1, dnf5-needs-restarting(8)): the restart hint"
+back built; reset_calls; : >"$FKH/needs-restart"; up; rm -f "$FKH/needs-restart"
+has "$OUT" "restart to use what changed (the kernel or a core part of the system; the one before stays, to fall back to)"
 called 'snapper\] -c root create .*before update'
 eq "$(cut -d' ' -f1 "$U/phase")" end "the phase at its end"
 grep -q '^Before=display-manager.service greetd.service$' "$W/etc/systemd/system/fedokawaii-update-resume.service" && _ok || _no "the resume unit is not before the login screen"
