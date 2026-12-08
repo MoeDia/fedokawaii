@@ -14,7 +14,6 @@ amiri-fonts|fedora|https://packages.fedoraproject.org/search?query=amiri-fonts|2
 bash-completion|fedora|https://packages.fedoraproject.org/search?query=bash-completion|2026-10-14|manifest 2026-10-14
 bat|fedora|https://packages.fedoraproject.org/search?query=bat|2026-10-14|manifest 2026-10-14
 bluez|fedora|https://packages.fedoraproject.org/search?query=bluez|2026-10-14|manifest 2026-10-14
-btop|fedora|https://packages.fedoraproject.org/search?query=btop|2026-10-14|manifest 2026-10-14
 cage|fedora|https://packages.fedoraproject.org/search?query=cage|2026-10-14|manifest 2026-10-14
 cava|fedora|https://packages.fedoraproject.org/search?query=cava|2026-10-14|manifest 2026-10-14
 claude-code|claude-code|https://code.claude.com/docs/en/setup|2026-10-20|baseurl downloads.claude.ai/claude-code/rpm/stable; key fingerprint 31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
@@ -39,6 +38,7 @@ fzf|fedora|https://packages.fedoraproject.org/search?query=fzf|2026-10-14|manife
 gamescope|fedora|https://packages.fedoraproject.org/pkgs/gamescope/gamescope/|2026-11-04|gamescope-3.16.29-1.fc45 from fedora (dnf repoquery)
 gammastep|fedora|https://packages.fedoraproject.org/pkgs/gammastep/gammastep/|2026-11-04|gammastep-2.0.11-9.fc45 from fedora (dnf repoquery)
 gcc|fedora|https://packages.fedoraproject.org/pkgs/gcc/gcc/|2026-11-04|gcc-16.2.1-3.fc45 from updates (dnf repoquery)
+gcc-c++|fedora|https://packages.fedoraproject.org/pkgs/gcc/gcc-c++/|2026-12-08|gcc-c++-16.2.1-3.fc45 (dnf info: 46.8 MiB, libstdc++-devel 41.3 MiB with it); btop's build (its Makefile, -std=c++23)
 gdu|fedora|https://packages.fedoraproject.org/pkgs/gdu/gdu/|2026-11-04|gdu-5.32.0-4.fc45 from fedora (dnf repoquery)
 gh|fedora|https://packages.fedoraproject.org/pkgs/gh/gh/|2026-11-04|gh-2.97.0-1.fc45 from fedora (dnf repoquery)
 ghostscript|fedora|https://packages.fedoraproject.org/search?query=ghostscript|2026-10-14|manifest 2026-10-14
@@ -168,6 +168,7 @@ unrar|rpmfusion-nonfree|https://download1.rpmfusion.org/nonfree/fedora/releases/
 upstream:ble.sh|github:akinomyoga/ble.sh|https://github.com/akinomyoga/ble.sh/commit/d81fd54feb0d996fdff20dca27eaf0201f7015cc|2026-10-14|a commit fetched by its hash is its own pin
 upstream:dwl|codeberg:dwl/dwl|https://codeberg.org/dwl/dwl/releases/tag/v0.9|2026-10-21|v0.9 (2026-09-20) is the newest release, for wlroots 0.20 — setup itself refuses a tag that does not resolve to DWL_COMMIT
 upstream:bluetui|github:pythops/bluetui|https://github.com/pythops/bluetui/releases/tag/v0.8.3|2026-11-25|v0.8.3 (2026-11-22) is the newest release; built here from its tag at 8a208b3aa7545b4f0a22664359038b851cf638b1 (git ls-remote), with src/bluetui/bluetui.patch — setup refuses a tag that does not resolve to BLUETUI_COMMIT
+upstream:btop|github:aristocratos/btop|https://github.com/aristocratos/btop/releases/tag/v1.4.7|2026-12-08|v1.4.7 (2026-05-01) at 6e39144aaf5a6bc01b9f795010b0914431067183 (git ls-remote, its ^{}), the version Fedora 45 ships (btop-1.4.7-2.fc45) and the desktop's btop.conf was measured with; v1.4.8 (2026-10-25, bug fixes) is the newest (gh release list); built here with src/btop/btop.patch — setup refuses a tag that does not resolve to BTOP_COMMIT
 upstream:herdr|github:herdrdev/herdr|https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64|2026-10-21|sha256 14d9e8bc8b4a… matches the pin (downloaded and measured; the newest release)
 upstream:lazygit|github:jesseduffield/lazygit|https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_linux_x86_64.tar.gz|2026-11-10|sha256 0a23f429a95f matches the pin (downloaded and measured; equals the release asset digest in the GitHub API); the newest release (v0.66.3, 2026-11-07)
 upstream:localsend|github:localsend/localsend|https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-x86-64.tar.gz|2026-10-21|sha256 287690a9a8eb… matches the pin (downloaded and measured; the newest release, its files as 1.18.0's)

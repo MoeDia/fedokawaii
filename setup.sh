@@ -1833,6 +1833,50 @@ s_bluetui() {
   ((CONTAINED_RC == 0)) || log "bluetui did not build (why: above, or $LOG_FILE): no pairing window until update or repair builds it"
 }
 
+# ── btop: the monitor, built with the desktop's patch (src/btop/btop.patch: a memory row's value whole over its divider) ──
+# As bluetui: the pinned tag at the pinned commit, btop's own Makefile (no dependency but the C++ compiler, PKG_BUILD), the card
+# through the ROCm SMI library opened by name as Fedora builds it (GPU_SUPPORT=true, not static); then ~/.local/bin/btop and
+# the record; the checkout gone. Fedora's btop is forbidden: if this fails there is no btop, verify says so, update builds it.
+btop_bin() { printf '%s' "$TARGET_HOME/.local/bin/btop"; }
+btop_record() { printf '%s' "$TARGET_HOME/.local/share/fedokawaii/upstream/btop.built"; }
+btop_sum() {   # what the build was made from: the pins and the patch
+  { printf '%s\n' "${BTOP_TAG:-}" "${BTOP_COMMIT:-}"; cat "$REPO_DIR/src/btop/btop.patch"; } | sha256sum | cut -d' ' -f1
+}
+btop_current() {   # built at BTOP_TAG with the patch, and runs (ours: its version names the commit; Fedora's does not)
+  [[ -x $(btop_bin) && $(cat "$(btop_record)" 2>/dev/null) == "$(btop_sum)" ]] || return 1
+  [[ $(as_user "$(btop_bin)" --version 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g; q') == "btop version: ${BTOP_TAG#v}+${BTOP_COMMIT:0:7}" ]]
+}
+build_btop() {
+  local src=$TARGET_HOME/.local/src/btop built jobs from
+  [[ ${BTOP_TAG:-} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && ${BTOP_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] \
+    || die "fedokawaii.conf: BTOP_TAG must look like v1.4.7, BTOP_COMMIT be its 40-character commit"
+  command -v g++ >/dev/null || die "g++ is missing (lib/manifest.sh, PKG_BUILD) — update installs it"
+  as_user mkdir -p "$TARGET_HOME/.local/src"
+  as_user rm -rf -- "$src"
+  pinned_git btop "$BTOP_REPO"; from=$GIT_FROM
+  retry 3 10 as_user git "${GIT_NET[@]}" clone --quiet "${GIT_DEPTH[@]}" --branch "$BTOP_TAG" "$from" "$src" || yazi_fail "$src" "could not clone $from"
+  [[ $(as_user git -C "$src" rev-parse "$BTOP_TAG^{commit}") == "$BTOP_COMMIT" ]] \
+    || yazi_fail "$src" "btop's tag $BTOP_TAG does not point at the pinned commit $BTOP_COMMIT — refusing to build"
+  as_user git -C "$src" apply - <"$REPO_DIR/src/btop/btop.patch" || yazi_fail "$src" "src/btop/btop.patch does not apply to btop $BTOP_TAG"
+  jobs=$(nproc 2>/dev/null) || jobs=1
+  as_user make -C "$src" -j "$jobs" GPU_SUPPORT=true STATIC= RSMI_STATIC= >>"$LOG_FILE" 2>&1 \
+    || yazi_fail "$src" "the btop build failed (the last lines of $LOG_FILE say why)"
+  built=$src/bin/btop
+  [[ -f $built && ! -L $built ]] || yazi_fail "$src" "the btop build did not make its binary"
+  [[ $(as_user "$built" --version 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g; q') == "btop version: ${BTOP_TAG#v}+${BTOP_COMMIT:0:7}" ]] \
+    || yazi_fail "$src" "the btop just built does not run"
+  as_user mkdir -p "$TARGET_HOME/.local/bin" "$(dirname "$(btop_record)")"
+  user_put 0755 "$(btop_bin)" <"$built" || yazi_fail "$src" "could not write ~/.local/bin/btop (is the disk full?)"
+  btop_sum | user_put 0644 "$(btop_record)" || die "could not record the btop build"
+  as_user rm -rf -- "$src"
+  btop_current || die "btop $BTOP_TAG is not in place after installing it"
+  ok "monitor: btop $BTOP_TAG with a memory row's value whole (src/btop/btop.patch)"
+}
+s_btop() {
+  contained build_btop
+  ((CONTAINED_RC == 0)) || log "btop did not build (why: above, or $LOG_FILE): no monitor until update or repair builds it"
+}
+
 # ── torrents: Prowlarr (a rootless container) finds them, kawa-torrents downloads them ──
 # One API key between the two. Its master copy is ~/.config/fedokawaii/secrets.sh (yours,
 # 600): Prowlarr gets it as a podman secret (podman keeps that copy in its own store, yours
@@ -2766,6 +2810,7 @@ phase3() {
   step "3.07b2a terminal: foot ${FOOT_TAG:-} (pinned, its font escape)" s_foot
   step "3.07b3 files: yazi ${YAZI_TAG:-} (pinned, the desktop's pop-ups)" s_yazi
   step "3.07b4 pairing: bluetui ${BLUETUI_TAG:-} (pinned, a name whole)" s_bluetui
+  step "3.07b5 monitor: btop ${BTOP_TAG:-} (pinned, a value whole)" s_btop
   step "3.07c Syncplay $SYNCPLAY_TAG (pinned commit, no window)" s_syncplay
   step "3.07e ble.sh ${BLESH_COMMIT:0:7} (pinned commit: the shell's typing)" s_blesh
   step "3.08 Prowlarr + torrents (wired together)"     s_torrents
@@ -3159,6 +3204,7 @@ update_steps() {
   if ! foot_current; then step_on "the terminal's foot (${FOOT_TAG:-}, its font escape)" build_foot; fi
   if ! yazi_current; then step_on "yazi (${YAZI_TAG:-}, the desktop's pop-ups)" build_yazi; fi
   if ! bluetui_current; then step_on "bluetui (${BLUETUI_TAG:-}, a device's name whole)" build_bluetui; fi
+  if ! btop_current; then step_on "btop (${BTOP_TAG:-}, a memory row's value whole)" build_btop; fi
   # (libtorrent comes with dnf, Fedora's own: only checked here)
   step_on "torrents" torrents_up
   # Prowlarr's newest image, fetched now (it runs on demand: its next start uses it); the
@@ -3580,6 +3626,7 @@ r_mako() { mako_current || build_mako; }                # the notices' mako, bui
 r_foot() { foot_current || build_foot; }                # the terminal's foot, the same
 r_yazi() { yazi_current || build_yazi; }                # yazi, built if missing, not YAZI_TAG or its patch changed
 r_bluetui() { bluetui_current || build_bluetui; }       # bluetui, the same
+r_btop() { btop_current || build_btop; }                # btop, the same
 r_theme() {      # every config back as the repo has it, dwl and the C helpers rebuilt if needed —
   # only where the theme was chosen: a "Setup only" machine keeps its own configs
   if [[ ! -f $TARGET_HOME/.local/state/fedokawaii/theme-applied ]]; then
@@ -3622,6 +3669,7 @@ heal_all() {
   ((net)) && heal "the terminal's foot (${FOOT_TAG:-}, its font escape)" r_foot
   ((net)) && heal "yazi (${YAZI_TAG:-}, the desktop's pop-ups)" r_yazi
   ((net)) && heal "bluetui (${BLUETUI_TAG:-}, a device's name whole)" r_bluetui
+  ((net)) && heal "btop (${BTOP_TAG:-}, a memory row's value whole)" r_btop
   heal "torrents (its program, Fedora's libtorrent)" torrents_up
   ((net)) && heal "neovim's plugins (at their lock's commits)" r_nvim
   ((net)) && heal "Python and Rust (uv's CPython, rustup's stable, Mason's tools)" r_dev

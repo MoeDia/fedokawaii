@@ -44,10 +44,10 @@ lib() { OUT=$(LOG_FILE=/dev/null STATE_DIR=$TMP/state bash -c '. "$1/lib/common.
 sandbox
 case_ "every fedokawaii.conf key fuzzed: refused by its name, or valid — never a shell error, never a number that wraps"
 mapfile -t KEYS < <(sed -n 's/^\([A-Z_]*\)=.*/\1/p' "$REPO/fedokawaii.conf")
-eq "${#KEYS[@]}" 28 "the keys of fedokawaii.conf"
+eq "${#KEYS[@]}" 30 "the keys of fedokawaii.conf"
 FUZZ=("" " " "a b" "日本語" "مدينة" '$(touch /tmp/fk-pwned)' '`id`' 'x;rm -rf /' "../../etc/passwd" "-1" "0" \
       "18446744073709551760" "99999999999999999999999" "$(printf 'x%.0s' {1..3000})" $'tab\there' "yes " "AMD" "v0.9 " "\\")
-STRICT=" GPU SSH_SERVER THEME WALLPAPER_PACK BOOT_MENU_SECONDS MONITOR_HZ DNF_PARALLEL TIMEZONE NIGHT_LIGHT KB_LAYOUTS KB_TOGGLE BACKUP_REMIND_DAYS DWL_TAG DWL_COMMIT DWL_WLROOTS TFC_TAG TFC_COMMIT MAKO_TAG MAKO_COMMIT FOOT_TAG FOOT_COMMIT YAZI_TAG YAZI_COMMIT BLUETUI_TAG BLUETUI_COMMIT "
+STRICT=" GPU SSH_SERVER THEME WALLPAPER_PACK BOOT_MENU_SECONDS MONITOR_HZ DNF_PARALLEL TIMEZONE NIGHT_LIGHT KB_LAYOUTS KB_TOGGLE BACKUP_REMIND_DAYS DWL_TAG DWL_COMMIT DWL_WLROOTS TFC_TAG TFC_COMMIT MAKO_TAG MAKO_COMMIT FOOT_TAG FOOT_COMMIT YAZI_TAG YAZI_COMMIT BLUETUI_TAG BLUETUI_COMMIT BTOP_TAG BTOP_COMMIT "
 n=0 bad=0
 for k in "${KEYS[@]}"; do
   for v in "${FUZZ[@]}"; do
@@ -87,9 +87,9 @@ done
 case_ "tools/check-packages: the manifest clean as it is; a name twice, wanted and forbidden, with no evidence — each said"
 o=$(bash "$REPO/tools/check-packages" 2>&1); eq "$?" 0 "$o"; has "$o" "✔ clean"
 mkdir -p "$TMP/cp/lib" "$TMP/cp/tools"; cp "$REPO/lib/manifest.sh" "$REPO/lib/upstream.sh" "$TMP/cp/lib/"; cp "$REPO/tools/check-packages" "$REPO/tools/packages.evidence" "$TMP/cp/tools/"
-sed -i 's/^  gh  /  gh chromium kitty-nonexistent btop /' "$TMP/cp/lib/manifest.sh"
+sed -i 's/^  gh  /  gh chromium kitty-nonexistent bat /' "$TMP/cp/lib/manifest.sh"
 o=$(bash "$TMP/cp/tools/check-packages" 2>&1); eq "$?" 1
-has "$o" "btop is in two lists"; has "$o" "chromium is wanted and forbidden at once"; has "$o" "no evidence for"; has "$o" "kitty-nonexistent"
+has "$o" "bat is in two lists"; has "$o" "chromium is wanted and forbidden at once"; has "$o" "no evidence for"; has "$o" "kitty-nonexistent"
 case_ "tools/check-packages: an evidence row with no URL, a fact with no date — each said (first-party rule, S48)"
 mkdir -p "$TMP/cp/docs"; cp "$REPO/lib/manifest.sh" "$TMP/cp/lib/"; cp "$REPO/tools/packages.evidence" "$TMP/cp/tools/"
 sed -i 's#^7zip|fedora|[^|]*|[^|]*|#7zip|fedora|not-a-url|soon|#' "$TMP/cp/tools/packages.evidence"
@@ -336,9 +336,9 @@ eq "$(ls "$H/.local/state/fedokawaii/backup" | wc -l)" "$n" "the second theme re
 
 case_ "repair after a partial loss — packages gone, a release tool gone: back, and the second repair finds nothing"
 world built --themed; releases
-fkh_del installed btop ripgrep; rm -f "$W/home/fkuser/.local/bin/lazygit"
+fkh_del installed bat ripgrep; rm -f "$W/home/fkuser/.local/bin/lazygit"
 fkrun bash "$TK/setup.sh" --repair
-pkg_has btop && pkg_has ripgrep && _ok || _no "the packages are not back"
+pkg_has bat && pkg_has ripgrep && _ok || _no "the packages are not back"
 [[ -x $W/home/fkuser/.local/bin/lazygit ]] && _ok || _no "lazygit is not back"
 eq "$(shell_errors "$OUT")" ""
 case_ "fedokawaii selftest on the finished install: it reads, never writes — and names what is off"

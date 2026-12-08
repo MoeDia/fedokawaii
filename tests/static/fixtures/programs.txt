@@ -222,7 +222,7 @@ pdfsig              manifest  poppler-utils     # a PDF's digital signatures che
 qpdf                manifest  qpdf              # f45: merge, split, rotate, lock PDFs (kawa-file)
 xournalpp           manifest  xournalpp         # f45
 magick              manifest  ImageMagick       # f45: ImageMagick 7 (magick)
-btop                manifest  btop
+btop                built     BTOP_TAG          # setup.sh, from GitHub + src/btop
 gdu                 manifest  gdu               # f45: /usr/bin/gdu; the Disk usage entry
 vd                  manifest  visidata          # f45: /usr/bin/vd (and visidata); the Tables entry, yazi's Enter on a .csv
 fd                  manifest  fd-find           # f45: /usr/bin/fd

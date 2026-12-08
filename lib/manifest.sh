@@ -71,6 +71,8 @@ PKG_BUILD=(             # kept installed: theme.sh rebuilds dwl (config.h, patch
                         # kawa-clipkeep, kawa-saver and kawa-lockmod; update rebuilds the yazi file
                         # dialog (termfilechooser)
   gcc make pkgconf-pkg-config
+  gcc-c++               # …and btop (the monitor, with src/btop/btop.patch): setup.sh's build_btop
+                        #   (47 MiB, and libstdc++-devel 41 MiB with it: dnf info, Tue 08 Dec 2026)
   libasan               # AddressSanitizer's runtime: dwl built once more with it for the checks
                         #   (tools/hl-dwl.sh --asan: the selftest's crash and leak runs)
   gtk3-devel            # GTK 3's headers: kawa-lockmod, the lock screen's gtklock module
@@ -154,7 +156,7 @@ PKG_APPS=(
                                                     #   extra (+tls brings service-identity, idna), certifi (Fedora's CA
                                                     #   list), pem. Not the syncplay package: PySide6 and 27 Qt modules with it
   qrencode wf-recorder                              # QR codes · screen recordings
-  btop bat ripgrep fd-find                          # monitor, pager; rg/fd also power neovim's finder
+  bat ripgrep fd-find                               # pager; rg/fd also power neovim's finder (btop: setup.sh's build_btop)
   git-delta                                         # lazygit's diffs: syntax-coloured, line-numbered (delta)
   visidata                                          # tables in the terminal: vd opens CSV, TSV, JSON and
                                                     #   SQLite (sort, sum, filter, group — Excel files are
@@ -230,6 +232,7 @@ FORBIDDEN_PKGS=(
   tuigreet gtkgreet wlogout fastfetch neofetch                                 # replaced: kawa-greet, kawa-panel menus, own fetch
   swaylock                                                                     # the lock: gtklock only
   pavucontrol blueman                                                          # replaced: wiremix, bluetui (terminal windows)
+  btop                                                                         # replaced: the desktop's btop (setup.sh, build_btop)
   abiword gnumeric sc-im                                                       # replaced: LibreOffice Writer and Calc
   polkit-gnome hyprpolkitagent network-manager-applet                          # one polkit agent, no tray NM
   dunst SwayNotificationCenter                                                 # notifications: mako only (swaync's package)

@@ -457,6 +457,13 @@ if [[ ! -x $bt ]]; then
 else
   check "pairing: the desktop's bluetui ${BLUETUI_TAG:-?} (src/bluetui/bluetui.patch) runs" U bash -c '[[ $("$1" --version 2>/dev/null) == "bluetui ${2#v}" ]]' _ "$bt" "${BLUETUI_TAG:-}"
 fi
+# the monitor: the desktop's btop (setup.sh: build_btop — src/btop/btop.patch, the pinned tag); ours names its commit
+tp=$TARGET_HOME/.local/bin/btop
+if [[ ! -x $tp ]]; then
+  fail "the desktop's btop not built: no monitor" "update or repair builds it"
+else
+  check "monitor: the desktop's btop ${BTOP_TAG:-?} (src/btop/btop.patch) runs" U bash -c '[[ $("$1" --version 2>/dev/null | sed "s/\x1b\[[0-9;]*m//g; q") == "btop version: ${2#v}+${3:0:7}" ]]' _ "$tp" "${BTOP_TAG:-}" "${BTOP_COMMIT:-}"
+fi
 # the file dialog: yazi through xdg-desktop-portal-termfilechooser, which setup.sh builds — the
 # only one (portals.conf names no other), so not built means apps have no file dialog at all
 tfc=/usr/local/libexec/xdg-desktop-portal-termfilechooser

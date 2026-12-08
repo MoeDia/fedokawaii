@@ -72,7 +72,7 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Lua (learning) | lua | F | lua 5.5 (Fedora 45, `/usr/bin/lua`): the Lua lessons run `lua file.lua` beside neovim's own LuaJIT |
 | Python and Rust (learning) | uv · rustup | F | uv 0.13 (Fedora 45): a current CPython in your home (`python3.15`, beside Fedora's `python3`, which the desktop's scripts keep), `uv pip`, `uv venv`, `uv run`; rustup 1.29 (Fedora 45): setup runs `rustup-init` for you — stable Rust with rust-analyzer, clippy and rustfmt in `~/.local/share/cargo/bin` (CARGO_HOME). neovim's side (basedpyright, ruff, debugpy, codelldb) from Mason. Update moves all of it on |
 | Script checking | ShellCheck | F | `fedokawaii apply` reads the scripts you changed with it; every finding has a page (SC number) that explains it |
-| System monitor | btop (+ rocm-smi on AMD) | F | rocm-smi is the ROCm SMI library btop opens to read the card: load, memory, heat and watts in the CPU box, and a GPU box on **5** |
+| System monitor | btop (built with `src/btop/btop.patch`: a memory row's value whole over its divider) (+ rocm-smi on AMD) | git (GitHub, pinned commit) + F | Fedora's gcc-c++ builds it (`build_btop`, btop's own Makefile, the card's library opened by name as Fedora's build does), the checkout gone after; rocm-smi is the ROCm SMI library btop opens to read the card: load, memory, heat and watts in the CPU box, and a GPU box on **5** |
 | Tables in the terminal | visidata (`vd`) | F | `vd file.csv`: CSV, TSV, JSON and SQLite — sort, sum, filter, group, save; the default for CSV and TSV files (a `.xlsx` needs python3-openpyxl, which is not installed: Excel files are LibreOffice Calc's) |
 | Disk usage | gdu | F | `gdu ~`: what fills a folder, largest first; **d** deletes |
 | Search / view | ripgrep · fd-find · bat | F | rg and fd also power neovim's finder |
@@ -101,7 +101,7 @@ konsole, gnome-terminal, rofi, wofi, wmenu, bemenu) · second polkit agents and 
 (polkit-gnome, hyprpolkitagent, network-manager-applet) · snapd, PackageKit,
 gnome-software · ffmpeg-free · tuigreet, gtkgreet, wlogout, fastfetch, neofetch (replaced by
 kawa-greet, kawa-menu's menus and the own `fetch`) · swaylock (the lock: gtklock only) · pavucontrol, blueman (replaced by wiremix and bluetui, in
-terminal windows) · second notification daemons (dunst, SwayNotificationCenter: swaync) ·
+terminal windows) · Fedora's btop (replaced by the desktop's own build of it, `build_btop`) · second notification daemons (dunst, SwayNotificationCenter: swaync) ·
 power-profiles-daemon (tuned only) · other login managers (gdm, sddm, lightdm, lxdm) ·
 AbiWord, Gnumeric, sc-im (replaced by LibreOffice) · systemd-oomd-defaults (systemd-oomd's rules: its out-of-memory killer acts on whole cgroups, so
 under memory pressure it can end the whole desktop session, where every program runs; the

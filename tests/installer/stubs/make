@@ -1,7 +1,7 @@
 #!/bin/bash
 # make of the fake Fedora: dwl's build leaves a dwl that prints its version;
 # kawa-clipkeep's, kawa-saver's, kawa-lockmod's and kawa-rgb's (make -s -C DIR O=DIR) leave their binary; ble.sh's (make -C SRC install
-# INSDIR=DIR) its ble.sh in DIR (fake_blesh_install) — $FKH/rc-make-NAME fails one
+# INSDIR=DIR) its ble.sh in DIR (fake_blesh_install); btop's (make -C DIR) its bin/btop — $FKH/rc-make-NAME fails one
 . /usr/local/bin/_lib.sh
 fkh_log "$*"
 d="" o="" ins=""
@@ -16,6 +16,10 @@ if [[ -n $o ]]; then
     r=$(rcfor "make-$t" 0); ((r == 0)) || { echo "cc: error: $t.c: something" >&2; exit "$r"; }
     printf '#!/bin/sh\n[ "$1" = -- ] && shift; exec "$@"\n' >"$o/$t"; chmod 755 "$o/$t"
   done; exit 0
+fi
+if [[ $d == */btop ]]; then   # (btop's: bin/btop, ours by the commit after its version)
+  r=$(rcfor make-btop 0); ((r == 0)) || { echo "src/btop_draw.cpp: error: something" >&2; exit "$r"; }
+  mkdir -p "$d/bin"; printf '#!/bin/sh\necho "btop version: 1.4.7+6e39144"\n' >"$d/bin/btop"; chmod 755 "$d/bin/btop"; exit 0
 fi
 r=$(rcfor make-dwl 0); ((r == 0)) || exit "$r"
 w=/usr/local/lib/fedokawaii-wlroots-0.20/lib/libwlroots-0.20.so

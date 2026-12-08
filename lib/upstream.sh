@@ -15,7 +15,7 @@ UPSTREAM=(
   "satty|gabm/Satty|v0.22.0|satty-x86_64-unknown-linux-gnu.tar.gz|eb7a028c4a5ce331c2f355add8e2b807a7d697fe4495f7e1965786a4f6bcd5b8|satty"
   # (ya, yazi's helper, from its release; yazi itself is built here with the desktop's patch: setup.sh, build_yazi)
   "yazi|sxyazi/yazi|v26.9.1|yazi-x86_64-unknown-linux-musl.zip|9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d|ya"
-  # (bluetui, Bluetooth pairing in a terminal, is built here with the desktop's patch: setup.sh, build_bluetui)
+  # (bluetui, Bluetooth pairing in a terminal, is built here with the desktop's patch: setup.sh, build_bluetui; btop the same, build_btop)
   # (0.66.3, 2026-11-07: fixes only — sha256 measured 2026-11-10, the same as the release asset digest from the GitHub API)
   "lazygit|jesseduffield/lazygit|v0.66.3|lazygit_0.66.3_linux_x86_64.tar.gz|0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b|lazygit"
   # (Claude Code sessions side by side, each marked working, blocked or idle: "Agents" in the
@@ -123,6 +123,7 @@ TFC_REPO=https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser.git
 MAKO_REPO=https://github.com/emersion/mako.git
 YAZI_REPO=https://github.com/sxyazi/yazi.git
 BLUETUI_REPO=https://github.com/pythops/bluetui.git
+BTOP_REPO=https://github.com/aristocratos/btop.git
 # yazi's crates, crates.io's and its ratatui fork's on GitHub: one tar.zst of `cargo vendor --locked
 # --versioned-dirs` at YAZI_COMMIT and its .cargo/config.toml (tools/build-iso.sh makes it, the same
 # bytes each time, and refuses any other sum), in pinned_dir by this sum; a new YAZI_COMMIT, a new sum
@@ -138,6 +139,7 @@ pinned_repos() {
   echo "mako $MAKO_REPO refs/tags/$MAKO_TAG"
   echo "yazi $YAZI_REPO refs/tags/$YAZI_TAG"
   echo "bluetui $BLUETUI_REPO refs/tags/$BLUETUI_TAG"
+  echo "btop $BTOP_REPO refs/tags/$BTOP_TAG"
   echo "blesh $BLESH_REPO $BLESH_COMMIT"
   echo "blesh-contrib $BLESH_CONTRIB_REPO $BLESH_COMMIT:contrib@blesh"
   nvim_pins | while IFS=" " read -r name url commit branch; do echo "nvim-$name $url $commit"; done

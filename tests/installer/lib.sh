@@ -585,6 +585,9 @@ built() {
   # bluetui, as build_bluetui leaves it: the binary and the record of what it was built from
   printf '#!/bin/sh\necho "bluetui 0.8.3"\n' >"$W/home/fkuser/.local/bin/bluetui"; chmod 755 "$W/home/fkuser/.local/bin/bluetui"
   { printf '%s\n' "$(conf_val BLUETUI_TAG)" "$(conf_val BLUETUI_COMMIT)"; cat "$REPO/src/bluetui/bluetui.patch"; } | sha256sum | cut -d' ' -f1 >"$W/home/fkuser/.local/share/fedokawaii/upstream/bluetui.built"
+  # btop, as build_btop leaves it: the binary (ours: the commit after its version) and the record of what it was built from
+  printf '#!/bin/sh\necho "btop version: 1.4.7+6e39144"\n' >"$W/home/fkuser/.local/bin/btop"; chmod 755 "$W/home/fkuser/.local/bin/btop"
+  { printf '%s\n' "$(conf_val BTOP_TAG)" "$(conf_val BTOP_COMMIT)"; cat "$REPO/src/btop/btop.patch"; } | sha256sum | cut -d' ' -f1 >"$W/home/fkuser/.local/share/fedokawaii/upstream/btop.built"
   : >"$W/var/lib/systemd/linger/fkuser"; : >"$W/dev/ntsync"
   asobi_world
   # every manifest package installed and marked as yours; the services setup enabled

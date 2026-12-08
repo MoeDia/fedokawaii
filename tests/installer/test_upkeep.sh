@@ -123,6 +123,19 @@ back built; echo stale >"$BREC"; reset_calls
 tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '|')"; called 'git\] .*clone .*bluetui'; called 'cargo\] build --release --locked -j'
 eq "$(cat "$BREC")" "$( { printf '%s\n' "$(conf_val BLUETUI_TAG)" "$(conf_val BLUETUI_COMMIT)"; cat "$REPO/src/bluetui/bluetui.patch"; } | sha256sum | cut -d' ' -f1)"
 [[ ! -e $W/home/fkuser/.local/src/bluetui ]] && _ok || _no "the checkout left behind"
+case_ "btop off its pin (a patch changed): the update builds it from its pinned tag with src/btop/btop.patch (make, the card's library opened by name) and records it; in place: left alone"
+TREC=$W/home/fkuser/.local/share/fedokawaii/upstream/btop.built
+back built; reset_calls; tk --update; eq "$RC" 0; not_called 'git\] .*clone .*btop'
+back built; echo stale >"$TREC"; reset_calls
+tk --update; eq "$RC" 0 "$(grep -E '✘|failed' <<<"$OUT" | head -n3 | tr '\n' '|')"; called 'git\] .*clone .*btop'; called 'make\] -C .*/btop .*GPU_SUPPORT=true'
+eq "$(cat "$TREC")" "$( { printf '%s\n' "$(conf_val BTOP_TAG)" "$(conf_val BTOP_COMMIT)"; cat "$REPO/src/btop/btop.patch"; } | sha256sum | cut -d' ' -f1)"
+[[ ! -e $W/home/fkuser/.local/src/btop ]] && _ok || _no "the checkout left behind"
+case_ "btop's patch: a memory row's value and a disk's size written whole over the divider, never trans() (F31: '7.50─GiB'); Fedora's btop forbidden (no second btop to fall back to)"
+grep -qx -- '-.*: trans(humanized))' "$REPO/src/btop/btop.patch" && _ok || _no "the patch does not take trans(humanized) out"
+grep -qx -- '+.*: humanized)' "$REPO/src/btop/btop.patch" && _ok || _no "the patch does not write humanized whole"
+grep -qx -- '+.*+ total + Fx::ub;' "$REPO/src/btop/btop.patch" && grep -qx -- '+.*+ human_total + Fx::ub + .*' "$REPO/src/btop/btop.patch" && _ok || _no "a disk's size still through its divider"
+eq "$(grep -c '^[-+][^-+]' "$REPO/src/btop/btop.patch")" 6 "three lines changed, nothing else"
+( . "$REPO/lib/manifest.sh"; printf '%s\n' "${FORBIDDEN_PKGS[@]}" ) | grep -qx btop && _ok || _no "Fedora's btop is not forbidden"
 case_ "a machine where lpf built Spotify's app: verify says so; the update hands lpf, the recipe and the app to dnf's clean-up, then takes lpf's account and folder"
 back built; fk bash -c '. /usr/local/bin/_lib.sh; fake_lpf_era'
 fkrun bash "$TK/verify.sh"; has "$OUT" "lpf and Spotify's old app are still installed"
