@@ -1401,15 +1401,15 @@ for c in "pw": p.key(c, c)
 p.key("Return", ""); print(got, p.visible)')" "['pw'] False" "(without --stay: answered and closed, as before)"
 
 # ── a key sheet: keys as keycaps (§4) ──────────────────────────────────────────────────
-case_ "a chord's caps: a modifier a picture or a short word, a letter as the sheet has it (case matters), one word for each key's name; +, - and / keys of their own where they stand"
+case_ "a chord's caps: a chord of words in one tile (S225.15), a modifier drawn as a picture a tile of its own, a letter as the sheet has it (case matters), one word for each key's name; +, - and / keys of their own where they stand"
 cp() { py "print(kp.chord_parts($1))"; }
 eq "$(cp '"Super+Shift+E"')" "[('cap', '@key-super'), ('cap', '@key-shift'), ('cap', 'E')]"
-eq "$(cp '"Ctrl+Alt+F2…F6"')" "[('cap', 'ctrl'), ('cap', 'alt'), ('cap', 'F2…F6')]"
+eq "$(cp '"Ctrl+Alt+F2…F6"')" "[('cap', 'ctrl+alt+F2…F6')]" "a chord in one tile, as the text screens draw it (S225.15: one keycap)"
 eq "$(cp '"Super+1…9"')" "[('cap', '@key-super'), ('cap', '1…9')]"
 eq "$(cp '"g g / G"')" "[('cap', 'g'), ('gap',), ('cap', 'g'), ('word', '/'), ('cap', 'G')]" "two chords: a gap; a slash between: a word"
 eq "$(cp '"1 to 9"')" "[('cap', '1'), ('word', 'to'), ('cap', '9')]"
-eq "$(cp '"Ctrl+C / X / V"')" "[('cap', 'ctrl'), ('cap', 'C'), ('word', '/'), ('cap', 'X'), ('word', '/'), ('cap', 'V')]"
-eq "$(cp '"Ctrl+- / Ctrl++"')" "[('cap', 'ctrl'), ('cap', '-'), ('word', '/'), ('cap', 'ctrl'), ('cap', '+')]" "+ and - are keys"
+eq "$(cp '"Ctrl+C / X / V"')" "[('cap', 'ctrl+C'), ('word', '/'), ('cap', 'X'), ('word', '/'), ('cap', 'V')]"
+eq "$(cp '"Ctrl+- / Ctrl++"')" "[('cap', 'ctrl+-'), ('word', '/'), ('cap', 'ctrl++')]" "+ and - are keys"
 eq "$(cp '"+ / - / ="')" "[('cap', '+'), ('word', '/'), ('cap', '-'), ('word', '/'), ('cap', '=')]"
 eq "$(cp '"Space /"')" "[('cap', 'space'), ('gap',), ('cap', '/')]" "a slash at the end is the key itself"
 eq "$(cp '"/ or ?"')" "[('cap', '/'), ('word', 'or'), ('cap', '?')]" "…at the start too"

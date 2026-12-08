@@ -617,7 +617,10 @@ def group_parts(group):
             return [("word", group)]
         if out and out[-1][0] == "cap":
             out.append(("gap",))
-        out += [("cap", c) for c in caps] + ([("word", last)] if keys and last in HELD else [])
+        # (a chord in one tile, as the text screens draw it: "ctrl+u" — keys drawn as pictures keep a tile each)
+        tiles = [("cap", "+".join(caps))] if len(caps) > 1 and not any(c.startswith("@") for c in caps) \
+            else [("cap", c) for c in caps]
+        out += tiles + ([("word", last)] if keys and last in HELD else [])
     return out
 
 
@@ -3343,12 +3346,12 @@ def main(argv):
             glyph(cr, x, y + (ROW - LINE) // 2, ref, ink)
 
     def cap(cr, x, y, what, w, ink):
-        """One keycap (§4), on the row at y: its paper, its frame with the corners out, a lip under it, its
+        """One keycap (§4; S225.15: one keycap, the text screens' tile, screen.sh screen_tile), on the row
+        at y: no paper, its frame with the corners out and a lip under it, both in its label's ink, the
         label centred by the ink."""
         top = y + CAP_Y
-        box(cr, x + 1, top + 1, w - 2, CAP_H - 2, "key")
-        frame(cr, x, top, w, CAP_H, "edge2", cut=True)
-        box(cr, x + 1, top + CAP_H, w - 2, 1, "edge2")
+        frame(cr, x, top, w, CAP_H, ink, cut=True)
+        box(cr, x + 1, top + CAP_H, w - 2, 1, ink)
         if what.startswith("@"):
             s = pic_surface(what[1:], ink)
             if s is not None:

@@ -1,8 +1,7 @@
-# the system (Super+U): system, update, snapshots, backups, learning — its sections as tabs
-# source: configs/setup/fedokawaii (menu(): its fzf keys tab, btab, right, left, h, l, j, k, enter, esc, q, a click on a tab)
+# the system (Super+U): update, undo last update / learn, typing, chess — a menu, a row each
+# source: bin/kawa-system (its rows and their letters; the menu's keys: kawa-menu --family)
 ── system: Super+U ────────────────────────────────────────────────
-Tab / Shift+Tab         the next / previous section (→ / ←, l / h too)
-↑ / ↓                   the entry before / after (k / j too; told in the pane)
-Enter                   do it
-a click on a tab        that section
-Esc / q / Super+U       away
+↑ / ↓                   the row before / after (k / j too)
+Enter                   open it (a click too)
+u n l t c               that row: update, undo last update, learn, typing, chess
+Esc / Super+U           close

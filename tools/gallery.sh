@@ -46,7 +46,6 @@ SURFACES=(
   "system|chord logo u|key Escape|2.5"
   "clipboard|chord logo v|key Escape|2.5"
   "wallpaper|chord logo w|key Escape|3"
-  "books|chord logo r|key Escape|3"
   "files|setsid -f kawa-file --choose|key Escape|2.5"
   "calculator|setsid -f kawa-calc; nap 1; text '5 ft to cm'|key Escape|1.5"
   "git|kawa-term --app kawa-git Git kawa-git >/dev/null 2>&1 &|chord logo q|2.5"

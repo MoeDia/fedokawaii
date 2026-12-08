@@ -1,10 +1,9 @@
-# notes (Super+N): the notes window — neovim as a page; it opens typing, at the end of the page
+# notes (Super+N): the notes window — your notes down the left, the page beside them; it opens typing, at the end
 # source: configs/home/.config/fedokawaii/notes.lua (its maps: Tab, Ctrl+C; the look)
 # source: configs/home/.config/fedokawaii/keybinds.txt (Super+N)
 ── notes: Super+N ─────────────────────────────────────────────────
-Super+N                 put them away, saved (again: back, on a new line)
+Super+N                 close (saved as you type: nothing to save)
 Tab                     the next note (Shift+Tab: the one before; Ctrl+N: a new one)
 Esc                     stop typing (i or a: type again)
 Ctrl+C                  stop typing, as Esc
-the wheel               read up the page (the next key: back to the pen)
 u / Ctrl+R              undo / redo (kept when the window closes)
