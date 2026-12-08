@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-the week's pace (S212.4): 11.0 % used, 5.5 % is today's line; the next start Tue 08 Dec 13:50 | week 11 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 10:55, its last action: Tue 08 Dec 09:00 the day's line written
+the week's pace (S212.4): 11.0 % used, 5.6 % is today's line; the next start Tue 08 Dec 13:50 | week 11 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 11:00, its last action: Tue 08 Dec 09:00 the day's line written
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 10:55): 20 plan rows open: lane A 15 (cp4b cp4e bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 3 (0.5/h); at that pace the plan is finished Thu 10 Dec 02:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 56k / 111k / 35.5M, since the start 4.6M / 13.5M / 1416.1M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.6M / 554.7M
+ROWS LEFT (Tue 08 Dec 11:00): 20 plan rows open: lane A 15 (cp4b cp4e bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 3 (0.5/h); at that pace the plan is finished Thu 10 Dec 03:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 48k / 96k / 32.5M, since the start 4.6M / 13.5M / 1416.1M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.6M / 554.7M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -38,7 +38,7 @@ Told, nothing to do:
 - The run never logs you out, reboots, locks or types a password; the week is capped at 85 %.
 
 Undo of each look: its commit, reverted, then the next apply.
-overseer: 10:00, no change since 06:04, 695 open
+overseer: 11:00, every lane waits at the gate, 695 open
 budget: Mon 23 Nov 15:25 sonnet sitting (l00): tooling only, small.
 O1 answered: r29-continue takes the model from the now row's model column (opus -> effort high, else sonnet medium); prompt rewritten.
 O13 answered: r29-watch restarts the sitting 3 min after the transcript's last user/assistant record is an assistant end_turn (checked on the previous transcript); RestartSec 60; the prompt asks for a full sitting of rows. Not tried -p (remote-control with -p unverified).
@@ -366,7 +366,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 10:55 Dubai
+# Round 29 pulse, Tue 08 Dec 11:00 Dubai
 
 Plan: 214 done, 2 now, 18 todo, 22 wait
 
