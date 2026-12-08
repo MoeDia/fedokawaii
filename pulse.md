@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-the week's pace (S212.4): 6.0 % used, 2.0 % is today's line; the next start Tue 08 Dec 03:57 | week 6 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 03:54, its last action: Tue 08 Dec 03:21 lane A sitting ended its turn, next one started
+week 6 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 03:59, its last action: Tue 08 Dec 03:21 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 03:55): 19 plan rows open: lane A 14 (cp4 bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 13:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 1 settled in the last hour, 3.5/h over 6 h: finished Tue 15 Dec 07:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 453k / 1.1M / 153.8M, since the start 4.4M / 13.1M / 1357.5M; sonnet-5-5: 6 h 173k / 978k / 41.3M, since the start 3.0M / 25.5M / 550.8M
+ROWS LEFT (Tue 08 Dec 04:00): 19 plan rows open: lane A 14 (cp4 bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 13:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 3.5/h over 6 h: finished Tue 15 Dec 07:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 468k / 1.1M / 155.4M, since the start 4.5M / 13.2M / 1359.1M; sonnet-5-5: 6 h 176k / 1.0M / 42.2M, since the start 3.0M / 25.6M / 551.7M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -348,6 +348,7 @@ COMPONENTS: border-float passed (Tue 08 Dec 02:50, cp2f: floating app windows we
 budget: lane A, week ≈ 5 %, opus, Tue 08 Dec 02:54: cp2f done (019edf7b4, fc4ce1b36, ab066bdd0: S222 floating app windows wear the bar's frame; reviewer FAIL on the tools, PASS on re-check; the whole gallery shot again with the new dwl, ~/.local/share/r29/cp4/gallery-now); cp4 now: the finder's blind spots built (test_instances 100/0), its sheet on the new gallery 472 lines, 2 off (F30, cp6); the re-review (opus, did not build) running → ~/.local/share/r29/cp4/review2.md
 budget: lane C, week ≈ 6 %, sonnet, Tue 08 Dec 03:08: n03: S24.3b closed (test_lessons case over 207 lessons, 5 stretches given a question; 71f754979); S39.Ac, S61.4a, S52.6 progress with proof, rows open with what is left; S52.3 is a feature (weekly report), not closed from code. No O block for lane C open beyond O171.3 (st01, read in a0fbeb35e).
 budget: lane A, week ≈ 5 %, opus, Tue 08 Dec 03:17: cp4's re-review FAIL taken onto the row (8e8e428ee): components.md's separators measured (F31 F32 F33 written); F31's cause read at btop's source (trans() on purpose, needs btop built by us); next sitting: the finder's last blind spots, then F31, F32's mock, the dialogs, F30; bt1b new (sonnet)
+budget: lane A Tue 08 Dec 03:58 · week ≈ 6 % · opus · cp4 (the finder's last blind spots, F31 btop build, F32 mock, the dialogs, F30); O171.2 answered by cp1p done, O172.1 by cp2f done (both rows: notes and reviewer passes on them)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -356,7 +357,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 03:55 Dubai
+# Round 29 pulse, Tue 08 Dec 04:00 Dubai
 
 Plan: 212 done, 2 now, 17 todo, 21 wait
 
