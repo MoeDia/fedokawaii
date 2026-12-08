@@ -14,6 +14,8 @@ out=$repo/src/bluetui/bluetui.patch
 src/bluetui/bluetui.patch — the desktop's bluetui (setup.sh: build_bluetui), against BLUETUI_TAG/BLUETUI_COMMIT (fedokawaii.conf).
 bluetui 0.8.3 gives the name column of its device tables a fixed width (Max(25), Length(20)) and cuts a longer name
 mid-word ("Xbox Wireless Controll"). Here the name's column takes what the values leave (Fill(1)): a name whole.
+Its panes are framed as the desktop frames its windows (S223): one plain line, the one with the keys in the focused
+window's edge, the others in the quiet edge, heads muted, the chosen row the menus' band (foot's own 16-25).
 The release binary (lib/upstream.sh) is no longer installed. The tree: tools/bluetui-patch.sh.
 
 HEAD

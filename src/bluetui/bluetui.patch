@@ -1,13 +1,172 @@
 src/bluetui/bluetui.patch — the desktop's bluetui (setup.sh: build_bluetui), against BLUETUI_TAG/BLUETUI_COMMIT (fedokawaii.conf).
 bluetui 0.8.3 gives the name column of its device tables a fixed width (Max(25), Length(20)) and cuts a longer name
 mid-word ("Xbox Wireless Controll"). Here the name's column takes what the values leave (Fill(1)): a name whole.
+Its panes are framed as the desktop frames its windows (S223): one plain line, the one with the keys in the focused
+window's edge, the others in the quiet edge, heads muted, the chosen row the menus' band (foot's own 16-25).
 The release binary (lib/upstream.sh) is no longer installed. The tree: tools/bluetui-patch.sh.
 
+diff --git a/src/alias.rs b/src/alias.rs
+index 949fe5c..d01d7ec 100644
+--- a/src/alias.rs
++++ b/src/alias.rs
+@@ -31,8 +31,8 @@ pub fn render_set_alias(
+     frame.render_widget(Clear, center_cutout);
+     frame.render_widget(
+         Block::bordered()
+-            .border_type(BorderType::Thick)
+-            .border_style(Style::default().green()),
++            .border_type(BorderType::Plain)
++            .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+         center_cutout,
+     );
+ 
 diff --git a/src/app.rs b/src/app.rs
-index f30b20f..a88b863 100644
+index f30b20f..c7e091e 100644
 --- a/src/app.rs
 +++ b/src/app.rs
-@@ -408,7 +408,7 @@ impl App {
+@@ -13,7 +13,7 @@ use futures::FutureExt;
+ use ratatui::{
+     Frame,
+     layout::{Constraint, Layout, Margin, Rect},
+-    style::{Style, Stylize},
++    style::{Color, Style, Stylize},
+     text::{Line, ToLine, ToSpan},
+     widgets::{
+         Block, BorderType, Cell, Clear, Padding, Row, Scrollbar, ScrollbarOrientation,
+@@ -21,6 +21,31 @@ use ratatui::{
+     },
+ };
+ use tokio::sync::mpsc::UnboundedSender;
++
++// fedokawaii: the panes framed as the desktop frames its windows (S223): one plain line, the pane with the keys in
++// the focused window's edge (foot's 16, the accent), the others in the quiet edge (19, edge2); a title strong when
++// focused, muted when not (21, 23); the lists' heads muted; the selected row the menus' band (36), its name in 25 (fk_row). The
++// numbers are foot's palette, switched with the theme (tools/build-themes.py, foot.ini)
++pub(crate) fn fk_edge(focused: bool) -> Style {
++    Style::default().fg(Color::Indexed(if focused { 16 } else { 19 }))
++}
++fn fk_title(focused: bool) -> Style {
++    if focused { Style::default().fg(Color::Indexed(23)) } else { Style::default().fg(Color::Indexed(21)) }
++}
++fn fk_head() -> Style {
++    Style::default().fg(Color::Indexed(21))
++}
++fn fk_band(focused: bool) -> Style {
++    if focused { Style::default().bg(Color::Indexed(36)) } else { Style::default() }
++}
++// a row as cells, the chosen one's name (cell `name`: a device's icon and name, the adapter's) in the ink of a name on
++// the band (25), every other cell its own ink, a value as at rest (§4 Cursor)
++fn fk_row<'a>(cells: Vec<String>, on: bool, name: usize) -> Row<'a> {
++    Row::new(cells.into_iter().enumerate().map(|(k, s)| {
++        let c = Cell::from(s);
++        if on && k == name { c.style(Style::default().fg(Color::Indexed(25))) } else { c }
++    }))
++}
+ use tui_input::Input;
+ 
+ use crate::{
+@@ -172,11 +197,13 @@ impl App {
+         selected_controller_index: usize,
+         frame: &mut Frame,
+     ) {
++        let sel = if self.focused_block == FocusedBlock::Adapter { self.controller_state.selected() } else { None };
+         let rows: Vec<Row> = self
+             .controllers
+             .iter()
+-            .map(|controller| {
+-                Row::new(vec![
++            .enumerate()
++            .map(|(i, controller)| {
++                fk_row(vec![
+                     controller.name.clone(),
+                     controller.alias.clone(),
+                     {
+@@ -188,7 +215,7 @@ impl App {
+                     },
+                     controller.is_pairable.to_string(),
+                     controller.is_discoverable.to_string(),
+-                ])
++                ], Some(i) == sel, 0)
+             })
+             .collect();
+ 
+@@ -207,44 +234,18 @@ impl App {
+ 
+         let controller_table = Table::new(rows, widths)
+             .header(
+-                Row::new(if self.focused_block == FocusedBlock::Adapter {
+-                    CONTROLLER_TABLE_HEADER.map(|s| Cell::new(s.yellow().bold()))
+-                } else {
+-                    CONTROLLER_TABLE_HEADER.map(Cell::new)
+-                })
++                Row::new(CONTROLLER_TABLE_HEADER.map(|s| Cell::new(s.fg(Color::Indexed(21)))))
+                 .bottom_margin(1),
+             )
+             .block(
+                 Block::bordered()
+                     .title(" Adapter ")
+-                    .title_style({
+-                        if self.focused_block == FocusedBlock::Adapter {
+-                            Style::default().bold()
+-                        } else {
+-                            Style::default()
+-                        }
+-                    })
+-                    .border_style({
+-                        if self.focused_block == FocusedBlock::Adapter {
+-                            Style::default().green()
+-                        } else {
+-                            Style::default()
+-                        }
+-                    })
+-                    .border_type({
+-                        if self.focused_block == FocusedBlock::Adapter {
+-                            BorderType::Thick
+-                        } else {
+-                            BorderType::default()
+-                        }
+-                    }),
++                    .title_style(fk_title(self.focused_block == FocusedBlock::Adapter))
++                    .border_style(fk_edge(self.focused_block == FocusedBlock::Adapter))
++                    .border_type(BorderType::Plain),
+             )
+             .flex(self.config.layout)
+-            .row_highlight_style(if self.focused_block == FocusedBlock::Adapter {
+-                Style::default().white().on_dark_gray()
+-            } else {
+-                Style::default()
+-            });
++            .row_highlight_style(fk_band(self.focused_block == FocusedBlock::Adapter));
+ 
+         frame.render_stateful_widget(
+             controller_table,
+@@ -275,12 +276,14 @@ impl App {
+         selected_controller_index: usize,
+         frame: &mut Frame,
+     ) {
++        let sel = if self.focused_block == FocusedBlock::PairedDevices { Some(self.paired_devices_state.selected().unwrap_or(0)) } else { None };
+         let selected_controller = &self.controllers[selected_controller_index];
+         let rows: Vec<Row> = selected_controller
+             .paired_devices
+             .iter()
+-            .map(|d| {
+-                Row::new(vec![
++            .enumerate()
++            .map(|(i, d)| {
++                fk_row(vec![
+                     if d.is_favorite {
+                         if self.config.ascii {
+                             "*".to_string()
+@@ -389,7 +392,7 @@ impl App {
+                             String::new()
+                         }
+                     },
+-                ])
++                ], Some(i) == sel, 1)
+             })
+             .collect();
+         let rows_len = rows.len();
+@@ -408,7 +411,7 @@ impl App {
  
          let mut widths = vec![
              Constraint::Length(1),
@@ -16,7 +175,86 @@ index f30b20f..a88b863 100644
              Constraint::Length(7),
              Constraint::Length(9),
          ];
-@@ -511,7 +511,7 @@ impl App {
+@@ -420,51 +423,21 @@ impl App {
+         let paired_devices_table = Table::new(rows, widths)
+             .header(
+                 if show_battery_column {
+-                    if self.focused_block == FocusedBlock::PairedDevices {
+-                        Row::new(["", "Name", "Trusted", "Connected", "Battery"])
+-                            .yellow()
+-                            .bold()
+-                    } else {
+-                        Row::new(["", "Name", "Trusted", "Connected", "Battery"])
+-                    }
+-                } else if self.focused_block == FocusedBlock::PairedDevices {
+-                    Row::new(["", "Name", "Trusted", "Connected"])
+-                        .yellow()
+-                        .bold()
++                    Row::new(["", "Name", "Trusted", "Connected", "Battery"]).style(fk_head())
+                 } else {
+-                    Row::new(["", "Name", "Trusted", "Connected", "Battery"])
++                    Row::new(["", "Name", "Trusted", "Connected"]).style(fk_head())
+                 }
+                 .bottom_margin(1),
+             )
+             .block(
+                 Block::bordered()
+                     .title(" Paired Devices ")
+-                    .title_style(if self.focused_block == FocusedBlock::PairedDevices {
+-                        Style::default().bold()
+-                    } else {
+-                        Style::default()
+-                    })
+-                    .border_style({
+-                        if self.focused_block == FocusedBlock::PairedDevices {
+-                            Style::default().green()
+-                        } else {
+-                            Style::default()
+-                        }
+-                    })
+-                    .border_type({
+-                        if self.focused_block == FocusedBlock::PairedDevices {
+-                            BorderType::Thick
+-                        } else {
+-                            BorderType::default()
+-                        }
+-                    }),
++                    .title_style(fk_title(self.focused_block == FocusedBlock::PairedDevices))
++                    .border_style(fk_edge(self.focused_block == FocusedBlock::PairedDevices))
++                    .border_type(BorderType::Plain),
+             )
+             .flex(self.config.layout)
+-            .row_highlight_style(if self.focused_block == FocusedBlock::PairedDevices {
+-                Style::default().white().on_dark_gray()
+-            } else {
+-                Style::default()
+-            });
++            .row_highlight_style(fk_band(self.focused_block == FocusedBlock::PairedDevices));
+ 
+         frame.render_stateful_widget(
+             paired_devices_table,
+@@ -495,38 +468,32 @@ impl App {
+         selected_controller_index: usize,
+         frame: &mut Frame,
+     ) {
++        let sel = if self.focused_block == FocusedBlock::NewDevices { Some(self.new_devices_state.selected().unwrap_or(0)) } else { None };
+         let selected_controller = &self.controllers[selected_controller_index];
+         let rows: Vec<Row> = selected_controller
+             .new_devices
+             .iter()
+-            .map(|d| {
+-                Row::new(vec![d.addr.to_string(), {
++            .enumerate()
++            .map(|(i, d)| {
++                fk_row(vec![d.addr.to_string(), {
+                     if self.config.ascii {
+                         d.alias.clone()
+                     } else {
+                         format!("{} {}", d.icon, d.alias)
+                     }
+-                }])
++                }], Some(i) == sel, 1)
+             })
              .collect();
          let rows_len = rows.len();
  
@@ -25,3 +263,192 @@ index f30b20f..a88b863 100644
  
          let new_devices_table = Table::new(rows, widths)
              .header(
+-                Row::new(if self.focused_block == FocusedBlock::NewDevices {
+-                    [
+-                        "Address".yellow().into_centered_line(),
+-                        "Name".yellow().into_centered_line(),
+-                    ]
+-                } else {
+-                    [
+-                        "Address".white().into_centered_line(),
+-                        "Name".white().into_centered_line(),
+-                    ]
+-                })
+-                .bold()
++                Row::new([
++                    "Address".fg(Color::Indexed(21)).into_centered_line(),
++                    "Name".fg(Color::Indexed(21)).into_centered_line(),
++                ])
+                 .bottom_margin(1),
+             )
+             .block(
+@@ -541,28 +508,12 @@ impl App {
+                     } else {
+                         String::from(" Discovered devices ")
+                     })
+-                    .title_style(if self.focused_block == FocusedBlock::NewDevices {
+-                        Style::default().bold()
+-                    } else {
+-                        Style::default()
+-                    })
+-                    .border_style(if self.focused_block == FocusedBlock::NewDevices {
+-                        Style::default().green()
+-                    } else {
+-                        Style::default()
+-                    })
+-                    .border_type(if self.focused_block == FocusedBlock::NewDevices {
+-                        BorderType::Thick
+-                    } else {
+-                        BorderType::default()
+-                    }),
++                    .title_style(fk_title(self.focused_block == FocusedBlock::NewDevices))
++                    .border_style(fk_edge(self.focused_block == FocusedBlock::NewDevices))
++                    .border_type(BorderType::Plain),
+             )
+             .flex(self.config.layout)
+-            .row_highlight_style(if self.focused_block == FocusedBlock::NewDevices {
+-                Style::default().white().on_dark_gray()
+-            } else {
+-                Style::default()
+-            });
++            .row_highlight_style(fk_band(self.focused_block == FocusedBlock::NewDevices));
+ 
+         if rows_len > 0
+             && self.focused_block == FocusedBlock::NewDevices
+@@ -599,8 +550,8 @@ impl App {
+         frame.render_widget(Clear, center_area);
+ 
+         let block = Block::bordered()
+-            .border_type(BorderType::Thick)
+-            .border_style(Style::default().green());
++            .border_type(BorderType::Plain)
++            .border_style(fk_edge(true)); // fedokawaii: the one with the keys
+         frame.render_widget(&block, center_area);
+ 
+         let inside_area = block.inner(center_area);
+diff --git a/src/notification.rs b/src/notification.rs
+index 865d0f0..6be0619 100644
+--- a/src/notification.rs
++++ b/src/notification.rs
+@@ -47,8 +47,8 @@ impl Notification {
+                 Block::default()
+                     .borders(Borders::ALL)
+                     .style(Style::default())
+-                    .border_type(BorderType::Thick)
+-                    .border_style(Style::default().fg(color)),
++                    .border_type(BorderType::Plain)
++                    .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+             );
+ 
+         let area = notification_rect(index as u16, notification_height, notification_width, area);
+diff --git a/src/requests/confirmation.rs b/src/requests/confirmation.rs
+index d1dc715..787b491 100644
+--- a/src/requests/confirmation.rs
++++ b/src/requests/confirmation.rs
+@@ -121,8 +121,8 @@ impl Confirmation {
+         frame.render_widget(
+             Block::new()
+                 .borders(Borders::ALL)
+-                .border_type(BorderType::Thick)
+-                .border_style(Style::default().fg(Color::Green)),
++                .border_type(BorderType::Plain)
++                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+             block,
+         );
+         frame.render_widget(message, message_block);
+diff --git a/src/requests/display_passkey.rs b/src/requests/display_passkey.rs
+index 8baa43e..a646bfa 100644
+--- a/src/requests/display_passkey.rs
++++ b/src/requests/display_passkey.rs
+@@ -1,7 +1,7 @@
+ use ratatui::{
+     Frame,
+     layout::{Constraint, Layout, Margin, Rect},
+-    style::{Color, Style, Stylize},
++    style::{Color, Stylize},
+     text::{Line, Span},
+     widgets::{Block, BorderType, Borders, Clear, Paragraph},
+ };
+@@ -73,8 +73,8 @@ impl DisplayPasskey {
+         frame.render_widget(
+             Block::new()
+                 .borders(Borders::ALL)
+-                .border_type(BorderType::Thick)
+-                .border_style(Style::default().fg(Color::Green)),
++                .border_type(BorderType::Plain)
++                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+             block,
+         );
+         frame.render_widget(
+diff --git a/src/requests/display_pin_code.rs b/src/requests/display_pin_code.rs
+index fd54355..00c6d5b 100644
+--- a/src/requests/display_pin_code.rs
++++ b/src/requests/display_pin_code.rs
+@@ -1,7 +1,7 @@
+ use ratatui::{
+     Frame,
+     layout::{Constraint, Layout, Margin, Rect},
+-    style::{Color, Style, Stylize},
++    style::{Color, Stylize},
+     text::Line,
+     widgets::{Block, BorderType, Borders, Clear, Paragraph},
+ };
+@@ -67,8 +67,8 @@ impl DisplayPinCode {
+         frame.render_widget(
+             Block::new()
+                 .borders(Borders::ALL)
+-                .border_type(BorderType::Thick)
+-                .border_style(Style::default().fg(Color::Green)),
++                .border_type(BorderType::Plain)
++                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+             block,
+         );
+         frame.render_widget(
+diff --git a/src/requests/enter_passkey.rs b/src/requests/enter_passkey.rs
+index 4dfc332..1185344 100644
+--- a/src/requests/enter_passkey.rs
++++ b/src/requests/enter_passkey.rs
+@@ -3,7 +3,7 @@ use crossterm::event::{KeyCode, KeyEvent};
+ use ratatui::{
+     Frame,
+     layout::{Constraint, Layout, Rect},
+-    style::{Color, Style, Stylize},
++    style::{Color, Stylize},
+     text::{Line, Span, Text},
+     widgets::{Block, BorderType, Borders, Clear, List},
+ };
+@@ -202,8 +202,8 @@ impl EnterPasskey {
+         frame.render_widget(
+             Block::new()
+                 .borders(Borders::ALL)
+-                .border_type(BorderType::Thick)
+-                .border_style(Style::default().fg(Color::Green)),
++                .border_type(BorderType::Plain)
++                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+             block,
+         );
+ 
+diff --git a/src/requests/enter_pin_code.rs b/src/requests/enter_pin_code.rs
+index 4228e79..dab17bf 100644
+--- a/src/requests/enter_pin_code.rs
++++ b/src/requests/enter_pin_code.rs
+@@ -3,7 +3,7 @@ use crossterm::event::{KeyCode, KeyEvent};
+ use ratatui::{
+     Frame,
+     layout::{Constraint, Layout, Rect},
+-    style::{Color, Style, Stylize},
++    style::{Color, Stylize},
+     text::{Line, Span, Text},
+     widgets::{Block, BorderType, Borders, Clear, List},
+ };
+@@ -195,8 +195,8 @@ impl EnterPinCode {
+         frame.render_widget(
+             Block::new()
+                 .borders(Borders::ALL)
+-                .border_type(BorderType::Thick)
+-                .border_style(Style::default().fg(Color::Green)),
++                .border_type(BorderType::Plain)
++                .border_style(crate::app::fk_edge(true)), // fedokawaii: one line, the edge of what has the keys (S223)
+             block,
+         );
+ 

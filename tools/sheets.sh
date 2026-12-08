@@ -46,6 +46,7 @@ ROWS=(
   "quick:dnd|setsid -f kawa-quick dnd|key Escape|1.2"
   "quick:mixer|streams; setsid -f kawa-term --float --once mixer mixer 96x29 -- wiremix|key q; streams_off|3"
   "quick:pairing|bluez; nap 2; pairing|key q; bluez_off|3"
+  "quick:pairing-rename|bluez; nap 2; pairing; nap 3; key e|key Escape; nap 0.5; key q; bluez_off|1.5"
   "quick:quick-up|setsid -f kawa-quick; nap 4; key Down Down Up|key Escape|0.6"
   "menus:calendar|setsid -f kawa-calendar|key Escape|1.5"
   "menus:timer|setsid -f kawa-timer|key Escape|1.5"

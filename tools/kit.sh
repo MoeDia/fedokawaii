@@ -140,7 +140,7 @@ if ((repo_art)); then
   cp -a "$repo/configs/home/.config/waybar" "$repo/configs/home/.config/mako" "$repo/configs/home/.config/yazi" "$h/.config/"
   # (every program's own settings that theme.sh copies as they are: the editor's scheme, fontconfig's rules, GTK's
   # colours …; btop's and mpv's hold @…@ words theme.sh fills in: the installed ones)
-  for f in bat blesh bluetui fontconfig gdu gtk-4.0 herdr lazygit nvim readline satty visidata yt-dlp zathura; do
+  for f in bat blesh bluetui fontconfig foot gdu gtk-4.0 herdr lazygit nvim readline satty visidata yt-dlp zathura; do
     mkdir -p "$h/.config/$f" && cp -a "$repo/configs/home/.config/$f/." "$h/.config/$f/"
   done
   cp "$repo/configs/home/.config/fedokawaii/notes.lua" "$h/.config/fedokawaii/"   # (the notes page's inks and rules)

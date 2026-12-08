@@ -496,6 +496,8 @@ def foot_block():
         out += [f"33={_mixc(p['ground'], p['text'], 0.5) if m == 'dark' else _mixc(p['ground'], p['strong'], 0.84)}"]
         # 34, 35: tairyoku's fill and its front (§3's meter) for a text screen's meters (Super+R's books, torrents)
         out += [f"34={hp_inks(m, p)[0]}", f"35={hp_inks(m, p)[1]}"]
+        # 36 the menus' band (§3) under a text screen's chosen row: the patched bluetui's panes (S223)
+        out += [f"36={FAMILY[m]['band']}"]
     out.append("# <<< colours")
     return "\n".join(out)
 

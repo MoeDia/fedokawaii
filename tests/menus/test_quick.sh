@@ -182,14 +182,32 @@ case_ "bluetui's config: TOML, Esc quits (its own key q does too); its colours a
 f=$REPO/configs/home/.config/bluetui/config.toml
 eq "$(python3 -I -c 'import sys, tomllib; c = tomllib.load(open(sys.argv[1], "rb")); print(c.get("esc_quit"), sorted(c))' "$f")" "True ['esc_quit']"
 lacks "$(cat "$f")" "#[0-9a-f]"
-case_ "bluetui comes from lib/upstream.sh, pinned (a static x86_64 binary, v0.8.3); blueman is forbidden and retired"
-e=$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}" | grep '^bluetui|')
-eq "$(cut -d'|' -f2-4,6 <<<"$e")" "pythops/bluetui|v0.8.3|bluetui-x86_64-linux-musl|bluetui"
-[[ $(cut -d'|' -f5 <<<"$e") =~ ^[0-9a-f]{64}$ ]] && _ok || _no "no SHA-256 pinned"
+case_ "the pairing window's panes framed as windows (S223): one plain line, the pane with the keys in the focused window's edge (foot's 16 = dwl's focus, both themes), the others edge2 (19); heads muted (21), the band the menus' (36, the panels' band), only the chosen row's name on it in 25; the pop-ups one line in the accent edge"
+pt=$REPO/src/bluetui/bluetui.patch
+has "$(cat "$pt")" "+    Style::default().fg(Color::Indexed(if focused { 16 } else { 19 }))"
+eq "$(grep -c '^+.*\.border_type(BorderType::Plain)' "$pt")" 11 "the three panes, the unpair question and the seven pop-ups (rename, PIN, passkey, confirm, notices), plain"
+eq "$(grep -c '^+.*\.border_style(\(crate::app::\)\?fk_edge(' "$pt")" 11 "their edges by focus"
+eq "$(grep -c '^-.*BorderType::Thick' "$pt")" 11 "bluetui's thick frames out"
+lacks "$(grep '^+' "$pt")" "BorderType::Thick"
+has "$(cat "$pt")" "+    if focused { Style::default().bg(Color::Indexed(36)) } else { Style::default() }"
+has "$(cat "$pt")" "+        if on && k == name { c.style(Style::default().fg(Color::Indexed(25))) } else { c }"
+eq "$(grep -c '^+.*fk_row(vec!\[' "$pt")" 3 "the adapter's, the paired and the found devices' rows: only the chosen one's name in 25, a value as at rest"
+lacks "$(grep '^+' "$pt")" ".green()"; lacks "$(grep '^+' "$pt")" ".yellow()"
+for m in dark light; do
+  ft=$(sed -n "/^\[colors-$m\]/,/^\[/p" "$REPO/configs/home/.config/foot/foot.ini")
+  eq "$(sed -n 's/^16=//p' <<<"$ft")ff" "$(sed -n 's/^focus //p' "$REPO/configs/home/.config/fedokawaii/themes/$m/dwl.colors")" "$m: foot's 16 is the focused window's edge"
+  eq "$(sed -n 's/^19=//p' <<<"$ft")" "$(sed -n 's/^edge2=//p' "$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf")" "$m: foot's 19 is edge2"
+  eq "$(sed -n 's/^36=//p' <<<"$ft")" "$(sed -n 's/^band=//p' "$REPO/configs/home/.config/fedokawaii/themes/$m/panel.conf")" "$m: foot's 36 is the menus' band"
+done
+case_ "bluetui is built here at its pinned tag with src/bluetui/bluetui.patch (setup.sh build_bluetui), no release binary; blueman is forbidden and retired"
+lacks "$(. "$REPO/lib/upstream.sh"; printf '%s\n' "${UPSTREAM[@]}")" "bluetui"
+has "$(cat "$REPO/lib/upstream.sh")" 'echo "bluetui $BLUETUI_REPO refs/tags/$BLUETUI_TAG"'
+has "$(cat "$REPO/fedokawaii.conf")" 'BLUETUI_TAG="v0.8.3"'
+has "$(grep -A30 '^build_bluetui()' "$REPO/setup.sh")" 'git -C "$src" apply - <"$REPO_DIR/src/bluetui/bluetui.patch"'
 m() { (. "$REPO/lib/manifest.sh"; eval "$1"); }
 lacks " $(m 'manifest_all amd' | tr '\n' ' ') " " blueman "; has " $(m 'manifest_all amd' | tr '\n' ' ') " " bluez "
 has " $(m 'echo "${FORBIDDEN_PKGS[*]}"') " " blueman "; has " $(m 'echo "${RETIRED_PKGS[*]}"') " " blueman "
-has "$(grep -E '^bluetui ' "$REPO/tests/static/fixtures/programs.txt")" "upstream"
+has "$(grep -E '^bluetui ' "$REPO/tests/static/fixtures/programs.txt")" "built     BLUETUI_TAG"
 lacks "$(cat "$REPO/tests/static/fixtures/programs.txt" "$REPO/src/dwl/config.h")" blueman
 
 # ── night light (kawa-night): as you set it, day and night alike, kept across logins ───

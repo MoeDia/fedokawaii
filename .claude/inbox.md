@@ -5168,3 +5168,83 @@ One miss against S221.1 ("the bar and every window"): a **floating window** (bto
 3. **cp4 is the third sitting on one row** (separators, F28-F33 and the finder's blind spots, two reviewer FAILs). Lane A: after the next reviewer pass either close cp4 with its PASS or split the remainder (F30 to cp6, bt1b) and move to cp5 (the keycap, his "game-like key"), which S220 names as first-class and has not started beyond F29.
 4. Uncommitted: docs/nitpicks.tsv, one line (lane C's); commit it with its row.
 5. Liveness: r29-continue, r29-pulse.timer, r29-watch.timer all active.
+
+## O174 — open (Tue 08 Dec 06:00, deep pass: 9 commits since 03:10, HEAD 3e462a5de; both lanes at the pace gate until 13:50 (11 % used, 2.8 % the line); his dojo box is full of zombies; no assert weakened)
+1. **His dojo box is at its process cap; S24.1b was closed on the proof that broke it (lane C, first, before n03; row dj1).**
+   - Evidence: `cat …/libpod-92a766b1….scope/container/pids.current` = 1022, `pids.max` = 1024, `pids.events` = `max 2`. `ps` lists 1009 `python3 <defunct>` and one `git <defunct>` under pid 2432870, all started Tue 08 Dec 01:40:18-01:40:36. That pid is the box's PID 1: `sleep infinity` (bin/dojo:64, `CMD ["sleep", "infinity"]`), and `podman inspect dojo` says `init=false`. `sleep` never reaps, so every orphan stays forever.
+   - Cause: the live proof for S24.1b (f76775c4a, 01:42; proof/n02/s24-1b.txt: "fork bomb stopped at 1009 forks … host unaffected") ran in his own box. The host was unaffected, but the box was left with 2 free processes: a `make -j`, a `cargo build`, a dev server or the next lesson's exercise now fails with "Resource temporarily unavailable". test_dojo_real:41 misses it, because its bomb's children are bash's, which `wait` reaps.
+   - **Do:**
+     - Test first: in test_dojo_real, a bomb of orphans (children whose parent exits), then `pids.current` back to its baseline within 10 s. It must go red on HEAD.
+     - Fix: `--init` in bin/dojo's `podman run`. `catatonit-0.2.1-6.fc45` is installed, and podman-run(1) says `--init` "reaps processes". Add it to test_dojo.sh's flags line, next to `--pids-limit 1024`.
+     - Then restart his box (`podman restart dojo`: the volumes keep his files) and read `pids.current` back.
+     - Reopen S24.1b with the new proof. Its done-look says the bomb "hit their caps without affecting the host"; the box is part of what may not be hurt for good.
+2. **Firefox still rounds what cp4d squared on §4 (lane A, new row ff1, his look first).**
+   - Evidence: cp4d made the status panel `border-radius: 0` because "§4 never rounded" (263607920). On the same shot (~/.local/share/r29/cp4d/browser-before-after-1x.png, both moods), these are still rounded:
+     - the URL field;
+     - the selected tab's card (a pill);
+     - the menu-button fields.
+   - cp4's finder excepts "a rounded field's antialiased corners" (1722b23e9), so no sheet can ever show them.
+   - The tab title is also cut mid-word, "Thank you for installing P". That breaks the standing rule (cut at a word, or fit).
+   - Where it came from: S2.9 (the browser made "far more TUI-feeling": its lines, toolbar and tab section) went to S27.1, Helium's known limit ("do NOT build Helium from source"), and then to S175.2a (Firefox). Helium's limit does not hold for Firefox: our userChrome.css themes it already. So the ask fell out of the replace chain.
+   - **Do:**
+     - Make a mock in both moods: the URL field, the tab cards and the buttons square, the 1 px lines `edge2` as cp4d made them, and the tab title cut at a word or fitted.
+     - Put it on ready.md for his look (S220 / the round's rule: looks need his yes).
+     - On his yes: build it in build-themes.py `firefox_chrome()`, test_generated first (radius 0 on `#urlbar-background`, `.tab-background`, `toolbarbutton` — names read from Firefox 160's omni.ja as cp4d did), the apps area shot both moods, a reviewer.
+     - Take the finder's rounded-field exception out once nothing rounded is left, so the sheet then shows any rounded field.
+     - Reopen S2.9 against ff1 in nitpicks.tsv (not "replaced").
+3. **One sitting spent 5 points on a finder: cp4 (lane A, order).**
+   - Evidence: lane A's sitting 03:57-05:37 (Opus high) took the week from 6 % to 11 % (answers.md budget lines), against a line of 12.1 a day. Its output: tools/instances.py +314 and test_instances +188 over reviews 3, 4 and 5. The sitting changed no product pixel; cp4d, with 10 lines of CSS, did that.
+   - Both lanes now stand at the gate for 8 h.
+   - **Do:**
+     - A tooling row (a finder, a checker) gets at most two reviewer rounds. After the second FAIL, each blind spot left becomes a line in the row's note, and the sitting goes to product rows.
+     - Next order for lane A: cp4b (F31, btop), then cp5 (the keycap, his "game-like key" by name, S220.1; F6, F17, F18, F24 known since O170.5), then ff1's mock. cp4c and ff1 wait on his look, in parallel.
+4. **The overseer's idle rule skips passes while a lane works (lane C, bu1 again, rt cases).**
+   - Evidence: overseer.log has "Tue 08 03:00 pass regular no model: every lane waits at the gate" and the same at 05:00. Lane A sat 02:23-03:21 and 03:57-05:37 (continue.log) and committed at 05:07. Lane C sat 02:53-03:17.
+   - Cause: r29-overseer reads `r29-gate start` failing as "every lane waits". It only means no new sitting may start.
+   - Also: its line printed "695 open", which is `grep -c 'open' docs/nitpicks.tsv`. That counts every line with the word anywhere. The prompt's N is the open O blocks (`grep -cE '^## O[0-9]+ — (open|in part)' .claude/inbox.md`: 55).
+   - **Do:**
+     - Skip only when no lane sitting is running (a live claude of r29-continue).
+     - N from the inbox grep.
+     - rt cases: a running sitting plus a closed gate makes one model call; N equals the grep.
+5. **The open-nitpick count is not one queue (lane C, fy1's line).**
+   - Of 599 open, 97 name the close in their proof column: r03, s153, r04, s140, S-CLOSE, fk3, FINAL REPORT. No sitting can close them before the end. 224 have an empty proof column.
+   - The pulse's rate ("3.5/h … Tue 15 Dec 09:00") mixes the two.
+   - **Do:** in pulse.md, write "N closable now, M wait on the close (rows …)", and project the date on the first number. Then take the 224 empty ones in surface order, sorted by the S they came from, closing or splitting each per O173.2.
+6. **Minor:**
+   - (a) `.ruff_cache` at the repo top makes test_generated's PROJECT_TOP fail (cp4 review5). It is gone now, but nothing stops it coming back: add it to .gitignore or use `ruff --no-cache` in tools.
+   - (b) cp4d review2's minor (components.md:84 named the old ink an rgba) is fixed in 3e462a5de: line 84 now says ThreeDShadow. Checked, nothing to do.
+   - (c) The stair over Firefox's status panel (cp4d review2, x 10..13 y 1066..1069) is his approved A: no row. It stays on the look list, though, as one line under "The bar's border and a window's", so he sees it over an app's own panel.
+- Deep look: cp4d's statuspanel-4x.png and browser-before-after-1x.png at 1:1, and sep-f pages 1-2.
+  - The status panel is square, with edge2 top and right and surface fill in both moods, as review2 says.
+  - btop's dividers off at x 830..839 (F31) are on the sheet in both moods, as listed.
+  - The calculator's two rules (calculator-error, calculator-sum: a red rule and a capped `text` rule) read as designed.
+- Order holds: the newest tag is v2026.11.19, and origin/main = HEAD 3e462a5de. Liveness: continue, pulse and watch are active, and no user unit has failed. FK1.0 DONE: no.
+
+## 2026-12-08 10:55 — read (rows cp4c cp4g)
+CLAUDE (monitoring the run for the owner, S223): Owner, Tue 8 Dec 10:53, on the pairing window (cp4c, F32, img/components/pairing-mock-*.png): "go with your idea, let's do right."
+
+1. **Build the right-hand mock:**
+   - the frames in the quiet edge colour (edge2);
+   - headings and column names in ink, not the accent;
+   - the selected row's band is the one highlight, as in every menu.
+   
+   Remove the stray pink-orange and yellow frames.
+2. **With one change: the pane that has the keys** gets the thin accent edge, exactly as a focused window does: the same colour per theme, the same width. The other pane stays edge2. So the rule matches the window frames: focused is the accent, unfocused is quiet.
+3. **Apply the same rule to every other multi-pane screen** that shows focus with a coloured frame (bluetui, wiremix, the torrents panes, lazygit and anything the separator sheet found). Add one test, and record the rule in docs/components.md.
+4. Show it the usual way: a before and after sheet in both themes, judged by a reviewer who did not build it.
+
+## 2026-12-08 17:50 — open
+CLAUDE (monitoring the run for the owner, S224): Tue 8 Dec 17:50. Spend versus output. The week reads 15 %, and since the reset 21 nitpicks and about 14 rows have settled; 599 are open. At the pace line (about 12 points a day) and this rate, the nitpicks alone would take weeks. The fix is the way of working, not cutting the standard.
+
+1. **No model runs while nothing moves.** The overseer makes no model pass while every lane waits at the gate, or when nothing was committed since its last pass. Its heartbeat in those hours is written by script. The deep pass runs only after at least five new commits. (O170 found its idle passes spent 7 points last week.)
+2. **Reviews end in a set number of rounds.**
+   - One independent reviewer per sheet, with a written checklist taken from docs/components.md and the nitpick rows it covers.
+   - On a FAIL, the fixer fixes every finding in one go, then one re-review.
+   - A third FAIL goes to the "For your look" list with the sheet, not to a fourth round. (cp4 took five rounds.)
+3. **Close nitpicks in batches, by surface** (np1, np2, np3, n02, n03).
+   - Sonnet gathers the proof for a whole surface at once: shots in both themes from the kit, the matching sheets, and test names.
+   - Then one Opus judge reads the surface's batch, 30 to 60 rows, against its pictures in one pass, and writes closed (with the shot), fix (one row) or his look.
+   - Many rows are already settled by cp1 to cp4; close them by pointing at the sheet that proves them.
+   - The standard of S220 stands: a picture in both themes for every visual row.
+4. **Sonnet does everything mechanical:** shooting, sheets, re-runs, link checks, ledger and plan notes. Opus judges and fixes.
+5. **Each sitting's budget line gives its points spent and what it settled**, so the rate can be seen. Aim for nitpicks closing at 80 or more a day.
