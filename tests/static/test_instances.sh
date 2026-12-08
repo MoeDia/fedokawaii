@@ -274,7 +274,7 @@ lacks "$t" $'\tfaint\t' "a picture's frame taken for a box"
 lacks "$t" $'\t426\t440\t' "a rounded field's top taken for a rule"
 lacks "$t" $'\t426\t471\t' "a rounded field's foot taken for a rule"
 
-case_ "separators, cp4's third review: btop's vertical divider beside its words (not an underline turned), a box's top edge that holds a title between its brackets (no closed frame of 62 px), Firefox's tab strip line from frame to frame in an ink of its own (judged), a line 4 rows thick (a fill), a 30 px line off nothing (too short), a 50 px line in text ink with words over and under it (no paper: a glyph's stroke)"
+case_ "separators, cp4's third review: btop's vertical divider beside its words (not an underline turned), a box's top edge that holds a title between its brackets (no closed frame of 62 px), also 20 px under another box, Firefox's tab strip line from frame to frame in an ink of its own (judged), a line 4 rows thick (a fill), a 30 px line off nothing (too short), a 50 px line in text ink with words over and under it (no paper: a glyph's stroke)"
 python3 -B - "$d" "$REPO" <<'TS_PY'
 import pathlib, re, sys
 from PIL import Image, ImageDraw
@@ -299,6 +299,11 @@ g.line((340, 440, 369, 440), fill=rgb("edge2"))                # 30 px, off noth
 for x0 in range(400, 470, 8):                                  # a glyph's stroke in text ink, words over and under it
     g.line((x0, 470, x0 + 5, 482), fill=rgb("text")); g.line((x0, 500, x0 + 5, 512), fill=rgb("text"))
 g.line((400, 490, 449, 490), fill=rgb("text"))
+g.rectangle((500, 420, 880, 450), outline=rgb("edge2"))        # btop's mem box: a box over it, 20 px between, and its top
+g.line((500, 470, 540, 470), fill=rgb("edge2")); g.line((540, 470, 540, 480), fill=rgb("edge2"))   # titled at both ends:
+g.line((560, 470, 560, 480), fill=rgb("edge2")); g.line((560, 470, 820, 470), fill=rgb("edge2"))   # ─┐mem┌────┐swap┌─
+g.line((820, 470, 820, 480), fill=rgb("edge2")); g.line((840, 470, 840, 480), fill=rgb("edge2")); g.line((840, 470, 880, 470), fill=rgb("edge2"))
+g.line((500, 470, 500, 590), fill=rgb("edge2")); g.line((880, 470, 880, 590), fill=rgb("edge2")); g.line((500, 590, 880, 590), fill=rgb("edge2"))
 (d / "sep5/dark/apps").mkdir(parents=True)
 im.save(d / "sep5/dark/apps/btop.png")
 TS_PY
@@ -310,6 +315,37 @@ has "$t" $'dark\tapps/btop\t1\t360\t898\t#37322a\trule\tin `#37322a`: a rule is 
 lacks "$t" $'\t20\t440\t' "4 rows taken for a line"
 lacks "$t" $'\t340\t440\t' "a 30 px line off nothing taken for one"
 lacks "$t" $'\t400\t490\t' "a glyph's stroke among words taken for a rule"
+has "$t" $'dark\tapps/btop\t560\t470\t261\tedge2\t' "a titled box's top under another box (the box above's foot is not its other edge)"
+
+case_ "separators, each rule pinned alone (cp4's fourth review): a faint box with paper in it is a picture's frame all the same (§7); an edge2 box holding a picture is one; a broken run in text ink on paper is a pattern, not a line; fetch's thin rule in rule is its approved look, the same rule in another screen is off"
+python3 -B - "$d" "$REPO" <<'TS_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+th = repo / "configs/home/.config/fedokawaii/themes/dark"
+c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (th / "panel.conf").read_text(), re.M))
+rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+for state in ("terminal-fetch", "terminal"):
+    im = Image.new("RGB", (700, 400), rgb("ground")); g = ImageDraw.Draw(im)
+    g.rectangle((20, 20, 300, 150), outline=rgb("faint"))      # a faint frame, plain paper in it
+    g.rectangle((340, 20, 620, 150), outline=rgb("edge2"))     # an edge2 frame round a picture
+    for y in range(21, 150):
+        for x in range(341, 620):
+            im.putpixel((x, y), (40 + (x * 7 + y * 13) % 120, 30 + (x * 3 + y * 5) % 100, 20 + (x + y * 11) % 90))
+    for x in range(20, 300, 12):                               # a broken run in text ink, on paper
+        g.line((x, 200, x + 9, 200), fill=rgb("text"))
+    g.line((20, 260, 159, 260), fill=(0x60, 0x28, 0x1e))       # a 140 px rule in the windows' `rule`
+    (d / "sep6/dark/desktop").mkdir(parents=True, exist_ok=True)
+    im.save(d / f"sep6/dark/desktop/{state}.png")
+TS_PY
+out=$(python3 -B "$tool" "$d/sep6" separator --out "$d/sep6out"); r=$?
+t=$(cat "$d/sep6out/separator.tsv")
+lacks "$t" $'\tfaint\t' "a faint frame with paper in it taken for a box"
+lacks "$t" $'\t340\t20\t' "an edge2 frame round a picture taken for a box"
+lacks "$t" $'\t340\t150\t' "an edge2 frame round a picture taken for a box"
+lacks "$t" $'\t20\t200\t' "a broken run in text ink taken for a line"
+has "$t" $'dark\tdesktop/terminal-fetch\t20\t260\t140\trule\trule\tok' "fetch's thin rule"
+has "$t" $'dark\tdesktop/terminal\t20\t260\t140\trule\trule\tin `rule`: a rule is `edge2`' "the thin rule in another screen"
 
 case_ "gold corners (cp1): a floating frame's four kanagu, each read in its own mirror, one a pixel off its art; a frame's four stairs at 2,2 (S221), one misshapen, one a pixel too far in; a yellow fill is no stair"
 python3 -B - "$d" "$REPO" <<'TC_PY'

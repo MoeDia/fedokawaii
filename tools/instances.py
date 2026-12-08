@@ -352,14 +352,18 @@ def span(a, x, y, yb, rgb):
     return max(y - up, down - yb)
 
 
-def opposite(a, y, yb, x0, x1, rgb):
+def opposite(a, y, yb, x0, x1, rgb, joined=True):
     """how far the nearest row of rgb as long as a line (x0..x1, nine in ten of it) lies over or under it, within 62
-    px: a box's other edge; 63 none"""
-    h = a.shape[0]
+    px, joined to it by a side of rgb at one of its ends (within 9 px, seven tenths of the way: a rounded corner's): its own box's other edge,
+    not the foot of a box over it (unless not joined: a rounded field's antialiased corners); 63 none"""
+    h, w, _ = a.shape
+    cols = [x for x in range(x0 - 9, x0 + 2)] + [x for x in range(x1 - 1, x1 + 10)]
     for d in range(2, 63):
         for yy in (y - d, yb + d):
             if 0 <= yy < h and near_row(a[yy, x0:x1 + 1], rgb).mean() >= 0.9:
-                return d
+                lo, hi = (yy + 1, y - 1) if yy < y else (yb + 1, yy - 1)
+                if not joined or any(0 <= x < w and near_row(a[lo:hi + 1, x], rgb).mean() >= 0.7 for x in cols):
+                    return d
     return 63
 
 
@@ -478,7 +482,7 @@ def separators(a, pal, keys=(), shadows=(), rail=False):
                     continue                 # (a picture's frame: what it holds is not the paper round it — the
                                              # wallpaper preview's screen in `faint`, bin/kawa-wallpaper make_preview)
             if box and (x1 - x0 + 1 <= 62 if rail else tall <= 62 and opposite(a, y, yb, x0, x1, rgb) <= 62) \
-                    or rounded and opposite(a, y, yb, x0, x1, rgb) <= 62:
+                    or rounded and opposite(a, y, yb, x0, x1, rgb, joined=False) <= 62:   # (its corners antialiased)
                 continue                     # (a closed frame 62 px tall or less, its other edge there: a key's, a word's or a
                                              # field's, cp5 and cp6 — not a box's top cut short by a title's ┐ ┌)
             out.append((y, x0, x1, hexname(rgb, pal), gaps, thick, box))
