@@ -16,7 +16,7 @@ import time
 
 import board as B
 from app import Screen
-from play import MoveInput, board_marks, hand_line, moved_parts
+from play import MoveInput, board_marks, hand_line
 from puzzles import Session
 from term import ACCENT_TEXT, MUTED, STRONG
 from ui import footed, heading, icon, keys_line, window, wrap
@@ -220,20 +220,16 @@ class Lesson(Screen):
             self.waiting = []
             return
         pos = self.pos
-        parts = moved_parts(pos, m)
-
-        def arrived():
-            pos.push(m)
-            self.last = m
-            if self.waiting:
-                self.next_play = time.monotonic() + 0.9
-            elif self._page().tries:
-                self.hand.reset(pos)
-            elif self._page().drill:
-                self._drill(self._page())
-            self.app.touch()
-
-        self.app.slide(parts, {p[1] for p in parts}, arrived, ms=260, took=m >> 6 & 63 if pos.is_capture(m) else None)
+        # (the move in its new square at once, S225.18: no slide, a capture just takes the man off)
+        pos.push(m)
+        self.last = m
+        if self.waiting:
+            self.next_play = time.monotonic() + 0.9
+        elif self._page().tries:
+            self.hand.reset(pos)
+        elif self._page().drill:
+            self._drill(self._page())
+        self.app.touch()
 
     def board(self):
         pg = self._page()
@@ -393,15 +389,11 @@ class Lesson(Screen):
         if m in good:
             self.hand.clear()
             self.hand.pos = None
-            parts = moved_parts(pos, m)
-
-            def arrived():
-                pos.push(m)
-                self.last = m
-                self.note = ""
-                self.app.touch()
-
-            self.app.slide(parts, {p[1] for p in parts}, arrived, took=m >> 6 & 63 if pos.is_capture(m) else None)
+            # (the move in its new square at once, S225.18: no slide, a capture just takes the man off)
+            pos.push(m)
+            self.last = m
+            self.note = ""
+            self.app.touch()
             return
         self.tried += 1
         self.hand.clear()

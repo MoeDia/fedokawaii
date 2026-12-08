@@ -340,6 +340,27 @@ print(a, b, repr(crash_text(home)))
 PY
 )" "2 2 ''"
 
+case_ "still (S225.18): no slide, no sparks, no unrolling scroll, no toppling king, no turning hourglass; nothing is drawn on a timer while idle — the home screen writes nothing, a long think only the clock's row once a second, no picture"
+CH=$REPO/configs/home/.local/lib/fedokawaii/kawa-chess
+bad=$(grep -nE 'class (Slide|Burst|Unroll)|SLIDE_MS|ease_out|finish_anim|spark_at|self\.anim\b|_anim_frame|fall_at|HG_\{|now \* 6' "$CH"/*.py)
+eq "$bad" "" "no animation left in the code"
+eq "$(py <<'PY'
+import sys, pathlib
+sys.path.insert(0, sys.argv[1])
+from chess_lib import *
+root = pathlib.Path(sys.argv[2]) / "still"
+home, env = make_home(root, extra={"FAKE_SF_MUTE": "1", "FAKE_SF_ONCE": str(root) + "-mark"})
+t = open_app(env)
+t.settle()
+t.keep_log = True; t.log = b""; t.pump(1.5); idle = t.log
+start_free_game(t)
+t.send("e4"); t.pump(0.1); t.send("\r"); t.pump(0.5)
+t.log = b""; t.pump(2.0); think = t.log
+print(len(idle), think.count(b"\x1b[?2026h") <= 3, b"\x1bP" not in think, repr(crash_text(home)))
+t.close()
+PY
+)" "0 True True ''"
+
 case_ "sizes: 60 × 20 to full screen, and too small: nothing cut, nothing past the edge; a resize mid-game"
 eq "$(py <<'PY'
 import sys, pathlib

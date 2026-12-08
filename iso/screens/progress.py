@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from console import ACCENT_TEXT, FAINT, MUTED, TEXT, WIDTH, G, Screen, page_top  # noqa: E402
 
 SYSLOG = "/tmp/syslog"
-FRAMES = ("hg-0", "hg-1", "hg-2", "hg-3", "hg-4")
+FRAMES = ("hg-0",)   # (still, S225.18: the stage, its count, the meter and the time left say it moves on)
 STUCK = 900                      # seconds of nothing from Anaconda before the screen says so
 # how the meter is shared out: a slow disk and a fast line, or the other way round, come out about right
 DOWNLOAD, INSTALL = 40, 90       # the meter's percent when each has finished
@@ -113,11 +113,6 @@ def stages(s, row, state, frame):
             s.at(row + i, s.left + 4, name, FAINT)
 
 
-def turn(s, row, state, frame):
-    """Only the hourglass, each step: nothing else on the page is written again."""
-    s.at(row + STAGES.index(state.word), s.left + 1, G[FRAMES[frame % len(FRAMES)]], ACCENT_TEXT)
-
-
 def under(s, row, state, seconds):
     """The meter, and under it the package at hand (left) and the time left (right)."""
     s.meter(row, s.left, int(state.percent), 100)
@@ -171,8 +166,6 @@ def main():
             drawn = now
             stages(s, head + 2, state, frame)
             under(s, head + 8, state, time.monotonic() - began)
-        turn(s, head + 2, state, frame)
-        frame += 1
         time.sleep(0.6)
 
 

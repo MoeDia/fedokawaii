@@ -36,9 +36,9 @@ after an odd number, closed after an even one.
 
 Quick settings is a menu with presence (the owner, 4 Nov: "way too simple, improve"; docs/design-system.md §4;
 no masthead since S87): the levels first, then the rows, a row a thing, under their labels:
-    the levels    brightness and sound, instruments: a paper lantern whose glow grows with the brightness (its
-                  flame flickers), a fūrin whose strip sways and sound arcs grow with the sound (still while
-                  muted) — alive only while a panel shows them; ← → or a click or a drag on the meter set
+    the levels    brightness and sound, instruments: a paper lantern whose glow grows with the brightness, a
+                  fūrin whose sound arcs grow with the sound (faint while muted) — both still, in their
+                  resting pose (S225.18: nothing moves but windows); ← → or a click or a drag on the meter set
                   them, the wheel ±5; a click on the picture: the brightness off and back to its last
                   level, the sound muted and back; Enter on sound, or a click on its word: the sound panel
     screen        theme · night light · do not disturb · screensaver · wallpaper: Enter or a click
@@ -83,7 +83,6 @@ Its colours are the theme's (~/.config/fedokawaii/current/panel.conf): a theme s
 restyles it at once. Exit: 0 · 2 wrong use.
 """
 import html
-import math
 import os
 import re
 import shlex
@@ -192,7 +191,6 @@ KANAGU = (".hhhhhhhhhh.",       # a chest's fitting, one arm along each edge, a 
           ".s..........")
 BAND_OUT = CELL                      # the cursor's band (v9-spec 4: the family's, everywhere): a cell past the row either
                                      # side, so its pointer, sign and label stand 8, 24 and 40 px in it, as the family's
-PIC_MS = 150                         # the levels' living pictures: a pose every 150 ms, while a panel shows one
 RIGHT_IN = CELL                      # a row's right inset: its value's ink ends this far inside the band —
                                      # the same as its icon's left inset (§4: the row is symmetric in its band)
 SEAL_W = 16                          # a switch's seal: 16 × 16, on the row's rows 2–17
@@ -247,19 +245,17 @@ def read_pics(path=PICS):
     return out
 
 
-# the levels' pictures (S87): drawn pixel by pixel from the level and the clock, 24 × 24 both, so
-# they live while a panel is open (a pose every PIC_MS, only their own box drawn again). Each pixel:
+# the levels' pictures (S87): drawn pixel by pixel from the level, 24 × 24 both, still in their resting
+# pose (S225.18: no flicker, no sway, nothing redrawn on a clock). Each pixel:
 # (x, y, ink, alpha) — ink a role, '#' the row's ink, or ("glow", g): the lantern's paper lit g (0…1)
 LEVEL_PIC = 24
 LANTERN_HW = (4, 6, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 6, 4)   # its paper's half widths, rows 3–19
-FLICKER = (1.0, 0.94, 0.98, 0.9, 1.0, 0.96, 0.92, 0.99)                # the flame's breath, a pose each
 
 
-def lantern_px(level, tick=0):
+def lantern_px(level):
     """A chōchin (S87): unlit and dark at 0, its paper glowing warmer from the flame out as the level
-    rises, a halo round it near 100; its flame flickers, a pose a tick."""
+    rises, a halo round it near 100; its flame still, upright (S225.18)."""
     g = max(0, min(100, level)) / 100
-    f = FLICKER[tick % len(FLICKER)] if g else 0
     out = [(11, 0, "#", 1), (12, 0, "#", 1)]
     out += [(x, 1, "#", 1) for x in range(9, 15)] + [(x, 2, "#", 1) for x in range(8, 16)]
     out += [(x, 20, "#", 1) for x in range(8, 16)] + [(x, 21, "#", 1) for x in range(9, 15)]
@@ -274,23 +270,20 @@ def lantern_px(level, tick=0):
                 out.append((x, y, "#", 0.3))
             else:
                 d = min(1.0, ((x - 11.5) ** 2 / 56 + (y - 12.5) ** 2 / 64) ** 0.5)
-                out.append((x, y, ("glow", g * f * (1 - 0.45 * d)), 1))
-    if g:                                     # (the flame: two pixels and its tip, the tip leaning with its breath)
-        lean = (0, 0, 1, 0, -1, 0, 1, -1)[tick % 8]
-        out += [(11, 13, ("glow", 1), 1), (12, 13, ("glow", 1), 1), (11 + (lean > 0), 12, ("glow", 1), 1)]
-        if f > 0.95:
-            out.append((11 + (lean >= 0), 11, ("glow", 0.9), 1))
+                out.append((x, y, ("glow", g * (1 - 0.45 * d)), 1))
+    if g:                                     # (the flame: two pixels and its tip)
+        out += [(11, 13, ("glow", 1), 1), (12, 13, ("glow", 1), 1), (11, 12, ("glow", 1), 1), (12, 11, ("glow", 0.9), 1)]
     if g > 0.7:                               # (the halo: a ring of light outside the paper, its strength the last 30 %)
-        a = (g - 0.7) / 0.3 * 0.45 * f
+        a = (g - 0.7) / 0.3 * 0.45
         for r, hw in enumerate(LANTERN_HW[1:-1], 1):
             out += [(11 - hw, r + 3, "flame", a), (12 + hw, r + 3, "flame", a)]
         out += [(x, 1, "flame", a * 0.6) for x in (7, 8, 15, 16)] + [(x, 21, "flame", a * 0.6) for x in (7, 8, 15, 16)]
     return out
 
 
-def furin_px(level, muted=False, tick=0):
-    """A fūrin (S87): a glass bell, its clapper and paper strip swaying more, its sound arcs (one to three)
-    growing with the level; muted, all still and silent, its glass faint."""
+def furin_px(level, muted=False):
+    """A fūrin (S87): a glass bell, its clapper and paper strip hanging still (S225.18), its sound arcs
+    (one to three) growing with the level; muted, silent, its glass faint."""
     lv = 0 if muted else max(0, min(100, level))
     ink = "faint" if muted else "#"
     out = [(11, 0, ink, 1), (12, 0, ink, 1), (11, 1, ink, 1), (12, 1, ink, 1)]
@@ -304,19 +297,16 @@ def furin_px(level, muted=False, tick=0):
     if not muted:
         out += [(12, 6, "accent", 1), (13, 6, "accent", 1), (14, 7, "accent", 1)]               # (its painted fish)
     out += [(x, 9, ink, 1) for x in range(6, 18)]                                               # (its lip)
-    amp = 0 if not lv else 1 + lv / 40
-    s = math.sin(tick * 2 * math.pi / 10) * amp
-    for y in range(10, 23):                   # (the clapper's thread, the clapper, the strip: leaning from the lip)
-        dx = round(s * (y - 9) / 13)
+    for y in range(10, 23):                   # (the clapper's thread, the clapper, the strip: hanging from the lip)
         if y < 12 or y == 13:
-            out += [(11 + dx, y, ink, 1)]
+            out += [(11, y, ink, 1)]
         elif y == 12:
-            out += [(x + dx, y, "gold" if not muted else "faint", 1) for x in (10, 11, 12, 13)]
+            out += [(x, y, "gold" if not muted else "faint", 1) for x in (10, 11, 12, 13)]
         elif 14 <= y <= 21:
-            out += [(x + dx, y, "faint" if muted else "accent", 1) for x in (10, 11, 12, 13)]
+            out += [(x, y, "faint" if muted else "accent", 1) for x in (10, 11, 12, 13)]
     for k in range(1, 4 if lv > 66 else 3 if lv > 33 else 2 if lv else 1):
         xa, top, bot = 6 - 2 * k, 5 - k, 8 + k
-        a = 0.95 - 0.2 * k - (0.25 if (tick + k) % 4 == 0 else 0)
+        a = 0.95 - 0.2 * k
         for side in (0, 1):
             for x, y in [(xa + 1, top)] + [(xa, y) for y in range(top + 1, bot)] + [(xa + 1, bot)]:
                 out.append((x if not side else 23 - x, y, "muted", a))
@@ -1259,7 +1249,7 @@ def instrument(key, x0, y, r, pic, name, s, muted=False):
 
 
 def speaker_pic(s):
-    """The sound's picture: the fūrin (furin_px: its sway and arcs from the level, still while muted)."""
+    """The sound's picture: the fūrin (furin_px: its arcs from the level, faint while muted)."""
     return "@furin"
 
 
@@ -1638,6 +1628,7 @@ class Panel:
         self.states["menu"] = Menu([])
         self.reply = None        # a menu's answer to its caller (rc, text), until it is given
         self.holding = False     # a --stay menu's key answered: on screen, waiting for its next page
+        self.holds = 0           # … each hold's number: its 1 s close is that hold's alone, never a later page's
         self.queued = []         # keys pressed meanwhile: each one done on the page as it comes
         self.scroll = 0          # how far a menu's list is scrolled (px)
         self.ox = 0              # the frame's air in its window (a middle menu: a column, §4)
@@ -1777,6 +1768,14 @@ class Panel:
         at once — never left for its second (a right password)."""
         if self.visible and self.what == what and self.holding:
             self.close("chosen")
+
+    def hold(self):
+        """A --stay menu's key answered: held on screen for its next page; its caller gone or silent,
+        closed after a second, never left hanging — that hold's second only (a page that came and a
+        later key held again count from their own press, never this one's)."""
+        self.holding = True
+        self.holds += 1
+        self.ui.later(1000, lambda n=self.holds: self.holding and self.holds == n and self.close("chosen"))
 
     def page(self, menu, reply):
         """A --stay menu's next page (its caller asked again after one of its keys): the lines
@@ -2019,10 +2018,8 @@ class Panel:
                 if self.holding:                      # (the next page not here yet: done on it)
                     self.queued.append(key)
                     return
-                self.holding = True
                 self.answer(0, key if m.index else m.name_of(int(key)))
-                # (its caller gone or silent: closed after a second, never left hanging)
-                self.ui.later(1000, lambda: self.holding and self.close("chosen"))
+                self.hold()
                 return
             self.answer(0, key if m.index else m.name_of(int(key)))
             self.close("chosen")
@@ -2097,7 +2094,7 @@ class Panel:
                 st["muted"] = "off"                   # (kawa-quick --do volume unmutes)
         it = self.item(key)
         if it:
-            it.value, it.muted = self.state[key], False
+            it.value, it.muted = self.state.get(key, f"{pct}%"), False
         self.ui.redraw(*([it] if it else []))
         # the bar's module the same moment, before the level is sent (that takes a process):
         # the bar, the meter and the level display agree at every step
@@ -2235,8 +2232,7 @@ class Panel:
                 return True
             self.answer(0, m.query)
             if m.stay and not self.holding:           # (held, as a key line is: a password asked
-                self.holding = True                   #  again in its place — "wrong password")
-                self.ui.later(1000, lambda: self.holding and self.close("chosen"))
+                self.hold()                           #  again in its place — "wrong password")
                 return True
             self.close("chosen")
             return True
@@ -2862,8 +2858,6 @@ def main(argv):
         def show(self):
             self.hide()
             make_window().show_all()
-            live[0] += 1
-            GLib.timeout_add(PIC_MS, posed, live[0])
 
         def later(self, ms, fn):
             GLib.timeout_add(ms, lambda: fn() and False)
@@ -2990,10 +2984,11 @@ def main(argv):
                             info.get_keywords(), info.get_string("X-Fedokawaii-Icon"), info)
                     # (ours by name — test_launcher holds every name to a real icon; none at all:
                     # a window's)
-                    # (a game whose icon has no 16 px: the gamepad, ours, never the plain window)
+                    # (a game whose icon has no 16 px: the gamepad, ours, never the plain window;
+                    # a mark icons.sh does not know: the window's, never an error that empties the list)
                     game = "Game" in (info.get_categories() or "").split(";")
-                    a.pic = ((ic[a.mark.replace("-", "_")] if a.mark else self.icon(theme, info))
-                             or (ic["gamepad"] if game else ic["window"]))
+                    a.pic = ((ic.get(a.mark.replace("-", "_")) if a.mark else self.icon(theme, info))
+                             or ic.get("gamepad" if game else "window") or ic.get("window"))
                     got.append(a)
                 self.cache = got
             return self.cache
@@ -3173,19 +3168,6 @@ def main(argv):
         cr.rectangle(x, y, w, h)
         cr.fill()
 
-    live = [0]                        # (the open window's: its pictures' clock, one at a time)
-
-    def posed(n):
-        """The levels' pictures' next pose, their 24 × 24 alone drawn again (S87): while the window shows and holds one."""
-        if n != live[0] or not panel.visible:
-            return False
-        a = view["area"]
-        levels = [i for i in panel.items if i.kind == "meter" and i.big]
-        for lv in levels if a else ():
-            px, py = pic_box(lv)
-            a.queue_draw_area(px + panel.ox, py + panel.oy - panel.dy, LEVEL_PIC, LEVEL_PIC)
-        return bool(levels)                       # (a menu with none wakes nothing)
-
     def cursor(cr, x, y, w, h, at):
         """The cursor (v9-spec 4): its band, and in it the one pointer (5 × 9, its tip right) centred on x `at`."""
         box(cr, x, y, w, h, "band")
@@ -3314,11 +3296,10 @@ def main(argv):
 
     def level_pic(cr, it, ink):
         """A level's picture (S87), 24 × 24 centred in its column and on its two rows: the lantern or the
-        fūrin, posed by the clock (a pose every PIC_MS) — lantern_px(), furin_px()."""
+        fūrin, still (S225.18) — lantern_px(), furin_px()."""
         x, y = pic_box(it)
-        tick = int(panel.ui.now() * 1000 / PIC_MS)
         lv = percent(it.value) or 0
-        px = lantern_px(lv, tick) if it.icon == "@lantern" else furin_px(lv, it.muted, tick)
+        px = lantern_px(lv) if it.icon == "@lantern" else furin_px(lv, it.muted)
         y += it.icon != "@lantern"                # (the fūrin's ink is 22 rows: centred by its ink, 1 px down)
         dark = sum(pal["ground"][:3]) < 1.5
         stops = [pal[k] for k in (("edge", "flame", "strong") if dark else ("lo", "gold", "accent_hi"))]
@@ -4123,23 +4104,28 @@ def main(argv):
             return True
         lines = (pending[0] + data).split(b"\n")
         pending[0] = lines.pop()
-        for line in lines:
-            f = line.decode(errors="replace").split()
-            if len(f) == 2 and f[0] == "toggle" and f[1] in MODES:
-                panel.request(f[1])
-            elif f == ["toggle", "launcher"]:
-                panel.request("launcher", Launcher(apps.list()), None)
-            elif f == ["toggle", "calc"]:
-                panel.request("calc", Calc(), None)
-            elif len(f) == 2 and f[0] == "menu" and digits(f[1]):
-                menu_from(int(f[1]))
-            elif len(f) == 2 and f[0] == "done":
-                panel.done("menu " + f[1])
-            elif f == ["close"]:
-                panel.close("chosen")
-            elif len(f) in (3, 4) and f[0] == "level" and digits(f[2]) and f[3:] in ([], ["off"]):
-                level(f[1], int(f[2]), f[3:] == ["off"])
+        for line in lines:                        # (each line on its own: one that fails is logged, never the
+            try:                                  #  watch's end — PyGObject drops a watch whose callback raises)
+                fifo_line(line.decode(errors="replace").split())
+            except Exception as e:
+                print(f"kawa-panel: fifo line {line[:80]!r}: {type(e).__name__}: {e}", file=sys.stderr)
         return True
+
+    def fifo_line(f):
+        if len(f) == 2 and f[0] == "toggle" and f[1] in MODES:
+            panel.request(f[1])
+        elif f == ["toggle", "launcher"]:
+            panel.request("launcher", Launcher(apps.list()), None)
+        elif f == ["toggle", "calc"]:
+            panel.request("calc", Calc(), None)
+        elif len(f) == 2 and f[0] == "menu" and digits(f[1]):
+            menu_from(int(f[1]))
+        elif len(f) == 2 and f[0] == "done":
+            panel.done("menu " + f[1])
+        elif f == ["close"]:
+            panel.close("chosen")
+        elif len(f) in (3, 4) and f[0] == "level" and digits(f[2]) and f[3:] in ([], ["off"]):
+            level(f[1], int(f[2]), f[3:] == ["off"])
     GLib.io_add_watch(GLib.IOChannel.unix_new(fifo), GLib.PRIORITY_DEFAULT, GLib.IOCondition.IN, on_fifo)
 
     # ended (logout, a restart, Ctrl+C): closed first — the marker goes, the module goes dark

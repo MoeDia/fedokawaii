@@ -219,7 +219,6 @@ class Fingers:
         self.heat = {}         # key → how sure of it you are (a token): a dash in its ink where it wants work, its legend in asagi where it is his
         self.slipped = set()   # (the keys that slipped in a run: framed in the accent)
         self.line = True       # (the dots drawn: a window too small for them has the board alone)
-        self.fill = set()      # (fingers drawn filled, not asked for: a drumming, a wave)
         self.hold = False      # (the board's room kept with the board off: a list's dots stay where they stand, B4 G3-03)
         self.quiet = quiet_ink(dark)
 
@@ -241,13 +240,12 @@ class Fingers:
             for name, f in self.lit.items():
                 self._cap(pic, name, DOT_X[f], k, ox)
         lit_f = set(self.lit.values())
-        full = lit_f | self.fill
         y0 = self.top_h + STRIP_AIR
         for f in range(10 if self.line else 0):
-            ink = INK['accent'] if f in lit_f else INK['text'] if f in self.fill else self.quiet
+            ink = INK['accent'] if f in lit_f else self.quiet
             for dy, row in enumerate(DOT):
                 for dx, c in enumerate(row):
-                    if c == '#' or (f in full and c == '.' and 0 < dy < 3):
+                    if c == '#' or (f in lit_f and c == '.' and 0 < dy < 3):
                         pic.fill(ox + (DOT_X[f] - 2 + dx) * k, (y0 + DOT_Y[f] + dy) * k, k, k, ink)
 
     def _cap(self, pic, name, cx, k, ox):
@@ -325,22 +323,21 @@ SEAL_MARK = {
 
 
 def paint_seal(pic, x, y, size, dark, state):
-    """a seal, size px across: state 'off' a hollow ring, 'on' vermilion with its mark knocked out, 'down' the thump of
-    the stamp (a pixel larger all round, lit: docs/design-system.md §11), 'gold' the gold seal"""
-    ink = INK['edge2'] if state == 'off' else INK['accent_hi'] if state == 'down' else INK['gold'] if state == 'gold' else INK['accent']
-    grow = 1 if state == 'down' else 0
-    d = disc(size + 2 * grow)
+    """a seal, size px across: state 'off' a hollow ring, 'on' vermilion with its mark knocked out, 'gold' the gold seal
+    (all drawn at once, S225.18: no stamping)"""
+    ink = INK['edge2'] if state == 'off' else INK['gold'] if state == 'gold' else INK['accent']
+    d = disc(size)
     pic.clear(x - 2, y - 2, size + 4, size + 4)
     for i, (off, n) in enumerate(d):
-        yy = y - grow + i
+        yy = y + i
         if state == 'off':
-            pic.fill(x - grow + off, yy, n, 1, ink)
+            pic.fill(x + off, yy, n, 1, ink)
             inner = disc(size - 2)
             if 1 <= i < size - 1:
                 a, m = inner[i - 1]
                 pic.fill(x + 1 + a, yy, m, 1, 0)
         else:
-            pic.fill(x - grow + off, yy, n, 1, ink)
+            pic.fill(x + off, yy, n, 1, ink)
     if state != 'off':
         mark = SEAL_MARK[dark]
         k = max(size // 16, 1)

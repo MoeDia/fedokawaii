@@ -90,14 +90,14 @@ class Art:
             sp = self._men[key] = Sprite(self.drawings[KINDS[piece & 7]], inks).scaled(s)
         return sp
 
-    def put(self, cv, piece, s, x, y, fall=0):
-        """A man stamped on cv at x, y (a toppling king at fall): his outline pixels that lie on a dark square
+    def put(self, cv, piece, s, x, y, down=False):
+        """A man stamped on cv at x, y (down: a beaten king, lying on his side): his outline pixels that lie on a dark square
         (urushi, or its last-move wash) take his rim, b_r or w_r (S94: iron on urushi read 1.1:1), pixel by pixel,
-        so a man sliding across the board keeps his rim on exactly the dark squares under him. By daylight the
+        so a man held over the board keeps his rim on exactly the dark squares under him. By daylight the
         rim is the outline's own ink."""
-        sp = self.fallen(piece, fall, s) if fall else self.man(piece, s)
+        sp = self.fallen(piece, s) if down else self.man(piece, s)
         side = "b" if piece & 8 else "w"
-        key = (piece, s, fall)
+        key = (piece, s, down)
         pts = self._rims.get(key)
         if pts is None:
             o = self.index[side + "_o"]
@@ -116,14 +116,15 @@ class Art:
         for i in hit:
             px[i] = rim
 
-    def fallen(self, piece, step, s):
-        """The king toppling: his drawing turned 30° a step about his foot, nearest pixel, whole art pixels."""
-        key = (piece, s, "fall", step)
+    def fallen(self, piece, s):
+        """The beaten king lying down (S225.18: at once, no topple): his drawing turned 90° about his foot, nearest
+        pixel, whole art pixels."""
+        key = (piece, s, "fallen")
         sp = self._men.get(key)
         if sp is None:
             side = "b" if piece & 8 else "w"
             inks = {c: self.index[f"{side}_{c}"] for c in "ofldt"}
-            lines = _turned(self.drawings[KINDS[piece & 7]], step * 30)
+            lines = _turned(self.drawings[KINDS[piece & 7]], 90)
             sp = self._men[key] = Sprite(lines, inks).scaled(s)
         return sp
 
@@ -240,7 +241,7 @@ class BoardView:
         self.board = [0] * 64
         self.marks = {}                  # sq → set of mark names
         self.arrows = []                 # (from, to, ink name)
-        self.hide = set()                # squares whose man is not drawn (it is moving)
+        self.hide = set()                # squares whose man is not drawn (the pointer holds him)
         self.coords = True               # (the board's letters and numbers: off for the squares drill)
         self._frame()
 
@@ -369,9 +370,8 @@ class BoardView:
         p = 0 if sq in self.hide else self.board[sq]
         if "dot" in marks and not p:
             self._dot(x, y, i["dot_l"] if light else i["dot_d"], 10)
-        fall = next((int(m[4:]) for m in marks if m.startswith("fall")), 0)
         if p:
-            art.put(cv, p, s, x, y, fall)
+            art.put(cv, p, s, x, y, "fallen" in marks)
         for name in ("take", "sel", "cur", "hint", "warn", "good", "bad"):
             if name in marks:
                 getattr(self, "_m_" + name)(x, y)
@@ -483,24 +483,9 @@ class BoardView:
             for gx, gy in ps:
                 cv.fill(MARGIN + gx * s, MARGIN + gy * s, s, s, colour)
 
-    # ── a man in motion ───────────────────────────────────────────────────────────────────────
+    # ── a man held by the pointer ─────────────────────────────────────────────────────────────
     def under(self):
-        """A copy of the board as it stands: the ground a moving man is drawn over."""
+        """A copy of the board as it stands: the ground a held man is drawn over."""
         c = Canvas(self.size, self.size)
         c.px[:] = self.cv.px
         return c
-
-    def moving(self, ground, piece, x, y, last, palette):
-        """The frame of a man at x, y over ground: (x, y, sixel) for his old and new place together."""
-        S = self.S
-        x0, y0 = min(x, last[0]), min(y, last[1])
-        x1, y1 = max(x, last[0]) + S, max(y, last[1]) + S
-        fx0 = x0 // self.cw * self.cw
-        fy0 = y0 // self.ch * self.ch
-        fx1 = min(self.size, -(-x1 // self.cw) * self.cw)
-        fy1 = min(self.size, -(-y1 // self.ch) * self.ch)
-        part = ground.crop(fx0, fy0, fx1 - fx0, fy1 - fy0)
-        self.art.put(part, piece, self.s, x - fx0, y - fy0)
-        return fx0, fy0, part.sixel(palette)
-
-

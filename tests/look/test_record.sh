@@ -53,9 +53,10 @@ case_ "whole screen with sound: H.264 on the card, the default output's monitor,
 until_ '[[ -s $TMP/wf.args ]]'
 a=$(wf_args); has "$a" $'-c\nh264_vaapi'; has "$a" "--audio=@DEFAULT_MONITOR@"; lacks "$a" "-g"; lacks "$a" "-o"
 [[ $a =~ -f$'\n'"$VID"/[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}\.mp4 ]] && _ok || _no "file: $a"
-case_ "while it runs: the bar's red dot (whole on even seconds, its ring on odd ones: one width) and the time; the key again stops it"
+case_ "while it runs: the bar's red dot, still (S225.18: the same dot every second, no blink) and the time; the key again stops it"
 . "$REPO/configs/home/.config/fedokawaii/icons.sh"
-b=$(kawa-record bar); [[ $b == "{\"text\":\"$ICON_BAR_REC_0"00:0* || $b == "{\"text\":\"$ICON_BAR_REC_1"00:0* ]] && _ok || _no "the dot and the time: $b"; has "$b" '"class":"rec"'
+b=$(kawa-record bar); [[ $b == "{\"text\":\"$ICON_BAR_REC_0"00:0* ]] && _ok || _no "the dot and the time: $b"; has "$b" '"class":"rec"'
+lacks "$(cat "$REPO/bin/kawa-record")" 'ICON_BAR_REC_1' "(no second pose: the dot is one picture)"
 pid=$(cut -d' ' -f1 <"$XDG_RUNTIME_DIR/kawa-record")
 rc 0 kawa-record
 until_ '! kill -0 '"$pid"' 2>/dev/null' && _ok || _no "wf-recorder still runs"

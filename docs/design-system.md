@@ -59,7 +59,7 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `text` | `ead5a8` Ecru → Ivory Buff 0.9, lifted toward strong 0.2 (S225.15) | `122625` Deep Slate Green → Black 0.3 | names, rows, body |
 | `strong` | `f5ecc2` Sulpher Yellow | `121b1b` Deep Slate Green → Black 0.7 | a heading's name, a notice's title, the time, a state that is on |
 | `accent` | `eb5324` Jasper Red | `a84222` Brick Red | vermilion fill: the bar's end tiles, the workspace stamp, the focused window's hairline |
-| `accent_hi` | `f47b58` Jasper Red → White 0.2 | `cb6336` Brick Red → Apricot Orange 0.45 | vermilion lit: a vermilion tile under the pointer, a key held down, a stamp's thump (§11) |
+| `accent_hi` | `f47b58` Jasper Red → White 0.2 | `cb6336` Brick Red → Apricot Orange 0.45 | vermilion lit: a vermilion tile under the pointer, a key held down |
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
 | `accent_text` | `f88f70` Jasper Red → White 0.2, lifted toward White 0.138 (S225.15) | `733421` Brick Red, lifted toward Black 0.324 (S225.15) | vermilion ink: US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
@@ -342,12 +342,12 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 - **Quick settings** (Super+X, the arrow on the bar): a menu of the family (§3): brightness and sound as pips, the network,
   bluetooth, night light, quiet, then more — its second page. Enter, a row's letter or a click switches it in place or opens its own menu.
 - **Instrument** (a level, where it is the point: quick settings, the sound panel, the brightness): two rows, one choice. Its
-  picture alive in the first columns, 24 × 24, drawn by code from the level and a clock (a pose every 150 ms, only
-  while a panel shows it; kawa-panel `lantern_px`, `furin_px`) — a paper lantern (chōchin), unlit and dark at 0, its paper
+  picture in the first columns, 24 × 24, drawn by code from the level alone and still (S225.18: no flicker, no sway,
+  nothing redrawn on a clock; kawa-panel `lantern_px`, `furin_px`) — a paper lantern (chōchin), unlit and dark at 0, its paper
   glowing warmer from the flame out as the level rises (dark: `edge` → `flame` → `strong`; light: `lo` → `gold` →
-  `accent_hi`), a halo of `flame` past 70 %, its flame flickering; a fūrin, glass (`asagi`) with a painted fish (`accent`),
-  its clapper (`gold`) and red paper strip swaying wider and its sound arcs (`muted`, one to three) growing with the sound,
-  still and faint while muted. A click on the picture: the brightness out and back to its last level, the sound muted
+  `accent_hi`), a halo of `flame` past 70 %, its flame upright; a fūrin, glass (`asagi`) with a painted fish (`accent`),
+  its clapper (`gold`) and red paper strip hanging straight, its sound arcs (`muted`, one to three) growing with the sound,
+  faint while muted. A click on the picture: the brightness out and back to its last level, the sound muted
   and back —; its name, and its number
   right-aligned at the top (`strong`, the unit `muted`); under them the meter, the same bar 318 px long, its notches
   under no tick of its own. A click or a drag on the meter sets the level, the wheel anywhere on it ±5; a click on its
@@ -379,7 +379,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   end. Every day in `text`, no weekend in a colour of its own (v9 rule 3: one accent, today's); lower case; today a filled seal, the row's
   height square, its corners left out, its digit `text_on_accent`; the days of the months either side `faint`. Hints in
   its footer: ← previous, → next, t today.
-- **The timer**: the hourglass in the heading alone. While one runs, under it, alive, each second: a timer's sand bar (`sand`,
+- **The timer**: the hourglass in the heading alone. While one runs, under it, drawn again as each second passes (its state, no motion): a timer's sand bar (`sand`,
   running out) and its time, a stopwatch's picture and its time. Then the lengths, aligned, no icons, the unit `muted`, each
   with its key (1–5); the stopwatch with its own picture (s); `cancel` while one runs (c), the panel as wide as at rest.
 - **Chosen** (one of several: an output, a mode): a vermilion dot, 6 px round, in the row's
@@ -410,7 +410,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 | chosen | the vermilion dot (§4) | `●` in `accent_text`, in the value column | — |
 | on · off | §4's seal, inked or blank; a row's icon `strong` on, `muted` off | the words `strong` "on" · `faint` "off" | — |
 | absent | `faint`, and the word says why ("none", "no DDC/CI") | the same | the tile is not there |
-| busy | its icon moves (§13) | the same icon's frames | its icon moves |
+| busy | its icon, still (§13, S225.18) | the same icon | its icon, still |
 | asking for you | — | — | the workspace's numeral `asagi`; the window's hairline `asagi` |
 | high | a meter's last fifth `hp_fire` | the same | — |
 | failed | its mark (✘) `accent_text` in the icon column, the words `text` (§1: red carries no words) — a wrong password asked again: the title `MARK⇥words` | the same | — |
@@ -459,7 +459,9 @@ content, inside its margin of one cell:
 - **Chess** (kawa-chess, minimal): no pictures beside words. Its headings are words
   only, the name from column 1 in `strong` and the rule; no opponent's face, no "you" icon. The game's panel keeps one
   edge, column 1: the heading, the goal, the players (name and clock on a line, the level `muted` under the opponent's,
-  the hourglass at the value's end while they think), the moves, the input's chevron and the keys.
+  the hourglass at the value's end while they think, one still frame), the moves, the input's chevron and the keys.
+  The board does not move (S225.18): a move is in its new square at once, a capture takes the man off, the year's
+  scroll is over the board whole or gone, a beaten king lies on his side from the moment the game ends.
   Its window's paper is 12 at the sides, 26 above and 22 below (`kawa-term --pad`): on the whole screen the board's
   frame has 33 px of air over and under it.
 - **Facts** (a key and its value: status, the backup's and the drive's panes): the key from the
@@ -732,7 +734,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   the hanging scroll (7 × 4 cells) and name, a heading with its rule, rows one column in, the lacquer on the row with the
   cursor, reaching one column beyond the page each side; what must be read at once in `text`, what is not
   there yet in `faint`. One page for all the questions (the password rows in the lock's grammar: a small fire a character in the seal's red, the newest eight, the caret a bar as tall as a fire), one for the disk (the lock's tanuki, 3 × 2 console tiles in one ink, flush with the rule's end, his soles on the last key's baseline), one for each refusal; progress is the
-  five stages one a row (done ✓ `muted`, the one at work its hourglass turning, words `text`, its count at the right edge;
+  five stages one a row (done ✓ `muted`, the one at work its hourglass, still, words `text`, its count at the right edge;
   to come `faint`), a meter of cells, under it the package at hand (left) and the time left (right, from the pace).
 
 ## 10. The lessons
@@ -826,12 +828,10 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
 - The now-playing tile does not move (S225.18): the television with its antenna (a video) and the
   cassette (sound) are one still drawing each, whether it plays or is paused, and no meter is
   drawn for the sound (the clock has no wings beside it, no cava runs).
-- Icons that move (frames `name-0` … in icons.txt, at the rate given): the downloads arrow
-  dropping into its tray (6 frames, 8 a second), recording's red dot (once a
-  second), the hourglass on Super+U's row of the job that runs (`hg-0` … `hg-4`: the sand
-  falls, lies a beat, the glass turns; 6 a second while the menu shows — fzf told each frame,
-  the pane kept meanwhile, never made again at every frame); at rest, their first frame (the
-  hourglass: the plain one).
+- No icon moves (S225.18): the downloads arrow, recording's red dot (one dot while it
+  records, no blink), the hourglass of a job that runs or of chess's opponent thinking
+  (`hg-0`, its one frame) and the lantern and fūrin of the levels are each one still
+  drawing, changed only when the state they show changes.
 - **Art** — pixel versions of public-domain old masters, in three inks at the wallpapers' 3 px pixel
   (`tools/build-masters.py`, `art/masters`): a ramp from the mood's ink to its paper, the seal's red,
   and in the light mood gold. Demons and warriors after Kuniyoshi and Hokusai (dark), Kannon and tennin

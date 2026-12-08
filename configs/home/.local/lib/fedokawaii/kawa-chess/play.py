@@ -258,17 +258,6 @@ def board_marks(pos, last, hanging=(), extra=None):
     return out
 
 
-def moved_parts(pos, m):
-    """(piece, from, to) of everything a move shifts, on the position before it (a castling's rook too)."""
-    f, t = m & 63, m >> 6 & 63
-    p = pos.b[f]
-    parts = [(p, f, t)]
-    if p & 7 == B.KING and abs(f - t) == 2:
-        rf, rt = (f + 3, f + 1) if t > f else (f - 4, f - 1)
-        parts.append((pos.b[rf], rf, rt))
-    return parts
-
-
 class Game(Screen):
     """spec: title, goal, fen, line (moves already on the board, UCI), colour, elo, clock ((minutes,
     increment) or None), hints, threats, opponent, no (the game's number in the course, or None)."""
@@ -306,10 +295,8 @@ class Game(Screen):
         self.rng = random.Random()
         self.thinking_since = None
         self.shown = None
-        self.landing = None          # (a move on its way: its squares lit from its first frame)
         self.begun = False
-        self.fallen = None           # (the beaten king's square, how far he has fallen)
-        self.fall_at = 0
+        self.fallen = None           # (the beaten king's square: he lies there, S225.18 — down at once, no topple)
         if saved:
             self._restore(saved)
         self.hand.reset(self.g.pos)
@@ -349,8 +336,8 @@ class Game(Screen):
     # ── the board ────────────────────────────────────────────────────────────────────────────
     def board(self):
         pos = self.g.pos
-        last = self.landing if self.landing is not None else self.g.moves[-1] if self.g.moves else None
-        hanging = pos.hanging(self.me) if self.show_threats and not self.g.over() and self.landing is None else ()
+        last = self.g.moves[-1] if self.g.moves else None
+        hanging = pos.hanging(self.me) if self.show_threats and not self.g.over() else ()
         marks = board_marks(pos, last, hanging)
         for s, ms in self.hand.marks().items():
             marks.setdefault(s, set()).update(ms)
@@ -361,13 +348,12 @@ class Game(Screen):
             if stage > 1:
                 arrows.append((m & 63, m >> 6 & 63, "asagi"))
         if self.ended and self.fallen is not None:
-            marks.setdefault(self.fallen[0], set()).add(f"fall{self.fallen[1]}")
+            marks.setdefault(self.fallen, set()).add("fallen")
         return pos.b, marks, arrows, self.flipped
 
     # ── the panel ────────────────────────────────────────────────────────────────────────────
     def panel(self, w, h):
         spec = self.spec
-        now = time.monotonic()
         # (a narrow panel: "game 57", no dangling "of")
         title = spec["title"] if len(spec["title"]) <= w - 3 else spec["title"].split(" of ")[0]
         top = [heading(title, w), ""] if h > 8 else []
@@ -378,7 +364,7 @@ class Game(Screen):
         if spec.get("card") and h >= 28 and w >= 30:     # (the Steps Method's three questions, the first months)
             top += [[" ", ("material? mate? danger?", FAINT)], ""]
         opp_turn = self.g.pos.turn != self.me and not self.g.over()
-        hg = f"HG_{int(now * 6) % 5}" if opp_turn and not self.paused else None
+        hg = "HG_0" if opp_turn and not self.paused else None     # (the hourglass, one still frame: S225.18)
         me = self._side_row("you", self.me, None, w)
         foot = self._input_lines(w)
         lower = [me, ""] + foot[:1] + ([""] if h >= 24 else []) + foot[1:]
@@ -476,7 +462,7 @@ class Game(Screen):
                 return
             if ch == "?":
                 self._ask_hint()
-            elif self.g.pos.turn != self.me or self.app.anim is not None:
+            elif self.g.pos.turn != self.me:
                 return
             elif ch == "t" and not self.hand.typed:
                 self.show_threats = not self.show_threats
@@ -606,27 +592,18 @@ class Game(Screen):
         self._apply(m)
 
     def _apply(self, m):
-        pos = self.g.pos
-        parts = moved_parts(pos, m)
+        """The move on the board at once, in its new square (S225.18: no slide; a capture just takes the man off)."""
         self.hint = None
         self.app.engine.cancel_all()
-        hide = {p[1] for p in parts}
-
-        self.landing = m
-
-        def arrived():
-            self.landing = None
-            self.g.play(m)
-            if self.clock and self.spec["clock"][1]:
-                self.clock[1 - self.g.pos.turn] += self.spec["clock"][1]
-            self.hand.reset(self.g.pos)
-            self.t_mark = time.monotonic()
-            self.save()
-            if self.g.over():
-                self.finish(self.g.result, self.g.why)
-            self.app.touch()
-
-        self.app.slide(parts, hide, arrived, took=m >> 6 & 63 if pos.is_capture(m) else None)
+        self.g.play(m)
+        if self.clock and self.spec["clock"][1]:
+            self.clock[1 - self.g.pos.turn] += self.spec["clock"][1]
+        self.hand.reset(self.g.pos)
+        self.t_mark = time.monotonic()
+        self.save()
+        if self.g.over():
+            self.finish(self.g.result, self.g.why)
+        self.app.touch()
 
     def _engine_move(self):
         s = self.spec
@@ -654,12 +631,7 @@ class Game(Screen):
 
     def tick(self, now):
         if self.ended:
-            # (the beaten king topples, in three frames)
-            if self.fallen is not None and self.fallen[1] < 3 and now >= self.fall_at:
-                self.fallen = (self.fallen[0], self.fallen[1] + 1)
-                self.fall_at = now + 0.09
-                self.app.touch()
-            return self.fall_at if self.fallen is not None and self.fallen[1] < 3 else None
+            return None
         g = self.g
         if not self.begun:
             self.begun = True
@@ -679,14 +651,17 @@ class Game(Screen):
                 self.reply = None
                 self._charge(now)
                 self._apply(B.from_uci(u))
-                return None
-        # (words again only when they would differ: the clock's seconds, the hourglass's frame)
-        shown = (int(now * 6) % 5 if g.pos.turn != self.me else None,
-                 int(self.clock[g.pos.turn] - (now - self.t_mark) + 0.999) if self.clock and not self.paused else None)
+                return now                # (at once again: the clock's next wake from the new side to move)
+        # (words again only when they would differ: the clock's seconds — nothing else on the panel moves, S225.18)
+        running = self.clock and not self.paused
+        shown = int(self.clock[g.pos.turn] - (now - self.t_mark) + 0.999) if running else None
         if shown != self.shown:
             self.shown = shown
             self.app.touch()
-        return now + (1 / 6 if g.pos.turn != self.me else 0.25 if self.clock else 5)
+        due = [now + 0.25] if running else []
+        if g.pos.turn != self.me and self.reply is not None:
+            due.append(self.reply[0])            # (the engine's move, played when its wait is over)
+        return min(due) if due else None
 
     def _flag(self, side):
         """Time is up: a loss, unless the other side has nothing to mate with (a draw, as on chess.com)."""
@@ -714,8 +689,7 @@ class Game(Screen):
         self.outcome = {"result": result, "why": why, "won": won, "draw": result == "1/2-1/2"}
         if result != "1/2-1/2":
             loser = B.BLACK if result == "1-0" else B.WHITE
-            self.fallen = (self.g.pos.kings[loser], 0)
-            self.fall_at = time.monotonic() + 0.25
+            self.fallen = self.g.pos.kings[loser]
         # (the record first, the game in hand gone after it: nothing is lost between the two)
         if self.done_cb:
             self.done_cb(self)

@@ -21,7 +21,6 @@ DAY_MINUTES = 20
 HESITATE = 0.9          # (no key for this long: the next key's cap shows over its finger, S91)
 TEXT_LINES = 5          # (the text in view at most: the line just typed, the one under way, three to come)
 FEED_RATE, FEED_SECONDS = 42.0, 0.16   # (the paper feeding a line: a spring with no overshoot)
-ANSWER_STEP = 0.07      # (the finger line's answer to a result: a pair of dots each)
 CALENDAR_WEEKS, CALENDAR_PITCH = 34, 9      # (× the multiple: a seal 7, 2 of air, the keyboard's 304 from edge to edge)
 SEAL_ON, SEAL_OFF = '●', '○'
 TABS = ('course', 'practice', 'progress')
@@ -465,31 +464,7 @@ class Home(Screen):
         self.rows = []
         self.pic = self.kb = self.fingers = None
         self.tab_spans = []
-        self.plan = plan(app)
-        self.drum_at = time.monotonic() + 2.5     # (the hands drum their fingers, now and then: alive, even at rest)
-        self.drum_i = -1
-
-    def wait(self):
-        if self.pic and self.fingers and self.fingers.line and self.app.focused:
-            return max(self.drum_at - time.monotonic(), 0.005)
-        return None
-
-    def tick(self, now):
-        """a pair of dots filled at a time, little to index, every few seconds: alive, even at rest"""
-        f = self.fingers
-        if not (self.pic and f and f.line) or now < self.drum_at or not self.app.focused:
-            return
-        self.drum_i += 1
-        order = ((0, 9), (1, 8), (2, 7), (3, 6))
-        if self.drum_i >= len(order):
-            f.fill = set()
-            self.drum_i = -1
-            self.drum_at = now + 3.5
-        else:
-            f.fill = set(order[self.drum_i])
-            self.drum_at = now + 0.07
-        f.paint(self.pic, self.place.scale)
-        self.t.write(self.place.send(self.pic))
+        self.plan = plan(app)      # (at rest the hands are still: S225.18, nothing drawn on a timer)
 
     # ── what each tab lists ──────────────────────────────────────────────────
     def build(self):
@@ -931,8 +906,6 @@ class LessonScreen(Screen):
         self.feed = None
         self.spans = []
         self.fingers = self.pic = None
-        self.caret_on = True
-        self.blink_at = 0.0
         self.last_key = 0.0
         self.stale = False         # (something changed since the last frame: tick draws it, once, however many keys came)
         self.touched = set()       # (the letters to paint again)
@@ -1078,7 +1051,7 @@ class LessonScreen(Screen):
         r, k = self.run, self.letters.k
         old = self.caret_px
         at = None
-        if not r.done and not self.dimmed and self.caret_on and self.app.focused:
+        if not r.done and not self.dimmed and self.app.focused:
             p = self.place_of(r.pos)
             if p:
                 at = (p[0] - k, p[1] + 3 * k)       # (the em's rows, 3 to 16: clear of the underline)
@@ -1359,7 +1332,6 @@ class LessonScreen(Screen):
             if self.fingers:
                 self.fingers.wrong = set()
             self.want_save = True
-        self.caret_on = True
         self.stale = True
 
     # ── input ────────────────────────────────────────────────────────────────
@@ -1453,7 +1425,6 @@ class LessonScreen(Screen):
         self.touched.add(r.pos)
         rolled = bool(self.prev_key) and self.prev_key in self.held
         self.last_key = now
-        self.caret_on = True
         ok = r.press(ch, now, rolled)
         self.prev_key = name
         self.held[name] = now
@@ -1584,8 +1555,8 @@ def slow_keys(run):
 
 
 class Result(Screen):
-    """the seals stamped one after another (§11), the speed in display size, the facts, how it stands against the runs before
-    it; the faint board where it was, with what slipped on it, and the finger line answering; Enter goes on, r again"""
+    """the seals, all at once (S225.18: no stamping), the speed in display size, the facts, how it stands against the runs
+    before it; the faint board where it was, with what slipped on it; Enter goes on, r again"""
 
     def __init__(self, app, lesson_screen, wpm, raw, acc, secs, cons, roll, seals, best):
         super().__init__(app)
@@ -1597,13 +1568,9 @@ class Result(Screen):
         self.best = best
         self.passed = not self.les.goal or seals > 0
         self.top_pic = self.bars = self.pic = self.fingers = None
-        self.began = None
-        self.stamped = 0
         self.opened = time.monotonic()
         self.slow = slow_keys(lesson_screen.run)
         self.family_name, self.family_runs = self.family()
-        self.answer = self.dots_answer()    # (the dots' wave still to come, a pair each ANSWER_STEP)
-        self.answer_at = 0.0
 
     def family(self):
         """the runs this one is measured against: every test and check; a course's lesson, those of its stage; a practice
@@ -1616,13 +1583,6 @@ class Result(Screen):
             ids = {x.id for x in course.LESSONS if x.stage == les.stage and x.goal}
             return course.STAGE_NAMES[les.stage], [r for r in h if r.get('l') in ids]
         return les.title, [r for r in h if r['k'] == les.kind and r.get('l') == les.id]
-
-    def dots_answer(self):
-        """passed: a wave of filled dots, little to index (the gold seal: twice); not passed: still, nothing to cheer"""
-        if not self.les.goal or not self.passed:
-            return []
-        wave = [set(pair) for pair in ((0, 9), (1, 8), (2, 7), (3, 6))] + [set()]
-        return wave * 2 if self.seals >= 6 else wave
 
     def layout(self):
         cols, rows, cw, ch = self.app.size
@@ -1655,7 +1615,7 @@ class Result(Screen):
                 self.bars = canvas.Picture(wide * cw, self.bars_rows * ch, (cw, ch))
 
     def seal_state(self, i):
-        if i >= min(self.seals, 5) or i >= self.stamped:
+        if i >= min(self.seals, 5):
             return 'off'
         return 'gold' if self.seals >= 6 else 'on'
 
@@ -1763,36 +1723,6 @@ class Result(Screen):
             go = 'next' if self.passed else 'again'
             again = '    r  ' + fg(MUTED) + 'again' + OFF if self.index is not None and self.passed else ''
             self.at(rows - 1, self.x0, 'enter  ' + fg(MUTED) + go + OFF + again)
-        self.began = None
-
-    def stamping(self):
-        return self.top_pic is not None and self.stamped < min(self.seals, 5)
-
-    def wait(self):
-        return 0.03 if self.stamping() or (self.fingers and self.fingers.line and self.answer) else None
-
-    def tick(self, now):
-        if self.stamping():
-            if self.began is None:
-                self.began = now + 0.08
-                return
-            # (each stamp: down for 60 ms, lit and a pixel larger; then as it stays. 140 ms apart)
-            i = self.stamped
-            at = now - self.began - i * 0.14
-            if at >= 0:
-                p = self.top_pic
-                down = at < 0.06
-                state = 'down' if down else ('gold' if self.seals >= 6 else 'on')
-                art.paint_seal(p, i * 40 + 2, 2, 32, self.app.dark, state)
-                if not down:
-                    self.stamped += 1
-                self.t.write(p.send(self.x0 + 1, 4, art.PALETTE[self.app.dark]))
-            return
-        if self.fingers and self.fingers.line and self.answer and now >= self.answer_at:      # (when the stamps are down, the dots answer)
-            self.answer_at = now + ANSWER_STEP
-            self.fingers.fill = self.answer.pop(0)
-            self.fingers.paint(self.pic, self.place.scale)
-            self.t.write(self.place.send(self.pic))
 
     def key(self, ev):
         if ev.kind != 'press':

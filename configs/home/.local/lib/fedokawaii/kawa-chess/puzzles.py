@@ -7,7 +7,7 @@ import time
 
 import board as B
 from app import Screen
-from play import MoveInput, board_marks, hand_line, moved_parts
+from play import MoveInput, board_marks, hand_line
 from term import ACCENT_TEXT, MUTED, STRONG
 from ui import Row, footed, heading, icon, keys_line, meter, wrap
 
@@ -319,26 +319,22 @@ class Session(Screen):
             return
         m = self.line[self.at]
         pos = self.pos
-        parts = moved_parts(pos, m)
-
-        def arrived():
-            pos.push(m)
-            self.last = m
-            self.at += 1
-            if self.at >= len(self.line):
-                if self.showing:
-                    self.app.touch()
-                else:
-                    self._solved()
-                return
+        # (the move in its new square at once, S225.18: no slide, a capture just takes the man off)
+        pos.push(m)
+        self.last = m
+        self.at += 1
+        if self.at >= len(self.line):
             if self.showing:
-                self.reply_at = time.monotonic() + 0.7
-                self.mine_next = True
+                self.app.touch()
             else:
-                self.hand.reset(pos)
-            self.app.touch()
-
-        self.app.slide(parts, {p[1] for p in parts}, arrived, took=m >> 6 & 63 if pos.is_capture(m) else None)
+                self._solved()
+            return
+        if self.showing:
+            self.reply_at = time.monotonic() + 0.7
+            self.mine_next = True
+        else:
+            self.hand.reset(pos)
+        self.app.touch()
 
     def _tried(self, m):
         want = self.line[self.at]
@@ -346,19 +342,15 @@ class Session(Screen):
             self.note = ""
             self.hand.pos = None
             pos = self.pos
-            parts = moved_parts(pos, m)
-
-            def arrived():
-                pos.push(m)
-                self.last = m
-                self.at += 1
-                if self.at >= len(self.line):
-                    self._solved()
-                else:
-                    self.reply_at = time.monotonic() + 0.4
-                self.app.touch()
-
-            self.app.slide(parts, {p[1] for p in parts}, arrived, ms=140, took=m >> 6 & 63 if pos.is_capture(m) else None)
+            # (the move in its new square at once, S225.18: no slide, a capture just takes the man off)
+            pos.push(m)
+            self.last = m
+            self.at += 1
+            if self.at >= len(self.line):
+                self._solved()
+            else:
+                self.reply_at = time.monotonic() + 0.4
+            self.app.touch()
             return
         if not self.failed_now:
             self.failed_now = True
@@ -505,11 +497,10 @@ class Session(Screen):
             hand.arrow(name, self.flipped, self.last >> 6 & 63 if self.last is not None else self.pos.kings[self.pos.turn])
 
     def _hurry(self):
-        """A key while the other side's move is on its way: it lands now, nothing waits for an animation (§6)."""
+        """A key while the other side's reply is still waiting its moment: it is played now, nothing waits (§6)."""
         if self.reply_at is not None and not self.showing and self.hand.pos is None:
             self.reply_at = None
             self._reply()
-            self.app.finish_anim()
 
     def text(self, chars):
         if self.won is not None:

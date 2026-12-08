@@ -208,7 +208,7 @@ def play_by_arrows(t, home, rng, plies=400):
             t.pump(0.03)
         if m >> 12:
             t.send("\r")
-        for _ in range(30):                           # (kept once the man has landed: the slide first)
+        for _ in range(30):                           # (kept once the move is played)
             t.pump(0.05)
             after = current(home)
             if after is None or len(after["moves"]) > len(saved["moves"]):

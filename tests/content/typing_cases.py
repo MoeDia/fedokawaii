@@ -542,6 +542,38 @@ def case_practice_returns():
     finish(p)
 
 
+def case_still():
+    """S225.18: nothing moves but windows — no drumming hands at rest, no stamping seals nor a wave of dots on a result,
+    a caret that never blinks: idle, nothing is written at all"""
+    fresh()
+    p = start()
+    p.pump(0.3)
+    n = len(p.out)
+    p.pump(4.0)                    # (the hands drummed 2.5 s in, then every 3.5 s)
+    report('still: the home screen at rest writes nothing', len(p.out) == n, f'{len(p.out) - n} bytes')
+    finish(p)
+    fresh()
+    path = text_file(TEXT[:40])
+    p = start((100, 32), path)
+    wait_resume(p)
+    p.pump(0.3)
+    n = len(p.out)
+    p.pump(1.5)
+    report('...a lesson not begun: nothing (the caret drawn on, no blink)', len(p.out) == n, f'{len(p.out) - n} bytes')
+    type_at(p, TEXT[:40], 60)
+    p.pump(0.5)
+    n = len(p.out)
+    p.pump(1.5)
+    report('...its result: drawn whole at once, then nothing', len(p.out) == n and b'wpm' in bytes(p.out), f'{len(p.out) - n} bytes')
+    finish(p)
+    import inspect
+    sys.path.insert(0, os.path.join(HERE, '..', '..', 'configs', 'home', '.local', 'lib', 'fedokawaii'))
+    from kawatype import app as kapp
+    src = inspect.getsource(kapp)
+    left = [w for w in ('drum_at', 'def stamping', 'dots_answer', 'ANSWER_STEP', 'caret_on', 'blink_at') if w in src]
+    report('...none of the old motion left in the code', not left, str(left))
+
+
 # ── state that cannot be read ────────────────────────────────────────────────
 def case_corrupt():
     samples = {

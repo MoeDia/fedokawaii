@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """chess_ghost.py DIR [ROUNDS] — nothing left behind on the board. Every sixel is laid on a picture of the window as a
-terminal would; after a move has landed (a key in its flight at any moment, a capture's sparks, a castling, the reply, the
+terminal would; after a move has landed (a key at any moment after it, a capture, a castling, the reply, the
 machine as loaded as it is) what is on the screen must be, pixel for pixel, what a redraw of the whole board gives."""
 import pathlib
 import signal
@@ -79,7 +79,7 @@ def main(argv):
             moves = pos.legal()
             if not moves:
                 break
-            # the moves that show most: a capture's sparks, a castling, the longest slide
+            # the moves that change most: a capture, a castling, the longest move
             caps = [m for m in moves if pos.is_capture(m)]
             castles = [m for m in moves if pos.b[m & 63] & 7 == B.KING and abs((m & 63) - (m >> 6 & 63)) == 2]
             longest = max(moves, key=lambda m: abs((m & 63) % 8 - (m >> 6 & 63) % 8) + abs((m & 63) // 8 - (m >> 6 & 63) // 8))
@@ -87,7 +87,7 @@ def main(argv):
             t.send(B.uci(m))
             t.pump(0.02)
             t.send("\r")
-            # a key in its flight, at any moment of it, or none
+            # a key at any moment after it, or none
             flight = rng.choice((None, 0.0, 0.02, 0.05, 0.09, 0.13, 0.18))
             if flight is not None:
                 t.pump(flight)

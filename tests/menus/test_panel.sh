@@ -223,18 +223,20 @@ eq "$(py 'fresh(); print(max(kp.FAM_LABEL + kp.px_of(i.name) for i in p.items if
 eq "$(py 'fresh(STATE + "muted\ton\n"); print(p.item("sound").value, p.item("sound").muted, p.item("brightness").muted)')" "62% True False" "muted, as kawa-quick --state says it: its level kept; the brightness does not follow"
 eq "$(py 'fresh(STATE + "muted\ton\n"); p.set_level("sound", 40); print(p.states["quick"]["muted"], p.item("sound").muted)')" "off False" "a level set unmutes here too"
 eq "$(py 'fresh(STATE.replace("70%", "no DDC/CI").replace("62%", "no output")); print(p.item("brightness").value, "|", p.item("sound").value, "|", [kp.percent(i.value) for i in p.items if i.kind == "meter"])')" "no DDC/CI | no output | [None, None]" "no level: the words"
-case_ "the instruments' pictures (the sound panel's and the brightness slider's: §4, S87): the fūrin's arcs and its strip's sway grow with the sound, still while muted; the lantern unlit at 0, its flame lit at any level, a halo past 70, its glow breathing; both 24 × 24; the meter's forty segments from under the name's first letter to the row's right inset"
+case_ "the instruments' pictures (the sound panel's and the brightness slider's: §4, S87): the fūrin's arcs grow with the sound, faint while muted; the lantern unlit at 0, its flame lit at any level, a halo past 70; both still (S225.18: no flicker, no sway, nothing redrawn on a clock); both 24 × 24; the meter's forty segments from under the name's first letter to the row's right inset"
 eq "$(py 'out = []
 for v in (0, 1, 33, 34, 66, 67, 100):
     px = kp.furin_px(v); out.append(sum(1 for q in px if q[2] == "muted") // 2)
 print(*out)')" "0 6 6 14 14 24 24" "its sound arcs (both sides' pixels, a side counted) grow with the level: none, one, two, three"
-eq "$(py 'sw = lambda v, m=False: {max(q[0] for q in kp.furin_px(v, m, t) if q[1] == 21) for t in range(10)}
-print(sorted(sw(0)), sorted(sw(50)), sorted(sw(100)), sorted(sw(100, True)), kp.furin_px(100, True) == kp.furin_px(100, True, 7))')" "[13] [11, 12, 13, 14, 15] [10, 11, 13, 15, 16] [13] True" "its strip sways wider with the level (its foot over a breath); muted, and at 0: still, every pose the same"
-eq "$(py 'g = lambda v, t=0: next(k[1] for x, y, k, _ in kp.lantern_px(v, t) if (x, y) == (8, 12))
+eq "$(py 'sw = lambda v, m=False: sorted({q[0] for q in kp.furin_px(v, m) if q[1] == 21})
+print(sw(0), sw(50), sw(100), sw(100, True))')" "[10, 11, 12, 13] [10, 11, 12, 13] [10, 11, 12, 13] [10, 11, 12, 13]" "its strip hangs straight down from the lip at every level, muted too"
+eq "$(py 'g = lambda v: next(k[1] for x, y, k, _ in kp.lantern_px(v) if (x, y) == (8, 12))
 flame = lambda v: sum(1 for x, y, k, _ in kp.lantern_px(v) if y in (11, 12, 13) and k == ("glow", 1))
 halo = lambda v: sum(1 for q in kp.lantern_px(v) if q[2] == "flame")
-print(g(0), g(30) < g(60) < g(100), flame(0), flame(1), halo(70), halo(100) > 0, len({g(60, t) for t in range(8)}) > 1, kp.lantern_px(0, 0) == kp.lantern_px(0, 5))')" "0.0 True 0 3 0 True True True" "the lantern: unlit at 0, its flame lit at any level, a halo only past 70, the glow breathing (flicker) — still when unlit"
-eq "$(py 'print({(x, y) for x, y, *_ in kp.lantern_px(100, 3) + kp.furin_px(100, False, 2)} <= {(x, y) for x in range(24) for y in range(24)}, kp.LEVEL_PIC)')" "True 24" "both pictures 24 × 24"
+print(g(0), g(30) < g(60) < g(100), flame(0), flame(1), halo(70), halo(100) > 0)')" "0.0 True 0 3 0 True" "the lantern: unlit at 0, its flame lit at any level, a halo only past 70"
+eq "$(py 'import inspect; print(list(inspect.signature(kp.lantern_px).parameters), list(inspect.signature(kp.furin_px).parameters), hasattr(kp, "PIC_MS"), hasattr(kp, "FLICKER"))')" "['level'] ['level', 'muted'] False False" "still: a picture is the level's (and mute's) alone — no clock, no pose, nothing to pose them with"
+eq "$(grep -c 'timeout_add(PIC\|posed' "$REPO/bin/kawa-panel")" 0 "no timer redraws a picture while the panel is idle"
+eq "$(py 'print({(x, y) for x, y, *_ in kp.lantern_px(100) + kp.furin_px(100, False)} <= {(x, y) for x in range(24) for y in range(24)}, kp.LEVEL_PIC)')" "True 24" "both pictures 24 × 24"
 eq "$(py 'out = []
 for mode, st in (("sound", SOUND), ("brightness", "brightness\t70%\n")):
     opened(mode, st); m = p.item(mode); out.append((m.icon, m.big, p.slider_x(m) + (kp.BIG_SEGS - 1) * kp.CELL + kp.SEG_W == m.x + m.w - kp.RIGHT_IN, p.slider_x(m) == m.x + kp.WORD_X))
@@ -257,7 +259,7 @@ eq "$(py 'print(ascii(kp.face_runs("dwl · foot")), "|", kp.face_runs("a<b & c")
 has "$(cat "$REPO/bin/kawa-panel")" 'font = Pango.FontDescription.from_string("Sumi Face")'; has "$(cat "$REPO/bin/kawa-panel")" 'font.set_absolute_size(LINE * Pango.SCALE)'
 has "$(cat "$REPO/bin/kawa-panel")" 'if all(c in FACE or ord(c) in SIGNS for c in s):'; has "$(cat "$REPO/bin/kawa-panel")" 'lay.set_markup(face_runs(s), -1)'
 case_ "the grid's own constants (the sound panel's, the slider's and the menus'; the family's are above)"
-eq "$(py 'print(kp.CELL, kp.ROW, kp.COL, kp.LINE, kp.UI_COL, kp.UI_LINE, kp.HEAD_H, kp.SECTION, kp.KEY_H, kp.METER_GAP, kp.GAP, kp.BIG_H, kp.BIG_SEGS, kp.PIC_W, kp.WORD_X, kp.BAND_OUT, kp.PIC_MS, kp.RIGHT_IN, kp.SEAL_W, hasattr(kp, "GROUP"))')" "8 24 8 12 7 14 32 24 24 0 8 48 40 32 50 8 150 8 16 False" "a cell 8, a row 24; the face's column 8 and its em 12, Sumi UI's 7 and 14 (what the face lacks); a heading 32, 24 of air above one that is not first, keys 24, rows touching; an instrument two rows, forty segments; the cursor's band 8 px past the row either side, a level's picture 150 ms a pose, a row's right inset a cell"
+eq "$(py 'print(kp.CELL, kp.ROW, kp.COL, kp.LINE, kp.UI_COL, kp.UI_LINE, kp.HEAD_H, kp.SECTION, kp.KEY_H, kp.METER_GAP, kp.GAP, kp.BIG_H, kp.BIG_SEGS, kp.PIC_W, kp.WORD_X, kp.BAND_OUT, kp.RIGHT_IN, kp.SEAL_W, hasattr(kp, "GROUP"))')" "8 24 8 12 7 14 32 24 24 0 8 48 40 32 50 8 8 16 False" "a cell 8, a row 24; the face's column 8 and its em 12, Sumi UI's 7 and 14 (what the face lacks); a heading 32, 24 of air above one that is not first, keys 24, rows touching; an instrument two rows, forty segments; the cursor's band 8 px past the row either side, a row's right inset a cell"
 eq "$(py 'print(kp.SWITCH_W, kp.SWITCH_H, kp.KNOB, kp.FAM_END - kp.SWITCH_W)')" "18 9 5 197" "a switch: 18 × 9 from x 197, its knob 5 × 5"
 
 # ── the rows' signs and words ───────────────────────────────────────────────────────────
@@ -1174,6 +1176,12 @@ has "$f" 'if side == "middle":'; has "$f" 'GtkLayerShell.set_anchor(win, GtkLaye
 has "$f" 'if side in ("left", "middle") and out_x is not None:' "(the clicked output)"
 lacks "$(cat "$REPO/bin/kawa-panel")" "MARGIN" "no place of its own per panel"
 has "$(cat "$REPO/bin/kawa-panel")" 'GtkLayerShell.set_margin(win, edge, margin)'
+case_ "robust: a level set before its state line arrived (no KeyError), a mark icons.sh does not know (the window's picture, not an error), a bad fifo line (logged, the watch lives on)"
+eq "$(py 'fresh(); del p.states["quick"]["sound"]; p.set_level("sound", 40); print(p.item("sound").value)')" "40%" "the level set shows what was asked"
+f=$(cat "$REPO/bin/kawa-panel")
+has "$f" 'ic.get(a.mark.replace("-", "_"))' "(an app's mark: looked up, never indexed)"
+has "$f" 'or ic.get("gamepad" if game else "window") or ic.get("window"))'
+has "$(sed -n '/    def on_fifo/,/    def fifo_line/p' "$REPO/bin/kawa-panel")" 'except Exception as e:' "(each fifo line in its own try: the callback always returns True)"
 case_ "a menu from the bar's middle (B4 G2-05, B2 F29): no air before its frame — dwl hangs the rods on the window's edge, and a column of air there showed the desk between rod and hairline; the window is (box + 1, box + 2) as anywhere, and its frame centred to the pixel by its left margin, (the output's width − the box's + 1) // 2 (dwl's own rounding)"
 eq "$(py 'fresh(); u.at = (880, 0, 1920); p.request("menu kawa-calendar", kp.Menu(["a", "b"], drop=True, middle=True), lambda rc, t: 0); print(p.place, p.ox, p.size, p.win, p.win == (p.size[0] + kp.SHADOW_R, p.size[1] + kp.SHADOW_B))')" \
   "('middle', 0, 0) 0 (194, 82) (195, 84) True"
@@ -1441,8 +1449,6 @@ PY
 )" "chess: Nf3 exd5 O-O
 chess: a click, or a drag
 clip: type
-notes: the wheel
-system: a click on a tab
 torrents: any other key
 keybinds: cd NAME
 keybinds: fetch
@@ -1485,6 +1491,7 @@ done
 eq "$(py "fresh(); r = []; p.request('menu x', kp.Menu($H, index=True, stay=True), lambda rc, t: r.append(t)); i = p.item('2'); p.press(i.x + 2, i.y + 2); print(r, p.visible)")" "['2'] True" "a click on it"
 eq "$(py "fresh(); r = []; p.request('menu x', kp.Menu($H, index=True), lambda rc, t: r.append(t)); p.key('t', 't'); print(r, p.visible)")" "['3'] False" "without --stay: answered and closed"
 eq "$(py "fresh(); M = lambda s=None: kp.Menu($H, index=True, stay=True, select=s); r = []; p.request('menu x', M(), lambda rc, t: r.append(t)); p.key('Right'); p.request('menu x', M(2), lambda rc, t: r.append(t)); print(p.focus, p.visible, 'hide' in u.calls)")" "2 True False" "the next page in place, its hint where it was"
+eq "$(py "fresh(); M = lambda: kp.Menu($H, index=True, stay=True); r = []; p.request('menu x', M(), lambda rc, t: r.append(t)); u.timers.clear(); p.key('Right'); first = u.timers.pop(); p.request('menu x', M(), lambda rc, t: r.append(t)); p.key('Left'); second = u.timers.pop(); first(); a = p.visible; second(); print(r, a, p.visible)")" "['2', '1'] True False" "each hold's 1 s close is its own: the first key's second, run after its page came and a later key held again, leaves that later hold alone; the later one's closes it"
 eq "$(py "print(kp.Menu(['hint\tt\ttoday']).inner(), kp.Menu(['hint\tLeft\tprevious', 'hint\tRight\tnext', 'hint\tt\ttoday', 'hint\tq\tand more words than room']).inner())")" "160 $(python3 -I -c 'print(-(-(16 + 86 + 54 + 62 + 214 + 48) // 8) * 8)')" "a menu as wide as its hints need"
 case_ "a row's own key (the sixth field): a keycap at its end, pressed it chooses the row; typing into a field takes the letters first"
 eq "$(py 'fresh(); r = []; p.request("menu x", kp.Menu(["row\tI\tfive\t\t\t1", "row\tI\tsix\t\t\t2"], index=True), lambda rc, t: r.append(t)); print(p.item("1").keys, p.item("1").accel); p.key("2", "2"); print(r, p.visible)')" \

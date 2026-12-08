@@ -22,7 +22,6 @@ STATE = "/var/lib/fedokawaii"
 TOOLKIT = "/usr/local/lib/fedokawaii"
 DROPIN = "/etc/systemd/system/fedokawaii-resume.service.d"
 HERE = os.path.dirname(os.path.abspath(__file__))
-FRAMES = ("hg-0", "hg-1", "hg-2", "hg-3", "hg-4")
 
 
 def total_steps():
@@ -99,10 +98,8 @@ def main():
     os.set_blocking(p.stdout.fileno(), False)
     buf = b""
     word = "getting ready"
-    frame = 0
     tail = []
     drawn = None
-    next_frame = 0
     next_page = time.monotonic() + 20
     while True:
         r, _, _ = select.select([p.stdout], [], [], 0.25)
@@ -139,10 +136,6 @@ def main():
             count = f"{done} of {total}"
             s.at(head + 2, s.left + WIDTH - len(count), count, MUTED)
             s.meter(head + 4, s.left, done, total)
-        if time.monotonic() >= next_frame:
-            next_frame = time.monotonic() + 0.6
-            s.at(head, s.left, G[FRAMES[frame % len(FRAMES)]], ACCENT_TEXT)
-            frame += 1
     rc = p.wait()
     if rc == 0:
         return

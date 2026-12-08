@@ -9,7 +9,6 @@ import time
 import traceback
 
 from art import Art, BoardView, MARGIN
-from canvas import encode
 from engine import Engine
 from store import Store
 from term import ACCENT, MUTED, ON_SELECT, SELECT, Term, Wakeups
@@ -19,7 +18,6 @@ HOME = os.path.expanduser("~")
 DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local/share"), "fedokawaii/chess")
 CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config"), "fedokawaii")
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.join(HOME, ".local/state"), "fedokawaii/chess")
-SLIDE_MS = 200
 
 
 def current_mood():
@@ -30,10 +28,6 @@ def current_mood():
         return m[1] if m and m[1] in ("dark", "light") else "dark"
     except OSError:
         return "dark"
-
-
-def ease_out(t):
-    return 1 - (1 - t) ** 3
 
 
 class Screen:
@@ -74,116 +68,6 @@ class Screen:
         pass
 
 
-class Slide:
-    """Men in motion: [(piece, from-square, to-square)] sliding together in whole art pixels."""
-
-    def __init__(self, view, parts, ms, done, took=None):
-        self.view, self.done_cb, self.took = view, done, took
-        self.parts = [(p, view.origin(a), view.origin(b)) for p, a, b in parts]
-        self.t0 = time.monotonic()
-        self.ms = ms / 1000
-        self.ground = None
-        self.last = [a for _, a, _ in self.parts]
-        self.placed = None
-
-    def positions(self, now):
-        t = min(1.0, (now - self.t0) / self.ms)
-        e = ease_out(t)
-        s = self.view.s
-        out = []
-        for _p, a, b in self.parts:
-            x = a[0] + round((b[0] - a[0]) * e / s) * s
-            y = a[1] + round((b[1] - a[1]) * e / s) * s
-            out.append((x, y))
-        return out, t >= 1.0
-
-
-class Burst:
-    """A capture: a few sparks leave the square, 150 ms, drawn over the board and gone: no state of their own."""
-    MS = 0.15
-    DIRS = ((-1.0, -0.8), (1.0, -0.9), (-0.7, 0.6), (0.8, 0.7), (0.1, -1.0), (-1.0, 0.1), (1.0, 0.15), (-0.2, 1.0))
-
-    def __init__(self, view, sq, inks):
-        self.view, self.inks = view, inks
-        self.x, self.y = view.origin(sq)
-        self.t0 = time.monotonic()
-        self.step = -1
-        self.ground = None
-        self.done_cb = lambda: None
-
-    def frames(self, now, palette):
-        """The picture of this moment, once per art-pixel step; None when nothing new; "end" when over."""
-        t = (now - self.t0) / self.MS
-        if t >= 1:
-            return "end"
-        step = int(t * 14)
-        if step == self.step:
-            return None
-        self.step = step
-        v, s, S = self.view, self.view.s, self.view.S
-        # (a picture starts on a cell: the square's whole cells, the sparks at their place in them)
-        x0, y0 = self.x // v.cw * v.cw, self.y // v.ch * v.ch
-        part = v.cv.crop(x0, y0, min(v.size, -(-(self.x + S) // v.cw) * v.cw) - x0, min(v.size, -(-(self.y + S) // v.ch) * v.ch) - y0)
-        reach = ease_out(t) * (S // 2 - 2 * s)
-        for i, (dx, dy) in enumerate(self.DIRS):
-            size = (2 if t < 0.6 else 1) * s
-            px = self.x - x0 + S // 2 + int(dx * reach) // s * s
-            py = self.y - y0 + S // 2 + int(dy * reach) // s * s
-            part.fill(px, py, size, size, self.inks[i % len(self.inks)])
-        return x0, y0, part.sixel(palette)
-
-
-class Unroll:
-    """The year's scroll opening over the board, or rolling up off it (§11, a scroll unrolling): the upper rod hangs where
-    it is, the lower one travels in whole art pixels with its shadow on what is below; paper above it, the board under it."""
-    MS = 0.42
-    ROD = 5                # (the scroll's rods, in art pixels; year_picture draws them)
-    SHADOW = 2
-
-    def __init__(self, view, paper, closing):
-        self.view, self.paper, self.closing = view, paper, closing
-        self.t0 = time.monotonic()
-        self.rod = self.ROD * view.s
-        self.top, self.bottom = MARGIN + self.rod, MARGIN + 8 * view.S
-        self.y = self.bottom if closing else self.top
-        self.done_cb = lambda: None
-
-    def frame(self, now, palette, shade):
-        """(cell-aligned y, sixel) when the rod has moved, None when it has not, "end" at its place."""
-        t = (now - self.t0) / self.MS
-        if t >= 1:
-            return "end"
-        v = self.view
-        span = self.bottom - self.top
-        e = ease_out(t) if not self.closing else 1 - t * t * t
-        y = self.top + round(span * e / v.s) * v.s
-        if y == self.y:
-            return None
-        a, b = min(y, self.y), max(y, self.y)
-        y0 = (a - self.rod) // v.ch * v.ch
-        y1 = min(v.size, -(-(b + self.SHADOW * v.s) // v.ch) * v.ch)
-        self.y = y
-        w = v.size
-        paper, board = self.paper.px, v.cv.px
-        rows = []
-        rod_at = self.bottom - self.rod - (y - self.rod)   # (the lower rod's rows, as drawn on the paper at its end)
-        for r in range(y0, y1):
-            if r < y - self.rod:
-                rows.append(bytes(paper[r * w:(r + 1) * w]))
-            elif r < y:
-                rows.append(bytes(paper[(r + rod_at) * w:(r + rod_at + 1) * w]))
-            elif r < y + self.SHADOW * v.s:
-                line = bytearray(board[r * w:(r + 1) * w])
-                gy = (r - y) // v.s
-                for gx in range(self.view.size // v.s):
-                    if (gx + gy) % 2 == 0 and MARGIN <= gx * v.s < MARGIN + 8 * v.S:
-                        line[gx * v.s:(gx + 1) * v.s] = bytes([shade]) * v.s
-                rows.append(bytes(line))
-            else:
-                rows.append(bytes(board[r * w:(r + 1) * w]))
-        return y0, encode(rows, w, y1 - y0, palette)
-
-
 class Drag:
     """A man held by the pointer: he leaves his square once it has moved, and is drawn under it on the board's own ground."""
 
@@ -206,7 +90,6 @@ class App:
         self.layout = None
         self.view = None
         self.stack = []
-        self.anim = None
         self.dirty = True
         self.fresh = True            # (the whole window to draw)
         self.quit = False
@@ -215,11 +98,7 @@ class App:
         self.hits_at = {}            # panel row on the screen → what a click on its keys or tabs is (ui.Hits)
         self.tracing = bool(os.environ.get("KAWA_CHESS_TRACE"))
         self.pic_key = None          # the picture shown in the board's place, if any
-        self.paper = None            # (that picture, while it shows)
-        self.spark_at = None         # (a capture has landed here: its sparks fly when the board shows it)
         self.drag = None             # (a man held by the pointer)
-        self.dropping = False        # (a move let go on its square: no slide to it, it is there)
-        self.on_board = False        # (the board is what shows: a picture may open over it)
 
     # ── the screens ──────────────────────────────────────────────────────────────────────────
     @property
@@ -265,14 +144,11 @@ class App:
         self.layout = Layout(t.cols, t.rows, t.cw, t.ch)
         flipped = self.view.flipped if self.view else False
         self.pic_key = None
-        self.paper = None
-        self.on_board = False
         self.drag = None
         if self.layout.small:
             self.view = None
         else:
             self.view = BoardView(self.art, self.layout.scale, self.mood, t.cw, t.ch, flipped)
-        self.finish_anim()
         self.fresh = True
         self.touch()
 
@@ -295,38 +171,25 @@ class App:
         s = self.screen
         if s is None:
             return
-        if self.anim is None:
-            pic = s.picture(self.view) if hasattr(s, "picture") else None
-            if pic is not None:
-                key, canvas = pic
-                if key != self.pic_key:
-                    self.pic_key = key
-                    self.paper = canvas
-                    if self.on_board:
-                        self.view.repaint()
-                        self.anim = Unroll(self.view, canvas, False)
-                    else:
-                        t.picture(lay.row, lay.col, canvas.sixel(self.palette()))
-                self.on_board = False
-            else:
-                paper = self.paper if self.pic_key is not None else None
-                if self.pic_key is not None:
-                    self.pic_key = None
-                    self.paper = None
-                    self.view.redraw_all()
-                b = s.board()
-                if b is not None:
-                    squares, marks, arrows, flipped = b
-                    self.view.turn_over(flipped)
-                    self.view.coords = not getattr(s, "plain", False)
-                    self.view.set(squares, marks, arrows, hide={self.drag.sq} if self.drag and self.drag.started else None)
-                if paper is not None:
-                    self.view.repaint()
-                    self.anim = Unroll(self.view, paper, True)
-                else:
-                    self._send_board()
-                    self._drag_frame()
-                self.on_board = True
+        # (a picture in the board's place — the year's scroll — and the board again: each whole at once, S225.18)
+        pic = s.picture(self.view) if hasattr(s, "picture") else None
+        if pic is not None:
+            key, canvas = pic
+            if key != self.pic_key:
+                self.pic_key = key
+                t.picture(lay.row, lay.col, canvas.sixel(self.palette()))
+        else:
+            if self.pic_key is not None:
+                self.pic_key = None
+                self.view.redraw_all()
+            b = s.board()
+            if b is not None:
+                squares, marks, arrows, flipped = b
+                self.view.turn_over(flipped)
+                self.view.coords = not getattr(s, "plain", False)
+                self.view.set(squares, marks, arrows, hide={self.drag.sq} if self.drag and self.drag.started else None)
+            self._send_board()
+            self._drag_frame()
         self._draw_panel(s)
         t.flush()
 
@@ -371,91 +234,9 @@ class App:
         for i in range(len(msg), t.rows):
             t.text(i, 0, [])
 
-    # ── a man moving ─────────────────────────────────────────────────────────────────────────
-    def slide(self, parts, hide, done, ms=SLIDE_MS, took=None):
-        """parts: [(piece, from, to)] moved over the board as the screen shows it now, without what
-        is on the squares `hide`. done: called when they arrive (or at once, if a key comes).
-        took: the square of a capture, for its sparks."""
-        self.finish_anim()
-        if self.view is None or self.dropping:
-            done()
-            self.spark_at = took
-            return
-        b = self.screen.board()
-        if b is not None:
-            squares, marks, arrows, flipped = b
-            self.view.turn_over(flipped)
-            self.view.set(squares, marks, arrows, hide=hide)
-        self._send_board()
-        an = Slide(self.view, parts, ms, done, took)
-        an.ground = self.view.under()
-        self.anim = an
-        self.term.flush()
-
-    def burst(self, sq):
-        """Sparks from a square where something was just taken."""
-        if self.view is None:
-            return
-        i = self.art.index
-        self.finish_anim()
-        self._send_board()
-        self.anim = Burst(self.view, sq, (i["flame"], i["accent_hi"], i["gold"]))
-
-    def finish_anim(self):
-        an = self.anim
-        if an is not None:
-            self.anim = None
-            if self.view:
-                self.view.hide = set()
-                if isinstance(an, Burst):
-                    x, y, data = self.view.cut(self.palette(), an.x, an.y, self.view.S, self.view.S)
-                    self.term.picture(self.layout.row + y // self.term.ch, self.layout.col + x // self.term.cw, data)
-                    self.term.flush()
-                elif isinstance(an, Unroll):
-                    if an.closing:
-                        self.view.redraw_all()
-                    else:
-                        self.term.picture(self.layout.row, self.layout.col, an.paper.sixel(self.palette()))
-                        self.term.flush()
-                else:
-                    self.spark_at = an.took
-                    if an.placed:    # (where the last frame left a man, late or stopped by a key: those cells again, once he has landed)
-                        self.view.dirty += [(x, y, self.view.S, self.view.S) for x, y in an.placed]
-            an.done_cb()
-            self.touch()
-
-    def _anim_frame(self, now):
-        an = self.anim
-        if isinstance(an, Unroll):
-            f = an.frame(now, self.palette(), self.art.index["sh1"])
-            if f == "end":
-                self.finish_anim()
-            elif f is not None:
-                self.term.picture(self.layout.row + f[0] // self.term.ch, self.layout.col, f[1])
-                self.term.flush()
-            return
-        if isinstance(an, Burst):
-            f = an.frames(now, self.palette())
-            if f == "end":
-                self.finish_anim()
-            elif f is not None:
-                self.term.picture(self.layout.row + f[1] // self.term.ch, self.layout.col + f[0] // self.term.cw, f[2])
-                self.term.flush()
-            return
-        places, finished = an.positions(now)
-        if finished:
-            self.finish_anim()
-            return
-        if places != an.placed:
-            six = self._moving_frame(an, places)
-            for x, y, data in six:
-                self.term.picture(self.layout.row + y // self.term.ch, self.layout.col + x // self.term.cw, data)
-            an.placed = places
-            an.last = places
-            self.term.flush()
-
+    # ── a man held by the pointer ─────────────────────────────────────────────────────────────
     def _moving_frame(self, an, places):
-        """One picture: the box round all the men's old and new places (a castling's king and rook)."""
+        """One picture: the box round the man's old and new places."""
         v = self.view
         S = v.S
         xs = [p[0] for p in places] + [p[0] for p in an.last]
@@ -469,7 +250,6 @@ class App:
             v.art.put(part, piece, v.s, x - fx0, y - fy0)
         return [(fx0, fy0, part.sixel(self.palette()))]
 
-    # ── a man held by the pointer ─────────────────────────────────────────────────────────────
     def _drag_frame(self):
         """The ground as it stands and the man on it, again: the board changed under him, or the pointer moved."""
         d = self.drag
@@ -518,9 +298,7 @@ class App:
             return
         sq = self.view.at(cx, cy)
         if sq is not None and sq != d.sq:
-            self.dropping = True
             s.click(sq)
-            self.dropping = False
         self.touch()
 
     # ── events ───────────────────────────────────────────────────────────────────────────────
@@ -531,10 +309,8 @@ class App:
             self.quit = True
         elif kind == "mood":
             if ev[1] != self.mood:
-                self.finish_anim()
                 self.mood = ev[1]
                 self.pic_key = None
-                self.on_board = False
                 if self.view:
                     self.view.redraw_all()
                 self.touch()
@@ -547,7 +323,6 @@ class App:
             if kind == "key" and ev[1] in ("esc", "ctrl-c", "ctrl-d"):
                 self.quit = True
         elif kind == "key":
-            self.finish_anim()
             self._drag_stop()
             if ev[1] == "ctrl-c":
                 self.quit = True
@@ -555,7 +330,6 @@ class App:
             s.key(ev[1])
             self.touch()
         elif kind == "text":
-            self.finish_anim()
             self._drag_stop()
             s.text(ev[1])
             self.touch()
@@ -589,7 +363,6 @@ class App:
                 return
             self._drag_stop()          # (the button let go somewhere it could not be heard)
         if what == "down" and btn == 0:
-            self.finish_anim()
             self._drag_stop()
             sq = self.view.at(cx, cy)
             if sq is not None:
@@ -633,17 +406,10 @@ class App:
                         sel.register(engine_fd, selectors.EVENT_READ, "engine")
                 now = time.monotonic()
                 wait = 5.0
-                due = None
-                if self.anim is None and self.screen:
-                    due = self.screen.tick(now)
+                due = self.screen.tick(now) if self.screen else None
                 if self.dirty:
                     self.render()
-                if self.spark_at is not None and self.anim is None and not self.dirty:
-                    sq, self.spark_at = self.spark_at, None
-                    self.burst(sq)
-                if self.anim is not None:
-                    wait = 0.006
-                elif due is not None:
+                if due is not None:
                     wait = max(0.0, min(wait, due - now))
                 if not self.engine.idle():
                     wait = min(wait, 1.0)
@@ -668,8 +434,6 @@ class App:
                 if term.buf:
                     for ev in term.stale():
                         self.on_event(ev)
-                if self.anim is not None:
-                    self._anim_frame(now)
         finally:
             for s in reversed(self.stack):
                 try:

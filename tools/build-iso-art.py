@@ -39,7 +39,7 @@ UI = ImageFont.truetype(str(FONT), 14)
 
 # the icons the screens use (art/icons.txt); each two cells wide, one tall
 ICONS = ("kakejiku-small", "user", "lock", "drive", "globe", "keyboard", "monitor", "check", "cross", "download",
-         "power", "restart", "ethernet", "chevron", "hg-0", "hg-1", "hg-2", "hg-3", "hg-4")
+         "power", "restart", "ethernet", "chevron", "hg-0")
 # what the letters' font itself must carry beyond ASCII
 SIGNS = "·◆×"
 
