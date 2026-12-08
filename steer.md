@@ -2790,3 +2790,19 @@ Owner, Tue 8 Dec 10:53, on the pairing window (cp4c, F32, img/components/pairing
 2. **With one change: the pane that has the keys** gets the thin accent edge, exactly as a focused window does: the same colour per theme, the same width. The other pane stays edge2. So the rule matches the window frames: focused is the accent, unfocused is quiet.
 3. **Apply the same rule to every other multi-pane screen** that shows focus with a coloured frame (bluetui, wiremix, the torrents panes, lazygit and anything the separator sheet found). Add one test, and record the rule in docs/components.md.
 4. Show it the usual way: a before and after sheet in both themes, judged by a reviewer who did not build it.
+
+## S224
+Tue 8 Dec 17:50. Spend versus output. The week reads 15 %, and since the reset 21 nitpicks and about 14 rows have settled; 599 are open. At the pace line (about 12 points a day) and this rate, the nitpicks alone would take weeks. The fix is the way of working, not cutting the standard.
+
+1. **No model runs while nothing moves.** The overseer makes no model pass while every lane waits at the gate, or when nothing was committed since its last pass. Its heartbeat in those hours is written by script. The deep pass runs only after at least five new commits. (O170 found its idle passes spent 7 points last week.)
+2. **Reviews end in a set number of rounds.**
+   - One independent reviewer per sheet, with a written checklist taken from docs/components.md and the nitpick rows it covers.
+   - On a FAIL, the fixer fixes every finding in one go, then one re-review.
+   - A third FAIL goes to the "For your look" list with the sheet, not to a fourth round. (cp4 took five rounds.)
+3. **Close nitpicks in batches, by surface** (np1, np2, np3, n02, n03).
+   - Sonnet gathers the proof for a whole surface at once: shots in both themes from the kit, the matching sheets, and test names.
+   - Then one Opus judge reads the surface's batch, 30 to 60 rows, against its pictures in one pass, and writes closed (with the shot), fix (one row) or his look.
+   - Many rows are already settled by cp1 to cp4; close them by pointing at the sheet that proves them.
+   - The standard of S220 stands: a picture in both themes for every visual row.
+4. **Sonnet does everything mechanical:** shooting, sheets, re-runs, link checks, ledger and plan notes. Opus judges and fixes.
+5. **Each sitting's budget line gives its points spent and what it settled**, so the rate can be seen. Aim for nitpicks closing at 80 or more a day.
