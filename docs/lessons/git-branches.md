@@ -124,7 +124,7 @@ a: git branch -d idea
 ```
 
 ## next
-Next: asobi again, the play world a month on.
+Next: a remote, the code kept somewhere else.
 
 ## checked
 - Git manual (git switch), 2.56: https://git-scm.com/docs/git-switch

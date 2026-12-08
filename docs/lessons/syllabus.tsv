@@ -81,14 +81,14 @@
 44	-	big-o	how the work of a loop grows with its input: O(n), O(n * n)
 45	doors-and-security-1	files-reading	doors open and close; a file opens and is read
 46	keeping-it-healthy	files-writing	keeping the system healthy over time; a file written to keep data over time
-47	asobi-first-look	json-and-csv	first look at asobi; JSON and CSV, data other programs can read
-48	asobi-daily-use	paths-in-code	asobi every day; paths in code, from anywhere
+47	-	json-and-csv	Part 2 alone: JSON and CSV, data other programs can read
+48	-	paths-in-code	Part 2 alone: paths in code, from anywhere
 49	firefox-keys	cli-arguments	Firefox's keys; command-line arguments, a script's keys
 50	-	proj-shelf	the week's ideas in one small thing
 51	firefox-search-tabs	regex-basics	Firefox's search finds a page; a pattern (regex) finds text
 52	firefox-extensions-privacy	http-basics	Firefox's extensions and privacy; HTTP, how a browser and a server talk
 53	syncplay-and-mpv	errors-exceptions	syncplay and mpv, when a stream fails; errors in a program, by name
-54	books-and-notes	try-except	books and notes; try and except, catching what can fail
+54	books-and-notes	try-except	notes, one key away; try and except, catching what can fail
 55	repair-and-verify	small-project	repair and verify; a small project that keeps working
 56	inventory-menu	debugging-method	the inventory menu lists everything; a method for finding a bug
 57	-	proj-logscan	the week's ideas in one small thing
@@ -101,7 +101,7 @@
 64	-	proj-bughunt	the week's ideas in one small thing
 65	snapshots-in-practice	git-log-diff	snapshots in practice, rolling back; git log and diff, looking back
 66	firefox-reading-mode	git-branches	Firefox's Reader View; branches, trying without risk
-67	asobi-review	git-remote	asobi again; a remote, the code kept somewhere else
+67	-	git-remote	Part 2 alone: a remote, the code kept somewhere else
 68	system-review	nvim-never-stuck	the whole system once more; Neovim, never stuck
 69	-	nvim-his-config	Part 2 alone: Neovim as he set it up
 70	-	nvim-moves	Part 2 alone: moving in Neovim

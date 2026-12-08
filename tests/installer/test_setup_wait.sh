@@ -46,7 +46,7 @@ eq "$(state phase)" "done"
 lacks "$(state pending-rpmfusion)" vulkan; lacks "$(state pending-rpmfusion)" i686; has "$(state pending-rpmfusion)" mesa-va-drivers-freeworld
 pkg_has mesa-vulkan-drivers.i686 && _no "a 32-bit Vulkan driver on the desktop's side" || _ok
 pkg_has steam && _no "Steam installed on the desktop's side" || _ok
-for p in flatpak gamescope ntsync-autoload steam-devices; do pkg_has "$p" || _no "$p (the play world's) not installed"; done; _ok
+for p in flatpak ntsync-autoload steam-devices; do pkg_has "$p" || _no "$p (Steam's) not installed"; done; _ok
 has "$OUT" "!  libheif-freeworld 1.23.5 waits for Fedora's libheif 1.23.5"; has "$OUT" "!  mesa-va-drivers-freeworld 26.2.4 waits for Fedora's mesa-filesystem 26.2.4"
 has "$OUT" "!  the COPR ilyaz/LACT has no build for Fedora 45 yet — lact left out"
 lacks "$OUT" "✘  forbidden packages present"; lacks "$OUT" "✘ installed outside the manifest"; lacks "$OUT" "✘ missing packages"

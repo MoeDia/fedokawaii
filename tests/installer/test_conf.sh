@@ -31,7 +31,7 @@ case_ "a setting an earlier version had (SPOTIFY: Spotify's app, built here; its
 variant -e 's/^GPU=.*/&\nSPOTIFY="yes"                     # yes | no — Spotify'"'"'s own app/'
 grep -q '^SPOTIFY="yes"' "$TMP/c.conf" && _ok || _no "the variant has no SPOTIFY line"
 eq "$(problems)" ""; eq "$(value GPU)" auto
-case_ "…STEAM too (gaming moved into the play world; the toolkit's file keeps the line until update's merge takes it out): read past, no problem"
+case_ "…STEAM too (Steam is always there now, a Flathub app; the toolkit's file keeps the line until update's merge takes it out): read past, no problem"
 variant -e 's/^GPU=.*/&\nSTEAM="yes"                       # yes | no — Steam, gamescope, MangoHud, GE-Proton, game mode/'
 grep -q '^STEAM="yes"' "$TMP/c.conf" && _ok || _no "the variant has no STEAM line"
 eq "$(problems)" ""; eq "$(value GPU)" auto

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/content/test_browser.sh — kawa-browser, the launcher in ~/.local/bin that Super+B, links
 # and a shell all go through: Firefox started on Wayland, every argument passed on as it is, its exit
-# status back; --help, --is-open and --warm answered without starting it; Firefox missing says so.
+# status back; --help and --is-open answered without starting it; Firefox missing says so.
 # Firefox is a stand-in at /usr/bin/firefox under a made-up root (the launcher is run as a copy looking there).
 . "$(dirname "$0")/lib.sh"
 
@@ -46,9 +46,8 @@ https://a.b/?q=x y
 case_ "Firefox's own exit status comes back"
 setup; install_ff 7; B x; eq "$?" 7
 
-case_ "--is-open and --warm: answered without starting Firefox; --warm is 0"
+case_ "--is-open: answered without starting Firefox"
 setup; install_ff
-B --warm; eq "$?" 0
 B --is-open; r=$?; [[ $r == 0 || $r == 1 ]] && _ok || _no "status $r"
 [[ ! -e $ARGS ]] && _ok || _no "Firefox started"
 

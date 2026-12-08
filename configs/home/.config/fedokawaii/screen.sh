@@ -1,5 +1,5 @@
 # ~/.config/fedokawaii/screen.sh — the grammar of every text screen (fzf in a foot window: the
-# system menu, the change menu, the keybinding sheet, the clipboard, books, the share picker,
+# system menu, the change menu, the keybinding sheet, the clipboard, the share picker,
 # Syncplay's form, the job windows, `fedokawaii status`). docs/design-system.md §7: the
 # panels' parts in characters.
 # shellcheck shell=bash disable=SC2034

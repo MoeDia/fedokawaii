@@ -134,7 +134,7 @@ usr_farm() {
   mkdir -p "$b" "$s"
   (cd /usr/bin && find . -mindepth 1 -maxdepth 1 -printf "$W/.usr/bin/%f\\0") | xargs -0 ln -s -t "$b"
   (cd /usr/share && find . -mindepth 1 -maxdepth 1 ! -name icons ! -name vulkan ! -name applications ! -name locale ! -name plymouth -printf "$W/.usr/share/%f\\0") | xargs -0 ln -s -t "$s"
-  for n in vi vim view vimdiff nano emacs flatpak snap nvim agreety greetd gnome-shell steam gamescope firefox; do rm -f "$b/$n"; done
+  for n in vi vim view vimdiff nano emacs flatpak snap nvim agreety greetd gnome-shell steam firefox desktop-file-validate; do rm -f "$b/$n"; done   # (desktop-file-validate: the report's optional program missing)
   mkdir -p "$s/icons" "$s/applications" "$s/vulkan/icd.d" "$s/locale"
   for n in /usr/share/locale/*; do [[ $n == */fk ]] || ln -s "$W/.usr$n" "$s/locale/${n##*/}"; done   # (fk: the lock screen's, setup's own)
   mkdir -p "$s/plymouth/themes"   # (sumi: the boot splash, theme.sh's own — a machine that ran it has one)
@@ -204,7 +204,6 @@ world() {   # world fresh|built [--themed]
   # (this machine's own setup files out of it: the fake one starts as Fedora left it — setup writes
   # them; a drivers line already there made repair skip the boot images it must make again)
   rm -f "$W/etc/dracut.conf.d/fedokawaii.conf" "$W/etc/systemd/system/fedokawaii-split.service" \
-        "$W/etc/systemd/system/jellyfin.service.d/60-fedokawaii.conf" \
         "$W/etc/systemd/system/system-update.target.wants/fedokawaii-split.service"
   # (and its file systems as Fedora Server's installer writes them on Btrfs — the PC's first
   # snapshot: no noatime yet, none of the split's subvolumes; setup and the split add those)
@@ -214,8 +213,7 @@ world() {   # world fresh|built [--themed]
   usr_farm
   fake_pylibs
   # the desktop user, an administrator; Fedora's os-release; GRUB's defaults
-  sed -i '/^fkuser:/d; /^greetd:/d; /^asobi:/d; /^asobi-drop:/d' "$W/etc/passwd" "$W/etc/group"   # (this PC's own play world's user and group: not the fake one's)
-  sed -i '/^asobi:/d' "$W/etc/shadow" 2>/dev/null; true
+  sed -i '/^fkuser:/d; /^greetd:/d' "$W/etc/passwd" "$W/etc/group"; true
   echo "fkuser:x:$FK_UID:$FK_UID:Fk User:/home/fkuser:/bin/bash" >>"$W/etc/passwd"
   echo "fkuser:x:$FK_UID:" >>"$W/etc/group"
   if grep -q '^wheel:' "$W/etc/group"; then sed -i -E 's/^(wheel:[^:]*:[^:]*:)(.*)$/\1\2,fkuser/; s/^(wheel:[^:]*:[^:]*:),/\1/' "$W/etc/group"
@@ -296,7 +294,7 @@ world() {   # world fresh|built [--themed]
   printf '%s\n' "global-enabled pipewire.socket" "global-enabled pipewire-pulse.socket" "global-enabled wireplumber.service" \
     "global-enabled grub-boot-success.timer" \
     "enabled sshd.service" "active sshd.service" "enabled firewalld.service" "active firewalld.service" \
-    "enabled jellyfin.service" "active jellyfin.service" "active user@$FK_UID.service" "enabled fstrim.timer" "static dnf5-makecache.timer" >"$FKH/units"
+    "active user@$FK_UID.service" "enabled fstrim.timer" "static dnf5-makecache.timer" >"$FKH/units"
   # (dnf5-makecache: Fedora's, static, on by its package's own link; the socket: the theme's, a user unit)
   printf '%s\n' dnf5-makecache.timer kawa-torrents.socket >"$FKH/unitfiles"
   fake_cmd "$W/usrbin/nano"; fake_cmd "$W/usrbin/vi"     # (nano, vim-minimal: in a Minimal Install)
@@ -422,14 +420,6 @@ releases() {
   echo lib >"$r/ls/lib/libapp.so"; echo png >"$r/ls/data/flutter_assets/assets/img/logo-512.png"
   name=$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_ASSET"); tar -czf "$FKH/dl/$name" -C "$r/ls" .
   tar -czf "$FKH/dl/satty-x86_64-unknown-linux-gnu.tar.gz" -C "$r/satty" .
-  # umu's zipapp tar (umu/umu-run) and the newest GE-Proton (a folder with `proton`, its .sha512sum beside)
-  # (umu-run, like the real one, puts its runtime beside it on its first launch: lib/upstream.sh install_umu_runtime)
-  mkdir -p "$r/umu/umu"; printf '#!/bin/sh\necho "umu-run 1.4.4"\nmkdir -p "${0%%/*}/steamrt4/steamrt4_platform_0"\n' >"$r/umu/umu/umu-run"; chmod 755 "$r/umu/umu/umu-run"
-  name=$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET"); tar -cf "$FKH/dl/$name" -C "$r/umu" umu
-  for old in GE-Proton10-99 GE-Proton11-1; do
-    mkdir -p "$r/ge/$old"; tool proton "$old" "$r/ge/$old/proton"
-    tar -czf "$FKH/dl/$old-x86_64.tar.gz" -C "$r/ge" "$old"; (cd "$FKH/dl" && sha512sum "$old-x86_64.tar.gz" >"$old-x86_64.sha512sum")
-  done
   (cd "$r/yazi" && python3 -m zipfile -c "$FKH/dl/yazi-x86_64-unknown-linux-musl.zip" yazi-x86_64-unknown-linux-musl)
   tar -czf "$FKH/dl/$lgfile" -C "$r/lg" LICENSE README.md lazygit
   tar -cJf "$FKH/dl/JetBrainsMono.tar.xz" -C "$r/jb" .   # (as the Nerd Fonts release: the faces at its top)
@@ -445,37 +435,12 @@ releases() {
     sed -i "s/$old/$sum/" "$f"
     old=$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$LOCALSEND_ASSET")" | cut -d' ' -f1)
     sed -i "s/$old/$sum/" "$f"
-    old=$(. "$REPO/lib/upstream.sh"; echo "$UMU_SHA256"); sum=$(sha256sum "$FKH/dl/$(. "$REPO/lib/upstream.sh"; echo "$UMU_ASSET")" | cut -d' ' -f1)
-    sed -i "s/$old/$sum/" "$f"
   done
   pin_faces
   chmod -R a+rwX "$FKH"
 }
 
 # ── a finished install (setup done; with --themed, the theme applied too) ──────────
-# asobi_world — the play world as setup leaves it (lib/asobi.sh): its user (no wheel, locked, no shell),
-# its home and its first snapshot as subvolumes, the drop folder shared with fkuser, Steam and
-# Bottles in its Flatpak, and the files of its unit, its PAM service, its polkit rule and its keyboard
-asobi_world() {
-  local au=3500
-  sed -i '/^asobi:/d; /^asobi-drop:/d' "$W/etc/passwd" "$W/etc/group"
-  touch "$W/etc/shadow"; sed -i '/^asobi:/d' "$W/etc/shadow"
-  echo "asobi:x:$au:$au:ASOBI the play world:/home/asobi:/usr/sbin/nologin" >>"$W/etc/passwd"
-  echo "asobi:x:$au:" >>"$W/etc/group"; echo "asobi-drop:x:$((au + 1)):asobi,fkuser" >>"$W/etc/group"
-  echo "asobi:!:20000:0:99999:7:::" >>"$W/etc/shadow"
-  mkdir -p "$W/home/asobi" "$W/home/.asobi/snapshots/clean" "$W/home/.asobi/drop"
-  fkh_add subvolumes /home/asobi /home/.asobi/snapshots/clean
-  fk bash -c "chown $au:$au /home/asobi; chmod 700 /home/asobi /home/.asobi/snapshots; chown 0:$((au + 1)) /home/.asobi/drop; chmod 2770 /home/.asobi/drop"
-  fkh flatpak-apps com.valvesoftware.Steam com.usebottles.bottles
-  mkdir -p "$W/etc/pam.d" "$W/etc/polkit-1/rules.d" "$W/etc/xkb/symbols" "$W/etc/systemd/system"
-  cp "$REPO/configs/setup/asobi/kawa-asobi.pam" "$W/etc/pam.d/kawa-asobi"; cp "$REPO/configs/setup/asobi/xkb-symbols" "$W/etc/xkb/symbols/kawa-asobi"
-  cp "$REPO/configs/setup/asobi/kawa-asobi.service" "$W/etc/systemd/system/kawa-asobi.service"
-  mkdir -p "$W/usr/local/sbin" "$W/usr/local/bin"   # (the programs its unit starts, as asobi_system puts them: verify's systemd-analyze looks for them)
-  install -m 0755 "$REPO/configs/setup/asobi/kawa-asobi-root" "$W/usr/local/sbin/kawa-asobi-root"
-  install -m 0755 "$REPO/configs/setup/asobi/kawa-asobi-session" "$W/usr/local/bin/kawa-asobi-session"
-  mkdir -p "$W/etc/systemd/system/user@$au.service.d"; printf '[Service]\nProtectHome=tmpfs\n' >"$W/etc/systemd/system/user@$au.service.d/50-kawa-asobi.conf"   # (its walls: its manager's alone)
-  sed 's/DESK_USER/fkuser/g' "$REPO/configs/setup/asobi/kawa-asobi.rules" >"$W/etc/polkit-1/rules.d/60-kawa-asobi.rules"
-}
 built() {
   local themed=$1 S=$W/var/lib/fedokawaii U=$W/home/fkuser p
   echo "done" >"$S/phase"; echo fkuser >"$S/user"; echo amd >"$S/gpu"
@@ -563,10 +528,6 @@ built() {
   : >"$W/usr/local/lib/systemd/user/xdg-desktop-portal-termfilechooser.service"
   : >"$W/usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.termfilechooser.service"
   : >"$W/usr/local/share/xdg-desktop-portal/portals/termfilechooser.portal"
-  # the media server's walls, as s_jellyfin leaves them (only the media folder of the home)
-  mkdir -p "$W/etc/systemd/system/jellyfin.service.d"
-  printf '%s\n' "# installed by setup.sh — Jellyfin sees only the media folder of the home" "[Service]" "ProtectHome=tmpfs" \
-    "BindReadOnlyPaths=-/home/fkuser/media" >"$W/etc/systemd/system/jellyfin.service.d/60-fedokawaii.conf"
   # the notices' mako, as build_mako leaves it: the binary (its options' names in it), the
   # unit's drop-in, the record of what it was built from (the pins and the patch)
   mkdir -p "$W/usr/local/bin" "$W/usr/local/lib/systemd/user/mako.service.d"
@@ -589,7 +550,7 @@ built() {
   printf '#!/bin/sh\necho "btop version: 1.4.7+6e39144"\n' >"$W/home/fkuser/.local/bin/btop"; chmod 755 "$W/home/fkuser/.local/bin/btop"
   { printf '%s\n' "$(conf_val BTOP_TAG)" "$(conf_val BTOP_COMMIT)"; cat "$REPO/src/btop/btop.patch"; } | sha256sum | cut -d' ' -f1 >"$W/home/fkuser/.local/share/fedokawaii/upstream/btop.built"
   : >"$W/var/lib/systemd/linger/fkuser"; : >"$W/dev/ntsync"
-  asobi_world
+  fkh flatpak-apps com.valvesoftware.Steam   # (Steam, as s_steam leaves it: Flathub's, per user)
   # every manifest package installed and marked as yours; the services setup enabled
   ( STATE_DIR=/nonexistent; . "$REPO/lib/manifest.sh"; manifest_all amd ) | sort -u >"$TMP/manifest"
   cp "$TMP/manifest" "$S/manifest"

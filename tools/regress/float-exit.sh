@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/regress/float-exit.sh — never again (lane-review, 4 Nov: a floating terminal rolled up as an empty page: on Esc fzf wiped
-# its screen, foot drew it, the window closed, and dwl rolled up the blank): each window that ends with its program — Super+R,
+# its screen, foot drew it, the window closed, and dwl rolled up the blank): each window that ends with its program —
 # Super+W, the git screen, the file dialog (yazi) — opened in a headless dwl (tools/kit.sh, the real GPU, both themes), closed
 # by Esc and by its other way out, recorded, and every frame from the key to the end looked at: while the shrinking window still
 # shows its first text row, that row is there, its ink the open page's. A recording's frames, for looking only (wf-recorder; timing is
@@ -15,18 +15,13 @@ out=$(mktemp -d /dev/shm/regress-float.XXXXXX)
 sed "s|@REPO@|$repo|" >"$out/play.sh" <<'PLAY'
 REPO=@REPO@
 export PATH="$KIT_OUT/stub:$PATH"
-mkdir -p "$KIT_OUT/stub" "$HOME/books" "$HOME/dojo/demo"
-printf '#!/bin/sh\nexit 0\n' >"$KIT_OUT/stub/zathura"; chmod +x "$KIT_OUT/stub/zathura"
+mkdir -p "$KIT_OUT/stub" "$HOME/dojo/demo"
 rm -rf "$HOME/.config/yazi"; cp -a "$REPO/configs/home/.config/yazi" "$HOME/.config/yazi"
 cp "$REPO/configs/home/.config/fedokawaii/screen.sh" "$HOME/.config/fedokawaii/screen.sh"
-for b in One Two Three; do magick -size 595x842 xc:white "$HOME/books/$b.pdf"; done
 git -C "$HOME/dojo/demo" init -q 2>/dev/null
 panel; nap 0.5
 rec() { wf-recorder -y -c ffv1 -f "$KIT_OUT/$1.mkv" >/dev/null 2>&1 & R=$!; nap 0.8; }
 end() { nap 1.1; kill -INT "$R"; wait "$R" 2>/dev/null; nap 0.3; }
-# the books: Esc · Enter (a book opened: the stand-in, the window ends)
-chord logo r; nap 3; rec books-esc; key Escape; end
-chord logo r; nap 3; rec books-enter; key Return; end
 # the wallpapers: Esc · Enter on the one shown: nothing set, the window ends
 chord logo w; nap 3; rec wall-esc; key Escape; end
 chord logo w; nap 3; rec wall-enter; key Return; end
@@ -40,7 +35,7 @@ no() { echo "float-exit ($th): $*" >&2; fail=1; }
 for th in dark light; do
   bash "$here/../kit.sh" --theme "$th" --time 180 "$@" --out "$out/$th" --play "$out/play.sh" play >"$out/kit-$th.log" 2>&1 \
     || { echo "float-exit: the kit failed: $(tail -n 2 "$out/kit-$th.log")" >&2; exit 2; }
-  for s in books-esc books-enter wall-esc wall-enter git-esc dialog-esc; do
+  for s in wall-esc wall-enter git-esc dialog-esc; do
     v=$out/$th/$s.mkv
     [[ -s $v ]] || { no "$s: nothing recorded"; continue; }
     d=$out/$th/$s; mkdir -p "$d"
@@ -98,4 +93,4 @@ EOF
   done
 done
 ((fail)) && exit 1
-echo "float-exit: held — books, wallpapers, the git screen, the file dialog: each rolls up with its words, both themes"
+echo "float-exit: held — wallpapers, the git screen, the file dialog: each rolls up with its words, both themes"

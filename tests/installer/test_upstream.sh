@@ -364,22 +364,3 @@ eq "$(cat "$W$H/.local/share/fedokawaii/upstream/localsend")" v1.17.0
 
 done_
 
-# ── umu and GE-Proton (the asobi games; fetched by the update path only) ──────
-case_ "install_umu: the pinned zipapp fetched, checked, umu-run put in by you; a second run in place"
-reset_calls; up 'install_umu'; eq "$RC" 0
-has "$OUT" "✔ umu 1.4.4 → ~/.local/share/umu (umu-run)"
-eq "$(fk stat -c '%U %a' "$H/.local/share/umu/umu-run")" "fkuser 755"
-eq "$(cat "$W$H/.local/share/fedokawaii/upstream/umu")" 1.4.4
-reset_calls; up 'install_umu'; eq "$RC" 0; has "$OUT" "umu 1.4.4 — in place"; not_called curl
-case_ "install_ge_proton: the newest tag, its SHA-512 checked, added beside the others; an older one is never touched"
-mkdir -p "$W$H/.local/share/Steam/compatibilitytools.d/GE-Proton9-1"; chmod -R a+rwX "$W$H/.local/share/Steam"
-echo GE-Proton10-99 >"$FKH/ge-tag"
-up 'install_ge_proton'; eq "$RC" 0; has "$OUT" "✔ GE-Proton10-99 → ~/.local/share/Steam/compatibilitytools.d"
-[[ -x $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton10-99/proton && -d $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton9-1 ]] && _ok || _no "GE-Proton10-99 missing, or the older one gone"
-eq "$(fk stat -c %U "$H/.local/share/Steam/compatibilitytools.d/GE-Proton10-99/proton")" fkuser
-reset_calls; up 'install_ge_proton'; eq "$RC" 0; has "$OUT" "GE-Proton10-99 — in place"; not_called 'curl.*x86_64.tar.gz'
-echo GE-Proton11-1 >"$FKH/ge-tag"; up 'install_ge_proton'; eq "$RC" 0
-[[ -x $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton11-1/proton && -x $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton10-99/proton ]] && _ok || _no "the new one not added beside the old"
-case_ "a GE-Proton whose SHA-512 differs: refused, nothing added"
-echo GE-Proton12-1 >"$FKH/ge-tag"; cp "$FKH/dl/GE-Proton10-99-x86_64.tar.gz" "$FKH/dl/GE-Proton12-1-x86_64.tar.gz"; echo "$(printf 'x%.0s' {1..128})  GE-Proton12-1-x86_64.tar.gz" >"$FKH/dl/GE-Proton12-1-x86_64.sha512sum"
-up 'install_ge_proton'; eq "$RC" 1; has "$OUT" "its SHA-512 is not the release's"; [[ ! -e $W$H/.local/share/Steam/compatibilitytools.d/GE-Proton12-1 ]] && _ok || _no "a refused GE-Proton installed"

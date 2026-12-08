@@ -91,10 +91,10 @@ parts() { fz_rows | awk -F'\t' '$1 == "part" && !seen[$3]++ { printf "%s ", $3 }
 ALL="launch screenshots windows workspaces sound, music, monitor terminal drives session "
 case_ "no window focused (no files yet): the desktop's sheet first, then every program's, by its file's name"
 keys_setup; answer esc; rc 0 kawa-help
-eq "$(parts)" "${ALL}asobi bluetui books btop chess clipboard gdu lazygit lessons lesson mpv notes nvim system torrents typing visidata wallpaper wiremix yazi zathura "
+eq "$(parts)" "${ALL}bluetui btop chess clipboard gdu lazygit lessons lesson mpv notes nvim system torrents typing visidata wallpaper wiremix yazi zathura "
 case_ "yazi in a terminal (it titles itself \"Yazi: …\"): its keys first, then the desktop's, then the rest"
 keys_setup; focus footclient "Yazi: ~/downloads"; answer esc; kawa-help
-eq "$(parts)" "yazi ${ALL}asobi bluetui books btop chess clipboard gdu lazygit lessons lesson mpv notes nvim system torrents typing visidata wallpaper wiremix zathura "
+eq "$(parts)" "yazi ${ALL}bluetui btop chess clipboard gdu lazygit lessons lesson mpv notes nvim system torrents typing visidata wallpaper wiremix zathura "
 eq "$(fz_rows | head -n2 | tail -n1)" "$(printf 'info\t\tj / k\tnext / previous file (arrow keys too)')" "its first row under its first part"
 case_ "a program the shell named in the title (nvim, lazygit, vd): its keys first; a folder as the title, or a program with no sheet: the desktop's first"
 for t in nvim:nvim lazygit:lazygit vd:visidata; do
@@ -109,8 +109,8 @@ for t in warm-notes:notes warm-clip:clipboard warm-system:system kawa-git:lazygi
   keys_setup; focus "${t%%:*}" "a title"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "${t#*:}" "app id ${t%%:*}"
 done
-case_ "a popup of ours by its title (the wallpaper picker, the books), the file dialog by its locked titles (open file, save file …: yazi's), a job window (backup) the desktop's: their keys first"
-for t in "float|wallpaper|wallpaper" "float|books|books" "kawa-dialog|open file|yazi" "kawa-dialog|save file|yazi" "kawa-dialog|open folders|yazi" "kawa-dialog|backup|launch" "float|tui|launch"; do
+case_ "a popup of ours by its title (the wallpaper picker), the file dialog by its locked titles (open file, save file …: yazi's), a job window (backup) the desktop's: their keys first"
+for t in "float|wallpaper|wallpaper" "kawa-dialog|open file|yazi" "kawa-dialog|save file|yazi" "kawa-dialog|open folders|yazi" "kawa-dialog|backup|launch" "float|tui|launch"; do
   IFS='|' read -r a ti want <<<"$t"
   keys_setup; focus "$a" "$ti"; answer esc; kawa-help
   eq "$(parts | cut -d' ' -f1)" "$want" "$a titled $ti"
@@ -130,7 +130,7 @@ eq "$(fz_rows | grep -c -e 'source:' -e '^info		# ')" 0 "a sheet's notes shown"
 eq "$(fz_rows | awk -F'\t' '$1 == "part" { print $3 "=" $2 }' | sort -u | grep -E '^(yazi|nvim|lazygit|btop|wiremix|bluetui|visidata|gdu|zathura|mpv)=' | tr '\n' ' ')" \
   "bluetui=$ICON_BLUETOOTH btop=$ICON_CPU gdu=$ICON_USAGE lazygit=$ICON_BRANCH mpv=$ICON_MONITOR nvim=$ICON_CODE visidata=$ICON_SHEET wiremix=$ICON_SLIDERS yazi=$ICON_FOLDER zathura=$ICON_PAGES "
 eq "$(fz_rows | awk -F'\t' '$1 == "part" { print $3 "=" $2 }' | sort -u | grep -E '^(notes|clipboard|wallpaper|books|system|lessons|lesson)=' | tr '\n' ' ')" \
-  "books=$ICON_BOOK clipboard=$ICON_CLIPBOARD lesson=$ICON_MORTARBOARD lessons=$ICON_MORTARBOARD notes=$ICON_NOTE system=$ICON_SEC_SYSTEM wallpaper=$ICON_PICTURE " "our own screens"
+  "clipboard=$ICON_CLIPBOARD lesson=$ICON_MORTARBOARD lessons=$ICON_MORTARBOARD notes=$ICON_NOTE system=$ICON_SEC_SYSTEM wallpaper=$ICON_PICTURE " "our own screens"
 eq "$(fz_rows | awk -F'\t' '$1 == "part" && $2 == "'"$ICON_KEYCAP"'"' | wc -l)" 0 "a program's part under the keycap (a part of your own)"
 case_ "each program's sheet in the sheet's own columns: notes on top (#: the version, its command, its sources), the rules ending in column 67, each description at 24"
 for k in "$SHEETS"/*.txt; do

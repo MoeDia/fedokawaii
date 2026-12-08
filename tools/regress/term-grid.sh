@@ -19,7 +19,7 @@ out=$(mktemp -d /dev/shm/regress-grid.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 [[ ${KEEP:-} == 1 ]] && echo "term-grid: shots in $out" >&2
 sizes=${SIZES:-20x5 24x7 33x9 41x17 47x11 58x24 69x17 72x25 76x51 80x24 83x25 88x51 101x31 116x25 116x51 144x40 159x51 235x51}
-programs=${PROGRAMS:-prompt git clip books wallpaper system yazi lazygit btop nvim wiremix}
+programs=${PROGRAMS:-prompt git clip wallpaper system yazi lazygit btop nvim wiremix}
 themes=${THEMES:-dark light}
 
 cat >"$out/play.sh" <<PLAY_END
@@ -41,7 +41,6 @@ cmd() {
     prompt)    set -- bash -i ;;
     git)       set -- kawa-git ;;
     clip)      set -- kawa-clip --tui ;;
-    books)     set -- kawa-books --tui ;;
     wallpaper) set -- kawa-wallpaper --tui "$HOME/pick" ;;
     system)    set -- kawa-system ;;
     yazi)      set -- yazi "$HOME" ;;

@@ -524,11 +524,6 @@ check "your home's folders are in place, and no other made for nothing (xdg-user
     esac; shift; done' _ "$TARGET_HOME" "${HOME_XDG[@]}" "${HOME_XDG_NONE[@]/:/:none:}"
 check "nothing of an older version in your home, no program's folder in its old place" U bash "$REPO_DIR/bin/kawa-tidy" --check leftovers
 check "secrets.sh private (yours, chmod 600)"          bash -c '[[ ! -e $1 ]] || [[ $(stat -c "%a %U" "$1") == "600 $2" ]]' _ "$TARGET_HOME/.config/fedokawaii/secrets.sh" "$TARGET_USER"
-# Jellyfin: the service runs, 8096 is open on the LAN zone only (setup.sh s_jellyfin, net-allow.list)
-check "Jellyfin runs (media server, LAN only)"         systemctl is-active --quiet jellyfin.service
-check "Jellyfin's port 8096 is not open on the public zone" bash -c '! firewall-cmd --zone=public --query-port=8096/tcp --quiet'
-# (its walls come with the login, s_finalize's s_jellyfin: none yet at the build's gate)
-((PRE)) || check "Jellyfin sees only ~/media of your home" bash -c '[[ $(systemctl show -P ProtectHome jellyfin.service) == tmpfs ]] && systemctl show -P BindReadOnlyPaths jellyfin.service | grep -qF -- "$1/media"' _ "$TARGET_HOME"
 # torrents: one key, in secrets.sh only; Prowlarr takes it, kawa-torrents reads it there
 # shellcheck disable=SC2016  # expanded by the user's bash, after sourcing the file
 pkey=$(U bash -c '. "$1" >/dev/null 2>&1; printf %s "${PROWLARR_API_KEY:-}"' _ "$TARGET_HOME/.config/fedokawaii/secrets.sh" 2>/dev/null) || pkey=""
@@ -721,18 +716,7 @@ check "Python: uv's CPython"                           U uv python find --manage
 check "Rust: cargo, rust-analyzer, clippy, rustfmt (rustup)" U bash -c 'for b in cargo rust-analyzer cargo-clippy rustfmt; do test -x ~/.local/share/cargo/bin/$b || exit 1; done'
 check "neovim's servers and formatters (Mason: Python, Rust's debugger, Lua, TOML)" U bash -c 'for b in basedpyright ruff debugpy codelldb lua-language-server taplo; do test -x ~/.local/share/nvim/mason/bin/$b || exit 1; done'
 check "restic runs (backups to another disk: kawa-backup)" U restic version
-# ── the play world (lib/asobi.sh): a user that can touch nothing of yours, its walls, its programs
-section "the play world"
-check "asobi: no wheel, no password, no shell"          bash -c '[[ " $(id -nG asobi) " != *" wheel "* && $(passwd -S asobi | cut -d" " -f2) == L && $(getent passwd asobi | cut -d: -f7) == */nologin ]]'
-check "asobi cannot read your home, nor sudo"           bash -c '! runuser -u asobi -- test -r "$1" && ! runuser -u asobi -- sudo -n true 2>/dev/null' _ "$TARGET_HOME"
-check "its home a Btrfs subvolume of its own, its alone" bash -c 'btrfs subvolume show /home/asobi >/dev/null && [[ $(stat -c %a:%U /home/asobi) == 700:asobi ]]'
-check "its snapshots (clean, as installed, among them)" bash -c 'btrfs subvolume show /home/.asobi/snapshots/clean >/dev/null && [[ $(stat -c %a /home/.asobi/snapshots) == 700 ]]'
-check "the drop folder, shared by the two of you"       bash -c '[[ $(stat -c %a:%G /home/.asobi/drop) == 2770:asobi-drop ]]'
-check "Steam and Bottles, per user, in its home"        bash -c 'a=$(cd / && runuser -u asobi -- env HOME=/home/asobi flatpak --user list --app --columns=application); [[ $a == *com.valvesoftware.Steam* && $a == *com.usebottles.bottles* ]]'
-check "its session unit, its PAM file, its polkit rule" bash -c 'systemd-analyze verify kawa-asobi.service >/dev/null 2>&1; test -s /etc/systemd/system/kawa-asobi.service && test -s /etc/pam.d/kawa-asobi && test -s /etc/polkit-1/rules.d/60-kawa-asobi.rules'
-check "Super+G out of the world (its keyboard)"         test -s /etc/xkb/symbols/kawa-asobi
-# (its walls on its own manager alone: on every user@ they kept yours from starting, 4 Nov 2026)
-check "its walls on its own manager, none on yours"     bash -c 'u=$(id -u asobi) && [[ -s /etc/systemd/system/user@$u.service.d/50-kawa-asobi.conf && ! -e /etc/systemd/system/user@.service.d/50-kawa-asobi.conf && $(systemctl show -P ProtectHome "user@$(id -u "$1").service") == no ]]' _ "$TARGET_USER"
+check "Steam, Flathub's, per user"                  U bash -c 'flatpak --user list --app --columns=application | grep -qx com.valvesoftware.Steam'
 check "your own manager is running"                     bash -c 'systemctl is-active --quiet "user@$(id -u "$1").service"' _ "$TARGET_USER"
 
 # ── snapshots ────────────────────────────────────────────────────────────────

@@ -2,7 +2,7 @@
 # kawa-wallpaper             choose a wallpaper for the current theme (Super+W): a small
 #                            window lists them and shows the one under the cursor, as the
 #                            screen will; Enter sets it — drawn off screen, then in place of
-#                            the old one, washed away in ink (kawa-wash)
+#                            the old one, at once (kawa-wash)
 #                            — Esc leaves everything as it was
 # kawa-wallpaper --restore   show the current theme's choice again (login, theme switch)
 # kawa-wallpaper --set C     show choice C and remember it (what the picker runs)
@@ -49,7 +49,7 @@
 set -u
 T0=${EPOCHREALTIME/[.,]/}
 # ImageMagick reads format names and options case-blind by the locale: in Turkish, "tile:"
-# and -resize lose their "i" (kawa-sixel, kawa-clip and kawa-books do the same)
+# and -resize lose their "i" (kawa-sixel and kawa-clip do the same)
 magick() { LC_ALL=C command magick "$@"; }
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
 WIN_COLS=88 W=84            # the picker's window (kawa-term --float 88x37) and its rows' width: below
@@ -739,8 +739,8 @@ case ${1:-menu} in
     c=${2:-default}
     # a picture named from the folder you are in is remembered in full: found from anywhere
     case $c in default|pack:*|/*) ;; *) [[ -e $c ]] && c=$PWD/$c ;; esac
-    # (the change under the one transition, a theme switch's too: kawa-wash — the old picture
-    # washed away in ink, every click going through meanwhile)
+    # (the change under a cover, a theme switch's too: kawa-wash — the old picture held, then the
+    # new one at once, every click going through meanwhile)
     [[ -n ${WAYLAND_DISPLAY:-} ]] && kawa-wash cover 8>&-
     apply "$c"; r=$?
     [[ -n ${WAYLAND_DISPLAY:-} ]] && kawa-wash go 8>&-

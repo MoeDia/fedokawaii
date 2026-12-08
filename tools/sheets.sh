@@ -88,7 +88,6 @@ ROWS=(
   "apps:yazi|chord logo e|chord logo q|2.5"
   "apps:btop|setsid -f kawa-term --float --once btop btop 140x41 -- btop|chord logo q|3"
   "apps:nvim|chord logo Return; nap 1.5; text \"nvim $repo/README.md\"; key Return|key Escape; text ':q!'; key Return; nap 0.5; chord logo q|2.5"
-  "apps:asobi|setsid -f kawa-asobi --window|chord logo q|2.5"
   "apps:browser|chord logo b|chord logo q|8"
   "apps:browser-page|chord logo b; nap 8; wtype -M ctrl -k l -m ctrl; nap 0.5; text 'about:about'; key Return|chord logo q|4"
   "apps:browser-link|chord logo b; nap 8; wtype -M ctrl -k l -m ctrl; nap 0.5; text 'about:about'; key Return; nap 3; at 790 443|chord logo q|2"

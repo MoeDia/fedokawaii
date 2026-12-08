@@ -9,8 +9,8 @@ software: fedokawaii 1
 ---
 ## remember
 ```quiz
-q: Which folder holds your books?
-a: ~/books
+q: Which folder holds your notes?
+a: ~/notes
 ```
 
 ## example

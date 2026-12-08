@@ -13,8 +13,6 @@
 6881/udp    lan    always  torrents: DHT and uTP, home network only
 53317/tcp   lan    always  LocalSend: files coming in
 53317/udp   lan    always  LocalSend: devices finding each other
-8096/tcp    lan    always  Jellyfin: the TV, phone and Mac on the home network
-7359/udp    lan    always  Jellyfin: the TV and phone apps find the server (its AutoDiscovery, on as it comes: /etc/jellyfin/network.xml)
 22/tcp      lan    ssh     SSH, keys only
 546/udp     lan    always  DHCPv6: the router's answers
 53/tcp      local  always  systemd-resolved: names, for this computer

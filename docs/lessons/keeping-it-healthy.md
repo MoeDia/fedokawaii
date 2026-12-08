@@ -121,7 +121,7 @@ a: the backup
 ```
 
 ## next
-Next: the play world, asobi, where Steam and its games run apart from the desktop.
+Next: JSON and CSV, data other programs can read.
 
 ## checked
 - The fedokawaii Guide §38.2 and §38.4, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md

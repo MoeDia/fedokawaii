@@ -178,9 +178,9 @@ setup; mkinside; mkdir -p "$TMP/run time"; XDG_RUNTIME_DIR="$TMP/run time" rc 0 
 [[ -e "$TMP/run time/kawa-term-books.lock" ]] && _ok || _no "the lock is not in the runtime folder"
 reset_calls; rc 1 env -u XDG_RUNTIME_DIR kawa-term --float books 100x27 -- inside; not_called '^footclient'
 
-case_ "a Turkish locale (where [a-z] leaves out i): the clipboard, the what-changed (diff) and the books windows still open"
+case_ "a Turkish locale (where [a-z] leaves out i): the clipboard, the what-changed (diff) and the wallpaper windows still open"
 wait "$LOCPID" 2>/dev/null
-for name in clipboard diff books; do
+for name in clipboard diff wallpaper; do
   setup; mkinside
   LOCPATH=$LOCDIR LC_ALL=tr_TR.UTF-8 kawa-term --float --once "$name" "$name" 76x25 -- inside "$name" 2>/dev/null; eq "$?" 0 "--once $name"
   called "^inside $name$"

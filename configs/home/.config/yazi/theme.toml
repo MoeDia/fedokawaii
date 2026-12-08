@@ -161,7 +161,6 @@ files = []
 dirs = [
 	{ name = ".config", text = "\U000FE024 " },
 	{ name = ".git", text = "\U000FE02A " },
-	{ name = "books", text = "\U000FE03B " },
 	{ name = "captures", text = "\U000FE01D " },
 	{ name = "dojo", text = "\U000FE03F " },
 	{ name = "downloads", text = "\U000FE042 " },

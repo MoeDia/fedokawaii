@@ -15,8 +15,7 @@
 #                               brightness, night ("off" or its warmth, "4000K"), vrr,
 #                               wallpaper, sound (its level, also while muted), muted (on|off), nettype, network, bluetooth and devices (only
 #                               with a Bluetooth adapter), drives, backup, dnd, saver (the
-#                               screensaver after 15 min away: "15 min", or "off"), uptime ("up 03h 07m"),
-#                               jellyfin (active, or why not: only where the media server is installed)
+#                               screensaver after 15 min away: "15 min", or "off"), uptime ("up 03h 07m")
 #   kawa-quick --state sound    the sound panel's: sound (the output's level, also while
 #                               muted), muted (on|off), mic (on|muted|none), then each output
 #                               and input (not a share's mix): "output|input<TAB>ID<TAB>1 (the
@@ -32,7 +31,7 @@
 #                               an input: what records moves to it, the mute carried over) ·
 #                               mictest (5 s recorded from the default input, played back) ·
 #                               sound (the sound panel) · mixer · network · devices · drives ·
-#                               backup · wallpaper · screenshot · record · ocr · power · jellyfin (each opens its own menu
+#                               backup · wallpaper · screenshot · record · ocr · power (each opens its own menu
 #                               or window) · screenoff (every screen dark until the next key or move)
 #
 # Exit: 0 done · 1 it could not (said) · 2 wrong use.
@@ -328,8 +327,6 @@ state() {   # everything, KEY<TAB>VALUE (a value's tabs and line breaks become s
   kv saver "$(state_saver)"; kv record "$(state_record)"; kv uptime "$(state_up)"
   kv rgb "$(kawa-rgb state 2>/dev/null || echo off)"   # (every light in the PC: on or off)
   kv sharesound "$(state_sharesound)"
-  # (the media server, where it is installed: running or stopped — its row opens the connect window)
-  [[ -e /usr/lib/systemd/system/jellyfin.service ]] && kv jellyfin "$(systemctl is-active jellyfin.service 2>/dev/null)"
   return 0
 }
 
@@ -380,7 +377,6 @@ act() {   # act ACTION [N] — the panel's choices
     ocr)        exec kawa-screenshot text ;;                    # (a region's words onto the clipboard)
     screenoff)  screen_off ;;
     sharesound) exec kawa-sharesound menu ;;
-    jellyfin)   exec kawa-jellyfin --connect ;;                # (a device connected: the address, its QR, a code)
     power)      exec kawa-power ;;
     *)          usage ;;
   esac

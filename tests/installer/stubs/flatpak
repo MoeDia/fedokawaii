@@ -1,5 +1,5 @@
 #!/bin/bash
-# flatpak of the fake Fedora (the play world's: per user, in the world's own home): an install
+# flatpak of the fake Fedora (Steam's: per user, in your home): an install
 # records its apps in $FKH/flatpak-apps, a list prints them; no system-wide remote, ever
 . /usr/local/bin/_lib.sh
 fkh_log "$*"

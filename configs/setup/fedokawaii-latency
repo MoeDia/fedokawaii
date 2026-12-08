@@ -385,7 +385,7 @@ def notices():
 
 def lists():
     """the fzf screens' lists, and fzf's filter over each (what a keystroke costs)"""
-    for name, cmd in (("Super+V's clipboard list", ["kawa-clip", "--list"]), ("the books' list", ["kawa-books", "--rows"]),
+    for name, cmd in (("Super+V's clipboard list", ["kawa-clip", "--list"]),
                       ("Super+U's rows", ["fedokawaii", "--rows"]), ("the backup's status", ["kawa-backup", "status"])):
         if not have(cmd[0]):
             continue

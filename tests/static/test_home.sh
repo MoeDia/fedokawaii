@@ -15,11 +15,11 @@ case_ "xdg-user-dirs 0.20's Projects is the dojo, and an old ~/Projects moves th
 has "$(cat "$REPO/lib/common.sh")" '"PROJECTS:$DIR_DOJO"'
 has "$(cat "$REPO/lib/common.sh")" '"Projects|$DIR_DOJO"'
 
-case_ "the home has exactly five folders, and nothing else is made under it"
+case_ "the home has exactly four folders, and nothing else is made under it"
 got=$(bash -c '. "$1/lib/common.sh"; echo "${HOME_DIRS[*]}"' _ "$REPO")
-[[ $got == "downloads captures notes books dojo" ]] && _ok || _no "HOME_DIRS: $got"
+[[ $got == "downloads captures notes dojo" ]] && _ok || _no "HOME_DIRS: $got"
 hits=$(cd "$REPO" && /usr/bin/grep -rnIE 'mkdir[^|;&]*(~|\$HOME|\$\{HOME\}|\$TARGET_HOME)/[A-Za-z]' bin setup.sh theme.sh fedokawaii.sh 2>/dev/null \
-  | /usr/bin/grep -vE '/\.|\$d"|downloads|captures|notes|books|dojo' || true)
+  | /usr/bin/grep -vE '/\.|\$d"|downloads|captures|notes|dojo' || true)
 [[ -z $hits ]] && _ok || _no "$hits"
 
 done_

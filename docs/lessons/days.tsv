@@ -45,8 +45,8 @@
 44	-	big-o
 45	doors-and-security-1	files-reading
 46	keeping-it-healthy	files-writing
-47	asobi-first-look	json-and-csv
-48	asobi-daily-use	paths-in-code
+47	-	json-and-csv
+48	-	paths-in-code
 49	firefox-keys	cli-arguments
 50	-	proj-shelf
 51	firefox-search-tabs	regex-basics
@@ -65,7 +65,7 @@
 64	-	proj-bughunt
 65	snapshots-in-practice	git-log-diff
 66	firefox-reading-mode	git-branches
-67	asobi-review	git-remote
+67	-	git-remote
 68	system-review	nvim-never-stuck
 69	-	nvim-his-config
 70	-	nvim-moves

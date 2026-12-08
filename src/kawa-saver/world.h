@@ -12,8 +12,8 @@
  *   the seal       the time, stamped at another third of the frame every minute, its digits cut out: the painting shows faintly through them
  *
  * A scene that says `plain` (design v9, 17 Nov 2026: tools/build-lock.py — the night with its lantern out but for an ember,
- * the sun a ring) is the painting and its strips and nothing else: no shade, haze, air or seal, nothing soft. It comes as
- * the lock does (dwl's lockroll: the same rod, the same inks, PLAIN_FALL_MS), unrolled from the screen's top, and leaves
+ * the sun a ring) is the painting and its strips and nothing else: no shade, haze, air or seal, nothing soft, nothing
+ * moving (S225.18: its strips stand at their first frame). It comes at once, as the lock does, and leaves
  * at once: dwl rolls it up off the desktop, or lets the lock under it — the same picture, awake — show.
  */
 #include <math.h>
@@ -42,7 +42,6 @@
 #define BREATH_STEPS 86  /* the figure's breath: a little over 7 s, far slower than the fires' */
 #define SEAL_ASIDE 56    /* how far the seal lands from its spot, in pixels */
 #define SEAL_COOL 12     /* steps a seal takes to cool from the ink it is struck in */
-#define PLAIN_FALL_MS 720 /* a plain scene's coming: the lock's roll down (dwl: anim_lock_ms, nagare; §11) */
 #define PLAIN_ROD 12     /* …its rod's rows (dwl: LOCK_ROD) */
 #define SEAL_THROUGH 190 /* the digits cut out: this much (of 256) their ink, the rest the painting showing through */
 
@@ -780,10 +779,8 @@ static void anims_step(double now)
 /* one step of the world; open_r: how far from the figure's place it has opened, in pixels: wholly, up to RAMP_PX less (0: shut) */
 static void world_step(double now, float open_r)
 {
-	if (art.plain) {                  /* (the strips alone) */
-		anims_step(now);
+	if (art.plain)                    /* (the painting and its strips, still: S225.18, nothing on the screen moves but a window) */
 		return;
-	}
 	for (int t = 0; t < art.nt; t++)
 		torch_step(&art.torches[t]);
 	shade_step(open_r);

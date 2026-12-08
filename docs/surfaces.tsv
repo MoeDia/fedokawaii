@@ -9,7 +9,6 @@ wallpaper	menus	the wallpaper picker (Super+W)	chord logo w	key Escape	bin/kawa-
 clip	menus	the clipboard's history (Super+V)	chord logo v	key Escape	bin/kawa-clip (a warm window)
 file	menus	the file tools with nothing copied (Super+D): a notice says so	chord logo d; quick	key Escape	bin/kawa-file
 shrink	menus	shrink or convert with nothing copied (Super+Z): a notice says so	chord logo z; quick	:	bin/kawa-shrink
-books	apps	the books (Super+R)	chord logo r	key q	bin/kawa-books
 notes	apps	the notes (Super+N)	chord logo n	chord logo n	bin/kawa-notes (a warm window)
 system	system	Super+U, system	chord logo u	key Escape	bin/kawa-system
 config	system	the desktop's parts by name (Super+Shift+U)	chord logo+shift u	key Escape	bin/kawa-config
@@ -37,4 +36,3 @@ drives	menus	the drives menu (a click on the bar's mark)	run setsid -f kawa-driv
 downloads	menus	the downloads menu (a click on the bar's mark)	run setsid -f kawa-downloads	key Escape	bin/kawa-downloads
 torrents	apps	the torrents window (the launcher's Torrents)	run setsid -f kawa-torrents --open	chord logo q	bin/kawa-torrents
 record	menus	the recording menu (Super+Shift+R): whole screen or region, sound or none	run setsid -f kawa-record	key Escape	bin/kawa-record
-asobi	apps	the ASOBI window (the launcher's ASOBI)	run setsid -f kawa-asobi --window	chord logo q	bin/kawa-asobi

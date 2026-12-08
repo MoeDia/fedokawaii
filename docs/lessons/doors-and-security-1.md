@@ -22,9 +22,9 @@ ss -tuln         the programs that listen, each with its address and port
 ```
 ```output
 Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port
-udp   UNCONN 0      0      0.0.0.0:7359       0.0.0.0:*
+udp   UNCONN 0      0      0.0.0.0:53317      0.0.0.0:*
 tcp   LISTEN 0      4096   127.0.0.1:11434    0.0.0.0:*
-tcp   LISTEN 0      512    0.0.0.0:8096       0.0.0.0:*
+tcp   LISTEN 0      512    0.0.0.0:53317      0.0.0.0:*
 ```
 
 ## idea

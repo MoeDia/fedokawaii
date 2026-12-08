@@ -58,10 +58,6 @@ for u in https://github.com/ https://dl.flathub.org/repo/summary.idx https://lsc
 done
 c=$(curl -sS -m 15 -o /dev/null -w '%{http_code}' https://api.steampowered.com/ISteamWebAPIUtil/GetServerInfo/v1/ 2>/dev/null)
 [[ $c == 200 ]] && ok "Steam's servers answer" || no "Steam's servers: ${c:-nothing}"
-if id asobi >/dev/null 2>&1; then    # (the play world's own account: the same way out)
-  c=$(cd / && runuser -u asobi -- curl -sS -m 15 -o /dev/null -w '%{http_code}' https://api.steampowered.com/ISteamWebAPIUtil/GetServerInfo/v1/ 2>/dev/null)
-  [[ $c == 200 ]] && ok "Steam's servers answer asobi" || no "Steam's servers, as asobi: ${c:-nothing}"
-fi
 grep -q '^\^[*+]' <<<"$(timeout 15 chronyc -n sources 2>/dev/null)" && ok "the clock has a source" || no "chrony has no source"
 
 # ── Syncplay: its public server, the way the client starts ────────────────────

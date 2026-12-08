@@ -7,7 +7,6 @@
 #   container trial: tools/container-trial.sh) rewrites every package row from dnf's own answer.
 #   "manifest 2026-10-14": the date lib/manifest.sh's header gives for its whole-list check.
 7zip|fedora|https://packages.fedoraproject.org/pkgs/7zip/7zip/|2026-11-04|7zip-26.04-1.fc45 from updates (dnf repoquery)
-acl|fedora|https://packages.fedoraproject.org/pkgs/acl/acl/|2026-11-22|acl-2.4.0 (dnf info; upstream https://savannah.nongnu.org/projects/acl)
 adw-gtk3-theme|fedora|https://packages.fedoraproject.org/search?query=adw-gtk3-theme|2026-10-14|manifest 2026-10-14
 amd-gpu-firmware|fedora|https://packages.fedoraproject.org/pkgs/linux-firmware/amd-gpu-firmware/|2026-11-04|amd-gpu-firmware-20261019-1.fc45 from updates (dnf repoquery)
 amiri-fonts|fedora|https://packages.fedoraproject.org/search?query=amiri-fonts|2026-10-14|manifest 2026-10-14
@@ -35,7 +34,6 @@ foot|fedora|https://packages.fedoraproject.org/search?query=foot|2026-10-14|mani
 fuse3|fedora|https://packages.fedoraproject.org/pkgs/fuse3/fuse3/|2026-11-04|fuse3-3.18.3-1.fc45 from fedora (dnf repoquery)
 fwupd|fedora|https://packages.fedoraproject.org/search?query=fwupd|2026-10-14|manifest 2026-10-14
 fzf|fedora|https://packages.fedoraproject.org/search?query=fzf|2026-10-14|manifest 2026-10-14
-gamescope|fedora|https://packages.fedoraproject.org/pkgs/gamescope/gamescope/|2026-11-04|gamescope-3.16.29-1.fc45 from fedora (dnf repoquery)
 gammastep|fedora|https://packages.fedoraproject.org/pkgs/gammastep/gammastep/|2026-11-04|gammastep-2.0.11-9.fc45 from fedora (dnf repoquery)
 gcc|fedora|https://packages.fedoraproject.org/pkgs/gcc/gcc/|2026-11-04|gcc-16.2.1-3.fc45 from updates (dnf repoquery)
 gcc-c++|fedora|https://packages.fedoraproject.org/pkgs/gcc/gcc-c++/|2026-12-08|gcc-c++-16.2.1-3.fc45 (dnf info: 46.8 MiB, libstdc++-devel 41.3 MiB with it); btop's build (its Makefile, -std=c++23)
@@ -68,9 +66,7 @@ ImageMagick-heic|fedora|https://packages.fedoraproject.org/pkgs/ImageMagick/Imag
 imv|fedora|https://packages.fedoraproject.org/search?query=imv|2026-10-14|manifest 2026-10-14
 inih-devel|fedora|https://packages.fedoraproject.org/search?query=inih-devel|2026-10-14|manifest 2026-10-14
 intel-media-driver|rpmfusion-nonfree|https://admin.rpmfusion.org/pkgdb/package/nonfree/intel-media-driver/|2026-10-14|manifest 2026-10-14
-jellyfin|fedora|https://jellyfin.org/docs/general/installation/advanced/community|2026-11-22|jellyfin 12.4 (dnf info; RPM Fusion free, as the vendor docs name for Fedora)
 jq|fedora|https://packages.fedoraproject.org/search?query=jq|2026-10-14|manifest 2026-10-14
-kbd|fedora|https://packages.fedoraproject.org/pkgs/kbd/kbd/|2026-11-05|kbd-2.10.0-3.fc45 from fedora (dnf repoquery); chvt: the screen back on the desktop when the play world ends
 lact|copr:ilyaz/LACT|https://copr.fedorainfracloud.org/coprs/ilyaz/LACT/|2026-11-04|lact-0.10.1-1 from copr:copr.fedorainfracloud.org:ilyaz:LACT (dnf repoquery)
 libadwaita|fedora|https://packages.fedoraproject.org/search?query=libadwaita|2026-10-14|manifest 2026-10-14
 libasan|fedora|https://packages.fedoraproject.org/pkgs/gcc/libasan/|2026-11-04|libasan-16.2.1-3.fc45 from updates (dnf repoquery)
@@ -202,7 +198,6 @@ xdg-user-dirs|fedora|https://packages.fedoraproject.org/pkgs/xdg-user-dirs/xdg-u
 xdg-utils|fedora|https://packages.fedoraproject.org/pkgs/xdg-utils/xdg-utils/|2026-11-04|xdg-utils-1.2.1-6.fc45 from fedora (dnf repoquery)
 xorg-x11-server-Xwayland|fedora|https://packages.fedoraproject.org/search?query=xorg-x11-server-Xwayland|2026-10-14|manifest 2026-10-14
 xournalpp|fedora|https://packages.fedoraproject.org/search?query=xournalpp|2026-10-14|manifest 2026-10-14
-xprop|fedora|https://packages.fedoraproject.org/pkgs/xprop/xprop/|2026-11-05|xprop-1.2.8-6.fc45 from fedora (dnf repoquery); FreeSync held on in gamescope (kawa-asobi-world)
 yt-dlp|fedora|https://packages.fedoraproject.org/search?query=yt-dlp|2026-10-14|manifest 2026-10-14
 zathura|fedora|https://packages.fedoraproject.org/search?query=zathura|2026-10-14|manifest 2026-10-14
 zathura-cb|fedora|https://packages.fedoraproject.org/search?query=zathura-cb|2026-10-14|manifest 2026-10-14

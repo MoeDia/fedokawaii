@@ -494,7 +494,7 @@ def foot_block():
         # 33 the hairline of what floats (§4: dark, text at 50 %; light, strong at 84 %), for a frame a text
         # screen draws itself: the ring of yazi's pop-ups (the patched yazi, its theme.toml)
         out += [f"33={_mixc(p['ground'], p['text'], 0.5) if m == 'dark' else _mixc(p['ground'], p['strong'], 0.84)}"]
-        # 34, 35: tairyoku's fill and its front (§3's meter) for a text screen's meters (Super+R's books, torrents)
+        # 34, 35: tairyoku's fill and its front (§3's meter) for a text screen's meters (torrents)
         out += [f"34={hp_inks(m, p)[0]}", f"35={hp_inks(m, p)[1]}"]
         # 36 the menus' band (§3) under a text screen's chosen row: the patched bluetui's panes (S223)
         out += [f"36={FAMILY[m]['band']}"]
@@ -1335,7 +1335,7 @@ def statusline_palettes():
 
 
 # files that hold literal copies of palette colours (they cannot include a generated file)
-COPIES = ["bin/kawa-books", "bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", "bin/kawa-lock",
+COPIES = ["bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", "bin/kawa-lock",
           "bin/kawa-wallpaper", "bin/kawa-screenshot", "bin/kawa-record", "bin/fetch", "src/dwl/config.h",
           "configs/home/.config/mpv/mpv.conf", "configs/home/.config/satty/config.toml",
           "configs/home/.config/lazygit/config.yml"]

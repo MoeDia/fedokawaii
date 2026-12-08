@@ -1,26 +1,22 @@
 #!/usr/bin/env bash
-# kawa-hush — notices held back while others may see the screen or a game has it, and told
-# afterwards. Each reason is a mako mode of its own (~/.config/mako/config: everything hidden
-# but critical notices and the level display):
+# kawa-hush — notices held back while others may see the screen, and told afterwards. Its
+# mako mode (~/.config/mako/config: everything hidden but critical notices and the level display):
 #   kawa-hush on sharing    a screen share began (the screen-sharing portal's exec_before:
 #                           ~/.config/xdg-desktop-portal-wlr/config)
 #   kawa-hush off sharing   it ended (exec_after)
-#   kawa-hush on game · off game   the play world in front, and back (kawa-asobi-root watch)
-# At "off", once no reason holds any more, one notice tells what was held back: "3 notices
-# while you shared" (or "… while you played"); a click on it lists them (app and title) in the
-# usual menu, only to read: each an info row (the cursor and the pointer pass it; Esc or a
+# At "off", one notice tells what was held back: "3 notices while you shared"; a click on it
+# lists them (app and title) in the usual menu, only to read: each an info row (the cursor and the pointer pass it; Esc or a
 # click outside closes the list). Critical notices and the level display showed anyway: they
 # are not counted. Its mark: the highest notice number at "on"
 # ($XDG_RUNTIME_DIR/kawa-hush.REASON) — what came after it, still waiting or in mako's history
-# (max-history), was held back. A share during a game (or the reverse) is one quiet time: the
-# first mark is kept until the last reason ends.
+# (max-history), was held back.
 # Exit: 0 · 1 mako did not answer · 2 wrong use.
 set -u
 case ${1:-}:${2:-} in
-  on:sharing|on:game|off:sharing|off:game) ;;
-  tell:sharing|tell:game) [[ ${3:-} =~ ^[0-9]+$ ]] || exit 2 ;;   # (off's own: the notice, apart)
+  on:sharing|off:sharing) ;;
+  tell:sharing) [[ ${3:-} =~ ^[0-9]+$ ]] || exit 2 ;;   # (off's own: the notice, apart)
   -h:|--help:) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;;
-  *) echo "usage: kawa-hush on|off sharing|game (kawa-hush --help)" >&2; exit 2 ;;
+  *) echo "usage: kawa-hush on|off sharing (kawa-hush --help)" >&2; exit 2 ;;
 esac
 PATH="$HOME/.local/bin:$PATH"                  # (the portal runs it with systemd's PATH)
 how=$1 why=$2
@@ -48,7 +44,7 @@ if [[ $how == tell ]]; then
   mapfile -t held < <(notices | awk -F'\t' -v b="$3" '$1 > b && $2 != "critical" && $3 != "osd" { print $4 "\037" $5 }')
   n=${#held[@]}; ((n)) || exit 0
   ((n == 1)) && what="1 notice" || what="$n notices"
-  [[ $why == game ]] && when="while you played" || when="while you shared"
+  when="while you shared"
   # shellcheck source=/dev/null
   . "$HOME/.config/fedokawaii/icons.sh"
   # shellcheck source=/dev/null
@@ -80,15 +76,5 @@ makoctl mode -r "$why" >/dev/null
 # no mark: nothing was held for this reason (an "off" without its "on") — nothing to tell
 base=""; read -r base 2>/dev/null <"$mark"; rm -f -- "$mark"
 [[ $base =~ ^[0-9]+$ ]] || exit 0
-# another reason still holds: its mark becomes the earlier of the two, and it tells at its end
-modes=$(makoctl mode 2>/dev/null)
-for other in sharing game; do
-  [[ $other == "$why" ]] && continue
-  grep -qxF "$other" <<<"$modes" || continue
-  o=$base; read -r o 2>/dev/null <"$RUN/kawa-hush.$other"
-  [[ $o =~ ^[0-9]+$ ]] && ((o < base)) && base=$o
-  printf '%s\n' "$base" >"$RUN/kawa-hush.$other"
-  exit 0
-done
-setsid -f "$0" tell "$why" "$base" </dev/null >/dev/null 2>&1   # (the portal and the world's watch go on at once)
+setsid -f "$0" tell "$why" "$base" </dev/null >/dev/null 2>&1   # (the portal goes on at once)
 exit 0

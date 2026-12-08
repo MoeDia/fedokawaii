@@ -251,13 +251,10 @@ printf '[screencast]\nexec_before=/h/kawa-hush on sharing; x\nexec_after=/h/kawa
 printf '#!/bin/sh\n' >"$TMP/sb/kawa-hush"; chmod 755 "$TMP/sb/kawa-hush"
 PATH=$TMP/sb:$PATH run "HUSH-01 notices held while a screen is shared"; eq "$RC" 0 "$OUT"
 sed -i '/exec_after/d' "$HOME/.config/xdg-desktop-portal-wlr/config"; PATH=$TMP/sb:$PATH run "HUSH-01 notices held while a screen is shared"; eq "$RC" 1
-printf '[mode=do-not-disturb]\n[mode=sharing]\n[mode=game]\n' >"$HOME/.config/mako/config"; run "HUSH-02 mako's hush modes"; eq "$RC" 0 "$OUT"
+printf '[mode=do-not-disturb]\n[mode=sharing]\n' >"$HOME/.config/mako/config"; run "HUSH-02 mako's hush modes"; eq "$RC" 0 "$OUT"
 printf '[mode=do-not-disturb]\n' >"$HOME/.config/mako/config"; run "HUSH-02 mako's hush modes"; eq "$RC" 1
-stub pgrep 'exit 1'; stub pw-dump 'echo "[]"'     # (no share running; the play world's state from kawa-asobi)
-stub makoctl 'printf "default\ngame\n"'; stub kawa-asobi 'echo off'
-run "HUSH-03 no hush left on"; eq "$RC" 1 "the game hush stuck on: the play world is not in front"
-stub kawa-asobi 'echo front'; run "HUSH-03 no hush left on"; eq "$RC" 0 "the game hush while the play world is in front: its reason holds"; has "$OUT" "the play world in front: yes"
-stub makoctl 'printf "default\n"'; stub kawa-asobi 'echo off'; run "HUSH-03 no hush left on"; eq "$RC" 0 "no hush on"
+stub pgrep 'exit 1'; stub pw-dump 'echo "[]"'     # (no share running)
+stub makoctl 'printf "default\n"'; run "HUSH-03 no hush left on"; eq "$RC" 0 "no hush on"
 stub makoctl 'printf "default\nsharing\n"'; run "HUSH-03 no hush left on"; eq "$RC" 1 "the sharing hush with no share running"
 mkdir -p "$TMP/tk/lib" "$TMP/tk/configs/setup"; cp "$REPO/lib/upstream.sh" "$TMP/tk/lib/"; cp "$REPO/configs/setup/fedokawaii-latency" "$TMP/tk/configs/setup/"
 mkdir -p "$HOME/.local/share/fedokawaii/upstream"

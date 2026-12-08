@@ -244,7 +244,7 @@ for f in systemd/user/fedokawaii-remind.timer systemd/user/grub-boot-success.tim
   grep -qx 'PartOf=dwl-session.target' "$REPO/configs/home/.config/$f" && _ok || _no "$f is not PartOf=dwl-session.target"
 done
 
-case_ "gaming is the play world's (lib/asobi.sh): the session starts no Steam helper and no game mode"
+case_ "Steam is a plain app: the session starts no Steam helper and no game mode"
 a=$(cat "$REPO/configs/home/.config/dwl/autostart.sh"); lacks "$a" "kawa-steam"; lacks "$a" "kawa-game"
 
 done_

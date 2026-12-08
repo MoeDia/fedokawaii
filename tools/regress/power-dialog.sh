@@ -11,7 +11,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=$(mktemp -d /dev/shm/regress-power.XXXXXX)
 [[ ${KEEP:-} == 1 ]] || trap 'rm -rf "$out"' EXIT
 cat >"$out/play.sh" <<'PLAY'
-# (a question is no press: quick settings' state asks is-active jellyfin.service as the panel starts; answered inactive)
+# (a question is no press: quick settings' state may ask systemctl as the panel starts; answered inactive)
 mkdir -p "$KIT_OUT/stub"; printf '#!/bin/sh\ncase $1 in is-*|show|status) echo inactive; exit 3;; esac\necho "$*" >>"%s/asked"\n' "$KIT_OUT" >"$KIT_OUT/stub/systemctl"; chmod +x "$KIT_OUT/stub/systemctl"
 export PATH=$KIT_OUT/stub:$PATH
 : >"$KIT_OUT/asked"

@@ -38,9 +38,9 @@
 #
 # Every program takes the new theme in one frame of its own, all of them told at the same
 # moment — the wallpaper drawn off screen and swapped in whole (kawa-wallpaper), the bar
-# restyled in place, the windows recoloured — under the one designed transition
-# (design-system §11): the screen as it was, washed off in ink over 1.2 s (kawa-wash: dwl
-# draws it), never holding a click; a press during it jumps to the end and switches back.
+# restyled in place, the windows recoloured — unseen under a cover (design-system §11, S225.17:
+# instant): the screen as it was held still while the switch is made, then the new mood at once
+# (kawa-wash: dwl holds it), never holding a click; a press meanwhile switches back.
 #
 # Exit: 0 done (also a press dropped while a switch runs) · 1 could not · 2 wrong use.
 set -u
@@ -173,17 +173,15 @@ c.sendall((json.dumps({"command": ["load-config-file", sys.argv[2]]}) + "\n").en
   return 0
 }
 
-# The transition (design-system §11: the one designed one, the same as a new wallpaper's):
-# kawa-wash lays the screen as it was over everything (dwl draws it), the switch is made under
-# it, then it is washed off in ink (1.2 s: drops of the new mood's darkest ink bleed out over it
-# and take it with them; the pointer takes the new theme as the ink reaches it). It takes no
-# input: every click goes through. A press during it ends it at once (the final state) and
-# switches again
+# Instant (design-system §11, S225.17; a new wallpaper's the same): kawa-wash lays the screen as
+# it was over everything (dwl holds it), the switch is made under it, then the cover goes at once
+# and the new mood is there, the pointer with it. It takes no input: every click goes through. A
+# press meanwhile ends it at once (the final state) and switches again
 wash_begin() {
   [[ -n ${WAYLAND_DISPLAY:-} ]] && ((!NOWASH)) || return 0
   kawa-wash cover 6>&- 7>&- 9>&-                     # (back once the old picture is up)
 }
-wash_end() {   # the switch is made: washed away
+wash_end() {   # the switch is made: the cover off
   [[ -n ${WAYLAND_DISPLAY:-} ]] && ((!NOWASH)) || return 0
   kawa-wash go 6>&- 7>&- 9>&-
 }

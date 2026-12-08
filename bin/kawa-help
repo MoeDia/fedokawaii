@@ -10,7 +10,7 @@
 # What is typed finds by its letters in order too ("lck": the lock screen), the best first.
 # The program you are in: the focused window as the bar knows it (kawa-dwlstatus: its app id
 # and title) — one of ours by its app id (warm-notes …, kawa-git …, zathura, mpv), a popup of ours
-# by its title (wallpaper, books, quick settings' mixer and pairing windows, the file dialog's
+# by its title (wallpaper, quick settings' mixer and pairing windows, the file dialog's
 # "open file" …: yazi), a terminal by its title: yazi titles itself "Yazi: …", nvim "nvim" (or the
 # program in its terminal buffer: lazygit), the shell names any other program with a sheet while
 # it runs (fedokawaii.sh, __kawa_preexec).
@@ -38,7 +38,7 @@ part_icon() {
     bluetui) K=$ICON_BLUETOOTH ;; visidata) K=$ICON_SHEET ;; gdu) K=$ICON_USAGE ;; zathura) K=$ICON_PAGES ;;
     torrents) K=$ICON_DOWNLOAD ;;   # (visidata: vd.txt's parts are headed by the program's full name)
     mpv) K=$ICON_MONITOR ;; notes) K=$ICON_NOTE ;; clipboard) K=$ICON_CLIPBOARD ;;
-    wallpaper) K=$ICON_PICTURE ;; books) K=$ICON_BOOK ;; system) K=$ICON_SEC_SYSTEM ;; typing) K=$ICON_KEYBOARD ;; chess) K=$ICON_KNIGHT ;; asobi) K=$ICON_KOMA ;; lessons|lesson) K=$ICON_MORTARBOARD ;;
+    wallpaper) K=$ICON_PICTURE ;; system) K=$ICON_SEC_SYSTEM ;; typing) K=$ICON_KEYBOARD ;; chess) K=$ICON_KNIGHT ;; lessons|lesson) K=$ICON_MORTARBOARD ;;
     *) K=$ICON_KEYCAP ;;
   esac
 }

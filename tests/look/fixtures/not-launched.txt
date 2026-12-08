@@ -25,7 +25,6 @@ bash-completion                 the shell's tab completion
 tuned                           a service: the performance profile
 fwupd                           firmware updates: `update` lists them, fwupdmgr applies them
 pciutils                        lspci, a command
-acl                             setfacl, a command: the media server reads ~/media (setup.sh s_jellyfin)
 smartmontools                   smartd, a service: its warnings arrive as notices
 usbutils                        lsusb, a command
 rpmfusion-free-release          a repository
@@ -144,7 +143,8 @@ git-delta                       lazygit's diffs (delta)
 libreoffice-gtk3                LibreOffice's GTK drawing
 hunspell-en                     a dictionary
 hunspell-ar                     a dictionary
-zathura-pdf-mupdf               zathura's PDF part: PDFs open in it (Books, Files)
+zathura                         PDFs, EPUBs and comics open in it from Files (yazi) and Firefox (mimeapps.list)
+zathura-pdf-mupdf               zathura's PDF part: PDFs open in it (Files)
 zathura-cb                      zathura's comics part
 qpdf                            a command: PDF tools
 poppler-utils                   commands: PDF tools
@@ -192,9 +192,8 @@ swtpm                           a virtual machine's TPM (Windows 11)
 swtpm-tools                     swtpm's set-up
 passt                           a virtual machine's network
 qemu-img                        a virtual machine's disk images
-# ── the play world's parts (kawa-asobi: Super+G) ──
-flatpak                         the play world's programs, per user, in its own home
-gamescope                       the world's compositor, on the card itself
+# ── Steam's parts (Flathub's com.valvesoftware.Steam, per user) ──
+flatpak                         Steam itself comes from Flathub, per user
 ntsync-autoload                 a kernel module
 steam-devices                   controllers' rules
 # ── release binaries' parts ──
@@ -229,7 +228,6 @@ kawa-panel                      the panels: quick settings (Super+X), sound (Sup
 kawa-pick                       the file dialog
 kawa-play                       films open in mpv through it
 kawa-power                      a menu: Super+Shift+E, quick settings' power
-kawa-jellyfin                   a window: quick settings' jellyfin (more), to connect a TV or phone
 kawa-quick                      quick settings (the bar's cat); its windows have entries (Network, Bluetooth, Volume mixer)
 kawa-record                     Super+Shift+R, the bar's 録 mark
 kawa-refresh                    Super+Ctrl+R: the desktop's own programs anew
@@ -252,10 +250,6 @@ kawa-wash                       the theme switch's and a new wallpaper's transit
 kawa-typing                     Super+U's menu: typing (its entry kept, not listed: S154.8)
 kawa-learn                      Super+U's menu: learn (its entry kept, not listed: S154.8)
 kawa-chess                      Super+U's menu: chess (its entry kept, not listed: S154.8)
-kawa-asobi                      Super+U's menu: play (its entry kept, not listed: S154.8)
-kawa-asobi-game                 the play world's own games: run by the world's session, not a menu entry (S193)
 kawa-system                     a menu: Super+U
 kawa-volume                     the volume keys
 kawa-weather                    a menu: the bar's weather
-kbd                             chvt: the screen back on the desktop when the play world ends
-xprop                           FreeSync held on in the play world's gamescope (kawa-asobi-world)

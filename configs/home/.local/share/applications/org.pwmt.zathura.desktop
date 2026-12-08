@@ -1,5 +1,5 @@
 [Desktop Entry]
-# zathura with no document: PDFs and comics open from Files (yazi), Books or Firefox, in zathura.
+# zathura with no document: PDFs and comics open from Files (yazi) or Firefox, in zathura.
 # Hidden from the launcher: this entry, by the same name as the package's, stands in for it
 # (NoDisplay); the program itself stays installed and works as before.
 Type=Application

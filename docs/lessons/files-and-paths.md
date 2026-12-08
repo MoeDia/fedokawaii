@@ -20,7 +20,7 @@ One folder, named three ways, and a step back up.
 Super+Return            a terminal opens in ~, your home
 pwd  Enter              /home/ and your name: the full name of where you are
 cd /home  Enter         a name that starts with /: from the very top
-ls  Enter               a folder for each user: yours, and asobi's
+ls  Enter               a folder for each user: here, only yours
 cd ~/dojo/py  Enter     your home, dojo, then py: three in one step
 cd ..  Enter            one folder up: pwd now ends in /dojo
 ```

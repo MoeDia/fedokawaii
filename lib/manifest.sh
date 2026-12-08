@@ -54,7 +54,7 @@ PKG_MEDIA=(
                         # npm-bin: the plain `npm`, which neovim's Mason installs language servers with
   libva-utils           # vainfo — used by verify.sh
   libheif-freeworld     # HEVC for HEIF: iPhone photos (.heic) open in imv, yazi and ImageMagick
-  unrar                 # RAR archives and .cbr comics (nonfree): Fedora's 7-Zip reads no RAR (kawa-file, kawa-books)
+  unrar                 # RAR archives and .cbr comics (nonfree): Fedora's 7-Zip reads no RAR (kawa-file)
 )
 # Vulkan: Fedora's own driver (RADV on AMD, ANV on Intel), 64-bit (the play world's games bring their
 # own, 32-bit too, in their Flatpak runtime). RPM Fusion's
@@ -90,9 +90,8 @@ PKG_BUILD=(             # kept installed: theme.sh rebuilds dwl (config.h, patch
                         #   the system; your own Rust to learn with is rustup's, apart (below)
 )
 # dwl's config.mk ships XWayland commented out; X11 apps need it on
-# (and pixman: dwl.patch damages a window capture's output itself — capturesession; GLES 2:
-# its dissolve, a shader of its own — the headers come with wlroots-devel's own requirement)
-DWL_MAKE=(XWAYLAND=-DXWAYLAND "XLIBS=xcb xcb-icccm pixman-1 glesv2")
+# (and pixman: dwl.patch damages a window capture's output itself — capturesession)
+DWL_MAKE=(XWAYLAND=-DXWAYLAND "XLIBS=xcb xcb-icccm pixman-1")
 PKG_SESSION=(greetd greetd-selinux xorg-x11-server-Xwayland    # the login manager, X11 apps
   cage python3-gobject gtk3                                     # the login screen: kawa-greet (GTK) in cage, a kiosk compositor
   plymouth-plugin-script plymouth-plugin-label)                 # the boot splash (the "sumi" Plymouth theme is a script); the label: Plymouth 26's script plugin crashes without text rendering (4 Nov, F45: ply_console_viewer_hide on NULL)
@@ -144,8 +143,7 @@ PKG_APPS=(
                                                     #   GTK theme, dark and light (its other toolkits: not here)
   hunspell-en hunspell-ar                           # spelling dictionaries, English and Arabic (LibreOffice;
                                                     #   Arabic is its language for right-to-left text: theme.sh)
-  zathura zathura-pdf-mupdf zathura-cb              # PDF / EPUB / comic book reader (the books window's
-                                                    #   covers and page counts: 7z, below)
+  zathura zathura-pdf-mupdf zathura-cb              # PDF / EPUB / comic book reader
   qpdf poppler-utils xournalpp                      # PDF tools, annotation and signing
   ghostscript                                       #   PDF compression (`gs`)
   tesseract tesseract-langpack-eng tesseract-langpack-ara   # text from scans and pictures (OCR)
@@ -181,9 +179,6 @@ PKG_APPS=(
                                                     #   (+ rust-analyzer, clippy, rustfmt) — both in your home (setup.sh: s_dev)
   podman                                            # the dojo (bin/dojo, rootless) and Prowlarr's container
   rb_libtorrent-python3                             # torrents: the engine of kawa-torrents, on Fedora's python3
-  acl                                               # setfacl: the media server reads ~/media, the rest of the home stays closed (setup.sh: s_jellyfin)
-  jellyfin                                          # media server for the TV, phone and Mac (LAN only, 8096). Source: RPM Fusion free, the way
-                                                    #   jellyfin.org/docs/general/installation/advanced/community names for Fedora (read 2026-11-20)
 )
 PKG_VIRT=(              # virtual machines: the games VM (Windows with the graphics card passed
                         #   through: libvirt + QEMU/KVM, OVMF's UEFI and Secure Boot, swtpm's TPM 2.0
@@ -192,13 +187,13 @@ PKG_VIRT=(              # virtual machines: the games VM (Windows with the graph
                         #   nothing runs until a VM is started
   libvirt-daemon-kvm virt-install edk2-ovmf passt swtpm swtpm-tools qemu-img
 )
-PKG_ASOBI=(flatpak                # the world's programs, per user, in its own home: Steam, Bottles (lib/asobi.sh)
-           kbd                    # chvt: the screen back on the desktop when the world ends
-           xprop                  # FreeSync held on in gamescope (GAMESCOPE_VRR_ENABLED, kawa-asobi-world)
-           gamescope              # its compositor, on the card itself (the card at full clocks: kawa-asobi-root)
+PKG_STEAM=(flatpak                # Steam, a plain app: Flathub's com.valvesoftware.Steam, per user (setup.sh s_steam)
            ntsync-autoload        # /dev/ntsync at boot: Proton's faster Windows synchronisation
            steam-devices)         # Valve's own rules for controllers (ValveSoftware/steam-devices, Fedora's
                                   #   package): Steam in its Flatpak cannot install them, the host must
+# Flathub's own address (flathub.org/setup/Fedora) and Steam's id there
+STEAM_FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
+STEAM_APP=com.valvesoftware.Steam
 
 # ── dropped from the manifest: Update hands them back to dnf as dependencies, so they
 #    are no longer "yours" and dnf autoremove clears them when nothing needs them. Move a
@@ -211,9 +206,8 @@ RETIRED_PKGS=(unzip mediainfo    # unzip: 7zip opens zips too · mediainfo: ffpr
               abiword gnumeric sc-im   # office is LibreOffice now: Writer, Calc (and VisiData for CSV)
               papirus-icon-theme       # every app shows its own icon now (hicolor), not an icon pack's
               fontawesome-7-free-fonts fontawesome-7-brands-fonts   # Sumi Icons are the only icon font
-              bsdtar                   # the books window's comics: 7z lists and opens them (one archive tool)
-              steam mangohud           # gaming moved into the play world (its own Flatpak); no overlay
-              gamemode                 # the card's clocks: kawa-asobi-root sets them as root, no pkexec (r28 s67d4)
+              bsdtar                   # 7z lists and opens every archive (one archive tool)
+              steam mangohud gamemode  # Steam is Flathub's (PKG_STEAM); no overlay, no game mode
               easyeffects calf      # one sound-processing stack, PipeWire's own: an equaliser if you want
                                     #   one (filter-chain's param_eq) — handbook §15.6
               python3-fonttools     # the faces are the repo's own files now (configs/setup/fonts): nothing to build
@@ -294,7 +288,7 @@ manifest_all() {
   printf '%s\n' "${PKG_BASE[@]}" "${PKG_RELEASE[@]}" "${PKG_MEDIA[@]}" \
     "${PKG_GPU_COMMON[@]}" "${!gpu_pkgs}" "${PKG_BUILD[@]}" "${PKG_SESSION[@]}" \
     "${PKG_DESKTOP[@]}" "${PKG_LOOK[@]}" "${PKG_APPS[@]}" "${PKG_VIRT[@]}"
-  printf '%s\n' "${PKG_ASOBI[@]}"
+  printf '%s\n' "${PKG_STEAM[@]}"
   # libraries a release binary needed that Fedora stopped pulling in by itself (say
   # openssl3-libs, once Fedora 45 moved to OpenSSL 4): installed and recorded by lib/upstream.sh
   cat "${STATE_DIR:-/var/lib/fedokawaii}/upstream-libs" 2>/dev/null || true

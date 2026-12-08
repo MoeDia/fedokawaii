@@ -5,7 +5,7 @@ One tool per job. The authoritative list is `lib/manifest.sh` (packages) and `li
 for **Fedora 45** on 4 Nov 2026 (`dnf repoquery --releasever=45`, Fedora's repositories, RPM Fusion's
 and the COPRs'; the vendors' repositories, which name no release, as they were); the
 release downloads were re-measured on 21 Oct 2026, each the newest release but ble.sh (a commit: §27.7 of
-the guide says why). No Snap, no fallbacks; Flatpak only in the play world (its own user's).
+the guide says why). No Snap, no fallbacks; Flatpak only for Steam (Flathub's, per user).
 
 Where each name was seen, and when, is `tools/packages.evidence` (a source URL and a date per package and per
 release download). `bash tools/check-packages` audits the list anywhere (a name twice, wanted and forbidden,
@@ -55,7 +55,7 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Bluetooth | bluez + bluetui (built with `src/bluetui/bluetui.patch`: a device's name whole) | F + git (GitHub, pinned commit) | controller dongle; Fedora's rust + cargo build bluetui (`build_bluetui`, its crates on the stick), the checkout gone after; pairing in a floating terminal window (quick settings → *pair a device*) |
 | Files | yazi (built with `src/yazi/yazi.patch`: its pop-ups the desktop's panels; `ya` from its release) + 7zip + file | git (GitHub, pinned commit) + GH + F | Fedora's rust + cargo build it (`build_yazi`), the checkout and its objects gone after. 7-Zip: archive previews and extraction; `file`: types |
 | Office | LibreOffice Writer · Calc · Impress + libreoffice-gtk3 · hunspell-en · hunspell-ar | F | open and edit Word, Excel and PowerPoint files (and OpenDocument), the defaults for them (a `.csv` stays VisiData's); drawn by GTK 3, so it follows the theme; English and Arabic spelling — Arabic is its right-to-left language here (`/etc/dconf`, Theme). Only these three: no Base, Draw or Math; Java and the offline help are never taken as weak dependencies |
-| Reading | zathura (+ mupdf, cb) | F | PDF, EPUB, CBZ; the books window's comic covers and page counts come from 7z (Files' 7zip; a RAR comic's from unrar) |
+| Reading | zathura (+ mupdf, cb) | F | PDF, EPUB, CBZ, opened from Files (yazi) and Firefox |
 | Chess | stockfish | F | the opponent and the reviewer of the chess course (`kawa-chess`, Super+U → learning): it runs only while it is needed |
 | PDF tools | qpdf · poppler-utils · ghostscript · xournalpp | F | merge, split, rotate, password · images and text out · compress · annotate and sign |
 | Text from pictures (OCR) | tesseract (+ English, Arabic) | F | scans and screenshots to text, and searchable PDFs |
@@ -82,7 +82,7 @@ Source: **F** Fedora · **RF** RPM Fusion · **V** vendor repo (signed) · **C**
 | Backups | restic · fuse3 | F | your home to a USB drive, an external disk or a restic address, deduplicated and encrypted; `kawa-backup` runs it (quick settings → backup) — nothing on a timer, the drive may not be plugged in; Super+U → restore opens a backup read-only (`restic mount`: fuse3) to pick files from it, or puts all of it back after a new disk |
 | Containers | podman | F | the dojo (the learning sandbox: `dojo`) and Prowlarr |
 | GPU | Mesa freeworld VA-API · LACT · rocm-smi | RF + C + F | amdgpu feature mask for LACT; rocm-smi: the library btop reads the card through (AMD only); while RPM Fusion is behind this Fedora's Mesa, or the COPR has no build for it, they wait (recorded, Fedora's drivers standing in) and update or repair adds them |
-| Play world | flatpak · gamescope · ntsync-autoload · steam-devices · kbd | F | the games live in a user of their own (asobi), on a screen of their own, entered with Super+G (`kawa-asobi`, `lib/asobi.sh`): Steam and Bottles are Flatpaks in that user's home — the only Flatpaks there are, none system-wide; gamescope draws that screen on the card itself, the world's own root helper holds the card at full clocks while it plays (`kawa-asobi-root`), ntsync is Proton's faster synchronisation, steam-devices the controllers' rules (Steam in its Flatpak cannot install them), kbd's `chvt` puts the desktop back when the world ends |
+| Steam | flatpak · ntsync-autoload · steam-devices | F | Steam is a plain app, Flathub's `com.valvesoftware.Steam`, per user (setup.sh `s_steam`); the only Flatpak, never a system-wide remote |
 | Fonts | Sumi UI and Sumi Term · JetBrainsMono Nerd · Sumi Icons · Terminus (console) · Noto Sans · Noto Sans CJK · Noto Naskh Arabic · Noto Kufi Arabic · Amiri · Noto Color Emoji · Liberation | repo + GH + F | Sumi UI and Sumi Term = the desktop's two pixel faces, Latin, kana and kanji in one face each, kept in this repository (`configs/setup/fonts`, built by `tools/build-fonts.py`, SIL Open Font License 1.1): Sumi UI is 東雲 Shinonome Gothic 16 Bold (JF Dot, public domain), in the bar, menus, panels and notices at 16 px, the lock and login screens, the boot menu and splash; Sumi Term is Kappa 20 Bold, in the terminal at 20 px on 24 px lines; their signs redrawn by hand, and what they lack from GNU Unifont JP 17; JetBrainsMono Nerd = the apps' monospace and the Nerd Font symbols programs draw; Noto Sans CJK = Japanese, Chinese, Korean in programs and subtitles; Sumi Icons = this desktop's icons; Kufi = Arabic in the pixel UI (bar, menus, notices); Liberation = metric-compatible fonts for office files |
 | Look | adw-gtk3 · qt6ct · dconf · pointers drawn here (Adwaita beneath for rare shapes) | F + repo | dark/light switched live by `kawa-theme`; the pixel pointers come from `art/cursors.txt`; icons: each program's own (hicolor), under GTK's Adwaita — no icon pack; windows, dialogs, buttons square (the GTK themes) |
 | Build (kept) | gcc · make · pkgconf · wayland/wlroots/xcb devel · gtk3-devel | F | theme.sh rebuilds dwl when you change a keybind, and builds kawa-clipkeep, kawa-saver and kawa-lockmod (GTK 3's headers) |
@@ -126,7 +126,7 @@ before setup started plus the manifest — anything else is reported by name.
 | bluez-tools, polkit/xdg-desktop-portal listed explicitly | unused, or already dependencies (udisks2 is listed again: nothing but a weak dependency brings it) |
 | `settings.ini` for GTK | GTK reads GSettings (dconf) on Wayland — single source |
 | unzip | 7zip opens zip files too (`7z x`) |
-| bsdtar | 7z lists and opens the books window's comics: one archive tool |
+| bsdtar | 7z lists and opens every archive: one archive tool |
 | mediainfo | ffprobe (part of ffmpeg) tells the same about a video or song |
 | pavucontrol, blueman | terminal programs first: wiremix (Fedora's package) is the mixer, bluetui (built, pinned commit) pairs devices — both open in a floating foot window and wear the theme; no GTK window, nothing to start at login |
 | EasyEffects, Calf | one sound-processing stack, PipeWire's own: an equaliser is its filter-chain's param_eq when wanted (handbook §15.6) — nothing running beside PipeWire, no Qt program kept for one job |
@@ -138,8 +138,7 @@ before setup started plus the manifest — anything else is reported by name.
 | sc-im | one spreadsheet is enough: Calc for formulas, VisiData for looking at data |
 | presenterm (release binary) | slides are Impress's, which opens and shows PowerPoint files; update takes the binary and its theme link out |
 | spotify_player (release binary) | Spotify's web player instead (a free account works too); update takes the binary and its settings out |
-| Steam · MangoHud · GE-Proton (and `kawa-steam`, `kawa-game`, the desktop's own game mode) | gaming left the desktop's account for the play world: Steam and Bottles run in their own user's Flatpaks, on a screen of their own — nothing of it stays on yours; update hands the packages back to dnf and moves Steam's games and saves into the world, the rest out of your account |
-| GameMode | the play world's card is held at full clocks by `kawa-asobi-root`, root already: GameMode's helper asked root through pkexec each start and stop, a stray session and a journal error each time; the CPU's share was the world's slice and tuned's anyway |
+| Steam · MangoHud · GE-Proton (and `kawa-steam`, `kawa-game`, the desktop's own game mode) | Fedora's Steam gave way to Flathub's (its own runtime and Proton); no overlay, no game mode |
 | lpf, lpf-spotify-client, spotify-client | Spotify's own app, built here by lpf from RPM Fusion's recipe — until the recipe pointed at a download Spotify had taken down (Oct 2026); its web player in a Firefox window does the same. Update hands the three back to dnf, and repair removes lpf's account (pkg-build) and /var/lib/lpf |
 | papirus-icon-theme | every program shows its own icon, as its package ships it (the launcher, GTK, Qt, the notices): no icon pack over them; update hands it back to dnf |
 | fuzzel | the launcher is kawa-panel's own, as every menu already was: one process, one look, the sums answered as you type (fuzzel has no calculator); update hands it back to dnf |
@@ -178,11 +177,9 @@ before setup started plus the manifest — anything else is reported by name.
 | 7zip, file | yazi's archive previews and extraction; file types for the clipboard window |
 | zstd · unrar | File tools (Super+D, `kawa-file`): `.tar.zst` archives (tar runs zstd) · RAR archives and `.cbr` comics, extract only (RPM Fusion nonfree, RARLAB's own; Fedora's 7-Zip is built without RAR, and Fedora's own `unrar` is a wrapper for unrar-free, version 0.3 — RPM Fusion's, the newer, is the one dnf installs) |
 | google-noto-sans-cjk-vf-fonts | Japanese, Chinese and Korean in programs, web pages and subtitles |
-| flatpak | the play world's Steam and Bottles, per user, in the world's own home; never a system-wide remote |
-| gamescope | the world's screen, drawn on the card itself |
-| ntsync-autoload | Proton's faster synchronisation (in the play world) |
+| flatpak | Steam, Flathub's, per user; never a system-wide remote |
+| ntsync-autoload | Proton's faster synchronisation (`/dev/ntsync` at boot) |
 | steam-devices | Valve's rules that let a game open a controller (Bluetooth or USB); Steam in its Flatpak cannot install them, so the desktop does — listed so dnf's clean-up can never take it |
-| kbd | `chvt`: the screen back on the desktop when the play world ends |
 | smartmontools | a drive that starts to fail is said at once (smartd → a notice), smartctl -a reads it |
 | fwupd, pciutils, usbutils | firmware inside the devices (SSD, motherboard, dock), offered by update and applied by you · which device is which, and which driver holds it |
 | exfatprogs, dosfstools, ntfs-3g | the USB drives: check, repair and name exFAT and FAT sticks; NTFS opens whatever NTFS driver the kernel has |

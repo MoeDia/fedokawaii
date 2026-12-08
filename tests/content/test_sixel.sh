@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tests/content/test_sixel.sh — the two picture helpers the books, clipboard and wallpaper
+# tests/content/test_sixel.sh — the two picture helpers the clipboard and wallpaper
 # windows draw with: kawa-sixel (a picture → a sixel, its ground left undrawn) read back
 # pixel by pixel (sixel.py), and kawa-cell (the terminal's cell size) in a terminal of its
 # own (pty_run.py) that answers, answers late, answers nonsense or never answers.

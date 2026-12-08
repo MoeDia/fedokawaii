@@ -79,12 +79,6 @@ SYNCPLAY_PATCH=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/src/syncplay/syn
 LOCALSEND_TAG=v1.18.2
 LOCALSEND_ASSET=LocalSend-1.18.2-linux-x86-64.tar.gz
 LOCALSEND_SHA256=287690a9a8eb6da9c83cc97b3e3030ac67daf32a7331fcf307d0939300658d16
-# umu-launcher (S193): runs a Windows game from a prefix with a Proton of its own. Fedora 45 has no package;
-# upstream's zipapp, 1.4.4 (tag of 25 Jul 2026), SHA-256 measured 21 Nov 2026 from the release file
-# https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.4.4
-UMU_TAG=1.4.4
-UMU_ASSET=umu-launcher-1.4.4-zipapp.tar
-UMU_SHA256=eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851
 BLESH_REPO=https://github.com/akinomyoga/ble.sh.git
 BLESH_COMMIT=d81fd54feb0d996fdff20dca27eaf0201f7015cc
 
@@ -112,7 +106,6 @@ pinned_files() {
   done
   echo "$TERM_FACE_URL $TERM_FACE_SUM"
   echo "$(up_url localsend/localsend "$LOCALSEND_TAG" "$LOCALSEND_ASSET") $LOCALSEND_SHA256"
-  echo "$(up_url Open-Wine-Components/umu-launcher "$UMU_TAG" "$UMU_ASSET") $UMU_SHA256"
 }
 
 # The git sources setup builds from GitHub come on the stick as well: one git bundle each (its pinned
@@ -297,51 +290,6 @@ install_localsend() {   # the pinned release, whole, into ~/.local/share/localse
   ok "LocalSend $LOCALSEND_TAG → ~/.local/share/localsend (localsend)"
 }
 localsend_current() { [[ $(up_tag localsend) == "$LOCALSEND_TAG" && -x $(localsend_dir)/localsend_app ]]; }
-
-umu_dir() { echo "$TARGET_HOME/.local/share/umu"; }
-install_umu() {   # the pinned zipapp → ~/.local/share/umu/umu-run (yours; the runtime umu itself keeps there stays)
-  local dir; dir=$(umu_dir)
-  if [[ $(up_tag umu) == "$UMU_TAG" && -x $dir/umu-run ]]; then log "umu $UMU_TAG — in place"; return 0; fi
-  fetch_pinned "$(up_url Open-Wine-Components/umu-launcher "$UMU_TAG" "$UMU_ASSET")" "$UMU_SHA256" || return 1
-  as_user mkdir -p -- "$dir" || return 1
-  tar -xf "$REL_DIR/$UMU_ASSET" -C "$REL_DIR/x" --no-same-owner 2>/dev/null || { log "umu archive unreadable"; return 1; }
-  [[ -f $REL_DIR/x/umu/umu-run ]] || { log "umu-run not found inside the umu $UMU_TAG archive"; return 1; }
-  user_put 0755 "$dir/umu-run" <"$REL_DIR/x/umu/umu-run" || return 1   # (root reads its private copy, you write)
-  record_tag umu "$UMU_TAG"; rm -rf "$REL_DIR"
-  ok "umu $UMU_TAG → ~/.local/share/umu (umu-run)"
-}
-# GE-Proton (S195): the newest release, added beside the ones there — never replacing or removing one (a game
-# may be set to it). Not pinned: it is what the owner updates for; the release's own .sha512sum checks it.
-GE_REPO=GloriousEggroll/proton-ge-custom
-ge_dir() { echo "$TARGET_HOME/.local/share/Steam/compatibilitytools.d"; }
-install_ge_proton() {
-  local tag url dir tmp asset
-  tag=$("${CURL[@]}" -o /dev/null -w '%{url_effective}' -I -L "https://github.com/$GE_REPO/releases/latest" 2>/dev/null) || tag=
-  tag=${tag##*/}; [[ $tag == GE-Proton* ]] || { log "the newest GE-Proton could not be read"; return 1; }
-  dir=$(ge_dir)
-  if [[ -x $dir/$tag/proton ]]; then log "$tag — in place"; return 0; fi
-  # the assets are named TAG-x86_64.tar.gz / .sha512sum (api.github.com/repos/$GE_REPO/releases/latest, read 2026-11-21)
-  tmp=$(mktemp -d "$KAWA_TMP/ge.XXXXXX"); url=https://github.com/$GE_REPO/releases/download/$tag; asset=$tag-x86_64
-  retry 3 10 "${CURL[@]}" -o "$tmp/$asset.tar.gz" "$url/$asset.tar.gz" && "${CURL[@]}" -o "$tmp/$asset.sha512sum" "$url/$asset.sha512sum" \
-    || { rm -rf "$tmp"; log "download failed: $url"; return 1; }
-  (cd "$tmp" && sha512sum -c --status "$asset.sha512sum") || { rm -rf "$tmp"; log "$tag: its SHA-512 is not the release's — refused"; return 1; }
-  as_user mkdir -p -- "$dir" || return 1
-  as_user tar -xzf - -C "$dir" --no-same-owner <"$tmp/$asset.tar.gz" || { rm -rf "$tmp"; log "could not write ${dir/#$TARGET_HOME/\~}"; return 1; }
-  rm -rf "$tmp"; ok "$tag → ~/.local/share/Steam/compatibilitytools.d"
-}
-# umu's own runtime (steamrt4) is fetched by umu on its first launch (VM run 21 Nov: "Downloading steamrt4"), so
-# the update does that first launch, once, with a throw-away prefix; asobi's launches then find it in place (S195).
-install_umu_runtime() {
-  local dir newest p; dir=$(umu_dir)
-  compgen -G "$dir/steamrt4/steamrt4_platform_*" >/dev/null && { log "umu runtime — in place"; return 0; }
-  p=$(printf '%s\n' "$(ge_dir)"/GE-Proton*/ | sort -V | tail -n1); p=${p%/}
-  [[ -x $p/proton ]] || { log "umu runtime: no GE-Proton to fetch it with"; return 1; }
-  newest=$(as_user mktemp -d) || return 1
-  as_user env WINEPREFIX="$newest/prefix" PROTONPATH="$p" GAMEID=umu-default "$dir/umu-run" "" >/dev/null 2>&1
-  as_user rm -rf -- "$newest"
-  compgen -G "$dir/steamrt4/steamrt4_platform_*" >/dev/null || { log "umu runtime could not be fetched"; return 1; }
-  ok "umu runtime (steamrt4) → ~/.local/share/umu"
-}
 
 retire_upstream() {   # UPSTREAM_RETIRED out: each binary (only one its record says we put there) and its record
   local n

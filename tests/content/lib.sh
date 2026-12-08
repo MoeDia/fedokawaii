@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # tests/content/lib.sh — what the content helpers' tests share, on top of tests/lib/harness.sh:
 # the real tools some checks need (found before the sandbox narrows PATH), a terminal of
-# their own (pty_run.py), a sixel reader (sixel.py), small real books and pictures
-# (make_books.py) and a stand-in clipboard history (fake_cliphist.py).
+# their own (pty_run.py), a sixel reader (sixel.py), small real documents and pictures
+# (make_files.py) and a stand-in clipboard history (fake_cliphist.py).
 . "$(dirname "${BASH_SOURCE[0]}")/../lib/harness.sh"
 C=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
@@ -25,7 +25,7 @@ jget() { python3 -I -c 'import json,sys; d=json.load(sys.stdin)
 for k in sys.argv[1:]: d = d[int(k)] if isinstance(d, list) else d.get(k)
 print(json.dumps(d) if isinstance(d, (list, dict)) else d)' "$@"; }
 
-mk() { python3 -I "$C/make_books.py" "$@"; }               # mk KIND OUT ARG… (make_books.py)
+mk() { python3 -I "$C/make_files.py" "$@"; }               # mk KIND OUT ARG… (make_files.py)
 
 # a PATH without one program: links to the sandbox's stubs, the repository's bin and every
 # program in /usr/local/bin, /usr/bin and /bin, but that one — so "missing" is missing,

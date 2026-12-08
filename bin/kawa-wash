@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# kawa-wash — the one transition of a theme switch or a new wallpaper, drawn by dwl itself
-# (dwl.patch: the wash; docs/design-system.md §11): the screen as it is laid over everything,
-# the change made under it, then the new theme grows in a circle from the sun or moon over the old
-# picture, a hard edge on the wallpapers pixel grid, over 0.7 s —
-# the pointer taking the new theme the moment the circle reaches it. Clicks go through it all.
+# kawa-wash — a theme switch or a new wallpaper made unseen, then shown at once (dwl.patch: the
+# wash; docs/design-system.md §11, S225.17): the screen as it is laid over everything, the change
+# made under it piece by piece, then the cover gone in one frame — the new mood whole, the pointer
+# with it. Clicks go through it all.
 #
 #   kawa-wash cover   lay it (returns once it is on, 1 s at most: a change is never held up)
-#   kawa-wash go      wash it off (the change is made)
+#   kawa-wash go      take it off at once (the change is made)
 #   kawa-wash drop    take it away at once, the final state (another switch pressed meanwhile)
 #
 # kawa-theme and kawa-wallpaper call it. Outside the desktop (no dwl to ask): nothing, at once;
-# dwl lays none under the lock, with animations off, or on a screen that is off.
+# dwl lays none under the lock, or on a screen that is off.
 set -u
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
 run=${XDG_RUNTIME_DIR:-/run/user/$UID}

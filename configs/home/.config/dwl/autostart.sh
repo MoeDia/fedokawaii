@@ -59,7 +59,7 @@ systemctl --user start grub-boot-success.timer 2>/dev/null
 # keep CMD… — run a session helper and start it again whenever it stops while the
 # session runs: a crash, and a clean end too (foot --server answers a pkill with status 0, and
 # Super+Return then opened nothing until the next login). KEEP_ONCE=1 set before it: its clean
-# end is its work done (the browser's warm-up, dwl's status read to its end). Five stops inside a minute give up with a notice rather than
+# end is its work done (dwl's status read to its end). Five stops inside a minute give up with a notice rather than
 # loop; one that is not installed is said once. swayidle alone is never given up on (it locks
 # the screen before every sleep): five crashes in a minute pause it 30 s instead, with sleep
 # blocked meanwhile (systemd-inhibit), and a notice the first time. dwl ends every one of

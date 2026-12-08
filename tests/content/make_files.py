@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make_books.py KIND OUT [ARG…] — small real files for the books and clipboard tests, made
+"""make_files.py KIND OUT [ARG…] — small real files for the clipboard and file tests, made
 from nothing but the standard library (no ImageMagick, no PIL):
 
   png OUT W H RRGGBB [RRGGBB]     a picture; with a second colour, a centred block of it
@@ -103,7 +103,7 @@ def main(a):
         con.commit()
         con.close()
     else:
-        sys.exit("make_books: unknown kind " + kind)
+        sys.exit("make_files: unknown kind " + kind)
 
 
 if __name__ == "__main__":

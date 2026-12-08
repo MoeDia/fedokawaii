@@ -26,7 +26,7 @@ PARAGRAPH = 150
 KNOWN = {
     "PC", "USB", "GB", "MB", "KB", "OK", "ID",
     "INSERT", "NORMAL", "VISUAL", "WARN", "FAIL", "HEALTHY", "WORKS", "WITH", "WARNINGS", "BROKEN",
-    "VERDICT", "BOOT", "AUD", "HELLO", "FROM", "CALL", "TEXT", "MOON", "ASOBI", "README", "HEAD", "GET",
+    "VERDICT", "BOOT", "AUD", "HELLO", "FROM", "CALL", "TEXT", "MOON", "README", "HEAD", "GET",
     "LS", "FAILED", "NAME", "FILE", "INDENT", "DOJO", "HISTFILE", "ADM",   # (a man page's placeholders, variables, a terminal's name)
 }
 # … and, in a lesson of that software, its language's own words (PostgreSQL 18, appendix C: SQL Key Words,

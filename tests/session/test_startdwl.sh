@@ -11,7 +11,10 @@ setup() {   # setup — start-dwl rendered as setup.sh installs it, its /usr/loc
   sandbox
   BIN=$TMP/root/usr/local/bin; mkdir -p "$BIN" "$TMP/shbin"
   sed -e 's|@KB_LAYOUTS@|us,ara|' -e 's|@KB_TOGGLE@|grp:alt_shift_toggle|' -e "s|/usr/local/bin/dwl|$BIN/dwl|g" \
-    -e "s|/etc/profile.d/fedokawaii-home.sh|$REPO/configs/setup/fedokawaii-home.sh|" "$REPO/configs/setup/start-dwl" >"$TMP/start-dwl"
+    -e "s|/etc/profile.d/fedokawaii-home.sh|$REPO/configs/setup/fedokawaii-home.sh|" \
+    -e "s|/etc/profile.d/flatpak.sh|$TMP/flatpak.sh|g" "$REPO/configs/setup/start-dwl" >"$TMP/start-dwl"
+  # (flatpak's profile script, a stand-in: your installation's exports first, as the real one puts them)
+  printf 'export XDG_DATA_DIRS="${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"\n' >"$TMP/flatpak.sh"
   cp "$BASH" "$TMP/shbin/sh"             # bash started as sh: its POSIX mode, Fedora's /bin/sh (a copy, not a link)
   # the autostart: only says that it ran (dwl runs it through sh -c, as the real dwl does)
   mkdir -p "$HOME/.config/dwl"
@@ -59,6 +62,7 @@ for v in "XDG_DATA_HOME=$HOME/.local/share" "XDG_STATE_HOME=$HOME/.local/state" 
          "RUSTUP_HOME=$HOME/.local/share/rustup" "HISTFILE=$HOME/.local/state/bash/history" "NPM_CONFIG_CACHE=$HOME/.cache/npm"; do
   eq "$(envof dwl "${v%%=*}")" "${v#*=}" "the session keeps programs' files in place: ${v%%=*}"
 done
+has "$(envof dwl XDG_DATA_DIRS)" "$HOME/.local/share/flatpak/exports/share" "Flatpak's exports: Steam in the launcher"
 [[ -d $HOME/.local/state/bash ]] && _ok || _no "the history's folder made"
 for v in XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=dwl XDG_CURRENT_DESKTOP=wlroots XKB_DEFAULT_LAYOUT=us,ara \
          XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle "QT_QPA_PLATFORM=wayland;xcb" QT_QPA_PLATFORMTHEME=qt6ct \

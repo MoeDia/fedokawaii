@@ -1,6 +1,0 @@
-# /etc/pam.d/kawa-asobi — the play world's session (kawa-asobi.service). No auth stack: systemd
-# never authenticates, and nothing else names this file. pam_systemd makes it a seat session on
-# its VT.
-account  required  pam_unix.so
-session  required  pam_unix.so
-session  required  pam_systemd.so class=user type=wayland

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# tests/look/test_wash.sh — kawa-wash, the one transition's three words to dwl (its fifo,
+# tests/look/test_wash.sh — kawa-wash, a theme switch's three words to dwl (its fifo,
 # $XDG_RUNTIME_DIR/dwl-warm): "cover" waits for dwl's "covered" (a fifo of its own in the runtime
 # folder, gone afterwards) and never holds a change up for more than a second; "go" and "drop" are
-# one line each; outside the desktop, nothing at once. dwl's side (the snapshot, the bleed, the
+# one line each; outside the desktop, nothing at once. dwl's side (the snapshot, the cover gone at once, the
 # pointer) is tools/regress/wash.sh: headless, on the GPU.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
@@ -41,7 +41,7 @@ rc 0 kawa-wash go; rc 0 kawa-wash drop
 wait "$dw"
 eq "$(cat "$TMP/lines")" "wash go"$'\n'"wash drop"
 
-case_ "kawa-theme and kawa-wallpaper ask for it: covered before the change, washed off after it (the old kawa-saver --wash gone)"
+case_ "kawa-theme and kawa-wallpaper ask for it: covered before the change, the cover off after it (the old kawa-saver --wash gone)"
 has "$(sed -n '/^wash_begin()/,/^}/p' "$REPO/bin/kawa-theme")" "kawa-wash cover"
 has "$(sed -n '/^wash_end()/,/^}/p' "$REPO/bin/kawa-theme")" "kawa-wash go"
 has "$(cat "$REPO/bin/kawa-theme")" "kawa-wash drop" "a press during a switch drops its wash"

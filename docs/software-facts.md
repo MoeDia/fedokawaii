@@ -83,13 +83,13 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 
 | Claim (file) | Result | Source |
 |---|---|---|
-| The F rows from "Notifications" to "Play world" of PACKAGES.md (mako, libnotify, gtklock, swayidle, swaybg, wlr-randr, wayland-utils, wl-clipboard, cliphist, cava, ddcutil, wtype, both portals, xdg-terminal-exec, lxqt-policykit, udiskie, udisks2, exfatprogs, dosfstools, ntfs-3g, zathura, mupdf, stockfish, qpdf, poppler-utils, ghostscript, xournalpp, tesseract, qrencode, qalculate, mpv, mpv-mpris, yt-dlp, uv, rustup, ShellCheck, btop, visidata, gdu, ripgrep, fd-find, tuned, restic, podman, flatpak, gamescope) are Fedora 45 packages | true, all 47 found: e.g. mako 1.11.0-2.fc45, gtklock 4.0.0-4.fc45, cava 0.10.2-8.fc45, mpv 0.41.0-10.fc45, uv 0.13.5-3.fc45, gamescope 3.16.29-1.fc45, flatpak 1.19.0^really1.18.4-1.fc45 | Fedora 45 repositories (`dnf repoquery --releasever=45 --available`) |
+| The F rows from "Notifications" to "Steam" of PACKAGES.md (mako, libnotify, gtklock, swayidle, swaybg, wlr-randr, wayland-utils, wl-clipboard, cliphist, cava, ddcutil, wtype, both portals, xdg-terminal-exec, lxqt-policykit, udiskie, udisks2, exfatprogs, dosfstools, ntfs-3g, zathura, mupdf, stockfish, qpdf, poppler-utils, ghostscript, xournalpp, tesseract, qrencode, qalculate, mpv, mpv-mpris, yt-dlp, uv, rustup, ShellCheck, btop, visidata, gdu, ripgrep, fd-find, tuned, restic, podman, flatpak, gamescope) are Fedora 45 packages | true, all 47 found: e.g. mako 1.11.0-2.fc45, gtklock 4.0.0-4.fc45, cava 0.10.2-8.fc45, mpv 0.41.0-10.fc45, uv 0.13.5-3.fc45, gamescope 3.16.29-1.fc45, flatpak 1.19.0^really1.18.4-1.fc45 | Fedora 45 repositories (`dnf repoquery --releasever=45 --available`) |
 
 ## F rows — batch 7, re-checked 2026-11-10
 
 | Claim (file) | Result | Source |
 |---|---|---|
-| The last F rows of PACKAGES.md ("Office" to "Base", plus the Drivers row's F packages) are Fedora 45 packages | true for all 60 names: libreoffice 26.8.2.2-2.fc45, mpv 0.41.0-10, yt-dlp 2026.10.21-2, nodejs24 24.18.0-4, podman 6.1.3-1, gamescope 3.16.29-1, ntsync-autoload 11.20-1, gcc 16.2.1-3, NetworkManager 1.58.1-3, fwupd 2.1.9-1 and the rest | Fedora 45 repositories (`dnf repoquery -q --releasever=45 --available --latest-limit=1`), read 2026-11-10 |
+| The last F rows of PACKAGES.md ("Office" to "Base", plus the Drivers row's F packages) are Fedora 45 packages | true for all 60 names: libreoffice 26.8.2.2-2.fc45, mpv 0.41.0-10, yt-dlp 2026.10.21-2, nodejs24 24.18.0-4, podman 6.1.3-1, ntsync-autoload 11.20-1, gcc 16.2.1-3, NetworkManager 1.58.1-3, fwupd 2.1.9-1 and the rest | Fedora 45 repositories (`dnf repoquery -q --releasever=45 --available --latest-limit=1`), read 2026-11-10 |
 
 | Guide: "zathura rotation has no key, because `r` reloads here"; "imv cannot edit" | true: zathura's own default is `r` rotate, `R` reload (zathura(1) 2026.07.18); our zathurarc line 24 maps `r reload`, so rotate has no key. imv 5.0.1 has rotate/flip as view commands only, no editing or saving (imv(1)) | installed man pages, `rpm -q imv zathura` (read 10 Nov 2026, on the PC's release; same upstream versions as F45 not re-checked) |
 
@@ -100,20 +100,6 @@ Source: COPR API, https://copr.fedorainfracloud.org/api_3/ (project and build/li
 | "imv has no include" (themes/*/imv); "wiremix has no include" (themes/*/wiremix.toml) | true: imv(1) 5.0.1 has no include or source directive; the shipped /usr/share/doc/wiremix/wiremix.toml 0.11.0 has none either (its only "include" is about tags) | `man imv`, `rpm -q imv wiremix`, the wiremix.toml in `rpm -ql wiremix` (installed 44 builds; read 2026-11-10) |
 | "Fedora's 7-Zip has no RAR" (yazi.toml, kawa-rar) | true: `7z i` on 7zip 26.04-1 (the PC's build) lists no Rar format; 7zip 26.04-1.fc45 is in the Fedora 45 repo | `7z i`, `dnf --releasever=45 repoquery --available 7zip` |
 | Remaining config comments with "cannot / has no" (zathura key, udiskie, gtk.css) | own-config statements or checked earlier (zathura batch 8); no third-party claim left unchecked | grep of configs/ and bin/, 2026-11-10 |
-
-## asobi: own games (S193), read 2026-11-20
-
-Choice: **umu-launcher with one prefix per game and a GE-Proton or Steam Proton per game** (not Bottles: its CLI exists but it is a GUI-first Flatpak manager with its own runner store, a second tool for the same job).
-
-| Claim | Result | Source |
-|---|---|---|
-| umu runs an exe in a given prefix with a given Proton | true: `WINEPREFIX=~/foo PROTONPATH=~/GE-Proton9-4 umu-run foo.exe`; `GAMEID` arbitrary (default umu-default); a prefix alone: `umu-run ""`; `PROTONPATH` takes a path, a version name or a codename, default UMU-Proton | https://github.com/Open-Wine-Components/umu-launcher and docs/umu.1.scd (no date shown on the pages) |
-| umu fetches the Steam Linux Runtime by itself into `~/.local/share/umu` | true; `UMU_RUNTIME_UPDATE=0` "disables automatic updates"; whether it also blocks the FIRST download is not documented | same README and man page |
-| No-fetch switch for Proton | none documented; a path in `PROTONPATH` means nothing to fetch; only the codename `GE-Proton` or an unset PROTONPATH makes umu download. So asobi always passes a full path, and a test launches with the network off | same man page |
-| GE-Proton outside Steam is supported only via umu; latest GE-Proton11-12, 03 Nov (year not shown); native install into `~/.steam/steam/compatibilitytools.d` | true; the tarball name `GE-Proton11-12-x86_64.tar.gz` is inferred from the README's install script, not seen on the release page | https://github.com/GloriousEggroll/proton-ge-custom and /releases/latest |
-| umu-launcher 1.4.4 (tag 25 Jul 2026): Fedora 45 has NO package (`dnf repoquery 'umu*'` and `dnf search umu` on the PC, 20 Nov: nothing). Upstream release assets: `umu-launcher-1.4.4-zipapp.tar` and rpms for two earlier releases only. So the route is the zipapp (no rpm built for 45), fetched only by Super+U update | https://github.com/Open-Wine-Components/umu-launcher/releases/latest (api read 20 Nov 2026) |
-| Bottles has a CLI | true: `bottles-cli new/run/edit`, runners by name | https://docs.usebottles.com/advanced/cli.md |
-| Wine's `explorer /desktop=name,WxH` | STILL NOT verified: Fedora's wine 11.21 man page (wine-common rpm, read 20 Nov) says only that `wine explorer` is a shipped executable; the option is not in it. Check by running it in the VM against the Proton's own wine (step 3), not from memory | `dnf download wine-common`, man1/wine.1 |
 
 ## Not yet audited (honest list)
 

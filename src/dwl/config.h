@@ -52,31 +52,20 @@ static float focuscolor[3][4]              = { PCOLOR(SHU), PCOLOR(SHADOW1), PCO
 static float urgentcolor[3][4]             = { PCOLOR(ASAGI), PCOLOR(SHADOW1), PCOLOR(SHADOW2) };
 static const float fullscreen_bg[]         = {0.059f, 0.055f, 0.047f, 1.0f};
 
-/* animations (dwl.patch; docs/design-system.md §11, S206: one family, two curves — de 1 − (1 − p)³ for
- * the desk, nagare (smootherstep) for the whole screen; whole pixels, nothing fades, nothing bounces):
- * a window, a menu, a notice unrolls from its top edge and rolls up into it; tiled windows making room
- * and a workspace move slide; the lock and the saver roll down over the desktop and up off it on the
- * lacquer rod; a theme switch is the circle. Stepped by the screen's own refreshes; never a full-screen
- * window. 0: everything at once */
+/* motion (dwl.patch; docs/design-system.md §11, S225.18): only a window moves — shown, it unrolls from
+ * its top edge; closed or put away, it rolls back up into it (de: 1 − (1 − p)³, whole pixels, stepped
+ * by the screen's own refreshes; nothing fades). Everything else — a workspace, a layout change, the
+ * lock, a theme switch, a menu, a notice — is there or gone at once. 0: windows at once too */
 static const int animations                = 1;
-static const unsigned int anim_open_ms     = 180;  /* an unroll: a window, a warm window shown (de) */
-static const unsigned int anim_close_ms    = 140;  /* …its roll-up: closed, put away (de) */
-static const unsigned int anim_slide_ms    = 180;  /* tiled windows making room (de) */
-static const unsigned int anim_tag_ms      = 260;  /* a workspace move: the slide (de) */
-static const unsigned int anim_lock_ms     = 720;  /* the lock rolling down over the desktop (nagare) */
-static const unsigned int anim_unlock_ms   = 600;  /* …and up off it, the password right (nagare) */
-static const unsigned int anim_wash_ms     = 640;  /* a theme switch, a new ground: the circle (nagare) */
-static const unsigned int anim_wash_hold_ms = 3000; /* …a cover never told to go goes then */
-/* layer surfaces, by their namespace (§11): a menu, a dialog, a notice unrolls (de) and rolls up; a menu
- * stays mounted while shown (its two rods and the silk round its frame); the saver rolls up off the
- * desktop as the lock (nagare; over the lock, the same picture awake: at once). Any other (the bar, the
- * level display, the ground, the cover): at once */
-static const LayerAnim layeranims[] = {
-	/* namespace        in ms  out ms  mounted */
-	{ "kawa-panel",     180,   140,    1 },
-	{ "kawa-dialog",    180,   140,    0 },
-	{ "notifications",  180,   140,    0 },
-	{ "kawa-saver",     0,     600,    0 },
+static const unsigned int anim_open_ms     = 180;  /* a window's unroll */
+static const unsigned int anim_close_ms    = 140;  /* …its roll-up: closed, put away */
+static const unsigned int anim_wash_hold_ms = 3000; /* a theme switch's cover (the screen held as it was
+                                                     * while the switch is made, then gone at once)
+                                                     * never told to go goes then */
+/* layer surfaces shown and gone at once (S225.18); a menu, by its namespace, framed as a scroll while
+ * shown: its two rods and the silk round its frame (dwl.patch layermount) */
+static const Mount mounts[] = {
+	{ "kawa-panel" },
 };
 
 /* tagging - TAGCOUNT must be no greater than 31 */
@@ -90,7 +79,7 @@ static const Rule rules[] = {
 	 * (dwl.patch: "=text" matches that exact app-id or title, plain text any that holds it) */
 	/* popups open floating and centred (dwl.patch), and close when they lose the focus:
 	 * "float" is the app-id kawa-term --float gives the desktop's own windows (the system menu,
-	 * notes, the clipboard, books, btop …; the small menus are kawa-panel's, not windows) */
+	 * notes, the clipboard, btop …; the small menus are kawa-panel's, not windows) */
 	{ "=float",               NULL,       0,            1,           -1 },
 	/* dialogs that float but stay while you answer them: the file dialog (kawa-pick) every
 	 * app's "Open"/"Save as" opens, and the password prompt for admin rights */
@@ -180,12 +169,9 @@ static const Key keys[] = {
 	{ MODKEY,          XKB_KEY_v,                 warm,             {.v = "clip"} },
 	{ MODKEY,          XKB_KEY_z,                 spawn,            SHCMD("kawa-shrink") },
 	{ MODKEY,          XKB_KEY_d,                 spawn,            SHCMD("kawa-file") },
-	{ MODKEY,          XKB_KEY_r,                 spawn,            SHCMD("kawa-books") },
 	{ MODKEY,          XKB_KEY_n,                 warm,             {.v = "notes"} },
 	{ MODKEY,          XKB_KEY_u,                 spawn,            SHCMD("kawa-system") },
 	{ MODKEY|SHIFT,    XKB_KEY_u,                 spawn,            SHCMD("kawa-config") },
-	/* the play world on its own VT (ASOBI, kawa-asobi); the same chord in there comes back */
-	{ MODKEY,          XKB_KEY_g,                 spawn,            SHCMD("kawa-asobi enter") },
 	{ MODKEY|SHIFT,    XKB_KEY_n,                 spawn,            SHCMD("makoctl dismiss -a") },
 	{ MODKEY,          XKB_KEY_Escape,            spawn,            SHCMD("kawa-lock --sleep") },
 	{ MODKEY|SHIFT,    XKB_KEY_e,                 spawn,            SHCMD("kawa-power") },

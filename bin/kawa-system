@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# kawa-system — Super+U: the system's menu, in the family (docs/design-system.md §3; the design of
-# 17 Nov 2026, S154.5: few choices, plain words): update, undo last update / learn, typing, chess,
-# play. A row each with its sign and its own letter; Enter, a click or the letter opens it; Esc, or
+# kawa-system — Super+U: the system's menu, in the family (docs/design-system.md §3; S154.5, S225.14:
+# few choices, plain words): update, undo last update / learn, typing, chess. A row each with its sign and its own letter; Enter, a click or the letter opens it; Esc, or
 # Super+U again, closes the menu (--help: this text).
 #   update            the update, in a window of its own (fedokawaii --job update)
 #   undo last update  the snapshots in a window of its own: pick the one from before, type yes
 #   learn             today's lesson (kawa-learn)
 #   typing            the typing practice (kawa-typing)
 #   chess             chess (kawa-chess)
-#   play              the play world (kawa-asobi)
 # Exit: 0 opened, or the menu closed · 2 wrong use.
 set -u
 case ${1:-} in
@@ -26,7 +24,6 @@ line ""
 line row "$ICON_SIGN_LEARN_BAR" learn "" "" l
 line row "$ICON_SIGN_TYPING_BAR" typing "" "" t
 line row "$ICON_SIGN_CHESS_BAR" chess "" "" c
-line row "$ICON_SIGN_PLAY_BAR" play "" "" p
 
 i=$(printf '%s\n' "${rows[@]}" | kawa-menu --index --family) || exit 0
 case $i in
@@ -35,6 +32,5 @@ case $i in
   3) exec kawa-term --app kawa-learn lessons kawa-learn ;;
   4) exec kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing ;;
   5) exec kawa-chess --window ;;
-  6) exec kawa-asobi --window ;;
 esac
 exit 0

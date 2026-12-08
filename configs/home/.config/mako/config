@@ -76,7 +76,7 @@ on-button-left=invoke-default-action
 [app-name=foryou]
 on-button-left=invoke-default-action
 
-# what was held back during a share or a game (kawa-hush): "3 notices while you shared",
+# what was held back during a share (kawa-hush): "3 notices while you shared",
 # 8 s, and a click lists them
 [app-name=notices]
 default-timeout=8000
@@ -116,12 +116,3 @@ group-by=none
 
 [mode=sharing urgency=critical]
 invisible=0
-
-# while the play world is in front (kawa-hush on game, from kawa-asobi-root): the same rules
-[mode=game]
-invisible=1
-group-by=none
-
-[mode=game urgency=critical]
-invisible=0
-

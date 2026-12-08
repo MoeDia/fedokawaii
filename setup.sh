@@ -70,7 +70,6 @@ source "$REPO_DIR/lib/pace.sh"
 source "$REPO_DIR/lib/update/update.sh"
 source "$REPO_DIR/lib/update/fixer.sh"
 source "$REPO_DIR/lib/update/move.sh"
-source "$REPO_DIR/lib/asobi.sh"
 load_conf "$REPO_DIR"
 
 # The error report, on stderr. Inside a $(…), a <(…) or a pipeline (errtrace hands the trap
@@ -2191,6 +2190,21 @@ s_nvim_plugins() {   # (the config comes first, as the theme will install it: it
 # (each download bounded: a quarter of an hour for uv's Python, half an hour for Rust's
 # toolchain — a server that stalls never holds the run for ever)
 s_claude() { AS=as_user claude_user; }   # (lib/claude.sh; vendor/one-md pinned in its PIN)
+
+# Steam, a plain app (S225.9): Flathub's, per user, in the launcher by its own desktop file. No
+# system-wide remote, ever: the package's own service that would add Fedora's is masked
+s_steam() {
+  local r
+  dnf_install "${PKG_STEAM[@]}"
+  modprobe ntsync 2>/dev/null || true             # now too, not only from the next boot on
+  systemctl mask --quiet flatpak-add-fedora-repos.service
+  for r in $(flatpak remotes --system --show-disabled --columns=name 2>/dev/null); do
+    flatpak remote-delete --system --force "$r" >/dev/null 2>&1 || true
+  done
+  (cd / && run as_user flatpak --user remote-add --if-not-exists flathub "$STEAM_FLATHUB")
+  (cd / && run as_user flatpak --user install -y --noninteractive --or-update flathub "$STEAM_APP")
+  (cd / && run as_user flatpak --user uninstall -y --noninteractive --unused)
+}
 s_dev() {
   local rc=0
   run as_user timeout 900 uv python install --quiet || rc=1
@@ -2430,42 +2444,6 @@ smart_said() {   # what smartd found (its environment), as a notice kept until c
   [[ -n ${SMARTD_MESSAGE:-} ]] || return 0
   as_user kawa-foryou add "drive-${SMARTD_FAILTYPE:-health}" "a drive reports a problem (${SMARTD_DEVICE:-unknown})" "${SMARTD_MESSAGE:0:160} · make a backup now: quick settings → backup"
 }
-# s_jellyfin — the media server (lib/manifest.sh, port 8096 LAN only: configs/setup/net-allow.list).
-# Films, series and anime live in ~/media; the service user reads them through an ACL (search
-# only on the home itself, read on ~/media, default entries so new files follow), the rest of the
-# home stays closed. Started, never configured: the first-run wizard is the owner's (S190)
-s_jellyfin() {
-  pkg_installed jellyfin || return 0
-  local d
-  for d in films series anime; do as_user mkdir -p "$TARGET_HOME/media/$d"; done
-  as_user tee "$TARGET_HOME/media/README.txt" >/dev/null <<'TXT'
-Jellyfin reads this folder. One folder per title, the year in brackets:
-  films/Spirited Away (2001)/Spirited Away (2001).mkv
-  series/Cowboy Bebop (1998)/Season 01/Cowboy Bebop S01E01.mkv   (specials: Season 00)
-  anime/ the same as series
-Subtitles sit next to the video, named like it plus a language code and, if needed, a flag:
-  Spirited Away (2001).en.srt   Spirited Away (2001).ar.srt
-  Spirited Away (2001).en.forced.srt   Spirited Away (2001).en.sdh.srt
-  anime keeps its .ass files, named the same way.
-Open http://localhost:8096 (the TV and phone: this PC's address, port 8096).
-TXT
-  setfacl -m u:jellyfin:x "$TARGET_HOME"
-  setfacl -R -m u:jellyfin:rX "$TARGET_HOME/media"
-  setfacl -R -d -m u:jellyfin:rX "$TARGET_HOME/media"
-  # the server sees nothing of the home but ~/media: the ACL above lets it through the home, and every folder there
-  # that others may enter (~/.config, ~/.local and the like) would be open to it (sec1); an empty /home, the media folder in it
-  # read-only (systemd.exec: ProtectHome=tmpfs is for this, with BindReadOnlyPaths=; its "-": a ~/media deleted never
-  # stops the server; man page of systemd 262, read 23 Nov 2026)
-  local unit=/etc/systemd/system/jellyfin.service.d/60-fedokawaii.conf want
-  want=$(printf '%s\n' "# installed by setup.sh — Jellyfin sees only the media folder of the home" "[Service]" "ProtectHome=tmpfs" "BindReadOnlyPaths=-$TARGET_HOME/media")
-  if [[ $(cat "$unit" 2>/dev/null) != "$want" ]]; then
-    write_file "$unit" <<<"$want"; systemctl daemon-reload; systemctl try-restart jellyfin.service || true
-  fi
-  systemctl enable --now jellyfin.service
-  # the wizard over the API: user dia, no password (LAN only), three libraries, VAAPI
-  install -m 0755 "$REPO_DIR/configs/setup/kawa-jellyfin-wizard" /usr/local/sbin/kawa-jellyfin-wizard
-  /usr/local/sbin/kawa-jellyfin-wizard "$TARGET_HOME" || warn "jellyfin wizard did not finish; run kawa-jellyfin-wizard $TARGET_HOME"
-}
 # s_report — the machine's health in one file (fedokawaii-report: ~/fedokawaii-report.txt),
 # made by itself once, at the first start of the finished desktop: it waits for your session,
 # reads everything (the install, verify, the journal, the session's parts, the network)
@@ -2628,7 +2606,6 @@ s_finalize() {
   systemctl enable --now fstrim.timer              # weekly TRIM (Fedora's preset, made explicit)
   s_scrub                                          # the monthly Btrfs scrub
   s_smart                                          # smartd: a failing drive said at once
-  s_jellyfin                                       # the media server, ~/media, LAN only
   s_report                                         # the health report, after the first start
   # the tidying before the baseline (a snapshot would keep every cached download for good) and
   # before the snapshot hooks (its autoremove is no change worth a snapshot); none of it can
@@ -2817,7 +2794,7 @@ phase3() {
   step "3.09 neovim's plugins (at the lock's commits)" s_nvim_plugins
   step "3.09b Python (uv) and Rust (rustup) to learn with" s_dev
   step "3.09c Claude Code: one-md, the addendum, his permission default" s_claude
-  step "3.10 the play world: asobi (Steam, Bottles)"   s_asobi
+  step "3.10 Steam (Flathub, per user)"                s_steam
   step "3.11 groups"                                   s_groups
   step "3.12 theme (only if chosen)"                   s_theme
   step "3.12b one kernel (the newest)"                 one_kernel
@@ -3197,7 +3174,7 @@ update_steps() {
   step_on "the local AI fixer" install_fixer
   step_on "ble.sh" install_blesh
   step_on "the tools this desktop no longer has" retire_upstream
-  step_on "the play world (its Flatpaks at their newest)" s_asobi
+  step_on "Steam (its Flatpak at its newest)" s_steam
   if ! tfc_current; then step_on "the yazi file dialog" build_filechooser; fi
   # (before the theme: its notices' config is written for this mako — an older one would not start)
   if ! mako_current; then step_on "the notices' mako (${MAKO_TAG:-}, the desktop's frame)" build_mako; fi
@@ -3478,8 +3455,7 @@ r_system() {     # failed units cleared, the session's own system pieces in plac
   guard_hooks
   s_scrub
   s_smart
-  s_jellyfin
-  s_report                         # (the first-start report's unit: an install that lost it runs it next start)
+  s_report                        # (the first-start report's unit: an install that lost it runs it next start)
   s_tuning
 }
 r_ports() { s_ssh; s_network; }   # SSH as SSH_SERVER says; the firewall as the list says
@@ -3543,9 +3519,6 @@ r_upstream() {   # release binaries and fonts present (each is a no-op when curr
   install_syncplay || rc=1
   install_blesh || rc=1
   install_localsend || rc=1
-  install_umu || rc=1
-  install_ge_proton || rc=1
-  install_umu_runtime || rc=1
   return "$rc"
 }
 # dwl itself: its own wlroots, the libraries under both, and the binary — built again from the
@@ -3659,9 +3632,7 @@ heal_all() {
   heal "the time zone ($TIMEZONE)" timedatectl set-timezone "$TIMEZONE"
   heal "inbound SSH ($SSH_SERVER), the firewall, the network's settings" r_ports
   heal "your session (linger, groups, fonts, secrets.sh mode)" r_user
-  heal "the play world (its user, its walls, its units)" asobi_base
-  ((net)) && heal "the play world's programs (Steam, Bottles)" asobi_programs
-  heal "gaming out of your account, into the play world" asobi_host_out
+  ((net)) && heal "Steam (Flathub, per user)" s_steam
   ((net)) && heal "dwl (its wlroots, libraries, binary)" r_dwl
   ((net)) && heal "release binaries, fonts, Syncplay, ble.sh" r_upstream
   ((net)) && heal "the yazi file dialog (termfilechooser ${TFC_TAG:-})" r_filechooser
@@ -3754,7 +3725,7 @@ trial_run() {
   step "T11 fonts, toolkit themes"        s_look
   step "T12 applications"                 s_apps
   step "T12b virtual machines"            s_virt
-  step "T13 the play world"               s_asobi
+  step "T13 Steam"                         s_steam
   step "T14 release downloads (checksummed)" s_upstream
   local s; for s in "${TRIAL_SKIPPED[@]}"; do log "skipped (a booted machine's): $s"; done
   run_summary "container trial: every package step done"

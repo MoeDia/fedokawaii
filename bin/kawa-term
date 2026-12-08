@@ -15,7 +15,7 @@
 #
 # kawa-term --float [--once NAME] [--dialog] [--locked-title] [--inks FILE] TITLE COLSxROWS -- CMD [ARG…] —
 # CMD in a small floating terminal window, titled TITLE (the bar shows it), and wait until it
-# closes. The desktop's popups open this way: the system menu, notes, the clipboard, books,
+# closes. The desktop's popups open this way: the system menu, notes, the clipboard,
 # the wallpaper, network, Bluetooth, btop, the mixer, the backup, and the change
 # menu's diff and apply windows.
 #

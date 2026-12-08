@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/static/test_notices.sh — every notice of the desktop is laid out alike: the app
-# (-a desktop · drives · backup · torrents · asobi · notices, the names mako's sections go by), the icon (a Sumi
+# (-a desktop · drives · backup · torrents · notices, the names mako's sections go by), the icon (a Sumi
 # Icons glyph — never a kanji (design-system §13) —, two spaces, then the title — or the picture itself with -i), a title in lower
 # case (a name stays as it is spelled: Bluetooth, Prowlarr), "--" before it, so a
 # title can never be read as an option; something missing that repair puts back is critical.
@@ -12,7 +12,7 @@ import re, sys, pathlib
 root = pathlib.Path(sys.argv[1])
 files = [p for d in ("bin", "configs/setup", "configs") for p in (root / d).rglob("*") if p.is_file()]
 files = [p for p in files if p.name != "fedokawaii-report" and p.suffix not in (".png", ".ttf", ".otf", ".pdf")]
-APPS = {"desktop", "drives", "backup", "torrents", "downloads", "notices", "foryou", "asobi"}
+APPS = {"desktop", "drives", "backup", "torrents", "downloads", "notices", "foryou"}
 NAMES = {"Bluetooth", "Prowlarr"}
 ICON = re.compile(r'^"(\$ICON_[A-Z_]+|\$\{ICON_[A-Z_]+:-[^}]*\}|\$SEAL|\$ICON|\$\(\. [^)]*ICON_[A-Z_]+"?\))  ')
 bad = []

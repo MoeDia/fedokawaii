@@ -174,8 +174,8 @@ int main(int argc, char **argv)
 	}
 	double frame = 1000.0 / 144, next = 0;
 	float front = front_max(), was = front;
-	if (fall) {
-		double fall_ms = art.plain ? PLAIN_FALL_MS : FALL_MS;
+	if (fall && !art.plain) {         /* (a plain scene comes at once: S225.18) */
+		double fall_ms = FALL_MS;
 		for (double t = 0; t < fall_ms; t += frame) {
 			front = (float)((1 - nagare(t / fall_ms)) * front_max());
 			paint_open(paint, opened, tiles, front, was);

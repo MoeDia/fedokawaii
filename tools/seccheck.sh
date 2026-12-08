@@ -3,8 +3,7 @@
 # pass or fix ("round": the round's own tooling, which r03 removes, --release counts it a fix; "his": what the
 # owner put there himself, outside the desktop, and only he changes: named, not counted).
 #   sudo bash tools/seccheck.sh [--release] [--scan] [--out FILE]
-#     --scan     also tools/portscan.sh (a stranger's view from the LAN and the world, every port): Jellyfin's
-#                line reads it; without it that line reads the firewall's own files
+#     --scan     also tools/portscan.sh (a stranger's view from the LAN and the world, every port)
 #     --out      the page also into FILE
 # The checks: every listening socket and who can reach it · every enabled service and timer (system and
 # his) and where it comes from · files others can write in his home and in /etc · the setuid and setgid
@@ -86,18 +85,6 @@ if ((SCAN)); then
     else line fix "a stranger's scan (portscan.sh)" "$(grep -E '✘|failed' <<<"$scan" | paste -sd' ' -)"; fi
   fi
 fi
-# Jellyfin: 8096 on the LAN zone, not on public
-if systemctl -q is-enabled jellyfin.service 2>/dev/null; then
-  pub=$(firewall-cmd --permanent --zone=public --list-ports 2>/dev/null) lan=$(firewall-cmd --permanent --zone="$NET_ZONE_LAN" --list-ports 2>/dev/null)
-  seen=1
-  if [[ -n $scan ]]; then   # the scan's own rows: 8096 through from the LAN, nothing of the world's
-    grep -qE '^lan +tcp4 .*\b8096\b' <<<"$scan" && ! grep -qE '^world +tcp[46] +[^n].*\b8096\b' <<<"$scan" || seen=0
-  fi
-  if [[ " $lan " == *" 8096/tcp "* && " $pub " != *8096* ]] && ((seen)); then
-    how="the firewall's zones"; [[ -n $scan ]] && how="the firewall's zones and the scan: through from the LAN, nothing from the world"
-    line pass "Jellyfin 8096 on the LAN, not the world" "$how"
-  else line fix "Jellyfin 8096 on the LAN, not the world" "public: [$pub] kawa-lan: [$lan]"; fi
-fi
 
 # 2. enabled services and timers: a Fedora package's, ours (the tree names it), or the round's
 units() {   # units SYSTEMCTL… → "unit path" of every enabled service, socket and timer
@@ -126,7 +113,7 @@ done
 ww=$(find /etc -xdev -perm -0002 ! -type l ! \( -type d -perm -1000 \) -print 2>/dev/null | head -n 10)
 if [[ -z $ww ]]; then line pass "nothing in /etc writable by others"; else line fix "writable by others in /etc" "$(paste -sd' ' - <<<"$ww")"; fi
 # his home: a file others may write counts only where another user reaches it — the home's own mode, and each
-# user its ACL lets through must be a service's whose systemd walls hide /home (Jellyfin's: setup.sh s_jellyfin)
+# user its ACL lets through must be a service's whose systemd walls hide /home
 hw=$(find "$TARGET_HOME" -perm -0002 ! -type l ! \( -type d -perm -1000 \) -print 2>/dev/null | wc -l)
 gate=() ok=1
 (( 8#$(stat -c %a "$TARGET_HOME") & 1 )) && { ok=0; gate+=("its mode lets others in"); }

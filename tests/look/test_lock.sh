@@ -403,12 +403,13 @@ eq "$(locks)" 1
 case_ "the machine awake again: swayidle's after-resume tells the journal (the health report reads it)"
 grep -qF "  after-resume 'kawa-lock --resumed' \\" "$REPO/configs/home/.config/dwl/autostart.sh" && _ok || _no "no after-resume line"
 
-case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a square per key, 16 px apart, the newest in the accent, none past 14; a blinking caret; wrong: the box and its flowers shake 6 -5 4 -3 2 -1 0 px, a step each 40 ms by the frame clock (§11), the flowers gone with the last; nothing of it fades"
+case_ "the module's scene (kawa-lockmod.c, LOCK4): the ground, the box and a square per key, 16 px apart, the newest in the accent, none past 14; a still caret; wrong: the try's squares all in the accent until the next key — nothing on the lock moves (S225.18), nothing fades"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' '#define BLINK_MS 600' '#define SHAKE_STEP_US (40 * 1000)' 'shake_px[] = { 6, -5, 4, -3, 2, -1, 0 };' 'gdk_frame_clock_get_frame_time(clock)' \
+for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' 'l->wrong || i == k - 1 ? flower_new : flower' 'l->wrong = FALSE;                 /* (a key after a wrong try: its squares cleared) */' \
     '"lock-ground.png"' '"lock-box.png"' '"lock-flower.png"' '"lock-flower-new.png"' '"lock-caret.png"'; do
   grep -qF -- "$v" "$m" && _ok || _no "kawa-lockmod.c lacks: $v"
 done
+for v in shake BLINK_MS g_timeout_add\(BLINK add_tick_callback; do grep -q -- "$v" "$m" && _no "kawa-lockmod.c still moves: $v" || _ok; done
 for t in dark light; do
   grep -qF 'font-family: "Sumi Face"; font-size: 12px; }' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css" && _ok || _no "$t: PAM's words have a halo, or are not in the desk"
   python3 -I - "$SHARE/$t" >"$TMP/art" 2>&1 <<'PY'

@@ -62,7 +62,7 @@ MEASURE = 88        # the page's columns at most: a line you can read
 PANE = 50           # the list's pane, as Super+U's
 LIST_MIN = 46       # the list's columns at least, where a pane beside it is drawn
 BLOCK = LIST_MIN + 3 + PANE + 14   # list and pane together at most: wider, they stay centred
-SEAL_ROWS = 3       # the stamp at a lesson's end: its terminal rows (a 56 px seal, 60 px with its thump)
+SEAL_ROWS = 3       # the stamp at a lesson's end: its terminal rows (a 56 px seal)
 SEAL_COLS = 8
 MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks for more
 TERM_W = 20         # the words: a term's column, its meaning after it
@@ -72,8 +72,6 @@ PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t
          "progress": "p", "badges": "b", "map": "m", "words": "v", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
 LETTERS = "wbmvf"   # the parts with no row in the room: their letter opens them
 ASIDES = ("review", "map", "words", "about", "badges", "progress")   # the room's parts drawn as a page of rows
-UNROLL = 0.18       # a lesson opening, seconds (§11: the unroll, 180 on de)
-PRESS = 0.09        # a tour page's keys held down, seconds: 13 frames at 144 Hz, then up (§11: a press)
 
 # the inks: foot's palette past the sixteen (screen.sh), so a theme switch reaches every open page
 ACCENT, ON_ACCENT, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = \
@@ -82,7 +80,6 @@ FACE = "48;5;19"    # edge2 as a ground: a tour's key's face
 BAND = "48;5;0"     # the terminal's black: what a code word lies on (§1: it carries text, strong)
 PART_ICON = {1: "TERMINAL", 2: "CODE", 3: "CODE"}
 PART_NAME = {1: "system", 2: "coding", 3: "harmony"}
-LACQUER = "38;5;24"  # select as an ink: a rod (§11; foot draws ▂ itself: 5 px of the cell's 20, on its foot)
 ITALIC = "3"
 
 
@@ -1324,8 +1321,6 @@ class App:
         self.asking = None
         self.seal_at = None
         self.seal_drawn = None
-        self.thump = 0
-        self.unroll = 0
         self.running = True
         self.mouse = None
         self.pane_seal = None
@@ -1338,7 +1333,6 @@ class App:
         self.guide = None       # the handbook's chapters, read when first opened
         self.tour = None
         self.tour_i = 0         # the tour's page
-        self.press = 0          # a tour page's keys going down, since then (monotonic)
         self.ch = 0             # the chapter open
         self.hb_at = None       # the handbook's row under the cursor, and its list's first row in sight
         self.hb_top = 0
@@ -1621,7 +1615,6 @@ class App:
         self.asking = None
         self.relayout()
         self.ptop = 0
-        self.unroll = time.monotonic()
         if at_block is None:
             where, block = self.course.where()
             at_block = block if where == le["id"] else 0
@@ -1814,26 +1807,12 @@ class App:
             head += [(" ", ""), ("─" * red, ACCENT), ("─" * (room - red), EDGE2), (" ", ""), (place, MUTED)]
         if rows > 1:
             lines[1] = margin + ansi(head)
-        # opening (§11: the unroll, on de, 1 - (1 - p)³: 11 % of the way at the first refresh, settling
-        # softly): whole rows come from the top, the rod going down before them until the page is whole
-        shown = view
-        if self.unroll:
-            t = (time.monotonic() - self.unroll) / UNROLL
-            if t >= 1:
-                self.unroll = 0
-            else:
-                shown = round(view * (1 - (1 - t) ** 3))
-        for k in range(shown):
+        # the page whole at once (§11, S225.18: nothing on the screen moves but a window)
+        for k in range(view):
             at = self.ptop + k
             r = 3 + k
             if r < rows and at < total:
                 lines[r] = margin + ansi(self.lines[at].runs)
-        if shown < view:
-            self.figs_drawn = []
-            if 3 + shown < rows:
-                lines[3 + shown] = margin + ansi([("▂" * w, LACQUER)])
-            self.show(lines, None, False, "\x1b[?25l")
-            return
         tail = "\x1b[?25l"
         if self.screen == "reader":
             if rows > 4:
@@ -1848,11 +1827,11 @@ class App:
 
     def show(self, lines, pos, done, tail=""):
         """the frame, and the stamp at (row, column), 1-based, or none: the empty ring, or the seal in
-        the mood's vermilion — a pixel larger in accent_hi for the thump (§11). A row written again
+        the mood's vermilion, still (§11). A row written again
         loses what it covered, so the seal is painted whenever one of its rows was; where it was
         before is written again, and that wipes it"""
         t = self.term
-        hot = done and self.thump > time.monotonic()
+        hot = False
         key = (pos, done, hot, self.colours.get("accent"), self.mood())
         last = self.seal_drawn
         if len(t.frame) != len(lines):
@@ -2018,7 +1997,6 @@ class App:
         if passed:
             self.said = None
             self.course.stamp(self.lesson["id"])
-            self.thump = time.monotonic() + 0.06
         else:
             self.said = said
         self.again(self.page.block + 1)
@@ -2643,7 +2621,6 @@ class App:
         self.keep_guide()
         self.relayout()
         self.ptop = 0
-        self.unroll = time.monotonic()
         if block:
             self.to_block(block)
         self.term.write(f"\x1b[?1000;1003;1006l\x1b]2;{c['name']}\x1b\\")
@@ -2697,7 +2674,6 @@ class App:
         self.tour_i = max(0, min(i, len(self.tour["pages"]) if self.tour else 0))
         self.gs["tour"] = self.tour_i
         self.keep_guide()
-        self.press = time.monotonic()
         self.term.wiped = True
         self.seal_drawn = None
         self.term.write("\x1b[?1000;1003;1006l\x1b]2;first tour\x1b\\")
@@ -2749,9 +2725,7 @@ class App:
         pages = t["pages"] if t else []
         n = len(pages) + 1
         i = self.tour_i
-        down = bool(self.press) and time.monotonic() - self.press < PRESS
-        if self.press and not down:
-            self.press = 0
+        down = False
         value = f"{i + 1} of {n}"
         rule = w - 3 - cols("first tour") - 1 - cols(value) - 1
         head = [(self.icon("KAKEJIKU"), ACCENT_TEXT), ("  ", ""), ("first tour", STRONG)]
@@ -2845,14 +2819,7 @@ class App:
             size = (self.term.rows, self.term.cols)
             while self.running:
                 self.draw()
-                wait = None
-                if self.thump:
-                    wait = max(0.0, self.thump - time.monotonic())
-                if self.unroll or self.press:
-                    wait = 0.007        # (a frame of its own, at every refresh: nothing waits for it)
-                ready, _, _ = select.select([0, r], [], [], wait)
-                if self.thump and time.monotonic() >= self.thump:
-                    self.thump = 0
+                ready, _, _ = select.select([0, r], [], [], None)
                 if r in ready:
                     os.read(r, 256)
                     try:
@@ -2867,7 +2834,6 @@ class App:
                     if not data:
                         self.running = False
                         break
-                    self.unroll = 0             # (a key acts at once on where things are going: §6)
                     for k in decode(data):
                         if isinstance(k, tuple) and k[0] == "theme":
                             self.colours = theme_colours()

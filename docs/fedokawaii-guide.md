@@ -1307,7 +1307,7 @@ The phases, step by step:
 |---|---|---|
 | **1** | readiness check → record what is installed → DNF tuning → boot-menu and two-kernel policy → full update → base tools → the performance profile → remove nano, vim, rescue kernel → SSH policy → **reboot** | the record lets `verify.sh` spot anything extra later; tuning first so the big update downloads ten at a time; update before any third-party repository so RPM Fusion matches the base libraries; SSH closed before the first reboot, so a run that stops early never leaves it open |
 | **2** | RPM Fusion (its two release packages from its own server — its mirror list only if that does not answer — each checked against RPM Fusion's signing key before it is installed), Claude Code (key fingerprint checked), COPRs → GPU drivers → this machine's drivers and firmware → full ffmpeg and media tools → **reboot** | drivers before the programs that use them, so nothing pulls the wrong variant; the reboot activates the GPU kernel argument. Near a new release RPM Fusion can be a few days behind Fedora's Mesa, and a COPR may have no build yet: what waits is left out with a note, Fedora's own drivers stand in, and `update` or `repair` adds it later (`verify` warns meanwhile) |
-| **3** | build tools → dwl (pinned commit + patch) → greetd login → desktop → fonts and toolkit themes → apps → release binaries → the yazi file dialog → Prowlarr + Torrents → neovim's plugins → the play world → groups → theme (if chosen) → **verify gate** → enable the login, snapshots, baseline | the login is enabled last, only after verification, so a failure never leaves you at a black screen |
+| **3** | build tools → dwl (pinned commit + patch) → greetd login → desktop → fonts and toolkit themes → apps → release binaries → the yazi file dialog → Prowlarr + Torrents → neovim's plugins → Steam → groups → theme (if chosen) → **verify gate** → enable the login, snapshots, baseline | the login is enabled last, only after verification, so a failure never leaves you at a black screen |
 
 What takes tty1 is `fedokawaii-resume.service`, a *systemd unit*: a small file that tells
 systemd what to start at boot. While setup holds tty1 there is no login there. To see how far
@@ -1388,36 +1388,6 @@ sources dwl and the file dialog are rebuilt from, neovim's plugins.
 Where this book says *the repository* after the install, it means that copy. You never edit
 it directly: to change the desktop for good you change your own *working copy* of it and
 *apply* that (chapter 42) — so every update keeps your change.
-
-**Your media server.** Setup also installs Jellyfin (RPM Fusion's package, as
-jellyfin.org/docs names it for Fedora, read 2026-11-20), already set up with the user `dia`, no
-password, on your home network only. Put files in `~/media/films`, `~/media/series` and
-`~/media/anime`, named the way Jellyfin reads them:
-
-```
-films/Movie Name (2019)/Movie Name (2019).mkv
-series/Show Name (2015)/Season 01/Show Name S01E01.mkv      (specials: Season 00)
-```
-
-Open it from the launcher ("jellyfin"; "how to name files", under it, opens the same rules as
-`~/media/README.txt`); on the TV, the phone and the Mac use the Jellyfin app
-and the PC's address on your network, port 8096 (or let the app find the server: it answers on the home
-network). The server sees nothing of your home but `~/media`, and that read-only. **To connect a device:** quick settings, more,
-"jellyfin" (or `kawa-jellyfin --connect` in a terminal) shows that address, its QR code for the
-phone's camera and the server's name; c copies the address. On a new TV or phone choose Quick
-Connect on its sign-in screen: it shows six characters; press q in the window, type them, Enter,
-and the device is signed in as you, no password. A password: Settings, Profile, Password (then
-codes go through the web page: Settings, Quick Connect).
-
-**Subtitles** sit next to the video, named like it plus a language code and, if needed, a flag:
-
-```
-Movie Name (2019).en.srt        Movie Name (2019).ar.srt
-Movie Name (2019).en.forced.srt Movie Name (2019).en.sdh.srt
-```
-
-Anime keeps its `.ass` files, named the same way. Jellyfin's preferred subtitle language is
-English (Settings, Profile, Playback).
 
 ## 5.6 If setup stops
 
@@ -2005,7 +1975,7 @@ a two-page selection to keep beside the keyboard.
 | **Super+Return · Space · B · E** | terminal · launcher · Firefox · files (yazi) |
 | **Super+X · V · /** | quick settings · clipboard history · help |
 | Super+A · C · W | sound · calendar · wallpaper |
-| Super+R · Super+N | books (§16.2) · notes, and again to put them away (§16.3) |
+| Super+N | notes, and again to put them away (§16.2) |
 | Super+Z | shrink or convert what you copied: a picture or a PDF small enough to send (§12.6) |
 | Super+D | archives and PDFs: unpack, pack, merge, split, lock, sign what you copied (§12.8) |
 | **Super+Q** | close the window |
@@ -2259,11 +2229,11 @@ one menu is open at a time: another menu's key closes the one on screen and open
 The windows that show more than a list are small terminal windows of their own rather than
 menus, all in one look — a heading across the top (the part's kanji, its name, then a dashed
 stitch to the edge), a search line where there is something to search (its empty field says
-how the list stands: *newest first*, *~/books*), the list (each row a small glyph, the name,
+how the list stands: *newest first*), the list (each row a small glyph, the name,
 and what is worth knowing about it at the right, quieter), a pane beside or below it, and the
 keys along the bottom: the wallpaper picker (**Super+W**,
 the wallpaper itself shown as you move — §9.2), the clipboard history (**Super+V** —
-§12.1), the books (**Super+R** — §16.2), the notes (**Super+N** — §16.3) and the system's
+§12.1), the notes (**Super+N** — §16.2) and the system's
 control (**Super+U** — §35.1). Each is one window at a time, and its own key pressed again
 closes it. Like a menu, it also closes when you click outside it, another window opens or you
 switch workspace — except for a dialog that opens over it (the file dialog, the password
@@ -2760,9 +2730,8 @@ A short, fixed layout makes them quick to find, to back up and to clean:
 |---|---|---|
 | `~/dojo/` | every git repository, one folder each | the prompt shows the branch and changes there; lazygit and neovim find the project from the folder. Your exercises go here too, in `~/dojo/practice` |
 | `~/captures/` | screenshots and recordings | Print, Shift+Print and the recorder save here; file dialogs and yazi know it |
-| `~/downloads/` | arrivals only | not in snapshots — move what you keep into `~/notes` or `~/books`, delete the rest |
-| `~/books/` | books and comics, in folders of your own if you like | the books window reads it (§16.2); its Ctrl+A moves books here from `~/downloads` |
-| `~/notes/` | `notes.md` (Super+N), any other notes you start, and the papers you keep | plain Markdown: searchable with `rg`, readable anywhere (§16.3) |
+| `~/downloads/` | arrivals only | not in snapshots — move what you keep into `~/notes` or a folder of your own, delete the rest |
+| `~/notes/` | `notes.md` (Super+N), any other notes you start, and the papers you keep | plain Markdown: searchable with `rg`, readable anywhere (§16.2) |
 
 Snapshots are not backups: they live on the same disk (ch. 37). Every folder in this table
 but `~/downloads` goes to your backup drive with quick settings → *backup* (§37.6).
@@ -2774,12 +2743,11 @@ program's own files.
 
 ```text
 ~                          /home/you
-├── books/                 books and comics (Super+R, §16.2)
 ├── captures/              Print, Shift+Print, satty's Ctrl+S, mpv's s, recordings (§12.2)
 ├── dojo/                  your git repositories and exercises; fedokawaii/ is the working copy (§42.4)
 ├── downloads/             arrivals — outside every snapshot
 ├── Drives/                a link to each open USB stick, disk or SD card (§13.3)
-├── notes/notes.md         your notes (Super+N, §16.3), and the papers you keep
+├── notes/notes.md         your notes (Super+N, §16.2), and the papers you keep
 ├── .bashrc  .bashrc.d/    the shell: Fedora's file, and the desktop's beside it (ch. 25)
 ├── .config/               every program's settings; fedokawaii/ holds the desktop's own,
 │                          and secrets.sh, your keys
@@ -3002,7 +2970,7 @@ in), the keys that matter along the bottom. It starts in the folder the program 
 (Firefox: where you last saved or uploaded), else your home.
 
 One program keeps a dialog of its own: LibreOffice, which builds its *Open* and *Save*
-windows itself. They are GTK's, drawn in the desktop's theme (§16.4).
+windows itself. They are GTK's, drawn in the desktop's theme (§16.3).
 
 Folders opened from anywhere — a download's *Show in folder*, `xdg-open ~/captures` — open in
 yazi too, in a window of its own, as **Super+E** does. How the dialog is wired is
@@ -3065,7 +3033,7 @@ The whole list:
 | Word files, OpenDocument text, RTF (`.docx`, `.doc`, `.odt`) | LibreOffice Writer |
 | spreadsheets (`.xlsx`, `.xls`, `.ods`) | LibreOffice Calc |
 | presentations (`.pptx`, `.ppt`, `.odp`) | LibreOffice Impress |
-| CSV and TSV tables | VisiData (in a terminal window; §16.7) |
+| CSV and TSV tables | VisiData (in a terminal window; §16.6) |
 | Xournal++ notes | Xournal++ (to `file` a note is gzip, so opened from elsewhere it shows in yazi first — Enter there opens Xournal++) |
 | archives (`.zip`, `.tar.gz`, `.7z`, `.rar` …) | yazi, on the archive — Enter unpacks it beside itself |
 | magnet links, `.torrent` files | Torrents (`kawa-torrents`, ch. 20) |
@@ -4468,7 +4436,7 @@ remember it.
 * **Sums and conversions** are answered as you type, in the first row: `15% of 2400` shows
   *360*, `3 ft to cm` shows *91.44 cm*. **Enter** on that row copies the answer, and a notice
   shows what was copied. (One qalc answers them, started at the first sum and ended two
-  minutes after the last; the *Calculator* entry is the full calculator, §16.6.)
+  minutes after the last; the *Calculator* entry is the full calculator, §16.5.)
 * Text that finds nothing runs as a command when its first word is a program (`htop -t`);
   otherwise a notice says *nothing found*.
 * Every program you would open has an entry, named for what it does; the terminal programs
@@ -4484,7 +4452,7 @@ remember it.
   | Git | your repositories, then lazygit in the one you pick | `git`, `commit` |
   | Tables | VisiData: CSV, TSV, JSON, SQLite | `tables`, `csv` |
   | Network · Bluetooth · Volume mixer | nmtui · bluetui · wiremix (quick settings' windows) | `wifi` · `pair` · `volume` |
-  | Notes · Clipboard · Books · Wallpaper | Super+N · Super+V · Super+R · Super+W | `notes` · `paste` · `pdf` · `background` |
+  | Notes · Clipboard · Wallpaper | Super+N · Super+V · Super+W | `notes` · `paste` · `background` |
   | Calculator | qalc | `calc`, `convert` |
   | Backup | restic onto the backup drive (kawa-backup) | `backup` |
   | Agents · Torrents · Syncplay | herdr · Torrents · Syncplay (ch. 20, §15.7) | `claude` · `torrent` · `together` |
@@ -5244,7 +5212,7 @@ light switch like every mpv.
 
 > **In this chapter**
 >
-> - read and search PDFs and e-books, in a library that remembers your page
+> - read and search PDFs and e-books
 > - keep a diary of notes that saves itself as you type
 > - write on a PDF and sign it
 > - open and edit Word, Excel and PowerPoint files, convert them, and present slides
@@ -5311,62 +5279,7 @@ windows re-read their config (§40.2), and the config says `recolor false`, so a
 returns to normal: press Ctrl+R again. Printing to paper needs a print service; none is in
 the manifest, so the print dialog can save to a file but may list no printers.
 
-## 16.2 Your library: books (Super+R)
-
-<!-- fig:books | The books window (Super+R). Dark: the ones being read first, each with its page and a bar, the cover of the one under the cursor beside. Light: adding books (Ctrl+A) from `~/downloads`. -->
-
-**Super+R** opens your library: every book in **`~/books`** (and its folders) — PDF, EPUB,
-MOBI, FB2, XPS and comic books (CBZ, CBR, CB7) — in a small floating window, the ones you
-are reading at the top, the most recent first. Each line shows how far in you are — a bar
-(vermilion while reading, teal once finished) and, at the right, one of four marks:
-
-| Mark | Means |
-|---|---|
-| `87/120` | reading: on page 87 of 120 (the page zathura remembered when you last closed it) |
-| `37/–` | reading a book without fixed pages — EPUB, MOBI, FB2 flow their text to the window's size, so there is a page but no total (its bar shows one step: begun) |
-| `done` | finished: you closed it on its last page |
-| `new` | not opened yet (its kind, page count and size show under its cover) |
-
-The cover of the book under the cursor shows beside the list, centred in its pane. Under it:
-when you last read it, then its kind, its size, and its page count where the list's mark does
-not already say it — and its title only when the list had to cut it short.
-
-| Keys | Does |
-|---|---|
-| type | search by title |
-| Enter | read it in zathura — it opens on the page where you stopped (§16.1) |
-| Ctrl+A | add books: every book in `~/downloads` is listed; **Tab** marks several, **Enter** moves them into `~/books`, **Esc** goes back |
-| Ctrl+D | remove it: the file goes to the trash (yazi: **g t** brings it back) |
-| Esc | close |
-
-**Try this.** Put a PDF in your library, read a little, and come back to your page.
-
-1. **Super+R**, then **Ctrl+A**: the books in `~/downloads`
-   are listed. Move to one and press **Enter**: it moves into `~/books`, and the library comes
-   back with the book in it, marked `new`.
-2. **Enter** on it opens it in zathura. Type `5G` to go to page 5, then **q**.
-3. **Super+R** again: the book is at the top, marked `5/120` for a book of 120 pages, with
-   its bar a little way along. **Esc** closes the library.
-
-### How it keeps track
-
-Nothing new runs in the background and nothing is stored twice:
-the page comes from zathura's own memory, which zathura writes when you close a book; the
-window only reads it. Page counts and covers are worked out once per book and kept.
-
-| What | Where |
-|---|---|
-| your books | **`~/books/`** — folders inside it are fine |
-| the page you are on, per book | `~/.local/share/zathura/bookmarks.sqlite` (zathura's; read, never written) |
-| covers and page counts | `~/.cache/kawa-books/` — safe to delete, drawn again when needed |
-| the window | `~/.local/bin/kawa-books` (Super+R) |
-
-**Tips.** Folders inside `~/books` (`~/books/Japanese`, `~/books/Work`) keep a large library
-tidy; the search matches titles anywhere in it. A book moved to another folder keeps its
-page: the window finds it by its name and opens it there. In zathura, **Ctrl+r** turns the
-pages into the theme's colours for reading at night (§16.1).
-
-## 16.3 Notes (Super+N)
+## 16.2 Notes (Super+N)
 
 <!-- fig:notes | The notes window (Super+N): the notes numbered down the left, today's open — a heading per day, at the end and ready to type. -->
 
@@ -5436,7 +5349,7 @@ from then on, and saves itself as you type; Super+N always opens today's notes. 
 `echo '- call the bank' >> ~/notes/notes.md` — and it appears in the window at once: changes
 made elsewhere (another editor, a sync tool) are taken in, and typing carries on.
 
-## 16.4 Documents: Xournal++, LibreOffice and the PDF tools
+## 16.3 Documents: Xournal++, LibreOffice and the PDF tools
 
 **Xournal++** (launcher) writes on PDFs: *File → Annotate PDF*, then the pen (Ctrl+Shift+P),
 highlighter (Ctrl+Shift+H), text (Ctrl+Shift+T) and eraser (Ctrl+Shift+E). It saves your
@@ -5444,11 +5357,11 @@ marks in a separate `.xopp` file and never changes the PDF; *File → Export as 
 new PDF with the marks in it — that is the file to send.
 
 **LibreOffice** is the office suite: **Writer** for letters and documents, **Calc** for
-spreadsheets, **Impress** for slides (§16.5). Each is in the launcher (type `writer`, `calc`
+spreadsheets, **Impress** for slides (§16.4). Each is in the launcher (type `writer`, `calc`
 or `impress`), and each is the default for its files: **Enter** in yazi, a download in Firefox
 or `xdg-open` opens a Word file (`.docx`, `.doc`) in Writer, an Excel file (`.xlsx`, `.xls`)
 in Calc and a PowerPoint file (`.pptx`, `.ppt`) in Impress — their OpenDocument cousins
-(`.odt`, `.ods`, `.odp`) too. A `.csv` opens in VisiData instead (§16.7). They edit
+(`.odt`, `.ods`, `.odp`) too. A `.csv` opens in VisiData instead (§16.6). They edit
 Microsoft's files and save back to them: *File → Save* asks once whether to keep the format —
 choose *Use Word/Excel/PowerPoint format*. The Liberation, Carlito and Caladea fonts stand in
 for Arial, Times New Roman, Courier New, Calibri and Cambria with the same widths, so pages
@@ -5520,7 +5433,7 @@ Ch. 19 has many more recipes like this one, for PDFs, pictures, video and sound.
 **Read more:** [LibreOffice's help](https://help.libreoffice.org/) (also *Help → LibreOffice
 Help*, in Firefox), [the qpdf manual](https://qpdf.readthedocs.io/) and [Xournal++'s guide](https://xournalpp.github.io/).
 
-## 16.5 Slides: LibreOffice Impress
+## 16.4 Slides: LibreOffice Impress
 
 **Impress** opens PowerPoint files (`.pptx`, `.ppt`) and OpenDocument ones (`.odp`), and makes
 new ones: launcher → `impress`, then a template or *Close* for a blank one. The slides are
@@ -5550,7 +5463,7 @@ slide, your notes and a clock (*Slide Show → Slide Show Settings* says which g
 **Read more:** [Impress's help](https://help.libreoffice.org/latest/en-US/text/simpress/main0000.html)
 and its [keyboard shortcuts](https://help.libreoffice.org/latest/en-US/text/simpress/04/01020000.html).
 
-## 16.6 The calculator: qalc
+## 16.5 The calculator: qalc
 
 **Calculator** in the launcher (**Super+Space**, type `calc`) opens a window where the answer
 shows as you type:
@@ -5614,7 +5527,7 @@ work, `footclient -a float qalc` opens it in a small floating window.
 **Read more:** `man qalc`, and the [project's site](https://qalculate.github.io/) for the full
 list of units and functions.
 
-## 16.7 Tables in the terminal: VisiData
+## 16.6 Tables in the terminal: VisiData
 
 A CSV — a table saved as plain text, one line per row, commas between the columns — wants
 sorting, summing and filtering before it wants a spreadsheet. **VisiData** (`vd`)
@@ -5676,9 +5589,9 @@ held in memory, more than the file's own size. Before a file larger than your me
 that, instead of the machine freezing. It opens TSV, JSON (one row per object; **(** expands a
 nested column) and SQLite databases (the list of tables; **Enter** opens one) the same way;
 `.xlsx` needs the Python module `openpyxl`, which is not installed — Excel files are
-LibreOffice Calc's (§16.4).
+LibreOffice Calc's (§16.3).
 
-> **On Windows.** LibreOffice Calc is the Excel here (§16.4): for a `.xlsx` someone sent you,
+> **On Windows.** LibreOffice Calc is the Excel here (§16.3): for a `.xlsx` someone sent you,
 > for formulas and charts, or for a sheet you will send back. VisiData is for looking at data
 > without a mouse. Both read a CSV; only Calc reads Excel files.
 
@@ -5692,7 +5605,6 @@ reference* lists every key) and `man vd`.
 
 - **Enter** on a PDF or e-book opens zathura: `/` searches, **Ctrl+R** recolours, **q** closes
   and the page is remembered.
-- **Super+R** is your library in `~/books`; **Ctrl+A** brings books in from `~/downloads`.
 - **Super+N** is one diary file, `~/notes/notes.md`: type at once, and it saves itself; **Super+N** again puts it away.
 - LibreOffice opens and edits Word, Excel and PowerPoint files; `libreoffice --headless
   --convert-to pdf` converts them; `qpdf` picks, joins and counts pages.
@@ -5715,7 +5627,7 @@ reference* lists every key) and `man vd`.
 > - find files and text, and work on several files at once
 > - let the language servers check and tidy your code
 >
-> **You need:** ch. 11 (the terminal) and §16.3 (notes: neovim already).
+> **You need:** ch. 11 (the terminal) and §16.2 (notes: neovim already).
 
 Every text file on this machine — a note, a setting, a script, a commit message — opens in
 neovim. It deserves a slow week. After that it is quicker than any editor you have used, and
@@ -6831,19 +6743,19 @@ $ rg -i rice ~/notes
 *(for example)* The file's name, then each line that holds the word, after its line number.
 `-i` ignores case, so *Rice* is found too.
 
-*If you see nothing:* no note holds that word — search for one you wrote in §16.3.
+*If you see nothing:* no note holds that word — search for one you wrote in §16.2.
 
 **3.** Jump to a folder by one word of its name, from anywhere.
 
 ```text
-$ cd ~/books
+$ cd ~/downloads
 $ cd /etc
-$ cd boo
+$ cd down
 $ pwd
-/home/you/books
+/home/you/downloads
 ```
 
-zoxide learnt `~/books` when you went there; from `/etc`, `boo` is not a folder, so it jumps.
+zoxide learnt `~/downloads` when you went there; from `/etc`, `down` is not a folder, so it jumps.
 In yazi, **Z** and the same word does the same (§10.3).
 
 *If you see `zoxide: no match found`:* you have not been to that folder yet in a terminal —
@@ -7213,7 +7125,7 @@ terminal, where selecting it copies it.
 
 ## 19.6 Fill in and sign a PDF
 
-Xournal++ (§16.4) writes on top of a PDF and exports a new one — the job of the "sign a PDF"
+Xournal++ (§16.3) writes on top of a PDF and exports a new one — the job of the "sign a PDF"
 websites.
 
 **1. Once: turn your signature into a picture.** Sign plain white paper with a dark pen,
@@ -7510,8 +7422,7 @@ password-protected zip shows its file names to anyone, and its AES encryption ma
 the other side; a `.7z` with `-mhe=on` hides the names as well. 7z also opens ISO images and
 most other formats, but not RAR: Fedora's 7-Zip leaves RAR out for licence reasons, and the
 desktop has one archive tool, so a `.rar` is not unpacked here (ask for a zip or a 7z instead).
-A `.cbr` comic still reads in zathura, whose comic part opens RAR itself; the books window
-shows its cover only when it is in fact a zip, as many `.cbr` files are. In yazi, `;` then `7z x %h` unpacks the file under
+A `.cbr` comic still reads in zathura, whose comic part opens RAR itself. In yazi, `;` then `7z x %h` unpacks the file under
 the cursor (§10.3).
 
 > **On Windows.** This is the same 7-Zip, by the same author, without its window: `7z a` is
@@ -7572,7 +7483,7 @@ garbled, Windows-1256 is almost always the answer.
 
 ## 19.11 Office documents and spreadsheets
 
-LibreOffice (§16.4) converts without opening a window: `--headless --convert-to FORMAT`,
+LibreOffice (§16.3) converts without opening a window: `--headless --convert-to FORMAT`,
 then the files. It writes each result into the current folder under the same name with the
 new extension (`--outdir FOLDER` puts it elsewhere), and takes many files at once. Close its
 windows first — while one is open, the command quietly does nothing.
@@ -7602,7 +7513,7 @@ and [CSV filter options](https://help.libreoffice.org/latest/en-US/text/shared/g
 
 ## 19.12 Quick conversions: units, money, time
 
-qalc (§16.6) answers in one line, repeating the question (`75 kilometers/hour ≈ 46.60283942
+qalc (§16.5) answers in one line, repeating the question (`75 kilometers/hour ≈ 46.60283942
 mph`); `-t` prints the result alone.
 
 | Want | Command | Answer |
@@ -7920,8 +7831,7 @@ installed) and the [magnet link format](https://bittorrent.org/beps/bep_0009.htm
 
 > **In this chapter**
 >
-> - the play world, ASOBI: a user and a screen of its own for every game
-> - its walls, its snapshots, the one folder it shares with you
+> - Steam, a plain app
 > - control RGB lighting, Logitech devices, coolers and an AMD graphics card
 >
 > **You need:** §14.1 (the launcher) and §7.3 (workspaces).
@@ -7929,41 +7839,16 @@ installed) and the [magnet link format](https://bittorrent.org/beps/bep_0009.htm
 The last chapter of Part III is for play, and for the hardware that likes to be tuned: the
 lights, the mouse, the cooler and the graphics card.
 
-## 21.1 ASOBI — the play world
+## 21.1 Steam
 
-Games do not live in your account. **ASOBI** (遊び, *play*) is a user of its own, `asobi`, on a VT of its own.
-**Super+G** starts it on demand (`kawa-asobi enter`): gamescope takes the card, at the screen's own mode with
-FreeSync, and shows Steam's gamepad UI. **Super+G** in there comes back; the desktop never stopped.
+Steam is an app like any other: **Super+Space**, `steam`, Enter. It comes from Flathub
+(`com.valvesoftware.Steam`), installed for you alone, and `fedokawaii update` keeps it at its newest.
+Valve's Proton runs Windows games inside it; pick a Proton version per game in a game's *Properties →
+Compatibility*. Two parts of the system help it: Valve's own controller rules (`steam-devices`, Fedora's
+package) open a gamepad to whoever sits at the machine, and the `ntsync` module, loaded at boot, gives
+Proton the kernel's fast Windows synchronisation.
 
-| What | Where | Why |
-|---|---|---|
-| its home | `/home/asobi`, a Btrfs subvolume | out of `/home`'s snapshots and of your backups |
-| the one shared folder | `/home/.asobi/drop`, `~/Drop` for you | group `asobi-drop`, the two of you; whatever either side drops, the other can read |
-| its session | `kawa-asobi.service` (VT 8, PAM file `kawa-asobi`) | a real seat session: card, keyboard, sound and controller follow the VT in front (logind) |
-| everything it runs | its user manager, `user@UID.service` | one set of walls: `/etc/systemd/system/user@UID.service.d/50-kawa-asobi.conf` |
-| its programs | Steam: a Flatpak of its own user, from Flathub | each in its sandbox as well; no Flatpak anywhere else on this machine |
-
-**The walls**, all proved by `sudo bash tools/asobi-proof.sh walls`: no password, no shell, no wheel, no sudo. Inside
-its namespaces `/home` holds only itself; `/tmp`, `/var/tmp`, `/dev/shm` and System V memory are its own;
-`/proc` shows only its own processes. polkit says no to everything an active seat user may usually do, but the VT
-switch and realtime sound. While it runs, `nft` table `kawa_asobi` lets it reach the
-Internet and nothing of this house: no service of yours on the loopback, no machine on your network. And no
-device it makes through `/dev/uinput` reaches your desktop (`LIBINPUT_IGNORE_DEVICE`, for as long as it runs).
-
-**Behind the desktop**, a world with a game in it is frozen by the kernel's cgroup freezer (`app.slice`): no CPU,
-no card, the game exactly where it was. Steam alone goes on working, at a small share of the CPU, so a download
-finishes. In front, the world has the larger share, the card runs at its full clocks, the
-desktop's idle timers wait, and its notices are held back and told at your return.
-
-**Windows games** run through Proton, as Steam ships it: a game page → the gear → Properties → Compatibility.
-ProtonDB (`protondb.com`) lists what others did for each game.
-
-**Controllers:** Valve's own rules (`steam-devices`, Fedora's package) open them to whoever holds the seat; a
-controller paired or plugged in on the desktop works in the world as soon as it is in front.
-
-**Why a user and not a VM:** a game gets the card natively, at no cost in frames, and nothing here is a virtual
-machine. A user is a lesser wall than a VM against an attacker with a kernel exploit, and that is the one thing it
-does not stop; the snapshot `clean` undoes everything short of that.
+A full-screen game sets the monitor's refresh rate by itself (FreeSync); the desktop stays as it was.
 
 ## 21.2 Hardware — the lights and LACT
 
@@ -8013,22 +7898,22 @@ page on recovering from a bad overclock.
 | 18 | find any file, word, folder or earlier command in seconds |
 | 19 | do on your own computer what websites charge for |
 | 20 | search, download and seed torrents |
-| 21 | play Windows games, and tune the lights and the graphics card |
+| 21 | play games through Steam, and tune the lights and the graphics card |
 
 Part IV turns from using the machine to understanding it: what happens underneath each of these
 programs, one layer at a time, from the files on the disk to the network.
 
 **What you learnt**
 
+- Steam is a Flathub app, kept at its newest by `fedokawaii update`; Proton runs Windows games in it.
 - FreeSync follows a full-screen window's frame rate on its own; the desktop stays fixed.
-- A game behind the desktop is frozen, costing no CPU and no card; Steam alone goes on working.
 - `kawa-rgb` keeps the lights one steady red, LACT sets the graphics card; both come back at boot
   by themselves. Fan speeds belong to the motherboard's start-up settings.
 
 **Check yourself**
 
-1. A game is frozen behind the desktop and you want Steam to save to its cloud and end. What do you do? → *Super+U → play → close*
-2. What can the world reach of yours? → *the drop folder, and nothing else*
+1. Where does Steam come from, and what updates it? → *Flathub, for you alone; `fedokawaii update`*
+2. A Windows game will not start. Where do you choose another Proton? → *the game's Properties → Compatibility*
 3. Your lights go out when the screens do. Is something wrong? → *no: `kawa-rgb` puts them out with the screens and brings them back with them*
 
 # Part IV — Understanding Linux
@@ -8392,7 +8277,6 @@ The whole picture, place by place, with who writes there and what may go:
 | `~/downloads` | what Firefox, Torrents and yt-dlp fetch | the programs | yes — and its space comes back at once: it is its own Btrfs subvolume, outside every snapshot |
 | `~/captures` | Print, Shift+Print, satty's Ctrl+S, mpv's `s` | the screenshot tools | yes, whenever you like |
 | `~/.local/share/fedokawaii/wallpapers` | your own wallpapers, shown on both themes | you | yes |
-| `~/books` | your library: what the books window (Super+R) lists | you (and its Ctrl+A) | yes, book by book — Ctrl+D in the window sends one to the trash |
 | `~/notes/notes.md` | your notes (Super+N) | you | only if you mean it: it is your writing |
 
 ## 23.4 Mounts
@@ -9186,7 +9070,7 @@ way, and there were no results.
 | 2 | standard error | the terminal, even when output is redirected |
 
 ```sh
-ls ~/books > books.txt          # 1 into a file
+ls ~/notes > notes.txt          # 1 into a file
 ls /nope 2> /dev/null           # 2 thrown away
 journalctl -b 2>&1 | wc -l      # 2 joined to 1, then counted
 ```
@@ -11552,7 +11436,7 @@ calls into the GPU's own commands. Each GPU family has one of each:
 Facts worth knowing for 2025–2026:
 
 * **RADV** is the Vulkan driver for AMD. AMD ended its own open driver, AMDVLK, in September
-  2025 and now backs RADV. This desktop uses Fedora's build of it, 64-bit (the play world's
+  2025 and now backs RADV. This desktop uses Fedora's build of it, 64-bit (Steam's
   games bring their own). RPM Fusion also makes a freeworld Vulkan build, but all it adds is
   Vulkan's own H.264 and HEVC video, which nothing here uses — mpv decodes through
   VA-API — and its 64- and 32-bit packages have clashed over a shared file, so installing
@@ -12090,7 +11974,7 @@ firewall from it (`lib/net.sh`), and verify and the report hold the machine agai
 | Zone | Who | What gets in |
 |---|---|---|
 | `public` | the network card: the whole internet (over IPv6 this machine has a public address, reachable from anywhere) | nothing: every port is silent, not even a ping is answered. Downloads work all the same, since they are connections this machine opens |
-| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | LocalSend (53317), Jellyfin (8096, and 7359 where its apps look for a server), the torrent engine's port (6881) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
+| `kawa-lan` | private addresses (`10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `fc00::/7`, `fe80::/10`): a zone with sources comes before the card's | LocalSend (53317), the torrent engine's port (6881) and SSH (22) when each is there, and the router's DHCPv6 answers (546). All else is refused out loud, a ping answered |
 
 ```text
 $ sudo firewall-cmd --get-active-zones
@@ -12218,7 +12102,7 @@ lines are systemd-resolved's stubs; `127.0.0.1:9696` is Prowlarr, while it runs.
   show the result.
 - systemd-resolved turns names into addresses through its stub at `127.0.0.53`, and caches
   them.
-- firewalld lets in only what the zone allows; here nothing from the internet, and from the home network LocalSend, Jellyfin and the torrent port 6881, SSH only when chosen.
+- firewalld lets in only what the zone allows; here nothing from the internet, and from the home network LocalSend and the torrent port 6881, SSH only when chosen.
 - When the internet is down, check in order: an address, a route, names, the web.
 
 **Check yourself**
@@ -12569,7 +12453,6 @@ after the system is **`fedokawaii`** in a terminal: alone it prints the status, 
 | repair | verify, put right what it found — packages, this machine's drivers and firmware (§30.1), anything doubled or fighting (a package twice, a second login manager, an unneeded dependency…), services, the login, dwl (rebuilt if it will not start; work of yours in its folder is set aside as a branch or a stash, never lost), the session, the tools, neovim's plugins, the configs where the theme was chosen — and verify again; offline too, as far as it can | |
 | drift | the configs that differ from the toolkit's; changes nothing | |
 | change the desktop | the menu of the desktop's parts, to change in your working copy (chapter 42; also **Super+Shift+U**); this window closes for it | |
-| asobi | the play world's window: Steam and Bottles, in a user of their own | **running** or **asleep** while it is up |
 | the theme, anew | every config back as the toolkit has it (yours kept in the backup) | |
 | settings | a copy of `fedokawaii.conf` in your editor (neovim, unless `$VISUAL` or `$EDITOR` names another); when you close it every value is checked, and only a valid file replaces the toolkit's (a wrong one is shown, and **y** opens your edit again to put it right; **n** leaves everything as it was); the next update applies it — the backup's `BACKUP_TARGET` and `BACKUP_REMIND_DAYS` count at once (§37.6) | |
 | reminders | Enter changes the season: every 60 · 90 · 120 days · off | the season |
@@ -13731,7 +13614,6 @@ result.
 | scaled wallpapers and picker previews | `rm -r ~/.cache/fedokawaii/wallpaper-screens ~/.cache/fedokawaii/wallpaper-previews` | in the background at the next login, or now: `kawa-wallpaper --cache` |
 | thumbnails other programs share (the freedesktop.org folder; yazi keeps its own previews under `/tmp`, emptied at every restart) | `rm -r ~/.cache/thumbnails` | when a program needs them again |
 | the clipboard history | Super+V, then Ctrl+X (or `cliphist wipe`) | from your next copy |
-| book covers and page counts | `rm -r ~/.cache/kawa-books` | as the books window (Super+R) draws them again |
 | old config backups | `rm -r ~/.local/state/fedokawaii/backup/<time>` | — keep the newest until you are sure |
 | the trash | **g t** in yazi → *Empty trash bin*, or `gio trash --empty` (`gio trash --list` shows what is there first) | — |
 | DNF's caches | `sudo dnf clean all` | at the next upgrade |
@@ -13773,7 +13655,7 @@ catches up once a week. Two more tools exist; neither is needed often:
 4. Big files: `fd -u -S +1g . ~` (`-u` also looks in hidden folders and in what a
    `.gitignore` leaves out, such as build output in a code folder; `-H` alone skips that).
 5. Caches and logs: `podman image prune`, `sudo journalctl --vacuum-size=200M`,
-   `sudo dnf clean all`; the play world's games: Super+U → play: the size of the world is on the reset row.
+   `sudo dnf clean all`; Steam's games: Steam → Settings → Storage.
 
 **Tip:** chapter 38 explains each of these, and which caches are safe to clear (§38.2).
 
@@ -15974,7 +15856,7 @@ are in the bash manual (§43.5), and their comments say what they are for. Its s
 | **process** | a program while it runs, with its own number (PID) | `pgrep -a waybar` → `1234 waybar` | §26.1 |
 | **signal** | a short message to a process: stop, reload, … | `pkill -USR2 waybar` makes the bar re-read its files | §26.2 |
 | **standard input / output / error** | the three streams every program has: what it reads, what it prints, where its errors go | `ls /nope 2>/dev/null` hides the error (stream 2) | §25.2 |
-| **pipe** `|` | one program's output becomes the next one's input | `ls ~/books | wc -l` counts your books | §25.1 |
+| **pipe** `|` | one program's output becomes the next one's input | `ls ~/notes | wc -l` counts your notes | §25.1 |
 | **redirection** `>` `>>` | output into a file, replacing it or adding to it | `date >> ~/log.txt` adds a line | §25.1 |
 | **exit status** | a number each program ends with: 0 means success | `grep -q x file; echo $?` → `0` or `1` | §25.1 |
 | **variable** · **environment variable** | a named value; an *exported* one is passed to every program started after it | `export EDITOR=nvim` → git opens neovim | §25.3 |
@@ -16433,14 +16315,14 @@ report.
 | udisks2 · lxqt-policykit | the service that mounts drives · the small window that asks your password for a system action | what udiskie asks to mount (§32.6) · the password prompt over the desktop (§24.4) |
 | dconf · glib2 · fontconfig | GTK's settings store (`gsettings`, `gio`) · the font library (`fc-match`, `fc-cache`) | dark or light for GTK 4 programs · the right font for every script (§40.3) |
 | adw-gtk3-theme · qt6ct | the GTK 3 theme that matches GTK 4 · Qt's settings | GTK and Qt programs in the desktop's two palettes (§40.2); icons are each program's own, under GTK's Adwaita (no icon pack: §14.1) |
-| hunspell-en · hunspell-ar | spelling dictionaries, English and Arabic | LibreOffice underlines a misspelt word (§16.4) |
+| hunspell-en · hunspell-ar | spelling dictionaries, English and Arabic | LibreOffice underlines a misspelt word (§16.3) |
 | poppler-utils | `pdftotext`, `pdfinfo`, `pdftoppm`, `pdfunite` and their kin | text out of a PDF, pages to pictures (ch. 19) |
 | 7zip | `7z`: zip, 7z, ISO and RAR archives | packing and unpacking (§19.10) |
 | libdnf5-plugin-actions | runs a command before and after each DNF transaction | the *pre* and *post* snapshot around every install (`kawa-snap`, §37.2) |
 | tree-sitter-cli · ShellCheck | builds the parsers neovim colours code with · finds mistakes in shell scripts | neovim's syntax colours (ch. 17) · `shellcheck script` explains a mistake (§25.6), and `fedokawaii apply` reads the scripts you changed |
 | fwupd | `fwupdmgr`: firmware for the SSD, motherboard and dock, from the LVFS | *update* lists what is new; `fwupdmgr update` applies it when you choose (§30.1) |
 | tuned | sets the processor, disks and network for a desktop that is always plugged in | the *fedokawaii* profile (§30.4) |
-| steam-devices · ntsync-autoload | the rules that open a controller to the seat's user · `/dev/ntsync` at boot | a gamepad works in the play world · Proton's faster Windows synchronisation (ch. 21) |
+| steam-devices · ntsync-autoload | the rules that open a controller to the seat's user · `/dev/ntsync` at boot | a gamepad works in Steam · Proton's faster Windows synchronisation (ch. 21) |
 
 **Removed as redundant** across versions: tuigreet and agreety (kawa-greet), wlogout (the
 power menu, `kawa-power`), fastfetch (own `fetch`), a separate clock script (waybar's clock), starship
@@ -16461,8 +16343,7 @@ follow the XDG folders (§23.3): settings in `~/.config`, data in `~/.local/shar
 | Path | What | Notes |
 |---|---|---|
 | `~/downloads/` | arrivals: Firefox, Torrents and yt-dlp save here | its own Btrfs subvolume, outside every snapshot (§37.2) |
-| `~/books/` | your library — the books window lists it (Super+R, §16.2) | folders inside are fine |
-| `~/notes/notes.md` | your notes (Super+N, §16.3) | plain Markdown |
+| `~/notes/notes.md` | your notes (Super+N, §16.2) | plain Markdown |
 | `~/captures/` | Print, Shift+Print, satty's Ctrl+S, mpv's `s`, recordings | |
 | `~/.local/share/fedokawaii/wallpapers/` | your own wallpapers, on both themes | |
 | `~/Drives/` | a link to each open drive, by its name (§13.3) | always there; empty when no drive is open |
@@ -16485,7 +16366,7 @@ $ xdg-user-dir DOWNLOAD
 | upkeep (Super+U) | `~/.config/fedokawaii/upkeep.conf` (the season) · `~/.config/systemd/user/fedokawaii-remind.{timer,service}` (the reminder) | — | `~/.cache/fedokawaii/` (when the next Fedora came out, the day of the last reminder) |
 | foot and bash | `~/.config/foot/foot.ini` · `~/.bashrc.d/fedokawaii.sh` · `~/.config/readline/inputrc` | `~/.local/state/bash/history` · zoxide's folders: `~/.local/share/zoxide/` | `~/.cache/fedokawaii/` (fzf's and zoxide's shell code) |
 | the clipboard | — | `~/.cache/cliphist/db` (the history) | |
-| books and notes | — | `~/books/` · `~/notes/` | `~/.cache/kawa-books/` (covers, page counts) |
+| notes | — | `~/notes/` | |
 | neovim | `~/.config/nvim/` (`init.lua`, `lazy-lock.json`, `lua/config/`, `lua/plugins/` from Theme, §17.19; yours beside them: `lua/plugins/local.lua`) | `~/.local/share/nvim/` (plugins in `lazy/`, Mason's tools in `mason/`) | `~/.local/state/nvim/` (undo history, swap files, logs) |
 | lazygit | `~/.config/lazygit/config.yml` | — | `~/.local/state/lazygit/` |
 | yazi (files and dialogs) | `~/.config/yazi/theme.toml`, `init.lua`, `keymap.toml`, `plugins/drives.yazi/`, `plugins/smart-enter.yazi/` · the dialog's keys: `~/.config/fedokawaii/yazi-pick/` · `~/.config/xdg-desktop-portal-termfilechooser/config` | the trash: `~/.local/share/Trash/` | `~/.local/state/yazi/` |
@@ -16546,7 +16427,7 @@ the full lists are in §7.2 (and on screen with **Super+/**) for the desktop, §
 | **Super+Return · Space · B · E** | terminal · launcher · Firefox · files (yazi) |
 | **Super+X · V · /** | quick settings · clipboard history · every key, searchable |
 | Super+A · C · W | sound · calendar · wallpaper |
-| Super+R · N · Z | books · notes (again to put them away) · shrink what you copied |
+| Super+N · Z | notes (again to put them away) · shrink what you copied |
 | **Super+Q** | close the window |
 | **Super+J / K** | focus the next · previous window |
 | Super+H / L | the spiral's first window narrower · wider |
@@ -16666,7 +16547,7 @@ something — copy, move, delete, install — act at once: read the example befo
 | `mv` | move or rename | `mv report.pdf ~/notes/` |
 | `rm` · `rmdir` | delete files · delete an empty folder (no undo; prefer the trash) | `rm -i old.txt` |
 | `gio trash` | move to the trash instead | `gio trash old.txt` · `gio trash --empty` |
-| `ln -s` | make a symbolic link | `ln -s ~/books/manual.pdf ~/notes/` |
+| `ln -s` | make a symbolic link | `ln -s ~/downloads/manual.pdf ~/notes/` |
 | `touch` | create an empty file, or update its time | `touch notes.md` |
 | `stat` | every detail of one file: inode, links, permissions, times | `stat -c '%a %U %s %n' ~/.bashrc` |
 | `realpath` · `readlink -f` | the full path, links resolved | `realpath ~/.config/fedokawaii/current` |
@@ -16684,7 +16565,7 @@ something — copy, move, delete, install — act at once: read the example befo
 | `file` | what kind of file it really is | `file ~/downloads/*` |
 | `wc` | count lines, words, bytes | `wc -l ~/notes/notes.md` |
 | `nvim -R` | open read-only in neovim | `nvim -R /etc/greetd/fedokawaii.toml` |
-| `vd` | a CSV, TSV, JSON or SQLite file as a table: sort, sum, filter (§16.7) | `vd ~/downloads/statement.csv` |
+| `vd` | a CSV, TSV, JSON or SQLite file as a table: sort, sum, filter (§16.6) | `vd ~/downloads/statement.csv` |
 
 ## D.3 Searching
 
@@ -16862,7 +16743,7 @@ The keys and the bar run these; each also works typed in a terminal, and each sa
 | `kawa-play` | a video, song or link in the mpv window already open · in a new one | `kawa-play --new film.mkv` |
 | `kawa-together` | watch a file with friends (Syncplay) | `kawa-together film.mkv` |
 | `kawa-git` | the launcher's *Git*: your repositories, lazygit in the one picked (or clone one, start one) | `kawa-git --list` |
-| `kawa-books` · `kawa-notes` · `kawa-clip` · `kawa-shrink` | the books, notes, clipboard and shrink windows (Super+R, N, V, Z) | `kawa-books` |
+| `kawa-notes` · `kawa-clip` · `kawa-shrink` | the notes, clipboard and shrink windows (Super+N, V, Z) | `kawa-clip` |
 | `kawa-term` · `kawa-term --float` | a command in a new terminal window · in a small floating one | `kawa-term btop` |
 | `kawa-display` | every monitor at its best refresh rate (≤ `MONITOR_HZ`) | `kawa-display` |
 | `kawa-prowlarr` | Prowlarr's web page (it starts when asked, sleeps after) · asleep now | `kawa-prowlarr stop` |
@@ -17028,7 +16909,7 @@ commands themselves are in appendix D.
 | LUKS | Linux's standard disk encryption: an encrypted drive opens only with its passphrase (§13.1) |
 | LVM · XFS | the volume manager and file system of Fedora Server's automatic layout; not used here (§4.2) |
 | magnet link | a link that names a torrent by its fingerprint, the *info-hash* (ch. 20) |
-| Markdown | plain text with a few marks for structure: `##` before a heading, `-` before a list item (§16.3) |
+| Markdown | plain text with a few marks for structure: `##` before a heading, `-` before a list item (§16.2) |
 | merge (git) | bringing the commits of one branch into another (§41.1) |
 | Mesa | the open OpenGL, Vulkan and VA-API drivers (§31.2) |
 | metadata (file) | facts kept inside a file: author, dates, and in a photo the phone and the place (ch. 19) |
@@ -17239,7 +17120,7 @@ What changed from Fedora 41 to 45, and what it means here:
 | 41 (October 2024) | DNF 5 became `dnf` | its settings live in `/etc/dnf/libdnf5.conf.d/` (§27.3); it does not show the old dnf's history |
 | 42 (April 2025) | `/usr/sbin` became a link to `bin`, and left `$PATH` | `ls -ld /usr/sbin` → `/usr/sbin -> bin`; call a command by its name, not its path |
 | 43 (October 2025) | GNOME's X11 session removed from Fedora; RPM 6.0, with enforced signatures put off | nothing for dwl, which is Wayland; Steam still runs through XWayland (§21.1) |
-| 44 (April 2026) | the `ntsync` module offered to Wine and Steam through a package recommendation | the driver Proton uses in the play world (§21.1) |
+| 44 (April 2026) | the `ntsync` module offered to Wine and Steam through a package recommendation | the driver Proton uses (§21.1) |
 | 45 | **kmscon** draws the text consoles instead of the kernel | **Ctrl+Alt+F2…F6** keep their own colours and font (§6.1) |
 | 45 | RPM refuses an unsigned package by default | `rpm -i` refuses a downloaded `.rpm` without a valid signature (`--nosignature` overrides it for one command); `dnf install ./file.rpm` still takes it, as dnf does not check a local file's signature unless told to (`localpkg_gpgcheck`) |
 | 45 | `ptrace` restricted (`kernel.yama.ptrace_scope=1`) unless debugging tools are installed | `gdb -p PID` or `strace -p PID` on a running program needs `yama-ptrace-enable`, which Fedora's gdb and strace are meant to bring |
@@ -17299,7 +17180,7 @@ set to Simplified Chinese (GamingOnLinux, September 2026). Read the trend over a
 ## F.4 Gaming
 
 **Proton** 11.0 moved Valve's compatibility layer onto Wine 11.0 (11.0-1, 7 July 2026 †);
-11.0-2 (21 August 2026) is the current release; the play world runs it (§21.1). **SteamOS 3.8**
+11.0-2 (21 August 2026) is the current release (§21.1). **SteamOS 3.8**
 became the stable release in June 2026, with first support for the Steam Machine and wider
 support for other makers' handhelds †.
 

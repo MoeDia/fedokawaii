@@ -12,7 +12,6 @@ Super+Shift+W           dark / light theme (also in quick settings)
 Super+V                 clipboard history: text and pictures (again: away)
 Super+Z                 shrink or convert what you copied
 Super+D                 archives and PDFs: unpack, pack, merge, sign
-Super+R                 books: read, add, remove
 Super+N                 notes (again: put them away; tab: the next page; ctrl+n: a new one)
 Super+Shift+N           clear the notices
 Super+U                 the system: update, undo, learn, typing, chess, play (again: away)
@@ -60,7 +59,6 @@ Super+scroll            volume ±2 %
 Super+] / Super+[       monitor brightness up / down (DDC/CI)
 Brightness              the same, on a keyboard that has the keys
 Alt+Shift               keyboard layout: us / ar (shown in the bar)
-Super+G                 the play world (ASOBI), and back
 ── terminal (foot + bash) ─────────────────────────────────────────
 Ctrl+Shift+N            new terminal in this folder
 Ctrl+Shift+Z / X        jump to previous / next prompt

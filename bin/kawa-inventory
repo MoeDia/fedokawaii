@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kawa-inventory — every app the manifest installs, its version, where it comes from and what
 # updates it: one table, read live (fedokawaii inventory). Generated from lib/manifest.sh,
-# lib/upstream.sh and lib/asobi.sh, never a list of its own; versions from rpm and the pins.
+# lib/upstream.sh, never a list of its own; versions from rpm and the pins.
 #   kawa-inventory         the table, aligned
 #   kawa-inventory --tsv   NAME<TAB>VERSION<TAB>FROM<TAB>UPDATED BY
 #   kawa-inventory modified   every program we changed or wrote: its patch or source, what it does
@@ -13,8 +13,6 @@ STATE_DIR=${STATE_DIR:-/var/lib/fedokawaii}
 . "$TK/lib/manifest.sh"
 # shellcheck source=/dev/null
 . "$TK/lib/upstream.sh"
-# shellcheck source=/dev/null
-. "$TK/lib/asobi.sh" 2>/dev/null || ASOBI_APPS=()
 
 rows() {
   local gpu=${GPU:-amd} n v f p l
@@ -42,9 +40,7 @@ rows() {
     n=${p%%|*}; l=${p#*|}; l=${l%%|*}; v=${p#*|*|}; v=${v%%|*}
     printf '%s\t%s\t%s\t%s\n' "$n" "${v#v}" "GitHub $l" "pinned with the desktop"
   done
-  for p in "${ASOBI_APPS[@]}"; do
-    printf '%s\t%s\t%s\t%s\n' "${p##*.}" "-" "Flathub (in ASOBI)" "asobi"
-  done
+  printf '%s\t%s\t%s\t%s\n' steam "-" "Flathub ($STEAM_APP)" "fedokawaii update (flatpak)"
 }
 
 # a script's or source's own description: the sentence after "name —" in its header (its

@@ -640,7 +640,7 @@ do_facts() {
       "$(ls /etc/sudoers.d/90-claude-temp 2>/dev/null | wc -l)" "$(ls /etc/polkit-1/rules.d/00-fedokawaii-round.rules 2>/dev/null | wc -l)" "$(ls -d ~/repos/fk-* 2>/dev/null | wc -l)"
     printf "in user@.service.d (his, all users): "; ls /etc/systemd/system/user@.service.d/ 2>/dev/null | tr "\n" " "; echo
     printf "the browser: "; rpm -q firefox
-    printf "the play world: "; id asobi 2>/dev/null | cut -d" " -f1; sudo flatpak --system list --columns=application 2>/dev/null | tr "\n" " "; echo
+    printf "system Flatpaks: "; sudo flatpak --system list --columns=application 2>/dev/null | tr "\n" " "; echo
     printf "Flatpaks in this account: "; flatpak --user list 2>/dev/null | wc -l
     printf "snapshots: "; sudo snapper list-configs 2>/dev/null | sed 1,2d | cut -d" " -f1 | tr "\n" " "; rpm -q grub-btrfs
     printf "the fixer: "; ls /usr/local/sbin/kawa-fixer 2>/dev/null || echo none

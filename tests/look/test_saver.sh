@@ -99,7 +99,7 @@ done
 if [[ -n $RENDER ]]; then
   mkdir -p "$HOME/.config/fedokawaii"
   for t in dark light; do
-    case_ "$t: the world with no screen: asleep it is its picture and nothing over it (no shade, no air, no seal) but the ember's steps; it comes as the lock's scroll — the picture from the top down to the rod (12 rows in the lock's inks, a gold block 8 × 10 at each end), clear under it, 0.72 s on nagare (§11); a step costs next to nothing"
+    case_ "$t: the world with no screen: asleep it is its picture, still, and nothing over it (no shade, no air, no seal, the ember at its first frame: S225.18); it comes at once (no scroll, no frames of a fall); a step costs next to nothing"
     ln -sfn "themes/$t" "$HOME/.config/fedokawaii/current"
     o=$TMP/r-$t; mkdir -p "$o"
     out=$("$RENDER" "$o" --steps 48 --every 12 --fall --frames 26 --seed 3 2>&1); rc=$?
@@ -115,37 +115,8 @@ CLEAR = (255, 0, 255)
 seen = set()
 for s in (12, 24, 36, 48):
     box = ImageChops.difference(Image.open(o / f"step-{s:06d}.ppm").convert("RGB"), wall).getbbox()
-    if (d / "saver-ember.png").exists():
-        ex, ey = [tuple(map(int, l.split()[2:4])) for l in open(d / "saver-scene.txt") if l.startswith("anim ")][0]
-        assert box is None or (box[0] >= ex and box[1] >= ey and box[2] <= ex + 6 and box[3] <= ey + 6), f"step {s}: more than the ember differs from the picture: {box}"
-        seen.add(Image.open(o / f"step-{s:06d}.ppm").convert("RGB").getpixel((ex, ey)))
-    else:
-        assert box is None, f"step {s}: something lies over the picture: {box}"
-assert not (d / "saver-ember.png").exists() or len(seen) == 3, f"the ember's steps seen: {len(seen)}"
-falls = sorted(o.glob("fall-*.ppm"))
-assert [int(f.stem[5:]) for f in falls][0] == 0 and 710 <= int(falls[-1].stem[5:]) <= 720, "the roll does not take 0.72 s"
-first = Image.open(falls[0]).convert("RGB")
-assert first.getcolors() == [(W * H, CLEAR)], "its first frame is not all clear"
-rod = [(63, 11, 0)] + [(150, 73, 63)] * 2 + [(127, 38, 34)] * 4 + [(116, 41, 36)] * 2 + [(74, 23, 19)] * 2 + [(32, 14, 12)]
-was = -13
-for f in falls[1:]:
-    im = Image.open(f).convert("RGB"); px = im.load()
-    y = next((y for y in range(H - 1) if px[W // 2, y] == rod[0] and px[W // 2, y + 1] == rod[1]), None)
-    if y is None:                         # (the rod under the screen's foot: the picture whole)
-        assert f == falls[-1] and ImageChops.difference(im, wall).getbbox() is None, f"{f.name}: no rod, and not the picture"
-        continue
-    assert y > was, f"{f.name}: the rod does not come down"
-    q = min(1, int(f.stem[5:]) / 720)                 # (§11: nagare, the rod's top at (H + 12) · p³(6p² − 15p + 10) − 12)
-    want = round((H + 12) * q ** 3 * (q * (6 * q - 15) + 10)) - 12
-    assert abs(y - want) <= 2, f"{f.name}: the rod at {y}, nagare puts it at {want}"
-    was = y
-    assert ImageChops.difference(im.crop((0, 0, W, y)), wall.crop((0, 0, W, y))).getbbox() is None, f"{f.name}: over the rod is not the picture"
-    for k in range(min(12, H - y)):
-        assert px[W // 2, y + k] == rod[k], f"{f.name}: the rod's row {k}"
-        gold = 1 <= k <= 10
-        assert (px[0, y + k] == (226, 181, 64)) == gold and (px[7, y + k] == (226, 181, 64)) == gold and (px[W - 1, y + k] == (226, 181, 64)) == gold and px[8, y + k] == rod[k], f"{f.name}: the gold ends, row {k}"
-    if y + 12 < H:
-        assert im.crop((0, y + 12, W, H)).getcolors() == [(W * (H - y - 12), CLEAR)], f"{f.name}: under the rod is not clear"
+    assert box is None, f"step {s}: the sleep is not its still picture: {box}"
+assert not sorted(o.glob("fall-*.ppm")), "a plain scene still falls (S225.18: at once)"
 print("plain ok")
 PY
 )
@@ -165,7 +136,8 @@ sys.exit(ImageChops.difference(Image.open(sys.argv[1]).convert("RGB"), Image.ope
 sys.exit(Image.open(sys.argv[1]).convert("RGB").getpixel((0, 0)) != (16, 14, 13))' "$o/step-000012.ppm" && _ok || _no "a mood that is none: not the theme's (its desk, S206.1)"
   grep -qF '  away) KAWA_SAVER_MOOD=$(kawa-sun 2>/dev/null) exec kawa-saver --idle ;;' "$REPO/bin/kawa-idle" && _ok || _no "kawa-idle does not hand the saver the lock's mood"
 fi
-grep -q 'if (art.plain)$' "$SRC/world.h" && grep -q '#define PLAIN_FALL_MS 720' "$SRC/world.h" && grep -q '#define PLAIN_ROD 12' "$SRC/world.h" && _ok || _no "world.h: no plain scene"
+grep -q 'if (art.plain)                    /\* (the painting and its strips, still' "$SRC/world.h" && ! grep -q 'PLAIN_FALL_MS' "$SRC/world.h" "$SRC/kawa-saver.c" "$SRC/render.c" \
+  && grep -qF 'double f = art.plain ? 1 : (t - fall_at) / FALL_MS;' "$SRC/kawa-saver.c" && _ok || _no "world.h: no plain scene, or it still moves"
 grep -Pzq 'if \(lock_up\(\) && !falling && t >= wake_from\) \{\n\t+if \(art.plain\) \{.*\n.*\n\t+if \(held == 0\)\n\t+break;' "$SRC/kawa-saver.c" && _ok || _no "a plain scene does not leave at once over the lock, the waking key up again"
 
 case_ "input: the keyboard held while it shows, every key and button waited out, any of them ends it"

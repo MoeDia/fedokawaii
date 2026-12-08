@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # kawa-sixel RRGGBB < PICTURE > SIXEL — a picture as a sixel for the terminal, drawn exactly.
-# The books, clipboard and wallpaper windows draw their pictures with it.
+# The clipboard and wallpaper windows draw their pictures with it.
 #
 #   · pixels in the ground colour RRGGBB — or within one unit of it (sixel colours are whole
 #     percents, and ImageMagick's dither scatters such near-ground specks into a margin) —

@@ -142,32 +142,32 @@ eq "$(. "$REPO/lib/pace.sh"; pace_fstab <<<"$f")" "$f"
 has "$(cat "$T/log/fedokawaii-split.log" 2>&1)" "the disk's new layout is made"
 # (the boot menu's list made again before the restart: it named root/.snapshots/N — seen on the PC, 1 Nov)
 called '^kawa-snap boot'; has "$(cat "$T/log/fedokawaii-split.log" 2>&1)" "the boot menu's snapshots listed again"
-# a read-only subvolume in /home, as the world's clean snapshot is (found 6 Nov on a fresh Fedora 45:
+# a read-only subvolume in /home, as a snapshot is (found 6 Nov on a fresh Fedora 45:
 # EROFS put the whole split back, every install stayed nested)
 rosub() {
-  mkdir -p "$T/root/home/.asobi/snapshots/clean"   # (empty: cp -x leaves a subvolume's folder empty, the stand-in cannot)
-  mkdir -p "$T/root/home/asobi"; stat -c %i "$T/root/home/asobi" >>"$REG"
-  stat -c %i "$T/root/home/.asobi/snapshots/clean" >>"$REG"; stat -c %i "$T/root/home/.asobi/snapshots/clean" >>"$REG.ro"
+  mkdir -p "$T/root/home/.snapshots/1/snapshot"   # (empty: cp -x leaves a subvolume's folder empty, the stand-in cannot)
+  mkdir -p "$T/root/home/box"; stat -c %i "$T/root/home/box" >>"$REG"
+  stat -c %i "$T/root/home/.snapshots/1/snapshot" >>"$REG"; stat -c %i "$T/root/home/.snapshots/1/snapshot" >>"$REG.ro"
 }
 isro() { grep -qx "$(stat -c %i "$1" 2>/dev/null)" "$REG.ro"; }
 case_ "…a read-only subvolume inside /home: moved, read-only again in the new home"
 fresh; rosub; fedokawaii-split arm >/dev/null 2>&1; fedokawaii-split run >/dev/null 2>&1; eq "$?" 0
 [[ ! -e $TMP/split.failed ]] && _ok || _no "put back: $(cat "$TMP/split.failed" 2>&1)"
-isro "$T/home/.asobi/snapshots/clean" && _ok || _no "left writable"
-[[ -d $T/home/asobi ]] && _ok || _no "the writable one not moved"
+isro "$T/home/.snapshots/1/snapshot" && _ok || _no "left writable"
+[[ -d $T/home/box ]] && _ok || _no "the writable one not moved"
 case_ "…a failure after it moved: back in root, read-only"
 fresh; rosub; fedokawaii-split arm >/dev/null 2>&1; echo fail-moved >"$D/cut"; fedokawaii-split run >/dev/null 2>&1
 has "$(cat "$TMP/split.failed")" "a failure made at moved"; 
-isro "$T/root/home/.asobi/snapshots/clean" && _ok || _no "left writable"
+isro "$T/root/home/.snapshots/1/snapshot" && _ok || _no "left writable"
 [[ ! -e $T/home ]] && _ok || _no "the new home left at the top"; [[ $(cat "$TMP/split.failed") != *"left behind"* ]] && _ok || _no "$(cat "$TMP/split.failed")"
 case_ "…a failure while it is writable: put back, read-only"
 fresh; rosub; fedokawaii-split arm >/dev/null 2>&1; echo fail-ro-writable >"$D/cut"; fedokawaii-split run >/dev/null 2>&1
-has "$(cat "$TMP/split.failed")" "a failure made at ro-writable"; isro "$T/root/home/.asobi/snapshots/clean" && _ok || _no "left writable"
+has "$(cat "$TMP/split.failed")" "a failure made at ro-writable"; isro "$T/root/home/.snapshots/1/snapshot" && _ok || _no "left writable"
 case_ "…a cut while it is writable: the next start makes it read-only again, then moves it"
-fresh; rosub; fedokawaii-split arm >/dev/null 2>&1; d=$T/root/home/.asobi/snapshots/clean
-echo .asobi/snapshots/clean >"$D/ro"; sed -i "/^$(stat -c %i "$d")\$/d" "$REG.ro"; isro "$d" && _no "still read-only" || _ok
+fresh; rosub; fedokawaii-split arm >/dev/null 2>&1; d=$T/root/home/.snapshots/1/snapshot
+echo .snapshots/1/snapshot >"$D/ro"; sed -i "/^$(stat -c %i "$d")\$/d" "$REG.ro"; isro "$d" && _no "still read-only" || _ok
 fedokawaii-split run >/dev/null 2>&1; eq "$?" 0; [[ ! -e $TMP/split.failed ]] && _ok || _no "put back: $(cat "$TMP/split.failed" 2>&1)"
-isro "$T/home/.asobi/snapshots/clean" && _ok || _no "left writable"
+isro "$T/home/.snapshots/1/snapshot" && _ok || _no "left writable"
 case_ "…a file a process holds open and appends to while /var/log is copied (plymouth's boot.log): copied as it was, compared by neither the listing nor the sample"
 fresh; sleep 30 3>>"$T/root/var/log/boot.log" & holder=$!   # (fewer than 64 files: the sample takes every one)
 fedokawaii-split arm >/dev/null 2>&1; FK_GROW=$T/root/var/log/boot.log fedokawaii-split run >/dev/null 2>&1; eq "$?" 0

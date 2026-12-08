@@ -3,7 +3,7 @@
 # them: zathura's (and each theme's colours it includes), bat's, btop's (and each theme's
 # colours), VisiData's and gdu's (terminal colours only, so they follow the theme through
 # foot; run by the real vd when this machine has it), the fzf options
-# every list of the desktop shares — and the clipboard and books windows' own fzf command
+# every list of the desktop shares — and the clipboard window's own fzf command
 # lines, parsed by the real fzf when this machine has it.
 . "$(dirname "$0")/lib.sh"
 sandbox
@@ -315,14 +315,11 @@ else
   # the windows' own command lines: fzf's stand-in runs the real one, filtering, with them
   stub fzf "exec '$REAL_FZF' \"\$@\" --filter '' >/dev/null 2>\"\$HOME/fzf.err\" </dev/null"
   stub kawa-cell 'echo 9x21'; stub cliphist
-  for w in "kawa-clip --tui" "kawa-books --tui"; do
+  for w in "kawa-clip --tui"; do
     case_ "$w: fzf takes every option and key it is given"
     rm -f "$HOME/fzf.err"; $w; r=$?
     eq "$(cat "$HOME/fzf.err" 2>/dev/null)" "" "fzf's complaint"; ((r <= 1)) && _ok || _no "fzf exited $r"
   done
-  case_ "kawa-books --add: fzf takes its options too (then the library comes back)"
-  stub fd; rm -f "$HOME/fzf.err"; kawa-books --add
-  eq "$(cat "$HOME/fzf.err" 2>/dev/null)" ""
 fi
 
 # ── neovim: lazy.nvim's own settings ─────────────────────────────────────────

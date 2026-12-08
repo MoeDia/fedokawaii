@@ -42,7 +42,7 @@ section() { printf '\n%s%s%s\n' "$B" "$1" "$Z"; }
 # shellcheck source-path=SCRIPTDIR/..
 # shellcheck source=lib/manifest.sh
 STATE_DIR=/nonexistent . "$REPO/lib/manifest.sh"
-LISTS=(PKG_BASE PKG_RELEASE PKG_MEDIA PKG_GPU_COMMON PKG_GPU_amd PKG_GPU_intel PKG_BUILD PKG_SESSION PKG_DESKTOP PKG_LOOK PKG_APPS PKG_ASOBI)
+LISTS=(PKG_BASE PKG_RELEASE PKG_MEDIA PKG_GPU_COMMON PKG_GPU_amd PKG_GPU_intel PKG_BUILD PKG_SESSION PKG_DESKTOP PKG_LOOK PKG_APPS PKG_STEAM)
 declare -A WHERE=()   # name → the list(s) it is in
 NAMES=()
 for l in "${LISTS[@]}"; do

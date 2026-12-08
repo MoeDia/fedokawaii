@@ -234,7 +234,7 @@ the right when on, hollow at the left and faint when off; on the band what is of
 arrow); groups 8 px apart. Quick settings: brightness,
 sound / the network (wi-fi a switch, its name before it), bluetooth, night light, quiet / more — its second
 page, in the same panel: back / theme, screensaver, wallpaper / share sound / devices, drives,
-backup, jellyfin (where the media server is installed) / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
+backup / lights, screen off: what left the first page and has no key of its own (S167.4: fewer rows, no
 function lost). The launcher: on top its search inset, a row's band 21 tall in `inset` — the find sign
 `faint` in the signs' column, what is typed from the labels', a 7 × 11 block cursor in `accent` after it, no
 placeholder word, a 1 px rule (`accent_lo`) under it —, 8 px, then what it finds: a program's own icon (16 px
@@ -372,15 +372,6 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   key's repeat or a double click (under 350 ms) is no second press. Log out is its own key (Super+Ctrl+Shift+Q).
   Super+U: update, undo last update / learn, typing, chess, play (u n l t c p); update and undo open the
   system's screen on that page, its other pages a Tab away.
-- **Jellyfin's connect window** (quick settings' "jellyfin", `kawa-jellyfin --connect`; S204.3) is a menu of the family,
-  centred: the QR code of this PC's address on a plate the band's width and as tall (214 × 214 from x 21, as a band
-  is set, a group's air under it) — 25 × 25 modules of 6 px, 32 px of plate round them (more than the code's 4-module
-  quiet zone); dark: the plate `text` (the paper lit, a talisman in the dungeon), the modules `ground`; light: no
-  plate, the modules `text` on the ground — dark modules on light in both, as every phone camera reads a code —;
-  the address centred on the band in `text` (`http://` dropped past 26 letters), the server's name under it
-  `faint`; then copy address (c, "copied" after) and quick connect (q). Quick connect pages in place to the
-  launcher's inset (the key sign, the faint words "six characters" after the cursor until a key) over a `faint`
-  line that says what to type, then what went wrong ("no such code: try again") until a code signs in.
 - **The calendar**: the month's flower in the heading (the twelve of the hanafuda: pine, plum, cherry, wisteria, iris,
   peony, bush clover, pampas under the moon, chrysanthemum, maple, willow, paulownia), the week it is at the heading's
   end. Every day in `text`, no weekend in a colour of its own (v9 rule 3: one accent, today's); lower case; today a filled seal, the row's
@@ -775,87 +766,54 @@ reference, stays in the repository and has no PDF.
 
 ## 11. Motion
 
-One family, new for S206 (the owner, 23 Nov 2026: "all animations fresh, brand new, nothing at all from the old ones,
-smooth, complementing each other"), built to it in dwl, kawa-lockmod and the greeter (plan rows A2 and A4, proven
-headless on the real GPU; installed 23 Nov 20:43, on his screen from the first login after that, plan row A7). Calm, Japanese,
-whole pixels, nothing fades. Five moves, each meaning one thing:
-
-- **the unroll**: something opened (a menu, a panel, a notice, a dialog, a window); **its roll-up**, the same
-  move back the other way: that thing put away;
-- **the slide**: a place left for another (a workspace; tiled windows making room);
-- **the roll**: the desk covered and uncovered (the lock, the screensaver, the login);
-- **the circle**: the light changing (a theme switch, a new ground).
-
-Everything else changes at once: a selection, the focus and its hairline, a hover, the level display, a key in the
-lock, the bar's workspace seal. **Alive by a rule** stays apart from the family: a thing that stays alive on the screen
-for a long time (a flame, a creature, the screensaver's life, the icons that move, §13) is a small state stepped by a
-small rule, not a long drawn loop: it costs little and never repeats the same way.
-
-**Two curves, p the share of the duration gone (0 … 1):**
-
-| curve | formula | for | why |
-|---|---|---|---|
-| **de** (出, coming out) | 1 − (1 − p)³ | the things on the desk: the unroll, the roll-up, the slide | it answers in the first refresh (11 % of the way at 144 Hz in 180 ms) and settles softly; nothing waits for its own start |
-| **nagare** (流れ, the stream) | p³ (6p² − 15p + 10) | the whole screen covered or changed: the roll, the circle | gentle at both ends, so a whole screen never lurches into motion or stops with a jolt |
-
-No springs, no overshoot, no bounce, no linear moves; a roll-up is the unroll's path played the other way with de
-again (it leaves at once and comes to rest in its top edge), never de reversed in time.
+**One move (S225.18, the owner, 8 Dec 2026: "only windows opening and closing (unroll and roll back). Every other
+animation is removed … Those all appear and disappear at once. Nothing fades.")** A window shown **unrolls** from its
+top edge; closed or put away, it **rolls back up** into it. Everything else on the screen is there or gone at once:
+a workspace, a layout change, the lock and the screensaver, a theme switch, a new ground, a menu, a panel, a notice, a
+dialog, the login's last picture, a lesson's page, a stamp, a selection, the focus and its hairline, a hover, the level
+display, a key in the lock. Nothing on the screen loops for its own sake (no flame, no creature, no moving icon): a
+state is drawn as it is and changes when it changes.
 
 | move | what | curve | ms (refreshes at 144 Hz) |
 |---|---|---|---|
-| a menu, panel, popup, notice or dialog shown | **unrolls** from its top edge: two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end, the two rows of every frame's shadow (§4) where the paper goes round, 2 px of the mount's silk along the paper's edges; closed, the rods lie one on the other; the top rod stays, the other travels down carrying the paper's edge; the picture never moves or scales, it is uncovered | de | 180 (26) |
-| …put away | **rolls up**: the lower rod travels back up into the top one, then both are gone | de | 140 (21) |
-| a menu (kawa-panel) open | keeps its rods and silk, full, for as long as it is open (mounted); a dialog (kawa-dialog) and a notice show theirs only while they move | — | — |
-| the desktop's own floating windows (kawa-term --float: Super+R, W …; the warm windows Super+N, V) shown · put away | as a menu: they are scrolls, with rods | de | 180 · 140 |
 | an app's window opens | **unrolls** in its place from its top edge: its own frame (§12: hairline and stair, tiled or floating) is the edge, its foot travelling down; closed, the frame is its two edges one on the other (its two stairs, 12 px); the picture uncovered, never scaled | de | 180 (26) |
 | an app's window closes | **rolls up** into its top edge the same way, its last picture kept until it is gone | de | 140 (21) |
-| tiled windows making room (a window opening or closing beside them, a layout change) | **slide** to their new places and sizes, starting with the event that caused it, so they land with the new window | de | 180 (26) |
-| notices making room (one put away above them) | slide up to their new place | de | 180 (26) |
-| a workspace move (Super+1 … 3) | **slides**: the next workspace lies a screen's width beyond the last one, to a higher one on the right; every window of both moves as one body, by the same pixels in each refresh, each with its frame; the ground and the bar stay; a window on both stays; the bar's seal on the new numeral at once | de | 260 (38) |
-| the lock comes | **rolls down** over the desktop: a lacquer rod 12 rows thick (`3f0b00`, `96493f` × 2, `7f2622` × 4, `742924` × 2, `4a1713` × 2, `200e0c`; a gold block 8 × 10, `e2b540`, at each end) travels from over the screen's top to under its foot, the lock unrolled above it, the desktop still there below; the lock's picture never moves or scales | nagare | 720 (104) |
-| the lock goes (the right password) | **rolls up**: the rod rises from under the foot to over the top, the desktop under it | nagare | 600 (87) |
-| a wrong password | the box and its squares shake: 6, −5, 4, −3, 2, −1, 0 px right of its place, a step at the first refresh of each 40 ms; the squares gone with the last step | steps | 280 |
-| the screensaver comes · leaves | as the lock: rolls down · rolls up (no lock under it); over the lock (the same ground, awake): at once | nagare | 720 · 600 |
-| login → desktop | the login's last picture **rolls up** off the desktop on the lock's rod; the bar is already there under it | nagare | 600 (87) |
-| a theme switch · a new ground | **the circle** (dwl's own, asked through kawa-wash: the screen as it was laid over everything, the change made under it): the new mood grows from the screen's centre (960, 540 at 1920 × 1080: the lock box's centre) until it covers the farthest corner; each pixel wholly old or new by its centre, its rim 2 px of the new mood's `accent`; the pointer's picture changes the moment the circle reaches it | nagare | 640 (93) |
-| a lesson's page opening (§7) | its rows come from the top behind a rod (`▂` in `select`, a row wide, in the characters' grain), whole rows; any key ends it at once | de | 180 |
-| a stamp (a lesson passed, §7) | down: the seal 1 px larger all round in `accent_hi`; then as it was, in `accent` | steps | 60 |
-| a screen back (switched on at its button, or woken after it dropped off the cable asleep) | not a move: black (the monitor finding the signal) until its ground and its bar are back and done drawing (100 ms without a new frame of theirs), never seen being built | — | 1000 at most |
+| the desktop's own floating windows (kawa-term --float: Super+W, V, N …) shown · put away | the same, between two turned rods 6 px thick (a lit row, lacquer, a dark row, ink), a knob at each end: they are scrolls | de | 180 · 140 |
 
-**How the durations fit:** a key's moves share one beat. Opening (180) is a little slower than putting away (140):
-something new is looked at, something dismissed is already forgotten. What makes room takes the opening's 180, so a
-new window and its neighbours arrive in the same refresh. The slide (260) carries a whole screen's width on the same
-curve. The scene's moves are slower and calm at both ends (the circle 640, the roll 720 down and 600 up), again
-coming quicker than going away.
+**The curve, p the share of the duration gone (0 … 1):** **de** (出, coming out) = 1 − (1 − p)³: it answers in the
+first refresh (11 % of the way at 144 Hz in 180 ms) and settles softly. No spring, no overshoot, no bounce, no linear
+move; a roll-up is the unroll's path played the other way with de again, never de reversed in time. Opening (180) is a
+little slower than putting away (140): something new is looked at, something dismissed is already forgotten.
 
-**The rules every move keeps:**
+**A menu (kawa-panel) is framed as a scroll** while it is open: its two rods above and under, 2 px of silk along the
+paper's edges (dwl's mount, config.h `mounts`); it appears whole and goes whole.
 
-- **The frame clock.** A move is stepped by the display's own refreshes, never by a timer. Its k-th frame (k = 1 at the
+**A theme switch or a new ground is instant**: the screen as it was is held (kawa-wash: dwl lays a still picture of it
+over everything), the change is made under it, then the picture is taken off in one frame — the old mood, then the
+new, with nothing half-changed ever seen; the pointer takes the new theme with it.
+
+**A wrong password**: the typed squares are cleared at once and the box's hairline is `accent` until the next key.
+
+**The rules the move keeps:**
+
+- **The frame clock.** It is stepped by the display's own refreshes, never by a timer. Its k-th frame (k = 1 at the
   first refresh after the event) shows the curve at p = min(1, k · r / D), r the refresh interval, D the duration; a
-  refresh that is missed is skipped, never waited for (the move stays on time, it does not slow down). The last frame is
-  exactly at rest, at k = ⌈D / r⌉.
-- **Whole pixels.** Every edge, rod and window stands on a whole pixel: the start plus the distance × the curve,
-  rounded; a step never goes back past the one before it.
-- **An edge is an object.** No hard edge travels across the screen without something drawn on it: an unroll's edge is
-  its rod or the window's own frame, a sliding window carries its frame (the ground does not move), the lock's edge is
-  its rod, the circle's is its rim.
-- **A move met by another** goes on from where it stands, in this refresh, to the new place, with the full duration
-  of the new move (de starts at its fastest, so there is no stall); a scroll put away while still unrolling rolls up from
-  how far it is open, in that share of the 140.
-- **Nothing holds input** (§6): keys reach the new focus at the event, not at the move's end. Only what moved is drawn
-  again each refresh.
-- **Cheap.** An unroll, a roll-up, a slide and the roll only move and clip scene nodes and size the rods' rectangles:
-  nothing is composed into a buffer of its own, no shader runs for them. The circle is one quad over the cover.
-  A full-screen window (a game) opens, closes and changes workspace at once, and nothing moves on its screen; with
-  `animations` off in dwl, every move is at once.
-- **Proven frame by frame:** dwl's frame log through `tools/framestat.py --anim --strict` (exit 0: no refresh
-  dropped, no step skipped) for each move, 20 times on HDMI-A-1 at 144 Hz, with the build time per frame (p99 under 1 ms)
-  in `docs/performance.md`; `tools/motion-exact.py` compares every frame's edge with the formula above.
-- The lights in the case do not move (the card's logo cannot stay in step with the others, so
-  no animation across devices): one steady red, a value per device so they look the same by eye, matched by the owner
-  (`/etc/fedokawaii/rgb.conf`). They change on events only, a second's fade each way: the lock screen to about 30 % of
-  how they look, screens off or a sleep to dark (a sleep at once), unlocked or awake back to full (`src/kawa-rgb`).
-  (Light in the case, not a picture on the screen: "nothing fades" is the screen's rule.)
+  refresh that is missed is skipped, never waited for. The last frame is exactly at rest, at k = ⌈D / r⌉.
+- **Whole pixels.** Every edge and rod stands on a whole pixel: the start plus the distance × the curve, rounded.
+- **An edge is an object**: the unroll's edge is the window's own frame, or a popup's rod.
+- **A move met by another** goes on from where it stands: a window put away while still unrolling rolls up from how far
+  it is open, in that share of the 140.
+- **Nothing holds input** (§6): keys reach the new focus at the event, the pointer the window under it from the first
+  frame.
+- **Cheap.** Only scene nodes are moved and clipped and the rods' rectangles sized: nothing is composed into a buffer
+  of its own, no shader runs (dwl links no GLES). A full-screen window (a game) opens and closes at once; with
+  `animations` off in dwl, windows too.
+- **Proven frame by frame:** dwl's frame log through `tools/framestat.py --anim --strict` (exit 0: no refresh dropped,
+  no step skipped) for the unroll and the roll-up at 144 Hz.
+- The lights in the case do not move: one steady red, a value per device so they look the same by eye
+  (`/etc/fedokawaii/rgb.conf`). They change on events only, a second's fade each way: the lock screen to about 30 %,
+  screens off or a sleep to dark, unlocked or awake back to full (`src/kawa-rgb`). (Light in the case, not a picture on
+  the screen: "nothing fades" is the screen's rule.)
 
 ## 12. Windows
 
@@ -919,7 +877,7 @@ numbers here against its files.
 | the bar | — | `configs/home/.config/waybar/`, `bin/kawa-bar` |
 | windows' frames; notices; the level display; tooltips | — | `src/dwl/`; `src/mako/mako.patch` (the desktop's mako: the frame, the title's icon ink, the hanging indent, no "…") + mako's `config`; `bin/kawa-osd` |
 | neovim's font, 2 px over the terminal's (18 of 16; rows 23 px, 44 of them, 8 px left under the last at full height: only 24 px fits exactly, too big) | — | `src/foot/foot.patch` (the escape `OSC 7700;N`) + `configs/home/.config/nvim/lua/plugins/colorscheme.lua` (the notes page not) |
-| books, wallpapers, clipboard, the launcher | Super+R, W, V, Space | `bin/kawa-books`, `bin/kawa-wallpaper`, `bin/kawa-clip`, `bin/kawa-menu` |
+| wallpapers, clipboard, the launcher | Super+W, V, Space | `bin/kawa-wallpaper`, `bin/kawa-clip`, `bin/kawa-menu` |
 | art: wallpapers (the old masters as pixel art), the lock's scenes, quick settings' face | — | `tools/build-masters.py` (art/masters), `tools/build-art.py` |
 | motion | — | `src/dwl/`, the private wlroots, `src/kawa-saver` |
 | lock, login, screensaver | idle, Super+Escape, boot | `bin/kawa-lock`, `src/kawa-lockmod`, `configs/setup/kawa-greet`, `src/kawa-saver` |
@@ -931,7 +889,6 @@ numbers here against its files.
 | torrents | the launcher, a magnet link, the bar's mark | `bin/kawa-torrents` (`.local/lib/fedokawaii/kawa-torrents`) |
 | the prompt | every terminal | `configs/home/.bashrc.d/` |
 | the lessons | Super+U → learning, the launcher | `bin/kawa-learn`, on `lib/lessons.py` and `docs/lessons/` |
-| the play world's app (ASOBI, the koma; its own screen is Steam's and gamescope's) | Super+G, Super+U → asobi | `bin/kawa-asobi`, `configs/setup/asobi/` |
 
 ## 15. The grill list
 

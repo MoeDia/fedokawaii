@@ -96,9 +96,9 @@ def glossary():
 
 
 # words that keep their capitals (§2: proper names keep theirs) — the names of things, people and keys
-PROPER = re.compile(r"^(Fedora|Bluetooth|Firefox|Steam|Prowlarr|Prowlarr's|Jellyfin|PostgreSQL|GitHub|Open-Meteo|PNG|"
+PROPER = re.compile(r"^(Fedora|Bluetooth|Firefox|Steam|Prowlarr|Prowlarr's|PostgreSQL|GitHub|Open-Meteo|PNG|"
                     r"PDF|AES-256|Xournal\+\+|LG|Lua|Programming in Lua|Esc|Enter|Tab|Super|Ctrl|Shift|Alt|Print|"
-                    r"Volume|Mute|Mic|Sleep|MediaBrowser|Okakura|SNAPSHOT|SELECT|META-INF|Content-Type|Timeout was|"
+                    r"Volume|Mute|Mic|Sleep|Okakura|SNAPSHOT|SELECT|META-INF|Content-Type|Timeout was|"
                     r"Signature Validation)(?!\w)")
 READING = ("bin/kawa-learn", "kawa-chess/", "bin/kawa-cooler-test", "bin/dojo")   # (sentences: the lessons, a test's steps)
 

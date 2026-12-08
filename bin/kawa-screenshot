@@ -7,7 +7,7 @@
 # Exit: 0 done (or Esc while picking the region) · 1 could not (a notice says why) · 2 wrong use.
 set -u
 # ImageMagick reads format names and options case-blind by the locale: in Turkish, "tile:"
-# and -resize lose their "i" (kawa-sixel, kawa-clip and kawa-books do the same)
+# and -resize lose their "i" (kawa-sixel and kawa-clip do the same)
 magick() { LC_ALL=C command magick "$@"; }
 case ${1:-} in -h|--help) sed -n '2,/^set -u/{/^set -u/d;s/^# \{0,1\}//;p}' "$0"; exit 0 ;; esac
 mode=${1:-region}

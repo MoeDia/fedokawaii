@@ -61,6 +61,9 @@ export XCURSOR_THEME=default XCURSOR_SIZE=24
 # rustup's Rust): the same in the session as in every shell (setup.sh installs it with this file)
 . /etc/profile.d/fedokawaii-home.sh
 export PATH="$HOME/.local/bin:$PATH"
+# Flatpak's own exports on XDG_DATA_DIRS (Steam, Flathub's: its launcher entry and icon), as a login
+# shell has them: flatpak's profile script (flatpak 1.18, /etc/profile.d/flatpak.sh, read 9 Dec 2026)
+[ -r /etc/profile.d/flatpak.sh ] && . /etc/profile.d/flatpak.sh
 
 mkdir -p "$HOME/.cache"
 LOG="$HOME/.cache/dwl.log"

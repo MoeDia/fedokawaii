@@ -199,8 +199,8 @@ end() {   # end — the boot menu's snapshots listed again, the log kept where /
   rm -f /system-update; rm -rf "$D"; synced; sync
   systemctl reboot; exit 0
 }
-# move_home FROM TO REL — a subvolume from one home to the other. One that is read-only (the world's
-# snapshots, /home/.asobi/snapshots/*) cannot change folder as it is: its ".." would be written, the
+# move_home FROM TO REL — a subvolume from one home to the other. One that is read-only (a snapshot)
+# cannot change folder as it is: its ".." would be written, the
 # kernel says EROFS. So it is writable for the move, and its name is kept in $D/ro first:
 # a cut between the two, the next start makes it read-only again (ro_again)
 move_home() {

@@ -17,7 +17,6 @@ configs/home/.config/nvim/colors/kawa.lua	dec9a8	a diff ground mixed from two pa
 configs/home/.local/lib/fedokawaii/kawa-chess/home.py	7fffff	a random number generator's mask
 configs/home/.local/lib/fedokawaii/kawa-chess/play.py	123456	letters of a move, not a colour
 configs/home/.local/lib/fedokawaii/kawatype/term.py	110000	the last Unicode code point
-configs/setup/asobi/kawa-asobi-root	61736f	the play world's packet mark ("aso")
 lib/common.sh	fff7bf	amdgpu's feature mask
 lib/common.sh	fff7ff	amdgpu's feature mask
 src/dwl/dwl.patch	00384f	dwl's stock config.def.h in the patch's context: config.h is ours

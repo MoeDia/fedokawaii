@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tools/regress/bar-cycles.sh — never again (r27-asobi, 4 Nov 18:49: back from the play world, no bar): a monitor
+# tools/regress/bar-cycles.sh — never again (4 Nov 18:49: back from another VT, no bar): a monitor
 # that goes away and comes back, as at every VT switch, makes waybar end one bar and start another, and its
 # teardown can hang for good (waybar's cancel and join of its modules' threads: the main thread on a futex under
 # Custom::~Custom, the thread being joined in __malloc_arena_thread_freeres). A headless kit (tools/kit.sh: real

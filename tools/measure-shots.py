@@ -25,9 +25,9 @@ RODS = {"launcher", "quick", "quick-sound", "calendar", "help", "system", "confi
 # 12 rows in at the top and at the foot; the brass in its corners 12 px square
 OVER, ROD, BRASS = 6, 12, 14
 # words set from the left, nothing that reaches the right edge: what is right of them is their length, not padding
-LEFT = {"notice", "books", "asobi", "system"}
+LEFT = {"notice", "books", "system"}
 # (their commonest ink is a fill, a rule or the faint words of an empty state, not words to be read)
-FILLS = {"books", "notes", "osd-volume", "drives", "downloads", "quick-sound", "clip", "asobi"}
+FILLS = {"books", "notes", "osd-volume", "drives", "downloads", "quick-sound", "clip"}
 
 
 def box_of(im, base):
@@ -118,7 +118,7 @@ def text_contrast(im, box):
 ALIAS = {"sound": "quick-sound", "brightness": "quick-sound", "clipboard": "clip", "level": "osd-volume", "osd": "osd-volume", "timer": "record",
          "calculator": "record", "dnd": "record", "mixer": "", "pairing": "", "files": "", "typing": "", "file": "file", "shrink": "shrink"}
 # (words that differ from run to run, or rules so quiet in the dark that the ink threshold passes them by)
-VARIES = re.compile(r"^(asobi|btop|typing|browser|torrents|lessons|chess|git|yazi|nvim|wallpaper|clipboard|notes|books|terminal|workspace|tiles|desktop|weather|drives|mixer|pairing)")
+VARIES = re.compile(r"^(btop|typing|browser|torrents|lessons|chess|git|yazi|nvim|wallpaper|clipboard|notes|books|terminal|workspace|tiles|desktop|weather|drives|mixer|pairing)")
 NEAREST = 6
 
 

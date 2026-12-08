@@ -235,13 +235,13 @@ eq "$(cat "$locklog" 2>/dev/null)" "" "swaylock got no signal"
 alive "$lockpid" && _ok || _no "swaylock is gone"
 
 # ── in a session: the transition and the wallpaper ──────────────────────────
-case_ "in a session: the switch under the one transition (kawa-wash: covered first, the switch under it, then washed off)"
+case_ "in a session: the switch under the one transition (kawa-wash: covered first, the switch under it, then the cover off at once)"
 setup; export WAYLAND_DISPLAY=wayland-1
 stubf kawa-wash <<'EOF'
 echo "$1 $(readlink "$HOME/.config/fedokawaii/current")" >>"$FAKE_TMP/wash.log"
 EOF
 kawa-theme light; theme_is light
-eq "$(cat "$TMP/wash.log")" "cover themes/dark"$'\n'"go themes/light" "covered on the old theme, washed off on the new"
+eq "$(cat "$TMP/wash.log")" "cover themes/dark"$'\n'"go themes/light" "covered on the old theme, off on the new"
 case_ "a press during a switch: its wash dropped at once (the final state), then switched back, no wash of its own"
 : >"$TMP/wash.log"
 exec 5>"$XDG_RUNTIME_DIR/kawa-theme.busy"; flock 5

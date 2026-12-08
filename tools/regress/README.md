@@ -81,7 +81,7 @@ they break.
 | r24-5 | no duck or sheep: every launcher entry a custom pixel icon | tests/look/test_launcher.sh "every listed entry: a window program's own icon" |
 | r24-6 r24-8c r27-bug-15 r27-bug-17 r27-16 | text screens: a blank row after the heading and input; no dashed rule anywhere; one grammar | tests/content/test_configs.sh "fzf.opts: one blank line" · tests/regress/test_gone.sh "no dashed rule" |
 | r27-bug-6c | the clipboard's exit never flashes "terminated" | tools/regress/warm-exit.sh · tests/content/test_clip.sh "in the warm window (KAWA_WARM=clip)" |
-| r27-bug-16 | Super+R aligned and spaced | tests/content/test_books.sh "every row is exactly the list's width" · tests/content/test_books.sh "the pane: the cover centred" |
+| r27-bug-16 | Super+R aligned and spaced | gone S225: Books cut (S225.10) |
 | r25-2 r27-dec-8 | Super+W: the current one marked, the 4-hour toggle a key at the bottom, whole | tests/look/test_wallpaper.sh "the cursor starts on the current choice" · tests/look/test_wallpaper.sh "--next (its timer, every hour)" |
 | r24-20 | wallpapers rotate every 4 h, 100 at least | tests/look/test_wallpaper.sh "--next (its timer, every hour): n" · tests/regress/test_counts.sh "a hundred wallpapers" |
 | r25-x1 | menus see-through like the terminal | tests/menus/test_panel.sh "the ground as see-through as the terminal's" |
@@ -227,11 +227,11 @@ they break.
 | r26-12a r27-net-2 | ssh keys-only, on through a restart | tests/installer/test_setup.sh "phase 1: a quiet boot" · open T39: lane-network |
 | r27-39-audit r27-net-1 r27-net-3 r27-net-4 r27-net-5 | network: default deny, every service bound, a port scan | open T39: lane-network; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
 | r27-away | heavy work waits until he is away | record: tools/away.sh, a tool of the round's own |
-| r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | tests/installer/test_asobi.sh "the saves' backup kept" |
+| r27-keep r27-vm-4 | ~/blasphemous-save-backup-20261022 kept | gone S225: Asobi cut (S225.9); his PC is wiped by his own fresh install (S225.2) |
 | r24-19 r25-17 | the long course (Python, Rust, AI and Claude Code) is taught in the daily lessons (the old book is gone) | tests/content/test_lessons_course.sh |
 | r27-dec-3a | the workspace stamps: a black numeral, fully inside the red circle, 1–3 | tools/regress/bar-geometry.sh · tests/session/test_dwlstatus.sh "exactly three, always shown" |
-| r24-21 r27-bug-14 r27-vm-5a r27-vm-5b r27-vm-6 r27-vm-7 r27-vm-8 r27-vm-9 r27-vm-10 r27-vm-11 r27-vm-12 r27-vm-13 | Blasphemous, the Steam Deck question, the gaming VM | gone T32: the owner dropped the VM (4 Nov 17:38), ASOBI replaces it |
-| r27-vm-2 r27-vm-3 | no gaming on his own account | tests/installer/test_theme.sh "gaming left this account" |
+| r24-21 r27-bug-14 r27-vm-5a r27-vm-5b r27-vm-6 r27-vm-7 r27-vm-8 r27-vm-9 r27-vm-10 r27-vm-11 r27-vm-12 r27-vm-13 | Blasphemous, the Steam Deck question, the gaming VM | gone T32: the owner dropped the VM (4 Nov 17:38), then Asobi went too (S225.9) |
+| r27-vm-2 r27-vm-3 | no gaming on his own account | gone S225: Asobi cut, Steam a plain app (S225.9) |
 | r25-4 | the bar without boxes | gone T14: kami, then the r27 bar |
 | r24-43 r24-44 r27-0 r27-loop r27-19n r27-19p r27-master-5-done r27-flaky-1 r27-53-flake-panel r27-53-flake-theme r27-rule-1 r27-inbox-2356 r27-run-1 r27-run-8 r27-run-9 r27-run-10 r27-run-11 | how the round is run | record: a standing rule or a piece of the round's work, no behaviour of its own |
 | r27-also-1 | RAM preload | open T40: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
@@ -258,7 +258,7 @@ they break.
 | r27-found-open | Super+/ after any popup: its height follows the app, its middle stays | tools/regress/one-popup.sh |
 | r27-found-start-dwl | a test's dwl beside the session stops no login | tests/session/test_startdwl.sh "a test's dwl beside it" |
 | r27-found-vt-bar | the bar back after a VT switch | open T32: the Steam Deck/gamescope VM was dropped (r28-note-m08d-55.14), so no VT test runs; the cause (a quick double VT switch destroys waybar's output twice, r27-vt-notes) stays unproven; a VT-switch check in the Fedora 45 VM would close it (checked Mon 9 Nov) |
-| r27-manifest-flatpak | Flatpak only inside ASOBI, never removed by a repair | tests/installer/test_manifest.sh "the play world's packages — Flatpak" |
+| r27-manifest-flatpak | Flatpak for Steam alone, never removed by a repair | tests/installer/test_manifest.sh "Steam's packages — Flatpak" |
 | r27-regress-bugs | what the new checks found: the bar 1 px taller under a fallback face, a popup taking a window out of fullscreen | tools/regress/bar-titles.sh · tools/regress/popup-fullscreen.sh |
 | r27-session-weight r27-vt-notes | tonight's session weight; wlroots' VT switch read | record: for tonight only (no lanes on the product); notes from the source |
 | r27-run-2 | the research round | open T58: not begun; kept open Tue 10 Nov: no system-level work in round 28, so no check can run here; resumes in the next round when the owner is back |
@@ -291,7 +291,7 @@ they break.
 | r28-f25 | a daily lesson is one idea, one exercise, one check; a day one of each part, 25 to 30 minutes; anything else refused with its place; an answer's steps make its check pass; the record dated, today's pair waits, a missed day costs nothing | tests/content/test_lessons.sh "a lesson that is not one idea" · tests/content/test_lessons.sh "the days are held" · tests/content/test_lessons.sh "an answer's steps make its check pass" · tests/content/test_lessons.sh "today's pair" |
 | r28-f26 | the Learning window is the day: today's pair, next told and not offered, how far; a check passed stamps, nothing else does; both moods, a single cell to the whole screen | tests/content/test_learn.sh "the day: today's pair" · tests/content/test_learn.sh "a run check" · tools/regress/learn-grid.sh |
 | r28-sa13 | Super+U is ichimai: 88 × 15 cells (723 × 320 px), no footer; the tab bar, list and status groups left with the five-tab control (S179.4, su2 7e780a7c), what stays: the window size and the warm key | tests/session/test_warm.sh "--renew clip" · tests/engine/test_menu.sh "status: shown, then finished" |
-| r28-sa04 | the Part 1 lessons (days 29-33, 45, 46: ASOBI, Helium) are read whole: one id each, the front matter whole, in the days' order (the book they were pieces of went with sb09) | tests/content/test_lessons.sh "the front matter is held: id, title, part, minutes, needs" · tests/content/test_lessons.sh "the days are held: their order, parts, length, every lesson once, nothing before it is taught" |
+| r28-sa04 | the Part 1 lessons (days 29-33, 45, 46) are read whole: one id each, the front matter whole, in the days' order (the book they were pieces of went with sb09) | tests/content/test_lessons.sh "the front matter is held: id, title, part, minutes, needs" · tests/content/test_lessons.sh "the days are held: their order, parts, length, every lesson once, nothing before it is taught" |
 | r28-sa14 | Super+V's clipboard window is 88 columns, the menus' grid; bin/kawa-warm and bin/kawa-clip hold the same size | tests/session/test_warm.sh "--renew clip (theme.sh, after an apply): one put away — its loop and its run ended, opened again put away at its size; one showing left as it is; the notes never" |
 | r28-tr1 | the glass alpha is 0.99 with the glass on, both palettes, saved where foot.ini reads it | tests/session/test_glass.sh "on: 0.99 for both palettes, saved where foot.ini reads it" |
 | r28-sa20 | (Helium, retired S117) the browser is Firefox: its launcher entry runs kawa-browser; its new tab is empty by policy | tests/installer/test_theme_parts.sh "the browser's launcher entry runs the wrapper (screen-share sound), every Exec of it; an earlier browser's entries and starter retired" |
@@ -302,7 +302,7 @@ they break.
 | r28-s12c2 | quick settings' row pictures: art pieces, `#` the state ink plus one second ink each (red only on) | manual: tools/sheets.sh's quick rows (quick, quick-down, quick-up, quick-bottom), both moods, looked at 4× (pixels by hand: no test reads art) |
 | r28-s12d | a panel menu (kawa-panel) stays a scroll while open under a real scroll motion: dwl's two rods and silk round its frame, full from the unroll's last frame to the roll-up's (layermount, mounted in layeranims); a dialog (kawa-dialog) unrolls the same, no mount (its own rods) | tests/session/test_popups.sh "s12d: a menu stays a scroll while open (its rods and silk round it, mounted), a dialog draws its own" |
 | r28-d5 | the outcome line of Super+U's jobs (the status lines in parts left with the five-tab control, S179.4) | tests/engine/test_menu.sh "the outcome line says what each exit status means" |
-| r28-sa14b | Super+R's window is 88 × 29 (list 45 rows, add-picker rule 84, pane 36 kept) | tests/content/test_books.sh "Super+R: the floating window, once" |
+| r28-sa14b | Super+R's window is 88 × 29 (list 45 rows, add-picker rule 84, pane 36 kept) | gone S225: Books cut (S225.10) |
 | r28-sa15 | the panel dropdowns' highlights measured: 88 pairs, none under its threshold, both moods, 32 panels | tests/static/test_contrast.sh "tools/contrast.py: every pair at or over its threshold, both themes" |
 | r28-sa15b2 | GTK 3/4 selected rows change colour on a transparent ground; words selected in a field keep the lacquer | tests/static/test_contrast.sh "every menu's selected row is a colour change on the ground" |
 | r28-sa15d2a | the corner fittings on dwl windows: four scene buffers per window, art composed once per theme, the ink from dwl.colors; the brass on floating windows until S222 (8 Dec 2026), since then the stair on every window, tiled or floating | tests/session/test_dwl_anim.sh "the stair on every framed window" |
@@ -387,7 +387,7 @@ they break.
 | r28-s61e6b | the terminal programs' pictures (terminal, colors, app-yazi, app-nvim, app-lazygit, app-btop) in docs/figures, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b2 | the terminal programs' pictures II (fetch, yazi-preview, nvim-split/-picker/-whichkey/-grep/-lsp, lazygit-stage/-commit/-log) in docs/figures, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b3 | the warm windows' pictures (clipboard, notes) in docs/figures, both themes, put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
-| r28-s61e6b4 | the books and wallpaper-picker pictures in docs/figures (dark beside light), put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
+| r28-s61e6b4 | the wallpaper-picker pictures in docs/figures (dark beside light), put together by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b5 | the visidata and wiremix pictures in docs/figures (both themes), floating terminals cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b6 | the bluetui picture in docs/figures (dark beside light, a stand-in BlueZ on a private bus), cut by tools/figures.py | tests/content/test_learn.sh "docs/figures" |
 | r28-s61e6b7 | the torrents window after a search in docs/figures (kawa-torrents, the mock Prowlarr of tests/engine/torrents_mock.py, seven results; dark over light), cut by tools/figures.py; fig:app-torrents in the guide | tests/content/test_learn.sh "docs/figures" |
@@ -413,7 +413,7 @@ they break.
 | r28-s94a | chess, dark: a man's outline on the urushi square (and its last-move wash) takes a rim at 3 : 1, silhouette pixels only, whole art pixels; every man on every square in both moods reads 3 : 1 within one art pixel | tests/content/test_chess.sh "every man on every square" |
 | r28-s94b | border-check fails a corner tick (a line leaving a frame's corner and stopping within 40 px); a window's border running on and the frame's shadow pass | tests/static/test_single_border.sh · tools/border-check.py |
 | r28-s90a | the kit's quick-settings shot waits for kawa-quick --state (4.5 s), so the lights and share-sound rows are in it | tools/kit.sh |
-| r28-s67d4b | a play-world start and stop opens no pkexec and logs no pam_systemd "Failed to stat() /run/user" | tools/asobi-proof.sh |
+| r28-s67d4b | a play-world start and stop opens no pkexec | gone S225: Asobi cut (S225.9) |
 | r28-s48d r28-s48e r28-s48f r28-s48g | package and software claims in PACKAGES.md and docs/software-facts.md match their first-party sources | tools/check-packages |
 | r28-s67d6c1 | dwl offers xdg_toplevel_icon_manager_v1 (icons ignored): foot logs no 'xdg-toplevel-icon' warning | record: headless dwl from the patch, foot's stderr empty and wayland-info lists xdg_toplevel_icon_manager_v1 |
 | r28-s94d | shots for the owner's pick (chess-dark, qs, bar v2) | record: shots for the owner's pick; what they show is held by the rows r28-s94a and r28-s94b |
@@ -451,7 +451,7 @@ they break.
 | r28-s60c | shellcheck and systemd-analyze are required, never skipped (tests, selftest, verify on the VM/ISO); every waived warning carries its reason, the report lists the Fedora tools used | tests/static/test_waivers.sh "no static check skips shellcheck or systemd-analyze when it is missing" |
 | r28-s60e1 | kawa-learn opens on any kept file: missing, a folder, unreadable, huge, noise, not UTF-8, impossible or far dates, non-ASCII digits (the room, --place, --text) | tests/content/test_learn.sh "S60.3: its kept files of every size and shape" |
 | r28-s60e2a | the panel draws on any panel.conf: missing, a folder, unreadable, huge, noise, not UTF-8, malformed lines passed over, a missing ink keeps its last | tests/menus/test_panel.sh "S60.3: panel.conf of every size and shape" |
-| r28-s60e2b | kawa-books lists on any kept memory: pages.json and bookmarks.sqlite of every shape (noise, another type, odd counts, text or huge pages), rows always the asked width | tests/content/test_books.sh "S60.3: its kept memory of every size and shape" |
+| r28-s60e2b | kawa-books lists on any kept memory: pages.json and bookmarks.sqlite of every shape (noise, another type, odd counts, text or huge pages), rows always the asked width | gone S225: Books cut (S225.10) |
 | r28-s60e2c | the last-backup record of any shape (no newline, 08, 30 digits, future, noise) reads the same in kawa-backup status and the fedokawaii reminder | tests/content/test_backup.sh "the record fuzzed (S60.3)" |
 | r28-s60e2d | width.sh's cut_cols ends on any N (a negative one hung), keeps one line (newline/tab as space), never evaluates N; air from the tables | tests/static/test_noellipsis.sh "width.sh fuzzed (S60.3)" |
 | r28-s60e2e | kawa-weather reads any kept forecast and .failed soundly (no 1e+17°, no stray words, nothing on stderr); kawa-drives reads any STATE file (no arithmetic on a time, a pulled stick always forgotten) | tests/status/test_weather.sh "S60.3: what it keeps fuzzed" · tests/drives/test_drives.sh "S60.3: its kept marks fuzzed" |

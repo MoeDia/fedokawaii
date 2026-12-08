@@ -42,7 +42,7 @@ Downloads arrive in ~/downloads. It is a folder for arrivals only.
 a copy of a folder as it was at one moment, kept on the same disk
 ```
 
-~/downloads is its own subvolume, so snapshots of /home leave it out, and backups skip it too. Big files pass through it, and they can be fetched again. So move what you keep into ~/notes or ~/books, and delete the rest.
+~/downloads is its own subvolume, so snapshots of /home leave it out, and backups skip it too. Big files pass through it, and they can be fetched again. So move what you keep into ~/notes or ~/dojo, and delete the rest.
 
 ## exercise
 Warm-up: Press [[Super+Space]], type calc and press [[Enter]]. Type 5 ft to cm and read the answer. Press [[Ctrl+U]].
@@ -69,9 +69,9 @@ proof: grep -q '| `~/downloads/` | arrivals only | not in snapshots' docs/fedoka
 The Calculator is a panel, kawa-calc, and the sums are worked out by qalc, from Qalculate. qalc knows hundreds of units and does the arithmetic exactly, so 0.1 + 0.2 is 0.3. ~/downloads is a Btrfs subvolume of its own: a folder the file system keeps apart. A snapshot of /home stops at its edge.
 
 ```picture
-<svg viewBox="0 0 400 120" role="img" aria-label="a snapshot of /home takes notes and books, and stops at the edge of downloads">
+<svg viewBox="0 0 400 120" role="img" aria-label="a snapshot of /home takes notes and dojo, and stops at the edge of downloads">
 <g data-step="1"><rect class="line" x="8" y="8" width="384" height="104" rx="2"/><text class="soft" x="20" y="28">/home</text></g>
-<g data-step="2"><rect class="mark" x="20" y="44" width="100" height="32" rx="2"/><text class="mark" x="70" y="65" text-anchor="middle">notes</text><rect class="mark" x="130" y="44" width="100" height="32" rx="2"/><text class="mark" x="180" y="65" text-anchor="middle">books</text><text class="soft" x="20" y="100">in the snapshot</text></g>
+<g data-step="2"><rect class="mark" x="20" y="44" width="100" height="32" rx="2"/><text class="mark" x="70" y="65" text-anchor="middle">notes</text><rect class="mark" x="130" y="44" width="100" height="32" rx="2"/><text class="mark" x="180" y="65" text-anchor="middle">dojo</text><text class="soft" x="20" y="100">in the snapshot</text></g>
 <g data-step="3"><rect class="line" x="268" y="36" width="112" height="64" rx="2"/><text class="ink" x="324" y="65" text-anchor="middle">downloads</text><text class="soft" x="324" y="86" text-anchor="middle">left out</text></g>
 </svg>
 ```
