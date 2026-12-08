@@ -68,20 +68,34 @@ The hunt prints 120, 80, 100: the last value, not a sum. The report is 66.7 km/h
 run: cd trip && python3 -B trip.py && git log --format=%s
 in: py
 expect: 66.7 km/h
-expect: add trip
 expect: fix total
+expect: add trip
 ```
 
 ## answer
-The finished program, after the fix.
+The program with its bug, the first commit, then the fix and the second commit.
 
-```file trip.py
+```file trip/trip.py
+km = [120, 80, 100]
+hours = [1.5, 1, 2]
+total = 0
+for k in km:
+    total = k
+print(f"{total / sum(hours):.1f} km/h")
+```
+```do
+cd trip && git init -q -b main && git config user.name Dia && git config user.email dia@example.org && git add trip.py && git commit -q -m "add trip"
+```
+```file trip/trip.py
 km = [120, 80, 100]
 hours = [1.5, 1, 2]
 total = 0
 for k in km:
     total += k
 print(f"{total / sum(hours):.1f} km/h")
+```
+```do
+cd trip && git add trip.py && git commit -q -m "fix total"
 ```
 
 ## behind

@@ -81,11 +81,20 @@ expect: add diary
 ```
 
 ## answer
-The diary after the merge.
+The diary, its branch, the merge and the bare remote, in the order of the pieces.
 
-```file diary.txt
+```file diary/diary.txt
+monday: quiet
+```
+```do
+cd diary && git init -q -b main && git config user.name Dia && git config user.email dia@example.org && git add diary.txt && git commit -q -m "add diary" && git switch -q -c tuesday
+```
+```file diary/diary.txt
 monday: quiet
 tuesday: rain
+```
+```do
+cd diary && git commit -q -a -m "add tuesday" && git switch -q main && git merge -q tuesday && git init -q --bare ../diary.git && git remote add origin ../diary.git && git push -q -u origin main
 ```
 
 ## behind

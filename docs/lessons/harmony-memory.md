@@ -79,7 +79,7 @@ int main(void)
 }
 ```
 
-strdup mallocs a copy of a string, as on day 118. Save and quit. Type dojo run gcc -std=c23 -g -fsanitize=address -o own own.c and press [[Enter]], then dojo run ./own and [[Enter]]: hi.
+strdup mallocs a copy of a string, as on day 123. Save and quit. Type dojo run gcc -std=c23 -g -fsanitize=address -o own own.c and press [[Enter]], then dojo run ./own and [[Enter]]: hi.
 
 Stretch: Type cp own.c leak.c and press [[Enter]]. In leak.c, take the free line out. Build it as leak, with leak.c, and run it. Which function took the bytes nobody freed, and on which line was it called? Then think: the same slip in Rust or Python. Who would have caught it, and when?
 

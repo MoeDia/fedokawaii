@@ -63,6 +63,8 @@ in: lua
 expect: the	3
 expect: and	2
 expect: bat	1
+expect: cat	1
+expect: hat	1
 ```
 
 ## answer

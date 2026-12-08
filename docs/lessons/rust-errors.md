@@ -53,7 +53,7 @@ rustc checks that the arms cover every case. Python let you forget the except. H
 
 ["42", "ten"] is a fixed list of two texts. The for line runs once for each, as in Python.
 
-A function names what it gives back after ->. Its last line, without a ;, is the value it gives: day 125's ; is left out there. fn half(text: &str) -> Option<i32> gives back Some number or None.
+A function names what it gives back after ->. Its last line, without a ;, is the value it gives: day 131's ; is left out there. fn half(text: &str) -> Option<i32> gives back Some number or None.
 
 if gives a value as well: if n > 0 { 1 } else { 2 } is 1 or 2. And % is what is left over, as in Python: 7 % 2 is 1.
 

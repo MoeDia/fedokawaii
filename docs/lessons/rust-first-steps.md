@@ -16,11 +16,11 @@ a: A program of machine code
 ```
 
 ## example
-Day 111's first C program, now in Rust:
+Day 115's first C program, now in Rust:
 
 ```rust
 fn main() {
-    let day = 113;
+    let day = 131;
     println!("Day {day}: hello from Rust");
     println!("2 plus 3 is {}", 2 + 3);
 }
@@ -29,7 +29,7 @@ fn main() {
 Built with rustc and run, it prints:
 
 ```output
-Day 125: hello from Rust
+Day 131: hello from Rust
 2 plus 3 is 5
 ```
 

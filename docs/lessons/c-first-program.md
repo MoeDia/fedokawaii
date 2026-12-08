@@ -21,7 +21,7 @@ A whole C program. It says one line, then ends:
 
 int main(void)
 {
-    int day = 98;
+    int day = 115;
     printf("Day %d: hello from C\n", day);
     return 0;
 }
@@ -30,7 +30,7 @@ int main(void)
 Built with gcc and run, it prints:
 
 ```output
-Day 111: hello from C
+Day 115: hello from C
 ```
 
 ## idea
@@ -54,7 +54,7 @@ the C compiler here: it makes a program, such as hello, from a file of C, such a
 
 Every C program starts in `main`. `int main(void)` says main takes nothing and gives back a whole number: the exit code, 0 for went well. That is the same number `$?` showed you in Bash.
 
-`int day = 98;` makes a variable. In C you say its type first, here `int`, a whole number, and a `;` ends it. `printf` prints. Its `%d` is a gap that the next value fills, here `day`, and `\n` ends the line. `#include <stdio.h>` brings in printf.
+`int day = 115;` makes a variable. In C you say its type first, here `int`, a whole number, and a `;` ends it. `printf` prints. Its `%d` is a gap that the next value fills, here `day`, and `\n` ends the line. `#include <stdio.h>` brings in printf.
 
 Your gcc line is long; each word earns its place:
 
@@ -89,7 +89,7 @@ gcc warns that %d has no value to fill it, and that day is now unused; -Werror t
 ```check
 run: dojo run ./hello
 in: c
-expect: Day 111: hello from C
+expect: Day 115: hello from C
 expect: Mohamed is learning C
 ```
 
@@ -101,7 +101,7 @@ The example, with the second printf under the first.
 
 int main(void)
 {
-    int day = 98;
+    int day = 115;
     printf("Day %d: hello from C\n", day);
     printf("Mohamed is learning C\n");
     return 0;
@@ -112,7 +112,7 @@ dojo run gcc -std=c23 -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno
 ```
 
 ## behind
-gcc works in steps. It turns your C into assembly: the CPU's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 120 opens each step.
+gcc works in steps. It turns your C into assembly: the CPU's own instructions, written as words. Then it turns those words into bytes and links them to printf's code in the C library, glibc. Day 125 opens each step.
 
 ```term assembly
 the processor's instructions written as short words, one per line, like mov and call
@@ -140,11 +140,11 @@ a program while it runs; one program started twice is two processes
 <svg viewBox="0 0 440 64" role="img" aria-label="hello.c goes into gcc, which makes hello; the processor runs hello, which prints a line">
 <g data-step="1"><rect class="line" x="4" y="18" width="76" height="28" rx="2"/><text class="ink" x="42" y="37" text-anchor="middle">hello.c</text></g>
 <g data-step="2"><path class="line" d="M84 32 H100"/><rect class="mark" x="104" y="18" width="48" height="28" rx="2"/><text class="mark" x="128" y="37" text-anchor="middle">gcc</text><path class="line" d="M156 32 H172"/><rect class="line" x="176" y="18" width="60" height="28" rx="2"/><text class="ink" x="206" y="37" text-anchor="middle">hello</text></g>
-<g data-step="3"><path class="line" d="M240 32 H256"/><rect class="line" x="260" y="18" width="176" height="28" rx="2"/><text class="ink" x="348" y="37" text-anchor="middle">Day 111: hello from C</text></g>
+<g data-step="3"><path class="line" d="M240 32 H256"/><rect class="line" x="260" y="18" width="176" height="28" rx="2"/><text class="ink" x="348" y="37" text-anchor="middle">Day 115: hello from C</text></g>
 </svg>
 ```
 
-The peek stops gcc after its assembly step and shows main. Look for 98: `movl $98` puts your number where printf will find it, and `call printf` runs the printing. Your second printf shows as `call puts`: with no `%` in it, gcc swaps in a simpler function. Those few lines are what your CPU really does.
+The peek stops gcc after its assembly step and shows main. Look for 115: `movl $115` puts your number where printf will find it, and `call printf` runs the printing. Your second printf shows as `call puts`: with no `%` in it, gcc swaps in a simpler function. Those few lines are what your CPU really does.
 
 ```peek
 dojo run gcc -std=c23 -O1 -S -fno-asynchronous-unwind-tables -o - hello.c

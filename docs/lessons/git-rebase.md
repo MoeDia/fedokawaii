@@ -14,7 +14,7 @@ a: Fast-forward
 ```
 
 ## example
-main moved on while idea was being written. The branch is replayed on top of main, then main takes it. The last lines are the log.
+main moved on while idea was being written. The branch is replayed on top of main, then main takes it. git rebase reports on the terminal's error stream; below is what the log prints.
 
 ```bash
 git init -q -b main proj
@@ -36,7 +36,6 @@ git rebase main
 git log --format=%s
 ```
 ```output
-Successfully rebased and updated refs/heads/idea.
 idea
 two
 one

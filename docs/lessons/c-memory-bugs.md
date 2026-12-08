@@ -128,7 +128,7 @@ It must print exactly this.
 
 ```text
 total 150 minutes
-first day 21 minutes
+first day 20 minutes
 goal 150 met
 ```
 
@@ -146,7 +146,7 @@ The warm-up: the second drop frees the same block again, and ASan stops with "at
 run: dojo run ./scores
 in: c
 expect: total 150 minutes
-expect: first day 21 minutes
+expect: first day 20 minutes
 expect: goal 150 met
 ```
 

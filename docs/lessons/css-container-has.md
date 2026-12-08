@@ -68,7 +68,7 @@ picks an element by what is inside it: article:has(img) is an article holding an
 ## exercise
 Warm-up: Press [[Super+Return]]: a terminal opens. Type cd ~/dojo/site and press [[Enter]], then nvim style.css and [[Enter]]. In the main rule, add container-type inline-size. Save with :w. Nothing would move yet: main is a container, but no rule asks about it.
 
-Real: At the end, write `@container (width > 25rem)` with an article rule inside: display grid, grid-template-columns 6rem 1fr, gap 1rem, align-items baseline. Then, inside the header rule, after the nested nav, add two rules. img gets transition rotate 0.2s. `&:has(nav a:hover) img` gets rotate -12deg. Save with :wq. Predict: where does Day 96 sit, and what does the seal do when the pointer is on Log? Press [[Super+B]] and type firefox log.html in the terminal. Then press [[Ctrl+Shift+M]] and set the width to 400. Leave with [[Ctrl+Shift+M]].
+Real: At the end, write `@container (width > 25rem)` with an article rule inside: display grid, grid-template-columns 6rem 1fr, gap 1rem, align-items baseline. Then, inside the header rule, after the nested nav, add two rules. img gets transition rotate 0.2s. `&:has(nav a:hover) img` gets rotate -12deg. Save with :wq. Predict: where does Day 97 sit, and what does the seal do when the pointer is on Log? Press [[Super+B]] and type firefox log.html in the terminal. Then press [[Ctrl+Shift+M]] and set the width to 400. Leave with [[Ctrl+Shift+M]].
 
 Stretch: Click the page beside the text, then press [[Tab]] until Log is picked. The seal stays still: your rule only knows the pointer. Change `a:hover` to `a:is(:hover, :focus-visible)`, save, reload and press [[Tab]] again. Then explain it back: type nvim ~/notes/explain-css-container-has.md and press [[Enter]], then i. In your own words: which lines make your page fit a phone, and what does each ask about? Save with [[Esc]] and :wq, then read the second hint.
 
@@ -82,7 +82,7 @@ takes a list of selectors and picks what any of them picks: a:is(:hover, :focus-
 picks the element keys are on, when the browser shows it, as it does after [[Tab]]
 ```
 ```hint
-Wide: Day 96 on the left, its words to the right. The seal turns back 12 degrees over 0.2 s, and returns when the pointer leaves. At 400 px main is under 25rem: the day sits on top again.
+Wide: Day 97 on the left, its words to the right. The seal turns back 12 degrees over 0.2 s, and returns when the pointer leaves. At 400 px main is under 25rem: the day sits on top again.
 ```
 ```hint
 :focus-visible picks a link when the browser shows the keys are on it, as after [[Tab]]. With :is(), a link under the pointer or under the keys turns the seal.
@@ -97,7 +97,7 @@ in: site
 expect: 1
 expect: 1
 expect: 1
-expect: Day 96
+expect: Day 97
 ```
 
 ## answer
@@ -186,8 +186,8 @@ A container cannot take its width from its children: their rules read that width
 ```picture
 <svg viewBox="0 0 480 104" role="img" aria-label="the same card in a wide box, day beside its words, and in a narrow box, day on top">
 <g data-step="1"><path class="line" d="M20 14H300V90H20Z"/><path class="line" d="M340 14H460V90H340Z"/></g>
-<g data-step="2"><text class="ink" x="32" y="40">Day 96</text><text class="ink" x="120" y="40">My page has its parts</text></g>
-<g data-step="3"><text class="ink" x="352" y="40">Day 96</text><text class="ink" x="352" y="64">My page has</text></g>
+<g data-step="2"><text class="ink" x="32" y="40">Day 97</text><text class="ink" x="120" y="40">My page has its parts</text></g>
+<g data-step="3"><text class="ink" x="352" y="40">Day 97</text><text class="ink" x="352" y="64">My page has</text></g>
 </svg>
 ```
 

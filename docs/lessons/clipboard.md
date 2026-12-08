@@ -64,7 +64,7 @@ Yes: every copy lands in the history, a sum's answer from the launcher too. The 
 ```check
 ask: Which key chord opens the clipboard history?
 answer: Super+V
-proof: grep -Eq 'MODKEY, +XKB_KEY_v, +warm, +\{\.v = "clip"\}' src/dwl/config.h
+proof: grep -Eq 'MODKEY, +XKB_KEY_v, +spawn, +SHCMD\("kawa-clip"\)' src/dwl/config.h
 ```
 
 ## behind
