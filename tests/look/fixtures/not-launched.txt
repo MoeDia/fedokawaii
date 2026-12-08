@@ -31,6 +31,7 @@ usbutils                        lsusb, a command
 rpmfusion-free-release          a repository
 rpmfusion-nonfree-release       a repository
 gcc                             the compiler theme.sh builds dwl and the helpers with
+gcc-c++                         the C++ compiler setup.sh builds btop with (src/btop)
 make                            the build
 pkgconf-pkg-config              the build
 gtk3-devel                      the build

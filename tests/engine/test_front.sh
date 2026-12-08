@@ -175,8 +175,12 @@ case_ "…repair that leaves something for you: applied, exit 3"
 printf '#!/usr/bin/env bash\necho "setup $* (from ${0%%/*})" >>"%s/front.log"\n[[ $1 == --toolkit ]] && exit 0\nexit 3\n' "$R" >"$W/setup.sh"
 cp "$W/setup.sh" "$R/toolkit/setup.sh"
 out=$(front apply 2>&1); eq "$?" 3; has "$out" "repair ran; what still needs you is listed above"
-case_ "apply of a patch setup builds (Syncplay's, mako's, foot's, yazi's): repair — theme does not build them (3 Nov: a new Syncplay patch applied by theme alone never reached the PC)"
-for f in src/syncplay/syncplay.patch src/mako/mako.patch src/foot/foot.patch src/yazi/yazi.patch; do
+case_ "apply of a patch setup builds (every src/X/X.patch setup.sh applies: Syncplay's, mako's, foot's, yazi's, bluetui's, btop's): repair — theme does not build them (3 Nov: a new Syncplay patch applied by theme alone never reached the PC)"
+# (setup.sh's builds, dwl's aside: theme rebuilds dwl; Syncplay's from lib/upstream.sh)
+mapfile -t PATCHES < <({ grep -o 'apply - <"$REPO_DIR/src/[a-z]*/[a-z]*\.patch"' "$REPO/setup.sh" | grep -o 'src/.*\.patch' | grep -v '^src/dwl/'
+                         grep -o 'src/syncplay/syncplay\.patch' "$REPO/lib/upstream.sh"; } | sort -u)
+eq "$(printf '%s\n' "${PATCHES[@]}" | sed 's#^src/\([a-z]*\)/.*#\1#' | sort | tr '\n' ' ')" "bluetui btop foot mako syncplay yazi " "the patches setup.sh builds with"
+for f in "${PATCHES[@]}"; do
   fresh; copy_world; mkdir -p "$W/${f%/*}"; echo "x" >>"$W/$f"
   out=$(front apply 2>&1); eq "$?" 0; has "$out" "$f"
   eq "$(front_calls | cut -d' ' -f1-2 | tr '\n' '|')" "setup --toolkit|setup --repair|" "$f"

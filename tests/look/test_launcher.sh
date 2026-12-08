@@ -39,13 +39,15 @@ case_ "every program a person opens has a listed entry (fixtures/launched.txt); 
 FX=$REPO/tests/look/fixtures
 names() { grep -v '^#' "$1" | awk 'NF { print $1 }'; }
 # what the toolkit installs: the manifest (both GPUs), the release binaries,
-# LocalSend and Syncplay (lib/upstream.sh), Prowlarr (a container), the helpers
+# LocalSend and Syncplay (lib/upstream.sh), Prowlarr (a container), the helpers, what setup.sh builds with
+# the desktop's patch (src/X and its build_X: bluetui, btop …)
 installed=$(bash -c '. "$1/lib/manifest.sh"; . "$1/lib/upstream.sh"; STATE_DIR=/nonexistent
   manifest_all amd; printf "%s\n" "${PKG_GPU_intel[@]}"; for u in "${UPSTREAM[@]}"; do echo "${u%%|*}"; done' _ "$REPO"
   grep -q '^LOCALSEND_TAG=' "$REPO/lib/upstream.sh" && echo localsend
   grep -q '^SYNCPLAY_TAG=' "$REPO/lib/upstream.sh" && echo syncplay
   [[ -f $REPO/configs/setup/prowlarr.container ]] && echo prowlarr
-  for b in "$REPO"/bin/kawa-*; do echo "${b##*/}"; done)
+  for b in "$REPO"/bin/kawa-*; do echo "${b##*/}"; done
+  for d in "$REPO"/src/*/; do d=${d%/}; grep -q "^build_${d##*/}()" "$REPO/setup.sh" && echo "${d##*/}"; done)
 installed=$(LC_ALL=C sort -u <<<"$installed")
 listed=$(names "$FX/launched.txt"; names "$FX/not-launched.txt")
 x=$(LC_ALL=C sort <<<"$listed" | uniq -d | tr '\n' ' '); [[ -z $x ]] && _ok || _no "named twice: $x"
