@@ -220,6 +220,23 @@ PY
 )
 while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
 eq "$out" ""
+case_ "Firefox's lines are a separator's edge2 in both modes (cp4d, cp4's sheet: the tab strip's line was Firefox 160's rgba, the chrome/content line edge, the status panel's edge ThreeDShadow) and its selected tab casts no shadow (light drew one)"
+out=$(python3 - "$REPO" <<'PY'
+import importlib.util, re, sys, pathlib
+r = pathlib.Path(sys.argv[1])
+s = importlib.util.spec_from_file_location("b", r / "tools/build-themes.py"); b = importlib.util.module_from_spec(s); s.loader.exec_module(b)
+css = (r / "configs/home/.config/fedokawaii/firefox/userChrome.css").read_text()
+for m in ("light", "dark"):
+    blk = re.search(r"prefers-color-scheme: %s\) \{(.*?)\n\}" % m, css, re.S).group(1)
+    e2 = b.P[m]["edge2"]
+    for v in ("--tabs-navbar-separator-color", "--chrome-content-separator-color"):
+        if not re.search(rf"{v}: #{e2} !important;", blk): print(f"{m}: {v} is not edge2 #{e2}")
+    if not re.search(rf"#statuspanel-label \{{[^}}]*border-color: #{e2} !important", blk): print(f"{m}: the status panel's edge is not edge2")
+    if "--tab-box-shadow-selected: none !important;" not in blk: print(f"{m}: the selected tab still casts a shadow")
+PY
+)
+while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
+eq "$out" ""
 case_ "Firefox's userChrome.css sets only variables the installed Firefox reads (its own omni.ja, var(--NAME…)): a renamed one leaves Firefox's grey (B4 G3-04: --toolbar-bgcolor and --tab-selected-bgcolor, read by Firefox 160 nowhere)"
 fxo=$(ls /usr/lib64/firefox/browser/omni.ja /usr/lib64/firefox/omni.ja 2>/dev/null)
 if [[ -z $fxo ]]; then _ok; else

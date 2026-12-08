@@ -19,7 +19,9 @@
     --panel-border-color: #d7bc8c !important;
     --sidebar-background-color: #ecdfb3 !important;
     --sidebar-text-color: #122625 !important;
-    --chrome-content-separator-color: #dfcc9c !important;
+    --chrome-content-separator-color: #d7bc8c !important;
+    --tabs-navbar-separator-color: #d7bc8c !important;
+    --tab-box-shadow-selected: none !important;
     --urlbarview-background-color-selected: #dcbd9b !important;
     --urlbarview-text-color-selected: #5f3223 !important;
     --focus-outline-color: #a84222 !important;
@@ -27,6 +29,7 @@
   }
   #navigator-toolbox, #TabsToolbar { background-color: #e8e3c2 !important; }
   #nav-bar { background-color: #ecdfb3 !important; }
+  #statuspanel-label { border-color: #d7bc8c !important; background-color: #ecdfb3 !important; color: #122625 !important; }
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -48,7 +51,9 @@
     --panel-border-color: #3c2f22 !important;
     --sidebar-background-color: #1c1916 !important;
     --sidebar-text-color: #e7cfa1 !important;
-    --chrome-content-separator-color: #2d251e !important;
+    --chrome-content-separator-color: #3c2f22 !important;
+    --tabs-navbar-separator-color: #3c2f22 !important;
+    --tab-box-shadow-selected: none !important;
     --urlbarview-background-color-selected: #46271d !important;
     --urlbarview-text-color-selected: #f8a17a !important;
     --focus-outline-color: #eb5324 !important;
@@ -56,4 +61,5 @@
   }
   #navigator-toolbox, #TabsToolbar { background-color: #181715 !important; }
   #nav-bar { background-color: #1c1916 !important; }
+  #statuspanel-label { border-color: #3c2f22 !important; background-color: #1c1916 !important; color: #e7cfa1 !important; }
 }
