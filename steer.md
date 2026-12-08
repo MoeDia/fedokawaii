@@ -2806,3 +2806,60 @@ Tue 8 Dec 17:50. Spend versus output. The week reads 15 %, and since the reset 2
    - The standard of S220 stands: a picture in both themes for every visual row.
 4. **Sonnet does everything mechanical:** shooting, sheets, re-runs, link checks, ledger and plan notes. Opus judges and fixes.
 5. **Each sitting's budget line gives its points spent and what it settled**, so the rate can be seen. Aim for nitpicks closing at 80 or more a day.
+
+## S225: the final push (replaces every earlier rule it contradicts)
+Owner, Tue 8 Dec 23:27: "This project needs to be finished today, within the next few hours, fully. Trim down the extra weight. Drop the gaming Asobi part fully. Focus on functionality. Instead of fixing the design by comparing, tear it all down and rebuild it from scratch quickly, using the latest design DNA and understanding I gave you." His answers to 23 questions, 23:30 to 23:50:
+
+**Finish line**
+1. Done means all of these: the clean FK1.0 code pushed to github.com/MoeDia/FK1.0 as one fresh first commit (MIT, S219); FK-1.0.iso built twice byte-identical; a scripted install in the VM that passes; release notes and a feature list. Then the run stops and removes its own tooling.
+2. **He will flash the ISO to a USB stick and fresh-install the PC himself, wiping it.** He said his data is not needed ("delete all of it, useless, no need"), so there is no backup, no migration of paths, and no update of his current PC: rows fk2 and r02 are dropped. The run must not delete anything itself; the install will do it. Before saying DONE, make sure the ISO, its sha256 and the repo are safe off the PC: the repo pushed, and the ISO attached to a GitHub release on MoeDia/FK1.0 if it is under 2 GiB. Otherwise, keep it at ~/FK-1.0.iso and say so.
+3. **Claude Code is installed in the ISO, signed out.** No key or token of any kind goes in.
+
+**Budget and way of working**
+4. **Weekly cap: 90 %** (was 85 %). The daily pace line (S212.4) is off: work runs back to back until done or until the cap is hit.
+5. **One Opus lane, in order.** Subagents are allowed inside it for parallel text work (the lessons) and for mechanical work on Sonnet. Lane C stops as its own lane.
+6. **The overseer is removed now**, with its unit, timer and prompt. The watchdog of S212 stays only until the end.
+7. **The ultrareview is dropped.** Instead, one Opus pass over the code, and the S218 security and personal-data scan.
+8. **The 599-row nitpick proof is retired.** Instead, one final visual pass: every screen in both themes, shot once, judged by the run itself against the design DNA, with every finding fixed and shot again. There is no checkpoint with him: "you fully decide, control, refine and polish."
+
+**Cut**
+9. **Asobi goes completely:** its menu, its prefixes and bottles, its Proton handling, the game list, and "play" in Super+U. Steam stays as a plain app in the launcher.
+10. **Books (Super+R) goes.**
+11. Everything unused goes too: the warm and preload remnants, dead scripts, round tooling, tests for removed features, and docs for removed features.
+
+**Keep**
+12. Jellyfin and torrents, with their connect window and magnet links. The lights (RGB and the cooler). The screen recorder. Lessons, chess and typing. Steam as an app.
+13. **Notes, made much simpler and more direct:** one window, write and save. Recommended: a list of notes and the page, nothing else.
+14. **Super+U, simplified:** update, undo the last update, learn, typing, chess. Nothing else.
+
+**Design: tear down and rebuild, do not patch**
+15. Rebuild every surface from one source of tokens (one theme file generated for every consumer), using the latest decisions. When two decisions disagree, the latest wins. The decisions:
+    - the v9 menu family;
+    - the bar as a window, with the chunky face, `07:23:05` dead centre with PM in the accent, the date left and the weather right, and the arrow;
+    - the layout shown left of the arrow, `us`/`ar` with Caps Lock off and `US`/`AR` with Caps Lock on;
+    - the solid wallpaper per theme;
+    - the box lock with square marks;
+    - borders A everywhere, the brass only on our floating panels (S221, S222);
+    - quiet panes, with the accent edge on the pane that has the keys (S223);
+    - one keycap, one separator, one band;
+    - the accent vermilion, used only for focus and selection;
+    - 7:1 text contrast, one voice and the glossary.
+    
+    His words: "make sure 1000000 % the design is fully consistent everywhere, that's the main point."
+16. **Every app is included,** not just our own surfaces: Firefox's recolour (keep its own layout and font) and every terminal app (lazygit, yazi, btop, nvim, the mixer, bluetui, torrents, the lessons, chess, typing, Jellyfin's connect window). One shared theme file feeds them all, with no stray colours.
+17. **Both themes stay.** The theme switch is instant.
+18. **Motion: only windows opening and closing** (unroll and roll back). Every other animation is removed: the workspace slide, the lock roll, the theme circle, menu and notice unrolls. Those all appear and disappear at once. Nothing fades.
+
+**Lessons**
+19. **Finish every lesson,** the work-in-progress ones and the rest of the syllabus, and ship them all: "it's mostly text, finish all of the lessons, don't stop the lessons." First-party sources only, read that day. Each lesson is checked against docs/lesson-standard.md.
+
+**Order**
+20. a) Cut (9 to 11) and remove the overseer.
+    b) Rebuild the design (15 to 18), and in parallel, subagents write and check the lessons (19).
+    c) The final visual pass (8) and fixes.
+    d) The code pass, the security scan, and the full test suite green.
+    e) The fresh FK1.0 tree, then the ISO twice and the VM install.
+    f) Push to MoeDia/FK1.0, the release, notes and the feature list.
+    g) pulse.md's first line: "FK1.0 DONE", where the ISO is, its sha256, and the three steps to flash it.
+    
+    He said nothing is to be dropped. If time runs short, the order above is still the order.
