@@ -2,7 +2,7 @@
 
 One visual language for everything the desktop draws: the bar, the panels and menus, the
 launcher, the terminal screens, the windows, the notices, the level display, the lock and login
-screens, the screensaver, the boot, and the books. This file is the single truth: a surface is
+screens, the screensaver, the boot, and the lessons. This file is the single truth: a surface is
 built from the parts below and nothing else, every number it uses is written here, and a change
 of design is made here first, then in the code (`tests/static/test_design_doc.sh` reads the
 numbers back against the configs of every surface already rebuilt to it, §14).
@@ -284,7 +284,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   (waybar.css `@yellow`, dwl.colors `stair`) — never `gold`, which is the brass of art; the same on a focused window
   and an unfocused one: only the hairline changes per state (below, §12). It replaces the approved picture's 7-step
   window stair (`final-bar-desktop-dark.png`, O139): his pick draws 4 … 1 on windows too. A window floating (by a
-  rule of config.h: the system menu, notes, the clipboard, books, btop, kawa-dialog, polkit, imv; by Super+Shift+Space
+  rule of config.h: the system menu, notes, the clipboard, btop, kawa-dialog, polkit, imv; by Super+Shift+Space
   or in the floating layout, Super+Y) changes nothing of its frame. `tools/components.py --same
   bar-frame,window-frame` (and `…,window-frame-focus`, `…,window-frame-float`: btop over the desk) compares them
   pixel by pixel on the gallery (corners, two rows under, the column right).
@@ -360,7 +360,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   2 px at the top and the foot of the trough: `hp_rim` where unlit, `hp_trough` where the fill passes. Muted: the fill hollow (its top and
   foot rows only). The cursor's tint changes no ink of it. A click or a drag anywhere on it sets the smallest level that lights the pixel under the
   pointer (the brass: 0 or 100). The level display (kawa-osd) draws the same bar to the pixel.
-  Where a meter is glyphs, not pixels (the ten cells of a text screen's meter: Super+R's books, torrents), it takes no
+  Where a meter is glyphs, not pixels (the ten cells of a text screen's meter: torrents), it takes no
   gold (v9 rule 3: gold is only the frame's corners; B3, F07, 23 Nov): the fill in `strong` (foot's 23), a paused or
   done one in `muted` or `faint`, the hollow in `edge2` (19); on the cursor's row it keeps its inks.
   Progress never takes the fire: nearly done is no danger.
@@ -471,7 +471,7 @@ content, inside its margin of one cell:
   column (1), what is typed — or the ghost words saying what the list holds, `faint` — at their
   names' (4), a column in, the terminal's cursor a thin bar before them (`screen_caret`); the count right-aligned to the last column, `muted`. A short list has none (Super+U,
   Super+W): its letters are free for its own keys.
-- **Meter** (a quantity in a row: Super+R's reading, a torrent's progress): ten segments, a cell each
+- **Meter** (a quantity in a row: a torrent's progress): ten segments, a cell each
   (Sumi Icons' `read` and `read-off`, 6 × 10 on the cell's 8 px pitch — the panel's meter in
   characters) — done solid in `accent_text` (`muted` once complete), to do hollow in `edge2`; the
   segment part-way (`read-1` … `read-7`) keeps `read-off`'s frame and fills by a 4 × 4 Bayer
@@ -569,10 +569,9 @@ content, inside its margin of one cell:
   paper, 11 lines; the status in three groups — the release and its updates, the machine's health, your files —
   a row of paper between them where all fit, else none (the routine lines make way first: kernel, disk, release,
   support, the count under updated; never one asking for you). A pane of several items shows two and "and N more".
-- **A picture in a screen** (Super+R's cover, Super+W's preview, its outermost pixel a `faint` hairline): centred to the pixel, both ways, between what is above and
-  beside it and the window's own hairline (the pane's end, fzf's margin, foot's padding counted). Super+R: as far from the pane's
-  rule as from the hairline, as far under the pane's top as the last line of words over its foot; the words under it each centred
-  on it, within half a cell. The terminal's cursor a thin bar where a list has a search line: it stands before a ghost's first
+- **A picture in a screen** (Super+W's preview, its outermost pixel a `faint` hairline): centred to the pixel, both ways, between what is above and
+  beside it and the window's own hairline (the pane's end, fzf's margin, foot's padding counted); the words under it each
+  centred on it, within half a cell. The terminal's cursor a thin bar where a list has a search line: it stands before a ghost's first
   letter, never on it.
 - Ground: `ground` at kawa-glass's 0.99 — the wallpaper faintly through, the words never. No blur.
 - Window padding: foot's 8 px; the screen keeps one cell of margin, then the cursor's column
@@ -641,8 +640,8 @@ content, inside its margin of one cell:
   (`careful`) under the check says what you said or what it printed, nothing else changes; `s` the answer under it, its
   steps as blocks. Passed: the stamp (§11) — the mood's seal in `accent`, 56 × 56 in one ink, its halves mirrored
   (`docs/lessons/seals.txt`: the kabuto, the lotus over water; a sixel, so the theme's words reach it through foot's mode
-  2031), in the ring's place under the last words. A stamp is never taken off: the record is only added to. A lesson
-  opening unrolls in the window (§11). Nothing asks the mouse of a page (the terminal's selection stays yours;
+  2031), in the ring's place under the last words. A stamp is never taken off: the record is only added to. A lesson's
+  page appears whole (§11). Nothing asks the mouse of a page (the terminal's selection stays yours;
   the wheel comes as arrows).
 - **The prompt** (the design he approved, S155 and S166, 16 Nov 2026): one line on the terminal's own ground,
   nothing above it: `fedokawaii main $ git status`. The folder's own name (`~` at home, `/` at the root) in `muted`
@@ -712,12 +711,12 @@ accented letter in a song's name) is drawn in Sumi UI.
   a window: the windows' ground, the 1 px unfocused border, the 4 px stair in `yellow` in its corners (§4 Frame, fixed). Every key puts one square in it,
   the bar's workspace boxes (S188.2, 19 Nov): 10 × 10, filled, 16 px apart, the row centred, in `ink`, the newest one
   in the accent; past 14 it stops growing (kawa-lockmod's PITCH 16; measured on the proof's frame: six at x 915–1004,
-  rows 535–544, O29); empty, a 2 × 14 accent bar blinks (0.6 s on, 0.6 s off). A wrong password: the box shakes
-  with its squares, which are gone with its last step (§11).
-  The right one: the scene rolls up off the desktop (§11). Nothing fades. What PAM says is one line of words low on
+  rows 535–544, O29); empty, a 2 × 14 accent bar stands still in the middle. A wrong password: the try's squares all in the accent,
+  still, until the next key clears them (§11).
+  The right one: the lock is gone at once (§11). Nothing fades. What PAM says is one line of words low on
   the screen (`words`), in the desktop's face, 12 px, `strong`, no halo. 5 s with nothing happening and the screens go off.
 - **Login** (greetd + kawa-greet): the lock itself, its own pictures (`tools/build-lock4.py`'s, copied for the
-  greeter by setup) and its numbers: the desk's colour, the box, a square a key, the caret, the shake, the line of words
+  greeter by setup) and its numbers: the desk's colour, the box, a square a key, the caret, the accent squares of a wrong try, the line of words
   32 px under the box in Sumi Face 12; no pointer. Typed frames of the two are the same 1920 × 1080 pixels
   (`tools/greet-proof.sh` against the lock's proof, both moods, 0 px, lg1). The right password: its last picture rolls
   up off the desktop on the lock's rod (§11). Boot to login to desktop is one ground.
@@ -736,7 +735,7 @@ accented letter in a song's name) is drawn in Sumi UI.
   five stages one a row (done ✓ `muted`, the one at work its hourglass turning, words `text`, its count at the right edge;
   to come `faint`), a meter of cells, under it the package at hand (left) and the time left (right, from the pace).
 
-## 10. The books and the lessons
+## 10. The lessons
 
 There is no Learn book: the lessons (`docs/lessons`, §7) are the whole course. Each lesson shows its place
 (`12 of 259`, stamped ✓). `docs/fedokawaii-guide.md`, the technical
@@ -895,7 +894,7 @@ What an exacting art director checks on every surface, in both moods, before it 
 The desktop speaks in one voice everywhere it shows words — the bar, notices, the panels and menus, the terminal
 apps, errors, the help sheet: short, lower case (§2; proper names and the keyboard's key names keep their capitals),
 plain words over jargon, a sentence only where a label will not do, and **one word for one thing**. The words of the
-lessons, the books and the chess course are reading material: sentences, their first word capitalised.
+lessons and the chess course are reading material: sentences, their first word capitalised.
 
 - **Errors** say what did not happen and what to do, in that order: `could not lock the screen` · `wtype is missing, so
   the bar cannot switch workspaces: fedokawaii repair puts it back`. No "error:", no code, no blame, no "!".
