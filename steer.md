@@ -2879,3 +2879,21 @@ Owner, Tue 8 Dec 23:43: "also drop jellyfin fully, and simplify and minimalise t
    Cut everything else: extra panes, labels, columns, help text and options he never asked for. One screen, as few rows and words as the job needs, in the rebuilt design (S225.15–16): the quiet panes, the accent only on focus and selection, keycaps for its few keys.
    
    Keep a test for each kept feature. Only add it to the "For your look" list if a cut would remove one.
+
+## S227
+Owner, Tue 8 Dec 23:49, on the update system and its AI fixer: "solidify it and optimise it more for Fedora 45, and make sure it's simple enough to be robust and works well."
+
+1. **Fedora 45 first.** Read Fedora 45's own documentation and man pages that day (dnf5, dnf5-replay, snapper, systemd-nspawn, kernel-install, grub boot counting) and check every assumption in .claude/notes/update-design.md against them. Name each page and the date in a comment at the code that depends on it. Anything written for Fedora 44 that differs on 45 gets fixed, with its test.
+2. **Simpler where that makes it more robust.** Keep what protects him: the snapshot first, the update proven in a copy before the live system, the automatic rollback, holding back the one bad package, undo in one press, and the plain report. Remove any moving part that a simpler, documented Fedora 45 mechanism already covers, or that adds states without adding safety. Write each removal and its reason in update-design.md. Every phase stays idempotent, and every failure ends in a working system and a clear sentence.
+3. **The AI fixer on Fedora 45:**
+   - Check that its runtime (llama.cpp, Vulkan build) runs on Fedora 45. Re-pin it to the newest release that day only if needed, with its sha256 from the vendor.
+   - Run tools/fixer-bench.py again on 45. Keep a fix only when the program's own check passes; it must never keep a wrong fix.
+   - The 12 GB model is not in the ISO. It downloads at the first update that needs it, sha256 checked, with a line in the report. Without it, or with no network, the update still works and simply holds.
+   - The model never stays loaded after a run.
+4. **The final proof, in the VM, from the final ISO** (step e of S225):
+   - a fresh install;
+   - a real Super+U update from start to finish;
+   - one of our config files broken on purpose, which the fixer must repair on Fedora 45 (or hold and say why);
+   - then undo.
+   
+   Re-run the 46 failure tests (tools/vm-inject run-all) on the final build: all green, or each red fixed. Record the results in docs/RELEASES.md.
