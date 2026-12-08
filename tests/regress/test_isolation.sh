@@ -45,6 +45,14 @@ mkdir -p "$h" "$here"; printf '#!/bin/bash\npwd >"%s/cwd"\n' "$d" >"$here/hl-dwl
 ( cd "$REPO" && eval "$(sed -n '/^# (dwl itself in the kit.s home and PATH/,/--keep "\$K\/logs"/p' "$REPO/tools/kit.sh")" )
 eq "$(cat "$d/cwd" 2>/dev/null)" "$h" "dwl's working folder"
 
+case_ "the kit's stand-ins never reach his own ~/.local/bin (8 Dec 23:04: without --bin the kit's ~/.local/bin was a link to his, and systemctl, reboot, kawa-rgb and ten more stand-ins were written into his PATH)"
+grep -qE '^\s*ln -s "\$HOME/\.local/bin" "\$h/\.local/bin"' "$REPO/tools/kit.sh" && _no "tools/kit.sh links the kit's ~/.local/bin to his" || _ok
+d=$(mktemp -d "$TMP/wt.XXXXXX"); mine=$d/mine; mkdir -p "$mine" "$d/home/.local/bin"
+printf '#!/bin/sh\necho mine\n' >"$mine/kawa-rgb"; chmod +x "$mine/kawa-rgb"; ln -s "$mine/kawa-rgb" "$d/home/.local/bin/kawa-rgb"
+( K=$d h=$d/home; eval "$(sed -n '/^standin() {/,/^}/p' "$REPO/tools/kit.sh")"; standin kawa-rgb '*" state "*' )
+eq "$(cat "$mine/kawa-rgb")" $'#!/bin/sh\necho mine' "a stand-in was written through a link into his own file"
+item r29-s225-kit-leak "tools/kit.sh: the kit's ~/.local/bin a folder of links, a stand-in replaces a link, never writes through"
+
 case_ "nothing of his machine is the kit's (cp1p, 8 Dec: a play's press on quick settings' bluetooth switched his real adapter off): bluetoothctl, busctl, nmcli, rfkill, systemctl, loginctl, udisksctl, kawa-rgb, poweroff, reboot, shutdown and pkexec are stand-ins; a change is logged and answered as done, never run; only a read reaches the real one"
 d=$(mktemp -d "$TMP/sys.XXXXXX")
 K=$d h=$d/home

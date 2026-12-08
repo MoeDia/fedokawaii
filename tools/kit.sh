@@ -110,8 +110,10 @@ if [[ -n $bin ]]; then   # (--bin: first for a login shell too: ~/.bashrc puts ~
   for f in "$HOME"/.local/bin/* "$bin"/*; do ln -sf "$f" "$h/.local/bin/"; done
   # (the repository's own menu too: Super+U's popup is configs/setup/fedokawaii, not a kawa-* script)
   [[ -f $bin/../configs/setup/fedokawaii ]] && ln -sf "$(realpath "$bin/../configs/setup/fedokawaii")" "$h/.local/bin/fedokawaii"
-else
-  ln -s "$HOME/.local/bin" "$h/.local/bin"
+else   # (a folder of its own, never a link to the real one: the stand-ins below were written through it into
+  # his ~/.local/bin, 8 Dec 23:04, and his systemctl, reboot and kawa-rgb were the kit's until S225's sitting found them)
+  mkdir -p "$h/.local/bin"
+  for f in "$HOME"/.local/bin/*; do ln -sf "$f" "$h/.local/bin/"; done
 fi
 # (the launcher's entries as the session has them — the theme's overrides hide Foot, Foot Server
 # and the rest: without them the kit's launcher listed what the live one never shows)
@@ -221,7 +223,7 @@ done
 # (his monitor is never the kit's: a scene that moves the brightness ran the real ddcutil on its I2C bus, cp1,
 # 5 Dec. A stand-in answers as one monitor, its level kept in the kit; any other control is "not supported")
 mkdir -p "$h/.local/bin"
-cat >"$h/.local/bin/ddcutil" <<EOF
+rm -f "$h/.local/bin/ddcutil"; cat >"$h/.local/bin/ddcutil" <<EOF
 #!/bin/bash
 v=$K/ddc.level
 case " \$* " in
@@ -238,6 +240,7 @@ chmod +x "$h/.local/bin/ddcutil"
 standin() {   # standin NAME 'CASE PATTERNS THAT ONLY READ' — the real NAME from /usr/bin or /usr/local/bin
   local real
   real=$(PATH=/usr/local/bin:/usr/bin command -v "$1") || real=/bin/false
+  rm -f "$h/.local/bin/$1"   # (a link to his own file is replaced, never written through)
   cat >"$h/.local/bin/$1" <<EOS
 #!/bin/bash
 case " \$* " in
