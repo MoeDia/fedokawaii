@@ -1,9 +1,9 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-the week's pace (S212.4): 15.0 % used, 8.6 % is today's line; the next start Tue 08 Dec 21:44 | week 15 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 17:04, its last action: Tue 08 Dec 14:06 lane C sitting ended its turn, next one started
+the week's pace (S212.4): 15.0 % used, 8.7 % is today's line; the next start Tue 08 Dec 21:44 | week 15 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 17:09, its last action: Tue 08 Dec 14:06 lane C sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 17:05): 20 plan rows open: lane A 15 (cp4b cp4e bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
+ROWS LEFT (Tue 08 Dec 17:10): 20 plan rows open: lane A 15 (cp4b cp4e bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 0.0/h over 6 h: finished never at this pace.
 TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 0k / 0k / 0k, since the start 4.6M / 13.5M / 1416.1M; sonnet-5-5: 6 h 7k / 54k / 1.5M, since the start 3.0M / 25.6M / 556.1M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
@@ -357,6 +357,8 @@ COMPONENTS: separators passed (Tue 08 Dec 05:23, cp4: every line between things 
 COMPONENTS: Firefox's lines passed (Tue 08 Dec 05:31, cp4d: the tab strip line, the chrome/content line and the status panel's edge edge2 in both moods, the status panel square, the selected tab's shadow gone; the reviewer's PASS ~/.local/share/r29/cp4d/review2.md after one FAIL taken; ~/.local/share/r29/cp4d/browser-before-after-1x.png, statuspanel-4x.png)
 budget: lane A Tue 08 Dec 05:33 · week ≈ 11 % · opus · sitting end: cp4 done (reviewer PASS review5.md), cp4d done (PASS cp4d/review2.md), cp4c's mock on ready.md (his look), bt1b read (the kit runs the unpatched 23 Nov bluetui; apply rebuilds it); next cp4b (btop with a one-line patch; gcc-c++ the one new package)
 budget: lane C Tue 08 Dec 14:03, week ≈ 15 % (r29-gate week), sonnet; n03: S52.6 re-run offline green (test_learn 126+273/0), S39.Ad's links probed, committed; the 10:55 steer is cp4c (lane A's), no row for lane C; short sitting: the remaining n03 rows need lesson authoring or his look
+**NO SITTING SINCE Tue 08 Dec 14:06** (the session did not start: look at the PC)
+
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -365,7 +367,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 17:05 Dubai
+# Round 29 pulse, Tue 08 Dec 17:10 Dubai
 
 Plan: 214 done, 2 now, 18 todo, 22 wait
 
