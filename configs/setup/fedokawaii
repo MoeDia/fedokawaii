@@ -1056,11 +1056,15 @@ backup_drive() {   # another drive for the backups, from those plugged in (kawa-
   return "$rc"
 }
 learn() {   # [PART] the learning room: a window of its own on the desktop, tiled — what a lesson asks
-  # you to type goes in the terminal beside it; PART (chess, typing) the room opens at; on a text
-  # console, the next lesson as text
+  # you to type goes in the terminal beside it; chess and typing: their own windows, as Super+U opens
+  # them (bin/kawa-system); on a text console, the next lesson as text
   [[ -r $TK/docs/lessons/days.tsv ]] || { echo "  the lessons are missing: $TK/docs/lessons — fedokawaii repair puts them back" >&2; return 1; }
   command -v kawa-learn >/dev/null || { echo "  kawa-learn is missing — fedokawaii repair puts it back" >&2; return 1; }
   if [[ -z ${WAYLAND_DISPLAY:-} ]]; then KAWA_TOOLKIT=$TK kawa-learn --text; return; fi
+  case ${1:-} in
+    chess)  setsid -f kawa-chess --window >/dev/null 2>&1 </dev/null; return 0 ;;
+    typing) setsid -f kawa-term --float --once typing --dialog typing 81x39 -- kawa-typing >/dev/null 2>&1 </dev/null; return 0 ;;
+  esac
   KAWA_TOOLKIT=$TK setsid -f kawa-term --app kawa-learn lessons kawa-learn ${1:+--part "$1"} >/dev/null 2>&1 </dev/null
 }
 

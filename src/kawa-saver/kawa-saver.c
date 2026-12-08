@@ -92,6 +92,9 @@ static struct wl_list outputs;
 static bool leaving;                      /* input came: gone once every key and button is up (with --idle: once the world has woken) */
 static bool idle_mode;                    /* --idle: the lock behind it */
 static pid_t lock_pid;                    /* kawa-lock, started as it covers the screen (--idle) */
+#define LOCK_RETRY_MS 2000                /* a lock that did not come up: started again so often at most (lock_up) */
+static bool lock_ok;                      /* kawa-lock said so: every screen locked */
+static double lock_at;                    /* when it was last started */
 static bool lock_started;
 static bool falling = true;               /* it comes over the screen */
 static double fall_at, wake_at, wake_from;   /* when they began; the time no wake begins before */
@@ -284,6 +287,8 @@ static void show_step(double t)
 	wl_list_for_each(o, &outputs, link) {
 		if (!o->ready || o->closed)
 			continue;
+		if (art.plain)                        /* (a still scene: nothing to send, the frame clock alone) */
+			goto clock;
 		sub_show(&o->shade, pic_shade.wl, 0, 0, shade.w, shade.h);
 		if (falling)                          /* (the rest once the painting covers the screen) */
 			goto clock;
@@ -618,6 +623,7 @@ static void lock_start(void)
 	if (lock_started)
 		return;
 	lock_started = true;
+	lock_at = now_ms();
 	pid_t pid = fork();
 	if (pid == 0) {
 		execlp("kawa-lock", "kawa-lock", (char *)NULL);
@@ -625,14 +631,29 @@ static void lock_start(void)
 	}
 	lock_pid = pid > 0 ? pid : -1;
 }
+/* kawa-lock has said every screen is locked (exit 0: locked, or it already was). A lock that could not come
+ * up — the fork failed, kawa-lock exited non-zero (gtklock missing or stopped), or it was never started — is
+ * tried again, every LOCK_RETRY_MS at most: the saver never leaves an unlocked desktop behind it */
 static bool lock_up(void)
 {
-	if (lock_pid <= 0)
+	int st = 0;
+	pid_t r;
+	if (lock_ok)
 		return true;
-	if (waitpid(lock_pid, NULL, WNOHANG) == 0)
-		return false;
-	lock_pid = -1;
-	return true;
+	if (lock_pid > 0) {
+		if ((r = waitpid(lock_pid, &st, WNOHANG)) == 0)
+			return false;
+		lock_pid = -1;
+		if (r > 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0)
+			return lock_ok = true;
+		fprintf(stderr, "kawa-saver: the lock did not come up: tried again\n");
+	}
+	if (now_ms() - lock_at >= LOCK_RETRY_MS) {
+		lock_at = now_ms();
+		lock_started = false;
+		lock_start();
+	}
+	return false;
 }
 /* it cannot show: said; with --idle the lock comes all the same */
 static int fail(const char *what)

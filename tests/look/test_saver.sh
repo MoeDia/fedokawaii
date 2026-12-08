@@ -158,7 +158,12 @@ grep -A9 '^static void leave_now' "$SRC/kawa-saver.c" | grep -q 'if (idle_mode &
 grep -A9 '^static void leave_now' "$SRC/kawa-saver.c" | grep -q 'lock_start();' && _ok || _no "the first input does not start the lock"
 b=$(sed -n '/^static void lock_start(void)$/,/^}/p' "$SRC/kawa-saver.c")
 has "$b" 'execlp("kawa-lock", "kawa-lock", (char *)NULL);'; lacks "$b" "waitpid" "started, not waited for (the painting stays up meanwhile)"
-has "$(sed -n '/^static bool lock_up(void)$/,/^}/p' "$SRC/kawa-saver.c")" "waitpid(lock_pid, NULL, WNOHANG)"
+u=$(sed -n '/^static bool lock_up(void)$/,/^}/p' "$SRC/kawa-saver.c")
+has "$u" "waitpid(lock_pid, &st, WNOHANG)"
+has "$u" "if (r > 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0)" "up only when kawa-lock said so (exit 0)"
+has "$u" "lock_start();" "a lock that did not come up (fork failed, kawa-lock exit 1, 127) is started again: the saver never leaves an unlocked desktop (fk-d review)"
+lacks "$u" "if (lock_pid <= 0)
+		return true;" "a lock never started counted as up"
 case_ "over the lock: opaque while it sleeps (nothing under it drawn, no frames for the lock), clear as it opens; the screens dark: no steps, no frames"
 has "$sc" 'wl_surface_set_opaque_region(o->surface, r);'; has "$sc" 'wl_surface_set_opaque_region(o->surface, NULL);'
 has "$(sed -n '/^static void wake_begin/,/^}/p' "$SRC/kawa-saver.c")" "opaque(false);"

@@ -184,6 +184,11 @@ def fetch_link(url, wait):
             raise FetchFailed(f"could not reach it: {reason}") from None
         except OSError as e:
             raise FetchFailed(f"could not reach it: {e.strerror or e}") from None
+        except FetchFailed:
+            raise
+        except Exception as e:                     # (a redirect to no address, an empty one, an answer cut short:
+            # http.client's InvalidURL, ValueError, IncompleteRead — said, never a fetch left asking for ever)
+            raise FetchFailed(f"the site's answer could not be read: {e.__class__.__name__}", final=True) from None
     raise FetchFailed("too many redirects", final=True)
 
 

@@ -68,7 +68,7 @@ MIN_COLS, MIN_ROWS = 40, 10    # the room at least: smaller, a screen that asks 
 TERM_W = 20         # the words: a term's column, its meaning after it
 ROOM_W = 60         # the room's list at most
 TODAY_ROWS = 7      # the room's today at most: frame, head, gap, name, two lines of its idea, frame
-PARTS = {"start": "s", "lessons": "l", "review": "r", "chess": "c", "typing": "t", "week": "w",
+PARTS = {"start": "s", "lessons": "l", "review": "r", "week": "w",
          "progress": "p", "badges": "b", "map": "m", "words": "v", "tour": "f", "handbook": "h"}   # --part NAME: the room's row it opens
 LETTERS = "wbmvf"   # the parts with no row in the room: their letter opens them
 ASIDES = ("review", "map", "words", "about", "badges", "progress")   # the room's parts drawn as a page of rows

@@ -323,7 +323,7 @@ class App:
             except OSError:
                 err = "Prowlarr did not start: journalctl --user -u prowlarr -e says why"
                 time.sleep(0.5)
-            except ValueError:
+            except Exception:                      # (a JSON of another shape, an answer cut short)
                 err = "Prowlarr's answer could not be read"
                 break
         if sites is None:
@@ -341,9 +341,10 @@ class App:
         rows = []
         try:
             rows = prowlarr.search(self.key, site, q)
-        except (OSError, ValueError):
-            pass                                   # (one site's trouble: the others' results stand)
-        self.post(("search-site", sid, q, rows))
+        except Exception:                          # (one site's trouble, whatever it is: the others' results stand,
+            pass                                   # and the search still counts this site as answered)
+        finally:
+            self.post(("search-site", sid, q, rows))
 
     def on_queue(self):
         try:
