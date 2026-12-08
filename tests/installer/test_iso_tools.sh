@@ -341,7 +341,7 @@ assert (min(ys) + max(ys)) == (min(icon) + max(icon)), (min(ys), max(ys), min(ic
 assert rule(f) == rule(p), ("the picker's heading moved", rule(f), rule(p))
 big, small = (Image.open(f"{d}/{n}.png").convert("RGB") for n in ("progress-3", "progress-5-small"))
 assert small.height == 23 * 28 and big.height == 38 * 28
-meter = lambda im: max(y for y in range(im.height) if im.getpixel((452, y)) == (0xf4, 0x7b, 0x58))
+meter = lambda im: max(y for y in range(im.height) if im.getpixel((452, y)) == (0xf8, 0x8f, 0x70))   # (accent_text, 7 : 1 since S225.15)
 assert meter(big) - rule(big) == meter(small) - rule(small), "the page under its heading differs by size"
 PY
 eq "$?" 0

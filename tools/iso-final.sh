@@ -4,7 +4,7 @@
 #                                                  a second install over the finished disk, its snapshots on it (over)
 #   bash tools/iso-final.sh --release COMMIT       after a green proof of that commit: the ISO + sha256 into ~/fedokawaii-installer-TAG/,
 #                                                  its tag pushed, the GitHub release with the ISO and its sha256 on it (one file to download)
-# It tags the commit vYYYY.MM.DD (its own date) here before the build, for the toolkit in the ISO to know which release it is;
+# It tags the commit vYYYY.MM.DD (its own date; a v… tag already on it is kept: v1.0) here before the build, for the toolkit in the ISO to know which release it is;
 # the tag leaves this PC only with --release, because the update button adopts every v… tag it finds on GitHub. The tools run
 # from a copy of the commit (bash reads a running script from disk), the ISO and the record go under ~/VM/iso/final/SHORT/.
 # Exit: 0 green · 1 red (the record says where) · 2 misuse.
@@ -16,7 +16,8 @@ if [[ ${1:-} == --release ]]; then release=1; shift; fi
 commit=$(git -C "$repo" rev-parse --verify "${1:-}^{commit}" 2>/dev/null) || { sed -n '2,3p' "$0" >&2; exit 2; }
 short=${commit:0:7}
 dir=$HOME/VM/iso/final/$short
-tag=v$(TZ=UTC git -C "$repo" log -1 --date=format-local:%Y.%m.%d --format=%cd "$commit")
+tag=$(git -C "$repo" describe --tags --exact-match --match 'v[0-9]*' "$commit" 2>/dev/null) ||   # (a release's own tag: v1.0)
+  tag=v$(TZ=UTC git -C "$repo" log -1 --date=format-local:%Y.%m.%d --format=%cd "$commit")
 
 if ((release)); then
   [[ -s $dir/green ]] || { echo "iso-final: no green proof of $short in $dir" >&2; exit 1; }
