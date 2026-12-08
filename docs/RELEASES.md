@@ -52,7 +52,6 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 
 - A critical notice draws its key hint as filled keys: mako's markup cannot outline the desktop's keycap.
 - Firefox's first start shows the Proton Pass extension's own welcome tab.
-- The Guide's notes figure shows the old notes window (its text is current).
 
 ## The proof (the final ISO in a fresh virtual machine)
 

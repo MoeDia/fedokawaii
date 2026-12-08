@@ -88,6 +88,7 @@ ROWS=(
   "apps:browser-page|chord logo b; nap 8; wtype -M ctrl -k l -m ctrl; nap 0.5; text 'about:about'; key Return|chord logo q|4"
   "apps:browser-link|chord logo b; nap 8; wtype -M ctrl -k l -m ctrl; nap 0.5; text 'about:about'; key Return; nap 3; at 790 443|chord logo q|2"
   "apps:notes-typed|chord logo n; nap 3; text 'a line of a note, typed'|chord logo n|1"
+  "figure:notes-several|mkdir -p ~/notes; printf '%s\\n' 'today' '' '- rice, miso, green tea' '- the bank before three' '- chapter four of the Rust book' '' 'the lamp in the hall flickers again:' 'a new bulb, warm white' >~/notes/notes.md; printf '%s\\n' 'Hokusai, Thirty-six Views of Mount Fuji' 'Kuniyoshi, warriors' >~/notes/reading.md; printf '%s\\n' 'sunday: the long walk' >~/notes/week.md; chord logo n|chord logo n|3"
   "torrents:torrents|torrents|chord logo q|3"
   "torrents:torrents-down|torrents; nap 3; key j j|chord logo q|0.6"
   "torrents:torrents-row|torrents; nap 3; key Return|chord logo q|1.5"
