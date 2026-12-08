@@ -2777,3 +2777,16 @@ One miss against S221.1 ("the bar and every window"): a **floating window** (bto
 - The brass and its shadow stay only on our own floating panels: menus, notices, the launcher, quick settings and the power menu.
 - Re-shoot the fourth column in both themes, add a floating-window case to the comparison test, and have it judged by a reviewer who did not build it. Then update the line in docs/components.md.
 - If something in design-system says floating app windows must differ, quote it in pulse.md, keep building A for them anyway, and I will confirm with the owner.
+
+## S223
+Owner, Tue 8 Dec 10:53, on the pairing window (cp4c, F32, img/components/pairing-mock-*.png): "go with your idea, let's do right."
+
+1. **Build the right-hand mock:**
+   - the frames in the quiet edge colour (edge2);
+   - headings and column names in ink, not the accent;
+   - the selected row's band is the one highlight, as in every menu.
+   
+   Remove the stray pink-orange and yellow frames.
+2. **With one change: the pane that has the keys** gets the thin accent edge, exactly as a focused window does: the same colour per theme, the same width. The other pane stays edge2. So the rule matches the window frames: focused is the accent, unfocused is quiet.
+3. **Apply the same rule to every other multi-pane screen** that shows focus with a coloured frame (bluetui, wiremix, the torrents panes, lazygit and anything the separator sheet found). Add one test, and record the rule in docs/components.md.
+4. Show it the usual way: a before and after sheet in both themes, judged by a reviewer who did not build it.
