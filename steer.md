@@ -2863,3 +2863,19 @@ Owner, Tue 8 Dec 23:27: "This project needs to be finished today, within the nex
     g) pulse.md's first line: "FK1.0 DONE", where the ISO is, its sha256, and the three steps to flash it.
     
     He said nothing is to be dropped. If time runs short, the order above is still the order.
+
+## S226
+Owner, Tue 8 Dec 23:43: "also drop jellyfin fully, and simplify and minimalise the torrents app while retaining full functionality and all the features I asked for."
+
+1. **Jellyfin goes completely** (this amends S225.12): the server and its setup and wizard, the connect window with its QR and copy, Quick Connect, ~/media/README.txt and the media folders made for it, its firewall and LAN rules, its sandboxing drop-ins, the quick-settings row, the guide's chapter, the tests and docs. Any port opened only for it is closed.
+2. **Torrents: simpler and more minimal, losing no function.** Keep every feature he asked for:
+   - search;
+   - add by magnet: clicking a magnet link, the paste key, and the one-line offer when a magnet is on the clipboard at open, with no background watcher;
+   - the download list with progress, pause, resume and remove;
+   - where files go;
+   - port 6881 closed to the internet;
+   - one notice, "added: <name>".
+   
+   Cut everything else: extra panes, labels, columns, help text and options he never asked for. One screen, as few rows and words as the job needs, in the rebuilt design (S225.15–16): the quiet panes, the accent only on focus and selection, keycaps for its few keys.
+   
+   Keep a test for each kept feature. Only add it to the "For your look" list if a cut would remove one.
