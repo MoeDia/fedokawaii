@@ -15,7 +15,7 @@ import sys
 from PIL import Image, ImageChops
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PICTURES = {"wallpaper", "wallpaper-down", "browser", "browser-page", "files-choose", "files-choose-down", "books", "books-down",
+PICTURES = {"wallpaper", "wallpaper-down", "browser", "browser-page", "browser-link", "files-choose", "files-choose-down", "books", "books-down",
             "launcher-query-down", "yazi", "clipboard", "clipboard-query"}   # (pictures, a page, firefox's logo)
 CORNER = 22
 NEAR = 3          # (a channel's rounding on a step between two colours)

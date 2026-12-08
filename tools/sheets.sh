@@ -90,6 +90,7 @@ ROWS=(
   "apps:asobi|setsid -f kawa-asobi --window|chord logo q|2.5"
   "apps:browser|chord logo b|chord logo q|8"
   "apps:browser-page|chord logo b; nap 8; wtype -M ctrl -k l -m ctrl; nap 0.5; text 'about:about'; key Return|chord logo q|4"
+  "apps:browser-link|chord logo b; nap 8; wtype -M ctrl -k l -m ctrl; nap 0.5; text 'about:about'; key Return; nap 3; at 790 443|chord logo q|2"
   "apps:notes-typed|chord logo n; nap 3; text 'a line of a note, typed'|chord logo n|1"
   "apps:books-down|chord logo r; nap 3; key Down Down|key Escape|0.6"
   "apps:books-open|chord logo r; nap 3; key Return|key Escape; nap 0.5; chord logo q|3"

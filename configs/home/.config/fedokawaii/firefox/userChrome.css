@@ -29,7 +29,7 @@
   }
   #navigator-toolbox, #TabsToolbar { background-color: #e8e3c2 !important; }
   #nav-bar { background-color: #ecdfb3 !important; }
-  #statuspanel-label { border-color: #d7bc8c !important; background-color: #ecdfb3 !important; color: #122625 !important; }
+  #statuspanel-label { border-color: #d7bc8c !important; border-radius: 0 !important; background-color: #ecdfb3 !important; color: #122625 !important; }
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -61,5 +61,5 @@
   }
   #navigator-toolbox, #TabsToolbar { background-color: #181715 !important; }
   #nav-bar { background-color: #1c1916 !important; }
-  #statuspanel-label { border-color: #3c2f22 !important; background-color: #1c1916 !important; color: #e7cfa1 !important; }
+  #statuspanel-label { border-color: #3c2f22 !important; border-radius: 0 !important; background-color: #1c1916 !important; color: #e7cfa1 !important; }
 }

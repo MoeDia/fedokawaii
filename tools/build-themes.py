@@ -1467,8 +1467,9 @@ def firefox_chrome():
         # (Firefox 160's own names, read from its omni.ja — tab.tokens.css, urlbar/view-proton.css, 23 Nov 2026: the
         # selected tab is --tab-background-color-selected, the toolbar --toolbar-background-color; the names before
         # them, --toolbar-bgcolor and --tab-selected-bgcolor, are read nowhere now, so the tab kept Firefox's grey: B4 G3-04;
-        # the lines a separator's edge2 (cp4d, Firefox 160's omni.ja read Tue 08 Dec 2026: browser-colors.css
-        # --tabs-navbar-separator-color an rgba, content-area.css #statuspanel-label's border ThreeDShadow,
+        # the lines a separator's edge2 (cp4d, Firefox 160's omni.ja read Tue 08 Dec 2026: tabs-navbar.tokens.css
+        # --tabs-navbar-separator-color and content-area.css #statuspanel-label's border are the system's ThreeDShadow
+        # (browser-colors.css's rgba is an add-on theme's), the status panel's corner rounded on Linux: square (§4);
         # tab.tokens.css --tab-box-shadow-selected a soft shadow: none, flat as every frame here)
         v = [("--lwt-accent-color", p["ground"]), ("--lwt-text-color", p["text"]),
              ("--toolbox-background-color", p["ground"]), ("--toolbar-background-color", p["surface"]),
@@ -1486,7 +1487,7 @@ def firefox_chrome():
         return "\n".join(f"    {k}: {'' if c == 'none' else '#'}{c} !important;" for k, c in v)
     out = [f"/* ~/.mozilla/firefox/kawa/chrome/userChrome.css — Firefox colours. {header('x', 'x').split('. ', 1)[1]} */"]
     for m in ("light", "dark"):
-        out.append(f"@media (prefers-color-scheme: {m}) {{\n  :root {{\n{block(P[m])}\n  }}\n  #navigator-toolbox, #TabsToolbar {{ background-color: #{P[m]['ground']} !important; }}\n  #nav-bar {{ background-color: #{P[m]['surface']} !important; }}\n  #statuspanel-label {{ border-color: #{P[m]['edge2']} !important; background-color: #{P[m]['surface']} !important; color: #{P[m]['text']} !important; }}\n}}")
+        out.append(f"@media (prefers-color-scheme: {m}) {{\n  :root {{\n{block(P[m])}\n  }}\n  #navigator-toolbox, #TabsToolbar {{ background-color: #{P[m]['ground']} !important; }}\n  #nav-bar {{ background-color: #{P[m]['surface']} !important; }}\n  #statuspanel-label {{ border-color: #{P[m]['edge2']} !important; border-radius: 0 !important; background-color: #{P[m]['surface']} !important; color: #{P[m]['text']} !important; }}\n}}")
     return "\n".join(out) + "\n"
 
 

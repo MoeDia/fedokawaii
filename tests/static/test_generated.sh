@@ -220,7 +220,7 @@ PY
 )
 while IFS= read -r ln; do [[ -n $ln ]] && _no "$ln"; done <<<"$out"
 eq "$out" ""
-case_ "Firefox's lines are a separator's edge2 in both modes (cp4d, cp4's sheet: the tab strip's line was Firefox 160's rgba, the chrome/content line edge, the status panel's edge ThreeDShadow) and its selected tab casts no shadow (light drew one)"
+case_ "Firefox's lines are a separator's edge2 in both modes (cp4d, cp4's sheet: the tab strip's line and the status panel's edge were Firefox's system colour ThreeDShadow, the chrome/content line edge), the status panel square (§4), and its selected tab casts no shadow (light drew one)"
 out=$(python3 - "$REPO" <<'PY'
 import importlib.util, re, sys, pathlib
 r = pathlib.Path(sys.argv[1])
@@ -232,6 +232,7 @@ for m in ("light", "dark"):
     for v in ("--tabs-navbar-separator-color", "--chrome-content-separator-color"):
         if not re.search(rf"{v}: #{e2} !important;", blk): print(f"{m}: {v} is not edge2 #{e2}")
     if not re.search(rf"#statuspanel-label \{{[^}}]*border-color: #{e2} !important", blk): print(f"{m}: the status panel's edge is not edge2")
+    if not re.search(r"#statuspanel-label \{[^}]*border-radius: 0 !important", blk): print(f"{m}: the status panel keeps Firefox's rounded corner (§4: never rounded)")
     if "--tab-box-shadow-selected: none !important;" not in blk: print(f"{m}: the selected tab still casts a shadow")
 PY
 )
