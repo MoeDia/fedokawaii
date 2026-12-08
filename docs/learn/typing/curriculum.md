@@ -2,7 +2,7 @@
 
 From the keys of the home row to 100 words a minute and past it. `kawa-typing` builds every lesson from
 this table (`course.py`); `kawa-typing --course` prints it, and `tests/content/test_typing.sh` holds the two
-equal. Why it is this way: `.claude/notes/typing-research.md`. Sources: `SOURCES.md`.
+equal. Why it is this way: `docs/notes/typing-research.md`. Sources: `SOURCES.md`.
 
 ## The measures
 

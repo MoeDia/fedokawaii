@@ -81,7 +81,7 @@ so nothing was read from them.
   (`bin-ubuntu-vulkan-x64`).
 - **Verdict: no re-pin needed.** The pinned build exists at the vendor, its checksum matches, and it runs on F45's
   Mesa and Vulkan here. The owner's rule is "only if needed". If a re-pin is ever wanted, use b13081 with the digest above, after
-  the bench (.claude/notes/fixer-bench.md).
+  the bench (docs/notes/fixer-bench.md).
 
 ## B. Moving parts a documented F45 mechanism covers — recommendations
 

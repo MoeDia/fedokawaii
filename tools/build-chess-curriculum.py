@@ -44,7 +44,7 @@ def main(argv):
     lines = ["# The year: 52 weeks, 365 days, 730 games",
              "",
              "Written by tools/build-chess-curriculum.py from what kawa-chess itself reads. Why it is built this way, and what the",
-             "evidence does and does not support: `.claude/notes/chess-research.md`; sources: SOURCES.md; the levels: ladder.md.",
+             "evidence does and does not support: `docs/notes/chess-research.md`; sources: SOURCES.md; the levels: ladder.md.",
              "",
              "A day, in order: its lesson (if it has one), the deep game, its review, ten minutes of puzzles, the light game, its review.",
              "The week's last day adds a report; every fourth week adds an exam: twenty puzzles, sixteen to pass (Steps Method's 80 %),",

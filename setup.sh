@@ -2483,7 +2483,7 @@ EOF
   restorecon -R /usr/local/sbin /etc/dnf
   snap_boot
 }
-# s_layout — the disk's flat layout (configs/setup/fedokawaii-split; .claude/notes/update-design.md §3):
+# s_layout — the disk's flat layout (configs/setup/fedokawaii-split; docs/notes/update-design.md §3):
 # /home, /var/log, the updater's memory and the snapshots subvolumes of their own beside root, so
 # bringing the system back never takes them back in time. A disk still in the installer's one-
 # subvolume layout gets the split armed (after a snapshot): the next start makes it, offline,

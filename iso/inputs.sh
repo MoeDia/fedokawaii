@@ -1,6 +1,6 @@
 # iso/inputs.sh — what tools/build-iso.sh builds from, every input pinned: the same inputs and the
 # same commit give the same bytes. The release is the newest stable Fedora fedokawaii has proven
-# (.claude/notes/iso-design.md §1); a new one is a new pin here, after its VM pre-flight.
+# (docs/notes/iso-design.md §1); a new one is a new pin here, after its VM pre-flight.
 # Sources, 4 Nov 2026: https://fedoraproject.org/releases.json (netinst link and checksum),
 # dl.fedoraproject.org's releases/45 tree (the RPMs: the same compose as the netinst's kernel and
 # Plymouth, sha256sum of each file).

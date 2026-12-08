@@ -8,7 +8,7 @@
 # xorriso with only what nobody signs changed: the menu's grub.cfg, a kickstart, our screens as
 # images/product.img (Anaconda overlays it on its stage 2), the boot splash as a second initrd, the
 # toolkit as a tarball in the first. Same inputs (iso/inputs.sh) and same commit = the same bytes.
-# Written up in .claude/notes/iso-design.md. Needs: xorriso, mtools, cpio, xz, git, curl, python3-pillow, neovim, tree-sitter-cli, gcc.
+# Written up in docs/notes/iso-design.md. Needs: xorriso, mtools, cpio, xz, git, curl, python3-pillow, neovim, tree-sitter-cli, gcc.
 # Exit: 0 built (fedokawaii-DATE-COMMIT.iso + .sha256) · 1 failed (the line above says why) · 2 misuse.
 set -Eeuo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

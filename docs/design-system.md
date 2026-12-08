@@ -111,7 +111,7 @@ surface, a key's fill, the bar's tile): `text` and `strong` Lc ≥ 75 (words rea
 the terminal's black, `ansi0` — carries that row's own words (`text`, `strong` ≥ 75 on it), never
 muted or faint ones; in the light mood it is a step lighter than the frames' `edge` for that
 (Sulpher Yellow → Isabella Color 0.4, `e2cfa0`: text 75.6 on it, 73.9 on edge). Sources:
-.claude/notes/design-research.md rule 14 (APCA in a Nutshell). APCA ties Lc 75 to 16 px at weight
+docs/notes/design-research.md rule 14 (APCA in a Nutshell). APCA ties Lc 75 to 16 px at weight
 500 or 14 px at 700; we hold 14 px Sumi UI at regular weight to it because a pixel face draws every
 stem one whole pixel at full coverage, with no smoothing to thin it — it reads as a heavier weight
 does.
@@ -832,6 +832,8 @@ new, with nothing half-changed ever seen; the pointer takes the new theme with i
   records, no blink), the hourglass of a job that runs or of chess's opponent thinking
   (`hg-0`, its one frame) and the lantern and fūrin of the levels are each one still
   drawing, changed only when the state they show changes.
+- No caret blinks (S225.18): the terminal's block cursor (foot `blink=no`), the lock's and the
+  login's caret stand still; a wrong password turns the try's squares to the accent until a key.
 - **Art** — pixel versions of public-domain old masters, in three inks at the wallpapers' 3 px pixel
   (`tools/build-masters.py`, `art/masters`): a ramp from the mood's ink to its paper, the seal's red,
   and in the light mood gold. Demons and warriors after Kuniyoshi and Hokusai (dark), Kannon and tennin

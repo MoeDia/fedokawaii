@@ -55,6 +55,6 @@ the repeat rate of invented packages in F1 (the abstract page does not give it).
 
 The plan rows s60b (never-again rows from §2), s60c (static checks required on VM/ISO, report of
 tools used), s60d (break-it in the VM), s60e (fuzz + mutation), s60f (fresh-eyes review).
-The bug knowledge for later passes: `.claude/notes/bug-knowledge.md`.
+The bug knowledge for later passes: `docs/notes/bug-knowledge.md`.
 
 The other half, what Omarchy's users hit and what applies here: `docs/research/omarchy-lessons.md` (S144.B, read 25 Nov 2026).

@@ -174,7 +174,7 @@ if [[ $1 == list ]]; then
 fi
 
 # ── restore ──────────────────────────────────────────────────────────────────────────────
-# Every step leaves a system that starts (design: .claude/notes/update-design.md §3.1): the copy
+# Every step leaves a system that starts (design: docs/notes/update-design.md §3.1): the copy
 # and its kernels are made first and written to disk, nothing else changes; then ONE atomic
 # exchange (exch: renameat2 RENAME_EXCHANGE — never a moment without a root subvolume, which the
 # kernel mounts by name), synced, and at once the copy's newest kernel the default; then what lived

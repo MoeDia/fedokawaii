@@ -1,6 +1,6 @@
 # Typing: sources
 
-All read on 4 November 2026. What each one decided: `.claude/notes/typing-research.md`.
+All read on 4 November 2026. What each one decided: `docs/notes/typing-research.md`.
 
 ## How typing is taught
 - TypingClub / EdClub, *Typing Jungle Teacher Handbook* (sections, keys, min and goal speeds, syllabus,

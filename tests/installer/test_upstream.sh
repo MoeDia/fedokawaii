@@ -84,8 +84,8 @@ reset_calls; up "install_upstream_bin $satty"; eq "$RC" 1; not_called curl
 has "$OUT" "its SHA-256 is not the pinned one — refused"; [[ ! -e $W$H/.local/bin/satty ]] && _ok || _no "an altered copy installed"
 case_ "pinned_files: every release file fetch_pinned takes (tools/build-iso.sh puts each on the stick), a URL and a SHA-256 each"
 up 'pinned_files; echo "${#UPSTREAM[@]}"'; eq "$RC" 0
-n=$(tail -n1 <<<"$OUT"); eq "$(sed '$d' <<<"$OUT" | grep -cE '^https://github\.com/[^ ]+ [0-9a-f]{64}$')" "$((n + 3))" "$OUT"
-eq "$(grep -c 'fetch_pinned "' "$REPO/lib/upstream.sh")" 4 "a new fetch_pinned call needs its line in pinned_files"
+n=$(tail -n1 <<<"$OUT"); eq "$(sed '$d' <<<"$OUT" | grep -cE '^https://github\.com/[^ ]+ [0-9a-f]{64}$')" "$((n + 2))" "$OUT"
+eq "$(grep -c 'fetch_pinned "' "$REPO/lib/upstream.sh")" 3 "a new fetch_pinned call needs its line in pinned_files"
 case_ "the release renamed its binary: said, nothing installed (exit 1)"
 back start; up 'e=${UPSTREAM[0]%|*}; install_upstream_bin "$e|satty-gtk"'; eq "$RC" 1
 has "$OUT" "satty-gtk not found inside the satty v0.22.0 archive"

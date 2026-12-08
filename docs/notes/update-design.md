@@ -59,7 +59,7 @@ an untried transaction:
    verdict is used. `replay` performs "the exact same operations … an error in case
    of any differences in installed packages or their versions" (dnf5-replay(8)): the same
    transaction later on the live root is replay's own guarantee, no comparison needed. The new
-   kernel lands in the scratch /boot, never the real one. His configs live in /home/dia/.config:
+   kernel lands in the scratch /boot, never the real one. His configs live in /home/you/.config:
    a writable snapshot of `home` (after the split) is bound in at /home for the checks and the
    fixer. The candidate is checked where it lies: every binary of ours links (`ldd`), each config
    we own parses with its program's own check, dwl and the C helpers rebuilt against it start
@@ -121,7 +121,7 @@ live, ≈ 2× its time; T60 measures). Release upgrades stay offline (Fedora's d
 | `log` (new) | /var/log | never | the journal and dnf's logs of the run that failed survive the restore that undoes it |
 | `fk` (new) | /var/lib/fedokawaii/update | never | the updater's own memory — phase, holds, history, reports, the fixer's attempts (B4 #8: a rollback must not erase the updater's memory) |
 | `snapshots` (moved out of root) | /.snapshots | — | top level, so a restore carries nothing nested and no `delete -R` can reach a snapshot (B5 #2, #6); a snapshot refused unless /.snapshots is that mounted subvolume; listed in /etc/selinux/fixfiles_exclude_dirs |
-| `root/home/dia/Downloads`, `…/VM`, `var/lib/machines`, `var/lib/portables` | — | no (nested subvolumes are never in a snapshot) | Downloads and VM move into `home` with the split (renamed: VM images are NOCOW, never copied); machines/portables stay (empty, systemd's) |
+| `root/home/you/Downloads`, `…/VM`, `var/lib/machines`, `var/lib/portables` | — | no (nested subvolumes are never in a snapshot) | Downloads and VM move into `home` with the split (renamed: VM images are NOCOW, never copied); machines/portables stay (empty, systemd's) |
 
 Never /var or /var/lib whole: the SELinux store (/var/lib/selinux), alternatives, rpm-state and
 authselect must roll back with /etc and /usr (B5 #5; Fedora moved the rpmdb into /usr for the same
@@ -382,7 +382,7 @@ then verify and the desktop's start against the press's baseline. Red anywhere: 
 one restart, "Fedora N waits". No answer in three hours: the login comes up, the unit tries again next
 start (MOVE stays). GRUB's counting armed at 4 (the offline start counts).
 
-### 4.5 The AI fixer (T47; B6) — as built, 4 Nov (system/kawa-fixer, lib/fixer.sh; choice and numbers: .claude/notes/fixer-bench.md; limits: fixer-limits.md)
+### 4.5 The AI fixer (T47; B6) — as built, 4 Nov (system/kawa-fixer, lib/fixer.sh; choice and numbers: docs/notes/fixer-bench.md; limits: fixer-limits.md)
 
 For what bisection found, before it is held, and only when the failure names a config of ours (kawa-fixer's table:
 foot, mako, mpv, greetd, yazi, the bar's and the lock's CSS; Neovim's is code: held-only) and that program's own check is red;
@@ -456,9 +456,7 @@ cannot beat "hold and wait" on is held-only: fixer-limits.md.
 | 41 | power cut during a restore (between any two of its steps) | one atomic exchange, a sync before /boot, the default set last (§3.1): every cut leaves a root that boots with its kernels | restore-cut.sh (each step) |
 | 42 | a stored package tampered with between download and replay | `rpmkeys --checksig` of every stored package before any replay (replay skips OpenPGP checks) | run-all pkg_tampered |
 | 43 | the split of /home is cut off half-way | offline, copy then compare then mount; the old /home untouched until a good boot; the pinned snapshot | split-cut.sh |
-| 44 | the bootloader (grub2-efi, shim) updated badly — it fails before boot counting can act, and it never rolls back (B5 #10, synthesis 17) | two stored transactions — tx1 with `--exclude=grub2-efi*,shim*`, tx2 those packages alone — both
-replayed in the candidate; live, tx2 only after tx1 is green (one stored transaction cannot be
-replayed in parts); the previous EFI files kept (`EFI/fedora/*.prev`); /boot and /boot/efi excluded from rpm -V verdicts after a restore; older grub2-efi or shim never reinstalled onto the ESP. Secure Boot is off on this PC; the ISO, if it turns it on, adds the SBAT/dbx checks before such a step | broken-bootloader.sh |
+| 44 | the bootloader (grub2-efi, shim) updated badly — it fails before boot counting can act, and it never rolls back (B5 #10, synthesis 17) | built (9 Dec 2026): before a live replay whose set holds shim or grub2-efi, the EFI files that started the system are kept beside them (`EFI/fedora/NAME.efi.prev`, u_replay), to start by hand from the firmware's shell or the installer's rescue. Not built, on purpose: the tx1/tx2 split (shim and grub2-efi stored and replayed apart, tx2 only after tx1 is green) — it doubles the stored transactions, the candidate runs and the states a cut run can leave, and the candidate cannot judge a bootloader anyway (it never boots: nspawn); Fedora ships shim and grub2-efi signed and together. | test_update_flow (the shim case) |
 | 45 | the transaction's end never seen: `systemd-run --wait` missed it (the VM, 1 Nov: the unit collected while the waiter lived, around the transaction's own daemon-reloads — the update waited for ever) | dnf_detached never waits through the bus: RemainAfterExit, the end asked with `systemctl show` once a second, the unit stopped and reset after; a cut run's ended units cleared by the next (r27-49-hang) | test_upkeep rows; update-green/update-button from the fixed commit |
 | 46 | systemd itself (PID 1) crashes during the transaction — a systemd bug, not ours: method_reload (src/core/dbus-manager.c) asserts that no earlier Reload's reply is still pending (`!m->pending_reload_message_dbus`, `!m->pending_reload_message_vl`: no queue, no error), so a Reload from ANY other client arriving while a scriptlet's reload reply is pending aborts PID 1 ("Caught <ABRT> … Freezing execution"). Seen in the VM twice, 1 Nov (17:58 during systemd 259.10's own upgrade; 19:21 with systemd's packages updated first: the core dump's stack __assert_fail ← method_reload); the same asserts are in v262 (Fedora 45). Sequential clients cannot hit it (each waits for its reply); it needs an independent one (in the VM: the storm) — rare on the desktop, never from the update itself | dnf_end sees dnf's process gone and PID 1's own "Freezing execution" in the journal (read without it) → `halt`: the whole run ends there (from any pipe or subshell), saying to restart; its phase stays replay, so the next start's resume finishes or undoes it | test_upkeep + test_update_flow rows; proven whole in the VM (update-green STORM=1 from 2b12615, ledger r27-49-storm3): halted, restarted, resumed (every package in → steps), the next press ok |
 
@@ -531,7 +529,7 @@ replayed in parts); the previous EFI files kept (`EFI/fedora/*.prev`); /boot and
     for releases, waiting until they have it (as today) is the documented gate.
 25. *A release upgrade in a candidate is not what system-upgrade does offline.* — The candidate is
     an extra gate; the VM pre-flight is the main one; the real one is judged by facts after.
-26. *The games VM is running from home/dia/VM.* — Phase 0 refuses while it runs (the fixer needs
+26. *The games VM is running from home/you/VM.* — Phase 0 refuses while it runs (the fixer needs
     the dGPU; a restore must not move a running disk).
 27. *installonly_limit=2 removes the kernel probation would fall back to.* — No kernel transaction
     runs while a probation is open (the kernel is held for that run, said in the report); the
@@ -561,7 +559,7 @@ What remains is proof: each row's test in the VM (T49), the candidate container 
 
 Every assumption of this file checked against Fedora 45's own man pages, installed units and scripts, Fedora's
 grub2 source package (2.12-83.fc45), dnf5 5.4.7.0's source and llama.cpp's releases: the table, with each page and
-version, is .claude/notes/f45-facts.md. What changed in the code, with its test:
+version, is docs/notes/f45-facts.md. What changed in the code, with its test:
 
 - **The release move's start counting** (lib/move.sh): `boot_counter=3` alone. It set `boot_success=0
   boot_indeterminate=1` and 4 tries, but Fedora's own grub-boot-indeterminate.service (in

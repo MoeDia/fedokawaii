@@ -4,7 +4,7 @@
 # runs replayed in day order from an empty dojo each fail before their steps and pass after, every ask's proof
 # passes against the repo. The folder is docs/lessons once days.tsv is there, else its wip (lessons not yet in days).
 . "$(dirname "$0")/lib.sh"
-LESSONS_LUA_BIN=$(for b in lua nvim herdr; do c=$(command -v $b 2>/dev/null) && dirname "$c"; done | sort -u | paste -sd:)   # (before the sandbox narrows PATH)
+LESSONS_LUA_BIN=$(for b in lua nvim herdr; do c=$(PATH=$PATH:$HOME/.local/bin command -v $b 2>/dev/null) && dirname "$c"; done | sort -u | paste -sd:)   # (before the sandbox narrows PATH; herdr is setup's, in ~/.local/bin, which a unit's PATH lacks)
 export LESSONS_LUA_BIN
 LESSONS_TEXTUAL_PATH=$(python3 -c 'import os, textual; print(os.path.dirname(os.path.dirname(textual.__file__)))' 2>/dev/null || true)
 export LESSONS_TEXTUAL_PATH   # (the same: python3 -I in the course run would not find it)

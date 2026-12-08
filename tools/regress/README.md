@@ -92,7 +92,7 @@ they break.
 | r27-17b | the desktop items of 14:27: the clean mic out, the screen-off key, the small us/ar | tests/static/test_syntax.sh "the clean mic is gone" · tests/menus/test_quick.sh "screenoff: every screen dark" · tests/session/test_dwlstatus.sh "Caps Lock (owner, 14:27)" |
 | r27-1919-6 r27-19k-2 | what is highlighted has contrast: WCAG measured, both moods | tests/static/test_contrast.sh "tools/contrast.py: every pair" · tests/static/test_contrast.sh "every menu's selected row is a colour change on the ground (select is the ground: no band)" · tools/regress/menu-cursor.sh |
 | r27-19m r27-19m-b1 r27-19m-p1 r27-19m-p1-tui r27-19m-gtk-default r27-inbox-2347 r27-1919-7 r27-inbox-2352b | the words by APCA; every surface measured | tests/static/test_contrast.sh "tools/contrast.py --apca" · tools/regress/gallery.sh |
-| r27-inbox-2352a | 100+ sources for the design | record: .claude/notes/design-research.md |
+| r27-inbox-2352a | 100+ sources for the design | record: docs/notes/design-research.md |
 | r27-also-2 r27-23-help r27-23-sheets r27-23-own r27-23-fix1 r27-23-fix2 | Super+/ comprehensive, fuzzy, the active program's keys first | tests/menus/test_help.sh "a program the shell named in the title" · tests/menus/test_help.sh "one of ours by its app id" · tests/menus/test_panel.sh "--fuzzy (Super+/)" · tests/content/test_shell.sh "a program with a key sheet names its window" |
 | r27-23-scroll r27-23-fix3 r27-23-wheelcheck r27-23-live | a long list moves by whole lines; one mouse notch, one move | tools/regress/wheel-notch.sh · tests/menus/test_panel.sh "no line is cut at either edge" · tests/menus/test_panel.sh "one mouse notch, one move" |
 | r27-23-live-2 | the same, live | record: a live check of the row above |

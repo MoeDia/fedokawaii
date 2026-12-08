@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/regress/session-start.sh — never again "the desktop does not come up" (and the update's
-# smoke test, .claude/notes/update-design.md §4.2): the kit's headless dwl on the real GPU with
+# smoke test, docs/notes/update-design.md §4.2): the kit's headless dwl on the real GPU with
 # the installed configs, the session's pieces started as autostart starts them — the bar, the
 # notices and the terminal server (the kit's own start), quick settings' panel — and after their
 # time: each one still running in this session, and the bar drawn.

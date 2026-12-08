@@ -31,7 +31,7 @@ has "$(cat "$REPO/tools/build-iso.sh")" "console=tty1" "any other console forces
 has "$(cat "$REPO/tools/build-iso.sh")" 's|^RELEASE = .*|RELEASE = ' "the release: one truth, iso/inputs.sh"
 has "$(cat "$REPO/tools/build-iso.sh")" '${ROUND_ONLY[@]/#/:(exclude)}' "the round's notes never ship"
 has "$(cat "$REPO/setup.sh")" 'for b in "${ROUND_ONLY[@]}"; do rm -rf' "nor by a toolkit a clone of a release makes"
-for f in .claude CLAUDE.md tools/run tools/start.sh; do has "$(sed -n '/^ROUND_ONLY=(/,/)$/p' "$REPO/lib/common.sh")" "$f"; done
+for f in .claude CLAUDE.md; do has "$(sed -n '/^ROUND_ONLY=(/,/)$/p' "$REPO/lib/common.sh")" "$f"; done
 for c in fkinstall fkcheck fkoff; do [[ -s $A/grub/icons/$c.png ]] && _ok || _no "no words for $c"; done
 
 case_ "the console font: 256 glyphs, ASCII on its own numbers, the blank where the console erases"

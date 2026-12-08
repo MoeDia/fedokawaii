@@ -472,10 +472,11 @@ write_file() {                      # write_file PATH [MODE] < content — never
 PROJECT_TOP=(LICENSE PACKAGES.md README.md art bin check.sh configs docs fedokawaii.conf fedokawaii.sh iso
              lib setup.sh src system tests theme.sh tools vendor verify.sh .git .gitignore .gitattributes
              .claude CLAUDE.md .shellcheckrc ruff.toml)   # (the agents' brief and notes, the linters' rules: the project's own too)
-# what only the round that built fedokawaii needs, the temporary sudo rule's tool among it: never in a toolkit, neither
-# the ISO's nor one a clone of a release makes (the owner, 4 Nov 17:46, 21:34; tools/build-iso.sh, setup.sh install_toolkit)
+# what only the rounds that built fedokawaii need (the agents' brief and notes): never in a toolkit, neither the ISO's
+# nor one a clone of a release makes (the owner, 4 Nov 17:46, 21:34; tools/build-iso.sh, setup.sh install_toolkit).
+# Top-level names only: setup.sh's toolkit check excludes them by their last part.
 # shellcheck disable=SC2034  # (setup.sh reads it)
-ROUND_ONLY=(.claude CLAUDE.md tools/claude-loop.sh tools/run tools/start.sh tools/away.sh tools/master-brief.sh tools/review-gather.sh)
+ROUND_ONLY=(.claude CLAUDE.md)
 # copy_project SRC DST — the project folder into DST (made already). A git working copy gives its tracked
 # files only (what the owner has not committed, 228 files of docs/projects among it, never reaches the
 # toolkit), plus the settings base `fedokawaii copy` keeps in its .git; a folder without git gives all.

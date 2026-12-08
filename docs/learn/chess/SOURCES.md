@@ -1,6 +1,6 @@
 # Sources for the chess research digest
 
-Digest: `.claude/notes/chess-research.md`. Every tag below (A1, B3, D12 ...) is cited in that digest.
+Digest: `docs/notes/chess-research.md`. Every tag below (A1, B3, D12 ...) is cited in that digest.
 All pages were fetched on **2026-11-04** unless a row says otherwise. Books are cited through the publisher's, the author's or an authoritative page that was actually read (never through memory); where only a retailer or a review could be read it says so. Source text is summarised in the digest's own words; nothing is copied beyond short quotes. "Read from PDF" means the fetch tool saved a PDF and the pages were read directly.
 
 ## A. Stockfish and the lichess AI

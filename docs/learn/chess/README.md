@@ -38,7 +38,7 @@ own number: Stockfish's own limit from 1320 up, and below that a drawn lot among
 should score about half; test games are a level above.
 
 The goal is 1800 in chess.com's rapid in a year. Be clear about that: nothing on record shows an adult going from zero to
-1800 in twelve months, and the research (`.claude/notes/chess-research.md`, section F) puts a consistent learner much
+1800 in twelve months, and the research (`docs/notes/chess-research.md`, section F) puts a consistent learner much
 lower. The plan is built to try; the progress tab draws your line against the plan's and says where your own pace points.
 The only true measure is chess.com at the end. Play there when week 52 says so.
 
@@ -54,7 +54,7 @@ at once after that.
 
 ## Why it is built this way
 
-Every choice has its source in `SOURCES.md` and the argument in `.claude/notes/chess-research.md`. In one line each:
+Every choice has its source in `SOURCES.md` and the argument in `docs/notes/chess-research.md`. In one line each:
 the three questions and the slow games are Heisman's and the Steps Method's; the 80 % exams are the Steps Method's; the
 endings follow Silman's order by rating class; the puzzles and their rating are Lichess's (CC0, Glicko-2); moves are scored
 by chess.com's published expected-points steps with Lichess's published win-chance formula; first your own judgement, then
