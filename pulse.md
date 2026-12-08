@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 6 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 04:15, its last action: Tue 08 Dec 03:21 lane A sitting ended its turn, next one started
+week 7 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 85 %) | watch Tue 08 Dec 04:20, its last action: Tue 08 Dec 03:21 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Tue 08 Dec 04:15): 19 plan rows open: lane A 14 (cp4 bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 13:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 3.5/h over 6 h: finished Tue 15 Dec 07:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 494k / 1.2M / 158.3M, since the start 4.5M / 13.2M / 1361.9M; sonnet-5-5: 6 h 187k / 1.1M / 44.9M, since the start 3.0M / 25.6M / 554.4M
+ROWS LEFT (Tue 08 Dec 04:20): 19 plan rows open: lane A 14 (cp4 bt1b cp5 cp6 x03 i04 x01 i10 v01 pg1 B6 wm1 av1 cp7); lane C 5 (A9 n03 lp1 bk1 k6). Settled in the last 6 h: 12 (2.0/h); at that pace the plan is finished Tue 08 Dec 13:00. Nitpicks (S207.1: nothing ships while one is open): 599 open, 0 settled in the last hour, 3.5/h over 6 h: finished Tue 15 Dec 07:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 507k / 1.2M / 160.5M, since the start 4.5M / 13.3M / 1364.2M; sonnet-5-5: 6 h 188k / 1.1M / 45.1M, since the start 3.0M / 25.6M / 554.7M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -349,6 +349,7 @@ budget: lane A, week ≈ 5 %, opus, Tue 08 Dec 02:54: cp2f done (019edf7b4, fc4c
 budget: lane C, week ≈ 6 %, sonnet, Tue 08 Dec 03:08: n03: S24.3b closed (test_lessons case over 207 lessons, 5 stretches given a question; 71f754979); S39.Ac, S61.4a, S52.6 progress with proof, rows open with what is left; S52.3 is a feature (weekly report), not closed from code. No O block for lane C open beyond O171.3 (st01, read in a0fbeb35e).
 budget: lane A, week ≈ 5 %, opus, Tue 08 Dec 03:17: cp4's re-review FAIL taken onto the row (8e8e428ee): components.md's separators measured (F31 F32 F33 written); F31's cause read at btop's source (trans() on purpose, needs btop built by us); next sitting: the finder's last blind spots, then F31, F32's mock, the dialogs, F30; bt1b new (sonnet)
 budget: lane A Tue 08 Dec 03:58 · week ≈ 6 % · opus · cp4 (the finder's last blind spots, F31 btop build, F32 mock, the dialogs, F30); O171.2 answered by cp1p done, O172.1 by cp2f done (both rows: notes and reviewer passes on them)
+budget: lane C, week ≈ 6 % (r29-gate week), sonnet; n03: lesson how-a-command-runs committed fea7c1b5d; no O block for lane C needed a row beyond O172 (read)
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -357,7 +358,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Tue 08 Dec 04:15 Dubai
+# Round 29 pulse, Tue 08 Dec 04:20 Dubai
 
 Plan: 212 done, 2 now, 17 todo, 21 wait
 
@@ -605,6 +606,8 @@ Plan: 212 done, 2 now, 17 todo, 21 wait
 ## Last commits
 
 ```
+fc6bae313 Tue 04:18 r29 C: n03: plan note, S19.1 progress
+fea7c1b5d Tue 04:16 r29 C: n03: S19.1 progress: lesson how-a-command-runs (day 20, Part 1: CPU, RAM, program against process, PATH, fork and execve; man7.org and gnu.org read 08 Dec); lessons 78/0 course 11/0 wording 12/0 page 42/0 versions 18/0 learn_review 77/0; S19.1 stays open (permissions, bytes/UTF-8)
 8e8e428ee Tue 03:10 r29 A: cp4: the re-review FAIL taken onto the row (~/.local/share/r29/cp4/review2.md): components.md's separators row measured from the whole new gallery's sheet (236 lines a mood by kind and ink, one value a run, one role in both moods) and F31 (btop's divider through a value's space), F32 (the pairing window's loud panes, his look first), F33 (fetch's rule in the hairline ink) written; F30 stays cp4's to close; the finder's remaining blind spots, the missing dialogs on the row in order; bt1b: the kit's bluetui still cuts a name mid-word; test_design_doc 74/0
 b1f74db26 Tue 03:08 r29 C: n03: S61.4a progress: test_lessons case, no lesson's checked line rests on a source the audit rejected (the matcher seen to catch a planted Wikipedia line); test_lessons 78/0, nitpicks 11/0; the row stays open: no audit entry for the 97 lessons after 10 Nov
 3d2502cfc Tue 03:03 r29 C: n03: S39.Ac progress: lua-nvim-options-keymaps lists what Neovim 0.12.6's LuaJIT lacks of Lua 5.5 (each tried with nvim -l) and cites luajit.org/extensions.html; lessons 76/0 wording 12/0 course 11/0 page 42/0 versions 18/0 learn_review 77/0; row stays open (other Neovim lessons)
@@ -618,8 +621,6 @@ a0fbeb35e Tue 02:36 r29 C: r29 n03: S23.2d closed: test_dojo_real 17/0, new case
 019edf7b4 Tue 02:34 r29 A: cp2f: S222 / O172.1: a floating app window wears the bar's frame (the stair, square, no shadow) like a tiled one; the brass and its shadow only on notices and panels (mako, kawa-panel), none left in dwl (kanagu art, inks, buffers, framestair, the frame's shadow pieces out; dwl.colors without kanagu_*); tests first: test_dwl_anim red 15 then 231/0, components.py window-frame-float (test_components 37/0) red on cp2's gallery, green on a fresh kit gallery with the new dwl, both moods; design-system §4 §11 §12 and components.md made true; reviewer pending
 324c86274 Tue 02:29 r29 C: r29 n03: S21.1b re-measured (light code colours 3.49-4.27 from foot's palette; the cure is the palette or a remap that needs his look); row stays open
 434029db6 Tue 02:23 r29 C: n03: S20.10 closed: test_lessons_course 11/0 five runs in a row on HEAD (the days 88-90 flake did not recur); test_nitpicks 11/0
-eca0aa371 Tue 02:19 r29 A: cp4: the reviewer's FAIL taken: btop's boxes and lines edge2 in both moods (light btop alone drew its rules in edge, 1.22:1 beside every other light rule's 1.41:1); test first (test_configs 395/0); F30 (the notes' caret through its rule) to cp6; the finder's blind spots and the reshoot left on the row; ledger: a kit's yazi opened in the repository and asked to trash .git (kept; checked), the state not committed
-2dae0e2ef Tue 02:17 r29 C: n03 S22.3: the guide's GPU paragraph no longer sends to the old learning book's chapter 28 (the last live reference; README gone already); test_system 37/0, test_learn 126/0 and 273/0; row stays open (harvest: no ROCm lesson; CLAUDE.md:39 is his file)
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
