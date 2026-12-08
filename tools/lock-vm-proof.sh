@@ -89,7 +89,7 @@ done
 # (journalctl reads the journal, grep's stdin is journalctl's: the word comes in on fd 3 instead)
 n=$(printf '%s\n' "$pw" | run "sudo bash -c 'exec 3<&0; journalctl --since \"$since\" -o cat </dev/null | grep -c -F -f /dev/fd/3'" 2>/dev/null)
 [[ ${n:-x} == 0 ]] && say ok "the word not in the journal since $since" || say red "the word in the journal (${n:-?} lines)"
-n=$(printf '%s\n' "$pw" | run "sudo bash -c 'exec 3<&0; grep -r -l -F -f /dev/fd/3 /var/log /tmp /home/dia/.cache /home/dia/.local/state /run/user/1000 </dev/null 2>/dev/null | grep -v \"\\.mp4\$\" | wc -l'" 2>/dev/null)
+n=$(printf '%s\n' "$pw" | run "sudo bash -c 'exec 3<&0; grep -r -l -F -f /dev/fd/3 /var/log /tmp /home/you/.cache /home/you/.local/state /run/user/1000 </dev/null 2>/dev/null | grep -v \"\\.mp4\$\" | wc -l'" 2>/dev/null)
 [[ ${n:-x} == 0 ]] && say ok "the word in no file of logs, caches, state, /tmp, the runtime dir" || say red "the word in ${n:-?} files"
 run --get /tmp/lock-dark.mp4 "$out/dark.mp4" >>"$out/vm.log" 2>&1 || say red "no recording came back"
 ((red)) && { echo "lock-vm-proof: broken (summary)"; exit 1; }

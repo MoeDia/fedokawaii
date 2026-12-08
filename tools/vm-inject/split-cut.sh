@@ -88,13 +88,13 @@ for st in "${steps[@]}"; do
     [[ $state == nested ]] || result+=" state $state"
     end=$(chk "$failed")
     [[ $end == *"a failure made at ${st#fail-}"* ]] || result+=" no reason kept"
-    { grep -qx 'home/dia/Downloads' <<<"$end" && grep -qx 'home/dia/VM' <<<"$end" && grep -qx '.snapshots' <<<"$end"; } || result+=" not back in root"
+    { grep -qx 'home/you/Downloads' <<<"$end" && grep -qx 'home/you/VM' <<<"$end" && grep -qx '.snapshots' <<<"$end"; } || result+=" not back in root"
     [[ $end == *snapper-ok* && $end != *armed-still* ]] || result+=" snapper or still armed"
     [[ $end == *"next toolkit tries again"* && $end == *state=nested* ]] || result+=" armed again"
   else
     [[ $state == "flat, old copies" ]] || result+=" state $state"
     end=$(chk "$split")
-    for w in "<FS_TREE>/home" "<FS_TREE>/log" "<FS_TREE>/fk" "<FS_TREE>/snapshots" "<FS_TREE>/home/dia/Downloads" "<FS_TREE>/home/dia/VM"; do
+    for w in "<FS_TREE>/home" "<FS_TREE>/log" "<FS_TREE>/fk" "<FS_TREE>/snapshots" "<FS_TREE>/home/you/Downloads" "<FS_TREE>/home/you/VM"; do
       grep -qx -- "$w" <<<"$end" || result+=" no $w"
     done
     grep -qx 'fstab=4' <<<"$end" || result+=" fstab"

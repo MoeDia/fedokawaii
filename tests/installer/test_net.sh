@@ -75,7 +75,7 @@ rule() {     # rule FAMILY SOURCE PORT: a rich rule in zone public, saved and ru
   local x="  <rule family=\"$1\">\n    <source address=\"$2\"/>\n    <port port=\"$3\" protocol=\"tcp\"/>\n    <accept/>\n  </rule>\n</zone>"
   sed -i "s|</zone>|$x|" "$W/etc/firewalld/zones/public.xml" "$FKH/fw-run/zones/public.xml"
 }
-for r in 'ipv4 10.62.79.0/24 8737' 'ipv6 fd00:1:2::/48 8737' 'ipv4 0.0.0.0/0 8737' 'ipv4 10.62.79.0/24 22'; do
+for r in 'ipv4 192.0.2.0/24 8737' 'ipv6 fd00:1:2::/48 8737' 'ipv4 0.0.0.0/0 8737' 'ipv4 192.0.2.0/24 22'; do
   back built; step net_firewall; eq "$RC" 0 "$OUT"
   IFS=' ' read -r a b c <<<"$r"; rule "$a" "$b" "$c"
   V; eq "$RC" 3 "$r"; has "$OUT" "✘  the firewall: zone public holds rules of its own"

@@ -48,7 +48,7 @@ Stretch: Write the path of a file called tenancy.pdf inside notes, once with the
 A new terminal opens in your home.
 ```
 ```hint
-Warm-up: /home/dia. Stretch: /home/dia/notes/tenancy.pdf, and ~/notes/tenancy.pdf.
+Warm-up: /home/you. Stretch: /home/you/notes/tenancy.pdf, and ~/notes/tenancy.pdf.
 ```
 
 ## check

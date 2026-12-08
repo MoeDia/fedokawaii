@@ -16,7 +16,7 @@ case ${1:-} in
     $'38\t~/Pictures/Screenshots/2026-10-15_09-41-27.png' ;;
   decode) read -r id _ || id=${2:-}
     case $id in
-      46) cat /home/dia/dojo/fedokawaii/docs/build/render/lib/clip-sample.png ;;
+      46) cat "${KAWA_REPO:-$HOME/dojo/fedokawaii}/docs/build/render/lib/clip-sample.png" ;;
       44) printf '%s\n' 'git commit -am "bar: centre the meter between the two halves"' ;;
       42) printf '%s\n' 'journalctl --user -b -u pipewire --no-pager | tail -50' ;;
       48) printf '%s\n' 'sudo dnf upgrade --refresh' ;;

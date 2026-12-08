@@ -11,8 +11,8 @@
 fresh() {   # a Fedora layout: root with /home (his file), /var/log, the snapshots inside it
   sandbox
   T=$TMP/split/top D=$TMP/split.d REG=$TMP/subvols
-  mkdir -p "$T/root/home/dia" "$T/root/var/log" "$T/root/var/lib/fedokawaii" "$T/root/etc" "$T/root/.snapshots/1/snapshot"
-  echo his >"$T/root/home/dia/notes.txt"; echo log >"$T/root/var/log/boot.log"
+  mkdir -p "$T/root/home/you" "$T/root/var/log" "$T/root/var/lib/fedokawaii" "$T/root/etc" "$T/root/.snapshots/1/snapshot"
+  echo his >"$T/root/home/you/notes.txt"; echo log >"$T/root/var/log/boot.log"
   printf 'UUID=ab12\t/\tbtrfs\tsubvol=root,compress=zstd:1\t0 0\nUUID=cd34 /boot xfs defaults 0 0\n' >"$T/root/etc/fstab"
   # (subvolumes: folders whose inode is in REG — a rename keeps it, as Btrfs does)
   : >"$REG"; : >"$REG.ro"; for d in "$T/root" "$T/root/.snapshots" "$T/root/.snapshots/1/snapshot"; do stat -c %i "$d" >>"$REG"; done
@@ -78,7 +78,7 @@ case_ "state: Fedora's one subvolume — nested"
 eq "$(fedokawaii-split state)" nested
 case_ "…each layout path mounted from its subvolume — flat; old copies under the mounts said"
 eq "$(FK_FLAT=1 fedokawaii-split state)" "flat, old copies"
-rm -rf "$T/root/home/dia" "$T/root/var/log/boot.log"; eq "$(FK_FLAT=1 fedokawaii-split state)" flat
+rm -rf "$T/root/home/you" "$T/root/var/log/boot.log"; eq "$(FK_FLAT=1 fedokawaii-split state)" flat
 case_ "…armed: /system-update points at its folder"
 fresh; ln -s "$D" "$TMP/system-update"; eq "$(fedokawaii-split state)" armed
 
@@ -112,26 +112,26 @@ fedokawaii-split run >/dev/null 2>&1; eq "$?" 0
 has "$(sed -n 1p "$TMP/split.failed")" "three starts did not finish it"
 eq "$(sed -n 2p "$TMP/split.failed")" "$(sha256sum <"$STUBS/fedokawaii-split")"
 [[ ! -e $TMP/system-update && ! -e $D ]] && _ok || _no "still armed"
-called '^systemctl reboot'; eq "$(cat "$T/root/home/dia/notes.txt")" his; called '^kawa-snap boot'
+called '^systemctl reboot'; eq "$(cat "$T/root/home/you/notes.txt")" his; called '^kawa-snap boot'
 has "$(cat "$T/root/var/log/fedokawaii-split.log")" "the layout stays as it was"
 
 # ── clean ────────────────────────────────────────────────────────────────────────────────
 case_ "clean: the copies hidden under the new mounts removed"
-fresh; mkdir -p "$T/root/home/dia/.config"; echo x >"$T/root/home/dia/.config/y"
+fresh; mkdir -p "$T/root/home/you/.config"; echo x >"$T/root/home/you/.config/y"
 FK_FLAT=1 fedokawaii-split clean; eq "$?" 0
 [[ -z $(ls -A "$T/root/home") && -z $(ls -A "$T/root/var/log") ]] && _ok || _no "left: $(ls -A "$T/root/home" "$T/root/var/log")"
 case_ "…a subvolume still inside the old /home: that copy left whole, said"
-fresh; mkdir "$T/root/home/dia/downloads"; stat -c %i "$T/root/home/dia/downloads" >>"$REG"
+fresh; mkdir "$T/root/home/you/downloads"; stat -c %i "$T/root/home/you/downloads" >>"$REG"
 out=$(FK_FLAT=1 fedokawaii-split clean 2>&1); eq "$?" 0; has "$out" "a subvolume is still inside the old /home"
-eq "$(cat "$T/root/home/dia/notes.txt")" his; [[ -z $(ls -A "$T/root/var/log") ]] && _ok || _no "the old /var/log not removed"
+eq "$(cat "$T/root/home/you/notes.txt")" his; [[ -z $(ls -A "$T/root/var/log") ]] && _ok || _no "the old /var/log not removed"
 case_ "…not flat: nothing removed"
-fresh; fedokawaii-split clean; eq "$?" 0; eq "$(cat "$T/root/home/dia/notes.txt")" his
+fresh; fedokawaii-split clean; eq "$?" 0; eq "$(cat "$T/root/home/you/notes.txt")" his
 
 # ── the run, whole, on folders (the VM proves it on Btrfs: tools/vm-inject/split-cut.sh) ─────
 case_ "run: the copies compared and named, the snapshots moved, fstab's four lines — unarmed, restarted"
 fresh; fedokawaii-split arm >/dev/null 2>&1; fedokawaii-split run >/dev/null 2>&1; eq "$?" 0
 for n in home log fk snapshots; do grep -qx "$(stat -c %i "$T/$n" 2>/dev/null)" "$REG" && _ok || _no "no subvolume $n at the top"; done
-eq "$(cat "$T/home/dia/notes.txt" 2>&1)" his; eq "$(cat "$T/log/boot.log" 2>&1)" log
+eq "$(cat "$T/home/you/notes.txt" 2>&1)" his; eq "$(cat "$T/log/boot.log" 2>&1)" log
 [[ -d $T/root/.snapshots && -z $(ls -A "$T/root/.snapshots") && -d $T/snapshots/1/snapshot ]] && _ok || _no "the snapshots not moved"
 eq "$(grep -c 'subvol=\(home\|log\|fk\|snapshots\),compress=zstd:1' "$T/root/etc/fstab")" 4
 # (its lines as setup's noatime pass writes them: that pass leaves the fstab as it is — on 1 Nov the
@@ -176,7 +176,7 @@ kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
 case_ "…the same file not open: its change is caught — put back, the reason kept"
 fresh; fedokawaii-split arm >/dev/null 2>&1; FK_GROW=$T/root/var/log/boot.log fedokawaii-split run >/dev/null 2>&1
 has "$(cat "$TMP/split.failed" 2>&1)" "the copy of /var/log"; [[ ! -e $T/log && ! -e $T/home ]] && _ok || _no "a copy left at the top"
-eq "$(cat "$T/root/home/dia/notes.txt")" his
+eq "$(cat "$T/root/home/you/notes.txt")" his
 case_ "another tool's offline start on a root that is not Btrfs (a snapshot's layer, dnf's upgrade): nothing done, no failure"
 fresh; ln -s /var/lib/dnf/system-upgrade "$TMP/system-update"; out=$(FK_FS=overlay fedokawaii-split run 2>&1); eq "$?" 0 "$out"; not_called '^systemctl'
 case_ "put back with a kept fstab that is not whole (a cut while it was written): fstab left as it was, said"

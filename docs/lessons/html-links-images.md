@@ -176,7 +176,7 @@ dojo run w3m -dump log.html
 ```
 
 ## behind
-A relative URL is read from the page's own folder. log.html beside index.html means ~/dojo/site/log.html here, and the same file once the site lives on a server. A link to /home/dia/dojo/site/log.html would work on this PC only.
+A relative URL is read from the page's own folder. log.html beside index.html means ~/dojo/site/log.html here, and the same file once the site lives on a server. A link to /home/you/dojo/site/log.html would work on this PC only.
 
 The browser reads the page before the pictures arrive. With width and height it keeps each picture's box free from the start. Without them the text jumps down when the picture lands, under the reader's eye.
 
@@ -197,7 +197,7 @@ dojo run w3m -dump -o display_link_number=1 index.html
 ## mistakes
 - A space in a file name: `my log.html` becomes my%20log.html in every address. Use my-log.html.
 - alt that repeats the file name, like `alt="seal.svg"`: say what the picture shows.
-- A link to a full path like /home/dia/dojo/site/log.html: it breaks the day the site leaves this PC.
+- A link to a full path like /home/you/dojo/site/log.html: it breaks the day the site leaves this PC.
 
 ## quiz
 ```quiz
