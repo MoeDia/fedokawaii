@@ -1,6 +1,6 @@
 <p align="center"><img src="configs/home/.local/share/fedokawaii/dark/logo/fedokawaii-128.png" width="128" height="128" alt="the fedokawaii logo" style="image-rendering: pixelated"></p>
 
-# Fedokawaii
+# FK 1.0 · Fedokawaii
 
 *Fedora + kawaii (かわいい, "cute").* A complete desktop for one PC, made from a minimal Fedora 45:
 the dwl window manager, patched, with retro-Japanese pixel art drawn by hand, in a dark and a
@@ -11,9 +11,10 @@ light mood (**Super+Shift+W** switches). Fast, keyboard-first, one program for e
 
 ## Install
 
-1. Download the `.iso` from the newest [release](https://github.com/MoeDia/FK1.0/releases).
+1. Download `FK-1.0.iso` and its `.sha256` from the [release](https://github.com/MoeDia/FK1.0/releases), and check it:
+   `sha256sum -c FK-1.0.iso.sha256`
 2. Write it to a USB stick (`lsblk` shows which `sdX` the stick is):
-   `sudo dd if=fedokawaii-DATE-COMMIT.iso of=/dev/sdX bs=4M oflag=direct status=progress`
+   `sudo dd if=FK-1.0.iso of=/dev/sdX bs=4M oflag=direct status=progress`
 3. Start the PC from the stick, answer one page (your name, the disk, your city) and confirm
    the disk. Nothing else is asked until the login screen.
 
@@ -39,5 +40,5 @@ was**. Your home is never touched by it.
 
 MIT, © 2026 Mohamed Eldoush (`LICENSE`). The programs it installs and the upstream patches keep their own licences.
 
-Everything else is in the handbook (`docs/fedokawaii-guide.md`) and, for the code,
+What FK 1.0 holds and what changed: `docs/RELEASES.md`. Everything else is in the handbook (`docs/fedokawaii-guide.md`) and, for the code,
 `tools/README-tools.md`.
