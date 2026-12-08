@@ -1,14 +1,11 @@
 #!/usr/bin/env bash
-# tools/anim-check.sh — every animation dwl draws on its own, run headless on the real GPU and
-# judged from dwl's own frame log (the A lines: a window's c<kind>, a ghost's g, the strip's s, the circle's w),
-# never from a recording: each one a step every refresh (none skipped), its progress rising to
-# 1, and as long as config.h says, ± 1 frame (its pace from the steps themselves, its last step
-# within a frame of its end):
-#   the unroll anim_open_ms (c1) · the roll-up anim_close_ms (g) · tiled windows making room
-#   anim_slide_ms (c3) · a workspace move: its strip (s) and every window on it (c2), over anim_tag_ms
-#   · the circle anim_wash_ms (w)
-# (warm windows, the panels' menus, notices, the level display, the lock: their own checks in
-# tools/regress/ — warm-exit, menu-first-click, level-display — they need the desktop's scripts)
+# tools/anim-check.sh — the one motion dwl draws (S225.18: a window's unroll and roll-up), run headless
+# on the real GPU and judged from dwl's own frame log (the A lines: a window's c1, a ghost's g), never
+# from a recording: each a step every refresh (none skipped), its progress rising to 1, and as long as
+# config.h says, ± 1 frame (its pace from the steps themselves, its last step within a frame of its end):
+#   the unroll anim_open_ms (c1) · the roll-up anim_close_ms (g)
+# and nothing else moving: the same run closes a tiled window beside another, switches workspace and
+# back, and makes a theme switch's cover — any A line of another kind is a fault.
 #   bash tools/anim-check.sh [--dwl BIN] [--keep DIR]
 # Exit 0 all held · 1 one broken (said) · 2 could not run
 set -u
@@ -33,7 +30,7 @@ swaybg -c '#3a2a20' >/dev/null 2>&1 &
 sleep 0.5
 foot -e sleep 60 >/dev/null 2>&1 & f1=$!; sleep 1.0          # a window opens
 foot -e sleep 60 >/dev/null 2>&1 & f2=$!; sleep 1.0          # another, on the stack
-kill "$f1"; sleep 1.0                                          # the master closes: the other slides there
+kill "$f1"; sleep 1.0                                          # the master closes: the other there at once
 key 1000 2; sleep 1.0                                          # workspace 2: the window leaves
 key 300 1; sleep 1.0                                           # back: it comes in
 mkfifo "$R/ans"; exec 3<>"$R/ans"
@@ -42,7 +39,7 @@ mkfifo "$R/ans"; exec 3<>"$R/ans"
 me=$(for p in $(pgrep -x dwl); do tr '\0' '\n' </proc/$p/environ 2>/dev/null | grep -qx "XDG_RUNTIME_DIR=$R" && echo $p; done | head -1)
 echo "wash cover $R/ans" 1<>"$R/dwl-warm"; read -r -t 2 _ <&3
 [[ -n $me ]] && kill -USR1 "$me"; sleep 0.3
-echo "wash go" 1<>"$R/dwl-warm"; sleep 1.8                    # the wash
+echo "wash go" 1<>"$R/dwl-warm"; sleep 1.8                    # the cover off at once
 kill "$f2"; sleep 0.8
 INSIDEEND
 bash "$here/hl-dwl.sh" "$out/inside.sh" --dwl "$dwl" --keep "$out/k" --time 40 >/dev/null 2>&1 \
@@ -52,8 +49,7 @@ python3 -I - "$out/k/frames.log" "$cfg" <<'PYEND'
 import re, statistics, sys
 log, cfg = sys.argv[1], open(sys.argv[2]).read()
 ms = {k: int(v) for k, v in re.findall(r"anim_(\w+)_ms\s*=\s*(\d+)", cfg)}
-want = {"c1": ("unroll", ms["open"]), "g": ("roll-up", ms["close"]), "c3": ("slide", ms["slide"]),
-        "s": ("workspace strip", ms["tag"]), "c2": ("workspace window", ms["tag"]), "w": ("circle", ms["wash"])}
+want = {"c1": ("unroll", ms["open"]), "g": ("roll-up", ms["close"])}
 steps = {}
 for line in open(log):
     w = line.split()
@@ -87,6 +83,7 @@ for kind, s in seqs:
           f" · last step {late if late is None else round(late, 1)} ms after its end · max gap {mg / 1000:.1f} ms"
           f" · skipped {skipped}")
     if cfg_ms is None:
+        bad.append(f"{name}: moved (S225.18: only a window opens and closes with motion)")
         continue
     seen.add(kind)
     f = frame / 1000

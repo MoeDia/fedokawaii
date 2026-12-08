@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# tests/session/test_hush.sh — quiet times: kawa-hush (notices held back during a screen share
-# or while the play world is in front, and the one notice after: how many, a click lists them).
+# tests/session/test_hush.sh — the quiet time: kawa-hush (notices held back during a screen share,
+# and the one notice after: how many, a click lists them).
 . "$(dirname "$0")/../lib/harness.sh"
 
 # mako, pretended: its modes in $TMP/mako.modes; makoctl list / history print the notices of
@@ -46,8 +46,8 @@ has "$(cat "$TMP/notices")" "2 notices while you shared"
 case_ "nothing came: no notice; one came: \"1 notice\""
 fake_mako; kawa-hush on sharing; kawa-hush off sharing
 [[ -e $TMP/notices ]] && _no "a notice about nothing: $(cat "$TMP/notices")" || _ok
-fake_mako; kawa-hush on game; note hist 1 normal discord "friend online"; kawa-hush off game
-has "$(cat "$TMP/notices")" "1 notice while you played"
+fake_mako; kawa-hush on sharing; note hist 1 normal discord "friend online"; kawa-hush off sharing
+has "$(cat "$TMP/notices")" "1 notice while you shared"
 
 case_ "a click on it lists them: a heading (the quiet bell, when), an info row each (title, app) — only read, nothing to choose"
 fake_mako; touch "$TMP/click"
@@ -60,20 +60,12 @@ has "$m" $'info\t'"$ICON_BELL"$'\tcall me\t\tdiscord'
 eq "$(grep -c '^info	' <<<"$m")" 2 "each notice an info row (the cursor and the pointer pass it)"
 eq "$(grep -vc -e '^part	' -e '^info	' <<<"$m")" 0 "no choice in it"
 
-case_ "a share during a game: one quiet time — told once, at the end of the last, counting from the first"
-fake_mako
-kawa-hush on game; note hist 1 normal a "one"; kawa-hush on sharing; note hist 2 normal b "two"
-kawa-hush off sharing
-eq "$(modes)" "default game"; [[ -e $TMP/notices ]] && _no "told while the game still runs" || _ok
-note hist 3 normal c "three"; kawa-hush off game
-eq "$(modes)" "default"; has "$(cat "$TMP/notices")" "3 notices while you played"
-
 case_ "an \"off\" without its \"on\" (the portal restarted): the mode cleared, nothing told"
 fake_mako; note hist 5 normal a "old"; printf 'default\nsharing\n' >"$TMP/mako.modes"
 kawa-hush off sharing; eq "$(modes)" default; [[ -e $TMP/notices ]] && _no "told of old notices" || _ok
 
 case_ "wrong use"
 fake_mako
-rc 2 kawa-hush on; rc 2 kawa-hush on work; rc 2 kawa-hush tell game x
+rc 2 kawa-hush on; rc 2 kawa-hush on work; rc 2 kawa-hush on game; rc 2 kawa-hush tell game x
 
 done_
