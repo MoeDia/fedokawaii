@@ -64,6 +64,21 @@ fixes_apply() {
   out=$("$FIXER" reapply --fixes "$UP_FIXES" --home "$TARGET_HOME" --root /) || true
   log "$out"
 }
+# up_fix_model — the model, the first time a fix needs it (S227.3: never in the ISO, never fetched at
+# install): fetched as the user into ~/.local, its SHA-256 proven by kawa-fixer, a line for the report.
+# No network, no room, a wrong file: not fetched — the update holds as it would without a fixer
+up_fix_model() {
+  local gone
+  gone=$(as_user "$FIXER" status --home "$TARGET_HOME" 2>/dev/null)
+  [[ $gone == "its model is not installed" ]] || return 0
+  log "the local AI fixer: its model is fetched now, the first time a fix needs it (12 GB, checksum-pinned)"
+  if as_user "$FIXER" install --home "$TARGET_HOME" >>"$LOG_FILE" 2>&1; then
+    UP_FIX_LINES+=("the fixer's model fetched (the first fix needed it)")
+  else
+    UP_FIX_LINES+=("the fixer could not run: its model could not be fetched (the network, or room on the disk); held instead")
+    return 1
+  fi
+}
 # up_fix WHYFILE NAME… — NAME… make the candidate red for what WHYFILE says. → 0 mended: kept, and
 # nothing to hold · 1 no fix: hold them (UP_FIX_LINES says why, if the fixer got that far). The
 # transaction: NAME… stored on their own — or UP_FIX_TX, one stored already (a move to a new Fedora,
@@ -74,6 +89,7 @@ up_fix() {
   # (a failure no config edit can mend is held at once: no copy made, the card left alone)
   "$FIXER" names --why-file "$why" "$@" >/dev/null 2>&1 || return 1
   [[ -d $UP_HOME ]] || { UP_FIX_LINES+=("the fixer could not run: no copy of the home"); return 1; }
+  up_fix_model || return 1
   log "the local AI fixer tries: $(head -n1 "$why")"
   rm -rf -- "$dir" "$UPD/cand-boot"; mkdir -p "$dir" "$UPD/cand-boot/loader/entries" "$UPD/cand-boot/grub2"
   cp -a /boot/grub2/grubenv "$UPD/cand-boot/grub2/" 2>/dev/null || true   # (as cand_try: the scratch /boot shaped like the real one)

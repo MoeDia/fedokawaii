@@ -478,6 +478,10 @@ if unshare --user --map-current-user --net true 2>/dev/null; then
   stub curl 'while [ $# -gt 0 ]; do case $1 in -o) o=$2; shift ;; esac; u=$1; shift; done; case $u in *rt*) cp "$TMP/rt.tgz" "$o" ;; *) cp "$TMP/m.gguf" "$o" ;; esac'
   export PIN_RT; PIN_RT=$(jq -cn --arg s "$RS" '{tag: "b12110", url: "http://x/rt", sha: $s}')
   PIN_MODEL=$(jq -cn --arg s "$MS" '{file: "m.gguf", url: "http://x/m", sha: $s, size: 10, vram_mib: 100, ctx: 4096}')
+  # (S227.3: setup and the update's steps put in the runtime alone; the model comes at the first fix)
+  RO=$TMP/ih-ro; mkdir -p "$RO"; OUT=$(PATH=$STUBS:$PATH pinned install --home "$RO" --runtime-only); eq "$?" 0 "$OUT"
+  [[ -x $RO/.local/lib/fedokawaii/llama-b12110/llama-server && ! -e $RO/.local/share/fedokawaii/models/m.gguf ]] && _ok || _no "--runtime-only fetched the model"
+  has "$OUT" "its model comes at the first update that needs it"
   OUT=$(PATH=$STUBS:$PATH pinned install --home "$IH"); eq "$?" 0 "$OUT"; has "$OUT" "m.gguf"
   I=$IH/.local/lib/fedokawaii/llama-b12110; [[ -x $I/llama-server && -f $I/libggml-vulkan.so && -f $I/LICENSE-x ]] && _ok || _no "the runtime is not whole: $(ls "$I")"
   [[ ! -e $I/llama-cli ]] && _ok || _no "a tool nobody uses came along"

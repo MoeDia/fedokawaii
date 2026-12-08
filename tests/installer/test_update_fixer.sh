@@ -36,7 +36,9 @@ case $1 in
   keep) mkdir -p "$4"; echo '{}' >"$4/fix-1.json"; echo kept ;;
   unapply) [[ -e $FKH/fixer-no-undo ]] && exit 1; rm -f "$2" ;;
   reapply) echo "kept fixes: 1 in place, 0 dropped" ;;
-  status) echo ready ;;
+  status) cat "$FKH/fixer-status" 2>/dev/null || echo ready ;;
+  install) [[ $* == *--runtime-only* ]] && exit 0
+           [[ -e $FKH/fixer-fetch-fails ]] && exit 1; rm -f "$FKH/fixer-status" ;;
 esac
 exit 0
 EOS
@@ -94,6 +96,19 @@ fixer_set fixed-red; up; eq "$RC" 0 "$(tail -n4 <<<"$OUT")"
 not_called 'kawa-fixer\] keep'; called 'versionlock exclude foot-1.25-1.fc45'
 has "$(cat "$U/report")" "passed its own check, not the whole system"
 eq "$(grep -c 'btrfs\] subvolume snapshot /home ' "$CALLS")" 2 "a clean copy after a fix that was not kept"
+
+case_ "S227.3: the model not on the machine yet: fetched now, as the first fix needs it (as the user, the program proves its checksum), a line for the report; then the fix"
+fixer_set fixed; echo "its model is not installed" >"$FKH/fixer-status"; up; eq "$RC" 0 "$(tail -n4 <<<"$OUT")"
+called 'kawa-fixer\] install --home /home/fkuser$'; called 'kawa-fixer\] run '
+u=$(grep -n 'kawa-fixer\] install --home /home/fkuser$' "$CALLS" | head -1 | cut -d: -f1); r=$(grep -n 'kawa-fixer\] run ' "$CALLS" | head -1 | cut -d: -f1)
+((u < r)) && _ok || _no "the model fetched after the run"
+has "$(cat "$U/report")" "the fixer's model fetched (the first fix needed it)"
+case_ "…its fetch fails (no network, no room): no run, held and told, the rest goes on"
+fixer_set fixed; echo "its model is not installed" >"$FKH/fixer-status"; : >"$FKH/fixer-fetch-fails"; up; rm -f "$FKH/fixer-fetch-fails"; eq "$RC" 0
+not_called 'kawa-fixer\] run '; called 'versionlock exclude foot-1.25-1.fc45'
+has "$(cat "$U/report")" "its model could not be fetched"
+case_ "setup and the update's steps put in the runtime alone (--runtime-only): never the 12 GB model"
+grep -q 'as_user "$FIXER" install --home "$TARGET_HOME" --runtime-only' "$REPO/setup.sh" && _ok || _no "install_fixer fetches the model"
 
 case_ "a failure of another kind never reaches it: no model, no extra copy, held as ever"
 back built; reset_calls; stand_in; fkh fixer-says fixed; pending "bash 5.2-1.fc45 5.3-1.fc45" "mesa 26.0-1.fc45 26.1-1.fc45"

@@ -1467,9 +1467,9 @@ s_upstream() {
 # The local AI fixer (configs/setup/kawa-fixer, lib/update/fixer.sh): its program, and, on a machine with the card
 # for it, its runtime and model in the user's ~/.local, checksum-pinned. A big download: never a
 # reason to stop — without it a broken config is only held and told; update and repair try again
-install_fixer() {
+install_fixer() {   # the program and its runtime; the model (12 GB) only when a fix needs it (up_fix_model, S227.3)
   install -m 0755 "$REPO_DIR/configs/setup/kawa-fixer" "$FIXER" || return 1
-  as_user "$FIXER" install --home "$TARGET_HOME"
+  as_user "$FIXER" install --home "$TARGET_HOME" --runtime-only
 }
 s_fixer() {
   contained install_fixer
@@ -2305,7 +2305,7 @@ s_gate() {
   syncplay_current || s_syncplay
   localsend_current || s_localsend
   blesh_current || s_blesh
-  [[ -x $FIXER ]] && as_user "$FIXER" status --home "$TARGET_HOME" >/dev/null 2>&1 || s_fixer
+  [[ -x $FIXER ]] || s_fixer               # (its runtime: install_fixer is a no-op once it is in)
   # (and neovim's plugins: 3.09 is done once nvim has run, even when GitHub let some clones
   # fail — then only nvim itself fetches them again; repair cannot run before the build ends)
   if ! nvim_at_lock; then

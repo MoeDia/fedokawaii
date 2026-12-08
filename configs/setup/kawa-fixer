@@ -20,7 +20,9 @@
 #   kawa-fixer checks [--user U]                      every program's own check, a line "red: …" for each red
 #   kawa-fixer serve --sock SOCK [--model FILE]       the model alone, in the foreground (the bench)
 #   kawa-fixer status [--full] [--home HOME]          ready, or what is missing (--full: the hashes)
-#   kawa-fixer install [--home HOME]                  the runtime and the model, into ~/.local
+#   kawa-fixer install [--home HOME] [--runtime-only] the runtime and the model, into ~/.local (--runtime-only:
+#                                                     the runtime alone — setup and update; the model, 12 GB,
+#                                                     comes at the first update that needs it: S227.3)
 # Exit: 0 fixed / done · 3 held (OUT.json says why) · 2 misuse
 #
 # CASE.json, written by the updater (lib/update/fixer.sh) or the bench (tools/fixer-bench.py):
@@ -290,7 +292,7 @@ def fetch(url, sha, dest):
     os.replace(part, dest)
 
 
-def install(home):
+def install(home, model=True):
     if not the_card():
         print("the fixer: no graphics card with 12 GB of its own here, nothing installed")
         return 0
@@ -311,6 +313,9 @@ def install(home):
         for old in glob.glob(os.path.join(os.path.dirname(p["rt"]), "llama-*")):
             if old != p["rt"]:
                 shutil.rmtree(old, ignore_errors=True)
+    if not model:
+        print(f"the fixer: llama.cpp {RUNTIME['tag']} (its model comes at the first update that needs it)")
+        return 0
     os.makedirs(p["models"], exist_ok=True)
     # (a backup leaves it out: restic --exclude-caches; it comes back with the next install)
     with open(f"{p['models']}/CACHEDIR.TAG", "w") as f:
@@ -1373,6 +1378,7 @@ def main():
     p.add_argument("--home", default=os.path.expanduser("~"))
     p = sub.add_parser("install")
     p.add_argument("--home", default=os.path.expanduser("~"))
+    p.add_argument("--runtime-only", action="store_true")
     a = ap.parse_args()
     if a.cmd == "run":
         if a.log:
@@ -1406,7 +1412,7 @@ def main():
         print(gone or f"ready: {MODEL['file']} on llama.cpp {RUNTIME['tag']}")
         return 3 if gone else 0
     if a.cmd == "install":
-        return install(a.home)
+        return install(a.home, model=not a.runtime_only)
     if a.cmd == "serve":
         s = Server(a.home, None, a.log, a.model, a.extra, a.ctx)
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
