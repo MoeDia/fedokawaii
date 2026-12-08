@@ -116,7 +116,7 @@ im.save(d / "sep/dark/menus/lines.png")
 TS_PY
 out=$(python3 -B "$tool" "$d/sep" separator --out "$d/sepout"); r=$?
 eq "$r" 1
-has "$out" "separator: 6 lines on 1 shots, 3 off spec"
+has "$out" "separator: 7 lines on 1 shots, 3 off spec"
 t=$(cat "$d/sepout/separator.tsv")
 has "$t" $'dark\tmenus/lines\t21\t30\t127\tedge2\twaku\tok'
 has "$t" $'dark\tmenus/lines\t20\t100\t281\tedge2\trule\tok'
@@ -128,7 +128,7 @@ lacks "$t" $'\t240\t' "a key's top line taken for a separator"
 lacks "$t" $'\t280\t' "a picture's row taken for a separator"
 has "$t" $'dark\tmenus/lines\t347\t120\t214\tedge\trule\tone line in two inks: `edge2` at its start'
 
-case_ "separators, the blind spots cp4's reviewer named: a divider joined to its box's sides (├ ┤) is judged, not dropped (a box's own edges are); a 16 px stub off a junction is seen, and one in two inks said; a dotted rule (1 px every 2) is one, a dot missing said; the same line in another ink role in the other mood said"
+case_ "separators, the blind spots cp4's reviewer named: a divider joined to its box's sides (├ ┤) is judged as a rule (a box's own edges as a box); a 16 px stub off a junction is seen, and one in two inks said; a dotted rule (1 px every 2) is one, a dot missing said; the same line in another ink role in the other mood said"
 python3 -B - "$d" "$REPO" <<'TS_PY'
 import pathlib, re, sys
 from PIL import Image, ImageDraw
@@ -158,16 +158,110 @@ out=$(python3 -B "$tool" "$d/sep2" separator --out "$d/sep2out"); r=$?
 eq "$r" 1
 t=$(cat "$d/sep2out/separator.tsv")
 has "$t" $'dark\tapps/boxes\t20\t70\t281\tedge2\trule\tok' "a divider ├ to ┤ (its junction pixels its own)"
-lacks "$t" $'\t20\t20\t' "a box's top edge taken for a separator"
-lacks "$t" $'\t20\t120\t' "a box's bottom edge taken for a separator"
+has "$t" $'dark\tapps/boxes\t20\t20\t281\tedge2\tbox\tok' "a box's top edge: a box, judged (cp4's re-review)"
+has "$t" $'dark\tapps/boxes\t20\t120\t281\tedge2\tbox\tok' "a box's bottom edge: a box, judged"
 has "$t" $'dark\tapps/boxes\t340\t50\t17\tedge2\trule\tok' "a 16 px stub off a junction"
 has "$t" $'dark\tapps/boxes\t347\t90\t10\tedge\trule\tone line in two inks: `edge2` at its start'
 has "$t" $'dark\tapps/boxes\t20\t160\t281\tedge2\tdotted\tok'
 has "$t" $'dark\tapps/boxes\t20\t200\t281\tedge2\tdotted\tbroken at x 150'
 lacks "$(grep -E $'\t(24[0-9]|25[0-9])\t' <<<"$t")" "dotted" "a dither taken for a dotted rule"
 has "$t" $'dark\tapps/boxes\t20\t300\t281\tedge2\trule\tthe light mood draws it `edge`'
-has "$t" $'light\tapps/boxes\t20\t300\t281\tedge\trule\tthe dark mood draws it `edge2`'
+has "$t" $'light\tapps/boxes\t20\t300\t281\tedge\trule\tin `edge`: a rule is `edge2`; the dark mood draws it `edge2`'
 has "$t" $'light\tapps/boxes\t20\t70\t281\tedge2\trule\tok' "the same ink in both moods: no finding"
+
+case_ "separators, cp4's re-review: every ink is looked at and each kind's ink judged in its own mood (a box or rail edge2, a rule edge2, or §7's accent read so far, the field's accent_lo: the pairing window's text panes, fetch's rule in the windows' rule, the browser's edge); a TUI box's edges and sides are listed as box and rail; a 3 px frame is said, not dropped as a fill; a rule's ink again between the words past its end (btop's 7.50─GiB) said; a window's frame in dwl's border ink and a panel's with its kanagu stay the frame finder's"
+python3 -B - "$d" "$REPO" <<'TS_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+th = repo / "configs/home/.config/fedokawaii/themes/dark"
+c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (th / "panel.conf").read_text(), re.M))
+c |= dict(re.findall(r"@define-color (\w+)\s+#([0-9a-f]{6})", (th / "waybar.css").read_text()))
+c["border"] = re.search(r"^border ([0-9a-f]{6})", (th / "dwl.colors").read_text(), re.M)[1]
+rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+im = Image.new("RGB", (700, 500), rgb("ground")); g = ImageDraw.Draw(im)
+g.rectangle((20, 20, 300, 100), outline=rgb("edge2"))            # a TUI box to spec: its edges box, its sides rail
+g.rectangle((340, 20, 620, 100), outline=rgb("text"))            # the pairing window's pane: 1 px in `text`
+g.rectangle((20, 140, 300, 220), outline=rgb("text_on_select"), width=3)   # its focused pane: a 3 px frame
+g.line((340, 160, 479, 160), fill=rgb("rule"))                   # fetch's rule, in the windows' hairline ink
+g.line((340, 200, 620, 200), fill=rgb("edge"))                   # the browser's chrome line
+g.line((20, 260, 200, 260), fill=rgb("edge2"))                   # a rule, then "7.50 GiB" with the rule in its space
+for x0 in (204, 212, 220, 228, 250, 258, 266):                   # (glyphs: 6 px of text ink, 2 of ground, across the row)
+    g.rectangle((x0, 254, x0 + 5, 266), fill=rgb("muted"))
+g.line((236, 260, 247, 260), fill=rgb("edge2"))
+g.rectangle((340, 300, 620, 380), outline=rgb("border"))         # a window's frame (dwl's border ink): the frame finder's
+g.line((20, 420, 300, 420), fill=rgb("accent_lo"))               # the field's rule
+(d / "sep3/dark/quick").mkdir(parents=True)
+im.save(d / "sep3/dark/quick/pairing.png")
+TS_PY
+out=$(python3 -B "$tool" "$d/sep3" separator --out "$d/sep3out"); r=$?
+eq "$r" 1
+t=$(cat "$d/sep3out/separator.tsv")
+has "$t" $'dark\tquick/pairing\t20\t20\t281\tedge2\tbox\tok' "a TUI box's top edge"
+has "$t" $'dark\tquick/pairing\t20\t100\t281\tedge2\tbox\tok' "a TUI box's bottom edge"
+has "$t" $'dark\tquick/pairing\t20\t20\t81\tedge2\trail\tok' "a TUI box's left side, a rail"
+has "$t" $'dark\tquick/pairing\t300\t20\t81\tedge2\trail\tok' "a TUI box's right side, a rail"
+has "$t" $'dark\tquick/pairing\t340\t20\t281\ttext\tbox\tin `text`: a box is `edge2`'
+has "$t" $'dark\tquick/pairing\t340\t20\t81\ttext\trail\tin `text`: a rail is `edge2`'
+has "$t" $'dark\tquick/pairing\t20\t140\t281\ttext_on_select\tbox\tin `text_on_select`: a box is `edge2`; 3 px thick (spec 1)'
+has "$t" $'dark\tquick/pairing\t20\t140\t81\ttext_on_select\trail\tin `text_on_select`: a rail is `edge2`; 3 px thick (spec 1)'
+has "$t" $'dark\tquick/pairing\t340\t160\t140\trule\trule\tin `rule`: a rule is `edge2`'
+has "$t" $'dark\tquick/pairing\t340\t200\t281\tedge\trule\tin `edge`: a rule is `edge2`'
+has "$t" $'dark\tquick/pairing\t20\t260\t181\tedge2\trule\tits ink again between the words past its end: x 236..247'
+has "$t" $'dark\tquick/pairing\t20\t420\t281\taccent_lo\trule\tok' "the field's rule"
+lacks "$t" $'\t300\t281\t' "a window's frame (dwl's border) taken for a box"
+lacks "$t" $'\t340\t300\t' "a window's frame side taken for a rail"
+lacks "$(grep -E $'\t1(4[1-9]|5[0-9])\t' <<<"$t")" $'text_on_select' "a 3 px frame's inner rows listed again"
+
+case_ "separators, what is not one when every ink is looked at: a rod's stack of inks, a floating panel's shadow row, the typing lesson's underline under its words, a key's frame drawn 2 px (62 px tall or less), the chess board's frame in hair, a meter's lit part going on in its dashed track, a graph's columns; a picture's frame keeps its edges though its inside is no paper"
+python3 -B - "$d" "$REPO" <<'TS_PY'
+import pathlib, re, sys
+from PIL import Image, ImageDraw
+d, repo = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+th = repo / "configs/home/.config/fedokawaii/themes/dark"
+c = dict(re.findall(r"^(\w+)=([0-9a-f]{6})", (th / "panel.conf").read_text(), re.M))
+rgb = lambda k: tuple(int(c[k][i:i + 2], 16) for i in (0, 2, 4))
+sh = re.findall(r"^shadow([12]) ([0-9a-f]{8})", (th / "dwl.colors").read_text(), re.M)
+im = Image.new("RGB", (900, 600), rgb("ground")); g = ImageDraw.Draw(im)
+for y, k in ((20, "rod_hi"), (21, "accent_lo"), (22, "accent_lo"), (23, "accent_lo"), (24, "lo")):   # a rod's stack
+    g.line((20, y, 300, y), fill=(0xc3, 0x36, 0x2e) if k == "rod_hi" else rgb(k))
+g.rectangle((16, 18, 19, 26), fill=(0x4e, 0x16, 0x13)); g.rectangle((301, 18, 304, 26), fill=(0x4e, 0x16, 0x13))
+g.rectangle((340, 20, 620, 60), fill=rgb("surface"))           # a floating panel, its shadow two rows under it
+for n, hexa in sh:
+    s_, al = [int(hexa[i:i + 2], 16) for i in (0, 2, 4)], int(hexa[6:], 16) / 255
+    g.line((344, 60 + int(n), 624, 60 + int(n)), fill=tuple(round(v * al + b * (1 - al)) for v, b in zip(s_, rgb("ground"), strict=True)))
+for x0 in range(20, 300, 16):                                  # typed words (a letter a stroke and a slant), their
+    g.line((x0, 100, x0, 112), fill=rgb("text")); g.line((x0, 100, x0 + 11, 112), fill=rgb("text"))   # underline 2 px accent
+g.rectangle((20, 118, 299, 119), fill=rgb("accent"))
+for x0 in (20, 80):                                            # keys of the typing board: 2 px frames 34 tall
+    g.rectangle((x0, 160, x0 + 50, 194), outline=rgb("edge2"), width=2)
+g.rectangle((340, 120, 800, 400), outline=(128, 115, 91))      # the chess board's frame in dark hair
+g.rectangle((20, 240, 160, 242), fill=rgb("asagi"))            # a meter: its lit part, then its dashed track
+for x in range(162, 300, 6):
+    g.line((x, 241, x + 3, 241), fill=rgb("edge2"))
+for x in range(20, 300, 6):                                    # a graph: its dashed key row, a column of 9 every 10 px
+    g.line((x, 300, x + 3, 300), fill=rgb("key"))
+for x in range(20, 300, 10):
+    g.line((x, 300, x, 308), fill=rgb("key"))
+g.rectangle((20, 400, 300, 560), outline=rgb("faint"))         # a picture's frame (fzf's preview), the picture in it
+for y in range(401, 560):
+    for x in range(21, 300):
+        im.putpixel((x, y), (40 + (x * 7 + y * 13) % 120, 30 + (x * 3 + y * 5) % 100, 20 + (x + y * 11) % 90))
+(d / "sep4/dark/menus").mkdir(parents=True)
+im.save(d / "sep4/dark/menus/things.png")
+TS_PY
+out=$(python3 -B "$tool" "$d/sep4" separator --out "$d/sep4out"); r=$?
+t=$(cat "$d/sep4out/separator.tsv")
+for y in 20 21 22 23 24; do lacks "$t" $'\t20\t'"$y"$'\t' "a rod's row $y taken for a separator"; done
+lacks "$t" $'\t344\t' "a panel's shadow row taken for a separator"
+lacks "$t" $'\t118\t' "the typing lesson's underline taken for a separator"
+lacks "$t" $'\t20\t160\t' "a key's frame taken for a box"
+lacks "$t" $'\t80\t160\t' "a key's frame taken for a box"
+lacks "$t" $'\thair\t' "the chess board's frame taken for a box"
+lacks "$t" $'\tasagi\t' "a meter's lit part taken for a rule"
+lacks "$t" $'\tkey\trail\t' "a graph's column taken for a rail"
+has "$t" $'dark\tmenus/things\t20\t400\t281\tfaint\tbox\tin `faint`: a box is `edge2`' "a picture's frame"
+has "$t" $'dark\tmenus/things\t20\t400\t161\tfaint\trail\tin `faint`: a rail is `edge2`' "a picture's frame's side"
 
 case_ "gold corners (cp1): a floating frame's four kanagu, each read in its own mirror, one a pixel off its art; a frame's four stairs at 2,2 (S221), one misshapen, one a pixel too far in; a yellow fill is no stair"
 python3 -B - "$d" "$REPO" <<'TC_PY'
