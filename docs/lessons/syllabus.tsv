@@ -54,7 +54,7 @@
 17	reading-errors	bash-if-test	an error message tells what went wrong; test and if decide what to do with it
 18	help-man-tldr	bash-loops	help pages show the options; a loop runs a command over many things
 19	tab-history-ctrl-r	bash-pipes-redirects	history repeats a command; pipes and redirects join commands
-20	-	proj-packcheck	the week's ideas in one small thing
+20	how-a-command-runs	proj-packcheck	a program on the disk against a process in RAM, PATH, what happens at Enter; the week's ideas in one small thing
 21	bash-moves	bash-functions-args	bash's own moves at the prompt; functions and arguments in a script
 22	fzf-fd-ripgrep	bash-small-script	fzf, fd and ripgrep find things; a small script of his own that uses them
 23	-	lua-values-nil	Part 2 alone: Lua track, values and nil

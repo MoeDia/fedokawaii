@@ -18,7 +18,7 @@
 17	reading-errors	bash-if-test
 18	help-man-tldr	bash-loops
 19	tab-history-ctrl-r	bash-pipes-redirects
-20	-	proj-packcheck
+20	how-a-command-runs	proj-packcheck
 21	bash-moves	bash-functions-args
 22	fzf-fd-ripgrep	bash-small-script
 23	-	lua-values-nil
