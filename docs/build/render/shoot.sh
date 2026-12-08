@@ -511,7 +511,7 @@ shot_term() {
   typeln "ls"; sleep 1.0
   geom=$(foot_window footclient)
   # a keyboard stays plugged in for the capture, so foot draws its focused cursor (the
-  # headless seat has none of its own); the cursor blinks, and a new focus starts it lit
+  # headless seat has none of its own)
   k wtype -s 1500 >/dev/null 2>&1 &
   local kb=$!; sleep 0.3
   grim -g "$geom" "$OT/terminal.png" && say "$T: terminal.png ($geom)"

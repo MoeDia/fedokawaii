@@ -260,7 +260,8 @@ called '^btop ?$'
 if [[ -n $REAL_LAZYGIT ]]; then
   for s in 156x40 77x40 58x40 37x40 58x24; do
     case_ "lazygit at ${s}: $([[ $s == 156x40 || $s == 58x24 ]] && echo "the panels beside the diff" || echo "the panels above the diff (portrait)")"
-    home; config .config/lazygit
+    home; config .config/fedokawaii/themes/dark/lazygit.yml; ln -sfn themes/dark "$HOME/.config/fedokawaii/current"
+    export LG_CONFIG_FILE=$HOME/.config/fedokawaii/current/lazygit.yml   # (the mood's, as /etc/profile.d/fedokawaii-home.sh names it)
     # (no greeting, no notes on what changed since the last version: straight to the panels)
     mkdir -p "$XDG_STATE_HOME/lazygit"
     printf 'startuppopupversion: 99\nlastversion: %s\n' "$("$REAL_LAZYGIT" --version | sed -n 's/.*version=\([0-9.]*\),.*/\1/p')" \

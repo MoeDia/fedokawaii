@@ -80,26 +80,24 @@ if mode == "draw":                             # the scene drawn for real: SHARE
         s = kg.Scene(f"{share}/{t}")
         W, H = 1920, 1080
         w = kg.Greeter.__new__(kg.Greeter); w.scene, w.asleep = s, False
-        w.caret_on, w.wrong, w.tried, w.blink = True, 0, 0, 0
-        now = [10_000_000]
+        w.wrong, w.tried = False, 0
         class Entry:
             text, focus = "", True
             def get_text(self): return self.text
             def has_focus(self): return self.focus
         w.entry = Entry()
-        area = types.SimpleNamespace(get_allocated_width=lambda: W, get_allocated_height=lambda: H,
-                                     get_frame_clock=lambda: types.SimpleNamespace(get_frame_time=lambda: now[0]))
+        area = types.SimpleNamespace(get_allocated_width=lambda: W, get_allocated_height=lambda: H, queue_draw_area=lambda *a: None)
         w.area = area
         def shot(name):
             surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
             w.draw_scene(area, cairo.Context(surf)); surf.write_to_png(f"{out}/{t}-{name}.png")
-        shot("rest"); w.caret_on = False; shot("blink"); w.caret_on = True
+        shot("rest")
         w.entry.focus = False; shot("unfocused"); w.entry.focus = True
         for n in (1, 6, 14, 30):
             w.entry.text = "x" * n; shot(f"typed{n}")
-        w.entry.text, w.tried, w.wrong = "", 6, now[0]
-        for k in range(8):                         # (a step each 40 ms, then none)
-            now[0] = w.wrong + k * 40_000 + 1; shot(f"wrong{k}")
+        w.entry.text, w.tried, w.wrong = "", 6, True       # (a wrong try of six: still, until a key)
+        shot("wrong"); shot("wrong-later")
+        w.entry.text = "x"; w.typed(w.entry); shot("wrong-key")
         print(t, s.fit(1920, 1080), s.fit(1366, 768), s.fit(1280, 800), s.fit(2560, 1440), s.fit(3840, 2160))
     sys.exit(0)
 answers = json.loads(sys.argv[4])          # the fake greetd's answer to each request, in turn
@@ -198,7 +196,7 @@ eq "$(python3 -I "$G/drive.py" "$g" "$TMP/theme" draw "$REPO/configs/home/.local
 light (1, 0, 0) (1, -277, -156) (1, -320, -140) (2, -640, -360) (2, 0, 0)"
 [[ ! -e $REPO/configs/setup/greeter && ! -e $REPO/tools/build-lk2.py ]] && _ok || _no "LK-2's parts are back"
 lacks "$(tr -d '\n' <"$g")" 'tanuki'; lacks "$(cat "$g")" 'you are back'; lacks "$(cat "$g")" 'GATE'
-case_ "…drawn: the ground one colour, the box 360 × 40 at 780,520, a square a key (10 × 10, 16 px apart, the row centred, the newest in the accent, fourteen at most), the caret 2 × 14 only while empty and lit and with the keyboard"
+case_ "…drawn: the ground one colour, the box 360 × 40 at 780,520, a square a key (10 × 10, 16 px apart, the row centred, the newest in the accent, fourteen at most), the caret 2 × 14 only while empty and with the keyboard; a wrong try's squares all in the accent, still, until a key"
 out=$(python3 -I - "$REPO/configs/home/.local/share/fedokawaii" "$D" <<'PY'
 import sys
 from PIL import Image, ImageChops
@@ -207,15 +205,14 @@ bad = []
 for t in ("dark", "light"):
     pic = lambda n: Image.open(f"{art}/{t}/lock-{n}.png").convert("RGB")
     ground, box, mark, new, caret = map(pic, ("ground", "box", "flower", "flower-new", "caret"))
-    def want(k, dx=0, car=False):
-        im = ground.copy(); im.paste(box, (780 + dx, 520))
+    def want(k, car=False, red=False):
+        im = ground.copy(); im.paste(box, (780, 520))
         for i in range(k):
-            im.paste(new if i == k - 1 else mark, (960 + dx - 8 * k + 16 * i + 3, 535))
-        if car: im.paste(caret, (959 + dx, 533))
+            im.paste(new if red or i == k - 1 else mark, (960 - 8 * k + 16 * i + 3, 535))
+        if car: im.paste(caret, (959, 533))
         return im
-    cases = {"rest": want(0, car=True), "blink": want(0), "unfocused": want(0), "typed1": want(1), "typed6": want(6), "typed14": want(14), "typed30": want(14)}
-    for k, dx in enumerate((6, -5, 4, -3, 2, -1)): cases[f"wrong{k}"] = want(6, dx)
-    cases["wrong6"] = want(0)
+    cases = {"rest": want(0, car=True), "unfocused": want(0), "typed1": want(1), "typed6": want(6), "typed14": want(14), "typed30": want(14),
+             "wrong": want(6, red=True), "wrong-later": want(6, red=True), "wrong-key": want(1)}
     for n, w in cases.items():
         b = ImageChops.difference(Image.open(f"{d}/{t}-{n}.png").convert("RGB"), w).getbbox()
         if b: bad.append(f"{t} {n} differs in {b}")
@@ -225,12 +222,13 @@ PY
 eq "$out" held
 case_ "…and kawa-lockmod's numbers are its numbers (one lock, drawn by two programs)"
 m=$REPO/src/kawa-lockmod/kawa-lockmod.c
-for v in 'SCENE_W, SCENE_H = 1920, 1080' 'BOX_X, BOX_Y = 780, 520' 'PITCH, SHOWN = 16, 14' 'BLINK_MS = 600' 'WORDS_Y = 32' 'SHAKE, SHAKE_STEP = (6, -5, 4, -3, 2, -1, 0), 0.040'; do grep -qF "$v" "$g" && _ok || _no "kawa-greet lacks $v"; done
-for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' '#define BLINK_MS 600' 'shake_px[] = { 6, -5, 4, -3, 2, -1, 0 };' '#define SHAKE_STEP_US (40 * 1000)' 'r->y = oy + (BOX_Y + bh + 32) * n;'; do grep -qF "$v" "$m" && _ok || _no "kawa-lockmod.c lacks $v: the twins differ"; done
+for v in 'SCENE_W, SCENE_H = 1920, 1080' 'BOX_X, BOX_Y = 780, 520' 'PITCH, SHOWN = 16, 14' 'WORDS_Y = 32'; do grep -qF "$v" "$g" && _ok || _no "kawa-greet lacks $v"; done
+for v in '#define BOX_X 780' '#define BOX_Y 520' '#define PITCH 16' '#define MAX_SHOWN 14' 'l->wrong || i == k - 1 ? flower_new : flower' 'r->y = oy + (BOX_Y + bh + 32) * n;'; do grep -qF "$v" "$m" && _ok || _no "kawa-lockmod.c lacks $v: the twins differ"; done
 grep -qF 'r.y = oy + (BOX_Y + s.bh + WORDS_Y) * n' "$g" && grep -qF 'layers.connect("get-child-position", self.place_words)' "$g" && _ok || _no "the line of words not under its box"
 lacks "$(cat "$g")" 'Gtk.Button(' "no keys"; lacks "$(cat "$g")" 'strftime' "no date or time"; lacks "$(cat "$g")" 'paint_with_alpha' "nothing fades"
 grep -q 'self.get_style_context().add_class("kawa")' "$g" && _ok || _no "its window not marked: gtklock.css would show the line"
-grep -q 'threading.Thread(target=self.check' "$g" && _ok || _no "the check on the screen's own thread: the shake would wait while greetd answers"
+grep -q 'threading.Thread(target=self.check' "$g" && _ok || _no "the check on the screen's own thread: the screen would wait while greetd answers"
+lacks "$(cat "$g")" 'timeout_add' "a timer of its own (S225.18: nothing moves but a window)"; lacks "$(cat "$g")" 'add_tick_callback' "a frame loop of its own"
 grep -qF 'self.say("\n".join(notes))' "$g" && _ok || _no "the words not each on its own line (the lock's)"
 grep -qF 'FcConfigAppFontAddFile(None, f"{art}/SumiFace.ttf".encode())' "$g" && _ok || _no "the words' face not loaded from its folder (it lies in your home, not greetd's)"
 for t in dark light; do has "$(cat "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css")" 'font-family: "Sumi Face"; font-size: 12px; }'; lacks "$(grep 'error-label' "$REPO/configs/home/.config/fedokawaii/themes/$t/gtklock.css")" 'text-shadow: 0 0'; done

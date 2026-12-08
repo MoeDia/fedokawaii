@@ -1520,8 +1520,8 @@ type your password.
 | You see | It means |
 |---|---|
 | a small square in the box for each character, the newest in the accent | your password going in (fourteen at most show); **Enter** when done |
-| the box shakes and its squares are gone | wrong password: type it once more (Caps Lock on is the usual reason) |
-| the picture rolls up off the desktop | the right one |
+| all the squares in the accent | wrong password: type it once more (Caps Lock on is the usual reason); the first key clears them |
+| the desktop, at once | the right one |
 | a line of words under the box | the system says something on the way: a password about to expire, a desktop that would not start |
 
 A few seconds later the desktop appears. There are no keys on the screen: to switch off without
@@ -1702,13 +1702,12 @@ while it waits is in ch. 40.
 <!-- fig:lock | The lock screen in both themes: the desk's one colour and, in the middle, a box with one square for each key you have typed, the newest in the accent. -->
 
 The **lock screen** (gtklock, started by `kawa-lock`) is the desk's own colour and nothing else: no
-date, no time, no art. In the middle is one box built like a window. It comes down over the desktop
-like a hanging scroll, on a lacquer rod, in under a second.
+date, no time, no art. In the middle is one box built like a window. It covers the desktop at once.
 
 Each character you type puts one small square in the box, the same squares as the bar's workspaces; the
 newest is in the accent. Which key it was is never shown. A deleted character takes the last one away; with
-nothing typed, a thin accent bar blinks. A wrong password: the box shakes and its squares are gone — type it
-once more. The right one: the scene rolls up off the desktop, which was there all along. What the password
+nothing typed, a thin accent bar stands in the middle. A wrong password: all its squares turn to the accent and
+stay until your next key — type it once more. The right one: the desktop is back at once. What the password
 check says is one short line of words under the box. The login screen (§6.1) is the same scene.
 
 A wrong password is answered at once — within half a second. Fedora's own setting waits two

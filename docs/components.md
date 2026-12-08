@@ -193,7 +193,7 @@ is placed from the name's advance, not its ink: F20 on every heading.
 
 | part | measured | spec |
 |---|---|---|
-| text cursor | foot's block, one cell: 10 x 20, `accent` (dark `eb5324`, light `a84222`), the letter under it in `ground`; blinking (`blink=yes`), so its reference (`desktop/terminal-cursor`, 221,50 30 x 30) is shot 0.15 s after a key, lit | foot.ini `[cursor]`; design-system.md names it nowhere: cp6 writes it into §7 |
+| text cursor | foot's block, one cell: 10 x 20, `accent` (dark `eb5324`, light `a84222`), the letter under it in `ground`; steady (`blink=no`, S225.18); its reference `desktop/terminal-cursor`, 221,50 30 x 30 | foot.ini `[cursor]`; design-system.md names it nowhere: cp6 writes it into §7 |
 | scroll indicator | foot's scrollback indicator (`indicator-position=relative`, no text; checked in `man 5 foot.ini`, foot 1.28.0): a 6 x 26 bar in `text` (dark `e7cfa1`, light `122625`), 3 px of paper from the window's right hairline, at the scroll's place (`desktop/terminal-scrolled`: 200 lines, Shift+PageUp) | foot.ini `scrollback-indicator`; design-system.md has no word: cp6 writes it into §7 |
 
 Crops: `text-cursor-*.png`, `scroll-indicator-*.png` (the light one from the foot of `src/foot/foot.patch`'s fix, F13).

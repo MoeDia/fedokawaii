@@ -174,7 +174,7 @@ from there; shoot.sh calls `/usr/bin/dconf update` and the real `fc-cache` itsel
 - Time is real (Asia/Dubai): the clock and the prompt's time and its sun/moon follow the
   time of the run, and the week's menu starts on that day.
 - kawa-theme switches as it does in a session: every app at once, nothing animated.
-- The cursor in foot blinks; the shot is taken right after focus, when it is lit.
+- The cursor in foot is steady (`blink=no`): it shows in every shot while foot has the keyboard.
 - The portals are Ubuntu's (xdg-desktop-portal + -gtk + -wlr, D-Bus-activated after
   `dbus-update-activation-environment`, as autostart's `import-environment`): waybar reads
   the colour scheme from them ("Discovered appearance 'dark'"). The document portal cannot

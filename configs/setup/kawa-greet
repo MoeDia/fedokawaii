@@ -4,15 +4,13 @@ compositor: one full-screen window) on tty1, as its own user (greetd).
 
 It is the lock screen — the first lock of the day (design LOCK4, tools/build-lock4.py, the same pictures
 kawa-lockmod draws): the desk's one colour, the box in the middle, a square in it for every key typed, the
-newest in the accent, 16 px apart, the row centred, never more than 14 shown; empty, the caret blinks (0.6 s
-on, 0.6 s off). A wrong password: the box shakes with its squares (6, -5, 4, -3, 2, -1, 0 px, a step at the
-first refresh of each 40 ms: design-system §11), the squares gone with the last step. The right one: its last
+newest in the accent, 16 px apart, the row centred, never more than 14 shown; empty, the caret stands in the
+middle. A wrong password: the try's squares all in the accent, still, until the next key clears them (design-system
+§11, S225.18: nothing on the screen moves but a window). The right one: its last
 picture is kept in /run/kawa-login (setup.sh's folder) for dwl, which lays it over the desktop from its first
-frame and rolls it up off it on the lock's rod once the bar is drawn (KAWA_LOGIN_PICTURE, handed to the
-session); /usr/local/bin/start-dwl, the desktop, is started by greetd once this program is gone. No date, no
+frame and takes it off at once when the bar is drawn (KAWA_LOGIN_PICTURE, handed to the session); /usr/local/bin/start-dwl, the desktop, is started by greetd once this program is gone. No date, no
 time, no keys, no words but the system's own on the way (an expiring password, a session that will not start),
-each its own line under the box. The check runs beside the screen, so the caret and the shake never wait for
-greetd.
+each its own line under the box. The check runs beside the screen, so the screen never waits for greetd.
 
 The key that wakes the computer only wakes it: from logind's word that the machine is going to
 sleep (PrepareForSleep) until 2 s after it is awake again, every key and click is swallowed —
@@ -52,12 +50,10 @@ SHARE = "/usr/local/share/fedokawaii/greeter"
 SUN = "/usr/local/bin/kawa-sun"                # (the mood by the clock)
 GUARD = 2.0                                # seconds after a wake that keys and clicks only wake
 ENTER = (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter)
-WRONG = "wrong password"                    # (said by the scene: the box and its squares shake)
-SHAKE, SHAKE_STEP = (6, -5, 4, -3, 2, -1, 0), 0.040   # a wrong password: px on the screen right of its place, a step each (s), as kawa-lockmod's
+WRONG = "wrong password"                    # (said by the scene: the try's squares in the accent)
 SCENE_W, SCENE_H = 1920, 1080              # (kawa-lockmod's numbers, from here on)
 BOX_X, BOX_Y = 780, 520
 PITCH, SHOWN = 16, 14                       # the squares' pitch, the most of them
-BLINK_MS = 600
 WORDS_Y = 32                                # the line of words, under the box
 
 
@@ -122,7 +118,7 @@ class Greeter(Gtk.Window):
         except (OSError, KeyError, ValueError, cairo.Error) as e:   # (its plain line: the theme's ground)
             print(f"kawa-greet: no scene ({e})", file=sys.stderr)
             self.scene = None
-        self.caret_on, self.blink, self.wrong, self.tried = True, 0, 0, 0   # (wrong: the shake's start, µs of the frame clock)
+        self.wrong, self.tried = False, 0       # (the last try was wrong: its squares, in the accent, until the next key)
 
         # the password's line (gtklock.css hides it under .kawa: the scene draws what is typed)
         self.entry = Gtk.Entry(name="input-field", xalign=0.5, visibility=False,
@@ -142,7 +138,6 @@ class Greeter(Gtk.Window):
             self.entry.connect("changed", self.typed)
             self.entry.connect("notify::has-focus", lambda *_: self.redraw())
             self.entry.connect("notify::sensitive", lambda *_: self.redraw())
-            self.caret_restart()
         layers.add_overlay(self.entry)
         layers.add_overlay(self.error)
         layers.set_overlay_pass_through(self.error, True)
@@ -184,57 +179,26 @@ class Greeter(Gtk.Window):
             cr.paint()
             cr.restore()
 
-        step = self.shake_step()
-        bx, by = ox + (BOX_X + (SHAKE[step] if step >= 0 else 0)) * n, oy + BOX_Y * n
+        bx, by = ox + BOX_X * n, oy + BOX_Y * n
         put(s.ground, ox, oy)
         put(s.box, bx, by)
-        k = min(len(self.entry.get_text()) or (self.tried if 0 <= step < len(SHAKE) - 1 else 0), SHOWN)
+        k = min(self.tried if self.wrong else len(self.entry.get_text()), SHOWN)
         mx, my = bx + s.bw * n // 2, by + s.bh * n // 2
         half = s.mark.get_width() // 2
         for i in range(k):
-            put(s.newest if i == k - 1 else s.mark, mx + (PITCH * i - PITCH * k // 2 + PITCH // 2 - half) * n, my - half * n)
-        if not k and self.caret_on and not self.wrong and self.entry.has_focus():
+            put(s.newest if self.wrong or i == k - 1 else s.mark, mx + (PITCH * i - PITCH * k // 2 + PITCH // 2 - half) * n, my - half * n)
+        if not k and self.entry.has_focus():
             put(s.caret, mx - s.caret.get_width() * n // 2, my - s.caret.get_height() * n // 2)
         return False
 
-    def redraw(self):                           # the box, as far as it shakes
+    def redraw(self):                           # the box alone
         a, s = self.area, self.scene
         n, ox, oy = s.fit(a.get_allocated_width(), a.get_allocated_height())
-        a.queue_draw_area(ox + (BOX_X - 8) * n, oy + BOX_Y * n, (s.bw + 16) * n, s.bh * n)
+        a.queue_draw_area(ox + BOX_X * n, oy + BOX_Y * n, s.bw * n, s.bh * n)
 
-    def clock(self):                            # (µs: the refresh being drawn)
-        c = self.area.get_frame_clock()
-        return c.get_frame_time() if c else GLib.get_monotonic_time()
-
-    def shake_step(self):
-        """The shake's step at this refresh, 0 …, or -1: none"""
-        step = int((self.clock() - self.wrong) // (SHAKE_STEP * 1e6)) if self.wrong else -1
-        return max(step, 0) if self.wrong and step < len(SHAKE) else -1
-
-    def shake_tick(self, _area, _clock):
-        self.redraw()
-        if self.clock() - self.wrong < len(SHAKE) * SHAKE_STEP * 1e6:
-            return True
-        self.wrong = self.tried = 0
-        return False
-
-    def caret_tick(self):
-        self.caret_on = not self.caret_on
-        self.redraw()
-        return True
-
-    def caret_restart(self):                    # (solid while typing: the blink starts over)
-        self.caret_on = True
-        self.caret_stop()
-        self.blink = GLib.timeout_add(BLINK_MS, self.caret_tick)
-
-    def caret_stop(self):
-        if self.blink:
-            GLib.source_remove(self.blink)
-        self.blink = 0
-
-    def typed(self, _entry):
-        self.caret_restart()
+    def typed(self, entry):
+        if entry.get_text():
+            self.wrong = False                  # (a key after a wrong try: its squares cleared)
         self.redraw()
 
     def leave(self):
@@ -260,12 +224,8 @@ class Greeter(Gtk.Window):
         self.asleep = params.unpack()[0]
         if not self.asleep:
             self.woke = time.monotonic()
-        if self.scene:
-            if self.asleep:                    # (no timer of its own wakes it)
-                self.caret_stop()
-            else:                              # (a whole new picture)
-                self.caret_restart()
-                self.area.queue_draw()
+        if self.scene and not self.asleep:     # (a whole new picture)
+            self.area.queue_draw()
 
     def guarded(self):
         return self.asleep or time.monotonic() - self.woke < GUARD
@@ -316,8 +276,8 @@ class Greeter(Gtk.Window):
         self.entry.grab_focus()
         if WRONG in notes and self.scene:
             notes.remove(WRONG)
-            self.tried, self.wrong = tried, self.clock()
-            self.area.add_tick_callback(self.shake_tick)
+            self.tried, self.wrong = tried, True
+            self.redraw()
         self.say("\n".join(notes))           # (each its own line: kawa-lockmod's twin)
         return False
 
