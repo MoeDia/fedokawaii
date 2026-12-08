@@ -6,8 +6,7 @@ login, while downloads are unfinished) and it ends by itself, its state saved, 3
 window and nothing left to download: nothing runs and no memory is held while nothing is wanted.
 
 It speaks JSON lines on the socket. A client sends {"op": …, "n": 1, …} and gets {"re": 1, "ok": true, …}
-back; it is told {"ev": "rows", "rows": […], "gone": […]} with what changed, once a second, and about
-the torrent it watches {"ev": "detail", …}. Every torrent is in STATE as ID.resume, libtorrent's own
+back; it is told {"ev": "rows", "rows": […], "gone": […]} with what changed, once a second. Every torrent is in STATE as ID.resume, libtorrent's own
 resume data (the .torrent inside once known): nothing is fetched or hashed again at a start, and the
 other small things in state.json. A link of Prowlarr's holds its API key: kept in memory only, never
 written. Each finished torrent says so once (kawa-downloads notice), remembered in state.json: never
@@ -16,7 +15,6 @@ again at a start, and never for bytes that were already on the disk.
 import base64
 import fcntl
 import json
-import mimetypes
 import os
 import secrets
 import selectors
@@ -25,8 +23,6 @@ import socket
 import sys
 import threading
 import time
-import urllib.parse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import libtorrent as lt
 
@@ -41,10 +37,6 @@ STATUS_EVERY = 2.0                                         # the bar's list ($RU
 SAVE_EVERY = 300                                           # a power cut costs at most this much hashing
 FETCH_TRIES = 3                                            # a link of Prowlarr's: its site may be slow
 FETCH_WAIT = 60
-STREAM_HEAD = 8 << 20                                      # what must be there before the player opens
-STREAM_TAIL = 2 << 20                                      # (a file's index often lies at its end)
-STREAM_WINDOW = 32 << 20                                   # how far ahead of the player pieces are rushed
-STREAM_LINGER = 20                                         # seconds after the player leaves
 
 # answering from here on 4 Nov 2026 (a BEP 15 connect to each of 30 public trackers; the list torrra
 # added to every link had half of it dead). A magnet with no trackers of its own still has the DHT
@@ -54,9 +46,8 @@ TRACKERS = ["udp://open.stealth.si:80/announce", "udp://tracker.torrent.eu.org:4
             "udp://tracker.peerfect.org:6969/announce", "udp://ipv4announce.sktorrent.eu:6969/announce",
             "udp://tracker.opentrackr.org:1337/announce"]
 ROUTERS = "dht.libtorrent.org:25401,router.bittorrent.com:6881,router.utorrent.com:6881,dht.transmissionbt.com:6881"
-PAUSED, AUTO, SEQUENTIAL = lt.torrent_flags.paused, lt.torrent_flags.auto_managed, lt.torrent_flags.sequential_download
+PAUSED, AUTO = lt.torrent_flags.paused, lt.torrent_flags.auto_managed
 UPLOAD_ONLY = lt.torrent_flags.upload_mode        # (where libtorrent puts a torrent that met a full disk: no error on it, 20 minutes)
-PAD = lt.file_storage.flag_pad_file
 ST = lt.torrent_status
 SAVE_FLAGS = lt.torrent_handle.save_info_dict | lt.torrent_handle.flush_disk_cache
 # (status_flags_t's query_name and query_save_path: bits 6 and 7 of torrent_handle.hpp, not named by the binding)
@@ -88,194 +79,19 @@ def tid(h_or_status):
 class Pending:
     """A torrent known only by a link still to be asked (Prowlarr's, a site's .torrent): a row until
     the answer comes. Memory only: the link holds the key."""
-    __slots__ = ("id", "url", "name", "source", "err", "added", "tries", "stream")
+    __slots__ = ("id", "url", "name", "source", "err", "added", "tries")
 
     def __init__(self, url, name, source):
         self.id = "url-" + secrets.token_hex(6)
         self.url, self.name, self.source = url, name, source
-        self.err, self.added, self.tries, self.stream = "", int(time.time()), 0, None
-
-
-class Stream:
-    """A file played while it comes: its pieces rushed from where the player reads, in order after that."""
-
-    def __init__(self, h, index):
-        self.h, self.index = h, index
-        ti = h.torrent_file()
-        fs = ti.files()
-        self.token = secrets.token_urlsafe(16)
-        self.name = fs.file_name(index)
-        self.path = os.path.join(h.status(QUERY_FOLDER).save_path, fs.file_path(index))
-        self.size = fs.file_size(index)
-        self.start = fs.file_offset(index)
-        self.plen = ti.piece_length()
-        self.first = self.piece_at(0)
-        self.last = self.piece_at(max(0, self.size - 1))
-        self.readers = 0
-        self.left_at = time.monotonic()
-        self.ready = False
-        self.head = -1
-        self.gone = False
-        # what must be there before the player opens: its first pieces and its last
-        head = range(self.first, min(self.last, self.piece_at(min(STREAM_HEAD, self.size - 1))) + 1)
-        tail = range(max(self.first, self.piece_at(max(0, self.size - STREAM_TAIL))), self.last + 1)
-        self.need = sorted(set(head) | set(tail))
-        self.rush()
-
-    def rush(self):
-        h = self.h
-        h.unset_flags(AUTO)
-        h.resume()
-        h.set_flags(SEQUENTIAL)
-        h.file_priority(self.index, 7)
-        for k, p in enumerate(self.need):
-            h.set_piece_deadline(p, 400 + 150 * k)
-
-    def piece_at(self, offset):
-        return (self.start + offset) // self.plen
-
-    def piece_end(self, piece):
-        return (piece + 1) * self.plen - self.start
-
-    def buffered(self):
-        return sum(1 for p in self.need if self.h.have_piece(p)) / max(1, len(self.need))
-
-    def want(self, piece):
-        """The player reads PIECE now: the ones ahead of it rushed; a jump drops the old rush."""
-        if piece == self.head:
-            return
-        window = max(4, STREAM_WINDOW // self.plen)
-        near = self.head <= piece <= self.head + window // 2
-        # (reading on: only the pieces new to the window; small pieces mean thousands in it, at every step)
-        start = self.head + window + 1 if near and self.head >= 0 else piece
-        if not near:
-            self.h.clear_piece_deadlines()
-        self.head = piece
-        for p in range(start, min(self.last, piece + window) + 1):
-            if not self.h.have_piece(p):
-                self.h.set_piece_deadline(p, 300 + 120 * (p - piece))
-
-    def wait(self, piece, alive):
-        """True once PIECE is on the disk; False if the stream ended or the player left meanwhile."""
-        while not self.h.have_piece(piece):
-            if self.gone or not alive():
-                return False
-            time.sleep(0.05)
-        return not self.gone
-
-    def finish(self):
-        self.gone = True
-        h = self.h
-        if not h.is_valid():
-            return
-        h.clear_piece_deadlines()
-        h.unset_flags(SEQUENTIAL)
-        if h.file_priority(self.index) == 7:
-            h.file_priority(self.index, 4)
-        s = h.status(0)
-        if not s.flags & PAUSED:
-            h.set_flags(AUTO)
-
-
-class Player(BaseHTTPRequestHandler):
-    """The file, by byte ranges, over this computer's own loopback: reads wait for their pieces."""
-    protocol_version = "HTTP/1.1"
-    engine = None
-
-    def log_message(self, *a):
-        pass
-
-    def do_HEAD(self):
-        self.serve(False)
-
-    def do_GET(self):
-        self.serve(True)
-
-    def serve(self, body):
-        token = self.path.lstrip("/").partition("/")[0]
-        st = self.engine.stream_by_token(token)
-        if st is None:
-            self.send_error(404)
-            return
-        pos, end = 0, st.size - 1
-        rng = self.headers.get("Range", "")
-        ranged = rng.startswith("bytes=") and "," not in rng
-        if ranged:
-            a, _, b = rng[6:].partition("-")
-            try:
-                if a:
-                    pos, end = int(a), int(b) if b else st.size - 1
-                else:
-                    pos, end = max(0, st.size - int(b)), st.size - 1
-            except ValueError:
-                ranged = False
-        end = min(end, st.size - 1)
-        if pos > end or pos < 0:
-            self.send_response(416)
-            self.send_header("Connection", "close")
-            self.close_connection = True
-            self.send_header("Content-Range", f"bytes */{st.size}")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return
-        self.send_response(206 if ranged else 200)
-        # (said aloud: ffmpeg asks to close, and takes a server's silence for keeping the connection — its
-        # next seek, on a socket closed under it, ended the film with "End of file")
-        self.send_header("Connection", "close")
-        self.close_connection = True
-        self.send_header("Accept-Ranges", "bytes")
-        self.send_header("Content-Type", mimetypes.guess_type(st.name)[0] or "application/octet-stream")
-        self.send_header("Content-Length", str(end - pos + 1))
-        if ranged:
-            self.send_header("Content-Range", f"bytes {pos}-{end}/{st.size}")
-        self.end_headers()
-        if not body:
-            return
-        st.readers += 1
-        fd = -1
-        try:
-            alive = self.connection_alive
-            while pos <= end:
-                piece = st.piece_at(pos)
-                st.want(piece)
-                if not st.wait(piece, alive):
-                    return
-                if fd < 0:
-                    fd = os.open(st.path, os.O_RDONLY | os.O_CLOEXEC)
-                n = min(end + 1, st.piece_end(piece), pos + (1 << 18)) - pos
-                data = os.pread(fd, n, pos)
-                if not data:
-                    return
-                self.wfile.write(data)
-                pos += len(data)
-        except (OSError, RuntimeError):            # (the player left: mpv seeks by closing; the torrent removed under it)
-            self.close_connection = True
-        finally:
-            if fd >= 0:
-                os.close(fd)
-            st.readers -= 1
-            st.left_at = time.monotonic()
-
-    def connection_alive(self):
-        """Still there? A closed socket reads as ready with nothing in it."""
-        try:
-            self.connection.setblocking(False)
-            try:
-                return self.connection.recv(1, socket.MSG_PEEK) != b""
-            finally:
-                self.connection.setblocking(True)
-        except BlockingIOError:
-            return True
-        except OSError:
-            return False
+        self.err, self.added, self.tries = "", int(time.time()), 0
 
 
 class Client:
-    __slots__ = ("sock", "buf", "out", "watch", "sent_files", "cells", "trackers_at")
+    __slots__ = ("sock", "buf", "out")
 
     def __init__(self, sock):
         self.sock, self.buf, self.out = sock, b"", bytearray()
-        self.watch, self.sent_files, self.cells, self.trackers_at = None, None, 40, 0.0
 
 
 class Engine:
@@ -293,16 +109,13 @@ class Engine:
         self.handles = {}                          # id → torrent_handle
         self.rows = {}                             # id → what clients were last told
         self.pend = {}                             # id → Pending
-        self.streams = {}                          # id → Stream
         self.saving = 0
         self.said = 0
-        self.woken = {}                            # id → its files' choice: added anew once its resume data is written
         self.dirty = False
         self.stopping = False
         self.last_status = self.last_save = self.last_update = 0.0
         self.idle_since = time.monotonic()
         self.wanting_mark = None
-        self.http = None
         self.results = []                          # what the fetching threads have found
         self.results_lock = threading.Lock()
         self.meta = self.read_state()
@@ -326,7 +139,6 @@ class Engine:
         meta.setdefault("told", {})
         meta.setdefault("got", {})                 # id → all it had downloaded when last told
         meta.setdefault("source", {})
-        meta.setdefault("turtle", False)
         return meta
 
     def save_state(self):
@@ -361,13 +173,7 @@ class Engine:
                 pass
             except (OSError, RuntimeError, ValueError, TypeError, AttributeError) as e:
                 say(f"the DHT's nodes of last time could not be read: {e}")
-        self.apply_turtle(ses)
         return ses
-
-    def apply_turtle(self, ses=None):
-        on = self.meta["turtle"]
-        (ses or self.ses).apply_settings({"download_rate_limit": (1 << 20) if on else 0,
-                                          "upload_rate_limit": (200 << 10) if on else 0})
 
     def load_torrents(self):
         for name in sorted(os.listdir(STATE)):
@@ -573,7 +379,7 @@ class Engine:
         """A link's row became a torrent: a window with its cursor there follows."""
         self.tell({"ev": "moved", "from": old, "to": new})
 
-    def remove(self, i, files):
+    def remove(self, i):
         if i in self.pend:
             del self.pend[i]
             self.push_rows()
@@ -581,12 +387,8 @@ class Engine:
         h = self.handles.pop(i, None)
         if h is None:
             return
-        self.woken.pop(i, None)
-        st = self.streams.pop(i, None)
-        if st is not None:
-            st.gone = True
-        if h.is_valid():
-            self.ses.remove_torrent(h, lt.session.delete_files if files else lt.session.delete_partfile)
+        if h.is_valid():                           # (its files stay: only libtorrent's .parts file goes)
+            self.ses.remove_torrent(h, lt.session.delete_partfile)
         for tail in (".resume", ".resume.new"):
             try:
                 os.remove(os.path.join(STATE, i + tail))
@@ -660,27 +462,8 @@ class Engine:
             i = tid(a.handle)
             if i in self.handles:
                 write_file(os.path.join(STATE, i + ".resume"), lt.write_resume_data_buf(a.params))
-            if i in self.woken:                    # (below)
-                prios = self.woken.pop(i)
-                self.ses.remove_torrent(a.handle)
-                a.params.flags |= lt.torrent_flags.update_subscribe   # (a live torrent's flags leave out this default)
-                h = self.handles[i] = self.ses.add_torrent(a.params)
-                if prios:                          # (this alert may be of a save asked before the choice was made)
-                    h.prioritize_files(prios)
-                st = self.streams.get(i)
-                if st is not None:
-                    st.h = h
-                    st.rush()
-                self.save_resume(h)
         except (OSError, RuntimeError) as e:
             say(f"resume data could not be written: {e}")
-
-    def wake(self, h, i, prios=None):
-        """A finished torrent wanted again (more of its files chosen, one played): libtorrent 2.0.11 lets its seeds go when
-        it finishes and never again counts them as worth connecting to, not when asked, not at a tracker's word (measured:
-        none in 130 s). Added anew from its resume data, nothing is lost and it connects at once (0.1 s)."""
-        self.woken[i] = prios
-        self.save_resume(h)
 
     def on_file_error(self, a):
         i, what = tid(a.handle), common.plain(a.error.message())
@@ -699,7 +482,7 @@ class Engine:
         self.save_resume(h)
         if self.meta["told"].get(i):
             return
-        # this start's count; or, added anew moments ago (wake), the count kept over its starts (which lags a second behind)
+        # this start's count, or the count kept over its starts (which lags a second behind)
         came = s.total_payload_download > 0 or s.all_time_download > self.meta["got"].get(i, 0)
         self.meta["told"][i], self.meta["got"][i] = 1, s.all_time_download
         self.dirty = True
@@ -753,7 +536,7 @@ class Engine:
 
     def row(self, s):
         i = tid(s)
-        out = {"id": i, "name": common.safe(s.name) or i[:16], "word": self.word(s, i),
+        return {"id": i, "name": common.safe(s.name) or i[:16], "word": self.word(s, i),
                "done": s.total_wanted_done, "total": s.total_wanted,
                "down": s.download_payload_rate, "up": s.upload_payload_rate,
                "peers": s.num_peers, "seeds": s.num_seeds, "known": max(s.list_peers, s.num_incomplete + s.num_complete, 0),
@@ -761,10 +544,6 @@ class Engine:
                "folder": s.save_path, "source": self.meta["source"].get(i, ""),
                "err": self.trouble(s, i), "meta": s.has_metadata,
                "ratio": round(s.all_time_upload / s.all_time_download, 2) if s.all_time_download else 0}
-        st = self.streams.get(i)
-        if st is not None:
-            out["stream"] = {"file": st.index, "ready": st.ready, "buffered": round(st.buffered(), 3)}
-        return out
 
     def pending_row(self, p):
         return {"id": p.id, "name": p.name, "word": "failed" if p.err else "asking", "done": 0, "total": 0,
@@ -831,37 +610,6 @@ class Engine:
             c.sock.close()
             self.idle_since = time.monotonic()
 
-    # ── a torrent looked at ─────────────────────────────────────────────────────────────────
-    def send_files(self, c, h, i):
-        ti = h.torrent_file()
-        fs = ti.files()
-        files = []
-        for k in range(fs.num_files()):
-            if fs.file_flags(k) & PAD:
-                files.append(None)
-            else:
-                files.append([common.safe(fs.file_path(k)), fs.file_size(k)])
-        c.sent_files = i
-        self.send(c, (json.dumps({"ev": "files", "id": i, "files": files}, ensure_ascii=False,
-                                 separators=(",", ":")) + "\n").encode())
-
-    def send_detail(self, c):
-        i = c.watch
-        h = self.handles.get(i)
-        if h is None or not h.is_valid():
-            return
-        s = h.status(lt.torrent_handle.query_pieces)
-        d = {"ev": "detail", "id": i, "pieces": cells_of(s.pieces, c.cells)}
-        if time.monotonic() - c.trackers_at >= 5:  # (a nested list of every address of this computer: every 5 s is plenty)
-            c.trackers_at = time.monotonic()
-            d["trackers"] = trackers_of(h)
-        if s.has_metadata:
-            if c.sent_files != i:
-                self.send_files(c, h, i)
-            d["progress"] = h.file_progress(lt.torrent_handle.piece_granularity)
-            d["priorities"] = [int(p) for p in h.get_file_priorities()]
-        self.send(c, (json.dumps(d, separators=(",", ":")) + "\n").encode())
-
     # ── what a client asks ──────────────────────────────────────────────────────────────────
     def on_client(self, c, mask):
         if mask & selectors.EVENT_WRITE:
@@ -909,8 +657,8 @@ class Engine:
 
     def op_hello(self, c, q):
         self.update_now()
-        self.send(c, (json.dumps({"ev": "rows", "all": True, "rows": list(self.rows.values()), "gone": [],
-                                  "turtle": self.meta["turtle"]}, ensure_ascii=False, separators=(",", ":")) + "\n").encode())
+        self.send(c, (json.dumps({"ev": "rows", "all": True, "rows": list(self.rows.values()), "gone": []},
+                                 ensure_ascii=False, separators=(",", ":")) + "\n").encode())
 
     def op_add(self, c, q):
         kind, value = q["kind"], q["value"]
@@ -944,19 +692,6 @@ class Engine:
         self.idle_since = time.monotonic()
         self.update_now()
 
-    def op_pause_all(self, c, q):
-        """All paused, or, when all are, all going on."""
-        hs = [h for h in self.handles.values() if h.is_valid() and not h.status(0).is_finished]
-        down = [h for h in hs if not h.status(0).flags & PAUSED or h.status(0).flags & AUTO]
-        for h in down:
-            h.unset_flags(AUTO)
-            h.pause()
-        if not down:
-            for h in hs:
-                h.set_flags(AUTO)
-                h.resume()
-        self.update_now()
-
     def op_retry(self, c, q):
         p = self.pend.get(q["id"])
         if p is not None:
@@ -970,117 +705,12 @@ class Engine:
         self.update_now()
         return None
 
-    def op_recheck(self, c, q):
-        self.handle(q).force_recheck()
-        self.update_now()
-
     def op_remove(self, c, q):
-        self.remove(q["id"], bool(q.get("files")))
-
-    def op_magnet(self, c, q):
-        return {"magnet": lt.make_magnet_uri(self.handle(q))}
-
-    def op_watch(self, c, q):
-        c.watch, c.sent_files, c.trackers_at = q.get("id"), None, 0.0
-        c.cells = max(1, min(int(q.get("cells", 40)), 400))
-        if c.watch:
-            self.send_detail(c)
-
-    def op_files(self, c, q):
-        """Which files are wanted: choosing more of a finished torrent makes it a download again."""
-        h = self.handle(q)
-        i = q["id"]
-        prios = [int(p) for p in q["priorities"]]
-        st = self.streams.get(i)
-        if st is not None and prios[st.index] != 0:
-            prios[st.index] = 7
-        finished = h.status(0).is_finished
-        h.prioritize_files(prios)
-        if self.meta["told"].pop(i, None):
-            self.dirty = True
-            self.save_state()
-        if finished:
-            self.wake(h, i, prios)
-        else:
-            self.save_resume(h)
-        self.idle_since = time.monotonic()
-        self.update_now()
+        self.remove(q["id"])
 
     def op_attention(self, c, q):
         """Someone opened Torrents, or a link, with its window elsewhere: the window is told to ask for you."""
         self.tell({"ev": "attention"})
-
-    def op_turtle(self, c, q):
-        self.meta["turtle"] = bool(q["on"])
-        self.dirty = True
-        self.save_state()
-        self.apply_turtle()
-        self.tell({"ev": "turtle", "on": self.meta["turtle"]})
-
-    def op_stream(self, c, q):
-        """Play a file while it comes: its URL once its head and tail are here. One already whole is its path."""
-        h = self.handle(q)
-        i = q["id"]
-        if not h.status(0).has_metadata:
-            return {"err": "its files are not known yet"}
-        fs = h.torrent_file().files()
-        index = int(q["file"])
-        if not 0 <= index < fs.num_files() or fs.file_flags(index) & PAD:
-            return {"err": "no such file"}
-        if h.file_progress(lt.torrent_handle.piece_granularity)[index] >= fs.file_size(index):
-            return {"path": os.path.join(h.status(QUERY_FOLDER).save_path, fs.file_path(index))}
-        old = self.streams.pop(i, None)
-        if old is not None and old.index != index:
-            old.finish()
-        elif old is not None:
-            self.streams[i] = old
-            if old.ready:
-                return {"url": self.stream_url(old)}
-            return {"waiting": True}
-        finished = h.status(0).is_finished
-        st = self.streams[i] = Stream(h, index)
-        if finished:
-            self.wake(h, i)
-        self.start_http()
-        self.update_now()
-        self.check_streams()
-        return {"url": self.stream_url(st)} if st.ready else {"waiting": True}
-
-    def op_stream_stop(self, c, q):
-        st = self.streams.pop(q["id"], None)
-        if st is not None:
-            st.finish()
-        self.update_now()
-
-    def stream_by_token(self, token):
-        for st in list(self.streams.values()):
-            if secrets.compare_digest(st.token, token):
-                return st
-        return None
-
-    def stream_url(self, st):
-        return f"http://127.0.0.1:{self.http.server_address[1]}/{st.token}/{urllib.parse.quote(st.name)}"
-
-    def start_http(self):
-        if self.http is None:
-            handler = type("BoundPlayer", (Player,), {"engine": self})
-            self.http = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-            self.http.daemon_threads = True
-            threading.Thread(target=self.http.serve_forever, kwargs={"poll_interval": 1}, daemon=True).start()
-
-    def check_streams(self):
-        now = time.monotonic()
-        for i, st in list(self.streams.items()):
-            if not st.h.is_valid():
-                del self.streams[i]
-            elif not st.ready:
-                if all(st.h.have_piece(p) for p in st.need):
-                    st.ready = True
-                    st.left_at = now
-                    self.tell({"ev": "stream", "id": i, "url": self.stream_url(st), "name": st.name})
-            elif st.readers <= 0 and now - st.left_at > STREAM_LINGER:
-                del self.streams[i]
-                st.finish()
 
     # ── the loop ────────────────────────────────────────────────────────────────────────────
     def coming(self, r):
@@ -1089,8 +719,8 @@ class Engine:
         return r["word"] in ("downloading", "finding", "checking", "queued", "moving") and not self.meta["told"].get(r["id"])
 
     def wanting(self):
-        """Anything that needs this process alive: something to download, a player, a link being asked."""
-        return bool(self.streams or self.pend) or any(self.coming(r) for r in self.rows.values())
+        """Anything that needs this process alive: something to download, a link being asked."""
+        return bool(self.pend) or any(self.coming(r) for r in self.rows.values())
 
     def mark_unfinished(self):
         """A file that says downloads are unfinished: the next login's autostart looks at it."""
@@ -1129,11 +759,7 @@ class Engine:
         self.drain()                               # (the alert pipe's word can be missed by a hair: never left for long)
         if now - self.last_update >= TICK:
             self.update_now()
-        self.check_streams()
         self.mark_unfinished()
-        for c in list(self.clients):
-            if c.watch:
-                self.send_detail(c)
         if now - self.last_status >= STATUS_EVERY:
             self.last_status = now
             self.write_status()
@@ -1204,8 +830,6 @@ class Engine:
         """Everything saved: resume data for what changed, the DHT's nodes, the state. systemd gives 10 s."""
         for c in list(self.clients):
             self.drop(c)
-        for st in self.streams.values():
-            st.finish()
         self.ses.pause()
         for h in self.handles.values():
             if h.is_valid() and h.need_save_resume_data():
@@ -1225,38 +849,6 @@ class Engine:
             os.remove(self.status_path)
         except OSError:
             pass
-
-
-def cells_of(pieces, n):
-    """The pieces drawn in N cells: for each, how much of it is here, 0 … 8."""
-    total = len(pieces)
-    if not total:
-        return []
-    if total <= n:
-        return [8 if pieces[int(k * total / n)] else 0 for k in range(n)]
-    out = []
-    for k in range(n):
-        a, b = k * total // n, (k + 1) * total // n
-        have = sum(pieces[a:b])
-        out.append((have * 8 + (b - a) // 2) // max(1, b - a) if have not in (0, b - a) else (8 if have else 0))
-    return out
-
-
-def trackers_of(h):
-    """Each tracker: its address, and whether it answers, for the details. (An answer on one of the computer's
-    addresses is an answer: loopback and link-local ones never reach a tracker, and always fail.)"""
-    out = []
-    for t in h.trackers():
-        ends = t.get("endpoints") or ()
-        state = ""
-        if t.get("verified") or any(e.get("start_sent") for e in ends):
-            state = "answers"
-        elif any(e.get("updating") for e in ends):
-            state = "asking"
-        elif any(e.get("fails") for e in ends):
-            state = "failed"
-        out.append([common.safe(t.get("url", "")), state])
-    return out
 
 
 def main():

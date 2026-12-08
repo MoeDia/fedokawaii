@@ -1,21 +1,14 @@
 #!/usr/bin/python3
-"""kawa-torrents — torrents: found through Prowlarr, added from anywhere, played while they come.
+"""kawa-torrents — torrents: found through Prowlarr, added from anywhere, downloaded to ~/downloads.
 
-  kawa-torrents                the window (the launcher's Torrents); where it is open, the torrent
-                               given is added to it. A magnet link or a .torrent file opened anywhere
-                               (the browser, yazi) comes here:
-  kawa-torrents --open [LINK]  from the launcher and xdg-open: LINK added where you are, one notice
-                               saying so, no window opened for it (an open one asks for you); no LINK:
-                               the window
+  kawa-torrents [LINK]         the window (the launcher's Torrents): search, the downloads; LINK added in it
+  kawa-torrents --open [LINK]  a magnet link clicked anywhere (xdg-open): added, one notice, no window
   kawa-torrents add LINK…      added, no window; each said on a line
-  kawa-torrents magnet [FILE]  a .torrent file's magnet link, on the terminal and the clipboard
-  kawa-torrents tend           Prowlarr's sites that fail for good rested, those back switched on
-  kawa-torrents --check        the program, its files and libtorrent looked at: exit 1 says what is wrong
-  kawa-torrents engine         the engine itself (kawa-torrents.service starts it)
-  kawa-torrents inherit        an older program's list (torrra's) taken over (setup.sh, once)
+  kawa-torrents magnet FILE    a .torrent file's magnet link, on the terminal and the clipboard (yazi's)
+  kawa-torrents --check        the program and libtorrent looked at: exit 1 says what is wrong
+  (kawa-prowlarr's tend, setup's inherit and the unit's engine are the desktop's own)
 
-LINK: a magnet link, a bare info hash, an http link or the path of a .torrent. Its programs live in
-~/.local/lib/fedokawaii/kawa-torrents, its state in ~/.local/state/fedokawaii/torrents.
+LINK: a magnet link, a bare info hash, a link to a .torrent or its path.
 Exit: 0 · 1 it could not be done (said) · 2 wrong use.
 """
 import os

@@ -4,7 +4,6 @@ throw-away home the harness made. Exit 0: it held. Anything else: the assertion 
 import atexit
 import json
 import os
-import re
 import shutil
 import signal
 import socket
@@ -13,9 +12,7 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -104,9 +101,6 @@ def magnet_to_done():
     time.sleep(0.3)
     eq(len(notices()), 1, "one notice")
     eq(notices()[0][:3], ["finished", "Big Buck Bunny", str(t.total)], "its words")
-    # the bar's list: while it downloaded; gone with it
-    mg = c.ask({"op": "magnet", "id": t.hash})["magnet"]
-    assert t.hash in mg and mg.startswith("magnet:?xt=urn:btih:"), mg
     c.close()
     eq(e.stop(), 0, "the engine ends clean")
     s.close()
@@ -148,7 +142,7 @@ def file_and_links():
         c.s.sendall(junk)
     c.wait(lambda: 78 in c.answers, 5, "an answer after the nonsense")
     assert c.answers[78].get("err"), "no such torrent is said"
-    eq(c.ask({"op": "magnet", "id": t.hash}).get("err"), None, "still answering")
+    eq(c.ask({"op": "attention"}).get("err"), None, "still answering")
     c.close()
     eq(e.stop(), 0, "ended clean")
     s.close()
@@ -184,10 +178,10 @@ def files_gone():
 
 
 def keep_and_remove():
-    """Pause holds across a restart; a removal leaves no file of ours; delete takes the files; a .parts file never stays."""
+    """Pause holds across a restart, resume goes on; a removal leaves its files and no file of ours; a .parts file never stays."""
     s = swarm_()
     t1 = s.torrent("to.keep", {"a.bin": 1 << 20})
-    t2 = s.torrent("to.delete", {"b.bin": 1 << 20})
+    t2 = s.torrent("to.keep.too", {"b.bin": 1 << 20})
     t3 = s.torrent("to.pause", {"c.bin": 1 << 20})
     e = spawn_engine()
     c = e.client()
@@ -207,192 +201,19 @@ def keep_and_remove():
     c.wait(lambda: t1.hash not in c.rows, 5, "off the list")
     assert os.path.isfile(downloaded("to.keep/a.bin")), "its files stay"
     assert not os.path.exists(os.path.join(STATE, t1.hash + ".resume")), "its resume data goes"
-    c.ask({"op": "remove", "id": t2.hash, "files": True})
+    c.ask({"op": "remove", "id": t2.hash, "files": True})     # (an old window's word: the files stay all the same)
     c.wait(lambda: t2.hash not in c.rows, 5, "off the list")
-    end = time.monotonic() + 5
-    while os.path.exists(downloaded("to.delete")) and time.monotonic() < end:
-        time.sleep(0.05)
-    assert not os.path.exists(downloaded("to.delete")), "its files go"
+    time.sleep(0.3)
+    assert os.path.isfile(downloaded("to.keep.too/b.bin")), "its files stay"
+    c.ask({"op": "resume", "id": t3.hash})
+    c.wait(lambda: c.rows.get(t3.hash, {}).get("word") not in (None, "paused"), 5, "resumed")
     c.ask({"op": "remove", "id": t3.hash})
     c.wait(lambda: t3.hash not in c.rows, 5, "off the list")
     time.sleep(0.3)
-    strays = [n for n in os.listdir(os.path.join(HOME, "downloads")) if n not in ("to.keep",)]
+    strays = [n for n in os.listdir(os.path.join(HOME, "downloads")) if n not in ("to.keep", "to.keep.too")]
     eq(strays, [], "nothing else left in ~/downloads")
     meta = json.load(open(os.path.join(STATE, "state.json")))
     eq(meta["told"].get(t2.hash), None, "nothing kept of it")
-    c.close()
-    e.stop()
-    s.close()
-
-
-def choose_files():
-    """Only what is kept comes; a finished choice is one notice; choosing more makes it a download again, and a second notice."""
-    s = swarm_()
-    t = s.torrent("season", {"ep1.mkv": 1 << 20, "ep2.mkv": 1 << 20, "ep3.mkv": 1 << 20}, piece=1 << 16)
-    e = spawn_engine()
-    c = e.client()
-    s.ses.pause()                                  # (no one sends until the choice is made)
-    c.ask({"op": "add", **common_.asking("file", t.path)})
-    c.ask({"op": "watch", "id": t.hash, "cells": 20})
-    f = c.event("files", 10)
-    names = [x[0] for x in f["files"] if x]
-    assert sorted(os.path.basename(n) for n in names) == ["ep1.mkv", "ep2.mkv", "ep3.mkv"], names
-    keep = [4 if n.endswith("ep2.mkv") else 0 for n in [x[0] if x else "" for x in f["files"]]]
-    c.ask({"op": "files", "id": t.hash, "priorities": keep})
-    s.ses.resume()
-    r = c.wait(lambda: c.rows.get(t.hash, {}).get("word") == "done" and c.rows[t.hash], 40, "the choice done")
-    assert r["total"] <= 1 << 20 + 1 and r["total"] == r["done"], r
-    assert os.path.isfile(downloaded("season/ep2.mkv")), "the one kept"
-    assert not os.path.getsize(downloaded("season/ep1.mkv")) if os.path.exists(downloaded("season/ep1.mkv")) else True, "a skipped one has no bytes"
-    time.sleep(0.2)
-    eq(len(notices()), 1, "one notice")
-    c.ask({"op": "files", "id": t.hash, "priorities": [4, 4, 4]})
-    r = c.wait(lambda: c.rows[t.hash]["done"] == t.total and c.rows[t.hash]["word"] == "done", 30, "all of it")
-    same_tree(os.path.join(t.where, t.name), downloaded(t.name))
-    time.sleep(0.2)
-    eq(len(notices()), 2, "more chosen: another notice when that comes")
-    c.close()
-    e.stop()
-    s.close()
-
-
-def stream():
-    """A file read over HTTP while it comes: every byte right, from anywhere, the player's leaving undoing the rush."""
-    s = swarm_()
-    s.ses.set_local_upload_rate_limit(4 << 20)
-    t = s.torrent("a.film", {"poster.jpg": 70000, "film.mkv": 20 << 20}, piece=1 << 18)
-    e = spawn_engine()
-    c = e.client()
-    c.ask({"op": "add", "kind": "magnet", "value": t.magnet})
-    c.wait(lambda: c.rows.get(t.hash, {}).get("meta"), 30, "its files known")
-    c.ask({"op": "watch", "id": t.hash, "cells": 10})
-    f = c.event("files", 5)
-    index = next(k for k, x in enumerate(f["files"]) if x and x[0].endswith("film.mkv"))
-    a = c.ask({"op": "stream", "id": t.hash, "file": index})
-    url = a.get("url")
-    if a.get("waiting"):
-        c.wait(lambda: "stream" in c.rows[t.hash], 5, "the row says it")
-        url = c.event("stream", 60, id=t.hash)["url"]
-    assert url.startswith("http://127.0.0.1:") and url.endswith("/film.mkv"), url
-    with open(os.path.join(t.where, t.name, "film.mkv"), "rb") as fh:
-        want = fh.read()
-    h = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30)
-    eq(h.headers["Content-Length"], str(len(want)), "its size")
-    eq(h.headers["Connection"], "close", "said aloud: ffmpeg's next seek depends on it")
-    # the tail first (a film's index), a piece in the middle while it may not be here yet, then all of it
-    for rng, ok in (("bytes=-1000", want[-1000:]), (f"bytes={10 << 20}-{(10 << 20) + 4095}", want[10 << 20:(10 << 20) + 4096]), (f"bytes={len(want) - 5}-", want[-5:])):
-        r = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": rng}), timeout=60)
-        eq(r.status, 206, rng)
-        got = r.read()
-        assert got == ok, f"{rng}: {len(got)} bytes, not what the file holds"
-    got = urllib.request.urlopen(url, timeout=120).read()
-    assert got == want, f"the whole file through the player's URL differs ({len(got)} bytes of {len(want)})"
-    for bad in (url.rsplit("/", 2)[0] + "/not-its-token/film.mkv",):
-        try:
-            urllib.request.urlopen(bad, timeout=5)
-            raise AssertionError("a wrong token was answered")
-        except urllib.error.HTTPError as x:
-            eq(x.code, 404, "a wrong token")
-    try:
-        urllib.request.urlopen(urllib.request.Request(url, headers={"Range": f"bytes={len(want) + 10}-"}), timeout=5)
-        raise AssertionError("a range past the end was answered")
-    except urllib.error.HTTPError as x:
-        eq(x.code, 416, "past the end")
-    # a player that leaves with reads waiting: its thread must not linger holding the stream
-    c.wait(lambda: c.rows[t.hash]["word"] == "done", 60, "all here")
-    d = c.ask({"op": "stream", "id": t.hash, "file": index})
-    assert os.path.basename(d.get("path", "")) == "film.mkv", f"a whole file is its path: {d}"
-    c.ask({"op": "stream_stop", "id": t.hash})
-    c.wait(lambda: "stream" not in c.rows[t.hash], 5, "the stream's over")
-    c.events.clear()
-    d = c.event("detail", 5)
-    assert 7 not in d["priorities"], f"the rush undone: {d['priorities']}"
-    c.close()
-    e.stop()
-    s.close()
-
-
-def play_key():
-    """v on the list: with one video, the player handed it; with its files not asked for yet (a narrow window), it goes on by itself."""
-    mock()
-    w = window(30, 60)
-    w.has("finished")
-    w.keys("j", "j")
-    w.keys("v")
-    w.settle(0.3)
-    # (the mock's film has three videos: the choice is the files' page)
-    assert w.screen.find("pieces"), "many videos: its files\n" + w.screen.dump()
-    w.keys("\x1b")
-    eq(w.close(), 0, "ends clean")
-
-
-def stream_from_search():
-    """v on a result with its files not known: added, and played the moment they are, with nothing more pressed (a real engine,
-    a real swarm; the player a stand-in that heard the URL)."""
-    s = swarm_()
-    s.ses.set_local_upload_rate_limit(4 << 20)
-    t = s.torrent("one.film", {"film.mkv": 12 << 20})
-    e = spawn_engine()
-    w = window(30, 116)
-    w.settle(0.5)
-    m = t.magnet.replace("&", "&amp;")
-    w.paste(f'<a href="{m}">the film</a>')
-    c = e.client()
-    c.wait(lambda: t.hash in c.rows, 10, "added from a page's source")
-    w.keys("v")
-    end = time.monotonic() + 40
-    while not calls("kawa-play") and time.monotonic() < end:
-        w.pump(0.1)
-        c.pump(0.05)
-    assert calls("kawa-play"), f"the player was not called: {w.screen.dump()}"
-    url = calls("kawa-play")[-1].split()[-1]
-    assert url.startswith("http://127.0.0.1:") and url.endswith("/film.mkv"), url
-    with open(os.path.join(t.where, t.name, "film.mkv"), "rb") as f:
-        want = f.read(1000)
-    got = urllib.request.urlopen(urllib.request.Request(url, headers={"Range": "bytes=0-999"}), timeout=30).read()
-    assert got == want, "the first bytes through the player's URL"
-    eq(w.close(), 0, "ends clean")
-    c.close()
-    e.stop()
-    s.close()
-
-
-def real_player():
-    """mpv itself, no window, on a film not yet here: plays from its start, and jumps past what has come."""
-    for prog in ("mpv", "ffmpeg"):
-        assert shutil.which(prog), f"{prog} is in the manifest"
-    s = swarm_()
-    s.ses.set_local_upload_rate_limit(3 << 20)
-    where = os.path.join(TMP, "swarm/seed-film/film")
-    os.makedirs(where)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=15:duration=40",
-                    "-c:v", "libx264", "-preset", "ultrafast", "-b:v", "5000k", "-minrate", "5000k", "-maxrate", "5000k", "-bufsize", "400k", os.path.join(where, "film.mkv")], check=True)
-    import libtorrent as lt
-    fs = lt.file_storage()
-    lt.add_files(fs, where)
-    ct = lt.create_torrent(fs, 1 << 17, flags=lt.create_torrent.v1_only)
-    ct.add_tracker(s.announce)
-    lt.set_piece_hashes(ct, os.path.dirname(where))
-    data = lt.bencode(ct.generate())
-    from torrents_swarm import Torrent
-    t = Torrent()
-    t.ti, t.where, t.name, t.hash = lt.torrent_info(lt.bdecode(data)), os.path.dirname(where), "film", ""
-    t.hash = str(t.ti.info_hashes().v1)
-    s.seed(t)
-    e = spawn_engine()
-    c = e.client()
-    c.ask({"op": "add", "kind": "magnet", "value": t.magnet})
-    c.wait(lambda: c.rows.get(t.hash, {}).get("meta"), 30, "its files known")
-    a = c.ask({"op": "stream", "id": t.hash, "file": 0})
-    url = a.get("url") or c.event("stream", 60, id=t.hash)["url"]
-    done_when_opened = c.rows[t.hash]["done"] / c.rows[t.hash]["total"]
-    assert done_when_opened < 1, "the film was already whole: nothing proved"
-    log = os.path.join(TMP, "mpv.log")
-    p = subprocess.Popen(["mpv", "--no-config", "--vo=null", "--ao=null", "--no-terminal", f"--log-file={log}", "--start=30", "--length=2", url])
-    end = time.monotonic() + 90
-    while p.poll() is None and time.monotonic() < end:
-        c.pump(0.2)
-    eq(p.returncode, 0, f"mpv jumped ahead and played: {open(log, errors='replace').read()[-600:]}")
     c.close()
     e.stop()
     s.close()
@@ -608,11 +429,10 @@ def inherit():
     c.wait(lambda: t1.hash in c.rows and t2.hash in c.rows, 10, "both in the list")
     eq(c.wait(lambda: c.rows[t2.hash]["word"] == "paused" and "paused", 10), "paused", "its pause")
     eq(c.rows[t1.hash]["source"], "Knaben", "where it was found")
-    c.ask({"op": "watch", "id": t1.hash, "cells": 4})
-    d = c.wait(lambda: next((m for m in c.events if m.get("ev") == "detail" and m.get("priorities")), None), 30, "its files known")
-    keep = sum(1 for p in d["priorities"] if p)
-    eq(keep, 1, "its chosen files")
-    c.wait(lambda: c.rows[t1.hash]["word"] == "done", 30, "done")
+    r = c.wait(lambda: c.rows[t1.hash]["word"] == "done" and c.rows[t1.hash], 30, "done")
+    eq(r["total"], 1 << 16, "its chosen files: one of two")
+    got = sorted((os.path.relpath(os.path.join(d, n), downloaded("")), os.path.getsize(os.path.join(d, n))) for d, _, ns in os.walk(downloaded("")) for n in ns)
+    eq(len([n for n, size in got if n.startswith("was.finished/") and size]), 1, f"the one kept has its bytes, the one skipped none: {got}")
     time.sleep(0.3)
     eq(notices(), [], "told once by torrra: never again")
     assert not os.path.exists(os.path.join(STATE, "inherited.json")), "consumed"
@@ -723,18 +543,14 @@ def words():
     eq(cm.size(4_400_000_000_000), "4.4 TB", "TB")
     eq(cm.speed(0), "", "no speed: nothing")
     eq(cm.speed(1_200_000), "1.2 MB/s", "a speed")
-    eq(cm.duration(45), "45 s", "seconds")
-    eq(cm.duration(3 * 3600 + 600), "3 h 10 min", "hours (the SI's symbols, §16)")
-    eq(cm.duration(86400), "1 d", "a day, as the column writes it (O20)")
-    eq([cm.eta(v) for v in (750, 86399)], ["12 min", "1 d"], "the column: min, never m; 23 h 59 is a day, never 24.0 h")
-    assert cm.natural("ep 2") < cm.natural("ep 10"), "episode 2 before 10"
-    assert cm.playable("a/b.MKV") and not cm.playable("a/b.nfo"), "what can be played"
+    eq(cm.link_name("magnet", m), "A Name", "a link's name in a notice: a magnet's dn")
+    eq(cm.link_name("url", "http://h/x/Big.Buck.Bunny.torrent?apikey=k"), "Big Buck Bunny", "a link's file")
+    eq(cm.link_name("file", "/tmp/Sintel.2010.torrent"), "Sintel 2010", "a .torrent's path")
 
 
 # ── the window ──────────────────────────────────────────────────────────────────────────────
 def mock(args=(), slow=0.5):
     """The mock engine and Prowlarr up (torrents_mock.py); the stand-ins' log is CALLS."""
-    os.environ["KAWA_PROWLARR_URL"] = "http://127.0.0.1:19797" if "PROWLARR_PORT" not in os.environ else f"http://127.0.0.1:{os.environ['PROWLARR_PORT']}"
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
@@ -750,15 +566,16 @@ def mock(args=(), slow=0.5):
     return p
 
 
-def asked():
+def asked(op=None):
     try:
         with open(os.path.join(TMP, "mock.log"), encoding="utf-8") as f:
-            return [json.loads(line) for line in f]
+            got = [json.loads(line) for line in f]
     except FileNotFoundError:
         return []
+    return [q for q in got if op is None or q["op"] == op]
 
 
-def window(rows=30, cols=116, args=()):
+def window(rows=24, cols=100, args=()):
     from torrents_screen import Window
     w = Window([sys.executable, os.path.join(REPO, "bin/kawa-torrents"), *args], rows=rows, cols=cols)
     atexit.register(lambda: w.dead or _kill(w.pid))
@@ -772,120 +589,16 @@ def _kill(pid):
         pass
 
 
-def row_of(w, word):
-    at = w.screen.find(word)
-    assert at, f"no {word!r} on the screen:\n{w.screen.dump()}"
-    return at[0]
+def secret():
+    d = os.path.join(HOME, ".config/fedokawaii")
+    with open(os.path.join(d, "secrets.sh"), "w") as f:
+        f.write("PROWLARR_API_KEY=" + "0" * 32 + "\n")
+    os.chmod(os.path.join(d, "secrets.sh"), 0o600)
 
 
-def check_screen(s, cols):
-    """What holds on every screen, at every size: nothing past the edge, nothing cut with an ellipsis, a cursor's fill whole."""
-    assert not getattr(s, "overflow", False), f"a row ran past the edge at {cols} columns:\n{s.dump()}"
-    for y in range(s.rows):
-        assert "…" not in s.line(y), f"an ellipsis on row {y}:\n{s.dump()}"
-        fill = [x for x in range(s.cols) if s.cells[y][x][2] == 24]
-        if fill and cols >= 12:
-            assert fill[0] == 0 or s.cells[y][fill[0] - 1][0] in ("│", " "), f"row {y}: its fill starts at {fill[0]}"
-            assert fill == list(range(fill[0], fill[-1] + 1)), f"row {y}: its fill has a hole\n{s.dump()}"
-
-
-def state_words():
-    """On a narrow tile, what a torrent is doing is said whole, its name gives way."""
-    mock()
-    w = window(30, 44)
-    w.has("finished")
-    for word in ("asking the site", "looking for it", "no one sending", "the disk is full"):
-        assert w.screen.find(word), f"{word!r} not whole at 44 columns:\n{w.screen.dump()}"
-    check_screen(w.screen, 44)
-
-
-def every_size():
-    """From a sliver to a wall of a screen, both tabs, with all the states on the list: no crash, nothing past the edge."""
-    mock()
-    w = window(30, 116)
-    w.has("downloads")
-    sizes = [(2, 2), (3, 8), (6, 20), (10, 30), (12, 40), (20, 44), (24, 62), (30, 60), (24, 84), (30, 104), (40, 116), (50, 131), (50, 132), (50, 238), (54, 300), (70, 400), (8, 100), (3, 300)]
-    for rows, cols in sizes:
-        w.resize(rows, cols)
-        w.settle(0.15)
-        assert not w.dead, f"it ended at {rows}x{cols}: {w.tail[-1500:].decode('utf-8', 'replace')}"
-        check_screen(w.screen, cols)
-    for rows, cols in sizes:
-        w.keys("\t") if not w.screen.find("find") else None
-        w.resize(rows, cols)
-        w.settle(0.1)
-        assert not w.dead, f"it ended at {rows}x{cols} on find: {w.tail[-1500:].decode('utf-8', 'replace')}"
-        check_screen(w.screen, cols)
-    eq(w.close(), 0, "ends clean")
-
-
-def one_accent(s, where):
-    """One accent, for one thing (v9 rule 3): the seal's red and its text ink (16, 20) only on the cursor's tint (24), the
-    gold of a meter (34, 35) nowhere: icons, headings, meters, the speed's trace and the pieces in the theme's inks."""
-    loud = sorted((y, x, s.cells[y][x][0]) for y in range(s.rows) for x in range(s.cols)
-                  if s.cells[y][x][1] in (16, 20, 34, 35) and s.cells[y][x][2] != 24 and (s.cells[y][x][0] or " ") != " ")
-    eq(loud, [], f"{where}: the accent only under the cursor, gold nowhere")
-
-
-def layout():
-    """To the column: tabs, a heading, a row's icon at 2 and its name at 5, values ending at the last content column, the cursor's fill."""
-    mock()
-    w = window(40, 116)
-    w.has("finished")
-    s = w.screen
-    eq(s.line(0)[1], w_icon("DOWNLOAD"), "the tab's icon at the content's first column")
-    eq(s.line(0)[4:13], "downloads", "its name three columns on")
-    eq(s.line(1).strip(), "", "no line under it: the name says which tab (S203.2, O5), a row of paper")
-    one_accent(s, "the list")
-    y = row_of(w, "downloading")
-    eq(y, 2, "the list's first line under that row, level with the pane's first (§7 Tabs, B4 G2-11)")
-    eq(s.line(y)[1], w_icon("DOWNLOAD"), "a heading at the content's first column")
-    assert s.line(y)[4:15] == "downloading" and s.line(y)[16] == "─", s.line(y)
-    assert s.line(y).rstrip().endswith("to come") and len(s.line(y).rstrip()) == 115, f"its rule, then how much, to the last column: {s.line(y)!r}"
-    eq(s.line(y)[115], " ", "and no further")
-    y2 = row_of(w, "finished")
-    assert s.line(y2).rstrip().endswith("2.8 GB"), s.line(y2)
-    eq(s.line(y + 1).strip(), "", "a blank under a heading")
-    y = row_of(w, "paused")
-    assert s.line(y - 1).strip() == "" and s.line(y - 2).strip() == "", "two blank lines over a heading"
-    # the row under the cursor (§7, RIGHT): from the cursor's column to one past the content, tinted; that column its edge
-    eq(s.cells[row_of(w, "paused")][0][2], None, "no fill on a heading")
-    first = next(yy for yy in range(s.rows) if s.cells[yy][0][2] == 24)
-    eq([s.cells[first][x][2] for x in (0, 57, 115)], [24, 24, 24], "the whole row, to the window's edge")
-    eq(s.cells[first][0][:2], ("\U000fe0e4", 16), "its edge: Sumi Icons Term's band-edge, 2 px and the line's 20 rows, the seal's red (foot's ▎ is a quarter of the cell: 3 px of today's 10, B4 G2-03)")
-    eq(s.cells[first][5][1], 25, "its words the strongest ink")
-    eq({s.cells[first][x][1] for x in range(100, 115) if (s.cells[first][x][0] or " ") != " "}, {None}, "a value in the text's ink, not muted: words on what is selected are ≥ 7 : 1")
-    # every number column to one edge, so the digits stack: a meter, a speed, a time, a size, words where numbers would be
-    def text(name):
-        return "".join(c[0] or " " for c in s.cells[row_of(w, name)])
-    motion = [text(n) for n in ("Night of the Living", "debian-13.1.0", "全十五編")]
-    eq({t.index("/s") for t in motion} | {text("Big Buck Bunny").index("/s")}, {motion[0].index("/s")}, "the speeds' edge, a finished row's sending too")
-    edge = motion[0].rindex(" min") + 4
-    eq({t.rindex(" min") + 4 for t in motion}, {edge}, "the times' edge (the SI's min, §16)")
-    for name, word in (("Sintel", "looking for it"), ("Tears of Steel", "asking the site"), ("[SubsPlease]", "no one sending"), ("ubuntu-26.04", "checking"),
-                       ("archlinux", "queued"), ("The General", "the disk is full"), ("Metropolis", "could not reach it")):
-        eq(text(name).index(word) + len(word), edge, f"{word}: words in the times' place")
-    def first_segment(t):
-        return min(t.index(c) for c in meter_letters() if c in t)
-    eq({first_segment(text(n)) for n in ("Night of the Living", "[SubsPlease]", "ubuntu-26.04", "archlinux", "Nosferatu")}, {first_segment(motion[0])}, "the meters' column")
-    y = row_of(w, "debian-13.1.0")
-    eq(s.line(y)[5:18], "debian-13.1.0", "a name at column 5 of the screen")
-    assert s.line(y)[2] != " " and s.line(y)[3] == " " and s.line(y)[4] == " ", s.line(y)[:8]
-    assert s.line(y).rstrip()[-2:] == "GB" and len(s.line(y).rstrip()) == 115, f"values end at the last content column: {s.line(y)!r}"
-    # the same column for the sizes down the list
-    ys = [row_of(w, n) for n in ("debian-13.1.0", "Nosferatu", "Big Buck Bunny", "fedora-45")]
-    ends = {len(s.line(yy).rstrip()) for yy in ys}
-    eq(ends, {115}, "a column of sizes")
-    # a kanji name: two columns a letter, the row still ends where the others do
-    y = row_of(w, "全十五編")
-    eq(sum(1 for x in range(s.cols) if s.cells[y][x][0] == ""), 22 if False else sum(1 for c in "北斎漫画 全十五編 — 東京国立博物館 高精細スキャン" if unicodedata_wide(c)), "wide letters take two")
-    assert len(s.line(y).rstrip()) + sum(1 for x in range(s.cols) if s.cells[y][x][0] == "") == 115, "ends in the column of sizes"
-    # the meter: ten cells, part-way in a dissolve's step
-    y = row_of(w, "debian-13.1.0")
-    meter = [c for c in s.line(y) if c in meter_letters()]
-    eq(len(meter), 10, f"ten segments: {s.line(y)!r}")
-    assert meter[:4] == [w_icon("READ")] * 4 and meter[4] != w_icon("READ") and meter[4] != w_icon("READ_OFF") and meter[5:] == [w_icon("READ_OFF")] * 5, meter
-    eq(w.close(), 0, "ends clean")
+def clip(text):
+    with open(os.path.join(TMP, "clip"), "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 def icons_():
@@ -902,251 +615,184 @@ def meter_letters():
     return {ic[k] for k in ic if k == "READ" or k == "READ_OFF" or (k.startswith("READ_") and k[5:].isdigit())}
 
 
-def unicodedata_wide(c):
-    import unicodedata
-    return unicodedata.east_asian_width(c) in ("W", "F")
+def cellstr(s, y):
+    """Row Y as one letter a column (a wide letter's second cell a NUL), so an index is a column."""
+    return "".join(c[0] or "\0" for c in s.cells[y])
 
 
-def keys_():
-    """Every key does what its line says, on the mock engine: nothing is typed anywhere it should not be."""
+def row_of(w, word):
+    at = w.screen.find(word)
+    assert at, f"no {word!r} on the screen:\n{w.screen.dump()}"
+    return at[0]
+
+
+def end_of(s, y, word):
+    """The column after WORD's last letter on row Y."""
+    t = cellstr(s, y)
+    assert word in t, f"{word!r} not on row {y}: {t!r}"
+    return t.index(word) + len(word)
+
+
+def on(w, word):
+    y = row_of(w, word)
+    assert w.screen.cells[y][0][2] == 24, f"the cursor is not on {word}:\n{w.screen.dump()}"
+
+
+def last(w):
+    return w.screen.line(w.screen.rows - 1)
+
+
+def check_screen(s, cols):
+    """What holds on every screen, at every size: nothing past the edge, nothing cut with an ellipsis, a cursor's fill whole."""
+    assert not getattr(s, "overflow", False), f"a row ran past the edge at {cols} columns:\n{s.dump()}"
+    for y in range(s.rows):
+        assert "…" not in s.line(y), f"an ellipsis on row {y}:\n{s.dump()}"
+        fill = [x for x in range(s.cols) if s.cells[y][x][2] == 24]
+        if fill and cols >= 12:
+            assert fill == list(range(0, s.cols)), f"row {y}: its fill not the whole row\n{s.dump()}"
+
+
+def one_accent(s, where):
+    """The accent only on focus and selection: the cursor's edge on its tint, or the search line's chevron while you type
+    there; never both; the brass of a meter (34, 35) nowhere."""
+    loud = sorted((y, x) for y in range(s.rows) for x in range(s.cols)
+                  if s.cells[y][x][1] in (16, 20, 34, 35) and (s.cells[y][x][0] or " ") != " ")
+    edge = [(y, x) for y, x in loud if s.cells[y][x][1] == 16 and s.cells[y][x][2] == 24 and x == 0]
+    chevron = [(y, x) for y, x in loud if (y, x) == (0, 2) and s.cells[y][x][1] == 20]
+    eq(loud, sorted(edge + chevron), f"{where}: the accent only on the cursor's edge or the focused line's chevron")
+    assert len(edge) + len(chevron) <= 1, f"{where}: two accents at once: {loud}"
+
+
+def layout():
+    """To the column, at 100 × 24: the search line, a row of paper, the list (icon at 2, name at 5), the values' columns
+    ending at the last content column — the meter, the state (one word or the percent), the speed only while bytes
+    come —, a failure's words in their place, the keys' line; one accent."""
     mock()
-    w = window(40, 116)
+    w = window(24, 100)
     w.has("finished")
-    s = w.screen
-
-    def on(word):
-        y = row_of(w, word)
-        assert s.cells[y][0][2] == 24, f"the cursor is not on {word}:\n{s.dump()}"
-
-    on("Tears of Steel")
-    w.keys("j")
-    on("Sintel")
-    w.keys("k")
-    on("Tears of Steel")
-    w.keys("G")
-    on("fedora-45")
-    w.keys("g")
-    on("Tears of Steel")
-    w.keys(b"\x04")                                # ctrl+d: a page
-    assert s.cells[row_of(w, "Tears of Steel")][0][2] is None, "it moved"
-    w.keys("g", "j", "j", "j", "j")
-    on("[SubsPlease]")
-    r = next(x for x in asked() if x["op"] == "hello")
-    assert r, "said hello"
-    # a row's own keys
-    w.keys("p")
-    eq(asked()[-1], {"op": "pause", "id": "c" * 40}, "p pauses")
-    w.keys("t")
-    eq(asked()[-1], {"op": "turtle", "on": True}, "t slows")
-    w.keys("r")
-    eq(asked()[-1], {"op": "retry", "id": "c" * 40}, "r asks again")
-    w.keys("c")
-    eq(asked()[-1], {"op": "recheck", "id": "c" * 40}, "c checks")
-    w.keys("P")
-    eq(asked()[-1], {"op": "pause_all"}, "P: all")
-    # copy: the magnet to the clipboard, said in place
-    n = len(calls("wl-copy"))
-    w.keys("y")
-    w.has("magnet copied", 5)
-    w.settle(0.2)
-    eq(len(calls("wl-copy")), n + 1, "copied")
-    assert ("magnet:?xt=urn:btih:" + "c" * 40) in calls("wl-copy")[-1], calls("wl-copy")[-1]
-    # d asks, and only y removes; the question says its name
-    w.keys("d")
-    w.has("remove", 5)
-    w.keys("n")
-    assert not any(x["op"] == "remove" for x in asked()), "n keeps it"
-    w.keys("d", "y")
-    eq(asked()[-1], {"op": "remove", "id": "c" * 40}, "d y removes")
-    w.keys("D", "y")
-    eq(asked()[-1], {"op": "remove", "id": "c" * 40, "files": True}, "D y removes with its files")
-    # v: a play: the player handed a URL
-    w.keys("g")
-    w.keys("j", "j")                               # (on the film)
-    on("Night of the Living Dead")
-    w.keys("\r")
     w.settle(0.3)
-    w.resize(40, 116)
-    w.keys("\x1b")
-    # the filter: only those that contain
-    w.keys("/", "n", "o", "s")
-    w.settle(0.1)
-    assert w.screen.find("Nosferatu") and not w.screen.find("Sintel"), w.screen.dump()
-    w.keys("\x1b")
-    assert w.screen.find("Sintel"), "the filter gone"
-    # Tab: find; Tab back
-    w.keys("\t")
-    assert w.screen.find("what to find"), w.screen.dump()
-    w.keys("\t")
-    assert w.screen.find("downloading"), w.screen.dump()
-    # the add line: typed and added; Esc leaves nothing
-    w.keys("a")
-    assert w.screen.find("a magnet link"), w.screen.dump()
-    w.keys("\x1b")
-    assert not w.screen.find("a magnet link"), "gone"
-    w.keys("a")
-    for c in "ab" * 20:
-        w.keys(c)
-    assert w.screen.find("abababababababab"), "what it comes to is said, under the line\n" + w.screen.dump()
-    w.keys("\r")
-    eq(asked()[-1]["op"], "add", "a bare hash added")
-    w.keys("a")
-    for c in "words":
-        w.keys(c)
-    w.has("not a magnet link", 3)
-    w.keys("\x1b")
-    eq(asked()[-1]["value"], "magnet:?xt=urn:btih:" + "ab" * 20, "as a magnet")
-    # a paste anywhere adds
-    m = "magnet:?xt=urn:btih:" + "cd" * 20 + "&dn=pasted"
-    w.paste(m)
-    eq(asked()[-1]["value"], m, "a paste on the list")
-    w.paste("just words")
-    w.has("not a magnet link", 5)
-    # the mouse: over a row moves the cursor; a click acts; the wheel moves; a tab's icon changes tab
-    y = row_of(w, "Sintel")
-    w.hover(y, 20)
-    assert s.cells[y][0][2] == 24, "the cursor follows the pointer"
-    w.wheel(y, 20)
-    w.wheel(y, 20, up=True)
-    x = w.screen.line(0).find(w_icon("SEARCH"))
-    w.click(0, x)
-    assert w.screen.find("what to find"), "a click on a tab"
-    w.click(0, 1)
-    assert w.screen.find("downloading"), "and back"
-    eq(w.close(), 0, "ends clean")
-
-
-def details():
-    """The details beside the list on a wide window, on their own page on a narrow one; files kept and skipped; a video plays."""
-    mock()
-    w = window(50, 238)
-    w.has("files")
     s = w.screen
-    rail = s.line(1).find("│")
-    assert rail > 150, s.line(1)
-    assert s.line(0)[rail + 2] != " ", "its heading right after the free column"
-    one_accent(s, "the list and its details")
+    eq(s.line(0)[2], w_icon("CHEVRON_RIGHT"), "the chevron at the rows' icon column")
+    eq(cellstr(s, 0)[6:18], "what to find", "the ghost a column in from the names' column")
+    eq(s.cells[0][2][1], 21, "the chevron muted while the list has the keyboard")
+    eq(s.cells[0][6][1], 22, "the ghost faint")
+    eq(s.line(1).strip(), "", "a row of paper under the line")
+    y = row_of(w, "Tears of Steel")
+    eq(y, 2, "the newest first, on the list's first line")
+    eq(s.cells[y][0][:2], (w_icon("BAND_EDGE"), 16), "the cursor's edge, the accent, on the first row")
+    one_accent(s, "the downloads")
+    for name in ("Tears of Steel", "debian-13.1.0", "Nosferatu", "fedora-45"):
+        r = row_of(w, name)
+        assert s.cells[r][2][0] not in (" ", ""), f"{name}: its icon at column 2"
+        eq(cellstr(s, r)[5:5 + len(name)], name, f"{name}: its name at column 5")
+    # the values' columns: the speed's edge the last content column, the state's 11 in, the meter's 10 before that
+    dl = row_of(w, "debian-13.1.0")
+    eq(end_of(s, dl, "MB/s"), 99, "the speed ends at the last content column")
+    eq(end_of(s, dl, "48%"), 88, "the percent ends in the state's column")
+    for name, word in (("Nosferatu", "paused"), ("Big Buck Bunny", "finished"), ("Tears of Steel", "asking"), ("Sintel", "finding"),
+                       ("ubuntu-26.04", "checking"), ("archlinux", "queued")):
+        eq(end_of(s, row_of(w, name), word), 88, f"{name}: {word}, one word in the state's column")
+    for name in ("Big Buck Bunny", "Nosferatu", "[SubsPlease]", "ubuntu-26.04"):
+        assert "/s" not in s.line(row_of(w, name)), f"{name}: a speed only while bytes come"
+    eq(end_of(s, row_of(w, "The General"), "the disk is full"), 99, "a failure says what stopped it, in the values' place")
+    eq(end_of(s, row_of(w, "全十五編"), "kB/s"), 99, "a kanji name: the row still ends where the others do")
+    # the meter: ten segments, those done solid, one part-way, the rest hollow; none while nothing is known
+    meter = [c for c in s.line(dl) if c in meter_letters()]
+    eq(len(meter), 10, f"ten segments: {s.line(dl)!r}")
+    assert meter[:4] == [w_icon("READ")] * 4 and meter[4] not in (w_icon("READ"), w_icon("READ_OFF")) and meter[5:] == [w_icon("READ_OFF")] * 5, meter
+    x = cellstr(s, dl).index(w_icon("READ"))
+    eq(x, 68, "the meter's column: ten cells, two before the state's")
+    eq({s.cells[dl][x][1], s.cells[dl][x + 9][1]}, {23, 19}, "done in strong, to come in edge2")
+    eq(s.cells[row_of(w, "Nosferatu")][x][1], 22, "a paused one's in faint")
+    eq(s.cells[row_of(w, "fedora-45")][x][1], 21, "a finished one's in muted")
+    assert not any(c in meter_letters() for c in s.line(row_of(w, "Sintel"))), "nothing known yet: no meter at all"
+    # the keys' line: tiles, what the row under the cursor takes first
+    foot = last(w)
+    for word in ("remove", "find", "paste"):
+        assert word in foot, f"{word!r} on the keys' line: {foot!r}"
+    assert "\U000ff001" in foot and "pause" not in foot, f"a link still asked of its site: no pause: {foot!r}"
     w.keys("j", "j")
-    assert s.find("Night of the Living Dead 1968"), s.dump()
-    assert any(s.cells[y][rail + 1][2] != 24 for y in range(5)), "no fill in the pane yet"
+    on(w, "Night of the Living")
+    assert "pause" in last(w), last(w)
+    # a narrow tile: the speed goes first, the meter next; what stopped a download still said whole
+    w.resize(24, 44)
     w.settle(0.2)
-    w.keys("\r")                                   # (into the files)
-    y0 = next(y for y in range(s.rows) if s.cells[y][rail + 1][2] == 24)
-    eq(s.cells[y0][cols_of(s) - 1][2], 24, "the fill to the window's edge")
-    list_row = next(y for y in range(3, s.rows) if "Night of the Living Dead 1968" in s.line(y)[:rail - 20])
-    eq(s.cells[list_row][0][2], 18, "the list's row keeps a band")
-    w.keys(" ")
-    eq(asked()[-1]["op"], "files", "Space keeps or skips")
-    w.keys("n")
-    eq(asked()[-1]["priorities"], [0, 0, 0, 0, 0, 0], "n: none")
-    w.keys("a")
-    assert all(asked()[-1]["priorities"]), "a: all"
-    w.keys("i")
-    assert not any(asked()[-1]["priorities"]), "i: the other way round"
-    w.keys("g")
-    w.keys("j", "j")                               # (a video)
-    w.keys("\r")
-    eq(asked()[-1]["op"], "stream", "Enter on a video plays it")
-    w.settle(0.3)
-    assert calls("kawa-play"), "handed to the player"
-    assert "http://127.0.0.1:1/stream/file.mkv" in calls("kawa-play")[-1], calls("kawa-play")
-    # the mouse in them: the pointer takes the cursor, a click on the box keeps or skips, on a video's name plays it
-    w.keys("\x1b")
-    y0 = next(y for y in range(s.rows) if "Subs/English.srt" in s.line(y)[rail:] or "English.srt" in s.line(y))
-    w.hover(y0, rail + 10)
-    eq(s.cells[y0][rail + 1][2], 24, "the pointer on a file: the cursor's tint there")
-    n = len([x for x in asked() if x["op"] == "files"])
-    w.click(y0, rail + 3)
-    eq(len([x for x in asked() if x["op"] == "files"]), n + 1, "a click on its box")
-    y1 = next(y for y in range(s.rows) if "trailer 1968" in s.line(y))
-    plays = len(calls("kawa-play"))
-    w.click(y1, rail + 10)
-    w.settle(0.3)
-    eq(len(calls("kawa-play")), plays + 1, "a click on a video's name plays it")
-    list_row2 = next(y for y in range(3, s.rows) if "Sintel" in s.line(y)[:rail - 20])
-    w.hover(list_row2, 30)
-    eq(s.cells[list_row2][0][2], 24, "back on the list: one light, there")
-    w.hover(list_row, 30)
-    w.keys("\x1b")
-    w.resize(30, 64)
-    w.keys("\r")
-    w.settle(0.2)
-    assert s.line(0)[1] != " " and not s.find("finished"), "its own page\n" + s.dump()
-    assert any(s.cells[y][0][2] == 24 for y in range(s.rows)), "straight into its files\n" + s.dump()
-    assert s.find("pieces") and s.find("state"), s.dump()
-    w.keys("\x1b")
-    assert s.find("downloading"), "back to the list"
+    check_screen(w.screen, 44)
+    assert w.screen.find("the disk is full") and not w.screen.find("MB/s"), w.screen.dump()
     eq(w.close(), 0, "ends clean")
 
 
-def cols_of(s):
-    return s.cols
-
-
-def find():
-    """Sites answer one by one: what a quick one found shows while a slow one thinks; Enter starts it from the hash, with no site and no key."""
-    mock(slow=2.5)
-    d = os.path.join(HOME, ".config/fedokawaii")
-    with open(os.path.join(d, "secrets.sh"), "w") as f:
-        f.write("PROWLARR_API_KEY=" + "0" * 32 + "\n")
-    os.chmod(os.path.join(d, "secrets.sh"), 0o600)
-    w = window(30, 116)
+def every_size():
+    """From a sliver to a wall of a screen, the downloads, the line and the results: no crash, nothing past the edge."""
+    mock(slow=0)
+    secret()
+    w = window(24, 100)
     w.has("finished")
-    w.keys("\t")
-    w.has("what to find")
-    assert any("--busy" in c for c in calls("kawa-prowlarr")), "Prowlarr woken at the tab"
+    sizes = [(2, 2), (2, 8), (3, 8), (6, 20), (10, 30), (12, 40), (20, 44), (24, 62), (30, 60), (24, 84), (30, 104), (50, 238),
+             (70, 400), (8, 100), (3, 300)]
+    for stage in ("downloads", "line", "results"):
+        if stage == "line":
+            w.keys("/", "d", "e", "b", "i", "a", "n")
+        elif stage == "results":
+            w.resize(24, 100)
+            w.keys("\r")
+            w.has("found", 8)
+        for rows, cols in sizes:
+            w.resize(rows, cols)
+            w.settle(0.12)
+            assert not w.dead, f"it ended at {rows}x{cols} ({stage}): {w.tail[-1500:].decode('utf-8', 'replace')}"
+            check_screen(w.screen, cols)
+    eq(w.close(), 0, "ends clean")
+
+
+def search():
+    """/ to the line (Prowlarr woken while you type), Enter: the sites answer one by one, a slow one holding up nothing;
+    the results replace the list, the best seeded first; Enter on one adds it from its hash (no site, no key) and says
+    so; one with only a site's link goes as a link; Esc: the downloads again."""
+    mock(slow=2.5)
+    secret()
+    w = window(24, 100)
+    w.has("finished")
     s = w.screen
-    assert s.modes.intersection({25}), "a caret on the line"
+    w.keys("/")
+    assert any("--busy" in c for c in calls("kawa-prowlarr")), "Prowlarr woken as the line takes the keyboard"
+    assert 25 in s.modes, "a caret on the line"
     eq(s.shape, 6, "the caret a thin bar before the ghost's first letter, never foot's block over it (design-system)")
-    gy = next(y for y in range(s.rows) if "what to find" in "".join(c[0] for c in s.cells[y]))
-    gx = "".join(c[0] or "" for c in s.cells[gy]).index("what to find")
-    eq((s.y, s.x, gx), (gy, gx - 1, 6), "the bar on the names' column, where what you type begins, the ghost a column in (design-system's search line, as every list's): foot draws a bar at its cell's left edge, so in the ghost's own cell it touched the w (B4 G2-14), and a column before the names' it stood 6 px from the chevron")
+    eq((s.y, s.x), (0, 5), "the caret on the names' column, the ghost a column in (B4 G2-14)")
+    eq(s.cells[0][2][1], 20, "the chevron in the accent: the keyboard is here")
+    assert not any(s.cells[y][0][2] == 24 for y in range(s.rows)), "no cursor's band while you type"
+    one_accent(s, "the line")
     for c in "debian":
         w.keys(c)
+    eq(cellstr(s, 0)[5:11], "debian", "typed at the names' column")
     w.keys("\r")
     w.has("debian-13.1.0-amd64-netinst.iso", 5)
-    assert s.find("sites"), "still waiting for the slow site, and it says so\n" + s.dump()
-    w.has("found", 8)
-    y1, y2 = row_of(w, "netinst.iso"), row_of(w, "DVD x86_64")
-    assert y1 < y2, "the best seeded first"
-    assert s.cells[y1][0][2] == 24, "the cursor on the first"
+    assert not s.find("Nosferatu"), "the results in the list's place\n" + s.dump()
+    assert s.line(0)[2] != w_icon("CHEVRON_RIGHT"), "the hourglass turns while a site is still asked\n" + s.dump()
+    w.has("7 found", 8)
+    y1, y2, dead = row_of(w, "netinst.iso"), row_of(w, "DVD x86_64"), row_of(w, "woody")
+    assert y1 < y2 < dead, "the best seeded first, none seeding last"
+    eq(y1, 2, "on the list's first line")
+    on(w, "netinst.iso")
+    eq(end_of(s, y1, "1204"), 99, "how many share it at the last content column")
+    assert w_icon("SPROUT") in s.line(y1) and "754 MB" in s.line(y1), s.line(y1)
+    eq(s.cells[dead][5][1], 22, "none seeding: faint")
     one_accent(s, "the results")
-    dead = row_of(w, "woody")
-    assert dead > y2 and s.cells[dead][5][1] == 22, "no seeds: last, faint"
-    # s: another order
-    w.keys("s")
-    assert row_of(w, "DVD x86_64") < row_of(w, "netinst.iso"), "biggest first"
-    w.has("size", 3)
-    w.keys("s", "s", "s")
-    # y copies a magnet with no site asked; Enter adds from the hash
-    n = len(calls("wl-copy"))
-    w.keys("y")
-    w.has("magnet copied", 8)
-    w.settle(0.2)
-    assert "ab" * 20 in calls("wl-copy")[n], calls("wl-copy")
     w.keys("\r")
-    a = asked()[-1]
-    eq(a["op"], "add", "Enter adds")
+    a = asked("add")[-1]
     assert a["kind"] == "magnet" and ("ab" * 20) in a["value"] and "apikey" not in a["value"], a
     eq(a["source"], "thepiratebay", "where it was found")
-    w.has("downloading", 3)
-    # the same query again: from memory, at once
-    w.keys("\t")
-    w.settle(0.2)
-    assert s.find("found"), "its results kept\n" + s.dump()
-    # a result that has only a site's link goes as a link
-    w.keys("/")
-    w.keys("\x1b")                                 # (the line cleared)
-    for c in "debian":
-        w.keys(c)
+    w.has("added: debian-13.1.0-amd64-netinst.iso", 3)
+    assert s.find("woody"), "the results stay until Esc"
+    w.keys("j", "j")
+    on(w, "debian live 13")
     w.keys("\r")
-    w.settle(0.2)
-    w.has("debian live 13", 5)
-    y = row_of(w, "debian live 13")
-    w.hover(y, 20)
-    w.keys("\r")
-    a = asked()[-1]
-    eq(a["kind"], "url", "no hash: its link")
+    eq(asked("add")[-1]["kind"], "url", "no hash: its link")
+    w.keys("\x1b")
+    w.has("Nosferatu", 3)
+    assert not s.find("woody") and s.find("what to find"), "Esc: the downloads, the line empty\n" + s.dump()
+    w.keys("/", *"debian", "\r")
+    w.has("7 found", 1)                            # (the same search again: from memory, at once)
     eq(w.close(), 0, "ends clean")
     assert any("--idle" in c for c in calls("kawa-prowlarr")), "Prowlarr told it may sleep"
 
@@ -1154,12 +800,9 @@ def find():
 def no_key_no_prowlarr():
     """What stops a search is said where its results would be, in words, with a failure's mark."""
     mock()
-    w = window(30, 116)
+    w = window()
     w.has("finished")
-    w.keys("\t")
-    for c in "x":
-        w.keys(c)
-    w.keys("\r")
+    w.keys("/", "x", "\r")
     w.has("no Prowlarr key", 5)
     assert w.screen.find("repair"), w.screen.dump()
     eq(w.close(), 0, "ends clean")
@@ -1167,108 +810,223 @@ def no_key_no_prowlarr():
 
 def prowlarr_down():
     """Prowlarr that says it will not start: said at once, not after a minute and a half of waiting."""
-    p = os.path.join(TMP, "stubs/kawa-prowlarr")
-    with open(p, "w", encoding="utf-8") as f:
+    with open(os.path.join(TMP, "stubs/kawa-prowlarr"), "w", encoding="utf-8") as f:
         f.write("#!/bin/sh\nexit 1\n")
     mock()
     os.environ["KAWA_PROWLARR_URL"] = "http://127.0.0.1:1"
-    d = os.path.join(HOME, ".config/fedokawaii")
-    with open(os.path.join(d, "secrets.sh"), "w") as f:
-        f.write("PROWLARR_API_KEY=" + "0" * 32 + "\n")
-    os.chmod(os.path.join(d, "secrets.sh"), 0o600)
-    w = window(30, 116)
+    secret()
+    w = window()
     w.has("finished")
-    w.keys("\t", "x", "\r")
+    w.keys("/", "x", "\r")
     w.has("Prowlarr did not start", 6)
     eq(w.close(), 0, "ends clean")
 
 
 def first_view():
-    """Nothing downloaded yet: the window opens on the search, the caret on its line."""
+    """Nothing downloaded yet: the window opens on the search line, the caret there."""
     mock(("--empty",))
-    w = window(30, 116)
-    w.has("what to find", 5)
+    w = window()
+    w.has("nothing yet", 5)
     w.settle(0.3)
     assert 25 in w.screen.modes, "the caret on the line"
-    w.keys("\t")
-    w.has("nothing yet", 3)
+    eq(w.screen.cells[0][2][1], 20, "the line has the keyboard")
     eq(w.close(), 0, "ends clean")
 
 
-def offer_pane():
-    """The pane beside what could be added says what it is, where it was found and where it will go: never empty (B4 G2-20)."""
-    mock()
-    with open(os.path.join(TMP, "clip"), "w") as f:
-        f.write(f"magnet:?xt=urn:btih:{'34' * 20}&dn=From.The.Clipboard")
-    w = window(30, 190)
-    w.has("in the clipboard", 5)
-    s = w.screen
-    w.settle(0.3)
-    rows = ["".join(c[0] or "" for c in r).split("│")[-1] for r in s.cells]
-    assert "From The Clipboard" in rows[0], s.dump()
-    text = "\n".join(rows)
-    for k, v in (("kind", "a magnet link"), ("from", "the clipboard"), ("folder", "~/downloads")):
-        assert re.search(rf"{k} +{re.escape(v)}", text), f"{k}: {text}"
-
-
-def offers():
-    """A magnet on the clipboard is offered; Enter adds it; any other key leaves it; a .torrent just downloaded too; what is already here never."""
+def offer_enter():
+    """A magnet on the clipboard as the window opens: offered on one line, first, the cursor on it; Enter adds it, says so,
+    and the line goes."""
     mock()
     H = "12" * 20
-    clip = os.path.join(TMP, "clip")
-    with open(clip, "w") as f:
-        f.write(f"magnet:?xt=urn:btih:{H}&dn=From.The.Clipboard")
-    d = os.path.join(HOME, "downloads")
-    os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "A.Fresh.One.torrent"), "w").close()
-    w = window(30, 116)
-    w.has("in the clipboard", 5)
+    clip(f"magnet:?xt=urn:btih:{H}&dn=From.The.Clipboard")
+    w = window()
+    w.has("From The Clipboard", 5)
     s = w.screen
-    assert s.find("From The Clipboard"), s.dump()
-    assert s.find("in ~/downloads") and s.find("A Fresh One"), s.dump()
-    y = row_of(w, "in the clipboard")
-    assert s.cells[y][0][2] == 24, "the cursor on it"
+    y = row_of(w, "From The Clipboard")
+    eq(y, 2, "first")
+    eq(s.line(y)[2], w_icon("MAGNET"), "the magnet's icon")
+    on(w, "From The Clipboard")
+    assert cellstr(s, y).rstrip().endswith("\U000ff002 add") and "\U000ff065" in s.line(y), f"Enter's tile, then add: {s.line(y)!r}"
+    eq(asked("add"), [], "nothing added before Enter")
     w.keys("\r")
-    a = asked()[-1]
-    eq((a["op"], a["kind"]), ("add", "magnet"), "Enter adds it")
+    a = asked("add")[-1]
+    eq(a["kind"], "magnet", "Enter adds it")
     assert H in a["value"], a
-    w.settle(0.2)
-    assert not s.find("in the clipboard"), "offered once\n" + s.dump()
-    # the offer on one line: its words say Enter, and nothing about other keys (any other key leaves it)
-    w.keys("g")
-    y = row_of(w, "in ~/downloads")
-    line = "".join(c[0] for c in s.cells[y]).rstrip()
-    assert line.endswith("enter adds it") and "not now" not in line, line
-    assert s.cells[y][0][2] == 24, "g: the offer at the top\n" + s.dump()
+    w.has("added: From The Clipboard", 3)
+    assert not s.find("From The Clipboard ") or row_of(w, "added: From The Clipboard") == s.rows - 1, "offered once\n" + s.dump()
+    eq(w.close(), 0, "ends clean")
+
+
+def offer_other_key():
+    """Any other key leaves the offer, adding nothing: a move lands on what stood under it; / goes on to the line. A magnet
+    already downloading, or a link that is no magnet, is not offered."""
+    mock()
+    clip("magnet:?xt=urn:btih:" + "12" * 20 + "&dn=From.The.Clipboard")
+    w = window()
+    w.has("From The Clipboard", 5)
     w.keys("j")
     w.settle(0.2)
-    assert not s.find("in ~/downloads"), "j: the offer left\n" + s.dump()
-    eq(sum(1 for x in asked() if x["op"] == "add"), 1, "leaving it adds nothing")
-    y = row_of(w, "Tears of Steel")
-    assert s.cells[y][0][2] == 24, "the cursor on what stood under it (the list's first row), not one further\n" + s.dump()
-    # back in the window: a focus event looks again: the same is not offered twice
-    os.write(w.fd, b"\x1b[O")
-    os.write(w.fd, b"\x1b[I")
-    w.settle(0.5)
-    assert not s.find("in the clipboard") and not s.find("in ~/downloads"), "not offered again\n" + s.dump()
-    # a link on the clipboard while the add line opens: it is on the line already
-    w.keys("a")
-    w.settle(0.3)
-    assert s.find(H) or s.find("magnet:?xt"), "on the add line\n" + s.dump()
+    assert not w.screen.find("From The Clipboard"), "j: the offer left\n" + w.screen.dump()
+    on(w, "Tears of Steel")
+    eq(asked("add"), [], "leaving it adds nothing")
     eq(w.close(), 0, "ends clean")
+    w = window()
+    w.has("From The Clipboard", 5)
+    w.keys("/")
+    assert not w.screen.find("From The Clipboard") and 25 in w.screen.modes, "/: left, and on to the line\n" + w.screen.dump()
+    eq(w.close(), 0, "ends clean")
+    for text in ("magnet:?xt=urn:btih:" + "b" * 40 + "&dn=already", "https://example.org/a.torrent", "0123456789abcdef0123456789abcdef01234567"):
+        clip(text)
+        w = window()
+        w.has("finished")
+        w.settle(0.5)
+        assert not w.screen.find(w_icon("MAGNET")), f"not offered: {text}\n" + w.screen.dump()
+        eq(w.close(), 0, "ends clean")
+
+
+def clipboard_once():
+    """The clipboard read once, as the window opens: nothing reads it again — not a focus coming back, not time, not a
+    key —, until Ctrl+V asks."""
+    mock()
+    clip("magnet:?xt=urn:btih:" + "12" * 20 + "&dn=Once")
+    w = window()
+    w.has("Once", 5)
+    w.settle(0.3)
+    eq(len(calls("wl-paste")), 1, "read once, as it opened")
+    clip("magnet:?xt=urn:btih:" + "13" * 20 + "&dn=Later")
+    for _ in range(3):
+        os.write(w.fd, b"\x1b[O")
+        os.write(w.fd, b"\x1b[I")
+        w.settle(0.1)
+    w.keys("j", "k", "/", "\x1b")
+    end = time.monotonic() + 2
+    while time.monotonic() < end:
+        w.pump(0.1)
+    eq(len(calls("wl-paste")), 1, "never again by itself: no watcher, no timer, no focus")
+    assert not w.screen.find("Later"), w.screen.dump()
+    w.keys("\x16")
+    eq(len(calls("wl-paste")), 2, "Ctrl+V reads it, when asked")
+    eq(w.close(), 0, "ends clean")
+
+
+def paste_key():
+    """Ctrl+V adds the clipboard's magnet link, and says so; a clipboard without one says that. A paste (the terminal's
+    own) adds what it holds, a page's source and all; on the search line, words are typed."""
+    mock()
+    w = window()
+    w.has("finished")
+    m = "magnet:?xt=urn:btih:" + "cd" * 20 + "&dn=Pasted.One"
+    clip(m)
+    w.keys("\x16")
+    eq(asked("add")[-1]["value"], m, "Ctrl+V: the clipboard's magnet added")
+    w.has("added: Pasted One", 3)
+    for text in ("just words", ""):
+        clip(text)
+        n = len(asked("add"))
+        w.keys("\x16")
+        w.has("no magnet link in the clipboard", 3)
+        eq(len(asked("add")), n, "nothing added")
+    m2 = "magnet:?xt=urn:btih:" + "ce" * 20 + "&dn=From.A.Page"
+    w.paste(f'<a href="{m2.replace("&", "&amp;")}">the film</a>')
+    eq(asked("add")[-1]["value"], m2, "a page's source, pasted on the list")
+    w.keys("/")
+    n = len(asked("add"))
+    w.paste("hokusai  wave")
+    eq(cellstr(w.screen, 0)[5:17], "hokusai wave", "words pasted on the line are typed")
+    eq(len(asked("add")), n, "and add nothing")
+    eq(w.close(), 0, "ends clean")
+
+
+def pause_resume():
+    """p on the download under the cursor: pauses one that comes, resumes one paused, tries a failed one again (a link's:
+    its site asked again); the keys' line says which."""
+    mock()
+    w = window()
+    w.has("finished")
+
+    def go(name):
+        for _ in range(20):
+            if w.screen.cells[row_of(w, name)][0][2] == 24:
+                return
+            w.keys("j")
+        on(w, name)
+
+    go("debian-13.1.0")
+    assert "pause" in last(w), last(w)
+    w.keys("p")
+    eq(asked()[-1], {"op": "pause", "id": "b" * 40}, "p pauses")
+    go("The General")
+    assert "try again" in last(w), last(w)
+    w.keys("p")
+    eq(asked()[-1], {"op": "resume", "id": "1" * 40}, "p on a failure: again")
+    go("Metropolis")
+    w.keys("p")
+    eq(asked()[-1], {"op": "retry", "id": "url-ff0022"}, "a link's: its site asked again")
+    go("Nosferatu")
+    assert "resume" in last(w), last(w)
+    w.keys("p")
+    eq(asked()[-1], {"op": "resume", "id": "2" * 40}, "p resumes")
+    eq(w.close(), 0, "ends clean")
+
+
+def remove_confirm():
+    """d asks once, on the row itself (its name, y and n as tiles); only y removes it, its files kept; Delete asks too."""
+    mock()
+    w = window()
+    w.has("finished")
+    for _ in range(3):
+        w.keys("j")
+    on(w, "debian-13.1.0")
+    w.keys("d")
+    y = row_of(w, "remove debian-13.1.0-amd64-DVD-1.iso?")
+    eq(w.screen.cells[y][0][2], 24, "asked on its own row")
+    assert "\U000ff079" in w.screen.line(y) and "\U000ff06e" in w.screen.line(y), f"y and n as tiles: {w.screen.line(y)!r}"
+    w.keys("n")
+    eq(asked("remove"), [], "n keeps it")
+    assert w.screen.find("debian-13.1.0-amd64-DVD-1.iso") and not w.screen.find("remove debian"), w.screen.dump()
+    w.keys("d", "y")
+    eq(asked()[-1], {"op": "remove", "id": "b" * 40}, "d y removes it, nothing about its files")
+    w.keys(b"\x1b[3~")
+    assert w.screen.find("remove "), "Delete asks too\n" + w.screen.dump()
+    w.keys("x")
+    eq(len(asked("remove")), 1, "any other key keeps it")
+    eq(w.close(), 0, "ends clean")
+
+
+def no_animation():
+    """Nothing on the screen moves (S225.18): with bytes coming, a magnet being looked for and a site asked, the window
+    sets no timer and draws nothing until the engine says something new or a key is pressed."""
+    mock()
+    w = window()
+    w.has("finished")
+    w.settle(0.5)
+    before, shown = w.screen.updates, w.screen.dump()
+    end = time.monotonic() + 3
+    while time.monotonic() < end:
+        w.pump(0.1)
+    eq(w.screen.updates, before, "no frame drawn on a timer: nothing animates")
+    eq(w.screen.dump(), shown, "the same screen")
+    for name in ("Night of the Living", "Sintel"):
+        assert w_icon("DOWNLOAD" if name.startswith("Night") else "HOURGLASS") == w.screen.line(row_of(w, name))[2], "a still sign"
+    w.keys("j")
+    assert w.screen.updates > before, "a key draws"
+    eq(w.close(), 0, "ends clean")
+    import app
+    a = app.App()
+    a.connected = True
+    eq(a.next_wait(), None, "the loop waits for the tty, the engine or a signal: no timeout")
 
 
 def hand_over():
-    """A link clicked with no window: added, one notice, no window (S206.2). The launcher: a window. With one open:
-    added there, a notice, the window asks for you, no second window. Each exit right."""
+    """A link clicked with no window: added, one notice 'added: NAME', no window (S206.2). The launcher: a window. With one
+    open: added there, a notice, the window asks for you, no second window. Each exit right."""
     mock()
     me = [sys.executable, os.path.join(REPO, "bin/kawa-torrents")]
     m0 = "magnet:?xt=urn:btih:" + "56" * 20 + "&dn=Clicked.Alone"
     r = subprocess.run([*me, "--open", m0], capture_output=True, text=True, check=False)
     eq(r.returncode, 0, r.stderr)
     eq(len(calls("kawa-term")), 0, "no window put in front of you for a link")
-    a = next(x for x in reversed(asked()) if x["op"] == "add")
-    eq(a["value"], m0, "added by the engine")
+    eq(asked("add")[-1]["value"], m0, "added by the engine")
     n = calls("notify-send")
     eq(len(n), 1, "one notice")
     assert "added: Clicked Alone" in n[0], n
@@ -1278,16 +1036,15 @@ def hand_over():
     eq(len(c), 1, "the launcher: a window")
     assert "--app kawa-torrents Torrents" in c[0], c
     m = "magnet:?xt=urn:btih:" + "34" * 20 + "&dn=From.The.Browser"
-    w = window(30, 116)
+    w = window()
     w.has("finished")
     r = subprocess.run([*me, "--open", m], capture_output=True, text=True, check=False)
     eq(r.returncode, 0, r.stderr)
     eq(len(calls("kawa-term")), 1, "no second window")
-    a = next(x for x in reversed(asked()) if x["op"] == "add")
-    eq(a["value"], m, "added to the one open")
+    eq(asked("add")[-1]["value"], m, "added to the one open")
     w.settle(0.2)
     eq(w.screen.bells, 1, "the window asks for you (foot: a bell; dwl: its workspace lit)")
-    assert any("added: From The Browser" in n or "added: From.The.Browser" in n for n in calls("notify-send")), calls("notify-send")
+    assert any("added: From The Browser" in n for n in calls("notify-send")), calls("notify-send")
     r = subprocess.run([*me, "--open", "https-not-a-link"], capture_output=True, text=True, check=False)
     eq(r.returncode, 1, "not a link")
     assert any("not a magnet link" in n for n in calls("notify-send")), calls("notify-send")
@@ -1309,7 +1066,7 @@ def hand_over():
 def engine_lost():
     """The engine gone from under the window: it says so, keeps its place, and is back the moment the engine is."""
     p = mock()
-    w = window(30, 116)
+    w = window()
     w.has("finished")
     p.kill()
     p.wait(5)
@@ -1328,15 +1085,15 @@ def engine_lost():
 def hostile_names():
     """A torrent's name is a stranger's words: an escape, a bell, a writing-direction override never reach the terminal."""
     import common as cm
-    bad = "evil\x1b[2J\x1b]0;owned\x07name\u202e.mkv"
+    bad = "evil\x1b[2J\x1b]0;owned\x07name‮.mkv"
     out = cm.reading(bad)
-    assert "\x1b" not in out and "\x07" not in out and "\u202e" not in out, repr(out)
+    assert "\x1b" not in out and "\x07" not in out and "‮" not in out, repr(out)
     # through the real engine: a magnet's name, as a stranger's link would have it
     e = spawn_engine()
     c = e.client()
     c.ask({"op": "add", "kind": "magnet", "value": "magnet:?xt=urn:btih:" + "ef" * 20 + "&dn=" + urllib.parse.quote(bad)})
     r = c.wait(lambda: c.rows.get("ef" * 20), 10, "its row")
-    assert "\x1b" not in r["name"] and "\u202e" not in r["name"], repr(r["name"])
+    assert "\x1b" not in r["name"] and "‮" not in r["name"], repr(r["name"])
     c.close()
     e.stop()
 
@@ -1344,7 +1101,7 @@ def hostile_names():
 def single_window():
     """One window: the lock is the file kawa-downloads looks at, and dies with the process, however it ends."""
     mock()
-    w = window(30, 116)
+    w = window()
     w.has("finished")
     r = subprocess.run([os.path.join(REPO, "bin/kawa-downloads"), "--help"], capture_output=True, text=True, check=False)
     eq(r.returncode, 0, r.stderr)
@@ -1378,6 +1135,37 @@ def terminal_restored():
         eq(w.screen.shape, 0, f"{how}: the terminal's own cursor back")
         _, status = os.waitpid(w.pid, 0)
         eq(status, 0, f"{how}: ends clean")
+
+
+def frame():
+    """Not a check: the screen at 100 × 24 on the mock, as text (icons by name), for the eyes. FRAME_AT: downloads,
+    results, offer."""
+    at = os.environ.get("FRAME_AT", "downloads")
+    mock(slow=0)
+    secret()
+    if at == "offer":
+        clip("magnet:?xt=urn:btih:" + "12" * 20 + "&dn=Hokusai.Thirty-six.Views.of.Mount.Fuji.1080p")
+    w = window(24, 100)
+    w.has("finished" if at != "offer" else "Hokusai")
+    if at == "results":
+        w.keys("/", *"debian", "\r")
+        w.has("found", 8)
+    w.settle(0.4)
+    names = {v: k for k, v in icons_().items()}
+    for y in range(w.screen.rows):
+        out = []
+        for c, *_ in w.screen.cells[y]:
+            if c and ord(c[0]) >= 0xf0000:
+                n = names.get(c, "")
+                out.append("▌" if n == "BAND_EDGE" else ">" if n == "CHEVRON_RIGHT" else "■" if n == "READ" else "□" if n == "READ_OFF"
+                           else "▣" if n.startswith("READ_") else "⇣" if n == "DOWNLOAD" else "⧗" if n == "HOURGLASS"
+                           else "✓" if n == "CHECK" else "✘" if n == "CROSS" else "‖" if n == "PAUSE" else "U" if n == "MAGNET"
+                           else "♣" if n == "SPROUT" else "[" if c == "\U000ff001" else "]" if c == "\U000ff002"
+                           else chr(ord(c) - 0xff000) if 0xff020 <= ord(c) < 0xff07f else "?")
+            else:
+                out.append(c if c else "")
+        print("".join(out).rstrip())
+    w.close()
 
 
 # ── Prowlarr ────────────────────────────────────────────────────────────────────────────────

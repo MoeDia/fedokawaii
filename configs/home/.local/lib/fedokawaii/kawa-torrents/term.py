@@ -1,8 +1,9 @@
-"""The terminal: raw mode, keys and the mouse as events, rows drawn only where they changed.
+"""The terminal: raw mode, keys as events, rows drawn only where they changed.
 
 A row is a list of spans (text, ink, ground), the inks foot's palette past the sixteen, so words follow
 a theme switch by themselves (docs/design-system.md §7, screen.sh). Only foot is spoken to: synchronized
-output (2026), SGR mouse (1006) with every move (1003), focus reports (1004), bracketed paste (2004).
+output (2026), bracketed paste (2004). No mouse: the keyboard is the way in, and foot keeps
+its own selection.
 """
 import fcntl
 import os
@@ -14,7 +15,7 @@ import termios
 from common import cells
 
 # foot's colours past the sixteen (tools/build-themes.py): docs/design-system.md §1, screen.sh
-ACCENT, EDGE, EDGE2, MUTED, FAINT, STRONG, SELECT, ON_SELECT = 16, 18, 19, 21, 22, 23, 24, 25
+ACCENT, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = 16, 19, 20, 21, 22, 23, 24, 25
 
 _SEQ = re.compile(rb"\x1b\[([?<>=]?)([0-9;:]*)([ -/]*)([@-~])")
 _KEYS = {b"A": "up", b"B": "down", b"C": "right", b"D": "left", b"H": "home", b"F": "end", b"Z": "shift-tab"}
@@ -67,13 +68,13 @@ class Term:
         os.set_blocking(self.fd_in, False)
         # (the caret a thin bar: on the search line it stands before the ghost's first letter, never as foot's
         # block over it — design-system's search line)
-        self.raw(b"\x1b[?1049h\x1b[?25l\x1b[6 q\x1b[2J\x1b[?1003h\x1b[?1006h\x1b[?1004h\x1b[?2004h")
+        self.raw(b"\x1b[?1049h\x1b[?25l\x1b[6 q\x1b[2J\x1b[?2004h")
         self.measure()
         self.shown.clear()
 
     def leave(self):
         try:
-            self.raw(b"\x1b[?2004l\x1b[?1004l\x1b[?1006l\x1b[?1003l\x1b[0m\x1b[0 q\x1b[?25h\x1b[?1049l")
+            self.raw(b"\x1b[?2004l\x1b[0m\x1b[0 q\x1b[?25h\x1b[?1049l")
         except OSError:
             pass                                   # (the window is gone: nothing to put back)
         if self.saved is not None:
@@ -127,9 +128,7 @@ class Term:
 
     # ── input ───────────────────────────────────────────────────────────────────────────────
     def read(self):
-        """What came, as events: ("key", name) · ("text", letters) · ("paste", text) · ("mouse", kind, x, y) ·
-        ("focus", bool). kind: move · press · release · wheel-up · wheel-down, for the left button; a right press
-        is "press-right". None when the terminal has gone."""
+        """What came, as events: ("key", name) · ("text", letters) · ("paste", text). None when the terminal has gone."""
         try:
             data = os.read(self.fd_in, 1 << 16)
         except BlockingIOError:
@@ -206,20 +205,7 @@ class Term:
         return ev
 
     def csi(self, m, ev):
-        lead, params, final = m.group(1), m.group(2), m.group(4)
-        if lead == b"<" and final in b"Mm":
-            parts = params.split(b";")
-            if len(parts) == 3:
-                btn, x, y = int(parts[0]), int(parts[1]) - 1, int(parts[2]) - 1
-                if btn & 64:
-                    ev.append(("mouse", "wheel-up" if btn & 1 == 0 else "wheel-down", x, y))
-                elif btn & 32:
-                    ev.append(("mouse", "move", x, y))
-                elif final == b"m":
-                    ev.append(("mouse", "release", x, y))
-                else:
-                    ev.append(("mouse", "press" if btn & 3 == 0 else "press-right", x, y))
-            return
+        params, final = m.group(2), m.group(4)
         if final == b"~":
             n = params.split(b";")[0]
             if n == b"200":
@@ -229,11 +215,7 @@ class Term:
             if name:
                 ev.append(("key", name))
             return
-        if final == b"I":
-            ev.append(("focus", True))
-        elif final == b"O":
-            ev.append(("focus", False))
-        elif final in _KEYS:
+        if final in _KEYS:
             ev.append(("key", _KEYS[final]))
 
 

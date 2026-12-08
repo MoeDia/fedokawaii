@@ -27,14 +27,10 @@ case_ "libtorrent is there to test against (rb_libtorrent-python3)"
 if python3 -c 'import libtorrent' 2>/dev/null; then _ok; else _no "not installed: fedokawaii repair puts it back"; done_; exit 1; fi
 
 # the engine, on a real swarm
-scenario magnet_to_done   "a magnet to its files: one notice; five reopens with the seeder gone: nothing fetched or hashed, no notice"
+scenario magnet_to_done   "a magnet to its files in ~/downloads: one notice; five reopens with the seeder gone: nothing fetched or hashed, no notice"
 scenario file_and_links   "a .torrent, a duplicate, what is no torrent, nonsense on the socket: answered in words, the engine going on"
 scenario files_gone       "a finished torrent's files moved away: never fetched anew unasked; asked, they come, with a notice"
-scenario keep_and_remove  "a pause across a restart; a removal leaves the files and no file of ours; delete takes them; no .parts file left"
-scenario choose_files     "only what is kept comes; choosing more makes it a download again, and tells of it again"
-scenario stream           "a file over HTTP while it comes: ranges, its tail first, every byte right; a wrong token; the rush undone after"
-scenario real_player      "mpv itself plays a film not yet here, and jumps past what has come"
-scenario stream_from_search "a magnet pasted from a page's source, v at once: played the moment its files are known"
+scenario keep_and_remove  "a pause across a restart, then resumed; a removal leaves its files and no file of ours; no .parts file left"
 scenario url_links        "a link of Prowlarr's: a row at once, the torrent after; a site's trouble asked again, said in words; no key on disk"
 scenario idle_and_marks   "ends by itself, saved, when nothing is wanted; never while downloading; the bar's list and the login's mark"
 scenario crash_midway     "killed halfway: the next start goes on, the file right, one notice"
@@ -46,20 +42,21 @@ scenario inherit          "torrra's list taken over: chosen files, pauses, those
 # words and numbers
 scenario words            "what is a link, in any text; names from strangers; the columns of a kanji; never an ellipsis"
 
-# the window, on the mock engine
-scenario layout           "to the column: tabs, headings, rows, values ending together, the cursor's fill, a kanji's two cells, the meter"
-scenario state_words      "on a narrow tile what a torrent is doing is said whole, its name gives way"
-scenario every_size       "from 2 x 2 to 70 x 400, both tabs: no crash, nothing past the edge, no ellipsis"
-scenario keys_            "every key on the list, the filter, the add line, a paste, the mouse"
-scenario play_key         "v: with its files not asked for yet, it goes on by itself; many videos: the files' page"
-scenario details          "the details beside the list, their own page when narrow; files kept and skipped; a video played"
-scenario find             "sites one by one, a slow one holding up nothing; sorted; copied; added from the hash, no site, no key"
+# the window, on the mock engine: one screen (S226.2)
+scenario layout           "to the column: the search line, the list, the meter, one word or the percent, the speed only while bytes come, the keys"
+scenario every_size       "from 2 x 2 to 70 x 400, the downloads, the line and the results: no crash, nothing past the edge, no ellipsis"
+scenario search           "/ and Enter: the results replace the list, best seeded first; Enter on one adds it; Esc: the downloads"
 scenario no_key_no_prowlarr "what stops a search is said where its results would be"
 scenario prowlarr_down    "Prowlarr that will not start: said at once"
-scenario first_view       "nothing downloaded yet: it opens on the search"
-scenario offers           "the clipboard's magnet and a fresh .torrent offered, each on a line; Enter adds, any other key leaves it, none offered twice"
-scenario offer_pane       "the pane beside an offer: what it is, where it was found, where it will go (B4 G2-20: it was empty)"
-scenario hand_over        "a link clicked: added with one notice, no window (S206.2); the launcher: a window; never two windows"
+scenario first_view       "nothing downloaded yet: it opens on the search line"
+scenario offer_enter      "a magnet on the clipboard at open: one line, first, under the cursor; Enter adds it"
+scenario offer_other_key  "any other key leaves the offer, adding nothing; a magnet already here, or no magnet, never offered"
+scenario clipboard_once   "the clipboard read once, as it opens: no watcher, no timer, no focus reads it again; Ctrl+V when asked"
+scenario paste_key        "Ctrl+V adds the clipboard's magnet and says so; none there: said; a paste adds, on the line it types"
+scenario pause_resume     "p pauses, resumes, tries a failure again; the keys' line says which"
+scenario remove_confirm   "d asks once on the row: only y removes it, its files kept; Delete asks too"
+scenario no_animation     "nothing moves (S225.18): no timer, no frame drawn until the engine or a key says something new"
+scenario hand_over        "a link clicked: added with one notice 'added: NAME', no window (S206.2); the launcher: a window; never two"
 scenario engine_lost      "the engine gone: said, its place kept, back the moment the engine is"
 scenario hostile_names    "a name's escapes and overrides never reach the terminal"
 scenario single_window    "the window's lock: held while open, gone with it however it ends"
@@ -77,6 +74,13 @@ c=$(cat "$REPO/configs/setup/prowlarr.container")
 has "$c" 'PROWLARR__SERVER__ALLOWEDHOSTS=localhost,127.0.0.1' "Allowed Hosts set"
 lacks "$c" 'DNS=1.1.1.1' "its names through this machine's resolver, which asks 1.1.1.1 and 9.9.9.9 over TLS (test_configs)"
 has "$c" 'PublishPort=127.0.0.1:9696:9696' "on this computer only"
+
+case_ "port 6881 closed to the internet: the engine listens there, the firewall opens it to the home network alone"
+has "$(cat "$REPO/configs/home/.local/lib/fedokawaii/kawa-torrents/engine.py")" 'PORT = 6881' "the engine's port"
+n=$(cat "$REPO/configs/setup/net-allow.list")
+has "$n" '6881/tcp    lan ' "tcp: the home network only"
+has "$n" '6881/udp    lan ' "udp: the home network only"
+[[ $(grep -c '^6881/' <<<"$n") == 2 ]] && _ok || _no "6881 on another line of the firewall's list (world?)"
 
 case_ "the engine's unit: socket-started, walled in, your keys out of its sight"
 u=$(cat "$REPO/configs/home/.config/systemd/user/kawa-torrents.service")

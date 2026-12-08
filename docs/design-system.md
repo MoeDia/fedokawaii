@@ -477,29 +477,25 @@ content, inside its margin of one cell:
   segment part-way (`read-1` … `read-7`) keeps `read-off`'s frame and fills by a 4 × 4 Bayer
   matrix, a seventh more with each; the cursor's row strips the inks, the shapes still
   say it. Nothing yet: no meter at all.
-- **Torrents** (`kawa-torrents`, its two tabs): the list in parts (downloading, paused, finished: a
-  heading each, how many and how much at the end of its rule; at the tabs' right end what comes and goes,
-  the last 16 seconds of it in the music's columns, §8), newest first; each row its state's icon (§5: it moves while bytes come; the
-  antenna television while it plays; the hourglass while it is looked for, asked of a site or
-  checked; ✘ with what stopped it, in words), its name as words (a torrent's dots read as spaces, never "…"), then
-  right-aligned, two columns apart, each one edge down its part so the digits stack: the meter, the percent, the
-  speed, the time left (its unit a letter: 45 s, 12 m, 3.2 h, 2 d), the size — the size last on every row. Words
-  that stand instead of numbers end in the time's place; a finished row keeps only what it sends, in the speed's
-  column, and its size.
-  Fewer columns as the window narrows: the size goes first (under 104 columns), then the time left (84), the meter
-  (62), the speed (44); the percent stays. From 132 columns its details stand beside the list (a
-  rail, a free column, 60 wide; the keyboard in them leaves a band of `edge` on the list's row, as
-  Files does); narrower, they fill the window. Its pieces a cloth of meter segments, three lines on a
-  tall window, one on a small. What could be added stands over the list in the
-  magnet's icon (the clipboard's link, a .torrent just downloaded), each one line ending `enter adds it` (`muted`):
-  Enter adds it, any other key leaves it and does its own work; a link clicked anywhere is added with one notice,
-  no window put in front (S206.2, A5). Find: the Search line, then a
-  row a result: its kind's icon, its name, then as they fit the site, its age and its size, last the
-  seedling (`sprout`) and how many share it; none: `faint`, last. Opened again while its window stands
-  elsewhere, the window asks for you (§5: a bell, its workspace `asagi` on the bar).
-  One accent (v9 rule 3; O5, B3, 23 Nov): the cursor's row alone carries it. The tab shown is its name in `strong`,
-  no line under it, the other tab's icon `faint`; the headings', rows' and lines' signs `muted` (they still move);
-  ✘ and the check of a torrent just finished in `strong`; the speed's columns `muted`; the pieces `muted` on `edge2`.
+- **Torrents** (`kawa-torrents`, one screen, S226.2): the **Search line** on the first row, a row of paper, the list, the
+  **Footer**. Nothing else: no tabs, no pane, no headings, no sorts, no totals. The list is the downloads, newest first
+  (what comes, then what rests, then what is finished), or after Enter a search's results in their place until Esc. A
+  download's row: its state's sign (§5) at column 1, still (S225.18: nothing on the screen moves; it changes with the
+  state — the download arrow, the hourglass while it is looked for, asked of a site or checked, the pause, ✘ in
+  `strong`, the check), its name as words (a torrent's dots read as spaces, never "…"), then right-aligned, two columns
+  apart, each one edge down the list: the **Meter** (done `strong`, `muted` once finished, `faint` while paused, to do
+  `edge2`; none while nothing is known), the state in one word or the percent (`muted`: finding, asking, checking,
+  queued, paused, finished, `48%`), the speed only while bytes come; a failure says what stopped it, in words, in
+  their place. Narrower, the speed goes first, then the meter. A result's row: its icon column empty until it is added
+  (then its download's sign), its name, its size, the seedling (`sprout`) and how many share it; none: `faint`,
+  last; the best seeded first. A magnet on the clipboard as the window opens stands first, one line under the cursor
+  — the magnet's icon, its name in `strong`, Enter's tile and `add` at its end: Enter adds it, any other key leaves it
+  and does its own work; the clipboard is read that once (and on Ctrl+V), never watched. `d` asks on the row itself:
+  `remove NAME?`, then the tiles `y remove` `n keep`. The footer's keys: the selected download's first (`p` pause,
+  resume or try again; `d` remove), then `/` find and `ctrl+v` paste; a word said (`added: NAME`) stands there until
+  the next key. One accent (v9 rule 3; O5): the cursor's edge on the list, or the search line's chevron in
+  `accent_text` while you type there — never both. Opened again while its window stands elsewhere, the window asks
+  for you (§5: a bell, its workspace `asagi` on the bar).
 - **Cursor**: the row's cells tinted `select` (§4) from the cursor's column to the one beyond the content; that column
   holds its edge, a glyph of Sumi Icons Term (`band-edge`: 2 px of the cell's 8, the line's 20 rows, in `accent`: fzf's
   pointer); its name and picture `text_on_select`, every other ink its own — a key letter, a mark, a value as at rest (fzf's `bg+ 24`, `fg+ 25`, `pointer 16`, no `:strip`; B4 G3-07: yazi, the lessons, typing, each with the edge).
@@ -553,7 +549,7 @@ content, inside its margin of one cell:
   `muted`; its key a tile at the row's end. The key cycles; a click on the row does too.
 - **Sections** of a long list (the wallpaper picker's sets): a row of their own the cursor passes by — the words `muted` at the
   icons' column, the rule on to the values' column, how many it holds `muted`.
-- **Tabs** (a screen of several sections: Super+U, torrents, chess, typing): two lines heading the list, at a
+- **Tabs** (a screen of several sections: Super+U, chess, typing): two lines heading the list, at a
   heading's column (one cell out from the rows, §3 indent) — the tabs, and a row of paper (the air over the list).
   The tab shown: its icon (16 × 16: a pagoda, a shoot, a camera on its legs, the storehouse,
   an open book) in `muted`, two columns, its name in `strong`; the others their icon alone in `faint`. No line under

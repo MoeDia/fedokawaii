@@ -7,7 +7,6 @@ import sqlite3
 import subprocess
 import sys
 import time
-import urllib.parse
 
 import common
 
@@ -123,22 +122,10 @@ def open_link(args):
             if a.get("err"):
                 notify(a["err"], "critical")
                 return 1
-            notify(("already here: " if a.get("known") else "added: ") + name_of(kind, value))
+            notify(("already here: " if a.get("known") else "added: ") + common.link_name(kind, value))
     if window_open():
         ask_engine({"op": "attention"})            # (the window asks for you: its workspace lit on the bar)
     return 0
-
-
-def name_of(kind, value):
-    """A link's name as a notice says it, before the engine knows more: a magnet's dn, a file's or a link's name."""
-    if kind == "magnet":
-        return common.reading(common.magnet_name(value))
-    if kind == "url":
-        u = urllib.parse.urlsplit(value)
-        base = os.path.basename(u.path)
-        return common.reading(base[:-8]) if base.endswith(".torrent") and len(base) > 8 else u.netloc
-    base = os.path.basename(value)
-    return common.reading(base[:-8] if base.endswith(".torrent") else base)
 
 
 def magnet_of_file(path):
@@ -249,8 +236,8 @@ def main(args):
         return check()
     if cmd == "--open":
         return open_link(args[1:])
-    if cmd.startswith("-") or cmd in ("list",):
-        print("usage: kawa-torrents [LINK] | --open [LINK] | add LINK… | magnet FILE | tend | --check  (kawa-torrents --help)", file=sys.stderr)
+    if cmd.startswith("-"):
+        print("usage: kawa-torrents [LINK] | --open [LINK] | add LINK… | magnet FILE | --check  (kawa-torrents --help)", file=sys.stderr)
         return 2
     import app
     rc = app.run_window(args)

@@ -78,6 +78,18 @@ def links(text, loose=True):
     return [(k, v) for _, k, v in sorted(found, key=lambda f: f[0])]
 
 
+def link_name(kind, value):
+    """A link's name as a notice says it, before the engine knows more: a magnet's dn, a file's or a link's name."""
+    if kind == "magnet":
+        return reading(magnet_name(value))
+    if kind == "url":
+        u = urllib.parse.urlsplit(value)
+        base = os.path.basename(u.path)
+        return reading(base[:-8]) if base.endswith(".torrent") and len(base) > 8 else u.netloc
+    base = os.path.basename(value)
+    return reading(base[:-8] if base.endswith(".torrent") else base)
+
+
 def asking(kind, value):
     """(kind, value) of links() as the engine is asked: a .torrent goes as its contents, so the engine, walled in, needs no
     sight of the folder it lies in (/tmp, where a browser may have put it, is not its own)."""
@@ -267,10 +279,6 @@ def cut(s, n):
     return head[:word].rstrip(" -_.,/") if word >= n // 2 else head
 
 
-def pad(s, n):
-    return s + " " * max(0, n - cells(s))
-
-
 # ── a number ────────────────────────────────────────────────────────────────────────────────
 def size(n):
     """Three figures at most, 7 cells at most: 800 B · 12 kB · 640 MB · 88.0 MB · 23.6 GB."""
@@ -284,39 +292,3 @@ def size(n):
 
 def speed(n):
     return size(n) + "/s" if n >= 1000 else ""
-
-
-def duration(s):
-    """How long, in words beside it: the SI's symbols, a space before each (bipm.org SI Brochure 9th ed., Table 8 and
-    5.4.3, read 23 Nov 2026), the same as the column's (design-system §16): 45 s · 12 min · 3 h 10 min · 2 d."""
-    s = int(s)
-    if s < 3600:
-        return eta(s)
-    if s < 86400:
-        return f"{s // 3600} h {s % 3600 // 60} min" if s % 3600 // 60 else f"{s // 3600} h"
-    return f"{s // 86400} d"
-
-
-def eta(s):
-    """How long, in a column: one number and its SI symbol, so the digits stack: 45 s · 12 min · 3.2 h · 2 d."""
-    s = int(s)
-    if s < 60:
-        return f"{s} s"
-    if s < 3600:
-        return f"{s // 60} min"
-    if round(s / 3600, 1) < 24:                     # (23 h 59 min is a day in this column, never '24.0 h')
-        return f"{s / 3600:.1f} h"
-    return f"{max(1, s // 86400)} d"
-
-
-def natural(s):
-    """A name's sorting key: episode 2 before episode 10."""
-    return [int(p) if p.isdigit() else p.casefold() for p in re.split(r"(\d+)", s)]
-
-
-VIDEO = {"mkv", "mp4", "m4v", "avi", "webm", "mov", "wmv", "flv", "ts", "m2ts", "mpg", "mpeg", "ogv", "vob"}
-AUDIO = {"flac", "mp3", "opus", "ogg", "m4a", "aac", "wav", "wma", "alac"}
-
-
-def playable(path):
-    return path.rpartition(".")[2].lower() in VIDEO | AUDIO

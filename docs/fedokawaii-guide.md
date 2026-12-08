@@ -7568,12 +7568,12 @@ Zone names come from `timedatectl list-timezones | rg -i york`.
 > **In this chapter**
 >
 > - open Prowlarr's page: no login, the torrent sites setup gave it already there
-> - find, download, play while it comes and seed with Torrents
-> - add magnet links and `.torrent` files from anywhere, and act on its messages when something is wrong
+> - find and download with Torrents: one screen, a few keys
+> - add magnet links from anywhere, and act on its messages when something is wrong
 >
 > **You need:** ch. 14 (Firefox) and ch. 11 (the terminal).
 
-<!-- fig:app-torrents | Torrents after a search for debian 13: seven results, each with its age, size and seeders; the ones nobody seeds are dimmed. -->
+<!-- fig:app-torrents | Torrents after a search for debian 13: seven results, each with its size and seeders; the ones nobody seeds are dimmed. -->
 
 Two pieces work together. **Prowlarr** (a small service in a container that runs only while it
 is needed, §34.5) knows how to search hundreds of torrent sites — *indexers* — and answers one
@@ -7582,8 +7582,8 @@ search for all of them.
 > **Word — container.** A program run fenced off from the rest of the system: it sees only its
 > own files and the folders it is given. Chapter 34 tells the whole story.
 
-**Torrents** (`kawa-torrents`, the desktop's own program) is what you use: a window with two
-tabs — **downloads** and **find** — and, apart from it, an *engine* that downloads with
+**Torrents** (`kawa-torrents`, the desktop's own program) is what you use: one screen — a search
+line, the list of your downloads, the keys — and, apart from it, an *engine* that downloads with
 libtorrent, the library behind most torrent clients. The window only shows what the engine
 does, so **a download goes on when the window closes**. The engine starts when something asks
 for it (the window, a link, the bar) and ends by itself, everything saved, 30 seconds after no
@@ -7601,7 +7601,7 @@ its first search and writes it nowhere.
 |---|---|
 | torrent | a set of files shared piece by piece among many computers; a small `.torrent` file describes it: names, sizes and a checksum for every piece |
 | peer · seeder · leecher | any computer sharing the same torrent · one that has all of it · one still downloading |
-| seeds | the find tab's last column, after the seedling icon: how many seeders a site counts for each result; more seeders means a faster, surer download |
+| seeds | a result's last column, after the seedling icon: how many seeders a site counts for it; more seeders means a faster, surer download |
 | magnet link | a link that names a torrent by its fingerprint, the *info-hash*, instead of carrying the `.torrent` file; the rest comes from peers |
 | indexer | a website that lists torrents and answers searches; Prowlarr asks all of yours at once |
 | seeding · ratio | sharing a finished download · uploaded ÷ downloaded: a ratio of 2 means you gave back twice what you took |
@@ -7672,84 +7672,57 @@ when none is switched on, instead of showing an empty list.
 
 Open **Torrents** from the launcher (**Super+Space**, `torrent`), or type `kawa-torrents` in a
 terminal. It opens as a text screen of the desktop's, in the terminal's own colours, so it
-follows dark and light: the two tabs at the top (the download arrow, the magnifier of *find*),
-the tab you are in underlined vermilion, the row under the cursor marked by a vermilion edge,
-and at the bottom only the keys that work where you are. **Tab** (or ← →) changes tab.
+follows dark and light: the search line at the top, your downloads under it, and on the last
+line the few keys that work on the row under the cursor (marked by a vermilion edge). Nothing on
+it moves: a row changes when its download does.
 
-**find.** Type, then **Enter**: every site switched on in Prowlarr is asked at once, each on its
-own, and its results join the list as they come — *12 · 5 of 8 sites* counts them while the
-hourglass turns, *12 found* once all have answered. A slow or blocked site never holds up the
-others. Prowlarr, if it was asleep, wakes first (a few seconds). Each result shows its name, its
-site, its age (`2 y`, `41 w`), its size and its seeds, most seeds first; **s** sorts by seeds,
-size, newest or name in turn, the sort shown beside its key. The same search again within five
-minutes answers at once from memory.
+**Find.** **/** puts you on the search line (the chevron turns vermilion); type, then **Enter**:
+every site switched on in Prowlarr is asked at once, and the results take the list's place as
+they come, most seeds first — the hourglass stands at the line's start until all have answered,
+then *7 found*. A slow or blocked site never holds up the others; Prowlarr, if it was asleep,
+wakes as you start typing. Each result shows its name, its size and its seeds. **Enter** on one
+downloads it (*added: …* on the last line); the results stay, so you can take another. **Esc**
+goes back to your downloads. The same search again within five minutes answers at once.
 
-| Keys (find) | Does |
+**Your downloads.** One row each, newest first: its sign (the download arrow, the hourglass
+while it is looked for, ✘ when something stopped it, the check once finished), its name, a
+meter of ten cells, its state in one word or how far it is (*finding*, *asking*, *checking*,
+*queued*, *paused*, *finished*, *48%*), and its speed while it comes. When something stopped it,
+the row says what, in words, in place of the meter.
+
+| Keys | Does |
 |---|---|
-| type, then Enter | search all your sites |
-| Enter, on a result | download it (it appears in *downloads*) |
-| v | download it and play it at once |
-| y | copy its magnet link |
-| s | sort: seeds, size, newest, name |
-| / | back to the search line |
-
-**downloads.** Every torrent, one row each: its icon (moving while it downloads), its name, and
-— as far as the window is wide — a meter, how far it is, its speed, the time left and its size;
-a finished one shows what it has sent (`↑ 1.2 MB/s`) while it shares. Words stand instead of
-numbers while there are none: *asking the site*, *looking for it* (a magnet link, until peers
-give its files), *looking for peers*, *no one sending*, *checking*, *queued*. A window 132
-columns wide or more shows the details beside the list; a narrower one opens them on **Enter**.
-
-| Keys (downloads) | Does |
-|---|---|
-| j k · ↑ ↓ · Ctrl+D / Ctrl+U · g / G | move · a page · top · bottom |
-| Enter (or l) | its details and its files |
-| a | add: a magnet link, a link, a path or a hash (Ctrl+O picks a `.torrent` in yazi) |
-| y | copy its magnet link |
-| v | play it now, while it comes |
-| o | its folder in yazi |
-| p · P | pause or go on · all of them |
-| r | ask its trackers again, or try a failed one again |
-| c | check its files again |
-| d · D | remove it (the files stay) · remove it **and delete its files**; both ask first: **y** does it |
-| t | slow: the speed held down, or free again |
-| / | only those that contain a word |
+| / | find: type, then Enter; Esc goes back to the downloads |
+| Enter | on a result: download it |
+| Ctrl+V | add the magnet link in the clipboard |
+| j k · ↑ ↓ | move (↑ on the first row: to the search line) |
+| p | pause, resume, or try a failed one again |
+| d (or Delete) | remove it: the row asks, **y** removes it, any other key keeps it; its files stay |
 | q · Ctrl+Q | close the window: what downloads goes on |
 
-**Its files** (in the details): **Space** keeps or skips the file under the cursor; **a**, **n**,
-**i** keep all, none, or the other way round; **Enter** plays that file while it comes; **Esc**
-goes back to the list. A file you skip is not downloaded.
-
-**Play while it comes.** **v** (or **Enter** on a file) opens the torrent in mpv straight away:
-the engine fetches the pieces the player needs first and hands them over through a local
-address only this computer reaches; *buffering 40%* stands on its row until mpv can begin. It
-plays as soon as its files are known; *nothing in it to play* when it holds no film or music.
-
-**Paste anything.** Anywhere in the window, a paste — or **Ctrl+V** — of a magnet link, a link
-to a `.torrent`, its path or a bare info-hash adds it at once; text with several links in it
-adds them all. A magnet link waiting in the clipboard, or a `.torrent` that came into
-`~/downloads` during the last day, is offered on a line at the top of *downloads*: **Enter**
-adds it, any other key leaves it and does what it does.
+**A magnet link in the clipboard.** Copy a magnet link anywhere, then open Torrents: it is
+offered on a line at the top, under the cursor. **Enter** adds it; any other key leaves it and
+does what it does. Torrents looks at the clipboard only then, as it opens, and when you press
+**Ctrl+V** — nothing watches it in the background.
 
 Downloads go to **`~/downloads`**, which is its own Btrfs subvolume, so a film you delete gives
 its space back at once rather than living on in snapshots. When one finishes, a notice says so,
-once; the bar's download icon shows the ones still coming.
+once; the bar's download icon shows the ones still coming. Removing a torrent never deletes its
+files: delete them in Files (**Super+E**) when you are done.
 
-**Tip:** when you are done with a torrent, **D** removes it and deletes its files in one
-step. Move anything you keep out of `~/downloads` — nothing there is in a snapshot.
+**Tip:** move anything you keep out of `~/downloads` — nothing there is in a snapshot.
 
 **Try this** (once Prowlarr has an indexer, §20.1). Download a Linux image — the legal way to
 watch torrents work.
 
-1. Open **Torrents** from the launcher; **Tab** to *find*.
+1. Open **Torrents** from the launcher; press **/**.
 2. Type `debian 13` and press Enter. The sites answer one by one, most seeds first.
-3. **Enter** on one: it starts, and **Tab** shows it in *downloads*, growing.
-4. **Enter** on it shows its details and files; **Esc** goes back. **p** pauses it, **p** again
-   goes on.
+3. **Enter** on one: *added: …* says it started. **Esc** shows it in your downloads.
+4. **p** pauses it, **p** again resumes it.
 5. **q** closes the window. The bar shows the download still coming; open **Torrents** again:
    it is further along.
 
-### Magnet links and .torrent files from anywhere
+### Magnet links from anywhere
 
 A magnet link clicked in Firefox, a `.torrent` opened in yazi or from Firefox's downloads, or
 `xdg-open` given either, comes to Torrents (`kawa-torrents --open`): it is added at once and one
@@ -7766,11 +7739,8 @@ ends 30 seconds after that if no window is open. At the next login it picks up w
 unfinished, with nothing fetched or checked twice.
 
 **Seeding.** A finished torrent shares while the engine runs — while Torrents' window is open,
-or other downloads are still coming. Its details show its ratio. To stop sharing one, **p**
-pauses it, or **d** removes it and keeps its files.
-
-**Speed.** Unlimited by default. **t** turns *slow* on and off: downloads held to 1 MB/s and
-uploads to 200 kB/s, for when the line is needed for something else.
+or other downloads are still coming. To stop sharing one, **p** pauses it, or **d** removes it
+and keeps its files. Speed is never held down.
 
 **Ports.** libtorrent listens on **6881** (TCP and UDP, opened by setup to the home network only:
 the internet reaches nothing, and downloads go out through connections this machine opens). It cannot ask your router to forward it: the firewall
@@ -7787,9 +7757,9 @@ setup (`kawa-torrents inherit`).
 
 ## 20.4 When something is wrong
 
-Torrents says what is wrong where you are: a search's trouble on the find tab, in place of the
-results after a vermilion cross; a torrent's on its row (the first words) and whole in its details; a link's in
-the terminal, or as a notice when it came from Firefox or yazi.
+Torrents says what is wrong where you are: a search's trouble in place of the results, after a
+cross; a torrent's on its row, in place of its meter; a link's in the terminal, or as a notice
+when it came from Firefox or yazi.
 
 | Message | Do |
 |---|---|
@@ -7798,33 +7768,32 @@ the terminal, or as a notice when it came from Firefox or yazi.
 | Prowlarr did not start | `journalctl --user -u prowlarr -e` says why |
 | Prowlarr answered HTTP … (a number) · Prowlarr's answer could not be read | the same: `journalctl --user -u prowlarr -e` |
 | Prowlarr has no sites switched on | `fedokawaii repair` adds the usual eight again (online); or `prowlarr` → **Indexers** to switch yours back on (§20.1) |
-| this site gives no magnet link | the result points nowhere Torrents can use; take another of the list |
 | the engine does not answer | `systemctl --user status kawa-torrents`; the window keeps trying by itself |
-| not a magnet link, a .torrent file or a link to one | only those (and a bare info-hash) can be added |
-| the site refused it (HTTP …) · could not reach it · no answer in … s | a link to a `.torrent` that did not come: **r** tries it again, or take another result |
-| its files are gone | they were moved or deleted outside Torrents: **D** removes the torrent, or put them back and **c** checks them |
-| no space left on device (on a row, and as a notice) | the disk is full — `~/downloads` shares it with the whole system. `fedokawaii status` shows the free space; make room, then **r**: the download carries on |
+| not a magnet link, a .torrent file or a link to one · no magnet link in the clipboard | only those (and, in a terminal, a bare info-hash) can be added |
+| the site refused it (HTTP …) · could not reach it · no answer in … s | a link to a `.torrent` that did not come: **p** tries it again, or take another result |
+| its files are gone | they were moved or deleted outside Torrents: **p** fetches them again, or **d** removes the torrent |
+| the disk is full (on a row, and as a notice) | `~/downloads` shares the disk with the whole system. `fedokawaii status` shows the free space; make room, then **p**: the download carries on |
 | a search finds nothing although sites are set | test them in Prowlarr (**Indexers → Test All**); one may be down or need FlareSolverr |
 | libtorrent does not load | `fedokawaii repair` puts the rb_libtorrent-python3 package back |
 
 **Read more:** [Prowlarr's indexer pages](https://wiki.servarr.com/prowlarr/indexers),
 [libtorrent's documentation](https://www.libtorrent.org/reference.html) (2.0.11, the one
 installed) and the [magnet link format](https://bittorrent.org/beps/bep_0009.html);
-`kawa-torrents --help` lists its commands, and the keys of each tab stand at the window's foot.
+`kawa-torrents --help` lists its commands, and its keys stand at the window's foot (all of them: **Super+/**).
 
 **What you learnt**
 
-- Prowlarr searches your sites; Torrents' *find* tab searches through it, and its engine downloads and seeds.
+- Prowlarr searches your sites; Torrents' search line (**/**) searches through it, and its engine downloads and seeds.
 - Setup gave Prowlarr eight public indexers; *Prowlarr* in the launcher (or `prowlarr`) opens its page.
 - Prowlarr sleeps 30 minutes after its last use; `prowlarr stop` puts it to sleep at once.
-- Downloads go to `~/downloads` and go on with the window closed; **v** plays one while it comes.
-- **D** removes a torrent and its files; **t** holds the speed down.
+- Downloads go to `~/downloads` and go on with the window closed.
+- A magnet link: clicked, copied before Torrents opens, or added with **Ctrl+V**; **p** pauses, **d** removes (the files stay).
 - When something is wrong, Torrents says what and where.
 
 **Check yourself**
 
 1. You close Torrents' window. Are your downloads still running? → *yes: the engine keeps them going and ends 30 seconds after the last is done*
-2. What does `1312` after the seedling icon on a find result mean? → *1312 seeders: plenty of people have the whole file*
+2. What does `1312` after the seedling icon on a result mean? → *1312 seeders: plenty of people have the whole file*
 3. A search shows *Prowlarr has no sites switched on*. What do you do? → *`fedokawaii repair` adds the usual eight again — or open `prowlarr` → Indexers and switch yours on*
 
 # 21. Games and hardware
