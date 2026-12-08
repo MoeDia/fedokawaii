@@ -48,14 +48,14 @@ return {
       explorer = { enabled = true, replace_netrw = true },
       -- The line beside the block you are in, there at once, not drawn out over 16 frames.
       indent = { enabled = true, animate = { enabled = false } },
-      -- lazygit (Space g g): its own config (~/.config/lazygit/config.yml), coloured from the theme's
+      -- lazygit (Space g g): the mood's config (LG_CONFIG_FILE: ~/.config/fedokawaii/current/lazygit.yml), coloured from the theme's
       -- inks, vermilion for the panel you are in, and no Nerd Font icons among the pixel letters.
       lazygit = {
         config = { gui = { nerdFontsVersion = "" } },
         theme = {
           activeBorderColor = { fg = "DiagnosticError" },
           searchingActiveBorderColor = { fg = "DiagnosticWarn" },
-          inactiveBorderColor = { fg = "Comment" },
+          inactiveBorderColor = { fg = "WinSeparator" },   -- (edge2: the quiet frame, S223)
           optionsTextColor = { fg = "DiagnosticInfo" },
           selectedLineBgColor = { bg = "CursorLine" },
           unstagedChangesColor = { fg = "DiagnosticError" },

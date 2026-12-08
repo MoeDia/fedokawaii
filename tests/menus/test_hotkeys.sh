@@ -21,12 +21,12 @@ CH=$REPO/src/dwl/config.h
 declare -A TOGGLE=(
   [Super+x]=panel [Super+a]=panel [Super+c]=panel [Super+slash]=panel [Super+Shift+e]=panel
   [Super+Shift+u]=panel [Super+d]=panel [Super+space]=launcher [Super+u]=panel
-  [Super+r]=float [Super+w]=float [Super+v]=warm [Super+n]=warm
+  [Super+w]=float [Super+v]=warm [Super+n]=warm
   [Print]=picker [Super+Print]=picker [Super+Shift+Print]=picker
   [Super+Shift+s]=picker [Super+Shift+a]=picker [Super+Shift+x]=picker
 )
 # keys that open nothing to toggle: each press its own new window, or an action
-NOT_TOGGLES=" Super+g Super+Return Super+b Super+e Super+Shift+w Super+Shift+n Super+Escape XF86Sleep
+NOT_TOGGLES=" Super+Return Super+b Super+e Super+Shift+w Super+Shift+n Super+Escape XF86Sleep
   XF86Suspend Shift+Print XF86AudioMute XF86AudioMicMute XF86AudioPlay XF86AudioNext
   XF86AudioPrev Super+Ctrl+Shift+q Super+z Super+Shift+r Super+Shift+f Super+Shift+p "
 # Super+d: File tools' menu, on a PDF copied (a stand-in clipboard below; the rest: test_file).
@@ -126,7 +126,7 @@ settle() {   # settle KIND WANT — the state once it stops changing (WANT reach
 declare -A CMD=()
 while IFS=$'\t' read -r _ k c; do CMD[$k]=$c; done < <(bindings)
 for k in ${HOTKEYS:-Super+x Super+a Super+c Super+slash Super+Shift+e Super+Shift+u Super+d Super+space \
-         Super+r Super+w Print Super+Print Super+Shift+Print Super+Shift+s Super+Shift+a Super+Shift+x}; do
+         Super+w Print Super+Print Super+Shift+Print Super+Shift+s Super+Shift+a Super+Shift+x}; do
   kind=${TOGGLE[$k]} cmd=${CMD[$k]:-}
   case_ "$k ($cmd, $kind): pressed fast, every press counts — open after an odd number of presses, closed after an even one"
   [[ -n $cmd ]] || { _no "not in config.h"; continue; }

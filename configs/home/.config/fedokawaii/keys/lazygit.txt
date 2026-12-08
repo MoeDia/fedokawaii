@@ -2,7 +2,7 @@
 # command: lazygit --version
 # source: https://github.com/jesseduffield/lazygit/blob/v0.66.3/docs/keybindings/Keybindings_en.md
 # source: https://github.com/jesseduffield/lazygit/blob/v0.66.3/docs/Config.md (universal keybindings, gui.sidePanels)
-# ours: configs/home/.config/lazygit/config.yml (Ctrl+K in the files panel; the diff renderers delta and git; editor nvim)
+# ours: tools/lazygit.yml → configs/home/.config/fedokawaii/themes/*/lazygit.yml (Ctrl+K in the files panel; the diff renderers delta and git; editor nvim)
 ── lazygit: moving ────────────────────────────────────────────────
 1 to 5                  jump to a panel (status is 1, stash is 5)
 Tab / Shift+Tab         next / previous panel (h / l and arrow keys too)

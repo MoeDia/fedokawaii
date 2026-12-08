@@ -11,7 +11,8 @@ fill, in both themes: the WCAG 2.x contrast ratio, measured from the files the d
                                      read at length, 60 for a label, 45 for an icon, a mark or a
                                      large glyph, 30 for words only spotted (APCA's bronze levels)
 
-Thresholds (docs/design-system.md §1): every word ink (strong, text, muted) on every ground ≥ 7 : 1, faint ≥ 3 (S206.3b);
+Thresholds (docs/design-system.md §1): every word ink (strong, text, muted, faint, accent_text) on every ground ≥ 7 : 1
+(S225.15: "7:1 text contrast" — faint and the vermilion's words too);
 the words on what is selected ≥ 7 : 1 (the owner,
 2026-10-27 19:19: a highlighted row's words did not stand out — the vermilion held black at
 5.1 only); an icon or a mark on it, the letters a search matched, a marked row ≥ 4.5; a large
@@ -52,7 +53,7 @@ def apca(fg, bg):
 
 
 APCA_NEED = {WORDS: 60.0, ICON: 45.0, LARGE: 45.0, SHAPE: 30.0}      # (what each WCAG class asks, read by APCA)
-STEP = 15.0                                              # (Lc between neighbouring word inks: §1)
+STEP = 12.0                                              # (Lc between neighbouring word inks: §1; 12, not 15, since S225.15 put faint at 7 : 1)
 
 
 # what each role carries, as APCA's levels: words read at length, a label, an icon or a mark (the
@@ -212,13 +213,13 @@ def app_pairs(m):
 
 
 def word_pairs(m):
-    """S206.3b: every word ink on every ground words stand on, by the WCAG 2 ratio — strong, text, muted 7 : 1 (SC
-    1.4.6, w3.org/TR/WCAG22, read 23 Nov 2026); faint, the inactive's and the absent's ink (1.4.6 leaves an inactive
-    component without a requirement), 3 : 1 (1.4.11). tools/text-contrast.py measures the same on the gallery's shots."""
+    """S206.3b, S225.15: every word ink on every ground words stand on, by the WCAG 2 ratio — strong, text, muted,
+    faint and accent_text (the vermilion's words: the bar's PM) 7 : 1 (SC 1.4.6, w3.org/TR/WCAG22, read 23 Nov 2026).
+    tools/text-contrast.py measures the same on the gallery's shots."""
     p = P[m]
     grounds = dict(ground=p["ground"], surface=p["surface"], view=p["view"], key=p["key"], tile=_wada.palette()[2][m])
-    return [(f"the words ({m})", f"{r} on {g}", p[r], bg, WORDS if r != "faint" else LARGE)
-            for g, bg in grounds.items() for r in ("strong", "text", "muted", "faint")]
+    return [(f"the words ({m})", f"{r} on {g}", p[r], bg, WORDS)
+            for g, bg in grounds.items() for r in ("strong", "text", "muted", "faint", "accent_text")]
 
 
 def rows():

@@ -639,8 +639,8 @@ out=$(python3 -B "$tool" "$d/ct" caret --out "$d/ctout"); r=$?
 eq "$r" 1
 has "$out" "caret: 4 carets, 1 blocks on 1 shots, 2 off spec"
 t=$(cat "$d/ctout/caret.tsv")
-has "$t" $'dark\tapps/carets\t62\t20\tcaret\t5 x 10 `accent_text f47b58`, 17 px\tok'
-has "$(grep $'\t100\tcaret' <<<"$t")" "18 px to the caret (the usual 5 x 10 \`accent_text f47b58\`, 17 px"
+has "$t" $'dark\tapps/carets\t62\t20\tcaret\t5 x 10 `accent_text f88f70`, 17 px\tok'
+has "$(grep $'\t100\tcaret' <<<"$t")" "18 px to the caret (the usual 5 x 10 \`accent_text f88f70\`, 17 px"
 has "$(grep $'\t140\tcaret' <<<"$t")" "its chevron 5 x 10 \`muted"
 has "$t" $'dark\tapps/carets\t300\t100\tblock\t-\tok'
 lacks "$t" $'\t300\t20\t' "a list's row edge taken for a caret"

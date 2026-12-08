@@ -10,16 +10,16 @@
 # text: only its leading icon takes an ink of its own; the pixel fonts have no bold face, and a
 # synthesised one smears their pixels.
 background-color=#1c1916ff
-text-color=#cab596
+text-color=#d6bf9a
 border-color=#82745cff
 shadow-color=#111314aa #11131450
-summary-icon-color=#cab596
+summary-icon-color=#d6bf9a
 # kanagu (P3): the brass chest fitting in each corner, as on the panels (lit edge, body, shade, rivet)
 kanagu-color=#d6c09a #c5a56e #746346 #111314
 # an app's own progress (the hint "value"): mako fills the card from the left, under the
 # words — asagi, the meters' colour, thinned so the words keep their contrast
 progress-color=over #82c1b440
-format=<span foreground="#e7cfa1" line_height="20480">%s</span>\n<span line_height="20480">%b</span>
+format=<span foreground="#ead5a8" line_height="20480">%s</span>\n<span line_height="20480">%b</span>
 
 # critical: what needs you (the main config keeps these on screen until dismissed) — the hairline in vermilion, a
 # 3 px bar of it inside the left one, the title's icon in a filled seal, and the key that takes it away
@@ -28,13 +28,13 @@ border-color=#eb5324
 left-edge=3 #eb5324
 summary-icon-seal=#eb5324
 summary-icon-color=#111314
-format=<span foreground="#e7cfa1" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span background="#2d251e" foreground="#f5ecc2"> ⛩ </span> <span background="#2d251e" foreground="#f5ecc2"> ⇧ </span> <span background="#2d251e" foreground="#f5ecc2"> n </span><span foreground="#cab596"> close</span></span>
+format=<span foreground="#ead5a8" line_height="20480">%s</span>\n<span line_height="20480">%b</span>\n<span line_height="20480"><span background="#2d251e" foreground="#f5ecc2"> ⛩ </span> <span background="#2d251e" foreground="#f5ecc2"> ⇧ </span> <span background="#2d251e" foreground="#f5ecc2"> n </span><span foreground="#d6bf9a"> close</span></span>
 
 # several notices from one app, folded into one card: the count beside the title, muted
 [grouped]
-format=<span foreground="#e7cfa1" line_height="20480">%s <span foreground="#cab596">×%g</span></span>\n<span line_height="20480">%b</span>
+format=<span foreground="#ead5a8" line_height="20480">%s <span foreground="#d6bf9a">×%g</span></span>\n<span line_height="20480">%b</span>
 
 # udiskie's notice of a drive that would not open ("Job failed" — failed to mount, or to
 # unlock: a wrong passphrase): titled like the drives' own notices (kawa-drives)
 [app-name=udiskie]
-format=<span foreground="#e7cfa1" line_height="20480">󾁄 not opened</span>\n<span line_height="20480">%b</span>
+format=<span foreground="#ead5a8" line_height="20480">󾁄 not opened</span>\n<span line_height="20480">%b</span>

@@ -22,10 +22,10 @@ window { background-color: #e8e3c2; }
    counted at a glance), 8 px apart */
 #input-field {
   min-width: 320px; min-height: 40px; padding: 0 8px; margin: 0; font-size: 28px; letter-spacing: 8px;
-  color: #a84222; caret-color: #a84222;
+  color: #733421; caret-color: #733421;
   background: none; border: none; border-bottom: 2px solid #dfcc9c; border-radius: 0;
 }
-#input-field:focus { border-bottom-color: #384741; }
+#input-field:focus { border-bottom-color: #293936; }
 #input-field selection { background-color: #82241f; color: #f8f3d8; }
 /* the scene (window.kawa): gtklock's line takes the keys, unseen — no scroll, no words, nothing
    typed shows here: the scene draws the marks and the caret */

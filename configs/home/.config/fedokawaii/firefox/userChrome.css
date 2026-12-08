@@ -25,7 +25,7 @@
     --urlbarview-background-color-selected: #dcbd9b !important;
     --urlbarview-text-color-selected: #5f3223 !important;
     --focus-outline-color: #a84222 !important;
-    --link-color: #a84222 !important;
+    --link-color: #733421 !important;
   }
   #navigator-toolbox, #TabsToolbar { background-color: #e8e3c2 !important; }
   #nav-bar { background-color: #ecdfb3 !important; }
@@ -34,32 +34,32 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --lwt-accent-color: #181715 !important;
-    --lwt-text-color: #e7cfa1 !important;
+    --lwt-text-color: #ead5a8 !important;
     --toolbox-background-color: #181715 !important;
     --toolbar-background-color: #1c1916 !important;
-    --toolbar-text-color: #e7cfa1 !important;
+    --toolbar-text-color: #ead5a8 !important;
     --tab-background-color-selected: #1c1916 !important;
     --tab-text-color-selected: #f5ecc2 !important;
     --toolbar-field-background-color: #181715 !important;
-    --toolbar-field-text-color: #e7cfa1 !important;
+    --toolbar-field-text-color: #ead5a8 !important;
     --toolbar-field-background-color-focus: #181715 !important;
     --toolbar-field-text-color-focus: #f5ecc2 !important;
     --toolbar-field-border-color-focus: #eb5324 !important;
     --toolbar-field-border-color: #2d251e !important;
     --panel-background-color: #1c1916 !important;
-    --panel-text-color: #e7cfa1 !important;
+    --panel-text-color: #ead5a8 !important;
     --panel-border-color: #3c2f22 !important;
     --sidebar-background-color: #1c1916 !important;
-    --sidebar-text-color: #e7cfa1 !important;
+    --sidebar-text-color: #ead5a8 !important;
     --chrome-content-separator-color: #3c2f22 !important;
     --tabs-navbar-separator-color: #3c2f22 !important;
     --tab-box-shadow-selected: none !important;
     --urlbarview-background-color-selected: #46271d !important;
     --urlbarview-text-color-selected: #f8a17a !important;
     --focus-outline-color: #eb5324 !important;
-    --link-color: #f47b58 !important;
+    --link-color: #f88f70 !important;
   }
   #navigator-toolbox, #TabsToolbar { background-color: #181715 !important; }
   #nav-bar { background-color: #1c1916 !important; }
-  #statuspanel-label { border-color: #3c2f22 !important; border-radius: 0 !important; background-color: #1c1916 !important; color: #e7cfa1 !important; }
+  #statuspanel-label { border-color: #3c2f22 !important; border-radius: 0 !important; background-color: #1c1916 !important; color: #ead5a8 !important; }
 }

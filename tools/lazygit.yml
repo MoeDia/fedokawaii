@@ -1,7 +1,8 @@
-# ~/.config/lazygit/config.yml — colours by ANSI name → foot's palette, so lazygit follows
-# dark and light with the terminal (lazygit knows only the eight base names, and hex).
-# The panel you are in has a vermilion frame, like the focused window; the others a quiet
-# warm grey (one hex that reads on ink and on paper, for their titles too).
+# @PATH@ — lazygit's config for one mood, written by tools/build-themes.py from tools/lazygit.yml;
+# LG_CONFIG_FILE (/etc/profile.d/fedokawaii-home.sh) names ~/.config/fedokawaii/current/lazygit.yml, so a
+# lazygit started after a theme switch takes the new mood. Colours by ANSI name → foot's palette, and
+# one hex: the frames (S223, docs/components.md): the panel you are in has a vermilion frame, like the
+# focused window; the others the mood's quiet edge2, their titles too.
 gui:
   nerdFontsVersion: ""          # (no file icons: the Nerd Font's would stand among the pixel ones)
   border: single
@@ -18,7 +19,7 @@ gui:
   portraitModeAutoMinHeight: 30
   theme:
     activeBorderColor: [red, bold]
-    inactiveBorderColor: ["#907e5d"]
+    inactiveBorderColor: ["#@EDGE2@"]
     searchingActiveBorderColor: [yellow, bold]
     optionsTextColor: [blue]
     selectedLineBgColor: [black]

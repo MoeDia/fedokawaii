@@ -58,7 +58,7 @@ start
 eq "$RC" 0; called "^dwl -s $HOME/.config/dwl/autostart.sh$"; not_called "^bash"
 has "$(cat "$TMP/autostart.ran")" "autostart ran in $HOME"
 eq "$(envof dwl PATH)" "$HOME/.local/bin:$PATH:$HOME/.local/share/cargo/bin" "the home's .local/bin first: the kawa-* helpers; rustup's Rust last"
-for v in "XDG_DATA_HOME=$HOME/.local/share" "XDG_STATE_HOME=$HOME/.local/state" "CARGO_HOME=$HOME/.local/share/cargo" \
+for v in "XDG_DATA_HOME=$HOME/.local/share" "XDG_STATE_HOME=$HOME/.local/state" "CARGO_HOME=$HOME/.local/share/cargo" "LG_CONFIG_FILE=$HOME/.config/fedokawaii/current/lazygit.yml" \
          "RUSTUP_HOME=$HOME/.local/share/rustup" "HISTFILE=$HOME/.local/state/bash/history" "NPM_CONFIG_CACHE=$HOME/.cache/npm"; do
   eq "$(envof dwl "${v%%=*}")" "${v#*=}" "the session keeps programs' files in place: ${v%%=*}"
 done

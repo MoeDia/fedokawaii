@@ -131,7 +131,8 @@ def inks(p, mood):
 def main(argv):
     root = HERE.parent
     out = pathlib.Path(argv[1]) if len(argv) > 1 else root / "configs/home/.local/share/fedokawaii/chess/inks.txt"
-    a, b = inks(wada.dark(), "dark"), inks(wada.light(), "light")
+    P = wada.palette()[0]           # (the palette as it ships: S225.15's lifts included)
+    a, b = inks(P["dark"], "dark"), inks(P["light"], "light")
     lines = ["# the chess board's and men's inks, dark and light: tools/build-chess-inks.py writes this"]
     lines += [f"{k} {a[k]} {b[k]}" for k in a]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")

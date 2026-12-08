@@ -4,7 +4,7 @@
    widgets). GTK ≥ 4.20 picks the block below from the color-scheme setting that
    kawa-theme changes, so open windows switch with the rest of the desktop. */
 :root {
-  --accent-color: #a84222;
+  --accent-color: #733421;
   --accent-bg-color: #82241f;
   --accent-fg-color: #f8f3d8;
   --window-bg-color: #e8e3c2;
@@ -33,33 +33,33 @@
   --error-color: #82241f;
   --kawa-key: #f8f3d8;
   --kawa-edge: #dfcc9c;
-  --kawa-faint: #757e6f;
-  --kawa-muted: #384741;
+  --kawa-faint: #3b4a44;
+  --kawa-muted: #293936;
   --kawa-strong: #121b1b;
-  --kawa-accent-text: #a84222;
+  --kawa-accent-text: #733421;
   --kawa-text-on-select: #5f3223;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent-color: #f47b58;
+    --accent-color: #f88f70;
     --accent-bg-color: #82241f;
     --accent-fg-color: #f5ecc2;
     --window-bg-color: #181715;
-    --window-fg-color: #e7cfa1;
+    --window-fg-color: #ead5a8;
     --view-bg-color: #1c1916;
-    --view-fg-color: #e7cfa1;
+    --view-fg-color: #ead5a8;
     --headerbar-bg-color: #1c1916;
-    --headerbar-fg-color: #e7cfa1;
+    --headerbar-fg-color: #ead5a8;
     --headerbar-border-color: #2d251e;
     --headerbar-backdrop-color: #181715;
     --sidebar-bg-color: #1c1916;
-    --sidebar-fg-color: #e7cfa1;
+    --sidebar-fg-color: #ead5a8;
     --card-bg-color: #1c1916;
-    --card-fg-color: #e7cfa1;
+    --card-fg-color: #ead5a8;
     --dialog-bg-color: #1c1916;
-    --dialog-fg-color: #e7cfa1;
+    --dialog-fg-color: #ead5a8;
     --popover-bg-color: #1c1916;
-    --popover-fg-color: #e7cfa1;
+    --popover-fg-color: #ead5a8;
     --destructive-bg-color: #eb5324;
     --destructive-color: #f58e84;
     --success-bg-color: #8fa071;
@@ -70,10 +70,10 @@
     --error-color: #f58e84;
     --kawa-key: #221e1a;
     --kawa-edge: #2d251e;
-    --kawa-faint: #907e5d;
-    --kawa-muted: #cab596;
+    --kawa-faint: #bea881;
+    --kawa-muted: #d6bf9a;
     --kawa-strong: #f5ecc2;
-    --kawa-accent-text: #f47b58;
+    --kawa-accent-text: #f88f70;
     --kawa-text-on-select: #f8a17a;
   }
 }

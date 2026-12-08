@@ -285,6 +285,31 @@ def palette():
                       fibre_t=0.6, fibre_to="ffffff"),
     }
     tile = {"dark": mix(P["dark"]["ground"], "Pale Raw Umber", 0.16), "light": mix("Sulpher Yellow", "White", 0.45)}
+    # S225.15 (the owner, 8 Dec 2026: "7:1 text contrast"): every word ink 7 : 1 on every ground words stand on
+    # (ground, surface, view, key, the bar's tile) — faint and the vermilion's words (accent_text: the bar's PM)
+    # too; each lifted along its own line until it holds, the steps kept (the light muted to 9 : 1, so faint,
+    # muted and text stay three steps apart). tools/contrast.py and tests/static/test_contrast.sh hold it
+    lifts = {"dark": (("faint", "text", 7.0), ("muted", "text", 9.05), ("text", "strong", "frac", 0.2), ("accent_text", "White", 7.0)),
+             "light": (("muted", "text", 9.0), ("faint", "text", 7.0), ("accent_text", "Black", 7.0))}
+    for m, todo in lifts.items():
+        p = P[m]
+        grounds = (p["ground"], p["surface"], p["view"], p["key"], tile[m])
+        for role, toward, *need in todo:
+            start, to = p[role], p.get(toward, toward)
+            if need[0] == "frac":      # (a step's share toward its neighbour: the inks evenly spaced again)
+                k, h = round(need[1] * 1000), mix(start, to, need[1])
+            else:
+                for k in range(1001):
+                    h = mix(start, to, k / 1000)
+                    if min(contrast(h, g) for g in grounds) >= need[0]:
+                        break
+            p[role] = h
+            RECIPE[f"{m}.{role}"] = RECIPE.get(f"{m}.{role}", start) + f", lifted toward {toward} {k / 1000:g} (S225.15)"
+            # (the inks that are this one by name follow it: the terminal's 7 and 8, the lit chip's — never
+            # the art's tones, nor the seal's lit vermilion, which are pictures, not words)
+            for alias in ("ansi7", "ansi8", "lit", "lit_hi", "lit_lo"):
+                if p.get(alias) == start:
+                    p[alias] = h
     editor = dict(comment=mix("Light Brownish Olive", "Ecru", 0.15), paper2=mix("Ecru", "Isabella Color", 0.3),
                   paper3=mix("Isabella Color", "Light Brownish Olive", 0.35), orange=w("Apricot Orange"),
                   orange_deep=mix("Brick Red", "Apricot Orange", 0.25))

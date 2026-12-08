@@ -54,16 +54,16 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `edge2` | `3c2f22` Black → Pale Raw Umber 0.48 | `d7bc8c` Sulpher Yellow → Maple 0.62 | a heading's rule (§4, §7) |
 | `hi` | `4a3826` Black → Pale Raw Umber 0.62 | `ffffff` White | pixel art's light ink (stone, paper, the files' and drives' pictures) |
 | `lo` | `111314` Black | `96865e` Isabella Color → Deep Slate Green 0.25 | pixel art's shadow ink; the screensaver's dark (dark) |
-| `faint` | `907e5d` Light Brownish Olive → Ecru 0.25 | `757e6f` text → ground 0.5 | what is not there yet ("none"), not to be chosen now (an item off, the field's ghost), an empty workspace's numeral — never words to be read |
-| `muted` | `cab596` Ecru → Ivory Buff 0.2 | `384741` text → ground 0.2 | secondary words: values, a key's action, the layout's mark — 7 : 1 on every ground, as every word |
-| `text` | `e7cfa1` Ecru → Ivory Buff 0.9 | `122625` Deep Slate Green → Black 0.3 | names, rows, body |
+| `faint` | `bea881` Light Brownish Olive → Ecru 0.25, lifted toward text 0.534 (S225.15) | `3b4a44` 122625 → e8e3c2 0.5, lifted toward text 0.563 (S225.15) | what is not there yet ("none"), not to be chosen now (an item off, the field's ghost), an empty workspace's numeral — never words to be read |
+| `muted` | `d6bf9a` Ecru → Ivory Buff 0.2, lifted toward text 0.4 (S225.15) | `293936` 122625 → e8e3c2 0.2, lifted toward text 0.399 (S225.15) | secondary words: values, a key's action, the layout's mark — 7 : 1 on every ground, as every word |
+| `text` | `ead5a8` Ecru → Ivory Buff 0.9, lifted toward strong 0.2 (S225.15) | `122625` Deep Slate Green → Black 0.3 | names, rows, body |
 | `strong` | `f5ecc2` Sulpher Yellow | `121b1b` Deep Slate Green → Black 0.7 | a heading's name, a notice's title, the time, a state that is on |
 | `accent` | `eb5324` Jasper Red | `a84222` Brick Red | vermilion fill: the bar's end tiles, the workspace stamp, the focused window's hairline |
 | `accent_hi` | `f47b58` Jasper Red → White 0.2 | `cb6336` Brick Red → Apricot Orange 0.45 | vermilion lit: a vermilion tile under the pointer, a key held down, a stamp's thump (§11) |
 | `accent_lo` | `82241f` Vandyke Red | `953321` Brick Red → Vandyke Red 0.5 | dim vermilion: an unlit segment on a vermilion fill |
-| `accent_text` | `f47b58` = `accent_hi` | `a84222` Brick Red | vermilion ink: US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
+| `accent_text` | `f88f70` Jasper Red → White 0.2, lifted toward White 0.138 (S225.15) | `733421` Brick Red, lifted toward Black 0.324 (S225.15) | vermilion ink: US, a failure's mark — never words to be read (no red on sumi reaches Lc 60: the words beside the mark are `text`) |
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
-| `select` | `181715` ground (no band) | `e8e3c2` ground | what is selected where no band can be drawn (a terminal's list, a toolkit): the ground itself; the words change colour (`text_on_select`) |
+| `select` | `181715` ground (no band) | `e8e3c2` ground (no band) | what is selected where no band can be drawn (a terminal's list, a toolkit): the ground itself; the words change colour (`text_on_select`) |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
 | `select_edge` | `eb5324` | `a84222` | … the one pointer in the cursor's band (the panels; a terminal list: its 2 px edge): the seal's red |
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `5f3223` a84222 → 121b1b 0.47 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground and on the band (APCA Lc 60) |
@@ -72,7 +72,7 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `asagi` | `82c1b4` Venice Green → Ecru 0.25 | `00726a` Light Porcelain Green → Dusky Green 0.45 | lit: a bar tile under the pointer or open; something asking for you (a meter's gold and indigo: `hp*`, §4 Meter) |
 | `flame` | `f68c50` Apricot Orange | `a84222` Brick Red | fire: the torches and lanterns, a meter's segments over 80 % |
 | `gold` | `c5a56e` Isabella Color | `e2b540` Yellow Ocher | metal and leaf in art only (rod caps, a halo, a demon's eyes, the torches' brass) — never words |
-| `lit` | `e7cfa1` | `122625` | an inverted chip's fill: the editor's selection, a TUI's marked items |
+| `lit` | `ead5a8` | `122625` | an inverted chip's fill: the editor's selection, a TUI's marked items |
 | `lit_text` | `181715` | `f8f3d8` | ink on `lit` |
 | `paper_folder` | `fdbf68` Cream Yellow | `fdbf68` Cream Yellow | a finger's colour in the typing game (Wada's combination #300, the same in both moods) |
 | `paper_git` | `b5decc` Turquoise Green | `b5decc` Turquoise Green | a finger's colour in the typing game |
@@ -92,12 +92,13 @@ The 16 terminal colours (foot, the console, every TUI) come from the same famili
 | `purple` | `9a72aa` | `66629c` | `bpurple` | `b5b1d8` | `4f4086` |
 | `teal` | `00978d` | `004f46` | `bteal` | `62c6bf` | `064f6e` |
 
-**Every word 7 : 1** (S206.3b, the owner's "excellent readability"): `strong`, `text`, `muted` and the selected and
-inverted inks reach the WCAG 2 ratio 7 : 1 on every ground words stand on, in both moods — SC 1.4.6, Contrast
-(Enhanced), w3.org/TR/WCAG22 (read 23 Nov 2026); 14 px is not its "large-scale text" (18 pt, about 24 px). `faint` is
-not a reading ink: it is the ink of what is not there or not to be chosen now, which 1.4.6 leaves without a requirement
-("part of an inactive user interface component"); it keeps 3 : 1 (1.4.11's floor). The marks (`accent_text`, `asagi`,
-ink on the seal) keep 3 : 1 and carry no words to read. Measured twice: `tools/contrast.py` on the files (the table
+**Every word 7 : 1** (S206.3b, the owner's "excellent readability"; S225.15, 8 Dec 2026: "7:1 text contrast"):
+`strong`, `text`, `muted`, `faint`, `accent_text` and the selected and inverted inks reach the WCAG 2 ratio 7 : 1 on
+every ground words stand on, in both moods — SC 1.4.6, Contrast (Enhanced), w3.org/TR/WCAG22 (read 23 Nov 2026); 14 px
+is not its "large-scale text" (18 pt, about 24 px). `faint` (what is not there yet, the bar's date) and `accent_text`
+(the vermilion's words: the bar's PM) were lifted to it along their own lines (tools/wada-palette.py, S225.15); the
+light `muted` with them, to 9 : 1, so faint, muted and text stay three steps. The marks (`asagi`, ink on the seal)
+keep 3 : 1 and carry no words to read. Measured twice: `tools/contrast.py` on the files (the table
 below, tests/static/test_contrast.sh), `tools/text-contrast.py` on the gallery's shots (`tools/sheets.sh`: every pixel
 of a word ink against the real ground beside it; 23 Nov: 258 shots, 37 pairs, none under its floor).
 
@@ -106,7 +107,7 @@ the WCAG 2 ratio says, so the dark mood is set by Lc), and the WCAG 2 ratio besi
 has APCA's level for what it carries, on every ground words stand on (the panels', a solid
 surface, a key's fill, the bar's tile): `text` and `strong` Lc ≥ 75 (words read at length),
 `muted` ≥ 60 (a label, a value), `accent_text` ≥ 45 (an icon, a mark, a large glyph), `faint` ≥ 30
-(words only spotted: "none", "off"). The band a TUI lays behind a selected line or a changed word —
+(words only spotted: "none", "off") — floors the 7 : 1 above now clears everywhere. The band a TUI lays behind a selected line or a changed word —
 the terminal's black, `ansi0` — carries that row's own words (`text`, `strong` ≥ 75 on it), never
 muted or faint ones; in the light mood it is a step lighter than the frames' `edge` for that
 (Sulpher Yellow → Isabella Color 0.4, `e2cfa0`: text 75.6 on it, 73.9 on edge). Sources:
@@ -115,8 +116,9 @@ muted or faint ones; in the light mood it is a step lighter than the frames' `ed
 stem one whole pixel at full coverage, with no smoothing to thin it — it reads as a heavier weight
 does.
 
-The steps, so the order reads at a glance: each word ink ≥ 15 Lc below the one above it on the
-ground — dark: strong 94 · text 78 · muted 63 · faint 34; light: text 86 · muted 76 · faint 52, with
+The steps, so the order reads at a glance: each word ink ≥ 12 Lc below the one above it on the
+ground (15 until S225.15 put faint at 7 : 1: four inks between Lc 56 and the cream leave 12 or 13 each) — dark:
+strong 94 · text 81 · muted 69 · faint 56; light: text 86 · muted 81 · faint 74, with
 `strong` (87) above `text` by its hue and its place (both are ink on paper, near black: no darker
 ink is left), never by lightness; the light's `muted` sits 10 under `text`, not 15: 7 : 1 for every word
 leaves no more room under near-black ink on paper (S206.3b wins), and its green-grey hue keeps the
@@ -140,12 +142,12 @@ Lc · ratio:
 
 | on | faint | muted | text | strong | accent_text | asagi |
 |---|---|---|---|---|---|---|
-| dark `ground` | 34 · 4.5 | 63 · 9.0 | 78 · 11.8 | 94 · 15.1 | 49 · 6.7 | 61 · 8.7 |
-| dark `key` | 33 · 4.2 | 62 · 8.3 | 77 · 10.9 | 93 · 13.9 | 48 · 6.2 | 60 · 8.1 |
-| dark `tile` | 33 · 4.1 | 62 · 8.1 | 77 · 10.6 | 93 · 13.6 | 48 · 6.0 | 60 · 7.9 |
-| light `ground` | 52 · 3.3 | 76 · 7.5 | 86 · 12.2 | 87 · 13.5 | 62 · 4.7 | 61 · 4.5 |
-| light `key` | 62 · 3.8 | 85 · 8.8 | 95 · 14.1 | 97 · 15.7 | 72 · 5.4 | 71 · 5.2 |
-| light `tile` | 63 · 3.9 | 86 · 8.9 | 96 · 14.4 | 98 · 16.0 | 73 · 5.5 | 72 · 5.3 |
+| dark `ground` | 56 · 7.8 | 69 · 10.0 | 81 · 12.4 | 94 · 15.1 | 56 · 7.8 | 61 · 8.7 |
+| dark `key` | 55 · 7.2 | 68 · 9.3 | 80 · 11.5 | 93 · 13.9 | 55 · 7.2 | 60 · 8.1 |
+| dark `tile` | 54 · 7.0 | 68 · 9.1 | 80 · 11.2 | 93 · 13.6 | 55 · 7.0 | 60 · 7.9 |
+| light `ground` | 74 · 7.2 | 81 · 9.3 | 86 · 12.2 | 87 · 13.5 | 74 · 7.2 | 61 · 4.5 |
+| light `key` | 84 · 8.4 | 90 · 10.9 | 95 · 14.1 | 97 · 15.7 | 84 · 8.4 | 71 · 5.2 |
+| light `tile` | 85 · 8.5 | 91 · 11.0 | 96 · 14.4 | 98 · 16.0 | 85 · 8.5 | 72 · 5.3 |
 
 Ink on vermilion (`text_on_accent` on `accent`): 5.1 dark, 5.4 light — a mark's (the bar's seal), never
 a row's. What is selected changes colour and has no band: its words and picture `text_on_select` on the ground, ≥ 7 : 1 (`select` is the ground; 8.7 dark,

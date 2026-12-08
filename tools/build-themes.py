@@ -951,10 +951,10 @@ def wiremix(m, p):
               ("meter_inactive", f'fg = "#{faint}"'), ("meter_active", f'fg = "#{p["green"]}"'), ("meter_overload", f'fg = "#{p["red"]}"'),
               ("meter_center_inactive", f'fg = "#{faint}"'), ("meter_center_active", f'fg = "#{p["green"]}"'),
               ("config_device", f'fg = "#{p["strong"]}"'), ("config_profile", f'fg = "#{p["muted"]}"'),
-              ("dropdown_icon", f'fg = "#{p["muted"]}"'), ("dropdown_border", f'fg = "#{p["muted"]}"'),
+              ("dropdown_icon", f'fg = "#{p["muted"]}"'), ("dropdown_border", f'fg = "#{p["accent"]}"'),
               ("dropdown_item", f'fg = "#{p["text"]}"'), ("dropdown_selected", f'fg = "#{p["text_on_select"]}", bg = "#{p["select"]}"'),
               ("dropdown_more", f'fg = "#{p["faint"]}"'),
-              ("help_border", f'fg = "#{p["muted"]}"'), ("help_item", f'fg = "#{p["text"]}"'), ("help_more", f'fg = "#{p["faint"]}"')]
+              ("help_border", f'fg = "#{p["accent"]}"'), ("help_item", f'fg = "#{p["text"]}"'), ("help_more", f'fg = "#{p["faint"]}"')]
     body = "\n".join(f"{k} = {{ {v} }}" for k, v in styles)
     return f"""# {header('~/.config/wiremix/wiremix.toml', 'the mixer in ' + NAMES[m])}
 # wiremix has no include: ~/.config/wiremix/wiremix.toml is a link to this file (theme.sh).
@@ -1338,7 +1338,7 @@ def statusline_palettes():
 COPIES = ["bin/kawa-notes", "bin/kawa-clip", "bin/kawa-menu", "bin/kawa-lock",
           "bin/kawa-wallpaper", "bin/kawa-screenshot", "bin/kawa-record", "bin/fetch", "src/dwl/config.h",
           "configs/home/.config/mpv/mpv.conf", "configs/home/.config/satty/config.toml",
-          "configs/home/.config/lazygit/config.yml"]
+          ]
 
 
 def check_copies():
@@ -1453,8 +1453,14 @@ def dwl_colors(m, p):
             f"stair {p['yellow']}\n")
 
 
+def lazygit_yml(m, p):
+    """lazygit's whole config for the mood, from tools/lazygit.yml: its quiet frames in edge2 (S223)."""
+    t = (ROOT / "tools/lazygit.yml").read_text()
+    return t.replace("@PATH@", f"~/.config/fedokawaii/themes/{m}/lazygit.yml").replace("@EDGE2@", p["edge2"])
+
+
 FILES = {
-    "colors.sh": colors_sh, "waybar.css": waybar_css, "foot.ini": foot_mode,
+    "colors.sh": colors_sh, "lazygit.yml": lazygit_yml, "waybar.css": waybar_css, "foot.ini": foot_mode,
     "mako": mako, "qt6ct-colors.conf": qt_colors, "btop.theme": btop_theme,
     "zathurarc": zathurarc, "imv": imv, "gtklock.css": gtklock_css,
     "qt6ct.conf": qt6ct_conf, "mpv.conf": mpv_conf, "wiremix.toml": wiremix,

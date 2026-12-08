@@ -57,7 +57,7 @@ P = themes.P
 # Each variant is the other's negative: its ink is the strongest ink of its own theme, its rim
 # the opposite, so a pointer reads on its own theme's windows and on the other one's too.
 VARIANTS = {
-    "dark":  {"#": P["dark"]["strong"], "o": P["dark"]["ground"], ":": P["dark"]["muted"],
+    "dark":  {"#": P["dark"]["strong"], "o": P["dark"]["ground"], ":": P["dark"]["art_sage"],
               "R": P["dark"]["accent"]},
     "light": {"#": P["light"]["strong"], "o": P["light"]["hi"], ":": P["light"]["art_sage"],
               "R": P["light"]["accent"]},

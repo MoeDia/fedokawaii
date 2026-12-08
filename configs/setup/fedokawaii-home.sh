@@ -20,6 +20,7 @@ export CARGO_HOME="$HOME/.local/share/cargo"                      # ~/.cargo (ru
 export RUSTUP_HOME="$HOME/.local/share/rustup"                    # ~/.rustup (the toolchains)
 export VD_DIR="$HOME/.local/share/visidata"                       # ~/.visidata (visidata's saved sheets)
 export GIT_CONFIG_GLOBAL="$HOME/.config/git/config"              # ~/.gitconfig (git config --global writes here)
+export LG_CONFIG_FILE="$HOME/.config/fedokawaii/current/lazygit.yml"   # ~/.config/lazygit/config.yml (the mood's: S223's quiet frames)
 # readline (bash's typing): the desktop's file when the theme put one there (a variable naming
 # a file that is not there would leave out /etc/inputrc as well)
 [ -r "$HOME/.config/readline/inputrc" ] && export INPUTRC="$HOME/.config/readline/inputrc"

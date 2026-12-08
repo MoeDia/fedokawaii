@@ -81,8 +81,8 @@
 44	-	big-o	how the work of a loop grows with its input: O(n), O(n * n)
 45	doors-and-security-1	files-reading	doors open and close; a file opens and is read
 46	keeping-it-healthy	files-writing	keeping the system healthy over time; a file written to keep data over time
-47	-	json-and-csv	Part 2 alone: JSON and CSV, data other programs can read
-48	-	paths-in-code	Part 2 alone: paths in code, from anywhere
+47	steam-games	json-and-csv	Steam, an app fetched in a standard format; JSON and CSV, data in a standard format
+48	lights-and-cooler	paths-in-code	the lights follow the desktop's state; paths in code, found from anywhere
 49	firefox-keys	cli-arguments	Firefox's keys; command-line arguments, a script's keys
 50	-	proj-shelf	the week's ideas in one small thing
 51	firefox-search-tabs	regex-basics	Firefox's search finds a page; a pattern (regex) finds text

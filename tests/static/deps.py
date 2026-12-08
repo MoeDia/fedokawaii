@@ -196,7 +196,7 @@ def snippets(repo):
         ".config/xdg-desktop-portal-wlr/config": r"(?:chooser_cmd|exec_before|exec_after)=(.*)",
         ".config/foot/foot.ini": r"launch=(.*)",
         ".config/satty/config.toml": r'copy-command\s*=\s*"(.*)"',
-        ".config/lazygit/config.yml": r"\s*editPreset:\s*(\S+)",
+        ".config/fedokawaii/themes/dark/lazygit.yml": r"\s*editPreset:\s*(\S+)",
         ".config/herdr/config.toml": r'\s*command\s*=\s*"(.*)"',
     }
     for rel, rx in simple.items():

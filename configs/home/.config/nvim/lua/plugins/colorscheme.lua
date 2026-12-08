@@ -34,8 +34,8 @@ return {
           -- name in the text's ink, the stitch in edge2; the rows' glyphs vermilion, their
           -- names the text, their keys and the start's time muted
           local t = vim.o.background == "light"
-            and { icon = "#a84222", text = "#122625", stitch = "#d7bc8c", muted = "#384741" }
-            or { icon = "#f47b58", text = "#e7cfa1", stitch = "#3c2f22", muted = "#cab596" }
+            and { icon = "#733421", text = "#122625", stitch = "#d7bc8c", muted = "#293936" }
+            or { icon = "#f88f70", text = "#ead5a8", stitch = "#3c2f22", muted = "#d6bf9a" }
           vim.api.nvim_set_hl(0, "KawaIcon", { fg = t.icon })
           vim.api.nvim_set_hl(0, "KawaName", { fg = t.text })
           vim.api.nvim_set_hl(0, "KawaStitch", { fg = t.stitch })
@@ -51,8 +51,8 @@ return {
           -- The base Diagnostic* groups keep the severity's ink on purpose: only what links to
           -- them (the status line's counts: short marks) draws with them
           local d = vim.o.background == "light"
-            and { Error = "#a84222", Warn = "#986f2d", Info = "#00726a", Hint = "#384741" }
-            or { Error = "#f47b58", Warn = "#e2b540", Info = "#82c1b4", Hint = "#cab596" }
+            and { Error = "#733421", Warn = "#986f2d", Info = "#00726a", Hint = "#293936" }
+            or { Error = "#f88f70", Warn = "#e2b540", Info = "#82c1b4", Hint = "#d6bf9a" }
           for k, c in pairs(d) do
             vim.api.nvim_set_hl(0, "Diagnostic" .. k, { fg = c })
             vim.api.nvim_set_hl(0, "DiagnosticSign" .. k, { fg = c })
@@ -64,8 +64,8 @@ return {
           -- the status line (lua/config/statusline.lua): a tile that says the mode, the branch and
           -- the place on the key's ground, the words between in the muted ink on the line's own
           local p = ({
-            dark = { ground = "#181715", line = "#1c1916", edge2 = "#3c2f22", strong = "#f5ecc2", key = "#221e1a", text = "#e7cfa1", muted = "#cab596", accent = "#eb5324", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
-            light = { ground = "#e8e3c2", line = "#ecdfb3", edge2 = "#d7bc8c", strong = "#121b1b", key = "#f8f3d8", text = "#122625", muted = "#384741", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
+            dark = { ground = "#181715", line = "#1c1916", edge2 = "#3c2f22", strong = "#f5ecc2", key = "#221e1a", text = "#ead5a8", muted = "#d6bf9a", accent = "#eb5324", teal = "#82c1b4", yellow = "#e2b540", blue = "#a7d4e4", red = "#eb5324", on_accent = "#111314" },
+            light = { ground = "#e8e3c2", line = "#ecdfb3", edge2 = "#d7bc8c", strong = "#121b1b", key = "#f8f3d8", text = "#122625", muted = "#293936", accent = "#a84222", teal = "#00726a", yellow = "#986f2d", blue = "#006eb8", red = "#a84222", on_accent = "#f8f3d8" },
           })[vim.o.background == "light" and "light" or "dark"]
           local function set(name, spec) vim.api.nvim_set_hl(0, "KawaSt" .. name, spec) end
           local function tile(name, ink)

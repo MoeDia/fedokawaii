@@ -45,8 +45,8 @@
 44	-	big-o
 45	doors-and-security-1	files-reading
 46	keeping-it-healthy	files-writing
-47	-	json-and-csv
-48	-	paths-in-code
+47	steam-games	json-and-csv
+48	lights-and-cooler	paths-in-code
 49	firefox-keys	cli-arguments
 50	-	proj-shelf
 51	firefox-search-tabs	regex-basics

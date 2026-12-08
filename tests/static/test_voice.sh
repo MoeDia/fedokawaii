@@ -35,9 +35,10 @@ print(*[g['eta'](v) for v in (45, 750, 11400, 86399, 200000)], sep='|')
 print(*[g['duration'](v) for v in (45, 750, 11400, 10800, 200000)], sep='|')")
 eq "$out" $'45 s|12 min|3.2 h|1 d|2 d\n45 s|12 min|3 h 10 min|3 h|2 d'
 
-case_ "the light words at 7 : 1 (S206.3b): muted text → ground 0.2, faint 0.5, the palette's one truth"
+case_ "the light words at 7 : 1 (S206.3b, S225.15): muted and faint from text → ground, then lifted to 9 and 7 : 1; the palette's one truth"
 grep -q 'p\["muted"\] = mix(p\["text"\], p\["ground"\], 0.20, "light.muted")' "$REPO/tools/wada-palette.py" && _ok || _no "light muted"
 grep -q 'p\["faint"\] = mix(p\["text"\], p\["ground"\], 0.50, "light.faint")' "$REPO/tools/wada-palette.py" && _ok || _no "light faint"
-grep -q '^@define-color faint  *#757e6f;' "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" && _ok || _no "the bar's faint not rebuilt"
+grep -q '"light": (("muted", "text", 9.0), ("faint", "text", 7.0)' "$REPO/tools/wada-palette.py" && _ok || _no "light muted and faint lifted (S225.15)"
+grep -q "^@define-color faint  *#$(sed -n 's/^C_FAINT=//p' "$REPO/configs/home/.config/fedokawaii/themes/light/colors.sh");" "$REPO/configs/home/.config/fedokawaii/themes/light/waybar.css" && _ok || _no "the bar's faint not rebuilt"
 
 done_
