@@ -64,7 +64,7 @@ done
 # (the repository's dwl found here, under the real home: hl-dwl.sh runs with the kit's HOME, where
 # dwl-today.sh finds no ~/.local/src/dwl)
 [[ -n $dwl_bin ]] || dwl_bin=$(bash "$here/dwl-today.sh") || exit 2
-out=${out:-/dev/shm/r27/kit/$theme}
+out=$(realpath -m -- "${out:-/dev/shm/r27/kit/$theme}")   # (absolute: the kit runs in its own home)
 mkdir -p "$out"
 K=$(mktemp -d /tmp/kit.XXXXXX)
 trap 'rm -rf "$K"' EXIT
@@ -310,8 +310,9 @@ for s in ${scenes[*]}; do
 done
 exit \$fail
 EOF
-# (dwl itself in the kit's home and PATH: what it starts — a key's program, a warm window — is
-# the kit's too, never the real home's)
+# (dwl itself in the kit's home and PATH, and started in that home: what it starts — a key's program,
+# a warm window, yazi — is the kit's too, never the real home's, never the folder the kit was run from)
+cd "$h" || exit 2
 HOME=$h XDG_CONFIG_HOME=$h/.config XDG_CACHE_HOME=$h/.cache XDG_STATE_HOME=$h/.local/state \
   XDG_DATA_HOME=$h/.local/share FONTCONFIG_FILE=$K/fonts.conf \
   PATH=${bin:+$bin:}$h/.local/bin:/usr/local/bin:/usr/bin:/bin \

@@ -38,6 +38,13 @@ eq "$("$h/.local/bin/ddcutil" --bus 90 --skip-ddc-checks getvcp 10 --terse)" "VC
 rc 1 "$h/.local/bin/ddcutil" --bus 90 getvcp 60 --terse
 has "$(grep -E '^export XDG_DATA_HOME=.*PATH=' "$REPO/tools/kit.sh")" '$h/.local/bin:/usr/local/bin:/usr/bin' "the kit's ~/.local/bin is not before /usr/bin"
 
+case_ "the kit's dwl starts in the kit's home, so every program its keys open does too (cp5, 8 Dec 02:12: a kit's yazi opened in the repository the unit ran from, and its d asked to trash .git)"
+d=$(mktemp -d "$TMP/cwd.XXXXXX")
+K=$d h=$d/home here=$d/tools dwl_bin=/bin/true limit=1 bin=""
+mkdir -p "$h" "$here"; printf '#!/bin/bash\npwd >"%s/cwd"\n' "$d" >"$here/hl-dwl.sh"
+( cd "$REPO" && eval "$(sed -n '/^# (dwl itself in the kit.s home and PATH/,/--keep "\$K\/logs"/p' "$REPO/tools/kit.sh")" )
+eq "$(cat "$d/cwd" 2>/dev/null)" "$h" "dwl's working folder"
+
 case_ "nothing of his machine is the kit's (cp1p, 8 Dec: a play's press on quick settings' bluetooth switched his real adapter off): bluetoothctl, busctl, nmcli, rfkill, systemctl, loginctl, udisksctl, kawa-rgb, poweroff, reboot, shutdown and pkexec are stand-ins; a change is logged and answered as done, never run; only a read reaches the real one"
 d=$(mktemp -d "$TMP/sys.XXXXXX")
 K=$d h=$d/home
