@@ -1,0 +1,61 @@
+# FK 1.0
+
+The first release of fedokawaii as **FK 1.0** (github.com/MoeDia/FK1.0, one fresh first commit; MIT). One ISO,
+`FK-1.0.iso`, installs it on a wiped disk: Fedora 45 (minimal), the patched dwl compositor and the desktop's own
+programs, in a dark and a light mood. Everything below was tested on the release's own tree; the proof in a fresh
+virtual machine from the final ISO is at the end.
+
+## What it is
+
+A complete desktop for one PC, keyboard first, one program for each job, drawn by hand in retro-Japanese pixel art.
+
+| Part | What you get | Key |
+|---|---|---|
+| The bar | three workspaces, the date, the clock with its seconds dead centre, the weather, the arrow to quick settings; the keyboard layout (us / ar, capitals while Caps Lock is on), sound and memory appear beside the arrow when they change | — |
+| Windows | dwl, patched: a golden spiral, columns or floating; 8 px gaps; the one motion of the desktop, a window unrolling as it opens and rolling up as it closes | Super+J/K, Super+S/T/Y |
+| Launcher | every program by name, what it does and its keywords; sums and unit conversions on the same line | Super+Space |
+| Quick settings | brightness, sound, network, Bluetooth, night light, do not disturb, the lights | Super+X |
+| The system | update, undo the last update, the daily lessons, typing, chess | Super+U |
+| Terminal | foot with the desktop's face and colours, a one-line prompt, fetch with the chick penguin | Super+Return |
+| Files | yazi, also as every program's file dialog; archives and PDFs: unpack, pack, merge, sign | Super+E, Super+D |
+| Browser | Firefox in the moods' colours, its own layout and font kept | Super+B |
+| Notes | your notes down the left, the page beside them, saved as you type | Super+N |
+| Clipboard | text and pictures, kept after the app is gone; shrink or convert what you copied | Super+V, Super+Z |
+| Screenshots and recording | a region, the screen, annotate, read its text (English and Arabic); record the screen | Print, Super+Shift+R |
+| Torrents | search through Prowlarr, a magnet link from anywhere (a click, the paste key, the clipboard at open), the list with pause, resume and remove; files to ~/downloads; port 6881 for the home network only | the launcher |
+| Steam | Flathub's, as a plain app; Proton per game, controllers' rules, ntsync | the launcher |
+| The lights | the case's RGB and the cooler's display, one steady colour, dimmed on lock, out in sleep | quick settings |
+| Learning | the daily lessons (163 days, 210 lessons: the system, Python, Bash, Lua, git, neovim, SQL, the web, Textual, C, Rust, and a project each week), typing practice, chess | Super+U |
+| Updates | every 90 days a notice; the update is tried in a copy of the system first after a snapshot, a bad package held back, a local AI fixer mends our own configs a new version refuses (checked by the program itself, or held), undo in one press | Super+U |
+| The lock | a box with a square per key on the mood's solid ground; the screensaver the same scene, still | Super+Escape |
+| Both moods | dark (sumi ink) and light (washi paper), every app included; the switch is instant | Super+Shift+W |
+
+## What changed in this release
+
+- **Cut** (the owner, 8 Dec 2026): the Asobi play world and its Proton handling (Steam stays, as an app), the books
+  window (Super+R), Jellyfin with its connect window and ports, the warm windows, the bar's music meter (cava),
+  migration from older installs (every install is fresh).
+- **Rebuilt design, one source of tokens**: every word ink at 7 : 1 contrast on every ground; the accent vermilion
+  only for focus, selection and what needs you; one keycap, one separator, one band; the pane that has the keys
+  framed in the accent, the others quiet (lazygit, the mixer, pairing, torrents); borders square with a gold stair,
+  brass only on the desktop's own floating panels.
+- **Motion**: only a window opening and closing moves. A workspace, a layout change, the lock, a theme switch, a
+  menu, a notice appear and disappear at once; nothing fades; nothing loops for its own sake.
+- **Torrents** made one screen (search, add, the list), every feature kept and tested.
+- **Notes** made one window: the list and the page.
+- **Updates, checked against Fedora 45** (its man pages, units and sources, read 9 Dec 2026): the release move's
+  start counting left to Fedora's own grub-boot-indeterminate service, the restart hint by `dnf needs-restarting`,
+  the fixer's 12 GB model fetched only when a fix first needs it. The fixer's bench on Fedora 45 with the real
+  model on the real card: 22 fixed and proven, 7 held as they must be, 0 wrong.
+
+## Known limits
+
+- A critical notice draws its key hint as filled keys: mako's markup cannot outline the desktop's keycap.
+- Firefox's first start shows the Proton Pass extension's own welcome tab.
+- The Guide's notes figure shows the old notes window (its text is current).
+
+## The proof (the final ISO in a fresh virtual machine)
+
+Filled when the proof has run: the ISO's two builds and their sha256, the scripted install, a real update from
+start to finish, one of our configs broken on purpose and repaired (or held, with the reason) by the fixer, the
+undo, and the failure tests (`tools/vm-inject run-all`).

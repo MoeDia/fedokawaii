@@ -106,7 +106,7 @@ Note the source (URL or command) in the ledger next to each such decision.
 - **Push:** commit here and `git push origin main` (owner's machine has the credentials).
 
 ## Round 29 — the audit and fix round (owner, Fri 13 Nov 2026; the brief in full: `.claude/notes/r29-brief.md`)
-**S174's deadline (Wed 18 Nov 06:50) is expired; since S200-S209 (23 Nov) the order and the three lanes are in the handover. Read `.claude/notes/r29-handover.md` first, every sitting: the order, the cuts (what moved behind the release: `docs/ROUGH.md`), how to work here.**
+**S174's deadline (Wed 18 Nov 06:50) is expired; since S200-S209 (23 Nov) the order and the three lanes are in the handover. Read `.claude/notes/r29-handover.md` first, every sitting: the order, how to work here.**
 Round 28 is closed and out of the tree (git history keeps it):
 - He applied v2026.11.13 to this PC and found it not good enough. The work is **on his live desktop**: live `grim` shots at 2x in both themes (before and after), measured numbers, behaviour tested. A green test with a wrong screen is a fail.
 - The plan: `.claude/notes/r29-plan.tsv` (same columns as round 28, one `now`). The checklist: `.claude/notes/r29-audit.tsv` (689 rows of the round-28 plan; fill LIVE RESULT, evidence, fix commit). Ledger ids `r29-note-<id>`.
