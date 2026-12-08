@@ -123,4 +123,4 @@ Next: variables in bash, and the quotes that keep a value whole.
 - Bash Reference Manual, shell scripts, 5.3: https://www.gnu.org/software/bash/manual/html_node/Shell-Scripts.html
 - Bash Reference Manual, comments, 5.3: https://www.gnu.org/software/bash/manual/html_node/Comments.html
 - GNU coreutils manual, chmod invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html
-- The fedokawaii Guide §25.5 and §25.6, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §25.5 and §25.6, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

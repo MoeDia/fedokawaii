@@ -16,7 +16,7 @@ case :$PATH: in *":$HOME/.local/bin:"*) ;; *) PATH=$HOME/.local/bin:$PATH ;; esa
 . "$HOME/.config/fedokawaii/icons.sh"
 # shellcheck source=/dev/null
 . "$HOME/.config/fedokawaii/screen.sh"
-RELEASES=${KAWA_STICK_RELEASES:-https://api.github.com/repos/MoeDia/fedokawaii/releases/latest}
+RELEASES=${KAWA_STICK_RELEASES:-https://api.github.com/repos/MoeDia/FK1.0/releases/latest}
 W=$(screen_width 2>/dev/null) || W=76
 ((W > 76)) && W=76
 say() { printf '  %s\n' "$@"; }

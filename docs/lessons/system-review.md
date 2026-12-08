@@ -92,4 +92,4 @@ a: your home folder
 Next: Neovim, never stuck.
 
 ## checked
-- The fedokawaii Guide §6.6, §9.1, §10.1, §37.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §6.6, §9.1, §10.1, §37.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

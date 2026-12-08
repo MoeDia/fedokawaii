@@ -97,6 +97,6 @@ a: Super+Tab
 Next: the bar itself, part by part, and what each one tells you.
 
 ## checked
-- The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl config, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- The fedokawaii Guide, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl config, 1: https://github.com/MoeDia/FK1.0/blob/main/src/dwl/config.h
 - dwl config.def.h, v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/config.def.h

@@ -163,10 +163,10 @@ run "UPK-03 the toolkit and the install"; lacks "$OUT" "invalid date"; has "$OUT
 
 case_ "UPK-05, SEC-10: a token written into the clone's address is a finding (and never printed)"
 mkdir -p "$HOME/dojo"; git init -q "$HOME/dojo/fedokawaii"
-git -C "$HOME/dojo/fedokawaii" remote add origin "https://ghp_secretvalue123456789@github.com/MoeDia/fedokawaii.git"
+git -C "$HOME/dojo/fedokawaii" remote add origin "https://ghp_secretvalue123456789@github.com/MoeDia/FK1.0.git"
 run "UPK-05 the clone (~/dojo/fedokawaii)"; lacks "$OUT" "ghp_secret"
 run "SEC-10 no token in a git address"; eq "$RC" 1
-git -C "$HOME/dojo/fedokawaii" remote set-url origin https://github.com/MoeDia/fedokawaii.git
+git -C "$HOME/dojo/fedokawaii" remote set-url origin https://github.com/MoeDia/FK1.0.git
 run "UPK-05 the clone (~/dojo/fedokawaii)"; eq "$RC" 0 "$OUT"; run "SEC-10 no token in a git address"; eq "$RC" 0 "$OUT"
 case_ "UPK-09: the last pull's record"
 printf '%s ok abc1234\n' "$(date +%s)" >"$HOME/.local/state/fedokawaii/last-pull"; run "UPK-09 the last pull"; eq "$RC" 0 "$OUT"

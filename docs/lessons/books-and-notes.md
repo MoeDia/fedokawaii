@@ -103,6 +103,6 @@ a: Ctrl+N
 Next: repair and verify, how the system checks itself and puts itself right.
 
 ## checked
-- kawa-notes (bin/kawa-notes; read 2026-12-09), 1: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-notes
-- The notes window's setup (configs/home/.config/fedokawaii/notes.lua; read 2026-12-09), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/home/.config/fedokawaii/notes.lua
+- kawa-notes (bin/kawa-notes; read 2026-12-09), 1: https://github.com/MoeDia/FK1.0/blob/main/bin/kawa-notes
+- The notes window's setup (configs/home/.config/fedokawaii/notes.lua; read 2026-12-09), 1: https://github.com/MoeDia/FK1.0/blob/main/configs/home/.config/fedokawaii/notes.lua
 - Neovim, starting (-u, -n; :help starting, installed), 0.12.6: https://neovim.io/doc/user/starting.html

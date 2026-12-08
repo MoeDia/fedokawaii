@@ -101,7 +101,7 @@ a: Esc
 Next: small tools of the desk, a calculator that knows units, and the folder where downloads arrive.
 
 ## checked
-- fedokawaii's dwl config, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
-- fedokawaii's kawa-screenshot and kawa-record, 1: https://github.com/MoeDia/fedokawaii/tree/main/bin
+- fedokawaii's dwl config, 1: https://github.com/MoeDia/FK1.0/blob/main/src/dwl/config.h
+- fedokawaii's kawa-screenshot and kawa-record, 1: https://github.com/MoeDia/FK1.0/tree/main/bin
 - Satty config, 0.22: https://github.com/gabm/Satty
 - grim, 1.5: https://gitlab.freedesktop.org/emersion/grim

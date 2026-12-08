@@ -101,4 +101,4 @@ a: /var/lib/fedokawaii/last-verify
 Next: the inventory, every program on the desktop in one table.
 
 ## checked
-- The fedokawaii Guide §35, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §35, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

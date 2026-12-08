@@ -96,6 +96,6 @@ a: Super+Shift+Return
 Next: three desks, so each task gets a screen of its own.
 
 ## checked
-- The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl patch, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/dwl.patch
+- The fedokawaii Guide, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl patch, 1: https://github.com/MoeDia/FK1.0/blob/main/src/dwl/dwl.patch
 - dwl config.def.h, v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/config.def.h

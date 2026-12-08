@@ -169,4 +169,4 @@ Next: C, a first program that gcc turns into something the machine runs.
 - Textual docs, Input (focus), 8.2: https://textual.textualize.io/guide/input/
 - Textual docs, Color API (hex, rgb), 8.2: https://textual.textualize.io/api/color/
 - Textual source (default CSS of button.py and input.py), 8.2: https://github.com/Textualize/textual/tree/v8.2.8/src/textual/widgets
-- Fedokawaii design system (ground and text and accent), 2026: https://github.com/MoeDia/fedokawaii/blob/main/docs/design-system.md
+- Fedokawaii design system (ground and text and accent), 2026: https://github.com/MoeDia/FK1.0/blob/main/docs/design-system.md

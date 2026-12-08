@@ -112,4 +112,4 @@ Next: finding things fast: the address bar as a search, a word in the page, your
 - Firefox's own key table, as installed (browser/omni.ja: browser.xhtml's keys and localization/en-US/browser/browserSets.ftl; Alt+1 to Alt+9 on Linux; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/browser/base/content/browser-sets.inc.xhtml
 - Firefox's defaults (browser.sessionstore.max_tabs_undo 25, browser.tabs.warnOnClose false, browser.ctrlTab.sortByRecentlyUsed false), 160.0: https://searchfox.org/firefox-release/source/browser/app/profile/firefox.js
 - Firefox keyboard shortcuts (support.mozilla.org served a robot check to every fetch on 23 Nov 2026; the installed files above are the source), 160: https://support.mozilla.org/kb/keyboard-shortcuts-perform-firefox-tasks-quickly
-- The fedokawaii Guide §14.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §14.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

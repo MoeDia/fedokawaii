@@ -95,5 +95,5 @@ a: fedokawaii snapshots
 Next: git log and diff, looking back through a commit history.
 
 ## checked
-- The fedokawaii Guide §37.1 to §37.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §37.1 to §37.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - snapper, 0.13: https://github.com/openSUSE/snapper

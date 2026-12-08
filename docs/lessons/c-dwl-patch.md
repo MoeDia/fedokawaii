@@ -235,4 +235,4 @@ Next: Rust. A second language that compiles to machine code, whose compiler chec
 - wlroots wlr_scene.h (scene graph, rects, damage), 0.20.2: https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/0.20.2/include/wlr/types/wlr_scene.h
 - dwl 0.9 (98bea2c), dwl.c setup() and updatemons(), v0.9: https://codeberg.org/dwl/dwl/src/tag/v0.9/dwl.c
 - C23 working draft N3220 (6.5.3.6 compound literals, 6.5.6 integer division), 2024: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf
-- Our theme.sh (git apply --reverse --check) and src/dwl/dwl.patch, 2026-11: https://github.com/MoeDia/fedokawaii/blob/main/theme.sh
+- Our theme.sh (git apply --reverse --check) and src/dwl/dwl.patch, 2026-11: https://github.com/MoeDia/FK1.0/blob/main/theme.sh

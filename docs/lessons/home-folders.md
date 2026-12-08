@@ -95,4 +95,4 @@ a: as a folder in the tree
 Next: debugging, everything so far, on one program.
 
 ## checked
-- The fedokawaii Guide §10.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §10.1, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

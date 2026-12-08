@@ -115,4 +115,4 @@ Next: bash loops, which repeat a command for each item in a list.
 ## checked
 - Bash Reference Manual, conditional constructs, 5.3: https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html
 - Bash Reference Manual, bash conditional expressions, 5.3: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html
-- The fedokawaii Guide, Learn, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide, Learn, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

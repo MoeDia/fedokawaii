@@ -109,6 +109,6 @@ a: -i
 Next: every command answers with an exit code, and the prompt shows it when one fails.
 
 ## checked
-- The fedokawaii Guide §11.5, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §11.5, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - GNU coreutils manual, cp, mv and rm invocation, 9.11: https://www.gnu.org/software/coreutils/manual/html_node/Basic-operations.html
 - GIO gio(1), 2.90: https://gitlab.gnome.org/GNOME/glib/-/blob/main/docs/reference/gio/gio.rst

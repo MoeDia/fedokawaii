@@ -98,5 +98,5 @@ a: Esc
 Next: the clipboard history, where that 360 still waits.
 
 ## checked
-- The fedokawaii Guide §14.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl config, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- The fedokawaii Guide §14.1, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl config, 1: https://github.com/MoeDia/FK1.0/blob/main/src/dwl/config.h

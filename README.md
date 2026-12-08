@@ -11,7 +11,7 @@ light mood (**Super+Shift+W** switches). Fast, keyboard-first, one program for e
 
 ## Install
 
-1. Download the `.iso` from the newest [release](https://github.com/MoeDia/fedokawaii/releases).
+1. Download the `.iso` from the newest [release](https://github.com/MoeDia/FK1.0/releases).
 2. Write it to a USB stick (`lsblk` shows which `sdX` the stick is):
    `sudo dd if=fedokawaii-DATE-COMMIT.iso of=/dev/sdX bs=4M oflag=direct status=progress`
 3. Start the PC from the stick, answer one page (your name, the disk, your city) and confirm

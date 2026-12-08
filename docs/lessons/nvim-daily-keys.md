@@ -117,4 +117,4 @@ Next: Harmony, and the map of the whole software stack.
 - Neovim manual (opening and moving between windows), 0.12: https://neovim.io/doc/user/windows/
 - Neovim manual (Space in normal mode), 0.12: https://neovim.io/doc/user/motion/#%3CSpace%3E
 - which-key.nvim (readme, delay), 3aab214: https://github.com/folke/which-key.nvim/tree/3aab2147e74890957785941f0c1ad87d0a44c15a
-- Fedokawaii keymaps.lua, 2026: https://github.com/MoeDia/fedokawaii/blob/main/configs/home/.config/nvim/lua/config/keymaps.lua
+- Fedokawaii keymaps.lua, 2026: https://github.com/MoeDia/FK1.0/blob/main/configs/home/.config/nvim/lua/config/keymaps.lua

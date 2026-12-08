@@ -93,5 +93,5 @@ a: waybar
 Next: the menus behind the bar: quick settings, power and help.
 
 ## checked
-- The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - Waybar wiki, 0.15: https://github.com/Alexays/Waybar/wiki

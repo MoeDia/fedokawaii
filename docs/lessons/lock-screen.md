@@ -97,4 +97,4 @@ a: no
 Next: halving the search, to find a bug in few steps.
 
 ## checked
-- The fedokawaii Guide §6.6, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §6.6, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

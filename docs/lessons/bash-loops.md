@@ -121,4 +121,4 @@ Next: history and [[Ctrl+R]], which bring back a command you already typed.
 ## checked
 - Bash Reference Manual, looping constructs, 5.3: https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html
 - Bash Reference Manual, filename expansion, 5.3: https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html
-- The fedokawaii Guide, Learn, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide, Learn, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

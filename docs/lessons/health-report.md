@@ -108,5 +108,5 @@ a: BOOT
 Next: when a notice asks, how to answer the desktop when it needs you.
 
 ## checked
-- The fedokawaii Guide (the health report), 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii-report --help, 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/fedokawaii-report
+- The fedokawaii Guide (the health report), 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- fedokawaii-report --help, 1: https://github.com/MoeDia/FK1.0/blob/main/configs/setup/fedokawaii-report

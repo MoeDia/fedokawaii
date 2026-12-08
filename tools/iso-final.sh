@@ -28,7 +28,7 @@ if ((release)); then
   keep=$HOME/fedokawaii-installer-$tag
   mkdir -p "$keep" && cp --reflink=auto "$iso" "$iso.sha256" "$keep/" && (cd "$keep" && sha256sum --quiet -c "${iso##*/}.sha256") || exit 1
   git -C "$repo" push origin "refs/tags/$tag" || exit 1
-  gh release create "$tag" "$iso" "$iso.sha256" --repo MoeDia/fedokawaii --title "fedokawaii ${tag#v}" \
+  gh release create "$tag" "$iso" "$iso.sha256" --repo MoeDia/FK1.0 --title "fedokawaii ${tag#v}" \
     --notes "The installer, built from $short: README, Install from the ISO. Download ${iso##*/} below and write it to a USB stick. sha256: $(cut -d' ' -f1 "$iso.sha256"). Proven whole: $(sed -n 's/^.*GREEN: //p' "$dir/record" | tail -n1)" || exit 1
   echo "iso-final: the ISO is on the release $tag; $keep holds a copy and its sha256"
   exit 0

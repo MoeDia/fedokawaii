@@ -94,4 +94,4 @@ a: the package waits
 Next: git, why keep the history at all.
 
 ## checked
-- The fedokawaii update design, §4.5 (kawa-fixer header), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/kawa-fixer
+- The fedokawaii update design, §4.5 (kawa-fixer header), 1: https://github.com/MoeDia/FK1.0/blob/main/configs/setup/kawa-fixer

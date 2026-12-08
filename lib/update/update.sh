@@ -31,7 +31,7 @@ up_labels() { sed 's/ — .*//' | sort -u; }   # (a check's label: its detail af
 # a fake machine before it replaces anything; the system before it kept as this run's snapshot, so a
 # red after it takes it back with the rest, and that tag is never tried again. A toolkit applied from
 # your copy (fedokawaii apply, pull) stays yours: toolkit-from-copy, written by install_toolkit
-UP_ORIGIN=${FEDOKAWAII_ORIGIN:-https://github.com/MoeDia/fedokawaii.git}
+UP_ORIGIN=${FEDOKAWAII_ORIGIN:-https://github.com/MoeDia/FK1.0.git}
 up_git() { as_user env GIT_TERMINAL_PROMPT=0 timeout 600 git -c credential.helper= -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 "$@"; }
 up_toolkit() {   # → back here: this toolkit goes on · else it is replaced and the run starts again from it
   [[ $REPO_DIR == "$TOOLKIT" ]] && on_the_system || return 0

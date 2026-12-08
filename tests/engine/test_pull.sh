@@ -70,7 +70,7 @@ out=$(fedokawaii pull 2>&1); eq "$?" 1; has "$out" "something else"; eq "$(front
 
 case_ "setup's clone adopted (--adopt): moved to ~/dojo/fedokawaii, its origin the public address — a token in it and an old one in secrets.sh dropped"
 fresh; D=$HOME/fedokawaii; git clone -q "$O" "$D"
-git -C "$D" remote set-url origin "https://x-access-token:ghp_abcdefghijklmnopqrstuvwxyz0123@github.com/MoeDia/fedokawaii.git"
+git -C "$D" remote set-url origin "https://x-access-token:ghp_abcdefghijklmnopqrstuvwxyz0123@github.com/MoeDia/FK1.0.git"
 S=$HOME/.config/fedokawaii/secrets.sh; mkdir -p "${S%/*}"
 printf "PROWLARR_API_KEY=abc\nFEDOKAWAII_GITHUB_TOKEN='ghp_old'\n" >"$S"; chmod 600 "$S"
 out=$(fedokawaii --adopt "$D" </dev/null 2>&1); eq "$?" 0 "$out"

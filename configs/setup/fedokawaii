@@ -503,14 +503,14 @@ copy_apply() {   # the copy applied: ShellCheck's advice on the scripts you chan
 
 # ── the clone: the toolkit's source, kept in one place, updated from GitHub ─────────────────
 # ~/dojo/fedokawaii (COPY) is a git clone of the project's public repository (ORIGIN,
-# github.com/MoeDia/fedokawaii: no sign-in, no token). fedokawaii pull brings
+# github.com/MoeDia/FK1.0: no sign-in, no token). fedokawaii pull brings
 # it up to GitHub's newest, then runs the update from it (the clone becomes the toolkit) and,
 # when verify still finds something, repair — one run, root's part through sudo; what it did
 # is logged (PULL_LOG, and root's log) and said in a notice. The clone is also the working
 # copy every change of yours goes through (fedokawaii change · apply), so it is never removed.
 # git never asks for a password (GIT_TERMINAL_PROMPT=0) and uses no stored one (no credential
 # helper): a public repository needs none.
-ORIGIN=${FEDOKAWAII_ORIGIN:-https://github.com/MoeDia/fedokawaii.git}
+ORIGIN=${FEDOKAWAII_ORIGIN:-https://github.com/MoeDia/FK1.0.git}
 SECRETS=${XDG_CONFIG_HOME:-$HOME/.config}/fedokawaii/secrets.sh
 PULL_LOG=${XDG_STATE_HOME:-$HOME/.local/state}/fedokawaii/pull.log
 PULL_REC=${XDG_STATE_HOME:-$HOME/.local/state}/fedokawaii/last-pull   # "EPOCH RESULT FROM TO"

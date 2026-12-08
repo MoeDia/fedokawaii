@@ -105,4 +105,4 @@ Next: branches, trying an idea without risk.
 - Firefox's own key table, as installed (Ctrl+Alt+R: reader-mode-toggle-shortcut-other, Linux; F11; Ctrl+Plus, Ctrl+Minus, Ctrl+0; read 23 Nov 2026), 160.0: https://searchfox.org/firefox-release/source/browser/locales/en-US/browser/browserSets.ftl
 - Firefox's Reader View toolbar (Text and layout, Theme, Close Reader View; reader.font_size one preference), 160.0: https://searchfox.org/firefox-release/source/toolkit/locales/en-US/toolkit/about/aboutReader.ftl
 - Readability, Mozilla's article finder used by Reader View, 160.0: https://github.com/mozilla/readability
-- The fedokawaii Guide §14.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §14.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

@@ -109,7 +109,7 @@ a: ~
 Next: copy, move and remove files, each named by a path.
 
 ## checked
-- The fedokawaii Guide §11.4, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §11.4, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - Bash Reference Manual, Bourne shell builtins (cd), 5.3: https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html
 - Bash Reference Manual, tilde expansion, 5.3: https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html
 - util-linux namei(1), 2.42: https://man7.org/linux/man-pages/man1/namei.1.html

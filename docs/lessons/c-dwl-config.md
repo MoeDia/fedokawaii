@@ -254,4 +254,4 @@ Next: a patch. Change dwl.c itself, save the change as a file, and see it on the
 - GCC manual, C dialect options (-std=c23), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/C-Dialect-Options.html
 - GCC manual, instrumentation options (-fsanitize), 16.2: https://gcc.gnu.org/onlinedocs/gcc-16.2.0/gcc/Instrumentation-Options.html
 - GNU Binutils, nm symbol types, 2.47: https://sourceware.org/binutils/docs/binutils/nm.html
-- Our src/dwl/config.h (SUMI, SHU, repeat_rate, repeat_delay), 2026-11: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- Our src/dwl/config.h (SUMI, SHU, repeat_rate, repeat_delay), 2026-11: https://github.com/MoeDia/FK1.0/blob/main/src/dwl/config.h

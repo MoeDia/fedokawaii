@@ -92,5 +92,5 @@ a: four
 Next: notices, and how to make them wait while you work.
 
 ## checked
-- The fedokawaii Guide, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- fedokawaii's dwl config, 1: https://github.com/MoeDia/fedokawaii/blob/main/src/dwl/config.h
+- The fedokawaii Guide, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- fedokawaii's dwl config, 1: https://github.com/MoeDia/FK1.0/blob/main/src/dwl/config.h

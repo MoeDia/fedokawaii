@@ -116,5 +116,5 @@ a: BACKUP_REMIND_DAYS
 Next: updates, how the system gets new versions, and what it does first to keep a way back.
 
 ## checked
-- The fedokawaii Guide §37.6, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §37.6, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - restic documentation (References: Design), 0.19.1: https://restic.readthedocs.io/en/stable/100_references.html

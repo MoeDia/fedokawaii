@@ -96,4 +96,4 @@ a: one changed place in a file
 Next: a method for finding a bug, in Python.
 
 ## checked
-- The fedokawaii Guide §35.1, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §35.1, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

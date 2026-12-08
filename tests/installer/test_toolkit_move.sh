@@ -17,7 +17,7 @@ fkh pending "bash 5.3-1.fc45 5.3-2.fc45"
 keep built
 
 case_ "no release on GitHub yet: this toolkit goes on, nothing asked of anyone"
-press; eq "$RC" 0 "$(tail -n2 <<<"$OUT")"; called 'git\] .*ls-remote --tags --refs --sort=-version:refname https://github.com/MoeDia/fedokawaii.git v\*'; not_called 'git\] .* clone '
+press; eq "$RC" 0 "$(tail -n2 <<<"$OUT")"; called 'git\] .*ls-remote --tags --refs --sort=-version:refname https://github.com/MoeDia/FK1.0.git v\*'; not_called 'git\] .* clone '
 case_ "GitHub does not answer: said, the update goes on"
 back built; fkh fail-git-ls-remote 1; press; eq "$RC" 0; has "$OUT" "GitHub does not answer: fedokawaii itself stays as it is this time"; called 'replay'
 case_ "a toolkit applied from your copy: the press leaves it, GitHub not even asked"

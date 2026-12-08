@@ -571,7 +571,7 @@ own, and needs no choices.
 
 ## 3.5 Put the project on a second stick
 
-The project lives on GitHub as the public repository `MoeDia/fedokawaii` — a repository
+The project lives on GitHub as the public repository `MoeDia/FK1.0` — a repository
 is a project's folder of files, kept with their history; anyone can download it, no sign-in.
 With the network up, the PC clones it itself (§5.1, route 2); without one, carry it across on
 a second stick, as here.
@@ -592,7 +592,7 @@ warning that all data will be erased.
 archive, as it is now:
 
 ```text
-https://github.com/MoeDia/fedokawaii/archive/refs/heads/main.tar.gz
+https://github.com/MoeDia/FK1.0/archive/refs/heads/main.tar.gz
 ```
 
 It saves as `fedokawaii-main.tar.gz` in *Downloads*.
@@ -966,7 +966,7 @@ desktop is installed and checked by it, through two restarts, while you watch or
 
 ## 5.1 Getting the project onto the machine
 
-The project is on GitHub as `MoeDia/fedokawaii`, public. A Minimal Install
+The project is on GitHub as `MoeDia/FK1.0`, public. A Minimal Install
 has neither `tar` nor `git`, so the first command installs one (the network is up already).
 There are two routes: the stick you made in §3.5, or straight from GitHub.
 
@@ -1031,7 +1031,7 @@ and no token. On the console:
 ```text
 $ sudo dnf install -y git-core
 …
-$ git clone https://github.com/MoeDia/fedokawaii ~/fedokawaii
+$ git clone https://github.com/MoeDia/FK1.0 ~/fedokawaii
 …
 $ cd ~/fedokawaii
 ```
@@ -12674,7 +12674,7 @@ the list in the log); `dnf repoquery --unneeded` shows any that are left (§38.1
 
 ### Fedokawaii itself: update fedokawaii (pull)
 
-New versions of fedokawaii come from its GitHub repository, `MoeDia/fedokawaii` (public).
+New versions of fedokawaii come from its GitHub repository, `MoeDia/FK1.0` (public).
 There is one clone of it on the machine, `~/dojo/fedokawaii` — the same folder chapter 42
 calls the working copy — and you never delete it or clone again:
 
@@ -12689,7 +12689,7 @@ Super+Shift+U → update fedokawaii      (or: fedokawaii pull)
 | repair | only when verify still finds something after the update |
 | the record | the run's output in `~/.local/state/fedokawaii/pull.log`, root's part in `/var/log/fedokawaii.log` too; a notice says how it ended, and the menu's row shows when it last ran |
 
-**No token.** The repository is public (`https://github.com/MoeDia/fedokawaii.git`): pull
+**No token.** The repository is public (`https://github.com/MoeDia/FK1.0.git`): pull
 reads it with no sign-in, and git never asks for a password. A clone whose address is
 anything else — a token written into it, the private address of before — is set back to that
 one, and an old `FEDOKAWAII_GITHUB_TOKEN` line in `secrets.sh` is dropped.
@@ -15293,7 +15293,7 @@ A whole change, start to finish — a wider gap between windows:
    commit (`dwl: gaps 12 px, wider for the 1440p screen`), **P** to push.
 
 **The copy and GitHub.** The project lives on GitHub as the public repository
-`MoeDia/fedokawaii`, and the working copy is a clone of it: `fedokawaii pull` (Super+Shift+U →
+`MoeDia/FK1.0`, and the working copy is a clone of it: `fedokawaii pull` (Super+Shift+U →
 *update fedokawaii*, §36.3) makes it the first time and keeps it current, with no sign-in and
 no token. The clone's `fedokawaii.conf` is GitHub's version. Apply merges your saved settings
 into it (§35.1): a setting you changed through *settings* stays, unless GitHub's file changes

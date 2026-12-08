@@ -147,4 +147,4 @@ Next: no new lesson. This was the last; the daily review keeps what you learnt.
 - Neovim, Lua, 0.12: https://neovim.io/doc/user/lua/
 - Linux man-pages, execve(2) (interpreter scripts), 6.19: https://man7.org/linux/man-pages/man2/execve.2.html
 - Linux man-pages, elf(5) (the first four bytes), 6.19: https://man7.org/linux/man-pages/man5/elf.5.html
-- Our bin/kawa-volume, bin/kawa-panel and bin/kawa-learn, 2026-11: https://github.com/MoeDia/fedokawaii/blob/main/bin/kawa-volume
+- Our bin/kawa-volume, bin/kawa-panel and bin/kawa-learn, 2026-11: https://github.com/MoeDia/FK1.0/blob/main/bin/kawa-volume

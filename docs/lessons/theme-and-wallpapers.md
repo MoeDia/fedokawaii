@@ -99,4 +99,4 @@ a: one link
 Next: halving the search to find a bug.
 
 ## checked
-- The fedokawaii Guide §9.1 and §9.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §9.1 and §9.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

@@ -124,5 +124,5 @@ a: the backup
 Next: JSON and CSV, data other programs can read.
 
 ## checked
-- The fedokawaii Guide §38.2 and §38.4, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §38.2 and §38.4, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - btrfs-scrub(8) and btrfs-filesystem(8), 7.1: https://btrfs.readthedocs.io/en/latest/btrfs-scrub.html

@@ -123,6 +123,6 @@ a: the CPU's temperature
 Next: Firefox from the keyboard alone, without the mouse.
 
 ## checked
-- The fedokawaii Guide §21.2, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- kawa-rgb's source (src/kawa-rgb/kawa-rgb.c, kawa-rgb.service, rgb.conf; read 2026-12-09), 1: https://github.com/MoeDia/fedokawaii/blob/main/src/kawa-rgb/kawa-rgb.c
+- The fedokawaii Guide §21.2, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- kawa-rgb's source (src/kawa-rgb/kawa-rgb.c, kawa-rgb.service, rgb.conf; read 2026-12-09), 1: https://github.com/MoeDia/FK1.0/blob/main/src/kawa-rgb/kawa-rgb.c
 - LACT README, latest release, and lact cli --help (Fedora 45 build from its COPR; read 2026-12-09), 0.10.1: https://github.com/ilya-zlobintsev/LACT

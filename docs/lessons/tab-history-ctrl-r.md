@@ -106,5 +106,5 @@ Next: bash pipes and redirects, which join commands and send their answers to fi
 - Bash Reference Manual, programmable completion and readline, 5.3: https://www.gnu.org/software/bash/manual/html_node/Programmable-Completion.html
 - Bash Reference Manual, command history, 5.3: https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html
 - GNU Readline Library, searching and completion, 8.3: https://tiswww.cwru.edu/php/chet/readline/rluserman.html
-- The fedokawaii Guide §11.8 (Ctrl+R is fzf's list, Tab is ble.sh's menu), 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
-- Where this desktop keeps it (HISTFILE in fedokawaii-home.sh), 1: https://github.com/MoeDia/fedokawaii/blob/main/configs/setup/fedokawaii-home.sh
+- The fedokawaii Guide §11.8 (Ctrl+R is fzf's list, Tab is ble.sh's menu), 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
+- Where this desktop keeps it (HISTFILE in fedokawaii-home.sh), 1: https://github.com/MoeDia/FK1.0/blob/main/configs/setup/fedokawaii-home.sh

@@ -106,4 +106,4 @@ a: a notice
 Next: the debugger, a tool that stops a program at a line.
 
 ## checked
-- The fedokawaii Guide §6.7, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §6.7, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md

@@ -179,7 +179,7 @@ back phase3; mkdir -p "$W$CLONE/.git"; : >"$W$CLONE/.git/fedokawaii-conf-base"; 
 resume --no-reboot; [[ -d $W$CLONE ]] && _ok || _no "your working copy was removed"
 has "$OUT" "~/fedokawaii kept: it is your working copy"
 case_ "a git clone of GitHub's (its origin known): moved to ~/dojo/fedokawaii — the one clone fedokawaii pull updates"
-back phase3; rm -rf "$W$CLONE/.git"; git -C "$W$CLONE" init -q; git -C "$W$CLONE" remote add origin https://github.com/MoeDia/fedokawaii.git; printf '[remote "origin"]\n\turl = https://github.com/MoeDia/fedokawaii.git\n' >>"$W$CLONE/.git/config"   # (the fake git writes no config: has_origin reads it)
+back phase3; rm -rf "$W$CLONE/.git"; git -C "$W$CLONE" init -q; git -C "$W$CLONE" remote add origin https://github.com/MoeDia/FK1.0.git; printf '[remote "origin"]\n\turl = https://github.com/MoeDia/FK1.0.git\n' >>"$W$CLONE/.git/config"   # (the fake git writes no config: has_origin reads it)
 chown -R "$FK_UID:$FK_UID" "$W$CLONE/.git"
 resume --no-reboot; eq "$(state phase)" "done"
 [[ ! -e $W$CLONE && -d $W/home/fkuser/dojo/fedokawaii/.git ]] && _ok || _no "the clone was not moved into place"

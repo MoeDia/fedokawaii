@@ -117,7 +117,7 @@ a: the game's Properties, Compatibility
 Next: the lights in the case and the cooler's little display.
 
 ## checked
-- The fedokawaii Guide §21.1 and setup.sh s_steam, 1: https://github.com/MoeDia/fedokawaii/blob/main/docs/fedokawaii-guide.md
+- The fedokawaii Guide §21.1 and setup.sh s_steam, 1: https://github.com/MoeDia/FK1.0/blob/main/docs/fedokawaii-guide.md
 - Flathub, Steam (com.valvesoftware.Steam; community package, not verified by Valve; read 2026-12-09), 1.0.0.87: https://flathub.org/apps/com.valvesoftware.Steam
 - Steam Support, Steam Deck software and troubleshooting (Properties, Compatibility; read 2026-12-09), 2025-05: https://help.steampowered.com/en/faqs/view/7DD4-C618-182E-0E49
 - Proton README (read 2026-12-09), proton-11.0-3: https://github.com/ValveSoftware/Proton
