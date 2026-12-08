@@ -80,17 +80,14 @@ rm -f "$XDG_RUNTIME_DIR/kawa-drop.open"
 case_ "one ink: no colour, no fill, nothing unseen in the mark at any percent (the design of 16 Nov 2026)"
 for b in 0 80 400 1200 1600; do world; dl Hades "$b" 1600; lacks "$(mark)" "<span" "$b of 1600"; done
 
-case_ "bar --follow (what the bar runs): while anything downloads the arrow drops into its tray — six frames, 8 a second, each its own glyph; the percent beside it"
+case_ "bar --follow (what the bar runs): while anything downloads the mark shows, still (S225.18: no frame drawn for its own sake), the percent beside it"
 world; dl Hades 400 1600
 . "$HOME/.config/fedokawaii/icons.sh"
 kawa-downloads bar --follow >"$TMP/follow" & f=$!; on_exit "kill $f 2>/dev/null"
 sleep 1.2
-n=$(grep -c . "$TMP/follow"); ((n >= 7 && n <= 12)) && _ok || _no "$n lines in 1.2 s (8 a second: about 9)"
-frames=$(python3 -I -c 'import json, re, sys
-for l in open(sys.argv[1]): print(re.sub(r"^(<span [^>]*>.</span>)*", "", json.loads(l)["text"])[0])' "$TMP/follow" | sort -u | wc -l)
-eq "$frames" 6 "all six frames shown (the arrow after the tray's fill)"
-has "$(head -n1 "$TMP/follow")" "$ICON_BAR_DL_0""25%" "the first at rest, then the percent"
-case_ "…the files looked at every 2 s while moving (not 8 times a second): the percent follows"
+eq "$(grep -c . "$TMP/follow")" 1 "one line, then nothing until the percent changes"
+has "$(head -n1 "$TMP/follow")" "$ICON_BAR_DL_0""25%" "the mark at rest, then the percent"
+case_ "…the files looked at every 2 s while one comes: the percent follows"
 dl Hades 800 1600; sleep 2.4
 has "$(tail -n1 "$TMP/follow")" '50%' "the new percent within 2 s"
 case_ "…idle: hidden, and asleep — not a line more, nothing done (a select on its fifo)"

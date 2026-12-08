@@ -13,9 +13,8 @@ mark (hidden while nothing comes in), its menu, and one notice as each download 
                              alone while no total is known yet; empty (hidden) while idle
     kawa-downloads bar --follow
                              the same, long-running — what the bar runs: while anything
-                             downloads the mark moves (its arrow dropping into the tray, 6
-                             frames, 8 a second: design-system §13) and the percent is looked
-                             at every 2 s; idle it is hidden and asleep on a fifo of its own
+                             downloads the mark shows, still (S225.18: nothing on the screen
+                             moves but a window), and the percent is looked at every 2 s; idle it is hidden and asleep on a fifo of its own
                              ($XDG_RUNTIME_DIR/kawa-bar.wake.PID: kawa-dwlstatus --poke and
                              --wake — the watcher's word and its menu's — wake it); lit
                              ("active") while its menu is open (kawa-drop.open)
@@ -215,9 +214,6 @@ def lit():
         return False
 
 
-FRAMES, FPS = 6, 8                                           # the mark's moving arrow (dl-0 … dl-5)
-
-
 def follow():
     """The bar's module, long-running (see the doc): a line each time the mark changes."""
     wake = os.path.join(RUN, f"kawa-bar.wake.{os.getpid()}")
@@ -235,31 +231,25 @@ def follow():
     for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
         signal.signal(sig, bye)
     ic, folder = icons(), browser_folder()
-    items, looked, frame, shown, woke, beat = [], 0.0, 0, None, True, time.monotonic()
+    items, looked, shown, woke = [], 0.0, None, True
     try:
         while True:
             now = time.monotonic()
             if woke or now - looked >= BUSY:
                 items, looked, woke = scan(folder), now, False
-            line = bar_json(items, ic, frame if items else 0, lit())
+            line = bar_json(items, ic, 0, lit())
             if line != shown:
                 print(line, flush=True)
                 shown = line
-            # moving: the next frame on the beat (every 1/8 s from the first, never drifting);
-            # idle: asleep until a word comes
-            if items:
-                beat = max(beat + 1 / FPS, time.monotonic() - 1 / FPS)   # (a late beat: no burst)
-            ready, _, _ = select.select([fd], [], [], max(0.0, beat - time.monotonic()) if items else None)
+            # downloading: looked at again in BUSY s; idle: asleep until a word comes
+            wait = max(0.0, looked + BUSY - time.monotonic()) if items else None
+            ready, _, _ = select.select([fd], [], [], wait)
             if ready:
                 try:
                     os.read(fd, 4096)
                 except OSError:
                     pass
                 woke = True
-            elif items:
-                frame = (frame + 1) % FRAMES
-            if not items:
-                beat = time.monotonic()
     except (BrokenPipeError, KeyboardInterrupt):
         pass
     bye()
