@@ -55,6 +55,13 @@ case_ "the fixer there: its table's reds, in its words, beside yazi's and greetd
 fresh; F=$TMP/fixer; : >"$F"; chmod +x "$F"
 printf 'import sys\nprint("red: mako does not take its config — Failed to parse")\nsys.exit(1)\n' >"$F"
 w=$(FK_FIXER=$F FK_USER=t FK_GREETD=$G bash "$REPO/lib/update/cand-check.sh" 2>/dev/null); has "$w" "red: mako does not take its config — Failed to parse"; lacks "$w" foot
+case_ "the fixer's checks that do not run at all (a crash, a file that is no Python): red, never a silent green"
+printf 'raise SystemExit(__import__("json").loads("{"))\n' >"$F"
+w=$(FK_FIXER=$F FK_USER=t FK_GREETD=$G bash "$REPO/lib/update/cand-check.sh" 2>/dev/null); rc=$?; eq "$rc" 1; has "$w" "red: the configs' own checks did not run (kawa-fixer checks, exit 1: json.decoder.JSONDecodeError"
+printf '#!/bin/sh\nexec true\n' >"$F"
+w=$(FK_FIXER=$F FK_USER=t FK_GREETD=$G bash "$REPO/lib/update/cand-check.sh" 2>/dev/null); rc=$?; eq "$rc" 1; has "$w" "red: the configs' own checks did not run (kawa-fixer checks, exit 1: "
+printf 'print("all well")\n' >"$F"
+w=$(FK_FIXER=$F FK_USER=t FK_GREETD=$G bash "$REPO/lib/update/cand-check.sh" 2>/dev/null); lacks "$w" "did not run"
 case_ "any red: the exit says so"
 fresh; : >"$S/foot-bad"; chk >/dev/null; eq "$rc" 1
 

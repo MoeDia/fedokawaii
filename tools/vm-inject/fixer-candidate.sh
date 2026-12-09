@@ -21,9 +21,12 @@ run --repo "$src" >>"$log" 2>&1 && run 'sudo bash ~/fedokawaii/setup.sh --toolki
 # shellcheck disable=SC2016  # (each check's words: run by eval, in the VM)
 ok() { if eval "$2"; then row held "$1"; else row BROKEN "$1 — failed: $2"; fi; }
 
+tools_in() {   # the VM's state holds neither: written again after each inj_from (a state restored drops them)
 # the stand-in model: an answer from a file, over the socket kawa-fixer is told of by its wrapper
-# (the wrapper is the program's only change: update_steps installs the real one again, after the candidate)
-run 'cat | sudo tee /usr/local/sbin/fk-stub-model >/dev/null; sudo chmod 755 /usr/local/sbin/fk-stub-model' <<'PY'
+# (the wrapper is the program's only change: update_steps installs the real one again, after the candidate; in Python,
+# as the candidate's check runs it with python3 -I: a sh wrapper made those checks crash, which read as green until cand-check said so;
+# its status 'ready': the stand-in is the model, never the 12 GB fetch of up_fix_model)
+  run 'cat | sudo tee /usr/local/sbin/fk-stub-model >/dev/null; sudo chmod 755 /usr/local/sbin/fk-stub-model' <<'PY'
 #!/usr/bin/python3 -I
 import http.server, json, os, socketserver, sys
 class H(http.server.BaseHTTPRequestHandler):
@@ -51,7 +54,7 @@ S("/run/fk-stub.sock", H).serve_forever()
 PY
 # the package: its update makes foot refuse selection-target=both (a value renamed, as a real one could): its
 # scriptlet puts this wrapper over foot, in the copy and on the system alike
-run 'cat | sudo tee /usr/local/sbin/fk-foot-wrap >/dev/null; sudo chmod 755 /usr/local/sbin/fk-foot-wrap' <<'SH'
+  run 'cat | sudo tee /usr/local/sbin/fk-foot-wrap >/dev/null; sudo chmod 755 /usr/local/sbin/fk-foot-wrap' <<'SH'
 #!/bin/bash
 [ -e /usr/bin/foot.real ] || cp -a /usr/bin/foot /usr/bin/foot.real
 cat >/usr/bin/foot <<'WRAP'
@@ -68,11 +71,13 @@ exec /usr/bin/foot.real "$@"
 WRAP
 chmod 755 /usr/bin/foot
 SH
+}
+tools_in
 setup_run() {   # setup_run ANSWER — this press's stand-in, the wrapper over the program
   printf '%s' "$1" | run 'cat | sudo tee /run/fk-stub-answer >/dev/null'
   run 'sudo setsid -f /usr/local/sbin/fk-stub-model >/dev/null 2>&1 </dev/null
        sudo cp -n /usr/local/sbin/kawa-fixer /usr/local/sbin/kawa-fixer.real
-       printf "#!/bin/sh\nKAWA_FIXER_SOCK=/run/fk-stub.sock exec /usr/local/sbin/kawa-fixer.real \"\$@\"\n" | sudo tee /usr/local/sbin/kawa-fixer >/dev/null
+       printf "#!/usr/bin/python3 -I\nimport os, sys\nos.environ[\"KAWA_FIXER_SOCK\"] = \"/run/fk-stub.sock\"\nif sys.argv[1:2] == [\"status\"]:\n    sys.exit(print(\"ready: the stand-in\"))\nos.execv(\"/usr/bin/python3\", [\"python3\", \"-I\", \"/usr/local/sbin/kawa-fixer.real\"] + sys.argv[1:])\n" | sudo tee /usr/local/sbin/kawa-fixer >/dev/null
        sudo chmod 755 /usr/local/sbin/kawa-fixer; sleep 1' >>"$log" 2>&1
 }
 run 'sudo fk-inject-pkg fk-inject-a 1.1 post=/usr/local/sbin/fk-foot-wrap' >>"$log" 2>&1
@@ -93,6 +98,7 @@ ok "and still says in sync"                           'run "sudo bash ~/fedokawa
 # the second: the same breakage, the stand-in refuses — held and told, nothing kept
 inj_from inject
 run --repo "$src" >>"$log" 2>&1 && run 'sudo bash ~/fedokawaii/setup.sh --toolkit' >>"$log" 2>&1
+tools_in
 run 'sudo fk-inject-pkg fk-inject-a 1.1 post=/usr/local/sbin/fk-foot-wrap' >>"$log" 2>&1
 setup_run '{"verdict":"cannot_fix","reason":"the documentation does not show a new name","edits":[]}'; press update; facts >>"$log" 2>&1; run "sudo tail -n 60 $U/cand.log" >>"$log" 2>&1
 ok "no fix: the run ends well"                        '[[ $INJ_RC == 0 ]]'

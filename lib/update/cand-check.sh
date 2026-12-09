@@ -13,7 +13,11 @@ as_him() { runuser -u "$user" -- env HOME="$home" "$@"; }
 configs() {
   local fixer=${FK_FIXER:-/usr/local/sbin/kawa-fixer} out bad cmd g
   if [[ -x $fixer ]]; then   # (its table: foot, mako, mpv, nvim, greetd, the bar's and the lock's CSS)
-    python3 -I "$fixer" checks --user "$user" 2>&1 | sed -n 's/^red: //p'
+    # (its exit is 1 with a line per red; 1 or more and not one red line: the checks themselves did not
+    # run — a crash or a file that is no Python — and that is red too, never a silent green)
+    out=$(python3 -I "$fixer" checks --user "$user" 2>&1); bad=$?
+    sed -n 's/^red: //p' <<<"$out"
+    ((bad == 0)) || grep -q '^red: ' <<<"$out" || echo "the configs' own checks did not run (kawa-fixer checks, exit $bad: $(grep -v '^$' <<<"$out" | tail -n1 | cut -c1-160))"
   else
     as_him foot --check-config >/dev/null 2>&1 || echo "foot does not take its config (foot --check-config)"
     # nvim: its config and plugins at a real start; an error is words on stderr, the status stays 0
