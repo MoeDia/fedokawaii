@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 04:59, its last action: Wed 09 Dec 03:24 lane A sitting ended its turn, next one started
+week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 05:04, its last action: Wed 09 Dec 05:04 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 05:00): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 21 (3.5/h); at that pace the plan is finished Wed 09 Dec 06:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 606k / 2.0M / 444.4M, since the start 5.3M / 15.8M / 1893.2M; sonnet-5-5: 6 h 1k / 64k / 156k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 05:05): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 20 (3.3/h); at that pace the plan is finished Wed 09 Dec 06:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 603k / 2.1M / 440.2M, since the start 5.3M / 15.8M / 1893.8M; sonnet-5-5: 6 h 1k / 64k / 156k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -369,7 +369,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 05:00 Dubai
+# Round 29 pulse, Wed 09 Dec 05:05 Dubai
 
 Plan: 41 cut, 225 done, 1 now, 3 todo
 
@@ -629,6 +629,7 @@ Plan: 41 cut, 225 done, 1 now, 3 todo
 ## Last commits
 
 ```
+61f4b791 Wed 05:00 r29 A: fk-d/fk-e: where the long runs stand (full4 47/195 green; run-all 7/30 held) and what to read next.
 56c7f6ea Wed 04:49 r29 A: fk-f and fk-g prepared: the push and release commands named on fk-f, the close scripted (fk-close.sh, round tooling) on fk-g; neither run yet.
 af0f5808 Wed 04:42 r29 A: fk-e: the final FK1.0 tree cut (039cfd4, only RELEASES.md differs from the proven f1cba02's code); its ISO built twice byte-identical; the ISO's whole proof queued on it after the chain.
 b0a082dc Wed 04:40 r29 A: fk-e: RELEASES.md's proof section final: what was proven from the release's commit (the ISO twice, the install, the update, the refusals) and with its code (the failure cases); the numbers and the ISO's sha256 on the release page, as an ISO cannot hold its own.
@@ -643,7 +644,6 @@ ff0fb428 Wed 04:37 r29 A: fk-e: the ISO itself checked for S225.3 (no round file
 76039a27 Wed 02:59 r29 A: fk-d: the last motion goes (S225.18; found by the code pass): the panel's lantern flicker and fūrin sway with their 150 ms redraw timer (both drawn still, in their old resting pose); chess's piece slide, capture sparks, board unroll, king topple (he lies down at once, the fall's own last drawing) and turning hourglass; typing's idle finger drum, seal stamping and dot wave, its caret blink settings; the recording dot's blink; the installer's and first boot's turning hourglass (the stage, its count, the meter and the time left say it moves on). Each surface now writes nothing while idle (new cases). kawa-panel: a fifo line that raises no longer leaves the panel deaf until the next login (each line in its own try; an unknown app icon falls back), a level set before the state arrives no longer raises, the 1 s --stay close only closes its own hold. design-system.md says these are still. test_panel 860/0, test_record 63/0, test_chess 20/0, chess_destroy 6/0, chess_rules 7/0, chess_year 1/0, test_typing 135/0, test_iso_tools 84/0, static green.
 639ae724 Wed 02:47 r29 A: fk-e prep: tools/iso-final.sh keeps a release tag already on the commit (v1.0) instead of making a date tag; test_iso_tools follows the installer's progress meter to its 7:1 ink (accent_text f88f70, S225.15). 84/0.
 7222e697 Wed 02:43 r29 A: fk-e prep: the README names FK 1.0, FK-1.0.iso with its sha256 check and docs/RELEASES.md; its two desktop figures made again from the tree (tools/kit.sh play, tools/figures.py): the 7:1 inks (they showed the old e7cfa1/cab596), the home's real folders (captures, dojo, downloads, notes: the old ones showed Documents and Downloads FK never makes), the weather and the cursor, both moods judged at 2x.
-101f62da Wed 02:37 r29 A: fk-e prep: docs/RELEASES.md, FK 1.0's release notes and feature list (the proof from the VM filled once it has run). The round's worklist docs/ROUGH.md and a boot note never run (memtest86plus-boot.md) leave the tree; tools/sweep.sh is named in tools/README-tools.md (test_unused 13/0). fk-b6 closed: the fixer bench on Fedora 45 with the real model on the real card, 22 right, 7 held, 0 wrong, 0 bad (the ledger).
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
