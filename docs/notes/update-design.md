@@ -319,7 +319,7 @@ more"; the held row counts families.
 Headless dwl on the real GPU (gles2, the dGPU's render node by path,
 `/dev/dri/by-path/pci-0000:03:00.0-render`, never renderD128: node numbers change) as him, a runtime folder of its own, a throw-away
 home with copies of the installed configs (tools/kit.sh's machinery), the session's autostart:
-pass when within 20 s dwl has committed frames, waybar, mako, kawa-panel and the warm windows are
+pass when within 20 s dwl has committed frames, waybar, mako, foot and kawa-panel are
 running, a shot of the bar is not blank and matches the bar's geometry check
 (tools/regress/bar-geometry), and nothing crashed (coredumps for our programs: none new). A
 container cannot do this (B4 #18: the headless compositor smoke test in verify).
@@ -426,7 +426,7 @@ cannot beat "hold and wait" on is held-only: fixer-limits.md.
 | 11 | a scriptlet fails | the candidate is red → bisect → held; the running system never saw it | run-all pkg_scriptlet |
 | 12 | a library our builds load changes its soname (wlroots deps, libdisplay-info — B3 #17) | the candidate rebuilds dwl and the helpers against it; still red → held | run-all broken_lib |
 | 13 | an option of a config we own renamed or dropped | the candidate's config check red → bisect → the fixer (T47) → kept, or held | tools/fixer-bench.py (the real model), tests/installer/test_update_fixer.sh, tools/vm-inject/fixer-candidate.sh (the real container) |
-| 14 | Mesa breaks the desktop | the candidate's smoke test runs with the real render node bound into the container (Mesa from the candidate, the running kernel) → red → held | run-all broken_mesa |
+| 14 | Mesa breaks the desktop | not seen in the candidate (no render node in the container, §2): the live smoke test after the replay is red → the pinned snapshot restored at the next start → held | run-all broken_mesa |
 | 15 | a new kernel or initramfs does not start (B3 #6, #16) | probation: two failed starts → the previous kernel (grub boot counting); the kernel held; said at login | probation.sh fail |
 | 16 | a boot argument breaks the start | as 15 | probation.sh fail (the same counting) |
 | 17 | the session does not start on the real machine though the candidate passed | the live smoke test red → the pinned snapshot restored at the next start; the rescue screen offers it too | run-all broken_session |
