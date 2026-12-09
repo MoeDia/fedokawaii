@@ -236,6 +236,14 @@ for sig in KILL INT; do
   done
 done
 rm -f "$FKH"/cut-*
+case_ "…and the cut stays inside the fake machine: under a setup.sh of its own (the update's check of a release) only the fake one stops"
+o=$(mktemp -d); printf '"$@"; echo "outer: still here"\n' >"$o/setup.sh"
+back fresh; rm -f "$FKH/cut-count"; echo 3 >"$FKH/cut-at"; echo KILL >"$FKH/cut-sig"; chmod 666 "$FKH"/cut-*
+export -f fk; export FK_INNER W
+out=$(setsid -w bash "$o/setup.sh" bash -c 'fk bash /home/fkuser/fedokawaii/setup.sh --no-reboot >/dev/null 2>&1' 2>&1); rc=$?
+eq "$rc $out" "0 outer: still here" "the outer setup.sh (137: the cut killed it)"
+[[ ! -f $FKH/cut-at ]] && _ok || _no "the fake setup.sh was not cut"
+rm -rf "$o"; rm -f "$FKH"/cut-*
 
 case_ "no network: said plainly before anything is installed; the network back: it goes on"
 back fresh; fkh net off; setup; eq "$RC" 1; has "$OUT" "this machine is not ready"; has "$(sed -n '/^── network/,/^$/p' <<<"$OUT")" "✘" "the readiness check names the network"

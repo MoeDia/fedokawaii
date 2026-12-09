@@ -9,7 +9,7 @@ fkh_log() { printf '%s[%s] %s\n' "$(id -un 2>/dev/null)" "${0##*/}" "$*" >>"$FKH
 # the outermost (a call inside $(…) has a forked setup.sh above it, and a Ctrl+C reaches the real one too).
 # $FKH/cut-on = a regex instead: the first call matching it ("STUB] ARGS…") is the one
 fkh_cut() {
-  local n p=$$ sig pg top=
+  local n p=$$ sig pg top= ns
   if [[ -f $FKH/cut-on ]]; then
     [[ $1 =~ $(cat "$FKH/cut-on") ]] || return 0
     rm -f "$FKH/cut-on"; n="on $1"
@@ -20,7 +20,11 @@ fkh_cut() {
     rm -f "$FKH/cut-at"
   fi
   sig=$(cat "$FKH/cut-sig" 2>/dev/null || echo KILL)
-  while ((p > 1)); do
+  # (inside the fake machine only — its mount namespace: the update's own check of a release runs
+  # this file under the real /usr/bin/bash …/setup.sh, and a cut that walked out to it killed the
+  # check itself, so every good release was refused: round 29's toolkit-good row)
+  ns=$(readlink /proc/$$/ns/mnt)
+  while ((p > 1)) && [[ $(readlink "/proc/$p/ns/mnt" 2>/dev/null) == "$ns" ]]; do
     tr '\0' ' ' <"/proc/$p/cmdline" 2>/dev/null | grep -qE '(^|[ /])setup\.sh( |$)' && top=$p
     p=$(awk '{ print $4 }' "/proc/$p/stat" 2>/dev/null) || break
   done
