@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 06:49, its last action: Wed 09 Dec 06:21 lane A sitting ended its turn, next one started
+week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 06:54, its last action: Wed 09 Dec 06:21 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 06:50): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 7 (1.2/h); at that pace the plan is finished Wed 09 Dec 10:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 480k / 1.5M / 350.3M, since the start 5.4M / 16.1M / 1918.4M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 06:55): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 7 (1.2/h); at that pace the plan is finished Wed 09 Dec 10:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 471k / 1.5M / 331.4M, since the start 5.4M / 16.1M / 1920.7M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -371,7 +371,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 06:50 Dubai
+# Round 29 pulse, Wed 09 Dec 06:55 Dubai
 
 Plan: 41 cut, 225 done, 1 now, 3 todo
 
@@ -631,6 +631,7 @@ Plan: 41 cut, 225 done, 1 now, 3 todo
 ## Last commits
 
 ```
+0f0f2329 Wed 06:51 r29 A: fk-e: toolkit-good's 'Killed' found and fixed: the fake machine's power cut (stubs/_lib.sh fkh_cut) walked up to the outermost setup.sh, and in a real update the release check itself runs under /usr/bin/bash …/setup.sh, so the SIGKILL left the fake machine and killed the check (runuser's bare 'Killed'): every good release was refused. The walk now stays in the fake machine's mount namespace. New case in test_torture (an outer setup.sh survives the cut): red on the old stub (137), green now; test_torture 220/0, test_update_flow 415/0
 21dce67c Wed 06:24 r29 A: fk-d: full4's two reds fixed: the notes window 64x41 (odd rows, centred to the pixel on 1080; design-system §notes), test_launcher reads the icon lookup the code pass made raise-free (76039a27); test_term_float 122/0, test_notes 45/0, test_launcher 227/0, test_design_doc 74/0
 e4412eb8 Wed 06:17 r29 A: fk-e: the row names the after job's new unit and its fixer-candidate re-run
 9fb964a0 Wed 06:15 r29 A: fk-e: the copy's config checks that do not run are red, never a silent green (cand-check.sh; test_cand_check 28/0); fixer-candidate's stand-in wrapper in Python, answering status as ready (no 12 GB fetch), its tools written again after each restored VM state
@@ -645,7 +646,6 @@ deddf401 Wed 05:17 r29 A: fk-e: the tampered row's finding and the after job: th
 61f4b791 Wed 05:00 r29 A: fk-d/fk-e: where the long runs stand (full4 47/195 green; run-all 7/30 held) and what to read next.
 56c7f6ea Wed 04:49 r29 A: fk-f and fk-g prepared: the push and release commands named on fk-f, the close scripted (fk-close.sh, round tooling) on fk-g; neither run yet.
 af0f5808 Wed 04:42 r29 A: fk-e: the final FK1.0 tree cut (039cfd4, only RELEASES.md differs from the proven f1cba02's code); its ISO built twice byte-identical; the ISO's whole proof queued on it after the chain.
-b0a082dc Wed 04:40 r29 A: fk-e: RELEASES.md's proof section final: what was proven from the release's commit (the ISO twice, the install, the update, the refusals) and with its code (the failure cases); the numbers and the ISO's sha256 on the release page, as an ISO cannot hold its own.
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
