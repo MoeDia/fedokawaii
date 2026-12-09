@@ -1,16 +1,17 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-lane A is idle: no row, no open nitpick, nothing new in the inbox | week 39 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 08:59, its last action: Wed 09 Dec 08:56 lane A sitting ended its turn, next one started
+lane A is idle: no row, no open nitpick, nothing new in the inbox | week 39 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 09:04, its last action: Wed 09 Dec 09:00 the day's line written
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 09:00): 0 plan rows open: . Settled in the last 6 h: 4 (0.7/h); at that pace the plan is finished Wed 09 Dec 09:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 335k / 1.1M / 108.3M, since the start 5.4M / 16.3M / 1933.4M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 09:05): 0 plan rows open: . Settled in the last 6 h: 4 (0.7/h); at that pace the plan is finished Wed 09 Dec 09:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 330k / 1.1M / 107.0M, since the start 5.4M / 16.3M / 1933.4M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
 - **Sun 06 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 28 rows, 590 nitpicks; week 79 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 79 °C
 - **Mon 07 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 28 rows, 590 nitpicks; week 86 % until Tue 08 Dec 00:00; login good; disk 494 GB free; highest CPU temperature 51 °C
 - **Tue 08 Dec 09:00, the day before:** 13 rows and 21 nitpicks settled; open now: 20 rows, 599 nitpicks; week 11 % until Tue 15 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 83 °C
+- **Wed 09 Dec 09:00, the day before:** 20 rows and -956 nitpicks settled; open now: 0 rows, 0 nitpicks; week 39 % until Tue 15 Dec 00:00; login good; disk 508 GB free; highest CPU temperature 82 °C
 
 # For your look (each: one picture or one action; nothing of the run waits on it; your no reopens the row)
 
@@ -373,7 +374,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 09:00 Dubai
+# Round 29 pulse, Wed 09 Dec 09:05 Dubai
 
 Plan: 41 cut, 226 done, 3 wait
 
