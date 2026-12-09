@@ -2897,3 +2897,27 @@ Owner, Tue 8 Dec 23:49, on the update system and its AI fixer: "solidify it and 
    - then undo.
    
    Re-run the 46 failure tests (tools/vm-inject run-all) on the final build: all green, or each red fixed. Record the results in docs/RELEASES.md.
+
+## S228
+Owner, Thu 10 Dec 03:50: "don't forget to confirm with me the RGB behaviour and the CPU display cooler behaviour fully working properly, and that you did a performance check with proof, and a design proof yourself that everything is fully coherent, minimal and consistent."
+
+These three proofs come before fk-f (the push). Each result goes in docs/RELEASES.md, and pulse.md gets one line, "PROOF: <name> <result>".
+
+1. **Lights, on this PC's real hardware**, with the FK1.0 build's kawa-rgb and helpers (installed side by side, or from the tree; his session is not restarted). These are S186's rules.
+   - **On:** full colour, the keyboard fully lit, and the cooler display showing the CPU temperature, updating every second.
+   - **Off:** everything goes off at once. The cooler display goes dark and does not stay stuck at 99. The keyboard goes dark in one frame, with no right-side lag. No transitions.
+   - Run on/off 20 times. Record the device's own readbacks: USB transfers to 1a2c:4184, /run/kawa-rgb/status, the keyboard's state, and the time from key to dark, measured.
+   - Any red is fixed with a test.
+   - Write one line saying what he should see, so he can confirm it with his own eyes after the install.
+2. **Performance, measured:**
+   - boot to login and login to desktop, in the VM from the final ISO;
+   - idle CPU and RAM after 10 minutes, VM and headless;
+   - framestat on window open and close (the only motion left), with zero dropped or doubled frames, on this PC's GPU headless;
+   - the update's run time.
+   
+   Compare each number with the last round's (k6) and say better, same or worse. A number that got worse is a finding to fix or explain.
+3. **Design proof, for my own eyes, before the push:**
+   - One sheet of every surface and state in both themes, at 1:1, from the final tree in the kit: bar, menus, launcher, quick settings, power, notices, lock, login, notes, torrents, lessons, chess, typing, Super+U, the terminal and every TUI app, Firefox, the pairing window, and window frames tiled and floating.
+   - Plus one component sheet: keycaps, separators, frames, bands and focus edges side by side.
+   - Push them to the pulse branch as img/final/*.png (cut into pieces under 25 MB), and write "FINAL SHEETS READY" in pulse.md.
+   - **fk-f waits until steer.md has a block saying "final sheets approved" (from me, in the chat).** If I name findings, fix them and push the sheets again.
