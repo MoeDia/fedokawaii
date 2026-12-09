@@ -174,7 +174,9 @@ pkg_conflict() {
 pkg_tampered() {
   from broken-pkg-tampered || return 1; pk fk-inject-a 1.1
   press_bg; phase_is candidate 900 || { end_row BROKEN "never reached the copy"; return 1; }
-  run "sudo sh -c 'for f in $U/tx/packages/*.rpm; do printf x | dd of=\"\$f\" bs=1 seek=2000 conv=notrunc 2>/dev/null; done'" >>"$log" 2>&1
+  # (a byte of the payload, 100 from the end: the signature header's reserved space and file signatures, where
+  # byte 2000 lands, are covered by no digest by rpm's design — a change there is no tampering rpmkeys can see)
+  run "sudo sh -c 'for f in $U/tx/packages/*.rpm; do printf x | dd of=\"\$f\" bs=1 seek=\$((\$(stat -c %s \"\$f\") - 100)) conv=notrunc 2>/dev/null; done'" >>"$log" 2>&1
   press_wait 1800
   ok_if '[[ $(v fk-inject-a) == 1.0 ]] && wait_desktop' "a stored package changed after its download: never in (exit $INJ_RC): $(report)"
 }
