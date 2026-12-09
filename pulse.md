@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 41 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 17:19, its last action: Wed 09 Dec 17:05 lane A sitting ended its turn, next one started
+week 41 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 17:25, its last action: Wed 09 Dec 17:05 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 17:20): 1 plan rows open: lane A 1 (fk-e). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 81k / 301k / 26.6M, since the start 5.5M / 16.6M / 1960.0M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 17:25): 1 plan rows open: lane A 1 (fk-e). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 84k / 305k / 27.1M, since the start 5.5M / 16.6M / 1960.6M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -375,7 +375,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 17:20 Dubai
+# Round 29 pulse, Wed 09 Dec 17:25 Dubai
 
 Plan: 41 cut, 226 done, 1 now, 2 wait
 
@@ -636,6 +636,7 @@ Plan: 41 cut, 226 done, 1 now, 2 wait
 ## Last commits
 
 ```
+00c8a4fd Wed 17:24 r29 A: fk-e: the ISO proof on 6357c0a was red on two boot messages, both fixed at the root. (1) 'Failed to resolve user greetd' at every boot: dracut 111's systemd-tmpfiles module copies every /etc/tmpfiles.d/*.conf into a host-only initrd, which knows no greetd (shown on this PC: a host-only image carries etc/tmpfiles.d/fedokawaii-login.conf); the login's folder line now lives in /usr/local/lib/tmpfiles.d (tmpfiles.d(5), systemd 262), which dracut leaves out, and an install that had it in /etc has its boot images made again once. (2) accounts-daemon at every boot (its tcb warning): Fedora's 90-default.preset enables it on a fresh install; nothing on the desktop asks it, only Flatpak's parental check when Steam starts (D-Bus starts it then): ON_DEMAND_UNITS, our 50-fedokawaii.preset sorts first (systemd.preset(5); systemctl --root preset: enabled without it, disabled with it) and setup switches off an enabled one; verify checks both. The tcb line itself is a known-messages row with its source (accountsservice 26.27.3 src/daemon.c:387, Fedora's SRPM). iso-final's comment: MoeDia/FK1.0 is public. test_verify 210/0 (five new), test_noselfupdate 19/0, test_greeter 90/0, test_setup 241/0, test_conf 162/0, test_hygiene 66/0
 473cd614 Wed 12:49 r29 A: fk-e: on 6357c0a update-green, f45-checks and split-cut green; the rest of the chain and the proof run
 829d9464 Wed 12:09 r29 A: fk-e: wait on after5 on 6357c0a (the whole chain, then the proof); fk-f takes 6357c0a
 dc8913b9 Wed 12:07 r29 A: fk-e: the ISO proof types the password at the lock and the login as LOCK4 has them, with no gate: vm-iso-test still pressed the retired gate's Tab first (LOCK4, 6f85178a, came after the last green ISO run, 9108d71 at 14:44 on 19 Nov), and neither kawa-lockmod nor kawa-greet handles Tab, so GTK would move the focus off the password's line and the password would go nowhere; the lock's typed row is shot before Enter. The facts' lock line counts LOCK4's ground and box (lock-scene.png is retired). test_iso_tools 82/0, test_vm_tools 20/0
@@ -650,7 +651,6 @@ d423cfd8 Wed 12:00 r29 A: fk-e: after4's four reds on 20616a1 were the harness's
 761e0061 Wed 06:55 r29 A: fk-e: the update's desktop check was blind: session-start.sh wanted more than 16 colours in the bar's rows (the old antialiased bar's line), the flat pixel bar draws 7 in either mood (the kit on the GPU, measured), so every update began with 'red before the update: the desktop does not start' and saw nothing after it (the VM's update-button row, 06:25). Now at least 5 (the ground alone is 1); session-start green on the GPU
 0f0f2329 Wed 06:51 r29 A: fk-e: toolkit-good's 'Killed' found and fixed: the fake machine's power cut (stubs/_lib.sh fkh_cut) walked up to the outermost setup.sh, and in a real update the release check itself runs under /usr/bin/bash …/setup.sh, so the SIGKILL left the fake machine and killed the check (runuser's bare 'Killed'): every good release was refused. The walk now stays in the fake machine's mount namespace. New case in test_torture (an outer setup.sh survives the cut): red on the old stub (137), green now; test_torture 220/0, test_update_flow 415/0
 21dce67c Wed 06:24 r29 A: fk-d: full4's two reds fixed: the notes window 64x41 (odd rows, centred to the pixel on 1080; design-system §notes), test_launcher reads the icon lookup the code pass made raise-free (76039a27); test_term_float 122/0, test_notes 45/0, test_launcher 227/0, test_design_doc 74/0
-e4412eb8 Wed 06:17 r29 A: fk-e: the row names the after job's new unit and its fixer-candidate re-run
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
