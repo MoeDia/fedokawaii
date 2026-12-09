@@ -14,7 +14,8 @@
 #            of the same name in /etc/yum.repos.d — a copy there overrides the whole file
 #            (Changes/RepoConfigsInUsr); a Fedora without /usr's folder: a named skip
 # (The splash's frames need a restart and a screen dump: vm-smoke's own run, not here.)
-#   bash tools/vm-inject/f45-checks.sh [VM] [REPO]   (VM f45; REPO this repository's working tree)
+#   [F45_BASE=STATE] bash tools/vm-inject/f45-checks.sh [VM] [REPO]   (VM f45; REPO this repository's working tree;
+#   STATE the VM's saved state to start from, update-green.sh's "pressed")
 # Out: a line a check (ok · red · skip) on stdout, details in /dev/shm/r27/f45-checks/. Exit 0 no
 # red · 1 a red · 2 the VM could not be reached.
 # shellcheck disable=SC2016  # (the commands in single quotes are the VM's: its shell expands them)
@@ -23,7 +24,9 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 vm=${1:-f45} src=${2:-$(cd "$here/.." && pwd)}
 out=${FK_CHECKS_OUT:-/dev/shm/r27/f45-checks}; rm -rf "$out"; mkdir -p "$out"
 run() { bash "$here/vm-run.sh" "$vm" "$@"; }
-{ bash "$here/vm-snap.sh" "$vm" start && run --wait 600 && run --repo "$src"; } >"$out/start.log" 2>&1 \
+# (from update-green.sh's state "pressed": this tree as a real update put it in — never whatever state the
+# row before left, which may be an install older than the tree: its fonts, its programs)
+{ bash "$here/vm-snap.sh" "$vm" revert "${F45_BASE:-pressed}" && bash "$here/vm-snap.sh" "$vm" start && run --wait 600 && run --repo "$src"; } >"$out/start.log" 2>&1 \
   || { echo "f45-checks: the VM $vm could not be reached (start.log)" >&2; exit 2; }
 red=0
 say() { printf '%-9s %s\n' "$1" "$2" | tee -a "$out/summary"; [[ $1 == red ]] && red=1; return 0; }

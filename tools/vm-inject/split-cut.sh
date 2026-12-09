@@ -75,6 +75,7 @@ for st in "${steps[@]}"; do
   { run --repo && run 'sudo cp -a ~/fedokawaii/. /usr/local/lib/fedokawaii/ && sudo install -m 755 ~/fedokawaii/configs/setup/kawa-snap /usr/local/sbin/kawa-snap'; } >>"$log" 2>&1 \
     || { echo "split-cut: the toolkit could not go in" >&2; exit 2; }
   run "$make_files" >>"$log" 2>&1 || { echo "split-cut: his files could not be made" >&2; exit 2; }
+  u=$(run 'id -un')   # (the VM's own user, whose home the subvolumes are in)
   before=$(chk "$files")
   pre=$(chk 'sudo snapper -c root --csvout list --columns number | sed 1d | grep -vx 0 | head -n1')
   arm=$(chk 'sudo bash /usr/local/lib/fedokawaii/setup.sh --layout 2>&1 | tail -n 3; sudo fedokawaii-split state')
@@ -88,13 +89,13 @@ for st in "${steps[@]}"; do
     [[ $state == nested ]] || result+=" state $state"
     end=$(chk "$failed")
     [[ $end == *"a failure made at ${st#fail-}"* ]] || result+=" no reason kept"
-    { grep -qx 'home/you/Downloads' <<<"$end" && grep -qx 'home/you/VM' <<<"$end" && grep -qx '.snapshots' <<<"$end"; } || result+=" not back in root"
+    { grep -qx "home/$u/Downloads" <<<"$end" && grep -qx "home/$u/VM" <<<"$end" && grep -qx '.snapshots' <<<"$end"; } || result+=" not back in root"
     [[ $end == *snapper-ok* && $end != *armed-still* ]] || result+=" snapper or still armed"
     [[ $end == *"next toolkit tries again"* && $end == *state=nested* ]] || result+=" armed again"
   else
     [[ $state == "flat, old copies" ]] || result+=" state $state"
     end=$(chk "$split")
-    for w in "<FS_TREE>/home" "<FS_TREE>/log" "<FS_TREE>/fk" "<FS_TREE>/snapshots" "<FS_TREE>/home/you/Downloads" "<FS_TREE>/home/you/VM"; do
+    for w in "<FS_TREE>/home" "<FS_TREE>/log" "<FS_TREE>/fk" "<FS_TREE>/snapshots" "<FS_TREE>/home/$u/Downloads" "<FS_TREE>/home/$u/VM"; do
       grep -qx -- "$w" <<<"$end" || result+=" no $w"
     done
     grep -qx 'fstab=4' <<<"$end" || result+=" fstab"

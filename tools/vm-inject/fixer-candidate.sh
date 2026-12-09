@@ -53,11 +53,12 @@ if os.path.exists("/run/fk-stub.sock"):
 S("/run/fk-stub.sock", H).serve_forever()
 PY
 # the package: its update makes foot refuse selection-target=both (a value renamed, as a real one could): its
-# scriptlet puts this wrapper over foot, in the copy and on the system alike
+# scriptlet puts this wrapper over foot, in the copy and on the system alike — over the desktop's own build
+# (/usr/local/bin/foot, src/foot/foot.patch), the foot every PATH finds first: Fedora's /usr/bin/foot runs for no one
   run 'cat | sudo tee /usr/local/sbin/fk-foot-wrap >/dev/null; sudo chmod 755 /usr/local/sbin/fk-foot-wrap' <<'SH'
 #!/bin/bash
-[ -e /usr/bin/foot.real ] || cp -a /usr/bin/foot /usr/bin/foot.real
-cat >/usr/bin/foot <<'WRAP'
+[ -e /usr/local/bin/foot.real ] || cp -a /usr/local/bin/foot /usr/local/bin/foot.real
+cat >/usr/local/bin/foot <<'WRAP'
 #!/bin/bash
 case " $* " in
   *" --check-config "*)
@@ -67,9 +68,9 @@ case " $* " in
     fi
     exit 0 ;;
 esac
-exec /usr/bin/foot.real "$@"
+exec /usr/local/bin/foot.real "$@"
 WRAP
-chmod 755 /usr/bin/foot
+chmod 755 /usr/local/bin/foot
 SH
 }
 tools_in
