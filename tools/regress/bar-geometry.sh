@@ -3,7 +3,7 @@
 # measured against docs/design-system.md §8 (the bar a window, S172; S185.2a) to the pixel — Super+U's
 # check after every update (lib/guard.sh desktop_starts) and the release's:
 #   · its box: the border in `rule` on x 8 and 1911, y 8 and 33; inside, the windows' `ground`; the
-#     gold stair (4, 3, 2, 1) a pixel inside each corner; round it the screen untouched (no strip, no keyline)
+#     `yellow` stair (4, 3, 2, 1) a pixel inside each corner; round it the screen untouched (no strip, no keyline)
 #   · every letter, sign and box on rows 16–25 (the arrow 18–23)
 #   · the workspaces: 10 × 10 boxes on x 21, 37, 53, the one you are on in `accent`, the others `text`
 #   · the clock's ink on x 923–996 (its AM/PM in `accent`), the date's ink ending on 906 and the sky's
@@ -28,7 +28,7 @@ for th in dark light; do
   m=$(python3 -I "$here/shots.py" bar "$out/$th/bar.png" "$css") || { echo "bar-geometry: no bar measured" >&2; exit 2; }
   [[ $m == *"box 8 1911 8 33"* ]] || { no "the box: $(grep '^box ' <<<"$m") (want the border on x 8 and 1911, y 8 and 33)"; continue; }
   [[ $(grep '^ground ' <<<"$m") == "ground ground" ]] || no "inside the box $(grep '^ground ' <<<"$m"), not the windows' ground"
-  [[ $(grep '^corners ' <<<"$m") == "corners held" ]] || no "the gold corners are not the stair of 4, 3, 2, 1 a pixel inside the border"
+  [[ $(grep '^corners ' <<<"$m") == "corners held" ]] || no "the corners are not the yellow stair of 4, 3, 2, 1 a pixel inside the border"
   [[ $(grep '^outside ' <<<"$m") == "outside 0" ]] || no "round the box $(grep '^outside ' <<<"$m" | cut -d' ' -f2) pixels drawn (a strip, a keyline)"
   [[ $(grep '^rows ' <<<"$m") == "rows 16 25" ]] || no "the ink on $(grep '^rows ' <<<"$m"), not rows 16 25"
   items=$(grep '^item ' <<<"$m" | cut -d' ' -f2-)
@@ -45,4 +45,4 @@ for th in dark light; do
   [[ $(cut -d' ' -f2 <<<"$kb") == 1872 && $kb == *" 25 muted" ]] || no "the layout (\"us\", muted) does not end 16 px before the arrow, on x 1872: ${kb:-nothing}"
 done
 ((fail)) && exit 1
-echo "bar-geometry: held — the box on 8–1911 × 8–33 in the rule's ink, its ground, the gold stairs, nothing round it, the ink on rows 16–25, the boxes on 21 37 53, the clock on 923–996, 16 px to the date and the sky, the arrow on 1889–1898, the layout 16 px before it, both themes"
+echo "bar-geometry: held — the box on 8–1911 × 8–33 in the rule's ink, its ground, the yellow stairs, nothing round it, the ink on rows 16–25, the boxes on 21 37 53, the clock on 923–996, 16 px to the date and the sky, the arrow on 1889–1898, the layout 16 px before it, both themes"

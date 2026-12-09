@@ -15,7 +15,7 @@
   shots.py edges SHOT Y X0 X1  the first and the last pixel on row Y, between X0 and X1, that is
                                not the ground (a frame's two hairlines), and their centre ×2
   shots.py bar SHOT CSS        the bar measured (docs/design-system.md §8, the bar a window): its
-                               box, its ground, the gold corners, the screen round it, the ink's
+                               box, its ground, the stair corners, the screen round it, the ink's
                                rows, then each piece of ink with its columns, rows and inks named
                                by CSS's tokens (the theme's waybar.css)
   shots.py frames SHOT ROW     two tiled windows' frames (design-system §4, §12) across ROW: each
@@ -99,11 +99,11 @@ def keys(f, region=None):
 
 def bar(f, css):
     """The bar as numbers (docs/design-system.md §8, the bar a window): its box, the ink's rows, the
-    gold corners, the ink between, the screen round it. CSS: the theme's waybar.css (its @define-color
+    stair corners, the ink between, the screen round it. CSS: the theme's waybar.css (its @define-color
     tokens name each ink). Lines:
       box X0 X1 Y0 Y1          the border (`rule`) all round: columns X0, X1, rows Y0, Y1 (else "box none")
       ground TOKEN             the box's inside, its most common colour, by token (else rrggbb)
-      corners held|BAD         the gold stair of 4, 3, 2, 1, a pixel inside the border, in each corner
+      corners held|BAD         the stair of 4, 3, 2, 1 in `yellow`, a pixel inside the border, in each corner
       outside N                pixels round the box that are not the screen's corner colour (0: no strip, no keyline)
       rows R0 R1               the ink's first and last row inside the box (corners left out)
       item X0 X1 R0 R1 TOKEN…  each piece of ink, left to right (a gap over 3 px apart), its inks by token"""
@@ -129,16 +129,16 @@ def bar(f, css):
     cs, n = np.unique(inside.reshape(-1, 3), axis=0, return_counts=True)
     g = cs[n.argmax()]
     out.append("ground " + name(g))
-    gold = next((c for c, n in tok.items() if n == "gold"), None)
+    yellow = next((c for c, n in tok.items() if n == "yellow"), None)   # (the stair's ink is `yellow` by name, never `gold`: design-system §4)
     stair = np.zeros((4, 4), bool)
     for i, w in enumerate((4, 3, 2, 1)):
         stair[i, :w] = True
-    ok = gold is not None
+    ok = yellow is not None
     for flip_y, flip_x in ((0, 0), (0, 1), (1, 0), (1, 1)):
         ys = slice(y1 - 5, y1 - 1) if flip_y else slice(y0 + 2, y0 + 6)
         xs = slice(x1 - 5, x1 - 1) if flip_x else slice(x0 + 2, x0 + 6)
         want = stair[::-1 if flip_y else 1, ::-1 if flip_x else 1]
-        got = (im[ys, xs] == gold).all(axis=-1) if ok else want
+        got = (im[ys, xs] == yellow).all(axis=-1) if ok else want
         ring = np.ones((6, 6), bool)                               # (the pixel of air between it and the border)
         ring[1:5, 1:5] = False
         ry = slice(y1 - 6, y1) if flip_y else slice(y0 + 1, y0 + 7)

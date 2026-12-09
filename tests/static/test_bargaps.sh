@@ -82,7 +82,7 @@ case_ "no module of the bar holds a fixed width — but the date's part and the 
 bad=$(grep -nE 'min-width: *[0-9]+px' "$CSS" | grep -vE 'min-width: *(0|1)px|^[0-9]+:#custom-(date|weather) \{ min-width')
 [[ -z $bad ]] && _ok || _no "$bad"
 
-case_ "the bar is a window (S172), from the style and the face: its box 8 px from the top and the sides, 26 rows (the border, 7, the letters' 10, 7, the border), the windows' tops on y 42; its ground the windows', its border the thin rule's, a gold stair in each corner; the boxes on x 21, 37, 53, the arrow's end on x 1898; the clock's ink on the screen's middle, the date 16 px before it and the sky 16 px after; no keyline, no tick"
+case_ "the bar is a window (S172), from the style and the face: its box 8 px from the top and the sides, 26 rows (the border, 7, the letters' 10, 7, the border), the windows' tops on y 42; its ground the windows', its border the thin rule's, a yellow stair in each corner; the boxes on x 21, 37, 53, the arrow's end on x 1898; the clock's ink on the screen's middle, the date 16 px before it and the sky 16 px after; no keyline, no tick"
 out=$(python3 -I - "$REPO" 2>&1 <<'EOF'
 import json, re, sys
 from PIL import Image, ImageDraw, ImageFont
