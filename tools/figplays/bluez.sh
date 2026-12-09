@@ -1,4 +1,4 @@
-# sourced by a kit play (tools/sheets.sh, bt-play.sh), $REPO set: a stand-in BlueZ (docs/build/render/lib/fakebluez.py)
+# sourced by a kit play (bt-play.sh), $REPO set: a stand-in BlueZ (docs/build/render/lib/fakebluez.py)
 # on a bus of the kit's own, never his; pairing: kawa-quick's own call with the tree's inks
 bluez() {
   case $XDG_RUNTIME_DIR in /run/user/*) echo "bluez: not in a kit" >&2; return 1 ;; esac

@@ -625,7 +625,7 @@ do_facts() {
     printf "secure boot: "; mokutil --sb-state 2>/dev/null || echo unknown
     printf "password hash in the logs: "; sudo sh -c "grep -l \"\\\$y\\\$\" /var/log/anaconda/* /root/*.cfg /var/log/fk-post.log /var/log/fedokawaii.log 2>/dev/null" | wc -l
     printf "the installer left behind: "; ls -d /etc/systemd/system/fedokawaii-resume.service* /var/lib/fedokawaii/first-boot 2>/dev/null | wc -l
-    printf "the toolkit holds the round: "; ls -d /usr/local/lib/fedokawaii/.claude /usr/local/lib/fedokawaii/CLAUDE.md /usr/local/lib/fedokawaii/tools/claude-loop.sh 2>/dev/null | wc -l
+    printf "the toolkit holds the round: "; ls -d /usr/local/lib/fedokawaii/.claude /usr/local/lib/fedokawaii/CLAUDE.md 2>/dev/null | wc -l
     printf "console= on the kernel line: "; tr " " "\n" </proc/cmdline | grep -cx "console=tty[0-9]*"
     printf "splash crashes this boot: "; journalctl -b --no-pager 2>/dev/null | grep -c "plymouthd.*\(SEGV\|dumped core\)"
     printf "firmware: "; rpm -q linux-firmware amd-gpu-firmware realtek-firmware amd-ucode-firmware 2>&1 | grep -c "not installed"; 

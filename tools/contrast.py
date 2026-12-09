@@ -214,8 +214,7 @@ def app_pairs(m):
 
 def word_pairs(m):
     """S206.3b, S225.15: every word ink on every ground words stand on, by the WCAG 2 ratio — strong, text, muted,
-    faint and accent_text (the vermilion's words: the bar's PM) 7 : 1 (SC 1.4.6, w3.org/TR/WCAG22, read 23 Nov 2026).
-    tools/text-contrast.py measures the same on the gallery's shots."""
+    faint and accent_text (the vermilion's words: the bar's PM) 7 : 1 (SC 1.4.6, w3.org/TR/WCAG22, read 23 Nov 2026)."""
     p = P[m]
     grounds = dict(ground=p["ground"], surface=p["surface"], view=p["view"], key=p["key"], tile=_wada.palette()[2][m])
     return [(f"the words ({m})", f"{r} on {g}", p[r], bg, WORDS)

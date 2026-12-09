@@ -7,8 +7,7 @@ built from the parts below and nothing else, every number it uses is written her
 of design is made here first, then in the code (`tests/static/test_design_doc.sh` reads the
 numbers back against the configs of every surface already rebuilt to it, §14).
 The sections keep their numbers (scripts cite them: §7 is "text screens" wherever it is named).
-Its parts list, measured off the build in both themes with a reference crop each, is `docs/components.md`
-(S220.1: `tools/components.py`); where the two disagree, that file names the finding and the row that settles it.
+Where a surface and this file disagree, the surface is wrong: it is changed to what is written here.
 
 ## 0. The world: two moods
 
@@ -99,7 +98,7 @@ is not its "large-scale text" (18 pt, about 24 px). `faint` (what is not there y
 (the vermilion's words: the bar's PM) were lifted to it along their own lines (tools/wada-palette.py, S225.15); the
 light `muted` with them, to 9 : 1, so faint, muted and text stay three steps. The marks (`asagi`, ink on the seal)
 keep 3 : 1 and carry no words to read. Measured twice: `tools/contrast.py` on the files (the table
-below, tests/static/test_contrast.sh), `tools/text-contrast.py` on the gallery's shots (`tools/sheets.sh`: every pixel
+below, tests/static/test_contrast.sh), and by the WCAG 2 ratio on the surfaces as drawn (every pixel
 of a word ink against the real ground beside it; 23 Nov: 258 shots, 37 pairs, none under its floor).
 
 Contrast — by APCA first (APCA-W3 0.0.98G, its Lc: light words on a dark ground read weaker than
@@ -276,7 +275,7 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
 
 ## 4. Parts
 
-- **Frame, fixed** (S221, his pick A, Sun 6 Dec 2026 11:14; the border sheet `img/components/border-sheet.png`):
+- **Frame, fixed** (S221, his pick A, Sun 6 Dec 2026 11:14):
   the bar and every window, **tiled or floating** (S222, Tue 8 Dec 2026: a floating app window "is an app window, so
   it takes A's frame"), wear one frame — a 1 px hairline round it, its corner pixels **drawn** (a square
   corner), a **stair** in each corner a pixel inside the hairline (rows of 4, 3, 2 and 1 px from 2,2 of the corner,
@@ -285,9 +284,9 @@ selected row's band is `band` (dark `242321`, light `d9d3b1`), the inset `0e0d0b
   and an unfocused one: only the hairline changes per state (below, §12). It replaces the approved picture's 7-step
   window stair (`final-bar-desktop-dark.png`, O139): his pick draws 4 … 1 on windows too. A window floating (by a
   rule of config.h: the system menu, notes, the clipboard, btop, kawa-dialog, polkit, imv; by Super+Shift+Space
-  or in the floating layout, Super+Y) changes nothing of its frame. `tools/components.py --same
-  bar-frame,window-frame` (and `…,window-frame-focus`, `…,window-frame-float`: btop over the desk) compares them
-  pixel by pixel on the gallery (corners, two rows under, the column right).
+  or in the floating layout, Super+Y) changes nothing of its frame. Compared pixel by pixel
+  (corners, two rows under, the column right), the bar's frame, a tiled window's, a focused one's and a floating
+  one's (btop over the desk) are the same.
 - **Frame, floating** — for everything of the desktop's own that floats over the desk (not an app window, S222):
   panels, menus, the launcher, quick settings, the power menu, notices, tooltips, the level display. A 1 px hairline round it, its four corner
   pixels left out (the corner is not a sharp square), and a shadow

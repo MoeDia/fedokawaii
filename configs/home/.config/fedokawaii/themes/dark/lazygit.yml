@@ -1,7 +1,7 @@
 # ~/.config/fedokawaii/themes/dark/lazygit.yml — lazygit's config for one mood, written by tools/build-themes.py from tools/lazygit.yml;
 # LG_CONFIG_FILE (/etc/profile.d/fedokawaii-home.sh) names ~/.config/fedokawaii/current/lazygit.yml, so a
 # lazygit started after a theme switch takes the new mood. Colours by ANSI name → foot's palette, and
-# one hex: the frames (S223, docs/components.md): the panel you are in has a vermilion frame, like the
+# one hex: the frames (S223, docs/design-system.md): the panel you are in has a vermilion frame, like the
 # focused window; the others the mood's quiet edge2, their titles too.
 gui:
   nerdFontsVersion: ""          # (no file icons: the Nerd Font's would stand among the pixel ones)

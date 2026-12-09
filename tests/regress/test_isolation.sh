@@ -22,7 +22,7 @@ has "$(grep -E '^fence=' "$hl")" "--kill-child" "a run outliving its dwl"
 grep -q 'hl-dwl.sh' "$REPO/tools/kit.sh" && _ok || _no "tools/kit.sh no longer goes through hl-dwl.sh"
 item r27-incident-kill "hl-dwl.sh: unshare --pid --kill-child; tools/kit.sh inside it"
 
-case_ "the kit's ground under every scene is the desk's colour, as sheets.sh paints it (O75.1), not the windows' ground"
+case_ "the kit's ground under every scene is the desk's colour, as the gallery paints it (O75.1), not the windows' ground"
 sw=$(grep -E 'swaybg' "$REPO/tools/kit.sh")
 has "$sw" 'C_DESK' "tools/kit.sh paints swaybg with C_DESK"
 [[ $sw != *'$C_GROUND'* && $sw != *'C_GROUND'* ]] && _ok || _no "tools/kit.sh still paints C_GROUND under its scenes"

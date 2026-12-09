@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/prepush.sh — never again, before a push to main (owner, 26 Oct 01:48: "run them all before
 # every push"): the commit, in a throw-away copy, through
-#   1 the whole suite (tests/run.sh; the never-again list and its checks are its regress area)
+#   1 the whole suite (tests/run.sh; the never-again checks are its regress area)
 #   2 the headless set (tools/regress/run.sh on the real GPU, with the commit's own dwl: its patch on the
 #     pinned source, built in the copy; the tree in ~/.local/src/dwl may be older or ahead; no GPU here: said, not run)
 #   3 fedokawaii verify, on the installed system (when sudo needs no password; else said, not run)
@@ -9,8 +9,7 @@
 #     bash tools/prepush.sh --install  the git hook of this clone (every worktree's): a push to main
 #                                      runs this; other branches pass untouched
 #     --hook                           git's own call: the refs on stdin
-# A tree that passed is not run twice (its hash in .git/fedokawaii-prepush-ok). What failed is said,
-# with the owner's items it breaks (tools/regress/items.py blame).
+# A tree that passed is not run twice (its hash in .git/fedokawaii-prepush-ok). What failed is said.
 # Exit 0 all held · 1 broken · 2 misuse or nothing to run.
 set -u
 common=$(git rev-parse --git-common-dir 2>/dev/null) || { echo "prepush: not in a clone" >&2; exit 2; }
@@ -70,8 +69,7 @@ run_all() {   # run_all COMMIT
     printf '%s\n' "$tree" >"$mark"
     echo "prepush: ${sha:0:7} held"
   else
-    echo "prepush: ${sha:0:7} BROKEN — not pushed; what he reported that it breaks:"
-    python3 -I -B "$tmp/tools/regress/items.py" blame "$log" 2>/dev/null
+    echo "prepush: ${sha:0:7} BROKEN — not pushed (the log: $log)"
   fi
   return "$rc"
 }

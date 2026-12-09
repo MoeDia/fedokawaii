@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# stub cliphist (shoot.sh): a plausible clipboard history in cliphist's "id<TAB>preview"
+# stub cliphist (a kit play): a plausible clipboard history in cliphist's "id<TAB>preview"
 # format (newest first), including an image entry, Japanese and Arabic text
 case ${1:-} in
   list) printf '%s\n' \

@@ -1,3 +1,0 @@
-#!/bin/sh
-# the screenshot kit's gtklock: 4.0.0 built against Fedora's GTK (/opt/r18)
-LD_LIBRARY_PATH=/opt/r18/usr/lib:/opt/fk-stack/lib exec /opt/r18/usr/bin/gtklock "$@"

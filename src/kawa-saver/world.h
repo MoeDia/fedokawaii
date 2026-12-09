@@ -11,7 +11,7 @@
  *   the air        1/2 size: embers rising (dark), gold dust and petals falling (light)
  *   the seal       the time, stamped at another third of the frame every minute, its digits cut out: the painting shows faintly through them
  *
- * A scene that says `plain` (design v9, 17 Nov 2026: tools/build-lock.py — the night with its lantern out but for an ember,
+ * A scene that says `plain` (design v9, 17 Nov 2026: tools/build-lock4.py — the night with its lantern out but for an ember,
  * the sun a ring) is the painting and its strips and nothing else: no shade, haze, air or seal, nothing soft, nothing
  * moving (S225.18: its strips stand at their first frame). It comes at once, as the lock does, and leaves
  * at once: dwl rolls it up off the desktop, or lets the lock under it — the same picture, awake — show.
@@ -228,7 +228,7 @@ static bool read_palette(const char *home)
 	return true;
 }
 
-/* the mood (current's link), its words (saver-scene.txt: tools/build-saver.py) and its strips */
+/* the mood (current's link), its words (saver-scene.txt: tools/build-lock4.py) and its strips */
 static bool read_art(const char *home)
 {
 	char cur[4096], link[64], p[4200], line[256];

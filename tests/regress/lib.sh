@@ -1,6 +1,6 @@
 # shellcheck shell=bash
-# tests/regress/lib.sh — what the never-again checks share (tools/regress/README.md is the list):
-# each leaves a line naming the owner's items and what it measured, on top of the harness's cases.
+# tests/regress/lib.sh — what the never-again checks share (each check is tools/regress/NAME.sh):
+# each leaves a line naming what it guards and what it measured, on top of the harness's cases.
 . "$(dirname "${BASH_SOURCE[0]}")/../lib/harness.sh"
 
 # item "ID…" WORDS — the line a check leaves: whose report it guards, what it measured

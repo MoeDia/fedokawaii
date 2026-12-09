@@ -13,8 +13,7 @@
 #                of the installed ones: the theme folders, foot's colours, GTK, nvim's colours
 #     --tui      "COLSxROWS:FILE" — the tui scene: a floating terminal that size running the
 #                script FILE (a mock screen, a screen under work), shot when it has drawn
-#                (--tui-wait S: S seconds in, default 3 — a screen several keys deep, typed by
-#                tools/kit-keys.py, may need more)
+#                (--tui-wait S: S seconds in, default 3 — a screen several keys deep, may need more)
 #     --play     FILE — the play scene: FILE run inside, in the words of tools/kit-play.sh (the
 #                pointer, the keys, shots by name): a menu opened by a click, hovered, used
 #     --time     the longest the whole run may take, seconds (default 120: a long play needs more)

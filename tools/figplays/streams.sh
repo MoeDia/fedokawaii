@@ -1,4 +1,4 @@
-# sourced by a kit play (tools/sheets.sh, wm-play.sh): a pipewire of the kit's own, in the kit's runtime folder,
+# sourced by a kit play (wm-play.sh): a pipewire of the kit's own, in the kit's runtime folder,
 # with no sound card (wireplumber's hardware off): one silent-ended sink, "speakers", and two mpv streams on it
 streams() {
   case $XDG_RUNTIME_DIR in /run/user/*) echo "streams: not in a kit" >&2; return 1 ;; esac

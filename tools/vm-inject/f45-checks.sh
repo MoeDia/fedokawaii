@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/vm-inject/f45-checks.sh — what a new Fedora brings, checked in a harness VM that has run
-# tools/vm-smoke.sh (the desktop installed): .claude/notes/f45-changes.md "What gets built" 2.
+# tools/vm-smoke.sh (the desktop installed): docs/notes/f45-facts.md.
 #   python   every Python program of ours (tracked *.py and python shebangs) compiled by the VM's
 #            python3 with warnings as errors, and each module they import loaded with
 #            DeprecationWarning as an error — a fresh interpreter a module

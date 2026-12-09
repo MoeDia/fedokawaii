@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/menus/test_panel.sh — kawa-panel, quick settings (a plain menu), the sound panel and the
 # brightness slider on screen. Its window needs a screen, so what is tested is everything but
-# the drawing (which the real one is measured for in docs/build: placement 8 px under the bar
+# the drawing (which the real one is measured for in the kit: placement 8 px under the bar
 # and from the edge, the 8 × 24 grid of docs/design-system.md §3): the layout (quick settings in
 # the family, v9-spec 4: two pages of rows 24 apart in groups 8 further — the two levels as pips,
 # the switches, the way to the rest —, the frame's box and the shadow that makes the window), each

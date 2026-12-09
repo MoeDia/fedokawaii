@@ -3,8 +3,8 @@
 counts as used when another file (outside .claude) names its basename, or its stem (over five letters,
 as an import or a call does); when it sits in a tree theme.sh installs whole (configs/home, configs/system),
 is a test area's test_*.sh (tests/run.sh) or a lesson (docs/lessons); or when tests/static/unused.waive
-lists it (a glob) with the file that reads it by a folder or by discovery. Round machinery (.claude, tools/run,
-claude-loop.sh, start.sh, r27/r28 names) is left to T62, which removes it.
+lists it (a glob) with the file that reads it by a folder or by discovery. .claude (the development notes, not
+part of a release) is neither judged nor counted as a reader.
 
     python3 -B -I tests/static/unused.py [ROOT]
 
@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 
-ROUND = re.compile(r"^\.claude/|^tools/run/|^tools/(claude-loop|start)\.sh$|(^|/)r2[78][-_.]|-r2[78]\b|round2[78]")
+ROUND = re.compile(r"^\.claude/")
 WHOLE = ("configs/home/", "configs/system/", "docs/lessons/")
 TEST = re.compile(r"^tests/[^/]+/test_[^/]*\.sh$")
 SKIP = {".git", "__pycache__", ".ruff_cache"}

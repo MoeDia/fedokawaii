@@ -103,7 +103,7 @@ if ((SANDBOX)); then
     tail -n 3 <<<"$o" | while IFS= read -r l; do info "$l"; done
     ((r == 0)) && pass "the torture suite passed" || fail "the torture suite" "its lines above; the whole: bash $t"
   else warn "no clone with the tests at ~/dojo/fedokawaii" "fedokawaii copy makes one"; fi
-  section "never again (every issue the owner reported: tools/regress/README.md)"
+  section "never again (each reported issue has a check in tools/regress/)"
   if [[ -f $TK/tests/run.sh && -f $TK/tools/regress/run.sh ]]; then
     o=$(cd "$TK" && runuser -u "$U" -- env HOME="$h" bash tests/run.sh regress 2>&1); r=$?
     tail -n 1 <<<"$o" | while IFS= read -r l; do info "$l"; done

@@ -2,7 +2,7 @@
 # tests/static/test_voice.sh — one voice (S206.3a): every string the desktop shows uses the glossary's word for a thing,
 # never one the glossary says never to (docs/design-system.md §16), and no label starts with a capital (§2: words are
 # lower case, proper names keep theirs) — tools/voice.py reads the strings; and the light muted and faint the 7 : 1
-# rule asked for (S206.3b) stay where tools/contrast.py and tools/text-contrast.py measured them.
+# rule asked for (S206.3b) stay where tools/contrast.py measured them.
 . "$(dirname "$0")/../lib/harness.sh"
 sandbox
 

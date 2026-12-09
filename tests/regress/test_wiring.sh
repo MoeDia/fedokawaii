@@ -8,7 +8,7 @@ sandbox
 git config --global user.name t; git config --global user.email t@t
 git config --global init.defaultBranch main
 C=$TMP/clone; mkdir -p "$C/tests" "$C/tools/regress"; cd "$C" || exit 1
-git init -q; cp "$REPO/tools/prepush.sh" tools/; cp "$REPO/tools/regress/items.py" tools/regress/
+git init -q; cp "$REPO/tools/prepush.sh" tools/
 printf '%s\n' '#!/bin/bash' 'echo suite >>"$RAN"; exit "${SUITE_RC:-0}"' >tests/run.sh
 printf '%s\n' '#!/bin/bash' 'echo "headless $*" >>"$RAN"; exit "${HEADLESS_RC:-0}"' >tools/regress/run.sh
 git add -A; git commit -qm first

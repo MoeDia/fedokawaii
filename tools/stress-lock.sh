@@ -3,7 +3,7 @@
 # headless dwl (the lock-tanuki-proof's fence: own runtime dir and home, PAM stand-in with fake words, nothing of the
 # session). Each cycle: lock, one wrong try, the right word, the unlock. After all: dwl alive, every gtklock rc 0,
 # no gtklock left, no core dump, dwl's memory not growing by more than 20 MB from cycle 10 to the last.
-# Heavy: start it through ~/.local/share/r29/r29-run (S216.3). Exit 0 usable, 1 not. Summary: /var/tmp/kawa-stress/lock/summary.txt
+# Heavy: start it through systemd-run --user -p Nice=10 -p MemoryMax=4G. Exit 0 usable, 1 not. Summary: /var/tmp/kawa-stress/lock/summary.txt
 set -eu
 n=${1:-200}; mood=${2:-dark}
 repo=$(cd "$(dirname "$0")/.." && pwd)

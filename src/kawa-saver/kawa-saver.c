@@ -1,7 +1,7 @@
 /*
  * kawa-saver — the screensaver: the lock asleep (the owner, 4 Nov: "an upgrade to match the new design"; one
  * world with the lock — since design v9, 17 Nov 2026, the night with its lantern out but for an ember, the sun a
- * ring: a `plain` scene, tools/build-lock.py; still, it comes and leaves at once (S225.18), world.h. What is
+ * ring: a `plain` scene, tools/build-lock4.py; still, it comes and leaves at once (S225.18), world.h. What is
  * said below of the painting, its shade, air and seal, and of the world waking, is a scene's that is not plain).
  *
  *   kawa-saver         now (a look at it: any input ends it, nothing locks)

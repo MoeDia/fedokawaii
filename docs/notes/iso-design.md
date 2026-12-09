@@ -250,7 +250,7 @@ Screens saved as PNG at menu, each question, progress, restarting, login; both m
 ## 9. What changes in the plan
 
 - **T56**: `%post` seeds `with-theme` and `fedokawaii.conf`; `product.img` masks three units and replaces `anaconda.service` (section 6); the erase in `%pre` (section 3); the stick check by files, `fk-sums` (section 5); drop `lorax`/`mkksiso` and `isomd5sum` from the build-only list (`xorriso` and `mtools` remain); no container or VM needed to build. "Terminus/our console font" → our PSF2. Question TUI in Python, not bash (no `stty`, `tput`, `clear`). `theme.sh` gets PNG words for Secure Boot.
-- **`f45-changes.md` line 81**: kmscon is not in the installer's image. `-kmscon` in the kickstart, and the VM harness's kickstart should match when T46 moves it to F45, otherwise harness and product differ.
+- **the F45 change list**: kmscon is not in the installer's image. `-kmscon` in the kickstart, and the VM harness's kickstart should match when T46 moves it to F45, otherwise harness and product differ.
 - **T57**: as section 8; add the rows that are new here.
 - **T42/T45**: a marker for "installed", written last by `%post`. If a rollback ever loses it, the only cost is that a booted stick asks again; the erase page still stands in the way.
 - **T50**: the Learn piece "installing from the ISO", once T57 has its screens: F11 at power-on on his board, the stick's UEFI line (I§12.4).

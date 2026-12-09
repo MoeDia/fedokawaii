@@ -10,7 +10,7 @@
 #     config N    N rounds of the bar's and the notifier's config empty, garbage, missing, read-only, each started on it, then restored
 #     fonts N     N rounds of the bar's and the notifier's pixel families named as one that is not installed, each started on it, then restored
 #     kill N      the bar and the notifier killed N times (default 50), each time started again by the kit's supervision or by hand
-# Heavy runs (themes 500): start them through ~/.local/share/r29/r29-run (it sets WorkingDirectory) or systemd-run --user -p WorkingDirectory=$PWD -p Nice=10 -p MemoryMax=4G -p CPUWeight=20 (S216.3).
+# Heavy runs (themes 500): start them through systemd-run --user -p WorkingDirectory=$PWD -p Nice=10 -p MemoryMax=4G -p CPUWeight=20.
 # Exit 0 usable at the end, 1 not, 2 misuse. Summary: DIR/summary.txt (default /var/tmp/kawa-stress/CASE).
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
