@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 40 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 12:04, its last action: Wed 09 Dec 11:41 lane A sitting ended its turn, next one started
+week 40 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 12:09, its last action: Wed 09 Dec 11:41 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 12:05): 0 plan rows open: . Settled in the last 6 h: 4 (0.7/h); at that pace the plan is finished Wed 09 Dec 12:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 133k / 461k / 39.3M, since the start 5.5M / 16.5M / 1948.8M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 12:10): 0 plan rows open: . Settled in the last 6 h: 4 (0.7/h); at that pace the plan is finished Wed 09 Dec 12:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 137k / 473k / 41.7M, since the start 5.5M / 16.5M / 1951.4M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -375,7 +375,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 12:05 Dubai
+# Round 29 pulse, Wed 09 Dec 12:10 Dubai
 
 Plan: 41 cut, 226 done, 3 wait
 
@@ -635,6 +635,8 @@ Plan: 41 cut, 226 done, 3 wait
 ## Last commits
 
 ```
+829d9464 Wed 12:09 r29 A: fk-e: wait on after5 on 6357c0a (the whole chain, then the proof); fk-f takes 6357c0a
+dc8913b9 Wed 12:07 r29 A: fk-e: the ISO proof types the password at the lock and the login as LOCK4 has them, with no gate: vm-iso-test still pressed the retired gate's Tab first (LOCK4, 6f85178a, came after the last green ISO run, 9108d71 at 14:44 on 19 Nov), and neither kawa-lockmod nor kawa-greet handles Tab, so GTK would move the focus off the password's line and the password would go nowhere; the lock's typed row is shot before Enter. The facts' lock line counts LOCK4's ground and box (lock-scene.png is retired). test_iso_tools 82/0, test_vm_tools 20/0
 93359e88 Wed 12:02 r29 A: fk-e: wait on after5 (the chain on c036aad, then the proof); fk-f takes c036aad
 d423cfd8 Wed 12:00 r29 A: fk-e: after4's four reds on 20616a1 were the harness's, not the product's, each fix proven in the VM: split-cut looked for home/you (fk-d's scan) in a VM whose user is dia, now the VM's own user (vm-smoke's report path too); fixer-candidate wrapped Fedora's /usr/bin/foot while the desktop runs its own /usr/local/bin/foot, so the fixer was never called: now the foot PATH finds (13/13 held); f45-checks ran on the state the row before left (a 6 Nov install), now from update-green's 'pressed' (5/5 ok); lib.sh's autologin drop-in wrote greetd's file unquoted (systemd's escapes ate the quotes), so the update's greetd check was red before every press: a script of its own. split-cut none + fail-fstab ok; test_vm_tools 20/0, test_split 102/0, test_preflight 32/0, test_hardware 103/0
 0600a9ee Wed 07:28 r29 A: fk-e wait on after4 (the chain on 20616a1, then the proof), fk-f and fk-g wait behind it; a waker sets fk-e now when after4 ends
@@ -648,8 +650,6 @@ d423cfd8 Wed 12:00 r29 A: fk-e: after4's four reds on 20616a1 were the harness's
 21dce67c Wed 06:24 r29 A: fk-d: full4's two reds fixed: the notes window 64x41 (odd rows, centred to the pixel on 1080; design-system §notes), test_launcher reads the icon lookup the code pass made raise-free (76039a27); test_term_float 122/0, test_notes 45/0, test_launcher 227/0, test_design_doc 74/0
 e4412eb8 Wed 06:17 r29 A: fk-e: the row names the after job's new unit and its fixer-candidate re-run
 9fb964a0 Wed 06:15 r29 A: fk-e: the copy's config checks that do not run are red, never a silent green (cand-check.sh; test_cand_check 28/0); fixer-candidate's stand-in wrapper in Python, answering status as ready (no 12 GB fetch), its tools written again after each restored VM state
-c955045a Wed 06:11 r29 A: fk-e: the update writes its check's exit status into toolkit-check.log (a kill said as 137, never a bare Killed: the VM's toolkit-good row left only that word, as in round 28); test_toolkit_move 57/0, test_update_flow 415/0; the toolkit-good finding and its diagnosis queued on the row and in the ledger
-0ad97497 Wed 05:41 r29 A: fk-d: where full4 stands and the docs fixed
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
