@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 06:09, its last action: Wed 09 Dec 05:11 lane A sitting ended its turn, next one started
+week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 06:14, its last action: Wed 09 Dec 05:11 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 06:10): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Wed 09 Dec 09:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 559k / 1.7M / 427.5M, since the start 5.4M / 16.0M / 1909.7M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 06:15): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Wed 09 Dec 09:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 567k / 1.8M / 428.7M, since the start 5.4M / 16.0M / 1913.8M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -370,7 +370,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 06:10 Dubai
+# Round 29 pulse, Wed 09 Dec 06:15 Dubai
 
 Plan: 41 cut, 225 done, 1 now, 3 todo
 
@@ -630,6 +630,7 @@ Plan: 41 cut, 225 done, 1 now, 3 todo
 ## Last commits
 
 ```
+c955045a Wed 06:11 r29 A: fk-e: the update writes its check's exit status into toolkit-check.log (a kill said as 137, never a bare Killed: the VM's toolkit-good row left only that word, as in round 28); test_toolkit_move 57/0, test_update_flow 415/0; the toolkit-good finding and its diagnosis queued on the row and in the ledger
 0ad97497 Wed 05:41 r29 A: fk-d: where full4 stands and the docs fixed
 eb2655e8 Wed 05:39 r29 A: fk-d: update-design row 14 says what catches a Mesa break (the live smoke test, the restore, the hold: the candidate never had a render node), its smoke test names what session-start checks (no warm windows), known-messages' foot line no longer points at kawa-warm; static 36/36, test_cand_check 23/0
 eafe0a86 Wed 05:22 r29 A: fk-e: the row's three notes of this sitting carry the clock's times (05:15, 05:18, 05:20), not guessed ones
@@ -644,7 +645,6 @@ b0a082dc Wed 04:40 r29 A: fk-e: RELEASES.md's proof section final: what was prov
 ff0fb428 Wed 04:37 r29 A: fk-e: the ISO itself checked for S225.3 (no round files, no credentials, no token but the tests' two fake ones); the chain's base held 04:35; pushes restored (the identity guard moved out of the tree's hook path into round tooling).
 81177e77 Wed 04:33 r29 A: fk-e: the proof's state: the 04:19 install proof cut and update-green's VM killed by the sitting cgroup's memcg OOM (a harness fault); both queued after the inject chain (one VM at a time); the re-cut and the release notes scripted (round tooling).
 0a0ee14b Wed 04:17 r29 A: fk-e: the release's ISO takes the release's name (S225.1): a commit tagged vVERSION builds FK-VERSION.iso (v1.0 → FK-1.0.iso), any other the day's fedokawaii-DATE-COMMIT.iso; tools/iso-final.sh finds either and titles the GitHub release 'FK VERSION'. test_iso_tools 82/0.
-2dcbd18d Wed 04:15 r29 A: fk-d: the code pass's install/update findings fixed (one Opus reviewer; each verified). A new fedokawaii release is fetched into root's own folder and installed from there (a copy in the user's /tmp could be changed between its checks and root's copy); its torture test runs as the user on a copy of its own. The fixer's llama runtime libraries are named only past the drop to the user (root's setpriv never loads a library from the user's folder); foot's pipe-* keys (foot.ini(5), foot 1.28.0, read 9 Dec) carried over word for word like every command key. The copy's packages are signature-checked before it replays them (its scriptlets run as root there). The halves and the rest are stored with the press's own limits (no kernel on trial, a failed third-party repository off) and with installed names only (dnf5 5.4.7 refuses a whole upgrade naming a package not installed); a rest that cannot be stored stops the press instead of reading as 'all held'. A hold records the version from the set, not rpm (a red on the running system holds after the replay), and is let go only when the held version or a newer one is installed (kernels sit side by side: never let go by an older one). Before a new shim or grub2-efi the EFI files that started the system are kept as .prev. A press stopped before its snapshot after fedokawaii moved leaves no mark of the move; an undone release move ends its phase. Tests: test_update_flow 415/0 (new cases: shim, a new dependency in the set, a kernel on trial's limits, the restore keeping a hold, a newer kernel letting its hold go), test_update_fixer 122/0, test_fixer 367/0, test_toolkit_move 56/0, test_upgrade 159/0.
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
