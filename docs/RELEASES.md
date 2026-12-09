@@ -53,8 +53,13 @@ A complete desktop for one PC, keyboard first, one program for each job, drawn b
 - A critical notice draws its key hint as filled keys: mako's markup cannot outline the desktop's keycap.
 - Firefox's first start shows the Proton Pass extension's own welcome tab.
 
-## The proof (the final ISO in a fresh virtual machine)
+## The proof
 
-Filled when the proof has run: the ISO's two builds and their sha256, the scripted install, a real update from
-start to finish, one of our configs broken on purpose and repaired (or held, with the reason) by the fixer, the
-undo, and the failure tests (`tools/vm-inject run-all`).
+This release was proven before it was published. From this commit: the ISO built twice, byte for byte the
+same; in a fresh virtual machine from that ISO, an install through the installer's own screens, then a drive of
+files brought back, a real update with Super+U from start to finish, the lock, logging out and in, and the
+checks of `fedokawaii verify`; the installer's refusals (no UEFI, too little memory or disk, no network) and an
+install over a finished one. On a test machine with this code, the update's failure cases one by one (a cut
+power, a full disk, a bad package, a broken library, a refused config the local fixer mends or holds, the undo).
+The numbers of each step, the ISO's sha256 among them (an ISO cannot hold its own), are on the release page:
+[github.com/MoeDia/FK1.0/releases/tag/v1.0](https://github.com/MoeDia/FK1.0/releases/tag/v1.0).
