@@ -580,7 +580,7 @@ content, inside its margin of one cell:
   window's hairline (x 17), column 0 one cell further (x 25), rows' icons at x 33 — a panel's pad,
   cursor and indent (§3, §4), measured in Super+U, Super+W and the job windows.
 - **The page** (Super+N's notes — one window, write and save: the owner, S225.13, 8 Dec 2026, "a list of notes and the page,
-  nothing else"; a `kawa-term --float --once` window, so the same key closes it): portrait, 64 × 40. Down its left, 18 columns
+  nothing else"; a `kawa-term --float --once` window, so the same key closes it): portrait, 64 × 41 (odd rows: centred to the pixel). Down its left, 18 columns
   wide, the notes numbered (a float over the one window: the page's margin begins after it): the word `notes` in `faint` on
   a thin rule in `edge2` over it, then a slot a row — the number `faint`, the name in `text`; `notes.md` first, then the
   folder's other `.md` files by name; a name too long is cut at a word, never an ellipsis —, the open one on the family's

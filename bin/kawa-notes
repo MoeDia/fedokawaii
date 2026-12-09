@@ -10,7 +10,7 @@ NOTES=${KAWA_NOTES:-$HOME/notes/notes.md}
 
 case ${1:-} in
   "")         # the window, a small floating one; the same key again closes it (kawa-term --once)
-    exec kawa-term --float --once notes notes 64x40 -- "$0" --inside ;;
+    exec kawa-term --float --once notes notes 64x41 -- "$0" --inside ;;
   --inside)   # in the window: neovim, with notes.lua as its whole configuration. No swap file (-n):
               # every change is in the file itself at once, and a window closed under it would leave
               # one behind — and with it a "Found a swap file" question next time. No ShaDa

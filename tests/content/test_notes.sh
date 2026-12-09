@@ -16,7 +16,7 @@ setup() {   # setup — a fresh sandbox
 case_ "Super+N's command (kawa-notes): one floating kawa-term window, once (the same key closes it), running --inside — nothing else, the notes untouched"
 setup; stub kawa-term
 rc 0 kawa-notes
-called "^kawa-term --float --once notes notes 64x40 -- .*/kawa-notes --inside\$"
+called "^kawa-term --float --once notes notes 64x41 -- .*/kawa-notes --inside\$"
 [[ ! -e $N ]] && _ok || _no "the press touched the notes"
 not_called 'kawa-warm'
 
