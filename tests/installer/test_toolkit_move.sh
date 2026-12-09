@@ -28,6 +28,7 @@ case_ "a new tag, its checks red: this toolkit stays, said in the report's words
 back built; fkh release-tags v2026.11.20; fkh toolkit-red 1; press; eq "$RC" 0 "$(tail -n2 <<<"$OUT")"
 called 'git\] .*clone --quiet --depth 1 --branch v2026.11.20 '; called 'torture'; [[ ! -e $W/usr/local/lib/fedokawaii/FROM-RELEASE ]] && _ok || _no "replaced by a red toolkit"
 eq "$(cat "$U/toolkit-red")" v2026.11.20; has "$OUT" "fedokawaii v2026.11.20 failed its own checks"
+has "$(cat "$U/toolkit-check.log")" "test_torture: exit 1" "the check's status in its log (a kill said as 137, never a bare Killed)"
 [[ ! -e $U/snap-first ]] && _ok || _no "a snapshot taken for nothing"
 reset_calls; press; eq "$RC" 0; not_called ' clone '; has "$OUT" "fedokawaii v2026.11.20 was refused before"
 case_ "a script of it that does not parse: red the same, its checks not even run"

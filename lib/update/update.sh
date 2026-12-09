@@ -60,7 +60,8 @@ up_toolkit() {   # → back here: this toolkit goes on · else it is replaced an
   done
   if ((!bad)); then
     u=$(mktemp -d /tmp/fedokawaii-check.XXXXXX) && cp -a -- "$d/t" "$u/t" && chown -R -- "$TARGET_USER:" "$u" || bad=1
-    ((bad)) || as_user bash "$u/t/tests/installer/test_torture.sh" >>"$UPD/toolkit-check.log" 2>&1 || bad=1
+    ((bad)) || as_user bash "$u/t/tests/installer/test_torture.sh" >>"$UPD/toolkit-check.log" 2>&1 ||
+      { printf 'test_torture: exit %s\n' "$?" >>"$UPD/toolkit-check.log"; bad=1; }   # (137: killed — said, never a bare "Killed")
     [[ -z ${u:-} ]] || rm -rf -- "$u"
   fi
   if ((bad)); then
