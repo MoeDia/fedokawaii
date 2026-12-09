@@ -247,6 +247,7 @@ world() {   # world fresh|built [--themed]
   cp -a --no-preserve=ownership "$TI/stubs/." "$W/usr/local/bin/"
   mkdir -p "$W/home/fkuser/fedokawaii"
   (cd "$REPO" && tar --exclude=./docs --exclude=./tests --exclude=./.git -cf - .) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"
+  find "$W/home/fkuser/fedokawaii" -mindepth 1 -type d -empty -delete   # (as git has it: an empty folder left in a working tree made a clone "differ from the toolkit")
   (cd "$REPO" && tar -cf - ./tests/static/sete.waive) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the static checks' report reads it)
   (cd "$REPO" && tar -cf - ./docs/lessons) | tar -xf - --no-same-owner -C "$W/home/fkuser/fedokawaii"   # (the lessons step reads them)
   printf '%s\n' "# .bashrc" 'if [ -d ~/.bashrc.d ]; then for rc in ~/.bashrc.d/*; do . "$rc"; done; fi' >"$W/home/fkuser/.bashrc"

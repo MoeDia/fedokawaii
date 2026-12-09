@@ -39,7 +39,10 @@ run 'sudo setsid -f bash -c "bash /usr/local/lib/fedokawaii/fedokawaii.sh update
      setsid -f bash -c "fedokawaii update >/tmp/third.out 2>&1; echo \$? >/tmp/third.rc" </dev/null >/dev/null 2>&1' >>"$log" 2>&1
 sleep 5; inv2=$(inv)
 printf 'invocations: at the first press %s, after the second and third %s\n' "$inv1" "$inv2" >>"$log"
-for _ in $(seq 90); do run 'test -s /tmp/first.rc && test -s /tmp/second.rc && test -s /tmp/third.rc' && break; sleep 10; done
+# (up to an hour: a real update of a few hundred packages, and once the boot images made again
+# (setup's greetd_config), ran 16 min on 9 Dec, past the 15 min this waited — the state was read
+# with the run still in dracut, and the stopped run below only followed it)
+for _ in $(seq 360); do run 'test -s /tmp/first.rc && test -s /tmp/second.rc && test -s /tmp/third.rc' && break; sleep 10; done
 run 'for f in first second third; do echo "== $f rc $(cat /tmp/$f.rc 2>/dev/null) last: $(grep -v "^$" /tmp/$f.out | tail -n 1)"; done
      echo "== log last: $(grep -v "^$" /var/lib/fedokawaii/update/run.log | tail -n 1)"
      echo "== starts: $(sudo journalctl -b --no-pager -o cat | grep -c "Started fedokawaii-update.service")"
