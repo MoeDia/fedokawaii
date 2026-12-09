@@ -366,8 +366,8 @@ do_follow() {
   do_shot "$name" "$R/login.png"
   stage "the login screen: $R/login.png"
   vm_ssh "$name" 'sudo cat /var/log/fedokawaii.log' >"$R/setup.log" 2>&1
-  # (the greeter is the lock's twin: its gate too, shut until Tab)
-  do_keys "$name" "<tab>"; sleep 1.5
+  # (the greeter is the lock's twin, LOCK4: no gate, the keys type at once — a Tab would only move the focus off
+  # the password's line, as GTK moves it, and the password would go nowhere)
   do_keys "$name" "$TEST_PASSWORD" "<enter>"
   sleep 25
   do_shot "$name" "$R/desktop.png"
@@ -493,9 +493,9 @@ do_session() {
   "${VIRSH[@]}" send-key "$name" KEY_LEFTMETA KEY_ESC >/dev/null
   wait_for "$name" 15 "pgrep -u $TEST_USER -x gtklock" || { stage "RED: Super+Escape locked nothing"; do_shot "$name" "$R/no-lock.png"; return 1; }
   sleep 2; do_shot "$name" "$R/locked.png"
-  # (the gate: shut, every key is nothing but the secret one, Tab; open, keys type)
-  do_keys "$name" "<tab>"; sleep 1.5; do_shot "$name" "$R/lock-open.png"
-  do_keys "$name" "$TEST_PASSWORD" "<enter>"
+  # (LOCK4: no gate, the keys type at once, a square each — the typed row shot before Enter)
+  do_keys "$name" "$TEST_PASSWORD"; sleep 1; do_shot "$name" "$R/lock-typed.png"
+  do_keys "$name" "<enter>"
   wait_for "$name" 20 "! pgrep -u $TEST_USER -x gtklock" || { stage "RED: the password did not open the lock"; do_shot "$name" "$R/still-locked.png"; return 1; }
   sleep 2; do_shot "$name" "$R/unlocked.png"
   stage "locked and unlocked with the password: $R/locked.png, $R/unlocked.png"
@@ -505,7 +505,6 @@ do_session() {
   "${VIRSH[@]}" send-key "$name" KEY_LEFTMETA KEY_LEFTCTRL KEY_LEFTSHIFT KEY_Q >/dev/null
   wait_for "$name" 30 "! pgrep -u $TEST_USER -x dwl" || { stage "RED: log out left the session up"; do_shot "$name" "$R/no-logout.png"; return 1; }
   sleep 12; do_shot "$name" "$R/greeter.png"
-  do_keys "$name" "<tab>"; sleep 1.5
   do_keys "$name" "$TEST_PASSWORD" "<enter>"
   wait_for "$name" 60 "pgrep -u $TEST_USER -x waybar" || { stage "RED: no desktop after logging in again"; do_shot "$name" "$R/no-login.png"; return 1; }
   sleep 8; do_shot "$name" "$R/desktop-again.png"
@@ -645,7 +644,7 @@ do_facts() {
     printf "snapshots: "; sudo snapper list-configs 2>/dev/null | sed 1,2d | cut -d" " -f1 | tr "\n" " "; rpm -q grub-btrfs
     printf "the fixer: "; ls /usr/local/sbin/kawa-fixer 2>/dev/null || echo none
     printf "the apps: "; for a in kawa-chess kawa-typing kawa-torrents kawa-panel kawa-carry kawa-stick; do command -v "$a" >/dev/null 2>&1 || PATH=$HOME/.local/bin:$PATH command -v "$a" >/dev/null 2>&1 && printf "%s " "$a" || printf "%s:MISSING " "$a"; done; echo
-    printf "the lock: "; ls /usr/local/lib/fedokawaii/configs/home/.local/share/fedokawaii/dark/lock-scene.png ~/.local/share/fedokawaii/dark/lock-scene.png 2>/dev/null | wc -l'
+    printf "the lock (LOCK4 ground and box, the toolkit and the home): "; ls /usr/local/lib/fedokawaii/configs/home/.local/share/fedokawaii/dark/lock-{ground,box}.png ~/.local/share/fedokawaii/dark/lock-{ground,box}.png 2>/dev/null | wc -l'
 }
 
 # the cases that end before a disk is touched, each in a small VM of its own, one after the other: what
