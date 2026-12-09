@@ -9,7 +9,7 @@
 # images/product.img (Anaconda overlays it on its stage 2), the boot splash as a second initrd, the
 # toolkit as a tarball in the first. Same inputs (iso/inputs.sh) and same commit = the same bytes.
 # Written up in docs/notes/iso-design.md. Needs: xorriso, mtools, cpio, xz, git, curl, python3-pillow, neovim, tree-sitter-cli, gcc.
-# Exit: 0 built (fedokawaii-DATE-COMMIT.iso + .sha256) · 1 failed (the line above says why) · 2 misuse.
+# Exit: 0 built (FK-VERSION.iso for a commit tagged vVERSION, else fedokawaii-DATE-COMMIT.iso; + .sha256) · 1 failed (the line above says why) · 2 misuse.
 set -Eeuo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=${FK_ISO_REPO:-$(cd "$here/.." && pwd)}   # tools/iso-final.sh runs a frozen copy of the tools (no .git): it names the repository
@@ -293,7 +293,9 @@ cp -r "$work/pinned-git" "$mine/pinned-git"
   (cd "$mine" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum); } | LC_ALL=C sort -k2 >"$work/fk-sums"
 
 # ── the ISO ─────────────────────────────────────────────────────────────────
-iso=$out/fedokawaii-$stamp-${commit:0:7}.iso
+# (a release's own name when its commit carries one, v1.0 → FK-1.0.iso; else the day's build, by its commit)
+if tag=$(git -C "$repo" describe --tags --exact-match --match 'v[0-9]*' "$commit" 2>/dev/null); then iso=$out/FK-${tag#v}.iso
+else iso=$out/fedokawaii-$stamp-${commit:0:7}.iso; fi
 say "the ISO: $iso"
 rm -f "$iso"
 xorriso -no_rc -indev "$netinst" -outdev "$iso" -boot_image any replay \
