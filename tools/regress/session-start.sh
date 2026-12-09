@@ -32,11 +32,13 @@ if ! bash "$here/../kit.sh" --theme "$th" "$@" --out "$out/kit" --play "$out/pla
   fi
   [[ -s $out/kit/play.log ]] || { echo "session-start: the kit could not run: $(grep -v '^$' "$out/kit.log" | tail -n 1)" >&2; exit 2; }
 fi
-# (dwl drew: the bar's rows hold its many colours, not the ground's one)
+# (dwl drew: the bar's rows hold its own colours, not the ground's one — the bar is flat pixel art,
+# 7 colours in either mood (measured 09 Dec, the kit on the GPU); "more than 16", the old antialiased
+# bar's line, called every update's desktop red before it began, so the check saw nothing)
 n=$(python3 -I -c 'import sys; from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB").crop((0, 0, 1920, 27)); print(len(im.getcolors(im.width * im.height)))' \
   "$out/kit/screen.png" 2>/dev/null) || { echo "session-start: the shot could not be measured (python3-pillow, the shot)" >&2; exit 2; }
-((n > 16)) || echo "nothing drawn: the bar's rows hold $n colour$( ((n == 1)) || echo s)" >>"$out/kit/play.log"
+((n >= 5)) || echo "nothing drawn: the bar's rows hold $n colour$( ((n == 1)) || echo s)" >>"$out/kit/play.log"
 if [[ -s $out/kit/play.log ]]; then
   echo "session-start ($th): $(paste -sd ';' "$out/kit/play.log" | sed 's/;/ · /g')" >&2; exit 1
 fi
