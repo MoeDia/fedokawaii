@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-# kawa-fixer — the update's local AI fixer (.claude/notes/update-design.md §4.5, T47): when an update
+# kawa-fixer — the update's local AI fixer (docs/notes/update-design.md §4.5, T47): when an update
 # makes a program refuse a config file of ours, an open-weight model on this PC's own graphics card
 # proposes the smallest edit, and only what the program's own check then takes is kept. No cloud, no
 # keys, loaded only during a run; everything it cannot do ends in "held + told".
@@ -49,7 +49,7 @@ import sys
 import tempfile
 import time
 
-# ── the pins: chosen by measurement on the 16 GB RX 9060 XT (.claude/notes/fixer-bench.md) ─────────
+# ── the pins: chosen by measurement on the 16 GB RX 9060 XT (docs/notes/fixer-bench.md) ─────────
 RUNTIME = {
     "tag": "b12110",   # llama.cpp v0.9.0's build, its Vulkan release file: no ROCm stack to break
     "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12110/llama-b12110-bin-ubuntu-vulkan-x64.tar.gz",
@@ -157,8 +157,10 @@ SHELLY = re.compile(r"\$\(|`|/dev/tcp|https?://|authorized_keys|\b(?:curl|wget|n
                     r"systemctl|dnf|rpm|chmod|chown|mkfs|dd|rm|mv|python3?|perl|ruby|base64|eval|bash|sh|exec|include|"
                     r"import|source)\b")
 # a key that runs something: its value only ever carried over word for word (a changelog cannot steer one in)
+# (foot.ini(5) of foot 1.28.0 as built here, read 9 Dec 2026: pipe-visible, pipe-scrollback, pipe-selected and
+# pipe-command-output bind a key to "[command] keys". utmp-helper names a program by its path: PATHY's)
 COMMANDY = re.compile(r"^(?:shell|command|exec|run|launch|on-[\w-]+|script[\w-]*|input-conf|lock-command|unlock-command|"
-                      r"[\w-]*-command|command-[\w-]+|[\w-]*-exec)$")
+                      r"[\w-]*-command|command-[\w-]+|[\w-]*-exec|pipe-[\w-]+)$")
 PATHY = re.compile(r"(?:^|[\s=\"'(:])((?:~|/)[\w.~-]+(?:/[\w.~-]*)*)")
 SCHEMA_TEXT = ('{"verdict": "fix" or "cannot_fix", "reason": "one short sentence", '
                '"edits": [{"file": "a file named above", "search": "exact text from that file", "replace": "its new text", '
@@ -348,8 +350,10 @@ class Server:
             pw = self.user or os.path.basename(self.home)
             drop += [f"--reuid={pw}", f"--regid={pw}", "--init-groups"]
         drop += ["--pdeathsig", "KILL", "--"]
+        # (the runtime's libraries are named only past the drop: setpriv runs as root, and a library path into
+        # the user's own folder would let anything running as the user load its code into root)
         return [*drop, "unshare", "--user", "--map-current-user", "--net", "--kill-child=KILL", "--",
-                "nice", "-n", "15", "ionice", "-c3", f"{rt}/llama-server",
+                "env", f"LD_LIBRARY_PATH={rt}", "nice", "-n", "15", "ionice", "-c3", f"{rt}/llama-server",
                 "--host", self.sock, "--model", self.model, "--device", "Vulkan0", "-ngl", "all", "--fit", "off",
                 "-c", str(self.ctx), "-np", "1", "-t", "4", "--poll", "0", "--prio", "-1", "--no-ui", "--no-warmup",
                 "--cache-ram", "0", "--jinja", *self.extra]
@@ -372,7 +376,7 @@ class Server:
         if os.geteuid() == 0:
             shutil.chown(self.tmp, self.user or os.path.basename(self.home), None)
         self.sock = f"{self.tmp}/server.sock"
-        env = {"PATH": "/usr/bin:/bin", "HOME": self.home, "LD_LIBRARY_PATH": paths(self.home)["rt"],
+        env = {"PATH": "/usr/bin:/bin", "HOME": self.home,
                # (Mesa's own device-select layer: this card alone is Vulkan0, whatever the order)
                "MESA_VK_DEVICE_SELECT": card["ids"] + "!", "LANG": "C.UTF-8"}
         log = open(self.log, "ab") if self.log else subprocess.DEVNULL

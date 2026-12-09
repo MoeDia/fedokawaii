@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# lib/update/move.sh — the next Fedora, through the same button (.claude/notes/update-design.md §4.4). A
+# lib/update/move.sh — the next Fedora, through the same button (docs/notes/update-design.md §4.4). A
 # press that ends with this Fedora current looks at the next one:
 #   out, settled    released(), then WAIT days (upkeep.conf, 7) — sooner when this one ends within
 #                   60 days, or when asked (fedokawaii upgrade --now)
@@ -307,6 +307,8 @@ move_undo() {   # move_undo FROM TO SNAPSHOT WHY — the system before the move,
   move_write "$UPD/move-red-$to" red "$why" || true
   printf '%s %s %s failed\n' "$(date +%s)" "$from" "$to" | write_file "$MOVE_LAST" 0644 || true
   grub2-editenv - unset boot_counter >/dev/null 2>&1 || true
+  # (judged and undone: no press after it may take the move's steps and checks as its own, unfinished)
+  up_phase end || true
   # (its pin goes with the next good start, as an update's)
   if [[ -n $snap ]]; then printf '%s - %s\n' "$snap" "$(date +%F)" 2>/dev/null >>"$UPD/probation" || true; fi
   if [[ -z $snap ]] || ! /usr/local/sbin/kawa-snap restore "$snap"; then

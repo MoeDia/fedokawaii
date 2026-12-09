@@ -55,6 +55,12 @@ back built; fkh release-tags v2026.11.20; mkdir -p "$U"; printf 'steps 1\n' >"$U
 case_ "fetched, then cut (no network for the clone): this toolkit goes on"
 back built; fkh release-tags v2026.11.20; fkh fail-git-clone 5; press; eq "$RC" 0; has "$OUT" "could not be fetched"; [[ ! -e $W/usr/local/lib/fedokawaii/FROM-RELEASE ]] && _ok || _no "replaced"
 
+case_ "moved, then the press stops before its snapshot (the repositories unread): the marks of the move go with it"
+back built; fkh release-tags v2026.11.20; fkh pending; fkh rc-check-upgrade 1; reset_calls; press
+has "$OUT" "dnf could not read the repositories"; [[ ! -e $U/snap-first && ! -e $U/toolkit-moved ]] && _ok || _no "its marks left: $(ls "$U")"
+called 'snapper\] -c root modify -c number [0-9]+'; eq "$(cat "$W/var/lib/fedokawaii/toolkit-release")" v2026.11.20
+rm -f "$FKH/rc-check-upgrade"; fkh pending "bash 5.3-1.fc45 5.3-2.fc45"
+
 case_ "a red after it (what only the running system shows): the system before it back, that tag refused, no package held"
 back built; fkh release-tags v2026.11.20; fkh mounts /run/fedokawaii/top /home; fkh replay-breaks-dwl
 press; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"

@@ -10,7 +10,8 @@
 TK=/usr/local/lib/fedokawaii
 up() { fkrun bash "$TK/setup.sh" --update; }
 report() { head -n1 "$U/report" | cut -d' ' -f2; }
-pending() { fkh pending "$@"; }
+# (a package with an old version is installed: dnf5 upgrades only what is, as the stub does)
+pending() { fkh pending "$@"; local l n o _; for l; do read -r n o _ <<<"$l"; [[ $o == - ]] || fkh_add installed "$n"; done; }
 
 world built; releases
 U=$W/var/lib/fedokawaii/update

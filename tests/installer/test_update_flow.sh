@@ -12,7 +12,8 @@
 TK=/usr/local/lib/fedokawaii
 up() { fkrun bash "$TK/setup.sh" --update; }
 report() { head -n1 "$U/report" | cut -d' ' -f2; }   # (the outcome word the pane reads)
-pending() { fkh pending "$@"; }
+# (a package with an old version is installed: dnf5 upgrades only what is, as the stub does)
+pending() { fkh pending "$@"; local l n o _; for l; do read -r n o _ <<<"$l"; [[ $o == - ]] || fkh_add installed "$n"; done; }
 
 world built; releases
 U=$W/var/lib/fedokawaii/update
@@ -62,12 +63,30 @@ fkh_add installed bash foot mesa zlib; fkh cand-red mesa
 up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 eq "$(report)" ok; has "$(sed -n 2p "$U/report")" "updated · 3 packages · held: mesa 26.1-1.fc46"
 called 'dnf\] -q versionlock exclude mesa-26.1-1.fc46'
-grep -q '^mesa 26.1-1.fc46 1.0-1.fc45 ' "$U/holds" && _ok || _no "the hold not recorded: $(cat "$U/holds" 2>/dev/null)"
+grep -q '^mesa 26.1-1.fc46 26.0-1.fc46 ' "$U/holds" && _ok || _no "the hold not recorded: $(cat "$U/holds" 2>/dev/null)"
 eq "$(cut -d' ' -f5 "$U/holds")" mesa "its source recorded"; has "$(cut -d' ' -f6- "$U/holds")" "dwl does not start with mesa"
 grep -q '^mesa ' "$FKH/evr" && _no "mesa went in" || _ok
 grep -q '^zlib 1.3.1-1.fc46$' "$FKH/evr" && _ok || _no "the rest did not go in: $(cat "$FKH/evr")"
 n=$(grep -c 'systemd-nspawn\] .* /usr/bin/bash /run/fk-check$' "$CALLS"); ((n <= 5)) && _ok || _no "$n copies checked for 4 packages (log2: at most 2 rounds of 2, and the set)"
 eq "$(cut -d' ' -f2 "$W/var/lib/fedokawaii/last-update")" partial "a hold is a partial update"
+case_ "a new shim in the set: the EFI files that started this system kept beside them (.prev), nothing else on the partition touched"
+back built; reset_calls; mkdir -p "$W/boot/efi/EFI/fedora"; printf 'old shim' >"$W/boot/efi/EFI/fedora/shimx64.efi"; printf 'old grub' >"$W/boot/efi/EFI/fedora/grubx64.efi"
+pending "shim-x64 15.8-3 16.1-1"; fkh_add installed shim-x64; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
+eq "$(cat "$W/boot/efi/EFI/fedora/shimx64.efi.prev" 2>/dev/null)" "old shim"; eq "$(cat "$W/boot/efi/EFI/fedora/grubx64.efi.prev" 2>/dev/null)" "old grub"
+back built; reset_calls; mkdir -p "$W/boot/efi/EFI/fedora"; printf 'old grub' >"$W/boot/efi/EFI/fedora/grubx64.efi"; pending "zlib 1.3-1.fc46 1.3.1-1.fc46"; up
+[[ ! -e $W/boot/efi/EFI/fedora/grubx64.efi.prev ]] && _ok || _no "kept for an update without a bootloader"
+case_ "…a package new to the system in the set (a new dependency): the halves still tried, the culprit still found"
+back built; reset_calls; pending "bash 5.2-1.fc46 5.3-1.fc46" "libnew - 1.0-1.fc46" "mesa 26.0-1.fc46 26.1-1.fc46" "zlib 1.3-1.fc46 1.3.1-1.fc46"
+fkh_add installed bash mesa zlib; fkh cand-red mesa; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
+eq "$(report)" ok; grep -q '^mesa 26.1-1.fc46 ' "$U/holds" && _ok || _no "the culprit not held: $(cat "$U/holds" 2>/dev/null)"
+not_called 'dnf\] .*upgrade --store=[^ ]*/try .*libnew'
+case_ "…a kernel on trial: the halves and the rest stored again without a new kernel too (the press's own limits kept)"
+back built; reset_calls; pending "bash 5.2-1.fc46 5.3-1.fc46" "mesa 26.0-1.fc46 26.1-1.fc46"; fkh_add installed bash mesa; fkh cand-red mesa
+mkdir -p "$U"; printf '5 7.2.9-200.fc46 2026-12-01\n' >"$U/probation"; up
+n=$(grep -c 'dnf\] .*upgrade --store=' "$CALLS"); ((n >= 3)) && _ok || _no "$n stores (the set, a half, the rest)"
+eq "$(grep -c 'dnf\] .*upgrade --store=.*--exclude=kernel' "$CALLS")" "$n" "a store without the trial's limit: $(grep 'upgrade --store=' "$CALLS" | tr '\n' '|')"
+rm -f "$U/probation"; back built; fkh cand-red mesa; pending "bash 5.2-1.fc46 5.3-1.fc46" "foot 1.24-1.fc46 1.25-1.fc46" "mesa 26.0-1.fc46 26.1-1.fc46" "zlib 1.3-1.fc46 1.3.1-1.fc46"
+fkh_add installed bash foot mesa zlib; reset_calls; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 case_ "…the next press: the held version still the only one — up to date, held said, no copy made"
 reset_calls; up; eq "$RC" 0
 eq "$(report)" current; has "$(sed -n 2p "$U/report")" "up to date · held: mesa 26.1-1.fc46"
@@ -84,6 +103,7 @@ case_ "a family red (one source package): held whole — never half a kernel"
 back built; reset_calls; pending "bash 5.2-1.fc46 5.3-1.fc46" "kernel 7.2.11-200.fc46 7.2.13-200.fc46" "kernel-core 7.2.11-200.fc46 7.2.13-200.fc46" \
   "kernel-modules 7.2.11-200.fc46 7.2.13-200.fc46" "zlib 1.3-1.fc46 1.3.1-1.fc46"
 fkh srpms "kernel-core kernel" "kernel-modules kernel"; fkh cand-red kernel-core
+fkh kernels "7.2.10-200.fc46.x86_64" "7.2.11-200.fc46.x86_64"   # (two installed side by side, as Fedora keeps them)
 up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 eq "$(awk '{ print $1 }' "$U/holds" | sort | tr '\n' ' ')" "kernel kernel-core kernel-modules " "the family held"
 eq "$(awk '{ print $5 }' "$U/holds" | sort -u)" kernel "by its source"; has "$(sed -n 2p "$U/report")" "· held: kernel 7.2.13-200.fc46"; lacks "$(sed -n 2p "$U/report")" "kernel-core"
@@ -97,6 +117,10 @@ reset_calls; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 eq "$(grep -c 'dnf\] -q versionlock exclude' "$CALLS")" 1 "versionlock calls: $(grep 'versionlock exclude' "$CALLS" | tr '\n' '|')"
 eq "$(sort "$FKH/versionlock" | uniq -d)" "" "a hold written twice"; eq "$(grep -c '^kernel' "$FKH/versionlock")" 3
 not_called 'versionlock list'
+case_ "…a newer kernel than the held one installed beside them: its hold let go, the others kept"
+fkh_add kernels "7.2.14-200.fc46.x86_64"; fkh pending; reset_calls; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
+called 'versionlock delete kernel-core'; not_called 'versionlock delete kernel-modules'; eq "$(awk '{ print $1 }' "$U/holds" | sort | tr '\n' ' ')" "kernel kernel-modules "
+rm -f "$FKH/kernels"
 
 case_ "two packages red only together: both halves green alone — held together, never a guess"
 back built; reset_calls; pending "a 1-1 2-1" "b 1-1 2-1" "c 1-1 2-1" "d 1-1 2-1"; fkh cand-red "a+b"
@@ -145,6 +169,11 @@ printf '#!/bin/sh\n. /usr/local/bin/_lib.sh\nfkh_log "$*"\nexit 0\n' >"$W/usr/lo
 reset_calls; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 eq "$(report)" restored; called "kawa-snap\] restore $(cat "$U/snap")"
 has "$(sed -n 2p "$U/report")" "comes back at the next start"
+case_ "…after the restore (mesa back at 26.0), the next press keeps mesa held: never replayed again on the running system"
+grep -q '^mesa 26.1-1.fc46 26.0-1.fc46 ' "$U/holds" && _ok || _no "held at the wrong version: $(cat "$U/holds")"
+sed -i '/^mesa /d' "$FKH/evr"; pending "mesa 26.0-1.fc46 26.1-1.fc46"; rm -f "$FKH/replay-breaks-dwl" "$FKH/dwl-crash"; reset_calls; up
+not_called 'versionlock delete mesa'; grep -q '^mesa ' "$U/holds" && _ok || _no "the hold let go: $(cat "$U/holds" 2>/dev/null)"
+grep -q '^mesa 26.1' "$FKH/evr" && _no "mesa 26.1 went in again" || _ok
 
 case_ "…sixty packages red only on the running system: all held together — the report and its notice a line, never sixty names"
 back built; reset_calls; rm -f "$U/holds"; set=(); for i in $(seq -w 1 60); do set+=("p$i 1.0-1.fc46 1.1-1.fc46"); done
@@ -428,6 +457,7 @@ case_ "…a stored package without a signature this system trusts: stopped befor
 back built; reset_calls; pending "bash 5.2-1.fc46 5.3-1.fc46"; fkh rpm-badsig
 up; eq "$RC" 1; has "$OUT" "a package is not signed by a key this system trusts — nothing changed"
 not_called 'snapper\] -c root create .*before update'; not_called 'dnf\] -y -C replay'
+not_called 'systemd-nspawn'   # (the copy never replays an unsigned package: its scriptlets run as root there)
 case_ "the power button while the running system changes: held from the transaction to the report"
 back built; reset_calls; pending "bash 5.2-1.fc45 5.3-1.fc45"; up; eq "$RC" 0 "$(tail -n3 <<<"$OUT")"
 called 'systemd-inhibit\] --what=shutdown:sleep:handle-power-key'; i=$(grep -n 'systemd-inhibit' "$CALLS" | head -n1 | cut -d: -f1); r=$(grep -n 'dnf\] -y -C replay' "$CALLS" | head -n1 | cut -d: -f1); ((i < r)) && _ok || _no "inhibitor $i, replay $r"

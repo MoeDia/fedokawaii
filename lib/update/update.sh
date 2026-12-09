@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # lib/update/update.sh — the update button (Super+U → update): one run from A to Z, in phases
-# (.claude/notes/update-design.md §4). Each phase is written to UPD/phase as it begins, so a run
+# (docs/notes/update-design.md §4). Each phase is written to UPD/phase as it begins, so a run
 # cut anywhere is known to the next one, which finishes or undoes it — never repeats it half-way:
 #   start      may it start: no other package manager at work, room on every disk, the games
 #              VM off; the checks before it (what is red already is the baseline)
@@ -32,14 +32,14 @@ up_labels() { sed 's/ — .*//' | sort -u; }   # (a check's label: its detail af
 # red after it takes it back with the rest, and that tag is never tried again. A toolkit applied from
 # your copy (fedokawaii apply, pull) stays yours: toolkit-from-copy, written by install_toolkit
 UP_ORIGIN=${FEDOKAWAII_ORIGIN:-https://github.com/MoeDia/FK1.0.git}
-up_git() { as_user env GIT_TERMINAL_PROMPT=0 timeout 600 git -c credential.helper= -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 "$@"; }
+up_git() { env GIT_TERMINAL_PROMPT=0 timeout 600 git -c credential.helper= -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60 "$@"; }
 up_toolkit() {   # → back here: this toolkit goes on · else it is replaced and the run starts again from it
   [[ $REPO_DIR == "$TOOLKIT" ]] && on_the_system || return 0
   [[ $(up_was) != @(replay|steps|check) ]] || return 0   # (a run cut half-way is finished by the toolkit that began it)
   if [[ -e $STATE_DIR/toolkit-from-copy ]]; then
     log "fedokawaii itself stays as your copy made it (fedokawaii apply; fedokawaii pull brings GitHub's)"; return 0
   fi
-  local t tag cur d f bad=0
+  local t tag cur d u="" f bad=0
   t=$(up_git ls-remote --tags --refs --sort=-version:refname "$UP_ORIGIN" 'v*' 2>/dev/null) || { log "GitHub does not answer: fedokawaii itself stays as it is this time"; return 0; }
   tag=$(sed -n '1s|.*refs/tags/||p' <<<"$t")
   cur=$(cat "$STATE_DIR/toolkit-release" 2>/dev/null) || cur=""
@@ -47,7 +47,10 @@ up_toolkit() {   # → back here: this toolkit goes on · else it is replaced an
   [[ $(printf '%s\n' "$tag" "$cur" | sort -V | sed -n '$p') == "$tag" ]] || return 0   # (never back: a tag taken away)
   if grep -qxF -- "$tag" "$UPD/toolkit-red" 2>/dev/null; then log "fedokawaii $tag was refused before: this one stays until a newer one"; return 0; fi
   log "fedokawaii $tag is out: fetched, then checked in a fake machine (a few minutes; nothing changes yet)"
-  d=$(as_user mktemp -d) || die "no room for a file of yours in /tmp — nothing changed"
+  # (fetched into root's own folder and installed from there: a copy in a folder of yours could be
+  # changed by any program of yours between its checks and root's copy. The fake machine's checks
+  # run as you, on a copy of their own.)
+  d=$(mktemp -d "$KAWA_TMP/toolkit.XXXXXX") || die "no room for a file in $KAWA_TMP — nothing changed"
   if ! up_git clone --quiet --depth 1 --branch "$tag" "$UP_ORIGIN" "$d/t" >/dev/null 2>&1; then
     rm -rf -- "$d"; log "fedokawaii $tag could not be fetched: this one stays this time"; return 0
   fi
@@ -55,7 +58,12 @@ up_toolkit() {   # → back here: this toolkit goes on · else it is replaced an
   for f in "$d"/t/{setup.sh,theme.sh,verify.sh,fedokawaii.sh,configs/setup/fedokawaii} "$d"/t/lib/*.sh "$d"/t/lib/*/*.sh; do
     bash -n "$f" >>"$UPD/toolkit-check.log" 2>&1 || bad=1
   done
-  if ((bad)) || ! as_user bash "$d/t/tests/installer/test_torture.sh" >>"$UPD/toolkit-check.log" 2>&1; then
+  if ((!bad)); then
+    u=$(mktemp -d /tmp/fedokawaii-check.XXXXXX) && cp -a -- "$d/t" "$u/t" && chown -R -- "$TARGET_USER:" "$u" || bad=1
+    ((bad)) || as_user bash "$u/t/tests/installer/test_torture.sh" >>"$UPD/toolkit-check.log" 2>&1 || bad=1
+    [[ -z ${u:-} ]] || rm -rf -- "$u"
+  fi
+  if ((bad)); then
     rm -rf -- "$d"; echo "$tag" >>"$UPD/toolkit-red"
     UPDATE_STEPS_FAILED+=("fedokawaii $tag failed its own checks and stays out ($UPD/toolkit-check.log)")
     log "fedokawaii $tag failed its own checks: this one stays"; return 0
@@ -196,6 +204,8 @@ up_more() {   # the checks verify does not make, a line for each that is red: th
 }
 
 # ── fetch ────────────────────────────────────────────────────────────────────────────────────
+UP_STORE=()   # (the press's own limits on what dnf stores — no kernel while one is on trial, the third-party
+              # repositories off when one failed —, kept for every store after the first: up_bisect, up_try)
 u_fetch() {   # → 0 a transaction stored in UPD/tx · 1 nothing to update
   up_phase fetch
   local rc=0 off=() tp=() trial=""
@@ -223,6 +233,7 @@ u_fetch() {   # → 0 a transaction stored in UPD/tx · 1 nothing to update
     dnf_detached -y --setopt=keepcache=True upgrade --store="$UPD/tx" "${off[@]}" "${tp[@]}" || die "dnf could not resolve or download the update — nothing changed (the lines above say why)"
     UPDATE_STEPS_FAILED+=("third-party packages (a repository failed: dnf repo list; the next update tries again)")
   fi
+  UP_STORE=("${off[@]}" "${tp[@]}")
   [[ -s $UPD/tx/transaction.json ]] || return 1    # (only held packages had updates)
   up_set "$UPD/tx" >"$UPD/set" || die "the update's package list could not be written ($UPD/set) — nothing changed"
   log "$(wc -l <"$UPD/set") packages to update"
@@ -264,6 +275,7 @@ cand_run() {   # cand_run TXDIR CMD… — CMD in the candidate, a container of 
 cand_try() {   # cand_try TXDIR → 0 green · 1 red (UPD/why says why). A container that does not even
                # start is no verdict on the packages: the run stops there, nothing changed
   local rc=0
+  up_check_signed "$1"
   # (the scratch /boot shaped like the real one: its entries folder, grub's environment)
   cand_drop; rm -rf -- "$UPD/cand-boot"; mkdir -p "$UPD/cand-boot/loader/entries" "$UPD/cand-boot/grub2"
   cp -a /boot/grub2/grubenv "$UPD/cand-boot/grub2/" 2>/dev/null || true
@@ -331,14 +343,22 @@ up_bisect() {
   # (the local AI fixer first: a config of ours the new version refuses may be mended: lib/update/fixer.sh)
   up_fix "$UPD/why" "${s[@]}" || up_hold "$(head -n1 "$UPD/why")" "${s[@]}"
   rm -rf -- "$UPD/tx"
-  dnf -q -y upgrade --store="$UPD/tx" >/dev/null 2>&1 || true   # (the rest: the holds keep the culprits out)
+  # (the rest: the holds keep the culprits out; a store that fails is said, never read as "all held")
+  dnf -q -y upgrade --store="$UPD/tx" "${UP_STORE[@]}" >/dev/null 2>&1 \
+    || die "the rest of the update could not be stored again once the culprit was found — nothing changed; the next press tries again"
   if [[ -s $UPD/tx/transaction.json ]]; then up_set "$UPD/tx" >"$UPD/set"; else : >"$UPD/set"; fi
 }
 up_try() {   # up_try NAME… → 0 their update alone is green in a fresh candidate · 1 red (UPD/why) ·
              # 2 it could not be tried (dnf could not resolve or store it on its own)
   rm -rf -- "$UPD/try"
+  # (installed names only: dnf5 refuses a whole upgrade that names a package new to the system —
+  # "available, but not installed" (dnf5 5.4.7, Fedora 45, 9 Dec 2026) —; a new one comes along with
+  # what needs it. A half of new packages alone changes nothing by itself: green.)
+  local n names=()
+  for n; do rpm -q --quiet -- "$n" >/dev/null 2>&1 && names+=("$n"); done
+  ((${#names[@]})) || return 0
   # (from the downloads the first store kept, else fetched again)
-  dnf -q -y upgrade --store="$UPD/try" "$@" >/dev/null 2>&1 || return 2
+  dnf -q -y upgrade --store="$UPD/try" "${UP_STORE[@]}" "${names[@]}" >/dev/null 2>&1 || return 2
   [[ -s $UPD/try/transaction.json ]] || return 2
   local rc=0; cand_try "$UPD/try" || rc=1
   rm -rf -- "$UPD/try"
@@ -358,7 +378,9 @@ up_hold() {   # up_hold WHY NAME… — each name's new version (from UPD/set) h
     [[ -n $v && $v != - ]] || continue
     # NAME HELD AT DATE SOURCE WHY (AT: the version it is held at, "-" a new package; SOURCE: its
     # source package, from up_sources — the family the report and the pane name it by)
-    at=$(rpm -q --qf '%{evr}\n' "$n" 2>/dev/null | sed -n 1p) || at=""
+    # (AT from the set, never from rpm: a red on the running system holds after the replay, when rpm
+    # already names the new version — and the restore that follows would then let the hold go)
+    at=$(awk -v n="$n" '$1 == n { print $2; exit }' "$UPD/set")
     src=$(awk -v n="$n" '$1 == n { print $2; exit }' "$UPD/sources" 2>/dev/null) || src=""
     grep -q "^$n $v " "$UPD/holds" 2>/dev/null || printf '%s %s %s %s %s %s\n' "$n" "$v" "${at:--}" "$(date +%F)" "${src:-$n}" "$why" >>"$UPD/holds"
     spec+=("$n-$v"); log "held: $n $v — $why"; UP_HELD=$((UP_HELD + 1))
@@ -373,8 +395,10 @@ up_holds_apply() {   # every hold in force again (a restore of / took /etc/dnf/v
   local n v at d src why now hold=() spec=()
   while IFS=" " read -r n v at d src why; do
     [[ -n $n ]] || continue
-    now=$(rpm -q --qf '%{evr}\n' "$n" 2>/dev/null | sed -n 1p) || now=""
-    if [[ -n $now && $now != "$at" ]]; then
+    # (the newest installed: a kernel is installed beside the others, never replaced; rpm writes an
+    # epoch of 0, dnf's NEVRA leaves it out. Let go once the held version or a newer one is in)
+    now=$(rpm -q --qf '%{evr}\n' "$n" 2>/dev/null | grep -v 'not installed' | sed 's/^0://' | sort -V | sed -n '$p') || now=""
+    if [[ -n $now && $(printf '%s\n' "${v#0:}" "$now" | sort -V | sed -n '$p') == "$now" ]]; then
       dnf -q versionlock delete "$n" >/dev/null 2>&1 || true; log "let go: $n $v (now at $now)"; continue
     fi
     hold+=("$n $v $at $d $src $why"); spec+=("$n-$v")
@@ -384,14 +408,14 @@ up_holds_apply() {   # every hold in force again (a restore of / took /etc/dnf/v
 }
 
 # ── snapshot, replay ─────────────────────────────────────────────────────────────────────────
-up_check_signed() {   # every stored package must verify against this system's keys, now
+up_check_signed() {   # up_check_signed [TXDIR] — every stored package must verify against this system's keys, now
   # (dnf5 replay skips the OpenPGP check for stored packages: done here, against this system's
-  # keys — every package must say so, a missing answer is no answer; run again right before the
-  # replay, so a package changed after the first look never installs)
-  local out n good
-  n=0; [[ -d $UPD/tx/packages ]] && n=$(find "$UPD/tx/packages" -name '*.rpm' | wc -l)
+  # keys — every package must say so, a missing answer is no answer; before each replay, the
+  # copy's too — its scriptlets run as root in it —, so a package changed after a look never installs)
+  local out n good tx=${1:-$UPD/tx}
+  n=0; [[ -d $tx/packages ]] && n=$(find "$tx/packages" -name '*.rpm' | wc -l)
   ((n)) || return 0
-  out=$(find "$UPD/tx/packages" -name '*.rpm' -print0 | xargs -0 rpmkeys --checksig 2>&1 || true)
+  out=$(find "$tx/packages" -name '*.rpm' -print0 | xargs -0 rpmkeys --checksig 2>&1 || true)
   good=$(grep -c ': digests signatures OK$' <<<"$out" || true)
   ((good == n)) || die "a package is not signed by a key this system trusts — nothing changed: $(grep -v ': digests signatures OK$' <<<"$out" | sed -n 1p)"
 }
@@ -433,6 +457,16 @@ u_replay() {   # → 1 the transaction failed on the running system
   printf '%s\n' "$h" | write_file "$UPD/hist" 0644 2>/dev/null || rm -f -- "$UPD/hist"
   up_phase replay
   [[ -s $UPD/tx/transaction.json ]] || return 0
+  # (the bootloader's files live on the EFI partition, outside every snapshot: before a new shim or
+  # grub2-efi, the ones that started this system are kept beside them as NAME.efi.prev — to start by
+  # hand from the firmware's own shell, or from the installer's rescue — update-design.md §5 row 44)
+  local f
+  if grep -qE '^(shim|grub2-efi)' "$UPD/set" 2>/dev/null; then
+    for f in /boot/efi/EFI/fedora/*.efi; do
+      [[ -f $f ]] || continue
+      cp -p -- "$f" "$f.prev" 2>/dev/null || log "${f##*/} could not be kept as ${f##*/}.prev (the EFI partition full?)"
+    done
+  fi
   log "the update on the running system: the transaction the copy proved"
   dnf_detached -y -C replay "$UPD/tx" && return 0
   # (ended before its transaction began: nothing changed — nothing to hold or undo, and the next
@@ -542,6 +576,16 @@ u_report() {   # u_report — the outcome: UPD/report (the pane), the log beside
     case $(up_was) in steps|check) keep=1 ;; replay) up_never_began || keep=1 ;; esac
   fi
   ((keep)) || up_phase end || true
+  # (a press that ended before its own snapshot step — stopped in its start or fetch after fedokawaii
+  # moved — leaves no mark of the move for a later press: that one would take this snapshot, weeks
+  # old, as its way back, and blame fedokawaii for a red of its packages. The snapshot goes back to
+  # snapper's numbered cleanup; the move stays recorded in toolkit-release.)
+  if ((!keep)); then
+    if [[ -s $UPD/snap-first ]]; then
+      snapper -c root modify -c number "$(cat "$UPD/snap-first")" >/dev/null 2>&1 || true; rm -f -- "$UPD/snap-first"
+    fi
+    rm -f -- "$UPD/toolkit-moved"
+  fi
   # (the stored transaction and the downloads kept for the halves: done with, whatever the outcome)
   rm -rf -- "$UPD/tx" "$UPD/try" "$UPD/sources"; dnf -q clean packages >/dev/null 2>&1 || true
   # (no command that can fail inside these pipes: setup.sh's ERR trap would print from them)

@@ -155,6 +155,7 @@ case_ "whole, but the desktop does not start on it: undone, the check named"
 back armed; whole; fkh session-red "not running: waybar"; reset_calls; tk --after-upgrade
 called "kawa-snap\] restore"; called 'systemctl\] reboot'; has "$(cat "$U/move-red-46")" "the desktop does not start: not running: waybar"
 eq "$(cut -d' ' -f4 "$U/last-upgrade")" failed
+eq "$(cut -d' ' -f1 "$U/phase")" end "the move's phase left for the next press to take as its own"
 case_ "…the restart's own TERM reaches the run: no \"interrupted\" on the screen, status 0"
 back armed; whole; fkh session-red "not running: waybar"; touch "$FKH/reboot-terms"; reset_calls; tk --after-upgrade; rm -f "$FKH/reboot-terms"
 eq "$RC" 0; called 'systemctl\] reboot'; lacks "$OUT" "interrupted"
@@ -165,7 +166,7 @@ case_ "the snapshot cannot be put back: never a loop — the record gone, the wa
 back armed; printf '#!/bin/sh\nexit 1\n' >"$W/usr/local/sbin/kawa-snap"; rm -f "$W/home/fkuser/.foryou"; reset_calls; tk --after-upgrade
 not_called 'systemctl\] reboot'; [[ ! -e $U/move && ! -e $unit ]] && _ok || _no "it would run again"; has "$(foryou)" "could not be put back by itself: Super+U → undo last update"
 lacks "$(cat "$W/etc/kernel/cmdline")" "rd.shell=0"; [[ ! -e $W/etc/systemd/system.conf.d/90-fedokawaii-probation.conf ]] && _ok || _no "the watchdog stays armed"
-called 'grubby\] --update-kernel=ALL --remove-args=rd.shell=0'
+called 'grubby\] --update-kernel=ALL --remove-args=rd.shell=0'; eq "$(cut -d' ' -f1 "$U/phase")" end "the phase left at the move's check"
 case_ "a restart cut between the restore and its record: back on 45, no unit: the next start says so, once"
 back armed; rm -f "$unit" "$W/home/fkuser/.foryou"; reset_calls; tk --update-resume; eq "$RC" 0
 has "$(foryou)" "the move to Fedora 46 was undone"; [[ ! -e $U/move ]] && _ok || _no "the record stays"
