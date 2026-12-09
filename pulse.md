@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 06:14, its last action: Wed 09 Dec 05:11 lane A sitting ended its turn, next one started
+week 38 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Wed 09 Dec 06:19, its last action: Wed 09 Dec 05:11 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Wed 09 Dec 06:15): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Wed 09 Dec 09:00.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 567k / 1.8M / 428.7M, since the start 5.4M / 16.0M / 1913.8M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Wed 09 Dec 06:20): 4 plan rows open: lane A 4 (fk-d fk-e fk-f fk-g). Settled in the last 6 h: 8 (1.3/h); at that pace the plan is finished Wed 09 Dec 09:00.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 567k / 1.7M / 427.4M, since the start 5.4M / 16.0M / 1914.6M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -362,6 +362,7 @@ budget: lane A Wed 09 Dec 00:55 · week ≈ 28 % (r29-gate week; cap 90 %) · op
 budget: lane A Wed 09 Dec 03:25 · week ≈ 37 % (r29-gate week; cap 90 %) · opus · fk-d: the update reviewer's fixes in the tree (toolkit fetched into root's folder, the fixer's library path past the drop, the copy's packages signature-checked, the halves stored with the press's limits and installed names only, holds at the set's version), the red re-runs under way; no open steer or O block for this lane (all pre-S225, replaced)
 budget: lane A Wed 09 Dec 04:35 · week ≈ 38 % (r29-gate week; cap 90 %) · opus · fk-d/fk-e: no open steer or O block; the 04:19 install proof had been cut and update-green's first run lost its VM to the sitting cgroup's memcg OOM (qemu counted in r29-continue@A's 12 GiB: a harness fault) — the chain's base held (04:35), run-all runs; update-green and tools/iso-final.sh f1cba02 queued after it (one VM at a time: unit r29-fk-after-1796776228); the third build matched again (69586a65…); the ISO itself scanned for S225.3 (no round files, no credentials, no tokens); pushes had failed since the identity guard left the tree: the guard moved to round tooling, main pushed; the re-cut (fk-tree.sh, proven to give f1cba02's tree) and the release notes (fk-notes.sh) scripted; full suite on 2dcbd18d at 7 of 195 files (slow beside the VM).
 budget: lane A Wed 09 Dec 05:08 · week ≈ 38 % (r29-gate week; cap 90 %) · opus · fk-d/fk-e waiting on their units (full4 48/195 green; run-all 9/30 held; then update-green2 and iso-final 039cfd4); fk-g's headline scripted from the records (fk/fk-headline.sh), fk-close.sh checked against every r29 unit; no open steer or O block (all open O blocks predate S225 and are replaced by it); 9779c0a6
+budget: lane A Wed 09 Dec 06:18 · week ≈ 38 % (r29-gate week; cap 90 %) · opus · fk-d/fk-e: no open steer or O block (the open ones predate S225). The chain's run-all ended 28 held / 2 BROKEN: broken-pkg-tampered a test fault (byte 2000 is in rpm's undigested signature space; now a payload byte, 2bae2aaf), toolkit-good the round-28 'Killed' (218/0 in 95 s on this PC by the same as-user path; the update now logs the check's exit, c955045a; VM diagnosis queued). fixer-candidate red: a product hole fixed (crashed config checks read as green, cand-check.sh, 9fb964a0) + two test faults. Stale doc claims fixed (eb2655e8). After job r29-fk-after2-1796782553: torture-diag, update-green2, re-cut, tampered + fixer-candidate on the cut; iso-final waits for toolkit-good (fk/proof.sh). full4 still all green.
 FILM PART 2 (Wed 18 02:05): img/design-tour.mp4 now 117 s with workspaces, windows, theme switch both ways; still lacks lock, saver, notes, bar clicks (said so). Branch check pending the next pulse run.
 FILM ON THE BRANCH (Wed 18 01:50): img/design-tour.mp4 is on origin/pulse (git ls-tree checked). It still lacks the lock, saver, theme switch, notes, windows, workspaces, bar clicks (S177.2 next).
 DESIGN TOUR READY (Tue 17 23:45): branch pulse, img/design-tour.mp4, 88 s, 1.9 MB, live desktop in both themes (launcher, quick settings, power, Super+U, fetch); the lock is not in it (never filmed on your session). LIVE PAGE (answers on this PC; not yet opened from a second device): http://10.62.79.106:8029
@@ -370,7 +371,7 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Wed 09 Dec 06:15 Dubai
+# Round 29 pulse, Wed 09 Dec 06:20 Dubai
 
 Plan: 41 cut, 225 done, 1 now, 3 todo
 
@@ -630,6 +631,8 @@ Plan: 41 cut, 225 done, 1 now, 3 todo
 ## Last commits
 
 ```
+e4412eb8 Wed 06:17 r29 A: fk-e: the row names the after job's new unit and its fixer-candidate re-run
+9fb964a0 Wed 06:15 r29 A: fk-e: the copy's config checks that do not run are red, never a silent green (cand-check.sh; test_cand_check 28/0); fixer-candidate's stand-in wrapper in Python, answering status as ready (no 12 GB fetch), its tools written again after each restored VM state
 c955045a Wed 06:11 r29 A: fk-e: the update writes its check's exit status into toolkit-check.log (a kill said as 137, never a bare Killed: the VM's toolkit-good row left only that word, as in round 28); test_toolkit_move 57/0, test_update_flow 415/0; the toolkit-good finding and its diagnosis queued on the row and in the ledger
 0ad97497 Wed 05:41 r29 A: fk-d: where full4 stands and the docs fixed
 eb2655e8 Wed 05:39 r29 A: fk-d: update-design row 14 says what catches a Mesa break (the live smoke test, the restore, the hold: the candidate never had a render node), its smoke test names what session-start checks (no warm windows), known-messages' foot line no longer points at kawa-warm; static 36/36, test_cand_check 23/0
@@ -643,8 +646,6 @@ deddf401 Wed 05:17 r29 A: fk-e: the tampered row's finding and the after job: th
 af0f5808 Wed 04:42 r29 A: fk-e: the final FK1.0 tree cut (039cfd4, only RELEASES.md differs from the proven f1cba02's code); its ISO built twice byte-identical; the ISO's whole proof queued on it after the chain.
 b0a082dc Wed 04:40 r29 A: fk-e: RELEASES.md's proof section final: what was proven from the release's commit (the ISO twice, the install, the update, the refusals) and with its code (the failure cases); the numbers and the ISO's sha256 on the release page, as an ISO cannot hold its own.
 ff0fb428 Wed 04:37 r29 A: fk-e: the ISO itself checked for S225.3 (no round files, no credentials, no token but the tests' two fake ones); the chain's base held 04:35; pushes restored (the identity guard moved out of the tree's hook path into round tooling).
-81177e77 Wed 04:33 r29 A: fk-e: the proof's state: the 04:19 install proof cut and update-green's VM killed by the sitting cgroup's memcg OOM (a harness fault); both queued after the inject chain (one VM at a time); the re-cut and the release notes scripted (round tooling).
-0a0ee14b Wed 04:17 r29 A: fk-e: the release's ISO takes the release's name (S225.1): a commit tagged vVERSION builds FK-VERSION.iso (v1.0 → FK-1.0.iso), any other the day's fedokawaii-DATE-COMMIT.iso; tools/iso-final.sh finds either and titles the GitHub release 'FK VERSION'. test_iso_tools 82/0.
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
