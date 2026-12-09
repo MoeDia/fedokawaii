@@ -223,6 +223,8 @@ check "nothing else updates by itself (dnf-automatic, fwupd refresh, podman and 
   bash -c 'for u in "$@"; do [[ $(systemctl is-enabled "$u" 2>/dev/null) == masked ]] || exit 1; done' _ "${NO_AUTO_TIMERS[@]}"
 check "no mDNS responder (avahi's service and socket masked)" \
   bash -c 'for u in "$@"; do [[ $(systemctl is-enabled "$u" 2>/dev/null) == masked ]] || exit 1; done' _ "${NO_MDNS_UNITS[@]}"
+check "accounts-daemon off at boot, started by D-Bus when Steam asks (ON_DEMAND_UNITS, our preset)" \
+  bash -c 'for u in "$@"; do [[ $(systemctl is-enabled "$u" 2>/dev/null) != enabled ]] || exit 1; grep -qxF "disable $u" /etc/systemd/system-preset/50-fedokawaii.preset || exit 1; done' _ "${ON_DEMAND_UNITS[@]}"
 check "dnf never takes Node 22, PackageKit, Java or LibreOffice's offline help as a weak dependency" \
   bash -c 'l=$(tr ", " "\n\n" <<<"$1"); for w in nodejs "nodejs22*" PackageKit "java-*-openjdk-headless" "libreoffice-help-*"; do grep -qxF "$w" <<<"$l" || exit 1; done' _ "$(dnfopt exclude_from_weak)"
 

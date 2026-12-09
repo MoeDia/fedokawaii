@@ -22,7 +22,7 @@ tag=$(git -C "$repo" describe --tags --exact-match --match 'v[0-9]*' "$commit" 2
 if ((release)); then
   [[ -s $dir/green ]] || { echo "iso-final: no green proof of $short in $dir" >&2; exit 1; }
   iso=$(cat "$dir/green")
-  # (S122.6, 13 Nov 2026: the ISO itself is on the release of the private repository, one file to download; a copy
+  # (S122.6, 13 Nov 2026: the ISO itself is on the release of the repository (MoeDia/FK1.0, public: gh repo view, 9 Dec 2026), one file to download; a copy
   # waits in one folder here too. GitHub: "Each file included in a release must be under 2 GiB" —
   # docs.github.com/en/repositories/releasing-projects-on-github/about-releases, read 13 Nov 2026)
   (($(stat -c %s "$iso") < 2147483648)) || { echo "iso-final: ${iso##*/} is 2 GiB or more: GitHub takes no release file that large — nothing pushed, nothing released" >&2; exit 1; }

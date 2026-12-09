@@ -473,6 +473,15 @@ EOF
     run systemctl mask "$u"
     if systemctl is-active --quiet "$u"; then run systemctl stop "$u"; fi
   done
+  # nor what only starts on demand (ON_DEMAND_UNITS): our preset file sorts before Fedora's
+  # 90-default.preset and the earliest file's line wins (systemd.preset(5), systemd 262, read
+  # 9 Dec 2026), so the package's own `systemctl preset` at install leaves it off; one that is on
+  # already is switched off (not stopped: a Steam that runs keeps it; the next boot starts without it)
+  { printf '# installed by setup.sh: started on demand by D-Bus, never at boot (lib/manifest.sh ON_DEMAND_UNITS)\n'
+    printf 'disable %s\n' "${ON_DEMAND_UNITS[@]}"; } | write_file /etc/systemd/system-preset/50-fedokawaii.preset
+  for u in "${ON_DEMAND_UNITS[@]}"; do
+    [[ $(systemctl is-enabled "$u" 2>/dev/null) == enabled ]] && run systemctl disable "$u"
+  done
   return 0
 }
 
@@ -1362,7 +1371,16 @@ greetd_config() {   # the login: the greeter, its look, and greetd pointed at ou
   # the login's last picture, handed to the desktop (design-system §11: it rolls up off it on the
   # lock's rod): the greeter writes it here, dwl reads it and deletes it — a folder of the greeter's
   # that your group may read and empty, in RAM, made again at every boot
-  write_file /etc/tmpfiles.d/fedokawaii-login.conf <<EOF
+  # (/usr/local/lib/tmpfiles.d, not /etc: dracut's systemd-tmpfiles module copies every
+  # /etc/tmpfiles.d/*.conf into a host-only initrd (dracut 111, modules.d/11systemd-tmpfiles), which
+  # knows no greetd user, so every boot logged "Failed to resolve user 'greetd'"; tmpfiles.d(5)
+  # reads /usr/local/lib/tmpfiles.d as well, systemd 262, read 9 Dec 2026); an install that had it
+  # in /etc has it in its boot images too: they are made again once, without it
+  if [[ -e /etc/tmpfiles.d/fedokawaii-login.conf ]]; then
+    rm -f /etc/tmpfiles.d/fedokawaii-login.conf
+    run dracut -f --regenerate-all || log "dracut could not make the boot images again — the next kernel's has no greetd line"
+  fi
+  write_file /usr/local/lib/tmpfiles.d/fedokawaii-login.conf <<EOF
 # installed by setup.sh: kawa-greet's last picture for dwl (KAWA_LOGIN_PICTURE), deleted once read
 d /run/kawa-login 2770 greetd $(id -gn "$TARGET_USER") -
 EOF

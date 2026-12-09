@@ -150,6 +150,7 @@ out=$(KG_LAST=$TMP/none/last.raw drive "[$SECRET,$OK,$OK]" 'r1ght pass')
 has "$(field asked <<<"$out")" '"env": []}'
 eq "$(KG_LAST=$TMP/none/last.raw python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" leave 2>/dev/null)" "False [1]"
 has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'd /run/kawa-login 2770 greetd $(id -gn "$TARGET_USER") -' "setup's folder at every boot (tmpfiles.d)"
+has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'write_file /usr/local/lib/tmpfiles.d/fedokawaii-login.conf' "the line out of /etc: a host-only initrd copies /etc/tmpfiles.d and knows no greetd"
 has "$(sed -n '/^greetd_config()/,/^}/p' "$REPO/setup.sh")" 'install -d -m 2770 -o greetd -g "$TARGET_GID" /run/kawa-login' "setup's folder now"
 eq "$(python3 -I "$G/drive.py" "$REPO/configs/setup/kawa-greet" "$TMP/theme" last)" /run/kawa-login/last.raw   # the greeter's own path: setup's folder
 has "$(grep -F 'KAWA_LOGIN_PICTURE' "$REPO/src/dwl/dwl.patch")" 'getenv("KAWA_LOGIN_PICTURE")' "dwl reads the file the variable names"

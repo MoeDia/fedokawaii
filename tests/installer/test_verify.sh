@@ -299,6 +299,13 @@ back built; sed -i 's/^masked dnf5-makecache.timer$/static dnf5-makecache.timer/
 V; eq "$RC" 3; has "$OUT" "✘  no package downloads in the background (dnf's makecache timer masked)"
 back built; V; has "$OUT" "✔  no package downloads in the background (dnf's makecache timer masked)"
 
+case_ "accounts-daemon on at boot (Fedora's preset) or our preset gone: a failure — a daemon at every boot for nobody"
+A="accounts-daemon off at boot, started by D-Bus when Steam asks (ON_DEMAND_UNITS, our preset)"
+back built; V; has "$OUT" "✔  $A"
+echo 'enabled accounts-daemon.service' >>"$FKH/units"; V; eq "$RC" 3; has "$OUT" "✘  $A"
+back built; rm "$W/etc/systemd/system-preset/50-fedokawaii.preset"; V; has "$OUT" "✘  $A"
+back built; V; has "$OUT" "✔  $A"
+
 # ── the boot menu's snapshots ────────────────────────────────────────────────
 case_ "the boot menu's list naming a snapshot no longer on the disk (the split moved them; seen on the PC, 1 Nov): a failure, repair named"
 n="snapshots in the boot menu (grub-btrfs, listed again after the clean-up)"

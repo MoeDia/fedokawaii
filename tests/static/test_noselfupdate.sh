@@ -15,6 +15,13 @@ case_ "setup masks avahi (NO_MDNS_UNITS) and verify checks it"
 grep -qF '"${NO_MDNS_UNITS[@]}"; do' "$REPO/setup.sh" && _ok || _no "setup.sh does not mask NO_MDNS_UNITS"
 grep -qF '"${NO_MDNS_UNITS[@]}"' "$REPO/verify.sh" && _ok || _no "verify.sh does not check NO_MDNS_UNITS"
 
+case_ "accounts-daemon off at boot (ON_DEMAND_UNITS): our preset, the disable, verify's check"
+[[ " ${ON_DEMAND_UNITS[*]} " == *" accounts-daemon.service "* ]] && _ok || _no "ON_DEMAND_UNITS"
+grep -qF "write_file /etc/systemd/system-preset/50-fedokawaii.preset" "$REPO/setup.sh" && _ok || _no "setup.sh writes no preset"
+grep -qF '"${ON_DEMAND_UNITS[@]}"' "$REPO/verify.sh" && _ok || _no "verify.sh does not check ON_DEMAND_UNITS"
+# (the preset sorts before Fedora's 90-default.preset: the earliest file's line wins, systemd.preset(5))
+[[ 50-fedokawaii.preset < 90-default.preset ]] && _ok || _no "the preset sorts after Fedora's"
+
 case_ "no tracked file enables an updater timer"
 tree_files
 hits=$(grep -E '^(configs|lib|bin)/|^(setup|theme)\.sh$' <<<"$FILES" | tr '\n' '\0' | (cd "$REPO" && xargs -0 grep -nIE -- 'enable[^#]*(dnf-automatic|dnf5-automatic|fwupd-refresh|podman-auto-update|flatpak-update)' 2>/dev/null) || true)

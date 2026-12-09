@@ -256,6 +256,12 @@ NO_AUTO_TIMERS=(dnf-automatic.timer dnf-automatic-download.timer dnf-automatic-i
 # brings (cups, nvme-stas …); nothing on this desktop uses it, and a running daemon is RAM and a
 # listener on UDP 5353 for nothing. Masked, its "No NSS support for mDNS" warning never appears.
 NO_MDNS_UNITS=(avahi-daemon.service avahi-daemon.socket)
+# Off at boot, started only when asked: Fedora's preset enables accounts-daemon on a fresh install
+# (/usr/lib/systemd/system-preset/90-default.preset, systemd 262, read 9 Dec 2026), and it starts
+# with every boot for nobody: the desktop never asks it. Flatpak does (its parental check, through
+# malcontent-libs → accountsservice-libs), and D-Bus starts it then, when Steam runs. Not masked:
+# that would refuse Steam's start. Our preset (setup.sh s_dnf) keeps it off when it comes later.
+ON_DEMAND_UNITS=(accounts-daemon.service)
 SVC_USER_GLOBAL=(pipewire.socket pipewire-pulse.socket wireplumber.service)   # (Fedora's presets enable them; verify checks)
 
 # ── vendor repositories ────────────────────────────────────────────────────
