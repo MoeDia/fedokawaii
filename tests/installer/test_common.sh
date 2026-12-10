@@ -111,6 +111,9 @@ case_ "step: runs once, recorded; a second time skipped; a '/' in its name never
 lib 'f() { echo ran; }; step "1.2 a/b step" f; step "1.2 a/b step" f'
 eq "$(grep -c '^ran$' <<<"$OUT")" 1; has "$OUT" "skip (done): 1.2 a/b step"
 [[ -f "$TMP/state/done.1.2 a-b step" ]] && _ok || _no "no mark (or a folder made of the /)"
+case_ "step: what the step wrote is on the disk before its record (a power cut between them left dnf's COPR files empty and the step skipped)"
+lib 'sync() { if [[ -e "$STATE_DIR/done.3.0 x" ]]; then echo "sync after the mark"; else echo "sync before the mark"; fi; }; f() { :; }; step "3.0 x" f'
+has "$OUT" "sync before the mark"; lacks "$OUT" "sync after the mark"
 case_ "step: a function that fails is not recorded as done"
 lib 'set -e; f() { false; }; step "2.0 failing" f' ; [[ ! -e "$TMP/state/done.2.0 failing" ]] && _ok || _no "a failed step was marked done"
 

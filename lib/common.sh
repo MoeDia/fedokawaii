@@ -328,6 +328,9 @@ step() {
   if [[ -f $mark ]]; then log "skip (done): $name"; return 0; fi
   hdr "$name"
   "$fn"
+  # (what the step wrote reaches the disk before its record does: dnf writes its COPR files unsynced, and a
+  #  power cut 47 s after them left both empty while the record stood, the step skipped — 10 Dec 2026)
+  sync
   mkdir -p "$STATE_DIR"; touch "$mark"
   ok "$name · $(took "$t0")"
 }
