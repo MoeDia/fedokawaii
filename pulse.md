@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 53 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 19:34, its last action: Thu 10 Dec 19:21 lane A sitting ended its turn, next one started
+week 53 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Thu 10 Dec 19:39, its last action: Thu 10 Dec 19:21 lane A sitting ended its turn, next one started
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Thu 10 Dec 19:35): 0 plan rows open: . Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 29k / 127k / 7.7M, since the start 6.1M / 18.2M / 2256.3M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
+ROWS LEFT (Thu 10 Dec 19:40): 6 plan rows open: lane A 6 (s232a s232b s233a s232c s233b s232d). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 33k / 142k / 8.4M, since the start 6.1M / 18.3M / 2257.2M; sonnet-5-5: 6 h 0k / 0k / 0k, since the start 3.0M / 25.7M / 556.3M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -391,10 +391,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Thu 10 Dec 19:35 Dubai
+# Round 29 pulse, Thu 10 Dec 19:40 Dubai
 
-Plan: 41 cut, 235 done, 2 wait
+Plan: 41 cut, 235 done, 1 now, 5 todo, 2 wait
 
+- **now** lane A s232a: S232.1 ONE FRAME everywhere: frame A (1 px hairline, square drawn corners, the yellow stair 4..1 in each corner, no shadow) on the bar, every window, every notice (mako), the launcher, quick settings, power, Super+U, every menu and picker (calendar, timer, drives, downloads, record, weather, help, wallpaper, file picker), the level display, the lock box, the login, every dialog; the brass kanagu, its shadow and the lacquer rods removed; one line width, one corner art, one set of colours per state (unfocused edge, the accent for the focused or active one) exactly as on windows (Thu 10 Dec 19:38 (lane A): from S232/S233 (owner, Thu 10 Dec 19:22-19:23, steer 19:25))
 
 ## Audit (r29-audit.tsv)
 
@@ -660,6 +661,8 @@ Plan: 41 cut, 235 done, 2 wait
 ## Last commits
 
 ```
+3c0a42a60 Thu 19:40 r29 A: S231-S233 read (one frame and one form of everything, everywhere, apps included): rows s232a-d, s233a-b; fk-f held; the final cut's red ISO proof and its fix cbc1c29b on fk-f's row
+cbc1c29bc Thu 19:37 r29 A: fk-f: a step's record waits for what it wrote to reach the disk (lib/common.sh step: sync before the mark). The final cut's ISO proof (b36d55a) went red: the install over a finished disk, the power pulled a minute into phase 2, stopped at s_gpu 'no match for argument: lact'; on the VM both COPR .repo files were 0 bytes (dnf copr enable wrote them 19:20:47 unsynced, the reset 19:21:34), the record of 2.1 stood, so the resume skipped it. New case in test_common red on the old step, 149/0 now; test_setup 241/0, test_torture 220/0. An install already hit is healed by update and repair (copr_all re-enables a COPR with no repo)
 24d3b1ef8 Thu 19:24 r29 A: fk-f: S230 read (final sheets approved): s229e and pf3 done; fk-f waits only on the final cut b36d55a's ISO proof (the suite on bfc7dc3c exit 0, AFTER9 DONE 12d6f54)
 33e29fc92 Thu 13:48 r29 A: fk-f: the row and the ledger: test_yazi's gate, the suite on bfc7dc3c, final-cut's narrow harness allowance
 bfc7dc3c0 Thu 13:44 r29 A: fk-f: test_yazi's pop-up cases (the yazi binary's own headings) run on the build of S229.4's patch only (the binary carries the bead), as the card's cases do: his installed yazi (8 Dec) still draws the solid rule, 208/6 against it, which an apply's rebuild ends. Proven both ways: the installed yazi 190/0 with the skip said; yazi v26.9.1 built from the tree's src/yazi/yazi.patch (/var/tmp/c-yazi/tree) 214/0
@@ -673,8 +676,6 @@ bc53c772e Thu 12:00 r29 A: fk-f: the tree pushed is 2ca78cb (dojo 91d55976), cut
 3abc36eff Thu 06:26 r29 A: pf2: the VM numbers scripted (~/.local/share/r29/pf2/vm-iso-perf.sh on the ISO-installed disk: cold boots by systemd-analyze, login to bar from the Enter's evdev stamp, 10 min idle) and queued after after8; the RELEASES.md paragraph drafted with the measured parts
 f4a0cdfba Thu 06:17 r29 A: S228: rows pf1 (done), pf2 (headless idle and frames measured; the VM numbers wait for after8), pf3 (sheets published, waits for his approval); fk-e waits on after8 (7754f5f), fk-f's conditions written
 6439742ae Thu 06:14 r29 A: pf3: test_configs follows the design proof's config changes: VisiData's config keeps its two lines that drop vd's own version and sponsors message from the statuses box (the check allows those two by name, the readability check reads only the options lines), and gdu's footer may take 'default', the terminal's own colour (tcell's GetColor gives Default for it and Color.String() writes Default so: github.com/gdamore/tcell color/color.go, read 10 Dec 2026). test_configs 392/0 (3 red before).
-26379d04c Thu 05:53 r29 A: pf3: the design proof's findings fixed (S228.3). A notice lying on a window's corner showed one pixel of that window's line at three corners: mako's kanagu-color takes a fifth colour, the desk's, for the corner pixel the frame leaves out (src/mako/mako.patch, tools/build-themes.py, design-system §4; seen at 4x before and after, both moods). The pairing window speaks the desktop's voice: lower case, yes/no, on/off, short prompts, its keys one line of tiles as every text screen (src/bluetui/bluetui.patch via tools/bluetui-patch.sh). Disk usage (gdu) without its header line and with its footer on the window's ground (gdu 5.32.0's configuration.md: style.header.hidden). Tables (VisiData) opens without its version and its author's sponsors link (motd.py shows it even with motd_url empty). The kit tells the truth: its foot server takes autostart.sh's NEWT_COLORS as the session does. test_syntax reads the configs with a mako built from today's patch (858/0; the older binary refuses the fifth colour), test_quick 388/0, test_panes 24/0, test_help 141/0, test_design_doc 74/0, test_notices 14/0, test_generated 256/0, static green. The sheets: pulse img/final.
-9952d14b3 Thu 05:48 r29 A: pf3: the lock's and the login screen's mood (light from sunrise to sunset) worked out for Sharjah on every PC: kawa-sun had its place and zone fixed in the code. Now the place is fedokawaii.conf's NIGHT_LIGHT (the installer's city page), written by theme.sh to /etc/fedokawaii/place (a rendered configs/system file, readable before anyone logs in), and the zone the system clock's, summer time too; no place: dark, said, status 1. Sharjah 10 Dec 06:53-17:29 and Tokyo 11 Nov 06:13-16:37, in line with NOAA's tables. test_sun 29/0 (15 red on HEAD's kawa-sun: a Tokyo case and the missing place), test_greeter 90/0, test_lock 196/0, test_saver 94/0, static green.
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
