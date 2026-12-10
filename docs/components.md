@@ -49,6 +49,9 @@ docs/RELEASES.md "Known limits", with its reason and the vendor's own document.
 | GTK 3/4 | menus and popovers a 1 px `rule`, square (GTK 4: the stair); focus a 1 px accent edge | band, `text_on_select` | — | fields on `inset`, an `accent_lo` rule under them, the caret accent | — |
 | Qt | — | band | — | — | — |
 | Firefox (its own layout and font kept) | menus and panels square in `rule`, no shadow | band | — | the urlbar on `inset`, its rule `accent_lo`, the accent while focused | — |
+| foot (every terminal app) | pad 20, no frame of its own: the window's hairline; cursor steady and hidden where a screen draws U+FF012 | the cells' band; the arrow nudges only in the focused window (our patch) | — | — | colours from the one token source; Sumi Term |
+| the calculator | hung as the launcher, one frame, 20 px paper | band + pointer on the session's sums | — | the line typed on: the launcher's field, caret accent | heading, answer in `strong`, `copied` once done (design-system §7) |
+| the file picker (kawa-pick) | yazi in foot `kawa-dialog`: the window's hairline, pop-ups frame A in cells | band + pointer | — | tiles 3 apart; the field's U+FF012 | muted signs, lower case |
 | mako (notices) | frame A, `rule` | — | — | the critical hint one tile | — |
 
 What none of these can take is in docs/RELEASES.md "Known limits" (a cell has one ink: the stair in cells takes its
