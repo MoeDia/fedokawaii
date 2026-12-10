@@ -17,9 +17,9 @@ a: two
 Five menus, five keys, one way to use them.
 
 ```keys
-Super+U          the system: update, undo, learn, play
+Super+U          the system: update, undo, learn, typing, chess
 Super+X          quick settings
-Super+W          wallpapers
+Super+Space      the launcher: every program
 Super+Shift+E    power
 Super+/          every key, searchable
 ```

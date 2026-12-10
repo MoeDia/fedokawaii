@@ -765,14 +765,15 @@ case ${1:-menu} in
     trap 'kill -- -"$warm" 2>/dev/null; rm -f "$order"; printf "\e[?1003l\e[?1006l\e[?25h"' EXIT
     namerow=$((slot + 3)) foot=$rows                   # (1-based: the heading's row 1, the slot's 2 to slot+1)
     name_line() {   # the name's line: ‹ and › each 7 px inside the picture's edge (columns 1 and w - 1: the glyph is one
-      # column wide, its ink 7 px into its cell, mirrored), the name strong on the picture's middle (the chosen dot
-      # before it while it is the one up now)
+      # column wide, its ink 7 px into its cell, mirrored) — only while there is another to go to —, the name strong on
+      # the picture's middle (the chosen dot before it while it is the one up now)
       local c=${list[pos]} t l=$INK_MUTED r=$INK_MUTED
       t="$INK_STRONG$(title "$c")$INK_OFF"
       [[ $c == "$cur" ]] && t="$INK_ACCENT_TEXT"$'\xf3\xbf\x80\x8c'"$INK_OFF $t"
       [[ $hot == l ]] && l=$INK_STRONG; [[ $hot == r ]] && r=$INK_STRONG
-      printf '\e[%d;1H\e[2K\e[%d;2H%s%s%s\e[%d;%dH%s\e[%d;%dH%s%s%s' "$namerow" "$namerow" "$l" "$ICON_CHEVRON_LEFT" "$INK_OFF" \
-        "$namerow" $(( (w + 2 - $(screen_cols "$t")) / 2 + 1 )) "$t" "$namerow" "$w" "$r" "$ICON_CHEVRON_RIGHT" "$INK_OFF"
+      printf '\e[%d;1H\e[2K' "$namerow"
+      ((n > 1)) && printf '\e[%d;2H%s%s%s\e[%d;%dH%s%s%s' "$namerow" "$l" "$ICON_CHEVRON_LEFT" "$INK_OFF" "$namerow" "$w" "$r" "$ICON_CHEVRON_RIGHT" "$INK_OFF"
+      printf '\e[%d;%dH%s' "$namerow" $(( (w + 2 - $(screen_cols "$t")) / 2 + 1 )) "$t"
     }
     picture() {   # the slot: cleared, then the picture's sixel (drawn ahead, or now) from its second row — its first
       # is the air under the heading (make_preview keeps a row of the area free: the picture ends on its last row);

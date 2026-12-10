@@ -11,7 +11,7 @@ You lock the screen, then come back in:
 
 ```keys
 Super+Escape     the lock screen covers the desktop
-your password    one square appears for each character
+your password    one dot appears for each character
 Enter            the lock lets go
 ```
 ```output
@@ -37,7 +37,7 @@ a screen of its own for one task; the bar shows each as a small box
 ## exercise
 Warm-up: Press [[Super+Escape]]. The lock screen covers everything. Look at it, but not for long. A lock you asked for puts the computer to sleep after a minute and a half.
 
-Real: Type your password slowly. Watch a square appear for each character, the newest in vermilion. Past fourteen, the row stops growing. When the last character is in, press the key that finishes it. If the password was wrong, the box shakes and the squares are gone. Then you simply type it again.
+Real: Type your password slowly. Watch a dot appear in the box for each character. Past fourteen, the row stops growing. When the last character is in, press the key that finishes it. If the password was wrong, the card shakes and the dots are gone. Then you simply type it again. If it was right, the card turns over and the desktop is back.
 
 Stretch: Back on the desktop, touch nothing yet. Find three things on the bar with your eyes only. The desks' boxes are at the left, the clock in the middle, an arrow at the right. One box looks different from the others. Guess why, and say your guess aloud.
 

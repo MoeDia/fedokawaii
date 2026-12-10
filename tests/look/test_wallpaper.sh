@@ -573,6 +573,7 @@ D=$'\U000FF00C'   # (the chosen dot: the one up now)
 setup; picker
 case_ "before the pack, nothing of your own: the desk's colour alone, its name 'clean desk', the one up now"
 tui; eq "$(names)" "$D clean desk"
+lacks "$(cat "$TMP/screen")" "$ICON_CHEVRON_LEFT" "one picture: no ‹ ›, nowhere to go"
 tui '\r'; eq "$(picked)" default "Enter: the one shown"
 case_ "one picture of your own: in the ring after the desk (its key not known until it is first read)"
 photo "$WP/only one.png"

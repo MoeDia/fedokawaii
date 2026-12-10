@@ -592,7 +592,7 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
 - **Slot** (one of many, changed in place: the wallpaper picker, S234.7, owner, 10 Dec 2026): under the heading a row of
   air, then the picture as the screen will show it (a whole fraction of the screen: at 10 × 20 a 1080p one at half, 960 ×
   540, in a window of 98 × 33; its outermost pixel a `faint` hairline), 30 px of air either side; a row of air, then the
-  name's line: ‹ and › `muted` (`strong` under the pointer), each 7 px inside the picture's edge, the name `strong` on the
+  name's line: ‹ and › `muted` (`strong` under the pointer; only while there is another picture), each 7 px inside the picture's edge, the name `strong` on the
   picture's middle (within half a cell), the chosen dot (U+FF00C, `accent_text`) before it while it is the one in use; a
   row of air, then its one setting as a **Footer** (`r` change by itself, its state `strong`; the key or a click on the
   line goes round off, 1 h, 4 h, daily). ← → (h l, ↑ ↓, the wheel, a click on either half of the picture or the name's
