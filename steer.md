@@ -2921,3 +2921,17 @@ These three proofs come before fk-f (the push). Each result goes in docs/RELEASE
    - Plus one component sheet: keycaps, separators, frames, bands and focus edges side by side.
    - Push them to the pulse branch as img/final/*.png (cut into pieces under 25 MB), and write "FINAL SHEETS READY" in pulse.md.
    - **fk-f waits until steer.md has a block saying "final sheets approved" (from me, in the chat).** If I name findings, fix them and push the sheets again.
+
+## S229
+Thu 10 Dec 12:05, my review of img/final (S228.3). The sheets are not yet approved. They are close: frames, borders A, keycaps, bands, the pairing window's focus edge, the menus, the lock and torrents are clean and consistent in both themes. Four findings to fix, then push the sheets again with "FINAL SHEETS READY" and I will look again.
+
+1. **The mixer (quick.png, quick/mixer; wiremix):**
+   - The volume sliders are teal and the peak meters green in both themes, which are stray colours. Recolour them from the shared tokens: the slider's filled part in ink (the accent only on the focused stream), the empty part faint, and the meters muted/ink with no hue.
+   - Its tab row reads "[Playback] Recording Output Devices …" in Title Case with brackets. Read wiremix's own config docs that day. If tab names or their style can be set, make them lower case in our voice with the chosen tab marked like every other tab. If they cannot, write that in ROUGH with the source.
+2. **The level bars in the sound and brightness panels** (quick.png, quick/sound and quick/brightness) fill in gold/yellow, especially in light. Gold is only for frame corners (v9 rule 3). Fill them like the quick-settings pips: ink for filled, faint for empty.
+3. **In the light theme, the panels' heading rules are gold.** The beaded rule after "dec 2026", "timer", "sound", "drives", "record" and others (menus.png, components.png, separators and headings) is gold in light but neutral in dark. Use the same rule token in both themes (edge2).
+4. **There are two heading rules.** Panels use the beaded dotted rule (calendar, sound); text screens use a solid line (clipboard, in components.png). Make them one: the beaded rule everywhere, drawn with spaced dots in the text screens, unless a terminal app cannot draw it. In that case say which app and why. Update docs/components.md.
+
+Left as they are, which I agree with: fetch's colour squares (they show the terminal's palette), Firefox's own layout, and nmtui's wording.
+
+After the fix: re-shoot the affected sheets (quick, menus, components and any text screen with a heading), have a reviewer who did not make the fix look at them, then "FINAL SHEETS READY" again. fk-f still waits for "final sheets approved".
