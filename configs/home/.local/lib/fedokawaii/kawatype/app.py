@@ -1,6 +1,8 @@
-"""app.py — kawa-typing's screens: the three tabs (course, practice, progress), a lesson, its result. Text is
-foot's own cells in the palette's numbers, so it follows a theme switch by itself; the faint board and the finger line
-are pictures (canvas.py) repainted as the theme changes. docs/design-system.md §7 is the grammar of all of it.
+"""app.py — kawa-typing's screens (S234.4): the Start screen (`day N of T` and one key), a lesson at its work, the one
+quiet line at its end. The run chooses everything (plan(), Session): what to type, how long, when it ends; every
+measure is kept in store.py and chooses the next, none is shown. Text is foot's own cells in the palette's numbers,
+so it follows a theme switch by itself; the finger line is a picture (canvas.py) repainted as the theme changes.
+docs/design-system.md §7 is the grammar of all of it.
 """
 import json
 import math
@@ -17,30 +19,23 @@ from .term import Flags, Focus, Key, Mood, Mouse, Pasted, Resize
 # the palette's numbers (screen.sh): foot holds them for both moods
 ACCENT, ON_ACCENT, EDGE, EDGE2, ACCENT_TEXT, MUTED, FAINT, STRONG, SELECT, ON_SELECT = 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
 OFF = '\x1b[0m'
-DAY_MINUTES = 20
+DAY_MINUTES = course.DAY_MINUTES
 HESITATE = 0.9          # (no key for this long: the next key's cap shows over its finger, S91)
+WIDEST = 60             # (the column's width where the keyboard does not set it)
 TEXT_LINES = 5          # (the text in view at most: the line just typed, the one under way, three to come)
 FEED_RATE, FEED_SECONDS = 42.0, 0.16   # (the paper feeding a line: a spring with no overshoot)
-CALENDAR_WEEKS, CALENDAR_PITCH = 34, 9      # (× the multiple: a seal 7, 2 of air, the keyboard's 304 from edge to edge)
-SEAL_ON, SEAL_OFF = '●', '○'
-POINTER = '\U000FF011'                      # the one pointer (§7 Cursor): in the row's first cell, the accent
 BEAD = '\U000FF00E'                         # a heading's rule (§7): a bead every other column, the last on the last
-PIP_ON, PIP_OFF = '\U000FF00F', '\U000FF010'   # a level (§4 Meter): the panels' pips, two a cell
-TABS = ('course', 'practice', 'progress')
-TAB_ICONS = {'course': 'MORTARBOARD', 'practice': 'BRUSH', 'progress': 'USAGE'}
-STAGE_ICONS = ('KEYBOARD', 'KEYBOARD', 'KEYBOARD', 'NOTE', 'PEN', 'CALC', 'EQUALS', 'CODE', 'LANTERN')
 MILESTONES = (50, 75, 90, 100, 120)
 MODIFIERS = ('lshift', 'rshift', 'lctrl', 'rctrl', 'lalt', 'ralt', 'lsuper', 'rsuper')
-MILESTONE_WORDS = {50: 'past 50: the average typist, of 168,000 measured.', 75: 'past 75: a trained typist of the old studies.',
-                   90: 'past 90: the fast group\'s average.', 100: 'past 100. that was the goal.', 120: 'past 120: the fastest of that study.'}
+TRIES = 3               # (a lesson not passed this often in one session: the session ends, it waits for tomorrow)
+QUIET_HOLD = 1.5        # (the end's line stays this long, or until a key)
+QUIET_GUARD = 0.35      # (the fingers still going: a key this soon after the end asks for nothing)
+WELL = 'well typed. see you tomorrow.'
+ENOUGH = 'that is enough for today. it will be here tomorrow.'
 
 
 def fg(n):
     return f'\x1b[38;5;{n}m'
-
-
-def bg(n):
-    return f'\x1b[48;5;{n}m'
 
 
 def load_icons():
@@ -55,23 +50,8 @@ def load_icons():
     return out
 
 
-def percent(acc):
-    """a tenth of a percent, down: 96.97 is under 97, and must read so"""
-    return f'{math.floor(acc * 10) / 10:.1f}'
-
-
-def clock(seconds):
-    return f'{int(seconds) // 60}:{int(seconds) % 60:02d}'
-
-
-def seals_text(n):
-    gold = n >= 6
-    n = min(n, 5)
-    return (fg(ACCENT_TEXT if not gold else STRONG) + SEAL_ON * n + fg(EDGE2) + SEAL_OFF * (5 - n) + OFF)
-
-
 def seals_for(wpm, acc, low, goal):
-    """the table of docs/learn/typing/curriculum.md: 0 not passed, 1–5, 6 the gold seal"""
+    """the table of docs/learn/typing/curriculum.md: 0 not passed, 1–5, 6 the gold seal (kept, never shown: it opens the next)"""
     if acc < 97 or wpm < low:
         return 0
     if wpm >= goal * 1.5 and acc >= 100:
@@ -91,15 +71,6 @@ def width(s):
     return len(plain(s))
 
 
-def meter(app, done, total):
-    """a quantity in a row (§4 Meter): ten cells of pips, those done lit in the words' ink, the rest faint; nothing
-    yet: nothing"""
-    if not done:
-        return ''
-    n = max(1, done * 10 // total) if done < total else 10
-    return OFF + PIP_ON * n + fg(FAINT) + PIP_OFF * (10 - n) + OFF
-
-
 def beads(n):
     """a rule n columns long (§7, screen.sh screen_rule): a bead every other column, the last on its last column"""
     return ''.join(BEAD if (n - 1 - i) % 2 == 0 else ' ' for i in range(n))
@@ -109,30 +80,6 @@ def tile(key):
     """a key (§7 Keys, screen.sh screen_tile): whole cells of Sumi Icons Term, U+FF001, U+FF000 + each letter's ASCII
     code, U+FF002 — its frame, lip and letters one ink, muted, no fill"""
     return fg(MUTED) + '\U000FF001' + ''.join(chr(0xFF000 + ord(c)) for c in key) + '\U000FF002' + OFF
-
-
-def fit_power(tests):
-    """the power law of practice through (day, wpm): the day it reaches 100, or None. Two weeks of data at least"""
-    pts = sorted((r['d'], r['w']) for r in tests if r['w'] > 0)
-    if len(pts) < 8 or pts[-1][0] - pts[0][0] < 14 * 86400:
-        return None
-    t0 = pts[0][0]
-    xs = [math.log((t - t0) / 86400 + 1) for t, _ in pts]
-    ys = [math.log(w) for _, w in pts]
-    n = len(xs)
-    mx, my = sum(xs) / n, sum(ys) / n
-    den = sum((x - mx) ** 2 for x in xs)
-    if not den:
-        return None
-    b = sum((x - mx) * (y - my) for x, y in zip(xs, ys, strict=True)) / den
-    if b <= 0.01:
-        return None
-    a = my - b * mx
-    try:
-        days = math.exp((math.log(100) - a) / b) - 1
-    except OverflowError:
-        return None
-    return None if days > 3650 else t0 + days * 86400
 
 
 def plan(app):
@@ -157,10 +104,10 @@ def plan(app):
 
 
 def start(app, what):
-    """the screen plan() named"""
+    """the screen plan() named: the lesson, at its work"""
     kind, _, arg = what
     if kind == 'resume':
-        return resumed(app, arg) or Home(app)
+        return resumed(app, arg) or start(app, plan(app))   # (what was kept is gone now: the plan goes on from there)
     if kind == 'lesson':
         return open_lesson(app, arg)
     if kind == 'baseline':
@@ -196,41 +143,11 @@ def open_lesson(app, i):
     return LessonScreen(app, i)
 
 
-# what each step of the day's plan is for, under it: whole on the keyboard's column at 2× (61 columns)
-PLAN_WORDS = {'baseline': 'how fast you type today: touch typing will pass it.',
-              'resume': 'it goes on where it stopped.',
-              'warmup': 'a minute on what you own, before anything new.',
-              'test': 'the same test every day: the line you will watch rise.',
-              'practice': 'the course is done. this is what keeps it.'}
-
-
 def at_word(s, w):
     """s in w cells: cut at a word, never an ellipsis (docs/design-system.md §2); a single word too long loses its end"""
     if len(s) <= w:
         return s
     return s[:w + 1].rsplit(' ', 1)[0][:w] if w > 0 else ''
-
-
-def key_heat(stats):
-    """each key's ink on the progress page's keyboard, by how sure of it you are"""
-    out = {}
-    for c, w in course.weakness(stats).items():
-        if c in keys.CHARS:
-            out[keys.CHARS[c][0]] = 'accent' if w > 1.5 else 'flame' if w > 1.15 else 'asagi'
-    return out
-
-
-def streak(history):
-    """days practised in a row, up to today (or yesterday: today is not over)"""
-    days = {time.strftime('%Y-%m-%d', time.localtime(r['d'])) for r in history}
-    t = time.time()
-    if time.strftime('%Y-%m-%d', time.localtime(t)) not in days:
-        t -= 86400
-    n = 0
-    while time.strftime('%Y-%m-%d', time.localtime(t)) in days:
-        n += 1
-        t -= 86400
-    return n
 
 
 def wrap(text, w):
@@ -272,6 +189,7 @@ class App:
         self.seed = args.get('seed')
         self.attempt = 0
         self.alive = True
+        self.session = Session(self, once=True)    # (the Start screen opens each one, a file or --lesson is the one step)
 
     def icon(self, name):
         return self.icons.get(name, '·')
@@ -338,6 +256,11 @@ class App:
     def quit(self):
         self.alive = False
 
+    def after(self, lesson_screen, passed):
+        """a step is done: the next one the plan names, or the one quiet line and the Start screen again"""
+        words = self.session.over(lesson_screen, passed)
+        self.go(Quiet(self, words) if words else start(self, plan(self)))
+
 
 class Screen:
     wants_mouse = False
@@ -382,511 +305,129 @@ class Screen:
         if 0 <= row < rows and 0 <= col < cols:
             self.t.write(f'\x1b[{row + 1};{col + 1}H{s}')
 
-    def heading(self, row, icon, name, x0, w, tail='', done=None):
-        """a heading (§7): the icon muted, two columns, the name strong, the beads to the last column; done: how far
-        the beads are lit in the accent, 0–1 (a lesson's progress, as the lessons' heading); tail: words at the rule's right end"""
+    def heading(self, row, icon, name, x0, w):
+        """a heading (§7): the icon muted, two columns, the name strong, the beads in edge2 to the last column"""
         if len(name) > w - 4:        # (never an ellipsis: cut at a word, or the name's end goes)
             name = name[:max(w - 3, 0)].rsplit(' ', 1)[0][:max(w - 4, 0)]
         s = fg(MUTED) + icon + OFF + '  ' + fg(STRONG) + name + OFF + ' '
-        used = width(s)
-        room = w - used
-        tail_w = width(tail)
-        if tail and room >= tail_w + 8:
-            room -= tail_w + 1
-        else:
-            tail = ''
-        room = max(room, 0)
-        burnt = 0 if done is None else round(room * max(min(done, 1), 0))
-        b = beads(room)        # (the beads, the accent as far as done: the lessons' heading, §7)
-        s += fg(ACCENT) + b[:burnt] + fg(EDGE2) + b[burnt:] + OFF
-        if tail:
-            s += ' ' + tail + OFF
-        self.at(row, x0, s)
+        self.at(row, x0, s + fg(EDGE2) + beads(max(w - width(s), 0)) + OFF)
 
 
-# ── every screen's one place ─────────────────────────────────────────────────
-class Stage:
-    """Where things stand, on every screen: one column, as wide as the keyboard; the keyboard and the hands at its foot; over
-    them a row of words; over that, what the screen is about. So a lesson opens with the keyboard where it was, and its
-    result leaves it there. (A window too small for the hands, or for the keyboard: without them.)"""
-    ABOVE = 18      # (the rows over the keyboard, with room: air, the tabs and their line, air, eleven rows of list, air, the words, air)
-    WIDEST = 60     # (the column's width where the keyboard does not set it)
+def day_of(st):
+    """N: the days this app was practised, today counted (the first open is day 1: today is the day he starts), never past T"""
+    return min(len(st.days() | {st.today()}), course.PLANNED_DAYS)
 
-    def __init__(self, app, list_rows=0, extra=art.LINE_H):
-        """list_rows: what must stay over the keyboard, on a screen that lists: in a small window the list goes first.
-        extra: the pixels under the board (the finger line; the progress page's calendar wants more)"""
+
+class Session:
+    """one Start, from its first step to its quiet line. The run decides every step (plan()) and when it is over: the
+    day's twenty minutes and its test done; a lesson not passed three times; a file or a named lesson, its one step"""
+
+    def __init__(self, app, once=False):
         self.app = app
-        cols, rows, self.cw, self.ch = app.size
-        room = max(cols - 2, 1)       # (no margin of its own: foot's paper is it, §7)
-        self.scale, self.with_line, self.pic_rows = 0, False, 0
-        for k, hands in ((3, True), (2, True), (1, True), (1, False)):
-            n = math.ceil((art.KEY_H + (extra if hands else 0)) * k / self.ch)
-            over = max(3 + math.ceil(60 * min(k, 2) / self.ch), list_rows)  # (air, the heading, air, three lines; then the words)
-            if art.KEY_W * k <= room * self.cw and over + 1 + n + 1 <= rows:
-                self.scale, self.with_line, self.pic_rows = k, hands, n
-                over_words = over
-                break
-        self.pic_w = math.ceil(art.KEY_W * self.scale / self.cw)
-        self.W = self.pic_w or min(room, self.WIDEST)
-        self.x = (cols - self.W) // 2
-        self.pic_x = (cols - self.pic_w) // 2
-        spare = rows - 1 - self.pic_rows - self.ABOVE
-        self.pic_y = self.ABOVE + (spare + 1) // 2 if spare > 0 else rows - 1 - self.pic_rows
-        self.words_y = (self.pic_y - 2 if self.pic_y - 2 >= over_words else self.pic_y - 1) if self.scale else rows - 1
-        self.key_rows = math.ceil(art.KEY_H * self.scale / self.ch)   # (the keyboard's alone: where the hands begin)
+        self.once = once
+        self.base = app.store.day()['seconds']      # (what the day held before this one began)
+        self.tries = {}
 
-    def picture(self):
-        """the finger line, and over it the faint board once Ctrl+B asked for it (S91.1a: no big drawn keyboard; S92.4:
-        off until asked, remembered; B4 G3-03), painted, not yet sent → (Picture, Fingers); the line is left off where the
-        window has no room for it, the board's room kept either way, so the dots never move"""
-        k = self.scale
-        fingers = art.Fingers(self.app.dark, self.app.store.progress['board'])
-        fingers.hold = True
-        pic = canvas.Picture(art.KEY_W * k, (art.KEY_H + (art.LINE_H if self.with_line else 0)) * k, (self.cw, self.ch))
-        fingers.line = self.with_line
-        fingers.paint(pic, k)
-        return pic, fingers
-
-    def board(self):
-        """the progress page's keyboard, filled by how sure of each key you are → (Picture, Keyboard)"""
-        k = self.scale
-        pic = canvas.Picture(art.KEY_W * k, art.KEY_H * k, (self.cw, self.ch))
-        kb = art.Keyboard(self.app.dark)
-        kb.paint(pic, k)
-        return pic, kb
-
-    def send(self, pic):
-        return pic.send(self.pic_x + 1, self.pic_y + 1, art.PALETTE[self.app.dark])
+    def over(self, ls, passed):
+        """the words that end the session after a step, or '' to go on"""
+        les, st = ls.lesson, self.app.store
+        if self.once:
+            return WELL
+        if not passed:
+            n = self.tries[les.id] = self.tries.get(les.id, 0) + 1
+            if n >= TRIES:
+                return ENOUGH
+        day = st.day()
+        if ls.day_test or (day['seconds'] - self.base >= DAY_MINUTES * 60 and day['test']):
+            return WELL
+        return ''
 
 
-# ── the tabs ─────────────────────────────────────────────────────────────────
-class Row:
-    __slots__ = ('icon', 'name', 'value', 'act', 'tell')
-
-    def __init__(self, icon, name, value='', act=None, tell=None):
-        self.icon, self.name, self.value, self.act, self.tell = icon, name, value, act, tell
-
-
-class Home(Screen):
+class Start(Screen):
+    """the whole window: `day N of T`, a blank line, the Start key; nothing else (S234.4). Enter, or a click on the key,
+    begins the session the run chooses; Esc leaves the app"""
     wants_mouse = True
 
-    def __init__(self, app, tab='course', stage=None):
+    def __init__(self, app):
         super().__init__(app)
-        self.tab = tab
-        self.stage = stage         # a stage opened: its lessons
-        self.cursor = 0
-        self.top = 0
-        self.rows = []
-        self.pic = self.kb = self.fingers = None
-        self.tab_spans = []
-        self.plan = plan(app)      # (at rest the hands are still: S225.18, nothing drawn on a timer)
+        self.n, self.total = day_of(app.store), course.PLANNED_DAYS
+        self.line = fg(MUTED) + 'day ' + fg(STRONG) + str(self.n) + fg(MUTED) + ' of ' + fg(STRONG) + str(self.total) + OFF
+        self.key_line = tile('enter') + '   ' + fg(MUTED) + 'start' + OFF
+        self.hot_line = tile('enter').replace(fg(MUTED), fg(STRONG), 1) + '   ' + fg(STRONG) + 'start' + OFF
+        self.hot = False        # (the pointer on the key: it in strong, as every key a click works)
+        self.x = self.x1 = self.y = 0
+        self.w = width(self.key_line)
 
-    # ── what each tab lists ──────────────────────────────────────────────────
-    def build(self):
-        if self.tab == 'course':
-            self.rows = self.stage_rows() if self.stage is not None else self.course_rows()
-        elif self.tab == 'practice':
-            self.rows = self.practice_rows()
-        else:
-            self.rows = []
-        self.cursor = min(self.cursor, max(len(self.rows) - 1, 0))
-
-    def lessons_done(self, stage=None):
-        have = self.app.store.progress['lessons']
-        return sum(1 for les in course.LESSONS if (stage is None or les.stage == stage) and les.id in have and (have[les.id]['seals'] >= 1 or not les.goal))
-
-    def course_rows(self):
-        a = self.app
-        out = []
-        kind, title, arg = self.plan
-        total = len(course.LESSONS)
-        value = f'{arg + 1} of {total}' if kind == 'lesson' else ''
-        tell = ('lesson', course.LESSONS[arg]) if kind == 'lesson' else ('plan', kind)
-        out.append(Row(a.icon('CHEVRON_RIGHT'), title, fg(MUTED) + value + OFF, lambda: a.go(start(a, self.plan)), tell))
-        counts = course.stage_counts()
-        for s, name in enumerate(course.STAGE_NAMES):
-            done = self.lessons_done(s)
-            out.append(Row(a.icon(STAGE_ICONS[s]), name, meter(a, done, counts[s]), lambda s=s: self.open_stage(s), ('stage', s)))
-        return out
-
-    def stage_rows(self):
-        have = self.app.store.progress['lessons']
-        out = []
-        icons = {'check': 'HOURGLASS', 'passage': 'BOOK', 'pacer': 'LANTERN', 'code': 'CODE', 'sentences': 'NOTE', 'patterns': 'SPIRAL'}
-        for i, les in enumerate(course.LESSONS):
-            if les.stage == self.stage:
-                d = have.get(les.id)
-                if not les.goal:
-                    v = fg(ACCENT_TEXT) + '✓' + OFF if d else ''
-                else:
-                    v = seals_text(d['seals']) if d else fg(EDGE2) + SEAL_OFF * 5 + OFF
-                out.append(Row(self.app.icon(icons.get(les.kind, 'KEYBOARD')), les.title, v, lambda i=i: self.app.go(open_lesson(self.app, i)), ('lesson', les)))
-        return out
-
-    def practice_rows(self):
-        a = self.app
-
-        def go(*args):
-            return lambda: a.go(LessonScreen.free(a, *args))
-        out = [Row(a.icon('KEYBOARD'), 'your weakest keys', act=go('weak'), tell=('weak', 'the letters you are slowest and least sure on.')),
-               Row(a.icon('NOTE'), 'plain words', act=go('words'), tell=('words', 'the 200 commonest words, drawn at random.')),
-               Row(a.icon('BOOK'), 'a passage', act=go('passage'), tell=('words', 'Okakura, Hearn or Nitobe, as printed.'))]
-        for lang in ('bash', 'git', 'python', 'rust', 'c'):
-            out.append(Row(a.icon('CODE'), lang, act=go('code', lang), tell=('words', 'real code. a line\'s indent is the editor\'s work.')))
-        for secs in (15, 30, 60):
-            out.append(Row(a.icon('HOURGLASS'), f'test, {secs} seconds', act=go('test', secs), tell=('words', 'plain words. it starts with your first key.')))
-        return out
-
-    def open_stage(self, s):
-        self.stage = s
-        self.cursor = self.top = 0
-        have = self.app.store.progress['lessons']
-        for i, les in enumerate(x for x in course.LESSONS if x.stage == s):
-            if les.id not in have:
-                self.cursor = i
-                break
-        self.t.write('\x1b[2J')
-        self.layout()
-        self.draw()
-
-    # ── its place on the screen ──────────────────────────────────────────────
     def layout(self):
-        self.build()
-        rows = self.app.size[1]
-        self.first = 4                          # (a row of air, the tabs, their line, a row of air)
-        pl = self.place = Stage(self.app, self.first + 7, art.CAL_H if self.tab == 'progress' else art.LINE_H)
-        self.x0, self.W = pl.x, pl.W
-        self.visible = max((pl.words_y - 1 if pl.scale else rows - 1) - self.first, 1)
-        self.list_w = self.W
-        self.pic = self.kb = self.fingers = None
-        if self.tab == 'progress':
-            self.progress_layout()
-        elif pl.scale:
-            self.pic, self.fingers = pl.picture()
-
-    # ── drawing ──────────────────────────────────────────────────────────────
-    def draw_tabs(self):
-        self.tab_spans = []
-        if self.stage is not None:             # (inside a stage: where you are, and how far along)
-            done, n = self.lessons_done(self.stage), course.stage_counts()[self.stage]
-            self.heading(1, self.app.icon(STAGE_ICONS[self.stage]), course.STAGE_NAMES[self.stage], self.x0, self.W, fg(MUTED) + f'{done} of {n}' + OFF, done / n)
-            return
-        x = self.x0
-        s = ''
-        for name in TABS:
-            icon = self.app.icon(TAB_ICONS[name])
-            if name == self.tab:            # (no line under it: the name says it, S203.2)
-                s += fg(MUTED) + icon + OFF + '  ' + fg(STRONG) + name + OFF + '   '
-                w = 3 + len(name)
-            else:
-                s += fg(FAINT) + icon + OFF + '    '
-                w = 2
-            self.tab_spans.append((x, x + w, name))
-            x += w + 3
-        self.at(1, self.x0, s)
-        if self.tab != 'progress':
-            tail = self.today_words()
-            if x + width(tail) <= self.x0 + self.W:
-                self.at(1, self.x0 + self.W - width(tail), tail)
-
-    def draw_row(self, i):
-        row = self.first + i - self.top
-        if not 0 <= i - self.top < self.visible or i >= len(self.rows):
-            return
-        r = self.rows[i]
-        w = self.list_w
-        value, vw = r.value, width(r.value)
-        name = at_word(r.name, max(w - 4 - (vw + 2 if vw else 0), 0))
-        pad = ' ' * max(w - 4 - len(name) - vw, 0)
-        if i == self.cursor:        # (§7 Cursor: the pointer in the accent, its name and picture text_on_select, every other ink its own, all on the band: B4 G3-07)
-            on = OFF + bg(SELECT)
-            s = on + fg(ACCENT) + POINTER + fg(ON_SELECT) + ' ' + r.icon + '  ' + name + on + pad + value.replace(OFF, on) + on + ' ' + OFF
-        else:
-            s = '  ' + fg(MUTED) + r.icon + OFF + '  ' + name + pad + value + OFF + ' '
-        self.at(row, self.x0 - 1, s)
-
-    def draw_list(self):
-        if self.cursor < self.top:
-            self.top = self.cursor
-        if self.cursor >= self.top + self.visible:
-            self.top = self.cursor - self.visible + 1
-        for i in range(self.top, min(self.top + self.visible, len(self.rows))):
-            self.draw_row(i)
-
-    def today_words(self):
-        m = self.app.store.minutes_today()
-        if m >= DAY_MINUTES:
-            return fg(STRONG) + 'enough for today' + OFF
-        return fg(MUTED) + f'today  {int(m)} of {DAY_MINUTES} min' + OFF
-
-    def told(self, tell):
-        """about the row under the cursor → (its words, the keys it is about, the keys to warm)"""
-        lit, heat = {}, {}
-        kind, what = tell if tell else ('', None)
-        words = ''
-        if kind == 'lesson':
-            words = fg(MUTED) + 'no score: only the fingers' + OFF
-            if what.goal:
-                words = fg(MUTED) + 'goal ' + OFF + f'{what.goal} wpm' + fg(MUTED) + ', 97 % or more' + OFF
-                d = self.app.store.progress['lessons'].get(what.id)
-                if d and d['best']:
-                    words += fg(MUTED) + '   best ' + OFF + f'{d["best"]:.0f} wpm'
-            for c in what.keys or '':
-                for name, f in keys.needs(c):
-                    lit[name] = f
-        elif kind == 'stage':
-            words = fg(MUTED) + f'{self.lessons_done(what)} of {course.stage_counts()[what]} lessons' + OFF
-            for les in course.LESSONS:
-                if les.stage == what:
-                    for c in les.keys or '':
-                        for name, f in keys.needs(c):
-                            lit.setdefault(name, f)
-        elif kind == 'plan':
-            words = PLAN_WORDS.get(what, '')
-        elif kind in ('words', 'weak'):
-            words = what
-            if kind == 'weak':
-                heat = key_heat(self.app.store.keys)
-        return words, lit, heat
-
-    def draw_tell(self):
-        pl = self.place
-        tell = self.rows[self.cursor].tell if self.rows else None
-        words, lit, heat = self.told(tell)
-        place = ''
-        if len(self.rows) > self.visible:     # (a list longer than its rows says where you are in it)
-            place = f'{self.cursor + 1} of {len(self.rows)}'
-        room = self.W - (len(place) + 2 if place else 0)
-        if width(words) > room:
-            words = at_word(plain(words), room)
-        self.at(pl.words_y, self.x0, '\x1b[0m\x1b[K' + fg(MUTED) + words + OFF)
-        if place:
-            self.at(pl.words_y, self.x0 + self.W - len(place), fg(MUTED) + place + OFF)
-        if not self.pic:
-            return
-        f = self.fingers
-        f.lit, f.heat = lit, heat
-        f.paint(self.pic, pl.scale)
-        self.t.write(pl.send(self.pic))
+        """the block, three rows, in the middle of the cell grid, the key centred; the line on the key's axis: the key's
+        ink stands a quarter cell right of its cells' middle (the tile's air), so the line takes the cell that brings its
+        middle nearest, its cells a quarter cell from it at most (as chess's and the lessons' Start screens)"""
+        cols, rows = self.app.size[:2]
+        self.x, self.y = max((cols - self.w) // 2, 0), max((rows - 3) // 2, 0)
+        self.x1 = max(self.x + round((self.w + 0.5 - width(self.line)) / 2), 0)
 
     def draw(self):
         self.t.write('\x1b[?25l')
-        self.draw_tabs()
-        if self.tab == 'progress':
-            self.draw_progress()
-        else:
-            self.draw_list()
-            if self.pic:
-                self.pic.touch_all()
-            self.draw_tell()
-        if self.app.store.failed:
-            self.at(self.app.size[1] - 1, self.x0, fg(ACCENT_TEXT) + self.app.icon('CROSS') + OFF + '  the disk would not take your progress')
+        self.at(self.y, self.x1, self.line)
+        self.at(self.y + 2, self.x, self.hot_line if self.hot else self.key_line)
 
-    def move(self, to):
-        if not self.rows:
-            return
-        to = max(0, min(to, len(self.rows) - 1))
-        if to == self.cursor:
-            return
-        old, self.cursor = self.cursor, to
-        if self.cursor < self.top or self.cursor >= self.top + self.visible:
-            self.draw_list()
-        else:
-            self.draw_row(old)
-            self.draw_row(to)
-        self.draw_tell()
+    def begin(self):
+        self.app.session = Session(self.app)
+        self.app.go(start(self.app, plan(self.app)))
 
-    def switch(self, tab):
-        self.tab, self.stage, self.cursor, self.top = tab, None, 0, 0
-        self.plan = plan(self.app)
-        self.t.write('\x1b[2J')
-        self.layout()
-        self.draw()
-
-    # ── input ────────────────────────────────────────────────────────────────
     def key(self, ev):
-        if ev.kind == 'release':
+        if ev.kind != 'press':
             return
-        n = ev.name
-        ctrl = ev.mods & term.CTRL
-        if ctrl and n == 'c':
+        if ev.mods & term.CTRL and ev.name == 'c':
             self.app.quit()
+        elif ev.mods & (term.CTRL | term.ALT | term.SUPER):
             return
-        if ev.mods & (term.SUPER | term.ALT) or (ctrl and n != 'tab'):
-            return
-        if n in ('tab', 'right', 'left'):
-            back = n == 'left' or (n == 'tab' and ev.mods & term.SHIFT)
-            self.switch(TABS[(TABS.index(self.tab) + (-1 if back else 1)) % len(TABS)])
-        elif n in ('down', 'j'):
-            self.move(self.cursor + 1)
-        elif n in ('up', 'k'):
-            self.move(self.cursor - 1)
-        elif n == 'pagedown':
-            self.move(self.cursor + self.visible)
-        elif n == 'pageup':
-            self.move(self.cursor - self.visible)
-        elif n == 'home':
-            self.move(0)
-        elif n == 'end':
-            self.move(len(self.rows) - 1)
-        elif n == 'enter':
-            if ev.kind == 'press' and self.rows and self.rows[self.cursor].act:
-                self.rows[self.cursor].act()
-        elif n in ('escape', 'q') and ev.kind == 'press':
-            if self.stage is not None:
-                self.stage = None
-                self.cursor = self.top = 0
-                self.t.write('\x1b[2J')
-                self.layout()
-                self.draw()
-            else:
-                self.app.quit()
+        elif ev.name == 'enter':
+            self.begin()
+        elif ev.name == 'escape':
+            self.app.quit()
 
     def mouse(self, ev):
-        col, row = ev.col - 1, ev.row - 1
-        if ev.kind == 'wheel':
-            self.move(self.cursor + ev.button)
+        on = ev.row - 1 == self.y + 2 and self.x <= ev.col - 1 < self.x + width(self.key_line)
+        if ev.kind == 'press' and ev.button == 0 and on:
+            self.begin()
+        elif ev.kind == 'move' and on != self.hot:
+            self.hot = on
+            self.draw()
+
+
+class Quiet(Screen):
+    """a session's end: one line in muted, in the Start screen's place, held a moment or until a key; then the Start screen"""
+
+    def __init__(self, app, words):
+        super().__init__(app)
+        self.words = words
+        self.opened = time.monotonic()
+
+    def layout(self):
+        cols, rows = self.app.size[:2]
+        self.x, self.y = max((cols - len(self.words)) // 2, 0), max((rows - 3) // 2, 0)
+
+    def draw(self):
+        self.t.write('\x1b[?25l')
+        self.at(self.y, self.x, fg(MUTED) + at_word(self.words, self.app.size[0]) + OFF)
+
+    def wait(self):
+        return max(self.opened + QUIET_HOLD - time.monotonic(), 0.0)
+
+    def tick(self, now):
+        if now - self.opened >= QUIET_HOLD:
+            self.app.go(Start(self.app))
+
+    def key(self, ev):
+        if ev.kind != 'press':
             return
-        if row == 1 and ev.kind == 'press':
-            for a, b, name in self.tab_spans:
-                if a <= col < b and name != self.tab:
-                    self.switch(name)
-                    return
-        i = row - self.first + self.top
-        inside = self.first <= row < self.first + self.visible and 0 <= i < len(self.rows) and self.x0 - 1 <= col <= self.x0 + self.list_w
-        if ev.kind == 'move' and inside:
-            self.move(i)
-        elif ev.kind == 'press' and inside and ev.button == 0:
-            self.move(i)
-            if self.rows[i].act:
-                self.rows[i].act()
-
-    # ── the progress tab ─────────────────────────────────────────────────────
-    def progress_layout(self):
-        """the facts where the list stands, the speed beside them, each key's sureness on the keyboard; under it, where
-        the hands stand elsewhere, every day practised"""
-        pl = self.place
-        cols, rows, cw, ch = self.app.size
-        self.chart = self.cal = None
-        foot = pl.words_y + 1 if pl.scale else rows - 1
-        self.foot = foot
-        self.chart_x = self.x0 + min(36, self.W // 2)
-        wide = self.x0 + self.W - self.chart_x
-        self.chart_rows = min(foot - self.first, 12)
-        if wide * cw >= 200 and self.chart_rows >= 5:
-            self.chart = canvas.Picture(wide * cw, self.chart_rows * ch, (cw, ch))
-        if pl.scale:
-            self.pic, self.kb = pl.board()
-            self.kb.heat = key_heat(self.app.store.keys)
-            self.kb.paint(self.pic, pl.scale)
-            self.cal_y = pl.pic_y + pl.key_rows
-            self.cal_rows = pl.pic_rows - pl.key_rows if pl.with_line else 0
-            px = art.KEY_W * pl.scale
-            pitch = CALENDAR_PITCH * pl.scale
-            self.cal_tall = math.ceil(7 * pitch / ch)
-            if self.cal_rows >= self.cal_tall + 1:
-                self.cal = canvas.Picture(px, self.cal_tall * ch, (cw, ch))
-                self.cal_pitch = pitch
-
-    def draw_progress(self):
-        a = self.app
-        st = a.store
-        h = st.history()
-        x = self.x0
-        cols, rows, cw, ch = a.size
-        tests = [r for r in h if r.get('k') in ('test', 'check')]
-        best = max((r['w'] for r in tests), default=None)
-        last = tests[-1] if tests else None
-        base = st.progress['baseline']
-        total = sum(r.get('s', 0) for r in h)
-        facts = [('lessons', f'{self.lessons_done()} of {len(course.LESSONS)}'),
-                 ('last test', f'{last["w"]:.0f} wpm, {last["a"]:.1f} %' if last else 'none yet'),
-                 ('best test', f'{best:.0f} wpm' if best is not None else 'none yet')]
-        if base:
-            passed = best is not None and best > base
-            facts.append(('your old way', f'{base:.0f} wpm' + (', passed' if passed else '')))
-        when = fit_power(tests)
-        if when:
-            facts.append(('100 wpm', 'around ' + time.strftime('%B %Y', time.localtime(when)).lower()))
-        facts += [('in all', f'{int(total // 3600)} h {int(total % 3600 // 60)} min'),
-                  ('days', str(len({time.strftime("%Y-%m-%d", time.localtime(r["d"])) for r in h})))]
-        rolls = [r['o'] for r in h[-40:] if 'o' in r]
-        if rolls:
-            facts.append(('rollover', f'{sum(rolls) / len(rolls):.0f} %'))
-        slow = sorted((k for k in course.weakness(st.keys) if len(k) == 2), key=course.weakness(st.keys).get, reverse=True)[:4]
-        if slow:
-            facts.append(('slowest pairs', ' '.join(slow)))
-        pad = max(len(k) for k, _ in facts)
-        for i, (k, v) in enumerate(facts):
-            if self.first + i < self.foot:
-                self.at(self.first + i, x + 3, fg(MUTED) + k.ljust(pad + 2) + OFF + at_word(v, max(self.chart_x - x - 3 - pad - 3, 4) if self.chart else 40))
-        pal = art.PALETTE[a.dark]
-        if self.chart:
-            self.heading(1, a.icon('USAGE'), 'speed', self.chart_x, x + self.W - self.chart_x)
-            self.paint_chart(tests, base)
-            self.t.write(self.chart.send(self.chart_x + 1, self.first + 1, pal))
-        if self.pic:
-            self.pic.touch_all()
-            self.t.write(self.place.send(self.pic))
-        if self.cal:
-            run = streak(h)
-            self.heading(self.cal_y, a.icon('CALENDAR'), 'days', x, self.W, fg(MUTED) + f'{run} in a row' + OFF if run > 1 else '')
-            self.paint_calendar(h)
-            self.t.write(self.cal.send(self.place.pic_x + 1, self.cal_y + (2 if self.cal_rows >= self.cal_tall + 2 else 1) + 1, pal))
-
-    def paint_chart(self, tests, base):
-        p = self.chart
-        p.clear()
-        ink = art.INK
-        wpms = [r['w'] for r in tests][-200:]
-        top = max([110] + wpms) * 1.05
-        H, W = p.h - 3, p.w - 24
-
-        def y(v):
-            return H - int(v / top * H) + 1
-        label_y = None
-        for m in reversed(MILESTONES):        # (a row of dots each; its figure at the left, where it has room)
-            if m <= top:
-                if label_y is None or y(m) - label_y >= 15:
-                    art.paint_word(p, 0, y(m) - 7, str(m), ink['muted'], 1)
-                    label_y = y(m)
-                for xx in range(24, p.w, 6):
-                    p.fill(xx, y(m), 1, 1, ink['edge2'])
-        if base:
-            for xx in range(24, p.w, 3):
-                p.fill(xx, y(base), 1, 1, ink['muted'])
-        if wpms:
-            step = W / max(len(wpms) - 1, 1)
-            prev = None
-            for i, v in enumerate(wpms):
-                xx, yy = 24 + int(i * step), y(v)
-                if prev:
-                    dx, dy = xx - prev[0], yy - prev[1]
-                    n = max(abs(dx), abs(dy), 1)
-                    for t in range(n + 1):
-                        p.fill(prev[0] + dx * t // n, prev[1] + dy * t // n, 2, 2, ink['asagi'])
-                prev = (xx, yy)
-            p.fill(prev[0] - 2, prev[1] - 2, 5, 5, ink['accent'])
-
-    def paint_calendar(self, history):
-        """the months behind you, a seal for every day practised (the handbook's "calendar full of green squares"), today at the right end"""
-        p = self.cal
-        p.clear()
-        ink = art.INK
-        pitch, k = self.cal_pitch, self.place.scale
-        days = {time.strftime('%Y-%m-%d', time.localtime(r['d'])) for r in history}
-        now = time.time()
-        back = time.localtime(now).tm_wday + (CALENDAR_WEEKS - 1) * 7
-        size = pitch - 2 * k
-        for i in range(back + 1):
-            lt = time.localtime(now - (back - i) * 86400)
-            on = time.strftime('%Y-%m-%d', lt) in days
-            x, y = i // 7 * pitch, lt.tm_wday * pitch
-            p.fill(x + k, y, size - 2 * k, size, ink['accent'] if on else ink['edge'])
-            p.fill(x, y + k, size, size - 2 * k, ink['accent'] if on else ink['edge'])
+        if ev.mods & term.CTRL and ev.name == 'c':
+            self.app.quit()
+        elif time.monotonic() - self.opened >= QUIET_GUARD:   # (the fingers still going: a key past the end asks for nothing)
+            self.app.go(Start(self.app))
 
 
-# ── a lesson ─────────────────────────────────────────────────────────────────
 class LessonScreen(Screen):
     wants_mouse = False
 
@@ -916,7 +457,7 @@ class LessonScreen(Screen):
         self.eye_next = 0.0        # (when the eye opens next: at random, every 40–60 s of a text)
         self.eye_open = 0.0        # (when it opened; 0: it is shut)
         self.dimmed = False        # (it was not answered: the text waits)
-        self.paused_shown = False
+        self.paused_shown = False  # (the clock stopped: the eye does not open on a typist at rest)
         self.drawn_line = -1
         self.feed = None
         self.spans = []
@@ -926,7 +467,6 @@ class LessonScreen(Screen):
         self.touched = set()       # (the letters to paint again)
         self.want_save = False
         self.painted_wrong = set()
-        self.news = ''             # (a mark passed for the first time: the result says it)
         self.clean = 0             # (keys since the last slip)
         self.save_resume()
 
@@ -983,11 +523,11 @@ class LessonScreen(Screen):
         self.letters = art.Letters(k or 1)
         lw, lh = self.letters.w, self.letters.h
         self.pic_w = math.ceil(art.KEY_W * k / cw)
-        self.W = self.pic_w or min(room, Stage.WIDEST)
+        self.W = self.pic_w or min(room, WIDEST)
         self.x0 = (cols - self.W) // 2
         self.tw_px = art.KEY_W * k if k else min(self.W * cw, 76 * lw)
         self.chars = max(self.tw_px // lw, 1)
-        self.fingers = art.Fingers(self.app.dark, self.app.store.progress['board']) if k else None
+        self.fingers = art.Fingers(self.app.dark) if k else None
         strip = math.ceil(self.fingers.h * k / ch) if k else 0
         space = rows - 4                   # (rows 3 to the last but one: under the heading and its air, over the foot's air)
 
@@ -1137,7 +677,6 @@ class LessonScreen(Screen):
             self.paint_letter(r.pos)
         self.paint_caret()
         self.apply_keys()
-        self.draw_heading(now)
         if not self.notice and (not self.fingers or r.correct + r.wrong <= 1):
             self.draw_notice()
         self.send_text()
@@ -1166,11 +705,10 @@ class LessonScreen(Screen):
         f = self.fingers
         if not f:
             return
-        quiet = self.app.store.progress['quiet']
-        lit = {} if quiet else dict(self.wanted())
+        lit = dict(self.wanted())
         r = self.run
         cap = bool(lit) and (r.first is None or time.monotonic() - self.last_key > HESITATE)
-        state = (tuple(sorted(lit.items())), cap, f.board)
+        state = (tuple(sorted(lit.items())), cap)
         if state == self.strip_state:
             return
         self.strip_state = state
@@ -1180,27 +718,8 @@ class LessonScreen(Screen):
             self.t.write(self.pic.send(self.pic_x + 1, self.pic_y + 1, art.PALETTE[self.app.dark]))
 
     # ── drawing ──────────────────────────────────────────────────────────────
-    def stats(self, now=None):
-        r = self.run
-        if r.correct + r.wrong == 0:
-            return ''
-        wpm, acc = r.net(now), r.accuracy()
-        s = fg(MUTED) + f'{wpm:.0f} wpm  {math.floor(acc)} %' + OFF
-        if self.paused_shown:
-            s = fg(STRONG) + 'paused' + OFF + '  ' + s
-        if r.limit:
-            left = max(r.limit - r.active(now), 0)
-            s = fg(STRONG) + clock(math.ceil(left)) + OFF + '  ' + s
-        return s
-
-    def draw_heading(self, now=None):
-        r = self.run
-        if r.limit:
-            done = r.active(now) / r.limit
-        else:
-            done = r.pos / max(len(r.text), 1)
-        self.at(1, 0, '\x1b[K')
-        self.heading(1, self.app.icon('KEYBOARD'), self.lesson.title, self.x0, self.W, self.stats(now), done)
+    def draw_heading(self):
+        self.heading(1, self.app.icon('KEYBOARD'), self.lesson.title, self.x0, self.W)
 
     def plain_words(self):
         """what the row under the text says when nothing is wrong: a meet names its fingers until the first key; a
@@ -1279,14 +798,10 @@ class LessonScreen(Screen):
             if r.expired(now):
                 self.finish(now)
                 return
-            self.stale = True
         if self.lesson.kind == 'pacer' and r.first is not None:
             self.draw_pacer(now)
         if r.first is not None and not r.done:
-            stopped = r.hold or now - r.last > metrics.PAUSE
-            if stopped != self.paused_shown:
-                self.paused_shown = stopped
-                self.stale = True
+            self.paused_shown = r.hold or now - r.last > metrics.PAUSE     # (the eye waits for a typist at work)
         if self.watched:
             self.tick_eye(now)
         if self.feed:
@@ -1372,20 +887,10 @@ class LessonScreen(Screen):
             if ev.mods & term.CTRL and name == 'c':
                 self.leave()
                 self.app.quit()
-            elif ev.mods & term.CTRL and name == 'k' and ev.kind == 'press':
-                p = self.app.store.progress
-                p['quiet'] = not p['quiet']
-                self.stale = True
-            elif ev.mods & term.CTRL and name == 'b' and ev.kind == 'press':   # (the faint board, for a new row: remembered)
-                p = self.app.store.progress
-                p['board'] = not p['board']
-                self.t.write('\x1b[0m\x1b[2J')
-                self.layout()
-                self.draw()
             return
         if name == 'escape':
             self.leave()
-            self.app.go(Home(self.app))
+            self.app.go(Start(self.app))
             return
         if ev.kind == 'repeat':
             if name == 'backspace':
@@ -1441,6 +946,7 @@ class LessonScreen(Screen):
         rolled = bool(self.prev_key) and self.prev_key in self.held
         self.last_key = now
         ok = r.press(ch, now, rolled)
+        self.app.store.mark_day()
         self.prev_key = name
         self.held[name] = now
         self.clean = self.clean + 1 if ok else 0
@@ -1476,20 +982,16 @@ class LessonScreen(Screen):
 
     # ── kept, finished, left ─────────────────────────────────────────────────
     def landmark(self, wpm, acc):
-        """a test or a check that passed a mark for the first time: said once. The first is the crossover: touch
-        typing past his old way (Yechiam 2003: until there, people go back to it)"""
+        """a test or a check that passed a mark for the first time: kept (the crossover: touch typing past his old way,
+        Yechiam 2003), never said"""
         p = self.app.store.progress
         if self.lesson.kind not in ('test', 'check') or acc < 97:
-            return ''
-        base, news = p['baseline'], ''
-        if base and wpm > base and not p['crossed']:
+            return
+        if p['baseline'] and wpm > p['baseline']:
             p['crossed'] = True
-            news = f'past your old way, {base:.0f} wpm. from here on it is only faster.'
         for m in MILESTONES:
             if wpm > m > p['mark']:
                 p['mark'] = m
-                news = MILESTONE_WORDS[m] if not news else news
-        return news
 
     def save_resume(self, now=None):
         """a course's lesson under way, kept (from its first key: opening another lesson takes nothing away). --trace, for
@@ -1505,8 +1007,9 @@ class LessonScreen(Screen):
             os.replace(trace + '.tmp', trace)
 
     def leave(self):
-        """Esc: a lesson is kept, to go on from later; a practice run ends here"""
+        """Esc: a lesson is kept, to go on from later; a practice run ends here (the day it was practised is kept too)"""
         self.save_resume()
+        self.app.store.save()
 
     def finish(self, now):
         self.finished = True
@@ -1518,11 +1021,9 @@ class LessonScreen(Screen):
         st.learn(r.samples)
         st.add_time(secs)
         seals = seals_for(wpm, acc, les.low, les.goal) if les.goal else 0
-        best = 0
         if self.index is not None:
             d = st.progress['lessons'].setdefault(les.id, {'seals': 0, 'best': 0.0, 'tries': 0})
             d['tries'] += 1
-            best = d['best']
             d['seals'] = max(d['seals'], seals if les.goal else 0)
             d['best'] = max(d['best'], wpm)
         day = st.day()
@@ -1534,7 +1035,7 @@ class LessonScreen(Screen):
             day['test'] = True
         cons = r.consistency()
         roll = r.rollover()
-        self.news = self.landmark(wpm, acc)
+        self.landmark(wpm, acc)
         rec = {'d': int(time.time()), 'l': les.id, 'k': les.kind, 'w': round(wpm, 2), 'r': round(raw, 2), 'a': round(acc, 2), 's': round(secs, 2)}
         if cons is not None:
             rec['c'] = round(cons, 1)
@@ -1544,254 +1045,17 @@ class LessonScreen(Screen):
         if self.index is not None:
             st.clear_resume()
         st.save()
-        if les.kind == 'meet' and self.index is not None:   # (no score: on to its drill, without a stop)
-            self.app.go(start(self.app, plan(self.app)))
-            return
-        self.app.go(Result(self.app, self, wpm, raw, acc, secs, cons, roll, seals, best))
-
-
-# ── a result ─────────────────────────────────────────────────────────────────
-def key_word(c):
-    return {' ': 'space', '\n': 'enter'}.get(c, c)
-
-
-def slow_keys(run):
-    """the keys this run took clearly longer over than the rest of it: at most three, each pressed three times or more"""
-    times = {}
-    for c, ms, ok in run.samples:
-        if ms is not None and ok and c in keys.CHARS:
-            times.setdefault(c, []).append(ms)
-    every = [m for v in times.values() for m in v]
-    if not every:
-        return []
-    mean = sum(every) / len(every)
-    slow = {c: sum(v) / len(v) for c, v in times.items() if len(v) >= 3 and sum(v) / len(v) > 1.4 * mean}
-    return sorted(slow, key=slow.get, reverse=True)[:3]
-
-
-class Result(Screen):
-    """the seals, all at once (S225.18: no stamping), the speed in display size, the facts, how it stands against the runs
-    before it; the faint board where it was, with what slipped on it; Enter goes on, r again"""
-
-    def __init__(self, app, lesson_screen, wpm, raw, acc, secs, cons, roll, seals, best):
-        super().__init__(app)
-        self.ls = lesson_screen
-        self.les = lesson_screen.lesson
-        self.index = lesson_screen.index
-        self.wpm, self.raw, self.acc, self.secs, self.cons, self.roll = wpm, raw, acc, secs, cons, roll
-        self.seals = seals
-        self.best = best
-        self.passed = not self.les.goal or seals > 0
-        self.top_pic = self.bars = self.pic = self.fingers = None
-        self.opened = time.monotonic()
-        self.slow = slow_keys(lesson_screen.run)
-        self.family_name, self.family_runs = self.family()
-
-    def family(self):
-        """the runs this one is measured against: every test and check; a course's lesson, those of its stage; a practice
-        run, those of its kind. A key's first meeting has no speed to compare"""
-        h = self.app.store.history()
-        les = self.les
-        if les.kind in ('test', 'check'):
-            return 'your tests', [r for r in h if r['k'] in ('test', 'check')]
-        if self.index is not None:
-            ids = {x.id for x in course.LESSONS if x.stage == les.stage and x.goal}
-            return course.STAGE_NAMES[les.stage], [r for r in h if r.get('l') in ids]
-        return les.title, [r for r in h if r['k'] == les.kind and r.get('l') == les.id]
-
-    def layout(self):
-        cols, rows, cw, ch = self.app.size
-        pl = self.place = Stage(self.app)
-        self.x0, self.W = pl.x, pl.W
-        self.pic = self.fingers = self.top_pic = self.bars = None
-        if pl.scale:
-            self.pic, self.fingers = pl.picture()
-            self.fingers.board = True             # (what slipped is shown on the board, asked for or not)
-            for c in self.slow:
-                self.fingers.heat[keys.needs(c)[0][0]] = 'flame'
-            # (what slipped: the worst three in vermilion, the others a step quieter)
-            for i, c in enumerate(sorted(self.ls.run.slips, key=self.ls.run.slips.get, reverse=True)):
-                n = keys.needs(c)
-                if n:
-                    if i < 3:
-                        self.fingers.slipped.add(n[0][0])
-                    else:
-                        self.fingers.heat[n[0][0]] = 'flame'
-            self.fingers.paint(self.pic, pl.scale)
-        self.foot = pl.words_y if pl.scale else rows - 2     # (the verdict's row)
-        room = self.foot - 3
-        self.tall = 5 if self.les.goal else 3
-        if room >= self.tall + len(self.facts()) and self.W * cw >= 192:
-            self.top_pic = canvas.Picture(min(self.W * cw, 320), self.tall * ch, (cw, ch))
-            self.bars_x = self.x0 + min(self.W // 2 + 4, 44)
-            wide = self.x0 + self.W - self.bars_x
-            self.bars_rows = min(room - 3, 7)
-            if len(self.family_runs) >= 2 and wide * cw >= 120 and self.bars_rows >= 3:
-                self.bars = canvas.Picture(wide * cw, self.bars_rows * ch, (cw, ch))
-
-    def seal_state(self, i):
-        if i >= min(self.seals, 5):
-            return 'off'
-        return 'gold' if self.seals >= 6 else 'on'
-
-    def paint_top(self):
-        p = self.top_pic
-        if not p:
-            return
-        ink = art.INK
-        if self.les.goal:
-            for i in range(5):
-                art.paint_seal(p, i * 40 + 2, 2, 32, self.app.dark, self.seal_state(i))
-        y = 44 if self.les.goal else 4
-        word = f'{self.wpm:.0f}'
-        art.paint_word(p, 0, y, word, ink['strong'], 3)
-        art.paint_word(p, (len(word) * 7 + 2) * 3, y + 20, 'wpm', ink['muted'], 1)
-
-    def paint_bars(self):
-        """the runs before this one, a bar each (the meter's rhythm: 6 px, 2 of air), this one at the right end"""
-        p = self.bars
-        ink = art.INK
-        p.clear()
-        runs = [r['w'] for r in self.family_runs][-(p.w // 8):]
-        top = max(runs) or 1
-        for i, v in enumerate(runs):
-            h = max(round(v / top * (p.h - 1)), 2)
-            p.fill(p.w - (len(runs) - i) * 8 + 2, p.h - h, 6, h, ink['accent'] if i == len(runs) - 1 else ink['faint'])
-
-    def facts(self):
-        les, r = self.les, self.ls.run
-        out = [('accuracy', percent(self.acc) + ' %' + (', 97 at least' if les.goal else ''))]
-        if les.goal:
-            out.append(('goal', f'{les.goal} wpm'))
-        prior = self.best if self.index is not None else max((x['w'] for x in self.family_runs[:-1]), default=0)
-        if prior:
-            out.append(('best', 'this one' if self.wpm > prior else f'{prior:.0f} wpm'))
-        out.append(('time', clock(self.secs)))
-        if self.cons is not None:
-            out.append(('consistency', f'{self.cons:.0f} %'))
-        if self.roll is not None and (les.stage >= 8):
-            out.append(('rollover', f'{self.roll:.0f} %'))
-        if r.shift_slips:
-            out.append(('wrong shift', str(r.shift_slips)))
-        return out
-
-    def verdict(self):
-        """one line: what to do about it"""
-        les, r = self.les, self.ls.run
-        slips = sorted(r.slips.items(), key=lambda kv: -kv[1])
-        words = ''
-        if slips:
-            words = 'slipped on ' + ', '.join(key_word(c) for c, _ in slips[:3])
-        elif self.slow:
-            words = 'slowest on ' + ', '.join(key_word(c) for c in self.slow)
-        if self.les.kind == 'baseline':
-            return 'that is your old way. touch typing will pass it.'
-        if self.ls.news:
-            return self.ls.news
-        if self.ls.day_test:
-            return 'that is enough for today.'
-        if not self.passed:
-            if self.acc < 97:
-                return 'slower, then: 97 % opens the next one.' + (' ' + words + '.' if words else '')
-            return f'held your accuracy; {max(les.low - self.wpm, 1):.0f} wpm more opens the next one.'
-        if les.kind == 'check':        # (the door at a stage's end: yours from here on)
-            return les.title.split(',')[0] + ': yours.'
-        return words + '.' if words else ''
-
-    def draw(self):
-        a = self.app
-        les = self.les
-        rows = a.size[1]
-        self.t.write('\x1b[?25l')
-        place = ''
-        if self.index is not None:
-            place = fg(MUTED) + f'{self.index + 1} of {len(course.LESSONS)}' + OFF
-        self.heading(1, a.icon('CHECK' if self.passed else 'CROSS'), les.title, self.x0, self.W, place)
-        pal = art.PALETTE[a.dark]
-        row = 3
-        if self.top_pic:
-            self.paint_top()
-            self.top_pic.touch_all()
-            self.t.write(self.top_pic.send(self.x0 + 1, row + 1, pal))
-            row += self.tall + (self.foot - 3 > self.tall + len(self.facts()))
-        else:
-            speed = f'{self.wpm:.0f} wpm'
-            self.at(row, self.x0, seals_text(self.seals) + '  ' + speed if les.goal else speed)
-            row += 2
-        if self.bars:
-            self.heading(3, a.icon('USAGE'), self.family_name, self.bars_x, self.x0 + self.W - self.bars_x)
-            self.paint_bars()
-            self.t.write(self.bars.send(self.bars_x + 1, 5 + 1, pal))
-        facts = self.facts()
-        pad = max(len(k) for k, _ in facts)
-        for k, v in facts:
-            if row < self.foot:
-                self.at(row, self.x0 + 3, fg(MUTED) + k.ljust(pad + 2) + OFF + v)
-                row += 1
-        words = self.verdict()
-        if words and self.foot > 3:
-            self.at(self.foot, self.x0, at_word(words, self.W))
-        if self.pic:
-            self.pic.touch_all()
-            self.t.write(self.place.send(self.pic))
-        if rows >= 8:
-            go = 'next' if self.passed else 'again'
-            again = '   ' + tile('r') + ' ' + fg(MUTED) + 'again' + OFF if self.index is not None and self.passed else ''
-            self.at(rows - 1, self.x0, tile('enter') + ' ' + fg(MUTED) + go + OFF + again)
-
-    def key(self, ev):
-        if ev.kind != 'press':
-            return
-        n = ev.name
-        if ev.mods & term.CTRL and n == 'c':
-            self.app.quit()
-        elif ev.t - self.opened < 0.35:     # (the fingers still going, a key past the end: it asks for nothing)
-            return
-        elif n == 'enter':
-            self.next()
-        elif n == 'r' and not ev.mods & (term.CTRL | term.ALT | term.SUPER):
-            self.again()
-        elif n in ('escape', 'q'):
-            self.app.go(Home(self.app, 'course' if self.index is not None else 'practice'))
-
-    def next(self):
-        if not self.passed:
-            self.again()
-        elif self.ls.day_test:               # (the day is done: back to the tabs, no further lesson pressed on him)
-            self.app.go(Home(self.app))
-        elif self.index is None and self.les.kind not in ('baseline', 'warmup'):
-            self.app.go(Home(self.app, 'practice'))
-        else:
-            self.app.go(start(self.app, plan(self.app)))
-
-    def again(self):
-        if self.index is None:
-            self.app.go(Home(self.app, 'practice'))
-        else:
-            self.app.go(LessonScreen(self.app, self.index))
-
-
-def status_lines():
-    st = store.Store()
-    have = st.progress['lessons']
-    done = sum(1 for les in course.LESSONS if les.id in have and (have[les.id]['seals'] >= 1 or not les.goal))
-    out = [f'lesson {done + 1} of {len(course.LESSONS)}' if done < len(course.LESSONS) else 'the course is done']
-    tests = [r for r in st.history() if r.get('k') in ('test', 'check')]
-    if tests:
-        out.append(f'last test {tests[-1]["w"]:.0f} wpm, {tests[-1]["a"]:.0f} %')
-    return out
+        self.app.after(self, not les.goal or seals > 0)
 
 
 HELP = """kawa-typing — touch typing, finger by finger, to 100 words a minute and past it: a terminal program, the next key's
 finger lit on a line of ten dots under the text (Super+U → typing).
 
-    kawa-typing            the course: it goes on where you stopped
+    kawa-typing            the Start screen: Enter begins today's practice, the run chooses all of it
     kawa-typing FILE       types a file of your own (code, notes, anything)
     kawa-typing --course   the lessons, as a table
 
-In a lesson: Esc leaves it (it is kept), Ctrl+K quiets the next key's light, Ctrl+B shows a faint
-board over the dots (for a new row; remembered), Backspace corrects (from the sentences on).
-On the tabs: Tab or the arrows change tab, Enter goes, Esc goes back or closes.
+In a lesson: Esc leaves it (it is kept, to go on from later), Backspace corrects (from the sentences on).
 Everything it keeps: ~/.local/state/fedokawaii/typing. The method and its sources: docs/learn/typing/."""
 
 
@@ -1802,10 +1066,6 @@ def main(argv):
     for a in it:
         if a in ('-h', '--help'):
             print(HELP)
-            return 0
-        if a == '--status':       # (for Super+U's pane: where you are, in a line or two)
-            for line in status_lines():
-                print(line)
             return 0
         if a == '--course':
             for i, les in enumerate(course.LESSONS):
@@ -1864,12 +1124,12 @@ def main(argv):
         return 1
     rc = 0
     try:
-        if path:
+        if path:        # (the one step: its quiet line, then the Start screen)
             first = LessonScreen.free(app, 'file', text, title=os.path.basename(path))
         elif 'lesson' in args:
             first = open_lesson(app, args['lesson'])
         else:
-            first = Home(app)
+            first = Start(app)
         app.run(first)
         app.store.save()
     except EOFError:

@@ -7,9 +7,9 @@ import math
 import board as B
 from app import Screen
 from engine import analysis_request
-from play import MoveInput, board_marks, hand_line, moves_rows
-from term import ACCENT, ACCENT_TEXT, MUTED, STRONG
-from ui import CARET, Row, footed, heading, icon, keys_line, meter, window, wrap
+from play import MoveInput, board_marks, hand_line
+from term import ACCENT_TEXT, MUTED, STRONG
+from ui import footed, heading, icon, keys_line, window, wrap
 
 # Expected-points loss → a word, the steps of chess.com's own classification
 CLASSES = ((0.20, "blunder"), (0.10, "mistake"), (0.05, "inaccuracy"), (0.02, "good"), (0.0, "excellent"))
@@ -243,57 +243,6 @@ def pick_moments(scored, n=3):
     return sorted(worst, key=lambda s: s["ply"])
 
 
-class Replay(Screen):
-    """A game gone by: walk it with the arrows; what you wrote about it; Enter reviews it again."""
-
-    def __init__(self, label, tags, g, rec, again):
-        self.label, self.tags, self.g, self.rec, self.again = label, tags, g, rec, again
-        self.at = len(g.moves)
-        self.flipped = rec.get("me") == B.BLACK
-        self.cursor = None
-
-    def board(self):
-        pos = self.g.replay(self.at)
-        return pos.b, board_marks(pos, self.g.moves[self.at - 1] if self.at else None), [], self.flipped
-
-    def panel(self, w, h):
-        rec = self.rec
-        out = [heading("SHEET", f"game {self.label}", w, right=self.g.result), ""]
-        word = {"win": "you won", "loss": "you lost", "draw": "a draw"}.get(rec.get("score"), "")
-        said = f"{word}: {rec['why']}" if rec.get("why") and word else word or rec.get("why", "")
-        out += [[" ", (s, MUTED)] for s in wrap(said, w - 2)] + [""]
-        tail = []
-        if rec.get("accuracy") is not None:
-            tail.append(Row("USAGE", "accuracy", f"{rec['accuracy']:.0f} %"))
-        if rec.get("takeaway"):
-            tail += [""] + [[" ", (s, None)] for s in wrap(rec["takeaway"], w - 2)]
-        room = h - len(out) - len(tail) - 1
-        out += moves_rows(self.g, w, room, self.at - 1)
-        out += [""] * max(0, h - 2 - len(out) - len(tail))
-        return footed(out + tail, h, keys_line(w, ("< >", "walk"), ("enter", "review"), ("esc", "back"), lead=1))
-
-    def key(self, name):
-        if name in ("left", "up"):
-            self.at = max(0, self.at - 1)
-        elif name in ("right", "down"):
-            self.at = min(len(self.g.moves), self.at + 1)
-        elif name == "home":
-            self.at = 0
-        elif name == "end":
-            self.at = len(self.g.moves)
-        elif name == "pageup":
-            self.at = max(0, self.at - 10)
-        elif name == "pagedown":
-            self.at = min(len(self.g.moves), self.at + 10)
-        elif name == "esc":
-            self.app.pop()
-        elif name == "enter":
-            self.again()
-
-    def wheel(self, d):
-        self.at = max(0, min(len(self.g.moves), self.at + d))
-
-
 class Review(Screen):
     """done(summary): called when he leaves it, with what the game left: accuracy, classes, takeaway."""
 
@@ -314,13 +263,11 @@ class Review(Screen):
         self.view_pos = None
         self.note = ""
         self.take = ""
-        self.summary = saved
+        self.summary = None
         self.flipped = me == B.BLACK
         self.cursor = None
         self.judged = ""
         self.top = 0
-        if saved:
-            self.phase = "summary"
 
     def tick(self, now):
         if self.an is None and self.phase == "reading":
@@ -396,6 +343,7 @@ class Review(Screen):
             {"ply": m["ply"], "fen": self.g.replay(m["ply"]).fen(), "best": m["best"], "played": m["uci"], "loss": round(m["loss"], 3),
              "unique": self._unique(m)} for m in self.moments]}
         self.take = ""
+        self._leave()               # (no results screen, S234.4: what the review learnt is kept, hidden)
 
     def _unique(self, m):
         e = self.an.entries[m["ply"]]
@@ -436,27 +384,21 @@ class Review(Screen):
     def panel(self, w, h):
         out = [heading("SHEET", self.title, w), ""]
         if self.phase == "reading":
-            out += [[("reading" if w < 16 else "reading the game", MUTED)], ""]
-            frac = self.an.fraction() if self.an else 0.0
-            out.append(meter(frac, min(16, w - 2)))
-            return footed(out, h, keys_line(w, ("esc", "later"), lead=1))
+            out += [[" ", ("reading the game" if w >= 17 else "reading", MUTED)]]     # (a narrow panel: the one word, never cut)
+            return out
         if self.phase == "judge":
             ply = self.judge_plies[self.judge_i]
             pos = self.g.replay(ply)
             san = pos.san(self.g.moves[ply])
             no = f"{pos.full}." if pos.turn == B.WHITE else f"{pos.full}..."
             out += [[" ", (s, None)] for s in wrap("before the engine speaks: which of your moves would you take back?", w - 2)]
-            out += ["", [(no + " ", MUTED), (san, STRONG)], ""]
-            return footed(out, h, keys_line(w, ("< >", "walk"), ("enter", "this one"), ("esc", "skip"), lead=1))
-        if self.phase == "moment":
-            body = self._moment_lines(w, h - 4)
-            if self.step == "find":
-                keys = [("esc", "show me")]
-            else:
-                keys = [("< >", "the line"), ("enter", "next")] if self.line else [("enter", "next")]
+            out += ["", [" ", (no + " ", MUTED), (san, STRONG)], ""]
+            return footed(out, h, keys_line(w, ("< >", "walk"), ("enter", "this one"), lead=1))
+        body = self._moment_lines(w, h - 4)
+        if self.step == "find":
+            keys = [("?", "show me")]
         else:
-            body = self._summary_lines(w, h - 4)
-            keys = [("enter", "keep it"), ("esc", "skip")]
+            keys = [("< >", "the line"), ("enter", "next")] if self.line else [("enter", "next")]
         shown, self.top = window(body, self.top, h - 4)
         return footed(out + shown, h, keys_line(w, *keys, lead=1))
 
@@ -466,7 +408,7 @@ class Review(Screen):
         no = pos.full
         dots = "." if pos.turn == B.WHITE else "..."
         played = pos.san(B.from_uci(m["uci"]))
-        lines = [[(f"moment {self.mi + 1} of {len(self.moments)}", MUTED)], ""]
+        lines = []
         if self.judged and self.mi == 0:
             lines += [[" ", (s, MUTED)] for s in wrap(self.judged, w - 2)] + [""]
         verdict = SAID[m["class"]]
@@ -504,34 +446,17 @@ class Review(Screen):
             lines.append(text_line)
         return lines
 
-    def _summary_lines(self, w, h):
-        s = self.summary
-        c = s.get("classes", {})
-        lines = [Row("USAGE", "accuracy", f"{s.get('accuracy', 0):.0f} %"),
-                 Row(None, "blunders", c.get("blunder", 0), mark="??"),
-                 Row(None, "mistakes", c.get("mistake", 0), mark="?"),
-                 Row(None, "inaccuracies", c.get("inaccuracy", 0), mark="?!")]
-        goal = s.get("goal")
-        if goal:
-            words = wrap(goal["text"], w - 4)
-            lines += ["", [" ", (icon("CHECK" if goal["ok"] else "CROSS"), ACCENT_TEXT), "  ", words[0]]]
-            lines += [["    ", more] for more in words[1:]]
-        lines += ["", [("one thing to remember:", MUTED)], ""]
-        lines += [[" ", (icon("CHEVRON_RIGHT"), ACCENT_TEXT), "  ", (self.take[-(w - 5):], STRONG), (CARET, ACCENT)]]
-        return lines
-
     # ── keys ────────────────────────────────────────────────────────────────────────────────
     def wheel(self, d):
         self.top = max(0, self.top + d)
 
     def key(self, name):
+        if name == "esc":
+            self.done_cb = None     # (left: nothing has been reviewed, it stays on the plan; the engine goes with the screen)
+            self.app.pop()
+            return
         if name in ("pageup", "pagedown"):
             self.top = max(0, self.top + (5 if name == "pagedown" else -5))
-            return
-        if self.phase == "reading":
-            if name == "esc":
-                self.done_cb = None     # (nothing has been reviewed: it stays on the plan)
-                self.app.pop()
             return
         if self.phase == "judge":
             if name in ("left", "up"):
@@ -540,29 +465,12 @@ class Review(Screen):
                 self.judge_i = min(len(self.judge_plies) - 1, self.judge_i + 1)
             elif name == "enter":
                 self._judged(self.judge_plies[self.judge_i])
-            elif name == "esc":
-                self.phase = "moment"
-                self._enter_moment()
-            return
-        if self.phase == "moment":
+        elif self.phase == "moment":
             self._moment_key(name)
-            return
-        if name == "enter":
-            self._leave()
-        elif name == "esc":
-            self.take = ""
-            self._leave()
-        elif name == "backspace":
-            self.take = self.take[:-1]
 
     def _moment_key(self, name):
         if self.step == "find":
-            if name == "esc":
-                if self.hand.holds():
-                    self.hand.letgo()
-                else:
-                    self._shown("gave")
-            elif name == "enter":
+            if name == "enter":
                 m = self.hand.enter()
                 if m is not None:
                     self._tried(m)
@@ -575,7 +483,7 @@ class Review(Screen):
             self.line_at += 1
         elif name in ("left", "up") and self.line_at > 0:
             self.line_at -= 1
-        elif name in ("enter", "esc"):
+        elif name == "enter":
             self.mi += 1
             if self.mi < len(self.moments):
                 self._enter_moment()
@@ -583,18 +491,13 @@ class Review(Screen):
                 self._to_summary()
 
     def text(self, chars):
-        if self.phase == "summary":
-            if len(self.take) < 200:
-                self.take += "".join(c for c in chars if c.isprintable())
-            return
         if self.phase == "moment" and self.step == "find":
+            if "?" in chars:
+                self._shown("gave")
+                return
             m = self.hand.text(chars)
             if m is not None:
                 self._tried(m)
-
-    def paste(self, text):
-        if self.phase == "summary":
-            self.text(" ".join(text.split()))
 
     def click(self, sq):
         if self.phase == "moment" and self.step == "find":
@@ -622,9 +525,10 @@ class Review(Screen):
             self.summary = {"accuracy": None, "classes": {}, "moments": []}
         self.summary["takeaway"] = " ".join(self.take.split())
         cb, self.done_cb = self.done_cb, None
-        self.app.pop()
         if cb:
-            cb(self.summary)
+            cb(self.summary)     # (it takes the screen over: its quiet line, then the Start screen)
+        else:
+            self.app.pop()
 
     def leave(self):
         if self.an:

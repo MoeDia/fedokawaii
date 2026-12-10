@@ -15,6 +15,7 @@ import re
 import time
 
 import board as B
+import syllabus as SY
 from app import Screen
 from play import MoveInput, board_marks, hand_line
 from puzzles import Session
@@ -207,9 +208,10 @@ class Lesson(Screen):
 
         def back(_s):
             self.solved = True
+            self.app.pop()           # (back to the page: the drill's own end is no screen)
 
         self.solved = True
-        self.app.push(Session(f"{theme} · {n} to solve", theme, left=1e9, done=back, count_limit=n, rating_shift=shift))
+        self.app.push(Session(dict(SY.THEME_NAMES).get(theme, theme), theme, left=1e9, done=back, count_limit=n, rating_shift=shift))
 
     def _play_next(self):
         if not self.waiting:
@@ -256,8 +258,7 @@ class Lesson(Screen):
 
     def panel(self, w, h):
         pg = self._page()
-        right = f"{self.at + 1} of {len(self.pages)}"
-        out = [heading("BOOK", self.meta["title"], w, right=right), ""]
+        out = [heading("BOOK", self.meta["title"], w), ""]
         body = []
         for para in pg.words:
             for line in wrap(para, w - 2):
@@ -271,19 +272,21 @@ class Lesson(Screen):
             body.append("")
             body += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]
         shown, self.scroll = window(body, self.scroll, h - 4)
-        keys = ("esc", "back") if self.hand.pos is not None or self.find else ("enter", "go on")
-        return footed(out + shown, h, keys_line(w, keys, lead=1))
+        keys = "" if self.hand.pos is not None or self.find else keys_line(w, ("enter", "go on"), lead=1)
+        return footed(out + shown, h, keys)
 
     def _advance(self):
+        self.pr.active()           # (a page turned: today is a day he practised)
         if self.at + 1 < len(self.pages):
             self._enter(self.at + 1)
             return
         self.pr.lessons[self.lid] = "done"
         self.pr.save()
         cb, self.done_cb = self.done_cb, None
-        self.app.pop()
         if cb:
-            cb()
+            cb()                   # (it takes the screen over: its quiet line, then the Start screen)
+        else:
+            self.app.pop()
 
     def key(self, name):
         if self.find:
@@ -293,6 +296,9 @@ class Lesson(Screen):
             if name == "esc":
                 self.app.pop()
             return
+        if name == "esc":
+            self.app.pop()
+            return
         if name == "up":
             self.scroll = max(0, self.scroll - 1)
             return
@@ -301,12 +307,6 @@ class Lesson(Screen):
             return
         if self.hand.pos is not None:
             hand = self.hand
-            if name == "esc":
-                if hand.holds():
-                    hand.letgo()
-                else:
-                    self.app.pop()
-                return
             if name == "enter":
                 m = hand.enter()
                 if m is not None:
@@ -316,9 +316,7 @@ class Lesson(Screen):
             elif name in ("left", "right"):
                 hand.arrow(name, self.flipped, B.sq_of("e4"))
             return
-        if name == "esc":
-            self.app.pop()
-        elif name in ("enter", "right", "space"):
+        if name in ("enter", "right", "space"):
             if self.waiting or self.next_play:
                 self._hurry()
             else:

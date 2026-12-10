@@ -11,7 +11,6 @@ PIECE_MIN_ROWS = 18        # 320 px + the frame: the smallest board
 POINTER = "\U000ff011"     # the one pointer (§7 Cursor): the row's first cell, in the accent
 CARET = "\U000ff012"       # the one caret (§7 Field): a still block in the accent, after what is typed
 BEAD = "\U000ff00e"        # a heading's rule (§7): a bead every other column, the last on the rule's last
-PIP_ON, PIP_OFF = "\U000ff00f", "\U000ff010"   # a level (§4 Meter): the panels' pips, two a cell
 _ICON = re.compile(r"^ICON_([A-Z0-9_]+)=\$'((?:\\x[0-9a-f]{2})+)'", re.M)
 ICONS = {}
 
@@ -164,13 +163,6 @@ def footed(lines, h, keys):
         return lines[:h]
     lines = lines[:max(0, h - 2)]
     return lines + [""] * (h - 1 - len(lines)) + [keys]
-
-
-def meter(fraction, cells=16):
-    """A level (§4 Meter) at the rows' icon column: CELLS cells of pips, two a cell (16: the panels' 32), those done lit
-    in the words' ink, the rest faint."""
-    done = round(max(0.0, min(1.0, fraction)) * cells)
-    return [" ", (PIP_ON * done, None), (PIP_OFF * (cells - done), FAINT)]
 
 
 def window(lines, top, room):

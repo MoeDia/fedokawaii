@@ -121,16 +121,12 @@ class Fuzz:
             self.start_app()
 
     def tour(self):
-        """Into whichever screen comes: lessons, puzzles, games; deep, with the keys that go forward."""
+        """Into whichever screen the run gives: Start, then deep, with the keys that go forward."""
         t = self.t
-        for _ in range(self.rng.randrange(1, 5)):
-            t.send("\t")
-        for _ in range(self.rng.randrange(0, 12)):
-            t.send("\x1b[B")
         t.send("\r")
         t.pump(0.05)
         for _ in range(self.rng.randrange(1, 15)):
-            t.send(self.rng.choice(("\r", " ", "\x1b[C", "a1", "e4", "\x1b")))
+            t.send(self.rng.choice(("\r", " ", "\x1b[C", "a1", "e4", "?", "\x1b")))
             t.pump(0.02)
 
     def restart(self, how):

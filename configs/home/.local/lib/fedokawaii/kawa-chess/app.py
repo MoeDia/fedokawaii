@@ -34,9 +34,22 @@ class Screen:
     """What fills the window: says what the board shows, what the panel says, what keys do."""
     app = None
 
+    bare = False       # (True: the whole window is the screen's own, no board: full() draws it, click_cell() answers the mouse)
+
     def board(self):
         """(squares, marks, arrows, flipped) or None to leave the board as it stands."""
         return None
+
+    def full(self, cols, rows):
+        """A bare screen's lines: [(row, column, spans)] on the cell grid of the whole window."""
+        return []
+
+    def click_cell(self, row, col):
+        pass
+
+    def hover_cell(self, row, col):
+        """True when the screen looks different with the pointer there."""
+        return False
 
     def panel(self, w, h):
         """A list of lines of spans (or Rows), at most h long."""
@@ -99,6 +112,8 @@ class App:
         self.tracing = bool(os.environ.get("KAWA_CHESS_TRACE"))
         self.pic_key = None          # the picture shown in the board's place, if any
         self.drag = None             # (a man held by the pointer)
+        self.bare_of = None
+        self.was_bare = False        # (the window was a bare screen's: the board is to be drawn again when it ends)
 
     # ── the screens ──────────────────────────────────────────────────────────────────────────
     @property
@@ -164,11 +179,27 @@ class App:
             if self.view:
                 self.view.redraw_all()
         lay = self.layout
+        s = self.screen
+        if s is not None and s.bare:
+            # (the whole window is the screen's own: no board, no panel; a sixel left under it goes with the clear)
+            if not self.was_bare or s is not self.bare_of:      # (another bare screen: what the last one drew goes)
+                self.was_bare = True
+                self.bare_of = s
+                t.clear()
+            for row, col, spans in s.full(t.cols, t.rows):
+                t.text(row, col, spans, max(0, t.cols - col))
+            t.flush()
+            return
+        if self.was_bare:
+            self.was_bare = False
+            t.clear()
+            self.pic_key = None
+            if self.view:
+                self.view.redraw_all()
         if lay.small:
             self._too_small()
             t.flush()
             return
-        s = self.screen
         if s is None:
             return
         # (a picture in the board's place — the year's scroll — and the board again: each whole at once, S225.18)
@@ -319,7 +350,7 @@ class App:
             if s:
                 s.focus(ev[1])
             self.touch()
-        elif s is None or self.layout is None or self.layout.small:
+        elif s is None or self.layout is None or (self.layout.small and not s.bare):
             if kind == "key" and ev[1] in ("esc", "ctrl-c", "ctrl-d"):
                 self.quit = True
         elif kind == "key":
@@ -347,6 +378,14 @@ class App:
         t, lay = self.term, self.layout
         # (foot's pixels count from the first cell's corner, from 1)
         px, py = max(0, x - 1), max(0, y - 1)
+        if s.bare:
+            row, col = py // t.ch, px // t.cw
+            if what == "down" and btn == 0:
+                s.click_cell(row, col)
+                self.touch()
+            elif what == "move" and s.hover_cell(row, col):
+                self.touch()
+            return
         if what == "wheel":
             if hasattr(s, "wheel"):
                 s.wheel(-1 if btn == 0 else 1)
@@ -406,7 +445,10 @@ class App:
                         sel.register(engine_fd, selectors.EVENT_READ, "engine")
                 now = time.monotonic()
                 wait = 5.0
-                due = self.screen.tick(now) if self.screen else None
+                scr = self.screen
+                due = scr.tick(now) if scr else None
+                if self.screen is not scr:          # (the screen ended itself: the one that follows is woken at once, for its own timers)
+                    due = now
                 if self.dirty:
                     self.render()
                 if due is not None:

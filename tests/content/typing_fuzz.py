@@ -32,7 +32,7 @@ LEGACY = [b'\x1b[A', b'\x1b[B', b'\x1b[C', b'\x1b[D', b'\x1b[H', b'\x1b[F', b'\x
           b'\x1b[99;5:1u', b'\x03'[:0], b'\x7f', b'\r', b'\t', b'\x1b', b'\x1b\x1b', b'\x1b[', b'\x1b[?', b'\x1b]0;x\x07', b'\x1bP', b'\x1b\\', b'\x1b[997n', b'\x1b[?997;1n', b'\x1b[?997;2n',
           b'\x1b[?31u', b'\x1b[6;20;8t', b'\x1b[I', b'\x1b[O', b'\x1b[200~', b'\x1b[201~', b'\x1b[<0;5;5M', b'\x1b[<0;5;5m', b'\x1b[<64;5;5M', b'\x1b[<65;5;5M', b'\x1b[<35;9;9M', b'\x1b[<2;1;1M',
           b'\x1b[<0;999;999M', b'\x1b[;;;u', b'\x1b[:::;:::;:::u', b'\x1b[1;2;3;4;5;6;7;8;9u', b'\x1b[99999999999;9999:9999;1114112u']
-# the keys that go from screen to screen, as foot sends them
+# the keys that go from screen to screen (Start, a lesson, the end), as foot sends them
 NAVIGATE = [b'\x1b[9;1:1u\x1b[9;1:3u', b'\x1b[9;2:1u\x1b[9;2:3u', b'\x1b[13;1:1u\x1b[13;1:3u', b'\x1b[27;1:1u\x1b[27;1:3u', b'\x1b[1;1:1A', b'\x1b[1;1:1B', b'\x1b[1;1:2B', b'\x1b[1;1:1C',
             b'\x1b[1;1:1D', b'\x1b[5;1:1~', b'\x1b[6;1:1~', b'\x1b[1;1:1H', b'\x1b[1;1:1F', b'\x1b[106;1:1;106u', b'\x1b[107;1:1;107u', b'\x1b[114;1:1;114u', b'\x1b[113;1:1;113u',
             b'\x1b[107;5:1u', b'\x1b[<35;10;8M', b'\x1b[<35;10;12M', b'\x1b[<0;10;8M', b'\x1b[<0;10;8m', b'\x1b[<0;20;2M', b'\x1b[<65;10;8M', b'\x1b[?31u']
@@ -135,7 +135,7 @@ def start(rng, seed, size):
 
 
 def round_(seed, events):
-    """a program played for that many events; one that ended by itself (Esc on the tabs) is started again"""
+    """a program played for that many events; one that ended by itself (Esc on the Start screen) is started again"""
     rng = random.Random(seed)
     size = rng.choice(((rng.randint(1, 300), rng.randint(1, 90)), (80, 39), (100, 33), (60, 20), (84, 31), (130, 48)))
     p = start(rng, seed, size)

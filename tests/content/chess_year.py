@@ -129,79 +129,78 @@ def read_year(root, say):
     return course, rows, len(games)
 
 
-def fresh_state(home, day, no=None, done=()):
+def fresh_state(home, day, no=None, done=(), last_active=None):
     st = state(home)
     shutil.rmtree(st, ignore_errors=True)
     (st / "games").mkdir(parents=True)
-    record = {"day": day, "items": {f"{day}/{k}": "x" for k in done}, "played": {}, "last_active": PR.today_ordinal()}
+    record = {"day": day, "items": {f"{day}/{k}": "x" for k in done}, "played": {}, "last_active": PR.today_ordinal() if last_active is None else last_active}
     if no:
         (st / f"games/{no}.pgn").write_text('[Event "x"]\n[White "you"]\n[Black "opp"]\n[Result "0-1"]\n\n1. e4 e5 2. Qg4 Nf6 3. Qg5 Nxe4 4. d3 Nxg5 0-1\n')
         record["played"][str(no)] = {"score": "loss", "elo": 500, "t": 1, "me": 0, "times": [3, 3, 3, 3], "check": "safe", "goal": "x", "accuracy": None}
     (st / "progress.json").write_text(json.dumps(record))
 
 
-def promised(it, course):
-    """What the screen a row opens must say at once."""
+def promised(it, course, pr):
+    """What the screen the Start key gives must say at once."""
     if it.kind == "lesson":
         return course.lib.by_id[it.ref]["title"]
     if it.kind == "game":
-        return f"game {it.ref} of 730"
+        return course.game_spec(it.ref, pr)["opponent"]
     if it.kind == "review":
-        return f"review of game {it.ref}"
+        return "reading the game"
     if it.kind == "puzzles":
         return "to move"
     if it.kind == "vision":
-        return "the squares"
+        return "find"
     if it.kind == "exam":
         return "to move"
-    return f"week {it.ref}"
+    return "see you tomorrow"           # (the week's report is no screen: it is done, and the day is over)
 
 
 def open_days(course, root, step, say):
-    """Rows opened in the real program, each from a fresh start on its day."""
+    """Each item of a day given by the Start key, from a fresh state in which every item before it is done."""
     home, env = make_home(root / "pty")
+    pr = PR.Progress(S.Store(str(root / "state")))
     exams = [i * 7 + 7 for i, w in enumerate(course.weeks) if w.exam]
     days = sorted({1, 2, 7, 8, 28, 29, 363, 364, 365} | set(range(1, 366, step)) | set(exams))
     opened = 0
     for day in days:
-        for i, it in enumerate(course.items(day)):
-            fresh_state(home, day, it.ref if it.kind == "review" else None)
+        items = course.items(day)
+        for i, it in enumerate(items):
+            fresh_state(home, day, it.ref if it.kind == "review" else None, done=[x.key for x in items[:i]])
             t = open_app(env)
             try:
-                for _ in range(i):
-                    t.send("\x1b[B")
-                    t.pump(0.01)
                 t.send("\r")
-                if not t.wait(promised(it, course), 12):
-                    say(f"day {day}, row {i} ({it.key}): no '{promised(it, course)}' after Enter: {t.screen()[-300:]!r}")
+                if not t.wait(promised(it, course, pr), 12):
+                    say(f"day {day}, item {i} ({it.key}): no '{promised(it, course, pr)}' after Start: {t.screen()[-300:]!r}")
                 opened += 1
                 t.pump(0.05)
                 if crash_text(home):
-                    say(f"day {day}, row {i} ({it.key}): {crash_text(home)[-400:]}")
+                    say(f"day {day}, item {i} ({it.key}): {crash_text(home)[-400:]}")
                 if not t.alive():
-                    say(f"day {day}, row {i} ({it.key}): the program ended")
+                    say(f"day {day}, item {i} ({it.key}): the program ended")
             finally:
                 t.close()
-    # a day all done, then the row that goes on; the year's last day done, its last words
+    # a day all done, a new date: the next day's first item; the year's last day done, its last words
     last = course.items(364)
+    fresh_state(home, 364, done=[it.key for it in last], last_active=PR.today_ordinal() - 1)
+    t = open_app(env)
+    t.send("\r")
+    nxt = course.items(365)[0]
+    if not t.wait(promised(nxt, course, pr), 8) or json.loads((state(home) / "progress.json").read_text())["day"] != 365:
+        say(f"day 364 done, a new date: not day 365's first item: {t.screen()[-300:]!r}")
+    t.close()
     fresh_state(home, 364, done=[it.key for it in last])
     t = open_app(env)
-    if not t.find("go on to day 365"):
-        say(f"day 364 done: no row goes on: {t.screen()[-300:]!r}")
-    t.send("\x1b[H")
-    for _ in range(len(last)):
-        t.send("\x1b[B")
-        t.pump(0.01)
     t.send("\r")
-    if not t.wait("day 365 of 365", 8):
-        say(f"the row that goes on: no day 365: {t.screen()[-300:]!r}")
+    if not t.wait("see you tomorrow", 8) or json.loads((state(home) / "progress.json").read_text())["day"] != 364:
+        say(f"day 364 done, the same date: not 'see you tomorrow' on day 364: {t.screen()[-300:]!r}")
     t.close()
     fresh_state(home, 365, done=[it.key for it in course.items(365)])
     t = open_app(env)
+    t.send("\r")
     if not t.wait("the year is done", 8):
         say(f"day 365 done: no last words: {t.screen()[-300:]!r}")
-    if t.find("go on to day"):
-        say("day 365 done: a row goes on to a day that does not exist")
     t.close()
     if crash_text(home):
         say(f"the year's end: {crash_text(home)[-400:]}")

@@ -12,7 +12,6 @@ configs/home/.config/nvim/colors/kawa.lua	b3c099	a diff ground mixed from two pa
 configs/home/.config/nvim/colors/kawa.lua	ced2ae	a diff ground mixed from two palette values by tools/build-themes.py
 configs/home/.config/nvim/colors/kawa.lua	dbd0aa	a diff ground mixed from two palette values by tools/build-themes.py
 configs/home/.config/nvim/colors/kawa.lua	dec9a8	a diff ground mixed from two palette values by tools/build-themes.py
-configs/home/.local/lib/fedokawaii/kawa-chess/home.py	7fffff	a random number generator's mask
 configs/home/.local/lib/fedokawaii/kawa-chess/play.py	123456	letters of a move, not a colour
 configs/home/.local/lib/fedokawaii/kawatype/term.py	110000	the last Unicode code point
 lib/common.sh	fff7bf	amdgpu's feature mask

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """learn_state_fuzz.py — kawa-learn on state files of every size and shape (S60.3): each round fills its
-kept files (days, reviews, learn.at, learn.screen, learn.place, learn.guide, learn/behind.tsv) with
+kept files (days, reviews, learn.at, learn.place, learn/behind.tsv) with
 something drawn at random — missing, empty, a folder, unreadable, huge, noise, not UTF-8, lines that
 almost parse (impossible dates, far years, other digits, tabs too many or too few, CR, NUL, ids that
 are not lessons) — then opens the room at a random part and size, and asks --place and --text.
@@ -31,8 +31,7 @@ IDS = list(course["lessons"])
 CARDS = list(review.cards(course))
 ST = os.path.join(os.environ["XDG_STATE_HOME"], "fedokawaii")
 PTY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "learn_pty.py")
-FILES = ("days", "reviews", "learn.at", "learn.screen", "learn.place", "learn.guide", "learn/behind.tsv")
-PARTS = ("home", "page", "day", "review", "map", "about", "badges", "progress", "reader", "tour", "", "x" * 300)
+FILES = ("days", "reviews", "learn.at", "learn.place", "learn/behind.tsv")
 
 
 def date(r):
@@ -53,13 +52,8 @@ def line(r, name):
         c = [date(r), ident(r), r.choice(["right", "wrong", "RIGHT", "", "maybe"])]
     elif name == "learn.at":
         c = [ident(r), r.choice(["0", "3", "99999999999999999999", "-1", "²", "١", "", "x"])]
-    elif name == "learn.screen":
-        c = [r.choice(PARTS)]
     elif name == "learn.place":
         c = [str(r.randrange(-5, 10 ** 6)) for _ in range(r.randrange(7))]
-    elif name == "learn.guide":
-        k = r.choice(["chapter", "block", "tour", "toured", "read", "", "x"])
-        c = [k + " " + r.choice(["0", "7", "²", "-3", "99999999999999999999", "nope", "京", ""])]
     else:
         c = [ident(r), "fd", "1.0", r.choice(["2.0", "", "x\ty"])]
     r.shuffle(c) if r.random() < 0.1 else None
@@ -109,7 +103,7 @@ for n in range(a.rounds):
     os.makedirs(ST)
     shapes = {name: fill(r, name) for name in FILES}
     size = f"{r.choice([118, 80, 40, 39, 20])}x{r.choice([40, 24, 10, 9, 5])}"
-    keys = [r.choice(["l", "r", "p", "b", "m", "w", "s", "\r", "\x1b", "j", " ", "h"]) for _ in range(r.randrange(6))]
+    keys = [r.choice(["\r", "\r", "\r", "y", "n", "s", "v", "\x1b", "j", " ", "h", "G"]) for _ in range(r.randrange(6))]
     for cmd, t in (([sys.executable, "-B", "-I", PTY, size, *keys, "!dump", "\x1b", "\x1b", "\x1b"], 30),
                    (["kawa-learn", "--place"], 20), (["kawa-learn", "--text", "--cols", "60"], 20)):
         code, out = run(cmd, t)

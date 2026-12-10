@@ -62,7 +62,7 @@ colour anywhere, in either mood. (`--doc` prints the hex columns of this table.)
 | `text_on_accent` | `111314` | `f8f3d8` | ink on vermilion |
 | `select` | `242321` the band (design v9) | `d9d3b1` the band (design v9) | what is selected, everywhere (S233): the panels' band, under a terminal list's chosen row too (foot's 24); its words `text_on_select`, the pointer `select_edge` |
 | `select_hi` | `46271d` 181715 → Jasper Red 0.24 | `dcbd9b` e8e3c2 → Brick Red 0.24 | … held down by the pointer: 24 % |
-| `select_edge` | `eb5324` | `a84222` | … the one pointer in the cursor's band (the panels; a terminal list: its 2 px edge): the seal's red |
+| `select_edge` | `eb5324` | `a84222` | … the one pointer in the cursor's band (the panels; a terminal list: U+FF011 in slot 16): the seal's red |
 | `text_on_select` | `f8a17a` f47b58 → f5ecc2 0.32 | `5f3223` a84222 → 121b1b 0.47 | … the name and picture of what is selected: a vermilion lifted to ≥ 7 : 1 on every ground and on the band (APCA Lc 60) |
 | `lacquer` | `82241f` Vandyke Red | `82241f` Vandyke Red | the lacquer (漆), one in both moods: no longer a selection (S233: GTK, Qt, Firefox select on the band like every list) — only the words selected in the lock's own field |
 | `text_on_lacquer` | `f5ecc2` | `f8f3d8` | every ink on the lacquer |
@@ -359,8 +359,8 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
   pip under the pointer and the air after it: the smallest level that lights it, the last pip 100, the air before the run 0.
   The level display (kawa-osd) and the timer's sand (its pips running out) draw the same; in a terminal the same pips are
   whole cells of Sumi Icons Term, two a cell (U+FF00F lit, U+FF010 not): the mixer's sliders (`text`) and peak meters (`muted`,
-  past 0 dB `strong`), its focused stream told by the cursor's 2 px edge (wiremix cannot fill a stream's rows: canon 4's
-  fallback), its default device by the chosen dot (§5); its dropdown's chosen line the band and the pointer (U+FF011), its
+  past 0 dB `strong`), its focused stream told by the one arrow on its name's line (U+FF011, S234.9; wiremix cannot fill a
+  stream's rows, so no band), its default device by the chosen dot (§5); its dropdown's chosen line the band and the pointer (U+FF011), its
   dropdown and help framed square in the accent; yazi's tasks (twenty pips in ten cells under each task) and the pairing
   window's battery (ten in five cells, then the number, `muted`) the same. The pairing window (bluetui, its patch): its
   panes plain lines, `edge2`, the one with the keys the accent; the chosen row the band with the pointer; yes/no and on/off
@@ -412,7 +412,7 @@ One form each, everywhere (S232, S233): docs/components.md maps every element to
 |---|---|---|---|
 | rest | §4 | §7 | §8 |
 | hover (the pointer) | the cursor goes to the row under it — one light, never two | the same (a mouse click acts as Enter) | the tile lit: icon and words `accent_text`, the vermilion made for words (S115.7: no teal for an active state); a vermilion tile's fill `accent_hi` |
-| cursor (the keyboard) | §4's cursor: the band, the one pointer, the name and picture `text_on_select`, every other ink its own; the power menu opens with it on its first choice, where Enter acts at once; quick settings and the panels open without it: the first arrow, Tab or Enter puts it on the first item | the same inks, no band: the 2 px edge (fzf: bg+ 24, fg+ 25, the pointer a 2 px glyph in 16) | — |
+| cursor (the keyboard) | §4's cursor: the band, the one pointer, the name and picture `text_on_select`, every other ink its own; the power menu opens with it on its first choice, where Enter acts at once; quick settings and the panels open without it: the first arrow, Tab or Enter puts it on the first item | the same inks and the band, the arrow U+FF011 (fzf: bg+ 24, fg+ 25, the pointer U+FF011 in 16) | — |
 | chosen | the vermilion dot (§4) | `●` in `accent_text`, in the value column | — |
 | on · off | §4's switch, its knob filled right or hollow left; a row's icon `strong` on, `muted` off | the words `strong` "on" · `faint` "off" | — |
 | absent | `faint`, and the word says why ("none", "no DDC/CI") | the same | the tile is not there |
@@ -468,15 +468,16 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   column (0). What it lists — the files it copied, the outcome's row (`✓ finished`) — is a list:
   one cell in (column 1), as rows; the key that closes or goes back, at column 0 again.
 - **Chess** (kawa-chess, minimal): no pictures beside words. Its headings are the one **Heading** (S233): the sign
-  at column 0 in `muted`, the tabs' (the tab's: knight, book, storm, sheet, usage; a free game the pieces, a week the
-  calendar), the name from column 3 in `strong`, the beads to a column in from the last; no opponent's face, no "you" icon. The game's panel keeps one
-  edge, column 1: the heading, the goal, the players (name and clock on a line, the level `muted` under the opponent's,
-  the hourglass at the value's end while they think, one still frame), the moves, the input's chevron and the keys.
+  at column 0 in `muted`, the session's (a game the knight, a lesson the book, the puzzles the storm, a review the
+  sheet), the name from column 3 in `strong`, the beads to a column in from the last; no opponent's face, no "you" icon. The game's panel keeps one
+  edge, column 1: the heading, the goal, the players (name and clock on a line; no level, no rating, no material count;
+  the hourglass at the value's end while they think, one still frame), the moves, the input's chevron and the keys (no menu: it opens on the
+  **Start screen**, and Esc leaves a game kept for the next Start).
   The board does not move (S225.18): a move is in its new square at once, a capture takes the man off, the year's
   scroll is over the board whole or gone, a beaten king lies on his side from the moment the game ends.
   Its window's paper is 20 at the sides (every text screen's, S233), 26 above and 22 below (`kawa-term --pad`): on the
   whole screen the board's frame has 33 px of air over and under it. Its keys three columns apart, its move's caret the
-  one caret (U+FF012), its levels (a review's, the puzzles' clock) 16 cells of pips.
+  one caret (U+FF012); no level and no pips on any of its screens (S234.4).
 - **Facts** (a key and its value: status, the backup's and the drive's panes): the key from the
   heading's name (column 3) in `muted`, padded to the longest, two columns, the value in `text`.
   A value in parts ("1 Nov 2026 · 6 days ago"): what it is in `text`, what follows — when, how long, where to
@@ -594,7 +595,18 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   `muted`; its key a tile at the row's end. The key cycles; a click on the row does too.
 - **Sections** of a long list (the wallpaper picker's sets): a row of their own the cursor passes by — the words `muted` at the
   icons' column, the rule on to the values' column, how many it holds `muted`.
-- **Tabs** (a screen of several sections: Super+U, chess, typing): two lines heading the list, at a
+- **Start screen** (typing, chess, the lessons: S234.4, owner, 10 Dec 2026): the whole window holds two lines and
+  nothing else, one block in the middle of the cell grid on one axis (the key centred; the line on the cell that brings
+  its ink's middle nearest the key's, 4 px at most: the tile's own air sets the key's ink a quarter cell right): `day N of T` (the words `muted`, N and T `strong`; N the calendar days
+  that app was practised, today counted, 1 on the first open, never past T; T the course's planned days), a blank line,
+  the Start key — the `enter` **Keys** tile, three columns, `start` `muted` (`strong` under the pointer). No heading, no
+  sign, no hint, no other key. Enter or a click on the key begins at once what the run chooses from a hidden record
+  (what to practise, the opponent, his colour, how long, when it ends); no briefing, menu, picker, level or setting. On
+  no screen a metric: no speed, accuracy, rating, streak, progress, history or result. A session's end is **one quiet
+  line** in the Start line's row, centred on the window's axis, `muted`, lower case, no number (`well played — see you tomorrow`, `today's lesson
+  is done`), held 1.5 s or until a key, then the Start screen. Esc in a session leaves to it, asking nothing; Esc on it
+  closes the app. Super+U's learn, typing and chess open straight onto it.
+- **Tabs** (a screen of several sections: Super+U): two lines heading the list, at a
   heading's column (one cell out from the rows, §3 indent) — the tabs, and a row of paper (the air over the list).
   The tab shown: its icon (16 × 16: a pagoda, a shoot, a camera on its legs, the storehouse,
   an open book) in `muted`, two columns, its name in `strong`; the others their icon alone in `faint`. No line under
@@ -602,7 +614,7 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   between any two tabs. Tab / Shift+Tab, ← / → and a click change it. A pane beside the list
   starts its heading level with the tabs and its first line level with the list's first row.
 - **Footer**: any screen with a key of its own shows that one on its last line — the key a tile (**Keys**), what it does
-  in `muted`, its state in `strong`, three columns between two. Keys every list has (enter, tab, esc) are not one: the room of the lessons and a menu shut tight (Super+U,
+  in `muted`, its state in `strong`, three columns between two. Keys every list has (enter, tab, esc) are not one: the **Start screen** and a menu shut tight (Super+U,
   ichimai) has no footer. The rest of the app's keys are in Super+/ (it knows the app).
 - **The menus' grid** (ichimai, one sheet; the other menus follow it): the window is its content and
   nothing more, measured in cells (8 × 20 px) from the inside out. Super+U: **88 × 15** cells, **723 × 320 px** —
@@ -640,37 +652,22 @@ screen's own, foot's pad of 20 is the paper (S233 canon 10):
   window's last row, `saved`, `faint`, at the right. It opens on `notes.md` at its end, typing (the first key is a word,
   never a command). Nothing is saved by a key: every change is written at once (text changed, leaving insert, focus
   lost, the buffer left, the editor ended), and a change on disk meanwhile is read in. No swap file, no registers kept.
-- **The lessons** (Super+U → learning → lessons, the launcher's Lessons: `bin/kawa-learn`, on `lib/lessons.py`'s days; a
+- **The lessons** (Super+U → learn, the launcher's Lessons: `bin/kawa-learn`, on `lib/lessons.py`'s days; a
   window tiled beside a terminal, because a lesson is done by typing, from a narrow tile to the whole screen). A day is
-  one lesson of Part 1 and one of Part 2; it opens on today's pair, the one thing to do. The day: a **Heading**
-  (`today`, or the date a day before was finished on; `day 4 of 120` `muted` after the rule); the pair, two **Rows**:
-  the mark in the icon column (✓ `muted` done, the seal `accent_text` on the next, nothing else), the part's icon at
-  column 6 (`accent_text`, done `muted`), the name from column 9 (`text`; done `muted`), the time right-aligned (`muted`;
-  done `faint`). Under them, where it fits, **Heading** `next` with the next day's pair, told and not offered: no mark,
-  words `muted`, no cursor reaches them (one day a date; `← →` walk the days before). From 99 columns of content
-  the pane, 50 as Super+U's: the lesson's **Heading**, its **Facts** (part, takes, check, stamped, needs), the idea's first
-  paragraph when it fits whole, its stamp or the ring waiting for it, and at the pane's foot three **Meters** (system,
-  coding, days) and what is left; narrower, the days' Meter alone. No streak, no score: a day missed costs nothing.
-  **The room** (`kawa-learn`'s first screen): under its **Heading**, **Today** — a frame `edge2` spanning the cursor's row,
-  `today` `strong` beside the seal, the day's pair as seals (stamped `accent_text`, waiting `faint`) and the time on the right, the
-  lesson's name `strong`, its idea's first sentence `muted` when two lines hold it whole; a window too short for it and the
-  rows, no frame. Its rows are few (S154.5: nine until 24 Nov): start, lessons, review, progress, handbook, and the first
-  tour until it was seen — each its sign and its value, no bare key letter, no footer; the week, the badges, the concept
-  map and the words are their letters' (w b m v, f the tour again: Super+/ has them). Start opens the day's
-  review first while cards are due (S19.0b; at its end `enter` next: NAME). A part of it longer than the window
-  scrolls, its **Heading**'s rule `accent` as far as you have seen; its keys are tiles on the last line. **The concept map**:
-  a lesson a row, its mark, its name (`muted` while new), at the right its state `muted`, or while new the day it comes on
-  `muted`; it opens with today's pair in sight. **The words**: every term of the course, `strong` in a column
+  one lesson of Part 1 and one of Part 2. It opens on the **Start screen** (S234.4), and nothing else: no list of days, no
+  pane, no meters, no week, badges or map (the record is kept, never shown: it chooses what comes next). Enter begins
+  what the run chooses: the day's review while cards are due and none was answered today (a card a screen: its question
+  under the **Heading** `review`, what you type after the caret, Enter shows the answer, `y` right, `n` wrong), then the
+  next lesson of the day; nothing left, the quiet line `today's lesson is done`. Esc from a lesson or the review goes
+  back to the Start screen asking nothing. **The words** (`v` on a page): every term of the course, `strong` in a column
   of 20, its meaning beside it, the day that teaches it right-aligned `muted` (a term too long for its column above its
-  meaning), a row of paper between two letters; a letter jumps. **The week**: seven framed cells, a day he studied stamped with the seal, each day's letter under it (today
-  `strong`), the counts `muted`; the belts as a level, a cell of pips a belt, lit to his, what the next asks; the badges as stars (won
-  `accent_text`, to come `edge2`) and the next one to win.
+  meaning), a row of paper between two letters; a letter jumps.
   A lesson: a page of 88 columns at most, centred; its **Heading** (the part's icon, the name, the rule `accent` as far as
-  you have read, `edge2` the rest, `day 4` `muted`), a row of paper that never scrolls, its sections as **Headings** with
+  you have read, `edge2` the rest; no day, no progress), a row of paper that never scrolls, its sections as **Headings** with
   their icons, in docs/lesson-standard.md's order — `remember` (hourglass), `example` (brush), `idea` (lantern), `exercise`
   (pen), `check`, `behind the scenes` (shoji), `mistakes` (cross), `quiz` (speech), `next` (chevron); a lesson of standard 1
   the idea bare, then `exercise` and `check` — a row of paper, the screen's own keys (`enter  answer it`, `enter  run it`,
-  each key a tile: `enter` next: NAME, `enter` the day, every fourth lesson `e` in your own words until its note is there, `s` hint, `s` answer, `space` `bksp` step 1 of 3) on the last
+  each key a tile: `enter` next: NAME, `enter` done, every fourth lesson `e` in your own words until its note is there, `s` hint, `s` answer, `space` `bksp` step 1 of 3) on the last
   line. `s` gives help a layer at a time: the nudge, the bigger hint, the answer (the quizzes' own under their questions,
   `muted`), none again. A picture: drawn from the lesson's own words for it at the terminal's pitch (its unit an eighth of a
   cell), centred by its ink, to the pixel, over its rows, every edge on a whole pixel, strokes 2 px square-cornered, its words in Sumi Term

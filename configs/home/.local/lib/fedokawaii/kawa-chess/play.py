@@ -1,7 +1,7 @@
 """A game: the board under your hand, Stockfish across it, the clocks, and what a move can be typed as.
 
 Moves: typed in algebraic (Nf3, exd5, O-O — lower case and no x are fine), the arrows and Enter, or
-the mouse. A man picked up shows where he can go. Esc: first what you were doing, then the menu.
+the mouse. A man picked up shows where he can go. Esc leaves the game, kept for the next Start (S234.4).
 """
 import random
 import time
@@ -10,7 +10,7 @@ import board as B
 from app import Screen
 from engine import analysis_request, choose_weak, play_request
 from term import ACCENT, ACCENT_TEXT, FAINT, MUTED, STRONG
-from ui import CARET, Row, heading, icon, keys_line, span_len, wrap
+from ui import CARET, heading, icon, keys_line, span_len, wrap
 
 ALLOWED = set("abcdefghABCDEFGHxXNRQKnrqkO0o-=+#12345678")
 
@@ -283,14 +283,12 @@ class Game(Screen):
         self.hint = None             # (move, stage): the lantern, then the arrow
         self.hint_wait = False
         self.note = ""               # one line under the input
-        self.menu = None
         self.cursor = None
         self.reply = None            # (when, uci) the engine's move, waiting for its moment
         self.asked = False
         self.t_mark = time.monotonic()
         self.paused = False
         self.ended = False
-        self.draw_wait = False
         self.show_threats = bool(spec.get("threats"))
         self.rng = random.Random()
         self.thinking_since = None
@@ -354,9 +352,7 @@ class Game(Screen):
     # ── the panel ────────────────────────────────────────────────────────────────────────────
     def panel(self, w, h):
         spec = self.spec
-        # (a narrow panel: "game 57", no dangling "of")
-        title = spec["title"] if len(spec["title"]) <= w - 3 else spec["title"].split(" of ")[0]
-        top = [heading("KNIGHT", title, w), ""] if h > 8 else []
+        top = [heading("KNIGHT", "game", w), ""] if h > 8 else []
         # (every line from column 1, the names' and the moves' column: one edge for the panel's words, S99)
         goal = wrap(spec.get("goal") or "", w - 2) if spec.get("goal") and h >= 24 else []
         if goal:
@@ -368,32 +364,14 @@ class Game(Screen):
         me = self._side_row("you", self.me, None, w)
         foot = self._input_lines(w)
         lower = [me, ""] + foot[:1] + ([""] if h >= 24 else []) + foot[1:]
-        opp = self._opponent(w, h, hg)
+        opp = [self._side_row(spec.get("opponent", "stockfish"), 1 - self.me, hg, w), ""]
         room = h - len(top) - len(opp) - len(lower) - (1 if h > 12 else 0)
-        middle = self.menu_lines(w, room) if self.menu else self._moves(w, room)
+        middle = self._moves(w, room)
         lines = top + opp + middle
         lines += [""] * max(0, h - len(lines) - len(lower)) + lower
         return lines[:h]
 
-    def menu_lines(self, w, room):
-        return list(self.menu)
-
-    def _opponent(self, w, h, hg):
-        """Who sits across, in words only (S99): the name and the clock; under them the level, and the hourglass while
-        they think, where there is room for a second line."""
-        side = 1 - self.me
-        name = self.spec.get("opponent", "stockfish")
-        if w < 26 or h < 20:
-            return [self._side_row(name, side, hg, w), ""]
-        return [self._side_row(name, side, None, w), side_line(f"level {self.spec['elo']}", "", w, MUTED, MUTED, hg), ""]
-
-    def _ahead(self, side):
-        """How much material a side is ahead, in pawns: "+3", or nothing."""
-        d = sum(B.VALUE[p & 7] * (1 if p >> 3 & 1 == side else -1) for p in self.g.pos.b if p and p & 7 != B.KING)
-        return f"  +{d}" if d > 0 else ""
-
     def _side_row(self, name, side, hg, w):
-        name += self._ahead(side)
         turn = self.g.pos.turn == side and not self.g.over()
         left = None
         if self.clock:
@@ -411,33 +389,21 @@ class Game(Screen):
         return moves_rows(self.g, w, room, len(self.g.sans) - 1)
 
     def _input_lines(self, w):
-        if self.g.over():
-            return [[" ", (self.note or " ", MUTED)], keys_line(w, ("enter", "go on"), lead=1)]
         line = hand_line(self.hand, w, self.g.pos.turn == self.me)
         if self.note:
             return [line, [" ", (self.note, MUTED)]]
-        if self.menu:
-            return [line, keys_line(w, ("enter", "choose"), ("esc", "back"), lead=1)]
         left = max(0, int(self.spec.get("hints") or 0) - self.hints_used)
-        hint = (("?", "hint", str(left)),) if left else ()
-        return [line, keys_line(w, *hint, ("esc", "menu"), lead=1)]
+        return [line, keys_line(w, ("?", "hint"), lead=1) if left else ""]
 
     # ── keys ─────────────────────────────────────────────────────────────────────────────────
     def key(self, name):
         self.note = ""
-        if self.menu:
-            return self._menu_key(name)
-        if self.g.over():
-            if name in ("enter", "esc"):
-                self._leave_game()
-            return None
         if name == "esc":
-            if self.hand.holds():
-                self.hand.letgo()
-            else:
-                self._open_menu()
+            if not self.ended:
+                self.save()
+            self.app.pop()
             return None
-        if self.g.pos.turn != self.me:
+        if self.g.pos.turn != self.me or self.g.over():
             return None
         hand = self.hand
         if name == "enter":
@@ -458,7 +424,7 @@ class Game(Screen):
     def text(self, chars):
         self.note = ""
         for ch in chars:
-            if self.menu or self.g.over():
+            if self.g.over():
                 return
             if ch == "?":
                 self._ask_hint()
@@ -472,76 +438,12 @@ class Game(Screen):
                     self.play_mine(m)
 
     def click(self, sq):
-        if self.menu or self.g.over() or self.g.pos.turn != self.me:
+        if self.g.over() or self.g.pos.turn != self.me:
             return
         self.note = ""
         m = self.hand.touch(sq)
         if m is not None:
             self.play_mine(m)
-
-    # ── the menu (Esc) ───────────────────────────────────────────────────────────────────────
-    def _open_menu(self):
-        rows = [Row("CHEVRON_RIGHT", "back to the board", act="back"),
-                Row("RESTART", "turn the board round", act="flip")]
-        if self.spec.get("hints"):
-            left = max(0, self.spec["hints"] - self.hints_used)
-            rows.append(Row("LANTERN", "a hint", f"{left} left", act="hint"))
-        rows += [Row("EQUALS", "offer a draw", act="draw"),
-                 Row("CROSS", "resign", act="resign"),
-                 Row("DOOR", "leave, kept for later", act="leave")]
-        self.menu = rows
-        self.cursor = None
-        self._menu_at(0)
-
-    def _menu_at(self, i):
-        self.menu_i = max(0, min(len(self.menu) - 1, i))
-        self.cursor = self._menu_row(self.menu_i)
-
-    def _menu_row(self, i):
-        # (where the menu's rows land among the panel's lines)
-        lines = self.panel(self.app.layout.pw, self.app.layout.ph)
-        rows = [k for k, ln in enumerate(lines) if ln is self.menu[i]]
-        return rows[0] if rows else None
-
-    def _menu_key(self, name):
-        if name == "esc":
-            self.menu = None
-            self.cursor = None
-        elif name == "up":
-            self._menu_at(self.menu_i - 1)
-        elif name == "down":
-            self._menu_at(self.menu_i + 1)
-        elif name == "enter":
-            self._menu_act(self.menu[self.menu_i].act)
-
-    def click_row(self, i):
-        if not self.menu:
-            return
-        lines = self.panel(self.app.layout.pw, self.app.layout.ph)
-        if i < len(lines) and hasattr(lines[i], "act") and lines[i].act:
-            self._menu_act(lines[i].act)
-
-    def hover(self, i):
-        if self.menu:
-            lines = self.panel(self.app.layout.pw, self.app.layout.ph)
-            if i < len(lines) and lines[i] in self.menu:
-                self.menu_i = self.menu.index(lines[i])
-                self.cursor = i
-
-    def _menu_act(self, act):
-        self.menu, self.cursor = None, None
-        if act == "flip":
-            self.flipped = not self.flipped
-        elif act == "hint":
-            self._ask_hint()
-        elif act == "draw":
-            self._offer_draw()
-        elif act == "resign":
-            self._charge(time.monotonic())
-            self.finish("0-1" if self.me == B.WHITE else "1-0", "you resigned")
-        elif act == "leave":
-            self.save()
-            self.app.pop()
 
     # ── a hint: the lantern on the man, then the arrow ───────────────────────────────────────
     def _ask_hint(self):
@@ -565,24 +467,7 @@ class Game(Screen):
         if s.tag == len(self.g.moves) and s.best:
             self.hints_used += 1
             self.hint = (B.from_uci(s.best), 1)
-        self.app.touch()
-
-    def _offer_draw(self):
-        if self.g.pos.turn != self.me:
-            return
-        self.note = "thinking about it"
-        self.draw_wait = True
-        self.app.engine.ask(analysis_request(self.g.start, [B.uci(m) for m in self.g.moves], self._draw_answer, nodes=60000, multipv=1, tag=len(self.g.moves)))
-
-    def _draw_answer(self, s):
-        self.draw_wait = False
-        lines = s.ranked()
-        close = lines and abs(lines[0].score()) < 40 and len(self.g.moves) >= 40
-        if close and not self.g.over():
-            self._charge(time.monotonic())
-            self.finish("1/2-1/2", "a draw agreed")
-        else:
-            self.note = "the offer is declined"
+            self.save()
         self.app.touch()
 
     # ── moves ────────────────────────────────────────────────────────────────────────────────
@@ -696,10 +581,8 @@ class Game(Screen):
         self.app.store.delete("current.json")
         self.app.touch()
 
-    def _leave_game(self):
-        self.app.pop()
-
     def leave(self):
         if not self.ended and self.begun:
             self._charge(time.monotonic())
             self.save()
+            self.app.engine.cancel_all()     # (what it asked is not wanted: the next game's first question must not wait on it)

@@ -9,7 +9,7 @@ import random
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from chess_lib import B, crash_text, current, make_home, open_app, position_of, state  # noqa: E402
+from chess_lib import B, crash_text, current, make_home, open_app, position_of, start, state  # noqa: E402
 
 FENS = ("r3k2r/pppq1ppp/2n2n2/2bpp3/2BPP3/2N2N2/PPPQ1PPP/R3K2R w KQkq - 0 1",
         "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
@@ -59,6 +59,7 @@ def main(argv):
     for i in range(rounds):
         fixture(home, FENS[i % len(FENS)])
         t = open_app(env)
+        start(t, 0.3)                      # (Start takes the game left open)
         t.keep_pixels()
         os.kill(t.pid, signal.SIGCONT)     # (the whole board once, on the kept picture)
         t.pump(0.1)
@@ -93,17 +94,12 @@ def main(argv):
                 t.pump(flight)
                 t.send("\x1b[A")
                 t.pump(0.03)
-                t.send("\x1b")
+                t.send("\x1b[B")
             t.pump(0.5)
             why = compare(t)
             done += 1
             if why:
                 fails.append(f"round {i}: {B.uci(m)}, a key at {flight}: {why} pixels differ")
-            t.send("\x1b")
-            t.pump(0.05)
-            if t.find("back to the board"):
-                t.send("\x1b")
-                t.pump(0.05)
         t.close()
         c = crash_text(home)
         if c:
@@ -114,6 +110,7 @@ def main(argv):
     # a man dragged: the pointer held and moved over other squares, let go on a square he can reach, on one he cannot, off the board
     fixture(home, FENS[2])
     t = open_app(env)
+    start(t, 0.3)
     t.keep_pixels()
     os.kill(t.pid, signal.SIGCONT)
     t.pump(0.1)
@@ -147,11 +144,6 @@ def main(argv):
     why = compare(t)
     if why or played():
         fails.append(f"a drag let go off the board: {why}, {played()}")
-    t.send("\x1b")                                              # (nothing in hand; the menu shut again)
-    t.pump(0.1)
-    if t.find("back to the board"):
-        t.send("\x1b")
-        t.pump(0.1)
     drag("g1", ("g2", "f2", "f3"), "f3")                         # (a move, by the pointer)
     t.pump(0.5)
     why = compare(t)

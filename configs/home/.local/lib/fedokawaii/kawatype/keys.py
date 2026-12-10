@@ -73,8 +73,3 @@ def box(name):
     elif r < 4 and left + width == 300:
         width += WIDER
     return left, r, width
-
-
-def centre(name):
-    left, r, width = box(name)
-    return left + width // 2, r * 20 + 10

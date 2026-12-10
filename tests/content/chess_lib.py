@@ -50,6 +50,7 @@ def make_home(root, mood="dark", real_engine=None, fake=True, extra=None):
 
 def open_app(env, cols=126, rows=33, mood="dark"):
     t = Tty(["python3", "-I", "-B", str(REPO / "bin/kawa-chess")], cols=cols, rows=rows, env=env, mood=mood)
+    t.env = env
     t.settle()
     return t
 
@@ -78,31 +79,47 @@ def position_of(saved):
     return pos
 
 
-def go_to_tab(t, name, order=("today", "lessons", "puzzles", "games", "progress")):
-    """From the first tab."""
-    for _ in range(order.index(name)):
-        t.send("\t")
-        t.pump(0.08)
+LEVELS = (440, 500, 550, 650, 750, 850, 950, 1050, 1150, 1250, 1320, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2200, 2500, 2750)
+
+
+def plan_to(home, day, kind, extra=None):
+    """The progress of a day in which `kind` is the next open item of the plan: everything before it done (what the run
+    gives at Start is then that item). Returns the item's key."""
+    import course as C
+    import lesson as L
+    lib = L.Library(str(pathlib.Path(home) / ".local/share/fedokawaii/chess/lessons.txt"))
+    course = C.Course(lib)
+    done, key = {}, None
+    for it in course.items(day):
+        if it.kind == kind:
+            key = it.key
+            break
+        done[f"{day}/{it.key}"] = "x"
+    st = state(home)
+    st.mkdir(parents=True, exist_ok=True)
+    rec = {"day": day, "items": done}
+    rec.update(extra or {})
+    (st / "progress.json").write_text(json.dumps(rec))
+    return key
+
+
+def start(t, pump=0.5):
+    """The Start key: what the run chooses begins (S234.4)."""
+    t.send("\r")
+    t.pump(pump)
 
 
 def start_free_game(t, colour=0, level_steps=0):
-    """A free game from the games tab: its level moved by steps, the colour by turns."""
-    go_to_tab(t, "games")
-    t.send("\r")
-    t.pump(0.15)
-    for _ in range(colour):
-        t.send("\x1b[C")
-        t.pump(0.03)
-    t.send("\x1b[B")
-    t.pump(0.03)
-    arrow = "\x1b[C" if level_steps > 0 else "\x1b[D"
-    for _ in range(abs(level_steps)):
-        t.send(arrow)
-        t.pump(0.03)
-    t.send("\x1b[B")
-    t.pump(0.03)
-    t.send("\r")
-    t.pump(0.3)
+    """A game of any strength and either colour, as the run would begin one: its record written where a game left open
+    is kept (current.json), Start pressed. The level: the first of the ladder, moved by steps."""
+    home = pathlib.Path(t.env["HOME"])
+    level = LEVELS[max(0, min(len(LEVELS) - 1, level_steps))]
+    spec = {"title": "a free game", "goal": "", "fen": B.START, "line": [], "colour": colour, "elo": level, "clock": [10, 0],
+            "hints": 3, "threats": False, "opponent": "Stockfish", "no": None}
+    st = state(home)
+    st.mkdir(parents=True, exist_ok=True)
+    (st / "current.json").write_text(json.dumps({"spec": spec, "moves": [], "clock": [600.0, 600.0], "times": [], "hints_used": 0}))
+    start(t, 0.4)
 
 
 # ── a whole game by the keyboard alone (S90.3): the player's mind, then its hands on the arrows ──────────────────

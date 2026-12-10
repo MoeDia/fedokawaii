@@ -9,7 +9,7 @@ import board as B
 from app import Screen
 from play import MoveInput, board_marks, hand_line
 from term import ACCENT_TEXT, MUTED, STRONG
-from ui import Row, footed, heading, icon, keys_line, meter, wrap
+from ui import footed, heading, icon, keys_line, wrap
 
 SESSION = 600.0                    # ten minutes
 REPEAT_DAYS = (1, 3, 7, 21)        # after a miss: again on these days
@@ -118,7 +118,7 @@ class Vision(Screen):
         self.t_mark = time.monotonic()
         self.finished = False
         self.flash = None
-        self.shown = None
+        self.shown = False
         self.cursor = None
 
     def board(self):
@@ -152,33 +152,24 @@ class Vision(Screen):
             pr.save()
             if self.done_cb:
                 self.done_cb(self)
-            self.app.touch()
+            else:
+                self.app.pop()
             return None
-        sec = int(self.left + 0.999)
-        if sec != self.shown:
-            self.shown = sec
+        if self.left < self.SECONDS / 2 and not self.shown:     # (the board turns round halfway: all the time changes on screen)
+            self.shown = True
             self.app.touch()
-        return now + 0.25
+        return now + min(1.0, self.left)
 
     def panel(self, w, h):
-        sec = int(self.left + 0.999)
-        out = [heading("STORM", "the squares", w, right=f"{sec // 60}:{sec % 60:02d}"), ""]
-        if self.finished:
-            out += [[(f"{self.right} found", STRONG), (f", {self.wrong} missed.", None)], "",
-                    [(f"your best: {self.app.progress.vision_best}", MUTED)]]
-            return footed(out, h, keys_line(w, ("enter", "back"), lead=1))
+        out = [heading("STORM", "the squares", w), ""]
         name = B.sq_name(self.want)
-        out += [["find  ", (name, STRONG), "   ", (self.typed, MUTED)], "",
-                Row("CHECK", "found", self.right), Row("CROSS", "missed", self.wrong)]
-        return footed(out, h, keys_line(w, ("esc", "stop"), lead=1))
+        out += [["find  ", (name, STRONG), "   ", (self.typed, MUTED)]]
+        return out
 
     def key(self, name):
-        if self.finished:
-            if name in ("enter", "esc"):
-                self.app.pop()
-        elif name == "esc":
+        if name == "esc":
             self.app.pop()
-        elif name == "backspace":
+        elif name == "backspace" and not self.finished:
             self.typed = ""
 
     def text(self, chars):
@@ -257,17 +248,8 @@ class Session(Screen):
         if not self.paused:
             dt = now - self.t_mark
             self.t_mark = now
-            self.left -= dt
-            if self.left <= 0 and not self.finished:
-                self.left = 0
-                if self.reply_at is None:
-                    self._finish()
-                return None
-        sec = int(self.left + 0.999)
-        if sec != self.shown:
-            self.shown = sec
-            self.app.touch()
-        return now + 0.25
+            self.left = max(0.0, self.left - dt)      # (nothing on screen counts it: the puzzle in hand is finished, then the sitting is)
+        return self.next_at or self.reply_at
 
     def focus(self, on):
         self.t_mark = time.monotonic()
@@ -277,6 +259,9 @@ class Session(Screen):
         pr = self._state()
         if self.count_limit is not None and self.tried >= self.count_limit:
             self._finish()
+            return
+        if self.count_limit is None and self.left <= 0 and self.tried:
+            self._finish()           # (the sitting's time was used up while the last one was being looked at)
             return
         item = None if self.no_due else pr.due_puzzle()
         if item is None:
@@ -411,6 +396,8 @@ class Session(Screen):
         pr.save()
         if self.done_cb:
             self.done_cb(self)
+        else:
+            self.app.pop()
         self.app.touch()
 
     def board(self):
@@ -425,33 +412,18 @@ class Session(Screen):
         return self.pos.b, marks, [], self.flipped
 
     def panel(self, w, h):
-        pr = self._state()
-        sec = max(0, int(min(self.left, 1e6) + 0.999))
-        if self.count_limit is not None:
-            out = [heading("STORM", self.title, w, right=f"{min(self.tried + 1, self.count_limit)} of {self.count_limit}"), ""]
-        else:
-            out = [heading("STORM", self.title, w, right=f"{sec // 60}:{sec % 60:02d}"), ""]
-            out.append(meter(self.left / SESSION, min(16, w - 2)))
-            out.append("")
-        out.append(Row("USAGE", "your rating", f"{pr.puzzle['r']:.0f}"))
-        if self.d0 is not None:
-            out.append(Row("CHECK", "solved", f"{self.solved} of {self.tried}"))
-        out.append("")
-        if self.finished:
-            d = pr.puzzle["r"] - (self.d0 or pr.puzzle["r"])
-            out += [[(f"done: {d:+.0f} today", STRONG)]]
-            return footed(out, h, keys_line(w, ("enter", "back"), lead=1))
+        out = [heading("STORM", self.title, w), ""]
         if self.won is not None:
-            gain = f"  {self.won[1]:+.0f}" if abs(self.won[1]) >= 0.5 else ""
-            out += [[" ", (icon("CHECK"), ACCENT_TEXT), "  ", ("solved", STRONG), (gain, MUTED)]]
+            out += [[" ", (icon("CHECK"), ACCENT_TEXT), "  ", ("solved", STRONG)]]
         elif self.item is not None:
             side = "black" if self.flipped else "white"
-            out += [[(f"{side} to move", MUTED)], ""]
+            out += [[" ", (f"{side} to move", MUTED)], ""]
             if self.hand.pos is not None:
                 out.append(hand_line(self.hand, w))
             if self.note:
                 out += [[" ", (s, MUTED)] for s in wrap(self.note, w - 2)]
-            return footed(out, h, keys_line(w, ("enter", "go on") if self.showing else ("esc", "show me"), lead=1))
+            keys = keys_line(w, ("enter", "go on"), lead=1) if self.showing else keys_line(w, ("?", "show me"), lead=1) if self.hand.pos is not None else ""
+            return footed(out, h, keys)
         return out
 
     def leave(self):
@@ -460,34 +432,22 @@ class Session(Screen):
             keep()
 
     def key(self, name):
+        if name == "esc":
+            self.app.pop()           # (leaves: what is left of the sitting is kept, see on_leave)
+            return
         if self.finished:
-            if name in ("enter", "esc"):
-                self.app.pop()
             return
         if self.won is not None:
             self._on_to_next()
-            if name != "esc":
-                return
+            return
         if self.showing:
-            if name in ("enter", "esc", "right"):
-                self.tried += 1
-                self.reply_at = None
-                if self.left <= 0:
-                    self._finish()
-                else:
-                    self.next_puzzle()
+            if name in ("enter", "right"):
+                self._next_after_answer()
             return
         hand = self.hand
         if hand.pos is None:
-            if name == "esc":
-                self.app.pop()
             return
-        if name == "esc":
-            if hand.holds():
-                hand.letgo()
-            else:
-                self._give_up()
-        elif name == "enter":
+        if name == "enter":
             m = hand.enter()
             if m is not None:
                 self._tried(m)
@@ -495,6 +455,14 @@ class Session(Screen):
             hand.backspace()
         elif name in ("left", "right", "up", "down"):
             hand.arrow(name, self.flipped, self.last >> 6 & 63 if self.last is not None else self.pos.kings[self.pos.turn])
+
+    def _next_after_answer(self):
+        self.tried += 1
+        self.reply_at = None
+        if self.left <= 0:
+            self._finish()
+        else:
+            self.next_puzzle()
 
     def _hurry(self):
         """A key while the other side's reply is still waiting its moment: it is played now, nothing waits (§6)."""
@@ -509,6 +477,9 @@ class Session(Screen):
             return
         self._hurry()
         if self.hand.pos is None:
+            return
+        if "?" in chars:
+            self._give_up()
             return
         m = self.hand.text(chars)
         if m is not None:

@@ -2,6 +2,7 @@
 types, drawn fresh at each attempt (no lesson can be learned by heart). Real words wherever the letters allow
 them; pseudo-words only while fewer than 15 real ones exist (keybr's rule).
 """
+import math
 import os
 import random
 import re
@@ -135,11 +136,23 @@ LESSONS = build()
 BY_ID = {les.id: i for i, les in enumerate(LESSONS)}
 
 
-def stage_counts():
-    counts = [0] * len(STAGE_NAMES)
+DAY_MINUTES = 20        # (a day's practice: curriculum.md "How it flows")
+DAY_EXTRA = 3           # (of those, the warm-up and the day's test and what they take between)
+
+
+def planned_days():
+    """T on the Start screen: the course's planned length in days. Each lesson at the pace halfway between its minimum and its
+    goal (a meet, no score: 5 wpm; a check: its minute), added up, over the minutes of a day that the lessons have"""
+    minutes = 0.0
     for les in LESSONS:
-        counts[les.stage] += 1
-    return counts
+        if les.limit:
+            minutes += les.limit / 60
+        else:
+            minutes += les.size / 5 / (((les.low + les.goal) / 2) if les.goal else 5)
+    return math.ceil(minutes / (DAY_MINUTES - DAY_EXTRA))
+
+
+PLANNED_DAYS = planned_days()
 
 
 # ── the words ────────────────────────────────────────────────────────────────

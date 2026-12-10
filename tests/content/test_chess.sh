@@ -10,50 +10,62 @@ REAL_SF=${KAWA_TEST_STOCKFISH:-$(command -v stockfish 2>/dev/null)}
 export REAL_SF
 py() { python3 -I -B - "$C" "$CHESS_TMP"; }
 
-case_ "it opens on today's plan; every tab; Esc leaves; no traceback"
+case_ "it opens on the Start screen (S234.4): day N of T and the Start key, in the middle of the window, nothing else; no tab, no heading, no board; nothing but Enter and Esc answers; Esc leaves; no traceback"
 eq "$(py <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
 from chess_lib import *
 home, env = make_home(sys.argv[2] + "/a")
 t = open_app(env)
-got = [t.find("day 1 of 365"), t.find("the board"), t.find("game 1"), t.find("the squares")]
-t.send("\t"); t.pump(0.2); got.append(t.find("the bishop"))
-t.send("\t"); t.pump(0.2); got.append(t.find("ten minutes"))
-t.send("\t"); t.pump(0.2); got.append(t.find("a free game"))
-t.send("\t"); t.pump(0.3); got.append(t.find("puzzle rating"))
-t.send("\t"); t.pump(0.2); got.append(t.find("day 1 of 365"))
+rows = [(r, ln) for r, ln in enumerate(t.text()) if ln.strip()]
+(r1, l1), (r2, l2) = rows
+left, top = (126 - 15) // 2, (33 - 3) // 2
+at = (r1, l1.index("day"), r2, l2.index("enter"))
+words = (l1.strip(), l2.split())
+# (the key a tile: U+FF001, the letters, U+FF002; three columns, the word; every word muted, the numbers strong)
+cells = "".join(t.grid[r2][left:left + 15])
+tile = cells[0] == "\U000ff001" and cells[6] == "\U000ff002" and cells[7:10] == "   " and cells[10:] == "start"
+ink = lambda r, c: (t.ink[r][c] or "").split(";")[-1].rstrip("m")
+d = l1.index("day")             # (the line on the key's axis: the cell nearest, S234.4's one axis)
+inks = (ink(r1, d), ink(r1, d + 4), ink(r1, d + 5), ink(r1, d + 11), ink(r2, left), ink(r2, left + 10))
+for key in ("\t", "\x1b[B", "\x1b[C", "x", " ", "?", "\x7f"):
+    t.send(key); t.pump(0.05)
+same = [ln for ln in t.text() if ln.strip()] == [l1, l2]
 t.send("\x1b"); t.ended()
-print(got, t.alive(), t.status, repr(crash_text(home)))
+print(at, words, tile, inks, same, t.sixels, t.alive(), t.status, repr(crash_text(home)))
 PY
-)" "[True, True, True, True, True, True, True, True, True] False 0 ''"
+)" "(15, 57, 17, 56) ('day 1 of 365', ['enter', 'start']) True ('21', '23', '21', '23', '21', '21') True 0 False 0 ''"
 
-case_ "a lesson: pages in order, squares to find, a move to find with a wrong one first; the place is kept"
+case_ "a lesson: pages in order, squares to find, a move to find with a wrong one first; no page counter; Esc leaves to Start and the place is kept"
 eq "$(py <<'PY'
-import sys
+import sys, json
 sys.path.insert(0, sys.argv[1])
 from chess_lib import *
 home, env = make_home(sys.argv[2] + "/b")
 t = open_app(env)
-t.send("\r"); t.pump(0.3)
-a = t.find("1 of 6")
+start(t, 0.3)
+a = t.find("the board") and not t.find(" of 6") and not t.find("1 of")
 t.send("\r"); t.pump(0.2)
 b = t.find("e4")
 t.send("a1"); t.pump(0.1)
 wrong = t.find("That is a1")
 for s in ("e4", "a1", "h8", "d5", "g2", "b7"):
     t.send(s); t.pump(0.04)
-c = not t.find("that is")
+c = not t.find("That is")
+t.send("\x1b"); t.pump(0.2)
+back = t.find("day 1 of 365") and not t.find("the board")        # (Esc leaves to the Start screen, asks nothing)
+t.send("\x1b"); t.ended()
 t.close()
-t = open_app(env)              # (left in the middle: the next time it opens there, the plan's row first)
-t.send("\r"); t.pump(0.3)
-d = t.find("2 of 6")
-print(a, b, wrong, c, d, repr(crash_text(home)))
+t = open_app(env)              # (left in the middle: Start takes it up where it was)
+start(t, 0.3)
+st = json.loads((state(home) / "progress.json").read_text())
+d = st["lessons"]["the-board"] == 1 and t.find("e4")
+print(a, b, wrong, c, back, d, repr(crash_text(home)))
 t.close()
 PY
-)" "True True True True True ''"
+)" "True True True True True True ''"
 
-case_ "a game against the stand-in: typed moves, an illegal one, the end, the PGN; a kill -9 mid-game loses nothing"
+case_ "a game against the stand-in: typed moves, an illegal one, the end, the PGN; a kill -9 mid-game loses nothing; Start takes the game up again; Esc leaves it kept; no menu, no resign; a mate: one quiet line, then Start"
 eq "$(py <<'PY'
 import os, signal, sys, json
 sys.path.insert(0, sys.argv[1])
@@ -70,10 +82,10 @@ two = moved and len(moved["moves"]) >= 1
 # killed outright, in the middle
 os.kill(t.pid, signal.SIGKILL); t.pump(0.2); t.alive()
 t = open_app(env)
+onstart = t.find("day 1 of 365") and not t.find("e4")
+start(t, 0.4)
 back = t.find("e4")
-saved = current(home)
-pos = position_of(saved)
-# twelve moves more, then the menu: resign (back, turn round, a hint, a draw, resign, leave)
+# twelve moves more
 for _ in range(12):
     saved = current(home)
     pos = position_of(saved)
@@ -82,37 +94,50 @@ for _ in range(12):
         continue
     t.send(B.uci(pos.legal()[-1])); t.pump(0.02); t.send("\r"); t.pump(0.3)
 t.pump(1.6)
-t.send("\x1b"); t.pump(0.1)
-t.send("\x1b[B\x1b[B\x1b[B\x1b[B"); t.pump(0.1); t.send("\r"); t.pump(0.3)
-over = current(home) is None
+t.send("\x1b"); t.pump(0.3)                    # (Esc: out to Start at once, the game kept)
+kept = current(home) is not None and t.find("day 1 of 365") and not t.find("resign") and not t.find("draw")
+start(t, 0.4)
+again = t.find("1.") and current(home) is not None
+# a mate in one: the quiet line, the PGN, the record, then the Start screen again
+t.send("\x1b"); t.pump(0.2)
+(state(home) / "current.json").write_text(json.dumps({"spec": dict(title="x", goal="", fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", line=[], colour=0, elo=500, clock=None, hints=0, threats=False, opponent="x", no=None), "moves": [], "clock": None, "times": [], "hints_used": 0}))
+start(t, 0.3)
+t.send("Ra8"); t.pump(0.05); t.send("\r"); t.pump(0.5)
+quiet = t.find("well played") and not t.find("checkmate") and not t.find("you won")
+rows = [ln for ln in t.text() if ln.strip()]
+lone = len(rows) == 1 and rows[0].index("well played") == (126 - len("well played")) // 2 and [r for r, ln in enumerate(t.text()) if ln.strip()] == [15]      # (the Start line's row, (33 - 3) // 2)
+t.pump(1.4)
+home_again = t.find("day 1 of 365") and not t.find("well played")
 pgn = sorted(state(home).glob("games/*.pgn"))
-tags, game = B.read_pgn(pgn[0].read_text())
-print(illegal, bool(two), back, over, len(pgn), tags["Result"] == game.result, t.find("you resigned"), repr(crash_text(home)))
+tags, game = B.read_pgn(pgn[-1].read_text())
+rec = json.loads((state(home) / "progress.json").read_text())["played"]["free1"]
+print(illegal, bool(two), onstart, back, kept, again, quiet, lone, home_again, len(pgn), tags["Result"] == game.result == "1-0", current(home) is None, rec["score"], repr(crash_text(home)))
 t.close()
 PY
-)" "True True True True 1 True True ''"
+)" "True True True True True True True True True 1 True True win ''"
 
-case_ "a whole game by keys alone (S90.3): today's game 1 opens with Down and Enter; a free game from the first move to mate by arrows and Enter, every move taken"
+case_ "a whole game by keys alone (S90.3): the plan's game 1 begins at Start, once the lesson is done; a game from the first move to mate by arrows and Enter, every move taken, then one quiet line and Start"
 eq "$(py <<'PY'
-import random, sys
+import random, sys, json
 sys.path.insert(0, sys.argv[1])
 from chess_lib import *
 home, env = make_home(sys.argv[2] + "/k1")
+plan_to(home, 1, "game")
 t = open_app(env)
-t.send("\x1b[B"); t.pump(0.2); t.send("\r"); t.pump(0.6)       # (the cursor waits on the lesson: Down is game 1)
-today = t.find("game 1 of 730") and current(home) is not None
+start(t, 0.6)
+today = (current(home) or {"spec": {}})["spec"].get("no") == 1
 t.close()
 home, env = make_home(sys.argv[2] + "/k2")
 t = open_app(env)
 start_free_game(t, level_steps=-20)
 played = play_by_arrows(t, home, random.Random(1))
 t.pump(0.4)
-won = t.find("you won: checkmate")
-t.send("\r"); t.pump(0.4)
+won = t.find("well played") and not t.find("you won")
+t.pump(1.6)
 pgn = sorted(state(home).glob("games/*.pgn"))
 tags, game = B.read_pgn(pgn[0].read_text())
 print(today, played is not None and played[0] > 3, played and played[1], won, len(pgn), tags["Result"], "#" in pgn[0].read_text(),
-      current(home) is None, t.find("a free game"), repr(crash_text(home)))
+      current(home) is None, t.find("day 1 of 365"), repr(crash_text(home)))
 t.close()
 PY
 )" "True True 0 True 1 1-0 True True True ''"
@@ -143,7 +168,24 @@ t.close()
 PY
 )" "True True True True True True ''"
 
-case_ "the review: the game read, your own judgement first, a move to find, the summary, what you wrote kept"
+case_ "the game's screen carries no metric: no title with its number, no level, no material count, no hint count; the opponent's name and the clocks only"
+eq "$(py <<'PY'
+import sys, json
+sys.path.insert(0, sys.argv[1])
+from chess_lib import *
+home, env = make_home(sys.argv[2] + "/c3")
+plan_to(home, 1, "game")
+t = open_app(env)
+start(t, 0.8)
+text = "\n".join(t.text())
+import re
+bad = [w for w in ("of 730", "level", "left", "+1", "+3", "resign", "draw", "menu", "esc") if w in text]
+print(bad, bool(re.search(r"\b(kodama|tanuki)\b", text)), t.find("hint"), repr(crash_text(home)))
+t.close()
+PY
+)" "[] True True ''"
+
+case_ "the review: the game read, your own judgement first, a move to find, the answer by ?, no summary and no count; what it learnt kept hidden; the quiet line, then Start"
 eq "$(py <<'PY'
 import sys, json
 sys.path.insert(0, sys.argv[1])
@@ -157,43 +199,47 @@ pgn = '[Event "x"]\n[White "you"]\n[Black "opp"]\n[Result "0-1"]\n\n1. e4 e5 2. 
 t = open_app(env)
 t.send("\r")
 judge = t.wait("take back", 90)              # (a real engine reads the game: on a busy PC, a while)
+metric = False
 t.send("\r")
-moment = t.wait("moment 1", 10)
-t.send("\x1b")                               # (Esc: shown at once)
+moment = t.wait("find a better move", 10)
+t.send("?")                                  # (the answer at once)
 shown = t.wait("the move:", 10)
 bad_word = t.find(": a inaccuracy")
 for _ in range(6):
+    metric = metric or t.find("moment") or t.find("accuracy") or t.find("blunders") or t.find("one thing to remember")
     t.send("\r")
     for _wait in range(200):
-        if t.find("find a better move") or t.find("one thing to remember"):
+        if t.find("find a better move") or t.find("game reviewed"):
             break
         t.pump(0.05)
-    if t.find("one thing to remember"):
+    if t.find("game reviewed"):
         break
     bad_word = bad_word or t.find(": a inaccuracy")
-    t.send("\x1b"); t.wait("the move:", 10)
+    t.send("?"); t.wait("the move:", 10)
     bad_word = bad_word or t.find(": a inaccuracy")
-sumry = t.find("accuracy") and t.find("blunders")
-t.send("look at what the queen can reach"); t.pump(0.1); t.send("\r"); t.pump(0.4)
+quiet = t.find("game reviewed")
+t.pump(1.8)
 p = json.loads((st / "progress.json").read_text())
 rec = p["played"]["1"]
-print(judge, moment, shown, sumry, not bad_word, rec["accuracy"] is not None, rec["takeaway"], p["items"].get("1/review1") is not None, repr(crash_text(home)))
+print(judge, moment, shown, quiet, not metric, not bad_word, rec["accuracy"] is not None, rec["takeaway"], p["items"].get("1/review1") is not None, t.find("day 1 of 365"), repr(crash_text(home)))
 t.close()
 PY
-)" "True True True True True True look at what the queen can reach True ''"
+)" "True True True True True True True  True True ''"
 
-case_ "puzzles by script, right and wrong by turns: the rating moves, what was missed is due, nothing repeats early (test_chess_destroy: 200)"
+case_ "puzzles by script, right and wrong by turns: the rating moves, what was missed is due, nothing repeats early, nothing counted on the screen (test_chess_destroy: 200)"
 eq "$(py <<'PY'
 import sys, json, pathlib, time
 sys.path.insert(0, sys.argv[1])
 from chess_lib import *
 root = pathlib.Path(sys.argv[2]) / "e"
 home, env = make_home(root)
+plan_to(home, 9, "puzzles")
 t = open_app(env)
-go_to_tab(t, "puzzles"); t.send("\r"); t.pump(0.3)
+start(t, 0.3)
 trace = root / "trace"
 done = 0; seen = 0; ids = []
-start_r = json.loads((state(home) / "progress.json").read_text())["puzzle"]["r"] if (state(home) / "progress.json").exists() else 650
+start_r = json.loads((state(home) / "progress.json").read_text()).get("puzzle", {"r": 650})["r"]
+metric = False
 end = time.time() + 120
 while done < 12 and time.time() < end and t.alive():
     t.pump(0.03)
@@ -208,6 +254,7 @@ while done < 12 and time.time() < end and t.alive():
     line = moves.split()
     pos.push(B.from_uci(line[0]))
     t.pump(0.75)                      # (the opponent's first move lands)
+    metric = metric or t.find("rating") or t.find(" of ") or t.find("solved:") or t.find("left")
     if solve:
         for i in range(1, len(line), 2):
             t.send(line[i]); t.pump(0.01); t.send("\r"); t.pump(0.3)
@@ -216,21 +263,22 @@ while done < 12 and time.time() < end and t.alive():
     else:
         wrong = next(m for m in pos.legal() if B.uci(m) != line[1])
         t.send(B.uci(wrong)); t.pump(0.01); t.send("\r"); t.pump(0.05)
-        t.send("\x1b"); t.pump(0.1)
+        t.send("?"); t.pump(0.1)
         t.send("\r"); t.pump(0.15)
     done += 1
-t.send("\x1b"); t.pump(0.1); t.send("\x1b"); t.pump(0.1)
+t.send("\x1b"); t.pump(0.1); lone = t.find("day 1 of 365"); t.send("\x1b"); t.pump(0.1)
 t.close()
 p = json.loads((state(home) / "progress.json").read_text())
-print(done >= 12, p["puzzle"]["r"] != start_r, len(p["due"]) > 0, len(set(ids)) >= done - 5, p["tries"] > 0, repr(crash_text(home)))
+print(done >= 12, p["puzzle"]["r"] != start_r, len(p["due"]) > 0, len(set(ids)) >= done - 5, p["tries"] > 0, not metric, lone, repr(crash_text(home)))
 PY
-)" "True True True True True ''"
+)" "True True True True True True True ''"
 
-case_ "the plan holds: an exam failed stays open, sixteen of twenty passes; a gate game lost is played again"
+case_ "the plan holds: an exam not passed is put off to another day, sixteen of twenty passes; a gate game lost is given again at the next Start; the week's report is no screen"
 eq "$(py <<'PY'
 import sys, json, pathlib, time
 sys.path.insert(0, sys.argv[1])
 from chess_lib import *
+import course as C, lesson as L
 root = pathlib.Path(sys.argv[2]) / "x"
 home, env = make_home(root)
 st = state(home); st.mkdir(parents=True)
@@ -257,63 +305,84 @@ def play_exam(right):
                 if i + 1 < len(line):
                     t.pump(0.65)
         else:
-            t.send("\x1b"); t.pump(0.1); t.send("\r"); t.pump(0.1)
+            t.send("?"); t.pump(0.1); t.send("\r"); t.pump(0.1)
     t.pump(0.3)
+prog = lambda: json.loads((st / "progress.json").read_text())
 t = open_app(env)
-a = t.find("the exam of these four weeks")
-t.send("\r"); t.pump(0.3)
+start(t, 0.3)
+a = t.find("to move")
 play_exam(0)
-t.send("\r"); t.pump(0.2)
-fail = t.find("sixteen to pass") and not json.loads((st / "progress.json").read_text())["items"].get("28/exam4")
-t.send("\r"); t.pump(0.3)
+fail = t.find("not this time") and not prog()["items"].get("28/exam4") and "exam4" in prog()["deferred"]["keys"]
+t.pump(1.8)
+t.send("\r"); t.pump(0.4)                        # (Start again: put off to another day, the report is no screen: the day is over)
+over = t.find("today is done") and t.find("see you tomorrow")
+t.close()
+d = prog(); d["deferred"] = {}; (st / "progress.json").write_text(json.dumps(d))     # (another day)
+t = open_app(env)
+start(t, 0.3)
 play_exam(20)
-t.send("\r"); t.pump(0.3)
-ok = bool(json.loads((st / "progress.json").read_text())["items"].get("28/exam4"))
+t.pump(1.0)
+ok = bool(prog()["items"].get("28/exam4")) and t.find("passed")
 t.close()
-# a gate: king and queen in under twenty, game 43 is the first of week 4's: resign it, it stays open
+t = open_app(env)
+start(t, 0.3)
+done_week = t.find("today is done") and bool(prog()["items"].get("28/report4"))
+t.close()
+# a gate: king and queen in under twenty, game 43 is the first of week 4's: lost on time, it stays open and is given again
 (st / "progress.json").write_text(json.dumps({"day": 22, "items": {"22/lesson-the-back-rank": "x"}}))
-t = open_app(env); t.send("\r"); t.pump(0.5)
-t.send("\x1b"); t.pump(0.1); t.send("\x1b[B\x1b[B\x1b[B\x1b[B\r"); t.pump(0.4); t.send("\r"); t.pump(0.3)
-p = json.loads((st / "progress.json").read_text())
+pr = __import__("progress").Progress(__import__("store").Store(str(root / "scratch")))
+course = C.Course(L.Library(str(home / ".local/share/fedokawaii/chess/lessons.txt")))
+spec = course.game_spec(43, pr)
+spec["clock"] = [0, 0]
+(st / "current.json").write_text(json.dumps({"spec": spec, "moves": [], "clock": [0.0, 0.0], "times": [], "hints_used": 0}))
+t = open_app(env); start(t, 0.8)
+p = prog()
 gate_open = "22/game43" not in p["items"]
-said = t.find("played again")
+said = t.find("not yet") and t.find("same game")
+t.pump(1.8)
+start(t, 0.5)
+again = (current(home) or {"spec": {}})["spec"].get("no") == 43
 t.close()
-print(a, fail, ok, gate_open, said, repr(crash_text(home)))
+print(a, fail, over, ok, done_week, gate_open, said, again, repr(crash_text(home)))
 PY
-)" "True True True True True ''"
+)" "True True True True True True True True ''"
 
 case_ "what breaks: a state file cut short, the game file garbage, puzzles and lessons damaged or gone, no Stockfish at all"
 eq "$(py <<'PY'
-import os, sys, json, pathlib
+import os, sys, json, pathlib, datetime
 sys.path.insert(0, sys.argv[1])
 from chess_lib import *
 root = pathlib.Path(sys.argv[2]) / "f"
 home, env = make_home(root)
 st = state(home); st.mkdir(parents=True)
 res = []
-# a progress file cut short; a backup beside it
-(st / "progress.json.bak").write_text(json.dumps({"day": 9}))
+today = datetime.date.today().toordinal()
+# a progress file cut short; a backup beside it: three days practised before today, so today is the fourth
+(st / "progress.json.bak").write_text(json.dumps({"day": 9, "history": [[today - 9, 450, 650], [today - 5, 450, 650], [today - 2, 450, 650]]}))
 (st / "progress.json").write_text('{"day": 12, "items"')
-t = open_app(env); res.append(t.find("day 9 of 365")); t.close()
+t = open_app(env); res.append(t.find("day 4 of 365")); t.close()
 for f in st.glob("progress*"):
     f.unlink()
 (st / "progress.json").write_bytes(b"\xff\xfe\x00garbage")
 t = open_app(env); res.append(t.find("day 1 of 365")); t.close()
 for bad in ('{"spec": {"fen": "not a fen", "colour": 0, "elo": 500}, "moves": []}', '{"spec": 7, "moves": 9}', '[1,2]', '{"spec": {"fen": "%s", "colour": 0, "elo": 500}, "moves": ["e2e5"]}' % B.START):
     (st / "current.json").write_text(bad)
-    t = open_app(env); res.append(t.find("day") and t.alive()); t.close()
-    res.append(not (st / "current.json").exists() or bad == '[1,2]' or bad.startswith('{"spec": 7'))
+    t = open_app(env); start(t, 0.5); res.append(t.alive()); t.close()
+    res.append(not (st / "current.json").exists() or bad == '[1,2]')
     if (st / "current.json").exists():
         (st / "current.json").unlink()
 data = home / ".local/share/fedokawaii/chess"
 (data / "puzzles.tsv").write_text("# nothing\nbad line\nid\tnot a fen at all\tzz\t900\tfork\n")
-t = open_app(env); go_to_tab(t, "puzzles"); t.send("\r"); t.pump(0.8); res.append(t.alive()); t.close()
+plan_to(home, 9, "puzzles")
+t = open_app(env); start(t, 0.8); res.append(t.alive()); t.close()
 (data / "puzzles.tsv").unlink()
-t = open_app(env); go_to_tab(t, "puzzles"); t.send("\r"); t.pump(0.5); res.append(t.alive()); t.close()
-(data / "lessons.txt").write_text("=== broken\ntitle: broken\n\n@fen zzz\n@try Zz9 | x\n@play Qq1\n---\n@unknown\n")
-t = open_app(env); go_to_tab(t, "lessons"); t.send("\r"); t.pump(0.4); t.send("\r"); t.pump(0.3); res.append(t.alive()); t.close()
+t = open_app(env); start(t, 0.5); res.append(t.alive()); t.close()
+(data / "lessons.txt").write_text("=== the-board\ntitle: broken\n\n@fen zzz\n@try Zz9 | x\n@play Qq1\n---\n@unknown\n")
+for f in st.glob("progress*"):
+    f.unlink()
+t = open_app(env); start(t, 0.4); t.send("\r"); t.pump(0.3); res.append(t.alive()); t.close()
 (data / "lessons.txt").unlink()
-t = open_app(env); res.append(t.find("day") and t.alive()); go_to_tab(t, "lessons"); t.send("\r"); t.pump(0.2); res.append(t.alive()); t.close()
+t = open_app(env); res.append(t.find("day") and t.alive()); start(t, 0.3); res.append(t.alive()); t.close()
 # no engine at all
 (root / "bin/stockfish").unlink()
 t = open_app(env); start_free_game(t); t.send("e4"); t.send("\r"); t.pump(2.2); res.append(t.alive()); t.close()
@@ -361,7 +430,7 @@ t.close()
 PY
 )" "0 True True ''"
 
-case_ "sizes: 60 × 20 to full screen, and too small: nothing cut, nothing past the edge; a resize mid-game"
+case_ "sizes: 60 × 20 to full screen, and too small: the Start screen in the middle at every size, nothing cut, nothing past the edge; a resize mid-game"
 eq "$(py <<'PY'
 import sys, pathlib
 sys.path.insert(0, sys.argv[1])
@@ -369,13 +438,16 @@ from chess_lib import *
 root = pathlib.Path(sys.argv[2]) / "i"
 home, env = make_home(root)
 res = []
-for cols, rows in ((60, 20), (64, 24), (86, 24), (100, 33), (126, 33), (60, 45), (118, 50), (236, 51), (300, 80)):
+for cols, rows in ((60, 20), (64, 24), (86, 24), (100, 33), (126, 33), (60, 45), (118, 50), (236, 51), (300, 80), (40, 12), (20, 5)):
     t = open_app(env, cols, rows)
-    res.append(t.alive() and t.sixels >= 1 and (t.find("day 1") or t.find("today") ))
+    lines = [(r, ln) for r, ln in enumerate(t.text()) if ln.strip()]
+    ok = t.alive() and len(lines) == 2 and lines[0][0] == (rows - 3) // 2 and lines[1][0] == lines[0][0] + 2
+    ok = ok and lines[0][1].index("day 1 of 365") == (cols - 15) // 2 + 2 and lines[1][1].index("enter") == (cols - 15) // 2 + 1
+    res.append(ok)
     t.close()
-t = open_app(env, 40, 12); res.append(t.find("chess needs")); t.resize(126, 33); t.pump(0.4); res.append(t.find("day 1 of 365"))
-t.send("\t"); t.pump(0.1); t.send("\t"); t.pump(0.1); t.send("\t"); t.pump(0.1)
-t.send("\r"); t.pump(0.1); t.send("\x1b[B\x1b[B\r"); t.pump(0.3)
+t = open_app(env, 40, 12); start(t, 0.3); res.append(t.find("chess needs")); t.resize(126, 33); t.pump(0.4); res.append(t.find("the board"))
+t.send("\x1b"); t.pump(0.1)
+start_free_game(t)
 t.send("e4"); t.pump(0.05)
 for cols, rows in ((60, 20), (200, 50), (30, 10), (126, 33)):
     t.resize(cols, rows); t.pump(0.2)
@@ -384,7 +456,7 @@ res.append(t.alive())
 t.close()
 print(res, repr(crash_text(home)))
 PY
-)" "[True, True, True, True, True, True, True, True, True, True, True, True] ''"
+)" "[True, True, True, True, True, True, True, True, True, True, True, True, True, True] ''"
 
 case_ "both moods: a switch redraws the board in the new inks, at once, nothing else; a paste moves nothing; a click moves"
 eq "$(py <<'PY'
@@ -394,12 +466,12 @@ from chess_lib import *
 root = pathlib.Path(sys.argv[2]) / "j"
 home, env = make_home(root, mood="light")
 t = open_app(env, mood="light")
+start_free_game(t)
 n = t.sixels
 t.send("\x1b[?997;1n"); t.pump(0.3)
 one = t.sixels == n + 1
 t.send("\x1b[?997;1n"); t.pump(0.2)
 same = t.sixels == n + 1          # (told the same mood again: nothing)
-start_free_game(t)
 t.send("\x1b[200~e4\r\x1b[201~"); t.pump(0.2)
 pasted = not (current(home) or {"moves": []})["moves"]
 # e2 then e4 by the mouse: 80 px squares, the picture at the first cell; a pixel inside each square
@@ -414,7 +486,7 @@ t.close()
 PY
 )" "True True True True ''"
 
-case_ "a click (§7): on a tab goes there; on a key's tile or its words is that key; on the paper beside them, nothing"
+case_ "a click (§7): on the Start key's tile or its word starts; on the paper beside it, nothing; under the pointer the key is strong; on a key's tile in a game is that key"
 eq "$(py <<'PY'
 import json, sys, pathlib
 sys.path.insert(0, sys.argv[1])
@@ -428,40 +500,49 @@ def where(word):
         if word in s:
             return r, s.index(word)
     return None
-def key(k):
-    return "".join(chr(0xff000 + ord(c)) for c in k)
 def click(r, c):
     x, y = c * t.cw + t.cw // 2 + 1, r * t.ch + t.ch // 2 + 1
     t.send(f"\x1b[<0;{x};{y}M\x1b[<0;{x};{y}m"); t.pump(0.3)
-r, c = where("today")
-click(r, c - 3 + 8 + 3)                  # (the second tab's picture: today's picture, name and gap before it)
-lessons = t.find("of 154")
-r, c = where(key("tab"))
-click(r, c)
-puzzles = t.find("ten minutes, mixed")
-r, c = where(" next")
-click(r, c + 2)                          # (its words too)
-games = t.find("a free game")
-r, c = where(key("esc"))
-click(r, c + 30)
-kept = t.alive() and t.find("a free game")
-click(r, c)
-t.ended()
-gone = not t.alive()
+def move(r, c):
+    x, y = c * t.cw + t.cw // 2 + 1, r * t.ch + t.ch // 2 + 1
+    t.send(f"\x1b[<35;{x};{y}M"); t.pump(0.2)
+ink = lambda r, c: (t.ink[r][c] or "").split(";")[-1].rstrip("m")
+r, c = where("start")
+click(r, c + 12)                         # (the paper beside the key)
+click(r - 2, c)                          # (the day's line: nothing)
+still = t.find("day 1 of 365")
+before = ink(r, c)
+move(r, c)
+hot = (before, ink(r, c), ink(r, c - 10))
+move(r - 3, c)
+cool = ink(r, c) == before
+click(r, c)                              # (the word)
+lesson = t.find("the board") and not t.find("day 1 of 365")
+t.send("\x1b"); t.pump(0.2)
+r, c = where("start")
+click(r, c - 9)                          # (the tile's first cell)
+lesson2 = t.find("the board")
 t.close()
 st = state(home)
 spec = dict(title="x", goal="", fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", line=[], colour=0, elo=500, clock=None, hints=3, threats=False, opponent="x", no=None)
 (st / "current.json").write_text(json.dumps(dict(spec=spec, moves=[], clock=None, times=[], hints_used=0)))
 t = open_app(env)
-r, c = where(key("?"))
+start(t, 0.4)
+def key(k):
+    return "".join(chr(0xff000 + ord(c)) for c in k)
+r, c = where("hint")
 click(r, c)
-hint = t.wait("hint  2", 5)
-print(lessons, puzzles, games, kept, gone, hint, repr(crash_text(home)))
+for _ in range(60):
+    if (current(home) or {}).get("hints_used") == 1:
+        break
+    t.pump(0.1)
+hint = (current(home) or {}).get("hints_used") == 1
+print(still, hot, cool, lesson, lesson2, hint, repr(crash_text(home)))
 t.close()
 PY
-)" "True True True True True True ''"
+)" "True ('21', '23', '23') True True True True ''"
 
-case_ "the grammar: the cursor's row tinted, its name in the ink on it, a value its own; a key a tile, three columns between two; the footer on the last line, what does not fit left out; a heading its sign muted, its name strong, the beads (U+FF00E) to a column in from the last; a level pips (U+FF00F lit, U+FF010 faint)"
+case_ "the grammar: the cursor's row tinted, its name in the ink on it, a value its own; a key a tile, three columns between two; the footer on the last line, what does not fit left out; a heading its sign muted, its name strong, the beads (U+FF00E) to a column in from the last; no level (S234.4)"
 eq "$(py <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
@@ -484,8 +565,7 @@ stack = U.span_len(head) == 30 and head[-1] == " " and head[-2] == ("week 1", T.
     and head[2] == ("the rook", T.STRONG) and head[4][1] == T.EDGE2 and set(head[4][0]) == {" ", "\U000ff00e"} and head[4][0][-1] == "\U000ff00e"
 bare = U.heading("BOOK", "the rook", 30)
 stack = stack and U.span_len(bare) == 30 and bare[-1] == " " and bare[-2][0][-1] == "\U000ff00e" and "\u2500" not in str(bare)
-m = U.meter(0.5, 16)
-stack = stack and m[1] == ("\U000ff00f" * 8, None) and m[2] == ("\U000ff010" * 8, T.FAINT)
+stack = stack and not hasattr(U, "meter")      # (S234.4: no level on any chess screen)
 print(tinted, repr(words), own, tile, last, stack)
 PY
 )" "True ' b  the rook  5 min ' True True True True"
@@ -542,17 +622,18 @@ print(*(f"{m}-{c}" for (m, c), r in sorted(worst.items()) if r >= 3.0), *(f"{m}-
 PY
 )" "dark-b dark-w light-b light-w"
 
-case_ "the progress rows' values in the theme's inks: strong, no terminal colour by number, no accent at rest (F10, rule 3)"
+case_ "no metric on any screen (S234.4): not a rating, a streak, a count of days or games, a percentage, a progress bar, a history, a results or a stats screen; the words that carried them are gone from the programs"
 eq "$(py <<'PY'
-import sys
+import sys, re
 sys.path.insert(0, sys.argv[1])
 from chess_lib import LIB
-sys.path.insert(0, str(LIB))
 import term
-print(sorted(n for n in ("RED", "GREEN", "YELLOW", "BLUE", "TEAL") if hasattr(term, n)),
-      sorted(set(__import__("re").findall(r"value_ink=(\w+)", (LIB / "home.py").read_text()))))
+src = {f: (LIB / f).read_text() for f in ("home.py", "play.py", "lesson.py", "puzzles.py", "review.py")}
+words = r"Row\(|\"your level\"|\"puzzle rating\"|\"days in a row\"|\"won, drawn, lost\"|\"your rating\"|of 730|\"blunders\"|\"mistakes\"|\"inaccuracies\"|moment \{|\{self\.at \+ 1\} of|to solve|class (Report|Replay|FreeSetup)|def year_picture|value_ink=|meter\("
+hits = [f"{f}: {m}" for f, text in src.items() for m in re.findall(words, "\n".join(l for l in text.splitlines() if not l.lstrip().startswith(("#", '"""'))))]
+print(sorted(n for n in ("RED", "GREEN", "YELLOW", "BLUE", "TEAL") if hasattr(term, n)), hits)
 PY
-)" "[] ['STRONG']"
+)" "[] []"
 
 case_ "the coordinates keep a pixel of air from every man (F18): boards of 80 and 120, both ways up, both moods"
 eq "$(py <<'PY'
@@ -598,7 +679,7 @@ PY
 )" "0"
 
 if [[ -n $REAL_SF ]]; then
-  case_ "against the real Stockfish, levels from the first to the strong: legal games, PGNs Stockfish replays to the same position"
-  eq "$(python3 -I -B "$C/chess_games.py" "$CHESS_TMP/k" "$REAL_SF" 5 2>&1 | tail -1)" "games 5 replayed 5 crash ''"
+  case_ "against the real Stockfish, levels from the first to the strong: legal games, PGNs Stockfish replays to the same position; one still going after 75 s kept with its moves"
+  eq "$(python3 -I -B "$C/chess_games.py" "$CHESS_TMP/k" "$REAL_SF" 5 2>&1 | tail -1)" "games 5 replayed all crash ''"
 else skip "no Stockfish here: only the stand-in was played"; fi
 done_

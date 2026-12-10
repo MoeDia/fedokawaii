@@ -410,7 +410,7 @@ def case_escape_keeps():
 
 
 def case_kept_is_not_lost():
-    """a kept lesson survives the practice tab, a file, and another lesson opened and left untouched"""
+    """a kept lesson survives a file, and another lesson opened and left untouched"""
     fresh(lessons={'home.fj.meet': {'seals': 0, 'best': 0, 'tries': 1}})
     p = start()
     press(p, ENTER)
@@ -419,9 +419,9 @@ def case_kept_is_not_lost():
     type_at(p, text[:10], 120)
     p.send(b'\x1b[27;1:1u')       # (kept)
     p.pump(0.2)
-    press(p, TAB)
-    p.pump(0.05)
-    press(p, ENTER)                # (a practice run, typed in and left)
+    finish(p)
+    path = text_file(TEXT[:60])
+    p = start((100, 32), path)                  # (a file, typed in and left)
     d2 = wait_resume(p)
     for ch in d2['run']['text'][:5]:
         p.send(key(ch))
@@ -429,7 +429,7 @@ def case_kept_is_not_lost():
     p.pump(0.2)
     p.send(b'\x1b[27;1:1u')
     p.pump(0.2)
-    report('a practice run opened and left: the kept lesson stays', kept()['run']['pos'] == 10 and kept()['run']['text'] == text, str(kept()['run']['pos']))
+    report('a file opened, typed in and left: the kept lesson stays', kept()['run']['pos'] == 10 and kept()['run']['text'] == text, str(kept()['run']['pos']))
     finish(p)
     p = start((100, 32), '--lesson', 'home.dk.drill')    # (another lesson, left untouched)
     p.pump(0.3)
@@ -511,37 +511,6 @@ def case_caps_off():
     finish(p)
 
 
-def case_landmark_words():
-    fresh(baseline=20)
-    p = start()
-    text = timed_test(p)
-    type_at(p, text[:130], 120)    # (13 s of keys; its clock runs out 2 s later)
-    p.pump(3)
-    finish(p)
-    s = bytes(p.out)
-    report('the crossover is said on the result', b'past your old way' in s, str(history()))
-    fresh(baseline=20, day={'date': time.strftime('%Y-%m-%d'), 'seconds': 1300.0, 'warm': True, 'test': False})
-    p = start()
-    press(p, ENTER)
-    d = wait_resume(p)
-    report('the day\'s test comes first', d['lesson'] == 'free.test', str(d['lesson']))
-    finish(p)
-
-
-def case_practice_returns():
-    """Enter on a practice run's result goes back to the practice tab, not on into the course"""
-    fresh()
-    p = start()
-    text = timed_test(p)
-    type_at(p, text[:130], 120)
-    p.pump(3)                      # (its clock runs out)
-    n = len(p.out)
-    press(p, ENTER)
-    p.pump(0.4)
-    report('a test from the practice tab: Enter goes back there', b'practice' in bytes(p.out[n:]) and not os.path.exists(os.path.join(state_dir(), 'resume.json')), '')
-    finish(p)
-
-
 def case_still():
     """S225.18: nothing moves but windows — no drumming hands at rest, no stamping seals nor a wave of dots on a result,
     a caret that never blinks: idle, nothing is written at all"""
@@ -550,7 +519,7 @@ def case_still():
     p.pump(0.3)
     n = len(p.out)
     p.pump(4.0)                    # (the hands drummed 2.5 s in, then every 3.5 s)
-    report('still: the home screen at rest writes nothing', len(p.out) == n, f'{len(p.out) - n} bytes')
+    report('still: the Start screen at rest writes nothing', len(p.out) == n, f'{len(p.out) - n} bytes')
     finish(p)
     fresh()
     path = text_file(TEXT[:40])
@@ -563,8 +532,8 @@ def case_still():
     type_at(p, TEXT[:40], 60)
     p.pump(0.5)
     n = len(p.out)
-    p.pump(1.5)
-    report('...its result: drawn whole at once, then nothing', len(p.out) == n and b'wpm' in bytes(p.out), f'{len(p.out) - n} bytes')
+    p.pump(0.5)
+    report('...its end: the one quiet line, drawn at once, then nothing while it is held', len(p.out) == n and b'well typed' in bytes(p.out) and b'wpm' not in bytes(p.out), f'{len(p.out) - n} bytes')
     finish(p)
     import inspect
     sys.path.insert(0, os.path.join(HERE, '..', '..', 'configs', 'home', '.local', 'lib', 'fedokawaii'))
@@ -592,12 +561,8 @@ def case_corrupt():
             fresh()
             with open(os.path.join(state_dir(), name), 'wb') as f:
                 f.write(v)
-            p = start((100, 32))
-            press(p, TAB)
+            p = start((100, 32))    # (the Start screen reads the history for its day count)
             p.pump(0.1)
-            press(p, TAB)    # (the progress page reads everything)
-            p.pump(0.2)
-            press(p, TAB)
             press(p, ENTER)
             p.pump(0.2)
             st = finish(p)
@@ -636,24 +601,21 @@ def case_sizes():
     for cols, rows in sizes:
         fresh(lessons={'home.fj.meet': {'seals': 0, 'best': 0, 'tries': 1}})
         p = start((cols, rows))
-        press(p, TAB)
-        p.pump(0.05)
-        press(p, TAB)
-        p.pump(0.05)
-        press(p, TAB)
         p.pump(0.05)
         press(p, ENTER)
         d = wait_resume(p)
         type_at(p, d['run']['text'], 400)
-        p.pump(0.6)
-        press(p, ENTER)      # (the result, then the next lesson)
+        p.pump(0.6)          # (the meet is done: straight on to its drill; Esc: the Start screen; Enter: the drill, from where it stood)
+        p.send(b'\x1b[27;1:1u')
+        p.pump(0.1)
+        press(p, ENTER)
         p.pump(0.1)
         st = finish(p)
         s = bytes(p.out)
         # (leaving closes a frame once more, whatever state a crash could have left: one more close than opens)
         if st != 0 or b'Traceback' in s or s.count(b'\x1b[?2026h') + 1 != s.count(b'\x1b[?2026l'):
             bad.append(f'{cols}x{rows} status {st}: {s[-300:]!r}')
-    report(f'{len(sizes)} sizes, from 8 × 3 to full screen: every screen', not bad, '; '.join(bad)[:600])
+    report(f'{len(sizes)} sizes, from 8 × 3 to full screen: the Start screen and a lesson', not bad, '; '.join(bad)[:600])
     # a resize in the middle of everything
     fresh(lessons={'home.fj.meet': {'seals': 0, 'best': 0, 'tries': 1}})
     p = start((100, 32))
@@ -817,25 +779,23 @@ def case_course_plan():
 
 
 def case_landmark():
-    """the crossover and the marks: said once, kept"""
+    """the crossover and the marks: kept (never said, S234.4), once"""
+    A, _, _, course, term = no_terminal()
     fresh(baseline=20)
-    p = start()
-    press(p, TAB)
-    p.pump(0.1)
-    for _ in range(8):       # (test, 15 seconds: the rows are in a fixed order)
-        p.send(b'\x1b[1;1:1B')    # (down)
-        p.pump(0.01)
-    press(p, ENTER)
-    d = wait_resume(p)
-    text = d['run']['text']
-    report('a test from the practice tab', d['lesson'] == 'free.test' and d['run']['limit'] == 15, str(d['lesson']))
-    type_at(p, text[:120], 60)
-    p.pump(7)
-    finish(p)
-    with open(os.path.join(state_dir(), 'progress.json')) as f:
-        st = json.load(f)
-    report('passing the old way is kept, and the mark', st.get('crossed') is True and st.get('mark') == 50, str((st.get('crossed'), st.get('mark'))))
-
+    a = A.App(NoTerminal(), {'seed': 3})
+    a.size = (80, 39, 8, 20)
+    ls = A.LessonScreen(a, course.BY_ID['sent.check'])
+    a.screen = ls
+    ls.layout()
+    now = time.monotonic()
+    for i, c in enumerate(ls.run.text[:120]):      # (the minute's first 24 s at 60 wpm, every key right)
+        ls.key(term.Key('press', 'space' if c == ' ' else c.lower(), c, 0, now + i * 0.2))
+        ls.key(term.Key('release', 'space' if c == ' ' else c.lower(), '', 0, now + i * 0.2 + 0.03))
+    ls.finish(now + 24)
+    p = a.store.progress
+    report('passing the old way is kept, and the mark', p['crossed'] is True and p['mark'] == 50, str((p['crossed'], p['mark'])))
+    shown = ''.join(a.t.out)
+    report('...and nothing of it is said: no speed, no words', 'past your old way' not in shown and 'wpm' not in shown and 'past 50' not in shown, '')
 
 def case_indent():
     """code: a line's indent is the editor's work: not typed, and no speed from it"""
@@ -868,24 +828,12 @@ def demo_state():
 
 
 def case_screens():
-    """every row of every tab opened, typed in and left; every stage opened; the pages with data on them"""
-    down = b'\x1b[1;1:1B'
+    """the Start screen, a lesson under way, Esc and Start again, at three sizes, with three weeks of data"""
     bad = []
     for size in ((80, 39), (60, 21), (130, 49)):
         demo_state()
         p = start(size)
-        for _ in range(3):
-            for _ in range(12):        # (every row: down and Enter, a few keys, Esc, back to the tab)
-                p.send(down)
-                p.pump(0.01)
-            press(p, TAB)
-            p.pump(0.05)
-        for i in range(11):            # (the practice tab's rows, each one started)
-            press(p, TAB)              # (course → practice)
-            p.pump(0.03)
-            for _ in range(i):
-                p.send(down)
-                p.pump(0.005)
+        for _ in range(3):             # (Start, a few keys of what the run chose, Esc: the Start screen again)
             press(p, ENTER)
             p.pump(0.1)
             try:
@@ -894,26 +842,14 @@ def case_screens():
                     p.send(key(ch))
                     p.send(key(ch, False, 3))
             except (OSError, ValueError, KeyError):
-                bad.append(f'row {i}: no run')
+                bad.append(f'{size}: no run')
             p.pump(0.05)
-            p.send(b'\x1b[27;1:1u')     # (Esc: to the course tab)
-            p.pump(0.05)
-        for s in range(9):             # (every stage opened, Esc back)
-            for _ in range(s + 1):
-                p.send(down)
-                p.pump(0.005)
-            press(p, ENTER)
-            p.pump(0.05)
-            p.send(b'\x1b[1;1:1F')      # (to its last lesson)
-            p.send(b'\x1b[1;1:1H')
-            p.pump(0.02)
             p.send(b'\x1b[27;1:1u')
-            p.pump(0.03)
+            p.pump(0.05)
         st = finish(p)
         if st != 0 or b'Traceback' in bytes(p.out):
             bad.append(f'{size}: status {st}: {bytes(p.out[-300:])!r}')
-    report('every row, tab and stage, at three sizes, with three weeks of data', not bad, '; '.join(bad)[:500])
-
+    report('Start, a lesson, Esc: three times at three sizes, with three weeks of data', not bad, '; '.join(bad)[:500])
 
 def case_pacer():
     fresh()
@@ -929,27 +865,28 @@ def case_pacer():
 
 
 def timed_test(p):
-    press(p, TAB)
-    p.pump(0.1)
-    for _ in range(8):
-        p.send(b'\x1b[1;1:1B')
-        p.pump(0.01)
+    """the day's test, a minute: the day's twenty minutes are done, so Enter on the Start screen begins it"""
     press(p, ENTER)
     return wait_resume(p)['run']['text']
 
+DAY_DONE = {'date': time.strftime('%Y-%m-%d'), 'seconds': 1300.0, 'warm': True, 'test': False}
+
 
 def case_clock_runs_out():
-    """a timed test ends on its clock, with keys or without them in its last seconds; a real pause stops it"""
-    fresh()
+    """the day's test (a minute) ends on its clock, with keys or without them in its last seconds; a real pause stops it"""
+    fresh(day=DAY_DONE)
     p = start()
     text = timed_test(p)
-    type_at(p, text[:160], 150)     # (12.8 s of keys, then nothing)
-    p.pump(3.5)
+    type_at(p, text[:480], 100)     # (57.6 s of keys, then nothing)
+    p.pump(5.0)
+    n = len(p.out)
+    p.pump(0.6)
     st = finish(p)
     h = history()
-    report('a 15 s test whose last keys came early ends on its clock', len(h) == 1 and abs(h[0]['s'] - 15) < 0.5, str(h))
-    report('...measured over its 15 s', h and abs(h[0]['w'] - (160 - 1) / 5 / 0.25) < 3 and st == 0, str((h, st)))
-    fresh()
+    report('a test whose last keys came early ends on its clock', len(h) == 1 and abs(h[0]['s'] - 60) < 0.5, str(h))
+    report('...measured over its minute', h and abs(h[0]['w'] - (480 - 1) / 5 / (57.6 / 60 + 0.05)) < 4 and st == 0, str((h, st)))
+    report('...and the session ends on it: the day\'s test done is the last step, one quiet line', b'well typed' in bytes(p.out) and len(p.out) > n - 1, '')
+    fresh(day=DAY_DONE)
     p = start()
     text = timed_test(p)
     type_at(p, text[:30], 150)      # (2.4 s, then more than 5 s of nothing: the clock stops)
@@ -958,11 +895,10 @@ def case_clock_runs_out():
     st = finish(p)
     report('...and can still be left', st == 0, str(st))
 
-
 def case_tables():
     """the seals' table and the measures, as curriculum.md writes them"""
     sys.path.insert(0, os.path.join(HERE, '..', '..', 'configs/home/.local/lib/fedokawaii'))
-    from kawatype.app import fit_power, seals_for, wrap
+    from kawatype.app import seals_for, wrap
     from kawatype.metrics import Run, kogasa
     rows = [(96.9, 50, 12, 0), (97, 4, 12, 0), (97, 5, 12, 1), (97, 7.34, 12, 2), (97, 9.7, 12, 3), (98.9, 12, 12, 4), (99, 12, 12, 5), (99.9, 18, 12, 5), (100, 18, 12, 6)]
     bad = [r for r in rows if seals_for(r[1], r[0], 5, r[2]) != r[3]]
@@ -988,13 +924,6 @@ def case_tables():
     pic.fill(0, 0, 40, 20, 1)
     out = pic.send(3, 9, {1: b'1;2;3'})
     report('a picture\'s erase is its own cells: never what lies below it', out.count(b'X') == 1 and b'\x1b[9;3H\x1b[5X' in out, repr(out[:40]))
-    day = 86400
-    tests = [{'d': 1000000 + i * day, 'w': 20 + 2 * i} for i in range(20)]
-    when = fit_power(tests)
-    report('the line to 100 wpm: a rising curve reaches it, later than its last test', when is not None and when > tests[-1]['d'], str(when))
-    report('...a flat one, or too little data: no promise', fit_power([{'d': 1000000 + i * day, 'w': 40} for i in range(20)]) is None and fit_power(tests[:5]) is None, '')
-    back = [{'d': 2000000 - i * day, 'w': 20 + i} for i in range(20)]     # (a clock set back: dates out of order)
-    report('...dates out of order are no crash', fit_power(back) is None or fit_power(back) > 0, '')
     r = Run('abcdef ghijkl', flow=True)
     for t, c in ((0.0, 'a'), (1.0, 'b'), (2.0, 'c')):
         r.press(c, t)
@@ -1002,44 +931,33 @@ def case_tables():
         r.backspace(t)
     r.press('b', 11.0)
     report('corrections keep the clock going: 3 s between them is no pause', abs(r.active() - 11.0) < 1e-6, str(r.active()))
-    from kawatype.app import percent
-    report('96.97 % reads 96.9, under the bar it missed', percent(64 / 66 * 100) == '96.9' and percent(100) == '100.0', percent(64 / 66 * 100))
 
 
 def case_quiet():
-    """Ctrl+K: the next key's light off, remembered; the keyboard itself stays"""
+    """S234.4: no settings: Ctrl+K and Ctrl+B, the quiet light and the faint board of before, do nothing now"""
     fresh()
     p = start((100, 33), '--lesson', 'home.fj.drill')
     p.pump(0.2)
     n = len(p.out)
-    p.send(b'\x1b[107;5:1u')
-    p.pump(0.2)
-    report('Ctrl+K repaints the keyboard', len(p.out) > n, '')
+    p.send(b'\x1b[107;5:1u\x1b[98;5:1u')
+    p.pump(0.3)
+    report('Ctrl+K and Ctrl+B draw nothing', len(p.out) == n, f'{len(p.out) - n} bytes')
     st = finish(p)
     with open(os.path.join(state_dir(), 'progress.json')) as f:
-        report('...and is remembered', json.load(f)['quiet'] is True and st == 0, str(st))
-
+        report('...and keep nothing', json.load(f)['quiet'] is False and st == 0, str(st))
 
 def case_mouse():
-    """the pointer on the tabs and the rows (§5: hover is the cursor, a click is Enter)"""
+    """the pointer: a click on the Start key begins; a click anywhere else does nothing (hover is no cursor: nothing to move)"""
     fresh()
-    p = start((80, 39))
+    p = start((81, 39))
     n = len(p.out)
-    p.send(b'\x1b[<35;10;7M')        # (over the third row)
-    p.pump(0.1)
-    report('hover moves the cursor', len(p.out) > n, '')
-    p.send(b'\x1b[<0;10;5M\x1b[<0;10;5m')   # (a click on the first row: the first lesson)
+    p.send(b'\x1b[<35;10;7M\x1b[<0;10;5M\x1b[<0;10;5m\x1b[<0;40;19M\x1b[<0;40;19m')   # (a hover, then clicks on the air and on the day's line)
+    p.pump(0.3)
+    report('hover and clicks away from the key: nothing', len(p.out) == n and not os.path.exists(trace()), f'{len(p.out) - n} bytes')
+    p.send(b'\x1b[<0;38;21M\x1b[<0;38;21m')   # (the key's row, 21: the block's third row, on its keycap)
     d = wait_resume(p)
-    report('a click on a row goes', d['lesson'] == 'home.fj.meet', str(d['lesson']))
-    st = finish(p)
-    fresh()
-    p = start((80, 39))
-    n = len(p.out)
-    p.send(b'\x1b[<0;15;2M\x1b[<0;15;2m')   # (a click on the next tab's icon: the course tab takes columns 2–10, then a gap of 3)
-    p.pump(0.2)
-    report('a click on a tab changes it', b'practice' in bytes(p.out[n:]), '')
-    report('...no traceback', finish(p) == 0 and st == 0, '')
-
+    report('a click on the Start key begins', d['lesson'] == 'free.baseline' or d['lesson'] == 'home.fj.meet', str(d['lesson']))
+    report('...no traceback', finish(p) == 0, '')
 
 def case_long_file():
     """a long file: the last key as quick as the first (standing() counts on from where it stood)"""
@@ -1106,29 +1024,89 @@ def no_terminal():
     return app, art, canvas, course, term
 
 
-def case_verdict_of_a_check():
-    """a check passed: its stage is yours, in so many words; a band of the speed stage, that band"""
+def case_session_ends():
+    """S234.4: when the run ends a session, in-process: a file or a named lesson is the one step; a lesson not passed three times;
+    the day's test; twenty minutes and the test already done; else it goes on, with no stop between steps"""
     A, _, _, course, term = no_terminal()
-    said = {}
-    for lid, want in (('sent.check', 'first sentences: yours.'), ('speed.30.check', '30 wpm: yours.')):
-        fresh(baseline=999, lessons={'home.fj.meet': {'seals': 0, 'best': 0, 'tries': 1}})
-        a = A.App(NoTerminal(), {'seed': 3})
-        a.size = (80, 39, 8, 20)
-        ls = A.LessonScreen(a, course.BY_ID[lid])
-        a.screen = ls
-        ls.layout()
-        now = time.monotonic()
-        for i, c in enumerate(ls.run.text[:60]):
-            ls.key(term.Key('press', 'space' if c == ' ' else c.lower(), c, 0, now + i * 0.3))     # (40 wpm: past no landmark)
-            ls.key(term.Key('release', 'space' if c == ' ' else c.lower(), '', 0, now + i * 0.3 + 0.03))
-        ls.finish(now + 18)
-        said[lid] = a.screen.verdict(), want
-    report('a check passed says its stage is yours', all(a == b for a, b in said.values()), str(said))
+    fresh(baseline=40, lessons={'home.fj.meet': {'seals': 0, 'best': 0, 'tries': 1}})
+    a = A.App(NoTerminal(), {'seed': 3})
+    a.size = (80, 39, 8, 20)
+    ls = A.LessonScreen(a, course.BY_ID['home.fj.drill'])
+    a.screen = ls
+    report('a file or a named lesson: its one step', a.session.over(ls, True) == A.WELL, '')
+    a.session = A.Session(a)
+    report('a step passed: on to the next, no stop', a.session.over(ls, True) == '', '')
+    report('a lesson not passed: again, and again', a.session.over(ls, False) == '' and a.session.over(ls, False) == '', '')
+    report('...a third time: enough for today', a.session.over(ls, False) == A.ENOUGH, '')
+    a.session = A.Session(a)
+    day = a.store.day()
+    day['seconds'] += 20 * 60
+    report('twenty minutes done, the day\'s test not yet: it goes on to the test', a.session.over(ls, True) == '', '')
+    day['test'] = True
+    report('twenty minutes and the test: done', a.session.over(ls, True) == A.WELL, '')
+    day['test'] = False
+    ls.day_test = True
+    report('the day\'s test itself: done', a.session.over(ls, True) == A.WELL, '')
+    # (and what the plan names after twenty minutes: the test, once)
+    kind = A.plan(a)[0]
+    report('...the plan names the test after the twenty minutes', kind == 'test', kind)
 
+
+def case_start_screen():
+    """S234.4: Esc on the Start screen leaves; Enter begins; Esc in a session is the Start screen again, no question; the session's end:
+    one quiet line, then the Start screen with the same day"""
+    fresh()
+    p = start((81, 39))
+    s = re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', bytes(p.out).decode('utf8', 'replace'))
+    report('the Start screen: day 1 of T, the key, start', re.search(r'day 1 of \d+', s) and s.rstrip().endswith('start'), repr(s[-60:]))
+    p.send(b'\x1b[27;1:1u')
+    p.pump(0.5)
+    p.wait(1)
+    report('Esc on it leaves the app', p.status == 0, str(p.status))
+    fresh()
+    p = start((81, 39))
+    press(p, ENTER)
+    d = wait_resume(p)
+    type_at(p, d['run']['text'][:3], 60)
+    n = len(p.out)
+    p.send(b'\x1b[27;1:1u')
+    p.pump(0.4)
+    after = bytes(p.out[n:]).decode('utf8', 'replace')
+    report('Esc in a session: the Start screen, nothing asked', 'start' in re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', after) and p.status is None, str(p.status))
+    p.send(b'\x1b[27;1:1u')
+    p.pump(0.4)
+    p.wait(1)
+    report('...Esc again leaves', p.status == 0, str(p.status))
+    fresh()
+    path = text_file('the quiet river')
+    p = start((81, 39), path)
+    wait_resume(p)
+    type_at(p, 'the quiet river', 60)
+    p.pump(0.5)
+    n = len(p.out)
+    p.pump(0.4)
+    quiet = bytes(p.out).decode('utf8', 'replace')
+    report('the end: one quiet line, no number, no word of speed', 'well typed. see you tomorrow.' in quiet and 'wpm' not in quiet, '')
+    report('...held, nothing written meanwhile', len(p.out) == n, f'{len(p.out) - n} bytes')
+    p.pump(1.4)
+    report('...then the Start screen', re.search(r'day \S+ of', re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', bytes(p.out[n:]).decode('utf8', 'replace'))) is not None, '')
+    finish(p)
+    fresh()
+    p = start((81, 39), path)
+    wait_resume(p)
+    type_at(p, 'the quiet river', 60)
+    p.pump(0.6)
+    n = len(p.out)
+    p.send(key('x'))
+    p.send(key('x', False, 3))
+    p.pump(0.3)
+    report('...a key ends the hold: the Start screen at once', ' of ' in re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', bytes(p.out[n:]).decode('utf8', 'replace')), '')
+    finish(p)
 
 def case_geometry():
-    """every size and cell, with no terminal at all: each screen's column and pictures inside the window, nothing written past
-    its edges (a terminal would pile it up on the last row or column), the words over the keyboard, never under it"""
+    """every size and cell, with no terminal at all: each screen's pictures inside the window, nothing written past its edges
+    (a terminal would pile it up on the last row or column), the text over the finger line, never under it; the Start screen's
+    block and the end's line centred"""
     A, art, canvas, course, term = no_terminal()
     fresh(lessons={'home.fj.meet': {'seals': 0, 'best': 0, 'tries': 1}})
     cup = re.compile(r'\x1b\[(\d+);(\d+)H')
@@ -1163,20 +1141,18 @@ def case_geometry():
             for rows in tall if (cw, ch) == (8, 20) else tall[::2]:
                 a.size = (cols, rows, cw, ch)
                 checked += 1
-                pl = A.Stage(a)
-                if pl.scale:
-                    n = (art.KEY_W * pl.scale, (art.KEY_H + (art.LINE_H if pl.with_line else 0)) * pl.scale)
-                    if pl.pic_x < 0 or pl.pic_y < 0 or pl.pic_x * cw + n[0] > cols * cw or pl.pic_y * ch + n[1] > (rows - 1) * ch:
-                        bad.add(f'stage {cols}x{rows} cell {cw}x{ch}: the picture outside the window')
-                    if pl.words_y >= pl.pic_y:
-                        bad.add(f'stage {cols}x{rows} cell {cw}x{ch}: the words on the keyboard')
-                if pl.x < 0 or pl.x + pl.W > cols:
-                    bad.add(f'stage {cols}x{rows} cell {cw}x{ch}: the column {pl.x}+{pl.W} outside the window')
-                for tab in A.TABS:
-                    a.screen = A.Home(a, tab)
-                    a.screen.layout()
-                    a.screen.draw()
-                    look('home ' + tab, cols, rows, cw, ch)
+                a.screen = A.Start(a)
+                a.screen.layout()
+                a.screen.draw()
+                look('start', cols, rows, cw, ch)
+                if cols >= 15 and rows >= 3 and (a.screen.x != (cols - 15) // 2 or a.screen.y != (rows - 3) // 2):
+                    bad.add(f'start {cols}x{rows} cell {cw}x{ch}: the block not centred')
+                if cols >= 15 and rows >= 3 and abs((a.screen.x1 + A.width(a.screen.line) / 2) - (a.screen.x + 7.75)) > 0.25:
+                    bad.add(f'start {cols}x{rows} cell {cw}x{ch}: day N of T off the key\'s axis')
+                a.screen = A.Quiet(a, A.WELL)
+                a.screen.layout()
+                a.screen.draw()
+                look('the end', cols, rows, cw, ch)
                 ls = A.LessonScreen(a, course.BY_ID['speed.30.passage.1'])
                 a.screen = ls
                 ls.layout()
@@ -1192,23 +1168,22 @@ def case_geometry():
                 sends.clear()
                 ls.finish(now + 4.1)
                 a.screen.draw()
-                look('result', cols, rows, cw, ch)
+                look('the end after a lesson', cols, rows, cw, ch)
     canvas.Picture.send = real_send
     # its own window: an odd height (every popup's, centred to the pixel: test_term_float) and, at the terminal's 10 px cell,
-    # the keyboard in it at ×2 with equal margins (its 61 columns in 81: 10 and 10, B4 G3-30); whole cells of 8 at every multiple
+    # the keyboard's column in it at ×2 with equal margins (its 61 columns in 81: 10 and 10, B4 G3-30); whole cells of 8 at every multiple
     with open(os.path.join(HERE, '..', '..', 'configs/home/.local/share/applications/kawa-typing.desktop')) as f:
         m = re.search(r'--dialog typing (\d+)x(\d+)', f.read())
     cols, rows = int(m[1]), int(m[2])
     a.size = (cols, rows, 10, 20)
-    pl = A.Stage(a)
+    ls = A.LessonScreen(a, course.BY_ID['speed.30.passage.1'])
+    ls.layout()
     if not rows % 2:
         bad.add(f'the window {cols}x{rows}: not of an odd height')
-    if (pl.scale, pl.with_line) != (2, True) or pl.pic_x * 2 + pl.pic_w != cols or pl.pic_w != -(-art.KEY_W * 2 // 10):
-        bad.add(f'the window {cols}x{rows}: the keyboard at ×{pl.scale}, from column {pl.pic_x}, {pl.pic_w} wide')
+    if ls.scale != 2 or ls.x0 * 2 + ls.pic_w != cols or ls.pic_w != -(-art.KEY_W * 2 // 10):
+        bad.add(f'the window {cols}x{rows}: the column at ×{ls.scale}, from column {ls.x0}, {ls.pic_w} wide')
     if any(art.KEY_W * k % 8 for k in (1, 2, 3)):
-        bad.add('the keyboard not whole cells at every multiple')
-    if A.CALENDAR_WEEKS * A.CALENDAR_PITCH - 2 != art.KEY_W:
-        bad.add('the days calendar not from edge to edge of the keyboard')
+        bad.add('the column not whole cells at every multiple')
     seen, short = set(), []       # (one line for each screen in each window, the first thing wrong there)
     for b_ in sorted(bad):
         k = b_.split(':')[0]

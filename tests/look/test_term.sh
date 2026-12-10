@@ -66,7 +66,7 @@ args_eq footclient 1 -N -a kawa-chess -T chess -o pad=12x26x12x22 -- kawa-chess
 setup; err=$(kawa-term --app kawa-chess chess --pad 12 kawa-chess 2>&1); eq "$?" 2 "a pad of one number refused"; has "$err" "--pad takes"
 # (the numbers: a window of the whole screen is 1028 px inside its hairlines, the board and its frame 962, their
 # air 33 above and below; the picture's own margin above the frame is 7, its rows are 49 of 20)
-has "$(grep '"--pad"' "$REPO/configs/home/.local/lib/fedokawaii/kawa-chess/app.py")" '"--pad", "12x26x12x22"'
+has "$(grep '"--pad"' "$REPO/configs/home/.local/lib/fedokawaii/kawa-chess/app.py")" '"--pad", "20x26x20x22"'
 
 case_ "--help shows how it is used, and opens nothing"
 setup

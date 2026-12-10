@@ -1,22 +1,18 @@
 # the lessons (Super+U → learn): one of the system and one of programming a day
-# source: bin/kawa-learn (key_day, key_page)
-── lessons: the room ──────────────────────────────────────────────
-Enter                   open it
-w                       the week
-b                       the badges
-m                       the concept map
-v                       the words, each with its meaning
-f                       the first tour
+# source: bin/kawa-learn (key_start, key_aside, key_page)
+── lessons: the Start screen ──────────────────────────────────────
+Enter / a click on it   start: the run chooses what comes first
 Esc / q                 close
-── lessons: the day ───────────────────────────────────────────────
-↑ / ↓ / Tab             the other of the pair
-Enter                   open it
-← / →                   the days before (the next waits for its date)
-Esc / q                 close
+── lessons: the review (while cards are due) ──────────────────────
+a letter                type your answer
+Enter                   show the answer
+y / n                   right / wrong; the last card goes on to the lesson
+Esc                     back to the Start screen
 ── lesson: its page ───────────────────────────────────────────────
 ↑ / ↓ / the wheel       a line
 Space / PgUp / PgDn     a page
 Enter                   a page; at its end the check, passed it stamps
-s                       its answer
+s                       a hint, the next, the answer
+v                       the words, each with its meaning
 ← / →                   the other of the pair
-Esc / q                 back to the day
+Esc / q                 back to the Start screen

@@ -33,19 +33,32 @@ A key's first lesson has no score. Failing costs nothing: the same lesson again,
 
 ## How it flows
 
-**Today** is 20 minutes: `Enter` on the first row goes on where you stopped. A warm-up on your weakest keys, then
-lessons, then, when the minutes are up, a one-minute test: the line you watch rise. Then it says so, and you may go
-on. Hour for hour, short and daily beats long and rare (Baddeley & Longman 1978).
+**The Start screen** (S234.4) is the whole app's front: `day N of T` and the Start key, nothing else. Enter begins; the
+run decides all of it, from the hidden record (below): what to practise, how long, when it ends. No menu, no level, no
+setting. Esc leaves.
+
+**N** is the number of calendar days you have practised (a session begun and a key typed), today counted: the first open
+is day 1; never past T. **T** is the course's planned length in days: every lesson at the pace halfway between its minimum
+and its goal (a meet at 5 wpm, a check at its minute), added up, over the 17 minutes of a 20-minute day that the lessons
+get (the warm-up and the test take the rest): 24.
+
+**Today** is 20 minutes: Start goes on where you stopped. A warm-up on your weakest keys, then lessons, then, when the
+minutes are up, a one-minute test. Then the session ends with one quiet line and the Start screen. A lesson not passed
+three times in a session ends it too (it waits for tomorrow). Hour for hour, short and daily beats long and rare
+(Baddeley & Longman 1978).
+
+**Nothing is measured on screen.** Speed, accuracy, seals, consistency, rollover, history and the line to 100 are kept
+(`~/.local/state/fedokawaii/typing`) and choose the next session; none is shown, during a lesson or after it.
 
 **The crossover**: the first thing the app asks for is one minute of plain words typed the way you type now.
-That number stays on the progress page, until touch typing passes it. Before that day the old way feels
+That number is kept, hidden, until touch typing passes it. Before that day the old way feels
 faster, and most people go back to it there (Yechiam 2003). Past that day it stops mattering.
 
 **Block or flow.** Stages 1–3 and every key's lessons block: a wrong key does not move on. From the first
 sentences on, and in every timed minute, the text flows: a wrong letter stands in red, Backspace corrects, the error
 still counts.
 
-**Kept.** A lesson left by Esc, a kill or a reboot goes on from where it stood; a practice run or a test does not (one
+**Kept.** A lesson left by Esc, a kill or a reboot goes on from where it stood; a warm-up, a test or a file does not (one
 stopped and picked up again would be measured over a lie).
 
 **Eyes up.** In sentences and passages an eye opens under the text every 40–60 s: press Tab within 2 s, or the text
@@ -94,8 +107,8 @@ in the words that hold them: the chunks of a fast typist) · **pacer** (a passag
 at the goal; beat it to the end) · **check** (one minute, plain words, the band's goal at 97 %). After the bands
 of 40, 50, 60, 70 and 80: six lessons of real code (bash · git · python · rust · c), goal 0.8 × the band.
 
-Rollover is shown from here on, with its number from the fast typists of Dhakal 2018 (about half of the
-presses). It is not taught: it comes.
+Rollover is measured from here on, with its number from the fast typists of Dhakal 2018 (about half of the
+presses), and kept. It is not taught: it comes.
 
 ## Milestones
 
@@ -108,12 +121,11 @@ presses). It is not taught: it comes.
 | 100 | his goal |
 | 120 | the fastest of that study |
 
-No date is promised. After two weeks of practice the progress page fits a line to your own tests and shows
-when it reaches 100; it moves with you.
+No date is promised, and none is shown. The marks are kept with the record and are never put on screen.
 
 ## Outside the course
 
 - **Practice**: adaptive. Each key's time and errors are kept (smoothed, α = 0.1, keybr's way). The text leans
-  on the weakest keys and the slowest pairs. Always there, endless.
-- **Test**: 15, 30 or 60 seconds, plain words, flowing, Monkeytype's measure.
-- **Your own text**: `kawa-typing FILE` types a file: code, notes, anything.
+  on the weakest keys and the slowest pairs. It is what Start gives once the course is done, and the warm-up of each day.
+- **Test**: one minute, plain words, flowing, Monkeytype's measure: the day's test, once the day's minutes are done.
+- **Your own text**: `kawa-typing FILE` types a file: code, notes, anything. When it is typed, the quiet line, then Start.

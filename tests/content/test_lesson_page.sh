@@ -63,21 +63,21 @@ run() { LEARN_PTY_CELL=${CELL:-10x20} python3 -B "$C/learn_pty.py" "$@"; }
 state() { rm -rf "$XDG_STATE_HOME"; }
 # (the page is put where the picture is wholly in sight: from the top, j until a sixel comes)
 seen=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!dump')
-case_ "the picture is drawn as a sixel, its first step alone; the footer says the key and how far"
-has "$seen" "sixel "; has "$seen" $'\U000ff001\U000ff073\U000ff070\U000ff061\U000ff063\U000ff065\U000ff002\U000ff001\U000ff062\U000ff06b\U000ff073\U000ff070\U000ff002 step  1 of 3'; lacks "$seen" "<svg"; lacks "$seen" "data-step"
+case_ "the picture is drawn as a sixel, its first step alone; the footer says the key (S234.4: no count of steps on it, the pips under the picture are the level)"
+has "$seen" "sixel "; has "$seen" $'\U000ff001\U000ff073\U000ff070\U000ff061\U000ff063\U000ff065\U000ff002\U000ff001\U000ff062\U000ff06b\U000ff073\U000ff070\U000ff002 step'; lacks "$seen" "of 3"; lacks "$seen" "<svg"; lacks "$seen" "data-step"
 case_ "nothing moves by itself: a second later no new sixel"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!wait' 1 '!dump' '!sixels')
 eq "$(grep -c '^sixel' <<<"${s##*--- cursor}")" 0 "a sixel by itself"
 case_ "Space: the next step, the page still; a third, then Space moves the page; Backspace a step back"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!dump' ' ' '!wait' 0.4 '!sixels' '!dump')
-has "$s" "step  2 of 3"
+eq "$(grep '^sixel' <<<"$s" | tail -n 2 | uniq | wc -l)" 1 "the step's own sixel drawn once more, in its place: $(grep '^sixel' <<<"$s" | tail -n 2)"
 # (the line under the picture is a level, a cell of pips a step: lit or not, a pip is a pip — the page itself the same)
 pip() { sed $'s/\U000ff00f/o/g; s/\U000ff010/o/g'; }
 a=$(awk '/^--- screen/{n++} n==1' <<<"$s" | sed -n 4,20p | pip); b=$(awk '/^--- screen/{n++} n==2' <<<"$s" | sed -n 4,20p | pip); eq "$b" "$a" "the page moved with the step"
 case_ "the line under a picture: a level, a cell of pips a step, those seen lit (§4 Meter), no rule pieces"
 has "$s" $'\U000ff00f\U000ff00f\U000ff010'; lacks "$s" "────"
 s=$(state; run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 ' ' ' ' '!wait' 0.4 '!dump' '\x7f' '!wait' 0.4 '!dump')
-has "$(awk '/^--- screen/{n++} n==1' <<<"$s")" "step  3 of 3"; has "$(awk '/^--- screen/{n++} n==2' <<<"$s")" "step  2 of 3"
+eq "$(awk '/^--- screen/{n++} n==1' <<<"$s" | pip | grep -c 'ooo')" 1 "three pips under the picture"
 case_ "no cell size: the picture's own words in its place, the steps' key not offered"
 s=$(state; CELL=0x0 run 100x40 --arg "$L" '!wait' 0.6 '!walk' j 70 '!wait' 0.6 '!sixels' '!dump')
 lacks "$(grep '^sixel' <<<"$s")" "sixel"; has "$(tr -s ' \n' ' ' <<<"$s")" "grep ends with a code"; lacks "$s" "bksp"

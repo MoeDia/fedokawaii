@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# tests/content/test_learn.sh — the lessons (Super+U → learning → lessons): the old Guide
-# PDF gone; kawa-learn in a terminal of its own (learn_pty.py reads back what it draws), on three days of
-# fixtures/lessons: the pair, its checks, every key and window size, the record kept across a kill and a
-# bad file, the reader never falling over.
+# tests/content/test_learn.sh — the lessons (Super+U → learn, S234.4): the old Guide PDF gone; kawa-learn in a
+# terminal of its own (learn_pty.py reads back what it draws), on three days of fixtures/lessons: the Start screen
+# (`day N of T` and its key, nothing else), the lesson it begins, its checks, the quiet line at the end, every key and
+# window size, the record kept across a kill and a bad file, the reader never falling over. (S234.4 removed the
+# room, the day's list, the handbook and its tour, the progress, badges, week and map pages: their cases went with them.)
 . "$(dirname "$0")/lib.sh"
 sandbox
 export KAWA_LEARN=$REPO/docs/lessons PATH=$REPO/bin:$PATH
 FIX=$C/fixtures/lessons
 ST=$XDG_STATE_HOME/fedokawaii
 stub bat 'cat'
-pty() { rm -f "$ST/learn.screen"; python3 -B -I "$C/learn_pty.py" "$@"; }
+pty() { python3 -B -I "$C/learn_pty.py" "$@"; }
 screens() { sed -n '/^--- screen/,$p'; }
 
 # ── the old Guide ─────────────────────────────────────────────────────────────────────────
@@ -31,16 +32,29 @@ out=$(python3 -B -I "$C/learn_walk.py" "$REPO" "$FIX" 120 88 60 40 20 9 2>&1) &&
 case_ "S90.2: every real lesson (docs/lessons) laid out at 120, 60 and 20: no [[key]] markup left raw on screen, its keys keycaps"
 out=$(python3 -B -I "$C/learn_walk.py" "$REPO" "$REPO/docs/lessons" 120 60 20 2>&1) && _ok || _no "$(tail -n 6 <<<"$out")"
 
-case_ "the day: today's pair, a mark on the first to do, what comes next told, how far; no ellipsis"
-clean; s=$(pty 118x40 l '!dump' | screens)
-has "$s" "day 1"; has "$s" "1 of 3"; has "$s" "the panel"; has "$s" "a program that says hello"; has "$s" "10 min"
-has "$s" "next"; has "$s" "the keys"; has "$s" "a name for a value"; has "$s" "day 2"
-has "$s" "takes"; has "$s" "you answer"; has "$s" "0 of 3"; lacks "$s" "…"; lacks "$s" "Traceback"
-case_ "§7, by the columns: a row's name from 9, the time at the block's end, the pane beside it"
-l=$(grep -F 'a program that says hello' <<<"$s" | head -n 1); [[ $l =~ ^(.*)a\ program ]] && eq "${#BASH_REMATCH[1]}" 11 "two of margin, its name at 9: [$l]" || _no "[$l]"
-[[ $l =~ 15\ min ]] && _ok || _no "no time on the row: [$l]"
-case_ "too narrow for a pane: the pair alone, the same rows; and every size down to a single cell draws, and closes"
-s=$(pty 60x20 l '!dump' | screens); has "$s" "the panel"; has "$s" "days"; lacks "$s" "takes"
+case_ "the Start screen (S234.4): 'day N of T' and the Start key with its word, a blank row between, nothing else: no heading, list, hint, count or footer"
+clean; s=$(pty 118x40 '!dump' | screens)
+rows=$(sed '1d' <<<"$s" | sed '/^--- cursor/,$d')
+eq "$(grep -c '[^ ]' <<<"$rows")" 2 "more than two lines on the Start screen: $s"
+has "$s" "day 1 of 3"; has "$s" "start"; has "$s" $'\U000ff001\U000ff065\U000ff06e\U000ff074\U000ff065\U000ff072\U000ff002   start'
+for w in "the panel" "learning" "lessons" "review" "handbook" "progress" "esc" "Traceback" "…"; do lacks "$s" "$w"; done
+case_ "centred on the cell grid: the first line on row 19 of 40, the key two rows under it, centred; the line on the key's axis, the nearest cell (as typing and chess)"
+a=$(grep -n 'day 1 of 3' <<<"$rows" | cut -d: -f1); b=$(grep -n 'start' <<<"$rows" | cut -d: -f1)
+eq "$a" 19 "the first line's row"; eq "$b" 21 "the key's row"
+l=$(sed -n "${a}p" <<<"$rows"); [[ $l =~ ^(\ *)day ]] && eq "${#BASH_REMATCH[1]}" 54 "day N of T: 54 columns in (the key's 51 + 3: its 10 cells' middle nearest the key's ink)" || _no "[$l]"
+l=$(sed -n "${b}p" <<<"$rows"); [[ $l =~ ^(\ *). ]] && eq "${#BASH_REMATCH[1]}" 51 "the key: 51 columns in (15 of it)" || _no "[$l]"
+case_ "N is the days practised, today counted once; T the course's days, N never past it (S234.4)"
+clean; s=$(pty 118x40 '!dump' | screens); has "$s" "day 1 of 3" "the very first open: today is day 1"
+rec 2026-01-01 the-panel; s=$(pty 118x40 '!dump' | screens); has "$s" "day 2 of 3" "one earlier day, today the second"
+rec 2026-01-01 first-print; s=$(pty 118x40 '!dump' | screens); has "$s" "day 2 of 3" "two lessons of one day are one day"
+rec "$today" the-keys; s=$(pty 118x40 '!dump' | screens); has "$s" "day 2 of 3" "practised today too: still the second, today is counted once"
+rec 2026-01-02 names; s=$(pty 118x40 '!dump' | screens); has "$s" "day 3 of 3" "a third date, the third day"
+clean; printf '2026-01-05\tthe-panel#1\tright\n' >"$ST/reviews"; s=$(pty 118x40 '!dump' | screens); has "$s" "day 2 of 3" "a card answered is a day practised"
+for d in 06 07 08; do printf '2026-01-%s\tthe-panel#1\tright\n' $d >>"$ST/reviews"; done; s=$(pty 118x40 '!dump' | screens); has "$s" "day 3 of 3" "capped at T"
+case_ "Esc and q on the Start screen leave the app; any other key but Enter does nothing"
+clean; o=$(pty 118x40 '\x1b' 2>&1); eq "$?" 0 "$o"; o=$(pty 118x40 q 2>&1); eq "$?" 0 "$o"
+s=$(pty 118x40 j k x ' ' '\t' '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "the panel"
+case_ "every size down to a single cell draws, and closes"
 for z in 1x1 2x2 5x3 10x4 20x5 30x6 46x8 99x10 100x12 240x70; do
   o=$(pty "$z" j '\t' '\r' j s '\r' '\x1b' 2>&1); rc=$?
   eq "$rc" 0 "$z: exit $rc: ${o: -300}"
@@ -48,7 +62,7 @@ done
 
 case_ "a lesson: its idea, a table, the exercise, the check; the answer only on s; the end says what Enter does"
 clean; s=$(pty 118x40 '\r' '!wait' '0.5' '!dump' | screens)
-has "$s" "the panel"; has "$s" "one key"; has "$s" "exercise"; has "$s" "Which key opens the panel?"; has "$s" "day 1"
+has "$s" "the panel"; has "$s" "one key"; has "$s" "exercise"; has "$s" "Which key opens the panel?"; lacks "$s" "day 1" "no day on a lesson's heading"
 has "$s" "answer it"; lacks "$s" "closes it Super"
 out=$(pty 118x40 '\r' '!wait' '0.5' s '!dump' | screens); has "$out" "answer"; has "$out" "Super+U"
 case_ "an ask: a wrong answer is not stamped, and said; the right one, in any case or spacing, is"
@@ -66,36 +80,42 @@ s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has
 echo 'import sys; sys.exit(4)' >"$DOJO/hello/hello.py"
 s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "status 4"
 echo 'print("hello")' >"$DOJO/hello/hello.py"
-s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "the day"; lacks "$s" "not yet"
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' '!wait' '0.5' '!dump' | screens); has "$s" "done"; lacks "$s" "not yet"
 has "$(cat "$ST/days")" first-print; eq "$(cut -f1 "$ST/days" | sort -u)" "$today"
-s=$(pty 118x40 l '!dump' | screens); has "$s" "day 1"; has "$s" "the keys"
-case_ "the pair walked: its first done, Enter opens the other; the second done, Enter is the day"
+s=$(pty 118x40 '\r' '!wait' '0.4' '!dump' | screens); has "$s" "today's lesson is done"; lacks "$s" "the keys" "both of the day stamped: Start has nothing to begin, one quiet line"
+case_ "the pair walked: its first done, Enter opens the other; the second done, Enter ends the day with one quiet line (no number), then the Start screen"
 clean; rec "$today" first-print
-s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '!dump' | screens); has "$s" "the day"
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '\r' '!wait' '0.2' '!dump' | screens); has "$s" "today's lesson is done"
+eq "$(sed '1d' <<<"$s" | sed '/^--- cursor/,$d' | grep -c '[^ ]')" 1 "the quiet line alone on the screen"
+clean; rec "$today" first-print
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '\r' '!wait' '0.2' '\r' '!wait' '0.3' '!dump' | screens); has "$s" "day 1 of 3"; has "$s" "start"; lacks "$s" "today's lesson is done" "a key ends the line at once"
+clean; rec "$today" first-print
+s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '\r' '!wait' 2 '!dump' | screens); has "$s" "start"; lacks "$s" "today's lesson is done" "the line goes by itself in a second and a half"
 clean; s=$(pty 118x40 '\r' '!wait' '0.5' 'G' '\r' 'S' 'u' 'p' 'e' 'r' '+' 'U' '\r' '!wait' '0.2' '!dump' | screens); has "$s" "next: a program that says hello"
-case_ "one day a date: a day done on an earlier date gives the next; done today, it stays and the next waits"
+case_ "Esc in a lesson asks nothing: the Start screen, the lesson's place kept"
+clean; s=$(pty 118x20 '\r' '!wait' '0.5' G '\x1b' '!wait' '0.2' '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "Which key opens"
+case_ "one day a date: a day done on an earlier date gives the next; done today, it stays and the next waits (Start opens what the run chooses)"
 clean; rec 2026-01-01 the-panel; rec 2026-01-01 first-print
-s=$(pty 118x40 l '!dump' | screens); has "$s" "the keys"; has "$s" "2 of 3"
-s=$(pty 118x40 l h '!dump' | screens); has "$s" "the panel"; has "$s" "1 of 3" "← a day before"
-s=$(pty 118x40 l l '!dump' | screens); has "$s" "2 of 3" "→ past today: stays"; lacks "$s" "3 of 3"
+s=$(pty 118x40 '\r' '!wait' '0.5' '!dump' | screens); has "$s" "the keys" "day 2's first lesson"; lacks "$s" "Which key opens the panel"
 clean; rec "$today" the-panel; rec "$today" first-print
-s=$(pty 118x40 l '!dump' | screens); has "$s" "1 of 3"; has "$s" "the keys"; has "$s" "stamped"
-s=$(pty 118x40 l l '!dump' | screens); lacks "$s" "2 of 3" "the next waits for its date"
+s=$(pty 118x40 '\r' '!wait' '0.3' '!dump' | screens); has "$s" "today's lesson is done" "done today: nothing more, the next waits for its date"; lacks "$s" "a name for a value"
 case_ "the place Super+U's row reads, and the words of --place"
 clean; rec 2026-01-01 the-panel; rec 2026-01-01 first-print; kawa-learn --place >"$TMP/words"
 has "$(cat "$TMP/words")" "day 2 of 3 · next: the keys"
 eq "$(cat "$ST/learn.place")" $'2\t3\tthe keys\t10\t50'
-case_ "every day done: nothing next, every key still works"
+case_ "every day done: Start has nothing to begin, its quiet line, every key still works"
 clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done
-s=$(pty 118x40 l '!dump' j '\r' '\x1b' '!dump' | screens); has "$s" "3 of 3"; has "$s" "3 of 3"; lacks "$s" "next"
+printf '%s\tthe-panel#1\tright\n' "$today" >"$ST/reviews"
+s=$(pty 118x40 '!dump' '\r' '!dump' '\x1b' '!dump' | screens); has "$s" "day 2 of 3"; has "$s" "today's lesson is done"; lacks "$s" "next"
 eq "$(kawa-learn --place)" "day 3 of 3"
-case_ "part 2 alone (syllabus day 59 on): the day one lesson, every key on it and in it, --text and --place"
+case_ "part 2 alone (syllabus day 59 on): the day one lesson, Start opens it, --text and --place"
 cp -r "$FIX" "$TMP/l3"; sed 's/^id: names/id: solo/; s/^title: .*/title: a day of its own/; s/^minutes: .*/minutes: 25/' "$FIX/names.md" >"$TMP/l3/solo.md"
 printf '4\t-\tsolo\n' >>"$TMP/l3/days.tsv"
 clean; for i in the-panel first-print the-keys names keeping-it-well-and-why-a-long-name-wraps loops; do rec 2026-01-01 "$i"; done
-s=$(KAWA_LEARN=$TMP/l3 pty 118x40 l '!dump' j k G g '\t' '!dump' | screens); has "$s" "4 of 4"; has "$s" "a day of its own"; has "$s" "25 min"
-lacks "$s" "a name for a value"; lacks "$s" "Traceback"; lacks "$s" "…"
-s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait' '0.5' l h n p '!dump' '\x1b' '!dump' | screens); has "$s" "a day of its own"; lacks "$s" "Traceback"
+printf '%s\tthe-panel#1\tright\n' "$today" >"$ST/reviews"
+s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '!dump' | screens); has "$s" "day 2 of 4"
+s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait' '0.5' '!dump' | screens); has "$s" "a day of its own"; lacks "$s" "a name for a value"; lacks "$s" "Traceback"; lacks "$s" "…"
+s=$(KAWA_LEARN=$TMP/l3 pty 118x40 '\r' '!wait' '0.5' l h n p '!dump' '\x1b' '!dump' | screens); has "$s" "day 2 of 4"; lacks "$s" "Traceback"
 out=$(KAWA_LEARN=$TMP/l3 kawa-learn --text 2>&1); has "$out" "a day of its own — day 4 of 4"
 eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4 · next: a day of its own"
 rec 2026-01-02 solo; eq "$(KAWA_LEARN=$TMP/l3 kawa-learn --place)" "day 4 of 4" "its one lesson finishes the day"
@@ -115,15 +135,18 @@ eq "$rc" 0 "no keyboard: $rc"
 case_ "a lesson by name; none by a wrong name; a record that cannot be read: its bad lines passed over"
 clean; s=$(pty 118x40 --arg names '!wait' '0.5' '!dump' | screens); has "$s" "a name for a value"
 rc 2 kawa-learn nonsense </dev/null
-clean; printf 'rubbish\n2026-01-01\tthe-panel\nx\ty\tz\n' >"$ST/days"; s=$(pty 118x40 l '!dump' | screens); has "$s" "day 1"
+clean; printf 'rubbish\n2026-01-01\tthe-panel\nx\ty\tz\n' >"$ST/days"; s=$(pty 118x40 '!dump' | screens); has "$s" "day 2 of 3"
 has "$(cat "$ST/days")" "rubbish" "the file is only added to"
 case_ "where you stopped: closed mid-lesson it opens there; opened from the other, it starts at its top"
 clean; pty 118x20 '\r' '!wait' '0.5' G q q >/dev/null; [[ $(cut -f1 "$ST/learn.at") == the-panel ]] && _ok || _no "not kept: $(cat "$ST/learn.at" 2>/dev/null)"
 n=$(cut -f2 "$ST/learn.at"); ((n > 0)) && _ok || _no "the block: $n"
 case_ "a window resized under a lesson: nothing over the edge"
 clean; pty 118x40 '\r' '!wait' '0.5' =40x12 '!wait' '0.1' =9x5 '!wait' '0.1' =118x40 >/dev/null; eq "$?" 0
-case_ "the mouse on the day: a row clicked opens it; in a lesson nothing is taken from the terminal"
-clean; s=$(pty 118x40 l '\x1b[<0;20;5M' '!wait' '0.5' '!dump' | screens); has "$s" "A program is a file"
+case_ "the mouse on the Start screen: a click on the key (row 21, columns 52 to 66) begins; anywhere else, the wheel or motion alone, nothing; in a lesson nothing is taken from the terminal"
+clean; s=$(pty 118x40 '\x1b[<0;56;21M' '!wait' '0.5' '!dump' | screens); has "$s" "Which key opens the panel?"
+s=$(pty 118x40 '\x1b[<0;56;21m' '\x1b[<0;56;5M' '\x1b[<0;40;21M' '\x1b[<0;67;21M' '\x1b[<64;56;21M' '\x1b[<35;56;21M' '!wait' '0.4' '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "Which key"
+case_ "Start begun again after a lesson was left: the lesson opens where it was"
+clean; s=$(pty 118x20 '\r' '!wait' '0.5' G '\x1b' '\r' '!wait' '0.4' '!dump' | screens); has "$s" "Which key opens the panel?" "back near its end, not at its top"; lacks "$s" "one key"
 case_ "the theme switches under it: foot's word that it did, nothing falls"
 clean; pty 118x40 '\x1b[?997;2n' '\r' '!wait' '0.5' '\x1b[?997;1n' >/dev/null; eq "$?" 0
 case_ "a folder for the state that cannot be written: the page goes on, the stamp lasts the window"
@@ -138,7 +161,7 @@ out=$(kawa-learn --text nonsense 2>&1); eq "$?" 1; has "$out" "no lesson nonsens
 out=$(TERM=linux kawa-learn --text the-panel --cols 40); lacks "$out" "—"; lacks "$out" "│"
 
 case_ "no page in a browser (S63: learning is the terminal's alone): --page is misuse"
-clean; out=$(kawa-learn --page the-panel 2>&1); eq "$?" 2; has "$out" "usage: kawa-learn [ID | --part NAME | --text [ID] | --place]"
+clean; out=$(kawa-learn --page the-panel 2>&1); eq "$?" 2; has "$out" "usage: kawa-learn [ID | --part start | --text [ID] | --place]"
 lacks "$(cat "$REPO/bin/kawa-learn")" "helium" "Helium is not called"
 
 case_ "the lessons missing: said, with what puts them back; none yet: said; no terminal: said"
@@ -215,7 +238,7 @@ assert r[3][0] == "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in "super")
 assert ("[[ -n $x ]]", l.mix("", l.BAND)) in r and not any("[[" in t for t, _ in r if "$" not in t), r
 ' "$REPO/bin/kawa-learn" && _ok || _no "the chord's caps"
 
-case_ "one form each (S233): a letter in a chord as it is typed (Super+Q is q, a capital with Shift alone); the cursor's row the one pointer U+FF011; a level ten cells of pips (U+FF00F lit in the words' ink, U+FF010 faint), no segments"
+case_ "one form each (S233): a letter in a chord as it is typed (Super+Q is q, a capital with Shift alone); the keys one keycap each; a level ten cells of pips (U+FF00F lit in the words' ink, U+FF010 faint), no segments"
 python3 -B -c '
 import importlib.machinery, importlib.util, sys
 ld = importlib.machinery.SourceFileLoader("kl", sys.argv[1]); sp = importlib.util.spec_from_loader("kl", ld); l = importlib.util.module_from_spec(sp); ld.exec_module(l)
@@ -223,82 +246,30 @@ t = lambda k: "\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in k) + "\U000f
 assert l.tiles("Super+Q") == t("super") + t("q"), l.tiles("Super+Q")
 assert l.tiles("Super+Shift+Q") == t("super") + t("shift") + t("Q"), l.tiles("Super+Shift+Q")
 assert l.tiles("G") == t("G") and l.tiles("Return") == t("enter")
-r = l.lit(l.POINTER, [("  ", ""), ("x", l.MUTED)], {1})
-assert r[0] == ("\U000ff011", l.mix(l.SELECT, l.ACCENT)), r
+assert l.tile("enter") == (t("enter"), l.MUTED), l.tile("enter")
+assert not hasattr(l, "lit") and not hasattr(l, "POINTER"), "the pointer of a row is the panels own, not one of a text screen any more"
 assert l.pips(3, 10) == [("\U000ff00f" * 3, ""), ("\U000ff010" * 7, l.FAINT)]
 src = open(sys.argv[1]).read()
 assert "READ_OFF" not in src and "BAND_EDGE" not in src and "(\"\u2500\" *" not in src.split("def item(")[1] and "▄" not in src
 ' "$REPO/bin/kawa-learn" && _ok || _no "one form each"
 
-case_ "the room (S63.A.1): every part in one list, a letter goes there, Esc comes back, Super+Q resumes, too small says so"
-clean; s=$(pty 118x40 '!dump' | screens)
-for w in learning start lessons review progress handbook "first tour" "0 of 3 days" "the panel"; do has "$s" "$w"; done
-for w in "the week" badges "concept map"; do lacks "$s" "$w" "S154.5: few choices on the screen: $w is its letter's (Super+/), no row"; done; lacks "$s" "close" "no footer of the keys every list has (§7 Footer)"
-s=$(pty 118x40 m '!dump' '\x1b' '!dump' | screens); has "$s" "concept map"
-s=$(pty 118x40 w '!dump' | screens); has "$s" "Cepeda"
-s=$(pty 118x40 l '\x1b' '!dump' | screens); has "$s" "start"
-# (Super+Q is a hang-up: the next start is the part he was in, a lesson at its place)
-clean; python3 -B -I "$C/learn_pty.py" 118x40 '\r' '!wait' 0.5 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" page
-s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' '!hup' | screens); has "$s" "the panel"; has "$s" "Super+U"; lacks "$s" "handbook"
-python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" day
-s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "handbook"
-python3 -B -I "$C/learn_pty.py" 118x40 '\x1b' '!wait' 0.2 '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" home
-s=$(pty 39x10 '!dump' | screens); has "$s" "make the window bigger"; has "$s" "39 × 10 now, 40 × 10 at least"; lacks "$s" "lessons"
-s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"
-s=$(pty 20x10 '!dump' | screens); has "$s" "make the window"; lacks "$s" "…"
-# (s61e2: progress and badges, the room at a part, a short window scrolls the list under the cursor)
-clean; rec 2026-01-01 the-panel
-s=$(pty 118x40 p '!dump' | screens); has "$s" "1 of 6 lessons"; has "$s" "1 of 3"; has "$s" "white belt"; has "$s" "to the yellow belt"
-s=$(pty 118x40 b '!dump' | screens); has "$s" "the first seal"; has "$s" "1 of 10"; lacks "$s" "Traceback"
-s=$(pty 118x40 '!dump' | screens); has "$s" "progress"; has "$s" "17 %"
-# (F16, v9 rule 1: never bold — the home with today's card, a lesson's page, progress, badges)
-for k in '!dump' "s" "p" "b"; do eq "$(pty 118x40 "$k" '!dump' | grep '^--- bold')" "--- bold 0" "bold after '$k'"; done
-s=$(pty 118x40 --arg --part --arg badges '!dump' | screens); has "$s" "the first seal"
-s=$(pty 40x10 G '!dump' | screens); has "$s" "first tour"
-rc 2 kawa-learn --part nonsense </dev/null
-# (B4 G3-07, §7 Cursor: the name and picture text_on_select (25), every other ink its own: a mark and a value as at rest; no bare key letter before it, S2.8)
+case_ "too small says so; a window of 40 x 10 and over draws the Start screen"
 clean
-tile() { python3 -I -c 'import sys; print("\U000ff001" + "".join(chr(0xff000 + ord(c)) for c in sys.argv[1]) + "\U000ff002", end="")' "$1"; }   # (a key as §7 draws it)
-cur() { pty 118x40 "$@" '!wait' 0.3 '!dump' | sed -n '/^--- cursor/{n;p}'; }
-e=$'\U000ff011':16                           # (the one pointer, §7: U+FF011 in the accent, the cursor's column)
-eq "$(cur)" "$e 󾀻  start:25" "the room's cursor row (its value is the card's title, said once: B4 G3-28)"
-eq "$(cur l)" "$e 󾃻:20 󾀯  the panel:25 10 min:21" "a lesson's cursor row (the next one: its seal in accent_text)"
-eq "$(cur h j j)" "$e 1:22 What this is:25" "the handbook's cursor row (a chapter: its number faint)"
-# (s61e4: the first tour, a page per key from the handbook's §6.3, Enter on into ch. 7; the handbook's chapters, a reader on the lesson's layout)
-clean; s=$(pty 118x40 f '!dump' | screens); has "$s" "first tour"; has "$s" "1 of 7"; has "$s" "$(tile super) is the Windows key" "the handbook's keys in bold drawn as keys (§7 Keys)"; has "$s" "$(tile enter) next"
-s=$(pty 118x40 f '\r' '\r' '\r' '\r' '!dump' | screens); has "$s" "5 of 7"; has "$s" "the arrow at the right end of the bar"; has "$s" "close it with"
-s=$(pty 118x40 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' '\r' '!wait' 0.5 '!dump' | screens); has "$s" "7 of 7"; has "$s" "next: Windows, workspaces and keys"; has "$s" "ch. 7"; has "$s" "Tiling, in pictures"
-grep -qx toured "$ST/learn.guide" && _ok || _no "the tour's end not kept"
-s=$(pty 118x40 '!dump' | screens); has "$s" "Windows, workspaces and keys"; lacks "$s" "first tour" "its row goes once it was seen"
-s=$(pty 118x40 h '!dump' | screens); has "$s" "handbook"; has "$s" "Part I — Before you start"; has "$s" "What this is"
-s=$(pty 118x40 h g '\r' '!wait' 0.5 G '!dump' '\x1b' '!dump' | screens); has "$s" "How to read this book"; has "$s" "next: Part I — Before you start"; has "$s" "1 of 58 read"
-clean; python3 -B -I "$C/learn_pty.py" 118x40 h g j j '\r' '!wait' 0.5 ' ' ' ' '!hup' >/dev/null; eq "$(cat "$ST/learn.screen")" reader
-s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' | screens); has "$s" "ch. 1"; lacks "$s" "Part I — Before"
-s=$(pty 40x10 f '\r' '\r' '\r' '\r' '\r' '\r' '!dump' h '!dump' | screens); has "$s" "7 of 7"; lacks "$s" "…"; lacks "$s" "Traceback"
-s=$(KAWA_GUIDE=$TMP/none pty 118x40 h '!dump' '\x1b' f '!dump' | screens); has "$s" "cannot be read"; lacks "$s" "Traceback"
-# (s61e5: the handbook's pictures, docs/figures/NAME.png, a sixel where the window says its cells' pixels:
-# whole pixels (1248 px at 1/2, 624 → 63 of 88 columns, centred), drawn while wholly in sight; else the caption alone)
-case_ "the handbook's pictures: a sixel centred over its rows, gone when it leaves the view, back with it; no size, the caption"
-mkdir -p "$TMP/figs"; cp "$REPO/docs/projects/tui/docs/screenshot.png" "$TMP/figs/desktop-dark.png"
-clean; s=$(KAWA_FIGURES=$TMP/figs LEARN_PTY_CELL=10x20 pty 118x40 h g '\r' '!wait' 0.6 '!sixels' '!dump' j '!wait' 0.3 '!sixels' '!dump' k '!wait' 0.3 '!sixels')
-eq "$(grep -c '^sixel' <<<"$s")" 2 "drawn, wiped, drawn again: $(grep '^sixel' <<<"$s")"; has "$s" "sixel 4 28"
-has "$s" "The desktop on the dark theme"; lacks "$s" "Traceback"
-l=$(sed -n '/^--- screen/,$p' <<<"$s" | sed -n 6p); [[ -z ${l// } ]] && _ok || _no "the picture's rows not kept blank: [$l]"
-clean; s=$(KAWA_FIGURES=$TMP/figs pty 118x40 h g '\r' '!wait' 0.6 '!sixels' '!dump'); lacks "$s" "sixel "
-l=$(grep -F 'The desktop on the dark theme' <<<"$s"); [[ $l =~ ^\ +.\ \ The ]] && _ok || _no "no picture icon before the caption: [$l]"
-# (s61e6: the pictures themselves, by the kit (tools/figures.py): each one a fig: of the guide, PNG, the set under 6 MB)
-case_ "docs/figures: every picture named by the guide, PNG, under 6 MB together; the reader draws the real one"
+s=$(pty 39x10 '!dump' | screens); has "$s" "make the window bigger"; has "$s" "39 × 10 now, 40 × 10 at least"; lacks "$s" "day 1"
+s=$(pty 40x9 '!dump' =40x10 '!dump' | screens); has "$s" "40 × 9 now"; has "$s" "day 1 of 3"
+s=$(pty 20x10 '!dump' | screens); has "$s" "make the window"; lacks "$s" "…"
+case_ "Super+Q is a hang-up: the lesson's place is kept (learn.at), the next start is the Start screen"
+clean; python3 -B -I "$C/learn_pty.py" 118x40 '\r' '!wait' 0.5 '!hup' >/dev/null; [[ $(cut -f1 "$ST/learn.at") == the-panel ]] && _ok || _no "no place kept: $(cat "$ST/learn.at" 2>/dev/null)"
+[[ ! -e $ST/learn.screen ]] && _ok || _no "a part kept: it is the Start screen every time"
+s=$(python3 -B -I "$C/learn_pty.py" 118x40 '!wait' 0.5 '!dump' | screens); has "$s" "day 1 of 3"; lacks "$s" "Super+U"
+# (F16, v9 rule 1: never bold — the Start screen and a lesson's page)
+for k in '!dump' "\r"; do eq "$(pty 118x40 "$k" '!dump' | grep '^--- bold')" "--- bold 0" "bold after '$k'"; done
+s=$(pty 118x40 --arg --part --arg start '!dump' | screens); has "$s" "day 1 of 3"
+rc 2 kawa-learn --part nonsense </dev/null
+rc 2 kawa-learn --part badges </dev/null
+# (docs/figures are the book's pictures: kawa-learn no longer draws them, S234.4; the files stay as they are)
+case_ "docs/figures: every picture named by the guide, PNG, under 6 MB together"
 for f in "$REPO"/docs/figures/*.png; do n=${f##*/}; grep -qF "<!-- fig:${n%.png} |" "$REPO/docs/fedokawaii-guide.md" && [[ $(head -c 8 "$f" | od -An -tx1 | tr -d ' ') == 89504e470d0a1a0a ]] && _ok || _no "$n: not a picture of the guide, or not PNG"; done
 sz=$(du -cb "$REPO"/docs/figures/*.png | tail -1 | cut -f1); ((sz < 6 * 1024 * 1024)) && _ok || _no "the pictures weigh $sz bytes"
-clean; s=$(KAWA_FIGURES=$REPO/docs/figures LEARN_PTY_CELL=10x20 pty 118x40 h g '\r' '!wait' 0.6 '!sixels'); has "$s" "sixel "
-# (s61e6e: the whole book, every chapter laid out in the reader's own code: each picture of the guide has its rows, fits the
-# view and makes its sixel; PENDING = the guide's pictures not yet made, each a row of the plan: empty it as they come)
-case_ "the handbook's pictures, chapter by chapter at 118x40 and 80x24: each fits its view and makes a sixel; none missing"
-PENDING=""
-want=$(grep -c '^<!-- fig:' "$REPO/docs/fedokawaii-guide.md"); want=$((want - $(wc -w <<<"$PENDING")))
-for sz in 118x40 80x24; do
-  out=$(KAWA_LEARN=$FIX python3 -B -I "$C/learn_figs.py" "$REPO" "$REPO/docs/figures" $sz 10x20 2>&1) && _ok || _no "$sz: $out"
-  eq "$(tail -n 1 <<<"$out")" "figures $want" "$sz: the walk saw: $(tail -n 3 <<<"$out")"
-done
 
 done_

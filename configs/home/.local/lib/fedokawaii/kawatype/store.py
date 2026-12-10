@@ -1,6 +1,6 @@
 """store.py — what is kept between runs, in ~/.local/state/fedokawaii/typing:
 
-    progress.json   the lessons' seals, your first speed, today's minutes, the choices made
+    progress.json   the lessons' seals, your first speed, today's minutes, the days practised
     keys.json       each key's and pair's smoothed time and errors (the adaptive lessons read this)
     history.jsonl   one line for every run finished
     resume.json     the run under way, written as it goes: a kill or a reboot costs at most a word
@@ -33,6 +33,7 @@ def _number(v, default=0.0):
 class Store:
     def __init__(self, where=None):
         self.dir = where or state_dir()
+        self.marked = ''               # (the day last marked: a key is not a lookup)
         self.failed = False            # (a write failed: the home screen says so)
         self.lock = None
         try:
@@ -79,7 +80,7 @@ class Store:
     @staticmethod
     def _progress(d):
         """what was read, every value of the kind it must be"""
-        out = {'lessons': {}, 'baseline': None, 'quiet': False, 'board': False, 'crossed': False, 'mark': 0, 'day': {'date': '', 'seconds': 0.0, 'warm': False, 'test': False}}
+        out = {'lessons': {}, 'baseline': None, 'quiet': False, 'board': False, 'crossed': False, 'mark': 0, 'days': [], 'day': {'date': '', 'seconds': 0.0, 'warm': False, 'test': False}}
         for k, v in (d.get('lessons') or {}).items() if isinstance(d.get('lessons'), dict) else ():
             if isinstance(k, str) and isinstance(v, dict):
                 out['lessons'][k] = {'seals': int(_number(v.get('seals'))) % 7, 'best': _number(v.get('best')),
@@ -89,6 +90,7 @@ class Store:
         out['board'] = d.get('board') is True
         out['crossed'] = d.get('crossed') is True
         out['mark'] = int(_number(d.get('mark')))
+        out['days'] = sorted({x for x in d['days'] if isinstance(x, str) and len(x) == 10}) if isinstance(d.get('days'), list) else []
         day = d.get('day')
         if isinstance(day, dict) and isinstance(day.get('date'), str):
             out['day'] = {'date': day['date'], 'seconds': _number(day.get('seconds')), 'warm': day.get('warm') is True, 'test': day.get('test') is True}
@@ -198,6 +200,21 @@ class Store:
         if day.get('date') != self.today():
             day.update(date=self.today(), seconds=0.0, warm=False, test=False)
         return day
+
+    def mark_day(self):
+        """today was practised (a key was typed in a run): the Start screen counts the days"""
+        today = self.today()
+        if today != self.marked:
+            self.marked = today
+            if today not in self.progress['days']:
+                self.progress['days'].append(today)
+
+    def days(self):
+        """the calendar days this was practised: those marked, and those of every run finished (older state has no marks)"""
+        out = set(self.progress['days'])
+        for r in self.history():
+            out.add(time.strftime('%Y-%m-%d', time.localtime(r['d'])))
+        return out
 
     def add_time(self, seconds):
         self.day()['seconds'] += max(seconds, 0.0)

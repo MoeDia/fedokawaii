@@ -36,6 +36,8 @@ class Progress:
         self.tries = _int(d.get("tries"), 0, 0, 10**9)
         self.stamped = _int(d.get("stamped"), 0, 0, 366)   # (the last day whose seal has come down)
         self.vision_best = _int(d.get("vision_best"), 0, 0, 10**6)
+        dd = _dict(d.get("deferred"))                    # an item put off to another day: {"day": ordinal, "keys": [...]}
+        self.deferred = [x for x in _list(dd.get("keys")) if isinstance(x, str)] if _int(dd.get("day"), 0, 0, 10**7) == today_ordinal() else []
 
     def save(self):
         return self.store.save("progress.json", {
@@ -43,7 +45,8 @@ class Progress:
             "seen": sorted(self.seen), "due": self.due, "played": self.played, "history": self.history[-800:],
             "streak": self.streak, "last_active": self.last_active, "puzzle_left": self.puzzle_left,
             "free_games": self.free_games, "takeaways": self.takeaways[-800:], "started": self.started,
-            "themes": self.solved_by_theme, "first_try": self.first_try, "tries": self.tries, "stamped": self.stamped, "vision_best": self.vision_best})
+            "themes": self.solved_by_theme, "first_try": self.first_try, "tries": self.tries, "stamped": self.stamped, "vision_best": self.vision_best,
+            "deferred": {"day": today_ordinal(), "keys": self.deferred}})
 
     # ── days ─────────────────────────────────────────────────────────────────────────────────
     def active(self):
@@ -65,6 +68,15 @@ class Progress:
         if self.history and self.history[-1][0] == today_ordinal():
             self.history[-1] = [today_ordinal(), round(self.game["r"]), round(self.puzzle["r"])]
         self.save()
+
+    def defer(self, key):
+        """An item the run leaves for another day (an exam not passed, a game that cannot be read)."""
+        if key not in self.deferred:
+            self.deferred.append(key)
+            self.save()
+
+    def is_deferred(self, key):
+        return key in self.deferred
 
     # ── games ────────────────────────────────────────────────────────────────────────────────
     def game_result(self, score, elo):

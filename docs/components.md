@@ -31,9 +31,9 @@ docs/RELEASES.md "Known limits", with its reason and the vendor's own document.
 |---|---|---|---|---|---|
 | the text screens (screen.sh: clipboard, git, files, together, backup, wallpaper, stick) | the window's | band + U+FF011 | `screen_pips`, `screen_switch` | `screen_tile` (Super, Shift their cells), `screen_read` with U+FF012 | `screen_heading`: muted sign, beads; lower case |
 | fzf (every list) | no margin | band (24), words 25, the pointer U+FF011 | — | no ghost words; matches 20 | header the screen's heading |
-| typing | the window's | band + pointer | stage meter: pips | the hint key the one keycap; result keys tiles 3 apart | beads (a lesson's progress lights them) |
-| chess | the window's | band + pointer | 16 cells of pips | tiles 3 apart; U+FF012 in every line typed on | muted sign at column 0, word at 3, beads |
-| the lessons (kawa-learn) | the window's | band + pointer | every meter pips | tour keys tiles; answer lines with U+FF012 | beads, the review's separator too; lower case |
+| typing | the window's | — (no list: the Start screen, S234.4) | — (no meter: no metric on any screen, S234.4) | the Start key and the hint key: the one keycap | `day N of T`, the quiet line; a lesson's beads carry no progress |
+| chess | the window's | band + pointer | — (no meter: no metric on any screen, S234.4) | tiles 3 apart; U+FF012 in every line typed on | muted sign at column 0, word at 3, beads; `day N of T`, the quiet line |
+| the lessons (kawa-learn) | the window's | — (no list: the Start screen, S234.4) | pips under a stepped picture (its steps, never progress) | page keys tiles; answer lines with U+FF012 | beads, the review's heading too; lower case; `day N of T`, the quiet line |
 | torrents | the window's | band + pointer | pips (muted while paused) | the search line: U+FF012, no ghost | quiet |
 | notes | the window's | band + pointer, name `text_on_select` | — | — | muted sign, strong word, beads; no underline |
 | yazi | pop-ups frame A in cells (the stair cells beside the corners), accent | band + pointer (files, help, open with, the card, tasks, drives) | tasks: pips | tiles 3 apart; the field's U+FF012, no ghost | muted signs; the mode word `accent_text`, the rest muted |
@@ -43,7 +43,7 @@ docs/RELEASES.md "Known limits", with its reason and the vendor's own document.
 | lazygit | `edge2`, the focused pane's line the accent | band | — | the keys line muted | panel titles without numbers |
 | btop | `edge2` | band, `text_on_select` | pips (src/btop/btop.patch) | — | graphs in `text` |
 | gdu | — | band | — | — | footer muted |
-| VisiData | column rules `edge2` | band (24, 25) | — | — | headings strong; status muted, no strip |
+| VisiData | column rules `edge2` | band (24, 25) + U+FF011 in the row's first cell (its row draw wrapped: no option for a mark) | — | — | headings strong; status muted, no strip |
 | nmtui | its window's frame the accent | band (24, 25) | scale muted on `edge2` | fields on `edge` | words muted |
 | zathura · mpv · imv | — | band | — | zathura's input on `inset` | status muted |
 | GTK 3/4 | menus and popovers a 1 px `rule`, square (GTK 4: the stair); focus a 1 px accent edge | band, `text_on_select` | — | fields on `inset`, an `accent_lo` rule under them, the caret accent | — |

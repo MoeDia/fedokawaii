@@ -2,7 +2,7 @@
 """kawa-chess — chess from the first move to 1800: a game a sitting against Stockfish, lessons, puzzles, a
 review of every game; all in the terminal, the board drawn in sixels. Super+U → chess.
 
-  kawa-chess            today's plan, where you left it
+  kawa-chess            the Start screen: day N of T and the Start key
   kawa-chess --window   the same, in a window of its own (the launcher and Super+U start it so)
   kawa-chess --check    the program, its files and Stockfish looked at: says what is wrong, exit 1
 

@@ -4,7 +4,7 @@
 # Super+U again, closes the menu (--help: this text).
 #   update            the update, in a window of its own (fedokawaii --job update)
 #   undo last update  the snapshots in a window of its own: pick the one from before, type yes
-#   learn             today's lesson (kawa-learn)
+#   learn             the lessons: their Start screen (kawa-learn)
 #   typing            the typing practice (kawa-typing)
 #   chess             chess (kawa-chess)
 # Exit: 0 opened, or the menu closed · 2 wrong use.

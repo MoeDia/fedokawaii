@@ -196,11 +196,10 @@ built_notices() {   # §4, §9: notices — the doc's numbers in mako's config, 
   has "$(cat "$REPO/src/dwl/dwl.patch")" 'stair_art[STAIR_N] = { "......", "......", "..yyyy", "..yyy.", "..yy..", "..y..." }' "… the very one dwl draws"
   lacks "$(cat "$REPO/src/mako/mako.patch")" "shadow-color" "the desktop's mako has no shadow"; lacks "$(cat "$REPO/src/mako/mako.patch")" "kanagu" "… and no brass"
 }
-built_lessons() {   # §7: the page's 88 columns, the pane's 50 (Super+U's), the seal 56 × 56 mirrored, the star a cell
+built_lessons() {   # §7: the page's 88 columns, the seal 56 × 56 mirrored, the star a cell
   local k=$REPO/bin/kawa-learn
   has "$(sed -n '/\*\*The lessons\*\*/,/\*\*The prompt\*\*/p' "$DOC")" "a page of 88 columns at most"
-  has "$(sed -n '/\*\*The lessons\*\*/,/\*\*The prompt\*\*/p' "$DOC")" "the pane, 50 as Super+U's"
-  has "$(cat "$k")" "MEASURE = 88"; has "$(cat "$k")" "PANE = 50"
+  has "$(cat "$k")" "MEASURE = 88"      # (S234.4: no list and no pane any more, the Start screen alone)
   python3 -I - "$REPO/docs/lessons/seals.txt" <<'PY' && _ok || _no "the seals: not 56 x 56, or not mirrored"
 import sys
 seals, cur = {}, None

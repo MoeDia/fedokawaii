@@ -1,6 +1,6 @@
 [Desktop Entry]
-# Chess (kawa-chess), as Super+U's learning tab opens it: the year's plan, lessons, puzzles, games against Stockfish and a
-# review of each, in a terminal window of its own. Its icon: our knight (the launcher draws it: X-Fedokawaii-Icon).
+# Chess (kawa-chess), as Super+U's learning tab opens it: the Start screen (S234.4), and the run chooses the day's lesson,
+# puzzles, game against Stockfish and its review, in a terminal window of its own. Its icon: our knight (the launcher draws it: X-Fedokawaii-Icon).
 Type=Application
 Name=Chess
 # (not in the launcher: Super+U lists it — S154.8, 16 Nov 2026; the entry stays for its window\'s name and icon)

@@ -17,12 +17,9 @@ out=$(TERM=foot tty_run 80 kawa-typing "$TMP/nothing" 2>&1); has "$out" "No such
 printf '\n\n  \n' >"$TMP/empty"; out=$(TERM=foot tty_run 80 kawa-typing "$TMP/empty" 2>&1); has "$out" "nothing in it to type"
 out=$(TERM=linux tty_run 80 kawa-typing 2>&1); has "$out" "foot"
 
-case_ "--status, for Super+U's pane: where you are, in a line or two"
-mkdir -p "$XDG_STATE_HOME/fedokawaii/typing"
-echo '{"lessons":{"home.fj.meet":{"seals":0,"best":0,"tries":1},"home.fj.drill":{"seals":3,"best":20,"tries":1}}}' >"$XDG_STATE_HOME/fedokawaii/typing/progress.json"
-echo '{"d":1793800000,"l":"free.test","k":"test","w":41.2,"r":43,"a":98.1,"s":60}' >"$XDG_STATE_HOME/fedokawaii/typing/history.jsonl"
-eq "$(kawa-typing --status)" $'lesson 3 of '"$(kawa-typing --course | wc -l)"$'\nlast test 41 wpm, 98 %'
-rm -rf "$XDG_STATE_HOME/fedokawaii"
+case_ "S234.4: no --status (it told the lesson and the last test's speed: nothing of that is shown any more); the Start screen is what the bare command opens"
+rc 2 kawa-typing --status
+has "$(kawa-typing --help)" "the Start screen"
 
 case_ "the course: as many lessons as its document says, stage by stage"
 table=$(kawa-typing --course)
@@ -54,15 +51,16 @@ print('fine')
 PY
 eq "$(cat "$TMP/course.out")" "fine"
 
-case_ "the plan's words fit the column under them whole (the keyboard at 2×, 61 columns at JetBrains Mono 16's 10 px): no sentence cut short (B3 F17)"
-python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" <<'PY' >"$TMP/plan.out" 2>&1
+case_ "S234.4: T on the Start screen is the course's planned days: its lessons at the pace halfway from their minimum to their goal (a meet 5 wpm, a check its minute), over the 17 minutes of a 20-minute day the lessons have (the warm-up and the test take the rest)"
+python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" <<'PY' >"$TMP/t.out" 2>&1
 import math, sys
 sys.path.insert(0, sys.argv[1])
-from kawatype import app, art
-room = math.ceil(art.KEY_W * 2 / 10)
-print([w for w in app.PLAN_WORDS.values() if app.width(w) > room] or 'fine')
+from kawatype import course
+m = sum(l.limit / 60 if l.limit else l.size / 5 / ((l.low + l.goal) / 2 if l.goal else 5) for l in course.LESSONS)
+assert course.PLANNED_DAYS == math.ceil(m / 17), (course.PLANNED_DAYS, m)
+print(course.PLANNED_DAYS if 10 <= course.PLANNED_DAYS <= 60 else 'a day count that cannot be right')
 PY
-eq "$(cat "$TMP/plan.out")" "fine"
+eq "$(cat "$TMP/t.out")" "24"
 
 case_ "the inks: as the palette has them (tools/wada-palette.py), nothing written by hand"
 python3 -IB - "$REPO" <<'PY' >"$TMP/inks.out" 2>&1
@@ -86,37 +84,6 @@ print('fine')
 PY
 eq "$(cat "$TMP/inks.out")" "fine"
 
-case_ "B4 G3-02: the board's finger dashes are marks, 3:1 on the ground in both moods (dark its paper; light the paper toward a deep Wada ink of its own hue), the lit key's face the paper itself (art.Keyboard)"
-python3 -IB - "$REPO" <<'PY' >"$TMP/dash.out" 2>&1
-import importlib.util, sys
-repo = sys.argv[1]
-sys.path.insert(0, repo + '/configs/home/.local/lib/fedokawaii')
-from kawatype import art, canvas, keys
-spec = importlib.util.spec_from_file_location('w', repo + '/tools/wada-palette.py')
-m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-hexes = {}
-for line in open(repo + '/configs/home/.local/lib/fedokawaii/kawatype/inks.txt'):
-    if not line.startswith('#'):
-        t, d, l = line.split(); hexes[art.INK[t]] = (t, d, l)
-bad = []
-for dark in (True, False):
-    ground = hexes[art.INK['ground']][1 if dark else 2]
-    fi = art.Fingers(dark, True)
-    fi.lit, fi.heat = {}, {}
-    pic = canvas.Picture(art.KEY_W, fi.h, (8, 18))
-    fi.paint(pic, 1)
-    for name in keys.PLACE:
-        left, r, w = keys.box(name)
-        face_w = w if left + w == art.KEY_W else w - 1
-        ink = pic.rows[r * 20 + 16][left + face_w // 2]
-        t, d, l = hexes[ink]
-        c = m.contrast(d if dark else l, ground)
-        if c < 3:
-            bad.append(f"{'dark' if dark else 'light'} {name} {t} {c:.2f}")
-print(bad or 'fine')
-PY
-eq "$(cat "$TMP/dash.out")" "fine"
-
 case_ "the art as its tool makes it: inks, Sumi UI's letters (tools/build-typing-inks.py)"
 mkdir -p "$TMP/art"
 if python3 -IB "$REPO/tools/build-typing-inks.py" --out "$TMP/art" 2>/dev/null; then
@@ -129,58 +96,39 @@ for pair in ACCENT_TEXT:20 ACCENT:16 MUTED:21 FAINT:22 STRONG:23 STITCH:19; do
   has "$(cat "$REPO/configs/home/.config/fedokawaii/screen.sh")" "INK_${pair%:*}=\$'\\e[38;5;${pair#*:}m'"
 done
 
-case_ "B4 G3-03 (S91.1a \"no big drawn keyboard\", S92.4 the faint board off until asked): the course's lists keep the finger line at its place, alive, and draw the board over it only once Ctrl+B asked for it; the result keeps the board (what slipped is shown on it)"
-out=$(XDG_STATE_HOME=$TMP/b4s XDG_CONFIG_HOME=$TMP/b4c python3 -I - "$KW/.." <<'PY'
-import sys; sys.path.insert(0, sys.argv[1])
-from kawatype import app as A, art
+case_ "S234.4 the Start screen: the whole window is two lines and a blank between, on the 10 × 20 cell grid, the key centred and the line on its axis (the nearest cell): day N of T (the words muted, the numbers strong), then the one keycap for enter, three spaces, start (muted); nothing else; N counts the days practised, today included, never past T"
+out=$(XDG_STATE_HOME=$TMP/s1s XDG_CONFIG_HOME=$TMP/s1c python3 -I - "$KW/.." "$TMP/s1x" <<'PY'
+import re, sys, time; sys.path.insert(0, sys.argv[1])
+from kawatype import app as A, course
 class T:
-    def write(self, *a): pass
-a = A.App(T(), {}); a.size = (192, 53, 10, 20)
-for board in (False, True):
-    a.store.progress['board'] = board
-    h = A.Home(a, 'course'); h.layout(); h.fingers.lit, h.fingers.heat = {}, {}; h.fingers.paint(h.pic, h.place.scale)
-    k = h.place.scale
-    top = sum(any(r) for r in h.pic.rows[:art.KEY_H * k])          # (the board's rows: ink on them)
-    dots = sum(any(r) for r in h.pic.rows[art.KEY_H * k:])         # (the finger line's)
-    print(board, h.fingers.board, top > 0, dots > 0)
+    def __init__(self): self.out = []
+    def write(self, b): self.out.append(b)
+def shown(cols, rows):
+    a = A.App(T(), {}); a.size = (cols, rows, 10, 20)
+    s = A.Start(a); s.layout(); a.t.out.clear(); s.draw()
+    text = ''.join(a.t.out)
+    parts = re.findall(r'\x1b\[(\d+);(\d+)H((?:\x1b\[[0-9;]*m|[^\x1b])*)', text)
+    return [(int(r), int(c), re.sub(r'\x1b\[[0-9;]*m', '', t), re.findall(r'38;5;(\d+)m', t)) for r, c, t in parts], s
+for cols, rows in ((81, 39), (60, 21), (80, 24)):
+    got, s = shown(cols, rows)
+    x, y = (cols - 15) // 2, (rows - 3) // 2
+    key = '\U000FF001' + ''.join(chr(0xFF000 + ord(c)) for c in 'enter') + '\U000FF002'
+    line = 'day 1 of ' + str(course.PLANNED_DAYS)
+    x1 = x + round((15.5 - len(line)) / 2)      # (the key's ink a quarter cell right of its cells' middle: the line's nearest)
+    print(cols, rows, [(r, c, t) for r, c, t, _ in got] == [(y + 1, x1 + 1, line), (y + 3, x + 1, key + '   start')],
+          got[0][3] == ['21', '23', '21', '23'] and set(got[1][3]) == {'21'})
+st = A.store.Store(sys.argv[2])
+for ago in (3, 5, 9):
+    st.progress['days'].append(time.strftime('%Y-%m-%d', time.localtime(time.time() - ago * 86400)))
+print(A.day_of(st), end=' ')            # (three days before, today not yet practised: today is the fourth)
+st.mark_day(); print(A.day_of(st), end=' ')       # (today practised: still the fourth)
+st.progress['days'] += [f'2020-01-{d:02d}' for d in range(1, 31)] * 3
+print(A.day_of(st) == course.PLANNED_DAYS)       # (never past T)
 PY
 )
-eq "$out" "$(printf '%s\n' 'False False False True' 'True True True True')"
-has "$(sed -n '/^class Result/,/^def \|^class [A-Z]/p' "$KW/app.py")" "self.fingers.board = True" "the result: the board, what slipped on it"
-case_ "B4 G3-07 (§7 Cursor: the words text_on_select, every other ink its own): the cursor's row of a list: its name and picture 25, its value in its own inks (a meter, a count), all on the tint"
-out=$(XDG_STATE_HOME=$TMP/g7s XDG_CONFIG_HOME=$TMP/g7c python3 -I - "$KW/.." <<'PY'
-import re, sys; sys.path.insert(0, sys.argv[1])
-from kawatype import app as A
-class T:
-    def write(self, *a): pass
-a = A.App(T(), {}); a.size = (192, 53, 10, 20)
-h = A.Home(a, 'course'); h.layout()
-got = []
-h.at = lambda row, x, s: got.append(s)
-for i in range(len(h.rows)):
-    got.clear(); h.cursor = i; h.draw_row(i)
-    fg = bg = None; runs = []
-    for m in re.finditer(r'\x1b\[([0-9;]*)m|([^\x1b]+)', got[0]):
-        if m[1] is not None:
-            p = [int(v or 0) for v in m[1].split(';')]
-            if p == [0]: fg = bg = None
-            elif p[:2] == [38, 5]: fg = p[2]
-            elif p[:2] == [48, 5]: bg = p[2]
-        else:
-            runs += [(t, fg, bg) for t in re.split(r' {2,}', m[2].strip()) if t]
-    edge = runs[0] == ('\U000FF011', 16, 24)
-    runs = runs[1:]
-    r = h.rows[i]
-    name = [f for t, f, b in runs if r.name.startswith(t)]
-    icon = [f for t, f, b in runs if t == r.icon.strip()]
-    other25 = [t for t, f, b in runs if f == 25 and not r.name.startswith(t) and t != r.icon.strip()]
-    nobg = [t for t, f, b in runs if b != 24]
-    print(i, edge, name[:1] == [25], icon[:1] == [25], other25 or 'none', nobg or 'tinted')
-PY
-)
-lacks "$out" "False" "no pointer (U+FF011) in the accent first, or a name or its picture not 25"
-eq "$(grep -cv ' none tinted$' <<<"$out")" "0" "an ink other than the name's at 25, or a run off the tint: $out"
-case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 4.5:1; the board off until asked, then kept"
+eq "$out" "$(printf '%s\n' '81 39 True True' '60 21 True True' '80 24 True True' '4 4 True')"
+case_ "S234.4: the Start screen's Enter and a click on its key begin; Esc leaves; nothing else does (tests/content/typing_cases.py case_start_screen plays it in a terminal)"
+case_ "the finger line (S91, S92): f lights the left index, F it and the right little (its shift), space a thumb; untyped text 7:1; the one keycap over the finger when he hesitates"
 python3 -IB - "$REPO/configs/home/.local/lib/fedokawaii" "$TMP/fl" <<'PY2' >"$TMP/fl.out" 2>&1
 import sys
 sys.path.insert(0, sys.argv[1])
@@ -193,7 +141,7 @@ for dark in (True, False):
     fi.lit, fi.cap = dict(keys.needs('f')), True
     pic = canvas.Picture(art.KEY_W * 2, fi.h * 2, (8, 18))
     fi.paint(pic, 2)
-    y = (fi.top_h + art.STRIP_AIR + art.DOT_Y[3] + 1) * 2
+    y = (art.CAP_H + art.STRIP_AIR + art.DOT_Y[3] + 1) * 2
     x = art.DOT_X[3] * 2
     assert pic.rows[y][x - 1] == art.INK['accent'], 'the index dot not lit'
     assert pic.rows[y][art.DOT_X[6] * 2 - 1] == 0, 'a finger at rest filled'
@@ -204,10 +152,9 @@ for dark in (True, False):
     top = [x for x, v in enumerate(pic.rows[0]) if v]
     assert pic.rows[2][top[0] - 2] == art.INK['muted'] and not pic.rows[0][top[0] - 2], 'its corner not left out'
 st = store.Store(sys.argv[2])
-assert st.progress['board'] is False
-st.progress['board'] = True
+st.mark_day()
 st.save()
-assert store.Store(sys.argv[2]).progress['board'] is True
+assert store.Store(sys.argv[2]).progress['days'] == [st.today()], 'the day practised not kept'
 print('fine')
 PY2
 eq "$(cat "$TMP/fl.out")" "fine"
