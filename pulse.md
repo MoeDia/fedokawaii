@@ -1,10 +1,10 @@
 **GitHub pushes again since Sat 05 Dec 11:13.** Stopped Wed 25 Nov 04:25: the PC lost power (journal cut mid-work, off until Fri 04 Dec 21:11), which left empty objects in the pulse clone so no pulse could commit; and the gh token git uses was then refused as invalid. Fixed: the pulse clone repaired and merged with GitHub's pulse (nothing lost), the pulse's force-push fallback replaced by fetch and merge, gh signed in again by the owner (device code), main fast-forwarded 30c98801..ec234d25.
 
-week 66 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 00:29, its last action: Thu 10 Dec 22:24 lane B met a usage limit (You've hit your session limit · resets 12:20am (Asia/Dubai)): it waits at the gate
+week 66 % until Tue 15 Dec 00:00 (first-party reading; the run stops at 90 %) | watch Fri 11 Dec 00:35, its last action: Thu 10 Dec 22:24 lane B met a usage limit (You've hit your session limit · resets 12:20am (Asia/Dubai)): it waits at the gate
 
 LIVE PAGE: http://10.62.79.106:8029/ and /review (the shots, dark and light, one comment box each; comments need the token: cat ~/.config/fedokawaii/remote-token). The door in the firewall is open; not yet opened from a second device.
-ROWS LEFT (Fri 11 Dec 00:30): 10 plan rows open: lane A 8 (s232b s233a s233b s232d s234b s234d s234h s234i); lane B 2 (s232e s234c). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
-TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 333k / 1.0M / 170.5M, since the start 6.4M / 19.2M / 2422.3M; sonnet-5-5: 6 h 86k / 359k / 28.8M, since the start 3.1M / 26.1M / 585.1M
+ROWS LEFT (Fri 11 Dec 00:35): 10 plan rows open: lane A 8 (s232b s233a s233b s232d s234b s234d s234h s234i); lane B 2 (s232e s234c). Settled in the last 6 h: 0 (0.0/h); at that pace the plan is finished none at this pace.
+TOKENS (out / fresh in / cache read): fable-5-2: 6 h 0k / 0k / 0k, since the start 1.3M / 7.9M / 771.3M; opus-5-5: 6 h 335k / 1.0M / 170.9M, since the start 6.4M / 19.2M / 2422.8M; sonnet-5-5: 6 h 91k / 378k / 29.9M, since the start 3.1M / 26.1M / 586.2M
 
 - **Fri 04 Dec 09:00, the day before:** 0 rows and 0 nitpicks settled; open now: 14 rows, 595 nitpicks; week 56 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 78 °C
 - **Sat 05 Dec 09:00, the day before:** 13 rows and 5 nitpicks settled; open now: 1 rows, 590 nitpicks; week 62 % until Tue 08 Dec 00:00; login good; disk 493 GB free; highest CPU temperature 76 °C
@@ -394,11 +394,11 @@ UNDO, the old look back in one command: ~/.local/share/r29/old-look (tag pre-v6-
 ROUND 29, Mon 16:00 (S149 to S152 read; sittings back to back again). All 15 of his items now have a fix except two that are sweeps: every surface side by side (4) and every function clicked (5, in work). New today: the launcher small (292 x 221, no heading), lock-to-desktop in 70 steps instead of 16 jumps (on the PC: the new dwl runs), the boot's black box found in a VM capture (GRUB's terminal area) and gone, plain `claude` skips permissions (S148). Needs his eyes: the cooler's digits, the real boot. Then: measuring script, clean-up and one-md, wallpapers, Firefox, stress, the Minimal skin, the review page. No release before he picks.
 JELLYFIN: set a password if you want one: Settings, Profile, Password. Folders ~/media/{films,series,anime}; TV/phone/Mac use the Jellyfin app on port 8096 (no DLNA).
 
-# Round 29 pulse, Fri 11 Dec 00:30 Dubai
+# Round 29 pulse, Fri 11 Dec 00:35 Dubai
 
 Plan: 42 cut, 242 done, 2 now, 8 todo, 3 wait
 
-- **now** lane B s232e: S232/S233 the words: the Guide (docs/fedokawaii-guide.md) and the lessons describe the unified design — the bar as a window in the one frame (its §bar still tells of washi tiles, a soft shadow, the clock on a scroll between lacquered rods), menus, notices, the lock; every figure caption; Learning stays correct (Thu 10 Dec 19:51 (lane A): found while doing s232a: docs/fedokawaii-guide.md:1625-1647 describes the bar of before S172 | Thu 10 Dec 21:31 (lane A): to lane B (S244.2: the doc updates))
+- **now** lane B s232e: S232/S233 the words: the Guide (docs/fedokawaii-guide.md) and the lessons describe the unified design — the bar as a window in the one frame (its §bar still tells of washi tiles, a soft shadow, the clock on a scroll between lacquered rods), menus, notices, the lock; every figure caption; Learning stays correct (Thu 10 Dec 19:51 (lane A): found while doing s232a: docs/fedokawaii-guide.md:1625-1647 describes the bar of before S172 | Thu 10 Dec 21:31 (lane A): to lane B (S244.2: the doc updates) | Fri 11 Dec 00:33 (lane B): §6.5 the bar and §14.1 the launcher rewritten for the bar as a window (no washi, scroll, rods; the table: workspaces, clock with date and weather, what runs, layout, arrow; volume and memory off the bar), quick-settings and btop lines fixed; left: the Guide on menus, notices, the lock, figure captions, Learning pass)
 - **now** lane A s234b: S234.2 torrents given room: laid out again on the grid (more row and edge space, fewer things on screen, name, pips and state columns aligned), every S226 function kept; before and after on one sheet (Thu 10 Dec 21:03 (lane A): from S234-S238 (owner, Thu 10 Dec 20:15-20:55) | Thu 10 Dec 21:40 (lane A): now: a subagent lays it out to a spec (below), lane A judges the shots | Thu 10 Dec 22:18 (lane A): usage limit: the subagent stopped mid-refinement. In the working tree, NOT committed: kawa-torrents/app.py, tests/engine/torrents_checks.py, test_torrents.sh (heading, a row every other line, pips col fixed, state one left column, speed in state; test_torrents 47/0 before the refinement). Left: the pips' column 4 after the longest name (it was mid-edit: re-run test_torrents, re-shoot /dev/shm/s234b, design-system §7 Torrents paragraph), then commit)
 
 ## Audit (r29-audit.tsv)
@@ -672,6 +672,8 @@ Plan: 42 cut, 242 done, 2 now, 8 todo, 3 wait
 ## Last commits
 
 ```
+6ad80391e Fri 00:35 r29 B: s232e in part: the Guide's bar section and launcher tell of the bar as a window (no washi, scroll or rods), the pack's new names; test_system 33/0, design_doc 81/0, lessons 78/0, wording 12/0
+9ed60e53a Fri 00:32 r29 B: s242b done, s232e now
 c62bc2b1e Fri 00:29 r29 B: s242b the names: every wallpaper (the pack, the desk colour, the ten cards) a short, slightly funny name (S243.1); wallpaper-renames.tsv moves a kept picture and a saved choice from the old name; test_masters reads the picture by its file; test_wallpaper 368/0, test_pack 50/0, test_masters 8/0
 6de4d5b11 Thu 22:20 r29 A: s234b, s234d, s234h: state at the usage limit (what is in the tree uncommitted, what is verified, what is left)
 6adbf1c6d Thu 22:16 r29 A: s233b prepared (the judges restored outside the tree), s234f waits on s242b
@@ -685,8 +687,6 @@ b707785ca Thu 21:39 r29 A: lane B started (S244.2, Sonnet): s242a now
 d29f6c0c2 Thu 21:04 r29 A: S234-S238 read (no fetch, torrents room, notes rule, one Start screen for typing/chess/lessons, card wallpapers, one-slot picker, the bar's tag and gaps, one animated selection arrow; the joker dropped, the lock's design A card): rows s234a-i, s238a; fk-f held
 3c0a42a60 Thu 19:40 r29 A: S231-S233 read (one frame and one form of everything, everywhere, apps included): rows s232a-d, s233a-b; fk-f held; the final cut's red ISO proof and its fix cbc1c29b on fk-f's row
 cbc1c29bc Thu 19:37 r29 A: fk-f: a step's record waits for what it wrote to reach the disk (lib/common.sh step: sync before the mark). The final cut's ISO proof (b36d55a) went red: the install over a finished disk, the power pulled a minute into phase 2, stopped at s_gpu 'no match for argument: lact'; on the VM both COPR .repo files were 0 bytes (dnf copr enable wrote them 19:20:47 unsynced, the reset 19:21:34), the record of 2.1 stood, so the resume skipped it. New case in test_common red on the old step, 149/0 now; test_setup 241/0, test_torture 220/0. An install already hit is healed by update and repair (copr_all re-enables a COPR with no repo)
-24d3b1ef8 Thu 19:24 r29 A: fk-f: S230 read (final sheets approved): s229e and pf3 done; fk-f waits only on the final cut b36d55a's ISO proof (the suite on bfc7dc3c exit 0, AFTER9 DONE 12d6f54)
-33e29fc92 Thu 13:48 r29 A: fk-f: the row and the ledger: test_yazi's gate, the suite on bfc7dc3c, final-cut's narrow harness allowance
 ```
 
 # Round 29: undo (written Fri 13 Nov 2026 12:36, before the clean slate and the move to Fedora 45)
