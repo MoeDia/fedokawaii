@@ -155,7 +155,11 @@ src = open(sys.argv[1]).read()
 names = {"black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"}
 attrs = {"bold", "underline", "reverse", "italic", "dim", "normal", "blink", "standout", "on", "fg", "bg"}
 seen, bad = {}, []
+# (and the two lines that keep vd's own statuses box to what it opened: its default message of the day, a sponsors
+# link shown even with motd_url '' (visidata/motd.py), and its version line, posted before this file is read)
+ALLOWED = {"VisiData.domotd = lambda vd: None", "vd.statuses.clear()"}
 for node in ast.parse(src).body:
+    if ast.unparse(node) in ALLOWED: continue
     if not (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Attribute)
             and isinstance(node.targets[0].value, ast.Name) and node.targets[0].value.id == "options"):
         bad.append(f"line {node.lineno}: not an options.NAME = VALUE line"); continue
@@ -182,7 +186,9 @@ done
 case_ "visidata/config.py: what vd draws together stays readable in both palettes (foot.ini's dark and light) — the cursor's column name, each part of the status line: 3:1 or more"
 out=$(python3 -I - "$VRC" "$REPO/configs/home/.config/foot/foot.ini" 2>&1 <<'EOF'
 import ast, re, sys
-opts = {n.targets[0].attr: n.value.value for n in ast.parse(open(sys.argv[1]).read()).body}
+opts = {n.targets[0].attr: n.value.value for n in ast.parse(open(sys.argv[1]).read()).body
+        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Attribute) and isinstance(n.targets[0].value, ast.Name)
+        and n.targets[0].value.id == "options"}
 NAMES = "black red green yellow blue magenta cyan white".split()
 def spec(name, default=""):        # "bold 0 on 9" → (0, 9): None where it sets no colour
     fg = bg = None; on = False
@@ -265,13 +271,16 @@ else skip "vd is not installed (dnf install visidata) — its config.py is check
 # ── gdu ──────────────────────────────────────────────────────────────────────
 config .config/gdu/gdu.yaml
 GDU=$HOME/.config/gdu/gdu.yaml
-case_ "gdu.yaml: a style block only, every key gdu 5.32's (configuration.md), every colour one of tcell's 16 terminal names"
+case_ "gdu.yaml: a style block only, every key gdu 5.32's (configuration.md), every colour one of tcell's 16 terminal names or the terminal's own (default)"
 out=$(python3 -I - "$GDU" <<'EOF'
 import re, sys
 keys = {"style": {"header": {"text-color", "background-color", "hidden"}, "footer": {"text-color", "background-color", "number-color"},
                   "selected-row": {"text-color", "background-color"}, "result-row": {"number-color", "directory-color"},
                   "progress-modal": {"current-item-path-max-len"}, "use-old-size-bar": None}}
-names = {"black", "maroon", "green", "olive", "navy", "purple", "teal", "silver", "gray", "red", "lime", "yellow", "blue", "fuchsia", "aqua", "white"}
+# (and "default", the terminal's own colour: tcell's GetColor gives Default for it, and Color.String() writes
+# Default as "default": github.com/gdamore/tcell color/color.go, read 10 Dec 2026)
+names = {"black", "maroon", "green", "olive", "navy", "purple", "teal", "silver", "gray", "red", "lime", "yellow", "blue", "fuchsia", "aqua", "white",
+         "default"}
 path, bad = [], []
 for n, ln in enumerate(open(sys.argv[1]), 1):
     if not ln.strip() or ln.lstrip().startswith("#"): continue
